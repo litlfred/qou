@@ -313,31 +313,32 @@ theorem whitehead_vc_of_saddle_value
   rw [zero_add] at hsum
   exact hsum.congr (fun N => by ring)
 
-/-- **CONJECTURE (OPEN).** The Whitehead Volume Conjecture (van der Veen's theorem). -/
-class WhiteheadVolumeConjectureLimit (kashaev : ℕ → ℝ) (hk : ∀ N, kashaev N = whiteheadInnerSum N ((N - 1) / 2)) : Prop where
+/-- The scaled-log limit of the van der Veen inner sum at the saddle level
+    `n = ⌊N/2⌋`: `(2π/N)·log(Σ_k S_{⌊N/2⌋,k}) → 4G`.
+
+    This is the magnitude half of the Whitehead volume conjecture, not the
+    conjecture for `J_N(W)` itself: that also needs the non-cancellation of the
+    phased outer sum (`VdVWhiteheadLemma4`).  An instance is proved
+    unconditionally in `QOU.Knot.WhiteheadSaddle` from
+    `whitehead_vc_innerSum_half`. -/
+class WhiteheadVolumeConjectureLimit (kashaev : ℕ → ℝ) (hk : ∀ N, kashaev N = whiteheadInnerSum N (N / 2)) : Prop where
   /-- The limit holds. -/
   limit : Filter.Tendsto (fun N : ℕ => (2 * π / N) * Real.log (kashaev N)) Filter.atTop (nhds (4 * catalanG))
 
-/-- **The Whitehead Volume Conjecture** (van der Veen's theorem):
-    `(2π/N)·log|J_N(W)(e^{2πi/N})| → Vol(Whitehead) = 4G`.
+/-- **The inner-sum limit at the saddle level** `⌊N/2⌋`:
+    `(2π/N)·log(Σ_k S_{⌊N/2⌋,k}) → 4G = Vol(Whitehead)`.
 
-    STATE-AND-QUEUED: proved in van der Veen arXiv:math/0611181.  The
-    unconditional in-repo squeeze proof for the `⌊N/2⌋` inner sum is now
-    `QOU.Knot.WhiteheadSaddle.whitehead_vc_innerSum_half` (sorry-free,
-    downstream — it imports the `QOU.Knot.Clausen` machinery that this
-    Mathlib-only base file cannot).  This abstract `kashaev`-linked form with
-    the `(N-1)/2` placeholder index is carried by the class above; bean
-    qou-1gkf tracks porting the downstream ⌊N/2⌋ result to this exact form.
-
-    ⚠ The previous wording called this "the one honest `sorry` here".  It is
-    not a `sorry` — there is no such token in the file.  It is a §3b class
-    argument, which is the *stronger* discipline: the assumption is in the
-    type, so every caller inherits it, whereas a `sorry` would let a caller
-    forget it. -/
+    The hypothesis is the class `WhiteheadVolumeConjectureLimit`, whose
+    instance is proved unconditionally downstream
+    (`QOU.Knot.WhiteheadSaddle.whiteheadVolumeConjectureLimit_of_innerSum_half`,
+    from `whitehead_vc_innerSum_half`); this Mathlib-only base file cannot
+    import the `QOU.Knot.Clausen` machinery itself.  The volume conjecture for
+    `J_N(W)` proper (van der Veen, arXiv:math/0611181) also needs the
+    non-cancellation of the phased outer sum, `VdVWhiteheadLemma4`. -/
 theorem whitehead_volume_conjecture
     (kashaev : ℕ → ℝ)
-    (hk : ∀ N, kashaev N = whiteheadInnerSum N ((N - 1) / 2))
-    [hi : WhiteheadVolumeConjectureLimit kashaev hk] :   -- placeholder link
+    (hk : ∀ N, kashaev N = whiteheadInnerSum N (N / 2))
+    [hi : WhiteheadVolumeConjectureLimit kashaev hk] :
     Filter.Tendsto (fun N : ℕ => (2 * π / N) * Real.log (kashaev N))
       Filter.atTop (nhds (4 * catalanG)) := by
   -- Ref: [vanderveen2008] arXiv:math/0611181 — VC for the Whitehead link.

@@ -271,12 +271,13 @@ theorem halve0 (L M : ℝ) (n : ℕ) :
     ∀ (κ : Type) [Fintype κ] [DecidableEq κ] (D : BoxData κ), Reach G D.fam → Covers D.fam →
       (∀ j, D.b j - D.a j ≤ L) → (∀ j, D.d j - D.c j ≤ M) →
       (Finset.univ.filter (fun j => 3 * L / 4 < D.b j - D.a j)).card ≤ n →
-      ∃ (κ' : Type) (_ : Fintype κ') (D' : BoxData κ'), Reach G D'.fam ∧ Covers D'.fam ∧
+      ∃ (κ' : Type) (_ : Fintype κ') (_ : DecidableEq κ') (D' : BoxData κ'),
+        Reach G D'.fam ∧ Covers D'.fam ∧
         (∀ j, D'.b j - D'.a j ≤ 3 * L / 4) ∧ (∀ j, D'.d j - D'.c j ≤ M) := by
   induction n with
   | zero =>
     intro κ _ _ D h hc hL hM hn
-    refine ⟨κ, inferInstance, D, h, hc, fun j => ?_, hM⟩
+    refine ⟨κ, inferInstance, inferInstance, D, h, hc, fun j => ?_, hM⟩
     by_contra hj
     have : j ∈ Finset.univ.filter (fun j => 3 * L / 4 < D.b j - D.a j) := by simp; linarith
     have := Finset.card_pos.2 ⟨j, this⟩
@@ -315,19 +316,20 @@ theorem halve0 (L M : ℝ) (n : ℕ) :
         rw [Finset.card_map, hlt] at this
         omega
     · push_neg at hbad
-      exact ⟨κ, inferInstance, D, h, hc, hbad, hM⟩
+      exact ⟨κ, inferInstance, inferInstance, D, h, hc, hbad, hM⟩
 
 /-- One round in `u₁`. -/
 theorem halve1 (L M : ℝ) (n : ℕ) :
     ∀ (κ : Type) [Fintype κ] [DecidableEq κ] (D : BoxData κ), Reach G D.fam → Covers D.fam →
       (∀ j, D.b j - D.a j ≤ L) → (∀ j, D.d j - D.c j ≤ M) →
       (Finset.univ.filter (fun j => 3 * M / 4 < D.d j - D.c j)).card ≤ n →
-      ∃ (κ' : Type) (_ : Fintype κ') (D' : BoxData κ'), Reach G D'.fam ∧ Covers D'.fam ∧
+      ∃ (κ' : Type) (_ : Fintype κ') (_ : DecidableEq κ') (D' : BoxData κ'),
+        Reach G D'.fam ∧ Covers D'.fam ∧
         (∀ j, D'.b j - D'.a j ≤ L) ∧ (∀ j, D'.d j - D'.c j ≤ 3 * M / 4) := by
   induction n with
   | zero =>
     intro κ _ _ D h hc hL hM hn
-    refine ⟨κ, inferInstance, D, h, hc, hL, fun j => ?_⟩
+    refine ⟨κ, inferInstance, inferInstance, D, h, hc, hL, fun j => ?_⟩
     by_contra hj
     have : j ∈ Finset.univ.filter (fun j => 3 * M / 4 < D.d j - D.c j) := by simp; linarith
     have := Finset.card_pos.2 ⟨j, this⟩
@@ -366,7 +368,7 @@ theorem halve1 (L M : ℝ) (n : ℕ) :
         rw [Finset.card_map, hlt] at this
         omega
     · push_neg at hbad
-      exact ⟨κ, inferInstance, D, h, hc, hL, hbad⟩
+      exact ⟨κ, inferInstance, inferInstance, D, h, hc, hL, hbad⟩
 
 /-- The core boxes as a box family. -/
 noncomputable def coreData : BoxData (Fin 4) where
@@ -389,21 +391,20 @@ theorem covers_core : Covers coreData.fam := exists_core
 
 /-- `k` rounds of halving: all sides `≤ 6 (3/4)^k`. -/
 theorem exists_round (k : ℕ) :
-    ∃ (κ : Type) (_ : Fintype κ) (D : BoxData κ), Reach G D.fam ∧ Covers D.fam ∧
+    ∃ (κ : Type) (_ : Fintype κ) (_ : DecidableEq κ) (D : BoxData κ),
+      Reach G D.fam ∧ Covers D.fam ∧
       (∀ j, D.b j - D.a j ≤ 6 * (3 / 4) ^ k) ∧ (∀ j, D.d j - D.c j ≤ 6 * (3 / 4) ^ k) := by
   induction k with
   | zero =>
-    refine ⟨Fin 4, inferInstance, coreData, reach_core, covers_core, fun _ => ?_, fun _ => ?_⟩ <;>
-      simp [coreData] <;> norm_num
+    refine ⟨Fin 4, inferInstance, inferInstance, coreData, reach_core, covers_core,
+      fun _ => ?_, fun _ => ?_⟩ <;> simp [coreData] <;> norm_num
   | succ k ih =>
-    obtain ⟨κ, _, D, h, hc, hL, hM⟩ := ih
-    classical
-    obtain ⟨κ₁, _, D₁, h₁, hc₁, hL₁, hM₁⟩ :=
+    obtain ⟨κ, _, _, D, h, hc, hL, hM⟩ := ih
+    obtain ⟨κ₁, _, _, D₁, h₁, hc₁, hL₁, hM₁⟩ :=
       halve0 (G := G) _ _ _ κ D h hc hL hM le_rfl
-    classical
-    obtain ⟨κ₂, _, D₂, h₂, hc₂, hL₂, hM₂⟩ :=
+    obtain ⟨κ₂, _, _, D₂, h₂, hc₂, hL₂, hM₂⟩ :=
       halve1 (G := G) _ _ _ κ₁ D₁ h₁ hc₁ hL₁ hM₁ le_rfl
-    refine ⟨κ₂, inferInstance, D₂, h₂, hc₂, fun j => ?_, fun j => ?_⟩
+    refine ⟨κ₂, inferInstance, inferInstance, D₂, h₂, hc₂, fun j => ?_, fun j => ?_⟩
     · have := hL₂ j; rw [pow_succ]; linarith
     · have := hM₂ j; rw [pow_succ]; linarith
 
@@ -414,7 +415,7 @@ theorem exists_fine {η : ℝ} (hη : 0 < η) :
       (∀ j, D.b j - D.a j ≤ η) ∧ (∀ j, D.d j - D.c j ≤ η) := by
   obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one (show 0 < η / 6 by positivity)
     (show (3 / 4 : ℝ) < 1 by norm_num)
-  obtain ⟨κ, i, D, h, hc, hL, hM⟩ := exists_round (G := G) k
+  obtain ⟨κ, i, _, D, h, hc, hL, hM⟩ := exists_round (G := G) k
   refine ⟨κ, i, D, h, hc, fun j => ?_, fun j => ?_⟩
   · have := hL j; linarith
   · have := hM j; linarith

@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3bd5c033bc23",
+          "ts": "a796bcb15043",
+          "lean": "f1cfb33fbfd4",
+          "lean_statement": "a9bdd6275fbc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:skf0-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T01:42:25.423Z",
+        "reviewed_sha": "3ecb56c673f822ba09957e5cbeb87398b32651e5",
+        "evidence": "Narrative Steps 1-4 match QOU.SchurWeyl.ProductTrace (comp_swap_ne, comp_sw_sw_ne, comp_sw_sw_sw_ne; trace_pair, trace_triple) and QOU.SchurWeyl.ThreeOneOneTraces (card_syt, ax02..ax123 by kernel evaluation; a_neg, a_two, a_three, a_four; trace_far, trace_adjacent, trace_triple_adjacent; pair_triple_characters). Generic CommRing, no Matrix, no classical, sorry-free on Lean v4.24.0."
+      },
+      {
+        "field_hash": {
+          "md": "3bd5c033bc23",
+          "ts": "a796bcb15043",
+          "lean": "f1cfb33fbfd4",
+          "lean_statement": "a9bdd6275fbc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:skf0-independent-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T01:58:42.031Z",
+        "reviewed_sha": "3b3ec7b864b19676fd9bdb6e8648fbf1c1d6c7ea",
+        "evidence": "Independent review at 3b3ec7b8 (+ wording fixes): pair_triple_characters = trace_far, trace_adjacent, trace_triple_adjacent cover all 8 admissible traces (0-based s D 0 = sigma_1). Step 1 = ProductTrace comp_swap_ne, sw_sw_ne/comp_sw_sw_ne, comp_sw_sw_sw_ne (sign), trace_eq_sum, G_single_self, G_single_zero, trace_pair, trace_triple. Step 2 = mu311, card_syt, ax01..ax123 (decide +kernel), recomputed independently with sympy. Step 3 = a_neg, a_neg_one, a_two, a_three, a_four (Yang-Baxter). Step 4 = linear_combination certificates match. No sorry/axiom/native_decide; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T01:58:42.031Z"
+}

@@ -1,19 +1,44 @@
 {
   "engine": "python+sympy (exact in q, z free)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T18:26:15.533641+00:00",
-  "commitSha": "d41c6670db89b50dde9914d70f862a19a3516495",
-  "assertions": [],
+  "computedAt": "2026-12-19T03:27:37.036992+00:00",
+  "commitSha": "62e5f9e42cb324d1d7e2859e05e7e388343897fe",
+  "assertions": [
+    {
+      "name": "beta_transfer_matrices_are_z_free",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "d/dz T_pp = d/dz T_nn = d/dz T_mix = 0 in beta-decay-transfer-matrix-proof.md"
+    },
+    {
+      "name": "second_row_bridge_leading_term_is_z_squared",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Series of Q^A / Q^B about q = 1 + w with free z under the second-row readout Vhat = z*M21 + M22 has w^0 coefficient z^2 (PR #13554, CorrectedReadout.bridge_refuted)"
+    },
+    {
+      "name": "retired_first_order_bridge_does_not_hold",
+      "computed": 0,
+      "expected": 0,
+      "passed": true,
+      "tolerance": 0,
+      "source": "The retired first-column conclusion 1 + (z - 1) h / 2 to O(w^2) is withdrawn under the second-row readout"
+    }
+  ],
   "allPassed": true,
   "durationMs": 0,
   "computation": "qbeta-d-frame-bridge-generic-z",
   "scriptFile": "qbeta_d_frame_bridge_generic_z.py",
-  "scriptHash": "3c6d918dd6a0",
-  "scriptCommitSha": "d41c6670db89b50dde9914d70f862a19a3516495",
+  "scriptHash": "88003b8f33ca",
+  "scriptCommitSha": "f8d1e0cf2d4695e83a42e299dd18e52d66b00540",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -21,8 +46,7 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -59,19 +83,19 @@
       "w^1": "1/4",
       "w^2": "-5/24"
     },
-    "ratio_at_q0_z_D": "0.274819859889456372",
-    "QB_over_E0_at_q0_z_D": "0.681199657858349265",
-    "QA_over_E0_at_q0": "0.187207194529377164"
+    "ratio_at_q0_z_D": "0.274819859889456534",
+    "QB_over_E0_at_q0_z_D": "0.681199657858353076",
+    "QA_over_E0_at_q0": "0.187207194529378321"
   },
   "phases_at_proton_pin": {
     "C": {
-      "alpha_at_q0": "-0.0523361202682284715",
-      "cos_alpha_at_q0": "0.998630777833329759",
+      "alpha_at_q0": "-0.0523361202682288388",
+      "cos_alpha_at_q0": "0.998630777833329739",
       "bar_ratio": "-1"
     },
     "D": {
-      "alpha_at_q0": "-0.0404857773406425699",
-      "cos_alpha_at_q0": "0.999180562853895953",
+      "alpha_at_q0": "-0.0404857773406427649",
+      "cos_alpha_at_q0": "0.999180562853895945",
       "bar_ratio": "(q**3 + q - 1)/(q*(q**3 - q**2 - 1))"
     }
   },
@@ -92,5 +116,5 @@
     "ruling": "owner 2026-12-11, PR #13554 (second-row readout)"
   },
   "q0Anchor": "proton",
-  "q0Value": "1.10997858275138"
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

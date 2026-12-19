@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Structure of the knot-indexed convolution grid",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-knot-indexed-convolution-grid"
+    "papers/quantum-observable-universe/blocks/prop-knot-indexed-convolution-grid"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-knot-indexed-convolution-grid",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-knot-indexed-convolution-grid",
   "tags": [
     "bi-filtration",
     "convolution",

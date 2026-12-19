@@ -7,7 +7,7 @@ autoImplicit = false
 [[lean_lib]]
 name = "FothLeitner2003"
 srcDir = "."
-globs = ["FothLeitner2003.*"]
+globs = ["FothLeitner2003", "FothLeitner2003.+"]
 
 [[require]]
 name = "mathlib"

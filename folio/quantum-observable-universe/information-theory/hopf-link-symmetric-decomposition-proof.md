@@ -1,4 +1,4 @@
-**Proof.** The generator $\sigma_1$ of $H_2(q)$ has two eigenvalues, $q$ and
+The generator $\sigma_1$ of $H_2(q)$ has two eigenvalues, $q$ and
 $-q^{-1}$, with eigenprojectors $e_+$ and $e_-$. Any polynomial in $\sigma_1$ acts
 on each eigenspace by the same polynomial of the eigenvalue, so $\sigma_1^2$
 acts by $q^2$ on one and by $q^{-2}$ on the other. The proof makes this precise

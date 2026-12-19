@@ -1,34 +1,6 @@
 The argument has one idea: once the trace pairing is non-degenerate, the map $a \mapsto \tau(a \cdot -)$ identifies the algebra with its dual, so extracting an observable with $\tau$ is the same as producing a dual vector. For the operator-selection programme, the dual vectors that matter are the dual variables of its constraints, so under strong duality the extracted coefficients are shadow prices. Since the Markov trace is degenerate on $H_n$ for $n \ge 3$, the argument is run on the quotient where it is not.
 
-**Step 1: :refterm[Frobenius pairing]{#frobenius-pairing}.** The Markov trace
-$\tau : H_n(R,q) \to R$ satisfies
-$\tau(ab) = \tau(ba)$ for all $a,b \in H_n$, and
-$\tau = \sum_\lambda y_\lambda \chi_\lambda$ by the
-[Wedderburn trace identity](#prop:wedderburn-trace-identity).
-On a block with $y_\lambda \neq 0$ the pairing $(a,b) \mapsto
-y_\lambda \operatorname{tr}(a_\lambda b_\lambda)$ is the
-non-degenerate matrix-trace pairing; on a block with $y_\lambda = 0$
-it vanishes identically. So the radical of $\langle a,b\rangle_\tau
-:= \tau(ab)$ is $I_n = \bigoplus_{y_\lambda = 0} \mathrm{End}(V_\lambda)$.
-At the Markov parameter $z = q^3/(q^2+1)$, the weights are
-$y_{(3)} = (q^4+1)/(q^2+1)^2$, $y_{(2,1)} = q^2/(q^2+1)^2$ and
-$y_{(1^3)} = 0$ at $n = 3$, and in general every shape with three or
-more rows has $y_\lambda = 0$; so $\tau$ is degenerate on $H_n$ for
-$n \ge 3$. It descends to a non-degenerate symmetric pairing on
-$TL_n(q) = H_n/I_n$, making $(TL_n(q), \tau)$ a Frobenius algebra
-in the sense of Frobenius (1903) and Nakayama (1939). Steps 2–5 are
-carried out on $TL_n(q)$; read $H_n$ there as $TL_n$.
-
-**Step 2: Self-duality isomorphism.** The map
-
-$$
-  \Phi_\tau : H_n(R,q) \longrightarrow H_n(R,q)^*,
-  \quad a \mapsto \big(b \mapsto \tau(ab)\big)
-$$
-
-is an isomorphism of $R$-modules (and a bimodule isomorphism
-when both sides carry the regular bimodule structure). This is
-the canonical Frobenius self-duality.
+**Steps 1–2 (proved).** The radical of the trace form is the three-row part, the quotient is $TL_n(q)$, the descended pairing is non-degenerate and symmetric, and $\Phi_\tau : a \mapsto \tau(a \cdot -)$ is an isomorphism of $TL_n(q)$ onto its dual: this is [the Frobenius self-duality of the Markov quotient](#prop:markov-quotient-frobenius-self-duality). Steps 3–5 are carried out on $TL_n(q)$; read $H_n$ there as $TL_n$. They are the unproved part.
 
 **Step 3: Operator-selection LP under self-duality.** The
 [operator-selection LP](#prop:operator-selection-lp) at level

@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Numerical evaluation of the $q$-Rogers pentagon at $q_0$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-q-rogers-pentagon-archimedean"
+    "papers/quantum-observable-universe/blocks/prop-q-rogers-pentagon-archimedean"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-q-rogers-pentagon-archimedean",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-q-rogers-pentagon-archimedean",
   "text": "q-rogers-pentagon-archimedean-comparison.md",
   "provenance": "authored"
 }

@@ -64,12 +64,14 @@ import sympy as sp
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 COMP = REPO / "computations"
-for _p in (str(COMP), str(COMP / "substrate")):
+for _p in (str(COMP), str(COMP / "substrate"), str(REPO / "tools" / "qou-substrate" / "python")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import q_at  # noqa: E402 — proton pin
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 q, z, w = sp.symbols("q z w", positive=True)
 h = q - 1 / q
@@ -98,6 +100,7 @@ def _ratio_series(zval, order: int = 3):
 
 
 def main() -> int:
+    set_compute_dps(85)
     # transfer matrices, verbatim from beta-decay-transfer-matrix-proof.md
     T_pp = sp.Matrix([[h, 1], [1, 0]])
     T_nn = sp.Matrix([[0, 1], [1, -h]])
@@ -126,8 +129,8 @@ def main() -> int:
     z_D = q**3 / (q**2 + 1)
     serD = _ratio_series(z_D)
     coeffs_D = {f"w^{k}": str(sp.nsimplify(serD.coeff(w, k))) for k in range(3)}
-    q0 = q_at(40)
-    q0s = sp.Float(str(q0), 40)
+    q0 = q_at(85)
+    q0s = sp.Float(str(q0), 85)
     ratio_D_q0 = sp.N((QA / QB).subs(z, z_D).subs(q, q0s), 18)
     QB_D_q0 = sp.N(QB.subs(z, z_D).subs(q, q0s), 18)
     QA_q0 = sp.N(QA.subs(q, q0s), 18)
@@ -188,10 +191,39 @@ def main() -> int:
         "q0Value": str(q0),
     }
 
-    out = WitnessBuilder.wrap_legacy(
+    leading_is_z_squared = bool(sp.simplify(ser.coeff(w, 0) - z**2) == 0)
+    _wb = WitnessBuilder.wrap_legacy(
         "qbeta-d-frame-bridge-generic-z", payload,
         script_path=__file__, engine="python+sympy (exact in q, z free)",
-    ).save()
+    )
+    _wb.add_assertion(
+        "beta_transfer_matrices_are_z_free",
+        computed=1 if z_free_ops else 0,
+        expected=1,
+        tolerance=0,
+        source="d/dz T_pp = d/dz T_nn = d/dz T_mix = 0 in beta-decay-transfer-matrix-proof.md",
+    )
+    _wb.add_assertion(
+        "second_row_bridge_leading_term_is_z_squared",
+        computed=1 if leading_is_z_squared else 0,
+        expected=1,
+        tolerance=0,
+        source=("Series of Q^A / Q^B about q = 1 + w with free z under the "
+                "second-row readout Vhat = z*M21 + M22 has w^0 coefficient z^2 "
+                "(PR #13554, CorrectedReadout.bridge_refuted)"),
+    )
+    _wb.add_assertion(
+        "retired_first_order_bridge_does_not_hold",
+        computed=1 if first_order_matches else 0,
+        expected=0,
+        tolerance=0,
+        source=("The retired first-column conclusion 1 + (z - 1) h / 2 to O(w^2) "
+                "is withdrawn under the second-row readout"),
+    )
+    out = atomic_write_json(
+        HERE / "qbeta-d-frame-bridge-generic-z.witness.json",
+        _wb.build(),
+    )
 
     print("=== Q_beta bridge, z free, second-row readout ===")
     print(f"  transfer matrices are z-free        : {z_free_ops}")

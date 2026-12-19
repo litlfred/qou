@@ -3,10 +3,10 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:mass-tower-exact-chain-trace",
   title: "Exact traces of the atom word and what the tower adds",
-  interprets: "conj:mass-endomorphism-tower",
+  interprets: "ident:mass-endomorphism-tower",
   lean: { ref: "qou:QOU.Brings.AtomWordCut.chain_paired_tr", validation: "not_checked" },
   tags: ["mass-tower", "markov-trace", "hecke", "factorization"],
-  uses: ["conj:mass-endomorphism-tower"],
+  uses: ["ident:mass-endomorphism-tower"],
   authorNotes: [
     {
       kind: "note",

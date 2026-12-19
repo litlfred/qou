@@ -228,8 +228,10 @@ def main() -> int:
     print(f"  Delta(net)(q) = {dnet}")
 
     # numeric validation at q0 (same anchor as predecessor)
-    q0 = mp.mpf(json.load(open(_pb.witness_path(
-        "q-pinning-50-digit.witness.json", HERE)))["derived_50_digit"]["q"])
+    # q0 (proton pin, ruling 2026-11-28, via q_parameter so QOU_Q0_ANCHOR=muon still
+    # selects muon; it read the muon anchor file q-pinning-50-digit directly, qou-1c4y)
+    from q_parameter import q_at  # noqa: E402
+    q0 = q_at(mp.mp.dps)
     d_wit = json.load(open(_pb.witness_path("free-neutron-decay.witness.json", HERE)))
     dn_wit = mp.mpf(str(d_wit["transition"]["delta_net"]))
     dn_mine = sp.lambdify(q, dnet, "mpmath")(q0)

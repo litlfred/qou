@@ -15,7 +15,11 @@
   "title": "Transfer matrix level independence",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-transfer-matrix",
-    "papers/quantum-observable-universe/blocks/def-bundle-isotopy-equivalence"
+    "papers/quantum-observable-universe/blocks/def-bundle-isotopy-equivalence",
+    "papers/quantum-observable-universe/blocks/prop-writhe-normalised-markov-invariance"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-transfer-matrix-level-independence-sketch"
   ],
   "tags": [
     "transfer-matrix",

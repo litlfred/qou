@@ -1,0 +1,32 @@
+{
+ "rows": [
+  {
+   "name": "m004",
+   "tetrahedra": 2,
+   "cusps": 1,
+   "gluing_exact": true,
+   "abs_tau_sq": "3/4",
+   "inv_abs_tau_sq": "4/3",
+   "hit": false
+  },
+  {
+   "name": "m203",
+   "tetrahedra": 4,
+   "cusps": 2,
+   "gluing_exact": true,
+   "abs_tau_sq": "3",
+   "inv_abs_tau_sq": "1/3",
+   "hit": false
+  },
+  {
+   "name": "L6a4",
+   "tetrahedra": 8,
+   "cusps": 3,
+   "gluing_exact": true,
+   "abs_tau_sq": "64",
+   "inv_abs_tau_sq": "1/64",
+   "hit": false
+  }
+ ],
+ "gate_4_1_abs_tau_sq_eq_3_4": true
+}

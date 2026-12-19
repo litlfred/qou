@@ -79,7 +79,7 @@ VERIFIED_CORRECT = {
     "mass-theory/markov-axiom-recursive-ascent.md":
         "distinguishes correctly: 'a braid beta in B_n with Hecke representative "
         "T_w in H_n(q)'",
-    "appendix-knot-periodic-table/recursive-atom-knot-atlas.md":
+    "appendix-knot-periodic-table/recursive-atom-atlas.md":
         "distinguishes correctly: 'T_w in H_{n_0}(q_0), w in B_{n_0}'",
     "mass-theory/conj-canonical-knot-id-sdp.lean":
         "explicit braid words for NAMED links (Hopf sigma_3^2 in B_6, L6a4 in B_9)",

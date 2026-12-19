@@ -59,7 +59,7 @@ def main() -> int:
         rows, errs = [], []
         for nm, z1, z2, A in P.MIR.PAIRS:
             split = P.MIR.split_ame(z1, z2, A)
-            d1 = mp.mpf(P.CE.mirror_displacement_mev(z2, z1, A))
+            d1 = mp.mpf(P.CE.mirror_displacement_mev(z2, z1, A, cell="one"))
             c = ceff(A, a)
             e = d1 / c / split - 1
             errs.append(e)

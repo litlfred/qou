@@ -1,0 +1,59 @@
+{
+ "preregistration": "PREREGISTRATION_C_tower_criterion.md",
+ "results": {
+  "n3_V01": {
+   "F1": "q**3*(q**4 + 1)/(q**2 + 1)**2",
+   "F2": "0",
+   "tr_eX": "q**3*(q**4 + 1)/(q**2 + 1)**2",
+   "a_q1": "0"
+  },
+  "n4_V01": {
+   "F1": "q**3*(q**4 + 1)/(q**2 + 1)**2",
+   "F2": "0",
+   "tr_eX": "q**3*(q**4 + 1)/(q**2 + 1)**2",
+   "a_q1": "0"
+  },
+  "n4_V12": {
+   "F1": "q**3*(q**4 + 1)/(q**2 + 1)**3",
+   "F2": "-q/(q**2 + 1)**3",
+   "tr_eX": "q*(q**6 + q**2 - 1)/(q**2 + 1)**3",
+   "a_q1": "-1/2"
+  },
+  "n5_V01": {
+   "F1": "q**3*(q**4 + 1)/(q**2 + 1)**2",
+   "F2": "0",
+   "tr_eX": "q**3*(q**4 + 1)/(q**2 + 1)**2",
+   "a_q1": "0"
+  },
+  "n5_V12": {
+   "F1": "q**3*(q**4 + 1)/(q**2 + 1)**3",
+   "F2": "-q/(q**2 + 1)**3",
+   "tr_eX": "q*(q**6 + q**2 - 1)/(q**2 + 1)**3",
+   "a_q1": "-1/2"
+  }
+ },
+ "checks": [
+  {
+   "name": "P1_V01_F2_zero_n3_4_5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "P2_V12_n4_eq_n5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "P3_V12_n4_F2_nonzero",
+   "pass": true,
+   "detail": "-q/(q**2 + 1)**3"
+  },
+  {
+   "name": "P4_n3_V01_F1_matches_FINDINGS",
+   "pass": true,
+   "detail": "q**3*(q**4 + 1)/(q**2 + 1)**2"
+  }
+ ],
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact in Q(q) with q symbolic; evaluated only at q = 1"
+}

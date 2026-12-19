@@ -647,4 +647,36 @@ theorem qou_exists_unique_positive_critical (q : ℝ) (hq : 1 < q) :
     have := Z1_qou_strictAnti_pos hq hsPos hgt
     linarith
 
+
+/-! ## The conjecture on the corpus objects (owner card 2026-12-14)
+
+`LQGEntropyQDimPartitionPole` is a class over caller data `(qdim, casimir, lo, hi)`. On the
+corpus objects (`qouPunctureQDim q n = [n + 2]_q`, `qouCasimir q`) the pole claim (item 1 of
+the block) is `LQGEntropyQDimPartitionPoleStatement`. It is **proved** for every `q > 1`
+(`lqgEntropyQDimPartitionPoleStatement_holds`, from `qou_exists_unique_positive_critical`).
+The predicate `HasUniquePositivePole` is not vacuous: it fails for the zero weight
+(`not_hasUniquePositivePole_zero`). Item 3 (matching `γ` to the Bekenstein–Hawking law) is a
+physical identification and is not a statement about these objects. The block's kind and prose
+are unchanged; whether item 1 should be promoted is the owner's call.
+
+-- Ref: [leitner2026] conj:lqg-entropy-qdim-partition-pole -/
+
+/-- A partition function `Z₁` with these weights has exactly one positive critical value. -/
+def HasUniquePositivePole (qdim casimir : ℕ → ℝ) : Prop :=
+  ∃! s : ℝ, 0 < s ∧ Z1 qdim casimir s = 1
+
+/-- **`conj:lqg-entropy-qdim-partition-pole`, item 1, on the corpus objects.** -/
+def LQGEntropyQDimPartitionPoleStatement : Prop :=
+  ∀ q : ℝ, 1 < q → HasUniquePositivePole (qouPunctureQDim q) (qouCasimir q)
+
+/-- Item 1 holds on the corpus objects for every `q > 1`. -/
+theorem lqgEntropyQDimPartitionPoleStatement_holds : LQGEntropyQDimPartitionPoleStatement :=
+  fun q hq => qou_exists_unique_positive_critical q hq
+
+/-- **Non-vacuity witness.** With every puncture weight zero, `Z₁ ≡ 0` and there is no pole. -/
+theorem not_hasUniquePositivePole_zero (casimir : ℕ → ℝ) :
+    ¬ HasUniquePositivePole (fun _ => 0) casimir := by
+  rintro ⟨s, ⟨_, hs⟩, _⟩
+  simp [Z1] at hs
+
 end QOU.GravitySpacetime

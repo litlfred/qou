@@ -67,8 +67,8 @@ from mass_endomorphism import Phi_q  # noqa: E402
 
 Q0 = Q_MP
 QI = Q_INV_MP
-H_VAL = mp.mpf(str(float(h_val)))
-Z_MARK = mp.mpf(str(float(z_mark)))
+H_VAL = Q_MP - Q_INV_MP  # exact h = q - 1/q (was an f64 round-trip, qou-b7cf)
+Z_MARK = Q_MP ** 3 / (Q_MP ** 2 + 1)  # exact z = q^3/(q^2+1) (was an f64 round-trip, qou-b7cf)
 
 
 # ── Frobenius antipode S in (c, d) form ──

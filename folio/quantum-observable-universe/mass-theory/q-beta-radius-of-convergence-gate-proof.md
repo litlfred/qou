@@ -1,4 +1,4 @@
-## Evidence
+**Evidence**
 
 Steps 1 and 2 are proved statements about generating functions. Steps 3 and 4 explain what the finite window of coefficients does and does not show.
 
@@ -82,7 +82,7 @@ one-decade window used by the $\S 4(d)$
 that fails it is inconsistent with this conjecture, which is a
 scope-limited negative, not a structural refutation.
 
-## Measured window
+**Measured window**
 
 From the SDP ladder extraction at $q_0 = 1.10997858\ldots$:
 

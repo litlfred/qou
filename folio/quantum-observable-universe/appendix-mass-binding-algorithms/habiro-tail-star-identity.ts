@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:habiro-tail-star-identity",
   lean: {
     ref: "qou:QOU.QBeta.HabiroTailStar.star",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title:
     "Habiro-tail star identity: the $5_2$ Masbaum cyclotomic datum equals its bar-inverted $q$-Borel transform, with the quadratic $k$-exponent collapsed to linear",

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-13T15:53:08.814990+00:00",
-  "commitSha": "eb645d81e7fe1646342513e676f6498caab4a229",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-15T17:54:48.772756+00:00",
+  "commitSha": "86c133daf79505fa24516b700eb05d1a6f27f3c4",
   "assertions": [
     {
       "name": "push-down_sum_j_X_j_=_-(z+1)_(Vieta),_a_polynomial_in_z",
@@ -73,8 +73,8 @@
   "durationMs": 0,
   "computation": "colour-cubic-abelian-twist-holonomy",
   "scriptFile": "colour_cubic_abelian_twist_holonomy_probe.py",
-  "scriptHash": "f88d9c7c02c9",
-  "scriptCommitSha": "e5c191cfd9bd407b0071a5916d67b670b49fad58",
+  "scriptHash": "b6b014e4b8dc",
+  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -82,14 +82,11 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
+    "python": "3.13.18",
     "numpy": "2.5.3",
-    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -119,13 +116,13 @@
           2
         ],
         "is_transposition": true,
-        "fixed_sheet_integral_abs": "4.196641291e-51",
-        "exchanged_pair_integral_abs": "9.097013995e-52",
-        "total_abs": "4.184838359e-51",
-        "closed_loop_on_curve_abs": "8.393282581e-51",
-        "trapezoid_N800_vs_N1600_fixed_and_pair": "2.527971702e-51",
+        "fixed_sheet_integral_abs": "4.849952181e-72",
+        "exchanged_pair_integral_abs": "3.637824798e-72",
+        "total_abs": "1.541088986e-72",
+        "closed_loop_on_curve_abs": "9.699904363e-72",
+        "trapezoid_N800_vs_N1600_fixed_and_pair": "2.302963773e-72",
         "min_root_separation": "0.4652958574",
-        "holonomy_exp_closed_loop_minus_1_abs": "8.01829413e-51"
+        "holonomy_exp_closed_loop_minus_1_abs": "1.811135816e-71"
       },
       {
         "z_k": "(-0.974815532978038603071239093942 + 0.223012727584643770942226560641j)",
@@ -136,13 +133,13 @@
           2
         ],
         "is_transposition": true,
-        "fixed_sheet_integral_abs": "3.093856725e-51",
-        "exchanged_pair_integral_abs": "2.035761137e-51",
-        "total_abs": "2.749789538e-51",
-        "closed_loop_on_curve_abs": "6.18771345e-51",
-        "trapezoid_N800_vs_N1600_fixed_and_pair": "2.265106831e-51",
+        "fixed_sheet_integral_abs": "1.765218483e-72",
+        "exchanged_pair_integral_abs": "3.395879655e-72",
+        "total_abs": "3.793775076e-72",
+        "closed_loop_on_curve_abs": "3.530436966e-72",
+        "trapezoid_N800_vs_N1600_fixed_and_pair": "3.520027021e-72",
         "min_root_separation": "0.4652958574",
-        "holonomy_exp_closed_loop_minus_1_abs": "5.34552942e-51"
+        "holonomy_exp_closed_loop_minus_1_abs": "0.0"
       },
       {
         "z_k": "(0.105829586188268020990938731157 - 0.937138937838903436914878115252j)",
@@ -153,13 +150,13 @@
           2
         ],
         "is_transposition": true,
-        "fixed_sheet_integral_abs": "1.924217304e-51",
-        "exchanged_pair_integral_abs": "1.594568667e-51",
-        "total_abs": "2.674487761e-51",
-        "closed_loop_on_curve_abs": "3.848434609e-51",
-        "trapezoid_N800_vs_N1600_fixed_and_pair": "8.015726016e-52",
+        "fixed_sheet_integral_abs": "6.521663156e-72",
+        "exchanged_pair_integral_abs": "1.800329091e-71",
+        "total_abs": "1.883160834e-71",
+        "closed_loop_on_curve_abs": "1.800329091e-71",
+        "trapezoid_N800_vs_N1600_fixed_and_pair": "6.814445753e-72",
         "min_root_separation": "0.6118682636",
-        "holonomy_exp_closed_loop_minus_1_abs": "2.67276471e-51"
+        "holonomy_exp_closed_loop_minus_1_abs": "1.811135816e-71"
       },
       {
         "z_k": "(0.105829586188268020990938731157 + 0.937138937838903436914878115252j)",
@@ -170,13 +167,13 @@
           2
         ],
         "is_transposition": true,
-        "fixed_sheet_integral_abs": "1.387809716e-51",
-        "exchanged_pair_integral_abs": "1.064724954e-51",
-        "total_abs": "3.688235433e-52",
-        "closed_loop_on_curve_abs": "2.775619432e-51",
-        "trapezoid_N800_vs_N1600_fixed_and_pair": "6.218709898e-52",
+        "fixed_sheet_integral_abs": "1.227664556e-71",
+        "exchanged_pair_integral_abs": "5.949523437e-72",
+        "total_abs": "1.3199865e-71",
+        "closed_loop_on_curve_abs": "2.455329113e-71",
+        "trapezoid_N800_vs_N1600_fixed_and_pair": "2.382552093e-72",
         "min_root_separation": "0.6118682636",
-        "holonomy_exp_closed_loop_minus_1_abs": "2.67276471e-51"
+        "holonomy_exp_closed_loop_minus_1_abs": "1.811135816e-71"
       },
       {
         "z_k": "(0.118985946789770582080300362785 - 1.05364074271210914502945935065j)",
@@ -187,13 +184,13 @@
           1
         ],
         "is_transposition": true,
-        "fixed_sheet_integral_abs": "2.143591444e-51",
-        "exchanged_pair_integral_abs": "1.847110733e-52",
-        "total_abs": "2.175839854e-51",
-        "closed_loop_on_curve_abs": "4.287182889e-51",
-        "trapezoid_N800_vs_N1600_fixed_and_pair": "1.116125025e-51",
+        "fixed_sheet_integral_abs": "1.034807286e-71",
+        "exchanged_pair_integral_abs": "5.498427597e-72",
+        "total_abs": "1.528145845e-71",
+        "closed_loop_on_curve_abs": "2.069614572e-71",
+        "trapezoid_N800_vs_N1600_fixed_and_pair": "7.48791829e-72",
         "min_root_separation": "0.6322035305",
-        "holonomy_exp_closed_loop_minus_1_abs": "5.34552942e-51"
+        "holonomy_exp_closed_loop_minus_1_abs": "1.811135816e-71"
       },
       {
         "z_k": "(0.118985946789770582080300362785 + 1.05364074271210914502945935065j)",
@@ -204,13 +201,13 @@
           1
         ],
         "is_transposition": true,
-        "fixed_sheet_integral_abs": "1.533489068e-51",
-        "exchanged_pair_integral_abs": "1.900233196e-51",
-        "total_abs": "2.88010352e-51",
-        "closed_loop_on_curve_abs": "3.066978136e-51",
-        "trapezoid_N800_vs_N1600_fixed_and_pair": "9.690816226e-52",
+        "fixed_sheet_integral_abs": "7.50536154e-72",
+        "exchanged_pair_integral_abs": "6.533330819e-72",
+        "total_abs": "7.987968424e-72",
+        "closed_loop_on_curve_abs": "1.501072308e-71",
+        "trapezoid_N800_vs_N1600_fixed_and_pair": "5.934853034e-72",
         "min_root_separation": "0.6322035305",
-        "holonomy_exp_closed_loop_minus_1_abs": "2.67276471e-51"
+        "holonomy_exp_closed_loop_minus_1_abs": "1.811135816e-71"
       }
     ],
     "verdict": "NEGATIVE, scope (b): the framework's abelian connection A⁰ = λ_SW has trivial holonomy around every ramification point and a trivial push-down, so it is not the twist; candidate C3 is dead and C3′ (external exponent μ with e^{2πiμ} = −q₀²) is the survivor. Combined with UntwistedMonodromyPrune (finite-order eigenvalues are never > 1), no framework geometry in the corpus produces the deformation 1 ↦ q₀ — it is an input."

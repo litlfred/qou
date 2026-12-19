@@ -131,22 +131,21 @@ The genuine group-algebra projectors, over an `R`-linear representation `ρ` of
 
 section Normalized
 
-variable {R : Type*} [Field R] [CharZero R]
+variable {R : Type*} [CommRing R] [Invertible (6 : R)]
 variable {V : Type*} [AddCommGroup V] [Module R V]
 variable (ρ : Representation R (Equiv.Perm (Fin 3)) V) (v : V)
 
 /-- The trivial-isotype (symmetric) projector `π_Sym = (1/6) Σ_σ σ`. -/
-noncomputable def piSym : V := (6⁻¹ : R) • ∑ σ : Equiv.Perm (Fin 3), ρ σ v
+def piSym : V := ⅟(6 : R) • ∑ σ : Equiv.Perm (Fin 3), ρ σ v
 
 /-- The sign-isotype (alternating) projector `π_Alt = (1/6) Σ_σ sgn(σ)·σ`. -/
-noncomputable def piAlt : V :=
-  (6⁻¹ : R) • ∑ σ : Equiv.Perm (Fin 3), ((Equiv.Perm.sign σ : ℤ) : R) • ρ σ v
+def piAlt : V :=
+  ⅟(6 : R) • ∑ σ : Equiv.Perm (Fin 3), ((Equiv.Perm.sign σ : ℤ) : R) • ρ σ v
 
 /-- The standard-isotype projector `π_Std = 1 − π_Sym − π_Alt`. -/
-noncomputable def piStd : V := v - piSym ρ v - piAlt ρ v
+def piStd : V := v - piSym ρ v - piAlt ρ v
 
 -- Ref: [fulton-harris1991] §2 (trivial-isotype projector on the sign representation)
-omit [CharZero R] in
 /-- **`π_Sym(t) = 0`** for a totally antisymmetric tensor `ρ σ v = sgn(σ)·v`. -/
 theorem piSym_eq_zero
     (hsgn : ∀ σ : Equiv.Perm (Fin 3), ρ σ v = ((Equiv.Perm.sign σ : ℤ) : R) • v) :
@@ -161,9 +160,11 @@ theorem piAlt_eq_self
     piAlt ρ v = v := by
   unfold piAlt
   have h6 : Fintype.card (Equiv.Perm (Fin 3)) = 6 := by decide
+  have hinv6 : ⅟(6 : R) * ((6 : ℕ) : R) = 1 := by
+    simp [invOf_mul_self (6 : R)]
   simp_rw [hsgn, smul_smul, sign_mul_self_cast R, one_smul]
   rw [Finset.sum_const, Finset.card_univ, h6, ← Nat.cast_smul_eq_nsmul R, smul_smul,
-    show (6⁻¹ : R) * ((6 : ℕ) : R) = 1 by norm_num, one_smul]
+    hinv6, one_smul]
 
 /-- **`π_Std(t) = 0`** for a totally antisymmetric tensor `ρ σ v = sgn(σ)·v`:
 `t − 0 − t = 0`. -/
