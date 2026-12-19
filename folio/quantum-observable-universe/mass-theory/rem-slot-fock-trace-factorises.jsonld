@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-slot-fock-trace-factorises",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:slot-fock-trace-factorises",
+  "kind": "remark",
+  "title": "The slot levels are tensor factors of the slot's state space",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-mtower-assumed-principles",
+    "papers/quantum-observable-universe/blocks/def-fundamental-object"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-mtower-assumed-principles",
+  "tags": [
+    "mass-tower",
+    "extensivity",
+    "exclusion",
+    "vacuum-algebra"
+  ],
+  "leanRef": "qou:SlotFockTrace.cost_eq_sum",
+  "text": "rem-slot-fock-trace-factorises.md",
+  "provenance": "authored"
+}

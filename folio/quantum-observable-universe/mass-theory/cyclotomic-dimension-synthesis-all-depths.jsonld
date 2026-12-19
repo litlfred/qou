@@ -14,7 +14,11 @@
   "kind": "conjecture",
   "title": "Cyclotomic dimension synthesis at every depth: $(K - 3)/2$ for $n$ odd, $(K - 1)/2$ for $n$ even",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-cyclotomic-depth3-dimension-synthesis"
+    "papers/quantum-observable-universe/blocks/conj-cyclotomic-depth3-dimension-synthesis",
+    "papers/quantum-observable-universe/blocks/prop-cyclotomic-dimension-upper-bound"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cyclotomic-dimension-synthesis-all-depths-sketch"
   ],
   "cites": [
     "references/bloch2000",

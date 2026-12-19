@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
   "leanRef": "qou:QOU.Nuclear.CKMWebPortCapAndModeSum.ckm_discharges_three_strand_port_cap",
+  "leanVerified": true,
   "text": "ckm-web-port-cap-and-mode-sum-proof.md",
   "leanSource": "ckm-web-port-cap-and-mode-sum-proof.lean",
   "provenance": "authored"
