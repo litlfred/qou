@@ -20,6 +20,7 @@ export default chapter({
       renamedFrom: ["sec:measurement-observation-intro"],
       blocks: [
         "measurement-observation-intro",
+        "measurement-observation-chapter-thread",
         "bundle-observation-intro",
         "quarks-borromean-picture",
         "bundle-initial-conditions",

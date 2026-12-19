@@ -1,0 +1,10 @@
+== M1 a=1/a0
+  H2: omega  4165.7 cm-1 (obs 4401.21) miss +5.7 % FAIL | x 0.02868 (obs 0.02757) miss -3.9 % PASS | depth n = 32.9
+  C3 H2 D2(0)/(E1-E0): pred -0.06085 obs -0.05655 miss -7.1 % PASS
+  OH: omega  3116.5 cm-1 (obs 3737.76) miss +19.9 % FAIL | x 0.02037 (obs 0.02271) miss +11.5 % FAIL | depth n = 47.1
+  C4 D2O/H2O nu3: harmonic 0.73278 corrected 0.74125 obs 0.74222 miss +0.131 % PASS
+== M2 a=2/a0
+  H2: omega  8331.4 cm-1 (obs 4401.21) miss -47.2 % FAIL | x 0.05736 (obs 0.02757) miss -51.9 % FAIL | depth n = 15.4
+  C3 H2 D2(0)/(E1-E0): pred -0.12958 obs -0.05655 miss -56.4 % FAIL
+  OH: omega  6232.9 cm-1 (obs 3737.76) miss -40.0 % FAIL | x 0.04075 (obs 0.02271) miss -44.3 % FAIL | depth n = 22.5
+  C4 D2O/H2O nu3: harmonic 0.73278 corrected 0.75047 obs 0.74222 miss -1.099 % FAIL

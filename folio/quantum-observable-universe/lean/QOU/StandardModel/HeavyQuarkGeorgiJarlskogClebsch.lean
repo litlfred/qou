@@ -313,10 +313,18 @@ class HeavyQuarkGeorgiJarlskogBridgeClass (R : Type*) [CommRing R]
   top_gauge_yukawa_eq : yt = gU
   /-- Rank-1 `5̄` third-generation bottom–tau boundary equality `y_b(M_U) = y_τ(M_U)`. -/
   bottom_tau_eq : yb = ytau
-  /-- Trace-free `B - L` Georgi–Jarlskog adjoint-`45` generation-2 Clebsch ratio `y_μ(M_R) = 3 y_s(M_R)`. -/
+  /-- Trace-free `B - L` Georgi–Jarlskog adjoint-`45` generation-2 Clebsch ratio `y_μ(M_R) = 3 y_s(M_R)`.
+  This is the leading-order Clebsch. In the Georgi–Jarlskog `1–2` texture
+  `M_d = [[0, A], [A, B]]`, `M_e = [[0, A], [A, -3B]]` the exact ratio is
+  `(3 + √(9 + 4ε²)) / (1 + √(1 + 4ε²)) = 3 - 8ε²/3 + O(ε⁴)` with `ε = A/B`, so it equals `3` only at
+  `ε = 0`, where the first generation is massless
+  (`computations/standard_model/flavour_residual_symmetry_bring_probe.py`, test T4). -/
   muon_three_strange_eq : ymu = 3 * ys
-  /-- Determinant-reciprocal generation-1 Clebsch ratio `y_d(M_R) = 3 y_e(M_R)`. -/
-  down_three_electron_eq : yd = 3 * ye
+  /-- Determinant reciprocity of the `1–2` texture, `y_μ y_e = y_s y_d`: the two `2 × 2` blocks have
+  equal determinant `-A²`. It holds exactly for every `ε` (test T4). Together with
+  `muon_three_strange_eq` it gives `y_d = 3 y_e` (`HeavyQuarkGeorgiJarlskogBridgeClass.down_three_electron`),
+  so that ratio is not a separate premise. -/
+  determinant_reciprocity : ymu * ye = ys * yd
   /-- Bilinear `10 × 10` quadratic charm step `y_b² y_c = c_10 y_s² y_t`. -/
   charm_quadratic_step : yb ^ 2 * yc = c10 * ys ^ 2 * yt
 
@@ -327,16 +335,28 @@ theorem heavyQuarkBridge_derived_identities {R : Type*} [CommRing R]
     ymu * ye = ys * yd ∧
       ytau * ymu * ye = yb * ys * yd ∧
       9 * ytau ^ 2 * yc = c10 * ymu ^ 2 * gU := by
-  have h1 : ymu * ye = ys * yd := by
-    rw [hb.muon_three_strange_eq, hb.down_three_electron_eq]; ring
+  have h1 : ymu * ye = ys * yd := hb.determinant_reciprocity
   have h2 : ytau * ymu * ye = yb * ys * yd := by
-    rw [hb.bottom_tau_eq, hb.muon_three_strange_eq, hb.down_three_electron_eq]; ring
+    linear_combination ytau * h1 - ys * yd * hb.bottom_tau_eq
   have h3 : 9 * ytau ^ 2 * yc = c10 * ymu ^ 2 * gU := by
     have hs := hb.charm_quadratic_step
     rw [hb.bottom_tau_eq, hb.top_gauge_yukawa_eq] at hs
     rw [hb.muon_three_strange_eq]
     linear_combination 9 * hs
   exact ⟨h1, h2, h3⟩
+
+/-- The generation-1 Clebsch `y_d = 3 y_e` follows from the bridge class over a domain with
+`y_s ≠ 0`: `3 y_s y_e = y_μ y_e = y_s y_d`, then cancel `y_s`. -/
+theorem HeavyQuarkGeorgiJarlskogBridgeClass.down_three_electron {R : Type*} [CommRing R] [IsDomain R]
+    {gU c10 yt yc yb ys yd ytau ymu ye : R}
+    (hb : HeavyQuarkGeorgiJarlskogBridgeClass R gU c10 yt yc yb ys yd ytau ymu ye)
+    (hs : ys ≠ 0) : yd = 3 * ye := by
+  have h := hb.determinant_reciprocity
+  rw [hb.muon_three_strange_eq] at h
+  have h' : ys * (yd - 3 * ye) = 0 := by linear_combination -h
+  rcases mul_eq_zero.mp h' with h0 | h0
+  · exact absurd h0 hs
+  · linear_combination h0
 
 /-- Non-vacuous rational consistency witness for `HeavyQuarkGeorgiJarlskogBridgeClass` over `ℚ`
 with strictly positive, pairwise distinct generation Yukawas. -/
@@ -353,7 +373,7 @@ theorem heavyQuarkGeorgiJarlskogBridge_consistent :
     top_gauge_yukawa_eq := by norm_num
     bottom_tau_eq := by norm_num
     muon_three_strange_eq := by norm_num
-    down_three_electron_eq := by norm_num
+    determinant_reciprocity := by norm_num
     charm_quadratic_step := by norm_num
   }
 
