@@ -1,12 +1,11 @@
 ---
 # qou-507c
-$schema: bean/1.0.0
 title: 'NS follow-up: re-derive or re-scope the NS singularity chain after item 3 retraction'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-10-12T20:08:02Z
-updated_at: 2026-11-29T10:26:00Z
+updated_at: 2026-12-19T17:11:35Z
 parent: qou-vo9t
 ---
 
@@ -58,3 +57,7 @@ State on main: PR #7982 merged 2026-11-15 (NS(A) = global Euler class, consumers
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-19 17:12Z — claimed by thread 'Build a screened start for neutral atoms' (cmsg_011bkBLBMGfXd4kzKFRJBWKu8w2Yv1KU8pRUdoJknV84hE), on the coordinator's next-bean note. Plan: verify on main that every block listed above (incl. motivic-perpetual-obstruction and ns-singularity-descartes-interpretation) no longer asserts NS-singularity, fix any leftover, and frame completion for the owner (open dynamical question stays in qou-ocof).
