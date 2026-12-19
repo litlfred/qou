@@ -232,6 +232,7 @@ export default chapter({
         "hoefsmit-binding-amplitude-pion-reading",
         "meson-qcg-fusion-identity-mass-reading",
         "meson-em-sinh-ratio-reading",
+        "figure-eight-muon-anchor-reading",
       ],
     }),
 
@@ -267,6 +268,7 @@ export default chapter({
         "three-generations-even-ladder-proof",
         "lepton-boson-strand-label",
         "hoefsmit-ew-cell-content-context",
+        "hoefsmit-ew-cell-content-table1-data",
         "self-dual-higgs-real-volume",
         "self-dual-higgs-real-volume-reading",
         "self-dual-higgs-real-volume-proof",
@@ -303,6 +305,8 @@ export default chapter({
         "g-action-on-substrate-table1-data",
         "g-action-on-substrate-table2-data",
         "unmapped-torus-knots",
+        "qem-cartan-line-projection",
+        "qem-cartan-line-projection-proof",
       ],
     }),
 

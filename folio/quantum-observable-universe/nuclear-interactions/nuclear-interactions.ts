@@ -465,6 +465,8 @@ export default chapter({
         "alpha-halo-simplicial-droplet-slopes-intro",
         "alpha-cluster-dumbbell-and-halo-geometry",
         "alpha-cluster-dumbbell-and-halo-geometry-proof",
+        "tetrahedral-simplicial-network-saturation",
+        "tetrahedral-simplicial-network-saturation-proof",
         "simplicial-jm4-topological-regime-boundary",
         "simplicial-jm4-topological-regime-boundary-proof",
         "droplet-isobaric-and-davies-nix-slope-laws",
