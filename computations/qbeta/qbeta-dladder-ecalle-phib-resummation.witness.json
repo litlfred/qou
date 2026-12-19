@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T12:47:28.132546+00:00",
-  "commitSha": "82e778909752e4aef42f5da3a126b3d1caf03b2e",
+  "computedAt": "2026-12-19T13:09:21.201528+00:00",
+  "commitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "assertions": [
     {
       "name": "exact_dk_reproduced",
@@ -41,8 +41,8 @@
   "durationMs": 13,
   "computation": "qbeta-dladder-ecalle-phib-resummation",
   "scriptFile": "qbeta_dladder_ecalle_phib_resummation.py",
-  "scriptHash": "5b81a3dd08af",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "1ef4568547d9",
+  "scriptCommitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

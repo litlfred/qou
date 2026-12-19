@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """qbeta_c3_phib_finite_b_volume_correction_probe.py
 
+Scope (2026-12-19, owner card "Re-scope with a note"): the target this probe
+chases, a sign flip of S = c_3 + Vol(4_1) between the muon and proton pins,
+came from retired c_3 values (-0.0395 proton, +0.0097 muon). From the live
+extraction (`qbeta_utils.s_leak_targets`, CODATA-2022 inputs) S is about +0.269
+(proton) and +0.319 (muon): the same sign at both pins, and each within the
+extraction's 1-sigma of about 0.79, so S is not resolved from zero. The prose
+below describes the flip as given; read the results as a recorded negative.
+
 Independent pursuit (owner-directed) of the ε(q₀) decay projection via the
 **Φ_b state-integral saddle**: "the state-integral saddle gives the exact u(q₀)
 map (the wall)." Builds on the merged #3600/#3636 thread (c₃ bar-odd S = the

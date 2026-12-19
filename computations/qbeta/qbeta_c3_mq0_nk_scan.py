@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """qbeta_c3_mq0_nk_scan.py — the discrete (color N, winding k) menu scan.
 
+Scope (2026-12-19, owner card "Re-scope with a note"): the target this probe
+chases, a sign flip of S = c_3 + Vol(4_1) between the muon and proton pins,
+came from retired c_3 values (-0.0395 proton, +0.0097 muon). From the live
+extraction (`qbeta_utils.s_leak_targets`, CODATA-2022 inputs) S is about +0.269
+(proton) and +0.319 (muon): the same sign at both pins, and each within the
+extraction's 1-sigma of about 0.79, so S is not resolved from zero. The prose
+below describes the flip as given; read the results as a recorded negative.
+
 Executes the deferred "Next compute" of the m(q₀) unified-boundary memo
 (PR #3660, docs/scope/2026-07-12-mq0-unified-boundary-selection.md §5):
 implement the BRANCH-TRACKED complex volume 𝔙(u) = Vol(u) + i·CS(u) for the

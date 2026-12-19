@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+combinatorial",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T12:46:10.206893+00:00",
-  "commitSha": "82e778909752e4aef42f5da3a126b3d1caf03b2e",
+  "computedAt": "2026-12-19T13:09:36.105422+00:00",
+  "commitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "assertions": [
     {
       "name": "frobenius_distinct_odd_eq_self_conjugate",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1893,
+  "durationMs": 1841,
   "computation": "qbeta-c3-barodd-tetraplectic-reduction",
   "scriptFile": "qbeta_c3_barodd_tetraplectic_reduction_probe.py",
-  "scriptHash": "cb9f03484f2a",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "d5c8b0c6c309",
+  "scriptCommitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

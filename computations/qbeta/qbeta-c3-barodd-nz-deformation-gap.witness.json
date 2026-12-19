@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T12:42:22.877830+00:00",
-  "commitSha": "82e778909752e4aef42f5da3a126b3d1caf03b2e",
+  "computedAt": "2026-12-19T13:09:32.988686+00:00",
+  "commitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "assertions": [
     {
       "name": "vol_4_1_eq_2_cl2_pi3",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 11,
   "computation": "qbeta-c3-barodd-nz-deformation-gap",
   "scriptFile": "qbeta_c3_barodd_nz_deformation_probe.py",
-  "scriptHash": "ea2a328ef7ba",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "d415e6c26a65",
+  "scriptCommitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

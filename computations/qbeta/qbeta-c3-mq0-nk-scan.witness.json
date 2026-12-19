@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T12:44:03.966975+00:00",
-  "commitSha": "82e778909752e4aef42f5da3a126b3d1caf03b2e",
+  "computedAt": "2026-12-19T13:07:08.136261+00:00",
+  "commitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "assertions": [
     {
       "name": "v1_complete_recovers_vol_4_1",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 100488,
+  "durationMs": 105259,
   "computation": "qbeta-c3-mq0-nk-scan",
   "scriptFile": "qbeta_c3_mq0_nk_scan.py",
-  "scriptHash": "262df302330e",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "6fcc393eb574",
+  "scriptCommitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

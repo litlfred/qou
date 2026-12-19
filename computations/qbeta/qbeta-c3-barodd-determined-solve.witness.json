@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T12:45:25.936513+00:00",
-  "commitSha": "82e778909752e4aef42f5da3a126b3d1caf03b2e",
+  "computedAt": "2026-12-19T13:08:14.606883+00:00",
+  "commitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "assertions": [
     {
       "name": "d_ladder_form_holds",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 17,
+  "durationMs": 12,
   "computation": "qbeta-c3-barodd-determined-solve",
   "scriptFile": "qbeta_c3_barodd_determined_solve_probe.py",
-  "scriptHash": "e1b74a60946d",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "7f2eee8505b2",
+  "scriptCommitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

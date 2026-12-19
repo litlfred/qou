@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-19T12:45:38.488509+00:00",
-  "commitSha": "82e778909752e4aef42f5da3a126b3d1caf03b2e",
+  "computedAt": "2026-12-19T13:09:31.997251+00:00",
+  "commitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "assertions": [
     {
       "name": "two_variable_form_holds_all_valid_orders",
@@ -27,8 +27,8 @@
   "durationMs": 12,
   "computation": "qbeta-barodd-d-ladder-ord17",
   "scriptFile": "qbeta_barodd_d_ladder_ord17_probe.py",
-  "scriptHash": "4409f7f9550e",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "943e170898a4",
+  "scriptCommitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,

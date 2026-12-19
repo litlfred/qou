@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """qbeta_dladder_ecalle_phib_resummation.py
 
+Scope (2026-12-19, owner card "Re-scope with a note"): the target this probe
+chases, a sign flip of S = c_3 + Vol(4_1) between the muon and proton pins,
+came from retired c_3 values (-0.0395 proton, +0.0097 muon). From the live
+extraction (`qbeta_utils.s_leak_targets`, CODATA-2022 inputs) S is about +0.269
+(proton) and +0.319 (muon): the same sign at both pins, and each within the
+extraction's 1-sigma of about 0.79, so S is not resolved from zero. The prose
+below describes the flip as given; read the results as a recorded negative.
+
 Écalle acceleration ⟺ Φ_b state-integral resummation of the bar-odd Q_β
 D-ladder — the single UNOWNED odd-channel item of the 1ppQ path reassessment
 (docs/audits/2026-07-17-1ppq-path-reassessment.md §2).

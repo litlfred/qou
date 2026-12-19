@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T12:41:07.230024+00:00",
-  "commitSha": "82e778909752e4aef42f5da3a126b3d1caf03b2e",
+  "computedAt": "2026-12-19T13:08:15.514547+00:00",
+  "commitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "assertions": [
     {
       "name": "S_equals_h_times_D_signflip_in_D",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "qbeta-c3-state-integral-ladder-bridge",
   "scriptFile": "qbeta_c3_state_integral_ladder_bridge_probe.py",
-  "scriptHash": "5c7c957ab7a2",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "e12b704e5f41",
+  "scriptCommitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
