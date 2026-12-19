@@ -21,3 +21,4 @@ Bound and W*-invariance proved in Lean; ACCURACY note added.
 Not found in Lean on main: no bound on the neutron R(1) under the weak vertex. Stays open.
 
 ## 2026-12-19T18:06Z — claimed (thread "Finish mixing and electroweak PRs")
+Done on branch claude/sbgk-weak-vertex-count-bound-2026-12-19 (f7f3a2001a): `QOU/Nuclear/WeakVertexCountingBound.lean`, sorry-free, shadow sweep green. It proves `8·C(N,j) ≤ 3·2^N` for N ≥ 3 and all j (equality at (3,1), (3,2), (4,2)), so the q=1 counting 2·C(N,j)/2^N ≤ 3/4. Not done: the per-word values (T(3,5)V³ → 0, e⁻V³ → 1/4, W* loop → 3/4, nucleon⊔electron → 3/32) and W*-invariance. The PREREG/results dir "neutron-weak-vertex/" is NOT on main (it came from a batch PR closed unmerged), so those values are unverified here. ACCURACY note not added. PR waits on the owner card (math PR rule).
