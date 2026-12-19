@@ -39,5 +39,12 @@
       "words_agree": 30,
       "words": 30
     }
-  ]
+  ],
+  "scriptFile": "flag_graph_gs_check.py",
+  "scriptHash": "10be076ad2b9",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "commitSha": "acd4054ca834579b71efc749a4d8c8ad5436dac1",
+  "engine": "python",
+  "computedAt": "2026-12-19T13:40:12.510491+00:00",
+  "durationMs": 0
 }
