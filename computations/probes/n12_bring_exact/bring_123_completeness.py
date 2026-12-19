@@ -49,12 +49,12 @@ def run(name, eqs, p, par=True):
       subprocess.run(['msolve', '-t', '4'] + (['-P', '1'] if (par and p == 0) else []) + ['-f', fn, '-o', f'{W}/{name}.out'], check=True)
     s = open(f'{W}/{name}.out').read()
     if s.strip().startswith('[-1]'):
-        return {'empty': True, 'sec': round(time.time() - t0, 1)}
+        return {'empty': True, 'sec': f'{time.time() - t0:.1f}'}
     if s.strip().startswith('[1,'):
         raise RuntimeError(f'{name}: msolve reports positive dimension')
     d = load(f'{W}/{name}.out')
     body = d[1][5][1]
-    return {'empty': False, 'ideal_degree_with_mult': d[1][2], 'distinct': body[0][0], 'sec': round(time.time() - t0, 1),
+    return {'empty': False, 'ideal_degree_with_mult': d[1][2], 'distinct': body[0][0], 'sec': f'{time.time() - t0:.1f}',
             'names': d[1][3], 'body': body}
 res = {}
 r_all = run('ch1_all_Q', system(*CH1, 'all'), 0)
@@ -127,6 +127,7 @@ res['C3_eigen_pairs_solve_system_exactly'] = ok
 res['C3_eigen_pairs_avoid_chart1_exclusions'] = nonexcl
 # C4 numerical classification of the chart-1 roots
 import numpy as np
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 flint.ctx.prec = 400
 E = flint.fmpz_poly(r_all['body'][0][1]); D = r_all['body'][1][1]
 names = r_all['names']; params = r_all['body'][2]
@@ -184,5 +185,5 @@ res['pass'] = (r_all['distinct'] == 174 and r_33['distinct'] == 150 and r_all2['
                and res['C2_all_empty'] and len(pairs) == 24 and ok and nonexcl and neig == 24 and n33 == 150)
 res['conclusion'] = ('the {1,2,3} canonical divisors of Bring are exactly the 24 C5-eigendifferentials; '
                      'there are 75 canonical divisors of profile {3,3}') if res['pass'] else 'see fields'
-json.dump(res, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bring-123-completeness.witness.json'), 'w'), indent=1, default=str)
+json.dump(q0_stamped(res, "independent", 'exact algebra on the Bring curve (sympy/flint); reads no q0'), open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bring-123-completeness.witness.json'), 'w'), indent=1, default=str)
 print(json.dumps(res, indent=1, default=str))

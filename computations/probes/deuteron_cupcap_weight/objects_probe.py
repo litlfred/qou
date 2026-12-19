@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import sympy as sp
 from mpmath import mp
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 REPO = Path(__file__).resolve().parents[3]
 S = json.loads((REPO / "computations/gg-hadron-datum-table.witness.json").read_text())["data"]["q0_summary"]
 R = sp.Rational
@@ -35,5 +36,5 @@ for k, v in units.items():
 C = {"1/2": R(1, 2), "z_D": q ** 3 / (q ** 2 + 1), "1/4": R(1, 4), "1/q": 1 / q, "y2": y2}
 for k, v in C.items():
     B = v * E0 * L; out["C"][k] = {"share": nstr(v, 10), "B_MeV": nstr(B, 10), "err_pct": nstr((B - AME) / AME * 100, 6)}
-Path(__file__).with_suffix(".out.json").write_text(json.dumps(out, indent=1))
-print(json.dumps(out, indent=1))
+Path(__file__).with_suffix(".out.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
