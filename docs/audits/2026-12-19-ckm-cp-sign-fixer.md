@@ -140,7 +140,7 @@ U1–U3 multiply a sector's hops by one number, so `c^u ∝ y^d` and `J = 0` by
 `plaquette_zero_on_bring_clebsches`. For U4, the charge-`d` part of `W ⊗ W` is three-dimensional.
 The hop pairs are `4 : (1, 1)`, `5 : (2, −1)` (orthogonal to the `4` in `Sym² W`,
 `five_orthogonal_to_four`) and `3, 3' : (0, 1)` (antisymmetric, no `1 → 2` hop). These were checked
-at 40 digits with character projectors in
+in exact arithmetic (in `Q(ζ₅)`) with character projectors in
 `computations/probes/ckm_cp_sign_fixer/a5_charge_d_hops.py`. A coupling `4 + t·5` has hops
 `(1 + 2t, 1 − t)`, and `A = 3 λ μ (t_u − t_d)` (`kappa_A_of_five_content`). The plaquette is
 non-zero for up in `5` and down in `4`: `172368` and `−15458688` at two integer points
@@ -150,6 +150,41 @@ Narrowing: the second ingredient must be a difference in `5`-content between the
 couplings (equivalently, in the modular reading, different representations from different
 weights). Nothing in the corpus supplies it yet. At small hops the sign of `J` is then
 `sign(r λ)·sign(t_u − t_d)·sign(B)`; `κ` follows once `t_u − t_d` is fixed.
+
+## Addendum 4: modular weights on Bring (preregistered, commit 896ffe703; scope a)
+
+**What the corpus has.**
+- No block assigns a modular weight or level to any quark field.
+- The only modular structure is the uniformisation: Bring is the compactification of
+  `H / H₄(5)`, the level-5 congruence subgroup of the Hecke group `H₄ = (2, 4, ∞)`, with 24
+  cusps at the face centres (`brings-realisations`, \cite{kattan2024}).
+- Feruglio's `Γ₅ ≅ A₅` acts on `X(5)`, a different curve (genus 0, 12 cusps).
+
+**What the modular structure on Bring offers.** The holomorphic Lefschetz formula (the
+Chevalley–Weil method for modular forms, \cite{candelori2018-chevalley-weil}) was run exactly in
+`computations/probes/ckm_cp_sign_fixer/bring_modular_forms_a5_content.py`, using the fixed-point
+data of the `{5,4}` map. The class sums are in Lean (`s2_five_content` … `s4_three_content`).
+
+| space | dimension | `A₅`-content |
+|---|---|---|
+| `S₂ = H^{1,0}` (weight-2 cusp forms) | 4 | `4` |
+| `M₂` (weight-2 forms) | 27 | `1 + 2·3 + 2·3' + 4 + 2·5` |
+| `S₄` (weight-4 cusp forms) | 33 | `3 + 3' + 3·4 + 3·5` |
+
+The `S₂` row reproduces `H^{1,0} = W`, which calibrates the method.
+
+**Narrowing.**
+- The coupling the corpus uses, the cubic on `H^{1,0}`, is the weight-2 cusp part. It is pure `4`,
+  so `t = 0`.
+- A `5` is available from weight-2 Eisenstein series and from weight-4 cusp forms. So
+  different modular weights in the two sectors are permitted by Bring's modular structure, and
+  would give `t_u ≠ t_d`.
+- Two things are not supplied:
+  1. No weight is assigned to any field. Assigning one would be a new premise, which is out of
+     scope here.
+  2. The size of `t` is a ratio of form values at the modulus, which no symmetry fixes.
+
+**Verdict:** permitted, not fixed.
 
 ## Owner questions
 

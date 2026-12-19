@@ -294,4 +294,48 @@ theorem plaquette_five_vs_four_int :
       -15458688 := by
   constructor <;> rfl
 
+/-! ## Modular forms on Bring carry `5`s (addendum 4, preregistered; scope a)
+
+Bring's surface is the compactification of `H / H₄(5)` (Hecke group `H₄ = (2, 4, ∞)`, 24 cusps).
+The holomorphic Lefschetz formula, run exactly in
+`computations/probes/ckm_cp_sign_fixer/bring_modular_forms_a5_content.py`, gives the traces of the
+`A₅` classes `e, (12)(34), (123), 5A, 5B` (sizes `1, 15, 20, 12, 12`):
+`S₂ = H⁰(K)` : `4, 0, 1, −1, −1`; `M₂ = H⁰(K(D))` : `27, −1, 0, 2, 2`;
+`S₄ = H⁰(K²(D))` : `33, 1, 0, −2, −2`. The lemmas below are the class sums against
+`χ₅ = 5, 1, −1, 0, 0` and `χ₄ = 4, 0, 1, −1, −1`: `S₂` has no `5` and one `4`; `M₂` has two `5`s;
+`S₄` has three `5`s and three `4`s. So the modular structure on Bring permits a `5` in a coupling
+(from weight 2 Eisenstein series or weight 4 cusp forms), but its size `t` is a ratio of form values
+at the modulus, which no symmetry fixes, and the corpus assigns no weights to quark fields. -/
+
+/-- `S₂ = H^{1,0}` has no `5`: `60 ⟨χ_{S₂}, χ₅⟩ = 0`. -/
+theorem s2_five_content : (1 * 4 * 5 + 15 * 0 * 1 + 20 * 1 * (-1) + 12 * (-1) * 0 +
+    12 * (-1) * 0 : ℤ) = 0 * 60 := by
+  norm_num
+
+/-- `S₂` has one `4`. -/
+theorem s2_four_content : (1 * 4 * 4 + 15 * 0 * 0 + 20 * 1 * 1 + 12 * (-1) * (-1) +
+    12 * (-1) * (-1) : ℤ) = 1 * 60 := by
+  norm_num
+
+/-- `M₂` has two `5`s. -/
+theorem m2_five_content : (1 * 27 * 5 + 15 * (-1) * 1 + 20 * 0 * (-1) + 12 * 2 * 0 +
+    12 * 2 * 0 : ℤ) = 2 * 60 := by
+  norm_num
+
+/-- `S₄` has three `5`s. -/
+theorem s4_five_content : (1 * 33 * 5 + 15 * 1 * 1 + 20 * 0 * (-1) + 12 * (-2) * 0 +
+    12 * (-2) * 0 : ℤ) = 3 * 60 := by
+  norm_num
+
+/-- `S₄` has three `4`s. -/
+theorem s4_four_content : (1 * 33 * 4 + 15 * 1 * 0 + 20 * 0 * 1 + 12 * (-2) * (-1) +
+    12 * (-2) * (-1) : ℤ) = 3 * 60 := by
+  norm_num
+
+/-- The golden-ratio parts cancel in the `3`-multiplicity of `S₄`: with `χ₃ = 3, −1, 0, φ, 1 − φ`,
+`60 ⟨χ_{S₄}, χ₃⟩ = 60` for every `φ`. -/
+theorem s4_three_content {R : Type*} [CommRing R] (φ : R) :
+    1 * 33 * 3 + 15 * 1 * (-1) + 20 * 0 * 0 + 12 * (-2) * φ + 12 * (-2) * (1 - φ) = (1 * 60 : R) := by
+  ring
+
 end QOU.StandardModel.CkmPhaseSignOrientationField
