@@ -89,3 +89,12 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+## Sweep 2026-12-19 (Get length from unit epsilon thread)
+
+Ran `computations/audits/pin_straddle_unguarded_audit.py` on current main. Stage 2 (measured mismatch) reports 2 modules / 2 artifacts; stage 1 shape candidates are 258 (high recall, unreviewed, not touched here). Both stage-2 hits checked by reading the consumer:
+
+- `atomic_mass_via_rho_k.py` -> `atomic-tr-m-mpfr-50dps.witness.json` (muon layer): NOT a live straddle. The consumer reads the proton layer (`atomic-tr-m-mpfr-50dps-proton.witness.json`, line 325) and explicitly skips both layers in its `atomic-tr-m-*` extension globs (lines 284, 365); the comment there records that this was the fix for the straddle. Detector false positive: a consumer that excludes the other layer by file name (tenth mechanism; the detector sees the muon-stamped file name in the glob scope).
+- `qbeta_singularity_type_probe.py` -> `qbeta-decay-sdp-extended-ck.witness.json`: a documented, owner-ruled straddle (`straddleNote`, ruling Q-AVTQ-1, bean qou-5wuz). All `c_k_extracted_*` payload entries are drained to null (qou-p77d), so no pin-dependent number is read from the muon stamp; the probe fails on the all-null payload by design. Not a new defect.
+
+Not established: whether the 258 shape candidates hide further symbolic-payload or consumer-guarded cases; this was not swept. No code changed. Bean stays todo.
