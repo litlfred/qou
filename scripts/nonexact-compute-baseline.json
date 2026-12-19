@@ -510,9 +510,6 @@
 "computations/canonical_tr_m_via_rust.py": {
 "precision": 2
 },
-"computations/canonical_trm_reference.py": {
-"precision": 2
-},
 "computations/casimir_jet_order_derivation.py": {
 "precision": 2
 },
@@ -5848,9 +5845,6 @@
 "computations/qbeta/qbeta_ck_sseries_exact_rational.py": {
 "precision": 1
 },
-"computations/qbeta/qbeta_ck_sseries_operator_match_probe.py": {
-"precision": 1
-},
 "computations/qbeta/qbeta_ck_truncation_bias_correction_probe.py": {
 "precision": 1
 },
@@ -6442,9 +6436,6 @@
 "precision": 1
 },
 "computations/qbeta/qbeta_sp2_diagonal_crossing_probe.py": {
-"rootfind": 1
-},
-"computations/qbeta/qbeta_sp2_n2_fractional_part_probe.py": {
 "rootfind": 1
 },
 "computations/qbeta/qbeta_staircase_ew_lives_in_the_tl_kernel_probe.py": {
