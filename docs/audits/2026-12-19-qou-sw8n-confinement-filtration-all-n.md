@@ -30,3 +30,31 @@ The bean was never told this result; its last entry (2026-12-15) still names the
 **Decision.** Claim C is recorded as scope (b) for all n ≥ 3 if K1–K3 pass and the argument above has no gap found in review. A failure of K1 refutes the argument as written. No outcome is preferred.
 
 **What it does not do.** No measured value. No mass, binding or content change. It does not decide which reading of J^• the paper should use; that is report F row 2's owner question, and this note narrows it, nothing more.
+
+## 3. Result
+
+`computations/audits/confinement_filtration_all_n_check.py`, run after the preregistration commit 5a1045350: **1092 checks, 0 failures** for n = 3..12, both conventions.
+
+- **K1** holds for all 2 × 248 partitions: non-negative integer coefficients summing to f^λ, palindromic under SYM.
+- **K2** holds at every n: gbDepth (n) = gbDepth (n−1, 1) = n, E((n)) = 0, and d_q((n−1,1)) − 1 runs from 1.01 (n = 3, SYM) to 20.7 (n = 12, FAKE) at q₀.
+- **K3** holds for every λ: d_q(λ) ≥ f^λ at q₀.
+
+Counts at q₀ (gbDepth strata against E groups):
+
+| n | p(n) | gbDepth strata | E groups, SYM | E groups, FAKE |
+|---|---|---|---|---|
+| 3 | 3 | 1 | 2 | 3 |
+| 6 | 11 | 3 | 6 | 11 |
+| 9 | 30 | 5 | 16 | 30 |
+| 12 | 77 | 7 | 40 | 77 |
+
+Under SYM the E groups are the transpose pairs (d_q(λ) = d_q(λ') for the symmetric q-integer), and under FAKE every partition is its own group at q₀.
+
+**Verdict on Claim C: holds, scope (b), for every n ≥ 3 and every q > 1.** The invariant is the coefficient structure in §2: the principal specialisation of a Schur function is a sum over tableaux with non-negative coefficients (Stanley, EC2, Prop. 7.19.11), so d_q(λ) ≥ f^λ, and E vanishes exactly on the one-dimensional representations, while gbDepth puts every hook at depth n. The computation confirms the coefficient structure for n ≤ 12; the argument does not depend on it beyond that.
+
+## 4. What this changes
+
+- The fourth reading of J^• (the confinement filtration) is now excluded **for all n**, by a proved invariant, not only at n = 2..7. All four readings of J^• fail to induce the gbDepth grading on the centre, each by a structural reason.
+- It does not settle which reading the paper uses. Report F row 2 still asks the owner to choose J^•; the bean's 2026-12-05 options (A)–(D) on the prose of `jet-prefix-gb-filtration.md` are unchanged.
+- The underlying word-depth → partition-depth bridge (`wpdb`, `qou-wjbd`, `qou-09e0`) remains an open conjecture, so per rule 13a the bean stays open.
+- No mass, binding, witness or content block is touched.
