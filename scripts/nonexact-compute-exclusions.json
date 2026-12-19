@@ -272,6 +272,10 @@
   },
   "computations/nuclear/dn2m_stage8_species_d_scored_probe.py": {
    "truncation": "Strutinsky truncation certificate (convergence in keV at the lightest nucleus), not a series cut chosen against data. Owner card tap 2026-12-19 11:39:48Z \"Retire old stages, keep c1bP ones\", PR #13543: kept because the stage-8 c1bP accuracy row reads it; the superseded stages are in fsh-guts (retired-probes/dn2m-deformed-oscillator)."
+  },
+  "computations/probes/hahn_exton_morita_connection/probe.py": {
+   "quadrature": "Numerical check of a cited published identity (Morita 2011, Thm 1, sec. 2.3): a direct contour sum of the p-Laplace integral against the two-term residue sum, agreeing to 1e-61; computes no paper value, no paper or Lean block depends on it (PR 13897, bean qou-dhdn).",
+   "precision": "60-digit mpmath check of the same identity and of the q-difference equation residuals; scope-(a) record, no paper value (PR 13897)."
   }
  },
  "rust": {
