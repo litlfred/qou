@@ -266,7 +266,24 @@ wrote "All" (read as D1–D4). Recorded in `docs/coordination/owner-rulings.md`.
   Kähler lattice `kd` is `oddDirac` for the even/odd form-degree bicone and anticommutes
   with the grade. Not covered: Woronowicz 3D and the spinor Reeb lift (wait on the
   spinor-lift ruling), and `LagrangianKZ.dirac` (weights only).
-- D3 and D4: preregistered and run separately; see the PR.
+- **D4 done (probe).** Preregistered in
+  `computations/probes/PREREGISTRATION_q_dirac_curvature_twist_defect.md` before the first run;
+  `computations/probes/q_dirac_curvature_twist_defect_probe.py`, exact arithmetic, all three
+  hypotheses pass. The full twist `Δ²` (the twist defect of `V^{⊗n}`) acts on the λ block of
+  `H_n(q)` by `t_λ = q^{2c_λ}` (n ≤ 5, q = 2 and 3/2; kernel dimensions `Σ (f^μ)²`), so
+  `[c_λ]_q² = (t_λ + t_λ⁻¹ − 2)/(q − q⁻¹)²`. **The compute scalar is a function of the twist
+  defect, not the twist defect itself.** It vanishes exactly on the blocks where the defect is the
+  identity, which matches `braidDirac_sq_eq_id_iff` (transparent pairs). The block scalar is the
+  classical Jucys–Murphy result (Dipper–James; Ram 1997); what is new here is only the stated
+  relation to the compute scalar. No compute row changes.
+- **D3 not started: blocked.** Deriving `l·s` as the `𝒟²` cross term needs the spinor lift of
+  `ι_ξ` (multiplier `m` in `C = −(q−1)m`, register N43(a)). Under the 2026-12-07 ruling, the
+  lift is derived from a q-Levi-Civita spin connection. That construction is still open (item 3
+  of `docs/audits/2026-12-07-spinor-module-categorical-dirac.md` §9, the q-Clifford action on
+  `SU_q(2)` spinors), and the 2026-12-18 ruling found that no bicovariant torsion-free
+  connection with `∇g = 0` exists. `dirac_sq` (D1) gives the cross-term weight
+  `q⁻¹(1−q⁻¹)`, whose ratio to the kinetic weight is `q − 1`. That is the premise's number,
+  but the operator identity `{∇, ι_ξ∇} ∝ l·s` on the radial module is not shown.
 
 Original options:
 
