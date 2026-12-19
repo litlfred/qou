@@ -10,7 +10,7 @@ import BraidKnotOctonion.QuantumGLCommutantEnd
 Bean `qou-gl343`. `finrank_hwSpace_le_numSYT` gives `dim HW_μ ≤ f^μ` for every dominant `μ`.
 This file proves equality, over a linearly ordered field at `q` not a root of unity.
 
-The argument is a squeeze. `range_jimbo_eq_commutant` (G3.4) and `finrank_range_jimbo` give
+The argument is a squeeze. `range_rhoGL_eq_commutant` (G3.4) and `finrank_range_jimbo` give
 `Σ_λ (f^λ)² = dim ρ(H) = dim B' ≤ Σ_μ (dim HW_μ)²`, where `λ` runs over partitions of `m+1`
 with at most `d` rows. `hstar_occWeights` gives the reverse inequality. Each term is bounded
 termwise, and the map `μ ↦ λ(μ)` from dominant occurring weights to such partitions is injective,
@@ -23,7 +23,7 @@ The isomorphism `HW_λ ≅ S_λ` of `H`-modules is not proved here.
 
 ## Base ring (§7c)
 
-A linearly ordered field `L` (strict ordered ring), inherited from `range_jimbo_eq_commutant`,
+A linearly ordered field `L` (strict ordered ring), inherited from `range_rhoGL_eq_commutant`,
 whose complete-reducibility step uses an anisotropic dot product. The any-field case is #7874.
 -/
 

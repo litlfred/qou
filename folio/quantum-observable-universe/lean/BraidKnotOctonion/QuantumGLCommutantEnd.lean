@@ -4,7 +4,7 @@ import BraidKnotOctonion.QuantumGLDominance
 /-!
 # The `U_q(gl_d)` commutant of the Jimbo image, on operators
 
-This is the operator form of `QuantumGLCommutant`. Everything is stated for
+This is the commutant (G3.4) on operators. Everything is stated for
 `Module.End L (Tensor L d (m + 1))`, the endomorphisms of `(L^d)^{⊗(m+1)}`, with the generators
 `raiseEnd`, `lowerEnd`, `cartanEnd`, `weightEnd` of `QuantumGLWeightsRing` and the Jimbo action
 `rhoGL`. No coordinate arrays appear.
