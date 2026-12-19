@@ -68,6 +68,7 @@ from ._witness_io import (  # re-exported, incl. private names that callers read
     _TAKEOVER_OVERRIDE_ENV as _TAKEOVER_OVERRIDE_ENV,
     _check_producer_takeover as _check_producer_takeover,
     _mpf_strict_json_default as _mpf_strict_json_default,
+    _setdefault_provenance as _setdefault_provenance,
     _strip_ephemeral_fields as _strip_ephemeral_fields,
     _top_level_data_keys as _top_level_data_keys,
     _witness_builder_json_default as _witness_builder_json_default,
@@ -1294,32 +1295,6 @@ def q0_stamped(payload, anchor="proton", reason=None):
         raise ValueError(f"unsupported anchor {anchor!r}")
     _setdefault_provenance(out, sys._getframe(1).f_code.co_filename)
     return out
-
-
-def _setdefault_provenance(out, caller_file):
-    """Fill the I14 provenance triple on a hand-rolled payload, never overwriting.
-
-    The I14 audit (``computations/audits/witness_provenance_audit.py``) requires
-    ``engine``, ``scriptFile`` and ``commitSha`` on every witness. A producer
-    that builds its dict by hand and writes it with ``json.dump`` gets none of
-    them, and ``q0_stamped`` is the one helper such producers already call at
-    the write site (224 of them in ``computations/``), so it is where the gap
-    closes for the whole class rather than producer by producer (bean
-    ``qou-7aum``).
-
-    Every field is ``setdefault``: a value the producer set itself wins, so a
-    specific ``engine`` such as ``"sympy 1.14.0"`` is never downgraded. Nothing
-    numeric is touched. When the caller is not a file on disk (``<stdin>``,
-    ``<string>``) only ``engine`` is filled, because there is no script to name.
-    """
-    out.setdefault("engine", "python")
-    if not caller_file or caller_file.startswith("<") or not os.path.isfile(caller_file):
-        return
-    out.setdefault("scriptFile", os.path.basename(caller_file))
-    out.setdefault("scriptHash", file_content_hash(caller_file))
-    sha = _git_head_sha()
-    if sha and sha != "unknown":
-        out.setdefault("commitSha", sha)
 
 
 # The public API of this module: what `from qou_substrate.witness import *`
