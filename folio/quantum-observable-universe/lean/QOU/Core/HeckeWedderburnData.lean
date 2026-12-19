@@ -1,6 +1,7 @@
 import QOU.Core.HeckeNormalFormBasis
 import QOU.BraidsAndKnots.SeminormalGeneral
 import HeckeTemperleyLieb.OcneanuWeight
+import BraidKnotOctonion.OcneanuMarkovTraceEveryZ
 
 /-!
 # Wedderburn data of `H_{n+1}(q)` from the seminormal form
@@ -22,7 +23,8 @@ it is `x_{μ,T} = Σ_v toPrim μ T v · (coefficient of T_v in x)` with
 * `seminormal`, `seminormal_word`: the algebra map `H_{n+1}(q) → End(K^{SYT μ})`, and its value
   on a braid word, computed letter by letter (`genWord`).
 * `redWord`, `ascends`: a computable word for each `v ∈ S_{n+1}` (descent-first), with a
-  certificate checked by `decide` for `n + 1 = 3, 4` (`redWord_ok3`, `redWord_ok4`); then
+  certificate proved for every `n` (`redWord_ok`, with `(n+1)²` steps) and checked by `decide`
+  for `n + 1 = 3, 4` (`redWord_ok3`, `redWord_ok4`); then
   `ev_redWord`: the word is `T_v`, and `expand`: every `x` is `Σ_v x_v T_v`.
 * `toPrim_spec`: for every braid word `l`, `Σ_v toPrim μ T v · nf(l)_v = (ρ_μ T_l)_{T,T}`, so
   the coordinates computed from the normal form are the seminormal diagonal entries.
@@ -159,6 +161,118 @@ theorem redWord_ok4 : RedWordOk 3 6 := by decide
 
 end Words
 
+/-! ## The word certificate for every `n`
+
+Each step of `redWord` strips a right descent, which removes exactly one inversion
+(`card_invs_lt`: at least one), and a permutation with no right descent is strictly
+increasing, hence the identity (`eq_one_of_no_desc`). So `(n+1)²` steps, more than the
+number of pairs, always suffice (`redWord_ok`). -/
+
+section General
+
+variable (n : ℕ)
+
+theorem endPerm_append (u : Equiv.Perm (Fin (n + 1))) (l₁ l₂ : List (Fin n)) :
+    endPerm n u (l₁ ++ l₂) = endPerm n (endPerm n u l₁) l₂ := by
+  induction l₁ generalizing u with
+  | nil => rfl
+  | cons i l ih => exact ih _
+
+theorem ascends_append (u : Equiv.Perm (Fin (n + 1))) (l₁ l₂ : List (Fin n)) :
+    ascends n u (l₁ ++ l₂) = (ascends n u l₁ && ascends n (endPerm n u l₁) l₂) := by
+  induction l₁ generalizing u with
+  | nil => simp [ascends, endPerm]
+  | cons i l ih => simp only [List.cons_append, ascends, ih, endPerm, Bool.and_assoc]
+
+/-- The inversions of `v`: pairs `a < b` with `v b < v a`. -/
+def invs (v : Equiv.Perm (Fin (n + 1))) : Finset (Fin (n + 1) × Fin (n + 1)) :=
+  Finset.univ.filter (fun p => p.1 < p.2 ∧ v p.2 < v p.1)
+
+variable {n}
+
+theorem s_lt_s (i : Fin n) (a b : Fin (n + 1)) (hab : a < b)
+    (h : ¬ (a = i.castSucc ∧ b = i.succ)) : s i a < s i b := by
+  simp only [s, Equiv.swap_apply_def]
+  simp only [Fin.ext_iff, Fin.lt_iff_val_lt_val, Fin.coe_castSucc, Fin.val_succ] at *
+  split_ifs <;> simp only [Fin.coe_castSucc, Fin.val_succ] at * <;> omega
+
+theorem s_apply_castSucc (i : Fin n) : s i i.castSucc = i.succ := by simp [s]
+
+theorem s_apply_succ (i : Fin n) : s i i.succ = i.castSucc := by simp [s]
+
+theorem mem_invs_adj (i : Fin n) (v : Equiv.Perm (Fin (n + 1))) (hd : desc i v) :
+    (i.castSucc, i.succ) ∈ invs n v := by
+  simp only [invs, Finset.mem_filter, Finset.mem_univ, true_and]
+  exact ⟨Fin.castSucc_lt_succ i, hd⟩
+
+theorem card_invs_lt (i : Fin n) (v : Equiv.Perm (Fin (n + 1))) (hd : desc i v) :
+    (invs n (v * s i)).card < (invs n v).card := by
+  let f : Fin (n + 1) × Fin (n + 1) ↪ Fin (n + 1) × Fin (n + 1) :=
+    (Equiv.prodCongr (s i) (s i)).toEmbedding
+  rw [← Finset.card_map f]
+  apply Finset.card_lt_card
+  rw [Finset.ssubset_iff_of_subset]
+  · refine ⟨(i.castSucc, i.succ), ?_, ?_⟩
+    · exact mem_invs_adj i v hd
+    · simp only [Finset.mem_map, invs, Finset.mem_filter, Finset.mem_univ, true_and, not_exists,
+        not_and]
+      rintro ⟨a, b⟩ ⟨hab, -⟩ he
+      simp only [f, Equiv.coe_toEmbedding, Equiv.prodCongr_apply, Prod.map, Prod.mk.injEq] at he
+      have ha : a = i.succ := (s i).injective (he.1.trans (s_apply_succ i).symm)
+      have hb : b = i.castSucc := (s i).injective (he.2.trans (s_apply_castSucc i).symm)
+      subst ha hb
+      exact absurd (lt_trans hab (Fin.castSucc_lt_succ i)) (lt_irrefl _)
+  · rintro p hp
+    simp only [Finset.mem_map, invs, Finset.mem_filter, Finset.mem_univ, true_and] at hp ⊢
+    obtain ⟨⟨a, b⟩, ⟨hab, hv⟩, rfl⟩ := hp
+    simp only [f, Equiv.coe_toEmbedding, Equiv.prodCongr_apply, Prod.map]
+    simp only [Equiv.Perm.mul_apply] at hv
+    refine ⟨s_lt_s i a b hab ?_, hv⟩
+    rintro ⟨rfl, rfl⟩
+    rw [s_apply_succ, s_apply_castSucc] at hv
+    exact absurd (lt_trans hv hd) (lt_irrefl _)
+
+theorem eq_one_of_no_desc (v : Equiv.Perm (Fin (n + 1))) (h : ∀ i : Fin n, ¬ desc i v) :
+    v = 1 := by
+  have hm : StrictMono v := by
+    rw [Fin.strictMono_iff_lt_succ]
+    intro i
+    exact lt_of_le_of_ne (not_lt.mp (h i))
+      (fun he => castSucc_ne_succ i (v.injective he))
+  have : (v : Fin (n + 1) → Fin (n + 1)) = id :=
+    (hm.range_inj strictMono_id).mp (by simp [Set.range_id])
+  ext x; simp [congrFun this x]
+
+theorem redWord_spec : ∀ (fuel : ℕ) (v : Equiv.Perm (Fin (n + 1))), (invs n v).card ≤ fuel →
+    ascends n 1 (redWord n fuel v) = true ∧ endPerm n 1 (redWord n fuel v) = v
+  | 0, v, hv => by
+    have : v = 1 := eq_one_of_no_desc v fun i hd => by
+      have := Finset.card_pos.mpr ⟨_, mem_invs_adj i v hd⟩; omega
+    subst this; exact ⟨rfl, rfl⟩
+  | fuel + 1, v, hv => by
+    simp only [redWord]
+    split
+    · next i hi =>
+      have hd : desc i v := by simpa using List.find?_some hi
+      obtain ⟨h1, h2⟩ := redWord_spec fuel (v * s i) (by
+        have := card_invs_lt i v hd; omega)
+      rw [ascends_append, endPerm_append, h1, h2]
+      refine ⟨?_, by simp [endPerm, mul_assoc, s_mul_self]⟩
+      simp only [ascends, Bool.true_and, Bool.and_true, Bool.not_eq_true', decide_eq_false_iff_not]
+      exact fun h => (desc_mul_s i v).mp h hd
+    · next hn =>
+      have : v = 1 := eq_one_of_no_desc v fun i hd => by
+        have := List.find?_eq_none.mp hn i (List.mem_finRange i); simp [hd] at this
+      subst this; exact ⟨rfl, rfl⟩
+
+/-- **The word certificate for every `n`.** -/
+theorem redWord_ok (n : ℕ) : RedWordOk n ((n + 1) ^ 2) := fun v =>
+  redWord_spec _ v (by
+    calc (invs n v).card ≤ (Finset.univ : Finset (Fin (n + 1) × Fin (n + 1))).card :=
+          Finset.card_le_card (Finset.filter_subset _ _)
+      _ = (n + 1) ^ 2 := by simp [sq])
+end General
+
 /-! ## Every element is a combination of the `T_v` -/
 
 section Expand
@@ -204,6 +318,11 @@ theorem toPrim_spec (hok : RedWordOk n fuel) (l : List (Fin n)) (T : SYT μ (n +
   rw [map_smul, LinearMap.smul_apply, Pi.smul_apply, smul_eq_mul, mul_comm, toPrim,
     seminormal_word]
 
+/-- `toPrim_spec` for every `n`, with the certified fuel `(n+1)²` (`redWord_ok`). -/
+theorem toPrim_spec_general (l : List (Fin n)) (T : SYT μ (n + 1)) :
+    ∑ v, toPrim D μ n ((n + 1) ^ 2) T v * nf (D.q - D.qi) l v = genWord D μ n l (vec K T) T :=
+  toPrim_spec D μ n _ (redWord_ok n) l T
+
 end Coord
 
 /-! ## Energies and the Gram matrix over `ℚ` -/
@@ -237,6 +356,24 @@ def ocneanuQ (q z : ℚ) (lam : YoungDiagram) : ℚ :=
 theorem ocneanuQ_eq (q z : ℚ) (lam : YoungDiagram) :
     ocneanuQ q z lam = QOU.SchurWeyl.ocneanuWeight q z lam :=
   (QOU.SchurWeyl.ocneanuWeight_eq_div q z lam).symm
+
+/-- **Convention D kills every shape with a third row**: `w_λ(q, z_D) = 0` when `λ` has at
+least three rows (`ocneanuWeight_conventionD_eq_zero_of_three_rows`). -/
+theorem ocneanuQ_zD_three_rows (q : ℚ) (lam : YoungDiagram) (h : 0 < lam.rowLen 2) :
+    ocneanuQ q (zD q) lam = 0 := by
+  rw [ocneanuQ_eq]
+  exact QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows q (by positivity) lam h
+
+/-- **The weights sum to `1`** at `q = 2`, for every `z` and every `n`:
+`Σ_{|ν| = n} f^ν w_ν(2, z) = tr_M(1) = 1` (`sum_dim_ocneanuWeight_eq_one`, from the Markov
+property of the trace). -/
+theorem sum_weights (z : ℚ) (n : ℕ) :
+    (∑ ν : {ν : YoungDiagram // ν.cells.card = n},
+      (QOU.Mathlib.numStandardYoungTableaux ν.1 : ℚ) * ocneanuQ 2 z ν.1) = 1 := by
+  simp only [ocneanuQ_eq]
+  refine QOU.SchurWeyl.sum_dim_ocneanuWeight_eq_one (by norm_num) (fun k hk h => hk ?_) z n
+  have h4 : ((2 : ℚ) ^ 2) ^ k = ((2 : ℚ) ^ 2) ^ (0 : ℤ) := by rw [h, zpow_zero]
+  exact zpow_right_injective₀ (by norm_num) (by norm_num) h4
 
 end Rat
 
@@ -279,19 +416,36 @@ def gram3 (l m : Prim3) : ℚ := if l = m then ocneanuQ 2 (zD 2) (shapes3 l.1) e
 /-- Gram matrix for `H_4(2)`, convention D. -/
 def gram4 (l m : Prim4) : ℚ := if l = m then ocneanuQ 2 (zD 2) (shapes4 l.1) else 0
 
+/-! ## Proved facts about the data
+
+The Gram diagonal is the list of weights `w_λ(2, z_D)`, one per tableau, so its sum is
+`Σ_λ f^λ w_λ = 1`; it is checked in the kernel (`decide +kernel`, exact arithmetic over `ℚ`)
+and holds for every `n` by `sum_weights`. The weights of the shapes with three rows vanish. -/
+
+/-- `w_{(1,1,1)}(2, z_D) = 0`. -/
+theorem w111 : ocneanuQ 2 (zD 2) (shapes3 2) = 0 :=
+  ocneanuQ_zD_three_rows 2 _ (YoungDiagram.mem_iff_lt_rowLen.mp (by decide))
+
+/-- `w_{(2,1,1)}(2, z_D) = 0`. -/
+theorem w211 : ocneanuQ 2 (zD 2) (shapes4 3) = 0 :=
+  ocneanuQ_zD_three_rows 2 _ (YoungDiagram.mem_iff_lt_rowLen.mp (by decide))
+
+/-- `w_{(1,1,1,1)}(2, z_D) = 0`. -/
+theorem w1111 : ocneanuQ 2 (zD 2) (shapes4 4) = 0 :=
+  ocneanuQ_zD_three_rows 2 _ (YoungDiagram.mem_iff_lt_rowLen.mp (by decide))
+
+/-- The trace of the identity on `H_3(2)`: the Gram diagonal sums to `1`. -/
+theorem gram3_trace : ∑ l : Prim3, gram3 l l = 1 := by decide +kernel
+
+/-- The trace of the identity on `H_4(2)`. -/
+theorem gram4_trace : ∑ l : Prim4, gram4 l l = 1 := by decide +kernel
+
 /-! Evaluated checks (`#guard` runs the computation; these are checks, not proofs). The
-identity has coordinate `1` on every primitive operator; the trace of `1` is `Σ_λ f^λ w_λ = 1`;
-at convention D the weight of the shape `(1,1,1)` vanishes; `E((3)) = E((1,1,1)) = 0`. -/
+identity has coordinate `1` on every primitive operator; `E((3)) = E((1,1,1)) = 0`. -/
 
 #guard decide (∀ l : Prim3, toPrim3 l 1 = 1)
 
 #guard decide (∀ l : Prim4, toPrim4 l 1 = 1)
-
-#guard ∑ l : Prim3, gram3 l l == 1
-
-#guard ∑ l : Prim4, gram4 l l == 1
-
-#guard ocneanuQ 2 (zD 2) (shapes3 2) == 0
 
 #guard energyQ 2 (shapes3 0) == 0 && energyQ 2 (shapes3 2) == 0
 
