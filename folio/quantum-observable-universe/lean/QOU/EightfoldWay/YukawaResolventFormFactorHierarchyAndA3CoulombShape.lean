@@ -2,6 +2,7 @@ import Mathlib.Algebra.Ring.Basic
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Data.Nat.Choose.Central
 
 /-!
 # Discrete Graph-Laplacian Yukawa Resolvent Form-Factor Hierarchy (`f_(3) = 189√2 / 512`) and `A = 3` Coulomb Shape Algebra (SM Wall 7)
@@ -22,15 +23,20 @@ or Tsallis imports, and without any fourth fitted constant beyond `CAL-1/2/3`):
      `(Λ² + Δ_lat)^k` is strictly positive and bounded below by `Λ^{2k} > 0`, whereas
      Bożejko–Speicher's `q_BS`-Gaussian compact-support positivity `1 - q > 0` is strictly false
      (`1 - q < 0` and `1 - q² < 0`).
-   - **Exact lattice-spacing invariance of `⟨r²⟩` & `O(ħ_q²)` continuum convergence
-     (`lattice_yukawa_resolvent_second_moment_invariance_and_kurtosis`):** For the discrete
-     lattice Laplacian dispersion `Δ̂_lat(u; a_q) = u - c_lat a_q² u²` (`u = Q²`, lattice spacing
-     `a_q = (1 - q⁻¹) ℓ_0 = ħ_q ℓ_0`), the cleared second-order Taylor expansion of
-     `G_{E,lat}^{(k)}(u; a_q) = (1 + λ_inv² Δ̂_lat(u; a_q))^{-k}` has second radial charge moment
-     `M_2 = -6 G'_{E,lat}(0) = 6 k λ_inv²` **identically independent of `a_q` and `ħ_q`**,
-     fourth-moment lattice shift `M_{4,lat} - M_{4,cont} = -120 k c_lat ℓ_0² (1 - q⁻¹)² λ_inv²`
-     vanishing quadratically as `q(x) → 1⁺`, and continuum kurtosis identity
-     `3 k · M_{4,cont} = 5 (k + 1) · M_2²` (`⟨r⁴⟩_{(k)} / ⟨r²⟩_{(k)}² = 5(k + 1)/(3k)`).
+   - **Lattice moments extracted from the resolvent 2-jet
+     (`lattice_yukawa_moments_from_taylor_jet`):** For the discrete lattice Laplacian dispersion
+     `Δ̂_lat(u; a_q) = u - c_lat a_q² u²` (`u = Q²`, lattice spacing `a_q = (1 - q⁻¹) ℓ_0`), the
+     cleared quadratic jet `J_k(u)` of `2 (1 + λ_inv² Δ̂_lat(u; a_q))^{-k}` is characterised by
+     `J_k(u) · (1 + λ_inv² Δ̂_lat(u; a_q))^k = 2 + u³ · Q_k(u)` (proved by induction on `k : ℕ`,
+     with an explicit remainder `Q_k`). Any pair `(M_2, M_4)` matching the moment expansion
+     `60 J_k(u) = 120 - 20 M_2 u + M_4 u²` is forced to be `M_2 = 6 k λ_inv²` (independent of
+     `a_q`, `c_lat`, `q⁻¹`) and `M_4 = 60 k(k + 1) λ_inv⁴ + 120 k c_lat ℓ_0² (1 - q⁻¹)² λ_inv²`;
+     the continuum kurtosis identity `3 k · M_{4,cont} = 5 (k + 1) · M_2²` follows.
+   - **Radial envelopes from the Helmholtz step-down
+     (`radial_envelope_jets_from_helmholtz_stepdown`):** writing `x ρ_{(k)} = e^{-x} F_k(x)`, the
+     radial step-down `2 F_k' - F_k'' = c_k F_{k-1}` with `F_k(0) = 0` determines the polynomial
+     `F_k` up to scale (`2 F_2 = c x`, `4 F_3 = c (x + x²)`, `6 F_4 = c (3x + 3x² + x³)`), hence the
+     envelope jets used by `minimal_cusp_free_3d_density_selects_k_eq_3`.
    - **Minimal cusp-free 3D origin regularity (`minimal_cusp_free_3d_density_selects_k_eq_3`):**
      The 3D inverse Fourier radial profile `ρ_{(k)}(r) ∝ e^{-Λ r} R_k(Λ r)` (`k ≥ 2`) has formal
      origin slope `(R'_k(0) - R_k(0))`: non-zero conical cusp `-1 ≠ 0` at `k = 2` (`R_2(x) = 1`),
@@ -40,7 +46,7 @@ or Tsallis imports, and without any fourth fitted constant beyond `CAL-1/2/3`):
      density alongside the 3-strand `B_3` / `A = 3` Borromean body count.
 
 2. **Section 2 — Exact Wallis Rational-Square Shape Hierarchy (`f_(3) = 189√2 / 512`), Universal
-   Strict Monotone Descent `∀ k ≥ 1`, & `³He` Zero-CSB Bracketing:**
+   Strict Monotone Descent `∀ k ≥ 1`, & Rational Hierarchy:**
    - **Exact Pascal/Wallis squared shape values (`yukawa_resolvent_exact_shape_squares_k1_to_k5`):**
      Defines `pascalBinom : ℕ → ℕ → ℕ` and the exact rational-square numerator/denominator of
      `f_{(k)} = √(6k) · C(4k - 2, 2k - 1) / 2^{4k - 1}`, proving reduced rational identities and
@@ -48,22 +54,20 @@ or Tsallis imports, and without any fourth fitted constant beyond `CAL-1/2/3`):
      * `k = 1` (monopole Yukawa): `f_(1)² = 3 / 8` (`f_(1) = √6 / 4`);
      * `k = 2` (dipole / 3D exponential): `f_(2)² = 75 / 256` (`f_(2) = 5√3 / 16 ≈ 0.54126588`);
      * **`k = 3` (3-pole Borromean resolvent): `f_(3)² = 35721 / 131072` (`189² · 2 / 512² =
-       35721 / 131072`, so `f_(3) = 189√2 / 512 ≈ 0.52204368`, within `+0.1209%` of the
-       zero-CSB `³He - ³H` target `0.5214134`, closing `98.9%` of the uniform-ball shortfall)**;
+       35721 / 131072`, so `f_(3) = 189√2 / 512`)**;
      * `k = 4`: `f_(4)² = 552123 / 2097152` (`f_(4) = 429√6 / 2048 ≈ 0.51310112`);
      * `k = 5`: `f_(5)² = 2216160375 / 8589934592` (`f_(5) = 12155√30 / 131072 ≈ 0.50793210`).
    - **Universal strict monotone descent for all `k ≥ 1`
-     (`yukawa_resolvent_shape_sq_strict_descent_all_k`):** From the cleared two-step central
-     binomial recurrence `k (2k + 1) B_{k+1} = 2 (4k - 1)(4k + 1) B_k` (`k = m + 1 ≥ 1`,
-     `B_k = C(4k - 2, 2k - 1) > 0`), proves the exact polynomial gap identity
+     (`yukawa_resolvent_shape_sq_strict_descent_all_k`, `yukawaWallisBinom_recurrence`,
+     `yukawaWallisBinom_shape_sq_strict_descent`, `yukawa_shape_sq_strict_descent_nat`):**
+     the polynomial gap identity
      `64 k³ (2k + 1)² - (k + 1)(4k - 1)² (4k + 1)² = 96 m³ + 320 m² + 351 m + 126 > 0`
-     and hence `(k + 1) B_{k+1}² < 256 k B_k²` (`f_{(k+1)}² < f_{(k)}²` for every `k ≥ 1`).
-   - **Complete cleared strict hierarchy & `³He` proximity enclosure
-     (`complete_shape_square_hierarchy_and_3he_target_proximity`):** For any `π_R ∈ R` in the
-     rational enclosure `314159 < 100000 π_R < 314160`, proves the 9-level strict inequality chain
-     `f_{tri,∞}² = 1/12 < f_unif² = 27/125 < f_Gauss² = 3/(4 π_R) < f_shell² = 1/4 < f_(5)² <
-     f_(4)² < f_(3)² < f_(2)² < f_(1)² = 3/8` and proves `f_(4)² < f_{req}² < f_(3)²` with
-     `0 < f_(3)² - f_{req}² < 1 / 1500` for any `f_{req}² ∈ (27187/100000, 27190/100000)`.
+     (`k = m + 1`) turns the two-step central-binomial recurrence
+     `k (2k + 1) B_{k+1} = 2 (4k - 1)(4k + 1) B_k` into `(k + 1) B_{k+1}² < 256 k B_k²`. The
+     recurrence is proved for `B_k = yukawaWallisBinom k = C(4k - 2, 2k - 1)` from Mathlib's
+     `Nat.succ_mul_centralBinom_succ`, so `f_{(k+1)}² < f_{(k)}²` holds for the defined sequence.
+   - **Rational hierarchy (`shape_square_rational_hierarchy`):**
+     `1/12 < 27/125 < 1/4 < f_(5)² < f_(4)² < f_(3)² < f_(2)² < f_(1)² = 3/8`, cleared.
 
 3. **Section 3 — Closed-Form `k`-Pole Pair Potentials `V_{[2k]}(r)`, `A = 3` Equilateral-Triangle
    (`CAL-3` `m_π`) Convolution Dichotomy, & Falsifiable Premise Isolation:**
@@ -87,7 +91,7 @@ or Tsallis imports, and without any fourth fitted constant beyond `CAL-1/2/3`):
      instances, `selected = "none"`), accompanied by both satisfiability (`k = 3`) and
      refutability (`k = 2`) witnesses over `ℤ`.
 
-Substrate deformation note: `q(x) > 1` is a **locally varying substrate deformation field**
+Aether deformation note: `q(x) > 1` is a **locally varying aether deformation field**
 across cosmic and gravitational patches (increasing in gravitational cusps and approaching `1⁺`
 near conformal/horizon boundaries); `q_0 ≈ 1.10997858` is solely our local ambient patch
 benchmark (`q0Anchor = "proton"`).
@@ -179,17 +183,15 @@ def evalClearedLatticeYukawa2 {R : Type*} [CommRing R]
   2 - 2 * T.k * T.lamInvSq * u +
     (T.k * (T.k + 1) * T.lamInvSq ^ 2 + 2 * T.k * T.cLat * aq ^ 2 * T.lamInvSq) * u ^ 2
 
-/-- Second radial charge moment `M_2 = ⟨r²⟩` extracted from the cleared slope
-`-3 · d(2 G_E)/du|_{u=0} = 6 k λ_inv²`. -/
+/-- Closed form `6 k λ_inv²` of the second radial charge moment; that it is the moment carried by
+`evalClearedLatticeYukawa2` is proved in `lattice_yukawa_moments_from_taylor_jet`. -/
 def latticeYukawaSecondMoment {R : Type*} [CommRing R]
     (T : ClearedLatticeYukawaTaylor2 R) : R :=
   6 * T.k * T.lamInvSq
 
-/-- Fourth radial charge moment `M_4 = ⟨r⁴⟩` extracted from the cleared quadratic coefficient
-`60 · [u²](2 G_E) = 60 k(k + 1) λ_inv⁴ + 120 k c_lat a_q² λ_inv²` (Wait: note `sin(Qr)/(Qr) =
-1 - Q² r² / 6 + Q⁴ r⁴ / 120`, so `[u²](2 G_E) = 2 ⟨r⁴⟩ / 120 = ⟨r⁴⟩ / 60`; wait — with
-`Δ̂_lat(u) = u - c_lat a_q² u²`, `(1 + λ²(u - c a² u²))^{-k} = 1 - k λ²(u - c a² u²) +
-k(k+1)/2 λ⁴ u² = 1 - k λ² u + (k(k+1)/2 λ⁴ + k c_lat a_q² λ²) u²`, so `M_{4,lat} = 60 · [u²](2 G_E)`!). -/
+/-- Closed form `60 · [u²](2 G_E) = 60 k(k + 1) λ_inv⁴ + 120 k c_lat a_q² λ_inv²` of the fourth radial
+charge moment (from `sin(Qr)/(Qr) = 1 - Q² r² / 6 + Q⁴ r⁴ / 120`); that it is the moment carried by
+`evalClearedLatticeYukawa2` is proved in `lattice_yukawa_moments_from_taylor_jet`. -/
 def latticeYukawaFourthMoment {R : Type*} [CommRing R]
     (T : ClearedLatticeYukawaTaylor2 R) : R :=
   let aq := (1 - T.qInv) * T.ell0
@@ -199,35 +201,107 @@ def latticeYukawaFourthMoment {R : Type*} [CommRing R]
 def continuumYukawaFourthMoment {R : Type*} [CommRing R] (k lamInvSq : R) : R :=
   60 * k * (k + 1) * lamInvSq ^ 2
 
-/-- **Theorem (`lattice_yukawa_resolvent_second_moment_invariance_and_kurtosis`).**
-Over any `[CommRing R]`:
-1. **Exact lattice-spacing invariance of `⟨r²⟩`:** For any two patches `q₁⁻¹, q₂⁻¹ ∈ R` and
-   any lattice geometry coefficient `c_lat`, `latticeYukawaSecondMoment` is identically equal to
-   `6 k λ_inv²`, carrying **zero** `a_q` or `ħ_q = 1 - q⁻¹` discretization shift;
-2. **`O(ħ_q²)` fourth-moment continuum convergence:** `M_{4,lat} - M_{4,cont} =
-   120 k c_lat ℓ_0² (1 - q⁻¹)² λ_inv²`, vanishing identically in the conformal/continuum limit
-   `q⁻¹ = 1` (`q → 1⁺`);
-3. **Exact continuum radial kurtosis law:** `3 k · M_{4,cont} = 5 (k + 1) · (6 k λ_inv²)²`
-   (i.e. `⟨r⁴⟩_{(k)} / ⟨r²⟩_{(k)}² = 5(k + 1) / (3k)`, evaluating to `5/2` at `k = 2`,
-   `20/9` at `k = 3`, and `25/12` at `k = 4`). -/
-theorem lattice_yukawa_resolvent_second_moment_invariance_and_kurtosis {R : Type*} [CommRing R]
-    (k lamInvSq cLat ell0 qInv1 qInv2 : R) :
-    latticeYukawaSecondMoment ⟨k, lamInvSq, cLat, ell0, qInv1⟩ =
-        latticeYukawaSecondMoment ⟨k, lamInvSq, cLat, ell0, qInv2⟩ ∧
-      latticeYukawaSecondMoment ⟨k, lamInvSq, cLat, ell0, qInv1⟩ = 6 * k * lamInvSq ∧
-      latticeYukawaFourthMoment ⟨k, lamInvSq, cLat, ell0, qInv1⟩ -
-          continuumYukawaFourthMoment k lamInvSq =
-        120 * k * cLat * ell0 ^ 2 * (1 - qInv1) ^ 2 * lamInvSq ∧
-      latticeYukawaFourthMoment ⟨k, lamInvSq, cLat, ell0, 1⟩ =
-        continuumYukawaFourthMoment k lamInvSq ∧
-      3 * k * continuumYukawaFourthMoment k lamInvSq =
-        5 * (k + 1) * (6 * k * lamInvSq) ^ 2 := by
-  refine ⟨rfl, rfl, ?_, ?_, ?_⟩
-  · unfold latticeYukawaFourthMoment continuumYukawaFourthMoment
+/-- Cleared quadratic jet `J_k(u) = 2 - 2 k L u + (k(k + 1) L² + 2 k e) u²` of
+`2 (1 + L u - e u²)^{-k}` (`L = λ_inv²`, `e = c_lat a_q² λ_inv²`), for a pole order `k : ℕ`. -/
+def yukawaJet2 {R : Type*} [CommRing R] (k : ℕ) (L e u : R) : R :=
+  2 - 2 * (k : R) * L * u + ((k : R) * ((k : R) + 1) * L ^ 2 + 2 * (k : R) * e) * u ^ 2
+
+/-- One-step cubic remainder: `J_{k+1}(u) · (1 + L u - e u²) = J_k(u) + u³ · yukawaJetStepRem k L e u`. -/
+def yukawaJetStepRem {R : Type*} [CommRing R] (k : ℕ) (L e u : R) : R :=
+  2 * ((k : R) + 1) * L * e +
+    (((k : R) + 1) * ((k : R) + 2) * L ^ 2 + 2 * ((k : R) + 1) * e) * L -
+    (((k : R) + 1) * ((k : R) + 2) * L ^ 2 + 2 * ((k : R) + 1) * e) * e * u
+
+/-- Accumulated remainder `Q_k` with `J_k(u) · (1 + L u - e u²)^k = 2 + u³ Q_k(u)`. -/
+def yukawaJetRem {R : Type*} [CommRing R] : ℕ → R → R → R → R
+  | 0, _, _, _ => 0
+  | k + 1, L, e, u =>
+      yukawaJetRem k L e u + yukawaJetStepRem k L e u * (1 + L * u - e * u ^ 2) ^ k
+
+/-- **`J_k` is the 2-jet of `2 (1 + L u - e u²)^{-k}`:** `J_k(u) (1 + L u - e u²)^k = 2 + u³ Q_k(u)`
+identically, for every `k : ℕ` (division-free; instantiating `R` at a polynomial ring gives the
+congruence `J_k · D^k ≡ 2 (mod u³)`, which fixes the jet uniquely because `D(0) = 1`). -/
+theorem yukawaJet2_mul_resolvent_pow {R : Type*} [CommRing R] (k : ℕ) (L e u : R) :
+    yukawaJet2 k L e u * (1 + L * u - e * u ^ 2) ^ k = 2 + u ^ 3 * yukawaJetRem k L e u := by
+  induction k with
+  | zero => simp [yukawaJet2, yukawaJetRem]
+  | succ n ih =>
+      have hstep : yukawaJet2 (n + 1) L e u * (1 + L * u - e * u ^ 2) =
+          yukawaJet2 n L e u + u ^ 3 * yukawaJetStepRem n L e u := by
+        simp only [yukawaJet2, yukawaJetStepRem]
+        push_cast
+        ring
+      simp only [yukawaJetRem]
+      linear_combination (1 + L * u - e * u ^ 2) ^ n * hstep + ih
+
+/-- **Theorem (`lattice_yukawa_moments_from_taylor_jet`).**
+Over any `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`, for a pole order `k : ℕ` and the
+lattice dispersion `Δ̂_lat(u) = u - c_lat a_q² u²` with `a_q = (1 - q⁻¹) ℓ_0`:
+1. `evalClearedLatticeYukawa2` is the 2-jet of `2 (1 + λ_inv² Δ̂_lat)^{-k}`:
+   `J(u) (1 + λ_inv² Δ̂_lat(u))^k = 2 + u³ Q_k(u)`;
+2. the closed forms `latticeYukawaSecondMoment`, `latticeYukawaFourthMoment` satisfy the moment
+   expansion `60 J(u) = 120 - 20 M_2 u + M_4 u²`;
+3. any `(M_2, M_4)` satisfying that expansion on patch `q₁⁻¹`, and any `(M_2', M_4')` satisfying it on
+   patch `q₂⁻¹`, are forced: `M_2 = M_2' = 6 k λ_inv²` (no `a_q`, `c_lat` or `q⁻¹` dependence),
+   `M_4 - M_{4,cont} = 120 k c_lat ℓ_0² (1 - q₁⁻¹)² λ_inv²`, and
+   `3 k M_{4,cont} = 5 (k + 1) M_2²`. -/
+theorem lattice_yukawa_moments_from_taylor_jet {R : Type*}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (k : ℕ) (lamInvSq cLat ell0 qInv1 qInv2 M2 M4 M2' M4' : R)
+    (hM : ∀ u : R, 60 * evalClearedLatticeYukawa2 ⟨(k : R), lamInvSq, cLat, ell0, qInv1⟩ u =
+      120 - 20 * M2 * u + M4 * u ^ 2)
+    (hM' : ∀ u : R, 60 * evalClearedLatticeYukawa2 ⟨(k : R), lamInvSq, cLat, ell0, qInv2⟩ u =
+      120 - 20 * M2' * u + M4' * u ^ 2) :
+    (∀ u : R, evalClearedLatticeYukawa2 ⟨(k : R), lamInvSq, cLat, ell0, qInv1⟩ u *
+        (1 + lamInvSq * (u - cLat * ((1 - qInv1) * ell0) ^ 2 * u ^ 2)) ^ k =
+      2 + u ^ 3 * yukawaJetRem k lamInvSq (cLat * ((1 - qInv1) * ell0) ^ 2 * lamInvSq) u) ∧
+    (∀ u : R, 60 * evalClearedLatticeYukawa2 ⟨(k : R), lamInvSq, cLat, ell0, qInv1⟩ u =
+      120 - 20 * latticeYukawaSecondMoment ⟨(k : R), lamInvSq, cLat, ell0, qInv1⟩ * u +
+        latticeYukawaFourthMoment ⟨(k : R), lamInvSq, cLat, ell0, qInv1⟩ * u ^ 2) ∧
+    M2 = 6 * (k : R) * lamInvSq ∧
+    M2' = M2 ∧
+    M4 = latticeYukawaFourthMoment ⟨(k : R), lamInvSq, cLat, ell0, qInv1⟩ ∧
+    M4 - continuumYukawaFourthMoment (k : R) lamInvSq =
+      120 * (k : R) * cLat * ell0 ^ 2 * (1 - qInv1) ^ 2 * lamInvSq ∧
+    3 * (k : R) * continuumYukawaFourthMoment (k : R) lamInvSq = 5 * ((k : R) + 1) * M2 ^ 2 := by
+  -- extraction: evaluate the moment expansion at `u = 1` and `u = -1`
+  have extract : ∀ (qInv A B : R),
+      (∀ u : R, 60 * evalClearedLatticeYukawa2 ⟨(k : R), lamInvSq, cLat, ell0, qInv⟩ u =
+        120 - 20 * A * u + B * u ^ 2) →
+      A = 6 * (k : R) * lamInvSq ∧
+        B = latticeYukawaFourthMoment ⟨(k : R), lamInvSq, cLat, ell0, qInv⟩ := by
+    intro qInv A B h
+    have h1 := h 1
+    have hm1 := h (-1)
+    simp only [evalClearedLatticeYukawa2] at h1 hm1
+    have h40 : (40 : R) * A = 40 * (6 * (k : R) * lamInvSq) := by
+      linear_combination h1 - hm1
+    have h2 : (2 : R) * B =
+        2 * latticeYukawaFourthMoment ⟨(k : R), lamInvSq, cLat, ell0, qInv⟩ := by
+      simp only [latticeYukawaFourthMoment]
+      linear_combination -(h1 + hm1)
+    exact ⟨mul_left_cancel₀ (by norm_num) h40, mul_left_cancel₀ (by norm_num) h2⟩
+  obtain ⟨hA, hB⟩ := extract qInv1 M2 M4 hM
+  obtain ⟨hA', -⟩ := extract qInv2 M2' M4' hM'
+  refine ⟨?_, ?_, hA, by rw [hA, hA'], hB, ?_, ?_⟩
+  · intro u
+    have h := yukawaJet2_mul_resolvent_pow k lamInvSq (cLat * ((1 - qInv1) * ell0) ^ 2 * lamInvSq) u
+    have hJ : evalClearedLatticeYukawa2 ⟨(k : R), lamInvSq, cLat, ell0, qInv1⟩ u =
+        yukawaJet2 k lamInvSq (cLat * ((1 - qInv1) * ell0) ^ 2 * lamInvSq) u := by
+      simp only [evalClearedLatticeYukawa2, yukawaJet2]
+      ring
+    have hD : 1 + lamInvSq * (u - cLat * ((1 - qInv1) * ell0) ^ 2 * u ^ 2) =
+        1 + lamInvSq * u - cLat * ((1 - qInv1) * ell0) ^ 2 * lamInvSq * u ^ 2 := by ring
+    rw [hJ, hD]
+    exact h
+  · intro u
+    simp only [evalClearedLatticeYukawa2, latticeYukawaSecondMoment, latticeYukawaFourthMoment]
     ring
-  · unfold latticeYukawaFourthMoment continuumYukawaFourthMoment
+  · rw [hB]
+    simp only [latticeYukawaFourthMoment, continuumYukawaFourthMoment]
     ring
-  · unfold continuumYukawaFourthMoment
+  · rw [hA]
+    simp only [continuumYukawaFourthMoment]
     ring
 
 /-- Formal quadratic radial Taylor jet `(c_0, c_1, c_2)` of the polynomial envelope `R_k(x)` in
@@ -295,7 +369,7 @@ theorem minimal_cusp_free_3d_density_selects_k_eq_3 {R : Type*} [CommRing R]
   · unfold expDampedOriginCurvature radialJetK4
     ring
 
-/-! ## Section 2: Exact Wallis Rational-Square Shape Hierarchy (`f_(3) = 189√2 / 512`), Universal Monotone Descent `∀ k ≥ 1`, & `³He` Target Bracketing -/
+/-! ## Section 2: Exact Wallis Rational-Square Shape Hierarchy (`f_(3) = 189√2 / 512`), Universal Monotone Descent `∀ k ≥ 1`, & Rational Hierarchy -/
 
 /-- Pure `ℕ` Pascal binomial coefficient `C(n, j)` (`0` extra Mathlib imports). -/
 def pascalBinom : ℕ → ℕ → ℕ
@@ -422,146 +496,94 @@ theorem yukawa_resolvent_shape_sq_strict_descent_all_k {R : Type*}
     exact not_lt_of_ge hmul h_rhs_pos
   exact ⟨h_poly, h_gap_pos, sub_pos.mp h_sub_pos⟩
 
-/-- **Theorem (`complete_shape_square_hierarchy_and_3he_target_proximity`).**
-Over any `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`, for any `π_R ∈ R` satisfying
-`314159 < 100000 * π_R` and `100000 * π_R < 314160`, and any `f_{req,sq} ∈ R` in the `³He`
-zero-CSB required squared-shape band `27187 < 100000 * f_{req,sq}` and
-`100000 * f_{req,sq} < 27190` (`f_{req} ≈ 0.5214134 ⟹ f_{req}² ≈ 0.2718719` to `0.271898`):
-1. **Complete 9-level strict squared-shape hierarchy** (cleared of denominators):
-   - `f_{tri,∞}² = 1/12 < f_unif² = 27/125` (`1 * 125 < 27 * 12`),
-   - `f_unif² = 27/125 < f_Gauss² = 3/(4 π_R)` (`27 * (4 * π_R) < 3 * 125`),
-   - `f_Gauss² = 3/(4 π_R) < f_shell² = 1/4` (`3 * 4 < 1 * (4 * π_R)`),
-   - `f_shell² = 1/4 < f_(5)² = 2216160375 / 8589934592`,
-   - `f_(5)² < f_(4)² = 552123 / 2097152`,
-   - `f_(4)² < f_(3)² = 35721 / 131072`,
-   - `f_(3)² < f_(2)² = 75 / 256`,
-   - `f_(2)² < f_(1)² = 3 / 8`;
-2. **Exact bracketing & `98.9%` shortfall closure around `³He` `f_{req}²`:**
-   - `f_(4)² < f_{req}² < f_(3)²` (`552123 < 2097152 * f_{req,sq}` and
-     `131072 * f_{req,sq} < 35721`);
-   - The `k = 3` squared residual `f_(3)² - f_{req}²` satisfies
-     `1500 * (35721 - 131072 * f_{req,sq}) < 131072` (`0 < f_(3)² - f_{req}² < 1 / 1500 ≈ 6.67e-4`),
-     more than `80×` smaller than the uniform-ball squared shortfall
-     `f_{req}² - f_unif² > 55 / 1000` (`1000 * (125 * f_{req,sq} - 27) > 55 * 125`). -/
-theorem complete_shape_square_hierarchy_and_3he_target_proximity {R : Type*}
-    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    (pi_R f_req_sq : R)
-    (hpi_lo : (314159 : R) < 100000 * pi_R)
-    (hpi_hi : 100000 * pi_R < 314160)
-    (hreq_lo : (27187 : R) < 100000 * f_req_sq)
-    (hreq_hi : 100000 * f_req_sq < 27190) :
-    ((1 : R) * 125 < 27 * 12 ∧
-      27 * (4 * pi_R) < 3 * 125 ∧
-      (3 : R) * 4 < 1 * (4 * pi_R) ∧
+/-- Mathlib bridge: the local `pascalBinom` is `Nat.choose`. -/
+theorem pascalBinom_eq_choose : ∀ n j : ℕ, pascalBinom n j = n.choose j
+  | 0, 0 => rfl
+  | 0, _ + 1 => rfl
+  | n + 1, 0 => rfl
+  | n + 1, j + 1 => by
+      rw [pascalBinom, Nat.choose_succ_succ, pascalBinom_eq_choose n j,
+        pascalBinom_eq_choose n (j + 1)]
+
+/-- `B_{m+1} = C(4m + 2, 2m + 1)` is the central binomial coefficient `centralBinom (2m + 1)`. -/
+theorem yukawaWallisBinom_succ_eq_centralBinom (m : ℕ) :
+    yukawaWallisBinom (m + 1) = Nat.centralBinom (2 * m + 1) := by
+  have h1 : 4 * (m + 1) - 2 = 2 * (2 * m + 1) := by omega
+  have h2 : 2 * (m + 1) - 1 = 2 * m + 1 := by omega
+  rw [yukawaWallisBinom, h1, h2, pascalBinom_eq_choose, Nat.centralBinom_eq_two_mul_choose]
+
+/-- **Two-step central-binomial recurrence, proved for `yukawaWallisBinom`:** with `k = m + 1`,
+`k (2k + 1) B_{k+1} = 2 (4k - 1)(4k + 1) B_k` in `ℕ` (written `(m + 1)(2m + 3) B_{m+2} =
+2 (4m + 3)(4m + 5) B_{m+1}`), from two applications of `Nat.succ_mul_centralBinom_succ`. -/
+theorem yukawaWallisBinom_recurrence (m : ℕ) :
+    (m + 1) * (2 * m + 3) * yukawaWallisBinom (m + 2) =
+      2 * (4 * m + 3) * (4 * m + 5) * yukawaWallisBinom (m + 1) := by
+  rw [show m + 2 = (m + 1) + 1 from rfl, yukawaWallisBinom_succ_eq_centralBinom,
+    yukawaWallisBinom_succ_eq_centralBinom]
+  have e1 := Nat.succ_mul_centralBinom_succ (2 * m + 1)
+  have e2 := Nat.succ_mul_centralBinom_succ (2 * m + 1 + 1)
+  rw [show 2 * (m + 1) + 1 = 2 * m + 1 + 1 + 1 by ring]
+  zify at e1 e2 ⊢
+  linear_combination ((m : ℤ) + 1) * e2 + (4 * (m : ℤ) + 5) * e1
+
+/-- **Strict descent of the defined shape squares (over any strict ordered ring):** for every
+`k = m + 1 ≥ 1`, `6 (k + 1) B_{k+1}² < 256 · 6 k B_k²` with `B_k = yukawaWallisBinom k`, obtained by
+instantiating `yukawa_resolvent_shape_sq_strict_descent_all_k` with the proved recurrence. -/
+theorem yukawaWallisBinom_shape_sq_strict_descent {R : Type*}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (m : ℕ) :
+    6 * ((m : R) + 2) * (yukawaWallisBinom (m + 2) : R) ^ 2 <
+      256 * (6 * ((m : R) + 1) * (yukawaWallisBinom (m + 1) : R) ^ 2) := by
+  have hpos : (0 : R) < (yukawaWallisBinom (m + 1) : R) := by
+    rw [yukawaWallisBinom_succ_eq_centralBinom]
+    exact_mod_cast Nat.centralBinom_pos _
+  have hrec : ((m : R) + 1) * (2 * ((m : R) + 1) + 1) * (yukawaWallisBinom (m + 2) : R) =
+      2 * (4 * ((m : R) + 1) - 1) * (4 * ((m : R) + 1) + 1) *
+        (yukawaWallisBinom (m + 1) : R) := by
+    have h' := congrArg (fun n : ℕ => (n : R)) (yukawaWallisBinom_recurrence m)
+    push_cast at h'
+    linear_combination h'
+  have h := (yukawa_resolvent_shape_sq_strict_descent_all_k m _ _ hpos hrec).2.2
+  have hk : ((m : R) + 1) + 1 = (m : R) + 2 := by ring
+  simp only [hk] at h
+  exact h
+
+/-- **Strict descent of `f_{(k)}² = yukawaShapeSqNum k / yukawaShapeSqDen k` in `ℕ`, all `k ≥ 1`:**
+`Num(k + 1) · Den(k) < Num(k) · Den(k + 1)`, i.e. `f_{(k+1)}² < f_{(k)}²`. -/
+theorem yukawa_shape_sq_strict_descent_nat (m : ℕ) :
+    yukawaShapeSqNum (m + 2) * yukawaShapeSqDen (m + 1) <
+      yukawaShapeSqNum (m + 1) * yukawaShapeSqDen (m + 2) := by
+  have hz := yukawaWallisBinom_shape_sq_strict_descent (R := ℤ) m
+  have h' : 6 * (m + 2) * yukawaWallisBinom (m + 2) ^ 2 <
+      256 * (6 * (m + 1) * yukawaWallisBinom (m + 1) ^ 2) := by
+    exact_mod_cast hz
+  have hden : yukawaShapeSqDen (m + 2) = 256 * yukawaShapeSqDen (m + 1) := by
+    unfold yukawaShapeSqDen
+    rw [show 8 * (m + 2) - 2 = (8 * (m + 1) - 2) + 8 by omega, pow_add]
+    ring
+  have hpos : 0 < yukawaShapeSqDen (m + 1) := by
+    unfold yukawaShapeSqDen
+    positivity
+  unfold yukawaShapeSqNum
+  rw [hden]
+  calc 6 * (m + 2) * yukawaWallisBinom (m + 2) ^ 2 * yukawaShapeSqDen (m + 1)
+      < 256 * (6 * (m + 1) * yukawaWallisBinom (m + 1) ^ 2) * yukawaShapeSqDen (m + 1) :=
+        Nat.mul_lt_mul_of_pos_right h' hpos
+    _ = 6 * (m + 1) * yukawaWallisBinom (m + 1) ^ 2 * (256 * yukawaShapeSqDen (m + 1)) := by ring
+
+/-- **Theorem (`shape_square_rational_hierarchy`).** Over any
+`[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`, the cleared strict chain
+`1/12 < 27/125 < 1/4 < f_(5)² < f_(4)² < f_(3)² < f_(2)² < f_(1)² = 3/8` (rigid triangle, uniform
+ball, spherical shell, then the Wallis shape squares of `yukawa_resolvent_exact_shape_squares_k1_to_k5`). -/
+theorem shape_square_rational_hierarchy {R : Type*}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] :
+    (1 : R) * 125 < 27 * 12 ∧
+      (27 : R) * 4 < 1 * 125 ∧
       (1 : R) * 8589934592 < 2216160375 * 4 ∧
       (2216160375 : R) * 2097152 < 552123 * 8589934592 ∧
       (552123 : R) * 131072 < 35721 * 2097152 ∧
       (35721 : R) * 256 < 75 * 131072 ∧
-      (75 : R) * 8 < 3 * 256) ∧
-    ((552123 : R) < 2097152 * f_req_sq ∧
-      131072 * f_req_sq < 35721 ∧
-      1500 * (35721 - 131072 * f_req_sq) < 131072 ∧
-      55 * 125 < 1000 * (125 * f_req_sq - 27)) := by
-  have h_unif_gauss : 27 * (4 * pi_R) < 3 * 125 := by
-    have h1 : 108 * (100000 * pi_R) < 108 * 314160 :=
-      mul_lt_mul_of_pos_left hpi_hi (by norm_num)
-    have h2 : (108 * 314160 : R) < 100000 * (3 * 125) := by norm_num
-    have h3 : 100000 * (27 * (4 * pi_R)) < 100000 * (3 * 125) := by
-      have heq : 100000 * (27 * (4 * pi_R)) = 108 * (100000 * pi_R) := by ring
-      rw [heq]
-      exact lt_trans h1 h2
-    by_contra hnot
-    have hle : (3 * 125 : R) ≤ 27 * (4 * pi_R) := le_of_not_gt hnot
-    have hmul : 100000 * (3 * 125 : R) ≤ 100000 * (27 * (4 * pi_R)) :=
-      mul_le_mul_of_nonneg_left hle (by norm_num)
-    exact not_lt_of_ge hmul h3
-  have h_gauss_shell : (3 : R) * 4 < 1 * (4 * pi_R) := by
-    have h1 : (3 * 100000 : R) < 314159 := by norm_num
-    have h2 : (4 : R) * (3 * 100000) < 4 * (100000 * pi_R) :=
-      mul_lt_mul_of_pos_left (lt_trans h1 hpi_lo) (by norm_num)
-    have h3 : 100000 * ((3 : R) * 4) < 100000 * (1 * (4 * pi_R)) := by
-      have heq1 : 100000 * ((3 : R) * 4) = (4 : R) * (3 * 100000) := by ring
-      have heq2 : 100000 * (1 * (4 * pi_R)) = 4 * (100000 * pi_R) := by ring
-      rw [heq1, heq2]
-      exact h2
-    by_contra hnot
-    have hle : 1 * (4 * pi_R) ≤ (3 : R) * 4 := le_of_not_gt hnot
-    have hmul : 100000 * (1 * (4 * pi_R)) ≤ 100000 * ((3 : R) * 4) :=
-      mul_le_mul_of_nonneg_left hle (by norm_num)
-    exact not_lt_of_ge hmul h3
-  have h_k4_lt_req : (552123 : R) < 2097152 * f_req_sq := by
-    have h1 : (100000 * 552123 : R) < 2097152 * 27187 := by norm_num
-    have h2 : (2097152 : R) * 27187 < 2097152 * (100000 * f_req_sq) :=
-      mul_lt_mul_of_pos_left hreq_lo (by norm_num)
-    have h3 : 100000 * (552123 : R) < 100000 * (2097152 * f_req_sq) := by
-      have heq : 100000 * (2097152 * f_req_sq) = 2097152 * (100000 * f_req_sq) := by ring
-      rw [heq]
-      exact lt_trans h1 h2
-    by_contra hnot
-    have hle : 2097152 * f_req_sq ≤ (552123 : R) := le_of_not_gt hnot
-    have hmul : 100000 * (2097152 * f_req_sq) ≤ 100000 * (552123 : R) :=
-      mul_le_mul_of_nonneg_left hle (by norm_num)
-    exact not_lt_of_ge hmul h3
-  have h_req_lt_k3 : 131072 * f_req_sq < 35721 := by
-    have h1 : (131072 : R) * (100000 * f_req_sq) < 131072 * 27190 :=
-      mul_lt_mul_of_pos_left hreq_hi (by norm_num)
-    have h2 : (131072 * 27190 : R) < 100000 * 35721 := by norm_num
-    have h3 : 100000 * (131072 * f_req_sq) < 100000 * (35721 : R) := by
-      have heq : 100000 * (131072 * f_req_sq) = 131072 * (100000 * f_req_sq) := by ring
-      rw [heq]
-      exact lt_trans h1 h2
-    by_contra hnot
-    have hle : (35721 : R) ≤ 131072 * f_req_sq := le_of_not_gt hnot
-    have hmul : 100000 * (35721 : R) ≤ 100000 * (131072 * f_req_sq) :=
-      mul_le_mul_of_nonneg_left hle (by norm_num)
-    exact not_lt_of_ge hmul h3
-  have h_k3_err : 1500 * (35721 - 131072 * f_req_sq) < 131072 := by
-    have h1 : (1500 * 131072 : R) * 27187 < 1500 * 131072 * (100000 * f_req_sq) :=
-      mul_lt_mul_of_pos_left hreq_lo (by norm_num)
-    -- 1500 * 35721 * 100000 - 131072 * 100000 = 5345042800000, while 1500 * 131072 * 27187 = 5345181504000 > 5345042800000!
-    have h2 : (100000 : R) * (1500 * 35721 - 131072) < (1500 * 131072 : R) * 27187 := by
-      norm_num
-    have h3 : 100000 * (1500 * (35721 - 131072 * f_req_sq)) < 100000 * (131072 : R) := by
-      have hlt : (100000 : R) * (1500 * 35721 - 131072) <
-          1500 * 131072 * (100000 * f_req_sq) := lt_trans h2 h1
-      have hdiff : 0 < 100000 * (131072 : R) -
-          100000 * (1500 * (35721 - 131072 * f_req_sq)) := by
-        have heq : 100000 * (131072 : R) -
-            100000 * (1500 * (35721 - 131072 * f_req_sq)) =
-          1500 * 131072 * (100000 * f_req_sq) -
-            (100000 : R) * (1500 * 35721 - 131072) := by ring
-        rw [heq]
-        exact sub_pos.mpr hlt
-      exact sub_pos.mp hdiff
-    by_contra hnot
-    have hle : (131072 : R) ≤ 1500 * (35721 - 131072 * f_req_sq) := le_of_not_gt hnot
-    have hmul : 100000 * (131072 : R) ≤ 100000 * (1500 * (35721 - 131072 * f_req_sq)) :=
-      mul_le_mul_of_nonneg_left hle (by norm_num)
-    exact not_lt_of_ge hmul h3
-  have h_unif_err : 55 * 125 < 1000 * (125 * f_req_sq - 27) := by
-    have h1 : (1000 * 125 : R) * 27187 < 1000 * 125 * (100000 * f_req_sq) :=
-      mul_lt_mul_of_pos_left hreq_lo (by norm_num)
-    have h2 : (100000 : R) * (55 * 125 + 1000 * 27) < (1000 * 125 : R) * 27187 := by
-      norm_num
-    have h3 : 100000 * (55 * 125 : R) < 100000 * (1000 * (125 * f_req_sq - 27)) := by
-      have hlt := lt_trans h2 h1
-      have hdiff : 0 < 100000 * (1000 * (125 * f_req_sq - 27)) -
-          100000 * (55 * 125 : R) := by
-        have heq : 100000 * (1000 * (125 * f_req_sq - 27)) -
-            100000 * (55 * 125 : R) =
-          1000 * 125 * (100000 * f_req_sq) -
-            (100000 : R) * (55 * 125 + 1000 * 27) := by ring
-        rw [heq]
-        exact sub_pos.mpr hlt
-      exact sub_pos.mp hdiff
-    by_contra hnot
-    have hle : 1000 * (125 * f_req_sq - 27) ≤ (55 * 125 : R) := le_of_not_gt hnot
-    have hmul : 100000 * (1000 * (125 * f_req_sq - 27)) ≤ 100000 * (55 * 125 : R) :=
-      mul_le_mul_of_nonneg_left hle (by norm_num)
-    exact not_lt_of_ge hmul h3
-  exact ⟨⟨by norm_num, h_unif_gauss, h_gauss_shell, by norm_num, by norm_num,
-    by norm_num, by norm_num, by norm_num⟩,
-    ⟨h_k4_lt_req, h_req_lt_k3, h_k3_err, h_unif_err⟩⟩
+      (75 : R) * 8 < 3 * 256 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num
 
 /-! ## Section 3: Closed-Form `k`-Pole Pair Potentials `V_{[2k]}(r)`, `A = 3` `CAL-3` Equilateral-Triangle Convolution & Premise Isolation -/
 
@@ -646,6 +668,163 @@ theorem pair_potential_helmholtz_stepdown_and_origin_limit {R : Type*} [CommRing
     · simp only [helmholtzShiftedIter, helmholtzShiftedStep, clearedPairPolyK3,
         clearedPairPolyK2, clearedPairPolyK1, smulPoly5, evalPoly5]
       ring
+
+/-- Radial profile numerators `F_k` with `x ρ_{(k)}(x) = e^{-x} F_k(x)` (`x = Λ r`): `F_1 = 1`
+(Yukawa `e^{-x}/x`), `F_2 = x`, `F_3 = x + x²`, `F_4 = 3x + 3x² + x³`. -/
+def radialStepPolyK1 (R : Type*) [CommRing R] : Poly5 R := ⟨1, 0, 0, 0, 0, 0⟩
+/-- `F_2 = x`. -/
+def radialStepPolyK2 (R : Type*) [CommRing R] : Poly5 R := ⟨0, 1, 0, 0, 0, 0⟩
+/-- `F_3 = x + x²`. -/
+def radialStepPolyK3 (R : Type*) [CommRing R] : Poly5 R := ⟨0, 1, 1, 0, 0, 0⟩
+/-- `F_4 = 3x + 3x² + x³`. -/
+def radialStepPolyK4 (R : Type*) [CommRing R] : Poly5 R := ⟨0, 3, 3, 1, 0, 0⟩
+
+/-- Origin jet `(F.a1, F.a2, F.a3)` of the envelope `R(x) = F(x) / x` (for `F(0) = 0`). -/
+def envelopeJetOfStepPoly {R : Type*} [CommRing R] (F : Poly5 R) : RadialEnvelopeJet2 R :=
+  ⟨F.a1, F.a2, F.a3⟩
+
+/-- **Theorem (`radial_envelope_jets_from_helmholtz_stepdown`).**
+Over any `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`. Write `x ρ_{(k)} = e^{-x} F_k(x)`;
+since `(1 - d²/dx²)(e^{-x} F) = e^{-x} 𝓓(F)` with `𝓓(F) = 2F' - F''`, the radial form of the
+step-down `(Λ² - ∇²) ρ_{(k)} = c_k Λ² ρ_{(k-1)}` is `𝓓(F_k) = c_k F_{k-1}`. Then:
+1. `𝓓` annihilates exactly the constants among polynomials of degree `≤ 5`, and `F_1 = 1` has
+   `F_1(0) = 1 ≠ 0` (the `1/r` pole of the `k = 1` Yukawa profile);
+2. every polynomial `F` with `F(0) = 0` and `𝓓 F = c F_1` satisfies `2 F = c F_2`; with
+   `𝓓 F = c F_2`, `4 F = c F_3`; with `𝓓 F = c F_3`, `6 F = c F_4` (so `F_2, F_3, F_4` are
+   determined up to scale, and are themselves solutions with `c = 2, 4, 6`);
+3. hence the envelope jets: `2·S₁ = -c` at `k = 2` (a cusp when `c ≠ 0`), and at `k = 3`
+   `S₁ = 0` and `4·S₂ = -c`, so `S₂ < 0` when `c > 0`; the normalised jets are
+   `radialJetK2`, `radialJetK3`, `radialJetK4`. -/
+theorem radial_envelope_jets_from_helmholtz_stepdown {R : Type*}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] :
+    (∀ F : Poly5 R, helmholtzShiftedStep F = ⟨0, 0, 0, 0, 0, 0⟩ →
+        F = smulPoly5 F.a0 (radialStepPolyK1 R)) ∧
+      helmholtzShiftedStep (radialStepPolyK1 R) = ⟨0, 0, 0, 0, 0, 0⟩ ∧
+      (radialStepPolyK1 R).a0 ≠ 0 ∧
+      helmholtzShiftedStep (radialStepPolyK2 R) = smulPoly5 2 (radialStepPolyK1 R) ∧
+      helmholtzShiftedStep (radialStepPolyK3 R) = smulPoly5 4 (radialStepPolyK2 R) ∧
+      helmholtzShiftedStep (radialStepPolyK4 R) = smulPoly5 6 (radialStepPolyK3 R) ∧
+      (∀ (F : Poly5 R) (c : R), F.a0 = 0 →
+        helmholtzShiftedStep F = smulPoly5 c (radialStepPolyK1 R) →
+        smulPoly5 2 F = smulPoly5 c (radialStepPolyK2 R) ∧
+          2 * expDampedOriginSlope (envelopeJetOfStepPoly F) = -c) ∧
+      (∀ (F : Poly5 R) (c : R), F.a0 = 0 →
+        helmholtzShiftedStep F = smulPoly5 c (radialStepPolyK2 R) →
+        smulPoly5 4 F = smulPoly5 c (radialStepPolyK3 R) ∧
+          expDampedOriginSlope (envelopeJetOfStepPoly F) = 0 ∧
+          4 * expDampedOriginCurvature (envelopeJetOfStepPoly F) = -c ∧
+          (0 < c → expDampedOriginCurvature (envelopeJetOfStepPoly F) < 0)) ∧
+      (∀ (F : Poly5 R) (c : R), F.a0 = 0 →
+        helmholtzShiftedStep F = smulPoly5 c (radialStepPolyK3 R) →
+        smulPoly5 6 F = smulPoly5 c (radialStepPolyK4 R)) ∧
+      envelopeJetOfStepPoly (radialStepPolyK2 R) = radialJetK2 R ∧
+      envelopeJetOfStepPoly (radialStepPolyK3 R) = radialJetK3 R ∧
+      envelopeJetOfStepPoly (radialStepPolyK4 R) = radialJetK4 R := by
+  -- componentwise reading of `𝓓 F = G`
+  have comps : ∀ (F G : Poly5 R), helmholtzShiftedStep F = G →
+      2 * F.a1 - 2 * F.a2 = G.a0 ∧ 4 * F.a2 - 6 * F.a3 = G.a1 ∧ 6 * F.a3 - 12 * F.a4 = G.a2 ∧
+        8 * F.a4 - 20 * F.a5 = G.a3 ∧ 10 * F.a5 = G.a4 := by
+    intro F G h
+    subst h
+    exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+  have cancel : ∀ (n : ℕ) (a b : R), ((n : R) + 1) * a = ((n : R) + 1) * b → a = b := by
+    intro n a b h
+    have hn : ((n : R) + 1) ≠ 0 := by positivity
+    exact mul_left_cancel₀ hn h
+  -- when the top three components of `G` vanish, so do `F.a3, F.a4, F.a5`
+  have top : ∀ (F G : Poly5 R), helmholtzShiftedStep F = G → G.a2 = 0 → G.a3 = 0 → G.a4 = 0 →
+      F.a3 = 0 ∧ F.a4 = 0 ∧ F.a5 = 0 := by
+    intro F G h h2 h3 h4
+    obtain ⟨-, -, e2, e3, e4⟩ := comps F G h
+    have h5 : F.a5 = 0 := cancel 9 _ _ (by push_cast; linear_combination e4 + h4)
+    have h4' : F.a4 = 0 := cancel 7 _ _ (by push_cast; linear_combination e3 + h3 + 20 * h5)
+    have h3' : F.a3 = 0 := cancel 5 _ _ (by push_cast; linear_combination e2 + h2 + 12 * h4')
+    exact ⟨h3', h4', h5⟩
+  refine ⟨?_, ?_, by simp [radialStepPolyK1], ?_, ?_, ?_, ?_, ?_, ?_, rfl, rfl, rfl⟩
+  · intro F h
+    obtain ⟨h3, h4, h5⟩ := top F _ h rfl rfl rfl
+    obtain ⟨e0, e1, -, -, -⟩ := comps F _ h
+    have h2 : F.a2 = 0 := cancel 3 _ _ (by push_cast; linear_combination e1 + 6 * h3)
+    have h1 : F.a1 = 0 := cancel 1 _ _ (by push_cast; linear_combination e0 + 2 * h2)
+    obtain ⟨a0, a1, a2, a3, a4, a5⟩ := F
+    simp only at h1 h2 h3 h4 h5
+    subst h1 h2 h3 h4 h5
+    simp [smulPoly5, radialStepPolyK1]
+  · simp [helmholtzShiftedStep, radialStepPolyK1]
+  · simp only [helmholtzShiftedStep, smulPoly5, radialStepPolyK1, radialStepPolyK2, Poly5.mk.injEq]
+    norm_num
+  · simp only [helmholtzShiftedStep, smulPoly5, radialStepPolyK2, radialStepPolyK3, Poly5.mk.injEq]
+    norm_num
+  · simp only [helmholtzShiftedStep, smulPoly5, radialStepPolyK3, radialStepPolyK4, Poly5.mk.injEq]
+    norm_num
+  · intro F c h0 h
+    obtain ⟨h3, h4, h5⟩ := top F _ h (by simp [smulPoly5, radialStepPolyK1])
+      (by simp [smulPoly5, radialStepPolyK1]) (by simp [smulPoly5, radialStepPolyK1])
+    obtain ⟨e0, e1, -, -, -⟩ := comps F _ h
+    simp only [smulPoly5, radialStepPolyK1] at e0 e1
+    have h2 : F.a2 = 0 := cancel 3 _ _ (by push_cast; linear_combination e1 + 6 * h3)
+    refine ⟨?_, ?_⟩
+    · obtain ⟨a0, a1, a2, a3, a4, a5⟩ := F
+      simp only at h0 h2 h3 h4 h5 e0
+      simp only [smulPoly5, radialStepPolyK2, Poly5.mk.injEq]
+      refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+        first
+        | (rw [h0]; ring)
+        | (linear_combination e0 + 2 * h2)
+        | (rw [h2]; ring)
+        | (rw [h3]; ring)
+        | (rw [h4]; ring)
+        | (rw [h5]; ring)
+    · simp only [expDampedOriginSlope, envelopeJetOfStepPoly]
+      linear_combination -e0
+  · intro F c h0 h
+    obtain ⟨h3, h4, h5⟩ := top F _ h (by simp [smulPoly5, radialStepPolyK2])
+      (by simp [smulPoly5, radialStepPolyK2]) (by simp [smulPoly5, radialStepPolyK2])
+    obtain ⟨e0, e1, -, -, -⟩ := comps F _ h
+    simp only [smulPoly5, radialStepPolyK2] at e0 e1
+    have h12 : F.a1 = F.a2 := cancel 1 _ _ (by push_cast; linear_combination e0)
+    have hc : 4 * F.a2 = c := by linear_combination e1 + 6 * h3
+    have hslope : expDampedOriginSlope (envelopeJetOfStepPoly F) = 0 := by
+      simp only [expDampedOriginSlope, envelopeJetOfStepPoly]
+      linear_combination -h12
+    have hcurv : 4 * expDampedOriginCurvature (envelopeJetOfStepPoly F) = -c := by
+      simp only [expDampedOriginCurvature, envelopeJetOfStepPoly]
+      linear_combination 8 * h3 + 4 * h12 - hc
+    refine ⟨?_, hslope, hcurv, ?_⟩
+    · obtain ⟨a0, a1, a2, a3, a4, a5⟩ := F
+      simp only at h0 h12 hc h3 h4 h5
+      simp only [smulPoly5, radialStepPolyK3, Poly5.mk.injEq]
+      refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+      · rw [h0]; ring
+      · linear_combination 4 * h12 + hc
+      · linear_combination hc
+      · rw [h3]; ring
+      · rw [h4]; ring
+      · rw [h5]; ring
+    · intro hcpos
+      have hneg : 4 * expDampedOriginCurvature (envelopeJetOfStepPoly F) < 0 := by
+        rw [hcurv]; exact neg_neg_of_pos hcpos
+      by_contra hnot
+      have hnn : 0 ≤ expDampedOriginCurvature (envelopeJetOfStepPoly F) := le_of_not_gt hnot
+      exact absurd hneg (not_lt.mpr (mul_nonneg (by norm_num) hnn))
+  · intro F c h0 h
+    obtain ⟨e0, e1, e2, e3, e4⟩ := comps F _ h
+    simp only [smulPoly5, radialStepPolyK3] at e0 e1 e2 e3 e4
+    have h5 : F.a5 = 0 := cancel 9 _ _ (by push_cast; linear_combination e4)
+    have h4 : F.a4 = 0 := cancel 7 _ _ (by push_cast; linear_combination e3 + 20 * h5)
+    have h3 : 6 * F.a3 = c := by linear_combination e2 + 12 * h4
+    have h2 : 2 * F.a2 = c := cancel 1 _ _ (by push_cast; linear_combination e1 + h3)
+    have h12 : F.a1 = F.a2 := cancel 1 _ _ (by push_cast; linear_combination e0)
+    obtain ⟨a0, a1, a2, a3, a4, a5⟩ := F
+    simp only at h0 h12 h2 h3 h4 h5
+    simp only [smulPoly5, radialStepPolyK4, Poly5.mk.injEq]
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+    · rw [h0]; ring
+    · linear_combination 6 * h12 + 3 * h2
+    · linear_combination 3 * h2
+    · linear_combination h3
+    · rw [h4]; ring
+    · rw [h5]; ring
 
 /-- **Theorem (`a3_equilateral_triangle_core_convolution_and_rigid_ceiling`).**
 Over any `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`, for the `A = 3` (`³He` / `³H`)

@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:em-coupling-bring-zero-mode",
+  proofs: ["prf:em-coupling-bring-zero-mode-sketch"],
   renamedFrom: ["prop:em-coupling-bring-zero-mode"],
   tracking: ["qou-rfj2"],
   title:
@@ -37,7 +38,7 @@ export default conjecture({
     validation: "not_checked",
   },
   authorNotes: [
-    { kind: "status", date: "2026-12-11", body: "Restated as a conjecture (result-completeness standing rule 1, bean qou-rfj2): the Lean bring_zero_mode_additive_form returns a field of the class BringZeroModeBlochClass, which has no instance and is documented as expected false; the statement's content (the additive Bring zero-mode form of 1/alpha_EM) rests on the additive postulate, the [10]_q tree coefficient and conj:photon-ir-zero-mode-bring, none of which is proved. The argument is kept as rem:em-coupling-bring-zero-mode-argument." },
+    { kind: "status", date: "2026-12-11", body: "Restated as a conjecture (result-completeness standing rule 1, bean qou-rfj2): the Lean bring_zero_mode_additive_form returns a field of the class BringZeroModeBlochClass, which has no instance and is documented as expected false; the statement's content (the additive Bring zero-mode form of 1/alpha_EM) rests on the additive postulate, the [10]_q tree coefficient and conj:photon-ir-zero-mode-bring, none of which is proved. The argument is kept as prf:em-coupling-bring-zero-mode-sketch." },
     {
       kind: "refined-framing",
       date: "2026-11-21",
