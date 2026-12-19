@@ -16,7 +16,7 @@ export default proposition({
     },
   ],
   label: "prop:feynman-categorical-trace",
-  lean: { ref: "qou:QOU.FeynmanPathIntegrals.eigenbasisAmplitude_conventionD",
+  lean: { ref: "qou:QOU.FeynmanPathIntegrals.abs_amplitude_eq_abs_markovTrace",
     validation: "not_checked",
   },
   title: "Feynman transition amplitude as categorical trace",
