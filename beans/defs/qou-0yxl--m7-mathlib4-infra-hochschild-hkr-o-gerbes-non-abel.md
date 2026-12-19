@@ -2,7 +2,7 @@
 # qou-0yxl
 $schema: bean/1.0.0
 title: 'M7 [Mathlib4 Infra]: Hochschild HKR, O^×-Gerbes, Non-Abelian 2-Stokes, Surreal Transfer, q-Borel & Conic SDP Duality'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
@@ -98,3 +98,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 HochschildCochainCupAndGerstenhaber.lean on main. Everything else in M7 remains (Čech LES, gerbes, k-forms, 2-Stokes, surreal transfer, q-Borel, Carleman, conic SDP).
 
 Progress update (post-merge): Slice 1 simplicial Hochschild complex, Morita HH_0 invariance & characteristic-free HKR landed in PR #10257 (f3c37a75eab) alongside Slice 2 (#10287, e5ece650380); remaining M7 items stay open.
+
+## 2026-12-19 18:5x — claimed (thread "Prove TL normal forms are a basis", session_0151ZZJzzBmrxzJFkLCriZmQ)
+Slice chosen: finite LP strong duality, so that `HasFiniteLPDuality` (ToricConicOpt/LpDualityHypothesisClass.lean) gets a general instance theorem: every feasible and bounded `OperatorSelectionLP` has an optimal pair with zero gap. At present it is discharged only for the one certified 2×2 LP in BridgeCarrierConstructiveDischarges. Literature first: Mathlib has Farkas only for closed (proper) cones, with no polyhedral closedness and no finite LP duality; Dvořák–Kolmogorov (arXiv 2409.08119) prove it via Fourier–Motzkin. Backup: qou-skn4.
