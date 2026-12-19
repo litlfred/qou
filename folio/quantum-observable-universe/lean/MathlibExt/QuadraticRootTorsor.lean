@@ -4,6 +4,7 @@ import Mathlib.Algebra.Group.Action.Defs
 import Mathlib.Algebra.Group.Hom.Defs
 import Mathlib.Algebra.Ring.Hom.Defs
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # The roots of `u² + δu + 1` as a torsor under the idempotents

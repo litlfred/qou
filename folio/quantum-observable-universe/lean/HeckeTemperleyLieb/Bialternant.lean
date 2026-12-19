@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # QOU.Mathlib.Bialternant — the alternant branching rule

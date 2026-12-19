@@ -1,5 +1,6 @@
 import CompactQuantumMetrics.OqSU2ModularNakayama
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.Tactic.Group
 
 /-!

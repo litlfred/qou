@@ -2,6 +2,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.Ring
 
 /-!
 # `SU3ModularWeights`: the weight ratio `q²` as a theorem (bean `qou-7l5v`)
