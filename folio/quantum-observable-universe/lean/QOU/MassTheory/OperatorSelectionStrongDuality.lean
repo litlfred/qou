@@ -376,6 +376,52 @@ theorem dual_of_lowerBound_functional (c e : V →ₗ[ℝ] ℝ) (g : ι → V �
   simp only [hrep, inner_add_left, real_inner_smul_left, sum_inner, LinearEquiv.symm_apply_apply] at h
   simpa using h
 
+/-- Values of the primal on its feasible set. -/
+def primalValues (c e : V →ₗ[ℝ] ℝ) (g : ι → V →ₗ[ℝ] ℝ) (n : ℝ) : Set ℝ :=
+  {r | ∃ y, e y = n ∧ (∀ i, 0 ≤ g i y) ∧ r = c y}
+
+/-- **Shadow prices (sketch Step 5).** A feasible primal with values bounded
+below has a dual point `(u₀, u)`, `u ≥ 0`, such that
+
+* `n u₀` is the primal infimum (strong duality, no attainment assumed);
+* `u` prices constraint perturbations: if the constraints `g i y ≥ 0` are
+  relaxed or tightened to `g i y ≥ b i`, every feasible value of the perturbed
+  primal is at least `n u₀ + Σ u i b i`. So `u` is a subgradient at `b = 0` of
+  the optimal-value function, which is what "shadow price" means;
+* complementary slackness: at any primal optimum `x`, `u i * g i x = 0`, so a
+  positive price sits only on a tight constraint. -/
+theorem shadow_prices (c e : V →ₗ[ℝ] ℝ) (g : ι → V →ₗ[ℝ] ℝ) (n : ℝ)
+    (x : V) (hx1 : e x = n) (hxg : ∀ i, 0 ≤ g i x)
+    (hbdd : BddBelow (primalValues c e g n)) :
+    ∃ (u₀ : ℝ) (u : ι → ℝ), (∀ i, 0 ≤ u i) ∧ c = u₀ • e + ∑ i, u i • g i ∧
+      IsGLB (primalValues c e g n) (n * u₀) ∧
+      (∀ (b : ι → ℝ) (y : V), e y = n → (∀ i, b i ≤ g i y) →
+        n * u₀ + ∑ i, u i * b i ≤ c y) ∧
+      (∀ y, e y = n → (∀ i, 0 ≤ g i y) → c y = n * u₀ → ∀ i, u i * g i y = 0) := by
+  have hne : (primalValues c e g n).Nonempty := ⟨_, x, hx1, hxg, rfl⟩
+  obtain ⟨u₀, u, hu, hc, hβ⟩ := dual_of_lowerBound_functional c e g n
+    (sInf (primalValues c e g n)) x hx1 hxg
+    (fun y hy1 hyg => csInf_le hbdd ⟨y, hy1, hyg, rfl⟩)
+  have hcy : ∀ y, c y = u₀ * e y + ∑ i, u i * g i y := by
+    intro y; rw [hc]; simp [LinearMap.sum_apply, smul_eq_mul]
+  have hpert : ∀ (b : ι → ℝ) (y : V), e y = n → (∀ i, b i ≤ g i y) →
+      n * u₀ + ∑ i, u i * b i ≤ c y := by
+    intro b y hy1 hyb
+    rw [hcy, hy1, mul_comm u₀ n]
+    have : ∑ i, u i * b i ≤ ∑ i, u i * g i y :=
+      Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (hyb i) (hu i)
+    linarith
+  have hlb : n * u₀ ∈ lowerBounds (primalValues c e g n) := by
+    rintro r ⟨y, hy1, hyg, rfl⟩
+    simpa using hpert 0 y hy1 (by simpa using hyg)
+  refine ⟨u₀, u, hu, hc, ⟨hlb, fun b hb => (le_csInf hne hb).trans hβ⟩, hpert, ?_⟩
+  intro y hy1 hyg hopt i
+  have hnn : ∀ j ∈ (Finset.univ : Finset ι), 0 ≤ u j * g j y :=
+    fun j _ => mul_nonneg (hu j) (hyg j)
+  have h0 : ∑ j, u j * g j y = 0 := by
+    have := hcy y; rw [hy1, hopt] at this; linarith [mul_comm n u₀]
+  exact (Finset.sum_eq_zero_iff_of_nonneg hnn).mp h0 i (Finset.mem_univ i)
+
 end Functional
 
 end QOU.MassTheory.OperatorSelectionStrongDuality
