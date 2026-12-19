@@ -15,7 +15,8 @@ Here [m]_q = (q^m − q^−m)/(q − q^−1). About 95 compute scripts read
 This audit fails if that cache drifts from the closed form, or if its q₀ drifts
 from the live proton pin.
 
-Exact arithmetic route: mpmath at COMPUTE_DPS (70), no float64. Two-row entries
+Exact arithmetic: the closed form is a rational function of q and the cache's
+q_0 is a decimal string, so everything is a `fractions.Fraction`; no float64. Two-row entries
 must agree to the cache's own stated precision (relative error below
 10^−(precision_dps − 3)); three-row entries must be exactly zero.
 
@@ -31,24 +32,38 @@ import json
 import sys
 from pathlib import Path
 
-import mpmath as mp
+from fractions import Fraction
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "computations" / "y-lambda-at-q0.witness.json"
-COMPUTE_DPS = 70
 
 
-def qint(q: mp.mpf, m: int) -> mp.mpf:
+def qint(q: Fraction, m: int) -> Fraction:
     """[m]_q = (q^m − q^−m)/(q − q^−1)."""
     qi = 1 / q
     return (q ** m - qi ** m) / (q - qi)
 
 
-def closed_form(q: mp.mpf, partition: list[int]) -> mp.mpf:
+def dec(x: Fraction, digits: int) -> str:
+    """A Fraction as a decimal string with `digits` significant digits (display and fixtures)."""
+    if x == 0:
+        return "0"
+    sign = "-" if x < 0 else ""
+    x = abs(x)
+    e = len(str(x.numerator)) - len(str(x.denominator))
+    if Fraction(10) ** e > x:
+        e -= 1
+    m = x / Fraction(10) ** e  # 1 <= m < 10
+    digits_int = (m.numerator * 10 ** (digits - 1)) // m.denominator
+    s = str(digits_int)
+    return f"{sign}{s[0]}.{s[1:]}e{e}"
+
+
+def closed_form(q: Fraction, partition: list[int]) -> Fraction:
     """The proved value of y_λ at z_D: [a−b+1]_q/[2]_q^n on ≤ 2 rows, 0 otherwise."""
     parts = [p for p in partition if p > 0]
     if len(parts) >= 3:
-        return mp.mpf(0)
+        return Fraction(0)
     a = parts[0] if parts else 0
     b = parts[1] if len(parts) > 1 else 0
     n = a + b
@@ -75,13 +90,12 @@ def live_q0() -> str | None:
 
 
 def audit(witness: dict) -> dict:
-    mp.mp.dps = COMPUTE_DPS
     params = witness["parameters"]
-    q = mp.mpf(params["q_0"])
+    q = Fraction(params["q_0"])
     dps = int(params["precision_dps"])
-    tol = mp.mpf(10) ** (-(dps - 3))
+    tol = Fraction(1, 10 ** (dps - 3))
     failures: list[str] = []
-    worst = mp.mpf(0)
+    worst = Fraction(0)
     n_two = n_three = 0
     by_n = witness["data"]["by_n"]
     for n_str, entries in by_n.items():
@@ -93,7 +107,7 @@ def audit(witness: dict) -> dict:
             if sum(lam) != n:
                 failures.append(f"n={n}: partition {lam} does not sum to n")
                 continue
-            cached = mp.mpf(e["y_at_q0_50dps"])
+            cached = Fraction(e["y_at_q0_50dps"])
             want = closed_form(q, lam)
             if len([p for p in lam if p > 0]) >= 3:
                 n_three += 1
@@ -104,8 +118,8 @@ def audit(witness: dict) -> dict:
                 rel = abs(cached - want) / abs(want)
                 worst = max(worst, rel)
                 if rel > tol:
-                    failures.append(f"{lam}: cache {mp.nstr(cached, 20)} vs closed form "
-                                    f"{mp.nstr(want, 20)} (rel {mp.nstr(rel, 5)})")
+                    failures.append(f"{lam}: cache {dec(cached, 20)} vs closed form "
+                                    f"{dec(want, 20)} (rel {dec(rel, 5)})")
     q_live = live_q0()
     pin_ok = None
     if q_live is not None:
@@ -120,15 +134,14 @@ def audit(witness: dict) -> dict:
 
 
 def selftest() -> int:
-    mp.mp.dps = COMPUTE_DPS
-    q = mp.mpf("1.1")
+    q = Fraction("1.1")
     good = {"parameters": {"q_0": "1.1", "precision_dps": 50},
             "data": {"by_n": {"3": [
-                {"partition": [3], "y_at_q0_50dps": mp.nstr(closed_form(q, [3]), 55)},
-                {"partition": [2, 1], "y_at_q0_50dps": mp.nstr(closed_form(q, [2, 1]), 55)},
+                {"partition": [3], "y_at_q0_50dps": dec(closed_form(q, [3]), 55)},
+                {"partition": [2, 1], "y_at_q0_50dps": dec(closed_form(q, [2, 1]), 55)},
                 {"partition": [1, 1, 1], "y_at_q0_50dps": "0"}]}}}
     bad_two = copy.deepcopy(good)
-    bad_two["data"]["by_n"]["3"][1]["y_at_q0_50dps"] = mp.nstr(closed_form(q, [2, 1]) * (1 + mp.mpf("1e-30")), 55)
+    bad_two["data"]["by_n"]["3"][1]["y_at_q0_50dps"] = dec(closed_form(q, [2, 1]) * (1 + Fraction(1, 10 ** 30)), 55)
     bad_three = copy.deepcopy(good)
     bad_three["data"]["by_n"]["3"][2]["y_at_q0_50dps"] = "1e-60"
     missing = copy.deepcopy(good)
@@ -144,7 +157,7 @@ def selftest() -> int:
     # The closed form sums to 1 over standard-tableau multiplicities at n = 4 (Markov normalisation).
     f = {(4,): 1, (3, 1): 3, (2, 2): 2}
     s = sum(m * closed_form(q, list(lam)) for lam, m in f.items())
-    norm_ok = abs(s - 1) < mp.mpf(10) ** -60
+    norm_ok = s == 1
     print(f"selftest normalisation n=4: {'ok' if norm_ok else 'FAIL'}")
     return 0 if ok and norm_ok else 1
 
@@ -154,7 +167,7 @@ def main(argv: list[str]) -> int:
         return selftest()
     r = audit(json.loads(CACHE.read_text()))
     print(f"y_lambda closed-form drift: {r['two_row']} two-row entries, worst rel error "
-          f"{mp.nstr(r['worst_rel'], 4)} (tolerance {mp.nstr(r['tol'], 2)}); "
+          f"{dec(r['worst_rel'], 4)} (tolerance {dec(r['tol'], 2)}); "
           f"{r['three_row']} three-row entries checked exactly 0")
     if r["pin_checked"]:
         print(f"q_0 vs live proton pin: {'match' if r['pin_ok'] else 'MISMATCH'}")
