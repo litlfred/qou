@@ -1,8 +1,9 @@
 import QOU.Confinement.AtomicityRankGroupLie
 import QOU.Confinement.LieRankSoB
+import QOU.Confinement.LieRankSoD
 
 /-!
-# Atomicity T4 for type `B`: `rank O(JB) = rank 𝔰𝔬₂ₗ₊₁`
+# Atomicity T4 for the orthogonal groups: types `B` and `D` (split)
 
 This is the group side matching `LieRankSoB.rank_soB`, in the shape `AtomicityRankGroupLie` uses
 for `SLₙ` and `Sp₂ₗ`.
@@ -21,12 +22,15 @@ torus and Lie algebra. The determinant condition adds nothing at the tangent lev
 diagonal element of `𝔰𝔬₂ₗ₊₁` has trace zero.
 
 -- Ref: [leitner2026] T4 (rank G = rank Lie G); Milne, *Algebraic Groups*, CUP 2017, §10, §17.
-Tier: proved (type B, characteristic zero; datum = Lie algebra of the diagonal torus).
+The same is done for `O₂ₗ` in split form `JD` (`instRankGroupEqRankLieSoD`), using
+`LieRankSoD.rank_soD`.
+
+Tier: proved (types B and D, characteristic zero; datum = Lie algebra of the diagonal torus).
 -/
 
 set_option linter.unusedSectionVars false
 
-namespace QOU.Atomicity.RankGroupLieSoB
+namespace QOU.Atomicity.RankGroupLieOrtho
 
 open Matrix DualNumber TrivSqZeroExt QOU.Atomicity.TangentForm QOU.Atomicity.RankGroupLie
 open LieAlgebra.Orthogonal Module
@@ -149,4 +153,87 @@ theorem so3_groupRank_eq_one {F : Type} [Field F] [CharZero F] :
   simp only [Fintype.card_fin] at h
   exact ⟨h'.trans h, h⟩
 
-end QOU.Atomicity.RankGroupLieSoB
+/-! ## Type `D` (split): `O₂ₗ` -/
+
+section TypeD
+
+variable {l F : Type u} [Fintype l] [DecidableEq l] [Field F]
+
+/-- **Lie of the diagonal torus of `O₂ₗ`** (split form `JD`), over any commutative ring. -/
+theorem tangent_diagonal_soD {K : Type*} [CommRing K] (A : Matrix (l ⊕ l) (l ⊕ l) K) :
+    ((∀ a b, a ≠ b → tangentPoint A a b = 0) ∧
+        (tangentPoint A)ᵀ * TangentForm.lift (JD l K) * tangentPoint A =
+          TangentForm.lift (JD l K)) ↔
+      ((∀ a b, a ≠ b → A a b = 0) ∧ A ∈ typeD l K) := by
+  rw [tangent_preserves_iff, typeD, mem_skewAdjointMatricesLieSubalgebra,
+    mem_skewAdjointMatricesSubmodule]
+  unfold Matrix.IsSkewAdjoint Matrix.IsAdjointPair
+  rw [Matrix.mul_neg, add_eq_zero_iff_eq_neg]
+  refine and_congr_left' (forall_congr' fun i => forall_congr' fun j => ?_)
+  refine imp_congr_right fun hij => ?_
+  rw [tangentPoint_apply_of_ne A hij, eps_mul_inl_eq_zero]
+
+/-- The orthogonal group of Mathlib's split type-`D` form `JD`. -/
+def orthoGroupD (l F : Type u) [Fintype l] [DecidableEq l] [Field F] :
+    Submonoid (Matrix (l ⊕ l) (l ⊕ l) F) where
+  carrier := {A | Aᵀ * JD l F * A = JD l F}
+  mul_mem' := by
+    intro A B (hA : Aᵀ * JD l F * A = JD l F) (hB : Bᵀ * JD l F * B = JD l F)
+    show (A * B)ᵀ * JD l F * (A * B) = JD l F
+    rw [Matrix.transpose_mul]
+    calc Bᵀ * Aᵀ * JD l F * (A * B) = Bᵀ * (Aᵀ * JD l F * A) * B := by noncomm_ring
+      _ = JD l F := by rw [hA, hB]
+  one_mem' := by
+    show (1 : Matrix (l ⊕ l) (l ⊕ l) F)ᵀ * JD l F * 1 = JD l F; simp
+
+/-- Diagonal elements of `𝔰𝔬₂ₗ`: the Lie algebra of the diagonal torus of `O₂ₗ`. -/
+def soDToral (l F : Type u) [Fintype l] [DecidableEq l] [Field F] :
+    Submodule F (Matrix (l ⊕ l) (l ⊕ l) F) :=
+  { carrier := {A | (∀ a b, a ≠ b → A a b = 0) ∧ A ∈ typeD l F}
+    add_mem' := by
+      rintro A B ⟨hA, sA⟩ ⟨hB, sB⟩
+      exact ⟨fun a b h => by simp [hA a b h, hB a b h], (typeD l F).add_mem sA sB⟩
+    zero_mem' := ⟨fun _ _ _ => rfl, (typeD l F).zero_mem⟩
+    smul_mem' := by
+      rintro c A ⟨hA, sA⟩
+      exact ⟨fun a b h => by simp [hA a b h], (typeD l F).smul_mem c sA⟩ }
+
+/-- `Lie(T_D) ≅ Fˡ`, `diag(a, -a) ↔ a`. -/
+def soDToralEquiv : soDToral l F ≃ₗ[F] (l → F) where
+  toFun A i := (A.1 : Matrix (l ⊕ l) (l ⊕ l) F) (Sum.inl i) (Sum.inl i)
+  invFun a := ⟨Matrix.diagonal (QOU.Atomicity.LieRankSp.spDiag a),
+    fun p q h => by simp [h], QOU.Atomicity.LieRankSoD.diagonal_spDiag_mem a⟩
+  map_add' := by intro a b; rfl
+  map_smul' := by intro c a; rfl
+  left_inv := by
+    rintro ⟨A, hA, sA⟩
+    apply Subtype.ext
+    ext p q
+    by_cases hpq : p = q
+    · subst hpq
+      rcases p with i | i
+      · simp [QOU.Atomicity.LieRankSp.spDiag]
+      · simp [QOU.Atomicity.LieRankSp.spDiag, QOU.Atomicity.LieRankSoD.so_diag_inr A sA i]
+    · simp [hpq, hA p q hpq]
+  right_inv := by intro a; funext i; simp [QOU.Atomicity.LieRankSp.spDiag]
+
+theorem finrank_soDToral : finrank F (soDToral l F) = Fintype.card l := by
+  rw [soDToralEquiv.finrank_eq, Module.finrank_fintype_fun_eq_card]
+
+/-- **T4 for type `D` (split).** `dim Lie(T_D) = rank 𝔰𝔬₂ₗ = l`, characteristic zero. -/
+theorem finrank_torus_eq_rank_soD [CharZero F] :
+    finrank F (soDToral l F) = LieAlgebra.rank F (typeD l F) := by
+  rw [finrank_soDToral, QOU.Atomicity.LieRankSoD.rank_soD]
+
+/-- The rank datum of `O₂ₗ`: the dimension of the Lie algebra of its diagonal torus. -/
+noncomputable instance : QOU.Atomicity.AlgebraicGroupRank (orthoGroupD l F) :=
+  ⟨finrank F (soDToral l F)⟩
+
+/-- **`RankGroupEqRankLie` holds for `O₂ₗ`** (split form, char 0). -/
+instance instRankGroupEqRankLieSoD [CharZero F] :
+    QOU.Atomicity.RankGroupEqRankLie F (typeD l F) (orthoGroupD l F) :=
+  ⟨finrank_torus_eq_rank_soD⟩
+
+end TypeD
+
+end QOU.Atomicity.RankGroupLieOrtho
