@@ -162,7 +162,7 @@ theorem Cover.sieve_inf_le_meet [HasPullbacks C] {X : C} (𝒱 𝒲 : Cover.{w'}
   rintro Y g ⟨⟨Z, h, _, ⟨j⟩, rfl⟩, ⟨Z', h', _, ⟨k⟩, he⟩⟩
   refine ⟨pullback (𝒱.arr j) (𝒲.arr k), pullback.lift h h' he.symm,
     pullback.fst _ _ ≫ 𝒱.arr j, Presieve.ofArrows.mk (j, k), ?_⟩
-  simp
+  exact pullback.lift_fst_assoc _ _ _ _
 
 /-- For a Grothendieck topology, the meet of two covering covers is covering. -/
 theorem Cover.generate_meet_mem [HasPullbacks C] (Jt : GrothendieckTopology C) {X : C}

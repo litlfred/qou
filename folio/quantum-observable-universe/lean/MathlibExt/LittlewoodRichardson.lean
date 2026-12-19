@@ -354,7 +354,7 @@ theorem isLRTableau_rowSumTableau (la mu : YoungDiagram) :
       have hL : ((skewCells (rowSum la mu) la).filter
           fun d => readLE d c.1 ∧ d.1 = (i : ℕ) + 1) ⊆
           (skewCells (rowSum la mu) la).filter fun d => d.1 = (i : ℕ) + 1 :=
-        monotone_filter_right _ (fun _ h => h.2)
+        monotone_filter_right _ (fun _ _ h => h.2)
       rw [hR]
       refine (card_le_card hL).trans ?_
       rw [card_skewCells_rowSum_row, card_skewCells_rowSum_row]

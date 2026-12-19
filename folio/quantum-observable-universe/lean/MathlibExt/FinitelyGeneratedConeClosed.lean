@@ -451,7 +451,7 @@ theorem coneSpan_sum_apply {ι' : Type*} [Fintype ι']
     (v : ι' → EuclideanSpace ℝ (Fin p)) (x : ι' → ℝ) (q : Fin p) :
     (∑ i, x i • v i) q = ∑ i, x i * v i q := by
   show (∑ i, x i • v i) q = _
-  rw [Finset.sum_apply]
+  rw [WithLp.ofLp_sum, Finset.sum_apply]
   simp
 
 /-- Generators of `{Bl + s : l free, s ≥ 0} ⊆ ℝ^p`: the columns of `B`

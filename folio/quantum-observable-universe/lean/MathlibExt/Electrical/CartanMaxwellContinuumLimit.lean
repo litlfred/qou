@@ -323,8 +323,8 @@ theorem qem_colour_blind_and_trace_orthogonal {R m : Type*} [CommRing R]
     ewTensorId Q_ew * idTensorColour X_c - idTensorColour X_c * ewTensorId Q_ew = 0 ∧
     Matrix.trace (ewTensorId Q_ew * idTensorColour X_c) = 0 := by
   refine ⟨?_, ?_⟩
-  · rw [ewTensorId_mul_idTensorColour, idTensorColour_mul_ewTensorId, sub_self]
-  · rw [ewTensorId_mul_idTensorColour]
+  · erw [ewTensorId_mul_idTensorColour, idTensorColour_mul_ewTensorId, sub_self]
+  · erw [ewTensorId_mul_idTensorColour]
     have htr : Matrix.trace (fun p q : m × Fin 3 => Q_ew p.1 q.1 * X_c p.2 q.2) =
         Matrix.trace Q_ew * Matrix.trace X_c := by
       simp only [Matrix.trace, Matrix.diag, Fintype.sum_prod_type]

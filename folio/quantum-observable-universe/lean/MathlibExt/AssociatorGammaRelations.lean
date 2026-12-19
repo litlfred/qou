@@ -246,7 +246,8 @@ theorem hexagon_degree_two {μ : K} {z : ℕ → K} (h : IsDepthOneHexagon μ z)
   have hb' : algebraMap ℚ K (bernoulli 2) * 6 = 1 := by
     rw [hb, ← map_ofNat (algebraMap ℚ K) 6, ← map_mul]; norm_num
   norm_num [factorial] at h1
-  linear_combination 6 * h1 - μ ^ 2 * hb'
+  have hs : algebraMap ℚ K (1 / 6) * 6 = 1 := hb ▸ hb'
+  linear_combination 6 * h1 - μ ^ 2 * hs
 
 /-! ### Level `N`: distribution and multiplication -/
 
