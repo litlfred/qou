@@ -1,6 +1,6 @@
 # Site spacing: no principle other than "the mean" gives d = 3a (bean qou-djv9)
 
-**Date:** 2026-12-19 · **Bean:** qou-djv9 (milestone qou-mfx1) · **Scope:** (b) for the volume and Wigner–Seitz rules (under Legendre's π² ∉ ℚ, a cited hypothesis), (a) for the list as a whole. Nothing is wired; no production number, content block or scorecard row changes.
+**Date:** 2026-12-19 · **Bean:** qou-djv9 (milestone qou-mfx1) · **Scope:** (b) for the volume and Wigner–Seitz rules (unconditional at ℝ: π² ∉ ℚ is proved in Lean), (a) for the list as a whole. Nothing is wired; no production number, content block or scorecard row changes.
 **Lean:** [`QOU/Nuclear/SpacingVolumeRulesExcluded.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/SpacingVolumeRulesExcluded.lean) (any commutative ring, division-free, `π` a named constant; axioms `propext`, `Classical.choice`, `Quot.sound`).
 **Probe:** [`computations/probes/spacing_principles/`](../../computations/probes/spacing_principles/), preregistration committed alone first (`201cda3f1`), then `probe.py` and `probe.out.json`. Exact sympy. No measured value is an input.
 
@@ -12,7 +12,7 @@ The bean's open item is "one density derived and shared by Coulomb, shell and la
 
 - FCC cell d³/√2 and packing π/(3√2): Conway–Sloane; Hales (`library/arxiv-0902.0350v1`).
 - Participation volume 1/∫ρ² (inverse participation ratio): Bell–Dean 1970, Thouless 1974 (not held; used as a definition).
-- π² irrational: Legendre 1794. Mathlib proves only `irrational_pi`, so the Lean carries it as a hypothesis.
+- π² irrational: Legendre 1794. Mathlib proves only `irrational_pi`, so [`QOU/Transcendental/Analysis/PiSqIrrational.lean`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/Analysis/PiSqIrrational.lean) proves `irrational_pi_sq`, adapting Mathlib's Cartwright proof (Bhavik Mehta, Apache 2.0) with the polynomials re-indexed in θ². The ring-first file keeps it as a hypothesis; [`SpacingVolumeRulesReal.lean`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/SpacingVolumeRulesReal.lean) discharges it at ℝ (`ne_three_of_volume_rule_real`, axioms propext/choice/Quot.sound).
 - Library scan (query in the preregistration): nothing fixes a lattice spacing from a smearing range.
 
 ## Result
@@ -33,4 +33,4 @@ The bean's open item is "one density derived and shared by Coulomb, shell and la
 
 ## Verdict (by the preregistered rule)
 
-No candidate other than P7 gives d = 3a. The mean-separation Reading stays a Reading: the spacing is not derived, and this list gives no principle that forces it. Any future principle that does must avoid comparing a cell or ball volume with a volume read off the density (excluded in scope b, modulo Legendre); a moment equation like P7 is the only shape left that can give a rational d/a. The bean stays open.
+No candidate other than P7 gives d = 3a. The mean-separation Reading stays a Reading: the spacing is not derived, and this list gives no principle that forces it. Any future principle that does must avoid comparing a cell or ball volume with a volume read off the density (excluded in scope b, unconditionally at ℝ); a moment equation like P7 is the only shape left that can give a rational d/a. The bean stays open.
