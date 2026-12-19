@@ -8,7 +8,7 @@ priority: normal
 tags:
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T05:00:00Z
 parent: qou-j79y
 ---
 
@@ -23,3 +23,14 @@ Category: math: Lean backing gap. Verdict: open; math, goes on theme card L. Che
 ## Round-3 note 2026-12-15
 
 Lean backing gap for prop:fermion-boson-knot-link. Belongs to the Lean foundations work. Not drained in the round-3 sweep, thread "Drain figure and chore backlogs".
+
+## 2026-12-19 note (thread "Re-home orphan beans") — stays OPEN (rule 13a)
+
+The owner's 2026-12-07 "Split it" is applied on main (commit 1bed4be78):
+`prop:fermion-boson-knot-link` keeps the proved component count (Lean
+`t2_knot_iff_odd_link_iff_even`), and the identification moved to the new
+`conj:fermion-boson-weight` (`knots-particles-confinement/fermion-boson-weight.md`), whose
+status note names this bean as its tracker. So the split is done, but this bean now tracks an
+open conjecture and must not be closed: its remaining items are (1) odd n: Reeb winding gives
+wt_{!=0}(alpha) != 0; (2) even n: additivity of torus weights over the two antiparallel
+components; (3) the spin-statistics reading; no Lean statement yet.
