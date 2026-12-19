@@ -194,4 +194,19 @@ theorem central_element_higgs_eq_quark_cube (a ω t : R) (ha : a ^ 2 = 1) (hω :
   have : (a * ω * t) ^ 3 = (a ^ 2) * a * ω ^ 3 * t ^ 3 := by ring
   rw [this, ha, hω]; ring
 
+
+/-- **No summand needed (any commutative `R`).** Over a ring where `2` or `6` (or `[3]_q!`) is not a
+unit, `H` need not be a summand of `Q ⊗ Q ⊗ Q`; only a morphism `f : Q^⊗3 → H` exists (built from
+the `ε` contraction and the determinant contraction `W^⊗3 → R`, both division-free). Naturality
+`c_H · f x = f (c_{Q³} · x)`, with `c_{Q³} = c_Q³` by monoidality and one regular value `f x₀` (the
+determinant contraction hits `1`), forces `c_H = c_Q ^ 3`. -/
+theorem higgs_twist_eq_quark_cube_of_map {M N : Type*} [AddCommGroup M] [Module R M]
+    [AddCommGroup N] [Module R N] (f : M →ₗ[R] N) (cQ cH : R)
+    (hnat : ∀ x, cH • f x = f ((cQ ^ 3) • x)) (x₀ : M)
+    (hreg : ∀ r : R, r • f x₀ = 0 → r = 0) : cH = cQ ^ 3 := by
+  have h := hnat x₀
+  rw [map_smul] at h
+  have : (cH - cQ ^ 3) • f x₀ = 0 := by rw [sub_smul, h, sub_self]
+  exact sub_eq_zero.mp (hreg _ this)
+
 end QOU.StandardModel.VevPivotalTwist
