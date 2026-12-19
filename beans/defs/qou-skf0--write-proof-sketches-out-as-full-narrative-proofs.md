@@ -1,15 +1,14 @@
 ---
 # qou-skf0
-$schema: bean/1.0.0
-title: 'Write proof sketches out as full narrative proofs (45 Proof (sketch) blocks + 25 candidates)'
-status: todo
+title: Write proof sketches out as full narrative proofs (45 Proof (sketch) blocks + 25 candidates)
+status: in-progress
 type: epic
 priority: normal
 tags:
     - narrative-proof
     - proof-sketch
 created_at: 2026-12-18T18:55:00Z
-updated_at: 2026-12-18T18:55:00Z
+updated_at: 2026-12-19T14:50:39Z
 parent: qou-uisz
 ---
 
@@ -120,3 +119,7 @@ Since qou PR #15556 (with folio-assistant-sci #324, cat-harness-tools #2693) a p
 - 2026-12-19 04:40Z: PR 15802 head 2ce8cb6ee6. LP dual attains primal infimum (no attainment assumed); duality for functionals on any f.d. real V; TL_3 trace form tau(xy) indefinite (tau(x^2)=2/d^2-2<0). Sketch Step 4 closed; Step 5 (shadow-price reading) open.
 - 2026-12-19 04:45Z: PR 15802 head acc26a5b22. shadow_prices proves Step 5 (dual value = primal inf, u is a subgradient of the value function, complementary slackness). Corollary "every tau-extracted coefficient is a shadow price" holds only for LP dual variables. Audit notes Jones positivity is tau(x* x), not tau(x^2).
 - 2026-12-19 04:55Z: PR 15802 head ddf13cf4ef. Length strata = graded pieces (q=1). Rank-one idempotents both depth 1; n=3 block depths 3,2,3 (hand). Q5 (corollary wording), Q6 (depth notion vs sum range) added to handoff owner questions.
+
+
+## Claim 2026-12-19T15:05Z
+Holder: thread "Drain citation and exposition beans" (session_0151ZZJyjnZMK9NuavehPVTU). Starting with the 11 provable sketches. Note for qou-uisz: a fresh scan finds 1 of 1022 results with no proof, and it is the cited prop:coend-ribbon-functional (allowed), so the missing-proof gap is drained.
