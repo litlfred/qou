@@ -504,6 +504,7 @@ import MathlibExt.TauRhoHodgeLiftInterface
 import MathlibExt.UnitGtOneDichotomy
 import MathlibExt.UqSl2Classification
 import MathlibExt.UqSl2Modules
+import MathlibExt.UqSl2TensorInvariants
 import MathlibExt.WronskianHeight
 import MathlibExt.WronskianIndex
 import MathlibExt.YekutieliIntegration
@@ -583,6 +584,7 @@ import QOU.BraidsAndKnots.Drinfeld.TwistAlgebra
 import QOU.BraidsAndKnots.ElectronLevelWord
 import QOU.BraidsAndKnots.ElectronPositronWrithe
 import QOU.BraidsAndKnots.ElectronWordCandidates
+import QOU.BraidsAndKnots.FibreCoamenabilityTL
 import QOU.BraidsAndKnots.FibreRankTwoAndE0Closure
 import QOU.BraidsAndKnots.FigureEightPachnerAndJetTranscendence
 import QOU.BraidsAndKnots.FigureEightSelfDuality
