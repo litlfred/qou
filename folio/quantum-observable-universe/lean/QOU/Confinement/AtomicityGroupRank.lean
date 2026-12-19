@@ -103,7 +103,11 @@ must actually *prove* that the group's maximal-torus dimension equals the Lie-al
 generic-`ad`-nullity — the whole content of the theorem. Establishing that in general
 requires the maximal-torus / Lie-functor theory Mathlib lacks.
 
-**OPEN PREMISE — no canonical instance is provided.** Per the anti-laundering rule
+**Instances (Dec 19 2026):** `RankGroupLieEnd` proves this class, over `Module.End`, for
+`SL(V)` and for the isometry group of a nondegenerate `±`-symmetric form with a hyperbolic
+basis (`Sp₂ₗ`, split `SO₂ₗ`), in characteristic zero (rank datum = dimension of the Lie
+algebra of the torus diagonal in a chosen basis). For other groups it stays an
+**OPEN PREMISE — no general instance is provided.** Per the anti-laundering rule
 (`AGENTS.md §"Axiomatization is NOT a Proof"`), writing this class does **not** prove
 `rank G = rank Lie(G)`; the theorem remains mathematically open in this corpus. Any
 downstream result depending on it is a *rigorous conditional* (proved modulo this class),
