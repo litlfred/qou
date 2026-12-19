@@ -5,7 +5,10 @@ import json, sys
 import sympy as sp
 from sympy import Rational as Q, sqrt, factorial, exp, integrate, oo, symbols, simplify
 from sympy.physics.hydrogen import R_nl
+import pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools/qou-substrate/python"))
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
 
 r = symbols("r", positive=True)
 
@@ -25,7 +28,7 @@ def gordon(n, l, n2, l2):
     return pre * t
 
 out = {"D1": [], "D3": {}, "D4": {}, "D5": {}}
-mp.mp.dps = 30
+set_compute_dps()
 # D1: Gordon vs exact integral, n,n' <= 4, l' = l-1, n != n'
 bad = 0
 for n in range(1, 5):
@@ -63,11 +66,11 @@ def sq(n):
     return sp.Rational(2**8 * n**7 * (n - 1)**(2 * n - 5), (n + 1)**(2 * n + 5)) if n > 2 else sp.Rational(2**8 * 2**7, 3**9)
 chk = all(sp.simplify(exact_elem(n, 1, 1, 0)**2 - sq(n)) == 0 for n in range(2, 7))
 out["D1_1s_np_closed_form_verified_n2_6"] = bool(chk)
-mp.mp.dps = 40
+set_compute_dps()
 tot = mp.mpf(0)
 for n in range(2, 51):
     dE = (1 - mp.mpf(1) / n**2) / 2
     tot += 2 * mp.mpf(sq(n).p) / mp.mpf(sq(n).q) / 3 / dE
-out["D5"] = {"bound_sum_n_le_50": mp.nstr(tot, 12), "fraction_of_9_over_2": mp.nstr(tot / mp.mpf(4.5), 8)}
+out["D5"] = {"bound_sum_n_le_50": mp.nstr(tot, 12), "fraction_of_9_over_2": mp.nstr(tot / mp.mpf("4.5"), 8)}
 print(json.dumps(out, indent=1))
 json.dump(out, open(sys.argv[1] if len(sys.argv) > 1 else "/tmp/hdp.json", "w"), indent=1)
