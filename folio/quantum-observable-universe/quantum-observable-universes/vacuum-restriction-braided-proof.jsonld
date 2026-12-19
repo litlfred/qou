@@ -16,6 +16,7 @@
     "papers/quantum-observable-universe/blocks/prop-vacuum-restriction-braided"
   ],
   "leanRef": "qou:MathlibExt.MugerCentre.vacuum_restriction",
+  "leanVerified": true,
   "text": "vacuum-restriction-braided-proof.md",
   "provenance": "authored"
 }

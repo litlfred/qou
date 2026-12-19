@@ -12,6 +12,6 @@ export default remark({
     "woronowicz1988",
   ],
   title: "Tannaka–Krein duality and the fibre functor",
-  uses: ["def:quantum-universe", "prop:transcription-naturality-tannakian-comparison"],
+  uses: ["def:quantum-universe", "def:quantum-universe-model", "prop:transcription-naturality-tannakian-comparison"],
   tags: ["tannaka-krein", "reconstruction"],
 });

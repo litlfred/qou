@@ -20,6 +20,7 @@ export default conjecture({
     },
   ],
   label: "conj:q-hecke-eigenvalue",
+  proofs: ["prf:q-hecke-eigenvalue-sketch"],
   renamedFrom: ["prop:q-hecke-eigenvalue"],
   lean: { ref: "qou:QOU.QGeometricLanglands.q_hecke_eigenvalue", validation: "not_checked" },
   title: "$q$-Hecke eigenvalues from the fibre functor",

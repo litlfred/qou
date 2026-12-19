@@ -15,6 +15,8 @@ $(2T_{pn})^2 = [2]_q^2 \cdot I$; equivalently, in
 $\mathrm{M}_2(\mathbb{Z}[\tfrac12][q^{\pm 1}])$,
 $T_{pn}^2 = \dfrac{[2]_q^2}{4} \cdot I$.
 
+Both identities are the images, in the regular representation on the basis $(\sigma, 1)$, of the [transfer-element identities](#prop:transfer-element-identities) $\sigma(\sigma - h) = 1$ and $(2\sigma - h)^2 = [2]_q^2$ in the Hecke algebra.
+
 The corollaries — nuclear binding from mixed crossings and the scalar
 pairing per mixed-crossing pair — are collected in
 [the transfer-matrix-identity corollaries](#rem:transfer-matrix-identities-context).

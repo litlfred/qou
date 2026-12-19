@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sansonetti-martin2005",
+  "type": "article-journal",
+  "title": "Handbook of Basic Atomic Spectroscopic Data",
+  "author": [
+    {
+      "family": "Sansonetti",
+      "given": "J. E."
+    },
+    {
+      "family": "Martin",
+      "given": "W. C."
+    }
+  ],
+  "container-title": "Journal of Physical and Chemical Reference Data",
+  "volume": "34",
+  "issue": "4",
+  "page": "1559-2259",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "DOI": "10.1063/1.1800011",
+  "URL": "https://physics.nist.gov/PhysRefData/Handbook/"
+}

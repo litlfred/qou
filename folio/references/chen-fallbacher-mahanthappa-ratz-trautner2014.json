@@ -1,0 +1,16 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chen-fallbacher-mahanthappa-ratz-trautner2014",
+  "type": "article",
+  "title": "CP Violation from Finite Groups",
+  "author": [
+    { "family": "Chen", "given": "Mu-Chun" },
+    { "family": "Fallbacher", "given": "Maximilian" },
+    { "family": "Mahanthappa", "given": "K. T." },
+    { "family": "Ratz", "given": "Michael" },
+    { "family": "Trautner", "given": "Andreas" }
+  ],
+  "issued": { "date-parts": [[2014]] },
+  "URL": "https://arxiv.org/abs/1402.0507",
+  "note": "Title and authors verified 2026-12-18 by web fetch of arXiv 1402.0507 (PDF); journal not verified, left out. Classifies finite groups by the twisted Frobenius-Schur indicator; A5 is type II A (a CP with real Clebsch-Gordan coefficients exists). Cited by conj:ckm-hodge-dual-coupling (owner card 2026-12-18 19:31Z, 'Restate as CP-odd map')."
+}
