@@ -1131,6 +1131,9 @@ import QOU.Core.HeckeWordAction
 import QOU.Core.HeckeNormalFormBasis
 import QOU.Core.HeckeWedderburnData
 import QOU.Core.HeckeWedderburnSymbolic
+import QOU.Core.HeckeIdempotentExistence
+import QOU.Core.ToddAhatHalfDensity
+import QOU.Core.KenyonDiracLaplacian
 import QOU.Core.HermFormBoundary
 import QOU.Core.HiggsVacuumResidual
 import QOU.Core.HomogeneousLawvereEudoxusSurreal
