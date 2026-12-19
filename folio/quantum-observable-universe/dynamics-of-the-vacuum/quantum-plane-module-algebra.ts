@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:quantum-plane-module-algebra",
   title: "The quantum plane is a $\\mathcal{U}_q(\\mathfrak{sl}_2)$-module algebra",
-  lean: { ref: "qou:QOU.QuantumGroup.QuantumPlaneCovariant.planeRep",
+  lean: { ref: "qou:QOU.QuantumGroup.QuantumPlaneCovariant.planeRep_moduleAlgebra",
     validation: "not_checked",
   },
   uses: ["def:quantum-plane-covariant-action", "def:quantum-su2"],

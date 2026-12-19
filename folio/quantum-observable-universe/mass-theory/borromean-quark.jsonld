@@ -33,7 +33,7 @@
     "exceptional-divisor",
     "hyperbolic-volume"
   ],
-  "leanRef": "qou:QOU.ParticleInteractions.BorromeanQuark",
+  "leanRef": "qou:QOU.Archimedean.BorromeanBaryon",
   "text": "borromean-quark.md",
   "leanSource": "borromean-quark.lean",
   "provenance": "authored"

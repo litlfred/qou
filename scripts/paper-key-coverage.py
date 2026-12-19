@@ -115,10 +115,16 @@ def main() -> int:
     undef_refs = sorted(k for k in refs if k not in labels)
     print(f"==> scanned {len(files)} file(s): {len(cites)} citation key(s) against {len(entries)} bibliography "
           f"entr(ies) in {', '.join(bibdbs) or 'NO \\bibliography'}; {len(refs)} reference target(s) against {len(labels)} label(s)")
+    # Bibliography findings are QA warnings, never a gate (owner, 2026-12-19
+    # 01:59Z: "Biblio is not supposed to be merge gate. Only qa"): missing
+    # databases and undefined citation keys are reported, and only undefined
+    # \ref / \hyperref targets fail the scan.
     for p in missing_db:
-        print(f"✗ bibliography database {p} does not exist")
+        print(f"::warning::bibliography database {p} does not exist (QA warning, not a gate)")
+    if not bibdbs:
+        print("::warning::no \\bibliography in the build (QA warning, not a gate)")
     base = json.loads(Path(a.baseline).read_text()) if a.baseline else {}
-    failing = bool(missing_db or not bibdbs)
+    failing = False
     for name, undef, src, bkey in (("citation", undef_cites, cites, "undefined_citations"),
                                    ("reference", undef_refs, refs, "undefined_references")):
         old = set(base.get(bkey, {})) if a.baseline else set()
@@ -130,8 +136,11 @@ def main() -> int:
         if not new:
             print(f"✓ no {'new ' if a.baseline else ''}undefined {name} key")
             continue
-        failing = True
-        print(f"✗ {len(new)} {'new ' if a.baseline else ''}undefined {name} key(s); first use of each:")
+        if name == "citation":
+            print(f"::warning::{len(new)} {'new ' if a.baseline else ''}undefined citation key(s) (bibliography: QA warning, not a gate)")
+        else:
+            failing = True
+        print(f"{'⚠' if name == 'citation' else '✗'} {len(new)} {'new ' if a.baseline else ''}undefined {name} key(s); first use of each:")
         for k in new[: a.max_list]:
             print(f"    {k}    ({src[k]})")
         if len(new) > a.max_list:

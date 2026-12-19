@@ -17,7 +17,19 @@ export default chapter({
     section({
       title: "How to read this chapter",
       label: "sec:particles-defined-reading",
-      blocks: ["particles-defined-intro"],
+      blocks: [
+        "particles-defined-intro",
+        "particle-knot-notation",
+        "knot-notation-convention-table1-data",
+        "particle-knot-catalogue",
+      ],
+    }),
+    // Moved from the introduction's "For physicists" section (Carl's card
+    // tap 2026-12-19): bra-ket notation first appears here, in Vol II.
+    section({
+      title: "Notation for physical states",
+      label: "sec:particles-defined-state-notation",
+      blocks: ["intro-physics-notation-translation"],
     }),
     section({
       title: "Antiparticles",
