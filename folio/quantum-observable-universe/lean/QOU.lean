@@ -952,6 +952,9 @@ import QOU.Core.Cech.ColimitH1
 import QOU.Core.Cech.DominantCover
 import QOU.Core.Cech.Genus4DegreeLinear
 import QOU.Core.Cech.Genus4GaussBonnet
+import QOU.Core.Cech.TriSurface
+import QOU.Core.Cech.BringTriSurface
+import QOU.Core.Cech.Genus4TriSurface
 import QOU.Core.Cech.OpenCocycleAlgebra
 import QOU.Core.Cech.OpenColimitAlgebra
 import QOU.Core.Cech.OpenCover
