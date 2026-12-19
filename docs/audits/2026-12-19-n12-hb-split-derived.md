@@ -23,3 +23,15 @@ bar-odd half `A₋` of `T(2,8)`.
 
 The Plancherel-ordering reading that puts W, Z, H on the genera, and the `T(3,5)` force-table
 reading. Count unchanged (14).
+
+## Addendum: H/Z ordering collapsed into the quartic premise (tap 00:44Z)
+
+Decision cmsg_01CLiYvjTLE97k3bqmy2GDQMMK29W3csW6igaggHFPcAS9, option "Collapse into the λ premise".
+
+`MathlibExt/HiggsZOrdering.lean` (std axioms only):
+
+- `four_mul_sub`: from `m_H² = 2λv²` and `4m_Z² = (g² + g′²)v²`, `4(m_H² − m_Z²) = v²(8λ − (g² + g′²))` over any commutative ring.
+- `quartic_premise`: with `6m_H = [3]v` (thm:higgs-plancherel-and-spectral-quartic, item 4), `36(m_H² − m_Z²) = v²([3]² − 9(g² + g′²))`.
+- `lt_iff`: over a strictly ordered commutative ring, with nonnegative masses and `v ≠ 0`, `m_Z < m_H ↔ g² + g′² < 8λ`.
+
+N12 no longer carries a separate Plancherel-ordering reading for H versus Z. The comparison is an inequality between the existing quartic premise and the gauge couplings; this PR does not evaluate it (no values enter the proof).
