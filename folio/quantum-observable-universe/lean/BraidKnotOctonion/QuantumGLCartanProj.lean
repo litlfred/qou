@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 QOU contributors.
 -/
-import BraidKnotOctonion.QuantumGLCommutant
+import BraidKnotOctonion.QuantumGLHWDim
 
 /-!
 # Weight projectors are polynomials in the Cartan elements (G3.4 follow-up 1, bean `qou-gl34`)
@@ -134,5 +134,53 @@ theorem range_jimbo_eq_commutant_cartan {L : Type*} [Field L] [LinearOrder L]
     (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) :
     LinearMap.range (JimboGL.jimbo d q hq m).toLinearMap = commutant (uqGensCartan q m) := by
   rw [range_jimbo_eq_commutant q hq hq2 m, commutant_uqGens_eq_cartan q hq hq2 m]
+
+/-! ### The same on operators -/
+
+/-- **Weight projectors are Cartan polynomials** at generic `q`, on operators. -/
+theorem _root_.QOU.SchurWeyl.QuantumGLRing.weightEnd_mem_adjoin_cartan (q : K) (hq : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (μ : Fin d → ℕ) :
+    (QuantumGLRing.weightEnd μ : Module.End K (QuantumGLRing.Tensor K d n))
+      ∈ Algebra.adjoin K (QuantumGLRing.cartanSet (K := K) (d := d) (n := n)) := by
+  have hmap : (Algebra.adjoin K (cartanSet (K := K) (d := d) (n := n))).map
+      (QuantumGLRing.endOf K d n).toAlgHom
+      ≤ Algebra.adjoin K (QuantumGLRing.cartanSet (K := K) (d := d) (n := n)) := by
+    rw [AlgHom.map_adjoin]
+    refine Algebra.adjoin_mono ?_
+    rintro _ ⟨_, ⟨c, rfl⟩, rfl⟩
+    exact ⟨c, QuantumGLRing.endOf_cartan c⟩
+  rw [← QuantumGLRing.endOf_weightProj]
+  exact hmap ⟨_, weightProj_mem_adjoin_cartan q hq hq2 μ, rfl⟩
+
+/-- **The commutant does not see the weight projectors** at generic `q`, on operators. -/
+theorem _root_.QOU.SchurWeyl.QuantumGLRing.commutant_uqGens_eq_cartan (q : K) (hq : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) :
+    QuantumGLRing.commutant (QuantumGLRing.uqGens (d := d) q q⁻¹ m)
+      = QuantumGLRing.commutant (QuantumGLRing.uqGensCartan q q⁻¹ m) := by
+  apply le_antisymm
+  · intro Y hY X hX
+    exact hY X (QuantumGLRing.uqGensCartan_subset q q⁻¹ m hX)
+  · intro Y hY X hX
+    rcases hX with h | h | ⟨μ, rfl⟩
+    · exact hY X (Or.inl h)
+    · exact hY X (Or.inr h)
+    · have hle : Algebra.adjoin K (QuantumGLRing.cartanSet (K := K) (d := d) (n := m + 1))
+          ≤ Subalgebra.centralizer K {Y} := by
+        refine Algebra.adjoin_le ?_
+        rintro _ ⟨c, rfl⟩
+        rw [SetLike.mem_coe, Subalgebra.mem_centralizer_iff]
+        rintro _ rfl
+        exact (hY _ (Or.inr ⟨c, rfl⟩))
+      exact (Subalgebra.mem_centralizer_iff K).1
+        (hle (QuantumGLRing.weightEnd_mem_adjoin_cartan q hq hq2 μ)) Y rfl
+
+/-- **G3.4 on operators with the smaller generator set** `{E_i, F_i, Cartan}`. -/
+theorem _root_.QOU.SchurWeyl.QuantumGLRing.range_rhoGL_eq_commutant_cartan
+    [LinearOrder K] [IsStrictOrderedRing K] [NeZero d] (q : K) (hq : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) :
+    LinearMap.range (QuantumGLRing.rhoGL (d := d) q q⁻¹ (mul_inv_cancel₀ hq) m).toLinearMap
+      = QuantumGLRing.commutant (QuantumGLRing.uqGensCartan q q⁻¹ m) := by
+  rw [QuantumGLRing.range_rhoGL_eq_commutant q hq hq2 m,
+    QuantumGLRing.commutant_uqGens_eq_cartan q hq hq2 m]
 
 end QOU.SchurWeyl.QuantumGL

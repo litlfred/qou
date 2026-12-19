@@ -123,6 +123,21 @@ theorem weightEnd_mem_uqGens (q qi : K) (m : ℕ) (μ : Fin d → ℕ) :
     weightEnd μ ∈ uqGens (d := d) q qi m :=
   Or.inr (Or.inr ⟨μ, rfl⟩)
 
+/-- The Cartan elements as operators. -/
+def cartanSet {n : ℕ} : Set (Module.End K (Tensor K d n)) := {X | ∃ c : Fin d → K, X = cartanEnd c}
+
+/-- The generators without the weight projectors: `E_i`, `F_i` and the Cartan elements. -/
+def uqGensCartan (q qi : K) (m : ℕ) : Set (Module.End K (Tensor K d (m + 1))) :=
+  {X | (∃ i j : Fin d, (j : ℕ) = i + 1 ∧
+        (X = raiseEnd q qi (m + 1) i j ∨ X = lowerEnd q qi (m + 1) i j)) ∨
+      ∃ c : Fin d → K, X = cartanEnd c}
+
+theorem uqGensCartan_subset (q qi : K) (m : ℕ) :
+    uqGensCartan (d := d) q qi m ⊆ uqGens q qi m := by
+  rintro X (h | h)
+  · exact Or.inl h
+  · exact Or.inr (Or.inl h)
+
 /-- `F_i` is the adjoint of `E_i` for the dot product. -/
 theorem dot_lowerEnd (q qi : K) {n : ℕ} (i j : Fin d) (u v : Tensor K d n) :
     u ⬝ᵥ lowerEnd q qi n i j v = raiseEnd q qi n i j u ⬝ᵥ v := by
