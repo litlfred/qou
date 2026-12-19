@@ -1,14 +1,13 @@
 ---
 # qou-l1gv
-$schema: bean/1.0.0
 title: 'GAP: alpha* is 14.7% stale in the corpus and its determining producer cannot run'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T13:05:13Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T11:12:19Z
 parent: qou-5vkl
 ---
 
@@ -287,3 +286,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 closed (thread "Drain witness hygiene beans", session https://claude.ai/code/session_0151ZZK1QTmAWw1e9irdJJ2H)
+Settled on main. alpha* was excised 2026-08-25 as a fit (normalised on CODATA M_p, root-found on CODATA M_n; neither is CAL-1/2/3): docs/alpha-blend-derivation.md §5 banner and docs/canonicalization-review.md row 1 say so, and the G/3 note there carries the corrected reasoning (G/3 is 7.6% from the coherent root 0.283762164004797872). The producer computations/alpha/alpha_high_precision.py is no longer on main (audit docs/audits/2026-11-24-hecke-core-z-importer-audit-5pgl.md row 3: EXCISED). Nothing left to derive: the constant is retired, not open. Leftover: computations/alpha/script-qa/alpha_high_precision.script-qa.json is an orphan sidecar for the removed producer.
