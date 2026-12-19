@@ -135,3 +135,4 @@ File `QOU/Core/Cech/BringKappaZeroMod2.lean` (copy: /mnt/project-files/handoff/q
 - `euler_class_int_ne_zero`: the class is not a coboundary over ℤ;
 - `euler_class_mod2_eq_zero`: its ℤ/2 reduction is a coboundary.
 This is nerve Čech cohomology, not integer arithmetic. It shows both corpus readings are true of one class. To-do 1/3 (which band the tower carries) is still undefined in the corpus, so it is the owner's. Lands as a follow-up to PR 16031 once that merges, or the mlo7 thread can take it into 16031.
+- 17:40Z: mlo7 thread asks: open as my own follow-up after 16031 merges. Put the three generic lemmas into Core/Cech/TriSurface.lean next to deg_cob (ring-only; mod2 lemma needs a ZMod import). Plan agreed.
