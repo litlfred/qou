@@ -84,8 +84,20 @@ morphism of `C`); it does not exclude a pre-τ Podleś sphere, it says where it 
 `toEnd_ofEnd`, `ofEnd_toEnd`, `toEnd_natural`, `ofEnd_dinatural`). The monoid half of route B is
 `QOU/PreTranscription/T0InternalEndMonoid.lean` (`InternalEnd`, `mul`, `one`, `one_mul`, `mul_one`,
 `mul_assoc`, over Mathlib's `MonoidalLeftAction`). Both are stage T0, `lean`-direct exit 0,
-sorry-free. Still open in route B: the `L`-coaction on `End_M(m)` and its compatibility with
-`coeff`.
+sorry-free.
+
+The coaction step of route B is `QOU/PreTranscription/T0CoendCoaction.lean`. A dinatural family
+`ι_X : X ⊗ ᘁX ⟶ L` gives each left-dualisable `X` a coaction
+`δ_X = ρ⁻¹ ≫ (X ◁ η) ≫ α⁻¹ ≫ (ι_X ▷ X) : X ⟶ L ⊗ X`. `coact_natural` proves that dinaturality of
+`ι` makes `δ` natural, and `coact_counit` proves the counit law: if `ε_L` restricts along `ι_X` to
+the evaluation, then `δ_X` followed by `ε_L` is the identity. The counit proof reuses route A's
+`toEnd_ofEnd`. Stage T0, `lean`-direct exit 0, sorry-free; axioms `propext`, `Classical.choice`,
+`Quot.sound` only.
+
+Still open in route B: coassociativity of `δ` against a comultiplication on `L`, the
+comodule-algebra form on `End_M(m)` (`δ_{E⊗E}` through `δ_E ⊗ δ_E` and the braided product of
+`L`), and compatibility with `coeff`. All three need the coend's universal property and a
+braiding, which these T0 files do not assume.
 
 Route A is small and closes (a)–(b) formally. Route B is the positive pull-back and is larger.
 Route C stays after τ and belongs with the Podleś block in Models (2026-12-18 placement).
