@@ -182,3 +182,35 @@ exchange of sum and integral, the remainder bound) are not in Lean; the algebrai
 and division steps are (QOU/Observations/BetheLogSeries.lean).
 
 Probe: `computations/probes/hydrogen_spectral_algebra/bethe_log_series_nS_probe.py`.
+
+### Closed form of r_N in n (derived, not fitted)
+
+The so(4,2) integrand has the explicit form used in the probe,
+Q = (1−x)²/(4x)·(1−t²)^N/(1+tC)^{2N}·Σ_{j<N} C(N,j)C(N−1,j)(t²S²/(1−t²))^j, with t = (1−x)/(1+x),
+C = (y+1/y)/2, S² = ((1/y−y)/2)². At x = e^{−σy}, y → 0: t ≈ σy/2, tC → σ/4, t²S² → σ²/16, so with
+σ = 4t the Laplace limit is
+
+    M_N(t) = 4t² Σ_{j<N} C(N,j) C(N−1,j) t^{2j} / (1+t)^{2N}.
+
+Frullani's ln v = ∫₀^∞ (e^{−t} − e^{−tv}) dt/t, together with γ = ∫₀^∞ (1/(1+t) − e^{−t}) dt/t,
+turns the constant into a rational-function integral, r_N = ½ ∫₀^∞ (4N/(1+t) − M_N(t)/t) dt.
+The t^{2N−1} term cancels (top coefficient C(N,N−1) = N), and the beta integrals
+∫₀^∞ t^m/(1+t)^{2N} dt = m!(2N−2−m)!/(2N−1)! give
+
+    r_N = 2N·H_{2N−1} − 2·Σ_{j=0}^{N−2} C(N,j) C(N−1,j) (2j+1)! (2N−3−2j)! / (2N−1)!.
+
+It equals the sympy inverse-Laplace value for N = 1..6 exactly, and continues
+r_7..r_12 = 423/10, 1767/35, 8249/140, 8515/126, 96311/1260, 98726/1155. The harmonic part
+2N·H_{2N−1} is the "harmonic-like" growth the differences showed; the correction sum has no
+simpler form found (it is not a combination a·H_{N−1} + b·H_{2N−1} for small rationals).
+
+**Lean** (QOU/Observations/BetheLogSeries.lean, sorry-free; axioms propext, Classical.choice,
+Quot.sound): `beta_coeff` (C(n,m)·m!·(n−1−m)!·(n−m) = n!, the step to H_{2N−1}), the definition
+`rClosed`, and `rClosed_one..four` = 2, 7, 13, 59/3. The two analytic steps (the small-y limit
+and the beta integrals over [0,∞)) are not in Lean.
+
+**Still open (Lean): summing term by term.** The series identity needs the exchange
+∫ Σ_k = Σ_k ∫ and the small-y cut at ε → 0. A route: bound |f_k(y)| on [0,1] away from y = k/N
+by C·e^{−cky}·poly(k y), which gives a summable majorant after the 2N/k subtraction; then
+`integral_tsum` / `MeasureTheory.integral_tsum_of_summable_integral_norm`. Not attempted yet:
+the principal-value terms (k < N) need their own handling, and the majorant has not been derived.

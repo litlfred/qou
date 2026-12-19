@@ -10,6 +10,7 @@ Claim (derived; small-y scaling as in the 1S derivation, see the findings doc):
   N (ln k0(NS) + 2 ln N) = 4N ln 2 + r_N + sum_{k>=1} (2N/k - I_k),
   r_N = -2N gamma + (1/2) int_0^inf ln v rho_N(v) dv - 4N ln 2,  rho_N = inverse Laplace of
   lim_{y->0} Q(e^{-sigma y}, y) / y^2,   which is rational: r_1..r_6 = 2, 7, 13, 59/3, 161/6, 172/5.
+  Closed form in N (derived, see r_closed): r_N = 2N H_{2N-1} - 2 sum_j C(N,j)C(N-1,j)(2j+1)!(2N-3-2j)!/(2N-1)!.
 Preregistration: 2026-12-19-bloch-and-layer-preregistration.md, addenda 1-2 (r_4 = 20 from a fitted
 quadratic vs r_4 = 59/3 derived; the n = 4 run gave 59/3).
 
@@ -32,6 +33,16 @@ def r_exact(N):
     const = -2 * N * sp.EulerGamma + sp.Rational(1, 2) * sum(
         c * sp.factorial(m) / 4**(m + 1) * (sp.digamma(m + 1) - sp.log(4)) for (m,), c in pol.terms())
     return str(L), sp.nsimplify(sp.expand(sp.simplify(sp.expand_func(const))) - 4 * N * sp.log(2))
+
+def r_closed(N):
+    """Derived closed form. The small-y limit is M(t) = 4 t^2 sum_j C(N,j) C(N-1,j) t^{2j} / (1+t)^{2N}
+    (sigma = 4t; from Q_of: t ~ sigma y/2, tC -> t, t^2 S2 -> t^2), and Frullani's ln v =
+    int (e^{-t} - e^{-tv}) dt/t turns r_N into (1/2) int_0^inf (4N/(1+t) - M(t)/t) dt; the beta
+    integrals int t^m/(1+t)^{2N} = m!(2N-2-m)!/(2N-1)! then give
+    r_N = 2N H_{2N-1} - 2 sum_{j<=N-2} C(N,j) C(N-1,j) (2j+1)! (2N-3-2j)! / (2N-1)!."""
+    f = sp.factorial; C = sp.binomial
+    return 2 * N * sp.harmonic(2 * N - 1) - 2 * sum(C(N, j) * C(N - 1, j) * f(2 * j + 1) * f(2 * N - 3 - 2 * j)
+                                                  for j in range(N - 1)) / f(2 * N - 1)
 
 def series_constant(N, dps):
     mp.mp.dps = dps
@@ -58,7 +69,9 @@ if __name__ == "__main__":
     Nmax = int(sys.argv[1]) if len(sys.argv) > 1 else 3; dps = int(sys.argv[2]) if len(sys.argv) > 2 else 22
     out = {"r_exact": {}, "numeric": {}}
     for N in range(1, 7):
-        L, r = r_exact(N); out["r_exact"][N] = {"laplace_limit": L, "r_N": str(r)}
+        L, r = r_exact(N); out["r_exact"][N] = {"laplace_limit": L, "r_N": str(r), "r_closed": str(r_closed(N)),
+                                                 "closed_equals_exact": bool(r_closed(N) == r)}
+    out["r_closed_7_to_12"] = {N: str(r_closed(N)) for N in range(7, 13)}
     for N in range(1, Nmax + 1):
         if not SO42.get(N):
             continue

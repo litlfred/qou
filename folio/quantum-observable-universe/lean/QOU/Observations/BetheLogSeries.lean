@@ -1,6 +1,10 @@
 import Mathlib.Algebra.Field.GeomSum
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 
 namespace QOU.Observations.BetheLogSeries
 
@@ -44,5 +48,40 @@ theorem power_over_linear {R : Type*} [CommRing R] (m : ℕ) (a w : R) :
   have := (Commute.all w (-a)).geom_sum₂_mul m
   rw [sub_neg_eq_add] at this
   rw [mul_comm, this]; ring
+
+/-! ### The constant r_N of the nS series
+
+The small-`y` Laplace limit is `M(t) = 4 t² Σ_{j<N} C(N,j) C(N-1,j) t^{2j} / (1+t)^{2N}` and
+`r_N = ½ ∫₀^∞ (4N/(1+t) − M(t)/t) dt`. Expanding the numerator over `(1+t)^{2N}` and using
+`∫₀^∞ t^m/(1+t)^{2N} dt = m! (2N−2−m)! / (2N−1)!` gives the finite closed form `rClosed`.
+The beta-integral step itself is analysis and is not formalised here; `beta_coeff` is the
+algebraic identity that turns the `4N/(1+t)` part into a harmonic number. -/
+
+/-- `C(n,m) · m! · (n-1-m)! · (n-m) = n!` for `m < n`: so
+`C(n,m) m! (n-1-m)! / n! = 1/(n-m)`, the step that makes `Σ_m C(2N-1,m) m!(2N-2-m)!/(2N-1)!`
+equal to the harmonic number `H_{2N-1}`. -/
+theorem beta_coeff (n m : ℕ) (h : m < n) :
+    n.choose m * m.factorial * (n - 1 - m).factorial * (n - m) = n.factorial := by
+  have hnm : n - m = (n - 1 - m) + 1 := by omega
+  have key := Nat.choose_mul_factorial_mul_factorial h.le
+  rw [hnm, Nat.factorial_succ] at key
+  rw [hnm, ← key]; ring
+
+/-- Closed form of the nS constant: `r_N = 2N H_{2N-1} − 2 Σ_{j ≤ N-2} C(N,j) C(N-1,j)
+(2j+1)! (2N-3-2j)! / (2N-1)!`. -/
+def rClosed (N : ℕ) : ℚ :=
+  2 * N * ∑ i ∈ Finset.range (2 * N - 1), (1 : ℚ) / (i + 1)
+    - 2 * ∑ j ∈ Finset.range (N - 1),
+        ((N.choose j * (N - 1).choose j * (2 * j + 1).factorial * (2 * N - 3 - 2 * j).factorial : ℕ) : ℚ)
+          / ((2 * N - 1).factorial : ℚ)
+
+theorem rClosed_one : rClosed 1 = 2 := by
+  norm_num [rClosed, Finset.sum_range_succ, Nat.choose, Nat.factorial]
+theorem rClosed_two : rClosed 2 = 7 := by
+  norm_num [rClosed, Finset.sum_range_succ, Nat.choose, Nat.factorial]
+theorem rClosed_three : rClosed 3 = 13 := by
+  norm_num [rClosed, Finset.sum_range_succ, Nat.choose, Nat.factorial]
+theorem rClosed_four : rClosed 4 = 59 / 3 := by
+  norm_num [rClosed, Finset.sum_range_succ, Nat.choose, Nat.factorial]
 
 end QOU.Observations.BetheLogSeries
