@@ -45,6 +45,17 @@ yet prove for the Markov trace at `z_D`. Bean `qou-7gei` item 4 recorded `hnn` a
 `TemperleyLiebTower.yw_nonneg`; that lemma is about the two-row closed form only, so on three-row
 shapes the input was never discharged. This file makes that remaining input explicit.
 
+**The literature does not give an independent route either.** Wenzl's positivity theorem
+[wenzl1988, Thm 3.6(a)(β), p. 379] treats exactly this point (`η = a_{-k}(q)`, here `k = 2`). His
+proof that the weights of diagrams with more than `|k|` rows are nonnegative is that each of them
+contains the box `(k+1, 1)`, whose factor in the product (3.6) is zero; so positivity on those shapes
+is proved there by the vanishing itself. The Jones–Wenzl / Temperley–Lieb positivity (index
+`[2]_q² ≥ 4`) is positivity of the trace on the TL quotient, and applying it on `H_n(q)` needs the
+trace to factor through that quotient, which is again the vanishing. A product taken row by row
+contains the same zero factor. So `hpos3` is provable, but every known proof of it proves the
+conclusion first; it is kept as a hypothesis so that the theorem below records the moment-equation
+route on its own.
+
 So the theorem below is a genuine implication about the framework's own weights: **if the weights
 are nonnegative, the convention-D zero at `(1³)`, derived from the `n = 3` moment equations,
 propagates to every three-row shape at every level.** The direct general-`n` cell-factor proof of
