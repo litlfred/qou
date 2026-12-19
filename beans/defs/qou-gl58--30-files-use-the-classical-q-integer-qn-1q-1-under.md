@@ -284,3 +284,25 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+
+## 2026-12-19 — chirality_avg_content_atomic.py::q_int: corpus has already moved past the bracket question (claimed by the CKM CP sign thread)
+
+Status `todo` → `in-progress`, then back to `todo` with `needs-owner`. The last open item needs an owner choice and is not done.
+
+**What the script weights by.** `w_λ = dim_q(λ)²/[n]_q!`, where `dim_q` is the q-hook formula with the classical bracket. It uses this for ⟨c⟩_β, for a_K to first order, and for the exact ribbon-twist a_K.
+
+**What the corpus now says.** On 2026-11-16, `prop:knot-factor-spectral-form` (braids-and-knots/knot-factor-spectral-derivation) was restated after a critical QA finding. The block *retired* the weights `dim_q²/[n]_q!` because they do not sum to 1. Its canonical weight is now `w_λ = τ(e_λ) = y_λ d_λ`. Its caveat names this script as using "its own definitions". So the bracket question only arises for a weight the corpus has already stopped using. Under the canonical `τ(e_λ)`, no hook bracket appears at all.
+
+**The two brackets differ by an exact factor.** Checked symbolically with sympy for every λ ⊢ n with n ≤ 9:
+
+    w_λ^classical / w_λ^symmetric = q^{ C(n,2)/2 − n(λ) − n(λ') }
+
+This factor is the same for λ and its transpose λ'. So the script's own check (direct form equals pairwise form, which uses w_λ = w_{λ'}) passes under both brackets and **cannot tell them apart**. The factor also depends on λ, so it does not cancel in the ratio ⟨c⟩_β: the two brackets give different ⟨c⟩_β, and neither is the corpus weight.
+
+**Owner choice (card raised in the CKM thread).**
+1. Move the script to the canonical `τ(e_λ) = y_λ d_λ` (convention D).
+2. Keep `dim_q²/[n]!` and declare the classical bracket in the code. This is a documentation change only.
+3. Retire the script to fsh-guts, since the block no longer uses its formula.
+
+Defects found so far: 0 bracket defects. The weight is stale against the restated block.
