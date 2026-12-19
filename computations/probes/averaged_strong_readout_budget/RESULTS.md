@@ -298,3 +298,30 @@ weakens at finite range, so the symmetry coefficient drops from 23.0 to 12.8 rat
 The direction is structural for this force shape: a central attractive Wigner force cannot make m* < m by
 exchange. An m* < m needs a momentum dependence that rises with k (Majorana/space-exchange content, or a
 repulsive short-range part), and the corpus has neither derived. Scope (a): one force shape, two ranges.
+
+## Addendum 12 result: the stiffness sits in the mixed-only cells; the edges are a zero-range force with x0 = -0.32
+
+Probe `cell_isovector_split_probe.py`, witness `cell-isovector-split.witness.json`. The first run stopped on a
+reproduction limit tighter than the stored reference (deviation recorded in PREREGISTRATION.md before the
+rerun); the rerun reproduces S_G to 4.8e-9 MeV.
+
+| cells | volume a (MeV) | isovector c (MeV) | share of c |
+|---|---|---|---|
+| edges (pn b_un, like b_like) | 6.085 | 0.857 | 8 % |
+| faces (mixed only) | 4.996 | 4.870 | 46 % |
+| tetrahedra (exactly two protons) | 1.459 | 3.799 | 36 % |
+| hinges (two mixed tetrahedra) | 0.434 | 0.953 | 9 % |
+| sum | 12.975 | 10.479 | |
+
+- **Edges follow a zero-range force (part 3 passes).** The braid-derived w_like/pn = 0.78810 implies
+  x0_e = -0.3222. The zero-range prediction for c/a is (2 x0_e + 1)/3 = 0.1185; measured 0.1408, within 0.05.
+- **Part 2: TOO SOFT.** The L1 Lane term at x0_e is 4.03 MeV against the 18.62 needed.
+- **Reading.** Addendum 10's closeness of c_cells (10.48) to the x0 = 0 Wigner term (11.33) is a coincidence of
+  totals. The edges are a two-body zero-range force with x0 = -0.32 and carry only 0.86 MeV of stiffness. 92 % of
+  the cells' stiffness comes from the cells that bind only mixed proton-neutron sets: faces, tetrahedra with
+  exactly two protons, and hinges. Those are many-body isovector terms with no two-body counterpart. Any closing
+  of the remaining 8.1 MeV must come from them (or from new cells of the same kind), not from the pair force.
+- **Diagnostic on a uniform rescale** (the colour-thread bond factor multiplies every cell weight through
+  b_pair). A single factor s moves the level and the stiffness together. After the kinetic term, the level wants
+  roughly s = 1.06 to 1.11 (heavy to light), and the stiffness wants s = 18.62/10.48 = 1.78. So a uniform bond-factor
+  change cannot close both. Reported only; the colour thread decides the factor.

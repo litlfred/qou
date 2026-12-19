@@ -315,3 +315,9 @@ OLS on [A, A^(2/3), (N-Z)^2/A] gives a_part and c_part (c = minus the (N-Z)^2/A 
 3. Edge check: EDGES FOLLOW ZERO-RANGE iff |c_e/a_e - (2 x0_e + 1)/3| <= 0.05 (random-mixing prediction;
    the ground-state arrangement may move it, which is what this checks).
 Scope (a). Nothing is wired.
+
+Addendum 12, deviation (recorded before the rerun): the first run stopped on its own reproduction rule,
+max |S_G - reference| = 4.78e-9 MeV against the 1e-9 limit. The reference S_G values in
+virial-half.witness.json are stored at 12 significant digits, about 1e-9 MeV absolute at S of 1,600 MeV, so the
+limit was tighter than the stored precision. The limit is changed to 1e-8 MeV (the Addendum-10 rule's own
+scale); no result of the first run was computed or seen.
