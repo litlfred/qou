@@ -246,6 +246,65 @@ theorem hopfTrefoil_two_components : components hopfTrefoilWord = 2 := by decide
 /-- So the `PSL(2,5)` order does not separate `e` from `C0`. -/
 theorem psl25_collides_e_c0 : pslOrder (img5 eWord) = pslOrder (img5 c0Word) := by decide
 
+/-! ## 5b. Which invariants separate the τ closure `T(2,6)` from the muon's `T(2,4)`
+
+`genIndex` counts the orientations that bound no annulus, so it cannot see past
+`T(2,4)`: every `T(2,2k)` with `k ≥ 2` has index `1` (`torus_genIndex`). The
+Alexander profile it is computed from does separate them, `(1,0)` against
+`(2,0)` (`torus_profiles`): the count forgets the parallel genus.
+
+On the three lepton words `e = σ₀σ₁σ₀`, `μ = σ₀⁴σ₁⁻¹`, `τ = σ₀⁶σ₁⁻¹`:
+
+* parallel Seifert genus (braid route) `0, 1, 2`;
+* linking number `1, 2, 3`, hence `lk mod 3 = 1, 2, 0`;
+* lift components in the 3-fold cover `1, 1, 3`;
+* order of the image in `PSL(2,5)` `2, 3, 5`.
+
+The genus and the linking number grow with `k` and have no three-value bound:
+`T(2,8)` has parallel genus `3` (`torus_braid_genus`). `lk mod 3` is three-valued
+by construction and repeats at `T(2,8)` (`lk = 4 ≡ 1`, the electron's value).
+The `PSL(2,5)` order is a conjugacy invariant of the braid, not of the closed
+link (it is not Markov invariant). -/
+
+/-- The τ word `σ₀⁶σ₁⁻¹` (closure `T(2,6)`). -/
+def tauT26Word : Word := [1, 1, 1, 1, 1, 1, -2]
+
+theorem lepton_words_two_components :
+    components eWord = 2 ∧ components muWord = 2 ∧ components tauT26Word = 2 := by
+  decide
+
+theorem lepton_parallel_genus :
+    braidSeifertGenus 3 eWord = 0 ∧ braidSeifertGenus 3 muWord = 1 ∧
+      braidSeifertGenus 3 tauT26Word = 2 := by
+  decide
+
+theorem lepton_linking :
+    linking eWord = 1 ∧ linking muWord = 2 ∧ linking tauT26Word = 3 := by decide
+
+theorem lepton_lk_mod_three :
+    linking eWord % 3 = 1 ∧ linking muWord % 3 = 2 ∧ linking tauT26Word % 3 = 0 := by
+  decide
+
+theorem lepton_lift_components :
+    liftComponents (linking eWord) = 1 ∧ liftComponents (linking muWord) = 1 ∧
+      liftComponents (linking tauT26Word) = 3 := by
+  decide
+
+theorem lepton_psl25_orders :
+    pslOrder (img5 eWord) = 2 ∧ pslOrder (img5 muWord) = 3 ∧
+      pslOrder (img5 tauT26Word) = 5 := by
+  decide
+
+/-- `genIndex` collides `μ` and `τ` while the profile separates them. -/
+theorem genIndex_forgets_parallel_genus :
+    genIndex (alexProfile (deltaTorus 2)) = genIndex (alexProfile (deltaTorus 3)) ∧
+      alexProfile (deltaTorus 2) ≠ alexProfile (deltaTorus 3) := by
+  decide
+
+/-- The linking number mod 3 repeats: `T(2,8)` meets the electron's value. -/
+theorem lk_mod_three_repeats_at_T28 :
+    linking (torusWord 4) % 3 = linking eWord % 3 := by decide
+
 /-! ## Named unproved hypotheses (owner ruling 2026-11-28: no citation in place of a proof)
 
 The classification and the ladder evaluation use three classical facts that
