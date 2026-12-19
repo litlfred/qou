@@ -28,3 +28,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 handoff from thread "Finish library ingests and translations" (PR 15831, qou-7aum)
+These witnesses are stale: a re-run moves recorded values, so each refresh needs a numbers check before it is committed. charm-mass-tower, me-additive-term-structure, takata-fig8-recurrence-hunt (Nmax 60 to 26), whitehead-c-sigma-hiprec, em-linking-invariant-scoping, option-e-v8-hecke-involution-isospin-mirror, option-e-v9-all-symmetries, borromean-kashaev-positive-sum-probe, deltalambda/saturating-shared-channel, ground-state-ordering-argmin-sweep, nv-pslq-extended-basis, sublemma-2-1-deuteron-branching, probes: bpp-higher-a-sparse, count-channel-carrier-locus, gswz_psi_section_division, gt-matrix-pslq-probe, pair-locality-shortfall. Note: nv-pslq-extended-basis and gt-matrix-pslq-probe also appear on qou-6irj batch-1 leftovers.
