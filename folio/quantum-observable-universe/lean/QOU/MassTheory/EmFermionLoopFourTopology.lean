@@ -108,15 +108,17 @@ theorem uq_sl2_singlet_four_topology_sum {K : Type*} [Field K] (q : K)
     have hfac : q ^ 4 + q ^ 2 = q ^ 2 * (q ^ 2 + 1) := by ring
     rw [hfac]
     exact mul_ne_zero (pow_ne_zero 2 hq) hq2
+  have e := mul_inv_cancel₀ hq
+  have eR := mul_inv_cancel₀ hq2
+  have eW := mul_inv_cancel₀ hq4
   refine ⟨?_, ?_, ?_⟩
-  · unfold hHecke singletSameChiralityExcess
-    field_simp
-  · unfold hHecke singletUnderChiralityExcess
-    field_simp
-    ring
-  · unfold singletSameChiralityExcess singletUnderChiralityExcess hHecke
-    field_simp
-    ring
+  · simp only [hHecke, singletSameChiralityExcess, QStep.stepTwo, div_eq_mul_inv]
+    linear_combination (-(q ^ 2 + 1)⁻¹*q^2) * e + (0) * eR
+  · simp only [hHecke, singletUnderChiralityExcess, QStep.stepTwo, div_eq_mul_inv]
+    linear_combination (-(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2)⁻¹*(q^2 + 1)*(q^4 - q^3*q⁻¹ + q^2 - q*q⁻¹ - 1)) * e + (-(q ^ 4 + q ^ 2)⁻¹*(q^6 - 2*q^5*q⁻¹ + q^4*q⁻¹^2 + q^4 - 2*q^3*q⁻¹ + q^2*q⁻¹^2 + q^2 - 1)) * eR + ((q - q⁻¹)*((q ^ 2 + 1)⁻¹*q^3 - q + q⁻¹)) * eW
+  · simp only [singletSameChiralityExcess, singletUnderChiralityExcess, hHecke, QStep.stepTwo,
+      div_eq_mul_inv]
+    linear_combination (-(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2)⁻¹*(q^2 + 1)^2*(2*q^2 - q*q⁻¹ - 1)) * e + (-(q ^ 4 + q ^ 2)⁻¹*(q^6 - 2*q^5*q⁻¹ + q^4*q⁻¹^2 + q^4 - 2*q^3*q⁻¹ + q^2*q⁻¹^2 + q^2 - 1)) * eR + ((q ^ 2 + 1)⁻¹*q^4 - (q ^ 2 + 1)⁻¹*q^2 - q^2 + 2*q*q⁻¹ - q⁻¹^2) * eW
 
 /-- **Half-Averaged vs Un-Averaged Skein Vertex Bridge (`[Field K]`)**:
 Comparing the un-averaged skein vertex `S = hHecke q` (`-S * S_bar = -(hHecke q)²`) with the
@@ -125,9 +127,9 @@ half-averaged vertex `S / 2` (`-(S/2)*(S_bar/2) = -(hHecke q)² / 4`):
 theorem half_averaged_skein_sq_eq_hbarQ_sq {K : Type*} [Field K] (q : K)
     (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
     (hHecke q / 2) ^ 2 = ((q + 1) / 2) ^ 2 * (hbarQ q) ^ 2 := by
-  unfold hHecke hbarQ
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hq
+  simp only [hHecke, hbarQ, QStep.stepTwo, QStep.stepBwd, div_eq_mul_inv]
+  linear_combination (-(2 : K)⁻¹^2*(q*q⁻¹ - 2*q + 2*q⁻¹ - 1)) * e
 
 end FourTopologyMomentCancellation
 
@@ -168,8 +170,17 @@ theorem petermannSommerfield_cleared_eq {K : Type*} [Field K]
   have h4 : (4 : K) ≠ 0 := by
     intro h0; apply h12; calc (12 : K) = 3 * 4 := by norm_num
       _ = 0 := by rw [h0]; ring
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-144*B.piSq*12⁻¹ + 12*B.piSq
+      + 144*B.piSqLn2*2⁻¹ - 72*B.piSqLn2 - 432*B.zeta3*4⁻¹ + 108*B.zeta3
+      + 2723328*144⁻¹*12⁻¹*2⁻¹*4⁻¹ - 28368*144⁻¹ + 197) * (mul_inv_cancel₀ h144)
+      + (144*144⁻¹*(1152*B.piSq*12⁻¹*2⁻¹*4⁻¹ - 144*B.piSq*12⁻¹ + 12*B.piSq
+      + 144*B.piSqLn2*2⁻¹ - 72*B.piSqLn2 - 432*B.zeta3*4⁻¹ + 108*B.zeta3 - 28368*144⁻¹
+      + 197)) * (mul_inv_cancel₀ h12) + (-1728*144⁻¹*12⁻¹*(144*B.piSq*12⁻¹ - 12*B.piSq
+      + 576*B.piSqLn2*2⁻¹*4⁻¹ - 144*B.piSqLn2*2⁻¹ + 72*B.piSqLn2 + 432*B.zeta3*4⁻¹ - 108*B.zeta3
+      + 28368*144⁻¹ - 197)) * (mul_inv_cancel₀ h2)
+      + (-3456*144⁻¹*12⁻¹*2⁻¹*(144*B.piSq*12⁻¹ - 12*B.piSq - 144*B.piSqLn2*2⁻¹
+      + 72*B.piSqLn2 - 108*B.zeta3 + 28368*144⁻¹ - 197)) * (mul_inv_cancel₀ h4)
 
 end PetermannSommerfieldPeriodSpan
 

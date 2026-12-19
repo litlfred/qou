@@ -1,0 +1,57 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b71bee3d3320",
+          "ts": "bc42b270e442"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-n46-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:24:39.391Z",
+        "reviewed_sha": "52abbd29141425038cece0504c3d1f046581c4bc",
+        "evidence": "Block .ts lean.ref QOU.StandardModel.su2_emergence_volume_determinant_of_preserves (QOU/StandardModel/su2_emergence_volume_determinant.lean, compiles) plus gauge_group_special_linear_of_preserves: over any CommRing R, c with c*x=0 -> x=0, g : Matrix (Fin 2)(Fin 2) R preserving volForm c gives det g = 1 and an SL(2,R) lift; a set G of such g lies in the range of SL(2,R). The .md statement says exactly this (rank-two fibre R^2, c not a zero divisor, preservation => det=1, G subset SL(2,R), C as a special case); naturality => preservation is correctly a marked remark. The PR changed only the header label (now derived from condition 3(b) via rank-naturality); rank two is a hypothesis of the lemma (Fin 2), so no Lean hypothesis is affected.",
+        "notes": "The rank-two premise enters only through the parent theorem's setting, as the proof .md says; the 3(b) label is provenance, not a hypothesis of the formal statement."
+      },
+      {
+        "field_hash": {
+          "md": "deb7cda75c9a",
+          "ts": "bc42b270e442"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-n46-2026-12-18c",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:28:51.372Z",
+        "reviewed_sha": "52abbd29141425038cece0504c3d1f046581c4bc",
+        "evidence": "lean.ref QOU.StandardModel.su2_emergence_volume_determinant_of_preserves (StandardModel/su2_emergence_volume_determinant.lean:135; source compiles clean): [CommRing R], c with c*x=0 -> x=0, g : Matrix (Fin 2)(Fin 2) R preserving volForm c => det g = 1 and exists SL(2,R) lift; corollary gauge_group_special_linear_of_preserves gives G subset SL(2,R). Narrative statement (rank-two free fibre, value c non-zero-divisor, preservation => det=1, G subset SL(2,R)) matches exactly; naturality-to-preservation step marked as remark; proof shows epsilon(gv,gw)=det g*epsilon(v,w) and c(det g-1)=0 as in volForm_mulVec/det_eq_one_of_preserves_volForm. Header chain checked: composed eq_two_of_noetherian (CupHilbert=Zhang1998, NoetherianSubexp=Stephenson-Zhang1997) -> rank_quantum_plane (a k = k+1, PolyBounded) -> rankNaturality_of_polyBounded in a 7-line scratch theorem rn_of_noeth : RankNaturality n s 1 (extra inputs: ranks >= 0, span s+1=n^2); compiles, axioms propext/Classical.choice/Quot.sound only. No single composed theorem exists in the repo.",
+        "notes": "Header 'conditional on rank-naturality ... through the rank-two setting of its parent theorem' is accurate only as inherited context: the Lean lemma assumes R^2 and uses no RankNaturality; proof says so explicitly. Note: the built .olean for su2_emergence_volume_determinant is stale (lacks _of_preserves); source compiles."
+      },
+      {
+        "field_hash": {
+          "md": "aae50f2c35b2",
+          "ts": "bc42b270e442",
+          "lean": "823b437b852d",
+          "lean_statement": "f6dc36f1b606"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vacuum-algebra-qu-sweep-2026-12-19",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T00:46:34.211Z",
+        "reviewed_sha": "1bdf5173d72d2764064ba19eeb11911d012ea442",
+        "evidence": "Re-read after the owner-approved rename (card 2026-12-18 19:15Z): the only change is the term 'Noetherian vacuum ring' -> 'Noetherian vacuum algebra' in the attribution clause, naming condition 3(b); the statement, narrative proof and lean.ref are unchanged, and the previous pass of 2026-12-18 still describes them."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T00:46:34.211Z"
+}

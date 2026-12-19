@@ -1,4 +1,4 @@
-**Proof sketch.** The argument is conditional on [graded Markov trace existence](#conj:gs-graded-markov-trace-existence), which is a conjecture, and it asserts without proof that each grade $d$ of $P_K(q)$ corresponds to a single filtration level through crystal-operator depth and that the filtration terminates at $J^{\ell(K,q_0)+1}(q) = 0$.
+The argument is conditional on [graded Markov trace existence](#conj:gs-graded-markov-trace-existence), which is a conjecture, and it asserts without proof that each grade $d$ of $P_K(q)$ corresponds to a single filtration level through crystal-operator depth and that the filtration terminates at $J^{\ell(K,q_0)+1}(q) = 0$.
 
 By [graded Markov trace existence](#conj:gs-graded-markov-trace-existence),
 the trace $\mathrm{tr}_M$ descends to a functional

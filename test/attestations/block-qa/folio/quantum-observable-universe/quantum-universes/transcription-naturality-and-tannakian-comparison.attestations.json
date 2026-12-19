@@ -24,6 +24,22 @@
         "reviewed_at": "2026-12-09T23:25:39.036Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Verified 1-to-1 against QOU.Core.FunctorialModels.tannakian_gauge_and_baseChange_naturality (FunctorialQOUModelsAndNaturality.lean:1160 and co-located sibling .lean:36, sorry-free over [CommRing R] [CommRing S]): clauses (1)-(4) covering observable quotient factorization & symmetric-braided involutive no-go, Tannakian end/coend comparison & dinaturality, unit gauge invariance & altVolume2 SL2 determinant iff, and counting-ring base-change naturality."
+      },
+      {
+        "field_hash": {
+          "md": "3649c91909df",
+          "ts": "610087ef739d",
+          "lean": "74c086330937"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs4-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:50:36.133699Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Diff since the last pass (0067f18f5aa -> 335b8a7db81): notation only, the convolution action written act_X instead of a triangle, and 'whiskering on the left with A' -> 'tensoring on the left with id_A'; Lean names it convActionApp, unchanged. Re-read items against QOU/Core/FunctorialQOUModelsAndNaturality.lean: item 1 observableQuotient_factorization (L381) + symmetric_braided_fibre_forces_involutive_braiding (L392, faithful F, mu intertwining braidings); item 2 tannakianEndComparison (L966, R-linear map into UniversalEnd built from mu_{A,X} and convActionApp, naturality proved inside) + matrixCoeffMap_dinatural (L1043, the wedge square under the intertwining hypothesis); item 3 monoidalAut_app_unit_eq_id (L1079), preserves_altVolume2_iff_det_eq_one (L1111); item 4 baseChange_preserves_altVolume2 (L1146) and the readout / QouUniversalInput.map clauses of the lean.ref bundle tannakian_gauge_and_baseChange_naturality. The proof explains each step (naturality chase, unit coherence, det expansion). Compiled sibling .lean (rebuilt QOU.Core.FunctorialQOUModelsAndNaturality from worktree), rc=0; #print axioms of the bundle and of prop_transcription_naturality_tannakian_comparison = propext, Classical.choice, Quot.sound. Minor: the lean.ref bundle itself omits the item-1 no-go and item 2 (separate declarations in the same module); 'descends across the coend' is the wedge identity read through the coend's universal property."
       }
     ]
   }

@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:alpha-k-derivation-procedure",
+  proofs: ["prf:alpha-k-derivation-procedure-sketch"],
   title:
     "Stratum prefactors $\\alpha_k$ as Markov pairings of the Jones--Markov weights at $H_n(R, q)$",
   lean: {

@@ -260,6 +260,26 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref QOU.BraidsAndKnots.toroidal_locus_forced (hoefsmit-toroidal-ladder-locus.lean:69): [CommRing R] [IsDomain R], '(h : ∀ d : R, (d + α - β) * (d + α + β + 1) = d ^ 2 - 1) : 2 * α = -1 ∧ (2 * β = 1 ∨ 2 * β = -3)'. The narrative's hypothesis (field of characteristic zero) is stronger than IsDomain, and in such a field the division-free conclusion is exactly α = -1/2, β ∈ {1/2, -3/2}; so the Lean statement implies the narrative one. Proof is coefficient matching at d = 0, 1 and mul_eq_zero, matching the narrative proof; sorry-free, non-vacuous (the module note gives a product-ring counterexample showing IsDomain is load-bearing). Converse (validity) is toroidal_locus_valid. The q-deformed remark in the Context section is not part of the statement.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "caea03d25d5b",
+          "ts": "6113c796063b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:braids-knots-drain-reviewer-2026-12-07 at 2026-12-07T23:52:44.648Z (md hash 579c5e0e612f) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "reviewed_at": "2026-12-07T23:52:44.648Z",
+          "md": "579c5e0e612f"
+        }
       }
     ]
   }

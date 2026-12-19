@@ -7,7 +7,7 @@ export default theorem({
     validation: "leanok",
   },
   title:
-    "Pre-fibre $\\Lambda^0 K^5$ Type-I seesaw splitting, radical-free Bring-$A_4$ tribimaximal projector decomposition, and charged-lepton skew-Cayley PMNS reactor--solar--Jarlskog transfer",
+    "Pre-fibre $\\Lambda^0 K^5$ Type-I seesaw splitting, radical-free tribimaximal projector decomposition, and charged-lepton skew-Cayley PMNS reactor--solar--Jarlskog transfer",
   uses: [
     "def:quantum-observable-universe",
     "def:aether-parameter",
@@ -15,7 +15,14 @@ export default theorem({
     "prop:even-strand-generation",
     "rem:lepton-word-gauge-ledger",
   ],
-  cites: ["minkowski1977", "harrison2002", "altarelli-feruglio2006"],
+  cites: [
+    "minkowski1977",
+    "harrison2002",
+    "altarelli-feruglio2006",
+    "ma-rajasekaran2001",
+    "lam2008-horizontal-symmetry",
+    "antusch-king2005-charged-lepton",
+  ],
   computation: {
     engine: "mpmath",
     script: "computations/standard_model/seesaw_pmns_weinberg_lock_probe.py",

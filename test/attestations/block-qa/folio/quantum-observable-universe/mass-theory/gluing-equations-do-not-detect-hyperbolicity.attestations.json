@@ -351,6 +351,26 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "New Backing theorem: trefoil shapes are the rationals -1 and 2, the shaped triangulation satisfies BOTH edge equations of the trefoil gluing data (old ref had only edge 1), both shapes are flat, and total Bloch-Wigner volume is 0. Non-hyperbolicity of the trefoil complement and the torus-knot table are cited/not covered, as the proof says."
+      },
+      {
+        "field_hash": {
+          "md": "37f49655526b",
+          "ts": "cdd24be408f1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:lean-backing-mass-theory at 2026-12-07T19:03:25.695Z (md hash 655faf5d5cab) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:lean-backing-mass-theory",
+          "reviewed_at": "2026-12-07T19:03:25.695Z",
+          "md": "655faf5d5cab"
+        }
       }
     ]
   }

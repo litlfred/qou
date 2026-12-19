@@ -205,6 +205,26 @@
         "reviewed_at": "2026-12-08T00:18:12.188Z",
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "evidence": "lean/QOU/Nuclear/InterfaceScalar.lean:379 content_keyed_interface_refuted states exactly the fibre argument of the proof (content : Channel -> Content, B : Content -> R over an ordered field, same content, 0 < B on triplet, B <= 0 on singlet -> False); only signs used, as in the narrative. Finding (not drift): measured values 2.224566 MeV / -0.066 MeV appear in the statement .md:8,:41, and the archimedean boilerplate (.md 'numerical evaluation at q_0') is inapplicable to an ordered-field argument."
+      },
+      {
+        "field_hash": {
+          "md": "813fe86d4923",
+          "ts": "b9fe8bef64fe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:reviewer-nuclear-b1 at 2026-12-08T00:18:12.188Z (md hash 88a359ab67ed) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:reviewer-nuclear-b1",
+          "reviewed_at": "2026-12-08T00:18:12.188Z",
+          "md": "88a359ab67ed"
+        }
       }
     ]
   }
