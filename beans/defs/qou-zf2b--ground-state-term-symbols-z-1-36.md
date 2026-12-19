@@ -7,7 +7,7 @@ priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-19T12:20:00Z
+updated_at: 2026-12-19T12:43:39Z
 parent: qou-zfe2
 ---
 
@@ -35,3 +35,5 @@ Route M+H1+H2+H3: H2 is a Selected input; H3 is Conditional on H-zeta (zeta_nl >
 ## Hund 2 and zeta probe 2026-12-19 (commit d6217bb998, prereg 82a9e32218)
 
 computations/probes/hund2_zeta_sign/RESULT.md. Hund 2 is DERIVED for p and d shells at first order in one configuration with the 1/r12 kernel, for any radial function: E(P)-E(F) = (15/49)F^2-(25/147)F^4 > 0 iff F^4 < (9/5)F^2, and the kernel forces F^4 <= F^2 (worst case 20/147 F^2; hydrogenic 3d gives F^4/F^2 = 15/23). H-zeta is narrowed to 'the spin-orbit term is the Pauli term' (dV/dr = Q_enc/r^2 > 0 by Gauss); not derived. Paper promotion awaits an owner card. Stays open.
+
+2026-12-19 12:5xZ: zeta sign probe (computations/probes/zeta_sign_dirac/, prereg bd1056615d, result 2012d298d8, PR 15791) outcome (a). Small-component elimination of the radial Dirac pair for arbitrary V(r) gives V_so = (V'/(2c^2 r)) L.S, L.S = -(kappa+1); Gauss V'>0 -> zeta>0. Hydrogenic: j=l+1/2 above j=l-1/2 <=> nu(l) < l. H-zeta narrows to H1' of PR 15896 (radial Dirac pair). Hund 2 promoted to paper in PR 15903 (owner card). Bean stays open: H1' still Conditional.
