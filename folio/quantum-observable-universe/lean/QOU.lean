@@ -1306,6 +1306,7 @@ import QOU.Core.QIntegralTransforms
 import QOU.Core.QLiouville
 import QOU.Core.QPochhammerHornSplit
 import QOU.Core.QPochhammerThetaTerm
+import QOU.Core.QPochhammerPoleCount
 import QOU.Core.QReebEigenphaseCompact
 import QOU.Core.QStep
 import QOU.Core.QStepIdentities
