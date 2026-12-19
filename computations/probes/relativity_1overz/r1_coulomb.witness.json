@@ -1,0 +1,38 @@
+{
+ "description": "R1, Dirac-Coulomb part: the alpha^2 Z^3 coefficient of the core-valence Coulomb",
+ "alpha_in_model": "none (coefficients of alpha^2 only)",
+ "lithium_like": {
+  "2s": {
+   "e1_nonrel": "0.3978052126200274348422497",
+   "R1_coulomb": "0.17545057826779580516",
+   "richardson_check": "-1.0503e-9",
+   "svd_residual": "1.58e-65"
+  },
+  "2p": {
+   "e1_nonrel": "0.4685261393080323121475385",
+   "R1_coulomb": "0.13079254626840538447",
+   "richardson_check": "-7.0097e-10",
+   "svd_residual": "1.56e-65"
+  }
+ },
+ "sodium_like": {
+  "3s": {
+   "e1_nonrel": "0.865071209509375",
+   "R1_coulomb": "0.27266489435758449806",
+   "richardson_check": "-1.3631e-9",
+   "svd_residual": "4.28e-65"
+  },
+  "3p": {
+   "e1_nonrel": "0.9395397001159375",
+   "R1_coulomb": "0.20995178444813535667",
+   "richardson_check": "-8.2761e-10",
+   "svd_residual": "1.73e-64"
+  },
+  "3d": {
+   "e1_nonrel": "1.0390801068866875",
+   "R1_coulomb": "0.12183828405491076953",
+   "richardson_check": "-2.2941e-10",
+   "svd_residual": "1.58e-65"
+  }
+ }
+}
