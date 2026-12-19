@@ -1,14 +1,13 @@
 ---
 # qou-h9rd
-$schema: bean/1.0.0
 title: 'qbeta-habiro-residual: σ_theory moved 602433.15 → 602242.19 ppb on a fresh run (import-cone drift, unexplained)'
-status: todo
+status: in-progress
 type: bug
 priority: high
 tags:
     - compute-accuracy
 created_at: 2026-12-15T12:21:26Z
-updated_at: 2026-12-15T12:21:26Z
+updated_at: 2026-12-19T14:39:08Z
 parent: qou-trd0
 ---
 
