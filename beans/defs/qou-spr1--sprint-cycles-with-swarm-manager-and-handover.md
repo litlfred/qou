@@ -40,3 +40,7 @@ Category: process/tooling. Verdict: open; process or tooling. Checked against or
 ## 2026-12-19 14:42Z — claimed (thread "Document swarm-manager handover process", session_0151ZZJzbmdazchNP463E3mJ)
 
 Claimed on the swarm manager's idle sweep. Plan: author a `sprint-cycle` BPMN in cat-harness `sdlc/processes/` whose four phases call the existing subprocesses (swarm-work-item-open, merge-train, swarm-work-item-heartbeat) and add a close phase (one re-pin, one build from that main, verified). Rides on cat-harness PR 1518 (branch claude/project-thread-cr5dow). Cross-links qou PR 15961 (swarm-sibling-launch §5). Note: the qou GitHub Pages site is deprecated (AGENTS.md "Build output"); the close-phase build check will name the PDF build artifact, not gh-pages.
+
+## 2026-12-19 15:05Z — process written (half of "Done when")
+
+`Process_SprintCycle` (cat-harness `sdlc/processes/sprint-cycle.bpmn`, checklist, svg) and `swarm-work-item` §6 "Sprints" are on litlfred/cat-harness#1518, head `99f6fd82b`, which has gone to the merge steward. It has the four phases, and the swarm-manager and merge-steward lanes. It cross-links qou#15961 (swarm-sibling-launch §5). Still open: run one sprint through it, ending in a verified build. That needs the swarm manager to open a sprint after #1518 merges. Since the qou GitHub Pages site is deprecated, "verified" means the build ran on the re-pinned main sha and its artefacts exist, not a gh-pages commit.
