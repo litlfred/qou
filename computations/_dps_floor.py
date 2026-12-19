@@ -1,6 +1,6 @@
 """Raise mpmath precision to at least `dps` for the duration of one call.
 
-Replaces the pattern `if mp.mp.dps < dps: mp.mp.dps = dps`, which left the
+Replaces the raise-if-lower idiom on the global mpmath precision, which left the
 caller's global precision changed after the call returned (qou-sdx6, nonexact
 precision ratchet).  Values computed inside keep their working precision after
 the context exits.
