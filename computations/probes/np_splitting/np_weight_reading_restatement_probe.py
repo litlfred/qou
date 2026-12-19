@@ -5,7 +5,7 @@ Flavour is the weight of a strand in V = C^2: d on e1 (K = q), u on e2 (K = 1/q)
 For a 3-strand word, the per-state quantum trace of a nucleon is
 Tr_{W_N}(K^{x3} beta) / dim W_N; the weight-reading traced volume is its log modulus.
 
-Exact in sympy for the trace identities; mpmath at 70 dps for the comparison at q0.
+Exact in sympy for the trace identities; mpmath at the substrate compute precision for the comparison at q0.
 The comparison value is an input (CODATA), reported only.
 """
 from __future__ import annotations
@@ -15,8 +15,9 @@ import itertools
 import mpmath as mp
 import sympy as sp
 from qou_substrate.constants import M_E_MEV_STR, M_N_MEV_STR, M_P_MEV_STR, Q_50_DIGIT_STR
+from qou_substrate.precision import set_compute_dps
 
-mp.mp.dps = 70
+set_compute_dps()
 q = sp.symbols("q", positive=True)
 h = q - 1 / q
 

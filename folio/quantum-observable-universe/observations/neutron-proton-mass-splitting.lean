@@ -28,35 +28,19 @@ file: the evaluation at `q₀` and the comparison with measurement are in
 
 namespace QOU.NeutronProtonSplitting
 
-open Matrix QOU.BraidsAndKnots.NucleonWeightSpaceTraces
-
-/-- Quantum trace of the word `w` on the neutron weight space `(2,1)`: `K^{⊗3}` acts by `q`. -/
-noncomputable def qtrNeutron (q : ℝ) (w : List Bool) : ℝ :=
-  q * trace (word (A₁ q) (A₂ q) w)
-
-/-- Quantum trace of the word `w` on the proton weight space `(1,2)`: `K^{⊗3}` acts by `q⁻¹`. -/
-noncomputable def qtrProton (q : ℝ) (w : List Bool) : ℝ :=
-  q⁻¹ * trace (word (B₁ q) (B₂ q) w)
+open QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 
 /-- Change of the per-state traced volume from proton to neutron, `Φ_w(n) − Φ_w(p)`. -/
 noncomputable def deltaPhi (q : ℝ) (w : List Bool) : ℝ :=
   Real.log |qtrNeutron q w| - Real.log |qtrProton q w|
-
-/-- The two quantum traces differ by the factor `q²`, for every word. -/
-theorem qtrNeutron_eq (q : ℝ) (hq : q ≠ 0) (w : List Bool) :
-    qtrNeutron q w = q ^ 2 * qtrProton q w := by
-  have hu : IsUnit q := hq.isUnit
-  have hu2 : IsUnit (q ^ 2 + 1) := (by positivity : (q ^ 2 + 1) ≠ 0).isUnit
-  have h := quantumTrace_ratio q hu hu2 w
-  rw [Ring.inverse_eq_inv'] at h
-  simpa [qtrNeutron, qtrProton] using h
 
 /-- **The change of the traced volume is `2 log q` for every word** whose plain trace on the
 weight spaces is non-zero. -/
 theorem deltaPhi_eq (q : ℝ) (hq : q ≠ 0) (w : List Bool) (hw : qtrProton q w ≠ 0) :
     deltaPhi q w = 2 * Real.log q := by
   unfold deltaPhi
-  rw [qtrNeutron_eq q hq w, abs_mul, abs_pow, Real.log_mul (by positivity) (abs_ne_zero.2 hw),
+  rw [qtrNeutron_eq q hq.isUnit (by positivity : (q ^ 2 + 1 : ℝ) ≠ 0).isUnit w, abs_mul, abs_pow,
+    Real.log_mul (by positivity) (abs_ne_zero.2 hw),
     Real.log_pow, Real.log_abs]
   push_cast; ring
 

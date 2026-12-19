@@ -108,4 +108,19 @@ theorem quantumTrace_ratio (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (w
   rw [trace_word_eq q hq hq2 w, ← mul_assoc, sq, mul_assoc q q, Ring.mul_inverse_cancel q hq,
     mul_one]
 
+/-- Quantum trace of the braid word `w` on the neutron weight space `(2,1)`, where `K^{⊗3}`
+acts by `q`. -/
+noncomputable def qtrNeutron (q : R) (w : List Bool) : R :=
+  q * trace (word (A₁ q) (A₂ q) w)
+
+/-- Quantum trace of the braid word `w` on the proton weight space `(1,2)`, where `K^{⊗3}`
+acts by `q⁻¹`. -/
+noncomputable def qtrProton (q : R) (w : List Bool) : R :=
+  Ring.inverse q * trace (word (B₁ q) (B₂ q) w)
+
+/-- The neutron and proton quantum traces differ by the factor `q²`, for every word. -/
+theorem qtrNeutron_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (w : List Bool) :
+    qtrNeutron q w = q ^ 2 * qtrProton q w :=
+  quantumTrace_ratio q hq hq2 w
+
 end QOU.BraidsAndKnots.NucleonWeightSpaceTraces
