@@ -104,3 +104,51 @@ Re-measured on main: 1,434 of 4,519 witnesses carry no q0Anchor (was 1,924 of 3,
 
 ## 2026-12-19 claimed (thread "Drain witness and exact-arithmetic hygiene beans", session https://claude.ai/code/session_0151ZZK1QTmAWw1e9irdJJ2H)
 Re-measured on branch claude/project-thread-ehg9ex: 4,640 witnesses, 1,372 with no q0Anchor, 80 of those carry a q0 literal (was 384). build() already stamps payload-first (resolve_q0_anchor_payload_first, bean qou-aj91), and wrap_legacy goes through build(), so the mechanism this bean names is already fixed at the code. What is left is regeneration. Re-running the 56 producers behind the 80; keeping only re-runs whose numeric fields do not move.
+
+## 2026-12-19 batch 1 (PR 15771, commit 522eed2946)
+Regenerated 13 witnesses; each now stamps proton with no value moved. q0-anchor-missing-baseline 1461 to 1448. The other 43, left as they are:
+No producer key in the witness (left): 23
+- bn_minus_bp_brane_tower_parity_probe.py: exit 1
+- delta_lambda_q_sweep_2row_dominance.py: re-run did not stamp (no recognised q0 in payload, not in manifest)
+- crystal_transport_h3_verification.py: re-run moved values or fields
+- nv_pslq_extended_basis.py: re-run moved values or fields
+- li2q_phiq_bar_symmetry_witness.py: re-run did not stamp (no recognised q0 in payload, not in manifest)
+- bn_minus_bp_winding_iterate_probe.py: re-run moved values or fields
+- cal4_disguise_hunt.py: re-run did not stamp (no recognised q0 in payload, not in manifest)
+- chirality_braid_average.py: re-run moved values or fields
+- tau_hat_n_proton_realisation.py: re-run moved values or fields
+- beta_ew_delta_I_eigenvalues.py: re-run moved values or fields
+- normalization_reconciliation_phase5l2.py: re-run moved values or fields
+- mass-from-q-symbolic.py: re-run did not stamp (no recognised q0 in payload, not in manifest)
+- borromean_chi_independent_crosscheck.py: re-run did not stamp (no recognised q0 in payload, not in manifest)
+- nv1_candidate_a_doubleprime.py: re-run moved values or fields
+- derived_chi_catalogue_consumer_demo.py: re-run did not stamp (no recognised q0 in payload, not in manifest)
+- q_beta_complex_q_test1_phaseA_v2.py: re-run did not stamp (no recognised q0 in payload, not in manifest)
+- phase2a2_flavor_split_exact_correction.py: re-run moved values or fields
+- A_operator_extract_reduced.py: exit 1
+- charge_symmetry_bond_probe.py: re-run moved values or fields
+- rep_jackson_identification_probe.py: re-run moved values or fields
+- ksel2id_sw_identification_probe.py: exit timeout
+- qborel_confluence_pos_probe.py: re-run moved values or fields
+- borel_propertime_moment_attack_probe.py: re-run moved values or fields
+- probe_mup_dressing_attribution.py: re-run did not stamp (no recognised q0 in payload, not in manifest)
+- binding_production_route_C_vs_D_probe.py: re-run did not stamp (no recognised q0 in payload, not in manifest)
+- gram_qtrace_hutchinson_probe.py: exit timeout
+- ksel3_modular_double_probe.py: re-run moved values or fields
+- ksel2id_u1_promotion_probe.py: exit timeout
+- binding_sum_C_vs_D_per_isotope_probe.py: re-run did not stamp (no recognised q0 in payload, not in manifest)
+- ksel1_singularity_selection_probe.py: re-run moved values or fields
+- rep_tightness_probe.py: re-run moved values or fields
+- probe_trace_convention_production_impact.py: re-run did not stamp (no recognised q0 in payload, not in manifest)
+- ksel2id_friedrichs_selection_probe.py: re-run moved values or fields
+- gt_matrix_pslq_probe.py: exit 1
+- ksel2_favard_jacobi_probe.py: re-run moved values or fields
+- alpha_em_pslq_uniqueness.py: re-run did not stamp (no recognised q0 in payload, not in manifest)
+- drifted_witness_copy_audit.py: re-run did not stamp (no recognised q0 in payload, not in manifest)
+- qbeta_decay_sdp_full_ck.py: exit 2
+- qbeta_phib_2loop_deformed_gluing_and_f1_feed.py: re-run moved values or fields
+- qbeta_c3_swing_gate_probe.py: re-run moved values or fields
+- qbeta_sp2_diagonal_crossing_probe.py: exit 1
+- qbeta_delta_tau_M_canonical_explicit_instance.py: re-run did not stamp (no recognised q0 in payload, not in manifest)
+- qbeta_c3_boost_factor_normalization_probe.py: exit 1
+Next: the "did not stamp" group needs a producer-side declaration (q0_anchor_manifest entry or save(extra=q0Anchor)); the "moved" group needs its owner to accept the new values.
