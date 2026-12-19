@@ -2,12 +2,10 @@
 
 Exact form (bean qou-sdx0): every quantity is built in Q(q0)(sqrt(...)) with sympy, using the
 q0 decimal and the measured masses as exact rationals from the input table below, and is
-evaluated only at the end (`ev`, 40 digits). The two solves are closed forms, no root finder:
-  * eq. (20) set equal to a target T is the quadratic x^2 - 2a x - 1 = 0, a = (R-1)/(T-1),
-    so x = a + sqrt(a^2 + 1);
-  * eq. (21) set equal to (f_K/f_pi)^2 is x = 1 - xi +- sqrt((1 - xi)^2 + 1), xi = 1/(4 r^2).
+evaluated only at the end (`ev`, 40 digits). Every output is a forward evaluation at q0 (or at the
+stated comparison q); nothing inverts a measured value.
 """
-from sympy import Rational, sqrt, cos, pi, acos, Abs
+from sympy import Rational, sqrt, cos, pi, Abs
 
 # --- empirical input table (exact decimals; PDG / FLAG) ---
 Q0 = Rational("1.1099785827513808076")
@@ -60,25 +58,8 @@ d0 = report("F0  q=1 GMO, R=[3][4](q0)", eta_sq_ratio(Rational(2), R), M_PI_PM)
 report("F1m q-GMO(q0), measured R (charged)", eta_sq_ratio(two, (M_K_PM / M_PI_PM) ** 2), M_PI_PM)
 report("F0m q=1 GMO, measured R (charged)", eta_sq_ratio(Rational(2), (M_K_PM / M_PI_PM) ** 2), M_PI_PM)
 
-# [2] needed for exact eta with R=[3][4]  (diagnostic only)
-T = (M_ETA / M_PI_PM) ** 2
-a = (R - 1) / (T - 1)
-xs = a + sqrt(a**2 + 1)  # measured-inverse: closed-form solve of eq.(20) = measured (m_eta/m_pi)^2
-print("\n[diag] [2] needed for exact eta with R=[3][4]:", ev(xs), "-> real q =",
-      ev((xs + sqrt(xs * xs - 4)) / 2) if ev(xs) > 2 else "unit circle")
-
-# D1: eq.21 f_K/f_pi at q0, and q_PS from measured f_K/f_pi (FLAG)
+# D1: eq.21 f_K/f_pi at q0, a forward evaluation compared with FLAG (no solve)
 fk = sqrt(two / (2 * (2 * two - three)))
 print("\n[D1] eq.21 f_K/f_pi at q0 =", ev(fk), " vs FLAG", nstr(FK_OVER_FPI, 5))
-xi = 1 / (4 * FK_OVER_FPI**2)
-for s in (+1, -1):
-    x = 1 - xi + s * sqrt((1 - xi) ** 2 + 1)  # measured-inverse: closed-form solve of eq.(21) = FLAG f_K/f_pi
-    if ev(Abs(x)) > 2:
-        kind = "real q=%s" % nstr((x + sqrt(x * x - 4)) / 2, 12)
-    else:
-        kind = "unit-circle q, h=%s" % nstr(acos(x / 2), 10)
-    print(f"  [2]_{'+' if s>0 else '-'} = {nstr(x,12)} -> {kind};  m_eta pred with R=[3][4]: "
-          f"{nstr(sqrt(eta_sq_ratio(x,R))*M_PI_PM,10)} MeV, measured R: "
-          f"{nstr(sqrt(eta_sq_ratio(x,(M_K_PM/M_PI_PM)**2))*M_PI_PM,10)} MeV")
 print("\nVERDICT F1:", "PASS" if ev(Abs(d1)) <= Rational("3.5") else "FAIL",
       "| informative (closer than q=1 GMO)?", bool(ev(Abs(d1)) < ev(Abs(d0))))

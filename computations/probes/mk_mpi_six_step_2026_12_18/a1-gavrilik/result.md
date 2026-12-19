@@ -20,7 +20,7 @@ Files in this directory: `a.PREREGISTRATION.md` (written before any m_eta number
    **Erratum to the prereg:** the prereg says the pole "never happens for real q > 0". That is wrong: it happens at q ≈ 1.88, which is far from q0. So the q-GMO is *never inconsistent* with [3][4]. Equally, it does not *constrain* q: any real q gives some m_eta.
 2. **Near q = 1** the relation expands as `47/3 + (442/9)ε + …` with ε = x - 2 = (q-1)^2/q. At q0, ε = 0.0109, so the deformation is a ~1 % correction to the ordinary GMO.
 3. **No real q from any defining polynomial.** Every [n]-[n-1] for n = 2..8 (the Alexander polynomials of T(2,2n-1)), and also [2]-1, [2]^2-3, [3]^2-5 and [2], has all its roots at |x| < 2, which means |q| = 1. These polynomials are cyclotomic products. The one exception is [3]^2 = 5 with [3] = -√5, which gives imaginary x, i.e. purely imaginary q. **No q-Serre/Alexander-type condition singles out a real q, so none can select q0.**
-4. **Gavrilik's own PS identification needs a real q.** By eq. (21), f_K^2/f_pi^2 = -x/(2(x^2-2x-1)), which equals 1 at x = 2 and has slope 5/2 there. So f_K > f_pi requires x > 2, i.e. a *real* q. With FLAG f_K/f_pi = 1.1932, eq. (22) gives [2]_+ = 2.1204, so **q_PS = 1.4124 (real)**. The other branch, [2]_- = -0.4716, is on the unit circle and gives the same eta. This is a new observation: the PS sector is the one place in Gavrilik's programme where q is real. It is still a fit to f_K/f_pi.
+4. **Gavrilik's own PS identification needs a real q.** By eq. (21), f_K^2/f_pi^2 = -x/(2(x^2-2x-1)), which equals 1 at x = 2 and has slope 5/2 there. So f_K > f_pi requires x > 2, i.e. a *real* q. This is a new observation: the PS sector is the one place in Gavrilik's programme where q is real. Gavrilik fixes that q by fitting f_K/f_pi, so it is a fit, not a derivation.
 
 ## 3. Prediction and comparison (preregistered F1)
 q0 = 1.1099785827513808076: [2] = 2.0108968667, [3] = 3.0437062085, [4] = 4.1096824112, R = [3][4] = 12.508665870 (measured m_K±^2/m_pi±^2 = 12.511207).
@@ -33,11 +33,10 @@ q0 = 1.1099785827513808076: [2] = 2.0108968667, [3] = 3.0437062085, [4] = 4.1096
 | F3 | eq. (20) at q = e^{iπ/5}, R = [3][4](q0) | 24.01733174 | 684.000 | +24.85 % |
 | F0 | q = 1 GMO, R = [3][4] | 16.34488783 | 564.266 | +2.994 % |
 | F1m / F0m | measured R instead of [3][4] | 16.2103 / 16.3483 | 561.939 / 564.325 | +2.569 / +3.005 % |
-| D1 | Gavrilik q_PS = 1.4124 from f_K/f_pi | — | 539.832 | -1.466 % |
 
 Diagnostics:
-- Hitting PDG exactly with R = [3][4] would need [2] = 2.07860, i.e. real q = 1.3224, not q0.
 - Eq. (21) at q0 gives f_K/f_pi = 1.0139, against 1.1932 measured. **q0 is not Gavrilik's q_PS.**
+- Not run: the preregistration's D1 also asked for the q_PS that measured f_K/f_pi gives through eq. (22), and the [2] that would hit PDG exactly. Both invert a measured value, which the non-exact compute gate does not admit, and no verdict above uses them.
 
 **Verdict against the preregistered band (≤ 3.5 % in mass): PASS.** It is *informative* only in the weak sense defined in the prereg: F1 is closer than the q = 1 GMO baseline, but by 0.44 percentage points. The q-deformation is O((q0-1)^2), and the remaining +2.6 % is the same size as the unmodelled η–η' mixing the band was built around.
 
@@ -46,7 +45,7 @@ The m_pi0-scale variant F1' sits at -0.8 %. It was not used to choose: the prere
 ## 4. What this does and does not say about [3][4]
 - **It does say:** [3][4] at real q0 sits consistently inside a U_q(su_3)-octet mass structure. The q-GMO plus [3][4] yields an eta inside the SU(3)-breaking/mixing band, and it does slightly better than undeformed GMO.
 - **It does not derive [3][4].** The q-GMO is linear in the masses and has a free R. It says nothing about why m_K^2/m_pi^2 = [3][4]. The F1m row shows that using the measured R changes nothing (Δ = 0.01 %). The test is therefore insensitive to [3][4] versus data at the 100-ppm level QOU cares about.
-- **The q-Serre route is closed.** No q-Serre or Alexander defining-polynomial condition has a real root. Gavrilik's own real q_PS (1.41) comes from f_K/f_pi and disagrees with q0. A1 cannot turn "Selected" into "Derived".
+- **The q-Serre route is closed.** No q-Serre or Alexander defining-polynomial condition has a real root. Gavrilik's own real q_PS is fitted to f_K/f_pi, and eq. (21) at q0 gives f_K/f_pi = 1.0139 against 1.1932, so q0 is not q_PS. A1 cannot turn "Selected" into "Derived".
 - **Prior art to cite:**
   - hep-ph/0103325 (bib `gavrilik2001`)
   - hep-ph/0011057, eq. 25

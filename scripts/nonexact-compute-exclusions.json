@@ -257,9 +257,6 @@
   },
   "computations/probes/fourone_eps_jet/trunc3.py": {
    "precision": "Exploratory probe: evaluates the real Kashaev sum and the exact jets at h = 2pi/N to measure the optimal-truncation remainder; it feeds no proof (KashaevOptimalTruncation41 keeps C as a free parameter) and the jets it uses are exact"
-  },
-  "computations/probes/mk_mpi_six_step_2026_12_18/a1-gavrilik/numeric_prediction.py": {
-   "measured_inverse": "both solves are closed forms (a quadratic root) that invert a measured value, (m_eta/m_pi)^2 and FLAG f_K/f_pi, to the [2] they would need; each is marked '# measured-inverse:' on its line and labelled [diag]/[D1]; comparison only, nothing derived or wired"
   }
  },
  "rust": {
