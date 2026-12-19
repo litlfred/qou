@@ -2909,6 +2909,12 @@ import QOU.StandardModel.Sm36YukawaVertex
 import QOU.StandardModel.SpinFlavourAxialCharge
 import QOU.StandardModel.SpinorMinkowski
 import QOU.StandardModel.StandardModelCompletenessAndObstructions
+import QOU.StandardModel.SmRowsEulerBridge
+import QOU.StandardModel.SmRowsReebKmsAndKernel
+import QOU.StandardModel.SmRowsReggeDeficit
+import QOU.StandardModel.SmRowsHookIdempotent
+import QOU.StandardModel.SmRowsMobiusCumulant
+import QOU.StandardModel.SmRowsKronSchur
 import QOU.StandardModel.Sm36MobiusCumulant
 import QOU.StandardModel.Sm36FermionMultiplets
 import QOU.StandardModel.Sm36YangMillsNonAbelian
