@@ -63,3 +63,12 @@ Reading (scope (a), not a proof): colour enters production binding through the s
 worry that the cap "is the dropped singlet weight" (PR 12113 reading 2) is not supported: there is no weight-to-cap map to derive, because the cap is
 not a weight. What remains open is the converse: whether a z_3 colour trace adds anything beyond the count. That would be a new
 term, not a replacement of the cap, and has no test yet. Not checked: the derivation file's premises (they carry no instance).
+
+## Update 2026-12-19 (added-term size): the z_3 term is tiny on the nucleon word, large on other words
+Preregistration `PREREGISTRATION_ADDED_TERM.md`, probe `added_term_probe.py`, output `probe_added_term.out.txt`. Exact, scope (a), 3 strands only.
+Delta = tr_{z_3} - tr_{z_D} on H_3(q): relative size -2.7e-4 for the production nucleon word G = (s0 s1^-1)^3 (A1 held), -1.1e-3 for G^2,
+but -27 %, -46 %, -29 % for s0, s0 s1, s0 s1 s0. A3 held (nonzero everywhere). **A2 FAILED**: the (1^3) block share is negative for s0 and s0 s1 s0
+(-7 %, -5 %) and 14 % for s0 s1, not a small positive part; I had predicted positive and below 4 %. Only on G and G^2 is it 3.6 % positive.
+Reading: on the balanced nucleon word the colour term is about 3e-4 of the D value, so as a per-nucleon correction it is far below the
+percent-level binding error and cannot by itself close an accuracy gap; its size depends strongly on the word, so no general bound is claimed.
+Multi-nucleon words on H_{3A} (A>=2), where inter-nucleon braiding is not balanced, were not tested and are where a larger term could appear.
