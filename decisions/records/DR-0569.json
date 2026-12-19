@@ -1,0 +1,106 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0569",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The Coulomb cell radius stays c = q₀² with the Z(Z−1) charge count; the screened-ball (Thomas–Fermi–Dirac), touching-ball packing and bar-even readings are recorded only",
+  "decides": "Which Coulomb cell radius and charge count should the paper use?",
+  "statement": "The Coulomb cell radius stays c = q₀² with the Z(Z−1) charge count; the screened-ball (Thomas–Fermi–Dirac), touching-ball packing and bar-even readings are recorded only.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "nuclear",
+    "q0",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Keep q0^2, record readings",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L726",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L726",
+      "quote": "Keep q0^2, record readings"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11125",
+      "url": "https://github.com/litlfred/qou/pull/11125"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 726"
+    }
+  ],
+  "summary": "The Coulomb cell radius stays c = q₀² with the Z(Z−1) charge count; the screened-ball (Thomas–Fermi–Dirac), touching-ball packing and bar-even readings are recorded only",
+  "createdAt": "2026-12-03",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L726",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11125",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

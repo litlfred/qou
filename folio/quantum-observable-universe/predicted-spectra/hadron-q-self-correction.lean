@@ -105,25 +105,21 @@ theorem differentialShift_nonneg (q₀ : ℝ) (A : ℕ) (hA : 1 ≤ A) :
     · positivity
   · exact sq_nonneg _
 
-/-- The differential shift is small: for all A and q₀ = 1.1097,
-    Δq_eff < ℏ_q² < 0.01. -/
+/-- The differential shift is small: for all `A ≥ 1` it is at most `ℏ_q² = (1 − q₀⁻¹)²`.
+    Symbolic in `q₀` (owner card 2026-12-11, "Restate symbolic, retire windows"); at the substrate `ℏ_q² ≈ 0.0098 < 0.01`,
+    which is prose. -/
 -- Ref: [leitner2026] §6/hadron-q-self-correction
-theorem differentialShift_small (A : ℕ) (hA : 1 ≤ A) :
-    differentialShift 1.1097 A < 0.01 := by
+theorem differentialShift_small (q₀ : ℝ) (A : ℕ) (hA : 1 ≤ A) :
+    differentialShift q₀ A ≤ (1 - q₀⁻¹) ^ 2 := by
   unfold differentialShift
   have hA_pos : (0 : ℝ) < (A : ℝ) := by exact_mod_cast Nat.lt_of_lt_of_le Nat.zero_lt_one hA
   have hA2_pos : (0 : ℝ) < (A : ℝ) ^ 2 := by positivity
   have h1 : ((A : ℝ) - 1) / (A : ℝ) ^ 2 ≤ 1 := by
     rw [div_le_one hA2_pos]
     nlinarith
-  have h2 : (1 - (1.1097 : ℝ)⁻¹) ^ 2 < 0.01 := by norm_num
-  calc differentialShift 1.1097 A
-      = ((A : ℝ) - 1) / (A : ℝ) ^ 2 * (1 - (1.1097 : ℝ)⁻¹) ^ 2 := rfl
-    _ ≤ 1 * (1 - (1.1097 : ℝ)⁻¹) ^ 2 := by
-        apply mul_le_mul_of_nonneg_right h1 (sq_nonneg _)
-    _ < 1 * 0.01 := by
-        apply mul_lt_mul_of_pos_left h2 (by norm_num : (0 : ℝ) < 1)
-    _ = 0.01 := by ring
+  calc ((A : ℝ) - 1) / (A : ℝ) ^ 2 * (1 - q₀⁻¹) ^ 2
+      ≤ 1 * (1 - q₀⁻¹) ^ 2 := mul_le_mul_of_nonneg_right h1 (sq_nonneg _)
+    _ = (1 - q₀⁻¹) ^ 2 := one_mul _
 
 /-- q_eff > 1 when q₀ > 1: the effective parameter stays in the
     non-classical regime (self-deformation is too small to change this). -/

@@ -1,0 +1,120 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0870",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Restate `conj:gravitational-coupling-fefferman` with a fibre-coupled source `T^fib`; close beans `qou-kl39` and `qou-wqto`",
+  "decides": "Restate `conj:gravitational-coupling-fefferman` with a fibre-coupled source `T^fib`; close beans `qou-kl39` and `qou-wqto`",
+  "statement": "Restate `conj:gravitational-coupling-fefferman` with a fibre-coupled source `T^fib`; close beans `qou-kl39` and `qou-wqto`.",
+  "topics": [
+    "lean",
+    "beans",
+    "decision-cards",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Restate it",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L935",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L935",
+      "quote": "Restate it … Can't you do all of those?"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgLigwXL3h8jU9B8gWXEeUHg"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12888",
+      "url": "https://github.com/litlfred/qou/pull/12888"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-kl39"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-wqto"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Derive the Standard Model scope\"; PR #12888; `docs/audits/2026-12-07-gravity-route-b-fibre-obstruction.md`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 935"
+    }
+  ],
+  "summary": "Restate `conj:gravitational-coupling-fefferman` with a fibre-coupled source `T^fib`; close beans `qou-kl39` and `qou-wqto`",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L935",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12888",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

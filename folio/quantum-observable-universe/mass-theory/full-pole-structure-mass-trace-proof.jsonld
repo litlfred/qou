@@ -12,9 +12,13 @@
   ],
   "label": "prf:full-pole-structure-mass-trace",
   "kind": "proof",
-  "title": "Proof of Cyclotomic expansion of the cleared mass trace",
+  "title": "Proof: Cyclotomic expansion of the cleared mass trace",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/habiro2004cyclotomic"
   ],
   "text": "full-pole-structure-mass-trace-proof.md",
   "provenance": "authored"

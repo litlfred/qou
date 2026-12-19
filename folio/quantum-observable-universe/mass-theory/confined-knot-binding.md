@@ -18,7 +18,7 @@ $$
 
 Two further statements are not part of the proposition. First, the 2-dimensional standard representation produces non-commuting cross-channel terms between adjacent generators, which are expected to give the Markov-weighted pair interaction term $\delta_{\times}$; this is pending. Second, for an $A$-nucleon system built through quark, nucleon and nuclear jet levels, one would like the total knot factor to be the product of the character ratios across all levels; the next paragraphs show that this product is not defined as written.
 
-## The three levels are not in one convention
+**The three levels are not in one convention**
 
 The product "across all levels" needs the three character ratios to be ratios of
 the *same* functional. They are not. The quark and nucleon levels are Markov

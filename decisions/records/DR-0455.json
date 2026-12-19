@@ -1,0 +1,130 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0455",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Binding no-go recorded as the Q1 verdict; qou-5a9z kept open",
+  "decides": "Binding no-go recorded as the Q1 verdict; qou-5a9z kept open",
+  "statement": "Binding no-go recorded as the Q1 verdict; qou-5a9z kept open.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "nuclear",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Record verdict, keep 5a9z (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L628",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L628",
+      "quote": "Record verdict, keep 5a9z (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10573",
+      "url": "https://github.com/litlfred/qou/pull/10573"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#10588",
+      "url": "https://github.com/litlfred/qou/pull/10588"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#10585",
+      "url": "https://github.com/litlfred/qou/pull/10585"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-5a9z"
+    }
+  ],
+  "decidedAt": "2026-12-01",
+  "raisedAt": "2026-12-01",
+  "history": [
+    {
+      "at": "2026-12-01",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 628"
+    }
+  ],
+  "summary": "Binding no-go recorded as the Q1 verdict; qou-5a9z kept open",
+  "createdAt": "2026-12-01",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L628",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10573",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "10588",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "10585",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

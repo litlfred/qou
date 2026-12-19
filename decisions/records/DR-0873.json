@@ -1,0 +1,101 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0873",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Open a draft PR with the chart-trace (B1/B5) and β-average results, and preregister a search for a chart that is both a class function and obeys the cut law",
+  "decides": "Open a PR with the chart-trace and β-average results?",
+  "statement": "Open a draft PR with the chart-trace (B1/B5) and β-average results, and preregister a search for a chart that is both a class function and obeys the cut law.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "PR plus trace-chart probe",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L938",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L938",
+      "quote": "PR plus trace-chart probe"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQnGwkyyH7xLqz52wmoH7MS"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-chart-as-trace.md`, `docs/audits/2026-12-07-beta-average-vs-arranged.md`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 938"
+    }
+  ],
+  "summary": "Open a draft PR with the chart-trace (B1/B5) and β-average results, and preregister a search for a chart that is both a class function and obeys the cut law",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L938",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

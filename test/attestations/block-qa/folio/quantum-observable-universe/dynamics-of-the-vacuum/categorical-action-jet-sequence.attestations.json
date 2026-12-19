@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-action-jet-sequence",
+    "path": "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-action-jet-sequence"
+  },
+  "criteria": {
+    "da-referee-verdict": [
+      {
+        "field_hash": {
+          "md": "400252fe7ab6",
+          "ts": "613e08853c55",
+          "lean": "5251cbd6fb6a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "human",
+          "id": "litlfred"
+        },
+        "reviewed_at": "2026-12-18T17:08:08Z",
+        "reviewed_sha": "be2e92f9549c60c313fd716440abbb212ff4a290",
+        "notes": "Owner approval by decision-card tap (2026-12-18 17:08Z, card cmsg_01CLiYvjTLE97k3bqmy2GDQMLLExZab68PadHcp7dHYq3i, \"Approve, record it\"; recorded on the text as corrected in PR 15518), transcribed by agent."
+      }
+    ]
+  }
+}

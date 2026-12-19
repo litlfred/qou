@@ -1,0 +1,106 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0013",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "F_Bor text: state the proton's `/q³` as asserted, not derived",
+  "decides": "F_Bor text: state the proton's `/q³` as asserted, not derived",
+  "statement": "F_Bor text: state the proton's `/q³` as asserted, not derived.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "q0",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L217",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L217",
+      "quote": "Explore schur.tension … 2 … 1 2 … Prove they are units... … 1 can you derive ? … 1 2 in audit … Keep pushing … 1 2 … 1 / Try more on derivarion … All"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#8964",
+      "url": "https://github.com/litlfred/qou/pull/8964"
+    },
+    {
+      "kind": "file",
+      "ref": "`QOU/MassTheory/ProtonQ3SchurElement.lean`; `braids-and-knots/f-bor-borromean-observable.md`; `computations/probes/proton_q3_normaliser/`; PR #8964"
+    }
+  ],
+  "decidedAt": "2026-11-21",
+  "raisedAt": "2026-11-21",
+  "history": [
+    {
+      "at": "2026-11-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 217"
+    }
+  ],
+  "summary": "F_Bor text: state the proton's `/q³` as asserted, not derived",
+  "createdAt": "2026-11-21",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L217",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "8964",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

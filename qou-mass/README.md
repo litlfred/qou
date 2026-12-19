@@ -68,7 +68,7 @@ python -c "from qou_mass import compute_tr_M; print(compute_tr_M(2, 2, backend='
 - **Binding energies** (`B_pred`) for D, T, ³He, ⁴He, ⁵Li, ⁶Li — at 0.16–5.87 %
   via the Layer-1 canonical pipeline (`markov_peel + mpmath`).
 - **Nucleon masses** (m_p, m_n, m_μ) at **0.25 ppm** via the Borromean tower,
-  conditional on `conj:borromean-baryon-mass-formula`.
+  conditional on `ident:borromean-baryon-mass-formula`.
 - **|tr_M(β_atom, q_0)|** at 50 dps for any (Z, N) — the raw Markov-trace
   observable that feeds every downstream prediction.
 

@@ -529,6 +529,14 @@ for folio-hosted papers include a URL field matching the viewer hash route
 - Complex TeX (tikzcd, align): fenced code block with `` ```tex `` tag
 - Bold → `\textbf{}`, italic → `\emph{}` in LaTeX output
 - Cross-refs: `[text](#label)` → `\hyperref[label]{text}`
+- **No layout in a block body** (owner, 2026-12-15): no Markdown headings
+  (`#` … `######`, setext), no HTML headings or centring, no `\begin{center}`,
+  `\centering` or font-size switches (`\tiny` … `\Huge`, `\normalsize`;
+  a `tikzpicture` may size its own labels). The renderer owns the heading
+  hierarchy, sizes and alignment; a heading in a block renders larger than the
+  chapter title around it. Mark parts of a block with a bold paragraph label
+  (`**Part I: …**`). Check: `python3 scripts/block-layout-check.py` (`--fix`
+  demotes); ratchet at 0 in `scripts/lint-gates.sh` (`block-layout`).
 
 ### TeX authoring patterns for agents
 

@@ -1,0 +1,102 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0216",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Move the problem framing for RH, P vs NP, Yang–Mills, BSD, Collatz, and the Millennium unification tables into a separate speculative document…",
+  "decides": "Move the problem framing for RH, P vs NP, Yang–Mills, BSD, Collatz, and the Millennium unification tables into a separate speculative document…",
+  "statement": "Move the problem framing for RH, P vs NP, Yang–Mills, BSD, Collatz, and the Millennium unification tables into a separate speculative document (`folio/speculative-open-problems/`); keep all sound algebra in `folio/quantum-observable-universe/` under neutral names; keep Fluid Dynamics / Navier–Stokes in the main corpus toned down to a $q$-deformed model.",
+  "topics": [
+    "lean",
+    "paper",
+    "mass",
+    "rh"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L185",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L185",
+      "quote": "move the problem framing for all five Millennium problems the book treats (RH, Navier–Stokes, P vs NP, Yang–Mills, BSD), plus Collatz and the 'Millennium unification' table, into a separate speculative document. None of them has a proved result that actually says something about the problem itself. The algebra that holds up on its own stays in the main corpus under neutral names. Hodge and Poincaré aren't treated in the book, so there's nothing to move for those. What I found beyond the earlier cleanups (on main as of cc6983baf): • Yang–Mills: the Lean 'mass gap' is just E(q)(q−1)² > 0 for q >"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-ii2k"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-yzp7"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-s028"
+    },
+    {
+      "kind": "file",
+      "ref": "`folio/speculative-open-problems/`; beans `qou-ii2k`, `qou-yzp7` (epic `qou-s028`)"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 185"
+    }
+  ],
+  "summary": "Move the problem framing for RH, P vs NP, Yang–Mills, BSD, Collatz, and the Millennium unification tables into a separate speculative document…",
+  "createdAt": "2026-11-28",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L185",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

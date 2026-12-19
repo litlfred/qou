@@ -7,7 +7,7 @@ The $\mathfrak{Q}_\beta$ precision ladder ([$\mathfrak{Q}_\beta$ categorical-der
 | $c_5$ | $\approx -395.4$ | $-J_{\mathrm{Borromean}} = +8$ (50$\times$ off in scale and sign) |
 | $c_6$ | $\approx -45{,}485$ | $J_{\mathrm{Hopf}} \cdot J_{\mathrm{Borromean}} = 16$ (3000$\times$ off) |
 
-## Contents
+**Contents**
 
 What follows is **infrastructure, not closure**. Three further links are adjoined to [the concrete braid and link types](#rem:braid-link-types) (the trefoil, the Borromean rings and the double Hopf link), with Jones values at $q = 1$:
 
@@ -19,7 +19,7 @@ What follows is **infrastructure, not closure**. Three further links are adjoine
 
 Two combination values are recorded alongside: $J_{\mathrm{Hopf}} \cdot J_{\mathrm{Borromean}} = 16$ and $-J_{\mathrm{Borromean}} = 8$. Both are recorded together with the empirical mismatch. They are not closures.
 
-## Failure of the simple multi-link pattern
+**Failure of the simple multi-link pattern**
 
 One posits three structural hypotheses for the 50–3000$\times$ mismatch:
 

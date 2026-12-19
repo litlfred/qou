@@ -1,0 +1,110 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0933",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Category-theory foundations go into Volume I as proved pre-transcription blocks with Lean (strangler strategy): the vacuum monoid End_C(𝟏) commutative with its action on hom-sets…",
+  "decides": "Category-theory foundations go into Volume I as proved pre-transcription blocks with Lean (strangler strategy): the vacuum monoid End_C(𝟏) commutative with its action on hom-sets…",
+  "statement": "Category-theory foundations go into Volume I as proved pre-transcription blocks with Lean (strangler strategy): the vacuum monoid End_C(𝟏) commutative with its action on hom-sets, the categorical trace independent of the dual, pivotal structures as a torsor (when one exists), closed diagrams read out the same under monoidally related functors, and braid closure = trace with Markov moves; End_C(𝟏) is written out and called the vacuum monoid / vacuum ring; the End_C(𝟏) vs End_{𝒟_R}(𝟏_R) mismatch is fixed; def:observation takes an abstract probe space with the photon in a remark.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "paper",
+    "transcendental",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "End(𝟙) commutative + Hom action, Trace/dimension independent of dual, Pivotal torsor (when one exists), Closure = trace + iso-invariance",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L970",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L970",
+      "quote": "incorporate / lean prove category stuff. as part of strangulation stragey of pre-transcription … End(𝟙) commutative + Hom action, Trace/dimension independent of dual, Pivotal torsor (when one exists), Closure = trace + iso-invariance … \"vacuum ring\" / \"vacuum monoid\" (Recommended) … Fix the End(𝟙) mismatch (Recommended) … def:observation: abstract probe, photon to remark (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "branch `claude/pretranscription-category-core-2026-12-10`; `folio/quantum-observable-universe/quantum-universes/` section `sec:closed-diagrams`; Lean `QOU/PreTranscription/T0*`, `T2VacuumRing`"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 970"
+    }
+  ],
+  "summary": "Category-theory foundations go into Volume I as proved pre-transcription blocks with Lean (strangler strategy): the vacuum monoid End_C(𝟏) commutative with its action on hom-sets…",
+  "createdAt": "2026-12-10",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L970",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

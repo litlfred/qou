@@ -5,6 +5,13 @@ Bring loops for pure braids (all three Gamma_0(2) placements) and for 3-cycle br
 No energy, no selection, and no Q_beta / CODATA / mass input. SL(2,Z) is exact; lengths use
 mpmath at the 80 dps that bring_route2_probe sets.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -113,7 +120,7 @@ def main():
     for k, v in out["gamma_gamma"].items():
         print(k, v["trace"], v["rule"], v["verdict"], v.get("L") or v.get("L_of_g_cubed"),
               [(p["point"], p["status"], p.get("L")) for p in (v.get("placements") or v["g_cubed"]["placements"])])
-    print(json.dumps(checks))
+    print(json.dumps(checks, default=_mpf_strict_json_default))
     (HERE / "results_pure.json").write_text(json.dumps(out, indent=1, default=str) + "\n")
     sys.exit(0 if all(checks.values()) else 1)
 

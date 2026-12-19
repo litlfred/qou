@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-25T15:45:14.827373+00:00",
-  "commitSha": "38148ad3b2a55c163d042cd2011913ec5e231f59",
+  "computedAt": "2026-11-25T16:41:00.112574+00:00",
+  "commitSha": "920631c51064642825190ae17f5348ecd4916143",
   "assertions": [
     {
       "name": "C1 V,E,F = 30,60,24; chi = -6; genus 4; 240 flags -- V=30 E=60 F=24 chi=-6 flags=240; y=(0, 2, 3, 4, 1) t=(1, 0, 2, 3, 4)",
@@ -65,6 +65,12 @@
       "passed": true
     },
     {
+      "name": "C8a GF(2) ranks equal the Q ranks (29, 23), so k = dim H_1(Bring; Z2) = 8 = b1(Q): H_1(Sigma; Z) is torsion-free, so the code's logical space and the 8 harmonic modes are both H^1 of the surface, over Z2 and R respectively (universal coefficients) -- GF(2) ranks d0=29, d1=23, k=8",
+      "computed": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
       "name": "C8 Bring {5,4} homological code: n = 60, k = 8 -- d_Z (vertex-graph systole) = 6, d_X (dual-graph systole) = 4; exhaustive enumeration of simple cycles of length <= 10; a minimum-weight nontrivial Z2 class is always represented by a simple cycle",
       "computed": "true",
       "expected": "true",
@@ -72,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 26,
+  "durationMs": 17,
   "computation": "bring54-cochain-complex",
   "scriptFile": "bring54_cochain_complex_probe.py",
-  "scriptHash": "559bd3aa4825",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "e14c7bab9dbf",
+  "scriptCommitSha": "3669f70af3f491a98bdf56a49279246fb60ac150",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -131,7 +137,7 @@
     "hodge_kernel_dims": {
       "Delta_0": 1,
       "Delta_1": 8,
-      "Delta_2": 1
+      "Delta_2": 8
     },
     "charpoly_Delta_0": "(lam)^1 * (lam - 7)^4 * (lam - 5)^4 * (lam - 6)^5 * (lam - 4)^5 * (lam - 2)^11",
     "charpoly_Delta_2": "(lam - 10)^1 * (lam)^1 * (lam - 6)^5 * (lam - 4)^5 * (lam**2 - 10*lam + 20)^6",
@@ -140,6 +146,9 @@
     "z2_code": {
       "n": 60,
       "k": 8,
+      "k_gf2": 8,
+      "gf2_rank_d0": 29,
+      "gf2_rank_d1": 23,
       "d_Z": 6,
       "d_X": 4
     }

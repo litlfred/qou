@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/borromean-diquark-quadrupole-split",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/borromean-diquark-quadrupole-split"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d5170da25bde",
+          "ts": "1c45dd6986e3",
+          "lean": "b9b35899e22c",
+          "lean_statement": "d2e9d9c33fed"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:writer-a3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T22:31:18.655Z",
+        "reviewed_sha": "b4dd7019aecf1a2653360d1488c4cd024dfee1b1",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-4 of prop:borromean-diquark-quadrupole-split (and prf:borromean-diquark-quadrupole-split) and the four conjuncts of QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit.borromean_diquark_quadrupole_split_package over [CommRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 radicals, 0 [Field], 0 R)."
+      }
+    ]
+  }
+}

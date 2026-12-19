@@ -53,13 +53,13 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 
 import _path_bridge as _bridge  # noqa: E402, F401
-from q_parameter import Q_MP  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from mpmath import mp, mpf, findroot  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 # Categorical substrate q₀ (muon-canonical fibre value, as used by the merged
 # compact-hecke probe); the paper's 0<q<1 convention uses its inverse image.
@@ -67,7 +67,7 @@ set_compute_dps()
 # `1.1099785955541805`, the SUPERSEDED muon value -- it matches
 # neither current pin, so nothing could compare it against
 # anything. Owner ruling 2026-08-24, bean `qou/ftuv`.
-Q0 = Q_MP
+Q0 = q_at(85)
 Q = 1 / Q0                       # ≈ 0.90092, the |q|<1 evaluation point
 
 
@@ -222,10 +222,10 @@ def main():
         "(zeros, zero ratios, q-integer evaluations). 0-dof falsifiable; no "
         "argument tuning; expected scope-(a) refutation carrying an in-repo "
         "source. Nothing wired.")
-    wb.add_data("q0", mp.nstr(Q0, 30))
-    wb.add_data("q_eval_inverse", mp.nstr(Q, 30))
-    wb.add_data("targets", {k: mp.nstr(v, 20) for k, v in targets.items()})
-    wb.add_data("positive_zeros_C0q", [mp.nstr(z, 20) for z in zeros])
+    wb.add_data("q0", fmt(Q0))
+    wb.add_data("q_eval_inverse", fmt(Q))
+    wb.add_data("targets", {k: fmt(v) for k, v in targets.items()})
+    wb.add_data("positive_zeros_C0q", [fmt(z) for z in zeros])
     wb.add_data("matches_within_1pct", matches)
     wb.add_data("whole_vector_match", str(whole_vec_match))
     wb.add_data("verdict", verdict)

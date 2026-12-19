@@ -14,7 +14,7 @@ $$
   \hat{V}(n+1, q) = (q - q^{-1})\,\hat{V}(n, q) + \hat{V}(n-1, q).
 $$
 
-The initial values follow from $T^0 = \mathbb{I}$ and $T^1 = T$: $\hat{V}(0, q) = z$ and $\hat{V}(1, q) = z h + 1$. A second-order recurrence with these two values determines every $\hat{V}(n,q)$.
+The initial values follow from $T^0 = \mathbb{I}$ and $T^1 = T$: $\hat{V}(0, q) = z$ and $\hat{V}(1, q) = z h + 1$. (Since $T$ is symmetric with second row $(1, 0)$, $(0,1)\,T^{n+1} = (1,0)\,T^n$, so $\hat{V}(n,q)$ is also the second-row Markov readout $z\,(T^{n+1})_{21} + (T^{n+1})_{22}$ of $n+1$ crossings; the recurrence is the same under this shift.) A second-order recurrence with these two values determines every $\hat{V}(n,q)$.
 
 **Closed form and growth.** Diagonalising $T$ with eigenvectors $(\lambda_\pm, 1)$ gives $(T^n)_{11} = (\lambda_+^{n+1} - \lambda_-^{n+1})/(\lambda_+ - \lambda_-)$ and $(T^n)_{21} = (\lambda_+^n - \lambda_-^n)/(\lambda_+ - \lambda_-)$, and therefore
 

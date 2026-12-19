@@ -1,0 +1,136 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0793",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "MassTheory debt from real powers and series: do both",
+  "decides": "How should I drain MassTheory modules whose debt is real powers and series?",
+  "statement": "MassTheory debt from real powers and series: do both. First rewrite real exponents that are really integers or halves (such as writhe/2) as integer powers of a unit with a square root; then restate the remaining analytic modules over a commutative ring with an abstract power or cut (like `ArgLike`), so `A^θ` or the series enters once as the module's archimedean step. Largest modules first, small PRs.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "transcendental",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Do all of these",
+      "chosen": true
+    },
+    {
+      "label": "Abstract interface, per module",
+      "chosen": false
+    },
+    {
+      "label": "Integer exponents where possible",
+      "chosen": false
+    },
+    {
+      "label": "Stop at the cheap wins",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L103",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L103",
+      "quote": "Do all of these"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgVB8HeASZ7ZrM2ZhMkajxjX"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12852",
+      "url": "https://github.com/litlfred/qou/pull/12852"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12834",
+      "url": "https://github.com/litlfred/qou/pull/12834"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #12852; issue #12834"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 103"
+    }
+  ],
+  "summary": "MassTheory debt from real powers and series: do both",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L103",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12852",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "12834",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

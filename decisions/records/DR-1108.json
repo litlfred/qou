@@ -1,0 +1,108 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1108",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N24: Merged into N18: under extensivity, the unknot is the $\\sqcup$-identity vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$) and every word whose colour–fidelity chart differs from the…",
+  "decides": "Can named choice N24 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N24: Merged into N18: under extensivity, the unknot is the $\\sqcup$-identity vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$) and every word whose colour–fidelity chart differs from the vacuum satisfies $\\sum_k w_k(f(x_k) - f(1)) < 0$, so non-negative mass-excitation passivity above the unknot vacuum ($\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$, preventing unbounded negative-energy $\\sqcup$-creation instability and matching negative bulk quantum pressure $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) holds if and only if $\\lambda > 0$.",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L37",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L37"
+    },
+    {
+      "kind": "decision",
+      "ref": "DR-1153"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 9"
+    },
+    {
+      "at": "2026-12-17",
+      "transition": "close",
+      "by": "agent:w4-named-choices",
+      "task": "Process_DecisionLog#Task_Close",
+      "note": "Closed (merged) under DR-1153 (issue #15349)."
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 32,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N24]{#named-choice-n24}",
+    "statementCell": "Merged into :refterm[N18]{#named-choice-n18}: under extensivity, the unknot is the $\\sqcup$-identity vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$) and every word whose [colour–fidelity chart](#def:mass-tower-colour-fidelity) differs from the vacuum satisfies $\\sum_k w_k(f(x_k) - f(1)) < 0$, so non-negative mass-excitation passivity above the unknot vacuum ($\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$, preventing unbounded negative-energy $\\sqcup$-creation instability and matching negative bulk quantum pressure $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) holds if and only if $\\lambda > 0$.",
+    "restsOnCell": ":refterm[N18]{#named-choice-n18}",
+    "ids": [
+      "N24"
+    ],
+    "counted": false,
+    "epic": "qou-nt00"
+  },
+  "outcome": "merged",
+  "authority": "delegated",
+  "decidedAt": "2026-12-17",
+  "context": "Rests on or refers to N18.",
+  "workItem": "qou-nq24",
+  "summary": "N24: Merged into N18: under extensivity, the unknot is the $\\sqcup$-identity vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$) and every word whose colour–fidelity chart differs from the…",
+  "createdAt": "2026-12-17",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L37",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq24"
+      }
+    ]
+  }
+}

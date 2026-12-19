@@ -1,0 +1,246 @@
+12/12/26, 3:00 PM                                                       potassium chloride
+
+        An official website of the United States government Here's how you know
+
+
+
+
+                                                                        NIST Chemistry WebBook, SRD 69
+
+
+
+     potassium chloride
+               Formula: ClK
+               Molecular weight: 74.551
+               IUPAC Standard InChI: InChI=1S/ClH.K/h1H;/q;+1/p-1
+
+               IUPAC Standard InChIKey: WCUXLLCKKVVCTQ-UHFFFAOYSA-M
+               CAS Registry Number: 7447-40-7
+               Chemical structure:
+
+               This structure is also available as a 2d Mol file or as a computed 3d SD file
+               View 3d structure (requires JavaScript / HTML 5)
+               Permanent link for this species. Use this link for bookmarking this species for future reference.
+               Information on this page:
+                    Constants of diatomic molecules
+                    References
+                    Notes
+               Other data available:
+                    Gas phase thermochemistry data
+                    Condensed phase thermochemistry data
+                     Phase change data
+                     Reaction thermochemistry data
+                     Gas phase ion energetics data
+                   Ion clustering data
+               Data at other public NIST sites:
+                   Microwave spectra (on physics lab web site)
+                   Gas Phase Kinetics Database
+                   X-ray Photoelectron Spectroscopy Database, version 5.0
+               Options:
+                   Switch to calorie-based units
+
+
+     Data at NIST subscription sites:
+               NIST / TRC Web Thermo Tables, professional edition (thermophysical and thermochemical data)
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7447407&Mask=1000&Units=SI                                              1/6
+12/12/26, 3:00 PM                                                       potassium chloride
+
+     NIST subscription sites provide data under the NIST Standard Reference Data Program, but require an
+     annual fee to access. The purpose of the fee is to recover costs associated with the development of data
+     collections included in such sites. Your institution may already be a subscriber. Follow the links above to
+     find out more about the data in these sites and their terms of usage.
+
+
+
+     Constants of diatomic molecules
+           Go To: Top, References, Notes
+
+
+           Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+
+           Data compiled by: Klaus P. Huber and Gerhard H. Herzberg
+
+
+     Data collected through January, 1977
+
+                         Symbols used in the table of constants
+          Symbol                                 Meaning
+          State     electronic state and / or symmetry symbol
+          Te        minimum electronic energy (cm-1)
+          ωe        vibrational constant – first term (cm-1)
+          ω ex e    vibrational constant – second term (cm-1)
+          ω ey e    vibrational constant – third term (cm-1)
+          Be        rotational constant in equilibrium position (cm-1)
+          αe        rotational constant – first term (cm-1)
+          γe        rotation-vibration interaction constant (cm-1)
+          De        centrifugal distortion constant (cm-1)
+          βe        rotational constant – first term, centrifugal force (cm-1)
+          re        internuclear distance (Å)
+          Trans.    observed transition(s) corresponding to electronic state
+          ν00       position of 0-0 band (units noted in table)
+
+                                                  Diatomic constants for 39K35Cl
+      State Te ωe          ωe x e ωe y e          Be               αe        γe         De   βe        re      Trans. ν00
+      Several peaks in the elctron energy loss spectrum above 19 eV Geiger and Pfeiffer, 1968 may be
+      associated with excitation of an electron from the metal 3p shell of K+ Cl-.
+      Continuous absorption above 36000 cm-1, maxima at 40100, 41100 cm-1. 1
+      ↳Muller, 1927; Levi, 1934; Davidovits and Brodhead, 1967
+      A         Diffuse fluctuation bands in absorption from 30000 to 36000 cm-1. 2 The chemiluminescence
+                spectrum consists of a long lower-state vibrational progression extending from 17000 to 24000
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7447407&Mask=1000&Units=SI                                                       2/6
+12/12/26, 3:00 PM                                                        potassium chloride
+
+              cm-1 in a beam-gas arrangement Oldenborg, Gole, et al., 1974 and from 20000 to 36000 in flames
+              Beutler and Josephy, 1929, Levi, 1934, Kaufmann, Kinsey, et al., 1974. 2
+              ↳Beutler and Josephy, 1929; Levi, 1934; Oldenborg, Gole, et al., 1974; Kaufmann, Kinsey, et al.,
+              1974
+                    281                                                                       -8.3E- 2.66665
+              0         (1.30)              0.12863476       0.0007899     1.63E-6 1.0874
+                    3                                                                         11     4
+              ↳Rice and Klemperer, 1957
+
+      X 1Σ+ Rotation sp.
+              ↳Lee, Fabricand, et al., 1953; Tate and Strandberg, 1954; Clouser and Gordy, 1964
+              Mol. beam rf. el. reson. 5
+              ↳missing citation; Hebert, Lovas, et al., 1968
+
+
+     Notes
+      1 UV absorption cross sections Davidovits and Brodhead, 1967. In the electron energy loss spectrum
+        Geiger and Pfeiffer, 1968, there are peaks at 42000, 53000, and 68000 cm-1.
+      2 See CsBr note d. From the emission data Kaufmann, Kinsey, et al., 1974, have derived a tentative
+        potential energy curve for the upper state (see KBr note d); D'e ~450 cm-1.
+      3 From the IR spectrum. The Dunham theory applied to the microwave results gives ωe = 279.80, ωexe =
+        1.167.
+      4 Rot.-vibr. sp. 8
+      5 μel[D] = 10.2391 + 0.05966(v+1/2) + 0.00019(v+1/2)2 missing citation, Hebert, Lovas, et al., 1968; nuclear
+        electric quadrupole and spin-rotation coupling constants missing citation.
+      6 Thermochemical value Brewer and Brackett, 1961, Bulewicz, Phillips, et al., 1961; the analysis of the
+        fluctuation bands gave D00 = 4.39 eV Levi, 1934 (and ω" = 280 Levi, 1934) according to Levi, 1934, or D00
+        ≤ 4.66 eV Barrow and Caunt, 1953 (and ω" = 305 Barrow and Caunt, 1953) according to Barrow and
+        Caunt, 1953.
+      7 Adiabatic potential from the photoelectron spectrum of Potts, Williams, et al., 1974, not corrected for
+        thermal population of ground state vibrational levels; the band maximum (vertical potential) is at 8.92
+        eV.
+      8 IR study of matrix isolated KCl Ismail, Hauge, et al., 1975.
+      9 From D00(KCl) + I.P.(K) - I.P.(KCl) Potts, Williams, et al., 1974, give 0.19 eV.
+      1 From the maxima in the photoelectron spectrum Potts, Williams, et al., 1974, missing citation. The two
+      0 peaks corresponding to the 2P3/2 and 2P1/2 compoments of normal Cl are not resolved.
+
+
+
+     References
+           Go To: Top, Constants of diatomic molecules, Notes
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7447407&Mask=1000&Units=SI                                                3/6
+12/12/26, 3:00 PM                                                       potassium chloride
+
+           Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+
+     Geiger and Pfeiffer, 1968
+     Geiger, J.; Pfeiffer, H.-C., Untersuchung der Anregung innerer Elektronen von Alkalihalogenidmolekulen im
+     Energieverlustspektrum von 25 keV-Elektronen, Z. Phys., 1968, 208, 105. [all data]
+
+     Muller, 1927
+     Muller, L.A., 4. absorptionsspektren der alkalihalogenide in wasseriger losung und im dampf, Ann. Phys.
+     (Leipzig), 1927, 82, 39. [all data]
+
+     Levi, 1934
+     Levi, Dissertation, Berlin, 1934, 0. [all data]
+
+     Davidovits and Brodhead, 1967
+     Davidovits, P.; Brodhead, D.C., Ultraviolet absorption cross sections for the alkali halide vapors, J. Chem.
+     Phys., 1967, 46, 2968. [all data]
+
+     Oldenborg, Gole, et al., 1974
+     Oldenborg, R.C.; Gole, J.L.; Zare, R.N., Chemiluminescent spectra of alkali-halogen reactions, J. Chem.
+     Phys., 1974, 60, 4032. [all data]
+
+     Beutler and Josephy, 1929
+     Beutler, H.; Josephy, B., Resonanz bei Stoben in der fluoreszenz und chemilumineszenz, Z. Phys., 1929, 53,
+     747. [all data]
+
+     Kaufmann, Kinsey, et al., 1974
+     Kaufmann, K.J.; Kinsey, J.L.; Palmer, H.B.; Tewarson, A., Chemiluminescent emission spectra and possible
+     upper-state potentials of KCl and KBr, J. Chem. Phys., 1974, 61, 1865. [all data]
+
+     Rice and Klemperer, 1957
+     Rice, S.A.; Klemperer, W., Spectra of the alkali halides. II. The infrared spectra of the sodium and potassium
+     halides, RbCl, and CsCl, J. Chem. Phys., 1957, 27, 573. [all data]
+
+     Lee, Fabricand, et al., 1953
+     Lee, C.A.; Fabricand, B.P.; Carlson, R.O.; Rabi, I.I., Molecular beam investigation of rotational transitions. I.
+     The rotational levels of KCl and their hyperfine structure, Phys. Rev., 1953, 91, 1395. [all data]
+
+     Tate and Strandberg, 1954
+     Tate, P.A.; Strandberg, M.W.P., Stark effect in the microwave spectra of KCl and NaCl, J. Chem. Phys.,
+     1954, 22, 1380. [all data]
+
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7447407&Mask=1000&Units=SI                                                    4/6
+12/12/26, 3:00 PM                                                       potassium chloride
+
+     Clouser and Gordy, 1964
+     Clouser, P.L.; Gordy, W., Millimeter-wave molecular-beam spectroscopy: alkali chlorides, Phys. Rev., 1964,
+     134, 863. [all data]
+
+     Hebert, Lovas, et al., 1968
+     Hebert, A.J.; Lovas, F.J.; Melendres, C.A.; Hollowell, C.D.; Story, T.L., Jr.; Street, K., Jr., Dipole moments of
+     some alkali halide molecules by the molecular beam electric resonance method, J. Chem. Phys., 1968, 48,
+     2824. [all data]
+
+     Brewer and Brackett, 1961
+     Brewer, L.; Brackett, E., The dissociation energies of gaseous alkali halides, Chem. Rev., 1961, 61, 425. [all
+     data]
+
+     Bulewicz, Phillips, et al., 1961
+     Bulewicz, E.M.; Phillips, L.F.; Sugden, T.M., Determination of dissociation constants and heats of formation
+     of simple molecules by flame photometry. Part 8. Stabilities of the gaseous diatomic halides of certain
+     metals, Trans. Faraday Soc., 1961, 57, 921. [all data]
+
+     Barrow and Caunt, 1953
+     Barrow, R.F.; Caunt, A.D., The ultra-violet absorption spectra of some gaseous alkali-metal halides and the
+     dissociation energy of fluorine, Proc. R. Soc. London A, 1953, 219, 120. [all data]
+
+     Potts, Williams, et al., 1974
+     Potts, A.W.; Williams, T.A.; Price, W.C., Photoelectron spectra and electronic structure of diatomic alkali
+     halides, Proc. Roy. Soc. London A, 1974, 341, 147. [all data]
+
+     Ismail, Hauge, et al., 1975
+     Ismail, Z.K.; Hauge, R.H.; Margrave, J.L., Infrared studies of matrix isolated sodium and potassium chloride
+     and cyanide dimers, J. Mol. Spectrosc., 1975, 54, 402. [all data]
+
+
+
+     Notes
+           Go To: Top, Constants of diatomic molecules, References
+
+               Data from NIST Standard Reference Database 69: NIST Chemistry WebBook
+               The National Institute of Standards and Technology (NIST) uses its best efforts to deliver a high
+               quality copy of the Database and to verify that the data contained therein have been selected on
+               the basis of sound scientific judgment. However, NIST makes no warranties to that effect, and
+               NIST shall not be liable for any damage that may result from errors or omissions in the Database.
+               Customer support for NIST Standard Reference Data products.
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7447407&Mask=1000&Units=SI                                                    5/6
+12/12/26, 3:00 PM                                                       potassium chloride
+
+     © 2026 by the U.S. Secretary of Commerce on behalf of the United States of America. All rights reserved.
+
+     Copyright for NIST Standard Reference Data is governed by the Standard Reference Data Act.
+
+
+        Site Privacy | Accessibility | Privacy Program | Copyrights (Note: This site is covered by copyright.) |
+            Vulnerability Disclosure | No Fear Act Policy | FOIA | Environmental Policy | Scientific Integrity |
+                    Information Quality Standards | Commerce.gov | Science.gov | USA.gov | Vote.gov
+
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7447407&Mask=1000&Units=SI                                              6/6
+

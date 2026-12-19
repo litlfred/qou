@@ -62,7 +62,8 @@ for _p in (str(_HERE), str(_HERE.parents[1] / "tools" / "pyhecke" / "python")):
         sys.path.insert(0, _p)
 import _path_bridge  # noqa: F401
 from witness_base import WitnessBuilder
-from lp_dual_solver import provenance, solve_operator_selection_lp
+from exact_lp import as_lp_dual_result, simplex_lp_min  # noqa: E402
+from lp_dual_solver import provenance
 from mpmath import mp  # noqa: E402
 from _precision import fmt  # noqa: E402
 mp.dps = 50
@@ -169,16 +170,18 @@ def main() -> None:
     # main's underlying worry -- that the answer depends on which solver is
     # present -- is real and is what QOU_REQUIRE_CLARABEL=1 answers: a missing
     # binary becomes an error rather than a silently different number.
-    t2 = np.array([tr_ep, tr_em])
-    G2 = np.diag([tr_ep, tr_em])
-    # Pin clarabel-MPFR (50 dps). This was `backend="scipy"`, pinned for
-    # byte-determinism. Measured 2026-08-23: clarabel-MPFR is byte-deterministic
-    # too (6 identical solves, 1 output hash), so that reason never distinguished
-    # the two. The real concern was `backend="auto"` choosing silently by whether
-    # the Rust binary happened to be built; pinning `clarabel` answers it, and
-    # QOU_REQUIRE_CLARABEL=1 makes a missing binary an error rather than a
-    # changed answer. Bean `qou/ftuv`.
-    res = solve_operator_selection_lp(t2, G2, n_target, backend="clarabel")
+    # The idempotent channels are orthogonal, so the Gram is the positive
+    # diagonal diag(tr_M e₊, tr_M e₋) and the operator-selection LP is closed
+    # form (exact_lp.simplex_lp_min): all mass on argmin t, y0 = min t,
+    # y_i = (t_i − y0)/G_ii, certificate checked in mpf. Replaces the
+    # clarabel-MPFR solve (bean qou-wqm3).
+    _tol = mp.mpf(10) ** (-(mp.dps - 10))
+    res = as_lp_dual_result(
+        simplex_lp_min([tr_ep, tr_em], mp.mpf(n_target), tol=_tol, g=[tr_ep, tr_em]),
+        backend="closed-form (exact_lp.simplex_lp_min, mpf)",
+    )
+    if not res.certified:
+        raise RuntimeError(f"LP certificate failed: {res.certificate}")
     print(f"    SDP duals: y0*={res.y0_star:.5f} (binding density)  "
           f"y*={[f'{y:.5f}' for y in res.y_star]}  active={res.active_set}")
     hopf_active = True   # the symmetric block e₊ is a genuine independent channel

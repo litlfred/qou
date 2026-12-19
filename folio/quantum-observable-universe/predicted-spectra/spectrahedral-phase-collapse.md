@@ -1,4 +1,4 @@
-# Spectrahedral Phase Collapse
+**Spectrahedral Phase Collapse**
 
 **Proposition (auxiliary $z_{\mathrm{aux}} = \check{q}/(\check{q}^2+1)$ Gram pencil).**
 *In the pre-Archimedean $q$-regime, let $\check{q}$ denote the spinor information rate satisfying $\check{q}^2 = q$, and let $G(\check{q})$ be the Gram matrix of the Frobenius bilinear form on the Gröbner–Shirshov normal-form basis of $\mathbf{H}_3(q)$, evaluated at the auxiliary loop weight $z_{\mathrm{aux}} = \check{q}/(\check{q}^2+1) = 1/(\check{q}+\check{q}^{-1})$. Then on $\check{q} > 0$ the form degenerates at exactly two points,*
@@ -17,7 +17,7 @@ $$
 
 The supergolden threshold is the inverse of the first Super Metallic Mean. The aether sits above both zeros, at $\check{q}_0 \approx 1.0536$ ($\check{q}_0^2 = q_0$), inside the region $\check{q} > 1$ on which $G$ is non-singular — so neither degeneracy is reached by the physical anchor, and the collapse remains distinct from the aeon instantiation at the boundary $q \to 1^+$.
 
-## Scope: comparison with the canonical Markov parameter $z = q^3/(q^2+1)$
+**Scope: comparison with the canonical Markov parameter $z = q^3/(q^2+1)$**
 
 At $z_{\mathrm{aux}} = \check{q}/(\check{q}^2+1)$, the exact factorisation over $\mathbb{Q}(\check{q})$ is
 

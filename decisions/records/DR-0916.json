@@ -1,0 +1,109 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0916",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Vertex operator: place it right after the C² step (fibre rank two / SU(2) emergence), hoisting the braid group, U_q(su₂), its R-matrix and the Jones–Markov trace into the QOU…",
+  "decides": "Vertex operator: place it right after the C² step (fibre rank two / SU(2) emergence), hoisting the braid group, U_q(su₂), its R-matrix and the Jones–Markov trace into the QOU…",
+  "statement": "Vertex operator: place it right after the C² step (fibre rank two / SU(2) emergence), hoisting the braid group, U_q(su₂), its R-matrix and the Jones–Markov trace into the QOU chapter ahead of it; re-type its modes through the conditional expectation E_n : H_{n+1} → H_n; and show that it acts on the tower graph, joining the Bratteli path action (A) and the Kron tower with its defect (B) by a conjecture.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "mass",
+    "conjectures",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Hoist Jones–Markov and R-matrix into QOU too",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L22",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L22",
+      "quote": "I'm not sure where the vortex operate her stuff comes in. I guess it comes in after transcription and it emerges after a C2? And then we need to show that it operates on the tower graph. … Move after the C² step … Tower-graph action … Hoist Jones–Markov and R-matrix into QOU too … Re-type via E_n (Recommended) … Join A and B by a conjecture … B: Kron tower with defect … A: Bratteli path action … i thought we already had vertex operators working on q^k-interaction tower od particle exchange. check corpus … i guess there is no natural pullnack of G=Aut(\\tau) to A.... A may be much bigger/more co"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13362",
+      "url": "https://github.com/litlfred/qou/pull/13362"
+    },
+    {
+      "kind": "file",
+      "ref": "QOU `sec:braiding-markov-vertex-operator`; PR stacked on #13362 (supersedes G02's destination for `def:vertex-operator`); `/home/claude/coord/vertex-op-status.md`"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 22"
+    }
+  ],
+  "summary": "Vertex operator: place it right after the C² step (fibre rank two / SU(2) emergence), hoisting the braid group, U_q(su₂), its R-matrix and the Jones–Markov trace into the QOU…",
+  "createdAt": "2026-12-10",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L22",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13362",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

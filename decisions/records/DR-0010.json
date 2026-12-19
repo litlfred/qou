@@ -1,0 +1,88 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0010",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The α_em dashboard row reports the CS tower and the additive (A, B) forms as labelled arms; no canonical form is chosen",
+  "decides": "The α_em dashboard row reports the CS tower and the additive (A, B) forms as labelled arms; no canonical form is chosen",
+  "statement": "The α_em dashboard row reports the CS tower and the additive (A, B) forms as labelled arms; no canonical form is chosen.",
+  "topics": [
+    "decision-cards",
+    "alpha-em",
+    "accuracy"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L214",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L214"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-11-21-alpha-em-which-form-is-canonical.md` §7; `per_observable_100x_status.py`"
+    }
+  ],
+  "decidedAt": "2026-11-21",
+  "raisedAt": "2026-11-21",
+  "history": [
+    {
+      "at": "2026-11-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 214"
+    }
+  ],
+  "summary": "The α_em dashboard row reports the CS tower and the additive (A, B) forms as labelled arms; no canonical form is chosen",
+  "createdAt": "2026-11-21",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L214",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

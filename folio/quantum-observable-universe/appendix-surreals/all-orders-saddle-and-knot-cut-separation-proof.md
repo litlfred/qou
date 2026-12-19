@@ -1,4 +1,4 @@
-**Proof.** Each part reduces an asymptotic statement to finitely many inequalities between rationals. The recurring device is that a non-zero rational gap cannot stay below a bound that tends to zero: if $0 < \Delta \le C/N$ for all large $N$, then $N > C/\Delta$ gives a contradiction. Parts 1 and 3 are applications of this device; part 2 is an exact computation in $\mathbb{Q}[\sqrt{3}]$.
+Each part reduces an asymptotic statement to finitely many inequalities between rationals. The recurring device is that a non-zero rational gap cannot stay below a bound that tends to zero: if $0 < \Delta \le C/N$ for all large $N$, then $N > C/\Delta$ gives a contradiction. Parts 1 and 3 are applications of this device; part 2 is an exact computation in $\mathbb{Q}[\sqrt{3}]$.
 
 *Part 1: the hierarchy.* Taking $K = 0$ in the all-orders jet leaves no loop terms and an error $C_0/N$, which is exactly the one-loop saddle equivalence. From the saddle equivalence, $|L(N) - VN| \le |p|\,|\ell_N| + |c_0| + C_0/N$, and the right-hand side is constructively sublinear because $\ell_N$ is and the remaining terms are bounded; so $L$ satisfies the crude bracket with $V^- = V^+ = V$.
 

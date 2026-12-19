@@ -12,7 +12,7 @@
   ],
   "label": "prop:brings-smoothness-resolution",
   "kind": "proposition",
-  "title": "Smoothness of the Bring's surface and intrinsic resolution of projection singularities",
+  "title": "Smoothness of Bring's surface",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-color-bundles"
   ],
@@ -23,7 +23,7 @@
     "branch-point",
     "color"
   ],
-  "leanRef": "qou:QOU.BringsSurface.brings_smoothness_resolution",
+  "leanRef": "qou:QOU.BringsSurface.bring_transverse_in_P4",
   "text": "brings-smoothness-resolution.md",
   "leanSource": "brings-smoothness-resolution.lean",
   "provenance": "authored"

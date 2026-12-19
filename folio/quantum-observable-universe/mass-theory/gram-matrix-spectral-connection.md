@@ -67,8 +67,7 @@ $\tau(\sigma_i \sigma_j) = z^2$. The naïve length rule $z^{\ell(w)}$
 generator lies in the proper sub-algebra; this fails for
 $\sigma_0\sigma_1\sigma_0$ since $\sigma_1\sigma_0 \notin H_2$).
 The canonical Ocneanu--Wenzl recursion gives
-$\tau(\sigma_0\sigma_1\sigma_0) = hz^2 + z$
-(formerly stated as $z^3$; since corrected).*
+$\tau(\sigma_0\sigma_1\sigma_0) = hz^2 + z$.*
 
 *Gram matrix $G_{ij} = \tau(b_i b_j^{-1})$ (cyclic self-pairing).
 The first-row/column entries shown as $z^3$ below are uncorrected: by the

@@ -1,0 +1,567 @@
+12/12/26, 3:00 PM                                                                 Cyano radical
+       An official website of the United States government Here's how you know
+
+
+
+
+                                                                    NIST Chemistry WebBook, SRD 69
+
+
+
+     Cyano radical
+                Formula: CN
+                Molecular weight: 26.0174
+                IUPAC Standard InChI: InChI=1S/CN/c1-2
+
+                IUPAC Standard InChIKey: JEVCWSUVFOYBFI-UHFFFAOYSA-N
+                CAS Registry Number: 2074-87-5
+                Chemical structure:
+
+                This structure is also available as a 2d Mol file or as a computed 3d SD file
+                View 3d structure (requires JavaScript / HTML 5)
+                Permanent link for this species. Use this link for bookmarking this species for future reference.
+                Information on this page:
+                     Constants of diatomic molecules
+                     References
+                     Notes
+                Other data available:
+                     Gas phase thermochemistry data
+                     Gas phase ion energetics data
+                Data at other public NIST sites:
+                     Microwave spectra (on physics lab web site)
+                Options:
+                     Switch to calorie-based units
+
+
+
+     Constants of diatomic molecules
+         Go To: Top, References, Notes
+
+
+         Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+
+         Data compiled by: Klaus P. Huber and Gerhard H. Herzberg
+
+
+     Data collected through September, 1976
+
+                        Symbols used in the table of constants
+        Symbol                              Meaning
+       State        electronic state and / or symmetry symbol
+       Te           minimum electronic energy (cm-1)
+       ωe           vibrational constant – first term (cm-1)
+       ω ex e       vibrational constant – second term (cm-1)
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2074875&Mask=1000&Units=SI                                                1/11
+12/12/26, 3:00 PM                                                                Cyano radical
+
+        Symbol                                 Meaning
+       ω ey e       vibrational constant – third term (cm-1)
+       Be           rotational constant in equilibrium position (cm-1)
+       αe           rotational constant – first term (cm-1)
+       γe           rotation-vibration interaction constant (cm-1)
+       De           centrifugal distortion constant (cm-1)
+       βe           rotational constant – first term, centrifugal force (cm-1)
+       re           internuclear distance (Å)
+       Trans.       observed transition(s) corresponding to electronic state
+       ν00          position of 0-0 band (units noted in table)
+
+                                                             Diatomic constants for 12C14N
+      State         Te          ωe    ωe x e     ωe y e     Be      αe           γe       De     βe     re        Trans.         ν00
+     Theoretical work Purcell, 1967 Heil and Schaefer, 1971 Schaefer and Heil, 1971 Green, 1972 Das, Janis, et al., 1974. RKR Potential
+     curves Fallon, Vanderslice, et al., 1962 Brocklehurst, Hebert, et al., 1971 Rao and Lakshman, 1972.Franck-Condon factors
+     Halmann and Laulicht, 1966 Rao and Lakshman, 1972, and ref. In Ortenberg and Antropov, 1967 Brocklehurst, Hebert, et al.,
+     1971.
+                65258.19 1121.76                                                                                              55667.14
+                                 14.203 0.180             1.3052 0.0208                 5.8E-6        1.4137 J → A R
+     J 2Δ I     1        Z                                                                                                    2Z
+                ↳missing citation
+                  [61969.7]                                                                                                   35140.84
+                                                          [1.520]                                     [1.310] H → B R
+     H 2Π     (r) 3                                                                                                           2Z
+                ↳Douglas and Routly, 1955
+                [61655.0]                                 [1.085]                                                             34826.10
+                                                                                                      [1.551] G → B R
+     G 2Π       45                                        4                                                                   4Z
+                ↳Douglas and Routly, 1955; Lutz, 1970
+      State         Te          ωe    ωe x e     ωe y e     Be      αe           γe       De     βe     re        Trans.         ν00
+                60095.64 1239.50                                                                                              50563.80
+                                 12.75                    1.3834 0.0187                 7E-6          1.3732 F → A R
+     F 2Δ   r   $I       Z                                                                                                    2Z
+                ↳missing citation; Jha and Rao, 1966; Lutz, 1971
+                              1681.43
+                59151.18              3.60     -1.02      1.4871 0.00643 -0.00077       5.0E-6        1.3245 E → A R          49842.47
+                              Z
+                ↳missing citation; Lutz, 1971
+     E 2 Σ+
+                                                                                                                              58959.85
+                                                                                                              E↔XR
+                                                                                                                              Z
+                ↳missing citation; missing citation
+                54486.3 1004.71                                                                                               44838.08
+                                8.78                      1.162 7 0.013                 7E-6          1.498   D→AR
+                6       7Z                                                                                                    2z
+
+     D 2ΠI ↳missing citation
+                                                                                                              D→XR            53955.46
+                ↳missing citation
+      State         Te          ωe    ωe x e     ωe y e     Be      αe           γe       De     βe     re        Trans.         ν00
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2074875&Mask=1000&Units=SI                                                                  2/11
+12/12/26, 3:00 PM                                                             Cyano radical
+
+     a 4Σ(+) (32400) 8
+                         2163.9 20.2                                                 [6.6E-
+              25752.0                                  1.973 9 0.023 10                                     1.15     B→AV             16680.46
+                         9Z      10                                                  6]
+              ↳LeBlanc, 1968; missing citation
+     B 2 Σ+                                                                                                                           25797.84
+              11                                                                                                     B ↔ X 12 13 VR
+                                                                                                                                      14
+              ↳missing citation; missing citation; White, 1940; Feast, 1949; Douglas and Routly, 1955; Kiess and Broida, 1961; LeBlanc,
+              1968, 2; Engleman, 1974
+              9245.28 1812.56                          1.7151                    5.93E-                                               9117.38
+                              12.609 -0.0118                  0.01708 -0.0000364        0.0425E-6           1.2333 A ↔ X 17 18 R
+              15      16 Z                             16                        6 16                                                 2Z
+     A 2Π I   ↳missing citation; Parker, 1932; Herzberg and Phillips, 1948; Douglas and Routly, 1955; Kiess and Broida, 1961; Davis and
+              Phillips, 1963; Weinberg, Fishburne, et al., 1967; LeBlanc, 1968, 2; missing citation
+              19
+      State         Te     ωe     ωe x e      ωe y e     Be       αe         γe        De          βe          re           Trans.      ν00
+                         2068.59 13.087           1.89974          -0.00003107 6.40E- 0.000000012 1.17182
+              0                         -0.009093         0.017369
+                         Z       20               14               21          6      22          23
+              ↳Phillips, 1973; Treffers, 1975
+
+     X 2Σ+ Microwave sp. 24
+              ↳Penzias, Wilson, et al., 1974; Turner and Gammon, 1975
+              ESR sp. 25
+              ↳Easley and Weltner, 1970; Adrian and Bowers, 1976
+
+
+     Notes
+     1 A0 = -26.90, A1 = -25.67, A2 = -25.40, A3 = -24.97; recalculated from Carroll, 1956 with an improved A0 for A 2Πi.
+     2 Refers to the zero point of the Hill-Van Vleck formula for Λ ≠ 0 states.
+     3 A0 = (+)49.57.
+     4 Vibrational numbering unknown; only the v'>1 band at 32702.60 cm-1 was identified. See also Schaefer and Heil, 1971.
+     5 |A| smaller than in the D state.
+     6 A0 = -3.03.
+     7 Vibrational numbering uncertain.
+     8 Predicted by ab initio calculations Heil and Schaefer, 1971, Schaefer and Heil, 1971. This state is probably responsible for
+       the small perturbation in v=11, N = 20 of B 2Σ+ Coxon, Ramsay, et al., 1975; see also Coxon, Setser, et al., 1973.
+     9 From Douglas and Routly, 1955; much improved ΔG(v+1/2), Bv, Dv values for v≤7 in Engleman, 1974, but no equilibrium
+       constants given. Spin-rotation interaction constant γ0= +0.01565 [from the magnetic resonance spectrum Cook and Levy,
+       1973], for higher v see Engleman, 1974. Perturbations by A 2Π (in v=0 at N=4, 7, 11, 15; see 16), and by a 4Σ(+) (see 8). From
+       Stark effect of the P(1) and R(0) lines in the B-X, 0-0 band Thomson and Dalby, 1968 determine for the B state μel (-CN+) =
+       1.15 D.
+     1
+       The ΔG and Bv curves are strongly non-linear.
+     0
+     1 [For a comprehensive review of molecular data on the B-X system including a bibliography of references prior to 1972 see
+     1 Brocklehurst, Hebert, et al., 1971].
+     1 Radiative lifetime τ(v=0)= 65.6 ns for the unperturbed levels and 72 ns for the perturbed N=4 level [tunable laser excitation
+     2 Jackson, 1974]. Phase shift measurements give 59 ns for v=0-2, in good agreement with the direct decay measurements,
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2074875&Mask=1000&Units=SI                                                                         3/11
+12/12/26, 3:00 PM                                                             Cyano radical
+
+         60.8 ns, of Luk and Bersohn, 1973. From the zero-electric-field-limit linewidth of the anticrossing spectrum Cook and Levy,
+         1972 derive 39 ns. The electronic f value for the B-X system at 3860 , f = 0.033, is primarily based on shock tube emission and
+         absorption measurements; for a review see Arnold and Nicholls, 1973.
+     1
+       For 0-0, 0-1, 0-2 bands of 13C14N see Jenkins and Wooldridge, 1938.
+     3
+     1 Spin-splitting constant γ0 = +0.00725, from the microwave spectrum Penzias, Wilson, et al., 1974 Turner and Gammon, 1975;
+     4 see also Poletto and Rigutti, 1965, Engleman, 1974. μel(+CN-) = 1.45 D from Stark effect in the B-X, 0-0 band Thomson and
+       Dalby, 1968.
+     1
+         Av = -52.64 + 0.0365v + 0.0086v2, v≤12 Poletto and Rigutti, 1965.
+     5
+     1 The vibrational and rotational constants given here are those of Poletto and Rigutti, 1965 based on the measurements of
+     6 Davis and Phillips, 1963; see also Douglas and Routly, 1955. More elaborate evaluations, primarily intended to assist in the
+         identification of CN lines in the solar spectrum, have been published by Swensson, Benedict, et al., 1970 and Fay, Marenin,
+         et al., 1971; note, however, that the constants tabulated in Swensson, Benedict, et al., 1970 are not the usual Dunham
+         coefficients. An extension of the system to bands with v'≤ 25 LeBlanc, 1968, 2 requires the use of slightly different
+         vibrational constants. Λ-type doubling, for details see Jenkins, Roots, et al., 1932, Poletto and Rigutti, 1965. The rotational
+         perturbations by B 2Σ+ in v=10 have been the subject of many experimental and theoretical investigations Radford and
+         Broida, 1962, Batt and Benson, 1962; microwave-optical double resonance missing citation Evenson, Dunn, et al., 1964
+         Radford, 1964 Evenson, 1968 Evenson, 1969 Pratt and Broida, 1969 Meakin and Harris, 1972, level anticrossing spectroscopy
+         Levy, 1972 Cook and Levy, 1972 Cook and Levy, 1973, 2, magnetic resonance Cook and Levy, 1973. Hyperfine structure
+         constants in Meakin and Harris, 1972, μel(+CN-) = 0.56 D Cook and Levy, 1973, 2, Π ~ Σ interaction parameters Cook and Levy,
+         1973.
+     1 Radiative lifetime τ = 0.68 μs (average for 1≤v≤9), corresponding to f00 = 0.0034 Jeunehomme, 1965, in good agreement with
+     7 Treffers, 1975. A shock tube emission study Arnold and Nicholls, 1972 gives fel = 0.0045 at 10970 . See also Gippius,
+       Kudryavtsev, et al., 1967 Jain, 1975. A considerably shorter lifetime for v=10, τ = 0.14 μs; v=10, was derived by Cook and
+         Levy, 1972 from the anticrossing and microwave linewidths. Calculated relative absorption coefficients at three different
+         temperatures in Phillips and Leung, 1973.
+     1
+         Rotational analyses of the 0-0, 1-0, 2-0, 2-1, 3-1 bands of 13C14N in Wyller, 1966 Hosinsky and Lindgren, 1976.
+     8
+     1 [For a useful compilation of molecular data on the A-X system and a bibliography of references prior to 1971 see
+     9 Brocklehurst, Hebert, et al., 1971.]
+     2
+         Vibrational constants from Douglas and Routly, 1955, slightly different constants in Poletto and Rigutti, 1965.
+     0
+     2 Rotational constants from Engleman, 1974 who gives γe = -0.0003107 which appears to be a misprint; see also Douglas and
+     1 Routly, 1955, Poletto and Rigutti, 1965.
+     2
+         Poletto and Rigutti, 1965, Engleman, 1974.
+     2
+     2
+       IR fundamental b.
+     3
+     2
+         In emission from interstellar sources; eqQ and other hyperfine structure constants.
+     4
+     2
+       in rare gas matrices at 4K.
+     5
+     2 Based on ΔHof0(CN) = 103.2 ± 2.5 kcal/mole recommended in missing citation. It represents an average value obtained from
+     6 mass-spectrometric Berkowitz, 1962 and shock tube studies Knight and Rink, 1961, Tsang, Bauer, et al., 1962, Levitt and
+       Parsons, 1969, Arnold and Nicholls, 1973 and from the photo-ionization Dibeler and Liston, 1967, Dibeler and Liston, 1968,
+         Berkowitz, Chupka, et al., 1969 and photo-dissociation Davis and Okabe, 1968 of CN containing molecules and their
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2074875&Mask=1000&Units=SI                                                                      4/11
+12/12/26, 3:00 PM                                                                 Cyano radical
+
+       decomposition in collisions with Ar metastable atoms Setser and Stedman, 1968. The most recent quantitative absorption
+       measurements by Engleman and Rouse, 1975 together with lifetime measurements in the B-X system (see 12) tend to
+       support the slightly higher value ΔHof0 = 105.5 ± 2 kcal/mole, of Berkowitz, Chupka, et al., 1969, giving D00 = 7.66 eV. Gaydon
+       Gaydon, 1968 recommends 7.75 eV.
+     2 Indirectly from a combination of photo-ionization Dibeler and Liston, 1967, Dibeler and Liston, 1968 and photo-dissociation
+     7 Davis and Okabe, 1968 threshold energies for HCN and ClCN; in good agreement with an electron impact appearance
+       potential of 14.2 eV Berkowitz, 1962. Similar photoionization data for HCN Berkowitz, Chupka, et al., 1969 suggest, however,
+       14.03 eV. Theory predicts 14.10 eV Moffat, 1975.
+     2
+       A0 = +28.77, A1 = +27.86, A2 = +27.06.
+     8
+
+
+
+     References
+         Go To: Top, Constants of diatomic molecules, Notes
+
+
+         Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+
+     Purcell, 1967
+     Purcell, K.F., 14N Quadrupole coupling in the ground and excited states of CN, J. Chem. Phys., 1967, 47, 1198-1199. [all data]
+
+     Heil and Schaefer, 1971
+     Heil, T.G.; Schaefer, H.F., III, Four new bound, low-lying states of cyanogen: 4Σ+, 4Σ-, 4Π, 4Δ, Astrophys. J., 1971, 163, 425. [all
+     data]
+
+     Schaefer and Heil, 1971
+     Schaefer, H.F., III; Heil, T.G., Electronic structures and potential energy curves for the low-lying states of CN radical, J. Chem.
+     Phys., 1971, 54, 2573. [all data]
+
+     Green, 1972
+     Green, S., Electric dipole moment of diatomic molecules by configuration interaction. V. Two states of 2Σ+ symmetry in CN, J.
+     Chem. Phys., 1972, 57, 4694. [all data]
+
+     Das, Janis, et al., 1974
+     Das, G.; Janis, T.; Wahl, A.C., Ground and excited states of the diatoms CN and A1O, J. Chem. Phys., 1974, 61, 1274. [all data]
+
+     Fallon, Vanderslice, et al., 1962
+     Fallon, R.J.; Vanderslice, J.T.; Cloney, R.D., Potential curves and rotational perturbations of CN, J. Chem. Phys., 1962, 37, 1097.
+     [all data]
+
+     Brocklehurst, Hebert, et al., 1971
+     Brocklehurst, B.; Hebert, G.R.; Innanen, S.H.; Seel, R.M.; Nicholls, R.W., Identification atlas of molecular spectra. 8. The CN
+     A2Π - X2Σ+ red system, Pub. York University, Centre for Research in Experimental Space Science, Toronto, Ontario, 1971, 0. [all
+     data]
+
+     Rao and Lakshman, 1972
+     Rao, T.V.R.; Lakshman, S.V.J., The true potential energy curves, morse r-centroids and Franck-Condon factors for the bands of the
+     E2Σ+-X2Σ+ system of CN, J. Quant. Spectrosc. Radiat. Transfer, 1972, 12, 1063. [all data]
+
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2074875&Mask=1000&Units=SI                                                                       5/11
+12/12/26, 3:00 PM                                                              Cyano radical
+
+     Halmann and Laulicht, 1966
+     Halmann, M.; Laulicht, I., Isotope effects on vibrational transition probabilities. IV. Electronic transitions of isotopic C2, CO, CN,
+     H2, and CH molecules, Astrophys. J. Suppl. Ser., 1966, 12, 307. [all data]
+
+     Ortenberg and Antropov, 1967
+     Ortenberg, F.S.; Antropov, E.T., Probability of electron-vibrational transitions in diatomic molecules, Sov. Phys. Usp. Engl.
+     Transl., 1967, 9, 717, In original 237. [all data]
+
+     Douglas and Routly, 1955
+     Douglas, A.E.; Routly, P.M., The spectrum of the CN molecule, Astrophys. J. Suppl. Ser., 1955, 1, 295. [all data]
+
+     Lutz, 1970
+     Lutz, B.L., Spectrum of the CN molecule. I. Absorption in the vacuum ultraviolet, Can. J. Phys., 1970, 48, 1192. [all data]
+
+     Jha and Rao, 1966
+     Jha, B.L.; Rao, D.R., F2Δγ-A2Πi band system of CN, Proc. Indian Acad. Sci. Sect. A, 1966, 63, 316. [all data]
+
+     Lutz, 1971
+     Lutz, B.L., Spectrum of the CN molecule. II. F2Δr-A2Πi, Astrophys. J., 1971, 164, 213. [all data]
+
+     LeBlanc, 1968
+     LeBlanc, F.J., B2Σ → A2Πi bands of CN, J. Chem. Phys., 1968, 48, 1841. [all data]
+
+     White, 1940
+     White, J.U., Spectroscopic measurements of gaseous CN. II. Thermal dissociation of cyanogen, J. Chem. Phys., 1940, 8, 459. [all
+     data]
+
+     Feast, 1949
+     Feast, M.W., The CN tail bands emitted by the carbon arc in air, Proc. Phys. Soc. London Sect. A, 1949, 62, 121. [all data]
+
+     Kiess and Broida, 1961
+     Kiess, N.H.; Broida, H.P., Perturbations and rotational intensities observed in CN bands emitted by reactions of organic
+     molecules with nitrogen atoms, J. Mol. Spectrosc., 1961, 7, 194. [all data]
+
+     LeBlanc, 1968, 2
+     LeBlanc, F.J., Extension of the CN red and violet band systems, J. Chem. Phys., 1968, 48, 1980. [all data]
+
+     Engleman, 1974
+     Engleman, R., Jr., The Δv = O and +1 sequence bands of the CN violet system observed during the flash photolysis of BrCN, J.
+     Mol. Spectrosc., 1974, 49, 106. [all data]
+
+     Parker, 1932
+     Parker, A.E., Analysis of the (O,O) 2Π-2Σ CN band at 9168A, Phys. Rev., 1932, 41, 274. [all data]
+
+     Herzberg and Phillips, 1948
+     Herzberg, G.; Phillips, J.G., Infrared CN bands, Astrophys. J., 1948, 108, 163. [all data]
+
+     Davis and Phillips, 1963
+     Davis, S.P.; Phillips, J.G., Berkeley analyses of molecular spectra. 1. The red system (A2Π-X2Σ) of the CN molecule, Pub.
+     University of California Press, Berkeley and Los Angeles, 1963, 0. [all data]
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2074875&Mask=1000&Units=SI                                                                         6/11
+12/12/26, 3:00 PM                                                             Cyano radical
+
+     Weinberg, Fishburne, et al., 1967
+     Weinberg, J.M.; Fishburne, E.S.; Rao, K.N., Infrared bands of the CN red system (A2Π-X2Σ), J. Mol. Spectrosc., 1967, 22, 406. [all
+     data]
+
+     Phillips, 1973
+     Phillips, J.G., The fundamental rotation-vibration band of CN, Astrophys. J., 1973, 180, 617. [all data]
+
+     Treffers, 1975
+     Treffers, R.R., Observations of the fundamental rotation-vibration band of CN, Astrophys. J., 1975, 196, 883. [all data]
+
+     Penzias, Wilson, et al., 1974
+     Penzias, A.A.; Wilson, R.W.; Jefferts, K.B., Hyperfine structure of the CN radical determined from astronomical observations,
+     Phys. Rev. Lett., 1974, 32, 701. [all data]
+
+     Turner and Gammon, 1975
+     Turner, B.E.; Gammon, R.H., Interstellar CN at radio wavelengths, Astrophys. J., 1975, 198, 71. [all data]
+
+     Easley and Weltner, 1970
+     Easley, W.C.; Weltner, W., Jr., ESR of the CN radical in inert matrices, J. Chem. Phys., 1970, 52, 197. [all data]
+
+     Adrian and Bowers, 1976
+     Adrian, F.J.; Bowers, V.A., g-tensor and spin doubling constants in the 2Σ molecules CN and C2H, Chem. Phys. Lett., 1976, 41,
+     517. [all data]
+
+     Carroll, 1956
+     Carroll, P.K., The spectrum of CN in the vacuum ultraviolet, Can. J. Phys., 1956, 34, 83. [all data]
+
+     Coxon, Ramsay, et al., 1975
+     Coxon, J.A.; Ramsay, D.A.; Setser, D.W., A doublet-quartet perturbation in CN, Can. J. Phys., 1975, 53, 1587. [all data]
+
+     Coxon, Setser, et al., 1973
+     Coxon, J.A.; Setser, D.W.; Duewer, W.H., Excitation of CN violet (B2Σ+-X2Σ+) bands by reaction of Ar and Xe metastable atoms with
+     CN-containing compounds, J. Chem. Phys., 1973, 58, 2244. [all data]
+
+     Cook and Levy, 1973
+     Cook, T.J.; Levy, D.H., Optically detected gas phase magnetic resonance spectrum of the CN radical, J. Chem. Phys., 1973, 58,
+     3547. [all data]
+
+     Thomson and Dalby, 1968
+     Thomson, R.; Dalby, F.W., Experimental determination of the dipole moments of the X(2Σ+) and B(2Σ+) states of the CN molecule,
+     Can. J. Phys., 1968, 46, 2815. [all data]
+
+     Jackson, 1974
+     Jackson, W.M., Laser measurements of the radiative lifetime of the B2Σ+ state of CN, J. Chem. Phys., 1974, 61, 4177. [all data]
+
+     Luk and Bersohn, 1973
+     Luk, C.K.; Bersohn, R., Time dependence of the fluorescence of the B state of CN, J. Chem. Phys., 1973, 58, 2153. [all data]
+
+     Cook and Levy, 1972
+     Cook, T.J.; Levy, D.H., Lifetimes of the A2Π and B2Σ states of the CN radical, J. Chem. Phys., 1972, 57, 5059. [all data]
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2074875&Mask=1000&Units=SI                                                                     7/11
+12/12/26, 3:00 PM                                                            Cyano radical
+
+     Arnold and Nicholls, 1973
+     Arnold, J.O.; Nicholls, R.W., A shock tube determination of the CN ground state dissociation energy and the CN violet electronic
+     transition moment, J. Quant. Spectrosc. Radiat. Transfer, 1973, 13, 115. [all data]
+
+     Jenkins and Wooldridge, 1938
+     Jenkins, F.A.; Wooldridge, D.E., Mass ratio of the carbon istopes from the spectrum of CN, Phys. Rev., 1938, 53, 137. [all data]
+
+     Poletto and Rigutti, 1965
+     Poletto, G.; Rigutti, M., The A2Π and X2Σ states of the CN molecule from the Berkeley analysis of the CN red system, Nuovo
+     Cimento, 1965, 39, 519. [all data]
+
+     Swensson, Benedict, et al., 1970
+     Swensson, J.W.; Benedict, W.S.; Delbouille, L.; Roland, G., The solar spectrum from λ 7498 to λ 12016. A table of measures
+     and identifications, University of Liege, Belgium, 1970, 449. [all data]
+
+     Fay, Marenin, et al., 1971
+     Fay, T.; Marenin, I.; van Citters, W., Perturbation analysis and constants for the red system of the cyanide radical, J. Quant.
+     Spectrosc. Radiat. Transfer, 1971, 11, 1203. [all data]
+
+     Jenkins, Roots, et al., 1932
+     Jenkins, F.A.; Roots, Y.K.; Mulliken, R.S., The red CN band system, Phys. Rev., 1932, 39, 16. [all data]
+
+     Radford and Broida, 1962
+     Radford, H.E.; Broida, H.P., Rotational perturbations in CN. Zero-field theory, optical Zeeman effect, and microwave transition
+     probabilities, Phys. Rev., 1962, 128, 231. [all data]
+
+     Batt and Benson, 1962
+     Batt, L.; Benson, S.W., Erratum: Pyrolysis of di-tertiary butyl peroxide: temperature gradients and chain contribution to the rate,
+     J. Chem. Phys., 1962, 36, 3031. [all data]
+
+     Evenson, Dunn, et al., 1964
+     Evenson, K.M.; Dunn, J.L.; Broida, H.P., Optical detection of microwave transitions between excited electronic states of CN and
+     the identification of the transitions involved, Phys. Rev. A: Gen. Phys., 1964, 136, 1566. [all data]
+
+     Radford, 1964
+     Radford, H.E., Hyperfine structure of the B2Σ+ state of CN, Phys. Rev. A: Gen. Phys., 1964, 136, 1571. [all data]
+
+     Evenson, 1968
+     Evenson, K.M., The optical detection of simulated emission in CN at 20-CM wavelength, Appl. Phys. Lett., 1968, 12, 253. [all
+     data]
+
+     Evenson, 1969
+     Evenson, K.M., Microwave magnetic-dipole transitions between excited electronic states of CN, Phys. Rev., 1969, 178, 1. [all
+     data]
+
+     Pratt and Broida, 1969
+     Pratt, D.W.; Broida, H.P., Microwave-optical double resonance. Frequencies and linewidths of stimulated emission transitions in
+     the A2Π3/2 state of CN, J. Chem. Phys., 1969, 50, 2181. [all data]
+
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2074875&Mask=1000&Units=SI                                                                      8/11
+12/12/26, 3:00 PM                                                             Cyano radical
+
+     Meakin and Harris, 1972
+     Meakin, P.; Harris, D.O., The analysis of the hyperfine structure of the A2Π(v = 10) and B2Σ+(v = O) states of the CN radical
+     molecule, J. Mol. Spectrosc., 1972, 44, 219. [all data]
+
+     Levy, 1972
+     Levy, D.H., Molecular level anticrossing in the CN radical, J. Chem. Phys., 1972, 56, 5493. [all data]
+
+     Cook and Levy, 1973, 2
+     Cook, T.J.; Levy, D.H., Electric dipole moment of the A2Π state of CN as measured by level anticrossing spectroscopy, J. Chem.
+     Phys., 1973, 59, 2387. [all data]
+
+     Jeunehomme, 1965
+     Jeunehomme, M., Oscillator strength of the CN red system, J. Chem. Phys., 1965, 42, 4086. [all data]
+
+     Arnold and Nicholls, 1972
+     Arnold, J.O.; Nicholls, R.W., A shock tube determination of the electronic transition moment of the CN red band system, J.
+     Quant. Spectrosc. Radiat. Transfer, 1972, 12, 1435. [all data]
+
+     Gippius, Kudryavtsev, et al., 1967
+     Gippius, E.F.; Kudryavtsev, E.M.; Pechenov, A.N.; Sobolev, N.N., Electronic transition strength of the red system of CN bands,
+     High Temp. Engl. Transl., 1967, 5, 27, In original 32. [all data]
+
+     Jain, 1975
+     Jain, D.C., Study of the electronic transition moment for the CN red band system, J. Quant. Spectrosc. Radiat. Transfer, 1975,
+     15, 571. [all data]
+
+     Phillips and Leung, 1973
+     Phillips, J.G.; Leung, C.M., Relative absorptions by the red system of the CN molecule from 4400 Å to 3 microns, Astrophys. J.,
+     1973, 180, 607. [all data]
+
+     Wyller, 1966
+     Wyller, A.A., New C13 indications in stellar spectra, Astrophys. J., 1966, 143, 828. [all data]
+
+     Hosinsky and Lindgren, 1976
+     Hosinsky, G.; Lindgren, B., Laboratory measurments of the (O.O), and (1.0) and (2.1) bands of the red system of the C13N14
+     molecule, Astron. Astrophys. Suppl. Ser., 1976, 25, 1-8. [all data]
+
+     Berkowitz, 1962
+     Berkowitz, J., Heat of formation of the CN radical, J. Chem. Phys., 1962, 36, 2533. [all data]
+
+     Knight and Rink, 1961
+     Knight, H.T.; Rink, J.P., Dissociation energy of cyanogen and related quantities by x-ray densitometry of shock waves, J. Chem.
+     Phys., 1961, 35, 199. [all data]
+
+     Tsang, Bauer, et al., 1962
+     Tsang, W.; Bauer, S.H.; Cowperthwaite, M., Dissociation energy and rate of decomposition of C2N2, J. Chem. Phys., 1962, 36,
+     1768. [all data]
+
+     Levitt and Parsons, 1969
+     Levitt, B.P.; Parsons, A.B., Emissivity and heat of dissociation of CN, Trans. Faraday Soc., 1969, 65, 1199. [all data]
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2074875&Mask=1000&Units=SI                                                                  9/11
+12/12/26, 3:00 PM                                                             Cyano radical
+
+     Dibeler and Liston, 1967
+     Dibeler, V.H.; Liston, S.K., Mass-spectrometric study of photoionization. VIII.Dicyanogen and the cyanogen halides, J. Chem.
+     Phys., 1967, 47, 4548. [all data]
+
+     Dibeler and Liston, 1968
+     Dibeler, V.H.; Liston, S.K., Mass-spectrometric study of photoionization. IX. Hydrogen cyanide and acetonitrile, J. Chem. Phys.,
+     1968, 48, 4765. [all data]
+
+     Berkowitz, Chupka, et al., 1969
+     Berkowitz, J.; Chupka, W.A.; Walter, T.A., Photoionization of HCN: the electron affinity and heat of formation of CN, J. Chem.
+     Phys., 1969, 50, 1497. [all data]
+
+     Davis and Okabe, 1968
+     Davis, D.D.; Okabe, H., Determination of bond dissociation energies in hydrogen cyanide. Cyanogen and cyanogen halides by
+     the photodissociation method, J. Chem. Phys., 1968, 49, 5526. [all data]
+
+     Setser and Stedman, 1968
+     Setser, D.W.; Stedman, D.H., Chemical applications of metastable excited argon atoms. I. The heat of formation of the CN
+     radical, J. Chem. Phys., 1968, 49, 467. [all data]
+
+     Engleman and Rouse, 1975
+     Engleman, R., Jr.; Rouse, P.E., Oscillator strengths from line absorption in a high-temperature furnace. II. The (0,0) band of the
+     B2Σ+-X2Σ+ transition in CN, J. Quant. Spectrosc. Radiat. Transfer, 1975, 15, 831. [all data]
+
+     Gaydon, 1968
+     Gaydon, A.G., Dissociation energies and spectra of diatomic molecules, Chapman and Hall, Ltd., 3rd Edition, London, 1968,
+     1. [all data]
+
+     Moffat, 1975
+     Moffat, J.B., A comparitive theoretical study from ab initio calculations, of the 1Σ+ states of CN+ and CN-, J. Mol. Struct., 1975,
+     25, 303. [all data]
+
+
+
+     Notes
+         Go To: Top, Constants of diatomic molecules, References
+
+             Data from NIST Standard Reference Database 69: NIST Chemistry WebBook
+             The National Institute of Standards and Technology (NIST) uses its best efforts to deliver a high quality copy of the
+             Database and to verify that the data contained therein have been selected on the basis of sound scientific judgment.
+             However, NIST makes no warranties to that effect, and NIST shall not be liable for any damage that may result from
+             errors or omissions in the Database.
+             Customer support for NIST Standard Reference Data products.
+
+
+     © 2026 by the U.S. Secretary of Commerce on behalf of the United States of America. All rights reserved.
+
+     Copyright for NIST Standard Reference Data is governed by the Standard Reference Data Act.
+
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2074875&Mask=1000&Units=SI                                                                      10/11
+12/12/26, 3:00 PM                                                           Cyano radical
+
+
+     Site Privacy | Accessibility | Privacy Program | Copyrights (Note: This site is covered by copyright.) | Vulnerability Disclosure |
+          No Fear Act Policy | FOIA | Environmental Policy | Scientific Integrity | Information Quality Standards | Commerce.gov |
+                                                       Science.gov | USA.gov | Vote.gov
+
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2074875&Mask=1000&Units=SI                                                                      11/11
+

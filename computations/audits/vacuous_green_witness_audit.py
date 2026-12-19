@@ -161,7 +161,8 @@ def _selftest() -> int:
 
 
 def main() -> int:
-    if "--selftest" in sys.argv:
+    # Both spellings: scripts/precision-gates.sh tries --self-test first.
+    if "--selftest" in sys.argv or "--self-test" in sys.argv:
         return _selftest()
 
     counts, live, deprecated = scan()

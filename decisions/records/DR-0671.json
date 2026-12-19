@@ -1,0 +1,107 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0671",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The framed colour tower proposition is stated for every colour k (ribbon bond lemma, β_k = aθ_k + bθ_k⁻¹ over [k+1]), with the upper piece's cut as hypothesis",
+  "decides": "Restate the framed colour tower proposition for every colour k?",
+  "statement": "The framed colour tower proposition is stated for every colour k (ribbon bond lemma, β_k = aθ_k + bθ_k⁻¹ over [k+1]), with the upper piece's cut as hypothesis.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "nuclear"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Restate for all k",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L811",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L811",
+      "quote": "Restate for all k"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMPnaSSdMYyVThvPsf6yBUET"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11620",
+      "url": "https://github.com/litlfred/qou/pull/11620"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 811"
+    }
+  ],
+  "summary": "The framed colour tower proposition is stated for every colour k (ribbon bond lemma, β_k = aθ_k + bθ_k⁻¹ over [k+1]), with the upper piece's cut as hypothesis",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L811",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11620",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

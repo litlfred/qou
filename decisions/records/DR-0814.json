@@ -1,0 +1,98 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0814",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The categorical Dirac operator 𝔇 is read, at q → 1 on Bring's hyperbolic metric, as the spin^c Dolbeault–Dirac operator √2(∂̄ + ∂̄*); the scalar hyperbolic Laplacian is the…",
+  "decides": "The categorical Dirac operator 𝔇 is read, at q → 1 on Bring's hyperbolic metric, as the spin^c Dolbeault–Dirac operator √2(∂̄ + ∂̄*); the scalar hyperbolic Laplacian is the…",
+  "statement": "The categorical Dirac operator 𝔇 is read, at q → 1 on Bring's hyperbolic metric, as the spin^c Dolbeault–Dirac operator √2(∂̄ + ∂̄*); the scalar hyperbolic Laplacian is the degree-0 block of 𝔇², and the claim Sc_q = 0 on the hyperbolic Bring background is dropped (R = −2 there).",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "q0",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L267",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L267",
+      "quote": "Dolbeault–Dirac reading … prove all in lean"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12793",
+      "url": "https://github.com/litlfred/qou/pull/12793"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 267"
+    }
+  ],
+  "summary": "The categorical Dirac operator 𝔇 is read, at q → 1 on Bring's hyperbolic metric, as the spin^c Dolbeault–Dirac operator √2(∂̄ + ∂̄*); the scalar hyperbolic Laplacian is the…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L267",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12793",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "abbes2022",
+  "type": "article-journal",
+  "title": "Introduction to probabilistic concurrent systems",
+  "author": [
+    {
+      "family": "Abbes",
+      "given": "Samy"
+    }
+  ],
+  "container-title": "Fundamenta Informaticae",
+  "volume": "187",
+  "issue": "2-4",
+  "page": "71-102",
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "DOI": "10.3233/FI-222133",
+  "URL": "https://doi.org/10.3233/FI-222133",
+  "note": "ACCESS: owner-supplied PDF read for this ingest 2026-12-13, not placed in library/ or redistributed (light ingest, owner 2026-12-04). Uploaded copy is arXiv:2111.00507v6; journal, volume, pages and DOI printed on the copy and confirmed by the arXiv API journal_ref. Licence of the arXiv copy not checked. Depth: abstract, introduction, Secs. on Cartier-Foata normal form, Möbius polynomial and Möbius transform. Result: irreducible deterministic concurrent systems over a trace monoid have a unique probabilistic dynamics (Bernoulli-type valuation from the root of the Möbius polynomial). Offers a canonical measure on trace-monoid executions. Nothing wired."
+}

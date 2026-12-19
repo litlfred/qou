@@ -16,7 +16,7 @@ lepton doublet `ν ↔ u`, `e ↔ d`). The weak insertion on that crossing is
 `W − σ = −h·P_L`, `P_L = P₊ = (Ř + q⁻¹)/[2]` (`weakVertex_sub_letter`,
 `WeakVertexLeftProjector.lean`, at `q > 1`).
 
-## What is proved (generic `[Field K]`, no `ℝ`, no `sorry`)
+## What is proved (generic `[CommRing K]` with `q`, `q² + 1` units; no `ℝ`, no `sorry`)
 
 * `Fd_eq_transpose`, `sm1_symm`, `sm2_symm`, `sp1_symm`, `sp2_symm`: under the standard form
   on the weight bases the Hecke generators are self-adjoint and `T⁻ = (T⁺)ᵀ`. So the pairing
@@ -47,7 +47,6 @@ current–current factorisation `M = ⟨p|T⁺|n⟩ · (lepton exchange)`, and a
 -/
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
@@ -57,27 +56,34 @@ namespace QOU.QuarkState.TPlusChargedCurrentElement
 
 open Matrix
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
+
+private theorem inverse_eq_of_mul_eq_one' {a b : K} (h : a * b = 1) : ri a = b := by
+  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
+  calc ri a = ri a * (a * b) := by rw [h, mul_one]
+    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
 
 /-- `h = q − q⁻¹`. -/
-def hh (q : K) : K := QStep.stepTwo q q⁻¹
+noncomputable def hh (q : K) : K := QStep.stepTwo q (ri q)
 /-- `[2] = q + q⁻¹`. -/
-def b2 (q : K) : K := q + q⁻¹
+noncomputable def b2 (q : K) : K := q + (ri q)
 
 /-! ## Hadron side (restated from `IsospinRaisingRoundTrip`) -/
 
 /-- `σ₁` on `W₋`. -/
-def sm1 (q : K) : Matrix (Fin 3) (Fin 3) K := !![0, 1, 0; 1, q - q⁻¹, 0; 0, 0, q]
+noncomputable def sm1 (q : K) : Matrix (Fin 3) (Fin 3) K := !![0, 1, 0; 1, q - (ri q), 0; 0, 0, q]
 /-- `σ₂` on `W₋`. -/
-def sm2 (q : K) : Matrix (Fin 3) (Fin 3) K := !![q, 0, 0; 0, 0, 1; 0, 1, q - q⁻¹]
+noncomputable def sm2 (q : K) : Matrix (Fin 3) (Fin 3) K := !![q, 0, 0; 0, 0, 1; 0, 1, q - (ri q)]
 /-- `σ₁` on `W₊`. -/
-def sp1 (q : K) : Matrix (Fin 3) (Fin 3) K := !![q - q⁻¹, 1, 0; 1, 0, 0; 0, 0, q]
+noncomputable def sp1 (q : K) : Matrix (Fin 3) (Fin 3) K := !![q - (ri q), 1, 0; 1, 0, 0; 0, 0, q]
 /-- `σ₂` on `W₊`. -/
-def sp2 (q : K) : Matrix (Fin 3) (Fin 3) K := !![q, 0, 0; 0, q - q⁻¹, 1; 0, 1, 0]
+noncomputable def sp2 (q : K) : Matrix (Fin 3) (Fin 3) K := !![q, 0, 0; 0, q - (ri q), 1; 0, 1, 0]
 /-- `T⁺ = Δ²(E) : W₋ → W₊`. -/
-def Eu (q : K) : Matrix (Fin 3) (Fin 3) K := !![0, 1, q; 1, 0, 1; q⁻¹, 1, 0]
+noncomputable def Eu (q : K) : Matrix (Fin 3) (Fin 3) K := !![0, 1, q; 1, 0, 1; (ri q), 1, 0]
 /-- `T⁻ = Δ²(F) : W₊ → W₋`. -/
-def Fd (q : K) : Matrix (Fin 3) (Fin 3) K := !![0, 1, q⁻¹; 1, 0, 1; q, 1, 0]
+noncomputable def Fd (q : K) : Matrix (Fin 3) (Fin 3) K := !![0, 1, (ri q); 1, 0, 1; q, 1, 0]
 
 theorem Fd_eq_transpose (q : K) : Fd q = (Eu q)ᵀ := by
   ext i j; fin_cases i <;> fin_cases j <;> rfl
@@ -106,16 +112,22 @@ theorem hecke_energy_transport {n : Type*} [Fintype n] (E Xm Xp : Matrix n n K)
   rw [mulVec_mulVec, ← hint, ← mulVec_mulVec, hv, mulVec_smul]
 
 section Hadron
-variable {q : K} (hq : q ≠ 0)
+variable {q : K} (hq : IsUnit q)
 include hq
 
 theorem Eu_sm1 : Eu q * sm1 q = sp1 q * Eu q := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Eu, sm1, sp1, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
+    simp [Eu, sm1, sp1, Matrix.mul_apply, Fin.sum_univ_three] <;> (try ring_nf)
+  · linear_combination (1) * e
+  · linear_combination (-1) * e
 
 theorem Eu_sm2 : Eu q * sm2 q = sp2 q * Eu q := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Eu, sm2, sp2, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
+    simp [Eu, sm2, sp2, Matrix.mul_apply, Fin.sum_univ_three] <;> (try ring_nf)
+  · linear_combination (-1) * e
+  · linear_combination (1) * e
 
 /-- Instance: the eigenvalue of `σ₁` on a neutron state is carried to the proton state. -/
 theorem sigma1_energy_equal (mu : K) (v : Fin 3 → K) (hv : sm1 q *ᵥ v = mu • v) :
@@ -132,73 +144,107 @@ end Hadron
 /-! ## Lepton side: one quark–lepton crossing on `V ⊗ V` (basis `uu, ud, du, dd`) -/
 
 /-- Jimbo `Ř` (columns = images): `ud ↦ du`, `du ↦ ud + h du`. -/
-def Rc (q : K) : Matrix (Fin 4) (Fin 4) K :=
-  !![q, 0, 0, 0; 0, 0, 1, 0; 0, 1, q - q⁻¹, 0; 0, 0, 0, q]
+noncomputable def Rc (q : K) : Matrix (Fin 4) (Fin 4) K :=
+  !![q, 0, 0, 0; 0, 0, 1, 0; 0, 1, q - (ri q), 0; 0, 0, 0, q]
 
 /-- `P₊ = (Ř + q⁻¹)/[2]`, the left line at `q > 1`. -/
-def Pp (q : K) : Matrix (Fin 4) (Fin 4) K := (b2 q)⁻¹ • (Rc q + q⁻¹ • 1)
+noncomputable def Pp (q : K) : Matrix (Fin 4) (Fin 4) K := ri (b2 q) • (Rc q + ri q • 1)
 
 /-- The weak insertion `W − σ = −h·P_L`. -/
-def ins (q : K) : Matrix (Fin 4) (Fin 4) K := -(hh q) • Pp q
+noncomputable def ins (q : K) : Matrix (Fin 4) (Fin 4) K := -(hh q) • Pp q
 
 section Lepton
-variable {q : K} (hq : q ≠ 0) (hb : q ^ 2 + 1 ≠ 0)
+variable {q : K} (hq : IsUnit q) (hb : IsUnit (q ^ 2 + 1))
 include hq hb
 
-theorem b2_ne : b2 q ≠ 0 := by
-  unfold b2; intro h; apply hb
-  have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
-  rw [← this, h, mul_zero]
+theorem inv_b2 : ri (b2 q) = q * ri (q ^ 2 + 1) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hb
+  unfold b2
+  exact inverse_eq_of_mul_eq_one'
+    (by linear_combination (norm := ring1) e2 + ri (q ^ 2 + 1) * e)
+
+theorem b2_isUnit : IsUnit (b2 q) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hb
+  unfold b2
+  exact isUnit_of_mul_eq_one _ (q * ri (q ^ 2 + 1))
+    (by linear_combination (norm := ring1) e2 + ri (q ^ 2 + 1) * e)
 
 theorem Pp_eigen : Rc q * Pp q = q • Pp q := by
-  have := b2_ne hq hb
-  unfold Pp b2 at *
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hb
+  unfold Pp
+  rw [inv_b2 hq hb]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Rc, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply] <;> field_simp <;> ring
+    simp [Rc, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply]
+  · linear_combination (-q*(ri (q ^ 2 + 1))) * e
+  · ring
+  · ring
+  · linear_combination (-q*(ri (q ^ 2 + 1))) * e
 
 theorem Pp_idem : Pp q * Pp q = Pp q := by
-  have := b2_ne hq hb
-  unfold Pp b2 at *
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hb
+  unfold Pp
+  rw [inv_b2 hq hb]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Rc, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply] <;> field_simp <;> ring
+    simp [Rc, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply]
+  · linear_combination ((ri (q ^ 2 + 1))*((ri q)*q*(ri (q ^ 2 + 1)) + 2*q^2*(ri (q ^ 2 + 1))
+      + (ri (q ^ 2 + 1)) - 1)) * e + ((ri (q ^ 2 + 1))*(q^2 + 1)) * e2
+  · linear_combination ((ri (q ^ 2 + 1))*((ri q)*q*(ri (q ^ 2 + 1)) + (ri (q ^ 2 + 1)) - 1)) * e
+      + ((ri (q ^ 2 + 1))) * e2
+  · linear_combination (q*(ri (q ^ 2 + 1))^2) * e + (q*(ri (q ^ 2 + 1))) * e2
+  · linear_combination (q*(ri (q ^ 2 + 1))^2) * e + (q*(ri (q ^ 2 + 1))) * e2
+  · linear_combination (q^2*(ri (q ^ 2 + 1))) * e2
+  · linear_combination ((ri (q ^ 2 + 1))*((ri q)*q*(ri (q ^ 2 + 1)) + 2*q^2*(ri (q ^ 2 + 1))
+      + (ri (q ^ 2 + 1)) - 1)) * e + ((ri (q ^ 2 + 1))*(q^2 + 1)) * e2
 
 /-- Quark on the left: input `du` (quark `d`, lepton `ν`); strand-following output with the
 labels exchanged is again `du` in the position basis (lepton `e` now left, quark `u` right). -/
-theorem exchange_quark_left : ins q 2 2 = -(hh q) * q / b2 q := by
-  have := b2_ne hq hb
-  simp [ins, Pp, Rc, hh, b2] at *
-  field_simp; ring
+theorem exchange_quark_left : ins q 2 2 = -(hh q) * q * ri (b2 q) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hb
+  simp only [ins, Pp, inv_b2 hq hb]
+  simp [Rc, hh, QStep.stepTwo]
+  · ring
 
 /-- Quark on the right: input `ud` (lepton `ν`, quark `d`); exchanged output is `ud`. -/
-theorem exchange_quark_right : ins q 1 1 = -(hh q) * q⁻¹ / b2 q := by
-  have := b2_ne hq hb
-  simp [ins, Pp, Rc, hh, b2] at *
-  field_simp
+theorem exchange_quark_right : ins q 1 1 = -(hh q) * ri q * ri (b2 q) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hb
+  simp only [ins, Pp, inv_b2 hq hb]
+  simp [Rc, hh, QStep.stepTwo]
+  · ring
 
-theorem exchange_closed_left : -(hh q) * q / b2 q = -(q * (q ^ 2 - 1) / (q ^ 2 + 1)) := by
-  unfold hh b2; field_simp
+theorem exchange_closed_left :
+    -(hh q) * q * ri (b2 q) = -(q * (q ^ 2 - 1) * ri (q ^ 2 + 1)) := by
+  have e := Ring.mul_inverse_cancel q hq
+  rw [inv_b2 hq hb]; unfold hh QStep.stepTwo
+  · linear_combination (q*(ri (q ^ 2 + 1))) * e
 
 theorem exchange_closed_right :
-    -(hh q) * q⁻¹ / b2 q = -((q ^ 2 - 1) / (q * (q ^ 2 + 1))) := by
-  unfold hh b2; field_simp
+    -(hh q) * ri q * ri (b2 q) = -((q ^ 2 - 1) * ri (q * (q ^ 2 + 1))) := by
+  have e := Ring.mul_inverse_cancel q hq
+  rw [inv_b2 hq hb, Ring.mul_inverse_rev]; unfold hh QStep.stepTwo
+  · linear_combination ((ri q)*(ri (q ^ 2 + 1))) * e
 
 end Lepton
 
-/-- **Bar parity**: `q ↦ q⁻¹` sends the left-placement amplitude to minus the right one. -/
-theorem exchange_bar (q : K) :
-    -(hh q⁻¹) * q⁻¹ / b2 q⁻¹ = -(-(hh q) * q⁻¹ / b2 q) := by
-  unfold hh b2; rw [inv_inv]; ring
+/-- **Bar parity**: `q ↦ q⁻¹` sends the left-placement amplitude to minus the right one.
+Over a field the hypothesis is automatic. -/
+theorem exchange_bar (q : K) (hq : IsUnit q ∨ q = 0) :
+    -(hh (ri q)) * ri q * ri (b2 (ri q)) = -(-(hh q) * ri q * ri (b2 q)) := by
+  unfold hh b2 QStep.stepTwo
+  rcases hq with hu | rfl
+  · have hii : ri (ri q) = q :=
+      inverse_eq_of_mul_eq_one' (by rw [mul_comm]; exact Ring.mul_inverse_cancel q hu)
+    rw [hii, add_comm (ri q) q]; ring
+  · simp
 
 /-- The amplitude vanishes exactly in the classical limit `h = 0`. -/
-theorem exchange_vanish_iff {q : K} (hq : q ≠ 0) (hb : b2 q ≠ 0) :
-    -(hh q) * q / b2 q = 0 ↔ hh q = 0 := by
-  constructor
-  · intro h
-    rcases div_eq_zero_iff.mp h with h | h
-    · rcases mul_eq_zero.mp h with h | h
-      · exact neg_eq_zero.mp h
-      · exact absurd h hq
-    · exact absurd h hb
-  · intro h; simp [h]
+theorem exchange_vanish_iff {q : K} (hq : IsUnit q) (hb : IsUnit (b2 q)) :
+    -(hh q) * q * ri (b2 q) = 0 ↔ hh q = 0 := by
+  rw [hb.ringInverse.mul_left_eq_zero, hq.mul_left_eq_zero, neg_eq_zero]
 
 end QOU.QuarkState.TPlusChargedCurrentElement

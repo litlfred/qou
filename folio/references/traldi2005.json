@@ -1,0 +1,20 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "traldi2005",
+  "type": "article",
+  "title": "On the colored Tutte polynomial of a graph of bounded treewidth",
+  "author": [
+    {
+      "family": "Traldi",
+      "given": "Lorenzo"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "note": "ACCESS: light ingest. Preprint dated 29 September 2005 (Lafayette College), identified from the first page; journal publication not verified here. Extends Negami's k-sum formula for the Tutte polynomial to a colored Tutte polynomial, giving a polynomial-time algorithm for graphs of bounded treewidth. Owner upload 2026-12-13 as ksum2.pdf; PDF held in litlfred/qou-private commit 4c6a3f552 (uploads/traldi-2005-colored-tutte-polynomial-bounded-treewidth.pdf), not committed here."
+}

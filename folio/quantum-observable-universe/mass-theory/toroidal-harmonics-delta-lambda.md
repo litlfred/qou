@@ -1,8 +1,8 @@
-# Toroidal Harmonics and the $\Delta_\lambda$ Mass Gap
+**Toroidal Harmonics and the $\Delta_\lambda$ Mass Gap**
 
 Bridging the mass calculation from the canonical base $m_{\text{can}}$ to the AME2020 \cite{ame2020} experimental frontier requires resolving the $\Delta_\lambda$ normalization shift (the shell-filling fraction $c_\lambda$).
 
-## The toroidal change of variables
+**The toroidal change of variables**
 
 The toroidal Legendre equation of half-integer degree $n - \tfrac12$,
 
@@ -18,7 +18,7 @@ $$
 
 This is a change of variables and holds for every choice of what $w$ is later identified with; it is independent of any Markov-trace convention.
 
-## Identifying $w$ with a Markov loop value
+**Identifying $w$ with a Markov loop value**
 
 Write $q = e^{\eta}$, so $\eta = \ln q$ and $[2]_q = q + q^{-1} = 2\cosh\eta$. The canonical Markov parameter is
 
@@ -38,7 +38,7 @@ So under the canonical weight the toroidal coordinate is $\cosh 2\eta$, the full
 
 Whether this $w$ is the variable of the generating function of the Markov-parameter recursion is **not established**: the recursion $4(n+1)a_{n+1} + 6n\,a_n + (2n-1)a_{n-1} = 0$ is written in the variable $q - 1$, which is a different quantity. The proposition is the change of variables above; the identification with the $z$-recursion, and any statement that $B_{\text{sym}}$ is a discrete shadow of a toroidal JSJ decomposition, remain open. Evaluating $P_{n-1/2}^m$ over the SU(4) Plancherel measure is a *proposed* route to the $\Delta_\lambda$ normalization for heavy nuclei; that closure remains **open** (the $\Delta_\lambda$ gate — see the three-calibration discipline).
 
-## An exploratory golden-ratio comparison ($\Delta_\lambda$ remains open)
+**An exploratory golden-ratio comparison ($\Delta_\lambda$ remains open)**
 
 > **Exploratory comparison — not a derivation, not a $\Delta_\lambda$ closure.**
 > The anchor below is the Fibonacci-anyon value $q = 1/\phi \approx 0.618$, not

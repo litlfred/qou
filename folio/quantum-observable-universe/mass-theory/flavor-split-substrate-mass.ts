@@ -1,7 +1,7 @@
-import { conjecture } from "../../schema/builders";
+import { identification } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:flavor-split-aether-mass",
+export default identification({
+  label: "ident:flavor-split-aether-mass",
   renamedFrom: ["conj:flavor-split-substrate-mass"],
   title: "The nucleon mass split equals the aether flavor-split formula",
   lean: {

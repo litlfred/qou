@@ -66,29 +66,23 @@
 -/
 import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Tactic
 
 namespace QOU.QBeta.StateIntegral
 
 open Finset
 
-variable {R M : Type*} [Field R] [AddCommGroup M] [Module R M]
-variable {A B : ℕ} {q : R} {I : ℤ → ℤ → M}
+variable {R M : Type*} [CommRing R] [Nontrivial R] [AddCommGroup M] [Module R M]
+variable {A B : ℕ} {q : Rˣ} {I : ℤ → ℤ → M}
 
 /-- **§3b-cond hypothesis class** carrying Fantini–Wheeler eq. (14).
 
     `Recursion R M A B q I` asserts that the family
     `I : ℤ → ℤ → M`, `I m ℓ = I_{m,ℓ}`, satisfies the two FW relations
-    for the positive integers `A ≠ B` and the deformation parameter `q`.
-    Each field is the recursion itself (a parameter-quantified equation
-    in `M`), NOT a conclusion — this is the FW INPUT, to be *assumed*;
-    the theorems below DERIVE the algebraic lattice structure from it.
-
-    This is the analytic content FW prove for the actual integrals; here
-    it is axiomatized so the downstream algebra can be checked by Lean. -/
-class Recursion (R M : Type*) [Field R] [AddCommGroup M] [Module R M]
-    (A B : ℕ) (q : R) (I : ℤ → ℤ → M) : Prop where
+    for the positive integers `A ≠ B` and the unit deformation parameter `q : Rˣ`. -/
+class Recursion (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M]
+    (A B : ℕ) (q : Rˣ) (I : ℤ → ℤ → M) : Prop where
   /-- FW setup: `A` is a positive integer. -/
   hA : 0 < A
   /-- FW setup: `B` is a positive integer. -/
@@ -100,37 +94,27 @@ class Recursion (R M : Type*) [Field R] [AddCommGroup M] [Module R M]
   relation_l : ∀ m ℓ : ℤ,
     I m (ℓ + 1)
       = ∑ k ∈ Finset.range (B + 1),
-          ((B.choose k : R) * (-1) ^ k * q ^ (-(ℓ * (k : ℤ)))) • I (m + (k : ℤ)) ℓ
+          ((B.choose k : R) * (-1) ^ k * ((q ^ (-(ℓ * (k : ℤ))) : Rˣ) : R)) • I (m + (k : ℤ)) ℓ
   /-- Right equality of (FW 14): the single-shift relation.
       `I_{m,ℓ+1} = (−1)^A q^{A+m} I_{m+A,ℓ}`. -/
   relation_r : ∀ m ℓ : ℤ,
-    I m (ℓ + 1) = ((-1 : R) ^ A * q ^ ((A : ℤ) + m)) • I (m + (A : ℤ)) ℓ
+    I m (ℓ + 1) = ((-1 : R) ^ A * ((q ^ ((A : ℤ) + m) : Rˣ) : R)) • I (m + (A : ℤ)) ℓ
 
+omit [Nontrivial R] in
 /-- The order-`max{A,B}` linear recurrence on the row `ℓ = 0`, obtained
-    by equating the two sides of (FW 14) at `ℓ = 0` (where `q^{−0·k} = 1`):
-
-      `(−1)^A q^{A+m} · I_{m+A,0} = ∑_{k=0}^{B} C(B,k)(−1)^k I_{m+k,0}`.
-
-    This relates the `max{A,B}+1` consecutive row-0 integrals
-    `I_{m,0}, …, I_{m+max{A,B},0}`. -/
+    by equating the two sides of (FW 14) at `ℓ = 0` (where `q^{−0·k} = 1`). -/
 theorem row_zero_recurrence [inst : Recursion R M A B q I] (m : ℤ) :
-    ((-1 : R) ^ A * q ^ ((A : ℤ) + m)) • I (m + (A : ℤ)) 0
+    ((-1 : R) ^ A * ((q ^ ((A : ℤ) + m) : Rˣ) : R)) • I (m + (A : ℤ)) 0
       = ∑ k ∈ Finset.range (B + 1), ((B.choose k : R) * (-1) ^ k) • I (m + (k : ℤ)) 0 := by
   have hr := inst.relation_r m 0
   have hl := inst.relation_l m 0
   rw [← hr, hl]
   refine Finset.sum_congr rfl (fun k _ => ?_)
-  simp only [zero_mul, neg_zero, zpow_zero, mul_one]
+  simp only [zero_mul, neg_zero, zpow_zero, Units.val_one, mul_one]
 
 /-- **ℓ-collapse.** For every `n : ℕ` and `m : ℤ`, the integral `I_{m,n}`
-    is a *nonzero* scalar multiple of a single row-0 integral:
-
-      `I_{m,n} = c · I_{m + n·A, 0}`,  `c ≠ 0`.
-
-    The ℓ-direction of the lattice is fully determined by row `ℓ = 0`.
-    Proof: iterate `relation_r`; the coefficient is a product of the
-    units `(−1)^A` and `q^{A+·}` (nonzero since `q ≠ 0`). -/
-theorem ell_collapse [inst : Recursion R M A B q I] (hq : q ≠ 0) :
+    is a *nonzero* scalar multiple of a single row-0 integral. -/
+theorem ell_collapse [inst : Recursion R M A B q I] :
     ∀ (n : ℕ) (m : ℤ), ∃ c : R, c ≠ 0 ∧ I m (n : ℤ) = c • I (m + (n : ℤ) * (A : ℤ)) 0 := by
   intro n
   induction n with
@@ -140,35 +124,36 @@ theorem ell_collapse [inst : Recursion R M A B q I] (hq : q ≠ 0) :
       obtain ⟨c', hc', hEq'⟩ := ih (m + (A : ℤ))
       have hr := inst.relation_r m (n : ℤ)
       have hidx : (m + (A : ℤ)) + (n : ℤ) * (A : ℤ) = m + ((n : ℤ) + 1) * (A : ℤ) := by ring
-      refine ⟨((-1 : R) ^ A * q ^ ((A : ℤ) + m)) * c',
-        mul_ne_zero (mul_ne_zero (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero))
-          (zpow_ne_zero _ hq)) hc', ?_⟩
+      let u : Rˣ := (-1 : Rˣ) ^ A * q ^ ((A : ℤ) + m)
+      have hu_val : (u : R) = (-1 : R) ^ A * ((q ^ ((A : ℤ) + m) : Rˣ) : R) := by
+        simp [u]
+      have hu_mul : IsUnit ((u : R)) := u.isUnit
+      refine ⟨(u : R) * c', fun h0 => hc' (hu_mul.mul_right_eq_zero.mp h0), ?_⟩
       push_cast
-      rw [hr, hEq', smul_smul, hidx]
+      rw [hr, ← hu_val, hEq', smul_smul, hidx]
 
 /-- **2-D → 1-D collapse.** The entire `ℓ ≥ 0` half-lattice lies in the
     `R`-span of the row `ℓ = 0`.  Immediate from `ell_collapse`. -/
-theorem lattice_in_row_zero_span [Recursion R M A B q I] (hq : q ≠ 0)
+theorem lattice_in_row_zero_span [Recursion R M A B q I]
     (m : ℤ) (n : ℕ) :
     I m (n : ℤ) ∈ Submodule.span R (Set.range (fun j : ℤ => I j 0)) := by
-  obtain ⟨c, _, hEq⟩ := ell_collapse (A := A) (B := B) (q := q) (I := I) hq n m
+  obtain ⟨c, _, hEq⟩ := ell_collapse (A := A) (B := B) (q := q) (I := I) n m
   rw [hEq]
   exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, rfl⟩)
 
+omit [Nontrivial R] in
 /-- **A-shift reduction.** The `A`-shifted row-0 integral `I_{m+A,0}` is an
-    `R`-linear combination of the `B`-window `{I_{m,0}, …, I_{m+B,0}}`.
-    Solve `row_zero_recurrence` for `I_{m+A,0}` (its coefficient
-    `(−1)^A q^{A+m}` is a unit). -/
-theorem row_zero_solve_A [Recursion R M A B q I] (hq : q ≠ 0) (m : ℤ) :
+    `R`-linear combination of the `B`-window `{I_{m,0}, …, I_{m+B,0}}`. -/
+theorem row_zero_solve_A [Recursion R M A B q I] (m : ℤ) :
     I (m + (A : ℤ)) 0 ∈
       Submodule.span R {y : M | ∃ k : ℕ, k < B + 1 ∧ y = I (m + (k : ℤ)) 0} := by
   have hrec := row_zero_recurrence (R := R) (M := M) (A := A) (B := B) (q := q) (I := I) m
-  set u : R := (-1 : R) ^ A * q ^ ((A : ℤ) + m) with hu
-  have hune : u ≠ 0 :=
-    mul_ne_zero (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero)) (zpow_ne_zero _ hq)
+  let u : Rˣ := (-1 : Rˣ) ^ A * q ^ ((A : ℤ) + m)
+  have hu_val : (u : R) = (-1 : R) ^ A * ((q ^ ((A : ℤ) + m) : Rˣ) : R) := by simp [u]
+  rw [← hu_val] at hrec
   have hEq : I (m + (A : ℤ)) 0
-      = u⁻¹ • ∑ k ∈ Finset.range (B + 1), ((B.choose k : R) * (-1) ^ k) • I (m + (k : ℤ)) 0 := by
-    rw [← hrec, smul_smul, inv_mul_cancel₀ hune, one_smul]
+      = (↑u⁻¹ : R) • ∑ k ∈ Finset.range (B + 1), ((B.choose k : R) * (-1) ^ k) • I (m + (k : ℤ)) 0 := by
+    rw [← hrec, smul_smul, u.inv_mul, one_smul]
   rw [hEq]
   apply Submodule.smul_mem
   apply Submodule.sum_mem
@@ -177,35 +162,26 @@ theorem row_zero_solve_A [Recursion R M A B q I] (hq : q ≠ 0) (m : ℤ) :
   apply Submodule.subset_span
   exact ⟨k, Finset.mem_range.mp hk, rfl⟩
 
-/-- **Top-of-window reduction (m-direction one step).**  The top index of
-    the order-`max{A,B}` recurrence, `I_{m+max{A,B},0}`, lies in the span
-    of the fundamental window `{I_{m,0}, …, I_{m+max{A,B}−1,0}}`.
-
-    This is the single-step reduction that shifts any row-0 index toward a
-    size-`max{A,B}` fundamental domain — the algebraic core of FW's
-    "`max{A,B}` independent integrals".  Two cases on `A ≠ B`:
-    if `B < A` the top is the `A`-shift (`row_zero_solve_A` + span
-    monotonicity); if `A < B` the top is the `B`-term, isolated from the
-    recurrence (its coefficient `(−1)^B` is a unit). -/
-theorem row_zero_top_reduction [inst : Recursion R M A B q I] (hq : q ≠ 0) (m : ℤ) :
+omit [Nontrivial R] in
+/-- **Top-of-window reduction (m-direction one step).** -/
+theorem row_zero_top_reduction [inst : Recursion R M A B q I] (m : ℤ) :
     I (m + ((max A B : ℕ) : ℤ)) 0 ∈
       Submodule.span R {y : M | ∃ j : ℕ, j < max A B ∧ y = I (m + (j : ℤ)) 0} := by
   rcases lt_or_gt_of_ne inst.hAB with hlt | hgt
-  · -- A < B, so max A B = B: isolate the top (k = B) term of the recurrence.
-    have hmax : max A B = B := max_eq_right (le_of_lt hlt)
+  · have hmax : max A B = B := max_eq_right (le_of_lt hlt)
     rw [hmax]
     have hrec := row_zero_recurrence (R := R) (M := M) (A := A) (B := B) (q := q) (I := I) m
     rw [Finset.sum_range_succ] at hrec
-    set u : R := (-1 : R) ^ A * q ^ ((A : ℤ) + m) with hu
+    set u : R := (-1 : R) ^ A * ((q ^ ((A : ℤ) + m) : Rˣ) : R) with hu
     set S : M := ∑ k ∈ Finset.range B, ((B.choose k : R) * (-1) ^ k) • I (m + (k : ℤ)) 0 with hS
-    have hcB : ((B.choose B : R) * (-1) ^ B) ≠ 0 := by
-      rw [Nat.choose_self, Nat.cast_one, one_mul]
-      exact pow_ne_zero B (neg_ne_zero.mpr one_ne_zero)
+    have hcB : ((B.choose B : R) * (-1) ^ B) * ((-1 : R) ^ B) = 1 := by
+      rw [Nat.choose_self, Nat.cast_one, one_mul, ← mul_pow]
+      norm_num
     have hiso : ((B.choose B : R) * (-1) ^ B) • I (m + (B : ℤ)) 0 = u • I (m + (A : ℤ)) 0 - S :=
       eq_sub_of_add_eq' hrec.symm
     have hmem : I (m + (B : ℤ)) 0
-        = ((B.choose B : R) * (-1) ^ B)⁻¹ • (u • I (m + (A : ℤ)) 0 - S) := by
-      rw [← hiso, smul_smul, inv_mul_cancel₀ hcB, one_smul]
+        = ((-1 : R) ^ B) • (u • I (m + (A : ℤ)) 0 - S) := by
+      rw [← hiso, smul_smul, mul_comm, hcB, one_smul]
     rw [hmem]
     apply Submodule.smul_mem
     apply Submodule.sub_mem
@@ -218,29 +194,15 @@ theorem row_zero_top_reduction [inst : Recursion R M A B q I] (hq : q ≠ 0) (m 
       apply Submodule.smul_mem
       apply Submodule.subset_span
       exact ⟨k, Finset.mem_range.mp hk, rfl⟩
-  · -- B < A, so max A B = A: the top is the A-shift; widen the B-window to A.
-    have hmax : max A B = A := max_eq_left (le_of_lt hgt)
+  · have hmax : max A B = A := max_eq_left (le_of_lt hgt)
     rw [hmax]
-    have hsub := row_zero_solve_A (R := R) (M := M) (A := A) (B := B) (q := q) (I := I) hq m
+    have hsub := row_zero_solve_A (R := R) (M := M) (A := A) (B := B) (q := q) (I := I) m
     refine Submodule.span_mono ?_ hsub
     rintro y ⟨k, hk, rfl⟩
     exact ⟨k, lt_of_le_of_lt (Nat.lt_succ_iff.mp hk) hgt, rfl⟩
 
-/-- **Bottom-of-window reduction (m-direction one step, mirror image).**  The
-    bottom index of the order-`max{A,B}` recurrence, `I_{m,0}`, lies in the span
-    of the window *above* it, `{I_{m+1,0}, …, I_{m+max{A,B},0}}`.
-
-    This is the mirror of `row_zero_top_reduction`: it shifts any row-0 index
-    *up* toward a size-`max{A,B}` fundamental domain.  Unlike the top reduction,
-    no case split on `A ≠ B` is needed — the `k = 0` term of
-    `row_zero_recurrence` always carries the unit coefficient
-    `C(B,0)·(−1)^0 = 1`, so `I_{m,0}` is isolated directly:
-
-      `I_{m,0} = (−1)^A q^{A+m}·I_{m+A,0} − ∑_{k=1}^{B} C(B,k)(−1)^k I_{m+k,0}`,
-
-    and every index on the right (`m+A` with `1 ≤ A ≤ max{A,B}`, and `m+k` with
-    `1 ≤ k ≤ B ≤ max{A,B}`) lies in the up-window.  (No `hq` hypothesis: the
-    isolated coefficient is `1`, so no inverse is taken.) -/
+omit [Nontrivial R] in
+/-- **Bottom-of-window reduction (m-direction one step, mirror image).** -/
 theorem row_zero_bot_reduction [inst : Recursion R M A B q I] (m : ℤ) :
     I m 0 ∈
       Submodule.span R {y : M | ∃ j : ℕ, 1 ≤ j ∧ j ≤ max A B ∧ y = I (m + (j : ℤ)) 0} := by
@@ -248,9 +210,8 @@ theorem row_zero_bot_reduction [inst : Recursion R M A B q I] (m : ℤ) :
   rw [Finset.sum_range_succ'] at hrec
   simp only [Nat.choose_zero_right, Nat.cast_one, pow_zero, mul_one, Nat.cast_zero,
     add_zero, one_smul] at hrec
-  -- hrec : u • I (m+A) 0 = (∑ k ∈ range B, C(B,k+1)(-1)^(k+1) • I (m+(k+1)) 0) + I m 0
   have hIm : I m 0
-      = ((-1 : R) ^ A * q ^ ((A : ℤ) + m)) • I (m + (A : ℤ)) 0
+      = ((-1 : R) ^ A * ((q ^ ((A : ℤ) + m) : Rˣ) : R)) • I (m + (A : ℤ)) 0
         - ∑ k ∈ Finset.range B,
             ((B.choose (k + 1) : R) * (-1) ^ (k + 1)) • I (m + ((k + 1 : ℕ) : ℤ)) 0 :=
     eq_sub_of_add_eq' hrec.symm
@@ -266,26 +227,10 @@ theorem row_zero_bot_reduction [inst : Recursion R M A B q I] (m : ℤ) :
     exact ⟨k + 1, Nat.succ_pos k,
       le_trans (Nat.succ_le_of_lt (Finset.mem_range.mp hk)) (le_max_right A B), rfl⟩
 
-/-- **Two-sided ℤ reduction of row 0 into a fixed size-`max{A,B}` window.**
-    Every row-0 integral `I_{m,0}`, for *any* `m ∈ ℤ`, lies in the `R`-span of
-    the single fundamental window `{I_{0,0}, I_{1,0}, …, I_{max{A,B}−1,0}}`.
-
-    This is the full finite-generation core FW's "`max{A,B}` independent
-    integrals" corollary rests on: the entire two-sided row `ℓ = 0` reduces into
-    one size-`max{A,B}` window.  The proof is two `ℕ`-indexed strong inductions:
-
-    * **upward** (`hUp`, `∀ n : ℕ, I_{n,0} ∈ W`): indices `< max{A,B}` are window
-      generators; an index `n ≥ max{A,B}` is pushed *down* by
-      `row_zero_top_reduction` (base `n − max{A,B}`) into `{I_{n−max,0}, …,
-      I_{n−1,0}}`, every element of which is a strictly-smaller natural index —
-      strong IH.
-    * **downward** (`hDown`, `∀ n : ℕ, I_{−n−1,0} ∈ W`): `row_zero_bot_reduction`
-      pushes `I_{−n−1,0}` *up* into `{I_{−n,0}, …, I_{−n−1+max,0}}`; each element
-      is either a nonnegative index (covered by `hUp`) or a strictly-smaller
-      negative index — strong IH. -/
-theorem row_zero_in_window [inst : Recursion R M A B q I] (hq : q ≠ 0) (m : ℤ) :
+omit [Nontrivial R] in
+/-- **Two-sided ℤ reduction of row 0 into a fixed size-`max{A,B}` window.** -/
+theorem row_zero_in_window [inst : Recursion R M A B q I] (m : ℤ) :
     I m 0 ∈ Submodule.span R {y : M | ∃ j : ℕ, j < max A B ∧ y = I (j : ℤ) 0} := by
-  -- upward direction: every nonnegative row-0 index reduces into the window
   have hUp : ∀ n : ℕ,
       I (n : ℤ) 0 ∈ Submodule.span R {y : M | ∃ j : ℕ, j < max A B ∧ y = I (j : ℤ) 0} := by
     intro n
@@ -295,7 +240,7 @@ theorem row_zero_in_window [inst : Recursion R M A B q I] (hq : q ≠ 0) (m : �
       · exact Submodule.subset_span ⟨n, hn, rfl⟩
       · push_neg at hn
         have htop := row_zero_top_reduction (R := R) (M := M) (A := A) (B := B) (q := q)
-          (I := I) hq ((n : ℤ) - ((max A B : ℕ) : ℤ))
+          (I := I) ((n : ℤ) - ((max A B : ℕ) : ℤ))
         have hidx : (n : ℤ) - ((max A B : ℕ) : ℤ) + ((max A B : ℕ) : ℤ) = (n : ℤ) := by ring
         rw [hidx] at htop
         refine (Submodule.span_le.mpr ?_) htop
@@ -304,7 +249,6 @@ theorem row_zero_in_window [inst : Recursion R M A B q I] (hq : q ≠ 0) (m : �
           push_cast [Nat.cast_sub hn]; ring
         rw [hpi]
         exact ih (n - max A B + j) (by omega)
-  -- downward direction: every negative row-0 index reduces into the window
   have hDown : ∀ n : ℕ,
       I (-(n : ℤ) - 1) 0 ∈ Submodule.span R {y : M | ∃ j : ℕ, j < max A B ∧ y = I (j : ℤ) 0} := by
     intro n
@@ -322,7 +266,6 @@ theorem row_zero_in_window [inst : Recursion R M A B q I] (hq : q ≠ 0) (m : �
         rw [show (-(n : ℤ) - 1) + (j : ℤ) = -((n - j : ℕ) : ℤ) - 1 by
           push_cast [Nat.cast_sub hjn]; ring]
         exact ih (n - j) (by omega)
-  -- combine: dispatch on the sign of m
   rcases lt_or_ge m 0 with hm | hm
   · have hnn : (0 : ℤ) ≤ -m - 1 := by omega
     have heq : (((-m - 1).toNat : ℤ)) = -m - 1 := Int.toNat_of_nonneg hnn
@@ -331,17 +274,11 @@ theorem row_zero_in_window [inst : Recursion R M A B q I] (hq : q ≠ 0) (m : �
   · have hm2 : m = ((m.toNat : ℤ)) := (Int.toNat_of_nonneg hm).symm
     rw [hm2]; exact hUp m.toNat
 
-/-- **Finite generation with an explicit `≤ max{A,B}` bound.**  The row-0
-    submodule `span R {I_{j,0} : j ∈ ℤ}` is generated by the explicit finite set
-    `{I_{0,0}, …, I_{max{A,B}−1,0}}` — a `Finset` of cardinality `≤ max{A,B}`.
-
-    This is the literal "`max{A,B}` independent integrals" bound of FW: `≥`
-    is `row_zero_in_window` (every generator reduces into the window), `≤` is
-    that each window element is itself a row-0 integral. -/
-theorem row_zero_fg_bound [Recursion R M A B q I] (hq : q ≠ 0) :
+omit [Nontrivial R] in
+/-- **Finite generation with an explicit `≤ max{A,B}` bound.** -/
+theorem row_zero_fg_bound [DecidableEq M] [Recursion R M A B q I] :
     ∃ s : Finset M, s.card ≤ max A B ∧
       Submodule.span R (s : Set M) = Submodule.span R (Set.range (fun j : ℤ => I j 0)) := by
-  classical
   refine ⟨(Finset.range (max A B)).image (fun j : ℕ => I (j : ℤ) 0), ?_, ?_⟩
   · calc ((Finset.range (max A B)).image (fun j : ℕ => I (j : ℤ) 0)).card
         ≤ (Finset.range (max A B)).card := Finset.card_image_le
@@ -354,38 +291,33 @@ theorem row_zero_fg_bound [Recursion R M A B q I] (hq : q ≠ 0) :
       exact Submodule.subset_span ⟨(j : ℤ), rfl⟩
     · rw [Submodule.span_le]
       rintro y ⟨j, rfl⟩
-      have hw := row_zero_in_window (R := R) (M := M) (A := A) (B := B) (q := q) (I := I) hq j
+      have hw := row_zero_in_window (R := R) (M := M) (A := A) (B := B) (q := q) (I := I) j
       refine (Submodule.span_le.mpr ?_) hw
       rintro z ⟨k, hk, rfl⟩
       apply Submodule.subset_span
       rw [Finset.coe_image]
       exact ⟨k, Finset.mem_coe.mpr (Finset.mem_range.mpr hk), rfl⟩
 
-/-- **Row 0 is finitely generated.**  The submodule spanned by the entire
-    two-sided row `ℓ = 0` is `Submodule.FG` (by `≤ max{A,B}` generators, via
-    `row_zero_fg_bound`). -/
-theorem row_zero_span_fg [Recursion R M A B q I] (hq : q ≠ 0) :
+omit [Nontrivial R] in
+/-- **Row 0 is finitely generated.** -/
+theorem row_zero_span_fg [DecidableEq M] [Recursion R M A B q I] :
     (Submodule.span R (Set.range (fun j : ℤ => I j 0))).FG := by
-  obtain ⟨s, _, hs⟩ := row_zero_fg_bound (R := R) (M := M) (A := A) (B := B) (q := q) (I := I) hq
+  obtain ⟨s, _, hs⟩ := row_zero_fg_bound (R := R) (M := M) (A := A) (B := B) (q := q) (I := I)
   exact ⟨s, hs⟩
 
-/-- **The whole `ℓ ≥ 0` lattice is finitely generated.**  Composing
-    `lattice_in_row_zero_span` (the 2-D → 1-D collapse) with `row_zero_span_fg`,
-    the submodule spanned by every `I_{m,ℓ}` with `ℓ ≥ 0` coincides with the
-    row-0 submodule and is therefore `Submodule.FG` (by `≤ max{A,B}`
-    generators). -/
-theorem lattice_span_fg [Recursion R M A B q I] (hq : q ≠ 0) :
+/-- **The whole `ℓ ≥ 0` lattice is finitely generated.** -/
+theorem lattice_span_fg [DecidableEq M] [Recursion R M A B q I] :
     (Submodule.span R (Set.range (fun p : ℤ × ℕ => I p.1 (p.2 : ℤ)))).FG := by
   have hEq : Submodule.span R (Set.range (fun p : ℤ × ℕ => I p.1 (p.2 : ℤ)))
       = Submodule.span R (Set.range (fun j : ℤ => I j 0)) := by
     apply le_antisymm
     · rw [Submodule.span_le]
       rintro y ⟨⟨m, n⟩, rfl⟩
-      exact lattice_in_row_zero_span (R := R) (M := M) (A := A) (B := B) (q := q) (I := I) hq m n
+      exact lattice_in_row_zero_span (R := R) (M := M) (A := A) (B := B) (q := q) (I := I) m n
     · rw [Submodule.span_le]
       rintro y ⟨j, rfl⟩
       exact Submodule.subset_span ⟨(j, 0), by simp⟩
   rw [hEq]
-  exact row_zero_span_fg (R := R) (M := M) (A := A) (B := B) (q := q) (I := I) hq
+  exact row_zero_span_fg (R := R) (M := M) (A := A) (B := B) (q := q) (I := I)
 
 end QOU.QBeta.StateIntegral

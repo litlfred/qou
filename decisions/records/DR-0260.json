@@ -1,0 +1,112 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0260",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "New MathlibExt files use the namespaces Mathlib itself would use (for example `MvPolynomial`, `PowerSeries`), never a `QOU.` prefix; existing MathlibExt declarations keep their…",
+  "decides": "How should part B handle MathlibExt declaration names?",
+  "statement": "New MathlibExt files use the namespaces Mathlib itself would use (for example `MvPolynomial`, `PowerSeries`), never a `QOU.` prefix; existing MathlibExt declarations keep their names for now and are renamed later, tracked as a QA item.",
+  "topics": [
+    "lean",
+    "beans",
+    "decision-cards",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A. Rule for new files only",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L287",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L287",
+      "quote": "A. Rule for new files only … add QA for later to do renames"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10383",
+      "url": "https://github.com/litlfred/qou/pull/10383"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-g48s"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-lwoj"
+    }
+  ],
+  "decidedAt": "2026-11-29",
+  "raisedAt": "2026-11-29",
+  "history": [
+    {
+      "at": "2026-11-29",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 287"
+    }
+  ],
+  "summary": "New MathlibExt files use the namespaces Mathlib itself would use (for example `MvPolynomial`, `PowerSeries`), never a `QOU.` prefix; existing MathlibExt declarations keep their…",
+  "createdAt": "2026-11-29",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L287",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10383",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

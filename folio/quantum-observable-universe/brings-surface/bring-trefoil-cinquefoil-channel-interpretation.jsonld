@@ -16,9 +16,14 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bring-trefoil-cinquefoil-channel",
     "papers/quantum-observable-universe/blocks/rem-color-tube-cubic",
-    "papers/quantum-observable-universe/blocks/def-hyperelliptic-quintic"
+    "papers/quantum-observable-universe/blocks/def-hyperelliptic-quintic",
+    "papers/quantum-observable-universe/blocks/prop-lagrange-resolvent-transform",
+    "papers/quantum-observable-universe/blocks/prop-x5-z5-automorphism"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-bring-trefoil-cinquefoil-channel",
+  "cites": [
+    "references/washington1997"
+  ],
   "tags": [
     "brings-surface",
     "trefoil",

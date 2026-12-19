@@ -3,10 +3,10 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:knot-operator-selection",
   lean: { ref: "qou:QOU.Archimedean.KnotOperatorSelection.knot_operator_selection_iii", validation: "not_checked" },
-  title: "Knot operator selection via Frobenius dual",
+  title: "Knot operator selection via Frobenius dual (the demand–supply pairing)",
   uses: ["prop:rj-canonical-inner-product", "def:breit-wheeler-pair-production"],
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration knot_operator_selection is a proposition naming the conjunction of the four claims over free data and is not proved; none of the spectral decomposition, channel sum, Frobenius non-degeneracy or minimum-action selection is formalised for H_r(q)." },
+    { kind: "status", date: "2026-12-11", body: "Narrowed to the former part (iii), which `knot_operator_selection_iii` proves for every real $q$ (result-completeness standing rule 4). The former parts (i) and (ii), the channel decomposition and the multi-channel action, have no Lean and are in `rem:knot-operator-selection-multichannel`; part (i) is restated there with the quantum dimension in the trace, where it belongs (with $\\Phi_\\lambda = e_\\lambda \\Phi e_\\lambda$ and $\\sum_\\lambda e_\\lambda = 1$, $\\Phi = \\sum_\\lambda d_\\lambda \\Phi_\\lambda$ fails for $\\Phi = 1$). The basis is named by its words, as in the Lean." },
     {
       kind: "caveat",
       date: "2026-09-14",

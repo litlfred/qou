@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gram-inverse-active-pairing-under-stationarity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gram-inverse-active-pairing-under-stationarity",
+  "kind": "proposition",
+  "title": "Under stationarity, the primal pairing is the Gram-inverse pairing of the active shadow prices",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-confinement-operator-selection"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gram-inverse-active-pairing-under-stationarity"
+  ],
+  "cites": [
+    "references/bertsimas1997"
+  ],
+  "tags": [
+    "frobenius-pairing",
+    "gram-matrix",
+    "lp-duality",
+    "shadow-price",
+    "stationarity"
+  ],
+  "leanRef": "qou:QOU.ParticleInteractions.confinement_frobenius_reciprocity",
+  "text": "gram-inverse-active-pairing-under-stationarity.md",
+  "provenance": "authored"
+}

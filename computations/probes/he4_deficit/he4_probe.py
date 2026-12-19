@@ -15,6 +15,10 @@ from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator as 
 from coulomb_energy import coulomb_energy_mev
 from nuclear_shell_term import ShellTerm
 from qou_substrate.witness import WitnessBuilder
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 q = q_at(30); nuc = borromean_mass_prediction(q, 1, 0)
 ev = T(q, mp.mpf(str(M_E_MEV)), nuc["m_p_pred_MeV"], max_a=430)
@@ -62,7 +66,7 @@ def solve(f, lo, hi):
     return x
 
 out = {}
-nuclei = {"2H": (1, 1), "3H": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+nuclei = {_lab: _nuclide(_lab).zn for _lab in ("2H", "3H", "3He", "4He")}
 dec = {}
 for name, (z, n) in nuclei.items():
     p = pieces(z, n); B0, pre, C = total(z, n)

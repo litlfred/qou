@@ -71,6 +71,13 @@ build the tables; no float64.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import os
 import sys
@@ -417,9 +424,7 @@ _out = {
         "FAILED — see checks.",
 }
 _path = os.path.join(_HERE, "rev-edge-relaxation-window.witness.json")
-with open(_path, "w") as _fh:
-    json.dump(_out, _fh, indent=1)
-    _fh.write("\n")
+atomic_write_json(_path, _out, indent=1, ensure_ascii=True)
 print(f"wrote {_path}")
 print(f"{sum(c[1] for c in CHECKS)}/{len(CHECKS)} checks pass")
 sys.exit(0 if _ok else 1)

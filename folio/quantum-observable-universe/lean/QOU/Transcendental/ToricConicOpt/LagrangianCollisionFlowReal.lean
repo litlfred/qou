@@ -17,8 +17,6 @@ set_option linter.dupNamespace false
 
 namespace QOU.Optimization.LagrangianCollisionFlow
 
-open Matrix
-
 variable {ι : Type*} [Fintype ι] [Nonempty ι] {m : ℕ}
 
 omit [Fintype ι] [Nonempty ι] in
