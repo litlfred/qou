@@ -23,7 +23,7 @@ Issue #7912.
 
 namespace QOU.Knot.FigureEightVolume
 
-open QOU.Mass.QuantumSl2 (qint zpowOf)
+open QOU.Mass.QuantumSl2 (zpowOf)
 open QOU.Mass.QuantumSl2.Alg
 
 section Closure

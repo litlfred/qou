@@ -47,6 +47,21 @@ export default chapter({
         "photon-wavefront-example",
       ],
     }),
+    // Moved from brings-surface (reorg step 5b, Carl 2026-12-18 21:29Z).
+    section({
+      title: "Two-photon Hecke normal-form channels and colour content",
+      label: "sec:two-photon-hecke-colour-channels",
+      blocks: [
+        "two-photon-hecke-colour-channels-intro",
+        "trivial-knot-photon-interpretation-table5-data",
+        "knot-basis-color-content",
+        "trivial-knot-photon-interpretation",
+        "trivial-knot-photon-interpretation-table4-data",
+        "trivial-knot-photon-interpretation-table3-data",
+        "trivial-knot-photon-interpretation-table2-data",
+        "trivial-knot-photon-interpretation-table1-data",
+      ],
+    }),
     section({
       title: "Pilot waves",
       label: "sec:particles-defined-pilot-waves",

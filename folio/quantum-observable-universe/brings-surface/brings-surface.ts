@@ -302,20 +302,6 @@ export default chapter({
       ],
     }),
     section({
-      title: "Two-photon Hecke normal-form channels and colour content",
-      label: "sec:two-photon-hecke-colour-channels",
-      blocks: [
-        "two-photon-hecke-colour-channels-intro",
-        "trivial-knot-photon-interpretation-table5-data",
-        "knot-basis-color-content",
-        "trivial-knot-photon-interpretation",
-        "trivial-knot-photon-interpretation-table4-data",
-        "trivial-knot-photon-interpretation-table3-data",
-        "trivial-knot-photon-interpretation-table2-data",
-        "trivial-knot-photon-interpretation-table1-data",
-      ],
-    }),
-    section({
       title: "Bring fibres, the inter-nucleon channel, and charge conjugation",
       label: "sec:bring-fibres-charge-conjugation",
       renamedFrom: ["sec:brings-surface-orphan-reconnect"],
