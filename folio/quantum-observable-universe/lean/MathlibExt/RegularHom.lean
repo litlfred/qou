@@ -34,17 +34,23 @@ open Representation Module
 
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
 
-/-- The regular representation of `G` on `G →₀ k`, i.e. `Representation.ofMulAction`
-applied to `G` acting on itself. -/
-noncomputable abbrev regular (k G : Type*) [CommSemiring k] [Monoid G] :
-    Representation k G (G →₀ k) :=
-  ofMulAction k G G
+/-- The regular representation of `G` on `G →₀ k`: `g` moves the basis vector at `h` to the
+basis vector at `g * h`. (Mathlib's `Representation.ofMulAction` now lands in
+`MonoidAlgebra k G`, which is no longer the same type as `G →₀ k`.) -/
+noncomputable def regular (k G : Type*) [CommSemiring k] [Monoid G] :
+    Representation k G (G →₀ k) where
+  toFun g := Finsupp.lmapDomain k k (g * ·)
+  map_one' := by
+    refine Finsupp.lhom_ext' fun h => LinearMap.ext_ring ?_
+    simp
+  map_mul' g g' := by
+    refine Finsupp.lhom_ext' fun h => LinearMap.ext_ring ?_
+    simp [mul_assoc]
 
 /-- `ρ_reg g` sends the basis vector at `h` to the basis vector at `g * h`. -/
 @[simp] theorem regular_single (g h : G) (c : k) :
     regular k G g (Finsupp.single h c) = Finsupp.single (g * h) c := by
-  classical
-  simp [ofMulAction_single]
+  simp [regular]
 
 /-- Evaluation of an equivariant map at the identity basis vector. -/
 noncomputable def evalOne (ρ : Representation k G V) :

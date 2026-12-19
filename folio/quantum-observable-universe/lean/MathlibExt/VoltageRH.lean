@@ -42,13 +42,12 @@ noncomputable def branch (j : Tag) : List ℕ :=
 /-- All branch contributions. -/
 noncomputable def branches : List ℕ := s.branch .P ++ s.branch .T ++ s.branch .M
 
-omit [DecidableEq E] in
 theorem branch_sum (j : Tag) :
     ((s.branch j).sum : ℚ) =
       Fintype.card G * numCycles (s.base j) - numCycles (s.lift j) := by
-  classical
   rw [lift, numCycles_liftPerm, branch]
   have hn : (Fintype.card G : ℚ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
+  have hn' : (Nat.card G : ℚ) ≠ 0 := by rw [Nat.card_eq_fintype_card]; exact hn
   rw [Finset.sum_map_toList, Nat.cast_sum]
   rw [Finset.sum_congr rfl (g := fun q : Quotient (Perm.SameCycle.setoid (s.base j)) =>
       (Fintype.card G : ℚ) - Fintype.card G * (1 / orderOf (mon (s.base j) (s.vol j) q.out)))
@@ -60,7 +59,11 @@ theorem branch_sum (j : Tag) :
       ring)]
   rw [Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ,
     nsmul_eq_mul, numCycles, Nat.card_eq_fintype_card]
-  ring
+  simp only [Fintype.card_eq_nat_card]
+  ring_nf
+  rw [sub_right_inj, mul_right_inj' hn']
+  exact Finset.sum_congr (congrArg (fun i => @Finset.univ _ i) (Subsingleton.elim _ _))
+    (fun _ _ => rfl)
 
 /-- **Riemann–Hurwitz for voltage lifts.** -/
 theorem rh (g h : ℕ)
