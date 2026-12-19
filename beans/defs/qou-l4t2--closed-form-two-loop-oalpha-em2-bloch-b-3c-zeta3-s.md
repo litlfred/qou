@@ -140,3 +140,6 @@ Note: PR #14088 (no_second_order_germ_log) is still OPEN, not merged, as of 2026
 
 ## R3-B routing 2026-12-15
 Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/keystone-handoff.md.
+
+## 2026-12-19 — lattice zero-mode check preregistered (thread "Settle N28 literature claims")
+For the owner of PR 14088: this is a narrow check of one premise your audit marks untested (addendum 2, "Lattice"). Does the KMS-shifted plane Bose sum still give 2πΔ_B₃ when E = w|p| is replaced by a lattice symbol? Three symbols are tested: naive sin (4 doublers), Wilson r = 1, and the corpus root-weighted hopping (gapped, h/√2). Hypotheses: L1 doubling ratio 4; L2 Wilson ratio 1, with rate; L3 the no-second-order-germ obstruction survives at fixed spacing; L4 root bulk reported. No measured value, no selection. The preregistration is committed locally (7384bb819) and a patch is in /mnt/project-files/qou-l4t2-lattice-zero-mode/patches/. It goes into a PR after PR 15911 merges. This does not touch H-rate/H-fact or Bose statistics, and does not duplicate your thread.
