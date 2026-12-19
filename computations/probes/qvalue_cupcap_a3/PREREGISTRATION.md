@@ -50,3 +50,24 @@ reported as the strong-part Q, with the gap to the measured Q stated, not filled
   under 0.02 MeV.
 
 No outcome is tuned. Failed forecasts are reported as found. Arithmetic: mpmath, 60 digits.
+
+## Amendment 1 (2026-12-19, owner card 12:09Z "Derive A=3 Coulomb first"), before the Q run
+
+Corpus check, read from existing functions (no new derivation): two corpus Coulomb bases give
+a value at A = 3, and the readout reports both; neither is chosen.
+
+- **Site sum** (Conditional basis, ruling 2026-12-07): `Z(Z−1) S(A)/(A(A−1))` on the FCC ball,
+  NN spacing (3/2)λ̄_π, Yukawa-smeared charges of range λ̄_π/2
+  (`coulomb_lattice_strand_sum/lattice_strand_sum_probe.py`). At A = 3 the three sites are an
+  equilateral triangle, the same K₃ as the bond graph. Read: E_C(³He) = 0.5945 MeV.
+- **Production q₀²** (`coulomb_energy.coulomb_energy_mev`): E_C(³He) = 0.7696 MeV.
+
+Readout becomes Q_model = (m_n − m_p − m_e) + B_s(³He) − B_s(³H) − E_C(³He) (E_C(³H) = 0).
+
+Symmetry term: ³H and ³He both have |N − Z| = 1, so an isospin term in (N − Z)²/A (PR 15710)
+is equal on both sides and cancels in Q. The bondL pp ≠ nn split of PR 15925 (0.7653 MeV) uses
+the superseded single-crossing letters (rulings 2026-11-21, 2026-11-30) and is not added; adding
+it with a Coulomb term would count the mirror split twice.
+
+**P4 (forecast).** Site sum: Q_model ≈ Δm + 0.025 − 0.594; production: ≈ Δm + 0.025 − 0.770.
+Neither is expected to match 0.0186 MeV to better than the CSB size (≈ 0.07 MeV, literature).
