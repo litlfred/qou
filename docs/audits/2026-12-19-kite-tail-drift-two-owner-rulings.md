@@ -48,9 +48,12 @@ depends on it: the witness is `auditOnly`, and no content block's `.ts` cites it
 The corpus claim it once supported is stated correctly for D in
 `prop:full-pole-structure-mass-trace`.
 
-## Not done (owner decision)
-What happens to the producer and its witness is an owner call, because it
-changes compute. The options are: retire both to fsh-guts as the C-era record;
-rescope the producer to D (kite factor `u^4+1`, assert the content block's
-`(u^4+1)^{3A−1}`); or keep it labelled as convention-C history. No producer or
-witness is changed here.
+## Owner decision and the rescope
+The owner chose to rescope the producer to convention D (card tap 2026-12-19
+15:18:52Z; row in `docs/coordination/owner-rulings.md`). The producer now
+uses the kite factor `u^4+1` and asserts, on the un-reduced form, that each
+atom's denominator is `c·u^e·(u^4+1)^(3A−1)` with `c` a positive integer.
+The reduced form is recorded as data only. PR #545's prefactor and shift
+assertions are dropped. Regenerated witness: 6 of 6 assertions pass
+(proton `4u^18(u^4+1)^2`, neutron `4u^18(u^4+1)^2`, deuteron
+`192u^46(u^4+1)^5`).
