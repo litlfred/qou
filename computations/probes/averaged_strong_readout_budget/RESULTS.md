@@ -148,3 +148,27 @@ Mean |B - AME| / AME with shell term (same formula as Addendum 3; signed mean in
   so this is not a bound.
 - Scope unchanged: wiring a theorem-backed readout (Lean `sup'_powersetCard_compl_symm`) needs the
   proved maximum, which the program gives only up to Z=43 in 300 s.
+
+## Addendum 6 result (boundary share vs shortfall): NOT SUPPORTED
+
+Script `boundary_share_probe.py`, witness `boundary-share.witness.json`. Both arms fail conditions (i)
+and (ii) of the preregistered test. Condition (iii) passes, but only against the total control, because
+S_bulk = 0 for Z=8 N=12, which leaves CV(k_bulk) undefined. That case was not foreseen in the
+preregistration and is reported as undefined, not counted as a pass for the bulk.
+
+| arm | dB <= 0 | CV(k_surf) | CV(k_total) | CV(dB/A^(2/3)) | Pearson(sigma, error) |
+|---|---|---|---|---|---|
+| P (production) | 5 of 28 | 0.80 | 0.85 | 0.77 | -0.89 |
+| G (swap ground state) | 7 of 28 | 0.96 | 0.98 | 0.97 | -0.86 |
+
+- The surface share sigma runs from 1.00 (A=20) down to 0.65 (A=290), so it falls with A. The strong
+  sigma-error correlation therefore only restates that the error falls with A. It is not evidence for
+  the surface reading.
+- The missing energy does not have a surface shape. In arm G, dB rises from 7 MeV (A=20) to a band of
+  about 30 to 67 MeV for A = 40 to 200, crosses zero near A = 230, and reaches -62 MeV at A = 290 (too much
+  binding). With the integer-program values (Addendum 4), the heavy readout rises by up to 21 MeV more, so
+  that overshoot only grows.
+- Reading (not tested here): two pieces are mixed. A roughly A-independent shortfall of about 50 MeV in
+  the middle, and a heavy-side overshoot that grows with A and Z. The heavy trend is in the direction a
+  Coulomb or shell term that is too weak at large Z would give. Scope (a): this rejects the one surface
+  definition of Addendum 6 and does not exclude boundary effects defined another way.
