@@ -2,11 +2,11 @@
 # qou-4f8t
 $schema: bean/1.0.0
 title: Pre-register the gamma-gamma pair-creation / two-nucleon tower vertex (owner ask 2026-10-11, undelivered)
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-11-14T07:02:23Z
-updated_at: 2026-12-01T14:59:48Z
+updated_at: 2026-12-19T13:46:51Z
 parent: qou-10v9
 ---
 
@@ -68,3 +68,7 @@ On six strands, V-words of length ≤ 6 (V_i = σ_iσ_{i+1}⁻¹, i=0..3): 5460 
 For the 58 six-strand survivors, χ_μ(E_{6→m}(W)) ≥ 0 at every level m=3..6 at q₀, but every survivor has some level character changing sign on (1,2) (first root q ≈ 1.372). The H₃ residue is the V³ core up to scalars 1 + O(h²): V₀³ exact, V₂³ = V₃³ residue, disjoint products factor as c(q)·V₀³ with c(q₀)=0.99856; V₁³ not proportional but within 0.6 %. So the six-strand level supplies no order-2 factor; the Q_β magnitude gap (F ≈ 2.4 on V³) stays open. Scope (a). Audit: docs/audits/2026-11-27-cds1-six-strand-h3-residue.md.
 
 Progress update (post-merge): Pre-registered H12->H6->H3 gamma-gamma two-nucleon tower vertex & CommRing Lean proof landed in PR #10272 (afe65749ec8); u/d quark-parity & beta-scale items remain open.
+
+## 2026-12-19 — claimed; flavour-sector preregistration
+
+The parity-letter open item is superseded by the 2026-12-03 and 2026-12-18 rulings (flavour = strand weight, K = q^(−2T₃)). Preregistered the ladder read in the q-permutation (weight) sectors for one and two nucleons, H1–H4, before any run: docs/audits/2026-12-19-qou-4f8t-flavour-sector-tower-preregistration.md (PR litlfred/qou#15911, commit f0b42b212). No target, no selection.
