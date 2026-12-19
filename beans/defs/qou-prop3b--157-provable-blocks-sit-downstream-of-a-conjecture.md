@@ -529,3 +529,7 @@ Fix options, which are owner calls (content and Lean):
 2. Teach the audit that a named choice (intro-named-choices N-number) is a stated premise, not an open conjecture, and report its cone separately.
 3. Leave it as it is.
 No change made.
+
+## 2026-12-19 note: N46 carrier class added (PR 15808)
+
+Owner "Yes, add the carrier class". class FibrePolynomialGrowth (FibreRankGrowth.lean) and QOU.su2_emergence_of_fibrePolynomialGrowth; lean.refs repointed. Propagation audit: violators 305 -> 182, conditional-on-class 10 -> 49, item-2 candidates 23 -> 107. Remaining 182 trace to other unclassed conjectures.

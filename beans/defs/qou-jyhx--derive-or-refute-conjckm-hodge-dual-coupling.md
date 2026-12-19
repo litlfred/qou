@@ -20,3 +20,7 @@ Tracking bean for conj:ckm-hodge-dual-coupling (folio/quantum-observable-univers
 ## Done when
 
 A Bring reason for the up/down coupling to differ by the Hodge star is proved (narrative + Lean, no sorry), or a sharp no-go is proved, or the owner retires the premise to fsh-guts. A proof would derive the phase w12 = i a_u (and w23 = i c_u) of conj:common-scale-skew-cayley-ckm-texture from Bring data.
+
+## 2026-12-19 note (PR 15808)
+
+Cross-link from qou-juqp: the double transposition (colour transposition × weak-strand swap) normalises C5 and acts by -1 on the lines; swapping the weak strands and reversing orientation both send the coupling line d to -d, so together they fix it, consistent with κ = sign(J)·sign(Y) being orientation-invariant. Audit docs/audits/2026-12-19-ckm-coupling-line-stabiliser.md. No change to the open steps here.
