@@ -108,3 +108,6 @@ In-progress only through an untouched batch PR / no live branch (applicability r
 Claimed by W3 claude/eightfold-casimir-gmo-fano-drain-2026-12-16 (session_92bff8c9-777d-458a-a380-8dd5bf5cc0f3).
 
 - 2026-12-16T13:03:11Z (`origin/main @ a9de20830d58`): Closed via PR #15173 (`CrossingEnergySecondOrderDiscriminator.lean` + 85-dps witness): proved zero-fit `q`-Chebyshev second-order decuplet GMO discriminator (`M_Delta ~ 1230.9 MeV`) and scope-(a) meson `U(1)_A` audit.
+
+## 2026-12-19 — all four flavour orders (PR #15895, thread "Finish eightfold SU(3) and GMO")
+`QOU/EightfoldWay/MurphyOctetMiddleOrders.lean` (T2, sorry-free) adds the orders u<s<d, d<s<u (isospin = the non-simple root sl₂ of U_q(sl₃)) and s<u<d. Proved: in every order the orientation alone fixes the Λ–Σ⁰ order (`lambda_order_of_orientation`, `gmo_lock_fails_SUD`); the lock "GMO > 0 ↔ Λ above Σ⁰" holds in u<d<s and d<s<u (reversed; forward only for q² < 2+√6) and fails in u<s<d and s<u<d. Magnitudes stay short in every cell: |GMO|/(Ξ−N) ≤ 0.0185 against 0.068 (≥ 3.7×). The ~6 % deviation still needs a derived second-order coefficient; no flavour order supplies it at first order. Audit: docs/audits/2026-12-19-gmo-middle-orders.md.
