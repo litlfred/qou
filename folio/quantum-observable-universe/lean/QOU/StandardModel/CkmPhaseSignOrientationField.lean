@@ -259,4 +259,39 @@ theorem plaquette_zero_on_bring_clebsches {R : Type*} [CommRing R] (r lam y ph :
   rw [plaquette_at_proportional_clebsches]
   ring
 
+/-! ## What breaks the equal hops (addendum 3, preregistered)
+
+The charge-`d` part of `W ⊗ W` is three-dimensional. In the `C₅` basis, with tensors
+`s₁ = f_{3d} ⊗ f_{3d}` (hop `1 → 2`) and `s₂ = f_{4d} ⊗ f_{2d} + f_{2d} ⊗ f_{4d}` (hop `2 → 3`),
+the `4` (Bring's cubic) is `s₁ + s₂`, the `5` is the vector of `Sym² W` orthogonal to it,
+`2 s₁ − s₂` (`five_orthogonal_to_four`: norms `|s₁|² = 1`, `|s₂|² = 2`), and the `3` or `3'` is
+antisymmetric and has no `1 → 2` hop. So the hop pairs are `4 : (1, 1)`, `5 : (2, −1)`,
+`3, 3' : (0, 1)`, and a coupling `4 + t·5` has hops `(1 + 2t, 1 − t)`.
+
+Sector scalars (hypercharge, the weak-doublet weight `q^{±1}`, a conjugate Higgs) multiply both hops
+of a sector by one number, so they keep `c^u ∝ y^d` and `J = 0`
+(`plaquette_zero_on_bring_clebsches`). What breaks the equal hops is a difference in `5`-content:
+`A` is `3 λ μ (t_u − t_d)` (`kappa_A_of_five_content`). -/
+
+/-- The `5` hop vector `(2, −1)` is orthogonal to the `4` hop vector `(1, 1)` for the norms
+`|s₁|² = 1`, `|s₂|² = 2`. -/
+theorem five_orthogonal_to_four : (2 : ℤ) * 1 * 1 + (-1) * 1 * 2 = 0 := by
+  norm_num
+
+/-- **`A` measures the difference in `5`-content.** Up hops `λ (1 + 2t_u, 1 − t_u)`, down hops
+`μ (1 + 2t_d, 1 − t_d)`. -/
+theorem kappa_A_of_five_content {R : Type*} [CommRing R] (lam mu tu td : R) :
+    (lam * (1 + 2 * tu)) * (mu * (1 - td)) - (lam * (1 - tu)) * (mu * (1 + 2 * td)) =
+      3 * lam * mu * (tu - td) := by
+  ring
+
+/-- **Integer witnesses: up in `5`, down in `4` gives a non-zero plaquette.** Up Clebsches
+`λ (2, −1)`, down hops `μ (1, 1)`, `r = φ = 1`: at `(λ, μ) = (2, 1)` the plaquette is `172368`,
+at `(2, 2)` it is `−15458688`. Away from small hops the sign also depends on the magnitudes. -/
+theorem plaquette_five_vs_four_int :
+    jarlskogPlaquette1122 (ckmTwoSectorNumer (R := ℤ) ⟨0, 4⟩ ⟨0, -2⟩ ⟨1, 0⟩ ⟨1, 0⟩) = 172368 ∧
+    jarlskogPlaquette1122 (ckmTwoSectorNumer (R := ℤ) ⟨0, 4⟩ ⟨0, -2⟩ ⟨2, 0⟩ ⟨2, 0⟩) =
+      -15458688 := by
+  constructor <;> rfl
+
 end QOU.StandardModel.CkmPhaseSignOrientationField

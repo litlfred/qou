@@ -118,3 +118,50 @@ not contain Bring's point. A non-zero CKM phase needs a second ingredient: diffe
 the two sectors (for example a different coupling line, or a second coupling beyond the cubic), or
 hops that are not single Clebsch entries. Which one, if any, is open. No block or number changes in
 this PR; whether to amend the block's "Zariski-open" sentence is an owner call.
+
+## Addendum 3: what could break the equal hops (preregistered, commit 3d0b481db)
+
+Literature first. In modular flavour models the Yukawas are modular forms, multiplets of a finite
+modular group \cite{feruglio2017-modular-neutrinos}. For level 5 (`Γ₅ ≅ A₅`) the 11 weight-2 forms
+are two triplets and a quintet, `3 + 3' + 5` \cite{novichkov-penedo-petcov-titov2019-modular-a5}:
+no `4` at the lowest weight, so Bring's cubic is not a weight-2 Yukawa. The representation a
+coupling carries depends on the weights of the fields, which can differ between the two sectors.
+
+What the corpus already tells up from down:
+
+| | difference | breaks equal hops? |
+|---|---|---|
+| U1 | hypercharge `s_u = 4`, `s_d = −2` (`heavy-quark-pendleton-ross-georgi-jarlskog`) | no: one scalar per sector |
+| U2 | weak-doublet weight `q^{±1}` (`quark-word-mass-determinant`; up and down share the word) | no: one scalar per sector |
+| U3 | Higgs versus conjugate Higgs (spurion charge `d` versus `−d`) | no: the `4` hops stay equal |
+| U4 | the coupling's `A₅` representation (`4`, `5`, `3` or `3'`) | yes, when the `5`-content differs |
+
+U1–U3 multiply a sector's hops by one number, so `c^u ∝ y^d` and `J = 0` by
+`plaquette_zero_on_bring_clebsches`. For U4, the charge-`d` part of `W ⊗ W` is three-dimensional.
+The hop pairs are `4 : (1, 1)`, `5 : (2, −1)` (orthogonal to the `4` in `Sym² W`,
+`five_orthogonal_to_four`) and `3, 3' : (0, 1)` (antisymmetric, no `1 → 2` hop). These were checked
+at 40 digits with character projectors in
+`computations/probes/ckm_cp_sign_fixer/a5_charge_d_hops.py`. A coupling `4 + t·5` has hops
+`(1 + 2t, 1 − t)`, and `A = 3 λ μ (t_u − t_d)` (`kappa_A_of_five_content`). The plaquette is
+non-zero for up in `5` and down in `4`: `172368` and `−15458688` at two integer points
+(`plaquette_five_vs_four_int`). Its sign depends on the magnitudes away from small hops.
+
+Narrowing: the second ingredient must be a difference in `5`-content between the two sectors'
+couplings (equivalently, in the modular reading, different representations from different
+weights). Nothing in the corpus supplies it yet. At small hops the sign of `J` is then
+`sign(r λ)·sign(t_u − t_d)·sign(B)`; `κ` follows once `t_u − t_d` is fixed.
+
+## Owner questions
+
+1. **Amend the "Zariski-open" sentence of `ckm-hodge-dual-coupling`?** The block says the
+   non-vanishing of the Jarlskog invariant holds on a Zariski-open set. Addendum 2 shows Bring's
+   own Clebsch lies outside it: with the premises as written, `J_CKM = 0` exactly.
+   - Means: the sentence would add that on Bring's unique `A₅` Clebsch (the cubic) the invariant
+     vanishes, and that a non-zero phase needs couplings with different `5`-content in the two
+     sectors.
+   - Costs: one sentence in one block, plus its `.ts` `uses`/`cites`.
+   - Risks: none to numbers; it states a negative the Lean already proves.
+   - Commits to: reading hops as single-Clebsch entries of the unique `A₅` coupling (the choice
+     stated in addendum 2).
+   - Default if unanswered: the block stays as it is, and this audit carries the result.
+   - Recommendation (judgement): amend, so the block does not imply CP violation on Bring's point.
