@@ -1,0 +1,1571 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1303.1856v6",
+ "source": {
+  "file": "1303.1856v6.pdf",
+  "sha256": "f1b94683051164c14cd2f3151cb97599578e7dc4dc64ddb69d0de2198b2c5e81",
+  "bytes": 1002535,
+  "pages": 93,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-12-19T03:50:36Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1303.1856",
+   "version": "6",
+   "primary_class": "math.NT",
+   "stamp_date": "25 Oct 2013"
+  },
+  "doi": null,
+  "title": "EULER\u2019S CONSTANT: EULER\u2019S WORK AND MODERN DEVELOPMENTS",
+  "authors_raw": "JEFFREY C. LAGARIAS",
+  "title_lines": [
+   "EULER\u2019S CONSTANT: EULER\u2019S WORK AND MODERN",
+   "DEVELOPMENTS"
+  ],
+  "abstract": "This paper has two parts. The \ufb01rst part surveys Euler\u2019s work o n the con- stant \u03b3 = 0 .57721... bearing his name, together with some of his related work on th e gamma function, values of the zeta function, and divergent s eries. The second part describes various mathematical developments involving Eu ler\u2019s constant, as well as another constant, the Euler-Gompertz constant. These deve lopments include connec- tions with arithmetic functions and the Riemann hypothesis , and with sieve methods, random permutations, and random matrix products. It also in cludes recent results on Diophantine approximation and transcendence related to Eu ler\u2019s constant.",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.08",
+   "CreationDate": "D:20131027213204-04'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "EULER\u2019S CONSTANT: EULER\u2019S WORK AND MODERN DEVELOPMENTS",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "EULER\u2019S CONSTANT: EULER\u2019S WORK AND MODERN DEVELOPMENTS",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 2,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 1,
+   "title": "Euler's work",
+   "page": 4,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "Background",
+   "page": 4,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "Harmonic series and Euler's constant",
+   "page": 5,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 2,
+   "title": "The gamma function",
+   "page": 11,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "11"
+  },
+  {
+   "level": 2,
+   "title": "Zeta values",
+   "page": 13,
+   "source": "outline",
+   "number": "2.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 2,
+   "title": "Summing divergent series: the Euler-Gompertz constant",
+   "page": 22,
+   "source": "outline",
+   "number": "2.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "22"
+  },
+  {
+   "level": 2,
+   "title": "Euler-Mascheroni constant; Euler's approach to research",
+   "page": 27,
+   "source": "outline",
+   "number": "2.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "27"
+  },
+  {
+   "level": 1,
+   "title": "Mathematical Developments",
+   "page": 28,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "28"
+  },
+  {
+   "level": 2,
+   "title": "Euler's constant and the gamma function",
+   "page": 28,
+   "source": "outline",
+   "number": "3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "28"
+  },
+  {
+   "level": 2,
+   "title": "Euler's constant and the zeta function",
+   "page": 32,
+   "source": "outline",
+   "number": "3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "32"
+  },
+  {
+   "level": 2,
+   "title": "Euler's constant and prime numbers",
+   "page": 35,
+   "source": "outline",
+   "number": "3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "35"
+  },
+  {
+   "level": 2,
+   "title": "Euler's constant and arithmetic functions",
+   "page": 36,
+   "source": "outline",
+   "number": "3.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "36"
+  },
+  {
+   "level": 2,
+   "title": "Euler's constant and sieve methods: the Dickman function",
+   "page": 39,
+   "source": "outline",
+   "number": "3.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "39"
+  },
+  {
+   "level": 2,
+   "title": "Euler's constant and sieve methods: the Buchstab function",
+   "page": 42,
+   "source": "outline",
+   "number": "3.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "42"
+  },
+  {
+   "level": 2,
+   "title": "Euler's constant and the Riemann hypothesis",
+   "page": 44,
+   "source": "outline",
+   "number": "3.7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "44"
+  },
+  {
+   "level": 2,
+   "title": "Generalized Euler constants and the Riemann hypothesis",
+   "page": 46,
+   "source": "outline",
+   "number": "3.8",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "46"
+  },
+  {
+   "level": 2,
+   "title": "Euler's constant and extreme values of (1+it) and L(1, -d)",
+   "page": 48,
+   "source": "outline",
+   "number": "3.9",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "48"
+  },
+  {
+   "level": 2,
+   "title": "Euler's constant and random permutations: cycle structure",
+   "page": 51,
+   "source": "outline",
+   "number": "3.10",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "51"
+  },
+  {
+   "level": 2,
+   "title": "Euler's constant and random permutations: shortest cycle",
+   "page": 56,
+   "source": "outline",
+   "number": "3.11",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "56"
+  },
+  {
+   "level": 2,
+   "title": "Euler's constant and random finite functions",
+   "page": 59,
+   "source": "outline",
+   "number": "3.12",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "59"
+  },
+  {
+   "level": 2,
+   "title": "Euler's constant as a Lyapunov exponent",
+   "page": 60,
+   "source": "outline",
+   "number": "3.13",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "60"
+  },
+  {
+   "level": 2,
+   "title": "Euler's constant and periods",
+   "page": 63,
+   "source": "outline",
+   "number": "3.14",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "63"
+  },
+  {
+   "level": 2,
+   "title": "Diophantine approximations to Euler's constant",
+   "page": 65,
+   "source": "outline",
+   "number": "3.15",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "65"
+  },
+  {
+   "level": 2,
+   "title": "Transcendence results related to Euler's constant",
+   "page": 73,
+   "source": "outline",
+   "number": "3.16",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "73"
+  },
+  {
+   "level": 1,
+   "title": "Concluding remarks",
+   "page": 77,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "77"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 81,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "81"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "table",
+   "number": "1",
+   "title": "Values for Stieltjes constants \u03b3n",
+   "page": 34,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "34"
+  },
+  {
+   "kind": "table",
+   "number": "2",
+   "title": "Approximants pn/qn and sn/qn to \u03b3 and \u03b4, with Dn = l.c.m.[1, 2, ..., n]",
+   "page": 72,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "72"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "26",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "27",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 28,
+   "label": "28",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 29,
+   "label": "29",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 30,
+   "label": "30",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 31,
+   "label": "31",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 32,
+   "label": "32",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 33,
+   "label": "33",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 34,
+   "label": "34",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 35,
+   "label": "35",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 36,
+   "label": "36",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 37,
+   "label": "37",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 38,
+   "label": "38",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 39,
+   "label": "39",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 40,
+   "label": "40",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 41,
+   "label": "41",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 42,
+   "label": "42",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 43,
+   "label": "43",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 44,
+   "label": "44",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 45,
+   "label": "45",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 46,
+   "label": "46",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 47,
+   "label": "47",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 48,
+   "label": "48",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 49,
+   "label": "49",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 50,
+   "label": "50",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 51,
+   "label": "51",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 52,
+   "label": "52",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 53,
+   "label": "53",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 54,
+   "label": "54",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 55,
+   "label": "55",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 56,
+   "label": "56",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 57,
+   "label": "57",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 58,
+   "label": "58",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 59,
+   "label": "59",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 60,
+   "label": "60",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 61,
+   "label": "61",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 62,
+   "label": "62",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 63,
+   "label": "63",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 64,
+   "label": "64",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 65,
+   "label": "65",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 66,
+   "label": "66",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 67,
+   "label": "67",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 68,
+   "label": "68",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 69,
+   "label": "69",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 70,
+   "label": "70",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 71,
+   "label": "71",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 72,
+   "label": "72",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 73,
+   "label": "73",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 74,
+   "label": "74",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 75,
+   "label": "75",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 76,
+   "label": "76",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 77,
+   "label": "77",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 78,
+   "label": "78",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 79,
+   "label": "79",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 80,
+   "label": "80",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 81,
+   "label": "81",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 82,
+   "label": "82",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 83,
+   "label": "83",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 84,
+   "label": "84",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 85,
+   "label": "85",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 86,
+   "label": "86",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 87,
+   "label": "87",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 88,
+   "label": "88",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 89,
+   "label": "89",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 90,
+   "label": "90",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 91,
+   "label": "91",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 92,
+   "label": "92",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 93,
+   "label": "93",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 2258,
+   "n_words": 349,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 4,
+   "n_chars": 5885,
+   "n_words": 1043,
+   "label_start": "2",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-001-2-eulers-work",
+   "number": "2",
+   "title": "Euler's work",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 4,
+   "n_chars": 2264,
+   "n_words": 370,
+   "label_start": "4",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-002-21-background",
+   "number": "2.1",
+   "title": "Background",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 5,
+   "n_chars": 2165,
+   "n_words": 395,
+   "label_start": "4",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-003-22-harmonic-series-and-eulers-constant",
+   "number": "2.2",
+   "title": "Harmonic series and Euler's constant",
+   "level": 2,
+   "page_start": 5,
+   "page_end": 11,
+   "n_chars": 13815,
+   "n_words": 2859,
+   "label_start": "5",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-004-23-the-gamma-function",
+   "number": "2.3",
+   "title": "The gamma function",
+   "level": 2,
+   "page_start": 11,
+   "page_end": 13,
+   "n_chars": 4767,
+   "n_words": 994,
+   "label_start": "11",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-005-24-zeta-values",
+   "number": "2.4",
+   "title": "Zeta values",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 22,
+   "n_chars": 23637,
+   "n_words": 5033,
+   "label_start": "13",
+   "label_end": "22"
+  },
+  {
+   "id": "sec-006-25-summing-divergent-series-the-euler-gompertz-c",
+   "number": "2.5",
+   "title": "Summing divergent series: the Euler-Gompertz constant",
+   "level": 2,
+   "page_start": 22,
+   "page_end": 27,
+   "n_chars": 13269,
+   "n_words": 2474,
+   "label_start": "22",
+   "label_end": "27"
+  },
+  {
+   "id": "sec-007-26-euler-mascheroni-constant-eulers-approach-to",
+   "number": "2.6",
+   "title": "Euler-Mascheroni constant; Euler's approach to research",
+   "level": 2,
+   "page_start": 27,
+   "page_end": 28,
+   "n_chars": 2341,
+   "n_words": 406,
+   "label_start": "27",
+   "label_end": "28"
+  },
+  {
+   "id": "sec-008-31-eulers-constant-and-the-gamma-function",
+   "number": "3.1",
+   "title": "Euler's constant and the gamma function",
+   "level": 2,
+   "page_start": 28,
+   "page_end": 28,
+   "n_chars": 1444,
+   "n_words": 254,
+   "label_start": "28",
+   "label_end": "28"
+  },
+  {
+   "id": "sec-009-3-mathematical-developments",
+   "number": "3",
+   "title": "Mathematical Developments",
+   "level": 1,
+   "page_start": 28,
+   "page_end": 32,
+   "n_chars": 9175,
+   "n_words": 1804,
+   "label_start": "28",
+   "label_end": "32"
+  },
+  {
+   "id": "sec-010-32-eulers-constant-and-the-zeta-function",
+   "number": "3.2",
+   "title": "Euler's constant and the zeta function",
+   "level": 2,
+   "page_start": 32,
+   "page_end": 35,
+   "n_chars": 7557,
+   "n_words": 1426,
+   "label_start": "32",
+   "label_end": "35"
+  },
+  {
+   "id": "sec-011-33-eulers-constant-and-prime-numbers",
+   "number": "3.3",
+   "title": "Euler's constant and prime numbers",
+   "level": 2,
+   "page_start": 35,
+   "page_end": 36,
+   "n_chars": 3453,
+   "n_words": 668,
+   "label_start": "35",
+   "label_end": "36"
+  },
+  {
+   "id": "sec-012-34-eulers-constant-and-arithmetic-functions",
+   "number": "3.4",
+   "title": "Euler's constant and arithmetic functions",
+   "level": 2,
+   "page_start": 36,
+   "page_end": 39,
+   "n_chars": 6364,
+   "n_words": 1183,
+   "label_start": "36",
+   "label_end": "39"
+  },
+  {
+   "id": "sec-013-35-eulers-constant-and-sieve-methods-the-dickman",
+   "number": "3.5",
+   "title": "Euler's constant and sieve methods: the Dickman function",
+   "level": 2,
+   "page_start": 39,
+   "page_end": 42,
+   "n_chars": 6122,
+   "n_words": 1164,
+   "label_start": "39",
+   "label_end": "42"
+  },
+  {
+   "id": "sec-014-36-eulers-constant-and-sieve-methods-the-buchsta",
+   "number": "3.6",
+   "title": "Euler's constant and sieve methods: the Buchstab function",
+   "level": 2,
+   "page_start": 42,
+   "page_end": 44,
+   "n_chars": 4605,
+   "n_words": 867,
+   "label_start": "42",
+   "label_end": "44"
+  },
+  {
+   "id": "sec-015-37-eulers-constant-and-the-riemann-hypothesis",
+   "number": "3.7",
+   "title": "Euler's constant and the Riemann hypothesis",
+   "level": 2,
+   "page_start": 44,
+   "page_end": 46,
+   "n_chars": 5288,
+   "n_words": 981,
+   "label_start": "44",
+   "label_end": "46"
+  },
+  {
+   "id": "sec-016-38-generalized-euler-constants-and-the-riemann-h",
+   "number": "3.8",
+   "title": "Generalized Euler constants and the Riemann hypothesis",
+   "level": 2,
+   "page_start": 46,
+   "page_end": 48,
+   "n_chars": 4690,
+   "n_words": 938,
+   "label_start": "46",
+   "label_end": "48"
+  },
+  {
+   "id": "sec-017-39-eulers-constant-and-extreme-values-of-1it-and",
+   "number": "3.9",
+   "title": "Euler's constant and extreme values of (1+it) and L(1, -d)",
+   "level": 2,
+   "page_start": 48,
+   "page_end": 51,
+   "n_chars": 9624,
+   "n_words": 1809,
+   "label_start": "48",
+   "label_end": "51"
+  },
+  {
+   "id": "sec-018-310-eulers-constant-and-random-permutations-cycl",
+   "number": "3.10",
+   "title": "Euler's constant and random permutations: cycle structure",
+   "level": 2,
+   "page_start": 51,
+   "page_end": 56,
+   "n_chars": 10346,
+   "n_words": 2075,
+   "label_start": "51",
+   "label_end": "56"
+  },
+  {
+   "id": "sec-019-311-eulers-constant-and-random-permutations-shor",
+   "number": "3.11",
+   "title": "Euler's constant and random permutations: shortest cycle",
+   "level": 2,
+   "page_start": 56,
+   "page_end": 59,
+   "n_chars": 8100,
+   "n_words": 1540,
+   "label_start": "56",
+   "label_end": "59"
+  },
+  {
+   "id": "sec-020-312-eulers-constant-and-random-finite-functions",
+   "number": "3.12",
+   "title": "Euler's constant and random finite functions",
+   "level": 2,
+   "page_start": 59,
+   "page_end": 60,
+   "n_chars": 2791,
+   "n_words": 527,
+   "label_start": "59",
+   "label_end": "60"
+  },
+  {
+   "id": "sec-021-313-eulers-constant-as-a-lyapunov-exponent",
+   "number": "3.13",
+   "title": "Euler's constant as a Lyapunov exponent",
+   "level": 2,
+   "page_start": 60,
+   "page_end": 65,
+   "n_chars": 14226,
+   "n_words": 2623,
+   "label_start": "60",
+   "label_end": "65"
+  },
+  {
+   "id": "sec-022-315-diophantine-approximations-to-eulers-constan",
+   "number": "3.15",
+   "title": "Diophantine approximations to Euler's constant",
+   "level": 2,
+   "page_start": 65,
+   "page_end": 73,
+   "n_chars": 21206,
+   "n_words": 3979,
+   "label_start": "65",
+   "label_end": "73"
+  },
+  {
+   "id": "sec-023-316-transcendence-results-related-to-eulers-cons",
+   "number": "3.16",
+   "title": "Transcendence results related to Euler's constant",
+   "level": 2,
+   "page_start": 73,
+   "page_end": 77,
+   "n_chars": 11520,
+   "n_words": 2101,
+   "label_start": "73",
+   "label_end": "77"
+  },
+  {
+   "id": "sec-024-4-concluding-remarks",
+   "number": "4",
+   "title": "Concluding remarks",
+   "level": 1,
+   "page_start": 77,
+   "page_end": 81,
+   "n_chars": 13164,
+   "n_words": 2339,
+   "label_start": "77",
+   "label_end": "81"
+  },
+  {
+   "id": "sec-025-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 81,
+   "page_end": 93,
+   "n_chars": 52253,
+   "n_words": 8221,
+   "label_start": "81",
+   "label_end": "93"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 27,
+  "toc_inferred_entries": 0,
+  "figure_entries": 2,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "toc_alignment": {
+   "listed_not_found": {
+    "count": 2,
+    "items": [
+     "a 2.1. Background",
+     "X 3.7. Euler\u2019s constant and the Riemann hypothesis"
+    ]
+   },
+   "found_not_listed": {
+    "count": 1,
+    "items": [
+     "1 Under these conditions we have, for"
+    ]
+   },
+   "page_mismatch": {
+    "count": 1,
+    "items": [
+     "2.4. Zeta values: listed p13, found p2"
+    ]
+   }
+  },
+  "sections": 27,
+  "chars_total": 262329,
+  "furniture_lines_stripped": 0
+ }
+}

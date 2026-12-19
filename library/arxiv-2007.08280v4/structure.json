@@ -1,0 +1,1806 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-2007.08280v4",
+ "source": {
+  "file": "2007.08280v4.pdf",
+  "sha256": "c482d3abac6921cb919c27b626a95dbe0ddd03e55a3874ef13ccf5ec27ee998f",
+  "bytes": 710710,
+  "pages": 72,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-12-19T03:50:25Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "2007.08280",
+   "version": "4",
+   "primary_class": "math.NT",
+   "stamp_date": "28 Mar 2025"
+  },
+  "doi": null,
+  "title": "EXPONENTIAL PERIODS AND O-MINIMALITY",
+  "authors_raw": "JOHAN COMMELIN, PHILIPP HABEGGER, AND ANNETTE HUBER",
+  "title_lines": [
+   "EXPONENTIAL PERIODS AND O-MINIMALITY"
+  ],
+  "abstract": "Let \u03b1 \u2208 C be an exponential period. This paper shows that the real and imaginary part of \u03b1 are up to signs volumes of sets de\ufb01nable without parameters in the o-minimal structure gen erated by the real exponential function and sin |[0, 1]. This is a weaker analogue of the precise characterisation of ordinary periods as number s whose real and imaginary part are up to signs volumes of Q-semi-algebraic sets. Furthermore, we de\ufb01ne a notion of naive exponential period and com- pare it to the existing notions using cohomological methods . In particu- lar, naive exponential periods are the same as periods of exponential Nori motives, which justi\ufb01es that the de\ufb01nition of naive exponen tial periods singles out the correct set of complex numbers to be called exponential periods.",
+  "docinfo": {
+   "Producer": "GPL Ghostscript 10.01.2",
+   "CreationDate": "D:20250330204406-04'00'",
+   "Creator": "LaTeX with hyperref",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "EXPONENTIAL PERIODS AND O-MINIMALITY",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "EXPONENTIAL PERIODS AND O-MINIMALITY",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 2,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Naive exponential periods",
+   "page": 3,
+   "source": "outline",
+   "number": "0.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "On o-minimality",
+   "page": 3,
+   "source": "outline",
+   "number": "0.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "Exponential periods and cohomology",
+   "page": 4,
+   "source": "outline",
+   "number": "0.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Method of proof",
+   "page": 5,
+   "source": "outline",
+   "number": "0.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 2,
+   "title": "Structure of the paper",
+   "page": 6,
+   "source": "outline",
+   "number": "0.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "Outlook",
+   "page": 7,
+   "source": "outline",
+   "number": "0.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Acknowledgements",
+   "page": 8,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 1,
+   "title": "Notation and preliminaries",
+   "page": 8,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "Fields of definition",
+   "page": 8,
+   "source": "outline",
+   "number": "1.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "Categories of varieties",
+   "page": 8,
+   "source": "outline",
+   "number": "1.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "Good compactifications",
+   "page": 8,
+   "source": "outline",
+   "number": "1.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "Some semi-algebraic sets",
+   "page": 9,
+   "source": "outline",
+   "number": "1.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 2,
+   "title": "C1-homology",
+   "page": 9,
+   "source": "outline",
+   "number": "1.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 1,
+   "title": "O-minimal structures",
+   "page": 12,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 1,
+   "title": "Definable manifolds",
+   "page": 16,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 1,
+   "title": "Oriented real blow-up",
+   "page": 26,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "26"
+  },
+  {
+   "level": 1,
+   "title": "Naive exponential periods",
+   "page": 29,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "29"
+  },
+  {
+   "level": 2,
+   "title": "Examples of integrals",
+   "page": 29,
+   "source": "outline",
+   "number": "5.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "29"
+  },
+  {
+   "level": 2,
+   "title": "General properties",
+   "page": 30,
+   "source": "outline",
+   "number": "5.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "30"
+  },
+  {
+   "level": 2,
+   "title": "Convergence and definability",
+   "page": 32,
+   "source": "outline",
+   "number": "5.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "32"
+  },
+  {
+   "level": 2,
+   "title": "The definition of Kontsevich and Zagier",
+   "page": 34,
+   "source": "outline",
+   "number": "5.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "34"
+  },
+  {
+   "level": 1,
+   "title": "Review of cohomological exponential periods",
+   "page": 39,
+   "source": "outline",
+   "number": "6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "39"
+  },
+  {
+   "level": 2,
+   "title": "Rapid decay homology",
+   "page": 39,
+   "source": "outline",
+   "number": "6.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "39"
+  },
+  {
+   "level": 2,
+   "title": "Twisted de Rham cohomology: the smooth case",
+   "page": 41,
+   "source": "outline",
+   "number": "6.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "41"
+  },
+  {
+   "level": 2,
+   "title": "The period isomorphism",
+   "page": 41,
+   "source": "outline",
+   "number": "6.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "41"
+  },
+  {
+   "level": 1,
+   "title": "Triangulations",
+   "page": 43,
+   "source": "outline",
+   "number": "7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "43"
+  },
+  {
+   "level": 2,
+   "title": "Existence of triangulations",
+   "page": 44,
+   "source": "outline",
+   "number": "7.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "44"
+  },
+  {
+   "level": 2,
+   "title": "A deformation retract",
+   "page": 46,
+   "source": "outline",
+   "number": "7.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "The case of curves",
+   "page": 47,
+   "source": "outline",
+   "number": "8",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "47"
+  },
+  {
+   "level": 2,
+   "title": "Examples of cohomological exponential periods",
+   "page": 47,
+   "source": "outline",
+   "number": "8.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "47"
+  },
+  {
+   "level": 2,
+   "title": "The oriented real blow-up of a marked curve",
+   "page": 49,
+   "source": "outline",
+   "number": "8.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "49"
+  },
+  {
+   "level": 2,
+   "title": "A 1-dimensional comparison",
+   "page": 50,
+   "source": "outline",
+   "number": "8.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "50"
+  },
+  {
+   "level": 2,
+   "title": "Converse direction",
+   "page": 50,
+   "source": "outline",
+   "number": "8.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "50"
+  },
+  {
+   "level": 1,
+   "title": "Exponential periods: the general case",
+   "page": 52,
+   "source": "outline",
+   "number": "9",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "52"
+  },
+  {
+   "level": 2,
+   "title": "Complexes of varieties and their compactifications",
+   "page": 52,
+   "source": "outline",
+   "number": "9.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "52"
+  },
+  {
+   "level": 2,
+   "title": "Rapid decay homology for complexes",
+   "page": 54,
+   "source": "outline",
+   "number": "9.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "54"
+  },
+  {
+   "level": 2,
+   "title": "Twisted de Rham cohomology and periods for complexes",
+   "page": 54,
+   "source": "outline",
+   "number": "9.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "54"
+  },
+  {
+   "level": 2,
+   "title": "Rapid decay homology via hypercovers",
+   "page": 55,
+   "source": "outline",
+   "number": "9.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "55"
+  },
+  {
+   "level": 2,
+   "title": "The relative case",
+   "page": 56,
+   "source": "outline",
+   "number": "9.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "56"
+  },
+  {
+   "level": 1,
+   "title": "Cohomological exponential periods are naive exponential periods",
+   "page": 57,
+   "source": "outline",
+   "number": "10",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "57"
+  },
+  {
+   "level": 2,
+   "title": "Notation",
+   "page": 57,
+   "source": "outline",
+   "number": "10.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "57"
+  },
+  {
+   "level": 2,
+   "title": "A comparison of homology",
+   "page": 58,
+   "source": "outline",
+   "number": "10.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Hypercovers",
+   "page": 59,
+   "source": "outline",
+   "number": "10.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Real oriented blow-up and closed \u010cech complexes",
+   "page": 61,
+   "source": "outline",
+   "number": "10.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "61"
+  },
+  {
+   "level": 2,
+   "title": "Semi-algebraic triangulations of hypercovers",
+   "page": 63,
+   "source": "outline",
+   "number": "10.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "63"
+  },
+  {
+   "level": 2,
+   "title": "Proof of Proposition 10.1",
+   "page": 64,
+   "source": "outline",
+   "number": "10.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Generalised naive exponential periods are cohomological",
+   "page": 65,
+   "source": "outline",
+   "number": "11",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "65"
+  },
+  {
+   "level": 2,
+   "title": "Horizontal divisors",
+   "page": 65,
+   "source": "outline",
+   "number": "11.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "65"
+  },
+  {
+   "level": 2,
+   "title": "Proof of naiveiseffective",
+   "page": 67,
+   "source": "outline",
+   "number": "11.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Conclusion",
+   "page": 68,
+   "source": "outline",
+   "number": "12",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "68"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 70,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "70"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 15,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 18,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 19,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 20,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 21,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 22,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 23,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 24,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 25,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 26,
+   "label": "26",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 28,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 29,
+   "label": "29",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 30,
+   "label": "30",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 31,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 32,
+   "label": "32",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 33,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 34,
+   "label": "34",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 35,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 36,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 37,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 38,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 39,
+   "label": "39",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 40,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 41,
+   "label": "41",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 42,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 43,
+   "label": "43",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 44,
+   "label": "44",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 45,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 46,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 47,
+   "label": "47",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 48,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 49,
+   "label": "49",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 50,
+   "label": "50",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 51,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 52,
+   "label": "52",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 53,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 54,
+   "label": "54",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 55,
+   "label": "55",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 56,
+   "label": "56",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 57,
+   "label": "57",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 58,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 59,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 60,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 61,
+   "label": "61",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 62,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 63,
+   "label": "63",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 64,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 65,
+   "label": "65",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 66,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 67,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 68,
+   "label": "68",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 69,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 70,
+   "label": "70",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 71,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 72,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 2802,
+   "n_words": 445,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-introduction",
+   "number": null,
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 3,
+   "n_chars": 1599,
+   "n_words": 285,
+   "label_start": null,
+   "label_end": "3"
+  },
+  {
+   "id": "sec-001-01-naive-exponential-periods",
+   "number": "0.1",
+   "title": "Naive exponential periods",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 1086,
+   "n_words": 189,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-002-02-on-o-minimality",
+   "number": "0.2",
+   "title": "On o-minimality",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 4,
+   "n_chars": 2362,
+   "n_words": 394,
+   "label_start": "3",
+   "label_end": null
+  },
+  {
+   "id": "sec-003-03-exponential-periods-and-cohomology",
+   "number": "0.3",
+   "title": "Exponential periods and cohomology",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 5,
+   "n_chars": 2698,
+   "n_words": 479,
+   "label_start": null,
+   "label_end": "5"
+  },
+  {
+   "id": "sec-004-04-method-of-proof",
+   "number": "0.4",
+   "title": "Method of proof",
+   "level": 2,
+   "page_start": 5,
+   "page_end": 6,
+   "n_chars": 3750,
+   "n_words": 645,
+   "label_start": "5",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-005-05-structure-of-the-paper",
+   "number": "0.5",
+   "title": "Structure of the paper",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 2126,
+   "n_words": 356,
+   "label_start": "6",
+   "label_end": null
+  },
+  {
+   "id": "sec-006-06-outlook",
+   "number": "0.6",
+   "title": "Outlook",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 8,
+   "n_chars": 1027,
+   "n_words": 173,
+   "label_start": null,
+   "label_end": "8"
+  },
+  {
+   "id": "sec-007-acknowledgements",
+   "number": null,
+   "title": "Acknowledgements",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 893,
+   "n_words": 149,
+   "label_start": "8",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-008-1-notation-and-preliminaries",
+   "number": "1",
+   "title": "Notation and preliminaries",
+   "level": 1,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "8",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-009-11-fields-of-definition",
+   "number": "1.1",
+   "title": "Fields of definition",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 545,
+   "n_words": 115,
+   "label_start": "8",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-010-12-categories-of-varieties",
+   "number": "1.2",
+   "title": "Categories of varieties",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 127,
+   "n_words": 22,
+   "label_start": "8",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-011-13-good-compactifications",
+   "number": "1.3",
+   "title": "Good compactifications",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 1455,
+   "n_words": 281,
+   "label_start": "8",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-012-14-some-semi-algebraic-sets",
+   "number": "1.4",
+   "title": "Some semi-algebraic sets",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 9,
+   "n_chars": 1143,
+   "n_words": 220,
+   "label_start": "9",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-013-15-c1-homology",
+   "number": "1.5",
+   "title": "C1-homology",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 12,
+   "n_chars": 7734,
+   "n_words": 1459,
+   "label_start": "9",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-014-2-o-minimal-structures",
+   "number": "2",
+   "title": "O-minimal structures",
+   "level": 1,
+   "page_start": 12,
+   "page_end": 16,
+   "n_chars": 9489,
+   "n_words": 1672,
+   "label_start": "12",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-015-3-definable-manifolds",
+   "number": "3",
+   "title": "Definable manifolds",
+   "level": 1,
+   "page_start": 16,
+   "page_end": 26,
+   "n_chars": 26683,
+   "n_words": 4937,
+   "label_start": "16",
+   "label_end": "26"
+  },
+  {
+   "id": "sec-016-4-oriented-real-blow-up",
+   "number": "4",
+   "title": "Oriented real blow-up",
+   "level": 1,
+   "page_start": 26,
+   "page_end": 29,
+   "n_chars": 7540,
+   "n_words": 1341,
+   "label_start": "26",
+   "label_end": "29"
+  },
+  {
+   "id": "sec-017-5-naive-exponential-periods",
+   "number": "5",
+   "title": "Naive exponential periods",
+   "level": 1,
+   "page_start": 29,
+   "page_end": 29,
+   "n_chars": 309,
+   "n_words": 59,
+   "label_start": "29",
+   "label_end": "29"
+  },
+  {
+   "id": "sec-018-51-examples-of-integrals",
+   "number": "5.1",
+   "title": "Examples of integrals",
+   "level": 2,
+   "page_start": 29,
+   "page_end": 30,
+   "n_chars": 1770,
+   "n_words": 373,
+   "label_start": "29",
+   "label_end": "30"
+  },
+  {
+   "id": "sec-019-52-general-properties",
+   "number": "5.2",
+   "title": "General properties",
+   "level": 2,
+   "page_start": 30,
+   "page_end": 32,
+   "n_chars": 5990,
+   "n_words": 1128,
+   "label_start": "30",
+   "label_end": "32"
+  },
+  {
+   "id": "sec-020-53-convergence-and-definability",
+   "number": "5.3",
+   "title": "Convergence and definability",
+   "level": 2,
+   "page_start": 32,
+   "page_end": 34,
+   "n_chars": 5498,
+   "n_words": 1025,
+   "label_start": "32",
+   "label_end": "34"
+  },
+  {
+   "id": "sec-021-54-the-definition-of-kontsevich-and-zagier",
+   "number": "5.4",
+   "title": "The definition of Kontsevich and Zagier",
+   "level": 2,
+   "page_start": 34,
+   "page_end": 39,
+   "n_chars": 11329,
+   "n_words": 2113,
+   "label_start": "34",
+   "label_end": "39"
+  },
+  {
+   "id": "sec-022-6-review-of-cohomological-exponential-periods",
+   "number": "6",
+   "title": "Review of cohomological exponential periods",
+   "level": 1,
+   "page_start": 39,
+   "page_end": 39,
+   "n_chars": 276,
+   "n_words": 49,
+   "label_start": "39",
+   "label_end": "39"
+  },
+  {
+   "id": "sec-023-61-rapid-decay-homology",
+   "number": "6.1",
+   "title": "Rapid decay homology",
+   "level": 2,
+   "page_start": 39,
+   "page_end": 41,
+   "n_chars": 3300,
+   "n_words": 585,
+   "label_start": "39",
+   "label_end": "41"
+  },
+  {
+   "id": "sec-024-62-twisted-de-rham-cohomology-the-smooth-case",
+   "number": "6.2",
+   "title": "Twisted de Rham cohomology: the smooth case",
+   "level": 2,
+   "page_start": 41,
+   "page_end": 41,
+   "n_chars": 1145,
+   "n_words": 219,
+   "label_start": "41",
+   "label_end": "41"
+  },
+  {
+   "id": "sec-025-63-the-period-isomorphism",
+   "number": "6.3",
+   "title": "The period isomorphism",
+   "level": 2,
+   "page_start": 41,
+   "page_end": 43,
+   "n_chars": 3346,
+   "n_words": 629,
+   "label_start": "41",
+   "label_end": "43"
+  },
+  {
+   "id": "sec-026-7-triangulations",
+   "number": "7",
+   "title": "Triangulations",
+   "level": 1,
+   "page_start": 43,
+   "page_end": 44,
+   "n_chars": 3671,
+   "n_words": 670,
+   "label_start": "43",
+   "label_end": "44"
+  },
+  {
+   "id": "sec-027-71-existence-of-triangulations",
+   "number": "7.1",
+   "title": "Existence of triangulations",
+   "level": 2,
+   "page_start": 44,
+   "page_end": 46,
+   "n_chars": 3474,
+   "n_words": 667,
+   "label_start": "44",
+   "label_end": null
+  },
+  {
+   "id": "sec-028-72-a-deformation-retract",
+   "number": "7.2",
+   "title": "A deformation retract",
+   "level": 2,
+   "page_start": 46,
+   "page_end": 47,
+   "n_chars": 3794,
+   "n_words": 695,
+   "label_start": null,
+   "label_end": "47"
+  },
+  {
+   "id": "sec-029-8-the-case-of-curves",
+   "number": "8",
+   "title": "The case of curves",
+   "level": 1,
+   "page_start": 47,
+   "page_end": 47,
+   "n_chars": 883,
+   "n_words": 155,
+   "label_start": "47",
+   "label_end": "47"
+  },
+  {
+   "id": "sec-030-81-examples-of-cohomological-exponential-periods",
+   "number": "8.1",
+   "title": "Examples of cohomological exponential periods",
+   "level": 2,
+   "page_start": 47,
+   "page_end": 49,
+   "n_chars": 2735,
+   "n_words": 552,
+   "label_start": "47",
+   "label_end": "49"
+  },
+  {
+   "id": "sec-031-82-the-oriented-real-blow-up-of-a-marked-curve",
+   "number": "8.2",
+   "title": "The oriented real blow-up of a marked curve",
+   "level": 2,
+   "page_start": 49,
+   "page_end": 50,
+   "n_chars": 1192,
+   "n_words": 237,
+   "label_start": "49",
+   "label_end": "50"
+  },
+  {
+   "id": "sec-032-83-a-1-dimensional-comparison",
+   "number": "8.3",
+   "title": "A 1-dimensional comparison",
+   "level": 2,
+   "page_start": 50,
+   "page_end": 50,
+   "n_chars": 1984,
+   "n_words": 371,
+   "label_start": "50",
+   "label_end": "50"
+  },
+  {
+   "id": "sec-033-84-converse-direction",
+   "number": "8.4",
+   "title": "Converse direction",
+   "level": 2,
+   "page_start": 50,
+   "page_end": 52,
+   "n_chars": 5492,
+   "n_words": 1024,
+   "label_start": "50",
+   "label_end": "52"
+  },
+  {
+   "id": "sec-034-9-exponential-periods-the-general-case",
+   "number": "9",
+   "title": "Exponential periods: the general case",
+   "level": 1,
+   "page_start": 52,
+   "page_end": 52,
+   "n_chars": 292,
+   "n_words": 55,
+   "label_start": "52",
+   "label_end": "52"
+  },
+  {
+   "id": "sec-035-91-complexes-of-varieties-and-their-compactifica",
+   "number": "9.1",
+   "title": "Complexes of varieties and their compactifications",
+   "level": 2,
+   "page_start": 52,
+   "page_end": 54,
+   "n_chars": 3536,
+   "n_words": 664,
+   "label_start": "52",
+   "label_end": "54"
+  },
+  {
+   "id": "sec-036-92-rapid-decay-homology-for-complexes",
+   "number": "9.2",
+   "title": "Rapid decay homology for complexes",
+   "level": 2,
+   "page_start": 54,
+   "page_end": 54,
+   "n_chars": 942,
+   "n_words": 166,
+   "label_start": "54",
+   "label_end": "54"
+  },
+  {
+   "id": "sec-037-93-twisted-de-rham-cohomology-and-periods-for-co",
+   "number": "9.3",
+   "title": "Twisted de Rham cohomology and periods for complexes",
+   "level": 2,
+   "page_start": 54,
+   "page_end": 55,
+   "n_chars": 1445,
+   "n_words": 255,
+   "label_start": "54",
+   "label_end": "55"
+  },
+  {
+   "id": "sec-038-94-rapid-decay-homology-via-hypercovers",
+   "number": "9.4",
+   "title": "Rapid decay homology via hypercovers",
+   "level": 2,
+   "page_start": 55,
+   "page_end": 56,
+   "n_chars": 3111,
+   "n_words": 548,
+   "label_start": "55",
+   "label_end": "56"
+  },
+  {
+   "id": "sec-039-95-the-relative-case",
+   "number": "9.5",
+   "title": "The relative case",
+   "level": 2,
+   "page_start": 56,
+   "page_end": 57,
+   "n_chars": 1702,
+   "n_words": 313,
+   "label_start": "56",
+   "label_end": "57"
+  },
+  {
+   "id": "sec-040-10-cohomological-exponential-periods-are-naive-e",
+   "number": "10",
+   "title": "Cohomological exponential periods are naive exponential periods",
+   "level": 1,
+   "page_start": 57,
+   "page_end": 57,
+   "n_chars": 746,
+   "n_words": 133,
+   "label_start": "57",
+   "label_end": "57"
+  },
+  {
+   "id": "sec-041-101-notation",
+   "number": "10.1",
+   "title": "Notation",
+   "level": 2,
+   "page_start": 57,
+   "page_end": 58,
+   "n_chars": 885,
+   "n_words": 153,
+   "label_start": "57",
+   "label_end": null
+  },
+  {
+   "id": "sec-042-102-a-comparison-of-homology",
+   "number": "10.2",
+   "title": "A comparison of homology",
+   "level": 2,
+   "page_start": 58,
+   "page_end": 59,
+   "n_chars": 4120,
+   "n_words": 769,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-043-103-hypercovers",
+   "number": "10.3",
+   "title": "Hypercovers",
+   "level": 2,
+   "page_start": 59,
+   "page_end": 61,
+   "n_chars": 3918,
+   "n_words": 732,
+   "label_start": null,
+   "label_end": "61"
+  },
+  {
+   "id": "sec-044-104-real-oriented-blow-up-and-closed-\u010dech-comple",
+   "number": "10.4",
+   "title": "Real oriented blow-up and closed \u010cech complexes",
+   "level": 2,
+   "page_start": 61,
+   "page_end": 63,
+   "n_chars": 3398,
+   "n_words": 641,
+   "label_start": "61",
+   "label_end": "63"
+  },
+  {
+   "id": "sec-045-105-semi-algebraic-triangulations-of-hypercovers",
+   "number": "10.5",
+   "title": "Semi-algebraic triangulations of hypercovers",
+   "level": 2,
+   "page_start": 63,
+   "page_end": 64,
+   "n_chars": 2805,
+   "n_words": 479,
+   "label_start": "63",
+   "label_end": null
+  },
+  {
+   "id": "sec-046-106-proof-of-proposition-101",
+   "number": "10.6",
+   "title": "Proof of Proposition 10.1",
+   "level": 2,
+   "page_start": 64,
+   "page_end": 65,
+   "n_chars": 2011,
+   "n_words": 390,
+   "label_start": null,
+   "label_end": "65"
+  },
+  {
+   "id": "sec-047-11-generalised-naive-exponential-periods-are-coh",
+   "number": "11",
+   "title": "Generalised naive exponential periods are cohomological",
+   "level": 1,
+   "page_start": 65,
+   "page_end": 65,
+   "n_chars": 1057,
+   "n_words": 194,
+   "label_start": "65",
+   "label_end": "65"
+  },
+  {
+   "id": "sec-048-111-horizontal-divisors",
+   "number": "11.1",
+   "title": "Horizontal divisors",
+   "level": 2,
+   "page_start": 65,
+   "page_end": 68,
+   "n_chars": 7125,
+   "n_words": 1331,
+   "label_start": "65",
+   "label_end": "68"
+  },
+  {
+   "id": "sec-049-12-conclusion",
+   "number": "12",
+   "title": "Conclusion",
+   "level": 1,
+   "page_start": 68,
+   "page_end": 70,
+   "n_chars": 3973,
+   "n_words": 679,
+   "label_start": "68",
+   "label_end": "70"
+  },
+  {
+   "id": "sec-050-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 70,
+   "page_end": 72,
+   "n_chars": 7210,
+   "n_words": 1011,
+   "label_start": "70",
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 52,
+  "toc_inferred_entries": 0,
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "toc_alignment": {
+   "listed_not_found": {
+    "count": 9,
+    "items": [
+     "Introduction",
+     "v 0.3. Exponential periods and cohomology",
+     "0.6. Outlook",
+     "X 1.5. C 1-homology",
+     "A deformation retract",
+     "A 1-dimensional comparison",
+     "Notation",
+     "A comparison of homology",
+     "Hypercovers"
+    ]
+   },
+   "found_not_listed": {
+    "count": 3,
+    "items": [
+     "1 Let G be a de\ufb01nable subset of a de\ufb01nable C p-",
+     "1.3 Let \u00afG be the closure of G in the real oriented blow-up B \u00afX(X)",
+     "0 Then the natural map"
+    ]
+   },
+   "page_mismatch": {
+    "count": 1,
+    "items": [
+     "[ 0.1. Naive exponential periods: listed p3, found p7"
+    ]
+   }
+  },
+  "sections": 52,
+  "chars_total": 177523,
+  "furniture_lines_stripped": 0
+ }
+}
