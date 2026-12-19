@@ -114,7 +114,7 @@ def isotypicDecomp :
     (lam : Nat.Partition (m + 1)) (k : StandardYoungTableau (partitionShape lam)) :
     ((isotypicDecomp d q hq hq2 m).symm v lam k : TensorSpace K d m)
       = rho d q hq m ((AnyChar.heckeWedderburnF q hq hq2 m).symm
-          (Pi.single lam (Matrix.single (baseTab m lam) k 1))) v := rfl
+          (Pi.single lam (single (baseTab m lam) k 1))) v := rfl
 
 /-- **`H_{m+1}(q)`-equivariance (A).** `x` acts on the tableau index through the seminormal
 matrix `ρ_λ(x)` and trivially on the multiplicity space `M_λ`. -/
@@ -312,13 +312,13 @@ over any field (`JimboGLWeyl.qtr_jimbo_blockIdempotent` without `CharZero`). -/
 theorem qtr_jimbo_wedderburnUnit [NeZero d] (lam : Nat.Partition (m + 1))
     (t : StandardYoungTableau (partitionShape lam)) :
     qtr q (jimbo d q hq m
-        ((AnyChar.heckeWedderburnF q hq hq2 m).symm (Pi.single lam (Matrix.single t t 1))))
+        ((AnyChar.heckeWedderburnF q hq hq2 m).symm (Pi.single lam (single t t 1))))
       = QBeta.WenzlWeight.schurPrincipal d (q ^ 2) (partitionShape lam) := by
   classical
-  set E := (AnyChar.heckeWedderburnF q hq hq2 m).symm (Pi.single lam (Matrix.single t t 1))
+  set E := (AnyChar.heckeWedderburnF q hq hq2 m).symm (Pi.single lam (single t t 1))
   have hE : ∀ mu : Nat.Partition (m + 1),
       seminormalRep q hq hq2 m (partitionShapeEquiv (m + 1) mu).2 E
-        = (Pi.single lam (Matrix.single t t (1 : K)) :
+        = (Pi.single lam (single t t (1 : K)) :
             ∀ ν : Nat.Partition (m + 1), Matrix (StandardYoungTableau (partitionShape ν))
               (StandardYoungTableau (partitionShape ν)) K) mu := fun mu =>
     congrFun ((AnyChar.heckeWedderburnF q hq hq2 m).apply_symm_apply _) mu
@@ -334,7 +334,7 @@ theorem qtr_jimbo_wedderburnUnit [NeZero d] (lam : Nat.Partition (m + 1))
     (fun mu _ hmu => by simp [Pi.single_eq_of_ne hmu])] at htr
   have h1 : wenzlWeight d (q ^ 2) (partitionShapeEquiv (m + 1) lam).1
       = wenzlWeight d (q ^ 2) (partitionShape lam) := rfl
-  rw [h1, Pi.single_eq_same, Matrix.trace_single_eq_same, mul_one] at htr
+  rw [h1, Pi.single_eq_same, trace_single_eq_same, mul_one] at htr
   rw [wenzlWeight, partitionShape_card_succ] at htr
   have hp : levelBracket d (q ^ 2) ^ (m + 1) ≠ 0 := pow_ne_zero _ hL
   field_simp at htr
@@ -362,7 +362,7 @@ theorem trace_kOp_mult [NeZero d] (lam : Nat.Partition (m + 1)) :
       = QBeta.WenzlWeight.schurPrincipal d (q ^ 2) (partitionShape lam) := by
   set W := AnyChar.heckeWedderburnF q hq hq2 m
   set b := baseTab m lam
-  set U := W.symm (Pi.single lam (Matrix.single b b 1))
+  set U := W.symm (Pi.single lam (single b b 1))
   have hPP : rho d q hq m U * rho d q hq m U = rho d q hq m U := by
     exact LinearMap.ext fun v => Module.SplitIsotypic.E_E_same W (rho d q hq m) lam b b b v
   rw [show LinearMap.trace K (mult d q hq hq2 m lam) _ = _ from
@@ -372,8 +372,8 @@ theorem trace_kOp_mult [NeZero d] (lam : Nat.Partition (m + 1)) :
   have hmul : kOp d q m * rho d q hq m U
       = Matrix.toLin' (dMat d q (m + 1) * jimbo d q hq m U) := by
     rw [kOp, rho_apply_eq, ← map_mul]
-    exact LinearMap.ext fun v => by simp [Matrix.toLin'_apply]
-  rw [hmul, ← Matrix.toLin_eq_toLin', Matrix.trace_toLin_eq]
+    exact LinearMap.ext fun v => by simp [toLin'_apply]
+  rw [hmul, ← Matrix.toLin_eq_toLin', trace_toLin_eq]
 
 end Character
 
@@ -390,10 +390,10 @@ theorem mult_eq_bot_iff (lam : Nat.Partition (m + 1)) :
   classical
   set W := AnyChar.heckeWedderburnF q hq hq2 m
   set b := baseTab m lam
-  set U := W.symm (Pi.single lam (Matrix.single b b 1))
+  set U := W.symm (Pi.single lam (single b b 1))
   have hU : ∀ mu : Nat.Partition (m + 1),
       seminormalRep q hq hq2 m (partitionShape_card_succ mu) U
-        = (Pi.single lam (Matrix.single b b (1 : L)) :
+        = (Pi.single lam (single b b (1 : L)) :
             ∀ ν : Nat.Partition (m + 1), Matrix (StandardYoungTableau (partitionShape ν))
               (StandardYoungTableau (partitionShape ν)) L) mu := fun mu =>
     congrFun (W.apply_symm_apply _) mu

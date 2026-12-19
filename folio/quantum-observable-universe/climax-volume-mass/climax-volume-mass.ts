@@ -38,7 +38,7 @@ export default chapter({
     // def:crossing-energy and def:coulomb-charge relocated to
     // knots-particles-confinement §7 (2026-08-09, decision 5).
     section({
-      title: "Crossing energy, skein asymmetry, and the Coulomb–strong ratio",
+      title: "Crossing energy and the bar-odd skein weight",
       label: "sec:crossing-energy",
       blocks: [
         "crossing-energy-intro",

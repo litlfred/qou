@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T01:41:58.982Z",
+  "generated": "2026-12-19T01:54:37.810Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -5376,6 +5376,15 @@
       "lean": "qou:QOU.StandardModel.Particles.upQuark"
     },
     {
+      "slug": "vacuum-algebra",
+      "chapter": "quantum-universes",
+      "chapterTitle": "Quantum Universes",
+      "section": "Uniqueness and the $\\mathrm{SU}(2)$ realisation",
+      "block": "def:fundamental-object",
+      "kind": "definition",
+      "lean": "qou:QOU.FundamentalObject"
+    },
+    {
       "slug": "vacuum-monoid",
       "chapter": "notation",
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
@@ -5392,15 +5401,6 @@
       "block": "rem:glossary-vacuum-monoid",
       "kind": "remark",
       "lean": null
-    },
-    {
-      "slug": "vacuum-ring",
-      "chapter": "quantum-universes",
-      "chapterTitle": "Quantum Universes",
-      "section": "Uniqueness and the $\\mathrm{SU}(2)$ realisation",
-      "block": "def:fundamental-object",
-      "kind": "definition",
-      "lean": "qou:QOU.FundamentalObject"
     },
     {
       "slug": "valuation",
@@ -5636,10 +5636,6 @@
     "row-tau-n-outer": [
       "prose:accuracy-dashboard",
       "prose:accuracy-dashboard"
-    ],
-    "vacuum-ring": [
-      "rem:glossary-vacuum-monoid",
-      "def:fundamental-object"
     ]
   }
 }
