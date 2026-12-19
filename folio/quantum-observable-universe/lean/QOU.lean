@@ -406,6 +406,8 @@ import MathlibExt.GermStabiliserCyclic
 import MathlibExt.GramNondegenerate
 import MathlibExt.GroupAlgebraCenter
 import MathlibExt.H4VertexEnergy
+import MathlibExt.HaagDualityModels
+import MathlibExt.HaagDualityRestriction
 import MathlibExt.HbarQCanonical
 import MathlibExt.HochschildChainComplexAndHKR
 import MathlibExt.HochschildCochainCupAndGerstenhaber
