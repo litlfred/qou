@@ -3475,6 +3475,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gatto-sartori-tonin1968" },
   { id: "wilczek-zee1977" },
   { id: "blum-hagedorn-hohenegger2008" },
+  { id: "diiura-hagedorn-meloni2015" },
   { id: "gavrilik-kachurik2003" },
   { id: "gavrilik2004-cabibbo" },
   { id: "seng2022-first-row" },
