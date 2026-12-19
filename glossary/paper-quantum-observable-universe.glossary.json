@@ -325,8 +325,8 @@
       "prefLabel": "big bang state",
       "definition": "Let $U \\subset M_0$ be an affine chart carrying a bundle initial condition $\\mathcal{S}_0 = \\sum_i (p_i, H_i)$. Then $\\mathcal{S}_0$ is a **big bang state** if its degree-$0$ algebra is trivial: $$ \\Gamma\\!\\bigl(U, A_0|_{\\mathcal{S}_0}\\bigr) = 0. $$",
       "notation": "big-bang-state",
-      "scopeNote": "Defined at def:big-bang-state (definition) in \"Information-Theoretic Perspectives\", section \"Jet horizons and aeon adjacency\"; Lean: qou:QOU.BigBangState.",
-      "source": "folio/quantum-observable-universe/information-theory/big-bang-state.md#def:big-bang-state",
+      "scopeNote": "Defined at def:big-bang-state (definition) in \"Mechanics of the Aether\", section \"Gravity and horizons\"; Lean: qou:QOU.BigBangState.",
+      "source": "folio/quantum-observable-universe/mechanics-of-the-aether/big-bang-state.md#def:big-bang-state",
       "status": "authored"
     },
     {
@@ -901,8 +901,8 @@
       "prefLabel": "classical Riemann zeta function",
       "definition": "The **classical Riemann zeta function** $\\zeta(s)$ is the convergent Dirichlet series and Euler product",
       "notation": "classical-riemann-zeta",
-      "scopeNote": "Defined at def:classical-riemann-zeta (definition) in \"Stochastic Mechanics\", section \"Classical limit: implications\"; Lean: qou:QOU.AlgebraicSubstrate.ClassicalRiemannZeta.",
-      "source": "folio/quantum-observable-universe/stochastic-mechanics/classical-riemann-zeta.md#def:classical-riemann-zeta",
+      "scopeNote": "Defined at def:classical-riemann-zeta (definition) in \"Mechanics of the Aether\", section \"The classical limit\"; Lean: qou:QOU.AlgebraicSubstrate.ClassicalRiemannZeta.",
+      "source": "folio/quantum-observable-universe/mechanics-of-the-aether/classical-riemann-zeta.md#def:classical-riemann-zeta",
       "status": "authored"
     },
     {
@@ -1927,8 +1927,8 @@
       "prefLabel": "gravitational constant",
       "definition": "The **gravitational constant** at aether parameter $q$ is",
       "notation": "gravitational-constant",
-      "scopeNote": "Defined at def:gravitational-constant (definition) in \"Information-Theoretic Perspectives\", section \"Information-geometric gravitational coupling and Reeb Julia Hausdorff dimension\"; Lean: qou:QOU.Information.gravitationalConstant.",
-      "source": "folio/quantum-observable-universe/information-theory/gravitational-constant.md#def:gravitational-constant",
+      "scopeNote": "Defined at def:gravitational-constant (definition) in \"Mechanics of the Aether\", section \"Gravity and horizons\"; Lean: qou:QOU.Information.gravitationalConstant.",
+      "source": "folio/quantum-observable-universe/mechanics-of-the-aether/gravitational-constant.md#def:gravitational-constant",
       "status": "authored"
     },
     {
@@ -3023,7 +3023,7 @@
     {
       "id": "named-choice-n28",
       "prefLabel": "N28",
-      "definition": "| Gravity | N28 | Coframe soldering of the gravity summand $\\mathrm{tr}(q\\cdot R_{\\int})$ of the [categorical action](#prop:qou-canonical-action) onto the Palatini four-form $\\tfrac14\\varepsilon_{abcd}e^a\\wedge e^b\\wedge R^{cd}$ ([Einstein and Yang–Mills equations](#conj:variational-einstein-yang-mills)). Both the rank-four spinor-tensor frame dimension ($\\dim(V \\otimes V^*) = 4$ precisely at rank two from N46, decomposing into three unimodular tetrahedral horizontal directions with vanishing first-order anisotropy plus one vertical Reeb null-fibre direction) and the exclusion of the Holst contraction $\\delta_{ab}^{cd}$ in favour of $\\varepsilon_{abcd}$ are derived: for the $\\mathbb Z_2$-graded Quillen–Bismut superconnection $\\mathbb A_q = q^{-1}D + (\\hbar_q m)\\Gamma + F_{\\mathrm{curv}}$ with four-dimensional chiral volume element $\\Gamma = \\gamma_0\\gamma_1\\gamma_2\\gamma_3$, the cyclic supertrace $\\mathrm{str}_\\tau(\\Gamma, \\mathbb A_q^2)$ annihilates $\\{D, F_{\\mathrm{curv}}\\}$, produces both quadratic Yang–Mills curvature and linear scalar curvature $2(\\hbar_q m)\\tau(F_{\\mathrm{curv}})$, and evaluates $\\mathrm{str}_\\tau(\\Gamma, \\gamma_a\\gamma_b\\gamma_c\\gamma_d)$ identically to $\\varepsilon_{abcd}$ times the metric determinant (vanishing whenever two indices coincide, so the Holst channel drops out identically). What N28 chooses is the Cartan coframe soldering identifying $R_{\\int}$ with that spin-curvature contraction. | condition 3(b) of the [quantum observable universe](#def:quantum-observable-universe) (former N46) |",
+      "definition": "| Gravity | N28 | Coframe soldering of the gravity summand $\\mathrm{tr}(q\\cdot R_{\\int})$ of the [categorical action](#prop:qou-canonical-action) onto the Palatini four-form $\\tfrac14\\varepsilon_{abcd}e^a\\wedge e^b\\wedge R^{cd}$ ([Einstein and Yang–Mills equations](#conj:variational-einstein-yang-mills)). Both the rank-four spinor-tensor frame dimension ($\\dim(V \\otimes V^*) = 4$ precisely at rank two from N46, decomposing into three unimodular tetrahedral horizontal directions with vanishing first-order anisotropy plus one vertical Reeb null-fibre direction) and the exclusion of the Holst contraction $\\delta_{ab}^{cd}$ in favour of $\\varepsilon_{abcd}$ are derived: for the $\\mathbb Z_2$-graded Quillen–Bismut superconnection $\\mathbb A_q = q^{-1}D + (\\hbar_q m)\\Gamma + F_{\\mathrm{curv}}$ with four-dimensional chiral volume element $\\Gamma = \\gamma_0\\gamma_1\\gamma_2\\gamma_3$, the cyclic supertrace $\\mathrm{str}_\\tau(\\Gamma, \\mathbb A_q^2)$ annihilates $\\{D, F_{\\mathrm{curv}}\\}$, produces both quadratic Yang–Mills curvature and linear scalar curvature $2(\\hbar_q m)\\tau(F_{\\mathrm{curv}})$, and evaluates $\\mathrm{str}_\\tau(\\Gamma, \\gamma_a\\gamma_b\\gamma_c\\gamma_d)$ identically to $\\varepsilon_{abcd}$ times the metric determinant (vanishing whenever two indices coincide, so the Holst channel drops out identically). The coframe itself is derived, not chosen: for transcendental $q$, every irreducible bicovariant first-order calculus on $\\mathcal O(SL_q(2))$ is $\\Gamma_\\zeta(v)$ for an irreducible corepresentation $v$ and $\\zeta^2 = 1$, of dimension $(\\dim v)^2$ (Heckenberger and Schmüdgen 1998, \\cite{heckenberger-schmudgen1998}). Requiring a classical limit forces $\\zeta = 1$, since the centre twist $\\varepsilon_{-1}(u) = -1$ leaves the quantum Lie algebra non-vanishing at $q = 1$, and rules out every dimension below four, since each summand has $\\dim v \\ge 2$. So the coframe is the unique minimal such calculus $\\Gamma_1(u)$ on the fundamental corepresentation, with $\\dim = 4 = \\dim(V \\otimes V^*)$. At first order its four directions are the three $\\mathfrak{sl}_2$ directions (the split Casimir $P - \\tfrac12$, whose trace vanishes), and the fourth, the inner form $\\theta = \\sum_i \\theta_{ii}$, enters only at second order (`QOU.PreTranscription.T2FundamentalCalculusClassicalLimit`). Woronowicz's three-dimensional calculus is left-covariant only. What N28 chooses is the soldering itself, identifying the curvature in $R_{\\int}$ with the curvature of $\\Gamma_1(u)$, together with the Ricci lift $\\Omega^2 \\to \\Omega^1 \\otimes \\Omega^1$ used to contract it. | condition 3(b) of the [quantum observable universe](#def:quantum-observable-universe) (former N46) |",
       "notation": "named-choice-n28",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -3583,8 +3583,8 @@
       "prefLabel": "one-dimensional channel",
       "definition": "A **one-dimensional channel** over a commutative ring $R$ is a bounded braid carrier along a line, conveying a braid word $\\beta \\in B_n$. The transmitted datum is the Markov trace $\\mathrm{tr}_M(\\beta) \\in R$.",
       "notation": "one-dim-qou-channel",
-      "scopeNote": "Defined at def:one-dim-qou-channel (definition) in \"Information-Theoretic Perspectives\", section \"Optical Fibres and 1D Quantum Channels\"; Lean: qou:QOU.Information.OneDimChannel.",
-      "source": "folio/quantum-observable-universe/information-theory/one-dim-qou-channel.md#def:one-dim-qou-channel",
+      "scopeNote": "Defined at def:one-dim-qou-channel (definition) in \"Mechanics of the Aether\", section \"Computation and channels\"; Lean: qou:QOU.Information.OneDimChannel.",
+      "source": "folio/quantum-observable-universe/mechanics-of-the-aether/one-dim-qou-channel.md#def:one-dim-qou-channel",
       "status": "authored"
     },
     {
@@ -4942,8 +4942,8 @@
       "prefLabel": "Skein resolution obstruction",
       "definition": "Let $L = \\hat{\\beta}$ be a link with $c$ crossings, and let $\\mathcal{R}(L)$ be its Skein resolution tree. The **Skein resolution obstruction** is the restriction of the universal class to the resolution tree: $$ \\kappa_c^{\\mathrm{comp}}(L, q) \\;=\\; \\mathrm{res}_{\\mathcal{R}}\\!\\bigl(w(A)\\bigr) \\;\\in\\; H^2(\\mathcal{R}, \\mathbb{G}_m). $$ This class is proportional to the spectral, collision, and elliptic restrictions. Under the axiom a single integer, $\\chi_{\\mathrm{eu}}(M_0) = -6$, controls whether these computational problems persist through the classical limit.",
       "notation": "skein-resolution-obstruction",
-      "scopeNote": "Defined at def:skein-resolution-obstruction (definition) in \"Stochastic Mechanics\", section \"Wigner obstruction reduction and twisted Hochschild tables\"; Lean: qou:QOU.BraidsAndKnots.SkeinResolutionObstruction.",
-      "source": "folio/quantum-observable-universe/stochastic-mechanics/skein-resolution-obstruction.md#def:skein-resolution-obstruction",
+      "scopeNote": "Defined at def:skein-resolution-obstruction (definition) in \"Mechanics of the Aether\", section \"The classical limit\"; Lean: qou:QOU.BraidsAndKnots.SkeinResolutionObstruction.",
+      "source": "folio/quantum-observable-universe/mechanics-of-the-aether/skein-resolution-obstruction.md#def:skein-resolution-obstruction",
       "status": "authored"
     },
     {
