@@ -34,7 +34,7 @@ Finally, let $m_p, M_1 \in R$ satisfy $(1 - q_i)^3 M_1 = q_i (1 + q_i)$. If $\ma
    6\,\mathrm{coendRank}(d, J) = (J + 1)(J + 2)(2J + 3) \quad (\forall J \in \mathbb{N}).
    $$
 
-3. **Cleared scale-chart separation of Convention U-1, backup $E_0$, and proton-anchored nuclear scales:** For $1 < q$ with $q\, q_i = 1$,
+3. **Cleared scale-chart separation of Convention U-1, backup $E_0$, and $q_0$-anchored nuclear scales:** For $1 < q$ with $q\, q_i = 1$,
    $$
    q(q + 1) < q^4 + 1, \qquad
    q^2 \bigl(1 - (1 - q_i)^2\bigr) = 2q - 1, \qquad

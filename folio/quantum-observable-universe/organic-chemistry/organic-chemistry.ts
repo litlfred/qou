@@ -19,6 +19,7 @@ export default chapter({
       title: "Covalent bonding as shared sub-Hopf links",
       label: "sec:covalent-bonding",
       blocks: [
+        "organic-chemistry-chapter-thread",
         "covalent-bonding-intro",
         "metallic-character-knot",
         "covalent-bond-types",
@@ -72,7 +73,6 @@ export default chapter({
         "organic-gb-confinement-toolbox",
         "organic-gb-confinement-toolbox-proof",
         "organic-gb-confinement-toolbox-conjecture",
-        "organic-gb-confinement-toolbox-comparison",
         "outro-organic-chemistry",
       ],
     }),

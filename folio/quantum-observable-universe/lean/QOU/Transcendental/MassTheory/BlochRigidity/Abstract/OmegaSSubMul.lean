@@ -1,4 +1,4 @@
-import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.InClass.subMul
+import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.InClassSubMul
 import QOU.Transcendental.MassTheory.BlochRigidity.Derivative
 import QOU.Core.BlochRigidityAlgebra
 import Mathlib.Analysis.Analytic.Constructions
