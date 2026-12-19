@@ -1142,6 +1142,8 @@ export default chapter({
         "demazure-fiber-markov-trace",
         "demazure-fiber-markov-trace-proof",
         "demazure-fiber-share",
+        "wenzl-bridge-jimbo-model",
+        "wenzl-bridge-jimbo-model-proof",
         "wenzl-bridge-applicability-qou",
         "operator-valued-magnitude-budget",
         "wenzl-bridge-applicability-qou-proof",
