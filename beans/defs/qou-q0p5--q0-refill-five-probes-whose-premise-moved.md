@@ -1,11 +1,11 @@
 ---
 # qou-q0p5
 title: 'q0-anchor refill: five probes whose premise has moved — re-run as failing record, update, or retire?'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-21T07:30:00Z
-updated_at: 2026-12-15T19:35:24Z
+updated_at: 2026-12-19T11:20:55Z
 parent: qou-k3er
 ---
 
@@ -55,3 +55,9 @@ All five witnesses now carry a top-level q0Anchor and none is in computations/q0
 - probe-k3-selfnormalized-recheck.witness.json: proton, allPassed false (option 1 in effect)
 - qbeta/d1b-published-41-quiver-confirms-node-count.witness.json: independent, allPassed true
 What remains is only whether the two allPassed-false probes should be updated or retired (options 2/3); the default (keep the failing record) is already what main holds. Suggest closing unless the owner wants 2 or 3. No card posted.
+
+
+## 2026-12-19 settled (thread Drain witness hygiene beans, PR 15771 commit 77305bedd1)
+- probe_k3_selfnormalized_recheck + witness retired to fsh-guts deprecated/probes (bin 8df9543e96) under the 2026-12-06 ruling: it patched fr_pullback_k3_test.qfac, which is gone; the k3 module now carries Molien (canonical) and dimq2_selfnorm arms itself, so the question is answered there. Stem removed from q0_anchor_manifest.json.
+- qbeta-zd-rescore-price kept as the failing record (option 1): per_observable_100x_status.py and qbeta_zd_gap_anatomy_probe.py read it, so it is potentially useful.
+- The other three were already passing with anchors (2026-12-15 check). Nothing left.
