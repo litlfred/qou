@@ -235,3 +235,13 @@ With t = u/(1−u) (so 1+t = 1/(1−u), dt = du/(1−u)²) the j = N−1 term of
 N = 1..6; it is not in Lean.) In Lean, `betaPoly` proves ∫₀¹ u^m (1−u)^k du = m! k!/(m+k+1)! by
 induction on k, and `rIntegral_eq_rClosed` proves **for every N** that
 2 ∫₀¹ rIntegrand N = rClosed N. Sorry-free; axioms propext, Classical.choice, Quot.sound.
+
+### I_k closed form as an exact integral in Lean (every k)
+
+`Ik_integral` (BetheLogSeries.lean, sorry-free) proves for every n and every a > 0:
+∫₀¹ wⁿ(1+w)³(w²−a)/(w+a) dw = Σ_{j=0}^{3} C(3,j)·[1/(n+j+2) − a/(n+j+1) + a(a−1)·J_{n+j}(a)],
+with J_m(a) = ∫₀¹ w^m/(w+a) dw = Σ_{i<m} (−a)^{m−1−i}/(i+1) + (−a)^m ln((1+a)/a) (`pow_div_linear`).
+At n = 2k−3, a = (k−1)/(k+1) this is I_k/k, so every term of the 1S series is a rational plus a
+rational multiple of ln(2k/(k−1)), now proved. The substitution y = (1−w)/(1+w) that brings I_k
+to this form is the algebraic `term_substitution`; the change of variables in the integral is not
+in Lean.

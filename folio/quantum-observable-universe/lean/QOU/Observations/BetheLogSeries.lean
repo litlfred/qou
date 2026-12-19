@@ -236,4 +236,71 @@ theorem termwise_on_eps {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
     (Filter.Eventually.of_forall fun t ht =>
       (Summable.of_norm_bounded (bound_summable hε) (fun n => f1S_bound hε (hsub t ht) n)).hasSum)
 
+/-! ### `I_k` for 1S as an exact integral (every `k`)
+
+`J m a = ∫₀¹ wᵐ/(w+a) dw`, and `Ik_integral` evaluates `∫₀¹ wⁿ (1+w)³ (w²−a)/(w+a) dw` in closed form;
+with `n = 2k−3`, `a = (k−1)/(k+1)` this is `I_k / k`, and `ln((1+a)/a) = ln(2k/(k−1))`. -/
+
+/-- `J m a = Σ_{i<m} (−a)^{m−1−i}/(i+1) + (−a)^m ln((1+a)/a)`. -/
+noncomputable def J (m : ℕ) (a : ℝ) : ℝ :=
+  ∑ i ∈ Finset.range m, (-a) ^ (m - 1 - i) / (i + 1) + (-a) ^ m * Real.log ((1 + a) / a)
+
+open intervalIntegral Real in
+theorem inv_shift {a : ℝ} (ha : 0 < a) : ∫ w in (0:ℝ)..1, (w + a)⁻¹ = log ((1 + a) / a) := by
+  rw [intervalIntegral.integral_comp_add_right (fun x => x⁻¹) a, zero_add,
+    integral_inv_of_pos ha (by linarith)]
+
+open intervalIntegral Real in
+theorem pow_div_linear (m : ℕ) {a : ℝ} (ha : 0 < a) :
+    ∫ w in (0:ℝ)..1, w ^ m / (w + a) = J m a := by
+  have hpt : ∀ w ∈ Set.uIcc (0:ℝ) 1, w ^ m / (w + a)
+      = ∑ i ∈ Finset.range m, w ^ i * (-a) ^ (m - 1 - i) + (-a) ^ m * (w + a)⁻¹ := by
+    intro w hw
+    rw [Set.uIcc_of_le zero_le_one] at hw
+    have : w + a ≠ 0 := by linarith [hw.1]
+    rw [power_over_linear m a w]; field_simp
+  rw [integral_congr hpt, integral_add (by apply Continuous.intervalIntegrable; fun_prop)
+    ((intervalIntegrable_inv (fun x hx => by
+        rw [Set.uIcc_of_le zero_le_one] at hx; linarith [hx.1]) (by fun_prop)).const_mul _),
+    integral_finset_sum (fun i _ => by apply Continuous.intervalIntegrable; fun_prop),
+    integral_const_mul, inv_shift ha, J]
+  congr 1
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [integral_mul_const, integral_pow]; simp; ring
+
+
+open intervalIntegral Real in
+/-- The 1S series term in closed form: with `n = 2k − 3`, `a = (k−1)/(k+1)`,
+`I_k = k · ∫₀¹ wⁿ (1+w)³ (w² − a)/(w + a) dw`. -/
+theorem Ik_integral (n : ℕ) {a : ℝ} (ha : 0 < a) :
+    ∫ w in (0:ℝ)..1, w ^ n * (1 + w) ^ 3 * (w ^ 2 - a) / (w + a)
+      = ∑ j ∈ Finset.range 4, ((Nat.choose 3 j : ℕ) : ℝ) *
+          (1 / ((n + j : ℕ) + 2 : ℝ) - a / ((n + j : ℕ) + 1 : ℝ) + a * (a - 1) * J (n + j) a) := by
+  have hpt : ∀ w ∈ Set.uIcc (0:ℝ) 1, w ^ n * (1 + w) ^ 3 * (w ^ 2 - a) / (w + a)
+      = ∑ j ∈ Finset.range 4, ((Nat.choose 3 j : ℕ) : ℝ) *
+          (w ^ (n + j) * w - a * w ^ (n + j) + a * (a - 1) * (w ^ (n + j) / (w + a))) := by
+    intro w hw
+    rw [Set.uIcc_of_le zero_le_one] at hw
+    have : w + a ≠ 0 := by linarith [hw.1]
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, pow_add]
+    norm_num [Nat.choose]
+    field_simp; ring
+  have hint : ∀ m : ℕ, IntervalIntegrable (fun x : ℝ => x ^ m / (x + a)) MeasureTheory.volume 0 1 :=
+    fun m => ContinuousOn.intervalIntegrable (ContinuousOn.div (by fun_prop) (by fun_prop)
+      (fun x hx => by rw [Set.uIcc_of_le zero_le_one] at hx; linarith [hx.1]))
+  rw [integral_congr hpt, integral_finset_sum (fun j _ => by
+    apply IntervalIntegrable.const_mul
+    exact ((Continuous.intervalIntegrable (by fun_prop) _ _).sub
+      (Continuous.intervalIntegrable (by fun_prop) _ _)).add ((hint _).const_mul _))]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [integral_const_mul, integral_add ((Continuous.intervalIntegrable (by fun_prop) _ _).sub
+      (Continuous.intervalIntegrable (by fun_prop) _ _)) ((hint _).const_mul _),
+    integral_sub (Continuous.intervalIntegrable (by fun_prop) _ _)
+      (Continuous.intervalIntegrable (by fun_prop) _ _),
+    integral_const_mul, integral_const_mul, pow_div_linear _ ha]
+  simp_rw [← pow_succ, integral_pow]
+  congr 1
+  simp only [one_pow, zero_pow (Nat.succ_ne_zero _), sub_zero]
+  push_cast; ring
+
 end QOU.Observations.BetheLogSeries
