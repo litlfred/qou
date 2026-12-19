@@ -3,7 +3,7 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 518,
+  "tactic": 443,
   "open": 88,
   "constant": 61
  },
@@ -71,9 +71,6 @@
   },
   "lean/BraidKnotOctonion/JimboGL.lean": {
    "tactic": 3
-  },
-  "lean/BraidKnotOctonion/M1EdgeCalculus.lean": {
-   "tactic": 14
   },
   "lean/BraidKnotOctonion/MajFormula.lean": {
    "tactic": 4
@@ -176,23 +173,14 @@
   "lean/BraidKnotOctonion/RossoJonesGeneral.lean": {
    "tactic": 6
   },
-  "lean/BraidKnotOctonion/RossoJonesMiddle.lean": {
-   "tactic": 14
-  },
   "lean/BraidKnotOctonion/RossoJonesTorusLink.lean": {
    "tactic": 8
-  },
-  "lean/BraidKnotOctonion/SchurWeylTrace.lean": {
-   "tactic": 16
   },
   "lean/BraidKnotOctonion/SeminormalContentCasimir.lean": {
    "tactic": 1
   },
   "lean/BraidKnotOctonion/SpechtWedderburnLe12.lean": {
    "tactic": 1
-  },
-  "lean/BraidKnotOctonion/TensorEmbeddingGL.lean": {
-   "tactic": 8
   },
   "lean/BraidKnotOctonion/TensorMarkovModel.lean": {
    "tactic": 1
@@ -428,9 +416,6 @@
   "lean/MathlibExt/RothAssembly.lean": {
    "tactic": 1
   },
-  "lean/MathlibExt/RothAuxiliaryPolynomial.lean": {
-   "tactic": 11
-  },
   "lean/MathlibExt/RothIndex.lean": {
    "tactic": 15
   },
@@ -531,7 +516,7 @@
    "tactic": 1
   },
   "lean/QOU/BraidsAndKnots/WedderburnTrace.lean": {
-   "tactic": 14
+   "tactic": 2
   },
   "lean/QOU/BringsSurface/DominationSqueeze.lean": {
    "open": 1
