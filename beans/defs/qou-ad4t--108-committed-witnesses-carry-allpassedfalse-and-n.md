@@ -434,3 +434,6 @@ Re-measured: 215 witnesses with allPassed false or a failed assertion (was 111 o
 - regenerate or fix, 78: read by code or docs.
 - investigate, 47: witness unread but producer cited by audit docs or code.
 - investigate, 60: computed in Nov/Dec, mostly recent preregistered negatives that should not use allPassed.
+
+## 2026-12-19 — re-ran the 18 that content blocks read
+0 of 18 turn green. Full mpmath 1.4.1 + pyhecke_native env; nothing committed. Groups: 7 recorded negatives (keep), 5 honest accuracy misses, 5 real cross-computation inconsistencies (a4-brunnian tau_L4 exact vs f64; qbeta-per-block sum y chi vs tau_M; qbeta-symbolic-chain alpha vs N3 witness; qbeta-c3-imq-qstar anchors; vol-density per-block vs production), 1 cannot run (qbeta-decay-sdp-full-ck, blocked on qou-cds1). Numbers moved on re-run for b3-charge-decomposition-a3, delta-lambda-canonical-residual and vol-density-per-block-wiring (stale, refresh needs owner). Several producers do not set their own dps (h2-molecular-binding 15, mu3 30). Report: /mnt/project-files/ad4t-triage-2026-12-19/regen-18/report.md
