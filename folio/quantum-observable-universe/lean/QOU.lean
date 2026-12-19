@@ -2389,6 +2389,7 @@ import QOU.Nuclear.PairingSeesCommutator
 import QOU.Nuclear.ParityMapCandidates
 import QOU.Nuclear.ParityModulatedRatio
 import QOU.Nuclear.PauliKineticSymmetryShape
+import QOU.Nuclear.WignerContactLaneCoefficient
 import QOU.Nuclear.PhaseBlockResolution
 import QOU.Nuclear.PhaseFailsLogFunctionalEquation
 import QOU.Nuclear.PhiBSArgumentIdentification
