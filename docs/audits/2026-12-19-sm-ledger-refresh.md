@@ -28,3 +28,9 @@ PR 15714 and merged PR 15220 both use `clearedKron1Vertex` and both address row 
 
 ## Not checked
 Thread states come from the project thread list, not from reading each thread. Strangler and paper-preflight were not re-run after the reorg merge.
+
+## Diff of PR 15714 against merged PR 15220 on row 31 (done 2026-12-19)
+- No duplicate declaration names: 15714 adds `Ratio`, `scale`, `kron_contact`, `kron_pure_contact`, `weinbergCoeff`, `patiSalamCoeff`, `rowCoeff` in `Sm36KronContacts`; 15220 has `row31_patisalam_scale_hierarchy_patch_variation_and_selection` and `row32_...`.
+- Convention differs: 15220 writes the scale as `MZ * s^k` with `s = 1/(q^2 - 1)` (`(q^2-1) * s = 1`); 15714 writes `scale MZ u k = MZ * u^k` with `u` free, so `u := s` matches. 15714's `scale_seven_sq` is the special case of 15220's `(MZ s^7)^2 = MZ (MZ s^14)`.
+- What 15714 adds: the Kron-elimination contact form of the two coefficients and the row-to-coefficient map `rowCoeff`. What it does not add: the scale ordering, patch variation, or Delta(3B) = 0, which stay in 15220.
+- Row 36 now has an owner: the Wire SM-36 rows thread (coordinator request 2026-12-19). 15229 already proves the dichotomy characterisation and biconsistency; the dichotomy itself stays open.
