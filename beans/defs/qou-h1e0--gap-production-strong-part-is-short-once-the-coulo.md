@@ -61,3 +61,4 @@ docs/audits/2026-12-19-unbonded-contact-jones-weight.md. Open: the level (a_v 3.
 - Audit docs/audits/2026-12-19-contact-weight-as-trace-weight.md; probe computations/probes/contact_weight_tv_trace/.
 - 2026-12-19 T3 (PR 15958): N44 cell factors T, O are not ratios of coefficient-free trace weights: bar grading q^{4k} makes q·T·O = 1 impossible for q > 1 (Lean cell_factors_not_bar_graded). Open: traces with odd Laurent coefficients (τ(q·e) = s₁₁), and the energy reading.
 - 2026-12-19 T4 (PR 15958): with q-power coefficients exactly one cell-factor pair survives, {[2]²/[4], [4]/(q[2]²)} (robust to 6 strands, |k| ≤ 4). Open: orientation (κ ≈ 0.932 or 1.073 at q₀), why single trace weights, energy reading.
+- 2026-12-19 T5 (PR 15958): q → 1 does not orient the T4 pair ([2]²/[4] is 1 − O((q−1)²), the other 1 − O(q−1)). Still open: orientation, why single trace weights, energy reading.
