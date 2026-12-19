@@ -78,11 +78,11 @@ See [Table 6](#tbl:mass-formula-validation-table6-data).
 
 **Hecke-engine certificate validation**
 
-Compute exact Gröbner--Shirshov certificates for 47 isotopes. Each certificate contains $\mathrm{net}(q_0)$, $\mathrm{tr\_alt}(q_0)$, and $F_\mathrm{Pauli}(q_0)$. The fields encode combinatorial crossing structure, not direct mass.
+Compute exact Gröbner--Shirshov certificates for 47 isotopes. Each certificate contains $\mathrm{net}(q_0)$ and $\mathrm{tr\_alt}(q_0)$ of the projected normal form. The fields encode combinatorial crossing structure, not direct mass.
 
 **Certificate fields and the $6 \times 6$ transfer matrix**
 
-The certificate fields evaluate polynomials from the $6 \times 6$ transfer matrix of $H_3(q)$. This matrix captures all three irreps. The adjoint representation requires all three channels to compute $F_\mathrm{Pauli}$.
+The Pauli factor is not a certificate field. It is the ratio $\chi_{(1^A)}/\chi_{(A)}$ of the two one-dimensional characters, which factor over the crossings of the nucleus element, so $F_\mathrm{Pauli} = (-1)^{\binom{A}{2}} q^{2(\binom{N}{2} - \binom{Z}{2})}$ without any normal form. The $6 \times 6$ transfer matrix of $H_3(q)$ carries all three irreps; only the standard block $\chi_{(2,1)}$ needs more than the per-crossing eigenvalues.
 
 **Nucleon NF structure and binding receptivity**
 

@@ -200,3 +200,30 @@ Parked for an owner decision:
 - Confinement operator selection: the six candidates times typed crossings were evaluated exactly (sympy, proton q0) on the three irreducibles of H3; the tr_M column already matched convention D. NEGATIVE (scope a): the old "B3 has the smallest |Delta net|" check does not survive in characters. The one-dimensional characters depend only on exponent sum, so all four exponent-sum-zero candidates (identity, B3, (s0 s1^-1)^2, s0 s1^-1) leave them fixed; in the (2,1) channel B3 shifts the proton by 0.0148 and (s0 s1^-1)^2 by 0.0142. The selection rests on the Brunnian closure alone. Script: /mnt/project-files/n26-invariant-rework/confinement_character_channels.py.
 - Parked: demand counts (negative normal-form coefficients) are basis-dependent and stay with the demand / confinement-SDP family; the float64 producer computations/confinement-operator-selection.py still emits `net` (compute producers are an owner decision).
 - 2026-12-19: owner chose "Retire it to fsh-guts" for `conj:q-beta-spectral-bridge`. It was already binned on main by a7c29649eb5 (2026-12-15, issue #14945), which this branch carries after the merge of main, so nothing further moves.
+
+## Family 1: Pauli witnesses in characters (2026-12-19)
+
+Owner card 2026-12-19 03:20Z "Restate 1 and 3, retire 2". Preregistration
+`docs/audits/2026-12-19-pauli-witness-characters-prereg.md`, probe
+`computations/probes/pauli_witness_characters/probe.py`: P1-P3 pass for every (Z, N) with A <= 6
+(exact sympy, explicit Hecke reduction).
+
+Result: the hecke-engine nucleus element is a product of crossing factors, so both one-dimensional
+characters factor and F_Pauli = chi_(1^A)/chi_(A) = (-1)^C(A,2) q^{2(C(N,2) - C(Z,2))}. For Z = N it is
+(-1)^C(A,2). Lean: `QOU/MassTheory/PauliWitness/CharacterRatio.lean` (per-crossing ratio, product, pp*nn = 1,
+balanced case), and the witness-4he/8be/12c siblings now prove chi_(1^A) = chi_(A) on their elements; all
+lean-direct exit 0, no sorry.
+
+Numbers that moved: the recorded witnesses 0.812 / 0.368 / 0.129 (4He, 8Be, 12C) and the table3 column
+(0.638 ... 0.059) came from the I8 + I9 projection, which does not commute with the characters
+(chi_(A)(sigma_i sigma_{i+1}) = q^2 against q for the absorbed term). They are replaced by the closed form.
+The mass-comparison table4 F_Pauli column (1.005, 0.900, ...) is replaced the same way. The 34 % even-odd
+"pairing enhancement" (net ratio 6.64/4.96 at A = 6) is a feature of the projection; in characters the ratio
+is 2q^{-5}/(q + q^{-1}) ~ 0.590. Removed from mass-formula-validation table4: the Q(137Cs) and Q(210Bi)
+rows, which used the fixed heavy factors F_Pauli = 0.6382 and F_deg2 = 0.5904 of the convention-C
+z_aux table (Cs: 0.53750 vs 0.51400 MeV, +4.6 %; Bi: 1.28191 vs 1.16270 MeV, +10.3 %); the character
+Pauli factor for those nuclei is a large power of q and cannot replace them.
+
+Retired to fsh-guts `retired-lean/pauli-witness/`: library `witness_4He/8Be/12C.lean`, which carried the
+measured factor as a class field (self-assuming projections). The 21 stripped-polynomial data files
+`Witness*.lean` are kept as data of the projected element.
