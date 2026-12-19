@@ -1,3 +1,5 @@
+import QOU.Confinement.PhaseBoundaryMinorZeros
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Topology.Connected.Clopen
 import Mathlib.Topology.Order.OrderClosed
@@ -6,9 +8,13 @@ import Mathlib.Topology.Instances.Real.Lemmas
 /-!
 # Phase boundaries: constant active support on a phase
 
-Bean `qou-t3cf`, item 2, the topological step. The algebraic step (item 1: a principal minor
-that is not identically zero has finitely many zeros) is in
-`QOU.Confinement.PhaseBoundaryMinorZeros`, over any integral domain.
+Bean `qou-t3cf`. Item 1: a principal minor of a Laurent Gram matrix that is not identically
+zero vanishes at finitely many `q` (`principalMinor_unitZeros_finite`,
+`principalMinor_zeros_finite`, over any integral domain `R`; the Laurent-polynomial step
+`laurent_unitZeros_finite` is in `QOU.Confinement.PhaseBoundaryMinorZeros`). Evaluation is a
+ring map, so it commutes with `det` (`RingHom.map_det`). Item 2 is the topological step below.
+The Gram matrix stays a matrix: a principal minor is a determinant of a submatrix (case 4 of
+the matrix-to-end skill).
 
 ## What this does not give
 
@@ -32,6 +38,39 @@ Base ring: `ℝ`, because openness of `{x > 0}` is a statement about the real to
 -/
 
 namespace QOU.Confinement.PhaseBoundaryMinorZeros
+
+open LaurentPolynomial
+
+section Minors
+
+variable {R : Type*} [CommRing R] [IsDomain R]
+
+/-- **A principal minor that is not identically zero vanishes at finitely many units.** -/
+theorem principalMinor_unitZeros_finite {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (G : Matrix ι ι R[T;T⁻¹]) (s : Finset ι)
+    (hs : (G.submatrix ((↑) : s → ι) ((↑) : s → ι)).det ≠ 0) :
+    {u : Rˣ | ((G.map (evalAt u)).submatrix ((↑) : s → ι) ((↑) : s → ι)).det = 0}.Finite := by
+  have heq : ∀ u : Rˣ, ((G.map (evalAt u)).submatrix ((↑) : s → ι) ((↑) : s → ι)).det
+      = evalAt u (G.submatrix ((↑) : s → ι) ((↑) : s → ι)).det := by
+    intro u
+    rw [RingHom.map_det]
+    rfl
+  simp_rw [heq]
+  exact laurent_unitZeros_finite _ hs
+
+/-- **On any subset `S` of the `q`-line** (for `R = ℝ`, the generic line `q > 1`): the `q ∈ S`
+at which a principal minor that is not identically zero vanishes form a finite set, so its
+phase boundaries are isolated points. -/
+theorem principalMinor_zeros_finite {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (G : Matrix ι ι R[T;T⁻¹]) (s : Finset ι)
+    (hs : (G.submatrix ((↑) : s → ι) ((↑) : s → ι)).det ≠ 0) (S : Set R) :
+    {q : R | q ∈ S ∧ ∃ u : Rˣ, (u : R) = q ∧
+      ((G.map (evalAt u)).submatrix ((↑) : s → ι) ((↑) : s → ι)).det = 0}.Finite := by
+  refine ((principalMinor_unitZeros_finite G s hs).image Units.val).subset ?_
+  rintro q ⟨-, u, rfl, hu⟩
+  exact ⟨u, hu, rfl⟩
+
+end Minors
 
 /-- **Strict complementarity makes the active support constant on a phase.** -/
 theorem activeSupport_const_of_strictComplementary {X : Type*} [TopologicalSpace X]
