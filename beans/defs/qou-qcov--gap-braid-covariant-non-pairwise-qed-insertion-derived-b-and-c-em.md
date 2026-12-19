@@ -66,3 +66,7 @@ Open: magnetic scale (c_em); q-deformed spin exchange untested; flavour-space b 
 
 ## 2026-12-19T17:20Z — stage 3 (coordinator 16:07Z order: q-exchange, Lean q=1, scale)
 q-deformed spin exchange (q⁻¹·U_q(gl₂) Hecke on spin factors): q=1 limit = DGG; real eigenvalues at q₀; n−p (J=1/2 branch) ≈ −0.335098 vs −0.332133 classical swap. Two exchange choices, none selected by the model; choosing by data = fit. Probe computations/qcov/qcov_spin_route_gl4_qexchange_probe.py. Next: Lean for q=1 values (Matrix ratchet question to owner), then scale.
+
+## 2026-12-19T18:05Z — Lean ring-level and scale stage
+Lean: SymmetricExchangeTransfer.lean (ring level, sorry-free, sweep green) shows that on flavour-symmetric states the spin exchange equals the flavour exchange, so the q=1 magnetic values are classical (head 46c5c2c313). The owner card on whether to also admit a thin Matrix file is open.
+Scale: preregistered (3f78980605), then probe qcov_magnetic_scale_comparison_probe.py (f02d31c7de). S1: c_em is NOT derived; the contact density and strand mass have no CAL route (prior art np_em_unit_magnetic 2026-12-03; Cottingham Option 1; waits on qou-1jqd). S2 comparison only: Delta E_M = +0.010076 MeV (swap) / +0.010166 MeV (q-exch) vs reading +0.010112. Nothing wired. Bean stays open: b != 0 covariant EM insertion and c_em both open.
