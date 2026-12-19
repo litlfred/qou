@@ -29,3 +29,11 @@ Literature: Jimbo (1986) for the gl_N R-matrix; Kirillov–Reshetikhin and Bakal
 
 ## Stop rule
 If T4 does not give `{q², −1, q⁻²}`, the Ř convention is wrong. Stop, fix it, and add an addendum before reading T1–T3.
+
+## Addendum 1 (2026-12-19, before running it): all weight sectors
+The owner asked whether the test used all strands. The first run used four weight sectors that
+each contain two W-indices and two V-indices. This addendum repeats T1 and T2 on **every** weight
+sector of `5^{⊗4}` (all 70 multisets of four indices from `{1,…,5}`), with the same operators, at
+the same `q = 2` and `3/2`. Script `all_sectors.py`. Same verdict rule: the lead holds only if the
+pooled roots of `B` on `Λ²5 ⊗ Λ²5` are `∝ {q², −1, q⁻²}` and the quark block is invariant in every
+sector where it is nonzero.
