@@ -46,3 +46,18 @@ Done: generic `TriSurface` core + Bring 24-vertex instance; Čech chain (Space, 
 PoincareHopf) generalised; `deg c₁(T) = ∑ faceChernInt`; on Bring this is 24 − 90 + 60 = −6
 (`kappaZeroBring`). `BringKappaZeroAgreesWithModel` removed. Still open: the citation that
 `Bring.bring.Surf` is Bring's curve topologically (not formalised). Bean stays open.
+
+## 2026-12-19 — A5 action of signature (0; 2, 5, 5), kernel-checked (PR #16070, issue #16067)
+
+The owner chose "Prove the A5 action, cite uniqueness". `QOU/BringsSurface/BringA5Action.lean` proves the following by kernel computation:
+
+- A5 acts on `Bring.bring` (`actPerm`, by conjugating the icosahedron's twelve 5-cycles, diagonally on both sheets).
+- The action permutes the oriented triangles in one free orbit, and it is free setwise too.
+- There are two vertex orbits of 12, with stabilisers of order 5.
+- There is one edge orbit of 30, with flipping stabilisers of order 2, and one free edge orbit of 60.
+- Riemann–Hurwitz holds for (0; 2, 5, 5).
+
+Still open, and the reason this bean stays open: the step "such a surface is Bring's curve" (Riemann existence, and one (2, 5, 5) class under Aut A5). It is the premise class `TriSurface.BringCurveRealisesTriangulation` in `Genus4KappaZeroIsEuler.lean`, which has no instance. Possible follow-ups:
+
+- kernel-check the single generating-vector class;
+- prove the isomorphism with the dart model `deg3_icosahedral_surface`.
