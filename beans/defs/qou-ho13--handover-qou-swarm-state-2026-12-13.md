@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T10:53:25Z
+updated_at: 2026-12-19T11:11:00Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,7 +30,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-19T10:53:25Z
+- none pushed within 30 min as of 2026-12-19T11:11:00Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -52,7 +52,7 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-19T10:53:25Z from live section files._
+_Generated 2026-12-19T11:11:00Z from live section files._
 
 **Section: aether filtrations, global inverse problem** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX)) — from `section-aether-filtrations-inverse.md`
 - None for the owner. Both cards answered 23:34Z (admit; narrow statements).
@@ -376,7 +376,7 @@ Next: A3 slope test with the computed S values for n = 2..12; findings doc; 70-d
   - Work-around: proved the algebraic parts in Lean (BetheLogSeries.lean); the probes carry the 90-digit value.
   - Narrowed: ln k0(1S) = 2 + 4 ln 2 + sum_k (2/k - I_k), with I_k in closed form in Q(a) + Q(a) ln(2k/(k-1)), a = (k-1)/(k+1). Same shape as gamma. Agrees with the corrected so(4,2) integral to 32 digits. The constant 2 + 4 ln 2 is now derived. The same series holds for every nS, with a derived rational constant r_N = 2, 7, 13, 59/3, 161/6, 172/5, checked for n = 1..4 (commit 715536db8a). Open: justify the termwise interchange in Lean, and whether the sum is an exponential period. Possible shared Sturmian machinery with PR 15815 (polarizability 9/2).
 
-<!-- file:section-lean-backing-gists.md (modified 2026-12-19 10:45Z) -->
+<!-- file:section-lean-backing-gists.md (modified 2026-12-19 11:10Z) -->
 #### Section: Lean backing gaps and gist formalisation (19 beans, triage group E)
 
 Thread: [Close Lean backing gaps and formalise gists](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUoxFbqdoJDBKkmqxinKQMA)
@@ -410,8 +410,9 @@ Updated: 2026-12-19 09:00Z
 - 2026-12-19: c3c0000de HeckeWedderburnSymbolic (ja3t items 1, 3); third T3 file, same class as card.
 - 2026-12-19 10:xxZ: owner ruled "Full t2 rewrite" (supersedes the T3 admit). Done on branch: new Core/HeckeWordAction.lean (word-built actions, no End algebra); HeckeNormalFormBasis without Submodule/Orzech (Jones words evaluate to single basis vectors); HeckeWedderburnData/Symbolic use the word-built seminormal action. Ruling recorded in docs/coordination/owner-rulings.md. PR card (cmsg_011bkBLBMGfXd4kzKFRJBWKuGgUJzJaVXdy1FeXYCDk9GR) still unanswered.
 - 2026-12-19: PR #15865 opened (issue #15864): T2 Hecke rewrite + gist Lean; handed to merge steward.
+- 2026-12-19 11:10Z: PR #15865 merged.
 
-<!-- file:section-lean-verify-helper.md (modified 2026-12-19 05:59Z) -->
+<!-- file:section-lean-verify-helper.md (modified 2026-12-19 11:10Z) -->
 #### Lean verification helper (parallel to merge steward)
 - Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu4yRMx2vhhC9XqqmxQo886K
 Updated at: 2026-12-19T05:59:57Z
@@ -423,6 +424,7 @@ Updated at: 2026-12-19T05:59:57Z
 - Tooling: scratch /tmp/vpg.sh <pr> <branch> (cone, axiom check, KG check). Long cones need background runs (over 600 s).
 - Next step: keep answering steward verification requests at live heads.
 Latest (2026-12-19 chunk 2): 15513 0778e8ee, 15521 4315149d, 15622 d87152d1, 15672 90d16131, 13468 d880c47d, 13690 40879e79, 13692 97375a4c, 15481 cd742b58, 15528 9f180f61, 15486 8b82879b (own delta), 15527 a17cd7d6, 15480 a10aa45e PASS; 15577 inconclusive (stacked); 15812 unverified (deliberate sorry in RankErratumAsPrinted)
+Updated 2026-12-19T11:10:52Z: active. Awaiting re-merge of main on 15740/15474/15472/15486/15622 (heads unchanged: 39967ceb, bbbf5486, 55186b81, 2bf4a687, d87152d1). Also passed since last: 15800 49cd41c6, 15842 d5d04db2, 15837 a6128b4c, 15844 b90ea7c5, 15808 9b27bc7d, 15817 af82592d, 15861 dc86b798, 15815 24a62fca, 15862 969c22fa, 15821 b45540e9, 15489 b686fced, 15865 68c16482, 15614 849038b7. 15812/15577 open (see chunk 2).
 
 <!-- file:section-length-from-cal-pressure.md (modified 2026-12-19 06:58Z) -->
 #### Section: lengths from CAL, quantum pressure and proton radius (thread "Get length from unit epsilon and pressure", session 0151ZZJzjpZrunfxvGyJDVaY)
@@ -1005,3 +1007,4 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T10:19:45Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T10:36:48Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T10:53:25Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T11:11:00Z keeper: heartbeat (0 live peer(s) under qou-swrm).
