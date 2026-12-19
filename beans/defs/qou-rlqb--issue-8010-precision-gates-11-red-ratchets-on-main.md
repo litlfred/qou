@@ -52,3 +52,5 @@ Full `precision-gates.sh` run after batches 1-4: 12 red down to 3, then 2 of tho
 - witness shape guard: red only from the gate run's own audit-witness rewrites; clean tree shows 0 modified, 0 collapsed.
 - Still red: q0-anchor refill ratchet, 1 witness left (lamb_q_continuum q-continuum witness); its producer is slow at q=1.02 and is re-running.
 Ratchets now green: mixed mpf/f64 serializer (22 to 0), reference-literal (0 NEW), witness-value copy (14 to 0), raw-float64 (2 to 0), scriptFile provenance, q0 consistency.
+
+2026-12-19: Owner card "Use h² everywhere" implemented on PR 15798 (commit 364642bd5a, merged main at e2ed2583bf). EM Form-B α cubic uses h² in all 18 former ħ_q² producers; witnesses regenerated; 1/α = 137.03599912695. EW α_v cubic left on ħ_q²; separate owner card.
