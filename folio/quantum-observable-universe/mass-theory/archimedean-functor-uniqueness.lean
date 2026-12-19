@@ -210,7 +210,7 @@ theorem pentagon_at_inv (f : ℝ → ℝ)
     have : (1 : ℝ) - x⁻¹ ≠ 0 := sub_ne_zero.mpr (Ne.symm hxi1)
     field_simp
     have : x - 1 ≠ 0 := sub_ne_zero.mpr hx1
-    field_simp
+    (try field_simp)
     ring
   have e3 : (1 - x⁻¹) / (1 - x) = (-x)⁻¹ := by
     have : (1 : ℝ) - x ≠ 0 := sub_ne_zero.mpr (Ne.symm hx1)

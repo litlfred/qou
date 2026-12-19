@@ -86,7 +86,7 @@ theorem qGaussianSolvesQHeat (q : ℝ) (hq : 0 < q) (n : ℕ) :
         = N + 2 * r * x i + r ^ 2 := by
       intro r
       rw [norm_add_sq_real, inner_smul_right, EuclideanSpace.inner_single_right, norm_smul,
-        EuclideanSpace.norm_single]
+        PiLp.norm_single]
       simp
       ring
     set E : ℝ → ℝ := fun r => -(q ^ 2 * (N + 2 * r * x i + r ^ 2)) / (4 * t) with hEdef
@@ -97,7 +97,7 @@ theorem qGaussianSolvesQHeat (q : ℝ) (hq : 0 < q) (n : ℕ) :
         have := (((hasDerivAt_id r).const_mul 2).mul_const (x i)).const_add N |>.add
           ((hasDerivAt_id r).pow 2)
         convert this using 1
-        simp
+        all_goals first | (funext s; simp only [Pi.add_apply, Pi.pow_apply, id_eq]) | (simp; ring1) | simp
       have := ((h1.const_mul (q ^ 2)).neg).div_const (4 * t)
       simpa [hEdef, hE'def, neg_div] using this
     have hE'd : ∀ r, HasDerivAt E' (-(q ^ 2 * 2) / (4 * t)) r := by

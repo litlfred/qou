@@ -25,7 +25,7 @@ to the hyperreal order; and the limit comparison `L ≤ M` follows through that 
 hyperreal inequality. -/
 theorem hyperreal_limit_transfer :
     (∀ {a : ℕ → ℝ} {L : ℝ}, TendstoReal a L →
-      Hyperreal.st (Hyperreal.ofSeq a) = L) ∧
+      ArchimedeanClass.stdPart (Hyperreal.ofSeq a) = L) ∧
     (∀ {a b : ℕ → ℝ}, EventuallyLE a b →
       Hyperreal.ofSeq a ≤ Hyperreal.ofSeq b) ∧
     (∀ {a b : ℕ → ℝ} {L M : ℝ}, TendstoReal a L → TendstoReal b M →

@@ -110,7 +110,7 @@ include h
 
 /-- The descended (central) part: projection onto `Z(A)` along `[A,A]`. -/
 noncomputable def desc : A →ₗ[K] A :=
-  (centreSub K A).subtype ∘ₗ Submodule.linearProjOfIsCompl _ _ h
+  (centreSub K A).subtype ∘ₗ Submodule.projectionOnto _ _ h
 
 /-- The transient part `x − desc x`. -/
 noncomputable def trans : A →ₗ[K] A := LinearMap.id - desc h
@@ -119,7 +119,7 @@ theorem decomp (x : A) : x = desc h x + trans h x := by
   simp [trans]
 
 lemma desc_mem_centreSub (x : A) : desc h x ∈ centreSub K A :=
-  (Submodule.linearProjOfIsCompl _ _ h x).2
+  (Submodule.projectionOnto _ _ h x).2
 
 theorem desc_mem_center (x : A) : desc h x ∈ Subalgebra.center K A :=
   (Subalgebra.mem_toSubmodule _).1 (desc_mem_centreSub h x)

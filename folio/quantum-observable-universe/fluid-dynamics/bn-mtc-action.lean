@@ -113,7 +113,7 @@ theorem bnAction
     {B S : Type*} [Group B] [Group S]
     (V : C) (hV : (β_ V V).hom ≫ (β_ V V).hom ≠ 𝟙 (V ⊗ V))
     (π : B →* S) (σ : B) (hπ : π σ ^ 2 = 1)
-    (ρ : B →* Aut (V ⊗ V)) (hρσ : ρ σ = (show Aut (V ⊗ V) from β_ V V)) :
+    (ρ : B →* Aut (V ⊗ V)) (hρσ : ρ σ = Aut.of (β_ V V)) :
     ¬ ∃ φ : S →* Aut (V ⊗ V), ρ = φ.comp π :=
   not_factorsThrough_of_sq_ne_one π ρ σ hπ
     (by rw [hρσ]; exact braiding_sq_ne_one V hV)

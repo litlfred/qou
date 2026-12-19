@@ -54,9 +54,9 @@ theorem encode_lt {n : ℕ} (w : List (Fin n)) : encode w < n ^ w.length := by
       have key : encode (a :: l) < n ^ (l.length + 1) :=
         calc encode (a :: l)
             = a.val * n ^ l.length + encode l := rfl
-          _ < a.val * n ^ l.length + n ^ l.length := add_lt_add_left ih _
+          _ < a.val * n ^ l.length + n ^ l.length := (add_lt_add_iff_left _).mpr ih
           _ = (a.val + 1) * n ^ l.length := by ring
-          _ ≤ n * n ^ l.length := mul_le_mul_right' han _
+          _ ≤ n * n ^ l.length := Nat.mul_le_mul_right _ han
           _ = n ^ (l.length + 1) := by ring
       simpa using key
 
@@ -79,16 +79,16 @@ theorem encode_lt_of_lex {n : ℕ} {w w' : List (Fin n)}
       have hrec := ih hlen
       show a.val * n ^ l₁.length + encode l₁ < a.val * n ^ l₂.length + encode l₂
       rw [hlen]
-      exact add_lt_add_left hrec _
+      exact (add_lt_add_iff_left _).mpr hrec
   | @rel a l₁ b l₂ hab =>
       intro h
       have hlen : l₁.length = l₂.length := by simpa using h
       have hb : a.val + 1 ≤ b.val := hab
       show a.val * n ^ l₁.length + encode l₁ < b.val * n ^ l₂.length + encode l₂
       calc a.val * n ^ l₁.length + encode l₁
-          < a.val * n ^ l₁.length + n ^ l₁.length := add_lt_add_left (encode_lt l₁) _
+          < a.val * n ^ l₁.length + n ^ l₁.length := (add_lt_add_iff_left _).mpr (encode_lt l₁)
         _ = (a.val + 1) * n ^ l₁.length := by ring
-        _ ≤ b.val * n ^ l₁.length := mul_le_mul_right' hb _
+        _ ≤ b.val * n ^ l₁.length := Nat.mul_le_mul_right _ hb
         _ = b.val * n ^ l₂.length := by rw [hlen]
         _ ≤ b.val * n ^ l₂.length + encode l₂ := Nat.le_add_right _ _
 
@@ -215,9 +215,9 @@ def WordTick {n : ℕ} (w w' : List (Fin n)) : Prop := ∃ i, w' = w ++ [i]
 theorem word_no_closedChainAt (n : ℕ) (w : List (Fin n)) :
     ¬ Relation.TransGen (WordTick (n := n)) w w := fun h =>
   degLex_no_closedChain n w
-    (Relation.TransGen.mono (fun a b hab => by
+    (Relation.TransGen.mono (r := WordTick (n := n)) (fun a b hab => by
       obtain ⟨i, rfl⟩ := hab
-      exact degLex_append_singleton a i) h)
+      exact degLex_append_singleton a i) w w h)
 
 /-- The statement of `prop:braiding-induced-ordering`: for every finite
     alphabet `Fin n`, `DegLex` on words is well-founded. -/

@@ -105,7 +105,7 @@ theorem surreal_squeeze_hyperreal (δ : ℝ) (hδ : 0 < δ) :
     Hyperreal.epsilon ^ 3 < (hyperrealStandardEmbedding δ) ^ 2 * Hyperreal.epsilon⁻¹ :=
   surreal_squeeze_nonarchimedean hyperrealStandardEmbedding
     hyperrealStandardEmbedding_strictMono Hyperreal.epsilon_pos
-    (fun r hr => Hyperreal.epsilon_lt_pos r hr) δ hδ
+    (fun r hr => Hyperreal.epsilon_lt_of_pos hr) δ hδ
 
 /-- **Surreal squeeze.**  In any linearly ordered field, if `ε` is a positive
 infinitesimal (`0 < ε < 1`) dominated by the standard-scale deviation

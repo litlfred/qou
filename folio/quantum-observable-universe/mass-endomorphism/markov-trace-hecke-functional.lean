@@ -2403,27 +2403,27 @@ noncomputable def shiftC (hqi : q * qi = 1) {m n : ℕ} (k : ℕ) (hkn : m + k �
 theorem inclC_σ (hqi : q * qi = 1) {m n : ℕ} (hmn : m ≤ n) (i : Fin m) :
     inclC hqi hmn (QOU.SchurWeyl.Hecke.σ R q qi m i)
       = QOU.SchurWeyl.Hecke.σ R q qi n (Fin.castLE hmn i) := by
-  simp only [inclC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, toIwahoriQ_σ,
+  simp only [inclC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgEquiv.coe_algHom, toIwahoriQ_σ,
     map_smul, heckeIncl_σ, toIwahoriQ_symm_σ, smul_smul, show qi * q = 1 by linear_combination hqi,
     one_smul]
 
 theorem shiftC_σ (hqi : q * qi = 1) {m n : ℕ} (k : ℕ) (hkn : m + k ≤ n) (i : Fin m) :
     shiftC hqi k hkn (QOU.SchurWeyl.Hecke.σ R q qi m i)
       = QOU.SchurWeyl.Hecke.σ R q qi n ⟨(i : ℕ) + k, by omega⟩ := by
-  simp only [shiftC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, toIwahoriQ_σ,
+  simp only [shiftC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgEquiv.coe_algHom, toIwahoriQ_σ,
     map_smul, heckeShift_σ, toIwahoriQ_symm_σ, smul_smul,
     show qi * q = 1 by linear_combination hqi, one_smul]
 
 theorem toTowerC_inclC (hqi : q * qi = 1) {m n : ℕ} (hmn : m ≤ n)
     (x : QOU.SchurWeyl.Hecke R q qi m) :
     toTowerC hqi n (inclC hqi hmn x) = toTowerC hqi m x := by
-  simp only [toTowerC_apply, inclC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe,
+  simp only [toTowerC_apply, inclC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgEquiv.coe_algHom,
     AlgEquiv.apply_symm_apply, toTower_heckeIncl_apply]
 
 theorem toTowerC_shiftC (hqi : q * qi = 1) {m n : ℕ} (k : ℕ) (hkn : m + k ≤ n)
     (x : QOU.SchurWeyl.Hecke R q qi m) :
     toTowerC hqi n (shiftC hqi k hkn x) = shift (q - qi) k (toTowerC hqi m x) := by
-  simp only [toTowerC_apply, shiftC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe,
+  simp only [toTowerC_apply, shiftC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgEquiv.coe_algHom,
     AlgEquiv.apply_symm_apply, toTower_heckeShift_apply]
 
 /-- **The Markov trace on C**: the tower trace after `toTowerC`. -/

@@ -1,5 +1,6 @@
 import Mathlib.CategoryTheory.Linear.Basic
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # QOU.CategoricalLaplaceExists — the categorical Laplace transform as a q-difference solution

@@ -113,7 +113,7 @@ theorem grothendieck_period_proton_pin_bridge :
     exact ⟨hind, hv, hc, hv5, hq⟩
   · intro _ z₀ hz
     exact (schanuel_implies_hermite_lindemann
-      ((linearIndependent_unique_iff ![z₀]).2 hz)).1
+      ((linearIndependent_unique_iff (v := ![z₀])).2 hz)).1
 
 
 end QOU.AppendixSurreals

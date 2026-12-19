@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Matrix.Hermitian
 import Mathlib.Algebra.Star.Basic
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.Matrix.Mul
@@ -80,18 +81,18 @@ theorem matrix_algebra_baer_right
     Submodule.span K {v | ∃ s ∈ S, ∃ j, v = fun i => s i j}
   obtain ⟨U, hc⟩ := Submodule.exists_isCompl W
   let P : (Fin n → K) →ₗ[K] (Fin n → K) :=
-    U.subtype ∘ₗ Submodule.linearProjOfIsCompl U W hc.symm
+    U.subtype ∘ₗ Submodule.projectionOnto U W hc.symm
   have hPU : ∀ v, P (P v) = P v := fun v => by
     simp only [P, LinearMap.comp_apply, Submodule.coe_subtype]
-    rw [Submodule.linearProjOfIsCompl_apply_left]
+    rw [Submodule.projectionOnto_apply_left]
   have hPW : ∀ w ∈ W, P w = 0 := fun w hw => by
     simp only [P, LinearMap.comp_apply, Submodule.coe_subtype]
-    have := Submodule.linearProjOfIsCompl_apply_right (p := U) hc.symm ⟨w, hw⟩
+    have := Submodule.projectionOnto_apply_right (p := U) hc.symm ⟨w, hw⟩
     rw [show w = ((⟨w, hw⟩ : W) : Fin n → K) from rfl, this]; rfl
   have hsubW : ∀ v, v - P v ∈ W := fun v => by
-    have := Submodule.linearProjOfIsCompl_add_linearProjOfIsCompl_eq_self hc.symm v
-    rw [show v - P v = _ from (eq_sub_of_add_eq' this).symm]
-    exact Submodule.coe_mem _
+    have := Submodule.projection_eq_self_sub_projection (p := U) (q := W) hc.symm v
+    rw [show v - P v = v - U.projection W hc.symm v from rfl, ← this]
+    exact Submodule.projection_apply_mem _ _
   refine ⟨LinearMap.toMatrix' P, ?_, ?_⟩
   · rw [IsIdempotentElem, ← LinearMap.toMatrix'_comp]
     congr 1
@@ -179,14 +180,14 @@ theorem baerStarRing_matrix_rclike {𝕜 : Type*} [RCLike 𝕜] (n : ℕ) :
       (Pr : EuclideanSpace 𝕜 (Fin n) →ₗ[𝕜] EuclideanSpace 𝕜 (Fin n)) := by
     ext1 x
     have hx : x = WithLp.toLp 2 (WithLp.ofLp x) := rfl
-    rw [hx, Matrix.toEuclideanLin_toLp, Matrix.toLin'_toMatrix']
+    rw [hx, Matrix.toLpLin_toLp, Matrix.toLin'_toMatrix']
     rfl
   refine ⟨LinearMap.toMatrix' P, ?_, ?_, ?_⟩
   · rw [IsIdempotentElem, ← LinearMap.toMatrix'_comp]
     congr 1
     exact LinearMap.ext hPU
   · have hH : (LinearMap.toMatrix' P).IsHermitian := by
-      rw [Matrix.isHermitian_iff_isSymmetric, hPsym]
+      rw [← Matrix.isSymmetric_toEuclideanLin_iff, hPsym]
       exact Submodule.starProjection_isSymmetric K
     exact hH
   · have kill : ∀ x : Matrix (Fin n) (Fin n) 𝕜, (∀ s ∈ S, x * s = 0) →

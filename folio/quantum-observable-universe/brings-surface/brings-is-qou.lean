@@ -292,7 +292,7 @@ theorem quantum_schur_all_positive_spins {K : Type*} [CommRing K] [LinearOrder K
       obtain ⟨hn_ge, hn_step⟩ := ih
       have hn1_ge : ((n + 1 : ℕ) : K) ≤ qNat q qinv (n + 1) := by
         push_cast
-        exact le_trans (add_le_add_right hn_ge 1) hn_step
+        exact le_trans (add_le_add_left hn_ge 1) hn_step
       have hn1_nonneg : 0 ≤ qNat q qinv (n + 1) :=
         le_trans (Nat.cast_nonneg _) hn1_ge
       refine ⟨hn1_ge, ?_⟩

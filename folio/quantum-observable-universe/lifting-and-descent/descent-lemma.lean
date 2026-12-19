@@ -519,8 +519,9 @@ noncomputable def archDescentHom {ℓ : F →L[𝕜] E} (hiso : adjoint ℓ ∘L
     have := congrArg (fun T : E →L[𝕜] E => adjoint ℓ (T ((ψ : E →L[𝕜] E) (ℓ x)))) hφ
     have h : ∀ y, adjoint ℓ (ℓ y) = y := fun y => by
       simpa using congrArg (fun T : F →L[𝕜] F => T y) hiso
-    simp only [mul_apply, comp_apply, h] at this
-    simp only [archDescent, MulMemClass.coe_mul, mul_apply, comp_apply]
+    simp only [ContinuousLinearMap.mul_apply, ContinuousLinearMap.comp_apply, h] at this
+    simp only [archDescent, MulMemClass.coe_mul, ContinuousLinearMap.mul_apply,
+      ContinuousLinearMap.comp_apply]
     exact this
   map_zero' := by ext; simp [archDescent]
   map_add' φ ψ := by ext; simp [archDescent]
