@@ -1386,7 +1386,6 @@ export default chapter({
         "q-beta-c-k-recursion-from-habiro-q-difference-comparison",
         "q-beta-c-k-recursion-from-habiro-q-difference-interpretation",
         "hahn-exton-connection-prior-art",
-        "qbeta-odd-carrier-hopf-cubic",
         "q-beta-radius-of-convergence-gate-proof",
         "q-beta-direction-sanity-gate-proof",
         "q-beta-c-k-leading-bias-correction-identity-comparison",
