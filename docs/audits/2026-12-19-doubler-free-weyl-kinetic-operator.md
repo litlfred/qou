@@ -9,7 +9,7 @@ committed alone before any Lean or probe was written.
 ## Result
 
 A doubler-free Weyl kinetic operator now exists in the corpus as a **Derived statement under one
-named premise**: the overlap (Ginsparg-Wilson) premise. All six preregistered Lean tests and the
+named premise**, the overlap (Ginsparg-Wilson) premise, which is the held N66. All six preregistered Lean tests and the
 exact probe pass; no prediction failed.
 
 | Test | Statement | Where | Status |
@@ -31,6 +31,32 @@ is one. So the overlap carries one Dirac species, and W4 projects it to one Weyl
 action is `ψ̄ P₊ D P̂₋ ψ`. This is the textbook escape from the Nielsen-Ninomiya no-go, now stated
 ring-first next to the corpus's own counting half of the no-go.
 
+## Correction: the corpus already had most of this (N66)
+
+I ran the corpus grep only after opening the PR, and it should have come first. The corpus
+already carries the GW part of this work, dated 2026-12-17:
+
+- **N66** in `intro-named-choices.md`: one chiral species per fermion by Kaplan's domain-wall
+  mechanism from the root-weighted hopping (zero mode `q^{-2m}`); "what remains chosen is that the
+  hopping runs along an extra direction with a boundary".
+- `QOU/StandardModel/ReebDomainWallGinspargWilsonChiralN66N32.lean`: GW for any two involutions in
+  any ring (`overlap_ginsparg_wilson_noncommutative`), Luscher projectors
+  (`luscher_chiral_involution_and_anticommutativity`), corner zero and doubler gap
+  (`overlap_origin_zero_mode_and_doubler_gap`), the d = 4 Wilson corner count, and a Reeb domain
+  wall with `m_0 = 1 - q^{-1}`. Open premise class `N66ReebChiralGaugeAnomalyPremise`.
+- `BringA4StarFiniteSlabOverlapAndForceKnotT35N64N66N12.lean`: finite-slab GW defect and the
+  A4* species lift.
+
+So W3 and W4 here duplicate held theorems, and "N-GW" is not a new premise: it is N66. The SM-36
+ledger line for rows 5-10 ("no Weyl kinetic operator") is stale against N66.
+
+What this PR adds that the corpus did not have:
+- **W2 + W5:** any zero of the overlap lies on a Brillouin corner. The held file evaluates D at
+  `H = ±Γ`, which are the corners, but does not show there are no other zeros.
+- **W1, W6 in every d** on the whole window `0 < m < 2r` (held: d = 4 only, at fixed values).
+- **P1:** an exact d = 4 probe with explicit gamma matrices.
+- **H1-H3 below:** the narrowing the coordinator asked for.
+
 ## What it costs (the premise)
 
 The overlap is **not derived from the Hecke/Bring algebra**. It is a named choice that replaces
@@ -41,8 +67,48 @@ the doublers and did not lift them). The Wilson mass symbol `2 - z - z⁻¹` is 
 `laplacianSymbol` (PR 14091), which at `z = q` is minus the bulk quantum pressure of row 34; that is
 a shared symbol, not a derivation of `r`.
 
-Proposed N-table entry (not edited here; needs the owner): *N-GW. Lattice chirality premise: the
-fermion kinetic operator obeys the Ginsparg-Wilson relation (overlap realisation, any `0 < m < 2r`).*
+The premise is the existing N66 (see the correction below); no new N-table entry is proposed.
+
+## Narrowing the premise: does the Hecke algebra supply γ5 and ε? (H1-H3)
+
+Preregistered as an addendum before writing. Answer: **ε yes, on the extra direction; γ5 no.**
+
+- **GW is not the content.** GW holds for `D = 1 + γ5 ε` whenever `γ5² = ε² = 1` (W3, and the held
+  theorem for any two involutions). So "GW follows" means only "the structure has two involutions",
+  which the Hecke algebra trivially has. Doubler-freeness needs ε to be the sign of the Wilson
+  kernel, and a γ5 that anticommutes with the hopping part.
+- **H1 (Derived, `[CommRing]`).** On one generator, the Wilson symbol is `2 - σ - σ⁻¹ = 2 - E`
+  with `E = 2σ - h`, and `(W - m)(-E) = (c + m - 2)(σ + q⁻¹) + (c - m + 2)(q - σ)`, a positive
+  combination of the scaled eigenprojections exactly when `2 - c < m < 2 + c`. So the held channel
+  sign `ε = (2σ - h)/[2]_q` is, up to sign, the overlap sign of the Wilson kernel on `σ` for
+  `0 ≤ m < 2 + [2]_q`, which contains the corpus wall mass `m_0 = 1 - q⁻¹`
+  (`hecke_wilson_symbol`, `hecke_wilson_times_sign`, `hecke_projections`).
+- **H2 (Derived).** The one-generator Hecke overlap `D = c - E = 2(q - σ)` kills the `q` branch and
+  is `2c` times the projector on the `-q⁻¹` branch (`D² = 2cD`): the physical branch and its
+  doubler, `z ↦ -z⁻¹`, separated (`hecke_overlap`).
+- **H3 (scope-(a) negative, exact probe 9/9).** Taking γ5 from a second generator,
+  `γ5 = E₂/c`, `ε = E₁/c` in `H_3(q)`: GW holds, but `det D = 4/c²` on the (2,1) block and `D = 2`
+  on the trivial and sign blocks, so there is no zero mode for any `q > 0`. This pairing gives a
+  massive GW operator, not a Weyl kinetic operator.
+- **H4 (reading).** The eigenvalues of σ are real (`q`, `-q⁻¹`), i.e. imaginary momentum along the
+  transfer direction. H1-H2 therefore put the overlap sign on the extra direction, exactly where
+  N66's domain wall already puts it. They do not supply the hopping part `Σ γ_μ s_μ` or a spacetime
+  γ5; those come from the Clifford algebra, not from the Hecke algebra.
+
+Net effect on the premise: N66 stays "the hopping runs along an extra direction with a boundary".
+What H1 adds is that, once that direction is the Hecke transfer direction, the sign function is
+not a further choice: it is the held channel sign, and the wall mass `1 - q⁻¹` sits inside its
+window.
+
+## Owner questions
+
+1. **N66 wording.** Should N66 record H1 (the overlap sign on the transfer direction is the Hecke
+   channel sign, for every wall mass in `0 ≤ m < 2 + [2]_q`)? Default if unanswered: no edit;
+   the result stays in this audit and the Lean file. Recommendation (my judgement): add one
+   sentence, since it removes the sign function as a hidden part of the choice.
+2. **Ledger rows 5-10.** The SM-36 ledger (PR 15714) says "no Weyl kinetic operator", which is
+   stale against N66. Proposed text: *free chiral species under N66 (domain wall; overlap zeros only
+   at the origin, `OverlapWeylKinetic.lean`); gauge-invariant non-abelian measure open.*
 
 ## Literature first
 
@@ -65,14 +131,9 @@ limit, so it adds no new kinetic operator at the symbol level.
 2. **Gauge field.** Only the free symbol is built. A lattice chiral gauge theory for the SM needs a
    gauge-invariant fermion measure; the abelian case is constructed (Luscher), the non-abelian case
    is open in the literature. Rows 5-10 therefore move from "no Weyl kinetic operator" to "free Weyl
-   kinetic operator under N-GW; gauged measure open".
-3. **Origin of the premise.** Whether the Hecke/Bring algebra forces a GW-type relation (for
-   example, whether the corpus's `ε` candidates square to 1 and commute with a natural `H`) is not
-   tested. W3-W5 hold in any ring, so a corpus element with `ε² = 1` would plug in directly.
+   kinetic operator under N66; gauged measure open".
+3. **Origin of the premise.** Tested in H1-H3 above: ε on the transfer direction is the Hecke
+   channel sign; γ5 and the hopping part are not Hecke data.
 4. **No continuum limit.** Per PR 14091 the model is a long-wavelength effective action at a finite
    cutoff; this operator is its kinetic term at that cutoff.
 
-## Ledger effect (proposed for the SM-36 ledger, PR 15714 owns the file)
-
-Rows 5-10, "What blocks it": *no Weyl kinetic operator* → *free doubler-free Weyl operator Derived
-under premise N-GW (`OverlapWeylKinetic.lean`); gauge-invariant measure open.*
