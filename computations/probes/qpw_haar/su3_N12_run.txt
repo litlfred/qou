@@ -22,3 +22,26 @@ x 800 deg 8 rank 2553 / 6842 16s
 x 1000 deg 8 rank 2617 / 6842 27s
 x 1200 deg 9 rank 2948 / 6842 37s
 x 1400 deg 9 rank 3084 / 6842 67s
+x 1600 deg 9 rank 3165 / 6842 97s
+x 1800 deg 10 rank 3278 / 6842 115s
+x 2000 deg 10 rank 3553 / 6842 144s
+x 2200 deg 10 rank 3846 / 6842 198s
+x 2400 deg 10 rank 3878 / 6842 269s
+x 2600 deg 10 rank 3978 / 6842 325s
+P8 Delta(D)=D(x)D: True
+monomials 293930
+loaded ideal ckpt
+ideal pivots 48620
+weight-0 unknowns 6842
+resumed rank 3978 skip 2600
+x 2800 deg 10 rank 3978 / 6842 66s
+x 3000 deg 11 rank 4283 / 6842 89s
+x 3200 deg 11 rank 4607 / 6842 165s
+x 3400 deg 11 rank 4835 / 6842 276s
+x 3600 deg 11 rank 5027 / 6842 389s
+P8 Delta(D)=D(x)D: True
+monomials 293930
+loaded ideal ckpt
+ideal pivots 48620
+weight-0 unknowns 6842
+resumed rank 4835 skip 3500

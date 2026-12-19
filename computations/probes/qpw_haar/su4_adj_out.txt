@@ -33,3 +33,22 @@ ideal pivots 4845
 weight-0 unknowns 9351
 resumed rank 3944 skip 3300
 x 3400 deg 7 rank 3944 / 9351 36s
+x 3600 deg 7 rank 3944 / 9351 130s
+x 3800 deg 7 rank 3962 / 9351 223s
+x 4000 deg 7 rank 4197 / 9351 252s
+x 4200 deg 8 rank 4694 / 9351 284s
+P8 Delta(D)=D(x)D: True
+monomials 735471
+loaded ideal ckpt
+ideal pivots 4845
+weight-0 unknowns 9351
+resumed rank 4764 skip 4300
+x 4400 deg 8 rank 4961 / 9351 52s
+x 4600 deg 8 rank 5796 / 9351 169s
+x 4800 deg 8 rank 5796 / 9351 355s
+P8 Delta(D)=D(x)D: True
+monomials 735471
+loaded ideal ckpt
+ideal pivots 4845
+weight-0 unknowns 9351
+resumed rank 5796 skip 4800
