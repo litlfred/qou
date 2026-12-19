@@ -12,10 +12,6 @@ F0  q=1 GMO, R=[3][4](q0)                                  m_eta^2/m_pi^2=   16.
 F1m q-GMO(q0), measured R (charged)                        m_eta^2/m_pi^2=   16.2103049395  m_eta= 561.9386249 MeV  dev=  2.56937 %
 F0m q=1 GMO, measured R (charged)                          m_eta^2/m_pi^2=   16.3482758015  m_eta= 564.3249736 MeV  dev=  3.00495 %
 
-[diag] [2] needed for exact eta with R=[3][4]: 2.078595090376559417796968956054378884601 -> real q = 1.322386554926178759500575116544278948396
-
 [D1] eq.21 f_K/f_pi at q0 = 1.013890470190323721023626523458223891112  vs FLAG 1.1932
-  [2]_+ = 2.12041474079 -> real q=1.41240002824;  m_eta pred with R=[3][4]: 539.8321350 MeV, measured R: 539.8877429 MeV
-  [2]_- = -0.471605851800 -> unit-circle q, h=1.808841037;  m_eta pred with R=[3][4]: 539.8321350 MeV, measured R: 539.8877429 MeV
 
 VERDICT F1: PASS | informative (closer than q=1 GMO)? True
