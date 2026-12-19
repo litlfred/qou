@@ -45,3 +45,6 @@ loaded ideal ckpt
 ideal pivots 48620
 weight-0 unknowns 6842
 resumed rank 4835 skip 3500
+x 3600 deg 11 rank 5027 / 6842 51s
+x 3800 deg 11 rank 5027 / 6842 206s
+x 4000 deg 11 rank 5148 / 6842 313s
