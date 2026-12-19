@@ -10,7 +10,7 @@ tags:
     - handover
     - swarm
 created_at: 2026-12-19T01:55:00Z
-updated_at: 2026-12-19T01:41:00Z
+updated_at: 2026-12-19T02:23:00Z
 related: [qou-h0v1, qou-hd05, qou-cohd]
 ---
 
@@ -38,339 +38,123 @@ The "Prepare swarm handover" thread folds that file into section 3 below about e
 
 ## 3. Thread status (folded from the status file)
 
-_Folded 2026-12-19T01:41:00Z. Sections written by the threads themselves; "not yet reported" means the thread has not written yet._
+_Folded 2026-12-19T02:23:00Z. Sections written by the threads themselves; "not yet reported" means the thread has not written yet._
 
 ### QOU beans/PRs merge management (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMPmdG3X45XPNUfYKNR3AYpZ)
-_not yet reported_ (listed state at 01:40Z: working)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
+_Updated 2026-12-19 01:50Z_
+- Goal: three-volume reorg (Vol I Mechanics closing chapter, Vol I/II intros, intro review) and the math corrections from that review (Carl tap card cmsg_01CLiYvjTLE97k3bqmy2GDQMYYFwCFxy5F6XQAvLppCdJa "all four, one PR each"; LP card cmsg_01CLiYvjTLE97k3bqmy2GDQMEXmPF3vvYLCNAFS5vLQYrC).
+- Merged: 15539 15540 15542 15546 15616 15618 15620 15621 15626 15631 15639 15642.
+- Open PRs (subscribed, with merge thread; KG 0 + ratchet clean at push): 15657 intro review, 15658 stale section titles, 15685 Lagrangian proof w/o Dirac conj, 15693 loop d=q+q⁻¹ (vacuum cone + Lean), 15705 electron σ₀σ₁σ₀ in molecular blocks, 15719 empirical numbers out of Vol I, 15728 shell filling as LP model.
+- In progress: branch claude/tl-loop-sign-twisted-cup-2026-12-19 (pushed): TLRectFibreFunctor loop_val_twisted + tl_sign_twist (compiles), Kauffman −[2] docstrings point to vacuum d.
+- Next step: docstrings in JonesWenzlTL, Racah, TLRectFibreBraided, JHopfQOneProvenance, Suq2NetworkElectrodynamics, maximal-torus block; KG + ratchet; open PR. Optional: leftover "trefoil electron" prose.
+- Blockers / owner cards: none.
+- Files: memory /channel_private/intro-review-corrections.md, /channel_private/three-volume-reorg.md; /mnt/project-files/volume-reorg-2026-12-18/.
 
 ### Finish the Vol II and Vol III reorg (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMRAEbqd7YEany5MsTpwemTi)
-_Updated 2026-12-19 01:45Z_
-- Merged: 15633, 15640, 15645, 15661, 15665, 15671, 15673, 15675, 15677, 15681, 15688, 15702.
-- Open, queued in merge thread: 15703 (Vol I intro touch-ups, main merged in) -> 15718 (Vol II intros for arrived blocks, stacked on 15703).
-- In progress: split knot-particle dictionaries (Carl tap 01:38Z "Split: notation I, particles II"). Branch claude/split-knot-particle-dictionaries-2026-12-19 (worktree /tmp/qou-dx): sec:knot-notation-convention keeps knot notation only; new particles-defined sec:particle-knot-notation (+ Table 1 moved); fundamental-knots-operator-basis keeps knot table + H3 basis (gamma->1, e^- -> Delta); new particles-defined particle-knot-catalogue. Next: manifests, repoint Vol II citers, regen, ratchet, PR.
-- Blockers: none.
-- Left open: per-atom table rows (Proton, Neutron...) in q-hecke-seminormal-character-closure (Vol I) wait on the Vol III question.
+_Updated 2026-12-19 01:58Z: DONE_
+- All reorg PRs merged: 15633, 15640, 15645, 15661, 15665, 15671, 15673, 15675, 15677, 15681, 15688, 15702, 15703, 15718, 15732.
+- No open PRs, no local unpushed work.
+- Left open for a later decision: per-atom table rows (Proton, Neutron...) in mass-endomorphism/q-hecke-seminormal-character-closure (Vol I) wait on the Vol III question.
 
 ### Port the QuantumSl2 R-matrix chain to Module.End (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMQvKrpcYVEbckn1Ke9QBu47)
-_Updated 2026-12-19 01:42Z_
+_Updated 2026-12-19 02:16Z_
 - Goal: QuantumGL chain to Module.End (Carl: "Full port", 01:28Z Dec 19). Plan: /mnt/project-files/base-ring-drain-2026-12-11/quantumgl-end-plan.md
-- Merged: 15687, 15690, 15698 (I2), 15704 (I3), 15709 (I4).
-- Open: PR 15726 (I5, branch claude/quantumgl-end-i5-2026-12-19, head c532067aeb, clean, sent to merge thread).
-- In progress: branch claude/quantumgl-end-i5b-2026-12-19 (stacked on 15726): semisimple + bicommutant for adjoint-closed operator algebras, ordered U_q side on End, specialization inequalities on End (Module.End.mapRing in MathlibExt/MatrixSpecialization), gensEnd. Next: prove generic double centraliser on End via q=2 specialization, then Isotypic on rhoGL, retire coordinate statements, then I6 Specht files and retire Matrix QuantumGLCommutant.
+- Merged: 15687, 15690, 15698 (I2), 15704 (I3), 15709 (I4), 15726 (I5).
+- Open, sent to merge thread, strangler clean: PR 15738 (I5b, branch claude/quantumgl-end-i5b-main-2026-12-19, on main): End double centraliser + bicommutant + Isotypic. PR 15742 (I6, branch claude/quantumgl-end-i6-2026-12-19, head 2227ff71e5, stacked on 15738): old Matrix QuantumGLCommutant retired to fsh-guts.
+- Next: I7, move HWRestrict/HWSpecht/HWSpechtId Hecke actions (mulVecLin restricts, 29 Matrix uses) onto rhoGL.
 - Blockers: none.
 
 <!-- BEGIN merge-steward -->
 
 ### Reorganise the paper into Mechanics, Elements, Empirical (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMKggkD11bRotyAijenEeGpK)
-_not yet reported_ (listed state at 01:40Z: working)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
+_Updated 2026-12-19 01:50Z_
+- Goal: three-volume reorg (Vol I Mechanics closing chapter, Vol I/II intros, intro review) and the math corrections from that review (Carl tap card cmsg_01CLiYvjTLE97k3bqmy2GDQMYYFwCFxy5F6XQAvLppCdJa "all four, one PR each"; LP card cmsg_01CLiYvjTLE97k3bqmy2GDQMEXmPF3vvYLCNAFS5vLQYrC).
+- Merged: 15539 15540 15542 15546 15616 15618 15620 15621 15626 15631 15639 15642.
+- Open PRs (subscribed, with merge thread; KG 0 + ratchet clean at push): 15657 intro review, 15658 stale section titles, 15685 Lagrangian proof w/o Dirac conj, 15693 loop d=q+q⁻¹ (vacuum cone + Lean), 15705 electron σ₀σ₁σ₀ in molecular blocks, 15719 empirical numbers out of Vol I, 15728 shell filling as LP model.
+- In progress: branch claude/tl-loop-sign-twisted-cup-2026-12-19 (pushed): TLRectFibreFunctor loop_val_twisted + tl_sign_twist (compiles), Kauffman −[2] docstrings point to vacuum d.
+- Next step: docstrings in JonesWenzlTL, Racah, TLRectFibreBraided, JHopfQOneProvenance, Suq2NetworkElectrodynamics, maximal-torus block; KG + ratchet; open PR. Optional: leftover "trefoil electron" prose.
+- Blockers / owner cards: none.
+- Files: memory /channel_private/intro-review-corrections.md, /channel_private/three-volume-reorg.md; /mnt/project-files/volume-reorg-2026-12-18/.
 
 ### Write proof sketches out as full proofs, bean qou-skf0 (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM15zeSnoe8yTZxTZcTDn9TF)
-_Updated 2026-12-19 01:42Z_
-- Merged: 15572, 15574, 15581, 15583, 15594, 15595, 15668, 15669.
-- Open, with the merge thread: 15720 (Leitner Prop 6.2.13 integration, full proof).
-- Pushed, waiting on Carl's card: claude/skf0-e52-accept (records E5.2 accepted plus proposed E5.3: Foth-Leitner Thm 5.7 fails at n=3). Card cmsg_01CLiYvjTLE97k3bqmy2GDQMABMrWVVKQNGVCJXHJZKzMG. On a tap of "Record": merge main, open the PR.
-- In progress: branch claude/skf0-pairs-lean promotes conj:symbolic-character-table-pairs to a proposition. New ring-first Lean HeckeTemperleyLieb/ProductTrace.lean and ThreeOneOneTraces.lean compile sorry-free (all 8 [3,1,1] pair and triple traces; tableaux by decide +kernel). Next: jsonld, ratchets, QA entry, push, card.
+_Updated 2026-12-19 02:02Z_
+- Merged: 15572, 15574, 15581, 15583, 15594, 15595, 15668, 15669, 15720 (Leitner Prop 6.2.13 integration).
+- Open, with the merge thread: 15729 (head 4eb80611cfb). It promotes the [3,1,1] pair and triple characters to a proposition, with new ring-first Lean ProductTrace.lean and ThreeOneOneTraces.lean (sorry-free, all 8 traces). Fresh independent proof-narrative-lean-equiv QA is recorded on symbolic-character-table and the pairs block (steward told). Preflight failed on 650eb69 and 3b3ec7b with a stale conj: link. The link is fixed, a local tex render is clean, and preflight on 4eb8061 is running.
+- Pushed, waiting on Carl's card: claude/skf0-e52-accept (E5.2 accepted plus proposed E5.3: Foth-Leitner Thm 5.7 fails at n=3). Card cmsg_01CLiYvjTLE97k3bqmy2GDQMABMrWVVKQNGVCJXHJZKzMG. On "Record": merge main, open the PR.
+- Next: a Lean bridge lemma SigmaOneTrace.rowCount = SeminormalCharacterConnector.rowClass card (a gap the reviewer found; it is pre-existing). Then the remaining sketches, which are conjectures depending on other conjectures (triage /mnt/project-files/proof-sketches-2026-12-18/conjecture-sketch-triage.md).
 - Blockers: none.
-- Remaining sketches after this: conjectures that depend on other conjectures (triage in /mnt/project-files/proof-sketches-2026-12-18/conjecture-sketch-triage.md).
 
 ### Attack the α_s conditional (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMQLGRsLtP1yLEhpemwPL8Xe)
-_not yet reported_ (listed state at 01:40Z: working)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
+_Updated 2026-12-19 02:08Z_
+- Goal: Carl's 6-step attack on the α_s SM conditional; follow-on = prove colour is a Deligne factor (bean qou-ijqk, open conjecture, never close).
+- Merged: #15487 (α_s relabelled Selected + citations), #15565 (both two-loop arms reported, Lean gap fixed, bean qou-nm1o).
+- Open PRs: #15575, branch claude/rank2-colour-deligne-factor-2026-12-18, head 3383d9d013 (pushed). Contents: no trivalent colour junction on rank-2 strands (proved); RankTwoColourIsDeligneFactor class (no instance); NEW BlockBraidCore.lean: on the H3(q)⊗H3(p) blocks, braided gauge-commuting crossings are exactly the 9 product lines X⊗Y (lean-direct exit 0, standard axioms). preflight red is main's (references.ts ORDER lists dubois-violette2007-multilinear with no JSON); commented on PR, merge thread told.
+- In progress: nothing running (checked 02:08Z; PR 15575 unchanged).
+- Next step: close the gap from BlockBraidCore to the class: (1) commutant of U_q(gl2)×U_p(gl3) on (V⊗W)^⊗2 is span{1,R}⊗span{1,P}; (2) braid relation on U^⊗3 ⟺ on those blocks (semisimplicity + block list); (3) transport to TensorProduct. Also open: bean qou-nm1o (Lean for Lambert-W two-loop solution).
+- Blockers / owner cards: "what next" card cmsg_01CLiYvjTLE97k3bqmy2GDQMMMdDUpjNw3pBjjueLf2dPX unanswered (rec taken: Deligne factor).
+- Files: /mnt/project-files/alpha-s-conditional-2026-12-18/ (dossier, A-series, review/); scratch /tmp/a2, /tmp/bbc (container-local).
 
 ### Pull back N-table rows and test duals (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMVHrJdA89o5iFzJLhDqhswX)
-_not yet reported_ (listed state at 01:40Z: working)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
+_Updated 2026-12-19 01:53Z_
+- Goal: N-table pull-backs/duals and attacks (N28, N26, N20, N12, N44); Carl's Higgs/Furey questions.
+- Merged: 15623, 15649, 15684.
+- Open PRs: 15697 (branch claude/ntable-attacks-2026-12-19; Lean N28/N26/N20/N12/N44 + reword N28, N26, N20; Carl tap 00:05Z; ratchets clean, pre-transcription 0; KG jsonld not regenerated -> steward).
+- In progress: none on a branch. Furey/Higgs Lean (all compile, std axioms) sits in project files, waiting on card.
+- Next step: on Carl's tap, PR the Furey/on-shell/pull-back Lean (rec: skip heavy Roadmap certs).
+- Blockers / owner cards: card cmsg_01CLiYvjTLE97k3bqmy2GDQMSHSHufbyi4y2ue5f4sN3k4 (Furey Lean PR).
+- Files: /mnt/project-files/ntable-pullback-duals-2026-12-18/, /mnt/project-files/ntable-attacks-2026-12-18/ (n12-bidoublet/, furey-uploads/{furey-a,furey-b,higgs-onshell,furey-pullback}/). Memory /channel_private/ntable-pullback-duals.md.
 
 ### Derive generations, chirality and mixing (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K)
-_not yet reported_ (listed state at 01:40Z: working)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
+_Updated 2026-12-19 02:14Z_
+- **Goal**: SM conditionals A (V_ud/g_A), B (CKM), C (PMNS/seesaw); follow-on leads per Carl 01:17Z.
+- **Merged**: #13467 (null homology), #15464 (V_ud/g_A), #15461 (CKM), #15465 (PMNS), #15636 (CKM over vacuum algebra), #15662 (KG leanVerified restore).
+- **Open PRs**: #15733 (claude/ckm-mirror-deck-2026-12-19, head d381623ae7): CKM mirror = deck + bridge-2 restatement; KG PASS, ratchets clean; no CI check runs reported yet; with the steward.
+- **In progress**: watching #15733; no unpushed work.
+- **Next step**: hand #15733 head to the steward; bridge 1 (map from Bring isometries to maps of τ(V), bean qou-cfkj) is the next CKM lead.
+- **Blockers / owner cards**: g_A restatement card cmsg_01CLiYvjTLE97k3bqmy2GDQMR869k1AFE9fGgX282RXdZS; PMNS M_R next-front card cmsg_01CLiYvjTLE97k3bqmy2GDQMLnG8Q3gEsaTuTGp9ER2uuC; S4 def:antiparticle card (electroweak thread).
+- **Files**: /mnt/project-files/sm-conditionals-s2-2026-12-18/{A-vud-ga.md,B-ckm.md (§6i new),C-pmns.md}
 
 ### Upgrade Lean to 4.35 with Verso (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R)
-_Updated 2026-12-19 01:45Z_
-- Branch claude/lean-v4-35-verso-2026-12-11 (redo of #9400), head 09656795b911496f13a2282575577fe81a40aee5, pushed. Main merged in Dec 18. No PR yet (opens once the full 17-lib build is clean).
-- State: rounds 48g–48k pushed; build pass 12 running; ~100 pass-11 failures left (mostly chapter-block .lean files: Mathlib API renames, v4.35 transparency).
-- Next: finish failures, Verso blueprint pilot, strangler/transcendental/KG gates, open PR, hand to merge thread, close #9400.
-- Blockers: none. Recipe and traps: memory lean-v4-35-port, /mnt/project-files/handover-2026-12-11/lean-v4-35-verso.md.
+_Updated 2026-12-19 02:02Z_
+- Branch claude/lean-v4-35-verso-2026-12-11 (redo of #9400), head bd1e093cee13038eb7677ddbbddabe838ca4d7f1, pushed. No PR yet (opens once the 17-lib build is clean apart from failures already on main).
+- State: rounds 48k-48o pushed this session; every non-chapter-block failure fixed; about 25 chapter-block .lean files left. Build pass 12 just finished; pass 13 next.
+- Next: remaining chapter blocks, pass 13, Verso blueprint pilot, strangler/transcendental/KG gates, PR, hand to merge thread, close #9400.
+- Blockers: none. Some chapter blocks are already broken on main (library API changed after the block); listing them, not changing their statements.
 
 ### Derive confinement (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMCPiJP336ThR5SKDrfsHxRG)
-_not yet reported_ (listed state at 01:40Z: working)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
+_Updated 2026-12-19 01:50Z_
+- Goal: three-volume reorg (Vol I Mechanics closing chapter, Vol I/II intros, intro review) and the math corrections from that review (Carl tap card cmsg_01CLiYvjTLE97k3bqmy2GDQMYYFwCFxy5F6XQAvLppCdJa "all four, one PR each"; LP card cmsg_01CLiYvjTLE97k3bqmy2GDQMEXmPF3vvYLCNAFS5vLQYrC).
+- Merged: 15539 15540 15542 15546 15616 15618 15620 15621 15626 15631 15639 15642.
+- Open PRs (subscribed, with merge thread; KG 0 + ratchet clean at push): 15657 intro review, 15658 stale section titles, 15685 Lagrangian proof w/o Dirac conj, 15693 loop d=q+q⁻¹ (vacuum cone + Lean), 15705 electron σ₀σ₁σ₀ in molecular blocks, 15719 empirical numbers out of Vol I, 15728 shell filling as LP model.
+- In progress: branch claude/tl-loop-sign-twisted-cup-2026-12-19 (pushed): TLRectFibreFunctor loop_val_twisted + tl_sign_twist (compiles), Kauffman −[2] docstrings point to vacuum d.
+- Next step: docstrings in JonesWenzlTL, Racah, TLRectFibreBraided, JHopfQOneProvenance, Suq2NetworkElectrodynamics, maximal-torus block; KG + ratchet; open PR. Optional: leftover "trefoil electron" prose.
+- Blockers / owner cards: none.
+- Files: memory /channel_private/intro-review-corrections.md, /channel_private/three-volume-reorg.md; /mnt/project-files/volume-reorg-2026-12-18/.
 
 ### Derive the 41 ε-jet and truncation (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMK1aeHUHoMk7ve5LjcFMT4w)
-_Updated 2026-12-19 01:50Z_
+_Updated 2026-12-19 02:10Z_
 - Merged: 15651 (4₁ ε-jet to order 60 derived in Core; optimal-truncation cut as a named hypothesis = Garoufalidis–Zagier refined QMC, open).
-- Open: PR 15672 (branch claude/fourone-one-over-n-cut-2026-12-18, 1/N fixed-order cut, Carl's tap 22:30Z Dec 18). Stages 1–2 pushed (head 2e1f9a2f9), CI green.
-- In progress: stage 3 (discrete vs continuous Gaussian moments) in MathlibExt/GaussPoly/: derivative tower, uniform poly×Gaussian bound, window Euler–Maclaurin, exact interval moment recursion. All compile; running QA audits, then push.
-- Next: stage 4 assembly (exp expansion on the window, tails via cutT, per-level cut kashaev_mem_oneOverN_cut). Plan: docs/audits/2026-12-18-fourone-one-over-n-cut-plan.md.
+- Open: PR 15672 (branch claude/fourone-one-over-n-cut-2026-12-18, head 0e0204a91; 1/N fixed-order cut, Carl's tap 22:30Z Dec 18). Stages 1–3, 4a and 4b part 1 pushed: the 1/N coefficient 11√3/108 now comes out of a Lean proof via Gaussian moments. Audits green (per-theorem grew 0, saddle green, boundary 0).
+- In progress: stage 4b part 2 (per-term bound of e^(R+E) against the model polynomial on the window).
+- Next: stage 4c (tails from KashaevFullSum, final per-level cut). Not ready to merge until 4c. Plan: docs/audits/2026-12-18-fourone-one-over-n-cut-plan.md.
 - Blockers: none. Notes: /mnt/project-files/fourone-eps-jet-2026-12-18/
 
-<!-- BEGIN strangler-hub -->
-
 ### Build rational associator tower forms, bean qou-rat8 (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMSxmsZzvnaHoFPYeozrd8Zx)
-_Updated 2026-12-19 01:50Z_
+_Updated 2026-12-19 02:02Z_
 - Merged: 13433 (degree-6 pentagon), 15548 (Lie-form degree-6 pentagon).
 - Pushed, no PR: claude/assoc-u4-seven (AssocU4 7: hexagon + inversion for degree 6; ratchets clean). Waiting on Carl's card cmsg_01CLiYvjTLE97k3bqmy2GDQMU3p8sEM7xftsRgukSuCkfr (rec: open now). A new math PR needs Carl's own tap.
-- In progress: degree-8 pentagon (pentagon_nine_lie in U4 9) via sliced kernel checks (every check ≤4000 terms, fits 15 GB). Pipeline running sequentially in the container (/tmp/lie, q9.sh): substitutions 2 and 4 proved, 1 compiling (45 modules), then 0, 3, defect, final glue. Several hours.
+- In progress: degree-8 pentagon (pentagon_nine_lie in U4 9) via sliced kernel checks (every check ≤4000 terms, fits 15 GB). Pipeline running sequentially in the container (/tmp/lie, q9.sh): substitutions 2 and 4 proved, 1 compiling (10/45 check modules, ~1 min each, peak 7.7 GB), then 0, 3, defect, final glue. Several hours.
 - Sources backed up (container is ephemeral): /mnt/project-files/rational-associator-deg8-2026-12-19/ (generators g9/, gen9.lean, gen10d.lean, mk*.py, core L8 .lean files). Not yet in a git branch; goes under computations/rational_associator/even_natural/lean_probe/pentagon8_lie once the card is tapped.
 - Blockers: none (PR waits on the card).
 
 <!-- BEGIN flavour-conductor-7 -->
-
-### Restate QU blocks in the vacuum-ring formalism (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMP14c4LvqmpkNsgGJyKHdU3)
-_Updated 2026-12-19 01:47Z_
-- PR 15706 (branch claude/vacuum-algebra-qu-sweep-2026-12-18): vacuum algebra Vac(V) naming, axiom 3(b) Lean field vacuumNoetherian on QuantumObservableUniverse, witnesses, fibreRank_le_two. Carl tapped "Adopt and merge" 01:09Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQM63u6yC4ZWs8Web7VPbHZTb).
-- Rebased on main ae26e1a8f4; emergence-intro.md conflict resolved (main's text + rename). New head 25c805ab2e: KG check PASS, 14 ratchets clean, preflight fixed (hilbert1890 bib + refterm). Ready for the merge thread.
-- Next: watch CI on 25c805ab2e until merged. Low-priority lead: Vac_k ≅ Jones–Wenzl image (/mnt/project-files/vacuum-algebra-qu-sweep-2026-12-18/sweep.md).
-- Blockers: none.
-
-### Derive electroweak hypercharge and Higgs (S4) (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD)
-Updated 2026-12-19 01:45Z.
-- Merged: PR #15493 (N12 rounds 1–3, Higgs/lepton/hypercharge follow-ons). Notes: /mnt/project-files/n12-electroweak-attack-2026-12-18/.
-- In progress: branch claude/vev-eps-higgs-dressing-2026-12-19 (stacked on claude/ew-vev-continue-2026-12-19 = PR #15721): applies Carl's 01:09Z taps "Keep ε as a named premise" (EwLoopClosedThroughEps, σ = −1, HiggsCupCapChannel label fix) and "Label D1 fitted, add D4 derived" (higgs-t28). PR not yet open; a background agent is building it.
-- Waiting on Carl (cards in thread): neutral-boson self-conjugacy reading (rec keep open); restate N12 premise as Milnor fibre mod SU(2) centre (rec restate); right-handed neutrino weights vs strand label (rec weights = Majorana). If Carl picks Dirac/label: tell thread "Derive generations, chirality and mixing" to retire clause 1; if weights: S2 rewords prop:even-strand-generation.
-- Open research: L10n36 other orientation genus; deterministic certificate for the 24 Bring differentials.
-- Blockers: none.
-
-### Narrow the mass tower's unknowns (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e)
-_not yet reported_ (listed state at 01:40Z: blocked)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
-
-### Keep every strangler closed (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj)
-_Updated 2026-12-19 01:40Z_
-- Role: hub for the 14 strict ratchets (scripts/strangler-ratchet-diff.py); routes held PRs to owners or fixes crossings at source; hands ready heads to the merge thread.
-- Merged today: 15717 (8 files permanent T3, bean qou-jmwy closed), 15708, 15699, 15692, 14117, 15674, 15600.
-- With the merge thread: 15597 (cup eigenspace, review 3 passed, head 25b51ffc2413).
-- Held on Carl's cards (recommended option in brackets): 14113 (admit TwoDimRep T3), 14119 (restate Bethe log/Lamb ring-first), 14074+14085 (close both, salvage 14085 extras), 14174 (close superseded), 14095 (add N59,N60; fold N61 into F1), 15521 (restore r=1 on main wording), 14082 (accept Yukawa vertex lemmas over a domain), 15622 (main wording + PR proofs as lemmas), 14220 (ring theorem + field exception), 14093 (audit as remark), 14108 (keep conjugacy part, drop block).
-- Held, need rework: 14105 (VacuumPairing over a ring), 14123 (waits on Module.End port), 14221 (author rework, many crossings; no card yet).
-- Running: nothing. Next: act on each card tap (worker, ruling row, push, send head to merge).
-- Blockers: Carl's card taps.
-<!-- END strangler-hub -->
-
-### Derive eightfold flavour SU(3) and GMO, S1 (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMQLE75JZU3zCK6F5vtCpMtK)
-_Updated 2026-12-19 01:46Z_
-- Merged: 11307 (S1 flavour/GMO/atomicity/Klein lead).
-- Open, held by merge steward: 15614 (branch claude/n3-t6-dual-number-2026-12-18, head c59ba68, pushed). AtomicityTangentForm (T6 from definitions, SL₂ case of T4) + ConductorSevenModular (conductor-7 S,T: PSL(2,7) relations, not self-dual, braid action, irreducible; ring-first, no Matrix).
-- Blocker: 3 strangler crossings left in AtomicityTangentForm (matrix-use type+literal, pre-transcription; statement is Mathlib's matrix Symplectic.sp). Waiting on Carl's card cmsg_01CLiYvjTLE97k3bqmy2GDQMKDe6M9EZFDZf558x5kmzYE (admit / drop file / rewrite basis-free). On "admit": send the card id to the merge steward. 15641 and the rank-G stack sit on 15614.
-- Handed off: level-7 selection → thread "Derive why flavour picks conductor 7"; general T4 → "Prove rank G equals rank Lie G".
-- Next: none beyond the card.
-
-### Derive the 12 in the proton mass formula (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMUs7qQaShkduxygujCnZ3zJ)
-_not yet reported_ (listed state at 01:40Z: blocked)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
-
-### Separate charm from strange in the quark labels (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMPsrGeCq3xiqwr53CTJMrMx)
-_not yet reported_ (listed state at 01:40Z: blocked)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
-
-### Derive colour rank from a Noetherian colour ring (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMKZcodfa1DnfroabewZixC2)
-_not yet reported_ (listed state at 01:40Z: blocked)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
-
-### Prove the n = 2 Koszul dual ranks (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM2BnWr1Lgbwtoj9eJkZAruF)
-_not yet reported_ (listed state at 01:40Z: blocked)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
-
-### Derive q-Askey spectrum on the quantum plane (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM7QmXQVtRbP59Wp75cyQEzu)
-_not yet reported_ (listed state at 01:40Z: blocked)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
-
-### Attack the strong CP θ̄ conditional (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMJFqLSoAgTiozXnDyDf6mKR)
-_not yet reported_ (listed state at 01:40Z: blocked)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
-
-### Strangle hyperbolic volume modules (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMJFUZX46Zy8Loyej51ox9kg)
-_not yet reported_ (listed state at 01:40Z: blocked)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
-
-### Derive the missing strong binding (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMNCsiLvQN1mQGHZEadUdXVV)
-_not yet reported_ (listed state at 01:40Z: blocked)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
-
-### Explain the meson genus and α/π scale (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMBs1fdjJyLrN5ezZFMF8nJv)
-_not yet reported_ (listed state at 01:40Z: blocked)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
-
-### Plan zero-fit molecular benchmarks (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMWLSyN15wWWoKdeyKDnhrFX)
-_not yet reported_ (listed state at 01:40Z: blocked)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
-
-### Drain Vol III–VI completeness findings (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM9uM1GwQojJ6qdYNJvTMbuY)
-_not yet reported_ (listed state at 01:40Z: blocked)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
-
-### Fill in Lean for the Vol drain beans (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM2DhK3JvrJkFw3bxDzK13qh)
-_not yet reported_ (listed state at 01:40Z: blocked)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
-
-### Close the α_EM two-loop conditional (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM2jEqf2ph3m5wnBGurWSHFn)
-_not yet reported_ (listed state at 01:40Z: blocked)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
-
-### Attack the sin2θ_W(M_Z) conditional (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMMNQxzjSCVnK9L2JrTh3Hj9)
-_not yet reported_ (listed state at 01:40Z: blocked)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
-
-### Add Selberg trace and Ruelle zeta to Lean (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMPB9FzAdSv2LDowYXsK4ztg)
-_not yet reported_ (listed state at 01:40Z: blocked)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
-
-### Lean the volume, spectral-sequence and faithfulness leads (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMNYWtJf7KNWNYRpz8XPwsnQ)
-_not yet reported_ (listed state at 01:40Z: blocked)
-- Goal:
-- Merged:
-- Open PRs:
-- In progress:
-- Next step:
-- Blockers / owner cards:
-- Files:
-
-### Attack the electroweak vev conditional (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMCsVrbmem1o7nHSeD747jDi)
-Updated 2026-12-19 01:42Z.
-- PRs: #15477 merged (c→h², v_weak −29.22 ppb, resolvent Lean, doc fixes). #15721 open (branch claude/ew-vev-continue-2026-12-19, head 6bb171a9df): audit 2026-12-19-ew-vev-continue.md + Lean QOU.StandardModel.VevDoubletLoopClosure (T2, no Matrix). CI suites clean; strangler diff clean. Ready for merge thread.
-- The W/Z/H thread stacks its PR (branch claude/vev-eps-higgs-dressing-2026-12-19) on 15721: owner-rulings row for EwLoopClosedThroughEps (Carl card cmsg_01CLiYvjTLE97k3bqmy2GDQMEwEyAai33xN8tg5iF1GLS5), D¹ fitted / D⁴ derived.
-- Open premises (none adopted): TreeCarriesDominantHaarWeight (χ), VevUnitTwistIsProcessLetter, EwLoopClosedThroughEps (now named, σ=−1), MarkovSingletCounterterm, CarrierLabelPrincipalHolonomy, ArakelovCauchyPairing, JacobianModeEquipartition.
-- Files: /mnt/project-files/ew-vev-attack-2026-12-18/ (summary.md, agent folders). Memory: ew-vev-attack-2026-12-18.md.
-- Next: nothing running; wait for merge of 15721 or Carl's next ask. Blockers: none.
-
 ### Derive why flavour picks conductor 7 (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMRoXsWYXHvA6Ki3zw1UdVxy)
-_Updated 2026-12-19 01:40Z_
-- Open: PR 15641 (branch claude/flavour-level-seven-selection-2026-12-18, head 6a69f7ade7): level-7 selection theorem (primitive + complex ⇒ PSL(2,7), N = 7), spherical (2,3,N≤5) bound, A6 exclusion; witness in MathlibExt/MonomialBraidWitness.lean. Steward asks (no Field/Matrix; Module.End in MathlibExt) done 22:3xZ Dec 18; was still listed as held at 01:40Z, so it needs a re-look from the steward.
-- Open: PR 15723 (branch claude/flavour-even-part-level-five-2026-12-19, stacked on 15641, Carl's tap 01:28Z): flavour = integer-spin part of SU(2)_k, so rank 3 + no invertible simple ⇒ k = 5 ⇒ conductor 7.
-- Next: watch both PRs for CI and steward notes. Possible lead: derive hypothesis (E) (integer spin) from QOU definitions.
+_Updated 2026-12-19 02:22Z_
+- Merged: PR 15641 (01:46Z Dec 19): level-7 selection theorem, spherical bound, A6 exclusion, MathlibExt witness.
+- Merged: PR 15723 (01:59Z Dec 19): flavour = integer-spin part of SU(2)_k, so rank 3 + no invertible simple ⇒ k = 5 ⇒ conductor 7.
+- (E) lead finding (02:05Z): core axiom `FlavouredQuantumObservableUniverse` (Hom(1,W⊗W)=0) excludes every SU(2)-fibre object as W, incl. every SO(3)_5 object. So (E) cannot mean W is an SO(3)_5 object; the flavour 3 must be the B3 rep on a hom space. Its complexity (non-self-dual B3 rep) matches the axiom's non-self-duality and already forces N ≥ 7 (non-spherical). Primitivity stays the one named hypothesis.
+- 02:23Z: Λ³W ≅ 1 side is automatic for the primitive case: PSL(2,7) is perfect, so its 3-dim lift has det 1 (image in SL(3)). Nothing new to prove there.
+- Next: no open PRs. Check whether the hom-space B3 rep of SO(3)_5 can be identified with W-side data (Λ³W ≅ 1 ↔ det of image = 1 in PSL(2,7)); no math PR without Carl's card.
 - Blockers: none. Notes: /mnt/project-files/flavour-conductor-seven-2026-12-18/note.md
 <!-- END flavour-conductor-7 -->
 
@@ -483,3 +267,75 @@ _not yet reported_ (listed state at 01:40Z: review_ready)
 - Next step:
 - Blockers / owner cards:
 - Files:
+
+### Narrow the mass tower's unknowns (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e) — updated 2026-12-19T02:24Z
+- PR https://github.com/litlfred/qou/pull/15663 (weak label V⊗V*): MERGED 01:56Z.
+- PR https://github.com/litlfred/qou/pull/15731 (U-qJ, Habiro block): non-exact strangler cleared (probe now exact Laurent-polynomial check, no mp.dps; audit green); head 37bf1d8be; re-handed to the merge steward.
+- Next: re-check U-Pf against M2's merged results.
+- Blockers: none.
+
+### Restate QU blocks in the vacuum-ring formalism (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMP14c4LvqmpkNsgGJyKHdU3)
+_Updated 2026-12-19 01:52Z_ — DONE
+- PR 15706 MERGED 01:49Z (head 25c805ab2e): vacuum algebra Vac(V) naming, axiom 3(b) Lean field vacuumNoetherian on QuantumObservableUniverse (Carl's adopt tap cmsg_01CLiYvjTLE97k3bqmy2GDQM63u6yC4ZWs8Web7VPbHZTb), witnesses, fibreRank_le_two.
+- Main issues noticed, not fixed: folio/schema/references.ts ORDER lists giachetta-mangiarotti-sardanashvily2000 twice (check-references-bib --write fails); references.bib has heckenberger-schmudgen1997/98 with no JSON.
+- Optional lead: Vac_k ≅ Jones–Wenzl image (/mnt/project-files/vacuum-algebra-qu-sweep-2026-12-18/sweep.md).
+- Blockers: none.
+
+### Derive confinement, S6 (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMCPiJP336ThR5SKDrfsHxRG)
+_Updated 2026-12-19 02:13Z_
+- Epic qou-f2xg (under qou-5vkl). PR 15670 (branch claude/wilson-loop-area-law-s6-2026-12-18, head c16d5cb30, main merged in; KG check passes). It holds the Wilson-loop area law (ColourWilsonLoopAreaLaw.lean) plus triality screening and the strong-coupling term (ColourScreeningTriality.lean), folded in on Carl's tap at 01:39Z. Sorry-free. Ratchets clean on the merged head, no failing checks: READY for the merge thread.
+- Gap map: docs/audits/2026-12-18-confinement-gap-map.md (copy in /mnt/project-files/confinement-s6-2026-12-18/).
+- Next: minimal-surface count for a planar rectangle (4D leading term d·u^{Rt·Rx}). Blocked: wiring to the colour W centre waits on the W epic (W is a named hypothesis).
+- Stale branch claude/confinement-screening-triality-s6-2026-12-19 duplicates PR 15670's commits; safe to delete.
+
+### Settle the deuteron reading and sign bits — update 02:01Z
+- PRs: #15667 open; #15730 open; #15647 merged. #15667 = Dec 17 lock conditional on N24; #15730 = N5 reworded (Carl tap 01:46Z, card closed). Both docs-only, KG check PASS, CI suites done; waiting on merge steward.
+- Next: none in this thread beyond watching the two PRs. Blockers: none. No unpushed work.
+
+<!-- BEGIN strangler-hub -->
+### Keep every strangler closed (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj)
+_Updated 2026-12-19 02:02Z_
+- Role: hub for the 14 strict ratchets (scripts/strangler-ratchet-diff.py); routes held PRs to owners or fixes crossings at source; hands ready heads to the merge thread.
+- Merged today: 15597 (cup eigenspace), 15717 (8 files permanent T3, bean qou-jmwy closed), 15708, 15699, 15692, 14117, 15674, 15600.
+- Held on Carl's cards (recommended option in brackets): 14113 (admit TwoDimRep T3), 14119 (restate Bethe log/Lamb ring-first), 14074+14085 (close both, salvage 14085 extras), 14174 (close superseded), 14095 (add N59,N60; fold N61 into F1), 15521 (restore r=1 on main wording), 14082 (accept Yukawa vertex lemmas over a domain), 15622 (main wording + PR proofs as lemmas), 14220 (ring theorem + field exception), 14093 (audit as remark), 14108 (keep conjugacy part, drop block).
+- Held, need rework: 14105 (VacuumPairing over a ring), 14123 (waits on Module.End port), 14221 (author rework, many crossings; no card yet).
+- With the merge thread: none.
+- Running: nothing. Next: act on each card tap (worker, ruling row, push, send head to merge).
+- Blockers: Carl's card taps.
+<!-- END strangler-hub -->
+
+### Derive eightfold flavour SU(3) and GMO, S1 (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMQLE75JZU3zCK6F5vtCpMtK)
+_Updated 2026-12-19 02:24Z (no change; card unanswered)_
+- Merged: 11307 (S1 flavour/GMO/atomicity/Klein lead).
+- Open, held by merge steward: 15614 (branch claude/n3-t6-dual-number-2026-12-18, head c59ba68, pushed). AtomicityTangentForm (T6 from definitions, SL₂ case of T4) + ConductorSevenModular (conductor-7 S,T: PSL(2,7) relations, not self-dual, braid action, irreducible; ring-first, no Matrix).
+- Blocker: 3 strangler crossings left in AtomicityTangentForm (matrix-use type+literal, pre-transcription; statement is Mathlib's matrix Symplectic.sp). Waiting on Carl's card cmsg_01CLiYvjTLE97k3bqmy2GDQMKDe6M9EZFDZf558x5kmzYE (admit / drop file / rewrite basis-free). On "admit": send the card id to the merge steward. 15641 and the rank-G stack sit on 15614.
+- Handed off: level-7 selection → thread "Derive why flavour picks conductor 7"; general T4 → "Prove rank G equals rank Lie G".
+- Next: none beyond the card.
+
+### Drain work items on epics (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMU47ccjexRvGY3tN92eUPcU)
+_Updated 2026-12-19 02:07Z_
+- Goal: drain open beans under the epics (Carl's ask, via coordinator). Rule from Carl 02:05Z: close an epic only when its stated goal is done, not just when its children are.
+- Done: triage posted (162 open epics/milestones, 1,924 open children). Audited 1,041 PRs merged since Dec 14 with close-merged-pr-beans logic, then checked each candidate's done-when by hand on main 1f81f1bc63. 8 beans completed (fx2l, qou-02zy, qou-1881, qou-72rd, qou-dld9, qou-b7cf, qou-zdz5, qou-vkv7), pushed to cat/cat-harness/beans 08e58dc. qou-hprp re-checked: 2 live carriers remain.
+- Epics with 0 open children (qzvs, hksc, 8ffl, eg00, lv2z, pddf, wb99, pt00, g48s, 8h7w): none has its stated goal met; left open.
+- Open PRs: none.
+- Next step: Carl's card on what to work next (chore beans as non-math PRs vs Lean carrier PR).
+- Files: /tmp/drain (container scratch only); memory /channel_private/epic-drain-dec19.md.
+
+### Derive electroweak hypercharge and Higgs (thread cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD)
+_Updated 2026-12-19 02:22Z_
+- **Goal**: N12 (W, Z, H = T(2,4), T(2,6), T(2,8)) six-step attack; Higgs (qou-4tee), lepton number (qou-8are), hypercharge bit (qou-n24q).
+- **Merged**: PR #15493 (N12 rounds 1–3 + Higgs/lepton/hypercharge follow-ons).
+- **Open PRs**: #15736, branch claude/vev-eps-higgs-dressing-2026-12-19, head 61cf9a04fed, ready; Carl's 01:09Z taps (EwLoopClosedThroughEps named premise σ = −1, HiggsCupCapChannel label, higgs-t28 D¹ fitted beside derived D⁴). Now contains #15721 (vev thread) exactly, merged in at 7cb7b606da; either can merge first. KG PASS.
+- **In progress**: none running.
+- **Next step**: wait for merge steward; act on Carl's card answers.
+- **Blockers / owner cards**: neutral-boson self-conjugacy reading (cmsg_01CLiYvjTLE97k3bqmy2GDQMDiTQzHfB5Nya6kq1MBW6gM, rec keep open); restate N12 premise (cmsg_01CLiYvjTLE97k3bqmy2GDQMYT4ksQm2EwRtKYUJdMiYpo, rec restate); right-handed neutrino weights vs label (cmsg_01CLiYvjTLE97k3bqmy2GDQM27nFUCo8iBXzrWxYavV2KM, rec weights = Majorana; on answer tell thread "Derive generations, chirality and mixing").
+- **Files**: /mnt/project-files/n12-electroweak-attack-2026-12-18/ (problem.md, summary.md, attack-*.md, followon-*.md).
+
+### Attack the electroweak vev conditional (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMCsVrbmem1o7nHSeD747jDi)
+Updated 2026-12-19 02:09Z. DONE, thread resolved.
+- PRs: #15477 merged; #15721 merged 02:02Z (audit 2026-12-19-ew-vev-continue.md + Lean QOU.StandardModel.VevDoubletLoopClosure, T2). The W/Z/H thread's #15736 stacks on it (EwLoopClosedThroughEps rulings row; D¹ fitted / D⁴ derived).
+- Open premises, none adopted except EwLoopClosedThroughEps (kept named by Carl's tap): TreeCarriesDominantHaarWeight (χ), VevUnitTwistIsProcessLetter, MarkovSingletCounterterm, CarrierLabelPrincipalHolonomy, ArakelovCauchyPairing, JacobianModeEquipartition.
+- Files: /mnt/project-files/ew-vev-attack-2026-12-18/. Memory: ew-vev-attack-2026-12-18.md. No unpushed work. Blockers: none.
+
+### Settle the deuteron reading and sign bits — update 02:22Z
+- PRs: #15667 open unknown; #15730 open unknown; waiting on merge steward. Next: watch. Blockers: none.
