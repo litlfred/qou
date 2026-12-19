@@ -16,6 +16,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Data.Real.Basic
+import Mathlib.RingTheory.PowerSeries.Derivative
 
 namespace QOU.MassTheory.SketchSpecialCases
 
@@ -137,5 +138,67 @@ theorem hecke_inv_ne_self {K A : Type*} [Field K] [Ring A] [Nontrivial A] [Algeb
   field_simp at this
   linear_combination this
 
+
+/-! ### `prf:topological-mass-dilogarithm-sketch` (second equality)
+
+As formal power series over a field of characteristic zero,
+`∫₀^z ln_q(1+t)/t dt = -Li₂^q(-z)`, with
+`ln_q(1+x) = Σ_{n≥1} (-1)^(n+1) x^n/[n]_q` and
+`Li₂^q(z) = Σ_{n≥1} z^n/(n [n]_q)`. The formal integral is characterised by
+derivative plus zero constant term (`PowerSeries.derivative.ext`), so the
+identity is: `X · (ln_q(1+t)/t) = ln_q(1+t)`, and `-Li₂^q(-z)` has derivative
+`ln_q(1+t)/t` and constant term `0`. The first equality of the sketch (the
+multiplicative integral) is not touched here. -/
+
+section Dilog
+
+open PowerSeries
+
+variable {K : Type*} [Field K] [CharZero K]
+
+/-- `ln_q(1+x) = Σ_{n≥1} (-1)^(n+1) x^n / [n]_q`. -/
+noncomputable def lnqOnePlus (q : K) : K⟦X⟧ :=
+  PowerSeries.mk fun n => if n = 0 then 0 else (-1) ^ (n + 1) / qInt q n
+
+/-- `ln_q(1+t)/t = Σ_{n≥0} (-1)^n t^n / [n+1]_q`. -/
+noncomputable def lnqOverT (q : K) : K⟦X⟧ :=
+  PowerSeries.mk fun n => (-1) ^ n / qInt q (n + 1)
+
+/-- `-Li₂^q(-z) = Σ_{n≥1} (-1)^(n+1) z^n / (n [n]_q)`. -/
+noncomputable def negLi2qNeg (q : K) : K⟦X⟧ :=
+  PowerSeries.mk fun n => if n = 0 then 0 else (-1) ^ (n + 1) / (n * qInt q n)
+
+omit [CharZero K] in
+theorem X_mul_lnqOverT (q : K) : X * lnqOverT q = lnqOnePlus q := by
+  ext n
+  cases n with
+  | zero => simp [lnqOnePlus]
+  | succ n =>
+    rw [coeff_succ_X_mul]
+    simp [lnqOverT, lnqOnePlus, pow_succ]
+
+theorem derivative_negLi2qNeg (q : K) : d⁄dX K (negLi2qNeg q) = lnqOverT q := by
+  ext n
+  rw [coeff_derivative]
+  simp only [negLi2qNeg, lnqOverT, coeff_mk, Nat.succ_ne_zero, if_false]
+  have hn : ((n : K) + 1) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero n
+  push_cast
+  by_cases hq : qInt q (n + 1) = 0
+  · simp [hq]
+  · field_simp
+    ring
+
+omit [CharZero K] in
+theorem constantCoeff_negLi2qNeg (q : K) : constantCoeff (negLi2qNeg q) = 0 := by
+  simp [negLi2qNeg, ← coeff_zero_eq_constantCoeff_apply]
+
+/-- Uniqueness of the formal antiderivative: any series with zero constant term
+whose derivative is `ln_q(1+t)/t` equals `-Li₂^q(-z)`. -/
+theorem eq_negLi2qNeg_of_derivative (q : K) (F : K⟦X⟧)
+    (hD : d⁄dX K F = lnqOverT q) (h0 : constantCoeff F = 0) :
+    F = negLi2qNeg q :=
+  derivative.ext (by rw [hD, derivative_negLi2qNeg]) (by rw [h0, constantCoeff_negLi2qNeg])
+
+end Dilog
 
 end QOU.MassTheory.SketchSpecialCases
