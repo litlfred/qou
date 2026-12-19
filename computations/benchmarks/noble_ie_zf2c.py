@@ -47,7 +47,7 @@ for z in NOBLE:
 o2, o3 = [], []
 for (a, b), z in zip(PERIODS, NOBLE):
     zmax = max(range(a, b + 1), key=lambda k: E[k])
-    o2.append(dict(period=f"{a}-{b}", argmax=IE[zmax][0], noble=IE[z][0], passed=zmax == z))
+    o2.append(dict(period=f"{a}-{b}", period_max_atom=IE[zmax][0], noble=IE[z][0], passed=zmax == z))
     # control: the largest IE among the non-noble atoms of the period, and whether a full-d atom is it
     zc = max((k for k in range(a, b + 1) if k != z), key=lambda k: E[k])
     o3.append(dict(period=f"{a}-{b}", runner_up=IE[zc][0], runner_up_IE=IE[zc][1]))
