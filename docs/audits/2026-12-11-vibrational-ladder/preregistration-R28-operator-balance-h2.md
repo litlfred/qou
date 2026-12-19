@@ -18,3 +18,17 @@ Tests against the Komasa 2011 levels (ladder.py, used since Addendum A):
 Information: R_e, D_e, Morse read-off Delta = k R_e^2/(2 D_e) and omega_e x_e/B_e, shape S = D2(1)/D2(0) (obs 0.979).
 Disclosure: textbook BO H2 is known to reproduce these to about 1e-4 relative, so all tests are expected to pass if the
 code is right; the risk is numerical (basis error, smoothness), which the implementation check guards.
+
+## Certification step (written 2026-12-19 before r28_ecg_certify.py first runs)
+Goal: replace the float64 ECG node energies with values that carry a stated error bound, then rerun the same exact
+ladder. Method fixed now: for each of the 49 nodes (48 Chebyshev nodes + R = 7/5), rebuild the 250 x 250 overlap S and
+Hamiltonian H in mpmath at 60 digits, reading each basis parameter as the exact rational of its binary value (no float64
+arithmetic anywhere). The node value is the lowest eigenvalue lambda of the FULL pencil (H, S), with no overlap cut-off
+(the float64 code drops overlap eigenvalues below 1e-11, which is a smaller basis; the full pencil is the honest object
+and lies at or below it). lambda is located by shift-invert iteration from the float64 value, its Rayleigh quotient
+theta is an upper bound, and a lower bound comes from Sylvester inertia: an LDL^T factorisation of H - (theta - delta) S
+with no negative pivot shows lambda >= theta - delta (delta = 1e-30). Reported per node: theta, delta, the smallest
+|pivot| (must exceed the rounding level by many orders), and theta minus the float64 value.
+Release rule: the hold on Addendum T is lifted only if every node is bracketed this way and the rerun ladder still
+passes T1-T4 under the same bands. If any node fails to bracket, or a test flips, the addendum stays held and the
+failure is reported as found.
