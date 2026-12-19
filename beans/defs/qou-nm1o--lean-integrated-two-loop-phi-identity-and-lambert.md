@@ -1,7 +1,7 @@
 ---
 # qou-nm1o
 title: 'Lean: integrated two-loop Phi identity and Lambert W inversion'
-status: todo
+status: in-progress
 type: task
 created_at: 2026-12-18T18:51:10Z
 updated_at: 2026-12-18T18:51:10Z
@@ -15,3 +15,5 @@ Steps: (1) integrated identity in QOU/Transcendental/StandardModel via FTC; (2) 
 Found by an independent proof-narrative-lean-equiv review on PR #15487 (2026-12-18).
 
 Also in scope (item 2, cited to chetyrkin-kniehl-steinhauser1997): the MS-bar decoupling relation at μ = m̄_Q(m̄_Q) — the one-loop threshold jump vanishes and the two-loop coefficient is 11/72 (α_s^(N_f) = α_s^(N_f−1)(1 + (11/72)(α_s^(N_f−1)/π)²)). Lean currently takes this as hypothesis `hmatch` in `cks_two_loop_upward_matching_diff` and only rearranges it.
+
+- 2026-12-19 05:25Z: claimed by Write proof sketches thread (bean qou-skf0 session).
