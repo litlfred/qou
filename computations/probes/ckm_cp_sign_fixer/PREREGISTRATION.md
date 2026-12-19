@@ -133,3 +133,28 @@ integer witness for `4` versus `5`), or report which step fails.
 Disclosure: before this text I ran a 40-digit mpmath check of the `4` and `5` projections
 (scratch) that gave `(1,1,1)/3` and `(2,−1,−1)/3`. The `A` factor and the plaquette witness were
 not computed.
+
+## Addendum 4 (2026-12-19, before the probe and the Lean): modular weights on Bring (scope a)
+
+Question (coordinator, 04:58Z): could the corpus's modular structure on Bring give the up and down
+sectors different modular weights, and if so what 5-content difference would follow? Scope (a):
+no new premise, only narrowing.
+
+Corpus read. No block assigns a modular weight or level to any quark field. The only modular
+structure is the uniformisation `Bring = compactification of H / H₄(5)`, the level-5 congruence
+subgroup of the Hecke group `H₄ = (2, 4, ∞)`, normal of index 120 (`brings-realisations`,
+\cite{kattan2024}). Feruglio's `Γ₅ ≅ A₅` lives on `X(5)` (genus 0, 12 cusps), a different curve.
+
+Test. Compute the `A₅`-content of the weight-2 forms `M₂ = S₂ ⊕ E₂` and of the weight-4 cusp
+forms `S₄` of `H₄(5)` by the holomorphic Lefschetz formula on `L_k = K^k(D)^{k−1}` (D = the 24
+cusps). Fixed-point data: a 5-cycle fixes 4 cusps with tangent characters `ζ, ζ², ζ³, ζ⁴`; a
+transposition fixes 6 edge midpoints (`−1`); a 4-cycle fixes 2 vertices (`i`, `−i`); a double
+transposition fixes 2 vertices (`−1`); elements of order 3 and 6 fix nothing. Calibrate against
+`S₂ = H^{1,0} = W`. Literature: Chevalley–Weil for modular forms (candelori2018-chevalley-weil).
+
+Prediction (I worked these by hand before writing this text, so this is a record, not a blind
+call): `S₂ = 4`; `M₂ = 1 + 2·3 + 2·3' + 4 + 2·5`; `S₄ = 3 + 3' + 3·4 + 3·5`. So a `5` is available
+at weight 2 (Eisenstein part) and weight 4 (cusp part). The `5`-content `t` of a coupling built
+from such forms is a ratio of form values at the modulus, which no symmetry fixes. Decision rule:
+if the probe confirms the decompositions, report "permitted, not fixed": the modular structure
+allows `t_u ≠ t_d` but the corpus assigns no weights and `t` is not determined.
