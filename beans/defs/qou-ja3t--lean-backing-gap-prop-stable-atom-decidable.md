@@ -8,7 +8,7 @@ priority: normal
 tags:
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-19T06:30:00Z
+updated_at: 2026-12-19T08:00:00Z
 parent: qou-j79y
 ---
 
@@ -30,3 +30,9 @@ Category: math: Lean backing gap. Verdict: open; math, goes on theme card L. Che
 
 Step 1 (the Hecke normal form) now has a computable carrier, on branch `claude/project-thread-byavpu` (not yet merged): `QOU/Core/HeckeNormalForm.lean`. For every n and any commutative ring R with a free parameter h = q − q⁻¹, it defines the right action of σᵢ on coefficient vectors over S_{n+1} by the descent rule `(v·σᵢ)(u) = v(u sᵢ) + [u(i) > u(i+1)] h v(u)` (Iwahori; Geck–Pfeiffer §4.4), and `nf h word = act h T_1 word`. Proved for every n, sorry-free: `ms_quad` (σᵢ² = hσᵢ + 1), `ms_far` (far commutativity), `ms_braid` (σᵢσᵢ₊₁σᵢ = σᵢ₊₁σᵢσᵢ₊₁). So nf respects every defining relation of H_{n+1}(q). It evaluates by `decide` over ℤ (checked in H₃ and H₄, with a negative control).
 Not done: (a) the basis property, i.e. linear independence of the T_u, so that nf is injective on H_{n+1}(q) (classical, cited; ranks 3 and 4 are proved by tables in HeckeThreeBasis / HeckeH4Model); (b) inverse generators σᵢ⁻¹ = σᵢ − h; (c) steps 2–4 (confinement level, Gram matrix, feasibility check) wired on top. Stays open.
+
+## 2026-12-19 later (same thread): basis proved, step 1 wired in
+
+On branch `claude/project-thread-byavpu` (not merged): commit 4090e7f49 adds `QOU/Core/HeckeNormalFormBasis.lean`. For every n, over any CommRing: the (n+1)! Jones coset words span the presented H_{n+1}(q) (`span_eq_top`), the rank count plus Orzech's theorem make `ev` a linear isomorphism (`bijective`), so `nf_eq_iff`: two braid words are equal in H_{n+1}(q) iff their computable normal forms agree. Sorry-free. The cited basis step is gone. Strangler flags the file as a new T3 (post-transcription) module; owner card asks admit / restate at T2 / leave unmerged.
+Commit 03fe799f6 wires step 1 into `stable-atom-decidable.lean`: `ofWord` (datum with nf = computable normal form), `ofWord_nf`, `ofWord_congr` (verdict depends only on the Hecke element), H_2(q) #eval examples.
+Still open (why the bean stays open): computing the Wedderburn data `toPrim`, `energy`, `gram` from H_n(q) for general n; they are inputs of the datum.
