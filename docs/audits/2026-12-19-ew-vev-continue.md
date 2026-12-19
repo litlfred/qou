@@ -127,6 +127,11 @@ The first row reproduces the block's 125.230 / 125.208 GeV. Two consequences, sc
   ([2026-11-28 audit](2026-11-28-higgs-algebraic-invariants-oqsu2-audit.md)) is unchanged by this; it is the product
   of 6/5, C_loop and D⁴ that misses.
 
+- **The sewing rule alone gives 106.29 GeV.** Preregistered (project folder `mh-sewing-rule/`) before computing:
+  dropping both underived factors, m_H = m_W (P₄/P₂) D⁴ = 106.295 GeV and m_H = m_Z (P₄/P₃) D² = 106.277 GeV,
+  −15.1 % (≈ −172σ). Keeping 6/5 without C_loop gives 127.554 GeV (+1.88 %). So 6/5 is load-bearing and is not
+  supplied by the sewing rule, and with the derived exponent no listed C_loop brings the product into the window.
+
 No production number changes; nothing here is wired.
 
 ## Files
