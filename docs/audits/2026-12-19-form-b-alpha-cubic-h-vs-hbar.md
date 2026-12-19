@@ -46,3 +46,7 @@ The question is open and needs an owner decision on which coefficient is canonic
 The owner chose **"Use h² everywhere"** on the decision card. The card asked about the α_EM cubic. All 18 Python sites that solved that cubic with ħ_q² now use h² = (1/(1−ħ_q) − (1−ħ_q))², which equals (q − q⁻¹)² exactly. Their producers were re-run. The EM column of `tbl:electroweak-higgs-torus-link-triplet-table1-data` now reads (1 − h²α).
 
 **Not covered by the card:** the electroweak cubic for α_v = 1/N_v also carries ħ_q² (same table, second column; `predicted-spectra/weak-kms-passivity-and-neutron-lifetime.md`; the `t_ew` solves in the same probes). It is unchanged and is put to the owner separately.
+
+## Ruling, electroweak cubic (2026-12-19)
+
+Owner card tap 11:53:13Z, option *"Switch EW to h squared"*. The EW α_v cubic now uses h² at every remaining site (it had been ruled on 2026-12-18 for the vev fixed point, but 20 producers and several residual checks still used ħ_q²). One further EM site, `sm8w_neutrino_unknot_sweedler_lift_probe.py::solve_alpha_em`, was missed by the first sweep because it calls `schwinger_branch` with `hbar_sq`; it is switched too. At q₀, N_v moves from 262.418168819 to 262.418168859 (1.5e-10 relative). Comparison sweeps that tabulate both coefficients on purpose (`ew_vev_gaps_probe.py`, `mtower/f8h_vweak_bar_probe.py`) are left as they are.

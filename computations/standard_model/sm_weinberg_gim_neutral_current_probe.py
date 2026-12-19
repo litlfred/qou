@@ -267,8 +267,9 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     inv_alpha_em_0 = one / alpha_em_0
 
     t_ew = q0 * (q2 / two) * q4 * q6 * q8 + one / pi
+    # Form-B EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_v = _solve_real_cubic_closed_form(
-        (hbar_q0 ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
+        (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
     )
     n_v_vev = one / alpha_v
 

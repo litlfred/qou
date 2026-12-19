@@ -3,14 +3,14 @@
 - **Lean Stage-`T2` module:** `folio/quantum-observable-universe/lean/QOU/StandardModel/HeavyQuarkGeorgiJarlskogClebsch.lean`
 - **Symbolic Stage-`T2` defects:** `0`
 - **Anchor:** `proton` (`q_0 = 1.109978582751380807591669095610...`)
-- **Derived scales:** `v_EW(q_0) = 246.2196435617 GeV`, `M_Z(q_0) = 91.0565418047 GeV`, `M_4C(k=7) = sqrt(M_Z M_R) = 2513089.707735 GeV`, `M_R(k=14) = 69359320636.930 GeV`, `Lambda_EWB(q_0) = 2143912666026783. GeV`
+- **Derived scales:** `v_EW(q_0) = 246.2196435986 GeV`, `M_Z(q_0) = 91.0565418184 GeV`, `M_4C(k=7) = sqrt(M_Z M_R) = 2513089.708114 GeV`, `M_R(k=14) = 69359320647.393 GeV`, `Lambda_EWB(q_0) = 2143912667635223. GeV`
 - **Self-consistent QOU strong coupling (`0` PDG inputs):** Type-B midpoint `alpha_s(M_Z(q_0)) = 0.11770211` (2L `0.11700726`, 4L `0.11839697`); bare midpoint `0.11627404`
 - **Anti-fit policy:** `NO FITTING, EXCEPT CAL-1/2/3`, `selected = "none"` across all boundary arms.
 
 ## 1. Top Quark (`m_t^(pole)`, Pendleton–Ross / Hill Bernoulli Hypergeometric Focusing)
 
-- Bernoulli contraction residual `|F (u_IR^(1) - u_IR^(2)) - (u_0^(1) - u_0^(2))|`: `7.4906821675075173234e-96`
-- UV-to-IR fractional spread compression across `[g_U, 2 g_U]` at `Lambda_EWB`: `4.8082661870071453408x`
+- Bernoulli contraction residual `|F (u_IR^(1) - u_IR^(2)) - (u_0^(1) - u_0^(2))|`: `3.7453410837537586617e-96`
+- UV-to-IR fractional spread compression across `[g_U, 2 g_U]` at `Lambda_EWB`: `4.8082661871092157718x`
 
 | UV Boundary Arm (`selected = none`) | `y_t(UV)` | `m_t(m_t)` 1L Yuk (GeV) | `m_t^(pole)` 1L Yuk (GeV) | Rel. vs PDG `172.57(29)` | Pull (`sigma`) |
 |---|---:|---:|---:|---:|---:|

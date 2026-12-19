@@ -578,8 +578,9 @@ def _derive_qou_scales_and_couplings(qv: mp.mpf, m_e_mev: mp.mpf) -> dict[str, A
     inv_aem_0 = one / alpha_em_0
 
     t_ew = qv * (q2 / two) * _qbal(4, qv) * _qbal(6, qv) * _qbal(8, qv) + one / pi
+    # Form-B EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_v = _solve_real_cubic_closed_form(
-        (hb ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
+        (((1 / (1 - hb)) - (1 - hb)) ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
     )
     nv = one / alpha_v
     v_ew_gev = nv * mp_mev / thousand
