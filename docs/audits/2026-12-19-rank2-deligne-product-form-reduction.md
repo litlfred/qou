@@ -59,24 +59,26 @@ that read one matrix entry suggested it was, and the full ideal shows it is not.
 
 ## Lean
 
-`QOU/StandardModel/RankTwoProductForm.lean`, ring-first over a commutative ring (a domain for
-the main theorem), with no division. It works in the eigenbasis of the first generators: on a
-`(2,1)` block of `H₃(t)` the second generator is the conjugate of the first by
-`V = [[-1, 1], [-(t⁴+t²+1), -t²]]`, and `V V' = (t²+1)²·1` for the partner `V'`, so the braid
-relation is stated without inverses.
+`QOU/StandardModel/RankTwoProductForm.lean`, ring-first over a commutative ring, with no basis,
+no matrices and no division (owner, 2026-12-19: restate the explicit-kernel files basis-free).
 
-- `braidTwo_cases`: on a two-dimensional block, `diag(x₁, x₂)` satisfies the braid relation only
-  if `x₂ = x₁`, `t² x₁ + x₂ = 0` or `t² x₂ + x₁ = 0`. One matrix entry of the relation is
-  `-(x₁ − x₂)(t² x₁ + x₂)(t² x₂ + x₁)`.
-- 18 case lemmas `case_*`: in each non-product pattern the four-dimensional block forces
-  (product of genericity factors) · `s³` = 0. The certificates are exact polynomial identities
-  found with sympy and checked by `linear_combination`.
-- `product_form`: if all four `s_{αβ}` are nonzero, the three two-dimensional blocks and the
-  four-dimensional block satisfy the braid relation, and `q, p, q² − 1, p² − 1, q² + 1, p² + 1,
-  q⁴ + q² + 1, p⁴ + p² + 1` are nonzero, then `s₁₁ s₂₂ = s₁₂ s₂₁` (product form).
+Setting (`TwoHecke`): an `R`-algebra `C` with flavour crossings `g, h` (Hecke parameter `q`,
+braid relation, and the Temperley–Lieb relation `ghg = q(gh + hg) − q²(g + h) + q³`, which holds
+because `V` has rank two) and colour crossings `g', h'` (parameter `p`, braid relation). Every
+flavour crossing commutes with every colour crossing. The crossing is
+`S = a + b g + c g' + d g g'` and its translate is `T = a + b h + c h' + d h h'`.
 
-The Lean hypotheses are slightly stronger than the probe's: `[3]_q ≠ 0` and `p² ≠ 1` enter
-because the short certificates use them. The probe shows they are not needed for the result.
-The Lean takes the block decomposition (the commutant input) as given: its hypotheses are the
-braid relation on each block, not on `U^{⊗3}`. Compiled with `lean -j 1` (the full file
-needs about 4 minutes and runs out of memory with parallel elaboration).
+- `braid_defect`: `S T S − T S T = Σ cf(i, j) · wA(i) wB(j)` over the thirty words
+  `{1, g, h, gh, hg} × {1, g', h', g'h', h'g', g'h'g'}`. Proved by rewriting with the relations
+  (`simp` to a normal form, then `module`). The coefficients are produced by
+  `computations/probes/rank2_deligne_product_form/braid_defect_coefficients.py` (exact sympy)
+  and checked by Lean.
+- `product_form`: if the thirty words are linearly independent over `R` (faithfulness of
+  `TL₃ ⊗ H₃` on `U^{⊗3}`, stated as a hypothesis), `R` is a domain, `q q⁻¹ = 1`,
+  `q − q⁻¹ ≠ 0` and `p − p⁻¹ ≠ 0`, then `S T S = T S T` forces `a d = b c`. Six of the thirty
+  coefficients suffice: the case split is on `b = 0`, then on `c = 0` or `c + d(q − q⁻¹) = 0`.
+
+This replaces the earlier eigenbasis proof (18 case lemmas on the `(2,1) ⊗ (2,1)` block); its
+certificate generators are in the Recycle Bin (`fsh-guts/deprecated/probes`). The new statement
+needs fewer genericity conditions (`[3]_q`, `q² + 1`, `p² + 1`, `[3]_p` no longer appear) and no
+block decomposition: faithfulness replaces it. Compiled with `lean -j 1` in about 30 seconds.
