@@ -29,3 +29,12 @@ See docs/audits/2026-12-19-zfm0-blocked-narrowing.md (branch claude/project-thre
 
 ## Narrowed blocker 2026-12-19 (bond-length thread)
 O1 benchmark of the imported Dirac formula passes (PR 15868: within 0.25 % of NIST n=2..6, n^3 S_n flat to 0.16 %, constant +0.23 % NIST residual, near alpha/pi, no cause claimed). QOU derivation not started: prop:rydberg-scale-balance uses the j-blind Casimir 4C+1 = n^2, and the odd Dirac operator blocks carry no spin-orbit or Coulomb term. Smallest missing input is a named hypothesis: spin-orbit eigenvalue kappa = +-(j+1/2) on the self-square with N = n_r + sqrt(kappa^2 - alpha^2). Owner/coordinator ruled 2026-12-19 not to write the Conditional route. Bean stays open.
+
+## 2026-12-19 17:55Z, thread E8a3oG (claimed for the j-split)
+The κ half of the named hypothesis is now DERIVED in Lean, sorry-free; its axioms are `propext` only.
+It is a draft, not yet in a PR: /mnt/project-files/zf1b/SpinOrbitKappa.lean.
+- `spinOrbit_sq`: in any ring, if `σ_a` obey the Pauli relations, `L_a` obey `[L_a, L_b] = i L_c`, and the two commute, then `(σ·L)² = L² − σ·L`.
+- `spinOrbit_K_sq`: for `K = σ·L + 1`, `(2K)² = (2J)² + 1` with `2J_a = 2L_a + σ_a`, so `κ² = (j+½)²`.
+On the self-square, `L_a = A_a + B_a` satisfies the commutation relation, and End(V_j) = ⊕_{ℓ<n} V_ℓ. So on shell n, κ ∈ {±1, …, ±n}, with κ shared by ℓ = j ± ½. This is Dirac's degeneracy pattern.
+Still an input (not derived): N = n_r + sqrt(κ² − α²), i.e. a relativistic Coulomb operator. That is the remaining blocker.
+Math PR: waiting for the owner's approval.
