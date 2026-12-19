@@ -1,10 +1,9 @@
 """J2/J3 of PREREGISTRATION.md: compression of an unbonded contact on V^{(x)4}, V the U_q(sl2) doublet.
 Bonds on strands (1,2) and (3,4), P = E_12 E_34. Contact on (2,3) planar, and on (1,3), (2,4), (1,4)
 reached by conjugating with the Hecke R-matrix (both crossing signs). Reports lambda with P X P = lambda P.
-Exact-arithmetic check (sympy, q symbolic) plus mpmath value at the proton pin. No measured value."""
+Exact-arithmetic check (sympy, q symbolic); every ratio is reported in closed form. No measured value."""
 import os, sys, json, itertools
 import sympy as sp
-import mpmath as mp
 
 q = sp.symbols("q", positive=True)
 I2 = sp.eye(2)
@@ -51,10 +50,6 @@ cases = {
     "contact (1,4) under-under": R1i * R3i * E2 * R3 * R1,
     "contact (1,4) over-under": R1 * R3i * E2 * R3 * R1i,
 }
-mp.mp.dps = 50
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
-from q_parameter import q_at  # noqa: E402
-q0 = q_at(60)
 res = {}
 lb = None
 for name, X in cases.items():
@@ -63,11 +58,7 @@ for name, X in cases.items():
     if name == "bonded e1":
         lb = l
     ratio = sp.factor(sp.simplify(l / lb)) if lb is not None else None
-    val = mp.mpf(sp.N(ratio.subs(q, sp.Rational(str(mp.nstr(q0, 45)))), 45)) if ratio is not None else None
-    res[name] = {"lambda": str(l), "is_multiple_of_P": bool(ok), "ratio_to_bond": str(ratio),
-                 "ratio_at_q0": mp.nstr(val, 30) if val is not None else None}
-    print(f"{name:34s} lambda={l}  ok={ok}  ratio={ratio}  ~ {res[name]['ratio_at_q0']}")
-d0 = q0 + 1 / q0
-print("1/[2]^2 at q0 =", mp.nstr(1 / d0**2, 30))
-res["one_over_q2_sq_at_q0"] = mp.nstr(1 / d0**2, 30)
+    res[name] = {"lambda": str(l), "is_multiple_of_P": bool(ok), "ratio_to_bond": str(ratio)}
+    print(f"{name:34s} lambda={l}  ok={ok}  ratio={ratio}")
+res["one_over_q2_sq"] = str(sp.factor(1 / d**2))
 json.dump(res, open(os.path.join(os.path.dirname(__file__), "rmatrix-check.json"), "w"), indent=1)
