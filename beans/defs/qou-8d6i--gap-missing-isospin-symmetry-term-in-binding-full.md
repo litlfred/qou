@@ -9,7 +9,7 @@ tags:
     - binding
     - symmetry-energy
 created_at: 2026-12-06T19:24:56Z
-updated_at: 2026-12-19T17:23:50Z
+updated_at: 2026-12-19T17:38:45Z
 parent: qou-2tzh
 ---
 
@@ -203,3 +203,6 @@ Preregistered test, scope (a). On the order-free cup-cap readout (PR 15997), Q(�
 ## 2026-12-19 — q-dimension surface fraction (lead 2), scope (a); PR https://github.com/litlfred/qou/pull/15928, head 258a41e5f6
 Preregistered (1b491839f5). Lean `QOU/Nuclear/WeightedSurfaceFraction.lean` (sorry-free): a uniform weight cancels from a single-type fraction; weighted totals stay inside the per-type hull. Production FCC ordering, exact counts: contact distance 1.168, triangle 0.836, tetrahedron 0.916; q-dimension weightings 0.909–0.922, none below the decoy 5th percentile 0.889. W3 failed only at the scanned triangle corner, and the decoy family's own best is 0.865 (post hoc), so four bands cannot separate readings. Size and scale untouched. Audit docs/audits/2026-12-19-weighted-surface-fraction.md.
 Status refresh: §8 is behind the corpus. G2 done (§3l), G5 done (computations/probes/g5_isospin_stabilizer/, 2026-12-04), Kostant done (audit 2026-12-07-kostant-killing-symmetry-shape.md, needs the ladder's ε_F again), ¹⁰Be/¹⁴C link done (PR 16029 amendment 2). Still open: the energy scale (one ε_F), the T = 0 pn pair term, the SU(4) scale g, the network ceiling. Stays open. Session https://claude.ai/code/session_0151ZZJxyNLrCSArV8tPUxWQ
+
+## 2026-12-19 — T = 0 pn pair term, double difference on odd-odd N = Z (scope a); PR https://github.com/litlfred/qou/pull/15928, head e5a6f3c188
+Preregistered (3463b0224e). D = B(Z,Z) − B(Z−1,Z) − B(Z,Z−1) + B(Z−1,Z−1), Z = 5..29; Lean NpPairDoubleDifference.lean: like pairs and affine A-terms cancel. AME D falls 6.77 → 2.18 MeV (A 10 → 58; ⁶Li 6.40). Production D swings −15.8 to +24.1, all from the face/tet/hinge cells (the mixed-cell cusp at N = Z), so production has no stable pn pair term. Constant P0 = −U₁ ln μ₋ = 6.29 matches 0 of 13 gaps; post hoc it sits within 1 MeV of D_AME only at A = 6, 10, 14. Open: a derived A-falling pair term, and a base whose cell counts do not jump between neighbours. Audit docs/audits/2026-12-19-np-pair-double-difference.md. Stays open. Session https://claude.ai/code/session_0151ZZJxyNLrCSArV8tPUxWQ
