@@ -516,3 +516,16 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 
 ## 2026-12-19 12:30Z re-measure (thread "Find what fixes the CKM CP sign")
 I ran `folio-assistant-sci/pipeline/conjectural-propagation-audit.ts --paper quantum-observable-universe` on origin/main. It reports 305 violators, 10 conditional-on-class, and 23 item-1-pass/item-2-fail candidates. That is against 34 violators on 2026-09-02. I have not attributed the rise: it may be the widened detector, or the 2026-11-28 conjecture-audit re-kinds. No change was made. Demotions are block content, so they need the owner.
+
+## 2026-12-19 12:45Z: the 34 -> 305 rise is ONE edge (thread "Find what fixes the CKM CP sign")
+I traced the rise through the audit witness. Exactly one non-class-axiomatised conjecture causes it: `conj:fibre-polynomial-growth`, the named choice N46. It sits in 304 of the 305 violator cones. For 123 violators it is the ONLY non-class conjecture in the cone. Next come `conj:categorical-irreducible` (169) and `conj:categorical-laplace-monoidal`, `conj:reeb-u1-chart-swap` and `conj:categorical-reeb-exists` (29 each).
+
+The path runs through `thm:su2-emergence`, which is in 299 of the 305 cones. On 2026-12-12 its `uses[]` gained `conj:fibre-polynomial-growth` (commit 8bebfd5ad0, an unrelated audit commit that also re-sourced the status to "Derived given named choice N46", owner card 2026-12-07). `conj:fibre-rank-naturality` IS class-axiomatised, by `class RankNaturality` in QOU/BraidsAndKnots/WeakDoubletRankNaturality.lean. N46 is not: its lean.ref is the theorem `FibreRankGrowth.polyBounded_iff_eq_two`, and it has no carrier class.
+
+The rise is therefore not new defects in 271 blocks. It is the whole paper downstream of SU(2) emergence now resting on N46, a named choice the audit counts as a conjecture with no carrier.
+
+Fix options, which are owner calls (content and Lean):
+1. Give N46 a carrier class, `class FibrePolynomialGrowth` with the PolyBounded field, and bind it in `su2_emergence_of_rankNaturality`. Downstream blocks then become item-2 candidates rather than clean.
+2. Teach the audit that a named choice (intro-named-choices N-number) is a stated premise, not an open conjecture, and report its cone separately.
+3. Leave it as it is.
+No change made.
