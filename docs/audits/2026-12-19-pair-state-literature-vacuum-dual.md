@@ -55,3 +55,12 @@ Vacuum ring k = Z[delta]; q is a point of k[x]/(x^2 - delta x + 1) (owner, 2026-
 
 ## Not claimed
 No fit to 29.7, no new probe, nothing wired. Seniority and Racah sources need ingestion before reuse.
+
+## Addendum: Dukelsky-Pittel-Sierra 2004 and the divided-power probe
+Read: arXiv nucl-th/0405011 (cited, not redistributed). Their pair state (Eq. 5) is a product of pair operators with a combinatorial
+normalisation constant N, and the large-L limit holds g = G*L fixed (Eq. 46). So the standard 1/A is a statement that the
+dimensionless coupling g is fixed while the level count L (proportional to A) grows; N is a classical n!-type count, not a q-factor.
+Probe (preregistered, `computations/probes/sm36_pair_norm_divided_power/`): 1/[A]_{q^2} gives G*A from 0.90 at A=4 to 8e-26 at A=300;
+max/min over A=17,56,57 is 1259 (arm 2, 1/[A]_q: 19.9). Prediction confirmed: the q-divided-power norm decays exponentially and
+cannot be the 1/A. Scope (a) negative for the divided power as the pair-state norm; the classical-count reading (q -> 1) is untested here.
+Lead that survives: fixed dimensionless g = G*L with L = level count, which asks for the corpus level count L(A) as a premise.
