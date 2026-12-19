@@ -1,7 +1,7 @@
 ---
 # qou-qyef
 title: 'GAP: probes reading muon q-pinning-50-digit against proton-pinned inputs — straddle sweep + SDP-witness pin provenance'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -59,3 +59,11 @@ Not re-measured this round (needs its own detector run or a full re-run); stays 
 
 ## 2026-12-19 (thread Drain witness hygiene beans, PR #15771)
 151 .py files mention q-pinning-50-digit; needs a per-file detector sweep, overlaps qou-aj91. Not started.
+
+## 2026-12-19 — sweep done on main c8987eabca (thread Finish mixing and electroweak PRs)
+Measured, not inferred:
+- `computations/audits/pin_straddle_unguarded_audit.py` stage 2 (measured producer-anchor vs artifact-stamp): 2 mismatches. Neither is live. (a) `atomic_mass_via_rho_k.py` -> muon `atomic-tr-m-mpfr-50dps.witness.json`: FALSE POSITIVE. The muon name occurs only in the skip-guard tuple that keeps it OUT (lines 284-285, 365-366); the module loads the `-proton` twin (line 325). The audit counts a filename in an exclusion list as a load. (b) `qbeta_singularity_type_probe.py` -> `qbeta-decay-sdp-extended-ck.witness.json` (muon stamp, proton-pinned inputs): an already-recorded straddle (`straddleNote`, owner ruling Q-AVTQ-1, bean qou-5wuz). Its c_k are drained to null (qou-p77d).
+- Targeted scan (AST, non-docstring string constants naming q-pinning-50-digit, outside audits/): 66 modules. Of these, 16 also name a proton-stamped witness. I read each by hand. All 16 either already take q0 from `Q_50_DIGIT_STR` and keep the pin witness only as an upstream record (hydrogen_step_by_step, derived_masses, aK_via_lp_dual*, low_isotope_sign_flip_diagnostic, m_p_borromean_verification_50dps, qbeta_habiro_residual_probe, deuteron_from_scratch_ledger), or are deliberate two-pin comparisons (owner exception E1: qbeta_habiro_integrality_kill_test, qbeta_argu_phase_branch_selection_probe, qbeta_meridian_holonomy_anchor_swing_probe), or are dual-layer or tooling by design (atomic_tr_m_mpfr_50dps, regenerate_y_lambda_mpfr, qbeta_decay_sdp_extended_ck, q0_repin_sweep, qbeta_per_block_uniform_rule_verify writes only a label string).
+- Provenance half: `qbeta-decay-sdp-knot-operator.witness.json` now records q0Anchor=proton with q0Value set. Fixed upstream.
+- Leftovers, NOT fixed. Comment-only edits would drift scriptHash for nothing: the `qbeta_habiro_residual_probe.py` module docstring lines 16-17 still say q-pinning is "now proton-pinned"; the body (line ~185) corrects this. The detector false-positive class in (a) is worth a guard in `pin_straddle_unguarded_audit.py`: exclude names that appear only in a membership-test tuple.
+Verdict: no live straddle of this pattern remains on main. Completing.
