@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T03:49:40Z
+updated_at: 2026-12-19T03:51:46Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,7 +30,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-19T03:49:40Z
+- none pushed within 30 min as of 2026-12-19T03:51:46Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -52,7 +52,7 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-19T03:49:40Z from live section files._
+_Generated 2026-12-19T03:51:46Z from live section files._
 
 **Section: aether filtrations, global inverse problem** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX)) — from `section-aether-filtrations-inverse.md`
 - None for the owner. Both cards answered 23:34Z (admit; narrow statements).
@@ -61,6 +61,11 @@ _Generated 2026-12-19T03:49:40Z from live section files._
 - qou-wlkl, qou-7kxf, qou-wk5c.
 - Hecke channels as a balanced category (a Lean instance): the user chose "Not now, leave it open".
 - Whether Yekutieli's surface-ordered correction reduces to the Casimir term: open.
+
+**Eightfold SU(3) and GMO (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu)) — from `section-eightfold-su3-gmo.md` (owner-questions block)
+- Card cmsg_011bkBLBMGfXd4kzKFRJBWKuD99aRL5FmTefWWF98SS6KJ: open the type-B math PR (and possibly the SO group-side instance too)?
+  - Work-around: the branch is pushed, and I'm continuing on the branch with the group-side RankGroupEqRankLie instance for SO, so either answer finds the work ready.
+  - Narrowed: the question is only about opening the PR. The math is proved, and the ratchet admits (base-ring 2, matrix-use 107, pre-transcription 4) are written in the body.
 
 **Section: Derive presheaf restriction from Haag duality (E2, gap E)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuLuaUnnyV6UTcruhJU4XgP7)) — from `section-haag-duality-e2.md`
 - **Open question:** on open objects, restriction would need a choice of centre (gauge-theory electric/magnetic centre, Casini–Huerta–Rosabal 1312.1183) — a new named choice, not a derivation.
@@ -206,6 +211,22 @@ Updated: 2026-12-19 01:05Z
 
 #### Next step
 - Done. Thread resolved; the open items above live in the beans.
+
+<!-- file:section-eightfold-su3-gmo.md (modified 2026-12-19 03:51Z) -->
+#### Eightfold SU(3) and GMO (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu)
+
+Updated 2026-12-19 ~03:55Z.
+
+#### State
+- Adopted from the stalled swarm: PR 15614 (T6 + conductor-7, merged main in) and PR 15656 (T4 SL_n, Sp_2l, SO_2l split; stacked on 15614). Both are Lean-verified and handed to the merge steward. Once 15614 lands, retarget 15656 to main.
+- New: rank so(2l+1) = l (T4 type B), sorry-free, on branch claude/project-thread-jd15qb, stacked on 15656. The PR is NOT open yet: auto mode blocks opening a math PR without the owner's approval. The PR body is ready at /mnt/project-files/eightfold-t4b/pr-body.md.
+- Coordinating with thread "Close the eightfold derivations" (it owns E-items: non-trace mass functional, rank-3 generation factor).
+- Beans: qou-atsd-t4, qou-atsd-t6, qou-dm8q.
+
+#### Owner questions
+- Card cmsg_011bkBLBMGfXd4kzKFRJBWKuD99aRL5FmTefWWF98SS6KJ: open the type-B math PR (and possibly the SO group-side instance too)?
+  - Work-around: the branch is pushed, and I'm continuing on the branch with the group-side RankGroupEqRankLie instance for SO, so either answer finds the work ready.
+  - Narrowed: the question is only about opening the PR. The math is proved, and the ratchet admits (base-ring 2, matrix-use 107, pre-transcription 4) are written in the body.
 
 <!-- file:section-haag-duality-e2.md (modified 2026-12-19 01:10Z) -->
 #### Section: Derive presheaf restriction from Haag duality (E2, gap E)
@@ -537,3 +558,4 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T03:25:34Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T03:41:37Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T03:49:40Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T03:51:46Z keeper: heartbeat (0 live peer(s) under qou-swrm).
