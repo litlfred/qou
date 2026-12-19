@@ -14,6 +14,9 @@ All coefficients lie in Z[p, c]: no inverse, no fraction, no float.  Letters:
 'S' = B*, 'A', 'B'.  Order: length, then lex with S < A < B.
 
 P5: the five overlap ambiguities resolve, so {S^k A^i, A^i B^j} is a basis.
+    FALSIFIED as oriented (B*AB irreducible).  P5': with A first and
+    B*A -> p^-1 AB* over Z[p, 1/p, c], the overlaps resolve and {A^i B^j, A^i S^k}
+    is a basis.
 P6: in degree <= n, normal words of K-weight m (B* = +1, A = 0, B = -1) number
     n - |m| + 1 for |m| <= n: the character of V_0 + V_1 + ... + V_n.
 """
@@ -22,12 +25,16 @@ import sympy as sp
 
 p, c = sp.symbols("p c")
 
-RULES = {
-    ("B", "A"): {("A", "B"): p},
-    ("A", "S"): {("S", "A"): p},
+_TAIL = {
     ("S", "B"): {("A",): sp.Integer(1), ("A", "A"): sp.Integer(-1), (): c},
     ("B", "S"): {("A",): p, ("A", "A"): -p**2, (): c},
 }
+# P5 (preregistered first): A in the middle, coefficients in Z[p, c].  FALSIFIED on
+# its single preregistered run: B*AB is irreducible, so AB*B and B*BA do not resolve.
+RULES_P5 = {("B", "A"): {("A", "B"): p}, ("A", "S"): {("S", "A"): p}, **_TAIL}
+# P5' (preregistered after that run): A first, coefficients in the Laurent ring Z[p, 1/p, c].
+RULES_P5P = {("B", "A"): {("A", "B"): p}, ("S", "A"): {("A", "S"): p**-1}, **_TAIL}
+RULES = RULES_P5P
 
 
 def add(acc, word, coeff):
@@ -116,13 +123,22 @@ def check_p6(nmax):
     return ok
 
 
-def main():
-    print("P5: overlap ambiguities over Z[p, c]")
+def run(label, rules):
+    global RULES
+    RULES = rules
+    print(f"{label}: overlap ambiguities")
     a = check_p5()
-    print("P6: weight counts of normal words")
+    print(f"{label}: weight counts of normal words (P6)")
     b = check_p6(6)
-    print("RESULT:", "P5 and P6 hold" if a and b else "FALSIFIED")
-    return 0 if a and b else 1
+    return a and b
+
+
+def main():
+    old = run("P5 (A middle, Z[p,c]; recorded negative)", RULES_P5)
+    new = run("P5' (A first, Z[p,1/p,c])", RULES_P5P)
+    print("RESULT: P5", "holds" if old else "falsified (as recorded)",
+          "| P5' and P6", "hold" if new else "FALSIFIED")
+    return 0 if (new and not old) else 1
 
 
 if __name__ == "__main__":

@@ -316,9 +316,59 @@ basis.
 * The overlaps are `BB*A`, `B*BA`, `BB*B` and `B*BB*`. All four are predicted to resolve, and P6's
   counts `n − |m| + 1` to hold.
 
+**Result of the P5′ run: P5′ and P6 hold.** Run on 2026-12-19 with the same probe. It records
+P5 as the negative above, then runs P5′.
+
+* All four overlaps resolve over `ℤ[p, p⁻¹, c]`: `B*BA`, `B*BB*`, `BB*A` and `BB*B`.
+* The order (length, then `A < B < B*`) is compatible with multiplication and has the descending
+  chain condition. By Bergman's diamond lemma, `{AⁱBʲ, AⁱB*ᵏ}` is therefore a basis for every
+  `p` and `c`.
+* P6 holds for every `n`, not only for the degrees ≤ 6 that the probe lists:
+  * `AⁱBʲ` has weight `−j` and `AⁱB*ᵏ` has weight `+k`;
+  * in degree ≤ `n`, weight `m` is carried by `n − |m| + 1` words, the values `i = 0, …, n − |m|`;
+  * this is the character of `V₀ ⊕ … ⊕ V_n`.
+* With the cited facts (semisimplicity at generic `q`, and a module determined by its character),
+  `O(S²_{q,c}) ≅ ⊕_{l≥0} V_l`, each integer spin once. That is P3, now derived rather than quoted.
+  It is independent of `c`.
+
+The ring-first point stands with one qualification. A basis over a ring without `p⁻¹` was not
+obtained in the A-first form. The A-middle form needs the extra rule `A³ → …`, which was not
+pursued. Lean was not used for the weight count: the count is the two-line argument above, and a
+Lean statement of it would add nothing beyond `Finset` arithmetic.
+
 **Scope.** This is the algebra side. The step "character determines the module" is cited, as is
 semisimplicity at generic `q`. P5 is checked by exact symbolic computation over `ℤ[p, c]`. The
 weight count in P6 is elementary, and is put in Lean if that is cheap.
+
+### 3e. P4, Kolb's category against `Mod_C(B_c)`: assessment, 2026-12-19
+
+**Literature.** Kolb, arXiv:1705.04238; I read the abstract on 2026-12-19. The category of all
+finite-dimensional representations of a quantum symmetric pair coideal `B_{c,s}` is a braided
+module category over an **equivariantization** of `O_int`. It is not a module category over
+`O_int` itself.
+
+**Finding: P4 as worded in §3c is not supported by that source.** Two mismatches separate the
+categories.
+
+1. **The acting category.** Kolb's category is acted on by an equivariantization of `C`. `M_c` is
+   acted on by `C`. A comparison has to restrict Kolb's action along `C → C^G`, or extend `M_c`.
+2. **The objects.** Kolb takes all finite-dimensional `B_{c,s}`-modules. The relative Hopf modules
+   in `Mod_C(B_c)` correspond, through Takeuchi's equivalence and Müller–Schneider's flatness, to
+   comodules over the quotient coalgebra `O_q(SL₂)/B_c⁺O_q(SL₂)`. Under the Hopf pairing these are
+   the integrable modules of the coideal. So at most a full subcategory of Kolb's category is
+   expected to match.
+
+**Tractability.** Neither step is a T0 or a short Lean statement.
+
+* Step 1 needs equivariantization.
+* Step 2 needs Takeuchi's equivalence, faithful flatness, and the nondegeneracy of the pairing
+  between `U_q` and `O_q`. All three are post-τ and analytic-algebraic. None is in the pinned
+  Mathlib.
+
+The honest restatement of P4 is a conjecture: "the integrable part of Kolb's category, restricted
+along `C → C^G`, is equivalent to `Mod_C(B_c)` as a `C`-module category." It is not attempted here.
+Nothing else in §3 depends on it. The identification `E = B_c` (§3c) and the multiplicity count
+(§3d) use only `Mod_C(B_c)`.
 
 Route A is small and closes (a)–(b) formally. Route B is the positive pull-back and is larger.
 Route C stays after τ and belongs with the Podleś block in Models (2026-12-18 placement).
