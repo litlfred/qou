@@ -1420,3 +1420,7 @@ Recommendation: mark `completed` (owner card in the thread). Status left unchang
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-19 claim (SM-36 thread, session https://claude.ai/code/session_0151ZZK1EjsxsfvJ5kncY1e4)
+Claimed at coordinator request after qou-wk5c turned out to have no premise-free work left. Plan: check what Mathlib offers for the derivative of the complex dilogarithm and the implicit function theorem before writing any Lean. No result yet.
