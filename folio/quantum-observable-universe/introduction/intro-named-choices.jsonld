@@ -14,7 +14,8 @@
   "kind": "prose",
   "title": "Named choices",
   "cites": [
-    "references/heckenberger-schmudgen1998"
+    "references/heckenberger-schmudgen1998",
+    "references/heckenberger-schmudgen1997"
   ],
   "defines": [
     "named-choice-n1",

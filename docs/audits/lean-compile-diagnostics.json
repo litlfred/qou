@@ -632,7 +632,7 @@
       "lean_sha": "e6090971b0e6",
       "checked_at": "2026-06-13T03:15:38.225Z"
     },
-    "content/quantum-observable-universe/fluid-dynamics/acoustic-horizon-conditions.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/acoustic-horizon-conditions.lean": {
       "errors": [],
       "lean_sha": "2cd52215da8e",
       "checked_at": "2026-06-13T03:15:38.226Z"
@@ -847,7 +847,7 @@
       "lean_sha": "426c91d2d138",
       "checked_at": "2026-06-13T03:15:38.288Z"
     },
-    "content/quantum-observable-universe/information-theory/big-bang-state.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/big-bang-state.lean": {
       "errors": [],
       "lean_sha": "6bec407376d4",
       "checked_at": "2026-06-13T03:15:38.289Z"
@@ -877,7 +877,7 @@
       "lean_sha": "e3b14108a625",
       "checked_at": "2026-06-13T03:15:38.297Z"
     },
-    "content/quantum-observable-universe/information-theory/gravitational-constant.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/gravitational-constant.lean": {
       "errors": [],
       "lean_sha": "92ac43e7cd45",
       "checked_at": "2026-06-13T03:15:38.301Z"
@@ -3487,7 +3487,7 @@
       "lean_sha": "6ac7309c1cbd",
       "checked_at": "2026-06-13T03:15:40.154Z"
     },
-    "content/quantum-observable-universe/stochastic-mechanics/classical-riemann-zeta.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/classical-riemann-zeta.lean": {
       "errors": [],
       "lean_sha": "baf6577e7787",
       "checked_at": "2026-06-13T03:15:40.154Z"
@@ -3497,7 +3497,7 @@
       "lean_sha": "457bd462ab4d",
       "checked_at": "2026-06-13T03:15:40.154Z"
     },
-    "content/quantum-observable-universe/stochastic-mechanics/joint-galois-braid-discharged.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/joint-galois-braid-discharged.lean": {
       "errors": [],
       "lean_sha": "743b4a7e55fc",
       "checked_at": "2026-06-13T03:15:40.155Z"
@@ -3527,7 +3527,7 @@
       "lean_sha": "c6e0f414e35b",
       "checked_at": "2026-06-13T03:15:40.166Z"
     },
-    "content/quantum-observable-universe/stochastic-mechanics/polynomial-bar-involution.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/polynomial-bar-involution.lean": {
       "errors": [],
       "lean_sha": "63920e0e9b0f",
       "checked_at": "2026-06-13T03:15:40.169Z"
@@ -3537,7 +3537,7 @@
       "lean_sha": "fbf290fb1f2f",
       "checked_at": "2026-06-13T03:15:40.174Z"
     },
-    "content/quantum-observable-universe/stochastic-mechanics/qou-obstruction-reduction.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/qou-obstruction-reduction.lean": {
       "errors": [],
       "lean_sha": "8fe2aad92535",
       "checked_at": "2026-06-13T03:15:40.174Z"
@@ -3557,7 +3557,7 @@
       "lean_sha": "22ae4e08331c",
       "checked_at": "2026-06-13T03:15:40.177Z"
     },
-    "content/quantum-observable-universe/stochastic-mechanics/two-filtration-bridge-small-cases.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/two-filtration-bridge-small-cases.lean": {
       "errors": [],
       "lean_sha": "4bac409f7a4e",
       "checked_at": "2026-06-13T03:15:40.180Z"
@@ -3812,7 +3812,7 @@
       "lean_sha": "2ca85b46053e",
       "checked_at": "2026-06-13T03:15:38.301Z"
     },
-    "content/quantum-observable-universe/information-theory/one-dim-qou-channel.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/one-dim-qou-channel.lean": {
       "errors": [],
       "lean_sha": "9302a714d4a3",
       "checked_at": "2026-06-13T03:15:38.323Z"

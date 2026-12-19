@@ -1,6 +1,5 @@
 import BraidKnotOctonion.WhiteheadLemma1RootOfUnity
 import BraidKnotOctonion.QuantumSl2WhiteheadEnd
-import BraidKnotOctonion.QuantumSl2Irrep
 
 /-!
 # van der Veen's tangle formula for the Whitehead link, derived
@@ -75,8 +74,11 @@ end QOU.Mass.QuantumSl2.Alg
 
 namespace QOU.Knot.FigureEightVolume
 
-open QOU.Mass.QuantumSl2 (qint qintOf qfactOf qfactOf_succ qintOf_mul_sub zpowOf)
+open QOU.Mass.QuantumSl2 (qintOf qfactOf qfactOf_succ qintOf_mul_sub zpowOf)
 open QOU.Mass.QuantumSl2.Alg
+
+/-- The quantum integer `[k] = (q^k − q^{−k})/(q − q⁻¹)` over `ℂ`. -/
+noncomputable def qint (q : ℂ) (k : ℕ) : ℂ := (q ^ k - q⁻¹ ^ k) / (q - q⁻¹)
 
 /-! ### The ring chain at `s = σ`, `si = σ⁻¹` -/
 

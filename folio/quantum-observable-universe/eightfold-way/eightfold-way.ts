@@ -27,10 +27,11 @@ export default chapter({
   sections: [
     // ── §1. The A₂ root system from three-strand braiding ────────
     section({
-      title: "The $A_2$ root system from three-strand braiding",
+      title: "Flavour from braiding",
       label: "sec:a2-root-system",
       blocks: [
         "eightfold-intro",
+        "eightfold-way-chapter-thread",
       ],
     }),
 
