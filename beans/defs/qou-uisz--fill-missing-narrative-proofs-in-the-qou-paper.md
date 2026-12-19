@@ -1,14 +1,13 @@
 ---
 # qou-uisz
-$schema: bean/1.0.0
 title: Fill missing narrative proofs in the QOU paper
-status: todo
+status: in-progress
 type: epic
 priority: high
 tags:
     - narrative-proof
 created_at: 2026-11-29T14:51:08Z
-updated_at: 2026-11-29T16:45:02Z
+updated_at: 2026-12-19T14:40:06Z
 parent: qou-lpep
 ---
 
@@ -48,3 +47,7 @@ Excluded: lake build (evicts cache), Lean in batch 2, proof .md in batch 3. Leas
 ## Checkpoint 2026-11-29 16:40Z: first pass complete. Merged #10349 voice, #10356 maths, #10358 non-proofs, #10361 Lean alignment; sci #252 rule. Open: owner items in qou-yj9l (104 total). No leases held.
 
 2026-11-29: owner-items pass merged in #10370 (68 salvaged, 24 restated, 7 left for rulings, 1 retired, 1 conjecture, 3 not-an-issue); 46 follow-up beans filed as children.
+
+
+## Claim 2026-12-19T14:45Z
+Holder: thread "Drain citation and exposition beans" (session_0151ZZJyjnZMK9NuavehPVTU), on swarm-manager assignment. Fresh scan 2026-12-19: 1022 provables, 618 with no proof block (of:) and no Proof marker in the .md (mass-theory 184, quantum-observable-universes 58, mass-endomorphism 56, ...). Working a small chapter batch first; explanatory proofs only, no measured values.
