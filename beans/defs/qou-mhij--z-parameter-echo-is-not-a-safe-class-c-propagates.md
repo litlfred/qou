@@ -1,14 +1,13 @@
 ---
 # qou-mhij
-$schema: bean/1.0.0
 title: 'z-parameter-echo is NOT a safe class: C propagates into payload that never equals z_C'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T23:05:02Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T11:16:24Z
 parent: qou-cdx1
 ---
 
@@ -36,3 +35,12 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+
+## 2026-12-19 re-check (thread: Drain witness hygiene beans)
+Re-checked the 40 witnesses the 2026-08-23 triage classed z-parameter-echo, on main at this date.
+- 2 witnesses no longer exist.
+- 32 no longer contain 0.4993203 anywhere.
+- 6 still contain it. 5 hold it only in a labelled comparison arm (b4-slater-antisymmetrizer-exchange-sign rows/z_naive; deltalambda-bareven-b4-magnitude z_naive; deuteron-naive-z-physical-but-does-not-close z_naive_C_historical; qbeta-ladder-required-phase conventions[0]; h4-markov-weights-closed-form cross_check_alpha_k_jones_markov_h4/markov_z, labelled C deliberately). The sixth, reeb-g-structural-identity constants/z, is 1/[2]_v, equal to z_C numerically but a different object.
+- Producers: scripts/convention-c-value-audit.py --all classes 148 C + 52 C-sqrtvar sites corpus-wide; none of them is in any of the 27 producers of these 40 witnesses (all their Markov-z bindings are D).
+Conclusion: no live C propagation into these payloads. Caveat: the value audit sees bindings, not arithmetic downstream of a binding, so a C value computed inside an expression would still be missed; that limit is the general detector-blindness caveat, not specific to this bean.
