@@ -8,6 +8,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Group
+import MathlibExt.PermInvApply
 
 /-!
 # `QOU.BringsSurface.HurwitzDartWalkAndChevalleyWeilA5`

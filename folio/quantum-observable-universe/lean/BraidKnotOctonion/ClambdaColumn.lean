@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.SeminormalCharacterConnector
 import BraidKnotOctonion.SYTHookGNW
+import MathlibExt.ListSorted
 
 /-!
 # QOU.BraidKnot.ClambdaColumn — the tabulated `c_λ ∈ {1,3,8,10}` of `symbolic_character_table`

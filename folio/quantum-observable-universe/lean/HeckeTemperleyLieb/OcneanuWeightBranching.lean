@@ -1,6 +1,7 @@
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Order.Interval.Finset.Nat
 import HeckeTemperleyLieb.OcneanuWeightWenzl
+import MathlibExt.ListSorted
 
 /-!
 # QOU.SchurWeyl.OcneanuWeightBranching — the branching identity at convention D

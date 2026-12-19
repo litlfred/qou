@@ -1,5 +1,6 @@
 import BraidKnotOctonion.SchenstedCornersAlong
 import BraidKnotOctonion.SYTListCorner
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SchenstedMaxCorner — a row holding a maximum entry is a corner (brick 16)

@@ -2,6 +2,7 @@ import Mathlib.Combinatorics.Young.YoungDiagram
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import HeckeTemperleyLieb.YoungDiagramCells
+import MathlibExt.ListSorted
 
 /-!
 # QOU.BraidKnot.TwoFiltrationBridge — conjectural class (§3b)

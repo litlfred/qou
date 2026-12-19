@@ -1,6 +1,7 @@
 import BraidKnotOctonion.SYTHookFormulaRows
 import BraidKnotOctonion.SYTHookFormulaBetaProd
 import BraidKnotOctonion.SYTEnumeration
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SYTHookFormulaGeneral — the general Frame–Robinson–Thrall hook-length formula

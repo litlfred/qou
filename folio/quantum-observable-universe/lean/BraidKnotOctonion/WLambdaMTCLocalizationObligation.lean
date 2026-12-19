@@ -2,6 +2,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic
 import BraidKnotOctonion.KeystoneC2QDimTranspose
+import MathlibExt.ListSorted
 
 /-!
 # W_λ keystone, residual (i): the MTC-matching obligation as a `§3b-cond` class

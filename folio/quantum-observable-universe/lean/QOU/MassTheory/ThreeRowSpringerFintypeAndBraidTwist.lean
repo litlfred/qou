@@ -5,6 +5,7 @@ import Mathlib.Tactic.Ring
 import QOU.BraidsAndKnots.DeltaLambdaGeneralNUnconditional
 import QOU.MassTheory.ThreeRowSpringerSYTDerivation
 import BraidKnotOctonion.PartitionsOfBridge
+import MathlibExt.ListSorted
 
 /-
 Copyright (c) 2026 QOU contributors. All rights reserved.

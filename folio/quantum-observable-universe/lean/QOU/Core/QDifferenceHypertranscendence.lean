@@ -480,7 +480,7 @@ theorem no_rational_qDiff_pole_at_one {R : Type*} [CommRing R] [IsDomain R]
           (mul_eq_zero.mp hev).resolve_right (mul_ne_zero hP_kmax hQ_kmax_succ)
         have hf_eq : f kmax = f 0 := by
           rw [hf_zero]
-          linear_combination -(pow_eq_zero h1f)
+          linear_combination -(eq_zero_of_pow_eq_zero h1f)
         exact hf_inj hf_eq
       let kmin : ℤ := S.min' hS_ne
       have hkmin_mem : kmin ∈ S := Finset.min'_mem S hS_ne
@@ -500,7 +500,7 @@ theorem no_rational_qDiff_pole_at_one {R : Type*} [CommRing R] [IsDomain R]
           (mul_eq_zero.mp (neg_eq_zero.mp hev)).resolve_right (mul_ne_zero hP_kmin hQ_kmin_pred)
         have hf_eq : f (kmin - 1) = f 0 := by
           rw [hf_zero]
-          linear_combination -(pow_eq_zero h1f)
+          linear_combination -(eq_zero_of_pow_eq_zero h1f)
         have hpred0 : kmin - 1 = 0 := hf_inj hf_eq
         omega
       have hle : kmin ≤ kmax := Finset.min'_le S kmax hkmax_mem

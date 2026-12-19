@@ -2,6 +2,7 @@ import HeckeTemperleyLieb.YoungDiagramKernel
 import HeckeTemperleyLieb.YoungDiagramTranspose
 import Mathlib.Data.List.Sort
 import Mathlib.Data.List.GetD
+import MathlibExt.ListSorted
 
 /-!
 # QOU.BraidsAndKnots.YoungDiagramTransposeBridge — the sorted-List ↔ cell-model transpose bridge

@@ -1,4 +1,5 @@
 import BraidKnotOctonion.Hoefsmit
+import MathlibExt.ListSorted
 
 /-!
 # Staircase partitions and the canonical β_EW Δ_I^minimal word

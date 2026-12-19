@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.HeckeMatsumoto
+import MathlibExt.PermInvApply
 
 /-!
 # QOU.SchurWeyl.HeckeMultiplicationRule — `T_w σ_i` in the standard basis

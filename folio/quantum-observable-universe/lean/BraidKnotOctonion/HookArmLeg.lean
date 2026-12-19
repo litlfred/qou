@@ -1,4 +1,5 @@
 import BraidKnotOctonion.YoungDiagramKernelPincer
+import MathlibExt.ListSorted
 
 /-!
 # The arm/leg decomposition of a hook, as reusable lemmas

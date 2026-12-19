@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.TemperleyLiebNormalIdxCatalan
 import Mathlib.LinearAlgebra.Dimension.Constructions
+import MathlibExt.ListSorted
 
 /-!
 # The Jones normal forms span `TL_{m+1}(δ)`, hence `finrank ≤ catalan (m+1)`

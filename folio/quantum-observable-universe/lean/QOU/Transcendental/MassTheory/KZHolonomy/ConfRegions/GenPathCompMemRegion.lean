@@ -4,6 +4,7 @@ import QOU.Transcendental.MathlibExt.PathLebesgue
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Data.Prod.Lex
 import QOU.Core.KZConfRegionsOrder
+import MathlibExt.PermInvApply
 
 /-!
 # `ConfRegions`, step 7 of 13: `genPath_comp_mem_region`

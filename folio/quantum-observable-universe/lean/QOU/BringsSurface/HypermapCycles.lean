@@ -1,6 +1,7 @@
 import MathlibExt.HypermapEuler
 import Mathlib.GroupTheory.Perm.Cycle.Factors
 import Mathlib.Data.Fintype.Quotient
+import MathlibExt.PermInvApply
 
 /-!
 # Cycles of a permutation, the permutation they inherit, and connected hypermaps

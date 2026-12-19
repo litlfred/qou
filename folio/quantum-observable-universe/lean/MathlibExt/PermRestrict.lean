@@ -1,4 +1,5 @@
 import MathlibExt.HypermapEuler
+import MathlibExt.PermInvApply
 
 /-!
 # `MathlibExt.PermRestrict` — restricting a hypermap to a union of components

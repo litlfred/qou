@@ -5,6 +5,7 @@ import Mathlib.Data.List.Perm.Basic
 import Mathlib.Data.List.Nodup
 import Mathlib.Data.Fintype.List
 import Mathlib.SetTheory.Cardinal.Finite
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SYTEnumerationFintype — the SYT counting bridge

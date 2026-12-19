@@ -2,6 +2,7 @@ import HeckeTemperleyLieb.WenzlSchurElement
 import HeckeTemperleyLieb.MolienFakeDegreeGeneralN
 import HeckeTemperleyLieb.NormalizedSumTelescopeBridge
 import BraidKnotOctonion.ContentSumNStatistic
+import MathlibExt.ListSorted
 
 /-!
 # QOU.MathlibExt.HconvConventionBridge — the per-λ convention bridge `hconv`

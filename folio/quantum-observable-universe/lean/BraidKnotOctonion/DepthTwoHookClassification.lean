@@ -1,4 +1,5 @@
 import BraidKnotOctonion.YoungDiagramTailSecondInstance
+import MathlibExt.ListSorted
 
 /-!
 # Depth-2 (`v = n − 2`) hook carriers

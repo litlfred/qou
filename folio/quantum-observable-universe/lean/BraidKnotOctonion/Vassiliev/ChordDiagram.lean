@@ -2,6 +2,7 @@ import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Logic.Equiv.Basic
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Tactic
+import MathlibExt.PermInvApply
 
 /-!
 # Chord diagrams

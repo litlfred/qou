@@ -1,5 +1,6 @@
 import MathlibExt.VoltageLift
 import Mathlib.Dynamics.PeriodicPts.Lemmas
+import MathlibExt.PermInvApply
 
 /-!
 # `VoltageGraph` — walks, local monodromy and holonomy of a voltage lift

@@ -14,6 +14,7 @@ import QOU.Core.HopfTraceFormula
 import QOU.BringsSurface.S5H1Character
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import MathlibExt.PermInvApply
 
 /-!
 # `H¹` of Bring's regular map `{5,4}` is two copies of `W ⊗ sgn` over any `[CommRing R]` with `30 ∈ Rˣ`

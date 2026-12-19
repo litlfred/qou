@@ -1,4 +1,5 @@
 import MathlibExt.VoltagePeel
+import MathlibExt.PermInvApply
 
 /-!
 # `VoltageGraph` — the invariant of the genus-0 reduction

@@ -1,4 +1,5 @@
 import BraidKnotOctonion.IdentityIContentDecomposition
+import MathlibExt.ListSorted
 
 /-!
 # Keystone C2 — transpose-invariance of the content & hook sums (Σ-core of `W_λ = W_{λ'}`)

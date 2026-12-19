@@ -1,6 +1,7 @@
 import QOU.MassTheory.ThreeRowExtensiveCumulant
 import QOU.BraidsAndKnots.DeltaLambdaDTIndexGeneralN
 import BraidKnotOctonion.IdentityIHLFBridge
+import MathlibExt.ListSorted
 
 /-!
 # Closing the `sRow3` Derivation Seam: `≥ 3`-Row Signed Dimension Table from `dimHLF` & `nStatList` (`qou-jkmh`)

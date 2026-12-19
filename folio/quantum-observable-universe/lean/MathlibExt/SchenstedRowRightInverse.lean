@@ -1,4 +1,5 @@
 import MathlibExt.SchenstedReverseRow
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SchenstedRowRightInverse — the other row-level inverse law (brick 9)

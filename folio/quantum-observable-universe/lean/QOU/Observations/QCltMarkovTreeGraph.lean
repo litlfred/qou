@@ -1,4 +1,5 @@
 import QOU.Observations.QCltMarkovTreeBound
+import MathlibExt.ListSorted
 
 /-!
 # The tree-graph bound for the Temperley–Lieb word cumulants

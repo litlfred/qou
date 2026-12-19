@@ -1,4 +1,5 @@
 import MathlibExt.VoltageReach
+import MathlibExt.PermInvApply
 
 /-!
 # `VoltageGraph` (merge) — local monodromy when two cycles merge

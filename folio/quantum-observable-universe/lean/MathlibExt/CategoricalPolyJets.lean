@@ -1499,7 +1499,7 @@ theorem logSeries_transcendental : IsTranscendentalFormalJet logSeries := by
         simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_sub,
           Polynomial.eval_one, Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_pow,
           Polynomial.eval_zero, sub_self, zero_mul, zero_add] at hev
-        exact pow_eq_zero ((mul_eq_zero.mp hev).resolve_left hm_ne)
+        exact eq_zero_of_pow_eq_zero ((mul_eq_zero.mp hev).resolve_left hm_ne)
       have hk_pos : 1 ≤ k := by
         cases k with
         | zero =>

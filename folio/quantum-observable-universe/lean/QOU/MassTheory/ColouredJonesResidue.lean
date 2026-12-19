@@ -1,6 +1,7 @@
 import QOU.MassTheory.QuantumSl2LaurentResidue
 import QOU.Observations.KnotConvolutionLog
 import Mathlib.GroupTheory.Perm.Cycle.Basic
+import MathlibExt.PermInvApply
 
 /-!
 # The coloured Jones polynomial of a knot is `1` at `q = 1`

@@ -1,6 +1,7 @@
 import HeckeTemperleyLieb.PartitionListBridge
 import BraidKnotOctonion.IdentityIHLFBridge
 import BraidKnotOctonion.SchenstedRSKBurnside
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.PartitionsOfBridge — `partitionsOf n` enumerates `Nat.Partition n`; RSK/Burnside `n ≤ 12`

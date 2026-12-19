@@ -2,6 +2,7 @@ import BraidKnotOctonion.SYTHookFormulaGeneral
 import BraidKnotOctonion.SYTListCorner
 import BraidKnotOctonion.SYTCornerListConnection
 import BraidKnotOctonion.SYTHookGNWRatio
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SYTHookGNW — corner-recursion route for the general HLF (GNW)

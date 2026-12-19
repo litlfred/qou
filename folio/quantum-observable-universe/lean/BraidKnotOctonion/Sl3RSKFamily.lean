@@ -1,6 +1,7 @@
 import BraidKnotOctonion.SchenstedFirstRow
 import BraidKnotOctonion.MurphyFirstRowIdeal
 import BraidKnotOctonion.PermColourCoset
+import MathlibExt.ListSorted
 
 /-!
 # A sorted permutation for every Murphy index with first row at most three

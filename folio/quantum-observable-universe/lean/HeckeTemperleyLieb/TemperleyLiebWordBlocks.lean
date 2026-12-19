@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.TemperleyLiebClosure
+import MathlibExt.ListSorted
 
 /-!
 # Block structure of a normal-form word — and a cost of the `(I,J)` encoding

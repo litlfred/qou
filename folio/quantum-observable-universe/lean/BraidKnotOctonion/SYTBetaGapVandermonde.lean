@@ -1,4 +1,5 @@
 import BraidKnotOctonion.SYTHookFormulaBetaProdMonoid
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SYTBetaGapVandermonde — the β-gap product is the Vandermonde pair product

@@ -1,6 +1,7 @@
 import Mathlib.Data.List.Sort
 import Mathlib.Algebra.Order.BigOperators.Group.List
 import Mathlib.Tactic
+import MathlibExt.ListSorted
 
 /-!
 # The active-set bound: `λ ⊵ (3^A)` if and only if `λ` has at most `A` rows

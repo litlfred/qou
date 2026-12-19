@@ -2,6 +2,7 @@ import HeckeTemperleyLieb.Fig8SeminormalTrace
 import HeckeTemperleyLieb.SeminormalCornerTrace
 import HeckeTemperleyLieb.NumSYTPos
 import HeckeTemperleyLieb.SkewSYT
+import MathlibExt.ListSorted
 
 /-!
 # `QOU.SchurWeyl.Fig8ClassCount`: the figure-eight classes are skew tableau counts

@@ -2,6 +2,7 @@ import Mathlib.Data.List.Basic
 import Mathlib.Data.List.Sort
 import Mathlib.Data.Finset.Basic
 import Mathlib.Tactic
+import MathlibExt.ListSorted
 
 /-!
 # Robinson–Schensted–Knuth Correspondence

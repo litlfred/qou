@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.SYTHookFormulaBeta
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SYTHookFormulaBetaMonoid — the per-row FRT identity in any commutative monoid

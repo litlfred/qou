@@ -1,4 +1,5 @@
 import BraidKnotOctonion.KeystoneC2ContentTranspose
+import MathlibExt.ListSorted
 
 /-!
 # Keystone C2 — transpose-invariance of the SYT dimension (`f^λ = f^{λ'}`)

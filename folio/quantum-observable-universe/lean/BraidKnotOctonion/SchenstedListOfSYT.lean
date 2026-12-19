@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.SchenstedStandardGeneric
 import BraidKnotOctonion.SchenstedRSKSurjective
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SchenstedListOfSYT — a standard Young tableau as a list tableau

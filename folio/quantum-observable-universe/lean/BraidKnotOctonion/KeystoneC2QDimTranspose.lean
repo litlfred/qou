@@ -1,5 +1,6 @@
 import BraidKnotOctonion.KeystoneC2DimTranspose
 import HeckeTemperleyLieb.QPartitionCombinatorics
+import MathlibExt.ListSorted
 
 /-!
 # Keystone C2 — the genuine q-version `d_q(λ) = d_q(λ')` (in progress)

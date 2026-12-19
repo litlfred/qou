@@ -1,6 +1,7 @@
 import BraidKnotOctonion.SYTEnumeration
 import Mathlib.Data.List.Permutation
 import Mathlib.Combinatorics.Young.YoungDiagram
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SYTEnumerationBridge — `numSYTenum` as a count of distinct standard fillings

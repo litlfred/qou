@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.SYTHookFormulaBeta
 import BraidKnotOctonion.IdentityIContentDecomposition
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SYTHookFormulaBetaProd — wiring the per-row beta product into the corpus `prodHooks`

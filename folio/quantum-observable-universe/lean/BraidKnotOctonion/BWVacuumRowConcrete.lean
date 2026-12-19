@@ -1,5 +1,6 @@
 import BraidKnotOctonion.KeystoneVerlindeSMatrixBridge
 import BraidKnotOctonion.KeystoneModularTwist
+import MathlibExt.ListSorted
 
 /-!
 # De-opaquing the keystone gate `bwS0_eq_hecke`: the concrete RT/Seifert vacuum row `S0·θ^f`

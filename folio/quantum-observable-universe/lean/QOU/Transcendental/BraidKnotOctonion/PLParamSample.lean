@@ -5,6 +5,7 @@ Released under Apache 2.0 license.
 import BraidKnotOctonion.PLSubdivide
 import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy
 import Mathlib.Data.Finset.Sort
+import MathlibExt.ListSorted
 
 set_option autoImplicit false
 

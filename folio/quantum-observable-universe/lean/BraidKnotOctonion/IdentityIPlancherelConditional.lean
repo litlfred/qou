@@ -1,5 +1,6 @@
 import BraidKnotOctonion.IdentityIContentDecomposition
 import BraidKnotOctonion.WLambdaDefectClosedForm
+import MathlibExt.ListSorted
 
 /-!
 # Identity I — the Plancherel content-square mean, conditional on standard `S_n` rep theory

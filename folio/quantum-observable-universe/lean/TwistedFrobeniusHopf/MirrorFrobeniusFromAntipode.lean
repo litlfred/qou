@@ -1,4 +1,5 @@
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # The mirror Frobenius relation follows from the antipode laws (symmetric case)

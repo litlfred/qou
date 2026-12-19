@@ -4,6 +4,7 @@ import BraidKnotOctonion.ColLenRowLensBridge
 import HeckeTemperleyLieb.SpechtClassification
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Nat.Factorial.Basic
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.HookLengthFormula — arm / leg / hook lengths and the HLF target

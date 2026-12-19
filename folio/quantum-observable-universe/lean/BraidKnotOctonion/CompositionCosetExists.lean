@@ -1,5 +1,6 @@
 import BraidKnotOctonion.CompositionCoset
 import HeckeTemperleyLieb.CompositionMurphy
+import MathlibExt.PermInvApply
 
 /-!
 # Prop 3.3, existence: a non-distinguished element is shortenable inside `S_μ`

@@ -1,4 +1,5 @@
 import MathlibExt.SchenstedInsertion
+import MathlibExt.ListSorted
 
 /-!
 # The first row of the insertion tableau is at least as long as any increasing subsequence

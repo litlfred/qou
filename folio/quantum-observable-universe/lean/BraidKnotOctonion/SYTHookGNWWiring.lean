@@ -1,6 +1,7 @@
 import HeckeTemperleyLieb.SYTBetaLagrange
 import BraidKnotOctonion.SYTCornerListConnection
 import BraidKnotOctonion.SYTHookFormulaBetaProd
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SYTHookGNWWiring — wiring the abstract β-Lagrange identity to `gnwHookIdentity`

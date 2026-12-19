@@ -3,6 +3,7 @@ import Mathlib.Algebra.Polynomial.BigOperators
 import MathlibExt.CauchyBinet
 import BraidKnotOctonion.SYTBetaGapVandermonde
 import HeckeTemperleyLieb.QIntegerCanonical
+import MathlibExt.ListSorted
 
 /-!
 # Exact 4×4 Hankel Determinant Identity for 4-Row SU(4) q-Plancherel Normalization

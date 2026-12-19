@@ -1,5 +1,6 @@
 import MathlibExt.SchenstedRowRightInverse
 import MathlibExt.SchenstedReverseCascade
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SchenstedCascadeRightInverse — the cascade right inverse (brick 10)

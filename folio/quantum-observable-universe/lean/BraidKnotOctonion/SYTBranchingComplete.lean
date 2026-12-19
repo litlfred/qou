@@ -1,5 +1,6 @@
 import BraidKnotOctonion.SYTBranchingRecursion
 import BraidKnotOctonion.SYTCornerListConnection
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SYTBranchingComplete — closing branching obligation (B) of `SYTBranchingRecursion`

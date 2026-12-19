@@ -2,6 +2,7 @@ import Mathlib.GroupTheory.Perm.Cycle.Basic
 import Mathlib.GroupTheory.GroupAction.Defs
 import Mathlib.Data.Finite.Card
 import Mathlib.Tactic.Linarith
+import MathlibExt.PermInvApply
 
 /-!
 # `Hypermap` (`MathlibExt.HypermapEuler`) — the Euler relation for a pair of permutations (genus ≥ 0)

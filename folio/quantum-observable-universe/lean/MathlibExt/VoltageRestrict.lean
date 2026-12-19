@@ -1,5 +1,6 @@
 import MathlibExt.VoltageCells
 import MathlibExt.PermRestrict
+import MathlibExt.PermInvApply
 
 /-!
 # `VoltageGraph` — restricting a system to a union of components

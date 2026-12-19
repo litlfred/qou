@@ -2,6 +2,7 @@ import HeckeTemperleyLieb.DominanceIsBruhat
 import BraidKnotOctonion.CompositionCosetReduce
 import BraidKnotOctonion.MurphyRefTab
 import BraidKnotOctonion.SchenstedPartitionShape
+import MathlibExt.PermInvApply
 
 /-!
 # The tableau Young subgroup is the composition Young subgroup

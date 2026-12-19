@@ -1,4 +1,5 @@
 import BraidKnotOctonion.SchenstedListOfSYT
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SchenstedRecordingOfSYT — a standard Young tableau as a recording tableau

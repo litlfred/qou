@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.TemperleyLiebThresholdBridge
+import MathlibExt.ListSorted
 
 /-!
 # The δ rule, proved at the normal-form index

@@ -505,7 +505,7 @@ theorem no_polynomial_wronskian_one_sub_X {c : ℚ} (hc : c ≠ 0) :
       simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_sub,
         Polynomial.eval_one, Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_pow,
         Polynomial.eval_zero, sub_self, zero_mul, zero_add] at hev
-      exact pow_eq_zero (mul_eq_zero.mp hev |>.resolve_left hc)
+      exact eq_zero_of_pow_eq_zero (mul_eq_zero.mp hev |>.resolve_left hc)
     have hk_pos : 1 ≤ k := by
       cases k with
       | zero =>
@@ -1002,7 +1002,7 @@ theorem no_bivariate_wronskian_dilog {m : ℕ} (hm : 1 ≤ m) :
         Polynomial.eval_C, Polynomial.eval_one, Polynomial.eval_X, Polynomial.eval_pow,
         Polynomial.eval_zero, deltaTX_eval_zero, mul_zero, zero_mul, sub_self, zero_add,
         sub_zero, mul_one] at hev
-      exact pow_eq_zero (mul_eq_zero.mp hev |>.resolve_left hm_poly_ne)
+      exact eq_zero_of_pow_eq_zero (mul_eq_zero.mp hev |>.resolve_left hm_poly_ne)
     have hk_pos : 1 ≤ k := by
       cases k with
       | zero =>

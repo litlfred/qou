@@ -1,5 +1,6 @@
 import QOU.BraidsAndKnots.DeltaLambdaDTIndexGeneralN
 import QOU.BraidsAndKnots.NStatConjugateGeneral
+import MathlibExt.ListSorted
 
 /-!
 # Δ_λ = DT/3d-index, general `n` — the UNCONDITIONAL capstone

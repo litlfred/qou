@@ -5,6 +5,7 @@ import BraidKnotOctonion.Vassiliev.BraidSingularSetup
 import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.Algebra.DualNumber
 import Mathlib.GroupTheory.Perm.Support
+import MathlibExt.PermInvApply
 
 /-!
 # Drinfeld–Kohno Infinitesimal Braid Algebra, Bar-Natan 4T Closure & the `[CommRing R]` Braid-to-Chord Jet (`qou-bgq9`)

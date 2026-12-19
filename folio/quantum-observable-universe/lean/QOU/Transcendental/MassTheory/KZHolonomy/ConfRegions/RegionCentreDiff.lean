@@ -4,6 +4,7 @@ import QOU.Transcendental.MathlibExt.PathLebesgue
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Data.Prod.Lex
 import QOU.Core.KZConfRegionsOrder
+import MathlibExt.PermInvApply
 
 /-!
 # `ConfRegions`, step 10 of 13: `regionCentre_diff`

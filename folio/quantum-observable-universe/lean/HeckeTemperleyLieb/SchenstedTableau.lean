@@ -1,5 +1,6 @@
 import Mathlib.Combinatorics.Young.SemistandardTableau
 import MathlibExt.SchenstedInsertion
+import MathlibExt.ListSorted
 
 /-!
 # Schensted insertion tableaux as Mathlib `SemistandardYoungTableau`

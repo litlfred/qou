@@ -59,6 +59,7 @@ import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.List.Sort
 import Mathlib.Tactic.Ring
 import QOU.BraidsAndKnots.S5SO3FiberAction
+import MathlibExt.ListSorted
 
 namespace QOU.BraidsAndKnots
 

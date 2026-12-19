@@ -8,6 +8,7 @@ import Mathlib.RingTheory.SimpleModule.Basic
 import HeckeTemperleyLieb.Specht
 import HeckeTemperleyLieb.SpechtCrossKappa
 import MathlibExt.RepresentationCharacter
+import MathlibExt.ListSorted
 
 /-!
 # QOU.BraidKnot.SpechtClassification — brick 3 of the Okounkov–Vershik tower

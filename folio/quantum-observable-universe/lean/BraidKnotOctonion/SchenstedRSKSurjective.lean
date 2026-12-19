@@ -1,5 +1,6 @@
 import BraidKnotOctonion.SchenstedReinsertRow
 import BraidKnotOctonion.SchenstedRecordingTrunc
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SchenstedRSKSurjective — every standard pair is hit

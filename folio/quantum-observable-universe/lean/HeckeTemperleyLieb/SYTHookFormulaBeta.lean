@@ -1,6 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SYTHookFormulaBeta — the per-row Frame–Robinson–Thrall hook product

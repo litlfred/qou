@@ -1,6 +1,7 @@
 import BraidKnotOctonion.Wedderburn
 import BraidKnotOctonion.SYTHookFormulaRows
 import HeckeTemperleyLieb.FullRank
+import MathlibExt.ListSorted
 
 /-!
 # `WedderburnDecomp` does not characterise `H_n(q)` — an instance would prove nothing

@@ -1,4 +1,5 @@
 import BraidKnotOctonion.BWVacuumRowConcrete
+import MathlibExt.ListSorted
 
 /-!
 # Keystone gate is EXACT on the self-conjugate sector — no archimedean continuation

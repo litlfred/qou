@@ -1,5 +1,6 @@
 import BraidKnotOctonion.HeckeJucysMurphyReduction
 import Mathlib.Data.List.GetD
+import MathlibExt.ListSorted
 
 /-!
 # Standard Young tableaux, and the base case of the JM spectrum

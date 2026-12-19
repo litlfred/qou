@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.SYTHookFormulaBetaMonoid
 import BraidKnotOctonion.SYTHookFormulaBetaProd
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SYTHookFormulaBetaProdMonoid — the full FRT hook product in any commutative monoid

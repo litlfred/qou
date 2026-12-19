@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.WenzlSchurElement
+import MathlibExt.ListSorted
 
 /-!
 # TL content stratification — the combinatorial characterisation (bean `qou-lcgj`)

@@ -1,6 +1,7 @@
 import HeckeTemperleyLieb.BWVacuumRowIsHecke
 import BraidKnotOctonion.KeystoneModularTwist
 import BraidKnotOctonion.KeystoneVerlindeSMatrixBridge
+import MathlibExt.ListSorted
 
 /-!
 # QOU.BraidKnot.KeystoneHeckeMTC — the Hecke/Temperley–Lieb side as a concrete MTC (the target of "BW = Hecke")

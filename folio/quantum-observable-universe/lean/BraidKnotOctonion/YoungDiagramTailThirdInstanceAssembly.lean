@@ -1,6 +1,7 @@
 import BraidKnotOctonion.DepthTwoHookClassification
 import BraidKnotOctonion.DepthTwoBinomialMoments
 import BraidKnotOctonion.YoungDiagramTailThirdInstance
+import MathlibExt.ListSorted
 
 /-!
 # The depth-2 tail `ν_{n−2}(n)` in closed form

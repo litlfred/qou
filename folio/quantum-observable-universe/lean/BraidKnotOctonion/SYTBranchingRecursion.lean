@@ -1,4 +1,5 @@
 import BraidKnotOctonion.SYTEnumeration
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SYTBranchingRecursion — step 1 of closing `dimAitkenIdentity`

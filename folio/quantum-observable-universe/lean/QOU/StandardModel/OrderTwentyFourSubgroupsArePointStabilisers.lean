@@ -1,4 +1,5 @@
 import QOU.StandardModel.StrandsAreBringEllipticQuotients
+import MathlibExt.PermInvApply
 
 /-!
 # Every subgroup of order 24 in `S₅` is a point stabiliser
