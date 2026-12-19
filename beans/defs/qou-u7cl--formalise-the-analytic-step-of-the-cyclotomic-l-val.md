@@ -29,3 +29,5 @@ the character-orthogonality inversion with the (K^(1-n) - 1) zeta(n) term. Needs
 - 2026-12-19 05:55Z: PR 15837 (head 5b008d3bd6): analytic step, parity split and both Clausen forms proved, sorry-free. Open: orthogonality inversion with (K^(1-n)-1) zeta(n); lean.ref repoint waits on owner.
 
 - 2026-12-19 06:30Z: PR 15837 (head c4f82ceab3): inversion proved, sorry-free: sum_charPolylog, sum_one_mul_charPolylog, charPolylog_eq_sum_characters, charPolylog_eq_zeta_add_gauss. Left: beta(3) corollary (K=4 not prime, needs the mod-4 character) and the LValueDecomposition conditional class; lean.ref repoint waits on owner.
+
+- 2026-12-19: PR 15837 (head a6128b4c99): LValueDecomposition discharged over R (instance lValueDecomposition_real, from DirichletL.beta3IsLChi4_3_holds). Only the lean.ref repoint remains, waiting on owner.
