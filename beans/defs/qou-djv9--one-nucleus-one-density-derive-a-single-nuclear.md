@@ -9,7 +9,7 @@ tags:
     - structural-gap-audit-2026-12-07
 parent: qou-mfx1
 created_at: 2026-12-07T21:10:00Z
-updated_at: 2026-12-14T23:46:36Z
+updated_at: 2026-12-19T14:44:29Z
 ---
 
 Gaps 3, 6 (structural). One B_pred row uses three densities (Coulomb c=q₀², shell c=1, ladder c_fcc: 0.045/0.085/0.148 fm⁻³); c_fcc² carries π from packing, so no trace identity yields it. m_π/m_e is an independent datum. /mnt/project-files/units-analysis-2026-12-07/report.md F1–F3. Related qou-mbfv, conj:one-nuclear-density.
@@ -26,3 +26,5 @@ Attempt: is the mean-separation Reading (`SpacingIsPairDensityMean`, d = 3a) for
 
 ## 2026-12-19 — result (PR #15928, audit docs/audits/2026-12-19-spacing-principles.md)
 Seven preregistered principles for the site spacing from the one density. Only the control (mean separation, `SpacingIsPairDensityMean`) gives d = 3a. Cell-volume / Wigner–Seitz rules reduce to den·d³ = num·√2·π·a³ and are excluded by `QOU.Nuclear.SpacingVolumeRulesExcluded.ne_three_of_volume_rule` (commutative ring, Legendre π² ∉ ℚ as cited hypothesis); touching balls give 4a; site-sum energy has no stationary point. Scope (a) list / (b) shape. The spacing stays a Reading; one density not derived. Stays in-progress → todo for the next attempt (a moment-type principle is the only shape left).
+
+2026-12-19: π² proved irrational in Lean (QOU.Transcendental.PiSqIrrational.irrational_pi_sq, PR 15928 head 110aa6da6). The volume-rule exclusion of P1/P2/P4/P5 is now unconditional at ℝ (ne_three_of_volume_rule_real). Still open: no principle derives d = 3a; it stays a Reading. Status stays todo.
