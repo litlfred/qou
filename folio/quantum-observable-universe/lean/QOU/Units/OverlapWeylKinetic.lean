@@ -119,7 +119,6 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem hop_sq (h2u : IsUnit (2 : A)) {d : ℕ} (γ : Fin d → A) (hγ : IsClifford γ)
     (s : Fin d → K) :
     (∑ i, s i • γ i) * (∑ i, s i • γ i) = algebraMap K A (∑ i, s i ^ 2) := by
-  classical
   have key : ∀ i j, s i • γ i * (s j • γ j) + s j • γ j * (s i • γ i)
       = if i = j then algebraMap K A (2 * s i ^ 2) else 0 := by
     intro i j
