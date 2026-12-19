@@ -1,4 +1,5 @@
 import Mathlib.Tactic.LinearCombination
+import Mathlib.RingTheory.Derivation.Basic
 
 /-!
 # Dirac-Coulomb level formula as an algebraic reduction to the Coulomb ladder
@@ -54,5 +55,36 @@ balance minimum, `p^2 (2 K) = c^2` (that is `-p^2/2 = -c^2/(4 K)` cleared of den
 theorem ladder_from_balance (p c K N : R) (hK : 2 * K = N ^ 2) (hlev : p ^ 2 * (2 * K) = c ^ 2) :
     (p * N) ^ 2 = c ^ 2 := by
   linear_combination hlev - p ^ 2 * hK
+
+/-! ### The odd radial pair gives both orbital channels from one `kappa`
+
+The corpus odd Dirac operator (`odd-dirac-operator`, with `D o D = Delta_0 + Delta_1`) on the radial
+pair `x_+ = d + a`, `x_- = -d + a` over a ring with a derivation `d`. The two Laplacian blocks are
+`-d^2 + (a^2 - d a)` and `-d^2 + (a^2 + d a)`. With the Coulomb superpotential `a = kappa t - beta`
+(`t = 1/r`, so `d t = -t^2`; `kappa`, `beta` constants) the inverse-square coefficients are
+`kappa (kappa + 1)` and `kappa (kappa - 1)`: the orbital values `l(l+1)` of the two channels
+`l = kappa` and `l = kappa - 1`, that is `j = l -+ 1/2` from one `kappa`. -/
+
+theorem minus_plus (d : Derivation ℤ R R) (a f : R) :
+    -(d (d f + a * f)) + a * (d f + a * f) = -(d (d f)) + (a ^ 2 - d a) * f := by
+  rw [map_add, d.leibniz]; simp only [smul_eq_mul]; ring
+
+theorem plus_minus (d : Derivation ℤ R R) (a f : R) :
+    d (-(d f) + a * f) + a * (-(d f) + a * f) = -(d (d f)) + (a ^ 2 + d a) * f := by
+  rw [map_add, map_neg, d.leibniz]; simp only [smul_eq_mul]; ring
+
+/-- Channel coefficients for `a = kappa t - beta`: `a^2 - d a = kappa(kappa+1) t^2 - 2 kappa beta t + beta^2`. -/
+theorem channel_upper (d : Derivation ℤ R R) (kappa beta t : R) (ht : d t = -(t ^ 2))
+    (hk : d kappa = 0) (hb : d beta = 0) :
+    (kappa * t - beta) ^ 2 - d (kappa * t - beta)
+      = kappa * (kappa + 1) * t ^ 2 - 2 * kappa * beta * t + beta ^ 2 := by
+  rw [map_sub, d.leibniz, hb, ht, hk]; simp only [smul_eq_mul]; ring
+
+/-- `a^2 + d a = kappa(kappa-1) t^2 - 2 kappa beta t + beta^2`. -/
+theorem channel_lower (d : Derivation ℤ R R) (kappa beta t : R) (ht : d t = -(t ^ 2))
+    (hk : d kappa = 0) (hb : d beta = 0) :
+    (kappa * t - beta) ^ 2 + d (kappa * t - beta)
+      = kappa * (kappa - 1) * t ^ 2 - 2 * kappa * beta * t + beta ^ 2 := by
+  rw [map_sub, d.leibniz, hb, ht, hk]; simp only [smul_eq_mul]; ring
 
 end QOU.Core.DiracCoulombLevelReduction
