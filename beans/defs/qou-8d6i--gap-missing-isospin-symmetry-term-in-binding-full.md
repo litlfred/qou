@@ -9,7 +9,7 @@ tags:
     - binding
     - symmetry-energy
 created_at: 2026-12-06T19:24:56Z
-updated_at: 2026-12-19T16:45:00Z
+updated_at: 2026-12-19T17:23:50Z
 parent: qou-2tzh
 ---
 
@@ -199,3 +199,7 @@ Context: owner ruling 2026-12-14 (V(2)³ is the bond letter); PR https://github.
 
 ## 2026-12-19 — cup-cap Q readout: corpus isospin terms on ⁶He → ⁶Li (PR https://github.com/litlfred/qou/pull/16029, issue #16028)
 Preregistered test, scope (a). On the order-free cup-cap readout (PR 15997), Q(⁶He → ⁶Li) is −0.39 to −0.77 MeV vs 3.505. Added as they stand: continuous −a_kin(N−Z)²/A overshoots (+5.35 at sphere, +7.78 at FCC density); the wired Pauli ladder points the WRONG way (−7.78), because the odd-odd SU(4) label charges the T = 0 daughter ⁶Li a |N−Z| = 2 cost; ladder without label 0; like-pair bonus another −1.28. All cancel on ³H → ³He. Missing object: T = 0 pn pair binding. Same rule hits every T = 1 → odd-odd N = Z β⁻ decay (¹⁴C → ¹⁴N, §3x +1503 %); link untested. Thread "Finish Δm_np and β-decay readout PRs", session https://claude.ai/code/session_0151ZZJx171GJbSGxQdtUrzy
+
+## 2026-12-19 — q-dimension surface fraction (lead 2), scope (a); PR https://github.com/litlfred/qou/pull/15928, head 258a41e5f6
+Preregistered (1b491839f5). Lean `QOU/Nuclear/WeightedSurfaceFraction.lean` (sorry-free): a uniform weight cancels from a single-type fraction; weighted totals stay inside the per-type hull. Production FCC ordering, exact counts: contact distance 1.168, triangle 0.836, tetrahedron 0.916; q-dimension weightings 0.909–0.922, none below the decoy 5th percentile 0.889. W3 failed only at the scanned triangle corner, and the decoy family's own best is 0.865 (post hoc), so four bands cannot separate readings. Size and scale untouched. Audit docs/audits/2026-12-19-weighted-surface-fraction.md.
+Status refresh: §8 is behind the corpus. G2 done (§3l), G5 done (computations/probes/g5_isospin_stabilizer/, 2026-12-04), Kostant done (audit 2026-12-07-kostant-killing-symmetry-shape.md, needs the ladder's ε_F again), ¹⁰Be/¹⁴C link done (PR 16029 amendment 2). Still open: the energy scale (one ε_F), the T = 0 pn pair term, the SU(4) scale g, the network ceiling. Stays open. Session https://claude.ai/code/session_0151ZZJxyNLrCSArV8tPUxWQ
