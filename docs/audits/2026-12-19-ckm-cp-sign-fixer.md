@@ -90,3 +90,31 @@ before `φ²S` changes `sign G`.
 The electroweak thread's pivotal twist `ζ = −1` (branch `claude/vev-pivotal-twist-2026-12-19`) is
 orientation-even and deck-even, so the vev sign is independent of `κ`; the two are separate
 invariants.
+
+## Addendum 2: the signs of A and B on Bring's Clebsches (preregistered, commit 496fce2e1)
+
+Reading (a choice): a hop is `⟨e_i, C(e_d) e_j⟩` for an `A₅`-equivariant `C : W → End W`, in a
+unitary `C₅` eigenbasis, the same `C` in both sectors. The corpus fixes the lines, not the numbers.
+
+1. `C` is unique up to a scalar: the multiplicity of `4` in `4 ⊗ 4` is 1 for `A₅`
+   (`a5_four_in_four_tensor_four`, class sums from the standard table; the decomposition
+   `4 ⊗ 4 = 1 + 3 + 3' + 4 + 5` is standard, e.g. \cite{ding-king-liu2019-a5-modular}). For `S₅`
+   the multiplicity of `W = [2,1,1,1]` in `W ⊗ W` is 0 (`s5_W_not_in_W_tensor_W`): only the
+   sign-twisted map exists, so `C` is `A₅`-equivariant and odd under odd permutations.
+2. `C` is Bring's own cubic `Σ x_k³` (canonical model `Σx = Σx² = Σx³ = 0`). In the Fourier basis
+   `e_q(k) = ω^{qk}/√5` the componentwise product is `e_a ∘ e_b = e_{a+b}/√5` (`fourier_mul`), so
+   every allowed hop has the same size `1/√5`. With the positivity gauge, `y^d₁₂ = y^d₂₃`, and the
+   up Clebsches are proportional to the down ones, `c^u = λ y^d`.
+3. Then `A = 0` (`kappa_A_zero_of_proportional`) and `B = y²(1 − (λr)²)`, whose sign is that of
+   `1 − (λr)²`. (The preregistration wrote `B > 0`; that holds only for `|λr| < 1`. It does not
+   matter, because the whole plaquette vanishes.) At proportional Clebsches the plaquette is
+   exactly `−16 λ φ⁶ r y₁₂² y₂₃² (y₁₂² − y₂₃²) D_d D_u F` (`plaquette_at_proportional_clebsches`),
+   so on Bring's Clebsches `J_CKM = 0` for every `r` and `φ` (`plaquette_zero_on_bring_clebsches`).
+
+Verdict, as preregistered: negative. The two premises (`ckm-three-plus-one-lines`,
+`ckm-hodge-dual-coupling`) together with Bring's unique `A₅` Clebsch give no CP violation, so `κ`
+is not defined on them. The Zariski-open non-vanishing that `ckm-hodge-dual-coupling` cites does
+not contain Bring's point. A non-zero CKM phase needs a second ingredient: different Clebsches in
+the two sectors (for example a different coupling line, or a second coupling beyond the cubic), or
+hops that are not single Clebsch entries. Which one, if any, is open. No block or number changes in
+this PR; whether to amend the block's "Zariski-open" sentence is an owner call.

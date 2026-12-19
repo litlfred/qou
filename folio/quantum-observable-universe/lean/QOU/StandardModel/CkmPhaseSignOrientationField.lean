@@ -197,4 +197,66 @@ theorem kappaEvenFactor_witness_int :
   unfold kappaEvenFactor
   norm_num
 
+/-! ## The signs of `A` and `B` on Bring's Clebsches (addendum 2, preregistered)
+
+Reading (a choice, stated in the preregistration): a hop is `⟨e_i, C(e_d) e_j⟩` for an
+`A₅`-equivariant `C : W → End W`, in a unitary `C₅` eigenbasis, the same `C` in both sectors.
+
+1. Character arithmetic (`a5_four_in_four_tensor_four`, `s5_W_not_in_W_tensor_W`): with the
+   standard character tables, `4` occurs once in `4 ⊗ 4` for `A₅`, so `C` is unique up to a scalar,
+   and `W = [2,1,1,1]` does not occur in `W ⊗ W` for `S₅`.
+2. `C` is Bring's cubic `Σ x_k³`. In the `C₅` Fourier basis `e_q(k) = ω^{qk}` the componentwise
+   product is `e_a ∘ e_b = e_{a+b}` (`fourier_mul`), so every allowed hop has one coefficient: the up
+   and down Clebsches are proportional, `c^u = λ y^d`, and `y^d₁₂ = y^d₂₃` once both are positive.
+3. Then `A = 0` (`kappa_A_zero_of_proportional`) and the plaquette carries `y₁₂² − y₂₃²`
+   (`plaquette_at_proportional_clebsches`), so it vanishes (`plaquette_zero_on_bring_clebsches`).
+   On Bring's Clebsches the premises give `J_CKM = 0` for every `r` and `φ`. -/
+
+/-- `A₅` class sums of `χ₄³` (classes of sizes `1, 15, 20, 12, 12`, `χ₄ = 4, 0, 1, -1, -1`):
+the multiplicity of `4` in `4 ⊗ 4` is `60 / 60 = 1`. -/
+theorem a5_four_in_four_tensor_four :
+    (1 * 4 ^ 3 + 15 * 0 ^ 3 + 20 * 1 ^ 3 + 12 * (-1) ^ 3 + 12 * (-1) ^ 3 : ℤ) = 1 * 60 := by
+  norm_num
+
+/-- `S₅` class sums of `χ_W³` for `W = [2,1,1,1] = [4,1] ⊗ sgn` (classes `e, (12), (12)(34),
+(123), (123)(45), (1234), (12345)` of sizes `1, 10, 15, 20, 20, 30, 24`; `χ_W = 4, -2, 0, 1, 1, 0,
+-1`): the multiplicity of `W` in `W ⊗ W` is `0`. -/
+theorem s5_W_not_in_W_tensor_W :
+    (1 * 4 ^ 3 + 10 * (-2) ^ 3 + 15 * 0 ^ 3 + 20 * 1 ^ 3 + 20 * 1 ^ 3 + 30 * 0 ^ 3 +
+      24 * (-1) ^ 3 : ℤ) = 0 := by
+  norm_num
+
+/-- The `C₅` Fourier vectors `e_q(k) = ω^{qk}` multiply componentwise by adding charges. -/
+theorem fourier_mul {R : Type*} [CommMonoid R] (ω : R) (a b k : ℕ) :
+    ω ^ (a * k) * ω ^ (b * k) = ω ^ ((a + b) * k) := by
+  rw [← pow_add, add_mul]
+
+/-- With proportional Clebsches and equal hops, `A` vanishes. -/
+theorem kappa_A_zero_of_proportional {R : Type*} [CommRing R] (lam y12 y23 : R) :
+    (lam * y12) * y23 - (lam * y23) * y12 = 0 := by
+  ring
+
+/-- **The plaquette at proportional Clebsches** `c^u = λ y^d` carries `y₁₂² − y₂₃²`. -/
+theorem plaquette_at_proportional_clebsches {R : Type*} [CommRing R] (r lam y12 y23 ph : R) :
+    jarlskogPlaquette1122 (ckmTwoSectorNumer ⟨0, r * (lam * y12) * ph⟩ ⟨0, r * (lam * y23) * ph⟩
+      ⟨y12 * ph, 0⟩ ⟨y23 * ph, 0⟩) =
+      -16 * lam * ph ^ 6 * r * y12 ^ 2 * y23 ^ 2 * (y12 ^ 2 - y23 ^ 2) *
+        (1 + ph ^ 2 * (y12 ^ 2 + y23 ^ 2)) *
+        (1 + lam ^ 2 * ph ^ 2 * r ^ 2 * (y12 ^ 2 + y23 ^ 2)) *
+        (2 * (lam * r) ^ 4 * ph ^ 4 * (y12 ^ 4 - 6 * y12 ^ 2 * y23 ^ 2 + y23 ^ 4) +
+          2 * (lam * r) ^ 4 * ph ^ 2 * (y12 ^ 2 + y23 ^ 2) - (lam * r) ^ 4 +
+          2 * (lam * r) ^ 2 * ph ^ 2 * (y12 ^ 2 + y23 ^ 2) - 4 * (lam * r) ^ 2 - 1) := by
+  dsimp [jarlskogPlaquette1122, ckmTwoSectorNumer, cayleySectorNumer,
+    CkmMat3.mul, CkmMat3.sum3, CkmMat3.conjTranspose, CkmGauss.mul, CkmGauss.conj, CkmGauss.add,
+    CkmGauss.ofReal, CkmGauss.scaleReal, CkmGauss.normSq]
+  ring
+
+/-- **On Bring's Clebsches the Jarlskog plaquette vanishes**: equal hops `y₁₂ = y₂₃ = y` in the
+down sector and `c^u = λ y^d` in the up sector give `J = 0` for every `r` and `φ`. -/
+theorem plaquette_zero_on_bring_clebsches {R : Type*} [CommRing R] (r lam y ph : R) :
+    jarlskogPlaquette1122 (ckmTwoSectorNumer ⟨0, r * (lam * y) * ph⟩ ⟨0, r * (lam * y) * ph⟩
+      ⟨y * ph, 0⟩ ⟨y * ph, 0⟩) = 0 := by
+  rw [plaquette_at_proportional_clebsches]
+  ring
+
 end QOU.StandardModel.CkmPhaseSignOrientationField
