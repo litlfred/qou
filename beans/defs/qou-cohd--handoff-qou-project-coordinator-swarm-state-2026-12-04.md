@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-19T04:03:33Z
+updated_at: 2026-12-19T04:08:24Z
 parent: qou-s028
 ---
 
@@ -1532,3 +1532,5 @@ Branch claude/project-thread-847z3v, PR https://github.com/litlfred/qou/pull/157
 
 ### Owner questions
 - Add the Z-squared scaling paragraph to prop:rydberg-scale-balance? Card cmsg_011bkBLBMGfXd4kzKFRJBWKuXDnRcv1LWCm2Vmaf6Qq543 in this thread. Recommended: add. Default if unanswered: nothing changes, derivation stays in docs/audits/2026-12-19-zf2a-z-scaling-from-charge-additivity.md.
+
+- (thread Run zero-fit benchmarks) Open a math PR adding the sorry-free Lean file QOU/Observations/RydbergNuclearCharge.lean (Z-squared from charge additivity)? Card cmsg_011bkBLBMGfXd4kzKFRJBWKu45mggXt3hN9FmuCGBBn5dv. Recommended: open. Default: file stays at /mnt/project-files/zfm0/.
