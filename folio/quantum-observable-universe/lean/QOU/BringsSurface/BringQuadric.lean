@@ -1,4 +1,5 @@
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.GroupTheory.Perm.Sign
+import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 
@@ -20,8 +21,9 @@ set_option autoImplicit false
 
 namespace QOU.BringsSurface.BringQuadric
 
-/-- Gram matrix of `Σ xᵢ²` on `Σ xᵢ = 0` in the coordinates `x₁, …, x₄`. -/
-def gram : Matrix (Fin 4) (Fin 4) ℤ := fun i j => if i = j then 2 else 1
+/-- Gram matrix of `Σ xᵢ²` on `Σ xᵢ = 0` in the coordinates `x₁, …, x₄`, as its entry array
+`Fin 4 → Fin 4 → ℤ`. -/
+def gram : Fin 4 → Fin 4 → ℤ := fun i j => if i = j then 2 else 1
 
 /-- The quadratic form in those coordinates is `Σ_{i≤4} xᵢ² + (x₁+⋯+x₄)²`. -/
 theorem quadric_eq (x : Fin 4 → ℤ) :
@@ -30,7 +32,10 @@ theorem quadric_eq (x : Fin 4 → ℤ) :
   simp
   ring
 
-theorem gram_det : gram.det = 5 := by
-  simp [Matrix.det_succ_row_zero, Fin.sum_univ_succ, gram, Fin.succAbove]
+/-- The determinant of the Gram matrix is `5`, written as the Leibniz sum
+`det G = Σ_σ sign σ · Π_i G (σ i) i` (the defining formula of the determinant). -/
+theorem gram_det :
+    (∑ σ : Equiv.Perm (Fin 4), (Equiv.Perm.sign σ : ℤ) * ∏ i, gram (σ i) i) = 5 := by
+  decide
 
 end QOU.BringsSurface.BringQuadric

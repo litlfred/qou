@@ -19,6 +19,7 @@ export default chapter({
       title: "Covalent bonding as shared sub-Hopf links",
       label: "sec:covalent-bonding",
       blocks: [
+        "organic-chemistry-chapter-thread",
         "covalent-bonding-intro",
         "metallic-character-knot",
         "covalent-bond-types",

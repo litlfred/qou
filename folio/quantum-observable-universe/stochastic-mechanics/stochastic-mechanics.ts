@@ -20,23 +20,20 @@ export default chapter({
       renamedFrom: ["sec:stochastic-mechanics-intro"],
       blocks: [
         "stochastic-mechanics-intro",
-      ],
-    }),
-    section({
-      title: "Markov braid-closure axioms and polynomial bar-involution tables",
-      label: "sec:markov-axioms-braid-link",
-      blocks: [
-        "bar-involution-table3-data",
+        "stochastic-mechanics-chapter-thread",
       ],
     }),
     section({
       title: "Leibniz bar decomposition of $c_5$ and Temperley--Lieb Bratteli walks",
       label: "sec:bar-leibniz-c5-bratteli-walks",
+      renamedFrom: ["sec:markov-axioms-braid-link"],
       blocks: [
+        "c5-leibniz-decomposition-intro",
         "c5-involution-leibniz-decomposition",
         "c5-involution-leibniz-decomposition-proof",
         "c5-involution-leibniz-decomposition-comparison",
         "c5-involution-leibniz-decomposition-interpretation",
+        "bar-involution-table3-data",
       ],
     }),
     section({
@@ -56,28 +53,23 @@ export default chapter({
       title: "The Reeb infinitesimal and motivic-Galois braid commutation",
       label: "sec:reeb-infinitesimal-galois-braid-commutation",
       blocks: [
+        "reeb-infinitesimal-galois-braid-commutation-intro",
         "joint-galois-braid-figure-8-verified",
         "joint-galois-braid-figure-8-verified-proof",
         "joint-galois-braid-figure-8-verified-interpretation",
       ],
     }),
     section({
-      title: "Classical limit: implications",
-      label: "sec:classical-limit-implications",
-      blocks: [
-        "graded-baer-star-Hq",
-      ],
-    }),
-    section({
       title: "Lusztig canonical basis, the AJ correspondence, and the reverse limit",
       label: "sec:canonical-basis-reverse-limits",
-      renamedFrom: ["sec:stochastic-mechanics-orphan-reconnect"],
+      renamedFrom: ["sec:stochastic-mechanics-orphan-reconnect", "sec:classical-limit-implications"],
       blocks: [
         "canonical-basis-reverse-limits-intro",
         "lusztig-canonical-basis-q-eq-1",
         "phi-q-aj-machinery-identification",
         "phi-q-aj-machinery-identification-details",
         "reverse-limit-q-to-infinity",
+        "graded-baer-star-Hq",
         "outro-stochastic-mechanics",
       ],
     }),

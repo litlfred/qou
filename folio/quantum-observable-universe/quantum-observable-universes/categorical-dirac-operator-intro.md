@@ -1,0 +1,1 @@
+The categorical Dirac operator is defined over the vacuum in [Dynamics of the Vacuum](#chap:dynamics-of-the-vacuum). Observability is the hypothesis that should make it unique. This section states that uniqueness as a conjecture. A remark on Rieffel Lipschitz seminorms explains how the quotient by the trace radical keeps the metric faithful.

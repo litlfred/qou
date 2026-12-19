@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.LinearAlgebra.Pi
+import Mathlib.Algebra.Quaternion
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -25,7 +25,10 @@ Proved here, with no division and no `sorry`:
   `α² + δαβ + β² = 0`, so `u = α β⁻¹` solves `u² + δu + 1 = 0`.
 * `stdRep`: the 2×2 matrices `e₁ = [[δ,1],[0,0]]`, `e₂ = [[0,0],[1,δ]]` form a Temperley–Lieb
   pair over every `R`, and `e₁ − e₂` has no torsion there. So the iff is unconditional in it
-  (`stdRep_braid_iff`).
+  (`stdRep_braid_iff`). The 2×2 matrix algebra is written ring-first, as the `R`-algebra
+  `ℍ[R,0,1,1]` with basis `1, i, j, k` and `i² = i`, `j² = 1`, `ij = k`, `ji = j − k`; it is the
+  algebra of 2×2 matrices over `R` via `i = E₁₁`, `j = E₁₂ + E₂₁`, `k = E₁₂` (so `E₂₁ = j − k`,
+  `E₂₂ = 1 − i`), over every commutative ring.
 * `sigma_sub_sigmaInv`: with `σ = u + e`, `σ − σ⁻¹ = u − u⁻¹ =: h`, and `h² = δ² − 4`.
   Hence `σ = σ⁻¹ → δ² = 4`, and `δ² = 4 → (σ − σ⁻¹)² = 0`; over a reduced ring
   `σ = σ⁻¹ ↔ δ² = 4` (`sigma_eq_inv_iff_of_reduced`).
@@ -111,35 +114,35 @@ theorem inverse_of_quadratic {δ u : R} {e : E} (he : e * e = δ • e)
     rw [smul_add, smul_smul, mul_comm b a, hab, one_smul, ← sub_eq_zero, ← h0]; abel
   refine ⟨key _ _ hu (by ring), key _ _ (by linear_combination -hq) (by ring), hu⟩
 
-/-! ### The standard two-dimensional representation -/
+/-! ### The standard two-dimensional representation
 
-/-- `e₁ = [[δ,1],[0,0]]`, as an endomorphism of `R²`: `(x, y) ↦ (δx + y, 0)`. -/
-def std₁ (δ : R) : Module.End R (Fin 2 → R) :=
-  LinearMap.pi ![δ • LinearMap.proj 0 + LinearMap.proj 1, 0]
-/-- `e₂ = [[0,0],[1,δ]]`, as an endomorphism of `R²`: `(x, y) ↦ (0, x + δy)`. -/
-def std₂ (δ : R) : Module.End R (Fin 2 → R) :=
-  LinearMap.pi ![0, LinearMap.proj 0 + δ • LinearMap.proj 1]
+The algebra of 2×2 matrices over `R` is presented ring-first as `ℍ[R,0,1,1]`
+(`QuaternionAlgebra R 0 1 1`): basis `1, i, j, k` with `i² = i`, `j² = 1`, `ij = k`,
+`ji = j − k`. The matrix units are `E₁₁ = i`, `E₁₂ = k`, `E₂₁ = j − k`, `E₂₂ = 1 − i`
+(these four relations hold for the matrix units and the four elements span, so the
+presentation is the matrix algebra over every commutative ring). A quaternion
+`⟨a, b, c, d⟩ = a + b i + c j + d k` is the matrix `[[a + b, c + d],[c, a]]`. -/
+
+/-- `e₁ = [[δ,1],[0,0]] = δ E₁₁ + E₁₂ = δ i + k`. -/
+def std₁ (δ : R) : QuaternionAlgebra R 0 1 1 := ⟨0, δ, 0, 1⟩
+/-- `e₂ = [[0,0],[1,δ]] = E₂₁ + δ E₂₂ = δ − δ i + j − k`. -/
+def std₂ (δ : R) : QuaternionAlgebra R 0 1 1 := ⟨δ, -δ, 1, -1⟩
 
 theorem stdRep (δ : R) : TLPair δ (std₁ δ) (std₂ δ) where
-  sq₁ := LinearMap.ext fun v => funext fun i => by
-    fin_cases i <;> simp [std₁]
-  sq₂ := LinearMap.ext fun v => funext fun i => by
-    fin_cases i <;> simp [std₂]
-  braid₁ := LinearMap.ext fun v => funext fun i => by
-    fin_cases i <;> simp [std₁, std₂]
-  braid₂ := LinearMap.ext fun v => funext fun i => by
-    fin_cases i <;> simp [std₁, std₂]
+  sq₁ := by ext <;> simp [std₁]
+  sq₂ := by ext <;> simp [std₂]
+  braid₁ := by ext <;> simp [std₁, std₂]
+  braid₂ := by ext <;> simp [std₁, std₂]
 
 theorem stdRep_noTorsion (δ c : R) (h : c • (std₁ δ - std₂ δ) = 0) : c = 0 := by
-  have := congrFun (LinearMap.congr_fun h (Pi.single 1 1)) 0
+  have := congrArg QuaternionAlgebra.imJ h
   simpa [std₁, std₂] using this
 
-/-- The standard representation is faithful on scalars: `R → End(R²)` is injective. -/
+/-- The standard representation is faithful on scalars: `R → M₂(R)` is injective. -/
 theorem stdRep_faithful :
-    Function.Injective (algebraMap R (Module.End R (Fin 2 → R))) := by
+    Function.Injective (algebraMap R (QuaternionAlgebra R 0 1 1)) := by
   intro a b h
-  have := congrFun (LinearMap.congr_fun h (Pi.single 0 1)) 0
-  simpa [Algebra.algebraMap_eq_smul_one] using this
+  simpa using congrArg QuaternionAlgebra.re h
 
 /-- **Gap A, unconditional form.** In the standard representation, over any commutative
 ring, with `β` a unit: R-III holds iff `α² + δαβ + β² = 0`. -/
@@ -231,7 +234,7 @@ theorem tl_braiding_quadratic {δ : R} {e₁ e₂ : E} (T : TLPair δ e₁ e₂)
         cross u 1 e * cross v 1 e = 1 ∧ cross v 1 e * cross u 1 e = 1 ∧
         cross u 1 e - cross v 1 e = algebraMap R E (u - v) ∧ (u - v) ^ 2 = δ ^ 2 - 4) ∧
     -- 4
-    (Function.Injective (algebraMap R (Module.End R (Fin 2 → R)))) ∧
+    (Function.Injective (algebraMap R (QuaternionAlgebra R 0 1 1))) ∧
     (Function.Injective (algebraMap R E) →
       ∀ u v : R, u ^ 2 + δ * u + 1 = 0 → u * v = 1 → ∀ e : E, (e = e₁ ∨ e = e₂) →
         cross u 1 e = cross v 1 e → δ ^ 2 = 4) ∧
