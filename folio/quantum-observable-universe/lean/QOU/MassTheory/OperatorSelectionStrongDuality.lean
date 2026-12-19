@@ -17,6 +17,13 @@ Mathlib at this pin does not have that a finitely generated cone is closed, so
 it is proved here (`genCone_isClosed`) via conic Carathéodory
 (`exists_linearIndepOn_rep`): the cone is a finite union of injective linear
 images of closed orthants. Everything is sorry-free.
+
+`dual_of_lowerBound` and `dual_attains_primal_inf` drop primal attainment: a
+feasible primal whose values are bounded below has a dual point whose value
+`n u₀` is exactly the primal infimum. `dual_of_lowerBound_functional` drops the
+inner product: it holds for functionals on any finite-dimensional real space.
+This matters for `TL_n`, where the trace form `τ(xy)` is indefinite for
+`n ≥ 3` (`TLTraceFormIndefinite.trace_commutator_sq_neg`).
 -/
 import Mathlib.Analysis.Convex.Cone.Dual
 import Mathlib.Analysis.InnerProductSpace.ProdL2
@@ -247,6 +254,128 @@ theorem strong_duality [FiniteDimensional ℝ V] (c e : V) (g : ι → V) (n : �
       n * u₀ = ⟪c, x⟫_ℝ :=
   strong_duality_of_closed c e g n (genCone_isClosed _) x hx1 hxg hopt
 
+/-- **Dual attainment without primal attainment.** If the primal is feasible
+and `β` is a lower bound for its objective, there is a dual point with
+`β ≤ n u₀`. With weak duality this makes the dual optimum equal to the primal
+infimum, and attained. -/
+theorem dual_of_lowerBound [FiniteDimensional ℝ V] (c e : V) (g : ι → V) (n β : ℝ)
+    (x : V) (hx1 : ⟪e, x⟫_ℝ = n) (hxg : ∀ i, 0 ≤ ⟪g i, x⟫_ℝ)
+    (hlow : ∀ y, ⟪e, y⟫_ℝ = n → (∀ i, 0 ≤ ⟪g i, y⟫_ℝ) → β ≤ ⟪c, y⟫_ℝ) :
+    ∃ (u₀ : ℝ) (u : ι → ℝ), (∀ i, 0 ≤ u i) ∧ c = u₀ • e + ∑ i, u i • g i ∧
+      β ≤ n * u₀ := by
+  have hclaim : ∀ z : WithLp 2 (V × ℝ), (∀ j, 0 ≤ ⟪homVec e g n j, z⟫_ℝ) →
+      0 ≤ ⟪WithLp.toLp 2 (c, -β), z⟫_ℝ := by
+    intro z hz
+    have h0 := hz (Sum.inr 0)
+    have h1 := hz (Sum.inr 1)
+    have h2 := hz (Sum.inr 2)
+    have hgz : ∀ i, 0 ≤ ⟪homVec e g n (Sum.inl i), z⟫_ℝ := fun i => hz (Sum.inl i)
+    simp only [homVec, WithLp.prod_inner_apply] at h0 h1 h2 hgz ⊢
+    simp at h0 h1 h2 hgz ⊢
+    have heq : ⟪e, z.1⟫_ℝ = z.2 * n := le_antisymm h2 h1
+    rcases h0.eq_or_lt with ht | ht
+    · -- recession direction: `x + s • z.1` is feasible for every `s ≥ 0`
+      rw [← ht] at heq ⊢
+      rw [zero_mul]
+      by_contra hneg
+      push_neg at hneg
+      set d := ⟪c, z.1⟫_ℝ
+      set s := (⟪c, x⟫_ℝ - β + 1) / (-d)
+      have hs : 0 ≤ s := by
+        have := hlow x hx1 hxg
+        exact div_nonneg (by linarith) (by linarith)
+      have := hlow (x + s • z.1)
+        (by rw [inner_add_right, inner_smul_right, hx1, heq]; ring)
+        (fun i => by
+          rw [inner_add_right, inner_smul_right]
+          exact add_nonneg (hxg i) (mul_nonneg hs (hgz i)))
+      rw [inner_add_right, inner_smul_right] at this
+      have hsd : s * d = -(⟪c, x⟫_ℝ - β + 1) := by
+        have hd : d ≠ 0 := hneg.ne
+        simp only [s]; field_simp
+      linarith
+    · have hne : z.2 ≠ 0 := ht.ne'
+      have := hlow (z.2⁻¹ • z.1)
+        (by rw [inner_smul_right, heq]; field_simp)
+        (fun i => by rw [inner_smul_right]; exact mul_nonneg (inv_nonneg.mpr ht.le) (hgz i))
+      rw [inner_smul_right] at this
+      have := mul_le_mul_of_nonneg_left this ht.le
+      rw [← mul_assoc, mul_inv_cancel₀ hne, one_mul] at this
+      linarith
+  obtain ⟨w, hw, hc⟩ := farkas_of_isClosed (homVec e g n) _ (genCone_isClosed _) hclaim
+  have hfst := congrArg (fun z : WithLp 2 (V × ℝ) => (WithLp.ofLp z).1) hc
+  have hsnd := congrArg (fun z : WithLp 2 (V × ℝ) => (WithLp.ofLp z).2) hc
+  simp [Fintype.sum_sum_type, Fin.sum_univ_three, homVec] at hfst hsnd
+  have hs1 : (∑ i, w (Sum.inl i) • WithLp.toLp 2 (g i, (0 : ℝ))).1 = ∑ i, w (Sum.inl i) • g i := by
+    change (∑ i, w (Sum.inl i) • ((g i, (0 : ℝ)) : V × ℝ)).1 = _
+    simp [Prod.fst_sum]
+  have hs2 : (∑ i, w (Sum.inl i) • WithLp.toLp 2 (g i, (0 : ℝ))).2 = 0 := by
+    change (∑ i, w (Sum.inl i) • ((g i, (0 : ℝ)) : V × ℝ)).2 = _
+    simp [Prod.snd_sum]
+  rw [hs1] at hfst
+  rw [hs2, zero_add] at hsnd
+  have hw0 := hw (Sum.inr 0)
+  refine ⟨w (Sum.inr 1) - w (Sum.inr 2), fun i => w (Sum.inl i), fun i => hw _, ?_, ?_⟩
+  · rw [hfst, sub_smul]; abel
+  · linarith
+
+/-- **Dual attainment at the primal infimum.** If the primal is feasible and its
+values are bounded below, the dual has a point whose value `n u₀` is exactly the
+infimum of the primal values. No primal attainment is assumed. -/
+theorem dual_attains_primal_inf [FiniteDimensional ℝ V] (c e : V) (g : ι → V) (n : ℝ)
+    (x : V) (hx1 : ⟪e, x⟫_ℝ = n) (hxg : ∀ i, 0 ≤ ⟪g i, x⟫_ℝ)
+    (hbdd : BddBelow {r | ∃ y, ⟪e, y⟫_ℝ = n ∧ (∀ i, 0 ≤ ⟪g i, y⟫_ℝ) ∧ r = ⟪c, y⟫_ℝ}) :
+    ∃ (u₀ : ℝ) (u : ι → ℝ), (∀ i, 0 ≤ u i) ∧ c = u₀ • e + ∑ i, u i • g i ∧
+      IsGLB {r | ∃ y, ⟪e, y⟫_ℝ = n ∧ (∀ i, 0 ≤ ⟪g i, y⟫_ℝ) ∧ r = ⟪c, y⟫_ℝ} (n * u₀) := by
+  set S := {r | ∃ y, ⟪e, y⟫_ℝ = n ∧ (∀ i, 0 ≤ ⟪g i, y⟫_ℝ) ∧ r = ⟪c, y⟫_ℝ}
+  have hne : S.Nonempty := ⟨_, x, hx1, hxg, rfl⟩
+  obtain ⟨u₀, u, hu, hc, hβ⟩ := dual_of_lowerBound c e g n (sInf S) x hx1 hxg
+    (fun y hy1 hyg => csInf_le hbdd ⟨y, hy1, hyg, rfl⟩)
+  have hlb : n * u₀ ∈ lowerBounds S := by
+    rintro r ⟨y, hy1, hyg, rfl⟩
+    rw [hc, inner_add_left, real_inner_smul_left, hy1, sum_inner]
+    have : 0 ≤ ∑ i, ⟪u i • g i, y⟫_ℝ :=
+      Finset.sum_nonneg fun i _ => by rw [real_inner_smul_left]; exact mul_nonneg (hu i) (hyg i)
+    linarith [mul_comm u₀ n]
+  refine ⟨u₀, u, hu, hc, hlb, fun b hb => ?_⟩
+  exact (le_csInf hne hb).trans hβ
+
 end LP
+
+section Functional
+
+variable {V ι : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V] [Fintype ι]
+
+/-- **Strong duality for functionals on any finite-dimensional real space.**
+No inner product is assumed on `V`: the proof transports to a Euclidean space
+through a basis, where every functional is `⟪a, ·⟫`. A primal-feasible point
+and a lower bound `β` on the primal values give a dual point with value at
+least `β`. -/
+theorem dual_of_lowerBound_functional (c e : V →ₗ[ℝ] ℝ) (g : ι → V →ₗ[ℝ] ℝ) (n β : ℝ)
+    (x : V) (hx1 : e x = n) (hxg : ∀ i, 0 ≤ g i x)
+    (hlow : ∀ y, e y = n → (∀ i, 0 ≤ g i y) → β ≤ c y) :
+    ∃ (u₀ : ℝ) (u : ι → ℝ), (∀ i, 0 ≤ u i) ∧ c = u₀ • e + ∑ i, u i • g i ∧
+      β ≤ n * u₀ := by
+  let E := EuclideanSpace ℝ (Fin (Module.finrank ℝ V))
+  let ψ : V ≃ₗ[ℝ] E := (Module.finBasis ℝ V).equivFun.trans
+    (WithLp.linearEquiv 2 ℝ (Fin (Module.finrank ℝ V) → ℝ)).symm
+  let rep : (V →ₗ[ℝ] ℝ) → E := fun f =>
+    (InnerProductSpace.toDual ℝ E).symm
+      (LinearMap.toContinuousLinearMap (f ∘ₗ ψ.symm.toLinearMap))
+  have hrep : ∀ f z, ⟪rep f, z⟫_ℝ = f (ψ.symm z) := by
+    intro f z
+    simp [rep, InnerProductSpace.toDual_symm_apply]
+  obtain ⟨u₀, u, hu, hc, hβ⟩ := dual_of_lowerBound (rep c) (rep e) (fun i => rep (g i)) n β
+    (ψ x) (by rw [hrep]; simpa using hx1) (fun i => by rw [hrep]; simpa using hxg i)
+    (fun z hz1 hzg => by
+      rw [hrep] at hz1 ⊢
+      exact hlow _ hz1 fun i => by have := hzg i; rwa [hrep] at this)
+  refine ⟨u₀, u, hu, ?_, hβ⟩
+  ext y
+  have h := congrArg (fun a => ⟪a, ψ y⟫_ℝ) hc
+  simp only [hrep, inner_add_left, real_inner_smul_left, sum_inner, LinearEquiv.symm_apply_apply] at h
+  simpa using h
+
+end Functional
 
 end QOU.MassTheory.OperatorSelectionStrongDuality
