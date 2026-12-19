@@ -81,4 +81,8 @@ The continuum value is S_c(x) = 2π Δ_B₃ = 2π (ζ(3) − Li₃(e^{−x})).
 
 ## Amendments
 
-(none)
+**A1 (2026-12-19, before any run; found while timing the quadrature).**
+- The root row has **four gapped minima**, at the corners, not "none". sin² u vanishes at 0 and π, and |S(q, e^{ik})|² = h² + 4 sin² k is minimal at both. So the root hopping gaps the doublers but does not remove them. The IR closed form in L4 is per minimum. The probe reports 4× it.
+- **Quadrature method.** For naive and root, J is computed with the exact subordination identity e^{−t√X} = (t/2√π)∫₀^∞ σ^{−3/2} e^{−t²/(4σ)} e^{−σX} dσ. With X separable, the plane integral is [2π e^{−σ/2} I₀(σ/2)]² · e^{−σh²/2}. This makes J a 1D integral. Timed at t = 2, 50, 400, it agrees with the 2D quadrature to about 10⁻²⁸.
+- **Wilson** is not separable and keeps the 2D quadrature.
+- **Tail.** The large-t expansion carries the gap m: J ≈ n_z [2π e^{−tm}(1 + tm)/t² − π t B̄ e^{−tm}(8m²/t³ + 24m/t⁴ + 24/t⁵)]. Here B̄ is the angular mean of the r⁴ coefficient of g². This reduces to the m = 0 form above. The tail sum is then exact in polylogarithms. No decision rule changes.
