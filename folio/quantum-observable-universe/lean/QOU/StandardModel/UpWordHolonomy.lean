@@ -63,8 +63,11 @@ The (1,2) minor (generations 0 and 1 here) is `A₀ A₁ wp wm (zp² − zm²)`.
 theorem minor_12_complementary (A : Fin 3 → R) (zp zm wp wm : R) :
     minor (fun i => A i * (![zm, zp, zp] : Fin 3 → R) i) (fun i => A i * (![zp, zm, zm] : Fin 3 → R) i)
       wp wm 0 1 = A 0 * A 1 * wp * wm * (zp ^ 2 - zm ^ 2) := by
-  unfold minor
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
+  have u0 : (![zm, zp, zp] : Fin 3 → R) 0 = zm := rfl
+  have u1 : (![zm, zp, zp] : Fin 3 → R) 1 = zp := rfl
+  have d0 : (![zp, zm, zm] : Fin 3 → R) 0 = zp := rfl
+  have d1 : (![zp, zm, zm] : Fin 3 → R) 1 = zm := rfl
+  simp only [minor, u0, u1, d0, d1]
   ring
 
 /-- **Markov square difference.** With the Markov parameters `zp (q²+1) = q³` and

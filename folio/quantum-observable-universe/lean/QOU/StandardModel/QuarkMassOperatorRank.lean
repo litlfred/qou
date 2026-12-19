@@ -1,5 +1,4 @@
-import Mathlib.Data.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+import Mathlib.Algebra.Algebra.Spectrum.Basic
 import Mathlib.Tactic
 
 /-!
@@ -21,10 +20,14 @@ Setting. `M(k, w)` is the 3×2 flavour array: `k` the generation, `w ∈ {+, −
   `(q, q⁻¹, q⁻¹, q)`), the minor is `(αδ − βγ)(a_k b_j − a_j b_k)`. So the array has rank 2
   exactly when the fibre coefficients are independent **and** the two generation vectors are
   not proportional. For `A ⊗ 1 + B ⊗ H` the minor is `2 (a_j b_k − a_k b_j)`.
-* `offDiagonal_sq`, `offDiagonal_isospectral`: a weight-changing mass `E ⊗ S + F ⊗ T` squares to
-  the block-diagonal operator with up block `S T` and down block `T S`; these have the same
-  characteristic polynomial. So the up and down spectra coincide: `m_u = m_d`, `m_c = m_s`,
-  `m_t = m_b`.
+* `offDiagonal_sq`, `offDiagonal_isospectral`: stated in any ring `A` of operators with the
+  up/down projector `e` (an idempotent, down projector `1 − e`). A weight-changing mass `X`
+  (`e X e = 0`, `(1 − e) X (1 − e) = 0`) has off-diagonal corners `S = e X (1 − e)` and
+  `T = (1 − e) X e`, and `X² = S T + T S`: block-diagonal, with up block `S T` and down block
+  `T S`. For every unit scalar `r` of the base ring, `r − S T` is invertible iff `r − T S` is
+  (Jacobson), so `S T` and `T S` have the same nonzero spectrum. So the nonzero up and down
+  masses coincide: `m_u = m_d`, `m_c = m_s`, `m_t = m_b`. (On a free module of finite rank the
+  two blocks have equal characteristic polynomials; that coordinate form is not stated here.)
 * `projector_array_minor`: the K-pinch of the `U_q(sl₂)` projector onto spin `3/2` in
   `V₃ ⊗ V₂` (generation `g ↔` weight `g − 2`), cleared of the denominator `q⁴ + q² + 1`, is the
   array `(q⁴, q⁴+q²+1), (q²(q²+1), q²+1), (q⁴+q²+1, 1)`; its charm–strange minor is
@@ -35,8 +38,6 @@ Ring arithmetic over a commutative ring; no measured value enters.
 -/
 
 namespace QOU.StandardModel.QuarkMassOperatorRank
-
-open Matrix
 
 variable {R : Type*} [CommRing R]
 
@@ -74,28 +75,44 @@ theorem minor_two_terms_ne_zero_iff [IsDomain R] (a b : Fin 3 → R) (α β γ �
 
 section OffDiagonal
 
-variable {n : Type*} [Fintype n] [DecidableEq n]
+variable {A : Type*} [Ring A]
 
-omit [DecidableEq n] in
-/-- **The square of a weight-changing mass.** In the block form (up, down), `E ⊗ S + F ⊗ T` is
-`fromBlocks 0 S T 0`; its square is `fromBlocks (S T) 0 0 (T S)`. -/
-theorem offDiagonal_sq (S T : Matrix n n R) :
-    fromBlocks 0 S T 0 * fromBlocks 0 S T 0 = fromBlocks (S * T) 0 0 (T * S) := by
-  simp [fromBlocks_multiply]
+/-- **The square of a weight-changing mass.** Let `e` be the up projector (`e * e = e`; the down
+projector is `1 - e`) and `X` a weight-changing operator (`e X e = 0` and `(1-e) X (1-e) = 0`).
+With off-diagonal corners `S = e X (1-e)` and `T = (1-e) X e`, the square is `X² = S T + T S`:
+the up block `S T` plus the down block `T S`. -/
+theorem offDiagonal_sq (e X : A) (he : e * e = e) (hu : e * X * e = 0)
+    (hd : (1 - e) * X * (1 - e) = 0) :
+    X * X = e * X * (1 - e) * ((1 - e) * X * e) + (1 - e) * X * e * (e * X * (1 - e)) := by
+  have hX : X = e * X * (1 - e) + (1 - e) * X * e := by
+    have hsplit : X = e * X * e + e * X * (1 - e) + (1 - e) * X * e + (1 - e) * X * (1 - e) := by
+      noncomm_ring
+    rw [hu, hd] at hsplit
+    simpa using hsplit
+  have hfe : (1 - e) * e = 0 := by rw [sub_mul, one_mul, he, sub_self]
+  have hef : e * (1 - e) = 0 := by rw [mul_sub, mul_one, he, sub_self]
+  have hSS : e * X * (1 - e) * (e * X * (1 - e)) = 0 := by
+    simp only [mul_assoc]; rw [← mul_assoc (1 - e) e, hfe]; simp
+  have hTT : (1 - e) * X * e * ((1 - e) * X * e) = 0 := by
+    simp only [mul_assoc]; rw [← mul_assoc e (1 - e), hef]; simp
+  conv_lhs => rw [hX]
+  rw [add_mul, mul_add, mul_add, hSS, hTT, zero_add, add_zero]
 
-/-- **Up and down are isospectral.** -/
-theorem offDiagonal_isospectral (S T : Matrix n n R) :
-    (S * T).charpoly = (T * S).charpoly :=
-  charpoly_mul_comm S T
+/-- **Up and down are isospectral (nonzero spectrum).** For every unit `r` of the base ring,
+`r` lies in the spectrum of the up block `S T` iff it lies in the spectrum of the down block
+`T S` (Jacobson's lemma: `r - S T` is invertible iff `r - T S` is). -/
+theorem offDiagonal_isospectral {R : Type*} [CommRing R] [Algebra R A] (S T : A) (r : Rˣ) :
+    (r : R) ∈ spectrum R (S * T) ↔ (r : R) ∈ spectrum R (T * S) :=
+  spectrum.unit_mem_mul_comm
 
 end OffDiagonal
 
 /-- **Operators from one commutative generation algebra give no mixing.** If both sectors are
 polynomials in one generation operator `J` (e.g. the S₃ commutant `span{1, J}` with `J` the
-democratic matrix), they commute, so they are simultaneously diagonalisable where diagonalisable
-and the mixing matrix is trivial. -/
-theorem commute_of_same_generator {n : Type*} [Fintype n] [DecidableEq n]
-    (J : Matrix n n R) (x y : R) :
+democratic operator), they commute, so they are simultaneously diagonalisable where diagonalisable
+and the mixing is trivial. Stated in any `R`-algebra `A` of operators. -/
+theorem commute_of_same_generator {A : Type*} [Ring A] [Algebra R A]
+    (J : A) (x y : R) :
     Commute (1 + x • J) (1 + y • J) := by
   have hJ : Commute J (1 + y • J) :=
     (Commute.one_right J).add_right ((Commute.refl J).smul_right y)
@@ -107,7 +124,12 @@ theorem projector_array_minor (q : R) :
     minor (![q ^ 4, q ^ 2 * (q ^ 2 + 1), q ^ 4 + q ^ 2 + 1])
           (![q ^ 4 + q ^ 2 + 1, q ^ 2 + 1, 1]) 0 1 =
       q ^ 2 * (q ^ 2 + 1) * (q ^ 4 + 1) := by
-  simp only [minor, Matrix.cons_val_zero, Matrix.cons_val_one]
+  have u0 : (![q ^ 4, q ^ 2 * (q ^ 2 + 1), q ^ 4 + q ^ 2 + 1] : Fin 3 → R) 0 = q ^ 4 := rfl
+  have u1 : (![q ^ 4, q ^ 2 * (q ^ 2 + 1), q ^ 4 + q ^ 2 + 1] : Fin 3 → R) 1 =
+      q ^ 2 * (q ^ 2 + 1) := rfl
+  have d0 : (![q ^ 4 + q ^ 2 + 1, q ^ 2 + 1, 1] : Fin 3 → R) 0 = q ^ 4 + q ^ 2 + 1 := rfl
+  have d1 : (![q ^ 4 + q ^ 2 + 1, q ^ 2 + 1, 1] : Fin 3 → R) 1 = q ^ 2 + 1 := rfl
+  simp only [minor, u0, u1, d0, d1]
   ring
 
 /-- At `q = 1` the middle row of the same array has equal entries: charm = strange undeformed. -/

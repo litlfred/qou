@@ -31,7 +31,7 @@ Ring arithmetic only; no measured value enters.
 
 namespace QOU.StandardModel.CharmStrangeLabelCollapse
 
-open QOU.StandardModel.QuarkWords Matrix
+open QOU.StandardModel.QuarkWords
 
 /-- The six quark flavours. -/
 inductive Flavour
@@ -69,12 +69,19 @@ theorem label_rule_antiD_eq_kaon {α : Type*} (F : ℕ → ℕ → α) :
 
 variable {R : Type*} [CommRing R]
 
+/-- **The factorised weight is generation-blind, on the diagonal weights.** The up mass of
+generation `k` is `m k · wp` and the down mass is `m k · wm` (the diagonal of `massUp`,
+`massDown`); for generations `j, k`, `(m k · wp)(m j · wm) = (m j · wp)(m k · wm)`. -/
+theorem weight_cross_ratio_generation_blind {n : ℕ} (m : Fin n → R) (wp wm : R) (j k : Fin n) :
+    (m k * wp) * (m j * wm) = (m j * wp) * (m k * wm) := by
+  ring
+
 /-- **The factorised weight is generation-blind:** for generations `j, k`,
 `(up mass of k)·(down mass of j) = (up mass of j)·(down mass of k)`; with `k` the second
-generation and `j` the first this reads `m_c · m_d = m_u · m_s`. -/
+generation and `j` the first this reads `m_c · m_d = m_u · m_s`. The diagonal entries reduce
+by the default simp set to the weights of `weight_cross_ratio_generation_blind`. -/
 theorem up_down_cross_ratio_generation_blind {n : ℕ} (m : Fin n → R) (wp wm : R) (j k : Fin n) :
     massUp m wp k k * massDown m wm j j = massUp m wp j j * massDown m wm k k := by
-  simp only [massUp, massDown, diagonal_apply_eq]
-  ring
+  simpa [massUp, massDown] using weight_cross_ratio_generation_blind m wp wm j k
 
 end QOU.StandardModel.CharmStrangeLabelCollapse
