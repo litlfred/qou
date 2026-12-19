@@ -1,5 +1,6 @@
 import BraidKnotOctonion.HookSumClosedForm
 import HeckeTemperleyLieb.HookSumComplete
+import MathlibExt.ListSorted
 
 /-!
 # Bridging the two hook-sum registers

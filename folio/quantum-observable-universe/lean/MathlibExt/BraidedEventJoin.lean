@@ -188,7 +188,7 @@ per incomparable swap supplied by `linExt_connected`. -/
 theorem linExt_tensor_iso [PartialOrder α] [Fintype α] {L L' : List α}
     (hL : IsLinExt L) (hL' : IsLinExt L') : Nonempty (T A L ≅ T A L') := by
   apply tensor_iso_of_reflTransGen
-  refine Relation.ReflTransGen.mono ?_ (linExt_connected hL hL')
+  refine Relation.ReflTransGen.mono ?_ _ _ (linExt_connected hL hL')
   rintro _ _ ⟨l₁, l₂, a, b, -, -, rfl, rfl⟩
   exact ⟨l₁, l₂, a, b, rfl, rfl⟩
 

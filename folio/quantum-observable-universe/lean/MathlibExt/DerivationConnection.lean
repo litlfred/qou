@@ -85,7 +85,7 @@ def tensorAux (c₁ : DerivConnection D E) (c₂ : DerivConnection D F) :
   AddMonoidHom.mk' (fun s => AddMonoidHom.mk' (fun u => c₁ s ⊗ₜ u + s ⊗ₜ c₂ u)
       (fun u v => by
         show c₁ s ⊗ₜ (u + v) + s ⊗ₜ c₂.toAddHom (u + v) = _
-        rw [map_add, tmul_add, tmul_add]; dsimp only; abel))
+        rw [map_add, tmul_add, tmul_add]; abel))
     (fun s t => by
       ext u
       show c₁.toAddHom (s + t) ⊗ₜ u + (s + t) ⊗ₜ c₂ u = _
@@ -142,7 +142,7 @@ def sumForm (g₁ : LinearMap.BilinForm A E) (g₂ : LinearMap.BilinForm A F) :
 `(g₁ ⊗ g₂) (s ⊗ u, t ⊗ v) = g₁ s t * g₂ u v`. -/
 def tensorForm (g₁ : LinearMap.BilinForm A E) (g₂ : LinearMap.BilinForm A F) :
     LinearMap.BilinForm A (E ⊗[A] F) :=
-  LinearMap.compr₂ ((homTensorHomMap A E F A A).comp (TensorProduct.map g₁ g₂))
+  LinearMap.compr₂ ((homTensorHomMap (RingHom.id A) E F A A).comp (TensorProduct.map g₁ g₂))
     (TensorProduct.lid A A).toLinearMap
 
 @[simp] lemma tensorForm_tmul (g₁ : LinearMap.BilinForm A E)

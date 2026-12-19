@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Block
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Inverse of a bordered matrix via the Schur complement

@@ -1,4 +1,5 @@
 import MathlibExt.SchenstedInsertion
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SchenstedReverseRow — reverse row insertion (the RSK inverse, brick 1)

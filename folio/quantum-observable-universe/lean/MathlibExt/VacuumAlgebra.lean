@@ -152,7 +152,7 @@ lemma vac_det_mul_comm (a b : Vac R (detCoform R)) : a * b = b * a := by
   | add a b ha hb => rw [map_add, add_mul, mul_add, ha, hb]
 
 /-- The commutative ring structure on the vacuum algebra of the determinant coform. -/
-noncomputable def vacDetCommRing : CommRing (Vac R (detCoform R)) :=
+noncomputable abbrev vacDetCommRing : CommRing (Vac R (detCoform R)) :=
   { (inferInstance : Ring (Vac R (detCoform R))) with mul_comm := vac_det_mul_comm R }
 
 /-- **The rank-two symmetric vacuum algebra is Noetherian** when the ground ring is: it is a

@@ -1,4 +1,5 @@
 import MathlibExt.Sl2HighestWeight
+import Mathlib.Tactic.LinearCombination
 import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 

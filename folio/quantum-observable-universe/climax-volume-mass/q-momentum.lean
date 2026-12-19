@@ -4,7 +4,8 @@ import Mathlib.Data.List.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
-import Mathlib.Algebra.GeomSum
+import Mathlib.Algebra.Group.NatPowAssoc
+import Mathlib.Algebra.Order.Field.GeomSum
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Calculus.Deriv.ZPow
 import Mathlib.Analysis.Calculus.Deriv.Slope

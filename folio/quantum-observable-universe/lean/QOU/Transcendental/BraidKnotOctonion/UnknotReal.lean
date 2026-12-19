@@ -71,12 +71,14 @@ theorem PolygonalLink.deltaEquiv_single_dropLast (M : Polygon ℝ E) (c : E)
   set L' := L.dropLast (0 : Fin 1) M c h0 hT'
   have hk : L'.k = 1 := rfl
   have hm : L'.comp (Fin.cast hk.symm 0) = M := by
-    simp [L', PolygonalLink.dropLast]
+    simp only [L', PolygonalLink.dropLast]
+    exact (congrArg _ (Fin.ext rfl)).trans (Function.update_self _ _ _)
   refine ⟨hm ▸ L'.simple _, ?_⟩
   have := L.deltaEquiv_dropLast (0 : Fin 1) M c h0 hT'
   change DeltaEquiv L L' at this
   rw [L'.eq_single hk] at this
   convert this using 2
+  exact hm.symm
 
 theorem PolygonalLink.deltaEquiv_single_dropCollinear (M : Polygon ℝ E) (c : E)
     (hQ : (M.subdivideLast c).IsSimple) (hc : c ∈ segment ℝ (M.v (Fin.last M.n)) (M.v 0)) :
@@ -142,7 +144,13 @@ abbrev det01 (U W : R3) : ℝ := det01R U W
 
 lemma tri_seg (A B C : R3) (i : Fin 3) (u : ℝ) :
     (tri A B C).seg i u = triSegR A B C i u := by
-  fin_cases i <;> simp [Polygon.seg, tri, triSegR, Polygon.next] <;> module
+  fin_cases i
+  · show (1 - u) • A + u • B = _
+    simp [triSegR]; module
+  · show (1 - u) • B + u • C = _
+    simp [triSegR]; module
+  · show (1 - u) • C + u • A = _
+    simp [triSegR]; module
 
 theorem tri_pieceInjective {A B C : R3} (hd : det01 (B - A) (C - A) ≠ 0) :
     (tri A B C).PieceInjective := by

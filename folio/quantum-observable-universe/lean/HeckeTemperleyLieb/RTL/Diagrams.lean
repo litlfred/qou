@@ -788,8 +788,8 @@ theorem dcomplete (d : TLDiagram n n) :
   have hb : balGo ([] : List ℕ).length d.w = true := by simpa [balanced] using d.bal
   obtain ⟨_, h2, h3⟩ := complete d.w 0 [] hb
   refine ⟨fun p hp hbit => ?_, fun p hp hbit => ?_⟩
-  · simpa using h2 p (by rw [d.len]; exact hp) hbit
-  · simpa using h3 p (by rw [d.len]; exact hp) hbit
+  · simpa [pairs] using h2 p (by rw [d.len]; exact hp) hbit
+  · simpa [pairs] using h3 p (by rw [d.len]; exact hp) hbit
 
 /-- Distinct pairs of a diagram share no endpoint. -/
 theorem dpair_disj (d : TLDiagram n n) {e e' : ℕ × ℕ} (he : e ∈ pairs d.w) (he' : e' ∈ pairs d.w)

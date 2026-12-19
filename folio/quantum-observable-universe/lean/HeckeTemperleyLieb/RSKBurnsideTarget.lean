@@ -1,7 +1,8 @@
-import Mathlib.Combinatorics.Enumerative.Partition
+import Mathlib.Combinatorics.Enumerative.Partition.Basic
 import Mathlib.Data.Multiset.Sort
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import HeckeTemperleyLieb.Mathlib.StandardYoungTableau
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.RSKBurnsideTarget — Identity-I axiom (i) stated with the genuine `#SYT` count
@@ -49,7 +50,7 @@ variable {n : ℕ}
 /-- The Young diagram of a partition `p ⊢ n`: its parts, sorted weakly-decreasing, as row lengths
 (the same sorted list `PartitionListBridge.toList` produces). -/
 def partitionShape (p : Nat.Partition n) : YoungDiagram :=
-  YoungDiagram.ofRowLens (p.parts.sort (· ≥ ·)) (Multiset.sort_sorted _ _)
+  YoungDiagram.ofRowLens (p.parts.sort (· ≥ ·)) (List.Pairwise.sortedGE (Multiset.pairwise_sort _ _))
 
 /-- The standard-tableau dimension of a partition: `#SYT` of its Young diagram.  This is the
 genuine combinatorial `dim(p)` (a `Finite`-backed `Nat.card`), the concrete value the abstract

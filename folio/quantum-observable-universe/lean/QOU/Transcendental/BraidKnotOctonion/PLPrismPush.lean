@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- The clamp of `ℝ` onto `[0, 1]`, as a real function, is PL. -/
 lemma IsPL.clamp01 : IsPL ℝ (fun t : ℝ => ((clamp01 t : unitInterval) : ℝ)) := by
   have h := (IsPL.const ℝ (E := ℝ) (0 : ℝ)).max ((IsPL.const ℝ 1).min (IsPL.id ℝ))
-  convert h using 1
+  convert h using 1 <;> first | rfl | (funext t; rfl) | (funext t; simp [PL.clamp01])
 
 variable {ι : Type} [Fintype ι] {φ : ι → E →ₗ[ℝ] ℝ} {r : ι → ℝ}
 
@@ -152,12 +152,12 @@ theorem isPL_prismIso_track (m : E) :
     IsPL ℝ (fun p : ℝ × E => prismIso hr hv m (clamp01 p.1) p.2) := by
   have hpush : IsPL ℝ (prismPush hr hv) := by
     have := isPL_push_polySet (prismr_pos hr) (((0 : ℝ), v) : ℝ × E) (φ := prismφ φ)
-    convert this using 1
+    convert this using 1 <;> first | rfl | (funext p; rfl)
   have hin : IsPL ℝ (fun p : ℝ × E => (((clamp01 p.1 : unitInterval) : ℝ) - 1, p.2 - m)) :=
     (IsPL.clamp01.comp (IsPL.fst ℝ) |>.sub (IsPL.const ℝ 1)).prodMk
       ((IsPL.snd ℝ).sub (IsPL.const ℝ m))
   have h := (IsPL.const ℝ m).add ((IsPL.snd ℝ).comp (hpush.comp hin))
-  convert h using 1
+  convert h using 1 <;> first | rfl | (funext p; rfl)
 
 end Prism
 

@@ -164,6 +164,7 @@ theorem isSimple_rotate (h : P.IsSimple) : P.rotate.IsSimple := by
   have hij' : P.next i ≠ P.next j := fun e => hij (P.next_injective e)
   rw [edge_rotate, edge_rotate, h.2 _ _ hij']
   simp only [rotate_next, rotate_v, P.next_injective.eq_iff]
+  congr
 
 /-- Iterated rotation. -/
 def rotateBy : ℕ → Polygon 𝕜 E
@@ -221,7 +222,7 @@ theorem carrier_subdivideLast (c : E) :
     have hn : Q.next (Fin.last (P.n + 1)) = 0 := Q.next_last
     have h0 : (0 : Fin (P.n + 2)) = (0 : Fin (P.n + 1)).castSucc := rfl
     unfold edge
-    rw [hn, hv_last, h0, hv_cs]
+    rw [hn, hv_last]; exact congrArg _ (hv_cs 0)
   ext x
   simp only [carrier, mem_iUnion, mem_union]
   constructor
@@ -322,7 +323,8 @@ lemma subdivideLast_edge_last :
     (P.subdivideLast c).edge (Fin.last (P.n + 1)) = segment 𝕜 c (P.v 0) := by
   have h0 : (0 : Fin (P.n + 2)) = (0 : Fin (P.n + 1)).castSucc := rfl
   unfold edge
-  rw [subdivideLast_next_last, subdivideLast_v_last, h0, subdivideLast_v_castSucc]
+  rw [subdivideLast_next_last, subdivideLast_v_last]
+  exact congrArg _ (subdivideLast_v_castSucc (P := P) (c := c) 0)
 
 lemma edge_last : P.edge (Fin.last P.n) = segment 𝕜 (P.v (Fin.last P.n)) (P.v 0) := by
   rw [edge, next_last]
@@ -416,7 +418,7 @@ theorem isSimple_subdivideLast (h : P.IsSimple)
     intro (i : Fin (P.n + 2))
     induction i using Fin.lastCases with
     | last =>
-      rw [n2, hcs0, vO, e2, eO 0 h0ne]
+      rw [n2]; erw [hcs0]; rw [vO, e2, eO 0 h0ne]
       apply Subset.antisymm
       · rintro x ⟨hx1, hx2⟩
         have hl := hT x (hcb_T hx1) (P.edge_subset_carrier 0 hx2)
@@ -675,13 +677,19 @@ def stdTriangle (h : ℝ) : Polygon ℝ R3 where
   two_le := le_rfl
   v := ![![0, 0, h], ![1, 0, h], ![0, 1, h]]
 
+@[simp] lemma stdTriangle_n (h : ℝ) : (stdTriangle h).n = 2 := rfl
+@[simp] lemma stdTriangle_next (h : ℝ) (i : Fin 3) : (stdTriangle h).next i = finRotate 3 i := rfl
+@[simp] lemma stdTriangle_v (h : ℝ) : (stdTriangle h).v = ![![0, 0, h], ![1, 0, h], ![0, 1, h]] :=
+  rfl
+
 /-- Every point of `stdTriangle h` lies in the plane `x₂ = h`. -/
 lemma stdTriangle_coord_two (h : ℝ) {x : R3} (hx : x ∈ (stdTriangle h).carrier) : x 2 = h := by
   simp only [Polygon.carrier, mem_iUnion] at hx
   obtain ⟨i, hi⟩ := hx
   obtain ⟨t, -, -, hx⟩ := mem_segment_coord hi
   have := hx 2
-  fin_cases i <;> simp [stdTriangle, Polygon.next] at this <;> linarith
+  have hv : ∀ j, (stdTriangle h).v j 2 = h := by intro j; fin_cases j <;> rfl
+  rw [hv, hv] at this; linarith
 
 /-- **An explicit simple polygon.** -/
 theorem stdTriangle_isSimple (h : ℝ) : (stdTriangle h).IsSimple := by
@@ -697,7 +705,7 @@ theorem stdTriangle_isSimple (h : ℝ) : (stdTriangle h).IsSimple := by
   · ext x
     simp only [mem_inter_iff]
     fin_cases i <;> fin_cases j <;> simp only [ne_eq, not_true_eq_false] at hij <;>
-      simp [Polygon.next, Polygon.edge, stdTriangle] <;>
+      simp [Polygon.edge] <;>
       (constructor
        · rintro ⟨h1, h2⟩
          obtain ⟨t, ht0, ht1, hx⟩ := mem_segment_coord h1
@@ -756,25 +764,31 @@ lemma skewSquare_edge (i : Fin 4) :
     skewSquare.edge i = segment ℝ (![![0, 0, 0], ![1, 0, 0], ![0, 1, 0], ![0, 1 / 2, 1]] i)
       (![![0, 0, 0], ![1, 0, 0], ![0, 1, 0], ![0, 1 / 2, 1]] (![1, 2, 3, 0] i)) := by
   simp only [Polygon.edge, skewSquare_next, skewSquare_v]
+  rfl
 
 set_option maxHeartbeats 1000000 in
 theorem skewSquare_isSimple : skewSquare.IsSimple := by
   refine ⟨?_, fun i j hij => ?_⟩
-  · intro i j hij
-    rw [skewSquare_v] at hij
-    fin_cases i <;> fin_cases j <;>
-      first
-      | rfl
-      | (exfalso
-         have h0 := congrFun hij 0
-         have h1 := congrFun hij 1
-         have h2 := congrFun hij 2
-         revert h0 h1 h2
-         norm_num)
+  · have hinj : Function.Injective
+        (![![0, 0, 0], ![1, 0, 0], ![0, 1, 0], ![0, 1 / 2, 1]] : Fin 4 → R3) := by
+      intro i j hij
+      fin_cases i <;> fin_cases j <;>
+        first
+        | rfl
+        | (exfalso
+           have h0 := congrFun hij 0
+           have h1 := congrFun hij 1
+           have h2 := congrFun hij 2
+           revert h0 h1 h2
+           simp only [Fin.reduceFinMk, Fin.isValue, Matrix.cons_val]
+           try norm_num)
+    rw [skewSquare_v]
+    exact hinj
   · have hv := skewSquare_v
     rw [skewSquare_edge, skewSquare_edge, skewSquare_next, hv]
     ext x
     simp only [mem_inter_iff]
+    change Fin 4 at i j
     fin_cases i <;> fin_cases j <;> simp only [ne_eq, not_true_eq_false] at hij <;>
       simp (config := { decide := true }) <;>
       first

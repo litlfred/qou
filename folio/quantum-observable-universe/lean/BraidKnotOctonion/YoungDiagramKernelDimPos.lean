@@ -1,6 +1,7 @@
 import HeckeTemperleyLieb.YoungDiagramKernel
 import HeckeTemperleyLieb.YoungDiagramTransposeBridge
 import BraidKnotOctonion.SYTHookGNW
+import MathlibExt.ListSorted
 
 /-!
 # QOU.BraidsAndKnots.YoungDiagramKernelDimPos — `sytDim` positivity via the HLF chain

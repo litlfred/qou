@@ -171,7 +171,7 @@ theorem reflEnd_pair_pow_ne_one {i j : B} (hij : i ≠ j) {m : ℕ} (hm : M i j 
     rw [← mul_pow, mul_inv_cancel₀ hω0, one_pow, sub_self]
   have hsq : (ω ^ k - 1) ^ 2 = 0 := by
     linear_combination 2 * ω ^ k * hx - hu_inv
-  have hωk : ω ^ k = 1 := sub_eq_zero.mp (pow_eq_zero hsq)
+  have hωk : ω ^ k = 1 := sub_eq_zero.mp (eq_zero_of_pow_eq_zero hsq)
   have hζ2k : ζ ^ (2 * k) = 1 := by
     rwa [hω_def, ← pow_mul] at hωk
   exact hζ.pow_ne_one_of_pos_of_lt (by omega) (by omega) hζ2k

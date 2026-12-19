@@ -112,7 +112,7 @@ theorem leftTraceInv_R (q : F) (hq : IsUnit q) (x x' : Fin 2) :
   have h := Ring.mul_inverse_cancel q hq
   have hii : Ring.inverse (Ring.inverse q) = q := by
     have h' : Ring.inverse q * q = 1 := by rw [mul_comm]; exact h
-    have hu : IsUnit (Ring.inverse q) := isUnit_of_mul_eq_one _ q h'
+    have hu : IsUnit (Ring.inverse q) := IsUnit.of_mul_eq_one q h'
     calc Ring.inverse (Ring.inverse q) = Ring.inverse (Ring.inverse q) * (Ring.inverse q * q) := by
           rw [h', mul_one]
       _ = q := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hu, one_mul]

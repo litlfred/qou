@@ -8,6 +8,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import MathlibExt.PermInvApply
 
 /-!
 # Categorical mass at `q = 1`, and the cut-based energy-to-mass reading of the `n`–`p` cell

@@ -71,13 +71,12 @@ theorem integral_weight (a b : ℝ) :
       ((x - a) * (b - x)) x := by
     intro x
     have h3 : HasDerivAt (fun y : ℝ => y ^ 3) (3 * x ^ 2) x := by
-      simpa using (hasDerivAt_id x).pow 3
+      simpa using hasDerivAt_pow 3 x
     have h2 : HasDerivAt (fun y : ℝ => y ^ 2) (2 * x) x := by
-      simpa using (hasDerivAt_id x).pow 2
+      simpa using hasDerivAt_pow 2 x
     have h := ((h3.neg.div_const 3).add ((h2.const_mul (a + b)).div_const 2)).sub
       ((hasDerivAt_id x).const_mul (a * b))
-    convert h using 1
-    ring
+    convert h using 1 <;> first | rfl | ring
   have hcont : Continuous fun x : ℝ => (x - a) * (b - x) := by fun_prop
   rw [integral_eq_sub_of_hasDerivAt (fun x _ => hG x) (hcont.intervalIntegrable a b)]
   ring
@@ -109,24 +108,21 @@ theorem integral_eq_trapezoid_sub {f f' f'' : ℝ → ℝ} {a b : ℝ}
       simpa using (hasDerivAt_id x).const_sub b
     have hw : HasDerivAt (fun y : ℝ => (y - a) * (b - y)) (a + b - 2 * x) x := by
       have := hxa.mul hbx
-      convert this using 1
-      ring
+      convert this using 1 <;> first | rfl | ring
     have hw' : HasDerivAt (fun y : ℝ => a + b - 2 * y) (-2) x := by
       have := ((hasDerivAt_id x).const_mul (2:ℝ)).const_sub (a + b)
-      convert this using 1
-      ring
+      convert this using 1 <;> first | rfl | ring
     have := (hw.mul (hf' x hx)).sub (hw'.mul (hf x hx))
-    convert this using 1
-    ring
+    convert this using 1 <;> first | rfl | ring
   have hint : IntervalIntegrable
       (fun x => (x - a) * (b - x) * f'' x + 2 * f x) volume a b := by
     refine IntervalIntegrable.add ?_ ?_
     · exact (hwcont.mul hcont).intervalIntegrable
     · exact (continuousOn_const.mul hfcont).intervalIntegrable
   have hftc := integral_eq_sub_of_hasDerivAt hF hint
-  rw [integral_add ((hwcont.mul hcont).intervalIntegrable)
+  erw [integral_add ((hwcont.mul hcont).intervalIntegrable)
     ((continuousOn_const.mul hfcont).intervalIntegrable)] at hftc
-  rw [intervalIntegral.integral_const_mul] at hftc
+  erw [intervalIntegral.integral_const_mul] at hftc
   -- `w` vanishes at both ends, so the boundary term is `(b−a)·(f a + f b)`;
   -- `linear_combination` does that simplification and the rearrangement at once.
   linear_combination hftc / 2
@@ -186,18 +182,15 @@ theorem hasDerivAt_log_two_sin {x : ℝ} (hx : Real.sin x ≠ 0) :
   have hne : (2 : ℝ) * Real.sin x ≠ 0 := by
     simpa using mul_ne_zero (two_ne_zero) hx
   have := hg.log hne
-  convert this using 1
-  field_simp
+  convert this using 1 <;> first | rfl | field_simp
 
 /-- `(cos/sin)′ = −1/sin²` on `(0, π)` — the second derivative of `log(2 sin)`. -/
 theorem hasDerivAt_cos_div_sin {x : ℝ} (hx : Real.sin x ≠ 0) :
     HasDerivAt (fun y : ℝ => Real.cos y / Real.sin y)
       (-(1 / Real.sin x ^ 2)) x := by
   have := (Real.hasDerivAt_cos x).div (Real.hasDerivAt_sin x) hx
-  convert this using 1
   have hpyth := Real.sin_sq_add_cos_sq x
-  field_simp
-  nlinarith [hpyth]
+  convert this using 1 <;> first | rfl | (field_simp; nlinarith [hpyth])
 
 /-- **The trapezoid bound for `log(2 sin)`.**
 
@@ -225,7 +218,7 @@ theorem abs_trapezoid_sub_integral_log_two_sin_le {a b M : ℝ}
   · intro x hx
     have hs : 0 < Real.sin x := hmem x hx
     exact (continuousWithinAt_const.div
-      ((Real.continuous_sin.continuousWithinAt).pow 2) (by positivity)).neg
+      ((Real.continuous_sin.continuousWithinAt).pow 2) (pow_ne_zero 2 hs.ne')).neg
   · intro x hx
     have hs : 0 < Real.sin x := hmem x hx
     have : (0 : ℝ) < 1 / Real.sin x ^ 2 := by positivity

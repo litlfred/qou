@@ -1,4 +1,5 @@
 import BraidKnotOctonion.SYTBetaGapVandermonde
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.QHookVandermonde — the q-hook product against a genuine Vandermonde

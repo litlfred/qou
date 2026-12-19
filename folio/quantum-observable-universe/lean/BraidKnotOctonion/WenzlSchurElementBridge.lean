@@ -2,6 +2,7 @@ import HeckeTemperleyLieb.WenzlSchurElement
 import HeckeTemperleyLieb.WenzlWeightVanishing
 import BraidKnotOctonion.ColLenRowLensBridge
 import BraidKnotOctonion.SYTHookFormulaBetaProd
+import MathlibExt.ListSorted
 
 /-!
 # Carrier bridge: List `schurElement` ↔ YoungDiagram `schurPrincipal`

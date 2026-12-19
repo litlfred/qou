@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.FinCases
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # `sl₂`-modules over a commutative ring: the modules `V(n)` and their tensor products

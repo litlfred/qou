@@ -1,5 +1,6 @@
 import BraidKnotOctonion.SchenstedStandardCount
 import MathlibExt.SchenstedRecordingIndex
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SchenstedRecordingTrunc — rebuilding a recording tableau from its positions

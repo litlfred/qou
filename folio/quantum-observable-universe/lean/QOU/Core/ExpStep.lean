@@ -6,6 +6,7 @@ import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.RingTheory.DividedPowers.RatAlgebra
 import Mathlib.Data.Rat.Floor
 import Mathlib.RingTheory.Ideal.Span
+import MathlibExt.RangeEqIco
 
 /-!
 # QOU.Core.ExpStep — the exponential as one adelic step over `ℚ`
@@ -202,13 +203,13 @@ theorem sum_Ico_absTerm_le (x : ℚ) {n m : ℕ} (hnm : n ≤ m) :
   · push_neg at hn
     rcases le_total m N with hmN | hNm
     · calc ∑ k ∈ Ico n m, absTerm x k ≤ ∑ k ∈ range N, absTerm x k := by
-            rw [Finset.range_eq_Ico]
+            rw [Finset.range_eq_Ico_fun]
             exact Finset.sum_le_sum_of_subset_of_nonneg
               (Finset.Ico_subset_Ico (Nat.zero_le _) hmN) (fun k _ _ => h0 k)
         _ ≤ _ := by linarith [h0 N]
     · rw [← Finset.sum_Ico_consecutive _ hn.le hNm]
       have h1 : ∑ k ∈ Ico n N, absTerm x k ≤ ∑ k ∈ range N, absTerm x k := by
-        rw [Finset.range_eq_Ico]
+        rw [Finset.range_eq_Ico_fun]
         exact Finset.sum_le_sum_of_subset_of_nonneg
           (Finset.Ico_subset_Ico (Nat.zero_le _) le_rfl) (fun k _ _ => h0 k)
       have h2 := sum_Ico_le_two_mul_of_halving h0 hh hNm

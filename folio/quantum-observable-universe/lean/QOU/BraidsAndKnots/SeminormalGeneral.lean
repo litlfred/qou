@@ -558,6 +558,9 @@ theorem gen_vec {i j : Fin n} (hij : (j : ℕ) = i + 1) (T : SYT μ n) :
     simp only [vec, Pi.add_apply, Pi.smul_apply, smul_eq_mul, if_true, e2]
     have hTT' : (⟨_, hsT⟩ : SYT μ n) ≠ T := e2 ▸ hTT
     simp only [hTT', if_false, hr, neg_neg, mul_zero, zero_add]
+    split_ifs with hc
+    · exact absurd hc hTT'
+    · simp
   · have h1 : ∀ h : IsStd μ n (T'.1 ∘ Equiv.swap i j), vec R T ⟨_, h⟩ = 0 := by
       intro h
       simp only [vec]

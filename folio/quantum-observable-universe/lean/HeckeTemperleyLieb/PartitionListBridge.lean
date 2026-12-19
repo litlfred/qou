@@ -1,6 +1,7 @@
-import Mathlib.Combinatorics.Enumerative.Partition
+import Mathlib.Combinatorics.Enumerative.Partition.Basic
 import Mathlib.Data.Multiset.Sort
 import Mathlib.Data.List.Sort
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.PartitionListBridge — `Nat.Partition n` ↔ the weakly-decreasing `List ℕ` model

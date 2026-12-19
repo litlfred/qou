@@ -1,5 +1,6 @@
 import BraidKnotOctonion.KeystoneModularTwist
 import HeckeTemperleyLieb.HookSumComplete
+import MathlibExt.ListSorted
 
 /-!
 # QOU.MathlibExt.ContentSumNStatistic — `contentSum λ = n(λ') − n(λ)`

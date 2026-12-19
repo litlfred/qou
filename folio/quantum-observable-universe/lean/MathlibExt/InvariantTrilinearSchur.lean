@@ -52,7 +52,7 @@ theorem invariant_functional_eq_zero {W : Type*} [AddCommGroup W] [Module R W]
 noncomputable def triFunctional {V₁ V₂ V₃ : Type*} [AddCommGroup V₁] [Module R V₁]
     [AddCommGroup V₂] [Module R V₂] [AddCommGroup V₃] [Module R V₃]
     (T : V₁ →ₗ[R] V₂ →ₗ[R] V₃ →ₗ[R] R) : V₁ ⊗[R] (V₂ ⊗[R] V₃) →ₗ[R] R :=
-  TensorProduct.lift ((TensorProduct.uncurry R V₂ V₃ R) ∘ₗ T)
+  TensorProduct.lift ((TensorProduct.uncurry (RingHom.id R) V₂ V₃ R) ∘ₗ T)
 
 theorem triFunctional_tmul {V₁ V₂ V₃ : Type*} [AddCommGroup V₁] [Module R V₁]
     [AddCommGroup V₂] [Module R V₂] [AddCommGroup V₃] [Module R V₃]

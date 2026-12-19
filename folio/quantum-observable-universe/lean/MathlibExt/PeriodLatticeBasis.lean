@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Tactic
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # The Faddeev quasi-period lattice `⟨ib, i/b⟩` is non-degenerate iff `b² ∉ ℝ`

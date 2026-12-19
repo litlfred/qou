@@ -144,7 +144,7 @@ theorem val_add (x y : Habiro R) (N : ℕ) :
 /-- Polynomials as constant threads. -/
 noncomputable def ofPoly : R[X] →+* Habiro R :=
   RingHom.codRestrict (Pi.ringHom fun N => Ideal.Quotient.mk (level R N)) (Habiro R)
-    (fun p N M h => by simp only [Pi.ringHom_apply, Ideal.Quotient.factor_mk])
+    (fun p N M h => Ideal.Quotient.factor_mk _ _)
 
 @[simp] theorem ofPoly_apply (p : R[X]) (N : ℕ) :
     ((ofPoly p : Habiro R) : ∀ N, R[X] ⧸ level R N) N = Ideal.Quotient.mk (level R N) p :=
@@ -185,7 +185,7 @@ theorem q_mul_qInv : (q : Habiro R) * qInv = 1 := by
   apply Subtype.ext; funext N
   exact mk_X_mul_qInvPoly N
 
-theorem isUnit_q : IsUnit (q : Habiro R) := isUnit_of_mul_eq_one _ _ q_mul_qInv
+theorem isUnit_q : IsUnit (q : Habiro R) := IsUnit.of_mul_eq_one _ q_mul_qInv
 
 /-! ### Cyclotomic series -/
 

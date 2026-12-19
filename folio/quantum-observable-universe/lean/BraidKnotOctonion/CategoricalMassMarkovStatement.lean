@@ -3,6 +3,7 @@ import BraidKnotOctonion.HeckeWedderburnAnyChar
 import BraidKnotOctonion.SchenstedPartitionShape
 import BraidKnotOctonion.WenzlSchurElementBridge
 import HeckeTemperleyLieb.SytRowSuperstandard
+import MathlibExt.ListSorted
 
 /-!
 # `prop:categorical-mass-markov` — the claims that make the mass definition sensible

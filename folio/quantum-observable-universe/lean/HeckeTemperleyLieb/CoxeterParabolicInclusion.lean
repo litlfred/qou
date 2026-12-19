@@ -119,6 +119,7 @@ theorem iotaPar_mulStep {l : B} (hl : l ∈ J) (h : R)
       mul_simple_mem_parabolic cs J hl hw
     simp only [mulStep, iotaPar, descentRight, descentParabolic,
       dif_pos hw, dif_pos hstep]
+    congr
   · have hstep : ¬ (w * σ l ∈ parabolic cs J) := by
       rw [mul_simple_mem_parabolic_iff cs J hl]
       exact hw

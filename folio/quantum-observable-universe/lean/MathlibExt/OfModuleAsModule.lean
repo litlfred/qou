@@ -56,6 +56,14 @@ noncomputable def ofModuleAsModuleEquiv (M : Type*) [AddCommMonoid M]
       (RestrictScalars.addEquiv k (MonoidAlgebra k G) M))
     (fun r m => smul_ofModule_asModule M r m)
 
+/-- At this pin `Representation.asModule` gets its `AddCommGroup` instance only from an
+`AddCommGroup` on the carrier found through `[Ring k]`; for `ofModule M` the carrier is
+`RestrictScalars k k[G] M`, whose group structure is `M`'s. -/
+noncomputable instance addCommGroup_ofModule_asModule {k G : Type*} [Field k] [Group G] (M : Type*)
+    [AddCommGroup M] [Module (MonoidAlgebra k G) M] :
+    AddCommGroup (ofModule (k := k) (G := G) M).asModule :=
+  inferInstanceAs <| AddCommGroup M
+
 /-- **Simplicity transfers across the round-trip.**
 
 If `M` is a simple `k[G]`-module then so is `(ofModule M).asModule` — which is the form every

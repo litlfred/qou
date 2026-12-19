@@ -52,14 +52,15 @@ theorem det_add_smul_vecMulVec (A : Matrix n n R) (b : n → R) (δ : R) :
     simp [hc, vecMulVec_apply, mul_comm, mul_left_comm, add_comm]
   have hdet : det (A + δ • vecMulVec b b) = f ((fun j => c j • b) + (fun j => Aᵀ j)) := by
     rw [← det_transpose, hT]
+    rfl
   -- the term for a subset `s`
   have hterm : ∀ s : Finset n,
       f (s.piecewise (fun j => c j • b) (fun j => Aᵀ j))
         = (∏ i ∈ s, c i) • f (s.piecewise (fun _ => b) (fun j => Aᵀ j)) := by
     intro s
     have := f.map_piecewise_smul c (s.piecewise (fun _ => b) (fun j => Aᵀ j)) s
-    convert this using 2
-    ext i
+    refine Eq.trans (congrArg (⇑f) ?_) this
+    funext i
     by_cases hi : i ∈ s <;> simp [hi]
   have hbig : ∀ s : Finset n, 2 ≤ s.card →
       f (s.piecewise (fun j => c j • b) (fun j => Aᵀ j)) = 0 := by

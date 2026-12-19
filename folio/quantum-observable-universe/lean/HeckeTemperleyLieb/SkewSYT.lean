@@ -4,6 +4,7 @@ import Mathlib.Data.List.Basic
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic
 import MathlibExt.Core
+import MathlibExt.ListSorted
 
 /-!
 # Skew Standard Young Tableaux and the Young Lattice
@@ -508,10 +509,11 @@ theorem skewCorners_nonempty_proved (lam μ : Partition)
   -- maximal row occurring in the skew diagram
   have hRne : ((skewCells lam μ).image Cell.row).Nonempty := hSne.image _
   set R := ((skewCells lam μ).image Cell.row).max' hRne with hR
+  clear_value R
   -- maximal column among the row-R cells
   have hTne : ((skewCells lam μ).filter fun d => d.row = R).Nonempty := by
     obtain ⟨cR, hcR, hcRrow⟩ := Finset.mem_image.mp (Finset.max'_mem _ hRne)
-    exact ⟨cR, Finset.mem_filter.mpr ⟨hcR, hcRrow⟩⟩
+    exact ⟨cR, Finset.mem_filter.mpr ⟨hcR, hcRrow.trans hR.symm⟩⟩
   have hCne : (((skewCells lam μ).filter fun d => d.row = R).image
       Cell.col).Nonempty := hTne.image _
   obtain ⟨c, hcT, hccol⟩ := Finset.mem_image.mp (Finset.max'_mem _ hCne)
@@ -526,14 +528,14 @@ theorem skewCorners_nonempty_proved (lam μ : Partition)
     have hmemT : (⟨c.row, c.col + 1⟩ : Cell) ∈
         (skewCells lam μ).filter fun d => d.row = R :=
       Finset.mem_filter.mpr ⟨hmem, hcrow⟩
-    have hle : c.col + 1 ≤ (((skewCells lam μ).filter
-        fun d => d.row = R).image Cell.col).max' hCne :=
-      Finset.le_max' _ _ (Finset.mem_image_of_mem Cell.col hmemT)
-    omega
+    have hle := Finset.le_max' _ _ (Finset.mem_image_of_mem Cell.col hmemT)
+    rw [← hccol] at hle
+    exact absurd hle (by simp)
   · -- a below neighbour in lam/μ would beat the row maximum
     intro hmem
-    have hle : c.row + 1 ≤ R :=
-      Finset.le_max' _ _ (Finset.mem_image_of_mem Cell.row hmem)
+    have hle : c.row + 1 ≤ R := by
+      rw [hR]
+      exact Finset.le_max' _ (c.row + 1) (Finset.mem_image_of_mem Cell.row hmem)
     omega
 
 /-- **Removing the witnessed row preserves containment — proved.**

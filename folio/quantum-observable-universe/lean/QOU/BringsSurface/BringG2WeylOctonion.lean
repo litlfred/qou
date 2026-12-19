@@ -2,6 +2,7 @@ import BraidKnotOctonion.OctonionDerivations
 import QOU.BringsSurface.BringResolventWeyl
 import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.GroupTheory.Perm.Closure
+import MathlibExt.PermInvApply
 
 /-!
 # `QOU.BringsSurface.BringG2WeylOctonion` — `W(G₂)` inside the octonion `G₂`, and what the Bring

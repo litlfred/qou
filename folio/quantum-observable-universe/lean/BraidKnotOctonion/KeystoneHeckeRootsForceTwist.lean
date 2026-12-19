@@ -1,4 +1,5 @@
 import BraidKnotOctonion.KeystoneModularTwist
+import MathlibExt.ListSorted
 
 /-!
 # The Hecke relation's two roots FORCE the twist on the 1-dimensional blocks

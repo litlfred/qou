@@ -1,4 +1,5 @@
 import MathlibExt.Sl2HighestWeight
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.Data.Nat.Choose.Sum

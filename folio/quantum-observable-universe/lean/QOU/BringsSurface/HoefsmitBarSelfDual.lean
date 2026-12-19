@@ -4,6 +4,7 @@ import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
+import MathlibExt.PermInvApply
 
 /-!
 # Bar self-duality of the Hoefsmit seminormal generators of `H₄(q)`

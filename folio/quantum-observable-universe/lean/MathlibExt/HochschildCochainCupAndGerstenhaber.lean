@@ -873,7 +873,6 @@ private theorem evalNat_coface_cup_high {R A : Type*} [CommRing R] [Ring A] [Alg
     · unfold evalNat
       congr 1
       funext k
-      dsimp only
       have hk : k.val < p := k.isLt
       exact prodStream_of_lt (p + j.val - 1) y (by omega)
     · unfold evalNat
@@ -988,7 +987,6 @@ theorem hochschildCoboundary_cup (R A : Type*) [CommRing R] [Ring A] [Algebra R 
     simp only [Nat.add_zero]
     congr 2
     funext t
-    dsimp only
     congr 1
     omega
   rw [hp1, hq0]
@@ -1460,6 +1458,9 @@ def braceInsert (R A : Type*) [CommRing R] [Ring A] [Algebra R A]
             Function.update (braceTuple m n i 0 x) i (g2 (subBlockTuple n i x)) := by
           funext k; simp only [braceTuple, Function.update_apply, Fin.ext_iff]
           split_ifs <;> first | rfl | omega
+        show f (braceTuple m n i (g1 (subBlockTuple n i x) + g2 (subBlockTuple n i x)) x) =
+          f (braceTuple m n i (g1 (subBlockTuple n i x)) x) +
+          f (braceTuple m n i (g2 (subBlockTuple n i x)) x)
         rw [h1, h2, h3, f.map_update_add]
       map_smul' := fun r g => by
         ext x
@@ -1473,6 +1474,8 @@ def braceInsert (R A : Type*) [CommRing R] [Ring A] [Algebra R A]
             Function.update (braceTuple m n i 0 x) i (g (subBlockTuple n i x)) := by
           funext k; simp only [braceTuple, Function.update_apply, Fin.ext_iff]
           split_ifs <;> first | rfl | omega
+        show f (braceTuple m n i (r • g (subBlockTuple n i x)) x) =
+          r • f (braceTuple m n i (g (subBlockTuple n i x)) x)
         rw [h1, h2, f.map_update_smul] }
   map_add' _ _ := by ext; rfl
   map_smul' _ _ := by ext; rfl
@@ -1525,7 +1528,6 @@ private theorem evalNat_braceInsert_nested {R A : Type*} [CommRing R] [Ring A] [
       · rw [braceStream_of_eq (i.val + k.val) p _ y (by omega), braceStream_of_eq k.val p _ _ heq]
         congr 1
         funext t
-        dsimp only
         congr 1
         omega
       · rw [braceStream_of_gt (i.val + k.val) p _ y (by omega),
@@ -2119,7 +2121,6 @@ theorem hochschildCoboundary_eq_neg_bracket_mul (R A : Type*) [CommRing R] [Ring
     rw [braceStream_of_lt 1 m _ y (by omega), braceStream_of_eq 1 m _ y rfl]
     congr 2
     funext l
-    dsimp only
     congr 1
     omega
   rw [hμ0, hμ1]
@@ -2946,7 +2947,6 @@ theorem coboundaries_gerstenhaber_cocycles_mem {R A : Type*} [CommRing R] [Ring 
         hg, map_zero, evalNat_smul, zero_add,
         smul_smul, ← pow_add]
       rw [show n + n = 2 * n by omega, neg_one_pow_even_mul, one_smul]
-      rfl
     rwa [heq] at hmem
 
 /-- Right coboundary ideal property for Gerstenhaber bracket: `[Z^{m+1}, B^{n+1}]_G ⊆ B^{m+n+1}`.
@@ -3200,7 +3200,6 @@ theorem mem_hochschildCocycles_zero_iff (R A : Type*) [CommRing R] [Ring A] [Alg
   constructor
   · intro hf x
     have hx := congrArg (fun D => cochain1Equiv R A D x) hf
-    dsimp only at hx
     rw [map_zero, LinearMap.zero_apply, cochain1Equiv_coboundary_zero, sub_eq_zero] at hx
     exact hx
   · intro hcenter
@@ -3405,14 +3404,13 @@ theorem map_hochschildCocycles_one_eq_bimoduleDer
       | 0 => a
       | _ => b
     have hab := congrArg (fun φ => evalNat φ z) hf
-    dsimp only at hab
     rw [evalNat_zero, evalNat_coboundary_one] at hab
     dsimp only [z] at hab
     calc
       cochain1Equiv R A f (a * b)
         = cochain1Equiv R A f (a * b) +
             (a * cochain1Equiv R A f b - cochain1Equiv R A f (a * b) +
-              cochain1Equiv R A f a * b) := by rw [hab, add_zero]
+              cochain1Equiv R A f a * b) := by erw [hab, add_zero]
       _ = cochain1Equiv R A f a * b + a * cochain1Equiv R A f b := by abel
   · intro D hD
     refine ⟨(cochain1Equiv R A).symm D, ?_, (cochain1Equiv R A).apply_symm_apply D⟩
@@ -3691,7 +3689,6 @@ theorem starMul_assoc_iff_cocycle2 (R A : Type*) [CommRing R] [Ring A] [Algebra 
         | 1 => v.1
         | _ => w.1
       have hy := congrArg (fun φ => evalNat φ y) hc
-      dsimp only at hy
       rw [evalNat_zero, evalNat_coboundary_two] at hy
       dsimp only [y] at hy
       -- `hy : u.1 * c(v.1, w.1) - c(u.1 * v.1, w.1) + c(u.1, v.1 * w.1) - c(u.1, v.1) * w.1 = 0`
@@ -3705,7 +3702,7 @@ theorem starMul_assoc_iff_cocycle2 (R A : Type*) [CommRing R] [Ring A] [Algebra 
             (u.1 * c (fun i => if i.val = 0 then v.1 else w.1) -
               c (fun i => if i.val = 0 then u.1 * v.1 else w.1) +
               c (fun i => if i.val = 0 then u.1 else v.1 * w.1) -
-              c (fun i => if i.val = 0 then u.1 else v.1) * w.1) := by rw [hy, add_zero]
+              c (fun i => if i.val = 0 then u.1 else v.1) * w.1) := by erw [hy, add_zero]
         _ = u.1 * (v.1 * w.2 + v.2 * w.1 +
               c (fun i => if i.val = 0 then v.1 else w.1)) + u.2 * (v.1 * w.1) +
             c (fun i => if i.val = 0 then u.1 else v.1 * w.1) := by noncomm_ring
@@ -3765,7 +3762,6 @@ theorem starMul_gaugeEquiv_iff_coboundary2 (R A : Type*) [CommRing R] [Ring A] [
         | 0 => x.1
         | _ => y.1
       have hz := congrArg (fun ψ => evalNat ψ z) hdiff
-      dsimp only at hz
       rw [evalNat_sub, evalNat_coboundary_one] at hz
       have hc_pair : ∀ (w : HochschildCochain R A 2),
           evalNat w z = w (fun i => if i.val = 0 then x.1 else y.1) := by

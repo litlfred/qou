@@ -191,7 +191,7 @@ theorem sign_mirror_iff_rev {q : K} (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
     (f : Fin n → Fin n → K) :
     IsSignState q f ↔ IsSignState (Ring.inverse q) (fun k l => f (Fin.rev k) (Fin.rev l)) := by
   have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
-  have hq' : IsUnit (Ring.inverse q) := isUnit_of_mul_eq_one_right _ _ h1
+  have hq' : IsUnit (Ring.inverse q) := IsUnit.of_mul_eq_one_right _ h1
   have h2' : IsUnit (Ring.inverse q ^ 2 + 1) := by
     have : (q ^ 2 + 1) * Ring.inverse q ^ 2 = Ring.inverse q ^ 2 + 1 := by
       linear_combination (Ring.inverse q * q + 1) * h1

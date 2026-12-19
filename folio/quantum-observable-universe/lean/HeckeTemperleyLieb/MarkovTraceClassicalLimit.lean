@@ -8,6 +8,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Group
 import Mathlib.Tactic.LinearCombination
 import Mathlib.SetTheory.Cardinal.Finite
+import MathlibExt.PermInvApply
 
 /-!
 # The Markov trace at `q = 1` counts bits: `𝔪 = 2^{components}`

@@ -3,6 +3,7 @@ import QOU.Transcendental.MathlibExt.PathLebesgue
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Data.Prod.Lex
 import QOU.Core.KZConfRegionsOrder
+import MathlibExt.PermInvApply
 
 /-!
 # Star-shaped regions of `Conf_{m+1}(ℂ)` around the half-turns

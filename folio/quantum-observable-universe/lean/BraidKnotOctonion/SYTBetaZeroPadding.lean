@@ -1,4 +1,5 @@
 import BraidKnotOctonion.SYTHookFormulaBetaProdMonoid
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SYTBetaZeroPadding — padding a partition with empty rows

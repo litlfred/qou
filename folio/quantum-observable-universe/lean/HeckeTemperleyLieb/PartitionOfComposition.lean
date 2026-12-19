@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.PartitionLex
 import Mathlib.Data.List.Sort
+import MathlibExt.ListSorted
 
 /-!
 # A composition as a Young diagram, and its column lengths as a part count

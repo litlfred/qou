@@ -206,9 +206,8 @@ theorem sign_closurePerm (w : BraidWord n) :
   | nil => simp
   | cons c w ih =>
       rw [closurePerm_cons, map_mul, ih, crossingSwap,
-          Equiv.Perm.sign_swap (loIdx_ne_hiIdx c.gen), List.length_cons,
-          pow_succ]
-      exact (mul_comm _ _)
+          Equiv.Perm.sign_swap (loIdx_ne_hiIdx c.gen), List.length_cons]
+      exact (pow_succ' _ _).symm
 
 /-- The crossing count and the cycle data agree in parity — the sign identity
 read through `Equiv.Perm.sign_of_cycleType`. Since `cycleType.sum` is the
@@ -218,7 +217,8 @@ theorem length_parity_cycleType (w : BraidWord n) :
     (-1 : ℤˣ) ^ w.length
       = (-1) ^ ((closurePerm w).cycleType.sum
           + (closurePerm w).cycleType.card) := by
-  rw [← sign_closurePerm, Equiv.Perm.sign_of_cycleType]
+  rw [← sign_closurePerm]
+  exact Equiv.Perm.sign_of_cycleType _
 
 /-- **The writhe has the parity of the crossing count** — each crossing
 contributes `±1`, and both are odd. -/
@@ -238,8 +238,8 @@ private theorem neg_one_pow_parity {a b : ℕ} (h : (-1 : ℤˣ) ^ a = (-1) ^ b)
     a % 2 = b % 2 := by
   rcases Nat.even_or_odd a with ha | ha <;> rcases Nat.even_or_odd b with hb | hb
   · rw [Nat.even_iff.mp ha, Nat.even_iff.mp hb]
-  · rw [ha.neg_one_pow, hb.neg_one_pow] at h; exact absurd h (by decide)
-  · rw [ha.neg_one_pow, hb.neg_one_pow] at h; exact absurd h (by decide)
+  · exact absurd (ha.neg_one_pow.symm.trans (h.trans hb.neg_one_pow)) (by decide)
+  · exact absurd (ha.neg_one_pow.symm.trans (h.trans hb.neg_one_pow)) (by decide)
   · rw [Nat.odd_iff.mp ha, Nat.odd_iff.mp hb]
 
 /-- **The writhe's parity is fixed by the closure permutation's cycle data.**

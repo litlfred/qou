@@ -112,7 +112,7 @@ theorem mapDomain_avgProj (u : G ≃+ G) (hu : ∀ κ, κ ∈ K ↔ u κ ∈ K) 
   unfold avgProj
   rw [map_smul, map_sum]
   congr 1
-  simp only [mapDomainAlgHom_apply, Finsupp.mapDomain_single]
+  simp only [mapDomainAlgHom_apply, AddMonoidAlgebra.mapDomain_single]
   refine Finset.sum_nbij' (fun a => u a) (fun a => u.symm a) ?_ ?_ ?_ ?_ ?_
   · intro a ha; exact (hu a).mp ha
   · intro a ha; rw [hu]; simpa using ha
@@ -135,7 +135,7 @@ theorem mapDomain_rho (hs : ∀ γ, n • s γ = γ) (hK : ∀ κ, κ ∈ K ↔ 
     rw [hK, smul_sub, ← map_nsmul, hs, hs, sub_self]
   unfold rho
   rw [map_mul, mapDomain_avgProj K u hu]
-  simp only [mapDomainAlgHom_apply, Finsupp.mapDomain_single]
+  simp only [mapDomainAlgHom_apply, AddMonoidAlgebra.mapDomain_single]
   change single (u (s γ)) (1 : ℚ) * avgProj K = _
   rw [show single (u (s γ)) (1 : ℚ) = single (s (u γ)) 1 * single (u (s γ) - s (u γ)) 1 by
       rw [single_mul_single, one_mul, add_sub_cancel],

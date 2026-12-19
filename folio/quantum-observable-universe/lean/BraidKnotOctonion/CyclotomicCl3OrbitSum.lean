@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic
+import MathlibExt.RangeEqIco
 
 /-!
 # General Cyclotomic Depth-3 Orbit Sum at Every `N`
@@ -104,7 +105,7 @@ theorem sum_cos_roots_Ico {K : Type*} [Field K] [CharZero K] {N : ℕ} (hN : 1 �
     {ζ : K} (hζ : IsPrimitiveRoot ζ N) (m : ℕ) :
     ∑ k ∈ Finset.Ico 1 N, algCos (ζ ^ (k * m)) = (if N ∣ m then (N : K) else 0) - 1 := by
   have h := sum_cos_roots hN hζ m
-  rw [Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (by omega)] at h
+  rw [Finset.range_eq_Ico_fun, Finset.sum_eq_sum_Ico_succ_bot (by omega)] at h
   have h0 : algCos (ζ ^ (0 * m)) = 1 := by
     unfold algCos
     simp

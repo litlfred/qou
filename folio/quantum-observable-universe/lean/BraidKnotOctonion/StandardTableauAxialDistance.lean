@@ -1,4 +1,5 @@
 import BraidKnotOctonion.StandardTableauSpectral
+import MathlibExt.ListSorted
 
 /-!
 # Axial distance: the first real prerequisite of the seminormal form

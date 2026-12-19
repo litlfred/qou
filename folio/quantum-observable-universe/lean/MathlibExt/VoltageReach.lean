@@ -1,4 +1,5 @@
 import MathlibExt.VoltageMonodromy
+import MathlibExt.PermInvApply
 
 /-!
 # `VoltageGraph` (reachability) — how holonomy changes under a move

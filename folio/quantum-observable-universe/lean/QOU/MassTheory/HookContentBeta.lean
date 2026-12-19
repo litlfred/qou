@@ -76,8 +76,8 @@ lemma lo_add_hi (B : Finset ℕ) {b : ℕ} (hb : b ∈ B) : lo B b + hi B b + 1 
 lemma sum_hi (B : Finset ℕ) (f : ℕ → ℚ) :
     ∑ b ∈ B, f (hi B b) = ∑ i ∈ range B.card, f i := by
   induction B using Finset.induction_on_max generalizing f with
-  | h0 => simp
-  | step a s ha ih =>
+  | empty => simp
+  | insert a s ha ih =>
     have hna : a ∉ s := fun h => lt_irrefl a (ha a h)
     rw [sum_insert hna, card_insert_of_notMem hna, sum_range_succ']
     have hia : hi (insert a s) a = 0 := by

@@ -593,7 +593,7 @@ theorem spinTLOp_adj_right (R : Type*) [CommRing R] (A : Rˣ) (n : ℕ)
   | m + 3 =>
       let i₀ : Fin (m + 1) := ⟨i.val, by omega⟩
       have hi_eq : i = i₀.castSucc := Fin.ext rfl
-      have hj_eq : (⟨i.val + 1, hi⟩ : Fin (m + 2)) = i₀.succ := Fin.ext rfl
+      have hj_eq : (⟨i.val + 1, hi⟩ : Fin (m + 3 - 1)) = i₀.succ := Fin.ext rfl
       rw [hj_eq, hi_eq]
       change (((cupSpin R A (m + 1) i₀.castSucc).comp (capSpin R A (m + 1) i₀.castSucc)).comp
         ((cupSpin R A (m + 1) i₀.succ).comp (capSpin R A (m + 1) i₀.succ))).comp
@@ -621,7 +621,7 @@ theorem spinTLOp_adj_left (R : Type*) [CommRing R] (A : Rˣ) (n : ℕ)
   | m + 3 =>
       let i₀ : Fin (m + 1) := ⟨i.val, by omega⟩
       have hi_eq : i = i₀.castSucc := Fin.ext rfl
-      have hj_eq : (⟨i.val + 1, hi⟩ : Fin (m + 2)) = i₀.succ := Fin.ext rfl
+      have hj_eq : (⟨i.val + 1, hi⟩ : Fin (m + 3 - 1)) = i₀.succ := Fin.ext rfl
       rw [hj_eq, hi_eq]
       change (((cupSpin R A (m + 1) i₀.succ).comp (capSpin R A (m + 1) i₀.succ)).comp
         ((cupSpin R A (m + 1) i₀.castSucc).comp (capSpin R A (m + 1) i₀.castSucc))).comp
@@ -1371,7 +1371,10 @@ theorem embEnd_evalWord (R : Type*) [CommRing R] (A : Rˣ) (k : ℕ)
       cases b <;>
         simp only [spinCross, ↓reduceIte, Bool.false_eq_true, spinCrossPos, spinCrossNeg,
           ← embEnd_spinTLOp] <;>
-        (ext ψ w; simp [embEnd])
+        (ext ψ w
+         have h := congrArg (fun f => f ψ w) (embEnd_spinTLOp R A k i)
+         simp [embEnd] at h ⊢
+         exact h)
 
 /-- Signed writhe of a crossing word (`+1` for `true`, `-1` for `false`). -/
 def wordWrithe {m : ℕ} : List (Fin m × Bool) → ℤ
@@ -1532,8 +1535,9 @@ theorem jonesClosedBraid_eq_of_equiv (R : Type*) [CommRing R] (A : Rˣ)
           evalWord R A (k + 2) (shiftWordRight w ++ [(⟨k, Nat.lt_succ_self k⟩, true)]) =
             embEnd R (k + 1) (evalWord R A (k + 1) w) *
               spinCrossPos R A (k + 2) ⟨k, Nat.lt_succ_self k⟩ := by
-        rw [evalWord_append R A (k + 2), ← embEnd_evalWord]
+        erw [evalWord_append R A (k + 2)]; rw [← embEnd_evalWord]
         simp only [evalWord, spinCross, ↓reduceIte, mul_one]
+        rfl
       change ((framingUnit R A ^ (-wordWrithe (shiftWordRight w ++
             [(⟨k, Nat.lt_succ_self k⟩, true)])) : Rˣ) : R) *
           spinQTrace R A (k + 2)
@@ -1562,8 +1566,9 @@ theorem jonesClosedBraid_eq_of_equiv (R : Type*) [CommRing R] (A : Rˣ)
           evalWord R A (k + 2) (shiftWordRight w ++ [(⟨k, Nat.lt_succ_self k⟩, false)]) =
             embEnd R (k + 1) (evalWord R A (k + 1) w) *
               spinCrossNeg R A (k + 2) ⟨k, Nat.lt_succ_self k⟩ := by
-        rw [evalWord_append R A (k + 2), ← embEnd_evalWord]
+        erw [evalWord_append R A (k + 2)]; rw [← embEnd_evalWord]
         simp only [evalWord, spinCross, Bool.false_eq_true, ↓reduceIte, mul_one]
+        rfl
       change ((framingUnit R A ^ (-wordWrithe (shiftWordRight w ++
             [(⟨k, Nat.lt_succ_self k⟩, false)])) : Rˣ) : R) *
           spinQTrace R A (k + 2)

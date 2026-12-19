@@ -1,4 +1,5 @@
 import BraidKnotOctonion.SchenstedRecordingOfSYT
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SchenstedSYTRoundTrip — the bridge is an inverse

@@ -1,4 +1,5 @@
 import QOU.StandardModel.HyperchargeSignIsBringOrientation
+import MathlibExt.PermInvApply
 
 /-!
 # Each strand is an elliptic quotient of Bring's surface

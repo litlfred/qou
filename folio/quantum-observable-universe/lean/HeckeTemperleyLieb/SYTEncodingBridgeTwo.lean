@@ -42,7 +42,7 @@ theorem entry_lt_row (T : StandardYoungTableau μ) :
       have hmid : (i, j + d + 1) ∈ μ := μ.up_left_mem (le_refl i) (by omega) h
       have h1 : T.entry i j < T.entry i (j + d + 1) := ih i j hmid
       have h2 : T.entry i (j + d + 1) < T.entry i (j + d + 1 + 1) :=
-        T.row_strict i (j + d + 1) (by convert h using 2)
+        T.row_strict i (j + d + 1) (by convert h using 2 <;> omega)
       have heq : j + (d + 1) + 1 = j + d + 1 + 1 := by omega
       rw [heq]
       exact lt_trans h1 h2
@@ -58,7 +58,7 @@ theorem entry_lt_col (T : StandardYoungTableau μ) :
       have hmid : (i + d + 1, j) ∈ μ := μ.up_left_mem (by omega) (le_refl j) h
       have h1 : T.entry i j < T.entry (i + d + 1) j := ih i j hmid
       have h2 : T.entry (i + d + 1) j < T.entry (i + d + 1 + 1) j :=
-        T.col_strict (i + d + 1) j (by convert h using 2)
+        T.col_strict (i + d + 1) j (by convert h using 2 <;> omega)
       have heq : i + (d + 1) + 1 = i + d + 1 + 1 := by omega
       rw [heq]
       exact lt_trans h1 h2
@@ -177,7 +177,7 @@ theorem toMathlibSYT_injective :
     · have h : shift T i j = shift T' i j := by
         have := congrArg
           (fun S : QOU.Mathlib.StandardYoungTableau μ => S.entry i j) hTT'
-        simpa [toMathlibSYT, QOU.Mathlib.StandardYoungTableau.entry] using this
+        exact this
       rw [shift_of_mem T hc, shift_of_mem T' hc] at h
       omega
     · rw [T.zero_off i j hc, T'.zero_off i j hc]

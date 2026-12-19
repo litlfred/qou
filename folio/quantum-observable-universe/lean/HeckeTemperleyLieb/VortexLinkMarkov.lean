@@ -112,7 +112,9 @@ lemma compSum_relabel (κ : Fin (n + 1) → K) (e : Equiv.Perm (Fin (n + 1)))
   rw [← Equiv.sum_comp e]
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [← Equiv.sum_comp e]
-  simp
+  refine Finset.sum_congr rfl fun y _ => ?_
+  simp only [Equiv.symm_apply_apply]
+  congr
 
 set_option linter.unnecessarySeqFocus false in
 lemma compSum_bump_zero (κ : Fin (n + 1) → K) (a b : Fin (n + 1)) (t : ℤ) (A B : K) :

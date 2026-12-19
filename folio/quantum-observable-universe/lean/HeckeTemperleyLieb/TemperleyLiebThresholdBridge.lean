@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.TemperleyLiebWordBlocks
+import MathlibExt.ListSorted
 
 /-!
 # Threshold domination gives pointwise domination — the bridge `NormalIdx` needed

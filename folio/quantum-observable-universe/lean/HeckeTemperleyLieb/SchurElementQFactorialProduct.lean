@@ -9,6 +9,7 @@ import HeckeTemperleyLieb.QHookDimensionDiagram
 import HeckeTemperleyLieb.WenzlWeightVanishing
 import MathlibExt.SymmetricGroupPoincare
 import Mathlib.Tactic.Ring
+import MathlibExt.ListSorted
 
 /-!
 # Schur-Element `↔` `q`-Factorial Product Connection over Commutative Rings (`qou-zwzd` / `B5d`)

@@ -1,4 +1,5 @@
 import MathlibExt.VoltagePeel
+import MathlibExt.PermInvApply
 
 /-!
 # `VoltageGraph` — the invariant of the genus-0 reduction
@@ -207,6 +208,7 @@ theorem good_of_compRel {e e' : E} {L : List (Tag × Lift G E)} (hL : s.Good e L
   · intro j d hd
     rw [List.countP_map]
     convert hcov j d (rt hee' hd) using 2
+    funext q; rfl
   · rw [List.map_map]
     have : (s.val ∘ fun q : Tag × Lift G E => (q.1, h⁻¹ • q.2)) =
         (MulAut.conj h⁻¹) ∘ s.val := by

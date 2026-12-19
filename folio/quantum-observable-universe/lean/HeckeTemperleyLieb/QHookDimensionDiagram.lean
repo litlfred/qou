@@ -3,6 +3,7 @@ import HeckeTemperleyLieb.QHookDimensionBalanced
 import HeckeTemperleyLieb.WenzlWeightVanishing
 import HeckeTemperleyLieb.RSKBurnsideTarget
 import Mathlib.Data.List.GetD
+import MathlibExt.ListSorted
 
 /-!
 # The list hook formula `QOU.Mass.dimQ` on Young diagrams

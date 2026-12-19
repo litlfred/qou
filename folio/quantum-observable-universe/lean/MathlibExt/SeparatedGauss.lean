@@ -72,7 +72,8 @@ theorem exists_int_scaling (U : MvPolynomial σ ℚ) :
     · rw [notMem_support_iff.mp hi, mul_zero]
       simp
   refine ⟨(b : ℤ), hb0,
-    Finsupp.mapRange (fun q : ℚ => (((b : ℤ) : ℚ) * q).num) (by simp) U, ?_⟩
+    AddMonoidAlgebra.ofCoeff
+      (Finsupp.mapRange (fun q : ℚ => (((b : ℤ) : ℚ) * q).num) (by simp) (AddMonoidAlgebra.coeff U)), ?_⟩
   ext i
   rw [coeff_map, coeff_C_mul]
   show ((((((b : ℤ) : ℚ) * U.coeff i).num) : ℤ) : ℚ) = ((b : ℤ) : ℚ) * U.coeff i
@@ -110,16 +111,18 @@ theorem exists_primitive_part (p : MvPolynomial σ ℤ) (hp : p ≠ 0) :
     ∃ q : MvPolynomial σ ℤ, C (intContent p) * q = p ∧
       ∀ n : ℤ, (∀ i, n ∣ q.coeff i) → IsUnit n := by
   have hc : intContent p ≠ 0 := intContent_ne_zero hp
-  refine ⟨Finsupp.mapRange (fun a : ℤ => a / intContent p) (by simp) p, ?_, ?_⟩
+  refine ⟨AddMonoidAlgebra.ofCoeff
+    (Finsupp.mapRange (fun a : ℤ => a / intContent p) (by simp) (AddMonoidAlgebra.coeff p)), ?_, ?_⟩
   · ext i
     rw [coeff_C_mul]
     show intContent p * (p.coeff i / intContent p) = p.coeff i
     exact Int.mul_ediv_cancel' (intContent_dvd_coeff p i)
   · intro n hn
     have hcoe : ∀ i, MvPolynomial.coeff i
-        (Finsupp.mapRange (fun a : ℤ => a / intContent p) (by simp) p :
+        (AddMonoidAlgebra.ofCoeff
+          (Finsupp.mapRange (fun a : ℤ => a / intContent p) (by simp) (AddMonoidAlgebra.coeff p)) :
             MvPolynomial σ ℤ) = p.coeff i / intContent p :=
-      fun i => Finsupp.mapRange_apply
+      fun i => Finsupp.mapRange_apply (hf := by simp)
     have hdvd : ∀ i, intContent p * n ∣ p.coeff i := by
       intro i
       obtain ⟨k, hk⟩ := hn i
@@ -134,7 +137,7 @@ theorem exists_primitive_part (p : MvPolynomial σ ℤ) (hp : p ≠ 0) :
       rw [mul_one]
       conv_lhs => rw [hk]
       ring
-    exact isUnit_of_mul_eq_one n k (mul_left_cancel₀ hc heq).symm
+    exact IsUnit.of_mul_eq_one k (mul_left_cancel₀ hc heq).symm
 
 /-- **A rational polynomial has a primitive integral scaling.** -/
 theorem exists_primitive_scaling (U : MvPolynomial σ ℚ) (hU : U ≠ 0) :
@@ -228,7 +231,8 @@ theorem exists_integral_separated_factors {τ : Type*}
     rcases Int.isUnit_iff.mp this with h1 | h1
     · exact_mod_cast h1
     · omega
-  refine ⟨l, U', Finsupp.mapRange (fun q : ℚ => (l⁻¹ * q).num) (by simp) V, hl, hU', ?_⟩
+  refine ⟨l, U', AddMonoidAlgebra.ofCoeff
+    (Finsupp.mapRange (fun q : ℚ => (l⁻¹ * q).num) (by simp) (AddMonoidAlgebra.coeff V)), hl, hU', ?_⟩
   ext j
   rw [coeff_map, coeff_C_mul]
   show ((((l⁻¹ * V.coeff j).num) : ℤ) : ℚ) = l⁻¹ * V.coeff j

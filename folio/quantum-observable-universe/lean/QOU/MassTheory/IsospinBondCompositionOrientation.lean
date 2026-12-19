@@ -287,7 +287,7 @@ theorem s2_bond_comm_ne_zero [IsDomain K] (q : Kˣ)
       _ = 0 := by rw [← ha, mul_zero]
   have hsub : (q : K) ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr h2
   rcases mul_eq_zero.mp hprod with h' | h'
-  · exact hsub (pow_eq_zero h')
+  · exact hsub (eq_zero_of_pow_eq_zero h')
   · exact h4 h'
 
 end Representation

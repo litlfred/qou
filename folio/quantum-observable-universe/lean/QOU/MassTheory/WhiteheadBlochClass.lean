@@ -32,7 +32,7 @@ def whiteheadClass (ζ : F) : PreBloch F := 4 • (QuotientAddGroup.mk (gen ζ) 
 
 /-- A square root of `−1` is a unit: `ζ · (−ζ) = 1`. -/
 theorem isUnit_of_sq_eq_neg_one {ζ : F} (h : ζ ^ 2 = -1) : IsUnit ζ :=
-  isUnit_of_mul_eq_one _ (-ζ) (by linear_combination -h)
+  IsUnit.of_mul_eq_one (-ζ) (by linear_combination -h)
 
 /-- If `ζ² = −1` then `4 · u(ζ) = 0` in `F^×` written additively. -/
 theorem four_nsmul_u {ζ : F} (h : ζ ^ 2 = -1) : (4 : ℕ) • u ζ = 0 := by

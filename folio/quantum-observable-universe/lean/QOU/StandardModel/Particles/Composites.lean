@@ -200,7 +200,7 @@ theorem deuteron_freeWord :
   refine ⟨by decide, by decide, ?_⟩
   unfold components
   rw [h]
-  simp [deuteron, Nucleus.A]
+  decide
 
 /-- The triton and the helion have the same free word and opposite weights. -/
 theorem triton_helion_mirror :

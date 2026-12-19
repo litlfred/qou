@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 
 /-!
 # An invertible Gram matrix makes a bilinear form nondegenerate on the span

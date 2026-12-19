@@ -1,4 +1,5 @@
 import BraidKnotOctonion.SchenstedRecordingTrunc
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SchenstedShapeOfPositions — the positions build the recording tableau's shape

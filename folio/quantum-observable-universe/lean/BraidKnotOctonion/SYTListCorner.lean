@@ -1,4 +1,5 @@
 import BraidKnotOctonion.SYTHookFormulaGeneral
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SYTListCorner — list-level corner-removal infrastructure for the GNW route

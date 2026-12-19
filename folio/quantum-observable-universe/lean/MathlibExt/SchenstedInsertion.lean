@@ -2,6 +2,7 @@ import Mathlib.Data.List.Sort
 import Mathlib.Data.Multiset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Abel
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SchenstedInsertion — Schensted row insertion (RSK foundation, brick 1)
@@ -219,7 +220,7 @@ theorem insertWord_totalCells (w : List ℕ) : totalCells (insertWord w) = w.len
       intro T
       rw [List.foldl_cons, ih (insert T a), insert_totalCells]
       simp only [List.length_cons]; omega
-  simpa using key w []
+  simpa [insertWord] using key w []
 
 /-! ## Brick 4 — content preservation: `P(w)` holds exactly the multiset of `w`'s letters -/
 
@@ -287,7 +288,7 @@ theorem insertWord_content (w : List ℕ) : content (insertWord w) = (↑w : Mul
       intro T
       rw [List.foldl_cons, ih (insert T a), insert_content]
       simp only [← Multiset.cons_coe, ← Multiset.singleton_add]; abel
-  simpa using key w []
+  simpa [insertWord] using key w []
 
 /-! ## Brick 5 — bumping monotonicity (toward column-strictness)
 

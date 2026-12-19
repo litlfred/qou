@@ -163,7 +163,7 @@ theorem gen_comm : ∀ (n : ℕ) (i j : Fin n), (j : ℕ) + 2 ≤ (i : ℕ) →
       exact H.leftCross_comm_whisker _ _ _
   | n + 1, ⟨i + 1, hi⟩, ⟨j + 1, hj⟩, h => by
       simp only [gen_succ]
-      rw [← whiskerLeft_comp, ← whiskerLeft_comp,
+      erw [← whiskerLeft_comp, ← whiskerLeft_comp,
         gen_comm n ⟨i, Nat.lt_of_succ_lt_succ hi⟩ ⟨j, Nat.lt_of_succ_lt_succ hj⟩ (by simp at h ⊢; omega)]
 
 /-- The structural map `X ⊗ (X ⊗ (X ⊗ P)) ⟶ (X ⊗ (X ⊗ X)) ⊗ P`. -/
@@ -208,7 +208,7 @@ theorem gen_braid : ∀ (n : ℕ) (i : Fin n) (hi : (i : ℕ) + 1 < n),
       exact H.leftCross_braid _
   | n + 1, ⟨i + 1, h⟩, hi => by
       simp only [gen_succ]
-      rw [← whiskerLeft_comp, ← whiskerLeft_comp, ← whiskerLeft_comp, ← whiskerLeft_comp,
+      erw [← whiskerLeft_comp, ← whiskerLeft_comp, ← whiskerLeft_comp, ← whiskerLeft_comp,
         gen_braid n ⟨i, Nat.lt_of_succ_lt_succ h⟩ (by simp at hi ⊢; omega)]
 
 /-- **The Hecke action.**  A Hecke crossing on `X` gives an `R`-algebra map
@@ -219,7 +219,7 @@ noncomputable def heckeAction (n : ℕ) : Hecke R q qi n →ₐ[R] End (tpow X (
     (fun i => by
       have := H.gen_quad n i
       unfold IsHeckeQuad at this
-      rw [End.mul_def, this, End.one_def])
+      rw [End.mul_def, this, End.one_def]; rfl)
     (fun i hi => by
       simp only [End.mul_def]
       exact H.gen_braid n i hi)
@@ -228,8 +228,8 @@ noncomputable def heckeAction (n : ℕ) : Hecke R q qi n →ₐ[R] End (tpow X (
       exact H.gen_comm n i j h)
 
 @[simp] theorem heckeAction_σ (n : ℕ) (i : Fin n) :
-    H.heckeAction n (Hecke.σ R q qi n i) = H.gen n i := by
-  simp [heckeAction]
+    H.heckeAction n (Hecke.σ R q qi n i) = H.gen n i :=
+  Hecke.lift_σ R q qi n _ _ _ _ i
 
 /-- **Non-vacuity.** `S = q • 𝟙` is a Hecke crossing on every object (the trivial,
 "symmetric-channel" representation `σ_i ↦ q`). -/

@@ -228,7 +228,8 @@ theorem sign_eq_neg_one_pow_orbitDefect (σ : Perm α) :
       = orbitDefect σ + 2 * Multiset.card σ.cycleType := by
     simp only [orbitDefect, hsum]; omega
   rw [hpar, pow_add, pow_mul]
-  simp
+  simp only [Int.units_sq, one_pow, mul_one]
+  rfl
 
 /-- **Half of the ±1 step, free.** Multiplying by a transposition flips the defect's
 parity — so the change is odd, hence nonzero, and in particular `swap a b * σ ≠ σ`
@@ -242,11 +243,11 @@ theorem orbitDefect_swap_mul_odd {σ : Perm α} {a b : α} (h : a ≠ b) :
   rcases Nat.even_or_odd (orbitDefect σ) with he | ho
   · have he' : Even (orbitDefect (swap a b * σ)) := by
       rw [Nat.even_iff] at he ⊢; omega
-    rw [he.neg_one_pow, he'.neg_one_pow] at hs
+    erw [he.neg_one_pow, he'.neg_one_pow] at hs
     exact (by decide : (1 : ℤˣ) ≠ -1) hs
   · have ho' : Odd (orbitDefect (swap a b * σ)) := by
       rw [Nat.odd_iff] at ho ⊢; omega
-    rw [ho.neg_one_pow, ho'.neg_one_pow] at hs
+    erw [ho.neg_one_pow, ho'.neg_one_pow] at hs
     exact (by decide : (-1 : ℤˣ) ≠ 1) hs
 
 /-! ### The transposition step

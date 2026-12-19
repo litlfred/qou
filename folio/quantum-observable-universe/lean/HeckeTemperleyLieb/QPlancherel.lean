@@ -329,6 +329,8 @@ theorem measure_total_mass_ne_one_of_badPartitionFunction :
   letI := unitQDimension
   letI := badPartitionFunction
   simp [measure, unitQDimension, badPartitionFunction]
+  show (1 : ℚ) ^ 2 * (2 : ℚ)⁻¹ = 2⁻¹
+  norm_num
 
 /-- Corollary in the form the gap is usually stated: total mass is **not** `1`. -/
 theorem exists_lawful_Z_with_total_mass_ne_one :

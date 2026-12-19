@@ -1,4 +1,5 @@
 import MathlibExt.SchenstedReverseRow
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SchenstedReverseCascade — undoing the insertion cascade (RSK inverse, brick 2)

@@ -1,4 +1,5 @@
 import BraidKnotOctonion.QuantumSl2HighestWeightEnd
+import MathlibExt.RangeEqIco
 
 /-!
 # The twist and the belt, over a commutative ring
@@ -45,7 +46,7 @@ theorem hwB_last (j : ℕ) (hj : j ≤ m) :
     hwB q qi m j j = (-1) ^ j * hwB q qi m j 0 * ∏ i ∈ Finset.range j, kapInv q qi m (j - 1 - i) := by
   have hr : ∏ i ∈ Finset.range j, qintOf q qi (m - j + i + 1)
       = ∏ i ∈ Finset.Ico 0 j, qintOf q qi (m - i) := by
-    rw [← Finset.range_eq_Ico, ← Finset.prod_range_reflect (fun i => qintOf q qi (m - i)) j]
+    rw [← Finset.range_eq_Ico_fun, ← Finset.prod_range_reflect (fun i => qintOf q qi (m - i)) j]
     refine Finset.prod_congr rfl fun i hi => ?_
     have := Finset.mem_range.mp hi
     congr 1; omega

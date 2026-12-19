@@ -640,7 +640,7 @@ theorem gaussSum_ne_zero {ω : Rˣ} (k : ℕ) (hω : IsPrimitiveRoot ω (4 * (k 
   have hζ := isPrimitiveRoot_sq k hω
   intro hG
   have h := congrArg Matrix.det (sMatrix_twist k hω)
-  rw [hG, neg_zero, zero_smul, Matrix.det_zero ⟨0⟩, Matrix.det_smul, Matrix.det_mul,
+  rw [hG, neg_zero, zero_smul, Matrix.det_zero, Matrix.det_smul, Matrix.det_mul,
     Matrix.det_mul] at h
   have hT : (tMatrix ω k).det ≠ 0 := by
     rw [tMatrix, Matrix.det_diagonal]

@@ -431,7 +431,7 @@ theorem threeDimTetrahedralCluster_saturation.{u} :
       · intro h0
         rcases mul_eq_zero.mp h0 with hbad | hsq0
         · exfalso; exact hpos.ne' hbad
-        · have hsub : N - Z = 0 := pow_eq_zero hsq0
+        · have hsub : N - Z = 0 := eq_zero_of_pow_eq_zero hsq0
           linarith
       · intro hZN
         rw [hZN, sub_self]

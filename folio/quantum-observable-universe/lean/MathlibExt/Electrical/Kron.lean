@@ -285,7 +285,7 @@ theorem kron_effRes [Nonempty V] (a b : S) :
     have := N.kron_lap hL hS hN (fun y : S => φ y) y
     change _ = N.lap (N.hext hL hS (liftS fun y : S => φ y)) y at this
     rw [this, hext, hφ]
-    simp [unitSrc, Subtype.ext_iff]
+    simp only [unitSrc, Subtype.coe_inj]
   rw [(N.kron hL hS hN).effRes_eq (N.kron_liouville hL hS hN) hlap, N.effRes_eq hL hφ]
 
 /-- Kron reduction only adds conductance between kept vertices. -/

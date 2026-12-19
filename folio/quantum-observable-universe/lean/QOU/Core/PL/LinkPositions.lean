@@ -75,13 +75,13 @@ lemma Simple.disj (h : Simple 𝕜 W) {e f : σ.Slot} (hef : e ≠ f) (h1 : f �
 lemma Simple.isSimple (h : Simple 𝕜 W) (i : Fin σ.k) : (poly 𝕜 W i).IsSimple := by
   refine ⟨fun j j' hj => ?_, fun j j' hjj => ?_⟩
   · have := h.1 hj
-    simpa using this
-  · have hne : (⟨i, j⟩ : σ.Slot) ≠ ⟨i, j'⟩ := fun e => hjj (by simpa using e)
+    exact eq_of_heq (Sigma.mk.inj this).2
+  · have hne : (⟨i, j⟩ : σ.Slot) ≠ ⟨i, j'⟩ := fun e => hjj (eq_of_heq (Sigma.mk.inj e).2)
     rw [poly_edge, poly_edge, h.2 _ _ hne]
-    have e1 : ((⟨i, j'⟩ : σ.Slot) = nx ⟨i, j⟩) ↔ j' = (poly 𝕜 W i).next j := by
-      simp [nx, Polygon.next, poly]
-    have e2 : ((⟨i, j⟩ : σ.Slot) = nx ⟨i, j'⟩) ↔ j = (poly 𝕜 W i).next j' := by
-      simp [nx, Polygon.next, poly]
+    have e1 : ((⟨i, j'⟩ : σ.Slot) = nx ⟨i, j⟩) ↔ j' = (poly 𝕜 W i).next j :=
+      ⟨fun e => eq_of_heq (Sigma.mk.inj e).2, fun e => by rw [e]; rfl⟩
+    have e2 : ((⟨i, j⟩ : σ.Slot) = nx ⟨i, j'⟩) ↔ j = (poly 𝕜 W i).next j' :=
+      ⟨fun e => eq_of_heq (Sigma.mk.inj e).2, fun e => by rw [e]; rfl⟩
     simp only [e1, e2]
     rfl
 
@@ -134,7 +134,7 @@ lemma rot_poly_update (W : σ.Slot → E) (s : σ.Slot) (c : E) :
   · subst hi
     rw [Function.update_self, sh_last]
     exact Function.update_self _ _ _
-  · rw [Function.update_of_ne hi, Function.update_of_ne]
+  · erw [Function.update_of_ne hi, Function.update_of_ne]
     intro e
     apply sh_ne_sh_last j hi
     rw [Sigma.mk.inj_iff] at e
@@ -187,7 +187,7 @@ theorem deltaEquiv_update (W : σ.Slot → E) (hW : Simple 𝕜 W) (s : σ.Slot)
       ?_ ?_ ?_
     · show Function.update (poly 𝕜 W') m ((poly 𝕜 W' m).rotateBy r) i =
         Function.update (poly 𝕜 W) m ((poly 𝕜 W m).rotateBy r) i
-      rw [Function.update_of_ne hi, Function.update_of_ne hi]
+      erw [Function.update_of_ne hi, Function.update_of_ne hi]
       exact poly_update_of_ne W s c hi
     · show L₂.comp m = _
       rw [hL₂m, hL₁m]
@@ -285,10 +285,10 @@ theorem simple_posOf (L : PolygonalLink 𝕜 E) : Shape.Simple 𝕜 L.posOf := b
     · subst hi
       have hj : j ≠ j' := fun e => hef (by rw [e])
       have := (L.simple i).2 j j' hj
-      have e1 : ((⟨i, j'⟩ : L.shape.Slot) = Shape.nx ⟨i, j⟩) ↔ j' = (L.comp i).next j := by
-        simp [Shape.nx, Polygon.next, shape]
-      have e2 : ((⟨i, j⟩ : L.shape.Slot) = Shape.nx ⟨i, j'⟩) ↔ j = (L.comp i).next j' := by
-        simp [Shape.nx, Polygon.next, shape]
+      have e1 : ((⟨i, j'⟩ : L.shape.Slot) = Shape.nx ⟨i, j⟩) ↔ j' = (L.comp i).next j :=
+        ⟨fun e => eq_of_heq (Sigma.mk.inj e).2, fun e => by rw [e]; rfl⟩
+      have e2 : ((⟨i, j⟩ : L.shape.Slot) = Shape.nx ⟨i, j'⟩) ↔ j = (L.comp i).next j' :=
+        ⟨fun e => eq_of_heq (Sigma.mk.inj e).2, fun e => by rw [e]; rfl⟩
       simp only [e1, e2]
       exact this
     · have hne1 : ¬ ((⟨i', j'⟩ : L.shape.Slot) = Shape.nx ⟨i, j⟩) :=

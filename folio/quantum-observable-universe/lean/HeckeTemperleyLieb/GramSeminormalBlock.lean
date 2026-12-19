@@ -2,6 +2,7 @@ import BraidKnotOctonion.IdentityIContentDecomposition
 import Mathlib.Data.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Tactic.NormNum
+import MathlibExt.ListSorted
 
 /-!
 # QOU.BraidKnot.GramSeminormalBlock — per-block Hoefsmit-seminormal data

@@ -2,6 +2,7 @@ import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.Data.Complex.Basic
 import HeckeTemperleyLieb.RegularRepTrace
+import MathlibExt.PermInvApply
 
 /-!
 # Centrality of the Jucys–Murphy power sum `C₂`, de-abstracted to one combinatorial core

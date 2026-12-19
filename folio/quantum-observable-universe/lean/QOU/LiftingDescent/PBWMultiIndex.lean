@@ -6,6 +6,7 @@ import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Finsupp.Basic
 import Mathlib.Data.PNat.Basic
 import Mathlib.Algebra.BigOperators.Group.List.Basic
+import MathlibExt.ListSorted
 
 /-!
 # Increasing words and multi-indices

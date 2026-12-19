@@ -88,7 +88,8 @@ theorem rotate_rot (r : ℕ) : (P.rot r).rotate = P.rot (r + 1) := by
   simp only [Function.comp_apply]
   congr 1
   apply Fin.ext
-  simp only [sh, finRotate_succ_apply, Fin.val_add]
+  simp only [sh]
+  erw [finRotate_succ_apply, Fin.val_add]
   have h1 : (1 : Fin (P.n + 1)).val = 1 := by
     have := P.two_le
     simp [Nat.mod_eq_of_lt (show 1 < P.n + 1 by omega)]
@@ -217,9 +218,10 @@ theorem move_rotateComp (m : Fin L.k) (r : ℕ) : Move L (L.rotateComp m r) := b
   refine Move.relabel L _ (Equiv.refl _) (Function.update 0 m r) fun i => ?_
   by_cases hi : i = m
   · subst hi
-    simp [rotateComp, replaceComp]
-  · simp only [rotateComp, replaceComp, Equiv.refl_apply, Function.update_of_ne hi]
-    rfl
+    simp only [rotateComp, replaceComp, Function.update_self]
+    exact Function.update_self i _ L.comp
+  · simp only [rotateComp, replaceComp, Function.update_of_ne hi, Pi.zero_apply]
+    exact Function.update_of_ne hi _ L.comp
 
 lemma rotateComp_carrier (m : Fin L.k) (r : ℕ) : (L.rotateComp m r).carrier = L.carrier :=
   replaceComp_carrier _ _ _ _ _
@@ -263,13 +265,13 @@ theorem deltaEquiv_setLast (L' : PolygonalLink 𝕜 E) (e : Fin L.k ≃ Fin L'.k
       have hne : i ≠ e m := hi
       show Function.update L₁.comp m ((L₁.comp m).rotateBy (P.n + 1)) (e.symm i) =
         Function.update L'.comp (e m) ((L'.comp (e m)).rotateBy P.n) i
-      rw [Function.update_of_ne hi', Function.update_of_ne hne]
+      erw [Function.update_of_ne hi', Function.update_of_ne hne]
       rw [show L₁.comp (e.symm i) = L.comp (e.symm i) from Function.update_of_ne hi' _ _]
       rw [← hother _ hi', Equiv.apply_symm_apply]
     · rw [hL₃m]
       show Function.update L₁.comp m ((L₁.comp m).rotateBy (P.n + 1)) (e.symm (e m)) = _
-      rw [Equiv.symm_apply_apply]
-      rw [Function.update_self, hL₁m, Polygon.rotateBy_eq_rot, Polygon.subdivideLast_rot_eq]
+      erw [Equiv.symm_apply_apply, Function.update_self]
+      rw [hL₁m, Polygon.rotateBy_eq_rot, Polygon.subdivideLast_rot_eq]
     · have hc3 : L₃.carrier = L'.carrier := L'.rotateComp_carrier _ _
       rw [hc3, hL₃m, Polygon.setLast_rot_v_last, Polygon.setLast_rot_v_zero]
       convert htri₂ using 2

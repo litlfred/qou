@@ -300,7 +300,7 @@ theorem k4_transported_4x4_yang_baxter_iff_p2_q2_eq_one
       · exact h0
       · exfalso
         exact ne_of_gt (mul_pos hq2_pos hp3_pos) hpos_zero
-    have hq_eq_qi : q - qi = 0 := pow_eq_zero hhq_sq
+    have hq_eq_qi : q - qi = 0 := eq_zero_of_pow_eq_zero hhq_sq
     have hq2_eq1 : q ^ 2 = 1 := by
       linear_combination q * hq_eq_qi + hq
     rw [hhq_sq, sub_zero] at hdef12
@@ -308,7 +308,7 @@ theorem k4_transported_4x4_yang_baxter_iff_p2_q2_eq_one
       rcases mul_eq_zero.mp hdef12 with h2zero | hp0
       · exfalso; norm_num at h2zero
       · exact hp0
-    have hp_eq_pi : p - pi = 0 := pow_eq_zero hhp_sq
+    have hp_eq_pi : p - pi = 0 := eq_zero_of_pow_eq_zero hhp_sq
     have hp2_eq1 : p ^ 2 = 1 := by
       linear_combination p * hp_eq_pi + hp
     exact ⟨hp2_eq1, hq2_eq1⟩

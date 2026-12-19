@@ -334,7 +334,7 @@ theorem n2_photon_neutral_selection_coxeter {R : Type*} [CommRing R] [IsDomain R
       rw [hp01_0] at hn1'
       linear_combination -ec3' + ec4' - φ₁ * hn1' + φ₀ * hN2
     rcases mul_eq_zero.mp hbad with hhsq | hhsq2
-    · exact hh (pow_eq_zero hhsq)
+    · exact hh (eq_zero_of_pow_eq_zero hhsq)
     · exact hh2 hhsq2
   have hp0 : φ₀ = 0 := (mul_eq_zero.mp hN3).resolve_right hq01_ne
   have hp1 : φ₁ = 0 := (mul_eq_zero.mp hN4).resolve_right hq01_ne

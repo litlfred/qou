@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.RSKBurnsideTarget
 import BraidKnotOctonion.SchenstedSYTRoundTrip
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SchenstedPartitionShape — partitions of `n` are the Young diagrams with `n` cells

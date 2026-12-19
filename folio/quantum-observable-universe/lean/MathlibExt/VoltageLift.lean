@@ -132,7 +132,7 @@ theorem cycle_stabilizer_isCyclic (hπ : Equivariant π G)
     have hx : (g : G) • x = (h : G) • x := by
       have := congrArg (fun p : Subgroup.zpowers πS => ((p : Perm S) ⟨x, Perm.SameCycle.refl _ _⟩ : D))
         hgh
-      simpa [r', r] using this
+      exact this
     have h1 : ((h : G)⁻¹ * g) • x = x := by rw [mul_smul, hx, inv_smul_smul]
     have h2 := hfree _ _ h1
     apply Subtype.ext

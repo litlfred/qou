@@ -33,6 +33,7 @@
 -/
 import QOU.BraidsAndKnots.DeltaLambdaSignRule
 import BraidKnotOctonion.HookProductHLF
+import MathlibExt.ListSorted
 
 namespace QOU.BraidKnot
 

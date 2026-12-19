@@ -623,6 +623,7 @@ theorem bary_orbit_same_dart (σ α : Perm D) (d : D) (b : Bool) (i : Fin 3) :
     · simpa [bary_phi] using hphi false 1
     · simpa [bary_phi, pow_two, Perm.mul_apply] using hphi false 2
   · refine EqvGen.trans _ _ _ hflip ?_
+    change orbitSetoid (bary_sigma σ α) (bary_alpha σ α) (d, true, 0) (d, true, i)
     fin_cases i
     · exact EqvGen.refl _
     · simpa [bary_phi] using hphi true 1

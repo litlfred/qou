@@ -8,6 +8,7 @@ import Mathlib.Algebra.Module.LinearMap.Basic
 import Mathlib.Data.List.Sort
 import Mathlib.Tactic.Ring
 import QOU.Core.MarkovBondRule
+import MathlibExt.ListSorted
 
 /-!
 # The bond rule at an unused generator, derived

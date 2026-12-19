@@ -35,6 +35,7 @@ is pinned by uniqueness of sorted permutations rather than by evaluation.
 -/
 import BraidKnotOctonion.IdentityIHLFBridge
 import QOU.BraidsAndKnots.WedderburnTrace
+import MathlibExt.ListSorted
 
 namespace QOU.HeckeAlgebra.SeminormalDimSmall
 

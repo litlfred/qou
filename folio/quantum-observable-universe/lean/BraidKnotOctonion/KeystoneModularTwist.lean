@@ -1,4 +1,5 @@
 import BraidKnotOctonion.KeystoneC2QDimTranspose
+import MathlibExt.ListSorted
 
 /-!
 # Keystone modular data (ii): the ribbon twist / modular `T`-matrix `θ_λ = q^{c(λ)}`

@@ -121,7 +121,6 @@ theorem prod_units_zmod_prime_pow (hp2 : p ≠ 2) {e : ℕ} (he : 1 ≤ e) :
     refine prod_involution (fun u _ => u⁻¹) ?_ ?_ ?_ ?_
     · intro u _; simp
     · intro u hu _ heq
-      simp only at heq
       have hu' : u ≠ 1 ∧ u ≠ -1 := by simpa [S] using hu
       have hsq : (u : ZMod (p ^ e)) * u = 1 := by
         have : u * u = 1 := by

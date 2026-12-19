@@ -45,7 +45,9 @@ theorem pow_eq_prod_mul (f : A → M) (a : A) (B : ℕ → M) (n : ℕ) (hn : 1 
     (h : ∀ k, 1 ≤ k → k < n → f a * f (k • a) = B k * f ((k + 1) • a)) :
     f a ^ n = (∏ k ∈ Ico 1 n, B k) * f (n • a) := by
   induction n, hn using Nat.le_induction with
-  | base => simp
+  | base =>
+    simp only [pow_one, Finset.Ico_self, Finset.prod_empty, one_mul]
+    exact congrArg f (one_nsmul a).symm
   | succ n hn ih =>
     have ih' := ih (fun k hk hkn => h k hk (by omega))
     rw [pow_succ, ih', Finset.prod_Ico_succ_top hn, mul_assoc, mul_comm (f (n • a)) (f a),

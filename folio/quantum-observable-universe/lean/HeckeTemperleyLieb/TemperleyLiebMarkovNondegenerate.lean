@@ -60,7 +60,7 @@ theorem adjoin_e_eq_top : Algebra.adjoin R (Set.range (e R δ Adj)) = ⊤ := by
   have h := congrArg (Subalgebra.map (RingQuot.mkAlgHom R (Rel R δ Adj)))
     (FreeAlgebra.adjoin_range_ι R B)
   rw [AlgHom.map_adjoin, ← Set.range_comp, Algebra.map_top] at h
-  rw [show e R δ Adj = (RingQuot.mkAlgHom R (Rel R δ Adj)) ∘ FreeAlgebra.ι R from rfl, h,
+  erw [show e R δ Adj = (RingQuot.mkAlgHom R (Rel R δ Adj)) ∘ FreeAlgebra.ι R from rfl, h,
     AlgHom.range_eq_top]
   exact RingQuot.mkAlgHom_surjective R _
 

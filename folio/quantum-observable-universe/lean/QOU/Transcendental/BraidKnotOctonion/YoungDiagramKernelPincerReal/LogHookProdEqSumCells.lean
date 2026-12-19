@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.YoungDiagramKernelPincerReal.TiltNonneg
+import MathlibExt.ListSorted
 
 /-!
 # `YoungDiagramKernelPincerReal`, step 26 of 33: `log_hookProd_eq_sum_cells`

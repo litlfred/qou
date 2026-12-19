@@ -6,6 +6,7 @@ import Mathlib.Data.Finset.SDiff
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import MathlibExt.PermInvApply
 
 set_option autoImplicit false
 

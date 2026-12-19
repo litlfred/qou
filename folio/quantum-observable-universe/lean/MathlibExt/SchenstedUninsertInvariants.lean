@@ -1,4 +1,5 @@
 import MathlibExt.SchenstedReverseCascade
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SchenstedUninsertInvariants — what the reverse cascade preserves (RSK inverse, brick 11)

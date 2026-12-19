@@ -4,6 +4,7 @@ import BraidKnotOctonion.YoungDiagramKernelDimPos
 import BraidKnotOctonion.IdentityIContentDecomposition
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Order.Field.Basic
+import MathlibExt.ListSorted
 
 /-!
 # QOU.BraidsAndKnots.YoungDiagramKernelPincer — algebraic Plancherel-squared moment & hook-spectrum core

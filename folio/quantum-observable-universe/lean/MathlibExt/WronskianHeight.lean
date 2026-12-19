@@ -4,7 +4,7 @@
   Bean `qou-4lbh`.
 
   ⚠ Unlike its two dependencies this module is **not** Mathlib-only: it imports
-  `QOU/Mathlib/MvGenWronskian.lean` (for `mvGenWronskian`, `pderivList`, `coeff_pderiv` and
+  `QOU/Mathlib/MvGenWronskian.lean` (for `mvGenWronskian`, `pderivList`, `coeff_pderiv_shift` and
   the two per-entry bounds) and `QOU/Mathlib/MvPolynomialHeight.lean` (for `abs_coeff_det_le`).
   Both of those *are* Mathlib-only, so the three lift together; this one cannot go upstream on
   its own because `mvGenWronskian` is not a Mathlib notion.
@@ -240,7 +240,7 @@ That is why `abs_coeff_det_sepFamily_le`'s `d^{2n²}` does not fit §12's `2^{2n
 The lemma below is the first stone of the repair: the exact coefficient formula for iterated
 `pderiv`, from which the factorial separates cleanly and §7's `2^{d}` appears.
 
-⚠ It rests on `MvGenWronskian.coeff_pderiv`, which this arc already had.  A first draft of this
+⚠ It rests on `MvGenWronskian.coeff_pderiv_shift`, which this arc already had.  A first draft of this
 section re-proved that lemma from scratch — the **second** self-duplication in this session (the
 first was `map_pUnitAlgEquiv`, already present as `pUnitAlgEquiv_map`).  The `beans` discipline's
 "check before you create" applies to lemmas too, and a duplicate type-checks.
@@ -260,7 +260,7 @@ theorem coeff_pderiv_iterate {R : Type*} [CommRing R] [DecidableEq σ] (j : σ) 
   induction k generalizing n g with
   | zero => simp
   | succ k ih =>
-      rw [Function.iterate_succ_apply', coeff_pderiv, ih]
+      rw [Function.iterate_succ_apply', coeff_pderiv_shift, ih]
       have hnj : (n + Finsupp.single j 1 : σ →₀ ℕ) j = n j + 1 := by simp
       have hadd : n + Finsupp.single j 1 + Finsupp.single j k = n + Finsupp.single j (k + 1) := by
         rw [add_assoc, ← Finsupp.single_add, Nat.add_comm 1 k]
@@ -314,7 +314,7 @@ theorem coeff_pderivList [DecidableEq σ] {R : Type*} [CommRing R] (l : List σ)
   | nil => simp
   | cons j l ih =>
       have hcons : pderivList (j :: l) g = pderiv j (pderivList l g) := rfl
-      rw [hcons, coeff_pderiv, ih, listFactor_cons, listIdx_cons, ← add_assoc, ← mul_assoc]
+      rw [hcons, coeff_pderiv_shift, ih, listFactor_cons, listIdx_cons, ← add_assoc, ← mul_assoc]
       push_cast
       ring
 

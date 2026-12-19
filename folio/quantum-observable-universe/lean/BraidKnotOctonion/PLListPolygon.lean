@@ -133,30 +133,32 @@ theorem carrier_ofList (l : List E) (h : 3 ≤ l.length) :
   have hnext : ∀ i : Fin ((ofList l h).n + 1), ((ofList l h).next i).val =
       if i.val = l.length - 1 then 0 else i.val + 1 := by
     intro i
-    simp only [next, coe_finRotate, Fin.ext_iff, Fin.val_last, ofList]
+    simp only [next]
+    rw [coe_finRotate]
+    have hn : (ofList l h).n = l.length - 1 := rfl
+    split_ifs with h1 h2 h2 <;> simp only [Fin.ext_iff, Fin.val_last, hn] at h1 h2 ⊢ <;> omega
   constructor
   · rintro ⟨i, hz⟩
     by_cases hi : i.val = l.length - 1
     · right
       have e1 : ((ofList l h).next i).val = 0 := by rw [hnext, if_pos hi]
-      convert hz using 2
-      · simp only [hi]
-      · simp only [e1]
+      convert hz using 2 <;> first | rfl | (congr 1; omega) | simp [hi, e1]
     · left
       have e1 : ((ofList l h).next i).val = i.val + 1 := by rw [hnext, if_neg hi]
       have := i.isLt; simp only [ofList] at this
-      exact ⟨i.val, by omega, by convert hz using 2; simp only [e1]⟩
+      exact ⟨i.val, by omega, by
+        convert hz using 2 <;> first | rfl | (congr 1; omega) | simp [e1]⟩
   · rintro (⟨i, hi, hz⟩ | hz)
     · have hi' : i < (ofList l h).n + 1 := by simp only [ofList]; omega
       refine ⟨⟨i, hi'⟩, ?_⟩
       have e1 : ((ofList l h).next ⟨i, hi'⟩).val = i + 1 := by
         rw [hnext, if_neg (by simp; omega)]
-      convert hz using 2; simp only [e1]
+      convert hz using 2 <;> first | rfl | (congr 1; omega) | simp [e1]
     · have hi' : l.length - 1 < (ofList l h).n + 1 := by simp only [ofList]; omega
       refine ⟨⟨l.length - 1, hi'⟩, ?_⟩
       have e1 : ((ofList l h).next ⟨l.length - 1, hi'⟩).val = 0 := by
         rw [hnext, if_pos rfl]
-      convert hz using 2; simp only [e1]
+      convert hz using 2 <;> first | rfl | (congr 1; omega) | simp [e1]
 
 end Polygon
 

@@ -1,5 +1,6 @@
 import BraidKnotOctonion.RowLenAddCell
 import BraidKnotOctonion.SYTBetaGapVandermonde
+import MathlibExt.ListSorted
 
 /-!
 # QOU.SchurWeyl.SchurPrincipalBetaForm — both sides of `schurPrincipal` in β-form

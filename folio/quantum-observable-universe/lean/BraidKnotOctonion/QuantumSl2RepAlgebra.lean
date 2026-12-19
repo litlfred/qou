@@ -2,6 +2,7 @@ import BraidKnotOctonion.QuantumSl2QArith
 import Mathlib.Tactic.Module
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.RingTheory.Nilpotent.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # `U_q(sl₂)` representation data in an algebra, and the polynomial part of the R-matrix

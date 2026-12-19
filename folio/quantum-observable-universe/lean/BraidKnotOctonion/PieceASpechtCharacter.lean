@@ -9,6 +9,7 @@ import BraidKnotOctonion.IdentityIContentDecomposition
 import BraidKnotOctonion.JucysMurphyOV
 import BraidKnotOctonion.RegularRepBlockTrace
 import BraidKnotOctonion.OVTopAssembly
+import MathlibExt.ListSorted
 
 /-!
 # Piece A: Specht Module Character Evaluation

@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.PLRegularNbhd
 import BraidKnotOctonion.PLConeMap
+import MathlibExt.SimplicialComplexOld
 
 set_option autoImplicit false
 
@@ -33,10 +34,11 @@ variable [DecidableEq E]
 /-- **The link** of `v` in `K`. -/
 def linkComplex (K : SimplicialComplex 𝕜 E) (v : E) : SimplicialComplex 𝕜 E where
   faces := {s | s ∈ K.faces ∧ v ∉ s ∧ insert v s ∈ K.faces}
-  empty_notMem h := K.empty_notMem h.1
   indep h := K.indep h.1
-  down_closed hs hts ht := ⟨K.down_closed hs.1 hts ht, fun h => hs.2.1 (hts h),
-    K.down_closed hs.2.2 (Finset.insert_subset_insert v hts) (Finset.insert_ne_empty _ _)⟩
+  isRelLowerSet_faces := Geometry.SimplicialComplex.isRelLowerSet_of_old (fun h => K.empty_notMem h.1)
+    fun hs hts ht => ⟨K.down_closed hs.1 hts (Finset.nonempty_iff_ne_empty.2 ht),
+      fun h => hs.2.1 (hts h),
+      K.down_closed hs.2.2 (Finset.insert_subset_insert v hts) (Finset.insert_nonempty _ _)⟩
   inter_subset_convexHull hs ht := K.inter_subset_convexHull hs.1 ht.1
 
 /-- **The closed star** of `v` in `K`. -/
@@ -98,7 +100,7 @@ theorem ray_aux {s s' : Finset E} (hs : s ∈ (linkComplex K v).faces)
   have hx2 : x ∈ convexHull 𝕜 ((insert v s : Finset E) : Set E) :=
     convexHull_mono (by simp) hx
   have hu : insert v s ∩ insert v s' ∈ K.faces :=
-    K.down_closed hs.2.2 Finset.inter_subset_left
+    K.down_closed_ne hs.2.2 Finset.inter_subset_left
       (Finset.nonempty_iff_ne_empty.mp ⟨v, by simp⟩)
   have hx3 : x ∈ convexHull 𝕜 ((insert v s ∩ insert v s' : Finset E) : Set E) := by
     rw [Finset.coe_inter]
@@ -149,7 +151,7 @@ theorem vertexStar_eq (hv : {v} ∈ K.faces) :
       rw [h, Finset.coe_empty, convexHull_empty] at hy
       exact hy
     have hσ : s.erase v ∈ (linkComplex K v).faces :=
-      ⟨K.down_closed hs (Finset.erase_subset v s) hne, Finset.notMem_erase v s,
+      ⟨K.down_closed_ne hs (Finset.erase_subset v s) hne, Finset.notMem_erase v s,
         by rw [Finset.insert_erase hvs]; exact hs⟩
     refine Or.inr ⟨v, rfl, y, SimplicialComplex.mem_space_iff.mpr ⟨_, hσ, hy⟩, ?_⟩
     rw [segment_eq_image']

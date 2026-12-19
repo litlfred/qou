@@ -1,6 +1,7 @@
 import Leitner2005.Algebra.Lie.SkewedPoisson
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Tactic.NoncommRing
+import MathlibExt.ListSorted
 
 /-!
 # The ordered symbol and the first-order star product (Proposition 3.2.3)

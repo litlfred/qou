@@ -419,7 +419,7 @@ theorem negPolylogAt_inverse {z : R} (hz : IsUnit z) (hz1 : IsUnit (1 - z)) (m :
   have hzw : z * w = 1 := Ring.mul_inverse_cancel _ hz
   have hu : (1 - z) * u = 1 := Ring.mul_inverse_cancel _ hz1
   have hw1 : (1 - w) * (-z * u) = 1 := by linear_combination hu + u * hzw
-  have hw1u : IsUnit (1 - w) := isUnit_of_mul_eq_one _ _ hw1
+  have hw1u : IsUnit (1 - w) := IsUnit.of_mul_eq_one _ hw1
   have hinv : Ring.inverse (1 - w) = -z * u := inverse_eq_of_mul_eq_one hw1u hw1
   have hpal := eval_negPolylogNum_inv_mul_pow hzw m hm
   simp only [negPolylogNum, Polynomial.eval_mul, Polynomial.eval_X] at hpal

@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.HeckeMultiplicationRule
+import MathlibExt.PermInvApply
 
 /-!
 # QOU.SchurWeyl.HeckeRegularRep — the `T_w` are linearly independent over any ring

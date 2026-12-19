@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.RTL.AssocDiag
+import MathlibExt.RangeEqIco
 
 /-!
 # R-TL associativity, loop counts
@@ -93,7 +94,7 @@ theorem countLoops_go (H : CountHyp m f1 f2 P r) (d : ℕ) : ∀ a seen, a + d =
 /-- `countLoops` counts the classes, by their least elements. -/
 theorem countLoops_eq (H : CountHyp m f1 f2 P r) :
     countLoops m f1 f2 (List.range m) P = ((Finset.range m).filter (IsRep m P r)).card := by
-  rw [List.range_eq_range', Finset.range_eq_Ico]
+  rw [List.range_eq_range', Finset.range_eq_Ico_fun]
   exact countLoops_go H m 0 P (by omega) fun x _ => by simp
 
 end Count

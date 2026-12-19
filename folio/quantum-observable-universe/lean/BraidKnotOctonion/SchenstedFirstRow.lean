@@ -1,4 +1,5 @@
 import MathlibExt.SchenstedInsertion
+import MathlibExt.ListSorted
 
 /-!
 # The first row of the insertion tableau is at least as long as any increasing subsequence
@@ -126,7 +127,7 @@ theorem rowInv_concat (w r : List ℕ) (x : ℕ) (ih : RowInv w r) (hsort : r.So
     · subst h0
       obtain ⟨h', h''⟩ := rowInsert_getElem_le_of_lt r x 0 (Nat.zero_le _)
         (fun i hi => absurd hi (Nat.not_lt_zero _))
-      refine ⟨by simpa using h', ?_⟩
+      refine ⟨by simpa [Nat.succ_le_iff] using h', ?_⟩
       rw [List.length_nil, getD_eq_getElem' _ _ h']
       exact h''
     · obtain ⟨hlen, hle⟩ := ih l₁ h₁ (hs.sublist (List.sublist_append_left _ _)) h0

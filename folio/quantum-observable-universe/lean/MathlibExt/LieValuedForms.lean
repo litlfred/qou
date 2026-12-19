@@ -85,7 +85,7 @@ theorem swap (x y : 𝔤) : L.bracket y x = -L.bracket x y := by
   exact eq_neg_of_add_eq_zero_left h
 
 /-- The bracket makes the underlying additive group of `𝔤` a Lie ring. -/
-@[reducible] def toLieRing : LieRing 𝔤 where
+@[reducible] noncomputable def toLieRing : LieRing 𝔤 where
   bracket x y := L.bracket x y
   add_lie x y z := by simp
   lie_add x y z := by simp

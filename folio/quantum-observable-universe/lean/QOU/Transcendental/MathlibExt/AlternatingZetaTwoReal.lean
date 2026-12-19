@@ -55,8 +55,7 @@ private theorem hgodd : HasSum (fun k : ℕ => g (2 * k + 1)) (π ^ 2 / 24) := b
     field_simp
     ring
   rw [hfun]
-  convert h using 1
-  ring
+  convert h using 1 <;> first | rfl | ring
 
 private theorem hgeven_sum : ∑' k : ℕ, g (2 * k) = π ^ 2 / 8 := by
   have hS : Summable (fun k : ℕ => g (2 * k)) :=

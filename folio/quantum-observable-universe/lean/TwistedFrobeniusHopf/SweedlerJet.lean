@@ -47,7 +47,7 @@ inductive SweedlerRel : FreeAlgebra k SweedlerGen → FreeAlgebra k SweedlerGen 
       (-(FreeAlgebra.ι k .g * FreeAlgebra.ι k .x))
 
 /-- Sweedler's algebra `H₄ = k⟨g, x⟩ / (g² - 1, x², x g + g x)`. -/
-def Sweedler : Type _ := RingQuot (SweedlerRel k)
+abbrev Sweedler : Type _ := RingQuot (SweedlerRel k)
 
 instance : Ring (Sweedler k) := RingQuot.instRing _
 instance : Algebra k (Sweedler k) := RingQuot.instAlgebra _

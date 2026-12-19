@@ -1,6 +1,8 @@
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic
+import MathlibExt.ListSorted
+import MathlibExt.RangeEqIco
 
 /-!
 # QOU.Mathlib.SYTHookFormulaBeta — the per-row Frame–Robinson–Thrall hook product
@@ -108,9 +110,9 @@ theorem rowHookProd_cons_mul (a c : ℕ) (r : List ℕ) (hca : c ≤ a) (hr : �
   simp_rw [hLfac]
   -- split range a into [0,c) and [c,a)
   have hsplit : Finset.range a = Finset.range c ∪ Finset.Ico c a := by
-    rw [Finset.range_eq_Ico, Finset.Ico_union_Ico_eq_Ico (Nat.zero_le c) hca]
+    rw [Finset.range_eq_Ico_fun, Finset.Ico_union_Ico_eq_Ico (Nat.zero_le c) hca]
   have hdisj : Disjoint (Finset.range c) (Finset.Ico c a) := by
-    rw [Finset.range_eq_Ico]; exact Finset.Ico_disjoint_Ico_consecutive 0 c a
+    rw [Finset.range_eq_Ico_fun]; exact Finset.Ico_disjoint_Ico_consecutive 0 c a
   rw [hsplit, Finset.prod_union hdisj]
   -- prefix j < c : factor = (a-j)+1+cnt r j = g j
   have hpre : ∏ j ∈ Finset.range c, ((a - j) + (if j < c then 1 else 0) + cnt r j)
@@ -150,7 +152,7 @@ theorem rowHookProd_cons_mul (a c : ℕ) (r : List ℕ) (hca : c ≤ a) (hr : �
       simp only [Finset.mem_range, Finset.mem_union, Finset.mem_Ico]
       omega
     have hdj : Disjoint (Finset.range (c + 1)) (Finset.Ico (c + 1) (a + 1)) := by
-      rw [Finset.range_eq_Ico]
+      rw [Finset.range_eq_Ico_fun]
       exact Finset.Ico_disjoint_Ico_consecutive 0 (c + 1) (a + 1)
     rw [hu, Finset.prod_union hdj]
   rw [hsplit2, Finset.prod_range_succ, hgc]

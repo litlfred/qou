@@ -1,6 +1,7 @@
 import BraidKnotOctonion.SYTListCorner
 import HeckeTemperleyLieb.SYTBranchingRule
 import BraidKnotOctonion.SYTEnumerationFintype
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SYTCornerListConnection — discharging `cornerRecursion` via the structural branching rule

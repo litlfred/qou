@@ -12,4 +12,4 @@ globs = ["FothLeitner2003", "FothLeitner2003.+"]
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
-rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+rev = "905b95818eb32af7874a58b427f50c1711a5e96c"

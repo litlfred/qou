@@ -668,7 +668,7 @@ theorem isUnit_toHabiro_X : IsUnit (toHabiro X) := by
       _ = (Ideal.Quotient.mk (pochIdeal k) X * Ideal.Quotient.mk (pochIdeal k) (h (k + 1)))
           * Ideal.Quotient.mk (pochIdeal k) (h k) := by ring
       _ = _ := by rw [h1', one_mul]⟩
-  refine isUnit_of_mul_eq_one _ inv ?_
+  refine IsUnit.of_mul_eq_one inv ?_
   apply Subtype.ext
   funext k
   exact hlev k

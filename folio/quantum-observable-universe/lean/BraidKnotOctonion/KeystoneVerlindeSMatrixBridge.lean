@@ -5,6 +5,7 @@ Released under Apache 2.0 license.
 import BraidKnotOctonion.WLambdaMTCLocalizationObligation
 import Mathlib.Data.Rat.Defs
 import Mathlib.Tactic.NormNum
+import MathlibExt.ListSorted
 
 set_option autoImplicit false
 

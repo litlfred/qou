@@ -1,4 +1,5 @@
 import BraidKnotOctonion.HookArmLeg
+import MathlibExt.ListSorted
 
 /-!
 # Depth-1 (`v = n − 1`) hook classification, confinement, enumeration, and shape data

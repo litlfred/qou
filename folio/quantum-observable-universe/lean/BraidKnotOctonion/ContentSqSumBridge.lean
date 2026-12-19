@@ -1,6 +1,7 @@
 import HeckeTemperleyLieb.JucysMurphy
 import BraidKnotOctonion.IdentityIContentDecomposition
 import HeckeTemperleyLieb.SchenstedCellsBridge
+import MathlibExt.ListSorted
 
 /-!
 # QOU.BraidKnot.ContentSqSumBridge — the two content-square sums are the same sum

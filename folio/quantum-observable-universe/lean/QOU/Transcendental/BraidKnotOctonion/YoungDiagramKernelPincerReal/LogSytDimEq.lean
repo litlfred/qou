@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.YoungDiagramKernelPincerReal.DerivTiltedMeanZero
+import MathlibExt.ListSorted
 
 /-!
 # `YoungDiagramKernelPincerReal`, step 22 of 33: `log_sytDim_eq`

@@ -2,6 +2,7 @@ import QOU.MassTheory.ThreeSubstantiveMathlibFillers
 import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+import Mathlib.NumberTheory.Cyclotomic.Basic
 
 /-!
 # The pre-Archimedean Bloch group: Suslin's map `[z] ↦ z ∧ (1 − z)` over any field
@@ -114,7 +115,7 @@ abbrev PreBloch (F : Type*) [CommRing F] [Nontrivial F] [DecidableEq F] :=
 private theorem isUnit_iff_of_isField (hF : IsField F) {z : F} : IsUnit z ↔ z ≠ 0 := by
   refine ⟨IsUnit.ne_zero, fun hz => ?_⟩
   obtain ⟨w, hw⟩ := hF.mul_inv_cancel hz
-  exact isUnit_of_mul_eq_one _ _ hw
+  exact IsUnit.of_mul_eq_one _ hw
 
 /-- Over a field, the generator is the field generator: live exactly off `{0, 1}`. -/
 theorem gen_eq_of_isField (hF : IsField F) (z : F) :
@@ -160,7 +161,7 @@ theorem u_inverse {a : F} (ha : IsUnit a) : u (Ring.inverse a) = - u a := by
 /-- `u (a / b) = u a − u b` (division is `Ring.inverse`). -/
 theorem u_mul_inverse {a b : F} (ha : IsUnit a) (hb : IsUnit b) :
     u (a * Ring.inverse b) = u a - u b := by
-  rw [u_mul ha hb.ring_inverse, u_inverse hb, sub_eq_add_neg]
+  rw [u_mul ha hb.ringInverse, u_inverse hb, sub_eq_add_neg]
 
 /-- `u z = u n − u d` from `z · d = n` with `n`, `d` units. -/
 theorem u_of_mul_eq {z n d : F} (hn : IsUnit n) (hd : IsUnit d) (h : z * d = n) :
@@ -195,7 +196,7 @@ theorem fiveArgs_admissible {x y : F} (h : Admissible x y) :
   have eY := Ring.mul_inverse_cancel y hy0
   have hyi : IsUnit (1 - Ring.inverse y) := by
     have e : 1 - Ring.inverse y = -(1 - y) * Ring.inverse y := by linear_combination -eY
-    rw [e]; exact hy1.neg.mul (isUnit_of_mul_eq_one_right _ _ eY)
+    rw [e]; exact hy1.neg.mul (IsUnit.of_mul_eq_one_right _ eY)
   have eI := Ring.mul_inverse_cancel _ hyi
   have eB := Ring.mul_inverse_cancel _ hy1
   have hxy1 : IsUnit (x * (1 - y)) := hx0.mul hy1
@@ -227,7 +228,7 @@ theorem delta_fiveRel (β : Additive Fˣ →+ Additive Fˣ →+ G)
   have eY := Ring.mul_inverse_cancel y hy0
   have hyi : IsUnit (1 - Ring.inverse y) := by
     have e : 1 - Ring.inverse y = -(1 - y) * Ring.inverse y := by linear_combination -eY
-    rw [e]; exact hy1.neg.mul (isUnit_of_mul_eq_one_right _ _ eY)
+    rw [e]; exact hy1.neg.mul (IsUnit.of_mul_eq_one_right _ eY)
   have eI := Ring.mul_inverse_cancel _ hyi
   have eB := Ring.mul_inverse_cancel _ hy1
   have hxy1 : IsUnit (x * (1 - y)) := hx0.mul hy1
@@ -312,8 +313,8 @@ def BlochGroup (F : Type*) [CommRing F] [Nontrivial F] [DecidableEq F] :
 theorem phi6_facts {ζ : F} (h : ζ ^ 2 - ζ + 1 = 0) :
     IsUnit ζ ∧ IsUnit (1 - ζ) ∧ 1 - ζ = Ring.inverse ζ := by
   have e : ζ * (1 - ζ) = 1 := by linear_combination -h
-  have h0 : IsUnit ζ := isUnit_of_mul_eq_one _ _ e
-  refine ⟨h0, isUnit_of_mul_eq_one_right _ _ e, ?_⟩
+  have h0 : IsUnit ζ := IsUnit.of_mul_eq_one _ e
+  refine ⟨h0, IsUnit.of_mul_eq_one_right _ e, ?_⟩
   calc 1 - ζ = Ring.inverse ζ * (ζ * (1 - ζ)) := by
         rw [← mul_assoc, Ring.inverse_mul_cancel _ h0, one_mul]
     _ = Ring.inverse ζ := by rw [e, mul_one]
@@ -369,6 +370,13 @@ theorem phi6_of_isPrimitiveRoot [IsDomain F] {ζ : F} (hζ : IsPrimitiveRoot ζ 
   · rcases mul_eq_zero.1 h with h | h
     · exact absurd h hm
     · exact h
+
+/-- `ℚ(ζ₆)` is the sixth cyclotomic extension of `ℚ`. Mathlib's generic instance for
+`CyclotomicField n K` over a characteristic-zero field matches on `n` and is not found by
+instance search at a numeral, so it is named here. -/
+instance cyclotomicField_six_isCyclotomicExtension :
+    IsCyclotomicExtension {6} ℚ (CyclotomicField 6 ℚ) :=
+  CyclotomicField.isCyclotomicExtension 6 ℚ
 
 /-- **`2[ζ₆] ∈ B(ℚ(ζ₆))`**, sorry-free, for the distinguished primitive sixth root in
 `CyclotomicField 6 ℚ = ℚ(√−3)`. -/

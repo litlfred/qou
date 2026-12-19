@@ -1,6 +1,7 @@
 import QOU.Core.OddPowerStep
 import QOU.Core.CutApply
 import Mathlib.Algebra.Ring.GeomSum
+import MathlibExt.RangeEqIco
 
 /-!
 # QOU.Core.OddModulus — uniform moduli and monotonicity for the log and arctan cuts
@@ -130,7 +131,7 @@ theorem abs_stage_sub_le {B' Y : ℚ} (hB' : ∀ k, |c k| * (2 * k + 1) ≤ B') 
     _ ≤ B' * (1 / (1 - Y ^ 2)) * |y' - y| := by
         gcongr
         have := geom_Ico_le (sq_nonneg Y) hY (Nat.zero_le n)
-        rwa [← range_eq_Ico, pow_zero] at this
+        rwa [← range_eq_Ico_fun, pow_zero] at this
     _ = B' / (1 - Y ^ 2) * |y' - y| := by ring
 
 /-- The rate at `|y| ≤ Y` is at most the rate at `Y`. -/

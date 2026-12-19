@@ -42,6 +42,7 @@ Sorry-free, axiom-free, no analysis.
 namespace QuantumModular.Surface
 
 open QuantumModular
+open scoped commutatorElement
 
 /-- The trivial right slash action `f|γ = f`. -/
 def trivialSlash (G : Type*) [Group G] (M : Type*) [AddCommGroup M] : RightSlash G M where

@@ -2,6 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Algebra.BigOperators.Intervals
+import MathlibExt.ListSorted
 
 /-!
 # Identity I, content decomposition — Lean formalization (partial)

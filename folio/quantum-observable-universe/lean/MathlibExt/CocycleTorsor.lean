@@ -101,9 +101,9 @@ variable (g) in
 /-- The presheaf of twisted sections. -/
 def twistedPresheaf : Cᵒᵖ ⥤ Type w where
   obj T := TwistedSection g T.unop
-  map f x := x.restrict f.unop
-  map_id _ := by funext x; refine TwistedSection.ext ?_; funext i V h a; exact x.val_congr i (by simp) rfl
-  map_comp _ _ := by funext x; refine TwistedSection.ext ?_; funext i V h a; exact x.val_congr i (by simp) rfl
+  map f := TypeCat.ofHom fun x => x.restrict f.unop
+  map_id _ := by ext x : 3; refine TwistedSection.ext ?_; funext i V h a; exact x.val_congr i (by simp) rfl
+  map_comp _ _ := by ext x : 3; refine TwistedSection.ext ?_; funext i V h a; exact x.val_congr i (by simp) rfl
 
 @[simp]
 theorem twistedPresheaf_map_val {T T' : Cᵒᵖ} (f : T ⟶ T') (x : (twistedPresheaf g).obj T)

@@ -1,4 +1,5 @@
 import BraidKnotOctonion.SYTHookGNWWiring
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SYTHookGNWRatio — the per-corner hook ratio (toward `gnwHookIdentity`)

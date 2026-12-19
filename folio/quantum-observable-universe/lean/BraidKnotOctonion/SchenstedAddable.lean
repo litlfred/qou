@@ -1,5 +1,6 @@
 import BraidKnotOctonion.SchenstedShapeRun
 import HeckeTemperleyLieb.SchenstedTableau
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SchenstedAddable — addable-cell sequences peel back as corners (brick 20)

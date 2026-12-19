@@ -22,6 +22,7 @@ import Mathlib.GroupTheory.SpecificGroups.Alternating
 import Mathlib.GroupTheory.Index
 import Mathlib.GroupTheory.GroupAction.Quotient
 import Mathlib.Data.Fintype.Perm
+import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
 
 namespace alternatingGroup
 

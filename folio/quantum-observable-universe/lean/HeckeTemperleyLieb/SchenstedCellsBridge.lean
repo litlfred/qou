@@ -1,6 +1,7 @@
 import HeckeTemperleyLieb.SchenstedRecordingShift
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Fin
+import MathlibExt.ListSorted
 
 /-!
 # Cells-content bridge for row-length Young diagrams

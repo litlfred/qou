@@ -6,6 +6,7 @@ import BraidKnotOctonion.PLTriangulation
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.IntervalCases
+import MathlibExt.SimplicialComplexOld
 
 set_option autoImplicit false
 
@@ -378,23 +379,24 @@ noncomputable def sliceComplex [DecidableEq E] (K : SimplicialComplex 𝕜 E)
     (hdim : ∀ s ∈ K.faces, s.card ≤ 3) (hgen : ∀ s ∈ K.faces, ∀ v ∈ s, ψ v ≠ c) :
     SimplicialComplex 𝕜 E where
   faces := {σ | ∃ τ ∈ K.faces, crossSet ψ c τ = σ ∧ σ.Nonempty}
-  empty_notMem := fun ⟨_, _, _, h⟩ => Finset.not_nonempty_empty h
   indep := by
     rintro σ ⟨τ, hτ, rfl, -⟩
     exact affineIndependent_of_card_le_two 𝕜 (card_crossSet_le_two (hdim τ hτ))
-  down_closed := by
-    rintro σ t ⟨τ, hτ, rfl, hne⟩ hts ht
-    by_cases heq : t = crossSet ψ c τ
-    · exact ⟨τ, hτ, heq.symm, heq ▸ hne⟩
-    have hlt : t.card < (crossSet ψ c τ).card :=
-      Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨hts, heq⟩)
-    have h2 := card_crossSet_le_two (ψ := ψ) (c := c) (hdim τ hτ)
-    have hpos : 0 < t.card := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr ht)
-    obtain ⟨x, rfl⟩ := Finset.card_eq_one.mp (show t.card = 1 by omega)
-    obtain ⟨u, hu, v, hv, hu', hv', rfl⟩ := mem_crossSet.mp (hts (Finset.mem_singleton_self x))
-    refine ⟨{u, v}, K.down_closed hτ ?_ (by simp), crossSet_pair hu' hv',
-      Finset.singleton_nonempty _⟩
-    exact Finset.insert_subset hu (Finset.singleton_subset_iff.mpr hv)
+  isRelLowerSet_faces := Geometry.SimplicialComplex.isRelLowerSet_of_old
+    (fun ⟨_, _, _, h⟩ => Finset.not_nonempty_empty h)
+    (by
+      rintro σ t ⟨τ, hτ, rfl, hne⟩ hts ht
+      by_cases heq : t = crossSet ψ c τ
+      · exact ⟨τ, hτ, heq.symm, heq ▸ hne⟩
+      have hlt : t.card < (crossSet ψ c τ).card :=
+        Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨hts, heq⟩)
+      have h2 := card_crossSet_le_two (ψ := ψ) (c := c) (hdim τ hτ)
+      have hpos : 0 < t.card := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr ht)
+      obtain ⟨x, rfl⟩ := Finset.card_eq_one.mp (show t.card = 1 by omega)
+      obtain ⟨u, hu, v, hv, hu', hv', rfl⟩ := mem_crossSet.mp (hts (Finset.mem_singleton_self x))
+      refine ⟨{u, v}, K.down_closed_ne hτ ?_ (by simp), crossSet_pair hu' hv',
+        Finset.singleton_nonempty _⟩
+      exact Finset.insert_subset hu (Finset.singleton_subset_iff.mpr hv))
   inter_subset_convexHull := by
     rintro _ _ ⟨τ, hτ, rfl, -⟩ ⟨τ', hτ', rfl, -⟩
     rw [← convexHull_inter_hyperplane τ (hgen τ hτ),
@@ -454,7 +456,7 @@ theorem sliceComplex_vertex {x : E} (hx : {x} ∈ (sliceComplex K hdim hgen).fac
   obtain ⟨τ, hτ, h, -⟩ := hx
   obtain ⟨u, hu, v, hv, hu', hv', hx⟩ :=
     mem_crossSet.mp (h ▸ Finset.mem_singleton_self x : x ∈ crossSet ψ c τ)
-  exact ⟨u, v, K.down_closed hτ (Finset.insert_subset hu (Finset.singleton_subset_iff.mpr hv))
+  exact ⟨u, v, K.down_closed_ne hτ (Finset.insert_subset hu (Finset.singleton_subset_iff.mpr hv))
     (by simp), hu', hv', hx.symm⟩
 
 /-- **Each edge of the slice lies in a triangle of `K`**. -/

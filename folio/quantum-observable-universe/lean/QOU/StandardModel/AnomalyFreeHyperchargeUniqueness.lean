@@ -332,7 +332,7 @@ theorem neutral_lepton_iff (h6 : IsUnit (6 : K)) (c : Charges K) (hc : IsChiralS
   unfold HasNeutralLepton charge
   constructor
   · rintro ⟨i, hi⟩
-    fin_cases i <;> simp only [twoT3, hyp, hL] at hi
+    fin_cases i <;> simp only [twoT3, hyp, hL, Fin.zero_eta, Fin.mk_one, Fin.isValue] at hi
     · left
       linear_combination -2 * Ring.inverse (6 : K) * hi + Ring.inverse (6 : K) * e2 - c.yQ * e6
     · right
@@ -352,12 +352,12 @@ theorem neutral_lepton_iff_three_eighths [CharZero K] [NoZeroDivisors K] (h6 : I
         Ring.inverse (∑ s : State, charge c s ^ 2) = 3 * Ring.inverse 8 := by
   obtain ⟨e2, -, e6⟩ := six_units h6
   have h8 : IsUnit (8 : K) := by
-    have := ((isUnit_of_mul_eq_one _ _ e2).mul (isUnit_of_mul_eq_one _ _ e2)).mul
-      (isUnit_of_mul_eq_one _ _ e2)
+    have := ((IsUnit.of_mul_eq_one _ e2).mul (IsUnit.of_mul_eq_one _ e2)).mul
+      (IsUnit.of_mul_eq_one _ e2)
     rwa [show (2 : K) * 2 * 2 = 8 by norm_num] at this
   have e8 := Ring.mul_inverse_cancel _ h8
   have eD := Ring.mul_inverse_cancel _ hden
-  rw [neutral_lepton_iff h6 c hc, weakTraceRatio_eq (isUnit_of_mul_eq_one _ _ e2) c hc hden]
+  rw [neutral_lepton_iff h6 c hc, weakTraceRatio_eq (IsUnit.of_mul_eq_one _ e2) c hc hden]
   constructor
   · rintro (h | h) <;> rw [h]
     · rw [inverse_eq_of_mul_eq_one (b := 3 * Ring.inverse (8 : K)) (by
@@ -419,12 +419,12 @@ theorem anomalyFree_neutral_forces_hypercharge [CharZero K] [NoZeroDivisors K]
       fin_cases i <;> simp [charge, twoT3, hyp, hL, hi2] at hi
   have hscale := (neutral_lepton_iff h6 c hch).mp hn
   have h8 : IsUnit (8 : K) := by
-    have := ((isUnit_of_mul_eq_one _ _ e2).mul (isUnit_of_mul_eq_one _ _ e2)).mul
-      (isUnit_of_mul_eq_one _ _ e2)
+    have := ((IsUnit.of_mul_eq_one _ e2).mul (IsUnit.of_mul_eq_one _ e2)).mul
+      (IsUnit.of_mul_eq_one _ e2)
     rwa [show (2 : K) * 2 * 2 = 8 by norm_num] at this
   have e8 := Ring.mul_inverse_cancel _ h8
   have hden : IsUnit (1 + 60 * c.yQ ^ 2) := by
-    refine isUnit_of_mul_eq_one _ (3 * Ring.inverse 8) ?_
+    refine IsUnit.of_mul_eq_one (3 * Ring.inverse 8) ?_
     rcases hscale with h | h <;> rw [h] <;>
       linear_combination 5 * Ring.inverse (8 : K) * (6 * Ring.inverse (6 : K) + 1) * e6 + e8
   exact ⟨hch, hscale, (neutral_lepton_iff_three_eighths h6 c hch hden).mp hn⟩

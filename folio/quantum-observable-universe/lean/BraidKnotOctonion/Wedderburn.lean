@@ -7,6 +7,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Algebra.Algebra.Hom
 import BraidKnotOctonion.IdentityIContentDecomposition
 import BraidKnotOctonion.SYTHookGNW
+import MathlibExt.ListSorted
 
 open BigOperators
 

@@ -1,4 +1,5 @@
 import BraidKnotOctonion.SYTEnumerationFintype
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.SYTHookFormula — the hook-length formula `dimSYT = dimHLF`, closed for `n ≤ 4`
