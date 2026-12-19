@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/thm-borromean-character-fibre"
   ],
   "leanRef": "qou:QOU.BraidsAndKnots.MaximalTorusWeightCompletenessAndSl3ModularN46.companionE_three_strand_tl_and_yang_baxter",
+  "leanVerified": true,
   "text": "maximal-torus-kms-csco-and-sl3-modular-proof.md",
   "provenance": "authored"
 }

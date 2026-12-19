@@ -91,7 +91,7 @@ export default paper({
     chapterRef({ dir: "authors-note" }),
 
     // Owner ruling 2026-12-18 (17:31Z): three volumes, Mechanics,
-    // Elements, Empirical Comparisons (meqou-volumes.ts). Each volume opens
+    // Elements, Empirics (meqou-volumes.ts). Each volume opens
     // with a `partTitle` banner; LaTeX supplies the "Part N" prefix, so the
     // value is the bare title. Later chapters belong to the same Part until
     // the next `partTitle`.
@@ -111,13 +111,20 @@ export default paper({
     chapterRef({ dir: "brings-surface" }), // Bring's surface (deep): χ = −6, S_5/A_5 action, cohomological defect
     chapterRef({ dir: "mass-endomorphism" }), // The Mass Endomorphism: categorical mass identity, topological mass decomposition, complex volume, Markov-trace endomorphism, χ-character closed forms
     chapterRef({ dir: "climax-volume-mass" }), // q-Hyperbolic Geometry: Möbius energy, crossing energy & skein asymmetry, Lagrange resolvents, knot-operator energy, spectral filter
+    chapterRef({ dir: "mechanics-of-the-aether" }), // Mechanics of the Aether: emergence material that cites nothing in Vols II–III (pressure, q-NS and vortices so far; owner 2026-12-18)
 
     // ── Volume II: Elements. Particle definitions, the Standard Model and the
     // eightfold way, nuclei, atoms and molecules, then the emergence chapters.
     chapterRef({
-      dir: "knots-particles-confinement",
+      dir: "particles-defined",
       partTitle: "Elements",
-    }), // Knots, Particles, and Confinement: particle definitions, hadron algebra, Borromean nucleons, electroweak torus-link triplet, confinement/shell hierarchy
+    }), // Particles: every particle definition with a plain-words paragraph (owner tap 2026-12-18)
+    chapterRef({ dir: "sm-forces-and-charges" }), // SM guide 1: forces, gauge groups, charges, handedness (owner 2026-12-18)
+    chapterRef({ dir: "sm-qed" }), // SM guide 2: light and charge, QED
+    chapterRef({ dir: "sm-qcd" }), // SM guide 3: colour, gluons, confinement, QCD
+    chapterRef({ dir: "sm-weak-force" }), // SM guide 4: W, Z, handedness, Higgs mechanism
+    chapterRef({ dir: "sm-one-generation" }), // SM guide 5: sixteen states, hypercharge, charges balance
+    chapterRef({ dir: "knots-particles-confinement" }), // Knots, Particles, and Confinement: particle definitions, hadron algebra, Borromean nucleons, electroweak torus-link triplet, confinement/shell hierarchy
     chapterRef({ dir: "eightfold-way" }), // The Eightfold Way and Flavor Structure: A₂ from 3-strand braiding, SU(3) flavor multiplets, U-spin, octonionic color algebra, q-deformation
     chapterRef({ dir: "mass-theory" }), // Mass Analysis: geometric face, archimedean face, elementary particle, gauge, and nuclear mass pipeline
     chapterRef({ dir: "nuclear-interactions" }), // Nuclear Interactions and Binding: Gröbner–Shirshov reduction, LP/SDP operator selection, beta decay, atomic braid mass, Q-values
@@ -129,11 +136,11 @@ export default paper({
     chapterRef({ dir: "information-theory" }), // Information-theoretic perspectives
     chapterRef({ dir: "measurement-observation" }), // [NEW Ch 20 — Phase 6 scaffold] Quantum measurement as fibre-functor behaviour
 
-    // ── Volume III: Empirical Comparisons, over R = the real numbers. Each
+    // ── Volume III: Empirics, over R = the real numbers. Each
     // comparison cites the defining lemma or definition and shows results.
     chapterRef({
       dir: "predicted-spectra",
-      partTitle: "Empirical Comparisons",
+      partTitle: "Empirics",
     }), // [NEW Ch 13 — Phase 5] Predicted spectra: fundamental fermions, mesons/nucleons, atomic shells, EM coupling — split from archimedean-universe
     chapterRef({ dir: "observations" }), // Ch 14 Physical observations / CODATA
 

@@ -10,4 +10,7 @@ export default proof({
   of: "conj:hook-weight-derivation",
   title: "Hook-weight conjecture",
   uses: ["conj:hook-weight-derivation"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-18", body: "Sketch, not a proof (bean qou-skf0 triage, 2026-12-18). It relies on `conj:shell-transition-knot`; in addition the beta_4 scale is not derived." },
+  ],
 });

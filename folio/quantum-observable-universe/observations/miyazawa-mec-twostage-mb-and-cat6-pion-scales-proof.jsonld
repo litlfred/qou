@@ -19,6 +19,7 @@
     "papers/quantum-observable-universe/blocks/def-borromean-baryon"
   ],
   "leanRef": "qou:QOU.StandardModel.MiyazawaMagneticMecAndTwoStageBottomRG.miyazawa_mec_and_twostage_bottom_rg_package",
+  "leanVerified": true,
   "text": "miyazawa-mec-twostage-mb-and-cat6-pion-scales-proof.md",
   "provenance": "authored"
 }

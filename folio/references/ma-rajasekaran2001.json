@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ma-rajasekaran2001",
+  "type": "article-journal",
+  "title": "Softly broken $A_4$ symmetry for nearly degenerate neutrino masses",
+  "author": [
+    {
+      "family": "Ma",
+      "given": "Ernest"
+    },
+    {
+      "family": "Rajasekaran",
+      "given": "G."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "volume": "64",
+  "page": "113012",
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevD.64.113012",
+  "URL": "https://doi.org/10.1103/PhysRevD.64.113012",
+  "_comment": [
+    "arXiv:hep-ph/0106291. A4 as a lepton family symmetry."
+  ]
+}
