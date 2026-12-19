@@ -16,3 +16,20 @@ At c = 6 the volume ranges from 3.164 to 7.328, a factor 2.32. So the volume is 
 V(cell) = sum over ideal tetrahedra of D(z_i). For the Borromean cell: 8 tetrahedra (or 2 octahedra) with z = i gives 8 G exactly, so the corpus proton cell has a derived volume.
 The step crossing number to volume is therefore replaced by cell data (tetrahedra count and shapes), which the corpus triangulation supplies, and the open derivation is the dictionary k (crossing steps of the Hecke tower) to cell data.
 Nothing is wired; no Lean (the exact identity Vol(Borromean) = 8 G is a classical fact, cited, not proved here).
+
+## Addendum: SnapPy check and the tetrahedra-count rule (scope a/b)
+SnapPy (pip install snappy, 2026-12-19) verified every census volume above (4_1 2.0298832128, 5_2 2.8281220883, 6_1 3.1639632289, 6_2 4.4008325161, 6_3 5.6930210913,
+Whitehead 5^2_1 3.6638623767, Borromean 6^3_2 7.3277247534). arXiv.org was not reachable (HTTP 000), so Lackenby and Dasbach-Lin stay cited from memory.
+
+Rule fixed before any radius was looked at: "the minimal triangulation's tetrahedra count t is a function of the crossing number c". SnapPy's t:
+| link | c | t | Vol / t |
+|---|---|---|---|
+| 4_1 | 4 | 2 | 1.0149 |
+| 5_2 | 5 | 3 | 0.9427 |
+| Whitehead | 5 | 4 | 0.9160 |
+| 6_1 | 6 | 4 | 0.7910 |
+| 6_2 | 6 | 5 | 0.8802 |
+| 6_3 | 6 | 6 | 0.9488 |
+| Borromean | 6 | 8 | 0.9160 |
+The rule fails: at c = 5 t is 3 or 4, at c = 6 it is 4, 5, 6 or 8. So neither V nor t is a function of c (scope b for both). The census triangulation from SnapPy is a software output, not a proof of minimality.
+What holds throughout: Vol / t <= v_3 = 1.01494 (a regular ideal tetrahedron has maximal volume). The crossing-to-volume dictionary has to go through the cell, not the word length. Not run against any radius.
