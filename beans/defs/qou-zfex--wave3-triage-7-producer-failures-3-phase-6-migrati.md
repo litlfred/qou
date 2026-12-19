@@ -104,3 +104,12 @@ Still open: re-run the 25 producers the wave never reached; run the three long o
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 — mpf(repr( audit done (thread "Drain witness and exact-arithmetic hygiene beans", session https://claude.ai/code/session_0151ZZK1QTmAWw1e9irdJJ2H)
+Measured on main at 342af87df4: 106 `mpf(repr(` lines in computations/ (155 in August). Classified each by where its argument comes from:
+- Already guarded with `isinstance(x, str)` / `isinstance(x, float)`: derive_q_values, bond_edge_set_selection_probe, per_atom_audit_witnesses, binding_per_block_magnitude_a3_probe, canonical_ordering_dof_probe.
+- chi from the pyhecke_native float64 kernel (`chi_q_atomic_all_partitions`): 13 deltalambda / probe sites. Always float, so repr does not break. (They are float64 inputs; that is a separate precision question, not this crash.)
+- Witness or JSON reads: gram-matrix-dual `gram_matrix` (float), AME2020 `_ame_entry` keV fields (float), delta-lambda-canonical-residual `q0` (float), qbeta-5two-n6 results `B_qstar` (float), pyhecke LP `to_dict` duality_gap/primal_obj (`float(...)`). None is a string today.
+- The rest wrap local floats, snappy volumes, perf_counter timers or comments.
+Verdict: no live site reads a string-valued field, so the crash class seen in wave 3 has no remaining instance. Spot run: h1_exponent_location_probe exits 0 (its allPassed false is the committed state too). Item ticked; no code change. Remaining items: re-run the ~25 unreached producers, the long-budget runs.
+- [x] follow-up: audit the `mpf(repr(` sites against string-valued fields
