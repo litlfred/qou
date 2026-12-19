@@ -32,3 +32,9 @@ Parent `qou-trd0` -> `dgap`. This bean's own body says "Parent dgap", and `dgap`
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 Derive N26 thread (short end)
+Local commit a03ed530d14 (branch claude/dgpd-short-chains-2026-12-19, not pushed: this session pushes only claude/project-thread-z5xvy2; carried there after PR 14243 merges). Patch: /mnt/project-files/dgpd-short-chains/.
+Chains: delta-q-h-bracket-identity (Lean-proven general k), interface-quadratic-identity (Lean TwoRoutes.averaged_crossing_squared_scalar; excludes the measured extremal-R comparison), weak-symmetric-normalization-value (factorisation only; conjecture not promoted), delta-lambda-dim-weight-proof (Burnside; Lean n=3..6), delta-lambda-sign-rule-proof (Macdonald I.1.5). Validator: all five pass.
+Tool fix: derivation_gap_categorize.py now imports the validator's SCRIPT_REGEX; its own regex was case-sensitive and kept trailing punctuation, so "script: foo.py." counted as unbacked. D-singleton 1794 -> 1788.
+Skipped: binding_ghost_gram_quadratic.py (float64 exploratory on the old Gram, not a clean derivation).
