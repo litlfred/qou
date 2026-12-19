@@ -147,6 +147,29 @@ slides `η_X` through, and `β_{𝟙,-}` is the unitors. Stage T0, `lean`-direct
 axioms `propext`, `Classical.choice`, `Quot.sound` only. Still not covered: the `End_M(m)` form,
 which needs a braided-compatible module action.
 
+### 3b. Preregistered 2026-12-19 16:50Z, before any proof: the internal end is an `L`-comodule monoid
+
+Literature: Majid (1995) §9.4 \cite{majid1995}. Every algebra in a braided category is a comodule
+algebra over the coend, with the braided product on `L` (transmutation).
+
+Setting: `[BraidedCategory C]`, a left `C`-action on `D`, `I : InternalEnd m` with `I.E`
+left-dualisable, and coend data: components `ι_E`, `ι₀` on `𝟙`, `ι₂` on `E ⊗ E`, plus `μ` with the
+§3a hypothesis. The dinaturality hypotheses are stated with Mathlib's adjoint mate `ᘁf`, along
+`I.mul` and `I.one`. For `E ⊗ E` the dual is `ᘁE ⊗ ᘁE`, through a pairing built here from `unit₂`
+and its counit; its two zigzag identities are proved, not assumed.
+
+* **Claim (product):** `I.mul ≫ δ_E = ((δ_E ⊗ δ_E) ≫ (L ◁ β_{E,L} ▷ E) ≫ (μ ▷ (E ⊗ E))) ≫ (L ◁ I.mul)`,
+  up to associators.
+* **Claim (unit):** `I.one ≫ δ_E = δ_𝟙 ≫ (L ◁ I.one)`, where `δ_𝟙` is the coaction of `𝟙` built from `ι₀`.
+* **Prediction:** both follow from `coact_natural` plus §3a. Two points the prediction makes explicit:
+  1. The action plays no role beyond producing `I.mul` and `I.one`.
+  2. No compatibility between the action and the braiding is needed.
+
+  The comodule-algebra property belongs to any monoid object of `C`. It is not a property of the
+  module category.
+* **If it fails:** record the failing step. If a compatibility condition on the action turns out
+  to be needed after all, state it, and do not add it silently.
+
 Route A is small and closes (a)–(b) formally. Route B is the positive pull-back and is larger.
 Route C stays after τ and belongs with the Podleś block in Models (2026-12-18 placement).
 
