@@ -87,7 +87,8 @@ from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
 Q0_MP_PIN = Q_50_DIGIT_STR
 Q_BETA_CODATA_MEV = mp.mpf("0.78233")  # CODATA Q_β = m_n - m_p - m_e
-M_E_MEV = mp.mpf("0.51099895069")  # CODATA m_e
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E  # CODATA m_e
 
 
 def main() -> int:
