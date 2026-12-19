@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T11:44:37Z
+updated_at: 2026-12-19T12:00:26Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,7 +30,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-19T11:44:37Z
+- none pushed within 30 min as of 2026-12-19T12:00:26Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -52,7 +52,7 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-19T11:44:37Z from live section files._
+_Generated 2026-12-19T12:00:26Z from live section files._
 
 **Section: aether filtrations, global inverse problem** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX)) — from `section-aether-filtrations-inverse.md`
 - None for the owner. Both cards answered 23:34Z (admit; narrow statements).
@@ -647,7 +647,7 @@ Updated: 2026-12-19T01:03Z
 #### Refresh cadence
 - Nothing has changed for 13 hours, so scheduled refreshes have stopped. PR 14183 is subscribed, so the merge or any review or CI event wakes this thread, and this file is updated then.
 
-<!-- file:section-process-tooling-drain.md (modified 2026-12-19 06:05Z) -->
+<!-- file:section-process-tooling-drain.md (modified 2026-12-19 11:49Z) -->
 #### Section: process and tooling drain (qou-5vkl), rlqb precision gates
 
 Thread: [Drain process and tooling beans](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu2Un4kQU9tmADTJvxVdsmoT)
@@ -688,6 +688,9 @@ Branch: `claude/project-thread-8zx7uz` (litlfred/qou). Bean: `qou-rlqb` (12 red 
    They differ by about 1 ppb in 1/α.
    Recommended: h², because ħ_q² is not bar-invariant.
    Default if unanswered: nothing changes and both stay.
+
+
+- 2026-12-19 12:40Z: Q2 ANSWERED by owner card: "Use h² everywhere". EM Form-B cubic switched to h² in 18 producers + table block EM column; 1/α = 137.03599912695. PR 15798 head e2ed2583bf (merged main in). Open: EW α_v cubic (N_v) still ħ_q²; separate owner card raised (switch moves N_v by 1.5e-10 relative).
 
 <!-- file:section-proof-sketches.md (modified 2026-12-19 04:34Z) -->
 #### Section: proof sketches to full proofs (bean qou-skf0)
@@ -1013,3 +1016,4 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T11:11:00Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T11:27:39Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T11:44:37Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T12:00:26Z keeper: heartbeat (0 live peer(s) under qou-swrm).
