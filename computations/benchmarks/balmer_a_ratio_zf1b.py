@@ -9,7 +9,7 @@ nonrelativistic. The time unit cancels in the ratio.
 
 Comparison target: NIST ASD (SRD 78), Lines form, H I, summed rows 2-3 and 2-4, column Aki,
 https://physics.nist.gov/cgi-bin/ASD/lines1.pl?spectra=H+I&limits_type=0&low_w=&upp_w=&unit=1&format=3&line_out=0&en_unit=1&output=0&page_size=15&show_obs_wl=1&A_out=0&intens_out=on&allowed_out=1&forbid_out=1&conf_out=on&term_out=on&enrg_out=on&J_out=on&g_out=on
-accessed 2026-12-19. Two numbers, comparison only.
+accessed 2026-12-19 (the live form returned a server error at run time; the two summed rows were read from the NIST ASD export committed by PR 15815, computations/data/nist-asd-h1/h1-lines.tsv, rows 656.2819 nm and 486.1333 nm). Two numbers, comparison only.
 """
 from __future__ import annotations
 import json
@@ -67,7 +67,7 @@ out = dict(bean="qou-zf1b", observable="O2 = A(3->2)/A(4->2)",
            f_2_3=str(f23), f_2_4=str(f24), f_2_3_dec=dec(f23), f_2_4_dec=dec(f24),
            O2_pred_exact=str(O2), O2_pred=dec(O2))
 # NIST summed-row Aki (s^-1), filled in after the prediction above was committed
-NIST_A = {3: None, 4: None}
+NIST_A = {3: "4.4101e7", 4: "8.4193e6"}
 if all(NIST_A.values()):
     O2_nist = F(NIST_A[3]) / F(NIST_A[4])
     rel = O2 / O2_nist - 1
