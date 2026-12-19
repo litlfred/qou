@@ -24,3 +24,6 @@ A Bring reason that selects one C5 line of H^{1,0} as the coupling line (it must
 ## 2026-12-19 note (thread "Find what fixes the CKM CP sign", PR 15808)
 
 Stabiliser table, exact (probe computations/probes/ckm_coupling_line_stabiliser_probe.py, audit docs/audits/2026-12-19-ckm-coupling-line-stabiliser.md): for every C5 and split, H ∩ N(C5) acts on the four lines by all units for S5 and S4, by ±1 for A5 and for the 3+2 split S3×S2, and trivially for S3×1 (weak strands labelled). So the unordered weak pair leaves a pair {d,-d}; labelling up/down is the minimal listed datum that can mark one line. Candidate rule (not derived): the ζ^k-eigenline of the unique g ∈ C5 with g(u)=d. Scope (a). Still open; owner card on whether to add a remark + Lean.
+
+
+2026-12-19 (later): owner card "Yes, remark plus Lean" done in PR 15808 head 2a9ac0fdc5: rem:ckm-coupling-line-stabiliser + QOU/StandardModel/CkmCouplingLineStabiliser.lean (3+2 split acts by +-1, labelled weak strands trivially; sorry-free). Premise still open: which line the labelled strands mark is a choice. Bean stays open.
