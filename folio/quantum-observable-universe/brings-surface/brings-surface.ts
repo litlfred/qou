@@ -31,6 +31,7 @@ export default chapter({
       renamedFrom: ["sec:archimedean-preamble", "sec:physical-regimes"],
       blocks: [
         "archimedean-preamble",
+        "brings-surface-chapter-thread",
         "physical-regimes-intro",
         "bring-algebraic-substructure-intro",
         "hyperelliptic-quintic",
@@ -301,20 +302,6 @@ export default chapter({
       ],
     }),
     section({
-      title: "Two-photon Hecke normal-form channels and colour content",
-      label: "sec:two-photon-hecke-colour-channels",
-      blocks: [
-        "two-photon-hecke-colour-channels-intro",
-        "trivial-knot-photon-interpretation-table5-data",
-        "knot-basis-color-content",
-        "trivial-knot-photon-interpretation",
-        "trivial-knot-photon-interpretation-table4-data",
-        "trivial-knot-photon-interpretation-table3-data",
-        "trivial-knot-photon-interpretation-table2-data",
-        "trivial-knot-photon-interpretation-table1-data",
-      ],
-    }),
-    section({
       title: "Bring fibres, the inter-nucleon channel, and charge conjugation",
       label: "sec:bring-fibres-charge-conjugation",
       renamedFrom: ["sec:brings-surface-orphan-reconnect"],
@@ -331,6 +318,7 @@ export default chapter({
       title: "Задачи: Bring's surface as a concrete genus-4 curve",
       label: "sec:brings-zadachi",
       blocks: [
+        "brings-zadachi-intro",
         "brings-surface-unit-circle",
         "brings-surface-example",
         "chi-minus-six-chain",
@@ -342,6 +330,7 @@ export default chapter({
       title: "Compléments sur la surface de Bring: Complements on Bring's Surface",
       label: "sec:brings-complements-geometry",
       blocks: [
+        "brings-complements-geometry-intro",
         "primordial-vortex",
         "geometric-drag",
         "x5-z5-automorphism-interpretation",
@@ -374,6 +363,7 @@ export default chapter({
       title: "Compléments sur le cône tétraplectique: Complements on Bring's Cone",
       label: "sec:brings-complements-spectral",
       blocks: [
+        "brings-complements-spectral-intro",
         "bring-tree-cotree",
         "cyclotomic-reduction",
         "quaternionic-spectral-resolvents-remark",
@@ -403,6 +393,7 @@ export default chapter({
       title: "Compléments sur la filtration de genre: Complements on Genus Filtration",
       label: "sec:brings-complements-filtration",
       blocks: [
+        "brings-complements-filtration-intro",
         "bring-heat-trace-remark",
         "embeddability-closure-spectral-filter",
         "embeddability-closure-interpretation",

@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-mass-endomorphism-zadachi-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:mass-endomorphism-zadachi-intro",
+  "kind": "prose",
+  "title": "ÐÐ°Ð´Ð°ÑÐ¸: the mass identity and topological mass for $\\mathrm{SU}(2)$",
+  "text": "mass-endomorphism-zadachi-intro.md",
+  "provenance": "authored"
+}
