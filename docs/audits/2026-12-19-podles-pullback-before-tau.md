@@ -5,9 +5,8 @@ pullback"*. Lead 9 of the 2026-12-19 derivation-gap ranking
 (`/mnt/project-files/derivation-gap-ranking-2026-12-19/ranking.md`), dispatched 2026-12-19 on the
 owner's *"Dispatch siblings on each lead"*.
 
-**Status: research note. No content block, no Lean, no number changes.** It states what can and
-cannot be pulled back, names a precise Lean target for each route, and stops there. The routes go
-to the owner on a decision card before any math PR (ask-owner rule, 2026-12-07).
+**Status: research note plus two T0 Lean files; no content block, no number changes.** The owner
+chose route A then B on a card (2026-12-19 13:12Z, *"A then B (characters, then internal end)"*).
 
 ## 0. Question
 
@@ -73,7 +72,7 @@ the pre-τ form of "`S²_{q,c}` is a right `O_q(SU(2))`-comodule algebra".
 This is a scope-(a) statement for the character route (it holds for characters natural in every
 morphism of `C`); it does not exclude a pre-τ Podleś sphere, it says where it lives.
 
-## 3. Lean targets (none written yet)
+## 3. Lean targets
 
 | Route | Statement | Stage |
 |---|---|---|
@@ -81,11 +80,18 @@ morphism of `C`); it does not exclude a pre-τ Podleś sphere, it says where it 
 | B | internal end: for a left `C`-action on `M` with internal Hom, `End_M(m)` is a monoid object and carries an `L`-coaction compatible with `coeff` | T0, but needs a module-category action structure the pinned Mathlib may not have |
 | C | the `U_q(sl₂)` check after τ: the Podleś K-matrix solves the reflection equation and is not a C-morphism | T2/T3, post-τ, Volume I Models only |
 
+**Done (2026-12-19):** route A is `QOU/PreTranscription/T0CoendCharacterCentral.lean` (`toEnd`, `ofEnd`,
+`toEnd_ofEnd`, `ofEnd_toEnd`, `toEnd_natural`, `ofEnd_dinatural`). The monoid half of route B is
+`QOU/PreTranscription/T0InternalEndMonoid.lean` (`InternalEnd`, `mul`, `one`, `one_mul`, `mul_one`,
+`mul_assoc`, over Mathlib's `MonoidalLeftAction`). Both are stage T0, `lean`-direct exit 0,
+sorry-free. Still open in route B: the `L`-coaction on `End_M(m)` and its compatibility with
+`coeff`.
+
 Route A is small and closes (a)–(b) formally. Route B is the positive pull-back and is larger.
 Route C stays after τ and belongs with the Podleś block in Models (2026-12-18 placement).
 
 ## 4. Open
 
-* Route B cost: the pinned Mathlib has `Mathlib/CategoryTheory/Monoidal/Action/Basic.lean` (`MonoidalLeftAction`), so the action structure exists; internal Hom for an action does not, and would be written here.
+* Route B: the pinned Mathlib has `Mathlib/CategoryTheory/Monoidal/Action/Basic.lean` (`MonoidalLeftAction`), so the action structure exists. Its olean is not on the cache branch; build it with `lean -o` (9 s).
 * Whether the jet-rigid hypothesis (duals only for `V` and the truncations) changes (a): it does
   not, since `End_C(V)` is still scalars, but this should be stated on the restricted objects.
