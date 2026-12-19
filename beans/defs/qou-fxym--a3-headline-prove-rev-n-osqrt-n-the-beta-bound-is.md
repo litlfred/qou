@@ -379,3 +379,28 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
 Not closable: the headline O(sqrt n) bound is still open. HookSumRowTangentBound, HardWallProjection and RoundedWaterfillExchange are on main under `lean/BraidKnotOctonion/` (moved from `QOU/BraidKnot/`).
+
+## 2026-12-19 — the 11-28 counterexample is reproduced and extended to every offset r = 4..51 (thread "Finish flavour mass PRs", session_0151ZZJyiRTckgRP7mWhuznd)
+
+The 11-28 scratch code was lost (the /mnt path no longer exists). Rebuilt as a committed,
+preregistered probe on branch `claude/rev-excess-off-triangular-2026-12-19`:
+`computations/deltalambda/rev_excess_off_triangular_limit_points_probe.py` (predictions committed in
+375fe91750 before the first run), witness `computations/rev-excess-off-triangular-limit-points.witness.json`.
+mpmath 60 dps, 4/4 pass, 2 s.
+
+- P1: both 11-28 families reproduce to all 16 digits recorded (V = −8.6116263220305, −7.9968576061595),
+  with the β-form evaluator agreeing with a direct hook count to 2e-59. Gap convention: top to bottom,
+  ending at β = 0.
+- P2: 52 explicit edge shapes, one per offset r = 0..51, are bulk-independent (bulk 200 vs 400: 7e-37).
+  So each gives liminf_k e_{T_k+r} ≥ V(r).
+- P3: V(r) > κ = −10.72317 at every r = 4..51.
+- P4: the largest is V(37) = −7.24253, 3.48 above κ. V rises from r ≈ 4 to a plateau near −7.25..−7.4
+  for r ≈ 28..47, then falls (edge-length cap of the search).
+
+Scope (a). Lower bounds from a LOCAL float64 scratch search, evaluated exactly. Not the limits, not the
+sup over r. The r = 0..3 shapes sit below κ only because the search did not reach the triangular
+optimum (which needs an interior run); they are not claimed below κ. If the triangular limit is κ
+(qou-as81 certification), e_n has no limit. The values climbing with r while the search's edge cap binds
+suggest the right object is a scaling r ~ c·k profile, not fixed-offset limits — reading, not finding.
+
+Status stays todo (13a). PR waits on the owner (math PR rule).
