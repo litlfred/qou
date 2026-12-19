@@ -22,3 +22,6 @@ Erratum to the preregistration table: R_pred at pbar 3.5 is 17.94, not 17.62 (ar
 
 Scope (a): this period-step reading, alone, does not carry to heteronuclear p-block dimers. With the Kratzer (3), contact-plus-range (9), Morse period rules and now this, none of the
 single-number or period-only ranges has passed a held-out set; the observed w_e x_e/B_e plateaus near 8 to 14 for periods 3 and above and 7 to 12 in period 2. The gap note stands.
+
+## Owner questions
+- Is there a different angle on the molecular Morse range you want tried (for example a derived link between the nuclear strand length and the Bohr scale), or should qou-zf3c rest on the gap note? Default if unanswered: the range hunt stops and the bean stays open.
