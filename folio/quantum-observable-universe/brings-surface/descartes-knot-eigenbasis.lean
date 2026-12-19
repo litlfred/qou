@@ -1213,7 +1213,7 @@ theorem descartes_knot_eigenbasis_schurWeyl (D : DescartesData) (m : ℕ) :
         (∀ lam, w lam ∈ descartesIsoComp D k lam) ∧
         ∀ lam, 2 < (partitionShape lam).colLen 0 → w lam = 0) :=
   ⟨descartes_seminormalRep_surjective D m,
-   fun x g => jimbo_isotypicDecomp 2 D.q D.q_ne_zero (descartes_notRootOfUnity D) m x g,
+   fun x g => rho_isotypicDecomp 2 D.q D.q_ne_zero (descartes_notRootOfUnity D) m x g,
    mult_eq_bot_iff D.q D.q_ne_zero (descartes_notRootOfUnity D) m,
    fun _ x y hx => exists_uqImage_map D.q_ne_zero (descartes_notRootOfUnity D)
      (uqImage_eq_centralizer_ordered 2 D.q m D.q_ne_zero (descartes_notRootOfUnity D)) x y hx,
