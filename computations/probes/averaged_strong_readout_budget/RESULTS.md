@@ -344,6 +344,10 @@ Diagnostic, not scored: reading D (5.867 MeV) gives -2.275 on the G arm.
 
 Reading of the result. Of the isovector stiffness the readout needs, the corpus now derives: the cells
 (10.5 MeV, Addendum 10), the Pauli kinetic term (11.7 MeV, Addendum 9) and the OPE tensor term (2.9 MeV here).
-About 5.2 MeV (N-Z)^2/A is still missing on the G arm. Which of the two tensor readings (U, D) is right is an
-open corpus question, not decided here; the difference between them (2.9 MeV) is about half the remaining gap,
-so deciding it is now the highest-value step. Scope (a). Nothing is wired.
+About 5.2 MeV (N-Z)^2/A is still missing on the G arm.
+
+Correction to the first version of this note, made the same hour: it called the choice between the two tensor
+readings open. It is not. `bulk_coefficients_derived/RESULTS.md` §12 already shows reading D is not a pure
+isovector term: at N = Z it adds +4.56 MeV per nucleon of like-pair repulsion (undoing the derived volume term)
+and, because S_cross = 0, an equal linear |N-Z| term. §15 then uses reading U. So U is the corpus reading, and the
+D diagnostic above should not be read as a way to close the gap. Scope (a). Nothing is wired.
