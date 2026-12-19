@@ -137,3 +137,11 @@ Reported for each nuclide: the swap-search value, the integer-program arrangemen
 HiGHS's dual bound and status, and whether the swap search was optimal (exact value of the IP arrangement
 not above the swap value + 1e-9 MeV, and dual bound not above it + 1e-6 MeV). If the IP finds a better
 arrangement, the binding-error table of Addendum 3 is recomputed with the better values.
+
+## Addendum 5 (2026-12-19, before the rerun): checkpointed rerun of Addendum 4
+
+The Addendum-4 run stopped after 17 of 28 nuclides (session idle, 2026-12-14). Owner card 2026-12-19
+03:20Z ("A=6 and weak-mixing") asked for it to be finished. The method is unchanged (same model, same
+300 s HiGHS limit, same exact re-scoring). The only change: each nuclide's row is appended to a
+checkpoint file as it finishes and is reused on restart, so the run can be resumed. All 28 rows are
+recomputed from scratch in this rerun (the partial log is not reused).
