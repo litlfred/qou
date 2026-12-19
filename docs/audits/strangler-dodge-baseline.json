@@ -5,8 +5,8 @@
  "totals": {
   "alias": 24,
   "export": 0,
-  "open-hide": 879,
-  "location": 83
+  "open-hide": 680,
+  "location": 85
  },
  "files": {
   "lean/BraidKnotOctonion/ClosureUnseen.lean": {
@@ -42,92 +42,20 @@
   "lean/BraidKnotOctonion/QuantumGLCartanProj.lean": {
    "open-hide": 3
   },
-  "lean/BraidKnotOctonion/QuantumGLCommutant.lean": {
-   "open-hide": 2
-  },
   "lean/BraidKnotOctonion/QuantumGLGenericField.lean": {
-   "open-hide": 2
+   "open-hide": 3
+  },
+  "lean/BraidKnotOctonion/QuantumGLIsotypic.lean": {
+   "open-hide": 1
   },
   "lean/BraidKnotOctonion/QuantumGLSl2Pair.lean": {
-   "open-hide": 3
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Belt.lean": {
    "open-hide": 10
-  },
-  "lean/BraidKnotOctonion/QuantumSl2BeltBraid.lean": {
-   "open-hide": 17
-  },
-  "lean/BraidKnotOctonion/QuantumSl2BeltTensor.lean": {
-   "open-hide": 9
-  },
-  "lean/BraidKnotOctonion/QuantumSl2BraidAction.lean": {
-   "open-hide": 1
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Clasp.lean": {
-   "open-hide": 4
-  },
-  "lean/BraidKnotOctonion/QuantumSl2ClaspDeltaF.lean": {
-   "open-hide": 7
-  },
-  "lean/BraidKnotOctonion/QuantumSl2ClaspModuleMap.lean": {
-   "open-hide": 12
-  },
-  "lean/BraidKnotOctonion/QuantumSl2CrossingSymmetry.lean": {
-   "open-hide": 7
-  },
-  "lean/BraidKnotOctonion/QuantumSl2CupCap.lean": {
-   "open-hide": 8
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Flype.lean": {
-   "open-hide": 2
-  },
-  "lean/BraidKnotOctonion/QuantumSl2HalfTurn.lean": {
-   "open-hide": 3
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Hexagon.lean": {
-   "open-hide": 17
-  },
-  "lean/BraidKnotOctonion/QuantumSl2HighestWeight.lean": {
-   "open-hide": 7
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Irrep.lean": {
-   "open-hide": 12
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Irreps.lean": {
-   "open-hide": 31
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Loop.lean": {
-   "open-hide": 2
-  },
-  "lean/BraidKnotOctonion/QuantumSl2LoopLemma.lean": {
-   "open-hide": 4
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Markov.lean": {
-   "open-hide": 11
-  },
-  "lean/BraidKnotOctonion/QuantumSl2MarkovTrace.lean": {
-   "open-hide": 11
-  },
-  "lean/BraidKnotOctonion/QuantumSl2MirrorClasp.lean": {
-   "open-hide": 5
-  },
-  "lean/BraidKnotOctonion/QuantumSl2MirrorConj.lean": {
-   "open-hide": 11
-  },
-  "lean/BraidKnotOctonion/QuantumSl2PlanarMoves.lean": {
-   "open-hide": 1
-  },
-  "lean/BraidKnotOctonion/QuantumSl2RMatrix.lean": {
-   "open-hide": 12
   },
   "lean/BraidKnotOctonion/TLKernelThresholdThree.lean": {
    "alias": 1
   },
   "lean/BraidKnotOctonion/TensorSchurWeyl.lean": {
    "open-hide": 1
-  },
-  "lean/BraidKnotOctonion/WhiteheadMarkovClosure.lean": {
-   "open-hide": 2
   },
   "lean/BraidKnotOctonion/WtraceTwistedPositivity.lean": {
    "open-hide": 6
@@ -535,6 +463,9 @@
   "lean/QOU/Transcendental/MassTheory/HyperbolicVolumeIndependence.lean": {
    "location": 1
   },
+  "lean/QOU/Transcendental/MassTheory/HyperbolicVolumeMeasure/HypVolumeComplEqZero.lean": {
+   "location": 1
+  },
   "lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence/InfinitelyManyNonzero.lean": {
    "location": 1
   },
@@ -599,6 +530,9 @@
    "location": 1
   },
   "lean/QOU/Transcendental/MassTheory/TowerHeightAttack/GeomDecompRelation.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/ZagierCaseCDifferentialEquation/IsCompactSQ.lean": {
    "location": 1
   },
   "lean/QOU/Transcendental/MathlibExt/ContactManifold.lean": {
