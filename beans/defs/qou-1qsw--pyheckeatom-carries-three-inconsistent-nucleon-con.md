@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T16:24:57Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T12:45:00Z
 parent: qou-5vkl
 ---
 
@@ -1083,3 +1083,14 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math. Verdict: open; math (derivation, Lean or physics model), on a theme card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 re-measure (thread "Drain process and tooling beans")
+
+Measured on the tree at PR 15798 head 42cf7cfc3c (main merged 2026-12-19 ~12:00Z).
+
+- **The 9-crossing model is gone.** `build_nucleon_nf` now has 11 crossings (6 B₃ + 3 quark pairs + 2 gluon σ₀); its docstring retracts "B₃ IS the gluon structure". So the gluon-dressing half of item 1 is settled.
+- **Three 11-letter objects remain, split by letter order** (docstring of `nucleon_word_letters`, bean qou-hu1f, now completed): alternating Borromean core `(σ₀σ₁⁻¹)³`, which is the default of `nucleon_word_letters`; grouped `σ₀³σ₁⁻³`, from `nucleon_gen_chains` / `grouped_word_from_chains`; and the interleaved `build_atom_nf_exact`. Log-ratio quantities (bond constants, L) agree to 1e-60 across orders. Absolute traces differ by a factor of 3.8 to 14.3.
+- **New: `build_nucleon_nf` is a float64 path.** It calls `pyhecke.gram.hm`, which builds a list of Python floats with float `h`. Proton |tr_M| from it is 0.6293586128742816, against 0.629328402202921918 for the alternating word at 50 dps (relative gap 4.8e-5, so this is more than float rounding: it also needs a check that both use the same q pin). `PROTON_NF` / `NEUTRON_NF` and `build_nucleon_nf` have 154 call sites in computations/ and tools/.
+- **Item 1 (which construction is canonical) is now the γγ-selection question.** Owner 2026-11-15: the γγ rule covers nuclear words, and the scored element `nuc11_interleaved` fails the reading-3 confinement SDP on (2,1). Its replacement is the open owner decision in qou-99qc. No separate card is raised here, to avoid duplicating that decision.
+
+Next step, which needs no owner call (exemption 1, a precision increase): route `build_nucleon_nf` through `hm_exact` or the mpf word path and measure what moves among its 154 consumers. Not started here.
