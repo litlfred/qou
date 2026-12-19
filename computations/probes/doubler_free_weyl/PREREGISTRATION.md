@@ -72,3 +72,39 @@ field is then the chiral projection of the doubler-free overlap Dirac field.
 ## Success / failure
 A prediction that fails is reported as such. Nothing is wired. Derived only with lean-direct
 (`-DautoImplicit=false -s 65536`) exit 0, no `sorry`, standard axioms only.
+
+## Addendum 2026-12-19 (before writing or running H1-H4): narrowing the premise
+
+Coordinator question: does the Hecke/Bring structure supply the involutions g5 and eps, so that
+Ginsparg-Wilson follows rather than being assumed?
+
+Corpus grep done first (it should have been done before W1-W6; see the audit doc). Already held:
+N66 in `intro-named-choices.md` (domain wall from the root-weighted hopping, one zero mode
+`q^{-2m}`; "what remains chosen is that the hopping runs along an extra direction with a
+boundary"); `QOU/StandardModel/ReebDomainWallGinspargWilsonChiralN66N32.lean` (GW for any two
+involutions in any ring, Luscher projectors, corner zero / doubler gap, Reeb domain wall with
+`m_0 = 1 - q^{-1}`); `BringA4StarFiniteSlabOverlapAndForceKnotT35N64N66N12.lean` (finite-slab GW
+defect, A4* species lift); the channel sign `eps = (2 sigma - h)/[2]_q` with `eps^2 = 1`
+(`ElectroweakCarrierBarParts.lean`, `transfer-element-identities.lean`). Literature: the GW
+relation holds for D = 1 + g5 eps whenever g5^2 = eps^2 = 1 (Neuberger), so "GW follows" reduces to
+"the structure supplies two involutions"; doubler-freeness needs eps to be the sign of the Wilson
+kernel. No paper linking Hecke algebras to GW operators was found (arXiv search rate-limited).
+
+Tests (hand computation done before writing, so not blind):
+- **H1.** In any commutative ring with `sigma^2 = h sigma + 1`, `q qi = 1`, `h = q - qi`,
+  `c = q + qi`, `E = 2 sigma - h`: the Wilson symbol on sigma is `2 - sigma - sigma^{-1} = 2 - E`,
+  and `(W - m)(-E) = (c + m - 2)(sigma + qi) + (c - m + 2)(q - sigma)`, with `(sigma + qi)` and
+  `(q - sigma)` equal to `c` times the two eigenprojections. Prediction: holds. Reading: for
+  `0 <= m < 2 + c` (both coefficients positive when `q > 1`), the Hecke channel sign `-E/c` IS the
+  sign of the Wilson kernel `W - m` on sigma. The corpus wall mass `m_0 = 1 - qi` is inside.
+- **H2.** Hecke overlap on one generator (scalar chirality): `D = c - E = 2(q - sigma)`;
+  `D (sigma + qi) = 0` and `(q - sigma)^2 = c (q - sigma)`, so `D^2 = 2c D`. Prediction: holds;
+  D kills the `q` branch and sits at the cutoff `2c` (normalised `2`) on the `-qi` branch.
+- **H3.** Two-generator pairing in H_3(q): `g5 = E_2/c`, `eps = E_1/c`. Prediction (from
+  `tr(E_2 E_1) = -4 - 2h^2` on the (2,1) block): the overlap has no zero for finite q; on the
+  (2,1) block `D^dagger D` has eigenvalue `4/c^2` (twice), on the trivial and sign blocks `D = 2`.
+  So this pairing gives a massive GW operator, not a Weyl kinetic operator (scope-(a) negative).
+- **H4 (reading, not a theorem).** The sigma eigenvalues `q` and `-qi` are real: they sit at
+  imaginary momentum, the pair `z -> -z^{-1}` preserving `z - z^{-1} = h`. So H1-H2 locate the
+  overlap sign on the transfer (extra) direction, which is where N66's domain wall already puts it;
+  they do not supply the hopping part `sum g_mu s_mu` or a spacetime g5.
