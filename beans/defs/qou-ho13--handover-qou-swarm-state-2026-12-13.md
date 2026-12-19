@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T03:41:37Z
+updated_at: 2026-12-19T03:49:40Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,8 +30,75 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-19T03:41:37Z
+- none pushed within 30 min as of 2026-12-19T03:49:40Z
 <!-- peers:end -->
+
+## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
+
+> I am going to sleep.  keep siblings active.  have them do follow ons, drain work items.
+>
+> keep a running list of open questions/cards and have siblings work around them as much as possible.  chip away/narrow the question.
+>
+> don't stop working.  keep siblings active.
+>
+> land all green and ready
+
+## 0a. Open owner questions and cards (running list, refreshed every heartbeat)
+
+Siblings: put a `## Owner questions` block in your section file, with one bullet per open question or card that names the PR or bean. Under each bullet add two sub-bullets:
+- `Work-around:` what you are doing meanwhile;
+- `Narrowed:` how the question has shrunk since it was asked.
+
+Until you do, the list below lifts your "Open ..." block as it stands.
+
+<!-- open-questions:begin -->
+_Generated 2026-12-19T03:49:40Z from live section files._
+
+**Section: aether filtrations, global inverse problem** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX)) — from `section-aether-filtrations-inverse.md`
+- None for the owner. Both cards answered 23:34Z (admit; narrow statements).
+
+**Section: Assess q-order of dimension 6+ operators (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuJwBAdq5jH8L4xG812sQBng)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuJwBAdq5jH8L4xG812sQBng)) — from `section-dim6-q-order.md`
+- qou-wlkl, qou-7kxf, qou-wk5c.
+- Hecke channels as a balanced category (a Lean instance): the user chose "Not now, leave it open".
+- Whether Yekutieli's surface-ordered correction reduces to the Casimir term: open.
+
+**Section: Derive presheaf restriction from Haag duality (E2, gap E)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuLuaUnnyV6UTcruhJU4XgP7)) — from `section-haag-duality-e2.md`
+- **Open question:** on open objects, restriction would need a choice of centre (gauge-theory electric/magnetic centre, Casini–Huerta–Rosabal 1312.1183) — a new named choice, not a derivation.
+
+**Metallic conductance draft review (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuYZS8sNDrUnxxwS6MMkr76J)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuYZS8sNDrUnxxwS6MMkr76J)) — from `section-metallic-conductance.md`
+- Whether to mark #14144 ready (paper statement change).
+- Optional: Trachenko v_u comparison row; photonic-hall block wording (Hall corrections of order 1−q⁻¹ excluded by QHE plateaux).
+- Optional: retry the EPW step with a pure QE 7.4 chain, to remove deviation 3.
+
+**Section: n64-long-wavelength** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)) — from `section-n64-long-wavelength.md`
+- None for the user.
+- Register edit for N64 goes to the thread "Close the N-table choices" (cmsg_011bkBLBMGfXd4kzKFRJBWKuPrLjkbkdsKsQrnwTHhThbx).
+
+**SM operator count by Hilbert series (Opus) — thread cmsg_011bkBLBMGfXd4kzKFRJBWKuAAgohQm5yeWV2PU3xoYCcp** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAAgohQm5yeWV2PU3xoYCcp)) — from `section-sm-operator-count.md`
+- Done; waiting on owner merge tap. The Hochster (Cohen–Macaulay) citation is replaced by a Lean proof.
+- Mass-shell quadrics regular, all n: isRegularSeq_pSqSeq (MassShellRegular.lean).
+- Mass shell prime, all n: massShell_isPrime (MassShellPrime.lean).
+- Total momenta regular on mass shell, n >= 3: totalMomentumRegular + instance TotalMomentumRegular K (k+3) (TotalMomentumProof.lean).
+- n = 1, 2 failures proved: not_isRegularSeq_one/two (TotalMomentum.lean).
+- IBP count with no regularity hypothesis for n >= 3: codim_onShell_ibp_of_three_le.
+- All lean-direct exit 0, standard axioms, strangler ratchet unchanged (only owner-admitted ConformalEOMRank entry). Blind QA: pass with minor fixes (applied).
+- None for the owner. Completeness of the SM basis stays a hypothesis class; no Derived row.
+
+**Handoff section: SM-36 real operators and second doublet (thread "Wire SM-36 rows to real operators")** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuPvi5qfCvLafU9oXy1Vj3T4)) — from `section-sm36-operators.md`
+1. Wire rows 30-31 (Weinberg Sweedler k=7, Pati-Salam d=6) after 14109 and 14111 merge (owner tapped "Wire after merge"); state each row is a single operator, not its class (38 psi^4 operators, PR 14083).
+2. Report strangler result for 14204; run KG check (needs bash .github/mount-from-lock.sh && bun install).
+3. Open notes: row 34 barEven vs Euler bar-odd mismatch (PRs 14069/14106); BCH 1/2 absorbed into g (14100).
+- 4. Beans not mountable in this container; no bean claimed.
+
+**Section: structural-gaps-synthesis** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuFhZ4ucokU6a1HfuGDVeP4n)) — from `section-structural-gaps-synthesis.md`
+- Presheaf on open objects needs a chosen centre (a new named choice); QU models fail Haag there (PR 14220, 731a47c36).
+- N43: owner ruled "leave N43 counted".
+
+**Section: Settle weak carrier and EM exponent** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW)) — from `section-weak-carrier-em-exponent.md`
+- Where the measured weak-mixing angle comes from: the hypercharge normalisation is not derived.
+- Whether a derived source of doublet splitting exists: the target is Δm ≈ 70 GeV.
+- Which component carries the vev is a mirror choice.
+<!-- open-questions:end -->
 
 ## 1. Merge queue (2026-12-13 ~22:50Z)
 
@@ -469,3 +536,4 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T03:09:27Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T03:25:34Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T03:41:37Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T03:49:40Z keeper: heartbeat (0 live peer(s) under qou-swrm).
