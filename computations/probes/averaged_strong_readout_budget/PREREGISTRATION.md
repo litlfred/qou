@@ -237,3 +237,32 @@ Run: B9 = B - ladder_shift(N, Z), applied after the shell term as the corpus app
    before and after. Reported, not scored; the term lowers every B, so the heavy band (a shortfall of
    size about -0.3 % signed) is expected to get worse in level even if its shape improves.
 Scope (a): this tests one corpus term added to one readout. A fail does not exclude a kinetic term.
+
+## Addendum 10 (2026-12-19, before running): is the missing potential half the corpus Wigner-exchange Lane term?
+
+After Addendum 9 the readout still lacks about -8.1 MeV x (N-Z)^2/A (G arm). The corpus has a derivation of
+the virial half's bulk coefficient: bulk_terms_site_geometry RESULTS.md section 18, arm L1. It is the
+Hartree-Fock exchange of a pure-Wigner contact force, c_pot = (a_vol + (9/5) a_kin)/3, where a_vol is the
+model's own volume binding per nucleon (x0 = 0, owner ruling 2026-12-14 records it as derived to 1 % there).
+In this readout the cells already carry isospin dependence (pn and like bonds weighted differently,
+tetrahedra with exactly two protons), so part of the potential half is already present, and adding c_pot
+on top would double count. The zero-fit question is therefore:
+
+   needed potential stiffness  c_need = c_cells + 8.14   vs   the corpus derivation c_pot,
+
+where c_cells is the cells' own isovector stiffness.
+
+Definitions, fixed now:
+- Sample: the 79 Addendum-8 nuclides (isobars A = 160 to 280), G arm (swap ascent from production).
+  S_G is recomputed with the same code (Cells, ascend); B_G must reproduce the Addendum-8 witness
+  to 1e-6 MeV, otherwise stop.
+- Global OLS of S_G on [A, A^(2/3), (N-Z)^2/A] over the 79: a_vol (coefficient of A), and -c_cells
+  (coefficient of (N-Z)^2/A, sign so c_cells > 0 means the cells penalise asymmetry). Per-isobar
+  c_cells is also reported (OLS of S_G on [1, (N-Z)^2/A] within each isobar).
+- c_pot = (a_vol + (9/5) a_kin)/3 with a_kin = 11.6744 MeV (Addendum 9).
+- c_need = c_cells(global) + 8.143 (the Addendum-9 G residual, sign as there).
+Verdict:
+- DERIVED-CONSISTENT if |c_pot - c_need| <= 2 MeV (about 15 % of either);
+- the corpus term is TOO STIFF / TOO SOFT otherwise, with the difference reported.
+No term is added to the readout or the producer. Scope (a): one corpus derivation tested against one
+readout; a miss does not exclude a potential half of another form.
