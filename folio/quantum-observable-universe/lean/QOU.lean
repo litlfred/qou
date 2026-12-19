@@ -2308,6 +2308,7 @@ import QOU.Nuclear.GreedyLadderTermination
 import QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder
 import QOU.Nuclear.HeckeCommutesCoproductEveryN
 import QOU.Nuclear.HeckeSeriesCollapse
+import QOU.Nuclear.HvhEffectiveMassQuadratic
 import QOU.Nuclear.HexadecapoleAndHeavyMonopoleQAlpha
 import QOU.Nuclear.HolonomySpectrumSignObstruction
 import QOU.Nuclear.HydrogenCaptureFactor
@@ -2420,6 +2421,8 @@ import QOU.Nuclear.PairingSeesCommutator
 import QOU.Nuclear.ParityMapCandidates
 import QOU.Nuclear.ParityModulatedRatio
 import QOU.Nuclear.PauliKineticSymmetryShape
+import QOU.Nuclear.WignerContactLaneCoefficient
+import QOU.Nuclear.ZeroRangeChannelWeights
 import QOU.Nuclear.PhaseBlockResolution
 import QOU.Nuclear.PhaseFailsLogFunctionalEquation
 import QOU.Nuclear.PhiBSArgumentIdentification
