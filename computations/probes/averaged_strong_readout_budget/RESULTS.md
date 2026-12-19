@@ -279,3 +279,22 @@ Lean: `QOU/Nuclear/WignerContactLaneCoefficient.lean` (sorry-free, generic CommR
 the arm-L1 coefficient from the contact-force functional: the functional splits into a volume and a delta^2
 part (`contactFunctional_split`), and 15 c = (2x+1)(5 a_vol + 3 eps_F) (`lane_coeff_of_volume'`). The
 contact functional is the hypothesis (cited, Vautherin-Brink 1972), not derived from the strand cells.
+
+## Addendum 11 result: pion-range Wigner exchange softens, it does not stiffen
+
+Probe `yukawa_exchange_probe.py`, witness `yukawa-exchange.witness.json`. k_F = 1.2996 fm^-1 (corpus FCC
+density); t0 fixed by E/A(0) = -a_vol = -12.975 MeV.
+
+| arm | S_HF (MeV) | m*/m | HVH mass term (MeV) |
+|---|---|---|---|
+| contact limit (check; must equal L1 = 23.003) | 23.004 | 1 | 0 |
+| **a = lambda-bar_pi (primary)** | **12.76** | 1.141 | -1.45 |
+| a = lambda-bar_pi/2 (secondary) | 14.96 | 1.213 | -2.05 |
+| a = lambda-bar_pi, a_vol = 15.8 (diagnostic) | 12.85 | 1.155 | -1.57 |
+
+Needed: 30.296. **Verdict: NO GAIN.** The contact check reproduces L1 to 0.001 MeV. With the corpus pion range,
+the exchange of an attractive Wigner force gives m* > m (momentum dependence falling with k), and its exchange
+weakens at finite range, so the symmetry coefficient drops from 23.0 to 12.8 rather than rising to 30.3.
+The direction is structural for this force shape: a central attractive Wigner force cannot make m* < m by
+exchange. An m* < m needs a momentum dependence that rises with k (Majorana/space-exchange content, or a
+repulsive short-range part), and the corpus has neither derived. Scope (a): one force shape, two ranges.
