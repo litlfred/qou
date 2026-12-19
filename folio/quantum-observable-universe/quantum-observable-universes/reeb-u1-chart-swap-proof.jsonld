@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-reeb-u1-chart-swap"
   ],
+  "proofSketch": true,
   "text": "reeb-u1-chart-swap-proof.md",
   "provenance": "authored"
 }

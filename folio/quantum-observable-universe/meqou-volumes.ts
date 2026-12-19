@@ -1,9 +1,9 @@
 /**
  * MEQOU volume map: which existing chapter of this paper belongs to which
- * volume of *The Mechanics and Elements of Quantum Observable Universes*.
+ * volume of *The Mechanics, Elements, and Empirics of Quantum Observable Universes*.
  *
  * Owner ruling 2026-12-18 (docs/coordination/owner-rulings.md): three
- * volumes, I Mechanics, II Elements, III Empirical Comparisons, after front
+ * volumes, I Mechanics, II Elements, III Empirics, after front
  * matter. This replaces the seven-volume split of 2026-11-28 (MEQOU 0-VI).
  * Comparisons with experimental data sit in Volume III, over R = the real
  * numbers, and nothing in Volumes I-II cites them.
@@ -44,7 +44,7 @@ export interface MeqouVolume {
   comparison?: string[];
 }
 
-export const MEQOU_TITLE = "The Mechanics and Elements of Quantum Observable Universes";
+export const MEQOU_TITLE = "The Mechanics, Elements, and Empirics of Quantum Observable Universes";
 
 export const meqouVolumes: MeqouVolume[] = [
   {
@@ -85,6 +85,7 @@ export const meqouVolumes: MeqouVolume[] = [
       "brings-surface",
       "mass-endomorphism",
       "climax-volume-mass",
+      "mechanics-of-the-aether",
     ],
   },
   {
@@ -96,6 +97,12 @@ export const meqouVolumes: MeqouVolume[] = [
     number: "II",
     title: "Elements",
     chapters: [
+      "particles-defined",
+      "sm-forces-and-charges",
+      "sm-qed",
+      "sm-qcd",
+      "sm-weak-force",
+      "sm-one-generation",
       "knots-particles-confinement",
       "eightfold-way",
       "mass-theory",
@@ -116,7 +123,7 @@ export const meqouVolumes: MeqouVolume[] = [
     // The whole volume is the comparison quarantine: nothing in Volumes I-II
     // may cite it.
     number: "III",
-    title: "Empirical Comparisons",
+    title: "Empirics",
     chapters: ["predicted-spectra", "observations"],
     comparison: ["predicted-spectra", "observations"],
   },
