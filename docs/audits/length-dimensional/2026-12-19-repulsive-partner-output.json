@@ -1,0 +1,21 @@
+{
+ "n": 24,
+ "n_with_minimum": 12,
+ "target_fm": "2.1207",
+ "hits_1pct": [],
+ "dstar_fm": {
+  "mN,K=1/2,L=lamC_q(q-1)": "8.22302",
+  "mN,K=1/2,L=xi_eps": "7.44641",
+  "mN,K=1,L=lamC_q(q-1)": "10.5308",
+  "mN,K=1,L=xi_eps": "9.58466",
+  "mN,K=3/2,L=lamC_q(q-1)": "12.1977",
+  "mN,K=3/2,L=xi_eps": "11.1441",
+  "mpi,K=1/2,L=lamC_q(q-1)": "16.4532",
+  "mpi,K=1/2,L=xi_eps": "15.1885",
+  "mpi,K=1,L=lamC_q(q-1)": "21.4798",
+  "mpi,K=1,L=xi_eps": "20.0996",
+  "mpi,K=3/2,L=lamC_q(q-1)": "25.2531",
+  "mpi,K=3/2,L=xi_eps": "23.8994"
+ },
+ "null_mean_hits": 0.0365
+}
