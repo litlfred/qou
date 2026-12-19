@@ -16,3 +16,6 @@ Owner thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuP2KymjvFMVbMkdYFwmjtWE (catalogue thr
 
 ## 2026-12-19 17:1x claimed (thread "Prove TL normal forms are a basis", cmsg_011bkBLBMGfXd4kzKFRJBWKuJQ1dNuDHJco2LydDP8ChUo)
 First step: survey which Conditional cells of the catalogue section 0 table already have a compiled class on main, and which are missing.
+
+## 2026-12-19 survey result, PR 16040 (docs only)
+All three Conditional cells already have a compiled class with no instance on main: EM coupling `AlphaEmTwoLoopBlochSchwingerClass`/`FormCPinned`, weak vertex `OneSidedVertexNormalised`/`TwoVertexOneSided`, residual bond `CrossingStrandBondRangeHypothesis` (consistent: `expDecay` over ℝ). PR 16040 names them in the catalogue table. Remaining: the Reading cells (EM force, strong) need a mathematical statement from the owner before a class can exist. Bean stays in-progress until that is decided; it is an owner call, not agent work.
