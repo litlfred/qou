@@ -79,3 +79,16 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8510, closed o
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 — producer FOUND in history (PR #15848)
+
+The 2026-09-19 note said "no producer; assembled by hand". That is wrong. The producer was deleted from the tree, which is why the six-path grep missed it. The GitHub path history traces the block: `braids-and-knots/unified-iterative-correction.md`, where 674af412a4 extracted the table, first written in f3b72c3a4c (2026-04-17).
+
+The producer is `folio-assistant/computations/mass_qvalue_by_level.py`, which wrote `mass-qvalue-by-level.witness.json`. In `data.mass_by_level[]`:
+- `B_k5_MeV` = B_dedi
+- `B_k5_unified_MeV` = B_unif
+- `delta_22_unified_MeV` = Σ_λ B_λ
+
+All 21 model cells match to display rounding. The run used the muon pin 1.1099785955541805, K_PARTITION_MAX = 6, before the sign gate. B_unif is a separate route, not B_dedi + Σ, so that identity was never expected to hold. The B_AME column is not from the witness (C-14 is mistyped).
+
+PR #15848 corrects the author note and puts one owner question: retire the block to fsh-guts (recommended) or keep it. The bean stays open until the owner answers.
