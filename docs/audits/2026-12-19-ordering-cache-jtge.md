@@ -92,3 +92,40 @@ What remains open for the bean:
 
 This is a modelling question about `prop:ground-state-ordering`. It is not a
 hygiene fix, so it goes to the owner.
+
+## Owner ruling and the replacement (2026-12-19)
+
+The owner chose "Replace with a verified search" on the decision card.
+
+The search is exact, not a local descent. The transfer factors commute
+(`QOU.MassTheory.TransferFactorCommute`), so the Phi_nuc term at a strand
+depends only on its own type and on how many protons and neutrons stand to
+its right. A word is then a monotone lattice path from (Z, N) to (0, 0), and
+the minimum of Phi_nuc over all C(A, Z) words is a shortest path on the
+(Z+1) x (N+1) grid. `computations/ordering_ground_state_dp.py` computes it in
+O(Z N) steps at 40 dps, proton q0, convention D.
+
+- **Check:** the DP minimum equals the exhaustive minimum for all 88 nuclei
+  with A <= 12 (`--check`).
+- **Ties:** where both branches agree to 1e-25, the DP takes p. That rule
+  reproduces all 23 old entries that were already minima, 10 of which have a
+  tie on their path. 14 of the 270 new entries carry `tied: true`.
+- **Rebuild:** 247 of the 270 orderings change (`--rebuild`). These are every
+  entry from A = 23 up; the 23 entries below that are unchanged. The largest
+  Phi_nuc drop is 10.76.
+- **Shape:** the heavy ground states are a neutron block, then an alternating
+  pn stretch, then a proton block. The old words were an alternating stretch
+  followed by a neutron tail. For example, at (26, 30) the new word is 13 n,
+  then alternating, then 9 p.
+- **Old file:** kept byte-identical in fsh-guts at
+  `retired-witnesses/ordering-cache-rust-2026-12-19/ordering-cache.json`
+  (commit ecba1ee669 on `cat/cat-harness/fsh-guts`).
+- **Producer:** `ordering_cache.get_ordering` now computes and stores the DP
+  result for an uncached nucleus. The sorted pp...nn fallback is no longer
+  served.
+
+What moves downstream: the only reader is `hecke_core_legacy._phi1_nuclear`,
+through `q_value_beta`, and nothing in the repository calls `q_value_beta`.
+Of the 8 beta pairs whose parent and daughter are both in the cache, 6 move.
+For example, (27, 33) goes from 0.2308 to 0.0946 MeV and (39, 51) from 0.1121
+to 0.0012 MeV. No witness and no content block quotes these values.

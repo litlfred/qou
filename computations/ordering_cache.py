@@ -7,17 +7,16 @@ persists across runs.
 
 Sources (in priority order):
   1. Cache file (instant lookup)
-  2. Rust hecke-engine (fast, parallel ground-state search)
-  3. Python braid-registry.py (slow, exhaustive for A≤15)
+  2. `ordering_ground_state_dp` (exact global argmin of Phi_nuc, O(Z N))
 
-Producer status (measured 2026-12-19, bean qou-jtge): the 270 committed
-entries came from a Rust ground-state search that is no longer reachable.
-`hecke-qvalues` (crates/hecke-engine/src/main.rs) now takes a subcommand
-(`nucleus Z N`, ...) and prints no ordering, so `compute_nucleus` gets
-nothing from it. Without that search the module can only produce the
-sorted pp...nn word. So the committed file is the sole record of those
-orderings: do NOT delete and re-run it. A re-run keeps every existing
-entry (lookups hit first), and the fallback is never written back.
+Producer (2026-12-19, bean qou-jtge, owner card "Replace with a verified
+search"): every entry is the exact argmin of the bare nucleon-chain Phi_nuc
+at the proton q0 under convention D, from the lattice-path dynamic program in
+`ordering_ground_state_dp.py`, and carries `"source": "phi-nuc-exact-dp"`.
+Rebuild with `python3 ordering_ground_state_dp.py --rebuild`. The previous
+entries came from a Rust ground-state search that is no longer reachable;
+247 of its 270 entries (every A >= 25 and two at A = 23, 24) were not Phi_nuc
+minima. That file is kept in fsh-guts.
 
 Usage:
     from ordering_cache import get_ordering, warm_cache
@@ -57,7 +56,8 @@ def get_ordering(Z: int, N: int) -> Optional[list[int]]:
     """Get ground-state ordering for N(Z,N).
 
     Returns list of 0/1 (0=neutron, 1=proton) or None.
-    Checks cache first, then Rust engine, then Python fallback.
+    Checks the cache first, then computes the exact Phi_nuc argmin and
+    stores it.
     """
     cache = _load_cache()
     k = _key(Z, N)
@@ -65,19 +65,17 @@ def get_ordering(Z: int, N: int) -> Optional[list[int]]:
     if k in cache:
         return cache[k]["ordering"]
 
-    # Try Rust engine
-    ordering = _compute_ordering_rust(Z, N)
-    if ordering is not None:
-        cache[k] = {"ordering": ordering, "Z": Z, "N": N, "A": Z + N,
-                    "source": "rust-ground-state"}
-        _save_cache(cache)
-        return ordering
+    ordering = _compute_ordering_dp(Z, N)
+    cache[k] = {"ordering": ordering, "Z": Z, "N": N, "A": Z + N,
+                "source": "phi-nuc-exact-dp"}
+    _save_cache(cache)
+    return ordering
 
-    # The fallback is the sorted pp...nn word, not a ground-state search.
-    # Return it (callers rely on that), but never persist it: a cached
-    # fallback would be served later as though it were a searched
-    # ground state (bean qou-jtge).
-    return _compute_ordering_python(Z, N)
+
+def _compute_ordering_dp(Z: int, N: int) -> list[int]:
+    """Exact Phi_nuc ground state (ordering_ground_state_dp)."""
+    from ordering_ground_state_dp import ordering
+    return ordering(Z, N)
 
 
 def _compute_ordering_rust(Z: int, N: int) -> Optional[list[int]]:
@@ -110,20 +108,13 @@ def warm_cache(nuclei: list[tuple[int, int]]):
     print(f"Warming ordering cache: {len(missing)} nuclei...")
     added = 0
     for Z, N in missing:
-        ordering = _compute_ordering_rust(Z, N)
-        if ordering is None:
-            # No ground-state search available: leave the entry absent
-            # rather than store the sorted fallback (bean qou-jtge).
-            continue
-        cache[_key(Z, N)] = {"ordering": ordering, "Z": Z, "N": N, "A": Z + N,
-                             "source": "rust-ground-state"}
+        cache[_key(Z, N)] = {"ordering": _compute_ordering_dp(Z, N), "Z": Z,
+                             "N": N, "A": Z + N, "source": "phi-nuc-exact-dp"}
         added += 1
 
     if added:
         _save_cache(cache)
-    print(f"  Cached {added} of {len(missing)} orderings → {CACHE_FILE.name}"
-          + ("" if added == len(missing) else
-             "  (the rest skipped: no ground-state search available)"))
+    print(f"  Cached {added} orderings → {CACHE_FILE.name}")
 
 
 if __name__ == "__main__":
