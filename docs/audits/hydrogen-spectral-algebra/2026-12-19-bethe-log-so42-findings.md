@@ -214,3 +214,15 @@ and the beta integrals over [0,∞)) are not in Lean.
 by C·e^{−cky}·poly(k y), which gives a summable majorant after the 2N/k subtraction; then
 `integral_tsum` / `MeasureTheory.integral_tsum_of_summable_integral_norm`. Not attempted yet:
 the principal-value terms (k < N) need their own handling, and the majorant has not been derived.
+
+### r_N for every N in Lean (proved)
+
+With t = u/(1−u) (so 1+t = 1/(1−u), dt = du/(1−u)²) the j = N−1 term of M_N combines with
+4N/(1+t) into a geometric sum, and the constant becomes a polynomial integral:
+
+    r_N = 2 ∫₀¹ ( N Σ_{i<2N−1} u^i − Σ_{j<N−1} C(N,j) C(N−1,j) u^{2j+1} (1−u)^{2N−3−2j} ) du.
+
+(The integrand identity 4N/(1+t) − M_N(t)/t = 4·[this]·(1−u)^{−2}·… was checked symbolically for
+N = 1..6; it is not in Lean.) In Lean, `betaPoly` proves ∫₀¹ u^m (1−u)^k du = m! k!/(m+k+1)! by
+induction on k, and `rIntegral_eq_rClosed` proves **for every N** that
+2 ∫₀¹ rIntegrand N = rClosed N. Sorry-free; axioms propext, Classical.choice, Quot.sound.

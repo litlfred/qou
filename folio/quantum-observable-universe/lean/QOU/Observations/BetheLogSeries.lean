@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Field.GeomSum
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.NormNum
@@ -49,6 +50,45 @@ theorem power_over_linear {R : Type*} [CommRing R] (m : ℕ) (a w : R) :
   rw [sub_neg_eq_add] at this
   rw [mul_comm, this]; ring
 
+/-! ### `r_N` for every `N` as a polynomial integral
+
+Substituting `t = u/(1-u)` in `r_N = ½ ∫₀^∞ (4N/(1+t) − M_N(t)/t) dt` (prose, findings doc) gives
+`r_N = 2 ∫₀¹ (N Σ_{i<2N-1} uⁱ − Σ_{j<N-1} C(N,j) C(N-1,j) u^{2j+1} (1-u)^{2N-3-2j}) du`, a polynomial
+integral: the `j = N-1` term of `M_N` combines with `4N/(1+t)` into the geometric sum. Below,
+`betaPoly` is the polynomial Beta integral and `rIntegral_eq_rClosed` proves the closed form
+for every `N`. -/
+
+open intervalIntegral in
+theorem betaPoly (k : ℕ) : ∀ m : ℕ,
+    ∫ u in (0:ℝ)..1, u ^ m * (1 - u) ^ k
+      = (m.factorial * k.factorial : ℝ) / (m + k + 1).factorial := by
+  induction k with
+  | zero =>
+    intro m
+    simp only [pow_zero, mul_one, integral_pow, one_pow, zero_pow (Nat.succ_ne_zero m), Nat.factorial_zero, Nat.cast_one, add_zero]
+    rw [Nat.factorial_succ]; push_cast
+    have : (m.factorial : ℝ) ≠ 0 := by positivity
+    field_simp
+    norm_num
+  | succ k ih =>
+    intro m
+    have hsplit : (fun u : ℝ => u ^ m * (1 - u) ^ (k + 1))
+        = fun u => u ^ m * (1 - u) ^ k - u ^ (m + 1) * (1 - u) ^ k := by
+      funext u; ring
+    rw [hsplit, integral_sub (by apply Continuous.intervalIntegrable; fun_prop)
+      (by apply Continuous.intervalIntegrable; fun_prop), ih m, ih (m + 1)]
+    have e1 : m + 1 + k + 1 = (m + k + 1) + 1 := by ring
+    have e2 : m + (k + 1) + 1 = (m + k + 1) + 1 := by ring
+    rw [e1, e2, Nat.factorial_succ (m + k + 1), Nat.factorial_succ m, Nat.factorial_succ k]
+    push_cast
+    have h1 : ((m + k + 1).factorial : ℝ) ≠ 0 := by positivity
+    have h2 : ((m + k + 1 : ℕ) : ℝ) + 1 ≠ 0 := by positivity
+    field_simp
+    push_cast
+    ring
+
+
+
 /-! ### The constant r_N of the nS series
 
 The small-`y` Laplace limit is `M(t) = 4 t² Σ_{j<N} C(N,j) C(N-1,j) t^{2j} / (1+t)^{2N}` and
@@ -74,6 +114,35 @@ def rClosed (N : ℕ) : ℚ :=
     - 2 * ∑ j ∈ Finset.range (N - 1),
         ((N.choose j * (N - 1).choose j * (2 * j + 1).factorial * (2 * N - 3 - 2 * j).factorial : ℕ) : ℚ)
           / ((2 * N - 1).factorial : ℚ)
+
+open intervalIntegral in
+/-- The polynomial integrand of `r_N` after `t = u/(1-u)`. -/
+noncomputable def rIntegrand (N : ℕ) (u : ℝ) : ℝ :=
+  N * ∑ i ∈ Finset.range (2 * N - 1), u ^ i
+    - ∑ j ∈ Finset.range (N - 1),
+        ((N.choose j * (N - 1).choose j : ℕ) : ℝ) * (u ^ (2 * j + 1) * (1 - u) ^ (2 * N - 3 - 2 * j))
+
+open intervalIntegral in
+theorem rIntegral_eq_rClosed (N : ℕ) :
+    2 * ∫ u in (0:ℝ)..1, rIntegrand N u = ((rClosed N : ℚ) : ℝ) := by
+  unfold rIntegrand
+  rw [integral_sub (by apply Continuous.intervalIntegrable; fun_prop)
+      (by apply Continuous.intervalIntegrable; fun_prop),
+    integral_const_mul, integral_finset_sum (fun i _ => by
+      apply Continuous.intervalIntegrable; fun_prop),
+    integral_finset_sum (fun j _ => by apply Continuous.intervalIntegrable; fun_prop)]
+  simp_rw [integral_const_mul, integral_pow, betaPoly]
+  unfold rClosed
+  push_cast
+  rw [mul_sub, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+  congr 1
+  · refine Finset.sum_congr rfl fun i _ => ?_
+    simp; ring
+  · refine Finset.sum_congr rfl fun j hj => ?_
+    have hj' : j < N - 1 := Finset.mem_range.mp hj
+    have e : 2 * j + 1 + (2 * N - 3 - 2 * j) + 1 = 2 * N - 1 := by omega
+    rw [e]; ring
+
 
 theorem rClosed_one : rClosed 1 = 2 := by
   norm_num [rClosed, Finset.sum_range_succ, Nat.choose, Nat.factorial]
