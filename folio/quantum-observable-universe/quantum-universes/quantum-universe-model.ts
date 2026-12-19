@@ -9,8 +9,13 @@ export default definition({
     validation: "not_checked",
   },
   uses: ["def:quantum-universe"],
-  cites: ["lawvere1963", "lack2004", "cooper-long1997", "bigelow1999"],
+  cites: ["lawvere1963", "lack2004", "cooper-long1997", "bigelow1999", "milne2013"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-13",
+      body: "Condition (3), causal chirality descent, added on the owner's card \"QU site, QU-model axioms\" (2026-12-13, PR 14117) in `def:quantum-universe`; moved here with the models when the block was split. Lean: `QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf` with `ChiralityDescent`, attached as `QUModel.CausalChirality` in `QOU/Core/QUModelCausalChirality.lean`.",
+    },
     {
       kind: "status",
       date: "2026-12-18",
