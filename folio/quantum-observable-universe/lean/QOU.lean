@@ -1267,6 +1267,7 @@ import QOU.Core.PL.LinkShape
 import QOU.Core.PL.PlaneCollinear
 import QOU.Core.PL.PolygonIndex
 import QOU.Core.PL.VertexFunction
+import QOU.Core.PauliRadialSplit
 import QOU.Core.PLParamGeneric
 import QOU.Core.PLSampleGeneric
 import QOU.Core.PLSampleTimes
