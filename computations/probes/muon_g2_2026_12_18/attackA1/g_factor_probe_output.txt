@@ -1,0 +1,57 @@
+Attack A1 g-factor probe (exact; sympy 1.14.0 )
+check H_3 rep (Hecke + braid): True
+check m(e) = [4]/q^3: True
+check tau(1) = 1: True  z = tau(sigma0): q**3/(q**2 + 1)
+m(mu) = (q**2 + 1)*(q**8 + q**4 - q**2 + 1)/q**12
+
+== Tree level (D1-D3) ==
+  rho(e) = m(eV)/m(e) = 1
+      at q=1 : 1
+      at q0  : 1.000000000000000000000000   (exact rational, shown to 25 digits)
+      rho(e) - 1 == 0 in Q(q): True
+  rho(mu) = m(muV)/m(mu) = (q**4 + 1)*(q**10 - q**8 + q**6 - q**4 + 2*q**2 - 1)/(q**2*(q**8 + q**4 - q**2 + 1))
+      at q=1 : 1
+      at q0  : 1.338363719977903460158695   (exact rational, shown to 25 digits)
+      rho(mu) - 1 == 0 in Q(q): False
+  muon tree defect rho(mu)-1 = (q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)*(q**8 - q**6 + q**4 - q**2 + 1)/(q**2*(q**8 + q**4 - q**2 + 1))
+  |rho(mu)(q0) - 1| > 1e-3: True
+  m(muV) - m(e) == 0: False
+
+== One photon (D4) ==
+  c(e) = 0
+      at q=1 : 0
+      at q0  : 0   (exact rational, shown to 25 digits)
+      c(e) - 4/[2]_q == 0: False
+  c(mu) = -(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)*(3*q**4 + q**2 + 3)/(2*q**2*(q**4 + 1)*(q**10 - q**8 + q**6 - q**4 + 2*q**2 - 1))
+      at q=1 : 0
+      at q0  : -0.5241286901654390933405699   (exact rational, shown to 25 digits)
+      c(mu) - 4/[2]_q == 0: False
+  P3a c(e) == c(mu): False
+  a(e) = 0
+  a(e) with lambda=[2]/(8pi), q=1, linear in alpha: 0  (Schwinger: 1/(2*pi))
+  a(mu) = (q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)*(-3*alpha*lambda*q**4 - alpha*lambda*q**2 - 3*alpha*lambda + 2*q**10 - 2*q**8 + 2*q**6 - 2*q**4 + 2*q**2)/(2*q**4*(q**8 + q**4 - q**2 + 1))
+  a(mu) with lambda=[2]/(8pi), q=1, linear in alpha: 0  (Schwinger: 1/(2*pi))
+
+== Secondary (reported only) ==
+  c_gVginv(e) = 0
+      at q=1 : 0
+      at q0  : 0   (exact rational, shown to 25 digits)
+  c_ginvVg(e) = 0
+      at q=1 : 0
+      at q0  : 0   (exact rational, shown to 25 digits)
+  c_gVginv(mu) = -2*(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)/(q**2*(q**10 - q**8 + q**6 - q**4 + 2*q**2 - 1))
+      at q=1 : 0
+      at q0  : -0.6008398482202312900026545   (exact rational, shown to 25 digits)
+  c_ginvVg(mu) = -(q - 1)*(q + 1)*(q**2 - q + 1)**2*(q**2 + q + 1)**2/(q**2*(q**4 + 1)*(q**10 - q**8 + q**6 - q**4 + 2*q**2 - 1))
+      at q=1 : 0
+      at q0  : -0.4474175321106468966784854   (exact rational, shown to 25 digits)
+  m(e*[V])/m(e) = 1   q=1: 1
+  m(e*[s0 V s0^-1])/m(e) = (q**2 + 1)*(q**6 + q**2 - 1)/(q**4*(q**4 + 1))   q=1: 1
+  m(e*[s1 V s1^-1])/m(e) = (q**8 - q**6 + q**4 + 1)/(q**4*(q**4 + 1))   q=1: 1
+  m(e*[s0^-1 V s0])/m(e) = 1   q=1: 1
+  m(e*[s1^-1 V s1])/m(e) = 1   q=1: 1
+  m(mu*[V])/m(mu) = (q**4 + 1)*(q**10 - q**8 + q**6 - q**4 + 2*q**2 - 1)/(q**2*(q**8 + q**4 - q**2 + 1))   q=1: 1
+  m(mu*[s0 V s0^-1])/m(mu) = (q**14 - q**12 + 3*q**10 - 2*q**8 + 3*q**6 - 3*q**4 + 2*q**2 - 1)/(q**2*(q**8 + q**4 - q**2 + 1))   q=1: 1
+  m(mu*[s1 V s1^-1])/m(mu) = (q**4 + 1)*(q**10 + q**6 - q**4 + q**2 - 1)/(q**2*(q**8 + q**4 - q**2 + 1))   q=1: 1
+  m(mu*[s0^-1 V s0])/m(mu) = (q**4 + 1)*(q**10 + q**6 - q**4 + q**2 - 1)/(q**2*(q**8 + q**4 - q**2 + 1))   q=1: 1
+  m(mu*[s1^-1 V s1])/m(mu) = (q**4 + 1)*(q**10 + q**6 - q**4 + q**2 - 1)/(q**2*(q**8 + q**4 - q**2 + 1))   q=1: 1

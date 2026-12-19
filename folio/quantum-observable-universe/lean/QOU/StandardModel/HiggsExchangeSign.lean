@@ -7,7 +7,7 @@ Two facts behind the Higgs table (rows 2 and 7 of the audit).
 
 * `power_sum_rec`, `power_sum_poly`: the mirror-even part `s n = q^n + q⁻ⁿ` of a twist
   eigenvalue obeys `s (n+2) = (q + q⁻¹) s (n+1) - s n`, so every `s n` is an integer
-  polynomial in the loop value `d = -(q + q⁻¹)` (`power_sum_poly` gives the explicit
+  polynomial in the loop value `d = q + q⁻¹` (`power_sum_poly` gives the explicit
   polynomial family). The mirror alone therefore cannot single out one carrier's even part.
 * `exchange_even`, `exchange_odd`: if a coupling `g` is mirror-even (`μ g = g`) the
   particle-antiparticle exchange product `g · μ g` equals the particle-particle one `g · g`;
@@ -39,7 +39,7 @@ noncomputable def P : ℕ → Polynomial ℤ
   | n + 2 => Polynomial.X * P (n + 1) - P n
 
 /-- Every mirror-even part `q^n + q⁻ⁿ` is the polynomial `P n` evaluated at `q + q⁻¹`,
-    hence a polynomial in the loop value `d = -(q + q⁻¹)`. -/
+    hence a polynomial in the loop value `d = q + q⁻¹`. -/
 theorem power_sum_poly {q qi : R} (hq : q * qi = 1) :
     ∀ n : ℕ, s q qi n = (P n).eval₂ (Int.castRingHom R) (q + qi)
   | 0 => by simp [s, P]; norm_num
