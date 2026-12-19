@@ -69,3 +69,6 @@ PR https://github.com/litlfred/qou/pull/15956 — KaroubiTLWedderburn.lean (TL_n
 
 ## 2026-12-19 HH¹ = HH² = 0 added to PR 15956 (b86364444)
 `HeckeTemperleyLieb/KaroubiTLRigidity.lean`: separability family for TL_{n+1}(δ) (matrix units of the Wedderburn blocks, carried along `tlWedderburnAlg`, which fixes scalars), hence `tl_hh2_eq_zero` (every K-bilinear 2-cocycle is a coboundary) and `tl_hh1_eq_zero` (derivations inner), over any commutative ring with the [k] units. Axioms clean; strangler/nonexact/KG pass. Every step of this bean is now proved; complete it when PR 15956 merges. Not covered (outside scope): bimodule coefficients, roots of unity.
+
+## 2026-12-19 bimodule coefficients + root-of-unity counterexample (PR 15956, 617e1e23a)
+`tl_hh2_bimod_eq_zero`, `tl_hh1_bimod_eq_zero` (any TL-bimodule, generic q). `tl2_zero_hh2_ne_zero`: at δ = 0, TL₂ → K[ε] and f(a,b) = ε(a)ε(b) is a non-trivial 2-cocycle, any nontrivial K. Open follow-up (not this bean's scope): HH² of TL_{n+1} at other roots of unity / more strands.
