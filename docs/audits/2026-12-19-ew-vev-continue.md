@@ -99,6 +99,30 @@ Data appeared only in a separate column that decides nothing. Status: **negative
 whichever Higgs knot is ruled in. The owner ruled on 2026-12-19 01:09Z: label D¹ as fitted and add D⁴ as derived, in
 `higgs-t28`. The thread that owns W/Z/H is doing that in its own PR, and nothing there changes here.
 
+## 4. What the derived dressing gives for m_H (follow-on, 2026-12-19 03:50Z)
+
+Replacing the fitted exponents in `higgs-t28` (D¹ against W, D⁻¹ against Z) by the derived ones (D⁴ against W,
+D² against Z) multiplies both anchors by the same factor D³ = 1.0164345, D = [2]_{q₀}/2 at the proton q₀. Every other
+factor (P₄/P₂, P₄/P₃, 6/5, C_loop) is left as the block states it. Recomputed at 40 digits (mpmath, inputs
+m_W = 80.3692, m_Z = 91.1880 GeV as in the block):
+
+| C_loop | dressing | m_H from W (GeV) | m_H from Z (GeV) | vs PDG 125.20 |
+|---|---|---|---|---|
+| 1 − (2/(3π))ℏ_q² | fitted D¹ / D⁻¹ | 125.2299 | 125.2086 | +0.024 % |
+| 1 − (2/(3π))ℏ_q² | derived D⁴ / D² | 127.2880 | 127.2663 | +1.668 % (≈ 19σ) |
+| none | fitted D¹ / D⁻¹ | 125.4913 | 125.4699 | +0.233 % |
+| none | derived D⁴ / D² | 127.5537 | 127.5320 | +1.880 % |
+
+The first row reproduces the block's 125.230 / 125.208 GeV. Two consequences, scope (a):
+
+- **The W–Z anchor agreement survives the derived dressing** (the two anchors still differ by 174.7 ppm), because
+  H/W and H/Z both move by D³. The agreement tests the W → Z step, which was already derived (D²), not the Higgs exponent.
+- **The derived exponent alone overshoots m_H by +1.67 %.** The match to the PDG window rests on the fitted exponent 1.
+  This constrains the remaining factors (6/5, C_loop, the P-ratio) and does not exclude the T(2,8) carrier: a missing
+  factor of D⁻³ (or an equivalent) would restore it, and none is derived.
+
+No production number changes; nothing here is wired.
+
 ## Files
 
 Agent outputs (preregistrations, scripts, exact outputs) are in the project folder `ew-vev-attack-2026-12-18/{BETA,DBL,N12T}/`.
