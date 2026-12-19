@@ -1,15 +1,14 @@
 ---
 # qou-tcl0
-$schema: bean/1.0.0
 title: 'Term completeness: block × rank × channel ledger for mass/binding/decay'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
     - compute-accuracy
     - term-completeness
 created_at: 2026-11-27T20:25:00Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T17:12:12Z
 parent: qou-myts
 ---
 
@@ -27,3 +26,5 @@ Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card 
 
 ## R3-A handoff 2026-12-15
 Re-checked on main; still open. Ranked and handed to the binding threads; see /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/binding-handoff.md.
+
+## 2026-12-19 claimed by SM-36 audit thread; tcl1 own-length and gap arms recorded on PR 13817 (scope a).
