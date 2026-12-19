@@ -1,14 +1,13 @@
 ---
 # qou-x5mi
-$schema: bean/1.0.0
 title: 'MEASURED: the environment staleness hazard is REAL here — 4 producers do not reproduce in this container'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T19:45:51Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T04:15:51Z
 parent: qou-5vkl
 ---
 
@@ -93,3 +92,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+
+
+## 2026-12-19 re-measured (thread Drain witness hygiene beans)
+In a container with mpmath 1.4.1 and pyhecke_native built, all four producers now REPRODUCE their committed witnesses: qbeta_ck_basis_constrained_pslq (only the upstream witness hashes it records changed; no -974), qbeta_habiro_integrality_kill_test (allPassed true; residuals at 1e-43 or smaller), tau_dictionary_hauptmodul_validator and tau_dictionary_fricke_spin_probe (timing only). The committed witnesses have evidently been regenerated in a matching environment since 2026-08-29. qbeta_ck_qholonomic_recurrence_test is no longer in the tree (retired to fsh-guts). The hazard was real and the rule it records stands; nothing is left open here. Closing.

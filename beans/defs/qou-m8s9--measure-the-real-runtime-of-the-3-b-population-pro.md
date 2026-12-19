@@ -1,14 +1,13 @@
 ---
 # qou-m8s9
-$schema: bean/1.0.0
 title: Measure the real runtime of the 3 B-population producers that exceeded 300s
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-28T15:43:19Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T04:15:50Z
 parent: qou-5vkl
 ---
 
@@ -22,3 +21,12 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+
+
+## 2026-12-19 measured (thread Drain witness hygiene beans)
+Real wall times here (mpmath 1.4.1, pyhecke_native built), 3000 s budget:
+- audits/term5_aK_audit.py: 341 s. SUBSTANTIVE: results reorder (proton first) and the Gram variant values move (V2 1.0651 -> 1.0343, V3 1.2192 -> 1.5032). Not drainable by a plain re-run; witness left as committed.
+- garside-irrep-qvalues.py: 391 s. UNCHANGED (payload identical).
+- qbeta/qbeta_h4_route_a_gate_probe.py: 13 s (no longer over budget). UNCHANGED.
+Closing; term5_aK staleness belongs to its owner.
