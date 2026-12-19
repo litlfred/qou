@@ -18,6 +18,7 @@ export default chapter({
       title: "Transfer Matrix and Topological Mass",
       label: "sec:transfer-matrix-mass",
       blocks: [
+        "mass-theory-chapter-thread",
         "transfer-matrix-mass-intro",
         "categorical-transfer-matrix",
         "transfer-matrix-level-independence",
@@ -102,7 +103,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Chirality Vanishing, Hoefsmit Seminormal Form, and Light-Isotope Branching",
+      title: "Bar-involution tables for the $H_3(q)$ mass functionals",
       label: "sec:mass-formula-derivation-commutative-chirality-vanishes",
       blocks: [
         "mass-formula-derivation-commutative-chirality-vanishes-intro",
@@ -185,7 +186,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Closed-Form Wenzl Weights and the Temperley–Lieb Trace Radical",
+      title: "Even-braid eigenvalues on $V_{(2,1)}$",
       label: "sec:wenzl-weights-temperley-lieb-radical",
       blocks: [
         "wenzl-weights-temperley-lieb-radical-intro",
@@ -194,7 +195,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Markov–Gram Star Positivity and the Connes Kernel Obstruction",
+      title: "Interface knots and block multiplicativity",
       label: "sec:markov-gram-positivity-connes-obstruction",
       blocks: [
         "markov-gram-positivity-connes-obstruction-intro",
@@ -296,7 +297,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Per-Partition Brane-Tower Convergence",
+      title: "Brane-tower ideals and light-nuclide tables",
       label: "sec:hoefsmit-convergence-construction-per-partition-k",
       blocks: [
         "hoefsmit-convergence-construction-per-partition-k-intro",
@@ -341,7 +342,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Minimum-Frobenius-Norm Collapse and the Bring Resolvent",
+      title: "Interface averaging and the Bring resolvent",
       label: "sec:frobenius-norm-collapse-magic-shell-resolvent",
       blocks: [
         "frobenius-norm-collapse-magic-shell-resolvent-intro",
@@ -386,7 +387,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Linear-Chain Bond Multiplicity and Palindromic Content Closure",
+      title: "Linear-chain bond count and binding closure",
       label: "sec:linear-chain-bond-count-palindromic-closure",
       blocks: [
         "linear-chain-bond-count-palindromic-closure-intro",
@@ -445,6 +446,7 @@ export default chapter({
         "phi-b-unitary-bar-odd",
         "phi-b-unitary-bar-odd-proof",
         "q-beta-categorical-precision-ladder",
+        "qbeta-toroidal-harmonics-basis",
         "q-beta-categorical-precision-ladder-table1-data",
         "q-beta-categorical-precision-ladder-table3-data",
         "q-beta-categorical-precision-ladder-context",
@@ -530,7 +532,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      title: "The $q$-dimension decoration of torus knots",
       label: "sec:spectral-sequence-chirality-confinement",
       blocks: [
         "intro-spectral-sequence-chirality-confinement",
@@ -563,6 +565,7 @@ export default chapter({
         "confinement-nf-partial-proof",
         "confinement-nf-partial-proof-proof",
         "confinement-categorical",
+        "eigenbasis-structural-lemmas",
         "exterior-square-borromean",
         "alpha-em-categorical-trace",
         "borromean-baryon-interpretation",
@@ -691,6 +694,7 @@ export default chapter({
         "mtower-nucleon-colour-recurrence-and-jtp-proof",
         "rem-mtower-nucleon-colour-symbolic-data",
         "mass-tower-colour-fidelity",
+        "nucleon-colour-trace-habiro",
         "mtower-assumed-principles",
         "mass-tower-su-q2-valued",
         "mass-states-classification",
@@ -702,6 +706,7 @@ export default chapter({
       blocks: [
         "mass-geometric-face-intro",
         "thurston-volume-additivity",
+        "archimedean-realisation-volume-compatibility",
         "flat-tetrahedron-zero-volume",
         "flat-tetrahedron-zero-volume-proof",
         "gluing-equations-do-not-detect-hyperbolicity",
@@ -755,7 +760,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Reeb-Complement Volume, Crossing-Graded Expansion, and Cocentre Descent",
+      title: "Crossing-graded expansion and cocentre descent",
       label: "sec:reeb-complement-cocentre-descent",
       blocks: [
         "reeb-complement-cocentre-descent-intro",
@@ -902,6 +907,9 @@ export default chapter({
         "habiro-expansion-atomic-proof",
         "topological-mass-formula-algebraic",
         "graded-trace-residue-split",
+        "homological-shell-condensation",
+        "homological-shell-condensation-motivation",
+        "homological-shell-condensation-interpretation",
         "graded-trace-residue-split-proof",
       ],
     }),
@@ -918,6 +926,7 @@ export default chapter({
         "habiro-precision-ladder-equivalence",
         "habiro-precision-ladder-equivalence-proof",
         "tau-M-asymptotic-rep-theory",
+        "tau-M-asymptotic-rep-theory-interpretation",
         "habiro-precision-ladder-equivalence-context",
         "habiro-pochhammer-bridge",
         "habiro-pochhammer-bridge-proof",
@@ -1096,7 +1105,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Joint-Tower SDP and Closed-Form Wenzl Weights",
+      title: "Joint-tower confinement and nucleon addition",
       label: "sec:alpha-k-procedure-atom-word-mass",
       blocks: [
         "alpha-k-procedure-atom-word-mass-intro",
@@ -1134,6 +1143,7 @@ export default chapter({
         "demazure-fiber-markov-trace-proof",
         "demazure-fiber-share",
         "wenzl-bridge-applicability-qou",
+        "operator-valued-magnitude-budget",
         "wenzl-bridge-applicability-qou-proof",
       ],
     }),
@@ -1240,6 +1250,7 @@ export default chapter({
         "lambda-scale-substrate-form",
         "lambda-scale-substrate-form-proof",
         "topological-mass-trefoil",
+        "crossing-energy-trefoil",
       ],
       subsections: [
         section({
@@ -1293,6 +1304,7 @@ export default chapter({
       title: "Compléments sur les matrices de transfert: Complements on Mass Traces",
       label: "sec:mass-complements-transfer",
       blocks: [
+        "mass-complements-transfer-intro",
         "hecke-mass-element-remark",
         "hecke-mass-trace-proof",
         "skein-decomposition",
@@ -1327,6 +1339,7 @@ export default chapter({
       title: "Compléments sur l'anneau de Habiro: Complements on the Habiro Ring",
       label: "sec:mass-complements-habiro",
       blocks: [
+        "mass-complements-habiro-intro",
         "adelic-substrate-integration",
         "motivic-substrate-canonicity",
         "q-clt-jsj-mass-scaling",
@@ -1365,6 +1378,7 @@ export default chapter({
       title: "Compléments sur les pièces du dilogarithme: Complements on Dilogarithms",
       label: "sec:mass-complements-dilogarithm",
       blocks: [
+        "mass-complements-dilogarithm-intro",
         "phi-b-bar-parity-interpretation",
         "ck-extraction-from-algebraic-rules",
         "multi-link-jones-q1-extension",
@@ -1399,6 +1413,7 @@ export default chapter({
       title: "Compléments sur la filtration de Vassiliev: Complements on Mass Towers",
       label: "sec:mass-complements-vassiliev",
       blocks: [
+        "mass-complements-vassiliev-intro",
         "q-rogers-pentagon-archimedean-comparison",
         "archimedean-image-table",
         "archimedean-image-table-table2-data",
@@ -1432,6 +1447,7 @@ export default chapter({
       title: "Compléments sur les éléments de Jucys-Murphy: Complements on LP Duals",
       label: "sec:mass-complements-jucys-murphy",
       blocks: [
+        "mass-complements-jucys-murphy-intro",
         "phi-q-resums-trace-series",
         "phi-q-resums-trace-series-table-data",
         "markov-axiom-recursive-ascent-remark",
@@ -1439,7 +1455,6 @@ export default chapter({
         "rem-qstar-decay-sector-q0",
         "rem-ohtsuki-tower-bar-parity",
         "adjoint-torsion-derivative-duality-prior-art",
-        "tower-pair-equality-fixed-level-comparison",
         "full-pole-structure-mass-trace-interpretation",
         "habiro-expansion-atomic-numerical",
         "residue-as-braid-holonomy",
@@ -1469,6 +1484,7 @@ export default chapter({
       title: "Compléments sur la mesure de Plancherel: Complements on Spectral Bounds",
       label: "sec:mass-complements-plancherel",
       blocks: [
+        "mass-complements-plancherel-intro",
         "torus-chain-pages-on-bring",
         "frenet-framing-is-not-an-invariant",
         "pn-bond-cannot-be-extremal",
@@ -1507,6 +1523,7 @@ export default chapter({
       title: "Compléments sur les bases cristallines: Complements on Crystal Bases",
       label: "sec:mass-complements-crystal",
       blocks: [
+        "mass-complements-crystal-intro",
         "chirality-residue-mass-term-comparison",
         "antiquark-channel-ledger",
         "atom-word-mass-derivation-proof",

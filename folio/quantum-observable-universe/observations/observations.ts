@@ -19,6 +19,8 @@ export default chapter({
       renamedFrom: ["sec:substrate-consistency"],
       blocks: [
         "observations-intro",
+        "observations-chapter-thread",
+        "aether-consistency-intro",
         "einstein-ether-substrate",
         "substrate-consistency-window",
         "substrate-consistency-window-interpretation",
@@ -147,6 +149,8 @@ export default chapter({
         "electroweak-vev-tree-factor-pointer",
         "electroweak-unitarity-triangle-conjecture",
         "weak-axial-cabibbo-cayley",
+        "heavy-quark-yukawa-boundary-locks",
+        "chiral-light-quark-mass-laws",
         "neutron-lifetime-weak-bridge",
         "nine-strand-saddle-factorises",
         "nine-strand-hopf-quantum",
@@ -577,6 +581,7 @@ export default chapter({
         "outro-observations",
       ],
     }),
+
     // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
     // Moved from the quantum-networks-and-entanglement chapter; each cites the block it tests.
     section({
@@ -590,17 +595,41 @@ export default chapter({
     }),
 
     // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    section({
+      title: "Comparisons: Bring's Surface",
+      label: "sec:comparisons-brings-surface",
+      blocks: [
+        "comparisons-brings-surface-intro",
+        "bring-s5-isotropy-and-lattice-greens-pole-comparison",
+      ],
+    }),
+
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
     // Moved from the mass-endomorphism chapter; each cites the block it tests.
     section({
       title: "Comparisons: The Mass Endomorphism",
       label: "sec:comparisons-mass-endomorphism",
       blocks: [
         "comparisons-mass-endomorphism-intro",
+        "recomputed-low-isotope-mass-table",
         "recomputed-low-isotope-mass-table-table1-data",
         "recomputed-low-isotope-mass-table-table2-data",
+        "recomputed-low-isotope-mass-table-table3-data",
+        "recomputed-low-isotope-mass-table-table4-data",
+        "categorical-mass-markov-comparison",
       ],
     }),
 
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    section({
+      title: "Comparisons: Knots, Particles, and Confinement",
+      label: "sec:comparisons-knots-particles-confinement",
+      blocks: [
+        "comparisons-knots-particles-confinement-intro",
+        "lepton-seifert-cutoff-and-boson-bar-plancherel-order-comparison",
+        "borromean-pure-braid-uniqueness-and-neutron-orientation-comparison",
+      ],
+    }),
 
     // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
     // Moved from the eightfold-way chapter; each cites the block it tests.
@@ -614,6 +643,7 @@ export default chapter({
         "cottingham-inelastic-breit-darwin-comparison",
         "kuperberg-a2-spider-coend-and-qcd-scale-bridge-comparison",
         "nonet-annular-singlet-and-borromean-discharge-comparison",
+        "chiral-quark-b3-slots-and-jarlskog-cp-comparison",
       ],
     }),
 
@@ -637,6 +667,7 @@ export default chapter({
         "muon-n5-connector-and-frechet-comparison",
         "meson-kaon-pion-hecke-seifert-comparison-exponent",
         "binding-error-amplification-comparison",
+        "tower-pair-equality-fixed-level-comparison",
       ],
     }),
 
@@ -705,9 +736,21 @@ export default chapter({
         "chain-ring-comparison-table1-data",
         "chain-ring-comparison-table2-data",
         "chain-ring-comparison-interpretation",
+        "organic-gb-confinement-toolbox-comparison",
       ],
     }),
 
+    // Owner tap 2026-12-18 23:21Z (intro-review correction 4): evaluations at
+    // the physical q0 move out of the Vol I chapter Mechanics of the Aether.
+    section({
+      title: "Comparisons: Mechanics of the Aether",
+      label: "sec:comparisons-mechanics-of-the-aether",
+      blocks: [
+        "comparisons-mechanics-of-the-aether-intro",
+        "planck-computation-at-q0",
+        "q-heat-kernel-computational-fallback",
+      ],
+    }),
     // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
     // Moved from the fluid-dynamics chapter; each cites the block it tests.
     section({

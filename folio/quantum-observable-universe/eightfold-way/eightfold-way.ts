@@ -27,10 +27,11 @@ export default chapter({
   sections: [
     // ── §1. The A₂ root system from three-strand braiding ────────
     section({
-      title: "The $A_2$ root system from three-strand braiding",
+      title: "Flavour from braiding",
       label: "sec:a2-root-system",
       blocks: [
         "eightfold-intro",
+        "eightfold-way-chapter-thread",
       ],
     }),
 
@@ -136,7 +137,6 @@ export default chapter({
         "bring-genus-adams-cabling-three-generations-scope",
         "chiral-quark-b3-slots-and-jarlskog-cp",
         "chiral-quark-b3-slots-and-jarlskog-cp-proof",
-        "chiral-quark-b3-slots-and-jarlskog-cp-comparison",
         "klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes",
         "klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-proof",
         "klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-scope",
