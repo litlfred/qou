@@ -72,3 +72,16 @@ but -27 %, -46 %, -29 % for s0, s0 s1, s0 s1 s0. A3 held (nonzero everywhere). *
 Reading: on the balanced nucleon word the colour term is about 3e-4 of the D value, so as a per-nucleon correction it is far below the
 percent-level binding error and cannot by itself close an accuracy gap; its size depends strongly on the word, so no general bound is claimed.
 Multi-nucleon words on H_{3A} (A>=2), where inter-nucleon braiding is not balanced, were not tested and are where a larger term could appear.
+
+## Update 2026-12-19 (multi-nucleon): the bond factor is where D versus z_3 would move binding
+Preregistration `PREREGISTRATION_BOND_FACTOR.md` (with a disclosure that I knew the rough size of B1 beforehand), probe `bond_factor_probe.py`, output `probe_bond_factor.out.txt`.
+The production words on H_{3A} are not plain braids (averaged letters, 11 per nucleon), so I did not build H_{3A} representations. Instead I used the Markov
+property: for blocks on disjoint strands, tr(W1 (c s + d) W2) = (c z + d) tr(W1) tr(W2) for any Markov parameter z. So the z-dependence of the
+inter-nucleon bond factor in the production ratio tr(W_atom)/tr(W_free) is exactly (c z + d) with the interface letter of `atom_braid_word_3A`.
+Interface letters (c=1): pp d = 0; pn d = -0.10446; nn d = -0.20906. Bond factors (z_D -> z_3): pp 0.6127 -> 0.4493 (rho 0.733);
+pn 0.5082 -> 0.3448 (rho 0.679); nn 0.4036 -> 0.2402 (rho 0.595). B1 held (30-40 % moves, far above the percent-level binding errors),
+B2 held (all positive, logs defined), **B3 failed**: I assumed pp and nn letters coincide; they do not (d = 0, -0.209).
+Reading (scope (a)): which trace governs the inter-nucleon bond is the one place where D versus z_3 would change a production number materially.
+It is only a sensitivity. Nothing here says z_3 is right for the bond: choosing the trace because binding improves would be a fit, so the choice must
+come from what the bond channel is (weak/isospin = D, colour = z_3), and that is not derived. The block traces tr(W1), tr(W2) also change with z and
+cancel only in the ratio, so this is the bond-constant part only. The map from the bond factor to MeV is the production's own and was not re-derived.
