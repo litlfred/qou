@@ -1,14 +1,13 @@
 ---
 # qou-ad4t
-$schema: bean/1.0.0
 title: 111 committed witnesses carry a recorded assertion failure and nothing reads them
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T04:22:08Z
 parent: qou-5vkl
 ---
 
@@ -422,3 +421,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+2026-12-19: claimed by thread 'Drain citation and exposition beans' (session_0151ZZJyjnZMK9NuavehPVTU), coordinator assignment: triage into retire / regenerate / investigate.
