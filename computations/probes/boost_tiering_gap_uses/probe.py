@@ -3,6 +3,7 @@
 q0 = proton pin recorded in computations/probes/edge_share_final_attempt/final-attempt.witness.json.
 Measured/literature numbers (F_req, errors, fractions) are comparison columns only."""
 import json, itertools
+from pathlib import Path
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 import mpmath as mp
@@ -87,6 +88,6 @@ out["U4"] = {"family_x^k_vs_6.11pct": fam, "within_25pct": within, "of": len(fam
              "chance_level_expected_hits": "about 0.5 per parameter x 12 = see within/of",
              "rungs_needed_from_6.11pct_to_required_binding": rungs}
 print(json.dumps(out, indent=1, default=_mpfj))
-_awj("boost-tiering.witness.json", {"schema": "witness/v1", "producer": "computations/probes/boost_tiering_gap_uses/probe.py", "audit_only": True,
+_awj(Path(__file__).with_name("boost-tiering.witness.json"), {"schema": "witness/v1", "scriptFile": "computations/probes/boost_tiering_gap_uses/probe.py", "audit_only": True,
            "free_parameters": 0, "q0Anchor": "proton", "reads_measured_values": "F_req, production binding error, required-binding column only",
            "result": out}, indent=1)
