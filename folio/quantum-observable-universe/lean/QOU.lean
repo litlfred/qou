@@ -1386,6 +1386,7 @@ import QOU.BraidsAndKnots.ElectronWordCandidates
 import QOU.BraidsAndKnots.FibreCoamenabilityTL
 import QOU.BraidsAndKnots.CupNormalWordEnum
 import QOU.BraidsAndKnots.CupAlgebraHilbertInstance
+import QOU.BraidsAndKnots.CupCongruence
 import QOU.BraidsAndKnots.CupChangeOfGenerators
 import QOU.BraidsAndKnots.PositiveFullTwistCrossingNumber
 import QOU.BraidsAndKnots.KZGroupLikeFormal
