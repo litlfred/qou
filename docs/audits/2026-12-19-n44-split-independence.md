@@ -63,7 +63,7 @@ fixes the split; this file turns that absence into an independence proof.
   `EdgeLinkLocal` class itself) and the layer-energy observable.
 - `T2N44CellGluingLayers`: what gluing does fix (`s₁₁`, the `n²` coefficient).
 
-## Not changed
+## Row wording
 
-The N44 row of `introduction/intro-named-choices.md` still says the split is chosen. Rewording it
-to "provably free" is a content change and waits on the owner.
+Owner "Ok" (2026-12-19 13:08Z): the N44 row of `introduction/intro-named-choices.md` now says the split
+is provably free and names the three models. The choice count is unchanged.
