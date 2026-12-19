@@ -55,37 +55,37 @@
   "O2": [
     {
       "period": "1-2",
-      "argmax": "He",
+      "period_max_atom": "He",
       "noble": "He",
       "passed": true
     },
     {
       "period": "3-10",
-      "argmax": "Ne",
+      "period_max_atom": "Ne",
       "noble": "Ne",
       "passed": true
     },
     {
       "period": "11-18",
-      "argmax": "Ar",
+      "period_max_atom": "Ar",
       "noble": "Ar",
       "passed": true
     },
     {
       "period": "19-36",
-      "argmax": "Kr",
+      "period_max_atom": "Kr",
       "noble": "Kr",
       "passed": true
     },
     {
       "period": "37-54",
-      "argmax": "Xe",
+      "period_max_atom": "Xe",
       "noble": "Xe",
       "passed": true
     },
     {
       "period": "55-86",
-      "argmax": "Rn",
+      "period_max_atom": "Rn",
       "noble": "Rn",
       "passed": true
     }
