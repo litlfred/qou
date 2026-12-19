@@ -4,6 +4,7 @@ import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import QOU.Nuclear.NPChargeSymmetryThetaMonoid
 
 /-!
 # A2 finish (1): explicit 8×8 charge symmetry Θ = Δ·F·ρ on V^{⊗3}
@@ -167,68 +168,47 @@ theorem G_P (μ : ℤ) : G * P μ = (P (-μ) : Matrix (Fin 8) (Fin 8) R) * G := 
 
 end Explicit
 
-/-! ### Θ = Δ·F·ρ: assembled statements. -/
+/-! ### Θ = Δ·F·ρ: assembled statements (instances of `NPChargeSymmetryThetaMonoid`). -/
 
 section Theta
 variable (q qi : R)
+open QOU.Nuclear.NPChargeSymmetryThetaMonoid
 
 /-- `Θ = σ0 σ1 σ0 · (F ρ)`. -/
 def Θ : Matrix (Fin 8) (Fin 8) R := S0 q qi * S1 q qi * S0 q qi * G
 /-- Its inverse `(F ρ) · σ0⁻¹ σ1⁻¹ σ0⁻¹`. -/
 def Θi : Matrix (Fin 8) (Fin 8) R := G * S0i q qi * S1i q qi * S0i q qi
 
-theorem Θ_Θi (hq : q * qi = 1) : Θ q qi * Θi q qi = 1 := by
-  simp only [Θ, Θi, mul_assoc]
-  rw [← mul_assoc G G, G_G, one_mul, ← mul_assoc (S0 q qi) (S0i q qi), S0_S0i q qi hq, one_mul,
-    ← mul_assoc (S1 q qi) (S1i q qi), S1_S1i q qi hq, one_mul, S0_S0i q qi hq]
+theorem Θ_Θi (hq : q * qi = 1) : Θ q qi * Θi q qi = 1 :=
+  theta_mul_inv _ _ _ _ _ (S0_S0i q qi hq) (S1_S1i q qi hq) G_G
 
-theorem Θi_Θ (hq : q * qi = 1) : Θi q qi * Θ q qi = 1 := by
-  simp only [Θ, Θi, mul_assoc]
-  rw [← mul_assoc (S0i q qi) (S0 q qi), S0i_S0 q qi hq, one_mul,
-    ← mul_assoc (S1i q qi) (S1 q qi), S1i_S1 q qi hq, one_mul,
-    ← mul_assoc (S0i q qi) (S0 q qi), S0i_S0 q qi hq, one_mul, G_G]
+theorem Θi_Θ (hq : q * qi = 1) : Θi q qi * Θ q qi = 1 :=
+  theta_inv_mul _ _ _ _ _ (S0i_S0 q qi hq) (S1i_S1 q qi hq) G_G
 
 /-- **Θ commutes with σ0.** -/
-theorem Θ_S0 (hq : q * qi = 1) : Θ q qi * S0 q qi = S0 q qi * Θ q qi := by
-  unfold Θ
-  calc S0 q qi * S1 q qi * S0 q qi * G * S0 q qi
-      = S0 q qi * S1 q qi * S0 q qi * S1 q qi * G := by rw [mul_assoc _ G, G_S0, ← mul_assoc]
-    _ = S0 q qi * (S1 q qi * S0 q qi * S1 q qi) * G := by simp only [mul_assoc]
-    _ = S0 q qi * (S0 q qi * S1 q qi * S0 q qi * G) := by rw [← braid q qi hq]; simp only [mul_assoc]
+theorem Θ_S0 (hq : q * qi = 1) : Θ q qi * S0 q qi = S0 q qi * Θ q qi :=
+  theta_s0 _ _ _ (braid q qi hq) (G_S0 q qi)
 
 /-- **Θ commutes with σ1.** -/
-theorem Θ_S1 (hq : q * qi = 1) : Θ q qi * S1 q qi = S1 q qi * Θ q qi := by
-  unfold Θ
-  calc S0 q qi * S1 q qi * S0 q qi * G * S1 q qi
-      = S0 q qi * S1 q qi * S0 q qi * S0 q qi * G := by rw [mul_assoc _ G, G_S1, ← mul_assoc]
-    _ = (S1 q qi * S0 q qi * S1 q qi) * S0 q qi * G := by rw [braid q qi hq]
-    _ = S1 q qi * (S0 q qi * S1 q qi * S0 q qi * G) := by simp only [mul_assoc]
+theorem Θ_S1 (hq : q * qi = 1) : Θ q qi * S1 q qi = S1 q qi * Θ q qi :=
+  theta_s1 _ _ _ (braid q qi hq) (G_S1 q qi)
 
 /-- **Θ maps `W_μ` onto `W_{−μ}`:** `Θ P_μ = P_{−μ} Θ` (so `Θ P_μ Θ⁻¹ = P_{−μ}`). -/
-theorem Θ_P (μ : ℤ) : Θ q qi * P μ = P (-μ) * Θ q qi := by
-  unfold Θ
-  simp only [mul_assoc]
-  rw [G_P, ← mul_assoc (S0 q qi) (P (-μ)), S0_P, mul_assoc, ← mul_assoc (S1 q qi) (P (-μ)), S1_P,
-    mul_assoc, ← mul_assoc (S0 q qi) (P (-μ)), S0_P]
-  simp only [mul_assoc]
+theorem Θ_P (μ : ℤ) : Θ q qi * P μ = P (-μ) * Θ q qi :=
+  theta_twist _ _ _ _ _ (G_P μ) (S0_P q qi (-μ)) (S1_P q qi (-μ))
 
-theorem Θ_P_conj (hq : q * qi = 1) (μ : ℤ) : Θ q qi * P μ * Θi q qi = P (-μ) := by
-  rw [Θ_P, mul_assoc, Θ_Θi q qi hq, mul_one]
+theorem Θ_P_conj (hq : q * qi = 1) (μ : ℤ) : Θ q qi * P μ * Θi q qi = P (-μ) :=
+  theta_twist_conj _ _ _ _ _ _ (G_P μ) (S0_P q qi (-μ)) (S1_P q qi (-μ)) (Θ_Θi q qi hq)
 
 /-- **Θ inverts `K^{⊗3}`:** `Θ K = K⁻¹ Θ`. -/
-theorem Θ_K : Θ q qi * K3 q qi = K3i q qi * Θ q qi := by
-  unfold Θ
-  simp only [mul_assoc]
-  rw [G_K, ← mul_assoc (S0 q qi) (K3i q qi), S0_Ki, mul_assoc, ← mul_assoc (S1 q qi) (K3i q qi),
-    S1_Ki, mul_assoc, ← mul_assoc (S0 q qi) (K3i q qi), S0_Ki]
-  simp only [mul_assoc]
+theorem Θ_K : Θ q qi * K3 q qi = K3i q qi * Θ q qi :=
+  theta_twist _ _ _ _ _ (G_K q qi) (S0_Ki q qi) (S1_Ki q qi)
 
 /-- `Θ K^{⊗3} Θ⁻¹ = (K^{⊗3})⁻¹`, with `K3i` the two-sided inverse of `K3`. -/
 theorem Θ_K_conj (hq : q * qi = 1) :
-    Θ q qi * K3 q qi * Θi q qi = K3i q qi ∧ K3 q qi * K3i q qi = 1 := by
-  refine ⟨?_, K_Ki q qi hq⟩
-  rw [Θ_K, mul_assoc, Θ_Θi q qi hq, mul_one]
+    Θ q qi * K3 q qi * Θi q qi = K3i q qi ∧ K3 q qi * K3i q qi = 1 :=
+  ⟨theta_twist_conj _ _ _ _ _ _ (G_K q qi) (S0_Ki q qi) (S1_Ki q qi) (Θ_Θi q qi hq),
+    K_Ki q qi hq⟩
 
 end Theta
 end QOU.Nuclear.NPChargeSymmetryTheta
-

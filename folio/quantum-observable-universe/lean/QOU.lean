@@ -2370,7 +2370,9 @@ import QOU.Nuclear.NPBoundElectronVacuumRing
 import QOU.Nuclear.NPBoundElectronMarkovRatios
 import QOU.Nuclear.NPElectronStabilisation
 import QOU.Nuclear.NPPremiseNSuperselection
+import QOU.Nuclear.NPPremiseNTwoStrand
 import QOU.Nuclear.NPChargeSymmetryTheta
+import QOU.Nuclear.NPChargeSymmetryThetaMonoid
 import QOU.Nuclear.NPSectorTracialState
 import QOU.Nuclear.NPElectronCountHabiro
 import QOU.Nuclear.NucleonFlavourIsDetermined

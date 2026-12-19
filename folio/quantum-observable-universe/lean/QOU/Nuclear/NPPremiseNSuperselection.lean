@@ -1,15 +1,13 @@
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 
 /-!
 # Premise N: superselection and the Schur–Weyl (charge-symmetry) pairing
 
 Self-contained, Mathlib only, ring-first (explicit inverses, no `Field`, no `field_simp`).
-No measured value. Prereg: `PREREGISTRATION.md` (P1, P2, P6).
+No measured value. Prereg: `PREREGISTRATION.md` (P1, P2, P6). The two-strand
+coordinate identity `(F⊗F) Ř (F⊗F) = P Ř P` is in `NPPremiseNTwoStrand`.
 -/
 
 namespace QOU.Nuclear.NPPremiseNSuperselection
@@ -113,20 +111,4 @@ theorem conditional_blind (τ : A →ₗ[R] R) (K P b : A) (k : R) (hk : K * P =
 
 end Pairing
 
-section TwoStrand
-variable {R : Type*} [CommRing R]
-
-/-- Jimbo braiding on `V ⊗ V`, basis `uu, ud, du, dd`, `h = q − qi` (corpus convention). -/
-def Rj (q qi : R) : Matrix (Fin 4) (Fin 4) R :=
-  !![q, 0, 0, 0; 0, 0, 1, 0; 0, 1, q - qi, 0; 0, 0, 0, q]
-/-- Spin flip `F ⊗ F` and tensor swap `P`. -/
-def FF : Matrix (Fin 4) (Fin 4) R := !![0, 0, 0, 1; 0, 0, 1, 0; 0, 1, 0, 0; 1, 0, 0, 0]
-def Sw : Matrix (Fin 4) (Fin 4) R := !![1, 0, 0, 0; 0, 0, 1, 0; 0, 1, 0, 0; 0, 0, 0, 1]
-
-/-- **P2, two-strand identity.** `(F⊗F) Ř (F⊗F) = P Ř P`. -/
-theorem flip_eq_swap (q qi : R) : FF * Rj q qi * FF = Sw * Rj q qi * Sw := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [FF, Sw, Rj, Matrix.mul_apply, Fin.sum_univ_four]
-
-end TwoStrand
 end QOU.Nuclear.NPPremiseNSuperselection
