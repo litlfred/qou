@@ -34,7 +34,7 @@ and both sides now carry **natural** exponents. Clearing denominators reduces th
 
 **Remark: what the verification costs**
 
-This section records how the verification behaves as it scales. It is a report on carrying out the computation, not part of the theorem.
+The cost of the verification grows with the size of the triangulation as follows.
 
 The obvious worries about scaling this up are that the certificates grow with the field degree, and that the product over tetrahedra outruns the available finite-product lemmas. Both were expected to bite; both were measured, and neither did.
 

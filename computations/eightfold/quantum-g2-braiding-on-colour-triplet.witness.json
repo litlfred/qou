@@ -1,5 +1,5 @@
 {
- "producer": "computations/eightfold/quantum_g2_braiding_on_colour_triplet_probe.py",
+ "scriptFile": "computations/eightfold/quantum_g2_braiding_on_colour_triplet_probe.py",
  "bean": "qou-cb3r",
  "arithmetic": "sympy DomainMatrix over QQ(q) (exact, generic q)",
  "q0Anchor": "independent",
