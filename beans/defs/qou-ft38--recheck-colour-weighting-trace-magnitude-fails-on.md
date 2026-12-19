@@ -1,11 +1,14 @@
 ---
 # qou-ft38
 title: 'RECHECK: colour-weighting trace magnitude fails on β_Bor (reference witness on the other word)'
-status: todo
+status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-19T14:06:50Z
-updated_at: 2026-12-19T14:06:50Z
+updated_at: 2026-12-19T15:04:20Z
 parent: qou-5vkl
 ---
 
 Re-scored on β_Bor in PR #15964. computations/probes/colour-weighting-trace-magnitude.witness.json True→False: it compares against atomic-tr-m-mpfr, which carries the grouped word. Re-score that reference on β_Bor, then re-run. Cited in docs/audits/2026-12-10-uncited-negative-results-ledger.md. See docs/audits/2026-12-19-intra-word-rescore-on-bbor.md.
+
+2026-12-19 15:05Z claimed by thread 'Run zero-fit benchmarks' (coordinator relay).
