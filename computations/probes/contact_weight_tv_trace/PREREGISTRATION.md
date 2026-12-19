@@ -56,3 +56,18 @@ Question: can the two N44 cell factors themselves, not only their ratio, be trac
   cannot realise N44 at all) or it has at least two members (trace weights do not select the
   factors). A single admissible pair would be a positive result and would fix κ.
 - No binding energy, AME value or error is used; no spin j is chosen by matching anything.
+
+## Addendum T4 (preregistered 2026-12-19, before computing, after T3 was reported)
+
+Question: once trace weights may carry a power of q as a coefficient (as N44's own balanced share
+`s₁₁ = τ(q·e) = q/[2]` does), do they single out the N44 cell factors?
+
+- Class K′: `q^k · r` with `r` in the T2b/T3 class K (75 ratios) and `k ∈ {−2, −1, 0, 1, 2}`.
+- Admissible pair: (T, O) in K′ × K′ with `q·T·O ≡ 1`, and `0 < T, O < 1` for every q > 1 (exact
+  real roots, as before).
+- Stated in advance: `T = O` is still impossible (it needs `T² = 1/q`, not a rational function), so
+  link-locality is not in K′.
+- Prediction: more than one admissible pair, so trace weights with coefficients still do not
+  select the split. A single admissible pair (up to swapping T and O) would be a positive result.
+- If pairs exist, report each pair's split κ = T/O and whether it lies in the T2 window (it must,
+  since T, O < 1 implies the window). No binding energy, AME value or error is used.
