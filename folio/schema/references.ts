@@ -3996,6 +3996,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "jerby2020-approximate-functional-equation-hasse-sondow" },
   { id: "sondow2005-faster-product-pi" },
   { id: "guillera-sondow2008-double-integrals-lerch" },
+  { id: "jentschura-mohr2005-bethe-log-rydberg" },
+  { id: "eides-grotch-shelyuto2001-light-hydrogenlike" },
   { id: "perez-marco2020-definition-euler-gamma" },
   { id: "marichal-zenaidi2022-bohr-mollerup-generalization" },
   { id: "de-micheli-viano2014-pole-recovery" },

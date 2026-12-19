@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
+import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import QOU.BringsSurface.TanhChartGroupLaw
@@ -20,6 +21,11 @@ This file proves the algebraic facts about that integrand that need no physics i
   of `QOU.BringsSurface.TanhChart` with `(1+x)/(1−x) = 1/t`; the Pfaff factor `1 − x²` is the
   chart norm `(1+t)² − (1−t)² = 4t` over `(1+t)²`.
 * `bound_gap`: the Lyman gaps `1 − 1/m² = (m−1)(m+1)/m²`.
+* `harmonicStage_shift`, `harmonicStage_succ`: at `z = 1` the Lerch shift becomes the additive
+  equation `H_N(a) − H_N(a+1) = 1/a − 1/(a+N)` for `H_N(a) = Σ_{k<N} 1/(k+a)`, exactly.
+* `ascPochhammer_logDeriv`: `(a)_N' = (a)_N · H_N(a)`. With the Gauss stage of `Γ` in
+  `QOU.Core.GammaStep` this makes `H_N` the finite stage of the digamma function; the `ln N`
+  regularisation that gives `ψ` itself is analytic and is not taken here.
 
 The analytic statements live behind the transcendental boundary, one per module, under
 `QOU.Transcendental.Observations.BetheLogSpectralChart`: `lerch_shift` (sums), `cayley_arctan`
@@ -110,5 +116,64 @@ theorem chart_nrm (t : Int) : QOU.BringsSurface.TanhChart.nrm 1 (1 - t, 1 + t) =
 /-- Lyman gaps: `1 − 1/m² = (m−1)(m+1)/m²`. -/
 theorem bound_gap (m : ℝ) (hm : m ≠ 0) : 1 - 1 / m ^ 2 = (m - 1) * (m + 1) / m ^ 2 := by
   field_simp; ring
+
+section Digamma
+variable {K : Type*} [Field K]
+
+/-- The Lerch series at `z = 1`, cut at stage `N`: `H_N(a) = Σ_{k<N} 1/(k+a)`. -/
+def harmonicStage (a : K) (N : ℕ) : K := ∑ k ∈ range N, 1 / ((k : K) + a)
+
+/-- The additive functional equation at every stage:
+`H_N(a) − H_N(a+1) = 1/a − 1/(a+N)`. In the limit (after the `ln N` regularisation, which is
+not done here) it is `ψ(a+1) − ψ(a) = 1/a`, the logarithmic derivative of `Γ(a+1) = a Γ(a)`. -/
+theorem harmonicStage_shift (a : K) (N : ℕ) (ha : ∀ k : ℕ, (k : K) + a ≠ 0) :
+    harmonicStage a N - harmonicStage (a + 1) N = 1 / a - 1 / (a + N) := by
+  induction N with
+  | zero => simp [harmonicStage]
+  | succ N ih =>
+    have hN := ha N
+    have hN1 := ha (N + 1)
+    have h0 : a ≠ 0 := by simpa using ha 0
+    have e1 : ((N : K) + (a + 1)) = ((N + 1 : ℕ) : K) + a := by push_cast; ring
+    have e2 : a + ((N + 1 : ℕ) : K) = ((N + 1 : ℕ) : K) + a := by ring
+    simp only [harmonicStage, sum_range_succ] at ih ⊢
+    rw [show (∑ k ∈ range N, 1 / ((k : K) + a) + 1 / ((N : K) + a)) -
+        (∑ k ∈ range N, 1 / ((k : K) + (a + 1)) + 1 / ((N : K) + (a + 1))) =
+        (∑ k ∈ range N, 1 / ((k : K) + a) - ∑ k ∈ range N, 1 / ((k : K) + (a + 1))) +
+        (1 / ((N : K) + a) - 1 / ((N : K) + (a + 1))) by ring, ih, e1, e2]
+    have hNa : a + (N : K) = (N : K) + a := by ring
+    rw [hNa]
+    ring
+
+/-- The `z = 1` case of the Lerch stage `lerch_stage` is the same shift, read forwards. -/
+theorem harmonicStage_succ (a : K) (N : ℕ) :
+    harmonicStage a (N + 1) = 1 / a + harmonicStage (a + 1) N := by
+  have h := lerch_stage (1 : K) a N
+  simp only [one_pow, one_mul] at h
+  simp only [harmonicStage, h]
+  congr 1
+  refine sum_congr rfl fun k _ => ?_
+  ring_nf
+
+/-- Logarithmic derivative of the Pochhammer product, exactly: if no `k + a` vanishes for
+`k < N`, then `(a)_N' = (a)_N · H_N(a)`. Since the Gauss stage of `Γ` is `N!/(a)_{N+1}`
+(`QOU.Core.GammaStep`), `−H_{N+1}(a)` is its logarithmic derivative: the finite stage of
+the digamma function, up to the `ln N` term (which is not taken here). -/
+theorem ascPochhammer_logDeriv (a : K) (N : ℕ) (hz : ∀ k < N, (k : K) + a ≠ 0) :
+    (Polynomial.derivative (ascPochhammer K N)).eval a =
+      (ascPochhammer K N).eval a * harmonicStage a N := by
+  induction N with
+  | zero => simp [harmonicStage]
+  | succ N ih =>
+    have ih' := ih (fun k hk => hz k (Nat.lt_succ_of_lt hk))
+    have hN := hz N (Nat.lt_succ_self N)
+    rw [ascPochhammer_succ_right, Polynomial.derivative_mul]
+    simp only [Polynomial.derivative_add, Polynomial.derivative_X,
+      Polynomial.derivative_natCast, add_zero, Polynomial.eval_add, Polynomial.eval_mul,
+      Polynomial.eval_X, Polynomial.eval_natCast, mul_one, ih',
+      harmonicStage, sum_range_succ]
+    field_simp
+    ring
+end Digamma
 
 end QOU.Observations.BetheLogSpectralChart
