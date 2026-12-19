@@ -19,6 +19,7 @@ labelled as one.
 | 2026-12-04 (start) | 21 | baseline: 10 rows of table A + 11 rows of table B (the q₀ calibration is not counted) |
 | 2026-12-04 15:52Z | 18 | owner card "Apply all three": N16 derived, N19 derived, N21 merged into U-1; N17 reworded, no count change |
 | 2026-12-07 02:04Z | (register 26 → 24) | owner cards "Retire N25" and "Apply both": N25 derived from N20 (totality, PR 12676); N17 merged into N18 (extensivity, PR 12620); lepton restart filed under C-FW1 (PR 12635) |
+| 2026-12-19 | table B −2 | U-qJ answered (PR 15731); U-Pf closed, derived given N18 and N20 (no new choice) |
 
 ## A. Named choices of the mass tower
 
@@ -51,7 +52,7 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 | U-gen | Generation count via `EquivariantGenerationBridge` (no instance) | named hypothesis | Derive generations, chirality and mixing |
 | U-chi | Chirality bit; hypercharge sign bit (qou-h0zz) | open bits | generations / electroweak |
 | U-mb | Many-body coupler (binding-ratio no-go, #10573) | open; missing datum named (M1, `2026-12-04-m1-centre-chart-fusion-loss.md`): a coupler with positive connected 3- and 4-body parts that beats the pieces' fusion loss. P-cell anti-binding under E_Z explained (spectator dilution, Lean `CentreFusionDataProcessing`). Brunnian 3-body letter converged (block route): u₃ > 0 but 4.08–4.29 MeV (³H) vs AME 1.81, so the open datum is the Brunnian channel's weight. ⁴He four-body Brunnian letter (B4-Com): u₄ ≤ 1.97 MeV (proved tail at k = 5) vs AME 9.24, so it cannot carry u₄. Weight blocked: Markov = Plancherel = JW candidate ρ_k is unbounded and sign-changing at q₀ (5.6e3 at k=3); M5 (#11701) then showed the Markov state is positive at q₀; its Cauchy–Schwarz share as weight gives u₃ ≈ 2 keV (#11707). Anatomy (Dec 5): the collapse of the coupled chart is the real-q₀ magnitude of the R-eigenvalues (S₂ ×10¹⁰–10⁴⁵); the polar coupler does not collapse. | M1 sibling "Derive the many-body binding coupler" |
-| U-Pf | Bar covariance P_f and the log-det radial form (conj:mtower-verma-origin) | conjecture | this thread |
+| U-Pf | Bar covariance P_f and the log-det radial form (prop:mtower-verma-origin) | **closed (2026-12-19): derived given N18.** P_f is a proposition from N18 on the derived levels, for either statistic; the log-det reading is N18 itself (one premise, owner tap 01:27Z); the Verma weight −1 is forced by P_f; N20 fixes the sign (section below) | this thread |
 | U-rb | Ribbon bond lemma at colour k ≥ 2 | **proved for all k** (Dec 4, `RibbonBondColour.lean`, thread M3); hypothesis: upper piece's own cut | M3 |
 | U-qJ | Nucleon colour recurrences: little q-Jacobi or q-Bessel | **answered (2026-12-19): neither.** J_k(G) is Habiro's closed Borromean formula, a polynomial in x_k = q^{2(k+1)} + q^{−2(k+1)} in the Askey–Wilson basis, so the recurrence is Askey–Wilson / q-Racah type (section below) | this thread |
 | U-bond | γγ bond selection (N11) | choice, owned by the register thread | Close and group the N1–N29 items |
@@ -952,3 +953,28 @@ Consequences:
 - Bean `qou-mtrc` (the q-holonomic recurrence for the tail): no longer needed for the tail, which
   is bounded by `ColourTailBound` (F8). The recurrence now exists explicitly (q-Zeilberger on a
   q-hypergeometric summand; Garoufalidis–Lê 2005 guarantee one).
+
+## U-Pf (2026-12-19): closed, derived given N18
+
+Re-check of row U-Pf against main after the M2 thread's merges. Nothing new is chosen; each piece
+of the row is now a result on main that rests only on named choices already in the register.
+
+- **P_f.** `prop:mtower-verma-origin` is a proposition, not a conjecture: given extensivity on the
+  levels of a slot (N18, assumed principle 2) and the derived levels K_m = q^{−(2m+1)}
+  (`FramingLevels.lean`), every slot coefficient is s^{n+1}/(n[n]_q), bar invariant for either
+  statistic s = ±1 (Lean `SlotBarCovariance.slot_coeff_bar_invariant_any_statistic`,
+  `Backing.MtowerVermaOrigin.mtower_verma_origin`; level sum as a formal power series in t = q^{−1},
+  no limit).
+- **Log-det radial form.** The K-normalised log-determinant over M(−ρ) and slot-level additivity are
+  one premise (owner tap 01:27Z Dec 19, decision cmsg_01CLiYvjTLE97k3bqmy2GDQM4iC897XxmwWDg1QpDabpLz;
+  `docs/audits/2026-12-19-n18-one-slot-premise.md`; Lean `SlotFockTrace.det_one_add_prodMap`,
+  `cost_union`, `SlotLogUniqueness.primitive_coeff_cleared`). So it is N18, not a separate input.
+- **Verma weight.** Among lowering ladders of highest weight λ, P_f holds only at λ = −1 when q has
+  no torsion (PR 15453, Lean `MTower.VermaWeight.bar_covariant_iff`). The module is forced, not chosen.
+- **Statistic.** Exclusion vs bosonic is N20 (totality, item 5), one sign: the bosonic slot at q is the
+  exclusion slot at −q (`SlotStatisticSwap.exclusion_neg_eq_bosonic`). Production fugacities lie in
+  (0, 1), so this sign changes no production value.
+
+So U-Pf leaves table B. Its content is carried by N18 and N20, which stay in table A as choices.
+Not closed by this: the strand-tower route to the radial levels stays refuted
+(`SlotTransport.functional_affine`), which is a negative result, not an open input.
