@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:46:27Z
-updated_at: 2026-12-19T07:35:53Z
+updated_at: 2026-12-19T12:40:00Z
 ---
 
 ## Which audit (the trap — read first)
@@ -100,3 +100,10 @@ Not drained:
 - Payload moved on re-run: `m1-kappa-n-exact`.
 
 The remaining 106 need per-producer triage: stale values, a producer that does not write its witness, or a slow producer.
+
+## 2026-12-19 batch 6 (PR #15893)
+- computedAt now filled by `_setdefault_provenance`; duplicate in witness.py removed.
+- 7 drained; baseline 106 -> 93; ratchet 0 new.
+- Stale (payload changes on re-run, owner call): cyclotomic-boundary-certificates, m1-edge-ratio-decomposition, m1-kappa-large-n-sampler, m1-telescoping-route, rev-e-infinity-edge-limit, rev-e-infinity-search-reduction, nucleon-blocks.
+- Timeout: m1-kappa-site-distribution, m1-opp-sign-large-n, rev-e-infinity-block-sup-relaxation, rev-e-infinity-xbot-lnatural, gg-ntower, nucleus-link-jones.
+- Not written: p-shell-term-ratio, ground-state-readout, l10n36-genus, one-density-three-radii, classical-arms, weyl-surface, qbeta-route76-modstd-reach.
