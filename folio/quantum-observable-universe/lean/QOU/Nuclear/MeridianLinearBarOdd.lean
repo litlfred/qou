@@ -45,61 +45,102 @@ forms (bean `qou-dk7p`). No `sorry`.
 
 namespace QOU.QBeta
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K]
 
 /-- Growth-rate residual produced by a linear meridian term `π·u` in `Im S(u)`:
-    `2π²·u / (u² + 4π²)` — the model measured in PR #3691 with the leading
-    coefficient `1/2`. Here `π` is the symbol `p`. -/
-def meridianLinearResponse (p u : K) : K :=
-  2 * p ^ 2 * u / (u ^ 2 + 4 * p ^ 2)
+    `2π²·u · d⁻¹` where `d : Kˣ` witnesses `u² + 4π²` and `π` is `p : Kˣ`. -/
+def meridianLinearResponse (p d : Kˣ) (u : K) : K :=
+  2 * (p : K) ^ 2 * u * (↑d⁻¹ : K)
 
 /-- **The response of an `Im S(u) ⊃ π·u` term is exactly
     `meridianLinearResponse`.** Adding `π·u` to the volume in the growth-rate
-    formula `2π·(…)/(u² + 4π²)` shifts it by exactly the response model —
-    the algebraic content of "the measured residual is the `π·u` term". -/
-theorem alpha_resid_of_meridian_term (p : K) (hp : 0 < p) (Vol : K → K) (u : K) :
-    2 * p * (Vol u + p * u) / (u ^ 2 + 4 * p ^ 2)
-      - 2 * p * Vol u / (u ^ 2 + 4 * p ^ 2) = meridianLinearResponse p u := by
-  have hpos : (0 : K) < u ^ 2 + 4 * p ^ 2 := by positivity
+    formula `2π·(…)·d⁻¹` shifts it by exactly the response model. -/
+theorem alpha_resid_of_meridian_term (p d : Kˣ) (Vol : K → K) (u : K) :
+    2 * (p : K) * (Vol u + (p : K) * u) * (↑d⁻¹ : K)
+      - 2 * (p : K) * Vol u * (↑d⁻¹ : K) = meridianLinearResponse p d u := by
   unfold meridianLinearResponse
-  field_simp [hpos.ne']
   ring
 
 /-- **Bar-odd parity.** The bar involution `σ : q ↦ q⁻¹` acts on the meridian
-    as `u ↦ −u`; the linear-meridian response is an odd function of `u` —
-    a bar-ODD channel. -/
-theorem meridianLinearResponse_odd (p u : K) :
-    meridianLinearResponse p (-u) = -meridianLinearResponse p u := by
+    as `u ↦ −u`; since `(-u)² + 4p² = u² + 4p² = d`, the linear-meridian
+    response is an odd function of `u` — a bar-ODD channel. -/
+theorem meridianLinearResponse_odd (p d : Kˣ) (u : K) :
+    meridianLinearResponse p d (-u) = -meridianLinearResponse p d u := by
   unfold meridianLinearResponse
-  rw [neg_sq]
   ring
 
 /-- **The bar-even volume channel, for contrast.** For an even volume function
     (4₁ is amphichiral: `Vol(−u) = Vol(u)`), the volume term of the growth
     rate is even in `u` — the bar-EVEN channel. -/
-theorem volChannel_even (p : K) (Vol : K → K) (hV : ∀ u, Vol (-u) = Vol u) (u : K) :
-    2 * p * Vol (-u) / ((-u) ^ 2 + 4 * p ^ 2)
-      = 2 * p * Vol u / (u ^ 2 + 4 * p ^ 2) := by
-  rw [hV, neg_sq]
+theorem volChannel_even (p d : Kˣ) (Vol : K → K) (hV : ∀ u, Vol (-u) = Vol u) (u : K) :
+    2 * (p : K) * Vol (-u) * (↑d⁻¹ : K) = 2 * (p : K) * Vol u * (↑d⁻¹ : K) := by
+  rw [hV]
 
 /-- **Exact `u/2` deficit identity.** The response equals `u/2` minus an
-    explicit cubic remainder: `u/2 − resp(u) = u³ / (2(u² + 4π²))`. -/
-theorem half_u_sub_response (p : K) (hp : 0 < p) (u : K) :
-    u / 2 - meridianLinearResponse p u = u ^ 3 / (2 * (u ^ 2 + 4 * p ^ 2)) := by
-  have hpos : (0 : K) < u ^ 2 + 4 * p ^ 2 := by positivity
+    explicit cubic remainder: `u·⅟2 − resp(u) = u³ · ⅟2 · d⁻¹`. -/
+theorem half_u_sub_response [Invertible (2 : K)] (p d : Kˣ) (u : K)
+    (hd : (d : K) = u ^ 2 + 4 * (p : K) ^ 2) :
+    u * ⅟(2 : K) - meridianLinearResponse p d u =
+      u ^ 3 * (⅟(2 : K) * (↑d⁻¹ : K)) := by
   unfold meridianLinearResponse
-  field_simp [hpos.ne']
-  ring
+  calc u * ⅟(2 : K) - 2 * (p : K) ^ 2 * u * (↑d⁻¹ : K)
+      = u * ⅟(2 : K) * ((d : K) * (↑d⁻¹ : K)) -
+          ((2 : K) * ⅟(2 : K)) * (2 * (p : K) ^ 2 * u * (↑d⁻¹ : K)) := by
+        rw [d.mul_inv, mul_invOf_self, mul_one, one_mul]
+    _ = u ^ 3 * (⅟(2 : K) * (↑d⁻¹ : K)) := by
+        rw [hd]
+        ring
 
-/-- **Why the measured coefficient reads `1/2`.** The response deviates from
-    `u/2` by at most `|u|³/(8π²)` — at the substrate meridian `u ≈ 0.209` this
-    is `≈ 1.2×10⁻⁴`, far below the linear term, so the ladder fit returns
-    `a = 1/2` to the observed precision. -/
-theorem meridianLinearResponse_near_half_u (p : K) (hp : 0 < p) (u : K) :
-    |u / 2 - meridianLinearResponse p u| ≤ |u| ^ 3 / (8 * p ^ 2) := by
-  have hden : (0 : K) < 2 * (u ^ 2 + 4 * p ^ 2) := by positivity
-  have hbound : 8 * p ^ 2 ≤ 2 * (u ^ 2 + 4 * p ^ 2) := by nlinarith [sq_nonneg u]
-  rw [half_u_sub_response p hp, abs_div, abs_of_pos hden, abs_pow]
-  gcongr
+/-- **Why the measured coefficient reads `1/2`.** Over any strictly ordered
+    commutative ring with `2` invertible, the response deviates from `u·⅟2` by
+    at most `|u|³ · ⅟2³ · p⁻²`. -/
+theorem meridianLinearResponse_near_half_u [LinearOrder K] [IsStrictOrderedRing K]
+    [Invertible (2 : K)] (p d : Kˣ) (hp : (0 : K) < (p : K)) (u : K)
+    (hd : (d : K) = u ^ 2 + 4 * (p : K) ^ 2) :
+    |u * ⅟(2 : K) - meridianLinearResponse p d u| ≤
+      |u| ^ 3 * (⅟(2 : K) ^ 3 * (↑p⁻¹ : K) ^ 2) := by
+  have hinv2_pos : (0 : K) < ⅟(2 : K) := by
+    by_contra hle
+    push_neg at hle
+    have hnp : (2 : K) * ⅟(2 : K) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (by norm_num) hle
+    rw [mul_invOf_self] at hnp
+    exact not_lt_of_ge hnp zero_lt_one
+  have hd_pos : (0 : K) < (d : K) := by rw [hd]; positivity
+  have hdinv_pos : (0 : K) < (↑d⁻¹ : K) := by
+    by_contra hle
+    push_neg at hle
+    have hnp : (d : K) * (↑d⁻¹ : K) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hd_pos.le hle
+    rw [d.mul_inv] at hnp
+    exact not_lt_of_ge hnp zero_lt_one
+  have hpinv_pos : (0 : K) < (↑p⁻¹ : K) := by
+    by_contra hle
+    push_neg at hle
+    have hnp : (p : K) * (↑p⁻¹ : K) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hp.le hle
+    rw [p.mul_inv] at hnp
+    exact not_lt_of_ge hnp zero_lt_one
+  have hbound : 4 * (p : K) ^ 2 ≤ (d : K) := by rw [hd]; nlinarith [sq_nonneg u]
+  have hc_pos : (0 : K) ≤ (↑d⁻¹ : K) * (⅟(2 : K) ^ 2 * (↑p⁻¹ : K) ^ 2) := by positivity
+  have hinv_le : (↑d⁻¹ : K) ≤ ⅟(2 : K) ^ 2 * (↑p⁻¹ : K) ^ 2 := by
+    have hmul := mul_le_mul_of_nonneg_right hbound hc_pos
+    have hlhs : 4 * (p : K) ^ 2 * ((↑d⁻¹ : K) * (⅟(2 : K) ^ 2 * (↑p⁻¹ : K) ^ 2)) =
+        (↑d⁻¹ : K) := by
+      calc 4 * (p : K) ^ 2 * ((↑d⁻¹ : K) * (⅟(2 : K) ^ 2 * (↑p⁻¹ : K) ^ 2))
+          = (((2 : K) * ⅟(2 : K)) ^ 2) * (((p : K) * (↑p⁻¹ : K)) ^ 2) * (↑d⁻¹ : K) := by ring
+        _ = (↑d⁻¹ : K) := by rw [mul_invOf_self, p.mul_inv, one_pow, one_mul, one_mul]
+    have hrhs : (d : K) * ((↑d⁻¹ : K) * (⅟(2 : K) ^ 2 * (↑p⁻¹ : K) ^ 2)) =
+        ⅟(2 : K) ^ 2 * (↑p⁻¹ : K) ^ 2 := by
+      calc (d : K) * ((↑d⁻¹ : K) * (⅟(2 : K) ^ 2 * (↑p⁻¹ : K) ^ 2))
+          = ((d : K) * (↑d⁻¹ : K)) * (⅟(2 : K) ^ 2 * (↑p⁻¹ : K) ^ 2) := by ring
+        _ = ⅟(2 : K) ^ 2 * (↑p⁻¹ : K) ^ 2 := by rw [d.mul_inv, one_mul]
+    rwa [hlhs, hrhs] at hmul
+  rw [half_u_sub_response p d u hd, abs_mul, abs_pow,
+    abs_of_pos (mul_pos hinv2_pos hdinv_pos)]
+  have hscale : (0 : K) ≤ |u| ^ 3 * ⅟(2 : K) := by positivity
+  calc |u| ^ 3 * (⅟(2 : K) * (↑d⁻¹ : K))
+      = (|u| ^ 3 * ⅟(2 : K)) * (↑d⁻¹ : K) := by ring
+    _ ≤ (|u| ^ 3 * ⅟(2 : K)) * (⅟(2 : K) ^ 2 * (↑p⁻¹ : K) ^ 2) :=
+        mul_le_mul_of_nonneg_left hinv_le hscale
+    _ = |u| ^ 3 * (⅟(2 : K) ^ 3 * (↑p⁻¹ : K) ^ 2) := by ring
 
 end QOU.QBeta

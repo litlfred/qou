@@ -1,0 +1,1384 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/binding-error-amplification",
+    "path": "folio/quantum-observable-universe/mass-theory/binding-error-amplification"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
+        "reviewed_at": "2026-07-08T00:54:12.000Z",
+        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "d3f334cf3a6b",
+          "ts": "f6272faa55bc",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:57:33.199Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "evidence": "binding-error-amplification.lean:33-37 over ℝ",
+        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "4d2431581126",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:11.471Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: B = M_free − M_bound, M_pred = M_bound(1+δ), then (B_pred − B)/B = −δ·M_bound/B. Lean binding_rel_error (M_free M_atom B δ : ℝ) (hB : B = M_free − M_atom) proves exactly this by ring (M_atom is the statement's M_bound). Identity only; no measured value enters the referenced theorem.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewrote mass-theory_seq1.md for Milnor standards: stripped technical debt disclaimers, declarative voice.",
+        "reviewed_at": "2026-07-07T14:26:56.867001Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.867001Z"
+        },
+        "field_hash": {
+          "md": "0390b4f503f7",
+          "ts": "f6272faa55bc",
+          "lean": "38db3bc59a24"
+        }
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating formal mathematical variation meticulously around analytic limits.",
+        "reviewed_at": "2026-07-08T18:02:41.000Z",
+        "reviewed_sha": "de3bad4054211d5a970ba5ac09e070761d174ee6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating formal mathematical variation meticulously around analytic limits.",
+        "reviewed_at": "2026-07-08T18:02:41.000Z",
+        "reviewed_sha": "de3bad4054211d5a970ba5ac09e070761d174ee6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating formal mathematical variation meticulously around analytic limits.",
+        "reviewed_at": "2026-07-08T18:02:41.000Z",
+        "reviewed_sha": "de3bad4054211d5a970ba5ac09e070761d174ee6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating formal mathematical variation meticulously around analytic limits.",
+        "reviewed_at": "2026-07-08T18:02:41.000Z",
+        "reviewed_sha": "de3bad4054211d5a970ba5ac09e070761d174ee6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating formal mathematical variation meticulously around analytic limits.",
+        "reviewed_at": "2026-07-08T18:02:41.000Z",
+        "reviewed_sha": "de3bad4054211d5a970ba5ac09e070761d174ee6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating formal mathematical variation meticulously around analytic limits.",
+        "reviewed_at": "2026-07-08T18:02:41.000Z",
+        "reviewed_sha": "de3bad4054211d5a970ba5ac09e070761d174ee6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating formal mathematical variation meticulously around analytic limits.",
+        "reviewed_at": "2026-07-08T18:02:41.000Z",
+        "reviewed_sha": "de3bad4054211d5a970ba5ac09e070761d174ee6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating formal mathematical variation meticulously around analytic limits.",
+        "reviewed_at": "2026-07-08T18:02:41.000Z",
+        "reviewed_sha": "de3bad4054211d5a970ba5ac09e070761d174ee6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating formal mathematical variation meticulously around analytic limits.",
+        "reviewed_at": "2026-07-08T18:02:41.000Z",
+        "reviewed_sha": "de3bad4054211d5a970ba5ac09e070761d174ee6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating formal mathematical variation meticulously around analytic limits.",
+        "reviewed_at": "2026-07-08T18:02:41.000Z",
+        "reviewed_sha": "de3bad4054211d5a970ba5ac09e070761d174ee6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating formal mathematical variation meticulously around analytic limits.",
+        "reviewed_at": "2026-07-08T18:02:41.000Z",
+        "reviewed_sha": "de3bad4054211d5a970ba5ac09e070761d174ee6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating formal mathematical variation meticulously around analytic limits.",
+        "reviewed_at": "2026-07-08T18:02:41.000Z",
+        "reviewed_sha": "de3bad4054211d5a970ba5ac09e070761d174ee6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating formal mathematical variation meticulously around analytic limits.",
+        "reviewed_at": "2026-07-08T18:02:41.000Z",
+        "reviewed_sha": "de3bad4054211d5a970ba5ac09e070761d174ee6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating formal mathematical variation meticulously around analytic limits.",
+        "reviewed_at": "2026-07-08T18:02:41.000Z",
+        "reviewed_sha": "de3bad4054211d5a970ba5ac09e070761d174ee6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating formal mathematical variation meticulously around analytic limits.",
+        "reviewed_at": "2026-07-08T18:02:41.000Z",
+        "reviewed_sha": "de3bad4054211d5a970ba5ac09e070761d174ee6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "2d17bc26c7f2",
+          "ts": "f6272faa55bc",
+          "lean": "38db3bc59a24"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "2d17bc26c7f2",
+          "ts": "f6272faa55bc",
+          "lean": "38db3bc59a24"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed: the AGENTS.md section labels (§7c / §3b-cond and friends) no longer appear in the published prose or title; what is left resolves to objects the paper itself defines.",
+        "reviewed_at": "2026-08-08T12:00:00Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-rereview",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "d3f334cf3a6b",
+          "ts": "f6272faa55bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-19T21:39:36.614Z",
+        "reviewed_sha": "709be2802806b4a016d95c8c58652e43ce9a073d",
+        "evidence": "Read in full (proposition, binding error amplification A = M_atom/B); no assert-by-denying / 'not X but Y' found."
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "d3f334cf3a6b",
+          "ts": "f6272faa55bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-19T21:39:36.667Z",
+        "reviewed_sha": "709be2802806b4a016d95c8c58652e43ce9a073d",
+        "evidence": "Read in full (proposition, binding error amplification A = M_atom/B); no setup-then-reframe pivot found."
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "d3f334cf3a6b",
+          "ts": "f6272faa55bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-19T21:39:36.721Z",
+        "reviewed_sha": "709be2802806b4a016d95c8c58652e43ce9a073d",
+        "evidence": "One dash pair, inside the boilerplate archimedean-specialisation note: 'real- or complex-analytic constructs - real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the substrate parameter $q_0$.'",
+        "notes": "Boilerplate shared across the chapter; the dash introduces the enumeration it glosses. Kept. (The note's 'What follows' has no referent - it is the block's last line - recorded as anomaly 7 in the batch report.)"
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "d3f334cf3a6b",
+          "ts": "f6272faa55bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-19T21:39:36.768Z",
+        "reviewed_sha": "709be2802806b4a016d95c8c58652e43ce9a073d",
+        "evidence": "Read in full (proposition, binding error amplification A = M_atom/B); no compulsive three-item cadence found."
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "d3f334cf3a6b",
+          "ts": "f6272faa55bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-19T21:39:36.816Z",
+        "reviewed_sha": "709be2802806b4a016d95c8c58652e43ce9a073d",
+        "evidence": "Read in full (proposition, binding error amplification A = M_atom/B); no quotable closing line found."
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "d3f334cf3a6b",
+          "ts": "f6272faa55bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-19T21:39:36.858Z",
+        "reviewed_sha": "709be2802806b4a016d95c8c58652e43ce9a073d",
+        "evidence": "Read in full (proposition, binding error amplification A = M_atom/B); no narration of own emphasis found."
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "d3f334cf3a6b",
+          "ts": "f6272faa55bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-19T21:39:36.910Z",
+        "reviewed_sha": "709be2802806b4a016d95c8c58652e43ce9a073d",
+        "evidence": "Read in full (proposition, binding error amplification A = M_atom/B); no block-final restatement of what is already established found."
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "d3f334cf3a6b",
+          "ts": "f6272faa55bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-19T21:39:36.953Z",
+        "reviewed_sha": "709be2802806b4a016d95c8c58652e43ce9a073d",
+        "evidence": "Read in full (proposition, binding error amplification A = M_atom/B); no personal / warm register in institutional prose found."
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "d3f334cf3a6b",
+          "ts": "f6272faa55bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-19T21:39:37.002Z",
+        "reviewed_sha": "709be2802806b4a016d95c8c58652e43ce9a073d",
+        "evidence": "Read in full (proposition, binding error amplification A = M_atom/B); no unqualified maximum-strength claim found."
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "d3f334cf3a6b",
+          "ts": "f6272faa55bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-19T21:39:37.049Z",
+        "reviewed_sha": "709be2802806b4a016d95c8c58652e43ce9a073d",
+        "evidence": "Read in full (proposition, binding error amplification A = M_atom/B); no noun-chain syntax that stalls when read aloud found."
+      },
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "voice-statement-no-interpretation": [
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance."
+      }
+    ],
+    "wall-side-statement": [
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance."
+      }
+    ],
+    "wall-side-proof": [
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance."
+      }
+    ],
+    "da-arity-conflation": [
+      {
+        "field_hash": {
+          "md": "ef3f3e315223",
+          "ts": "f4ef066f587a",
+          "lean": "913d0ddc8888",
+          "lean_statement": "803811b4cd33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: M_atom renamed M_bound (nuclear mass, no electrons). Algebra unchanged and correct. No instance."
+      }
+    ]
+  }
+}

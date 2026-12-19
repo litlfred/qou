@@ -102,7 +102,6 @@ theorem hoefsmit_seminormal_rep {N : ℕ} (q : ℝ) (hq : q ≠ 0) (hq2 : Generi
         ∃ i : Fin (N - 1), ∀ s : ℝ,
           ρ (Hecke.σ ℝ q q⁻¹ (N - 1) i)
             ≠ s • (1 : Matrix (Fin (dLambda lam)) (Fin (dLambda lam)) ℝ) := by
-  classical
   rcases Nat.eq_zero_or_pos N with hN0 | hNpos
   · -- `Fin (N - 1)` is empty, so the payload must be refuted, not produced.
     subst hN0

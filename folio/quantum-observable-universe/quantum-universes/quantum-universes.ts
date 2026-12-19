@@ -22,6 +22,7 @@ export default chapter({
       label: "sec:rigid-monoidal",
       blocks: [
         "quantum-universes-intro",
+        "quantum-universes-chapter-thread",
         "scheme-notation",
         "rigid-monoidal-intro",
         "snake-identity",
@@ -46,21 +47,17 @@ export default chapter({
         "pivotal-structures-torsor-proof",
         "closed-diagram-observer-independence",
         "closed-diagram-observer-independence-proof",
-        "closed-diagram-frame-coinvariant",
-        "closed-diagram-frame-coinvariant-proof",
         "braid-closure",
         "markov-moves-trace-identities",
         "markov-moves-trace-identities-proof",
         "markov-curl-twist",
         "universal-temperley-lieb-vacuum-ring",
-        "vacuum-ring-sqrt-q",
         "self-dual-loop-sign",
         "self-dual-loop-sign-proof",
         "full-twist-twists",
         "full-twist-twists-proof",
         "ribbon-twist-jets-from-braiding",
         "coend-ribbon-functional",
-        "frame-vs-framing",
       ],
     }),
 
@@ -71,7 +68,11 @@ export default chapter({
         "quantum-universe-intro",
         "frobenius-hopf-substrate",
         "quantum-universe",
+        "quantum-universe-model",
         "qu-axioms-as-diagrams",
+        "closed-diagram-frame-coinvariant",
+        "closed-diagram-frame-coinvariant-proof",
+        "frame-vs-framing",
         "trace-prefix-causal-site",
         "trace-prefix-causal-site-proof",
         "trace-monoid-braid-words",
@@ -146,11 +147,13 @@ export default chapter({
     }),
 
     section({
-      title: "Задачи: Worked Problems",
+      title: "Задачи: the structures of a quantum universe on $\\mathrm{SU}(2)$",
       label: "sec:qu-zadachi",
       blocks: [
+        "qu-zadachi-intro",
         "higher-forms-su2",
         "fundamental-object-su2",
+        "vacuum-algebra-quantum-plane",
         "tannaka-dual-su2",
         "frobenius-relation-su2",
         "involutive-structure-example",
@@ -161,9 +164,10 @@ export default chapter({
     }),
 
     section({
-      title: "Notes et remarques: Notes and Remarks",
+      title: "Notes et remarques: the axioms and Tannaka--Krein duality",
       label: "sec:qu-complements",
       blocks: [
+        "qu-complements-intro",
         "monoidal-justification",
         "frobenius-hopf-two-coproducts",
         "quantum-universe-axiom-motivation",

@@ -66,7 +66,10 @@ def main() -> int:
     print(f"  net_n(q) = {sp.nsimplify(net_n) if net_n.free_symbols=={ } else net_n}")
     print(f"  Δ(net)(q) = {dnet}")
 
-    q0_str = json.load(open(_pb.witness_path("q-pinning-50-digit.witness.json", HERE)))["derived_50_digit"]["q"]
+    # q0 (proton pin, ruling 2026-11-28, via q_parameter so QOU_Q0_ANCHOR=muon still
+    # selects muon; it read the muon anchor file q-pinning-50-digit directly, qou-1c4y)
+    from q_parameter import q_str  # noqa: E402
+    q0_str = q_str(50)
     q0 = mp.mpf(q0_str)
 
     # Δ(net) has a (q-1) zero (numerator(1)=0) that cancels the E_0 pole.

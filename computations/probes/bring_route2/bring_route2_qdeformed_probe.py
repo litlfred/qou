@@ -5,6 +5,13 @@ Implements preregistration-qdeformed.md exactly. Matrices are built symbolically
 with exact integer coefficients (sympy), then evaluated with mpmath at 60 dps. No
 float64, no selection, no Q_beta / CODATA / mass input.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -102,7 +109,7 @@ def main():
               + ". Exact reason: tr = t^5 (t - 1), det = -t^11."]
     here = Path(__file__).resolve().parent
     (here / "results_qdeformed.md").write_text("\n".join(lines) + "\n")
-    (here / "results_qdeformed.json").write_text(json.dumps({
+    atomic_write_json(here / "results_qdeformed.json", {
         "recipe": "preregistration-qdeformed.md", "q0": Q_50_DIGIT_STR, "dps": mp.mp.dps,
         "checks": checks, "selected": None,
         "post_hoc_parabolic_length_is_ln_q0": post,
@@ -110,7 +117,7 @@ def main():
                          "det": str(sp.factor(syms[k].det()))} for k in CANDIDATES},
         "results": {L: {k: {kk: (s(vv) if isinstance(vv, mp.mpf) else vv)
                             for kk, vv in r.items()} for k, r in res[L].items()} for L in res},
-    }, indent=2) + "\n")
+    }, indent=2, ensure_ascii=True)
     print("\n".join(lines))
     return 0 if ok else 1
 

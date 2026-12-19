@@ -22,17 +22,22 @@ its moment signs. Pure mathematics: no physical input, no fitted value.
 namespace QOU.BraidsAndKnots.A2MomentSkeleton
 
 /-- The witness weights on the points `1, 2, 100`. -/
-noncomputable def ν : Fin 3 → ℝ := ![1 - 2 / 99, -1, 2 / 99]
+noncomputable def ν : Fin 3 → ℝ
+  | 0 => 1 - 2 / 99
+  | 1 => -1
+  | 2 => 2 / 99
 
 /-- The witness support. -/
-def pt : Fin 3 → ℕ := ![1, 2, 100]
+def pt : Fin 3 → ℕ
+  | 0 => 1
+  | 1 => 2
+  | 2 => 100
 
 theorem moment_zero : ∑ i, ν i = 0 := by
   simp [ν, Fin.sum_univ_three]; ring
 
 theorem moment_pos (k : ℕ) (hk : 1 ≤ k) : 0 < ∑ i, ν i * (pt i : ℝ) ^ k := by
-  simp only [ν, pt, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+  simp only [Fin.sum_univ_three, ν, pt]
   push_cast
   have h50 : (50 : ℝ) ≤ 50 ^ k := by
     simpa using pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 50) hk
@@ -44,8 +49,7 @@ theorem moment_pos (k : ℕ) (hk : 1 ≤ k) : 0 < ∑ i, ν i * (pt i : ℝ) ^ k
   nlinarith [key, h2]
 
 theorem log_moment_neg : ∑ i, ν i * Real.log (pt i) < 0 := by
-  simp only [ν, pt, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+  simp only [Fin.sum_univ_three, ν, pt]
   push_cast
   have hl2 := Real.log_two_gt_d9
   have he := Real.exp_one_gt_d9

@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:annulus-index-classification",
-  title: "Classification of two-component three-braid closures by the orientation-annulus index",
+  title: "Classification of two-component three-braid closures by the orientation-annulus index (conditional on hypotheses H1–H3)",
   tags: ["generation", "two-component-link", "annulus", "torus-link", "three-braid"],
   uses: ["def:orientation-annulus-index"],
   lean: { ref: "qou:QOU.BringsSurface.LinkAnnulusGenerationIndex.AnnulusHypotheses.classification", validation: "not_checked" },

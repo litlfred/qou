@@ -164,7 +164,8 @@ def homotopyGroupHom (f : C(X, Y)) (hf : f x = y) :
     | _ a =>
       induction b using Quotient.inductionOn with
       | _ b =>
-        simp only [HomotopyGroup.mul_spec (i := Classical.arbitrary N), homotopyGroupMap_mk,
+        rcases ‹Nonempty N› with ⟨i⟩
+        simp only [HomotopyGroup.mul_spec (i := i), homotopyGroupMap_mk,
           genLoopMap_transAt]
 
 @[simp] theorem homotopyGroupHom_apply (f : C(X, Y)) (hf : f x = y) (q : HomotopyGroup N X x) :

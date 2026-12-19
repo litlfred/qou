@@ -9,6 +9,7 @@ from q_parameter import Q_50_DIGIT_STR
 from per_observable_100x_status import Q_BETA_MEV
 
 from _precision import set_compute_dps
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 set_compute_dps(30)
 q = mp.mpf(str(Q_50_DIGIT_STR)); h = q - 1 / q; z = q ** 3 / (q ** 2 + 1); N = 2
 d = json.load(open('per-observable-100x-status.witness.json'))['data']
@@ -28,4 +29,4 @@ for nm, tr, e in (('electron sigma0 sigma1 sigma0 in B3 (e=3), z(hz+1)', z * (h 
                   ('trefoil sigma0^3 in B2 (e=3), (h^2+1)z+h', (h ** 2 + 1) * z + h, 3)):
     out[nm + ' raw'] = {'trace': mp.nstr(tr, 10)}
     out[nm + ' framed'] = {'trace': mp.nstr(tr * q ** (-N * e), 10)}
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

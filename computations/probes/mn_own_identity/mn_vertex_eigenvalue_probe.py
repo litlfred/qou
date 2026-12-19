@@ -1,5 +1,12 @@
 """Eigenvalues of the gamma-gamma vertex V = s0 s1^-1 on the (2,1) block of H_3(q).
 Pre-registered in PREREGISTRATION-vertex-eigenvalues.md. Exact sympy; mpmath at 30 dps."""
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json, sympy as sp, mpmath as mp
 mp.mp.dps = 30
 q = sp.symbols('q', positive=True)
@@ -42,5 +49,5 @@ out = {
 eps = sp.symbols('eps')
 ser = sp.series(sp.acos(trV.subs(q, 1+eps)/2)/(2*sp.pi), eps, 0, 3)
 out["theta_over_2pi_series_q=1+eps"] = str(sp.simplify(ser))
-print(json.dumps(out, indent=1, ensure_ascii=False))
-json.dump(out, open(__file__.replace('.py', '.out.json'), 'w'), indent=1, ensure_ascii=False)
+print(json.dumps(out, indent=1, ensure_ascii=False, default=_mpf_strict_json_default))
+atomic_write_json(__file__.replace('.py', '.out.json'), out, indent=1, ensure_ascii=False)

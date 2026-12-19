@@ -339,7 +339,7 @@ def main() -> int:
         "sigma_theory_dominates_sigma_CAL",
         computed=fmt(sigma_CAL_total_ppb_exact_mpf),
         expected=0.0,
-        tolerance=sigma_theory_ppb,
+        tolerance=fmt(abs((Q_N2 - Q_codata) / Q_codata * 10**9)),  # = sigma_theory_ppb, carried as mpf (bean qou-hytc)
         source="σ_CAL << σ_theory (residual is framework's, not propagated)",
     )
     saved = wb.save()

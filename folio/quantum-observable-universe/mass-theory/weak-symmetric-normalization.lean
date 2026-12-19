@@ -19,7 +19,7 @@
       `(e⁺, e⁻)`); class `QOU.Conjectures.WeakSpectralCompleteness`,
       proved for `ew` the carrier algebra
       (instance `carrierAlgebra_weakSpectralCompleteness`);
-    * `conj:electroweak-higgs-torus-link-triplet` — the EW carriers are
+    * `ident:electroweak-higgs-torus-link-triplet` — the EW carriers are
       exactly `T(2,4), T(2,6), T(2,8)` with `H` the singlet and `W, Z`
       doublets; class `EWLinkTripletIdentified` below, no instance.
   GAP: no Lean theorem derives the Plancherel-weight reading of `N_sym`
@@ -48,7 +48,7 @@ def IsRootOfUnity {R : Type*} [Monoid R] (q : R) : Prop :=
 
 /--
   **Conjecture class: the EW link triplet is identified**
-  (`conj:electroweak-higgs-torus-link-triplet`).
+  (`ident:electroweak-higgs-torus-link-triplet`).
 
   `isCarrier k` is the model's electroweak-carrier predicate on the twist
   `k` of `T(2, 2k)`, and `isSinglet k` the model's spin-sector map
@@ -92,7 +92,7 @@ class EWLinkTripletIdentified (isCarrier : ℕ → Prop) (isSinglet : ℕ → Bo
   - the generators pairwise commute (far-commuting strand pairs);
   - `prop:weak-spectral-completeness` holds for this data (proved when
     `ew` is the carrier algebra);
-  - `conj:electroweak-higgs-torus-link-triplet` holds for this data.
+  - `ident:electroweak-higgs-torus-link-triplet` holds for this data.
 
   No instance: the link-triplet field is open.
 -/
@@ -110,7 +110,7 @@ class WeakSymmetricNormalization
   /-- Upstream: `prop:weak-spectral-completeness` (exhaustion by
       `Algebra.adjoin R {s₁, s₃, s₅}`). -/
   spectral_completeness : QOU.Conjectures.WeakSpectralCompleteness R A s₁ s₃ s₅ ew
-  /-- Upstream: `conj:electroweak-higgs-torus-link-triplet`. -/
+  /-- Upstream: `ident:electroweak-higgs-torus-link-triplet`. -/
   link_triplet : EWLinkTripletIdentified isCarrier isSinglet
 
 /--

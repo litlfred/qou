@@ -1,85 +1,95 @@
 {
-  "audit": "Per-braid mass prediction vs AME \u2014 calibration check",
-  "generated": "2026-05-02T01:35:12.117321+00:00",
-  "q_0": "1.1099785955541805",
-  "m_e_mev": 0.51099895,
-  "calibration_discipline": "def:three-calibration-discipline (H^0 = m_e)",
+  "audit": "Per-braid mass prediction vs AME — calibration check",
+  "generated": "2026-12-15T23:32:23.365658+00:00",
+  "q_0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "m_e_mev": "0.51099895069",
+  "calibration_discipline": "three-calibration discipline (CAL-1 = m_e)",
   "atoms": [
     {
       "atom": "D",
       "Z": 1,
       "N": 1,
       "A": 2,
-      "per_braid_total": 3700.775998540534,
-      "ame_mass_mev": 1875.61294257,
-      "calibration_constant_mev_per_unit": 0.5068161227022876,
-      "calibration_over_me_dimensionless": 0.9918144111691182
+      "per_braid_total": "3700.924588647740899463371639538560907285123200999870318782896858222240120616682558620",
+      "ame_mass_mev": "1876.12393035365533397968",
+      "calibration_constant_mev_per_unit": "0.5069338446150725915575688579465235716810228941473095723447735521034202126229058175864",
+      "calibration_over_me_dimensionless": "0.9920447858661190777592531144978652552563872548473971746910037712731652588413768540735"
     },
     {
       "atom": "3He",
       "Z": 2,
       "N": 1,
       "A": 3,
-      "per_braid_total": 5551.572648861068,
-      "ame_mass_mev": 2808.39148127,
-      "calibration_constant_mev_per_unit": 0.5058731388206106,
-      "calibration_over_me_dimensionless": 0.989969037745793
+      "per_braid_total": "5552.013537845921805144851314903660520535241949507097289875660988985168862928299007317",
+      "ame_mass_mev": "2809.4135300616844547284",
+      "calibration_constant_mev_per_unit": "0.5060170532566252991114558882313968953353958289266333139971568224121734742543926193841",
+      "calibration_over_me_dimensionless": "0.9902506699345514053534071225342947980357541209858904221170952135055811307157121148494"
     },
     {
       "atom": "3H",
       "Z": 1,
       "N": 2,
       "A": 3,
-      "per_braid_total": 5551.572648861068,
-      "ame_mass_mev": 2808.92113298,
-      "calibration_constant_mev_per_unit": 0.5059685445269754,
-      "calibration_over_me_dimensionless": 0.9901557420557819
+      "per_braid_total": "5552.013537845921805144851314903660520535241949507097289875660988985168862928299007317",
+      "ame_mass_mev": "2809.4321220785235385104",
+      "calibration_constant_mev_per_unit": "0.5060204019546629298228939612987866272723735306609427186491136548436527718510814815288",
+      "calibration_over_me_dimensionless": "0.9902572231731306802752408628410497358400623189759973451132834748789350236132898418591"
     },
     {
       "atom": "4He",
       "Z": 2,
       "N": 2,
       "A": 4,
-      "per_braid_total": 7402.670554842964,
-      "ame_mass_mev": 3727.37909409,
-      "calibration_constant_mev_per_unit": 0.5035181650291705,
-      "calibration_over_me_dimensionless": 0.9853604689973835
+      "per_braid_total": "7403.549078588516428813795579864535508723633681615845853825805802225569461084720173348",
+      "ame_mass_mev": "3728.4013307525797383636",
+      "calibration_constant_mev_per_unit": "0.5035964901664969999416341361611007597641280010461388692033321547280678230693080486477",
+      "calibration_over_me_dimensionless": "0.9855137461368414066354022167416845576930552523404025489454614260082128135950987908430"
     },
     {
       "atom": "12C",
       "Z": 6,
       "N": 6,
       "A": 12,
-      "per_braid_total": 22221.80834953155,
-      "ame_mass_mev": 11177.9292,
-      "calibration_constant_mev_per_unit": 0.5030161823097371,
-      "calibration_over_me_dimensionless": 0.9843781133204621
+      "per_braid_total": "22231.42004314740556963030089842329093917180459112971017103235788513750813306258058726",
+      "ame_mass_mev": "11177.92924464",
+      "calibration_constant_mev_per_unit": "0.5027987066478677603310485249880727292025044639530327704646501818228152865894266122959",
+      "calibration_over_me_dimensionless": "0.9839525227379440205148506681526953591140347082207288719328038936071798190592613490596"
     },
     {
       "atom": "16O",
       "Z": 8,
       "N": 8,
       "A": 16,
-      "per_braid_total": 29638.275598227556,
-      "ame_mass_mev": 14899.16828,
-      "calibration_constant_mev_per_unit": 0.5027002407957569,
-      "calibration_over_me_dimensionless": 0.9837598312007432
+      "per_braid_total": "29655.74193796816126968714745456344722044324250736626562517682437510332656583067017861",
+      "ame_mass_mev": "14899.1686573455187496472",
+      "calibration_constant_mev_per_unit": "0.5024041782030128839592634318123621772687630352619655994925190196518602206297081369530",
+      "calibration_over_me_dimensionless": "0.9831804498318800333645816861087499570277503797469991620669467086491410435614414019748"
     },
     {
       "atom": "40Ca",
       "Z": 20,
       "N": 20,
       "A": 40,
-      "per_braid_total": 74233.65597835122,
-      "ame_mass_mev": 37224.9202,
-      "calibration_constant_mev_per_unit": 0.5014561078718245,
-      "calibration_over_me_dimensionless": 0.9813251238027486
+      "per_braid_total": "74347.08305149471082691906248639450764157482255972457143155634474216228184285256585075",
+      "ame_mass_mev": "37224.917746149822962",
+      "calibration_constant_mev_per_unit": "0.5006910320929051520520878712075554726523589879637774377113334009453170647680365904974",
+      "calibration_over_me_dimensionless": "0.9798279065286218230924717424052436318954097302077523326965432930629352419503235252277"
     }
   ],
-  "mean_calibration_over_me": 0.9866803897560043,
-  "calibration_spread_percent": 1.063088663286746,
-  "interpretation": "Per-braid total \u00d7 (0.986680 \u00d7 m_e) \u2248 AME atomic mass. Spread 1.06% is the binding-energy correction. The per-braid 'natural unit' is dimensionless \u00d7 m_e (H^0 input).",
+  "mean_calibration_over_me": "0.9864324720298697781421724876116547564089219664750239796518768258550214759052148396981",
+  "calibration_spread_percent": "1.238491197715490462251674565240020208306184002660595706281808501436385582972186935894",
+  "interpretation": "Per-braid total × (0.9864325 × m_e) ≈ AME atomic mass. Spread 1.238% across A=2..40 is the binding-energy correction not captured by the q=1 MN character.",
   "limitations": [
-    "Murnaghan-Nakayama at q=1: proton and neutron sub-braids have identical permutation cycle structure (S_3 generator action). Per-braid traces don't distinguish them yet. q-deformed Hecke character refinement is the next step (P2.2c)."
-  ]
+    "Murnaghan-Nakayama at q=1: proton and neutron sub-braids have identical permutation cycle structure (S_3 generator action). Per-braid traces do not distinguish isobars at q=1 MN."
+  ],
+  "scriptFile": "audit_2026_05_01_per_braid_vs_ame.py",
+  "durationMs": 0,
+  "scriptHash": "24cb9008e8d7",
+  "scriptCommitSha": "83ff78b382a099b538b43e8fc3876f95422e2105",
+  "commitSha": "83ff78b382a099b538b43e8fc3876f95422e2105",
+  "engine": "mpmath",
+  "computedAt": "2026-12-15T23:32:23.392679+00:00",
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

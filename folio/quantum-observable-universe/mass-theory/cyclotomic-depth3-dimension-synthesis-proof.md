@@ -1,5 +1,3 @@
-**Sketch.**
-
 *Step 1 (count starting generators).* The cyclotomic Galois orbit
 of $\zeta_K$ consists of $\varphi(K) = K - 1$ primitive $K$th roots
 of unity. Grouped by complex-conjugate pairs (since $\overline{\zeta_K^j} = \zeta_K^{K-j}$),
@@ -81,7 +79,7 @@ $$
 
 $\square$
 
-### Lower bound — conditional on Beilinson
+**Lower bound — conditional on Beilinson**
 
 **Claim.** $\dim_{\mathbb{Q}} \mathcal{V}_K \geq (K - 3)/2$, conditional
 on Beilinson's conjecture at $\mathbb{Q}(\zeta_K)$.
@@ -111,7 +109,7 @@ $$
   \quad \text{(conditional on Beilinson).}
 $$
 
-### canonical PSLQ certification at $K = 5, 7$
+**canonical PSLQ certification at $K = 5, 7$**
 
 the canonical formalism:
 
@@ -120,7 +118,7 @@ See [Table 1](#tbl:cyclotomic-depth3-dimension-synthesis-table1-data).
 The $K = 7$ certificate verifies the dimension prediction one prime
 beyond the Bring-natural $K = 5$ case.
 
-### Predictions at higher primes
+**Predictions at higher primes**
 
 See [Table 2](#tbl:cyclotomic-depth3-dimension-synthesis-table2-data).
 

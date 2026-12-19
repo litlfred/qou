@@ -1,10 +1,10 @@
 Lithium-6 ($Z = 3$, $N = 3$, $A = 6$) is the lightest bound :refterm[nucleus]{#stable-nucleus} beyond the doubly-magic helium-4 core; no $A = 5$ nucleus is bound. Its construction demonstrates the operator transition from Regime II ($L_\pm$, whose closure in $B_3$ is the unknot) back to Regime III (bare crossing) after the He-4 magic shell closes.
 
-## Inductive construction
+**Inductive construction**
 
 The He-4 core is built by Regime I $\to$ II operators. The fifth step of the construction still uses an $L_\pm$ operator. The intermediate $A = 5$ configuration is a step of the construction, not a bound nucleus. The sixth nucleon transitions to the bare mixed crossing $C_{pn}$ (Regime III).
 
-## Normal form at $q_0$
+**Normal form at $q_0$**
 
 $$
   \mathrm{NF}(\mathcal{A}(3,3))
@@ -18,7 +18,7 @@ $$
   \quad \text{(all coefficients positive).}
 $$
 
-## Physical interpretation
+**Physical interpretation**
 
 1. All coefficients are positive. Li-6 is deficit-free. This is consistent with Li-6 being the lightest stable lithium isotope.
 2. The dominant term is $L_-$. This reflects the strong neutron-proton $L_-$ binding inherited from the He-4 core.

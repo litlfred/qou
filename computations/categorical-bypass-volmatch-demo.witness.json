@@ -1,31 +1,29 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T09:53:02.433567+00:00",
-  "commitSha": "4e09c05d9d0e567148704af0acbcfb2fe89f1d15",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 3,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T06:44:05.436798+00:00",
+  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "durationMs": 4,
   "computation": "categorical-bypass-volmatch-demo",
   "scriptFile": "categorical_bypass_volmatch_demo.py",
-  "scriptHash": "b314fd3c7539",
-  "scriptCommitSha": "970d06ba89cc8ef6b62881f2e71f1684b241c3b4",
+  "scriptHash": "3d2e30f2fe5c",
+  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "ec613d8db16cfd3d"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -34,7 +32,7 @@
     "reproduce": "python3 -u computations/categorical_bypass_volmatch_demo.py"
   },
   "description": "Bypass demo: compute B(𝔥) directly from joint-tower SDP Wedderburn blocks via tr_M = Σ_λ y_λ · χ_λ at q_0, without using volume-match knot identification. Surfaces a 27%–15× discrepancy with mass-table-ppb's volume-match B = m_e · ρ · Vol_hyp(K), establishing that the regular Markov trace at q_0 ≠ Vol_hyp(K). The canonical chain in PR #442 step (5)–(7) needs further resolution before sub-percent accuracy is possible.",
-  "contentBlock": "prop:atom-knot-mass-derivation",
+  "contentBlock": "prop:atom-word-mass-derivation",
   "parameters": {
     "q_0": "1.1099785827513808",
     "m_e_MeV": "0.510998950690000000000000000000000000000000000000000000000000"
@@ -74,6 +72,7 @@
             "contribution": "-0.18083255059590548"
           }
         ],
+        "weight_family": "markov_y_lambda_convention_D",
         "comparison_label": "ref m_e"
       },
       {
@@ -120,6 +119,7 @@
             "contribution": "0.0"
           }
         ],
+        "weight_family": "markov_y_lambda_convention_D",
         "comparison_label": "vs mass-table-ppb"
       },
       {
@@ -212,6 +212,7 @@
             "contribution": "0.0"
           }
         ],
+        "weight_family": "markov_y_lambda_convention_D",
         "comparison_label": "vs mass-table-ppb"
       },
       {
@@ -258,6 +259,7 @@
             "contribution": "0.0"
           }
         ],
+        "weight_family": "markov_y_lambda_convention_D",
         "comparison_label": "vs mass-table-ppb"
       }
     ],

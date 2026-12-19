@@ -1,4 +1,4 @@
-**Proposition.** Split the five strands of $5 = C \oplus V$ into colour $C = \{0,1,2\}$ and
+Split the five strands of $5 = C \oplus V$ into colour $C = \{0,1,2\}$ and
 isospin $V = \{3,4\}$, and call an even subset $S$ a *quark state* when
 $1 \le |S \cap C| \le 2$. Then:
 

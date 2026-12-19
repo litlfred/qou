@@ -18,6 +18,7 @@
   },
   "counts": {
     "actionlint": 0,
+    "block-layout": 0,
     "clippy:error": 0,
     "clippy:warning": 448,
     "eslint:error": 55,

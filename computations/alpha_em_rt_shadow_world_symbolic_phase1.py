@@ -47,6 +47,14 @@ If no: identifies the specific gap to the full RT shadow-world step.
 """
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -163,7 +171,7 @@ def main() -> int:
     q_val = Q_MP
     bra2_val = q_val + 1/q_val
     h_val = q_val - 1/q_val
-    alpha_val = mpf("1") / mpf("137.035999084")
+    alpha_val = mpf("1") / _ALPHA_EM_INV
     predicted_val = (alpha_val * bra2_val / (8 * pi)) * (1 - h_val**2 * alpha_val)
 
     print(f"  NUMERICAL VERIFICATION at q_0 = {float(q_val):.14f}:")

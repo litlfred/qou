@@ -2,6 +2,7 @@ import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Data.Matrix.Mul
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic
+import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 
 /-!
 # QOU.Core.MobiusDivisionRing — linear fractional maps over a (noncommutative) ring
@@ -181,6 +182,45 @@ theorem eq_diagonal_translation {a b d : K} (hdet : a * d = 1) :
   fin_cases i <;> fin_cases j <;>
     simp [translation, diagonal, Matrix.mul_apply, Fin.sum_univ_two]
   linear_combination (-b) * hdet
+
+
+/-! ## `SL(2)` on column vectors, in entries
+
+The bridge from the coordinate action `g *ᵥ v` to the entry formulas, used to pass from
+`SL(2)` acting on vectors to the basis-free forms of `QOU.Core.IdealFaceForm`. -/
+
+theorem sl_det (g : SpecialLinearGroup (Fin 2) K) : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := by
+  have h := g.2
+  rwa [det_fin_two] at h
+
+theorem sl_mulVec_zero (g : SpecialLinearGroup (Fin 2) K) (v : Fin 2 → K) :
+    (g.1 *ᵥ v) 0 = g 0 0 * v 0 + g 0 1 * v 1 := by
+  simp [mulVec, dotProduct, Fin.sum_univ_two]
+
+theorem sl_mulVec_one (g : SpecialLinearGroup (Fin 2) K) (v : Fin 2 → K) :
+    (g.1 *ᵥ v) 1 = g 1 0 * v 0 + g 1 1 * v 1 := by
+  simp [mulVec, dotProduct, Fin.sum_univ_two]
+
+theorem sl_inv_entries (g : SpecialLinearGroup (Fin 2) K) :
+    g⁻¹ 0 0 = g 1 1 ∧ g⁻¹ 0 1 = - g 0 1 ∧ g⁻¹ 1 0 = - g 1 0 ∧ g⁻¹ 1 1 = g 0 0 := by
+  rw [SpecialLinearGroup.coe_inv]
+  simp [adjugate_fin_two]
+
+/-- The entries of a product in `SL(2)`. -/
+theorem sl_mul_entries (g h : SpecialLinearGroup (Fin 2) K) :
+    (g * h) 0 0 = g 0 0 * h 0 0 + g 0 1 * h 1 0 ∧ (g * h) 0 1 = g 0 0 * h 0 1 + g 0 1 * h 1 1 ∧
+      (g * h) 1 0 = g 1 0 * h 0 0 + g 1 1 * h 1 0 ∧
+      (g * h) 1 1 = g 1 0 * h 0 1 + g 1 1 * h 1 1 := by
+  simp [SpecialLinearGroup.coe_mul, mul_apply, Fin.sum_univ_two]
+
+/-- The element of `SL(2)` with rows `(a, b)`, `(c, d)`, when `ad − bc = 1`. -/
+def slMk (a b c d : K) (h : a * d - b * c = 1) : SpecialLinearGroup (Fin 2) K :=
+  ⟨of ![![a, b], ![c, d]], by rw [det_fin_two_of]; exact h⟩
+
+theorem slMk_entries (a b c d : K) (h : a * d - b * c = 1) :
+    slMk a b c d h 0 0 = a ∧ slMk a b c d h 0 1 = b ∧ slMk a b c d h 1 0 = c ∧
+      slMk a b c d h 1 1 = d := by
+  simp [slMk]
 
 end CommRing
 

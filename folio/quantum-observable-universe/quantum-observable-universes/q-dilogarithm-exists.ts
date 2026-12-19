@@ -8,7 +8,7 @@ export default proposition({
   },
   uses: [
     "def:q-dilogarithm",
-    "conj:q-logarithm-exists",
+    "prop:q-logarithm-exists",
   ],
   proofs: ["prf:q-dilogarithm-exists"],
   tags: ["existence", "q-dilogarithm", "pentagon-identity"],

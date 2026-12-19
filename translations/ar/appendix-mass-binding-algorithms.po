@@ -38,5 +38,14 @@ msgstr "أمثلة على بنية القشرات ومصفوفات النقل ل
 
 #: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
 msgctxt "title"
-msgid "Exact $5_2$ trace-field and Habiro star identities"
-msgstr "متطابقات حقل الأثر الدقيقة لـ $5_2$ ومتطابقات النجمة لهابيرو"
+msgid "Exact $5_2$ trace-field, saddle sum rule, and chirality spectrum"
+msgstr "حقل الأثر المضبوط للعقدة $5_2$، وقاعدة جمع السروج، وطيف الكيرالية"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Unimodular Stokes matrices, level-seven transport, and collision-height certificates"
+msgstr "مصفوفات ستوكس أحادية المحدِّدة، والنقل من المستوى السابع، وشهادات ارتفاع التصادم"
+
+#~ msgctxt "title"
+#~ msgid "Exact $5_2$ trace-field and Habiro star identities"
+#~ msgstr "متطابقات حقل الأثر الدقيقة لـ $5_2$ ومتطابقات النجمة لهابيرو"
