@@ -1,7 +1,7 @@
 # Site spacing: no principle other than "the mean" gives d = 3a (bean qou-djv9)
 
 **Date:** 2026-12-19 · **Bean:** qou-djv9 (milestone qou-mfx1) · **Scope:** (b) for the volume and Wigner–Seitz rules (under Legendre's π² ∉ ℚ, a cited hypothesis), (a) for the list as a whole. Nothing is wired; no production number, content block or scorecard row changes.
-**Lean:** [`QOU/Nuclear/SpacingVolumeRulesExcluded.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/SpacingVolumeRulesExcluded.lean) (field, ring-first, `π` a named constant; axioms `propext`, `Classical.choice`, `Quot.sound`).
+**Lean:** [`QOU/Nuclear/SpacingVolumeRulesExcluded.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/SpacingVolumeRulesExcluded.lean) (any commutative ring, division-free, `π` a named constant; axioms `propext`, `Classical.choice`, `Quot.sound`).
 **Probe:** [`computations/probes/spacing_principles/`](../../computations/probes/spacing_principles/), preregistration committed alone first (`201cda3f1`), then `probe.py` and `probe.out.json`. Exact sympy. No measured value is an input.
 
 ## Where this sits
@@ -29,7 +29,7 @@ The bean's open item is "one density derived and shared by Coulomb, shell and la
 | P6 | stationary site-sum pair energy | none: U′ ∝ x²+2x+2−2eˣ < 0 for x > 0 | — | no stationary point |
 | P7 | d = ⟨r⟩₂ (the existing Reading, control) | 3 | 27 | yes |
 
-`ne_three_of_volume_rule`: any rule d³ = κ·√2·π·a³ with κ ∈ ℚ nonzero forces d ≠ 3a, because d = 3a would make π² = 729/(2κ²) rational. That covers every volume-matching and Wigner–Seitz rule of this density on the FCC cell, not only the four listed: the cell contributes √2, any ball contributes π, and every moment and overlap of ρ₁, ρ₂ is a rational multiple of a power of a (and of 1/π for the overlaps). P6 fails because the site-sum potential is strictly decreasing (eˣ > 1 + x + x²/2).
+`ne_three_of_volume_rule`: any rule den·d³ = num·√2·π·a³ with integers num ≠ 0, den ≠ 0 (κ = num/den) forces d ≠ 3a, because d = 3a would make π² = 729/(2κ²) rational. That covers every volume-matching and Wigner–Seitz rule of this density on the FCC cell, not only the four listed: the cell contributes √2, any ball contributes π, and every moment and overlap of ρ₁, ρ₂ is a rational multiple of a power of a (and of 1/π for the overlaps). P6 fails because the site-sum potential is strictly decreasing (eˣ > 1 + x + x²/2).
 
 ## Verdict (by the preregistered rule)
 
