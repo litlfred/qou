@@ -34,8 +34,13 @@ copy of `𝔤𝔩_3` on the indices `{i, j, k}` minus its diagonal part
 (`casimir_commute`), and `K_{ij}` has weight zero, so it commutes with each
 `x_{mm}` (`diag_commute_casimirK`).
 
-What is not here: the one-form half of Kohno's lemma (the Arnold relations
-among the `dα / α`), the connection itself, and its monodromy. Bean `qou-t3cm`.
+On three strands the two halves are put together: `omega_sq_eq_zero` derives
+`Ω ∧ Ω = 0` from the Arnold relation and the `A₂` relations, and
+`CasimirConnectionFlatnessUgl.casimirOmega_sq_eq_zero` realises it pointwise in
+`Λ(R³) ⊗ U(𝔤𝔩₃)`.
+
+What is not here: `dω_{ij} = 0`, the assembly for `n > 3` strands, the connection as an
+object over configuration space, and its monodromy (Toledano Laredo's theorem). Bean `qou-t3cm`.
 -/
 
 namespace QOU.BraidsAndKnots.CasimirFlatness
@@ -147,5 +152,52 @@ theorem casimirK_commute_A2 {x : ι → ι → A} (hx : GLRelations x) {i j k : 
     exact ((d i).add_right (d j)).add_right (d k)
   rw [hsum]
   exact hK.sub_right hD
+
+omit [DecidableEq ι] in
+/-- `K_{ij} = K_{ji}`. -/
+theorem casimirK_symm (x : ι → ι → A) (i j : ι) : casimirK x i j = casimirK x j i :=
+  add_comm _ _
+
+/-! ### Kohno's lemma on three strands
+
+Write the connection one-form on three strands as `Ω = ω₁₂ K₁₂ + ω₂₃ K₂₃ + ω₁₃ K₁₃`,
+with the one-forms `ω` and the coefficients `K` in one ring, each `ω` commuting with each
+`K`. If the `ω` anticommute, square to zero and satisfy the Arnold relation
+`ω₁₂ ω₂₃ + ω₂₃ ω₃₁ + ω₃₁ ω₁₂ = 0`, then the `A₂` holonomy relations give `Ω ∧ Ω = 0`.
+Since each `ω = d log(z_i − z_j)` is closed, this is the flatness of `d − h Ω`. -/
+
+private theorem swap_mid {x y a b : A} (h : Commute a y) : x * a * (y * b) = x * y * (a * b) := by
+  rw [mul_assoc, ← mul_assoc a, h.eq]; noncomm_ring
+
+/-- **Kohno's lemma, three strands.** -/
+theorem omega_sq_eq_zero {p q r K₁₂ K₂₃ K₁₃ : A}
+    (hp : p * p = 0) (hq : q * q = 0) (hr : r * r = 0)
+    (hpq : q * p = -(p * q)) (hpr : r * p = -(p * r)) (hqr : r * q = -(q * r))
+    (harnold : p * q + q * r + r * p = 0)
+    (c₁p : Commute K₁₂ p) (c₁q : Commute K₁₂ q) (c₁r : Commute K₁₂ r)
+    (c₂p : Commute K₂₃ p) (c₂q : Commute K₂₃ q) (c₂r : Commute K₂₃ r)
+    (c₃p : Commute K₁₃ p) (c₃q : Commute K₁₃ q) (c₃r : Commute K₁₃ r)
+    (h₁ : Commute K₁₂ (K₁₂ + K₂₃ + K₁₃)) (h₂ : Commute K₂₃ (K₁₂ + K₂₃ + K₁₃)) :
+    (p * K₁₂ + q * K₂₃ + r * K₁₃) * (p * K₁₂ + q * K₂₃ + r * K₁₃) = 0 := by
+  have e : (p * K₁₂ + q * K₂₃ + r * K₁₃) * (p * K₁₂ + q * K₂₃ + r * K₁₃) =
+      p * K₁₂ * (p * K₁₂) + p * K₁₂ * (q * K₂₃) + p * K₁₂ * (r * K₁₃) +
+      q * K₂₃ * (p * K₁₂) + q * K₂₃ * (q * K₂₃) + q * K₂₃ * (r * K₁₃) +
+      r * K₁₃ * (p * K₁₂) + r * K₁₃ * (q * K₂₃) + r * K₁₃ * (r * K₁₃) := by noncomm_ring
+  rw [e, swap_mid c₁p, swap_mid c₁q, swap_mid c₁r, swap_mid c₂p, swap_mid c₂q, swap_mid c₂r,
+    swap_mid c₃p, swap_mid c₃q, swap_mid c₃r, hp, hq, hr, hpq, hpr, hqr]
+  have hqr' : q * r = p * r - p * q := by
+    have := harnold; rw [hpr] at this
+    rw [← sub_eq_zero, ← this]; noncomm_ring
+  rw [hqr']
+  have h₁' : K₁₂ * K₂₃ - K₂₃ * K₁₂ = -(K₁₂ * K₁₃ - K₁₃ * K₁₂) := by
+    have := h₁.eq; rw [← sub_eq_zero] at this ⊢; rw [← this]; noncomm_ring
+  have h₂' : K₂₃ * K₁₃ - K₁₃ * K₂₃ = K₁₂ * K₂₃ - K₂₃ * K₁₂ := by
+    have := h₂.eq; rw [← sub_eq_zero] at this ⊢; rw [← this]; noncomm_ring
+  have key : p * q * (K₁₂ * K₂₃ - K₂₃ * K₁₂) + p * r * (K₁₂ * K₁₃ - K₁₃ * K₁₂) +
+      (p * r - p * q) * (K₂₃ * K₁₃ - K₁₃ * K₂₃) = 0 := by
+    rw [h₂', h₁']; noncomm_ring
+  calc _ = p * q * (K₁₂ * K₂₃ - K₂₃ * K₁₂) + p * r * (K₁₂ * K₁₃ - K₁₃ * K₁₂) +
+        (p * r - p * q) * (K₂₃ * K₁₃ - K₁₃ * K₂₃) := by noncomm_ring
+    _ = 0 := key
 
 end QOU.BraidsAndKnots.CasimirFlatness
