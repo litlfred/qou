@@ -79,7 +79,8 @@ SYNTH = COMPUTE_DIR / "deltalambda" / \
     "deltalambda-extensivity-gap-synthesis.witness.json"
 RERUN = HERE / "gap-a4-S-K-additive-probe-perknot-rerun.witness.json"
 
-M_E = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E
 ATOMS = ["D", "T", "3He", "4He"]   # the four extensivity-gap isotopes
 
 

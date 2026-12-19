@@ -23,7 +23,8 @@ SQ35 = mp.sqrt(mp.mpf(3) / 5)
 LPI = ce.LAMBDA_BAR_PI_FM
 M_PI = mp.mpf("139.57039")                      # CAL-3 proxy, as in coulomb_energy
 M_N = mp.mpf(str(nucleon_mass_mev("p")))        # model proton mass (canonical facade)
-KAPPA = 2 * 8 * mp.catalan * mp.mpf("0.51099895069") * mp.log(q0)   # = 9-strand Q_n
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+KAPPA = 2 * 8 * mp.catalan * +_CODATA_M_E * mp.log(q0)   # = 9-strand Q_n
 qh = json.loads((COMP / "probes" / "coulomb-shape-factor-qbessel-probe.witness.json").read_text())
 RHO0 = mp.mpf(str(qh["data"]["rows"]["primary_nu_half_p_1_over_q0"]["r_rms"]))
 

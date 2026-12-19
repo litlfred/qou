@@ -35,7 +35,8 @@ from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_de
 with mp.workdps(max(80, mp.dps)):
     Q_BETA_CODATA = mpf("0.78233355931")   # comparison only
     DM_NP_CODATA = mpf("1.29333236")       # comparison only
-    M_E = mpf("0.51099895069")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    M_E = +_CODATA_M_E
 
 
 def main() -> int:

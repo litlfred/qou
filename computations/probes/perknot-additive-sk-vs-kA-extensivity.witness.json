@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T03:34:04.469184+00:00",
-  "commitSha": "0301dad6665e96b442cf60135353a5c87169b2ff",
+  "computedAt": "2026-12-19T12:51:22.926666+00:00",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
   "assertions": [
     {
       "name": "cross_check_mu_ext_reproduced",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 8,
   "computation": "perknot-additive-sk-vs-kA-extensivity",
   "scriptFile": "perknot_additive_sk_vs_kA_extensivity.py",
-  "scriptHash": "03125a3b2e39",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "ddd83a8e976d",
+  "scriptCommitSha": "46495b43a372cf0165e6a36109ea620d7e99e170",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

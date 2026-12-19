@@ -123,7 +123,8 @@ def main() -> int:
 
     # Mass interpretation (m_e · A · 8G · tr_M formula from alpha_k_jones_markov_h12)
     print("\n=== Mass interpretation ===")
-    m_e_MeV = mp.mpf("0.51099895069")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    m_e_MeV = +_CODATA_M_E
     from knot_volumes import VOL_8_11_MPF, VOL_BORROMEAN_MPF  # noqa: E402  (bean qou-q5pf)
     vol_8G = +VOL_BORROMEAN_MPF  # Kashaev vol(L6a4)
     A_he4 = 4

@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T12:43:28.849430+00:00",
-  "commitSha": "73e7b2f19dfa32d37a5479bacc3721d0e4f29b18",
+  "computedAt": "2026-12-19T12:48:49.193808+00:00",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
   "assertions": [
     {
       "name": "psd_dominant_pair_contributes_under_1pct_of_trace",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "probe-1-project-4he-on-dominant",
   "scriptFile": "probe_1_project_4he_on_dominant.py",
-  "scriptHash": "c580b8d8a4d6",
-  "scriptCommitSha": "58ccb9427224ba9cfbc4b8a8c2f9314f93a84d4e",
+  "scriptHash": "ba686d06844b",
+  "scriptCommitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

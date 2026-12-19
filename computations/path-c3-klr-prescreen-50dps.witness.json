@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T04:55:54.415076+00:00",
-  "commitSha": "342af87df4e1d746a0e0f086b4596f0fed016a3f",
+  "computedAt": "2026-12-19T12:49:01.488068+00:00",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
   "assertions": [
     {
       "name": "ktheory_prediction_ruled_out",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 6,
   "computation": "path-c3-klr-prescreen-50dps",
   "scriptFile": "path_c3_klr_prescreen_50dps.py",
-  "scriptHash": "f1bccc21aa8f",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "91241a2d2b4c",
+  "scriptCommitSha": "8e0aa8b7238b5c9a3da9d9c7443a70c1ab2b5853",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 60,
