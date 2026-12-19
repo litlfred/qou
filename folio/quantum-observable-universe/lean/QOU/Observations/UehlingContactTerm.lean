@@ -1,5 +1,4 @@
 import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
@@ -9,11 +8,13 @@ The leading vacuum-polarisation shift of an `S` level carries `V₄₀ = −4/15
 at zero of the one-loop polarisation function, `Π′(0) = (α/3π) ∫_{4m²}^∞ (1 + 2m²/t) √(1 − 4m²/t) dt/t²`
 (Uehling 1935, Serber 1935). In units `m = 1` the integral is `1/5`, so `Π′(0) = α/(15π)`.
 
-This file proves the algebra that makes the integral elementary, over any field:
-* `uehling_subst`: with `t = 4/(1 − u²)` (so `√(1 − 4/t) = u` on `0 ≤ u < 1`), the integrand times
-  `dt/du = 8u/(1 − u²)²` is the polynomial `(3u² − u⁴)/4`.
-* `uehling_antiderivative`: `P(u) = (u³ − u⁵/5)/4` has formal derivative `(3u² − u⁴)/4`, and
-  `P(1) − P(0) = 1/5`.
+This file proves the algebra that makes the integral elementary, over any commutative ring, with
+the denominators cleared:
+* `uehling_subst`: with `t = 4/(1 − u²)` (so `1/t = S/4`, `S = 1 − u²`, and `√(1 − 4/t) = u` on
+  `0 ≤ u < 1`), the integrand times `dt/du = 8u w²`, where `w` is an inverse of `S`, is
+  `(3u² − u⁴)/4`. Stated times `32`, with `S·w = 1` as the only hypothesis.
+* `uehling_antiderivative`, `uehling_value`: `P₂₀(u) = 5u³ − u⁵` (that is `20·(u³ − u⁵/5)/4`) has
+  formal derivative `5(3u² − u⁴)` and `P₂₀(1) − P₂₀(0) = 4`; dividing by `20` gives `1/5`.
 
 The change of variables in the integral itself, and the square root on `[0,1)`, are analytic and are
 not taken here. Checked numerically (45 digits) in the hydrogen-spectral-algebra findings of 2026-12-19.
@@ -24,39 +25,30 @@ namespace QOU.Observations.UehlingContactTerm
 
 open Polynomial
 
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R]
 
-/-- Under `t = 4/(1 − u²)`, `(1 + 2/t) · u / t² · 8u/(1 − u²)² = (3u² − u⁴)/4`. -/
-theorem uehling_subst (u : K) (hu : 1 - u ^ 2 ≠ 0) (h2 : (2 : K) ≠ 0) :
-    (1 + 2 / (4 / (1 - u ^ 2))) * u / (4 / (1 - u ^ 2)) ^ 2 * (8 * u / (1 - u ^ 2) ^ 2) =
-      (3 * u ^ 2 - u ^ 4) / 4 := by
-  have h4 : (4 : K) ≠ 0 := by
-    have : (4 : K) = 2 * 2 := by norm_num
-    rw [this]; exact mul_ne_zero h2 h2
-  field_simp
+/-- Under `1/t = S/4` with `S = 1 − u²` and `S·w = 1`, thirty-two times
+`(1 + 2/t) · u / t² · 8u/S²` is `8(3u² − u⁴)`. -/
+theorem uehling_subst (u w : R) (hw : (1 - u ^ 2) * w = 1) :
+    (2 + (1 - u ^ 2)) * u * (1 - u ^ 2) ^ 2 * (8 * u * w ^ 2) = 8 * (3 * u ^ 2 - u ^ 4) := by
+  have e : (2 + (1 - u ^ 2)) * u * (1 - u ^ 2) ^ 2 * (8 * u * w ^ 2)
+      = 8 * ((3 - u ^ 2) * u ^ 2) * ((1 - u ^ 2) * w) ^ 2 := by ring
+  rw [e, hw]; ring
+
+/-- Twenty times the antiderivative `(X³ − X⁵/5)/4`: `P₂₀ = 5X³ − X⁵`. -/
+noncomputable def uehlingP : R[X] := C 5 * X ^ 3 - X ^ 5
+
+theorem uehling_antiderivative :
+    derivative (uehlingP (R := R)) = 5 * (3 * X ^ 2 - X ^ 4) := by
+  unfold uehlingP
+  rw [derivative_sub, derivative_mul, derivative_C, derivative_X_pow, derivative_X_pow]
+  simp only [zero_mul, zero_add, Nat.cast_ofNat, map_ofNat, show 3 - 1 = 2 from rfl,
+    show 5 - 1 = 4 from rfl]
   ring
 
-/-- The antiderivative `P = (X³ − X⁵/5)/4`. -/
-noncomputable def uehlingP : K[X] := C (1 / 4 : K) * (X ^ 3 - C (1 / 5 : K) * X ^ 5)
-
-theorem uehling_antiderivative (h5 : (5 : K) ≠ 0) :
-    derivative (uehlingP (K := K)) = C (1 / 4 : K) * (C 3 * X ^ 2 - X ^ 4) := by
+theorem uehling_value : (uehlingP (R := R)).eval 1 - (uehlingP (R := R)).eval 0 = 4 := by
   unfold uehlingP
-  simp only [derivative_mul, derivative_C, derivative_sub, derivative_X_pow, zero_mul, zero_add]
-  have : C (1 / 5 : K) * C ((5 : ℕ) : K) = 1 := by
-    rw [← C_mul]; push_cast; rw [one_div, inv_mul_cancel₀ h5, C_1]
-  calc C (1 / 4 : K) * (C ((3 : ℕ) : K) * X ^ (3 - 1) - C (1 / 5 : K) * (C ((5 : ℕ) : K) * X ^ (5 - 1)))
-      = C (1 / 4 : K) * (C ((3 : ℕ) : K) * X ^ 2 - (C (1 / 5 : K) * C ((5 : ℕ) : K)) * X ^ 4) := by ring_nf
-    _ = C (1 / 4 : K) * (C 3 * X ^ 2 - X ^ 4) := by rw [this]; push_cast; simp
-
-theorem uehling_value (h2 : (2 : K) ≠ 0) (h5 : (5 : K) ≠ 0) :
-    (uehlingP (K := K)).eval 1 - (uehlingP (K := K)).eval 0 = 1 / 5 := by
-  unfold uehlingP
-  have h4 : (4 : K) ≠ 0 := by
-    have : (4 : K) = 2 * 2 := by norm_num
-    rw [this]; exact mul_ne_zero h2 h2
   simp only [eval_mul, eval_C, eval_sub, eval_pow, eval_X]
-  field_simp
-  ring
+  norm_num
 
 end QOU.Observations.UehlingContactTerm

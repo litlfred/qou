@@ -1,5 +1,4 @@
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
@@ -17,6 +16,8 @@ transcendental boundary, one per module, under
    (`RydbergContentLadder`, conditional on the Pauli relation), `dE/dl = 2κ/n³`.
 2. `invRSq_of_hellmannFeynman`: under the Hellmann–Feynman hypothesis
    `(2l+1)·X/(2μ) = dE/dl`, the radial expectation is `X = 4μκ/((2l+1) n³)`.
+   Items 2–4 are stated over a commutative ring with the denominators cleared; over a field they
+   are the fractions written here.
 3. `contactDensity_of_ladder`: with the Rydberg scale `κ = μ(Zα)²/2` and the S-state cusp
    hypothesis `ρ = (μ/2π)·Zα·X`, the contact density is `ρ = μ³(Zα)³/(π n³)` —
    including the `1/π`.
@@ -37,26 +38,31 @@ namespace QOU.Observations.LambPrefactorFromLadder
 
 open Finset
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {R : Type*} [CommRing R]
 
-theorem invRSq_of_hellmannFeynman (μ κ X n l : K) (hμ : μ ≠ 0) (hl : 2 * l + 1 ≠ 0) (hn : n ≠ 0)
-    (hHF : (2 * l + 1) * X / (2 * μ) = 2 * κ / n ^ 3) :
-    X = 4 * μ * κ / ((2 * l + 1) * n ^ 3) := by
-  field_simp at hHF ⊢
+/-- Hellmann–Feynman, cleared: from `(2l+1)·X·n³ = 2μ·(2κ)` (that is, `(2l+1)X/(2μ) = 2κ/n³`),
+`X·((2l+1)n³) = 4μκ`. -/
+theorem invRSq_of_hellmannFeynman (μ κ X n l : R)
+    (hHF : (2 * l + 1) * X * n ^ 3 = 2 * μ * (2 * κ)) :
+    X * ((2 * l + 1) * n ^ 3) = 4 * μ * κ := by
   linear_combination hHF
 
-theorem contactDensity_of_ladder (μ za X ρ p n : K) (hμ : μ ≠ 0) (hn : n ≠ 0) (hp : p ≠ 0)
-    (hX : X = 4 * μ * (μ * za ^ 2 / 2) / ((2 * 0 + 1) * n ^ 3))
-    (hcusp : ρ = μ / (2 * p) * za * X) :
-    ρ = μ ^ 3 * za ^ 3 / (p * n ^ 3) := by
-  subst hX; subst hcusp; field_simp; ring
+/-- Contact density, cleared: with `X·n³ = 4μ·(μ·za²)` (twice `X = 4μκ/n³` at `l = 0`,
+`κ = μ za²/2`) and the cusp `2p·ρ = μ·za·X`, one gets `p·n³·ρ = μ³·za³` times `4`. -/
+theorem contactDensity_of_ladder (μ za X ρ p n : R)
+    (hX : 2 * (X * n ^ 3) = 4 * μ * (μ * za ^ 2))
+    (hcusp : 2 * p * ρ = μ * za * X) :
+    4 * (p * n ^ 3 * ρ) = 4 * (μ ^ 3 * za ^ 3) := by
+  linear_combination (2 * n ^ 3) * hcusp + (μ * za) * hX
 
-theorem bethePrefactor (α m μ za p n : K) (hm : m ≠ 0) (hp : p ≠ 0) (hn : n ≠ 0) :
-    2 * α / (3 * p * m ^ 2) * (2 * p * za * (μ ^ 3 * za ^ 3 / (p * n ^ 3))) =
-      4 * α * za ^ 4 * μ ^ 3 / (3 * p * m ^ 2 * n ^ 3) := by
-  field_simp; ring
+/-- The Bethe prefactor, cleared: with `p·n³·ρ = μ³·za³`,
+`(2α)·(2p·za·ρ)·(p·n³) = 4α·za⁴·μ³·p`, i.e. `(2α/(3πm²))·2πZα·ρ = 4α(Zα)⁴μ³/(3πm²n³)`
+after dividing both sides by `3p·m²·p·n³`. -/
+theorem bethePrefactor (α μ za ρ p n : R) (hρ : p * n ^ 3 * ρ = μ ^ 3 * za ^ 3) :
+    2 * α * (2 * p * za * ρ) * (p * n ^ 3) = 4 * α * za ^ 4 * μ ^ 3 * p := by
+  linear_combination (4 * α * p * za) * hρ
 
-theorem transverse_trace {R : Type*} [CommRing R] (d : ℕ) (k : Fin d → R)
+theorem transverse_trace (d : ℕ) (k : Fin d → R)
     (hk : ∑ i, k i ^ 2 = 1) : ∑ i, (1 - k i ^ 2) = (d : R) - 1 := by
   rw [Finset.sum_sub_distrib, hk]; simp
 
