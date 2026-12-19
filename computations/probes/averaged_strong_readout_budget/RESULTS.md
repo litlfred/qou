@@ -172,3 +172,23 @@ preregistration and is reported as undefined, not counted as a pass for the bulk
   the middle, and a heavy-side overshoot that grows with A and Z. The heavy trend is in the direction a
   Coulomb or shell term that is too weak at large Z would give. Scope (a): this rejects the one surface
   definition of Addendum 6 and does not exclude boundary effects defined another way.
+
+## Addendum 7 result (heavy overshoot vs Coulomb shape): NOT SUPPORTED (undecided, not excluded)
+
+Script `coulomb_shape_probe.py`, witness `coulomb-shape.witness.json`, 14 nuclides with A 151 to 300.
+
+| arm | r(dB, E_C) | r(dB, A) | r(dB, A^(2/3)) | r(dB, shell) | slope dB on E_C |
+|---|---|---|---|---|---|
+| G (swap ground state) | -0.949 | -0.953 | -0.950 | -0.08 | -0.18 |
+| IP (best known) | -0.927 | -0.937 | -0.934 | -0.12 | -0.16 |
+
+- The missing energy falls steadily with A, so it does correlate strongly with the Coulomb term
+  (condition 1 passes). But on this sample E_C, A and A^(2/3) all rise together, and dB correlates with
+  each of them equally well (A slightly better). So the test cannot say that the trend is Coulomb-shaped
+  rather than just "grows with A". It fails on that discrimination, not on the correlation.
+- The model's shell term does not track dB at all (|r| <= 0.12), so the heavy overshoot does not come
+  from the shell term.
+- Diagnostic only (not wired, not a fit to use): if the whole trend were Coulomb, the model's E_C would
+  have to be about 16 to 18 % larger across this band.
+- Separating a Coulomb shape from a volume-like one needs nuclides at fixed A with different Z (the
+  isobar direction), which this sample does not have. That would be the next test if wanted.
