@@ -617,3 +617,14 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 - Verified with no witness cited: 6 blocks. Producer runs: asep_hecke_probe ALL PASS; tl_is_the_xxz_chain_probe 17/17 (writes no witness); genus_completeness_rank_probe exit 1, 5/22 fail on other blocks, rank checks pass; mass_binding_dashboard and toroidal_harmonics exit 0 (toroidal verdict says the Δλ anchor fails); magnetic_moment_definition witness is vacuous.
 - Tooling: PR 15830 makes the checker list the no-witness class (report only).
 - Open for the owner: should these 15 blocks drop to experimental? No status changed.
+
+## 2026-12-19 which of the 9 empty-witness blocks can get real checks without new math
+
+Ready now: the producer already runs checks but writes no `assertions` list, so `allPassed` is true over nothing. Fix = record the existing checks, then re-run.
+- rem:euler-characteristic-of-the-regular-representation: dimq_regularisation_schemes_probe.py runs 15 `check()` calls; the witness stores only the count and `failures`.
+- alg:collision-height-sdp-certificate: collision_height_cut_probe.py builds a `checks` dict (e.g. Yhat_symmetric) that does not reach `assertions`.
+- rem:delta-lambda-value-vs-magnitude: delta_lambda_value_witness.py asserts |Δ_λ| = dim V_λ and Wedderburn completeness Σ dim² = n!, as bare Python asserts.
+- prop:markov-pair-z2 and def:markov-axiom-recursive-ascent (same witness): markov_peel_atomic_witness.py cross-checks A=1 against the Hoefsmit/Wenzl bridge at 1 ppQ but does not record it as an assertion.
+
+No checks in the producer; would need checks designed (data or aggregator witnesses):
+- rem:collision-lagrangian-height (only an LP solver status assert), prose:intro-key-results (accuracy scorecard aggregator), tbl:sigma-shell-from-beta-chain-derivation-table-data (data table), def:six-term-mass-expression (term6 residues, data).
