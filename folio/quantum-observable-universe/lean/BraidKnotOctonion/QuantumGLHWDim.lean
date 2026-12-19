@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import BraidKnotOctonion.QuantumGLCommutant
+import BraidKnotOctonion.QuantumGLCommutantEnd
 
 /-!
 # `dim HW_μ = f^μ`: the equality half of G3.4c
@@ -33,6 +33,87 @@ open QOU.SchurWeyl.JimboGL QOU.SchurWeyl.QuantumGLRing QOU.Mathlib _root_.Lagran
 
 variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L] {d : ℕ} [NeZero d]
 
+/-! ### The commutant on operators: F2, F3 and G3.4 over the ordered field -/
+
+omit [NeZero d] in
+/-- **The dot-product complement is a complement** (anisotropy over an ordered field). -/
+theorem _root_.QOU.SchurWeyl.QuantumGLRing.isCompl_dotPerp {ι : Type*} [Fintype ι]
+    (W : Submodule L (ι → L)) : IsCompl W (QuantumGLRing.dotPerp W) := by
+  have h : QuantumGLRing.dotPerp W = QuantumGL.dotPerp W := by ext v; exact Iff.rfl
+  rw [h]; exact QuantumGL.isCompl_dotPerp W
+
+omit [NeZero d] in
+/-- **F2: the highest-weight vectors generate `V`.** -/
+theorem _root_.QOU.SchurWeyl.QuantumGLRing.genClosure_hw_eq_top (q : L) (m : ℕ) :
+    QuantumGLRing.genClosure (QuantumGLRing.uqGens q q⁻¹ m) (QuantumGLRing.hwAll (d := d) q q⁻¹ m)
+      = ⊤ := by
+  set C := QuantumGLRing.genClosure (QuantumGLRing.uqGens q q⁻¹ m)
+    (QuantumGLRing.hwAll (d := d) q q⁻¹ m)
+  have hC : QuantumGLRing.Invariant (QuantumGLRing.uqGens q q⁻¹ m) C :=
+    QuantumGLRing.invariant_genClosure _ _
+  have hP : QuantumGLRing.Invariant (QuantumGLRing.uqGens q q⁻¹ m) (QuantumGLRing.dotPerp C) :=
+    QuantumGLRing.invariant_dotPerp (QuantumGLRing.adjClosed_uqGens q q⁻¹ m) hC
+  have hbot : QuantumGLRing.dotPerp C = ⊥ := by
+    by_contra hne
+    obtain ⟨μ, v, hvP, hv0, hvμ⟩ := QuantumGLRing.exists_ne_zero_mem_hwSpaceOf q q⁻¹ m hP hne
+    have hvC : v ∈ C := QuantumGLRing.le_genClosure _ _ (Submodule.mem_iSup_of_mem μ hvμ)
+    exact hv0 ((Submodule.disjoint_def.mp (QuantumGLRing.isCompl_dotPerp C).disjoint) v hvC hvP)
+  have := (QuantumGLRing.isCompl_dotPerp C).sup_eq_top
+  rwa [hbot, sup_bot_eq] at this
+
+omit [NeZero d] in
+theorem _root_.QOU.SchurWeyl.QuantumGLRing.resHW_injective (q : L) (m : ℕ) :
+    Function.Injective (QuantumGLRing.resHW (d := d) q q⁻¹ m) := by
+  intro Y Y' hY
+  have hall := QuantumGLRing.apply_eq_zero_of_genClosure (sub_mem Y.2 Y'.2)
+    (QuantumGLRing.apply_hwAll_eq_zero hY)
+  rw [QuantumGLRing.genClosure_hw_eq_top] at hall
+  exact Subtype.ext (LinearMap.ext fun v => sub_eq_zero.mp (hall v Submodule.mem_top))
+
+omit [NeZero d] in
+/-- **F3: `dim B' ≤ Σ_μ (dim HW_μ)²`.** -/
+theorem _root_.QOU.SchurWeyl.QuantumGLRing.finrank_commutant_le (q : L) (m : ℕ) :
+    Module.finrank L (QuantumGLRing.commutant (QuantumGLRing.uqGens (d := d) q q⁻¹ m))
+      ≤ ∑ μ ∈ occWeights d m, Module.finrank L (hwSpaceOf q q⁻¹ m μ) ^ 2 := by
+  have h := LinearMap.finrank_le_finrank_of_injective
+    (QuantumGLRing.resHW_injective (d := d) q m)
+  rw [Module.finrank_pi_fintype] at h
+  refine h.trans (le_of_eq ?_)
+  rw [← Finset.sum_coe_sort (occWeights d m)]
+  refine Finset.sum_congr rfl fun μ _ => ?_
+  rw [Module.finrank_linearMap, sq]
+
+omit [LinearOrder L] [IsStrictOrderedRing L] [NeZero d] in
+theorem _root_.QOU.SchurWeyl.QuantumGLRing.range_rhoGL_eq_map (q : L) (hq : q ≠ 0) (m : ℕ) :
+    LinearMap.range (rhoGL (d := d) q q⁻¹ (mul_inv_cancel₀ hq) m).toLinearMap
+      = (LinearMap.range (jimbo d q hq m).toLinearMap).map
+          (endOf L d (m + 1)).toLinearEquiv.toLinearMap := by
+  ext Y
+  simp only [LinearMap.mem_range, Submodule.mem_map, AlgHom.toLinearMap_apply,
+    LinearEquiv.coe_coe, AlgEquiv.toLinearEquiv_apply]
+  constructor
+  · rintro ⟨x, rfl⟩
+    exact ⟨_, ⟨x, rfl⟩, (rhoGL_inv_eq q hq m x).symm⟩
+  · rintro ⟨_, ⟨x, rfl⟩, rfl⟩
+    exact ⟨x, rhoGL_inv_eq q hq m x⟩
+
+/-- **G3.4 on operators**: over a linearly ordered field and for `q` not a root of unity, the image
+of `H_{m+1}(q)` under the `gl_d` Jimbo action is exactly the commutant of `E_i`, `F_i`, the Cartan
+elements and the weight projectors. -/
+theorem _root_.QOU.SchurWeyl.QuantumGLRing.range_rhoGL_eq_commutant (q : L) (hq : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) :
+    LinearMap.range (rhoGL (d := d) q q⁻¹ (mul_inv_cancel₀ hq) m).toLinearMap
+      = QuantumGLRing.commutant (QuantumGLRing.uqGens q q⁻¹ m) := by
+  have hle : LinearMap.range (rhoGL (d := d) q q⁻¹ (mul_inv_cancel₀ hq) m).toLinearMap
+      ≤ QuantumGLRing.commutant (QuantumGLRing.uqGens q q⁻¹ m) := by
+    rintro _ ⟨x, rfl⟩
+    exact QuantumGLRing.rhoGL_mem_commutant q q⁻¹ _ m x
+  refine Submodule.eq_of_le_of_finrank_le hle ?_
+  rw [QuantumGLRing.range_rhoGL_eq_map q hq, LinearEquiv.finrank_map_eq,
+    finrank_range_jimbo q hq hq2 m]
+  exact (QuantumGLRing.finrank_commutant_le q m).trans
+    (hstar_occWeights (d := d) q hq (sub_inv_ne_zero_of_notRootOfUnity hq hq2) hq2 m)
+
 /-- **`Σ_μ (dim HW_μ)² = Σ_{λ ⊢ m+1, ℓ(λ) ≤ d} (f^λ)²`.** -/
 theorem sum_sq_finrank_hwSpace_eq (q : L) (hq : q ≠ 0)
     (hgen : GenericParameter.NotRootOfUnity q) (m : ℕ) :
@@ -41,9 +122,10 @@ theorem sum_sq_finrank_hwSpace_eq (q : L) (hq : q ≠ 0)
           Fintype.card (StandardYoungTableau (partitionShape lam.1)) ^ 2 := by
   have hq2 := sub_inv_ne_zero_of_notRootOfUnity hq hgen
   refine le_antisymm (hstar_occWeights q hq hq2 hgen m) ?_
-  rw [← finrank_range_jimbo q hq hgen m, range_jimbo_eq_commutant q hq hgen m]
-  exact (finrank_commutant_le q m).trans_eq
-    (Finset.sum_congr rfl fun μ _ => by rw [hwSpaceOf_inv_eq])
+  rw [← finrank_range_jimbo q hq hgen m, ← LinearEquiv.finrank_map_eq
+    (endOf L d (m + 1)).toLinearEquiv, ← QuantumGLRing.range_rhoGL_eq_map q hq m,
+    QuantumGLRing.range_rhoGL_eq_commutant q hq hgen m]
+  exact QuantumGLRing.finrank_commutant_le q m
 
 omit [LinearOrder L] [IsStrictOrderedRing L] [NeZero d] in
 /-- A highest-weight space of a non-occurring weight is zero. -/
