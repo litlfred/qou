@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T23:08:35.721200+00:00",
-  "commitSha": "31d6127b2e4d7cafdf21823ae28147d2c7d0905c",
+  "computedAt": "2026-12-19T13:08:14.606883+00:00",
+  "commitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "assertions": [
     {
       "name": "d_ladder_form_holds",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 32,
+  "durationMs": 12,
   "computation": "qbeta-c3-barodd-determined-solve",
   "scriptFile": "qbeta_c3_barodd_determined_solve_probe.py",
-  "scriptHash": "f498e7a9e9a0",
-  "scriptCommitSha": "31d6127b2e4d7cafdf21823ae28147d2c7d0905c",
+  "scriptHash": "7f2eee8505b2",
+  "scriptCommitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -42,15 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -70,12 +70,12 @@
         "delta_np": "4.918110247e-27",
         "D_opt": "-0.0166749135329647",
         "S_opt": "-0.00348606240559",
-        "S_target": "-0.03945936",
+        "S_target": "0.2694283545",
         "c3_odd_from_borel": "-4125.67999",
-        "c3_odd_empirical": "-46699.30513",
-        "gap_S": "0.0359733",
+        "c3_odd_empirical": "318862.6713",
+        "gap_S": "0.272914",
         "delta_S_stokes": "1.02818e-27",
-        "gap_over_delta": "3.499e+25"
+        "gap_over_delta": "2.654e+26"
       },
       "muon": {
         "u_tilde": "0.0094539500452217903694",
@@ -85,25 +85,25 @@
         "delta_np": "4.918133301e-27",
         "D_opt": "-0.0166749175954548",
         "S_opt": "-0.00348606364434",
-        "S_target": "0.00968298",
+        "S_target": "0.3189104331",
         "c3_odd_from_borel": "-4125.678693",
-        "c3_odd_empirical": "11459.5912",
-        "gap_S": "0.013169",
+        "c3_odd_empirical": "377423.3959",
+        "gap_S": "0.322396",
         "delta_S_stokes": "1.02819e-27",
-        "gap_over_delta": "1.281e+25"
+        "gap_over_delta": "3.136e+26"
       }
     },
     "T3_anchor_blindness": {
       "D_opt_diff_muon_proton": "4.0624902e-9",
       "S_opt_diff_muon_proton": "1.2387427e-9",
-      "S_target_diff_muon_proton": "0.04914234",
+      "S_target_diff_muon_proton": "0.049482079",
       "anchor_blind": true,
       "reading": "Borel sum at substrate is anchor-blind; S sign-flips ⇒ the anchor-dependent c₃ is NOT the substrate perturbative sum. It is the fibre-branch Stokes datum Δ_ω."
     },
     "T5_qbeta_closure": {
       "c3_odd_borel_proton": "-4125.67999",
-      "c3_odd_target_proton": "-46699.30513",
-      "ppb_deviation": "9.11654e+8",
+      "c3_odd_target_proton": "318862.6713",
+      "ppb_deviation": "1.01294e+9",
       "closes_100x_target": false
     },
     "verdict": "NEGATIVE (scope-(a)): The substrate-branch optimal-truncation Borel sum of the exact d_k (ORD 43, k_max=21) gives D_opt ≈ -0.016674914 — ANCHOR-BLIND to ~4.1e-9 (muon ≈ proton). Meanwhile the empirical S sign-flips (+0.0097 vs −0.0395). So the substrate Borel sum ALONE does NOT determine c₃^odd. The perturbative acceleration at ũ ≈ 0.0095 (the substrate meridian) gives only an anchor-blind floor — NOT the anchor-dependent c₃. The genuine open piece is the fibre-branch Δ_ω datum (the Stokes/alien-derivative at |q|=1 where ũ ∼ O(1) and the non-perturbative jump is unsuppressed). No fit, no laundering, no c_k wired.",

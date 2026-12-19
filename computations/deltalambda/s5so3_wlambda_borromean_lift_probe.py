@@ -172,7 +172,10 @@ def main() -> int:
     print("=" * 86)
 
     MU3 = mp.mpf("0.4708")
-    V_Y_REF = mp.mpf("0.297")          # #4364 published y_λ cluster value
+    import sys as _c3sys, pathlib as _c3pl  # noqa: E402
+    _c3sys.path.insert(0, str(_c3pl.Path(__file__).resolve().parents[1]))  # computations/
+    from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402 -- c3 from its producer, not the retired 0.297 literal (qou-cds5)
+    V_Y_REF = mp.mpf(c3_cluster_mev_str())          # #4364 published y_λ cluster value
 
     # ── control: reproduce #4364 with production y_λ ──────────────────────────
     c3_y, per_y = _cluster(_Y9)

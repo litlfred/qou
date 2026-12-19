@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """qbeta_c3_barodd_determined_solve_probe.py — the odd-channel determined solve.
 
+Scope (2026-12-19, owner card "Re-scope with a note"): the target this probe
+chases, a sign flip of S = c_3 + Vol(4_1) between the muon and proton pins,
+came from retired c_3 values (-0.0395 proton, +0.0097 muon). From the live
+extraction (`qbeta_utils.s_leak_targets`, CODATA-2022 inputs) S is about +0.269
+(proton) and +0.319 (muon): the same sign at both pins, and each within the
+extraction's 1-sigma of about 0.79, so S is not resolved from zero. The prose
+below describes the flip as given; read the results as a recorded negative.
+
 Picks up the stalled agent's task from PR #4140: Borel-sum the exact d_k at the
 substrate → compute D(ũ) → S = h·D → extract c₃^odd = S − Vol(4₁) → test
 whether this derived value replaces the near-match c₃^odd ≈ −2 and closes Q_β
@@ -180,7 +188,8 @@ def main() -> int:
 
     # ---- T2: Extract c₃^odd from the Borel sum ----
     print("\n T2 — Derived c₃^odd from substrate Borel sum:")
-    S_TARGET = {"proton": mp.mpf("-0.03945936"), "muon": mp.mpf("0.00968298")}
+    from qbeta_utils import s_leak_targets  # noqa: E402
+    S_TARGET = s_leak_targets()  # live c3 + Vol(4_1); retired typed targets removed (owner ruling 2026-12-06)
     for tag in results:
         r = results[tag]
         # The bar-odd S from the D-ladder: S_derived = h·D_opt

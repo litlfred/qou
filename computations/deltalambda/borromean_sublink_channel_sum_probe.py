@@ -190,7 +190,10 @@ def main():
 
     # ── target context (0 fit; reported, never inverted into any derivation) ──
     MU3 = 0.4708      # AdditiveResidualSimplex #4320 (MeV)
-    C3_LIFTED = 0.297  # #4364 H₉ cabled-Borromean complete finite-type sum (MeV)
+    import sys as _c3sys, pathlib as _c3pl  # noqa: E402
+    _c3sys.path.insert(0, str(_c3pl.Path(__file__).resolve().parents[1]))  # computations/
+    from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402 -- c3 from its producer, not the retired 0.297 literal (qou-cds5)
+    C3_LIFTED = mp.mpf(c3_cluster_mev_str())  # #4364 H₉ cabled-Borromean complete finite-type sum (MeV)
     R_STAR = MU3 / C3_LIFTED
 
     _log("── (1) Borromean band word + strand-forgetting ──")

@@ -70,7 +70,10 @@ Q0 = mp.mpf(Q0_STR)
 # re-typed as an independent float literal so the two cannot drift apart.
 H_LIT = Q0 - 1
 HBAR_Q = 1 - 1 / Q0              # ℏ_q = 1 − q⁻¹
-MU3_STR, C3_STR = "0.4708", "0.297"
+import sys as _c3sys, pathlib as _c3pl  # noqa: E402
+_c3sys.path.insert(0, str(_c3pl.Path(__file__).resolve().parents[1]))  # computations/
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402 -- c3 from its producer, not the retired 0.297 literal (qou-cds5)
+MU3_STR, C3_STR = "0.4708", c3_cluster_mev_str()
 MU3 = mp.mpf(MU3_STR)            # AME residual 3-body moment (#4320)
 C3_SINGLE = mp.mpf(C3_STR)       # single-trace Borromean H₉ deficit (#4364)
 R_STAR = MU3 / C3_SINGLE         # ≈ 1.5852, the missing A=3 magnitude factor

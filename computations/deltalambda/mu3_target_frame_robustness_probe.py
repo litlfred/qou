@@ -81,7 +81,10 @@ _jw = json.loads(JET_WITNESS.read_text())
 Q0 = mp.mpf(str(_jw["parameters"]["q0"]))          # whatever the upstream resolved
 
 # --- derived cluster prediction + AME targets (consumed only; never inverted) ----------
-C3_CLUSTER = mp.mpf("0.297")                        # BorromeanMagnitudeLift #4364, 0-fit
+import sys as _c3sys, pathlib as _c3pl  # noqa: E402
+_c3sys.path.insert(0, str(_c3pl.Path(__file__).resolve().parents[1]))  # computations/
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402 -- c3 from its producer, not the retired 0.297 literal (qou-cds5)
+C3_CLUSTER = mp.mpf(c3_cluster_mev_str())                        # BorromeanMagnitudeLift #4364, 0-fit
 RHO_STRONG_CORR = {2: mp.mpf(1), 3: mp.mpf("3.8128"), 4: mp.mpf("13.0316")}   # #3986/#3990
 RHO_STRONG_RAW = {2: mp.mpf(1),                                               # raw AME ratios
                   3: mp.mpf("8.482") / mp.mpf("2.224"),
@@ -215,8 +218,15 @@ def main() -> int:
         "baseline_spread_exceeds_the_gap": spread_exceeds_gap,
         "rho_strong_correction_knob_pct_of_mu3": rho_strong_knob_pct,
         "signs_robust": corr["signs_robust_mu3pos_mu4neg"],
-        "classification":
-            "scope-(a) CAVEAT (not a refutation): μ₃ (hence the '1.6× A=3 magnitude gap') "
+        "classification": (
+            f"scope-(a): the μ₃ baseline-class spread ({corr['mu3_spread_factor']}×) is below "
+            f"the A=3 magnitude gap ({mp.nstr(gap_factor_corpus, 4)}×, c₃ from its producer). "
+            "By this probe's preregistered rule (spread ≪ gap ⇒ target well-defined) the gap "
+            "is real, not a baseline artefact. The SIGNS (μ₃>0, μ₄<0) are robust. μ₃ is still a "
+            "small difference of two O(3.5) numbers with ≈7× amplified baseline sensitivity, so "
+            "closure attempts should state their baseline."
+            if not spread_exceeds_gap else
+            "scope-(a) CAVEAT (not a refutation): μ₃ (hence the A=3 magnitude gap) "
             "is baseline-CLASS-relative. The SIGNS (μ₃>0, μ₄<0) are robust across the graded / "
             "quantum / classical A-scalings, but the MAGNITUDE μ₃ swings by the reported spread "
             "factor — comparable to or exceeding the 1.6× gap itself. Because μ₃ = ρ_strong(3) − "
@@ -225,7 +235,7 @@ def main() -> int:
             "baseline (G) is the more-motivated one (it IS the graded coinvariant dimension, "
             "#4300), so this does NOT refute the (G) route — it flags that closure attempts must "
             "state they close the gap to the graded-dimension-referenced μ₃; a reviewer picking "
-            "the quantum-dimension (Q) reference sees a different gap.",
+            "the quantum-dimension (Q) reference sees a different gap."),
         "anti_fit": "ρ_strong / c₃ / AME / CODATA consumed only as fixed targets; no q, no "
                     "baseline inverted. μ₂=0 (deuteron self-ref) preserved by every baseline. "
                     "Nothing wired.",
@@ -248,11 +258,14 @@ def main() -> int:
             "g₂=1+r — it inherits an ≈7× amplified sensitivity to the subtracted baseline. "
             "Measured across three legitimate deuteron-normalized A-scaling baselines (graded "
             "coinvariant dimension = CORPUS #4300, balanced quantum dimension, classical q→1) "
-            "the SIGNS (μ₃>0, μ₄<0) are robust but μ₃'s MAGNITUDE swings by a factor comparable "
-            "to / exceeding the 1.6× gap the closure attempts target. Hence the '1.6× A=3 "
-            "magnitude gap' is baseline-CLASS-relative, not absolute. scope-(a) CAVEAT (not a "
-            "refutation of the principled graded-dimension route): closure attempts must state "
-            "their baseline. Anti-fit STRICT; nothing wired; exact (mpmath)."),
+            f"the SIGNS (μ₃>0, μ₄<0) are robust; μ₃'s MAGNITUDE spread is "
+            f"{corr['mu3_spread_factor']}× against an A=3 magnitude gap of "
+            f"{mp.nstr(gap_factor_corpus, 4)}× (c₃ read from its producer). "
+            + ("The spread is below the gap, so the gap is real under the preregistered rule. "
+               if not spread_exceeds_gap else
+               "The spread reaches the gap, so the gap is baseline-CLASS-relative. ")
+            + "Closure attempts should state their baseline. Anti-fit STRICT; nothing wired; "
+            "exact (mpmath)."),
         "audit_only": True,
         "tier": "scope-(a) frame-robustness measurement (baseline-class spread of the μ₃ target); "
                 "no fit; nothing wired",
@@ -328,8 +341,9 @@ def main() -> int:
           f"(framing amplification {frame_independent['framing_amplification_rho3_over_mu3']}×)")
     print()
     print(f"VERDICT: baseline-class spread ({corr['mu3_spread_factor']}×) "
-          f"{'≳' if spread_exceeds_gap else '<'} the 1.6× gap "
-          f"⇒ the A=3 magnitude gap is baseline-class-RELATIVE (scope-a caveat), "
+          f"{'≳' if spread_exceeds_gap else '<'} the {mp.nstr(gap_factor_corpus,4)}× gap "
+          f"⇒ the A=3 magnitude gap is "
+          f"{'baseline-class-RELATIVE (scope-a caveat)' if spread_exceeds_gap else 'real under the preregistered rule'}, "
           f"signs robust. No fit; nothing wired.")
     print(f"witness -> {out.name}")
 

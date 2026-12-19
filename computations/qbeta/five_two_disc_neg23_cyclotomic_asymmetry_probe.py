@@ -96,7 +96,10 @@ T_LOG_Q0 = mp.log(Q0)
 S_MUON = mp.mpf("0.00968298")
 S_PROTON = mp.mpf("-0.03945936")
 IM_VB = mp.mpf("0.0585499951473")
-R_STAR = mp.mpf("0.4708") / mp.mpf("0.297")
+import sys as _c3sys, pathlib as _c3pl  # noqa: E402
+_c3sys.path.insert(0, str(_c3pl.Path(__file__).resolve().parents[1]))  # computations/
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402 -- c3 from its producer, not the retired 0.297 literal (qou-cds5)
+R_STAR = mp.mpf("0.4708") / mp.mpf(c3_cluster_mev_str())
 X_REQ = mp.sqrt(R_STAR - 1)
 
 

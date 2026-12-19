@@ -202,7 +202,10 @@ def main() -> int:
     print("=" * 88)
 
     MU3 = mp.mpf("0.4708")
-    C3_PATH_REF = mp.mpf("0.297")   # #4364 published H₉ path value
+    import sys as _c3sys, pathlib as _c3pl  # noqa: E402
+    _c3sys.path.insert(0, str(_c3pl.Path(__file__).resolve().parents[1]))  # computations/
+    from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402 -- c3 from its producer, not the retired 0.297 literal (qou-cds5)
+    C3_PATH_REF = mp.mpf(c3_cluster_mev_str())   # #4364 published H₉ path value
 
     cands = {"path_P3_2edge": path_word,
              "triangle_K3_3edge": triangle_word,

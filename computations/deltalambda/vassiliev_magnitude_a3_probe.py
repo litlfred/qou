@@ -67,8 +67,11 @@ from substrate.q_parameter import Q_50_DIGIT_STR as _Q0_RESOLVED  # noqa: E402 -
 Q0 = mp.mpf(_Q0_RESOLVED)
 H0 = Q0 - 1 / Q0
 MU3 = mp.mpf("0.4708")     # additive-residual moment mu3 (#4320)
-C3 = mp.mpf("0.297")       # Hecke H_9 near-miss (#4364, atom-dressed)
-R_STAR = MU3 / C3          # ~ 1.585
+import sys as _c3sys, pathlib as _c3pl  # noqa: E402
+_c3sys.path.insert(0, str(_c3pl.Path(__file__).resolve().parents[1]))  # computations/
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402 -- c3 from its producer, not the retired 0.297 literal (qou-cds5)
+C3 = mp.mpf(c3_cluster_mev_str())       # Hecke H_9 near-miss (#4364, atom-dressed)
+R_STAR = MU3 / C3          # mu3 / c3, c3 from its producer
 LOG2_3 = mp.log(3) / mp.log(2)
 
 
@@ -105,15 +108,15 @@ def main() -> int:
     payload = {
         "computation": "vassiliev-magnitude-a3",
         "description": ("Does a Vassiliev/Kontsevich weight-system correction supply the A=3 "
-                        "Delta_lambda magnitude factor r*=mu3/c3~1.585? The proved Borromean "
+                        f"Delta_lambda magnitude factor r*=mu3/c3~{mp.nstr(R_STAR, 4)}? The proved Borromean "
                         "deficit 1-tau=h^4(3+h^2)/(h^2+4); its leading finite-type (Vassiliev "
                         "deg 2(A-1)=4) weight (3/4)h^4 is <= the full deficit for ALL h (exact "
                         "bound (h^2/4)/(h^2+4)>=0), so weight/Hecke<=1<3/2<r*. The finite-type "
                         "filtration re-expands the SAME Markov trace the Hecke level sums, so no "
-                        "truncation exceeds the Hecke near-miss 0.297. Length-A Milnor mu-bar is "
+                        f"truncation exceeds the Hecke value c3={mp.nstr(C3, 4)}. Length-A Milnor mu-bar is "
                         "the integer +-1 (bridge class, val:K->Z); measured ratio -2; no integer "
                         "weight = r* in (3/2,2). r*~log2 3 is an irrational coincidence. VERDICT "
-                        "REFUTE(scope-b): the Vassiliev weight does NOT supply 1.585x. Does not "
+                        f"REFUTE(scope-b): the Vassiliev weight does NOT supply {mp.nstr(R_STAR, 4)}x. Does not "
                         "exclude Vassiliev from a larger closure (untested). 0 fit; nothing wired."),
         "audit_only": True,
         "tier": "scope-(b) structural exclusion of the bare-weight magnitude claim (exact all-h "
@@ -135,7 +138,7 @@ def main() -> int:
         "context": {
             "axis": "Delta_lambda / A=3 3-body MAGNITUDE (beyond-Hecke) via Vassiliev weight",
             "lean": "QOU/MassTheory/VassilievMagnitudeA3.lean",
-            "builds_on": "#4364 Hecke near-miss c3=0.297; #4480 mu-bar ratio -2; DD-1 grading crux; "
+            "builds_on": f"#4364 Hecke c3={mp.nstr(C3, 4)} (from its producer); #4480 mu-bar ratio -2; DD-1 grading crux; "
                          "#4479 Vassiliev finite-type scaffold",
             "distinct_angle": "A=3 beyond-Hecke MAGNITUDE (weight<=Hecke bound); siblings own the "
                               "exact-order mu-bar_A coefficient (#4480) and the A=4 magnitude (#4472)",
