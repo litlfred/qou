@@ -2,12 +2,12 @@
 # qou-g158
 $schema: bean/1.0.0
 title: Read the 232 class-D NARROW witness-copy findings
-status: todo
+status: completed
 type: task
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:19Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T15:32:00Z
 parent: qou-9nnz
 ---
 
@@ -32,3 +32,7 @@ Re-measured on main: **32 NARROW in 24 files**, down from 232. Routine work drai
 - **Not defects: 27.** 13 are circular matches against audit witnesses that harvest literals from code. That group is a scanner false-positive class; teaching the scanner to skip it is follow-on work, not done here.
 
 Close this bean when PR 15870 merges. The read is complete.
+
+## 2026-12-19 closed
+
+PR 15870 merged: the three probes read their reference values from witnesses. The one stale copy left (BASELINE_N4_ppQ in qbeta_closed_form_wiring_n4_to_n10.py) is recorded in docs/audits/2026-12-19-witness-copy-class-d-read.md.

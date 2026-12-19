@@ -628,3 +628,7 @@ Ready now: the producer already runs checks but writes no `assertions` list, so 
 
 No checks in the producer; would need checks designed (data or aggregator witnesses):
 - rem:collision-lagrangian-height (only an LP solver status assert), prose:intro-key-results (accuracy scorecard aggregator), tbl:sigma-shell-from-beta-chain-derivation-table-data (data table), def:six-term-mass-expression (term6 residues, data).
+
+## 2026-12-19
+
+PR 15840 (existing checks recorded as assertions) merged. PR 15830 still open with the steward; close this bean when it merges.
