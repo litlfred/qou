@@ -52,3 +52,14 @@ So the nucleon "colour-k" trace of PR 15731 is the Jones (sl_2) coloured trace, 
 It does not test the sl_3 trace and gives the QCD colour singlet no weight. The word "colour" in that block names a label of the D trace, not the
 rank-3 colour channel of N34. Consequence for R1: the Habiro result neither supports nor refutes z_3; the z_3 singlet weight still has no
 independent check. The k=1 case is checked only on 3 strands (H_3); k>1 not tested against z_N.
+
+## Update 2026-12-19 (step 1 of the weight-to-cap plan): the cap is a strand count, not a weight
+Read from `QOU/Nuclear/ProductionBindingHypotheses.lean` (docstring and class statement; the derivation file
+`ThreeStrandPortCapDerivation` itself was not read in this pass). `ThreeStrandPortCap` states share d = min(1, 3/d), and an instance is
+derived from three placement premises (one strand pair per bond, saturation, permutation invariance). The 3 is the number of
+quark strands of a nucleon, i.e. the rank of W, which PR 15582 now derives from the colour vacuum ring. So the cap is a **counting**
+statement about strand placement; it contains no Markov trace and no Ocneanu weight, hence nothing that convention D can zero out.
+Reading (scope (a), not a proof): colour enters production binding through the strand count 3, and D never touches it. The earlier
+worry that the cap "is the dropped singlet weight" (PR 12113 reading 2) is not supported: there is no weight-to-cap map to derive, because the cap is
+not a weight. What remains open is the converse: whether a z_3 colour trace adds anything beyond the count. That would be a new
+term, not a replacement of the cap, and has no test yet. Not checked: the derivation file's premises (they carry no instance).
