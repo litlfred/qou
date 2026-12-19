@@ -1,5 +1,5 @@
 {
- "producer": "computations/probes/word_dressing_chirality_probe.py",
+ "scriptFile": "computations/probes/word_dressing_chirality_probe.py",
  "bean": "qou-g0jn",
  "arithmetic": "exact (sympy over Q(q)); no floats",
  "q0_anchor": "none (symbolic in q)",

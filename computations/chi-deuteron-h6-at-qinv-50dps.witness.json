@@ -13,8 +13,8 @@
   "N": 1,
   "n_partitions": 11,
   "n_partitions_total": 11,
-  "producer": "chi_at_q_inv_via_native_mpfr.py",
-  "compute_time_sec": "0.00",
+  "scriptFile": "chi_at_q_inv_via_native_mpfr.py",
+  "compute_time_sec": "0.01",
   "by_partition": [
     {
       "partition": [
@@ -115,11 +115,11 @@
     "pr_consumer": 1742,
     "bean": "qou-1oxx"
   },
-  "scriptHash": "d546b3e41819",
-  "scriptCommitSha": "d4a960ea7dfe5e64e6f4d30ece4cef3d0edd1ae8",
-  "commitSha": "acb8f02ed8c538c1284998724c6987986ad58b11",
+  "scriptHash": "ab0efe17558d",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "commitSha": "ebc17f7ea89606d90452e9f69f64f32eeff1722f",
   "engine": "pyhecke_native",
-  "computedAt": "2026-09-07T06:05:37.328228+00:00",
+  "computedAt": "2026-12-19T09:42:41.338674+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
