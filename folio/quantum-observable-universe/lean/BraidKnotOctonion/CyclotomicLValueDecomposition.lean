@@ -6,6 +6,7 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import QOU.Transcendental.MathlibExt.DirichletL
 
 /-!
 # Cyclotomic Cl_n decomposes into Dirichlet L-values (algebraic period-symbol core)
@@ -30,8 +31,10 @@ the inversion: `sum_charPolylog` (`Σ_a Li_n(ψ(a)) = K^{1-n} ζ(n)`), the trivi
 `charPolylog_eq_sum_characters`, and the explicit formula `charPolylog_eq_zeta_add_gauss`:
 `(K − 1) Li_n(ψ(b)) = (K^{1-n} − 1) ζ(n) + Σ_{χ ≠ 1} χ(b⁻¹) G(χ, ψ) L(χ⁻¹, n)` for each unit `b`.
 `beta_3_from_jonquiere` is only the arithmetic step `(K - 1)(K - 2)/(3K³) = 1/32` at `K = 4`
-of the `β(3)` corollary, with period symbol `pi3 : K` (`0` `Real.pi`); the conditional class
-`LValueDecomposition` records the remaining chain and is not a proof of it.
+of the `β(3)` corollary, with period symbol `pi3 : K` (`0` `Real.pi`). The conditional class
+`LValueDecomposition` records the chain `L(χ₄, 3) = β(3) = pi3 / 32`; over `ℝ` it has the
+instance `lValueDecomposition_real`, with `pi3 = π³` and `lChi4_3 = ∑' n, χ₄(n)/n³`, from
+Euler's `β(3) = π³/32` (`DirichletL.beta3IsLChi4_3_holds`, Mathlib's Bernoulli Fourier series).
 
 References:
 - [bloch2000] Bloch, Higher regulators and L-values.
@@ -307,5 +310,14 @@ theorem charPolylog_eq_zeta_add_gauss (ψ : AddChar (ZMod K) ℂ) (hψ : ψ.IsPr
     rw [sum_char_mul_charPolylog χ (Finset.ne_of_mem_erase hχ) ψ hn]
 
 end Analytic
+
+/-- **`L(χ₄, 3) = β(3) = π³/32` over `ℝ`.** The conditional class `LValueDecomposition` holds
+at `pi3 = π³` with `lChi4_3` the Dirichlet series `∑' n, χ₄(n)/n³`: the series sums to
+`π³/32` by Euler's evaluation (`DirichletL.beta3IsLChi4_3_holds`), and `β(3) = pi3/32` is the
+definition of `beta3`. -/
+instance lValueDecomposition_real :
+    LValueDecomposition ℝ (Real.pi ^ 3)
+      (∑' n : ℕ, DirichletL.chi4 n / (n : ℝ) ^ 3) where
+  full_decomposition := ⟨DirichletL.beta3IsLChi4_3_holds.tsum_eq, rfl⟩
 
 end QOU.BraidKnot.CyclotomicLValueDecomposition
