@@ -53,7 +53,7 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 | U-mb | Many-body coupler (binding-ratio no-go, #10573) | open; missing datum named (M1, `2026-12-04-m1-centre-chart-fusion-loss.md`): a coupler with positive connected 3- and 4-body parts that beats the pieces' fusion loss. P-cell anti-binding under E_Z explained (spectator dilution, Lean `CentreFusionDataProcessing`). Brunnian 3-body letter converged (block route): u₃ > 0 but 4.08–4.29 MeV (³H) vs AME 1.81, so the open datum is the Brunnian channel's weight. ⁴He four-body Brunnian letter (B4-Com): u₄ ≤ 1.97 MeV (proved tail at k = 5) vs AME 9.24, so it cannot carry u₄. Weight blocked: Markov = Plancherel = JW candidate ρ_k is unbounded and sign-changing at q₀ (5.6e3 at k=3); M5 (#11701) then showed the Markov state is positive at q₀; its Cauchy–Schwarz share as weight gives u₃ ≈ 2 keV (#11707). Anatomy (Dec 5): the collapse of the coupled chart is the real-q₀ magnitude of the R-eigenvalues (S₂ ×10¹⁰–10⁴⁵); the polar coupler does not collapse. | M1 sibling "Derive the many-body binding coupler" |
 | U-Pf | Bar covariance P_f and the log-det radial form (conj:mtower-verma-origin) | conjecture | this thread |
 | U-rb | Ribbon bond lemma at colour k ≥ 2 | **proved for all k** (Dec 4, `RibbonBondColour.lean`, thread M3); hypothesis: upper piece's own cut | M3 |
-| U-qJ | Nucleon colour recurrences: little q-Jacobi or q-Bessel | open | this thread |
+| U-qJ | Nucleon colour recurrences: little q-Jacobi or q-Bessel | **answered (2026-12-19): neither.** J_k(G) is Habiro's closed Borromean formula, a polynomial in x_k = q^{2(k+1)} + q^{−2(k+1)} in the Askey–Wilson basis, so the recurrence is Askey–Wilson / q-Racah type (section below) | this thread |
 | U-bond | γγ bond selection (N11) | choice, owned by the register thread | Close and group the N1–N29 items |
 
 Closed today and kept here for the record: lepton words e = Hopf, μ = T(2,4),
@@ -894,3 +894,35 @@ cell derived from it. Proposal: count −1 (retire N25 into N20 reworded as "tot
 until then the register is unchanged. Caveat: direction (i) asks for the whole half-line x ≥ 0,
 while the chart only realises x ∈ (0, 1]; that is the content of the principle, not a derivation
 (M5 flag above stands: positivity on the realised range alone does not select exclusion).
+
+## U-qJ (2026-12-19): the nucleon colour trace is Habiro's Borromean formula
+
+Literature first. Habiro, *On the colored Jones polynomials of some simple links*, RIMS Kôkyûroku
+1172 (2000) 34–43 (library `1172-3`, Results), gives the coloured Jones polynomial of the
+Borromean rings as a terminating sum. The production nucleon G = (σ₀σ₁⁻¹)³ closes to the
+Borromean rings, and the production engine matches the formula with the sign (−1)^i and a = q:
+
+J_k(G) = Σ_{i=0}^{k} (−1)^i h^{4i} ([k+i+1]!/[k−i]!)³ ([i]!)²/([2i+1]!)²,  h = q − q⁻¹.
+
+Probe `computations/probes/mtower/uqj_borromean_habiro_probe.py` (preregistered: relative 1e-40).
+It matches the fusion engine at q₀ for k = 1..20, with worst relative difference 9.3e-69
+(output `uqj_borromean_habiro_probe.out.txt`). This independently checks the production engine at
+every production colour, which is new: until now it was only cross-checked against F6b for k ≤ 3.
+
+Structure (Lean `QOU/MassTheory/NucleonColourCyclotomic.lean`, comm ring with q a unit, sorry-free):
+`brace_pair` gives {a+j}{a−j} = x_a − y_j, so J_k(G)/[k+1]³ is a polynomial in the one colour
+variable x_k = q^{2(k+1)} + q^{−2(k+1)}, written in the Habiro basis ∏_{j≤i}(x − y_j).
+`habiro_basis_eq_aw` identifies that basis with the Askey–Wilson basis (az, a/z; q²)_i, where
+z = q^{2(k+1)} and a = q². So the colour recurrence sits at the top of the q-Askey scheme
+(Askey–Wilson / q-Racah), not at the little q-Jacobi or q-Bessel level the row asked about.
+
+Consequences:
+- The sum alternates. At real q₀ it cancels heavily (max|term|/|J| ≈ 14 to 32 for k ≥ 5), and
+  J_k(G) changes sign (J₅ = −33.9, J₈ < 0, J₁₀ < 0). The engine reproduces these signs, so they
+  are not numerical artefacts.
+- J_k(G) is exact in O(k) terms, so no recoupling engine is needed for the nucleon trace itself.
+  The centre chart still needs the per-channel traces, and the 4-strand bond words are not
+  Borromean, so production still needs the engine there.
+- Bean `qou-mtrc` (the q-holonomic recurrence for the tail): no longer needed for the tail, which
+  is bounded by `ColourTailBound` (F8). The recurrence now exists explicitly (q-Zeilberger on a
+  q-hypergeometric summand; Garoufalidis–Lê 2005 guarantee one).
