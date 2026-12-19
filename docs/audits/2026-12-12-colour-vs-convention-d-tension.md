@@ -37,3 +37,9 @@ rank-3 colour and the rank-2 weak/TL channel. Distinct z_2 != z_3 (P6), so no si
   the cap is a count with no weight behind it; "colour singlet" is not an observable operator in D's pairing.
 - R3: a second pairing (not another z on H_n) combining z_2 and z_3 channels. Cost: new structure, nothing derives it yet.
 Tests not done: whether tr_{z_3} replaces the cap in any binding cell (would need compute and a Lean class first); the Q_beta and g channels.
+
+## Update 2026-12-19: R1 identification and the R2, R3 backups
+Preregistration `PREREGISTRATION_BACKUPS.md`, probe `colour_vs_convention_d_backups_probe.py`, output `probe_backups.out.txt`. Scope (a), Conditional only.
+- **R1 is already half-formalised.** PR 15694 (`slN_param_deck`, `sl3_param_deck`) states the sl_N Markov parameter as z*[N] = q^N; B1 held: this is exactly z_N above for N=2,3,4, so D is `slN` at N=2 and colour is `sl3`. What is not in Lean is the vanishing/positivity statement for z_3. PR 15731 shows the nucleon colour-k trace is Habiro's Borromean formula (Askey-Wilson type), a colour-label trace distinct from the Hecke-shape weight; whether it coincides with the z_3 singlet weight is not tested here.
+- **R2 (cap is the colour):** B2 held as a negative: the 3/4 cap is not the z_3 singlet share (1, 0.020, 0.0031, 0.00091). The cap stays an unexplained count under D.
+- **R3 (second pairing):** B3 held: tr_w = w*tr_{z2} + (1-w)*tr_{z3} is normalised and positive for 0<=w<=1, with singlet weight (1-w)*s_A. It adds a free parameter w that nothing in the corpus fixes; choosing it to match a measurement would be a fit, so R3 is not usable until w is derived. A first harness bug (B2 label inverted) was fixed before the reported run.
