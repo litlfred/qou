@@ -50,6 +50,26 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Statement: if σ² = hσ + 1 then Π_j(σ + d_j) = ασ + β with (α,β) from the division-free recursion (0,1), (α′(h+d) + β′, α′ + β′d). Lean hecke_gen_poly_reduction (σ in an R-algebra, hq : σ·σ = h•σ + 1, ds : List R): (ds.map (σ + d•1)).prod = (heckeAB h ds).1•σ + (heckeAB h ds).2•1, heckeAB the same recursion. Narrative proof is the same induction on the list.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "789c58ff4c46",
+          "ts": "d6cb79faddad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:ah-drain-review-2026-12-07 at 2026-12-07T23:38:48.955Z (md hash 26ec75aa2611) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:ah-drain-review-2026-12-07",
+          "reviewed_at": "2026-12-07T23:38:48.955Z",
+          "md": "26ec75aa2611"
+        }
       }
     ],
     "proof-statement-integrity": [

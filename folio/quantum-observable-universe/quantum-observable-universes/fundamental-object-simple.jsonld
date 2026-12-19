@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-fundamental-object",
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
     "papers/quantum-observable-universe/blocks/thm-braiding-naturality-simplicity-and-euler-divided-powers"
   ],
   "cites": [

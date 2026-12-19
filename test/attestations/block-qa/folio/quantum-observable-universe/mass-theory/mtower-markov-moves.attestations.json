@@ -43,6 +43,51 @@
         "reviewed_sha": "572073008ad34f5ca42647fb9eef3071ab7617aa",
         "evidence": "Only change in #15037: one prose link anchor #conj:mass-endomorphism-tower -> #ident:mass-endomorphism-tower in the 'What fails' paragraph. Statement, proof and Lean unchanged; prior pass stands.",
         "notes": "Re-review after PR #15037 (Identification relabel). Reviewer did not author #15037. Diff read from the PR's file list."
+      },
+      {
+        "field_hash": {
+          "md": "2f80044763da",
+          "ts": "6672e12e41d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs1-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:38:32.890422Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Change since last verdict: 'convention D' renamed 'two-row Markov parameter' (335b8a7db81), no math change. lean/QOU/MassTheory/Backing/MtowerMarkovMoves.lean compiles (EXIT 0); mtower_markov_moves :160ff axioms propext/Classical.choice/Quot.sound. Item 1: move/move_neg (:40, :75) give unchanged R_k, k<n, and appended (1+hz)/z^2, (1-h zbar)/zbar^2; convD_appended/convD_closed_forms give [4]q^-3, [4]q^3, R+=massE, R+R-=[4]^2, inverse duality and equal g-terms. Item 2: two_slot_cumulant (any z). Item 3: ursell_regrouping (pair regrouping, slot of value 1, vacuum-shift blindness, Mobius coefficient 1). Hypotheses Lean adds: real q>0 (statement's setting is the real *-algebra of def:mtower-slot-ratio; q>0 only used for z, zbar != 0), N(x) != 0 (implicit in the slot ratio being defined, def:mtower-slot-ratio), tower property E_k E_n = E_k (stated and used in the proof .md). Proof .md explains the traciality + quadratic + Markov computation of N(x sigma_n)."
+      },
+      {
+        "field_hash": {
+          "md": "9416ee50f7f6",
+          "ts": "6672e12e41d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "79d40dc61f039f31f7788f5f2e9733bd0cfb0a1e",
+        "evidence": "mtower_markov_moves (QOU/MassTheory/Backing/MtowerMarkovMoves.lean) takes exactly the proof block's premises (star s = s, s*s = 1 + (q-q^-1)s, Markov rule E_n(a s) = z a with z = q^3/(q^2+1), tower property E_k∘E_n = E_k, x ∈ S_n, N x ≠ 0) and concludes: R_k unchanged for k<n under x↦xs and x↦x(s-h), appended ratios ratioPos = [4]q^-3 and ratioNeg = [4]q^3 (convD_appended shows (1+hz)/z^2 and (1-h zbar)/zbar^2 with zbar = z-h = 1/(q(q^2+1))), ratioPos = massE, R+R- = [4]^2, R±/[4] mutually inverse, equal g-terms for g(t)=g(1/t); (2) two-slot factorisation for any z (stronger than stated); (3) pairSum_regroup, towerConn_cons_one, binding_vacuum_blind, Möbius pair coefficient 1. Edited sentence: massE is defined in ElectronRingMassReading.lean as the framing-corrected [2]^3 q^-6 tau_e = [4]/q^3 (massE_eq), matching 'framing-corrected form [4]_q/q^3'. The parenthetical [4]/(q^3[2]^2) is a remark not proved in this Lean but follows from def:mass-identity (divide by [2]^c, c=2); sympy check: [4]/(q^3[2]^2) - (q^4+1)/(q^4(q^2+1)) = 0, matching the Hopf-link value in mass-identity.md. Minor staleness (non-blocking): MarkovRatio.lean docstrings still call massE 'the electron ring mass', and the .ts authorNote says 'the Lean covers the closed forms only' though the Backing theorem now also proves the moves."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "9416ee50f7f6",
+          "ts": "6672e12e41d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "79d40dc61f039f31f7788f5f2e9733bd0cfb0a1e",
+        "evidence": "No sorry/admit/axiom in MtowerMarkovMoves.lean, MarkovRatio.lean, CumulantH3.lean, TowerUrsellConnected.lean, MassTowerExact.lean, ElectronRingMassReading.lean (grep; only a doc comment mentions 'No sorry'). The move theorem is a real derivation over an abstract MarkovTower star algebra (traciality, quadratic relation, Markov rule, tower property, N_smul) and move_neg derives the inverse-letter hypotheses; ratio_pos/ratio_neg are nontrivial linear_combination certificates over a commutative ring with Ring.inverse; two-slot cumulant uses the H_3 Markov trace. Hypotheses are satisfiable (q>0 gives z, zbar ≠ 0). The Möbius pair-coefficient-1 conjunct is a near-trivial ring identity, but it matches the near-trivial prose claim. Build not run: lean-direct reported missing olean for QOU.MassTheory.MTower.Links12 (not built in this checkout)."
       }
     ]
   }

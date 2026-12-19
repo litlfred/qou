@@ -1,0 +1,9 @@
+The chapter's problem is to compute, from the Hecke algebra alone, the coefficients $c_k$ that the Markov-trace expansion of the typed three-strand nucleon braids produces, and to place the values of $q$ at which that expansion degenerates. The classical limit $q \to 1$ itself, with the bar involution and Bratteli walks it uses, is developed in [The classical limit](#sec:aether-classical-limit); the opening section of this chapter holds only this overview.
+
+[The $c_5$ section](#sec:bar-leibniz-c5-bratteli-walks) uses the bar involution to replace selected crossings of the nucleon braids by their bar averages. The Leibniz rule then writes $c_5$ as a pure-crossing Hoefsmit term plus a constant from the averaged crossings, which is [the decomposition proposition](#prop:c5-involution-leibniz-decomposition). The decomposition is exact; its match with the fitted coefficient is a comparison.
+
+The lower coefficients need the trace itself, not just the bar involution. [The Markov closure section](#sec:markov-axioms-braid-link-markov-closure-map) reduces the identification $c_3 = -2$ to two atomic statements, that the closure of $\sigma_1^2$ is the Hopf link and that the Hopf link has classical Jones value $-2$, and tabulates closed forms for $c_0, \dots, c_3$.
+
+Both sections use bar and the braid action together, so [the figure-eight section](#sec:reeb-infinitesimal-galois-braid-commutation) proves that bar intertwines the braid action on the $(2,2)$ cell with its barred action, as a semilinear map.
+
+That intertwining pairs $q$ with $q^{-1}$, and [the last section](#sec:canonical-basis-reverse-limits) uses it to pose conjectures on the boundary limits: the Lusztig canonical basis at $q = 1$, the identification of the Faddeev and Rogers machinery with the AJ conjecture, a reverse crystal at $q \to \infty$, and a graded Baer-$*$ structure on $\mathcal{H}_q$.

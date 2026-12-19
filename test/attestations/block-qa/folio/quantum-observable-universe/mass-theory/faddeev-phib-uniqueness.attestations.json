@@ -361,6 +361,26 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "phiBProd_uniqueUpToScalar_of_meromorphic: for b = substrateB t (t>0), any Phi1 satisfying the two shift equations (FaddeevPhi, hypothesis class), comparable in norm to the product phiBProd (StripGrowthComparable, hypothesis), meromorphic on C and continuous where phiBProd != 0, equals c*phiBProd on the nonvanishing locus. Standard axioms only."
+      },
+      {
+        "field_hash": {
+          "md": "3ea8d1fe3449",
+          "ts": "db3fedf6ef1d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:lean-backing-mass-theory at 2026-12-07T19:12:20.103Z (md hash 3438030c84b6) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:lean-backing-mass-theory",
+          "reviewed_at": "2026-12-07T19:12:20.103Z",
+          "md": "3438030c84b6"
+        }
       }
     ]
   }

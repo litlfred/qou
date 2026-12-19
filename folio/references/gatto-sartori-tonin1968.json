@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gatto-sartori-tonin1968",
+  "type": "article-journal",
+  "title": "Weak selfmasses, Cabibbo angle, and broken SU(2) x SU(2)",
+  "author": [
+    {
+      "family": "Gatto",
+      "given": "R."
+    },
+    {
+      "family": "Sartori",
+      "given": "G."
+    },
+    {
+      "family": "Tonin",
+      "given": "M."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "28",
+  "page": "128-130",
+  "issued": {
+    "date-parts": [
+      [
+        1968
+      ]
+    ]
+  },
+  "note": "VERIFIED 2026-12-18 by web search (SM-conditional S2 dossier docs/audits/2026-12-18-sm-conditional-vud-ga.md): title, journal, volume, pages and year from the reference list of arXiv:1509.08877; DOI not verified, left out. The squared tangent of the Cabibbo angle is close to the ratio of down to strange quark masses. Light ingest: citation only."
+}

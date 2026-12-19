@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-sm-qed-vertex",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:sm-qed-vertex",
+  "kind": "prose",
+  "title": "One vertex",
+  "cites": [
+    "references/klute2020-mit-8701"
+  ],
+  "text": "sm-qed-vertex.md",
+  "provenance": "authored"
+}

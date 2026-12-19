@@ -315,6 +315,22 @@
         "reviewed_at": "2026-12-14T21:12:40.900Z",
         "reviewed_sha": "141202c7d38dac6f8bc8c60ff6376c31dbb8f5f7",
         "notes": "Re-review after PR #14401 (jargon and one-voice fixes, group A, #14394; owner card 2026-12-14). Only change: 'proposition formalizes the decomposition itself' became 'proposition states the decomposition itself' (frakD-energy-decomposition.md:30), original in a .ts authorNote; the caveat that the parity of the physical E_unit is an open input is unchanged. Statement (bar involution, E = even + odd, even part sigma-fixed, odd part sigma-negated, odd part vanishes iff E is retained) matches bar_parity_decomposition (frakD-energy-decomposition.lean:124), stated over a CommRing with Invertible 2, which covers the field of characteristic not 2 of the statement."
+      },
+      {
+        "field_hash": {
+          "md": "483511139f47",
+          "ts": "f9b5e8fa5ff7",
+          "lean": "9f8104da7a27"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs1-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:37:33.101047Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Change since last verdict: 'CAL-2' renamed 'Cal_q' in the interpretive section (335b8a7db81). Sibling frakD-energy-decomposition.lean compiles (EXIT 0); bar_parity_decomposition axioms propext/Classical.choice/Quot.sound. Lean (CommRing with Invertible 2, involutive ring endomorphism; generalises the stated field of char != 2) proves E = even + odd, even part sigma-fixed, odd part sigma-negated, odd part = 0 iff sigma E = E - exactly the italic statement. 'Canonically' (uniqueness of the split) is proved in prf .md Step 4 by a two-line computation, not in the Lean bundle (minor; could be added). Proof .md explains (even/odd function analogy, sigma fixes 1/2). The E_unit reading and light-nucleus ratios are outside the statement and labelled as reading/open input."
       }
     ]
   }

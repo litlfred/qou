@@ -25,6 +25,36 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "New bundle QOU.MassTheory.Backing.MtowerQBase.mtower_q_base (real q>1): HasSum of (h/n) q^-(2m+1)n to 1/(n[n]_q) for n>=1, HasSum of q^-(2m+1) to 1/h, and q - 1/[2]_q = q^3/(q^2+1). The product-form paragraph after the items is outside the itemised claim."
+      },
+      {
+        "field_hash": {
+          "md": "c233cc8004ed",
+          "ts": "a00326adb039"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs2-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:36:57.853949Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Lean OK (lean-direct exit 0 on QOU/Transcendental/MassTheory/Backing/MtowerQBase.lean, mtower_q_base axioms [propext, Classical.choice, Quot.sound]); items (1)-(3) match exactly (qIntBal q n = (q^n-q^-n)/(q-q^-1), HasSum forms). But the statement block also asserts, unconditionally, 'Summing (1) over n first gives the product form -Li_2^q(-x) = h Σ_m ln(1 + x q^-(2m+1))'. This is not in the Lean, not in prf:mtower-q-base (which proves only (1)-(3)), needs |x|<q for the interchange of sums, and Li_2^q is defined in conj:quantum-dilogarithm. Owner rule 2026-12-11 (3): unproved trailing claim -> remark (or add |x|<q and a Fubini/absolute-convergence step with Lean)."
+      },
+      {
+        "field_hash": {
+          "md": "3a75c4bbdf56",
+          "ts": "59e8d315a948"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-ra-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:38:12.922097Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Lean OK (MtowerQBase.lean lean-direct exit 0, mtower_q_base axioms propext/Classical.choice/Quot.sound); items (1)-(3) match the HasSum conjuncts exactly; the unproved product-form paragraph is gone from the statement and is in rem:mtower-q-base-product-form; uses conj:quantum-dilogarithm moved with it. FLAG dependents: mtower-radial-trace-log.md:1 still cites prop:mtower-q-base for F(x) = -Li_2^q(-x) (now only in the remark, valid for |x|<q), and thm:mtower-jacobi-triple-product-rothe (mtower-jacobi-triple-product-rothe.md:19) cites it for the product form at x and x^-1 (needs 1/q<|x|<q); re-point both to rem:mtower-q-base-product-form / radial-trace-log item 1 and add the range."
       }
     ]
   }

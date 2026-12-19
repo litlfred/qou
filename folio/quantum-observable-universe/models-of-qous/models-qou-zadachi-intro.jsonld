@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-models-qou-zadachi-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:models-qou-zadachi-intro",
+  "kind": "prose",
+  "title": "ÐÐ°Ð´Ð°ÑÐ¸: geometric, $p$-adic and finite-field realisations",
+  "text": "models-qou-zadachi-intro.md",
+  "provenance": "authored"
+}
