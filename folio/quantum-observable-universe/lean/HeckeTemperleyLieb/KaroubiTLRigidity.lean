@@ -17,15 +17,16 @@ coboundary (`HH² = 0`): the algebra has no nontrivial first-order deformation.
   `K`-algebra that has one (the coboundary is `g(b) = ∑ xᵢ f(yᵢ, b)`).
 * `SepFamily.matrix`: `End_K(K^W)` has one over every commutative ring (matrix units
   `E_{j w₀} ⊗ E_{w₀ j}`); `SepFamily.pi`: finite products; `SepFamily.map`: algebra isomorphisms.
-* `tl_hh2_eq_zero hg n`, `tl_hh1_eq_zero hg n`: the Temperley–Lieb statements. No hypothesis on
+* `SepFamily.hh2_bimod`, `SepFamily.hh1_bimod`: the same with coefficients in any bimodule
+  (`K`-compatible left action, commuting right action `op a • m`).
+* `tl_hh2_eq_zero hg n`, `tl_hh1_eq_zero hg n` (coefficients in `TL`) and `tl_hh2_bimod_eq_zero`,
+  `tl_hh1_bimod_eq_zero` (any bimodule): the Temperley–Lieb statements. No hypothesis on
   `K` beyond commutativity and the units `[k]`: the vanishing holds over every such ring, not only
   over a field.
 * Non-vacuity at `δ = 5/2` over `ℚ`.
 
 ## Not proved here
 
-* Coefficients in an arbitrary bimodule: the cocycles here take values in the algebra itself (the
-  deformation complex). The same family gives the general case; it is not stated.
 * Non-generic `q` (a root of unity), where `TL` is not semisimple and `HH²` need not vanish.
 
 No `sorry`, no axiom, no `native_decide`.
@@ -310,6 +311,74 @@ noncomputable def SepFamily.matrix (W : Type) [Fintype W] [DecidableEq W] :
 
 end Families
 
+section Bimodule
+
+open MulOpposite
+
+variable {A : Type*} [Ring A] [Algebra K A]
+variable {M : Type*} [AddCommGroup M] [Module K M] [Module A M] [Module Aᵐᵒᵖ M]
+  [SMulCommClass A Aᵐᵒᵖ M] [IsScalarTower K A M]
+
+/-- The bilinear map `(u, v) ↦ u • h v` used to read the balance condition into a bimodule. -/
+noncomputable def lsmulComp (h : A →ₗ[K] M) : A →ₗ[K] A →ₗ[K] M :=
+  LinearMap.mk₂ K (fun u v => u • h v)
+    (fun u u' v => add_smul u u' (h v))
+    (fun c u v => by dsimp only; rw [smul_assoc])
+    (fun u v v' => by dsimp only; rw [map_add, smul_add])
+    (fun c u v => by dsimp only; rw [map_smul, smul_comm u c (h v)])
+
+/-- **`HH²(A, M) = 0` for every `A`-bimodule `M`**, when `A` has a separability family: every
+`K`-bilinear Hochschild 2-cocycle with values in `M` is the coboundary of `g(b) = ∑ xᵢ • f(yᵢ, b)`.
+The right action is `m <• a = op a • m`. -/
+theorem SepFamily.hh2_bimod (S : SepFamily K A) (f : A →ₗ[K] A →ₗ[K] M)
+    (hf : ∀ a b c, a • f b c - f (a * b) c + f a (b * c) - op c • f a b = 0) :
+    ∃ g : A →ₗ[K] M, ∀ a b, f a b = a • g b - g (a * b) + op b • g a := by
+  let g : A →ₗ[K] M :=
+    { toFun := fun b => ∑ i, S.x i • f (S.y i) b
+      map_add' := fun b b' => by simp only [map_add, smul_add, Finset.sum_add_distrib]
+      map_smul' := fun c b => by
+        simp only [map_smul, RingHom.id_apply, Finset.smul_sum]
+        exact Finset.sum_congr rfl fun i _ => smul_comm _ _ _ }
+  refine ⟨g, fun a b => ?_⟩
+  show f a b = a • g b - g (a * b) + op b • g a
+  simp only [g, LinearMap.coe_mk, AddHom.coe_mk]
+  have h1 : a • ∑ i, S.x i • f (S.y i) b = ∑ i, S.x i • f (S.y i * a) b := by
+    have := S.balanced_bilin (lsmulComp (f.flip b)) a
+    simp only [lsmulComp, LinearMap.mk₂_apply, LinearMap.flip_apply] at this
+    rw [Finset.smul_sum]
+    simpa only [mul_smul] using this
+  have h2 : op b • ∑ i, S.x i • f (S.y i) a = ∑ i, S.x i • (op b • f (S.y i) a) := by
+    rw [Finset.smul_sum]; exact Finset.sum_congr rfl fun i _ => (smul_comm (S.x i) (op b) _).symm
+  have h3 : ∑ i, S.x i • (S.y i • f a b) = f a b := by
+    simp only [← mul_smul]; rw [← Finset.sum_smul, S.sum_mul, one_smul]
+  have hsum : ∑ i, S.x i • (S.y i • f a b - f (S.y i * a) b + f (S.y i) (a * b)
+      - op b • f (S.y i) a) = 0 :=
+    Finset.sum_eq_zero fun i _ => by rw [hf, smul_zero]
+  simp only [smul_sub, smul_add, Finset.sum_sub_distrib, Finset.sum_add_distrib, h3] at hsum
+  rw [h1, h2, ← sub_eq_zero, ← hsum]
+  abel
+
+/-- **`HH¹(A, M) = 0` for every `A`-bimodule `M`**, when `A` has a separability family: every
+`K`-linear derivation `D : A → M` is inner, `D a = a • w − w <• a` with `w = ∑ xᵢ • D(yᵢ)`. -/
+theorem SepFamily.hh1_bimod (S : SepFamily K A) (D : A →ₗ[K] M)
+    (hD : ∀ a b, D (a * b) = a • D b + op b • D a) :
+    ∃ w : M, ∀ a, D a = a • w - op a • w := by
+  refine ⟨∑ i, S.x i • D (S.y i), fun a => ?_⟩
+  have h1 : a • ∑ i, S.x i • D (S.y i) = ∑ i, S.x i • D (S.y i * a) := by
+    have := S.balanced_bilin (lsmulComp D) a
+    simp only [lsmulComp, LinearMap.mk₂_apply] at this
+    rw [Finset.smul_sum]
+    simpa only [mul_smul] using this
+  have h2 : ∑ i, S.x i • D (S.y i * a) = D a + op a • ∑ i, S.x i • D (S.y i) := by
+    simp only [hD, smul_add, Finset.sum_add_distrib, ← mul_smul, ← Finset.sum_smul, S.sum_mul,
+      one_smul, Finset.smul_sum]
+    congr 1
+    exact Finset.sum_congr rfl fun i _ => smul_comm (S.x i) (op a) _
+  rw [h1, h2]
+  abel
+
+end Bimodule
+
 section TL
 
 variable (hg : ∀ k, IsUnit (qint δ (k + 1)))
@@ -337,6 +406,28 @@ theorem tl_hh1_eq_zero (n : ℕ) (D : TLFin K δ n →ₗ[K] TLFin K δ n)
     ∃ w : TLFin K δ n, ∀ a, D a = a * w - w * a :=
   (tlSepFamily hg n).hh1 D hD
 
+include hg in
+/-- **`HH²(TL_{n+1}(δ), M) = 0` at generic `q` for every bimodule `M`**: every `K`-bilinear
+Hochschild 2-cocycle with values in a `TL`-bimodule is a coboundary. -/
+theorem tl_hh2_bimod_eq_zero (n : ℕ) {M : Type*} [AddCommGroup M] [Module K M]
+    [Module (TLFin K δ n) M] [Module (TLFin K δ n)ᵐᵒᵖ M]
+    [SMulCommClass (TLFin K δ n) (TLFin K δ n)ᵐᵒᵖ M]
+    [IsScalarTower K (TLFin K δ n) M] (f : TLFin K δ n →ₗ[K] TLFin K δ n →ₗ[K] M)
+    (hf : ∀ a b c, a • f b c - f (a * b) c + f a (b * c) - MulOpposite.op c • f a b = 0) :
+    ∃ g : TLFin K δ n →ₗ[K] M, ∀ a b, f a b = a • g b - g (a * b) + MulOpposite.op b • g a :=
+  (tlSepFamily hg n).hh2_bimod f hf
+
+include hg in
+/-- **`HH¹(TL_{n+1}(δ), M) = 0` at generic `q` for every bimodule `M`**: every derivation into
+a bimodule is inner. -/
+theorem tl_hh1_bimod_eq_zero (n : ℕ) {M : Type*} [AddCommGroup M] [Module K M]
+    [Module (TLFin K δ n) M] [Module (TLFin K δ n)ᵐᵒᵖ M]
+    [SMulCommClass (TLFin K δ n) (TLFin K δ n)ᵐᵒᵖ M]
+    [IsScalarTower K (TLFin K δ n) M] (D : TLFin K δ n →ₗ[K] M)
+    (hD : ∀ a b, D (a * b) = a • D b + MulOpposite.op b • D a) :
+    ∃ w : M, ∀ a, D a = a • w - MulOpposite.op a • w :=
+  (tlSepFamily hg n).hh1_bimod D hD
+
 end TL
 
 /-! ## Non-vacuity -/
@@ -359,5 +450,13 @@ example : ∃ f : TLFin ℚ (5 / 2 : ℚ) 3 →ₗ[ℚ] TLFin ℚ (5 / 2 : ℚ) 
     haveI : Nontrivial (TLFin ℚ (5 / 2 : ℚ) 3) :=
       Module.nontrivial_of_finrank_pos (by rw [TLRect.finrank_eq_catalan]; rw [catalan_succ, Fin.sum_univ_four]; simp [catalan_zero, catalan_one, catalan_two, catalan_three])
     exact one_ne_zero
+
+
+/-- The bimodule statement specialises to `M = TL_4(5/2)` with its two multiplications. -/
+example (f : TLFin ℚ (5 / 2 : ℚ) 3 →ₗ[ℚ] TLFin ℚ (5 / 2 : ℚ) 3 →ₗ[ℚ] TLFin ℚ (5 / 2 : ℚ) 3)
+    (hf : ∀ a b c, a • f b c - f (a * b) c + f a (b * c) - MulOpposite.op c • f a b = 0) :
+    ∃ g : TLFin ℚ (5 / 2 : ℚ) 3 →ₗ[ℚ] TLFin ℚ (5 / 2 : ℚ) 3,
+      ∀ a b, f a b = a • g b - g (a * b) + MulOpposite.op b • g a :=
+  tl_hh2_bimod_eq_zero hg52 3 f hf
 
 end QOU.HeckeTemperleyLieb.KaroubiTLRigidity
