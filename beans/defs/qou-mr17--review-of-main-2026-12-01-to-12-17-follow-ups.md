@@ -9,7 +9,7 @@ tags:
     - needs-owner
     - post-merge-review
 created_at: 2026-12-17T13:25:32Z
-updated_at: 2026-12-17T13:25:32Z
+updated_at: 2026-12-19T12:25:00Z
 ---
 
 Digest: docs/audits/2026-12-17-main-review-2026-12-01-to-12-17.md (PR #15413, draft).
@@ -37,3 +37,12 @@ Open follow-ups (each needs an owner call or a follow-up PR):
 Not follow-ups (recorded so nobody re-reports them): the 4 real sorries in
 FothLeitner2003 are "as printed" errata under the 2026-12-04 ruling; no axiom
 was added net (117 to 74); KG JSON-LD check and check:l1-complete pass.
+
+## 2026-12-19 — items 4 and 5 re-measured on main (thread "Finish mixing and electroweak PRs")
+
+- **Item 5 (axiom-guard registry names a module with no source): resolved on main.** `scripts/lean-axiom-guard.py --print-modules` now lists 101 modules, and every one resolves to a `.lean` source under `folio/*/lean`. The row `…HyperbolicVolumeTranscendence.VolumeTowerDecomposition.tendstoZero` is gone, and its source now lives at `HyperbolicVolumeTranscendence/VolumeTowerDecompositionTendstoZero.lean`.
+- **Item 4 (scorecard `--check`): the original failure is gone, but the check is still red for other reasons.** The stale `accuracy-headlines.witness.json` is no longer reported. Run with the exact stack (python-flint installed; without it the script refuses to run, rc 2), `--check` fails rc 1 for two reasons:
+  1. `ACCURACY.md` is out of date. This is routine, and the merging agent regenerates it with `--write`.
+  2. Two witnesses have no `computedAt`: `computations/probes/coulomb_lattice_strand_sum/lattice-strand-sum.witness.json` and `computations/probes/coulomb_site_sum_all_mirror/site-sum-all-mirror.witness.json`. Both are written via `q0_stamped`, whose `_setdefault_provenance` does not fill `computedAt`. Handed to the I14 thread (qou-7aum owner, "Finish library ingests and translations") rather than edited here, because that code is in flight there.
+  There are also 11 import-cone staleness warnings (qou_substrate `_witness_io.py` and `_constants_mp.py` changed 12-19). These are warnings, not failures.
+- Items 1–3, 6 and 7 are unchanged and need the owner or their own run. The bean stays open.
