@@ -257,6 +257,29 @@
   },
   "computations/probes/fourone_eps_jet/trunc3.py": {
    "precision": "Exploratory probe: evaluates the real Kashaev sum and the exact jets at h = 2pi/N to measure the optimal-truncation remainder; it feeds no proof (KashaevOptimalTruncation41 keeps C as a free parameter) and the jets it uses are exact"
+  },
+  "computations/probes/one_valence_second_order/one_valence_second_order.py": {
+   "truncation": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. The partial-wave sum is cut at Lmax and its tail estimated by a fitted A(L+1/2)^-4 + B(L+1/2)^-5 law, reported with the cut. Owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783.",
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783."
+  },
+  "computations/probes/sodium_like_second_order/sodium_like_second_order.py": {
+   "truncation": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. The partial-wave sum is cut at Lmax and its tail estimated by a fitted A(L+1/2)^-4 + B(L+1/2)^-5 law, reported with the cut. Owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783.",
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783."
+  },
+  "computations/probes/third_order_1overz/brute_third_order.py": {
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Brute-force cross-check of li_third_order.py. Owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783."
+  },
+  "computations/probes/third_order_1overz/he_third_order.py": {
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783."
+  },
+  "computations/probes/third_order_1overz/li_third_order.py": {
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783."
+  },
+  "computations/probes/third_order_1overz/score_lithium_third_order.py": {
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Scorer: extrapolates the partial-wave tail with Hurwitz zeta and compares with NIST. Owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783."
+  },
+  "computations/probes/sodium_like_third_order/score_sodium_third_order.py": {
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Scorer, same code as score_lithium_third_order.py; seventh file of the same class, added after the card was posted. Owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783."
   }
  },
  "rust": {
