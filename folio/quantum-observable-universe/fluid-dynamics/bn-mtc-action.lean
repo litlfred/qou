@@ -69,12 +69,12 @@ theorem not_factorsThrough_of_sq_ne_one
 theorem braiding_sq_ne_one
     {C : Type*} [Category C] [MonoidalCategory C] [BraidedCategory C]
     (V : C) (hV : (β_ V V).hom ≫ (β_ V V).hom ≠ 𝟙 (V ⊗ V)) :
-    (show Aut (V ⊗ V) from β_ V V) ^ 2 ≠ 1 := by
+    Aut.of (β_ V V) ^ 2 ≠ 1 := by
   intro h
   rw [pow_two] at h
   -- `(f * g).hom = g.hom ≫ f.hom` and `(1 : Aut X).hom = 𝟙 X` are both
   -- `rfl` for `Aut`, so the categorical equation is the group one.
-  exact hV (congrArg Iso.hom h)
+  exact hV (congrArg (fun a => a.asIso.hom) h)
 
 /-- **The braid representation does not factor through `S_n`**
     (`prop:bn-mtc-action`).

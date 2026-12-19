@@ -62,7 +62,8 @@ theorem σ_far {n : ℕ} (i j : Fin n) (h : (i : ℕ) + 2 ≤ (j : ℕ)) :
     (x := FreeGroup.of i * FreeGroup.of j * (FreeGroup.of i)⁻¹ * (FreeGroup.of j)⁻¹)
     (Or.inl ⟨i, j, h, rfl⟩)
   have h' : (σ i : BraidGroup n) * σ j * (σ i)⁻¹ * (σ j)⁻¹ = 1 := by
-    simpa only [map_mul, map_inv] using hr
+    simp only [map_mul, map_inv] at hr
+    exact hr
   rw [mul_inv_eq_one, mul_inv_eq_iff_eq_mul] at h'
   exact h'
 
@@ -75,7 +76,8 @@ theorem σ_braid {n : ℕ} (i : Fin n) (h : (i : ℕ) + 1 < n) :
     (Or.inr ⟨i, h, rfl⟩)
   have h' : (σ i : BraidGroup n) * σ ⟨(i : ℕ) + 1, h⟩ * σ i *
       (σ ⟨(i : ℕ) + 1, h⟩ * σ i * σ ⟨(i : ℕ) + 1, h⟩)⁻¹ = 1 := by
-    simpa only [map_mul, map_inv] using hr
+    simp only [map_mul, map_inv] at hr
+    exact hr
   exact mul_inv_eq_one.mp h'
 
 /-! ### Block shift on braids -/
@@ -108,7 +110,9 @@ def braidShift (a b c : ℕ) (h : c + a ≤ b) : BraidGroup a →* BraidGroup b 
 
 section Hecke
 
-variable (K : Type*) [CommRing K] (q qi : K)
+universe uK
+
+variable (K : Type uK) [CommRing K] (q qi : K)
 
 /-- **Block inclusion of Hecke algebras** `H_{a+1}(q) → H_{b+1}(q)` at offset `c`,
     `σ_i ↦ σ_{i+c}` (universal property: the shifted generators satisfy the relations). -/
@@ -135,10 +139,10 @@ theorem hecke_induction (n : ℕ) {P : Hecke K q qi n → Prop}
   intro x
   obtain ⟨y, rfl⟩ := RingQuot.mkAlgHom_surjective K (HeckeRel K q qi n) x
   induction y using FreeAlgebra.induction with
-  | grade0 r => simpa only [AlgHom.commutes] using h_alg r
+  | grade0 r => rw [AlgHom.commutes]; exact h_alg r
   | grade1 i => exact h_gen i
-  | mul a b ha hb => simpa only [map_mul] using h_mul _ _ ha hb
-  | add a b ha hb => simpa only [map_add] using h_add _ _ ha hb
+  | mul a b ha hb => rw [map_mul]; exact h_mul _ _ ha hb
+  | add a b ha hb => rw [map_add]; exact h_add _ _ ha hb
 
 /-- Two algebra maps out of Hecke algebras whose generator images commute have commuting
     images. -/
@@ -149,16 +153,16 @@ theorem hecke_commute_of_gen {A : Type*} [Ring A] [Algebra K A] {a b : ℕ}
   have h1 : ∀ x j, Commute (f x) (g (Hecke.σ K q qi b j)) := by
     intro x j
     induction x using hecke_induction K q qi a with
-    | h_alg r => simpa only [AlgHom.commutes] using Algebra.commutes r _
+    | h_alg r => rw [AlgHom.commutes]; exact Algebra.commutes r _
     | h_gen i => exact h i j
-    | h_mul x y hx hy => simpa only [map_mul] using hx.mul_left hy
-    | h_add x y hx hy => simpa only [map_add] using hx.add_left hy
+    | h_mul x y hx hy => rw [map_mul]; exact hx.mul_left hy
+    | h_add x y hx hy => rw [map_add]; exact hx.add_left hy
   intro x y
   induction y using hecke_induction K q qi b with
-  | h_alg r => simpa only [AlgHom.commutes] using (Algebra.commutes r (f x)).symm
+  | h_alg r => rw [AlgHom.commutes]; exact (Algebra.commutes r (f x)).symm
   | h_gen j => exact h1 x j
-  | h_mul y z hy hz => simpa only [map_mul] using hy.mul_right hz
-  | h_add y z hy hz => simpa only [map_add] using hy.add_right hz
+  | h_mul y z hy hz => rw [map_mul]; exact hy.mul_right hz
+  | h_add y z hy hz => rw [map_add]; exact hy.add_right hz
 
 /-- **The first block commutes with the shifted remaining blocks.** In `H_{3(M+2)}(q)`, the
     copy of `H_3(q)` on strands `0,1,2` commutes with the copy of `H_{3(M+1)}(q)` on strands
@@ -174,7 +178,7 @@ theorem heckeShift_commute (M : ℕ) :
 /-- A bundled `K`-algebra, so that the iterated tensor power can be defined by recursion. -/
 structure BundledAlg where
   /-- The carrier. -/
-  carrier : Type _
+  carrier : Type uK
   [ring : Ring carrier]
   [alg : Algebra K carrier]
 
@@ -182,7 +186,7 @@ attribute [instance] BundledAlg.ring BundledAlg.alg
 
 /-- `H_3(q)^{⊗(M+1)}`, the disconnected tensor product of `M + 1` three-strand Hecke
     algebras, associated to the right. -/
-def BlockTensor : ℕ → BundledAlg.{_} K
+def BlockTensor : ℕ → BundledAlg K
   | 0 => ⟨Hecke K q qi 2⟩
   | M + 1 => ⟨TensorProduct K (Hecke K q qi 2) (BlockTensor M).carrier⟩
 

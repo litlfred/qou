@@ -5,6 +5,9 @@ import HeckeTemperleyLieb.IwahoriHecke
 import HeckeTemperleyLieb.KnotFactorFrobeniusPairing
 import HeckeTemperleyLieb.HeckeCarrierEquiv
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Markov trace as a linear functional on the Hecke tower, and the connected-sum rule
 
@@ -194,13 +197,13 @@ local notation "MA" => MonoidAlgebra R (FreeMonoid ℕ)
 
 /-- The word trace, extended linearly to the monoid algebra of words. -/
 noncomputable def phiM : MA →ₗ[R] R :=
-  Finsupp.lsum R fun w => G z h (FreeMonoid.toList w) • LinearMap.id
+  (Finsupp.lsum R fun w => G z h (FreeMonoid.toList w) • LinearMap.id).comp
+    (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
 theorem phiM_of (w : FreeMonoid ℕ) :
     phiM z h (MonoidAlgebra.of R (FreeMonoid ℕ) w) = G z h (FreeMonoid.toList w) := by
-  rw [phiM, MonoidAlgebra.of_apply]
-  erw [Finsupp.lsum_single]
-  simp
+  simp [phiM, MonoidAlgebra.of_apply, MonoidAlgebra.coeffLinearEquiv_apply,
+    MonoidAlgebra.coeff_single, Finsupp.lsum_single]
 
 /-- Equality in every two-sided word context extends to every two-sided context. -/
 theorem phiM_ctx {a b : MA}
@@ -209,26 +212,26 @@ theorem phiM_ctx {a b : MA}
         = phiM z h (MonoidAlgebra.of R _ u * b * MonoidAlgebra.of R _ v))
     (x y : MA) : phiM z h (x * a * y) = phiM z h (x * b * y) := by
   induction x using MonoidAlgebra.induction_on with
-  | hM u =>
+  | of u =>
     induction y using MonoidAlgebra.induction_on with
-    | hM v => exact H u v
-    | hadd y₁ y₂ h₁ h₂ => rw [mul_add, mul_add, map_add, map_add, h₁, h₂]
-    | hsmul r y hy => rw [mul_smul_comm, mul_smul_comm, map_smul, map_smul, hy]
-  | hadd x₁ x₂ h₁ h₂ => rw [add_mul, add_mul, add_mul, add_mul, map_add, map_add, h₁, h₂]
-  | hsmul r x hx => rw [smul_mul_assoc, smul_mul_assoc, smul_mul_assoc, smul_mul_assoc,
+    | of v => exact H u v
+    | add y₁ y₂ h₁ h₂ => rw [mul_add, mul_add, map_add, map_add, h₁, h₂]
+    | smul r y hy => rw [mul_smul_comm, mul_smul_comm, map_smul, map_smul, hy]
+  | add x₁ x₂ h₁ h₂ => rw [add_mul, add_mul, add_mul, add_mul, map_add, map_add, h₁, h₂]
+  | smul r x hx => rw [smul_mul_assoc, smul_mul_assoc, smul_mul_assoc, smul_mul_assoc,
       map_smul, map_smul, hx]
 
 theorem phiM_cyclic (x y : MA) : phiM z h (x * y) = phiM z h (y * x) := by
   induction x using MonoidAlgebra.induction_on with
-  | hM u =>
+  | of u =>
     induction y using MonoidAlgebra.induction_on with
-    | hM v =>
+    | of v =>
       rw [← map_mul, ← map_mul, phiM_of, phiM_of, FreeMonoid.toList_mul, FreeMonoid.toList_mul,
         G_cyclic]
-    | hadd y₁ y₂ h₁ h₂ => rw [mul_add, add_mul, map_add, map_add, h₁, h₂]
-    | hsmul r y hy => rw [mul_smul_comm, smul_mul_assoc, map_smul, map_smul, hy]
-  | hadd x₁ x₂ h₁ h₂ => rw [add_mul, mul_add, map_add, map_add, h₁, h₂]
-  | hsmul r x hx => rw [smul_mul_assoc, mul_smul_comm, map_smul, map_smul, hx]
+    | add y₁ y₂ h₁ h₂ => rw [mul_add, add_mul, map_add, map_add, h₁, h₂]
+    | smul r y hy => rw [mul_smul_comm, smul_mul_assoc, map_smul, map_smul, hy]
+  | add x₁ x₂ h₁ h₂ => rw [add_mul, mul_add, map_add, map_add, h₁, h₂]
+  | smul r x hx => rw [smul_mul_assoc, mul_smul_comm, map_smul, map_smul, hx]
 
 /-- The equivalence of the free algebra with the monoid algebra of words. -/
 noncomputable abbrev eqv : FreeAlgebra R ℕ ≃ₐ[R] MA := FreeAlgebra.equivMonoidAlgebraFreeMonoid

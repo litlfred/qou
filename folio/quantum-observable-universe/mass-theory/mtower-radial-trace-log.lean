@@ -116,11 +116,11 @@ theorem towerSum_unique {q : ℝ} (hq : 1 < q) {G : ℝ → ℝ}
     (fun x hx => by
       have h1 := hG x hx
       have h2 := towerSum_symm_qdiff hq hx
-      simp only; linarith)
+      (try simp only); linarith)
     (by simp [h0, towerSum_zero]) (hc.sub (towerSum_continuousWithinAt hq))
   intro x hx
   have := hD x hx
-  simp only at this; linarith
+  (try simp only at this); linarith
 
 /-- **Item 3 (Verma trace-log), ring-first.** `h · Tr K = 1` and `F(x) · Tr K = Tr ln(1 + xK)`,
 with `Tr K = Σₘ q^{−(2m+1)}` and `Tr ln(1 + xK) = Σₘ ln(1 + x q^{−(2m+1)})`. -/

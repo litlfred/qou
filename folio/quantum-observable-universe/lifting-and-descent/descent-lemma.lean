@@ -233,7 +233,9 @@ map. Multiplicativity: `r φ ψ ℓ = r φ (ℓ r) ψ ℓ` because `φ` commutes
 def descentHom {ℓ : N →ₗ[R] M} {r : M →ₗ[R] N} (hrl : r ∘ₗ ℓ = LinearMap.id) :
     blockEnd ℓ r →ₐ[R] Module.End R N where
   toFun φ := r ∘ₗ (φ : Module.End R M) ∘ₗ ℓ
-  map_one' := by simpa using hrl
+  map_one' := by
+    show r ∘ₗ LinearMap.id ∘ₗ ℓ = LinearMap.id
+    rw [LinearMap.id_comp]; exact hrl
   map_mul' φ ψ := by
     have hφ := (mem_blockEnd.mp φ.2)
     have h : ∀ y, r (ℓ y) = y := fun y => LinearMap.congr_fun hrl y
@@ -508,7 +510,9 @@ def archBlockEnd (ℓ : F →L[𝕜] E) : StarSubalgebra 𝕜 (E →L[𝕜] E) w
 noncomputable def archDescentHom {ℓ : F →L[𝕜] E} (hiso : adjoint ℓ ∘L ℓ = ContinuousLinearMap.id 𝕜 F) :
     archBlockEnd ℓ →⋆ₐ[𝕜] (F →L[𝕜] F) where
   toFun φ := archDescent ℓ φ
-  map_one' := by simpa [archDescent] using hiso
+  map_one' := by
+    show adjoint ℓ ∘L ContinuousLinearMap.id 𝕜 E ∘L ℓ = ContinuousLinearMap.id 𝕜 F
+    rw [ContinuousLinearMap.id_comp]; exact hiso
   map_mul' φ ψ := by
     have hφ : (ℓ ∘L adjoint ℓ) * (φ : E →L[𝕜] E) = φ * (ℓ ∘L adjoint ℓ) := φ.2
     ext x

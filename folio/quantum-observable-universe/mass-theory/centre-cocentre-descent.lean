@@ -125,18 +125,18 @@ theorem desc_mem_center (x : A) : desc h x ∈ Subalgebra.center K A :=
   (Subalgebra.mem_toSubmodule _).1 (desc_mem_centreSub h x)
 
 theorem trans_mem_commSpan (x : A) : trans h x ∈ commSpan K A := by
-  have hsum := Submodule.IsCompl.projection_add_projection_eq_self h x
-  have e : desc h x = Submodule.IsCompl.projection h x := rfl
-  have ht : trans h x = Submodule.IsCompl.projection h.symm x := by
+  have hsum := Submodule.projection_add_projection_eq_self h x
+  have e : desc h x = Submodule.projection _ _ h x := rfl
+  have ht : trans h x = Submodule.projection _ _ h.symm x := by
     simp only [trans, LinearMap.sub_apply, LinearMap.id_apply]
     rw [e]; exact (eq_sub_of_add_eq' hsum).symm
-  rw [ht]; exact (Submodule.linearProjOfIsCompl _ _ h.symm x).2
+  rw [ht]; exact (Submodule.projectionOnto _ _ h.symm x).2
 
 lemma desc_of_centre {z : A} (hz : z ∈ centreSub K A) : desc h z = z := by
-  simp [desc, Submodule.linearProjOfIsCompl_apply_left h ⟨z, hz⟩]
+  simp [desc, Submodule.projectionOnto_apply_left h ⟨z, hz⟩]
 
 lemma desc_of_comm {c : A} (hc : c ∈ commSpan K A) : desc h c = 0 := by
-  simp [desc, Submodule.linearProjOfIsCompl_apply_right' h c hc]
+  simp [desc, Submodule.projectionOnto_apply_of_mem_right h hc]
 
 /-- Uniqueness of the splitting. -/
 theorem decomp_unique {x z c : A} (hz : z ∈ centreSub K A) (hc : c ∈ commSpan K A)

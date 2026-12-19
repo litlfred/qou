@@ -116,7 +116,7 @@ theorem linearIndependent_of_orthogonal_idempotents [DecidableEq ι] [NoZeroSMul
     simp only [smul_mul_assoc, hmul]
     simp
   rw [hg, zero_mul] at h1
-  exact (smul_eq_zero.mp h1.symm).resolve_right (hne j)
+  exact (eq_zero_or_eq_zero_of_smul_eq_zero h1.symm).resolve_right (hne j)
 
 theorem fixed_iff_coeff_symm (φ : A →ₐ[k] A) (e : ι → A) (he : LinearIndependent k e)
     (τ : ι ≃ ι) (hτ : ∀ i, τ (τ i) = i) (hφ : ∀ i, φ (e i) = e (τ i)) (x : ι → k) :
