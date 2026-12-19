@@ -42,7 +42,7 @@ The scored evaluation applies the $T^3$ weight split of the $z = q_0^3/(q_0^2+1)
 
 *Light nuclei (from multi-body Skein).* 
 
-All rows below come from the LO $\rho_K$ assembly using CODATA $m_p, m_n$ inputs. The $\Delta$ column equals the CODATA binding energy by construction. The FULL multi-body unified knot mass formula at $H_{3A}$ remains intractable beyond $A = 1$. Binding-energy predictions require resolving the open $\Delta_\lambda$ research question (see [Recomputed low-isotope mass table](../mass-endomorphism/recomputed-low-isotope-mass-table.md)).
+All rows below come from the LO $\rho_K$ assembly using CODATA $m_p, m_n$ inputs. The $\Delta$ column equals the CODATA binding energy by construction. The FULL multi-body unified knot mass formula at $H_{3A}$ remains intractable beyond $A = 1$. Binding-energy predictions require resolving the open $\Delta_\lambda$ research question (see [Recomputed low-isotope mass table](../observations/recomputed-low-isotope-mass-table.md)).
 
 See [Table 3](#tbl:mass-comparison-table-table3-data).
 
