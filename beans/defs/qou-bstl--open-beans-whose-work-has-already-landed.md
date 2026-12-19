@@ -377,3 +377,15 @@ Precision of the close-condition pass: 4 of 11 merged-PR hits. Still a read queu
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: process/tooling. Verdict: open; process or tooling. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 read queue since 2026-12-03 (Re-home orphan beans thread)
+
+Bodies read, nothing closed.
+- `bean-completion-candidates.py --all --since 2026-12-03` (7708 beans, 1750 open): 4 candidates, 0 stale.
+  - qou-sdx0 is a milestone that one PR does not finish.
+  - qou-wk5c and qou-mbfv are open derivation gaps.
+  - qou-7kxf's commit subject names other work.
+- Close-condition pass: 135 open beans whose tail says close-when / awaiting merge, naming 186 PRs (90 merged).
+  - Only 3 beans have every named PR merged after the bean's last update: qou-odi6, qou-ywyq, qou-w4la.
+  - None closes. qou-odi6 lists its own "Open:" items. qou-ywyq says qou-0fmb and an owner-approved prose edit are still open. qou-w4la is a feature whose remaining §7c slices are open.
+- Precision of both passes this round: 0 of 7. Still a read queue, not a close list.
