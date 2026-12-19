@@ -41,3 +41,12 @@ Still open (why the bean stays open): computing the Wedderburn data `toPrim`, `e
 
 Commit 4346b56fe on `claude/project-thread-byavpu`: `QOU/Core/HeckeWedderburnData.lean`. Seminormal representation of the presented H_{n+1}(q) for every shape (from the proved Hoefsmit relations in SeminormalGeneral); certified reduced words for S_3, S_4 (`decide`); `expand` (x = Σ_v x_v T_v); `toPrim_spec`: the coordinates computed from the normal form are the seminormal diagonal entries (ρ_λ T_w)_{T,T}. Energies E(λ,q) = |d_q(λ) − 1|/[k]_q! (q-hook, balanced q-integers) and Gram diag(w_λ(q, z_D)) (Ocneanu weight, convention D) over ℚ at q = 2. `stable-atom-decidable.lean`: `datum3`, `datum4` with `datum3_coeff`, `datum4_coeff`, evaluated examples. Strangler flags the file as new T3, same owner card.
 Still open: general n (the word certificate is checked by decide only for S_3, S_4; a general proof that redWord ascends is the remaining step), and the proof that the E_T are the primitive idempotents with tr_M(E_T) = w_λ is cited (Ram 1997), not formalised here.
+
+## 2026-12-19 — evaluated facts proved; word certificate for every n (commit 1a20b90c3)
+- `redWord_ok n : RedWordOk n ((n+1)^2)` for every n (each step strips a right descent, which
+  lowers the inversion count; no descent means the identity). `toPrim_spec_general` gives the
+  coordinate formula for every n.
+- `gram3_trace`, `gram4_trace` (`decide +kernel`): Gram diagonal sums to 1. `sum_weights`:
+  Σ_{|ν|=n} f^ν w_ν(2, z) = 1 for every n and z (from `sum_dim_ocneanuWeight_eq_one`).
+- `ocneanuQ_zD_three_rows`, `w111`, `w211`, `w1111`: three-row weights vanish at z_D.
+- Standard axioms only. Strangler: still the same two T3 files (owner card pending), nothing new.
