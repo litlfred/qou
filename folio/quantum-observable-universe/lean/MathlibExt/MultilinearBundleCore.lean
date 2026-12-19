@@ -46,7 +46,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 evaluated on the diagonal. -/
 theorem contDiff_compContinuousLinearMapL_diag {n : WithTop ℕ∞} :
     ContDiff 𝕜 n (fun g : E →L[𝕜] E ↦
-      ContinuousMultilinearMap.compContinuousLinearMapL (G := G) (fun _ : k ↦ g)) := by
+      ContinuousMultilinearMap.compContinuousLinearMapL (F := G) (fun _ : k ↦ g)) := by
   have h := (ContinuousMultilinearMap.contDiff (n := n) (𝕜 := 𝕜) (E := fun _ : k ↦ E →L[𝕜] E)
     (F := ContinuousMultilinearMap 𝕜 (fun _ : k ↦ E) G →L[𝕜]
       ContinuousMultilinearMap 𝕜 (fun _ : k ↦ E) G)
