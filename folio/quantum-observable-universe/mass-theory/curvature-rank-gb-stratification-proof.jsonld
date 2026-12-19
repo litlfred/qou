@@ -16,7 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-curvature-rank-gb-stratification"
   ],
-  "proofSketch": true,
   "text": "curvature-rank-gb-stratification-proof.md",
   "provenance": "authored"
 }

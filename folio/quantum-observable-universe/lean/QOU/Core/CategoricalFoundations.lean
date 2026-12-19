@@ -1,6 +1,6 @@
 import QOU.Core.Basic
 import QOU.Core.Glossary
-import QOU.Core.VacuumAlgebra
+import MathlibExt.VacuumAlgebra
 import Mathlib.CategoryTheory.Monoidal.Category
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 import BraidKnotOctonion.KeystoneBalancedRibbon
@@ -539,8 +539,8 @@ structure QuantumObservableUniverse (R : Type w) [CommRing R]
       transcribed coform, is left and right Noetherian. Since `R` is its degree-zero quotient,
       this forces `R` Noetherian. -/
   vacuumNoetherian :
-    VacuumAlgebra.IsNoetherianAlg
-      (VacuumAlgebra.Vac R (VacuumAlgebra.transcribedCoform fibreFunctor coform))
+    MathlibExt.VacuumAlgebra.IsNoetherianAlg
+      (MathlibExt.VacuumAlgebra.Vac R (MathlibExt.VacuumAlgebra.transcribedCoform fibreFunctor coform))
 
 /-! ### What the iso reading of condition (iii) buys
 

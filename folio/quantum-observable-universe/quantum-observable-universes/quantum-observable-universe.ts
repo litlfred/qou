@@ -31,7 +31,7 @@ export default definition({
       kind: "status",
       date: "2026-12-18",
       body:
-        "Owner card 2026-12-18 19:15Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVgt5SYUNVkcCMy5xD3RusK, option 'Vacuum algebra Vac(V)'): T(V)/(η) is called the vacuum algebra, since 'vacuum ring' already names End(𝟙). The Lean structure QuantumObservableUniverse now carries condition 3(b) as the fields coform, coform_snake_left, coform_snake_right and vacuumNoetherian (QOU.Core.VacuumAlgebra); both witnesses (ℤ/2 and q-faithful) satisfy it over a Noetherian R, where the transcribed vacuum algebra is R[x, y].",
+        "Owner card 2026-12-18 19:15Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVgt5SYUNVkcCMy5xD3RusK, option 'Vacuum algebra Vac(V)'): T(V)/(η) is called the vacuum algebra, since 'vacuum ring' already names End(𝟙). The Lean structure QuantumObservableUniverse now carries condition 3(b) as the fields coform, coform_snake_left, coform_snake_right and vacuumNoetherian (MathlibExt.VacuumAlgebra); both witnesses (ℤ/2 and q-faithful) satisfy it over a Noetherian R, where the transcribed vacuum algebra is R[x, y].",
     },
     {
       kind: "note",

@@ -3,7 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Core.CategoricalFoundations
-import QOU.Core.VacuumAlgebra
+import MathlibExt.VacuumAlgebra
 import QOU.Core.FreeFinRigid
 import Mathlib.CategoryTheory.Monoidal.Linear
 import Mathlib.Tactic.Abel
@@ -2415,8 +2415,8 @@ lemma coformVC_snake_right (u : Rˣ) :
 
 /-- The transcribed coform is the determinant coform of `R²`. -/
 lemma transcribedCoformC_eq (u : Rˣ) :
-    QOU.VacuumAlgebra.transcribedCoform (CartanCat.fibreFunctorC R u) (coformVC (R := R) u) =
-      QOU.VacuumAlgebra.detCoform R := by
+    MathlibExt.VacuumAlgebra.transcribedCoform (CartanCat.fibreFunctorC R u) (coformVC (R := R) u) =
+      MathlibExt.VacuumAlgebra.detCoform R := by
   change coformVL (R := R) (1 : R) = _
   rw [coformVL_apply, one_smul]
   rfl
@@ -2464,10 +2464,10 @@ noncomputable def qFaithfulQOU (R : Type w) [CommRing R] [IsNoetherianRing R] (q
     coform_snake_left := coformVC_snake_left u
     coform_snake_right := coformVC_snake_right u
     vacuumNoetherian := by
-      change QOU.VacuumAlgebra.IsNoetherianAlg (QOU.VacuumAlgebra.Vac R
-        (QOU.VacuumAlgebra.transcribedCoform (CartanCat.fibreFunctorC R u) (coformVC (R := R) u)))
+      change MathlibExt.VacuumAlgebra.IsNoetherianAlg (MathlibExt.VacuumAlgebra.Vac R
+        (MathlibExt.VacuumAlgebra.transcribedCoform (CartanCat.fibreFunctorC R u) (coformVC (R := R) u)))
       rw [transcribedCoformC_eq]
-      exact QOU.VacuumAlgebra.isNoetherianAlg_det R }
+      exact MathlibExt.VacuumAlgebra.isNoetherianAlg_det R }
 
 /-- **Companion `SemisimpleBlockData` on `qFaithfulQOU` (`qou-ig2d`, `0 sorry`):**
 Discharges the single simple matrix block `A = End(U) ≅ M₂(R)` with Frobenius weight `4`
