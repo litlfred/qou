@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-08T14:30:09.584166+00:00",
-  "commitSha": "7b3b3c30d684204a0b34895d40a5f487c9518911",
+  "computedAt": "2026-12-16T21:42:16.231527+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "ew_cleared_fixed_point_cubic_vanishes",
@@ -158,15 +158,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 23200,
+  "durationMs": 14483,
   "computation": "fcc-gamow-teller-halflife-selection-probe",
   "scriptFile": "fcc_gamow_teller_halflife_selection_probe.py",
   "scriptHash": "19145cf73fdd",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "3414d5133c9333a0676ca6949bfbe92f1cea64fd",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 110,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 50,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -325,7 +325,7 @@
         "S_MJ_fraction": "1/12",
         "Q_beta_endpoint_MeV": "0.5459674",
         "B_eff": "0.13114825724397559014549748491688841093357970639932",
-        "phase_space_integral": "0.000087847624701798510441098244466631549370420766258715",
+        "phase_space_integral": "0.000087847624701798510441098244466631549370420766258716",
         "t_half_pred_s": "540481330.02763425267410034953018861968682524266778",
         "t_half_exp_s": "908500000.0",
         "t_half_exp_unc_s": "900000.0",
@@ -348,7 +348,7 @@
         "Q_beta_endpoint_MeV": "0.5139715",
         "B_eff": "0.032787064310993897536374371229222102733394926599829",
         "phase_space_integral": "0.00018277517969871111727585733965791140018257078539094",
-        "t_half_pred_s": "1039090780.6380087462619032028643549343303727598737",
+        "t_half_pred_s": "1039090780.6380087462619032028643549343303727598738",
         "t_half_exp_s": "949000000.0",
         "t_half_exp_unc_s": "900000.0",
         "rel_err": "0.094932329439419121456",

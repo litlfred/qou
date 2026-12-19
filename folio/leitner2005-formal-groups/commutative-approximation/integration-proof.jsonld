@@ -21,6 +21,8 @@
   "cites": [
     "references/leitner2005"
   ],
+  "proofSketch": true,
+  "leanVerified": true,
   "text": "integration-proof.md",
   "provenance": "authored"
 }

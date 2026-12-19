@@ -99,7 +99,7 @@ class MultiLinkJonesAtOne : Type where
   c6_candidate : ℝ
 
 -- Ref: [leitner2026] rem:multi-link-jones-q1-extension
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2
 -- Ref: [habiro2000] Habiro, "On the colored Jones polynomial of some simple links," RIMS Kokyuroku 1172 (2000)
 /-- **Probe-derived default candidate**: `c_5 = -J_Borromean = +8`
     (sign-flipped Borromean Jones), `c_6 = J_Hopf · J_Borromean = 16`

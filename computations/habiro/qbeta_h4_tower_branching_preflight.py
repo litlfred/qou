@@ -63,7 +63,11 @@ from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
-Q = mp.mpf("1.1099785955573347198997632204832250266562084087801536866079811461")
+# q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+# QOU_Q0_ANCHOR=muon still selects the muon pin. It was the retired muon pin A
+# typed as a literal (beans qou-1c4y, qou-9ugp).
+from q_parameter import q_at  # noqa: E402
+Q = q_at(mp.mp.dps)
 
 
 def partitions_of(n: int) -> list[tuple[int, ...]]:

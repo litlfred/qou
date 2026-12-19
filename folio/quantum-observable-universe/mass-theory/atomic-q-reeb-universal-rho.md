@@ -1,4 +1,4 @@
-**Conjecture (universal normalisation of the $q$-Reeb phase).** For rotation blocks $\lambda$ (those with $|\chi_\lambda/\dim_\lambda| \le 1$) write the $q$-Reeb phase of a braid as
+For rotation blocks $\lambda$ (those with $|\chi_\lambda/\dim_\lambda| \le 1$) write the $q$-Reeb phase of a braid as
 $$
   \theta_\lambda = \arccos\left(\frac{\chi_\lambda}{\dim_\lambda}\right),
 $$

@@ -1,12 +1,12 @@
 For statement (1), defining $\mathbf{C}_\tau$ with $\mathrm{Ob}(\mathbf{C}_\tau) = \mathrm{Ob}(\mathbf{C})$ and $\mathrm{Hom}_{\mathbf{C}_\tau}(X, Y) = \{\,\tau(f) \mid f \in \mathrm{Hom}_{\mathbf{C}}(X, Y)\,\} \subseteq \mathrm{Hom}_R(\tau(X), \tau(Y))$ makes $\pi_\tau(f) = \tau(f)$ full by surjectivity onto its image and $\bar{\tau}$ faithful by subtype inclusion, with $\bar{\tau} \circ \pi_\tau = \tau$. If $F \colon \mathbf{C} \to \mathcal{E}$ is braided into a symmetric monoidal category $\mathcal{E}$ via coherence isomorphisms $\mu_{X,Y} \colon F(X) \otimes F(Y) \xrightarrow{\sim} F(X \otimes Y)$, then $\mu_{Y,X} \circ \beta^{\mathcal{E}}_{F(X),F(Y)} = F(\beta_{X,Y}) \circ \mu_{X,Y}$ and $\beta^{\mathcal{E}}_{F(Y),F(X)} \circ \beta^{\mathcal{E}}_{F(X),F(Y)} = \mathrm{id}$, whence $F(\beta_{Y,X} \circ \beta_{X,Y}) \circ \mu_{X,Y} = \mu_{X,Y}$. Cancelling the isomorphism $\mu_{X,Y}$ and invoking faithfulness of $F$ gives $\beta_{Y,X} \circ \beta_{X,Y} = \mathrm{id}_{X \otimes Y}$.
 
-For statement (2), naturality of the frame coaction $\delta \colon \mathrm{Id}_{\mathbf{C}} \Rightarrow A \otimes \mathrm{Id}_{\mathbf{C}}$ gives $(\mathrm{id}_A \otimes f) \circ \delta_X = \delta_Y \circ f$ for every morphism $f \colon X \to Y$ in $\mathbf{C}$. Whiskering on the left with $A$, applying naturality of $\alpha_{A,A,-}^{-1}$, exchanging $(\mathrm{ev}_A \otimes \mathrm{id})$ past $f$, and applying naturality of the left unitor $\lambda$ yields $f \circ \triangleright_X = \triangleright_Y \circ (\mathrm{id}_A \otimes f)$. Applying $\tau$ and using naturality of the monoidal coherence map $\mu_{A,-} \colon \tau(A) \otimes_R \tau(-) \to \tau(A \otimes -)$ gives
+For statement (2), naturality of the frame coaction $\delta \colon \mathrm{Id}_{\mathbf{C}} \Rightarrow A \otimes \mathrm{Id}_{\mathbf{C}}$ gives $(\mathrm{id}_A \otimes f) \circ \delta_X = \delta_Y \circ f$ for every morphism $f \colon X \to Y$ in $\mathbf{C}$. Tensoring on the left with $\mathrm{id}_A$, applying naturality of $\alpha_{A,A,-}^{-1}$, exchanging $(\mathrm{ev}_A \otimes \mathrm{id})$ past $f$, and applying naturality of the left unitor $\lambda$ yields $f \circ \mathrm{act}_X = \mathrm{act}_Y \circ (\mathrm{id}_A \otimes f)$. Applying $\tau$ and using naturality of the monoidal coherence map $\mu_{A,-} \colon \tau(A) \otimes_R \tau(-) \to \tau(A \otimes -)$ gives
 $$
-  \tau(f) \circ \tau(\triangleright_X) \circ \mu_{A,X}
+  \tau(f) \circ \tau(\mathrm{act}_X) \circ \mu_{A,X}
   \;=\;
-  \tau(\triangleright_Y) \circ \tau(\mathrm{id}_A \otimes f) \circ \mu_{A,X}
+  \tau(\mathrm{act}_Y) \circ \tau(\mathrm{id}_A \otimes f) \circ \mu_{A,X}
   \;=\;
-  \tau(\triangleright_Y) \circ \mu_{A,Y} \circ (\mathrm{id}_{\tau(A)} \otimes \tau(f)).
+  \tau(\mathrm{act}_Y) \circ \mu_{A,Y} \circ (\mathrm{id}_{\tau(A)} \otimes \tau(f)).
 $$
 Evaluating at $a \otimes x \in \tau(A) \otimes_R \tau(X)$ shows that $\Phi_{\mathrm{end}}(a)_X$ commutes with $\tau(f)$, while $R$-linearity in $a$ follows from $R$-bilinearity of the tensor product. For the dual matrix-coefficient family, intertwining $(\mathrm{id}_{\tau(A)} \otimes \tau(f)) \circ \tau(\delta_X) = \tau(\delta_Y) \circ \tau(f)$ implies, for every $\psi \in \tau(Y)^{\vee}$ and $x \in \tau(X)$,
 $$

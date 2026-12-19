@@ -201,3 +201,19 @@ non-identification field keeps the row Conditional. Counts: Conditional 70, Iden
 The SKOS concept `estimate-status/identification` still has to be added to the
 folio-assistant-sci scheme (`glossary/estimate-status.glossary.json`); this session cannot
 reach that repository.
+
+## 8. Merge with main (2026-12-19)
+
+Main gained its own Identification status on 2026-12-15 (owner card "New kind, ident: labels", issue #15018). Under that rule the status is assigned by the producer to a Conditional row whose every named hypothesis is an `ident:` block, and it is never written by hand in `ROWS`. That ruling is later than the 2026-12-13 card that made `g_a_zero` Identification, so this branch now follows it:
+
+- `g_a_zero` is written Conditional again. Its gloss keeps the identification fields. It moves to Identification once those fields are their own `ident:` block, separate from the coefficient-4 choice in `conj:weak-axial-cabibbo-cayley`, which `v_ud_cayley` shares. No number moves.
+- This branch's own Identification definition (status docstring, glossary term, template paragraph) is dropped in favour of main's.
+- `m_mu_type_b` follows main (Selected, by inheritance from the fitted proton constant 12).
+- `m_tau_over_m_e` stays Conditional, now on Koide K-b alone: the owner card of 2026-12-13 14:02Z made K-a a term definition and kept the row Conditional on K-b. Main still showed this row as Derived.
+
+After PR #14165 (merged 2026-12-18):
+
+- The four Tait rows (`bbn_mass5_gap`, `bbn_mass8_gap`, `fusion_li6_sign`, `fusion_12rxn_signs`) cite `ToricConicOpt.TaitCapBound.card_le_nTait`. The bond bound follows from the port identification; the one open item is the saturation choice, that the ground state attains the cap. Attainment itself is proved for A = 4, 5, 6, 8, 12.
+- `deconfinement_thresholds` cites `QOU.Observations.DeconfinementRootOrderFromHSq`. The ordering q_D < q_N is proved from h² = x and x_D < x_N; the one open item is the comparison q₀ < q_D.
+
+Counts after the merge: Calibration 3, Derived 0, Selected 11, Conditional 66, Identification 1 (`v_weak`), Unclassified 8.

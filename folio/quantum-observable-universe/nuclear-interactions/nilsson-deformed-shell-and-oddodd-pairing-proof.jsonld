@@ -22,6 +22,7 @@
     "papers/quantum-observable-universe/blocks/prop-demand-stability"
   ],
   "leanRef": "qou:QOU.Nuclear.NilssonDeformedShellAndOddOddPairing.nilsson_oddodd_and_translead_cliff_package",
+  "leanVerified": true,
   "text": "nilsson-deformed-shell-and-oddodd-pairing-proof.md",
   "provenance": "authored"
 }

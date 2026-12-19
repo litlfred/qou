@@ -1,4 +1,11 @@
 """Pre-registered in PREREGISTRATION-holonomy-complex-geometry.md. Exact sympy; mpmath at the pin."""
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json, sympy as sp
 from mpmath import mp, mpf, mpc, sqrt as msqrt, acos, log as mlog, pi as mpi
 mp.dps = 30
@@ -41,5 +48,5 @@ res["pin"] = {"c1": mp.nstr(c1n, 25), "elliptic": bool(abs(c1n) < 2),
 eps = sp.symbols('eps')
 th_series = sp.series(2*sp.asin((h**2*sp.sqrt(br3)/2).subs(q, 1+eps)), eps, 0, 4)
 res["G4_theta_series_q=1+eps"] = str(th_series)
-out = json.dumps(res, indent=2); print(out)
+out = json.dumps(res, indent=2, default=_mpf_strict_json_default); print(out)
 open(__file__.replace('.py', '.out.json'), 'w').write(out + "\n")

@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "buttiker1986",
+  "type": "article-journal",
+  "title": "Four-terminal phase-coherent conductance",
+  "author": [
+    {
+      "family": "Büttiker",
+      "given": "Markus"
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "57",
+  "page": "1761-1764",
+  "issued": {
+    "date-parts": [
+      [
+        1986
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevLett.57.1761",
+  "note": "Cited for the incoherent series composition of transmissions (rem:incoherent-transmission-premise). Not ingested in library/; bibliographic details not yet checked against the source."
+}

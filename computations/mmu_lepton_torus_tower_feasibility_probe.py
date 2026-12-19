@@ -45,6 +45,7 @@ a free parameter.
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -55,20 +56,21 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "substrate"))
 
 from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from codata_constants import M_MU_MEV_VALIDATION  # noqa: E402 (codata sweep)
+from codata_constants import M_E_MEV as _M_E_REG, M_MU_MEV_VALIDATION  # noqa: E402 (codata sweep)
 
 # CODATA 2022 anchors (comparison targets only; never fit inputs)
-M_E_MEV = "0.51099895069"        # CAL-1 anchor, q_0-independent
+M_E_MEV = str(_M_E_REG)          # CAL-1 anchor, q_0-independent
 M_MU_MEV = str(M_MU_MEV_VALIDATION)  # comparison target only (codata_constants registry)
 M_MU_OVER_M_E = "206.7682830"    # CODATA ratio (comparison only)  # noqa: P31 — comparison-only ratio string (= experimental_constants.MU_OVER_E)
 
 
 def vol_4_1(dps: int) -> "mp.mpf":
     """Vol(4_1) = 2·Cl₂(π/3) (Clausen). SnapPy ≈ 2.029883212819307250..."""
-    mp.mp.dps = dps + 5
-    return 2 * mp.clsin(2, mp.pi / 3)
+    with mp.workdps(dps + 5):
+        return +mp.mpf(2 * mp.clsin(2, mp.pi / 3))
 
 
 def hbar_q(q):
@@ -82,9 +84,8 @@ def m_mu_over_m_e_pred(q, dps: int):
 
 
 def main() -> int:
-    DPS = 60
+    DPS = 85
     set_compute_dps(DPS)
-    mp.mp.dps = DPS + 10
 
     q0 = mp.mpf(Q_50_DIGIT_STR)
     m_e = mp.mpf(M_E_MEV)
@@ -146,7 +147,8 @@ def main() -> int:
     # ── [3] Sensitivity lever (q_0 amplification) ────────────────
     hq = hbar_q(q0)
     sensitivity = -2 / (hq * q0 ** 2)        # ∂ln(m_μ)/∂q
-    dq0_ppb = mp.mpf("-11.6118085259")       # from #1556 tension audit
+    _tens_wit = json.loads((HERE / "mu-substrate-tension-audit-100dps.witness.json").read_text(encoding="utf-8"))
+    dq0_ppb = mp.mpf(str(_tens_wit["data"]["delta_q0_canonical_minus_mu_anchored"]["delta_q0_ppb"]))  # from #1556 tension audit
     amplification = abs(sensitivity * q0)    # |∂ln m_μ / ∂ln q|
     print(f"\n[3] Sensitivity lever")
     print(f"    ℏ_q                    = {mp.nstr(hq, 15)}")

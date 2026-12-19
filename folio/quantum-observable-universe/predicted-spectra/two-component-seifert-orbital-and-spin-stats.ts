@@ -30,7 +30,6 @@ export default theorem({
   },
   uses: [
     "def:electron-knot",
-    "conj:orbital-space-normal-bundle",
     "prop:fermion-boson-knot-link",
     "prop:torus-hopf-stability",
     "rem:electron-shells-hopf",

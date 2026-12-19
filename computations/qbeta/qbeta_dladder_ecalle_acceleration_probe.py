@@ -288,10 +288,11 @@ def gate_to_json(g):
 
 # ---------------------------------------------------------------------------
 def load_q0():
-    """Substrate q₀ from the canonical 50-digit pinning witness — the same
-    source the D-ladder generator itself reads."""
-    w = json.load(open(_pb.witness_path("q-pinning-50-digit.witness.json", HERE)))
-    return mp.mpf(w["derived_50_digit"]["q"])
+    """Substrate q₀: the proton pin (owner ruling 2026-11-28), read through
+    q_parameter so QOU_Q0_ANCHOR=muon still selects muon (bean qou-1c4y). It
+    read the muon anchor's definition, q-pinning-50-digit.witness.json."""
+    from q_parameter import q_at  # noqa: E402
+    return q_at(mp.mp.dps)
 
 
 def main() -> int:

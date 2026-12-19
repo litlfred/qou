@@ -2,7 +2,7 @@ All three facts come from two simple shapes: the matrix is triangular, and the c
 
 *Item 1.* Every entry of $V$ below the diagonal is $0$, so $V$ is upper triangular and its determinant is the product of the diagonal entries, $(-1)^{2g} = 1$. The same argument gives $\det V = (-1)^m$ for the $m \times m$ matrix of this shape and every $m$; the knot case is $m = 2g$ even.
 
-*Item 2.* We show $(X + 1)\,D_m = X^{m+1} + (-1)^m$ for every $m$, by strong induction. For $m = 0$ both sides are $X + 1$, and for $m = 1$ both are $X^2 - 1$. For $m + 2$, multiply the recurrence by $X + 1$ and substitute the two earlier cases:
+*Item 2.* The identity $(X + 1)\,D_m = X^{m+1} + (-1)^m$ holds for every $m$, by strong induction. For $m = 0$ both sides are $X + 1$, and for $m = 1$ both are $X^2 - 1$. For $m + 2$, multiply the recurrence by $X + 1$ and substitute the two earlier cases:
 
 $$
   (X + 1)\,D_{m+2} = (X - 1)\bigl(X^{m+2} + (-1)^{m+1}\bigr) + X\bigl(X^{m+1} + (-1)^m\bigr) = X^{m+3} + (-1)^{m+2},

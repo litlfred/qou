@@ -11,13 +11,13 @@ $$
 - *$p_n^{(i)} p_m^{(j)} = 0$ when $(n, i) \neq (m, j)$,*
 - *$\sum_{i} p_n^{(i)} \cdot \mathrm{id}_{G^{(n)}} = \mathrm{id}_{G^{(n)}}$.*
 
-### Structural justification
+**Structural justification**
 
 Three free consequences follow if discharged:
 1. **Explicit Goncharov-period witnesses.** Each projection $p_n^{(i)} \cdot \mathrm{Li}_n^q(z)$ under $\tau_{\mathrm{arch}}$ generates a specific element of $\mathcal{P}_n / \mathcal{P}_{n-1}$.
 2. **Graded Mikusiński localisation.** The field-of-fractions tower $\mathcal{M}_q^{(n)}$ inherits a graded Baer-* structure.
 3. **Bar-involution-equivariant period theory.** Self-adjoint $p_n^{(i)}$ generate real periods; bar-swapped pairs generate chirality-twisted periods.
 
-### Reduction to known structure
+**Reduction to known structure**
 
 At depth 0: Baer-* is trivial, $G^{(0)}$ is a field. At depth 1: corresponds to the linear independence of logarithms of multiplicatively independent algebraics (Baker). At depth 2: reduces to the Hecke algebra Baer-* result ([Iwahori--Hecke algebra $H_n(q)$ is a Baer-*-ring at generic $q$](#prop:hecke-baer-star-generic)). At depth $\geq 3$: open.

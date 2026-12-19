@@ -79,7 +79,6 @@ theorem sum_partition_content_rat (n : ℕ) :
     ∑ p : Nat.Partition n,
         ((sumSqContents (toList p) : ℤ) : ℚ) * ((dimHLF (toList p) : ℕ) : ℚ) ^ 2
       = (n.factorial : ℚ) * (n.choose 2 : ℚ) := by
-  classical
   rw [← sum_index_content n, ← Equiv.sum_comp (SpechtClassification.partitionEquivYoungIndex n)
     (fun i => ((JucysMurphy.contentSqSum i.diagram : ℤ) : ℚ) * ((numSYT i.diagram : ℕ) : ℚ) ^ 2)]
   refine Finset.sum_congr rfl fun p _ => ?_
@@ -124,7 +123,6 @@ def plancherelSnDataGeneral (n : ℕ) : PlancherelSnData n where
   parts_sz := fun l hl => (mem_partitionsOf.mp (List.mem_toFinset.mp hl)).2.2
   dim := dimHLF
   sum_dim_sq := by
-    classical
     have hN : ∑ l ∈ (partitionsOf n).toFinset, (dimHLF l) ^ 2 = n.factorial := by
       rw [List.sum_toFinset _ (partitionsOf_nodup n)]
       exact sum_map_dimHLF_sq n
@@ -132,7 +130,6 @@ def plancherelSnDataGeneral (n : ℕ) : PlancherelSnData n where
         = ((∑ l ∈ (partitionsOf n).toFinset, (dimHLF l) ^ 2 : ℕ) : ℤ) := by push_cast; rfl
       _ = (n.factorial : ℤ) := by rw [hN]
   two_sum_dim_sq_content := by
-    classical
     have hsum : ∑ l ∈ (partitionsOf n).toFinset, (dimHLF l : ℤ) ^ 2 * sumSqContents l
         = (n.factorial : ℤ) * (n.choose 2 : ℤ) := by
       rw [List.sum_toFinset _ (partitionsOf_nodup n), ← sum_map_content n]

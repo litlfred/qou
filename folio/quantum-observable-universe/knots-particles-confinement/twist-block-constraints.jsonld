@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-twist-block-constraints",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:twist-block-constraints",
+  "kind": "proposition",
+  "title": "The confinement constraints are twist–trace inequalities",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-live-blocks-audible",
+    "papers/quantum-observable-universe/blocks/prop-full-twist-twists",
+    "papers/quantum-observable-universe/blocks/prop-photons-cannot-hear-tl-kernel",
+    "papers/quantum-observable-universe/blocks/prop-gamma-gamma-endpoint-selection",
+    "papers/quantum-observable-universe/blocks/def-confined-particle"
+  ],
+  "cites": [
+    "references/wenzl1988"
+  ],
+  "tags": [
+    "confinement",
+    "ilp",
+    "full-twist",
+    "ribbon",
+    "markov-trace",
+    "wedderburn-blocks",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.TwistBlockConstraints.twist_trace_constraint",
+  "text": "twist-block-constraints.md",
+  "provenance": "authored"
+}

@@ -22,13 +22,13 @@ msgstr "量子宇宙"
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr "引言"
+msgid "Introduction and rigid monoidal categories"
+msgstr "引言与刚性幺半范畴"
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
-msgid "Preliminary: rigid monoidal categories"
-msgstr "预备：刚性幺半范畴"
+msgid "Closed diagrams, traces and observers"
+msgstr "闭合图、迹与观测者"
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
@@ -49,3 +49,25 @@ msgstr "QU 公理的推论"
 msgctxt "title"
 msgid "Structures on a Quantum Universe"
 msgstr "量子宇宙上的结构"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Задачи: the structures of a quantum universe on $\\mathrm{SU}(2)$"
+msgstr "Задачи: $\\mathrm{SU}(2)$ 上量子宇宙的结构"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Notes et remarques: the axioms and Tannaka--Krein duality"
+msgstr "Notes et remarques: 公理体系与 Tannaka–Krein 对偶"
+
+#~ msgctxt "title"
+#~ msgid "The aether parameter"
+#~ msgstr "以太参数"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "引言"
+
+#~ msgctxt "title"
+#~ msgid "Preliminary: rigid monoidal categories"
+#~ msgstr "预备：刚性幺半范畴"

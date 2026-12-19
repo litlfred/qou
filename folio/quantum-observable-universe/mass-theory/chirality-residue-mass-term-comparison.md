@@ -1,4 +1,4 @@
-For the atomic :refterm[isotopes]{#isotope-knot} and $\mathcal{T}=1$ (total
+For the atomic :refterm[isotopes]{#isotope-word} and $\mathcal{T}=1$ (total
 mass), the $q$-deformed Wedderburn-weighted character contribution of the
 chirality cells, converted to an energy by $\alpha=m_e\cdot 8G$, compares
 with the measured nuclear binding energy $B_\mathrm{nucl}$ as follows.

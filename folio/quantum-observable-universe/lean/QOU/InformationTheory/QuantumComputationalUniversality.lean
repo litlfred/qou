@@ -14,11 +14,13 @@ carrier.
 
 ## What is axiomatised
 
-The conjecture's core (claims 1–2 of the block) is **quantum computational
-universality via descent to roots of unity** (Freedman–Kitaev–Larsen–Wang): at a
-root of unity `q_k = e^{2πi/(k+2)}` the braiding representation
-`ρ_{q_k} : B_n → End(V^{⊗n})` is **dense** in `SU(2^n)`, and the approximation is
-**efficient** (crossing budget polynomial in the gate count, polylog in `1/ε`).
+The conjecture's core is **quantum computational universality via descent to
+roots of unity** (Freedman–Kitaev–Larsen–Wang): at an admissible root of unity
+`q_r` (`q_r^2 = e^{2πi/r}`, `r ≥ 5, r ≠ 6, 10`) the braiding representation on an
+irreducible Jones–Wenzl summand `W_λ` (`prop:flw-jones-wenzl-density`) is **dense**
+in `SU(W_λ)` (never `SU(2^n)` on the full tensor power `V^{⊗n}`, which commutes
+with `U_q(sl_2)`), and the QOU lift/descent bridge realizes efficient compilation
+(crossing budget polynomial in the gate count, polylog in `1/ε`).
 
 The class encodes exactly these two properties as Prop fields:
 
@@ -56,17 +58,18 @@ set_option linter.dupNamespace false
 namespace QOU.QuantumComputationalUniversality
 
 /-- **Quantum computational universality** at a root of unity (content-bearing
-    §3b-tax primary conjecture carrier). `U` is the target unitary group
-    `SU(2^n)` (a metric space under the operator-norm distance).
+    §3b-tax primary conjecture carrier). `U` is the target special unitary group
+    `SU(W_λ)` on an irreducible Jones–Wenzl summand `W_λ` (a metric space under
+    the operator-norm distance; see `prop:flw-jones-wenzl-density`).
 
     -- @conjecture: primary -/
 class QuantumComputationalUniversality (U : Type*) [MetricSpace U] where
-  /-- The unitaries reachable by finite braid words at the root of unity `q_k` —
-      the image of the braiding representation `ρ_{q_k}`. -/
+  /-- The unitaries reachable by finite braid words at the root of unity `q_r` —
+      the image of the braiding representation on the irreducible summand `W_λ`. -/
   reachable : U → Prop
-  /-- **Quantum universality (density in `SU(2^n)`).** Every target unitary `g`
-      is approximated to arbitrary precision `ε > 0` by a reachable one: the FKLW
-      density of the braid-group image at the root of unity. -/
+  /-- **Quantum universality (density in `SU(W_λ)`).** Every target unitary `g`
+      on the irreducible Jones–Wenzl summand is approximated to arbitrary
+      precision `ε > 0` by a reachable braid operator. -/
   dense : ∀ (g : U) (ε : ℝ), 0 < ε → ∃ h, reachable h ∧ dist g h < ε
   /-- Crossing budget for an `ε`-approximation. -/
   cost : ℝ → ℕ

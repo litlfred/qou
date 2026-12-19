@@ -240,7 +240,8 @@ statement block:
 | Content type | Where it goes | Naming convention |
 |---|---|---|
 | Physical interpretation | `rem:<label>-physical` | `interprets: "prop:original"` |
-| Proof sketch / strategy | `rem:<label>-proof-strategy` | `interprets: "thm:original"` |
+| Proof sketch | a proof block `prf:<label>-sketch` with `sketch: true` (renders "Proof (sketch)"; owner 2026-12-18) | `of: "thm:original"`, listed in `proofs[]` |
+| Proof strategy (motivation, not an argument) | `rem:<label>-proof-strategy` | `interprets: "thm:original"` |
 | Testable predictions | `rem:<label>-prediction` | `interprets: "prop:original"` |
 | Classical-limit discussion | `rem:<label>-classical-limit` | `interprets: "prop:original"` |
 | Comparison tables | `rem:<label>-comparison` | `interprets: "prop:original"` |

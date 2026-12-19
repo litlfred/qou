@@ -48,10 +48,11 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from mpmath import mp, mpf, mpc, exp, pi, sqrt, fabs  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
 
-set_compute_dps()
-Q0 = mpf("1.1099785955541805")
+set_compute_dps(85)
+Q0 = q_at(85)
 F_GEOM = -1                       # Σ(2,3,5) = −1 surgery on the left trefoil (corpus)
 ORBIFOLD_EULER = mpf(-1) / 30     # e = −1/30
 
@@ -112,9 +113,9 @@ def run():
     q0_amp_residual = {}
     for l in PARTS5:
         c = content_sum(l)
-        q0_amp_residual[str(l)] = float(Q0 ** (F_GEOM * c))  # q0^{f·c}, the #3701 residual
+        q0_amp_residual[str(l)] = fmt(Q0 ** (F_GEOM * c))  # q0^{f·c}, the #3701 residual
     return {
-        "f_geom": F_GEOM, "orbifold_euler": float(ORBIFOLD_EULER), "N_root_of_unity": N,
+        "f_geom": F_GEOM, "orbifold_euler": fmt(ORBIFOLD_EULER), "N_root_of_unity": N,
         "theta_is_phase_all_blocks": all(theta_phase_ok),
         "dq_real_on_circle_all_blocks": all(dq_real_on_circle_ok),
         "fibre_probability_framing_free_all_blocks": all(prob_framing_free_ok),
@@ -125,7 +126,7 @@ def run():
 def report(res):
     print("# Keystone geometric W_λ — the framing θ_λ^f is a PURE PHASE (observable framing-free) — no fit\n")
     print(f"Seifert framing f = {res['f_geom']} (Σ(2,3,5) = −1 surgery on the left trefoil); "
-          f"orbifold Euler e = {res['orbifold_euler']:.6f} ≠ 0.\n")
+          f"orbifold Euler e = {float(mpf(res['orbifold_euler'])):.6f} ≠ 0.\n")
     print(f"At a fibre root of unity ζ = e^{{2πi/{res['N_root_of_unity']}}}:")
     print(f"- θ_λ(ζ) = ζ^{{c(λ)}} is a PURE PHASE (|θ|=1) for every block: "
           f"{res['theta_is_phase_all_blocks']}.")
@@ -141,7 +142,7 @@ def report(res):
     print("| λ | q₀^{f·c(λ)} (amplitude-ordering residual, NOT the observable) |")
     print("|---|--:|")
     for k, v in res["q0_amplitude_residual"].items():
-        print(f"| {k} | {v:.5f} |")
+        print(f"| {k} | {float(mpf(v)):.5f} |")
     print("\n## Honest refocus of the open object\n")
     print("- The framing is NOT the open piece — it is a phase, irrelevant to the observable.")
     print("- The genuine remaining piece is the MODULUS identification |S_{0λ}^{Σ(2,3,5)}(ζ)| =")

@@ -1,0 +1,1 @@
+These exercises make Bring's surface concrete. They build its unit circle bundle, write it as a genus-four curve, and derive $\chi = -6$. They then construct the terminal morphism to Bring's QOU and test the $q$-flatness obstructions. A continuing example follows a photon wavefront through a double slit.

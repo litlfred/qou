@@ -76,10 +76,14 @@ from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 # attached at construction. Owned by this module — see
 # `record_upstream` in qou_substrate.witness for why it is not global.
 _UPSTREAM_RECORDS: list = []
-from codata_constants import AME_B_HE4_MEV_VALIDATION  # noqa: E402
+from codata_constants import (  # noqa: E402
+    AME_B_HE4_MEV_VALIDATION,
+    M_E_MEV as _M_E_MEV,
+    ame_binding_mev,
+)
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(80)
 Q_PIN = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)
 # 🛑 PROTON PIN (migrated 2026-08-29, bean `qou-cds3`). AGENTS.md
 # §"q₀ anchor convention": the experimental (proton) anchor is the default
@@ -104,8 +108,8 @@ h = q0 - 1 / q0
 h2 = h ** 2
 h4 = h ** 4
 
-# Constants (canonical, from knot_volumes.py + experimental_constants.py)
-M_E_MEV = mp.mpf("0.51099895")  # noqa: P31 — CAL-1 m_e; exploratory sweep, value preserved
+# Constants (canonical, from knot_volumes.py + codata_constants.py)
+M_E_MEV = +_M_E_MEV
 VOL_BORROMEAN = 8 * mp.catalan  # = 8G, Thurston 1979
 # EXCISED (bean qou-ckbv): was mp.mpf("4.7494999818964"), 14 printed / 11
 # correct, while the line above it already used a computed closed form.
@@ -115,13 +119,13 @@ C_ALPHA_DERIVED = M_E_MEV * VOL_7_SQ_1  # = m_e · Vol(7^2_1)
 # KLR-violating atoms with production formula (magic/α-cluster).
 # Each row: (sym, A, n_alpha, n_pairs, rule, B_AME_MeV)
 ATOMS = [
-    ("4He",    4,  1,   0, "magic",          AME_B_HE4_MEV_VALIDATION),
-    ("8Be",    8,  2,   1, "alpha",          mp.mpf("56.49951")),
-    ("12C",   12,  3,   3, "alpha",          mp.mpf("92.16175")),
-    ("16O",   16,  4,   6, "alpha",          mp.mpf("127.61929")),
-    ("20Ne",  20,  5,  10, "alpha",          mp.mpf("160.64486")),
-    ("24Mg",  24,  6,  15, "alpha",          mp.mpf("198.25690")),
-    ("40Ca",  40, 10,  45, "alpha",          mp.mpf("342.05210")),
+    ("4He",    4,  1,   0, "magic",          +AME_B_HE4_MEV_VALIDATION),
+    ("8Be",    8,  2,   1, "alpha",          +ame_binding_mev(4, 8)),
+    ("12C",   12,  3,   3, "alpha",          +ame_binding_mev(6, 12)),
+    ("16O",   16,  4,   6, "alpha",          +ame_binding_mev(8, 16)),
+    ("20Ne",  20,  5,  10, "alpha",          +ame_binding_mev(10, 20)),
+    ("24Mg",  24,  6,  15, "alpha",          +ame_binding_mev(12, 24)),
+    ("40Ca",  40, 10,  45, "alpha",          +ame_binding_mev(20, 40)),
 ]
 
 

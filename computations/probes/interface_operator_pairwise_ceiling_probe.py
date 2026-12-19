@@ -66,29 +66,41 @@ HERE = Path(__file__).resolve().parent
 COMP = HERE.parent
 sys.path.insert(0, str(COMP))
 
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+
+set_compute_dps(85)
+
 from closed_form_tau_M import markov_z, hecke_h  # noqa: E402
 from _li_2_q_util import flavor_split_leading  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
-from codata_constants import (
+from codata_constants import (  # noqa: E402
+    M_E_MEV as _CODATA_M_E_MEV,
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
 )
 
-set_compute_dps()
+M_E_MEV_STR = fmt_datum(_CODATA_M_E_MEV, 11)
+M_E_MEV = mpf(M_E_MEV_STR)  # CODATA 2022 CAL-1
 
-M_E_MEV = _NI.M_E_MEV_11DP  # CODATA 2022 CAL-1
+_LI6_STR = _NI.entry("AME2020_B_Li6_MEV")["value"]
+AME_STR = {
+    "D": fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8),
+    "T": fmt_datum(AME_B_TRITIUM_MEV_VALIDATION, 8),
+    "3He": fmt_datum(AME_B_HE3_MEV_VALIDATION, 9),
+    "4He": fmt_datum(AME_B_HE4_MEV_VALIDATION, 9),
+    "6Li": _LI6_STR,
+}
 
 # name : (B_AME MeV, Z, N)   — AME2020 total nuclear binding (matches the prune)
 ISOTOPES = {
-    "D":   (AME_B_DEUTERON_MEV_VALIDATION, 1, 1),
-    "T":   (AME_B_TRITIUM_MEV_VALIDATION, 1, 2),
-    "3He": (AME_B_HE3_MEV_VALIDATION, 2, 1),
-    "4He": (AME_B_HE4_MEV_VALIDATION, 2, 2),
-    "6Li": (_NI.AME2020_B_Li6_MEV, 3, 3),  # A-scaling trend check (chain n=3A consistent)
+    "D":   (mpf(AME_STR["D"]), 1, 1),
+    "T":   (mpf(AME_STR["T"]), 1, 2),
+    "3He": (mpf(AME_STR["3He"]), 2, 1),
+    "4He": (mpf(AME_STR["4He"]), 2, 2),
+    "6Li": (mpf(AME_STR["6Li"]), 3, 3),  # A-scaling trend check (chain n=3A consistent)
 }
 
 
@@ -152,14 +164,14 @@ def measure(q):
         ceiling = max(model_ratios.values())
         best_model = max(model_ratios, key=lambda m: model_ratios[m])
         rows.append({
-            "atom": iso, "Z": Z, "N": N, "A": Z + N, "B_AME_MeV": B,
-            "ame_ratio_over_D": str(r_ame),
-            "pairwise_ratios_over_D": {m: str(v) for m, v in model_ratios.items()},
-            "pairwise_ceiling_over_D": str(ceiling),
+            "atom": iso, "Z": Z, "N": N, "A": Z + N, "B_AME_MeV": AME_STR[iso],
+            "ame_ratio_over_D": fmt(r_ame),
+            "pairwise_ratios_over_D": {m: fmt(v) for m, v in model_ratios.items()},
+            "pairwise_ceiling_over_D": fmt(ceiling),
             "ceiling_model": best_model,
-            "super_pairwise_enhancement": str(r_ame / ceiling),
+            "super_pairwise_enhancement": fmt(r_ame / ceiling),
         })
-    return {"q0": str(q), "z": str(z), "h": str(h), "f_pn": str(fpn), "rows": rows}
+    return {"q0": fmt(q), "z": fmt(z), "h": fmt(h), "f_pn": fmt(fpn), "rows": rows}
 
 
 def main() -> int:
@@ -173,7 +185,7 @@ def main() -> int:
           f"{'aC':>7}{'aK':>7}{'ceil':>7}{'super×':>8}")
     for d in res["rows"]:
         pr = d["pairwise_ratios_over_D"]
-        print(f"  {d['atom']:>4}{d['A']:>3}{d['B_AME_MeV']:>9.3f}"
+        print(f"  {d['atom']:>4}{d['A']:>3}{float(d['B_AME_MeV']):>9.3f}"
               f"{float(d['ame_ratio_over_D']):>8.2f}"
               f"{float(pr['mult_chain']):>7.2f}{float(pr['mult_complete']):>7.2f}"
               f"{float(pr['add_chain']):>7.2f}{float(pr['add_complete']):>7.2f}"
@@ -204,7 +216,7 @@ def main() -> int:
         "pairwise bond model supplies. Assembly-side mirror of the term-side ℓ¹ "
         "ceiling. Measurement, not a fit (anti-flip-flop)."
     )
-    w.add_data("m_e_MeV", str(M_E_MEV))
+    w.add_data("m_e_MeV", M_E_MEV_STR)
     w.add_data("measurement", res)
     w.add_assertion(
         name="he4_requires_super_pairwise_enhancement",

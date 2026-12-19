@@ -67,12 +67,33 @@ def elt (s₁ s₂ : A) (c : Fin 6 → R) : A := ∑ i, c i • word s₁ s₂ i
 /-- Its Markov trace `∑ cᵢ · trWordᵢ`. -/
 def trH3 (h z : R) (c : Fin 6 → R) : R := ∑ i, c i * trWord h z i
 
+/-- Pre-fibre `R`-linear conditional expectation `A →+ A` on an `R`-algebra `A`. -/
+structure RLinearExpectation (R A : Type*) [CommRing R] [Ring A] [Algebra R A] extends A →+ A where
+  map_smul' : ∀ (r : R) (a : A), toFun (r • a) = r • toFun a
+
+instance : FunLike (RLinearExpectation R A) A A where
+  coe f := f.toFun
+  coe_injective' f g h := by
+    cases f
+    cases g
+    congr
+    exact DFunLike.coe_injective h
+
+instance : AddMonoidHomClass (RLinearExpectation R A) A A where
+  map_add f := f.map_add'
+  map_zero f := f.map_zero'
+
+@[simp]
+theorem RLinearExpectation.map_smul (E : RLinearExpectation R A) (r : R) (a : A) :
+    E (r • a) = r • E a :=
+  E.map_smul' r a
+
 /-- **Per-word factorisation from the Ocneanu properties.** -/
 theorem expect_mul_word_of_ocneanu
     (A₁ B : Subalgebra R A) (hBA : B ≤ A₁)
     (s₁ s₂ : A) (h z : R) (hs₁ : s₁ ∈ A₁)
     (hhecke : s₁ * s₁ = h • s₁ + 1)
-    (E₁ E₂ : A →ₗ[R] A)
+    (E₁ E₂ : RLinearExpectation R A)
     (hE₂id : ∀ a ∈ A₁, E₂ a = a)
     (hE₂ : ∀ a ∈ A₁, ∀ c ∈ A₁, E₂ (a * s₂ * c) = z • (a * c))
     (hE₁id : ∀ b ∈ B, E₁ b = b)
@@ -102,22 +123,22 @@ theorem expect_mul_word_of_ocneanu
     simp only [word, trWord]
     have := hE₂ b hbA 1 h1A
     simp only [mul_one] at this
-    rw [this, map_smul, hE₁id b hb]
+    rw [this, RLinearExpectation.map_smul, hE₁id b hb]
   · -- s₁ s₂
     simp only [word, trWord]
     have := hE₂ (b * s₁) hbs 1 h1A
     simp only [mul_one] at this
-    rw [← mul_assoc, this, map_smul, e_bs, smul_smul, pow_two]
+    rw [← mul_assoc, this, RLinearExpectation.map_smul, e_bs, smul_smul, pow_two]
   · -- s₂ s₁
     simp only [word, trWord]
     have := hE₂ b hbA s₁ hs₁
-    rw [← mul_assoc, this, map_smul, e_bs, smul_smul, pow_two]
+    rw [← mul_assoc, this, RLinearExpectation.map_smul, e_bs, smul_smul, pow_two]
   · -- s₁ s₂ s₁
     simp only [word, trWord]
     have := hE₂ (b * s₁) hbs s₁ hs₁
     rw [show b * (s₁ * s₂ * s₁) = b * s₁ * s₂ * s₁ by simp only [mul_assoc], this,
-      map_smul, mul_assoc, hhecke, mul_add, mul_one, mul_smul_comm, map_add, map_smul,
-      e_bs, hE₁id b hb, smul_add, smul_smul, smul_smul, add_smul]
+      RLinearExpectation.map_smul, mul_assoc, hhecke, mul_add, mul_one, mul_smul_comm, map_add,
+      RLinearExpectation.map_smul, e_bs, hE₁id b hb, smul_add, smul_smul, smul_smul, add_smul]
     congr 1
     ring_nf
 
@@ -128,14 +149,15 @@ theorem expect_mul_shifted_of_ocneanu
     (A₁ B : Subalgebra R A) (hBA : B ≤ A₁)
     (s₁ s₂ : A) (h z : R) (hs₁ : s₁ ∈ A₁)
     (hhecke : s₁ * s₁ = h • s₁ + 1)
-    (E₁ E₂ : A →ₗ[R] A)
+    (E₁ E₂ : RLinearExpectation R A)
     (hE₂id : ∀ a ∈ A₁, E₂ a = a)
     (hE₂ : ∀ a ∈ A₁, ∀ c ∈ A₁, E₂ (a * s₂ * c) = z • (a * c))
     (hE₁id : ∀ b ∈ B, E₁ b = b)
     (hE₁ : ∀ a ∈ B, ∀ c ∈ B, E₁ (a * s₁ * c) = z • (a * c))
     (b : A) (hb : b ∈ B) (c : Fin 6 → R) :
     E₁ (E₂ (b * elt s₁ s₂ c)) = trH3 h z c • b := by
-  simp only [elt, trH3, Finset.mul_sum, mul_smul_comm, map_sum, map_smul, Finset.sum_smul]
+  simp only [elt, trH3, Finset.mul_sum, mul_smul_comm, map_sum, RLinearExpectation.map_smul,
+    Finset.sum_smul]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [expect_mul_word_of_ocneanu A₁ B hBA s₁ s₂ h z hs₁ hhecke E₁ E₂ hE₂id hE₂ hE₁id
     hE₁ b hb i, smul_smul]
@@ -145,7 +167,7 @@ theorem expect_shifted_of_ocneanu
     (A₁ B : Subalgebra R A) (hBA : B ≤ A₁)
     (s₁ s₂ : A) (h z : R) (hs₁ : s₁ ∈ A₁)
     (hhecke : s₁ * s₁ = h • s₁ + 1)
-    (E₁ E₂ : A →ₗ[R] A)
+    (E₁ E₂ : RLinearExpectation R A)
     (hE₂id : ∀ a ∈ A₁, E₂ a = a)
     (hE₂ : ∀ a ∈ A₁, ∀ c ∈ A₁, E₂ (a * s₂ * c) = z • (a * c))
     (hE₁id : ∀ b ∈ B, E₁ b = b)

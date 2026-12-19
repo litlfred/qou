@@ -1,0 +1,39 @@
+# Colour (N34) versus convention D: which premises clash (2026-12-12)
+
+Probe `computations/probes/colour_vs_convention_d/` (preregistration committed before the run, output `probe.out.txt`;
+the output file also contains the printed output of the imported PR 12113 probe, which has no `__main__` guard).
+Exact `Fraction` at the proton-pin q0. Scope (a), except the vanishing criterion (scope (b), Lean
+`ocneanuWeight_conventionD_eq_zero_of_three_rows` is the N=2 case). Conditional only; nothing wired, nothing Derived.
+
+## Literature first
+Jones 1987 and Wenzl 1988: Markov traces on H_n(q) are the HOMFLY specialisations; the one for U_q(gl_N) is supported on
+shapes with at most N rows (quantum Schur-Weyl duality, Jimbo; Kirillov-Reshetikhin). Ocneanu: tr_M = sum y_lambda chi_lambda.
+So a trace killing three-row shapes is the sl_2 (Jones / Temperley-Lieb) trace, not a colour trace.
+
+## Result
+The Ocneanu weight y_lambda(z) has the cell factor q^(2i)(q^2-1-qz)+q^(2j+1)z. Its first cell of row N+1 vanishes iff
+**z = z_N = q^(2N-1)(q^2-1)/(q^(2N)-1)**. N=2 gives q^3/(q^2+1) = z_D exactly. N=3 gives q^5/(q^4+q^2+1).
+Probe (A=1..4, n=3A): P1-P6 all held. z_N kills exactly the shapes with more than N rows, normalises, and at z_3 is positive on
+every shape with at most 3 rows, with the colour singlet (A,A,A) weight positive (0.0355, 0.00629, 0.00187, 0.000731 for A=1..4).
+At z_3 the weight on <=2-row shapes is 0.965, 0.693, 0.398, 0.201 (at z_D it is 1): D hides the whole three-row sector, colour included.
+The port cap 3/4 is not matched by any ratio computed here (singlet share of three-row mass 1, 0.020, 0.0031, 0.00091); no relation found (negative).
+
+## Premises, by status
+| Premise | Status |
+|---|---|
+| N34: Lambda^3 W = 1, dim_q W = [3]_q, colour singlet is the (A,A,A) block | definition (named choice) |
+| Convention D: z = q^3/(q^2+1), kills >=3-row shapes | a choice of Markov parameter (ruled, weak channel); equals the N=2 member of z_N |
+| Colour lives in the tower of H_{3A} acting on W^(x)3A | choice (structural reading of N34) |
+| One trace tr_M serves colour and weak/mass channels | **unstated assumption; this is the clash** |
+| Port cap min(1,3/deg) stands in for the singlet weight | production heuristic, not shown equal to a weight |
+
+N34 and D do not contradict as definitions. They clash only through the assumption that a single Markov trace serves both
+rank-3 colour and the rank-2 weak/TL channel. Distinct z_2 != z_3 (P6), so no single z gives a nonzero singlet and the TL truncation.
+
+## Minimal consistent resolutions (all Conditional, none adopted)
+- R1: D is the weak-channel trace (rank-2 doublet, z_2); colour uses z_3 on the same H_{3A}. Cost: the production mass/binding
+  pairing, built on D, would need a colour-channel weight z_3 added; D-computed numbers are unchanged for the weak channel.
+- R2: keep D everywhere; colour enters only through the port cap (current production). Cost: the singlet has weight 0, so
+  the cap is a count with no weight behind it; "colour singlet" is not an observable operator in D's pairing.
+- R3: a second pairing (not another z on H_n) combining z_2 and z_3 channels. Cost: new structure, nothing derives it yet.
+Tests not done: whether tr_{z_3} replaces the cap in any binding cell (would need compute and a Lean class first); the Q_beta and g channels.

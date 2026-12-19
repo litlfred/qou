@@ -230,6 +230,24 @@
         "reviewed_at": "2026-11-17T18:13:37.585Z",
         "reviewed_sha": "677b0a1284456bd582792110bdc22f48ab47322d",
         "evidence": "Re-read 2026-11-17. Conjecture block, so equivalence does not apply. Note for the owner: the Lean carrier mass_categorical_descent derives B_total = B_desc + B_trans from a channel class, while the md now says that split has content only once M and Phi are defined, and neither is. The carrier encodes a weaker, additive form than the md's items 1-2."
+      },
+      {
+        "field_hash": {
+          "md": "dc7c3dab275f",
+          "ts": "ea61872e9731",
+          "lean": "cffc3756f253",
+          "lean_statement": "dca7f34688b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-14577",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T11:49:59.363Z",
+        "reviewed_sha": "318bce0cf7dd3fbc638d49ce7f3601d7153d6f35",
+        "evidence": "Items 1-4 checked against QOU/MassTheory/MassDescentReadout.lean and MassDescentAtomReadout.lean; no sorry or axiom in either, nor in AtomTraceFactorisation.lean (tr_atomWord). Item 1 = isTrace_iff_commSpan_le_ker, IsTrace.liftCocentre(_mk,_unique), isTrace_comp_mk (any ring, values in any additive group; no splitting hypothesis). Item 2 = traceReadout_add_commSpan, traceReadout_conj via conj_sub_mem_commSpan (the narrative identity uxu^-1 - x = (ux)u^-1 - u^-1(ux) is the Lean one); F arbitrary, as stated. Item 3: the splitting A = Z(A) + [A,A] is a hypothesis in both (structure CentreCocentreSplit: desc central, x - desc x in [A,A], desc kills [A,A]); binding_additive, transient_vanishes_iff_isTrace (both directions, the converse via desc killing a commutator, as narrated), traceReadout_descends. Non-vacuity: splitOfComm. The H_n(q) splitting (Dipper-James 1986, Geck-Pfeiffer 2000) is marked cited in the proof, the .ts authorNotes and the Lean docstring, and is not claimed proved. Item 4 = isTrace_markov, isTrace_ringHom, crossingUnit, markovReadout_crossing_conj, atomReadout_cocentre via tr_atomWord; the hypothesis x - W_atom in [A,A] and the conclusion F(prod_k(z+d_k) P_p^Z P_n^N) match, with Z, N the isP / not-isP block counts and the braid-tower and strand-<=1 letter conditions carried by the definition of the atom word.",
+        "notes": "Independent review (author thread not self-certifying), head 318bce0cf7dd3fbc638d49ce7f3601d7153d6f35. Re-check at 318bce0: the only change since 052e97653 is the reworded Comparison paragraph (no longer history of construction), outside the statement items; verdict unchanged."
       }
     ],
     "proof-rater-strategy-clarity": [

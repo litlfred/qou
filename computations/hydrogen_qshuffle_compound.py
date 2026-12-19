@@ -68,7 +68,7 @@ sys.path.insert(0, str(HERE))
 
 from _precision import set_compute_dps, fmt  # noqa: E402
 from _li_2_q_util import li_2_q as Li_2_q  # noqa: E402
-from witness_base import WitnessBuilder  # noqa: E402
+from witness_base import WitnessBuilder, resolve_q0_anchor_payload_first  # noqa: E402
 from codata_constants import M_E_MEV as _M_E_MEV  # noqa: E402
 
 set_compute_dps()
@@ -78,7 +78,6 @@ set_compute_dps()
 M_E_MEV = mpf(str(_M_E_MEV))
 M_H_CODATA_MEV = mpf("938.7830731")
 
-Q_WITNESS_PATH = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)
 PER_GEN_PATH = _pb.witness_path("terms-2-3-atom-per-gen-mpfr-50dps.witness.json", HERE)
 PROTON_TOWER = _pb.witness_path("proton-mass-full-tower-50dps.witness.json", HERE)
 
@@ -89,8 +88,12 @@ def _load(p: Path) -> dict:
 
 
 def main() -> int:
-    q_str = _load(Q_WITNESS_PATH)["derived_50_digit"]["q"]
-    q = mpf(q_str)
+    # q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+    # QOU_Q0_ANCHOR=muon still selects the muon pin (bean qou-1c4y). It read the muon
+    # anchor's definition, q-pinning-50-digit.witness.json, directly.
+    from q_parameter import q_at  # noqa: E402
+    q = q_at(mp.dps)
+    q_str = mp.nstr(q, 50, strip_zeros=False)
     q_inv = mpf(1) / q
     # convention D (owner ruling 2026-08-15, reaffirmed 2026-08-23):
     #   z_D = q^3/(q^2+1).  Was z_C = 1/(sqrt q + 1/sqrt q), excised.
@@ -230,7 +233,10 @@ def main() -> int:
                     computed=1.0 if t1 < mpf("0.92") else 0.0,
                     expected=1.0)
 
-    out = w.save()
+    # Stamp the pin the payload was computed at (payload first, so a
+    # QOU_Q0_ANCHOR=muon run is labelled muon).
+    _anchor, _q0v = resolve_q0_anchor_payload_first({"q0": q_str}, __file__)
+    out = w.save({"q0Anchor": _anchor, "q0Value": _q0v})
     print(f"  Witness: {out.name}")
     return 0
 

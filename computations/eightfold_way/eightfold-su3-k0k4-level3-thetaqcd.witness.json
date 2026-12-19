@@ -1,0 +1,150 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T17:43:44.183096+00:00",
+  "commitSha": "1e77292135d72bca8542ed06af5f63d2b1b172d8",
+  "assertions": [
+    {
+      "name": "ni4b_k4_4x4_yang_baxter_laurent_identities_and_pm1_vanishing",
+      "computed": "5.957433161345822371305818379135165935216867198615598270039030315037337719567664553972e-95",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "Su3ColourK0K4LevelThreeChannelAndStrongCpFraming.k4_transported_4x4_yang_baxter_iff_p2_q2_eq_one"
+    },
+    {
+      "name": "ni4b_pa2f_derived_commutant_lt_su3_and_k4_strict_obstruction_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Su3ColourK0K4LevelThreeChannelAndStrongCpFraming.h3_commutant_and_k0_vs_k4_obstruction"
+    },
+    {
+      "name": "lxh5_level3_ocneanu_parameter_and_borromean_skein_identities",
+      "computed": "3.277173448284538829009094589701073598940516337155928321436008817702268293671799754641e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "Su3ColourK0K4LevelThreeChannelAndStrongCpFraming.level3_ocneanu_z3_and_borromean_trace_exact"
+    },
+    {
+      "name": "lxh5_zD_strictly_exceeds_z3_and_level3_keeps_three_row_block",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Su3ColourK0K4LevelThreeChannelAndStrongCpFraming.level2_zD_gt_level3_z3"
+    },
+    {
+      "name": "tqcp_single_t29_bar_asymmetry_and_balanced_3x3_singlet_cancellation",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Su3ColourK0K4LevelThreeChannelAndStrongCpFraming.single_t29_bar_asymmetric_vs_balanced_3x3_singlet_cp_even"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 16,
+  "computation": "eightfold-su3-k0k4-level3-thetaqcd",
+  "scriptFile": "eightfold_su3_k0k4_level3_thetaqcd_probe.py",
+  "scriptHash": "f8ac7b81e355",
+  "scriptCommitSha": "1e77292135d72bca8542ed06af5f63d2b1b172d8",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_su3_k0k4_level3_thetaqcd_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_su3_k0k4_level3_thetaqcd_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification of Wave-11C Eightfold Way Stage-T2 reductions (Su3ColourK0K4LevelThreeChannelAndStrongCpFraming.lean) evaluated at our local ambient patch benchmark q_0 (while q(x) > 1 varies locally across patches): (1) qou-ni4b & qou-pa2f H_3(q) derived-commutant bound 3 < 8, K0 fixed-strand colour label vs K4 4x4 V_(2,1)^(c)(p) (x) V_(2,1)^(f)(q) Yang-Baxter obstruction forcing p^2 = 1 and q^2 = 1 (selected = 'none'); (2) qou-lxh5 forced level-3 Ocneanu parameter z_3 = q^3/[3]_q = q^5/(q^4+q^2+1), z_D - z_3 = 1/([2]_q[3]_q) > 0, and level-3 vs level-2 Borromean Markov trace O((q - q^{-1})^4) separation (selected = 'none'); (3) tqcp single T(2, 9) writhe +9 bar-asymmetry q^9 != q^{-9} vs balanced 3x3 singlet writhe cancellation and uninstantiated ColorSectorCPEvenPremise / StrongCpSmallnessResidualPremise (selected = 'none').",
+  "auditOnly": "docs/audits/2026-12-16-eightfold-su3-k0k4-level3-thetaqcd.md",
+  "data": {
+    "ni4b_pa2f_commutant_bound_and_k0_k4_classification": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "h3_wedderburn_dim": 6,
+      "h3_derived_commutant_lie_dim": 3,
+      "su3_lie_dim": 8,
+      "k4_4x4_block_yb_witnesses_at_q0": {
+        "p1_classical_colour_D02_cleared": "0.2636660333810896867667544987378138347575397448543515517211050418480803449029034530904",
+        "p1_classical_colour_D02_uncleared_div8": "0.03295825417263621084584431234222672934469246810679394396513813023101004311286293163630",
+        "p1_classical_colour_D12_cleared": "-0.08741241706504397880403867135477661953642792142701221807190159371058056073787580472789",
+        "p_eq_q0_jimbo_colour_D02_cleared": "0.2675073142603886233501944114617296613623344253377134863114870522927943420561351393995",
+        "p_3_2_distinct_colour_D02_cleared": "0.3246998374044900772220217438160114816921554265335995961009904682018026469637607338983",
+        "p_3_2_distinct_colour_D12_cleared": "1.301476471823844910084850217534112269352460967461876670816987295178308328151013084161",
+        "degenerate_pm1_all16_max_residual": "0.0",
+        "closed_form_laurent_identity_residual": "5.957433161345822371305818379135165935216867198615598270039030315037337719567664553972e-95"
+      },
+      "k0_vs_k4_verdict_summary": {
+        "K0_fixed_position_1c_tensor_Rf": "passes (a)-(e) with z_D = q^3/(q^2+1), fails (f) strand transport",
+        "K4_transported_sc_X_plus_ac_Y": "4x4 block (2,1)_c (x) (2,1)_f forces q^2 = 1 via D_{0,2} and p^2 = 1 via D_{1,2}",
+        "FrameworkNativeSu3ColourActionPremise": "zero instances (selected = 'none')"
+      }
+    },
+    "lxh5_level3_su3_ocneanu_channel_observables": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "z_D_level2_at_q0": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+      "z_3_level3_at_q0": "0.4493048090902078605551512016090076241425559445697097361933075398257417268385533498336",
+      "z_D_minus_z_3_exact_1_over_fact3_q0": "0.1633832280562573910406786623368916238837524469753550235309791452784494214462342380145",
+      "level3_h3_weights_at_q0": {
+        "y_3": "0.3783706913423303939672685062148334540981902215090201726391426904121452356958800608303",
+        "y_21": "0.2930824872868464227355676970233251821607721455575505831536239473926115196581912447201",
+        "y_111_three_row_kept": "0.03546433408397676056159609973851618158026548737587866105360941480263172498773744972947",
+        "dim_weighted_sum": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "borromean_markov_trace_at_q0": {
+        "level2_tr_M": "0.9985621638367872659512131351466502020940258800594110792060224450547391249057218902633",
+        "level3_tr_M": "0.9982959636066169769611714916208447016753990044298190645884282562295543652862682814893",
+        "level2_minus_level3_O_h4_shift": "0.0002662002301702889900416435258055004186268756295920146175941888251847596194536087740275"
+      },
+      "cal2_muon_pin_proton_ratio_diagnostic": {
+        "R2_level2_mp_over_me": "1836.152225661419898463480768124896950419292990193077780309015418187166588196694253133",
+        "R3_level3_mp_over_me": "1835.659538489631412775632424383885030651018992625190307227031296424584415661477739712",
+        "codata_mp_over_me_comparison": "1836.152673426",
+        "abs_err_R2": "0.0004477645801015365192318751030495807070098069222196909845818128334118033057468669193205",
+        "abs_err_R3": "0.4931349363685872243675756161149693489810073748096927729687035754155843385222602885000"
+      },
+      "identity_residual": "3.277173448284538829009094589701073598940516337155928321436008817702268293671799754641e-96"
+    },
+    "tqcp_strong_cp_framing_asymmetry_and_balanced_singlet_dichotomy": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "single_t29_gluon_tube_writhe": 9,
+      "single_t29_framing_q0_pow_9": "2.557592746943598482591002503981425208440179055037323724026866210905703089763335013849",
+      "single_t29_bar_q0_pow_minus_9": "0.3909926633921802326377587085592472909042747608274043153675859457574781888804572726239",
+      "single_t29_bar_asymmetry_diff": "2.166600083551418249953243795422177917535904294209919408659280265148224900882877741225",
+      "h3_ribbon_normalised_specht_framing_phases_at_q0": {
+        "decuplet_3_q12": "3.497640659256257349607404999405420576087621850366865359722472940923282227638568335215",
+        "octet_21_q6": "1.870198026749108017999330883898209914098494807643958095132478281099248926721700509632",
+        "singlet_111_exact_1": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "balanced_3x3_tube_antitube_summed_writhe": 0,
+      "balanced_3x3_framing_phase": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "uninstantiated_premises": {
+        "ColorSectorCPEvenPremise": "zero instances (selected = 'none')",
+        "StrongCpSmallnessResidualPremise": "zero instances (|theta_bar| < 10^{-10} quark-mass phase open)"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

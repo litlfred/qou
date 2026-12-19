@@ -1,5 +1,12 @@
 """Charge operator Q = log(V)/2pi i, and two nucleons on H6. Pre-registered 47a826e424d.
 Part A: mpmath 40 dps (eigen/log), plus exact sympy for spectra. Part B: exact Fractions."""
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json, itertools, mpmath as mp, sympy as sp
 from fractions import Fraction as Fr
 from qou_substrate import constants as C
@@ -50,7 +57,7 @@ def partA(q):
     return res
 out["A_q0"] = partA(q0)
 out["A_q~1"] = partA(1 + mp.mpf('1e-20'))
-print(json.dumps({k: out[k] for k in ("A_q0", "A_q~1")}, indent=1), flush=True)
+print(json.dumps({k: out[k] for k in ("A_q0", "A_q~1")}, indent=1, default=_mpf_strict_json_default), flush=True)
 # ---------- Part B (C2^6), exact ----------
 def matmul(A, B):
     n = len(A); Bt = list(zip(*B))
@@ -104,5 +111,5 @@ for k in (1, 2):
             lead[f"k{k}:{key}"] = mp.nstr(mp.log10(abs(r)), 6)
 out["B"] = {lab: {str(k): {kk: str(vv) for kk, vv in v.items()} for k, v in B[lab].items()} for lab in B}
 out["B_leading_h_order_estimate"] = lead
-print(json.dumps(lead, indent=1))
-json.dump(out, open(__file__.replace('.py', '.out.json'), 'w'), indent=1)
+print(json.dumps(lead, indent=1, default=_mpf_strict_json_default))
+atomic_write_json(__file__.replace('.py', '.out.json'), out, indent=1, ensure_ascii=True)

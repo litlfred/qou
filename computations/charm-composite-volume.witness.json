@@ -7,13 +7,13 @@
   ],
   "precision": {
     "engine": "snappy+mpmath",
-    "dps": 70,
-    "snappy_bits_prec": 230
+    "dps": 85,
+    "snappy_bits_prec": 300
   },
   "inputs": {
-    "proton_MeV": "938.272089429999999999999999999999999999999999999999459224910",
-    "Lambda_c_MeV": "2286.46000000000000000000000000000000000000000000000000000000",
-    "Lambda_b_MeV": "5619.60000000000000000000000000000000000000000000000000000000"
+    "proton_MeV": "938.27208943",
+    "Lambda_c_MeV": "2286.46",
+    "Lambda_b_MeV": "5619.60"
   },
   "results": {
     "uniform_power_family": {
@@ -58,5 +58,14 @@
     }
   },
   "verdict": "NO parameter-free composite-braid volume reproduces the charmed-baryon mass ratio. Near-coincidence Vol((s1s2^-1)^5)/Vol(Borromean)=2.332 vs Lambda_c/proton=2.437 (~4%) is DISQUALIFIED: (s1s2^-1)^5 is a KNOT (1 component), not a 3-quark baryon, and bottom (n=7) misses by ~40%. 3-component-correct candidates miss the charm ratio and closing the gap needs tuned twist count (=fit). Comparison also assumes mass~Vol (constant density), not the canonical absolute-mass law. m_c OPEN.",
-  "scope": "(a) scope-limited negative under mass~Vol; SnapPy now available for principled follow-up (variable-density / projection)."
+  "scope": "(a) scope-limited negative under mass~Vol; SnapPy now available for principled follow-up (variable-density / projection).",
+  "scriptFile": "charm_composite_volume_probe.py",
+  "scriptHash": "2ad8e5a2d962",
+  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "engine": "python",
+  "computedAt": "2026-12-16T03:39:20.138475+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

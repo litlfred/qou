@@ -1,0 +1,1 @@
+The chapter gives a categorical account of measurement in two steps. It first sets initial conditions on the state bundle and defines projective observation. It then treats intention and the energetic cost of an observation.

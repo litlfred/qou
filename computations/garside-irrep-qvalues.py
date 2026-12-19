@@ -41,9 +41,21 @@ from pathlib import Path
 from itertools import combinations
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as q0, Q_INV as qi0, HA as h_val, LN_Q
+from q_parameter import q_at
+
+# Exact-arithmetic port (issue #14781): q0 is the proton pin (owner ruling
+# 2026-11-28) read through q_parameter at the working precision, and every
+# derived scalar stays an mpf. QOU_Q0_ANCHOR=muon switches the pin.
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps()  # the project's compute precision
+q0 = q_at(mp.dps)
+qi0 = 1 / q0
+h_val = q0 - qi0
+LN_Q = mp.log(q0)
 from experimental_constants import M_E_MEV, Q_TRITIUM_MEV, Q_NEUTRON_MEV
 from partition_utils import hook_lengths  # noqa: E402
+
+_ME = mp.mpf(M_E_MEV)  # already exact from experimental_constants
 
 z = q0**3 / (q0**2 + 1)
 
@@ -119,7 +131,7 @@ def seminormal_generator_matrix(tableaux, tab_to_idx, gen_idx, q_val):
     """
     dim = len(tableaux)
     qq = q_val
-    qi = 1.0 / qq
+    qi = 1 / qq
     ha = qq - qi
     k = gen_idx + 1  # transposing values k and k+1
 
@@ -147,7 +159,7 @@ def seminormal_generator_matrix(tableaux, tab_to_idx, gen_idx, q_val):
                 key = tuple(tuple(row) for row in T_swapped)
                 if key in tab_to_idx:
                     j = tab_to_idx[key]
-                    off_diag_sq = 1.0 - diag**2
+                    off_diag_sq = 1 - diag**2
                     # Keep mp.mpf precision in the matrix entries —
                     # MUST be a dtype=object numpy array (per Copilot
                     # #2050) otherwise float64 dtype silently coerces.
@@ -164,10 +176,24 @@ def seminormal_generator_matrix(tableaux, tab_to_idx, gen_idx, q_val):
 #  TYPED CROSSING COEFFICIENT
 # ══════════════════════════════════════════════════════════════
 
+def _eye(dim):
+    """Identity as a dtype=object array of mpf (np.eye would be float64)."""
+    m = np.zeros((dim, dim), dtype=object)
+    m[:, :] = mp.mpf(0)
+    for i in range(dim):
+        m[i, i] = mp.mpf(1)
+    return m
+
+
+def _s(x, n=10):
+    """Display an mpf (format specs do not apply to mpf)."""
+    return mp.nstr(x, n)
+
+
 def typed_d(fi, fj):
     """Crossing coefficient d(f_i, f_j)."""
     if fi == 'u' and fj == 'u':
-        return 0.0
+        return mp.mpf(0)
     elif fi == 'd' and fj == 'd':
         return -h_val
     else:
@@ -210,14 +236,14 @@ def garside_trace_irrep(quark_ordering, partition, q_val):
             tableaux, tab_to_idx, k, q_val)
 
     # Build the FULL Garside product
-    result = np.eye(dim)
+    result = _eye(dim)
 
     # Garside staircase: right-to-left sweep
     # Level L: for k from L-1 down to 0, crossing σ_k between quarks[k] and quarks[L]
     for L in range(1, n):
         for k in range(L - 1, -1, -1):
             d_coeff = typed_d(quark_ordering[k], quark_ordering[L])
-            crossing = gen_matrices[k] + d_coeff * np.eye(dim)
+            crossing = gen_matrices[k] + d_coeff * _eye(dim)
             result = result @ crossing
 
     tr_val = np.trace(result).real
@@ -324,8 +350,8 @@ def find_ground_state_fast(Z, N):
 
 if __name__ == '__main__':
     print("PER-IRREP GARSIDE Q-VALUES (QUARK LEVEL)")
-    print(f"  q₀ = {q0:.15f}")
-    print(f"  h  = {h_val:.15f}")
+    print(f"  q₀ = {_s(q0, 20)}")
+    print(f"  h  = {_s(h_val, 20)}")
     print(f"  z  = {z:.15f}")
     print(f"  m_e = {M_E_MEV} MeV")
     print("=" * 72)
@@ -386,13 +412,13 @@ if __name__ == '__main__':
             tr_dau, _, _ = garside_trace_irrep(gs_dau, part, q0)
             elapsed = time.time() - t1
 
-            weight = dim**2 / math.factorial(n_quarks)
+            weight = mp.mpf(dim**2) / math.factorial(n_quarks)
             dtr = tr_dau - tr_par
             weighted_dtr = weight * dtr
 
-            print(f"    λ={str(part):>10s}: dim={dim:>5d}, tr_par={tr_par:>+14.4f}, "
-                  f"tr_dau={tr_dau:>+14.4f}, Δtr={dtr:>+14.4f}, "
-                  f"w×Δtr={weighted_dtr:>+12.6f}  ({elapsed:.1f}s)")
+            print(f"    λ={str(part):>10s}: dim={dim:>5d}, tr_par={_s(tr_par):>14s}, "
+                  f"tr_dau={_s(tr_dau):>14s}, Δtr={_s(dtr):>14s}, "
+                  f"w×Δtr={_s(weighted_dtr):>14s}  ({elapsed:.1f}s)")
 
             irrep_results.append({
                 'partition': part, 'dim': dim,
@@ -410,41 +436,41 @@ if __name__ == '__main__':
         sum_abs_weighted_dtr = sum(abs(r['weighted_dtr']) for r in computed)
 
         total_weight_computed = sum(r['weight'] for r in computed)
-        total_weight_skipped = sum(r['dim']**2 / math.factorial(n_quarks)
+        total_weight_skipped = sum(mp.mpf(r['dim']**2) / math.factorial(n_quarks)
                                    for r in skipped)
 
         print(f"\n  Computed irreps: {len(computed)}/{len(parts)}")
-        print(f"  Weight coverage: {total_weight_computed:.4f} / {total_weight_computed + total_weight_skipped:.4f}")
-        print(f"  Σ w_λ × Δtr_λ = {sum_weighted_dtr:+.8f}")
-        print(f"  Σ Δtr_λ       = {sum_dtr:+.8f}")
-        print(f"  Σ |w_λ × Δtr_λ| = {sum_abs_weighted_dtr:.8f}")
+        print(f"  Weight coverage: {_s(total_weight_computed, 5)} / {_s(total_weight_computed + total_weight_skipped, 5)}")
+        print(f"  Σ w_λ × Δtr_λ = {_s(sum_weighted_dtr)}")
+        print(f"  Σ Δtr_λ       = {_s(sum_dtr)}")
+        print(f"  Σ |w_λ × Δtr_λ| = {_s(sum_abs_weighted_dtr)}")
 
         # Test various Q-value formulas
         print(f"\n  Q-VALUE CANDIDATES:")
 
         candidates = [
             ('|Σ w Δtr| × m_e',
-             abs(sum_weighted_dtr) * M_E_MEV),
+             abs(sum_weighted_dtr) * _ME),
             ('|Σ w Δtr| × h × m_e',
-             abs(sum_weighted_dtr) * h_val * M_E_MEV),
+             abs(sum_weighted_dtr) * h_val * _ME),
             ('|Σ w Δtr| × z² × m_e',
-             abs(sum_weighted_dtr) * z**2 * M_E_MEV),
+             abs(sum_weighted_dtr) * z**2 * _ME),
             ('|Σ w Δtr| × ln(q) × m_e',
-             abs(sum_weighted_dtr) * LN_Q * M_E_MEV),
+             abs(sum_weighted_dtr) * LN_Q * _ME),
             ('|Σ Δtr| × m_e / n!',
-             abs(sum_dtr) * M_E_MEV / math.factorial(n_quarks)),
+             abs(sum_dtr) * _ME / math.factorial(n_quarks)),
             ('|Σ Δtr| × ln(q) × m_e / n!',
-             abs(sum_dtr) * LN_Q * M_E_MEV / math.factorial(n_quarks)),
+             abs(sum_dtr) * LN_Q * _ME / math.factorial(n_quarks)),
             ('|Σ |w Δtr|| × ln(q) × m_e',
-             sum_abs_weighted_dtr * LN_Q * M_E_MEV),
+             sum_abs_weighted_dtr * LN_Q * _ME),
         ]
 
         for label, Q_calc in candidates:
             if Q_exp > 0 and Q_calc > 1e-30:
                 err = (Q_calc / Q_exp - 1) * 100
-                print(f"    {label:>35s} = {Q_calc:12.6f} MeV ({err:+.1f}%)")
+                print(f"    {label:>35s} = {_s(Q_calc, 8):>12s} MeV ({_s(err, 3)}%)")
             else:
-                print(f"    {label:>35s} = {Q_calc:12.6f} MeV")
+                print(f"    {label:>35s} = {_s(Q_calc, 8):>12s} MeV")
 
         print(f"    {'Q_exp':>35s} = {Q_exp:12.6f} MeV")
 
@@ -474,8 +500,8 @@ if __name__ == '__main__':
     print(f"\n  {'Decay':>12s} | {'nq':>4s} | {'coverage':>8s} | {'Σ w×Δtr':>12s} | {'Q_exp':>10s}")
     print(f"  {'':->55s}")
     for r in all_results:
-        print(f"  {r['name']:>12s} | {r['n_quarks']:>4d} | {r['weight_coverage']:>7.1%} | "
-              f"{r['sum_weighted_dtr']:>+12.4f} | {r['Q_exp']:>10.6f}")
+        print(f"  {r['name']:>12s} | {r['n_quarks']:>4d} | {_s(r['weight_coverage'], 4):>8s} | "
+              f"{_s(r['sum_weighted_dtr'], 8):>12s} | {r['Q_exp']:>10.6f}")
 
     # Write witness
     witness = {
