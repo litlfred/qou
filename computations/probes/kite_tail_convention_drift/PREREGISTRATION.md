@@ -48,3 +48,22 @@ word, `tr_M_element`, `lift_q_to_u`.
 
 ## Arithmetic
 Exact: sympy rationals in `q` and `u`. No float.
+
+## Addendum 1 (2026-12-19, written after the first run and before the second)
+First run: P2 and P3 hold. P1 holds for the proton and the neutron (convention C
+on today's main reproduces the 2026-05-09 witness exactly). P1 fails for the
+deuteron: under C, today's main gives `192·u^48·(u^2+1)^5`, but the witness has
+`32·u^40·(u^2+1)^5`. The `(u^2+1)` powers match; the prefactor and the u-shift do
+not. So C → D is the whole story at A = 1, but at A = 2 a second thing moved.
+
+Only the deuteron's word has an interface letter. On 2026-05-09 the p-n
+interface was the colour-blind `σ − (h/2)·1`. Since the 2026-06-01 owner
+directive it is the colour-weighted `σ − h·(1/2 − δ/4)·1`
+(`pn_convention="bring_color_weighted"`).
+
+H2: the deuteron's remaining drift is the p-n interface letter.
+P4: under convention C with `pn_convention="strict_averaged"` (colour-blind),
+today's main reproduces the 2026-05-09 deuteron denominators exactly (both forms).
+If P4 fails, look next at the intra ordering. The docstring of
+`atom_braid_word_3A` records that absolute traces moved by 3.785× when the
+ordering changed.
