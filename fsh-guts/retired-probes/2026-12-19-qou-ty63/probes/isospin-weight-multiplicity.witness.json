@@ -1,0 +1,88 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-11-28T21:24:56.871501+00:00",
+  "commitSha": "0c84f11a29bad2d96eb540eca45ceaceebdd6298",
+  "assertions": [
+    {
+      "name": "n_rows",
+      "computed": "1010",
+      "expected": "1010",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "no_term_median_92.68",
+      "computed": "92.68",
+      "expected": "92.68",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "weight_le_rechecked_M<60",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 3,
+  "computation": "isospin-weight-multiplicity",
+  "scriptFile": "isospin_weight_multiplicity_probe.py",
+  "scriptHash": "60d1e85b16d6",
+  "scriptCommitSha": "d7c7d1081bae3d35c9ddc62f102d78b399d92d0f",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/isospin_weight_multiplicity_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/isospin_weight_multiplicity_probe.py"
+  },
+  "description": "Size of the isospin multiplicity term: weight count C(3A, n_d) and lowest block dimension, energy map B += alpha ln(count) ASSUMED; Table 3.4b Q_beta medians as a comparison only (Lean QOU.Nuclear.IsospinWeightMultiplicity).",
+  "data": {
+    "alpha_MeV": "3.74445965994161",
+    "table_3_4b_median_rel_pct": {
+      "no_term": "92.6874",
+      "weight": "84.2593",
+      "block": "91.6119"
+    },
+    "samples": {
+      "48Ca": {
+        "weight_share_MeV": "-0.82677",
+        "gaussian_-alpha*2Tz^2/N_MeV": "-0.832102",
+        "classical_23*(N-Z)^2/A_MeV": "-30.6667"
+      },
+      "56Fe": {
+        "weight_share_MeV": "-0.177267",
+        "gaussian_-alpha*2Tz^2/N_MeV": "-0.178308",
+        "classical_23*(N-Z)^2/A_MeV": "-6.57143"
+      },
+      "132Sn": {
+        "weight_share_MeV": "-4.83436",
+        "gaussian_-alpha*2Tz^2/N_MeV": "-4.84132",
+        "classical_23*(N-Z)^2/A_MeV": "-178.424"
+      },
+      "208Pb": {
+        "weight_share_MeV": "-5.80421",
+        "gaussian_-alpha*2Tz^2/N_MeV": "-5.80871",
+        "classical_23*(N-Z)^2/A_MeV": "-214.077"
+      }
+    }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "reads measured AME beta-decay Q-values (named q0 in the code); no substrate q0 is read"
+}
