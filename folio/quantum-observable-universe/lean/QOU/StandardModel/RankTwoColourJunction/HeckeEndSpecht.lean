@@ -224,4 +224,58 @@ theorem iotaW_injective [IsDomain R] (x : R) (h0 : x ≠ 0) : Function.Injective
   have hb : v 1 = 0 := by rw [ha] at c2; linear_combination c2
   ext i; fin_cases i <;> simp [ha, hb]
 
+/-! ### Block crossings and transfer along the Specht embeddings -/
+
+section Transfer
+
+variable {M N M' N' : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+  [AddCommGroup M'] [Module R M'] [AddCommGroup N'] [Module R N']
+
+/-- The two rescaled Hecke idempotents of an endomorphism with eigenvalues `x²`, `-1`:
+`E 0 = T + 1`, `E 1 = x² - T`. -/
+def idem (x : R) (T : Module.End R M) : Fin 2 → Module.End R M :=
+  ![T + 1, x ^ 2 • 1 - T]
+
+theorem idem_comp {f : M →ₗ[R] M'} {T : Module.End R M} {T' : Module.End R M'} (x : R)
+    (h : T' ∘ₗ f = f ∘ₗ T) (α : Fin 2) : idem x T' α ∘ₗ f = f ∘ₗ idem x T α := by
+  ext v
+  have hv := LinearMap.congr_fun h v
+  simp only [LinearMap.comp_apply] at hv
+  fin_cases α <;> simp [idem, hv, map_sub, map_smul]
+
+/-- The block crossing `Σ t_{αβ} E_α(A) ⊗ E_β(B)` on `M ⊗ N`. -/
+noncomputable def blockS (q p : R) (t : Fin 2 → Fin 2 → R) (A : Module.End R M)
+    (B : Module.End R N) : Module.End R (M ⊗[R] N) :=
+  ∑ α, ∑ β, t α β • TensorProduct.map (idem q A α) (idem p B β)
+
+theorem blockS_comp {f : M →ₗ[R] M'} {g : N →ₗ[R] N'} {A : Module.End R M}
+    {A' : Module.End R M'} {B : Module.End R N} {B' : Module.End R N'} (q p : R)
+    (t : Fin 2 → Fin 2 → R) (hA : A' ∘ₗ f = f ∘ₗ A) (hB : B' ∘ₗ g = g ∘ₗ B) :
+    blockS q p t A' B' ∘ₗ TensorProduct.map f g = TensorProduct.map f g ∘ₗ blockS q p t A B := by
+  have hA' : ∀ α m, idem q A' α (f m) = f (idem q A α m) := fun α m => by
+    simpa using LinearMap.congr_fun (idem_comp q hA α) m
+  have hB' : ∀ β n, idem p B' β (g n) = g (idem p B β n) := fun β n => by
+    simpa using LinearMap.congr_fun (idem_comp p hB β) n
+  apply TensorProduct.ext'
+  intro m n
+  simp [blockS, LinearMap.sum_apply, hA', hB', map_sum, map_smul]
+
+/-- The braid relation descends along an injective intertwiner. -/
+theorem braid_descends {F : M →ₗ[R] M'} (hF : Function.Injective F)
+    {S0 S1 : Module.End R M} {S0' S1' : Module.End R M'}
+    (h0 : S0' ∘ₗ F = F ∘ₗ S0) (h1 : S1' ∘ₗ F = F ∘ₗ S1)
+    (hb : S0' * S1' * S0' = S1' * S0' * S1') : S0 * S1 * S0 = S1 * S0 * S1 := by
+  have key : F ∘ₗ (S0 * S1 * S0) = F ∘ₗ (S1 * S0 * S1) := by
+    simp only [Module.End.mul_eq_comp]
+    calc F ∘ₗ (S0 ∘ₗ S1) ∘ₗ S0 = ((S0' ∘ₗ S1') ∘ₗ S0') ∘ₗ F := by
+            simp only [LinearMap.comp_assoc, h0, h1]; simp only [← LinearMap.comp_assoc, h0, h1]
+      _ = ((S1' ∘ₗ S0') ∘ₗ S1') ∘ₗ F := by
+            simpa only [Module.End.mul_eq_comp] using congrArg (· ∘ₗ F) hb
+      _ = F ∘ₗ (S1 ∘ₗ S0) ∘ₗ S1 := by
+            simp only [LinearMap.comp_assoc, h0, h1]; simp only [← LinearMap.comp_assoc, h0, h1]
+  ext v
+  exact hF (by simpa using LinearMap.congr_fun key v)
+
+end Transfer
+
 end QOU.StandardModel.RankTwoColourJunction.EndForm
