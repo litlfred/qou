@@ -7,7 +7,7 @@ priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-19T03:41:38Z
+updated_at: 2026-12-19T04:02:28Z
 parent: qou-zfe2
 ---
 
@@ -20,3 +20,6 @@ Preregistration rule: see milestone qou-zfm0.
 
 ## Result 2026-12-19 (zfm0 drain)
 Preregistered and run. RESULT: computations/benchmarks/RESULT_hydrogenlike_ie_zf2a.md (branch claude/project-thread-847z3v). O1 10/10, O2 10/10 (Form C scale), O3 signs positive and increasing: all pass. r(Z=10) = 1.73e-3 against a bar of 1.88e-3. The Z scaling (kappa proportional to Z) is a stated Selected input, not derived. Closed: preregistered, run, recorded.
+
+## Z scaling derived 2026-12-19 (branch claude/project-thread-847z3v)
+kappa(Z) = Z kappa(1) follows from linearity of the Green-function cross term and strand charge additivity (coulomb-charge), for a point nucleus. No new input beyond the Z=1 route. Note: docs/audits/2026-12-19-zf2a-z-scaling-from-charge-additivity.md. Adding a sentence to prop:rydberg-scale-balance waits on the owner.
