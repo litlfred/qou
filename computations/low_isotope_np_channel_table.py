@@ -33,10 +33,10 @@ sys.path.insert(0, str(_HERE / "substrate"))
 
 from mpmath import mp  # noqa: E402
 
-from qou_substrate.precision import COMPUTE_DPS  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.dps = COMPUTE_DPS
+set_compute_dps()  # package default (70)
 
 from q_parameter import Q_MP  # noqa: E402  proton pin
 from codata_constants import M_E_MEV  # noqa: E402  CODATA 2022 registry

@@ -36,10 +36,10 @@ sys.path.insert(0, str(_HERE))
 from mpmath import mp  # noqa: E402
 
 from qou_substrate.codata import codata  # noqa: E402
-from qou_substrate.precision import COMPUTE_DPS  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.dps = COMPUTE_DPS
+set_compute_dps()  # package default (70)
 
 # (row label, Z, N, CODATA quantity name, or None for the two anchors)
 ROWS = [

@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T12:17:58.334201+00:00",
-  "commitSha": "034ebddf98f1e7326ea7bce7c1352683bcf07843",
+  "computedAt": "2026-12-19T13:36:30.223996+00:00",
+  "commitSha": "f45cfba76f67da562d174ed665eeeb3976c6891f",
   "assertions": [
     {
       "name": "net_equals_channel_sum",
@@ -41,11 +41,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 4,
   "computation": "low-isotope-np-channel-table",
   "scriptFile": "low_isotope_np_channel_table.py",
-  "scriptHash": "2bd250487170",
-  "scriptCommitSha": "ac44870bfce683d53167174a06428cf73eebaa1b",
+  "scriptHash": "f3facf0b0b79",
+  "scriptCommitSha": "2491acfb5ca9aacce67623cf08844d4e06704748",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

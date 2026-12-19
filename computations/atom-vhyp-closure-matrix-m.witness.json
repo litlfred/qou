@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T11:27:25.471409+00:00",
-  "commitSha": "77305bedd18142e8546d61a12d9b56e4cd109d18",
+  "computedAt": "2026-12-19T13:36:28.990470+00:00",
+  "commitSha": "f45cfba76f67da562d174ed665eeeb3976c6891f",
   "assertions": [
     {
       "name": "canonical_trM_is_order_unity",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 11,
   "computation": "atom-vhyp-closure-matrix-m",
   "scriptFile": "atom_vhyp_closure_matrix_m.py",
-  "scriptHash": "71da747d1e72",
-  "scriptCommitSha": "646da87547711b0ebfead47a749b5256eb60be85",
+  "scriptHash": "9307bde4448b",
+  "scriptCommitSha": "096e331a3f9424f0e018c58e7849c5153091fb9c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

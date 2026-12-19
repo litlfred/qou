@@ -47,9 +47,9 @@ sys.path.insert(0, str(HERE / "substrate"))
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 from codata_constants import M_E_MEV as _M_E_MEV  # noqa: E402  (registry, P31)
 from mpmath import mp  # noqa: E402
-from qou_substrate.precision import COMPUTE_DPS  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.dps = COMPUTE_DPS
+set_compute_dps()  # package default (70)
 # Carried as mpf end to end (bean qou-pb4c, NO-FLOAT64): the upstream
 # tr-m-atom-via-transfer witness records tr_M to 30 digits and AME binding
 # energies as decimal strings; a float() cast here threw that away.
