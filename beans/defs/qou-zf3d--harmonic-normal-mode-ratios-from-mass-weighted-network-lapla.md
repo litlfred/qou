@@ -1,14 +1,13 @@
 ---
 # qou-zf3d
-$schema: bean/1.0.0
-title: 'Harmonic normal-mode ratios from mass-weighted network Laplacians'
-status: todo
+title: Harmonic normal-mode ratios from mass-weighted network Laplacians
+status: completed
 type: task
 priority: high
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:15:00Z
-updated_at: 2026-12-11T19:15:00Z
+updated_at: 2026-12-19T13:52:10Z
 parent: qou-zfe3
 ---
 
@@ -21,3 +20,6 @@ These are expected to miss at the few-percent level from stretch-bend coupling a
 as harmonic-limit tests and reported with every residual. Anharmonicity stays with qou-zf3c.
 
 Preregistration rule: see milestone qou-zfm0.
+
+## 2026-12-19 status fix
+Done on main since 2026-12-11: computations/benchmarks/RESULT_normal_modes_zf3d.md. Blind B1 -1.36 %, B2 -1.10 % (pass, bar 3 %); A1 -1.17 %, A2 +8.66 % (not blind). Anharmonicity residual stays with qou-zf3c. Bean was left at todo; marked completed (benchmark task, no conjecture).
