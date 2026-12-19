@@ -50,3 +50,6 @@ Category: math. Verdict: open; math (derivation, Lean or physics model), on a th
 
 ## 2026-12-19 — claimed by thread "Get length from unit ε and pressure" (relay from sibling thread)
 Not new math. Bridge to this bean from the length series (PRs 13879, 15795 and the proton-radius gap statement docs/audits/length-dimensional/2026-12-19-proton-radius-gap-statement.md): a length is a unit times a pure number; ε, P = q+1/q−2, vertex operators and q-roots add no unit. So L_cal is the only length unit, consistent with `calibration_cancels_in_observables`. Remaining open: LCQHorizonPunctureAreaConjecture (Rule 13a), and the pure number r_p/(ħc/M_p) ≈ 4.0 (underived). Math-PR gate (needs-owner-ok) stands: no PR opened. Next: check whether Reeb step count ℓ_P=1 fixes the pure number; will preregister before any probe.
+
+## 2026-12-19 16:10Z overlap check (coordinator ask)
+PR 13817 (SM-36 operator audit) is a labelling audit, scope (a), no length content: no overlap. Its reported spectral gap 2 ln q is dimensionless; turning it into a length needs the energy unit (L_cal), which agrees with the length-series result that no ε, pressure, vertex or q-root supplies a unit. Backup qou-ar1m not yet started.
