@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T04:29:28Z
+updated_at: 2026-12-19T04:47:35Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,7 +30,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-19T04:29:28Z
+- none pushed within 30 min as of 2026-12-19T04:47:35Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -52,7 +52,7 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-19T04:29:28Z from live section files._
+_Generated 2026-12-19T04:47:35Z from live section files._
 
 **Section: aether filtrations, global inverse problem** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX)) — from `section-aether-filtrations-inverse.md`
 - None for the owner. Both cards answered 23:34Z (admit; narrow statements).
@@ -88,9 +88,11 @@ _Generated 2026-12-19T04:29:28Z from live section files._
   - Narrowed: QOU's α moves hydrogen level ratios by under 1e-14 (F3 = 3.25e-15, Form B vs CODATA). The remaining 4.3e-10 is higher-order QED, so a row would test QED. Recommended: no row.
 
 **Section: Lean backing gaps and gist formalisation (19 beans, triage group E)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUoxFbqdoJDBKkmqxinKQMA)) — from `section-lean-backing-gists.md` (owner-questions block)
-- Open the math PR for the Lean on claude/project-thread-byavpu? (card cmsg_011bkBLBMGfXd4kzKFRJBWKuGgUJzJaVXdy1FeXYCDk9GR, recommended: open). The card named the first two files; the branch now also carries the edge Madelung identity and the box-ball instance.
+- Open the math PR for the Lean on claude/project-thread-byavpu? (card cmsg_011bkBLBMGfXd4kzKFRJBWKuGgUJzJaVXdy1FeXYCDk9GR, recommended: open). The card named the first two files; the branch now also carries the edge Madelung identity, the box-ball results and the Hecke normal form.
   - Work-around: the commits stay on the branch; the bean notes record each result.
-  - Narrowed: the change is additive (four new files plus four imports), and nothing reads the files yet.
+  - Narrowed: the change is additive (six new files plus six imports, and one wiring section in stable-atom-decidable.lean).
+- How should HeckeNormalFormBasis.lean pass the strangler check? (card cmsg_011bkBLBMGfXd4kzKFRJBWKu2p9mBzpYcpmytNRLeRKp8q, recommended: admit as T3 with a Strangler-admit line.)
+  - Work-around: the file stays on the branch; nothing merges until answered.
 
 **Section: lengths from CAL, quantum pressure and proton radius (thread "Get length from unit epsilon and pressure", session 0151ZZJzjpZrunfxvGyJDVaY)** — from `section-length-from-cal-pressure.md` (owner-questions block)
 - The pure number 4 in r_p = 4 hbar/(M_p c) (new PR, Borromean cell invariants; PR 15789 for the volume map)
@@ -318,7 +320,7 @@ Updated: 2026-12-13 22:57Z. Thread cmsg_011bkBLBMGfXd4kzKFRJBWKuLuaUnnyV6UTcruhJ
 - **Open question:** on open objects, restriction would need a choice of centre (gauge-theory electric/magnetic centre, Casini–Huerta–Rosabal 1312.1183) — a new named choice, not a derivation.
 - **Next step:** owner ruled 'Record the negative and stop' (22:56Z, in owner-rulings.md). PR ready for review; merge waits on owner.
 
-<!-- file:section-hydrogen-spectral-algebra.md (modified 2026-12-19 04:07Z) -->
+<!-- file:section-hydrogen-spectral-algebra.md (modified 2026-12-19 04:38Z) -->
 #### Hydrogen spectral algebra / Bethe log — thread cmsg_011bkBLBMGfXd4kzKFRJBWKuE8a3oG7pebPpuHyijZRjgb
 Branch claude/project-thread-x9nkjb, PR litlfred/qou#14119 (issue #14118), open, waiting for the owner's merge tap.
 Done 2026-12-19:
@@ -343,26 +345,34 @@ Next: A3 slope test with the computed S values for n = 2..12; findings doc; 70-d
 - **Hydrogen scorecard row?** (card cmsg_011bkBLBMGfXd4kzKFRJBWKuU38bTxb81iCX9eciEqtuPP, 2026-12-19)
   - Work-around: results stay in the audit doc and probes on PR 14119. Nothing is wired.
   - Narrowed: QOU's α moves hydrogen level ratios by under 1e-14 (F3 = 3.25e-15, Form B vs CODATA). The remaining 4.3e-10 is higher-order QED, so a row would test QED. Recommended: no row.
+- **Is ln k0(1S) a period, and is the series identity a theorem?** (2026-12-19, 04:50Z)
+  - Work-around: proved the algebraic parts in Lean (BetheLogSeries.lean); the probes carry the 90-digit value.
+  - Narrowed: ln k0(1S) = 2 + 4 ln 2 + sum_k (2/k - I_k), with I_k in closed form in Q(a) + Q(a) ln(2k/(k-1)), a = (k-1)/(k+1). Same shape as gamma. Agrees with the corrected so(4,2) integral to 32 digits. Open: derive the constant 2 + 4 ln 2 (small-y regularisation) and justify the termwise interchange. Possible shared Sturmian machinery with PR 15815 (polarizability 9/2).
 
-<!-- file:section-lean-backing-gists.md (modified 2026-12-19 04:12Z) -->
+<!-- file:section-lean-backing-gists.md (modified 2026-12-19 04:44Z) -->
 #### Section: Lean backing gaps and gist formalisation (19 beans, triage group E)
 
 Thread: [Close Lean backing gaps and formalise gists](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUoxFbqdoJDBKkmqxinKQMA)
-Updated: 2026-12-19 05:50Z
+Updated: 2026-12-19 08:00Z
 
 #### Status
 - Completed (already done on main): qou-4b23, qou-8vil.
 - Branch claude/project-thread-byavpu (no PR until the owner taps), all sorry-free, strangler ratchets clean:
   - 9b9293b02: HabiroPrimeCyclotomicIdeal.lean (qou-sz2a; the claimed transverse equality is false unless p^r = 2), FiniteAutomatonHeckeInterference.lean (qou-fr1t).
   - a3139d0b2: FluidDynamics/PolynomialQuantumStress.lean, two-vertex edge Madelung identity (qou-qs4d).
-  - next commit: Core/BoxBallTwoSoliton.lean, decided instance of the ±2·min phase shift (qou-zb3v).
+  - 46a099bdd: Core/BoxBallTwoSoliton.lean, decided instance of the ±2·min phase shift (qou-zb3v).
+  - b92b6781e: Core/HeckeNormalForm.lean, computable Hecke normal form for every n with quadratic, far and braid relations proved (qou-ja3t step 1); box-ball one-soliton free motion for all lengths.
+  - 4090e7f49: Core/HeckeNormalFormBasis.lean, the standard elements are a basis of H_{n+1}(q) for every n (Jones spanning + rank count + Orzech); nf_eq_iff solves the word problem. Strangler flags it as a new T3 module (see owner questions).
+  - 03fe799f6: stable-atom-decidable.lean, normal form wired in as step 1 (ofWord, ofWord_nf, ofWord_congr, H_2 eval examples). Wedderburn data still inputs.
 - Narrowing notes pushed: qou-3egm (Specht trace reduces to one cited LR-restriction theorem; Mathas/Geck–Pfeiffer not in library), qou-qs2b, qou-qs3c, qou-qs4d (mapped to OpenInterfaceClosures theorems already on main).
-- Left open, need owner input, network or content authoring: qou-4xrs, qou-lz3i, qou-q40u (reference verification; crossref not reachable), qou-cs3t, qou-lr2s, qou-ar1m (speculative or content sections, ask-owner), qou-ng5f (GNVW index, large), qou-ja3t (computable Hecke normal form, large), qou-9y6i (conjecture), qou-hysr part 2 (Kuperberg spider).
+- Left open, need owner input, network or content authoring: qou-4xrs, qou-lz3i, qou-q40u (reference verification; crossref not reachable), qou-cs3t, qou-lr2s, qou-ar1m (speculative or content sections, ask-owner), qou-ng5f (GNVW index, large), qou-ja3t (basis and step-1 wiring done on the branch; still needs Wedderburn data toPrim/energy/gram from H_n(q)), qou-9y6i (conjecture), qou-hysr part 2 (Kuperberg spider).
 
 #### Owner questions
-- Open the math PR for the Lean on claude/project-thread-byavpu? (card cmsg_011bkBLBMGfXd4kzKFRJBWKuGgUJzJaVXdy1FeXYCDk9GR, recommended: open). The card named the first two files; the branch now also carries the edge Madelung identity and the box-ball instance.
+- Open the math PR for the Lean on claude/project-thread-byavpu? (card cmsg_011bkBLBMGfXd4kzKFRJBWKuGgUJzJaVXdy1FeXYCDk9GR, recommended: open). The card named the first two files; the branch now also carries the edge Madelung identity, the box-ball results and the Hecke normal form.
   - Work-around: the commits stay on the branch; the bean notes record each result.
-  - Narrowed: the change is additive (four new files plus four imports), and nothing reads the files yet.
+  - Narrowed: the change is additive (six new files plus six imports, and one wiring section in stable-atom-decidable.lean).
+- How should HeckeNormalFormBasis.lean pass the strangler check? (card cmsg_011bkBLBMGfXd4kzKFRJBWKu2p9mBzpYcpmytNRLeRKp8q, recommended: admit as T3 with a Strangler-admit line.)
+  - Work-around: the file stays on the branch; nothing merges until answered.
 
 <!-- file:section-lean-verify-helper.md (modified 2026-12-19 04:25Z) -->
 #### Lean verification helper (parallel to merge steward)
@@ -474,7 +484,7 @@ Updated 2026-12-19 04:05Z.
 - m_H product: preregistered sewing-rule-only reading gives 106.29 GeV (-15.1 %); 6/5 is load-bearing and not from the sewing rule. Files: /mnt/project-files/mh-sewing-rule/. Audit on #15736 (head 928295ca09).
 - C (CKM CP-phase sign) and D (Weyl kinetic operator) asked of coordinator as sibling threads.
 
-<!-- file:section-n26-one-strand.md (modified 2026-12-19 04:21Z) -->
+<!-- file:section-n26-one-strand.md (modified 2026-12-19 04:44Z) -->
 #### N26: one strand per constituent (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U)
 
 Updated 2026-12-14 02:34Z. Static until the owner answers the option-3 card; no further timed refreshes until then.
@@ -536,6 +546,16 @@ PR #14243 (issue #14242), branch claude/project-thread-z5xvy2, head 684052ea3ca.
 - PR #14243 head a65aff11e9d. New since 684052e: 9b9e032 four-term pair nucleon in characters (Lean QOU.Confinement.four_term_pair_nucleon sorry-free; table 1 and its producer binned), a65aff1 family 3 prose (single-wrap n-p difference in characters). Merge steward told about 9b9e032.
 - Open owner questions unchanged: KG re-pin (sci#313), the float64 confinement producer behind the nuclide-grid net figures, the MAE 4.4% sentence.
 
+#### Update 2026-12-19 ~05:10Z
+- PR #14243 head 7c9d85b3a9f (merged main; conflicts resolved; main's new intros had linked two blocks retired here, links removed). Mergeable; steward told.
+- Electron naming sweep dropped: owner ruling 2026-12-18 keeps the electron σ₀σ₁σ₀ ∈ B₃ (migration to B₂ cancelled).
+- Bean qou-7lyl was already completed on the beans branch (2026-12-15).
+- Remaining for this thread: owner questions only (KG re-pin sci#313; float64 confinement producer behind the nuclide-grid net figures in rem:demand-stability-beta-scaling; MAE 4.4% sentence). Work-around for each: leave as is, noted in the PR.
+
+#### Update 2026-12-19 ~05:40Z
+- Exact port of confinement-operator-selection.py (float64 producer) run: max |exact - f64| = 3.4e-16, no 3dp figure moves, demand counts identical. Commit b8db3e6 on local branch claude/confinement-selection-exact-2026-12-19 (not pushed; needs permission). Copies: /mnt/project-files/confinement-selection-exact/.
+- Owner question reframed: nuclide-grid figures already mpf (all_nuclides_sdp_admissibility_mp.py); the open choice is only whether to wire the exact confinement producer (no number changes).
+
 <!-- file:section-n64-long-wavelength.md (modified 2026-12-19 01:03Z) -->
 #### Section: n64-long-wavelength
 Thread: [Derive N64 long-wavelength effective action](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)
@@ -577,7 +597,7 @@ Updated: 2026-12-19T01:03Z
 #### Refresh cadence
 - Nothing has changed for 13 hours, so scheduled refreshes have stopped. PR 14183 is subscribed, so the merge or any review or CI event wakes this thread, and this file is updated then.
 
-<!-- file:section-proof-sketches.md (modified 2026-12-19 04:23Z) -->
+<!-- file:section-proof-sketches.md (modified 2026-12-19 04:34Z) -->
 #### Section: proof sketches to full proofs (bean qou-skf0)
 
 Thread: [Write proof sketches as full proofs](#cmsg_011bkBLBMGfXd4kzKFRJBWKu3uJ92AgLHXiv83E6wKNsip)
@@ -602,6 +622,12 @@ Updated: 2026-12-19 04:40Z
 - Q4 (PR 15802): should the curvature-rank sketches (curvature-rank-gb-stratification, unified-curvature-rank-mass-formula) use the Coxeter-length filtration?
   - Work-around: CoxeterLengthFiltration.lean defines it on the group algebra and proves it is a filtration (monotone, exhaustive, multiplicative). No content block uses it yet.
   - Narrowed: the choice is between this filtration and some other definition of GB depth. The Hecke-algebra version also needs T_s T_w ∈ F_{ℓ(w)+1}, and Lean has no Hecke algebra yet.
+- Q5 (PR 15802): the corollary of frobenius-self-duality-forces-lp-dual-extraction says every τ-extracted coefficient is a shadow price. Should it be reworded to cover only the LP's dual variables?
+  - Work-around: Lean shadow_prices proves the restricted form (subgradient of the value function, plus complementary slackness). The audit records the restriction.
+  - Narrowed: only the corollary's wording is at stake. For other τ-extracted numbers the claim is an identification, not a theorem.
+- Q6 (PR 15802): unified-curvature-rank-mass-formula sums k = 0 … n−1. If depth(λ) is read through the length filtration, depth is not injective on blocks (Lean, rank one) and reaches 3 at n = 3 (hand computation). Should the sum range change, or the depth definition?
+  - Work-around: the audit records both facts. No content block is touched.
+  - Narrowed: only the choice of the depth notion is open. Under the length reading, the graded-piece statement of curvature-rank-gb-stratification is proved at q = 1.
 
 <!-- file:section-rehome-orphan-beans.md (modified 2026-12-19 04:05Z) -->
 #### Section: Re-home orphan beans (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuAiZu3NLDBWBmCaPrW59RsC)
@@ -859,3 +885,4 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T03:57:41Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T04:13:44Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T04:29:28Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T04:47:35Z keeper: heartbeat (0 live peer(s) under qou-swrm).
