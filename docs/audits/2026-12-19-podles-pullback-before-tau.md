@@ -1,0 +1,91 @@
+# Pulling the Podleś q-sphere back before τ
+
+Owner, 2026-12-18 16:35:30Z (card tap, verbatim option): *"Yes, and research the q-sphere
+pullback"*. Lead 9 of the 2026-12-19 derivation-gap ranking
+(`/mnt/project-files/derivation-gap-ranking-2026-12-19/ranking.md`), dispatched 2026-12-19 on the
+owner's *"Dispatch siblings on each lead"*.
+
+**Status: research note. No content block, no Lean, no number changes.** It states what can and
+cannot be pulled back, names a precise Lean target for each route, and stops there. The routes go
+to the owner on a decision card before any math PR (ask-owner rule, 2026-12-07).
+
+## 0. Question
+
+The 2026-12-18 ruling puts the coordinate coalgebra of `G = Aut(τ)` before τ, as the image of the
+matrix-coefficient map `coeff : L_V → A` out of the internal coend `L = ∫^X X ⊗ ᘁX`
+(`QOU/PreTranscription/T0FrameMatrixCoefficients.lean`: `coeff_dinatural`, `coeff_frt`,
+`coeff_comul`, `coeffP_tensor`). After τ, `L_V` becomes `O_q(SU(2))`. The Podleś spheres
+`S²_{q,c}` are quotient spaces of `O_q(SU(2))`. Which part of that structure exists before τ?
+
+## 1. Literature (read first)
+
+* **Podleś 1987** (`podles1987`), *Quantum spheres*: the one-parameter family `S²_{q,c}`,
+  `c ∈ [0, ∞]`, of quantum homogeneous spaces of `SU_q(2)`; `c = 0` is the standard sphere
+  (quotient by the diagonal `U(1)`), `c > 0` are not quotients by a quantum subgroup.
+* **Noumi–Mimachi; Dijkhuizen–Koornwinder; Koornwinder 1993** (`koornwinder1993`): each
+  `S²_{q,c}` is the algebra of invariants of a *twisted primitive* element (a coideal, not a
+  Hopf subalgebra) of `U_q(sl₂)`; the zonal spherical functions are Askey–Wilson polynomials.
+  Koelink–Stokman 2003 (`koelink-stokman-2003`) for the full family.
+* **Kolb–Stokman, arXiv:0812.4459**, *Reflection equation algebras, coideal subalgebras and their
+  centres*: a character of the reflection equation algebra (Majid's transmuted, or covariantized,
+  coordinate algebra) defines a coideal subalgebra. This generalises Noumi's construction and is
+  exactly the mechanism that produces the Podleś family: a solution `K ∈ End(τV)` of the
+  reflection equation gives the coideal.
+* **Kolb 2014** (`kolb2014`) and **Balagović–Kolb 2015** (`balagovic-kolb-2015`): quantum
+  symmetric pairs and the universal K-matrix. **Kolb, arXiv:1705.04238**, *Braided module
+  categories via quantum symmetric pairs*: the representations of a quantum symmetric pair coideal
+  form a braided module category over `Rep U_q(g)`; the K-matrix is the module-category braiding.
+* **Ostrik, math/0111139**, and **EGNO 2015** (`etingof-gelaki-nikshych-ostrik2015-tensor-categories`)
+  ch. 7: a module category `M` over `C` and an object `m` give the internal endomorphism algebra
+  `End_M(m)`, an algebra in `C` (or `Ind C`). Classical example: `O(G/K)` is the internal end of the
+  trivial object of `Rep K` as a `Rep G`-module category.
+* **Ben-Zvi–Brochier–Jordan 2018** (`ben-zvi-brochier-jordan2018-integrating`): braided module
+  categories correspond to modules over the reflection equation algebra; already ruled on
+  2026-12-10 (remark `rem:internal-coend-reflection-equation-algebra`).
+* **Majid 1995** (`majid1995`), ch. 10: transmutation; the braided product on `L` used in
+  `coeffP_tensor`.
+
+The library holds no ingested copy of Podleś 1987 (bibliography entry only). The 2026-12-14 audit
+`2026-12-14-algebraic-podles.md` is a different question (Hopf quotients of `O_q(SL₂)` for the fusion
+rule) and does not overlap. The 2026-12-07 audit `2026-12-07-podles-bring-galois-connection.md`
+treats the standard sphere `c = 0` as a Hopf–Galois quotient after τ.
+
+## 2. Structural finding
+
+**(a) A character of `L` before τ sees only central data.** A morphism `L → 𝟙` in `C` is, by the
+coend's universal property, a dinatural family `χ_X : X ⊗ ᘁX → 𝟙`. Taking mates through the
+coevaluation, `θ_X = (ρ⁻¹ ≫ X ◁ η ≫ α⁻¹ ≫ χ_X ▷ X ≫ λ) : X → X`, dinaturality of `χ` is
+naturality of `θ`. So pre-τ characters of `L` are natural endomorphisms of the identity functor on
+the dualizable objects. On `Rep U_q(sl₂)` that is one scalar per simple object: the centre. Under
+τ these give only central (bi-invariant) points, never a non-trivial coideal.
+
+**(b) Hence the Podleś parameter `c` is post-τ as a character.** The Podleś K-matrix for `c > 0`
+is an element of `End(τV)` that does not commute with the braiding on `V ⊗ V`; it is not a
+morphism of `C`. A character that produces it exists only after τ (Kolb–Stokman).
+
+**(c) What does pull back: a module category.** Before τ, the datum that carries `c` is a
+`C`-module category `M_c` with an object `m` (Kolb 1705.04238: the coideal's representations, with
+the K-matrix as module braiding). The q-sphere is the internal endomorphism algebra
+`S_c = End_{M_c}(m)`, an algebra in `Ind C`, and τ carries it to `S²_{q,c}` inside `τ(A)`. The
+2026-12-18 map `coeff : L_V → A` composes with the canonical coaction of `L` on `End_M(m)`; that is
+the pre-τ form of "`S²_{q,c}` is a right `O_q(SU(2))`-comodule algebra".
+
+This is a scope-(a) statement for the character route (it holds for characters natural in every
+morphism of `C`); it does not exclude a pre-τ Podleś sphere, it says where it lives.
+
+## 3. Lean targets (none written yet)
+
+| Route | Statement | Stage |
+|---|---|---|
+| A | `charOfCoend_natural`: a dinatural family `X ⊗ ᘁX → 𝟙` on objects with left duals gives a natural transformation `𝟭 → 𝟭` on them, and back (mates), in a monoidal category with no ring | T0 (category only) |
+| B | internal end: for a left `C`-action on `M` with internal Hom, `End_M(m)` is a monoid object and carries an `L`-coaction compatible with `coeff` | T0, but needs a module-category action structure the pinned Mathlib may not have |
+| C | the `U_q(sl₂)` check after τ: the Podleś K-matrix solves the reflection equation and is not a C-morphism | T2/T3, post-τ, Volume I Models only |
+
+Route A is small and closes (a)–(b) formally. Route B is the positive pull-back and is larger.
+Route C stays after τ and belongs with the Podleś block in Models (2026-12-18 placement).
+
+## 4. Open
+
+* Route B cost: the pinned Mathlib has `Mathlib/CategoryTheory/Monoidal/Action/Basic.lean` (`MonoidalLeftAction`), so the action structure exists; internal Hom for an action does not, and would be written here.
+* Whether the jet-rigid hypothesis (duals only for `V` and the truncations) changes (a): it does
+  not, since `End_C(V)` is still scalars, but this should be stated on the restricted objects.
