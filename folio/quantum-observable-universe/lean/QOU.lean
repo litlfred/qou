@@ -547,6 +547,7 @@ import QOU.BraidsAndKnots.BraidWordOnShellAndMagicReadout
 import QOU.BraidsAndKnots.Brunnian
 import QOU.BraidsAndKnots.BurauB3Faithful
 import QOU.BraidsAndKnots.CFromColorFlavorSwap
+import QOU.BraidsAndKnots.CasimirConnectionFlatness
 import QOU.BraidsAndKnots.ChiralTwistTransfer
 import QOU.BraidsAndKnots.ClosedFormInterfaceFactors
 import QOU.BraidsAndKnots.ColorFlavorIsospinSelection
