@@ -295,3 +295,23 @@ Verdict (primary arm):
 - NO GAIN otherwise.
 Diagnostic, not scored: the same with a_vol = 15.8. Scope (a): one force shape at one corpus range; a fail
 does not exclude other momentum dependence.
+
+## Addendum 12 (2026-12-19, before running): which cells carry the isovector stiffness, and what x0 do the edges imply?
+
+Lean `ZeroRangeChannelWeights.lean` (sorry-free) derives, from S-wave channel counting, the pair weights of a
+zero-range force t(1 + x P_sigma): 4 w_like = 1 - x, 8 w_pn = 4 + 2x, so w_like/w_pn = (1 - x)/(2 + x) and,
+under random mixing, isovector/volume = (2x + 1)/3, the L1 factor. The readout's edges carry exactly this
+two-weight structure (b_un for pn, b_like = b_un * w_like_ratio for like pairs, w_like_ratio derived from braid
+weights in tetrahedral_3d_simplicial_binding.py). So the edges imply x0_e = (1 - 2r)/(1 + r), r = w_like_ratio,
+with nothing fitted. Disclosure: the corpus records w_like/pn = 0.788 (bean qou-8d6i 3x), seen before this
+addendum, which gives x0_e about -0.32 and an L1 Lane term c_pot(x0_e) = ((2 x0_e + 1)/3)(a_vol + (9/5) a_kin)
+of about 4 MeV. So the expected answer to part 2 is TOO SOFT; the new information is part 1.
+
+Sample and method: the 79 Addendum-8 nuclides, G arm (ascend from production; S_G must reproduce
+virial-half.witness.json to 1e-9 MeV). Split S_G into edges, faces, tetrahedra, hinges. For each part, global
+OLS on [A, A^(2/3), (N-Z)^2/A] gives a_part and c_part (c = minus the (N-Z)^2/A coefficient).
+1. Report c_part for each cell type and their sum (= c_cells = 10.479).
+2. x0_e from r; c_pot(x0_e) against c_need = 18.621 (Addendum 10), CONSISTENT iff within 2 MeV.
+3. Edge check: EDGES FOLLOW ZERO-RANGE iff |c_e/a_e - (2 x0_e + 1)/3| <= 0.05 (random-mixing prediction;
+   the ground-state arrangement may move it, which is what this checks).
+Scope (a). Nothing is wired.
