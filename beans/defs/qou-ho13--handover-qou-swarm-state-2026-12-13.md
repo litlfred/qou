@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T11:11:00Z
+updated_at: 2026-12-19T11:27:39Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,7 +30,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-19T11:11:00Z
+- none pushed within 30 min as of 2026-12-19T11:27:39Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -52,7 +52,7 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-19T11:11:00Z from live section files._
+_Generated 2026-12-19T11:27:39Z from live section files._
 
 **Section: aether filtrations, global inverse problem** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX)) — from `section-aether-filtrations-inverse.md`
 - None for the owner. Both cards answered 23:34Z (admit; narrow statements).
@@ -497,7 +497,7 @@ Updated: 2026-12-19T01:05Z — PRs 14135 and 14241 merged. EPW 32^3 run died aft
 #### Next step
 - Owner approved (23:44Z) retrying EPW. Pure conda QE 7.4 chain crashed at the same EPW step. Now building QE 7.4.1 from source with bounds checking (/tmp/qe-src) to rerun EPW or locate the fault.
 
-<!-- file:section-mixing-electroweak.md (modified 2026-12-19 03:57Z) -->
+<!-- file:section-mixing-electroweak.md (modified 2026-12-19 11:13Z) -->
 #### Finish mixing and electroweak PRs (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuUNWRop9rtGWtRriCV7kNNU)
 
 Updated 2026-12-19 04:05Z.
@@ -523,9 +523,10 @@ Updated 2026-12-19 04:05Z.
 
 #### Next
 - m_H product: preregistered sewing-rule-only reading gives 106.29 GeV (-15.1 %); 6/5 is load-bearing and not from the sewing rule. Files: /mnt/project-files/mh-sewing-rule/. Audit on #15736 (head 928295ca09).
+- 6/5 per-carrier test (preregistered): fails, Z/W would be +33.4 %; 6/5 can only sit on the gauge→scalar step. Audit §5 on #15736 (head 4da56c5d92).
 - C (CKM CP-phase sign) and D (Weyl kinetic operator) asked of coordinator as sibling threads.
 
-<!-- file:section-n26-one-strand.md (modified 2026-12-19 05:01Z) -->
+<!-- file:section-n26-one-strand.md (modified 2026-12-19 11:21Z) -->
 #### N26: one strand per constituent (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U)
 
 Updated 2026-12-14 02:34Z. Static until the owner answers the option-3 card; no further timed refreshes until then.
@@ -602,6 +603,7 @@ PR #14243 (issue #14242), branch claude/project-thread-z5xvy2, head 684052ea3ca.
 - qou-akdup cross-check fix reproduced by the citations thread (PR 15767); my ac4f825 dropped.
 - qou-baye: 13 root orphan witnesses retired to fsh-guts (bin d92a7cc2de3), baselines drained 865 raw-float64 fields. Local commit 21fa364542d on claude/orphan-witness-retire-2026-12-19, waits for 14243 to merge.
 - Local, unpushed: claude/confinement-selection-exact-2026-12-19 (b8db3e6), claude/orphan-witness-retire-2026-12-19 (21fa364).
+- PR 15872 (issue 15871) opened 2026-12-19 11:20Z: confinement port + qou-baye + dgpd 7 chains, head 79a8198ac03
 
 <!-- file:section-n64-long-wavelength.md (modified 2026-12-19 01:03Z) -->
 #### Section: n64-long-wavelength
@@ -1008,3 +1010,4 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T10:36:48Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T10:53:25Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T11:11:00Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T11:27:39Z keeper: heartbeat (0 live peer(s) under qou-swrm).
