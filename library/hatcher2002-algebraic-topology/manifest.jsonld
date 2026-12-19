@@ -11,7 +11,7 @@
   ],
   "title": "Algebraic Topology",
   "contains": [],
-  "provenance": "referenced",
+  "provenance": "ingested",
   "inSubgraph": "https://litlfred.github.io/qou/directory/library",
   "license": "https://pi.math.cornell.edu/~hatcher/AT/ATpage.html",
   "licenceRecord": {
@@ -26,6 +26,6 @@
     "title_from": "referenced.json identity.title",
     "source_file": "Hatcher_Allen_-_Algebraic_Topology.pdf",
     "source_sha256": "6807776e7ba6d864aa5415592702e0ecfb9fba3765005882b46b32fc5131e6be",
-    "disposition": "referenced source: exposition exemplar, text withheld except short attributed excerpts"
+    "disposition": "referenced source — recorded, text withheld by licence"
   }
 }
