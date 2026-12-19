@@ -10,7 +10,7 @@ tags:
     - axiom-field-audit
     - de-vacuification
 created_at: 2026-11-19T08:19:51Z
-updated_at: 2026-12-19T17:25:38Z
+updated_at: 2026-12-19T17:54:01Z
 parent: qou-dxbw
 ---
 
@@ -135,3 +135,17 @@ Bean stays open: the bulk 866-carrier scope is not re-measurable without a produ
 
 ## 2026-12-19 18:10Z — producer added (PR #16042, issue #16041)
 scripts/lean-axiom-field-audit.py regenerates the witness (syntactic; selftest controls). At main 3368248bd4: 2749 Prop-field carriers; inhabited 1148, conditional_only 74, toy_only 48, uninhabited 1479; axiom 0, opaque 84, sorry 5. Not one-to-one comparable with the 2026-11-19 figures. Mostow class fix awaiting owner card.
+
+## 2026-12-19 — trivially-inhabiting census triage (thread 'Drain witness and exact-arithmetic hygiene beans')
+
+`scripts/trivially-inhabiting-instance-census.py` on origin/main (2026-12-19 ~18:05Z) reports 11 instances that fill a field with constant content, 10 of them unguarded, **5 actionable** (down from 7 on 2026-12-15: R5FullWitness and LiftedCrossingLocality have dropped off). Each was read by hand:
+
+| instance | constant field(s) | verdict | why |
+|---|---|---|---|
+| `HasHoefsmitData 0 0` (WedderburnMassFormula.lean:85) | numGenerators=0, V_std=0 | **legit** | the empty nucleus: no generators; the eigenvalue products are empty products = 1 |
+| `HasHe4ChannelActiveSet` (he4-channel-active-set.lean:130) | xDD=xHe3n=yTp=0 | **legit** as zeros | forced by complementary slackness and the active set the instance's own proof fields certify. The census does not flag the separate issue that every numeric field is a hand-copied witness value |
+| `HasFiniteLPDuality heckeTwoFrobeniusLP` (BridgeCarrierConstructiveDischarges.lean:349) | w=0 | **legit** | the box multiplier is zero at the certified optimum; feasibility and gap 0 are proved |
+| `CanonicalMarkovWeightsH3.canonicalInstance` | y111=0 | **legit** | under convention D the (1³) weight vanishes (ocneanuWeight_conventionD_eq_zero_of_three_rows) |
+| `MostowRigidity Unknot` (Confinement/MostowRigidity.lean:78) | volume=0 | **genuine defect, in the class rather than the zero** | volume 0 is right for the unknot. But `mostow_gap` is documented as a lower bound on the distance to the next volume in the hyperbolic-volume spectrum, and the class never states that property: `mostow_gap_pos` is the only constraint, so the instance's `mostow_gap := 1` is unconstrained, and `mass_eigenvalue_isolated` just restates the field. This is the `proof-claims-unencoded` shape. The fix changes math content, so it goes to the owner on a card |
+
+Net: 4 legit, 1 real defect (MostowRigidity). No Lean changed.
