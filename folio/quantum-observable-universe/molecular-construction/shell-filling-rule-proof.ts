@@ -5,8 +5,10 @@ export default proof({
   title: "Proof of Shell filling minimises $\\Phi_1$: the LP dual of the electron assignment",
   uses: [
     "prop:shell-filling-rule",
-    "def:electron-shell-braid-capacity",
-    "prop:shell-capacity-self-square",
+    "rem:shell-filling-rule-aufbau-hund",
   ],
   cites: ["bertsimas1997"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): forward pointer inside the proof (reading order): \"; that reading is [Aufbau and Hund rules from the $\\Phi_1$ minimisation](#rem:shell-filling-rule-aufbau-hund)\"" },
+  ],
 });

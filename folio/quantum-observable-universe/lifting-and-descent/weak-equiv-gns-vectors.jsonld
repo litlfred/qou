@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-weak-equiv-gns-vectors",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:weak-equiv-gns-vectors",
+  "kind": "remark",
+  "title": "GNS vectors across brane levels",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-weak-equiv-invariance",
+    "papers/quantum-observable-universe/blocks/prop-vacuum-state"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-weak-equiv-invariance",
+  "tags": [
+    "vacuum-state",
+    "gns",
+    "weak-equivalence"
+  ],
+  "text": "weak-equiv-gns-vectors.md",
+  "provenance": "authored"
+}

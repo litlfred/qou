@@ -7,7 +7,7 @@ export default remark({
   interprets: "rem:transcendental-accounting",
   uses: [
     "rem:transcendental-accounting",
-    "conj:knot-indexed-convolution-grid",
+    "prop:knot-indexed-convolution-grid",
   ],
   cites: ["thurston1978"],
   tags: [

@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-geometry-of-incompleteness-horizon-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:geometry-of-incompleteness-horizon-reading",
+  "kind": "remark",
+  "title": "The horizon reading of incompleteness",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-geometry-of-incompleteness",
+    "papers/quantum-observable-universe/blocks/def-jet-horizon"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-geometry-of-incompleteness",
+  "tags": [
+    "incompleteness",
+    "jet-horizon",
+    "interpretation",
+    "information-theory"
+  ],
+  "text": "geometry-of-incompleteness-horizon-reading.md",
+  "provenance": "authored"
+}

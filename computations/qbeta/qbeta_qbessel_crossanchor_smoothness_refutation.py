@@ -101,12 +101,13 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
+from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+set_compute_dps(85)
 
 # ── Anchors + CAL-anchored c_3 (sources cited inline) ────────────────────────
-# q₀ values: qbeta_chain4_kashiwara_step3_cross_anchor.py (Q_PROTON / Q_MUON).
-Q0_PROTON = mpf("1.10997858275138080759166909561")
-Q0_MUON = mpf("1.10997859555418057528159407961")
+Q0_PROTON = q_at(85)
+Q0_MUON = q_muon_at(85)
 # c_3 targets, at BOTH muon values the corpus carries.
 #
 # 🛑 THE LABELS WERE BACKWARDS (corrected 2026-08-29, bean `qou-kt8o`). This
@@ -321,5 +322,5 @@ _sys.path.insert(0, _os.path.join(_d, "substrate"))
 from witness_base import WitnessBuilder  # noqa: E402
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
 witness["scriptFile"] = _os.path.basename(__file__)
-out.write_text(json.dumps(witness, indent=2, ensure_ascii=False) + "\n")
+atomic_write_json(out, witness, indent=2, ensure_ascii=False)
 print(f"\nwitness → {out}")

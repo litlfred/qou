@@ -41,17 +41,22 @@ sys.path.insert(0, str(HERE.parent / "tools" / "pyhecke" / "python"))
 def main() -> int:
     print("=== SDP-active-set bond graph: DEGENERACY test (H₃ operator-selection LP-dual) ===\n")
     try:
-        import numpy as np
+        from mpmath import mp, mpf
         from pyhecke import gram as G
         from lp_dual_solver import solve_operator_selection_lp
     except Exception as e:
         print(f"(pyhecke/LP unavailable: {e}) — verdict from corpus (he3 probe + 2026-06-18 audit): DEGENERATE.")
         return 0
 
-    t = np.array(G.TR_M, dtype=float)
-    Gm = np.array(G.G, dtype=float)
+    # Exact-precision inputs: t and G as 45-digit decimal strings at q0
+    # (convention D), solved by clarabel-MPFR at 167 bits. Was f64 numpy
+    # arrays into scipy HiGHS, so every dual carried ~16 digits (bean
+    # qou-f7af). QOU_REQUIRE_CLARABEL is not needed: backend="clarabel"
+    # raises if the binary is missing instead of falling back.
+    t = G.tr_m_mp_strings()
+    Gm = G.gram_matrix_mp_strings()
     print(f"NF basis: {G.NF_NAMES}")
-    print(f"t_i = tr_M(b_i): {np.round(t, 4).tolist()}\n")
+    print(f"t_i = tr_M(b_i): {[mp.nstr(mpf(x), 6) for x in t]}\n")
     all_deg = True
     # The full dual is kept, not just the verdict. It used to be computed here
     # and discarded: the witness recorded `sdp_bondgraph_degenerate = 1` and
@@ -61,12 +66,14 @@ def main() -> int:
     # For a witness whose whole claim IS about the duals, that left the claim
     # unauditable. Bean `qou/augu`.
     duals = []
-    for lbl, ntar in [("|tr_M(proton)|≈0.66", 0.6614), ("identity 1.0", 1.0),
-                      ("Σ t_i", float(t.sum()))]:
-        r = solve_operator_selection_lp(t, Gm, ntar).to_dict()
+    with mp.workdps(50):
+        t_sum = mp.nstr(mp.fsum(mpf(x) for x in t), 45)
+    for lbl, ntar in [("|tr_M(proton)|≈0.66", "0.6614"), ("identity 1.0", "1"),
+                      ("Σ t_i", t_sum)]:
+        r = solve_operator_selection_lp(t, Gm, ntar, backend="clarabel").to_dict()
         deg = abs(r["y0_star"]) < 1e-9 or len(r["active_set"]) <= 1
         all_deg &= deg
-        duals.append({"n_target_label": lbl, "n_target": repr(float(ntar)),
+        duals.append({"n_target_label": lbl, "n_target": ntar,
                       "degenerate": bool(deg), **r})
         print(f"  n_target={lbl:<20} y0*={r['y0_star']:+.6f}  active_set={r['active_set']}  "
               f"{'DEGENERATE' if deg else 'non-degen'}")
@@ -80,7 +87,7 @@ def main() -> int:
 
     try:
         from witness_base import WitnessBuilder
-        wb = WitnessBuilder("binding-sdp-bondgraph-degenerate", engine="scipy-lp")
+        wb = WitnessBuilder("binding-sdp-bondgraph-degenerate", engine="clarabel-mpfr-lp")
         wb.set_description(
             "EXPLORATORY: the SDP-active-set route to the nuclear bond graph is degenerate "
             "(H₃ operator-selection LP-dual: y0*=0, only identity active, at every demand). "
@@ -100,6 +107,10 @@ def main() -> int:
         for key in ("y0_star", "y_star", "active_set", "primal_obj",
                     "dual_obj", "duality_gap"):
             wb.add_data(key, [d[key] for d in duals])
+            # The solver's 50-digit decimals ride beside each f64 field, so
+            # the hoisted copy keeps them too (bean qou-f7af).
+            if all(d.get(f"{key}_str") is not None for d in duals):
+                wb.add_data(f"{key}_str", [d[f"{key}_str"] for d in duals])
         wb.add_caveat(
             "y0_star = 0 with active_set = {0} at every target is the "
             "t = G e_0 signature: the basis contains the identity, so "

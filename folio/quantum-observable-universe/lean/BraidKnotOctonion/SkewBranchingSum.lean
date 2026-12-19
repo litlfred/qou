@@ -97,7 +97,6 @@ theorem fDimSkew_branching_corners (outer inner : YoungDiagram)
     (hcard : inner.cells.card < outer.cells.card) :
     fDimSkew outer inner
       = ∑ c : {c : ℕ × ℕ // IsCornerCell outer c}, fDimSkew (eraseCorner outer c.1 c.2) inner := by
-  classical
   by_cases hle : inner ≤ outer
   · have hpos : 0 < (skewCellsOf outer inner).card := by
       have hc : (skewCellsOf outer inner).card = outer.cells.card - inner.cells.card := by
@@ -139,9 +138,11 @@ noncomputable def skewPair (μ : YoungDiagram) (k : ℕ) : ℕ :=
   ∑ ν : {ν : YoungDiagram // ν.cells.card = k}, numStandardYoungTableaux ν.1 * fDimSkew ν.1 μ
 
 /-- **The base case.**  At `k = |μ|` the only diagram containing `μ` is `μ` itself. -/
+private instance decEqYoungDiagramLocal : DecidableEq YoungDiagram := fun μ ν =>
+  decidable_of_iff (μ.cells = ν.cells) YoungDiagram.ext_iff.symm
+
 theorem skewPair_card (μ : YoungDiagram) :
     skewPair μ μ.cells.card = numStandardYoungTableaux μ := by
-  classical
   unfold skewPair
   rw [Finset.sum_eq_single (⟨μ, rfl⟩ : {ν : YoungDiagram // ν.cells.card = μ.cells.card})]
   · rw [fDimSkew_self, mul_one]
@@ -163,7 +164,6 @@ Expand `f^{λ/μ}` by `fDimSkew_branching_corners`, reindex the `(λ, corner)` p
 the resulting inner sum with `upSum_eq`. -/
 theorem skewPair_succ (μ : YoungDiagram) (k : ℕ) (hk : μ.cells.card ≤ k) :
     skewPair μ (k + 1) = (k + 1) * skewPair μ k := by
-  classical
   have hbranch : ∀ LL : {LL : YoungDiagram // LL.cells.card = k + 1},
       numStandardYoungTableaux LL.1 * fDimSkew LL.1 μ
         = ∑ c : {c : ℕ × ℕ // IsCornerCell LL.1 c},

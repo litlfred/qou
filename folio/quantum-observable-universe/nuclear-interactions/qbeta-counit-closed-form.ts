@@ -22,6 +22,7 @@ export default proposition({
     "lean-verified",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "lean.ref is main's QOU.Nuclear.QbetaCounitClosedForm.qbeta_counit_closed_form (qbeta-counit-closed-form.lean), which derives Delta from the typed-crossing products in any R-algebra (delta_eq), its coordinate sum h^2/2 - h (eps_delta), the Markov trace h^2/2 - h z (trace_delta) and the closed form (the old ref took epsilon(Delta) as a definition); the drain branch's coordinate-vector bundle was dropped in the merge with main, 2026-12-11. Invertibility of 2, q and q - 1 is stated (rule 2). The measured-Q-value percentages move to rem:qbeta-counit-descending-comparison (rule 3); the Lean docstring no longer calls epsilon a counit." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): Formalized as `QOU.QBeta.CounitSigmaOne.h_eq_zero_of_image_one`." },
     {
       kind: "note",

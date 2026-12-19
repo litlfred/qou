@@ -1,4 +1,4 @@
-**Proposition.** *Split the five strands into a colour block of size $k$ and a weak block of size $m$, $k + m = 5$. In a block of size $k \ge 1$, the conjugate of a single strand is its complement in the block, a $(k-1)$-strand state, so the fundamental layer is self-conjugate exactly when $k = 2$. Suppose:*
+*Split the five strands into a colour block of size $k$ and a weak block of size $m$, $k + m = 5$. In a block of size $k \ge 1$, the conjugate of a single strand is its complement in the block, a $(k-1)$-strand state, so the fundamental layer is self-conjugate exactly when $k = 2$. Suppose:*
 
 - *(C) the colour block is non-abelian and its fundamental is not self-conjugate: $k \ge 2$ and $k \ne 2$;*
 - *(W) the weak block is non-abelian: $m \ge 2$.*

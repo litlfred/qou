@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "brio-wu1988",
+  "type": "article-journal",
+  "title": "An upwind differencing scheme for the equations of ideal magnetohydrodynamics",
+  "author": [
+    {
+      "family": "Brio",
+      "given": "M."
+    },
+    {
+      "family": "Wu",
+      "given": "C. C."
+    }
+  ],
+  "container-title": "Journal of Computational Physics",
+  "volume": "75",
+  "issue": "2",
+  "page": "400-422",
+  "issued": {
+    "date-parts": [
+      [
+        1988
+      ]
+    ]
+  },
+  "DOI": "10.1016/0021-9991(88)90120-9"
+}

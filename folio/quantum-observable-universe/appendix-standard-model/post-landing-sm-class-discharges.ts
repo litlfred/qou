@@ -13,7 +13,7 @@ export default theorem({
     "def:quantum-observable-universe",
     "def:aether-parameter",
     "def:hecke-normal-form",
-    "conj:borromean-diquark-quadrupole-split",
+    "ident:borromean-diquark-quadrupole-split",
   ],
   cites: [
     "koide1983prd",

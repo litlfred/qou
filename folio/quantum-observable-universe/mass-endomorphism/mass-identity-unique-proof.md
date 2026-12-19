@@ -1,4 +1,4 @@
-**Proof.** The mass
+The mass
 
 $$
   \mathfrak{m}(\varrho)

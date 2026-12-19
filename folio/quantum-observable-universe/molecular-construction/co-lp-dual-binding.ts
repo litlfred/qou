@@ -21,4 +21,7 @@ export default proposition({
     "conj:h2-lp-dual-binding",
   ],
   tags: ["CO", "LP-dual", "triple-bond", "optimal"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): forward pointer (reading order; the remark links back): \"; [the remark on the dative channel of $CO$](#rem:co-dative-third-channel) discusses the third bond\"" },
+  ],
 });

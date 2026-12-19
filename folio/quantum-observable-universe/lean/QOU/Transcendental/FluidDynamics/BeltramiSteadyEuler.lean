@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic
+import QOU.Core.BeltramiSteadyEuler
 
 /-!
 # Beltrami fields: steady Euler, exact Navier–Stokes, and the sl₂ Reeb field
@@ -27,25 +28,12 @@ Mathlib `deriv` of coordinate slices.
 hypothesis. Hence `e^{−νt} u` is an exact, globally smooth, `2π`-periodic NS
 solution (`abc_ns_exact`, `abc_periodic`).
 
-**Part C: the left-invariant model of `UT(Σ_g) = Γ\PSL₂(ℝ)`.** The basis
-`X = H/2`, `Y = (E+F)/2`, `V = (E−F)/2` of `sl₂(ℝ)` has brackets
-`[X,Y] = V`, `[X,V] = Y`, `[Y,V] = −X` (`sl2_brackets`, checked as 2×2
-matrices). Take the metric `diag(1, 1, s²)` and the Koszul connection of the
-left-invariant metric. Then:
-* `V` is Killing, since `ad_V` is skew;
-* `∇_V V = 0`;
-* `curl V = −s V`, so `curl² V = s² V`;
-* `Ric V = (s²/2) V` and `∇*∇ V = (s²/2) V`;
-* Weitzenböck holds on `V`: `∇*∇ V + Ric V = curl² V`;
-* the deformation viscous operator `Δ_H − 2 Ric` annihilates `V`.
-
-**Scope of Part C.** Part C is the computation on the Lie algebra, i.e. on
-left-invariant fields. It does *not* formalize that left-invariant
-fields, forms and the Levi-Civita connection descend to `Γ\PSL₂(ℝ)`. That
-step is standard: `Γ` acts on the left and every object here is
-left-invariant. Nor does it formalize that the manifold operators restricted
-to left-invariant data are the formulas used here. Both steps are stated in
-the audit as `[S]` (standard, not formalized).
+**Part C: the left-invariant model of `UT(Σ_g) = Γ\PSL₂(ℝ)`** (the metric Lie algebra
+`(sl₂, diag(1, 1, s²))`: the structure `L3`, the Koszul connection `nab`,
+`curl`, `ric`, `rough`, and the identities on `V`) lives in `QOU.Core.BeltramiSteadyEuler`,
+same namespace, same names, over a commutative ring with `s` and `2` units. Over `ℝ` each
+statement specialises by `isUnit_iff_ne_zero` and `Ring.inverse_eq_inv'`. The `2 × 2` matrix
+check of the bracket (`sl2_brackets`, `L3.toMat_br`) stays here, over `ℝ`.
 -/
 
 namespace QOU.FluidDynamics.BeltramiSteadyEuler
@@ -374,7 +362,9 @@ theorem abc_nonzero : (abc 1 1 1).u₁ 0 0 0 = 1 := by simp [abc, abc₁]
 
 end ABC
 
-/-! ## Part C — the metric Lie algebra `(sl₂(ℝ), diag(1,1,s²))` -/
+/-! ## Part C — the `2 × 2` matrix check of the `sl₂` bracket
+
+The metric Lie algebra itself is in `QOU.Core.BeltramiSteadyEuler`. -/
 
 /-- `X = H/2` (geodesic flow), `Y = (E+F)/2`, `V = (E−F)/2` (fibre rotation). -/
 def Xm : Matrix (Fin 2) (Fin 2) ℝ := !![1/2, 0; 0, -1/2]
@@ -386,127 +376,14 @@ theorem sl2_brackets :
   refine ⟨?_, ?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;>
     simp [Xm, Ym, Vm, Matrix.mul_apply, Fin.sum_univ_two] <;> norm_num
 
-/-- Coefficients `(a, b, c)` of `aX + bY + cV`. -/
-@[ext] structure L3 where
-  a : ℝ
-  b : ℝ
-  c : ℝ
-
 namespace L3
 
-def toMat (u : L3) : Matrix (Fin 2) (Fin 2) ℝ := u.a • Xm + u.b • Ym + u.c • Vm
-
-def add (u v : L3) : L3 := ⟨u.a + v.a, u.b + v.b, u.c + v.c⟩
-def sub (u v : L3) : L3 := ⟨u.a - v.a, u.b - v.b, u.c - v.c⟩
-def smul (k : ℝ) (u : L3) : L3 := ⟨k * u.a, k * u.b, k * u.c⟩
-
-/-- Lie bracket in the basis `(X, Y, V)`. -/
-def br (u v : L3) : L3 := ⟨-(u.b * v.c - u.c * v.b), u.a * v.c - u.c * v.a, u.a * v.b - u.b * v.a⟩
+def toMat (u : L3 ℝ) : Matrix (Fin 2) (Fin 2) ℝ := u.a • Xm + u.b • Ym + u.c • Vm
 
 /-- `br` is the matrix commutator, so the coefficient bracket is the bracket of `sl₂`. -/
-theorem toMat_br (u v : L3) : (br u v).toMat = u.toMat * v.toMat - v.toMat * u.toMat := by
+theorem toMat_br (u v : L3 ℝ) : (br u v).toMat = u.toMat * v.toMat - v.toMat * u.toMat := by
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [toMat, br, Xm, Ym, Vm, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
-
-def eX : L3 := ⟨1, 0, 0⟩
-def eY : L3 := ⟨0, 1, 0⟩
-def eV : L3 := ⟨0, 0, 1⟩
-
-variable (s : ℝ)
-
-/-- Left-invariant metric: `X, Y` orthonormal, `|V| = s`, all orthogonal. -/
-def g (u v : L3) : ℝ := u.a * v.a + u.b * v.b + s ^ 2 * u.c * v.c
-
-/-- Koszul expression `⟨∇_u v, w⟩` for left-invariant fields. -/
-noncomputable def K (u v w : L3) : ℝ := (g s (br u v) w - g s (br v w) u + g s (br w u) v) / 2
-
-/-- Levi-Civita connection on left-invariant fields, solved from Koszul. -/
-noncomputable def nab (u v : L3) : L3 := ⟨K s u v eX, K s u v eY, K s u v eV / s ^ 2⟩
-
-/-- Orthonormal frame `e₁ = X, e₂ = Y, e₃ = V/s`. -/
-noncomputable def e3 : L3 := ⟨0, 0, 1 / s⟩
-
-/-- Curvature `R(u,v)w = ∇_u∇_v w − ∇_v∇_u w − ∇_{[u,v]} w`. -/
-noncomputable def curv (u v w : L3) : L3 :=
-  sub (sub (nab s u (nab s v w)) (nab s v (nab s u w))) (nab s (br u v) w)
-
-/-- Ricci operator `Ric(z) = Σᵢ R(z, eᵢ) eᵢ`. -/
-noncomputable def ric (z : L3) : L3 :=
-  add (add (curv s z eX eX) (curv s z eY eY)) (curv s z (e3 s) (e3 s))
-
-/-- Rough Laplacian `∇*∇ z = −Σᵢ (∇_{eᵢ}∇_{eᵢ} z − ∇_{∇_{eᵢ}eᵢ} z)` on left-invariant `z`. -/
-noncomputable def rough (z : L3) : L3 :=
-  smul (-1) (add (add
-    (sub (nab s eX (nab s eX z)) (nab s (nab s eX eX) z))
-    (sub (nab s eY (nab s eY z)) (nab s (nab s eY eY) z)))
-    (sub (nab s (e3 s) (nab s (e3 s) z)) (nab s (nab s (e3 s) (e3 s)) z)))
-
-/-- `curl z` for left-invariant `z`: `(curl z)♭ = ⋆ d z♭` with `d z♭(u,v) = −g(z,[u,v])`.
-Its frame components are `(dz♭(e₂,e₃), dz♭(e₃,e₁), dz♭(e₁,e₂))`, for orientation
-`(X, Y, V)`. -/
-noncomputable def curl (z : L3) : L3 :=
-  ⟨-g s z (br eY (e3 s)), -g s z (br (e3 s) eX), -g s z (br eX eY) / s⟩
-
-variable {s}
-
-theorem nab_torsion_free (hs : s ≠ 0) (u v : L3) : sub (nab s u v) (nab s v u) = br u v := by
-  ext <;> simp only [sub, nab, K, g, br, eX, eY, eV] <;> field_simp <;> ring
-
-theorem nab_metric (hs : s ≠ 0) (u v w : L3) :
-    g s (nab s u v) w + g s v (nab s u w) = 0 := by
-  simp only [nab, K, g, br, eX, eY, eV]; field_simp; ring
-
-/-- `V` is Killing: `ad_V` is skew for `g`, so right translations by `exp(tV)`
-are isometries. -/
-theorem V_killing (u v : L3) : g s (br eV u) v + g s u (br eV v) = 0 := by
-  simp [g, br, eV]; ring
-
-/-- Non-vacuity of `V_killing`: `ad_X` is never skew (the defect is `1 + s²`),
-so the left-invariant field `X` is not Killing and the property is specific
-to `V`. -/
-theorem X_not_killing : g s (br eX eY) eV + g s eY (br eX eV) ≠ 0 := by
-  simp only [g, br, eX, eY, eV]; nlinarith [sq_nonneg s]
-
-/-- Closed form of the Koszul connection (the `/s²` cancels). -/
-theorem nab_eq (hs : s ≠ 0) (u v : L3) :
-    nab s u v = ⟨v.b * u.c * s ^ 2 / 2 + v.b * u.c + v.c * u.b * s ^ 2 / 2,
-      -(v.a * u.c * s ^ 2 / 2) - v.a * u.c - v.c * u.a * s ^ 2 / 2,
-      (v.b * u.a - v.a * u.b) / 2⟩ := by
-  ext <;> simp only [nab, K, g, br, eX, eY, eV] <;> field_simp <;> ring
-
-theorem nab_VV (hs : s ≠ 0) : nab s eV eV = ⟨0, 0, 0⟩ := by
-  ext <;> simp only [nab, K, g, br, eX, eY, eV] <;> field_simp <;> ring
-
-/-- **Beltrami.** `curl V = −s V`. -/
-theorem curl_V (hs : s ≠ 0) : curl s eV = smul (-s) eV := by
-  ext <;> simp only [curl, g, br, eX, eY, eV, e3, smul] <;> field_simp <;> ring
-
-theorem curl_curl_V (hs : s ≠ 0) : curl s (curl s eV) = smul (s ^ 2) eV := by
-  rw [curl_V hs]; ext <;> simp only [curl, g, br, eX, eY, eV, e3, smul] <;> field_simp <;> ring
-
-theorem ric_V (hs : s ≠ 0) : ric s eV = smul (s ^ 2 / 2) eV := by
-  ext <;> simp only [ric, curv, add, sub, nab_eq hs, br, eX, eY, eV, e3, smul] <;>
-    field_simp <;> ring
-
-/-- Ricci on `X` (Milnor: `2μ₂μ₃ = −1 − s²/2`). -/
-theorem ric_X (hs : s ≠ 0) : ric s eX = smul (-1 - s ^ 2 / 2) eX := by
-  ext <;> simp only [ric, curv, add, sub, nab_eq hs, br, eX, eY, eV, e3, smul] <;>
-    field_simp <;> ring
-
-theorem rough_V (hs : s ≠ 0) : rough s eV = smul (s ^ 2 / 2) eV := by
-  ext <;> simp only [rough, add, sub, nab_eq hs, br, eX, eY, eV, e3, smul] <;>
-    field_simp <;> ring
-
-/-- **Weitzenböck check on `V`.** `∇*∇V + Ric V = curl curl V`. The Hodge
-Laplacian of the divergence-free field `V` equals rough plus Ricci. -/
-theorem weitzenbock_V (hs : s ≠ 0) : add (rough s eV) (ric s eV) = curl s (curl s eV) := by
-  rw [rough_V hs, ric_V hs, curl_curl_V hs]; ext <;> simp only [add, smul, eV] <;> ring
-
-/-- **Deformation Laplacian kills V.** `Δ_H V − 2 Ric V = 0`: under the
-Ebin–Marsden / Taylor convention `ν·2 div Def u`, the viscous term on `V`
-vanishes. -/
-theorem deformation_V (hs : s ≠ 0) : sub (curl s (curl s eV)) (smul 2 (ric s eV)) = ⟨0, 0, 0⟩ := by
-  rw [curl_curl_V hs, ric_V hs]; ext <;> simp only [sub, smul, eV] <;> ring
 
 end L3
 

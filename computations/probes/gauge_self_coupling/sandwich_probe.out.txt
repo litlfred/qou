@@ -1,0 +1,16 @@
+{
+ "P8_E_nilpotent": true,
+ "P8_F_nilpotent": true,
+ "P8_E_traceless": true,
+ "P8_adS0_E": true,
+ "P8_adS0_F": true,
+ "P8_generic_X_nilpotent": true,
+ "P8_generic_X_adS0_eigen": true,
+ "P9_T(Z01,E,F)": "(q - 1)**3*(q + 1)**3*(q**2 + 1)**3*(q**4 + 1)**2*(q**2 - q + 1)**2*(q**2 + q + 1)**2*(q**4 - q**2 + 1)/q**16",
+ "P9_order_q1": 3,
+ "P10_T(V,E,F)": "-(q - 1)**3*(q + 1)**3*(q**2 + 1)*(q**4 + 1)**2*(q**2 - q + 1)**2*(q**2 + q + 1)**2/q**12",
+ "P10_order_q1": 3,
+ "P10_V_parallel_s0": false,
+ "E": "Matrix([[(q - 1)*(q + 1)*(q**2 + 1)*(q**4 + 1)/q**4, -(q - 1)*(q + 1)*(q**4 + 1)/q**2], [(q - 1)*(q + 1)*(q**2 + 1)**2*(q**4 + 1)/q**6, -(q - 1)*(q + 1)*(q**2 + 1)*(q**4 + 1)/q**4]])",
+ "F": "Matrix([[0, (q - 1)*(q + 1)*(q**4 + 1)*(q**2 - q + 1)*(q**2 + q + 1)/q**4], [0, 0]])"
+}

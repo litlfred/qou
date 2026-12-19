@@ -68,7 +68,6 @@ theorem cob_eq_zero_of_cob_xyz {ι : Type} [LinearOrder ι] {x y z : ι}
     (h0 : NerveNormalize.cob d x y z = 0) :
     ∀ a ∈ ({x, y, z} : Finset ι), ∀ b ∈ ({x, y, z} : Finset ι), ∀ c ∈ ({x, y, z} : Finset ι),
       NerveNormalize.cob d a b c = 0 := by
-  classical
   let t : ι → A := fun a => if a = x then 0 else if a = y then d x y else d x z
   have hx : x ∈ ({x, y, z} : Finset ι) := by simp
   have hy : y ∈ ({x, y, z} : Finset ι) := by simp

@@ -67,4 +67,31 @@ theorem KnotOperatorEnergy.shadowPrice_unique {R : Type u} [CommRing R]
     E₁.shadowPrice = E₂.shadowPrice := by
   rw [E₁.shadowPrice_eq, E₂.shadowPrice_eq]
 
+/-! ## Uniqueness of the energy, from the generic locus
+
+`prop:knot-operator-energy-unique`, ring-first and with no fraction.  `F`
+stands for `[k]_q!` (a unit on the generic locus) and `d` for the quantum
+dimension `d_λ(q)`; the shadow price `u = w/d − 1/F`, with denominators
+cleared, is an element with `F · u = d − 1` (see
+`prop:knot-operator-energy-exists`).  The energy for an absolute value `abv` is
+`abv u`. -/
+
+/-- **Uniqueness of the knot operator energy** (`prop:knot-operator-energy-unique`).
+    On the generic locus (`F` a unit), any two candidate shadow prices `u, v`
+    with `F · u = d − 1 = F · v` are equal, so the energy is one value
+    `abv u = abv v` for each absolute value `abv`.  For a second absolute value
+    `abv'` that is a function of the first (`abv' x = f (abv x)`, as for an
+    equivalent one with `f = (·)^s`), the energies are related by the same
+    function: `abv' u = f (abv v)`. -/
+-- Ref: [leitner2026] climax-volume-mass/knot-operator-energy-unique
+theorem knotOperatorEnergy_unique {R S S' : Type*} [CommRing R]
+    [Semiring S] [PartialOrder S] [Semiring S'] [PartialOrder S']
+    (abv : AbsoluteValue R S) (abv' : AbsoluteValue R S') (f : S → S')
+    (hequiv : ∀ x, abv' x = f (abv x))
+    (F d u v : R) (hF : IsUnit F) (hu : F * u = d - 1) (hv : F * v = d - 1) :
+    u = v ∧ abv u = abv v ∧ abv' u = f (abv v) := by
+  have huv : u = v := hF.mul_left_cancel (hu.trans hv.symm)
+  subst huv
+  exact ⟨rfl, rfl, hequiv u⟩
+
 end QOU.BraidKnot

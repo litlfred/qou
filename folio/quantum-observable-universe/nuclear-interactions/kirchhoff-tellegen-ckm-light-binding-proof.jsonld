@@ -14,10 +14,9 @@
   "kind": "proof",
   "title": "Proof of the Kirchhoff--Tellegen port-determinant light-binding proposition",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-kirchhoff-tellegen-ckm-light-binding",
-    "papers/quantum-observable-universe/blocks/conj-kirchhoff-tellegen-port-reduction-hypothesis"
+    "papers/quantum-observable-universe/blocks/prop-kirchhoff-tellegen-ckm-light-binding"
   ],
-  "leanRef": "qou:QOU.Nuclear.KirchhoffTellegenLightBinding.kirchhoff_tellegen_conditional_light_signs",
+  "leanRef": "qou:QOU.Nuclear.KirchhoffTellegenLightBinding.kirchhoff_tellegen_light_binding_items",
   "text": "kirchhoff-tellegen-ckm-light-binding-proof.md",
   "leanSource": "kirchhoff-tellegen-ckm-light-binding-proof.lean",
   "provenance": "authored"

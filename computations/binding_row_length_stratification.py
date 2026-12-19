@@ -38,20 +38,33 @@ PRECISION  stdlib `decimal` at 60 dps against 50-dps inputs.  No float64
 from __future__ import annotations
 
 import json
+import sys
 from decimal import Decimal, getcontext
 from math import factorial
 from pathlib import Path
 
-getcontext().prec = 60
+getcontext().prec = 80
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import _path_bridge  # noqa: F401, E402
+from qou_substrate.codata import value_str as _codata_value_str  # noqa: E402
+from qou_substrate.particles import Nuclide as _Nuclide  # noqa: E402
 
-M_E_MEV = Decimal("0.51099895069")
+
+def _ame_binding_decimal(Z: int, A: int) -> Decimal:
+    per_a_kev = _Nuclide(Z, A - Z).ame2020("binding_energy_per_A_keV")
+    if per_a_kev is None:
+        raise KeyError((Z, A, "binding_energy_per_A_keV"))
+    return Decimal(per_a_kev) * Decimal(A) / Decimal(1000)
+
+
+M_E_MEV = Decimal(_codata_value_str("electron mass energy equivalent in MeV"))
 AME_B = {
-    "deuteron":  Decimal("2.224566"),
-    "tritium":   Decimal("8.481821"),
-    "helium-3":  Decimal("7.718043"),
-    "helium-4":  Decimal("28.295673"),
+    "deuteron":  _ame_binding_decimal(1, 2),
+    "tritium":   _ame_binding_decimal(1, 3),
+    "helium-3":  _ame_binding_decimal(2, 3),
+    "helium-4":  _ame_binding_decimal(2, 4),
 }
 WITNESS = {
     "deuteron":  "chi-deuteron-h6-at-q0-50dps.witness.json",

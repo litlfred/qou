@@ -4,8 +4,8 @@ export default definition({
   label: "def:fusion-process",
   defines: ["fusion-process"],
   title: "Fusion process",
-  lean: { ref: "qou:QOU.Confinement.Interactions.FusionProcessBlock.Process.isRearrangement" },
-  uses: ["def:atom-knot"],
+  lean: { ref: "qou:QOU.Interactions.FusionProcessBlock.Process.isRearrangement" },
+  uses: ["def:atom-word"],
   tags: [
     "fusion",
     "process",

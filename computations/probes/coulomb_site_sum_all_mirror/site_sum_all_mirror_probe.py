@@ -71,7 +71,7 @@ def main() -> int:
         split = mp.mpf(_ame_binding_mev(zl, A)) - mp.mpf(_ame_binding_mev(zl + 1, A))
         cnt = L.pair_distances(A)
         pref = mp.mpf(2 * zl) / (A * (A - 1))
-        prod = mp.mpf(CE.mirror_displacement_mev(zl + 1, zl, A))  # production: shape derived, c = q0^2
+        prod = mp.mpf(CE.mirror_displacement_mev(zl + 1, zl, A, cell="q0sq"))  # production: shape derived, c = q0^2
         s_half = pref * L.S_sum(cnt, d, a_half, aq, hbar_c)
         s_zero = pref * L.S_sum(cnt, d, 0, aq, hbar_c)
         b_fcc = prod * q0 ** 2 / c_fcc

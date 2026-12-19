@@ -68,6 +68,7 @@ from __future__ import annotations
 from fractions import Fraction
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import sys  # noqa: E402
 from collections import defaultdict  # noqa: E402
 from functools import lru_cache  # noqa: E402
@@ -86,11 +87,22 @@ _TOL = 1e-9
 
 # ── Young-lattice (fine Bratteli) primitives — partition = descending tuple ──
 @lru_cache(maxsize=4096)
-def _addable(shape: tuple[int, ...]) -> tuple[tuple[int, int], ...]:
-    """Addable corner boxes (r, c) — adding one yields a valid partition."""
+def _addable(shape: tuple[int, ...],
+             max_rows: int | None = None) -> tuple[tuple[int, int], ...]:
+    """Addable corner boxes (r, c) — adding one yields a valid partition.
+
+    `max_rows` (default `None`: no cap, the behaviour before 2026-12-08) keeps
+    only boxes with row index `r < max_rows`. It is part of the cache key, so a
+    capped and an uncapped call never share an entry. `max_rows=2` is exact for
+    any trace whose weights vanish on shapes with three or more rows
+    (convention D, `WenzlWeightVanishing`): the ≤2-row Young lattice is closed
+    downward, so every ≤2-row χ^λ is built from ≤2-row shapes only.
+    Preregistered in `probes/two_row_kernels/PREREGISTRATION.md`.
+    """
     rows = shape
     out = []
-    for r in range(len(rows) + 1):
+    top = len(rows) + 1 if max_rows is None else min(len(rows) + 1, max_rows)
+    for r in range(top):
         cur = rows[r] if r < len(rows) else 0
         above = rows[r - 1] if r - 1 >= 0 else None
         if above is None or cur < above:
@@ -294,7 +306,8 @@ def _alpha_beta(ds, q, qi):
 
 
 # ── the transfer-matrix sweep ──────────────────────────────────────────────
-def chi_all_lambda(word, n: int, *, dps: int = 50, q=None):
+def chi_all_lambda(word, n: int, *, dps: int = 50, q=None,
+                   max_rows: int | None = None):
     """`{λ ⊢ n: χ^λ(word)}` (mpf) for a MONOTONE (c,d,gen0) braid `word`,
     via the fine-Bratteli transfer matrix. NO d_λ materialisation.
 
@@ -303,7 +316,10 @@ def chi_all_lambda(word, n: int, *, dps: int = 50, q=None):
     is in bijection with the Bratteli edge s_g ⊂ s_{g+1}). Applying O_g
     advances s_{g+1}→s_{g+2} by one box (content c_other); the block
     diagonal is α_g·D(δ′)+β_g with δ′ = c_other − c_this. D(δ′) and (α,β)
-    are cached, so the inner loop is ~3 mpf ops per edge."""
+    are cached, so the inner loop is ~3 mpf ops per edge.
+
+    `max_rows` (default `None` = every λ ⊢ n) restricts the sweep to shapes
+    with at most that many rows; see `_addable`."""
     if mp.mp.dps < dps:
         mp.mp.dps = dps
     if q is None:
@@ -335,7 +351,7 @@ def chi_all_lambda(word, n: int, *, dps: int = 50, q=None):
         alpha, beta = ab.get(g, _ident)
         new = defaultdict(int)
         for (shape, c_this), a in amp.items():
-            for (r, c) in _addable(shape):
+            for (r, c) in _addable(shape, max_rows):
                 c_other = c - r
                 f = alpha * D(c_other - c_this) + beta
                 new[(_add(shape, (r, c)), c_other)] += a * f
@@ -404,7 +420,7 @@ def _self_test() -> int:
               "T": "chi-tritium-h9-at-q0-50dps.witness.json",
               "3He": "chi-helium-3-h9-at-q0-50dps.witness.json",
               "4He": "chi-helium-4-h12-at-q0-50dps.witness.json"}
-    zn = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+    zn = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
     for atom, fn in oracle.items():
         f = HERE / fn
         if not f.exists():

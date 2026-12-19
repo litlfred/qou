@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:gb-residue-spectral-sum",
+  interprets: "prop:gb-residue-spectral-sum",
   label: "rem:residue-as-braid-holonomy",
   title:
     "Each residue is the holonomy of a braid loop around a singular fibre",
@@ -13,5 +13,5 @@ export default remark({
     "gauge-theory",
     "interpretation",
   ],
-  uses: ["conj:gb-residue-spectral-sum"],
+  uses: ["prop:gb-residue-spectral-sum"],
 });

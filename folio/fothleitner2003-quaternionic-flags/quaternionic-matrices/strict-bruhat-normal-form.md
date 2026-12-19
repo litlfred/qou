@@ -10,4 +10,4 @@ Here all the matrices are uniquely determined: the matrix $D=\mathrm{diag}(d_1,\
 
 **Corrected sentence (this edition, erratum E2.1).** This decomposition allows us to define the Dieudonné determinant \cite{dieudonne1943} as the residue of $\mathrm{sgn}(w)\cdot\prod d_i$ in $\mathbb{H}^*/[\mathbb{H}^*,\mathbb{H}^*]\cong\mathbb{R}_+$.
 
-The existence and uniqueness of the normal form are cited, not proved, in the paper; in Lean they are `FothLeitner2003.bruhat_normal_form_exists` and `FothLeitner2003.bruhat_normal_form_unique`, each a `sorry` citing \cite{draxl1983}.
+The existence and uniqueness of the normal form are cited, not proved, in the paper. In Lean both are proved. Existence (`FothLeitner2003.bruhat_normal_form_exists`) is by row elimination from the bottom row, using only row operations that add a lower row to a higher one, so the left factor is unitriangular. Uniqueness (`FothLeitner2003.bruhat_normal_form_unique`) is by downward induction on the rows: two such forms agree row by row, because a combination of lower rows cannot cancel the entry in the pivot column of the lowest row involved, and the leading column of a row recovers $w$, $D$ and $V$.

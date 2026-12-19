@@ -1,9 +1,15 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-11T17:14:14.391287+00:00",
-  "commitSha": "e79731b1201d65bf6280c7a85c4cc3406a8870bf",
+  "computedAt": "2026-12-11T20:51:06.015848+00:00",
+  "commitSha": "6a75ded8180baf9af614afd5b64a2ae1468a7dcd",
   "assertions": [
+    {
+      "name": "charpoly_321_anti_reciprocal",
+      "computed": 1,
+      "expected": 1,
+      "passed": true
+    },
     {
       "name": "predecessor_321_dim_eq_16",
       "computed": 16,
@@ -66,11 +72,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4243,
+  "durationMs": 20732,
   "computation": "close-321-weinberg-gap",
   "scriptFile": "close_321_weinberg_gap.py",
-  "scriptHash": "3365b2b7ab95",
-  "scriptCommitSha": "e79731b1201d65bf6280c7a85c4cc3406a8870bf",
+  "scriptHash": "226f50c7da75",
+  "scriptCommitSha": "6a75ded8180baf9af614afd5b64a2ae1468a7dcd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -102,11 +108,30 @@
     "cot_theta_W_codata": 1.8230678710486174
   },
   "data": {
+    "eigenvalues_321_str": [
+      "5.24032426451301733604642748648",
+      "2.93880052928160774988996855548",
+      "1.87033100484321450416217323055",
+      "1.60028285272904431343993948979",
+      "1.34571411327658488394254688459",
+      "0.514420363193283044807088214989",
+      "0.471047022317629496698730296407",
+      "0.283504774126052767767627069512",
+      "-0.190827885742091548251797295986",
+      "-0.340274880869322164346974322308",
+      "-0.53466471838968828567311233474",
+      "-0.624889530181898019546316935862",
+      "-0.743099882905419009400612939586",
+      "-1.94393548846407199841175388322",
+      "-2.12293030763645230063454892496",
+      "-3.52727746149127250073981291691"
+    ],
+    "eigenvalues_321_method": "charpoly over Q at the exact rational pin (Young seminormal form), roots by exact_algebraic.all_roots_mp; anti-reciprocal charpoly => spectrum closed under λ ↦ −1/λ",
     "cross_check_geometric_mean": {
       "path_a_value": 1.8578120946888097,
-      "empirical_value": 1.7831507148237815,
-      "geometric_mean": 1.820098613991181,
-      "geometric_mean_rel_err": 0.0016287144897839426,
+      "empirical_value": 1.783150714823785,
+      "geometric_mean": 1.8200986139911828,
+      "geometric_mean_rel_err": 0.0016287144897829682,
       "interpretation": "Path A overshoots; empirical undershoots; their geometric mean is the natural cross-validation."
     },
     "path_a": {
@@ -317,22 +342,22 @@
       "n_self_paired": 0,
       "pair_data": [],
       "positive_eigenvalues": [
-        5.240324264513014,
-        2.9388005292816124,
-        1.870331004843208,
-        1.6002828527290438,
-        1.3457141132765835,
-        0.5144203631932838,
-        0.47104702231763035,
-        0.28350477412605274
+        5.240324264513017,
+        2.938800529281608,
+        1.8703310048432145,
+        1.6002828527290442,
+        1.3457141132765849,
+        0.514420363193283,
+        0.4710470223176295,
+        0.2835047741260528
       ],
-      "empirical_channel_value": 1.7831507148237815,
-      "empirical_channel_rel_err": 0.02189559525388149,
+      "empirical_channel_value": 1.783150714823785,
+      "empirical_channel_rel_err": 0.02189559525387954,
       "principal_pair_spread": null
     },
     "path_c": {
-      "empirical": 1.7831507148237815,
-      "residual_target": 1.0223857444539008,
+      "empirical": 1.783150714823785,
+      "residual_target": 1.0223857444538988,
       "hook_set": [
         1,
         3,
@@ -351,105 +376,105 @@
           "name": "q^(1/5)",
           "value": 1.021087406325035,
           "family": "F3",
-          "abs_diff_from_target": 0.001298338128865817
+          "abs_diff_from_target": 0.0012983381288638185
         },
         {
           "name": "q^(1/4)",
           "value": 1.026428376000906,
           "family": "F3",
-          "abs_diff_from_target": 0.004042631547005238
+          "abs_diff_from_target": 0.004042631547007236
         },
         {
           "name": "q^(1/6)",
           "value": 1.0175422085241514,
           "family": "F3",
-          "abs_diff_from_target": 0.0048435359297493985
+          "abs_diff_from_target": 0.0048435359297474
         },
         {
           "name": "q^(1/7)",
           "value": 1.015017462915395,
           "family": "F3",
-          "abs_diff_from_target": 0.007368281538505883
+          "abs_diff_from_target": 0.007368281538503885
         },
         {
           "name": "[3]_q / 3",
           "value": 1.0145687361775073,
           "family": "F4",
-          "abs_diff_from_target": 0.007817008276393533
+          "abs_diff_from_target": 0.007817008276391535
         },
         {
           "name": "q^(1/8)",
           "value": 1.0131280156036087,
           "family": "F3",
-          "abs_diff_from_target": 0.00925772885029219
+          "abs_diff_from_target": 0.009257728850290192
         },
         {
           "name": "q^(1/9)",
           "value": 1.011660877446512,
           "family": "F3",
-          "abs_diff_from_target": 0.01072486700738895
+          "abs_diff_from_target": 0.010724867007386951
         },
         {
           "name": "q^(1/10)",
           "value": 1.0104886967824207,
           "family": "F3",
-          "abs_diff_from_target": 0.011897047671480143
+          "abs_diff_from_target": 0.011897047671478145
         },
         {
           "name": "q^(1/11)",
           "value": 1.0095306501555321,
           "family": "F3",
-          "abs_diff_from_target": 0.01285509429836873
+          "abs_diff_from_target": 0.012855094298366732
         },
         {
           "name": "q^(1/3)",
           "value": 1.0353921461282078,
           "family": "F3",
-          "abs_diff_from_target": 0.013006401674307
+          "abs_diff_from_target": 0.013006401674308998
         },
         {
           "name": "q^(1/12)",
           "value": 1.0087329718632931,
           "family": "F3",
-          "abs_diff_from_target": 0.013652772590607709
+          "abs_diff_from_target": 0.01365277259060571
         },
         {
           "name": "[5]_q / 5",
           "value": 1.0440882550653796,
           "family": "F4",
-          "abs_diff_from_target": 0.021702510611478765
+          "abs_diff_from_target": 0.021702510611480763
         }
       ],
       "best": {
         "name": "q^(1/5)",
         "value": 1.021087406325035,
         "family": "F3",
-        "abs_diff_from_target": 0.001298338128865817
+        "abs_diff_from_target": 0.0012983381288638185
       },
       "ansatz_supported_at_1e_3": false,
       "ansatz_falsified_at_1e_2": false,
       "h_corner": 5,
       "q_over_corner_value": 1.021087406325035,
-      "combined_prediction": 1.8207527384860474,
-      "combined_rel_err": 0.0012699102426935148
+      "combined_prediction": 1.820752738486051,
+      "combined_rel_err": 0.001269910242691566
     },
     "eigenvalues_321_sorted": [
-      5.240324264513014,
-      2.9388005292816124,
-      1.870331004843208,
-      1.6002828527290438,
-      1.3457141132765835,
-      0.5144203631932838,
-      0.47104702231763035,
-      0.28350477412605274,
-      -0.19082788574209167,
-      -0.3402748808693225,
-      -0.5346647183896884,
-      -0.6248895301818985,
-      -0.7430998829054173,
-      -1.9439354884640683,
-      -2.1229303076364507,
-      -3.5272774614912827
+      5.240324264513017,
+      2.938800529281608,
+      1.8703310048432145,
+      1.6002828527290442,
+      1.3457141132765849,
+      0.514420363193283,
+      0.4710470223176295,
+      0.2835047741260528,
+      -0.19082788574209156,
+      -0.34027488086932217,
+      -0.5346647183896883,
+      -0.624889530181898,
+      -0.7430998829054191,
+      -1.943935488464072,
+      -2.1229303076364525,
+      -3.5272774614912725
     ],
     "verdict": {
       "path_a_status": "improves-over-baseline",

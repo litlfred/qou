@@ -23,6 +23,13 @@ Run: python3 -u computations/probes/weaving_kashaev_root_of_unity/galois_total_p
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import math
 from pathlib import Path
@@ -75,7 +82,9 @@ def main() -> int:
                   + (f"   NEGATIVE at a={neg}" if neg else ""), flush=True)
         out["knots"][name] = {"rows": rows,
                               "N_with_negative_conjugate": [r["N"] for r in rows if r["negative_at_a"]]}
-    (HERE / "galois-total-positivity.result.json").write_text(json.dumps(out, indent=1))
+    out["q0Anchor"] = "independent"
+    out["q0AnchorReason"] = "root-of-unity Kashaev Galois conjugate positivity; no real substrate q_0"
+    atomic_write_json(HERE / "galois-total-positivity.result.json", out, indent=1, ensure_ascii=True)
     for name, rec in out["knots"].items():
         print(name, "N with a negative conjugate:", rec["N_with_negative_conjugate"])
     return 0

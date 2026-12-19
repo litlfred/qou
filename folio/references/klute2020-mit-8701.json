@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "klute2020-mit-8701",
+  "type": "motion_picture",
+  "title": "8.701 Introduction to Nuclear and Particle Physics, Fall 2020 (video lectures)",
+  "author": [
+    {
+      "family": "Klute",
+      "given": "Markus"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "publisher": "MIT OpenCourseWare, Massachusetts Institute of Technology",
+  "URL": "https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/",
+  "note": "License CC BY-NC-SA 4.0. Video chapters 0 Introduction, 1 Fermions, Bosons, and Fields, 2 Symmetries, 3 Feynman Calculus, 4 QED, 5 QCD, 6 Weak Interactions, 7 Higgs Physics, 8 Neutrino Physics, 9 Nuclear Physics, 10 Instrumentation; each chapter page is pages/video-lectures/chapter-N--<slug>/. Cited in Volume II as further reading, with lecture locators."
+}

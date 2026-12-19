@@ -36,7 +36,7 @@ from q_parameter import Q as Q0_FLOAT, Q_MP, Q_INV_MP
 from experimental_constants import M_E_MEV
 
 Q0 = Q_MP; QI = Q_INV_MP  # was f64 roundtrip
-z_m = mp.mpf(str(float(Z_MARKOV)))
+z_m = Q_MP ** 3 / (Q_MP ** 2 + 1)  # exact z = q^3/(q^2+1) at the high-precision pin (was an f64 round-trip, qou-b7cf)
 me = mp.mpf(str(M_E_MEV))
 
 

@@ -174,7 +174,7 @@ def main() -> int:
         "task": (
             "Direct Kauffman-bracket computation of S(uud) from the "
             "canonical 11-crossing Borromean braid representation "
-            "(per `prop:nuclear-knot-classification` and the GS-"
+            "(per `prop:nuclear-word-classification` and the GS-"
             "confinement filtration on `mass-endomorphism-tower`)."
         ),
         "expected_outcome": (

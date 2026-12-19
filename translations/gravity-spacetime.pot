@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.398Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -21,10 +21,10 @@ msgstr ""
 
 #: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
 msgctxt "title"
-msgid "Introduction"
+msgid "Kinematics and positioning against canonical quantum-gravity programmes"
 msgstr ""
 
 #: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
 msgctxt "title"
-msgid "Positioning against canonical quantum-gravity programmes"
+msgid "Routes to a gravitational coupling"
 msgstr ""

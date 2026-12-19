@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-qou-complements-calculus-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:qou-complements-calculus-intro",
+  "kind": "prose",
+  "title": "ComplÃ©ments sur l'opÃ©rateur de Dirac: Complements on the Dirac Operator",
+  "text": "qou-complements-calculus-intro.md",
+  "provenance": "authored"
+}

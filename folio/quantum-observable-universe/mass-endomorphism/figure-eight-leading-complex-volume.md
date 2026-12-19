@@ -39,14 +39,14 @@ convention the cusp shape $2\sqrt{-3}$ appears as $\tau = -i\sqrt3$), the Neuman
 $a_2 = -\tau/4$ makes the leading coefficient of the complex volume $\kappa i$ with
 $\kappa = \sqrt3/4 = \tfrac12\sin(\pi/3)$. So $\mathfrak{V}_{4_1}$ is
 built from the figure-eight geometry alone. The identification of $\tau$ from the
-$A$-polynomial is computational and is not formalised, and the exact complex volume differs from
+$A$-polynomial is computational and is not part of the proposition, and the exact complex volume differs from
 $\mathfrak{V}_{4_1}$ by an even $O(u^4)$ tail (the next term is in
-[the quartic coefficient](#lem:figure-eight-quartic-complex-volume)). Items 3 and 4 are statements about the leading form only. For
+the quartic coefficient). Items 3 and 4 are statements about the leading form only. For
 $\lvert u \rvert$ small the tail leaves the sign of the imaginary part unchanged outside any fixed
 sector around the diagonals, but on the diagonals the leading term vanishes and the tail decides the
 sign: with the quartic coefficient, at $u = r(1+i)$ the imaginary part is $-(\sqrt3/6)\,r^4 < 0$.
 
 Items 3 to 5 constrain any reading of a decay or binding quantity as
-$\operatorname{Im}\mathfrak{V}_{4_1}(u)$ for a substrate-dependent $u$, as in the complex-volume
+$\operatorname{Im}\mathfrak{V}_{4_1}(u)$ for an aether-dependent $u$, as in the complex-volume
 unification of this section: a sign change of the quantity forces $u$ across a diagonal, and its
 size is capped by $\kappa(\operatorname{Re}u)^2$. These are statements about the leading form only.

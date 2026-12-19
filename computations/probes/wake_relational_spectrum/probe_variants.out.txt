@@ -1,0 +1,49 @@
+V1 s=+1 C(1,1) lam1=2.0 lam_max=2.0
+V1 s=-1 C(1,1) lam1=2.0 lam_max=2.0
+V2a C(1,1) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=1.0 sigma_max=1.414213562 sigma_minnz=1.414213562 nonnormal=2.0
+V2b C(1,1) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=1.1099786 sigma_max=1.569746766 sigma_minnz=1.569746766 nonnormal=2.4641
+V1 s=+1 C(1,2) lam1=1.050698699 lam_max=3.169258466
+V1 s=-1 C(1,2) lam1=0.9465936692 lam_max=2.855242899
+V2a C(1,2) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=1.0 sigma_max=1.732050808 sigma_minnz=1.0 nonnormal=2.0
+V2b C(1,2) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=1.1099786 sigma_max=1.922539301 sigma_minnz=1.109978583 nonnormal=2.4641
+V1 s=+1 C(1,3) lam1=0.6469874322 lam_max=3.828893972
+V1 s=-1 C(1,3) lam1=0.5251297784 lam_max=3.107736167
+V2a C(1,3) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=1.0 sigma_max=1.847759065 sigma_minnz=0.7653668647 nonnormal=2.0
+V2b C(1,3) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=1.1099786 sigma_max=2.050972988 sigma_minnz=0.8495408278 nonnormal=2.4641
+V1 s=+1 C(1,4) lam1=0.4432592512 lam_max=4.342186465
+V1 s=-1 C(1,4) lam1=0.3241261057 lam_max=3.175153108
+V2a C(1,4) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=1.0 sigma_max=1.902113033 sigma_minnz=0.6180339887 nonnormal=2.0
+V2b C(1,4) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=1.1099786 sigma_max=2.111304728 sigma_minnz=0.6860044909 nonnormal=2.4641
+V1 s=+1 C(2,1) lam1=1.0 lam_max=3.0
+V1 s=-1 C(2,1) lam1=1.0 lam_max=3.0
+V2a C(2,1) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=2.0 sigma_max=2.449489743 sigma_minnz=2.449489743 nonnormal=4.89898
+V2b C(2,1) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=2.2199572 sigma_max=2.718881153 sigma_minnz=2.718881153 nonnormal=6.0358
+V1 s=+1 C(2,2) lam1=0.633610679 lam_max=5.055679398
+V1 s=-1 C(2,2) lam1=0.5417872859 lam_max=4.456052164
+V2a C(2,2) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=2.0 sigma_max=3.061418188 sigma_minnz=1.904657102 nonnormal=6.9282
+V2b C(2,2) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=2.2199572 sigma_max=3.398108622 sigma_minnz=2.114128591 nonnormal=8.53591
+V1 s=+1 C(2,3) lam1=0.4461645814 lam_max=6.730142653
+V1 s=-1 C(2,3) lam1=0.3274111697 lam_max=5.179180075
+V2a C(2,3) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=2.0 sigma_max=3.380546872 sigma_minnz=1.533420988 nonnormal=8.48528
+V2b C(2,3) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=2.2199572 sigma_max=3.752334626 sigma_minnz=1.702064455 nonnormal=10.4543
+V1 s=+1 C(2,4) lam1=0.3378367896 lam_max=8.052716886
+V1 s=-1 C(2,4) lam1=0.2130438986 lam_max=5.451792392
+V2a C(2,4) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=2.0 sigma_max=3.562892055 sigma_minnz=1.274622933 nonnormal=9.79796
+V2b C(2,4) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=2.2199572 sigma_max=3.954733873 sigma_minnz=1.414804157 nonnormal=12.0716
+V1 s=+1 C(3,1) lam1=1.0 lam_max=4.0
+V1 s=-1 C(3,1) lam1=1.0 lam_max=4.0
+V2a C(3,1) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=3.0 sigma_max=3.464101615 sigma_minnz=3.464101615 nonnormal=8.48528
+V2b C(3,1) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=3.3299357 sigma_max=3.845078601 sigma_minnz=3.845078601 nonnormal=10.4543
+V1 s=+1 C(3,2) lam1=0.6780988007 lam_max=6.543280555
+V1 s=-1 C(3,2) lam1=0.5723471272 lam_max=5.770397494
+V2a C(3,2) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=3.0 sigma_max=4.276856629 sigma_minnz=2.776418084 nonnormal=14.6969
+V2b C(3,2) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=3.3299357 sigma_max=4.747219259 sigma_minnz=3.08176461 nonnormal=18.1074
+V1 s=+1 C(3,3) lam1=0.5053068834 lam_max=8.872810494
+V1 s=-1 C(3,3) lam1=0.3610880805 lam_max=6.751543046
+V2a C(3,3) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=3.0 sigma_max=4.75595425 sigma_minnz=2.313803058 nonnormal=20.7846
+V2b C(3,3) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=3.3299357 sigma_max=5.279007358 sigma_minnz=2.568271839 nonnormal=25.6077
+V1 s=+1 C(3,4) lam1=0.4000308981 lam_max=11.03062027
+V1 s=-1 C(3,4) lam1=0.242324345 lam_max=7.241412811
+V2a C(3,4) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=3.0 sigma_max=5.064386161 sigma_minnz=1.968902072 nonnormal=26.8328
+V2b C(3,4) eig==outdeg dev=0.0 max|Im|=0.0 eig_max=3.3299357 sigma_max=5.621360174 sigma_minnz=2.185439131 nonnormal=33.0594
+values 120 pair tests 600 identity hits 8 non-identity hits 0 max r 0.066709268

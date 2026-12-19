@@ -1,4 +1,5 @@
 import Mathlib.Data.Real.Basic
+import QOU.Observations.PolynomialEval
 
 /-!
 # QOU.AppendixSurreals.ClassicalLimitStpart
@@ -93,5 +94,47 @@ def canonical : ClassicalLimitStpart where
   st_part := fun _ => 0
   q_quantity_at := fun _ => 0
   cl_via_stpart_holds := fun _ _ => rfl
+
+/-! ### The statement on corpus objects
+
+The class above takes its three functions from the caller, so it says
+nothing until a caller chooses them (`canonical` chooses zeros). Below the
+same identification is stated for the corpus objects: a `q`-deformed
+quantity given by a real polynomial `p` in `q`, its classical limit
+`p.eval 1`, and the standard part of its value at the surreal point
+`q = 1 + ε` (`polySubstrateEval`). For polynomials it is a theorem
+(`standardPart_polySubstrateEval`). Quantities outside `ℝ[q]` (Laurent
+polynomials such as `[n]_q`, power series) are not covered here. -/
+
+section OnCorpus
+
+open SurrealField Polynomial
+
+variable {K : Type*} [SurrealBase K]
+
+/-- The quantity `p` has classical limit `c` read as a standard part at `q = 1 + ε`. -/
+def HasStpartClassicalLimit (K : Type*) [SurrealBase K] (p : ℝ[X]) (c : ℝ) : Prop :=
+  standardPart (polySubstrateEval (K := K) p) = c
+
+/-- **`conj:classical-limit-stpart` on `ℝ[q]`, typed.** Every real polynomial
+    quantity has its classical value `p.eval 1` as the standard part of its
+    value at `q = 1 + ε`. -/
+def ClassicalLimitStpartStatement (K : Type*) [SurrealBase K] : Prop :=
+  ∀ p : ℝ[X], HasStpartClassicalLimit K p (p.eval 1)
+
+/-- The statement holds in every `SurrealBase`. -/
+theorem classicalLimitStpartStatement_holds : ClassicalLimitStpartStatement K :=
+  fun p => standardPart_polySubstrateEval p
+
+/-- Non-vacuity, failing side: no quantity has a classical limit other than
+    `p.eval 1`, so the predicate is false at `p.eval 1 + 1`. -/
+theorem not_hasStpartClassicalLimit_shift (p : ℝ[X]) :
+    ¬ HasStpartClassicalLimit K p (p.eval 1 + 1) := by
+  intro h
+  have h0 := classicalLimitStpartStatement_holds (K := K) p
+  unfold HasStpartClassicalLimit at h h0
+  linarith
+
+end OnCorpus
 
 end QOU.AppendixSurreals

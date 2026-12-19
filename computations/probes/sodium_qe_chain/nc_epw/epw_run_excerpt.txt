@@ -1,0 +1,55 @@
+2778:     Symmetries of crystal:          48
+2779: DBG nsym at gmap_sym =          48  alloc =          48
+3712:     Fermi energy is calculated from the fine k-mesh: Ef =   0.068221 eV
+3813:     DOS =  0.236160 states/spin/eV/Unit Cell at Ef=  0.068221 eV
+     Finish writing phdos files na.phdos and na.phdos_proj
+
+
+     ===================================================================
+     Eliashberg Spectral Function in the Migdal Approximation
+     ===================================================================
+
+     lambda :    0.1776956
+     lambda_tr :    0.1074467
+ 
+     Estimated Allen-Dynes Tc
+ 
+     logavg =    0.0008011 l_a2f =    0.1776989
+     mu =   0.10 Tc =         0.000001110992 K
+     mu =   0.12 Tc =         0.000000000116 K
+     mu =   0.14 Tc =         0.000000000000 K
+     mu =   0.16 Tc =         0.000000000000 K
+     a2F          :      1.07s CPU      1.08s WALL (       1 calls)
+
+     Unfolding on the coarse grid
+     elphon_wrap  :   5495.57s CPU   5640.48s WALL (       1 calls)
+     ephW2Bp      :     67.40s CPU    162.30s WALL (    8000 calls)
+     ephW2B       :     56.24s CPU     57.73s WALL (  806112 calls)
+     vmeW2B       :    279.95s CPU    286.53s WALL ( 1612224 calls)
+
+
+     Total program execution
+     EPW          :      2h12m CPU      2h17m WALL
+
+     % Copyright (C) 2016-2023 EPW-Collaboration                                    
+                                                                                    
+     ===============================================================================
+     Please consider citing the following papers.                                   
+                                                                                                 
+     % Paper describing the method on which EPW relies                                           
+       F. Giustino and M. L. Cohen and S. G. Louie, Phys. Rev. B 76, 165108 (2007)               
+                                                                                                 
+     % Papers describing the EPW software                                                        
+       H. Lee et al., npj Comput. Mater. 9, 156 (2023)                                           
+       S. Ponc\'e, E.R. Margine, C. Verdi and F. Giustino, Comput. Phys. Commun. 209, 116 (2016) 
+       J. Noffsinger et al., Comput. Phys. Commun. 181, 2140 (2010)                              
+                                                                                                 
+                                                                                    
+     For your convenience, this information is also reported in the                 
+     functionality-dependent EPW.bib file.                                          
+     ===============================================================================
+                                                                                    
+Note: The following floating-point exceptions are signalling: IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
+Note: The following floating-point exceptions are signalling: IEEE_DENORMAL
+Note: The following floating-point exceptions are signalling: IEEE_DENORMAL
+Note: The following floating-point exceptions are signalling: IEEE_DENORMAL

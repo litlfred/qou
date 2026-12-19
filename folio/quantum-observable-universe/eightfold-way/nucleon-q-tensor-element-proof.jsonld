@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-nucleon-q-tensor-element",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:nucleon-q-tensor-element",
+  "kind": "proof",
+  "title": "Proof that the nucleon $q$-tensor element is one number",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-nucleon-q-tensor-element"
+  ],
+  "cites": [
+    "references/jimbo1986",
+    "references/kirillov-reshetikhin1989"
+  ],
+  "text": "nucleon-q-tensor-element-proof.md",
+  "provenance": "authored"
+}

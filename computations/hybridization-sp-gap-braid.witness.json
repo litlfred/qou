@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T17:24:14.754043+00:00",
-  "commitSha": "4ea4510900645c35f8cb194cb739a14dbeddc262",
+  "computedAt": "2026-12-11T19:32:26.819154+00:00",
+  "commitSha": "9973433133a7b8d9c5d9fdc9b70456901d8563a5",
   "assertions": [
     {
       "name": "s-electron word is a palindrome (self-dual ⇒ ℓ=0, symmetric block)",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 472,
   "computation": "hybridization-sp-gap-braid",
   "scriptFile": "hybridization_sp_gap_braid.py",
-  "scriptHash": "6eff5d668bb5",
-  "scriptCommitSha": "4ea4510900645c35f8cb194cb739a14dbeddc262",
+  "scriptHash": "3cdeacf94ee7",
+  "scriptCommitSha": "9973433133a7b8d9c5d9fdc9b70456901d8563a5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -56,7 +56,8 @@
   "data": {
     "s_word_palindrome_self_dual": true,
     "p_word_palindrome": false,
-    "s_on_symmetric_block_q3": 1.3675518369513853,
+    "s_on_symmetric_block_q3": "1.3675518369513851879667240299093610007110975207728",
+    "s_on_symmetric_block_exact": "q**3",
     "penetration_flip_by_shell": {
       "n2": {
         "inner_shells": 1,

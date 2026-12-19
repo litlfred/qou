@@ -74,6 +74,32 @@ symbolic Hecke element; the canonical trace gives an exact value
 in q that we evaluate at q₀ = 1.11.
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
@@ -228,6 +254,33 @@ def build_atom_symbolic(Z: int, N: int, *, include_inter: bool = True,
     if since_last_reduce > 0:
         elem, _ = div.reduce(elem, engine='laurent')
     return elem
+
+
+def binding_canonical_transfer_ball(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
+                                    Q_beta_n_mev=_Q_BETA_N, prec: int = 400) -> dict:
+    """The default (transfer) route of `binding_canonical` as certified Arb balls
+    (bean qou-sdx10).
+
+    Same superseded law B = Q_beta(n) * (tr_M(W_free) - tr_M(W_atom)), kept for
+    provenance exactly as the mpf route is: the traces come from `tr_m_atom_zn` at the
+    pinned 50-digit q read as the rational it is (the mpf route evaluates chi at that
+    same string), and Q_beta(n) is its published decimal when it has one (`certified_cut.src`).
+    """
+    from fractions import Fraction
+    from flint import arb, ctx, fmpq
+    from q_parameter import Q_50_DIGIT_STR
+    from certified_cut import src
+    from tr_m_atom_via_transfer import tr_m_atom_zn
+    with ctx.workprec(prec):
+        f0 = Fraction(Q_50_DIGIT_STR)
+        q = arb(fmpq(f0.numerator, f0.denominator))
+        ta, tf, chi_atom, _wall = tr_m_atom_zn(Z, N, m_pp=m_pp, m_pn=m_pn, m_nn=m_nn, q=q)
+        fq = src(Q_beta_n_mev)  # the published decimal when it is one (qou-sdx10)
+        qb = arb(fmpq(fq.numerator, fq.denominator))
+        delta_tr = tf - ta
+        return {"Z": Z, "N": N, "A": Z + N, "tr_M_atom": ta, "tr_M_free": tf,
+                "delta_tr": delta_tr, "B_MeV": qb * delta_tr,
+                "n_partitions": len(chi_atom)}
 
 
 def binding_canonical(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
@@ -827,5 +880,5 @@ if __name__ == "__main__":
         .add_parameter("precision_note", "Two different precisions, kept apart. ARITHMETIC: Q_beta_n_MeV is the exact decimal M_N - M_P - M_E of the quoted CODATA-2022 / AME inputs; B_MeV = Q_beta_n_MeV * delta_tr is that decimal times the 50-dps trace difference, serialized at 50 significant digits, every one determined by those inputs. B_AME_MeV is the AME2020 table's own decimal text, verbatim. delta_m_over_m_pct is computed from these and serialized at 50 digits. EXPERIMENT: Q_beta(n) carries a CODATA uncertainty of 6.664e-07 MeV (8.518e-07 relative), so B_MeV as a PHYSICAL prediction is meaningful only to ~6 significant figures; the extra digits are not a claim of measurement, they are what the arithmetic gives for the quoted inputs. Q_beta cancels in any ratio B(a)/B(b) = delta_tr(a)/delta_tr(b), so ratio consumers should read delta_tr_exact, which has no experimental input at all.")
         .add_data("results", safe_results)
     )
-    out = builder.save()
+    out = _save_silent_witness(builder)
     print(f"\nWitness: {out}")

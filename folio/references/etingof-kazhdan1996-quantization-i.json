@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "etingof-kazhdan1996-quantization-i",
+  "type": "article",
+  "title": "Quantization of Lie bialgebras, I",
+  "author": [
+    {
+      "family": "Etingof",
+      "given": "Pavel"
+    },
+    {
+      "family": "Kazhdan",
+      "given": "David"
+    }
+  ],
+  "container-title": "Selecta Math. (N.S.) (UNVERIFIED)",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "number": "arXiv:q-alg/9506005",
+  "URL": "https://arxiv.org/abs/q-alg/9506005",
+  "note": "ACCESS: arXiv open page; licence of the arXiv copy not checked (arxiv.org blocked from this container; the uploaded copy prints none). Read 2026-12-13 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages, DOI (authors, title, year and arXiv number are from the PDF itself). Depth: Sections 1-2 read. Verdict: universal quantization of Lie bialgebras through an associator; Thm 1.1 restates Drinfeld (Theorem A'): an associator defined over Q exists. So the KZ associator is not needed for rationality; integrality still fails (the degree-2 term is (1/24)[t12,t23] up to sign). Bears on the N43 note's remark about associators over Z."
+}

@@ -93,6 +93,13 @@ def main() -> int:
     G = build_gram()
     t = np.asarray(TR_M_BASIS, dtype=float)
     detG = float(np.linalg.det(G))
+    # The LP/SDP solves take the SAME t and G as 45-digit decimal strings
+    # (pyhecke.gram, same q0 anchor in this process; equal to the f64 pair
+    # above to 2.2e-16), so the clarabel-MPFR solver sees exact-precision
+    # data rather than doubles (bean qou-f7af).
+    from pyhecke import gram as _pg
+    t_s = _pg.tr_m_mp_strings()
+    G_s = _pg.gram_matrix_mp_strings()
 
     bc = record_upstream(HERE / "binding-canonical.witness.json", _UPSTREAM_RECORDS)
     res = {(r["Z"], r["N"]): r for r in bc["data"]["results"]
@@ -111,11 +118,13 @@ def main() -> int:
     # exactly this. Bean `qou/augu`.
     canonical: dict = {k: [] for k in ("y0_star", "y_star", "active_set",
                                        "primal_obj", "dual_obj", "duality_gap")}
+    canonical_str: dict = {}
     for lab, (stem, (Z, N)) in CACHE.items():
         r = res.get((Z, N))
         if not r:
             continue
-        ta = abs(float(r["tr_M_atom"].strip("()").split("+")[0]))
+        ta_s = r["tr_M_atom"].strip("()").split("+")[0].strip().lstrip("-")
+        ta = float(ta_s)  # display only
         # Pin clarabel-MPFR (50 dps). This was `backend="scipy"`, pinned for
         # byte-determinism. Measured 2026-08-23: clarabel-MPFR is byte-deterministic
         # too (6 identical solves, 1 output hash), so that reason never distinguished
@@ -123,7 +132,7 @@ def main() -> int:
         # the Rust binary happened to be built; pinning `clarabel` answers it, and
         # QOU_REQUIRE_CLARABEL=1 makes a missing binary an error rather than a
         # changed answer. Bean `qou/ftuv`.
-        lp = solve_operator_selection_lp(t, G, ta, backend="clarabel").to_dict()
+        lp = solve_operator_selection_lp(t_s, G_s, ta_s, backend="clarabel").to_dict()
         active_ops = [NF_NAMES[i] for i in lp["active_set"]]
         row = {
             "nucleus": lab, "Z": Z, "N": N, "A": Z + N,
@@ -151,6 +160,10 @@ def main() -> int:
         }
         for k in canonical:
             canonical[k].append(lp[k])
+            # Carry the solver's 50-digit decimals beside each canonical f64
+            # field, so the hoisted copy is shadowed too (bean qou-f7af).
+            if k != "active_set":
+                canonical_str.setdefault(f"{k}_str", []).append(lp.get(f"{k}_str"))
         if _HAVE_SDP:
             try:
                 sdp = solve_psd_operator_selection_sdp(t, G, ta).to_dict()
@@ -203,6 +216,9 @@ def main() -> int:
     w.add_data("rows", rows)
     for _k, _v in canonical.items():
         w.add_data(_k, _v)
+    for _k, _v in canonical_str.items():
+        if all(x is not None for x in _v):
+            w.add_data(_k, _v)
     w.add_data("reading", {
         "duality_gap_is_a_proof": "duality_gap ≈ 0 across all nuclei = strong "
             "duality holds = the active set is a CERTIFIED optimum (a proof, "

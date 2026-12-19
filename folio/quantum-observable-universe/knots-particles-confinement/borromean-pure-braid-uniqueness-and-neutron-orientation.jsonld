@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-borromean-pure-braid-uniqueness-and-neutron-orientation",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:borromean-pure-braid-uniqueness-and-neutron-orientation",
+  "kind": "theorem",
+  "title": "Exhaustive length-$\\le 6$ zero-linking pure-braid uniqueness of the four chiral Borromean cubes, reduced Burau trace defect, and Galois weight-sector neutron--proton sign lock",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon",
+    "papers/quantum-observable-universe/blocks/def-lepton"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-borromean-pure-braid-uniqueness-and-neutron-orientation"
+  ],
+  "cites": [
+    "references/rolfsen",
+    "references/kassel2008",
+    "references/jones1987"
+  ],
+  "tags": [
+    "borromean",
+    "baryon",
+    "braid-group",
+    "burau-representation",
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BorromeanPureBraidUniquenessAndNeutronOrientationN26.coupled_n5_n26_orientation_and_beta_threshold",
+  "text": "borromean-pure-braid-uniqueness-and-neutron-orientation.md",
+  "provenance": "authored"
+}

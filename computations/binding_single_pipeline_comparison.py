@@ -129,7 +129,7 @@ def _bond_type_L():
     from tr_m_atom_via_transfer import tr_m_atom_zn
     out = {}
     for key, (Z, N) in (("pp", (2, 0)), ("pn", (1, 1)), ("nn", (0, 2))):
-        ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=WORK_DPS)
+        ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=WORK_DPS, max_rows=2)
         mp.dps = WORK_DPS
         out[key] = mp.log(mp.mpf(tf) / mp.mpf(ta))
     return out

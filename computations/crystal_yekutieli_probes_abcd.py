@@ -21,10 +21,10 @@ from pathlib import Path
 import sympy as sp
 from mpmath import mp, mpf, log as mplog, cosh as mpcosh
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 
 def partitions_of(n):
@@ -190,8 +190,8 @@ def main():
     chi_std_series = sp.series(chi_std_in_h, h_sym, 0, 8).removeO()
     print(f"  χ^{{(2,1)}}(β_Bor) in h-series: {sp.expand(chi_std_series)}")
     print()
-    # Evaluate at substrate
-    chi_std_at_h0 = chi_std.subs(q, q_0)
+    # Evaluate at substrate (85-dps mpmath)
+    chi_std_at_h0 = -h_0 ** 6 - 3 * h_0 ** 4 + 2
     print(f"  χ^{{(2,1)}}(β_Bor) at q_0 = {float(chi_std_at_h0):.10f}")
     print()
     print(f"  VERDICT (B): chi_std evaluation gives the (2,1)-channel contribution.")
@@ -274,11 +274,15 @@ def main():
     J_bor = -q ** (-3) + 3 * q ** (-2) - 2 / q + 4 - 2 * q + 3 * q ** 2 - q ** 3
     bracket_2q_sq = (q + 1 / q) ** 2
     trM_R3 = J_bor / bracket_2q_sq
-    val_R3 = float(trM_R3.subs(q, q_0))
+    val_R3_mp = (
+        -q_0 ** (-3) + 3 * q_0 ** (-2) - 2 / q_0 + 4 - 2 * q_0 + 3 * q_0 ** 2 - q_0 ** 3
+    ) / ((q_0 + 1 / q_0) ** 2)
+    val_R3 = float(val_R3_mp)
     print(f"  Route R3 (Jones / [2]²):  tr_M(β_Bor) at q_0 = {val_R3:.40f}")
     print()
     # Check consistency
-    diff_R1_R3 = abs(float(val_R1) - val_R3)
+    diff_R1_R3_mp = abs(val_R1 - val_R3_mp)
+    diff_R1_R3 = float(diff_R1_R3_mp)
     print(f"  |R1 - R3| = {diff_R1_R3:.2e}")
     if diff_R1_R3 < 1e-15:
         print(f"  ✓ R1 and R3 agree to machine precision.")
@@ -377,7 +381,7 @@ def main():
             "verdict": "NEGATIVE — no naive bijection",
         },
         "probe_b_wedderburn_vs_closed": {
-            "chi_std_at_q0": float(chi_std_at_h0),
+            "chi_std_at_q0": fmt(chi_std_at_h0),
             "verdict": "Structural form CONFIRMED — algebraic Wedderburn matches",
         },
         "probe_c_jet_distance_hypothesis": {
@@ -391,9 +395,9 @@ def main():
             ),
         },
         "probe_d_multi_tessellation_consistency": {
-            "R1_closed_form_at_substrate": float(val_R1),
-            "R3_jones_over_bracket2_at_substrate": val_R3,
-            "abs_diff_R1_R3": diff_R1_R3,
+            "R1_closed_form_at_substrate": fmt(val_R1),
+            "R3_jones_over_bracket2_at_substrate": fmt(val_R3_mp),
+            "abs_diff_R1_R3": fmt(diff_R1_R3_mp),
             "symbolic_residual": str(residual),
             "verdict": (
                 "INCONCLUSIVE — R1 (framework-cited closed form) ≠ R3 "
@@ -440,10 +444,17 @@ def main():
     import sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
     _sys.path.insert(0, str(Path(__file__).resolve().parent / "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402
-    out_path = WitnessBuilder.wrap_legacy(
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json  # noqa: E402
+    _wb = WitnessBuilder.wrap_legacy(
         "crystal-yekutieli-probes-abcd", witness,
         script_path=__file__, engine="sympy",
-    ).save()
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    out_path = atomic_write_json(_out_path, _payload)
     print(f"  Witness: {out_path.relative_to(Path.cwd())}")
 
 
