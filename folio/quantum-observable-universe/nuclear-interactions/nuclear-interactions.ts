@@ -299,6 +299,7 @@ export default chapter({
         "energy-scale-planck",
         "neutron-qvalue-symbolic",
         "neutron-qvalue-symbolic-proof",
+        "categorical-chain-convergence-mechanisms-neutron-truncation",
         "deuteron-binding-dressing-proton-net",
         "deuteron-binding-dressing-proton-net-proof",
         "qbeta-counit-closed-form",

@@ -274,7 +274,7 @@
         "computations/canonical-mass-table-extended.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.ts",
+        "folio/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.ts",
         "folio/quantum-observable-universe/mass-theory/hecke-mass-trace.ts"
       ],
       "scriptExists": true

@@ -365,6 +365,7 @@ export default chapter({
         "isotope-word-properties",
         "isotope-word-equivalence",
         "isotope-word-equivalence-proof",
+        "atomic-mass-gb-nf",
         // Relocated from braids-and-knots sec:knot-fundamental-groups
         // 2026-08-09 (decision 5), where it had landed as a 2026-07-12
         // Ledger §5 orphan integration. The conjecture is stated over
