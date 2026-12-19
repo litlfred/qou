@@ -5,7 +5,7 @@ export default proposition({
   title: "Chirality descent pulled back to the quantum universe",
   tags: ["chirality", "causal-filtration", "sheaf", "pre-transcription"],
   lean: {
-    ref: "qou:QOU.PreTranscription.T0CausalChiralitySheaf.VacuumPresheaf.descent_both_levels",
+    ref: "qou:QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf.descent_both_levels",
     validation: "not_checked",
   },
   uses: ["prop:causal-chirality-sheaf"],

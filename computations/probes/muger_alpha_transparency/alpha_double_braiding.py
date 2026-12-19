@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import itertools
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -180,7 +181,7 @@ def main():
     out["framing_scalar_alpha_N"] = mp.nstr(Q ** 36, 12)
     out["M_table"] = {f"{Fraction(a, 2)},{Fraction(b, 2)}": mp.nstr(M(a, b), 10)
                       for a in range(0, 5) for b in range(0, 5) if (a + b) % 1 == 0}
-    (HERE / "alpha_double_braiding.out.json").write_text(json.dumps(out, indent=1) + "\n")
+    (HERE / "alpha_double_braiding.out.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

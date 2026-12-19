@@ -18,7 +18,7 @@ $\mathbb{Z}_2 \subset U(1)$ of
 [Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$](#conj:os-reflection-positivity-from-reeb))
 and $\langle\cdot,\cdot\rangle_F$ the Frobenius form of $A$.
 
-## The natural follow-up
+**The natural follow-up**
 
 The OS-reflection-positivity conjecture [Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$](#conj:os-reflection-positivity-from-reeb) leaves the aether $C^*$-Frobenius positivity axiom as the sole genuinely new input. That axiom has three free parameters:
 
@@ -39,7 +39,7 @@ question is therefore whether $\mathrm{Rep}(U_q(\mathfrak{sl}_2))$
 at $q_0 \in \mathbb{R}_{>1}$ is unitary as a $C^*$-tensor category.
 That is exactly the content of Wenzl's positivity criterion.
 
-## Wenzl's criterion (recall)
+**Wenzl's criterion (recall)**
 
 Wenzl proved (\cite{wenzl1988}, \cite{wenzl1990}, with the
 $\mathrm{SU}(N)$ generalisation by Wenzl and the
@@ -66,7 +66,7 @@ $C^*$-tensor category is automatically a positive Frobenius algebra
 (in the sense of the aether axiom of
 [Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$](#conj:os-reflection-positivity-from-reeb)).
 
-## The conjecture's actual claim
+**The conjecture's actual claim**
 
 The conjecture is therefore the **identification step** between two
 positivity notions:
@@ -81,7 +81,8 @@ positivity notions:
 (a) is a theorem; (b) is the aether axiom, so the conjecture is
 exactly the claim that (a) implies (b) via the categorical
 Frobenius–algebra theory of Müger / BKLR.
-## Structural role
+
+**Structural role**
 
 If this conjecture holds, Euclidean reflection positivity of the categorical Frobenius pairing at $q_0$ follows from:
 

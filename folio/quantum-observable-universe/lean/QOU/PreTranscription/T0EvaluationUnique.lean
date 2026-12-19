@@ -15,7 +15,7 @@ file proves that it is the only choice, in two forms.
   `b` outside `a` evaluates to `1`.
 
 The second is the scalar form of
-`T0RelationQuotientPresheaf.deletionStable_loop_forces_trivial`: a loop that is
+`T1RelationQuotientPresheaf.deletionStable_loop_forces_trivial`: a loop that is
 worth `δ` can be dropped without trace only if `δ = 1`.
 -/
 
@@ -26,9 +26,7 @@ namespace QOU.PreTranscription.T0EvaluationUnique
 open QOU.PreTranscription.T0EventMultisetPresheaf
 open QOU.PreTranscription.T0EvaluationPresheaf
 
-attribute [local instance 10000] Classical.propDecidable
-
-variable {E : Type u} {M : Type v}
+variable {E : Type u} {M : Type v} [∀ (a : Set E) (x : E), Decidable (x ∈ a)]
 
 /-- **Evaluation is the unique total-preserving restriction.** Over cancellative
 scalars, a map on sections that keeps the events in `a` and preserves the total

@@ -27,7 +27,7 @@ p ≥ 11 the leading term generates the obstruction ideal I_4 = (u^5).
 LaTeX label: `prop:genus-filtration-ideal`
 
 ## References
-- [yekutieli2010] https://doi.org/10.1016/j.aim.2010.06.007
+- [yekutieli2010] https://doi.org/10.1016/j.aim.2010.03.002
 - [leitner2026] §6/genus-filtration-ideal
 
 **Ground ring**: `R_q = ℤ[q, q⁻¹]` (Laurent polynomials over ℤ).

@@ -28,6 +28,11 @@ msgstr "الحجم انطلاقًا من الصلابة"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
+msgid "The aether parameter"
+msgstr "وسيط الأثير"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
 msgid "Spin labels"
 msgstr "تسميات اللف المغزلي"
 
@@ -53,8 +58,23 @@ msgstr "البنى التفاضلية: الالتفاف التبديلي الل�
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
-msgid "Aether parameter and deformation"
-msgstr "وسيط الأثير والتشويه"
+msgid "Braiding eigenvalues and the aether parameter"
+msgstr "القيم الذاتية للتضفير ووسيط الأثير"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Counting-ring transcription and parameter uniqueness"
+msgstr "التدوين في حلقة العدّ ووحدانية الوسيط"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Quantum gauge group, $q$-steps, and the exceptional divisor"
+msgstr "زمرة المعايرة الكمومية، وخطوات-$q$، والقاسم الاستثنائي"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Braiding, the Jones--Markov trace and the vertex operator"
+msgstr "التضفير وأثر جونز–ماركوف ومؤثر الرأس"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
@@ -98,8 +118,13 @@ msgstr "المعادلات التغايرية وجبهات الموجة"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
-msgid "Particle types and observation"
-msgstr "أنواع الجسيمات والرصد"
+msgid "Harmonic particle states and categorical points"
+msgstr "الحالات التوافقية للجسيمات والنقاط الفئوية"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Observation curvature and the observer coend colimit"
+msgstr "انحناء الرصد والنهاية المصاحبة للطرف المصاحب للراصد"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
@@ -160,3 +185,36 @@ msgstr "عدم انعدام $d_q^2$ والجاكوبياتور $q$"
 msgctxt "title"
 msgid "Physical elaborations"
 msgstr "تفصيلات فيزيائية"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Задачи: $\\mathrm{SU}(2)$ and Bring's surface as QOUs"
+msgstr "Задачи: $\\mathrm{SU}(2)$ وسطح برينغ بوصفهما كونَين كموميَّين مرصودَين (QOUs)"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur le flot de Reeb: Complements on the Reeb Flow"
+msgstr "Compléments sur le flot de Reeb: متممات حول جريان ريب"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur l'opérateur de Dirac: Complements on the Dirac Operator"
+msgstr "Compléments sur l'opérateur de Dirac: متممات حول مؤثر ديراك"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur les transformations: Complements on Integral Transforms"
+msgstr "Compléments sur les transformations: متممات حول التحويلات التكاملية"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur le dilogarithme: Complements on the q-Dilogarithm"
+msgstr "Compléments sur le dilogarithme: متممات حول ثنائي اللوغاريتم من النمط q"
+
+#~ msgctxt "title"
+#~ msgid "Aether parameter and deformation"
+#~ msgstr "وسيط الأثير والتشويه"
+
+#~ msgctxt "title"
+#~ msgid "Particle types and observation"
+#~ msgstr "أنواع الجسيمات والرصد"

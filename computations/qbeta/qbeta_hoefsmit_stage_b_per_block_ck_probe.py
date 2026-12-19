@@ -72,15 +72,11 @@ for _sub in ("", "hecke", "markov"):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-import os  # noqa: E402
-os.environ.setdefault("QOU_COMPUTE_DPS", "65")
-os.environ.setdefault("QOU_OUTPUT_DPS", "50")
-
 from _precision import set_compute_dps  # noqa: E402
-set_compute_dps(65)
+set_compute_dps(85)
 import mpmath as mp  # noqa: E402
-mp.mp.dps = 65
 import sympy as sp  # noqa: E402
+from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 from hoefsmit_symbolic import (  # noqa: E402
@@ -90,15 +86,11 @@ from markov_weights_symbolic import tr_M_canonical, solve_y_lambda  # noqa: E402
 from qbeta_utils import substrate_ladder_quantities, c3_target_at  # noqa: E402
 from experimental_constants import M_E_MEV, Q_NEUTRON_MEV  # noqa: E402
 
-# Dynamic precision: follow the configured mpmath budget (65 via
-# QOU_COMPUTE_DPS above) rather than a second hardcoded constant
-# (per Gemini review on PR #2106).
-_DPS = mp.mp.dps
+_DPS = 85
 
-# Substrate anchors (proton re-pin canonical; muon per 569bedda1 —
-# same provenance as qbeta_symbolic_tbeta_ck4_8_probe.py).
-Q_PROTON = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-Q_MUON = mp.mpf("1.10997859555")
+# Substrate anchors from canonical qou_substrate registry.
+Q_PROTON = q_at(85)
+Q_MUON = q_muon_at(85)
 
 SHAPES = [(3,), (2, 1), (1, 1, 1)]
 
@@ -139,8 +131,8 @@ def _numerically_zero(expr) -> bool:
     vanishing at all three to < 1e-40 is treated as identically zero
     (these are rational functions in √q of modest degree — three
     generic samples vastly over-determine zero)."""
-    for qv in ("1.1099785827513808", "1.2345678901234567", "0.81234567890123456"):
-        if abs(evalq(expr, mp.mpf(qv))) > mp.mpf("1e-40"):
+    for qv in (Q_PROTON, mp.mpf("1.2345678901234567"), mp.mpf("0.81234567890123456")):
+        if abs(evalq(expr, qv)) > mp.mpf("1e-40"):
             return False
     return True
 
@@ -187,9 +179,9 @@ def main() -> int:
 
     # ── §0  Parse the canonical normal forms from the witness ────────
     wp = HERE.parent / "free-neutron-decay.witness.json"
-    with open(wp, encoding="utf-8") as f:
-        fnd = json.load(f)
+    fnd = json.loads(wp.read_text(encoding="utf-8"))
     q0_float = fnd["q0"]
+    q0_str = repr(q0_float) if isinstance(q0_float, float) else str(q0_float)
 
     def parse_nf(side):
         terms = {}
@@ -210,8 +202,8 @@ def main() -> int:
     for side, terms in (("neutron", terms_n), ("proton", terms_p)):
         for t in fnd[side]["nf_terms"]:
             n_total += 1
-            mine = float(evalq(terms[tuple(t["word"])], mp.mpf(repr(q0_float))))
-            if abs(mine - t["coefficient_numeric"]) < 1e-9:
+            mine = evalq(terms[tuple(t["word"])], mp.mpf(q0_str))
+            if abs(mine - mp.mpf(str(t["coefficient_numeric"]))) < mp.mpf("1e-9"):
                 n_match += 1
     print(f"  §0 canonical NF parse: {len(terms_n)}+{len(terms_p)} terms, "
           f"{n_match}/{n_total} numeric snapshots reproduced (≤1e-9)")
@@ -228,13 +220,14 @@ def main() -> int:
             "at 0 == 0. Re-run the free-neutron-decay producer first."
         )
     delta_net_witness = fnd["transition"]["delta_net"]
-    print(f"     witness Δ(net) at q_0 = {delta_net_witness:+.13f} "
+    delta_net_witness_str = repr(delta_net_witness) if isinstance(delta_net_witness, float) else str(delta_net_witness)
+    print(f"     witness Δ(net) at q_0 = {float(mp.mpf(delta_net_witness_str)):+.13f} "
           f"(coefficient-sum functional)")
     print()
     builder.add_data("nf_parse", {
         "basis_words": [list(w) for w in basis_words],
         "numeric_snapshots_reproduced": f"{n_match}/{n_total}",
-        "delta_net_witness_q0": delta_net_witness,
+        "delta_net_witness_q0": delta_net_witness_str,
     })
     builder.add_assertion(
         "nf_parse_matches_witness_numerics",
@@ -256,7 +249,7 @@ def main() -> int:
             crossings = [(g, "sigma") for g in w]
             chi[shape][w] = sp.cancel(chi_lambda_symbolic(shape, crossings))
 
-    q0_mp = mp.mpf(repr(q0_float))
+    q0_mp = mp.mpf(q0_str)
     gate1_pass = 0
     gate1_rows = []
     for w in basis_words:
@@ -331,7 +324,7 @@ def main() -> int:
     dnet_q0 = evalq(delta_net_sym, q0_mp)
     print(f"     Δtr_M(q_0)  [Markov functional]      = {mp.nstr(dtr_q0, 20)}")
     print(f"     Δ(net)(q_0) [coefficient-sum funct.] = {mp.nstr(dnet_q0, 20)}")
-    print(f"     witness Δ(net) cross-check            = {delta_net_witness:+.13f}")
+    print(f"     witness Δ(net) cross-check            = {float(mp.mpf(delta_net_witness_str)):+.13f}")
     print()
     builder.add_data("per_block_per_level_at_q0", pb_table)
     builder.add_data("markov_level_components", {
@@ -343,9 +336,9 @@ def main() -> int:
     builder.add_data("delta_functionals_at_q0", {
         "delta_trM_markov": mp.nstr(dtr_q0, 25),
         "delta_net_coefficient_sum": mp.nstr(dnet_q0, 25),
-        "delta_net_witness": delta_net_witness,
+        "delta_net_witness": delta_net_witness_str,
     })
-    dnet_match = abs(float(dnet_q0) - delta_net_witness) < 1e-9
+    dnet_match = abs(dnet_q0 - mp.mpf(delta_net_witness_str)) < mp.mpf("1e-9")
     builder.add_assertion(
         "coefficient_sum_delta_matches_canonical_witness",
         computed=1 if dnet_match else 0, expected=1, tolerance=0,

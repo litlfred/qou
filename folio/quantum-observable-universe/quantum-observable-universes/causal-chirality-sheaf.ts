@@ -5,7 +5,7 @@ export default proposition({
   title: "Chirality roots form a sheaf on the causal prefix site",
   tags: ["chirality", "causal-filtration", "sheaf", "pre-transcription"],
   lean: {
-    ref: "qou:QOU.PreTranscription.T0CausalChiralitySheaf.VacuumPresheaf.roots_isJoinSheaf",
+    ref: "qou:QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf.roots_isJoinSheaf",
     validation: "not_checked",
   },
   uses: ["prop:component-chirality-gluing"],

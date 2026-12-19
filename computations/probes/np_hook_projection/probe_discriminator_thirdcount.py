@@ -2,6 +2,7 @@
 Preregistration: PREREGISTRATION-discriminator-thirdcount.md (6be7965ec). mpmath at set_compute_dps(); proton pin.
 AME / CODATA / F_need are comparison values only."""
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import pathlib
 import sys
 
@@ -95,5 +96,5 @@ for c in ("0.5", "0.7", "1.3", "1.5", "2"):
 out = {"x": mp.nstr(x0, 12), "effect_size_pct": mp.nstr(effect, 5), "discriminators": disc,
        "informative_discriminators": informative, "third_count_rows": rows, "hits": hits,
        "n_cells": len(rows), "decoy_hit_rate": mp.nstr(mp.mpf(dec) / ntot, 4)}
-print(json.dumps(out, indent=1))
-(HERE / "result_discriminator_thirdcount.json").write_text(json.dumps(out, indent=1) + "\n")
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+(HERE / "result_discriminator_thirdcount.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")

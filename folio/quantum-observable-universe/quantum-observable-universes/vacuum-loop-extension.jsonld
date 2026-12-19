@@ -26,7 +26,7 @@
     "vacuum-ring",
     "chirality"
   ],
-  "leanRef": "qou:QOU.Core.VacuumLoopExtension.q_mem_span_one_h_iff",
+  "leanRef": "qou:QOU.Core.VacuumLoopExtension.vacuum_loop_extension",
   "text": "vacuum-loop-extension.md",
   "provenance": "authored"
 }

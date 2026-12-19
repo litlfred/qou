@@ -27,11 +27,11 @@ namespace QOU.PreTranscription.T0EventMultisetPresheaf
 
 open QOU.PreTranscription.T0PrefixCausalSite
 open QOU.PreTranscription.T0ChiralityPullback
-attribute [local instance 10000] Classical.propDecidable
+-- Membership in each stage is decided by a hypothesis, not by classical logic.
 
 universe u
 
-variable {E : Type u}
+variable {E : Type u} [∀ (a : Set E) (x : E), Decidable (x ∈ a)]
 
 /-- Multisets of events lying in `a`. -/
 def stage (a : Set E) : AddSubmonoid (Multiset E) where
@@ -92,14 +92,17 @@ noncomputable def eventPresheaf : MonoidPresheaf.{u, u} (Set E) where
 /-! Filter lemmas with the decidability instances left free, so that the classical instance used
 by `del` never clashes with an instance found by search. -/
 
+omit [∀ (a : Set E) (x : E), Decidable (x ∈ a)] in
 theorem fcongr {p q : E → Prop} {ip : DecidablePred p} {iq : DecidablePred q} {s : Multiset E}
     (h : ∀ x ∈ s, p x ↔ q x) : @Multiset.filter E p ip s = @Multiset.filter E q iq s :=
   @Multiset.filter_congr E p q ip iq s h
 
+omit [∀ (a : Set E) (x : E), Decidable (x ∈ a)] in
 theorem fnil {p : E → Prop} {ip : DecidablePred p} {s : Multiset E} (h : ∀ x ∈ s, ¬ p x) :
     @Multiset.filter E p ip s = 0 :=
   (@Multiset.filter_eq_nil E p ip s).mpr h
 
+omit [∀ (a : Set E) (x : E), Decidable (x ∈ a)] in
 theorem fsplit (p : E → Prop) {ip : DecidablePred p} {iq : DecidablePred (fun x => ¬ p x)}
     (s : Multiset E) :
     @Multiset.filter E p ip s + @Multiset.filter E (fun x => ¬ p x) iq s = s := by

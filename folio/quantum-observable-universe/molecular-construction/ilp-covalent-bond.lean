@@ -21,10 +21,12 @@ namespace QOU.Molecular
 
 open QOU.Mass.GammaGammaWordSelection QOU.QBeta.GammaGammaDelta
 
-/-- The inverse trefoil braid word σ₀⁻¹σ₁⁻¹σ₀⁻¹. -/
+/-- The braid word σ₀⁻¹σ₁⁻¹σ₀⁻¹ ∈ B₃ (the inverse electron word). Its closure is the
+negative Hopf link, not a trefoil; the historical name `inverse_trefoil` is kept so
+that existing references resolve. -/
 def inverse_trefoil : Word := [⟨0, false⟩, ⟨1, false⟩, ⟨0, false⟩]
 
-/-- **The inverse trefoil is not a γγ word**: it has odd length, and every γγ
+/-- **The word σ₀⁻¹σ₁⁻¹σ₀⁻¹ is not a γγ word**: it has odd length, and every γγ
 word has even length (`gammaGamma_length_even`).  So under the one γγ rule it
 cannot be the H₂ bond word. -/
 theorem inverse_trefoil_not_gammaGamma : ¬ GammaGammaWord inverse_trefoil :=

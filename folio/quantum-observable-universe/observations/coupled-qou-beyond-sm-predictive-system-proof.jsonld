@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
   "leanRef": "qou:QOU.StandardModel.CoupledBeyondSmPredictiveSystem.coupled_beyond_sm_predictive_system_package",
+  "leanVerified": true,
   "text": "coupled-qou-beyond-sm-predictive-system-proof.md",
   "provenance": "authored"
 }

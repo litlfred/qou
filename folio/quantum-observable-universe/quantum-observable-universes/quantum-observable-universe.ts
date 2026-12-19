@@ -13,18 +13,20 @@ export default definition({
   // only) and is condition 1 here, so this block now depends directly on
   // the rigid structure and on the snake identities it cites.
   uses: [
-    "def:quantum-universe",
+    "def:quantum-universe", "def:quantum-universe-model",
     "def:rigid-monoidal-category",
     "def:snake-identity",
+    "def:fundamental-object",
     "unital-groebner-bases:def:admissible-system",
   ],
-  cites: ["reshetikhin-turaev1990"],
-  examples: ["ex:qou-su2", "ex:c-quantum-observable-universe", "ex:c-quantum-universe", "rem:yekutieli-stokes"],
-  rendered: [
-    { mime: "image/svg+xml", url: "rendered/quantum-observable-universe-0.svg", blockIndex: 0, hash: "6d717475f32e" },
-    { mime: "image/svg+xml", url: "rendered/quantum-observable-universe-1.svg", blockIndex: 1, hash: "198957633587" },
-  ],
-  authorNotes: [
+  cites: ["reshetikhin-turaev1990", "zhang1998", "walton-wang2016", "bichon2003"],
+  examples: ["ex:qou-su2", "ex:c-quantum-observable-universe", "ex:c-quantum-universe", "rem:yekutieli-stokes"],  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body:
+        "Condition 3(b) added on the owner's instruction (thread 'Find what is tractable in the N table', 2026-12-18 18:47Z, verbatim: \"Add that as the axiom. that is PERFECT!! the vacuum ring R⟨τ(V)⟩/(τ(coev)) is Noetherian.\"; 18:48Z: \"thats an observaibility axiom\"). It retires named choice N46 as derived. Lean: QOU.BraidsAndKnots.VacuumRingCupHilbert (finite GK dimension iff n = 2, given the Koszul Hilbert identity as a named hypothesis); Noetherian iff n = 2 is cited (Zhang 1998; Walton–Wang 2016), not formalised. The Lean structure QuantumObservableUniverse does not yet carry the field.",
+    },
     {
       kind: "note",
       date: "2026-12-13",
@@ -35,7 +37,7 @@ export default definition({
       kind: "note",
       date: "2026-12-13",
       body:
-        "Condition 6 (causal chirality descent) added on the owner's instruction 2026-12-13 18:54Z, verbatim: \"do small QOU axiom change...  presheaf and roots on overlap\". Lean: (R) is the structure `QOU.PreTranscription.T0CausalChiralitySheaf.VacuumPresheaf`, (G) the class `VacuumPresheaf.ChiralityDescent`; the torsor facts are `partner_ne`, `eq_or_partner`, `partner_res`. The core structure `QuantumObservableUniverse` carries no prefix lattice, so condition 6 is stated over a chosen vacuum presheaf and is not yet a field of that structure. PR 14117.",
+        "Condition 6 (causal chirality descent) added on the owner's instruction 2026-12-13 18:54Z, verbatim: \"do small QOU axiom change...  presheaf and roots on overlap\". Lean: (R) is the structure `QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf`, (G) the class `VacuumPresheaf.ChiralityDescent`; the torsor facts are `partner_ne`, `eq_or_partner`, `partner_res`. The core structure `QuantumObservableUniverse` carries no prefix lattice, so condition 6 is stated over a chosen vacuum presheaf and is not yet a field of that structure. PR 14117.",
     },
     {
       kind: "note",
@@ -92,4 +94,8 @@ export default definition({
         "so that structure now adds nothing to QuantumObservableUniverse.",
     },
   ],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/quantum-observable-universe-0.svg", blockIndex: 0, hash: "45d30c460827" },
+  ],
+
 });

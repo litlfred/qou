@@ -1,10 +1,10 @@
 {
   "engine": "mpmath+sympy",
-  "engineVersion": "mpmath 1.3.0; sympy 1.14.0",
-  "computedAt": "2026-12-06T04:48:21.779562+00:00",
+  "engineVersion": "mpmath 1.4.1; sympy 1.14.0",
+  "computedAt": "2026-12-16T01:01:25.681304+00:00",
   "computation": "qbeta-exponentiated-per-block",
   "scriptFile": "qbeta_exponentiated_per_block_probe.py",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "description": "PROBE 6a (U1, PR #1585 queue item 2, never previously run): seeds the Q_beta scaling map as F = exp(N*Sum_lambda g_lambda(u_L)) with the per-Wedderburn-block Delta tr_M closed forms (paper closed forms, PR #1764; leading eps-coefficients -2/-1/-2), even-in-hbar projection onto the integer u_L = b*hbar_q^2 ladder (C13 bridge change of variable), UNIFORM weights, scale fixed ONLY by the proved c_2 = -1. Reads off c_3, c_4 symbolically (constants over b) and numerically at both q0 anchors (proton-pinned from qou_substrate.constants; muon canonical). Records the anchor-stability diagnostic and two structural collapses: uniform-weight exp(Sum per-block) = exp(total), and exp-vs-linear seeding share c_3 when the seed starts at u_L^2. NOT a fit; no scan; no wiring.",
   "precisionMetadata": {
     "compute_dps": 60
@@ -163,8 +163,8 @@
     "summary": "Exponentiated per-block seeding (U1) gives c_3 \u2248 -3.2494245 at both anchors \u2014 anchor-constant (swing 4.0e-10 vs empirical 14.8%) and 84.6% (proton) / 60.8% (muon) from the empirical c_3 \u2014 exactly the C13 failure mode. Two structural collapses make this unsurprising: (i) uniform weights collapse exp(\u03a3_\u03bb g_\u03bb) to exp(g_total); (ii) with the ladder-convention seed starting at u_L\u00b2, the exponentiated and linear seedings share c_3 identically \u2014 exponentiation only moves c_4 (by +\u00bd). Scope-limited refutation (a): the exponentiated per-block \u0394tr_M seeding, ALONE and with uniform weights, does not reproduce c_3; it does not exclude per-block data inside a non-linear or non-uniform closure (which would need a derived, not fitted, weight rule). Extends C13: 'linear / bar-even' \u2192 'linear, bar-even, AND exponentiated-uniform' \u0394tr_M-seeded f all refuted."
   },
   "allPassed": true,
-  "scriptHash": "a42301d70b38",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "89878be49474",
+  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "durationMs": 0,
   "q0Anchor": "comparison",
   "q0Values": {

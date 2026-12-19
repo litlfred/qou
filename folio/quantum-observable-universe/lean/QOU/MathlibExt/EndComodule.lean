@@ -18,7 +18,7 @@ On the matrix units `E i j` of `End(L)` (`E i j` sends `b j` to `b i`) put
 This is a comodule (`endComodule`), and evaluation `L ⊗ End(L) → L`,
 `l ⊗ f ↦ f l`, is a comodule map for the tensor coaction
 (`endComodule_eval_isHom`). Coassociativity uses that the antipode reverses
-coproducts (`QOU.MathlibExt.comul_antipode`); the evaluation property uses the
+coproducts (`HopfAlgebra.comul_antipode`); the evaluation property uses the
 antipode axiom `Σ x₁ S x₂ = ε x`. No commutativity of `A` is needed.
 With `End(L)` on the left of the evaluation one would need the inverse of the
 antipode instead, which a general Hopf algebra does not have.
@@ -29,7 +29,7 @@ finite-dimensional dual); Kassel, *Quantum groups*, §III.6.
 Every proof is complete and uses no axiom beyond Mathlib's.
 -/
 
-namespace QOU.MathlibExt
+namespace HopfAlgebra
 
 open TensorProduct Coalgebra HopfAlgebra
 
@@ -219,4 +219,4 @@ theorem eval_comm :
 
 end EndComodule
 
-end QOU.MathlibExt
+end HopfAlgebra

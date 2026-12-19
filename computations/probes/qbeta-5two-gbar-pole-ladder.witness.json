@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T10:52:32.242285+00:00",
-  "commitSha": "fc0f9fb1406d2d5db726f9bb782ab60f82c8ca1e",
+  "computedAt": "2026-12-15T20:57:11.905731+00:00",
+  "commitSha": "e2828de911518f18f15b860411c2114e2e99fa2c",
   "assertions": [
     {
       "name": "star_identity_exact",
-      "computed": "1.07097644611292678305635574245816987805294854726487089775938e-497",
+      "computed": "3.02088137539575348496630988971699681096060108844830272738176e-498",
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-300",
@@ -49,23 +49,24 @@
   "durationMs": 0,
   "computation": "qbeta-5two-gbar-pole-ladder",
   "scriptFile": "qbeta_5two_gbar_pole_ladder_probe.py",
-  "scriptHash": "c8a8bde52be3",
-  "scriptCommitSha": "820230f04daccea1088cfaf5025bd624ec287a6c",
+  "scriptHash": "56dd98856ea0",
+  "scriptCommitSha": "fdb0d329fae528c7f9c122a689aa16f0cdd0a5e5",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -94,6 +95,9 @@
       "D_odd_reg": "-0.0075794037434903784",
       "vs_median": "4.49038e-12"
     },
-    "verdict": "THE W9 BOREL FUNCTION IS DERIVED: exact formula (★) (gate 1.1e-497), residue c∞ = (q̃;q̃)_∞² = 1.23076604e-12, transient ratio q̃, pole ladder at w = −q₀ᵏ (k=1 located, rel 4.6e-11). The regularized D_odd = -0.00757940374349 agrees with the g3 median (4.5e-12); the A6.3 precision caveat resolves — the pole term is now explicit, and the scheme band on the regular part is 1.1e-10. auditOnly."
-  }
+    "verdict": "THE W9 BOREL FUNCTION IS DERIVED: exact formula (★) (gate 3.0e-498), residue c∞ = (q̃;q̃)_∞² = 1.23076604e-12, transient ratio q̃, pole ladder at w = −q₀ᵏ (k=1 located, rel 4.6e-11). The regularized D_odd = -0.00757940374349 agrees with the g3 median (4.5e-12); the A6.3 precision caveat resolves — the pole term is now explicit, and the scheme band on the regular part is 1.1e-10. auditOnly."
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reads q through qou_substrate.constants.q_at, the proton pin"
 }

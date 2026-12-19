@@ -19,7 +19,7 @@ laws.
 Every proof is complete and uses no axiom beyond Mathlib's.
 -/
 
-namespace QOU.MathlibExt
+namespace HopfAlgebra
 
 open TensorProduct Coalgebra HopfAlgebra
 
@@ -242,4 +242,4 @@ theorem comul_antipode :
       mul_antipode_lTensor_comul_apply]
     simp [Algebra.algebraMap_eq_smul_one, Algebra.TensorProduct.one_def]
 
-end QOU.MathlibExt
+end HopfAlgebra

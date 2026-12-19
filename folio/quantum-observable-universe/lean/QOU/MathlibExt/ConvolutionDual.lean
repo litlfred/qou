@@ -22,7 +22,7 @@ monoid algebras, so it is built here.
 Every proof is complete and uses no axiom beyond Mathlib's.
 -/
 
-namespace QOU.MathlibExt
+namespace Coalgebra
 
 open TensorProduct Coalgebra
 
@@ -260,4 +260,4 @@ theorem mem_tangentLie {x : ConvDual K A} :
 
 end Tangent
 
-end QOU.MathlibExt
+end Coalgebra

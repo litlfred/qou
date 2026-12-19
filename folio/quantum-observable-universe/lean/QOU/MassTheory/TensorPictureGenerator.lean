@@ -37,7 +37,9 @@ second-order coefficients of `D(1+ε)` are the `Y = diag(0, −1, 1, 0)` and
 `W = diag(0, 0, −1, 0)` the probes read off — here as exact identities in
 `ε` rather than as series.
 
-Everything is over a generic field `K` (§7c); no `ℝ`, no numerics.
+Everything is over a generic commutative ring `K` (§7c), with `Ring.inverse` for `⁻¹`
+and `IsUnit` for `≠ 0`; the field forms of the trace identities are kept as
+corollaries under one `[Field K]` binder. No `ℝ`, no numerics.
 
 -- Ref: [leitner2026] bean qou-qqm4
 -/
@@ -46,7 +48,11 @@ namespace QOU.MassTheory
 
 open Matrix
 
-variable {K : Type*} [Field K]
+section RingForms
+
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
 
 /-- The swap on `ℂ² ⊗ ℂ²` in the basis `(e₁₁, e₁₂, e₂₁, e₂₂)`. -/
 def swap4 : Matrix (Fin 4) (Fin 4) K :=
@@ -56,14 +62,14 @@ def swap4 : Matrix (Fin 4) (Fin 4) K :=
      0, 0, 0, 1]
 
 /-- The diagonal part `D(q) = diag(q−1, 0, q−q⁻¹, q−1)`. -/
-def diagPart (q : K) : Matrix (Fin 4) (Fin 4) K :=
-  diagonal ![q - 1, 0, q - q⁻¹, q - 1]
+noncomputable def diagPart (q : K) : Matrix (Fin 4) (Fin 4) K :=
+  diagonal ![q - 1, 0, q - ri q, q - 1]
 
 /-- The R-matrix in Hecke normalisation. -/
-def rHecke (q : K) : Matrix (Fin 4) (Fin 4) K :=
+noncomputable def rHecke (q : K) : Matrix (Fin 4) (Fin 4) K :=
   !![q, 0, 0, 0;
      0, 0, 1, 0;
-     0, 1, q - q⁻¹, 0;
+     0, 1, q - ri q, 0;
      0, 0, 0, q]
 
 /-- The pivotal weight `K = diag(1, q², q², q⁴)` on the pair. -/
@@ -88,25 +94,28 @@ theorem swap4_mul_swap4 : (swap4 : Matrix (Fin 4) (Fin 4) K) * swap4 = 1 := by
     simp [swap4, Matrix.mul_apply, Fin.sum_univ_four]
 
 /-- **Fact 2.** The Hecke relation `(Ř − q)(Ř + q⁻¹) = 0`. -/
-theorem rHecke_hecke_relation (q : K) (hq : q ≠ 0) :
-    (rHecke q - q • (1 : Matrix (Fin 4) (Fin 4) K)) * (rHecke q + q⁻¹ • 1) = 0 := by
+theorem rHecke_hecke_relation (q : K) (hq : IsUnit q) :
+    (rHecke q - q • (1 : Matrix (Fin 4) (Fin 4) K)) * (rHecke q + ri q • 1) = 0 := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [rHecke, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply] <;>
-    field_simp <;> ring
+    first | ring1 | linear_combination -e | linear_combination e
 
 /-- **Fact 3.** `Tr(K Ř) = q³(1 + q²)`. -/
-theorem qtrace_rHecke (q : K) (hq : q ≠ 0) :
+theorem qtrace_rHeckeR (q : K) (hq : IsUnit q) :
     trace (pivotal q * rHecke q) = q ^ 3 * (1 + q ^ 2) := by
+  have e := Ring.mul_inverse_cancel q hq
   simp [trace, pivotal, rHecke, Matrix.mul_apply, Fin.sum_univ_four, diagonal_apply]
-  field_simp
-  ring
+  first | linear_combination (-q) * e | linear_combination q * e
 
 /-- Hence the quantum trace of one generator, normalised by `Tr K = (1+q²)²`,
 is the convention-D loop value `z_D = q³/(q²+1)`. -/
-theorem qtrace_rHecke_div (q : K) (hq : q ≠ 0) (h1 : 1 + q ^ 2 ≠ 0) :
-    trace (pivotal q * rHecke q) / (1 + q ^ 2) ^ 2 = q ^ 3 / (1 + q ^ 2) := by
-  rw [qtrace_rHecke q hq, sq (1 + q ^ 2), mul_div_mul_right _ _ h1]
+theorem qtrace_rHecke_divR (q : K) (hq : IsUnit q) (h1 : IsUnit (1 + q ^ 2)) :
+    trace (pivotal q * rHecke q) * ri ((1 + q ^ 2) ^ 2) = q ^ 3 * ri (1 + q ^ 2) := by
+  have eQ := Ring.mul_inverse_cancel _ h1
+  rw [qtrace_rHeckeR q hq, ← Ring.inverse_pow]
+  linear_combination q ^ 3 * ri (1 + q ^ 2) * eQ
 
 /-- `Tr K = (1 + q²)²`: the two-site normaliser. -/
 theorem trace_pivotal (q : K) : trace (pivotal q) = (1 + q ^ 2) ^ 2 := by
@@ -118,14 +127,17 @@ theorem trace_pivotal (q : K) : trace (pivotal q) = (1 + q ^ 2) ^ 2 := by
 /-- `q − 1 = ε` and `q − q⁻¹ = 2ε − ε² + ε³/(1+ε)`: the diagonal part at
 `q = 1 + ε` is `ε·diag(1, 0, 2, 1) + ε²·diag(0, 0, −1, 0) + ε³·diag(0, 0, 1/(1+ε), 0)`.
 So `X = 1 + Y` with `Y = diag(0, −1, 1, 0)` and `W = diag(0, 0, −1, 0)`, exactly. -/
-theorem diagPart_one_add (ε : K) (hε : 1 + ε ≠ 0) :
+theorem diagPart_one_addR (ε : K) (hε : IsUnit (1 + ε)) :
     diagPart (1 + ε)
       = ε • diagonal ![1, 0, 2, 1] + ε ^ 2 • diagonal ![0, 0, -1, 0]
-        + ε ^ 3 • diagonal ![0, 0, (1 + ε)⁻¹, 0] := by
+        + ε ^ 3 • diagonal ![0, 0, ri (1 + ε), 0] := by
+  have f := Ring.mul_inverse_cancel _ hε
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [diagPart]
-  field_simp
-  ring
+  fin_cases i <;> fin_cases j <;> simp [diagPart] <;>
+    first
+      | ring1
+      | linear_combination (-(1 - ε + ε ^ 2)) * f
+      | linear_combination (1 - ε + ε ^ 2) * f
 
 /-- The first-order term minus the identity is `Y = diag(0, −1, 1, 0)`, and `Y`
 anticommutes with the swap — the concrete instance of
@@ -141,5 +153,35 @@ theorem swap4_mul_Y_anticomm :
 `Tr(Y·P) = 0`, which the probes use for every permutation. -/
 theorem trace_Y : trace (diagonal ![0, -1, 1, 0] : Matrix (Fin 4) (Fin 4) K) = 0 := by
   simp [trace, Fin.sum_univ_four]
+
+end RingForms
+
+/-! ### Field forms
+
+Over a field `Ring.inverse` is `⁻¹` and `IsUnit` is `≠ 0`; the statements below are
+the original ones. -/
+
+section FieldForms
+
+variable {K : Type*} [Field K]
+
+/-- **Fact 3**, field form. `Tr(K Ř) = q³(1 + q²)`. -/
+theorem qtrace_rHecke (q : K) (hq : q ≠ 0) :
+    trace (pivotal q * rHecke q) = q ^ 3 * (1 + q ^ 2) :=
+  qtrace_rHeckeR q (isUnit_iff_ne_zero.mpr hq)
+
+/-- Field form of `qtrace_rHecke_divR`: the convention-D loop value `z_D = q³/(q²+1)`. -/
+theorem qtrace_rHecke_div (q : K) (hq : q ≠ 0) (h1 : 1 + q ^ 2 ≠ 0) :
+    trace (pivotal q * rHecke q) / (1 + q ^ 2) ^ 2 = q ^ 3 / (1 + q ^ 2) := by
+  rw [qtrace_rHecke q hq, sq (1 + q ^ 2), mul_div_mul_right _ _ h1]
+
+/-- Field form of `diagPart_one_addR`. -/
+theorem diagPart_one_add (ε : K) (hε : 1 + ε ≠ 0) :
+    diagPart (1 + ε)
+      = ε • diagonal ![1, 0, 2, 1] + ε ^ 2 • diagonal ![0, 0, -1, 0]
+        + ε ^ 3 • diagonal ![0, 0, (1 + ε)⁻¹, 0] := by
+  simpa only [Ring.inverse_eq_inv] using diagPart_one_addR ε (isUnit_iff_ne_zero.mpr hε)
+
+end FieldForms
 
 end QOU.MassTheory

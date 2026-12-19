@@ -32,7 +32,7 @@ No `sorry`.
 -/
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 
 namespace QOU.Mass.AffineCountIsNotASurfaceTerm
 
@@ -59,7 +59,9 @@ noncomputable def ratio (m : ℝ) : ℝ := 12 * m - 1 / m ^ 2
 theorem ratio_eq (m : ℝ) (hm : 0 < m) :
     ratio m = countOfCube m / surfaceOfCube m := by
   unfold ratio countOfCube surfaceOfCube
-  field_simp
+  have hm2 : m ^ 2 ≠ 0 := pow_ne_zero 2 hm.ne'
+  rw [eq_div_iff hm2]
+  linear_combination -one_div_mul_cancel hm2
 
 /-- **The ratio is strictly monotone on the positives.** Both `12 * m` and
 `-m⁻²` increase, so their sum does. -/
@@ -82,9 +84,9 @@ theorem no_constant_surface_coefficient {m₁ m₂ c : ℝ}
   have s1 : surfaceOfCube m₁ ≠ 0 := by unfold surfaceOfCube; positivity
   have s2 : surfaceOfCube m₂ ≠ 0 := by unfold surfaceOfCube; positivity
   have r1 : ratio m₁ = c := by
-    rw [ratio_eq m₁ h1, e1]; field_simp
+    rw [ratio_eq m₁ h1, e1, mul_div_cancel_right₀ c s1]
   have r2 : ratio m₂ = c := by
-    rw [ratio_eq m₂ h2, e2]; field_simp
+    rw [ratio_eq m₂ h2, e2, mul_div_cancel_right₀ c s2]
   have := ratio_strictMono h1 h
   rw [r1, r2] at this
   exact lt_irrefl c this

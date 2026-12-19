@@ -26,7 +26,7 @@
     "chirality",
     "ground-ring"
   ],
-  "leanRef": "qou:QOU.Core.TLBraidingQuadratic.stdRep_braid_iff",
+  "leanRef": "qou:QOU.Core.TLBraidingQuadratic.tl_braiding_quadratic",
   "text": "tl-braiding-quadratic.md",
   "provenance": "authored"
 }

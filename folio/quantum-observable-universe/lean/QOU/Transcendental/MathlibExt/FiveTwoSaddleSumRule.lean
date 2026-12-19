@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.VTwoOfSumRule
+import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.SumReflectionOfBranch
+import QOU.Core.FiveTwoSaddleSumRule
 
 /-
 # The 5₂ saddle sum rule — algebraic skeleton and the reflection reduction
@@ -66,7 +67,8 @@ file:
   derivation, and it is genuine content, not a placeholder;
 * proves the two **bookkeeping consequences** that the prose asserts —
   that `π²/2` is the *unique* centering shift (`centering_constant_unique`)
-  and that `V₃` is *determined* by `V₁` (`V_two_of_sum_rule`);
+  and that `V₃` is *determined* by `V₁` (`V_two_of_sum_rule`), both now
+  over a commutative ring in `QOU.Core.FiveTwoSaddleSumRule`;
 * declares (SUM) itself as the class `FiveTwoSaddleSumRule` — which is now a
   **theorem**, instantiated in `FiveTwoComplexPentagon` (above). The class is
   kept as the statement's canonical home; no global instance is declared,
@@ -78,7 +80,9 @@ file:
 to (SUM), and (SUM) was proved without it.
 
 Per-theorem strangler (shard S1-nuclear): the ring-level skeleton (saddle cubic, cube-root
-parameter, factorizations, summed distribution relations) is in `QOU.Core.FiveTwoSaddleSumRule`.
+parameter, factorizations, summed distribution relations), the centering bookkeeping, the
+flattened-Rogers bridge, the diagonal pentagon and Neumann's kernel condition are in
+`QOU.Core.FiveTwoSaddleSumRule`, stated over a commutative ring with the logarithm abstract.
 
 -- Ref: [leitner2026] docs/coordination/1ppq-qbeta.md, 2026-08-02 row
 -- Ref: [garoufalidis-gu-marino2023peacock] https://arxiv.org/abs/2012.00062 eq (233)–(234)
@@ -440,68 +444,11 @@ relation. So the two statements are equivalent, and a proof of either is a proof
 of the other. That turns "they differ by an elementary term, verified to 50 dps"
 into a theorem, and it is the whole of what knowing the new target buys in Lean
 — the analytic content (a complex `Li₂`, the pentagon identity, `ℬ̂(ℂ)`) is
-still absent from Mathlib and from this corpus. -/
+still absent from Mathlib and from this corpus.
 
-/-- **The flattened Rogers dilogarithm**, with `Li` abstract.
-
-`p` multiplies `log(1−z)` and `q` multiplies `log z`, matching Neumann's
-convention and the probes. -/
-noncomputable def flattenedRogers (Li : ℂ → ℂ) (z p q : ℂ) : ℂ :=
-  Li z + Complex.log z * Complex.log (1 - z) / 2
-    - ((Real.pi : ℂ) * I / 2) * (p * Complex.log (1 - z) + q * Complex.log z)
-
-/-- **The V-form and the flattened form differ by an elementary term.**
-
-For each root, given only the branch relation `2·log y − 3·log(1−y) = 2πi·ε`,
-
-    3·Li(y) + (log y + b·πi)²
-      = 3·R̂(y; ε, 0) + (3πi/2)·ε·log(1−y) + πi·(ε + 2b)·log y − π²·b²
-
-with the correction built from logs and the branch integers alone — no
-dilogarithm in it. The dilogarithm cancels identically; the content is the
-`log²` bookkeeping that the branch relation controls. -/
-theorem V_eq_three_flattenedRogers_add_elementary
-    (Li : ℂ → ℂ) {y ε b : ℂ}
-    (hbranch : 2 * Complex.log y - 3 * Complex.log (1 - y)
-      = 2 * (Real.pi : ℂ) * I * ε) :
-    3 * Li y + (Complex.log y + b * (Real.pi : ℂ) * I) ^ 2
-      = 3 * flattenedRogers Li y ε 0
-        + (3 * ((Real.pi : ℂ) * I / 2) * ε * Complex.log (1 - y)
-          + (Real.pi : ℂ) * I * (ε + 2 * b) * Complex.log y
-          - (Real.pi : ℂ) ^ 2 * b ^ 2) := by
-  unfold flattenedRogers
-  -- `ring` treats `I` as an opaque atom, so `(b·π·I)^2` never becomes `-b²π²`
-  -- on its own; `Complex.I_sq` has to be supplied as a second relation.
-  linear_combination (Complex.log y / 2) * hbranch
-    + (b ^ 2 * (Real.pi : ℂ) ^ 2) * Complex.I_sq
-
-/-- **The sum rule is equivalent to the flattened statement**, summed over the
-three roots.
-
-`Σ V(yⱼ) = 3·Σ R̂(yⱼ; εⱼ, 0) + (elementary)`. Since the correction contains no
-`Li`, proving either side's value proves the other's — which is exactly why the
-extended-Bloch reformulation is worth having rather than merely suggestive.
-
-When this was written it was a bridge between two open statements. It is now a
-bridge from a proved one: **the 5₂ sum rule is PROVED**, in
-`QOU.QBeta.FiveTwoComplexPentagon` (`fiveTwo_saddle_sum_rule`,
-`fiveTwoSaddleSumRule_holds`), sorry-free on the standard axioms. The flattened
-side is developed independently in `QOU/QBeta/FiveTwoFlattenedPentagon.lean`,
-where the pentagon holds with **no branch hypotheses at all** — which is the
-reason the flattening was worth having. -/
-theorem sum_V_eq_three_sum_flattenedRogers
-    (Li : ℂ → ℂ) (y ε b : Fin 3 → ℂ)
-    (hbranch : ∀ j, 2 * Complex.log (y j) - 3 * Complex.log (1 - y j)
-      = 2 * (Real.pi : ℂ) * I * ε j) :
-    (∑ j, (3 * Li (y j) + (Complex.log (y j) + b j * (Real.pi : ℂ) * I) ^ 2))
-      = 3 * (∑ j, flattenedRogers Li (y j) (ε j) 0)
-        + ∑ j, (3 * ((Real.pi : ℂ) * I / 2) * ε j * Complex.log (1 - y j)
-          + (Real.pi : ℂ) * I * (ε j + 2 * b j) * Complex.log (y j)
-          - (Real.pi : ℂ) ^ 2 * (b j) ^ 2) := by
-  have per := fun j =>
-    V_eq_three_flattenedRogers_add_elementary Li (b := b j) (hbranch j)
-  simp only [Fin.sum_univ_three]
-  linear_combination per 0 + per 1 + per 2
+The theorems of this section live in `QOU.Core.FiveTwoSaddleSumRule` under the same names,
+stated over a commutative ring with the logarithm an abstract function `lg`, `w` for `πi`
+(`w² = −π²`) and `h` a half; the complex reading is `lg = Complex.log`, `w = π·i`, `h = 1/2`. -/
 
 /-! ### §7f — the pentagon collapses on the diagonal
 
@@ -513,55 +460,11 @@ needs a branch correction. That measurement is analytic and is not proved here.
 What *is* proved is the algebra underneath it: on the diagonal `x = y = z` two
 pairs of the five arguments coincide, so the five-term relation is really a
 three-term one. That is what makes the relation concrete enough to use, and it
-needs no dilogarithm theory at all. -/
+needs no dilogarithm theory at all.
 
-/-- On the diagonal, `(1−z)/(1−z²) = 1/(1+z)` — the collapse that makes two
-pairs of pentagon arguments coincide. -/
-theorem pentagon_diagonal_arg {z : ℂ} (h1 : (1 : ℂ) + z ≠ 0) (h2 : (1 : ℂ) - z ≠ 0) :
-    (1 - z) / (1 - z * z) = 1 / (1 + z) := by
-  have hfac : (1 : ℂ) - z * z = (1 - z) * (1 + z) := by ring
-  rw [hfac]
-  field_simp
-
-/-- **The pentagon collapses to three terms on the diagonal.**
-
-With `L` abstract and carrying the five-term (pentagon) relation, at `x = y = z`
-
-    2·L(z) + 2·L(1/(1+z)) + L(1−z²) = π²/2
-
-because `(1−z)/(1−z²) = 1/(1+z)` appears twice. `L` is abstract, so this is
-exactly as strong as the pentagon hypothesis and no stronger — no dilogarithm
-theory is used or claimed. -/
-theorem pentagon_diagonal (L : ℂ → ℂ)
-    (hpent : ∀ x y : ℂ, L x + L y + L ((1 - x) / (1 - x * y)) + L (1 - x * y)
-      + L ((1 - y) / (1 - x * y)) = (Real.pi : ℂ) ^ 2 / 2)
-    {z : ℂ} (h1 : (1 : ℂ) + z ≠ 0) (h2 : (1 : ℂ) - z ≠ 0) :
-    2 * L z + 2 * L (1 / (1 + z)) + L (1 - z ^ 2) = (Real.pi : ℂ) ^ 2 / 2 := by
-  have h := hpent z z
-  rw [pentagon_diagonal_arg h1 h2, show (1 : ℂ) - z * z = 1 - z ^ 2 by ring] at h
-  linear_combination h
-
-/-- The same, summed over the three roots: a relation between **three** Galois
-sums rather than five.
-
-Route 46 measures the right-hand side as `3π²/2` for the 5₂ saddle orbit with
-principal branches. Here it is a consequence of the pentagon hypothesis, with no
-branch analysis of its own.
-
-The hypothesis as stated — the pentagon for *all* `x, y : ℂ` — is false on the
-cuts, so it is not dischargeable in this form; that is why it is a hypothesis.
-The true statements are `FiveTwoComplexPentagon.pentagonSum_eq_pi_sq_div_two`
-(regularity hypotheses) and `FiveTwoFlattenedPentagon`'s flattened pentagon
-(none). Neither is needed for the sum rule, which took the direct route. -/
-theorem sum_pentagon_diagonal (L : ℂ → ℂ)
-    (hpent : ∀ x y : ℂ, L x + L y + L ((1 - x) / (1 - x * y)) + L (1 - x * y)
-      + L ((1 - y) / (1 - x * y)) = (Real.pi : ℂ) ^ 2 / 2)
-    (y : Fin 3 → ℂ) (h1 : ∀ j, (1 : ℂ) + y j ≠ 0) (h2 : ∀ j, (1 : ℂ) - y j ≠ 0) :
-    2 * (∑ j, L (y j)) + 2 * (∑ j, L (1 / (1 + y j))) + (∑ j, L (1 - (y j) ^ 2))
-      = 3 * ((Real.pi : ℂ) ^ 2 / 2) := by
-  have per := fun j => pentagon_diagonal L hpent (h1 j) (h2 j)
-  simp only [Fin.sum_univ_three]
-  linear_combination per 0 + per 1 + per 2
+The theorems of this section live in `QOU.Core.FiveTwoSaddleSumRule` under the same names,
+stated over a commutative ring with the logarithm an abstract function `lg`, `w` for `πi`
+(`w² = −π²`) and `h` a half; the complex reading is `lg = Complex.log`, `w = π·i`, `h = 1/2`. -/
 
 /-! ### §7g — Neumann's kernel condition, and why `R` does not see the flattening
 
@@ -572,50 +475,13 @@ Cheeger–Chern–Simons class*, Geom. Topol. 8 (2004) (`library/0307092v2/03070
 * `ℬ̂(ℂ) = ker ν` with `ν([z;p,q]) = (log z + pπi) ∧ (−log(1−z) + qπi)`.
 
 Expanding `ν`, membership forces `3q + 2p = 0` at each root. The two theorems
-below are the algebraic content of that, and they need no dilogarithm at all —
+`admissible_correction` and `nu_pi_part_eq_zero_iff` (in `QOU.Core.FiveTwoSaddleSumRule`) are the algebraic content of that, and they need no dilogarithm at all —
 only the branch relation, which `branch_data_of_cubic` already supplies.
 
 ⚠ The *numerical* statements of Routes 42–49 — `Σ_σ R(y_σ) = −(2π/3)·arg(y₁)`,
 `Vol(5₂) = 3·D(y₁)`, the irrationality of `arg(y₁)/π` — are **not** proved here
 and are not stated as theorems anywhere in this corpus. They need a complex
 `Li₂` carrying the five-term identity, which Mathlib does not have. -/
-
-/-- **The admissible flattening correction is an integer multiple of `π²`.**
-
-Neumann's kernel condition forces `(p,q) = (3k, −2k)`. For such a flattening the
-correction term is exactly `k·π²·ε` — so in `ℂ/π²ℤ`, where `R` takes values, it
-vanishes whenever `k·ε` is an integer. That is why `R` is independent of the
-choice of admissible flattening, and it is pure algebra over the branch
-relation. -/
-theorem admissible_correction {y ε : ℂ} (k : ℂ)
-    (hbranch : 2 * Complex.log y - 3 * Complex.log (1 - y)
-      = 2 * (Real.pi : ℂ) * I * ε) :
-    ((Real.pi : ℂ) * I / 2) * (3 * k * Complex.log (1 - y)
-        + (-2 * k) * Complex.log y)
-      = k * (Real.pi : ℂ) ^ 2 * ε := by
-  linear_combination (-(k * (Real.pi : ℂ) * I / 2)) * hbranch
-    - (k * (Real.pi : ℂ) ^ 2 * ε) * Complex.I_sq
-
-/-- **`ν = 0` forces `3q + 2p = 0`**, at a root where the branch integer is `0`.
-
-At the real saddle root the branch relation reads `2·log y = 3·log(1−y)`, both
-logs are real, and `ν`'s `πi`-part is `q·log y + p·log(1−y)`. Requiring it to
-vanish pins the flattening to the line `3q + 2p = 0` — which is exactly the null
-direction Route 44 found by search and could only describe as a torsor. -/
-theorem nu_pi_part_eq_zero_iff {y : ℂ} {p q : ℂ} (hlog : Complex.log y ≠ 0)
-    (hbranch : 2 * Complex.log y - 3 * Complex.log (1 - y) = 0) :
-    q * Complex.log y + p * Complex.log (1 - y) = 0 ↔ 3 * q + 2 * p = 0 := by
-  have h1 : Complex.log (1 - y) = 2 / 3 * Complex.log y := by
-    linear_combination (-1 / 3 : ℂ) * hbranch
-  rw [h1]
-  constructor
-  · intro h
-    have : (3 * q + 2 * p) * Complex.log y = 0 := by linear_combination 3 * h
-    rcases mul_eq_zero.mp this with h' | h'
-    · exact h'
-    · exact absurd h' hlog
-  · intro h
-    linear_combination (Complex.log y / 3) * h
 
 /-! ### §7h — the five-term (pentagon) identity: its derivative vanishes
 

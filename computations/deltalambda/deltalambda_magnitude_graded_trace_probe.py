@@ -33,6 +33,13 @@ dimension) as a canonical categorical morphism from the 13 drivers. Per
 "Axiomatization is NOT a Proof", this reduction does NOT unlock the binding compute;
 only a driver-level construction of g_ρ would. Nothing wired.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
 import hashlib
 import json
@@ -213,8 +220,7 @@ def main():
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
     witness["scriptFile"] = os.path.basename(__file__)
     out = os.path.join(_HERE, "deltalambda-magnitude-graded-trace.witness.json")
-    with open(out, "w") as f:
-        json.dump(witness, f, indent=2)
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print("witness ->", out)
     return 0 if all_passed else 1
 

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/unital-groebner-bases/blocks/rem-ugb-buchberger-commutative-ground",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:ugb-buchberger-commutative-ground",
+  "kind": "remark",
+  "title": "Remark (Buchberger's criterion over a commutative ground ring)",
+  "uses": [
+    "papers/unital-groebner-bases/blocks/thm-buchberger",
+    "papers/unital-groebner-bases/blocks/def-unital",
+    "papers/unital-groebner-bases/blocks/def-s-polynomial",
+    "papers/unital-groebner-bases/blocks/def-admissible-system"
+  ],
+  "interprets": "papers/unital-groebner-bases/blocks/thm-buchberger",
+  "cites": [
+    "references/bokutchen2015pbw"
+  ],
+  "tags": [
+    "groebner-basis",
+    "buchberger",
+    "s-polynomial",
+    "unital",
+    "composition-diamond"
+  ],
+  "text": "buchberger-commutative-ground-remark.md",
+  "provenance": "authored"
+}

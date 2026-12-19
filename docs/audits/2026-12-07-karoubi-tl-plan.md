@@ -196,3 +196,45 @@ Every declaration depends only on `[propext, Classical.choice, Quot.sound]`.
   projector; bending. Not proved: a free Catalan basis of Hom_comod over a general ring (over a
   domain it follows with `rhoF_faithful`), the coend/`coaction` form, a Mathlib comodule
   category, roots of unity, M9, M10.
+- **M9a: done (issue #14252).** `HeckeTemperleyLieb/KaroubiTLEquivalence.lean`: `TPComod K p`
+  (tensor powers of K² with O_p(SU(2))-comodule maps, a K-linear category), `rhoC` (full;
+  faithful over a domain; bijective on objects), `tlEquivComod : TLCat K δ ≌ TPComod K p`,
+  `karoubiEquiv` (an equivalence lifts to Karoubi envelopes, written by hand), and
+  `karoubiTLEquivComod : Karoubi (TLCat K δ) ≌ Karoubi (TPComod K p)`, with every [k] a unit and
+  K a domain. Not proved: a functor into an actual comodule-module category (the corpus has none),
+  M9b (every finite comodule is such a summand: needs a bi-invariant Haar functional), M10.
+- **M4b / M10 part 1: done.** `HeckeTemperleyLieb/TLRectMonoidal.lean`: `tensD` (juxtaposition of
+  TL diagrams, planar), `tensD_comp` (interchange, loops add), `tensD_assoc`, `tensL` (bilinear
+  tensor of morphisms), `MonoidalCategory (TLCat K δ)` (strict up to `eqToIso` on ℕ). Kauffman
+  crossing `kauf = A·𝟙 + A⁻¹·U` with δ = −(A² + A⁻²): invertible (`kaufIso`), braid relation
+  (`kauf_braid`), not symmetric (`kauf_sq_ne_id_rat`). The `BraidedCategory` instance is in the
+  next bullet. Not proved here: a monoidal Karoubi, ρ monoidal, p_n ↦ V_n.
+- **M10 part 2: done.** `HeckeTemperleyLieb/TLRectBraided.lean`: `kaufBraided : BraidedCategory
+  (TLCat K δ)` with the Kauffman braiding (β_{n,m} = `brIso`, hexagons `hexF_all`/`hexR_all`,
+  naturality for all morphisms `natL_all`/`natR_all` via `generated`: every morphism is built
+  from cup and cap), `kaufBraided_one_one`, non-symmetry `braiding_sq_ne_id_rat`; also
+  `ExactPairing (obj 1) (obj 1)`, `MonoidalPreadditive`, `MonoidalLinear`. Not proved: ribbon /
+  pivotal / full rigid structure, braided Karoubi, the braided fibre functor (R-matrix), p_n ↦ V_n.
+- **Correction.** The corpus already has a bi-invariant Haar functional:
+  `QOU/FluidDynamics/q_ns_haar_coproduct_invariance.lean` (`haarState_leftInvOp`,
+  `haarState_leftConv`, ring-first, `IsUnit (q^n − 1)`). Earlier lines here saying "only torus
+  invariance" are out of date.
+- **M9b: done for finite free comodules.** `CompactQuantumMetrics/OqSU2HaarBiinvariant.lean`:
+  antipode `antipodeOp` with `sL_coprod`/`sR_coprod`, corepresentations `IsCorep`, averaging
+  `avg` (`avg_isCoMap`, `avg_comp`, `avg_id`), spanning `mem_span_words`, and
+  `exists_tpowSum_summand_haar` / `exists_tpow_retract_haar` (every finite free comodule is a
+  comodule retract of a finite sum of tensor powers). `HeckeTemperleyLieb/KaroubiTLCosemisimple.lean`:
+  `exists_tl_idempotent` (the splitting idempotent has TL blocks: essential surjectivity for
+  finite free comodules). Not proved: projective non-free comodules, uniqueness of the
+  decomposition, an additive-envelope equivalence as a Mathlib `≌` (no biproducts on TLCat).
+- **M10: done except p_n ↦ V_n.** `KaroubiTLBraided.lean` (Karoubi of a braided monoidal category
+  is braided monoidal, `karoubiKaufBraided`), `TLRectFibreMonoidal.lean` (`TPComod` monoidal, ρ
+  strict monoidal, `karoubiMap ρ` monoidal), `TLRectFibreBraided.lean` (R-matrix braiding `brLin`
+  from the R-form, `brLin_one_one_eq`: ρ(Kauffman crossing) = R-matrix braiding at q = s⁻²,
+  `tpBraided`, `rhoSBraided`, `karoubiTLEquivComodBraided`: the Karoubi equivalence is braided
+  monoidal; non-symmetry over ℚ). p_n ↦ V_n: next bullet.
+- **p_n ↦ V_n: done.** `HeckeTemperleyLieb/TLRectFibreTrace.lean`: for the JW projector on N strands,
+  `trace_weight` (trace 1 on each weight space k = 0..N), `rank_one`, `trace_char` (character
+  z^0 + … + z^N), `trace_jw` (trace N+1), `qtrace_jw` (pivotal trace [N+1]_q), `markov_trace_jw`
+  and `markov_sign` (Markov weights give (−1)^N [N+1]_q, the TL quantum dimension). Not proved:
+  the statement for the comodule objects of `karoubiTLEquivComod`, packaging as a `MarkovTower`.

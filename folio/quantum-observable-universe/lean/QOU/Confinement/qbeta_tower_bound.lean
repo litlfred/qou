@@ -1,7 +1,6 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
@@ -48,7 +47,8 @@ theorem counit_dominates (h z : ℝ) (hh : 0 < h) (hz1 : h < 2 * z) (hz2 : z < 1
 theorem E0_tower_gap (E0 x : ℝ) (hx : x < 1) :
     E0 / (1 - x) - E0 = E0 * x / (1 - x) := by
   have h1 : (1 : ℝ) - x ≠ 0 := by linarith
-  field_simp; ring
+  rw [eq_div_iff h1, sub_mul, div_mul_cancel₀ _ h1]
+  ring
 
 /-- **Residual is positive and monotone in `x`.** For `0 < x < 1` the relative
     `N=0` truncation residual `x/(1−x)` is positive — the resummed scale is

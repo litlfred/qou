@@ -57,6 +57,7 @@ compute_tr_m_via_branching.
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import argparse
 import json
 import sys
@@ -73,11 +74,11 @@ if str(HERE) not in sys.path:
 from _precision import set_compute_dps, fmt  # noqa: E402
 from char_fast import _compiled_sigmas  # noqa: E402
 from lr_coefficients import get_lr_table, partitions_of  # noqa: E402
-from q_parameter import Q as Q_FLOAT  # noqa: E402
-from q_parameter import Q_MP  # noqa: E402 — exact mpf, not the f64 twin
+from q_parameter import q_at  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
+Q_MP = q_at(85)
 
 # Extract lookup: (n_outer, interface) → witness filename
 EXTRACT_FILENAMES = {
@@ -211,7 +212,7 @@ def evaluate_word_matrix_np(shape: tuple, word: list,
                             q_val: float = None) -> np.ndarray:
     """ρ_shape(W) at q_val as a NumPy complex matrix."""
     if q_val is None:
-        q_val = float(Q_FLOAT)
+        q_val = float(Q_MP)
     sigmas, dim = _compiled_sigmas(shape, "double")
     sigma_mats = [np.asarray(fn(q_val), dtype=complex) for fn in sigmas]
     M = np.eye(dim, dtype=complex)
@@ -307,7 +308,7 @@ def compute_chi_lambda_via_branching(
       Base case A=1: ρ_ξ(β_intra) at H_3 directly.
     """
     if q_val is None:
-        q_val = float(Q_FLOAT)
+        q_val = float(Q_MP)
     if rho_cache_h3 is None:
         rho_cache_h3 = {}
 
@@ -507,7 +508,7 @@ def compute_tr_m_via_branching(
     while running ~5000× faster than the markov_peel symbolic path.
     """
     if q_val is None:
-        q_val = float(Q_FLOAT)
+        q_val = float(Q_MP)
     A = Z + N
     n = 3 * A
     if A < 2:
@@ -552,11 +553,11 @@ def compute_tr_m_via_branching(
         # q=None so the transfer uses the full 50-digit Q_50_DIGIT_STR
         # rather than the ~16-digit float q_val — preserving the validated
         # default precision (the canonical production path).
-        q_arg = (None if abs(float(q_val) - float(Q_FLOAT)) < 1e-30
+        q_arg = (None if abs(float(q_val) - float(Q_MP)) < 1e-30
                  else mp.mpf(str(q_val)))
         try:
             tr_atom_mp, _tr_free, _chi, _wall = tr_m_atom_zn(
-                Z, N, dps=mp.mp.dps, q=q_arg)
+                Z, N, dps=mp.mp.dps, q=q_arg, max_rows=2)
         except ValueError as e:
             # CORRECTED 2026-08-23 (bean `qou-e58e`): this comment used to
             # say the word is "q0-baked" and can only re-lift at q0. That is
@@ -717,11 +718,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    label_to_ZN = {
-        "p": (1, 0), "n": (0, 1), "D": (1, 1), "T": (1, 2),
-        "3He": (2, 1), "4He": (2, 2),
-        "5Li": (3, 2), "6Li": (3, 3), "7Li": (3, 4),
-    }
+    label_to_ZN = {_lab: _nuclide(_lab).zn for _lab in ("p", "n", "D", "T", "3He", "4He", "5Li", "6Li", "7Li")}
 
     print("=" * 80)
     print("  Operator-valued Wenzl branching combiner")
@@ -754,7 +751,7 @@ def main() -> int:
                 for f in ref_sym.free_symbols:
                     if f.name == "q":
                         q_sym = f; break
-                ref = mp.mpf(str(sp.N(ref_sym.subs(q_sym, sp.Float(str(Q_FLOAT), 50)), 50)))
+                ref = mp.mpf(str(sp.N(ref_sym.subs(q_sym, sp.Float(fmt(Q_MP, dps=55, strip_zeros=True), 50)), 50)))
                 rel = abs(tr_m - abs(ref)) / abs(ref) if abs(ref) > 0 else mp.mpf(0)
                 verdict = f"vs markov_peel rel_err={float(rel):.2e}"
             except Exception as e:  # noqa: BLE001

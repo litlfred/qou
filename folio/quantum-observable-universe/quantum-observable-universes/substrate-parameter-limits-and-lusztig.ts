@@ -16,4 +16,8 @@ export default remark({
   title: "Limits of the aether parameter and the Lusztig integral form",
   tags: ["substrate", "deformation", "fibre-coordinate"],
   uses: ["def:aether-parameter", "def:categorical-reeb"],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/substrate-parameter-limits-and-lusztig-0.svg", blockIndex: 0, hash: "143eb1a228bd" },
+  ],
+
 });

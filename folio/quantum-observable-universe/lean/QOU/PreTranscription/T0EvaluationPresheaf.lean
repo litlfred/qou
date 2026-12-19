@@ -34,19 +34,21 @@ open QOU.PreTranscription.T0PrefixCausalSite
 open QOU.PreTranscription.T0ChiralityPullback
 open QOU.PreTranscription.T0EventMultisetPresheaf
 
-attribute [local instance 10000] Classical.propDecidable
+-- Membership in each stage is decided by a hypothesis, not by classical logic.
 
 universe u v
 
-variable {E : Type u} {M : Type v}
+variable {E : Type u} {M : Type v} [∀ (a : Set E) (x : E), Decidable (x ∈ a)]
 
 /-- The scalar value of a multiset of events. -/
 def evm [CommMonoid M] (ev : E → M) (m : Multiset E) : M := (m.map ev).prod
 
+omit [(a : Set E) → (x : E) → Decidable (x ∈ a)] in
 theorem evm_add [CommMonoid M] (ev : E → M) (m n : Multiset E) :
     evm ev (m + n) = evm ev m * evm ev n := by
   simp [evm]
 
+omit [(a : Set E) → (x : E) → Decidable (x ∈ a)] in
 theorem evm_zero [CommMonoid M] (ev : E → M) : evm ev 0 = 1 := by simp [evm]
 
 /-- The events of `m` outside `a`. -/

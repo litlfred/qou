@@ -24,7 +24,7 @@ product of two comodules over a bialgebra.
 Every proof is complete and uses no axiom beyond Mathlib's.
 -/
 
-namespace QOU.MathlibExt
+namespace Coalgebra
 
 open TensorProduct Coalgebra
 
@@ -228,4 +228,4 @@ end Tensor
 
 end Comodule
 
-end QOU.MathlibExt
+end Coalgebra

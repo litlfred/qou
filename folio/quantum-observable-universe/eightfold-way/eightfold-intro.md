@@ -1,6 +1,6 @@
 The previous chapter established the knot-particle dictionary: each
 observable particle corresponds to a specific braid configuration in the
-Iwahori--Hecke algebra $H_n(q)$, and the confinement hierarchy organises
+:refterm[Iwahori--Hecke algebra]{#hecke-algebra} $H_n(q)$, and the confinement hierarchy organises
 these configurations into shells.  The question this chapter takes up is:
 *why do these particles fall into the octets and decuplets of the Eightfold Way of Gell-Mann and Ne’eman?*
 
@@ -46,6 +46,9 @@ numbers (isospin $I_3$, hypercharge $Y$).
 the tensor
 decomposition $\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus
 \mathbf{1}$, realised through the $\bowtie_K$ product.
+[The colour-algebra section](#sec:color-algebra) derives the color
+$\mathrm{SU}(3)_{\mathrm{c}}$ gauge
+algebra from octonionic stabilisation.
 [The baryon-multiplet section](#sec:baryon-multiplets) extends to baryons:
 $\mathbf{3} \otimes
 \mathbf{3} \otimes \mathbf{3} = \mathbf{10} \oplus \mathbf{8} \oplus
@@ -53,9 +56,6 @@ $\mathbf{3} \otimes
 decuplet and the Borromean baryon
 ([Definition](#def:borromean-baryon))
 providing the structural realisation.
-[The colour-algebra section](#sec:color-algebra) derives the color
-$\mathrm{SU}(3)_{\mathrm{c}}$ gauge
-algebra from octonionic stabilisation.
 [The $q$-deformation section](#sec:q-deformed-eightfold) develops the
 $q$-deformation of the
 hexagonal weight lattice and connects it to the hyperbolic geometry of

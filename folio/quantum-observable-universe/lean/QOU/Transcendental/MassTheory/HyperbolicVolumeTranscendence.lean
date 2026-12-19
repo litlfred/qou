@@ -175,7 +175,7 @@ The three QOU volumes used in `SingleVolumeIrrational` /
     read `3 · Cl₂(π/3)`, which is 3.0448…, not the 2.0298… literal the
     definition actually carries. The same slip is live in four other
     docstrings — `QOU/MassDerivation.lean`, `QOU/HadronicMass.lean`,
-    `observations/local-substrate-q.lean`,
+    `information-theory/local-substrate-q.lean`,
     `observations/skein-mass-relation.lean` — while the rest of the
     corpus has `2 · Cl₂(π/3)` correctly. -/
 noncomputable def vol_4_1 : ℝ := figureEightEntry.volume.value

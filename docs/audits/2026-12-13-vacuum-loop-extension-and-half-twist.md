@@ -134,7 +134,7 @@ Not yet done: the corpus does not compute its own filtration-limit End(1), so wh
 
 ## 6. Chirality along the causality filtration
 
-`QOU/PreTranscription/T0CausalChiralitySheaf.lean` (sorry-free) builds on the corpus's causal prefix site, `prop:trace-prefix-causal-site` (`T0PrefixCausalSite.lean`). That site is a distributive lattice of causal histories with `⊥`, and it is covered by finite joins.
+`QOU/PreTranscription/T2CausalChiralitySheaf.lean` (sorry-free) builds on the corpus's causal prefix site, `prop:trace-prefix-causal-site` (`T0PrefixCausalSite.lean`). That site is a distributive lattice of causal histories with `⊥`, and it is covered by finite joins.
 
 Definitions:
 
@@ -309,7 +309,7 @@ Owner 2026-12-13: "Still open: that End(1_a) is generated freely, as a commutati
 
 Two caveats, both stated in the file. Gluing needs cancellation (uniqueness) and division (existence), so for scalars that are not units the scalar part need not glue; this matches the earlier result that the units of the vacuum presheaf glue. And the sections over `∅` are the scalars `M`, not a point, so the empty-cover condition of a join sheaf fails by design: the empty stage still carries the base scalars. The model takes commuting events; that is no loss for End(1) by §8f.
 
-## 8i. Relations that survive restriction (Lean: `T0RelationQuotientPresheaf.lean`)
+## 8i. Relations that survive restriction (Lean: `T1RelationQuotientPresheaf.lean`)
 
 The other way to keep relations is to impose them on the event monoid and ask that restriction respect them. A relation on multisets of events is *deletion-stable* if, whenever two multisets are related, they stay related after deleting every event outside any stage `a`.
 

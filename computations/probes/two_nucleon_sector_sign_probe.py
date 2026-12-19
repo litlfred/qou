@@ -95,10 +95,11 @@ import mpmath as mp
 
 import mass_binding_dashboard as mbd
 from _precision import set_compute_dps  # noqa: E402
+from codata_constants import AME_B_DEUTERON_MEV_VALIDATION  # noqa: E402
 
 # (label, Z, N, bond key, nature value MeV, nature is-bound)
 SYSTEMS = [
-    ("pn  (deuteron)", 1, 1, "pn", +2.2246, True),
+    ("pn  (deuteron)", 1, 1, "pn", float(AME_B_DEUTERON_MEV_VALIDATION), True),
     ("pp  (diproton)", 2, 0, "pp", -0.10, False),
     ("nn  (dineutron)", 0, 2, "nn", -0.10, False),
 ]
@@ -136,7 +137,7 @@ def main() -> int:
         print(f"  (transfer trace unavailable: {exc})")
     else:
         for lbl, Z, N, key, nat, nat_bound in SYSTEMS:
-            ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=50)
+            ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
             raw = float(alpha * mp.log(tf / ta))
             print(f"  {lbl:<15} B_exact_raw = {raw:>+9.4f} MeV"
                   f"   {'(still bound)' if raw > 0 else '(unbound)'}")
