@@ -789,7 +789,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/acoustic-horizon-conditions.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/acoustic-horizon-conditions.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -945,7 +945,7 @@
   "criteria": [
    "clarity-defterm-bold"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/gravitational-constant.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/gravitational-constant.md",
   "chapter": "information-theory"
  },
  {
@@ -1019,7 +1019,7 @@
   "criteria": [
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/big-bang-state.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/big-bang-state.md",
   "chapter": "information-theory"
  },
  {
@@ -4676,7 +4676,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/hausdorff-dimension-recurrence.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/hausdorff-dimension-recurrence.md",
   "chapter": "information-theory"
  },
  {
@@ -4910,7 +4910,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/information-causality.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/information-causality.md",
   "chapter": "information-theory"
  },
  {

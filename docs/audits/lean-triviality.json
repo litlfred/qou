@@ -3345,7 +3345,7 @@
     },
     "QOU.FluidDynamics.acoustic_horizon_conditions": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/fluid-dynamics/acoustic-horizon-conditions.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/acoustic-horizon-conditions.lean",
       "checked_at": "2026-11-21T20:10:25.435Z"
     },
     "QOU.FluidDynamics.BeltramiSteadyEuler.L3.deformation_V": {
@@ -3617,7 +3617,7 @@
     },
     "QOU.Information.gravitationalConstant": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/information-theory/gravitational-constant.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/gravitational-constant.lean",
       "checked_at": "2026-11-21T21:12:27.354Z"
     },
     "QOU.Information.IdealKnotGas": {
