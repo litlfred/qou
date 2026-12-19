@@ -16,3 +16,14 @@ conj:bond-order-eq-jet-degree now has a defined left side, the cluster n-body te
 Done when: gr_n is defined from that filtration, both sides are computed in exact arithmetic for the deuteron (A = 2) and 4He (A = 4), and the result (match or mismatch) is recorded in the block.
 
 Issue #14939; owner card tap 17:28:14Z 2026-12-15 (card 8).
+
+
+## 2026-12-19 — blocked: three prerequisites are missing (CKM CP sign thread, overnight drain)
+
+I did not compute anything: each side of the test is missing one of its inputs. Checked against origin/main and draft PR #14997.
+
+1. **Neither definition is on main.** `def:cluster-n-body-term` (the left side, V_n by Möbius inversion of the sub-braid Markov traces) and the block-idempotent jet prefix (`jet-prefix-gb-filtration`, card 13) exist only in **draft PR #14997** (branch `claude/project-thread-yo4myo-mass`), whose last update was 2026-12-15.
+2. **The definitions do not supply a gr_n indexed by body order.** The card-13 filtration is the confinement filtration J^j: levels j are ordered by the block energies E(λ, q) (`def:confinement-level`, `def:knot-operator-energy`), and gr_j = H ε_j. Nothing maps an energy level j to a body order n. Both sides do sum to the same total, Σ_n V_n = E(N) = tr_M(B) = Σ_j tr_M(B ε_j). So "term by term" needs a stated map n ↦ {levels}. Choosing a map after seeing the numbers would be selection against the target, so it needs a definition first.
+3. **There is no canonical nuclear-core word for the deuteron or ⁴He.** `def:cluster-n-body-term` deletes strands from "the atomic braid ... each nucleon a block of three strands", but `def:atomic-braid` lives in H_{A+Z} (electrons included) and its own text says it cannot be a word on 3A strands. The electron-free core B_K ∈ H_{3A} is meant instead. The old interface-letter core words were superseded by the γγ ruling (owner 2026-11-15), and the γγ-selected per-nucleus word is still open (`qou-99qc`; `nuc11_interleaved` fails the whole-word SDP). Computing V_n on any particular word now would measure that word, not the nucleus.
+
+Next honest step, once #14997 lands: add the map n ↦ levels (or a gr_n defined directly by body order) to `conj:bond-order-eq-jet-degree`, and settle the core word for A = 2 and 4. After that the test is cheap: about 2^A sub-braid traces plus one Wedderburn split per nucleus. Stays todo.
