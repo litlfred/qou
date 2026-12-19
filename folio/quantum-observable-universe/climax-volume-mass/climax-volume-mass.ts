@@ -22,6 +22,7 @@ export default chapter({
       label: "sec:mobius-energy",
       blocks: [
         "mobius-energy-intro",
+        "climax-volume-mass-chapter-thread",
         "mobius-energy",
         "mobius-energy-frobenius-kernel",
         "mobius-energy-frobenius-kernel-proof",
@@ -37,7 +38,7 @@ export default chapter({
     // def:crossing-energy and def:coulomb-charge relocated to
     // knots-particles-confinement §7 (2026-08-09, decision 5).
     section({
-      title: "Crossing energy, skein asymmetry, and the Coulomb–strong ratio",
+      title: "Crossing energy and the bar-odd skein weight",
       label: "sec:crossing-energy",
       blocks: [
         "crossing-energy-intro",
@@ -105,6 +106,7 @@ export default chapter({
       title: "Задачи: trefoil crossing energy and building-block $q$-momenta",
       label: "sec:climax-zadachi",
       blocks: [
+        "climax-zadachi-intro",
         "q-momentum-building-block-values",
       ],
     }),
@@ -112,6 +114,7 @@ export default chapter({
       title: "Notes et remarques: crossing weights and the three energy terms",
       label: "sec:climax-complements",
       blocks: [
+        "climax-complements-intro",
         "non-self-intersection-interpretation",
         "commutative-crossing-energy",
         "commutative-crossing-energy-table1-data",

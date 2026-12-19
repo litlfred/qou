@@ -25,6 +25,7 @@ export default chapter({
       renamedFrom: ["sec:gravity-spacetime-intro"],
       blocks: [
         "gravity-spacetime-intro",
+        "gravity-spacetime-chapter-thread",
         "intro-gravity-spacetime-lqg-comparison",
         "lqg-adm-ashtekar-comparison",
         "lqg-quantum-group-hyperbolic-observables-prior-art",

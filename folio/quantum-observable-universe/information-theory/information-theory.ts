@@ -27,6 +27,7 @@ export default chapter({
       renamedFrom: ["sec:incompleteness-horizon"],
       blocks: [
         "information-theory-intro",
+        "information-theory-chapter-thread",
         "incompleteness-horizon-intro",
         "graded-observational-completeness",
         "graded-observational-completeness-proof",
@@ -37,7 +38,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Toffoli cone stability and contact Reeb computation",
+      title: "Toffoli cone stability",
       label: "sec:toffoli-reversible-automata-reeb-turing",
       renamedFrom: ["sec:planck-scale-computation"],
       blocks: [
@@ -98,6 +99,7 @@ export default chapter({
       title: "Thermodynamic quantum entropy and Landauer--KMS passivity",
       label: "sec:stat-mech",
       blocks: [
+        "stat-mech-intro",
         "landauer-kms-duality-and-tier1-refutation",
       ],
     }),
@@ -141,7 +143,7 @@ export default chapter({
 
     // ── Part III: Information-Geometric, Optical, and Horizon Clusters ───
     section({
-      title: "Golden Ratio, Julia Sets, and Discrete Dynamics",
+      title: "Reeb Julia sets and the Planck step",
       label: "sec:golden-julia-dynamics",
       blocks: [
         "golden-julia-dynamics-intro",
@@ -257,6 +259,7 @@ export default chapter({
       title: "Notes et remarques: Planck time and the computational horizon",
       label: "sec:info-complements",
       blocks: [
+        "info-complements-intro",
         "planck-time-interpretation",
         "reeb-operations-per-planck-comparison",
         "reeb-operations-per-planck-physical",

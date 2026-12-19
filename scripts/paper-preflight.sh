@@ -72,6 +72,9 @@ if [ $rc -eq 1 ] && [ -n "$BASE" ] && base_tree; then
   fi
 fi
 [ $rc -eq 1 ] && echo "   fix: bun run scripts/check-references-bib.ts --write, and commit references.bib"
+# Bibliography drift is a QA warning, never a gate (owner, 2026-12-19 01:59Z:
+# "Biblio is not supposed to be merge gate. Only qa").
+[ $rc -eq 1 ] && { echo "::warning::references.bib drifts from folio/references (QA warning, not a gate)"; rc=0; }
 note $rc
 
 if [ "$BIB_ONLY" = 0 ]; then
