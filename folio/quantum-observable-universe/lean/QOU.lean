@@ -1243,6 +1243,7 @@ import QOU.Core.OpenProblemQSeries
 import QOU.Core.OperatorAndMultipoleCompleteness
 import QOU.Core.PL.LinkPositions
 import QOU.Core.PL.LinkShape
+import QOU.Core.PL.UniformBarycenter
 import QOU.Core.PL.PlaneCollinear
 import QOU.Core.PL.PolygonIndex
 import QOU.Core.PL.VertexFunction
