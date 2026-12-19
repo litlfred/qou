@@ -91,7 +91,7 @@ export default paper({
     chapterRef({ dir: "authors-note" }),
 
     // Owner ruling 2026-12-18 (17:31Z): three volumes, Mechanics,
-    // Elements, Empirical Comparisons (meqou-volumes.ts). Each volume opens
+    // Elements, Empirics (meqou-volumes.ts). Each volume opens
     // with a `partTitle` banner; LaTeX supplies the "Part N" prefix, so the
     // value is the bare title. Later chapters belong to the same Part until
     // the next `partTitle`.
@@ -136,11 +136,11 @@ export default paper({
     chapterRef({ dir: "information-theory" }), // Information-theoretic perspectives
     chapterRef({ dir: "measurement-observation" }), // [NEW Ch 20 — Phase 6 scaffold] Quantum measurement as fibre-functor behaviour
 
-    // ── Volume III: Empirical Comparisons, over R = the real numbers. Each
+    // ── Volume III: Empirics, over R = the real numbers. Each
     // comparison cites the defining lemma or definition and shows results.
     chapterRef({
       dir: "predicted-spectra",
-      partTitle: "Empirical Comparisons",
+      partTitle: "Empirics",
     }), // [NEW Ch 13 — Phase 5] Predicted spectra: fundamental fermions, mesons/nucleons, atomic shells, EM coupling — split from archimedean-universe
     chapterRef({ dir: "observations" }), // Ch 14 Physical observations / CODATA
 

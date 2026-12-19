@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 32588,
+  "type": 32037,
   "literal": 1883
  },
  "files": {
@@ -403,96 +403,12 @@
   "lean/BraidKnotOctonion/QuantumGLWeights.lean": {
    "type": 21
   },
-  "lean/BraidKnotOctonion/QuantumSl2Belt.lean": {
-   "type": 9
-  },
-  "lean/BraidKnotOctonion/QuantumSl2BeltBraid.lean": {
-   "type": 26
-  },
-  "lean/BraidKnotOctonion/QuantumSl2BeltTensor.lean": {
-   "type": 63
-  },
-  "lean/BraidKnotOctonion/QuantumSl2BraidAction.lean": {
-   "type": 61
-  },
-  "lean/BraidKnotOctonion/QuantumSl2CGGeneral.lean": {
-   "type": 12
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Clasp.lean": {
-   "type": 7
-  },
-  "lean/BraidKnotOctonion/QuantumSl2ClaspDeltaF.lean": {
-   "type": 31
-  },
-  "lean/BraidKnotOctonion/QuantumSl2ClaspFlip.lean": {
-   "type": 4
-  },
-  "lean/BraidKnotOctonion/QuantumSl2ClaspModuleMap.lean": {
-   "type": 45
-  },
-  "lean/BraidKnotOctonion/QuantumSl2CrossingSymmetry.lean": {
-   "type": 29
-  },
-  "lean/BraidKnotOctonion/QuantumSl2CupCap.lean": {
-   "type": 4
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Decomposition.lean": {
-   "type": 8
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Flype.lean": {
-   "type": 6
-  },
   "lean/BraidKnotOctonion/QuantumSl2Fundamental.lean": {
    "type": 57,
    "literal": 17
   },
-  "lean/BraidKnotOctonion/QuantumSl2HalfTurn.lean": {
-   "type": 9
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Hexagon.lean": {
-   "type": 50
-  },
-  "lean/BraidKnotOctonion/QuantumSl2HighestWeight.lean": {
-   "type": 16
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Irrep.lean": {
-   "type": 18
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Irreps.lean": {
-   "type": 7
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Loop.lean": {
-   "type": 2
-  },
-  "lean/BraidKnotOctonion/QuantumSl2LoopLemma.lean": {
-   "type": 6
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Markov.lean": {
-   "type": 12
-  },
-  "lean/BraidKnotOctonion/QuantumSl2MarkovTrace.lean": {
-   "type": 33
-  },
-  "lean/BraidKnotOctonion/QuantumSl2MirrorClasp.lean": {
-   "type": 39
-  },
-  "lean/BraidKnotOctonion/QuantumSl2MirrorConj.lean": {
-   "type": 17
-  },
-  "lean/BraidKnotOctonion/QuantumSl2PlanarMoves.lean": {
-   "type": 6
-  },
-  "lean/BraidKnotOctonion/QuantumSl2RMatrix.lean": {
-   "type": 25
-  },
   "lean/BraidKnotOctonion/QuantumSl2RMatrixRing.lean": {
    "type": 16
-  },
-  "lean/BraidKnotOctonion/QuantumSl2TwistClaspTrace.lean": {
-   "type": 3
-  },
-  "lean/BraidKnotOctonion/QuantumSl2ZhengFormula.lean": {
-   "type": 3
   },
   "lean/BraidKnotOctonion/QuantumTrace.lean": {
    "type": 12

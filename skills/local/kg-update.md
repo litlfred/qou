@@ -91,10 +91,25 @@ on gh-pages and re-published on each push.
   docs changes. Add it with
   `gh api -X POST repos/litlfred/qou/issues/<n>/labels -f 'labels[]=preview'`
   and write `Preview: yes` or `Preview: no` with the reason in the PR body.
+- **Owner card on a content PR (qou-uipv, owner card 2026-12-11):** a PR
+  whose change the owner is asked to approve on a decision card always gets
+  the label, and the card's thread post carries the preview link,
+  `https://litlfred.github.io/qou/branches/<slug>/en/review/` (`<slug>` is
+  the branch with every character outside `[A-Za-z0-9._-]` turned into `-`),
+  as a `blastRadius.assets[]` link
+  ([`author-decision-card`](author-decision-card.md)). Wait for the preview
+  before posting the card; if its build fails, `preview-index.yml` says so
+  on the PR.
 - **Reviewer / merge manager:** if a PR changes rendered content and has no
   label and no `Preview: no` reason, add the label and ask for the preview
   link before review sign-off. The preview is review help, never a merge gate:
   only the KG JSON-LD check (and `merge:guard`) block a merge.
+- **Housekeeping** (`.github/workflows/preview-index.yml`, after each Site
+  publish run and each PR close): writes `branches/index.jsonld` (the list
+  the review page reads), removes a preview from gh-pages once its PR closes
+  (record left at `branches/_retired/<slug>.json`), and comments on the PR
+  when its preview build failed. All live previews:
+  <https://litlfred.github.io/qou/branches/>.
 
 ## What this skill does not cover
 
