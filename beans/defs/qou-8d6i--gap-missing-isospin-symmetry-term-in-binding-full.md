@@ -9,7 +9,7 @@ tags:
     - binding
     - symmetry-energy
 created_at: 2026-12-06T19:24:56Z
-updated_at: 2026-12-19T17:38:45Z
+updated_at: 2026-12-19T18:30:00Z
 parent: qou-2tzh
 ---
 
@@ -206,3 +206,6 @@ Status refresh: §8 is behind the corpus. G2 done (§3l), G5 done (computations/
 
 ## 2026-12-19 — T = 0 pn pair term, double difference on odd-odd N = Z (scope a); PR https://github.com/litlfred/qou/pull/15928, head e5a6f3c188
 Preregistered (3463b0224e). D = B(Z,Z) − B(Z−1,Z) − B(Z,Z−1) + B(Z−1,Z−1), Z = 5..29; Lean NpPairDoubleDifference.lean: like pairs and affine A-terms cancel. AME D falls 6.77 → 2.18 MeV (A 10 → 58; ⁶Li 6.40). Production D swings −15.8 to +24.1, all from the face/tet/hinge cells (the mixed-cell cusp at N = Z), so production has no stable pn pair term. Constant P0 = −U₁ ln μ₋ = 6.29 matches 0 of 13 gaps; post hoc it sits within 1 MeV of D_AME only at A = 6, 10, 14. Open: a derived A-falling pair term, and a base whose cell counts do not jump between neighbours. Audit docs/audits/2026-12-19-np-pair-double-difference.md. Stays open. Session https://claude.ai/code/session_0151ZZJxyNLrCSArV8tPUxWQ
+
+## 2026-12-19 18:30Z — odd-odd label joint score (owner card 18:11Z "Score both uses on one table"; PR https://github.com/litlfred/qou/pull/16029, probe computations/probes/odd_odd_label_joint_score)
+Label improves staggering (mirror placement miss 4.02 → 3.57) and is neutral on 32 isobaric pairs (5.51 → 5.56). Conflict confined to A = 6, 10, 14 (label costs 3.3–4.7 MeV on both isobars); helps from A = 18 up. A cutoff would be a fit; nothing wired. Open: the light T = 0 binding of ⁶Li, ¹⁰B, ¹⁴N.
