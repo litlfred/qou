@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-19T13:15:58.282813+00:00",
-  "commitSha": "07510cc4c61e6a1f41e487552cb925ecaced5fff",
+  "computedAt": "2026-12-19T13:29:33.613429+00:00",
+  "commitSha": "51df708da4e07b2caaa8fc81c9241eb230fd2e30",
   "assertions": [
     {
       "name": "theta_carry_does_not_close_all_four_zero_or_one_param",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "probe-theta-carry-binding",
   "scriptFile": "probe_theta_carry_binding.py",
-  "scriptHash": "5701c6b1cdfb",
-  "scriptCommitSha": "72c3b6022b5c0023982f2aa4eb95ca487b791649",
+  "scriptHash": "bacc07d3f21d",
+  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -41,8 +41,8 @@
   },
   "description": "EXPLORATORY: per-block q-Reeb phase CARRY (preserve info until observation). B(K) = E·Σ_λ y_λ |Δθ_λ| over rotation channels (|χ/d|≤1), collapsed via the y_λ-weighted observation instead of the scalar tr_M. Tested with derived μ₀ (0 fit) + one global scale (1 param) on D/T/³He/⁴He. Δ_λ remains open (GAP-A-3/A-4).",
   "parameters": {
-    "mu0_derived_MeV": 1.6295105722568328,
-    "global_scale_MeV_per_rad": 289.16430341876566
+    "mu0_derived_MeV": "1.62951057225683276539151293962750235938278162976037805076880",
+    "global_scale_MeV_per_rad": "289.164303418765677071921835119743498351479094027264952281241"
   },
   "data": {
     "per_atom": {
@@ -51,40 +51,40 @@
         "n_growth": 1,
         "sum_y_absDtheta": "0.027739448",
         "scalar_dtr_M": "-0.14704668",
-        "B_mu0_MeV": 0.04520172350008135,
-        "err_mu0": -0.9796806570646981
+        "B_mu0_MeV": "0.0452017235000813511883037119580306033874590938831696404466751",
+        "err_mu0": "-0.979680657064698119036285046514673016524543484530525708586836"
       },
       "T": {
         "n_rotation": 29,
         "n_growth": 1,
         "sum_y_absDtheta": "0.008055341",
         "scalar_dtr_M": "-0.11292801",
-        "B_mu0_MeV": 0.013126263255582894,
-        "err_mu0": -0.9984524193996098
+        "B_mu0_MeV": "0.0131262632555828938150670483370337017711465441516793050559705",
+        "err_mu0": "-0.998452419399609849878842049006431715280880417269200678854324"
       },
       "3He": {
         "n_rotation": 29,
         "n_growth": 1,
         "sum_y_absDtheta": "0.0098273817",
         "scalar_dtr_M": "-0.12958239",
-        "B_mu0_MeV": 0.01601382232339661,
-        "err_mu0": -0.9979251442614204
+        "B_mu0_MeV": "0.0160138223233966091519732910473314291865155889314216834145371",
+        "err_mu0": "-0.997925144261420382088343977530385723668746102420267726240349"
       },
       "4He": {
         "n_rotation": 76,
         "n_growth": 1,
         "sum_y_absDtheta": "0.0022912852",
         "scalar_dtr_M": "-0.078172563",
-        "B_mu0_MeV": 0.0037336734406290257,
-        "err_mu0": -0.999868047851722
+        "B_mu0_MeV": "0.00373367344062902571336369171161739150012131241442117452792065",
+        "err_mu0": "-0.999868047851722000128423793616097943284051858336618365416746"
       }
     },
-    "worst_err_mu0": 0.999868047851722,
-    "worst_err_global_scale": 2.6057628258747547,
+    "worst_err_mu0": "0.999868047851722000128423793616097943284051858336618365416746",
+    "worst_err_global_scale": "2.60576282587475466069239901929261544053780922170512147795545",
     "t_he3_difference": {
-      "pred_MeV": -0.5124109168978681,
-      "ame_MeV": 0.76375488,
-      "rel_err": -1.670910170679195,
+      "pred_MeV": "-0.512410916897868057864555928460877340186034714125124603277145",
+      "ame_MeV": "0.763754880000000000000000000000000000000000000000000000000000",
+      "rel_err": "-1.67091017067919495043299222973328476825710719403210176971589",
       "note": "SAME global scale, no isotope-specific fit — the signed phase-carry difference, NOT the fitted (1+q)/2."
     }
   }
