@@ -2,6 +2,7 @@ import QOU.Core.IdealGluingCycles
 import QOU.Core.RileyIdealTriangulations
 import QOU.Core.RileyKnotGroups
 import Mathlib.Algebra.QuadraticAlgebra
+import QOU.Core.SignTwistCosets
 
 /-!
 # Riley's face pairings as words in `SL(2, R)`, over a commutative ring
@@ -938,125 +939,64 @@ theorem neg_one_not_mem_Γ₁π : (-1 : SLE) ∉ Γ₁π := by
   rintro ⟨-, h⟩
   revert h; simp [SpecialLinearGroup.coe_neg]; decide
 
+/-! ## The sign twist and its index-two extension
+
+The group theory is `QOU.Core.SignTwistCosets`, for any group with a central involution; here
+`z = -1` in `SL(2, ℤ[ω])`, `H = Γ₀`, `P = Γ₁(π)` and `t = τ`. -/
+
+theorem neg_one_comm (g : SLE) : g * (-1) = -1 * g := by rw [mul_neg_one, neg_one_mul]
+
+theorem neg_one_sq : (-1 : SLE) * (-1) = 1 := by rw [neg_one_mul, neg_neg]
+
 /-- `±Γ₀`. -/
-def Γ₀pm : Subgroup SLE where
-  carrier := {M | M ∈ Γ₀ ∨ -M ∈ Γ₀}
-  one_mem' := Or.inl Γ₀.one_mem
-  mul_mem' {M N} hM hN := by
-    rcases hM with hM | hM <;> rcases hN with hN | hN
-    · exact Or.inl (Γ₀.mul_mem hM hN)
-    · exact Or.inr (by rw [← mul_neg]; exact Γ₀.mul_mem hM hN)
-    · exact Or.inr (by rw [← neg_mul]; exact Γ₀.mul_mem hM hN)
-    · exact Or.inl (by rw [← neg_mul_neg]; exact Γ₀.mul_mem hM hN)
-  inv_mem' {M} hM := by
-    rcases hM with hM | hM
-    · exact Or.inl (Γ₀.inv_mem hM)
-    · exact Or.inr (by rw [← inv_neg]; exact Γ₀.inv_mem hM)
+def Γ₀pm : Subgroup SLE := SignTwistCosets.pm (-1) neg_one_comm neg_one_sq Γ₀
 
 /-- **The sign-twisted cover group `Γ₀' = ±Γ₀ ∩ Γ₁(π)`.** -/
-def Γ₀' : Subgroup SLE := Γ₀pm ⊓ Γ₁π
+def Γ₀' : Subgroup SLE := SignTwistCosets.twist (-1) neg_one_comm neg_one_sq Γ₀ Γ₁π
 
-theorem conj_mem_Γ₀pm {γ : SLE} (h : γ ∈ Γ₀pm) : τE * γ * τE⁻¹ ∈ Γ₀pm := by
-  rcases h with h | h
-  · exact Or.inl (conj_mem_Γ₀ h)
-  · exact Or.inr (by simpa [mul_neg, neg_mul] using conj_mem_Γ₀ h)
-
-theorem τE_sq_mem : τE * τE ∈ Γ₀pm := Or.inr (by rw [τE_sq, neg_neg]; exact w₂_mem)
-
-theorem conj_inv_mem_Γ₀pm {γ : SLE} (h : γ ∈ Γ₀pm) : τE⁻¹ * γ * τE ∈ Γ₀pm := by
-  have e : τE⁻¹ * γ * τE = (τE * τE)⁻¹ * (τE * γ * τE⁻¹) * (τE * τE) := by group
-  rw [e]
-  exact Γ₀pm.mul_mem (Γ₀pm.mul_mem (Γ₀pm.inv_mem τE_sq_mem) (conj_mem_Γ₀pm h)) τE_sq_mem
+theorem τE_sq_mem : τE * τE ∈ Γ₀pm := Or.inr (by rw [τE_sq, neg_one_mul, neg_neg]; exact w₂_mem)
 
 theorem τE_not_mem_Γ₀pm : τE ∉ Γ₀pm := by
   rintro (h | h)
   · exact τE_not_mem.1 h.1
-  · exact τE_not_mem.2 h.1
+  · rw [neg_one_mul] at h
+    exact τE_not_mem.2 h.1
 
 /-- **The lift of `π₁(M_V)`:** `ΓV = Γ₁(π) ∩ (±Γ₀ ∪ τ(±Γ₀))`. -/
-def ΓV : Subgroup SLE where
-  carrier := {M | M ∈ Γ₁π ∧ (M ∈ Γ₀pm ∨ τE⁻¹ * M ∈ Γ₀pm)}
-  one_mem' := ⟨Γ₁π.one_mem, Or.inl Γ₀pm.one_mem⟩
-  mul_mem' {A B} hA hB := by
-    refine ⟨Γ₁π.mul_mem hA.1 hB.1, ?_⟩
-    rcases hA.2 with hA' | hA' <;> rcases hB.2 with hB' | hB'
-    · exact Or.inl (Γ₀pm.mul_mem hA' hB')
-    · right
-      have e : τE⁻¹ * (A * B) = (τE⁻¹ * A * τE) * (τE⁻¹ * B) := by group
-      rw [e]; exact Γ₀pm.mul_mem (conj_inv_mem_Γ₀pm hA') hB'
-    · right
-      have e : τE⁻¹ * (A * B) = (τE⁻¹ * A) * B := by group
-      rw [e]; exact Γ₀pm.mul_mem hA' hB'
-    · left
-      have e : A * B = (τE * (τE⁻¹ * A) * τE⁻¹) * (τE * τE) * (τE⁻¹ * B) := by group
-      rw [e]
-      exact Γ₀pm.mul_mem (Γ₀pm.mul_mem (conj_mem_Γ₀pm hA') τE_sq_mem) hB'
-  inv_mem' {A} hA := by
-    refine ⟨Γ₁π.inv_mem hA.1, ?_⟩
-    rcases hA.2 with hA' | hA'
-    · exact Or.inl (Γ₀pm.inv_mem hA')
-    · right
-      have e : τE⁻¹ * A⁻¹ = (τE⁻¹ * (τE⁻¹ * A)⁻¹ * τE) * (τE * τE)⁻¹ := by group
-      rw [e]
-      exact Γ₀pm.mul_mem (conj_inv_mem_Γ₀pm (Γ₀pm.inv_mem hA')) (Γ₀pm.inv_mem τE_sq_mem)
+def ΓV : Subgroup SLE :=
+  SignTwistCosets.V (-1) neg_one_comm neg_one_sq Γ₀ τE Γ₁π (fun _ h => conj_mem_Γ₀ h) τE_sq_mem
 
 theorem negτE_mem_Γ₁π : -τE ∈ Γ₁π := by
   refine ⟨?_, ?_⟩ <;> simp only [SpecialLinearGroup.coe_neg] <;> decide
 
 theorem negτE_mem : -τE ∈ ΓV := by
-  refine ⟨negτE_mem_Γ₁π, Or.inr ?_⟩
-  rw [mul_neg, inv_mul_cancel]
-  exact Or.inr (by rw [neg_neg]; exact Γ₀.one_mem)
+  have h := SignTwistCosets.zt_mem_V (fun _ h => conj_mem_Γ₀ h) τE_sq_mem
+    (z := (-1 : SLE)) (hz := neg_one_comm) (hzz := neg_one_sq) (P := Γ₁π)
+    (by rw [neg_one_mul]; exact negτE_mem_Γ₁π)
+  rw [neg_one_mul] at h
+  exact h
 
 /-- Right-coset representatives `1, -τ` of `Γ₀'` in `ΓV`. -/
 def g₂ : Fin 2 → ΓV := ![1, ⟨-τE, negτE_mem⟩]
 
-theorem Γ₀'_le_ΓV : Γ₀' ≤ ΓV := fun _ h => ⟨h.2, Or.inl h.1⟩
+theorem Γ₀'_le_ΓV : Γ₀' ≤ ΓV := SignTwistCosets.twist_le_V _ _ _
 
 /-- **`Γ₀'` has index `2` in `ΓV`.** -/
 theorem index_two : ∀ γ : ΓV, ∃! i, (γ : SLE) * ((g₂ i : SLE))⁻¹ ∈ Γ₀' := by
   intro γ
-  obtain ⟨hπ, hγ⟩ := γ.2
-  have h0 : (γ : SLE) * ((g₂ 0 : SLE))⁻¹ ∈ Γ₀' ↔ (γ : SLE) ∈ Γ₀pm := by
-    simp only [g₂, Matrix.cons_val_zero, OneMemClass.coe_one, inv_one, mul_one]
-    exact ⟨fun h => h.1, fun h => ⟨h, hπ⟩⟩
-  have h1 : (γ : SLE) * ((g₂ 1 : SLE))⁻¹ ∈ Γ₀' ↔ τE⁻¹ * (γ : SLE) ∈ Γ₀pm := by
-    simp only [g₂, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-    have hm : (γ : SLE) * (-τE)⁻¹ ∈ Γ₁π := Γ₁π.mul_mem hπ (Γ₁π.inv_mem negτE_mem_Γ₁π)
-    have e : (γ : SLE) * (-τE)⁻¹ = -(τE * (τE⁻¹ * (γ : SLE)) * τE⁻¹) := by
-      rw [inv_neg, mul_neg]; group
-    constructor
-    · rintro ⟨h, -⟩
-      rw [e] at h
-      have h' : τE * (τE⁻¹ * (γ : SLE)) * τE⁻¹ ∈ Γ₀pm := by
-        simpa using Γ₀pm.mul_mem (show (-1 : SLE) ∈ Γ₀pm from Or.inr (by simpa using Γ₀.one_mem)) h
-      have := conj_inv_mem_Γ₀pm h'
-      simpa [mul_assoc] using this
-    · intro h
-      refine ⟨?_, hm⟩
-      rw [e]
-      have := Γ₀pm.mul_mem (show (-1 : SLE) ∈ Γ₀pm from Or.inr (by simpa using Γ₀.one_mem))
-        (conj_mem_Γ₀pm h)
-      simpa using this
-  have hne : ¬ ((γ : SLE) ∈ Γ₀pm ∧ τE⁻¹ * (γ : SLE) ∈ Γ₀pm) := by
-    rintro ⟨ha, hb⟩
-    apply τE_not_mem_Γ₀pm
-    have := Γ₀pm.mul_mem ha (Γ₀pm.inv_mem hb)
-    simpa using this
-  rcases hγ with hγ | hγ
-  · refine ⟨0, h0.2 hγ, fun j hj => ?_⟩
-    fin_cases j
-    · rfl
-    · exact absurd ⟨hγ, h1.1 hj⟩ hne
-  · refine ⟨1, h1.2 hγ, fun j hj => ?_⟩
-    fin_cases j
-    · exact absurd ⟨h0.1 hj, hγ⟩ hne
-    · rfl
+  have hg : SignTwistCosets.reps (-1) τE = fun i => (g₂ i : SLE) := by
+    funext i; fin_cases i <;> simp [g₂, SignTwistCosets.reps, neg_one_mul]
+  have := SignTwistCosets.index_two (fun _ h => conj_mem_Γ₀ h) τE_sq_mem
+    (by rw [neg_one_mul]; exact negτE_mem_Γ₁π) τE_not_mem_Γ₀pm (γ : SLE) γ.2
+  rw [hg] at this
+  exact this
 
 /-- `Γ₀'` and `Γ₀` agree up to sign. -/
-theorem Γ₀'_pm (g : SLE) (h : g ∈ Γ₀') : g ∈ Γ₀ ∨ -g ∈ Γ₀ := h.1
+theorem Γ₀'_pm (g : SLE) (h : g ∈ Γ₀') : g ∈ Γ₀ ∨ -g ∈ Γ₀ := by
+  simpa [neg_one_mul] using SignTwistCosets.twist_pm h
 
-theorem Γ₀_pm' (g : SLE) (h : g ∈ Γ₀) : g ∈ Γ₀' ∨ -g ∈ Γ₀' := by
+/-- Every `g ∈ Γ₀` has upper-left entry `±1 mod π`, so `g` or `-g` lies in `Γ₁(π)`. -/
+theorem Γ₀_split (g : SLE) (h : g ∈ Γ₀) : g ∈ Γ₁π ∨ -1 * g ∈ Γ₁π := by
   have hb : redπ ((g : ME) 1 0) = 0 := h.2
   have hd := congrArg redπ g.2
   rw [det_fin_two, map_sub, map_mul, map_mul, hb, map_one] at hd
@@ -1066,11 +1006,16 @@ theorem Γ₀_pm' (g : SLE) (h : g ∈ Γ₀) : g ∈ Γ₀' ∨ -g ∈ Γ₀' :
     generalize redπ ((g : ME) 0 1) = b at hd
     revert a b d; decide
   rcases hu with hu | hu
-  · exact Or.inl ⟨Or.inl h, hb, hu⟩
-  · refine Or.inr ⟨Or.inr (by rwa [neg_neg]), ?_, ?_⟩ <;>
-      simp only [SpecialLinearGroup.coe_neg, Matrix.neg_apply, map_neg, hb, hu, neg_zero, neg_neg]
+  · exact Or.inl ⟨hb, hu⟩
+  · refine Or.inr ⟨?_, ?_⟩ <;>
+      simp only [neg_one_mul, SpecialLinearGroup.coe_neg, Matrix.neg_apply, map_neg, hb, hu,
+        neg_zero, neg_neg]
 
-theorem neg_one_not_mem_Γ₀' : (-1 : SLE) ∉ Γ₀' := fun h => neg_one_not_mem_Γ₁π h.2
+theorem Γ₀_pm' (g : SLE) (h : g ∈ Γ₀) : g ∈ Γ₀' ∨ -g ∈ Γ₀' := by
+  simpa [neg_one_mul] using SignTwistCosets.pm_twist Γ₀_split h
+
+theorem neg_one_not_mem_Γ₀' : (-1 : SLE) ∉ Γ₀' :=
+  SignTwistCosets.z_not_mem_twist neg_one_not_mem_Γ₁π
 
 /-! ## Transfer along an injective ring map `ℤ[ω] → K` -/
 
@@ -1111,18 +1056,7 @@ theorem φK_neg (a : SLE) : φK ι (-a) = -(φK ι a) := by
   ext i j
   simp [φK]
 
-/-- Coset statements survive an injective homomorphism. -/
-theorem existsUnique_map {A B : Type*} [Group A] [Group B] {f : A →* B}
-    (hf : Function.Injective f) {H L : Subgroup A} {n : ℕ} (g : Fin n → A)
-    (h : ∀ γ ∈ L, ∃! i, γ * (g i)⁻¹ ∈ H) :
-    ∀ γ ∈ L.map f, ∃! i, γ * (f (g i))⁻¹ ∈ H.map f := by
-  rintro _ ⟨a, ha, rfl⟩
-  obtain ⟨i, hi, hu⟩ := h a ha
-  refine ⟨i, ?_, fun j hj => hu j ?_⟩
-  · show f a * (f (g i))⁻¹ ∈ H.map f
-    rw [← map_inv, ← map_mul]; exact Subgroup.mem_map_of_mem f hi
-  · have hj' : f a * (f (g j))⁻¹ ∈ H.map f := hj
-    rwa [← map_inv, ← map_mul, Subgroup.mem_map_iff_mem hf] at hj'
+theorem φK_neg_one : φK ι (-1) = -1 := by rw [φK_neg, map_one]
 
 /-- **The cover data in `SL(2, K)`**: `Γ₀` of index `4` in `Γ₁`, its sign twist `Γ₀'` of
 index `2` in `ΓV`, the same up to sign, and `-1 ∉ Γ₀'`. -/
@@ -1135,20 +1069,16 @@ theorem cover_data (hι : Function.Injective ι) :
     (∀ γ ∈ ΓV.map (φK ι), ∃! i, γ * (φK ι (g₂ i))⁻¹ ∈ Γ₀'.map (φK ι)) := by
   have hφ := φK_injective ι hι
   refine ⟨Subgroup.map_mono inf_le_left, Subgroup.map_mono Γ₀'_le_ΓV, ?_, ?_, ?_, ?_, ?_⟩
-  · rintro _ ⟨a, ha, rfl⟩
-    rcases Γ₀'_pm a ha with h | h
-    · exact Or.inl (Subgroup.mem_map_of_mem _ h)
-    · exact Or.inr (by rw [← φK_neg]; exact Subgroup.mem_map_of_mem _ h)
-  · rintro _ ⟨a, ha, rfl⟩
-    rcases Γ₀_pm' a ha with h | h
-    · exact Or.inl (Subgroup.mem_map_of_mem _ h)
-    · exact Or.inr (by rw [← φK_neg]; exact Subgroup.mem_map_of_mem _ h)
-  · intro h
-    rw [show (-1 : Matrix.SpecialLinearGroup (Fin 2) K) = φK ι (-1) by
-      rw [φK_neg, map_one], Subgroup.mem_map_iff_mem hφ] at h
-    exact neg_one_not_mem_Γ₀' h
-  · exact existsUnique_map hφ (fun i => (g₁ i : SLE)) (fun γ hγ => index_four ⟨γ, hγ⟩)
-  · exact existsUnique_map hφ (fun i => (g₂ i : SLE)) (fun γ hγ => index_two ⟨γ, hγ⟩)
+  · simpa [neg_one_mul] using SignTwistCosets.map_or_mul (φK ι) (φK_neg_one ι)
+      (fun g h => by simpa [neg_one_mul] using Γ₀'_pm g h)
+  · simpa [neg_one_mul] using SignTwistCosets.map_or_mul (φK ι) (φK_neg_one ι)
+      (fun g h => by simpa [neg_one_mul] using Γ₀_pm' g h)
+  · rw [← φK_neg_one ι]
+    exact SignTwistCosets.not_mem_map hφ neg_one_not_mem_Γ₀'
+  · exact SignTwistCosets.existsUnique_map hφ (fun i => (g₁ i : SLE))
+      (fun γ hγ => index_four ⟨γ, hγ⟩)
+  · exact SignTwistCosets.existsUnique_map hφ (fun i => (g₂ i : SLE))
+      (fun γ hγ => index_two ⟨γ, hγ⟩)
 
 end Transfer
 
