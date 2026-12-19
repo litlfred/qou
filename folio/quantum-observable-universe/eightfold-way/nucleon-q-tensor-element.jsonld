@@ -26,7 +26,7 @@
     "q-tensor-operator",
     "wigner-eckart"
   ],
-  "leanRef": "qou:QOU.StandardModel.NucleonQTensorElement",
+  "leanRef": "qou:QOU.StandardModel.NucleonQTensorElement.nucleon_block_rank_one",
   "text": "nucleon-q-tensor-element.md",
   "provenance": "authored"
 }

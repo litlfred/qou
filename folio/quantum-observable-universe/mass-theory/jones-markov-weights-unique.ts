@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:jones-markov-weights-unique",
   proofs: ["prf:jones-markov-weights-unique"],
-  lean: { ref: "qou:QOU.BraidsAndKnots.HeckeCharacterTableDet" },
+  lean: { ref: "qou:QOU.BraidsAndKnots.HeckeCharacterTableDet.jones_markov_unique_h5" },
   title: "The Jones--Markov weights $y_\\lambda$ are unique at generic $q$",
   uses: ["thm:jones-markov-trace", "prop:hoefsmit-seminormal-form"],
   cites: ["geckpfeiffer2000", "ram1991", "dipper-james1987"],
