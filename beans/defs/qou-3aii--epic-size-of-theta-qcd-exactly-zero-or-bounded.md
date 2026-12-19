@@ -37,3 +37,6 @@ Rules: no empirical values in formal proofs; no fitting; literature first; axiom
 - What θ̄ = 0 still rests on: the conjugate-sector reading of `def:sector-labelled-mass` (a
   flavour's mass is its sector mass). On the single-strand weight-state reading the sign fails
   at q = 2 (`strand_one_sign_flip`). This epic stays open.
+
+## 2026-12-19 ring-first rewrite
+Owner card 11:40Z chose "Rewrite the spin chain ring-first". PR https://github.com/litlfred/qou/pull/15891 (head da70c8334): CommRing, q*qi=1, no Field/field_simp/Matrix; trace on Module.End with direct cyclicity; standard axioms only. With merge steward.
