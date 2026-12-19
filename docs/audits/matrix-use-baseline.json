@@ -1728,6 +1728,9 @@
    "type": 44,
    "literal": 6
   },
+  "lean/QOU/Confinement/PhaseBoundaryMinorZeros.lean": {
+   "type": 2
+  },
   "lean/QOU/Confinement/PhotonPairNormalForm.lean": {
    "type": 41,
    "literal": 4
@@ -3363,9 +3366,6 @@
   },
   "lean/QOU/Transcendental/CompactQuantumMetrics/SDPStrongDuality.lean": {
    "type": 11
-  },
-  "lean/QOU/Transcendental/Confinement/PhaseBoundaryMinorZeros.lean": {
-   "type": 2
   },
   "lean/QOU/Transcendental/FluidDynamics/BeltramiSteadyEuler.lean": {
    "type": 6,

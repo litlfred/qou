@@ -840,6 +840,7 @@ import QOU.Confinement.LeptonStrandPremise
 import QOU.Confinement.MatrixTestCertificate
 import QOU.Confinement.NucleonConventionDPositivity
 import QOU.Confinement.NucleonStateWeightedSelection
+import QOU.Confinement.PhaseBoundaryMinorZeros
 import QOU.Transcendental.Confinement.PhaseBoundaryMinorZeros
 import QOU.Confinement.PhotonColourWeightConstraints
 import QOU.Confinement.PhotonPairPolygon
