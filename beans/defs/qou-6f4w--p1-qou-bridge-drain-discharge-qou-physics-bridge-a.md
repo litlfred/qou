@@ -10,7 +10,7 @@ tags:
     - axiom-field-audit
     - de-vacuification
 created_at: 2026-11-19T08:19:51Z
-updated_at: 2026-12-19T17:15:29Z
+updated_at: 2026-12-19T17:25:38Z
 parent: qou-dxbw
 ---
 
@@ -130,3 +130,8 @@ Method: scripts/lean-carrier-inhabited-check.py (multi-line builder scan over fo
 - **One real defect found:** class MostowRigidity (Confinement/MostowRigidity.lean:42) encodes no Mostow content — its fields (volume>=0, some positive gap) are satisfied by any real pair, so mass_rigidity_of_mostow proves nothing about rigidity (claims-unencoded). Fixing it is a content change (owner ask): either encode volume as a topological invariant of the complement or rename to a plain volume-with-gap record.
 - **Tooling gap:** computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json has no producer in the tree (no script references it), so the 866/1766/1394 headline counts cannot be re-measured; they are stale as of 2026-11-19.
 Bean stays open: the bulk 866-carrier scope is not re-measurable without a producer.
+
+
+
+## 2026-12-19 18:10Z — producer added (PR #16042, issue #16041)
+scripts/lean-axiom-field-audit.py regenerates the witness (syntactic; selftest controls). At main 3368248bd4: 2749 Prop-field carriers; inhabited 1148, conditional_only 74, toy_only 48, uninhabited 1479; axiom 0, opaque 84, sorry 5. Not one-to-one comparable with the 2026-11-19 figures. Mostow class fix awaiting owner card.
