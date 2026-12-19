@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-strange-ratio-from-kaon-pion-core",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:strange-ratio-from-kaon-pion-core",
+  "kind": "proposition",
+  "title": "At leading-order GMOR the kaon--pion core $[3]_q[4]_q$ gives $2m_s = (2[3]_q[4]_q - 1)(m_u + m_d)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-strange-fusion-pair-selection-and-dashen-shift",
+    "papers/quantum-observable-universe/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha",
+    "papers/quantum-observable-universe/blocks/rem-heavy-quark-pendleton-ross-georgi-jarlskog-comparison"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-strange-ratio-from-kaon-pion-core"
+  ],
+  "cites": [
+    "references/gellmannoakesrenner1968",
+    "references/kaplan-manohar1986",
+    "references/leutwyler1996-ratios",
+    "references/leutwyler2009-light-quark-masses"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "quarks",
+    "chiral-perturbation-theory",
+    "strange-quark",
+    "conditional"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StrangeRatioFromKaonPionCore.gmor_n40_strange_law_of_regular",
+  "text": "strange-ratio-from-kaon-pion-core.md",
+  "leanSource": "strange-ratio-from-kaon-pion-core.lean",
+  "provenance": "authored"
+}

@@ -1,6 +1,6 @@
 {
  "schema": "qou-probe-witness",
- "producer": "coulomb_braid_stiffness_probe.py",
+ "scriptFile": "coulomb_braid_stiffness_probe.py",
  "issue": 10973,
  "q0": "1.1099785827513808075916690956107688798744991218736",
  "dps": 30,

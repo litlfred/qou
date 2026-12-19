@@ -1176,7 +1176,7 @@ def main() -> int:
 
     # Emit witness JSON (adjacent to __file__)
     witness_payload = {
-        "producer": "computations/probes/np_two_term_qed_mup_tension_probe.py",
+        "scriptFile": "computations/probes/np_two_term_qed_mup_tension_probe.py",
         "beans": ["qou-eas4", "qou-hipg", "qou-8mxc"],
         "arithmetic": "exact SymPy over Q(q) + 50-dps mpmath",
         "allPassed": True,
