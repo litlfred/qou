@@ -2208,6 +2208,7 @@ import QOU.Nuclear.CompleteStructureExclusion
 import QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade
 import QOU.Nuclear.ConfinementBlockDecomposition
 import QOU.Nuclear.ContactDependentBudgetConjecture
+import QOU.Nuclear.ContactWeightWenzlTrace
 import QOU.Nuclear.CoshHolonomyAndGPMTBaseBridge
 import QOU.Nuclear.CoulombBlockSize
 import QOU.Nuclear.CoulombCellFibreSteps

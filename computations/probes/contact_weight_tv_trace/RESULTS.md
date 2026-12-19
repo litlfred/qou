@@ -1,0 +1,33 @@
+# Results (2026-12-19), against PREREGISTRATION.md
+
+| test | prediction | result |
+|---|---|---|
+| T1 contact weight = singlet Wenzl weight `y₍₁,₁₎ = 1/[2]² = d₀/d_{1/2}²`; `τ(σ) = z₂ = s₀`, `τ(e) = 1/[2] = s₄`, `τ(e/[2]) = 1/[2]²`, label weights sum to 1 | holds as ring identities | **held** (Lean, generic commutative ring, no division) |
+| T2a lead-10 reading `κ = 1/[2]²` for the N44 split | excluded for every `q > 1` | **held** (Lean `contact_split_excluded`): it forces `O ≥ 1`, so an octahedron would not lower the share |
+| T2b class K at `q₀`: only `κ ≡ 1` inside the window | only `κ ≡ 1` | **failed**: 75 distinct ratios, 7 inside `(q₀⁻², q₀²) = (0.8117, 1.2321)`; besides `κ ≡ 1` (e.g. `y₍₁,₁₎/y₍₂,₁₎`) six non-trivial ones, three reciprocal pairs |
+
+Method change from the preregistration: the preregistration said to evaluate at `q₀` with mpmath
+(70 dps). The non-exact compute gate flags that, so the probe now works exactly. Each ratio is
+classified on the whole range `q > 1` by the exact real roots of the two window inequalities, and
+`q₀` enters only as the rational bracket `11099/10000 < q₀ < 11100/10000`; the probe asserts that no
+crossing root lies in the bracket. The verdict did not change: the same 7 ratios are inside at `q₀`.
+On `q > 1` as a whole: 5 ratios are always inside (`κ ≡ 1` and the four below marked yes),
+36 always outside, 34 cross the boundary at an algebraic `q > 1`.
+
+Inside the window at `q₀` (from `split-window.json`; decimals are the exact forms evaluated for display):
+
+| κ | as traces | value at q₀ | inside for every q > 1? |
+|---|---|---|---|
+| `[2]²/[4] = q(q²+1)/(q⁴+1)` | `τ(e)/y₍₃₎` | 0.98395 | yes (Lean `second_trace_ratio_in_window`) |
+| `[4]/[2]²` | `y₍₃₎/τ(e)` | 1.01632 | yes (reciprocal) |
+| `q²[2]²/[4]` | `τ(σ)/y₍₃₎` | 1.21227 | yes (it is `q²κ₁`, and `κ₁ < 1` because `(q−1)(q³−1) > 0`) |
+| `[4]/(q²[2]²)` | `y₍₃₎/τ(σ)` | 0.82490 | yes (reciprocal) |
+| `[3](q²+1)/(q³[2]²)` | `y₍₂₎/τ(σ)` | 1.22852 | no: crosses at q ≈ 1.10915, just below q₀ |
+| reciprocal | `τ(σ)/y₍₂₎` | 0.81398 | no (reciprocal) |
+
+Nearest outside: `q⁻²` and `q²` themselves (the boundary, where one factor equals 1).
+
+Reading: trace weights do not single out the split. The monotonicity window excludes the lead-10
+contact reading but admits link-locality (`κ = 1`) and at least the two families `[2]²/[4]`,
+`q²[2]²/[4]` (and reciprocals) for every `q > 1`. N44 stays a choice; this is evidence for the
+independence direction of ranking lead 3, not a proof of it. No energy, AME value or error was used.
