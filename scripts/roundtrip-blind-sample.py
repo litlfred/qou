@@ -223,7 +223,13 @@ def main():
             if depth > 0:
                 continue
             cut = m; break
-        if cut is None:
+        # A proof written as a structure instance (`... where` then fields)
+        # has no top-level `:=`; cut at that `where` (pass 7 cut one at the
+        # first field's `:=` instead).
+        wm = re.search(r'\swhere\s*\n', clean)
+        if wm and (cut is None or wm.start() < cut.start()):
+            head, proof = clean[:wm.start()], clean[wm.start():]
+        elif cut is None:
             head, proof = clean, ""
         else:
             head, proof = clean[:cut.start()], clean[cut.end():]
