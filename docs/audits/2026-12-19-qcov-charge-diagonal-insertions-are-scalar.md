@@ -193,3 +193,32 @@ the mechanism that reduces the q = 1 magnetic values to charge arithmetic.
 At generic `q` the hypothesis `PS = PF * σ` fails in the gl₄ model, which is why stages 2 and 3
 move away from the classical values. The four numbers themselves stay probe-checked unless the
 coordinate file is admitted.
+
+## Scale preregistration (written before the scale probe exists)
+
+Coordinator order 2026-12-19 16:07Z, third item: the scale `c_em`.
+
+**Prior art in the corpus (literature and corpus first).**
+
+- `computations/probes/np_em_unit_magnetic/` (2026-12-03, issue #11053) uses the standard QED contact
+  term `H_M = −(2πα/3) Σ Q_aQ_b (σ_a·σ_b) δ³(r_ab)/(m_a m_b)`. Its operator is a premise, not derived.
+  It proves the sign: the magnetic term raises `m_n − m_p`, opposite to Coulomb
+  (`QOU/Nuclear/NucleonEMMagneticSign.lean`, `magnetic_opposes_coulomb`). Its magnitude arm is a
+  labelled reading (Gaussian 0s density at the H-cell radius, strand mass `m_N/3`), and it gives
+  `ΔE_M(n−p) ≈ +0.010112 MeV` at the classical factor `−1/3`.
+- `docs/audits/2026-12-17-sm-wall4-cottingham-jm-hyperfine.md` keeps the intra-nucleon EM scale premise
+  un-instantiated (`selected = "none"`), with owner default Option 1. The contact density waits on the
+  string tension (bean `qou-1jqd`).
+
+**Fixed before computing.**
+
+- **S1 (structural, scope b).** `c_em = (2πα/3)·⟨δ⟩/m²` needs a contact density `⟨δ⟩` and a strand
+  mass `m`. Neither is derived from CAL-1/2/3 in the corpus. So `c_em` is not derived here, and this
+  stage does not claim to derive it. The bean stays open.
+- **S2 (comparison column only, not wired).** Under the 2026-12-03 labelled reading, the magnetic
+  energy is linear in the n − p charge-spin factor `f`: `ΔE_M = 0.010112·(f / (−1/3))` MeV. At `q₀` the
+  classical-swap factor (stage 2) and the q-exchange factor (stage 3) give two values.
+- **Prediction.** Both values lie within 1·10⁻⁴ MeV of the reading's 0.010112 MeV. The q-deformation
+  is therefore about 1% of an arm that is itself about 1% of the 0.58–1.30 MeV literature band.
+- **No choice is made against data.** Neither exchange is selected, no unit, shape or mass is changed,
+  and no row is wired.
