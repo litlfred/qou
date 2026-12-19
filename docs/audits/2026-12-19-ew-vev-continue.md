@@ -42,8 +42,9 @@ The premise has two clauses.
   from N34 and condition 3(b), and the N12/N26 carrier reading takes a carrier's two strands as the two weights of V.
 - **Closure (through ε, value −[2], not through ev, value +[2]).** No named choice gives this. Once |H| = [2]/(8π) is
   fixed, "the closure is ε" is the same statement as σ = −1 (`sigma_eq_closure_sign`). Any derivation that uses it is
-  therefore circular. **Premise, renamed:** `EwLoopClosedThroughEps`. The owner kept ε as a named premise (σ = −1) on
-2026-12-19 01:09Z, in the thread that owns W/Z/H. That thread is also fixing the `HiggsCupCapChannel` label.
+  therefore circular. **Premise, renamed:** `EwLoopClosedThroughEps`. The owner kept ε as a named premise (σ = −1) on 2026-12-19 01:09:45Z
+(card `cmsg_01CLiYvjTLE97k3bqmy2GDQMEwEyAai33xN8tg5iF1GLS5`), so `EwLoopClosedThroughEps` is the named vev premise
+with σ = −1. The owner-rulings row and the `HiggsCupCapChannel` label fix land in the W/Z/H thread's PR, which stacks on this one.
 
 **New tension.** The corpus Higgs has y_H ≠ 0. A scalar u acting on V acts on V ⊗ V by u², so a u-invariant pairing
 forces u² = 1 (`eps_closure_hypercharge`). Only the ev pairing V ⊗ V^∨ is invariant (`ev_hypercharge`). **If the vev

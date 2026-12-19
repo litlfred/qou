@@ -17,7 +17,12 @@ export default chapter({
     section({
       title: "How to read this chapter",
       label: "sec:particles-defined-reading",
-      blocks: ["particles-defined-intro"],
+      blocks: [
+        "particles-defined-intro",
+        "particle-knot-notation",
+        "knot-notation-convention-table1-data",
+        "particle-knot-catalogue",
+      ],
     }),
     section({
       title: "Antiparticles",
