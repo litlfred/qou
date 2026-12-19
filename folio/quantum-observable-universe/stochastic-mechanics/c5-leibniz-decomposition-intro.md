@@ -1,0 +1,1 @@
+This section decomposes the ladder coefficient $c_5$ by the Leibniz rule for the bar involution. It reads the two parts as the two categorical sectors of $c_k$, gives a falsifiable prediction for $c_5$, and compares the decomposition with the fitted ladder coefficient. The bar-involution table it relies on is reproduced here.
