@@ -118,3 +118,6 @@ The remaining 106 need per-producer triage: stale values, a producer that does n
 ## 2026-12-19 — bean hygiene (qou-w3yy)
 
 Had no parent (orphan). Parent set to `qou-trd0` by the owner-approved 2026-11-22 rule (orphans get a topical epic): witness provenance audit; epic "Witness, probe and QA-gate integrity". Old parent: none.
+
+## 2026-12-19 batch 9 (PR #16043)
+Drained 5: whitehead-c-sigma-hiprec (re-run with its original args `100 400,600,900,1300,1700,2100,2500,3000`; a default re-run moves the payload), averaged_strong_readout/probe, pairing_strand_scale/structure, particle_dictionary/dictionary, q_ilp_ehrhart_extend_k12_m4. Also trimmed 4 entries already PROV_OK on main. Baseline 81 -> 72. Lesson: a PAYLOAD_CHANGED verdict can mean the producer was originally run with CLI arguments that no field records; check sys.argv defaults against the committed payload before calling it a real move. whitehead-c0-mpmath needs `--n12` (about 21 min).
