@@ -1,6 +1,5 @@
 ---
 # qou-zf1g
-$schema: bean/1.0.0
 title: 'Carbon colour from the honeycomb spectrum: graphite black, graphene absorbs pi*alpha'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: high
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:15:00Z
-updated_at: 2026-12-11T19:15:00Z
+updated_at: 2026-12-19T03:41:33Z
 parent: qou-zfe1
 ---
 
@@ -21,3 +20,7 @@ with the Form C alpha), against 2.3 +- 0.1 percent measured (Nair et al. 2008, S
 about 0.20, out of scope until band structure exists.
 
 Preregistration rule: see milestone qou-zfm0.
+
+
+## Result 2026-12-19 (zfm0 drain), bean stays open
+RESULT: computations/benchmarks/RESULT_honeycomb_zf1g.md (branch claude/project-thread-847z3v). G1: 1 + w + w^2 = 0 exactly (gapless) pass. G2: pi alpha (Form C) = 2.2925 % vs 2.3 +- 0.1 % pass; tests alpha only. Open: G1 in Lean (MathlibExt/Electrical) and the Kubo step.

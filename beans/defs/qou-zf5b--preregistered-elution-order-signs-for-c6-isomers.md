@@ -1,14 +1,13 @@
 ---
 # qou-zf5b
-$schema: bean/1.0.0
-title: 'Preregistered elution-order signs for C6 isomers'
+title: Preregistered elution-order signs for C6 isomers
 status: todo
 type: task
 priority: low
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-11T19:20:00Z
+updated_at: 2026-12-19T03:41:37Z
 parent: qou-zfe5
 ---
 
@@ -16,3 +15,7 @@ Sign test: order of n-hexane, 2-methylpentane, 3-methylpentane, 2,2-dimethylbuta
 benzene on squalane. Only after zf5a gives a route; record the route before reading the WebBook values.
 
 Preregistration rule: see milestone qou-zfm0.
+
+
+## Note 2026-12-19 (zfm0 drain), not run
+Observable, pass bar and the missing input are fixed in computations/benchmarks/PREREGISTRATION_blocked_zfm0.md (commit 5789165b6, branch claude/project-thread-847z3v). Not run: the QOU input named there does not exist yet.

@@ -1,14 +1,13 @@
 ---
 # qou-zf3a
-$schema: bean/1.0.0
-title: 'Licence, registration and HAPI fetch for HITRAN'
+title: Licence, registration and HAPI fetch for HITRAN
 status: todo
 type: task
 priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-11T19:20:00Z
+updated_at: 2026-12-19T03:41:36Z
 parent: qou-zfe3
 ---
 
@@ -16,3 +15,7 @@ Process task. HITRANonline account (Carl's), HAPI download of H2O, H2, D2, CO, C
 store; commit only cited comparison tables. Record the citation policy in the preregistration.
 
 Preregistration rule: see milestone qou-zfm0.
+
+
+## Note 2026-12-19 (zfm0 drain), not run
+Observable, pass bar and the missing input are fixed in computations/benchmarks/PREREGISTRATION_blocked_zfm0.md (commit 5789165b6, branch claude/project-thread-847z3v). Not run: the QOU input named there does not exist yet.
