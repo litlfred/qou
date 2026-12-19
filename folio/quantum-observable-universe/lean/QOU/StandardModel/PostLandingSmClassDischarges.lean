@@ -873,17 +873,18 @@ theorem levi_aether_scaled_flip_refutes_hecke_eigenvalues
 `N5` Connector Replacement):**
 1. Any bounded or subadditive three-braid energy map satisfying `E(9) ≤ 3 · E(3)` refutes the
    superadditive `(3, 3, 3)` fission threshold premise `3 · E(3) < E(9)`;
-2. In any `ArtinB3Target G`, the `N5` charged-lepton steps `β_μ β_e⁻¹` and `β_τ β_μ⁻¹` are
-   conjugate to `V = σ_0 σ_1⁻¹` rather than the superseded odd `T(2, 2g+1)` ladder. -/
+2. In any `ArtinB3Target G`, the `N5` charged-lepton step `β_μ β_e⁻¹` is conjugate to
+   `V = σ_0 σ_1⁻¹` and the step `β_τ β_μ⁻¹` (ruled tau word `σ₀⁶σ₁⁻¹`) is the full twist `σ₀²`,
+   rather than the superseded odd `T(2, 2g+1)` ladder. -/
 theorem subadditive_tower_refutes_t29_fission_and_artinB3_replaces_odd_ladder
     {R : Type*} [CommRing R] [LinearOrder R] (E : ℕ → R) (hsub : E 9 ≤ 3 * E 3)
     {G : Type*} [Group G] (B : MassTheory.MuonN5ConnectorAndFrechet.ArtinB3Target G) :
     ¬ (3 * E 3 < E 9) ∧
       (B.σ₀ ^ 2)⁻¹ * B.muonElectronConnector * B.σ₀ ^ 2 = B.pseudoAnosovV ∧
-      B.σ₀⁻¹ * B.tauMuonConnector * B.σ₀ ^ 3 = B.pseudoAnosovV :=
+      B.tauMuonConnector = B.σ₀ ^ 2 :=
   ⟨not_lt_of_ge hsub,
    B.conj_muonElectronConnector_eq_V,
-   B.tauMuonConnector_shifted_eq_V.2⟩
+   B.tauMuonConnector_eq_sig0_sq⟩
 
 end RefutedSmClassCertificates
 

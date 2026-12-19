@@ -246,7 +246,7 @@ def main():
         print(A, *[bound(p, A) for p in PREMISES])
 
     out = {
-        "producer": "computations/probes/nucleus_bond_valence/nucleus_bond_valence_probe.py",
+        "scriptFile": "computations/probes/nucleus_bond_valence/nucleus_bond_valence_probe.py",
         "q0Anchor": "proton", "q0Value": mp.nstr(q, 50),
         "reads_AME": False,
         "bond": {"z_minus_h_over_2": mp.nstr(f, 40), "minus_ln": mp.nstr(L, 40),
