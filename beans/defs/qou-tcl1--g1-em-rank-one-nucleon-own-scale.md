@@ -1,15 +1,14 @@
 ---
 # qou-tcl1
-$schema: bean/1.0.0
 title: 'G1: EM rank-1 term of m_n − m_p with its own scale'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - compute-accuracy
     - term-completeness
 created_at: 2026-11-27T20:25:00Z
-updated_at: 2026-12-05T09:45:00Z
+updated_at: 2026-12-19T13:55:14Z
 parent: qou-tcl0
 ---
 
@@ -29,3 +28,5 @@ The EM unit is not open: α·m_π (nucleus) and α·m_N (#10923) are one unit, s
 
 ## 2026-12-05 — weak-current loop is a unit change (PR #11758, issue #11757)
 Preregistered test: the loop J = Δ(E)Δ(F) (not a function of V³, so outside the #11717 sector no-go) gives 1.912 MeV per state at q₀, near strong targets 1.66–1.87, but loopUnnorm = (tr J/3)·unital state and the state sits in the no-go window [0.9474, 0.9502]. So the ×2 is a unit rescaling, excluded by the per-state premise (#11699); it is axial (g_A), while the strong shift is the scalar charge g_S ≈ 1 (= per-state C1, t/3 = 0.998). Scope (a). Lean QOU/Nuclear/NPCurrentLoopUnit.lean. EM side: unit is one unit (#11056), length is CAL-3 (#11717); only the cell c stays open (owner: two arms). Audit docs/audits/2026-12-05-np-current-loop-is-a-unit-change.md.
+
+## 2026-12-19 claimed by SM-36 audit thread (PR 13817 branch). Reading main (PR 15667 n-p sign lock) and prior arms (#10962, #11056, #11060) before preregistering.
