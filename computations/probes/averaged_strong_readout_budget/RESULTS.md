@@ -192,3 +192,25 @@ Script `coulomb_shape_probe.py`, witness `coulomb-shape.witness.json`, 14 nuclid
   have to be about 16 to 18 % larger across this band.
 - Separating a Coulomb shape from a volume-like one needs nuclides at fixed A with different Z (the
   isobar direction), which this sample does not have. That would be the next test if wanted.
+
+## Addendum 8 result (isobar test): G arm COULOMB SUPPORTED, P arm UNDECIDED, but the size does not fit
+
+Script `isobar_coulomb_probe.py`, witness `isobar-coulomb.witness.json`. 79 nuclides in 7 isobars
+(A 160 to 280, 6 to 17 members each).
+
+| arm | verdict | mean kappa | CV(kappa) | kappa range | asymmetry coefficient range |
+|---|---|---|---|---|---|
+| P (production) | UNDECIDED (CV 0.53 > 0.5) | -1.16 | 0.53 | -2.40 to -0.67 | -55 to -14 MeV |
+| G (swap ground state) | COULOMB SUPPORTED | -0.79 | 0.20 | -1.11 to -0.60 | -23 to -16 MeV |
+
+- At fixed A, the missing energy falls as E_C rises in every isobar, so the model over-binds the
+  proton-rich side of each isobar. By the preregistered rule the G arm passes.
+- The size contradicts a plain Coulomb deficit. Within isobars the E_C coefficient is about -0.8, so the
+  model's Coulomb energy would have to be about 80 % larger. Along the valley (Addendum 7) it was 16 to 18 %.
+  A single Coulomb scale cannot give both, so the pass most likely picks up a Z-dependence of the strong
+  part that the E_C regressor absorbs, not Coulomb itself. Read the pass as "the error depends on Z at
+  fixed A, in the proton-rich direction", not as "the Coulomb term is too weak".
+- The asymmetry regressor is large and stable in the G arm: about -16 to -23 MeV times (N - Z)^2/A. So the
+  model over-binds asymmetric nuclei by roughly the whole classical symmetry energy (SEMF a_A is about
+  23 MeV). This is diagnostic, not part of the verdict. It agrees with the earlier finding that the
+  beta-decay log-coordinate error was mostly missing symmetry energy.
