@@ -1,8 +1,7 @@
 ---
 # qou-6f4w
-$schema: bean/1.0.0
 title: 'P1 [QOU Bridge Drain]: Discharge QOU Physics-Bridge Axiom-Field Classes, Shim Guards & Toy Instances'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
@@ -11,7 +10,7 @@ tags:
     - axiom-field-audit
     - de-vacuification
 created_at: 2026-11-19T08:19:51Z
-updated_at: 2026-12-15T12:44:58Z
+updated_at: 2026-12-19T17:15:29Z
 parent: qou-dxbw
 ---
 
@@ -120,3 +119,14 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Not closed. Corpus axioms are 0, but the toy and uninstantiated bridge classes listed in its witness are not re-measured by any live script here; the trivially-inhabiting census lists 7 actionable unguarded constant-field instances (HasHoefsmitData, HasHe4ChannelActiveSet, R5FullWitness, HasFiniteLPDuality, CanonicalMarkovWeightsH3, MostowRigidity, LiftedCrossingLocality).
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+
+
+## 2026-12-19 17:40Z — re-measure on main 3368248bd4 (thread 'Re-scope Navier-Stokes singularity chain', cmsg_011bkBLBMGfXd4kzKFRJBWKu8w2Yv1KU8pRUdoJknV84hE)
+Method: scripts/lean-carrier-inhabited-check.py (multi-line builder scan over folio/) on the 12 named flagship/toy carriers; scripts/trivially-inhabiting-instance-census.py over 11445 .lean.
+- **Inhabited now (10 of 12):** BringsEulerCharacteristicContext (ofAdjunction, MassTheory/brings_euler_characteristic.lean:242; plus the (2,4,5) instances in Core/BridgeCarrierConstructiveDischarges.lean), ConfinementSDPData (twoByTwoSylvesterSDP, realConfinementSDP), ConfinementGradingCorrespondence (canonical over CommRing), TowerSummandRealization (kashaevVolumeRealisation, positiveCardRealisation), HorizonStructure, CemeteryGroupEmergence, ClassicalLimitStpart, ShellClosureNFTermCount, TensorGenerationFree, MostowRigidity.
+- **Uninhabited (2), both honestly labelled conjectures, per plan item 3 — do NOT fabricate instances:** BringZeroModeBlochClass (block restated as conjecture 2026-12-11, qou-rfj2), QouPNeqNp (speculative-open-problems/p-vs-np-framing).
+- **Census:** 11 constant-field instances, 10 unguarded, 5 consumed. Triage (agent verdicts): all 5 constants are forced/correct values, not laundering — HasHoefsmitData vacuum (0,0); HasHe4ChannelActiveSet xDD=xHe3n=yTp=0 forced by its own primal_saturating_unique/active_set_eq fields; HasFiniteLPDuality box multiplier w=0 in a certified LP; CanonicalMarkovWeightsH3 y111=0 (convention D kills (1^3)); MostowRigidity Unknot volume=0 (unknot complement is not hyperbolic).
+- **One real defect found:** class MostowRigidity (Confinement/MostowRigidity.lean:42) encodes no Mostow content — its fields (volume>=0, some positive gap) are satisfied by any real pair, so mass_rigidity_of_mostow proves nothing about rigidity (claims-unencoded). Fixing it is a content change (owner ask): either encode volume as a topological invariant of the complement or rename to a plain volume-with-gap record.
+- **Tooling gap:** computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json has no producer in the tree (no script references it), so the 866/1766/1394 headline counts cannot be re-measured; they are stale as of 2026-11-19.
+Bean stays open: the bulk 866-carrier scope is not re-measurable without a producer.
