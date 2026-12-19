@@ -17,3 +17,14 @@ Ran after `PREREGISTRATION.md`, with no changes. Exact sympy arithmetic at `q = 
 - The quark block is not a sub-object of `Λ²5 ⊗ Λ²5` under that braiding: it mixes with `(W∧W) ⊗ (V∧V)`.
 
 So "N37 plus one Hecke parameter on `5`" does not explain the degenerate quark crossing. This rules out only that one mechanism. The question of why the crossing is cubic remains open.
+
+## Addendum 1: all 70 weight sectors (all five strands)
+Ran `all_sectors.py` after the addendum preregistration. Witness:
+`quark-crossing-lambda2-all-sectors.witness.json`.
+- Over all 70 sectors the pooled roots of `B` on `Λ²5 ⊗ Λ²5` are still exactly three: `q², −1, q⁻⁴`
+  (`4, −1, 1/16` at `q = 2`; `9/4, −1, 16/81` at `q = 3/2`). `Λ²5 ⊗ Λ²5` is invariant in every sector.
+- The quark block is nonzero in 18 sectors. It is not invariant in 3 of them: the fully generic
+  sectors `e_i+e_j+e₄+e₅` with `i < j` in `{1,2,3}`. These are the three colour pairs, so the
+  failure is the same for every colour choice, not an artefact of picking `e₁+e₂`.
+
+The verdict is unchanged: the lead fails, scope (a).
