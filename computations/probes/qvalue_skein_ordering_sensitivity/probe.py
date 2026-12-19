@@ -15,9 +15,9 @@ from pathlib import Path
 import mpmath as mp
 
 from qou_substrate.constants import q_at, _E_MEV
-from qou_substrate.precision import fmt
+from qou_substrate.precision import fmt, set_compute_dps
 
-mp.mp.dps = 70
+set_compute_dps(70)
 Q0 = q_at(70)
 HA = Q0 - 1 / Q0
 HBAR_Q = 1 - 1 / Q0
