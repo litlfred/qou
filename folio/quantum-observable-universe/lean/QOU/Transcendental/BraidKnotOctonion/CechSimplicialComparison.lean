@@ -7,6 +7,9 @@ import QOU.Transcendental.BraidKnotOctonion.CechSphereComparison
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import QOU.Core.Cech.SimplicialCohomology
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Čech–Simplicial $\check{H}^2 \cong H^2_{\mathrm{simp}}$ Comparison on Linear Triangulations
 
@@ -99,7 +102,7 @@ noncomputable def simplicialZ2ToTwoCocycle (z : SimplicialZ2 T.F G) :
   intro i j k l hne
   have h4 : IsSimplex T.F {i, j, k, l} := (tri_star4_nonempty_iff T i j k l).mp hne
   let q : Simp3 T.F := ⟨(i, j, k, l), h4⟩
-  dsimp only
+  try dsimp only
   rw [dif_pos (simp3_face123 q), dif_pos (simp3_face134 q), dif_pos (simp3_face234 q),
     dif_pos (simp3_face124 q)]
   exact (mem_simplicialZ2_iff T.F G).mp z.2 q
@@ -264,8 +267,8 @@ theorem cechH2EquivSimplicialH2_cechClass (c : TwoCocycle S₀.T.fam (contPreshe
       (starCover_isOpenCover S₀.T) c =
       H2.toCech (starCover S₀.T) (starCover_isOpenCover S₀.T) c.class := rfl
   rw [heq]
-  simp only [cechH2EquivSimplicialH2, Equiv.trans_apply]
-  rw [Equiv.ofBijective_symm_apply_apply]
+  simp only [cechH2EquivSimplicialH2]
+  rw [Equiv.trans_apply, Equiv.ofBijective_symm_apply_apply]
   rfl
 
 theorem cechH2EquivSimplicialH2_eq_one_iff (𝒰 : Cover.{0} (⊤ : Opens Ω)) (h𝒰 : SupForm.IsOpenCover 𝒰)

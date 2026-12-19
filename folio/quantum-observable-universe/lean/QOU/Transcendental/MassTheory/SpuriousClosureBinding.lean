@@ -87,7 +87,7 @@ theorem spuriousBinding_absorbed_eq_zero {δ : ℝ} (hδ : δ ≠ 0) (s : Finset
     fun i _ => freeEnergy_absorb hδ (k i) (t i)
   rw [Finset.sum_congr rfl hl, closureNorm_absorb hδ]
   unfold freeEnergy
-  rw [Real.log_prod s t (fun i hi => ne_of_gt (ht i hi))]
+  rw [Real.log_prod (s := s) (f := t) (fun i hi => ne_of_gt (ht i hi))]
   ring
 
 end QOU.Mass.SpuriousClosureBinding

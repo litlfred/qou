@@ -5,6 +5,7 @@ import Mathlib.Algebra.Lie.Basic
 import Mathlib.Algebra.Algebra.Prod
 import QOU.VariationalBicomplex.ObservabilityDualityH1
 
+
 /-!
 # The degree-two (Helmholtz) obstruction is not supplied by observability and duality
 
@@ -67,6 +68,10 @@ class ObservabilityDualityGivesH2 : Prop where
 namespace HelmholtzCounterexample
 
 abbrev A := DualNumber (DualNumber ℚ)
+
+-- Lean v4.35 port: Mathlib no longer finds these by instance search for the nested dual numbers.
+instance : IsScalarTower ℚ A A := IsScalarTower.right (R := ℚ) (A := A)
+instance : SMulCommClass ℚ A A := Algebra.to_smulCommClass (R := ℚ) (A := A)
 
 def c0 (f : A) : ℚ := f.fst.fst
 def cx (f : A) : ℚ := f.fst.snd

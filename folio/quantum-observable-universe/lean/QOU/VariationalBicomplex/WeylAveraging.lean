@@ -185,7 +185,7 @@ theorem exists_inner_projection
       Submodule.linearProjOfIsCompl _ Q hQ, fun w => ?_, fun w hw => ?_⟩
   · exact (mem_innerDerivations_iff _).1 (Submodule.coe_mem _)
   · have hw' := (mem_innerDerivations_iff w).2 hw
-    simp [Submodule.linearProjOfIsCompl_apply_left hQ ⟨w, hw'⟩]
+    exact congrArg Subtype.val (Submodule.linearProjOfIsCompl_apply_left hQ ⟨w, hw'⟩)
 
 end Complement
 

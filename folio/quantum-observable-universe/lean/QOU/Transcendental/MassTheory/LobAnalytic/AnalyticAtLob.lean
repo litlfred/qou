@@ -59,7 +59,7 @@ theorem analyticAt_Lob {t : ℝ} (h0 : 0 < t) (hπ : t < π) : AnalyticAt ℝ Lo
       (Complex.imCLM.analyticAt _) hcli
   have him : AnalyticAt ℝ
       (fun s : ℝ => (cLiTwoExt (Complex.exp (((2 * s : ℝ) : ℂ) * Complex.I))).im) t := by
-    simpa [Function.comp, Complex.imCLM_apply] using himC
+    exact himC
   -- divide by two
   have hhalf : AnalyticAt ℝ
       (fun s : ℝ => (cLiTwoExt (Complex.exp (((2 * s : ℝ) : ℂ) * Complex.I))).im

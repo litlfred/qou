@@ -67,7 +67,7 @@ theorem qTheta_convergesTo {P w : ℝ} (hP : 1 < P) (hw : w ≠ 0) :
       rw [show ((k + 1 : ℕ) : ℤ) = ((k + 1 : ℕ) : ℤ) from rfl, hpos, hpos]
       rw [show (k + 1) * (k + 1 + 1) = k * (k + 1) + 2 * (k + 1) by ring, pow_add, pow_succ]
       ring
-    simp only
+    try simp only
     rw [hstep, abs_mul, abs_mul, abs_of_pos (pow_pos hr0 _)]
     have := hsmall k hk
     have hw' : |w| * r ^ (2 * (k + 1)) ≤ 1 / 2 := by
@@ -85,7 +85,7 @@ theorem qTheta_convergesTo {P w : ℝ} (hP : 1 < P) (hw : w ≠ 0) :
       rw [show (k + 1 + 1) * (k + 1) = (k + 1) * k + 2 * (k + 1) by ring, pow_add,
         pow_succ (w⁻¹) (k + 1)]
       ring
-    simp only
+    try simp only
     rw [hstep, abs_mul, abs_mul, abs_inv, abs_of_pos (pow_pos hr0 _)]
     have := hsmall k hk
     have hw' : |w|⁻¹ * r ^ (2 * (k + 1)) ≤ 1 / 2 := by

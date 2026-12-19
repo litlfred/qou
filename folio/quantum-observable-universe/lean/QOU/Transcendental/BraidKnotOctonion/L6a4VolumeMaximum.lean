@@ -4,6 +4,9 @@ import ToricConicOpt.ConcaveOnSum
 import Mathlib.Analysis.Convex.Deriv
 import QOU.Core.L6a4SegmentLine
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.Knot.L6a4VolumeMaximum — the regular octahedron point maximises the L6a4 volume
 
@@ -157,7 +160,8 @@ theorem hasDerivAt_line {p x : Pt} (hp : GA p) (hx : GA x) (hp' : Positive p)
   have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
   have := hasDerivAt_tetVolLine (lineTerm_sum hp t) (lineTerm_tan hp hx t)
     (segment_subset hp' hx' t h0)
-  simpa [lineTerm] using this
+  simp only [zero_mul, add_zero] at this
+  exact this
 
 theorem log_two_sin_quarter : Real.log (2 * Real.sin (π * (1 / 4))) = Real.log 2 / 2 := by
   rw [show π * (1 / 4) = π / 4 by ring, Real.sin_pi_div_four,
@@ -191,7 +195,7 @@ theorem vol_le_regularOctahedron {x : Pt} (hx : GA x) (hx' : Positive x) :
   have hcon : ConcaveOn ℝ (Icc 0 1) (line regularOctahedron x) := by
     have := QOU.MathlibExt.ConcaveOn.sum Finset.univ (convex_Icc (0:ℝ) 1)
       (fun t _ => lineTerm_concaveOn hp hx hp' hx' t)
-    simpa [line] using this
+    exact this
   have hd := deriv_line_zero hx hx'
   have hsl := hcon.slope_le_deriv ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩ zero_lt_one
     hd.differentiableAt
@@ -225,7 +229,7 @@ theorem vol_lt_regularOctahedron {x : Pt} (hx : GA x) (hx' : Positive x) (t : Fi
       ((strictConcaveOn_tetVolLine (lineTerm_sum hp t) (lineTerm_tan hp hx t) hne).subset
         (segment_subset hp' hx' t) (convex_Icc 0 1))
       (fun i _ _ => lineTerm_concaveOn hp hx hp' hx' i)
-    simpa [line, lineTerm] using this
+    exact this
   have hd := deriv_line_zero hx hx'
   have hsl := hstrict.slope_lt_deriv ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩ zero_lt_one
     hd.differentiableAt

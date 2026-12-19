@@ -40,6 +40,7 @@ theorem hasDerivAt_polylog_exp_neg (n : ℕ) {x : ℝ} (hx : 0 < x) :
     (by rw [abs_of_pos hr0]; exact hr1) hr0.ne').comp x ((hasDerivAt_neg' x).exp)
   rw [Nat.add_sub_cancel] at h
   convert h using 1
+  all_goals try (funext y; rfl)
   field_simp
 
 end BernoulliJet

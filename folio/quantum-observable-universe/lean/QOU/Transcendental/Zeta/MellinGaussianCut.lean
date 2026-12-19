@@ -29,7 +29,7 @@ theorem mellin_gaussian_convergesTo {a r : ℝ} (ha : 0 < a) (hr : 0 < r) :
       ((1 / r) ^ a * Real.Gamma a) := by
   have hint : IntegrableOn (fun t : ℝ => t ^ (a - 1) * Real.exp (-(r * t))) (Ioi 0) := by
     have := integrableOn_rpow_mul_exp_neg_mul_rpow (p := 1) (s := a - 1) (b := r)
-      (by linarith) le_rfl hr
+      (by linarith) one_pos hr
     refine this.congr_fun (fun t _ => ?_) measurableSet_Ioi
     simp [Real.rpow_one, neg_mul]
   have hmono : Monotone (fun N : ℕ => Ioc (1 / ((N : ℝ) + 1)) ((N : ℝ) + 1)) := by

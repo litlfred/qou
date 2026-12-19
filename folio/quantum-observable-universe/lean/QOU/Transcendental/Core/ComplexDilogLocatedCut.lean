@@ -45,6 +45,7 @@ theorem cLiTwo_convergesTo {z : ℂ} (hz : ‖z‖ ≤ 1) :
     (fun k => (Complex.abs_im_le_norm _).trans (hf k))
   rw [← Complex.re_tsum hsum] at hre
   rw [← Complex.im_tsum hsum] at him
-  exact ⟨by simpa [f, Complex.re_sum] using hre, by simpa [f, Complex.im_sum] using him⟩
+  exact ⟨by simpa [f, Complex.re_sum, MathlibExt.cLiTwo] using hre,
+    by simpa [f, Complex.im_sum, MathlibExt.cLiTwo] using him⟩
 
 end QOU.Transcendental.ComplexDilogLocatedCut

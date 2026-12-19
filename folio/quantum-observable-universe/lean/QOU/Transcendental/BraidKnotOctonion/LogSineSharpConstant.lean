@@ -83,6 +83,7 @@ theorem hasDerivAt_phiDeriv {x : ℝ} (h0 : 0 < x) (hπ : x < π) :
     hasDerivAt_inv h0.ne'
   have hcomb := hdiv.sub hinv
   convert hcomb using 1
+  all_goals try (funext t; simp only [Pi.sub_apply, Pi.div_apply]; first | rfl | ring1)
   have hpy : Real.sin x ^ 2 + Real.cos x ^ 2 = 1 := Real.sin_sq_add_cos_sq x
   field_simp
   nlinarith [hpy]

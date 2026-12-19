@@ -69,6 +69,7 @@ theorem hasDerivAt_freeEnergy_temp (T : ℝ) (N U : ℕ) (hU : 0 < U) (z : ℝ �
     linarith
   refine (HasDerivAt.congr_of_eventuallyEq ?_ hev)
   convert hF using 1
+  all_goals try (funext t; simp only [Pi.mul_apply, Pi.neg_apply, id_eq]; done)
   rw [hval]
   simp only [id, Pi.neg_apply]
   ring

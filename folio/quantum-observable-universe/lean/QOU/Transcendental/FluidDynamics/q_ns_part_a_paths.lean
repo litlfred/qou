@@ -175,7 +175,7 @@ theorem hecke_threshold_tendsto :
       exact sub_pos.mpr (show (1 : ℝ) < q from hq)
     have h2 := h1.inv_tendsto_nhdsGT_zero
     refine Filter.tendsto_atTop_add_const_left _ 1 ?_
-    simpa [one_div] using h2
+    simpa [one_div, Pi.inv_def] using h2
   refine Filter.tendsto_atTop_mono' _ ?_ hc
   filter_upwards [self_mem_nhdsWithin] with q hq
   exact hecke_threshold_ge (show (1 : ℝ) < q from hq)

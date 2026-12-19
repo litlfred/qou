@@ -56,7 +56,8 @@ theorem toMatrix'_single (f : Module.End ℝ (Path A n → ℝ)) (p p' : Path A 
     LinearMap.toMatrix' f p p' = f (Pi.single p' 1) p := by
   have : (fun j => if j = p' then (1 : ℝ) else 0) = Pi.single p' 1 := by
     funext j; rw [Pi.single_apply]
-  rw [LinearMap.toMatrix'_apply, this]
+  rw [LinearMap.toMatrix'_apply]
+  try rw [this]
 
 include hA in
 theorem toMatrix'_Eop_apply (i : Fin n) (p p' : Path A n) :
@@ -247,8 +248,8 @@ theorem nuA_eig {k : ℕ} (hk : 2 ≤ k) (a : Fin (k - 1)) :
       (if x.val = a.val + 1 then sk k (x.val + 1) else 0) +
         (if x.val + 1 = a.val then sk k (x.val + 1) else 0) := by
     intro x
-    simp only [adjFin]
-    split_ifs <;> first | (exfalso; omega) | simp
+    repeat' split
+    all_goals first | (exfalso; unfold adjFin at *; omega) | simp
   rw [sum_congr rfl fun x _ => hsplit x, sum_add_distrib,
     Fin.sum_univ_eq_sum_range (fun j => if j = a.val + 1 then sk k (j + 1) else 0),
     Fin.sum_univ_eq_sum_range (fun j => if j + 1 = a.val then sk k (j + 1) else 0),

@@ -160,7 +160,7 @@ theorem filling_inv_sum (ε : ℝ) (hε : 0 < ε) : ∃ N₀ : ℝ, ∀ P : Fins
   have hFmono : Monotone F := by
     intro r1 r2 h12
     simp only [hFdef]
-    exact Nat.cast_le.2 (Finset.card_le_card (Finset.monotone_filter_right _ fun a h => le_trans h h12))
+    exact Nat.cast_le.2 (Finset.card_le_card (Finset.monotone_filter_right _ fun a _ h => le_trans h h12))
   have hFS : ∀ r, 0 ≤ r → r < R → F r = ∑ x ∈ Ioc (2 * -((⌈r⌉₊ + 1 : ℕ) : ℤ)) (2 * ((⌈r⌉₊ + 1 : ℕ) : ℤ)),
       ∑ y ∈ Ioc (2 * -((⌈r⌉₊ + 1 : ℕ) : ℤ)) (2 * ((⌈r⌉₊ + 1 : ℕ) : ℤ)),
         ∑ z ∈ Ioc (2 * -((⌈r⌉₊ + 1 : ℕ) : ℤ)) (2 * ((⌈r⌉₊ + 1 : ℕ) : ℤ)),

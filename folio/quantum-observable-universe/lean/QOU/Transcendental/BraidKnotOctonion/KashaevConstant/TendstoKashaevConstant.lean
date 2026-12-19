@@ -22,7 +22,8 @@ theorem tendsto_kashaev_constant :
   have hE : Tendsto (fun N : ℕ => Real.exp (kashaevTilt N (5 * N / 6) ^ 2
       / kashaevGaussCoeff N (5 * N / 6))) atTop (𝓝 1) := by
     have := (Real.continuous_exp.tendsto 0).comp tendsto_tilt_sq_div_gaussCoeff
-    simpa using this
+    rw [Real.exp_zero] at this
+    exact this
   have h := ((tendsto_kashaev_div_model.mul tendsto_peak_ratio).mul hE).mul
     tendsto_sqrt_pi_div_gaussCoeff
   rw [one_mul, one_mul, one_mul] at h

@@ -389,7 +389,8 @@ noncomputable def stokesContext (q : ℝ) (hq : 1 < q) (a : ℕ → ℝ) :
 /-- In `stokesContext`, the initial amplitudes are the given `a`, independent of `q`. -/
 theorem stokesContext_v_hat_v₀ (q : ℝ) (hq : 1 < q) (a : ℕ → ℝ) (k : ℕ) :
     (stokesContext q hq a).v_hat k (stokesContext q hq a).v₀ = a k := by
-  simp [stokesContext]
+  show a k * Real.exp (-((1 - q⁻¹) / 2 * qIntBal q k ^ 2) * (0 : ℝ)) = a k
+  simp
 
 /-- The family `q ↦ stokesContext q`, extended arbitrarily to `q ≤ 1`. -/
 noncomputable def stokesFamily (a : ℕ → ℝ) (q : ℝ) : QNsWellposednessContext :=
@@ -538,7 +539,7 @@ theorem partA_trivial_over_weakened_class (M : ℝ) :
         simpa using this.mono_left nhdsWithin_le_nhds
       · filter_upwards [self_mem_nhdsWithin] with q hq
         exact sub_pos.mpr (show (1 : ℝ) < q from hq)
-    simpa [one_div] using h1.inv_tendsto_nhdsGT_zero
+    simpa [one_div, Pi.inv_def] using h1.inv_tendsto_nhdsGT_zero
   filter_upwards [self_mem_nhdsWithin, hc.eventually (eventually_ge_atTop (2 * |M|))]
     with q hq hcq
   have hq' : (1 : ℝ) < q := hq

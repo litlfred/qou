@@ -125,7 +125,7 @@ theorem mobiusInvariant_rpow_exponent_eq_neg_two
     intro x hx
     rw [show (-2 : ℝ) = ((-2 : ℤ) : ℝ) by norm_num, Real.rpow_intCast]
     simp
-    norm_cast
+    try norm_cast
   -- §7 at `d = 2`, with `1 ^ e = 1`.
   have hkey := mobiusInvariant_forces_inverse_square h (show (0 : ℝ) < 2 by norm_num)
   simp only [Real.one_rpow] at hkey
@@ -163,7 +163,7 @@ theorem neg_two_satisfies_both :
     intro x hx
     rw [show (-2 : ℝ) = ((-2 : ℤ) : ℝ) by norm_num, Real.rpow_intCast]
     simp
-    norm_cast
+    try norm_cast
   intro d da db hd hda hdb
   have hq : (0:ℝ) < d / (da * db) := by positivity
   simp only [hrpow _ hq, hrpow _ hd]

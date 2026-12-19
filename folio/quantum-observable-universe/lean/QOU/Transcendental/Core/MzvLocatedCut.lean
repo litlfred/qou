@@ -64,7 +64,7 @@ theorem mzv_convergesTo {l : List ℕ} (h : Admissible l) :
   have hZ : ∀ N, zetaTrunc (s :: l) N = ∑ n ∈ Finset.range N, a n := fun N => rfl
   have hmzv : mzv (s :: l) = ∑' n, a n := by
     refine tendsto_nhds_unique (tendsto_zetaTrunc ⟨hpos, hhead⟩) ?_
-    simpa [hZ] using haS.hasSum.tendsto_sum_nat
+    exact haS.hasSum.tendsto_sum_nat
   -- the tail of `a` is at most `A` times the tail of `p`
   have htail : ∀ n, |zetaTrunc (s :: l) n - mzv (s :: l)| ≤
       A * |(∑ m ∈ Finset.range n, p m) - compConst (1 / 2)| := by

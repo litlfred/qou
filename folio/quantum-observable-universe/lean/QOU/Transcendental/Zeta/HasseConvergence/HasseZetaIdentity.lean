@@ -47,6 +47,7 @@ theorem hasseZetaIdentity : HasseZetaIdentity := by
       (isOpen_lt continuous_const Complex.continuous_re).mem_nhds (by norm_num)
     filter_upwards [this] with z hz using (hasSum_hasse_zeta hz).tsum_eq
   have := hf.eqOn_of_preconnected_of_eventuallyEq hg hU (by norm_num) hev hs
+  beta_reduce at this
   rw [← this]
   exact (hasseConvergesEverywhere s).hasSum
 

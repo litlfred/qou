@@ -104,7 +104,8 @@ theorem blockLoss_tendsto_zero {e : ℕ → ℝ} (he : ∀ n, 0 ≤ e n) (hs : S
     (f := fun q n => e n * (1 - Real.exp (-(2 * nuQ q * blockEig q n * T))))
     (g := fun _ => (0 : ℝ)) (bound := e) hs
     (fun n => (mode_tendsto e T n).mono_left nhdsWithin_le_nhds) ?_
-  · simpa [blockLoss, tsum_zero] using key
+  · rw [tsum_zero] at key
+    exact key
   · filter_upwards [self_mem_nhdsWithin] with q hq n
     have hq1 : (1 : ℝ) < q := hq
     have hx : 0 ≤ 2 * nuQ q * blockEig q n * T :=

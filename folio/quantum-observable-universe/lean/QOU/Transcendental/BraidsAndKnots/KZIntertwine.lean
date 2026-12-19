@@ -130,7 +130,7 @@ theorem exp_intertwine (A : Matrix ι ι ℂ) (A' : Matrix ι' ι' ℂ) (T : Mat
       map_smul' := fun r M => Matrix.smul_mul r M T }
   have hL : Continuous Lm := LinearMap.continuous_of_finiteDimensional Lm
   have hR : Continuous Rm := LinearMap.continuous_of_finiteDimensional Rm
-  rw [NormedSpace.exp_eq_tsum, NormedSpace.exp_eq_tsum]
+  rw [NormedSpace.exp_eq_tsum ℂ, NormedSpace.exp_eq_tsum ℂ]
   have e1 : T * (∑' n : ℕ, ((n.factorial : ℂ))⁻¹ • A ^ n) =
       ∑' n : ℕ, T * (((n.factorial : ℂ))⁻¹ • A ^ n) :=
     (NormedSpace.expSeries_summable' (𝕂 := ℂ) A).map_tsum Lm hL
