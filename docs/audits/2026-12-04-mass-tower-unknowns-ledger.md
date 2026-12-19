@@ -979,3 +979,25 @@ of the row is now a result on main that rests only on named choices already in t
 So U-Pf leaves table B. Its content is carried by N18 and N20, which stay in table A as choices.
 Not closed by this: the strand-tower route to the radial levels stays refuted
 (`SlotTransport.functional_affine`), which is a negative result, not an open input.
+
+## N20 after the sign-bit rulings (2026-12-19): no further narrowing
+
+Question: do the Dec 18 sign-bit rulings (one bit, the deck q ↔ q⁻¹; the root q > 1 clause of
+the calibration) settle N20, the slot statistic?
+
+No. `SlotStatisticSwap.exclusion_neg_eq_bosonic` shows that the slot depends on a pair: the per-level
+factor ℓ (exclusion ln(1 + y) or bosonic −ln(1 − y)) and the sign of the level ladder
+(±q^{−(2m+1)}, type 1 or type −1 Verma module). Only their product is visible, since
+(exclusion, −ladder) = (bosonic, +ladder). The ladder sign is already fixed by the definitions: the
+levels are the de-framing by θ = +q² (`FramingLevels.theta_plus`, `level_weight_eq_deframing`), and
+the calibration's root clause fixes q > 1. Neither fixes ℓ. N18 does not fix ℓ either:
+`SlotLogUniqueness` forces the cost to be the logarithm of the joint factor, but whether a level's own
+factor is 1 + y (exterior Fock trace) or (1 − y)⁻¹ (symmetric) comes before that. So N20 stays as one
+bit, now located exactly: the per-level Fock factor, exterior or symmetric. Production values do not
+depend on it (all x_k ∈ (0, 1)).
+
+N13 is no longer a choice in the register (cited premise, Ocneanu–Jones Markov trace), and the
+Markov-compatible chart is a proved no-go (PR 11693), so there is nothing to narrow there.
+
+Active mass-tower choices after this pass: N18 (extensivity) and N20 (one bit, the per-level Fock
+factor). Remaining table B rows owned here: U-mes (separated; adoption is the owner's core-definition tap).
