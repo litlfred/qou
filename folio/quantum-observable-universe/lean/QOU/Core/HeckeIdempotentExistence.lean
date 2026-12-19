@@ -20,7 +20,8 @@ elements are built in the presented algebra `H_{n+1}(q)` itself, following Hoefs
 * **The idempotent.** `primIdem l` is the product, over every other tableau `l'` and every entry
   `k` at which the weights of `l` and `l'` differ, of the Lagrange factor
   `(jm k − e_{l'}(k)) / (e_l(k) − e_{l'}(k))`. It fixes `v_l` and kills every other `v_m`
-  (`primIdem_isPrimIdem`), whenever the weight map `e` is injective and the shapes are distinct.
+  (`primIdem_isPrimIdem`), whenever distinct weights differ by a unit and the shapes are distinct.
+  The ring is any commutative ring; the inverse is `Ring.inverse`.
 * At the generic parameter `q ∈ ℚ(q)` the weight map `x ↦ q^{2x}` is injective, so the Gram
   matrix `tr(E_l E_{l'}) = δ_{l l'} w_{λ(l)}` holds there with no hypothesis on the `E`
   (`gram_ratData`).
@@ -165,7 +166,7 @@ end Lin
 
 section Idem
 
-variable {K : Type*} [Field K] (D : SeminormalData K) (n : ℕ)
+variable {K : Type*} [CommRing K] (D : SeminormalData K) (n : ℕ)
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (sh : ι → YoungDiagram)
 
 /-- Tableaux of the shapes `sh i`, with `n + 1` entries. -/
@@ -192,12 +193,12 @@ theorem isDiag_jm (k : Fin (n + 1)) : IsDiag D n sh (jm D n k) (fun m => ew D n 
 /-- The Lagrange factor separating `l` from `l'` at the entry `k`. -/
 noncomputable def lagr (l l' : Tab n sh) (k : Fin (n + 1)) : Hn (n + 1) D.q D.qi :=
   if cont (l.2.1 k).1 = cont (l'.2.1 k).1 then 1
-  else (ew D n sh l k - ew D n sh l' k)⁻¹ • (jm D n k - ew D n sh l' k • 1)
+  else Ring.inverse (ew D n sh l k - ew D n sh l' k) • (jm D n k - ew D n sh l' k • 1)
 
 /-- Its eigenvalue on `v_m`. -/
 noncomputable def lagrVal (l l' : Tab n sh) (k : Fin (n + 1)) (m : Tab n sh) : K :=
   if cont (l.2.1 k).1 = cont (l'.2.1 k).1 then 1
-  else (ew D n sh l k - ew D n sh l' k)⁻¹ * (ew D n sh m k - ew D n sh l' k)
+  else Ring.inverse (ew D n sh l k - ew D n sh l' k) * (ew D n sh m k - ew D n sh l' k)
 
 theorem isDiag_lagr (l l' : Tab n sh) (k : Fin (n + 1)) :
     IsDiag D n sh (lagr D n sh l l' k) (lagrVal D n sh l l' k) := fun m => by
@@ -230,9 +231,9 @@ theorem isDiag_list_prod (L : List (Tab n sh × Fin (n + 1))) (l : Tab n sh) :
 
 variable {D n sh}
 
-/-- **`primIdem l` acts as the primitive idempotent of `l`**, when the weight map `e` is
-injective and the shapes are distinct. -/
-theorem primIdem_isPrimIdem (he : Function.Injective D.e) (hsh : Function.Injective sh)
+/-- **`primIdem l` acts as the primitive idempotent of `l`**, when distinct weights differ by a
+unit and the shapes are distinct. -/
+theorem primIdem_isPrimIdem (he : ∀ x y : ℤ, x ≠ y → IsUnit (D.e x - D.e y)) (hsh : Function.Injective sh)
     (l : Tab n sh) : IsPrimIdem D n sh (primIdem D n sh l) l := by
   intro m
   rw [primIdem, isDiag_list_prod D n sh (pairs n sh l) l m]
@@ -247,7 +248,7 @@ theorem primIdem_isPrimIdem (he : Function.Injective D.e) (hsh : Function.Inject
       unfold lagrVal
       split_ifs with h
       · rfl
-      · exact inv_mul_cancel₀ (sub_ne_zero.mpr fun h' => h (he h'))
+      · exact Ring.inverse_mul_cancel _ (he _ _ h)
     rw [this, one_smul]
   · rw [if_neg hml]
     -- some entry `k` separates `l` from `m`
@@ -265,13 +266,13 @@ theorem primIdem_isPrimIdem (he : Function.Injective D.e) (hsh : Function.Inject
     rw [this, zero_smul]
 
 /-- **Existence of the primitive idempotents** (item 2 of `qou-ja3t`). -/
-theorem exists_primIdem (he : Function.Injective D.e) (hsh : Function.Injective sh)
+theorem exists_primIdem (he : ∀ x y : ℤ, x ≠ y → IsUnit (D.e x - D.e y)) (hsh : Function.Injective sh)
     (l : Tab n sh) : ∃ E : Hn (n + 1) D.q D.qi, IsPrimIdem D n sh E l :=
   ⟨_, primIdem_isPrimIdem he hsh l⟩
 
 /-- **The Gram matrix of the trace**, with the idempotents built here:
 `tr(E_l E_{l'}) = δ_{l l'} w_{λ(l)}`. -/
-theorem gram_primIdem (he : Function.Injective D.e) (hsh : Function.Injective sh)
+theorem gram_primIdem (he : ∀ x y : ℤ, x ≠ y → IsUnit (D.e x - D.e y)) (hsh : Function.Injective sh)
     (w : ι → K) (l l' : Tab n sh) :
     trW D n sh w (primIdem D n sh l * primIdem D n sh l') = if l = l' then w l.1 else 0 :=
   trW_mul_prim D n sh w _ _ l l' (primIdem_isPrimIdem he hsh l) (primIdem_isPrimIdem he hsh l')
@@ -304,7 +305,8 @@ theorem gram_ratData {ι : Type*} [Fintype ι] [DecidableEq ι] (sh : ι → You
     (hsh : Function.Injective sh) (n : ℕ) (w : ι → RatFunc ℚ) (l l' : Tab n sh) :
     trW ratData n sh w (primIdem ratData n sh l * primIdem ratData n sh l') =
       if l = l' then w l.1 else 0 :=
-  gram_primIdem ratData_e_injective hsh w l l'
+  gram_primIdem (fun _ _ hxy => isUnit_iff_ne_zero.mpr
+    (sub_ne_zero.mpr fun h => hxy (ratData_e_injective h))) hsh w l l'
 
 end Generic
 
