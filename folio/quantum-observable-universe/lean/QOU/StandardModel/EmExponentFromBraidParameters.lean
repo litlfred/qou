@@ -82,4 +82,20 @@ theorem a_ne_one [Nontrivial R] (s : R) (h : 1 * (3 * s + 1) = 3 * s) : False :=
   have : (1 : R) = 0 := by linear_combination h
   exact one_ne_zero this
 
+/-- **`a = 3/4` exactly at equal parameters.** Given `a (3s + 1) = 3s`, `4a = 3` holds iff `s = 1`.
+With `QuarkCrossingMixedChannels.mixed_eq_iff_eq` (the quark crossing is degenerate iff the colour and
+weak parameters agree), the F8 value `a = 3/4` and the degenerate quark crossing are one condition
+(named choices F8 and N30, `introduction/intro-named-choices.md`). -/
+theorem four_a_eq_three_iff [NoZeroDivisors R] (a s : R) (h3 : (3 : R) ≠ 0)
+    (h : a * (3 * s + 1) = 3 * s) : 4 * a = 3 ↔ s = 1 := by
+  constructor
+  · intro hA
+    have h' : (3 : R) * (1 - s) = 0 := by linear_combination -(3 * s + 1) * hA + 4 * h
+    rcases mul_eq_zero.mp h' with h0 | h0
+    · exact absurd h0 h3
+    · linear_combination -h0
+  · intro hs
+    subst hs
+    linear_combination h
+
 end QOU.StandardModel.EmExponentFromBraidParameters
