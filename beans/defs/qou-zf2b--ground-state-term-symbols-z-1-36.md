@@ -7,7 +7,7 @@ priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-19T04:08:01Z
+updated_at: 2026-12-19T12:16:33Z
 parent: qou-zfe2
 ---
 
@@ -25,3 +25,8 @@ Preregistered route M+H1 (Madelung order as Selected input, Hund 1 Conditional o
 
 ## Cr miss narrowed 2026-12-19 (commit 827f81c2b)
 Cr: +5 same-spin exchange pairs for 3d5 4s1 over 3d4 4s2, so the miss is one inequality between the Madelung gap and the pairing gap across nearly degenerate subshells (Slater 1960; Vanquickenborne et al. J. Chem. Educ. 71, 469 (1994); Melrose and Scerri J. Chem. Educ. 73, 498 (1996)). Cu: 0 pair change, so it needs the Z-dependence of the 4s/3d gap instead. Not derived.
+
+
+## L, J, parity run 2026-12-19 (commit 50ab92d667, prereg 86ddc10be9)
+
+Route M+H1+H2+H3: H2 is a Selected input; H3 is Conditional on H-zeta (zeta_nl > 0). Scored: L 34/36, J 34/36, parity 36/36, full level 34/36 (misses Cr, Cu = the configuration misses). Unscored, on the NIST configuration: 36/36. zeta_LS/zeta comes out exactly +-1/(2S), so the inverted-multiplet sign is derived given zeta > 0. RESULT_ground_terms_LJ_zf2b.md. Stays open: H2 has no route, H-zeta is not derived, and the Phi_1 comparisons are untouched.
