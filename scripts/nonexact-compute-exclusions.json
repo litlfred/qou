@@ -272,6 +272,9 @@
   },
   "computations/probes/sm36_tower_pair_conductance/probe.py": {
    "precision": "Scope-(a) numerical probe at the comparison boundary (mpmath, 50-60 dps, preregistered); feeds an audit doc only, no paper block or Lean use. Exact forms exist for the Lean-side statements. Listed for owner review."
+  },
+  "computations/probes/np_em_gap_length/probe.py": {
+   "precision": "Scope-(a) numerical probe (mpmath 50 dps, preregistered); audit doc only, no paper block or Lean use. Listed for owner review."
   }
  },
  "rust": {
