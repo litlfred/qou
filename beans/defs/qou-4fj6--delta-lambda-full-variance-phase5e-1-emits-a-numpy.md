@@ -2,7 +2,7 @@
 # qou-4fj6
 $schema: bean/1.0.0
 title: delta_lambda_full_variance_phase5e_1 emits a numpy Gram inverse as raw float64 once its try/except path succeeds
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -91,3 +91,6 @@ blocking gates pin the witness between them until the tier question is answered.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-19 — closed with evidence (thread "Run kaon selection backups")
+The raw-float64 emission no longer exists on main (`origin/main` 26f05be49). `computations/delta_lambda_full_variance_phase5e_1.py` no longer imports numpy or `pyhecke_native` and no longer writes `gram_inverse_H3` or a condition number. It records `gram_inverse_variant` with status "not computed": under convention D the 6x6 H_3 NF Gram is singular, so the requested inverse does not exist (`np.linalg.inv` returns ||G·G_INV − I|| = 1.64). The two options in this bean (declare a float64 tier, or compute in mpmath) are moot. The quotient inverse G_PINV is a different object and a modelling decision, left visible under bean qou-cds2.
