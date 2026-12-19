@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-19T14:50:00Z
-updated_at: 2026-12-19T14:50:00Z
+updated_at: 2026-12-19T16:40:00Z
 parent: qou-n2aa
 ---
 
@@ -39,3 +39,10 @@ port adds per-theorem transcendental debt, which the strangler ratchet refuses;
 it would first need the combinatorial parts made parametric and moved to Core;
 (2) even then, the step from that realisation to Bring's curve stays a cited
 classification. Not started; needs the owner's call on scope.
+
+## 2026-12-19 progress (PR #16031)
+
+Done: generic `TriSurface` core + Bring 24-vertex instance; Čech chain (Space, Cover, Good,
+PoincareHopf) generalised; `deg c₁(T) = ∑ faceChernInt`; on Bring this is 24 − 90 + 60 = −6
+(`kappaZeroBring`). `BringKappaZeroAgreesWithModel` removed. Still open: the citation that
+`Bring.bring.Surf` is Bring's curve topologically (not formalised). Bean stays open.
