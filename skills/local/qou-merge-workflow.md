@@ -56,9 +56,13 @@ workflow WAY TOO SLOW"*). Recorded in
   *"A: PR check, blocks new breakage"*; issue #14147). A PR touching `folio/`,
   `references.bib` or the paper build scripts runs `Paper preflight`
   (`.github/workflows/paper-preflight.yml`: `scripts/paper-preflight.sh --base
-  <PR base>`, a few minutes, no TeX). Red means the PR itself adds
-  `references.bib` drift, a `\cite` key with no entry, or a `\ref`/`\hyperref`
-  target with no `\label`: **do not merge**; send it back with the listed keys.
+  <PR base>`, a few minutes, no TeX). Red means the PR itself adds a
+  `\ref`/`\hyperref` target with no `\label`, or the LaTeX build stops:
+  **do not merge**; send it back with the listed keys. Bibliography findings
+  (`references.bib` drift, a `\cite` key with no entry, library-record
+  completeness) are QA warnings only and never block a merge or a site/PDF
+  publish (owner, 2026-12-19 01:59Z: *"Biblio is not supposed to be merge
+  gate. Only qa"*).
   What main already has is printed as carried and never blocks. No run (the PR
   touches none of those paths) is a pass. When Actions cannot run, the steward
   runs the script by hand. It is not a GitHub required status check.
