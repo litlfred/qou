@@ -171,6 +171,7 @@ export default chapter({
         "descartes-braid-structure-proof",
         "descartes-knot-eigenbasis",
         "descartes-knot-eigenbasis-proof",
+        "descartes-knot-eigenbasis-general-q",
         "brings-curve",
       ],
     }),
