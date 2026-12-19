@@ -77,19 +77,19 @@ theorem kap_mul_kap (hqi : q * qi = 1) (i j : Fin d) (x : Fin d) :
 /-- **A Chevalley pair of the vector representation of `U_q(gl_d)`, as a `U_q(sl₂)` rep.** -/
 noncomputable def fundPair (hqi : q * qi = 1) {i j : Fin d} (hij : i ≠ j) :
     RepIn q qi (Matrix (Fin d) (Fin d) R) where
-  E := Matrix.single j i 1
-  F := Matrix.single i j 1
-  Kp := Matrix.diagonal (kap q qi i j)
-  Km := Matrix.diagonal (kap qi q i j)
+  E := single j i 1
+  F := single i j 1
+  Kp := diagonal (kap q qi i j)
+  Km := diagonal (kap qi q i j)
   Kp_Km := by
-    rw [Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
+    rw [diagonal_mul_diagonal, ← diagonal_one]
     congr 1; funext x; exact kap_mul_kap q qi hqi i j x
   Km_Kp := by
-    rw [Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
+    rw [diagonal_mul_diagonal, ← diagonal_one]
     congr 1; funext x; rw [mul_comm]; exact kap_mul_kap q qi hqi i j x
   KE := by
     ext a b
-    rw [Matrix.mul_diagonal, Matrix.diagonal_mul, Matrix.smul_apply, single_apply', smul_eq_mul]
+    rw [mul_diagonal, diagonal_mul, Matrix.smul_apply, single_apply', smul_eq_mul]
     split_ifs with h
     · obtain ⟨rfl, rfl⟩ := h
       simp only [kap, if_true, if_neg hij]
@@ -97,7 +97,7 @@ noncomputable def fundPair (hqi : q * qi = 1) {i j : Fin d} (hij : i ≠ j) :
     · simp
   KF := by
     ext a b
-    rw [Matrix.mul_diagonal, Matrix.diagonal_mul, Matrix.smul_apply, single_apply', smul_eq_mul]
+    rw [mul_diagonal, diagonal_mul, Matrix.smul_apply, single_apply', smul_eq_mul]
     split_ifs with h
     · obtain ⟨rfl, rfl⟩ := h
       simp only [kap, if_true, if_neg hij, if_neg (Ne.symm hij)]
@@ -106,7 +106,7 @@ noncomputable def fundPair (hqi : q * qi = 1) {i j : Fin d} (hij : i ≠ j) :
   EF := by
     ext a b
     simp only [Matrix.smul_apply, Matrix.sub_apply, Matrix.mul_apply, single_apply', smul_eq_mul,
-      Matrix.diagonal_apply]
+      diagonal_apply]
     by_cases hab : a = b
     · subst hab
       simp only [if_true]
@@ -146,15 +146,15 @@ def unitW : Unit ≃ (Fin 0 → Fin d) where
 /-- **The `n`-fold tensor power of the pair representation**, on words `Fin n → Fin d`. -/
 noncomputable def powRep : (n : ℕ) → RepIn q qi (Matrix (Fin n → Fin d) (Fin n → Fin d) R)
   | 0 => (RepIn.trivial q qi (Matrix Unit Unit R)).map
-      (Matrix.reindexAlgEquiv R R (unitW (d := d))).toAlgHom
+      (reindexAlgEquiv R R (unitW (d := d))).toAlgHom
   | n + 1 => ((powRep n).tensor hqi (fundPair q qi hqi hij)).map
-      ((Matrix.reindexAlgEquiv R R (snocW n)).toAlgHom.comp (kron R _ _))
+      ((reindexAlgEquiv R R (snocW n)).toAlgHom.comp (kron R _ _))
 
 theorem powRep_succ_Kp_apply (n : ℕ) (a b : Fin (n + 1) → Fin d) :
     (powRep q qi hqi hij (n + 1)).Kp a b
       = ((powRep q qi hqi hij n).Kp ⊗ₖ (fundPair q qi hqi hij).Kp)
           ((snocW n).symm a) ((snocW n).symm b) := by
-  show (Matrix.reindexAlgEquiv R R (snocW n)) (kron R _ _ (_ ⊗ₜ[R] _)) a b = _
+  show (reindexAlgEquiv R R (snocW n)) (kron R _ _ (_ ⊗ₜ[R] _)) a b = _
   rw [kron_tmul]; rfl
 
 theorem powRep_succ_E_apply (n : ℕ) (a b : Fin (n + 1) → Fin d) :
@@ -162,7 +162,7 @@ theorem powRep_succ_E_apply (n : ℕ) (a b : Fin (n + 1) → Fin d) :
       = ((powRep q qi hqi hij n).E ⊗ₖ (fundPair q qi hqi hij).Kp
           + (1 : Matrix (Fin n → Fin d) (Fin n → Fin d) R) ⊗ₖ (fundPair q qi hqi hij).E)
           ((snocW n).symm a) ((snocW n).symm b) := by
-  show (Matrix.reindexAlgEquiv R R (snocW n)) (kron R _ _ (_ ⊗ₜ[R] _ + _ ⊗ₜ[R] _)) a b = _
+  show (reindexAlgEquiv R R (snocW n)) (kron R _ _ (_ ⊗ₜ[R] _ + _ ⊗ₜ[R] _)) a b = _
   rw [map_add, kron_tmul, kron_tmul]; rfl
 
 theorem prod_Ioi_castSucc {M : Type*} [CommMonoid M] {n : ℕ} (s : Fin n) (f : Fin (n + 1) → M) :
@@ -199,8 +199,8 @@ theorem powRep_Kp : ∀ n : ℕ, (powRep q qi hqi hij n).Kp = cartan (kap q qi i
   | n + 1 => by
       ext a b
       rw [powRep_succ_Kp_apply, snocW_symm_apply, snocW_symm_apply]
-      rw [Matrix.kronecker_apply, powRep_Kp n]
-      simp only [fundPair, cartan, Matrix.diagonal_apply]
+      rw [kronecker_apply, powRep_Kp n]
+      simp only [fundPair, cartan, diagonal_apply]
       by_cases hab : a = b
       · subst hab
         simp only [if_true, Fin.prod_univ_castSucc, Fin.init]
@@ -248,7 +248,7 @@ theorem siteOp_succ_apply {R : Type*} [CommRing R] {n : ℕ} (X : Matrix (Fin d)
   rw [siteOp, siteOp, Matrix.sum_apply, Matrix.sum_apply, Fin.sum_univ_castSucc, Finset.sum_mul]
   congr 1
   · refine Finset.sum_congr rfl fun s _ => ?_
-    simp only [siteTerm, Matrix.of_apply, forall_ne_castSucc_iff, prod_Ioi_castSucc]
+    simp only [siteTerm, of_apply, forall_ne_castSucc_iff, prod_Ioi_castSucc]
     by_cases h1 : ∀ k, k ≠ s → Fin.init a k = Fin.init b k
     · by_cases h2 : a (Fin.last n) = b (Fin.last n)
       · rw [if_pos ⟨h1, h2⟩, if_pos h1, if_pos h2]
@@ -256,7 +256,7 @@ theorem siteOp_succ_apply {R : Type*} [CommRing R] {n : ℕ} (X : Matrix (Fin d)
         ring
       · rw [if_neg (fun h => h2 h.2), if_neg h2, mul_zero]
     · rw [if_neg (fun h => h1 h.1), if_neg h1, zero_mul]
-  · simp only [siteTerm, Matrix.of_apply, forall_ne_last_iff, hIoi, Finset.prod_empty, mul_one]
+  · simp only [siteTerm, of_apply, forall_ne_last_iff, hIoi, Finset.prod_empty, mul_one]
 
 theorem powRep_E : ∀ n : ℕ, (powRep q qi hqi hij n).E = raiseOp q qi i j
   | 0 => by
@@ -267,12 +267,12 @@ theorem powRep_E : ∀ n : ℕ, (powRep q qi hqi hij n).E = raiseOp q qi i j
   | n + 1 => by
       ext a b
       rw [powRep_succ_E_apply, snocW_symm_apply, snocW_symm_apply]
-      rw [Matrix.add_apply, Matrix.kronecker_apply, Matrix.kronecker_apply, powRep_E n]
-      change _ = siteOp (Matrix.single j i (1 : R)) (kap q qi i j) a b
+      rw [Matrix.add_apply, kronecker_apply, kronecker_apply, powRep_E n]
+      change _ = siteOp (single j i (1 : R)) (kap q qi i j) a b
       rw [siteOp_succ_apply]
-      change siteOp (Matrix.single j i (1 : R)) (kap q qi i j) (Fin.init a) (Fin.init b) * _ + _
+      change siteOp (single j i (1 : R)) (kap q qi i j) (Fin.init a) (Fin.init b) * _ + _
         = _
-      simp only [fundPair, Matrix.diagonal_apply, Matrix.one_apply]
+      simp only [fundPair, diagonal_apply, Matrix.one_apply]
       congr 1
       · by_cases h : a (Fin.last n) = b (Fin.last n)
         · rw [if_pos h, if_pos h, h]

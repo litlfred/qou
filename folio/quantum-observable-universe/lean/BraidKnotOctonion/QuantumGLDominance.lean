@@ -63,13 +63,13 @@ theorem Km_mulVec_of_Kp (hq : q ≠ 0) {x : 𝕜} (hx : x ≠ 0) {w : ι → �
     _ = x⁻¹ • w := by rw [← h]
 
 theorem Kp_F_mulVec (w : ι → 𝕜) : ρ.Kp *ᵥ (ρ.F *ᵥ w) = q⁻¹ ^ 2 • (ρ.F *ᵥ (ρ.Kp *ᵥ w)) := by
-  rw [mulVec_mulVec, ρ.Kp_F, Matrix.smul_mulVec, ← mulVec_mulVec]
+  rw [mulVec_mulVec, ρ.Kp_F, smul_mulVec, ← mulVec_mulVec]
 
 theorem E_F_mulVec (hq2 : q - q⁻¹ ≠ 0) (w : ι → 𝕜) :
     ρ.E *ᵥ (ρ.F *ᵥ w) = ρ.F *ᵥ (ρ.E *ᵥ w) + (q - q⁻¹)⁻¹ • (ρ.Kp *ᵥ w - ρ.Km *ᵥ w) := by
   have hEF : ρ.E * ρ.F = ρ.F * ρ.E + (q - q⁻¹)⁻¹ • (ρ.Kp - ρ.Km) := by
     rw [← ρ.EF, smul_smul, inv_mul_cancel₀ hq2, one_smul]; abel
-  rw [mulVec_mulVec, hEF, add_mulVec, Matrix.smul_mulVec, sub_mulVec, ← mulVec_mulVec]
+  rw [mulVec_mulVec, hEF, add_mulVec, smul_mulVec, sub_mulVec, ← mulVec_mulVec]
 
 /-- `F^k v` is a `Kp`-eigenvector with eigenvalue `x q^{-2k}`. -/
 theorem Kp_Fpow {x : 𝕜} {v : ι → 𝕜} (hv : ρ.Kp *ᵥ v = x • v) :
@@ -223,7 +223,7 @@ theorem le_of_mem_hwSpace (q : 𝕜) (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0)
   set x : 𝕜 := q ^ μ j * q⁻¹ ^ μ i with hxdef
   have hx : x ≠ 0 := mul_ne_zero (pow_ne_zero _ hq) (pow_ne_zero _ (inv_ne_zero hq))
   have hK : ρ.Kp *ᵥ v = x • v := by
-    rw [powRep_Kp, ← hv.1, mulVec_mulVec, cartan_mul_weightProj, Matrix.smul_mulVec, hv.1,
+    rw [powRep_Kp, ← hv.1, mulVec_mulVec, cartan_mul_weightProj, smul_mulVec, hv.1,
       prod_kap_pow q hne]
   obtain ⟨M, hM⟩ := sq_eq_pow_of_highest ρ hq hq2 hgen hx hv0 hK hE
   have h1 : q ^ (2 * μ j) = q ^ (2 * M + 2 * μ i) := by
