@@ -479,7 +479,6 @@ theorem not_isEisensteinJet_of_prime_unit_div {f : PowerSeries ℚ} (p₀ : ℕ)
   have hDq0 : (D : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hD0
   have hclear_q : (A : ℚ) * (B : ℚ) ^ p * (ε : ℚ) = (m : ℚ) * (D : ℚ) := by
     have hmul := congr_arg (fun x : ℚ => x * (D : ℚ)) hm
-    dsimp only at hmul
     have hlhs : (A : ℚ) * (B : ℚ) ^ p * ((ε : ℚ) / (D : ℚ)) * (D : ℚ) =
         (A : ℚ) * (B : ℚ) ^ p * (((ε : ℚ) / (D : ℚ)) * (D : ℚ)) := by ring
     rw [hlhs, div_mul_cancel₀ _ hDq0] at hmul

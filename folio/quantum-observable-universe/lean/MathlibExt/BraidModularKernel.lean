@@ -409,7 +409,6 @@ theorem toSL_delta_four : toSL (Δb ^ 4) = 1 := by
 theorem toSL_delta_sq_ne_one : toSL (Δb ^ 2) ≠ 1 := by
   intro h
   have := congrArg (fun g : SL(2, ℤ) => (g : Matrix (Fin 2) (Fin 2) ℤ) 0 0) h
-  simp only at this
   rw [toSL_delta_sq_coe] at this
   simp at this
 

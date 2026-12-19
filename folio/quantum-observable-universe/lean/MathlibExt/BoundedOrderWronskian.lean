@@ -37,6 +37,8 @@
 import MathlibExt.MvGenWronskian
 import Mathlib.RingTheory.MvPolynomial.MonomialOrder.DegLex
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 
 namespace MvPolynomial
 
@@ -58,7 +60,7 @@ theorem totalDegree_pderiv_lt [DecidableEq σ] {k : σ} {p : MvPolynomial σ R}
   have hstep : ∀ t ∈ (pderiv k p).support, (t.sum fun _ e => e) + 1 ≤ totalDegree p := by
     intro t ht
     rw [mem_support_iff, coeff_pderiv] at ht
-    have hne : coeff (t + Finsupp.single k 1) p ≠ 0 := fun h => ht (by rw [h, mul_zero])
+    have hne : coeff (t + Finsupp.single k 1) p ≠ 0 := fun h => ht (by rw [h, zero_mul])
     have hle := le_totalDegree (mem_support_iff.mpr hne)
     rwa [sum_add_single_one] at hle
   obtain ⟨t, ht⟩ := support_nonempty.mpr hp
