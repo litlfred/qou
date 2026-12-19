@@ -1,5 +1,5 @@
 {
- "producer": "computations/probes/coulomb_in_decay_epsilon_probe.py",
+ "scriptFile": "computations/probes/coulomb_in_decay_epsilon_probe.py",
  "bean": "qou-99qc",
  "preregistration": "ε-EM1",
  "arithmetic": "exact (sympy over Q(q, Y)); q0, Y=1/3 display only",
