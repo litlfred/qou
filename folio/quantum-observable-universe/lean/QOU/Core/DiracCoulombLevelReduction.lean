@@ -34,4 +34,25 @@ theorem shift_relation (kappa nu alpha : R) (h : nu ^ 2 = kappa ^ 2 - alpha ^ 2)
 /-- The j-dependence: `N = n - delta` where `n = n_r + kappa`, so `N = n_r + nu`. -/
 theorem effective_number (n_r kappa nu : R) : (n_r + kappa) - (kappa - nu) = n_r + nu := by ring
 
+
+/-- Squared form of the ladder, which is what the balance law supplies (no sign needed). -/
+theorem dirac_level_of_sq (E p alpha N : R) (hp : E ^ 2 + p ^ 2 = 1)
+    (hl : (E * alpha) ^ 2 = (p * N) ^ 2) : E ^ 2 * (N ^ 2 + alpha ^ 2) = N ^ 2 := by
+  linear_combination (N ^ 2) * hp + hl
+
+/-- The balance-law completion of the square (`prop:rydberg-scale-balance`), division-free:
+`4 K (K - c s + ...)`: `(2K - c s)^2 = 4K (K - c s) + c^2 s^2`, so the minimum of `K/s^2 - c/s`
+is `-c^2/(4K)`. Written as an identity in `K, c, s`. -/
+theorem balance_square (K c s : R) :
+    (2 * K - c * s) ^ 2 = 4 * K * (K - c * s) + (c * s) ^ 2 := by ring
+
+/-- Ladder from the balance law. Hydrogen units: degree -2 coefficient `K` with `2 K = N^2`
+(hypothesis H2': the Casimir value gives `4 C_eff + 1 = N^2`, as in `prop:rydberg-scale-balance`,
+with `N = n_r + nu` in place of the integer `n`), coupling `c = E alpha`. If the level is the
+balance minimum, `p^2 (2 K) = c^2` (that is `-p^2/2 = -c^2/(4 K)` cleared of denominators), then
+`(p N)^2 = (E alpha)^2`, the squared ladder used by `dirac_level_of_sq`. -/
+theorem ladder_from_balance (p c K N : R) (hK : 2 * K = N ^ 2) (hlev : p ^ 2 * (2 * K) = c ^ 2) :
+    (p * N) ^ 2 = c ^ 2 := by
+  linear_combination hlev - p ^ 2 * hK
+
 end QOU.Core.DiracCoulombLevelReduction
