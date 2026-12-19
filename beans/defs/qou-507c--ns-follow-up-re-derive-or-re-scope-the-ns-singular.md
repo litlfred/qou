@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-10-12T20:08:02Z
-updated_at: 2026-12-19T17:11:35Z
+updated_at: 2026-12-19T17:12:48Z
 parent: qou-vo9t
 ---
 
@@ -61,3 +61,15 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 
 ## 2026-12-19 17:12Z — claimed by thread 'Build a screened start for neutral atoms' (cmsg_011bkBLBMGfXd4kzKFRJBWKu8w2Yv1KU8pRUdoJknV84hE), on the coordinator's next-bean note. Plan: verify on main that every block listed above (incl. motivic-perpetual-obstruction and ns-singularity-descartes-interpretation) no longer asserts NS-singularity, fix any leftover, and frame completion for the owner (open dynamical question stays in qou-ocof).
+
+
+
+## 2026-12-19 17:20Z — verified on origin/main (screened-start thread)
+Every block this bean named is re-scoped on main; nothing left asserts NS-singularity or 3D blow-up from the surface class:
+- ns-singularity-descartes(-interpretation): topology only (e(xi) = -6, roots iff n in {1,2,3,6}, restriction to 1-dim Sigma is 0).
+- ns-obstruction-tower: says res_Sigma(kappa_n) = 0 identically for 1-dim Sigma; uses the global Euler class NS(A).
+- ns-kummer-specialisation-consequence: class in H^2(S, mu_n), H^2(S, G_m) = 0 stated, no PDE verdict.
+- torus-ns-regular, observability-independent-motivation: categorical label only; 3D regularity scoped out (Tao barrier cited).
+- motivic-perpetual-obstruction: rewritten as a Frobenius-unit statement; the zero-group error is gone.
+- Lean: no NsSingular carrier remains (lean grep: only historical audit probes in docs/audits).
+Only the open dynamical/Clay question remains, and it is tracked in qou-ocof (todo). Completion of this bean put to the owner on a card (rule 13a), not done unilaterally.
