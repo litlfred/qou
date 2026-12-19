@@ -165,7 +165,7 @@ theorem br_lift (X Y : MA G k) : M.Br X Y := by
 
 omit hs in
 /-- The composite `MA G k → A → A / J`. -/
-def Q : MA G k →ₐ[k] RingQuot (IntRel M.br) :=
+noncomputable def Q : MA G k →ₐ[k] RingQuot (IntRel M.br) :=
   (RingQuot.mkAlgHom k (IntRel M.br)).comp M.q
 
 theorem Q_surjective : Function.Surjective M.Q :=

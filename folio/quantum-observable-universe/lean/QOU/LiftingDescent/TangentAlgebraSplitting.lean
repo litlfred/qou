@@ -33,11 +33,11 @@ variable (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
 abbrev tangentAlgebra : Type _ := SymmetricAlgebra S (Ω[S⁄R])
 
 /-- Section `ℓ : S → T(S)`, the structure map. -/
-def tangentSection : S →ₐ[R] tangentAlgebra R S :=
+noncomputable def tangentSection : S →ₐ[R] tangentAlgebra R S :=
   (IsScalarTower.toAlgHom R S (tangentAlgebra R S))
 
 /-- Retraction `r : T(S) → S`, killing `Ω`. -/
-def tangentRetract : tangentAlgebra R S →ₐ[R] S :=
+noncomputable def tangentRetract : tangentAlgebra R S →ₐ[R] S :=
   (SymmetricAlgebra.algebraMapInv (R := S) (M := Ω[S⁄R])).restrictScalars R
 
 /-- **`S` is a direct summand of `T(S)`**: `r ∘ ℓ = id`. -/

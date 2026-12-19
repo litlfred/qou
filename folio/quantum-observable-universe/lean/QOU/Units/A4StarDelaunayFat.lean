@@ -66,7 +66,7 @@ theorem block_split {a b c : ℕ} (hab : a ≤ b) (hbc : b ≤ c) :
 theorem diag_decomp {a b : ℕ} (hab : a ≤ b) (hb : b ≤ 5) :
     diag5 (R := R) = block 5 a b + complement a b := by
   unfold diag5 complement
-  rw [block_split (zero_le a) (le_trans hab hb), block_split hab hb]
+  rw [block_split (Nat.zero_le a) (le_trans hab hb), block_split hab hb]
   abel
 
 /-- The complement block is orthogonal to every block inside `[a, b)`. -/

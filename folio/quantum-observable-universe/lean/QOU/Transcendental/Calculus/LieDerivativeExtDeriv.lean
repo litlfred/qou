@@ -2,6 +2,9 @@ import QOU.Core.LieDerivativeComplex
 import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Normed.Module.Alternating.Curry
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 /-!
 # Bridge: Chevalley–Eilenberg calculus ↔ Mathlib's analytic `extDeriv`
 
@@ -59,9 +62,11 @@ instance (E : Type*) [AddCommGroup E] : LieRing (ConstVF E) where
   lie_self _ := rfl
   leibniz_lie _ _ _ := (add_zero 0).symm
 
-instance (E : Type*) [AddCommGroup E] [Module 𝕜 E] : LieAlgebra 𝕜 (ConstVF E) :=
-  { (inferInstanceAs (Module 𝕜 E)) with
-    lie_smul := fun c _ _ => by change (0 : E) = c • (0 : E); exact (smul_zero c).symm }
+instance (E : Type*) [AddCommGroup E] [Module 𝕜 E] : Module 𝕜 (ConstVF E) :=
+  inferInstanceAs (Module 𝕜 E)
+
+instance (E : Type*) [AddCommGroup E] [Module 𝕜 E] : LieAlgebra 𝕜 (ConstVF E) where
+  lie_smul := fun c _ _ => by change (0 : E) = c • (0 : E); exact (smul_zero c).symm
 
 /-- The constant vector field with value `x`. -/
 def ConstVF.of (x : E) : ConstVF E := x
@@ -109,7 +114,7 @@ lemma dirDeriv_comm (x y : E) (f : Smooth 𝕜 E F) :
     fderiv_clm_apply (h2 z) (differentiableAt_const _)]
   simp
   exact ((hf.contDiffAt).isSymmSndFDerivAt
-    (by simp; exact WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ ⊤))) x y
+    (by simp; try exact WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ ⊤))) x y
 
 instance : LieRingModule (ConstVF E) (Smooth 𝕜 E F) where
   bracket x f := dirDeriv (x : E) f

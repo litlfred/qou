@@ -3,6 +3,9 @@ import QOU.BringsSurface.MotivicSubstrateTrivial
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The QOU Motivic Galois Character on the Habiro Ring (`qou-motivic-galois-instance`)
 

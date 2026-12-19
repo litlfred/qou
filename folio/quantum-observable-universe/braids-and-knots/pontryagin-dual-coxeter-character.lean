@@ -4,6 +4,9 @@ import Mathlib.GroupTheory.SpecificGroups.Alternating
 import Mathlib.GroupTheory.Abelianization.Defs
 import Mathlib.Data.Complex.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `thm:pontryagin-dual-coxeter-character` — Pontryagin self-duality on $S_n^{\mathrm{ab}}$
 
