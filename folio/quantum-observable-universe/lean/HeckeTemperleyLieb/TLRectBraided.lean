@@ -585,16 +585,16 @@ theorem generated (P : ∀ {X Y : TLCat K δ}, (X ⟶ Y) → Prop)
     | succ k ih =>
       show P (Uh (i + 2 + k + 1) i (by omega))
       rw [Uh_succ (N := i + 2 + k) (by omega)]; exact hwr _ _ (ih (by omega))
-  have hEnd : ∀ (n : ℕ) (x : TLFin K δ n), P (toEnd δ n x) := by
+  have hEnd : ∀ (n : ℕ) (x : TLFin K δ n), P (toEnd δ n x).asHom := by
     intro n x
     induction mem_adjoin_e x using Algebra.adjoin_induction with
     | mem y hy =>
       obtain ⟨i, rfl⟩ := hy
       rw [toEnd_e]; exact hU _ _ _
     | algebraMap r =>
-      rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one]
+      rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one, End.smul_asHom]
       exact hsmul r _ (hid _)
-    | add x y _ _ hx hy => rw [map_add]; exact hadd _ _ hx hy
+    | add x y _ _ hx hy => rw [map_add, toEnd_add_asHom]; exact hadd _ _ hx hy
     | mul x y _ _ hx hy => rw [toEnd_mul]; exact hcomp _ _ hy hx
   have hsq : ∀ (N : ℕ) (f : obj δ N ⟶ obj δ N), P f := by
     intro N
@@ -607,7 +607,8 @@ theorem generated (P : ∀ {X Y : TLCat K δ}, (X ⟶ Y) → Prop)
       rw [this, ← id_eq_dg]; exact hid _
     | succ n =>
       obtain ⟨x, hx⟩ := dg_mem_range δ n d
-      rw [← hx]; exact hEnd n x
+      rw [show dg (δ := δ) d = (toEnd δ n x).asHom from (congrArg End.asHom hx).symm]
+      exact hEnd n x
   have hρi : ∀ X : TLCat K δ, P (ρ_ X).inv := fun X => by rw [rho_inv]; exact hid _
   have hρh : ∀ X : TLCat K δ, P (ρ_ X).hom := fun X => by rw [rho_hom]; exact hid _
   have hαi : ∀ X Y : TLCat K δ, P (α_ X Y (obj δ 1)).inv := fun X Y => by

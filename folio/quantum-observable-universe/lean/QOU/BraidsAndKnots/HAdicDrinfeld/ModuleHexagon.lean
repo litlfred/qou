@@ -3,6 +3,9 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.ModuleMonoidal
 import QOU.BraidsAndKnots.HAdicDrinfeld.SecondHexagon
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The hexagons on representations modulo `h^N`
 
@@ -375,7 +378,7 @@ theorem hexagon_forward (hΦ : Inv512 (Fil N 1) Φ)
   have key := D.hexagon_forward_alg E c hc hΦ hhex
   have hA : ∀ (x : T3 k A) (u : (X.V ⊗[k] Y.V) ⊗[k] Z.V),
       TensorProduct.assoc k X.V Y.V Z.V (action3 X Y Z x u) =
-        action3' X Y Z (Algebra.TensorProduct.assoc k k A A A x)
+        action3' X Y Z (Algebra.TensorProduct.assoc k k k A A A x)
           (TensorProduct.assoc k X.V Y.V Z.V u) :=
     fun x u => LinearMap.congr_fun (assoc_action3 X Y Z x) u
   have h1 : ∀ u : (X.V ⊗[k] Y.V) ⊗[k] Z.V,

@@ -258,7 +258,7 @@ theorem hasRes_ent_rSum (i j : Fin (d + 1) × Fin (d + 1)) :
     unfold Alg.rSum
     simp only [map_sum, map_smul]
     unfold ent
-    simp only [LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smul_apply, map_sum,
+    simp only [LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply, map_sum,
       LinearEquiv.map_smul, Finsupp.coe_finset_sum, Finsupp.smul_apply, smul_eq_mul]
     refine Finset.sum_congr rfl fun n _ => ?_
     rw [← ent, ent_emb_tmul]

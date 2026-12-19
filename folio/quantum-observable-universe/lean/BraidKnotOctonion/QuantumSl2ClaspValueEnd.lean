@@ -96,7 +96,7 @@ theorem crd_rCheck_top (b a j : ℕ) (ha : a ≤ m) (hj : j ≤ m) :
   rw [rCheck, Module.End.mul_apply, rMat_eq hsi m, Module.End.mul_apply, crd_flip,
     crd_cartanTheta]
   unfold rSum
-  rw [map_sum, LinearMap.coeFn_sum, Finset.sum_apply, crd_sum,
+  rw [map_sum, LinearMap.coe_sum, Finset.sum_apply, crd_sum,
     Finset.sum_eq_single (m - j)]
   · rw [map_smul, LinearMap.smul_apply, emb_tmul_apply, crd_smul,
       irrepE_pow_vbN_top _ _ m _ (Nat.sub_le m j), irrepF_pow_vbN', TensorProduct.smul_tmul_smul,
@@ -124,7 +124,7 @@ theorem crd_rCheck_gen (p r a b : ℕ) (hp : p ≤ m) (ha : a ≤ m) (hb : b ≤
   rw [rCheck, Module.End.mul_apply, rMat_eq hsi m, Module.End.mul_apply, crd_flip,
     crd_cartanTheta]
   unfold rSum
-  rw [map_sum, LinearMap.coeFn_sum, Finset.sum_apply, crd_sum,
+  rw [map_sum, LinearMap.coe_sum, Finset.sum_apply, crd_sum,
     Finset.sum_eq_single (p - b)]
   · rw [map_smul, LinearMap.smul_apply, emb_tmul_apply, crd_smul,
       irrepE_pow_vbN' _ _ m _ _ (Nat.sub_le p b) hp, irrepF_pow_vbN', TensorProduct.smul_tmul_smul,
@@ -570,8 +570,8 @@ variable {s si : R} (hsi : s * si = 1) (m : ℕ)
 include hsi hu hfact
 
 theorem isUnit_hwB_last (j : ℕ) (hj : j ≤ m) : IsUnit (hwB (s ^ 2) (si ^ 2) m j j) := by
-  have hs : IsUnit s := isUnit_of_mul_eq_one s si hsi
-  have hsi' : IsUnit si := isUnit_of_mul_eq_one si s (by rw [mul_comm]; exact hsi)
+  have hs : IsUnit s := IsUnit.of_mul_eq_one (a := s) si hsi
+  have hsi' : IsUnit si := IsUnit.of_mul_eq_one (a := si) s (by rw [mul_comm]; exact hsi)
   rw [hwB_last _ _ m j hj]
   refine ((isUnit_neg_one.pow j).mul (isUnit_hwB_zero _ _ m j (hint_hw m hu hfact j hj))).mul ?_
   exact IsUnit.prod_iff.mpr fun i _ => ((hsi'.pow 2).pow _).mul ((hs.pow 2).pow _)

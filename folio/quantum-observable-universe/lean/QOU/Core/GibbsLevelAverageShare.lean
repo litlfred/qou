@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Ring.Defs
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # QOU.Core.GibbsLevelAverageShare — the Gibbs level-average reading of the edge share (hypothesis class, NO instance claimed)

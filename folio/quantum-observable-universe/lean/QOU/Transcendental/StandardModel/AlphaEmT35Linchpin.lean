@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
@@ -13,6 +14,9 @@ import QOU.MassTheory.EmCouplingBringZeroMode
 import QOU.Transcendental.MassTheory.EmCouplingBringZeroModeReal
 import QOU.MassTheory.BringSchwingerNormalizationDerivation
 import QOU.Core.AlphaEmT35Linchpin
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Unconditional `[10]_q` `T(3,5)` Linchpin, Cartan-Commutant Inner Derivation, and `2 ln t = -α_EM(q)` Hadron-Line Bridge: the archimedean step
@@ -277,11 +281,11 @@ theorem hadronLine_jet_bounds (α : ℝ) (hα : 0 ≤ α) :
         have hd1 : HasDerivAt (fun y : ℝ => 1 - y + y ^ 2 / 2) (-1 + x) x := by
           convert ((hasDerivAt_const x (1 : ℝ)).sub (hasDerivAt_id x)).add
             (((hasDerivAt_pow 2 x).div_const 2)) using 1
-          ring
+          all_goals first | ring1 | (funext xx; simp only [Pi.sub_apply, Pi.add_apply, Pi.neg_apply, id_eq] <;> ring1)
         have hd2 : HasDerivAt (fun y : ℝ => Real.exp (-y)) (-Real.exp (-x)) x := by
-          simpa using (Real.hasDerivAt_exp (-x)).comp x (hasDerivAt_id x).neg
+          simpa [Function.comp_def] using (Real.hasDerivAt_exp (-x)).comp x (hasDerivAt_id x).neg
         convert hd1.sub hd2 using 1
-        ring
+        all_goals first | ring1 | (funext xx; simp only [Pi.sub_apply, Pi.add_apply, Pi.neg_apply, id_eq] <;> ring1)
       rw [hderiv.deriv]
       have := Real.add_one_le_exp (-x)
       linarith
@@ -302,12 +306,12 @@ theorem hadronLine_jet_bounds (α : ℝ) (hα : 0 ≤ α) :
             (1 - x + x ^ 2 / 2) x := by
           convert ((hasDerivAt_id x).sub ((hasDerivAt_pow 2 x).div_const 2)).add
             ((hasDerivAt_pow 3 x).div_const 6) using 1
-          ring
+          all_goals first | ring1 | (funext xx; simp only [Pi.sub_apply, Pi.add_apply, Pi.neg_apply, id_eq] <;> ring1)
         have hd2 : HasDerivAt (fun y : ℝ => 1 - Real.exp (-y)) (Real.exp (-x)) x := by
           have hexp : HasDerivAt (fun y : ℝ => Real.exp (-y)) (-Real.exp (-x)) x := by
-            simpa using (Real.hasDerivAt_exp (-x)).comp x (hasDerivAt_id x).neg
+            simpa [Function.comp_def] using (Real.hasDerivAt_exp (-x)).comp x (hasDerivAt_id x).neg
           convert (hasDerivAt_const x (1 : ℝ)).sub hexp using 1
-          ring
+          all_goals first | ring1 | (funext xx; simp only [Pi.sub_apply, Pi.add_apply, Pi.neg_apply, id_eq] <;> ring1)
         exact hd1.sub hd2
       rw [hderiv.deriv]
       have h0 := hg2_mono (Set.self_mem_Ici) hx0 hx0

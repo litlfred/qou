@@ -3,6 +3,9 @@ import QOU.Transcendental.BraidKnotOctonion.CechGenus4Cover
 import QOU.Transcendental.BraidKnotOctonion.CechSphereComparison
 import QOU.Transcendental.BraidKnotOctonion.CechKummerSurface
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The star cover of the genus-4 surface computes `Ȟ²` (route R3, steps S3–S4)
 

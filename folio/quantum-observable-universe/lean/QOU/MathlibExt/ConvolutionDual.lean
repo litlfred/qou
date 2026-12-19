@@ -151,11 +151,11 @@ theorem mul_smul' (r : K) (x y : ConvDual K A) : x * (r • y) = r • (x * y) :
 
 theorem zero_mul' (x : ConvDual K A) : 0 * x = 0 := by
   have := right_distrib' 0 0 x; simp only [add_zero] at this
-  exact (self_eq_add_right.mp this)
+  exact (left_eq_add.mp this)
 
 theorem mul_zero' (x : ConvDual K A) : x * 0 = 0 := by
   have := left_distrib' x 0 0; simp only [add_zero] at this
-  exact (self_eq_add_right.mp this)
+  exact (left_eq_add.mp this)
 
 /-- The convolution ring. -/
 noncomputable instance : Ring (ConvDual K A) where
@@ -237,21 +237,24 @@ variable [Ring A] [Bialgebra K A]
 
 open ConvDual
 
+-- Lean v4.35 port: Mathlib now enables the commutator Lie ring of an associative ring locally.
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 /-- **The Lie algebra of tangent vectors at the counit.** The functionals `x` with
 `x (a * b) = ε a * x b + x a * ε b` form a Lie subalgebra of the convolution
 algebra under the commutator. -/
 noncomputable def tangentLie : LieSubalgebra K (ConvDual K A) where
   carrier := {x | ∀ a b, x (a * b) = counit a * x b + x a * counit b}
   add_mem' {x y} hx hy a b := by
-    simp only [Set.mem_setOf_eq, add_apply] at *
+    simp only [Set.mem_setOf_eq, ConvDual.add_apply] at *
     rw [hx, hy]; ring
-  zero_mem' a b := by simp only [zero_apply]; ring
+  zero_mem' a b := by simp only [ConvDual.zero_apply]; ring
   smul_mem' r x hx a b := by
-    simp only [Set.mem_setOf_eq, smul_apply] at *
+    simp only [Set.mem_setOf_eq, ConvDual.smul_apply] at *
     rw [hx]; ring
   lie_mem' {x y} hx hy a b := by
     simp only [Set.mem_setOf_eq] at *
-    rw [Ring.lie_def, sub_apply, sub_apply, sub_apply, mul_apply_mul x y hx hy,
+    rw [Ring.lie_def, ConvDual.sub_apply, ConvDual.sub_apply, ConvDual.sub_apply, mul_apply_mul x y hx hy,
       mul_apply_mul y x hy hx]
     ring
 

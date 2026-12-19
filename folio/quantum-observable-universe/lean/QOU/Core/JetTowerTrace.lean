@@ -95,8 +95,9 @@ theorem smul_mem_succ_iff {t : R} (ht : IsSMulRegular A t) (k : ℕ) (y : A) :
 /-- Without zero divisors (e.g. a free module over a domain, such as `H_n(q)` over
 `ℤ[q, q⁻¹]`), every non-zero scalar is regular. -/
 theorem isSMulRegular_of_ne_zero [NoZeroSMulDivisors R A] {t : R} (ht : t ≠ 0) :
-    IsSMulRegular A t :=
-  smul_right_injective A ht
+    IsSMulRegular A t := fun a b h => by
+  have h0 : t • (a - b) = 0 := by rw [smul_sub]; exact sub_eq_zero.mpr h
+  exact sub_eq_zero.mp ((NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero h0).resolve_left ht)
 
 /-- **Units have depth zero.** If some linear functional takes `1` to `1` and `t` is
 not a unit, then no unit of `A` lies in the first jet level. -/

@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Ring.Prod
 import Mathlib.Algebra.Ring.Idempotent
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # Chirality one component at a time, and the gluing rule when components merge

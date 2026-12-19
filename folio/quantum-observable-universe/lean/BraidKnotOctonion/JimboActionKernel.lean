@@ -257,17 +257,12 @@ theorem embedPair_castSucc (i j : Fin N) (M : Matrix (Fin 2 × Fin 2) (Fin 2 × 
   simp only [Fin.init]
   by_cases hl : a (Fin.last N) = b (Fin.last N)
   · rw [if_pos hl, mul_one]
-    by_cases h : ∀ k : Fin N, k ≠ i → k ≠ j → a k.castSucc = b k.castSucc
-    · rw [if_pos h, if_pos]
-      intro k hki hkj
-      induction k using Fin.lastCases with
-      | last => exact hl
-      | cast k => exact h k (fun e => hki (by rw [e])) (fun e => hkj (by rw [e]))
-    · rw [if_neg h, if_neg]
-      intro h'
-      exact h (fun k hki hkj => h' k.castSucc
+    refine if_congr ⟨fun h' k hki hkj => h' k.castSucc
         (fun e => hki (Fin.castSucc_injective _ e))
-        (fun e => hkj (Fin.castSucc_injective _ e)))
+        (fun e => hkj (Fin.castSucc_injective _ e)), fun h k hki hkj => ?_⟩ rfl rfl
+    induction k using Fin.lastCases with
+    | last => exact hl
+    | cast k => exact h k (fun e => hki (by rw [e])) (fun e => hkj (by rw [e]))
   · rw [if_neg hl, mul_zero, if_neg]
     intro h'
     exact hl (h' (Fin.last N) (Fin.castSucc_lt_last i).ne' (Fin.castSucc_lt_last j).ne')
@@ -802,7 +797,7 @@ theorem twoRow_block_eq_zero_of_jimbo_eq_zero (q : L) (hq : q ≠ 0)
   · intro lam _ hlam
     have hbz : heckeProduct q hq hq2 m b lam = 0 := by rw [hb]; simp [hlam]
     have hz : seminormalRep q hq hq2 m (partitionShapeEquiv (m + 1) lam).2 (x * b) = 0 := by
-      rw [map_mul, hρ lam b, hbz, mul_zero]
+      rw [map_mul, hρ lam b, hbz]; exact mul_zero _
     rw [hz, Matrix.trace_zero, mul_zero]
 
 /-- **Kohno comparison at `sl₂`, kernel form.** The Jimbo action kills `x` exactly when every

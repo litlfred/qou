@@ -165,7 +165,7 @@ section Counterexample
 open QOU.SchurWeyl.WtraceRadicalTwoRow
 
 /-- The one-row shape with three cells. -/
-def threeRow : YoungDiagram := YoungDiagram.ofRowLens [3] (by simp)
+def threeRow : YoungDiagram := YoungDiagram.ofRowLens [3] (List.sortedGE_iff_pairwise.2 (by simp))
 
 theorem mem_threeRow_iff (c : ℕ × ℕ) : c ∈ threeRow ↔ c.1 = 0 ∧ c.2 < 3 := by
   rcases c with ⟨i, j⟩

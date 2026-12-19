@@ -309,7 +309,7 @@ theorem confinement_sdp_optimal_pair_of_finrank {n : ℕ} {F Λ ι : Type}
   · intro y yl Z hyl hZ hS
     have h := hS.2 v
     simp only [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply,
-      LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.comp_apply, inner_sub_left, sum_inner,
+      LinearMap.coe_sum, Finset.sum_apply, LinearMap.comp_apply, inner_sub_left, sum_inner,
       inner_smul_left, RCLike.conj_to_real, hTv, hv1] at h
     have h1 : 0 ≤ ∑ l, yl l * inner ℝ (π l v) v :=
       Finset.sum_nonneg fun l _ => mul_nonneg (hyl l) ((hπ l).2 v)

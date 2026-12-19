@@ -1,5 +1,6 @@
 import QOU.BraidsAndKnots.RationalAssociator.GeneralStep
 import Mathlib.RingTheory.Nilpotent.Exp
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The hexagon fixes `R`: Bar-Natan's `R`-corrections are zero on horizontal chords

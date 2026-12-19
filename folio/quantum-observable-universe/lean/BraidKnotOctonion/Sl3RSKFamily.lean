@@ -123,7 +123,7 @@ variable {N : ℕ}
 /-- A strictly increasing list of positions is a sublist of `finRange`. -/
 theorem sublist_finRange {L : List (Fin N)} (hL : L.Pairwise (· < ·)) :
     List.Sublist L (List.finRange N) :=
-  List.sublist_of_subperm_of_sorted
+  List.sublist_of_subperm_of_pairwise
     (List.subperm_of_subset hL.nodup (fun a _ => List.mem_finRange a)) hL
     (List.pairwise_lt_finRange N)
 
@@ -137,7 +137,7 @@ theorem length_le_firstRow_of_perm (π : Perm (Fin N)) {L : List (Fin N)}
     have : (L.map fun i => (π i : ℕ) + 1) = (L.map π).map fun v : Fin N => (v : ℕ) + 1 := by
       rw [List.map_map]; rfl
     rw [this]
-    exact hv.map _ (fun a b h => Nat.add_lt_add_right (Fin.lt_iff_val_lt_val.1 h) 1)
+    exact hv.map _ (fun a b h => Nat.add_lt_add_right (Fin.lt_def.1 h) 1)
   have h := Schensted.length_le_firstRow _ _ hsub hsort
   rwa [List.length_map] at h
 
@@ -163,7 +163,7 @@ theorem rskShape_eq {N : ℕ} (x : MurphyIndex N) :
   simp only [Schensted.rskEquiv_apply] at h2
   exact h2.trans rfl
 
-theorem headD_le_rowLen (T : List (List ℕ)) (h : (Schensted.tableauShape T).Pairwise (· ≥ ·)) :
+theorem headD_le_rowLen (T : List (List ℕ)) (h : (Schensted.tableauShape T).SortedGE) :
     (T.headD []).length ≤ (YoungDiagram.ofRowLens (Schensted.tableauShape T) h).rowLen 0 := by
   cases T with
   | nil => simp

@@ -45,8 +45,8 @@ variable (R : Type w) [CommRing R]
     `r ↦ r • 𝟙` with inverse `f ↦ f(1)`.  This is the `unitEndEquiv` obligation,
     and it holds over any commutative ring — no field needed. -/
 def unitEndEquivModuleCat : R ≃+* End (𝟙_ (ModuleCat R)) where
-  toFun r := r • (𝟙 (𝟙_ (ModuleCat R)))
-  invFun f := f.hom (1 : R)
+  toFun r := End.of (r • (𝟙 (𝟙_ (ModuleCat R))))
+  invFun f := f.asHom.hom (1 : R)
   left_inv := by intro r; simp
   right_inv := by
     intro f; apply End.ext; apply ModuleCat.hom_ext; apply LinearMap.ext; intro x

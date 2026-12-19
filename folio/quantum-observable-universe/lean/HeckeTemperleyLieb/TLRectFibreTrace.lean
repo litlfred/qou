@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.TLRectFibreFunctor
 import HeckeTemperleyLieb.KaroubiTLJW
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Traces of `ρ(p_n)`: the Jones–Wenzl projector goes to `V_n` (milestone M10, last item)
 
@@ -315,7 +318,7 @@ variable {K : Type u} [CommRing K]
 `(K²)^{⊗(n+1)}`. -/
 noncomputable def rhoTL (q δ : K) (n : ℕ) (x : TLFin K δ n) :
     Module.End K ((Fin (n + 1) → Fin 2) → K) :=
-  rhoM q (toEnd δ n x)
+  rhoM q (toEnd δ n x).asHom
 
 /-- **`ρ(Uᵢ)` on a vector**: `(ρ(Uᵢ) v)(x) = X(xᵢ, xᵢ₊₁)·(v(…01…) − q⁻¹ v(…10…))`, the cap form `E`
 contracted with the letters `i, i+1` and the cup tensor `X` put back. -/
@@ -373,11 +376,11 @@ theorem rhoTL_mul (hq : IsUnit q) (hδ : δ = -(q + Ring.inverse q)) (n : ℕ) (
   rw [toEnd_mul, rhoM_comp hq hδ]
 
 theorem rhoTL_zero (n : ℕ) : rhoTL q δ n 0 = 0 := by
-  unfold rhoTL; rw [map_zero, rhoM_zero]
+  unfold rhoTL; rw [map_zero, show (0 : End (obj δ (n + 1))).asHom = 0 from rfl, rhoM_zero]
 
 theorem rhoTL_algebraMap (n : ℕ) (r : K) : rhoTL q δ n (algebraMap K _ r) = r • LinearMap.id := by
   unfold rhoTL
-  rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one, rhoM_smul]
+  rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one, End.smul_asHom, rhoM_smul]
   congr 1
   exact rhoM_id q (n + 1)
 
@@ -416,7 +419,7 @@ theorem rhoTL_apply_of_killed (hq : IsUnit q) (hδ : δ = -(q + Ring.inverse q))
     rfl
   | add x y _ _ hx hy =>
     unfold rhoTL at hx hy ⊢
-    rw [map_add, rhoM_add, LinearMap.add_apply, hx, hy, map_add, add_smul]
+    rw [map_add, toEnd_add_asHom, rhoM_add, LinearMap.add_apply, hx, hy, map_add, add_smul]
   | mul x y _ _ hx hy =>
     rw [rhoTL_mul hq hδ, LinearMap.comp_apply, hy, map_smul, hx, map_mul, smul_smul, mul_comm]
 
@@ -455,7 +458,7 @@ theorem trace_weight (hq : IsUnit q) (hδ : δ = -(q + Ring.inverse q)) {n : ℕ
           refine Finset.sum_congr rfl fun w hw => ?_
           have hw' : ones w = k := (Finset.mem_filter.mp hw).2
           have := sym_conn q (col_sym hq hδ hg w) w
-          simp only at this
+          try simp only at this
           rw [hw'] at this
           rw [this, mul_comm]
       _ = ∑ u, coeff P b u * symVec q k u := by
