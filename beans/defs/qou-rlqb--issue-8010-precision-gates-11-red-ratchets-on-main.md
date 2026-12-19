@@ -60,3 +60,18 @@ the run itself regenerated it here. A clean comparison needs a run with
 pyhecke_native built (`maturin build --release` in tools/pyhecke-native) and each
 red read against its baseline. Raw-float64 headline: 759 witnesses, 14,683 fields.
 q0-anchor flip headline: Q0_OK 2460, Q0_ANCHOR_MISSING 1319. Stays open.
+
+### Same day, re-run WITH pyhecke_native (built from crates/pyhecke-native)
+
+The same 12 gates are still RED, so none of them comes from pyhecke_native being
+missing. Two of the reds are new work landing without the guard, not old debt:
+
+- mpf json encoder ratchet: 45 NEW files vs a 5-file baseline. Each is a recent
+  probe that writes its witness with a bare `json.dump` (e.g.
+  probes/diatomic_*, probes/framed_trace_low_nuclides/*, probes/deuteron_cupcap_weight/*).
+- q0-anchor refill ratchet: 43 NEW witnesses with no q0 anchor, 186 drained
+  since the baseline of 1462.
+
+Advisory, also growing: vacuous-green witnesses 65 NEW vs baseline 22.
+The witness shape guard red is caused by the run itself (it regenerates the
+audit witnesses it then compares), so it is not evidence about main.
