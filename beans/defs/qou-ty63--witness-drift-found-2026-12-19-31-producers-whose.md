@@ -103,3 +103,11 @@ Not regenerated (other arcs): the qou-k54t downstream four, beta-stability-line,
 - Still failing, owner call raised in the thread: composite_beta_sign_decomposition and isospin_twist_term (455 rows now exothermic vs preregistered none), isospin_weight_multiplicity (median 92.68 -> 84.86), isospin_twist_writhe_scaling (315.8 -> 327.8), qbeta_extensivity_is_the_failure (Delta_tr/A spread 1.24, premise "flat to 6.7%" gone), c_knot_cancellation_conditioning (kappa(4He) 0.788; C_knot spread now 3.52x not 59x, so the "one ill-conditioned denominator" headline is false on current data).
 
 - 2026-12-19 13:40Z owner card: "Retire all six to fsh-guts". Done in PR 15953: the 12 files are in fsh-guts/retired-probes/2026-12-19-qou-ty63 (c1d6552c92), and the 5 manifest stems are removed. With PR 15947 this covers every item the coordinator assigned. The bisect's other drift (sections A and B: dps-only changes, gg-binding-mass-chart, ocneanu) was not in this assignment.
+
+Not regenerated (other arcs): the qou-k54t downstream four, beta-stability-line, ring-mass-alpha-beta.
+
+## More drift reported by the I14 drain thread (PR 15955, batch 7), 2026-12-19 13:52Z
+
+Re-running these producers changes their payload, so they stay in that baseline for their owners. Not yet bisected:
+l10n36-genus, error-attribution, closed-web-qilp, hecke-h3-exact-fingerprint, m1-kappa-site-distribution, m1-opp-sign-large-n, rev-e-infinity-block-sup-relaxation.
+Caveat from that thread: its container had no scipy or snappy, so a NOT_WRITTEN result there can come from the environment rather than the producer.
