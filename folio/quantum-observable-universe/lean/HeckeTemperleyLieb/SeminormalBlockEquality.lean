@@ -57,7 +57,6 @@ theorem genMat_insertMax (q : K) (c : ℕ × ℕ) (hc : IsCornerCell μ c) {k : 
     (hkn : k + 1 ≤ (eraseCorner μ c hc).cells.card) (hbig : k + 1 ≤ μ.cells.card)
     (S' S'' : StandardYoungTableau (eraseCorner μ c hc)) :
     genMat q k hk hbig (insertMax c hc S'') (insertMax c hc S') = genMat q k hk hkn S'' S' := by
-  classical
   have hkI : k ∈ Set.Icc 1 (eraseCorner μ c hc).cells.card := ⟨hk, by omega⟩
   have hk1I : k + 1 ∈ Set.Icc 1 (eraseCorner μ c hc).cells.card := ⟨by omega, hkn⟩
   have hax : axialDist (insertMax c hc S') k = axialDist S' k :=
@@ -141,7 +140,6 @@ theorem compress_mul (c : ℕ × ℕ) (hc : IsCornerCell μ c)
     {X Y : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K}
     (hX : BlockPreserving μ.cells.card X) :
     compress c hc (X * Y) = compress c hc X * compress c hc Y := by
-  classical
   ext S'' S'
   show (X * Y) (insertMax c hc S'') (insertMax c hc S') = _
   rw [Matrix.mul_apply]

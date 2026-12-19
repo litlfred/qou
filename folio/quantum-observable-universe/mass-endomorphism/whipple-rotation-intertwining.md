@@ -35,7 +35,7 @@ $$
   ([the toroidal locus of the Hoefsmit mixing ladder](../braids-and-knots/hoefsmit-toroidal-ladder-locus.md));
 - the exchange holds *at the physical forced windings themselves*: at
   $(\mu, \nu) = (\tfrac{1}{2}, d - \tfrac{1}{2})$ for axial distances $d \in \{2, 3, 4\}$
-  (the meson is $d = 2$) the same $\Gamma$-constant identity is exact to
+  (the Hopf case is $d = 2$) the same $\Gamma$-constant identity is exact to
   $\sim 10^{-50}$ — not only at the generic grid points, which deliberately
   avoided the $\mu = \tfrac{1}{2}$ order — and the order-ladder factor reproduces
   the mixing numerator $d^2 - 1$ at each $d$. This

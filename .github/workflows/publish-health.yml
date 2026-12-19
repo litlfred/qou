@@ -1,0 +1,159 @@
+# Publish health: a failed or stale publish on main opens an issue, so it
+# cannot sit unnoticed (issue #14147).
+#
+# 1. alert — after every Paper PDF or Site publish run on main:
+#    - failed: open the issue "Publish failing on main: <workflow>" (label
+#      publish-alert, assigned to the owner), or comment on it when main has
+#      moved to a new commit since the last report (not on every hourly retry);
+#    - succeeded with its publish job run: comment and close that issue;
+#    - publish job skipped (main unchanged, nothing to do): leave it alone. A
+#      skipped run concludes "success", and closing on it would end the alert
+#      an hour after it opened.
+# 2. staleness — every three hours: scripts/publish-staleness-check.sh. When
+#    the live site or the default paper's PDF lags main by more than 6 hours,
+#    open the issue "Live site lags main" (or rewrite its body: no comment per
+#    run); close it when both are fresh again.
+#
+# Why: on 2026-12-13 the default paper had failed in Paper PDF every hour since
+# 2026-12-11 14:48Z (30 red runs) while the other papers kept publishing, and
+# nobody noticed for two days.
+#
+# Automatic triggers, against the 2026-06-30 dispatch-only directive, on the
+# same footing as paper-pdf.yml and site-publish.yml: each run is one small
+# job of API calls (seconds), and it runs after the merge, never on a PR, so
+# the 2026-12-05 CI ruling (QA after merge) is kept. Issues opened with
+# GITHUB_TOKEN start no workflow, so issue-policy.yml does not see them.
+name: Publish health
+
+on:
+  workflow_run:
+    workflows: ["Paper PDF", "Site publish"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "37 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      max_hours:
+        description: "Staleness threshold in hours"
+        type: string
+        default: "6"
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: publish-health
+  cancel-in-progress: false
+
+jobs:
+  alert:
+    if: github.event_name == 'workflow_run'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Open, update or close the alert issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          WF: ${{ github.event.workflow_run.name }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          LABEL=publish-alert
+          TITLE="Publish failing on main: $WF"
+          FOOT=$'\n\n---\n_Opened by [publish-health.yml](https://github.com/'"$REPO"$'/blob/main/.github/workflows/publish-health.yml), issue #14147._'
+          gh api "repos/$REPO/labels" -f name="$LABEL" -f color=d93f0b \
+            -f description="A publish to gh-pages failed or lags main (publish-health.yml)" >/dev/null 2>&1 || true
+
+          jobs=$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs?per_page=100" --jq '.jobs')
+          failed=$(jq -r '[.[] | select(.conclusion == "failure") | .name] | join(", ")' <<<"$jobs")
+          # Jobs that do the publishing: every job but the `changed` gate.
+          ran=$(jq '[.[] | select(.name != "changed") | select(.conclusion != "skipped")] | length' <<<"$jobs")
+          if [ "$CONCLUSION" = failure ] || [ -n "$failed" ]; then state=failure
+          elif [ "$CONCLUSION" = success ] && [ "$ran" -gt 0 ]; then state=success
+          else echo "conclusion=$CONCLUSION, publishing jobs run=$ran: nothing to report"; exit 0; fi
+
+          num=$(gh api "repos/$REPO/issues?labels=$LABEL&state=open&per_page=100" \
+            --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+
+          if [ "$state" = success ]; then
+            [ -n "$num" ] || { echo "$WF succeeded; no open alert"; exit 0; }
+            gh api "repos/$REPO/issues/$num/comments" -f body="Recovered: [run $RUN_ID]($RUN_URL) published from \`${SHA:0:12}\`. Closing.$FOOT" >/dev/null
+            gh api -X PATCH "repos/$REPO/issues/$num" -f state=closed -f state_reason=completed >/dev/null
+            echo "closed #$num"; exit 0
+          fi
+
+          # What the failed job said: the lines that name the cause.
+          why=""
+          for id in $(jq -r '.[] | select(.conclusion == "failure") | .id' <<<"$jobs"); do
+            why+=$(gh api "repos/$REPO/actions/jobs/$id/logs" 2>/dev/null \
+              | sed -E 's/^[0-9TZ:.-]+ //' \
+              | grep -E '^==> pages=|^==> first LaTeX errors|^    (! |.*\.tex:[0-9]+: )|^::error::|^##\[error\]|refusing to publish|^not published:' \
+              | grep -v '^\s*echo ' | head -25 || true)
+            why+=$'\n'
+          done
+          msg="[$WF run $RUN_ID]($RUN_URL) failed on main at \`${SHA:0:12}\` (failed job(s): ${failed:-none named})."
+          [ -n "${why//[$'\n ']/}" ] && msg+=$'\n\n```\n'"$why"$'```'
+          marker="<!-- publish-alert sha=$SHA -->"
+
+          if [ -z "$num" ]; then
+            body="$msg"$'\n\n'"The live site keeps the last good build until this workflow succeeds again; this issue closes itself then. Re-run by hand with \`gh workflow run\` or the Actions tab.$FOOT"$'\n'"$marker"
+            num=$(gh api "repos/$REPO/issues" -f title="$TITLE" -f body="$body" -f "labels[]=$LABEL" -f "assignees[]=$OWNER" --jq .number)
+            echo "opened #$num"; exit 0
+          fi
+          # Comment only when main moved since the last report: an hourly
+          # retry of the same commit adds nothing.
+          last=$(gh api "repos/$REPO/issues/$num/comments?per_page=100" --jq '[.[].body] | last // ""')
+          [ -n "$last" ] || last=$(gh api "repos/$REPO/issues/$num" --jq .body)
+          if grep -qF "$marker" <<<"$last"; then echo "#$num already reports ${SHA:0:12}"; exit 0; fi
+          gh api "repos/$REPO/issues/$num/comments" -f body="Still failing: $msg$FOOT"$'\n'"$marker" >/dev/null
+          echo "commented on #$num"
+
+  staleness:
+    if: github.event_name != 'workflow_run'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          sparse-checkout: |
+            scripts
+            folio/folio.ts
+      - name: Check, and open, rewrite or close the staleness issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          MAX_HOURS: ${{ inputs.max_hours || '6' }}
+        run: |
+          set -uo pipefail
+          LABEL=publish-alert
+          TITLE="Live site lags main"
+          FOOT=$'\n\n---\n_Kept by [publish-health.yml](https://github.com/'"$REPO"$'/blob/main/.github/workflows/publish-health.yml) (scripts/publish-staleness-check.sh), issue #14147. The body is rewritten every three hours; it closes itself when both are fresh._'
+          bash scripts/publish-staleness-check.sh --max-hours "$MAX_HOURS" --markdown table.md; rc=$?
+          gh api "repos/$REPO/labels" -f name="$LABEL" -f color=d93f0b \
+            -f description="A publish to gh-pages failed or lags main (publish-health.yml)" >/dev/null 2>&1 || true
+          num=$(gh api "repos/$REPO/issues?labels=$LABEL&state=open&per_page=100" \
+            --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+          case $rc in
+            0) if [ -n "$num" ]; then
+                 gh api "repos/$REPO/issues/$num/comments" -f body="Fresh again."$'\n\n'"$(cat table.md)$FOOT" >/dev/null
+                 gh api -X PATCH "repos/$REPO/issues/$num" -f state=closed -f state_reason=completed >/dev/null
+                 echo "closed #$num"
+               fi ;;
+            1) body="$(cat table.md)"$'\n\n'"A STALE row means main has changes this artefact's publisher should have published more than $MAX_HOURS hours ago. Check the publisher's latest runs: [Paper PDF](https://github.com/$REPO/actions/workflows/paper-pdf.yml), [Site publish](https://github.com/$REPO/actions/workflows/site-publish.yml).$FOOT"
+               if [ -n "$num" ]; then
+                 gh api -X PATCH "repos/$REPO/issues/$num" -f body="$body" >/dev/null; echo "updated #$num"
+               else
+                 num=$(gh api "repos/$REPO/issues" -f title="$TITLE" -f body="$body" -f "labels[]=$LABEL" -f "assignees[]=$OWNER" --jq .number)
+                 echo "opened #$num"
+               fi ;;
+            *) echo "::warning::staleness could not be measured (exit $rc); no issue change" ;;
+          esac

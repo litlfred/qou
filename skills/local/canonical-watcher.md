@@ -35,7 +35,7 @@ nine domain-specific slots A-I.
 **Authoritative reference:** the three-calibration discipline is
 fixed by:
 - [`prop:three-calibration-inputs`](../../../folio/quantum-observable-universe/braids-and-knots/three-calibration-inputs.md)
-- [`prop:three-calibration-discipline`](../../../folio/quantum-observable-universe/observations/three-calibration-discipline.md)
+- [`prop:three-calibration-discipline`](../../../folio/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.md)
 
 Read both before opening any author ask — the proposition's
 "What is forbidden" section is the closed list of violations.
