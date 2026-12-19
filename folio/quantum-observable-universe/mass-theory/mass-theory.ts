@@ -694,6 +694,7 @@ export default chapter({
         "mtower-nucleon-colour-recurrence-and-jtp-proof",
         "rem-mtower-nucleon-colour-symbolic-data",
         "mass-tower-colour-fidelity",
+        "nucleon-colour-trace-habiro",
         "mtower-assumed-principles",
         "mass-tower-su-q2-valued",
         "mass-states-classification",
