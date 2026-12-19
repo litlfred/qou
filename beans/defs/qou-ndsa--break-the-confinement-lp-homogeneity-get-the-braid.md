@@ -228,3 +228,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-19 15:40Z — claimed
 Claimed by the "Finish library ingests and translations" thread on the coordinator's assignment (backup qou-qm2d). Starting with the literature check and a read of the two probes. Any math PR will be offered to the owner first.
+
+## 2026-12-19 15:55Z — the fourth route closes for the same reason; owner card posted
+Putting the braid into the COST still fails while the cost is a Markov trace. V spans the sign block (a two-sided ideal), so for any braid w, tr_M(w·V) is the sign-block Ocneanu weight times a character value. Under convention D that weight is 0 (`ocneanuWeight_conventionD_eq_zero_of_three_rows`, sorry-free, HeckeTemperleyLieb/OcneanuWeight.lean). So ⟨t^w, v⟩ = 0 for every w. The nine-word table in `confinement_lp_braid_gram_probe.py` (G^w v = 0, row 0 included) is an instance. Breaking ⟨t,v⟩ = 0 needs a non-Markov-trace cost (outside D7) or a non-linear cost.
+Owner card cmsg_011bkBLBMGfXd4kzKFRJBWKuS7AUnNmBhTGyUvg5eHapgc: A close as a proved negative with a small Lean lemma (recommended) / B preregister a quadratic braid-weighted cost / C park. Default C.
