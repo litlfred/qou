@@ -459,4 +459,69 @@ theorem riemann_sum_limit :
   field_simp
   ring
 
+/-! ### A comparison model in `q = ((1−y)/(1+y))²`
+
+With `T(y) = (ln(1+y) − ln(1−y))/2` one has `q = e^{−4T}` and `T' = 1/(1−y²)`, so the term
+`16 q^k (1 − 2kT)/(1 − y²)` is an exact derivative: its integral over `[0, ε]` is `Gs(k T(ε))/k`.
+The Riemann sum above then appears with `T(ε)` in place of `ε`. -/
+
+open Real in
+/-- `T(y) = (ln(1+y) − ln(1−y))/2`, so `q = ((1−y)/(1+y))² = e^{−4T}` and `T' = 1/(1−y²)`. -/
+noncomputable def T (y : ℝ) : ℝ := (log (1 + y) - log (1 - y)) / 2
+
+open Real in
+/-- The comparison term `16 q^k (1 − 2kT)/(1 − y²)`, written with `q^k = e^{−4kT}`. -/
+noncomputable def psi (k : ℝ) (y : ℝ) : ℝ :=
+  16 * exp (-4 * (k * T y)) * (1 - 2 * (k * T y)) / (1 - y ^ 2)
+
+open Real in
+lemma hasDerivAt_T {y : ℝ} (h1 : -1 < y) (h2 : y < 1) : HasDerivAt T (1 / (1 - y ^ 2)) y := by
+  have a : HasDerivAt (fun y => log (1 + y)) (1 / (1 + y)) y := by
+    have := ((hasDerivAt_id y).const_add 1).log (by simp; linarith)
+    simpa using this
+  have b : HasDerivAt (fun y => log (1 - y)) (-1 / (1 - y)) y := by
+    have := ((hasDerivAt_id y).const_sub 1).log (by simp; linarith)
+    simpa [div_eq_mul_inv] using this
+  have := (a.sub b).div_const 2
+  convert this using 1
+  have : 1 + y ≠ 0 := by linarith
+  have : 1 - y ≠ 0 := by linarith
+  have : 1 - y ^ 2 ≠ 0 := by nlinarith
+  field_simp; ring
+
+open Real in
+lemma hasDerivAt_Gs (t : ℝ) : HasDerivAt Gs (16 * exp (-4 * t) * (1 - 2 * t)) t := by
+  have e : HasDerivAt (fun t => exp (-4 * t)) (exp (-4 * t) * (-4)) t := by
+    have := ((hasDerivAt_id t).const_mul (-4)).exp; simpa using this
+  have := ((e.const_mul 2).const_sub 2).add (((hasDerivAt_id t).const_mul 8).mul e)
+  convert this using 1
+  simp; ring
+
+open Real intervalIntegral in
+/-- `∫₀^ε psi_k = Gs(k T(ε))/k`: the comparison term integrates exactly. -/
+theorem integral_psi {k ε : ℝ} (hk : 0 < k) (hε0 : 0 ≤ ε) (hε1 : ε < 1) :
+    ∫ y in (0:ℝ)..ε, psi k y = Gs (k * T ε) / k := by
+  have hT0 : T 0 = 0 := by simp [T]
+  have hG0 : Gs 0 = 0 := by simp [Gs]
+  have hderiv : ∀ y ∈ Set.uIcc 0 ε, HasDerivAt (fun y => Gs (k * T y) / k) (psi k y) y := by
+    intro y hy
+    rw [Set.uIcc_of_le hε0] at hy
+    have h1 : -1 < y := by linarith [hy.1]
+    have h2 : y < 1 := by linarith [hy.2]
+    have := (((hasDerivAt_Gs (k * T y)).comp y ((hasDerivAt_T h1 h2).const_mul k))).div_const k
+    convert this using 1
+    have : 1 - y ^ 2 ≠ 0 := by nlinarith
+    simp only [psi]; field_simp
+  have hcont : ContinuousOn (psi k) (Set.uIcc 0 ε) := by
+    intro y hy
+    rw [Set.uIcc_of_le hε0] at hy
+    have h1 : 0 < 1 + y := by linarith [hy.1]
+    have h2 : 0 < 1 - y := by linarith [hy.2]
+    have h3 : 1 - y ^ 2 ≠ 0 := by nlinarith
+    apply ContinuousAt.continuousWithinAt
+    unfold psi T
+    fun_prop (disch := first | exact h1.ne' | exact h2.ne' | exact h3)
+  rw [integral_eq_sub_of_hasDerivAt hderiv (hcont.intervalIntegrable), hT0]
+  simp [hG0]
+
 end QOU.Observations.BetheLogSeries
