@@ -941,6 +941,7 @@ import QOU.Core.C1SeriesCoeffs
 import QOU.Core.CalculusDimensionObstruction
 import QOU.Core.CatalanConstantTermPeriodResidues
 import QOU.Core.CategoricalBraKet
+import QOU.Core.CategoricalDiracOddPair
 import QOU.Core.CategoricalDqSquared
 import QOU.Core.CategoricalDynamics
 import QOU.Core.CategoricalHamiltonianLegendre
