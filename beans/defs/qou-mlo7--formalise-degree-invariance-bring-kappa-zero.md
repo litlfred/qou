@@ -13,7 +13,7 @@ parent: qou-n2aa
 Fix bean for the named premise class `CentralExtension.Cech.Genus4.BringKappaZeroAgreesWithModel`
 in `QOU/Transcendental/BraidKnotOctonion/Genus4KappaZeroIsEuler.lean` (no instance).
 
-`kappaZeroModel_eq_euler` proves κ₀ = V − E + F = −6 for the tangent cocycle of the 19-vertex,
+`deg_chern_tangentCocycle_genus4` proves κ₀ = `kappaZeroModel` = V − E + F = −6 for the tangent cocycle of the 19-vertex,
 75-edge, 50-face genus-4 triangulation `Genus4.Surf`. This triangulation is not S₅-invariant (it has a
 single degree-18 vertex, and point stabilisers of Bring's S₅ action are cyclic), so it is not the
 natural triangulation of Bring's curve; nothing in Lean identifies the two surfaces.
