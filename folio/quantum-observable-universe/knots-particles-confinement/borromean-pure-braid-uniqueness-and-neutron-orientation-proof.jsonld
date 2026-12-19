@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-borromean-baryon"
   ],
   "leanRef": "qou:QOU.StandardModel.BorromeanPureBraidUniquenessAndNeutronOrientationN26.zero_linking_pure_len_six_iff",
+  "leanVerified": true,
   "text": "borromean-pure-braid-uniqueness-and-neutron-orientation-proof.md",
   "provenance": "authored"
 }

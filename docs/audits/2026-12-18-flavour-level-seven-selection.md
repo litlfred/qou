@@ -118,3 +118,23 @@ traces. `matrix-use-ratchet --check` and `base-ring-audit --check` are clean.
 Proved: the finite-group facts and the witness. Conditional: the selection theorem, on (P).
 Cited: Blichfeldt, Coxeter, ATLAS. No measured input. (P) is a named hypothesis, not an axiom
 change.
+
+## Follow-on (2026-12-19): the integer-spin part of `SU(2)_k` (branch `claude/flavour-even-part-level-five-2026-12-19`)
+
+`QOU/EightfoldWay/FlavourEvenPartLevel.lean` (sorry-free, standard axioms; reuses
+`KirillovOstrikADE.Fuses` and `confWeight`). Hypothesis (E): flavour is the integer-spin part of
+the level-`k` `U_q(sl₂)` / Temperley–Lieb category, with three simples.
+
+* Rank 3 ⇔ `k ∈ {4, 5}` (`evenLabels_card_eq_three_iff`).
+* The invertible simples of `C_k` are `L₀` and `L_k`, by the truncated Clebsch–Gordan rule
+  (`invertible_iff`). `L_k` has integer spin exactly when `k` is even.
+* So rank 3 with no nontrivial invertible simple ⇔ `k = 5` (`rank_three_no_invertible_iff`).
+  At `k = 4`, `L₄` is invertible: this is the pointed `ℤ/3` case, which is reducible.
+* At `k = 5` the conformal weights are `0, 2/7, 6/7` (`confWeight_level_five`,
+  `level_five_conductor`). The twists `1, ζ², ζ⁶`, multiplied by `ζ²`, are the `T` of #15614,
+  so the conductor is `k + 2 = 7` and the category is `SO(3)₅`.
+* Ising is excluded by (E): the integer-spin part of `C₂` has rank 2.
+
+(E) is a named hypothesis on the braid side. It replaces "no invertible object" and primitivity
+by "integer spin + three generations + no invertible simple", and the last condition is now a
+statement about the simple current `L_k` and the parity of `k`.

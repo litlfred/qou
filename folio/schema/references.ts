@@ -2023,6 +2023,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "chirvasitu-walton-wang2019" },
 
   // ── Colour vacuum ring (clause 4 of the flavoured universe) ───
+  { id: "acharya-narayanaswamy-1997" },
   { id: "dubois-violette2007-multilinear" },
   { id: "stephenson-zhang1997" },
   { id: "artin-tate-vandenbergh1991" },
@@ -4055,6 +4056,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kaad-senior2011" },
   // Ring-level Dirac operator (owner 2026-12-10, "fix categorical durac issues")
   { id: "kraehmer2004" },
+  { id: "heckenberger-schmudgen1997" },
+  { id: "heckenberger-schmudgen1998" },
   { id: "heckenberger-kolb2003" },
   { id: "kustermans-murphy-tuset2001" },
   { id: "lim2020" },
@@ -4383,6 +4386,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "susskind2010-sm-lectures" },
   { id: "zhang1998" },
   { id: "wess-zumino1991" },
+  { id: "vakil-foag2023" },
   { id: "hilbert1890" },
 ];
 
