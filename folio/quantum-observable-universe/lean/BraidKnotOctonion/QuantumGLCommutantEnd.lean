@@ -1,4 +1,5 @@
-import BraidKnotOctonion.QuantumGLCommutant
+import BraidKnotOctonion.QuantumGLHWBound
+import BraidKnotOctonion.QuantumGLDominance
 
 /-!
 # The `U_q(gl_d)` commutant of the Jimbo image, on operators
@@ -160,11 +161,43 @@ theorem uqGensCartan_subset (q qi : K) (m : ℕ) :
   · exact Or.inl h
   · exact Or.inr (Or.inl h)
 
+/-- `siteTerm` of the transpose, entrywise. -/
+theorem siteTerm_apply_swap {R : Type*} [CommRing R] {d n : ℕ} (X) (w : Fin d → R) (s : Fin n)
+    (a b : Fin n → Fin d) :
+    QuantumGL.siteTerm X w s a b = QuantumGL.siteTerm (fun x y => X y x) w s b a := by
+  show (if (∀ k, k ≠ s → a k = b k) then X (a s) (b s) * ∏ k ∈ Finset.Ioi s, w (b k) else 0)
+    = (if (∀ k, k ≠ s → b k = a k) then X (a s) (b s) * ∏ k ∈ Finset.Ioi s, w (a k) else 0)
+  by_cases h : ∀ k, k ≠ s → a k = b k
+  · have h' : ∀ k, k ≠ s → b k = a k := fun k hk => (h k hk).symm
+    rw [if_pos h', if_pos h]
+    congr 1
+    refine Finset.prod_congr rfl fun k hk => ?_
+    rw [h k (ne_of_gt (Finset.mem_Ioi.mp hk))]
+  · have h' : ¬ ∀ k, k ≠ s → b k = a k := fun h'' => h fun k hk => (h'' k hk).symm
+    rw [if_neg h', if_neg h]
+
+/-- **F1: `F_i = E_iᵀ`**, entrywise. -/
+theorem lowerOp_apply_swap {R : Type*} [CommRing R] {d n : ℕ} (q qi : R) (i j : Fin d)
+    (a b : Fin n → Fin d) :
+    QuantumGL.lowerOp (n := n) q qi i j a b = QuantumGL.raiseOp q qi i j b a := by
+  have hs : ∀ (X : _) (w : Fin d → R) (a b : Fin n → Fin d),
+      QuantumGL.siteOp (n := n) X w a b = ∑ s, QuantumGL.siteTerm X w s a b := by
+    intro X w a b
+    show (∑ s, QuantumGL.siteTerm X w s) a b = _
+    rw [Finset.sum_apply, Finset.sum_apply]
+  rw [QuantumGL.lowerOp, QuantumGL.raiseOp, hs, hs]
+  refine Finset.sum_congr rfl fun s _ => ?_
+  rw [siteTerm_apply_swap]
+  congr 2
+  funext x y
+  rw [QuantumGL.single_apply', QuantumGL.single_apply']
+  exact if_congr and_comm rfl rfl
+
 /-- `F_i` is the adjoint of `E_i` for the dot product. -/
 theorem dot_lowerEnd (q qi : K) {n : ℕ} (i j : Fin d) (u v : Tensor K d n) :
     u ⬝ᵥ lowerEnd q qi n i j v = raiseEnd q qi n i j u ⬝ᵥ v := by
   have hent : ∀ a b, QuantumGL.lowerOp (n := n) q qi i j a b = QuantumGL.raiseOp q qi i j b a :=
-    fun a b => congrFun (congrFun (QuantumGL.lowerOp_eq_transpose_raiseOp q qi i j) a) b
+    lowerOp_apply_swap q qi i j
   simp only [dotProduct, lowerEnd, raiseEnd, endOf_apply, hent, Finset.mul_sum, Finset.sum_mul]
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
@@ -213,6 +246,28 @@ section Generate
 
 variable {L : Type*} [CommRing L] {d : ℕ}
 
+/-- The potential `Σ_x x·μ(x)`, raised by one by every `E_i`. -/
+def potential (μ : Fin d → ℕ) : ℕ := ∑ x : Fin d, (x : ℕ) * μ x
+
+theorem potential_shift {i j : Fin d} (hij : (j : ℕ) = i + 1) {μ ν : Fin d → ℕ}
+    (h1 : ν j = μ j + 1) (h2 : ν i + 1 = μ i) (h3 : ∀ x, x ≠ i → x ≠ j → ν x = μ x) :
+    potential ν = potential μ + 1 := by
+  have hji : j ≠ i := fun e => by rw [e] at hij; omega
+  have key : ∀ x : Fin d, (x : ℕ) * ν x + (if x = i then (x : ℕ) else 0)
+      = (x : ℕ) * μ x + (if x = j then (x : ℕ) else 0) := by
+    intro x
+    by_cases hxi : x = i
+    · subst hxi; rw [if_pos rfl, if_neg (Ne.symm hji), ← h2]; ring
+    · by_cases hxj : x = j
+      · subst hxj; rw [if_neg hxi, if_pos rfl, h1]; ring
+      · rw [if_neg hxi, if_neg hxj, h3 x hxi hxj]
+  have hsum := Finset.sum_congr rfl fun x (_ : x ∈ Finset.univ) => key x
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_ite_eq',
+    Finset.sum_ite_eq'] at hsum
+  simp only [Finset.mem_univ, if_true] at hsum
+  unfold potential
+  omega
+
 theorem weightEnd_eq_zero_of_not_mem {m : ℕ} {μ : Fin d → ℕ}
     (hμ : μ ∉ QuantumGL.occWeights d m) : (weightEnd μ : Module.End L (Tensor L d (m + 1))) = 0 :=
   LinearMap.ext fun v => funext fun a => by
@@ -247,7 +302,7 @@ theorem exists_ne_zero_mem_hwSpaceOf (q qi : L) (m : ℕ) {W : Submodule L (Tens
     by_contra hne0
     have hmem := hproj μ v hvW hne0 hμ
     rw [hemp] at hmem; exact hmem
-  obtain ⟨μ, hμT, hmax⟩ := Set.exists_max_image T QuantumGL.potential hTfin hTne
+  obtain ⟨μ, hμT, hmax⟩ := Set.exists_max_image T potential hTfin hTne
   obtain ⟨-, v, hvW, hv0, hvμ⟩ := hμT
   refine ⟨μ, v, hvW, hv0, hvμ, fun i j hij => ?_⟩
   set u := raiseEnd q qi (m + 1) i j v with hu
@@ -257,7 +312,7 @@ theorem exists_ne_zero_mem_hwSpaceOf (q qi : L) (m : ℕ) {W : Submodule L (Tens
   by_cases hshift : ν j = μ j + 1 ∧ ν i + 1 = μ i ∧ ∀ x, x ≠ i → x ≠ j → ν x = μ x
   · by_contra hne0
     have := hmax ν (hproj ν u huW hne0 hν)
-    rw [QuantumGL.potential_shift hij hshift.1 hshift.2.1 hshift.2.2] at this
+    rw [potential_shift hij hshift.1 hshift.2.1 hshift.2.2] at this
     omega
   · rw [hu, ← hvμ, ← Module.End.mul_apply, ← Module.End.mul_apply,
       weightEnd_mul_raiseEnd_mul_weightEnd q qi hij hshift, LinearMap.zero_apply]

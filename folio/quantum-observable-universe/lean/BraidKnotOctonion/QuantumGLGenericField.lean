@@ -204,7 +204,14 @@ theorem weightProj_mem_adjoin_cartanAt {n : ℕ} (q : K) (hq : q ≠ 0)
 theorem cartan_eq_sum_weightProj (c : Fin d → K) (m : ℕ) :
     (cartan c : Matrix (Fin (m + 1) → Fin d) (Fin (m + 1) → Fin d) K)
       = ∑ μ ∈ occWeights d m, (∏ x, c x ^ μ x) • weightProj μ := by
-  conv_lhs => rw [← mul_one (cartan c), ← sum_weightProj (K := K) (d := d) m, Finset.mul_sum]
+  have hsum : ∑ μ ∈ occWeights d m, weightProj (R := K) (n := m + 1) μ = 1 := by
+    apply (QuantumGLRing.endOf K d (m + 1)).injective
+    rw [map_sum, map_one]
+    simp only [QuantumGLRing.endOf_weightProj]
+    refine LinearMap.ext fun v => ?_
+    rw [LinearMap.coeFn_sum, Finset.sum_apply, Module.End.one_apply]
+    exact (QuantumGLRing.eq_sum_weightEnd v).symm
+  conv_lhs => rw [← mul_one (cartan c), ← hsum, Finset.mul_sum]
   exact Finset.sum_congr rfl fun μ _ => cartan_mul_weightProj c μ
 
 /-- At generic `q` the family `gens` generates every element of `uqGensCartan`. -/
