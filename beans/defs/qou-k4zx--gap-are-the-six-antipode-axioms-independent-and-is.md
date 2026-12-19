@@ -1,6 +1,5 @@
 ---
 # qou-k4zx
-$schema: bean/1.0.0
 title: 'GAP: are the six antipode axioms independent, and is the braiding instance over-applied?'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-15T08:45:13Z
-updated_at: 2026-12-15T12:45:01Z
+updated_at: 2026-12-19T13:11:11Z
 parent: qou-6qbv
 ---
 
@@ -132,3 +131,11 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Re-measured: the block now has five antipode laws (S²=id dropped, qou-c64q). Point 1 (independence of the five) is still unmeasured on main; AntipodeIndependence.lean from batch PR #8316 is not on main. Point 2 (braiding instance) not re-measured.
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+
+## 2026-12-19 — point 1 progress (PR #15933, issue #15932)
+- Law 5 (λ∘S=λ) is INDEPENDENT: Lean countermodel `formLaw_not_derivable` (R², swap antipode, λ=x−y), sorry-free.
+- Law 3 (S(1)=1) derived from law 1 + invariance over a commutative ring, finite module (`unit_of_antiMul_of_invariant`, Orzech, ring-first).
+- On paper over finite modules: {1,4}⇒2, {1,4}⇒3, duals {2,3}⇒1,4. Not yet in Lean.
+- STILL OPEN (do not close): Lean for the paper derivations; independence of laws 1–4 in a general braided rigid category; point 2 (braiding over-application) untouched.
+- Audit: docs/audits/2026-12-19-antipode-five-law-independence.md
