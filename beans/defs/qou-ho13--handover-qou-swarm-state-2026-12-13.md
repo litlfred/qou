@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T14:37:42Z
+updated_at: 2026-12-19T14:53:37Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,7 +30,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-19T14:37:42Z
+- none pushed within 30 min as of 2026-12-19T14:53:37Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -61,7 +61,7 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-19T14:37:42Z from live section files._
+_Generated 2026-12-19T14:53:37Z from live section files._
 
 **Section: aether filtrations, global inverse problem** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX)) — from `section-aether-filtrations-inverse.md`
 - None for the owner. Both cards answered 23:34Z (admit; narrow statements).
@@ -385,7 +385,7 @@ Next: A3 slope test with the computed S values for n = 2..12; findings doc; 70-d
   - Work-around: proved the algebraic parts in Lean (BetheLogSeries.lean); the probes carry the 90-digit value.
   - Narrowed: ln k0(1S) = 2 + 4 ln 2 + sum_k (2/k - I_k), with I_k in closed form in Q(a) + Q(a) ln(2k/(k-1)), a = (k-1)/(k+1). Same shape as gamma. Agrees with the corrected so(4,2) integral to 32 digits. The constant 2 + 4 ln 2 is now derived. The same series holds for every nS, with a derived rational constant r_N = 2, 7, 13, 59/3, 161/6, 172/5, checked for n = 1..4 (commit 715536db8a). Open: justify the termwise interchange in Lean, and whether the sum is an exponential period. Possible shared Sturmian machinery with PR 15815 (polarizability 9/2).
 
-<!-- file:section-lean-backing-gists.md (modified 2026-12-19 13:40Z) -->
+<!-- file:section-lean-backing-gists.md (modified 2026-12-19 14:38Z) -->
 #### Section: Lean backing gaps and gist formalisation (19 beans, triage group E)
 
 Thread: [Close Lean backing gaps and formalise gists](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUoxFbqdoJDBKkmqxinKQMA)
@@ -426,6 +426,12 @@ Updated: 2026-12-19 09:00Z
 - 2026-12-19: qou-q40u part 1 (Todd/Â half-density) proved, local branch local-todd-hold commit e4dec5fd1; strangler clean; owner tapped "Open the PR" 11:49Z, opens after 15878 merges.
 - 2026-12-19 13:00Z: qou-lz3i part 1 (Kenyon Lemma 6.1 ring-first) proved, local branch local-kenyon commit 91a51f8909, patch in patches/kenyon-dirac-laplacian-91a51f8909.patch; strangler pending; PR card to follow.
 - 2026-12-19 13:45Z: qou-l6k7 proved (IdealizerNoetherLadder), local branch local-l6k7 commit 4aac05fdbb, strangler clean, patch in patches/; PR after 15878 merges. PR 15878 now also carries Todd/Â + Kenyon (pushed f5573c073d, owner tapped), CI green.
+
+#### 2026-12-19 14:40Z
+- PR 15878 (E_T, Todd/Â, Kenyon): green, clean, with the merge steward; not merged yet.
+- qou-l6k7 idealizer ladder: local commit 4aac05fdbb, patch in patches/; PR after 15878 merges.
+- qou-z3k1 items 4–5: local commit 8b47cab3e1 (strangelet rate = (q-1)^4/q^2, tanh docstring error fixed; borel_partial replaced by case lemmas), patch in patches/. Three checks clean. Asked owner whether to open the PR.
+- z3k1 items still open: LevelSufficiency (needs real Markov trace), mass-tower stratification (needs Frobenius integrals).
 
 <!-- file:section-lean-verify-helper.md (modified 2026-12-19 11:10Z) -->
 #### Lean verification helper (parallel to merge steward)
@@ -1060,3 +1066,4 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T14:01:30Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T14:21:34Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T14:37:42Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T14:53:37Z keeper: heartbeat (0 live peer(s) under qou-swrm).
