@@ -137,10 +137,10 @@ theorem derivFunctional_eq_zero_of_mem_sq (D : S →ₗ[R] S)
   · intro m hm n hn
     have hm' : LinearMap.mul' R S m = 0 := by
       have := (RingHom.mem_ker).mp hm
-      simpa using this
+      simpa [← Algebra.TensorProduct.lmul'_toLinearMap] using this
     have hn' : LinearMap.mul' R S n = 0 := by
       have := (RingHom.mem_ker).mp hn
-      simpa using this
+      simpa [← Algebra.TensorProduct.lmul'_toLinearMap] using this
     rw [derivFunctional_mul D hD, hm', hn']; ring
   · intro a b ha hb; rw [map_add, ha, hb, add_zero]
 
