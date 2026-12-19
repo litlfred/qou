@@ -17,11 +17,11 @@ import mpmath as mp
 ROOT = Path(__file__).resolve().parents[3]
 for p in ("computations/substrate", "computations", "tools/qou-substrate/python"):
     sys.path.insert(0, str(ROOT / p))
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 from qou_substrate.constants import MASS_RATIO_MU_E_STR  # noqa: E402
 
 mp.mp.dps = 30
-q0 = mp.mpf(Q_50_DIGIT_STR)
+q0 = Q_MP
 VOL41 = 2 * mp.clsin(2, mp.pi / 3)
 Z41 = mp.expjpi(mp.mpf(1) / 3)
 MU_E = mp.mpf(MASS_RATIO_MU_E_STR)   # comparison only

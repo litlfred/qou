@@ -21,12 +21,12 @@ from mpmath import mp, mpf, log, sqrt
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "computations" / "substrate"))
 sys.path.insert(0, str(ROOT / "computations"))
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 sys.path.insert(0, str(ROOT / "computations" / "qbeta"))
 import qbeta_e0  # noqa: E402
 
 mp.dps = 50
-q = mpf(Q_50_DIGIT_STR)
+q = Q_MP
 
 
 def qint(n):
