@@ -458,8 +458,8 @@ theorem partialFraction_int (N : ℤ[X]) (e m : ℕ) :
     rwa [degree_X_pow] at this
   · have := degree_modByMonic_lt (N * a) hC
     rwa [hCdeg] at this
-  · have h1 := modByMonic_add_div (N * a) hC
-    have h2 := modByMonic_add_div (N * b) hXe
+  · have h1 := modByMonic_add_div (N * a) ((X ^ 4 + 1) ^ m)
+    have h2 := modByMonic_add_div (N * b) (X ^ e)
     linear_combination (-N) * hab - (X ^ e) * h1 - ((X ^ 4 + 1) ^ m) * h2
 
 /-- **Item 1 of the residue decomposition.**  With `u` and `u⁴+1` units (inverses `ui`, `w`),
@@ -580,7 +580,7 @@ theorem habiro_expansion (N : ℤ[X]) :
 /-! ## The Habiro ring -/
 
 /-- The ideal `((q;q)_k)` of `ℤ[q]`. -/
-def pochIdeal (k : ℕ) : Ideal ℤ[X] := Ideal.span {poch k}
+noncomputable def pochIdeal (k : ℕ) : Ideal ℤ[X] := Ideal.span {poch k}
 
 theorem poch_succ (k : ℕ) : poch (k + 1) = poch k * (1 - X ^ (k + 1)) := by
   simp only [poch, pochFrom, Finset.prod_range_succ, zero_add]
@@ -591,7 +591,7 @@ theorem pochIdeal_succ_le (k : ℕ) : pochIdeal (k + 1) ≤ pochIdeal k := by
 
 /-- **The Habiro ring** `Ẑ[q] = lim_k ℤ[q]/((q;q)_k)`, as the compatible families in
 `∏_k ℤ[q]/((q;q)_k)`. -/
-def habiroRing : Subring ((k : ℕ) → ℤ[X] ⧸ pochIdeal k) where
+noncomputable def habiroRing : Subring ((k : ℕ) → ℤ[X] ⧸ pochIdeal k) where
   carrier := {f | ∀ k, Ideal.Quotient.factor (pochIdeal_succ_le k) (f (k + 1)) = f k}
   mul_mem' {a b} ha hb k := by simp [map_mul, ha k, hb k]
   one_mem' k := by simp
@@ -600,12 +600,12 @@ def habiroRing : Subring ((k : ℕ) → ℤ[X] ⧸ pochIdeal k) where
   neg_mem' {a} ha k := by simp [map_neg, ha k]
 
 /-- The Habiro ring as a type. -/
-abbrev Habiro := habiroRing
+noncomputable abbrev Habiro := habiroRing
 
 /-- `ℤ[q] → Ẑ[q]`. -/
 noncomputable def toHabiro : ℤ[X] →+* Habiro :=
   (Pi.ringHom fun k => Ideal.Quotient.mk (pochIdeal k)).codRestrict habiroRing
-    (fun p k => by simp [Ideal.Quotient.factor_mk])
+    (fun p k => Ideal.Quotient.factor_mk (pochIdeal_succ_le k) p)
 
 theorem toHabiro_apply (p : ℤ[X]) (k : ℕ) :
     (toHabiro p : (k : ℕ) → ℤ[X] ⧸ pochIdeal k) k = Ideal.Quotient.mk _ p := rfl

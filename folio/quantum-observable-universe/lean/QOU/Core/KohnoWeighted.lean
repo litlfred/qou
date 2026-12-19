@@ -136,7 +136,7 @@ theorem WP_of_commute_wproj {X : Module.End R (Vt R N)} (h : ∀ k, Commute (wpr
 theorem wdiag_eq_sum (f : ℕ → R) :
     wdiag (N := N) f = ∑ k ∈ Finset.range (N + 1), f k • wproj N k := by
   refine LinearMap.ext fun v => funext fun a => ?_
-  simp only [wdiag_apply, LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smul_apply,
+  simp only [wdiag_apply, FunLike.coe_sum, LinearMap.sum_apply, Finset.sum_apply, LinearMap.smul_apply,
     wproj_apply, Pi.smul_apply, smul_eq_mul, mul_ite, mul_zero]
   rw [Finset.sum_ite_eq (Finset.range (N + 1)) (cnt a) (fun k => f k * v a),
     if_pos (Finset.mem_range.mpr (Nat.lt_succ_of_le (cnt_le a)))]
@@ -209,7 +209,7 @@ theorem restr_comp_wproj_of_ne {j : ℕ} (h : j ≠ k) : restr (R := R) (N := N)
 /-- The weight projectors sum to the identity. -/
 theorem sum_wproj : ∑ k ∈ Finset.range (N + 1), wproj (R := R) N k = 1 := by
   refine LinearMap.ext fun v => funext fun a => ?_
-  simp only [LinearMap.coeFn_sum, Finset.sum_apply, wproj_apply, Module.End.one_apply]
+  simp only [FunLike.coe_sum, LinearMap.sum_apply, Finset.sum_apply, wproj_apply, Module.End.one_apply]
   rw [Finset.sum_ite_eq (Finset.range (N + 1)) (cnt a),
     if_pos (Finset.mem_range.mpr (Nat.lt_succ_of_le (cnt_le a)))]
 

@@ -100,7 +100,7 @@ theorem chi_nf_append_two (q : Rˣ) (w : List Bool) :
   norm_num
   have hq2 : ((q ^ (2 : ℤ) : Rˣ) : R) = (q : R) ^ 2 := by
     rw [show (2 : ℤ) = 1 + 1 by rfl, zpow_add, zpow_one, Units.val_mul, sq]
-  rw [hq2]
+  try rw [hq2]
   ring
 
 theorem nf_replicate_succ (q : Rˣ) (m : ℕ) :

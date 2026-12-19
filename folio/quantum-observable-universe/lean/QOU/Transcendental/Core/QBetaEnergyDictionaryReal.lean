@@ -26,8 +26,9 @@ theorem logPos_of_one_lt {q : ℝ} (hq : 1 < q) : 0 < Real.log q :=
 /-- Real-analytic specialization of `boltzmann_energyOf`. -/
 theorem boltzmann_energyOf_real {β y : ℝ} (hβ : β ≠ 0) (hy : 0 < y) :
     boltzmann β (energyOf β y) = y := by
-  simpa only [energyOf, energyOfWith_eq_div] using
-    boltzmann_energyOf (expMap := Real.exp) hβ.isUnit (Real.exp_log hy)
+  have h := boltzmann_energyOf (expMap := Real.exp) hβ.isUnit (Real.exp_log hy)
+  simp only [energyOfWith_eq_div] at h
+  exact h
 
 /-- Real-analytic specialization of `energyOf_unique`. -/
 theorem energyOf_unique_real {β y E : ℝ} (hβ : β ≠ 0) (_hy : 0 < y)
@@ -43,7 +44,8 @@ theorem energyOf_le_iff_real {β y₁ y₂ : ℝ} (hβ : 0 < β) (h1 : 0 < y₁)
 theorem partition_sum_eq_real {ι : Type*} (s : Finset ι) (β : ℝ) (hβ : β ≠ 0)
     (d y : ι → ℝ) (hy : ∀ i ∈ s, 0 < y i) :
     ∑ i ∈ s, d i * boltzmann β (energyOf β (y i)) = ∑ i ∈ s, d i * y i := by
-  simpa only [energyOf, energyOfWith_eq_div] using
-    partition_sum_eq (expMap := Real.exp) s β hβ.isUnit d y (fun i hi => Real.exp_log (hy i hi))
+  have h := partition_sum_eq (expMap := Real.exp) s β hβ.isUnit d y (fun i hi => Real.exp_log (hy i hi))
+  simp only [energyOfWith_eq_div] at h
+  exact h
 
 end QOU.Thermo

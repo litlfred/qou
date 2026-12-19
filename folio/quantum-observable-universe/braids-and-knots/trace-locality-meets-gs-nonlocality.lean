@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # `prop:trace-locality-meets-gs-non-locality` — Markov locality of single crossings

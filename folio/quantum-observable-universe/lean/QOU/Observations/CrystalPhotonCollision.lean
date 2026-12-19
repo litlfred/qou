@@ -351,7 +351,7 @@ theorem vertex_not_commute_translation :
     Fin.sum_univ_three, Matrix.vecMul, dotProduct, Matrix.sub_apply, Matrix.one_apply,
     Matrix.cons_val_two, Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.tail_cons,
     Matrix.head_cons] at this
-  exact absurd this (by decide)
+  all_goals exact absurd this (by decide)
 
 /-- **`prop:crystal-photon-collision-invariant`, parts 1–5.** Over a commutative
 ring with `q * qi = 1`:

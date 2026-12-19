@@ -2,6 +2,7 @@ import QOU.Transcendental.ExpSum.RowEquidistribution
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
+
 /-!
 # The boundary terms of a row
 
@@ -55,7 +56,9 @@ theorem full_row (Y R η κ s d p : ℝ) (H : ℕ) (A B : ℤ) (hR : 0 < R) (hY 
       rw [Set.uIcc_of_le hh.le] at ht
       have h1 := (hf (x + t) (hmem t ht).1).comp t ((hasDerivAt_id t).const_add x)
       have h2 := (hf (x - t) (hmem t ht).2).comp t ((hasDerivAt_id t).const_sub x)
-      convert h1.add h2 using 1; simp; ring
+      convert h1.add h2 using 1
+      all_goals try (funext xx; (try simp only [Pi.div_apply, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.mul_apply, id_eq, Function.comp_apply]) <;> ring)
+      (try simp); ring
     have hc3 : ContinuousOn (fun t => f' (x + t) - f' (x - t)) (Set.uIcc 0 h) := by
       rw [Set.uIcc_of_le hh.le]
       refine (f'c.comp (by fun_prop) fun t ht => (hmem t ht).1).sub
@@ -107,8 +110,9 @@ theorem full_row (Y R η κ s d p : ℝ) (H : ℕ) (A B : ℤ) (hR : 0 < R) (hY 
     · convert hs using 1; field_simp
     · have := ((hasDerivAt_id x).neg).div hs hS.ne'
       convert this using 1
+      all_goals try (funext xx; (try simp only [Pi.div_apply, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.mul_apply, id_eq, Function.comp_apply]) <;> ring)
       field_simp
-      simp only [Pi.neg_apply, id]
+      try simp only [Pi.neg_apply, id]
       linear_combination hSS
   have half_row : ∀ (Y R η κ s d x₀ : ℝ) (H N : ℕ) (hR : 0 < R) (hY : 0 < Y) (hYR : Y ≤ R) (hη : 0 < η) (hη1 : η ≤ 1) (hs : 0 < s) (hq : 1 ≤ d) (hx0 : 0 ≤ x₀) (hN : 0 < N) (hgood : (x₀ + d * (N : ℝ)) ^ 2 ≤ Y ^ 2 - η ^ 2 * R ^ 2), |∑ j ∈ range N, Real.sqrt (Y ^ 2 - (x₀ + d * j) ^ 2) / R * Pk 2 ((κ - Real.sqrt (Y ^ 2 - (x₀ + d * j) ^ 2)) / s)| ≤ 10 * 1 * (H + 1) * (1 / η ^ 3 * N * Real.sqrt (d ^ 2 / (s * R)) + 1 / Real.sqrt (d ^ 2 / (s * R))) + 2 * N * 1 / (π ^ 2 * (H + 1)) := by
     intro Y R η κ s d x₀ H N hR hY hYR hη hη1 hs hq hx0 hN hgood

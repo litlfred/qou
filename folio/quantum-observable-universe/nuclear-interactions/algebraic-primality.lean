@@ -1,5 +1,6 @@
 import Mathlib.Data.List.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.List
+import Mathlib.Algebra.NeZero
 
 /-!
 # `QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime`

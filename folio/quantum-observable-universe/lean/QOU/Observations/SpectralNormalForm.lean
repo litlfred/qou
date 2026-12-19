@@ -158,16 +158,16 @@ So the two fields are not inert decoration — they have a consequence that
 constrains `Ow` on a set the caller does not choose, and an instance cannot be
 manufactured by adjusting `Ow` freely. -/
 theorem Ow_normalises_on_ofReal [h : SpectralNormalForm K Γ] (r : ℝ) (hr : r ≠ 0) :
-    Ow (S := ℝ) (Γ := Γ) (ofReal r : K) = (0 : WithTop Γ) := by
-  have hne : (ofReal r : K) ≠ 0 := fun hz =>
+    Ow (S := ℝ) (Γ := Γ) (ofReal (K := K) r) = (0 : WithTop Γ) := by
+  have hne : (ofReal (K := K) r) ≠ 0 := fun hz =>
     hr ((map_eq_zero_iff _ (ofReal_strictMono (K := K)).injective).mp hz)
-  have hnotinf : ¬ IsInfinitesimal (ofReal r : K) := fun hinf =>
+  have hnotinf : ¬ IsInfinitesimal (ofReal (K := K) r) := fun hinf =>
     hr ((ofReal_isInfinitesimal_iff_eq_zero (K := K) r).mp hinf)
-  have hfin : IsFinite (ofReal r : K) := ofReal_isFinite r
+  have hfin : IsFinite (ofReal (K := K) r) := ofReal_isFinite r
   have h1 := (h.infinitesimal_iff_Ow_neg _ hne)
   have h3 := (h.not_finite_iff_Ow_pos _ hne)
-  have hlt : ¬ (Ow (S := ℝ) (Γ := Γ) (ofReal r : K) < (0 : WithTop Γ)) := fun hc => hnotinf (h1.mpr hc)
-  have hgt : ¬ ((0 : WithTop Γ) < Ow (S := ℝ) (Γ := Γ) (ofReal r : K)) := fun hc => (h3.mpr hc) hfin
+  have hlt : ¬ (Ow (S := ℝ) (Γ := Γ) (ofReal (K := K) r) < (0 : WithTop Γ)) := fun hc => hnotinf (h1.mpr hc)
+  have hgt : ¬ ((0 : WithTop Γ) < Ow (S := ℝ) (Γ := Γ) (ofReal (K := K) r)) := fun hc => (h3.mpr hc) hfin
   exact le_antisymm (not_lt.mp hgt) (not_lt.mp hlt)
 
 /-- **The two parts are about the same value at most one way.**

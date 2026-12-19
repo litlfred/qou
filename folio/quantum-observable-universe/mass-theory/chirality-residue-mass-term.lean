@@ -24,7 +24,7 @@ namespace QOU.WedderburnMass
 /-- Signed Young content of a partition `λ`: `c_λ = Σ_{(i,j) ∈ λ}(j − i)`. -/
 def signed_content (lam : List ℕ) : ℤ :=
   (List.range lam.length).foldl (fun acc i =>
-    let row_len := lam.get? i |>.getD 0
+    let row_len := lam[i]?.getD 0
     acc + (List.range row_len).foldl (fun a j =>
       a + (j : ℤ) - (i : ℤ)) 0) 0
 

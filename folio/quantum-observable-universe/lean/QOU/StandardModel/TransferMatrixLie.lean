@@ -56,6 +56,7 @@ unreachable from this session): V. F. R. Jones, *Baxterization*, Int. J. Mod. Ph
 set_option autoImplicit false
 
 namespace QOU.TransferMatrixLie
+open scoped commutatorElement
 
 /-! ## R1. The cube of the vertex is a commutator of pure-braid generators -/
 

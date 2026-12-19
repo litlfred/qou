@@ -198,13 +198,13 @@ theorem std_trace_braid_dependent :
   rw [hA, hB]
   intro h
   have eT : ∀ k : ℤ,
-      (LaurentPolynomial.T k : R_t) 2 = (if k = 2 then (1 : ℤ) else 0) := by
+      (LaurentPolynomial.T k : R_t).coeff 2 = (if k = 2 then (1 : ℤ) else 0) := by
     intro k
-    show (Finsupp.single k (1 : ℤ)) 2 = _
-    rw [Finsupp.single_apply]
-  have hcoef := congr_arg (fun f : R_t => f 2) h
-  dsimp only at hcoef
-  rw [Finsupp.sub_apply, Finsupp.add_apply] at hcoef
+    rw [LaurentPolynomial.T, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
+  have hcoef := congr_arg (fun f : R_t => f.coeff 2) h
+  try dsimp only at hcoef
+  rw [AddMonoidAlgebra.coeff_sub, AddMonoidAlgebra.coeff_add, Finsupp.sub_apply,
+    Finsupp.add_apply] at hcoef
   simp only [eT] at hcoef
   norm_num at hcoef
   -- Ref: [jones1987] https://doi.org/10.2307/1971403

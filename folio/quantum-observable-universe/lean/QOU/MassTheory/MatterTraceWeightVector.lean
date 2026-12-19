@@ -84,7 +84,7 @@ theorem matrix_element_zero_of_equal_traces [NoZeroDivisors R]
   rw [hp, hn] at hHoriz
   have h : ((q : R) ^ 2 - 1) * φp (Mp ψp) = 0 := by
     have := congrArg (fun x => (q : R) * x) hHoriz
-    simp only at this
+    try simp only at this
     linear_combination (-1 : R) * this + (φp (Mp ψp)) * q.mul_inv
   rcases mul_eq_zero.mp h with h1 | h1
   · exact absurd (sub_eq_zero.mp h1) hq2

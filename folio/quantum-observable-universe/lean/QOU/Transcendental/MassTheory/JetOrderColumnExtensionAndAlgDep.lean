@@ -69,7 +69,9 @@ theorem rank_eq_three_of_leading_minor_isUnit
     rw [← Finset.sum_subset hsub]
     · rw [Finset.sum_map]
       refine Finset.sum_congr rfl fun k _ => ?_
-      simp [emb, padThreeToFin]
+      simp only [padThreeToFin]
+      rw [dif_pos (show ((emb k : Fin N) : ℕ) < 3 from k.isLt)]
+      rfl
     · intro j _ hj_not
       have hj_ge : ¬ j.val < 3 := by
         intro hj_lt
@@ -280,9 +282,9 @@ theorem rational_functions_in_one_param_not_algebraicIndependent
         exact hc_ne (funext hall)
       obtain ⟨ij₀, hij₀⟩ := hex_ij
       intro hP0
-      have hc0 := congrArg (MvPolynomial.coeff (expOf ij₀)) hP0
+      have hc0 := congrArg (fun Q => AddMonoidAlgebra.coeff Q (expOf ij₀)) hP0
       simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial,
-        MvPolynomial.coeff_zero] at hc0
+        MvPolynomial.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at hc0
       rw [Finset.sum_eq_single ij₀] at hc0
       · simp at hc0; exact hij₀ hc0
       · intro ij _ hij_ne

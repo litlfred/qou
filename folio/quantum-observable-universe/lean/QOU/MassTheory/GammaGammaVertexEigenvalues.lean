@@ -47,7 +47,7 @@ variable {R : Type*} [CommRing R]
 
 /-- `Ring.inverse a = b` from `a * b = 1`. -/
 lemma inverse_eq_of_mul_eq_one {a b : R} (h : a * b = 1) : Ring.inverse a = b := by
-  simpa using Ring.inverse_unit (Units.mkOfMulEqOne a b h)
+  exact Ring.inverse_unit (Units.mkOfMulEqOne a b h)
 
 /-- `h = q − q⁻¹`. -/
 def hq (q : Rˣ) : R := QStep.stepTwo (q : R) ((q⁻¹ : Rˣ) : R)

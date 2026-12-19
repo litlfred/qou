@@ -78,7 +78,7 @@ open LaurentPolynomial
     `R_q = ℤ[q, q⁻¹] = AddMonoidAlgebra ℤ ℤ`, so a ring map to `ℝ` is exactly a
     monoid map `Multiplicative ℤ →* ℝ`, i.e. a choice of unit. -/
 noncomputable def evalAt (q0 : ℝˣ) : GroundRing.R_q →+* ℝ :=
-  (AddMonoidAlgebra.lift ℤ ℤ ℝ ((Units.coeHom ℝ).comp (zpowersHom ℝˣ q0))).toRingHom
+  (AddMonoidAlgebra.lift ℤ ℝ ℤ ((Units.coeHom ℝ).comp (zpowersHom ℝˣ q0))).toRingHom
 
 /-- `ι` substitutes `q₀` for the indeterminate: `T n ↦ q₀ ^ n`.
 

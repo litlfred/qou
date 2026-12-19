@@ -1,5 +1,5 @@
 import Mathlib.Tactic
-import Mathlib.Combinatorics.Enumerative.Catalan
+import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 import QOU.BraidsAndKnots.FibreRankGrowth
 
 /-!

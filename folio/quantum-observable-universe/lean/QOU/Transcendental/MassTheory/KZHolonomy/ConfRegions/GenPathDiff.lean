@@ -24,7 +24,7 @@ variable {m : ℕ}
 
 lemma genPath_diff (j : Fin m) (t : ℝ) :
     genPath j t j.castSucc - genPath j t j.succ = -eArc t := by
-  have hne : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ j).ne
+  have hne : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ (i := j)).ne
   simp only [genPath, if_neg hne.symm, if_true]; ring
 
 

@@ -299,7 +299,7 @@ theorem placed_tet_tiling {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D
   haveI := hpre
   haveI := hne
   have hUo : IsOpen (upperHalf : Set (Fin 3 → ℝ)) := isOpen_lt continuous_const (continuous_apply 2)
-  haveI : LocPathConnectedSpace ↥(upperHalf : Set (Fin 3 → ℝ)) := hUo.locPathConnectedSpace
+  haveI : LocallyPathConnectedSpace ↥(upperHalf : Set (Fin 3 → ℝ)) := hUo.locPathConnectedSpace
   have hconv : Convex ℝ (upperHalf : Set (Fin 3 → ℝ)) := by
     intro p hp q hq a b ha hb hab
     show 0 < (a • p + b • q) 2

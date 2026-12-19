@@ -31,6 +31,11 @@ namespace QOU.KZ.KZCorner
 open Set Filter Topology QOU.KZ.FuchsianFormal QOU.KZ.KZComplex QOU.KZ.KZHalfMonodromy
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
 
+/-- Lean v4.35 port: `NormedSpace.exp` now needs a `ℚ`-algebra structure; restrict scalars
+from `ℂ` (as in `KZComplex`). -/
+noncomputable local instance (priority := 10) normedAlgebraRatOfC2 : NormedAlgebra ℚ R :=
+  NormedAlgebra.restrictScalars ℚ ℂ R
+
 theorem cpowA_mul_cpowA_neg (X : R) (z : ℂ) : cpowA X z * cpowA (-X) z = 1 := by
   unfold cpowA
   rw [← NormedSpace.exp_add_of_commute (((Commute.refl X).neg_right.smul_left _).smul_right _),
@@ -60,7 +65,7 @@ theorem hasDerivAt_comp_ofReal {e : ℂ → R} {e' : R} {t : ℝ} (h : HasDerivA
     HasDerivAt (fun s : ℝ => e s) e' t := by
   have := (h.hasFDerivAt.restrictScalars ℝ).comp_hasDerivAt t
     (Complex.ofRealCLM.hasDerivAt (x := t))
-  simpa using this
+  simpa [Function.comp_def] using this
 
 theorem ofReal_mem_ball {t ε : ℝ} (ht : 0 < t) (htε : t < ε) :
     (t : ℂ) ∈ Metric.ball (0 : ℂ) ε := by

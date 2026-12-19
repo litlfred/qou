@@ -82,7 +82,11 @@ theorem orth_pair_eq_leftMul_std {p₁ p₂ : BringCone R} (hp₁ : Quaternion.n
   have hps := mul_star_self_of_normSq hp₁
   refine ⟨mul_one _, ?_⟩
   have hw : orthW (star p₁ * p₂).imJ (star p₁ * p₂).imK = star p₁ * p₂ := by
-    ext <;> simp [orthW, hre, hi]
+    ext
+    · exact hre.symm
+    · exact hi.symm
+    · rfl
+    · rfl
   rw [hw, ← mul_assoc, hps, one_mul]
 
 end QOU.Tetraplectic

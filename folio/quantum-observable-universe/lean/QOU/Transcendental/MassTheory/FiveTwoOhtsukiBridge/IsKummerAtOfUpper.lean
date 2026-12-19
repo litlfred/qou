@@ -41,7 +41,7 @@ theorem isKummerAt_of_upper {Li₂ : ℂ → ℂ} {z : ℂ} (hz : z.im ≠ 0)
     (hconj : ∀ w : ℂ, w.im ≠ 0 → Li₂ ((starRingEnd ℂ) w) = (starRingEnd ℂ) (Li₂ w))
     (hupper : ∀ w : ℂ, 0 < w.im → IsKummerAt Li₂ w) :
     IsKummerAt Li₂ z := by
-  rcases hz.lt_or_lt with hlt | hgt
+  rcases hz.lt_or_gt with hlt | hgt
   · refine isKummerAt_of_conj hz (hconj z hz) (hupper _ ?_)
     simpa using hlt
   · exact hupper z hgt

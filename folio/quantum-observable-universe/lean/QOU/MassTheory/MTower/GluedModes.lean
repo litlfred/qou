@@ -47,11 +47,11 @@ theorem blockDiag_inv (n : ℕ) (X : Matrix ι ι K) (hX : IsUnit X.det) :
 theorem rowY_blockDiag_colOnes (n : ℕ) (Y Z : Matrix ι ι K) :
     rowY n Y * blockDiagonal (fun _ : Fin n => Z) * colOnes n = (n : K) • (Y * Z) := by
   ext i j
-  simp only [mul_apply, rowY, colOnes, blockDiagonal_apply, Fintype.sum_prod_type, smul_apply,
+  simp only [mul_apply, rowY, colOnes, blockDiagonal_apply, Fintype.sum_prod_type, smul_apply (A := _),
     smul_eq_mul]
   simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
   rw [Finset.sum_comm]
-  simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_apply]
 
 /-- **Block Sylvester identity.** `det(blockDiag X − (𝟙 ⊗ I)(𝟙ᵀ ⊗ Y)) = (det X)^{n} ·
 det(1 − n Y X⁻¹)`, and so `= (det X)^{n−1} det(X − n Y)` for `n ≥ 1`. -/

@@ -68,7 +68,9 @@ theorem fibreValue_pulledBack {ι : Type*} (s : Finset ι) (c : ι → R) (α β
     (hα : ∀ i ∈ s, AnnihilatesFibre (α i)) (f cR ℓ₁ ℓ₂ : R) :
     fibreValue (∑ i ∈ s, c i • vecMulVec (α i) (β i) + f • feffermanGram cR ℓ₁ ℓ₂) = 0 := by
   rw [fibreValue_eq]
-  simp only [add_apply, smul_apply, Matrix.sum_apply, smul_eq_mul]
+  simp only [add_apply (A := _), Matrix.sum_apply,
+    (smul_apply : ∀ (r : R) (A : Matrix (Fin 4) (Fin 4) R) i j, (r • A) i j = r • A i j),
+    smul_eq_mul]
   have h1 : ∀ i ∈ s, c i * vecMulVec (α i) (β i) 1 1 = 0 := by
     intro i hi
     have := hα i hi

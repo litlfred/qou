@@ -1,6 +1,9 @@
 import QOU.Transcendental.BraidKnotOctonion.CechCofinalCover
 import QOU.Core.Cech.TetrahedronNerve
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The degree of Čech `H²` on a four-set cover (nerve of the tetrahedron boundary)
 

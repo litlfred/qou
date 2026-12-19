@@ -124,9 +124,11 @@ def signedPow {R : Type*} [CommRing R] (q qi : R) (k : ℤ) : R :=
 /-- Generic `[CommRing R]` additive evaluation `ℤ[u, u⁻¹] →+ R` sending `u^e ↦ signedPow q qi ((-e)/2)`. -/
 noncomputable def evalHalfEvenLaurentRingHom {R : Type*} [CommRing R] (q qi : R) :
     JonesLaurent →+ R where
-  toFun p := p.sum (fun e c => (c : R) * signedPow q qi ((-e) / 2))
+  toFun p := p.coeff.sum (fun e c => (c : R) * signedPow q qi ((-e) / 2))
   map_zero' := Finsupp.sum_zero_index
-  map_add' _ _ := Finsupp.sum_add_index' (fun _ => by simp) (fun _ _ _ => by push_cast; ring)
+  map_add' a b := by
+    rw [AddMonoidAlgebra.coeff_add]
+    exact Finsupp.sum_add_index' (fun _ => by simp) (fun _ _ _ => by push_cast; ring)
 
 theorem eval_half_even_laurent_ring_t {R : Type*} [CommRing R] (q qi : R) (n : ℤ) :
     evalHalfEvenLaurentRingHom q qi (LaurentPolynomial.T n) = signedPow q qi ((-n) / 2) := by
@@ -142,9 +144,11 @@ noncomputable def jonesAtRing {R : Type*} [CommRing R] (β : BraidWord) (q qi : 
 /-- Additive evaluation homomorphism `ℤ[u, u⁻¹] →+ ℝ` sending `u^e ↦ q ^ ((-e) / 2)`
 via algebraic integer powers (`zpow`; zero `Real.sqrt` / `Real.rpow`). -/
 noncomputable def evalHalfEvenLaurentHom (q : ℝ) : JonesLaurent →+ ℝ where
-  toFun p := p.sum (fun e c => (c : ℝ) * q ^ ((-e) / 2))
+  toFun p := p.coeff.sum (fun e c => (c : ℝ) * q ^ ((-e) / 2))
   map_zero' := Finsupp.sum_zero_index
-  map_add' _ _ := Finsupp.sum_add_index' (fun _ => by simp) (fun _ _ _ => by push_cast; ring)
+  map_add' a b := by
+    rw [AddMonoidAlgebra.coeff_add]
+    exact Finsupp.sum_add_index' (fun _ => by simp) (fun _ _ _ => by push_cast; ring)
 
 theorem eval_half_even_laurent_t (n : ℤ) (q : ℝ) :
     evalHalfEvenLaurentHom q (LaurentPolynomial.T n) = q ^ ((-n) / 2) := by

@@ -55,7 +55,7 @@ section Braided
 variable {C : Type*} [Category C] [MonoidalCategory C] [BraidedCategory C]
 
 /-- The full twist on two parallel strands of `X`: the double braiding. -/
-def fullTwist (X : C) : End (X ⊗ X) := (β_ X X).hom ≫ (β_ X X).hom
+def fullTwist (X : C) : End (X ⊗ X) := End.of ((β_ X X).hom ≫ (β_ X X).hom)
 
 /-- The carrier of framing `f`: `f` full twists, the `(2, 2f)` cable of the
     unknot. Its closure is `T(2, 2f)`. -/

@@ -54,9 +54,8 @@ theorem psd_trace_nonneg (M : Matrix n n ℝ) (h : M.PosSemidef) : 0 ≤ M.trace
 theorem trace_not_psd :
     0 < (diagonal ![(5 : ℝ), 5, -1]).trace ∧ ¬ (diagonal ![(5 : ℝ), 5, -1]).PosSemidef := by
   refine ⟨by simp [trace, Fin.sum_univ_three]; norm_num, fun h => ?_⟩
-  have := h.2 (Pi.single 2 1)
-  simp [dotProduct, Pi.single_apply, mulVec, diagonal] at this
-  linarith
+  have := h.2 (Finsupp.single 2 1)
+  simp [Finsupp.sum_single_index, diagonal] at this <;> linarith
 
 /-- **On a scalar (central) block the three conditions agree.** -/
 theorem central_iff (d : ℕ) (hd : 1 ≤ d) (c : ℝ) :

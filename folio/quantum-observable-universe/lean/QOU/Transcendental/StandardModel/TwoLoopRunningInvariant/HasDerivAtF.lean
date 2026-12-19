@@ -29,6 +29,7 @@ theorem hasDerivAt_F (b0 b1 u : ℝ) (hb0 : b0 ≠ 0) (hw : 0 < b0 * u + b1) :
     simpa using hlin.log hw'
   have h3 := h1.sub (h2.const_mul (b1 / b0 ^ 2))
   convert h3 using 1
+  all_goals try (funext xx; (try simp only [Pi.div_apply, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.mul_apply, id_eq, Function.comp_apply, F]) <;> ring)
   field_simp
   ring
 

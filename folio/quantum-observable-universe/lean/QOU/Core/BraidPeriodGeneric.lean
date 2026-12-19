@@ -1,4 +1,5 @@
 import MathlibExt.BraidPeriodConjecture
+import Mathlib.Algebra.MvPolynomial.CommRing
 
 /-!
 # The braid period conjecture over an arbitrary `ℚ`-algebra
@@ -41,7 +42,8 @@ theorem aeval_z {w : List ℕ} (h1 : ev [] = 1) (hw : Admissible w) :
     aeval (wordVal ev) (z w) = ev w := by
   by_cases hne : w = []
   · subst hne; simp [z, h1]
-  · simp [z, hw, hne, wordVal]
+  · simp [z, hw, hne, wordVal, aeval_X]
+    exact aeval_X _ _
 
 theorem aeval_zSum (h1 : ev [] = 1) {ws : List (List ℕ)} (h : ∀ w ∈ ws, Admissible w) :
     aeval (wordVal ev) (zSum ws) = (ws.map ev).sum := by
@@ -102,13 +104,13 @@ theorem bpc_zeta_odd_div_zeta_two_pow (h1 : ev [] = 1)
   have hP0 : aeval (fun i : ℕ => ev (zagierGen i)) P = 0 := by
     simp [hP, zagierGen, hq, Algebra.smul_def]
   have hPz : P = 0 := hai (by rw [hP0, map_zero])
-  have hc := congrArg (coeff (Finsupp.single (n + 1) 1)) hPz
+  have hc := congrArg (fun P : MvPolynomial ℕ ℚ => P.coeff (Finsupp.single (n + 1) 1)) hPz
   rw [hP, coeff_sub, coeff_C_mul, X_pow_eq_monomial, coeff_monomial, coeff_X] at hc
-  rw [if_neg (by
+  have hne : Finsupp.single 0 j ≠ Finsupp.single (n + 1) 1 := by
     intro he
     have := congrArg (fun f : ℕ →₀ ℕ => f (n + 1)) he
-    simp at this)] at hc
-  simp at hc
+    simp at this
+  simp [hne, hne.symm] at hc
 
 /-- **BPC ⇒ `ev [2n+3] / p^(2j)` is not rational** when `ev [2] = p² / 6`
 (at `ℝ`, `p = π`). Stated without division: `ev [2n+3] ≠ q · p^(2j)`. -/

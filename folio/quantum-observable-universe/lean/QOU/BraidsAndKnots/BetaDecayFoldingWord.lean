@@ -252,7 +252,9 @@ theorem ruleQFold_zero : ruleQFold 0 = [] := rfl
 theorem traced_vertexChain (Traced : FoldingWord → Prop) [FoldSlotShift Traced] (l : List ℕ) :
     Traced (vertexChain l) := by
   induction l using List.reverseRecOn with
-  | nil => simpa [ruleQFold_zero] using FoldSlotShift.single_strip (Traced := Traced) 0
+  | nil =>
+    have h0 : vertexChain [] = ruleQFold (2 * 0) := rfl
+    rw [h0]; exact FoldSlotShift.single_strip (Traced := Traced) 0
   | append_singleton l i ih =>
     rw [vertexChain_append]
     exact FoldSlotShift.shift_vertex _ i ih ⟨l.length, by rw [vertexChain_length]; ring⟩

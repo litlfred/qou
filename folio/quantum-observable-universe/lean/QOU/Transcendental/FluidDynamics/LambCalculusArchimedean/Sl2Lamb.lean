@@ -38,8 +38,8 @@ noncomputable def coord : LambCalculus SField (Fin 3 → SField) where
   lamb u hu := by
     ext i x y z
     fin_cases i
-    · simpa [LambCalculus.crossLin_apply] using lamb₁ (toV u) hu x y z
-    · simpa [LambCalculus.crossLin_apply] using lamb₂ (toV u) hu x y z
-    · simpa [LambCalculus.crossLin_apply] using lamb₃ (toV u) hu x y z
+    · simpa [LambCalculus.crossLin_apply, toV] using lamb₁ (toV u) hu x y z
+    · simpa [LambCalculus.crossLin_apply, toV] using lamb₂ (toV u) hu x y z
+    · simpa [LambCalculus.crossLin_apply, toV] using lamb₃ (toV u) hu x y z
 
 end QOU.FluidDynamics.LambCalculusArchimedean

@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.Data.Nat.Choose.Central
 import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The theta functional equation in the Legendre variable: the formal part
@@ -50,7 +51,7 @@ theorem legendreRec (n : ℕ) :
   have h' : ((n + 1 : ℤ)) * ((n + 1).centralBinom : ℤ) = 2 * (2 * n + 1) * n.centralBinom := by
     exact_mod_cast h
   have := congrArg (· ^ 2) h'
-  simp only at this
+  try simp only at this
   linear_combination this
 
 /-- **Picard–Fuchs.** `μ(1 − 16μ) F″ + (1 − 32μ) F′ − 4F = 0` for `F = Σ C(2n,n)² μⁿ`, written
@@ -62,16 +63,19 @@ theorem picardFuchs_thetaSq :
   ext n
   have c : ∀ k, coeff k thetaSq = ((k.centralBinom : ℤ)) ^ 2 := fun k => coeff_mk _ _
   have hR := legendreRec n
+  -- Lean v4.35 port: `derivativeFun` is now (deprecated) `derivative.toFun`.
+  have hd : ∀ f : PowerSeries ℤ, derivativeFun f = (PowerSeries.derivative (R := ℤ)) f := fun _ => rfl
+  simp only [hd]
   rcases n with _ | _ | m
-  · simp only [map_sub, map_add, coeff_C_mul, coeff_zero_X_mul, coeff_derivativeFun, c,
+  · simp only [map_sub, map_add, coeff_C_mul, coeff_zero_X_mul, coeff_derivative, c,
       map_zero]
     push_cast at hR ⊢
     linear_combination hR
   · simp only [map_sub, map_add, coeff_C_mul, coeff_succ_X_mul, coeff_zero_X_mul,
-      coeff_derivativeFun, c, map_zero]
+      coeff_derivative, c, map_zero]
     push_cast at hR ⊢
     linear_combination hR
-  · simp only [map_sub, map_add, coeff_C_mul, coeff_succ_X_mul, coeff_derivativeFun, c,
+  · simp only [map_sub, map_add, coeff_C_mul, coeff_succ_X_mul, coeff_derivative, c,
       map_zero]
     push_cast at hR ⊢
     linear_combination hR

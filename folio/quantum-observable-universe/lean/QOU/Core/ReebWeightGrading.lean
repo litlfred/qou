@@ -1,4 +1,5 @@
 import Mathlib.RingTheory.GradedAlgebra.Basic
+import Mathlib.Tactic.NoncommRing
 
 /-!
 # QOU.Core.ReebWeightGrading

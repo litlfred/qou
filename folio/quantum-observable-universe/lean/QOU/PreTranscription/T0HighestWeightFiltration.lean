@@ -64,7 +64,7 @@ def weight {A : Type*} [AddCommGroup A] (lam : A) (α : Fin r → A) (m : Fin r 
 theorem weight_lower {A : Type*} [AddCommGroup A] (lam : A) (α : Fin r → A) (m : Fin r → ℕ)
     (i : Fin r) : weight lam α (lower m i) = weight lam α m - α i := by
   have h : ∑ x, (lower m i x) • α x = ∑ x, m x • α x + α i := by
-    simp [lower, add_nsmul, Finset.sum_add_distrib, Pi.single_apply, ite_smul]
+    simp [lower, add_nsmul, Finset.sum_add_distrib, Pi.single_apply, ite_smul, one_smul, one_nsmul]
   unfold weight
   rw [h]
   abel

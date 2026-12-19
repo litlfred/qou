@@ -268,7 +268,7 @@ noncomputable def murphyLagrangePoly {ι : Type*} [Fintype ι] [DecidableEq ι]
     Polynomial.C ((a i - a j)⁻¹) * (Polynomial.X - Polynomial.C (a j))
 
 /-- Semisimple univariate spectral quotient algebra `K[X] ⧸ Ideal.span {∏_j (X - C a_j)}`. -/
-abbrev MurphySpectrumQuot {ι : Type*} [Fintype ι] (a : ι → K) :=
+noncomputable abbrev MurphySpectrumQuot {ι : Type*} [Fintype ι] (a : ι → K) :=
   Polynomial K ⧸ Ideal.span ({murphyNodalPoly a} : Set (Polynomial K))
 
 /-- Canonical `K`-algebra quotient projection `K[X] →ₐ[K] MurphySpectrumQuot a`. -/

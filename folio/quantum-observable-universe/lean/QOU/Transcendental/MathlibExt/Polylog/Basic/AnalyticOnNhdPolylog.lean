@@ -27,7 +27,7 @@ open Complex
 
 /-- `Li_s` is analytic on the open unit disc. -/
 theorem analyticOnNhd_polylog (s : ℕ) :
-    AnalyticOnNhd ℂ (polylog s) (EMetric.ball (0 : ℂ) 1) :=
+    AnalyticOnNhd ℂ (polylog s) (Metric.eball (0 : ℂ) 1) :=
   (hasFPowerSeriesOnBall_polylog s).analyticOnNhd
 
 end Polylog

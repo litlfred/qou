@@ -6,6 +6,9 @@ import QOU.Transcendental.BraidKnotOctonion.LinkingWellDefinedReal
 import BraidKnotOctonion.Topology.PL.HopfLink
 import QOU.Core.CutLimit
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!

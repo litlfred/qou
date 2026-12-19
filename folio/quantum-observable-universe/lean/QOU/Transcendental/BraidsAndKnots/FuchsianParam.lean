@@ -382,7 +382,7 @@ theorem hpar_sub_one_le (hC : 0 ≤ C) (hρ : 0 ≤ ρ) (hr : 0 < r) (hθ : r * 
   have hg : HasSum (fun k : ℕ => D * q ^ (k + 1)) (D * q / (1 - q)) := by
     have := (hasSum_geometric_of_lt_one hq0 hq1).mul_left (D * q)
     convert this using 1
-    funext k; ring
+    all_goals first | (funext k; ring) | ring
   refine tsum_of_norm_bounded hg fun k => ?_
   have hrk : 0 < r ^ (k + 1) := pow_pos hr _
   calc ‖ε ^ (k + 1) • coeff E hE M (k + 1) s‖

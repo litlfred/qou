@@ -56,7 +56,8 @@ theorem concave_hermite_hadamard {g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
             HasDerivAt (fun t : ℝ => c₀ * t + (c₁ / 2) * t ^ 2) (c₀ + c₁ * x) x := fun x _ => by
           convert ((hasDerivAt_id x).const_mul c₀).add
             ((hasDerivAt_pow 2 x).const_mul (c₁ / 2)) using 1
-          ring
+          · funext t; simp only [id, Pi.add_apply]; try ring
+          · norm_num <;> ring
         rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd hlin_int]
         dsimp [c₀, c₁]; field_simp; ring
       linarith

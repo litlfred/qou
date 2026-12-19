@@ -46,7 +46,7 @@ trace of `ρ β`.  For the braid group acting on `V^{⊗n}` this is Alexander's 
 drawn with nested cups and caps. -/
 noncomputable def braidClosure {G : Type w} [Group G] {Y : C} (ρ : G →* Aut Y) (β : G) :
     𝟙_ C ⟶ 𝟙_ C :=
-  qTrRight (ρ β).hom
+  qTrRight (ρ β).asIso.hom
 
 /-- **Markov I**: the closure is a class function. -/
 theorem braidClosure_conj {G : Type w} [Group G] {Y : C} (ρ : G →* Aut Y) (g β : G) :
@@ -54,7 +54,7 @@ theorem braidClosure_conj {G : Type w} [Group G] {Y : C} (ρ : G →* Aut Y) (g 
   unfold braidClosure
   rw [map_mul, map_mul, map_inv]
   simp only [Aut.Aut_mul_def, Aut.Aut_inv_def, Iso.trans_hom, Iso.symm_hom]
-  exact qTrRight_conj ((ρ g).symm) (ρ β).hom
+  exact qTrRight_conj ((ρ g).asIso.symm) (ρ β).asIso.hom
 
 /-- The **right partial trace** over the last tensor factor `V`. -/
 noncomputable def ptrRight {Y V : C} (g : Y ⊗ V ⟶ Y ⊗ V) : Y ⟶ Y :=

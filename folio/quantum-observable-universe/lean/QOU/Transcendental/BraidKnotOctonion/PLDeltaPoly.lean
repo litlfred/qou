@@ -122,7 +122,8 @@ lemma exists_basis_of_linearIndepOn {s : Set E} (hs : LinearIndepOn ℝ id s) :
   let e := Finite.equivFin (hs.extend (subset_univ s))
   refine ⟨Fin (Nat.card (hs.extend (subset_univ s))), inferInstance, B0.reindex e,
     fun x hx => ⟨e ⟨x, Basis.subset_extend hs hx⟩, ?_⟩⟩
-  simp [B0, Basis.reindex_apply, Basis.coe_extend]
+  simp only [B0, Basis.reindex_apply, Equiv.symm_apply_apply]
+  rw [Basis.coe_extend]
 
 /-- **A polyhedral body inside the ball hull of the Δ-triangle**. -/
 theorem exists_polyBody {a b c wa wb : E} {R' : Set E}
@@ -202,7 +203,7 @@ theorem exists_polyBody {a b c wa wb : E} {R' : Set E}
       have : (1 - -1 / γ) • u + (-1 / γ) • (γ • u + u) = (1 + -1 / γ * γ) • u := by module
       rw [this, div_mul_cancel₀ _ hγ0.ne]
       simp
-    obtain ⟨κ, _, B, hB⟩ := exists_basis_of_linearIndepOn (LinearIndepOn.id_singleton ℝ hu0)
+    obtain ⟨κ, _, B, hB⟩ := exists_basis_of_linearIndepOn (LinearIndepOn.singleton (R := ℝ) (v := id) hu0)
     obtain ⟨iu, hiu⟩ := hB u (mem_singleton u)
     set sp : κ → ℝ := fun k => if k = iu then 1 else δ (B k) with hsp
     have hpos : ∀ k, 0 < sp k := fun k => by

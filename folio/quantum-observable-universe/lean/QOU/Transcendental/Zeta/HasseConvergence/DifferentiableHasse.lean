@@ -72,7 +72,7 @@ theorem differentiable_hasse :
       rw [Complex.sub_re, abs_le] at this; linarith [this.1]
     have hwk : 0 ≤ w.re + k := by linarith
     have hP : ∏ l ∈ range k, ‖w + l‖ ≤ A := by
-      refine prod_le_prod (fun _ _ => norm_nonneg _) fun l _ => ?_
+      refine Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun l _ => ?_
       have h1 : ‖w‖ ≤ ‖s₀‖ + 1 := by
         have := norm_le_norm_add_norm_sub' w s₀; linarith
       calc ‖w + l‖ ≤ ‖w‖ + ‖(l : ℂ)‖ := norm_add_le _ _

@@ -23,6 +23,6 @@ theorem hasSum_cos_div_pow_even {k : ℕ} (hk : k ≠ 0) {θ : ℝ} (hθ : θ �
   have h := hasSum_one_div_nat_pow_mul_cos hk (mem_Icc_div θ hθ)
   simp only [two_pi_mul_div] at h
   convert h using 2 with n
-  ring
+  all_goals first | rfl | ring
 
 end Polylog.Clausen

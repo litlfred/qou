@@ -62,7 +62,7 @@ theorem shift_ne (w z : _root_.Circle) (hz : z ≠ w) :
   exact mul_inv_eq_one.mp h'
 
 theorem continuous_shift (w : _root_.Circle) : Continuous (shift w) :=
-  (continuous_mul_right _).comp (continuous_mul_right _)
+  (continuous_mul_const _).comp (continuous_mul_const _)
 
 /-- A real logarithm of `z ∈ U(1)`, continuous away from `w`:
 `localLog w z = arg (z w⁻¹ e^{iπ}) + arg w − π`. -/

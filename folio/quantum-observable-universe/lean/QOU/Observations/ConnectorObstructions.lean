@@ -52,6 +52,7 @@ No real number enters anywhere in this file; no measured value, no `q₀`.
 namespace QOU.Observations.ConnectorObstructions
 
 open Matrix QOU.Observations.ConnectorVol41Chain
+open scoped commutatorElement
 
 /-! ### Word identities in `B₃` -/
 

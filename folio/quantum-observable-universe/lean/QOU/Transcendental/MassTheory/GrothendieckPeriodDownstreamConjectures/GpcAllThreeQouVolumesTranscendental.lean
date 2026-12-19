@@ -46,16 +46,16 @@ def hyperbolicVolumeIndependenceOfGPC
         refine Finset.sum_congr rfl fun u _ => ?_
         rw [Finsupp.prod_pow]
         unfold vol_B3
-        simp only [Fin.prod_univ_four, expTripleToFin4, Finsupp.equivFunOnFinite_symm_apply_toFun,
+        simp only [Fin.prod_univ_four, expTripleToFin4, Finsupp.equivFunOnFinite_symm_apply_apply,
           Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
           Matrix.head_cons, Matrix.tail_cons, Rat.smul_def, mul_one, pow_zero, one_mul]
         push_cast
         ring
       have hP0 : P = 0 :=
         (algebraicIndependent_iff.mp h.periods_algebraically_independent) P hP_eval
-      have hc := congrArg (MvPolynomial.coeff (expTripleToFin4 ijk)) hP0
+      have hc := congrArg (fun Q : MvPolynomial (Fin 4) ℚ => Q.coeff (expTripleToFin4 ijk)) hP0
       simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial,
-        MvPolynomial.coeff_zero] at hc
+        MvPolynomial.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at hc
       rw [Finset.sum_eq_single ijk] at hc
       · simp only [if_true] at hc
         have h8_ne : (8 : ℚ) ^ ijk.2.2 ≠ 0 := pow_ne_zero _ (by norm_num)

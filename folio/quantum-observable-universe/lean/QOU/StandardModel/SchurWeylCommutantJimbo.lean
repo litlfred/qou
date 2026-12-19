@@ -55,7 +55,7 @@ theorem qDelta2E_single (q qi : R) (i : Fin 2) (b : JS3) :
       (if b.2.2 = i.succ then (kK q qi i b.1 b.1 * kK q qi i b.2.1 b.2.1) •
         jev (b.1, b.2.1, i.castSucc) else 0) := by
   rw [qDelta2E, jev, jkerEnd_col]
-  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
   have hne' : i.succ ≠ i.castSucc := hne.symm
   obtain ⟨b1, b2, b3⟩ := b
   funext ⟨a1, a2, a3⟩
@@ -75,7 +75,7 @@ theorem qDelta2F_single (q qi : R) (i : Fin 2) (b : JS3) :
       (if b.2.1 = i.castSucc then kK qi q i b.2.2 b.2.2 • jev (b.1, i.succ, b.2.2) else 0) +
       (if b.2.2 = i.castSucc then jev (b.1, b.2.1, i.succ) else 0) := by
   rw [qDelta2F, jev, jkerEnd_col]
-  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
   have hne' : i.succ ≠ i.castSucc := hne.symm
   obtain ⟨b1, b2, b3⟩ := b
   funext ⟨a1, a2, a3⟩
@@ -95,7 +95,7 @@ def jcnt (c : Fin 3) (b : JS3) : ℕ :=
 
 theorem jkK_diag (q qi : R) (i : Fin 2) (c : Fin 3) :
     kK q qi i c c = q ^ (if c = i.castSucc then 1 else 0) * qi ^ (if c = i.succ then 1 else 0) := by
-  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
   unfold kK
   by_cases h1 : c = i.castSucc
   · subst h1; simp [hne]

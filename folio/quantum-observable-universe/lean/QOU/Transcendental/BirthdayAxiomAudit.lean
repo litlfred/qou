@@ -7,6 +7,9 @@ import QOU.Observations.GonshorConvergence
 import QOU.Observations.HoefsmitBridge
 import QOU.Observations.BirthdayAxiomAuditAlgebraic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `QOU.Transcendental.BirthdayAxiomAudit` — Mechanical `flatBirthday` Audit across the 11 Modules
 
@@ -145,7 +148,7 @@ noncomputable def flatScalarGrading : BirthdayGrading ℝ* ℝ* where
   mono {α β} hαβ := by
     by_cases hα : α = 0
     · simp [hα]
-    · have hβ : β ≠ 0 := fun h0 => hα (le_antisymm (h0 ▸ hαβ) (Ordinal.zero_le α))
+    · have hβ : β ≠ 0 := fun h0 => hα (le_antisymm (h0 ▸ hαβ) (by simp))
       simp [hα, hβ]
   exhaustive :=
     top_unique (by
@@ -168,11 +171,8 @@ theorem flatScalarGrading_collapses_at_one :
       simp [flatScalarGrading, hb]
   · simp [flatScalarGrading]
   · simp [BirthdayGrading.archimedeanPart, flatScalarGrading, Ordinal.omega0_ne_zero]
-  · have hsucc_ne : Order.succ Ordinal.omega0 ≠ 0 :=
-      (Ordinal.omega0_pos.trans (Order.lt_succ Ordinal.omega0)).ne'
-    simp [BirthdayGrading.archimedeanPart, BirthdayGrading.firstOrderPart,
+  · simp [BirthdayGrading.archimedeanPart, BirthdayGrading.firstOrderPart,
       flatScalarGrading, Ordinal.omega0_ne_zero]
-    exact hsucc_ne
 
 end FlatGradingAudit
 
@@ -187,17 +187,17 @@ reals `a, b ≠ 0` (even `1` and `2`, or `1/2` and `π`), because all nonzero el
 birthday `1`. -/
 theorem flatBirthday_nonzero_reals_collide {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) :
     ∀ P : Ordinal → Prop,
-      P (SurrealField.birthday (SurrealField.ofReal a : ℝ*)) ↔
-        P (SurrealField.birthday (SurrealField.ofReal b : ℝ*)) := by
+      P (SurrealField.birthday (SurrealField.ofReal (K := ℝ*) a)) ↔
+        P (SurrealField.birthday (SurrealField.ofReal (K := ℝ*) b)) := by
   apply no_birthday_only_separation (K := ℝ*)
-  have ha' : (SurrealField.ofReal a : ℝ*) ≠ 0 := by
+  have ha' : (SurrealField.ofReal (K := ℝ*) a) ≠ 0 := by
     intro h0
     exact ha ((SurrealField.ofReal_strictMono (K := ℝ*)).injective (by simpa using h0))
-  have hb' : (SurrealField.ofReal b : ℝ*) ≠ 0 := by
+  have hb' : (SurrealField.ofReal (K := ℝ*) b) ≠ 0 := by
     intro h0
     exact hb ((SurrealField.ofReal_strictMono (K := ℝ*)).injective (by simpa using h0))
-  change HyperrealTransfer.flatBirthday (SurrealField.ofReal a) =
-    HyperrealTransfer.flatBirthday (SurrealField.ofReal b)
+  change HyperrealTransfer.flatBirthday (SurrealField.ofReal (K := ℝ*) a) =
+    HyperrealTransfer.flatBirthday (SurrealField.ofReal (K := ℝ*) b)
   simp [HyperrealTransfer.flatBirthday, ha', hb']
 
 end FlatDiophantineAudit
@@ -239,7 +239,7 @@ theorem dyadicHyperreal_genuineBirthday :
           unfold DyadicBirthday.realDay
           exact_mod_cast (show k ≤ ⌈|r|⌉₊ + DyadicBirthday.dyExp r by omega)
         · rw [DyadicBirthday.dyBirthday_of_not hstd]
-          exact (Ordinal.nat_lt_omega0 k).le))
+          exact (Ordinal.natCast_lt_omega0 k).le))
 
 /-- **Complete 3-step hyperreal witness (`bday` + `hypr`):** `surrealFieldHyperrealDyadic`
 satisfies `GenuineBirthday` (`NaturalBirthdayFaithful` + `DyadicBirthdayLowerBound`) AND

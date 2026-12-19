@@ -1,6 +1,9 @@
 import QOU.BraidsAndKnots.LinkCarrier
 import QOU.MassTheory.MTower.CableTrap
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Hecke / Ocneanu Markov trace on `LinkCarrier.Braid m`
 
@@ -72,7 +75,7 @@ theorem toHecke_mem (G : HeckeGens s h) (m : ℕ) (b : Braid m) :
   induction b using QuotientGroup.induction_on with
   | H x =>
     induction x using FreeGroup.induction_on with
-    | C1 => simp only [QuotientGroup.mk_one, map_one, inv_one, Units.val_one]; exact ⟨one_mem _, one_mem _⟩
+    | one => simp only [QuotientGroup.mk_one, map_one, inv_one, Units.val_one]; exact ⟨one_mem _, one_mem _⟩
     | of i =>
       have hi : (i.val + 1) < m + 1 := by omega
       have hs : s (i.val + 1) ∈ S (K := K) s (m + 1) := s_mem (Nat.le_add_left 1 _) hi

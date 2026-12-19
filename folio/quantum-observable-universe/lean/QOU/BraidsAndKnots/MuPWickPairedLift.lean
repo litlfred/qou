@@ -83,14 +83,14 @@ constants `cᵢ ≥ |w|` is at most its classical value `∏ cᵢ²`. -/
 theorem wickPair_le {ι : Type*} (s : Finset ι) (c : ι → K) (w : K)
     (hc : ∀ i ∈ s, |w| ≤ c i) :
     ∏ i ∈ s, (c i + w) * (c i - w) ≤ ∏ i ∈ s, c i ^ 2 :=
-  prod_le_prod (fun i hi => (pair_factor_mem (hc i hi)).1)
+  prod_le_prod₀ (fun i hi => (pair_factor_mem (hc i hi)).1)
     (fun i hi => (pair_factor_mem (hc i hi)).2)
 
 /-- Strict version: `w ≠ 0`, `|w| < cᵢ` and at least one factor. -/
 theorem wickPair_lt {ι : Type*} (s : Finset ι) (hs : s.Nonempty) (c : ι → K)
     (w : K) (hw : w ≠ 0) (hc : ∀ i ∈ s, |w| < c i) :
     ∏ i ∈ s, (c i + w) * (c i - w) < ∏ i ∈ s, c i ^ 2 := by
-  refine prod_lt_prod_of_nonempty (fun i hi => ?_) (fun i hi => ?_) hs
+  refine Finset.prod_lt_prod_of_nonempty₀ (fun i hi => ?_) (fun i hi => ?_) hs
   · rw [pair_factor]
     have h0 : 0 ≤ |w| := abs_nonneg w
     have := pow_lt_pow_left₀ (hc i hi) h0 (two_ne_zero)

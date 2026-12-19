@@ -69,7 +69,7 @@ theorem b1_reading_coincides_iff_g4 [CharZero K] [NoZeroDivisors K] [Invertible 
   constructor
   · intro h
     have hmul := congrArg (fun x => (π : K) * (b : K) * 8 * x) h
-    simp only at hmul
+    try simp only at hmul
     have h8 : (8 : K) = (b : K) := by
       calc (8 : K)
           = ((π : K) * (↑π⁻¹ : K)) * ((b : K) * (↑b⁻¹ : K)) * 8 := by

@@ -23,6 +23,7 @@ theorem measurePreserving_rotE (θ : ℝ) :
   have hdet : LinearMap.det (rotL θ) ≠ 0 := by rw [det_rotL]; norm_num
   have h := Measure.map_linearMap_addHaar_eq_smul_addHaar (volume : Measure (ℝ × ℝ)) hdet
   rw [det_rotL] at h
-  simpa using h
+  simp at h
+  exact h
 
 end QOU.Archimedean.HyperbolicVolume
