@@ -1,0 +1,290 @@
+import Mathlib.Tactic
+
+/-!
+# A doubler-free Weyl kinetic operator: Wilson symbol, Ginsparg-Wilson overlap, chiral projectors
+
+SM term ledger rows 5-10. `QOU.Units.NaiveLatticeContinuum` proves that the naive lattice Weyl
+symbol has `2^d` zeros with signed chirality sum `0` (16 species in `d = 4`), the counting half of
+Nielsen-Ninomiya. This file states, ring-first, the standard escape: the Ginsparg-Wilson relation
+satisfied by the overlap operator (Neuberger, hep-lat/9707022), and the chiral projectors that
+turn the one surviving Dirac species into one Weyl species (Luscher 1998). Preregistration:
+`computations/probes/doubler_free_weyl/PREREGISTRATION.md` (tests W1-W6).
+
+No measured value enters. The overlap is a **premise** (a named choice that replaces
+`{D, γ5} = 0` by the Ginsparg-Wilson relation), not a consequence of the Hecke/Bring algebra; its
+locality (exponential, Hernandez-Jansen-Luscher 1999) is cited, not proved here.
+
+1. **W1, Wilson symbol.** The Wilson mass at a Brillouin corner with `n` coordinates `-1` is `2n`;
+   over characteristic 0 with `r ≠ 0` only the origin is a zero.
+2. **W2, zeros only at corners.** The hopping part `A = Σ γ_μ s_μ` squares to `(Σ s_μ^2) · 1`; over
+   an ordered field with faithful scalars, `A = 0` iff every `s_μ = 0`.
+3. **W3, Ginsparg-Wilson.** In any ring, `γ5^2 = 1`, `ε^2 = 1` give `D = 1 + γ5 ε` with
+   `γ5 D + D γ5 = D γ5 D` (lattice spacing 1, `R = 1/2`, cleared).
+4. **W4, chiral projectors.** `γ̂5 = γ5 (1 - D)` squares to 1, `γ5 D = - D γ̂5`, and
+   `(1 + γ5) D = D (1 - γ̂5)`: the cleared form of `P₊ D = D P̂₋`, so `ψ̄ P₊ D P̂₋ ψ` is a Weyl action.
+5. **W5, overlap zeros need `A = 0`.** If `ε` commutes with `H = γ5 (A + B)` (`A` odd, `B` even under
+   `γ5`) and `1 + γ5 ε = 0`, then `A = 0` when `2` is not a zero divisor.
+6. **W6, exactly one species.** At a corner `ε = γ5 · sgn(2nr - m)`, so `D = 1 + sgn(2nr - m)`; for
+   `0 < m < 2r` it vanishes iff `n = 0`: one zero among `2^d` corners, in every `d`. No value of
+   `(r, m)` in the open window is selected.
+-/
+
+namespace QOU.Units.OverlapWeylKinetic
+
+/-! ## W1: Wilson mass at the corners -/
+
+section Wilson
+
+variable {R : Type*} [CommRing R]
+
+/-- One-direction Wilson mass symbol `2 - z - z⁻¹` (`= 2(1 - cos k)`), `zi` standing for `z⁻¹`. -/
+def wilsonMass (z zi : R) : R := 2 - z - zi
+
+/-- At `z = zi = 1` the Wilson mass is `0`; at `z = zi = -1` it is `4`. -/
+theorem wilsonMass_one : wilsonMass (1 : R) 1 = 0 := by unfold wilsonMass; ring
+
+theorem wilsonMass_neg_one : wilsonMass (-1 : R) (-1) = 4 := by unfold wilsonMass; ring
+
+/-- Corner value of one direction: `0` at `+1`, `4` at `-1` (Wilson mass `2 r` per doubler after
+the conventional `1/2`). -/
+def cornerMass (b : Bool) : R := if b then 0 else 4
+
+theorem wilsonMass_corner (b : Bool) :
+    wilsonMass (if b then (1 : R) else -1) (if b then 1 else -1) = cornerMass b := by
+  cases b <;> simp [wilsonMass, cornerMass] <;> ring
+
+/-- Total Wilson mass at a corner `c : Fin d → Bool` is `4 · #{μ : c μ = false}`. -/
+theorem total_cornerMass (d : ℕ) (c : Fin d → Bool) :
+    ∑ i, (cornerMass (c i) : R) = 4 * ((Finset.univ.filter (fun i => c i = false)).card : R) := by
+  rw [Finset.card_filter, Nat.cast_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  cases c i <;> simp [cornerMass]
+
+/-- **W1.** Over characteristic 0 with `r ≠ 0` (and no zero divisors), the Wilson term
+`r · Σ_μ (2 - z_μ - z_μ⁻¹)` vanishes at a corner iff the corner is the origin. -/
+theorem wilson_corner_zero_iff [IsDomain R] [CharZero R] (d : ℕ) (r : R) (hr : r ≠ 0)
+    (c : Fin d → Bool) :
+    r * ∑ i, (cornerMass (c i) : R) = 0 ↔ c = fun _ => true := by
+  rw [total_cornerMass, mul_eq_zero, mul_eq_zero, Nat.cast_eq_zero, Finset.card_eq_zero,
+    Finset.filter_eq_empty_iff]
+  have h4 : (4 : R) ≠ 0 := by exact_mod_cast (show (4 : ℕ) ≠ 0 by norm_num)
+  simp only [hr, h4, false_or]
+  constructor
+  · intro h; funext i
+    have := h (Finset.mem_univ i)
+    cases hc : c i <;> simp_all
+  · intro h i _; simp [h]
+
+/-- Exactly one of the `2^d` corners carries a zero of the Wilson term. -/
+theorem wilson_corner_zero_card [IsDomain R] [CharZero R] [DecidableEq R] (d : ℕ) (r : R) (hr : r ≠ 0) :
+    (Finset.univ.filter (fun c : Fin d → Bool => r * ∑ i, (cornerMass (c i) : R) = 0)).card
+      = 1 := by
+  rw [Finset.card_eq_one]
+  refine ⟨fun _ => true, ?_⟩
+  ext c
+  rw [Finset.mem_filter, Finset.mem_singleton, wilson_corner_zero_iff d r hr c]
+  simp
+
+end Wilson
+
+/-! ## W2: the hopping part squares to a scalar -/
+
+section Clifford
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {A : Type*} [Ring A] [Algebra K A]
+
+/-- Euclidean Clifford relations `γ_μ γ_ν + γ_ν γ_μ = 2 δ_{μν}`. -/
+def IsClifford {d : ℕ} (γ : Fin d → A) : Prop :=
+  ∀ i j, γ i * γ j + γ j * γ i = if i = j then 2 else 0
+
+/-- `(Σ s_μ γ_μ)^2 = (Σ s_μ^2) · 1`. -/
+theorem hop_sq {d : ℕ} (γ : Fin d → A) (hγ : IsClifford γ) (s : Fin d → K) :
+    (∑ i, s i • γ i) * (∑ i, s i • γ i) = algebraMap K A (∑ i, s i ^ 2) := by
+  classical
+  have key : ∀ i j, s i • γ i * (s j • γ j) + s j • γ j * (s i • γ i)
+      = if i = j then algebraMap K A (2 * s i ^ 2) else 0 := by
+    intro i j
+    rw [smul_mul_smul_comm, smul_mul_smul_comm, mul_comm (s j) (s i), ← smul_add, hγ i j]
+    split_ifs with h
+    · subst h
+      rw [Algebra.smul_def, ← map_ofNat (algebraMap K A) 2, ← map_mul]
+      congr 1; ring
+    · simp
+  have h2 : (2 : A) * ((∑ i, s i • γ i) * (∑ i, s i • γ i))
+      = 2 * algebraMap K A (∑ i, s i ^ 2) := by
+    rw [Finset.sum_mul_sum, two_mul]
+    conv_lhs => rw [show (∑ i, ∑ j, s i • γ i * (s j • γ j))
+      = ∑ j, ∑ i, s i • γ i * (s j • γ j) from Finset.sum_comm]
+    conv_lhs => arg 2; rw [Finset.sum_comm]
+    rw [← Finset.sum_add_distrib]
+    simp_rw [← Finset.sum_add_distrib]
+    rw [show (∑ x, ∑ y, (s y • γ y * (s x • γ x) + s x • γ x * (s y • γ y)))
+      = ∑ x, ∑ y, (if y = x then algebraMap K A (2 * s y ^ 2) else 0) from
+        Finset.sum_congr rfl (fun x _ => Finset.sum_congr rfl (fun y _ => key y x))]
+    simp [map_sum, Finset.mul_sum, map_mul, map_ofNat]
+  have h2inv : IsUnit (2 : A) := by
+    have : (2 : A) = algebraMap K A 2 := by simp [map_ofNat]
+    rw [this]; exact (IsUnit.mk0 (2 : K) two_ne_zero).map _
+  exact h2inv.mul_left_cancel h2
+
+/-- **W2.** With faithful scalars, the hopping part vanishes iff every `s_μ` does: a kinetic
+operator whose zero needs `A = 0` can vanish only at the corners `sin k_μ = 0`. -/
+theorem hop_eq_zero_iff [Nontrivial A] {d : ℕ} (γ : Fin d → A) (hγ : IsClifford γ)
+    (s : Fin d → K) : ∑ i, s i • γ i = 0 ↔ ∀ i, s i = 0 := by
+  constructor
+  · intro h
+    have hsq := hop_sq γ hγ s
+    rw [h, zero_mul, eq_comm, map_eq_zero_iff (algebraMap K A) (algebraMap K A).injective] at hsq
+    intro i
+    have hall := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => sq_nonneg (s j))).mp hsq i
+      (Finset.mem_univ i)
+    exact pow_eq_zero_iff (two_ne_zero) |>.mp hall
+  · intro h; simp [h]
+
+end Clifford
+
+/-! ## W3, W4: Ginsparg-Wilson relation and chiral projectors (any ring) -/
+
+section GinspargWilson
+
+variable {A : Type*} [Ring A]
+
+/-- Overlap operator `D = 1 + γ5 ε` (lattice spacing and `ρ` set to 1). -/
+def overlap (g5 ε : A) : A := 1 + g5 * ε
+
+/-- Modified chirality `γ̂5 = γ5 (1 - D)`. -/
+def g5hat (g5 ε : A) : A := g5 * (1 - overlap g5 ε)
+
+/-- **W3.** The overlap satisfies the Ginsparg-Wilson relation `γ5 D + D γ5 = D γ5 D`. -/
+theorem ginsparg_wilson (g5 ε : A) (h5 : g5 * g5 = 1) (hε : ε * ε = 1) :
+    g5 * overlap g5 ε + overlap g5 ε * g5 = overlap g5 ε * g5 * overlap g5 ε := by
+  unfold overlap
+  have e1 : g5 * (g5 * ε) = ε := by rw [← mul_assoc, h5, one_mul]
+  have e2 : g5 * ε * g5 * (g5 * ε) = g5 := by
+    rw [mul_assoc (g5 * ε) g5, ← mul_assoc g5 g5, h5, one_mul, mul_assoc, hε, mul_one]
+  simp only [mul_add, add_mul, mul_one, one_mul, e1, e2]
+  abel
+
+/-- `γ̂5 = -ε`. -/
+theorem g5hat_eq (g5 ε : A) (h5 : g5 * g5 = 1) : g5hat g5 ε = -ε := by
+  unfold g5hat overlap
+  rw [sub_add_cancel_left, mul_neg, ← mul_assoc, h5, one_mul]
+
+/-- **W4a.** `γ̂5^2 = 1`. -/
+theorem g5hat_sq (g5 ε : A) (h5 : g5 * g5 = 1) (hε : ε * ε = 1) :
+    g5hat g5 ε * g5hat g5 ε = 1 := by
+  rw [g5hat_eq g5 ε h5, neg_mul_neg, hε]
+
+/-- **W4b.** `γ5 D = - D γ̂5`. -/
+theorem g5_overlap_eq (g5 ε : A) (h5 : g5 * g5 = 1) (hε : ε * ε = 1) :
+    g5 * overlap g5 ε = -(overlap g5 ε * g5hat g5 ε) := by
+  rw [g5hat_eq g5 ε h5]
+  unfold overlap
+  rw [mul_neg, neg_neg, mul_add, add_mul, mul_one, one_mul, ← mul_assoc, h5, one_mul,
+    mul_assoc, hε, mul_one, add_comm]
+
+/-- **W4c.** `(1 + γ5) D = D (1 - γ̂5)`: the cleared `P₊ D = D P̂₋`, so the action
+`ψ̄ P₊ D P̂₋ ψ` couples one chirality of `ψ̄` to one modified chirality of `ψ` (a Weyl field). -/
+theorem chiral_projection (g5 ε : A) (h5 : g5 * g5 = 1) (hε : ε * ε = 1) :
+    (1 + g5) * overlap g5 ε = overlap g5 ε * (1 - g5hat g5 ε) := by
+  rw [add_mul, one_mul, g5_overlap_eq g5 ε h5 hε, mul_sub, mul_one, sub_eq_add_neg]
+
+end GinspargWilson
+
+/-! ## W5: an overlap zero forces the hopping part to vanish -/
+
+section OverlapZero
+
+variable {A : Type*} [Ring A] [IsAddTorsionFree A]
+
+/-- **W5.** Write the Wilson kernel `X = a + b` with `γ5 a = -a γ5` (hopping part) and
+`γ5 b = b γ5` (Wilson mass and `-m`), and `H = γ5 X`. If `ε` commutes with `H` (true of any
+function of `H`, in particular of `sgn H`) and `1 + γ5 ε = 0`, then `a = 0`. -/
+theorem overlap_zero_forces_hop (g5 ε a b : A) (h5 : g5 * g5 = 1)
+    (ha : g5 * a = -(a * g5)) (hb : g5 * b = b * g5)
+    (hcomm : ε * (g5 * (a + b)) = g5 * (a + b) * ε) (hD : overlap g5 ε = 0) : a = 0 := by
+  unfold overlap at hD
+  have hε : ε = -g5 := by
+    have : g5 * (1 + g5 * ε) = 0 := by rw [hD, mul_zero]
+    rw [mul_add, mul_one, ← mul_assoc, h5, one_mul] at this
+    exact eq_neg_of_add_eq_zero_right this
+  rw [hε, neg_mul, mul_neg, neg_inj] at hcomm
+  -- hcomm : g5 * (g5 * (a + b)) = g5 * (a + b) * g5
+  rw [← mul_assoc, h5, one_mul, mul_add, add_mul, ha, hb, mul_assoc, h5, mul_one,
+    neg_mul, mul_assoc, h5, mul_one] at hcomm
+  -- hcomm : a + b = -a + b
+  have h' : a = -a := add_right_cancel hcomm
+  have h2 : (2 : ℕ) • a = 0 := by
+    rw [two_nsmul]
+    conv_lhs => arg 2; rw [h']
+    exact add_neg_cancel a
+  exact (nsmul_right_injective (by norm_num : (2 : ℕ) ≠ 0)) (h2.trans (nsmul_zero 2).symm)
+
+end OverlapZero
+
+/-! ## W6: exactly one species at the corners -/
+
+section Corners
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- Sign of a nonzero element, as `±1`. -/
+def sgn (x : K) : K := if 0 < x then 1 else -1
+
+/-- At a corner `γ5 a = 0` and `H = γ5 · (w - m)` with `w` the Wilson mass, so `ε = sgn H` is
+`γ5 · sgn(w - m)` and `D = 1 + γ5 ε = 1 + sgn(w - m)` (using `γ5^2 = 1`). -/
+def cornerOverlap (w m : K) : K := 1 + sgn (w - m)
+
+theorem cornerOverlap_eq_zero_iff (w m : K) : cornerOverlap w m = 0 ↔ ¬ 0 < w - m := by
+  unfold cornerOverlap sgn
+  split_ifs with h
+  · simp only [h, not_true_eq_false, iff_false]; norm_num
+  · simp [h]
+
+/-- **W6.** With `0 < m < 2r` and Wilson mass `2 r n` at a corner with `n` doubled directions,
+the overlap vanishes iff `n = 0`. -/
+theorem cornerOverlap_wilson_eq_zero_iff (r m : K) (hm : 0 < m) (hmr : m < 2 * r) (n : ℕ) :
+    cornerOverlap (2 * r * n) m = 0 ↔ n = 0 := by
+  rw [cornerOverlap_eq_zero_iff, not_lt, sub_nonpos]
+  constructor
+  · intro h
+    by_contra hn
+    have hn1 : (1 : K) ≤ n := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hn
+    have hr : 0 < r := by linarith
+    nlinarith
+  · intro h; subst h; simp; exact hm.le
+
+/-- Doubled directions of a corner `c` (coordinates `-1`). -/
+def doubled {d : ℕ} (c : Fin d → Bool) : ℕ := (Finset.univ.filter (fun i => c i = false)).card
+
+theorem doubled_eq_zero_iff {d : ℕ} (c : Fin d → Bool) : doubled c = 0 ↔ c = fun _ => true := by
+  unfold doubled
+  rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+  constructor
+  · intro h; funext i
+    have := h (Finset.mem_univ i)
+    cases hc : c i <;> simp_all
+  · intro h i _; simp [h]
+
+/-- **W6, count.** Exactly one of the `2^d` corners is a zero of the overlap, in every `d`. -/
+theorem overlap_corner_zero_card (d : ℕ) (r m : K) (hm : 0 < m) (hmr : m < 2 * r) :
+    (Finset.univ.filter
+      (fun c : Fin d → Bool => cornerOverlap (2 * r * doubled c) m = 0)).card = 1 := by
+  rw [Finset.card_eq_one]
+  refine ⟨fun _ => true, ?_⟩
+  ext c
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton,
+    cornerOverlap_wilson_eq_zero_iff r m hm hmr, doubled_eq_zero_iff]
+
+/-- The other `2^d - 1` corners carry `D = 2`: the doublers are lifted to the cutoff. -/
+theorem cornerOverlap_doubler (r m : K) (hm : 0 < m) (hmr : m < 2 * r) (n : ℕ) (hn : n ≠ 0) :
+    cornerOverlap (2 * r * n) m = 2 := by
+  have hn1 : (1 : K) ≤ n := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hn
+  have hr : 0 < r := by linarith
+  have : 0 < 2 * r * n - m := by nlinarith
+  unfold cornerOverlap sgn; rw [if_pos this]; norm_num
+
+end Corners
+
+end QOU.Units.OverlapWeylKinetic
