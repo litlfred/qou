@@ -1,15 +1,13 @@
 ---
 # qou-rz0g
-$schema: bean/1.0.0
 title: 'S2 follow-up: scope C-era witnesses that used the Gram inverse'
-status: todo
-pr: 8359
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T11:39:53Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T11:25:51Z
 parent: qou-10v9
 ---
 
@@ -81,3 +79,20 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+
+## 2026-12-19 survey (thread Drain witness hygiene beans) — scope only, nothing regenerated
+Method: deepened main to 2026-08-01. G_INV (= np.linalg.inv of the C-era H3 Gram) was defined in tools/pyhecke/python/pyhecke/gram.py until 6086572c4e (2026-08-15, gram.py -> convention D + quotient inverse). At 6086572c4e^ I listed every .py (outside _deprecated/) matching G_INV, G_inv, inv(G) or gram_inverse( — 23 files — and classified each by what G is and what it emits.
+
+Not the Hecke Gram (out of scope): alpha_em_b3_conformal_inheritance, alpha_em_b5_assembly (2x2 toy), bring_genus4_epstein_theta_factorized, bring_genus4_polarized_epstein_detprime, bring_polarized_epstein_determinant (lattice Gram of the period matrix).
+Re-export / tests / tooling only: substrate/hecke_core.py, hecke_core_legacy.py, qou-mass mirror, pyhecke __init__/atom (comment only), tests, convention-c-producer-audit, gram_radical_exact_probe (which itself measured G_INV had zero arithmetic consumers).
+Rust path, not C (af8e9a957c): pyhecke_n_generic, delta_lambda_full_variance_phase5e_1 (call since removed).
+H3-Gram consumers, classified:
+- confinement-operator-selection.py: (a) migrated to D with safe_inverse guard; witness recomputed 2026-12-13, stands.
+- gram-matrix-dual.py: (a) migrated; inverse renamed gram_quotient_inverse (on H3/rad); witness 2026-12-16, det exactly 0, stands.
+- probes/frobenius_repose_probe.py: (a) migrated (no inv(G); G singular noted); witness 2026-08-30, after the migration, stands.
+- probes/b3_dense_sdp_wedderburn_projector.py: (b) LIVE, print-only, no witness. Still calls np.linalg.inv(G) on gram-matrix-dual's now-singular D Gram, so its 'G^-1 [Gram resolvent]' row is a different form's answer; its 'eigs(G) ... 1 negative, indefinite' print is C-era. Its REFUTED verdict also rests on the diag(t) and G rows, which do not use the inverse, so the conclusion does not depend on the bad row. Fix would be to use gram_quotient_inverse or drop the row; not done (print-only, owner ruling on retiring probes applies).
+- probe_option_e_h3_entry_point.py: (c) dead: crashes on a missing upstream (delta-lambda-bar-invariance-probe.witness.json) before inverting; no committed witness.
+- probes/delta_lambda_master_formula_h3_probe.py: (c) dead: reads the 'gram_inverse' key that gram-matrix-dual no longer has (KeyError); no committed witness.
+Deprecated producers (confinement-lp, four-term-photon-to-atoms, knot-ops-on-6he, nuclear-binding-lp, tbeta-dual-action, hecke_startup_cache) have no live witness under computations/.
+Result: no committed witness outside _deprecated/ carries a C-era G_INV value. Three probes are broken or partly wrong and emit no witness; they are candidates for the retire rule (b3 projector, option-e entry point, master-formula h3), left for whoever owns the Delta_lambda probes.
