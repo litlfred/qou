@@ -2,13 +2,13 @@
 # qou-zf1a
 $schema: bean/1.0.0
 title: 'Hydrogen Balmer colour: line ratios and absolute H-alpha'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-11T19:20:00Z
+updated_at: 2026-12-19T03:50:00Z
 parent: qou-zfe1
 ---
 
@@ -21,3 +21,6 @@ relative). Pass: ratio residual within the fine-structure envelope, stated befor
 H-gamma and H-delta violet.
 
 Preregistration rule: see milestone qou-zfm0.
+
+## 2026-12-19 — completed (bean triage, thread "Drain open beans and epics")
+Benchmark run on main (1bedfe0116): computations/benchmarks/RESULT_balmer_zf1a.md, all preregistered tests pass (largest residual 1.46e-5 against the alpha^2 = 5.33e-5 tolerance). The uniform +9e-6 wavelength offset is the fine structure and Lamb shift, owned by qou-zf1b.
