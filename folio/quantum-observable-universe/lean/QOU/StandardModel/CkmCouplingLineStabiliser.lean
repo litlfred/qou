@@ -18,16 +18,19 @@ normaliser acts on the four `C₅` eigenlines of `H^{1,0}(Bring)` through the co
 exponent `k ∈ (ℤ/5)ˣ`, `g c5 g⁻¹ = c5 ^ k`. A line can be marked by a residual symmetry `H`
 exactly when every element of `H ∩ N(C₅)` acts with `k = 1`.
 
-This file checks the two rows of the table that the remark
-`rem:ckm-coupling-line-stabiliser` relies on:
+This file checks every row of the table in the remark `rem:ckm-coupling-line-stabiliser`:
 
-* `threeTwo_split_acts_by_pm_one`, `threeTwo_split_realises_minus_one`: if `g` preserves the
-  3+2 split `{0,1,2} ∪ {3,4}` (colour strands, unordered weak pair), then `k = ±1`, and
-  `k = -1` occurs. So the 3+2 split leaves an unordered pair `{d, -d}` of lines.
-* `labelled_pair_acts_trivially`: if `g` fixes both weak strands `3` and `4`, then `k = 1`.
-  So labelling the weak strands marks a line.
+* `S₅`: `mulPerm_conj`, every unit `k` is realised by `x ↦ k·x`.
+* `S₄` (the `4+1` split, strand `0` set apart): `fourOne_split_realises_all`, the same maps fix
+  strand `0`, so every unit is realised.
+* `A₅`: `even_normaliser_acts_by_pm_one`, an even permutation normalising `C₅` acts by `k = ±1`;
+  `tau_even` and `threeTwo_split_realises_minus_one` show `k = -1` occurs.
+* `S₃ × S₂` (the 3+2 split `{0,1,2} ∪ {3,4}`): `threeTwo_split_acts_by_pm_one`,
+  `threeTwo_split_realises_minus_one`, so the split leaves an unordered pair `{d, -d}` of lines.
+* `S₃ × 1` (weak strands labelled): `labelled_pair_acts_trivially`, `k = 1`, so labelling the
+  weak strands marks a line.
 
-The reduction behind both: a permutation normalising `c5` is affine, `g x = g 0 + k·x`
+The reduction behind all rows: a permutation normalising `c5` is affine, `g x = g 0 + k·x`
 (`affine_of_conj`), so the claims become finite checks over `(g 0, k) ∈ (ℤ/5)²`.
 Pure finite group theory; no measured value enters.
 
@@ -96,5 +99,55 @@ theorem labelled_pair_acts_trivially {g : Perm (Fin 5)} (h3 : g 3 = 3) (h4 : g 4
     {k : ℕ} (h : g * c5 * g⁻¹ = c5 ^ k) : (k : Fin 5) = 1 := by
   have ha := affine_of_conj h
   exact affine_labelled (g 0) k (by rw [← ha 3]; exact h3) (by rw [← ha 4]; exact h4)
+
+
+/-- The units of `ℤ/5`, as nonzero residues. -/
+abbrev Unit5 := {k : Fin 5 // k ≠ 0}
+
+/-- Inverse table of the units of `ℤ/5`. -/
+def inv5 : Fin 5 → Fin 5 := ![0, 1, 3, 2, 4]
+
+/-- Multiplication by a unit, `x ↦ k·x`, as a permutation of the five strands. -/
+def mulPerm (k : Unit5) : Perm (Fin 5) where
+  toFun x := x * k.val
+  invFun x := x * inv5 k.val
+  left_inv := by revert k; decide
+  right_inv := by revert k; decide
+
+/-- `S₅` row: every unit is realised, by `x ↦ k·x`. -/
+theorem mulPerm_conj : ∀ k : Unit5, mulPerm k * c5 * (mulPerm k)⁻¹ = c5 ^ k.val.val := by
+  decide
+
+/-- `S₄` row (the `4+1` split, strand `0` set apart): `x ↦ k·x` fixes strand `0` and realises
+every unit, so this split cannot mark a line. -/
+theorem fourOne_split_realises_all :
+    ∀ k : Unit5, mulPerm k 0 = 0 ∧ mulPerm k * c5 * (mulPerm k)⁻¹ = c5 ^ k.val.val := by
+  decide
+
+theorem sign_c5 : Perm.sign c5 = 1 := by unfold c5; decide
+
+theorem sign_mulPerm : ∀ k : Unit5, Perm.sign (mulPerm k) = 1 → k.val = 1 ∨ k.val = 4 := by
+  decide
+
+/-- `A₅` row: an even permutation normalising `C₅` acts on the lines by `k = ±1`. -/
+theorem even_normaliser_acts_by_pm_one {g : Perm (Fin 5)} (hg : Perm.sign g = 1) {k : ℕ}
+    (h : g * c5 * g⁻¹ = c5 ^ k) : (k : Fin 5) = 1 ∨ (k : Fin 5) = 4 := by
+  have ha := affine_of_conj h
+  have hk : (k : Fin 5) ≠ 0 := by
+    intro h0
+    have h01 : g 0 = g 1 := by rw [ha 0, ha 1, h0]; ring
+    exact absurd (g.injective h01) (by decide)
+  have hdec : g = c5 ^ (g 0).val * mulPerm ⟨(k : Fin 5), hk⟩ := by
+    ext x
+    rw [Perm.mul_apply, c5_pow_apply, ha x]
+    simp only [mulPerm, Equiv.coe_fn_mk, Fin.cast_val_eq_self]
+    ring_nf
+  have hs : Perm.sign (mulPerm ⟨(k : Fin 5), hk⟩) = 1 := by
+    rw [hdec, Perm.sign_mul, map_pow, sign_c5, one_pow, one_mul] at hg
+    exact hg
+  exact sign_mulPerm ⟨(k : Fin 5), hk⟩ hs
+
+/-- `A₅` row, realisation: the double transposition `tau` is even and acts by `k = -1`. -/
+theorem tau_even : Perm.sign tau = 1 := by unfold tau; decide
 
 end QOU.StandardModel.CkmCouplingLineStabiliser
