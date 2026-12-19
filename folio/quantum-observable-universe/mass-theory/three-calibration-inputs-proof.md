@@ -35,7 +35,7 @@ gives every mass as $\mathfrak{m}(\varrho) = |\mathrm{tr}_M(\rho(\beta))|$
 with $\rho(\beta) \in H_n(R, q_0)$; multiplication by $m_e$ converts
 to MeV. For Q-values, the brane-tower correction in the hadronic
 sector is captured by the dimensionless factor
-$\hat{\mathcal{O}}(q_0)$, with $E_0 = \mathfrak{Q}_\beta(n)/|\Delta(\mathrm{net})|$
+$\hat{\mathcal{O}}(q_0)$, with $E_0 = \mathfrak{Q}_\beta(n)/|\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})|$
 providing the symbolic-to-numeric bridge for the hadronic energy
 scale.
 

@@ -1,4 +1,4 @@
-This remark records a proposed use of the [central Jucys–Murphy elements](#prop:jucys-murphy-central-elements-qou) for the shell corrections of the mass formula, and how that proposal compares with a numerical evaluation. Nothing here is part of the proposition or its proof.
+The [central Jucys–Murphy elements](#prop:jucys-murphy-central-elements-qou) are a candidate source of the shell corrections of the mass formula; we compare that proposal with a numerical evaluation.
 
 **Level-$\ell$ corrections.** The proposed level-$\ell$ correction to the QOU mass formula is the
 $\tau$-extraction of $P_\ell$ restricted to height-$(\ell{+}1)$
