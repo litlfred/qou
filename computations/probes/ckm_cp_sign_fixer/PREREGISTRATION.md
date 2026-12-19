@@ -68,3 +68,38 @@ Planned test, written before any computation:
    `κ = (sign(r)·sign(Y)) × (orientation-even Clebsch signs)` at leading order. The first factor
    needs a map from isometries of Bring to maps of `τ(V)` (open step 1 of the block). No value is
    chosen for it, and no Clebsch or `r` is fitted.
+
+## Addendum 2 (2026-12-19, before any Lean for it): the signs of A and B on Bring's Clebsches
+
+Question (coordinator, 04:39Z): compute the signs of `A = c^u₁₂ y^d₂₃ − c^u₂₃ y^d₁₂` and
+`B = y^d₁₂ y^d₂₃ − r² c^u₁₂ c^u₂₃` on Bring's Clebsches, exactly.
+
+What "Bring's Clebsches" are. The corpus does not define them numerically. The blocks fix only:
+`H^{1,0}(Bring) = [2,1,1,1]` as an `S₅`-module, the four `C₅` eigenlines of charges `1..4`, three
+generation lines `2d, 3d, 4d` and the coupling line `d`, with each sector's generator a spurion on
+the coupling line (`conj:ckm-three-plus-one-lines`). Reading adopted here, stated as a choice: a
+hop is the matrix entry `⟨e_i, C(e_d) e_j⟩` of an `A₅`-equivariant map `C : W → End W`, in a
+unitary `C₅` eigenbasis, the same `C` in both sectors.
+
+Steps, in order.
+1. Character arithmetic (literature: the `A₅` tensor product `4 ⊗ 4 = 1 + 3 + 3' + 4 + 5`,
+   e.g. ding-king-liu2019-a5-modular): the multiplicity of `4` in `4 ⊗ 4` is 1, so `C` is unique up
+   to a scalar; for `S₅` and `W = [2,1,1,1]` the multiplicity of `W` in `W ⊗ W` is 0.
+2. `C` is Bring's own cubic `Σ x_k³` (the canonical model `Σx = Σx² = Σx³ = 0`). In the `C₅`
+   Fourier basis `e_q(k) = ω^{qk}` the componentwise product is `e_a ∘ e_b = e_{a+b}`, so every
+   allowed hop has the same coefficient.
+3. Consequence for the plaquette: up and down Clebsches are proportional, `c^u = λ y^d`, and
+   `|y^d₁₂| = |y^d₂₃|`.
+
+Prediction, recorded before the Lean: `A = 0` exactly, and the plaquette at the premise hops with
+`c^u = λ y^d` carries the factor `y^d₁₂² − y^d₂₃²`, so it vanishes identically on Bring's Clebsches.
+Then `J_CKM = 0` for every `r` and `φ`, and `κ` is not defined: the premises plus Bring's unique
+`A₅` Clebsch give no CP violation.
+
+Decision rule. If the Lean confirms steps 1–3 and the factorisation, report a negative: the
+signs of `A` and `B` are `A = 0`, `B > 0`, and CP violation needs a second ingredient (a different
+Clebsch or coupling line per sector). If any step fails, report which, and the signs that follow.
+
+Disclosure: before writing this addendum I ran one sympy expansion of the plaquette with
+`c^u = λ y^d` (scratch, not committed) and saw the factor `(y₁₂ − y₂₃)(y₁₂ + y₂₃)`. Steps 1–2 were
+not computed before this text.
