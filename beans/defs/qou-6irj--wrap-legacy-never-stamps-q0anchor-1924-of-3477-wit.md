@@ -1,14 +1,13 @@
 ---
 # qou-6irj
-$schema: bean/1.0.0
 title: 'wrap_legacy never stamps q0Anchor: 1,924 of 3,477 witnesses (55.3%) are invisible to every q0-anchor audit; 384 of them carry a q0 value'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T03:21:09Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T04:50:20Z
 parent: qou-5vkl
 ---
 
@@ -102,3 +101,6 @@ Re-measured on main 2026-12-15: 290 producers in computations/ use wrap_legacy (
 
 ## R3-C re-measure 2026-12-15
 Re-measured on main: 1,434 of 4,519 witnesses carry no q0Anchor (was 1,924 of 3,477). wrap_legacy producers: 290. Not closed.
+
+## 2026-12-19 claimed (thread "Drain witness and exact-arithmetic hygiene beans", session https://claude.ai/code/session_0151ZZK1QTmAWw1e9irdJJ2H)
+Re-measured on branch claude/project-thread-ehg9ex: 4,640 witnesses, 1,372 with no q0Anchor, 80 of those carry a q0 literal (was 384). build() already stamps payload-first (resolve_q0_anchor_payload_first, bean qou-aj91), and wrap_legacy goes through build(), so the mechanism this bean names is already fixed at the code. What is left is regeneration. Re-running the 56 producers behind the 80; keeping only re-runs whose numeric fields do not move.
