@@ -2,7 +2,7 @@
 # prn1
 $schema: bean/1.0.0
 title: two bulk prunes removed 785 dependencies, not redundancies
-status: todo
+status: in-progress
 type: bug
 priority: high
 tags:
@@ -463,3 +463,9 @@ Was in-progress with no bean update since 2026-08-10 and no main commit naming i
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: tooling/migration. Verdict: open; platform migration or owner-gated architecture; nothing on main settles it. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+## 2026-12-19 — claimed (thread "Drain process and tooling beans", session https://claude.ai/code/session_0151ZZJzEmqPgvXjUX9mpw3Y)
+Re-measured on main 07510cc4c6: STILL LOST 183 across 90 blocks before the fix below.
+**Detector blind spot, again (the bean's own lesson):** 9 of the 90 sources moved to `folio/speculative-open-problems/`, and they still declare their qou targets as qualified refs (`quantum-observable-universe:rem:conway-normal-form`). `buildContentGraph` keeps the qualified string, so `prune-damage-redrive.ts` counted 45 declared edges as lost. With `paper:label` read as the bare label: **STILL LOST 138 across 87 blocks, 4 declaring nothing**. Fix is local commit f-on-branch claude/project-thread-8zx7uz, to be pushed in a PR after PR 15798 merges (this thread has one branch). Nothing restored.
+Open question for later: other consumers of `buildContentGraph().out()` (cycle check, forward-ref gate) may share the qualified-ref blind spot; not measured.
+Next: the 138 carry no textual signal; they need the two-reader standard, tranched by target.

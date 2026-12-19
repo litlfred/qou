@@ -48,3 +48,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: exposition. Verdict: open; card E (prose changes are owner-gated). Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+## 2026-12-19 — re-read (thread "Drain process and tooling beans"); not claimed
+The qou-side items are done: `folio/pipeline/voice-leak-audit.ts` covers L1 (Lean/Mathlib/formally), L2 (backticked identifiers), L3 (first and second person incl. let's/let us/you) and L4 (reading order), and `voice-leak-ratchet.ts` is the gate. Item 1 (remove the paper-commentary exemption) is superseded by that split, as the audit header says. What remains is outside this repo: item 2 is `cat-harness-tools/pipeline/qa-checkers-voice.ts` (cat-harness-tools repo, not in this session's GitHub scope), and item 3's `scripts/claude-redteam-and-qa.ts` still does not exist. Left todo for an owner of the platform repo.
