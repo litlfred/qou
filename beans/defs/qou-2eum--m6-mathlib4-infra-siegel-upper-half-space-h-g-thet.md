@@ -1,8 +1,7 @@
 ---
 # qou-2eum
-$schema: bean/1.0.0
 title: 'M6 [Mathlib4 Infra]: Siegel Upper Half-Space H_g, Theta Characteristics, Bring''s Curve S₅ & X₀(15) Period Isogeny'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
@@ -11,7 +10,7 @@ tags:
     - siegel-modular
     - brings-curve
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-11-28T23:31:27Z
+updated_at: 2026-12-19T18:58:06Z
 parent: qou-dxbw
 ---
 
@@ -75,3 +74,7 @@ RESCOPE. Item 3 names 'modular curve X₀(15)' and 'Jac(Bring) ~ E_15^4'. The he
 - 2026-12-15 step 4: S₅-symmetric locus, PR #14893 (issue #14892), MathlibExt/BringSymmetricLocus.lean. Commutant of S₅ on H₁ = span of M₀..M₃ (kernel integer certificate, any CommRing); u(f)²=−1 ⇔ two-sheeted hyperboloid of signature (1,2); each preserves ω. Open: positivity picks one sheet (upper half-plane ⇒ line τC). Downstream beans waiting on this layer: l1je, m117, jlto, mxnu, vbz4, x581.
 
 - 2026-12-15 step 5: positivity, PR #14927 (issue #14926), MathlibExt/BringSymmetricLocusPositivity.lean. On Q(f)=4, ω(v,u v) is positive definite ⇔ f₀−2f₁−2f₂>0 (integer SOS certificate via commutant ≅ M₂(ℚ), n=M₂−M₁, x=−2M₀+M₁−M₂). So the S₅-symmetric Siegel points form one sheet ≅ upper half-plane. Not yet done: the explicit identification with the line τC in Riera–Rodríguez period-matrix coordinates (needs the symplectic basis change and polC from BringPolarizationForm).
+
+
+## 2026-12-19 claim (thread "Audit Dirac operator usage across compute and Lean", session_0151ZZJyonfKuSN3javurozQ)
+Claimed at the coordinator's request while D3 of the Dirac audit waits. The last activity here was 2026-12-15 (Bring layer thread), and no PR since. Next step: identify the positive S₅-symmetric sheet (PR #14927) with the line τC in Riera–Rodríguez period-matrix coordinates, using the symplectic basis change and polC from BringPolarizationForm. Backup: qou-g0n2.
