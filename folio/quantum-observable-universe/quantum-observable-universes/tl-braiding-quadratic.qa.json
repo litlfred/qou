@@ -49,8 +49,23 @@
         "reviewed_at": "2026-12-18T23:03:58.769Z",
         "reviewed_sha": "0648ba33de00fc1ab21f99c93c2f84c21874c56c",
         "evidence": "Statement items 1-5 match QOU.Core.TLBraidingQuadratic.tl_braiding_quadratic conjunct by conjunct: (1) braid defect identity; (2) beta*b=1 + no-torsion on e1-e2 => braid iff (alpha b)^2+delta(alpha b)+1=0, plus stdRep is a TL pair with no torsion; (3) root u, e in {e1,e2}: u unit, (u+e)(v+e)=1 both sides, sigma-sigma^-1=algebraMap(u-v), (u-v)^2=delta^2-4; (4) stdRep faithful, faithful E: sigma=sigma^-1 -> delta^2=4, reduced R: iff, domain: delta^2=4 iff delta=+-2; (5) real q>1 discriminant identity and positivity. Narrative proof explains each step (cancellation in expansion, torsion-freeness + unit beta, u+u^-1=-delta, injectivity, reducedness, factorisation). Lean compiles via lean-compile-14117b.sh exit 0, no sorry/axiom/native_decide."
+      },
+      {
+        "field_hash": {
+          "md": "4e0011e72c60",
+          "ts": "c0be2d6d670f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-tl-braiding-quadratic-2026-12-19",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T00:10:47.323Z",
+        "reviewed_sha": "3cb09c43a013c01321c5a3a10f6d70ff5a92029e",
+        "evidence": "tl_braiding_quadratic states all 5 items with matching hypotheses: (1) braid defect identity verbatim; (2) beta unit as exists b with beta*b=1 and u=alpha*b, no-torsion hyp on e1-e2, iff with u^2+delta*u+1=0, plus std rep (quaternion-algebra ring-first M2) proved a TL pair with no torsion - accepted as equivalent; (3) for e in {e1,e2}: IsUnit u, any v with uv=1 gives two-sided inverse u+e/v+e, sigma-sigma^-1=algebraMap(u-v), (u-v)^2=delta^2-4 - v-quantified inverse accepted since inverses unique (inv_eq_of_quadratic); (4) std rep faithful, faithful algebra sigma=sigma^-1 -> delta^2=4, reduced+faithful iff, domain delta^2=4 iff delta=+-2; (5) real disc identity and positivity. Narrative proof explains each step and follows the Lean route (simp+module expansion, torsion cancel then unit cancel, quadratic_of_root, (u+e)(u^-1+e)=1+(u+u^-1+delta)e, injectivity, reduced square-zero, (delta-2)(delta+2)). Compiled via lcw.sh: no errors, no sorry/axiom/native_decide; #print axioms = [propext, Classical.choice, Quot.sound]."
       }
     ]
   },
-  "updated_at": "2026-12-18T23:03:58.769Z"
+  "updated_at": "2026-12-19T00:10:47.323Z"
 }
