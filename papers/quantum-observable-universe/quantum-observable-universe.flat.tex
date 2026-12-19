@@ -339,7 +339,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-19 (commit \href{https://github.com/litlfred/qou/commit/023c0b0b84e10730ee6d2e111a27be0ed432b49f}{\texttt{023c0b0b8}})}
+\date{2026-12-19 (commit \href{https://github.com/litlfred/qou/commit/74a1d761a5b6b63a9161f92878390f5e6cc75efb}{\texttt{74a1d761a}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-19 (commit \href{https://github.com/litlfred/qou/commit/023c0b0b84e10730ee6d2e111a27be0ed432b49f}{\texttt{023c0b0b8}})}
+{\large 2026-12-19 (commit \href{https://github.com/litlfred/qou/commit/74a1d761a5b6b63a9161f92878390f5e6cc75efb}{\texttt{74a1d761a}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1522,7 +1522,7 @@ Gravity & \defterm{named-choice-n28}{N28} & Coframe soldering of the gravity sum
 Nuclear length and conventions & \defterm{named-choice-n45}{N45} (convention) & Sign and normalisation conventions linking a ribbon or Markov quantity to the Hecke variable: (a) the ribbon-element character torsor $(-1)^{2\rho^\vee(\lambda)}$ relating the Snyder–Tingley sign to the positive-quantum-dimension convention; (b) the Markov-family dictionary $t = -q^3$, $T = -q\,\sigma^{-1}$ with $Q = q^2$, under which the trace parameter is $z = -1/(1+Q)$; and (c) the sign of $\mathrm{Tr}(\sigma^{-1} a)$ in the Markov trace. A different convention renames quantities without changing the masses or $q_0$, and is counted like \refterm{named-choice-n37}{N37} only if shown to alter a compared value. & \refterm{named-choice-n37}{N37}; the \refterm{markov-trace}{Ocneanu–Jones Markov trace} (cited premise, former \refterm{named-choice-n13}{N13}) \\
  & \defterm{named-choice-n47}{N47} & The nuclear length is the pion Compton length: the nearest-neighbour spacing of the close-packed nuclear lattice is $d = \tfrac32\bar\lambda_\pi$ and the strand-pair range is $a = \bar\lambda_\pi/2$, with $\bar\lambda_\pi = \hbar c/m_\pi$ set by $\mathrm{Cal}_\pi$. Every other nuclear length is a fixed multiple of it, and the strong part reads only $a/d = \tfrac13$, so it carries no independent length, while no word of the mass tower has a nuclear Compton length. Fixing $d$ and $a$ also determines the touching-ball contact complex (retiring \refterm{named-choice-n49}{N49}) on the unique four-chromatic close-packed FCC lattice $D_3 \cong Q(A_3)$ (retiring \refterm{named-choice-n48}{N48}), the regular $K_4$ simplex and Yukawa screening products $r_{\mathrm{in}}/R_{\mathrm{circ}} =\allowbreak{} a/d =\allowbreak{} \tfrac13$, $\mu\bar\lambda_\pi = 2$ and $\mu d = 3$ together with the pion-Compton scale of the framing Thomas–Dirac spin-orbit carrier (its radial normalisation stays the separate choice \refterm{named-choice-n43}{N43}), and the five-class dihedral edge-link complex across which multiplicative half-twist ribbon gluing interpolates from open few-body edges to closed bulk edges (\hyperref[thm:fcc-simplicial-dihedral-closure-and-geometric-ratios]{simplicial dihedral closure and geometric ratios}; the few-cell interpolation rule across it stays the separate choice \refterm{named-choice-n44}{N44}). & condition 3(b) of the \hyperref[def:quantum-observable-universe]{quantum observable universe} (former \refterm{named-choice-n46}{N46}) \\
 Vertex completeness & \defterm{named-choice-n63}{N63} & Power-counting cut: every Lagrangian term has mass dimension at most $D = 4$, with fermion $3/2$, scalar $1$, field strength $2$ and derivative $1$. The braid relations, the Hecke quotient and the Frobenius–Perron dimension (the largest growth eigenvalue) give no strand bound, and connected $h$-order is not monotone in mass dimension, so an $h$-order cut cannot replace it. With \refterm{named-choice-n34}{N34}, \refterm{named-choice-n37}{N37}, the matter choice merged into N34 and a single scalar doublet on one weak strand, the cut reproduces the 27 Standard-Model rows with no misses; the only extras are the constant and the $\mathrm{SU}(2)$ and $\mathrm U(1)$ $\theta$ terms (\hyperref[prop:qou-flat-d4-operator-exhaustion]{flat $d \le 4$ operator exhaustion}). Restated as a finiteness premise: \textbf{the action has finitely many couplings}. For a $\mathbb Z$-graded coupling ring without zero divisors (degree = mass dimension), if some term has dimension $D$ and multiplying by a singlet of positive dimension maps terms to terms, three statements are equivalent: every term with a coupling has dimension at most $D$; only finitely many term dimensions carry a coupling; no coupling has negative mass dimension (Lean \texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}N63\allowbreak{}Coupling\allowbreak{}Cut\allowbreak{}Finiteness.\allowbreak{}cut\_\allowbreak{}tfae\_\allowbreak{}ring}). The powers of one coupling of negative dimension couple terms of every larger dimension. The value $D = 4$ is the GK dimension of $\mathrm{Vac} \otimes \overline{\mathrm{Vac}}$ at $n = 2$ (degree-$k$ rank $\binom{k+3}{3}$, \texttt{tensor\_\allowbreak{}rank\_\allowbreak{}sum}) and the socle degree of $\Lambda_q \otimes \Lambda_q$ (ranks $1, 4, 6, 4, 1$); reading the action's dimension as that $D$ is a Reading. The weights $\tfrac32, 1, 2$ (and $1$ for the potential) follow from $D$ and the kinetic orders (\texttt{canonical\_\allowbreak{}weights}). The finiteness premise is not derived. & \refterm{named-choice-n34}{N34}, \refterm{named-choice-n37}{N37} \\
-Nuclear shell and bond & \defterm{named-choice-n43}{N43} & The spin-orbit radial-normalisation premise class setting the effective shell-model $l\cdot s$ coefficient $\kappa$: (b) raw $q^{-2}(q-1)$ versus kinetic $q-1$ radial normalisation; (c) shared radial length scale between the Reeb term and the central well, stated as: the Reeb lift is a polynomial $M = p(W)$ in the central well $W$ (for a well with simple spectrum, every symmetry of the well is a symmetry of the lift); then the $l\cdot s$ source of $aD + p(W)\Gamma$ is exactly $a\,p'(W)\,[D, W]\,\Gamma$, $p'(W)$ times the well gradient, so (b)–(d) live in the one polynomial $p$, one constant $\lambda$ when $p = \lambda X$, and a constant lift has no source (Lean \texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Spin\allowbreak{}Orbit\allowbreak{}Reeb\allowbreak{}Lift\allowbreak{}Polynomial.\allowbreak{}reeb\allowbreak{}Lift\_\allowbreak{}sq\_\allowbreak{}poly}, \texttt{reeb\allowbreak{}Lift\_\allowbreak{}sq\_\allowbreak{}linear}, \texttt{reeb\allowbreak{}Lift\_\allowbreak{}sq\_\allowbreak{}const}); choosing $p$ stays part of the premise; and (d) the Thomas radial reduction $D = -(q-1)/4$. The intrinsic three-dimensional $\mathrm{SU}_q(2)$ Reeb spinor lift (clause (a)) is fixed without a free multiplier: requiring vanishing off-diagonal horizontal–vertical chiral drift at unit horizontal weight uniquely determines the vertical couplings $\beta_+ = -2q^2$ and $\beta_- = 2q^{-2}$, whose $q \to 1$ doubled Levi-Civita characteristic polynomial factors as $(\Lambda -\allowbreak{} (2n+\allowbreak{}3))(\Lambda +\allowbreak{} (2n+\allowbreak{}1))$ with branch separation $4(n+1)$. Across mass number, no single constant half-factor fits both the light ${}^5\mathrm{He}$ $p$-wave splitting and the heavy $N = 50, 82$ two-neutron shell gaps, so an $A$- or $l$-dependent radial overlap across (b)–(d) carries the remaining freedom. In the Dirac reduction the factor $1/2$ between the premise and $\kappa = q - 1$ is equivalent to the Lorentz split of the well (balanced $V_S = -V_V$ against one channel; Ginocchio, nucl-th/9710019); the corpus operator has no vector-type term and does not fix that split. Clause (b)'s raw and kinetic readings differ by $q^{-2}$, never by $2$, and a constant Reeb lift carries no $l\cdot s$ source, so clause (c) is load-bearing. A named candidate for the weight is $1/[2]_q = q^{-2} z_2$, the writhe-blind framed curl factor on the spin doublet ($0.54\,\%$ below $1/2$ at $q_0$); its identification with the $l\cdot s$ weight is refuted beyond leading order: the Conditional hypothesis admits no realisation over $\mathbb R$ at $q > 1$, because the monodromy's $l\cdot s$ shape is $[2l+1]/(2l+1)$ and no $l$-independent weight fits it, and the monodromy, which on $V_l \otimes V_{1/2}$ is exactly $q^{4\,L\cdot S}$, is traceless and without a $1/[2]$ factor (clause (e), the Lorentz channel split of the well, vector-only against balanced, is the factor $2$; the corpus has no vector-channel carrier, the framing phase being excluded since a gauge phase is isospectral and a constant shift leaves $l\cdot s$ unchanged, and a radius-dependent writhe rate remains an open Reading). Rows that use the light-end alternative are Conditional on it; $q_0$ is unchanged. & — \\
+Nuclear shell and bond & \defterm{named-choice-n43}{N43} & The spin-orbit radial-normalisation premise class setting the effective shell-model $l\cdot s$ coefficient $\kappa$: (b) raw $q^{-2}(q-1)$ versus kinetic $q-1$ radial normalisation; (c) shared radial length scale between the Reeb term and the central well, stated as: the Reeb lift is a polynomial $M = p(W)$ in the central well $W$ (for a well with simple spectrum, every symmetry of the well is a symmetry of the lift); then the $l\cdot s$ source of $aD + p(W)\Gamma$ is exactly $a\,p'(W)\,[D, W]\,\Gamma$, $p'(W)$ times the well gradient, so (b)–(d) live in the one polynomial $p$, one constant $\lambda$ when $p = \lambda X$, and a constant lift has no source (Lean \texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Spin\allowbreak{}Orbit\allowbreak{}Reeb\allowbreak{}Lift\allowbreak{}Polynomial.\allowbreak{}reeb\allowbreak{}Lift\_\allowbreak{}sq\_\allowbreak{}poly}, \texttt{reeb\allowbreak{}Lift\_\allowbreak{}sq\_\allowbreak{}linear}, \texttt{reeb\allowbreak{}Lift\_\allowbreak{}sq\_\allowbreak{}const}); choosing $p$ stays part of the premise; and (d) the Thomas radial reduction $D = -(q-1)/4$. The intrinsic three-dimensional $\mathrm{SU}_q(2)$ Reeb spinor lift (clause (a)) is fixed without a free multiplier: requiring vanishing off-diagonal horizontal–vertical chiral drift at unit horizontal weight uniquely determines the vertical couplings $\beta_+ = -2q^2$ and $\beta_- = 2q^{-2}$, whose $q \to 1$ doubled Levi-Civita characteristic polynomial factors as $(\Lambda -\allowbreak{} (2n+\allowbreak{}3))(\Lambda +\allowbreak{} (2n+\allowbreak{}1))$ with branch separation $4(n+1)$. Across mass number, no single constant half-factor fits both the light ${}^5\mathrm{He}$ $p$-wave splitting and the heavy $N = 50, 82$ two-neutron shell gaps, so an $A$- or $l$-dependent radial overlap across (b)–(d) carries the remaining freedom. In the Dirac reduction the factor $1/2$ between the premise and $\kappa = q - 1$ is equivalent to the Lorentz split of the well (balanced $V_S = -V_V$ against one channel; Ginocchio, nucl-th/9710019); the corpus operator has no vector-type term and does not fix that split. Clause (b)'s raw and kinetic readings differ by $q^{-2}$, never by $2$, and a constant Reeb lift carries no $l\cdot s$ source, so clause (c) is needed. A named candidate for the weight is $1/[2]_q = q^{-2} z_2$, the writhe-blind framed curl factor on the spin doublet ($0.54\,\%$ below $1/2$ at $q_0$); its identification with the $l\cdot s$ weight is refuted beyond leading order: the Conditional hypothesis admits no realisation over $\mathbb R$ at $q > 1$, because the monodromy's $l\cdot s$ shape is $[2l+1]/(2l+1)$ and no $l$-independent weight fits it, and the monodromy, which on $V_l \otimes V_{1/2}$ is exactly $q^{4\,L\cdot S}$, is traceless and without a $1/[2]$ factor (clause (e), the Lorentz channel split of the well, vector-only against balanced, is the factor $2$; the corpus has no vector-channel carrier, the framing phase being excluded since a gauge phase is isospectral and a constant shift leaves $l\cdot s$ unchanged, and a radius-dependent writhe rate remains an open Reading). Rows that use the light-end alternative are Conditional on it; $q_0$ is unchanged. & — \\
  & \defterm{named-choice-n44}{N44} & Few-cell crossover of the bond edge-share rule between three-strand $K_4$ port saturation at $A \le 4$ (where each vertex of a $K_4$ $\alpha$-tetrahedron has degree three, matching the three constituent ports with unit edge share $s = 1$) and the closed bulk share $s_4 = \tau(e) = 1/[2]_q$, with the open lone-edge share $s_0 = z_2 = q^3/(q^2+1)$ at the other end, both from the Ocneanu–Jones ribbon trace (cited premise, former \refterm{named-choice-n13}{N13}) applied to the edge cell ($z_2/\tau(e) = q^2$). Proved without retiring the choice (\hyperref[thm:fcc-simplicial-dihedral-closure-and-geometric-ratios]{simplicial dihedral closure and geometric ratios}): across the five tetrahedral-plus-octahedral $D_3$ edge-occupancy classes $k = t_e + o_e \in \{0,1,2,3,4\}$, the monotone half-twist shares $s_4 < s_3 < s_2 < s_1 < s_0$ decompose cluster edge energy into the bulk total plus a boundary excess vanishing on interior $k = 4$ edges, and on closed tetrahedral $D_3$ layers $L_n$ ($A_n = \tfrac23 n(n+1)(n+2)$) the zero-parameter simplicial dihedral closure fraction $\alpha_{\mathrm{dih}}(L_n) =\allowbreak{} \frac{(n-1)^{2}(2n+3)}{n(2n-1)(n+2)}$ vanishes at $n = 1$ ($K_4$) and converges to $1$ in bulk with two-order polynomial cancellation deriving the $c_{\mathrm{surf}}^3 = 16/3$ Bethe–Weizsäcker $A^{-1/3}$ surface law ($1 -\allowbreak{} \alpha_{\mathrm{dih}}(L_n) =\allowbreak{} (16/3)^{1/3} A_n^{-1/3} +\allowbreak{} O(A_n^{-2/3})$). Cell gluing, extensivity \refterm{named-choice-n18}{N18} applied per incident cell (one factor per tetrahedron or octahedron around the edge), fixes the balanced classes whatever the split, $s_{11}^2 = s_{00}\,s_{22}$, so $s_{11} = q/[2]_q$, and on the closed layers $L_n$, where only the classes $(t, o) = (1,0), (0,1), (1,1), (2,2)$ occur (class counts matching the corpus layer formulas, checked by enumeration for $n \le 6$), it fixes the surface ($n^2$) coefficient of the layer energy (\texttt{QOU.\allowbreak{}Pre\allowbreak{}Transcription.\allowbreak{}T2\allowbreak{}N44\allowbreak{}Cell\allowbreak{}Gluing\allowbreak{}Layers}). The unit $K_4$ share is the port-cap override on edges whose endpoints have degree at most three, not a cell-class value: as a cell value, $s_{10} = 1$ with $z_2 < 1$ would make a tetrahedron raise the share, against $s_{k+1} < s_k$. What \refterm{named-choice-n44}{N44} chooses is one number, the split between tetrahedral and octahedral factors; equal factors (link-locality) give $s_k = q^{2 - k/2}/[2]_q$. & \refterm{named-choice-n18}{N18}; the Ocneanu–Jones ribbon trace (cited premise) \\
 Continuum limit & \defterm{named-choice-n64}{N64} & Long-wavelength effective action: with $q_0$ set by the calibrations on the local ambient patch there is no limit of zero lattice spacing $a$, so the four-dimensional gauge, fermion and Hodge actions of the Standard-Model rows 2, 3 and 33 are the long-wavelength effective actions of the lattice at the local ambient patch value $q_0$, valid for wavelengths long against the correlation length $\xi$ with error of order $(a/\xi)^2$. The cutoff in MeV is the energy-scale datum of the units survey, not a further choice. Along the normal of one root wall the kinetic symbol is exact: the $q$-shift is $e^{\lambda\theta}$ with $\theta$ the dilation operator and $\lambda = \ln q$, so the symbol is $4\sinh^2(\lambda\theta/2)$, whose leading term is the local action; the error order $(a/\xi)^2$ is derived (a kinetic rate nonnegative for every $q > 0$ and zero at the vacuum vanishes to second order, and the heat-kernel generator meets this, with the exact coefficient a finite integer polynomial in $(q - q^{-1})^2$). Proved on Bring's irreducible four-dimensional $S_5$ zero-sum hyperplane $W_4 = \{\sum_{i=1}^5 x_i = 0\}$ without retiring the choice (\hyperref[thm:bring-s5-isotropy-and-lattice-greens-pole]{Bring $S_5$ hyperplane quadratic isotropy}): over every commutative ring (with $5$ invertible for normalised ten-root projection), Schur's Lemma forces the unique isotropic quadratic form $\sum_{i=1}^5 k_i^2$ with zero Osterwalder–Schrader per-axis reflection premise, while \refterm{named-choice-n32}{N32} parity $k \mapsto -k$ kills the cubic invariant and pushes anisotropy to $O(a^2 k^4)$ (with $3.6\times$ smaller fourth-moment directional spread than on $\mathbb Z^4$). The lattice adopted here is Bring's $A_4^*$ lattice on $W_4$, in place of the hypercubic $\mathbb Z^4$, so no per-axis reflection premise is chosen. The isotropy also holds for the Hecke symmetry $H_5(q)$ that acts on the $q$-coordinate ring of Bring's curve in place of $S_5$: a quadratic fixed by a Demazure–Lusztig generator $T_i = (Q-1)\pi_i + s_i$ with eigenvalue $Q = q^2$ is exactly one fixed by $s_i$, for every $Q$ (\texttt{QOU.\allowbreak{}Units.\allowbreak{}Hecke\allowbreak{}Demazure\allowbreak{}Quadratic\allowbreak{}Isotropy}). The spacing $a$ is the layer spacing of the walls orthogonal to a root (owner ruling 2026-12-18). Across such a wall only two of the five neighbour pairs move the layer index, so the $A_4^*$ Laplacian is twice the one-axis second difference in neighbour units, and exactly the one-axis second difference in units of $a$. In those units the transfer pole of the former \refterm{named-choice-n65}{N65} is unchanged, and the Delaunay cells of $A_4^*$ are uniformly fat, as the Kuhn cells of $\mathbb Z^4$ are (\texttt{QOU.\allowbreak{}Units.\allowbreak{}A4\allowbreak{}Star\allowbreak{}Delaunay\allowbreak{}Fat}). A second clause is chosen with it: the mass term of the lattice field is taken to be the bulk quantum-pressure gap $\lvert Q\rvert = (q - 1)^2/q$ of Standard-Model row 34. The correlation length $q = e^{a/\xi}$ (former \refterm{named-choice-n65}{N65}) is equivalent to this clause, not derived without it. & — \\
  & \defterm{named-choice-n66}{N66} & Chiral fermions on the lattice: the naive first-difference fermion term $z - z^{-1}$ vanishes exactly at the $2^d$ corners $z = \pm 1$, whose chiralities sum to zero, so in four dimensions it carries sixteen species, eight of each chirality. One chiral species per Standard-Model fermion (rows 5 to 10) therefore needs a premise that breaks one hypothesis of the Nielsen–Ninomiya theorem (Nielsen and Ninomiya, 1981), such as a Ginsparg–Wilson operator or a domain wall. The root-weighted hopping below is itself a domain wall once it runs along an extra direction with a boundary: $z\,S(q, z) =\allowbreak{} q(z -\allowbreak{} q^{-1})(z +\allowbreak{} q^{-1})$, so for real $q > 1$ both zeros lie inside the unit circle and $S$ winds once (at $q^{-1}$ the zeros are $\pm q$ and it winds $-1$); the bulk is gapped, $S(q,z)\,S(q,z^{-1}) =\allowbreak{} h^2 +\allowbreak{} 4\sin^2 k$ on $z = e^{ik}$; and the half-chain carries exactly one zero mode, $\varphi_m = \varphi_0\,q^{-2m}$, on one sublattice, whose profile times $q^{-1}$ is the slot level $K_m = q^{-(2m+1)}$ of \refterm{named-choice-n18}{N18} (Lean \texttt{Domain\allowbreak{}Wall\allowbreak{}Zero\allowbreak{}Mode.\allowbreak{}S\_\allowbreak{}factor}, \texttt{S\_\allowbreak{}factor\_\allowbreak{}deck}, \texttt{zero\allowbreak{}Mode\_\allowbreak{}iff}, \texttt{zero\allowbreak{}Mode\_\allowbreak{}level}; the winding count is the argument principle for real $q$). So one chiral species per fermion is Kaplan's domain-wall mechanism, and its chirality is the root. What remains chosen is that the hopping runs along an extra direction with a boundary. Consistent with \refterm{named-choice-n32}{N32}: under root-weighted hopping $-i(qz-q^{-1}z^{-1})$ (Bessho–Sato Eq. 1 up to scale) the root fixes the sign of the net chirality, and that sign is the root choice of \refterm{named-choice-n32}{N32}, not a further choice: $S(q^{-1}, z) = -S(q, z^{-1})$ for $S = qz - q^{-1}z^{-1}$ (Lean \texttt{Deck\allowbreak{}Involution.\allowbreak{}sym\_\allowbreak{}deck}). The bare choice of root alone breaks no Nielsen–Ninomiya hypothesis: the dispersion $S(q,z)\,S(q,z^{-1}) =\allowbreak{} \lvert Q\rvert(\lvert Q\rvert +\allowbreak{} 4) -\allowbreak{} (z -\allowbreak{} z^{-1})^2$ is the same at both roots and at both corners $z = \pm 1$, with gap set by the quantum-pressure term $\lvert Q\rvert$ (Lean \texttt{Deck\allowbreak{}Involution.\allowbreak{}sym\_\allowbreak{}mul\_\allowbreak{}sym}, \texttt{sym\_\allowbreak{}mul\_\allowbreak{}sym\_\allowbreak{}deck}). & \refterm{named-choice-n5}{N5}, \refterm{named-choice-n34}{N34} \\
@@ -9762,7 +9762,7 @@ Rigidity in the zero-dimensional form "the only solution is $f = 0$" cannot be t
 
 \emph{so that the rigid-monoidal axioms of $\mathbf{C}$ force the potential to be the evaluation map of a $q$-dilogarithm datum with those arguments.}
 
-At the scalar level the correspondence is a matter of definition: a \hyperref[def:q-dilogarithm]{$q$-dilogarithm} datum is a choice of argument operations, an evaluation potential, and the requirement that the potential satisfy the five-term relation for them, so a potential satisfies the pentagon exactly when it is the evaluation map of such a datum. The content of the conjecture is the descent from the categorical pentagon to the scalar one. Together with the uniqueness of the level-2 primitive (\hyperref[prop:q-dilogarithm-exists]{inhabitation of the $q$-dilogarithm structure}), it would make the pentagon axiom name $\mathrm{Li}_2^q$. The descent is the shuffle–associator identification of \cite{faddeev_kashaev1994}; the analytic five-term relation at $q \neq 1$ is a further open step.
+At the scalar level the correspondence is a matter of definition: a \hyperref[def:q-dilogarithm]{$q$-dilogarithm} datum is a choice of argument operations, an evaluation potential, and the requirement that the potential satisfy the five-term relation for them, so a potential satisfies the pentagon exactly when it is the evaluation map of such a datum. The content of the conjecture is the descent from the categorical pentagon to the scalar one. Together with the uniqueness of the level-2 primitive (\hyperref[prop:q-dilogarithm-exists]{inhabitation of the $q$-dilogarithm structure}), it would make the pentagon axiom name $\mathrm{Li}_2^q$. The operator pentagon itself is due to \cite{faddeev_kashaev1994}, who prove it for a Weyl pair and recover Rogers' five-term identity as $q \to 1$; that paper does not treat associators or the shuffle algebra. Written for the operator $S_{1,2}$ on $V \otimes V$ built from the quantum dilogarithm, the pentagon reads $S_{2,3}S_{1,2} =\allowbreak{} S_{1,2}S_{1,3}S_{2,3}$; this form defines a $6j$ symbol and, read on tetrahedra, is the move that cuts a polytope into two tetrahedra or three \cite[§4, eq. (4.10); §6, eq. (6.7)]{1172-4}. That is the associativity of $6j$ symbols, the closest statement in the literature to the identification conjectured here. The descent from the categorical pentagon to the scalar one, and the analytic five-term relation at $q \neq 1$, are the open steps.
 
 \textbf{Two guises of the one pentagon}
 
@@ -39058,9 +39058,9 @@ $S_4$-invariant non-separating cycle (which is what arithmetic genus $4$ and
 geometric genus $3$ mean), $S_4$ acting faithfully on the normalization
 (which is what "$S_4$ survives" means), and a non-hyperelliptic
 normalization (which the Klein quartic is) --- the required configuration
-does not exist.  This is a \emph{structural exclusion}, licensed by
-a proved invariant rather than by a numerical near-miss, and unlike the two
-earlier failures it bears on the conjecture rather than on an argument
+does not exist.  This is a \emph{structural exclusion}: it rests on
+a proved invariant rather than on a numerical near-miss, and unlike the two
+failures above it bears on the conjecture itself rather than on an argument
 for it.
 
 What remains are the escapes, named precisely.  A
@@ -39116,8 +39116,8 @@ The 3 and $\bar{3}$ are complex conjugate (not self-dual), matching
 the Günaydin--Gürsey decomposition
 $\mathrm{Im}(\mathbb{O}) \cong\allowbreak{} \mathbb{R} \oplus\allowbreak{} \mathbb{C}^3$
 under $\mathrm{SU}(3)_{\mathrm{c}} \subset G_2$ \cite{gunaydin-gursey1973}.
-Non-self-duality is what the $\mathrm{Sym}^2$ gate consumes, so this is
-load-bearing rather than an attribution: a self-dual $3$ would
+Non-self-duality is what the $\mathrm{Sym}^2$ gate consumes, so the argument
+needs it, not just cites it: a self-dual $3$ would
 carry a singlet in $\mathrm{Sym}^2$ and fail the gate. For the octonionic
 triple itself the complex type is proved, not cited: no nonzero
 $\mathfrak{su}(3)$-invariant bilinear pairing $\mathbf{3} \otimes \mathbf{3} \to\allowbreak{} \mathbf{1}$ exists.
@@ -39663,8 +39663,8 @@ vanishing alternating channel and not in some unaccounted-for piece.
 
 \textbf{Pending.}
 The same caveat applies here as to the
-\hyperref[rem:q-deformation-weight-lattice]{$q$-deformation of the weight lattice} above, and it is load-bearing in this one
-place because $N = 3$ is the chapter's central open problem.  What is
+\hyperref[rem:q-deformation-weight-lattice]{$q$-deformation of the weight lattice} above, and here it matters
+because $N = 3$ is the chapter's central open problem.  What is
 proved is the \emph{arithmetic} of the row cap on the channel
 dimensions: $\dim V_{(1^3)}^{\mathfrak{gl}_N}$ is \emph{taken} to be
 $\binom{N}{3}$ and the reasoning is about $\binom{N}{3}$ alone, every step
@@ -48783,7 +48783,7 @@ Hence $2c_k = 0$, so $c_k = 0$ when $R$ has no $2$-torsion, and $f = 0$. The sam
 
 In characteristic $2$ the sign representation is trivial, and $f(w) = w_1 + w_2 + w_3$ is a nonzero equivariant map, so the hypothesis on $2$ cannot be dropped.
 
-\textbf{Part (4): zero volume annihilates the W-plane term.} If $\mathrm{Vol} = 0$ then $\mathfrak{m}_e \cdot \mathrm{Vol} \cdot q =\allowbreak{} \mathfrak{m}_e \cdot 0 \cdot q =\allowbreak{} 0$ in any commutative ring, for every $\mathfrak{m}_e$ and $q$. The content is not the multiplication but the bookkeeping it licenses: a channel whose sub-link is not hyperbolic contributes nothing through this term, whatever its scale. ∎
+\textbf{Part (4): zero volume annihilates the W-plane term.} If $\mathrm{Vol} = 0$ then $\mathfrak{m}_e \cdot \mathrm{Vol} \cdot q =\allowbreak{} \mathfrak{m}_e \cdot 0 \cdot q =\allowbreak{} 0$ in any commutative ring, for every $\mathfrak{m}_e$ and $q$. The content is not the multiplication but the bookkeeping it allows: a channel whose sub-link is not hyperbolic contributes nothing through this term, whatever its scale. ∎
 \end{proof}
 
 \begin{theorem}[{Binding closure, conditional on the per-term mass identity}]
@@ -54205,7 +54205,7 @@ and both sides now carry \textbf{natural} exponents. Clearing denominators reduc
 
 \textbf{Remark: what the verification costs}
 
-This section records how the verification behaves as it scales. It is a report on carrying out the computation, not part of the theorem.
+The cost of the verification grows with the size of the triangulation as follows.
 
 The obvious worries about scaling this up are that the certificates grow with the field degree, and that the product over tetrahedra outruns the available finite-product lemmas. Both were expected to bite; both were measured, and neither did.
 
@@ -54538,9 +54538,9 @@ The mechanism is that $\Lambda(\theta_1) +\allowbreak{} \Lambda(\theta_2) +\allo
 \]
 which say that the second edge parameter of the relabelled tetrahedron is the third of the original, and the third is the first.
 
-\textbf{Where this is load-bearing}
+\textbf{Where it is used}
 
-It is what makes the $5_2$ volume expression a theorem rather than a coincidence. SnapPy's triangulation of $5_2$ has shapes $(y_1,\; 1/(1-y_1),\; y_1)$ — the middle tetrahedron carries the \textbf{second edge parameter} of $y_1$, not $y_1$ itself. An earlier model in this corpus took all three to be $y_1$ and obtained the right total for a reason it did not state. With relabelling invariance the total $3\,D(y_1)$ follows from the actual shapes, and the earlier agreement is explained rather than relied upon.
+It is what makes the $5_2$ volume expression a theorem rather than a coincidence. SnapPy's triangulation of $5_2$ has shapes $(y_1,\; 1/(1-y_1),\; y_1)$ — the middle tetrahedron carries the \textbf{second edge parameter} of $y_1$, not $y_1$ itself. With relabelling invariance the total $3\,D(y_1)$ follows from the actual shapes.
 
 \textbf{The law of sines}
 
@@ -56163,7 +56163,7 @@ rather than assumed — in a general field it can vanish, so assuming it would
 have been a hidden hypothesis.
 
 The four closure rows are retained as sanity checks — they confirm the invariant
-is normalised so the unknot is $1$ — but they are no longer load-bearing.
+is normalised so the unknot is $1$ — but the argument does not depend on them.
 
 \textbf{The proposition is convention-independent.} $\mathrm{tr}_M(\sigma_i\sigma_j) =\allowbreak{} z^2$
 follows from the Markov axiom alone and holds for any Markov parameter. So the
@@ -57611,7 +57611,7 @@ $\mathrm{Vol}(\mathcal{B}_3)$ in the canonical formalism),
   \item \textbf{GB filtration level}: N/A — the Bloch group lives at the
 decategorified level (image of $K_3(\mathbb{C})$ in $\mathbb{R}$);
 no Coxeter length attaches naturally.
-  \item \textbf{Jet order}: $h^4$ (the load-bearing claim is at the next-order
+  \item \textbf{Jet order}: $h^4$ (the main claim is at the next-order
 regulator level beyond the $h^0$ volume).
   \item \textbf{Bar-symmetry status}: bar-symmetric.  The Beilinson regulator
 $r_2[z] =\allowbreak{} \mathrm{Im}\,\mathrm{Li}_2(z) +\allowbreak{} \ldots$ is bar-symmetric
@@ -62820,7 +62820,7 @@ $k = 1, 2$, where the polynomial terms still contribute and direct expansion giv
 
 The statement carries one condition the display above leaves implicit: that the certificate under discussion is one the pipeline actually emitted. A mass-derivation certificate is a tuple of numbers that records no provenance — a tuple with a negative $B_{\mathrm{pred}}$ is still a well-formed tuple. Stated for \emph{every} certificate, the \refterm{mass-identity}{mass identity} is false, so the identity is asserted only for pipeline-derived certificates, and that condition is taken as a hypothesis. The ten AME-validated \cite{ame2020} atoms below are proved to satisfy the identity directly, without the conditional hypotheses.
 
-One hypothesis in the formal statement is free rather than load-bearing: the Yekutieli condition is the mere existence of a braid element, which the mass identity does not mention.
+One hypothesis in the formal statement is not used: the Yekutieli condition is the mere existence of a braid element, which the mass identity does not mention.
 \end{conjecture}
 
 \begin{table}[htbp]
@@ -63036,7 +63036,7 @@ the inheritance step.
 \label{sec:alpha-k-procedure-atom-word-mass}
 \sectionannot{sec:alpha-k-procedure-atom-word-mass}
 \phantomsection\label{sec:alpha-k-procedure-atom-word-mass-preamble}
-The end-to-end binding derivation of the previous section needs the canonical Hecke word of each nucleus, and for composite nuclei that word has to be found by coupling confinement problems across strand counts. This section records that programme and the results proved along the way. Two opening tables give the stages of the binding-energy pipeline with their status and the semidefinite-program diagnostics for light nuclei. The \hyperref[conj:joint-tower-sdp-confinement]{joint mass-tower confinement SDP} at $q_0$, with Gröbner–Shirshov and jet-order tracking, is stated as a conjecture, with tables of its evaluation stages and of the cluster embeddings such as $H_{12}^{\otimes 2} \hookrightarrow H_{24}$.
+The end-to-end binding derivation of the previous section needs the canonical Hecke word of each nucleus, and for composite nuclei that word has to be found by coupling confinement problems across strand counts. This section gives that programme and the results proved along the way. Two opening tables give the stages of the binding-energy pipeline with their status and the semidefinite-program diagnostics for light nuclei. The \hyperref[conj:joint-tower-sdp-confinement]{joint mass-tower confinement SDP} at $q_0$, with Gröbner–Shirshov and jet-order tracking, is stated as a conjecture, with tables of its evaluation stages and of the cluster embeddings such as $H_{12}^{\otimes 2} \hookrightarrow H_{24}$.
 
 Two results are proved. The \hyperref[prop:rho-k-h3a-refinement]{$H_{3A}$ refinement of $\rho_K$} computes the categorical density beyond leading order over the \refterm{wedderburn-decomposition}{Wedderburn} blocks of $H_{3A}$, from a refinement balance taken as hypothesis; whether a given atom satisfies the balance is not decided. The \hyperref[prop:knot-operator-transition]{knot-operator transition} computes the dominant normal-form terms of the nucleon-addition operators for $A \le 3$ by reduction to $S_3$ at $q = 1$, and a \hyperref[rem:knot-operator-transition-closures]{remark} identifies their closures as unknot, unknot and Hopf link. Between them, a \hyperref[conj:sigma-shell-from-beta-chain-derivation]{staircase closed form for $\sigma_{\mathrm{shell}}$} is conjectured; it vanishes identically at $z = q^3/(q^2+1)$.
 
@@ -74929,7 +74929,7 @@ $e_ie_j$ & $\sigma$ & $1$ & $0$ & EM repulsion \\
 \label{sec:molecular-assembly-projector}
 \sectionannot{sec:molecular-assembly-projector}
 \phantomsection\label{sec:molecular-assembly-projector-intro}
-The molecular braid places several sub-units in one algebra $H_N(q)$ but says nothing about how their shared content is distributed. Before specialising to any one molecule, this section records the algebraic structure that every assembly carries, with \hyperref[prop:assembly-projector-exists]{the existence of the symmetric assembly projector} as its central result.
+The molecular braid places several sub-units in one algebra $H_N(q)$ but says nothing about how their shared content is distributed. Before specialising to any one molecule, we describe the algebraic structure that every assembly carries, with \hyperref[prop:assembly-projector-exists]{the existence of the symmetric assembly projector} as its central result.
 
 The sub-units fix a \hyperref[def:molecular-strand-partition]{molecular strand-partition} $\lambda = (n_1,\dots,n_k)$ of $N$, and the assembly factors through the \hyperref[def:parabolic-hecke-subalgebra]{parabolic subalgebra} $H_\lambda(q) \hookrightarrow H_N(q)$ generated inside the blocks; the cross-block generators are what bonding adds. Against this factorisation one defines the \hyperref[def:molecular-assembly-projector]{assembly projector} $e_{\lambda,\mu}$ onto a \refterm{wedderburn-decomposition}{Wedderburn block} $\mu$ of $H_N(q)$, a $q$-Young symmetriser by \hyperref[rem:molecular-assembly-projector-remark]{the accompanying remark}; projection onto the one-row block $(N)$ is called delocalisation. The proposition shows that this projector exists for every $\lambda$ and is idempotent whenever the Poincaré polynomial of $S_N$ is nonzero. \hyperref[ex:benzene-symmetric-projector]{Benzene} is the case $\lambda = (2,2,2)$, $\mu = (6)$.
 
@@ -89465,7 +89465,7 @@ The \hyperref[sec:hecke-operations]{operator dictionary} fixes the normal-form c
 The appendix proves no new theorems. Its tables are lookups of results proved elsewhere and comparisons with measurement, each row labelled by its epistemic tier; the shell structure of the last section is conditional on the shell-transition conjecture, and first-principles nuclear binding magnitudes remain open.
 
 \phantomsection\label{prose:intro-hecke-operations}
-The main text writes every particle as a three-strand braid word, and comparing two words requires a canonical form. The \refterm{hecke-algebra}{Iwahori--Hecke algebra} $H_3(q)$ supplies one: its quadratic skein relation reduces any word to a combination of six normal-form basis elements. This section records that reduction as a lookup dictionary, so that later tables can quote normal forms without rederiving them.
+The main text writes every particle as a three-strand braid word, and comparing two words requires a canonical form. The \refterm{hecke-algebra}{Iwahori--Hecke algebra} $H_3(q)$ supplies one: its quadratic skein relation reduces any word to a combination of six normal-form basis elements. This section lists that reduction as a lookup dictionary, so that later tables can quote normal forms without rederiving them.
 
 The \hyperref[rem:hecke-operations]{operation dictionary} states the three rewriting relations (Hecke, Yang--Baxter, Hecke inverse) and applies them to \hyperref[tbl:hecke-operations-table1-data]{composite operations} and to the \hyperref[tbl:hecke-operations-table2-data]{iterated Borromean word} $(\sigma_0\sigma_1^{-1})^k$. The normal form of the Borromean braid $B_3$ then exposes its \hyperref[rem:borromean-gluon-content]{gluon content}: at $q_0$ the two gluon coefficients nearly cancel but do not, so $B_3$ meets the colour-singlet condition only approximately. The second half computes, symbolically in $h = q - q^{-1}$, how each \hyperref[rem:knot-operator-basis-table]{knot operator acts on pairs of basis elements}: the basis multiplication table, drawn as \hyperref[fig:knot-operator-products]{braid products}, and the bilinear actions of $\sigma_0$ and of the electron word $e^- = \sigma_0\sigma_1\sigma_0$, which show which incoming pairs open the electron channel.
 
@@ -92381,8 +92381,8 @@ why the split recorded in
 \textbf{The $W_{-1}$ determinant.} The magnitude $2$ is the "$\det \pm 2$"
 phenomenon of the $W_{-1}$ block. The sign matters and is easy to get wrong:
 $W_{-1}(0)$ carries denominators of $6$ from the $c$-slot subtraction, so it
-is a matrix over $\mathbb{Q}$ and its determinant is $-2$. An earlier framing
-assumed a fitted integer $+2$; the honest statement is the rational one.
+is a matrix over $\mathbb{Q}$ and its determinant is $-2$, a rational
+statement rather than an integer one.
 
 \textbf{Why these are finite checks}
 
@@ -95642,8 +95642,8 @@ stated as conjectures.
 
 Replacing $\mathbb{R}$ with $\mathbf{No}$ appears to give up Lebesgue
 measure, Hilbert-space completions, and hyperbolic geometry. A survey
-of the QOU development shows that most of these are never used in a
-load-bearing way (see
+of the QOU development shows that most of these are never used in an
+essential way (see
 \hyperref[rem:analytic-obstructions]{analytic obstructions}):
 
 \begin{itemize}
@@ -96335,8 +96335,8 @@ is the hyperbolic volume and the Chern–Simons invariant of the complement.
 each proving their Theorem 1.1 for the knot named, so the three are discharged
 individually rather than as a family.
 
-$6_2$ is the canonical $^2$H knot closure, so its row is load-bearing for the
-binding-scale identification rather than illustrative.
+$6_2$ is the canonical $^2$H knot closure, so the
+binding-scale identification depends on its row.
 \end{table}
 
 \begin{table}[htbp]
@@ -98249,7 +98249,7 @@ $(\log \omega)/\omega$, which in the Berarducci--Mantova hierarchy
 \cite{berarducci-mantova2018} sits \textbf{strictly between grade $-1$ and
 grade $0$}: it exceeds $c/\omega$ for every real $c$, and is exceeded by
 $\omega^{-1+\varepsilon}$ for every real $\varepsilon > 0$. Two statements
-follow, and both are load-bearing:
+follow, and both are needed:
 
 \begin{enumerate}
   \item $\mathrm{ord}_\omega(\delta) = -1$ in the \textbf{coarse} grading. The
@@ -98826,14 +98826,14 @@ Reference & What is actually used \\
   \caption{Summary of analytic obstructions under the surreal lift}
   \label{tbl:analytic-obstructions-table2-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.505\linewidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.54\linewidth}}
 \toprule
 Apparent obstruction & Actually bites? \\
 \midrule
 Lebesgue measure & Only in Möbius energy proof (1 block) \\
 Haar measure & No — "categorical Haar" is Frobenius counit \\
 Hausdorff measure & No — dimension is a rational function of $q$ \\
-Hilbert completion & No — stylistic in 1 block, not load-bearing \\
+Hilbert completion & No — stylistic in 1 block, no argument uses it \\
 Spectral theorems / unitarity & No — Hoefsmit is algebraic \\
 Smooth-manifold structure & No — algebraic substitutes throughout \\
 $\mathrm{PSL}(2, \mathbb{C})$ & Only in Möbius/knot-complement setup \\
@@ -99408,7 +99408,7 @@ The axiom $\mathrm{birthday}(\iota r) \le\allowbreak{} \omega$ places every real
 
 Two numbers with equal birthday are indistinguishable to every predicate of the birthday, so no criterion phrased in $\mathrm{birthday} \circ \iota$ can separate them, however cleverly chosen.
 
-The conjecture's own wording already said where to look. \emph{Trajectory} is load-bearing: Liouville and Roth are about how fast rationals approximate $\alpha$, which in surreal terms is the shape of the \textbf{sign expansion} — the path — not the ordinal at which it terminates.
+The conjecture's own wording already said where to look. The word \emph{trajectory} matters: Liouville and Roth are about how fast rationals approximate $\alpha$, which in surreal terms is the shape of the \textbf{sign expansion} — the path — not the ordinal at which it terminates.
 
 \textbf{The obstruction does not transfer}
 
@@ -99744,7 +99744,7 @@ $\mathbf{On}_p$ in characteristic $p$ (Lenstra--Conway).
 
 \textbf{Note on this paper}
 
-This conjecture is \textbf{not} load-bearing for QOU's main results; the aether value $q_0$ is generic (not a root of unity). The binary Hoefsmit / char-$0$ surreal picture applies throughout this paper. The char-$p$ extension is included here as a conceptual companion. It records how the Hoefsmit machinery maps into the modular setting.
+QOU's main results do \textbf{not} depend on this conjecture; the aether value $q_0$ is generic (not a root of unity). The binary Hoefsmit / char-$0$ surreal picture applies throughout this paper. The char-$p$ extension is included here as a conceptual companion. It shows how the Hoefsmit machinery maps into the modular setting.
 
 \textbf{Background: nimber surreals}
 
@@ -101338,7 +101338,7 @@ When the object being graded lies in the algebra, use both halves.
 \textbf{QCD vocabulary: five words that mean something else here}
 
 Every collision above is \textbf{internal} — two objects inside this framework
-wearing one glyph. This section records a different hazard: five terms that
+wearing one glyph. A different hazard is five terms that
 carry a standard meaning in QCD and a \emph{different}, unrelated meaning in this
 paper. The risk is not that two of the paper's own objects are confused, but
 that a reader encountering a standard QCD noun misreads it in its continuum-scattering sense.
@@ -105977,6 +105977,12 @@ Grete Hermann.
 \newblock {Die Frage der endlich vielen Schritte in der Theorie der
   Polynomideale}.
 \newblock {\em Mathematische Annalen}, 95(1):736--788, 1926.
+
+\bibitem{1172-4}
+Kazuhiro Hikami.
+\newblock {Notes on Construction of the Knot Invariant from Quantum Dilogarithm
+  Function}.
+\newblock {\em RIMS K{\^{o}}kyûroku}, 1172, 2000.
 
 \bibitem{hikami2006}
 Kazuhiro Hikami.
