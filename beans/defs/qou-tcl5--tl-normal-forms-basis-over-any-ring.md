@@ -63,3 +63,6 @@ Step 1-2 (basis over any R) is ALREADY ON MAIN, reached by a different route tha
 Step 3 state: `KaroubiTLDecomp` gives T δ N ≅ ⨁ S_s with ballot multiplicities and Hom(S s, S t) = 0,
 `KaroubiTLSemisimple.endJWRectEquiv` gives End(S) ≃ K, both when every [k] is a unit. Remaining:
 the algebra-level Wedderburn iso and Ext¹/HH² vanishing. No overlap with PR 15926 (Hom(1,V^{⊗2k}) count).
+
+## 2026-12-19 PR 15956
+PR https://github.com/litlfred/qou/pull/15956 — KaroubiTLWedderburn.lean (TL_n ≅ ∏ Module.End blocks of size tlMult, semisimple and Ext¹ = 0 when Gram values are units; non-vacuous at TL_4(5/2) over ℚ) plus the stale basis note fix. Checks: strangler clean, nonexact green, KG pass, axioms clean. Open: HH² vanishing. Bean stays in-progress.
