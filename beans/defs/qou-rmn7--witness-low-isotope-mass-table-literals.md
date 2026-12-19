@@ -1,7 +1,7 @@
 ---
 # qou-rmn7
 title: Witness the recomputed-low-isotope-mass-table table2/3 literals (20) from the tr-m-q-hecke-seminormal producer
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - witness
     - unstaffed
 created_at: 2026-12-10T20:00:00Z
-updated_at: 2026-12-19T04:00:07Z
+updated_at: 2026-12-19T11:18:14Z
 parent: qou-10v9
 ---
 
@@ -35,3 +35,7 @@ The blocks moved to observations/ (Vol III rename). table1-data already cites tr
 - table2: the LO 'predicted' masses are plain constituent sums of CODATA anchors (D 1877.837509 = m_p + m_n), so the column is arithmetic on inputs, not a prediction; several binding witnesses carry 1877.8375 (binding-K-direct, hecke-channel-binding, deuteron-from-scratch-ledger).
 - table3: values are tr_M * E0 with E0 ~ 4.186 MeV (0.4447/0.10624), the order-zero E0. Main now carries other E0 values (gg-gluon-segment re-runs at 4.545), and cal-3 Q_beta just moved to CODATA 2022 (8bebfd5ad). Witnessing table3 needs the Q_beta/E0 owner to say which E0 the table means.
 Left todo.
+
+
+## 2026-12-19 table2 witnessed (PR 15771, commit 04f058cca4)
+New producer computations/low_isotope_lo_constituent_table.py (CODATA 2022 via qou_substrate.codata) emits computations/low-isotope-lo-constituent-table.witness.json; table2 block cites it. Moved: masses 1-6 keV (2018 -> 2022); 4He CODATA 3727.379378 -> 3727.379412 (old literal matched no edition); 4He binding 28.295 -> 28.296. Delta / rel err unchanged. table3 still open: needs which E0 the table means (order-zero 4.186 vs current).
