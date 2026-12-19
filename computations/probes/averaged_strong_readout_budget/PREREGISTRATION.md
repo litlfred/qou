@@ -266,3 +266,32 @@ Verdict:
 - the corpus term is TOO STIFF / TOO SOFT otherwise, with the difference reported.
 No term is added to the readout or the producer. Scope (a): one corpus derivation tested against one
 readout; a miss does not exclude a potential half of another form.
+
+## Addendum 11 (2026-12-19, before running): does pion-range Wigner exchange supply the missing stiffness?
+
+After Addenda 9 and 10, the readout needs a total symmetry coefficient of
+c_total = a_kin + c_cells + 8.143 = 11.674 + 10.479 + 8.143 = 30.296 MeV, while the corpus contact-force
+reading (arm L1) gives a_kin + c_pot = 23.003 MeV. The Hugenholtz-Van Hove split (Lean
+HvhEffectiveMassQuadratic.lean) says a potential that rises with momentum (m* < m) adds stiffness. A
+finite-range attractive Wigner force does that through its exchange term. The corpus range is the pion
+Compton length, R0_FM = lambda-bar_pi (coulomb_energy.R0_FM). Nothing is fitted.
+
+Model, fixed now (Hartree-Fock, spin-saturated, 4 species p-up, p-down, n-up, n-down):
+- k_F from the corpus FCC density: eps_F = 35.0231 MeV (Addendum 9), k_F = sqrt(2 m_N eps_F)/(hbar c),
+  m_N the model nucleon mean; k_p = k_F (1 - delta)^(1/3), k_n = k_F (1 + delta)^(1/3).
+- Force: Wigner Yukawa, V~(q) = t0 mu^2/(q^2 + mu^2), mu = 1/a. Primary arm a = lambda-bar_pi; secondary,
+  labelled, a = lambda-bar_pi/2 (two-pion range). Contact limit (mu -> infinity) is reported as a check: it
+  must reproduce L1 exactly.
+- Energy density: kinetic (bare m_N) + (1/2) t0 rho^2 - (1/2) sum over species t0 mu^2 I(k_s)/(2 pi)^6,
+  I(K) = int_0^{2K} 4 pi q^2 Vlens(q)/(q^2 + mu^2) dq, Vlens(q) = (pi/12)(4K + q)(2K - q)^2 (volume of the
+  overlap of two balls of radius K at distance q).
+- t0 is fixed by E/A(delta = 0) = -a_vol with a_vol = 12.975 MeV (the readout's own, Addendum 10), the same
+  normalisation as L1.
+- S_HF = (1/2) d^2(E/A)/d delta^2 at delta = 0 (mpmath). Also reported: m*/m at k_F from the HF
+  single-particle potential, and the HVH terms.
+Verdict (primary arm):
+- CLOSES if |S_HF - 30.296| <= 2;
+- STIFFENS (partly closes) if S_HF >= 23.003 + 2 and not CLOSES;
+- NO GAIN otherwise.
+Diagnostic, not scored: the same with a_vol = 15.8. Scope (a): one force shape at one corpus range; a fail
+does not exclude other momentum dependence.
