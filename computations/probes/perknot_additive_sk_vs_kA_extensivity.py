@@ -207,7 +207,7 @@ def main() -> int:
         results[name] = {
             "order_desc": c_order,
             "order_matches_mu": order_match,
-            "D_rank_in_candidate": d_rank_cand,     # μ_ext has D at rank 2
+            "D_rank_in_candidate": d_rank_cand,     # compared with mu_ext's D rank (mu_d_rank)
             "spearman_vs_mu": rho,
             "spread_max_over_min": cspread,
             "monotone_or_uniform_note": (
@@ -229,8 +229,9 @@ def main() -> int:
     # decisive prune criterion: no real candidate reproduces μ_ext's SHAPE
     any_order_match = any(
         results[n]["order_matches_mu"] for n in real_names)
+    mu_d_rank = mu_order.index('D') + 1
     any_d_second = any(
-        results[n]["D_rank_in_candidate"] == 2 for n in real_names)
+        results[n]["D_rank_in_candidate"] == mu_d_rank for n in real_names)
 
     if any_order_match and beats_junk:
         verdict_tag = "LEAD"
@@ -268,7 +269,7 @@ def main() -> int:
     print(f"  best junk control   : {best_junk} (Spearman {mp.nstr(rho_junk, 3)})")
     print(f"  real beats junk by >0.25 ? {beats_junk}")
     print(f"  any real order == mu order ? {any_order_match}")
-    print(f"  any real puts D at rank 2 (as mu_ext) ? {any_d_second}")
+    print(f"  any real puts D at rank {mu_d_rank} (as mu_ext) ? {any_d_second}")
     print(f"\n  VERDICT: {verdict_tag}")
 
     verdict = (
@@ -341,7 +342,7 @@ def main() -> int:
         "best_junk_spearman": fmt(rho_junk),
         "real_beats_junk_by_0p25": bool(beats_junk),
         "any_real_order_matches_mu": bool(any_order_match),
-        "any_real_D_at_rank2": bool(any_d_second),
+        "any_real_D_at_mu_rank": bool(any_d_second),
     })
     w.add_data("verdict_tag", verdict_tag)
     w.add_data("verdict", verdict)
