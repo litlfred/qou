@@ -68,6 +68,7 @@ from ._witness_io import (  # re-exported, incl. private names that callers read
     _TAKEOVER_OVERRIDE_ENV as _TAKEOVER_OVERRIDE_ENV,
     _check_producer_takeover as _check_producer_takeover,
     _mpf_strict_json_default as _mpf_strict_json_default,
+    _setdefault_provenance as _setdefault_provenance,
     _strip_ephemeral_fields as _strip_ephemeral_fields,
     _top_level_data_keys as _top_level_data_keys,
     _witness_builder_json_default as _witness_builder_json_default,
