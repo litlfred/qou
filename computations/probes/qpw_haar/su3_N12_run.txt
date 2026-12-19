@@ -73,3 +73,20 @@ loaded ideal ckpt
 ideal pivots 48620
 weight-0 unknowns 6842
 resumed rank 5235 skip 4500
+x 4600 deg 12 rank 5396 / 6842 18s
+x 4800 deg 12 rank 5824 / 6842 113s
+x 5000 deg 12 rank 6121 / 6842 284s
+x 5200 deg 12 rank 6413 / 6842 492s
+P8 Delta(D)=D(x)D: True
+monomials 293930
+loaded ideal ckpt
+ideal pivots 48620
+weight-0 unknowns 6842
+resumed rank 6121 skip 5100
+x 5200 deg 12 rank 6413 / 6842 107s
+x 5400 deg 12 rank 6413 / 6842 412s
+x 5600 deg 12 rank 6649 / 6842 634s
+x 5800 deg 12 rank 6649 / 6842 1004s
+x 6000 deg 12 rank 6649 / 6842 1307s
+x 6200 deg 12 rank 6793 / 6842 1490s
+x 6400 deg 12 rank 6793 / 6842 1798s
