@@ -307,6 +307,33 @@ theorem seminormalBlock_ne_scalar (s : K) :
 
 end SeminormalBlock
 
+section SeminormalBlockRing
+
+variable {R : Type*} [CommRing R] (q qi a : R)
+
+/-- **Ring-first generic block** `B(a)` over any commutative ring, with the inverse carried as the
+explicit parameter `qi` (the Hecke normalisation `qi = q⁻¹` of `Hecke R q qi n`) instead of a field
+inverse.  Same entries as `seminormalBlock`, no division and no field. -/
+def seminormalBlockR : Matrix (Fin 2) (Fin 2) R :=
+  !![a, 1; a * (q - qi) - a ^ 2 + 1, (q - qi) - a]
+
+/-- **Quadratic relation over a commutative ring** (no field, no division): when `q * qi = 1`,
+`B(a)² = (q - qi)·B(a) + (q·qi)·1`.  Trace `q - qi` and determinant `-1` are identities of the
+entries, so Cayley–Hamilton is `ring`; the hypothesis only identifies the constant `1 = q·qi`. -/
+theorem seminormalBlockR_quadratic (hqi : q * qi = 1) :
+    seminormalBlockR q qi a * seminormalBlockR q qi a
+      = (q - qi) • seminormalBlockR q qi a + (q * qi) • (1 : Matrix (Fin 2) (Fin 2) R) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [seminormalBlockR, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    first | ring1 | linear_combination (-1 : R) * hqi
+
+/-- The field block is the ring-first block at `qi = q⁻¹` (definitional). -/
+theorem seminormalBlock_eq_seminormalBlockR {K : Type*} [Field K] (q a : K) :
+    seminormalBlock q a = seminormalBlockR q q⁻¹ a := rfl
+
+end SeminormalBlockRing
+
 /-- The concrete `(2,1)` seminormal matrix `S1` is exactly the generic block at `a = -1/(q³+q)`
 (sorry-free), tying the hand-verified `2×2` case to the general building block. -/
 theorem S1_eq_seminormalBlock (q : ℝ) (hq : q ≠ 0) :
