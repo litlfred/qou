@@ -1,17 +1,18 @@
 """Isotope and multi-molecule checks for the diatomic frame (issue #13793).
 Preregistered in docs/audits/diatomic/2026-12-12-isotope-multimolecule-preregistration.md.
-mpmath throughout. Inputs: library/nist-webbook-*/constants.json (NIST, owner-permitted)."""
+mpmath throughout. Inputs: computations/data/nist-webbook-*/constants.json (NIST, owner-permitted)."""
 import json, mpmath as mp
 _F = lambda x: __import__("mpmath").mpmathify(x)  # stays mpf; JSON via _J
 _J = lambda x: __import__("mpmath").nstr(x, 15)
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'qou-substrate', 'python'))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
 set_compute_dps()  # sets mp.dps from the precision module
 Q = mp.mpf("1.1099785827513808075916690956107688798744991218736")
 def qn(n): return (Q**n - Q**-n)/(Q - 1/Q)
 def load(k):
-    c = json.load(open(f"library/nist-webbook-{k}/constants.json"))
+    c = json.load(open(f"computations/data/nist-webbook-{k}/constants.json"))
     return {a: mp.mpf(str(b)) for a, b in (c.get("X_state") or c["X_1Sigma_g_plus"]).items()}
 M = {"H":"1.00782503","D":"2.01410178","N":"14.0030740","C":"12.0","O":"15.9949146","Cl":"34.96885268"}
 M = {k: mp.mpf(v) for k, v in M.items()}
@@ -39,7 +40,7 @@ hc = mp.mpf("1.986445857e-23")  # placeholder replaced below
 out["III"] = {}
 amu_over_me = mp.mpf("1822.888486")      # unit conversion, not a model input
 Eh_cm = mp.mpf("219474.6313632")         # hartree in cm^-1, unit conversion
-a0 = mp.mpf("0.529177210903")            # angstrom
+a0 = (mp.mpf(_codata_value("Bohr radius")) * 10**10)            # angstrom
 out["III"]["units"] = "kappa in E_h/a0^2, rho in a0, via standard unit conversions"
 for n, m in C.items():
     mur = MOL[n][1]*amu_over_me                 # mass in m_e

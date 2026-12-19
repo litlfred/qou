@@ -6,7 +6,7 @@ export default remark({
   title:
     "Discrete regime switches in SDP cross-channel couplings across isotopes",
   lean: { ref: "qou:QOU.Observations.SDPRegimeSwitch",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "rem:unified-iterative-correction",

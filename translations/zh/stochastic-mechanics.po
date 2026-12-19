@@ -17,13 +17,18 @@ msgstr "随机力学"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr "引言"
+msgid "Stochastic Markov kernels, pilot-wave scope, and the logarithmic-mean chain rule"
+msgstr "随机 Markov 核、导航波适用范围与对数均值链式法则"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Markov axioms and braid-link enumeration"
-msgstr "马尔可夫公理与辫–链环枚举"
+msgid "Markov braid-closure axioms and polynomial bar-involution tables"
+msgstr "Markov 辫闭合公理与多项式杠对合表"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Leibniz bar decomposition of $c_5$ and Temperley--Lieb Bratteli walks"
+msgstr "$c_5$ 的 Leibniz 杠分解与 Temperley–Lieb Bratteli 游走"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
@@ -32,8 +37,18 @@ msgstr "马尔可夫闭合映射与 $c_k$ 的提取"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Classical limit: construction"
-msgstr "经典极限：构造"
+msgid "The classical-limit functor, quantum-gap collapse, and Hochschild deformation tower"
+msgstr "经典极限函子、量子能隙坍缩与 Hochschild 形变塔"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Wigner obstruction reduction and twisted Hochschild tables"
+msgstr "Wigner 阻碍约化与扭曲 Hochschild 表"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "The Reeb infinitesimal and motivic-Galois braid commutation"
+msgstr "Reeb 无穷小与动机–Galois 辫交换"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
@@ -42,5 +57,21 @@ msgstr "经典极限：推论"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Classical and reverse limits of the $q$-machinery"
-msgstr "$q$-机制的经典极限与反向极限"
+msgid "Lusztig canonical basis, the AJ correspondence, and the reverse limit"
+msgstr "Lusztig 典范基、AJ 对应与逆极限"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "引言"
+
+#~ msgctxt "title"
+#~ msgid "Markov axioms and braid-link enumeration"
+#~ msgstr "马尔可夫公理与辫–链环枚举"
+
+#~ msgctxt "title"
+#~ msgid "Classical limit: construction"
+#~ msgstr "经典极限：构造"
+
+#~ msgctxt "title"
+#~ msgid "Classical and reverse limits of the $q$-machinery"
+#~ msgstr "$q$-机制的经典极限与反向极限"

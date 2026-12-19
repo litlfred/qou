@@ -6,5 +6,7 @@ export default proposition({
   proofs: ["prf:weak-deformation-family"],
   tags: ["weak-deformation", "commutative-approximation"],
   uses: ["prop:skew-poisson-from-group", "def:weak-deformation", "prop:ug-first-order", "prop:dist-presentation"],
+  provedIn: { cite: "leitner2005", locator: "§6.2, Prop. 6.2.9" },
+  tracking: ["qou-l629", "qou-y5ov"],
   cites: ["leitner2005"],
 });

@@ -12,19 +12,18 @@ $A_2$ weight lattice.*
 > braid/Coxeter dictionary, recorded for reference; item 4 and the
 > weight-lattice paragraph are what later chapters use.
 >
-> **What is machine-checked.** A $6 \times 6$ matrix model in which both
+> **What is proved by computation.** A $6 \times 6$ matrix model in which both
 > relations of item 1 hold (a representation of the relations, not a
 > presentation of $H_3(q)$), with both generators involutions when
 > $q = q^{-1}$; the six roots
 > of item 3, as exactly the integer vectors of Cartan norm $2$; and the
 > quantum Killing entries $[2]_q$, $[-1]_q$ of item 4, which return $2$
-> and $-1$ at $q = 1$. The Cartan matrix of item 2 enters the Lean as a
+> and $-1$ at $q = 1$. The Cartan matrix of item 2 enters this computation as a
 > definition, so its derivation from $m_{12} = 3$ is part of the cosine
 > input. The reading $a_{ij} = -2\cos(\pi/m_{ij})$, the root
 > angles, and the weight-lattice paragraph below (the $(I_3, Y)$
 > coordinates and the weight diagrams of $\mathbf{3}$ and $\mathbf{8}$)
-> are standard Lie theory \cite{humphreys1990}, stated here as inputs and
-> not formalised.
+> are standard Lie theory \cite{humphreys1990}, stated here as inputs.
 
 *Concretely:*
 

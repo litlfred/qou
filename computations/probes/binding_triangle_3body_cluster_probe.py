@@ -56,19 +56,24 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 REPO = Path(__file__).resolve().parents[2]
 COMP = REPO / "computations"
 sys.path.insert(0, str(COMP))
+if str(REPO / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
 import closed_form_tau_M as C  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 from codata_constants import (
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
+    M_E_MEV,
 )
 
-Q0 = mp.mpf("1.10997858275138080759166909561076887987449912187357763605672")
-M_E = mp.mpf("0.51099895069")
+Q0 = q_at(85)
+M_E = M_E_MEV
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
 E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)  # order-zero E_0, routed (owner ruling 2026-11-20, #8590)
 Z_MK = C.markov_z(Q0)
@@ -88,8 +93,8 @@ H_MK = C.hecke_h(Q0)
 # Sourced live from the canonical helper instead, so the frame cannot drift
 # again. (That helper was itself fixed the same day — it had been dropping
 # each nucleon's two intra-nucleon `averaged` crossings; bean `qou-qu2w`.)
-TAU_P = C.compute_tau_M_nucleon_H3("p", Q0, dps=50)
-TAU_N = C.compute_tau_M_nucleon_H3("n", Q0, dps=50)
+TAU_P = C.compute_tau_M_nucleon_H3("p", Q0, dps=85)
+TAU_N = C.compute_tau_M_nucleon_H3("n", Q0, dps=85)
 B2 = AME_B_DEUTERON_MEV_VALIDATION
 AME = {"T": AME_B_TRITIUM_MEV_VALIDATION, "3He": AME_B_HE3_MEV_VALIDATION}
 TRIANGLE = {"T": (1, 2, ["pn", "pn", "nn"]), "3He": (2, 1, ["pp", "pn", "pn"])}
@@ -192,7 +197,10 @@ def main():
         computed=str(_n_same), expected="0", tolerance="0",
         source="Lean ursell2_nonpos / ursell3_nonneg / productModel_3body_nonpos",
     )
-    out = _wb.save()
+    _payload = _wb.build()
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(Q0)
+    out = atomic_write_json(COMP / "binding-triangle-3body-cluster.witness.json", _payload)
     print(f"\nwitness -> {out.relative_to(REPO)}")
     return 0
 

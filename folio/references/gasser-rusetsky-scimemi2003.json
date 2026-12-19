@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gasser-rusetsky-scimemi2003",
+  "type": "article",
+  "title": "Electromagnetic corrections in hadronic processes",
+  "author": [
+    {
+      "family": "Gasser",
+      "given": "J."
+    },
+    {
+      "family": "Rusetsky",
+      "given": "A."
+    },
+    {
+      "family": "Scimemi",
+      "given": "I."
+    }
+  ],
+  "container-title": "European Physical Journal C",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "number": "arXiv:hep-ph/0305260",
+  "URL": "https://arxiv.org/abs/hep-ph/0305260",
+  "DOI": "10.1140/epjc/s2003-01383-1",
+  "note": "ACCESS: arXiv abstract page opened 2026-12-18 (title, authors, year, identifiers from it); licence not checked; light ingest, nothing placed in library/. The split of isospin breaking into strong and electromagnetic parts is not unique; it is fixed by matching at a scale. Cited for the n–p scheme remark (QOU states only the total m_n − m_p)."
+}

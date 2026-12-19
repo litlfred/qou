@@ -10,6 +10,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 rat = lambda x: F(str(x))
 import mpmath as _mp
 from qou_substrate.constants import Q_50_DIGIT_STR as _Q0
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 # a_kin^FCC (derived eps_F/3), read from its corpus witness at full precision
 AKIN = F(json.load(open(os.path.join(ROOT, "computations/probes/tf-cg-half-twist-k2-ladder-unification.witness.json")), parse_float=str)
          ["data"]["tfcg_ribbon_framing_and_k2_scales"]["a_kin_k1_fcc_mN_MeV"][:50])
@@ -239,7 +240,7 @@ def main():
     st = [(A, m1, m2, per[A][2]["R3"]) for A, (m1, m2, _) in per.items() if A >= 16 and min(t for t, _ in chains[A].values()) < 0 < max(t for t, _ in chains[A].values())]
     out["chain_diagnostics"] = dict(n_straddling=len(st), median_m1_cusp=dec(median([x[1] for x in st]), 4),
                                     median_m2_curv=dec(median([x[2] for x in st]), 4), median_R3_k=dec(median([x[3] for x in st]), 4))
-    print(json.dumps(out, indent=1))
+    print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
     from qou_substrate.witness import atomic_write_json
     atomic_write_json(os.path.join(HERE, "su4-casimir-cusp-replacement.witness.json"),
                       dict(description="SU(4)/isospin Casimir replaces the model isospin cusp: beta before/after (diagnostic; PREREGISTRATION.md)",

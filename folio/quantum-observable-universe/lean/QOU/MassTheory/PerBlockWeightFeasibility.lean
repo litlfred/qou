@@ -1,6 +1,5 @@
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 /-!
 # Per-block weights over disjoint index sets impose no constraint on A-growth
@@ -13,7 +12,7 @@ and each isotope samples it on partitions of its **own** `n`: the deuteron uses
 Those index sets are **disjoint** — they share no partition at all. The natural
 question is then whether the observed A-growth
 
-  `S(⁴He) / S(D) = (∑ᵢ u i * A i) / (∑ⱼ v j * B j)`
+  `S(⁴He) = t · S(D)`  (`∑ᵢ u i * A i = t * ∑ⱼ v j * B j` with `0 < ∑ⱼ v j * B j`)
 
 constrains the weight. This file proves it does not: with disjoint index sets
 the weight restricted to each isotope is an *independent* degree of freedom, so
@@ -30,22 +29,18 @@ Recorded because the session repeatedly read the uniform isotope-spread failures
 (6.61×, 34.1×, 0.04–3.07, 455×) as evidence against per-block weights as such.
 That inference does not hold, and this file is the reason.
 
-Base ring: **generic** `[Field R] [LinearOrder R] [IsStrictOrderedRing R]` (§7c).
-No `Real.exp`, no completeness, no archimedean construct beyond the ordering —
-so the statement holds over any ordered field, not merely `ℝ`. (Note that
-Mathlib has retired the bundled `LinearOrderedField`; this is its current
-spelling.)
+Base ring: **generic** `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (§7c).
 -/
 
 namespace QOU.MassTheory.PerBlockWeightFeasibility
 
 open Finset
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
 /-- A weight concentrated on a single index (a point mass of size `c`). -/
-noncomputable def pointMass (i₀ : ι) (c : R) : ι → R := fun i => if i = i₀ then c else 0
+def pointMass (i₀ : ι) (c : R) : ι → R := fun i => if i = i₀ then c else 0
 
 omit [IsStrictOrderedRing R] [Fintype ι] in
 /-- A point mass is non-negative when its size is. -/
@@ -63,22 +58,21 @@ theorem sum_pointMass (i₀ : ι) (c : R) (A : ι → R) :
 
 /-- **Every positive A-growth is attainable.** Given any target `t > 0`, there
 are non-negative per-block weights `u` (on the numerator's index set) and `v`
-(on the denominator's) realising it exactly.
-
-This is what disjointness of the index sets buys: `u` and `v` are unconstrained
-relative to one another, so the ratio carries no information about the weight.
-Hence the per-block-weight class is **not excludable** by any finite list of
-failed candidates. -/
+(on the denominator's, with strictly positive weighted sum) realising the cleared
+ratio `∑ i, u i * A i = t * ∑ j, v j * B j` exactly. -/
 theorem growth_ratio_attains_any (A : ι → R) (B : κ → R) (i₀ : ι) (j₀ : κ)
     (hA : 0 < A i₀) (hB : 0 < B j₀) {t : R} (ht : 0 < t) :
     ∃ u : ι → R, ∃ v : κ → R,
       (∀ i, 0 ≤ u i) ∧ (∀ j, 0 ≤ v j) ∧
-      (∑ i, u i * A i) / (∑ j, v j * B j) = t := by
-  refine ⟨pointMass i₀ (t * B j₀ / A i₀), pointMass j₀ 1,
-    pointMass_nonneg (div_nonneg (mul_nonneg ht.le hB.le) hA.le),
-    pointMass_nonneg zero_le_one, ?_⟩
-  rw [sum_pointMass, sum_pointMass]
-  field_simp
+      0 < ∑ j, v j * B j ∧
+      (∑ i, u i * A i) = t * (∑ j, v j * B j) := by
+  refine ⟨pointMass i₀ (t * B j₀), pointMass j₀ (A i₀),
+    pointMass_nonneg (mul_nonneg ht.le hB.le),
+    pointMass_nonneg hA.le, ?_, ?_⟩
+  · rw [sum_pointMass]
+    exact mul_pos hA hB
+  · rw [sum_pointMass, sum_pointMass]
+    ring
 
 /-- **The class-level statement.** For any two targets whatsoever, both are
 attainable — so no inequality between attained growths can distinguish the
@@ -87,9 +81,9 @@ argument actually uses. -/
 theorem no_growth_constraint (A : ι → R) (B : κ → R) (i₀ : ι) (j₀ : κ)
     (hA : 0 < A i₀) (hB : 0 < B j₀) {t₁ t₂ : R} (h₁ : 0 < t₁) (h₂ : 0 < t₂) :
     (∃ u : ι → R, ∃ v : κ → R, (∀ i, 0 ≤ u i) ∧ (∀ j, 0 ≤ v j) ∧
-        (∑ i, u i * A i) / (∑ j, v j * B j) = t₁) ∧
+        0 < ∑ j, v j * B j ∧ (∑ i, u i * A i) = t₁ * (∑ j, v j * B j)) ∧
     (∃ u : ι → R, ∃ v : κ → R, (∀ i, 0 ≤ u i) ∧ (∀ j, 0 ≤ v j) ∧
-        (∑ i, u i * A i) / (∑ j, v j * B j) = t₂) :=
+        0 < ∑ j, v j * B j ∧ (∑ i, u i * A i) = t₂ * (∑ j, v j * B j)) :=
   ⟨growth_ratio_attains_any A B i₀ j₀ hA hB h₁,
    growth_ratio_attains_any A B i₀ j₀ hA hB h₂⟩
 

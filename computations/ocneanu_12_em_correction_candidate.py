@@ -72,6 +72,14 @@ wire any production formula). The AGENTS.md anti-pattern
 """
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from codata_constants import M_MU_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402 (codata sweep)
 import sys
@@ -130,7 +138,7 @@ def main() -> int:
           f"({mp.nstr((12 - k_required) / k_required * mp.mpf('1e6'), 6)} ppm)")
 
     # Candidate: k_predicted = 12 - (α_em/π) / dim H_3
-    alpha_em = mp.mpf(1) / mp.mpf("137.035999084")
+    alpha_em = mp.mpf(1) / _ALPHA_EM_INV
     dim_H_3 = mp.mpf(6)  # = |S_3| = 3! = Σ d²_λ at H_3 = number of cell-strand products
 
     em_correction = alpha_em / mp.pi / dim_H_3
@@ -295,7 +303,7 @@ def main() -> int:
     #     inside CODATA's own 2.1e-8 — but the literal is a registry bypass,
     #     so this is the check that would catch it drifting.
     from experimental_constants import ALPHA_EM_INV  # noqa: E402
-    alpha_registry_gap = abs(mp.mpf("137.035999084") / mp.mpf(str(ALPHA_EM_INV)) - 1)
+    alpha_registry_gap = abs(_ALPHA_EM_INV / mp.mpf(str(ALPHA_EM_INV)) - 1)
     w.add_assertion(
         name="alpha_em_literal_matches_codata_registry",
         computed=mp.nstr(alpha_registry_gap, 12),

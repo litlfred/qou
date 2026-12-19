@@ -95,6 +95,14 @@ Run:  python3 bring_perturbative_cs_2loop_probe.py
 """
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys
 from mpmath import (mp, mpf, pi, zeta, sqrt, log, fabs, nstr, bernoulli,
                     factorial, diff, sinh, polylog, re as mp_re, mpc)
@@ -103,9 +111,13 @@ mp.dps = 60
 
 
 # muon-anchored canonical q0 (computations/ layer, q-pinning-50-digit)
-Q0_STR = "1.1099785955573347198997632204832250266562084087801536866079"
+# q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+# QOU_Q0_ANCHOR=muon still selects the muon pin. It was the retired muon pin A
+# typed as a literal (beans qou-1c4y, qou-9ugp).
+from q_parameter import q_str  # noqa: E402
+Q0_STR = q_str(59)
 with mp.workdps(60):
-    ALPHA = +(mpf(1) / mpf("137.035999084"))
+    ALPHA = +(mpf(1) / _ALPHA_EM_INV)
 
 
 def L3(z):
@@ -203,7 +215,7 @@ def main() -> int:
     # target coefficient C_data (muon-q0), reproduced for context
     bare = q0 * _q_int(q0, 9) * _q_int(q0, 10)
     ir = mpf(2) / (3 * pi)
-    codata_inv = mpf("137.035999084")
+    codata_inv = _ALPHA_EM_INV
     T_data = codata_inv - bare - ir
     C_data = T_data / ALPHA
     z3 = zeta(3)

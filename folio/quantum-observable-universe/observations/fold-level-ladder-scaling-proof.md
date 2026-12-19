@@ -1,4 +1,4 @@
-**Proof.** The five parts are separate identities, tied together by one theme:
+The five parts are separate identities, tied together by one theme:
 each tells how a quantity changes from one layer, or one isospin step, to the
 next. Part 1 counts sites, part 2 multiplies that count by a level spacing, and
 parts 3 to 5 compare second differences of the energy shapes that could sit on

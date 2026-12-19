@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-hep-th-0002245v3/blocks/prose-sec-052",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "kind": "prose",
+  "title": "Appendix 8.A: Proof of theorem 8.1",
+  "pageStart": 69,
+  "pageEnd": 71,
+  "text": "../sections/sec-052-87-appendix-8a-proof-of-theorem-81.md",
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-hep-th-0002245v3",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-hep-th-0002245v3",
+  "provenance": "ingested"
+}

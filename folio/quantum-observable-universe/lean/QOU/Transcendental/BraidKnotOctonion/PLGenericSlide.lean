@@ -206,7 +206,6 @@ theorem Simple.exists_slide (hW : Simple ℝ W) (s : σ.Slot) :
       c - W s ∉ Submodule.span ℝ {W (nx s) - W s, W (nx (nx s)) - W s} →
       c - W s ∉ Submodule.span ℝ {W (pv s) - W s, W (pv (pv s)) - W s} →
       ∃ h' : Simple ℝ (Function.update W s c), DeltaEquiv (link ℝ W hW) (link ℝ _ h') := by
-  classical
   -- clearance of `[b, d]` from the edges not adjacent to it
   obtain ⟨δ₁, hδ₁, hth₁⟩ : ∃ δ, 0 < δ ∧ Metric.thickening δ (edgeW ℝ W s) ⊆
       (⋃ f : {f : σ.Slot // f ≠ s ∧ f ≠ pv s ∧ f ≠ nx s}, edgeW ℝ W f.1)ᶜ := by

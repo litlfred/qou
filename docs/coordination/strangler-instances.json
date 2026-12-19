@@ -141,9 +141,13 @@
     "qou-5vkl"
    ],
    "beans": [
-    "qou-pt00"
+    "qou-pt00",
+    "qou-943d"
    ],
    "prs": [],
+   "shards": [
+    "2026-12-12 NucleonWeightSpaceTraces: case 2, Core/BraidWordTrace (Module.End, LinearMap.trace), matrix-use 15 -> 13; U_q(sl3) files (bean qou-943d) wait on PR 13751"
+   ],
    "status": "inventory 2026-12-12 at origin/main 9062f4198: 1023 modules / 27850 occurrences (umbrella thread; see matrixInventory)",
    "gaps": [
     "no dedicated bean found in the beans mount; the umbrella thread should open one",

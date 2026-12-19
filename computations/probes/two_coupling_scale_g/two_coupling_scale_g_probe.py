@@ -2,6 +2,7 @@
 import json, pathlib
 from mpmath import mp, mpf as D, log, sqrt, nstr
 import qou_substrate.precision as _P; setattr(mp, "dps", _P.COMPUTE_DPS)
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 HERE = pathlib.Path(__file__).resolve().parent
 r = json.loads((HERE.parent / "n14_isospin_gap_size" / "n14-isospin-gap-size.result.json").read_text(), parse_float=str)
 E0 = D("4.22748335562903055"); W = D(r["w0"]) + D(r["w1"]); wbar = D(r["wbar"])
@@ -37,4 +38,4 @@ lg = [log(v) for v in vals.values()]; sp = max(lg) - min(lg)
 null = len(vals) * (log(D("1.1")) - log(D("0.9"))) / sp
 res["P4"] = {"target_G_mean_MeV": str(tgt), "N": len(vals), "hits": hits, "n_hits": len(hits), "null_expected": str(null),
              "null_2sigma": str(null + 2 * sqrt(null))}
-(HERE / "result.json").write_text(json.dumps(res, indent=1)); print(json.dumps(res, indent=1))
+(HERE / "result.json").write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default)); print(json.dumps(res, indent=1, default=_mpf_strict_json_default))

@@ -18,7 +18,7 @@ naturally produce structurally-relevant weighted sums (the (1+D_q²)
 weighting gives Reading-A's negative h² SIGN at H_4).
 
 **Hypothesis to test:** If q-Dirac eigenvalue rank predicts which
-λ are empirically Δ_λ-dominant per atom-knot K, then D_q² is a
+λ are empirically Δ_λ-dominant per atom-word K, then D_q² is a
 natural starting point for the Option E ρ_w(K) construction.
 
 ## Empirical data (from main / merged PRs)

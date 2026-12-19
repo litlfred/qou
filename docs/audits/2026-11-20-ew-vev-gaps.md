@@ -115,7 +115,7 @@ per carrier"). Not derived.** `EwVevReducedHypotheses.zero_mode` carries it.
 
 ## 3. Loop sign $s=-1$ and loop coupling $\alpha_{\text{loop}}=m_p/v$ (bean `qou-myxi`)
 
-**Sign: reduced.** Take the standard rule that the loop sign is $-\operatorname{sgn} b_0$,
+**Sign: reduced.** Take the standard rule that the loop sign is $+\operatorname{sgn} b_0$ (in this $b_0$ convention; corrected 2026-12-18 to match `signRule` in the Lean),
 where $b_0 = -\tfrac{11}{3}C_A + \tfrac23\sum T(\text{Weyl}) + \tfrac13\sum T(\text{complex scalar})$
 (positive means screening). For the SM $SU(2)_L$ content (12 Weyl doublets, one
 Higgs doublet), $b_0 = -19/6$ (`b0_su2_sm`), so $s=-1$ (`signRule_su2`). Any

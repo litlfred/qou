@@ -25,3 +25,8 @@ P1: no length form passes all ten; the best form passes at most 8/10 (the expone
 P2: b = 0 forms fail N2, CO, O2 beyond 15% for every a that passes the single bonds.
 P3: the stiffness forms pass at most 6/10; c needed differs between F2 (0.29), Cl2 (0.52) and I2.
 P4: no form is better than the plain bond-order rule (5/10) by more than 2 molecules once Br2 and I2 are included.
+
+
+## Units erratum (2026-12-12, PR 13879)
+The unit written "lambda_C" here, with r_e/lambda_C = rho alpha = 0.0102, is l_E = hbar c/E_h = lambda_C/alpha^2 (r_e/lambda_C = rho/alpha = 192). Numbers and rankings are unchanged; see `UNITS.md`.
+Also: the line rho = (r_e/lambda_C)/alpha should read rho = (r_e/lambda_C) alpha.

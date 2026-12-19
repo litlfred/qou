@@ -1,0 +1,8 @@
+{
+  "F_A_spherical_CG": "5/4",
+  "F_B_talmi_jacobi": "5/4",
+  "F": "5/4",
+  "angular_amplitude_0p2_L0": "-sqrt(3)/(4*pi)",
+  "prediction_window": "[1/4, 4]",
+  "inside_window": true
+}

@@ -1,4 +1,4 @@
-**Proof.** The vacuum state is built from functionals on the individual levels that are compatible with descent, and a weak equivalence moves between levels one step at a time. Invariance under a zigzag therefore reduces to invariance under a single step, and a single step is exactly the compatibility that defines the vacuum.
+The vacuum state is built from functionals on the individual levels that are compatible with descent, and a weak equivalence moves between levels one step at a time. Invariance under a zigzag therefore reduces to invariance under a single step, and a single step is exactly the compatibility that defines the vacuum.
 
 *The vacuum at each level.* By the [vacuum state](#prop:vacuum-state) construction, $\tau$ restricts on level $n$ to the functional $\tau^{(n)}(\alpha) = \varepsilon_n \circ \alpha \circ \eta_n$, and these satisfy $\tau^{(n)} \circ \mathfrak{d}_{n+1} = \tau^{(n+1)}$, because the ascent and restriction maps preserve the unit and counit. Since $\iota_n$ is the embedding of level $n$ into the [direct limit algebra](#def:direct-limit-algebra), $\tau(\iota_n(x)) = \tau^{(n)}(x)$ for every $x$ at level $n$.
 
