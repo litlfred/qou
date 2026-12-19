@@ -2,7 +2,7 @@
 # qou-lx8f
 $schema: bean/1.0.0
 title: 'Bring lifting obstruction: coefficient group (Z vs Z/2 vs O^x) and the Bring-specific vanishing claim'
-status: in-progress
+status: todo
 type: task
 priority: high
 created_at: 2026-10-12T19:14:41Z
@@ -127,3 +127,11 @@ Offered as a backup task. No change on main 0022de51d: the band is still defined
 
 ## 2026-12-19 17:14Z — claimed (thread "Prove the N26 Borromean rank step", session_0151ZZJwGerTVrgnHNfDw8kT)
 Scope: to-do 2 as cohomology, not integer arithmetic. It uses PR 16031's `TriSurface` (deg : Ȟ²(nerve, A) ≅ A, natural in A) on `bring`. Statement: an integer cocycle of degree −6 is not a coboundary, and its mod-2 image is a coboundary. That makes both readings precise. The band choice stays the owner's, and the bean stays open.
+
+## 2026-12-19 17:35Z — to-do 2 done (stacks on PR 16031); bean back to todo for the owner's band choice
+File `QOU/Core/Cech/BringKappaZeroMod2.lean` (copy: /mnt/project-files/handoff/qou-lx8f/). Sorry-free, standard axioms only; lean-direct `-DautoImplicit=false -s 65536` exit 0, run against PR 16031 head oleans. Contents:
+- `not_cob_of_deg_ne_zero`, `isCocycle_map`, `mod2_cob_of_deg_even` (generic `TriSurface`);
+- `Bring.eulerClass := bring.Vg (24−90+60)`, `deg_eulerClass` = Σ faceChernInt;
+- `euler_class_int_ne_zero`: the class is not a coboundary over ℤ;
+- `euler_class_mod2_eq_zero`: its ℤ/2 reduction is a coboundary.
+This is nerve Čech cohomology, not integer arithmetic. It shows both corpus readings are true of one class. To-do 1/3 (which band the tower carries) is still undefined in the corpus, so it is the owner's. Lands as a follow-up to PR 16031 once that merges, or the mlo7 thread can take it into 16031.
