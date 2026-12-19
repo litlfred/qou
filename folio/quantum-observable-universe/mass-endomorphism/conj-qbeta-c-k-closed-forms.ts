@@ -8,7 +8,7 @@ export default conjecture({
   },
   title:
     "Closed-form conjectures for $c_4, c_5, c_6, c_7$ in the $\\mathfrak{Q}_\\beta$ precision ladder ($z = \\sqrt{q}/(q+1)$ frame)",
-  uses: ["rem:per-block-hopf-jones-absorption-pattern"],
+  uses: ["rem:per-block-hopf-jones-absorption-pattern", "def:qbeta-d-frame-ck-ladder"],
   cites: [
     "khovanov2000",
     "khovanov-rozansky2008",
@@ -34,6 +34,7 @@ export default conjecture({
     status: "experimental",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-19", body: "Scope sentence corrected on owner card 2026-12-19 15:38:50Z (card cmsg_011bkBLBMGfXd4kzKFRJBWKuSQwZ8YKaKg58K69EiirRe8), verbatim option \"Fix the sentence\" on \"Fix the c_k closed-forms scope sentence to point to the new ladder?\". It now points to def:qbeta-d-frame-ck-ladder; status and numbers unchanged. PR 15808." },
     {
       kind: "caveat",
       date: "2026-12-19",
