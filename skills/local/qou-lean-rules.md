@@ -250,8 +250,10 @@ use provable block kinds.
     class and the downstream block's Lean statement carries that
     class as an explicit `[Instance]` hypothesis.
 - "Proof" blocks downstream of conjectures (without conditional-
-  class) become `remark` blocks with `interprets: "conj:..."`
-  (proof *sketches*, not proofs).
+  class) are proof *sketches*, not proofs: a `proof` block with
+  `sketch: true` and `of: "conj:..."`, rendered "Proof (sketch)"
+  (owner, 2026-12-18, "Convert them back"; these were `remark`
+  blocks with `interprets` before).
 - `remark` blocks may freely interpret conjectures (they make no
   logical claims).
 

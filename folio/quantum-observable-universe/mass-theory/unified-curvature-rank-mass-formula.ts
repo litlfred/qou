@@ -11,6 +11,7 @@ export default conjecture({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "conj:unified-curvature-rank-mass-formula",
+  proofs: ["prf:unified-curvature-rank-mass-formula-sketch"],
   renamedFrom: ["prop:unified-curvature-rank-mass-formula"],
   title: "Unified curvature-rank mass formula (clarifies six terms + Term 7)",
   lean: {

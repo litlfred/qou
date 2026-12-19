@@ -261,6 +261,26 @@
         "reviewed_sha": "e3c1c0d1afe1f8dd106349522550466df893783e",
         "evidence": "Only changes in #15005: the remark after the statement now gives a = -(q-q^-1)^3/4 and b = -3(q^2-1)(q^2+1)^2/(4q^3) and says both are negative for q > 1, and the proof closing paragraph says the spectator normalization supplies a, b < 0. The italic statement (a, b < 0 in a strictly ordered field, N >= 1, A = Z + N, (-1)^{A-1} a^Z b^{N-1} > 0) and the proof (N = M + 1, a = -a', b = -b', (-1)^{2(Z+M)} cancels, product of positives) are unchanged and match QOU.ParticleInteractions.parity_regime_selection (CommRing, LinearOrder, IsStrictOrderedRing; ha, hb, hN; 0 < (-1)^(Z+N-1) * (a^Z * b^(N-1))), file unchanged from main, lean-verify exit 0, sorry-free. The remark negativity claim matches spectator-normalization.lean spectatorSign at this head (protonChannelSum' q = -(q-q^-1)^3/4, neutronChannelSum as stated; lean-verify exit 0, sorry-free).",
         "notes": "Re-review after PR #15005. Non-blocking: the remark \"so they satisfy the hypotheses\" rests on def:spectator-normalization identifying these closed forms with the channel traces; that identification is that block's claim, not checked here."
+      },
+      {
+        "field_hash": {
+          "md": "1d997d2d5b95",
+          "ts": "429cd47ab31c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:agreement-rereview-15005 at 2026-12-15T19:03:58.339Z (md hash 090e9592aba5) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:agreement-rereview-15005",
+          "reviewed_at": "2026-12-15T19:03:58.339Z",
+          "md": "090e9592aba5"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [

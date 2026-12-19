@@ -17,6 +17,7 @@
     "papers/speculative-open-problems/blocks/prop-ym-two-strand-quantum-pressure-gap"
   ],
   "leanRef": "qou:QOU.GaugeGroups.TwoStrandQuantumPressureMassGap.quantum_pressure_determines_skein_and_mass_gap",
+  "leanVerified": true,
   "text": "ym-two-strand-quantum-pressure-gap-proof.md",
   "provenance": "authored"
 }
