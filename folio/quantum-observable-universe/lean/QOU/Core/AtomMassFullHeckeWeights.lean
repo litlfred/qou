@@ -15,18 +15,15 @@ Markov parameter `z_D = q³/(q²+1)`, with the effective weights `ŷ_λ = d_λ �
 * `yhatSym_closed`, `yhatStd_closed`: `(q⁴+1)/(q²+1)²` and `2q²/(q²+1)²`;
 * `yhat_two_row_sum`: `ŷ_(3) + ŷ_(2,1) = 1` for every real `q > 0`, `q ≠ 1` (assertions
   `qdeformed_weights_normalised` and `two_row_weights_carry_all_of_the_trace`);
-* `yhat_q111`, `trFull_table`: the weights at `q = 111/100` exactly, and each printed `tr_full` value, to its three decimals, at the producer's `q = 111/100`.
 
 **Prior result.** The `H₃` weights themselves are already proved from the Markov trace on all of
 `H₃(q)`, over any commutative ring, as `QOU.MassTheory.Backing.H3MarkovWenzlWeights.h3_markov_wenzl_weights`
 (`y_(3) = [4]/[2]³`, `y_(2,1) = 1/[2]²`, `y_(1³) = 0`, unique). This file states them as the
-table's effective weights `ŷ_λ` through the Ocneanu-weight route and adds the table arithmetic.
+table's effective weights `ŷ_λ` through the Ocneanu-weight route in closed form.
 
-**Scope of the last group.** The channel traces `tr_sym`, `tr_std` are the block's inherited
-per-atom three-channel model values (see the block's caveat: an `H_3` projection model, not the
-`H_{3A}` trace). Here they are inputs, and the theorems prove only the weighting and the rounding
-of the printed column. They are not measurements, and nothing about their own derivation is
-claimed.
+**Scope.** Every statement is exact in `q`; no numerical value of `q` enters. The printed
+`tr_full` column at the pinned `q₀` is checked outside Lean, in exact rational arithmetic, by
+`computations/audits/y_lambda_closed_form_drift_audit.py`.
 -/
 
 namespace QOU.Core.AtomMassFullHeckeWeights
@@ -93,36 +90,5 @@ theorem yhat_two_row_sum (q : ℝ) (hq : 0 < q) (hq1 : q ≠ 1) : yhatSym q + yh
   rw [yhatSym_closed q hq hq1, yhatStd_closed q hq hq1, ← add_div,
     div_eq_one_iff_eq (pow_ne_zero _ h2)]
   ring
-
-/-- The table's `tr_full` at `z_D`; the alternating term is `0 · tr_alt` and drops out. -/
-noncomputable def trFull (q trSym trStd : ℝ) : ℝ := yhatSym q * trSym + yhatStd q * trStd
-
-/-- The producer's weights at `q = 111/100`, as exact rationals (printed `0.5054`, `0.4946`). -/
-theorem yhat_q111 :
-    yhatSym (111 / 100) = 251807041 / 498227041 ∧
-      yhatStd (111 / 100) = 246420000 / 498227041 := by
-  rw [yhatSym_closed _ (by norm_num) (by norm_num), yhatStd_closed _ (by norm_num) (by norm_num)]
-  norm_num
-
-/-- `tr_full` at `q = 111/100` as the exact weighted sum. -/
-theorem trFull_q111 (a b : ℝ) :
-    trFull (111 / 100) a b = 251807041 / 498227041 * a + 246420000 / 498227041 * b := by
-  rw [trFull, yhat_q111.1, yhat_q111.2]
-
-/-- **Every printed `tr_full` entry is the weighted sum, rounded to three decimals.** Inputs are
-the block's inherited channel traces `(tr_sym, tr_std)`. -/
-theorem trFull_table :
-    |trFull (111 / 100) 1 1 - 1| < 5 / 10000 ∧
-    |trFull (111 / 100) (1022 / 1000) (122 / 1000) - 577 / 1000| < 5 / 10000 ∧
-    |trFull (111 / 100) (780 / 1000) (6 / 1000) - 397 / 1000| < 5 / 10000 ∧
-    |trFull (111 / 100) (734 / 1000) (-2 / 100000) - 371 / 1000| < 5 / 10000 ∧
-    |trFull (111 / 100) (699 / 1000) (2 / 1000000) - 353 / 1000| < 5 / 10000 ∧
-    |trFull (111 / 100) (1216 / 1000) (1 / 1000000) - 615 / 1000| < 5 / 10000 ∧
-    |trFull (111 / 100) (1305 / 1000) (-4 / 10000000) - 660 / 1000| < 5 / 10000 ∧
-    |trFull (111 / 100) (1416 / 1000) (101 / 1000) - 766 / 1000| < 5 / 10000 ∧
-    |trFull (111 / 100) (638 / 1000) (2 / 10000000) - 322 / 1000| < 5 / 10000 ∧
-    |trFull (111 / 100) (1722 / 1000) (316 / 1000) - 1027 / 1000| < 5 / 10000 := by
-  simp only [trFull_q111]
-  norm_num [abs_lt]
 
 end QOU.Core.AtomMassFullHeckeWeights
