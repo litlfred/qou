@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: critical
 created_at: 2026-11-19T16:50:59Z
-updated_at: 2026-12-19T17:58:02Z
+updated_at: 2026-12-19T18:08:19Z
 parent: qou-ncxf
 ---
 
@@ -66,4 +66,10 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 - 17 blocks (128 of 849 total), PR #16054, doc docs/audits/2026-12-19-roundtrip-blind-audit-pass6.md. Sampler split/rename defects fixed in the same PR.
 - Verified: prop:spectrahedral-phase-collapse evaluates at z = sqrt(q)/(q+1) (convention C) named "auxiliary"; prop:qou-flat-d4-operator-exhaustion filters hold by definition.
 - 10 G, 7 W. Next draw: offset 90.
+- Bean stays open.
+
+## 2026-12-19 pass 7
+- 19 blocks (147 of 849 total), PR #16059, doc docs/audits/2026-12-19-roundtrip-blind-audit-pass7.md.
+- Verified: thm:geometry-of-incompleteness concludes only an existential (proof supplies the named datum); prop:confinement-nf-partial-proof final conjunct trivial at gap 0; qInt2Sq misnamed ([2]^2 - 2).
+- New sampler defect: proofs written as `where` structure instances. Next draw: offset 120.
 - Bean stays open.
