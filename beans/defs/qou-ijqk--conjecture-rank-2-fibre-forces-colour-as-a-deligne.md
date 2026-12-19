@@ -46,3 +46,6 @@ for W = R³ with the U_p(gl3) generators; or find a counterexample (a sum of two
 
 ## 2026-12-19 13:45Z basis-free restatement
 Owner card "Restate basis-free first". PR 15880 head fcbf9b7850: RankTwoProductForm.lean now works in an R-algebra with two commuting braided Hecke pairs (TL on flavour side); faithfulness = linear independence of 30 words; product_form gives a d = b c. Strangler clean, compute green, KG pass. PR 15906 (gauge commutant) rewrite pending. Bean stays open.
+
+## 2026-12-19 faithfulness discharged on the model (PR 16013)
+Owner asked (15:25Z) to use the highest-weight commutant (PR 15906, full gl2/gl3 highest-weight proofs) to close derivation gaps. PR 16013 (branch claude/rank2-product-form-closed-2026-12-19, stacked on 15880 + 15906): RankTwoProductFormModel.lean builds three strands of V (x) W (V rank 2, W rank 3, Jimbo), proves the 30 words independent (flavour_indep, colour_indep by triangular entry certificates, tens_indep by linearity), and product_form_model: a d = b c with no faithfulness hypothesis. Sorry-free, standard axioms. Uses Module.End (T3 crossing, held with 15891/15906 until the owner's T3 card). Still open: lemma identifying S's coefficients with flavour_colour_commutant's c1..c4 across the two spaces; the conjecture over arbitrary gauge families (TensorProduct carrier, PR 15575). Bean stays open.
