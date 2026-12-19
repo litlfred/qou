@@ -1,10 +1,11 @@
 ---
 # qou-ty63
 title: 'Witness drift found 2026-12-19: 31 producers whose re-run on main changes their witness'
-status: todo
+status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-19T12:54:01Z
-updated_at: 2026-12-19T12:54:01Z
+updated_at: 2026-12-19T12:54:25Z
 parent: qou-5vkl
 ---
 
