@@ -3486,6 +3486,7 @@ import QOU.MassTheory.BorromeanQuark
 import QOU.MassTheory.BraidedChargeInsertion
 import QOU.MassTheory.BraidedStrands
 import QOU.MassTheory.BranchConvexityBound
+import QOU.MassTheory.BranchStabiliserFiniteOrder
 import QOU.MassTheory.BraneGeometricResummation
 import QOU.MassTheory.BreitWheelerPairProduction
 import QOU.MassTheory.BreitWheelerProduct
