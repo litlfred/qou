@@ -301,6 +301,7 @@
   },
   "computations/probes/screened_one_valence/score_screened.py": {
    "precision": "Research probe for atomic ionisation energies on a screened (V^{N-1} Hartree-Fock core) zeroth order; no closed form is known: radial integrals are exact rationals, the Hartree-Fock self-consistency and eigensolves use mpmath at 110 digits and the many-body sums ball arithmetic; the partial-wave tail is the same fitted A(L+1/2)^-4 + B(L+1/2)^-5 law as the 1/Z probes; no paper or Lean use. Same class as the six probes admitted by owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783; added after the card, for the screened-start follow-up the owner asked for (\"Do all\", 2026-12-19 14:12Z).",
+  },
   "computations/probes/fourth_order_1overz/brute_fourth_order.py": {
    "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Brute-force cross-check of fourth_order.py. Same class as the six probes admitted by owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783; added after the card."
   },
