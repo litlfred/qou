@@ -19,15 +19,15 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from exact_cuts import dec  # noqa: E402
 
-mpf = lambda x: Fraction(str(x))  # exact rational from a decimal string
+rat = lambda x: Fraction(str(x))  # exact rational from a decimal string
 W = json.loads((HERE.parent / "master-atlas-80dps.witness.json").read_text())
 obs = W["data"]["observables"]; anc = W["data"]["anchors"]
 
-R_inf_eV = mpf(obs["rydberg_form_c_eV"]["pred"])
-m_e = mpf(anc["m_e_MeV"]); m_p = mpf(obs["m_p_MeV"]["pred"])
-alpha = 1 / mpf(obs["alpha_em_inv_form_c_bloch_b3"]["pred"])
-h = mpf("6.62607015e-34"); c = mpf(299792458); e = mpf("1.602176634e-19")
-hc_eV_nm = h * c / e * mpf(10) ** 9
+R_inf_eV = rat(obs["rydberg_form_c_eV"]["pred"])
+m_e = rat(anc["m_e_MeV"]); m_p = rat(obs["m_p_MeV"]["pred"])
+alpha = 1 / rat(obs["alpha_em_inv_form_c_bloch_b3"]["pred"])
+h = rat("6.62607015e-34"); c = rat(299792458); e = rat("1.602176634e-19")
+hc_eV_nm = h * c / e * rat(10) ** 9
 R_H_eV = R_inf_eV / (1 + m_e / m_p)
 
 # NIST ASD v5.12 unresolved Balmer lines: (n, Ritz vac nm, unc, observed vac nm, unc)
@@ -46,14 +46,14 @@ def sig_ratio(n: int) -> Fraction:
 
 tol = alpha ** 2
 rows, ok = [], True
-lam3_nist = mpf(NIST[0][1])
+lam3_nist = rat(NIST[0][1])
 for n, rz, rzu, ob, obu in NIST:
-    lam_pred = hc_eV_nm / (R_H_eV * (mpf(1) / 4 - mpf(1) / n ** 2))
+    lam_pred = hc_eV_nm / (R_H_eV * (rat(1) / 4 - rat(1) / n ** 2))
     r_pred = sig_ratio(n)
-    r_nist = lam3_nist / mpf(rz)                      # sigma_n / sigma_alpha = lambda_alpha / lambda_n
+    r_nist = lam3_nist / rat(rz)                      # sigma_n / sigma_alpha = lambda_alpha / lambda_n
     o1 = r_pred / r_nist - 1
-    o2_ritz = lam_pred / mpf(rz) - 1
-    o2_obs = lam_pred / mpf(ob) - 1
+    o2_ritz = lam_pred / rat(rz) - 1
+    o2_obs = lam_pred / rat(ob) - 1
     band, lo, hi = BANDS[n]
     o3 = lo <= lam_pred <= hi
     pass_n = (abs(o1) <= tol) and (abs(o2_ritz) <= tol) and o3
