@@ -77,7 +77,7 @@ companion 85-dps witness as our local proton-pinned ambient patch benchmark.
 -- Ref: [riera-rodriguez1992] G. Riera & R. E. Rodríguez, Pacific J. Math. 154 (1992), 179–200
 -- Ref: [braden-northover2012] H. W. Braden & T. P. Northover, SIGMA 8 (2012), 065
 -- Ref: [rsz2013] J.-P. Ramis, J. Sauloy & C. Zhang, Astérisque 355 (2013)
--- Ref: [garoufalidis-le2005] S. Garoufalidis & T. T. Q. Lê, Invent. Math. 161 (2005), 579–615
+-- Ref: [garoufalidis-le-2005] S. Garoufalidis & T. T. Q. Lê, Geom. Topol. 9 (2005), 1253–1293
 -/
 
 namespace QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes
