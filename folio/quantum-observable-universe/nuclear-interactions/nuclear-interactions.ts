@@ -258,6 +258,7 @@ export default chapter({
         "bohr-wheeler-quadrupole-shape-factors-proof",
         "fcc-missing-bond-quadrupole-stiffness",
         "fcc-missing-bond-quadrupole-stiffness-proof",
+        "nuclear-cell-catalogue",
       ],
     }),
 
