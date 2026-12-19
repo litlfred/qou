@@ -2973,6 +2973,7 @@ import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy
 import QOU.Transcendental.BraidKnotOctonion.BringTrilogImaginarySineSeries
 import QOU.Transcendental.BraidKnotOctonion.BringTrilogImaginaryTateRational
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4PoincareHopf
+import QOU.Transcendental.BraidKnotOctonion.Genus4KappaZeroIsEuler
 import QOU.Transcendental.BraidKnotOctonion.CechSimplicialComparison
 import QOU.Transcendental.BraidKnotOctonion.Cl3Zeta5HalfOrbitReal
 import QOU.Transcendental.BraidKnotOctonion.ContentVarianceLeadingConstant
