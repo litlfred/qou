@@ -24,12 +24,11 @@ namespace QOU.Transcendental.Li2Derivative
 
 open Complex Filter Topology
 
-/-- The dilogarithm series on the unit disc, indexed from `n = 1`. -/
-noncomputable def li2Series (w : ℂ) : ℂ := ∑' n : ℕ, w ^ (n + 1) / ((n : ℂ) + 1) ^ 2
-
-/-- `Li₂' z = -log (1 - z) / z` on the punctured unit disc. -/
+/-- `Li₂' z = -log (1 - z) / z` on the punctured unit disc, for the series
+`w ↦ ∑ wⁿ⁺¹ / (n+1)²`. -/
 theorem hasDerivAt_li2 {z : ℂ} (hz : ‖z‖ < 1) (hz0 : z ≠ 0) :
-    HasDerivAt li2Series (-Complex.log (1 - z) / z) z := by
+    HasDerivAt (fun w : ℂ => ∑' n : ℕ, w ^ (n + 1) / ((n : ℂ) + 1) ^ 2)
+      (-Complex.log (1 - z) / z) z := by
   set r : ℝ := (‖z‖ + 1) / 2 with hr
   have hr1 : r < 1 := by rw [hr]; linarith
   have hr0 : 0 ≤ r := by rw [hr]; positivity
