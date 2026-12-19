@@ -3,7 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.QuantumGLSl2Pair
-import BraidKnotOctonion.QuantumGLWeights
+import BraidKnotOctonion.QuantumGLWeightsRing
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 
 /-!
@@ -25,8 +25,8 @@ For `ρ : RepIn q q⁻¹ (Module.End 𝕜 M)` on any module `M` and a vector `v`
 
 ## Dominance (`gl_d`)
 
-`hwSpace_eq_bot_of_not_dominant`: if `μ(i) > μ(i+1)` for some Chevalley pair, then
-`hwSpace μ = ⊥`.  Here `E_i` raises `e_i ↦ e_{i+1}`, so the highest-weight vectors sit at weights
+`hwSpaceOf_eq_bot_of_not_dominant`: if `μ(i) > μ(i+1)` for some Chevalley pair, then
+`hwSpaceOf q q⁻¹ m μ = ⊥` (the highest-weight space on `Module.End`, `QuantumGLWeightsRing`).  Here `E_i` raises `e_i ↦ e_{i+1}`, so the highest-weight vectors sit at weights
 that are **non-decreasing in the index**: `μ(0) ≤ μ(1) ≤ … ≤ μ(d−1)`.  This is the usual
 dominance `λ₁ ≥ … ≥ λ_d` with the letters read in the opposite order.
 
@@ -47,7 +47,7 @@ attribute [local instance high] Module.Free.self Module.Finite.self
 
 namespace QOU.SchurWeyl.QuantumGL
 
-open QOU.Mass.QuantumSl2.Alg Matrix
+open QOU.Mass.QuantumSl2.Alg QOU.SchurWeyl.QuantumGLRing
 
 variable {𝕜 : Type*} [Field 𝕜] {M : Type*} [AddCommGroup M] [Module 𝕜 M]
 
@@ -215,22 +215,21 @@ theorem prod_kap_pow (q : 𝕜) {i j : Fin d} (hij : i ≠ j) (μ : Fin d → �
 
 /-- **A nonzero highest-weight vector of weight `μ` forces `μ(i) ≤ μ(i+1)`** for every Chevalley
 pair. -/
-theorem le_of_mem_hwSpace (q : 𝕜) (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0)
+theorem le_of_mem_hwSpaceOf (q : 𝕜) (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0)
     (hgen : GenericParameter.NotRootOfUnity q) (m : ℕ) (μ : Fin d → ℕ)
-    {v : (Fin (m + 1) → Fin d) → 𝕜} (hv : v ∈ hwSpace q m μ) (hv0 : v ≠ 0)
+    {v : Tensor 𝕜 d (m + 1)} (hv : v ∈ hwSpaceOf q q⁻¹ m μ) (hv0 : v ≠ 0)
     {i j : Fin d} (hij : (j : ℕ) = i + 1) : μ i ≤ μ j := by
   have hne : i ≠ j := fun h => by rw [h] at hij; omega
-  set ρ := (powRep q q⁻¹ (mul_inv_cancel₀ hq) hne (m + 1)).map
-    (toLinAlgEquiv' : _ ≃ₐ[𝕜] Module.End 𝕜 ((Fin (m + 1) → Fin d) → 𝕜)).toAlgHom
+  set ρ := (powRep q q⁻¹ (mul_inv_cancel₀ hq) hne (m + 1)).map (endOf 𝕜 d (m + 1)).toAlgHom
   have hE : ρ.E v = 0 := by
-    change toLin' _ v = 0
-    rw [toLin'_apply, powRep_E]; exact hv.2 i j hij
+    change endOf 𝕜 d (m + 1) _ v = 0
+    rw [powRep_E]; exact hv.2 i j hij
   set x : 𝕜 := q ^ μ j * q⁻¹ ^ μ i with hxdef
   have hx : x ≠ 0 := mul_ne_zero (pow_ne_zero _ hq) (pow_ne_zero _ (inv_ne_zero hq))
   have hK : ρ.Kp v = x • v := by
-    change toLin' _ v = _
-    rw [toLin'_apply, powRep_Kp, ← hv.1, mulVec_mulVec, cartan_mul_weightProj, smul_mulVec, hv.1,
-      prod_kap_pow q hne]
+    change endOf 𝕜 d (m + 1) _ v = _
+    rw [powRep_Kp, endOf_cartan, ← hv.1, ← Module.End.mul_apply, cartanEnd_mul_weightEnd,
+      LinearMap.smul_apply, hv.1, prod_kap_pow q hne]
   obtain ⟨M, hM⟩ := sq_eq_pow_of_highest ρ hq hq2 hgen hx hv0 hK hE
   have h1 : q ^ (2 * μ j) = q ^ (2 * M + 2 * μ i) := by
     have : x ^ 2 * q ^ (2 * μ i) = q ^ (2 * μ j) := by
@@ -242,13 +241,13 @@ theorem le_of_mem_hwSpace (q : 𝕜) (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0)
 
 /-- **`HW_μ = 0` unless `μ` is dominant**: if `μ(i) > μ(i+1)` for some Chevalley pair, the
 highest-weight space of weight `μ` is zero. -/
-theorem hwSpace_eq_bot_of_not_dominant (q : 𝕜) (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0)
+theorem hwSpaceOf_eq_bot_of_not_dominant (q : 𝕜) (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0)
     (hgen : GenericParameter.NotRootOfUnity q) (m : ℕ) (μ : Fin d → ℕ) {i j : Fin d}
-    (hij : (j : ℕ) = i + 1) (hμ : μ j < μ i) : hwSpace q m μ = ⊥ := by
+    (hij : (j : ℕ) = i + 1) (hμ : μ j < μ i) : hwSpaceOf q q⁻¹ m μ = ⊥ := by
   rw [Submodule.eq_bot_iff]
   intro v hv
   by_contra hv0
-  exact absurd (le_of_mem_hwSpace q hq hq2 hgen m μ hv hv0 hij) (not_le.mpr hμ)
+  exact absurd (le_of_mem_hwSpaceOf q hq hq2 hgen m μ hv hv0 hij) (not_le.mpr hμ)
 
 end Dominance
 

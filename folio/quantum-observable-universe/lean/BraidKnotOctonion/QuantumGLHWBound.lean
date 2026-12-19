@@ -21,7 +21,7 @@ dominant (`isCornerCell_cornerOf`, `eraseCorner_cornerOf`).
 `finrank_hwSpace_le_numSYT`: for every dominant `μ`,
 `dim HW_μ ≤ #SYT(rowDiagram μ)`, by induction on the length, from
 * the branching bound `finrank_hwSpace_succ_le` (`QuantumGLHWBranching`),
-* dominance `le_of_mem_hwSpace` (non-dominant terms vanish),
+* dominance `le_of_mem_hwSpaceOf` (non-dominant terms vanish),
 * the weight-sum constraint `hwSpace_eq_bot_of_sum_ne`, and
 * the SYT branching rule `numStandardYoungTableaux_branching`.
 
@@ -178,7 +178,8 @@ theorem isDom_of_ne_bot (q : K) (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0)
     (hgen : GenericParameter.NotRootOfUnity q) (m : ℕ) (μ : Fin d → ℕ)
     (h : hwSpace q m μ ≠ ⊥) : IsDom μ := by
   obtain ⟨v, hv, hv0⟩ := (Submodule.ne_bot_iff _).mp h
-  exact fun i j hij => le_of_mem_hwSpace q hq hq2 hgen m μ hv hv0 hij
+  exact fun i j hij => le_of_mem_hwSpaceOf q hq hq2 hgen m μ
+    (by rwa [QOU.SchurWeyl.QuantumGLRing.hwSpaceOf_inv_eq]) hv0 hij
 
 /-- On one site a highest-weight space has dimension at most `1`. -/
 theorem finrank_hwSpace_zero_le_one (q : K) (μ : Fin d → ℕ) :
