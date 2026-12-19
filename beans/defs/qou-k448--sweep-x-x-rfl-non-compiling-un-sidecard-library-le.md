@@ -88,3 +88,13 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: process/tooling. Verdict: open; process or tooling. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 — re-measured, Finish flavour mass PRs thread (no change made)
+
+Half (1), the `X = X := rfl` checker, is already covered on main by two detectors: `folio/pipeline/lean-vacuity-axiom-audit.ts` (`reflexive-tautology`, `reflexive-tautology-ascribed-literal`, conjunctions of tautologies, and `proof-no-unused-hypothesis-rfl`) and `scripts/lean-vacuous-theorem-scan.py` (whole-slot `t = t`, both ends anchored). So the checker half is done; what is left is the compile sweep.
+
+Sizing the compile sweep, measured on origin/main 2026-12-19:
+- The library is 8116 `.lean` files under `QOU/`. The 2026-11-21 monolithic cache (`lake-cache/qou-v4-24-0`, head 7c61a1ba876, built at 9428c3511c) covers 3465 QOU oleans; 6732 library files were added or changed since that commit (19527 commits). Against it, the dirty closure is most of the library.
+- The newer addon `lake-cache/qou-v4-24-0-lean-direct-refresh` (2026-12-15, 7561 oleans with `.srcsha` stamps, built at 12921188384, 32 parts) is the right baseline: 1197 library files changed since it.
+- So the sweep needs that addon restored (about 3 GB of parts; this container had 14 GB free) and then the dirty closure of the 1197 files compiled lean-direct. Several hours at --jobs 2. It belongs with whoever next refreshes the lean-direct cache, because the same build reseeds it.
+Claim released.
