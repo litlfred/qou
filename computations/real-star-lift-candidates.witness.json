@@ -406,7 +406,7 @@
       "folio/quantum-observable-universe/climax-volume-mass/skein-bar-antisymmetry.lean",
       "folio/quantum-observable-universe/information-theory/hopf-link-symmetric-decomposition.lean",
       "folio/quantum-observable-universe/mechanics-of-the-aether/information-bandwidth.lean",
-      "folio/quantum-observable-universe/information-theory/one-dim-qou-channel.lean",
+      "folio/quantum-observable-universe/mechanics-of-the-aether/one-dim-qou-channel.lean",
       "folio/quantum-observable-universe/mechanics-of-the-aether/planck-time.lean",
       "folio/quantum-observable-universe/information-theory/van-der-waals-hopf-channel.lean",
       "folio/quantum-observable-universe/information-theory/vdw-pskew-isolation.lean",
@@ -2696,12 +2696,12 @@
       "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.lean",
       "folio/quantum-observable-universe/quantum-universes/grothendieck-group-of-a-qou.lean",
       "folio/quantum-observable-universe/quantum-universes/quantum-universe-su2.lean",
-      "folio/quantum-observable-universe/stochastic-mechanics/polynomial-bar-involution.lean"
+      "folio/quantum-observable-universe/mechanics-of-the-aether/polynomial-bar-involution.lean"
     ],
     "mixed_files": [
       "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.lean",
       "folio/quantum-observable-universe/climax-volume-mass/vertex-algebra-jet-relations.lean",
-      "folio/quantum-observable-universe/information-theory/gravitational-constant.lean",
+      "folio/quantum-observable-universe/mechanics-of-the-aether/gravitational-constant.lean",
       "folio/quantum-observable-universe/mechanics-of-the-aether/q-exponential-taylor.lean",
       "folio/quantum-observable-universe/lean/BraidKnotOctonion/PresentedHeckeMarkovTrace.lean",
       "folio/quantum-observable-universe/lean/BraidKnotOctonion/TemperleyLiebDimCatalan.lean",

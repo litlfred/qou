@@ -20,6 +20,7 @@ export default chapter({
       label: "sec:q-hydrodynamics",
       blocks: [
         "fluid-dynamics-intro",
+        "fluid-dynamics-chapter-thread",
         "brane-fluid",
         "quantum-volume-interpretation",
         "equatorial-polar-kinetic-and-simplicial-hodge",
@@ -74,9 +75,6 @@ export default chapter({
         "q-turbulence-spectrum",
         "q-turbulence-prediction",
         "berry-vortex-moduli",
-        "acoustic-horizon-conditions",
-        "acoustic-horizon-thermodynamics",
-        "acoustic-gravitational-emergence",
       ],
     }),
 
@@ -86,6 +84,7 @@ export default chapter({
       title: "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting",
       label: "sec:aether-line-bundle-ns-euler-class",
       blocks: [
+        "aether-line-bundle-ns-euler-class-intro",
         "ns-obstruction-spectral-gap",
         "blowup-topological-selection",
       ],

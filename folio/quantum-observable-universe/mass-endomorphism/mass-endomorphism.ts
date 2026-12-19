@@ -30,6 +30,7 @@ export default chapter({
       renamedFrom: ["sec:mass-endomorphism-opener"],
       blocks: [
         "mass-endomorphism-opener-intro",
+        "mass-endomorphism-chapter-thread",
         "mass-endomorphism-conjecture",
         "pairing-gauge-fluctuation-massless",
         "pairing-gauge-fluctuation-massless-proof",
@@ -288,6 +289,7 @@ export default chapter({
       title: "Задачи: the mass identity and topological mass for $\\mathrm{SU}(2)$",
       label: "sec:mass-endomorphism-zadachi",
       blocks: [
+        "mass-endomorphism-zadachi-intro",
         "mass-identity-su2",
         "topological-mass-su2",
       ],
@@ -297,6 +299,7 @@ export default chapter({
       title: "Compléments sur l'identité de masse: Complements on the Mass Identity",
       label: "sec:mass-endomorphism-complements-markov",
       blocks: [
+        "mass-endomorphism-complements-markov-intro",
         "pairing-gauge-fluctuation-massless-interpretation",
         "mass-identity-exists",
         "mass-geometric-drag",
@@ -327,6 +330,7 @@ export default chapter({
       title: "Compléments sur le volume complexe: Complements on Complex Volume",
       label: "sec:mass-endomorphism-complements-volume",
       blocks: [
+        "mass-endomorphism-complements-volume-intro",
         "volume-function-polarization-scope",
         "channel-rotation-askey-lit",
         "complex-volume-character-variety-path",
