@@ -1,5 +1,5 @@
 import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
-import Mathlib.Analysis.NormedSpace.Alternating.Basic
+import Mathlib.Analysis.Normed.Module.Alternating.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.Basic
 
 set_option autoImplicit false
