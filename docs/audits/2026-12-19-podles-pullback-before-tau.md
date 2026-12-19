@@ -112,6 +112,32 @@ is `ι ≫ φ` (`coeff_coact_comp`). Stage T0, `lean`-direct exit 0, sorry-free;
 Still open in route B: the comodule-algebra form on `End_M(m)` (`δ_{E⊗E}` through
 `δ_E ⊗ δ_E` and the braided product of `L`), which needs a braiding.
 
+### 3a. Preregistered 2026-12-19 16:35Z, before any proof: the tensor-product form
+
+Literature: this is the statement that the coend `L` coacts monoidally, with the braided
+(transmuted) product on `L`, from Majid, *Foundations of Quantum Group Theory* (1995), §9.4
+\cite{majid1995}, and Lyubashenko (1995) \cite{lyubashenko1995}. There the product of `L` is
+defined componentwise and the coaction on `X ⊗ Y` is the braided product of the two coactions.
+The braiding requirement is corpus-derived, as for the antipode package (bean `qou-k4zx`):
+`QuantumUniverse` already carries a braiding.
+
+Setting: `[BraidedCategory C]`, left-dualisable `X`, `Y`, components `ι_X`, `ι_Y`, and a component
+`ι₂ : (X ⊗ Y) ⊗ (ᘁY ⊗ ᘁX) ⟶ L` for `X ⊗ Y` with dual `ᘁY ⊗ ᘁX`. Write `coact₂ ι₂` for the
+coaction built from `ι₂` and the unit `𝟙 ⟶ (ᘁY ⊗ ᘁX) ⊗ (X ⊗ Y)` that nests `η_X` inside `η_Y`.
+
+* **Hypothesis (one component, nothing else):** `μ : L ⊗ L ⟶ L` satisfies
+  `(ι_X ⊗ ι_Y) ≫ μ = (X ◁ β_{ᘁX, Y⊗ᘁY}) ≫ ι₂` up to associators. This is the componentwise
+  definition of the braided product. It does not assume `μ` is associative or that `L` is a coend.
+* **Claim:** `coact₂ ι₂ = (δ_X ⊗ δ_Y) ≫ (L ◁ β_{X,L} ▷ Y) ≫ (μ ▷ (X ⊗ Y))` up to associators.
+* **Prediction:** provable sorry-free with `β.hom` in both places, from naturality of the braiding,
+  the hexagon `β_{ᘁX ⊗ X, -}` and `β_{𝟙,-} = unitors`, so the cap `η_X` slides through `Y ⊗ ᘁY`.
+* **If it fails:** record which step fails. If it holds only with `β⁻¹` in one place, report that
+  as the convention the corpus must use, and do not change the hypothesis to make it pass without
+  saying so.
+
+Not covered: the same statement for `End_M(m)` under a module-category action, which needs the
+action to be braided-compatible.
+
 Route A is small and closes (a)–(b) formally. Route B is the positive pull-back and is larger.
 Route C stays after τ and belongs with the Podleś block in Models (2026-12-18 placement).
 
