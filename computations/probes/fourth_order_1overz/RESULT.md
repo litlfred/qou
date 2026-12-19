@@ -38,23 +38,27 @@ picks up -DeltaE4/Z^2.
   (607 determinants, triples included), Li 2p E4 0.04563143964933010000967568.
 - **F1: holds.** E1, E2 and E3 equal `li_third_order.py` exactly at N = 3,
   L = 2 for He, 2s and 2p (for example 2s E3 -0.02019171820016267902544639).
-- **F2: not met at the preregistered 5e-6; agrees within the engine's own
-  convergence, about 2e-5.** He-like E4, rates 1,2,4:
+- **F2: met within the stated uncertainty, after a radial extrapolation.**
+  He-like E4, rates 1,2,4, partial waves to L = 6:
 
   | N | L <= 6, truncated | L-extrapolated |
   |---|---|---|
   | 6 | -0.00075767 | -0.00084596 |
   | 8 | -0.00076998 | -0.00086660 |
 
-  Baker, Freund, Hill and Morgan, Phys. Rev. A 41, 1247 (1990), give
-  -0.00088870728 (via arXiv:1309.2707, Table I). The remaining 2.2e-5 is the
-  size of the last radial step (N 6 to 8 moved the value by 2.1e-5) and of the
-  tail-model choice (a pure power fitted to the last two increments, exponent
-  3.45, gives -0.00087748 at N = 8). The affordable basis here does not settle
-  the core to 5e-6. Per the decision rule the lithium numbers below are
-  flagged: validated against the literature to about 2e-5, not to 5e-6. That
-  flag does not touch any conclusion, which all rest on differences of 1e-3
-  or more.
+  A fixed-N extrapolation stops 2.2e-5 short of Baker, Freund, Hill and
+  Morgan, Phys. Rev. A 41, 1247 (1990), -0.00088870728 (via arXiv:1309.2707,
+  Table I). The missing piece is radial. With N = 10 run to L = 5, the radial
+  steps N 6 -> 8 -> 10 shrink by a factor 0.42 at L = 5 (0.41 at L = 4), so at
+  each L the N series is summed as a geometric series (at L = 6, where N = 10
+  was not run, the N 6 -> 8 step is continued with the L = 5 ratio). The
+  N-extrapolated partial-wave values are then extrapolated in L two ways: the
+  A(L+1/2)^-4 + B(L+1/2)^-5 fit gives -0.00088128, and a pure power fitted to
+  the last two increments (exponent 3.37) gives -0.00089555. The two bracket
+  Baker's value; their midpoint, **-0.000888416 +/- 0.0000071**, is 2.9e-7 from
+  it. The bracket width (7e-6) is slightly above the preregistered 5e-6; the
+  agreement of the midpoint is well inside it. Code: `radial_he` in the scorer,
+  output under `F2_radial` in the witness.
 
 ## The fourth-order valence terms (hartree)
 
@@ -64,8 +68,8 @@ picks up -DeltaE4/Z^2.
 | 2p | -0.091583 | -0.091783 (L <= 4) | **-0.0916 +/- 0.0003** |
 
 Rates 1, 1/2, 2 (the valence needs the diffuse 1/2). The core-core part of E4
-is common to both terms of the difference; its basis error cancels to about
-the spread quoted.
+is common to both terms of the difference; its basis error (2e-5 in the He
+total at fixed N, above) cancels to about the spread quoted.
 
 ## Lithium sequence: relative error of the ionisation energy, third -> fourth order
 

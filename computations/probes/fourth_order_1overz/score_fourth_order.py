@@ -74,6 +74,50 @@ def best(byset):
     return k, mpf(e["extrapolated"]), spread
 
 
+def radial_he(e4):
+    """He E4 (rates 1,2,4) extrapolated in N, then in L.
+
+    At each L with N = 6, 8, 10 the radial steps are summed as a geometric
+    series. Where N = 10 is missing (the top L), the N 6 -> 8 step is continued
+    with the ratio measured one L below. The L tail is then taken two ways from
+    the last two increments: the A(L+1/2)^-4 + B(L+1/2)^-5 fit used everywhere
+    here, and a pure power with the exponent those two increments imply. The
+    two bracket the answer; the spread is the stated uncertainty.
+    """
+    r = "1_2_4"
+    Ls = sorted({k[3] for k in e4 if k[0] == "he" and k[1] == r and k[2] == 10})
+    have = lambda N, L: ("he", r, N, L) in e4
+    rad, ratio = {}, None
+    for L in range(0, 20):
+        if not (have(6, L) and have(8, L)):
+            break
+        a, b = e4[("he", r, 6, L)], e4[("he", r, 8, L)]
+        if have(10, L):
+            c = e4[("he", r, 10, L)]
+            ratio = (c - b) / (b - a)
+            rad[L] = c + (c - b) * ratio / (1 - ratio)
+        elif ratio is not None:
+            rad[L] = b + (b - a) * ratio / (1 - ratio)
+        else:
+            break
+    if len(rad) < 3 or not Ls:
+        return {"status": "needs N = 6, 8, 10 runs"}
+    L2 = max(rad)
+    d1, d2 = rad[L2 - 1] - rad[L2 - 2], rad[L2] - rad[L2 - 1]
+    last, tail45, fit45 = extrapolate({L: rad[L] for L in rad})
+    x2 = mpf(L2) + mpf(1) / 2
+    k = mp.log(d1 / d2) / mp.log(x2 / (x2 - 1))
+    powtot = rad[L2] + d2 * x2 ** k * zeta(k, x2 + 1)
+    lo, hi = min(fit45, powtot), max(fit45, powtot)
+    return {"radial_ratio_last": mp.nstr(ratio, 4),
+            "N_extrapolated_by_L": {str(L): mp.nstr(v, 10) for L, v in rad.items()},
+            "N10_up_to_L": max(Ls), "tail_fit_4_5": mp.nstr(fit45, 8),
+            "tail_power": mp.nstr(powtot, 8), "power_exponent": mp.nstr(k, 4),
+            "Baker1990": mp.nstr(BAKER_E4, 14),
+            "Baker_inside_bracket": bool(lo <= BAKER_E4 <= hi),
+            "midpoint": mp.nstr((lo + hi) / 2, 6), "half_width": mp.nstr((hi - lo) / 2, 2)}
+
+
 def main():
     e4 = load()
     out = {"preregistration": "computations/probes/fourth_order_1overz/PREREGISTRATION.md",
@@ -98,6 +142,7 @@ def main():
                  "miss": mp.nstr(he_v - BAKER_E4, 3),
                  "spread": mp.nstr(he_sp, 3) if he_sp is not None else "single setting",
                  "pass_5e-6": bool(abs(he_v - BAKER_E4) <= mpf("5e-6"))}
+    out["F2_radial"] = radial_he(e4)
     final = {}
     for val in ("2s", "2p"):
         if val not in out["delta_E4"]:
