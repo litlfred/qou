@@ -55,3 +55,38 @@ nothing above reaches it. Two further findings, both scope (a):
   turns `S` into a double integral of an algebraic function times `t^(−y)`, an exponential
   period, not a polylogarithm at algebraic arguments. Whether it is transcendental is bean
   `qou-k0tr`.
+
+## Follow-up (2026-12-19, 17:30 UTC, bean `qou-k0tr`)
+
+**Correction to the "Lerch shape" bullet above.** That bullet called `S` an exponential
+period. That claim is not established, and it is withdrawn. In
+`∫∫ R(s)·t^(−y(s))/(1 − s²t) ds dt` (with `y = (1−s)/(1+s)`, `q = s²`) the exponent of `t`
+depends on the other integration variable, so the integrand is `exp(−y(s)·ln t)` times an
+algebraic function. `ln t` is not algebraic, so this is not of the Kontsevich–Zagier form
+`∫ exp(−f)·g` with `f`, `g` algebraic. Substituting `t = e^(−u)` moves the problem to
+`1/(1 − s²e^(−u))`, which is not algebraic either. What the computation does show is
+narrower. Expanding the geometric factor makes `S`, up to the regularising `2/k` terms, a
+convergent series of exponential periods `∫∫ R(s) e^(−(j+1−y(s))u) du ds`. Whether `S` is
+itself a period or an exponential period is part of the open question. Nothing in the Lean or
+the probe used the withdrawn claim. It also appeared in the PR 14119 body and in bean
+`qou-k0tr`; both now carry this correction.
+
+**Literature (search only, not read in full).** Every hydrogen Bethe-log reference found
+computes `ln k₀` numerically, for example arXiv quant-ph/0504001 (all `n ≤ 200`). None
+states a closed form or a transcendence result. A transcendence result for `ln k₀(1S)` was
+not found, which is weaker than "none exists". The continuum part of the standard spectral
+representation carries `e^(−4ν·arccot ν)/(1 − e^(−2πν))`. The discrete-sum form used here
+avoids that factor, but the Lerch sum is its counterpart.
+
+**Extended PSLQ (scope a).** `S` was computed to 85 digits:
+`−1.788460166474283626909151395818908302326819971271001011666793898732916825572023533737`.
+At 80 digits, `L = ln k₀ = 2 + 4 ln 2 + S` was tested against three bases:
+- A: `1, ln2, ln3, γ, π, π ln2, π², G, ψ'(1/3), ψ'(1/4), ζ(3)`. The only relation found was
+  `ψ'(1/4) = π² + 8G`, which does not involve `L` (a sanity check).
+- B: `1, ln2, ln π, γ, ln²2, π², ζ(3), π² ln2, ln³2, G, πG`. PSLQ returned a relation with
+  coefficients up to `3.5·10⁵`. At 85 digits its residual is `1.6·10⁻⁶⁰`, not below `10⁻⁸⁰`,
+  so the relation is **spurious** and is rejected.
+- C: `1, ln2, e^(−1), e^(−2), e^(−4), π, γ`. No relation found.
+
+So no small integer relation exists with these bases. This bounds relation height only. It
+does not prove irreducibility.
