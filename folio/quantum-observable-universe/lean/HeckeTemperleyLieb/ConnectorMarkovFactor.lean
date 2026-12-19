@@ -97,6 +97,74 @@ theorem tr_connectedProd_of_disjointBlock (hD : DisjointBlockMultiplicative T)
         Finset.prod_range_succ _ (n + 1), pow_succ]
       ring
 
+/-! ## Any connector letter: each contributes its own trace
+
+A connector need not be the positive crossing. If connector `k` lies in `H (e k + 1)` and in
+`shifted (e k)` (it acts only on strands `e k, e k + 1`), the same two uses of the disjoint-block
+law give one factor `tr (con k)` per connector. For `con k = g_{e k}` this is `z`, for the
+inverse crossing it is `zinv`, and for an affine bond letter `c • g + d • 1` it is `c z + d`. -/
+
+/-- The connected product with general connectors `con k` between block `k` and block `k + 1`. -/
+def connectedProdWith (con blk : ℕ → A) : ℕ → A
+  | 0 => blk 0
+  | n + 1 => connectedProdWith con blk n * con n * blk (n + 1)
+
+theorem connectedProdWith_mem_H (e : ℕ → ℕ) (con blk : ℕ → A) (he : ∀ k, e k < e (k + 1))
+    (hconH : ∀ k, con k ∈ T.H (e k + 1)) (hlow : ∀ k, blk k ∈ T.H (e k)) :
+    ∀ n, connectedProdWith con blk n ∈ T.H (e n)
+  | 0 => hlow 0
+  | n + 1 => by
+      have hP := T.H_mono (le_of_lt (he n)) (connectedProdWith_mem_H e con blk he hconH hlow n)
+      have hc : con n ∈ T.H (e (n + 1)) := T.H_mono (show e n + 1 ≤ e (n + 1) from he n) (hconH n)
+      exact Subalgebra.mul_mem _ (Subalgebra.mul_mem _ hP hc) (hlow (n + 1))
+
+theorem shifted_succ_le (m : ℕ) : shifted T (m + 1) ≤ shifted T m := by
+  refine Algebra.adjoin_le ?_
+  intro x hx
+  obtain ⟨k, hk⟩ := Set.mem_iUnion.1 hx
+  rcases hk with rfl | rfl
+  · simpa [add_assoc] using g_mem_shifted T m (1 + k)
+  · simpa [add_assoc] using ginv_mem_shifted T m (1 + k)
+
+/-- **Core form, general connectors.** Each connector contributes its own trace:
+`tr (connectedProdWith n) = (∏_{k < n} tr (con k)) * ∏_{k ≤ n} tr (blk k)`. -/
+theorem tr_connectedProdWith_of_disjointBlock (hD : DisjointBlockMultiplicative T)
+    (e : ℕ → ℕ) (con blk : ℕ → A) (he : ∀ k, e k < e (k + 1))
+    (hconH : ∀ k, con k ∈ T.H (e k + 1)) (hconS : ∀ k, con k ∈ shifted T (e k))
+    (hlow : ∀ k, blk k ∈ T.H (e k)) (hhigh : ∀ k, blk (k + 1) ∈ shifted T (e k + 1)) :
+    ∀ n, T.tr (connectedProdWith con blk n)
+      = (∏ k ∈ Finset.range n, T.tr (con k)) * ∏ k ∈ Finset.range (n + 1), T.tr (blk k)
+  | 0 => by simp [connectedProdWith]
+  | n + 1 => by
+      have hP := connectedProdWith_mem_H T e con blk he hconH hlow n
+      have hbS : blk (n + 1) ∈ shifted T (e n) := shifted_succ_le T (e n) (hhigh n)
+      have e1 : T.tr (connectedProdWith con blk n * con n * blk (n + 1))
+          = T.tr (connectedProdWith con blk n) * T.tr (con n * blk (n + 1)) := by
+        rw [mul_assoc]
+        exact hD _ _ hP _ ((shifted T (e n)).mul_mem (hconS n) hbS)
+      have e2 : T.tr (con n * blk (n + 1)) = T.tr (con n) * T.tr (blk (n + 1)) :=
+        hD (e n + 1) _ (hconH n) _ (hhigh n)
+      show T.tr (connectedProdWith con blk n * con n * blk (n + 1)) = _
+      rw [e1, e2, tr_connectedProdWith_of_disjointBlock hD e con blk he hconH hconS hlow hhigh n,
+        Finset.prod_range_succ (fun k => T.tr (con k)) n,
+        Finset.prod_range_succ (fun k => T.tr (blk k)) (n + 1)]
+      ring
+
+/-- The affine connector letter `c • g_m + d • 1` acts on strands `m, m + 1` only. -/
+theorem bondLetter_mem_H (m : ℕ) (c d : R) : c • T.g m + d • (1 : A) ∈ T.H (m + 1) :=
+  Subalgebra.add_mem _ (Subalgebra.smul_mem _ (T.g_mem m) _)
+    (Subalgebra.smul_mem _ (Subalgebra.one_mem _) _)
+
+theorem bondLetter_mem_shifted (m : ℕ) (c d : R) :
+    c • T.g m + d • (1 : A) ∈ shifted T m :=
+  Subalgebra.add_mem _ (Subalgebra.smul_mem _ (by simpa using g_mem_shifted T m 0) _)
+    (Subalgebra.smul_mem _ (Subalgebra.one_mem _) _)
+
+/-- The trace of a bond letter is `c z + d`. -/
+theorem tr_bondLetter (m : ℕ) (c d : R) : T.tr (c • T.g m + d • (1 : A)) = c * T.z + d := by
+  rw [map_add, map_smul, map_smul, MarkovTrace.tr_gen, T.tr_one, smul_eq_mul, smul_eq_mul,
+    mul_one]
+
 variable [BraidedTower T]
 
 /-- **On every braided tower**, `n` connector crossings between `n + 1` disjoint blocks
@@ -129,5 +197,30 @@ theorem tr_connectedProd_words (word : ℕ → List (ℕ × R × R))
     (fun k => by simpa [add_assoc] using wordVal_mem_H T (3 * k) 1 (word k) (hw k))
     (fun k => wordVal_mem_shifted T (3 * k) (word k)) n,
     tr_blockProd_words T word hw n]
+
+/-- **Bond letters as connectors, on every braided tower.** If connector `k` is the bond
+letter `c k • g_{e k} + d k • 1`, the connected product has trace
+`(∏_{k < n} (c k * z + d k)) * ∏_{k ≤ n} tr (blk k)`: one factor `c z + d` per bond. With
+`c = 1, d = 0` this is `tr_connectedProd`; the inverse crossing is the letter `(1, -h)` on a
+tower with `g² = h g + 1` (`BraidedBlockShiftTrace.ginv_letter`). -/
+theorem tr_connectedProd_bondLetters (e : ℕ → ℕ) (c d : ℕ → R) (blk : ℕ → A)
+    (he : ∀ k, e k < e (k + 1)) (hlow : ∀ k, blk k ∈ T.H (e k))
+    (hhigh : ∀ k, blk (k + 1) ∈ shifted T (e k + 1)) (n : ℕ) :
+    T.tr (connectedProdWith (fun k => c k • T.g (e k) + d k • (1 : A)) blk n)
+      = (∏ k ∈ Finset.range n, (c k * T.z + d k)) * ∏ k ∈ Finset.range (n + 1), T.tr (blk k) := by
+  rw [tr_connectedProdWith_of_disjointBlock T (disjointBlock_of_braided T) e _ blk he
+    (fun k => bondLetter_mem_H T (e k) (c k) (d k))
+    (fun k => bondLetter_mem_shifted T (e k) (c k) (d k)) hlow hhigh n]
+  simp only [tr_bondLetter]
+
+/-- **The inverse crossing as connector** contributes `zinv` per connector. -/
+theorem tr_connectedProd_inv (e : ℕ → ℕ) (blk : ℕ → A) (he : ∀ k, e k < e (k + 1))
+    (hlow : ∀ k, blk k ∈ T.H (e k)) (hhigh : ∀ k, blk (k + 1) ∈ shifted T (e k + 1)) (n : ℕ) :
+    T.tr (connectedProdWith (fun k => T.ginv (e k)) blk n)
+      = T.zinv ^ n * ∏ k ∈ Finset.range (n + 1), T.tr (blk k) := by
+  rw [tr_connectedProdWith_of_disjointBlock T (disjointBlock_of_braided T) e _ blk he
+    (fun k => T.ginv_mem (e k)) (fun k => by simpa using ginv_mem_shifted T (e k) 0)
+    hlow hhigh n]
+  simp [MarkovTrace.tr_gen_inv]
 
 end QOU.MathlibExt.ConnectorMarkovFactor
