@@ -23,3 +23,12 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+## 2026-12-19 — read done (Re-home orphan beans thread)
+
+Re-measured on main: **32 NARROW in 24 files**, down from 232. Routine work drained the rest. I read all 32; the classification is in `docs/audits/2026-12-19-witness-copy-class-d-read.md` (PR 15870).
+- **Fixed in PR 15870: 4 real copies.** Three probes now read the producer's witness instead of a typed value. The audit drops to 28.
+- **Stale copy, left for the probe's owner: 1.** The N=4 baseline in `qbeta_closed_form_wiring_n4_to_n10.py` is no longer in its source witness.
+- **Not defects: 27.** 13 are circular matches against audit witnesses that harvest literals from code. That group is a scanner false-positive class; teaching the scanner to skip it is follow-on work, not done here.
+
+Close this bean when PR 15870 merges. The read is complete.
