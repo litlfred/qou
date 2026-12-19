@@ -2,7 +2,7 @@
 # qou-u7cl
 $schema: bean/1.0.0
 title: Formalise the analytic step of prop:cyclotomic-l-value-decomposition (sum the Gauss-sum coefficients against m^-n)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -25,3 +25,5 @@ the character-orthogonality inversion with the (K^(1-n) - 1) zeta(n) term. Needs
 ## Done when
 - A Lean theorem states the full decomposition and `lean.ref` of the proposition points at it, `0` sorry, `0` new axioms.
 - An agreement review (proof-narrative-lean-equiv) passes on the block.
+
+- 2026-12-19 05:55Z: PR 15837 (head 5b008d3bd6): analytic step, parity split and both Clausen forms proved, sorry-free. Open: orthogonality inversion with (K^(1-n)-1) zeta(n); lean.ref repoint waits on owner.
