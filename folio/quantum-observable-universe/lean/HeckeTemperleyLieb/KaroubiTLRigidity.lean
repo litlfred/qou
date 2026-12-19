@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.KaroubiTLWedderburn
+import Mathlib.Algebra.DualNumber
 
 /-!
 # Rigidity of the Temperley–Lieb algebra at generic `q`: `HH¹ = HH² = 0`
@@ -23,11 +24,16 @@ coboundary (`HH² = 0`): the algebra has no nontrivial first-order deformation.
   `tl_hh1_bimod_eq_zero` (any bimodule): the Temperley–Lieb statements. No hypothesis on
   `K` beyond commutativity and the units `[k]`: the vanishing holds over every such ring, not only
   over a field.
+* `tl2_zero_hh2_ne_zero K`: the unit hypothesis cannot be dropped. At `δ = 0` (`q = i`,
+  `[2] = 0`), `TL₂(0)` maps onto the dual numbers `K[ε]` (`e ↦ ε`), and `f(a, b) = ε(a) ε(b)` is a
+  2-cocycle with values in `K[ε]` that is not a coboundary, over every nontrivial `K`.
 * Non-vacuity at `δ = 5/2` over `ℚ`.
 
 ## Not proved here
 
-* Non-generic `q` (a root of unity), where `TL` is not semisimple and `HH²` need not vanish.
+* Other roots of unity and more strands: the failure of rigidity is shown only for `TL₂` at
+  `δ = 0` (`tl2_zero_hh2_ne_zero`), with coefficients in the dual numbers. Which `HH²(TL_{n+1}(δ))`
+  vanish when some `[k]` is zero is not settled here.
 
 No `sorry`, no axiom, no `native_decide`.
 
@@ -430,6 +436,69 @@ theorem tl_hh1_bimod_eq_zero (n : ℕ) {M : Type*} [AddCommGroup M] [Module K M]
 
 end TL
 
+/-! ## At a root of unity the vanishing fails -/
+
+section RootOfUnity
+
+open DualNumber TrivSqZeroExt
+
+variable (K)
+
+/-- `TL₂(0)` onto the dual numbers, `e ↦ ε`: at `δ = 0` (`q = i`, where `[2] = 0`) the generator
+squares to zero. -/
+noncomputable def toDual : TLFin K 0 1 →ₐ[K] K[ε] :=
+  lift K 0 adjFin (fun _ => ε) (fun _ => by rw [eps_mul_eps, map_zero, zero_mul])
+    (fun i j h => absurd h (not_adjFin_one i j))
+    (fun i j _ => by rw [Subsingleton.elim i j])
+
+/-- The `ε`-coordinate of the image in the dual numbers. -/
+noncomputable def epsCoord : TLFin K 0 1 →ₗ[K] K :=
+  (sndHom K K).comp (toDual K).toLinearMap
+
+theorem epsCoord_apply (a : TLFin K 0 1) : epsCoord K a = snd (toDual K a) := rfl
+
+/-- The 2-cochain `f(a, b) = ε(a) ε(b) · 1` with values in the dual numbers. -/
+noncomputable def epsCocycle : TLFin K 0 1 →ₗ[K] TLFin K 0 1 →ₗ[K] K[ε] :=
+  ((LinearMap.mul K K).compl₁₂ (epsCoord K) (epsCoord K)).compr₂ (Algebra.linearMap K K[ε])
+
+theorem epsCocycle_apply (a b : TLFin K 0 1) :
+    epsCocycle K a b = algebraMap K K[ε] (epsCoord K a * epsCoord K b) := rfl
+
+/-- **`HH²` does not vanish at the root of unity `δ = 0`.** With coefficients in the dual
+numbers, a `TL₂(0)`-bimodule through `toDual`, the cochain `f(a, b) = ε(a) ε(b)` is a Hochschild
+2-cocycle and is not a coboundary: a coboundary takes the value `ε g(e) + g(e) ε ∈ K ε` at
+`(e, e)`, while `f(e, e) = 1`. So the unit hypothesis on the quantum integers in
+`tl_hh2_bimod_eq_zero` cannot be dropped (here `[2] = δ = 0`). Over every nontrivial `K`. -/
+theorem tl2_zero_hh2_ne_zero [Nontrivial K] :
+    (∀ a b c, toDual K a * epsCocycle K b c - epsCocycle K (a * b) c + epsCocycle K a (b * c)
+        - epsCocycle K a b * toDual K c = 0) ∧
+    ¬ ∃ g : TLFin K 0 1 →ₗ[K] K[ε], ∀ a b,
+        epsCocycle K a b = toDual K a * g b - g (a * b) + g a * toDual K b := by
+  have hs : ∀ a b, epsCoord K (a * b) =
+      fst (toDual K a) * epsCoord K b + epsCoord K a * fst (toDual K b) := by
+    intro a b
+    rw [epsCoord_apply, epsCoord_apply, epsCoord_apply, map_mul, DualNumber.snd_mul]
+  refine ⟨fun a b c => ?_, fun ⟨g, hg⟩ => ?_⟩
+  · simp only [epsCocycle_apply, hs]
+    simp only [epsCoord_apply]
+    ext
+    · simp only [fst_sub, fst_add, fst_mul, algebraMap_eq_inl, fst_inl, fst_zero]
+      ring
+    · simp only [snd_sub, snd_add, DualNumber.snd_mul, algebraMap_eq_inl, snd_inl, fst_inl,
+        mul_zero, zero_mul, add_zero, zero_add, snd_zero]
+      ring
+  · let e1 : TLFin K 0 1 := e K 0 adjFin 0
+    have he : toDual K e1 = ε := by simp [e1, toDual]
+    have hee : e1 * e1 = 0 := by rw [e_sq_fin, map_zero, zero_mul]
+    have h := congrArg fst (hg e1 e1)
+    rw [epsCocycle_apply, hee, map_zero, he] at h
+    have h1 : epsCoord K e1 = 1 := by rw [epsCoord_apply, he, snd_eps]
+    simp only [h1, mul_one, map_one, fst_one, fst_add, fst_mul, fst_eps, zero_mul,
+      mul_zero, sub_zero, add_zero] at h
+    exact one_ne_zero h
+
+end RootOfUnity
+
 /-! ## Non-vacuity -/
 
 /-- At `δ = 5/2` over `ℚ`, a Hochschild 2-cocycle of `TL_4` is a coboundary. -/
@@ -458,5 +527,8 @@ example (f : TLFin ℚ (5 / 2 : ℚ) 3 →ₗ[ℚ] TLFin ℚ (5 / 2 : ℚ) 3 →
     ∃ g : TLFin ℚ (5 / 2 : ℚ) 3 →ₗ[ℚ] TLFin ℚ (5 / 2 : ℚ) 3,
       ∀ a b, f a b = a • g b - g (a * b) + MulOpposite.op b • g a :=
   tl_hh2_bimod_eq_zero hg52 3 f hf
+
+/-- Over `ℚ`, `TL₂(0)` is not rigid. -/
+example := tl2_zero_hh2_ne_zero ℚ
 
 end QOU.HeckeTemperleyLieb.KaroubiTLRigidity
