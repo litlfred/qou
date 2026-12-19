@@ -13,7 +13,7 @@ written `\\mathcal{A}`:
 plus two further cells of the 2x2 the bean identified on 2026-09-06:
 
     (A)  H_A(q)       -- the declared "Default-coarse" nucleon-only coarsening
-    (c)  H_{3A+Z}(q)  -- mass-endomorphism/atomic-mass-gb-nf.md:3
+    (c)  H_{3A+Z}(q)  -- knots-particles-confinement/atomic-mass-gb-nf.md:3
 
 The bean framed the choice as a NAMING decision with a priced consequence, and
 reserved it to the author. This probe adds the measurement the bean did not

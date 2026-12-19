@@ -4018,7 +4018,7 @@
   "quantum-networks-and-entanglement/high-energy-impact-folding-rebound.lean": {
    "type": 6
   },
-  "quantum-networks-and-entanglement/qem-cartan-line-projection.lean": {
+  "knots-particles-confinement/qem-cartan-line-projection.lean": {
    "type": 6
   },
   "quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit.lean": {
