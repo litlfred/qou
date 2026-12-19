@@ -10,7 +10,7 @@ import QOU.Core.Cech.SimplicialCohomology
 /-!
 # Čech–Simplicial $\check{H}^2 \cong H^2_{\mathrm{simp}}$ Comparison on Linear Triangulations
 
-Generalizes `toCech_bijective_genus4` (`BraidKnotOctonion.CechGenus4Good`) from the 19-vertex
+Generalizes `TriSurface.toCech_bijective` (`BraidKnotOctonion.CechGenus4Good`) from the 19-vertex
 genus-4 triangulation to **any** nonempty linearly triangulated space `S₀ : PL.GTri Ω`
 (`Ω : Set (Fin m → ℝ)`) and any discrete commutative topological group `G` (`0 sorry`, `0` custom
 axioms, `0` transcendental-boundary tokens):
