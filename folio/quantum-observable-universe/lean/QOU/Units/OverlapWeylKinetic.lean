@@ -1,4 +1,6 @@
 import Mathlib.Tactic
+import Mathlib.Algebra.Quaternion
+import Mathlib.Data.Matrix.Block
 
 /-!
 # A doubler-free Weyl kinetic operator: Wilson symbol, Ginsparg-Wilson overlap, chiral projectors
@@ -29,6 +31,17 @@ locality (exponential, Hernandez-Jansen-Luscher 1999) is cited, not proved here.
 6. **W6, exactly one species.** At a corner `ε = γ5 · sgn(2nr - m)`, so `D = 1 + sgn(2nr - m)`; for
    `0 < m < 2r` it vanishes iff `n = 0`: one zero among `2^d` corners, in every `d`. No value of
    `(r, m)` in the open window is selected.
+7. **G1, one cone has no room for γ5.** Three pairwise anticommuting involutions that are odd under
+   an involution `γ5` give two anticommuting complex structures that are even under it
+   (`even_complex_pair`, any ring). Over an ordered field, `K²` carries no such pair
+   (`no_anticommuting_complex_pair`), so on one quaternion cone `K⁴ = K² ⊕ K²`, graded by the cone
+   chirality (`chiralGamma` of `QOU.BringCone` is `diag(-1,-1,1,1)`), no three hopping directions
+   can be odd (`one_cone_no_three_odd`). Scope (b): the invariant is the 2-dimensionality of the
+   graded halves.
+8. **G2, two cones do carry it.** On `ℍ ⊕ ℍ`, `γ(e) = [[0, e], [ē, 0]]` and `γ5 = diag(1, -1)` give
+   `γ5² = 1`, `γ5 γ(e) = -γ(e) γ5` and `γ(e)² = |e|²` (generic commutative ring). This is the
+   standard Weyl-basis Clifford module (Lawson-Michelsohn I.4). That the fermion field is a pair of
+   cones, and which quaternion each lattice direction hops along, are not established in the corpus.
 -/
 
 namespace QOU.Units.OverlapWeylKinetic
@@ -335,5 +348,157 @@ theorem hecke_overlap (σ q qi : R) (hq : q * qi = 1) (hσ : σ ^ 2 = (q - qi) *
   · linear_combination (4 : R) * h3
 
 end HeckeSign
+
+section GradedPair
+variable {A : Type*} [Ring A]
+
+/-- Three pairwise anticommuting involutions, each odd under `g5`, give two complex
+structures `a*b`, `a*c` that are even under `g5` and anticommute with each other. -/
+theorem even_complex_pair (g5 a b c : A) (ha : a * a = 1) (hb : b * b = 1) (hc : c * c = 1)
+    (hab : a * b = -(b * a)) (hac : a * c = -(c * a)) (hbc : b * c = -(c * b))
+    (h5a : g5 * a = -(a * g5)) (h5b : g5 * b = -(b * g5)) (h5c : g5 * c = -(c * g5)) :
+    (a * b) * (a * b) = -1 ∧ (a * c) * (a * c) = -1 ∧
+      (a * b) * (a * c) = -((a * c) * (a * b)) ∧
+      g5 * (a * b) = (a * b) * g5 ∧ g5 * (a * c) = (a * c) * g5 := by
+  have e1 : (a * b) * (a * b) = -1 := by
+    calc (a * b) * (a * b) = a * (b * a) * b := by noncomm_ring
+      _ = a * (-(a * b)) * b := by rw [show b * a = -(a * b) by rw [hab, neg_neg]]
+      _ = -((a * a) * (b * b)) := by noncomm_ring
+      _ = -1 := by rw [ha, hb, one_mul]
+  have e2 : (a * c) * (a * c) = -1 := by
+    calc (a * c) * (a * c) = a * (c * a) * c := by noncomm_ring
+      _ = a * (-(a * c)) * c := by rw [show c * a = -(a * c) by rw [hac, neg_neg]]
+      _ = -((a * a) * (c * c)) := by noncomm_ring
+      _ = -1 := by rw [ha, hc, one_mul]
+  have l : (a * b) * (a * c) = -(b * c) := by
+    calc (a * b) * (a * c) = a * (b * a) * c := by noncomm_ring
+      _ = a * (-(a * b)) * c := by rw [show b * a = -(a * b) by rw [hab, neg_neg]]
+      _ = -((a * a) * (b * c)) := by noncomm_ring
+      _ = -(b * c) := by rw [ha, one_mul]
+  have r : (a * c) * (a * b) = -(c * b) := by
+    calc (a * c) * (a * b) = a * (c * a) * b := by noncomm_ring
+      _ = a * (-(a * c)) * b := by rw [show c * a = -(a * c) by rw [hac, neg_neg]]
+      _ = -((a * a) * (c * b)) := by noncomm_ring
+      _ = -(c * b) := by rw [ha, one_mul]
+  refine ⟨e1, e2, ?_, ?_, ?_⟩
+  · rw [l, r, hbc]
+  · calc g5 * (a * b) = (g5 * a) * b := by noncomm_ring
+      _ = -(a * (g5 * b)) := by rw [h5a]; noncomm_ring
+      _ = (a * b) * g5 := by rw [h5b]; noncomm_ring
+  · calc g5 * (a * c) = (g5 * a) * c := by noncomm_ring
+      _ = -(a * (g5 * c)) := by rw [h5a]; noncomm_ring
+      _ = (a * c) * g5 := by rw [h5c]; noncomm_ring
+
+end GradedPair
+
+section OneCone
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- Over an ordered field, `K²` carries no two anticommuting complex structures. -/
+theorem no_anticommuting_complex_pair (J L : Matrix (Fin 2) (Fin 2) K)
+    (hJ : J * J = -1) (hL : L * L = -1) (hJL : J * L = -(L * J)) : False := by
+  have eJ := fun i j => congrFun (congrFun hJ i) j
+  have eL := fun i j => congrFun (congrFun hL i) j
+  have eJL := fun i j => congrFun (congrFun hJL i) j
+  simp [Matrix.mul_apply, Fin.sum_univ_two] at eJ eL eJL
+  obtain ⟨⟨j00, j01⟩, j10, j11⟩ := eJ
+  obtain ⟨⟨l00, l01⟩, l10, l11⟩ := eL
+  obtain ⟨⟨m00, -⟩, -, -⟩ := eJL
+  set a := J 0 0; set b := J 0 1; set c := J 1 0; set d := J 1 1
+  set e := L 0 0; set f := L 0 1; set g := L 1 0; set h := L 1 1
+  -- traces vanish
+  have td : d = -a := by
+    by_contra hne
+    have hs : a + d ≠ 0 := fun h0 => hne (by linarith)
+    have hb0 : b = 0 := by
+      have : b * (a + d) = 0 := by linear_combination j01
+      rcases mul_eq_zero.mp this with h1 | h1
+      · exact h1
+      · exact absurd h1 hs
+    rw [hb0] at j00; nlinarith [sq_nonneg a]
+  have th : h = -e := by
+    by_contra hne
+    have hs : e + h ≠ 0 := fun h0 => hne (by linarith)
+    have hf0 : f = 0 := by
+      have : f * (e + h) = 0 := by linear_combination l01
+      rcases mul_eq_zero.mp this with h1 | h1
+      · exact h1
+      · exact absurd h1 hs
+    rw [hf0] at l00; nlinarith [sq_nonneg e]
+  have key : (b * g - c * f) ^ 2 = -4 * (1 + a ^ 2 + e ^ 2) := by
+    have hbc : b * c = -1 - a ^ 2 := by linear_combination j00
+    have hfg : f * g = -1 - e ^ 2 := by linear_combination l00
+    have hs : b * g + c * f = -2 * a * e := by linear_combination m00
+    have : (b * g - c * f) ^ 2 = (b * g + c * f) ^ 2 - 4 * (b * c) * (f * g) := by ring
+    rw [this, hs, hbc, hfg]; ring
+  nlinarith [sq_nonneg (b * g - c * f), sq_nonneg a, sq_nonneg e]
+
+/-- The cone chirality grading in block form: `+1` on one plane, `−1` on the other. -/
+def coneGrading : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) K :=
+  Matrix.fromBlocks 1 0 0 (-1)
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem coneGrading_sq : (coneGrading : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) K) *
+    coneGrading = 1 := by
+  simp [coneGrading, Matrix.fromBlocks_multiply, Matrix.fromBlocks_one]
+
+/-- An operator even under the grading is block diagonal. -/
+theorem even_blockDiag (M : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) K)
+    (h : coneGrading * M = M * coneGrading) :
+    M = Matrix.fromBlocks M.toBlocks₁₁ 0 0 M.toBlocks₂₂ := by
+  rw [← Matrix.fromBlocks_toBlocks M] at h
+  simp only [coneGrading, Matrix.fromBlocks_multiply, Matrix.fromBlocks_inj] at h
+  obtain ⟨-, h12, h21, -⟩ := h
+  conv_lhs => rw [← Matrix.fromBlocks_toBlocks M]
+  congr 1
+  · ext i j; have := congrFun (congrFun h12 i) j; simp only [Matrix.zero_apply]; simp at this; linarith
+  · ext i j; have := congrFun (congrFun h21 i) j; simp only [Matrix.zero_apply]; simp at this; linarith
+
+/-- **One cone cannot carry three hopping directions.** On `K⁴ = K² ⊕ K²` graded by the
+cone chirality, there are no three pairwise anticommuting involutions that are each odd
+under the grading. -/
+theorem one_cone_no_three_odd (a b c : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) K)
+    (ha : a * a = 1) (hb : b * b = 1) (hc : c * c = 1)
+    (hab : a * b = -(b * a)) (hac : a * c = -(c * a)) (hbc : b * c = -(c * b))
+    (h5a : coneGrading * a = -(a * coneGrading)) (h5b : coneGrading * b = -(b * coneGrading))
+    (h5c : coneGrading * c = -(c * coneGrading)) : False := by
+  obtain ⟨e1, e2, e12, g1, g2⟩ :=
+    even_complex_pair coneGrading a b c ha hb hc hab hac hbc h5a h5b h5c
+  have B1 := even_blockDiag _ g1
+  have B2 := even_blockDiag _ g2
+  rw [B1] at e1 e12; rw [B2] at e2 e12
+  simp only [Matrix.fromBlocks_multiply] at e1 e2 e12
+  rw [← Matrix.fromBlocks_one] at e1 e2
+  simp only [Matrix.fromBlocks_neg, Matrix.fromBlocks_inj, mul_zero, zero_mul, add_zero,
+    zero_add, neg_zero] at e1 e2 e12
+  exact no_anticommuting_complex_pair _ _ e1.1 e2.1 e12.1
+
+end OneCone
+section TwoCones
+variable {R : Type*} [CommRing R]
+
+/-- Hopping along a quaternion direction `e` on two cones `ℍ ⊕ ℍ`. -/
+def coneHop (e : Quaternion R) : Matrix (Fin 2) (Fin 2) (Quaternion R) := !![0, e; star e, 0]
+
+/-- The grading that tells the two cones apart. -/
+def twoConeGamma5 : Matrix (Fin 2) (Fin 2) (Quaternion R) := !![1, 0; 0, -1]
+
+theorem twoConeGamma5_sq : (twoConeGamma5 : Matrix (Fin 2) (Fin 2) (Quaternion R)) *
+    twoConeGamma5 = 1 := by
+  refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [twoConeGamma5, Matrix.mul_apply, Fin.sum_univ_two]
+
+theorem twoConeGamma5_anticomm (e : Quaternion R) :
+    twoConeGamma5 * coneHop e = -(coneHop e * twoConeGamma5) := by
+  refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;>
+    simp [twoConeGamma5, coneHop, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- **Clifford relation on two cones**: the hopping squares to the quaternion norm. -/
+theorem coneHop_sq (e : Quaternion R) :
+    coneHop e * coneHop e = !![algebraMap R (Quaternion R) (Quaternion.normSq e), 0; 0, algebraMap R (Quaternion R) (Quaternion.normSq e)] := by
+  refine Matrix.ext fun i j => ?_
+  fin_cases i <;> fin_cases j <;> simp [coneHop, Matrix.mul_apply, Fin.sum_univ_two]
+  all_goals (ext <;> simp [Quaternion.normSq_def', -Quaternion.coe_pow]); all_goals ring
+
+end TwoCones
 
 end QOU.Units.OverlapWeylKinetic
