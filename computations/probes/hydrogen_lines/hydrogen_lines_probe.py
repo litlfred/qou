@@ -1,7 +1,7 @@
 """Hydrogen Lyman/Balmer lines from the model Rydberg Form C value. See PREREGISTRATION.md.
 Diagnostic only. Experimental values are the comparison column, never inputs."""
 import json, sys
-from fractions import Fraction as mpf  # exact rationals; no floating or arbitrary-precision arithmetic
+from fractions import Fraction as rat  # exact rationals; no floating or arbitrary-precision arithmetic
 
 def nstr(x, d):
     # decimal rendering of an exact rational, d significant digits (display only)
@@ -22,17 +22,17 @@ def _fmt(x, d):
 class mp:
     nstr = staticmethod(nstr)
 
-RY_MODEL = mpf("13.605693124")        # eV, ACCURACY.md Table 3.3a Form C (model)
-RY_CODATA = mpf("13.605693123")       # eV, comparison only
-HC_EV_NM = mpf("1239.841984")         # eV nm, unit conversion constant
-MP_OVER_ME = mpf("1836.152673426")    # calibration ratio
+RY_MODEL = rat("13.605693124")        # eV, ACCURACY.md Table 3.3a Form C (model)
+RY_CODATA = rat("13.605693123")       # eV, comparison only
+HC_EV_NM = rat("1239.841984")         # eV nm, unit conversion constant
+MP_OVER_ME = rat("1836.152673426")    # calibration ratio
 # Measured vacuum wavelengths (nm), comparison column
-EXP = {("L", 2): mpf("121.5670"), ("L", 3): mpf("102.5722"), ("L", 4): mpf("97.2537"),
-       ("B", 3): mpf("656.4696"), ("B", 4): mpf("486.2721"), ("B", 5): mpf("434.1692")}
+EXP = {("L", 2): rat("121.5670"), ("L", 3): rat("102.5722"), ("L", 4): rat("97.2537"),
+       ("B", 3): rat("656.4696"), ("B", 4): rat("486.2721"), ("B", 5): rat("434.1692")}
 
 def lam(n1, n2, reduced):
-    mu = 1 / (1 + 1 / MP_OVER_ME) if reduced else mpf(1)
-    return HC_EV_NM / (RY_MODEL * mu * (mpf(1) / n1**2 - mpf(1) / n2**2))
+    mu = 1 / (1 + 1 / MP_OVER_ME) if reduced else rat(1)
+    return HC_EV_NM / (RY_MODEL * mu * (rat(1) / n1**2 - rat(1) / n2**2))
 
 rows, ok, rels = [], True, {}
 for (s, n2), e in EXP.items():
@@ -46,7 +46,7 @@ for (s, n2), e in EXP.items():
 ratio = (RY_MODEL - RY_CODATA) / RY_CODATA
 print("Rydberg row relative error", mp.nstr(ratio, 4))
 rel_h = rels[("B", 3)]
-p3 = abs(rel_h) < mpf(1, 10**6)
+p3 = abs(rel_h) < rat(1, 10**6)
 print("prediction 3 (H-alpha within 1e-6):", p3)
 json.dump({"rows": rows, "rydberg_rel_err": mp.nstr(ratio, 4), "pred3_holds": bool(p3),
            "status": "diagnostic, scope (a), nothing wired"},
