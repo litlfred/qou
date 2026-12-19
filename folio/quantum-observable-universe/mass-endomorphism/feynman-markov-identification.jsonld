@@ -26,7 +26,7 @@
     "hecke",
     "identification"
   ],
-  "leanRef": "qou:QOU.FeynmanPathIntegrals.eigenbasisAmplitude_conventionD",
+  "leanRef": "qou:QOU.FeynmanPathIntegrals.markov_identification_of_markovTrace",
   "text": "feynman-markov-identification.md",
   "provenance": "authored"
 }

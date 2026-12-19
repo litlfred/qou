@@ -27,7 +27,7 @@
     "markov-trace",
     "eigenbasis"
   ],
-  "leanRef": "qou:QOU.FeynmanPathIntegrals.eigenbasisAmplitude_conventionD",
+  "leanRef": "qou:QOU.FeynmanPathIntegrals.abs_amplitude_eq_abs_markovTrace",
   "text": "feynman-categorical-trace.md",
   "provenance": "authored"
 }
