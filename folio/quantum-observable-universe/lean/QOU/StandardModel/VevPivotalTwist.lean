@@ -120,4 +120,50 @@ theorem twisted_dim_VV (q qi : R) :
   simp [trVV, KK, Fin.sum_univ_two]
   ring
 
+/-! ## Can the twist be scoped to the Higgs?
+
+A pivotal twist is an element of `Aut_⊗(id)`: a natural family of scalars `c_X`, one per object. -/
+
+/-- **Naturality pins the twist on an object.** If a nonzero vector of `X` is sent by a natural
+map into `Y`, and the twist acts on `X` and `Y` by scalars `cX`, `cY` that commute with the map,
+then `cX = cY` (given cancellation by that image vector). So the Higgs loop and the N13 strand
+receive the same sign whenever they are the same object: a twist cannot be restricted to a sector
+of one object. -/
+theorem natural_twist_same_object (cX cY : R) (f : V R → V R)
+    (hf : ∀ (c : R) v, f (c • v) = c • f v) (v : V R) (i : Fin 2)
+    (hreg : ∀ x : R, x * f v i = 0 → x = 0)
+    (hnat : cY • f v = f (cX • v)) : cX = cY := by
+  rw [hf] at hnat
+  have h := congrFun hnat i
+  simp only [Pi.smul_apply, smul_eq_mul] at h
+  have := hreg (cX - cY) (by linear_combination -h)
+  linear_combination this
+
+/-- **A hypercharge twist separates objects only through their hypercharge ratio.** A twist by a
+hypercharge element acts on an object of hypercharge `y` by `u ^ y`. If it gives the Higgs
+(`y_H`) the sign `-1`, it gives an object of hypercharge `m * y_H` the sign `(-1) ^ m`. -/
+theorem hypercharge_twist_sign (u : R) (yH m : ℕ) (hH : u ^ yH = -1) :
+    u ^ (m * yH) = (-1) ^ m := by
+  rw [mul_comm, pow_mul, hH]
+
+/-- So the N13 strand keeps its `+` sign under a twist that gives the Higgs `-1` exactly when its
+hypercharge is an even multiple of `y_H` (including `0`). -/
+theorem hypercharge_twist_keeps_even (u : R) (yH k : ℕ) (hH : u ^ yH = -1) :
+    u ^ ((2 * k) * yH) = 1 := by
+  rw [hypercharge_twist_sign u yH (2 * k) hH, pow_mul]; norm_num
+
+/-- An odd multiple, in particular the same hypercharge, gets the Higgs sign. -/
+theorem hypercharge_twist_odd (u : R) (yH k : ℕ) (hH : u ^ yH = -1) :
+    u ^ ((2 * k + 1) * yH) = -1 := by
+  rw [hypercharge_twist_sign u yH (2 * k + 1) hH, pow_succ, pow_mul]; norm_num
+
+/-- **With the corpus hypercharges the Higgs and the doublet strand have the same hypercharge.**
+The anomaly relation `2 y_V + 3 y_W = 0` and the N12 assignment `y_H = 3 (y_V + y_W)` give
+`y_H = y_V`. Both are doublets, so every central element of the doublet-times-hypercharge group
+acts on them by the same scalar, and no pivotal twist gives the Higgs loop `-[2]` while leaving the
+N13 trace on `V` at `+[2]`. -/
+theorem corpus_yH_eq_yV (yV yW yH : R) (hanom : 2 * yV + 3 * yW = 0)
+    (hH : yH = 3 * (yV + yW)) : yH = yV := by
+  linear_combination hH + hanom
+
 end QOU.StandardModel.VevPivotalTwist
