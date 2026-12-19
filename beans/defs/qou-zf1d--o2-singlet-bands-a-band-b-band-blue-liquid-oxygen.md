@@ -7,7 +7,7 @@ priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-19T04:02:28Z
+updated_at: 2026-12-19T04:09:56Z
 parent: qou-zfe1
 ---
 
@@ -23,3 +23,6 @@ Observable, pass bar and the missing input are fixed in computations/benchmarks/
 
 ## Narrowed 2026-12-19
 See docs/audits/2026-12-19-zfm0-blocked-narrowing.md (branch claude/project-thread-847z3v) for the literature and the narrowed blocker of this bean.
+
+## Run 2026-12-19 (commits feafea1da prereg, then run; branch claude/project-thread-847z3v)
+Sign bit: O2 triplet predicted, pass (not blind for O2). Widened count over 16 homonuclear diatomics Li2..Ar2 vs NIST WebBook (Huber-Herzberg): 15/16, miss Si2 (sigma_g' and pi_u near-degenerate). Paired-first control 11/16. RESULT_diatomic_multiplicity_zf1d.md. Open: singlet ratio T(b)/T(a) needs a pi_g exchange integral.
