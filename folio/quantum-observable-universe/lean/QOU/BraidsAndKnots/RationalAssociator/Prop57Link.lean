@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Lie.Subalgebra
+import Mathlib.Algebra.Module.Prod
 import QOU.BraidsAndKnots.RationalAssociator.Prop57Cocycle
 
 /-!
@@ -185,33 +186,51 @@ end FF3Lemmas
 
 section Der3
 
-/-- The algebra map `p ↦ [[p, D p], [0, p]]` with `D (Yᵢ) = d i`. -/
-def triHom3 (d : Fin 3 → F3) : F3 →ₐ[ℚ] Matrix (Fin 2) (Fin 2) F3 :=
-  FreeAlgebra.lift ℚ (fun i => !![FreeAlgebra.ι ℚ i, d i; 0, FreeAlgebra.ι ℚ i])
+/-- Upper-triangular `ℚ`-linear endomorphism `(u, v) ↦ (a * u + b * v, a * v)` on `F₃ × F₃`. -/
+def triEnd3 (a b : F3) : Module.End ℚ (F3 × F3) where
+  toFun v := (a * v.1 + b * v.2, a * v.2)
+  map_add' u v := by ext; (simp [mul_add]; abel); simp [mul_add]
+  map_smul' r v := by ext <;> simp
 
-/-- The Leibniz map with `D (Yᵢ) = d i`: the upper-right entry of `triHom3 d`. -/
-def der3 (d : Fin 3 → F3) (p : F3) : F3 := triHom3 d p 0 1
+@[simp]
+theorem triEnd3_apply (a b : F3) (v : F3 × F3) :
+    triEnd3 a b v = (a * v.1 + b * v.2, a * v.2) := rfl
 
-theorem triHom3_entries (d : Fin 3 → F3) (p : F3) :
-    triHom3 d p 0 0 = p ∧ triHom3 d p 1 0 = 0 ∧ triHom3 d p 1 1 = p := by
-  induction p using FreeAlgebra.induction with
-  | grade0 r => simp [Matrix.algebraMap_matrix_apply]
-  | grade1 i => simp [triHom3]
+/-- The algebra map `p ↦ ((u, v) ↦ (p u + D(p) v, p v))` with `D (Yᵢ) = d i`. -/
+def triHom3 (d : Fin 3 → F3) : F3 →ₐ[ℚ] Module.End ℚ (F3 × F3) :=
+  FreeAlgebra.lift ℚ (fun i => triEnd3 (FreeAlgebra.ι ℚ i) (d i))
+
+/-- The Leibniz map with `D (Yᵢ) = d i`: the first component of `triHom3 d p (0, 1)`. -/
+def der3 (d : Fin 3 → F3) (p : F3) : F3 := (triHom3 d p (0, 1)).1
+
+theorem triHom3_entries (d : Fin 3 → F3) (p u v : F3) :
+    triHom3 d p (u, v) = (p * u + (triHom3 d p (0, 1)).1 * v, p * v) := by
+  induction p using FreeAlgebra.induction generalizing u v with
+  | grade0 r =>
+    simp [Module.algebraMap_end_apply, Algebra.smul_def]
+  | grade1 i =>
+    simp [triHom3]
   | mul p q hp hq =>
-    obtain ⟨p0, p1, p2⟩ := hp
-    obtain ⟨q0, q1, q2⟩ := hq
-    simp only [map_mul, Matrix.mul_apply, Fin.sum_univ_two, p0, p1, p2, q0, q1, q2]
-    simp
+    have h1 : ∀ u' v', triHom3 d (p * q) (u', v') =
+        (p * (q * u' + (triHom3 d q (0, 1)).1 * v') + (triHom3 d p (0, 1)).1 * (q * v'), p * (q * v')) := by
+      intro u' v'
+      rw [map_mul, Module.End.mul_apply, hq u' v', hp (q * u' + (triHom3 d q (0, 1)).1 * v') (q * v')]
+    rw [h1 u v, h1 0 1]
+    ext <;> dsimp only <;> noncomm_ring
   | add p q hp hq =>
-    obtain ⟨p0, p1, p2⟩ := hp
-    obtain ⟨q0, q1, q2⟩ := hq
-    simp [map_add, p0, p1, p2, q0, q1, q2]
+    have h1 : ∀ u' v', triHom3 d (p + q) (u', v') =
+        (p * u' + (triHom3 d p (0, 1)).1 * v', p * v') + (q * u' + (triHom3 d q (0, 1)).1 * v', q * v') := by
+      intro u' v'
+      rw [map_add, LinearMap.add_apply, hp u' v', hq u' v']
+    rw [h1 u v, h1 0 1]
+    ext <;> simp only [Prod.fst_add, Prod.snd_add] <;> noncomm_ring
 
 theorem der3_mul (d : Fin 3 → F3) (p q : F3) :
     der3 d (p * q) = p * der3 d q + der3 d p * q := by
-  obtain ⟨p0, -, -⟩ := triHom3_entries d p
-  obtain ⟨-, -, q2⟩ := triHom3_entries d q
-  simp only [der3, map_mul, Matrix.mul_apply, Fin.sum_univ_two, p0, q2]
+  dsimp only [der3]
+  rw [map_mul, Module.End.mul_apply, triHom3_entries d q 0 1, triHom3_entries d p]
+  dsimp only
+  noncomm_ring
 
 theorem der3_add (d : Fin 3 → F3) (p q : F3) : der3 d (p + q) = der3 d p + der3 d q := by
   simp [der3, map_add]
@@ -220,7 +239,7 @@ theorem der3_smul (d : Fin 3 → F3) (r : ℚ) (p : F3) : der3 d (r • p) = r �
   simp [der3, map_smul]
 
 theorem der3_algebraMap (d : Fin 3 → F3) (r : ℚ) : der3 d (algebraMap ℚ F3 r) = 0 := by
-  simp [der3, Matrix.algebraMap_matrix_apply]
+  simp [der3, Module.algebraMap_end_apply]
 
 theorem der3_ι (d : Fin 3 → F3) (i : Fin 3) : der3 d (FreeAlgebra.ι ℚ i) = d i := by
   simp [der3, triHom3]
@@ -387,15 +406,27 @@ theorem der3_cY (d : Fin 3 → F3) (i j : Fin 3) :
     der3 d (cY i j) = Yg i * d j + d i * Yg j - (Yg j * d i + d j * Yg i) := by
   simp only [cY, der3_sub, der3_mul, der3_ι]
 
+private theorem vec3_0 {α : Type*} (a b c : α) : (![a, b, c] : Fin 3 → α) 0 = a := rfl
+private theorem vec3_1 {α : Type*} (a b c : α) : (![a, b, c] : Fin 3 → α) 1 = b := rfl
+private theorem vec3_2 {α : Type*} (a b c : α) : (![a, b, c] : Fin 3 → α) 2 = c := rfl
+private theorem vec6_0 {α : Type*} (x0 x1 x2 x3 x4 x5 : α) :
+    (![x0, x1, x2, x3, x4, x5] : Fin 6 → α) 0 = x0 := rfl
+private theorem vec6_1 {α : Type*} (x0 x1 x2 x3 x4 x5 : α) :
+    (![x0, x1, x2, x3, x4, x5] : Fin 6 → α) 1 = x1 := rfl
+private theorem vec6_3 {α : Type*} (x0 x1 x2 x3 x4 x5 : α) :
+    (![x0, x1, x2, x3, x4, x5] : Fin 6 → α) 3 = x3 := rfl
+private theorem vec6_4 {α : Type*} (x0 x1 x2 x3 x4 x5 : α) :
+    (![x0, x1, x2, x3, x4, x5] : Fin 6 → α) 4 = x4 := rfl
+private theorem vec6_5 {α : Type*} (x0 x1 x2 x3 x4 x5 : α) :
+    (![x0, x1, x2, x3, x4, x5] : Fin 6 → α) 5 = x5 := rfl
+
 /-- Generator checks for the Leibniz map–Leibniz map relations. -/
 local macro "dd_check" : tactic =>
   `(tactic| (intro i; fin_cases i <;>
     simp only [Pi.add_apply, der3_add_dir, d12, d13, d23, Fin.zero_eta, Fin.mk_one,
-      Fin.reduceFinMk, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val, der3_add, der3_zero, der3_cY,
+      Fin.reduceFinMk, Fin.isValue, vec3_0, vec3_1, vec3_2, der3_add, der3_zero, der3_cY,
       add_zero, zero_add] <;>
-    simp only [cY, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val, mul_zero, zero_mul, add_zero,
+    simp only [cY, Fin.isValue, vec3_0, vec3_1, vec3_2, mul_zero, zero_mul, add_zero,
       zero_add, sub_zero, zero_sub] <;>
     noncomm_ring))
 
@@ -521,7 +552,8 @@ theorem uDefect_eq_zero_of_lin
     (hw _ (by intro i; fin_cases i <;> simp [T]))) h515
   have p3 := congrArg (lift N ![t N 2, t N 0, t N 1, t N 4, t N 5, t N 3] (by simpa using hd3)
     (hw _ (by intro i; fin_cases i <;> simp [T]))) h515
-  simp only [map_add, map_eval, lift_t, Matrix.cons_val, Fin.isValue] at p2 p3
+  simp only [map_add, map_eval, lift_t, Fin.isValue,
+    vec6_0, vec6_1, vec6_3, vec6_4, vec6_5] at p2 p3
   refine RationalAssociator.uDefect_eq_zero (fun a b => eval a b y) (Fil N 1) h (T 0) (T 1)
     (T 2) (T 3) (T 4) (T 5) h512 hex (fun m a b ha hb => (commute_eval ha.symm hb.symm y).symm)
     ?_ ?_ ?_
@@ -541,8 +573,8 @@ theorem uDefect_eq_lift_cocycle (hy : IsLieElt y) :
   have e2 := S_eq_eval_sPoly hy h.d2
   have e3 := S_eq_eval_sPoly hy h.d1
   have e4 := S_eq_eval_sPoly hy h.d0
-  simp only [cocycle, map_sub, map_add, map_eval, FreeAlgebra.lift_ι_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+  simp only [cocycle, map_sub, map_add, map_eval, FreeAlgebra.lift_ι_apply,
+    Fin.isValue, vec3_0, vec3_1, vec3_2]
   rw [← e1, ← e2, ← e3, ← e4]
   simp only [uDefect]
 

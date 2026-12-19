@@ -33,7 +33,7 @@ The repo uses a **single root Lake workspace** (`/lakefile.toml`,
 **Preferred build commands** (always run from repo root):
 
 ```bash
-lake build QOU UGB Leitner2005   # build every paper package
+lake build $(python3 scripts/lean-build-coverage.py --targets)   # every library of every paper package
 lake build QOU                # single paper library
 lake exe cache get            # fetch Mathlib cache for the workspace
 ```
@@ -250,8 +250,10 @@ use provable block kinds.
     class and the downstream block's Lean statement carries that
     class as an explicit `[Instance]` hypothesis.
 - "Proof" blocks downstream of conjectures (without conditional-
-  class) become `remark` blocks with `interprets: "conj:..."`
-  (proof *sketches*, not proofs).
+  class) are proof *sketches*, not proofs: a `proof` block with
+  `sketch: true` and `of: "conj:..."`, rendered "Proof (sketch)"
+  (owner, 2026-12-18, "Convert them back"; these were `remark`
+  blocks with `interprets` before).
 - `remark` blocks may freely interpret conjectures (they make no
   logical claims).
 

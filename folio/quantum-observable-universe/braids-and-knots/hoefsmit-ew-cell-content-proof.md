@@ -1,4 +1,4 @@
-**Proof.** Each $\sigma_i$ has two eigenvalues, $q$ and $-q^{-1}$, so it splits
+Each $\sigma_i$ has two eigenvalues, $q$ and $-q^{-1}$, so it splits
 the algebra into a symmetric and an antisymmetric part by a pair of
 complementary idempotents. Because the three elements commute, these three
 splittings can be made at once, and the eight ways of choosing a side for each

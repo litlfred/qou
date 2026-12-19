@@ -77,7 +77,7 @@ def _ame():
 
 def _L(Z, N, dps=30):
     from tr_m_atom_via_transfer import tr_m_atom_zn
-    ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=dps)
+    ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=dps, max_rows=2)
     return math.log(float(tf) / float(ta))
 
 

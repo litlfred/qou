@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "henning-lu-melia-murayama2017b",
+  "type": "article-journal",
+  "title": "Operator bases, S-matrices, and their partition functions",
+  "author": [
+    {
+      "family": "Henning",
+      "given": "Brian"
+    },
+    {
+      "family": "Lu",
+      "given": "Xiaochuan"
+    },
+    {
+      "family": "Melia",
+      "given": "Tom"
+    },
+    {
+      "family": "Murayama",
+      "given": "Hitoshi"
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "volume": "10",
+  "page": "199",
+  "DOI": "10.1007/JHEP10(2017)199",
+  "URL": "https://arxiv.org/abs/1706.08520",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "note": "Owner upload 2026-12-13; held in library/arxiv-1706.08520/. Cited for conformal characters, equations of motion and integration by parts in the SM operator count (PR #14083)."
+}

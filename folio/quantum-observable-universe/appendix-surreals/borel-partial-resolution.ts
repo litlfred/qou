@@ -12,6 +12,7 @@ export default proposition({
   // linked in the .md only as background for why Borel's theorem matters; the proposition records Borel ranks, which do not depend on it. A remark carries no premise; the edge only put this block
   // downstream of a conjecture.
   uses: [],
+  provedIn: { cite: "borel1974", locator: "§12.2, Proposition" },
   cites: ["borel1974"],
   tags: [
     "borel-theorem",
@@ -27,6 +28,7 @@ export default proposition({
       kind: "status",
       body: "See [Table 2](#tbl:borel-partial-resolution-table2-data).",
     },
+    { kind: "caveat", date: "2026-12-14", body: "Borel's rank formula is cited (provedIn borel1974, §12.2, Proposition, checked 2026-12-14 against the Numdam scan; Borel states it for $K_i$ of an order, here $\\mathcal{O}_F$, and rationally $K_{2n-1}(\\mathcal{O}_F)$ and $K_{2n-1}(F)$ agree for $n \\ge 2$ by Quillen's localisation sequence, the K-groups of finite fields being torsion). In the Lean sibling the formula is the definition borelRankPredicted and borel_partial is rfl on it, so that part of the lean.ref target is vacuous; the signatures, the irreducibility and the degree of the quintic field are proved. A Lean statement of Borel's theorem is pending." },
     { kind: "note", date: "2026-12-08", body: "Narrowed to Borel's quoted rank formula and the signatures of the four Bring-natural fields, which the Lean declaration borel_partial_resolution_table proves (irreducibility and degree of the quintic field, three real places, cyclotomic place counts). The depth-2 and depth-3 consequences for the depth correspondence are in rem:borel-partial-resolution-depth-rows." },
   ],
 });

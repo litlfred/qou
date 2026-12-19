@@ -1,0 +1,1 @@
+The appendix collects the algorithms behind the mass and binding computations. It gives the $\mathcal{L}_0$--$\mathcal{L}_4$ chain with dual certificates, the transfer-matrix notation and interaction matrices, and worked light- and heavy-nucleus examples. Exact identities and certificates for the $5_2$ knot close it.

@@ -1,6 +1,6 @@
 The rung-$5$ coefficient $c_5$ of the [$\mathfrak{Q}_\beta$ precision ladder](#rem:q-beta-categorical-precision-ladder) is extracted at the observed value $q_0$ of the aether parameter. The [decomposition of $c_5$](#prop:c5-involution-leibniz-decomposition) is compared with that coefficient below; the identification of the two is not proved.
 
-### Step 1: bar involution and the averaged crossing
+**Step 1: bar involution and the averaged crossing**
 
 The Hecke algebra $H_n(q)$ carries the **bar involution** $\overline{\,\,}$,
 a $\mathbb{Z}$-linear anti-ring-automorphism defined by:
@@ -23,7 +23,7 @@ $$
 This is the **averaged crossing operator** $\sigma_{\text{avg}}$ of the
 typed-$\mathbf{B}_3$ braids.
 
-### Step 2: averaged crossings in the typed braid
+**Step 2: averaged crossings in the typed braid**
 
 From [Symbolic $Q$-value of free neutron decay](#prop:neutron-qvalue-symbolic),
 the typed-$\mathbf{B}_3$ proton braid uses ONE averaged $\sigma_1$:
@@ -42,7 +42,7 @@ $$
 Each averaged crossing contributes a factor of $h/2 = 1/2$ at the
 specific position where it appears.
 
-### Step 3: Leibniz propagation to higher rungs
+**Step 3: Leibniz propagation to higher rungs**
 
 The categorical Markov-trace expansion of the typed braid in powers
 of $h$ generates the single-wrap baseline (Form A) plus the
@@ -75,7 +75,7 @@ coefficients with two distinct categorical origins:
   the silver ratio they give rationals with a $1/2$ component that
   is **Pell-Lucas-incompatible**.
 
-### Step 4: rung-by-rung classification
+**Step 4: rung-by-rung classification**
 
 Sequential extraction of $c_k$ via $R(q_0) = \prod_k (1 + c_k b^k \hbar_q^{2k})$
 gives:

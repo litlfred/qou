@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-delta-q-decoration"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-force-carrier-intertwining-correspondence",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-force-carrier-channels-generic-q",
   "tags": [
     "frobenius-self-dual",
     "transpose-partition",

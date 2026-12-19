@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-04T18:46:11.243882+00:00",
-  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "computedAt": "2026-12-16T00:22:43.846642+00:00",
+  "commitSha": "96748d13be9f931b70f266b82d8647df01be94f2",
   "assertions": [
     {
       "name": "sympy_exact_circulant_koide_resolvent_and_tl3_identities",
@@ -54,25 +54,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 32,
   "computation": "gap2b-mtau-s3-circulant-koide-probe",
   "scriptFile": "gap2b_mtau_s3_circulant_koide_probe.py",
-  "scriptHash": "9518d30b8045",
-  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
+  "scriptHash": "a2650832405c",
+  "scriptCommitSha": "667db730c69994652e270f99019f0c405171b2e0",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

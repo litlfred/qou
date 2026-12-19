@@ -1,4 +1,4 @@
-**Proof.** Write $G(x;q)=\sum_{n\geq 0}B_n x^n$ and, for polynomial $R$,
+Write $G(x;q)=\sum_{n\geq 0}B_n x^n$ and, for polynomial $R$,
 $R(q,x)=\sum_{j=0}^{d} r_j(q)\,x^{j}$. The coefficient of $x^{n}$ in $G(qx;q)$ is
 $q^{n}B_{n}$, and in $R(q,x)G(x;q)$ it is $\sum_{j=0}^{d} r_j B_{n-j}$. Hence
 

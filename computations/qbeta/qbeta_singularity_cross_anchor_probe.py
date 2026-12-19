@@ -79,17 +79,18 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
-import mpmath as mp  # noqa: E402
-from witness_base import WitnessBuilder  # noqa: E402
-
-mp.mp.dps = 100
-
 # qou_substrate path
-_QS = (Path(__file__).resolve().parent.parent.parent.parent
-       / "tools" / "qou-substrate" / "python")
+_QS = HERE.parent.parent / "tools" / "qou-substrate" / "python"
 if _QS.is_dir() and str(_QS) not in sys.path:
     sys.path.insert(0, str(_QS))
+
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(100)
+
+import mpmath as mp  # noqa: E402
 from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+from witness_base import WitnessBuilder  # noqa: E402
 
 
 def load_ck_from_witness() -> tuple[dict[int, mp.mpf], dict, dict]:
@@ -148,8 +149,9 @@ def floor_identity_diagnostic(resolution: dict, raw_quotient: dict) -> dict:
 
 
 def main() -> int:
-    q_proton = q_at(80)
-    q_muon = q_muon_at(80)
+    set_compute_dps(100)
+    q_proton = q_at(100)
+    q_muon = q_muon_at(100)
 
     def b_and_hbar(q: mp.mpf) -> tuple[mp.mpf, mp.mpf, mp.mpf]:
         hbar_q = (q - 1) / q
@@ -166,10 +168,10 @@ def main() -> int:
     print(f"Q_β singularity cross-anchor probe")
     print(f"  q_proton    = {mp.nstr(q_proton, 14)}")
     print(f"  q_muon      = {mp.nstr(q_muon, 14)}")
-    print(f"  Δq / q      = {mp.nstr((q_muon - q_proton) / q_proton * mp.mpf('1e9'), 4)} ppb")
+    print(f"  Δq / q      = {mp.nstr((q_muon - q_proton) / q_proton * (mp.mpf(10) ** 9), 4)} ppb")
     print(f"  u_proton    = {mp.nstr(u_p, 14)}")
     print(f"  u_muon      = {mp.nstr(u_m, 14)}")
-    print(f"  Δu / u      = {mp.nstr((u_m - u_p) / u_p * mp.mpf('1e9'), 4)} ppb")
+    print(f"  Δu / u      = {mp.nstr((u_m - u_p) / u_p * (mp.mpf(10) ** 9), 4)} ppb")
     print(f"  1/u_proton  = {mp.nstr(1 / u_p, 12)}")
     print(f"  1/u_muon    = {mp.nstr(1 / u_m, 12)}")
     print()
@@ -234,8 +236,8 @@ def main() -> int:
     delta_u_rel = (u_m - u_p) / u_p
     print(f"  u_proton = {mp.nstr(u_p, 16)}")
     print(f"  u_muon   = {mp.nstr(u_m, 16)}")
-    print(f"  Δu / u_p = {mp.nstr(delta_u_rel * mp.mpf('1e9'), 6)} ppb")
-    fibre_level = abs(delta_u_rel) < mp.mpf("1e-6")
+    print(f"  Δu / u_p = {mp.nstr(delta_u_rel * (mp.mpf(10) ** 9), 6)} ppb")
+    fibre_level = abs(delta_u_rel) < mp.mpf(10) ** (-6)
     print(f"  u_subst anchor-independent (within 1 ppm)? {fibre_level}")
     print()
 
@@ -247,7 +249,7 @@ def main() -> int:
     elif fibre_level:
         verdict = "FIBRE_LEVEL_CONFIRMED — singularity at same u across anchors"
     else:
-        delta_ppb = float(delta_u_rel * mp.mpf("1e9"))
+        delta_ppb = float(delta_u_rel * (mp.mpf(10) ** 9))
         verdict = (f"ANCHOR_DEPENDENT — u_subst shifts by "
                    f"{delta_ppb:.1f} ppb between q_proton and q_muon")
     print(f"VERDICT: {verdict}")
@@ -272,7 +274,7 @@ def main() -> int:
     w.add_data("q_muon", mp.nstr(q_muon, 30))
     w.add_data("u_proton", mp.nstr(u_p, 30))
     w.add_data("u_muon", mp.nstr(u_m, 30))
-    w.add_data("delta_u_relative_ppb", mp.nstr(delta_u_rel * mp.mpf("1e9"), 12))
+    w.add_data("delta_u_relative_ppb", mp.nstr(delta_u_rel * (mp.mpf(10) ** 9), 12))
     w.add_data("fibre_level_within_1ppm", str(fibre_level))
     w.add_data("step1_premise_supported", str(premise_supported))
     w.add_data("last_resolved_rung", str(last_resolved))
@@ -315,7 +317,15 @@ def main() -> int:
         "recorded_not_gated": True,
         "has_independent_expected_value": False,
     })
-    out = w.save()
+    _payload = w.build()
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(q_proton)
+    out = atomic_write_json(
+        HERE / "qbeta-singularity-cross-anchor-probe.witness.json",
+        _payload,
+    )
     print(f"\n  Witness: {out.name}")
     return 0
 

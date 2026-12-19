@@ -19,11 +19,10 @@ Bloch group of the compositum F = Q(ζ_15) = Q(ζ_3, ζ_5).
 This file establishes the unconditional algebraic skeleton:
 - The relevant Borel regulator dimensions r_2(F) for the three
   cyclotomic fields involved, computed via Euler's totient.
-- A class `BringHyperbolicDecomposition` axiomatising the
-  existence of the finite multi-set with the BW value sum.
-- A conditional theorem deriving `BringZeroModeBlochClass` from
-  `BringHyperbolicDecomposition` — sorry-free at the Lean level,
-  with the open content concentrated in the class instance.
+- A class `BringHyperbolicDecomposition` whose one field is the
+  algebraic Bloch–Wigner sum; the knot multi-set itself is not encoded.
+- A theorem `bring_hyperbolic_decomposition` projecting it onto
+  `BringZeroModeBlochClass`, which carries the identical field.
 
 -- Ref: [leitner2026] conj:bring-hyperbolic-knot-bloch-decomposition
 -- Ref: [leitner2026] prop:em-coupling-bring-zero-mode
@@ -110,23 +109,22 @@ theorem compositum_rank_decomposition_full :
   rw [r2_zeta60_eq_eight, r2_zeta15_eq_four, r2_zeta4_eq_one]
 
 /-- **Bloch-group decomposition class.**
-    A concrete instance asserts the existence of a finite multi-set
-    `{(K_i, n_i)}` of hyperbolic knots K_i embeddable in Bring's
-    surface (with prescribed S_5-equivariance) and integer
-    multiplicities n_i, together with a fixed Faddeev-Kashaev
-    normalisation, such that the Bloch-Wigner sum
-    `Σ n_i · D[Z_{K_i}] = 2/(3π)` in the compositum
-    `Q(ζ_15)`-Bloch group.
+    The conjecture behind this class asks for a finite multi-set
+    `{(K_i, n_i)}` of hyperbolic knots `K_i` embeddable in Bring's
+    surface (with prescribed `S_5`-equivariance) and integer
+    multiplicities `n_i`, with a fixed Faddeev–Kashaev normalisation,
+    such that `Σ n_i · D[Z_{K_i}] = 2/(3π)` in the `Q(ζ_15)`-Bloch group.
 
-    The class field is the algebraic Bloch–Wigner combination
-    `Σ nᵢ · D(zᵢ) = 2/(3π)` required by the downstream
-    `BringZeroModeBlochClass` (restated 2026-11-15, issue #7942; the
-    earlier unit-circle-angle field was true by the intermediate value
-    theorem and so carried no content).  A concrete instance must also
-    exhibit the knots the shapes `zᵢ` come from.  The field is expected
-    to be false; see `BringZeroModeBlochClass`. The abstract field formulation
-    insulates this file from the Mathlib-pending Bloch group
-    infrastructure. -/
+    **What the class encodes is less than that.** Its one field is the
+    algebraic Bloch–Wigner combination `Σ nᵢ · D(zᵢ) = 2/(3π)` over
+    algebraic shapes `zᵢ` in the upper half plane, the same field as
+    `BringZeroModeBlochClass` (restated 2026-11-15, issue #7942). The
+    knots, their multiplicities as knots, the `S_5`-equivariance and the
+    normalisation are **not** encoded, so this class is a named alias for
+    that one field, not a decomposition, and
+    `bring_hyperbolic_decomposition` below is the projection between two
+    classes with identical content. The field is expected to be false;
+    see `BringZeroModeBlochClass`. -/
 -- Ref: [leitner2026] conj:bring-hyperbolic-knot-bloch-decomposition
 class BringHyperbolicDecomposition : Prop where
   /-- The finite-multi-set Bloch–Wigner sum over algebraic shapes in the
@@ -142,12 +140,10 @@ class BringHyperbolicDecomposition : Prop where
     given, then the `BringZeroModeBlochClass` hypothesis required
     by `prop:em-coupling-bring-zero-mode` is inhabited.
 
-    Proof: both classes assert the same algebraic Bloch–Wigner sum;
-    the implication is a direct unpacking. The
-    content of the conditional is purely logical bridging — the
-    structural mathematics lives entirely inside the
-    `BringHyperbolicDecomposition` class instance, which is the
-    open K-theoretic identification. -/
+    Proof: both classes carry the identical field, so the theorem is a
+    projection and derives nothing. It records that the two names are
+    interchangeable; it is not a step of the K-theoretic identification,
+    which no declaration here encodes. -/
 -- Ref: [leitner2026] conj:bring-hyperbolic-knot-bloch-decomposition
 -- Ref: [leitner2026] prop:em-coupling-bring-zero-mode
 theorem bring_hyperbolic_decomposition
@@ -226,7 +222,7 @@ theorem two_knot_decomposition_insufficient
           = bringZeroModeValue) : False :=
   hQ.no_two_knot_decomp a b h
 
-/-- The recursive atom-knot atlas lists 5 hyperbolic objects with
+/-- The recursive atom-word atlas lists 5 hyperbolic objects with
     explicit BW content as named particles / atoms (figure-8,
     Borromean, 6_2, 8_11, L_6a4). The ambient Bloch group
     `B(Q(ζ_60)) ⊗ Q` has rank 8. The naming-level count is
@@ -237,7 +233,7 @@ theorem two_knot_decomposition_insufficient
     the knot-operator-table witness), so the BW-reachable
     sub-space can in principle reach the full rank-8 image
     through products in higher H_n(q). -/
--- Ref: [leitner2026] recursive-atom-knot-atlas
+-- Ref: [leitner2026] recursive-atom-atlas
 -- Ref: [leitner2026] knot-operator-lp-selection
 -- Ref: [leitner2026] binding-scale-catalan
 def atlasHyperbolicCount : ℕ := 5

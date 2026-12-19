@@ -1,0 +1,1 @@
+The mechanics of gravity, from the gravitational constant to the trace field equation and horizons, is in [Mechanics of the Aether](#sec:aether-gravity). This chapter places that mechanics against the canonical quantum-gravity programmes and then surveys the routes to a gravitational coupling.

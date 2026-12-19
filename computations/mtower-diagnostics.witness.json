@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-05T22:02:24.652838+00:00",
-  "commitSha": "2c7ac1626d7b21d90a3254db07b7a0e2427bd8cd",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T21:40:10.974798+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "f1_closed_form_within_stated_remainder",
@@ -70,23 +70,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 20,
   "computation": "mtower-diagnostics",
   "scriptFile": "mtower_diagnostics.py",
   "scriptHash": "e0db6f6bfc59",
-  "scriptCommitSha": "f753d98f879c5de4152ad0ff3f361c6999ad9f3c",
+  "scriptCommitSha": "750749105297d75c9d782c942a8c80964043ea5d",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 100,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 40,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

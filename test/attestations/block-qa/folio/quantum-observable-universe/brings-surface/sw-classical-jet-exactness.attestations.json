@@ -1,0 +1,320 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/sw-classical-jet-exactness",
+    "path": "folio/quantum-observable-universe/brings-surface/sw-classical-jet-exactness"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.",
+        "reviewed_at": "2026-08-08T08:22:35.606Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "44f325a0420c",
+          "ts": "3b3f3d5393f3",
+          "lean": "6bb6ea2f2278"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "44f325a0420c",
+          "ts": "3b3f3d5393f3",
+          "lean": "6bb6ea2f2278"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "44f325a0420c",
+          "ts": "3b3f3d5393f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.172Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no negation-contrast construction found"
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "44f325a0420c",
+          "ts": "3b3f3d5393f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.207Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no rhetorical-pivot construction found"
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "44f325a0420c",
+          "ts": "3b3f3d5393f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.243Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no em-dash construction found"
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "44f325a0420c",
+          "ts": "3b3f3d5393f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.279Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no triples construction found"
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "44f325a0420c",
+          "ts": "3b3f3d5393f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.314Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no closing-aphorism construction found"
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "44f325a0420c",
+          "ts": "3b3f3d5393f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.351Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no meta-commentary construction found"
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "44f325a0420c",
+          "ts": "3b3f3d5393f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.385Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no thesis-restatement construction found"
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "44f325a0420c",
+          "ts": "3b3f3d5393f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.421Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no performed-warmth construction found"
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "44f325a0420c",
+          "ts": "3b3f3d5393f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.454Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no superlative construction found"
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "44f325a0420c",
+          "ts": "3b3f3d5393f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.492Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no nonspeakable construction found"
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "824b4c733087",
+          "ts": "3b3f3d5393f3",
+          "lean": "535783924d81",
+          "lean_statement": "5356cd9d3aa2"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T22:00:11.253Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "minor",
+        "evidence": "[sidecar review 2026-11-15, issue #8030] Lean is genuine and sorry-free: `fresidue_fderiv` (t⁻¹ coefficient of a termwise derivative is 0, generic ring) composed with the residue-sum hypothesis. Two gaps: (1) the local model iterates t-derivatives (`jet`), not z-derivatives; at a branch point z = z_c + t² the correct operator is `ddz` (residue slot e = −2). The conclusion only needs exactness, so this is notational. (2) The md states the binding period as (1/m)Σ_λ dim_q(λ); Lean and prf compare against I(m)/m, the q = 1 value. The statement's q-generic claim is therefore proved only at q = 1 (any nonzero target suffices, but positivity of Σ dim_q at q₀ is not cited). The prf's exactness and Stokes argument is correct."
+      },
+      {
+        "field_hash": {
+          "md": "a6751e5f39fb",
+          "ts": "d45b24a29d2c",
+          "lean": "535783924d81",
+          "lean_statement": "5356cd9d3aa2"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T07:39:26.204Z",
+        "reviewed_sha": "845e2f8200142fec69a10571d6695218dce8525e",
+        "severity": "minor",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: the md's '## Lean structure' section was deleted; the statement paragraph itself is unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] Lean is genuine and sorry-free: `fresidue_fderiv` (t⁻¹ coefficient of a termwise derivative is 0, generic ring) composed with the residue-sum hypothesis. Two gaps: (1) the local model iterates t-derivatives (`jet`), not z-derivatives; at a branch point z = z_c + t² the correct operator is `ddz` (residue slot e = −2). The conclusion only needs exactness, so this is notational. (2) The md states the binding period as (1/m)Σ_λ dim_q(λ); Lean and prf compare against I(m)/m, the q = 1 value. The statement's q-generic claim is therefore proved only at q = 1 (any nonzero target suffices, but positivity of Σ dim_q at q₀ is not cited). The prf's exactness and Stokes argument is correct."
+      },
+      {
+        "field_hash": {
+          "md": "a6751e5f39fb",
+          "ts": "c2f94f00d5b1",
+          "lean": "8ca426df4391",
+          "lean_statement": "5356cd9d3aa2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:11.450Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "disagree: classical_jet_period_zero (:83-87) takes period = 2 pi i sum residues and the residue-jet identification as hypotheses; exactness on Sigma and vanishing over every closed cycle (.md:7) not formalised; jet is a t-derivative, not z.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "259ce2c6694c",
+          "ts": "f38b4edbdc47",
+          "lean": "b28f52b07e7a",
+          "lean_statement": "738f22163717"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:39:31.088Z",
+        "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
+        "evidence": "Hidden specialisation: md:7 asserts the binding periods a_D^(m) = lw(m-1) = (1/m) sum dim_q(lambda) are nonzero at general q, but sw-classical-jet-exactness.lean sw_classical_jet_exactness_statement only shows period != involutionNumber m / m, i.e. the q = 1 value, and the proof (last para) also argues only at q = 1. Fix: say 'nonzero at q = 1, where lw(m-1) = I(m)/m' (or prove nonvanishing for the q in view). Exactness/residue parts agree; axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "c578272b9023",
+          "ts": "f38b4edbdc47",
+          "lean": "b28f52b07e7a",
+          "lean_statement": "738f22163717"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:27:10.639Z",
+        "reviewed_sha": "f8b689380cd70e5c42675d4989f283d198000003",
+        "evidence": "round 2 (f8b689380): sw-classical-jet-exactness.md:7 now restricts the nonvanishing to q = 1 (a_D^(m) = I(m)/m != 0, m >= 1), matching sw-classical-jet-exactness.lean:136-143 (period != involutionNumber m / m for 0 < m) and the proof's last paragraph; compiled, axioms propext/Classical.choice/Quot.sound"
+      }
+    ]
+  }
+}

@@ -56,10 +56,10 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from codata_constants import AME_B_HE4_MEV_VALIDATION
 
-set_compute_dps()
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parent
 
@@ -236,41 +236,45 @@ def main() -> int:
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "parameters": {
             "free_parameters": 0,
-            "q0": str(q0), "E0_MeV": str(E0), "m_e_MeV": str(m_e),
+            "q0": fmt(q0), "E0_MeV": fmt(E0), "m_e_MeV": fmt_datum(m_e, 11),
             "level": "He-4 H_12 perblock Sum_{lambda|-12} weight * chi_lambda (production b0vf table)",
             "weight_systems": "production y_lambda (Sum=0.00435); geometric d_q^2/D^2 (Sum=1)",
-            "D2_sum_dq2": str(D2),
-            "max_abs_chi": str(maxchi),
+            "D2_sum_dq2": fmt(D2),
+            "max_abs_chi": fmt(maxchi),
             "argmax_partition": str(argmax),
             "note": "B4He=28.29566 & |mu4|=4.591 targets only; SAME chi/q0/word as b0vf; ONLY weight changes; 0 fit.",
         },
         "results": {
-            "production": {"trM_sum_y_chi": str(trM), "sum_y_abs_chi": str(y_abs),
-                           "E0_times_sum_y_abs_chi_MeV": str(c_y_abs)},
+            "production": {"trM_sum_y_chi": fmt(trM), "sum_y_abs_chi": fmt(y_abs),
+                           "E0_times_sum_y_abs_chi_MeV": fmt(c_y_abs)},
             "geometric": {
-                "sum_Wgeom_chi_signed": str(S_geom_signed),
-                "sum_Wgeom_abs_chi": str(geom_abs),
-                "E0_times_sum_Wgeom_abs_chi_MeV": str(c_geom_abs),
-                "over_B4He": str(c_geom_abs / B4He),
-                "over_mu4": str(c_geom_abs / MU4),
-                "r_geom_over_production": str(r_geom),
+                "sum_Wgeom_chi_signed": fmt(S_geom_signed),
+                "sum_Wgeom_abs_chi": fmt(geom_abs),
+                "E0_times_sum_Wgeom_abs_chi_MeV": fmt(c_geom_abs),
+                "over_B4He": fmt(c_geom_abs / B4He),
+                "over_mu4": fmt(c_geom_abs / MU4),
+                "r_geom_over_production": fmt(r_geom),
             },
             "delta_sign_forms": {
-                "abs_sum_y_chi_sign": str(abs(y_sign)),
-                "abs_sum_Wgeom_chi_sign": str(abs(geom_sign)),
-                "E0_times_abs_sum_Wgeom_chi_sign_MeV": str(c_geom_sign),
-                "abs_sum_y_chi_sign_dim": str(abs(y_sign_dim)),
-                "abs_sum_Wgeom_chi_sign_dim": str(abs(geom_sign_dim)),
-                "E0_times_abs_sum_Wgeom_chi_sign_dim_MeV": str(c_geom_sign_dim),
+                "abs_sum_y_chi_sign": fmt(abs(y_sign)),
+                "abs_sum_Wgeom_chi_sign": fmt(abs(geom_sign)),
+                "E0_times_abs_sum_Wgeom_chi_sign_MeV": fmt(c_geom_sign),
+                "abs_sum_y_chi_sign_dim": fmt(abs(y_sign_dim)),
+                "abs_sum_Wgeom_chi_sign_dim": fmt(abs(geom_sign_dim)),
+                "E0_times_abs_sum_Wgeom_chi_sign_dim_MeV": fmt(c_geom_sign_dim),
             },
             "normalized_W_bound": {
-                "max_abs_chi": str(maxchi),
-                "E0_times_max_abs_chi_MeV": str(E0 * maxchi),
-                "m_e_times_max_abs_chi_MeV": str(m_e * maxchi),
+                "max_abs_chi": fmt(maxchi),
+                "E0_times_max_abs_chi_MeV": fmt(E0 * maxchi),
+                "m_e_times_max_abs_chi_MeV": fmt(m_e * maxchi),
                 "bound_excludes_B4He": bool(E0 * maxchi < B4He),
                 "note": "|Sum W chi| <= max|chi| for any Sum W=1; bound 266 MeV > 28.3 => target NOT excluded (not a (b))",
             },
-            "targets": {"B4He_AME_MeV": str(B4He), "abs_mu4_MeV": str(MU4), "mu3_MeV": str(MU3)},
+            "targets": {
+                "B4He_AME_MeV": fmt_datum(B4He, 9),
+                "abs_mu4_MeV": fmt_datum(MU4, 7),
+                "mu3_MeV": fmt_datum(MU3, 8),
+            },
             "verdict": {
                 "classification": verdict,
                 "lands_on_B4He": bool(lands_B), "lands_on_mu4": bool(lands_mu4),
@@ -287,11 +291,11 @@ def main() -> int:
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
     import os as _os  # noqa: E402 -- provenance stamp
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json as _atomic_write_json
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=2, ensure_ascii=False))
+    _atomic_write_json(out, witness, indent=2, ensure_ascii=False)
     print(f"\nwitness -> {out}")
     return 0
 

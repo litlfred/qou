@@ -1,0 +1,2 @@
+# Preregistration (2026-12-13, before running): SU(4) mixed block at q=2, N=8
+Adjoint block (a,b,c)=(1,0,1): c = u_11 S(u_44) (deg 4), S(c) = u_44 S(u_11) (deg 4), h(cS(c)) = q^-6/dim_q, dim_q = [a+1][b+1][c+1][a+b+2][b+c+2][a+b+c+3]/([2][2][3]) = [3][5]. Pairing exponent <lambda,2rho> = 6 for hw e1-e4 (2rho=(3,1,-1,-3)); same rule gave 4,6,6,8 for SU(3) (1,1),(2,1),(3,0),(2,2)/(3,1) (the latter two pending). Falsified by mismatch; also requires full rank (unique state). Fixed q only. At q=2: [3]=21/4, [5]=341/16, so prediction 1/(64*7161/64)= 1/7161... evaluated by script.

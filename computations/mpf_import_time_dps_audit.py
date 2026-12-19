@@ -119,6 +119,13 @@ bound a TOLERANCE, whose 16-digit and 60-digit values cannot change any
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import argparse
 import ast
 import json
@@ -519,8 +526,7 @@ def main() -> int:
                   "scripts emitting no witness, which the baseline does not "
                   "cover. Re-run without --all.")
             return 1
-        BASELINE.write_text(json.dumps(
-            {"note": "Files building an mpf constant at module scope before "
+        atomic_write_json(BASELINE, {"note": "Files building an mpf constant at module scope before "
                      "mp.dps is raised, by count. The backlog is tolerated; it "
                      "must only SHRINK. Regenerate ONLY when draining. Adding a "
                      "file here to silence a failure defeats the gate — fix at "
@@ -536,12 +542,12 @@ def main() -> int:
              "files_count": len(found),
              "literal_count": lit,
              "expr_count": exp,
-             "files": dict(sorted(found.items()))}, indent=2) + "\n")
+             "files": dict(sorted(found.items()))}, indent=2, ensure_ascii=True)
         print(f"\nRebaselined: {len(found)} files / {lit:,} literal / "
               f"{exp:,} expr recorded.")
 
     out = HERE / "mpf-import-time-dps-audit.witness.json"
-    out.write_text(json.dumps({
+    atomic_write_json(out, {
         "schema": "witness/v1",
         "name": "mpf-import-time-dps-audit",
         "description": "Files building an mpf constant at module scope while "
@@ -558,7 +564,7 @@ def main() -> int:
             "drained_files": len(drained),
             "unparseable_files": len(broken),
         },
-    }, indent=2) + "\n")
+    }, indent=2, ensure_ascii=True)
     print(f"\nWrote {out.name}")
 
     # A file the audit could not parse is never baselined and always fails

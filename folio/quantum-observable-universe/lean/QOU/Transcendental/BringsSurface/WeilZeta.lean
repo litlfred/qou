@@ -1,7 +1,4 @@
-import QOU.BringsSurface.LocalQZetaFunction
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.Algebra.Polynomial.Roots
+import QOU.Transcendental.BringsSurface.WeilZeta.EigenvalueNormSqMul
 
 /-!
 # QOU.AlgebraicSubstrate.WeilZeta
@@ -37,104 +34,15 @@ step Weil's argument turns on, and the one piece of the Hasse–Weil argument th
 corpus proves itself.
 
 **Ground ring**: `ℝ` (geometric/analytic realisation) — real powers and norms.
+
+The earlier steps of this file are a chain of modules under `WeilZeta/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 hasse_weil_bound
 -/
 
 set_option autoImplicit false
-
 namespace QOU.AlgebraicSubstrate
-
-/-- **Weil datum.** The hypothesis that `Z` is the zeta function of a smooth
-    projective geometrically irreducible curve over `𝔽_q`, recorded through the
-    two consequences the Hasse–Weil argument consumes.
-
-    Both fields are classical theorems *about such curves*, not properties of an
-    arbitrary `LocalQZetaFunction` — see the module docstring for the `False`
-    derivations that follow from asserting them universally.
-
-    * `functional_equation` — the functional equation of the zeta function of a
-      curve pairs each eigenvalue `αᵢ` with `q/αᵢ`.
-      See [weil1948] §IV, or [rosen2002] Ch 5, Thm 5.9.
-    * `castelnuovo_severi` — the Castelnuovo–Severi inequality on `B × B`
-      (Hodge index theorem) bounds the self-intersection of the Frobenius
-      correspondence, giving `|αᵢ|² ≤ q`.
-      See [weil1948] §V; [milne2013] §27; [rosen2002] Ch 5, Thm 5.10. -/
--- Ref: [weil1948] Weil, "Sur les courbes algébriques et les variétés qui s'en déduisent," Hermann, Paris (1948)
--- Ref: [rosen2002] Rosen, "Number Theory in Function Fields," Springer GTM 210, 2002
--- Ref: [milne2013] https://www.jmilne.org/math/CourseNotes/LEC.pdf §27
-class IsWeilZeta (Z : LocalQZetaFunction) : Prop where
-  /-- Functional-equation pairing: `αᵢ ↦ q/αᵢ` **permutes** the eigenvalues.
-
-      Stated as a permutation rather than as `∀ i, ∃ j`. The existential form is
-      strictly weaker and loses multiplicities — it is satisfied by families in
-      which two eigenvalues share a partner and a third has none — so nothing
-      about the root *multiset* follows from it, and `charPoly_map_conj` below
-      is exactly such a multiset statement. Weil's functional equation does
-      supply the bijection, so this is the faithful form, not a strengthening
-      of the cited result. -/
-  functional_equation :
-    ∃ σ : Equiv.Perm (Fin 8), ∀ i : Fin 8,
-      Z.eigenvalues (σ i) = ↑Z.q / Z.eigenvalues i
-  /-- Castelnuovo–Severi: `|αᵢ|² ≤ q`. -/
-  castelnuovo_severi : ∀ i : Fin 8, ‖Z.eigenvalues i‖ ^ 2 ≤ Z.q
-
-/-- The functional equation of the local zeta function constrains
-    eigenvalue norms: if αᵢ is an eigenvalue, so is q/αᵢ.
-    This pairs eigenvalues such that |αᵢ| · |q/αᵢ| = q. -/
-theorem eigenvalue_functional_equation
-    (Z : LocalQZetaFunction) [IsWeilZeta Z] (i : Fin 8) :
-    ∃ (j : Fin 8), Z.eigenvalues j = ↑Z.q / Z.eigenvalues i := by
-  obtain ⟨σ, hσ⟩ := IsWeilZeta.functional_equation (Z := Z)
-  exact ⟨σ i, hσ i⟩
-
-/-- The Castelnuovo–Severi inequality on B × B bounds the
-    self-intersection of the correspondence, yielding
-    |αᵢ|² ≤ q for all i. -/
-theorem castelnuovo_severi_bound
-    (Z : LocalQZetaFunction) [IsWeilZeta Z] (i : Fin 8) :
-    ‖Z.eigenvalues i‖ ^ 2 ≤ Z.q :=
-  IsWeilZeta.castelnuovo_severi i
-
-/-- The functional equation + Castelnuovo–Severi together force
-    |αᵢ|² = q (not just ≤).
-
-    The functional equation gives |αᵢ| · |q/αᵢ| = q for paired
-    eigenvalues, so |αᵢ|² ≥ q. Combined with CS, equality holds.
-    See [rosen2002] Ch 5, proof of Thm 5.12.
-
-    This step is *derived*, not assumed: it is the one piece of the Hasse–Weil
-    argument the corpus proves itself. -/
--- Ref: [rosen2002] Rosen, "Number Theory in Function Fields," Springer GTM 210, 2002
-theorem eigenvalue_norm_sq
-    (Z : LocalQZetaFunction) [IsWeilZeta Z] (i : Fin 8)
-    (h_cs : ‖Z.eigenvalues i‖ ^ 2 ≤ Z.q)
-    (h_fe : ∃ j, Z.eigenvalues j = ↑Z.q / Z.eigenvalues i) :
-    ‖Z.eigenvalues i‖ ^ 2 = Z.q := by
-  obtain ⟨j, hj⟩ := h_fe
-  have hq : 0 < Z.q := Z.q_pos
-  have hnorm : ‖Z.eigenvalues i‖ ≠ 0 := norm_ne_zero_iff.mpr (Z.eigenvalues_ne_zero i)
-  have hsq : (0 : ℝ) < ‖Z.eigenvalues i‖ ^ 2 := by positivity
-  -- The paired eigenvalue has norm q / ‖αᵢ‖ …
-  have hj_norm : ‖Z.eigenvalues j‖ = Z.q / ‖Z.eigenvalues i‖ := by
-    rw [hj, norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hq]
-  -- … and Castelnuovo–Severi applies to it too, giving the reverse bound.
-  have h_cs_j := castelnuovo_severi_bound Z j
-  rw [hj_norm, div_pow, div_le_iff₀ hsq] at h_cs_j
-  nlinarith [h_cs, h_cs_j, hq, hsq]
-
-/-- Direct `[IsWeilZeta Z]` corollary (`qou-ahss`): every eigenvalue satisfies
-    `‖Z.eigenvalues i‖ ^ 2 = Z.q` without passing separate `h_cs` / `h_fe` witnesses. -/
-theorem eigenvalue_norm_sq_of_isWeilZeta
-    (Z : LocalQZetaFunction) [IsWeilZeta Z] (i : Fin 8) :
-    ‖Z.eigenvalues i‖ ^ 2 = Z.q :=
-  eigenvalue_norm_sq Z i (castelnuovo_severi_bound Z i) (eigenvalue_functional_equation Z i)
-
-/-- Under `[IsWeilZeta Z]` (`qou-ahss`), the product of the squared norms of any two
-    eigenvalues equals `Z.q ^ 2`. -/
-theorem eigenvalue_norm_sq_mul
-    (Z : LocalQZetaFunction) [IsWeilZeta Z] (i j : Fin 8) :
-    ‖Z.eigenvalues i * Z.eigenvalues j‖ ^ 2 = Z.q ^ 2 := by
-  rw [norm_mul, mul_pow, eigenvalue_norm_sq_of_isWeilZeta Z i,
-    eigenvalue_norm_sq_of_isWeilZeta Z j, sq]
 
 /-- **Hasse–Weil bound**: every fundamental local-zeta eigenvalue αᵢ
     of Bring's curve satisfies |αᵢ| = q^{1/2}.

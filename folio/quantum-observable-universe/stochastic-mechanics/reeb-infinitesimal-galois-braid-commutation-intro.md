@@ -1,0 +1,1 @@
+This section checks on the figure-eight cell that the bar involution intertwines the braid action with its barred action. It then reads bar as a semilinear intertwiner, which is the form the motivic-Galois commutation takes in the classical limit.

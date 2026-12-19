@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bring-genus-adams-cabling-three-generations",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-genus-adams-cabling-three-generations",
+  "kind": "proof",
+  "title": "Odd Seifert-genus arithmetic, strong induction on Lucas--Chebyshev recurrences, monic degree-multiplicative Ritt obstruction, and satellite polynomial factorization",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-bring-genus-adams-cabling-three-generations",
+    "papers/quantum-observable-universe/blocks/rem-dictionary-flavor-layer"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.Wall2AdamsCabling.torusAlexPoly_nine_satellite_cabling",
+  "leanVerified": true,
+  "text": "bring-genus-adams-cabling-three-generations-proof.md",
+  "provenance": "authored"
+}

@@ -73,9 +73,10 @@ theorem finrank_dvd_of_isotypic
     rcases isEmpty_or_nonempty ι with hι | hι
     · have : finrank k (ι →₀ S) = 0 := finrank_zero_of_subsingleton
       rw [this]; exact dvd_zero _
-    · haveI : FiniteDimensional k S :=
+    · obtain ⟨i₀⟩ := hι
+      haveI : FiniteDimensional k S :=
         Module.Finite.of_injective
-          (Finsupp.lsingle (R := k) (M := S) (Classical.arbitrary ι))
+          (Finsupp.lsingle (R := k) (M := S) i₀)
           (Finsupp.single_injective _)
       rw [Module.finrank_finsupp]
       exact Dvd.intro_left _ rfl
@@ -128,7 +129,6 @@ theorem chiH1_eq_two_stdSgn : chiH1 = 2 • chiStdSgn := by
 
 /-! ### Consequence for the magic set -/
 
-open _root_.MagicNumbers
 open _root_.MagicNumbers
 
 /-- The magic numbers that are multiples of 4 are exactly `8, 20, 28`. -/
