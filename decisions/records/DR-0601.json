@@ -1,0 +1,114 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0601",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The facet split names two centres: the Kennelly q-barycentre (orthocentre; electrical, used for computation) and the Brocard point (geometric, the forced centre of the one-pitch…",
+  "decides": "Which centre should the facet split use after the q-spiral result?",
+  "statement": "The facet split names two centres: the Kennelly q-barycentre (orthocentre; electrical, used for computation) and the Brocard point (geometric, the forced centre of the one-pitch q-spiral, cot ω = √(q+1+q⁻¹)).",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Name both centres",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L733",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L733",
+      "quote": "Name both centres"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11170",
+      "url": "https://github.com/litlfred/qou/pull/11170"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11171",
+      "url": "https://github.com/litlfred/qou/pull/11171"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 733"
+    }
+  ],
+  "summary": "The facet split names two centres: the Kennelly q-barycentre (orthocentre; electrical, used for computation) and the Brocard point (geometric, the forced centre of the one-pitch…",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L733",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11170",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11171",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

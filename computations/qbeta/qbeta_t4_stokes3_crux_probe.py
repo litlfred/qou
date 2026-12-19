@@ -32,7 +32,7 @@ if _SUB.is_dir() and str(_SUB) not in sys.path:
     sys.path.insert(0, str(_SUB))
 from qou_substrate.constants import Q_MP as _Q, Q_50_DIGIT_STR  # noqa: E402
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 q0 = _Q
 ln_q0 = mp.log(q0)
 

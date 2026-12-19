@@ -1,0 +1,123 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0809",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Pairing, shell and spin-orbit gaps: run all three follow-ups (corpus pairing beyond seniority, the N = 126 overshoot, N43 written as non-universal)",
+  "decides": "Which next step should I take on pairing, shell and spin-orbit gaps?",
+  "statement": "Pairing, shell and spin-orbit gaps: run all three follow-ups (corpus pairing beyond seniority, the N = 126 overshoot, N43 written as non-universal).",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "named-choices",
+    "q0"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Do all of these",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L119",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L119",
+      "quote": "Do all of these"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgKQUyW46oiWpvTtDAdXPxBX"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12654",
+      "url": "https://github.com/litlfred/qou/pull/12654"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12646",
+      "url": "https://github.com/litlfred/qou/pull/12646"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Close the pairing, shell and spin-orbit gaps\""
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 119"
+    }
+  ],
+  "summary": "Pairing, shell and spin-orbit gaps: run all three follow-ups (corpus pairing beyond seniority, the N = 126 overshoot, N43 written as non-universal)",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L119",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12654",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "12646",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

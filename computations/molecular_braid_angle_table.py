@@ -43,8 +43,6 @@ from named_inputs import NI as _NI  # noqa: E402
 import sys
 from pathlib import Path
 
-import numpy as np
-from scipy.optimize import minimize
 
 _HERE = Path(__file__).resolve().parent
 _QOU_ROOT = next((_a for _a in Path(__file__).resolve().parents
@@ -56,10 +54,17 @@ for _p in (str(_HERE),
         sys.path.insert(0, _p)
 import _path_bridge  # noqa: F401
 from witness_base import WitnessBuilder
-from q_parameter import Q as q0
+import mpmath as mp  # noqa: E402
+from _precision import fmt  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from molecular_angle_master_table import hydride_angle_deg  # noqa: E402
 
-THETA_SP3 = float(np.degrees(np.arccos(-1 / 3)))   # 109.4712 — sp³ tetrahedral
-THETA_PURE_P = 90.0                                # orthogonal p-orbitals
+WORK_DPS = 100       # working precision (as molecular_angle_master_table)
+SERIAL_DIGITS = 80   # significant digits written to the witness
+
+with mp.workdps(WORK_DPS):
+    THETA_SP3 = mp.acos(mp.mpf(-1) / 3) * 180 / mp.pi   # 109.4712 — sp³ tetrahedral
+THETA_PURE_P = mp.mpf(90)                               # orthogonal p-orbitals
 
 # molecule: (central atom, shell n, n_bond, n_lone, hybridisation, observed)
 MOLS = [
@@ -70,42 +75,32 @@ MOLS = [
 ]
 
 
-def _pts(x):
-    v = x.reshape(-1, 3)
-    return v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-12)
+def sp3_angle(q, n_bond, n_lone):
+    """Weighted points-on-a-sphere VSEPR on the sp³ base, lone/bond = q².
+
+    Closed form, no search (owner 2026-12-11, "why search, not exact?";
+    bean qou-7k0l): `molecular_angle_master_table.hydride_angle_deg`. It
+    replaces a 24-restart Nelder–Mead in float64.
+    """
+    return hydride_angle_deg(q, n_bond, n_lone)
 
 
-def sp3_angle(n_bond, n_lone, w_lone, restarts=24, seed=3):
-    """Weighted points-on-a-sphere VSEPR (sp³ base emerges = tetrahedral)."""
-    N = n_bond + n_lone
-    wts = np.array([1.0] * n_bond + [w_lone] * n_lone)
+def _s(x):
+    return fmt(x, dps=SERIAL_DIGITS)
 
-    def E(x):
-        p = _pts(x)
-        s = 0.0
-        for i in range(N):
-            for j in range(i + 1, N):
-                d = np.linalg.norm(p[i] - p[j])
-                if d < 1e-6:
-                    return 1e9
-                s += wts[i] * wts[j] / d
-        return s
-    rng = np.random.default_rng(seed)
-    best = None
-    for _ in range(restarts):
-        r = minimize(E, rng.normal(size=3 * N), method="Nelder-Mead",
-                     options={"xatol": 1e-7, "fatol": 1e-11, "maxiter": 6000})
-        if best is None or r.fun < best.fun:
-            best = r
-    p = _pts(best.x)
-    angs = [np.degrees(np.arccos(np.clip(np.dot(p[i], p[j]), -1, 1)))
-            for i in range(n_bond) for j in range(i + 1, n_bond)]
-    return float(np.mean(angs)) if angs else float("nan")
+
+def _o(x):
+    return x if x is None else _s(x)
 
 
 def main() -> None:
+    with mp.workdps(WORK_DPS):
+        _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("molecular-braid-angle-table", engine="python")
-    q = float(q0)
+    q = q_at(WORK_DPS)   # proton pin, as before (q0_anchor_manifest: physical_proton)
     q2 = q ** 2
 
     print("=" * 100)
@@ -122,28 +117,31 @@ def main() -> None:
     print(hdr)
     print("  " + "-" * (len(hdr) - 2))
     rows = {}
+    miss = {}
     for mol, atom, n, nb, nl, hyb, obs in MOLS:
         if hyb == "sp3":
             base = THETA_SP3
-            pred = sp3_angle(nb, nl, q2)
+            pred = sp3_angle(q, nb, nl)
         else:  # pure-p: bond angle is orbital-locked at the base; lones don't reopen it
             base = THETA_PURE_P
             pred = THETA_PURE_P
+        obs_mp = mp.mpf(str(obs))
+        miss[mol] = pred - obs_mp
         rows[mol] = {"atom": atom, "shell_n": n, "n_bond": nb, "n_lone": nl,
                      "AXE": f"AX{nb}E{nl}",
-                     "bond_word": "σ", "bond_len": 1, "bond_weight": q,
+                     "bond_word": "σ", "bond_len": 1, "bond_weight": _s(q),
                      "lone_word": ("e⁻=σ₀σ₁σ₀" if nl else "—"),
                      "lone_len": (3 if nl else 0),
-                     "lone_weight": (q ** 3 if nl else None),
-                     "q2_ratio": (q2 if nl else None),
-                     "hybridisation": hyb, "base_theta0_deg": base,
-                     "predicted_deg": pred, "observed_deg": obs,
-                     "miss_deg": pred - obs}
+                     "lone_weight": (_s(q ** 3) if nl else None),
+                     "q2_ratio": (_s(q2) if nl else None),
+                     "hybridisation": hyb, "base_theta0_deg": _s(base),
+                     "predicted_deg": _s(pred), "observed_deg": _s(obs_mp),
+                     "miss_deg": _s(miss[mol])}
         lone_s = f"e⁻(ℓ3,q³)" if nl else "—"
         ratio_s = f"{q2:.3f}" if nl else "—"
         print(f"  {mol:>5}{f'{atom}({n})':>7}{f'AX{nb}E{nl}':>9}"
               f"{'σ(ℓ1,q)':>9}{lone_s:>11}{ratio_s:>10}{hyb:>9}"
-              f"{base:>9.2f}°{pred:>8.2f}°{obs:>7.1f}°{pred-obs:>+7.2f}°")
+              f"{base:>9.2f}°{pred:>8.2f}°{obs:>7.1f}°{miss[mol]:>+7.2f}°")
     print()
     print("  KEY: the q² lone/bond ratio is IDENTICAL for all four (same local "
           "e⁻/σ braid).")
@@ -164,15 +162,18 @@ def main() -> None:
         "promotion gap), NOT an anomalous weight — no fit."
     )
     w.set_content_block("prop:symmetric-block-domain-weight")
-    w.add_parameter("q", q)
-    w.add_data("q2_lone_bond_ratio", q2)
-    w.add_data("base_sp3_deg", THETA_SP3)
-    w.add_data("base_pure_p_deg", THETA_PURE_P)
+    w.add_parameter("q", _s(q))
+    w.add_parameter("q_pin", "proton: qou_substrate.constants.q_at(dps)")
+    w.add_parameter("work_dps", WORK_DPS)
+    w.add_data("angle_method", "closed form: molecular_angle_master_table.hydride_angle_deg (arccos(-1/3), NH3 and H2O cubics at Q = q^4; no search)")
+    w.add_data("q2_lone_bond_ratio", _s(q2))
+    w.add_data("base_sp3_deg", _s(THETA_SP3))
+    w.add_data("base_pure_p_deg", _s(THETA_PURE_P))
     w.add_data("table", rows)
     second_row = ["CH4", "NH3", "H2O"]
     w.add_data("second_row_max_abs_miss_deg",
-               max(abs(rows[m]["miss_deg"]) for m in second_row))
-    w.add_data("h2s_pure_p_miss_deg", rows["H2S"]["miss_deg"])
+               _s(max(abs(miss[m]) for m in second_row)))
+    w.add_data("h2s_pure_p_miss_deg", _s(miss["H2S"]))
     # DEMOTED from an assertion (bean qou-26f2).  It was
     # computed=True/expected=True — passes by construction — and there is no
     # independent route to it here or in the sibling
@@ -201,7 +202,7 @@ def main() -> None:
     )
     w.add_assertion(
         "H₂S resolved by the pure-p base within ~2° (not a weight anomaly)",
-        computed=bool(abs(rows["H2S"]["miss_deg"]) < 3.0), expected=True,
+        computed=bool(abs(miss["H2S"]) < 3), expected=True,
         source="pure-p base 90° + small bond repulsion ≈ 92°; the sp³ base "
                "would force the spurious q^7.8 weight",
     )

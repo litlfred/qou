@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.368Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -26,12 +26,7 @@ msgstr ""
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "$q$-Deformation and the hyperbolic weight lattice"
-msgstr ""
-
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
-msgctxt "title"
-msgid "Flavor representations and charge assignments"
+msgid "$q$-Deformed Weight Lattice and Flavor Charge Assignments"
 msgstr ""
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
@@ -41,20 +36,20 @@ msgstr ""
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "Baryon multiplets and the Borromean decuplet"
-msgstr ""
-
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
-msgctxt "title"
 msgid "Color algebra from octonionic stabilization"
 msgstr ""
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "The knot–particle–force dictionary"
+msgid "Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet"
 msgstr ""
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "Open problems in flavor and gauge structure"
+msgid "Constituent Magnetic Moments, Axial Coupling, and Annular Nonet Mixing"
+msgstr ""
+
+#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+msgctxt "title"
+msgid "Flavor–Force Dictionary, Polarizability Closure, and Open Structural Problems"
 msgstr ""

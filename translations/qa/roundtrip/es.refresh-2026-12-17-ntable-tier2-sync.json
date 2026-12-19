@@ -1,0 +1,250 @@
+{
+ "$schema": "translation-roundtrip-payloads/v0",
+ "locale": "es",
+ "official": false,
+ "note": "Refresh 2026-12-17 (Tier-2 monograph theorem currency sync in intro-named-choices.md across N46, N68, N26, N5, N12, N18/N20, N47, N44, N64, and F4 — DR-1101, DR-1154, DR-1102, DR-1120, DR-1105, DR-1107, DR-1111, DR-1148, DR-1156; 11 segments, 16 active counted choices preserved). Agent translation back-translated blind by a separate agent session (session_686bc1db21da4a978841ca0f0b6aa2f1, TOOLS_USED: send_message only, 0 repo files read, zero English msgids) and adjudicated against the English source. Unreviewed by a person.",
+ "payloads": [
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 5,
+   "segment": "S01",
+   "locale": "es",
+   "backTranslation": "Modular-clock tomographic completeness and polynomial fiber growth (<a0>fiber growth</a0>, <a1>modular-clock completeness</a1>): every rigid duality pairing $(\\mathrm{ev}_E, \\mathrm{coev}_E)$ on $\\tau(V) \\cong R^n$ canonically defines the intrinsic modular gauge character $U_* := E^{-\\mathsf{T}}E \\in \\mathrm{Aut}^{\\otimes}(\\tau)(R)$ over the ring $R$ itself (one step of the intrinsic modular clock, requiring no external torus, field or eigenvalue-splitting assumption, deformation parameter $q$, classical limit $q \\to 1$, or asymptotic limit $k \\to \\infty$ \\cite{woronowicz1987}), and :refterm[N46]{#named-choice-n46} requires that the joint two-strand observer algebra $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ on $\\tau(V \\otimes V) \\cong \\tau(\\mathbf 1) \\oplus \\tau(V_2)$ contain a complete set of commuting observables resolving $\\tau(V \\otimes V)$ with no unresolved internal multiplicity — equivalently, that every simple sector $\\tau(V_k)$ be weight-multiplicity-free under the <a2>maximal torus</a2> $T$, or that the ranks of the simple objects $\\mathrm{rank}_R\\,\\tau(V_k)$ grow at most polynomially in $k$ (finite Gelfand–Kirillov dimension of the coend $\\mathrm{GKdim}\\,\\tau(A) = 3$). By Cayley–Hamilton on $R^n$, all two-strand clock powers $(U_* \\otimes U_*)^m$ lie in the symmetric square $\\mathrm{Sym}^2(R[U_*])$ on $\\binom{n+1}{2} = \\tfrac12 n(n+1)$ generators, so every commutative observable subalgebra of $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ has $R$-rank at most $1 + \\tfrac12 n(n+1)$ versus $\\mathrm{rank}_R\\,\\tau(V \\otimes V) = n^2$ ($\\mathrm{rank}_R\\,\\tau(V_2) = n^2 - 1$): $2n^2 - (2 + n(n+1)) = (n - 2)(n + 1) \\le 0 \\iff n = 2$, giving $\\mathrm{rank}_R\\,\\tau(V_k) = k + 1$ (<a3>rank two</a3>, replacing <a4>fiber-rank naturality</a4>) and $\\sum_k (k+1)\\mathrm{rank}_R\\,\\mathrm{Mult}_k(m) = 2^m$ on every $m$-strand fiber (also equivalent to $\\mathrm{rank}_R\\,\\tau(V_k) < 2^k$ at a single level $k \\ge 2$ or to Kesten's coamenability bound $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$). Independence from the five axioms is witnessed division-free over $\\mathbb Z[q, q^{-1}]$ by the unimodular companion form $E \\in \\mathrm{SL}_3(\\mathbb Z[q, q^{-1}])$ with rows $(0,1,0)$, $(0,0,1)$, $(1,0,q + q^{-1})$, which satisfies $\\mathrm{Tr}(E^{-1}E^{\\mathsf{T}}) = -(q + q^{-1})$ and fulfills all five axioms of a <a5>quantum observable universe</a5> at $n = 3$ ($d_k = F_{2k+2}$ \\cite{bichon2003}) while failing two-strand completeness ($\\mathrm{rank}\\,\\tau(V_2) = 8 > 5$ self-dual weights, leaving at least $3$ tomographically dark states and fixing the neutral vector $U_*(1,1,1)^{\\mathsf{T}} = (1,1,1)^{\\mathsf{T}}$). This hypothesis remains a conjecture.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Cross-link <a1>modular-clock completeness</a1> alongside <a0>fibre growth</a0>, intrinsic modular gauge character U_* := E^{-T}E in Aut^otimes(tau)(R) (no external torus, field, q, q -> 1, or k -> infty hypothesis), two-strand observer algebra TL_2(delta) R[U_* otimes U_*] Cayley-Hamilton Sym^2(R[U_*]) rank inequality 2n^2 - (2 + n(n+1)) = (n - 2)(n + 1) <= 0 iff n = 2, maximal-torus weight multiplicity-freeness sum_k (k+1) rank_R Mult_k(m) = 2^m, GKdim tau(A) = 3, Kesten co-amenability bound, and the division-free SL_3(Z[q,q^-1]) companion form independence witness (rows (0,1,0), (0,0,1), (1,0,q+q^-1), Tr(E^-1 E^T) = -(q+q^-1), d_k = F_{2k+2}, rank tau(V_2) = 8 > 5 self-dual weights, >= 3 dark states, U_*(1,1,1)^T = (1,1,1)^T) all survive the blind round trip intact with all 6 link tags, :refterm[N46], and both citations preserved.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 6,
+   "segment": "S02",
+   "locale": "es",
+   "backTranslation": "Simple fundamental object: $\\operatorname{End}_{\\mathbf C}(V_0) = R \\cdot \\mathrm{id}_{V_0}$ (<a0>simple fundamental object</a0>). Proved over every commutative ring without retiring the choice (<a1>braiding naturality and simplicity</a1>): (a) at the symmetric point $q = 1$, non-scalar shears in $\\mathrm{SL}_2(R)$ and reducible rank-two modules with $\\mathrm{End} \\cong R^2$ preserve snake rigidity and the skew-symmetric volume form, proving formal independence from the five axioms alone; and (b) away from $q = \\pm 1$ (whenever $q - q^{-1}$ is regular in $R$), Drinfeld–Jimbo braiding naturality $c_q(M \\otimes I_2) = (I_2 \\otimes M)c_q$ forces $(q - 1)b = (q - 1)c = (q - q^{-1})(a - d) = 0$ and hence $M = a I_2$ on the transcribed standard doublet, narrowing :refterm[N68]{#named-choice-n68} to categorical lifting prior to transcription. It remains the hypothesis of the <a2>fusion conjecture</a2>, which would make the two-strand centralizer $R \\times R$.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "N68 simple fundamental object End_C(V_0) = R id_{V_0}, cross-link <a1>braiding naturality and simplicity</a1>, (a) q = 1 non-scalar SL_2(R) shears and reducible rank-two modules with End ~= R^2 preserving snake rigidity and antisymmetric volume form (formal independence from the five axioms alone), and (b) away from q = +-1 (q - q^-1 regular in R) Drinfeld-Jimbo braiding naturality c_q(M otimes I_2) = (I_2 otimes M)c_q forcing (q - 1)b = (q - 1)c = (q - q^-1)(a - d) = 0 and M = a I_2 on the transcribed standard doublet, narrowing N68 to pre-transcription categorical lifting while remaining the <a2>fusion conjecture</a2> hypothesis, survive intact.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 7,
+   "segment": "S03",
+   "locale": "es",
+   "backTranslation": "The pure-braid constituent rule: one strand per constituent, and a hadron or lepton word is the shortest pure braid with prescribed pairwise linking number whose closure is non-split. On two strands, $\\sigma_0^m$ is pure precisely when $m = 2g$ is even, closing to the two-component torus link $T(2,2g)$ with linking number $g$. At minimal linking $\\lvert g\\rvert = 1$ it gives the <a0>meson</a0> $\\sigma_0^{\\pm 2}$, whereas for positive linking it gives the ladder $T(2,2g)$, whose reading as the charged leptons is :refterm[N5]{#named-choice-n5} (<a1>lepton word register</a1>, <a2>lepton genus cutoff and bosonic bar-Plancherel ordering</a2>): the <a3>electron</a3> word $\\sigma_0\\sigma_1\\sigma_0$ is conjugate in the three-strand braid group to the positive stabilization $\\sigma_0^2\\sigma_1$ of $\\sigma_0^2$, both relative generation connectors $\\beta_\\mu\\beta_e^{-1}$ and $\\beta_\\tau\\beta_\\mu^{-1}$ shift and conjugate to the single chiral photon vertex $V = \\sigma_0\\sigma_1^{-1}$ of :refterm[N1]{#named-choice-n1} (whose square is the figure-eight carrier $V^2$ and whose cube is the Borromean core $V^3$), and the permutation image of $V$ in $S_3$ has exact order three, so $V^1$ and $V^2$ exhaust the non-pure vertex steps before $V^3$ returns to the three-strand pure subgroup. On three strands with all pairwise linking numbers zero, the rule is a theorem rather than an additional choice (<a4>Borromean pure-braid uniqueness and orientation</a4>): among the $1{,}457$ freely reduced words of $B_3$ of length at most six ($373$ pure braids), no word of length $1 \\le L \\le 5$ has zero pairwise linking, whereas at $L = 6$ the $16$ zero-linking pure words split into $12$ rotations of the Artin braid relator (trivial in $B_3$) and the four chiral cubes in a single conjugacy class of $\\sigma_0\\sigma_1^{-1}$, $\\sigma_0^{-1}\\sigma_1$, $\\sigma_1\\sigma_0^{-1}$, and $\\sigma_1^{-1}\\sigma_0$ (each with Milnor invariant $\\bar\\mu(123) = \\pm 1$ and division-free reduced Burau trace deficit $\\operatorname{Tr} B_t(w) - 2 = -(t - 1)^4(t^2 + t + 1)t^{-3} < 0$ for $t > 1$), the first of which is the Borromean word; moreover, the palindromic Borromean kernel $t(q, q^{-1}) = 3 - (q - q^{-1})^4(q^2 + 1 + q^{-2}) > 0$ ($-P(q) = q^6 t(q, q^{-1}) > 0$ on $1 < q \\le \\tfrac65$) couples the orientation bits of :refterm[N5]{#named-choice-n5} and :refterm[N26]{#named-choice-n26}, while the multi-nucleon mass-direction reading remains part of the choice. Each strand of the Borromean closure is an unknot, which is derived, and the strand weight comes from $W \\boxtimes V$ in <a5>labeled mass</a5> (absorbs former :refterm[N9]{#named-choice-n9}, :refterm[N10]{#named-choice-n10}).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "N26 pure-braid constituent rule, two-strand T(2,2g) meson/lepton ladder cross-linked to N5 (<a1>lepton word ledger</a1>, <a2>lepton genus cutoff and boson bar-Plancherel order</a2>) with electron sigma_0 sigma_1 sigma_0 conjugate to sigma_0^2 sigma_1 and order-three S_3 chiral photon vertex V = sigma_0 sigma_1^-1 (V^2 figure-eight, V^3 Borromean core), plus <a4>Borromean pure-braid uniqueness and orientation</a4> across all 1,457 freely reduced B_3 words of length <= 6 (373 pure braids, zero pure zero-linking words for 1 <= L <= 5, 16 at L = 6 partitioning into 12 trivial Artin relator rotations and 4 single-conjugacy-class chiral cubes with mu_bar(123) = +-1 and division-free reduced Burau trace defect -(t-1)^4(t^2+t+1)t^-3 < 0 for t > 1), and palindromic Borromean core t(q,q^-1) > 0 (-P(q) = q^6 t(q,q^-1) > 0 across 1 < q <= 6/5) coupling the N5 and N26 orientation bits with multi-nucleon mass-direction reading still open, all survive intact.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 8,
+   "segment": "S04",
+   "locale": "es",
+   "backTranslation": "The lepton ladder: the generation-$g$ charged lepton is the positive class $T(2,2g)$ of the pure-braid ladder of :refterm[N26]{#named-choice-n26}, so its linking number is $g$, for $g \\in \\{1, 2, 3\\}$; the $g = 1$ <a0>electron</a0> has word $\\sigma_0\\sigma_1\\sigma_0$ (<a1>lepton word register</a1>; absorbs former :refterm[N6]{#named-choice-n6}, :refterm[N7]{#named-choice-n7}). Proved without retiring the choice (<a2>lepton genus cutoff and bosonic bar-Plancherel ordering</a2>): the electron word is conjugate to the positive stabilization $\\sigma_0^2\\sigma_1$ of $\\sigma_0^2$, both generation connectors shift and conjugate to the photon vertex $V = \\sigma_0\\sigma_1^{-1}$ of :refterm[N1]{#named-choice-n1} (whose permutation image in $S_3$ has order three), and the generation cutoff $g \\in \\{1, 2, 3\\}$ is derived: on the genus-$4$ Bring surface $\\Sigma_4$, strict sub-saturation $0 \\le g_{\\mathrm{Seifert}}(T(2, 2g)) = g - 1 < g(\\Sigma_4) = 4$ restricts all pure two-component matter rungs (including the genus-$0$ non-split Hopf ground state at $g = 1$, which shifts fermion genera by $-1$ relative to the bosonic triple $\\{1,2,3\\}$ with $g_{\\mathrm{Seifert}} > 0$) to $g \\in \\{1, 2, 3, 4\\}$, and on three strands the once-stabilized word $\\beta_g^{\\pm} = \\sigma_0^{2g}\\sigma_1^{\\pm 1} \\in B_3$ has crossing length $L(g) = 2g + 1 \\in \\{3, 5, 7, 9\\}$, where Chebyshev–Adams cabling indecomposability ($V_9 = V_3 \\circ V_3$ is composite at $g = 4$, whereas $T(2,8)$ is occupied in the bosonic sector by the Higgs scalar) uniquely selects $g \\in \\{1, 2, 3\\}$ ($L \\in \\{3, 5, 7\\}$, matching the order-three coset orbit in $S_3$ of $V = \\sigma_0\\sigma_1^{-1}$), alongside the single-component genus-$0$ neutrino $\\sigma_0^{\\pm 1}$ ($g = 0$). What remains chosen is the particle-dictionary assignment of those words to the leptons and the positive-versus-mirror orientation bit. The orientation of the ladder—positive rather than mirror words with $q > 1$—is the sign bit of $q$ versus $q^{-1}$: throughout $1 < q \\le \\tfrac65$, the Borromean Galois-weight sector trace difference $\\Delta_{\\mathrm{np}} = (q - q^{-1})t(q, q^{-1}) > 0$ ($-P(q) = q^6 t(q, q^{-1}) > 0$) couples the orientation bits of :refterm[N5]{#named-choice-n5} and :refterm[N26]{#named-choice-n26} (<a3>Borromean pure-braid uniqueness and orientation</a3>), and would tie that shared bit to a binary observation, free-neutron $\\beta$ decay (the channel $n \\to p\\, e\\, \\bar\\nu$ together with the sign $m_n > m_p + m_e$), once the multi-nucleon mass-direction map taking the neutron–proton trace difference to the mass difference is derived; that mass-direction reading is open and part of the choice, and the link further assumes that the nucleon masses depend solely on the trace. The neutrino rung (former :refterm[N8]{#named-choice-n8}): the <a4>neutrino</a4> is the $+1$-framed unknot, the closure of $\\sigma_0 \\in B_2$, and the <a5>antineutrino</a5> is $\\sigma_0^{-1}$ with framing $-1$; it is framing, not knot type, that distinguishes them. Among two-strand words of length at most two, these are the only single-component closures with nonzero writhe, and they are mirror images of each other. It is not a pure braid, so it is not given by :refterm[N26]{#named-choice-n26}; what is chosen is that the neutrino is that closure. Which of the two mirror closures is the neutrino would be tied to a binary observation if $+1$ framing is read as negative helicity—a sign dictionary still pending that depends on the orientation bit above: the neutrino has negative helicity (Goldhaber, Grodzins and Sunyar, 1958).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "N5 lepton ladder T(2,2g) for g in {1,2,3} with <a2>lepton genus cutoff and boson bar-Plancherel order</a2> (Bring genus-4 surface Sigma_4 strict sub-saturation 0 <= g_Seifert(T(2,2g)) = g - 1 < 4 including genus-0 Hopf ground state g = 1, three-strand single-stabilised crossing lengths L(g) = 2g + 1 in {3,5,7,9}, Chebyshev-Adams cabling indecomposability V_9 = V_3 o V_3 excluding g = 4 while scalar Higgs occupies T(2,8) in the bosonic sector, uniquely selecting g in {1,2,3} alongside genus-0 neutrino sigma_0^{+-1}), coupled N5/N26 orientation sign bit via Delta_np = (q - q^-1)t(q,q^-1) > 0 (-P(q) = q^6 t(q,q^-1) > 0 on 1 < q <= 6/5) (<a3>Borromean pure-braid uniqueness and orientation</a3>) with open multi-nucleon mass-direction reading, and +/-1-framed unknot neutrino/antineutrino rung all survive intact.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 11,
+   "segment": "S05",
+   "locale": "es",
+   "backTranslation": "Sub-saturating torus-link carrier and spin-involution sector assignments of the <a0>electroweak triplet</a0> ($W$, $Z$, and Higgs). Rows using the triplet are Conditional on it. That a color-singlet chiral Yukawa scalar transforms in the rank-two weak doublet complement $V \\subset \\mathbf 5 = W \\oplus V$ with hypercharge $y_H = 3y_Q = -y_L$, and that $\\{1, 2, 3\\}$ ($T(2,4), T(2,6), T(2,8)$) is the unique strictly increasing triple of positive Seifert genera below $g(\\Sigma_4) = 4$ summing to $-\\chi(\\Sigma_4) = 6$, are proved from :refterm[N34]{#named-choice-n34} and :refterm[N46]{#named-choice-n46}; once a nonzero doublet vacuum in $V$ is adopted, the neutral-lepton hypercharge scale $6y_Q = \\pm 1$ (former :refterm[N42]{#named-choice-n42}) is fixed by the unbroken photon stabilizer of the Higgs vacuum together with $\\det\\mathbf 5 \\cong \\mathbf 1$. Carrier reading: among torus links, the two-component ones with Seifert genus $g \\le 3$ are precisely $T(2, 2g+2)$, so the carrier choice reduces to each electroweak particle being a two-component link; that is the rule of :refterm[N26]{#named-choice-n26}, one strand per constituent, applied to the two weights of the doublet $V$ (rank two from :refterm[N46]{#named-choice-n46}). What remains chosen is which genus corresponds to $W$, $Z$, and Higgs, as well as the reading of the weak carrier $T(3,5)$ from the force-knot table, which is single-component and does not fit. The scale $1/\\dim V_1$ of the electroweak trace (former :refterm[N15]{#named-choice-n15}) is not a separate choice; see :refterm[N18]{#named-choice-n18}. Three results keep the choice standing (<a1>bosonic bar-Plancherel ordering</a1>). First, $W = \\sigma_1^4$ is forced by tree-level Weinberg mixing (the charged boson is lighter) together with the block's mass map $2P_m$, a polynomial in the loop value $d$; this holds at either chiral root whenever $d^2 \\neq 4$. Second, the two carrier premises C1 and C2 reduce to one: the carrier set is the ground state of the integer linear program with distinct positive genera and capacity $\\sum g \\le -\\chi(\\Sigma_4) = 6$, maximizing the number of carriers, whose unique optimum is $\\{1,2,3\\}$. Third, ungraded set invariants of the two slots are invariant under the exchange $Z \\leftrightarrow H$, whereas under the bar involution $A = A_+ \\oplus A_-$ on $T(2,8) = \\sigma_5^8$ ($A_+ \\cap A_- = \\{0\\}$ whenever $2$ is regular) the bar-odd half $A_-$ carries hypercharge $B$ (mixing with $W^3$ at $T(2,4)$ to leave the neutral vector $Z$ at $T(2,6)$) and the bar-even half $A_+$ carries the Higgs scalar $H$, matching strict monotonicity of the two-row Plancherel and Markov traces $P_2 < P_4 < P_6 < P_8$ ($M_2 < M_4 < M_6 < M_8$) for all $q > 1$. What remains chosen is adopting that bar-involution and Plancherel-ordering reading on the remaining two slots, together with the force-table reading of $T(3,5)$.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "N12 electroweak triplet (W, Z, Higgs) sub-saturating torus-link carrier {1,2,3} (T(2,4), T(2,6), T(2,8)) summing to -chi(Sigma_4) = 6, neutral-lepton hypercharge scale 6y_Q = +-1 fixed by unbroken Higgs-vacuum photon stabilizer and det 5 ~= 1, and <a1>boson bar-Plancherel order</a1> recording tree-level Weinberg W = sigma_1^4 forcing, ILP carrier ground state {1,2,3}, and ungraded Z <-> H swap invariance vs bar involution A = A_+ oplus A_- on T(2,8) = sigma_5^8 (2 regular: bar-odd A_- hypercharge B mixing with W^3 on T(2,4) leaving neutral vector Z on T(2,6), bar-even A_+ scalar Higgs H, matching strict two-row Plancherel and Markov monotonicity P_2 < P_4 < P_6 < P_8 and M_2 < M_4 < M_6 < M_8 for q > 1), plus remaining choice on the two slots and T(3,5) force-table reading, all survive intact.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 13,
+   "segment": "S06",
+   "locale": "es",
+   "backTranslation": "Extensivity (:refterm[N18]{#named-choice-n18}): cost is additive over independent parts. On a link, the parts are the pieces of its canonical decomposition (split components and then prime pieces), so mass is additive under $\\#$ and $\\sqcup$; on a site, they are its levels, and the cost of a set of levels is a single function of their joint factor (absorbs former :refterm[N17]{#named-choice-n17}). On link pieces, given invariance, extensivity is equivalent to cluster locality, whereas growth bounds in the number of pieces do not imply additivity. On pieces glued along a cable of any single-row or single-column color, the Markov trace factors through the cable symmetrizer and additivity of the log normalized trace is a theorem; what :refterm[N18]{#named-choice-n18} chooses is extensivity on pieces glued via a mixed-shape cable, where the scalar cut fails, and on the levels of a site. Passivity of non-negative mass excitation above the $\\sqcup$-neutral unknot vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$ and $\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$ for every word whose <a0>color–fidelity map</a0> differs from that of the vacuum, preventing an unbounded negative-energy $\\sqcup$-creation instability and matching the negative bulk quantum pressure $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) fixes the positive sign of the site cost $\\lambda > 0$ (absorbs former :refterm[N24]{#named-choice-n24}). The same premise fixes the electroweak trace scale (former :refterm[N15]{#named-choice-n15}): the trace is additive over direct sums of representations, that is, linear on the Grothendieck ring, and among power means of the doublet weights $\\{q, q^{-1}\\}$ only the arithmetic mean $[2]_q/2$ has that property (multiplicativity on $V \\otimes V$ holds for every power mean and selects none). Totality (:refterm[N20]{#named-choice-n20}): the mass formula is defined for every fugacity $x \\ge 0$ and every $q > 1$ (in base-ring form, $t$-adic convergence of the site series for every fugacity in $\\mathbb Z[q, q^{-1}]$, together with divided-power Euler partial sums cleared by $[k]_q!$ and $(q^{-2}; q^{-2})_k$ strictly positive for all real $q > 1$ and $x > 0$, independently of the Borromean Markov root; <a1>divided-power Euler positivity</a1>).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "N18 extensivity (additivity under # and sqcup, single-row/column cable Markov factorisation vs mixed-shape cable and slot-level choice, passivity Delta E(W) := -M(W) >= 0 above the sqcup-identity unknot vacuum matching q Q_bulk(q) = -(q-1)^2 < 0 fixing lambda > 0 and absorbing N24, Grothendieck-ring linearity selecting [2]_q/2 and absorbing N15) and N20 totality (t-adic convergence on Z[q,q^-1] plus strictly positive [k]_q!- and (q^-2; q^-2)_k-cleared divided-power Euler partial sums across all real q > 1 and x > 0 independent of the Borromean Markov root, <a1>divided-power Euler positivity</a1>) all survive intact.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 16,
+   "segment": "S07",
+   "locale": "es",
+   "backTranslation": "Nuclear length is the pion Compton wavelength: the nearest-neighbor spacing of the close-packed nuclear lattice is $d = \\tfrac32\\bar\\lambda_\\pi$ and the strand-pair range is $a = \\bar\\lambda_\\pi/2$, with $\\bar\\lambda_\\pi = \\hbar c/m_\\pi$ fixed by $\\mathrm{Cal}_\\pi$. Every other nuclear length is a fixed multiple of this, and the strong part reads only $a/d = \\tfrac13$, so it carries no independent length, while no word in the mass tower has a nuclear Compton wavelength. Fixing $d$ and $a$ also determines the tangent-sphere contact complex (retiring :refterm[N49]{#named-choice-n49}) on the unique four-colorable close-packed FCC lattice $D_3 \\cong Q(A_3)$ (retiring :refterm[N48]{#named-choice-n48}), the regular $K_4$-simplex and Yukawa screening products $r_{\\mathrm{in}}/R_{\\mathrm{circ}} = a/d = \\tfrac13$, $\\mu\\bar\\lambda_\\pi = 2$, and $\\mu d = 3$ together with the pion Compton scale of the framing Thomas–Dirac spin–orbit carrier (whose radial normalization remains the separate choice :refterm[N43]{#named-choice-n43}), and the five-class dihedral edge-link complex across which multiplicative half-twist ribbon gluing interpolates between open few-body edges and closed bulk edges (<a0>simplicial dihedral closure and geometric ratios</a0>; the few-cell interpolation rule across it remains the separate choice :refterm[N44]{#named-choice-n44}).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "N47 pion Compton nuclear length d = 3/2 lambda_bar_pi and a = lambda_bar_pi/2 set by Cal_pi, touching-ball contact complex (retiring N49) on four-chromatic FCC lattice D_3 ~= Q(A_3) (retiring N48), regular K_4 simplex and Yukawa screening products r_in/R_circ = a/d = 1/3, mu lambda_bar_pi = 2, mu d = 3, pion-Compton framing Thomas-Dirac spin-orbit scale (radial normalisation remaining N43), and five-class dihedral edge-link complex (<a0>simplicial dihedral closure and geometric ratios</a0>; few-cell interpolation remaining N44) all survive intact.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 19,
+   "segment": "S08",
+   "locale": "es",
+   "backTranslation": "Few-cell crossover in the bond-edge sharing rule between three-strand port saturation on $K_4$ for $A \\le 4$ (where each vertex of an $\\alpha$-particle $K_4$ tetrahedron has degree three, matching the three constituent ports at unit per-edge share $s = 1$) and the two-row bulk Markov share $s = z_2 = q^3/(q^2+1)$, which follows from the Ocneanu–Jones ribbon trace (cited premise, former :refterm[N13]{#named-choice-n13}) applied to the edge cell ($z_2/\\tau(e) = q^2$). Proved without retiring the choice (<a0>simplicial dihedral closure and geometric ratios</a0>): across the five tetrahedral-plus-octahedral edge-occupancy classes of $D_3$, $k = t_e + o_e \\in \\{0,1,2,3,4\\}$, the monotone half-twist shares $s_4 < s_3 < s_2 < s_1 < s_0$ decompose cluster edge energy into the bulk total plus a boundary excess vanishing on interior edges $k = 4$, and on closed tetrahedral $D_3$ shells $L_n$ ($A_n = \\tfrac23 n(n+1)(n+2)$) the parameter-free simplicial dihedral closure fraction $\\alpha_{\\mathrm{dih}}(L_n) = \\frac{(n-1)^2(2n+3)}{n(2n-1)(n+2)}$ vanishes at $n = 1$ ($K_4$) and converges to $1$ in the bulk with two-order polynomial cancellation deriving the Bethe–Weizsäcker $A^{-1/3}$ surface law with $c_{\\mathrm{surf}}^3 = 16/3$ ($1 - \\alpha_{\\mathrm{dih}}(L_n) = (16/3)^{1/3} A_n^{-1/3} + O(A_n^{-2/3})$). What :refterm[N44]{#named-choice-n44} chooses is adopting that simplicial dihedral-incidence weighting over alternative few-cell interpolants between $K_4$ saturation and the bulk limit.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "N44 few-cell crossover between three-strand K_4 port saturation s = 1 at A <= 4 and bulk two-row Ocneanu-Jones Markov share s = z_2 = q^3/(q^2+1), plus <a0>simplicial dihedral closure and geometric ratios</a0> proving monotone half-twist shares s_4 < s_3 < s_2 < s_1 < s_0 across the five D_3 edge-occupancy classes k = t_e + o_e in {0..4}, interior k = 4 boundary-excess vanishing, and zero-parameter closed-layer closure fraction alpha_dih(L_n) = (n-1)^2(2n+3)/[n(2n-1)(n+2)] on A_n = 2/3 n(n+1)(n+2) deriving the c_surf^3 = 16/3 Bethe-Weizsacker A^-1/3 surface law via two-order polynomial cancellation while preserving the N44 few-cell incidence-weighting choice, all survive intact.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 20,
+   "segment": "S09",
+   "locale": "es",
+   "backTranslation": "Long-wavelength effective action: with $q_0$ fixed by the calibrations in the local ambient patch there is no zero-lattice-spacing limit $a$, so the four-dimensional gauge, fermionic, and Hodge actions of Standard Model rows 2, 3, and 33 are the long-wavelength effective actions of the lattice at the local ambient patch value $q_0$, valid for wavelengths large compared to the correlation length $\\xi$ up to error of order $(a/\\xi)^2$. The UV cutoff in MeV is the energy-scale datum from the units scan, not an additional choice. Along one lattice axis the kinetic symbol is exact: the $q$-shift is $e^{\\lambda\\theta}$ with $\\theta$ the dilation operator and $\\lambda = \\ln q$, so the symbol is $4\\sinh^2(\\lambda\\theta/2)$, whose leading term is the local action; the error order $(a/\\xi)^2$ is derived (a kinetic rate non-negative for all $q > 0$ and zero at the vacuum vanishes to second order, and the heat-kernel generator satisfies this condition, with exact coefficient a finite integer polynomial in $(q - q^{-1})^2$). Proved on Bring's four-dimensional $S_5$-irreducible zero-sum hyperplane $W_4 = \\{\\sum_{i=1}^5 x_i = 0\\}$ without retiring the choice (<a0>quadratic isotropy of Bring's $S_5$ hyperplane</a0>): over every commutative ring (with $5$ invertible for the normalized ten-root projection), Schur's lemma forces the unique isotropic quadratic form $\\sum_{i=1}^5 k_i^2$ without any per-axis Osterwalder–Schrader reflection premise, while the parity $k \\mapsto -k$ of :refterm[N32]{#named-choice-n32} kills the cubic invariant and pushes anisotropy to $O(a^2 k^4)$ (with a $3.6\\times$ smaller fourth-moment directional spread than on $\\mathbb Z^4$). What remains chosen under the hypercubic $\\mathbb Z^4$ reading adopted here is per-axis Osterwalder–Schrader / Reeb reflection (or adopting Bring's hyperplane lattice $A_4^*$ in place of $\\mathbb Z^4$).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "N64 long-wavelength effective action at the local ambient patch value q_0 (zero 'fixed q_0' phrasing) with error order (a/xi)^2 and 1D kinetic symbol 4 sinh^2(lambda theta / 2), plus <a0>Bring S_5 hyperplane quadratic isotropy</a0> on W_4 = {sum_{i=1}^5 x_i = 0} proving Schur-forced isotropic quadratic form sum_{i=1}^5 k_i^2 over every commutative ring (5 invertible) with zero Osterwalder-Schrader per-axis reflection premise and N32 parity k |-> -k killing the cubic invariant to O(a^2 k^4) (3.6x smaller fourth-moment spread than Z^4), while preserving the hypercubic Z^4 per-axis OS/Reeb reflection (or A_4* lattice adoption) choice, all survive intact.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 81,
+   "segment": "S10",
+   "locale": "es",
+   "backTranslation": "Tree-level conditional Plancherel quartic matching premise in $m_H = [3]_q v/6$: the denominator $72 = 2\\lvert S_3\\rvert^2$ in $\\lambda_{\\mathrm{Pl}} = [3]_q^2/72$ gives $(6m_H^{(0)})^2 = ([3]_q v)^2$ from the six-element three-strand symmetric group $S_3$ (<a0>simplicial dihedral closure and geometric ratios</a0>), leaving only the tree-level conditional Plancherel quartic matching premise",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "F4 conditional tree-level Plancherel quartic identification premise in m_H = [3]_q v/6, recording that the denominator 72 = 2|S_3|^2 in lambda_Pl = [3]_q^2/72 gives (6 m_H^(0))^2 = ([3]_q v)^2 from the six-element three-strand symmetric group S_3 (<a0>simplicial dihedral closure and geometric ratios</a0>), survives intact.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 81,
+   "segment": "S11",
+   "locale": "es",
+   "backTranslation": "<a0>Higgs mass comparison</a0> and <a1>simplicial dihedral closure and geometric ratios</a1>",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "F4 location cell linking <a0>Higgs mass comparison</a0> and <a1>simplicial dihedral closure and geometric ratios</a1> survives intact.",
+   "uncertainties": []
+  }
+ ]
+}

@@ -108,7 +108,7 @@ theorem yekutieli_obstruction_exists
   ylc.obstruction_exists n
 
 /-- **Cosimplicial crossed groupoid data**.
-    LaTeX: `\label{prop:cosimplicial-crossed-groupoid}` -/
+    LaTeX: `\label{conj:cosimplicial-crossed-groupoid}` -/
 structure CosimplicialCrossedGroupoid where
   tower : RecursiveBraneTower
   tripleAt : (n : ℕ) → YekutieliTriple R (tower.level n).M

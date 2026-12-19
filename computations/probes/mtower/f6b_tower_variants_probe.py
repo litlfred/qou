@@ -20,6 +20,10 @@ sys.path.insert(0, str(HERE))
 import f3_presentation_invariance_probe as F  # noqa: E402
 import f6b_colored_trace_probe as C  # noqa: E402
 import f6b_growth_probe as G  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 mp, X, M = F.mp, F.X, F.M
 q, h = X.q, X.h
@@ -27,7 +31,7 @@ ONE, ZERO = mp.mpf(1), mp.mpf(0)
 f = M.tower_term_li2q
 KMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 5
 EN = G.Engine(q)
-NUC = (("p", 1, 0), ("n", 0, 1), ("2H", 1, 1), ("4He", 2, 2), ("12C", 6, 6))
+NUC = tuple((_lab, *_nuclide(_lab).zn) for _lab in ("p", "n", "2H", "4He", "12C"))
 
 
 def e(v, d=10):

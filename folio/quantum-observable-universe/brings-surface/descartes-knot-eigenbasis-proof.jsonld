@@ -19,6 +19,10 @@
     "papers/quantum-observable-universe/blocks/cor-descartes-braid-structure",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
+  "cites": [
+    "references/jimbo1986",
+    "references/jones1987"
+  ],
   "text": "descartes-knot-eigenbasis-proof.md",
   "provenance": "authored"
 }

@@ -38,7 +38,7 @@ $$
 Combining the two peels:
 $\mathrm{tr}_M(\sigma_i\sigma_j) = z \cdot z = z^2$.
 
-## Independence of adjacency
+**Independence of adjacency**
 
 The naive worry is that for **adjacent** generators
 $\sigma_i, \sigma_{i+1}$, the braid relation
@@ -59,7 +59,7 @@ Both conditions hold irrespective of $|i-j|$. Braid relations
 become relevant only for length-$\ge 3$ words with repeated
 generators.
 
-## Relation to the nuclear product factorization
+**Relation to the nuclear product factorization**
 
 This proposition is the **pair specialization** of the nuclear
 Markov-trace product formula

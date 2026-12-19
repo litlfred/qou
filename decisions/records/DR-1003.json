@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1003",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "n–p second-order remainder: it sits in the tower (negative audit, probe)",
+  "decides": "Should PR #13224 land: n–p second-order remainder: it sits in the tower (negative audit, probe)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13224",
+      "url": "https://github.com/litlfred/qou/pull/13224"
+    }
+  ],
+  "raisedAt": "2026-12-08T00:28:23Z",
+  "history": [
+    {
+      "at": "2026-12-08T00:28:23Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ],
+  "summary": "n–p second-order remainder: it sits in the tower (negative audit, probe)",
+  "createdAt": "2026-12-08T00:28:23Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13224",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13224",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

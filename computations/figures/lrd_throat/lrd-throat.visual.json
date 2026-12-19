@@ -1,0 +1,40 @@
+{
+ "$schema": "figure-visual/draft (cat-harness-tools#2566)",
+ "figure": "fig:little-red-dot-throat",
+ "need": {
+  "audience": "a reader of the JWST/aeon section",
+  "purpose": "see the conditional three-phase radial structure of a little red dot",
+  "point": "Conditional on the throat laws, q_local(r) = q₀(1 + u(r)) rises from the halo (u ≤ 10⁻⁶) through the Balmer-edge cusp into a finite-volume Gabriel's-horn throat.",
+  "placement": "predicted-spectra/three-phase-balmer-cutoff (conj)",
+  "medium": [
+   "web",
+   "print"
+  ],
+  "kind": "math"
+ },
+ "spec": {
+  "mustShow": [
+   "M1 Gabriel's horn r = 1/x drawn (exact: finite volume π, infinite area).",
+   "M2 The three phase bands as ranges of u, labelled Conditional.",
+   "M3 No q₀ number on the figure; u only."
+  ],
+  "invariants": [
+   "I1 volume/π = 1 − 1/X (exact rationals 0, 1/2, 2/3, …)",
+   "I2 area/2π ≥ ln X → ∞"
+  ],
+  "claims": [
+   {
+    "text": "Gabriel's horn has finite volume π and infinite area",
+    "status": "proved",
+    "ref": "elementary integral; mirror"
+   },
+   {
+    "text": "three-phase u-regimes",
+    "status": "conditional",
+    "ref": "conj:three-phase-balmer-cutoff"
+   }
+  ]
+ },
+ "rule": "Owner 2026-11-29: snapshots of live simulations; any q is illustrative and labelled, never q0; exact arithmetic (BigInt rationals in the page, sympy/mpmath mirror).",
+ "decision": "Owner card 2026-12-15: 'Draw a labelled schematic'."
+}

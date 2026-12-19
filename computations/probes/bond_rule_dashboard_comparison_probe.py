@@ -74,6 +74,7 @@ for _p in (str(_COMP), str(_COMP / "substrate")):
         sys.path.insert(0, _p)
 
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from mpmath import mp, mpf  # noqa: E402
 
 from _li_2_q_util import flavor_split_leading  # noqa: E402
@@ -83,9 +84,7 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
 set_compute_dps()
 
-NUCLEI = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2),
-          ("6Li", 3, 3), ("7Li", 3, 4), ("7Be", 4, 3), ("9Be", 4, 5),
-          ("12C", 6, 6), ("16O", 8, 8), ("40Ca", 20, 20), ("56Fe", 26, 30)]
+NUCLEI = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li", "7Be", "9Be", "12C", "16O", "40Ca", "56Fe")]
 MIRRORS = [("3He", "3H", 2, 1), ("7Be", "7Li", 4, 3)]
 
 

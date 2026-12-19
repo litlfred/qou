@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0366",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The tower-term proposition is stated \"proved, conditional on P (bar covariance of the tower functional)\", replacing \"conditional on the symmetric [n]_q\"",
+  "decides": "The tower-term proposition is stated \"proved, conditional on P (bar covariance of the tower functional)\", replacing \"conditional on the symmetric [n]_q\"",
+  "statement": "The tower-term proposition is stated \"proved, conditional on P (bar covariance of the tower functional)\", replacing \"conditional on the symmetric [n]_q\".",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "mass",
+    "conjectures",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L539",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L539",
+      "quote": "Conditional on P (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-mfx2"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 539"
+    }
+  ],
+  "summary": "The tower-term proposition is stated \"proved, conditional on P (bar covariance of the tower functional)\", replacing \"conditional on the symmetric [n]_q\"",
+  "createdAt": "2026-11-30",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L539",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

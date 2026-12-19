@@ -26,11 +26,11 @@ TopologicalMassFormula          (constructed from ArchimedeanMassFormula)
   │
   ▼  + KnotRegistry ansatz      (data: muon = figure-eight knot 4₁)
   │
-MassDerivation constants        (CODATA input: m_μ/m_e, Vol(4₁))
+MassDerivation constants        (Vol(4₁); mass ratio R symbolic)
   │
-  ▼  derive_substrate_q         (proved: interval arithmetic)
+  ▼  derive_substrate_q         (proved: algebra, symbolic in R)
   │
-substrate_q ≈ 1.1097            (proved: |q - 1.1097| < 0.001)
+q = 1/(1 − v), v² = Vol(4₁)/R  (evaluation at CODATA R in prose)
   │
   ×  (the former CODATA-pinned nucleon rows held by construction and were
      removed; see QOU.MassTheory.PairSkeinNucleon for what the pair Skein
@@ -46,7 +46,7 @@ substrate_q ≈ 1.1097            (proved: |q - 1.1097| < 0.001)
 | ArchimedeanMassFormula.exceptional_sum_eq | **Hypothesis** | Dilogarithm evaluation |
 | mass = Vol(K)/ℏ_q² | **Proved** | From hypotheses by field_simp; ring |
 | Knot–particle identification | **Ansatz** (data) | KnotRegistry declares muon = 4₁ |
-| q ≈ 1.1097 from mass ratio | **Proved** | Interval arithmetic on √(Vol/ratio) |
+| q = 1/(1 − v), v² = Vol/R | **Proved** | Algebra, symbolic in R; CODATA evaluation in prose |
 | CODATA-pinned table | **By construction** | values are defined from the CODATA constants they are compared with; not a prediction |
 
 ## References
@@ -117,7 +117,7 @@ theorem mass_ratio_from_ansatz {M : Type*}
 /-! ## §3 Substrate parameter derivation
 
 The `Calculations` module already proves that from `Vol(4₁)` and the
-CODATA mass ratio, we recover `q ≈ 1.1097`.  Here we show the
+mass ratio `R`, we recover `q = 1/(1 − v)` with `v² = Vol(4₁)/R`.  Here we show the
 `ArchimedeanMassFormula` is consistent with that derivation. -/
 
 /-- The `ArchimedeanMassFormula` h_q definition is consistent with
@@ -126,28 +126,29 @@ theorem h_q_eq_quantum_planck {M : Type*}
     (amf : ArchimedeanMassFormula M) :
     amf.h_q = 1 - 1 / amf.q := amf.h_q_def
 
-/- The `Real.sqrt` restatement `substrate_from_archimedean_formula` lives in the
-   companion `QOU.Transcendental.Observations.CODATAChainReal` (qou-dk7p). -/
+/- The former `Real.sqrt` restatement `substrate_from_archimedean_formula` (a CODATA window)
+   is archived in fsh-guts, `retired-lean/mass-derivation-2026-12-11/`. -/
 
 /-! ## §4 Terminal Resolution: the complete chain
 
 Restate the terminal resolution theorem, making explicit that it
 sits at the end of a chain starting from the `ArchimedeanMassFormula`. -/
 
-/-- **End-to-end theorem**: any substrate parameter `q > 1` satisfying the CAL-2
-    figure-eight mass ratio equation `m_μ / m_e = Vol(4₁) / ℏ_q²` satisfies
-    `|q − 1.1097| < 0.001`, proved by rational-square interval arithmetic with
-    zero `Real.sqrt` (`Calculations.full_derivation_chain_of_mass_eq`; the explicit
-    `Real.sqrt` witness lives in `QOU.Transcendental.Observations.CODATAChainReal`).
+/-- **End-to-end theorem**, symbolic in the mass ratio: any substrate parameter `q > 1` and
+    nonzero ratio `R` satisfying the CAL-2 figure-eight mass ratio equation
+    `R = Vol(4₁) / ℏ_q²` give `q = 1 / (1 - v)` with `0 < v < 1` and `v² = Vol(4₁) / R`
+    (`Calculations.full_derivation_chain_of_mass_eq`). The evaluation at CODATA `m_μ / m_e`
+    (`q ≈ 1.10998`) is prose; the window `|q - 1.1097| < 0.001` is archived in fsh-guts
+    (owner card 2026-12-11, "Restate symbolic, retire windows").
 
     This theorem used to also carry four CODATA nucleon rows. Those held by
     construction (the values were defined as the CODATA constants) and were
     removed (owner decision, PR #8897). See `QOU.MassTheory.PairSkeinNucleon`
     for what the pair Skein formula actually determines. -/
-theorem end_to_end (q : ℝ) (hq : q > 1)
-    (heq : experimental_mu_e_ratio = figureEightEntry.volume.value / (quantum_planck q) ^ 2) :
-    |q - substrate_q| < 0.001 :=
-  full_derivation_chain_of_mass_eq q hq heq
+theorem end_to_end (q R : ℝ) (hq : q > 1) (hR : R ≠ 0)
+    (heq : R = figureEightEntry.volume.value / (quantum_planck q) ^ 2) :
+    ∃ v : ℝ, 0 < v ∧ v < 1 ∧ v ^ 2 = figureEightEntry.volume.value / R ∧ q = 1 / (1 - v) :=
+  full_derivation_chain_of_mass_eq q R hq hR heq
 
 /-! ## §5 Dependency audit
 
@@ -157,8 +158,7 @@ The theorems in this file depend on:
 - `ArchimedeanMassFormula.mass_eq_vol_div_h_q_sq` — algebra
 - `ArchimedeanMassFormula.h_q_ne_zero` — arithmetic
 - `ArchimedeanMassFormula.mass_pos` — positivity
-- `Calculations.substrate_error_bound` — interval arithmetic
-- `Calculations.full_derivation_chain` — repackaging
+- `Calculations.full_derivation_chain_of_mass_eq` — algebra, symbolic in `R`
 - All bridge theorems in §1–§2 — rfl / rw
 
 ### Conjectured (hypotheses in ArchimedeanMassFormula)
@@ -177,9 +177,9 @@ The theorems in this file depend on:
 
 The two pair-Skein agreement bounds that once sat here were removed with the
 other model-vs-CODATA comparisons. Their side hypothesis
-(`|q^{1/2} + q^{-1/2} − 2.00228| < 1e-4`) is false by 4.3×, which is kept as
-`HadronicMass.pair_skein_denom_hypothesis_false`. Nothing in this file used
-them.
+(`|q^{1/2} + q^{-1/2} − 2.00228| < 1e-4`) is false by about 4× at the substrate; that
+evaluation is prose in `HadronicMassData` (its decimal-`q` lemma is archived in fsh-guts,
+`retired-lean/hadronic-mass-data-2026-12-11/`). Nothing in this file used them.
 -/
 
 end QOU.CODATAChain

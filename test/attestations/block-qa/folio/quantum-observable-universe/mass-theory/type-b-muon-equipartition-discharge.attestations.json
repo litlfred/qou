@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/type-b-muon-equipartition-discharge",
+    "path": "folio/quantum-observable-universe/mass-theory/type-b-muon-equipartition-discharge"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e1899c99abff",
+          "ts": "0bc9e1680e61",
+          "lean": "20c334e5c45a",
+          "lean_statement": "27d0d1ee09d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:slot07-ws2-bridge-hecke",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T05:46:55.218Z",
+        "reviewed_sha": "7558df31cd8c98a95b1537e493e7e8907d9adacf",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-4 of thm:type-b-muon-equipartition-discharge (and prf:type-b-muon-equipartition-discharge) and the four conjuncts of QOU.StandardModel.TypeBMuonEquipartitionDischarge.type_b_muon_equipartition_discharge_package at Stage T2 over [CommRing R] (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat/LinearMap, 0 [Field], 0 R)."
+      },
+      {
+        "field_hash": {
+          "md": "164eae6005c7",
+          "ts": "0bc9e1680e61",
+          "lean": "20c334e5c45a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-14670",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:05:42.590Z",
+        "reviewed_sha": "f4982ad1971acbc3970a2e95a08fb4a835f3cc53",
+        "evidence": "Only change since the last pass: a parenthetical convention in item 1 identifying T0 = diag(q^2, 1) with q^2 times the double braiding of V with the Verma core M(0) [kassel1995, jantzen2003]. It changes no definition, hypothesis or conclusion: T0, T0^-1, Delta_B and every equation of items 1-5 are as before and match type_b_muon_equipartition_discharge_package (typeBSpinorT0 / typeBSpinorT0Inv, the quadratic relation, det, trace, equipartition). The convention is cited, adds no parameter, and is not claimed as a Lean result. Arithmetic checked: theta_mu = q^{mu(mu+2)/2} gives theta_V = q^{3/2}, theta_0 = 1, theta_1/(theta_V theta_0) = 1, theta_{-1}/(theta_V theta_0) = q^{-2}, so q^2 times the double braiding is diag(q^2, 1); for V_k the ratio is q^{2k+2}. Non-blocking: \"q^{2k+2} != q^2\" holds as Laurent polynomials or for q not a root of unity, but not in every ring R with q a unit (it fails when q^{2k} = 1); a qualifier would make the parenthetical exact.",
+        "notes": "Independent review, PR #14670 head f4982ad1971acbc3970a2e95a08fb4a835f3cc53."
+      }
+    ]
+  }
+}

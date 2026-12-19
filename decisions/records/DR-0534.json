@@ -1,0 +1,114 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0534",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Item 3, the n = 3 KZ pull-back input, stays a named open class (option A)",
+  "decides": "What should happen to item 3, the n = 3 KZ pull-back input?",
+  "statement": "Item 3, the n = 3 KZ pull-back input, stays a named open class (option A).",
+  "topics": [
+    "beans",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A: leave as named open class",
+      "chosen": true
+    },
+    {
+      "label": "B: construct the connection",
+      "chosen": false
+    },
+    {
+      "label": "C: seek a common conjugator",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L142",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L142",
+      "quote": "A: leave as named open class … B: construct the connection … C: seek a common conjugator"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11127",
+      "url": "https://github.com/litlfred/qou/pull/11127"
+    },
+    {
+      "kind": "file",
+      "ref": "thread 'Close Deligne and global KZ blockers'; PR #11127"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 142"
+    }
+  ],
+  "summary": "Item 3, the n = 3 KZ pull-back input, stays a named open class (option A)",
+  "createdAt": "2026-12-03",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L142",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11127",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

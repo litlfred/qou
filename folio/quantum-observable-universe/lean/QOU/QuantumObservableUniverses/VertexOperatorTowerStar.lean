@@ -1,0 +1,193 @@
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Algebra.Algebra.Hom
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Module
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Module.BigOperators
+import MathlibExt.BlockCentreScalar
+
+/-!
+# The joining statement on the tower graph: the star formula at every level
+
+This file proves the joining statement `conj:vertex-operator-tower-graph` at every level `n`,
+conditional on one named hypothesis about the level-`n` algebra, and ties the edge weights to
+the Markov trace.
+
+Read `B` as the level-`n` algebra `H_n`, `A` as `H_{n+1}`, `ι : B → A` as the inclusion and
+`E : A → B` as the conditional expectation (a `k`-linear `B`-bimodule map). Let `e = e_μ` be a
+central idempotent of `B`, and let `f λ` be the central idempotents of `A` (orthogonal blocks
+summing to `1`). A pivot `α` commutes with `ι e` and with every `f λ`, and acts on the
+`λ`-isotypic part `ι e · f λ` of the restriction of `μ` by the scalar `Δ λ`; it has an inverse `p`.
+
+## Results
+
+* `expect_central_commutes`: `E (f λ)` commutes with the whole of `B` (a central element of the
+  big algebra is sent to the centre of the small one).
+* (in `MathlibExt.BlockCentreScalar`, namespace `Algebra.BlockCentre`) `blockCentreScalar_of_matrixUnits`: `BlockCentreScalar` holds for a central idempotent whose
+  corner is spanned by a system of matrix units (the Wedderburn form of a split simple block).
+* `blockCentreScalar_of_endBlock`: if the block is the image of `End_k(V_μ)` on the path module
+  (a multiplicative linear map from matrices onto the corner), the matrix units exist, so
+  `BlockCentreScalar` holds.
+* `blockCentreScalar_of_wedderburn`: the same for every block of a `k`-algebra given with an
+  algebra isomorphism onto a product of matrix algebras (the Wedderburn split).
+* `edge_weight_exists` (under `BlockCentreScalar`): `E (ι e · f λ) = w λ • e` for a scalar `w λ`.
+* `pivot_on_block`: a pivot `a + b J`, with `J` commuting with the small algebra and acting on
+  the block by `κ`, commutes with the block and acts on it by `Δ = a + b κ`.
+* `block_pivot_inverse`: on each block `ι e · f λ · p = Δ λ⁻¹ • ι e · f λ`.
+* `star_formula`: `E (ι e · p) = (∑ λ, Δ λ⁻¹ · w λ) • e`, the traced inverse of the pivot on the
+  `μ`-block is the Kron reduction of the star at `μ` with leaf pivots `Δ λ` and conductances `w λ`.
+* `newStrand_pivot_inverse`, `newStrand_traced_inverse`, `newStrand_star_defect`: for the
+  new-strand pivot `a + b σ_n`, which does not commute with the small algebra, the traced inverse
+  is block-independent, and it differs from the star value by `N⁻¹ b ((q + q⁻¹) w₊ − (z + q⁻¹))`:
+  the star formula holds on a block exactly when its edge weight is the level-one weight.
+* `edge_weight_trace`: for traces with `τ_B ∘ E = τ_A`, `w λ · τ_B e = τ_A (ι e · f λ)`.
+* `edge_weight_mul_markov`: with the Markov values `τ_B e = d · y_μ` and
+  `τ_A (ι e · f λ) = d · y_λ` (multiplicity-free branching), `w λ · y_μ = y_λ`.
+
+## The named hypothesis
+
+`BlockCentreScalar B e`: every central element of `B`, cut down by `e`, is a scalar multiple of
+`e`. For `e` the central idempotent of a simple block of a split semisimple algebra this is the
+statement that the centre of a full matrix algebra over `k` is `k`; for the generic Hecke tower
+it holds by Wenzl's and Goodman–de la Harpe–Jones' semisimplicity of `H_n` at generic `q`.
+`blockCentreScalar_of_matrixUnits` derives it from a matrix-unit system on the block, so what
+remains assumed is the existence of those matrix units; nothing below depends on a choice of `q`.
+
+Over a commutative ring `k`; the only inverses are the hypotheses `Δ λ · Δinv λ = 1` and `α p = 1`.
+-/
+
+namespace QOU.QuantumObservableUniverses.VertexOperatorTowerStar
+
+open scoped BigOperators
+open Algebra.BlockCentre
+
+variable {k A B : Type*} [CommRing k] [Ring A] [Ring B] [Algebra k A] [Algebra k B]
+
+variable (ι : B →ₐ[k] A) (E : A →+ B)
+
+/-- A central element of the big algebra has central expectation. -/
+theorem expect_central_commutes
+    (hbim : ∀ (x y : B) (c : A), E (ι x * c * ι y) = x * E c * y)
+    (c : A) (hc : ∀ a : A, a * c = c * a) (x : B) : x * E c = E c * x := by
+  have h1 := hbim x 1 c
+  have h2 := hbim 1 x c
+  have hι : ι 1 = 1 := map_one ι
+  rw [hι, mul_one, mul_one] at h1
+  rw [hι, one_mul, one_mul] at h2
+  rw [← h1, ← h2, hc]
+
+/-- **Edge weights exist.** Under `BlockCentreScalar`, `E (ι e · c) = w • e` for every central
+`c` of the big algebra. -/
+theorem edge_weight_exists (e : B)
+    (hscalar : BlockCentreScalar (k := k) B e)
+    (hbim : ∀ (x y : B) (c : A), E (ι x * c * ι y) = x * E c * y)
+    (c : A) (hc : ∀ a : A, a * c = c * a) : ∃ w : k, E (ι e * c) = w • e := by
+  obtain ⟨w, hw⟩ := hscalar (E c) (expect_central_commutes ι E hbim c hc)
+  refine ⟨w, ?_⟩
+  have := hbim e 1 c
+  simp only [map_one, mul_one] at this
+  rw [this, hw]
+
+/-- **The pivot inverse on one block.** If `α` commutes with `u` and acts on it by the unit `Δ`,
+and `α p = 1`, then `u p = Δ⁻¹ • u`. -/
+theorem block_pivot_inverse (α p u : A) (Δ Δinv : k) (hΔ : Δ * Δinv = 1)
+    (hαp : α * p = 1) (hcomm : u * α = α * u) (heig : α * u = Δ • u) :
+    u * p = Δinv • u := by
+  have h : u = Δ • (u * p) := by
+    calc u = u * (α * p) := by rw [hαp, mul_one]
+      _ = (α * u) * p := by rw [← mul_assoc, hcomm]
+      _ = Δ • (u * p) := by rw [heig, smul_mul_assoc]
+  calc u * p = (Δinv * Δ) • (u * p) := by rw [mul_comm Δinv, hΔ, one_smul]
+    _ = Δinv • u := by rw [mul_smul, ← h]
+
+/-- **The pivot `a + b J` commutes with each block and acts on it by `a + b κ`.** If `J` commutes
+with the image of `B`, `c` is central in `A`, and `J (ι e · c) = κ • ι e · c`, then
+`α = a • 1 + b • J` commutes with `ι e · c` and acts on it by `Δ = a + b κ`. -/
+theorem pivot_on_block (J c : A) (e : B) (a b κ : k) (hJ : ∀ x : B, J * ι x = ι x * J)
+    (hc : ∀ y : A, y * c = c * y) (hκ : J * (ι e * c) = κ • (ι e * c)) :
+    (ι e * c) * (a • (1 : A) + b • J) = (a • (1 : A) + b • J) * (ι e * c) ∧
+      (a • (1 : A) + b • J) * (ι e * c) = (a + b * κ) • (ι e * c) := by
+  have hcomm : (ι e * c) * J = J * (ι e * c) := by
+    rw [mul_assoc, ← hc J, ← mul_assoc, ← hJ e, mul_assoc]
+  constructor
+  · rw [mul_add, add_mul, mul_smul_comm, mul_smul_comm, smul_mul_assoc, smul_mul_assoc, hcomm,
+      mul_one, one_mul]
+  · rw [add_mul, smul_mul_assoc, smul_mul_assoc, one_mul, hκ, smul_smul, add_smul]
+
+/-- **The new-strand pivot `a + b σ` has an explicit inverse.** With the Hecke relation
+`σ² = h σ + 1` and `N = a² + a b h − b²` a unit, `(a + b σ)⁻¹ = N⁻¹ ((a + b h) − b σ)`. -/
+theorem newStrand_pivot_inverse (σ : A) (h a b Ninv : k) (hσ : σ * σ = h • σ + 1)
+    (hN : (a ^ 2 + a * b * h - b ^ 2) * Ninv = 1) :
+    (a • (1 : A) + b • σ) * (Ninv • ((a + b * h) • (1 : A) - b • σ)) = 1 := by
+  have key : (a • (1 : A) + b • σ) * ((a + b * h) • (1 : A) - b • σ) =
+      (a ^ 2 + a * b * h - b ^ 2) • (1 : A) := by
+    simp only [add_mul, mul_sub, smul_mul_smul_comm, one_mul, mul_one, hσ, smul_add, smul_smul]
+    simp only [sub_smul, add_smul]
+    module
+  rw [mul_smul_comm, key, smul_smul, mul_comm, hN, one_smul]
+
+/-- **The traced inverse of a new-strand pivot is block-independent.** If `E (ι x) = x` and
+`E (ι x · σ) = z • x` (the Markov property of the new strand), then
+`E (ι x · (a + b σ)⁻¹) = N⁻¹ (a + b h − b z) • x` for every `x` of the small algebra. -/
+theorem newStrand_traced_inverse (ι : B →ₐ[k] A) (E : A →+ B)
+    (hE : ∀ (c : k) (a : A), E (c • a) = c • E a) (σ : A) (h a b z Ninv : k)
+    (hret : ∀ x, E (ι x) = x) (hmk : ∀ x, E (ι x * σ) = z • x) (x : B) :
+    E (ι x * (Ninv • ((a + b * h) • (1 : A) - b • σ))) = (Ninv * (a + b * h - b * z)) • x := by
+  rw [mul_smul_comm, hE, mul_sub, mul_smul_comm, mul_smul_comm, mul_one, map_sub, hE,
+    hE, hret, hmk, smul_smul, ← sub_smul, smul_smul]
+
+/-- **The star formula for a new-strand pivot holds exactly when the edge weight is the level-one
+weight.** Leaf pivots `Δ₊ = a + b q`, `Δ₋ = a − b q⁻¹` (the eigenvalues `q`, `−q⁻¹` of `σ`),
+`N = Δ₊ Δ₋`, edge weights `w₊ + w₋ = 1`: the block-independent traced inverse
+`N⁻¹ (a + b h − b z)` (with `h = q − q⁻¹`) minus the star value `w₊ Δ₊⁻¹ + w₋ Δ₋⁻¹` is
+`N⁻¹ b ((q + q⁻¹) w₊ − (z + q⁻¹))`. So the defect vanishes (for `b`, `N` regular) iff
+`(q + q⁻¹) w₊ = z + q⁻¹`, the level-one edge weight of `bratteli_edge_weights`. -/
+theorem newStrand_star_defect (q qi a b z wp wm Ninv : k) (hw : wp + wm = 1) :
+    Ninv * (a + b * (q - qi) - b * z) - (wp * ((a - b * qi) * Ninv) + wm * ((a + b * q) * Ninv)) =
+      Ninv * b * ((q + qi) * wp - (z + qi)) := by
+  have hm : wm = 1 - wp := by linear_combination hw
+  subst hm
+  ring
+
+/-- **The star formula (joining statement at level `n`).** Blocks `f λ` summing to `1`, a pivot
+`α` with inverse `p` commuting with each `ι e · f λ` and acting on it by the unit `Δ λ`, and edge
+weights `E (ι e · f λ) = w λ • e` give
+`E (ι e · p) = (∑ λ, Δinv λ · w λ) • e`. -/
+theorem star_formula (hE : ∀ (c : k) (a : A), E (c • a) = c • E a) {Λ : Type*} (S : Finset Λ) (f : Λ → A) (hsum : ∑ l ∈ S, f l = 1)
+    (e : B) (α p : A) (Δ Δinv w : Λ → k) (hΔ : ∀ l ∈ S, Δ l * Δinv l = 1) (hαp : α * p = 1)
+    (hcomm : ∀ l ∈ S, (ι e * f l) * α = α * (ι e * f l))
+    (heig : ∀ l ∈ S, α * (ι e * f l) = Δ l • (ι e * f l))
+    (hw : ∀ l ∈ S, E (ι e * f l) = w l • e) :
+    E (ι e * p) = (∑ l ∈ S, Δinv l * w l) • e := by
+  have hsplit : ι e * p = ∑ l ∈ S, Δinv l • (ι e * f l) := by
+    calc ι e * p = ι e * (∑ l ∈ S, f l) * p := by rw [hsum, mul_one]
+      _ = ∑ l ∈ S, (ι e * f l) * p := by rw [Finset.mul_sum, Finset.sum_mul]
+      _ = ∑ l ∈ S, Δinv l • (ι e * f l) := by
+        refine Finset.sum_congr rfl fun l hl => ?_
+        exact block_pivot_inverse _ p _ (Δ l) (Δinv l) (hΔ l hl) hαp (hcomm l hl) (heig l hl)
+  rw [hsplit, map_sum, Finset.sum_smul]
+  refine Finset.sum_congr rfl fun l hl => ?_
+  rw [hE, hw l hl, smul_smul]
+
+/-- **Edge weights from the trace.** If `τB ∘ E = τA` and `E (ι e · c) = w • e`, then
+`w · τB e = τA (ι e · c)`. -/
+theorem edge_weight_trace (τA : A →+ k) (τB : B →+ k)
+    (hτB : ∀ (c : k) (b : B), τB (c • b) = c * τB b) (hτ : ∀ a, τB (E a) = τA a)
+    (e : B) (c : A) (w : k) (hw : E (ι e * c) = w • e) : w * τB e = τA (ι e * c) := by
+  rw [← hτ, hw, hτB]
+
+/-- **Edge weights are Markov-weight ratios.** With the Markov values `τB e = d · ym` and
+`τA (ι e · c) = d · yl` (the block of `μ` meets the block of `λ` once) and `d` not a zero
+divisor, the edge weight satisfies `w · ym = yl`: it is the ratio `yl / ym` whenever `ym` is a
+unit. No division is taken. -/
+theorem edge_weight_mul_markov (τA : A →+ k) (τB : B →+ k)
+    (hτB : ∀ (c : k) (b : B), τB (c • b) = c * τB b) (hτ : ∀ a, τB (E a) = τA a)
+    (e : B) (c : A) (w d ym yl : k) (hd : ∀ x : k, d * x = 0 → x = 0)
+    (he : τB e = d * ym) (hc : τA (ι e * c) = d * yl) (hw : E (ι e * c) = w • e) :
+    w * ym = yl := by
+  have h := edge_weight_trace ι E τA τB hτB hτ e c w hw
+  rw [he, hc] at h
+  exact sub_eq_zero.mp (hd _ (by linear_combination h))
+
+end QOU.QuantumObservableUniverses.VertexOperatorTowerStar

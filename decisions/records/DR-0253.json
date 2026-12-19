@@ -1,0 +1,102 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0253",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "AGENTS.md is a lean index; its rules live in skills, processes and KG nodes, each in its final home",
+  "decides": "AGENTS.md is a lean index; its rules live in skills, processes and KG nodes, each in its final home",
+  "statement": "AGENTS.md is a lean index; its rules live in skills, processes and KG nodes, each in its final home.",
+  "topics": [
+    "lean",
+    "knowledge-graph",
+    "paper",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L166",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L166",
+      "quote": "AGENTS.md needs cleanup. some should be put into KG as best practices and skills. right now large long mess, needs to be broken up … some are author preferences, some are qou paper preferences, some are math-sci guiance … then makje agents.md lean with reference to rleevnate skills/processes … A. All to final homes at once"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10342",
+      "url": "https://github.com/litlfred/qou/pull/10342"
+    },
+    {
+      "kind": "file",
+      "ref": "#10342"
+    }
+  ],
+  "decidedAt": "2026-11-29",
+  "raisedAt": "2026-11-29",
+  "history": [
+    {
+      "at": "2026-11-29",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 166"
+    }
+  ],
+  "summary": "AGENTS.md is a lean index; its rules live in skills, processes and KG nodes, each in its final home",
+  "createdAt": "2026-11-29",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L166",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10342",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0199",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The χ = −6 chain starts from the finite Bring map, not from a compact Riemann surface; the smooth surface is a model of the map",
+  "decides": "The χ = −6 chain starts from the finite Bring map, not from a compact Riemann surface; the smooth surface is a model of the map",
+  "statement": "The χ = −6 chain starts from the finite Bring map, not from a compact Riemann surface; the smooth surface is a model of the map.",
+  "topics": [
+    "lean",
+    "beans",
+    "decision-cards",
+    "transcendental",
+    "rh",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L423",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L423",
+      "quote": "Start from the finite map … We also already have bring tesselations... … Formalize inl lean and link"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9769",
+      "url": "https://github.com/litlfred/qou/pull/9769"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-0nr6"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-gu23"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-qhcr"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-yslf"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-m3tr"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 423"
+    }
+  ],
+  "summary": "The χ = −6 chain starts from the finite Bring map, not from a compact Riemann surface; the smooth surface is a model of the map",
+  "createdAt": "2026-11-27",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L423",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9769",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

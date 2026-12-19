@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-24T16:52:20.270483+00:00",
-  "commitSha": "785333b50d803d0708d936e5bee95b6379259206",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-15T12:05:46.009140+00:00",
+  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
   "assertions": [
     {
       "name": "cosh_sinh_bridge_verified",
@@ -10,15 +10,15 @@
       "expected": true,
       "passed": true,
       "tolerance": 0,
-      "source": "[n]_q = sinh(n\u03bb)/sinh(\u03bb) verified to 1e-40 for n in {2,3,9,10}."
+      "source": "[n]_q = sinh(nλ)/sinh(λ) verified to 1e-40 for n in {2,3,9,10}."
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 3,
   "computation": "alpha-em-coulomb-channel-probe",
   "scriptFile": "alpha_em_coulomb_channel_probe.py",
-  "scriptHash": "13656f0a2c22",
-  "scriptCommitSha": "d27b00274555af33d374d2929cab883aa273ee9d",
+  "scriptHash": "210d9a49b8d2",
+  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "fe19077ea17b978d"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -41,7 +42,7 @@
     ],
     "reproduce": "python3 -u computations/probes/alpha_em_coulomb_channel_probe.py"
   },
-  "description": "Item 2 of PR #1708: tests whether the sinh (Coulomb) channel of prop:cosh-sinh-q-bridge, through Wedderburn, derives the \u03b1_em 2/(3\u03c0) shift and [2]_q/(8\u03c0)\u00b7(1\u2212h\u00b2\u03b1) self-energy. Confirms tree term + [2]_q numerator are Coulomb-channel; shift coeff and Schwinger factor are not independently derived.",
+  "description": "Item 2 of PR #1708: tests whether the sinh (Coulomb) channel of prop:cosh-sinh-q-bridge, through Wedderburn, derives the α_em 2/(3π) shift and [2]_q/(8π)·(1−h²α) self-energy. Confirms tree term + [2]_q numerator are Coulomb-channel; shift coeff and Schwinger factor are not independently derived.",
   "parameters": {
     "q_50dps": "1.1099785827513808075916690956107688798744991218736",
     "lambda_ln_q": "0.1043407203195195123159063"

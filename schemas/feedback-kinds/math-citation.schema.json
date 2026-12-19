@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/litlfred/qou/blob/main/schemas/feedback-kinds/math-citation.schema.json",
+  "title": "Pinpoint mathematical citation",
+  "description": "A published result bears on a block: it contradicts it, already proves it, or is missing. The record a `.github/ISSUE_TEMPLATE/math-citation.yml` issue is read into.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "block",
+    "source",
+    "location",
+    "bearing"
+  ],
+  "properties": {
+    "block": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The block's .md path or label (prefilled)."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Authors, title, venue, year, and DOI or arXiv id."
+    },
+    "location": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Theorem, lemma or equation number AND page."
+    },
+    "bearing": {
+      "type": "string",
+      "minLength": 1,
+      "description": "How it bears on the block: contradicts, already proves, or missing."
+    },
+    "content": {
+      "type": "string",
+      "description": "The document's slug (prefilled by the panel)."
+    },
+    "section": {
+      "type": "string",
+      "description": "The section's heading (prefilled)."
+    },
+    "url": {
+      "type": "string",
+      "description": "The block's address on the site (prefilled)."
+    }
+  },
+  "x-issue-form": ".github/ISSUE_TEMPLATE/math-citation.yml",
+  "x-issue-label": "evidence:citation"
+}

@@ -64,51 +64,61 @@ namespace QOU.QuarkState.YukawaTypeStrength
 open Matrix
 open QOU.QuarkState.YukawaStrandOrder
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
 
 /-- The inverse crossing `Ř⁻¹ = Ř − h·1`, `h = q − q⁻¹`. -/
-def RcInv (q : K) : Matrix (Fin 4) (Fin 4) K :=
-  !![q⁻¹, 0, 0, 0; 0, -(q - q⁻¹), 1, 0; 0, 1, 0, 0; 0, 0, 0, q⁻¹]
-
-local macro "mat4" : tactic =>
-  `(tactic| (ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply] <;> (try field_simp) <;> (try ring)))
+noncomputable def RcInv (q : K) : Matrix (Fin 4) (Fin 4) K :=
+  !![ri q, 0, 0, 0; 0, -(q - ri q), 1, 0; 0, 1, 0, 0; 0, 0, 0, ri q]
 
 theorem RcInv_eq (q : K) :
-    RcInv q = Rc q - (q - q⁻¹) • (1 : Matrix (Fin 4) (Fin 4) K) := by
+    RcInv q = Rc q - (q - ri q) • (1 : Matrix (Fin 4) (Fin 4) K) := by
   simp only [RcInv, Rc]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply]
 
-theorem Rc_mul_RcInv (q : K) (hq : q ≠ 0) : Rc q * RcInv q = 1 := by
-  simp only [Rc, RcInv]; mat4
+theorem Rc_mul_RcInv (q : K) (hq : IsUnit q) : Rc q * RcInv q = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  simp only [Rc, RcInv]
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply]
+  · linear_combination (1) * e
+  · linear_combination (1) * e
 
 /-! ## Candidate 1: cut-open amplitudes are framed invariants -/
 
 /-- **The twist.** Right pivotal partial trace (`K = diag(q, q⁻¹)`) of one crossing: `q²·1`. -/
-theorem ptrR_Rc_K (q : K) (hq : q ≠ 0) :
-    ptrR (Rc q) q q⁻¹ = (q ^ 2) • (1 : Matrix (Fin 2) (Fin 2) K) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [ptrR, Rc, Matrix.one_apply] <;> field_simp <;> ring
+theorem ptrR_Rc_K (q : K) (hq : IsUnit q) :
+    ptrR (Rc q) q (ri q) = (q ^ 2) • (1 : Matrix (Fin 2) (Fin 2) K) := by
+  have e := Ring.mul_inverse_cancel q hq
+  ext i j; fin_cases i <;> fin_cases j <;> simp [ptrR, Rc, Matrix.one_apply]
+  · ring
+  · ring
 
 /-- The inverse twist `q⁻²·1`. -/
-theorem ptrR_RcInv_K (q : K) (hq : q ≠ 0) :
-    ptrR (RcInv q) q q⁻¹ = (q⁻¹ ^ 2) • (1 : Matrix (Fin 2) (Fin 2) K) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [ptrR, RcInv, Matrix.one_apply] <;>
-    field_simp <;> ring
+theorem ptrR_RcInv_K (q : K) (hq : IsUnit q) :
+    ptrR (RcInv q) q (ri q) = (ri q ^ 2) • (1 : Matrix (Fin 2) (Fin 2) K) := by
+  have e := Ring.mul_inverse_cancel q hq
+  ext i j; fin_cases i <;> fin_cases j <;> simp [ptrR, RcInv, Matrix.one_apply]
+  · ring
+  · ring
 
 /-- **Framing dependence.** The unknot is the closure of the empty one-strand word (cut-open
 amplitude `1`) and of `σ₀` on two strands (amplitude `q²`). The two agree only if `q² = 1`. -/
-theorem cutOpen_unknot_framing (q : K) (hq : q ≠ 0) (hq1 : q ^ 2 ≠ 1) :
-    ptrR (Rc q) q q⁻¹ = (q ^ 2) • (1 : Matrix (Fin 2) (Fin 2) K) ∧
+theorem cutOpen_unknot_framing (q : K) (hq : IsUnit q) (hq1 : q ^ 2 ≠ 1) :
+    ptrR (Rc q) q (ri q) = (q ^ 2) • (1 : Matrix (Fin 2) (Fin 2) K) ∧
       (q ^ 2) • (1 : Matrix (Fin 2) (Fin 2) K) ≠ (1 : Matrix (Fin 2) (Fin 2) K) := by
   refine ⟨ptrR_Rc_K q hq, fun h => hq1 ?_⟩
   have := congrFun (congrFun h 0) 0
   simpa using this
 
 /-- **The Hopf link `σ₀²`:** cut-open amplitude `(q⁴ + 1)/q`, a scalar. -/
-theorem cutOpen_hopf (q : K) (hq : q ≠ 0) :
-    ptrR (Rc q * Rc q) q q⁻¹ = ((q ^ 4 + 1) / q) • (1 : Matrix (Fin 2) (Fin 2) K) := by
+theorem cutOpen_hopf (q : K) (hq : IsUnit q) :
+    ptrR (Rc q * Rc q) q (ri q) = ((q ^ 4 + 1) * ri q) • (1 : Matrix (Fin 2) (Fin 2) K) := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [ptrR, Rc, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply] <;>
-    field_simp <;> ring
+    simp [ptrR, Rc, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply]
+  · linear_combination (-q^3) * e
+  · linear_combination ((ri q) - q^3 - q) * e
 
 /-! ## Candidate 2: equal levels give equal strengths -/
 
@@ -121,33 +131,30 @@ theorem split_typeOnly_equal (y cPhi cConj : K) : split y y y y cPhi cConj = 0 :
 
 /-- With `Vol = 0` the volume–density formula gives `0`, which is not `m_e` when `m_e ≠ 0`. -/
 theorem volFormula_hopf_ne (me rho hbar : K) (hme : me ≠ 0) :
-    me * 0 * rho / hbar ^ 2 = 0 ∧ me * 0 * rho / hbar ^ 2 ≠ me := by
+    me * 0 * rho * ri (hbar ^ 2) = 0 ∧ me * 0 * rho * ri (hbar ^ 2) ≠ me := by
   refine ⟨by simp, ?_⟩
-  simp only [mul_zero, zero_mul, zero_div]
+  simp only [mul_zero, zero_mul]
   exact fun h => hme h.symm
 
 /-! ## Candidate 4: a scalar framing does not move the vev weights -/
 
 /-- **Scale invariance.** The right-line projector of `c·Ř` (eigenvalues `c q`, `−c q⁻¹`) is the
 projector of `Ř`. -/
-theorem PR_scale_invariant (q c : K) (hq : q ≠ 0) (hc : c ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    (c * q + c * q⁻¹)⁻¹ • ((c * q) • (1 : Matrix (Fin 4) (Fin 4) K) - c • Rc q) = PR q := by
-  have hq2 : q + q⁻¹ ≠ 0 := by
-    intro h; apply h2
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
-    rw [← this, h, mul_zero]
-  have e1 : c * q + c * q⁻¹ = c * (q + q⁻¹) := by ring
+theorem PR_scale_invariant (q c : K) (hq : IsUnit q) (hc : IsUnit c) (h2 : IsUnit (q ^ 2 + 1)) :
+    ri (c * q + c * ri q) • ((c * q) • (1 : Matrix (Fin 4) (Fin 4) K) - c • Rc q) = PR q := by
+  have e1 : c * q + c * ri q = c * (q + ri q) := by ring
   have e2 : (c * q) • (1 : Matrix (Fin 4) (Fin 4) K) - c • Rc q =
       c • (q • (1 : Matrix (Fin 4) (Fin 4) K) - Rc q) := by
     rw [smul_sub, smul_smul]
-  rw [e1, e2, smul_smul, mul_inv_rev, mul_assoc, inv_mul_cancel₀ hc, mul_one, PR]
+  rw [e1, e2, smul_smul, Ring.mul_inverse_rev, mul_assoc, Ring.inverse_mul_cancel c hc, mul_one,
+    PR]
 
 /-- **If** a multiplicity `N` sat on quark strands only (`y_q² = N y²`, `y_ℓ² = y²`), the
 matter-left split would be `−(N − 1)y²(q² − 1)/(q² + 1)`. Labelled consequence; no corpus object
 carries `N`. -/
-theorem split_colourMultiplicity (q yq y N : K) (hN : yq ^ 2 = N * y ^ 2) (h2 : q ^ 2 + 1 ≠ 0) :
-    splitML q yq yq y y = -((N - 1) * y ^ 2 * ((q ^ 2 - 1) / (q ^ 2 + 1))) := by
-  rw [split_typeOnly_matterLeft q yq y h2, hN]; ring
+theorem split_colourMultiplicity (q yq y N : K) (hN : yq ^ 2 = N * y ^ 2) :
+    splitML q yq yq y y = -((N - 1) * y ^ 2 * ((q ^ 2 - 1) * ri (q ^ 2 + 1))) := by
+  rw [split_typeOnly_matterLeft q yq y, hN]; ring
 
 /-! ## Candidate 5: threading the vev past a matter strand -/
 
@@ -163,7 +170,7 @@ theorem vev_cross_d_over (q : K) : Rc q *ᵥ e 3 = q • e 3 := by
   ext i; fin_cases i <;> simp [Rc, e, mulVec, dotProduct, Fin.sum_univ_four, Pi.single_apply]
 
 /-- Past a `d` strand, under: amplitude `q⁻¹`. -/
-theorem vev_cross_d_under (q : K) : RcInv q *ᵥ e 3 = q⁻¹ • e 3 := by
+theorem vev_cross_d_under (q : K) : RcInv q *ᵥ e 3 = ri q • e 3 := by
   ext i; fin_cases i <;> simp [RcInv, e, mulVec, dotProduct, Fin.sum_univ_four, Pi.single_apply]
 
 end QOU.QuarkState.YukawaTypeStrength

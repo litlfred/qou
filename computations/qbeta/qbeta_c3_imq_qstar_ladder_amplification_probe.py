@@ -53,17 +53,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
+
 from witness_base import WitnessBuilder  # noqa: E402
 from qbeta_utils import c3_target_at, substrate_ladder_quantities  # noqa: E402
 from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
 
-mp.mp.dps = 60
 ME = mp.mpf(str(C.M_E_MEV))
 QCOD = mp.mpf(str(C.Q_BETA_MEV))
 # Evaluate the transcendental inside an explicit high-precision context so the
 # result cannot silently truncate to a stale default dps (Gemini review).
-with mp.workdps(60):
+with mp.workdps(85):
     VOL41 = +(2 * mp.clsin(2, mp.pi / 3))
 
 
@@ -72,11 +74,12 @@ def S(q):
 
 
 def main() -> int:
+    set_compute_dps(85)
     print("=" * 78)
     print(" c₃ ε(q₀): q* to full precision + the 1/u³ ladder-amplification reframing")
     print("=" * 78)
 
-    qp, qm = q_at(60), q_muon_at(60)
+    qp, qm = q_at(85), q_muon_at(85)
     print("\n[0] reproduce anchors (c3_target_at deterministic):")
     # Reference values at the live pins. The muon target was +0.00968298 at the
     # CODATA-2018 muon pin; the CODATA-2022 pin (fca08de7d2) moves q_muon by
@@ -142,7 +145,7 @@ def main() -> int:
         "S_prime_qstar": mp.nstr(dS, 10), "u": mp.nstr(u, 12), "inv_u_cubed": mp.nstr(1 / u ** 3, 10),
         "smooth_prefactor": mp.nstr(prefactor, 8),
         "verdict": "dc3/dq is 1/u^3 ladder amplification of a smooth numerator zero, not a singularity"})
-    wb.add_data("precision_limit", {"dqstar_dQbeta": mp.nstr(dq_dQ, 8), "Q_BETA_MEV": str(C.Q_BETA_MEV),
+    wb.add_data("precision_limit", {"dqstar_dQbeta": mp.nstr(dq_dQ, 8), "Q_BETA_MEV": fmt_datum(QCOD, 11),
                                     "lever": "more precise neutron Q_beta sharpens q*; more anchors do not"})
     wb.add_data("decay_sector_determination", {
         "q_star_frac_muon_ward_pct": mp.nstr(frac * 100, 6),
@@ -152,13 +155,13 @@ def main() -> int:
                    "NOT the mass-sector statistical mean (which sits ~0% muon-ward = proton); "
                    "the mu-p tension becomes a mu-p-Q_beta three-way picture"})
     wb.add_assertion("hypersensitivity_is_ladder_1_over_u3_amplification",
-                     computed=prefactor, expected=2.37, tolerance=0.5,
+                     computed=fmt(prefactor), expected="2.37", tolerance="0.5",
                      source="S'(q*) = (smooth O(1) prefactor ~2.37) x 1/u^3; the dc3/dq swing is a 1/u^3 representation artifact, not a physical singularity")
     wb.add_assertion("anchors_reproduced_exactly",
-                     computed=1.0 if repro else 0.0, expected=1.0, tolerance=0.5,
+                     computed="1" if repro else "0", expected="1", tolerance="0.5",
                      source="S(proton)/S(muon) from c3_target_at match the committed anchor-blind witness")
     wb.add_assertion("qstar_is_decay_sector_not_mass_mean",
-                     computed=1.0 if decay_sector_independent else 0.0, expected=1.0, tolerance=0.5,
+                     computed="1" if decay_sector_independent else "0", expected="1", tolerance="0.5",
                      source="q* at 80% muon-ward != precision-weighted mass reconciliation ~0% (proton); q* is an independent decay-sector determination of q0")
     wb.save()
     print("\n  RESULT: q* full-precision; hypersensitivity = 1/u³ ladder artifact (smooth prefactor 2.37);")

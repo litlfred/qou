@@ -1,0 +1,90 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0584",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Every post that needs the user names the exact thread (link), PR, bean and action in a table; always link threads, and in merge/status tables add a Thread column (16:02Z)",
+  "decides": "Every post that needs the user names the exact thread (link), PR, bean and action in a table; always link threads, and in merge/status tables add a Thread column (16:02Z)",
+  "statement": "Every post that needs the user names the exact thread (link), PR, bean and action in a table; always link threads, and in merge/status tables add a Thread column (16:02Z). Never say \"you need to tap\" without a direct link (2026-12-05 14:13Z). \"Where are the cards/threads?\" is answered with ONE table of thread link + open question, after reading each thread's state (2026-12-05 14:14Z).",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L878",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L878"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`topics/report-format-link-threads.md`"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 878"
+    }
+  ],
+  "summary": "Every post that needs the user names the exact thread (link), PR, bean and action in a table; always link threads, and in merge/status tables add a Thread column (16:02Z)",
+  "createdAt": "2026-12-03",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L878",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

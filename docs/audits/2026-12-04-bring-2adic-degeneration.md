@@ -140,7 +140,7 @@ lean-direct (`lean` 4.24.0, no `lake`).
 `folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/BringTwoAdicVanishingPeriods.lean`
 (namespace `QOU.Archimedean.BringTwoAdicVanishingPeriods`).
 
-- `graphPeriodSum_two_adic`: under the same hypotheses, `graphPeriodSum Γ = vanishingPeriodSum 4`.
+- `graphCycleSum_two_adic (Core; formerly graphPeriodSum_two_adic)`: under the same hypotheses, `graphPeriodSum Γ = vanishingPeriodSum 4`.
 - `phi_equation_two_adic`: the Φ *equation* `channelCount · (1/‖graphPeriodSum Γ‖) = a₀` holds on
   the 2-adic dual graph. An equation, not the class `GermPeriodShare`. Caveat below.
 

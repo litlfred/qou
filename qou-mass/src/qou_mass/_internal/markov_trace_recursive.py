@@ -180,25 +180,15 @@ def main() -> int:
     print(f"  Memoised on basis elements; uses HeckeElement for braid + Hecke reductions.")
     print("=" * 96)
 
-    from q_parameter import Q_MP
+    from q_parameter import q_at
     from _precision import fmt, set_compute_dps
 
-    # Set the mpmath working precision to COMPUTE_DPS.  Without this call
+    # Set the mpmath working precision to >= 85 dps.  Without this call
     # mp.dps sits at its default 15 and EVERY mpf below is really a float64
     # widened on output -- the "mp.dps no-op" failure the precision gates
-    # exist to catch.  It was invisible while the only check was a 1e-3
-    # comparison; the exact closed forms above disagreed at digit 17 and
-    # the trailing digits came back dyadic, which is the signature.
-    set_compute_dps()
-
-    # Q_MP is an mpf carrying OUTPUT_DPS digits; float() would discard ~45
-    # of them.  The legacy `results` fields below stay float (they are on
-    # the raw-float64 baseline at 13 entries and draining them is a
-    # separate arc), but everything ASSERTED is kept in mpmath and
-    # serialized with _precision.fmt, so this producer adds zero new
-    # float64 to the witness.  Baselines drain, they do not grow.
-    q0_mp = Q_MP
-    q0 = float(q0_mp)
+    # exist to catch.
+    set_compute_dps(85)
+    q0_mp = q_at(85)
 
     # Expected values are CLOSED FORMS in z and h, evaluated from this
     # module's own z_sym -- not decimals.  The Markov axioms fix
@@ -251,7 +241,6 @@ def main() -> int:
             tr_M_sym = markov_trace_of_word(n, word)
             # Evaluated at the full-precision mpf q_0, not float(q_0).
             tr_M_mp = sp.lambdify(q, tr_M_sym, modules=["mpmath"])(q0_mp)
-            tr_M_at_q0 = float(tr_M_mp)
             mp_by_name[name] = tr_M_mp
             sym_str_short = (
                 str(tr_M_sym)[:60] + ("..." if len(str(tr_M_sym)) > 60 else "")
@@ -259,10 +248,10 @@ def main() -> int:
             ok = expected is None or abs(tr_M_mp - expected) < TOL
             tag = "✓" if ok else "✗"
             exp_str = mp.nstr(expected, 12) if expected is not None else "—"
-            print(f"  {name:<40} {n:>2} {tr_M_at_q0:>14.6f} {exp_str:>16} {tag} {ref}")
+            print(f"  {name:<40} {n:>2} {mp.nstr(tr_M_mp, 7):>14} {exp_str:>16} {tag} {ref}")
             if expected is not None:
                 # Serialized as strings via _precision.fmt: the drained
-                # convention (qou-t0rf), and what keeps these 3n fields off
+                # convention (qou-t0rf), and what keeps these fields off
                 # the raw-float64 baseline.
                 assertions.append({
                     "name": f"closed_form::{name}",
@@ -276,7 +265,7 @@ def main() -> int:
                 "name": name,
                 "n": n,
                 "word": word,
-                "tr_M_at_q0": tr_M_at_q0,
+                "tr_M_at_q0": fmt(tr_M_mp),
                 "tr_M_symbolic_short": sym_str_short,
                 "tr_M_symbolic_full": str(tr_M_sym),
                 "expected_at_q0": None if expected is None else fmt(expected),
@@ -375,6 +364,8 @@ def main() -> int:
             "prop:markov-trace-axiomatic-closed-form",
         ],
         "computedAt": datetime.now(timezone.utc).isoformat(),
+        "q0Anchor": "proton",
+        "q0Value": fmt(q0_mp),
         # Cache stats are runtime/ordering-dependent; printed to stdout
         # but deliberately omitted from the witness to avoid spurious
         # drift. Fresh runs reproduce identical mathematical content.

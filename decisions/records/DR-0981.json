@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0981",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "Record a quantum volume as a tested alternative in the muon relation",
+  "decides": "Should PR #13044 land: Record a quantum volume as a tested alternative in the muon relation?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13044",
+      "url": "https://github.com/litlfred/qou/pull/13044"
+    }
+  ],
+  "raisedAt": "2026-12-07T18:26:42Z",
+  "history": [
+    {
+      "at": "2026-12-07T18:26:42Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ],
+  "summary": "Record a quantum volume as a tested alternative in the muon relation",
+  "createdAt": "2026-12-07T18:26:42Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13044",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13044",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

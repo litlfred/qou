@@ -78,10 +78,13 @@ def _inputs(q=None, m_e=None):
     # CODATA table string `M_E_MEV_STR`, not via the float64 `C.M_E_MEV`.
     # An mpf argument is taken as-is (no str round-trip at ambient dps);
     # anything else (str / int / legacy float) still goes through str().
+    # An exact Fraction or an Arb ball also passes through as-is (bean qou-sdx10).
+    def _keep(x):
+        return isinstance(x, Fraction) or type(x).__name__ == "arb"
     q = mpf(C.Q_50_DIGIT_STR) if q is None else (
-        +q if isinstance(q, mpf) else q if isinstance(q, Fraction) else mpf(str(q)))
+        +q if isinstance(q, mpf) else q if _keep(q) else mpf(str(q)))
     m_e = mpf(C.M_E_MEV_STR) if m_e is None else (
-        +m_e if isinstance(m_e, mpf) else m_e if isinstance(m_e, Fraction) else mpf(str(m_e)))
+        +m_e if isinstance(m_e, mpf) else m_e if _keep(m_e) else mpf(str(m_e)))
     return q, m_e
 
 

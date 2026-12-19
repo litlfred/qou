@@ -63,9 +63,8 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
 /-- The size of an orbit of `σ`. -/
-noncomputable def orbitSize (σ : Perm α) (O : Quotient (SameCycle.setoid σ)) : ℕ := by
-  classical
-  exact #(univ.filter fun i : α => (⟦i⟧ : Quotient (SameCycle.setoid σ)) = O)
+def orbitSize (σ : Perm α) (O : Quotient (SameCycle.setoid σ)) : ℕ :=
+  #(univ.filter fun i : α => (⟦i⟧ : Quotient (SameCycle.setoid σ)) = O)
 
 /-- Invariant functions are exactly functions on the orbit set. -/
 def invariantEquivOrbit (σ : Perm α) (κ : Type*) :
@@ -77,13 +76,12 @@ def invariantEquivOrbit (σ : Perm α) (κ : Type*) :
 
 variable {R : Type*} [CommRing R]
 
-omit [DecidableEq α] [Fintype κ] [DecidableEq κ] in
+omit [Fintype κ] [DecidableEq κ] in
 /-- A weight assigned per tensor slot factors over the orbits: an invariant `f` is
 constant on each orbit, so its slot-weights collect into one power per orbit. -/
 theorem prod_weight_eq_prod_orbits (σ : Perm α) (w : κ → R)
     (f : {f : α → κ // ∀ x, f (σ x) = f x}) :
     (∏ i, w (f.1 i)) = ∏ O, w (invariantEquivOrbit σ κ f O) ^ orbitSize σ O := by
-  classical
   rw [← Finset.prod_fiberwise univ (fun i : α => (⟦i⟧ : Quotient (SameCycle.setoid σ)))
         (fun i => w (f.1 i))]
   refine Finset.prod_congr rfl fun O _ => ?_
@@ -105,18 +103,15 @@ undeformed count discards. -/
 theorem weighted_permutation_character (σ : Perm α) (w : κ → R) :
     (∑ f : {f : α → κ // ∀ x, f (σ x) = f x}, ∏ i, w (f.1 i))
       = ∏ O : Quotient (SameCycle.setoid σ), ∑ k : κ, w k ^ orbitSize σ O := by
-  classical
   rw [Fintype.prod_sum (fun O (k : κ) => w k ^ orbitSize σ O),
     ← Equiv.sum_comp (invariantEquivOrbit σ κ) (fun g => ∏ O, w (g O) ^ orbitSize σ O)]
   exact Finset.sum_congr rfl fun f _ => prod_weight_eq_prod_orbits σ w f
 
 /-! ### Consistency with the `q = 1` character, and the physical weight -/
 
-omit [DecidableEq α] in
 /-- **The orbits partition the slots.** Structural sanity: orbit sizes sum to `card α`. -/
 theorem sum_orbitSize (σ : Perm α) :
     (∑ O : Quotient (SameCycle.setoid σ), orbitSize σ O) = Fintype.card α := by
-  classical
   simp only [orbitSize]
   rw [← Finset.card_eq_sum_card_fiberwise
     (f := fun i : α => (⟦i⟧ : Quotient (SameCycle.setoid σ))) (fun i _ => mem_univ _)]
@@ -132,7 +127,6 @@ the same character with the orbit SIZES retained instead of discarded. -/
 theorem weighted_permutation_character_one (σ : Perm α) :
     (∏ O : Quotient (SameCycle.setoid σ), ∑ _k : κ, (1 : R) ^ orbitSize σ O)
       = (Fintype.card κ : R) ^ orbitCount σ := by
-  classical
   simp only [one_pow, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one]
   rw [Finset.prod_const, Finset.card_univ, card_quotient_sameCycle]
 

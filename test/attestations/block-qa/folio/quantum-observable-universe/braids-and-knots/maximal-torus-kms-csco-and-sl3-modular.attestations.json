@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/maximal-torus-kms-csco-and-sl3-modular",
+    "path": "folio/quantum-observable-universe/braids-and-knots/maximal-torus-kms-csco-and-sl3-modular"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bbfee74e5377",
+          "ts": "14745fff147e",
+          "lean": "d8a3e8f6d73d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ntable-monograph-wiring-w8",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-17T06:42:58.412Z",
+        "reviewed_sha": "fc19cf4337f42e11eb14f6aa2639ce7774a07ed4",
+        "notes": "Clause-by-clause equivalence verified against QOU/BraidsAndKnots/MaximalTorusWeightCompletenessAndSl3ModularN46.lean: Item 1 matches cayley_hamilton_sym2_clock_span_bound, universal_rank3_kms_clock_cubic_and_degree5_tensor_collapse, csco_process_times_clock_complete_iff_rank_two, vandermonde_kms_clock_triplet_det, gelfand_tsetlin_times_kms_clock_resolves_all_strands, and reeb_neutral_vector_on_fundamental_strand; Item 2 matches companionE_unimodular_inv_and_loop_trace, companionE_ev_surjective_and_snake_identities, companionE_two_strand_tl_hecke_and_chirality, companionE_three_strand_tl_and_yang_baxter, rank_three_fibonacci_recurrence, and companionModularM_spectrum_and_fixed_vector."
+      }
+    ]
+  }
+}

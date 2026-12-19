@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-15T20:11:10.236407+00:00",
-  "commitSha": "6898a93de88af7d81d0c34b80d3a9160e6ba9680",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T04:02:05.429858+00:00",
+  "commitSha": "ce6c222255fdf01bc8867548ca683336707748a0",
   "assertions": [
     {
       "name": "no registered q0 produces the published 4.23033920 — so it is a transcription error, not a pin difference",
@@ -48,27 +48,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 42,
+  "durationMs": 13,
   "computation": "the_gram_block_publishes_a_D_eigenvalue_no_pin_produces_probe",
   "scriptFile": "the_gram_block_publishes_a_D_eigenvalue_no_pin_produces_probe.py",
-  "scriptHash": "73230aa55e05",
-  "scriptCommitSha": "547b78208f6bb667ec8b3580f16390a74dbb9ce4",
+  "scriptHash": "46a318f15388",
+  "scriptCommitSha": "ce6c222255fdf01bc8867548ca683336707748a0",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "24ca776b0ad05497"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -83,7 +83,7 @@
       "q0": "1.1099785827513808075916690956107688798744991218736",
       "eigenvalues": [
         "-0.7527021132519654",
-        "-1.752319513770899e-41",
+        "-2.167386424266832e-41",
         "0.7527021132519654",
         "0.7527021132519654",
         "0.7527021132519654",
@@ -95,7 +95,7 @@
       "q0": "1.109978595642739046681795129380001752700065561029011556974045769999095",
       "eigenvalues": [
         "-0.7527021138491605",
-        "-2.127485555347363e-41",
+        "-6.561540891830149e-42",
         "0.7527021138491605",
         "0.7527021138491605",
         "0.7527021138491605",
@@ -107,7 +107,7 @@
       "q0": "1.1099785955541805752815940796095093779932822799587",
       "eigenvalues": [
         "-0.7527021138450581",
-        "-2.391581119318718e-40",
+        "-1.926317441223205e-40",
         "0.7527021138450581",
         "0.7527021138450581",
         "0.7527021138450581",
@@ -133,5 +133,6 @@
     "Says nothing about the signature reading; this block already settled that and withdrew its earlier indefinite/Lorentzian claim in 748ba9b1."
   ],
   "q0Anchor": "ambiguous",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "comparison by design: evaluates the published Gram D-eigenvalue at every registered pin (proton, live CODATA-2022 muon, retired CODATA-2018 muon) to show none of them produces it"
 }

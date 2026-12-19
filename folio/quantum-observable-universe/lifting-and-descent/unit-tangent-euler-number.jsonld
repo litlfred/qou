@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-unit-tangent-euler-number",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:unit-tangent-euler-number",
+  "kind": "lemma",
+  "title": "The Euler number of the tangent bundle of a closed oriented surface is its Euler characteristic",
+  "cites": [
+    "references/milnor-stasheff1974"
+  ],
+  "tags": [
+    "euler-class",
+    "euler-characteristic",
+    "unit-tangent-bundle",
+    "classical"
+  ],
+  "text": "unit-tangent-euler-number.md",
+  "provenance": "authored"
+}

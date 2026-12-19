@@ -30,7 +30,7 @@ export default conjecture({
     validation: "validated",
   },
   uses: [
-    "prop:wigner-coefficient-derivation",
+    "conj:wigner-coefficient-derivation",
     "prop:operator-selection-lp",
     "prop:wedderburn-weight-canonical",
   ],
@@ -43,6 +43,7 @@ export default conjecture({
     "derived-coefficient",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): formal-check names: \"(Lean `QOU.ParticleInteractions.y_0_eq_zero_of_radical`)\"" },
     { kind: "status", date: "2026-12-07", body: "Open conjecture; the work to prove, refute or narrow it is tracked by bean qou-3f2n." },
     { kind: "status", date: "2026-12-07", body: "Conjecture: the factorisation u*_lambda = C_lambda S_lambda, the independence of the scaling functions and the identification of each mass-formula coefficient with one dual are asserted, not derived. The usable proved part (the partition-indexed program and its dual) is the Evidence paragraph." },
     { kind: "caveat", date: "2026-11-29", body: "The lean.ref names the class MassCoefficientShadowPrice, which carries the coefficients $C_\\lambda$ as data; no declaration proves that each coefficient is the shadow price of the corresponding partition-indexed Frobenius positivity constraint." },

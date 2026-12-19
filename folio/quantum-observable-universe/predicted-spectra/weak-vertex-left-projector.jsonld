@@ -25,9 +25,10 @@
     "hecke-letter",
     "skein",
     "left-line",
-    "scope-a"
+    "conditional-identification"
   ],
-  "leanRef": "qou:QOU.QuarkState.WeakVertexLeftProjector.weakVertex_sub_letter",
+  "leanRef": "qou:QOU.QuarkState.WeakVertexLeftProjector.weak_vertex_left_projector",
   "text": "weak-vertex-left-projector.md",
+  "leanSource": "weak-vertex-left-projector.lean",
   "provenance": "authored"
 }

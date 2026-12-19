@@ -70,31 +70,26 @@ del _sys, _Path, _bridge
 
 import time
 
-import os  # noqa: E402
-os.environ.setdefault("QOU_COMPUTE_DPS", "65")
-os.environ.setdefault("QOU_OUTPUT_DPS", "50")
-
-from _precision import set_compute_dps  # noqa: E402
-set_compute_dps(65)
+from _precision import fmt, set_compute_dps  # noqa: E402
+set_compute_dps(85)
 import mpmath as mp  # noqa: E402
-mp.mp.dps = 65
+from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 
 
 # Cross-anchor q values (per falsify 569bedda1 + qbeta-c3-... probe).
 # validation: PINNED q-anchors used as a reference for the empirical-c_3
-# comparison below — canonical substrate constants live in
-# substrate/q_parameter.py; included as literals here only to keep the
-# cross-anchor harness self-contained. Not a CAL-4 input.
-_Q_PROTON_VALIDATION = mp.mpf("1.10997858275")
-_Q_MUON_VALIDATION   = mp.mpf("1.10997859555")
+# comparison below — canonical substrate constants imported from qou_substrate.
+# Not a CAL-4 input.
+_Q_PROTON_VALIDATION = q_at(85)
+_Q_MUON_VALIDATION   = q_muon_at(85)
 
 # validation: empirical c_3 readouts at each anchor — the OUTPUTS of the
 # production pipeline (falsify commit 569bedda1), included only as
 # comparison targets for the candidate complex-Habiro forms tested below.
 # Not a substrate input.
-_C3_PROTON_EMP_VALIDATION = __import__("qbeta.qbeta_utils",fromlist=["x"]).c3_proton_extracted(60)
+_C3_PROTON_EMP_VALIDATION = __import__("qbeta.qbeta_utils",fromlist=["x"]).c3_proton_extracted(85)
 from qbeta.qbeta_utils import c3_extracted_at_q  # noqa: E402
 _C3_MUON_EMP_VALIDATION   = c3_extracted_at_q(_Q_MUON_VALIDATION)
 
@@ -224,8 +219,8 @@ def main() -> int:
           f"{mp.nstr(C_p, 7):<14} {mp.nstr(C_m, 7):<14}")
     print(f"    dF/dq ≈ {float(dC):.3e}  (vs required 4.66e6)")
     results.append({"name": "C_log_q_neg_control",
-                    "dF_dq": float(dC),
-                    "too_rigid": float(abs(dC)) < 1e3})
+                    "dF_dq": fmt(dC),
+                    "too_rigid": bool(abs(dC) < 1000)})
 
     # ---- Candidate D: cyclotomic partial fractions ----
     D_p = candidate_D(_Q_PROTON_VALIDATION)
@@ -244,7 +239,7 @@ def main() -> int:
     results.append({"name": "D_cyclotomic_partial_fractions",
                     "value_q_p_real": mp.nstr(D_p_real, 25),
                     "value_q_p_imag": mp.nstr(D_p_imag, 25),
-                    "dF_dq": float(dD),
+                    "dF_dq": fmt(dD),
                     "im_vanishes_at_real_q": bool(mp.fabs(D_p_imag) < mp.mpf("1e-30"))})
 
     print()

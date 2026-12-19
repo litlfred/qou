@@ -8,7 +8,7 @@ $$
 
 At the scalar level the correspondence is a matter of definition: a [$q$-dilogarithm](#def:q-dilogarithm) datum is a choice of argument operations, an evaluation potential, and the requirement that the potential satisfy the five-term relation for them, so a potential satisfies the pentagon exactly when it is the evaluation map of such a datum. The content of the conjecture is the descent from the categorical pentagon to the scalar one. Together with the uniqueness of the level-2 primitive ([inhabitation of the $q$-dilogarithm structure](#prop:q-dilogarithm-exists)), it would make the pentagon axiom name $\mathrm{Li}_2^q$. The descent is the shuffle–associator identification of \cite{faddeev_kashaev1994}; the analytic five-term relation at $q \neq 1$ is a further open step.
 
-## Two guises of the one pentagon
+**Two guises of the one pentagon**
 
 The same Mac Lane coherence appears in two guises, which the conjecture identifies as one law:
 

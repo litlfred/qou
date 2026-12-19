@@ -40,18 +40,17 @@ noncomputable def U (P : ℝ[X]) (d : ℝ) (x : ℝ) : ℝ :=
 
 def N1 (x : ℝ) : ℝ := x ^ 12 + 2 * x ^ 8 - 4 * x ^ 6 + 6 * x ^ 4 - 2 * x ^ 2 + 3
 
+theorem U_eq (P : ℝ[X]) (d x : ℝ) (h : P.eval x ≠ 0) :
+    U P d x = (d * P.eval x - x * (derivative P).eval x) / P.eval x := by
+  rw [U, eq_div_iff h, sub_mul, div_mul_cancel₀ _ h]
+
 theorem U_mu_sub_U_e (x : ℝ) (h1 : Pe.eval x ≠ 0) (h2 : Pmu.eval x ≠ 0) :
     U Pmu 12 x - U Pe 6 x = 2 * (x ^ 2 + 1) ^ 2 * N1 x / (Pe.eval x * Pmu.eval x) := by
-  simp only [Pe, Pmu] at h1 h2 ⊢
-  simp only [U, N1, derivative_mul, derivative_add, derivative_sub, derivative_X_pow,
+  rw [U_eq _ _ _ h2, U_eq _ _ _ h1, div_sub_div _ _ h2 h1, div_eq_div_iff (mul_ne_zero h2 h1)
+    (mul_ne_zero h1 h2)]
+  simp only [Pe, Pmu, N1, derivative_mul, derivative_add, derivative_sub, derivative_X_pow,
     derivative_one, eval_mul, eval_add, eval_sub, eval_pow, eval_X, eval_one, eval_zero,
-    eval_natCast, map_natCast] at h1 h2 ⊢
-  obtain ⟨ha, hb⟩ := mul_ne_zero_iff.mp h1
-  obtain ⟨-, hc⟩ := mul_ne_zero_iff.mp h2
-  have hc' : 1 - x ^ 2 + x ^ 4 + x ^ 8 ≠ 0 := by convert hc using 1; ring
-  field_simp
-  ring_nf
-  field_simp
+    eval_natCast, map_natCast]
   ring
 
 
@@ -59,10 +58,6 @@ noncomputable def Ptau : ℝ[X] := (X ^ 2 + 1) * (X ^ 4 + 1) * (X ^ 8 - X ^ 2 + 
 
 def N2 (x : ℝ) : ℝ := x ^ 20 + 2 * x ^ 16 - 2 * x ^ 14 + 3 * x ^ 12 - 8 * x ^ 10 + 10 * x ^ 8
   - 6 * x ^ 6 + 9 * x ^ 4 - 6 * x ^ 2 + 3
-
-theorem U_eq (P : ℝ[X]) (d x : ℝ) (h : P.eval x ≠ 0) :
-    U P d x = (d * P.eval x - x * (derivative P).eval x) / P.eval x := by
-  rw [U, eq_div_iff h, sub_mul, div_mul_cancel₀ _ h]
 
 theorem U_tau_sub_U_mu (x : ℝ) (h1 : Pmu.eval x ≠ 0) (h2 : Ptau.eval x ≠ 0) :
     U Ptau 18 x - U Pmu 12 x = 2 * (x ^ 2 + 1) ^ 2 * N2 x / (Pmu.eval x * Ptau.eval x) := by

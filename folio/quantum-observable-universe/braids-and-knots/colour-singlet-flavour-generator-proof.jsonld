@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-colour-singlet-flavour-generator"
   ],
+  "leanRef": "qou:QOU.Braiding.JimboGl3Singlet.colour_singlet_flavour_generator",
   "text": "colour-singlet-flavour-generator-proof.md",
   "provenance": "authored"
 }

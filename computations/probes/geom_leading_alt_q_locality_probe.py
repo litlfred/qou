@@ -54,10 +54,11 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402 (codata sweep)
 del _sys, _Path, _bridge
 
-import json
 import subprocess
 import sys
 from pathlib import Path
@@ -65,10 +66,6 @@ from pathlib import Path
 import mpmath as mp
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from mpmath import mpf
-
-from _precision import set_compute_dps  # noqa: E402
-
-set_compute_dps()
 
 # CAL-1 from the registry, not re-typed: the literal here was
 # "0.510998950", CODATA truncated to 9 s.f. (canonical 0.51099895069).
@@ -172,9 +169,9 @@ def evaluate_variant(name: str, geom_leading_fn, description: str) -> dict:
     for delta in SWEEP_DELTAS:
         s = slope_ppm_per_q(geom_leading_fn, lambda_a, Q_0, delta)
         slopes.append({
-            "delta": float(delta),
-            "slope_ppm_per_q": float(s),
-            "abs_slope_ppm_per_q": float(abs(s)),
+            "delta": fmt_datum(delta, 1),
+            "slope_ppm_per_q": fmt(s),
+            "abs_slope_ppm_per_q": fmt(abs(s)),
             "pass_q_locality": bool(abs(s) < TOLERANCE_PPM_PER_Q),
         })
 
@@ -184,15 +181,15 @@ def evaluate_variant(name: str, geom_leading_fn, description: str) -> dict:
     return {
         "name": name,
         "description": description,
-        "geom_leading_at_q0": float(gl_q0),
-        "lw_target_at_q0": float(target_q0),
-        "lw_family_a_at_q0": float(lw_a_q0),
-        "gap_target_minus_family_a_ppm_at_q0": float(gap_ppm),
-        "m_p_pred_MeV_with_family_a_lw": float(m_p),
-        "relative_error_pct": float(rel_err * 100),
+        "geom_leading_at_q0": fmt(gl_q0),
+        "lw_target_at_q0": fmt(target_q0),
+        "lw_family_a_at_q0": fmt(lw_a_q0),
+        "gap_target_minus_family_a_ppm_at_q0": fmt(gap_ppm),
+        "m_p_pred_MeV_with_family_a_lw": fmt(m_p),
+        "relative_error_pct": fmt(rel_err * 100),
         "slopes": slopes,
         "all_pass_q_locality": all_pass,
-        "max_abs_slope_ppm_per_q": float(max_abs_slope),
+        "max_abs_slope_ppm_per_q": fmt(max_abs_slope),
     }
 
 
@@ -225,12 +222,12 @@ def main() -> None:
         results.append(r)
         verdict = "PASS" if r["all_pass_q_locality"] else "FAIL"
         print(f"\n{name:<35} | {desc}")
-        print(f"  Geom_leading(q_0) = {r['geom_leading_at_q0']:.4f}")
-        print(f"  LW_target(q_0)    = {r['lw_target_at_q0']:.6f}")
-        print(f"  gap (target − A)  = {r['gap_target_minus_family_a_ppm_at_q0']:+.1f} ppm")
-        print(f"  m_p_pred          = {r['m_p_pred_MeV_with_family_a_lw']:.4f} MeV "
-              f"({r['relative_error_pct']:+.3f}%)")
-        print(f"  max|slope|        = {r['max_abs_slope_ppm_per_q']:+.3e} ppm/q  [{verdict}]")
+        print(f"  Geom_leading(q_0) = {float(mpf(r['geom_leading_at_q0'])):.4f}")
+        print(f"  LW_target(q_0)    = {float(mpf(r['lw_target_at_q0'])):.6f}")
+        print(f"  gap (target − A)  = {float(mpf(r['gap_target_minus_family_a_ppm_at_q0'])):+.1f} ppm")
+        print(f"  m_p_pred          = {float(mpf(r['m_p_pred_MeV_with_family_a_lw'])):.4f} MeV "
+              f"({float(mpf(r['relative_error_pct'])):+.3f}%)")
+        print(f"  max|slope|        = {float(mpf(r['max_abs_slope_ppm_per_q'])):+.3e} ppm/q  [{verdict}]")
 
     print("\n" + "=" * 60)
     print("VERDICT SUMMARY")
@@ -239,7 +236,7 @@ def main() -> None:
     print("-" * 64)
     for r in results:
         verdict = "PASS ✓" if r["all_pass_q_locality"] else "FAIL"
-        print(f"{r['name']:<35} {r['max_abs_slope_ppm_per_q']:>+15.3e} {verdict:>12}")
+        print(f"{r['name']:<35} {float(mpf(r['max_abs_slope_ppm_per_q'])):>+15.3e} {verdict:>12}")
 
     pass_variants = [r["name"] for r in results if r["all_pass_q_locality"]]
     print(f"\nVariants passing q-locality: {len(pass_variants)} of {len(results)}")
@@ -264,12 +261,12 @@ def main() -> None:
         ),
         "parameters": {
             "precision": "mpfr",
-            "dps": 50,
-            "Q_0": str(Q_0),
-            "M_E_MEV": str(M_E_MEV),
-            "M_P_CODATA_MEV": str(M_P_CODATA_MEV),
-            "tolerance_ppm_per_q": float(TOLERANCE_PPM_PER_Q),
-            "sweep_deltas": [float(d) for d in SWEEP_DELTAS],
+            "dps": 85,
+            "Q_0": fmt(Q_0),
+            "M_E_MEV": fmt_datum(M_E_MEV, 11),
+            "M_P_CODATA_MEV": fmt_datum(M_P_CODATA_MEV, 11),
+            "tolerance_ppm_per_q": "1e5",
+            "sweep_deltas": [fmt_datum(d, 1) for d in SWEEP_DELTAS],
         },
         "variants": results,
         "summary": {
@@ -316,10 +313,11 @@ def main() -> None:
         _d = _os.path.dirname(_d)
     _sys.path.insert(0, _os.path.join(_d, "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out_path.write_text(json.dumps(witness, indent=2, sort_keys=True) + "\n")
-    print(f"\nWitness: {out_path.relative_to(Path.cwd())}")
+    _atomic_write_json(out_path, witness, indent=2)
+    print(f"\nWitness: {out_path}")
 
 
 if __name__ == "__main__":

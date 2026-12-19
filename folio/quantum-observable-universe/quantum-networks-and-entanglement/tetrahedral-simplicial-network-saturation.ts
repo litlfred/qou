@@ -31,6 +31,7 @@ export default proposition({
     "wigner-su4",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): an input with no Lean" },
     {
       kind: "status",
       date: "2026-12-01",

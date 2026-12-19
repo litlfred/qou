@@ -1,0 +1,111 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0169",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "q-NS work uses only what is formalized in QOU; no OpenAI-announced Navier–Stokes work",
+  "decides": "q-NS work uses only what is formalized in QOU; no OpenAI-announced Navier–Stokes work",
+  "statement": "q-NS work uses only what is formalized in QOU; no OpenAI-announced Navier–Stokes work.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, re-scope both",
+      "chosen": true
+    },
+    {
+      "label": "Yes, small PR",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L195",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L195",
+      "quote": "i dont wnat to make use of any of the openAI announced work on NS. keep it only what is fomalized in QOU. … Yes, re-scope both … Yes, small PR"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-m535"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ocof"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-innq"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"q-NS classical resolution gaps\"; beans `qou-m535`, `qou-ocof`, `qou-innq`"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 195"
+    }
+  ],
+  "summary": "q-NS work uses only what is formalized in QOU; no OpenAI-announced Navier–Stokes work",
+  "createdAt": "2026-11-27",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L195",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

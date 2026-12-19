@@ -33,7 +33,7 @@ namespace QOU.Brings.GlobalSymmetrizer
 open Matrix QOU.SchurWeyl QOU.SchurWeyl.Seminormal QOU.SchurWeyl.TableauCells
 open QOU.Mathlib (StandardYoungTableau)
 
-variable {μ : YoungDiagram} {K : Type*} [Field K] (q : K)
+variable {μ : YoungDiagram} {K : Type*} [CommRing K] (q : K)
 
 /-- The pair weight: the off-diagonal factor at negative distance, kept away from `d = −1`. -/
 noncomputable def phi (d : ℤ) : K :=

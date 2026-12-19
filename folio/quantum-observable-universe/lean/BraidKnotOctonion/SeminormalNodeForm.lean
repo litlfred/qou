@@ -55,7 +55,7 @@ theorem seminormalParam_node_form (q : K) (hq : q ≠ 0) (xa xb : K) (hxb : xb �
   have hxa' : xa ≠ 0 := fun hz => hxa (by rw [hz]; ring)
   have hinv : (((q ^ 2 : K)) ^ d)⁻¹ = xb / (q ^ 2 * xa) := by
     rw [eq_div_iff hxa, ← hd, inv_mul_cancel_left₀ hzp]
-  rw [Seminormal.seminormalParam, hneg, hinv,
+  rw [Seminormal.seminormalParam_eq_div, hneg, hinv,
     show (1 : K) - xb / (q ^ 2 * xa) = (q ^ 2 * xa - xb) / (q ^ 2 * xa) from by field_simp,
     div_div_eq_mul_div]
 

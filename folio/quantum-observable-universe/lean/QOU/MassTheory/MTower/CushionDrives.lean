@@ -92,8 +92,9 @@ theorem sherman_morrison_solves {M : Matrix n n ℝ} (hM : M.PosDef) (e g : n �
   ext i
   simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
   change e i - y * a / (1 + y * b) * g i + y * ((a - y * a / (1 + y * b) * b) * g i) = e i
-  field_simp
-  ring
+  have ed := mul_inv_cancel₀ hden
+  simp only [div_eq_mul_inv]
+  linear_combination (-y * a * g i) * ed
 
 /-- **Sherman–Morrison form of the cushion resistance.** -/
 theorem sherman_morrison_R {M : Matrix n n ℝ} (hM : M.PosDef) (e g : n → ℝ) {y : ℝ}
@@ -134,7 +135,9 @@ theorem cauchy_schwarz_inv {M : Matrix n n ℝ} (hM : M.PosDef) (e g : n → ℝ
   rcases hC.lt_or_eq with hCp | hC0
   · have := key (B / Cg)
     have e1 : A - 2 * (B / Cg) * B + (B / Cg) ^ 2 * Cg = A - B ^ 2 / Cg := by
-      field_simp; ring
+      have eC := mul_inv_cancel₀ hCp.ne'
+      simp only [div_eq_mul_inv]
+      linear_combination B ^ 2 * Cg⁻¹ * eC
     rw [e1, sub_nonneg, div_le_iff₀ hCp] at this
     linarith
   · have hB : B = 0 := by
@@ -142,7 +145,9 @@ theorem cauchy_schwarz_inv {M : Matrix n n ℝ} (hM : M.PosDef) (e g : n → ℝ
       have := key ((A + 1) / (2 * B))
       rw [← hC0] at this
       have e1 : A - 2 * ((A + 1) / (2 * B)) * B + ((A + 1) / (2 * B)) ^ 2 * 0 = -1 := by
-        field_simp; ring
+        have eB := mul_inv_cancel₀ hB
+        simp only [div_eq_mul_inv, mul_inv]
+        linear_combination -(A + 1) * eB
       linarith
     rw [hB, ← hC0]; simp
 
@@ -165,10 +170,14 @@ theorem voltage_ratio_scalar (R0 α β c A : ℝ) (hR0 : 0 < R0) (hα : 0 ≤ α
     nlinarith
   have kA : R0 + (A - 1) * (R0 - A * c * α / (1 + A * c * β)) =
       A * (R0 * (1 + A * c * β) - (A - 1) * c * α) / (1 + A * c * β) := by
-    field_simp; ring
+    have e1 := mul_inv_cancel₀ h1.ne'
+    simp only [div_eq_mul_inv]
+    linear_combination -A * R0 * e1
   have k2 : R0 + (R0 - 2 * c * α / (1 + 2 * c * β)) =
       2 * (R0 * (1 + 2 * c * β) - c * α) / (1 + 2 * c * β) := by
-    field_simp; ring
+    have e2 := mul_inv_cancel₀ h2.ne'
+    simp only [div_eq_mul_inv]
+    linear_combination -2 * R0 * e2
   have eA : A / (R0 + (A - 1) * (R0 - A * c * α / (1 + A * c * β))) - 1 / R0 =
       (A - 1) * c * α / (R0 * (R0 * (1 + A * c * β) - (A - 1) * c * α)) := by
     rw [kA, div_div_eq_mul_div, div_sub_div _ _ (mul_ne_zero hA0.ne' DA.ne') hR0.ne',

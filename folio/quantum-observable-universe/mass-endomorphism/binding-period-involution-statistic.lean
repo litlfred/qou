@@ -2,6 +2,7 @@ import Mathlib.Algebra.Group.Basic
 import Mathlib.Algebra.Ring.Units
 import Mathlib.Data.Multiset.Basic
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 import MathlibExt.SchenstedInsertion
 
 /-!
@@ -17,22 +18,25 @@ where `λ(w)` is the RSK shape of the involution `w`, `maj` the major index and
 `content(λ) = Σ_{(i,j)∈λ} (j − i)`. LaTeX label:
 `prop:binding-period-involution-statistic`.
 
-## Lean structure — machine-checked instances, cited general proof
+## Lean structure — machine-checked instances `n = 3, 4, 5`
 
 The statistic side is **fully computable** here: words, involution filter,
 major index, RSK shape via the Schensted brick (`QOU.Mathlib.Schensted
 .insertWord`), and content of a shape. The exponent multisets are decided by
-the kernel (`statExponents_three/_four`), and the proposition's identity is
-then proved **sorry-free** for `n = 3` and `n = 4` against the explicitly
-expanded balanced side (`binding_period_involution_statistic_three/_four`).
+the kernel (`statExponents_three/_four/_five`). The balanced side is checked from
+the hook-length formula without fractions: for every `λ ⊢ n` the Laurent
+polynomial `d_λ` satisfies `d_λ · ∏_c [h(c)] = [1]⋯[n]`
+(`balanced_hook_dims_three/_four/_five`, by `linear_combination` against the unit
+relation `q⁻¹ q = 1`), and the `d_λ` sum to the expanded balanced side. The
+identity is then proved for `n = 3, 4, 5`
+(`binding_period_involution_statistic_three/_four/_five`), and everything is
+bundled in `binding_period_involution_statistic`
+(`prop:binding-period-involution-statistic-small-n`).
 
-The general-`n` statement composes three classical results — Stanley's
-q-hook-maj formula, RSK/Schützenberger descent preservation on involutions,
-and the balanced-convention twist `dim_q^bal(λ) = q^{content(λ)−n(n−1)/2}
-·f̃^λ(q²)` — and its narrative proof lives in the proof block; it is NOT
-restated here as a Lean declaration because the balanced side requires
-partition/hook machinery not yet formalized (no `sorry` masquerading as a
-general theorem; the decided instances are exactly what is machine-checked).
+NOT proved here: the identity for general `n`
+(`prop:binding-period-involution-statistic`, cited to Stanley's q-hook-length
+formula and RSK on involutions; formalisation tracked in bean qou-gdvu), and the
+degree / `H_min` statements of `rem:binding-period-involution-statistic-degree`.
 Exact symbolic verification to `n = 8` (764 involutions):
 `computations/lever1_kernel_maj_involution_identification.py`; the transfer
 operator built on this statistic:
@@ -200,6 +204,130 @@ theorem statExponents_card :
     Multiset.card (statExponents 3) = 4 ∧ Multiset.card (statExponents 4) = 10 := by
   rw [statExponents_three, statExponents_four]
   constructor <;> rfl
+
+/-- **Balanced hook-length dimensions at `n = 3`.** For each partition `λ ⊢ 3` the Laurent
+polynomial `d_λ` satisfies `d_λ · ∏_{c ∈ λ} [h(c)] = [1][2]⋯[3]` (balanced integers
+`[k] = q^{k-1} + q^{k-3} + ⋯ + q^{-(k-1)}`, factors `[1] = 1` omitted), and the `d_λ` sum to the
+balanced side of `binding_period_involution_statistic_three`. -/
+theorem balanced_hook_dims_three (q : Rˣ) :
+  (    -- λ = (3,), hooks [3, 2, 1]
+    (1) * ((1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + (q : R)))
+      = (((q⁻¹ : Rˣ) : R) + (q : R)) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2)) ∧
+  (    -- λ = (2, 1), hooks [3, 1, 1]
+    (((q⁻¹ : Rˣ) : R) + (q : R)) * ((1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2))
+      = (((q⁻¹ : Rˣ) : R) + (q : R)) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2)) ∧
+  (    -- λ = (1, 1, 1), hooks [3, 2, 1]
+    (1) * ((1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + (q : R)))
+      = (((q⁻¹ : Rˣ) : R) + (q : R)) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2)) ∧
+  (2 + (q : R) + ((q⁻¹ : Rˣ) : R)
+      = (1) + (((q⁻¹ : Rˣ) : R) + (q : R)) + (1)) := by
+  have hu : ((q⁻¹ : Rˣ) : R) * (q : R) = 1 := inv_mul_val q
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · ring
+  · ring
+  · ring
+  · ring
+
+/-- **Balanced hook-length dimensions at `n = 4`.** For each partition `λ ⊢ 4` the Laurent
+polynomial `d_λ` satisfies `d_λ · ∏_{c ∈ λ} [h(c)] = [1][2]⋯[4]` (balanced integers
+`[k] = q^{k-1} + q^{k-3} + ⋯ + q^{-(k-1)}`, factors `[1] = 1` omitted), and the `d_λ` sum to the
+balanced side of `binding_period_involution_statistic_four`. -/
+theorem balanced_hook_dims_four (q : Rˣ) :
+  (    -- λ = (4,), hooks [4, 3, 2, 1]
+    (1) * ((((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + (q : R)))
+      = (((q⁻¹ : Rˣ) : R) + (q : R)) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3)) ∧
+  (    -- λ = (3, 1), hooks [4, 2, 1, 1]
+    (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * ((((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3) * (((q⁻¹ : Rˣ) : R) + (q : R)))
+      = (((q⁻¹ : Rˣ) : R) + (q : R)) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3)) ∧
+  (    -- λ = (2, 2), hooks [3, 2, 2, 1]
+    (((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * ((1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + (q : R)) * (((q⁻¹ : Rˣ) : R) + (q : R)))
+      = (((q⁻¹ : Rˣ) : R) + (q : R)) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3)) ∧
+  (    -- λ = (2, 1, 1), hooks [4, 2, 1, 1]
+    (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * ((((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3) * (((q⁻¹ : Rˣ) : R) + (q : R)))
+      = (((q⁻¹ : Rˣ) : R) + (q : R)) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3)) ∧
+  (    -- λ = (1, 1, 1, 1), hooks [4, 3, 2, 1]
+    (1) * ((((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + (q : R)))
+      = (((q⁻¹ : Rˣ) : R) + (q : R)) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3)) ∧
+  (4 + 3 * (q : R) ^ 2 + 3 * ((q⁻¹ : Rˣ) : R) ^ 2
+      = (1) + (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) + (((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) + (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) + (1)) := by
+  have hu : ((q⁻¹ : Rˣ) : R) * (q : R) = 1 := inv_mul_val q
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · ring
+  · ring
+  · linear_combination ((((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 4 + 2 * (q : R) * ((q⁻¹ : Rˣ) : R) + 2 * (q : R) * ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) ^ 2 + 2 * (q : R) ^ 2 * ((q⁻¹ : Rˣ) : R) ^ 2 + 2 * (q : R) ^ 3 * ((q⁻¹ : Rˣ) : R) + (q : R) ^ 4)) * hu
+  · ring
+  · ring
+  · ring
+
+set_option maxHeartbeats 1000000 in
+/-- **Balanced hook-length dimensions at `n = 5`.** For each partition `λ ⊢ 5` the Laurent
+polynomial `d_λ` satisfies `d_λ · ∏_{c ∈ λ} [h(c)] = [1][2]⋯[5]` (balanced integers
+`[k] = q^{k-1} + q^{k-3} + ⋯ + q^{-(k-1)}`, factors `[1] = 1` omitted), and the `d_λ` sum to the
+balanced side of `binding_period_involution_statistic_five`. -/
+theorem balanced_hook_dims_five (q : Rˣ) :
+  (    -- λ = (5,), hooks [5, 4, 3, 2, 1]
+    (1) * ((1 + ((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 4 + (q : R) ^ 2 + (q : R) ^ 4) * (((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + (q : R)))
+      = (((q⁻¹ : Rˣ) : R) + (q : R)) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 4 + (q : R) ^ 2 + (q : R) ^ 4)) ∧
+  (    -- λ = (4, 1), hooks [5, 3, 2, 1, 1]
+    (((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3) * ((1 + ((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 4 + (q : R) ^ 2 + (q : R) ^ 4) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + (q : R)))
+      = (((q⁻¹ : Rˣ) : R) + (q : R)) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 4 + (q : R) ^ 2 + (q : R) ^ 4)) ∧
+  (    -- λ = (3, 2), hooks [4, 3, 2, 1, 1]
+    (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 4 + (q : R) ^ 2 + (q : R) ^ 4) * ((((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + (q : R)))
+      = (((q⁻¹ : Rˣ) : R) + (q : R)) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 4 + (q : R) ^ 2 + (q : R) ^ 4)) ∧
+  (    -- λ = (3, 1, 1), hooks [5, 2, 2, 1, 1]
+    (2 + ((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 4 + (q : R) ^ 2 + (q : R) ^ 4) * ((1 + ((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 4 + (q : R) ^ 2 + (q : R) ^ 4) * (((q⁻¹ : Rˣ) : R) + (q : R)) * (((q⁻¹ : Rˣ) : R) + (q : R)))
+      = (((q⁻¹ : Rˣ) : R) + (q : R)) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 4 + (q : R) ^ 2 + (q : R) ^ 4)) ∧
+  (    -- λ = (2, 2, 1), hooks [4, 3, 2, 1, 1]
+    (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 4 + (q : R) ^ 2 + (q : R) ^ 4) * ((((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3) * (((q⁻¹ : Rˣ) : R) + (q : R)) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2))
+      = (((q⁻¹ : Rˣ) : R) + (q : R)) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 4 + (q : R) ^ 2 + (q : R) ^ 4)) ∧
+  (    -- λ = (2, 1, 1, 1), hooks [5, 3, 2, 1, 1]
+    (((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3) * ((1 + ((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 4 + (q : R) ^ 2 + (q : R) ^ 4) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + (q : R)))
+      = (((q⁻¹ : Rˣ) : R) + (q : R)) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 4 + (q : R) ^ 2 + (q : R) ^ 4)) ∧
+  (    -- λ = (1, 1, 1, 1, 1), hooks [5, 4, 3, 2, 1]
+    (1) * ((1 + ((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 4 + (q : R) ^ 2 + (q : R) ^ 4) * (((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + (q : R)))
+      = (((q⁻¹ : Rˣ) : R) + (q : R)) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 2) * (((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3) * (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 4 + (q : R) ^ 2 + (q : R) ^ 4)) ∧
+  (6 + 2 * (q : R) + 2 * ((q⁻¹ : Rˣ) : R) + 3 * (q : R) ^ 2
+        + 3 * ((q⁻¹ : Rˣ) : R) ^ 2 + 2 * (q : R) ^ 3 + 2 * ((q⁻¹ : Rˣ) : R) ^ 3
+        + 3 * (q : R) ^ 4 + 3 * ((q⁻¹ : Rˣ) : R) ^ 4
+      = (1) + (((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3) + (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 4 + (q : R) ^ 2 + (q : R) ^ 4) + (2 + ((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 4 + (q : R) ^ 2 + (q : R) ^ 4) + (1 + ((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 4 + (q : R) ^ 2 + (q : R) ^ 4) + (((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 + (q : R) + (q : R) ^ 3) + (1)) := by
+  have hu : ((q⁻¹ : Rˣ) : R) * (q : R) = 1 := inv_mul_val q
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · ring
+  · ring
+  · ring
+  · linear_combination ((-1 * ((q⁻¹ : Rˣ) : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 8 + -2 * (q : R) * ((q⁻¹ : Rˣ) : R) + -2 * (q : R) * ((q⁻¹ : Rˣ) : R) ^ 3 + -2 * (q : R) * ((q⁻¹ : Rˣ) : R) ^ 5 + -1 * (q : R) ^ 2 + -4 * (q : R) ^ 2 * ((q⁻¹ : Rˣ) : R) ^ 2 + -2 * (q : R) ^ 2 * ((q⁻¹ : Rˣ) : R) ^ 4 + -2 * (q : R) ^ 2 * ((q⁻¹ : Rˣ) : R) ^ 6 + -2 * (q : R) ^ 3 * ((q⁻¹ : Rˣ) : R) + -2 * (q : R) ^ 4 * ((q⁻¹ : Rˣ) : R) ^ 2 + 2 * (q : R) ^ 4 * ((q⁻¹ : Rˣ) : R) ^ 4 + -2 * (q : R) ^ 5 * ((q⁻¹ : Rˣ) : R) + -2 * (q : R) ^ 6 * ((q⁻¹ : Rˣ) : R) ^ 2 + (q : R) ^ 8)) * hu
+  · ring
+  · ring
+  · ring
+  · ring
+
+/-- The 26 involutions of `S₅`: `I(5) = 26`. -/
+theorem statExponents_card_five : Multiset.card (statExponents 5) = 26 := by
+  rw [statExponents_five]; rfl
+
+/-- **`prop:binding-period-involution-statistic-small-n`, bundled.** Over any commutative ring
+`R` and any unit `q`, the balanced dimension sum times `q^{n(n-1)/2}` equals the involution
+statistic sum `Σ_{w ∈ Inv(Sₙ)} q^{2 maj(w) + content(λ(w))}` for `n = 3, 4, 5`, and the
+statistic side has `I(3) = 4`, `I(4) = 10`, `I(5) = 26` terms. The balanced side is written
+out from the hook-length formula on the partitions of `n`; the statistic side is computed
+from words by the Schensted insertion. -/
+theorem binding_period_involution_statistic (q : Rˣ) :
+    type_of% (balanced_hook_dims_three q) ∧ type_of% (balanced_hook_dims_four q) ∧
+    type_of% (balanced_hook_dims_five q) ∧
+    ((2 + (q : R) + ((q⁻¹ : Rˣ) : R)) * (q : R) ^ 3
+        = ((statExponents 3).map (fun e => ((q ^ e : Rˣ) : R))).sum) ∧
+    ((4 + 3 * (q : R) ^ 2 + 3 * ((q⁻¹ : Rˣ) : R) ^ 2) * (q : R) ^ 6
+        = ((statExponents 4).map (fun e => ((q ^ e : Rˣ) : R))).sum) ∧
+    ((6 + 2 * (q : R) + 2 * ((q⁻¹ : Rˣ) : R) + 3 * (q : R) ^ 2
+        + 3 * ((q⁻¹ : Rˣ) : R) ^ 2 + 2 * (q : R) ^ 3 + 2 * ((q⁻¹ : Rˣ) : R) ^ 3
+        + 3 * (q : R) ^ 4 + 3 * ((q⁻¹ : Rˣ) : R) ^ 4) * (q : R) ^ 10
+        = ((statExponents 5).map (fun e => ((q ^ e : Rˣ) : R))).sum) ∧
+    Multiset.card (statExponents 3) = 4 ∧ Multiset.card (statExponents 4) = 10 ∧
+    Multiset.card (statExponents 5) = 26 :=
+  ⟨balanced_hook_dims_three q, balanced_hook_dims_four q, balanced_hook_dims_five q,
+    binding_period_involution_statistic_three q, binding_period_involution_statistic_four q,
+    binding_period_involution_statistic_five q, statExponents_card.1, statExponents_card.2,
+    statExponents_card_five⟩
 
 end LaurentInstances
 

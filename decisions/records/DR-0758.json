@@ -1,0 +1,124 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0758",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Every result block is complete and consistent, or says why not: (a) narrative statement, narrative proof and a Lean proof that agree; or (b) a conjecture with tracking beans; or…",
+  "decides": "Which results-completeness check should I build?",
+  "statement": "Every result block is complete and consistent, or says why not: (a) narrative statement, narrative proof and a Lean proof that agree; or (b) a conjecture with tracking beans; or (c) a citation to the external paper that proves it. Checked at authoring, PR review and post-publication QA as a drain-only ratchet (only new violations block), not a hard gate on the backlog.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "paper",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Three-way check plus agreement ratchet",
+      "chosen": true
+    },
+    {
+      "label": "Three-way check only",
+      "chosen": false
+    },
+    {
+      "label": "Agent agreement review on each PR",
+      "chosen": false
+    },
+    {
+      "label": "Change nothing",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L66",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L66",
+      "quote": "we need to start putting in a commit check that a results schema has all of the narrative statement, the narrative proof and a lean proof and that they are consistent … It can't be an explicit gate because we might not have approved, but in that case, there should be proper stories and it should be stated as a conjecture or there should be a citation to an external paper … This is for offering, review/post publication QA … Three-way check plus agreement ratchet"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13032",
+      "url": "https://github.com/litlfred/qou/pull/13032"
+    },
+    {
+      "kind": "file",
+      "ref": "skill `result-completeness`; `req-result-completeness`; `scripts/result-completeness-ratchet.py`; issue #13032"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 66"
+    }
+  ],
+  "summary": "Every result block is complete and consistent, or says why not: (a) narrative statement, narrative proof and a Lean proof that agree; or (b) a conjecture with tracking beans; or…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L66",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13032",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

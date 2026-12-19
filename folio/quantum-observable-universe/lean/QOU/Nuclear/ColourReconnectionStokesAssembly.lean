@@ -473,20 +473,20 @@ variable {K : Type*} [Field K]
 abbrev T6 (K : Type*) := Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → K
 
 /-- Factorized `6q` two-nucleon `U_q(𝔰𝔩₃)` colour-singlet state `|Ψ₁₁(q)⟩ = ε_q ⊗ ε_q`. -/
-def eps6 (q : K) : T6 K :=
+noncomputable def eps6 (q : K) : T6 K :=
   fun a b c d e f => eps q a b c * eps q d e f
 
 /-- Inter-nucleon Jimbo braiding `Ř_{2,3}(q)` exchanging quark `2` (last quark of nucleon `0`)
 and quark `3` (first quark of nucleon `1`) on `(K³)^{⊗ 6}`. -/
-def R23_six (q : K) (w : T6 K) : T6 K :=
+noncomputable def R23_six (q : K) (w : T6 K) : T6 K :=
   fun a b c d e f => R q (fun x y => w a b x y e f) c d
 
 /-- Partial norm-squared of `eps q` fixing the third colour index `c`. -/
-def epsRightSq (q : K) (c : Fin 3) : K :=
+noncomputable def epsRightSq (q : K) (c : Fin 3) : K :=
   ∑ a : Fin 3, ∑ b : Fin 3, eps q a b c * eps q a b c
 
 /-- Partial norm-squared of `eps q` fixing the first colour index `d`. -/
-def epsLeftSq (q : K) (d : Fin 3) : K :=
+noncomputable def epsLeftSq (q : K) (d : Fin 3) : K :=
   ∑ e : Fin 3, ∑ f : Fin 3, eps q d e f * eps q d e f
 
 private theorem epsRight_orthog (q : K) {c c' : Fin 3} (hne : c ≠ c') :
@@ -523,7 +523,7 @@ theorem sixQuark_R23_overlap (q : K) (hq : q ≠ 0) (hq3 : q ^ 2 + 1 + q⁻¹ ^ 
     intro c d
     by_cases hcd : c = d
     · subst hcd
-      simp only [eps6, R23_six, R, ↓reduceIte]
+      simp only [eps6, R23_six, R, Ring.inverse_eq_inv, ↓reduceIte]
       calc (∑ a : Fin 3, ∑ b : Fin 3, ∑ e : Fin 3, ∑ f : Fin 3,
               (eps q a b c * eps q c e f) * (q * (eps q a b c * eps q c e f)))
           = q * (∑ a : Fin 3, ∑ b : Fin 3, eps q a b c * eps q a b c *
@@ -536,7 +536,7 @@ theorem sixQuark_R23_overlap (q : K) (hq : q ≠ 0) (hq3 : q ^ 2 + 1 + q⁻¹ ^ 
               unfold epsRightSq epsLeftSq
               simp_rw [← Finset.sum_mul]
               ring
-    · simp only [eps6, R23_six, R, hcd, ↓reduceIte]
+    · simp only [eps6, R23_six, R, Ring.inverse_eq_inv, hcd, ↓reduceIte]
       have hswap : (∑ a : Fin 3, ∑ b : Fin 3, ∑ e : Fin 3, ∑ f : Fin 3,
             (eps q a b c * eps q d e f) * (eps q a b d * eps q c e f)) = 0 := by
         calc (∑ a : Fin 3, ∑ b : Fin 3, ∑ e : Fin 3, ∑ f : Fin 3,

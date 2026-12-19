@@ -64,6 +64,13 @@ coincidence without supplying a closure. The deuteron resummation route stays
 closed; the working channel remains the q-rotational mu0*hbar_q*J_q^2 (-9%,
 0 params). No wiring; no tier change.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys
 import json
 import datetime
@@ -247,7 +254,7 @@ def main() -> int:
     WitnessBuilder.stamp_staleness_metadata(wit, script_path=__file__, engine="mpmath")
     wit["scriptFile"] = Path(__file__).name
     out = Path(__file__).resolve().parent / "deuteron-coupling-s00-derive-or-refute.witness.json"
-    json.dump(wit, open(out, "w"), indent=1)
+    atomic_write_json(out, wit, indent=1, ensure_ascii=True)
     print("\nwitness ->", out.name, " allPassed:", wit["allPassed"])
     return 0 if wit["allPassed"] else 1
 

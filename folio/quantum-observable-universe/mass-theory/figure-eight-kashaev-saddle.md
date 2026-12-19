@@ -23,8 +23,6 @@ $\mathrm{Cl}_2'(\theta) = -\log\lvert 2\sin(\theta/2)\rvert$, item 3 leaves $\pi
 $5\pi/3$, and positivity of $\mathrm{Cl}_2(\pi/3)$ excludes $\pi/3$. $\square$
 
 Item 3 is also the critical-point equation of the potential
-$\theta \mapsto \mathrm{Im}\,\mathrm{Li}_2(e^{i\theta})$ of the
-[dilogarithm saddle regime](#rem:dilog-saddle-regime). Items 1, 2 and 4 are the inputs that
-[the Riemann-sum squeeze](#lem:figure-eight-kashaev-riemann-squeeze) combines into the
+$\theta \mapsto \mathrm{Im}\,\mathrm{Li}_2(e^{i\theta})$. Items 1, 2 and 4 are the inputs of the
 volume-conjecture limit for $4_1$; the rewriting in item 1 is the first step of the published
 proofs \cite{andersen-hansen2006}.

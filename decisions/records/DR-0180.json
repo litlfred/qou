@@ -1,0 +1,111 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0180",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Every compared row on the accuracy scorecard carries an epistemic label (Calibration / Derived / Selected / Conditional / Unclassified) read from a status witness, and the \"within…",
+  "decides": "Every compared row on the accuracy scorecard carries an epistemic label (Calibration / Derived / Selected / Conditional / Unclassified) read from a status witness, and the \"within…",
+  "statement": "Every compared row on the accuracy scorecard carries an epistemic label (Calibration / Derived / Selected / Conditional / Unclassified) read from a status witness, and the \"within 1σ\" headline is also counted over Derived rows alone; Form B α_EM is the headline α row and Form C is shown beside it, labelled.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "alpha-em",
+    "transcendental",
+    "accuracy",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Form B headline, Form C labelled",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L404",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L404",
+      "quote": "dispatch siblings to do all … Form B headline, Form C labelled"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9443",
+      "url": "https://github.com/litlfred/qou/pull/9443"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-myts"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 404"
+    }
+  ],
+  "summary": "Every compared row on the accuracy scorecard carries an epistemic label (Calibration / Derived / Selected / Conditional / Unclassified) read from a status witness, and the \"within…",
+  "createdAt": "2026-11-27",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L404",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9443",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

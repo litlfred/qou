@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:hecke-satisfies-blitvic-hypothesis",
   title:
     "The Hecke generators under the Markov trace do not satisfy the hypotheses of Blitvić's two-parameter CLT",
-  lean: { ref: "qou:QOU.Observations.markovTrace_centred_cube_ne_zero_of_pos", validation: "not_checked" },
+  lean: { ref: "qou:QOU.Observations.hecke_satisfies_blitvic_hypothesis", validation: "not_checked" },
   uses: [
     "rem:non-commutative-probability-dictionary",
     "thm:jones-markov-trace",
@@ -87,6 +87,12 @@ export default proposition({
       date: "2026-11-29",
       body:
         "**The 2026-08-08 and 2026-08-09 notes above are superseded.** They discuss `HeckeSatisfiesBlitvicHypothesisContext`, `pairWeight` and `centredMoment`, a conditional class that no longer exists in the Lean file, and bean `qou-emyt`, which was scrapped. They are kept as the record of what was claimed.",
+    },
+    {
+      kind: "note",
+      date: "2026-12-11",
+      body:
+        "Result-completeness drain (owner standing rule 2026-12-11, rules 2-4). The old lean.ref `markovTrace_centred_cube_ne_zero_of_pos` covered the third-moment remark, not the headline. New lean.ref `QOU.Observations.hecke_satisfies_blitvic_hypothesis` (HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean), ring-first over an ordered commutative ring with q·qi = 1 and z(q²+1) = q³: both moment formulas, (q²+1)² tr(σ̃²) = q⁴+q²+1 > 0 (so Condition 2(1) fails), q(q²+1)³ tr(σ̃³) = −(q⁴+1)(q⁴+q²+1) < 0 (new, cleared form), 250 tr(σ̃³) = −357 at q = 2, for every generator trace and for every Markov trace family via the new `ofMarkovTraceUnit`. Axioms: propext, Classical.choice, Quot.sound. Statement restated to this form (hidden hypothesis made explicit: the convention-D parameter). The second reason (commutation relation (10)) and the odd-moment remark moved to rem:hecke-satisfies-blitvic-commutation-and-odd-moments (bean qou-dhn4).",
     },
   ],
 });

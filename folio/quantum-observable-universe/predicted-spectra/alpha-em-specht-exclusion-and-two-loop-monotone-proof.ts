@@ -10,8 +10,8 @@ export default proof({
     "def:quantum-observable-universe",
     "def:aether-parameter",
     "prop:em-coupling-projection",
-    "prop:em-coupling-bring-zero-mode",
-    "prop:photon-ir-zero-mode-bring",
+    "conj:em-coupling-bring-zero-mode",
+    "conj:photon-ir-zero-mode-bring",
   ],
   lean: {
     ref: "qou:QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop.alpha_em_specht_and_two_loop_monotone_package",
