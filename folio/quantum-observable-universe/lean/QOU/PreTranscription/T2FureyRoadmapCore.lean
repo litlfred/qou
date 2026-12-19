@@ -10,7 +10,7 @@ set_option autoImplicit false
 # Furey, *Algebraic Roadmap* I–III: the operator core over a generic commutative ring
 
 Ring-first infrastructure for `T2FureyRoadmapNetwork`, `T2FureyRoadmapCliff10` and
-`T2FureySuperalgebra`.
+`FureySuperalgebra`.
 
 **The algebra.** `A = ℂ ⊗ ℍ ⊗ 𝕆` (Furey, 2312.12377 §IV B) is realified: a vector is
 `x : Fin 64 → R` with index `j = c·32 + μ·8 + ν`, where `c ∈ {0,1}` is the real/imaginary

@@ -2652,9 +2652,9 @@ import QOU.PreTranscription.T2FureyTrioOfTrialities
 import QOU.PreTranscription.T2FureyRoadmapCore
 import QOU.PreTranscription.T2FureyRoadmapElectroweak
 import QOU.PreTranscription.T2FureySuperalgebraPeirce
-import QOU.PreTranscription.T2FureySuperalgebraQ
-import QOU.PreTranscription.T2FureySuperalgebraTrace
-import QOU.PreTranscription.T2FureySuperalgebra
+import QOU.StandardModel.FureySuperalgebraQ
+import QOU.StandardModel.FureySuperalgebraTrace
+import QOU.StandardModel.FureySuperalgebra
 import QOU.PreTranscription.T2FureyCayleyDicksonAether
 import QOU.PreTranscription.T2LandauYang
 import QOU.PreTranscription.T2N12BidoubletConjugation

@@ -1,15 +1,15 @@
-import QOU.PreTranscription.T2FureySuperalgebraQ
+import QOU.StandardModel.FureySuperalgebraQ
 
 /-!
 # Furey superalgebra, part 3: tracelessness of the Cl(8) monomials
 
-See `T2FureySuperalgebra`.
+See `FureySuperalgebra`.
 -/
 
 set_option autoImplicit false
 set_option maxRecDepth 4000
 
-namespace QOU.PreTranscription.T2FureySuperalgebra
+namespace QOU.StandardModel.FureySuperalgebra
 
 open QOU.PreTranscription.T2FureyRoadmapCore
 open QOU.PreTranscription.T2FureySuperalgebraPeirce
@@ -38,4 +38,4 @@ theorem mono_traceless_7 : tracelessBlock 192 224 = true := by decide +kernel
 theorem mono_traceless_8 : tracelessBlock 224 256 = true := by decide +kernel
 
 
-end QOU.PreTranscription.T2FureySuperalgebra
+end QOU.StandardModel.FureySuperalgebra
