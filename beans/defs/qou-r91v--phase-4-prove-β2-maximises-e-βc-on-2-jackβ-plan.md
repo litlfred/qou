@@ -1,14 +1,13 @@
 ---
 # qou-r91v
-$schema: bean/1.0.0
 title: 'Phase 4: prove β=2 maximises E_β[C₂] on [2,∞) (Jack/β-Plancherel concentration or lit match)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:31:07Z
-updated_at: 2026-11-22T21:40:00Z
+updated_at: 2026-12-19T17:52:00Z
 parent: qou-m6dn
 ---
 
@@ -102,3 +101,5 @@ No physics premise in this bean is affected by the rulings in docs/coordination/
 
 ## 2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)
 Verdict: APPLIES. beta-Plancherel concentration; pure combinatorics, no premise touched.
+
+2026-12-19 17:55Z claimed by thread 'Run zero-fit benchmarks' (session_0151ZZK1CwUEdEf66ZhhyGdW).
