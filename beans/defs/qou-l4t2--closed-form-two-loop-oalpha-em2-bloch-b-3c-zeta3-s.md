@@ -143,3 +143,11 @@ Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milesto
 
 ## 2026-12-19 — lattice zero-mode check preregistered (thread "Settle N28 literature claims")
 For the owner of PR 14088: this is a narrow check of one premise your audit marks untested (addendum 2, "Lattice"). Does the KMS-shifted plane Bose sum still give 2πΔ_B₃ when E = w|p| is replaced by a lattice symbol? Three symbols are tested: naive sin (4 doublers), Wilson r = 1, and the corpus root-weighted hopping (gapped, h/√2). Hypotheses: L1 doubling ratio 4; L2 Wilson ratio 1, with rate; L3 the no-second-order-germ obstruction survives at fixed spacing; L4 root bulk reported. No measured value, no selection. The preregistration is committed locally (7384bb819) and a patch is in /mnt/project-files/qou-l4t2-lattice-zero-mode/patches/. It goes into a PR after PR 15911 merges. This does not touch H-rate/H-fact or Bose statistics, and does not duplicate your thread.
+
+## 2026-12-19 — lattice zero-mode check: results (local; patches in /mnt/project-files/qou-l4t2-lattice-zero-mode/)
+For the owner of PR 14088.
+- Naive first-order lattice line: 4·2πΔ_B₃ in the continuum limit, one copy per corner zero, rate s⁻². The preregistered L1 rule is not met on the s ≤ 32 grid (0.009 off at s = 32, not monotone at small s), so L1 is a trend, not a decision.
+- Wilson r = 1: exactly 2πΔ_B₃, rate s⁻⁴ (B̄ = 0). But it uses a jet-order-2 term.
+- L3: the no-second-order-germ obstruction survives at every fixed spacing. The log(1/x) coefficient is n_z × continuum, and κ-independent for the gapped root hopping. So H-resum is needed on the lattice too.
+- Corpus root-weighted hopping: gaps the 4 corners but keeps them. At fixed s it is not Δ_B₃; as q → 1 it tends to 4×.
+- Consequence: "exact Li₃ needs the continuum plane" is really two requirements: the continuum limit AND a single species.
