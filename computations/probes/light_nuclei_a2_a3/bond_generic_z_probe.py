@@ -67,8 +67,9 @@ checks["neutron_h5_3/2"] = out["into_neutron"]["h_order"] == 5 and out["into_neu
 print(checks)
 assert all(checks.values())
 with open(os.path.join(HERE, "bond-generic-z.witness.json"), "w") as fh:
-    json.dump({"q0Anchor": "independent",
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+    json.dump(_WB_prov.stamp_staleness_metadata({"q0Anchor": "independent",
                "q0AnchorReason": "exact sympy polynomial arithmetic in Z[h, z] with formal h and z "
                                  "(specialised only to exact rational z = 1/2 at q = 1); q0 is never read",
                "description": __doc__.strip(), "engine": "sympy exact Z[h,z]", "exploratory": True,
-               "results": out, "checks": checks}, fh, indent=1)
+               "results": out, "checks": checks}, script_path=__file__, engine=None), fh, indent=1)

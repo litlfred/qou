@@ -31,6 +31,7 @@ from pathlib import Path
 
 import mpmath as mp
 from mpmath import mpf, acos, fabs
+from qou_substrate.precision import fmt as _fmt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "substrate"))
 from witness_base import WitnessBuilder  # noqa: E402
@@ -107,8 +108,8 @@ def main() -> int:
         Bmu = mu0 * S_phase[name]
         err = (Bmu - AME_B[name]) / AME_B[name]
         worst_mu = max(worst_mu, fabs(err))
-        results[name]["B_mu0_MeV"] = float(Bmu)
-        results[name]["err_mu0"] = float(err)
+        results[name]["B_mu0_MeV"] = _fmt(Bmu)
+        results[name]["err_mu0"] = _fmt(err)
         print(f"{name:<5}{float(S_phase[name]):<14.6f}{float(Bmu):<12.4f}"
               f"{float(AME_B[name]):<10.4f}{float(err)*100:<+12.2f}{float(scalar_dtr[name]):<12.6f}")
 
@@ -147,14 +148,14 @@ def main() -> int:
         "the scalar tr_M. Tested with derived μ₀ (0 fit) + one global scale "
         "(1 param) on D/T/³He/⁴He. Δ_λ remains open (GAP-A-3/A-4)."
     )
-    wb.add_parameter("mu0_derived_MeV", float(mu0))
-    wb.add_parameter("global_scale_MeV_per_rad", float(scale))
+    wb.add_parameter("mu0_derived_MeV", _fmt(mu0))
+    wb.add_parameter("global_scale_MeV_per_rad", _fmt(scale))
     wb.add_data("per_atom", results)
-    wb.add_data("worst_err_mu0", float(worst_mu))
-    wb.add_data("worst_err_global_scale", float(worst_g))
+    wb.add_data("worst_err_mu0", _fmt(worst_mu))
+    wb.add_data("worst_err_global_scale", _fmt(worst_g))
     wb.add_data("t_he3_difference", {
-        "pred_MeV": float(diff_pred), "ame_MeV": float(diff_ame),
-        "rel_err": float(diff_err),
+        "pred_MeV": _fmt(diff_pred), "ame_MeV": _fmt(diff_ame),
+        "rel_err": _fmt(diff_err),
         "note": "SAME global scale, no isotope-specific fit — the signed "
                 "phase-carry difference, NOT the fitted (1+q)/2.",
     })
