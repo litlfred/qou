@@ -354,8 +354,9 @@ def main() -> int:
     g_f_pred_mev_m2 = one / (mp.sqrt(two) * (v_weak_mev ** 2))
 
     t_em = q0 * q9 * q10 + two / (three * pi)
+    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_em = solve_real_cubic_closed_form(
-        (hbar_q ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+        (((1 / (1 - hbar_q)) - (1 - hbar_q)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
     )
 
     g_a_zero = (five / three) * (q3 / (q2 ** 2))

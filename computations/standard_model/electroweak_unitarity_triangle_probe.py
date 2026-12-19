@@ -381,8 +381,9 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     # ── 1. Zero-fit Bring-Schwinger alpha_EM(0; q_0), N_v(q_0), M_W(q_0), M_Z(q_0) ──
     h_hab = q2 / (eight * pi)
     t_em = q0 * q9 * q10 + two / (three * pi)
+    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_em_form_b = _solve_real_cubic_closed_form(
-        (hbar_q0 ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+        (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
     )
     delta_b3 = mp.zeta(3) - mp.polylog(3, qi0 ** 2)
     c3_bloch = h_hab * (delta_b3 / (eight * pi)) - h_hab * (h0 ** 2)

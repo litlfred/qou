@@ -40,3 +40,9 @@ T = q[9]_q[10]_q + 2/(3π) and H = [2]_q/(8π) are the same in both. At q₀, h�
 ## Status
 
 The question is open and needs an owner decision on which coefficient is canonical. Nothing changes until then.
+
+## Ruling (2026-12-19 11:43Z)
+
+The owner chose **"Use h² everywhere"** on the decision card. The card asked about the α_EM cubic. All 18 Python sites that solved that cubic with ħ_q² now use h² = (1/(1−ħ_q) − (1−ħ_q))², which equals (q − q⁻¹)² exactly. Their producers were re-run. The EM column of `tbl:electroweak-higgs-torus-link-triplet-table1-data` now reads (1 − h²α).
+
+**Not covered by the card:** the electroweak cubic for α_v = 1/N_v also carries ħ_q² (same table, second column; `predicted-spectra/weak-kms-passivity-and-neutron-lifetime.md`; the `t_ew` solves in the same probes). It is unchanged and is put to the owner separately.
