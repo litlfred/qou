@@ -131,3 +131,13 @@ not an idle drain.
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 — count 5; three are false positives (Re-home orphan beans thread)
+
+Count, `witness_hollowness_audit.py` on main 2026-12-19: **5 null-dual** (9 on 2026-08-24).
+- Drained: `confinement-operator-selection` (b2ead396ea, 2026-12-13), `compound-binding-via-differences`, both `audits/` members, `e-0-lp-dual-h3`.
+- False positives, fixed in the audit by PR 15850: `option-b-proton-mass-full-chain`, `r5-full-canonical-knot-solver` and `wedderburn-lp-ew-wiring`. Their `active_set == []` is the right answer, because every y* ≤ 1e-9, the solver's own `dual_tol`.
+- Retired by PR 15834: `binding-lp-delta-audit`.
+- New since August, genuinely null: `probes/frobenius-repose`. Its `variant_b` has `y0_star`, `y_star`, `primal_obj` and `duality_gap` set to None in all 11 samples.
+
+After both PRs merge the count is 1. The drain hypothesis holds. Leave this bean open until frobenius-repose is either populated or has its names dropped. That choice needs whoever owns the probe; no sweep.
