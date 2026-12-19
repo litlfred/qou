@@ -86,3 +86,10 @@ The continuum value is S_c(x) = 2π Δ_B₃ = 2π (ζ(3) − Li₃(e^{−x})).
 - **Quadrature method.** For naive and root, J is computed with the exact subordination identity e^{−t√X} = (t/2√π)∫₀^∞ σ^{−3/2} e^{−t²/(4σ)} e^{−σX} dσ. With X separable, the plane integral is [2π e^{−σ/2} I₀(σ/2)]² · e^{−σh²/2}. This makes J a 1D integral. Timed at t = 2, 50, 400, it agrees with the 2D quadrature to about 10⁻²⁸.
 - **Wilson** is not separable and keeps the 2D quadrature.
 - **Tail.** The large-t expansion carries the gap m: J ≈ n_z [2π e^{−tm}(1 + tm)/t² − π t B̄ e^{−tm}(8m²/t³ + 24m/t⁴ + 24/t⁵)]. Here B̄ is the angular mean of the r⁴ coefficient of g². This reduces to the m = 0 form above. The tail sum is then exact in polylogarithms. No decision rule changes.
+
+**A2 (2026-12-19, after the A1 run, before any run on the new grid).**
+- **Why.** At s = 32 the naive ratio was 4.0097 at x = 1, outside the L1 band (within 10⁻³ of 4), so L1 came out undecided. That is a statement about the grid, not about the symbol.
+- **What is added.** The naive row only, at s ∈ {64, 128, 256}, with the same x grid (1, 1/4, 1/16, 1/64, x₀), the same t_* = 400, the same subordination quadrature and the same tail. Wilson, root and L3 are not re-run.
+- **Decision rule (unchanged in form, moved in place).** L1 holds if the ratio at the largest s run is within 10⁻³ of 4 at every grid x, and the ratios are monotone in s over the full grid {2, …, 256}. The rate is fitted on s = 32, 64, 128, 256 only and reported; it does not enter the decision.
+- **If the rule still fails at s = 256,** L1 is reported as undecided again, with the measured rate, and no further grid is added in this tranche.
+- **Outputs.** A companion script `computations/probes/formc_lattice_zero_mode/a2_naive_extension.py`, which imports the A1 probe's functions unchanged, and a witness `lattice-zero-mode-a2.witness.json`. The results note gains a section "A2".
