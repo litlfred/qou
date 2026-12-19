@@ -34,3 +34,9 @@ Thread states come from the project thread list, not from reading each thread. S
 - Convention differs: 15220 writes the scale as `MZ * s^k` with `s = 1/(q^2 - 1)` (`(q^2-1) * s = 1`); 15714 writes `scale MZ u k = MZ * u^k` with `u` free, so `u := s` matches. 15714's `scale_seven_sq` is the special case of 15220's `(MZ s^7)^2 = MZ (MZ s^14)`.
 - What 15714 adds: the Kron-elimination contact form of the two coefficients and the row-to-coefficient map `rowCoeff`. What it does not add: the scale ordering, patch variation, or Delta(3B) = 0, which stay in 15220.
 - Row 36 now has an owner: the Wire SM-36 rows thread (coordinator request 2026-12-19). 15229 already proves the dichotomy characterisation and biconsistency; the dichotomy itself stays open.
+
+## Findings relayed from the SM-36 audit thread (PR 13817, section 16)
+Recorded as relayed; I did not re-derive them.
+- CKM conditional B (J nonzero) conflicts with the V_ud / g_A class (J = 0). Rows 24-27 cannot take both; owner: Finish flavour mass PRs.
+- The PMNS seesaw Schur complement is scale-invariant, so it cannot fix M_R. Row 30's scale stays open.
+- That audit's Mobius and Euler Lean files overlap the upstream ones (rows 32, 34). Which to retire to fsh-guts is undecided; nothing is moved or deleted here, and a retirement is a content change that needs the owner.
