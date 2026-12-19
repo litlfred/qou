@@ -642,16 +642,6 @@
       "scriptExists": true
     },
     {
-      "script": "computations/four_term_pair_nucleon_table.py",
-      "witnesses": [
-        "computations/four-term-pair-nucleon-table.witness.json"
-      ],
-      "blocks": [
-        "folio/quantum-observable-universe/knots-particles-confinement/four-term-pair-nucleon-table1-data.ts"
-      ],
-      "scriptExists": true
-    },
-    {
       "script": "computations/gb_depth_period_bring_fig8.py",
       "witnesses": [
         "computations/gb-depth-period-bring-fig8.witness.json"

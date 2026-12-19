@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3a35df4d6a34",
+          "ts": "3e8f327bb6c0",
+          "lean": "6bf39b4c1900",
+          "lean_statement": "50317d413c15"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:n26-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T04:20:01.507Z",
+        "reviewed_sha": "684052ea3ca7f997db2e1a929b68537bc4bd04ec",
+        "evidence": "Narrative states the one-dimensional character closed forms of the confined nucleons; Lean QOU.Confinement.four_term_pair_nucleon proves the same identities over a commutative ring (doubled mixed letter), lean-direct exit 0, sorry-free"
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T04:20:01.507Z"
+}

@@ -72,7 +72,6 @@ export default chapter({
         "hopf-diquark",
         "quark-antiquark-production",
         "four-term-pair-nucleon",
-        "four-term-pair-nucleon-table1-data",
         "four-term-pair-nucleon-table2-data",
         "four-term-pair-nucleon-table3-data",
         "confinement-universality",

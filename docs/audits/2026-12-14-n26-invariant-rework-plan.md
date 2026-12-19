@@ -227,3 +227,7 @@ Pauli factor for those nuclei is a large power of q and cannot replace them.
 Retired to fsh-guts `retired-lean/pauli-witness/`: library `witness_4He/8Be/12C.lean`, which carried the
 measured factor as a class field (self-assuming projections). The 21 stripped-polynomial data files
 `Witness*.lean` are kept as data of the projected element.
+
+## Four-term pair nucleon in characters (2026-12-19)
+
+Owner card 03:44Z: "Restate it, bin only the table". The nets 0.999 and 0.811 were coefficient sums in one basis of H_3(q). In characters the one-dimensional channels have closed forms, because both one-dimensional characters are ring maps and both send 𝓑₃ = (σ₀σ₁⁻¹)³ to 1: 4χ_(3)(p) = q(q+q⁻¹)², 4χ_(3)(n) = q⁻¹(q+q⁻¹)², χ_(1³)(n) = −χ_(3)(p), χ_(1³)(p) = −χ_(3)(n). So χ_(3)(n)/χ_(3)(p) = q⁻² ≈ 0.8116 exactly; the old ratio 0.811/0.999 ≈ 0.812 approximated it. Lean: `QOU/Confinement/four_term_pair_nucleon.lean`, sorry-free (lean-direct exit 0). At q₀ the values (from `computations/probes/n26_character_channels_probe.out.json`, rows "witness") are χ = (1.122, −0.092, −0.911), tr_M ≈ 0.544 for p and (0.911, −0.182, −1.122), tr_M ≈ 0.415 for n; the closed forms reproduce χ_(3) and χ_(1³) to the 6 digits recorded. χ_(2,1) has no product form and carries the rest of the n−p difference. Retired: table 1 with `computations/four_term_pair_nucleon_table.py` and its witness (bin commit c0ee373d77a), and the old Lean net context (bin commit ec568edd43c).
