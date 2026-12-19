@@ -1,10 +1,12 @@
 # R28 driver: H2 BO curve with a fixed ECG basis (centres scale with R) and ladders; see preregistration-R28-operator-balance-h2.md
 # Usage: python3 r28_operator_balance_h2.py r28_basis_N250.pkl
 # What is exact and what is not (stated, bean qou-zf3c):
-# - NOT exact: the electronic energy E(R) at each node is the lowest generalized eigenvalue of the
-#   250-function ECG matrices built by r28_ecg.py (float64; erf entries; the preregistered method).
-#   An exact version (250 x 250 pencil with erf entries at every node) is out of reach here; each
-#   float64 node value is read as the exact rational of its binary value.
+# - The electronic energy E(R) at each node is the lowest generalized eigenvalue of the 250-function ECG pencil
+#   built by r28_ecg.py. Its float64 value is now CERTIFIED by r28_ecg_certify.py (python-flint ball arithmetic,
+#   320 bits): every node lies in [sigma, theta] with theta - sigma = 1e-25 (Rayleigh-quotient upper bound,
+#   Sylvester-inertia lower bound), and |theta - float64| <= 4.8e-14 E_h over the 49 nodes. Run with
+#   R28_CERTIFIED=r28_ecg_certified.json (R28_CERT_END=upper|lower) to build the ladder from either end of the
+#   brackets; both ends and the float64 run print identical tables (R28-output-certified.txt).
 # - Exact from there on (exact_ladder.py): the curve U(R) = E(R) + 1/R is the rational polynomial
 #   interpolating the 48 node values (Chebyshev points of [45/64, 115/32] rounded to dyadic
 #   rationals, so each node R is exactly the float the ECG code receives); R_e is a rational cut
@@ -34,8 +36,20 @@ for k in range(NODES):
 Rn = [c + h*t for t in tn]
 
 
+CERT = os.environ.get('R28_CERTIFIED')          # r28_ecg_certified.json from r28_ecg_certify.py
+CERT_END = os.environ.get('R28_CERT_END', 'upper')
+if CERT:
+    import json
+    _c = {n['R']: n for n in json.load(open(CERT))['nodes']}
+
+
 def E_node(R):
-    """Float64 ECG energy at the dyadic R (exact as a float), returned as its exact rational."""
+    """ECG energy at the dyadic R. With R28_CERTIFIED set: an end of the certified bracket (exact decimal, read
+    as a rational); otherwise the float64 ECG value, read as the exact rational of its binary value."""
+    if CERT:
+        n = _c['%d/%d' % (int(R.numerator), int(R.denominator))]
+        assert n['bracket_ok'], n
+        return sp.Rational(n['theta_upper'] if CERT_END == 'upper' else n['sigma_lower'])
     return sp.Rational(float(energy(*matrices(basis, float(toS(R))))))
 
 
