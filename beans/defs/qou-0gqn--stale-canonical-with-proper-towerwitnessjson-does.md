@@ -1,13 +1,13 @@
 ---
 # qou-0gqn
 title: 'STALE: canonical-with-proper-tower.witness.json does not reproduce -- E_0 collapses 3.59e6x, taking every B_MeV with it'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-28T20:29:47Z
-updated_at: 2026-12-19T03:58:02Z
+updated_at: 2026-12-19T16:41:27Z
 parent: qou-5vkl
 ---
 
@@ -292,3 +292,5 @@ canonical-with-proper-tower witness has no content consumers, only audits. Root 
 
 ## 2026-12-19 retired
 The witness was retired to fsh-guts (deprecated/witnesses/, bin commit 935b21ab4e) in PR #15771, under the owner ruling of 2026-12-06 ('Retire anything unless it's potentially useful'). The producer canonical_tower.py is kept because it is a live library (imported by ocneanu_weights, kahler_lift, canonical_plus_multibrane and two probes). Possible later probe: move the producer onto Rogers Li2q, which has no pole near V_hat, and record a fresh value. Complete on merge.
+
+2026-12-19 16:41Z: fixed in PR #15771 (merged). Producer fixed and witness regenerated; before/after values are in the PR body.

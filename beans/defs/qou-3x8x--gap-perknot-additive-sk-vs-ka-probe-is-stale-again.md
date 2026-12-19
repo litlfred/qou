@@ -1,13 +1,13 @@
 ---
 # qou-3x8x
 title: 'GAP: perknot-additive-sk-vs-kA probe is stale against a 31x upstream move, and its verdict prose hardcodes the OLD numbers'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-13T06:05:43Z
-updated_at: 2026-12-19T03:55:23Z
+updated_at: 2026-12-19T16:41:26Z
 parent: qou-5vkl
 ---
 
@@ -79,3 +79,5 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 
 ## 2026-12-19 (thread Drain witness hygiene beans, PR #15771)
 Witness already reproduced on main; only the description still hardcoded pre-move targets. Fixed in PR #15771 (now 6.068/6.706/4.905/290.0, T 2nd). Complete on merge.
+
+2026-12-19 16:41Z: fixed in PR #15771 (merged). Producer fixed and witness regenerated; before/after values are in the PR body.

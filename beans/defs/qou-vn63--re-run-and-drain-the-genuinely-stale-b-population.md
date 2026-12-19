@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-28T15:06:29Z
-updated_at: 2026-12-19T07:26:22Z
+updated_at: 2026-12-19T16:41:28Z
 parent: qou-5vkl
 ---
 
@@ -44,3 +44,5 @@ Left, because the re-run moves values (needs the owner of each to accept):
 - nv-pslq-extended-basis: CODATA inputs move about 4e-8 (G_F 1.1663788e-11 -> 1.1663787e-11); the re-run also drops a hand-added auditOnly.
 - pair-locality-shortfall: exits 1; assertion 5 now fails on -2.25e-72 (a sign test on a zero at working precision).
 Not re-run: sublemma-2-1-deuteron-branching (no producer writes that file name; sublemma_2_1_alpha_shift_extract writes a different witness), bpp-higher-a-sparse (resumable long driver).
+
+2026-12-19 16:41Z: partial drain merged in PR #15771; the remainder is still open.

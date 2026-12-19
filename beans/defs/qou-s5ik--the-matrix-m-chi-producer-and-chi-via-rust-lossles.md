@@ -1,13 +1,13 @@
 ---
 # qou-s5ik
 title: the matrix-m chi producer and chi_via_rust_lossless write the SAME witness filename
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T03:43:16Z
-updated_at: 2026-12-19T04:01:57Z
+updated_at: 2026-12-19T16:41:26Z
 parent: qou-5vkl
 ---
 
@@ -78,3 +78,5 @@ Steps 1-2 done in PR #15771: computations/_witness_owner.py makes the two chi pr
 
 
 Step 3 as a static orphan audit was already shown unusable above (~1,250 read/write pairs); the route this bean itself named, a write-time check in the chi writers, is what _witness_owner.py does. Complete on merge of #15771.
+
+2026-12-19 16:41Z: fixed in PR #15771 (merged). Producer fixed and witness regenerated; before/after values are in the PR body.

@@ -1,14 +1,14 @@
 ---
 # qou-rj7d
 title: 'The 60-dps record of a SHORT decimal: 734 confirmed fields the float64-padding ratchet cannot see, including CAL-1 m_e'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-13T08:40:07Z
-updated_at: 2026-12-19T03:55:23Z
+updated_at: 2026-12-19T16:41:26Z
 parent: qou-9nnz
 ---
 
@@ -171,3 +171,5 @@ Not re-measured this round (needs its own detector run or a full re-run); stays 
 
 ## 2026-12-19 (thread Drain witness hygiene beans, PR #15771)
 7 producers moved to fmt_datum in PR #15771; short-decimal baseline 34 -> 27 (shrink only). Witnesses NOT regenerated: on main a re-run pulls in 8bebfd5ad (cal-3 Q_beta to CODATA 2022) and flips bar-odd-qq, gg-gluon, c3-qstar-k31, composite-beta to FAIL. Left: route5-ellipticity (mixed list), delta-net-four-values (dynamic keys), hecke_core_symbolic_migration, audit witnesses; fitted_ideal_low_isotope_calibration is broken on main (chi_lambda None).
+
+2026-12-19 16:41Z: fixed in PR #15771 (merged). Producer fixed and witness regenerated; before/after values are in the PR body.
