@@ -8,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-30T13:03:01Z
-updated_at: 2026-12-19T04:18:51Z
+updated_at: 2026-12-19T10:14:29Z
 parent: qou-5vkl
 ---
 
@@ -126,3 +126,12 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
 
 2026-12-19: claimed by thread 'Drain citation and exposition beans' (session_0151ZZJyjnZMK9NuavehPVTU). First step: measure which provenance key the tooling reads.
+
+
+2026-12-19 owner card A (scriptFile is the one key; fix producers, re-run cheap ones, hold number changes). PR 15858 commit 9f0aef9f74, issue #15863.
+- 78 producers now write scriptFile; boost-tiering probes wrote to cwd, fixed.
+- 58 witnesses committed (key-only, or precision tail / timing / mp_dps 60->70).
+- HELD, numbers move on re-run (still spelled producer on disk): computations/deltalambda/a4-h12-brunnian-deficit-measure.witness.json computations/deltalambda/borromean-h9-magnitude-lift.witness.json computations/deltalambda/brane-tower-level-coordination-edge.witness.json computations/deltalambda/c-knot-not-universal.witness.json computations/deltalambda/milnor-exact-coefficient.witness.json computations/deltalambda/s5so3-geometric-wlambda-borromean-lift.witness.json computations/deltalambda/s5so3-wlambda-borromean-lift.witness.json computations/deltalambda/vol-t-he3-snappy.witness.json computations/probes/a3_connected_channel/a3_pauli_column_cap.witness.json computations/probes/deuteron_descent_split/deuteron_descent_split_probe.witness.json computations/probes/edge_share_triangle_count/cell-share.witness.json computations/probes/edge_share_triangle_count/corpus-coulomb-share.witness.json computations/probes/edge_share_triangle_count/edge-share-t.witness.json computations/probes/edge_share_triangle_count/markov-cells.witness.json computations/probes/edge_share_triangle_count/shell-share.witness.json computations/probes/lone_edge_share/lone-edge-share.witness.json computations/probes/round74-devacuify-6qbv-b9cj.witness.json 
+- NOT REWRITTEN (3-min cap, needs args, or writes elsewhere): computations/chi-helium-4-h12-at-qinv-50dps-colour-weighted.witness.json computations/chi-helium-4-h12-at-qinv-50dps.witness.json computations/deltalambda/helium-four-body-cluster.witness.json computations/h4-markov-character-decomposition.witness.json computations/probes/aomega-m3-pretzel-block-orthogonality.witness.json computations/probes/edge_share_triangle_count/weighted-network.witness.json computations/probes/large-a-trace-network-extension.witness.json folio/quantum-observable-universe/computations/probes/np-two-term-qed-mup-tension-probe.witness.json computations/probes/qcd_octonion_colour_strand/g2-hecke-search.witness.json computations/probes/word-level-epsilon.witness.json docs/audits/2026-08-26-borrowed-name-audit.witness.json 
+- Non-Python producers not touched: tools/hecke-engine two_row_tower_trace.rs / tower_trace.rs, scripts/lean audit-driver; chi-helium-4-h12-at-q0-50dps-binding names 'chi-q-atomic-binding-lossless' (no such file).
+Lists: /mnt/project-files/ad4t-triage-2026-12-19/agvb/.
