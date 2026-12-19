@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T12:07:22Z
+updated_at: 2026-12-19T12:16:32Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,7 +30,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-19T12:07:22Z
+- none pushed within 30 min as of 2026-12-19T12:16:32Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -61,7 +61,7 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-19T12:00:26Z from live section files._
+_Generated 2026-12-19T12:16:32Z from live section files._
 
 **Section: aether filtrations, global inverse problem** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX)) — from `section-aether-filtrations-inverse.md`
 - None for the owner. Both cards answered 23:34Z (admit; narrow statements).
@@ -656,7 +656,7 @@ Updated: 2026-12-19T01:03Z
 #### Refresh cadence
 - Nothing has changed for 13 hours, so scheduled refreshes have stopped. PR 14183 is subscribed, so the merge or any review or CI event wakes this thread, and this file is updated then.
 
-<!-- file:section-process-tooling-drain.md (modified 2026-12-19 11:49Z) -->
+<!-- file:section-process-tooling-drain.md (modified 2026-12-19 12:02Z) -->
 #### Section: process and tooling drain (qou-5vkl), rlqb precision gates
 
 Thread: [Drain process and tooling beans](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu2Un4kQU9tmADTJvxVdsmoT)
@@ -700,6 +700,7 @@ Branch: `claude/project-thread-8zx7uz` (litlfred/qou). Bean: `qou-rlqb` (12 red 
 
 
 - 2026-12-19 12:40Z: Q2 ANSWERED by owner card: "Use h² everywhere". EM Form-B cubic switched to h² in 18 producers + table block EM column; 1/α = 137.03599912695. PR 15798 head e2ed2583bf (merged main in). Open: EW α_v cubic (N_v) still ħ_q²; separate owner card raised (switch moves N_v by 1.5e-10 relative).
+- 2026-12-19 12:15Z: EW card answered "Switch EW to h squared"; done on PR 15798 (8dc7705f57, merge 42cf7cfc3c). 27 scripts, N_v = 262.418168859.
 
 <!-- file:section-proof-sketches.md (modified 2026-12-19 04:34Z) -->
 #### Section: proof sketches to full proofs (bean qou-skf0)
@@ -842,6 +843,17 @@ None owned by this thread. Related: qou-z4wf (colour sl3, B1 route sent to colou
 #### Next step
 Fold in the vev-sign result when the q-order thread (cmsg_011bkBLBMGfXd4kzKFRJBWKuJwBAdq5jH8L4xG812sQBng) lands D2, then D1 (matter content). That goes in a small follow-up PR, since 14200 has merged.
 
+<!-- file:section-thin-bean-pages.md (modified 2026-12-19 12:15Z) -->
+#### Section: thin generated pages (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuCDB69Wx6ExhYXK9rfNmQi4)
+updated-at: 2026-12-19 (follow-on started)
+status: working
+PRs:
+- cat-harness-tools#2662 merged (thin bean pages, raw body fetch).
+- cat-harness-tools#2695 open, green (jsonld:site:check warn-only + kg-export view mode), head a1f7123, branch claude/jsonld-site-warn-1797681405, handed to merge thread.
+- cat-harness-tools#2697 open (issue #2696): translation status pages link one shared translation-sources.css instead of inlining ~6 KB per page (~1,089 pages). Head fb38199, branch claude/translation-status-thin-1797682446. Waiting on CI.
+open questions: none
+next: when 2697 is green, hand it to the merge thread; then index re-pin + qou pin bump + site rebuild (merge thread) makes both live.
+
 <!-- file:section-weak-carrier-em-exponent.md (modified 2026-12-19 01:03Z) -->
 #### Section: Settle weak carrier and EM exponent
 
@@ -926,7 +938,6 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 | `section-shifted-mass.md` | 2026-12-06 18:43Z |
 | `section-spacing-radius-law.md` | 2026-12-06 22:41Z |
 | `section-strong-cp-colour.md` | 2026-12-13 23:51Z |
-| `section-thin-bean-pages.md` | 2026-12-13 22:56Z |
 | `section-u1-bring-su2.md` | 2026-12-06 22:38Z |
 | `section-weak-mixing-port-cap.md` | 2026-12-14 11:13Z |
 <!-- section-files:end -->
@@ -1031,3 +1042,4 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T12:01:20Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T12:03:04Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T12:07:22Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T12:16:32Z keeper: heartbeat (0 live peer(s) under qou-swrm).
