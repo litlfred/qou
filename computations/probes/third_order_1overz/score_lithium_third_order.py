@@ -15,7 +15,7 @@ import os
 import re
 import sys
 
-from mpmath import mp, mpf, nsum, inf
+from mpmath import mp, mpf, zeta
 
 mp.dps = 40
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -46,7 +46,9 @@ def extrapolate(seq):
     det = x1 ** -4 * x2 ** -5 - x2 ** -4 * x1 ** -5
     A = (d1 * x2 ** -5 - d2 * x1 ** -5) / det
     B = (x1 ** -4 * d2 - x2 ** -4 * d1) / det
-    tail = nsum(lambda L: A * (L + mpf(1) / 2) ** -4 + B * (L + mpf(1) / 2) ** -5, [L2 + 1, inf])
+    # sum_{L > L2} of the fit, in closed form: Hurwitz zeta at a = L2 + 3/2
+    a = mpf(L2) + mpf(3) / 2
+    tail = A * zeta(4, a) + B * zeta(5, a)
     return seq[L2], tail, seq[L2] + tail
 
 
