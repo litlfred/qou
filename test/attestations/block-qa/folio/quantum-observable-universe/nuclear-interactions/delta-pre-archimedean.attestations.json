@@ -229,6 +229,23 @@
           "reviewed_at": "2026-11-21T08:13:15.206Z",
           "md": "912947f00635"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dc97ed150008",
+          "ts": "734ea4bbf74f",
+          "lean": "ea67d98301c4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:strangler-hub-worker",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T22:39:24.903Z",
+        "reviewed_sha": "3f0c4eca2a6325f9291cc7af455a80a9242c3de2",
+        "evidence": "The edit renames the fibre difference Delta(net) to x_n - x_p in statement and proof; the claims (fold commutes with subtraction; a nonlinear tau does not) still match QOU.ParticleInteractions.fold_commutes_sub and the squaring witness in delta_pre_archimedean.lean.",
+        "notes": "minor: the parenthetical tr_M(n - p) = sum_lambda y_lambda chi_lambda(n - p) is the standard character expansion of the Markov trace, proved for H_3 at convention D in NucleonCharacterChannels.markov_trace_split_conventionD, not in this module."
       }
     ],
     "proof-rater-strategy-clarity": [
