@@ -1,0 +1,4 @@
+braid True inv True
+e spin-1/2 module C = -(q**2 + 1)**2/(2*q**2)  at q=1: -2  vs -d^2/2: 0
+mu spin-1/2 module C = -(q**2 + 1)**2/(2*q**2)  at q=1: -2  vs -d^2/2: 0
+tau spin-1/2 module C = -(q**2 + 1)**2/(2*q**2)  at q=1: -2  vs -d^2/2: 0

@@ -21,6 +21,7 @@
     "papers/quantum-observable-universe/blocks/ident-borromean-diquark-quadrupole-split"
   ],
   "leanRef": "qou:QOU.StandardModel.PostLandingSmClassDischarges.post_landing_sm_class_discharges_package",
+  "leanVerified": true,
   "text": "post-landing-sm-class-discharges-proof.md",
   "provenance": "authored"
 }

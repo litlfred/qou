@@ -22,6 +22,21 @@
         "reviewed_at": "2026-12-18T14:33:01.203251Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "Items 1-3 and the T0^9 part of item 4 agree with QOU/EightfoldWay/GarsideAmphichiralityAndTreeLevelStrongCpVanishing.lean (amphichiralConjW_mirrorHom_and_anti_zpow :304, ocneanuTraceLevelNCleared_gluonZPow_bar_even :913, level2_and_level3_gluonZPow_bar_odd_zero :939, gluonUnit_and_inv_cubic_annihilator :1012, level2_and_level3_gluonZPow_chebyshev_closed_form :1141, single_chiral_t29_bar_odd_positive_vs_balanced_singlet_zero :1352). Mismatch in item 4 trailing clause: md says 'every balanced chiral/anti-chiral flux-tube configuration [has] zero total writhe and zero bar-odd Ocneanu trace at every level N'; Lean BalancedSingletTubeConfig (:1324) is three integers and only proves totalWrithe = 0 (true by the definition :1330, sum + its negation) and q^0 - qi^0 = 0; the zero bar-odd trace is proved only for the single pair T0^9 + mirror(T0^9). Unproved trailing claim (owner rule 2026-12-11 (3)). Minor: item 4 states the explicit bar-odd formulas as equalities, Lean main statement gives only positivity (formulas are internal haves); item 3 level-2 formula is the Lean one multiplied by [2]_q on both sides."
+      },
+      {
+        "field_hash": {
+          "md": "d5e0afff7725",
+          "ts": "9043b1656bd2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rb-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:37:29.803070Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Re-review at b0733af8223. Items 1-4 agree with folio/quantum-observable-universe/lean/QOU/EightfoldWay/GarsideAmphichiralityAndTreeLevelStrongCpVanishing.lean: amphichiralConjW_mirrorHom_and_anti_zpow :304, braid3Eq_amphichiral_gluonWordZPow :440, ocneanuTraceCleared_conj/_mirrorIso :846/:856, ocneanuTraceLevelNCleared_gluonZPow_bar_even :913, level2_and_level3_gluonZPow_bar_odd_zero :939 (lean.ref), gluonUnit_and_inv_cubic_annihilator :1012, level2_and_level3_gluonZPow_chebyshev_closed_form :1141 (level-2 formula now matches conjunct 1 exactly; level-3 [3]_q form = conjunct 3), single_chiral_t29_bar_odd_closed_forms :1481 (checked by hand: difference of :1343/:1359 closed forms gives the md sums), single_chiral_t29_bar_odd_positive_vs_balanced_singlet_zero :1389 (q>1 positivity), balanced_mirror_pair_bar_odd_zero :1501 (arbitrary x,y, every N; md item 4 tail now states exactly this; the former flux-tube-configuration claim is gone). Compiled lean-direct exit 0; #print axioms propext/Classical.choice/Quot.sound (braid parts propext only), no sorryAx. No measured values. Minor (not blocking): proof md item 3 handles k<0 via 'conjugated by sigma_1 Delta_3' (should read Delta_3, and the Lean htr2_neg/htr3_neg :1199/:1258 instead runs the same cubic recurrence on g^-1)."
       }
     ]
   }

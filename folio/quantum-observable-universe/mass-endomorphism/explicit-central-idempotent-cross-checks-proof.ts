@@ -1,6 +1,7 @@
 import { proof } from "../../schema/builders";
 
 export default proof({
+  sketch: false,
   label: "prf:explicit-central-idempotent-cross-checks",
   title: "Proof of The Murphy–Lagrange elements $e_\\lambda$ are the central primitive idempotents of $H_n(q)$",
   uses: [
@@ -9,6 +10,7 @@ export default proof({
     "prop:hoefsmit-seminormal-form",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-18", body: "Reviewed as a full proof (bean qou-skf0, 2026-12-18): the QA sketch-candidate flag was checked; any deferred step is written out here, or the flagged wording is commentary outside the proof." },
     {
       kind: "note",
       date: "2026-12-07",
