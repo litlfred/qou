@@ -59,3 +59,11 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-19 — claimed (thread "Write contact weight as a Turaev–Viro trace", branch claude/project-thread-vzhv64)
 Step: measure how far T2/T3 move when the per-generator V̂ under normalized_plancherel is replaced by the convention-D Markov trace of the block word (same trace as T1). Measure first; no production change without an owner card.
+
+## 2026-12-19 measurement (thread "Write contact weight as a Turaev-Viro trace")
+T1 already uses the convention-D block word traces (v_p=0.629328, v_n=0.475134). T2/T3 still read the witness interface factors. Swapping in `load_interleaved_convention_d_factors` (same file) at q0, full_pairs T3:
+- interfaces: V_pp 0.10453 -> 0.61269 (= z_D), V_nn 0.10453 -> 0.40363, V_pn 0 -> 0.50823; intra-block split (0.671, 1.055)/(0.552, 1.088) -> sqrt split 0.7933/0.6893.
+- B_MeV witness -> convD (AME is a reference column only, nothing fitted): D 3.047 -> 1.641 (2.225); T 7.561 -> 4.162 (8.482); 3He 7.552 -> 3.733 (7.718); 4He 14.05 -> 7.33 (28.30); 6Li 32.90 -> 17.19 (31.99); 12C 136.0 -> 71.3 (92.2); 16O 243.4 -> 127.7 (127.6); 56Fe 3022 -> 1594 (492).
+- T2 falls about 35-40 percent and T3 roughly halves at every A.
+- Second inconsistency: `predict_binding` hardcodes T1_atom = 0 because the witness V_pn = 0. Under convention D V_pn = 0.508 is nonzero, so that structural zero no longer holds.
+Measured only; production unchanged pending an owner card. Script: /mnt/project-files/handoff/m45w-t2t3-convD-compare-2026-12-19.py
