@@ -126,4 +126,22 @@ Lean, `QOU/Observations/BetheLogSeries.lean` (generic field, sorry-free; axioms 
 - `division_step`: (w² − a)/(w + a) = (w − a) + a(a − 1)/(w + a);
 - `power_over_linear`: w^m = (w + a)·Σ_{i<m} w^i(−a)^{m−1−i} + (−a)^m, which makes ∫ w^m/(w + a) a polynomial in a plus (−a)^m ln((1 + a)/a).
 
-Not formalised: the analytic change of variables and the integral evaluation. Not proved at all: the constant 2 + 4 ln 2 and the termwise interchange behind the series identity. Those are the remaining gap.
+Not formalised: the analytic change of variables and the integral evaluation. The constant 2 + 4 ln 2 is now derived; see the next subsection.
+
+### Where 2 + 4 ln 2 comes from (derivation, analytic, not in Lean)
+
+ln k₀(1S) = −lim_{ε→0} [ ∫_ε^1 F(y) dy/y + 2 ln ε ]. On [ε, 1] the series F = Σ f_k converges uniformly, because T = w² ≤ ((1−ε)/(1+ε))² < 1. So the integral can be taken term by term: ∫_ε^1 f_k/y = I_k − A_k(ε), with A_k(ε) = ∫_0^ε f_k/y.
+
+For small y, f_k(y) = 16 y e^{−4ky}(1 − 2ky)·(1 + O(y + y/k + k y³)), using (1−y)^{2k}/(1+y)^{2k} = e^{−4ky}(1 + O(k y³)). Hence A_k(ε) = G(kε)/k + r_k(ε), where
+
+G(t) = 16 ∫_0^t e^{−4u}(1 − 2u) du = 2 − 2e^{−4t} + 8t e^{−4t},  G(∞) = 2,
+
+and Σ_k |r_k(ε)| ≲ Σ_k [min(ε², k^{−2}) + k·min(ε⁴, k^{−4})] = O(ε) → 0. Then
+
+ln k₀ = T − lim_ε [ Σ_k (2 − G(kε))/k + 2 ln ε ],  T = Σ_k (2/k − I_k),
+
+and Σ_k (2 − G(kε))/k = Σ_k (2e^{−4kε} − 8kε e^{−4kε})/k = −2 ln(1 − e^{−4ε}) − 8ε e^{−4ε}/(1 − e^{−4ε}) → −2 ln(4ε) − 2. The bracket therefore tends to −2 − 4 ln 2, which gives
+
+**ln k₀(1S) = 2 + 4 ln 2 + Σ_{k≥1} (2/k − I_k).**
+
+The constant read off numerically is reproduced exactly. Status: derived (an analytic argument with the error bounds sketched above), checked to 32 digits against the independent so(4,2) route. It is not formalised. A Lean proof would need the uniform convergence on [ε, 1] and the remainder bound. The 2 comes from the boundary weight 8t e^{−4t}, and 4 ln 2 = 2 ln 4 comes from the scale 4ky of (1−y)^{2k}/(1+y)^{2k} ≈ e^{−4ky}.
