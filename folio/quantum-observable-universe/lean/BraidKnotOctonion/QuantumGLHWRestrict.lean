@@ -4,7 +4,6 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.JimboGL
 import BraidKnotOctonion.QuantumGLHWBranching
-import BraidKnotOctonion.QuantumGLCommutant
 import BraidKnotOctonion.QuantumGLHWDim
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Projection
@@ -73,8 +72,11 @@ theorem slice_jimbo_heckeIncl (q : K) (hq : q ≠ 0) (m : ℕ) (x : Hecke K q q�
 theorem jimbo_heckeIncl_mem_peelSpace (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ) (x : ℕ)
     (z : Hecke K q q⁻¹ m) {v : (Fin (m + 2) → Fin d) → K} (hv : v ∈ peelSpace q m μ x) :
     jimbo d q hq (m + 1) (heckeIncl K q q⁻¹ m z) *ᵥ v ∈ peelSpace q m μ x :=
-  ⟨hwSpaceOf_inv_eq q (m + 1) μ ▸ mulVec_mem_hwSpace (jimbo_mem_commutant q hq (m + 1) _)
-      (hwSpaceOf_inv_eq q (m + 1) μ ▸ hv.1), fun y hy => by
+  ⟨by
+    have h := QuantumGLRing.apply_mem_hwSpaceOf (QuantumGLRing.rhoGL_mem_commutant q q⁻¹
+      (mul_inv_cancel₀ hq) (m + 1) (heckeIncl K q q⁻¹ m z)) hv.1
+    rw [rhoGL_inv_eq] at h
+    exact h, fun y hy => by
     rw [slice_jimbo_heckeIncl, hv.2 y hy, mulVec_zero]⟩
 
 omit [NeZero d] in
@@ -213,7 +215,7 @@ noncomputable def hwTrace (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ)
     (z : Hecke K q q⁻¹ m) : K :=
   LinearMap.trace K (hwSpace q m μ)
     ((Matrix.mulVecLin (jimbo d q hq m z)).restrict fun _ hv =>
-      mulVec_mem_hwSpace (jimbo_mem_commutant q hq m z) hv)
+      endOf_jimbo_mem_hwSpace q hq m z hv)
 
 /-- The trace of the restricted action `ι z` (`z ∈ H_{m+1}`) on the peel piece `P_k`. -/
 noncomputable def peelTrace (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ)

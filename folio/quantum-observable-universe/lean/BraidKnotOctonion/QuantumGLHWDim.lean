@@ -10,7 +10,7 @@ import BraidKnotOctonion.QuantumGLCommutantEnd
 Bean `qou-gl343`. `finrank_hwSpace_le_numSYT` gives `dim HW_μ ≤ f^μ` for every dominant `μ`.
 This file proves equality, over a linearly ordered field at `q` not a root of unity.
 
-The argument is a squeeze. `range_jimbo_eq_commutant` (G3.4) and `finrank_range_jimbo` give
+The argument is a squeeze. `range_rhoGL_eq_commutant` (G3.4) and `finrank_range_jimbo` give
 `Σ_λ (f^λ)² = dim ρ(H) = dim B' ≤ Σ_μ (dim HW_μ)²`, where `λ` runs over partitions of `m+1`
 with at most `d` rows. `hstar_occWeights` gives the reverse inequality. Each term is bounded
 termwise, and the map `μ ↦ λ(μ)` from dominant occurring weights to such partitions is injective,
@@ -23,7 +23,7 @@ The isomorphism `HW_λ ≅ S_λ` of `H`-modules is not proved here.
 
 ## Base ring (§7c)
 
-A linearly ordered field `L` (strict ordered ring), inherited from `range_jimbo_eq_commutant`,
+A linearly ordered field `L` (strict ordered ring), inherited from `range_rhoGL_eq_commutant`,
 whose complete-reducibility step uses an anisotropic dot product. The any-field case is #7874.
 -/
 
@@ -39,8 +39,42 @@ omit [NeZero d] in
 /-- **The dot-product complement is a complement** (anisotropy over an ordered field). -/
 theorem _root_.QOU.SchurWeyl.QuantumGLRing.isCompl_dotPerp {ι : Type*} [Fintype ι]
     (W : Submodule L (ι → L)) : IsCompl W (QuantumGLRing.dotPerp W) := by
-  have h : QuantumGLRing.dotPerp W = QuantumGL.dotPerp W := by ext v; exact Iff.rfl
-  rw [h]; exact QuantumGL.isCompl_dotPerp W
+  set B : LinearMap.BilinForm L (ι → L) := dotProductBilin L L
+  have hrefl : B.IsRefl :=
+    fun (x y : ι → L) (h : B x y = 0) => by
+      change x ⬝ᵥ y = 0 at h
+      change y ⬝ᵥ x = 0
+      rw [dotProduct_comm]; exact h
+  have heq : QuantumGLRing.dotPerp W = B.orthogonal W := by
+    ext v
+    simp only [LinearMap.BilinForm.mem_orthogonal_iff, LinearMap.BilinForm.IsOrtho]
+    exact Iff.rfl
+  rw [heq, LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint hrefl, ← heq,
+    Submodule.disjoint_def]
+  intro x hx hx'
+  exact dotProduct_self_eq_zero.mp (hx' x hx)
+
+omit [LinearOrder L] [IsStrictOrderedRing L] [NeZero d] in
+/-- `q − q⁻¹ ≠ 0` when `q` is not a root of unity. -/
+theorem sub_inv_ne_zero_of_notRootOfUnity {q : L} (hq : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) : q - q⁻¹ ≠ 0 := by
+  intro h
+  have h1 : q = q⁻¹ := sub_eq_zero.mp h
+  apply hq2 2 two_pos
+  rw [sq]
+  nth_rewrite 2 [h1]
+  exact mul_inv_cancel₀ hq
+
+omit [LinearOrder L] [IsStrictOrderedRing L] [NeZero d] in
+/-- The Jimbo action preserves each highest-weight space: the coordinate form of
+`apply_mem_hwSpaceOf` for `rhoGL`. -/
+theorem endOf_jimbo_mem_hwSpace (q : L) (hq : q ≠ 0) (m : ℕ) (x : Hecke L q q⁻¹ m)
+    {μ : Fin d → ℕ} {v : (Fin (m + 1) → Fin d) → L} (hv : v ∈ hwSpace q m μ) :
+    QuantumGLRing.endOf L d (m + 1) (jimbo d q hq m x) v ∈ hwSpace q m μ := by
+  rw [← hwSpaceOf_inv_eq] at hv ⊢
+  have h := QuantumGLRing.apply_mem_hwSpaceOf
+    (QuantumGLRing.rhoGL_mem_commutant q q⁻¹ (mul_inv_cancel₀ hq) m x) hv
+  rwa [rhoGL_inv_eq] at h
 
 omit [NeZero d] in
 /-- **F2: the highest-weight vectors generate `V`.** -/

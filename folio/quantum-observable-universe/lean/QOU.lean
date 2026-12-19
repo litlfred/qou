@@ -440,6 +440,7 @@ import MathlibExt.QCharacter
 import MathlibExt.QuadraticIrrationalBadlyApproximable
 import MathlibExt.QuantumPlaneOpposite
 import MathlibExt.DeckInvolution
+import MathlibExt.DomainWallZeroMode
 import MathlibExt.BarParityCoupling
 import MathlibExt.HiggsZOrdering
 import MathlibExt.QuantumTorus
@@ -1377,6 +1378,7 @@ import QOU.Core.UniversalRMatrixPentagonBridge
 import QOU.Core.UniversalityVolumeBlindAlgebra
 import QOU.Core.UqSl2HochschildComplex
 import QOU.Core.VacuumLoopExtension
+import QOU.Core.VacuumNoetherianRankTwo
 import QOU.Core.HeckeTranspose
 import QOU.Core.TLBraidingQuadratic
 import QOU.Core.ComponentChirality
@@ -1449,6 +1451,8 @@ import QOU.EightfoldWay.FanoOctonionRestrictionSeibergWittenDiscAndBringSpan
 import QOU.EightfoldWay.FermiPairWedge
 import QOU.EightfoldWay.FibreFunctorDimensionNotCategorical
 import QOU.EightfoldWay.FiniteFlavourCandidates
+import QOU.EightfoldWay.FlavourLevelSelection
+import QOU.EightfoldWay.FlavourEvenPartLevel
 import QOU.EightfoldWay.FlavourCartanWignerRowCapAndSpinorDoubleCover
 import QOU.EightfoldWay.FlavourColourDiscriminator
 import QOU.EightfoldWay.FlavourFundamentalMultiplets
@@ -2886,6 +2890,7 @@ import QOU.StandardModel.VacuumRingCarrierBridgesLaurent
 import QOU.StandardModel.VacuumRingDescent
 import QOU.StandardModel.VevFreeLawStructure
 import QOU.StandardModel.VevResolventContraction
+import QOU.StandardModel.VevDoubletLoopClosure
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 import QOU.StandardModel.WeinbergAngleRgAndStrangeMesonChannel
