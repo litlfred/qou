@@ -2,13 +2,13 @@
 # qou-zdz5
 $schema: bean/1.0.0
 title: 'DRAIN: Vol(4_1) Lambda-Cl2 wrong forms — 54 sites / 35 files still live (computations/ + docs/ never swept)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T15:22:10Z
-updated_at: 2026-10-04T15:12:25Z
+updated_at: 2026-12-19T02:06:49Z
 parent: qou-mub3
 ---
 
@@ -400,3 +400,6 @@ Was in-progress with no bean update since 2026-09-07 and no main commit naming i
 
 - 2026-12-15 15:47Z (round 3 slice 04, carriers thread, relayed by manager):
 - qou-zdz5: Re-measured on main. The three blocked sites are now clean: the pslq probe at line 367 and its witness at line 166, and substrate/knot-volumes.witness.json at line 32. Two live wrong forms remained, both comments next to correct values: m_tau_knot_prediction.py:12 and complex_fibre_cross_ratio.py:179-180. Both are fixed in PR #14852 (issue #14845), head 35ef4cb4b. Close the bean when that merges.
+
+## 2026-12-19 — completed (thread "Drain work items on epics")
+The bean said 'Close the bean when that merges'; PR #14852 merged 2026-12-15. Checked on main 1f81f1bc63: m_tau_knot_prediction.py:12 reads Vol(4_1) = 2 D(e^{iπ/3}) = 2 Cl_2(π/3) = 6 Λ(π/3) (correct), complex_fibre_cross_ratio.py uses 2·Cl_2(π/3).

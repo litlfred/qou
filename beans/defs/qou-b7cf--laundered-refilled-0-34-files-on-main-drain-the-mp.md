@@ -2,14 +2,14 @@
 # qou-b7cf
 $schema: bean/1.0.0
 title: LAUNDERED refilled 0 -> 34 files on main -- drain the mpf(str(f64)) sites
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-03T12:46:17Z
-updated_at: 2026-11-27T14:18:26Z
+updated_at: 2026-12-19T02:06:49Z
 parent: qou-9nnz
 ---
 
@@ -327,3 +327,6 @@ Status unchanged. Math or content, not a chore. Precision/witness-hygiene group:
 
 ## 2026-12-15 — owner card follow-up (thread "Probe lattice stiffness and anisotropy")
 PR #14871 (issue #14870): f64_into_mpmath_audit --tier LAUNDERED reports none on main. Three z/h f64 round-trips were left (entanglement_orders, tower_isotope_absolute, brane_tower_two_avenues_probe); they now read Q_MP, and the regenerated witnesses are unchanged. The other mpf(str(float(...))) sites wrap values that are float at source (SnapPy volumes, numpy traces). Complete when the PR merges.
+
+## 2026-12-19 — completed (thread "Drain work items on epics")
+The bean said 'Complete when the PR merges'; PR #14871 merged 2026-12-15. The remaining mpf(str(float(...))) sites wrap values that are float at source (SnapPy volumes, numpy traces), as recorded above.

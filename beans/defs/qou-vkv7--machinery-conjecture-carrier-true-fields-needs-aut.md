@@ -2,13 +2,13 @@
 # qou-vkv7
 $schema: bean/1.0.0
 title: 'Machinery/* conjecture-carrier :True fields (needs author intent)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-11T18:41:39Z
-updated_at: 2026-12-15T11:56:27Z
+updated_at: 2026-12-19T02:06:49Z
 parent: qou-5p7n
 ---
 
@@ -32,3 +32,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 2026-12-15 12:12Z drain manager, re-measured on main 129211883: ': True' still appears in KLRAlgebraBasic (2), KashiwaraCrystalBasic (1), HeckeTemperleyLieb/MarkovTraceOnHecke (3), SpectralSequenceBasic (2) (some may be comments); QDilogarithm, QPochhammer, DerivedCharacterCatalogue have none.
 
 - 2026-12-15 12:29Z (carriers thread, relayed by manager): PR #14634 (issue #14617, head af364ac1c) with the steward. No live True field remains; close when #14634 merges.
+
+## 2026-12-19 — completed (thread "Drain work items on epics")
+The bean said 'close when #14634 merges'; it merged 2026-12-15. Checked on main 1f81f1bc63: none of the named Machinery files (KLRAlgebraBasic, KashiwaraCrystalBasic, MarkovTraceOnHecke, QDilogarithm, QPochhammer, SpectralSequenceBasic, DerivedCharacterCatalogue) has a live `: True` field; the one hit in MarkovTraceOnHecke.lean is inside a removal-note code block.

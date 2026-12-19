@@ -2,13 +2,13 @@
 # qou-72rd
 $schema: bean/1.0.0
 title: 'GAP: two probes label the MUON value A as proton_q0; their anchor-stability claims are 3-4 orders of magnitude off'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T09:37:35Z
-updated_at: 2026-12-15T11:57:47Z
+updated_at: 2026-12-19T02:06:49Z
 parent: qou-2002
 ---
 
@@ -49,3 +49,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
 Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T2-anchors-literals (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).
+
+## 2026-12-19 — completed (thread "Drain work items on epics")
+PR #14609 (merged 2026-12-15) regenerated both probes. Checked on main 1f81f1bc63: neither flavor-split-alpha-bond-dilog.witness.json nor binding-qgaussian-ell1-ceiling-measurement.witness.json contains the muon value 1.1099785955…; the proton_q0 leg now carries the proton pin.

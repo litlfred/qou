@@ -8,7 +8,7 @@ priority: medium
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T18:10:00Z
-updated_at: 2026-12-15T11:56:10Z
+updated_at: 2026-12-19T02:06:49Z
 parent: qou-5p7n
 ---
 
@@ -391,3 +391,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 2026-12-15 12:10Z drain manager, re-measured on main 129211883: 3 live opaque `*_holds : Prop` fields remain: HeckeTemperleyLieb/Mathlib/HeckeAlgebra.lean:1177 (markov_axiom_holds), QOU/FluidDynamics/quantum_peter_weyl.lean:22 (peter_weyl_holds), QOU/LiftingDescent/antiparticle_crossing_reversal.lean:50 (crossing_reversal_holds). Every other hit is a comment recording a fixed carrier.
 
 - 2026-12-15 12:29Z (carriers thread, relayed by manager): PR #14634 (issue #14617, head af364ac1c) with the steward. QuantumPeterWeylStatement typed over O_q(SU2) in CompactQuantumMetrics/OqSU2PeterWeylFiltration.lean with witnesses; the antiparticle site is already typed and proved on main; HeckeAlgebra:1177 is a removal comment.
+
+## 2026-12-19 — re-checked after #14634 (thread "Drain work items on epics")
+Not done. On main 1f81f1bc63 two live opaque fields remain: QOU/FluidDynamics/quantum_peter_weyl.lean:22 `peter_weyl_holds : Prop` (QuantumPeterWeylContext) and QOU/LiftingDescent/antiparticle_crossing_reversal.lean:50 `crossing_reversal_holds : Prop`. The HeckeAlgebra.lean:1180 hit is a removal note. #14634 typed a separate statement (OqSU2PeterWeylFiltration) but did not retire the old carrier.

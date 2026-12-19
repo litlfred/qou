@@ -1,13 +1,13 @@
 ---
 # qou-dld9
 title: 'GAP: 12 producers compare results against a q0 reference at the OTHER anchor (11 are the tr_m_q_hecke defect exactly)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T21:42:27Z
-updated_at: 2026-12-15T19:55:13Z
+updated_at: 2026-12-19T02:06:49Z
 parent: qou-5vkl
 ---
 
@@ -186,3 +186,6 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 
 ## 2026-12-15 re-measure (issue #15016)
 reference_anchor_straddle_audit on main: 193 straddles, but 181 are a proton producer reading a witness that declares independent (not a straddle; the audit over-reports). Reads that have an anchor-matched twin: 3 (rho_k_h3a_residual_decomposition, assembly_chain_11_letter_recompute_probe, markov_peel_atomic_witness). Each documents why it reads muon (gated migration, two-frame comparison, deliberate base-name layout). rho_f_categorical_probe reads the -muon peel by design. No accidental straddle with a twin remains; suggest closing, with a follow-up to stop the audit counting independent references.
+
+## 2026-12-19 — completed (thread "Drain work items on epics")
+The bean's own last finding: no accidental straddle with a twin remains, suggest closing with a follow-up so the audit stops counting independent references. That follow-up merged as PR #15036 (straddle audit: a reference with no single pin is not a straddle).
