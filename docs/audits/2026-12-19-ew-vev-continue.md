@@ -134,6 +134,24 @@ The first row reproduces the block's 125.230 / 125.208 GeV. Two consequences, sc
 
 No production number changes; nothing here is wired.
 
+## 5. Is 6/5 a per-carrier rank factor? (follow-on, 2026-12-19 11:20Z)
+
+The corpus reads 6/5 = dim H₃ / dim Z(H₄) = |S₃|/p(4) (`six_fifths_eq_S3_over_partitions4`). Preregistered
+(project folder `mh-six-fifths-per-carrier/`) before computing: if 6/5 is the n = 4 value of a factor
+r(n) = (n−1)!/p(n) carried by every carrier (W = T(2,4) → n = 2, Z = T(2,6) → n = 3, H = T(2,8) → n = 4), the
+W → Z step must carry r(3)/r(2) = 4/3 as well. One map and one r were tested; no alternative was scored.
+
+| Test | Value | vs PDG |
+|---|---|---|
+| m_Z/m_W = (P₃/P₂) D², no rank factor (corpus) | 1.1348070 | +170 ppm |
+| m_Z/m_W with r(3)/r(2) = 4/3 | 1.5130760 | +33.4 % |
+| m_H = m_W (P₄/P₂) D⁴ · 6/5 (H-only) | 127.554 GeV | +1.88 % |
+| m_H = m_W (P₄/P₂) D⁴ · r(4)/r(2) = 12/5 | 255.107 GeV | +104 % |
+
+Scope (a): 6/5 is not a per-carrier invariant on the slot ladder under this map. If it is categorical, it
+acts only on the gauge → scalar step (spin 1 → spin 0), which is how `higgs-t28` uses it, and a derivation has
+to come from that step. Nothing is wired.
+
 ## Files
 
 Agent outputs (preregistrations, scripts, exact outputs) are in the project folder `ew-vev-attack-2026-12-18/{BETA,DBL,N12T}/`.
