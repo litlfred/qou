@@ -83,15 +83,15 @@ The bare term and the combined formula, evaluated at the proton-anchored $q_0$ w
 
 | Decay | $N$ | Shell | $\mathcal{Q}_{\mathrm{bare}}$ (MeV) | Error | Combined $Q$ (MeV) | Error | $Q_{\mathrm{exp}}$ (MeV) |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| ${}^{3}\mathrm{H}$ | $2$ | $1$ | $\approx 0.03675$ | $+97.5\%$ | $\approx 0.03675$ | $+97.5\%$ | $0.01861$ |
-| ${}^{14}\mathrm{C}$ | $8$ | $2$ | $\approx 0.14379$ | $-8.1\%$ | $\approx 0.14379$ | $-8.1\%$ | $0.15648$ |
-| ${}^{60}\mathrm{Co}$ | $33$ | $5$ | $\approx 0.08553$ | $-73.1\%$ | $\approx 0.31514$ | $-1.0\%$ | $0.31817$ |
-| ${}^{90}\mathrm{Sr}$ | $52$ | $6$ | $\approx 0.05482$ | $-90.0\%$ | $\approx 0.20198$ | $-63.0\%$ | $0.54590$ |
-| ${}^{137}\mathrm{Cs}$ | $82$ | $6$ | $\approx 0.15314$ | $-70.2\%$ | $0$ | $-100\%$ | $0.51400$ |
-| ${}^{210}\mathrm{Bi}$ | $127$ | $8$ | $\approx 0.52314$ | $-55.0\%$ | $\approx 1.92747$ | $+65.8\%$ | $1.16270$ |
+| ${}^{3}\mathrm{H}$ | $2$ | $1$ | $\approx 0.04553$ | $+144.7\%$ | $\approx 0.04553$ | $+144.7\%$ | $0.01861$ |
+| ${}^{14}\mathrm{C}$ | $8$ | $2$ | $\approx 0.30174$ | $+92.8\%$ | $\approx 0.30174$ | $+92.8\%$ | $0.15648$ |
+| ${}^{60}\mathrm{Co}$ | $33$ | $5$ | $\approx 0.16081$ | $-49.5\%$ | $\approx 0.59248$ | $+86.2\%$ | $0.31817$ |
+| ${}^{90}\mathrm{Sr}$ | $52$ | $6$ | $\approx 0.08928$ | $-83.6\%$ | $\approx 0.32895$ | $-39.7\%$ | $0.54590$ |
+| ${}^{137}\mathrm{Cs}$ | $82$ | $6$ | $\approx 0.29727$ | $-42.2\%$ | $0$ | $-100\%$ | $0.51400$ |
+| ${}^{210}\mathrm{Bi}$ | $127$ | $8$ | $\approx 0.44652$ | $-61.6\%$ | $\approx 1.64516$ | $+41.5\%$ | $1.16270$ |
 
-The bare term misses by $8$–$98\%$ and the combined formula by $1$–$100\%$. The single close entry (${}^{60}\mathrm{Co}$) sits among misses of tens of percent on both sides and is not evidence for the formula. The same computation reproduces Table 1 and the values of $J$ and $F_{\mathrm{deg2}}$ above.
+The bare term misses by $42$–$145\%$ and the combined formula by $40$–$145\%$; no entry comes within $39\%$ of the measured value. The values use the second-row skein readout $\hat{V}_j = z \cdot M_j[1][0] + M_j[1][1]$. The same computation reproduces Table 1 and the values of $J$ and $F_{\mathrm{deg2}}$ above.
 
 **Error structure**
 
-Let $\varepsilon = \delta q / q \approx 1.2 \times 10^{-8}$ (CODATA \cite{codata2022}). The parametric error is $O(\varepsilon)$, which is negligible. The structural errors are $O(1)$ relative to $\varepsilon$: at $z = q^3/(q^2+1)$ they are $8$–$98\%$ for $\mathcal{Q}_{\mathrm{bare}}$ and $1$–$100\%$ for the combined formula (table above), arising from nucleon ordering in $\mathcal{Q}_{\mathrm{bare}}$, degree-$2$ Rosso--Jones weighting over two knots, degree-tower truncation, and the vanishing of the $(1^3)$ Pauli branch. Whether the decomposition is complete is a separate claim; these residuals do not test it.
+Let $\varepsilon = \delta q / q \approx 1.2 \times 10^{-8}$ (CODATA \cite{codata2022}). The parametric error is $O(\varepsilon)$, which is negligible. The structural errors are $O(1)$ relative to $\varepsilon$: at $z = q^3/(q^2+1)$ they are $42$–$145\%$ for $\mathcal{Q}_{\mathrm{bare}}$ and $40$–$145\%$ for the combined formula (table above), arising from nucleon ordering in $\mathcal{Q}_{\mathrm{bare}}$, degree-$2$ Rosso--Jones weighting over two knots, degree-tower truncation, and the vanishing of the $(1^3)$ Pauli branch. Whether the decomposition is complete is a separate claim; these residuals do not test it.
