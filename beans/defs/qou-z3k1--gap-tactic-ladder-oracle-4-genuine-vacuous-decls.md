@@ -305,3 +305,10 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-19 — status-lag triage (qou-y48h), stays open
 Re-measured on main. `QOU/BraidsAndKnots/LevelSufficiency.lean`: `LevelSufficiency` is now a `def` projecting `hi.trace_eq`, and its docstring says the content is assumed. `mass-theory/mass-tower-coefficient-stratification.lean` proves only `stratumDepth term ≤ 4` by `cases term <;> decide`, scoped as well-definedness. Both are honestly labelled; neither is fixed. Status unchanged (todo).
+
+## 2026-12-19 — items 4 and 5 drained locally (thread "Close Lean backing gaps and formalise gists")
+Commit 8b47cab3e1 on local branch local-z3k1 (patch in /mnt/project-files/handoff/patches/z3k1-strangelet-borel-8b47cab3e1.patch); PR to follow once PR 15878 merges.
+- Item 4 `strangelet_double_beta`: now proves `double_beta_rate q = (q-1)^4/q^2` for `0 < q` (via `skein_amplitude_sq : s(q)^2 = (q-1)^2/q`), plus `double_beta_rate_pos` off `q = 1`. Hypothesis used. Also fixed a false docstring: s(q) = q^½ − q^−½ = 2 sinh(½ ln q), NOT tanh(ln q) (they differ by 0.4 % at q₀). Half-power count of the file unchanged at 2 (the def).
+- Item 5 `borel_partial`: had no consumer (lean.ref targets `borel_partial_resolution_table`); replaced by the case lemmas `borelRankPredicted_of_even/_of_odd`. Block caveat updated.
+- Checks on 8b47cab3e1: strangler clean vs 5648645201 (14 ratchets), nonexact-compute green, kg-update-check PASS, lean-direct exit 0 on both files.
+Still open, so stays in-progress: item 1 `LevelSufficiency` (needs a real Markov trace from the Hecke character tower) and item 2-bis `mass_tower_coefficient_stratification` (needs the Frobenius-integral machinery; honestly scoped as well-definedness).
