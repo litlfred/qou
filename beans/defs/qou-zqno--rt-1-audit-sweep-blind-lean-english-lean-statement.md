@@ -58,3 +58,11 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 - P07: partial reference.
 - P02 and P10: each has a tautological conjunct.
 The owner decisions are listed in §4 of the audit. Stays in-progress: further passes remain (81 of 849 done).
+
+## 2026-12-19 pass 5
+10 more blocks were audited (91 of 849 done). Results:
+- 8 are faithful.
+- F1: prop:murphy-basis. The lean.ref points at a Module.Basis wrapper, so the statement holds by construction (medium).
+- F2: prop:high-energy-impact-folding-rebound. The statement is an 86-conjunct omnibus with filler conjuncts (medium).
+- Sampler fix: a named-argument `:=` was being treated as the end of the statement, which truncated 3 statements.
+Audit: docs/audits/2026-12-19-roundtrip-blind-audit-pass5.md.
