@@ -65,6 +65,7 @@ impl H4Elem {
             HeckeLetter::Pos(g) => (g, false),
             HeckeLetter::Inv(g) => (g, true),
             HeckeLetter::Half(_) => panic!("Half letter not used in pure γγ H_4 words"),
+            HeckeLetter::Cap(_) => panic!("Cap letter not used in pure γγ H_4 words"),
         };
         let mut out: [Float; 24] = std::array::from_fn(|_| Float::with_val(p, 0));
         for (idx, w) in self.perms.iter().enumerate() {
