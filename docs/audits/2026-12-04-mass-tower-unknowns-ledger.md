@@ -20,6 +20,7 @@ labelled as one.
 | 2026-12-04 15:52Z | 18 | owner card "Apply all three": N16 derived, N19 derived, N21 merged into U-1; N17 reworded, no count change |
 | 2026-12-07 02:04Z | (register 26 → 24) | owner cards "Retire N25" and "Apply both": N25 derived from N20 (totality, PR 12676); N17 merged into N18 (extensivity, PR 12620); lepton restart filed under C-FW1 (PR 12635) |
 | 2026-12-19 | table B −2 | U-qJ answered (PR 15731); U-Pf closed, derived given N18 and N20 (no new choice) |
+| 2026-12-19 | table A synced to the register | N13 cited premise, N23 derived, N24 merged into N18 (all already in `intro-named-choices.md`; ledger was stale). Active mass-tower choices: N18, N20 |
 
 ## A. Named choices of the mass tower
 
@@ -29,15 +30,15 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 
 | Row | Content | Status now | Proposal | Rests on |
 |---|---|---|---|---|
-| N13 | Mass channel read on the closed-diagram layer (categorical trace) | choice | keep | — |
+| N13 | Mass channel read on the closed-diagram layer (categorical trace) | **moved to a cited premise** (Ocneanu–Jones Markov trace; register, checked 2026-12-19) | — | cited |
 | N16 | One-row colour tower: level k weighted by w_k = τ(P_k), levels summed | **closed: derived** (owner card 2026-12-04) | — (§1) | N13, rank two, def:mass-tower-su-q2-valued |
 | N17 | Slot-level additivity (source of the log in f) | **closed: merged** into N18 (owner card 2026-12-07) | — | N18 |
 | N18 | Extensivity over independent parts (pieces of a link, levels of a slot) | choice, reworded 2026-12-07 | keep | — |
 | N19 | Cluster decomposition | **closed: derived** from N18 (owner card 2026-12-04) | — (§2) | N18 |
 | N20 | Totality (defined at every fugacity x ≥ 0 and every q > 1) | choice, reworded 2026-12-07 | keep | — |
 | N21 | Binding unit Q_β(n) | **closed: merged** into U-1 (owner card 2026-12-04); scored row now in U = m_e/f/(1−ħ_q²) = 4.5450 MeV at q₀ (qbeta_e0.canonical, PR #11327) | — (§3) | U-1 |
-| N23 | Fixed presentations | choice | keep; research path: conjugation-invariant chart (§4) | — |
-| N24 | Vacuum form (sign of the subtraction) | choice, one bit | keep; group with N25 (§4) | N18 |
+| N23 | Fixed presentations | **closed: derived** (centre projection E_Z, owner 2026-12-04; register, checked 2026-12-19) | — (§4, route 3) | — |
+| N24 | Vacuum form (sign of the subtraction) | **closed: merged** into N18 (passivity above the unknot vacuum fixes λ > 0; register, checked 2026-12-19) | — | N18 |
 | N25 | Orientation x_k = 1/R̂_k | **closed: derived** from N20 (owner card 2026-12-07, PR 12676) | — | N20 |
 
 ## B. Other open inputs the mass tower depends on
