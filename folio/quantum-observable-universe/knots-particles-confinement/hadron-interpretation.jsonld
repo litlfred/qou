@@ -14,8 +14,7 @@
   "kind": "remark",
   "title": "Stability condition and abstract character of the hadron",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-coulomb-charge",
-    "papers/quantum-observable-universe/blocks/def-localized-hadron"
+    "papers/quantum-observable-universe/blocks/def-coulomb-charge"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-hadron",
   "tags": [

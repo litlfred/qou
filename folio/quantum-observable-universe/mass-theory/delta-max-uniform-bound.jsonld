@@ -16,8 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-jet-tower-convergence",
     "papers/quantum-observable-universe/blocks/prop-descent-eigenspaces",
-    "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization",
-    "papers/quantum-observable-universe/blocks/rem-mass-endomorphism-jet-tower"
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-delta-max-uniform-bound"

@@ -25,7 +25,6 @@ export default proposition({
     // ker tau-hat_n.
     "prop:descent-eigenspaces",
     "thm:markov-trace-factorization",
-    "rem:mass-endomorphism-jet-tower",
   ],
   cites: ["kassel1995", "leitner2026"],
   proofs: ["prf:delta-max-uniform-bound"],

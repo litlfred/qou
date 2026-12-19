@@ -9,7 +9,7 @@ export default proposition({
     },
   ],
   label: "prop:nuclear-spin-parity",
-  uses: ["prop:fermion-boson-knot-link", "conj:fermion-boson-weight", "def:stable-nucleus"],
+  uses: ["prop:fermion-boson-knot-link", "conj:fermion-boson-weight"],
   title:
     "Nuclear spin is integral for even $A$ and half-integral for odd $A$",
   tags: [
