@@ -2861,6 +2861,9 @@ import QOU.StandardModel.QuarkHyperchargeFromDeterminant
 import QOU.StandardModel.QuarkTopRowFromWeightSymmetry
 import QOU.StandardModel.QuarkWordMassDeterminant
 import QOU.StandardModel.CharmStrangeLabelCollapse
+import QOU.StandardModel.OrderingFlipNeedsRankTwo
+import QOU.StandardModel.QuarkMassOperatorRank
+import QOU.StandardModel.UpWordHolonomy
 import QOU.StandardModel.QuaternionicElectroweak
 import QOU.StandardModel.QuaternionicSpectralResolvents
 import QOU.StandardModel.RankFourReadingsDiffer
