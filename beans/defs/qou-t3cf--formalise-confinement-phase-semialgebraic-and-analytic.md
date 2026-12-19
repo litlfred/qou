@@ -20,4 +20,4 @@ Issue #14939; owner card tap 17:28:42Z 2026-12-15.
 
 - 2026-12-19 07:20Z: PR 15844 (head c62377b6ab): item 1 partial. PhaseBoundaryMinorZeros.lean proves a principal minor of a Laurent Gram matrix that is not identically zero has finitely many zeros on q > 1. Named gaps: loss of strict feasibility exactly on these sets (no Lean SDP definition); Tarski-Seidenberg missing from Mathlib. Item 2 (strict complementarity / implicit function theorem) not started.
 
-- 2026-12-19: item 2 landed on PR 15844 (b90ea7c531): active support constant on a preconnected phase under strict complementarity. Items 3-5 open.
+- 2026-12-19: item 2 partial on PR 15844 (b90ea7c531): active support is constant on a preconnected phase under strict complementarity. Still open for item 2: analyticity of the optimiser in q (needs the analytic implicit function theorem for the KKT system; Mathlib has the C^1 implicit function theorem only, so this gap is named). Done-when (3) needs no edit while the conjecture keeps items 2, 4, 5 open.
