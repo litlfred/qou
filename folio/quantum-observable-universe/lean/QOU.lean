@@ -2888,6 +2888,7 @@ import QOU.StandardModel.QuarkWordMassDeterminant
 import QOU.StandardModel.QuaternionicElectroweak
 import QOU.StandardModel.QuaternionicSpectralResolvents
 import QOU.StandardModel.RankFourReadingsDiffer
+import QOU.StandardModel.RankTwoProductForm
 import QOU.StandardModel.RealStructureCannotPickSignL
 import QOU.StandardModel.Resurgence
 import QOU.StandardModel.Row36DichotomyThetaBarLoopAndN47Range
