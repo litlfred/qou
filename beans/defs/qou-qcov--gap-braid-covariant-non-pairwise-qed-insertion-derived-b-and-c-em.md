@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-11-20T08:45:45Z
-updated_at: 2026-12-19T14:41:00Z
+updated_at: 2026-12-19T15:20:00Z
 parent: qou-7xl8
 ---
 
@@ -49,3 +49,7 @@ Still open: A covariant insertion with derived b ≠ 0, and the scale c_em witho
 
 ## 2026-12-19T14:41Z — claimed (thread "Finish mixing and electroweak PRs", https://claude.ai/code/session_0151ZZJze7GbKE84N9QASMQ6)
 Plan: literature first; then test second-order covariant candidates (charge-weighted Jucys–Murphy, full-twist-dressed charge, μ̄-type) for a derived b ≠ 0 on W_p/W_n; Lean first.
+
+## 2026-12-19T15:20Z — charge-only route closed at every body order (scope b); branch claude/qcov-charge-diagonal-scalar-2026-12-19 (205c17c7e5)
+The M-coefficient of a covariant O = a·1 + b·M is its (1,2) entry. Every polynomial in Q₁,Q₂,Q₃ (pairwise, Q₁Q₂Q₃, higher) is diagonal, so it is a scalar: b = 0. Lean (ring-level, sorry-free): QOU.BraidsAndKnots.ChargeDiagonalCovariantScalar. Audit: docs/audits/2026-12-19-qcov-charge-diagonal-insertions-are-scalar.md. μ̄(123)·Q₁Q₂Q₃ alone gives b = 0.
+Still open (scope a): b ≠ 0 needs a flavour-moving operator — spin-flavour magnetic term (DGG 1975) needs spin on the strands; the U_q(gl₂) Casimir has b ≠ 0 but is not an EM insertion. c_em still underived. PR awaits owner OK (math PR rule).
