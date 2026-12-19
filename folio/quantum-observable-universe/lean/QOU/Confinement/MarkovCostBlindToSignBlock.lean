@@ -53,6 +53,19 @@ as a Lean theorem of this file:
   (nine braid words, `G^w v = 0` including row 0) is a numerical
   instance.
 
+**All strands.** Nothing above depends on `n = 3`. The theorems take
+an arbitrary algebra `A` and an arbitrary element `w`, so they apply to
+`Hₙ(q)` for every number of strands `n` and to every braid word in
+`Bₙ`. For `Hₙ(q)` take `S` to be the sum of the Wedderburn blocks of
+the partitions with three or more rows. It is a two-sided ideal, and
+the convention-D Markov trace vanishes on it for every `n`
+(`ocneanuWeight_conventionD_eq_zero_of_three_rows` is stated for
+general `n`). The two-row weights are nonzero
+(`HeckeTemperleyLieb/OcneanuWeightTwoRowPositive.lean`), so the trace
+form's radical lies in `S`. Hence any radical direction `v` has
+`V ∈ S`, both absorption hypotheses hold, and `y₀ = 0` for every braid
+on every number of strands. At `n = 3`, `S` is the sign block above.
+
 Consequence: to break the degeneracy a cost must leave the convention-D
 Markov trace (outside the D7 ruling) or be non-linear. A linear
 Markov-trace cost, with any braid inserted on either side, cannot
@@ -88,7 +101,7 @@ theorem braidCostLeft_pairing (tr : A →ₗ[R] R) (w : A) (b : Fin d → A)
   unfold braidCostLeft combo
   rw [Finset.mul_sum, map_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [mul_smul_comm, map_smul, smul_eq_mul, mul_comm]
+  rw [Algebra.mul_smul_comm, map_smul, smul_eq_mul, mul_comm]
 
 /-- Pairing a right-inserted cost with `v` is the trace of `V·w`. -/
 theorem braidCostRight_pairing (tr : A →ₗ[R] R) (w : A) (b : Fin d → A)
@@ -98,7 +111,7 @@ theorem braidCostRight_pairing (tr : A →ₗ[R] R) (w : A) (b : Fin d → A)
   unfold braidCostRight combo
   rw [Finset.sum_mul, map_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [smul_mul_assoc, map_smul, smul_eq_mul, mul_comm]
+  rw [Algebra.smul_mul_assoc, map_smul, smul_eq_mul, mul_comm]
 
 /-- **Every left-inserted cost is orthogonal to the radical direction**,
 whatever the braid `w`, provided the trace vanishes on a submodule `S`
