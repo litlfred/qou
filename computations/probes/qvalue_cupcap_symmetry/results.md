@@ -95,3 +95,11 @@ measured β⁻ transitions into odd-odd N = Z daughters. Q in MeV:
 The label was ruled by the owner (cards 2026-12-07 06:45Z and 08:34Z,
 docs/audits/2026-12-07-odd-odd-nz-sign.md). This is evidence for that ruling's owner; nothing is
 changed here.
+
+## Cross-reference (2026-12-19, PR 15928 at e5a6f3c188, unbonded-contact thread)
+
+PR 15928 finds that production's odd-odd N = Z double difference swings from −16 to +24 MeV, all
+of it from the mixed-cell cusp. The measured double difference falls smoothly from 6.8 to 2.2 MeV
+between A = 10 and 58, and a constant P0 = 6.29 matches 0 of 13. So the singlet arm here is not
+only too large at A = 6; as a constant it has the wrong A-dependence. Any T = 0 pair term has to
+fall with A.
