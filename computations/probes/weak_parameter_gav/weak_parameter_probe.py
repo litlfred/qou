@@ -1,10 +1,11 @@
 import sys, json
 sys.path.insert(0, "/home/user/qou/tools/qou-substrate/python")
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
+from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (qou-rlqb)
 import mpmath as mp
 from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
-q0 = mp.mpf("1.1099785827513808"); t = mp.cbrt(q0)
+q0 = q_at(); t = mp.cbrt(q0)
 ga_ref = mp.mpf("1.2630"); vud_ref = mp.mpf("0.97373")
 def qn(k, b): return (b**k - b**-k)/(b - 1/b)
 out = {}

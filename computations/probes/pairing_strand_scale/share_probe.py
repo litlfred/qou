@@ -2,10 +2,11 @@ import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'tools', 'qou-substrate', 'python'))
 from mpmath import mp, mpf
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (qou-rlqb)
 from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 set_compute_dps()
-q = mpf('1.1099785827513808'); y11 = q**2/(q**2+1)**2; y2 = 1-y11
+q = q_at(); y11 = q**2/(q**2+1)**2; y2 = 1-y11
 au = mpf('3.41065')/mpf('0.5'); al = mpf('2.68792')/mpf('0.5'); sf = mpf('6.07')
 shift = lambda su, sl: au*(su-mpf(1)/2) - al*(sl-mpf(1)/2)
 f = lambda x: mp.nstr(x, 12)

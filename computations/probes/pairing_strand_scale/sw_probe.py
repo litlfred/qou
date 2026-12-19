@@ -2,10 +2,11 @@ import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'tools', 'qou-substrate', 'python'))
 from mpmath import mp, mpf
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (qou-rlqb)
 from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 set_compute_dps()
-q=mpf('1.1099785827513808'); n=lambda k:(q**k-q**-k)/(q-1/q)
+q=q_at(); n=lambda k:(q**k-q**-k)/(q-1/q)
 y11=q**2/(q**2+1)**2;y2=1-y11
 d27=mpf(str(json.load(open('rep.witness.json'))['q']['27']))
 rel=lambda a,b:abs(a-b)/b
