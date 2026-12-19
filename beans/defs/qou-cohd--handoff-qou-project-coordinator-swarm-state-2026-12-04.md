@@ -1,6 +1,5 @@
 ---
 # qou-cohd
-$schema: bean/1.0.0
 title: 'Handoff: QOU project coordinator, swarm state (2026-12-04; every thread keeps its own section)'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-13T23:00:00Z
+updated_at: 2026-12-19T04:03:33Z
 parent: qou-s028
 ---
 
@@ -1527,3 +1526,9 @@ Updated 2026-12-14 11:13Z (replaces earlier text; history is in git and the bean
 1. Write route-A prereg (placement average, A=2 and chains A=3,4) in a new probe dir, commit before running.
 2. When /tmp/ip.log finishes: commit ground-state-exact-maximum witness, update RESULTS.md, gates, PR comment.
 - 11:12Z owner (in N26 thread): placement average is only a start; keep symmetric bond and N26 classes as backups (one may be right); look at the weak vertex's one-sided averaging from braiding ((1+o)^-2, PR 12419): test a braiding-oriented pn/np weighting too, report all.
+
+## Thread "Run zero-fit benchmarks" (cmsg_011bkBLBMGfXd4kzKFRJBWKuVdyupD617NGJrmFExE6Mtn), update 2026-12-19 04:05Z
+Branch claude/project-thread-847z3v, PR https://github.com/litlfred/qou/pull/15791 (issue 15790), handed to the merge steward. Milestone qou-zfm0: zf2a, zf3b, zf4a, zf1h closed; zf2b (35/36), zf4b (6/12 bar, 12/12 sign) partial runs; other blocked beans narrowed in docs/audits/2026-12-19-zfm0-blocked-narrowing.md. Next: Lean lemma for the zf2a Z-additivity step; chromium-miss literature.
+
+### Owner questions
+- Add the Z-squared scaling paragraph to prop:rydberg-scale-balance? Card cmsg_011bkBLBMGfXd4kzKFRJBWKuXDnRcv1LWCm2Vmaf6Qq543 in this thread. Recommended: add. Default if unanswered: nothing changes, derivation stays in docs/audits/2026-12-19-zf2a-z-scaling-from-charge-additivity.md.
