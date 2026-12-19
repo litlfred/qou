@@ -10,7 +10,8 @@ tags:
     - coulomb
     - number-theory
 created_at: 2026-12-15T14:45:00Z
-updated_at: 2026-12-15T20:30:00Z
+updated_at: 2026-12-19T04:30:00Z
+parent: qou-v2om
 ---
 
 Owner card 2026-12-15 14:37Z: "Full proof with van der Corput". Goal: in Lean,

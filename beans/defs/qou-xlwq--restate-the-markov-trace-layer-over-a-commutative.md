@@ -9,7 +9,8 @@ tags:
     - base-ring
     - strangler
 created_at: 2026-12-11T20:18:04Z
-updated_at: 2026-12-11T20:18:04Z
+updated_at: 2026-12-19T04:30:00Z
+parent: qou-c8sz
 ---
 
 Owner card tap 2026-12-11, verbatim option "Re-admit, tied to a bean (Recommended)" (docs/coordination/owner-rulings.md, row 2026-12-11 base-ring). The files built on the field-only Markov-trace / seminormal layer are re-admitted as base-ring exceptions in docs/audits/base-ring-exceptions.json, each naming this work item; the entries drain when this work item lands.
