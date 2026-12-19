@@ -230,3 +230,21 @@ Overlap with my Dec 12 Lean (not removed; both compile): row 32 `SmRowsMobiusCum
 - New negatives added: G8 × K[2] and K[2] × seesaw scale. New conflict recorded: CKM conditional B vs the V_ud/g_A Cabibbo-class conditional (J ≠ 0 vs J = 0).
 - Still untested and the only stateable leads: Tait-edge weights from jet / GS-filtration orders and the relabelling and cable averages on the pairing cell; rows 4, 5-10 kinetic operators (need a doubler-free premise); row 36.
 - The matrix cells mark what these merged audits say; I did not reopen each PR's proof. Scope (a), nothing wired, no Conditional row proposed.
+
+## 16d. Relabelling-average arm of the Tait pair conductance (A ≤ 5, exact; preregistered in `sm36_tait_pair_conductance/PREREGISTRATION.md`)
+
+Probe `probe_relabel.py`, output `probe_relabel.out.txt`, arb 200 bits. Word `v W v⁻¹` with v a product of adjacent 3-ribbon swaps (9 crossings each), averaged over all A! labellings with weights q^{2ℓ(v)} (primary) or 1 (uniform). Terminals and letter rule as in §15d.
+
+| A | arm | middle bond, primary / uniform | bond-average, primary / uniform |
+|---|---|---|---|
+| 3 | S | 7.5 / 7.5 | 4.25 / 4.25 |
+| 4 | S | -0.000688 / -0.000688 | 8.666 / 8.666 |
+| 5 | S | -0.000688 / -0.000688 | 6.750 / 6.750 |
+| 3 | U | 3.48 / 3.32 | 4.44 / 4.16 |
+| 4 | U | 9.02 / 8.00 | 5.55 / 5.07 |
+| 5 | U | 12.18 / 10.40 | 7.15 / 6.34 |
+
+Findings (scope a, nothing wired):
+- The signed (Goeritz) arm is exactly invariant under the relabelling average: every value equals the single-word value at the same A (e.g. 8.666 and 6.750 for the bond average). That is the expected behaviour of a conjugation-invariant quantity, and it means the owner's braid-average point changes nothing for the signed network. It also means the signed arm is already "averaged".
+- The unit-conductance arm is not conjugation invariant (conjugating adds 18·ℓ(v) crossings), so its relabelled values rise with A and mostly measure the added words, not the nucleon word. It cannot be compared with the A ≥ 17 single-word values and I would not read a trend from it.
+- Not run: the cable arm, A > 5, and the Tait-edge weights from jet / GS-filtration orders. So the pairing cell remains negative on every network I have tried (§15, §15c, §15d), and the averaged variant adds no positive.
