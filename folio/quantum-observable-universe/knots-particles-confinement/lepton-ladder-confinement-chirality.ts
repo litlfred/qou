@@ -5,7 +5,7 @@ export default proposition({
   title: "The two-row character keeps one chirality of each heavier lepton word",
   tags: ["generation", "leptons", "confinement", "chirality", "hecke-algebra", "three-braid", "mirror"],
   lean: { ref: "qou:QOU.BringsSurface.LeptonConfinementChirality.confinement_chirality", validation: "not_checked" },
-  uses: ["prop:lepton-ladder-annulus-index", "def:iterated-confinement-layer", "sec:knot-notation-convention"],
+  uses: ["prop:lepton-ladder-annulus-index", "def:iterated-confinement-layer", "sec:particle-knot-notation"],
   authorNotes: [
     {
       kind: "note",

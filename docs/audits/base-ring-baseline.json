@@ -516,10 +516,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/QuantumGLCartanProj.lean": {
-   "field-class": 2
-  },
-  "BraidKnotOctonion/QuantumGLCommutant.lean": {
-   "field-class": 4
+   "field-class": 1
   },
   "BraidKnotOctonion/QuantumGLDominance.lean": {
    "field-class": 1,
