@@ -30,6 +30,7 @@ step 2.
 `EwVevReducedHypotheses` (the vev sector's loop is the `SU(2)_L` loop); the reductions close it
 by `rfl` because it is part of the hypothesis. What is proved is only the arithmetic
 `signRule (oneLoopB0 2 6 (1/2)) = -1` (`signRule_su2`).
+The sign premise is the named premise `EwLoopClosedThroughEps` (`QOU.StandardModel.EwLoopClosedThroughEps`): the vev loop is closed through ε, which gives `σ = -1` (`ewLoopClosedThroughEps_signs`).
 
 The loop parameter is `c = h² = ewLoopContraction q` (owner ruling 2026-12-18).
 
