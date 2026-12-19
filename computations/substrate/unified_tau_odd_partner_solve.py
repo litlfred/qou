@@ -51,7 +51,11 @@ from witness_base import WitnessBuilder  # noqa: E402
 from sl2_tau_solver import tau_from_three, verify_recurrence  # noqa: E402
 
 # Canonical substrate q_0 (proton-pinned, 50 dps)
-Q_0_50DPS = "1.1099785955573347198997632204832250266562084087802"
+# q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+# QOU_Q0_ANCHOR=muon still selects the muon pin. It was the retired muon pin A
+# typed as a literal (beans qou-1c4y, qou-9ugp).
+from q_parameter import q_str  # noqa: E402
+Q_0_50DPS = q_str(50)
 
 
 def main() -> int:

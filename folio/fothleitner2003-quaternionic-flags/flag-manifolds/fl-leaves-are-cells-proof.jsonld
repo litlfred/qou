@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/prf-fl-leaves-are-cells",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fl-leaves-are-cells",
+  "kind": "proof",
+  "title": "Proof of Theorem 5.7",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-cells",
+    "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-leaves-in-cells"
+  ],
+  "cites": [
+    "references/fothleitner2003"
+  ],
+  "text": "fl-leaves-are-cells-proof.md",
+  "provenance": "authored"
+}

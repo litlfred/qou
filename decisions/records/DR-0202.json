@@ -1,0 +1,90 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0202",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Derive the convention-D pair Skein formula and migrate to D",
+  "decides": "Derive the convention-D pair Skein formula and migrate to D",
+  "statement": "Derive the convention-D pair Skein formula and migrate to D",
+  "topics": [
+    "lean",
+    "beans",
+    "nuclear",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L426",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L426",
+      "quote": "Derive the convention D. Formula. Go ahead and migrate the convention D"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-dk7p"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 426"
+    }
+  ],
+  "summary": "Derive the convention-D pair Skein formula and migrate to D",
+  "createdAt": "2026-11-27",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L426",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

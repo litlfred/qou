@@ -1,0 +1,105 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0590",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The reading-3 ILP pick is the ground state; the q-partition function Z(q₀) = Σ q₀^(−cost) over allowed states gives its spread (uncertainty), not a replacement",
+  "decides": "The reading-3 ILP pick is the ground state; the q-partition function Z(q₀) = Σ q₀^(−cost) over allowed states gives its spread (uncertainty), not a replacement",
+  "statement": "The reading-3 ILP pick is the ground state; the q-partition function Z(q₀) = Σ q₀^(−cost) over allowed states gives its spread (uncertainty), not a replacement. Averaging observables over Z(q₀) is explored only as a labelled probe.",
+  "topics": [
+    "decision-cards",
+    "q0",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L127",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L127",
+      "quote": "A , explore B as probe to see what happens"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMV7MBBeJR9dA3uTsAKQHKtM"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11348",
+      "url": "https://github.com/litlfred/qou/pull/11348"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-04-q-ilp-partition-function.md`, PR #11348"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 127"
+    }
+  ],
+  "summary": "The reading-3 ILP pick is the ground state; the q-partition function Z(q₀) = Σ q₀^(−cost) over allowed states gives its spread (uncertainty), not a replacement",
+  "createdAt": "2026-12-04",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L127",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11348",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

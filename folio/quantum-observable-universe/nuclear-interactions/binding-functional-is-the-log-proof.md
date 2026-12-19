@@ -1,6 +1,6 @@
 The proposition compares two candidate ways of turning a trace ratio $t$ into a binding energy. The reason one of them is preferred is structural: trace ratios of independent pieces multiply, while energies of independent pieces add, so the map between them should turn products into sums. The logarithm does this exactly. The proof checks that, measures exactly how far the linear candidate is from doing it, and then records a separate bound on the linear candidate.
 
-**The logarithm is extensive.** For $x, y > 0$ we have $\ln(xy) = \ln x + \ln y$, and multiplying by $-\alpha$ gives $-\alpha\ln(xy) = (-\alpha\ln x) + (-\alpha\ln y)$. So the binding assigned to two independent bonds together is the sum of the bindings assigned to each.
+**The logarithm is extensive.** For $x, y > 0$, $\ln(xy) = \ln x + \ln y$, and multiplying by $-\alpha$ gives $-\alpha\ln(xy) = (-\alpha\ln x) + (-\alpha\ln y)$. So the binding assigned to two independent bonds together is the sum of the bindings assigned to each.
 
 **The linear form fails by an exact amount.** Expanding,
 

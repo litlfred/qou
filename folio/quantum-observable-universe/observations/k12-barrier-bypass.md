@@ -1,8 +1,8 @@
-The Hoefsmit matrix-evaluation programme ([the Wedderburn-weighted nuclear shell-structure conjecture](#conj:magic-numbers-from-q), [Hoefsmit seminormal-form evaluation](../mass-theory/hoefsmit-seminormal-form.md)) verifies the magic-number ladder at small partition sizes $k = 3, \dots, 10$ by direct computation of Wedderburn weights from seminormal-form matrices. At $k \geq 12$ the number of partitions $|\{\lambda \vdash k\}|$ — and hence the dimension of the Hecke algebra block-decomposition — grows combinatorially. This blocks the matrix-evaluation approach from confirming saturation at $\{50, 82, 126\}$.
+The Hoefsmit matrix-evaluation programme ([the Wedderburn-weighted nuclear shell-structure conjecture](#conj:magic-numbers-from-q), [Hoefsmit seminormal-form evaluation](../braids-and-knots/hoefsmit-seminormal-form.md)) verifies the magic-number ladder at small partition sizes $k = 3, \dots, 10$ by direct computation of Wedderburn weights from seminormal-form matrices. At $k \geq 12$ the number of partitions $|\{\lambda \vdash k\}|$ — and hence the dimension of the Hecke algebra block-decomposition — grows combinatorially. This blocks the matrix-evaluation approach from confirming saturation at $\{50, 82, 126\}$.
 
-The homological formulation analytically bypasses this barrier. The homological-condensation conjecture ([Proposition (homological shell condensation): BB-stratified $E_\infty^{p,>0}(n) = 0$ at magic $n$](../mass-endomorphism/homological-shell-condensation.md)) and the LR-fusion-rigidity conjecture ([Conjecture (diagrammatic double-magic): LR-fusion rigidity at $Z, N \in \mathfrak{M}$](#conj:diagrammatic-double-magic-lr-fusion)) predict the saturated-shell pattern by structural arguments about the Białynicki-Birula stratification and the LR-content-sum arithmetic on Young's lattice. Both arguments are partition-size agnostic. The proofs carry through verbatim at $n = 50, 82, 126$ once the underlying conjectures hold.
+The homological formulation analytically bypasses this barrier. The homological-condensation conjecture ([Proposition (homological shell condensation): BB-stratified $E_\infty^{p,>0}(n) = 0$ at magic $n$](../mass-theory/homological-shell-condensation.md)) and the LR-fusion-rigidity conjecture ([Conjecture (diagrammatic double-magic): LR-fusion rigidity at $Z, N \in \mathfrak{M}$](#conj:diagrammatic-double-magic-lr-fusion)) predict the saturated-shell pattern by structural arguments about the Białynicki-Birula stratification and the LR-content-sum arithmetic on Young's lattice. Both arguments are partition-size agnostic. The proofs carry through verbatim at $n = 50, 82, 126$ once the underlying conjectures hold.
 
-## Scope of the matrix-evaluation programme's verification
+**Scope of the matrix-evaluation programme's verification**
 
 The matrix-evaluation programme produces, for each $n \leq 10$ and each $\lambda \vdash n$:
 
@@ -12,11 +12,11 @@ The matrix-evaluation programme produces, for each $n \leq 10$ and each $\lambda
 
 At $n \in \{2, 8\}$ (and partial coverage of $n = 20$ via branching-rule extrapolation from $n = 10$) the matrix-evaluation results agree with the predictions of the homological framework. $E_\infty^{p, q}(n) = 0$ for $q > 0$. The LR fusion at double-magic $(Z = 8, N = 8)$ collapses to a single $\nu$, and the full-twist acts as the identity on the saturated $\Phi_n$. Empirical computational verification holds at the small magic numbers.
 
-## Limits of the matrix-evaluation programme
+**Limits of the matrix-evaluation programme**
 
 At $n = 12$, the partition count exceeds memory budgets for exact-rational seminormal-form computation. At $n \geq 50$, the combinatorial explosion is unrecoverable on present hardware. Matrix-evaluation confirmation of the higher-magic ladder $\{50, 82, 126\}$ would remain out of reach even with more hardware, because the method itself is mismatched to the target. The seminormal form is a per-partition object. The saturated-shell content is a structural object.
 
-## Contribution of the homological / LR-fusion framework
+**Contribution of the homological / LR-fusion framework**
 
 Both higher-magic conjectures are structural statements about combinatorial objects. Verification at large $n$ is a finite-data check rather than a matrix computation:
 
@@ -25,7 +25,7 @@ Both higher-magic conjectures are structural statements about combinatorial obje
 
 Both check at $n = 50, 82, 126$ on present hardware in seconds. The numerical prediction exists. What remains conjectural is the structural identification of these combinatorial objects with the categorical mass support.
 
-## Empirical-verification reframing
+**Empirical-verification reframing**
 
 The historical empirical scorecard ([the Wedderburn-weighted nuclear shell-structure conjecture](#conj:magic-numbers-from-q)) records agreement deltas $+33.2, +20.4, +4.4$ between framework predictions and CODATA \cite{codata2022} at $\{2, 8, 20\}$. Under the homological formulation, these deltas serve as empirical computational verifications of the homological prediction at small magic numbers. They confirm that the homological framework reproduces the matrix-evaluation results where both are available, and that the structural part of the conjecture aligns with observation.
 

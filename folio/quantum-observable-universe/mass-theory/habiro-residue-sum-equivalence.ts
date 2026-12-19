@@ -5,6 +5,16 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-11",
+      body: "Proved in Lean (bean qou-c74x, fill-lean wave): habiro_residue_sum_equivalence in QOU/MassTheory/MarkovTracePoleStructure.lean. For every Markov trace over a commutative ring with q = u^2, u and u^4+1 units and (u^4+1) z = u^6, it gives the cleared numerator N in Z[u] of tr(x), its finite Habiro expansion with deg a_k <= k (habiro_expansion, sequential division by 1 - u^(k+1)), the partial fractions P + A u^-e + B (u^4+1)^-m, and the equality of both evaluated forms with tr(x). The integer c of the old statement is 1. The Habiro ring and the embedding of Z[u] in it are toHabiro / toHabiro_injective in the same file. It had been restated as a conjecture by the result-completeness drain of 2026-12-11 (its lean.ref was a class that axiomatised the agreement).",
+    },
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rule 1), tracked by qou-c74x. The lean.ref is the class HabiroResidueSumEquivalence, which axiomatises the agreement. It also depends on prop:full-pole-structure-mass-trace and prop:gb-residue-spectral-sum. prop:borromean-h4-categorical-derivation listed it in uses[] without using it (removed). The prf: block is kept as a sketch.",
+    },
+    {
+      kind: "status",
       date: "2026-11-28",
       body:
         "**Convention-D 85-dps three-path witness wired (closes `qou-uabo`).** " +
@@ -49,10 +59,10 @@ export default proposition({
   title:
     "Habiro completion ≡ Gröbner–Shirshov residue spectral sum (equivalence)",
   lean: {
-    ref: "qou:QOU.BraidKnot.HabiroResidueSumEquivalence",
+    ref: "qou:QOU.MassTheory.MarkovTracePoleStructure.habiro_residue_sum_equivalence",
     validation: "not_checked",
   },
-  uses: ["prop:full-pole-structure-mass-trace"],
+  uses: ["prop:full-pole-structure-mass-trace", "prop:gb-residue-spectral-sum"],
   proofs: ["prf:habiro-residue-sum-equivalence"],
   cites: ["habiro2004", "jones1987"],
   tags: [

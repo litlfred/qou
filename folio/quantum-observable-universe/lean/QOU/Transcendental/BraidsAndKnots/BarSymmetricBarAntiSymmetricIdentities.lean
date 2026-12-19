@@ -119,24 +119,15 @@ The Q_m/P_m = tanh((2m+1)η) identity at substrate η_0 gives:
 
 These are claimed to be EM-channel/total ratios per particle. -/
 
-/-- The substrate-evaluation η₀ corresponding to q_0 ≈ 1.10998.
-    Defined as log(q_0) where q_0 is the canonical 50-digit pin
-    `qou_substrate.constants.Q_50_DIGIT_STR`
-    (`1.10997859555418057528159407960950937799328227995870`,
-    derived from CODATA m_μ/m_e + SnapPy Vol(4_1)).
-    Approximately 0.10434. -/
-noncomputable def η_substrate : ℝ := Real.log 1.10997859555418057528159407960950937799328227995870
+/-- The EM-channel ratio for particle T(2, 2m) at rapidity `η = log q`, symbolic in `η`.
 
-/-- The EM-channel ratio for particle T(2, 2m) at substrate.
-
-    Per PR #1153 (merged commit 26e57945e): this equals
-    tanh((2m+1)·η_substrate). Empirical values at substrate
-    (50-dps mpmath, canonical pin):
-      W (m=2): 0.4790
-      Z (m=3): 0.6233
-      H (m=4): 0.7348 -/
-noncomputable def EM_channel_ratio (m : ℕ) : ℝ :=
-  Real.tanh ((2 * m + 1) * η_substrate)
+    Per PR #1153 (merged commit 26e57945e): this equals `tanh((2m+1)·η)`. Its values at the
+    proton pin `η₀ = log q₀` (W ≈ 0.479, Z ≈ 0.623, H ≈ 0.735) live in the block's
+    "Evaluation at q₀" paragraph, not in Lean (owner card 2026-12-11, "Extend the Dec 7 rule to
+    all"; the former decimal-`q₀` definition `η`, which carried the stale pin
+    `1.10997859555…`, is archived in fsh-guts, `retired-lean/q0-windows-2026-12-11/`). -/
+noncomputable def EM_channel_ratio (η : ℝ) (m : ℕ) : ℝ :=
+  Real.tanh ((2 * m + 1) * η)
 
 /-- `sinh` is positive on positive reals (derived from `sinh x = (eˣ - e⁻ˣ)/2`
     and strict monotonicity of `exp`). -/
@@ -145,30 +136,30 @@ private theorem sinh_pos_of_pos {x : ℝ} (hx : 0 < x) : 0 < Real.sinh x := by
   have h : Real.exp (-x) < Real.exp x := Real.exp_lt_exp.mpr (by linarith)
   exact div_pos (by linarith) (by norm_num)
 
-/-- The per-particle EM-channel ratio is positive at substrate
-    (since η_substrate > 0 and tanh is positive for positive input). -/
-theorem EM_channel_ratio_pos (m : ℕ) (h_eta : 0 < η_substrate) :
-    0 < EM_channel_ratio m := by
+/-- The per-particle EM-channel ratio is positive for every `η > 0`
+    (tanh is positive for positive input). -/
+theorem EM_channel_ratio_pos (η : ℝ) (m : ℕ) (h_eta : 0 < η) :
+    0 < EM_channel_ratio η m := by
   unfold EM_channel_ratio
   rw [Real.tanh_eq_sinh_div_cosh]
   exact div_pos (sinh_pos_of_pos (by positivity)) (Real.cosh_pos _)
 
 /-- The EM-channel ratios are monotonically increasing in m
     (since tanh is monotone increasing and (2m+1)·η_0 grows with m). -/
-theorem EM_channel_ratio_monotone (m m' : ℕ) (h_lt : m < m')
-    (h_eta_pos : 0 < η_substrate) :
-    EM_channel_ratio m < EM_channel_ratio m' := by
+theorem EM_channel_ratio_monotone (η : ℝ) (m m' : ℕ) (h_lt : m < m')
+    (h_eta_pos : 0 < η) :
+    EM_channel_ratio η m < EM_channel_ratio η m' := by
   unfold EM_channel_ratio
   rw [Real.tanh_eq_sinh_div_cosh, Real.tanh_eq_sinh_div_cosh,
     div_lt_div_iff₀ (Real.cosh_pos _) (Real.cosh_pos _)]
-  have hAB : (2 * (m : ℝ) + 1) * η_substrate < (2 * (m' : ℝ) + 1) * η_substrate := by
+  have hAB : (2 * (m : ℝ) + 1) * η < (2 * (m' : ℝ) + 1) * η := by
     have hmm : (m : ℝ) < m' := Nat.cast_lt.mpr h_lt
     nlinarith [h_eta_pos]
-  have key : Real.sinh ((2 * (m' : ℝ) + 1) * η_substrate) * Real.cosh ((2 * (m : ℝ) + 1) * η_substrate)
-           - Real.sinh ((2 * (m : ℝ) + 1) * η_substrate) * Real.cosh ((2 * (m' : ℝ) + 1) * η_substrate)
-           = Real.sinh ((2 * (m' : ℝ) + 1) * η_substrate - (2 * (m : ℝ) + 1) * η_substrate) := by
+  have key : Real.sinh ((2 * (m' : ℝ) + 1) * η) * Real.cosh ((2 * (m : ℝ) + 1) * η)
+           - Real.sinh ((2 * (m : ℝ) + 1) * η) * Real.cosh ((2 * (m' : ℝ) + 1) * η)
+           = Real.sinh ((2 * (m' : ℝ) + 1) * η - (2 * (m : ℝ) + 1) * η) := by
     rw [Real.sinh_sub]; ring
-  have hp : 0 < Real.sinh ((2 * (m' : ℝ) + 1) * η_substrate - (2 * (m : ℝ) + 1) * η_substrate) :=
+  have hp : 0 < Real.sinh ((2 * (m' : ℝ) + 1) * η - (2 * (m : ℝ) + 1) * η) :=
     sinh_pos_of_pos (sub_pos.mpr hAB)
   linarith [key, hp]
 

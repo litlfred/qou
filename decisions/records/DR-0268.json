@@ -1,0 +1,85 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0268",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Every particle the paper identifies gets an illustration of its braid and its closure",
+  "decides": "Every particle the paper identifies gets an illustration of its braid and its closure",
+  "statement": "Every particle the paper identifies gets an illustration of its braid and its closure.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "paper",
+    "mass",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L455",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L455",
+      "quote": "note for paper: everytime a particle is identified (like electron) braid and closure should be illusgated.."
+    }
+  ],
+  "decidedAt": "2026-11-29",
+  "raisedAt": "2026-11-29",
+  "history": [
+    {
+      "at": "2026-11-29",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 455"
+    }
+  ],
+  "summary": "Every particle the paper identifies gets an illustration of its braid and its closure",
+  "createdAt": "2026-11-29",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L455",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

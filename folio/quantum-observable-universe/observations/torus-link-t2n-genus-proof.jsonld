@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-torus-link-t2n-genus",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:torus-link-t2n-genus",
+  "kind": "proof",
+  "title": "Proof of the components, Conway polynomial and Seifert genus of $T(2,n)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-torus-link-t2n-genus",
+    "papers/quantum-observable-universe/blocks/def-braid-closure"
+  ],
+  "cites": [
+    "references/seifert1935",
+    "references/lickorish1997",
+    "references/cromwell1989"
+  ],
+  "leanRef": "qou:QOU.Observations.TorusLinkT2nConway.t28_facts",
+  "text": "torus-link-t2n-genus-proof.md",
+  "provenance": "authored"
+}

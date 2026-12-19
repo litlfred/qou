@@ -49,6 +49,32 @@ Usage:
     python3 rho_k_h3a_lp_dual.py --workers 4
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
@@ -59,14 +85,14 @@ from multiprocessing import Pool, cpu_count
 from pathlib import Path
 
 import mpmath as mp
-import numpy as np
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 
-from _precision import set_compute_dps, fmt, str_at_true_precision  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 # Reuse the established Occam pipeline pieces verbatim — they're
 # the *correct* y_λ / χ^λ loaders. We just plug a different
 # Δ_λ selector in front of them.
@@ -83,8 +109,6 @@ from codata_constants import M_E_MEV, M_P_MEV, M_N_MEV, M_D_MEV  # noqa: E402
 from experimental_constants import m_n_derived_3input  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-
-set_compute_dps()
 
 
 # ── Categorical cost vectors ─────────────────────────────────────────
@@ -166,86 +190,39 @@ def lp_select_delta_lambda(
 
     The active_set is the single-element list [λ*] where Δ_λ* ≠ 0.
     """
-    from scipy.optimize import linprog
+    # EXACT (bean qou-ysqm, epic qou-n72n): this LP has a closed-form optimum
+    # (one equality row ⇒ a basic solution has one nonzero Δ_λ, at
+    # λ* = argmin t_λ/|a_λ|) and an explicit dual y = sign(T)·t_λ*/|a_λ*|.
+    # exact_lp.l1_single_equality_min returns both and CHECKS the certificate
+    # (primal/dual feasibility, complementary slackness, zero gap) in mpmath at
+    # the working precision. No float64 solver.
+    from exact_lp import l1_single_equality_min
 
-    d = len(y_chi)
-    t_np = np.array([float(c) for c in cost], dtype=float)
-    yc_np = np.array([float(yc) for yc in y_chi], dtype=float)
-    target_np = float(target)
+    tol = mp.mpf(10) ** (-(mp.mp.dps - 10))
+    r = l1_single_equality_min(list(y_chi), mp.mpf(target), list(cost), tol=tol)
 
-    # Variable split: z = [Δ⁺ ; Δ⁻], length 2d.
-    c2 = np.concatenate([t_np, t_np])
-    A_eq = np.concatenate([yc_np, -yc_np]).reshape(1, 2 * d)
-    b_eq = np.array([target_np])
-    # Unbounded above (linprog convention: None = +∞) per Copilot
-    # PR #613 review.  Hard upper-cap (M_bound) silently clipped any
-    # genuinely unbounded LP; with `None` such cases now surface as
-    # explicit `linprog` infeasible/unbounded statuses.  We also keep
-    # `M_bound` as a *threshold* for the post-solve sanity check
-    # below — if the optimum sits within 5% of M_bound it warns that
-    # the LP is near a finite cap (likely an actually unbounded LP
-    # masked by the original code).
-    bounds = [(0.0, None)] * (2 * d)
-
-    res = linprog(
-        c=c2, A_eq=A_eq, b_eq=b_eq, bounds=bounds, method="highs",
-    )
-
-    if not res.success:
-        return {
-            "x_star": [float("nan")] * d,
-            "y0_star": float("nan"),
-            "y_star": [float("nan")] * d,
-            "active_set": [],
-            "primal_obj": float("nan"),
-            "dual_obj": float("nan"),
-            "duality_gap": float("nan"),
-            "feasible": False,
-            "scipy_status": res.message,
-        }
-
-    z = np.asarray(res.x)
-    delta_plus = z[:d]
-    delta_minus = z[d:]
-    delta = delta_plus - delta_minus
-    primal_obj = float(t_np @ (delta_plus + delta_minus))
-
-    # ── Canonical dual extraction (Gemini PR #613 review):
-    # Per AGENTS.md "LP / SDP duals — first-class infra" and the
-    # convention used by `solve_operator_selection_lp` and
-    # `rho_k_h3a_gg_trajectory.py`, `y_star` reports the dual shadow
-    # prices (reduced costs) of the per-λ non-negativity constraints
-    # and `active_set` indexes the entries with non-zero shadow price
-    # (the saturated constraints).  In the split-variable formulation
-    # `z = [Δ⁺ ; Δ⁻]` (length 2d), each LP irrep channel λ has both a
-    # plus and minus reduced cost; we take the smaller of the two so
-    # `y_star[i] ≥ 0` and `y_star[i] = 0` ⇔ at least one direction is
-    # interior.
-    y0_star = float(res.eqlin.marginals[0])
-    rc_plus = res.lower.marginals[:d]
-    rc_minus = res.lower.marginals[d:]
-    y_star = [float(min(p, m)) for p, m in zip(rc_plus, rc_minus)]
-    active_set = [i for i, s in enumerate(y_star) if s > 1e-9]
-
-    # Keep the split-variable per-λ contribution magnitude available
-    # under its descriptive name for downstream tooling.
-    lp_split_per_lambda_contribution = [abs(y0_star) * abs(d_i) for d_i in delta]
-    dual_obj = float(target_np * y0_star)
-    duality_gap = abs(primal_obj - dual_obj)
+    def _str(x):
+        return fmt(x)
 
     return {
-        "x_star": list(delta),
-        "y0_star": y0_star,
-        "y_star": y_star,
-        "lp_split_per_lambda_contribution": list(lp_split_per_lambda_contribution),
-        "active_set": active_set,
-        "primal_obj": primal_obj,
-        "dual_obj": dual_obj,
-        "duality_gap": duality_gap,
-        "feasible": True,
-        "scipy_status": res.message,
-        "delta_plus": list(delta_plus),
-        "delta_minus": list(delta_minus),
+        "x_star": [_str(x) for x in r["x_star"]],
+        "y0_star": _str(r["y0_star"]),
+        "y_star": [_str(x) for x in r["y_star"]],
+        "lp_split_per_lambda_contribution": [_str(abs(r["y0_star"]) * abs(x)) for x in r["x_star"]],
+        "active_set": r["active_set"],
+        "selected_index": r["selected"],
+        "unique_optimum": r["unique"],
+        "primal_obj": _str(r["primal_obj"]),
+        "dual_obj": _str(r["dual_obj"]),
+        "duality_gap": _str(r["duality_gap"]),
+        "constraint_residual": _str(r["constraint_residual"]),
+        "certificate": r["certificate"],
+        "certified": r["certified"],
+        "feasible": bool(r["certificate"]["primal_feasible"]),
+        "backend": "mpmath-closed-form",
+        "method": r["method"],
+        "delta_plus": [_str(x) for x in r["delta_plus"]],
+        "delta_minus": [_str(x) for x in r["delta_minus"]],
     }
 
 
@@ -330,10 +307,10 @@ def main() -> int:
         y_chi_list.append(contribution)
         rows.append({
             "partition": list(lam),
-            "y_lambda_at_q0": str(y_q0),
-            "chi_lambda_beta_D_at_q0": str(chi_q0),
-            "y_chi_product": str(contribution),
-            "abs_y_chi": str(abs(contribution)),
+            "y_lambda_at_q0": fmt(y_q0),
+            "chi_lambda_beta_D_at_q0": fmt(chi_q0),
+            "y_chi_product": fmt(contribution),
+            "abs_y_chi": fmt(abs(contribution)),
         })
 
     # ── Step 4: Schur-Weyl identity sanity check ──────────────
@@ -370,10 +347,11 @@ def main() -> int:
     lp_primary = lp_select_delta_lambda(y_chi_list, target, primary_cost)
     print(f"\n  LP-dual record ({args.cost}):")
     print(f"    feasible      = {lp_primary['feasible']}")
-    print(f"    primal_obj    = {lp_primary['primal_obj']:.6e}")
-    print(f"    dual_obj      = {lp_primary['dual_obj']:.6e}")
-    print(f"    duality_gap   = {lp_primary['duality_gap']:.2e}")
-    print(f"    y0_star       = {lp_primary['y0_star']:+.6e}  "
+    print(f"    certified     = {lp_primary['certified']}  {lp_primary['certificate']}")
+    print(f"    primal_obj    = {mp.nstr(mp.mpf(lp_primary['primal_obj']), 12)}")
+    print(f"    dual_obj      = {mp.nstr(mp.mpf(lp_primary['dual_obj']), 12)}")
+    print(f"    duality_gap   = {mp.nstr(mp.mpf(lp_primary['duality_gap']), 3)}")
+    print(f"    y0_star       = {mp.nstr(mp.mpf(lp_primary['y0_star']), 12)}  "
           f"(shadow price of the mass equation)")
     print(f"    active_set    = {lp_primary['active_set']}")
 
@@ -403,11 +381,11 @@ def main() -> int:
         d_lp = mp.mpf(lp_primary["x_star"][i])
         cmp_rows.append({
             "partition": list(lam),
-            "Delta_occam_solo": str(d_occ),
-            # x_star comes from the scipy LP solve — f64 by construction —
-            # so str(<mpf>) printed 50 dps of a 53-bit value.
-            "Delta_lp_dual": str_at_true_precision(d_lp),
-            "abs_diff": str(abs(d_occ - d_lp)),
+            "Delta_occam_solo": fmt(d_occ),
+            # x_star is the closed-form LP optimum at the working precision
+            # (exact_lp, bean qou-ysqm), no longer a float64 solve.
+            "Delta_lp_dual": fmt(d_lp),
+            "abs_diff": fmt(abs(d_occ - d_lp)),
         })
         print(f"    {str(list(lam)):<24}{mp.nstr(d_occ, 8):>22}"
               f"{mp.nstr(d_lp, 8):>22}")
@@ -428,7 +406,7 @@ def main() -> int:
     #   ρ_K^refined = ρ_K^LO + (1/|tr_M|) · Σ_λ (y_λ χ^λ) Δ_λ
     #               = ρ_K^LO + target / |tr_M|
     #               = ρ_K^codata
-    # The closure error is whatever LP residual scipy left.
+    # The closed-form optimum satisfies the row to working precision.
     sigma_yc_delta = mp.mpf(0)
     for i in range(len(parts)):
         sigma_yc_delta += y_chi_list[i] * lp_vec[i]
@@ -467,10 +445,10 @@ def main() -> int:
         "engineDetail": (
             f"mpmath numeric Hoefsmit at q_0 (50 dps), "
             f"multiprocessing.Pool({args.workers}); "
-            f"scipy.optimize.linprog 'highs' for LP+dual"
+            f"closed-form LP optimum + verified dual certificate (exact_lp, mpmath)"
             if not args.symbolic
             else "sympy symbolic-q + mpmath evaluation (50 dps), single-threaded; "
-                 "scipy.optimize.linprog 'highs' for LP+dual"
+                 "closed-form LP optimum + verified dual certificate (exact_lp, mpmath)"
         ),
         "tags": ["lp-dual", "operator-selection-lp", "shadow-price"],
         "parameters": {
@@ -499,30 +477,30 @@ def main() -> int:
             # The helper tests each value against its own float64 and shortens
             # only those that hold nothing more, so a genuinely high-precision
             # value passing through is untouched.
-            "M_codata_MeV": str_at_true_precision(M_D_MEV),
-            "m_e_MeV": str_at_true_precision(M_E_MEV),
-            "m_p_MeV": str_at_true_precision(M_P_MEV),
-            "m_n_MeV": str_at_true_precision(m_n_derived_3input),
+            "M_codata_MeV": fmt_datum(M_D_MEV, 10),
+            "m_e_MeV": fmt_datum(M_E_MEV, 11),
+            "m_p_MeV": fmt_datum(M_P_MEV, 11),
+            "m_n_MeV": fmt_datum(m_n_derived_3input, 11),
             "primary_cost_choice": args.cost,
             "cost_choices_supported": ["plancherel", "frobenius"],
         },
         "data": {
-            "abs_tr_M_at_q0_50dps": str(abs_tr_M),
-            "rho_K_LO": str(rho_K_LO),
-            "rho_K_codata": str(rho_K_codata),
-            "delta_rho_residual": str(delta_rho),
-            "target_yc_delta_sum": str(target),
+            "abs_tr_M_at_q0_50dps": fmt(abs_tr_M),
+            "rho_K_LO": fmt(rho_K_LO),
+            "rho_K_codata": fmt(rho_K_codata),
+            "delta_rho_residual": fmt(delta_rho),
+            "target_yc_delta_sum": fmt(target),
             "schur_weyl_check": {
-                "sum_y_chi": str(sw_sum),
-                "tr_M": str(tr_M),
-                "abs_residual": str(sw_err),
+                "sum_y_chi": fmt(sw_sum),
+                "tr_M": fmt(tr_M),
+                "abs_residual": fmt(sw_err),
                 "match_at_1e_40": bool(sw_match),
             },
             "per_lambda": [
                 {**rows[i],
-                 "Delta_lambda_lp_primary": str_at_true_precision(lp_vec[i]),
-                 "cost_plancherel": str(cost_planch[i]),
-                 "cost_frobenius": str(cost_frob[i])}
+                 "Delta_lambda_lp_primary": fmt(lp_vec[i]),
+                 "cost_plancherel": fmt(cost_planch[i]),
+                 "cost_frobenius": fmt(cost_frob[i])}
                 for i in range(len(parts))
             ],
             # ── Required LP-dual fields (per AGENTS.md / lp_dual_witness_validator) ──
@@ -536,7 +514,12 @@ def main() -> int:
             "lp_primary": {
                 "cost_choice": args.cost,
                 "feasible": lp_primary["feasible"],
-                "scipy_status": lp_primary["scipy_status"],
+                "backend": lp_primary["backend"],
+                "certificate": lp_primary["certificate"],
+                "certified": lp_primary["certified"],
+                "selected_index": lp_primary["selected_index"],
+                "unique_optimum": lp_primary["unique_optimum"],
+                "constraint_residual": lp_primary["constraint_residual"],
                 "x_star": lp_primary["x_star"],
                 "y0_star": lp_primary["y0_star"],
                 "y_star": lp_primary["y_star"],
@@ -548,7 +531,12 @@ def main() -> int:
             "lp_secondary": {
                 "cost_choice": secondary_name,
                 "feasible": lp_secondary["feasible"],
-                "scipy_status": lp_secondary["scipy_status"],
+                "backend": lp_secondary["backend"],
+                "certificate": lp_secondary["certificate"],
+                "certified": lp_secondary["certified"],
+                "selected_index": lp_secondary["selected_index"],
+                "unique_optimum": lp_secondary["unique_optimum"],
+                "constraint_residual": lp_secondary["constraint_residual"],
                 "x_star": lp_secondary["x_star"],
                 "y0_star": lp_secondary["y0_star"],
                 "y_star": lp_secondary["y_star"],
@@ -563,7 +551,7 @@ def main() -> int:
                 "lp_active_partitions": [
                     list(parts[i]) for i in lp_primary["active_set"]
                 ],
-                "L_inf_diff": str_at_true_precision(linf),  # lp x_star is binary64 (see above)
+                "L_inf_diff": fmt(linf),  # closed-form LP optimum (exact_lp)
                 "per_partition": cmp_rows,
                 "verdict": (
                     "LP-dual reproduces Occam exactly"
@@ -572,10 +560,10 @@ def main() -> int:
                 ),
             },
             "closure_check": {
-                "M_pred_MeV": str(M_pred_lp),
-                "closure_err_MeV": str(closure_err_MeV),
-                "closure_err_ppm": str(closure_err_ppm),
-                "constraint_residual": str(closure_residual),
+                "M_pred_MeV": fmt(M_pred_lp),
+                "closure_err_MeV": fmt(closure_err_MeV),
+                "closure_err_ppm": fmt(closure_err_ppm),
+                "constraint_residual": fmt(closure_residual),
             },
         },
         "audit_reference": "AUDIT-DEEP-2026-05.md §7 P3' / Δ_λ derivation race",
@@ -605,13 +593,13 @@ def main() -> int:
             "do not re-solve the same LPs."
         ),
     }
-    out_path = WitnessBuilder.wrap_legacy(
+    out_path = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "rho-k-h3a-lp-dual",
         legacy_payload,
         script_path=__file__,
         engine="mpmath" if not args.symbolic else "python+mpmath+sympy",
         output_dir=HERE,
-    ).save()
+    ))
     print(f"\n  Wrote {out_path.name} ({out_path.stat().st_size} bytes).")
     print("=" * 96)
     return 0 if sw_match and lp_primary["feasible"] else 2

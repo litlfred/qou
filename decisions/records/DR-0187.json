@@ -1,0 +1,105 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0187",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "q-NS work uses only what is formalized in QOU; the OpenAI-announced Navier–Stokes work is not used",
+  "decides": "q-NS work uses only what is formalized in QOU; the OpenAI-announced Navier–Stokes work is not used",
+  "statement": "q-NS work uses only what is formalized in QOU; the OpenAI-announced Navier–Stokes work is not used.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "beans"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L411",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L411",
+      "quote": "i dont wnat to make use of any of the openAI announced work on NS. keep it only what is fomalized in QOU. since this PR started, there has been much new work landing on main, interms of enegy definitions for example, thatmay give some more precise attack vectors for q-NS. please explore deeply."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9491",
+      "url": "https://github.com/litlfred/qou/pull/9491"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-m535"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-innq"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 411"
+    }
+  ],
+  "summary": "q-NS work uses only what is formalized in QOU; the OpenAI-announced Navier–Stokes work is not used",
+  "createdAt": "2026-11-27",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L411",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9491",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

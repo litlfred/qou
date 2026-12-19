@@ -29,7 +29,7 @@
     "markov-trace",
     "quantum-trace",
     "rigid-trace",
-    "convention-d",
+    "two-row-markov-trace",
     "hecke-algebra",
     "trace"
   ],

@@ -1,0 +1,89 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0182",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "§2.24 gains the Stage A proposition `prop:pre-archimedean-figure-eight-bloch-class`; the proposed `TetraplecticDilogBridge` is not added",
+  "decides": "§2.24 gains the Stage A proposition `prop:pre-archimedean-figure-eight-bloch-class`; the proposed `TetraplecticDilogBridge` is not added",
+  "statement": "§2.24 gains the Stage A proposition `prop:pre-archimedean-figure-eight-bloch-class`; the proposed `TetraplecticDilogBridge` is not added.",
+  "topics": [
+    "decision-cards",
+    "transcendental",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Add Stage A proposition",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L406",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L406",
+      "quote": "Add Stage A proposition"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 406"
+    }
+  ],
+  "summary": "§2.24 gains the Stage A proposition `prop:pre-archimedean-figure-eight-bloch-class`; the proposed `TetraplecticDilogBridge` is not added",
+  "createdAt": "2026-11-27",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L406",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

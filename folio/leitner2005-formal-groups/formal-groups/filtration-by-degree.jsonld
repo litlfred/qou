@@ -20,6 +20,10 @@
   "cites": [
     "references/leitner2005"
   ],
+  "leanRef": "leitner2005:Leitner2005.Thesis.DistFiltration.mem_filt_iff",
   "text": "filtration-by-degree.md",
+  "meta": {
+    "formalStatus": "states-remark"
+  },
   "provenance": "authored"
 }

@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1046",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "N-table: reinstate N5, N8, N15, N43, N44 (owner card); N13 stays cited",
+  "decides": "Should PR #13464 land: N-table: reinstate N5, N8, N15, N43, N44 (owner card); N13 stays cited?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13464",
+      "url": "https://github.com/litlfred/qou/pull/13464"
+    }
+  ],
+  "raisedAt": "2026-12-11T14:54:34Z",
+  "history": [
+    {
+      "at": "2026-12-11T14:54:34Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ],
+  "summary": "N-table: reinstate N5, N8, N15, N43, N44 (owner card); N13 stays cited",
+  "createdAt": "2026-12-11T14:54:34Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13464",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13464",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

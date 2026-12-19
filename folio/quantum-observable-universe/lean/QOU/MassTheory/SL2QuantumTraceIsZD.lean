@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Group.Units.Defs
 import Mathlib.Tactic
 
 /-!
@@ -6,93 +7,115 @@ import Mathlib.Tactic
 Bean `qou-d0qq`, prune P2 of
 `docs/audits/2026-09-07-route-c-step3-and-kz-level-plans.md` §B.
 
-On the fundamental representation `V` of `U_q(𝔰𝔩_N)`, the braiding `Ř` on `V ⊗ V` has
-eigenvalue `q` on `Sym² V` and `−q⁻¹` on `Λ² V` (the paper's §7a normalisation
-`(σ − q)(σ + q⁻¹) = 0`), so its quantum trace, normalised by the quantum dimension
-`[N]_q²` of `V ⊗ V`, is the Markov parameter
-
-    z_N = (q · dim_q Sym² V − q⁻¹ · dim_q Λ² V) / [N]_q².
-
-With `dim_q Sym² V = [N]_q [N+1]_q / [2]_q` and `dim_q Λ² V = [N]_q [N−1]_q / [2]_q`
-this collapses to `z_N = q^N / [N]_q`; the file states the two cases the plan needs
-explicitly, from the quantum dimensions, so nothing about the general formula is
-assumed:
-
-* `zSL2_eq_zD` — `N = 2`: `(q[3]_q − q⁻¹) / [2]_q² = q³/(q²+1)`, i.e. exactly the
-  framework's convention-D parameter `z_D` (`QOU.Mass.RouteCPivotalVsCount.zD`).
-  This is the algebraic form of the `5 × 10⁻³¹` agreement the planning agent measured.
-* `zSL3_eq` — `N = 3`: `(q[3]_q[4]_q/[2]_q − q⁻¹[3]_q) / [3]_q² = q⁵/(q⁴+q²+1)`.
-* `zSL3_ne_zD` — the two are never equal: `z_3 = z_2` would force `q²(q²+1) =
-  q⁴+q²+1`, i.e. `0 = 1`. No ordering, no `ℝ`: the plan expected an archimedean
-  inequality here and it is not needed.
-
-Consequence for the KZ front: the target algebra that reproduces the framework's
-trace convention is `𝔰𝔩₂`, and the identification question is `q₀`-free.
-
-Base ring: a generic `Field K`; the hypotheses are exactly the denominators.
+Proved over any generic `[CommRing K]` with unit denominators (§7c):
+* `zSL2_eq_zD` — `N = 2`: `(q[3]_q − q⁻¹) · [2]_q⁻² = q³ · (q²+1)⁻¹ = z_D`.
+* `zSL3_eq` — `N = 3`: `(q([3]_q[4]_q · [2]_q⁻¹) − q⁻¹[3]_q) · [3]_q⁻² = q⁵ · (q⁴+q²+1)⁻¹`.
+* `zSL3_ne_zD` / `zSL3_ne_zSL2` — over any `[Nontrivial K]`, `z_3 ≠ z_2` (equality forces `0 = 1`).
 -/
 
 namespace QOU.Mass.SL2QuantumTraceIsZD
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Symmetric quantum integer `[n]_q = q^{n-1} + q^{n-3} + ⋯ + q^{-(n-1)}`, the cases used. -/
-def qint2 (q : K) : K := q + q⁻¹
-def qint3 (q : K) : K := q ^ 2 + 1 + q⁻¹ ^ 2
-def qint4 (q : K) : K := q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3
+def qint2 (q : Kˣ) : K := (q : K) + (↑q⁻¹ : K)
+def qint3 (q : Kˣ) : K := (q : K) ^ 2 + 1 + (↑q⁻¹ : K) ^ 2
+def qint4 (q : Kˣ) : K := (q : K) ^ 3 + (q : K) + (↑q⁻¹ : K) + (↑q⁻¹ : K) ^ 3
 
-/-- `U_q(𝔰𝔩₂)`: `dim_q Sym² V = [3]_q`, `dim_q Λ² V = 1`. -/
-def zSL2 (q : K) : K := (q * qint3 q - q⁻¹ * 1) / (qint2 q) ^ 2
+/-- `U_q(𝔰𝔩₂)`: `dim_q Sym² V = [3]_q`, `dim_q Λ² V = 1`, for `(s2 : K) = [2]_q`. -/
+def zSL2 (q s2 : Kˣ) : K := ((q : K) * qint3 q - (↑q⁻¹ : K) * 1) * (↑s2⁻¹ : K) ^ 2
 
-/-- `U_q(𝔰𝔩₃)`: `dim_q Sym² V = [3]_q[4]_q/[2]_q`, `dim_q Λ² V = [3]_q`. -/
-def zSL3 (q : K) : K :=
-  (q * (qint3 q * qint4 q / qint2 q) - q⁻¹ * qint3 q) / (qint3 q) ^ 2
+/-- `U_q(𝔰𝔩₃)`: `dim_q Sym² V = [3]_q[4]_q · [2]_q⁻¹`, `dim_q Λ² V = [3]_q`. -/
+def zSL3 (q s2 s3 : Kˣ) : K :=
+  ((q : K) * (qint3 q * qint4 q * (↑s2⁻¹ : K)) - (↑q⁻¹ : K) * qint3 q) * (↑s3⁻¹ : K) ^ 2
 
-/-- Convention D, as in `RouteCPivotalVsCount`. -/
-def zD (q : K) : K := q ^ 3 / (q ^ 2 + 1)
+/-- Convention D, `q³ · (q² + 1)⁻¹`. -/
+def zD (q u2 : Kˣ) : K := (q : K) ^ 3 * (↑u2⁻¹ : K)
 
-theorem zSL2_eq_zD (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) : zSL2 q = zD q := by
-  unfold zSL2 zD qint2 qint3
-  have h2' : q + q⁻¹ ≠ 0 := by
-    intro h
-    apply h2
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
-    rw [← this, h, mul_zero]
-  field_simp
-  ring
+private theorem s2_inv_eq (q u2 s2 : Kˣ) (hu2 : (u2 : K) = (q : K) ^ 2 + 1)
+    (hs2 : (s2 : K) = qint2 q) :
+    (↑s2⁻¹ : K) = (q : K) * (↑u2⁻¹ : K) := by
+  have hsu : (s2 : K) * (q : K) = (u2 : K) := by
+    rw [hs2, hu2]; unfold qint2; linear_combination q.mul_inv
+  calc (↑s2⁻¹ : K) = (↑s2⁻¹ : K) * ((u2 : K) * (↑u2⁻¹ : K)) := by rw [u2.mul_inv, mul_one]
+    _ = ((↑s2⁻¹ : K) * (s2 : K)) * ((q : K) * (↑u2⁻¹ : K)) := by rw [← hsu]; ring
+    _ = (q : K) * (↑u2⁻¹ : K) := by rw [s2.inv_mul, one_mul]
 
-theorem zSL3_eq (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    zSL3 q = q ^ 5 / (q ^ 4 + q ^ 2 + 1) := by
-  unfold zSL3 qint2 qint3 qint4
-  have h2' : q + q⁻¹ ≠ 0 := by
-    intro h
-    apply h2
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
-    rw [← this, h, mul_zero]
-  have h3' : q ^ 2 + 1 + q⁻¹ ^ 2 ≠ 0 := by
-    intro h
-    apply h3
-    have : q ^ 2 * (q ^ 2 + 1 + q⁻¹ ^ 2) = q ^ 4 + q ^ 2 + 1 := by field_simp
-    rw [← this, h, mul_zero]
-  field_simp
-  ring
+private theorem s3_inv_eq (q u3 s3 : Kˣ) (hu3 : (u3 : K) = (q : K) ^ 4 + (q : K) ^ 2 + 1)
+    (hs3 : (s3 : K) = qint3 q) :
+    (↑s3⁻¹ : K) = (q : K) ^ 2 * (↑u3⁻¹ : K) := by
+  have hsu : (s3 : K) * (q : K) ^ 2 = (u3 : K) := by
+    rw [hs3, hu3]; unfold qint3
+    linear_combination ((q : K) * (↑q⁻¹ : K) + 1) * q.mul_inv
+  calc (↑s3⁻¹ : K) = (↑s3⁻¹ : K) * ((u3 : K) * (↑u3⁻¹ : K)) := by rw [u3.mul_inv, mul_one]
+    _ = ((↑s3⁻¹ : K) * (s3 : K)) * ((q : K) ^ 2 * (↑u3⁻¹ : K)) := by rw [← hsu]; ring
+    _ = (q : K) ^ 2 * (↑u3⁻¹ : K) := by rw [s3.inv_mul, one_mul]
 
-/-- `z_3 ≠ z_2` over every field: cross-multiplying `q⁵(q²+1) = q³(q⁴+q²+1)` leaves `q³ = 0`. -/
-theorem zSL3_ne_zD (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    zSL3 q ≠ zD q := by
-  rw [zSL3_eq q hq h2 h3]
+theorem zSL2_eq_zD (q u2 s2 : Kˣ) (hu2 : (u2 : K) = (q : K) ^ 2 + 1)
+    (hs2 : (s2 : K) = qint2 q) :
+    zSL2 q s2 = zD q u2 := by
+  unfold zSL2 zD
+  rw [s2_inv_eq q u2 s2 hu2 hs2]
+  have hnum : (q : K) * qint3 q - (↑q⁻¹ : K) * 1 = (q : K) * (u2 : K) := by
+    rw [hu2]; unfold qint3; linear_combination (↑q⁻¹ : K) * q.mul_inv
+  rw [hnum]
+  calc ((q : K) * (u2 : K)) * ((q : K) * (↑u2⁻¹ : K)) ^ 2
+      = (q : K) ^ 3 * ((u2 : K) * (↑u2⁻¹ : K)) * (↑u2⁻¹ : K) := by ring
+    _ = (q : K) ^ 3 * (↑u2⁻¹ : K) := by rw [u2.mul_inv, mul_one]
+
+theorem zSL3_eq (q u3 s2 s3 : Kˣ) (hu3 : (u3 : K) = (q : K) ^ 4 + (q : K) ^ 2 + 1)
+    (hs2 : (s2 : K) = qint2 q) (hs3 : (s3 : K) = qint3 q) :
+    zSL3 q s2 s3 = (q : K) ^ 5 * (↑u3⁻¹ : K) := by
+  unfold zSL3
+  have hq4 : qint4 q = ((q : K) ^ 2 + (↑q⁻¹ : K) ^ 2) * (s2 : K) := by
+    rw [hs2]; unfold qint4 qint2
+    linear_combination (-((q : K) + (↑q⁻¹ : K))) * q.mul_inv
+  have hq4_cancel : qint3 q * qint4 q * (↑s2⁻¹ : K) = (s3 : K) * ((q : K) ^ 2 + (↑q⁻¹ : K) ^ 2) := by
+    rw [hq4, ← hs3]
+    calc (s3 : K) * (((q : K) ^ 2 + (↑q⁻¹ : K) ^ 2) * (s2 : K)) * (↑s2⁻¹ : K)
+        = (s3 : K) * ((q : K) ^ 2 + (↑q⁻¹ : K) ^ 2) * ((s2 : K) * (↑s2⁻¹ : K)) := by ring
+      _ = (s3 : K) * ((q : K) ^ 2 + (↑q⁻¹ : K) ^ 2) := by rw [s2.mul_inv, mul_one]
+  rw [hq4_cancel, ← hs3]
+  have hnum : (q : K) * ((s3 : K) * ((q : K) ^ 2 + (↑q⁻¹ : K) ^ 2)) - (↑q⁻¹ : K) * (s3 : K)
+      = (q : K) ^ 3 * (s3 : K) := by
+    linear_combination ((↑q⁻¹ : K) * (s3 : K)) * q.mul_inv
+  rw [hnum]
+  calc ((q : K) ^ 3 * (s3 : K)) * (↑s3⁻¹ : K) ^ 2
+      = (q : K) ^ 3 * ((s3 : K) * (↑s3⁻¹ : K)) * (↑s3⁻¹ : K) := by ring
+    _ = (q : K) ^ 3 * (↑s3⁻¹ : K) := by rw [s3.mul_inv, mul_one]
+    _ = (q : K) ^ 5 * (↑u3⁻¹ : K) := by rw [s3_inv_eq q u3 s3 hu3 hs3]; ring
+
+/-- `z_3 ≠ z_2` over every nontrivial commutative ring: cross-multiplying forces `0 = 1`. -/
+theorem zSL3_ne_zD [Nontrivial K] (q u2 u3 s2 s3 : Kˣ)
+    (hu2 : (u2 : K) = (q : K) ^ 2 + 1)
+    (hu3 : (u3 : K) = (q : K) ^ 4 + (q : K) ^ 2 + 1)
+    (hs2 : (s2 : K) = qint2 q) (hs3 : (s3 : K) = qint3 q) :
+    zSL3 q s2 s3 ≠ zD q u2 := by
+  rw [zSL3_eq q u3 s2 s3 hu3 hs2 hs3]
   unfold zD
   intro h
-  rw [div_eq_div_iff h3 h2] at h
-  have hq3 : q ^ 3 = 0 := by linear_combination -h
-  exact pow_ne_zero 3 hq hq3
+  have hcross : (q : K) ^ 2 * (u2 : K) = (u3 : K) := by
+    have hq3 : (↑q⁻¹ : K) ^ 3 * (q : K) ^ 3 = 1 := by
+      calc (↑q⁻¹ : K) ^ 3 * (q : K) ^ 3 = ((↑q⁻¹ : K) * (q : K)) ^ 3 := by ring
+        _ = 1 := by rw [q.inv_mul, one_pow]
+    calc (q : K) ^ 2 * (u2 : K)
+        = ((↑q⁻¹ : K) ^ 3 * (q : K) ^ 3) * (q : K) ^ 2 * ((u3 : K) * (↑u3⁻¹ : K)) * (u2 : K) := by
+            rw [hq3, u3.mul_inv]; ring
+      _ = (↑q⁻¹ : K) ^ 3 * ((q : K) ^ 5 * (↑u3⁻¹ : K)) * (u3 : K) * (u2 : K) := by ring
+      _ = (↑q⁻¹ : K) ^ 3 * ((q : K) ^ 3 * (↑u2⁻¹ : K)) * (u3 : K) * (u2 : K) := by rw [h]
+      _ = ((↑q⁻¹ : K) ^ 3 * (q : K) ^ 3) * ((u2 : K) * (↑u2⁻¹ : K)) * (u3 : K) := by ring
+      _ = (u3 : K) := by rw [hq3, u2.mul_inv, one_mul, one_mul]
+  rw [hu2, hu3] at hcross
+  have h01 : (0 : K) = 1 := by linear_combination hcross
+  exact zero_ne_one h01
 
-
-/-- **Non-equality of `zSL3` and `zSL2` (`qou-8du0`).**
-For `q ≠ 0`, `q ^ 2 + 1 ≠ 0`, and `q ^ 4 + q ^ 2 + 1 ≠ 0`, `zSL3 q ≠ zSL2 q`. -/
-theorem zSL3_ne_zSL2 (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    zSL3 q ≠ zSL2 q := by
-  rw [zSL2_eq_zD q hq h2]
-  exact zSL3_ne_zD q hq h2 h3
+/-- **Non-equality of `zSL3` and `zSL2` (`qou-8du0`).** -/
+theorem zSL3_ne_zSL2 [Nontrivial K] (q u2 u3 s2 s3 : Kˣ)
+    (hu2 : (u2 : K) = (q : K) ^ 2 + 1)
+    (hu3 : (u3 : K) = (q : K) ^ 4 + (q : K) ^ 2 + 1)
+    (hs2 : (s2 : K) = qint2 q) (hs3 : (s3 : K) = qint3 q) :
+    zSL3 q s2 s3 ≠ zSL2 q s2 := by
+  rw [zSL2_eq_zD q u2 s2 hu2 hs2]
+  exact zSL3_ne_zD q u2 u3 s2 s3 hu2 hu3 hs2 hs3
 
 end QOU.Mass.SL2QuantumTraceIsZD

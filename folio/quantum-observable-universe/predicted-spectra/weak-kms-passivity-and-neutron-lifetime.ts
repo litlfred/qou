@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:weak-kms-passivity-and-neutron-lifetime",
   lean: {
-    ref: "qou:QOU.PredictedSpectra.weak_kms_passivity_and_neutron_lifetime",
+    ref: "qou:QOU.PredictedSpectra.weak_kms_passivity_and_neutron_lifetime_full",
     validation: "leanok",
   },
   title:
@@ -16,7 +16,6 @@ export default proposition({
   ],
   cites: [
     "pusz-woronowicz1978",
-    "behrens-buhring1982",
     "feshbach1958",
   ],
   computation: {
@@ -38,6 +37,12 @@ export default proposition({
     "neutron-lifetime",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body:
+        "Result-completeness drain: lean.ref now points at the sibling bundle `weak_kms_passivity_and_neutron_lifetime_full`, which checks every listed identity (skein excess, g_A closed form and bar invariance, cleared Cayley normalisation and Padé inversion, passivity, Γ_p = 0, and the item-4 bridge). Item 4 now states the radiative factor r > 0 that the Lean rate law carries (hidden hypothesis made explicit). The numerical comparison moved to rem:weak-kms-neutron-lifetime-comparison.",
+    },
     {
       kind: "status",
       date: "2026-12-02",

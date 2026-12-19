@@ -14,7 +14,12 @@
   "kind": "proof",
   "title": "Proof of Generation completeness: all embeddable knots are reachable",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-generation-completeness"
+    "papers/quantum-observable-universe/blocks/thm-generation-completeness",
+    "papers/quantum-observable-universe/blocks/prop-torus-knot-generators",
+    "papers/quantum-observable-universe/blocks/thm-embeddability-closure"
+  ],
+  "cites": [
+    "references/lickorish1997"
   ],
   "text": "generation-completeness-proof.md",
   "provenance": "authored"

@@ -7,7 +7,7 @@ $$
 
 *So two of the three root branches collide on the arc.*
 
-## What this refutes
+**What this refutes**
 
 The transport argument had recorded a sub-gap as closed on the grounds that
 
@@ -22,7 +22,7 @@ The dip is narrow — $|\mathrm{disc}'| \approx 87$ near the zero — so refinin
 scan gives $0.068$, then $0.0068$, then $0$. A minimum over samples is a bound on
 the samples, not on the function.
 
-## Why the refutation is short
+**Why the refutation is short**
 
 It needs no analysis of the branches at all. Three ingredients:
 
@@ -45,7 +45,7 @@ $x + 1/x$ real in $[-2,2]$, which contains $(-2,-1)$.
 So the whole argument is polynomial algebra plus one application of the IVT, and
 the two evaluations are exact rational arithmetic.
 
-## The conclusion survives; only the argument dies
+**The conclusion survives; only the argument dies**
 
 This refutes the *reasoning*, not the transport's result. $S$ sums over **all**
 roots and is therefore symmetric, and a collision merely permutes the roots — a
@@ -58,7 +58,7 @@ why the envelope statement
 ([The $5_2$ envelope transports to $S(\pi) - S(0) = \pi^2$](#prop:fivetwo-envelope-transport)) is phrased
 to tolerate exactly one exceptional point: that point is this collision.
 
-## Two appearances of $-23$, one meaningful and one not
+**Two appearances of $-23$, one meaningful and one not**
 
 At $x = 1$ the curve degenerates to the saddle cubic $y^{3} - 2y^{2} + 3y - 1$,
 so $\mathrm{disc}(1) = -23$ **is** the trace-field discriminant

@@ -143,6 +143,8 @@ FIG8 = COMP / "whitehead-c-sigma-fig8-calib.witness.json"
 WHIT = COMP / "whitehead-c-sigma.witness.json"
 DISSOLUTION = COMP / "one-loop-c-sigma-percusp-dissolution.witness.json"
 
+set_compute_dps()
+
 # Candidate forms for a missing c-dependent dictionary step g(c). Tested
 # against the ratio the data pins hardest, g(2)/g(1) = k(2)/k(1).
 G_CANDIDATES = {

@@ -310,7 +310,7 @@ theorem offDiag_pos (hq : 1 < q) {d : ℤ} (hd : d ≤ -2) : 0 < offDiag q d := 
   have hp2 : q ^ (-2 * -(-(e : ℤ))) = (x ^ 2)⁻¹ := by
     rw [show (-2 : ℤ) * -(-(e : ℤ)) = -((2 * e : ℕ) : ℤ) by push_cast; ring, zpow_neg,
       zpow_natCast, hx, ← pow_mul, mul_comm]
-  rw [seminormalParam, seminormalParam, hp1, hp2]
+  rw [seminormalParam_eq_div, seminormalParam_eq_div, hp1, hp2]
   have hx21 : 1 < x ^ 2 := by nlinarith
   have hA : x ^ 2 - 1 > 0 := by linarith
   have hqi : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq

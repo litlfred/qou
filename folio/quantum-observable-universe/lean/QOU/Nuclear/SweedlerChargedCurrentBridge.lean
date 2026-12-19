@@ -6,7 +6,6 @@ import TwistedFrobeniusHopf.SweedlerJetIso
 import QOU.Nuclear.FlavourWeightSplit
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
@@ -14,15 +13,15 @@ import Mathlib.Tactic.LinearCombination
 # Sweedler `toJet` Charged-Current Bridge and 9-Strand Left-Coupled `Q_β` Dressing (`qou-gtv6`)
 
 Formalizes the algebraic core of `NF-P1` (bean `qou-gtv6`, epic `qou-qzvs`) over generic
-commutative rings and fields (§7c, zero `ℝ`, zero empirical literals, zero `sorry`):
+commutative rings (§7c; `x⁻¹` is `Ring.inverse x`, `x ≠ 0` is `IsUnit x`, zero `ℝ`, zero empirical literals, zero `sorry`):
 
 1. **Sweedler `toJet` Embedding into Two-Strand Matrix Algebras (`Matrix (Fin 4) (Fin 4) R`).**
    - *Faithful 4D single-strand weak jet (`faithfulSweedlerHom`, `faithfulJetHom`):*
      With total Cartan parity `G_tot = diag(1, -1, -1, 1)` (`G_tot² = 1`) and single-strand
      isospin raising `X_single = h • (E ⊗ 1)` (`X_single² = 0`, `X_single G_tot = -G_tot X_single`),
      `Sweedler.lift` composed with `(Sweedler.jetEquiv R).symm` embeds the noncommutative first jet
-     `R[ℤ/2] ⋉ Ω¹_u(R[ℤ/2])` into `Matrix (Fin 4) (Fin 4) R`, and is **injective** whenever `2 ≠ 0`
-     and `h ≠ 0` (`faithfulSweedlerHom_injective`, `faithfulJetHom_injective`).
+     `R[ℤ/2] ⋉ Ω¹_u(R[ℤ/2])` into `Matrix (Fin 4) (Fin 4) R`, and is **injective** whenever `2`
+     and `h` are units (`faithfulSweedlerHom_injective`, `faithfulJetHom_injective`).
    - *Chiral 3D strand-tracked crossing quotient (`chargedCurrentHom`, `chargedCurrentJetHom`):*
      With left-strand Cartan parity `G_left = diag(1, 1, -1, -1)` and strand-tracked weak exchange
      `X_+ = h • (E ⊗ F)` (`du ↦ ud`), `Sweedler.lift` yields a `k`-algebra homomorphism from
@@ -179,13 +178,14 @@ theorem chargedCurrentJetHom_inr_dg (h : R) :
 
 end CommRing
 
-section FaithfulField
+section Faithful
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- **Faithfulness of the 4D Sweedler two-strand embedding:** when `2 ≠ 0` and `h ≠ 0`,
+/-- **Faithfulness of the 4D Sweedler two-strand embedding:** when `2` and `h` are units
+(over a field: `2 ≠ 0`, `h ≠ 0`),
 `faithfulSweedlerHom h : Sweedler K →ₐ[K] Matrix (Fin 4) (Fin 4) K` is injective. -/
-theorem faithfulSweedlerHom_injective {h : K} (h2 : (2 : K) ≠ 0) (hh : h ≠ 0) :
+theorem faithfulSweedlerHom_injective {h : K} (h2 : IsUnit (2 : K)) (hh : IsUnit h) :
     Function.Injective (faithfulSweedlerHom h) := by
   rw [injective_iff_map_eq_zero]
   intro s hs
@@ -199,24 +199,24 @@ theorem faithfulSweedlerHom_injective {h : K} (h2 : (2 : K) ≠ 0) (hh : h ≠ 0
   simp [parityTot, singleJetX, singleRaise] at e00 e11 e02 e13
   have ha2 : 2 * a = 0 := by linear_combination e00 + e11
   have hb2 : 2 * b = 0 := by linear_combination e00 - e11
-  have ha : a = 0 := (mul_eq_zero.mp ha2).resolve_left h2
-  have hb : b = 0 := (mul_eq_zero.mp hb2).resolve_left h2
+  have ha : a = 0 := h2.mul_right_eq_zero.mp ha2
+  have hb : b = 0 := h2.mul_right_eq_zero.mp hb2
   have hcd_add : h * (c + d) = 0 := by linear_combination e02
   have hcd_sub : h * (c - d) = 0 := by linear_combination e13
-  have h_add : c + d = 0 := (mul_eq_zero.mp hcd_add).resolve_left hh
-  have h_sub : c - d = 0 := (mul_eq_zero.mp hcd_sub).resolve_left hh
+  have h_add : c + d = 0 := hh.mul_right_eq_zero.mp hcd_add
+  have h_sub : c - d = 0 := hh.mul_right_eq_zero.mp hcd_sub
   have hc2 : 2 * c = 0 := by linear_combination h_add + h_sub
   have hd2 : 2 * d = 0 := by linear_combination h_add - h_sub
-  have hc : c = 0 := (mul_eq_zero.mp hc2).resolve_left h2
-  have hd : d = 0 := (mul_eq_zero.mp hd2).resolve_left h2
+  have hc : c = 0 := h2.mul_right_eq_zero.mp hc2
+  have hd : d = 0 := h2.mul_right_eq_zero.mp hd2
   simp [ha, hb, hc, hd]
 
 /-- **Faithfulness on the noncommutative first jet `K[ℤ/2] ⋉ Ω¹_u(K[ℤ/2])`.** -/
-theorem faithfulJetHom_injective {h : K} (h2 : (2 : K) ≠ 0) (hh : h ≠ 0) :
+theorem faithfulJetHom_injective {h : K} (h2 : IsUnit (2 : K)) (hh : IsUnit h) :
     Function.Injective (faithfulJetHom h) :=
   (faithfulSweedlerHom_injective h2 hh).comp (Sweedler.jetEquiv K).symm.injective
 
-end FaithfulField
+end Faithful
 
 end SweedlerMatrix
 
@@ -224,7 +224,9 @@ end SweedlerMatrix
 
 section NineStrandDressing
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
+
+local notation "ri" => Ring.inverse
 
 /-- Left-traced Cartan operator `D_eff ⊗ 1 ⊗ 1` restricted to the proton `(2,1)` weight space
 (`001, 010, 100`, where the first nucleon strand carries `0, 0, 1`). -/
@@ -249,106 +251,182 @@ theorem epsFlavourDressed_scalar (q c : F) :
     ext i j; fin_cases i <;> fin_cases j <;> simp [leftCartanA]
   have hB : leftCartanB c c = c • (1 : Matrix (Fin 3) (Fin 3) F) := by
     ext i j; fin_cases i <;> fin_cases j <;> simp [leftCartanB]
-  unfold epsFlavourDressed epsFlavourV3
-  simp only [epsN_eq, epsP_eq]
+  unfold epsFlavourDressed epsFlavourV3 epsN epsP
   rw [hA, hB, smul_mul_assoc, one_mul, smul_mul_assoc, one_mul, trace_smul, trace_smul]
   simp only [smul_eq_mul]
   ring
 
 /-- Conditioned `0`-weight on nucleon strand 6 from left-tracing `W_pair · σ₅` (`pair_std + C1_pos`)
 and dividing by `τ_D^{(6)}(W_pair) = (q⁴ + 1)/(q²(q² + 1)³)`. -/
-def pairPosD0 (q : F) : F := (2 * q ^ 4 - 1) / (q * (q ^ 2 + 1))
+def pairPosD0 (q : F) : F := (2 * q ^ 4 - 1) * ri (q * (q ^ 2 + 1))
 
 /-- Conditioned `1`-weight on nucleon strand 6 from left-tracing `W_pair · σ₅` (`pair_std + C1_pos`)
 and dividing by `τ_D^{(6)}(W_pair)`. -/
-def pairPosD1 (q : F) : F := -q * (q ^ 4 - q ^ 2 - 1) / (q ^ 2 + 1)
+def pairPosD1 (q : F) : F := -q * (q ^ 4 - q ^ 2 - 1) * ri (q ^ 2 + 1)
 
-/-- Full tower energy scale divided by `m_e`: `1 / (q (q - 1) (1 - (1 - q⁻¹)²))`. -/
-def e0FullOverMe (q : F) : F := 1 / (q * (q - 1) * (1 - (1 - q⁻¹) ^ 2))
+/-- Full tower energy scale divided by `m_e`: `1 / (q (q - 1) (1 - (1 - ri q)²))`. -/
+def e0FullOverMe (q : F) : F := ri (q * (q - 1) * (1 - (1 - ri q) ^ 2))
 
 /-- Closed-form rational function for `R_cond(q)` of the 9-strand word `W_pair · σ₅ · V_nuc³`. -/
 def rCondPairPos (q : F) : F :=
   -(q + 1) *
-    (3 * q ^ 12 - 7 * q ^ 10 + 6 * q ^ 8 - 8 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 - 1) /
-    ((2 * q - 1) * (q ^ 2 + 1) ^ 4)
+    (3 * q ^ 12 - 7 * q ^ 10 + 6 * q ^ 8 - 8 * q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 - 1) *
+    ri ((2 * q - 1) * (q ^ 2 + 1) ^ 4)
 
 /-- Explicit trace of `leftCartanA d₀ d₁ * borromeanV3A q` on the proton `(2,1)` weight space. -/
-theorem trace_leftCartanA_V3 (q d₀ d₁ : F) (hq : q ≠ 0) :
+theorem trace_leftCartanA_V3 (q d₀ d₁ : F) (hq : IsUnit q) :
     trace (leftCartanA d₀ d₁ * borromeanV3A q) =
       nfBorC1 q * (2 * d₀ + d₁) +
-      nfBorCs0 q * (q * d₀ + (q - q⁻¹) * d₁) +
-      nfBorCs1 q * ((q - q⁻¹) * d₀ + q * d₁) +
-      (nfBorCLplus q + nfBorCLminus q) * (q * (q - q⁻¹) * d₁) := by
-  rw [borromeanV3A_nf_expansion q hq.isUnit]
+      nfBorCs0 q * (q * d₀ + (q - ri q) * d₁) +
+      nfBorCs1 q * ((q - ri q) * d₀ + q * d₁) +
+      (nfBorCLplus q + nfBorCLminus q) * (q * (q - ri q) * d₁) := by
+  rw [borromeanV3A_nf_expansion q hq]
   simp [leftCartanA, A₁, A₂, mul_add, Matrix.trace_fin_three]
   ring
 
 /-- Explicit trace of `leftCartanB d₀ d₁ * borromeanV3B q` on the neutron `(1,2)` weight space. -/
-theorem trace_leftCartanB_V3 (q d₀ d₁ : F) (hq : q ≠ 0) :
+theorem trace_leftCartanB_V3 (q d₀ d₁ : F) (hq : IsUnit q) :
     trace (leftCartanB d₀ d₁ * borromeanV3B q) =
       nfBorC1 q * (d₀ + 2 * d₁) +
-      nfBorCs0 q * ((q - q⁻¹) * d₁ + q * d₁) +
-      nfBorCs1 q * (q * d₀ + (q - q⁻¹) * d₁) +
-      (nfBorCLplus q + nfBorCLminus q) * (q * (q - q⁻¹) * d₁) := by
-  rw [borromeanV3B_nf_expansion q hq.isUnit]
+      nfBorCs0 q * ((q - ri q) * d₁ + q * d₁) +
+      nfBorCs1 q * (q * d₀ + (q - ri q) * d₁) +
+      (nfBorCLplus q + nfBorCLminus q) * (q * (q - ri q) * d₁) := by
+  rw [borromeanV3B_nf_expansion q hq]
   simp [leftCartanB, B₁, B₂, mul_add, Matrix.trace_fin_three]
   ring
 
 /-- **Exact plain-trace splitting under left-Cartan dressing:** `L₊ + L₋` cancels identically
-between `W_n` and `W_p`, leaving `(d₁ - d₀) * (nfBorC1 q + q * nfBorCs0 q - q⁻¹ * nfBorCs1 q)`. -/
-theorem trace_leftCartan_diff_V3 (q d₀ d₁ : F) (hq : q ≠ 0) :
+between `W_n` and `W_p`, leaving `(d₁ - d₀) * (nfBorC1 q + q * nfBorCs0 q - ri q * nfBorCs1 q)`. -/
+theorem trace_leftCartan_diff_V3 (q d₀ d₁ : F) (hq : IsUnit q) :
     trace (leftCartanB d₀ d₁ * borromeanV3B q) - trace (leftCartanA d₀ d₁ * borromeanV3A q) =
-      (d₁ - d₀) * (nfBorC1 q + q * nfBorCs0 q - q⁻¹ * nfBorCs1 q) := by
+      (d₁ - d₀) * (nfBorC1 q + q * nfBorCs0 q - ri q * nfBorCs1 q) := by
   rw [trace_leftCartanB_V3 q d₀ d₁ hq, trace_leftCartanA_V3 q d₀ d₁ hq]
-  field_simp
   ring
 
-/-- **Exact closed form of `R_cond(q)` on `W_pair · σ₅ · V_nuc³` over any field.** -/
-theorem rCondPairPos_eq (q : F) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0)
-    (hq2 : q ^ 2 + 1 ≠ 0) (_h2q : 2 * q - 1 ≠ 0) :
+private theorem inverse_eq_of_mul_eq_one' {x y : F} (h : x * y = 1) : ri x = y := by
+  have hx : IsUnit x := isUnit_of_mul_eq_one x y h
+  calc ri x = ri x * (x * y) := by rw [h, mul_one]
+    _ = y := by rw [← mul_assoc, Ring.inverse_mul_cancel x hx, one_mul]
+
+private theorem inverse_qd2 {q : F} (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    ri (qd2 q) = q * ri (q ^ 2 + 1) := by
+  apply inverse_eq_of_mul_eq_one'
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  unfold qd2
+  linear_combination (norm := ring1) e2 + ri (q ^ 2 + 1) * e
+
+private theorem inverse_e0 {q : F} (hq : IsUnit q) (hq1 : IsUnit (q - 1))
+    (h2q : IsUnit (2 * q - 1)) :
+    ri (q * (q - 1) * (1 - (1 - ri q) ^ 2)) = q * ri (q - 1) * ri (2 * q - 1) := by
+  apply inverse_eq_of_mul_eq_one'
+  have e := Ring.mul_inverse_cancel q hq
+  have e1 := Ring.mul_inverse_cancel _ hq1
+  have et := Ring.mul_inverse_cancel _ h2q
+  · linear_combination (-2*q^3*Ring.inverse q*Ring.inverse (q - 1)*Ring.inverse (2 * q - 1)
+      + 2*q^2*Ring.inverse q*Ring.inverse (q - 1)*Ring.inverse (2 * q - 1) + q*Ring.inverse q
+      + 1) * e + (q^2*Ring.inverse q^2) * e1
+      + (q^2*Ring.inverse q^2*Ring.inverse (q - 1)*(q - 1)) * et
+
+/-- **Exact closed form of `R_cond(q)` on `W_pair · σ₅ · V_nuc³` over any commutative ring**
+(with `q`, `q - 1`, `q² + 1`, `2q - 1` units). -/
+theorem rCondPairPos_eq (q : F) (hq : IsUnit q) (hq1 : IsUnit (q - 1))
+    (hq2 : IsUnit (q ^ 2 + 1)) (h2q : IsUnit (2 * q - 1)) :
     e0FullOverMe q * (-epsFlavourDressed q (pairPosD0 q) (pairPosD1 q)) = rCondPairPos q := by
-  unfold epsFlavourDressed
-  simp only [epsN_eq, epsP_eq]
+  have e := Ring.mul_inverse_cancel q hq
+  have e1 := Ring.mul_inverse_cancel _ hq1
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  have et := Ring.mul_inverse_cancel _ h2q
+  unfold epsFlavourDressed epsN epsP
   rw [trace_leftCartanA_V3 q (pairPosD0 q) (pairPosD1 q) hq,
     trace_leftCartanB_V3 q (pairPosD0 q) (pairPosD1 q) hq]
   unfold e0FullOverMe rCondPairPos pairPosD0 pairPosD1
     nfBorC1 nfBorCs0 nfBorCs1 nfBorCLplus nfBorCLminus
-  simp only [Ring.inverse_eq_inv']
-  simp only [qd2_eq]
-  have hd : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
-  have ht : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by field_simp; ring
-  rw [hd, ht]
-  field_simp
-  ring
+  rw [inverse_e0 hq hq1 h2q, ← Ring.inverse_pow, inverse_qd2 hq hq2]
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  · linear_combination (Ring.inverse (q ^ 2
+      + 1)^4*Ring.inverse (2 * q - 1)*(3*q^20*Ring.inverse q^6*Ring.inverse (q - 1)
+      + q^20*Ring.inverse q^4*Ring.inverse (q - 1) - 3*q^19*Ring.inverse q^6
+      - 2*q^19*Ring.inverse q^5*Ring.inverse (q - 1) - 9*q^18*Ring.inverse q^6*Ring.inverse (q
+      - 1) - 3*q^18*Ring.inverse q^6 - 3*q^18*Ring.inverse q^5
+      - 5*q^18*Ring.inverse q^4*Ring.inverse (q - 1) + 7*q^17*Ring.inverse q^6
+      + 13*q^17*Ring.inverse q^5*Ring.inverse (q - 1) - 3*q^17*Ring.inverse q^5
+      - 3*q^17*Ring.inverse q^4 + 8*q^16*Ring.inverse q^6*Ring.inverse (q - 1)
+      + 7*q^16*Ring.inverse q^6 + 7*q^16*Ring.inverse q^5
+      + 9*q^16*Ring.inverse q^4*Ring.inverse (q - 1) - 3*q^16*Ring.inverse q^4
+      - 3*q^16*Ring.inverse q^3 - q^16*Ring.inverse q^2*Ring.inverse (q - 1)
+      - 6*q^15*Ring.inverse q^6 - 29*q^15*Ring.inverse q^5*Ring.inverse (q - 1)
+      + 7*q^15*Ring.inverse q^5 + 7*q^15*Ring.inverse q^4
+      + q^15*Ring.inverse q^3*Ring.inverse (q - 1) - 3*q^15*Ring.inverse q^3
+      - 3*q^15*Ring.inverse q^2 - 4*q^14*Ring.inverse q^6*Ring.inverse (q - 1)
+      - 6*q^14*Ring.inverse q^6 - 6*q^14*Ring.inverse q^5
+      - 6*q^14*Ring.inverse q^4*Ring.inverse (q - 1) + 7*q^14*Ring.inverse q^4
+      + 7*q^14*Ring.inverse q^3
+      + 3*q^14*Ring.inverse q^2*Ring.inverse (q - 1) - 3*q^14*Ring.inverse q^2
+      - 3*q^14*Ring.inverse q + 8*q^13*Ring.inverse q^6
+      + 22*q^13*Ring.inverse q^5*Ring.inverse (q - 1) - 6*q^13*Ring.inverse q^5
+      - 6*q^13*Ring.inverse q^4 - 3*q^13*Ring.inverse q^3*Ring.inverse (q - 1)
+      + 7*q^13*Ring.inverse q^3
+      + 7*q^13*Ring.inverse q^2 - 3*q^13*Ring.inverse q - 3*q^13
+      - 4*q^12*Ring.inverse q^6*Ring.inverse (q - 1) + 8*q^12*Ring.inverse q^6
+      + 8*q^12*Ring.inverse q^5 - 6*q^12*Ring.inverse q^4 - 6*q^12*Ring.inverse q^3
+      - 2*q^12*Ring.inverse q^2*Ring.inverse (q - 1) + 7*q^12*Ring.inverse q^2
+      + 7*q^12*Ring.inverse q - 3*q^12
+      + 2*q^11*Ring.inverse q^6 - 4*q^11*Ring.inverse q^5*Ring.inverse (q - 1)
+      + 8*q^11*Ring.inverse q^5 + 8*q^11*Ring.inverse q^4
+      + 2*q^11*Ring.inverse q^3*Ring.inverse (q - 1) - 6*q^11*Ring.inverse q^3
+      - 6*q^11*Ring.inverse q^2 + 7*q^11*Ring.inverse q + 7*q^11
+      + 8*q^10*Ring.inverse q^6*Ring.inverse (q - 1) + 2*q^10*Ring.inverse q^6
+      + 2*q^10*Ring.inverse q^5 + q^10*Ring.inverse q^4*Ring.inverse (q - 1)
+      + 8*q^10*Ring.inverse q^4
+      + 8*q^10*Ring.inverse q^3 - q^10*Ring.inverse q^2*Ring.inverse (q - 1)
+      - 6*q^10*Ring.inverse q^2 - 6*q^10*Ring.inverse q
+      + 7*q^10 - 2*q^9*Ring.inverse q^6 - 7*q^9*Ring.inverse q^5*Ring.inverse (q - 1)
+      + 2*q^9*Ring.inverse q^5 + 2*q^9*Ring.inverse q^4
+      + q^9*Ring.inverse q^3*Ring.inverse (q - 1) + 8*q^9*Ring.inverse q^3
+      + 8*q^9*Ring.inverse q^2 - 6*q^9*Ring.inverse q - 6*q^9
+      - q^8*Ring.inverse q^6*Ring.inverse (q - 1) - 2*q^8*Ring.inverse q^6
+      - 2*q^8*Ring.inverse q^5 - q^8*Ring.inverse q^4*Ring.inverse (q - 1)
+      + 2*q^8*Ring.inverse q^4 + 2*q^8*Ring.inverse q^3
+      + q^8*Ring.inverse q^2*Ring.inverse (q - 1) + 8*q^8*Ring.inverse q^2
+      + 8*q^8*Ring.inverse q - 6*q^8 + q^7*Ring.inverse q^6
+      + 7*q^7*Ring.inverse q^5*Ring.inverse (q - 1) - 2*q^7*Ring.inverse q^5
+      - 2*q^7*Ring.inverse q^4 - q^7*Ring.inverse q^3*Ring.inverse (q - 1)
+      + 2*q^7*Ring.inverse q^3 + 2*q^7*Ring.inverse q^2 + 8*q^7*Ring.inverse q
+      + 8*q^7 - 2*q^6*Ring.inverse q^6*Ring.inverse (q - 1) + q^6*Ring.inverse q^6
+      + q^6*Ring.inverse q^5 - 2*q^6*Ring.inverse q^4 - 2*q^6*Ring.inverse q^3
+      + 2*q^6*Ring.inverse q^2 + 2*q^6*Ring.inverse q
+      + 8*q^6 - q^5*Ring.inverse q^5*Ring.inverse (q - 1) + q^5*Ring.inverse q^5
+      + q^5*Ring.inverse q^4 - 2*q^5*Ring.inverse q^3 - 2*q^5*Ring.inverse q^2
+      + 2*q^5*Ring.inverse q + 2*q^5 + q^4*Ring.inverse q^6*Ring.inverse (q - 1)
+      + q^4*Ring.inverse q^4
+      + q^4*Ring.inverse q^3 - 2*q^4*Ring.inverse q^2 - 2*q^4*Ring.inverse q + 2*q^4
+      + q^3*Ring.inverse q^3 + q^3*Ring.inverse q^2 - 2*q^3*Ring.inverse q - 2*q^3
+      + q^2*Ring.inverse q^2 + q^2*Ring.inverse q - 2*q^2 + q*Ring.inverse q + q + 1)) * e
+      + (-q^7*Ring.inverse q^7*Ring.inverse (q ^ 2 + 1)^4*Ring.inverse (2 * q - 1)*(q
+      + 1)*(3*q^12 - 7*q^10 + 6*q^8 - 8*q^6 - 2*q^4 + 2*q^2 - 1)) * e1
 
 /-- **Classical `q = 1` value of `W_pair · σ₅ · V_nuc³` is `7/8`**, escaping the isolated
 3-strand `3/4` ceiling of `QOU.QBeta.QBetaErrorBudget`. -/
-theorem rCondPairPos_one (h2 : (2 : F) ≠ 0) :
-    rCondPairPos (1 : F) = 7 / 8 := by
+theorem rCondPairPos_one (h2 : IsUnit (2 : F)) :
+    rCondPairPos (1 : F) = 7 * ri 8 := by
+  have e := Ring.mul_inverse_cancel _ h2
   unfold rCondPairPos
-  have h8 : (8 : F) ≠ 0 := by
-    rw [show (8 : F) = 2 ^ 3 by norm_num]; exact pow_ne_zero 3 h2
-  have h16 : (16 : F) ≠ 0 := by
-    rw [show (16 : F) = 2 ^ 4 by norm_num]; exact pow_ne_zero 4 h2
-  norm_num
-  field_simp
-  ring
+  rw [show (8 : F) = 2 ^ 3 by norm_num, show ((2 * (1 : F) - 1) * ((1 : F) ^ 2 + 1) ^ 4) = 2 ^ 4
+    by norm_num, ← Ring.inverse_pow, ← Ring.inverse_pow]
+  · linear_combination (7*Ring.inverse 2^3) * e
 
-/-- **`7/8 ≠ 3/4` over any field of characteristic `≠ 2`.** -/
-theorem rCondPairPos_one_ne_three_quarters (h2 : (2 : F) ≠ 0) :
-    rCondPairPos (1 : F) ≠ 3 / 4 := by
+/-- **`7/8 ≠ 3/4` over any nontrivial commutative ring in which `2` is a unit.** -/
+theorem rCondPairPos_one_ne_three_quarters [Nontrivial F] (h2 : IsUnit (2 : F)) :
+    rCondPairPos (1 : F) ≠ 3 * ri 4 := by
   rw [rCondPairPos_one h2]
   intro h
-  have h8 : (8 : F) ≠ 0 := by
-    rw [show (8 : F) = 2 ^ 3 by norm_num]; exact pow_ne_zero 3 h2
-  have h4 : (4 : F) ≠ 0 := by
-    rw [show (4 : F) = 2 ^ 2 by norm_num]; exact pow_ne_zero 2 h2
+  have e := Ring.mul_inverse_cancel _ h2
+  rw [show (8 : F) = 2 ^ 3 by norm_num, show (4 : F) = 2 ^ 2 by norm_num, ← Ring.inverse_pow,
+    ← Ring.inverse_pow] at h
   have h1 : (1 : F) = 0 := by
-    have hm : (8 : F) * (7 / 8) = (8 : F) * (3 / 4) := congrArg (fun x : F => 8 * x) h
-    have lhs : (8 : F) * (7 / 8) = 7 := by field_simp
-    have rhs : (8 : F) * (3 / 4) = 6 := by field_simp; ring
-    rw [lhs, rhs] at hm
-    linear_combination hm
+    linear_combination (norm := ring1) 8 * h -
+      (7 * (2 * ri 2) ^ 2 + 2 * ri 2 + 1) * e
   exact one_ne_zero h1
 
 end NineStrandDressing

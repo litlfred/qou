@@ -1,0 +1,280 @@
+{
+  "engine": "python fractions",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-11T14:58:18.561118+00:00",
+  "commitSha": "c20ea11a24e0ab0cada5ede73c7980482fc8a469",
+  "assertions": [
+    {
+      "name": "pairs_available",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "at least one N = Z / N = Z+2 pair with all eight nuclei measured"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 2,
+  "computation": "wigner-cusp-shape-test",
+  "scriptFile": "wigner_cusp_shape_test.py",
+  "scriptHash": "a1ae93c2c4a2",
+  "scriptCommitSha": "c20ea11a24e0ab0cada5ede73c7980482fc8a469",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "mpmath": "1.4.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/wigner_cusp_shape_test/wigner_cusp_shape_test.py"
+    ],
+    "reproduce": "python3 -u computations/probes/wigner_cusp_shape_test/wigner_cusp_shape_test.py"
+  },
+  "description": "Preregistered zero-fit shape test (bean qou-8d6i, owner card 2026-12-11): the N = Z cusp ratio r_k = dV(k,k)/dV(k+2,k) of AME2020 double binding differences against the scale-free predictions of four shapes fixed in advance: T(T+4) (SU(4) Casimir), T(T+2) (production D(D+4)), T(T+1), T^2. selected = none; no coefficient fitted.",
+  "parameters": {
+    "selected": "none",
+    "arithmetic": "exact Fraction"
+  },
+  "data": {
+    "shapes": {
+      "S1_su4": "T(T+4)",
+      "S2_kink": "T(T+2) (proportional to D(D+4))",
+      "S3_iso": "T(T+1)",
+      "S0_quad": "T^2"
+    },
+    "pairs_used": 14,
+    "excluded_nonpositive": [],
+    "median_measured_r": "2.425033378035932338613978854483677515304739979661733950828696044913061468171631996249",
+    "G_median_deviation_product": {
+      "S1_su4": "21399652022102250/4268671757761453",
+      "S2_kink": "18709251820282881/10470813741122560",
+      "S3_iso": "7274936745750359/5756692867779348",
+      "S0_quad": "94911616028208812/18709251820282881"
+    },
+    "G_median_deviation_product_decimal": {
+      "S1_su4": "5.013187529163522730978597501454163461162381165024191241591601840871258633874634905422",
+      "S2_kink": "1.786800174546614616416713405905284893270096827279702915006574904056140652512718533862",
+      "S3_iso": "1.263735431582382753314105747300789308211781042760252032720939513482472753925793523522",
+      "S0_quad": "5.072977633734888871360086322317766922924255544873855018068303439973358606201971380816"
+    },
+    "L_median_abs_log_reading": "L_f = (1/2) ln G_f (the preregistered statistic, a label only)",
+    "tie_ratio_G2_over_G1": "1.413903677852315829853583739670063171228467602284401509976526632062319306542284947851",
+    "nearest_counts": {
+      "S1_su4": 0,
+      "S2_kink": 5,
+      "S3_iso": 9,
+      "S0_quad": 0
+    },
+    "best_shape": "S3_iso",
+    "tie_with_second": false,
+    "diagnostic_median_y_over_y2": "0.992816347926209725442027382767609206849798480519466251527885382868586112826703947232",
+    "diagnostic_y_over_y2_count": 14,
+    "per_k": [
+      {
+        "k": 4,
+        "A": 8,
+        "x_keV": "7150.1352825",
+        "y_keV": "1587.94325",
+        "y2_keV": "1279.2975",
+        "r": "2860054113/635177300",
+        "pred": {
+          "S1_su4": "10/1",
+          "S2_kink": "5/1",
+          "S3_iso": "40/13",
+          "S0_quad": "10/7"
+        }
+      },
+      {
+        "k": 6,
+        "A": 12,
+        "x_keV": "5841.122",
+        "y_keV": "2362.59518",
+        "y2_keV": "1050.62532",
+        "r": "292056100/118129759",
+        "pred": {
+          "S1_su4": "7/1",
+          "S2_kink": "63/16",
+          "S3_iso": "28/11",
+          "S0_quad": "21/17"
+        }
+      },
+      {
+        "k": 8,
+        "A": 16,
+        "x_keV": "3941.1691125",
+        "y_keV": "1680.0134725",
+        "y2_keV": "1661.536165",
+        "r": "1576467645/672005389",
+        "pred": {
+          "S1_su4": "180/29",
+          "S2_kink": "18/5",
+          "S3_iso": "144/61",
+          "S0_quad": "36/31"
+        }
+      },
+      {
+        "k": 10,
+        "A": 20,
+        "x_keV": "4078.43375",
+        "y_keV": "1390.4430425",
+        "y2_keV": "853.4465",
+        "r": "1631373500/556177217",
+        "pred": {
+          "S1_su4": "275/47",
+          "S2_kink": "55/16",
+          "S3_iso": "220/97",
+          "S0_quad": "55/49"
+        }
+      },
+      {
+        "k": 12,
+        "A": 24,
+        "x_keV": "3137.7020425",
+        "y_keV": "1088.51",
+        "y2_keV": "1309.5395",
+        "r": "1255080817/435404000",
+        "pred": {
+          "S1_su4": "130/23",
+          "S2_kink": "117/35",
+          "S3_iso": "104/47",
+          "S0_quad": "78/71"
+        }
+      },
+      {
+        "k": 14,
+        "A": 28,
+        "x_keV": "3017.7070275",
+        "y_keV": "1033.6907225",
+        "y2_keV": "1445.825",
+        "r": "1207082811/413476289",
+        "pred": {
+          "S1_su4": "105/19",
+          "S2_kink": "105/32",
+          "S3_iso": "420/193",
+          "S0_quad": "105/97"
+        }
+      },
+      {
+        "k": 16,
+        "A": 32,
+        "x_keV": "2254.0295625",
+        "y_keV": "1067.856215",
+        "y2_keV": "1204.61425",
+        "r": "901611825/427142486",
+        "pred": {
+          "S1_su4": "136/25",
+          "S2_kink": "68/21",
+          "S3_iso": "544/253",
+          "S0_quad": "136/127"
+        }
+      },
+      {
+        "k": 18,
+        "A": 36,
+        "x_keV": "1984.274285",
+        "y_keV": "937.70825",
+        "y2_keV": "1031.9994925",
+        "r": "396854857/187541650",
+        "pred": {
+          "S1_su4": "285/53",
+          "S2_kink": "513/160",
+          "S3_iso": "228/107",
+          "S0_quad": "171/161"
+        }
+      },
+      {
+        "k": 20,
+        "A": 40,
+        "x_keV": "2076.1535",
+        "y_keV": "843.9545075",
+        "y2_keV": "884.6647425",
+        "r": "830461400/337581803",
+        "pred": {
+          "S1_su4": "1050/197",
+          "S2_kink": "35/11",
+          "S3_iso": "840/397",
+          "S0_quad": "210/199"
+        }
+      },
+      {
+        "k": 22,
+        "A": 44,
+        "x_keV": "2185.8355",
+        "y_keV": "914.5615",
+        "y2_keV": "673.45075",
+        "r": "4371671/1829123",
+        "pred": {
+          "S1_su4": "1265/239",
+          "S2_kink": "253/80",
+          "S3_iso": "1012/481",
+          "S0_quad": "253/241"
+        }
+      },
+      {
+        "k": 24,
+        "A": 48,
+        "x_keV": "1692.515",
+        "y_keV": "768.842",
+        "y2_keV": "554.80725",
+        "r": "1692515/768842",
+        "pred": {
+          "S1_su4": "100/19",
+          "S2_kink": "450/143",
+          "S3_iso": "400/191",
+          "S0_quad": "300/287"
+        }
+      },
+      {
+        "k": 26,
+        "A": 52,
+        "x_keV": "1603.896",
+        "y_keV": "691.094",
+        "y2_keV": "709.16925",
+        "r": "801948/345547",
+        "pred": {
+          "S1_su4": "351/67",
+          "S2_kink": "351/112",
+          "S3_iso": "1404/673",
+          "S0_quad": "351/337"
+        }
+      },
+      {
+        "k": 28,
+        "A": 56,
+        "x_keV": "1676.70425",
+        "y_keV": "492.1685",
+        "y2_keV": "674.066",
+        "r": "6706817/1968674",
+        "pred": {
+          "S1_su4": "2030/389",
+          "S2_kink": "203/65",
+          "S3_iso": "1624/781",
+          "S0_quad": "406/391"
+        }
+      },
+      {
+        "k": 30,
+        "A": 60,
+        "x_keV": "1388.59425",
+        "y_keV": "687.3115",
+        "y2_keV": "640.68325",
+        "r": "5554377/2749246",
+        "pred": {
+          "S1_su4": "775/149",
+          "S2_kink": "1395/448",
+          "S3_iso": "620/299",
+          "S0_quad": "465/449"
+        }
+      }
+    ]
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "AME-only shape test; no q0 enters"
+}

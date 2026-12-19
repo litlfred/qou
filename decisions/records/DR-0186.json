@@ -1,0 +1,96 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0186",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "One non-constructive axiom, migrated strangler-style: Lawvere `coev = 0` (locatedness)",
+  "decides": "One non-constructive axiom, migrated strangler-style: Lawvere `coev = 0` (locatedness)",
+  "statement": "One non-constructive axiom, migrated strangler-style: Lawvere `coev = 0` (locatedness).",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "transcendental"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Adopt, strangler migration",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L410",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L410",
+      "quote": "for what cannot be moved to algenraic side, i would rather have one non-constructivist axiom that the other results dervice from … Adopt, strangler migration"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-dk7p"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 410"
+    }
+  ],
+  "summary": "One non-constructive axiom, migrated strangler-style: Lawvere `coev = 0` (locatedness)",
+  "createdAt": "2026-11-27",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L410",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

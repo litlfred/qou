@@ -30,36 +30,53 @@ atomic_chirality_residue.py (the nuclear chirality-residue scanner).
 """
 from __future__ import annotations
 
+import os as _os_h3a
 import sys
 from pathlib import Path
 
-import numpy as np
-
 _HERE = Path(__file__).resolve().parent
-_QOU_ROOT = next((_a for _a in Path(__file__).resolve().parents
-                      if (_a / "tools" / "qou-substrate" / "python").is_dir()), _HERE.parents[1])
-for _p in (str(_HERE),
-           str(_QOU_ROOT / "tools" / "pyhecke" / "python"),
-           str(_QOU_ROOT / "tools" / "qou-substrate" / "python")):
+_QOU_ROOT = next(
+    (_a for _a in Path(__file__).resolve().parents
+     if (_a / "tools" / "qou-substrate" / "python").is_dir()),
+    _HERE.parents[1],
+)
+for _p in (
+    str(_HERE),
+    str(_QOU_ROOT / "tools" / "pyhecke" / "python"),
+    str(_QOU_ROOT / "tools" / "qou-substrate" / "python"),
+):
     if _p not in sys.path:
         sys.path.insert(0, _p)
-import _path_bridge  # noqa: F401
-from witness_base import WitnessBuilder
-from q_parameter import Q as q0, HA as h
-from mass_at_3A_proper import _cached_seminormal, Q0_PROTON
+import _path_bridge  # noqa: F401, E402
+import mpmath as mp  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+from witness_base import WitnessBuilder  # noqa: E402
+
+# Cited producer: build the H_3A seminormal blocks at full mpf precision,
+# not from the float64 npz cache (bean qou-ugh9; coordinator pick 2026-12-11).
+# Must be set before mass_at_3A_proper is imported (it reads the flag once).
+_os_h3a.environ.setdefault("QOU_H3A_MPF", "1")
+from mass_at_3A_proper import _cached_seminormal  # noqa: E402
+
+DPS = 85
 
 
-def signed_content(lam):
+def signed_content(lam: tuple[int, ...]) -> int:
     return sum(j - i for i, row in enumerate(lam) for j in range(row))
 
 
-def q_int(c, q):
-    return (q ** c - q ** (-c)) / (q - 1.0 / q) if c != 0 else 0.0
+def q_int(c: int, q: mp.mpf) -> mp.mpf:
+    if c == 0:
+        return mp.mpf(0)
+    qi = mp.mpf(1) / q
+    return (q ** c - qi ** c) / (q - qi)
 
 
 def main() -> None:
-    w = WitnessBuilder("h2s-chirality-residue-s3-holonomy", engine="python")
-    q = float(q0)
+    set_compute_dps(DPS)
+    w = WitnessBuilder("h2s-chirality-residue-s3-holonomy", engine="mpmath")
+    q = q_at(DPS)
 
     print("=" * 72)
     print("H₂S chiral residue → c_λ=0 (2,1) block ; residue = S³ holonomy")
@@ -72,20 +89,24 @@ def main() -> None:
         c = signed_content(lam)
         dq2 = q_int(c, q) ** 2
         chir = (c == 0)
-        blocks[name] = {"content": c, "D_q2": dq2, "chirality_cell": chir}
-        print(f"  {name:>9}{c:>15}{dq2:>16.4f}{('YES ←' if chir else 'no'):>17}")
+        blocks[name] = {"content": c, "D_q2": fmt(dq2), "chirality_cell": chir}
+        print(f"  {name:>9}{c:>15}{float(dq2):>16.4f}{('YES ←' if chir else 'no'):>17}")
     print()
     print("  ⇒ the CHIRAL channel is exactly the (2,1) standard block "
           "(c_λ=0, D_q²=0,")
     print("    the q-Dirac kernel) — the block the chiral p-orbital occupies.")
 
-    # the chiral p-lone occupies the (2,1) block; its S³ holonomy = the residue
-    sig, dim, _ = _cached_seminormal((2, 1), Q0_PROTON)
-    s0, s1 = sig[0], sig[1]
-    p_lone = s0 @ s0 @ s1            # chiral 3p_z word σ₀σ₀σ₁ (defect 2)
-    s_lone = s0 @ s1 @ s0            # self-dual 3s² word (palindrome, defect 0)
-    print(f"\n  on the (2,1) chiral block: χ(p-lone σ₀σ₀σ₁)={np.trace(p_lone).real:+.4f}, "
-          f"χ(s-lone σ₀σ₁σ₀)={np.trace(s_lone).real:+.4f}")
+    # Exact over Q(q) (bean qou-k7r3): the (2,1) seminormal blocks at a
+    # sympy Symbol, traces reduced as rational functions of q.
+    import sympy as sp
+
+    q_sym = sp.Symbol("q", positive=True)
+    sig, _dim, _ = _cached_seminormal((2, 1), q_sym)
+    s0, s1 = sp.Matrix(sig[0]), sp.Matrix(sig[1])
+    chi_p_lone = sp.simplify((s0 * s0 * s1).trace())  # chiral 3p_z σ₀σ₀σ₁ (defect 2)
+    chi_s_lone = sp.simplify((s0 * s1 * s0).trace())  # self-dual 3s² σ₀σ₁σ₀ (palindrome)
+    print(f"\n  on the (2,1) chiral block, exactly in Q(q): "
+          f"χ(p-lone σ₀σ₀σ₁) = {chi_p_lone}, χ(s-lone σ₀σ₁σ₀) = {chi_s_lone}")
     print("  residue = holonomy ρ(β) of the braid loop around the singular "
           "fibre ζ_ℓ")
     print("  (q-deformed Chern–Simons / Wilson loop in S³). The +2.1° is its "
@@ -103,11 +124,18 @@ def main() -> None:
         "around ζ_ℓ, the remaining compute."
     )
     w.set_content_block("prop:symmetric-block-domain-weight")
-    w.add_parameter("q", q)
+    w.add_parameter("q", fmt(q))
     w.add_data("blocks_signed_content_and_dirac_curvature", blocks)
     w.add_data("chiral_channel_block", "(2,1)")
-    w.add_data("p_lone_char_on_21", float(np.trace(p_lone).real))
-    w.add_data("s_lone_char_on_21", float(np.trace(s_lone).real))
+    w.add_data("p_lone_char_on_21", str(chi_p_lone))
+    w.add_data("s_lone_char_on_21", str(chi_s_lone))
+    w.add_data("chars_on_21_method", "exact in Q(q): symbolic seminormal (2,1) block")
+    w.add_assertion(
+        "both lone-pair characters vanish identically on the (2,1) block",
+        computed=bool(chi_p_lone == 0 and chi_s_lone == 0),
+        expected=True,
+        source="tr ρ_(2,1)(σ₀σ₀σ₁) = tr ρ_(2,1)(σ₀σ₁σ₀) = 0 in Q(q)",
+    )
     w.add_assertion(
         "the (2,1) block is the unique chirality cell (c_λ=0, D_q²=0) for H₃",
         computed=bool(blocks["std (2,1)"]["chirality_cell"]

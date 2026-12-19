@@ -1,0 +1,96 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0564",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Decisions are put to the author/editor as structured cards with a schema: what is decided, blast radius, default if unanswered, a recommendation with judgement, and per option…",
+  "decides": "Decisions are put to the author/editor as structured cards with a schema: what is decided, blast radius, default if unanswered, a recommendation with judgement, and per option…",
+  "statement": "Decisions are put to the author/editor as structured cards with a schema: what is decided, blast radius, default if unanswered, a recommendation with judgement, and per option what it means, costs, risks and commits to; assets are links, jargon is kept out.",
+  "topics": [
+    "decision-cards",
+    "knowledge-graph"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L721",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L721",
+      "quote": "cards here w/ context, pros, cons, options recommnedations. (that shouldbe a skill in the KG to present information to author/editor in structured format) … this needs a scheam as part of skill, as part of reqeust for input process in authoring process. assets shoud be links (not just named), jargon should be kept out, clear context."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11092",
+      "url": "https://github.com/litlfred/qou/pull/11092"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 721"
+    }
+  ],
+  "summary": "Decisions are put to the author/editor as structured cards with a schema: what is decided, blast radius, default if unanswered, a recommendation with judgement, and per option…",
+  "createdAt": "2026-12-03",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L721",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11092",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

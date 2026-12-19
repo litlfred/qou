@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-universal-calculus-karoubi",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:universal-calculus-karoubi",
+  "kind": "proposition",
+  "title": "The universal one-forms split off in the Karoubi envelope",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/def-higher-forms"
+  ],
+  "tags": [
+    "differential-forms",
+    "karoubi",
+    "universal-calculus",
+    "jet-rigid"
+  ],
+  "leanRef": "qou:QOU.DynamicsOfTheVacuum.OmegaOne.omega_one_karoubi",
+  "text": "universal-calculus-karoubi.md",
+  "leanSource": "universal-calculus-karoubi.lean",
+  "provenance": "authored"
+}

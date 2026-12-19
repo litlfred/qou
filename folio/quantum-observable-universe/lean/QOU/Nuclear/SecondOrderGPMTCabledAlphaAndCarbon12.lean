@@ -12,6 +12,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Higher-Order GPMT `(z - z_D)^m` Ideal Filtration, `H_{12}(q)` Cabled `(3^4)` Singlet Bridge, and General-`K` Mayer–Ursell Cluster Recursions (`qou-ozdk`, `qou-xsmr`)
@@ -75,9 +76,8 @@ set_option autoImplicit false
 namespace QOU.Nuclear.SecondOrderGPMTCabledAlphaAndCarbon12
 
 open scoped BigOperators
-open QOU.MassTheory.GPMTThreeRowCumulantBridge (qInt2 qInt3 sq_add_one_pos pow_four_add_sq_add_one_pos)
-open QOU.MassTheory.H4GPMTModifiedDimensionCumulants (dMod211 dMod1111 qInt4 dMod211_eq_neg_qInt3_div
-  dMod1111_eq_inv_qInts pow_four_add_one_pos)
+open QOU.MassTheory.GPMTThreeRowCumulantBridge (sq_add_one_pos pow_four_add_sq_add_one_pos)
+open QOU.MassTheory.H4GPMTModifiedDimensionCumulants (dMod211 dMod1111 pow_four_add_one_pos)
 
 /-! ## §1 Content-`(-2)` Multiplicity & `[CommRing R]` `m`-th Order GPMT Filtration -/
 
@@ -335,106 +335,136 @@ theorem dMod2_3333_den_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrd
   have hq8 : 0 < q ^ 8 + q ^ 6 + q ^ 4 + q ^ 2 + 1 := q2Int5_pos q
   positivity
 
-section FieldBridge
+/-- Second-order GPMT modified quantum dimension
+`d_D^{(2)}(S^{(3,3,3,3)}) = (1/2) ∂²w_{(3,3,3,3)}(q, z)/∂z² |_{z = z_D}` on `H_{12}(q)`, over any
+commutative ring (`x / y` read as `x * Ring.inverse y`; over a field this is
+`dMod2_3333_num q / dMod2_3333_den q`). -/
+noncomputable def dMod2_3333 {R : Type*} [CommRing R] (q : R) : R :=
+  dMod2_3333_num q * Ring.inverse (dMod2_3333_den q)
 
-variable {K : Type*} [Field K]
+section RingBridge
+
+/-! The symmetric quantum integers over any commutative ring, with `q⁻¹` read as
+`Ring.inverse q`. Over a field they are the field forms
+`GPMTThreeRowCumulantBridge.qInt2`, `qInt3` and `H4GPMTModifiedDimensionCumulants.qInt4`
+(`Ring.inverse_eq_inv'`), and `x / y` reads `x * Ring.inverse y`. -/
+
+variable {K : Type*} [CommRing K]
+
+/-- `Ring.inverse a = b` from `a * b = 1`. -/
+private theorem inverse_eq_of_mul_eq_one {a b : K} (h : a * b = 1) : Ring.inverse a = b := by
+  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
+  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
+    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
+
+/-- Symmetric quantum integer `[2]_q = q + q⁻¹`. -/
+noncomputable def qInt2 (q : K) : K := q + Ring.inverse q
+
+/-- Symmetric quantum integer `[3]_q = q^2 + 1 + q^{-2}`. -/
+noncomputable def qInt3 (q : K) : K := q ^ 2 + 1 + Ring.inverse q ^ 2
+
+/-- Symmetric quantum integer `[4]_q = q^3 + q + q⁻¹ + q^{-3}`. -/
+noncomputable def qInt4 (q : K) : K := q ^ 3 + q + Ring.inverse q + Ring.inverse q ^ 3
 
 /-- Symmetric quantum integer `[5]_q = q^4 + q^2 + 1 + q^{-2} + q^{-4}`. -/
-def qInt5 (q : K) : K :=
-  q ^ 4 + q ^ 2 + 1 + q⁻¹ ^ 2 + q⁻¹ ^ 4
+noncomputable def qInt5 (q : K) : K :=
+  q ^ 4 + q ^ 2 + 1 + Ring.inverse q ^ 2 + Ring.inverse q ^ 4
 
 /-- Symmetric quantum integer `[6]_q = q^5 + q^3 + q + q⁻¹ + q^{-3} + q^{-5}`. -/
-def qInt6 (q : K) : K :=
-  q ^ 5 + q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 + q⁻¹ ^ 5
+noncomputable def qInt6 (q : K) : K :=
+  q ^ 5 + q ^ 3 + q + Ring.inverse q + Ring.inverse q ^ 3 + Ring.inverse q ^ 5
 
-/-- Second-order GPMT modified quantum dimension
-`d_D^{(2)}(S^{(3,3,3,3)}) = (1/2) ∂²w_{(3,3,3,3)}(q, z)/∂z² |_{z = z_D}` on `H_{12}(q)`. -/
-def dMod2_3333 (q : K) : K :=
-  dMod2_3333_num q / dMod2_3333_den q
+private theorem inverse_inverse_of_isUnit (q : K) (hq : IsUnit q) :
+    Ring.inverse (Ring.inverse q) = q :=
+  inverse_eq_of_mul_eq_one (Ring.inverse_mul_cancel q hq)
+
+private theorem qInt2_clear (q : K) (hq : IsUnit q) :
+    qInt2 q = (q ^ 2 + 1) * Ring.inverse q := by
+  have e := Ring.mul_inverse_cancel q hq
+  unfold qInt2
+  · linear_combination (-q) * e
+
+private theorem qInt3_clear (q : K) (hq : IsUnit q) :
+    qInt3 q = (q ^ 4 + q ^ 2 + 1) * Ring.inverse q ^ 2 := by
+  have e := Ring.mul_inverse_cancel q hq
+  unfold qInt3
+  · linear_combination (-(q^2 + 1)*(q*Ring.inverse q + 1)) * e
+
+private theorem qInt4_clear (q : K) (hq : IsUnit q) :
+    qInt4 q = (q ^ 2 + 1) * (q ^ 4 + 1) * Ring.inverse q ^ 3 := by
+  have e := Ring.mul_inverse_cancel q hq
+  unfold qInt4
+  · linear_combination (-q^5*Ring.inverse q^2 - q^4*Ring.inverse q - q^3*Ring.inverse q^2 - q^3
+      - q^2*Ring.inverse q - q*Ring.inverse q^2 - q - Ring.inverse q) * e
+
+private theorem qInt5_clear (q : K) (hq : IsUnit q) :
+    qInt5 q = (q ^ 8 + q ^ 6 + q ^ 4 + q ^ 2 + 1) * Ring.inverse q ^ 4 := by
+  have e := Ring.mul_inverse_cancel q hq
+  unfold qInt5
+  · linear_combination (-(q*Ring.inverse q + 1)*(q^6*Ring.inverse q^2 + q^4*Ring.inverse q^2
+      + q^4 + q^2*Ring.inverse q^2 + q^2 + Ring.inverse q^2 + 1)) * e
+
+private theorem qInt6_clear (q : K) (hq : IsUnit q) :
+    qInt6 q = (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) * (q ^ 4 - q ^ 2 + 1) * Ring.inverse q ^ 5 := by
+  have e := Ring.mul_inverse_cancel q hq
+  unfold qInt6
+  · linear_combination (-q^9*Ring.inverse q^4 - q^8*Ring.inverse q^3 - q^7*Ring.inverse q^4
+      - q^7*Ring.inverse q^2 - q^6*Ring.inverse q^3 - q^6*Ring.inverse q - q^5*Ring.inverse q^4
+      - q^5*Ring.inverse q^2 - q^5 - q^4*Ring.inverse q^3 - q^4*Ring.inverse q
+      - q^3*Ring.inverse q^4 - q^3*Ring.inverse q^2 - q^3 - q^2*Ring.inverse q^3
+      - q^2*Ring.inverse q - q*Ring.inverse q^4 - q*Ring.inverse q^2 - q - Ring.inverse q^3
+      - Ring.inverse q) * e
 
 /-- **Symmetric Quantum-Integer Reciprocal Closed Form of `d_D^{(2)}(S^{(3,3,3,3)})`:**
-`dMod2_3333 q = -1 / ([2]_q^7 [3]_q [4]_q^2 [5]_q^2 [6]_q)`. -/
-theorem dMod2_3333_eq_neg_inv_qInts (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (hq41 : q ^ 4 + 1 ≠ 0) :
+`dMod2_3333 q = -1 / ([2]_q^7 [3]_q [4]_q^2 [5]_q^2 [6]_q)`, for every unit `q` of a commutative
+ring (the identity of inverses needs no condition on the other factors). -/
+theorem dMod2_3333_eq_neg_inv_qInts (q : K) (hq : IsUnit q) :
     dMod2_3333 q =
-      -1 / (qInt2 q ^ 7 * qInt3 q * qInt4 q ^ 2 * qInt5 q ^ 2 * qInt6 q) := by
-  unfold dMod2_3333 dMod2_3333_num dMod2_3333_den qInt2 qInt3 qInt4 qInt5 qInt6
-  have hf2 : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
-  have hf3 : q ^ 2 + 1 + q⁻¹ ^ 2 = (q ^ 4 + q ^ 2 + 1) / q ^ 2 := by field_simp
-  have hf4 : q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 = (q ^ 2 + 1) * (q ^ 4 + 1) / q ^ 3 := by
-    field_simp; ring
-  have hf5 : q ^ 4 + q ^ 2 + 1 + q⁻¹ ^ 2 + q⁻¹ ^ 4 =
-      (q ^ 8 + q ^ 6 + q ^ 4 + q ^ 2 + 1) / q ^ 4 := by
-    field_simp
-  have hf6 : q ^ 5 + q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 + q⁻¹ ^ 5 =
-      (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) * (q ^ 4 - q ^ 2 + 1) / q ^ 5 := by
-    field_simp; ring
-  rw [hf2, hf3, hf4, hf5, hf6]
-  field_simp
+      -1 * Ring.inverse (qInt2 q ^ 7 * qInt3 q * qInt4 q ^ 2 * qInt5 q ^ 2 * qInt6 q) := by
+  have hqq := inverse_inverse_of_isUnit q hq
+  rw [qInt2_clear q hq, qInt3_clear q hq, qInt4_clear q hq, qInt5_clear q hq, qInt6_clear q hq]
+  unfold dMod2_3333 dMod2_3333_num dMod2_3333_den
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow, hqq]
+  ring
 
 /-- **Cabled `H_{12}(q) ⊃ H_3(q)^{⊗ 4}` to Nucleon-Strand `H_4(q)` GPMT Cumulant Bridge (`qou-ozdk`):**
 Relates the second-order cabled singlet `dMod2_3333 q` directly to both `H_4(q)` first-order GPMT
-modified dimensions `dMod1111 q` (`(1^4)` α-cell) and `dMod211 q` (`(2,1,1)` 3-row cell). -/
-theorem dMod2_3333_bridge_h4_cumulants (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (hq41 : q ^ 4 + 1 ≠ 0) (hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0)
-    (hphi12 : q ^ 4 - q ^ 2 + 1 ≠ 0)
-    (hq8 : q ^ 8 + q ^ 6 + q ^ 4 + q ^ 2 + 1 ≠ 0) :
+modified dimensions `dMod1111 q` (`(1^4)` α-cell) and `dMod211 q` (`(2,1,1)` 3-row cell), over any
+commutative ring, for `q` a unit and `[3]_q q²` a unit or zero (a tautology over a field). -/
+theorem dMod2_3333_bridge_h4_cumulants (q : K) (hq : IsUnit q)
+    (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1) ∨ q ^ 4 + q ^ 2 + 1 = 0) :
     dMod2_3333 q =
-        -dMod1111 q / (qInt2 q ^ 5 * qInt4 q * qInt5 q ^ 2 * qInt6 q) ∧
+        -dMod1111 q * Ring.inverse (qInt2 q ^ 5 * qInt4 q * qInt5 q ^ 2 * qInt6 q) ∧
       dMod2_3333 q =
-        dMod211 q / (qInt2 q ^ 5 * qInt3 q ^ 2 * qInt4 q * qInt5 q ^ 2 * qInt6 q) := by
-  have hd3333 := dMod2_3333_eq_neg_inv_qInts q hq hq2 hq41
-  have hd1111 := dMod1111_eq_inv_qInts q hq hq2 hq41
-  have hd211 := dMod211_eq_neg_qInt3_div q hq hq2 hq41
-  have h2_ne : qInt2 q ≠ 0 := by
-    unfold qInt2
-    intro h0
-    have : q * (q + q⁻¹) = 0 := by rw [h0, mul_zero]
-    have hexp : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
-    exact hq2 (hexp ▸ this)
-  have h3_ne : qInt3 q ≠ 0 := by
-    unfold qInt3
-    intro h0
-    have : q ^ 2 * (q ^ 2 + 1 + q⁻¹ ^ 2) = 0 := by rw [h0, mul_zero]
-    have hexp : q ^ 2 * (q ^ 2 + 1 + q⁻¹ ^ 2) = q ^ 4 + q ^ 2 + 1 := by field_simp
-    exact hq421 (hexp ▸ this)
-  have h4_ne : qInt4 q ≠ 0 := by
-    unfold qInt4
-    intro h0
-    have : q ^ 3 * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) = 0 := by rw [h0, mul_zero]
-    have hexp : q ^ 3 * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) = (q ^ 2 + 1) * (q ^ 4 + 1) := by
-      field_simp; ring
-    exact mul_ne_zero hq2 hq41 (hexp ▸ this)
-  have h5_ne : qInt5 q ≠ 0 := by
-    unfold qInt5
-    intro h0
-    have : q ^ 4 * (q ^ 4 + q ^ 2 + 1 + q⁻¹ ^ 2 + q⁻¹ ^ 4) = 0 := by rw [h0, mul_zero]
-    have hexp : q ^ 4 * (q ^ 4 + q ^ 2 + 1 + q⁻¹ ^ 2 + q⁻¹ ^ 4) =
-        q ^ 8 + q ^ 6 + q ^ 4 + q ^ 2 + 1 := by field_simp
-    exact hq8 (hexp ▸ this)
-  have h6_ne : qInt6 q ≠ 0 := by
-    unfold qInt6
-    intro h0
-    have : q ^ 5 * (q ^ 5 + q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 + q⁻¹ ^ 5) = 0 := by rw [h0, mul_zero]
-    have hexp : q ^ 5 * (q ^ 5 + q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 + q⁻¹ ^ 5) =
-        (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) * (q ^ 4 - q ^ 2 + 1) := by field_simp; ring
-    exact mul_ne_zero (mul_ne_zero hq2 hq421) hphi12 (hexp ▸ this)
-  rw [hd3333, hd1111, hd211]
-  refine ⟨?_, ?_⟩
-  · field_simp
-  · field_simp
+        dMod211 q * Ring.inverse (qInt2 q ^ 5 * qInt3 q ^ 2 * qInt4 q * qInt5 q ^ 2 * qInt6 q) := by
+  have hqq := inverse_inverse_of_isUnit q hq
+  rw [qInt2_clear q hq, qInt3_clear q hq, qInt4_clear q hq, qInt5_clear q hq, qInt6_clear q hq]
+  unfold dMod2_3333 dMod2_3333_num dMod2_3333_den dMod1111 dMod211
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow, hqq]
+  refine ⟨by ring, ?_⟩
+  rcases hq421 with hu | h0
+  · have e421 := Ring.mul_inverse_cancel _ hu
+    linear_combination (q ^ 28 * Ring.inverse (q ^ 4 + q ^ 2 + 1) ^ 2 *
+      Ring.inverse (q ^ 8 + q ^ 6 + q ^ 4 + q ^ 2 + 1) ^ 2 * Ring.inverse (q ^ 4 - q ^ 2 + 1) *
+      Ring.inverse (q ^ 4 + 1) ^ 2 * Ring.inverse (q ^ 2 + 1) ^ 10) * e421
+  · rw [h0, Ring.inverse_zero]
+    ring
 
-end FieldBridge
+end RingBridge
 
 /-- **Strict Negativity & Non-Vanishing of `d_D^{(2)}(S^{(3,3,3,3)})` for `q > 0`:**
-Over any strict linearly ordered field `R` and any `0 < q`, `dMod2_3333 q < 0` (hence `≠ 0`). -/
-theorem dMod2_3333_neg_of_pos {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
-    (q : R) (hq : 0 < q) :
+Over any strict linearly ordered commutative ring `R` in which the (positive) denominator is a
+unit (automatic over an ordered field) and any `0 < q`, `dMod2_3333 q < 0` (hence `≠ 0`). -/
+theorem dMod2_3333_neg_of_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (q : R) (hq : 0 < q) (hu : IsUnit (dMod2_3333_den q)) :
     dMod2_3333 q < 0 ∧ dMod2_3333 q ≠ 0 := by
   have hneg : dMod2_3333 q < 0 := by
+    have hinv : 0 < Ring.inverse (dMod2_3333_den q) := by
+      have h1 := Ring.mul_inverse_cancel _ hu
+      exact pos_of_mul_pos_right (h1 ▸ one_pos) (dMod2_3333_den_pos q).le
     unfold dMod2_3333 dMod2_3333_num
-    rw [neg_div]
-    exact neg_neg_of_pos (div_pos (pow_pos hq 28) (dMod2_3333_den_pos q))
+    rw [neg_mul]
+    exact neg_neg_of_pos (mul_pos (pow_pos hq 28) hinv)
   exact ⟨hneg, ne_of_lt hneg⟩
 
 end CabledSingletSecondOrderGPMT

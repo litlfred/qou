@@ -30,7 +30,8 @@
     "braid-holonomy",
     "mirror"
   ],
-  "leanRef": "qou:QOU.Nuclear.ChiralHolonomyChargeSymmetry.charge_symmetry_three_strands",
+  "leanRef": "qou:QOU.Nuclear.ChiralHolonomyChargeSymmetryBlock.chiral_holonomy_charge_symmetry",
   "text": "chiral-holonomy-charge-symmetry.md",
+  "leanSource": "chiral-holonomy-charge-symmetry.lean",
   "provenance": "authored"
 }

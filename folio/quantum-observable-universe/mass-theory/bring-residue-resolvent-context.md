@@ -1,4 +1,4 @@
-## The shared smaller-scope open math, now scaffolded
+**The shared smaller-scope open math, now scaffolded**
 
 The α_shift universal derivation chain identified the pole-order origin
 of the q-integer indices in several "empirical" fits.  What remained shared across the α_EM, p-n averaging,
@@ -7,11 +7,11 @@ the residue/resolvent step: deriving the closed form
 $F_n(q) = 1 / (1 - h_q \cdot q^n)$ from the contour-integral
 evaluation on Bring's surface.
 
-This proposition reduces that derivation to a single hypothesis
+The conjecture reduces the resolvent step to a single hypothesis
 together with a theorem, then specialises to the three concrete pole
 orders used downstream.
 
-## Structure of the reduction
+**Structure of the reduction**
 
 - **Hypothesis (pole non-vanishing at order $n$).** Over a field, the
   contour-integral / Schwarz-integral input is axiomatised by the single
@@ -27,7 +27,7 @@ orders used downstream.
     $m_K^2/m_\pi^2$
     ([meson color-tube uniqueness](#rem:meson-color-tube-uniqueness)).
 
-## Establishing the hypothesis
+**Establishing the hypothesis**
 
 Establishing the pole non-vanishing hypothesis at order $n$ requires either:
 
@@ -45,7 +45,7 @@ $F_n(q) = 1 / (1 - h_q \cdot q^n)$.  Until the hypothesis is
 established, the statement is the
 **conditional uniqueness** of the resolvent form.
 
-## Downstream consequence
+**Downstream consequence**
 
 Each specialisation collapses a separate residue-normalisation gap
 into a **single shared open hypothesis**:
@@ -58,7 +58,7 @@ into a **single shared open hypothesis**:
 Establishing the hypothesis once therefore discharges the residue open
 math in all three cases.
 
-## Status
+**Status**
 
 This proposition is **proved conditional on the pole non-vanishing
 hypothesis at the relevant pole orders**. The specialisations above are

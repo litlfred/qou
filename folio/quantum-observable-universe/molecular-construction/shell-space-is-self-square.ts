@@ -24,7 +24,6 @@ export default conjecture({
   },
   uses: [
     "prop:shell-capacity-self-square",
-    "conj:orbital-space-normal-bundle",
   ],
   tags: [
     "shell-capacity",
@@ -35,6 +34,7 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-15", body: "Relocated from prose when conj:orbital-space-normal-bundle went to the Recycle Bin (audit 2026-11-28 P0: false as stated; issue #14945): **Relation to the normal-bundle model.** [The orbital space at shell $n$ is the space of framing-$k$ sections of the normal bundle](#conj:orbital-space-normal-bundle) describes the same space $\\mathcal{O}_n$ geometrically, as framing-$k$ sections of the trefoil's normal bundle in :refterm[Bring's surface]{#brings-surface} cut off by a $q$-Laplacian eigenvalue bound. The two are independent descriptions of one object: the present conjecture supplies its categorical structure, the normal-bundle conjecture its geometric realisation. Establishing an isomorphism between them would close both at once." },
     {
       kind: "caveat",
       date: "2026-11-28",

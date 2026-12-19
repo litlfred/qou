@@ -1,5 +1,3 @@
-**Figure (earlier tau candidate braids).**
-
 Each earlier candidate is kept with the reason it was set aside. Two tests decide: the linking number of the closure must equal the generation, $3$, and the word must pass the joint six-strand rule $J$ described with the [two current candidates](#fig:tau-candidates-braid-closure).
 
 | word | closure | writhe | linking number | $\operatorname{tr}\rho(x\,(e^-)^{-1})$ | why set aside |

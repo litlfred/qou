@@ -82,6 +82,12 @@
 #              rust-api step adds to the same hub (scripts/build-python-api-site.py).
 #              Runs before rust-api. Installs pdoc if absent. Issue #11252.
 #   repo-files (site) CONTRIBUTING (/contributing/) and LICENSE (/LICENSE.txt).
+#   deploy-exclude (final) the paths scripts/site-deploy-exclude.txt lists,
+#              removed from the built site before it is published (GitHub
+#              Pages' 1 GB limit; owner, 2026-12-13), and the excluded locales'
+#              entries from the whole search index. A final step, so the CI
+#              publish (stage-local) applies it too: until 2026-12-15 only
+#              build-site.sh did, and every CI deploy shipped them.
 #   qa-fetch   (pre) the derived QA corpus from the cat/cat-harness/qa-reports
 #              branch into test/results/ (qa-store fetch --ref main), so the
 #              QA pages report the published results instead of "QA: not
@@ -147,6 +153,9 @@ lean_subkgs() {
   # Cited-result links into the library paper pages, once the pinned publisher knows the flag.
   local lib=()
   grep -q -- '--library-base' "$kg" && lib=(--library-base ../../cat-harness/library/qou/)
+  # The one archimedean step lives in QOU/Transcendental/ (strangler rule): flag its
+  # declarations on their Lean cards, once the pinned publisher knows the flag (qou-uiln).
+  grep -q -- '--boundary-modules' "$kg" && lib+=(--boundary-modules QOU.Transcendental)
   local repo ref pkg paper o roots sib
   repo=$(python3 -I -c 'import json;print(json.load(open("qou.json"))["repository"])')
   ref=${SITE_COMMIT:-$(git rev-parse HEAD)}
@@ -198,7 +207,24 @@ document)
   # paper's page is en/<slug>/, so the base is one level up. Without the flag
   # every citation was plain author-year text (owner, 2026-11-29: "lots of
   # ugly unlinked citatiosn").
-  bun run "$PLAT/folio-assistant-core/scripts/build-document-site.ts" --landing-layout default --document-layout default --downloads --lazy-chapters --bibliography-url ../folio-assistant-core/bibliography/references/ "${LEAN_INDEX[@]}" --out "$DIR"
+  # The back-matter indices, listed after the figures and tables in each
+  # paper's Contents card and in the left navbar (owner, 2026-12-15: "need
+  # indices like bibliography, glossary in the TOC and LHS nanvbar"). The
+  # bibliography is its own page; the glossary, the notation register and the
+  # index of definitions are sections of Annex F (notation/notation.ts), and a
+  # paper that holds no such section gets no row for it.
+  INDICES=(
+    --index "Bibliography=../folio-assistant-core/bibliography/references/"
+    --index "Glossary=#sec:glossary-monoidal"
+    --index "Notation register=#sec:notation-register-section"
+    --index "Index of definitions=#sec:definition-index"
+  )
+  # The platform renderer resolves `:val[…]` only through a value registry the
+  # content repository configures (scripts/preload-registry.ts). Without the
+  # preload every `:val` reached the page raw: italic letters inside math, or a
+  # red KaTeX error (owner, 2026-12-15: "need QA to check for these rendering
+  # errros"; QA criterion render-value-resolves).
+  bun run --preload ./scripts/preload-registry.ts "$PLAT/folio-assistant-core/scripts/build-document-site.ts" --landing-layout default --document-layout default --downloads --lazy-chapters --bibliography-url ../folio-assistant-core/bibliography/references/ "${INDICES[@]}" "${LEAN_INDEX[@]}" --out "$DIR"
   ;;
 landing)
   python3 -I scripts/site-extras.py --landing-source "$DIR"
@@ -234,7 +260,7 @@ export)
     # The Word file is document-export's editing copy (`docx`; Track Changes on, one
     # bookmark per block). Its `release` review copy needs LibreOffice for its PDF,
     # which this paper does not use (the PDF is LaTeX).
-    if bun run "$PLAT/folio-assistant-core/scripts/document-export.ts" docx --document "$s" --repo "$ROOT" \
+    if bun run --preload ./scripts/preload-registry.ts "$PLAT/folio-assistant-core/scripts/document-export.ts" docx --document "$s" --repo "$ROOT" \
       --out "$PDFDIR/docx-$s" --allow-dirty >"$PDFDIR.$s.docx.log" 2>&1; then
       cp "$PDFDIR/docx-$s/$s-offline-latest.docx" "$out/$docx"
     else
@@ -302,7 +328,7 @@ lean)
     cat > "$DIR/en/lean/index.html" <<HTML
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lean | Quantum Observable Universe</title></head>
-<body><main><h1>Lean</h1>
+<body><main class="fa-page-main"><h1>Lean</h1>
 <p>One Lean knowledge graph per Lake package. A declaration one package uses from another links to that package's graph, and a declaration that formalizes a content block links to that block in its paper.</p>
 <ul>$LIST</ul></main></body></html>
 HTML
@@ -327,7 +353,11 @@ realisations)
   # the mounted audit can (--snapshots): from a PDF the library holds, else the
   # entry's open arXiv copy, fetched once into build/library-pdf/.
   SNAP=(); grep -q -- '--snapshots' "$AUDIT" && SNAP=(--snapshots --fetch-open "$ROOT/build/library-pdf")
-  python3 -I "$AUDIT" --root . --realisations "$OUT" --block-page 'en/{document}/#{label}' --lean-page 'en/lean/{package}/#/m/{module}/{name}' "${SNAP[@]}" >/dev/null
+  # Every entry's results with their Lean status, not only the realised ones,
+  # once the mounted audit can (--overview; owner 2026-12-04, bean qou-uipl):
+  # the library page's "This paper's Lean" overview. Citing files link to GitHub at this commit.
+  OV=(); grep -q -- '--overview' "$AUDIT" && OV=(--overview --source-base "https://github.com/$(python3 -I -c 'import json;print(json.load(open("qou.json"))["repository"])')/tree/${SITE_COMMIT:-$(git rev-parse HEAD)}")
+  python3 -I "$AUDIT" --root . --realisations "$OUT" --block-page 'en/{document}/#{label}' --lean-page 'en/lean/{package}/#/m/{module}/{name}' "${SNAP[@]}" "${OV[@]}" >/dev/null
   echo "== site-step realisations: $(find "$OUT" -name '*.json' | wc -l) realisation file(s) -> assets/library/realisations/"
   ;;
 papers)
@@ -414,6 +444,17 @@ simulations)
   # visualizers load), at /simulators/, and a page listing them that the
   # landing links (issue #11098 Stage 0 follow-up).
   python3 -I scripts/site-extras.py --simulators "$DIR"
+  ;;
+deploy-exclude)
+  while IFS= read -r pat; do
+    case "$pat" in ''|'#'*) continue;; esac
+    # shellcheck disable=SC2086
+    ( cd "$DIR" && rm -rf $pat ) || true
+  done < scripts/site-deploy-exclude.txt
+  echo "== site-step deploy-exclude: exclusions applied ($(du -sm "$DIR" | cut -f1) MB left)"
+  # The same ruling for the whole search index: drop the excluded locales'
+  # entries, so the file stays under GitHub's 100 MiB limit (GH001, 2026-12-15).
+  python3 scripts/site-search-data-trim.py --site "$DIR" --exclude scripts/site-deploy-exclude.txt
   ;;
 *) echo "site-step: unknown step $STEP" >&2; exit 2 ;;
 esac

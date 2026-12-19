@@ -11,19 +11,11 @@ $$
 
 *where $\mu_- = (q - z)/(q + q^{-1})$ and $\mu_+ = (z + q^{-1})/(q + q^{-1})$.*
 
-**Proof.** Dividing the two reduced inequalities by $q + q^{-1} > 0$ yields
-$\mu_- = (q - z)/(q + q^{-1}) < z - h$ and $z < (z + q^{-1})/(q + q^{-1}) = \mu_+$.
-Since $-h \le d \le 0$, linear arithmetic gives $z - h \le z + d \le z$, and combining
-with the two endpoint bounds produces the strict chain $\mu_- < z + d < \mu_+$
-([band separation](#prop:interface-band-between-isospin-weights)). Strict inequality in a
-linearly ordered ring implies non-equality on each side, giving $z + d \ne \mu_-$ and
-$z + d \ne \mu_+$. $\square$
-
 Stated this way the result is the sharpest form of the obstruction: it is not that the
 interface reproduces an isospin weight badly, it is that the interface never reproduces
 one at all.
 
-## Two mechanisms, disjoint ranges
+**Two mechanisms, disjoint ranges**
 
 The isospin mechanism selects the bound channel and the interface mechanism produces
 the binding number, and it has never been shown that they are the same object. The
@@ -33,7 +25,7 @@ $\mu_+$; and the interval separates the points without containing either. Using 
 $T = 0$ projector *as* the interface element is therefore not an unmotivated choice; it
 is an unavailable one.
 
-## What a repair would have to change
+**What a repair would have to change**
 
 The obstruction was first posed as a dimension count: the bond family
 $\mathrm{span}\{1, \sigma_2\}$ reaches only a $2$-plane of the four-dimensional

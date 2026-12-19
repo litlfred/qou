@@ -454,7 +454,24 @@ RADICAL = np.array([(-1.0 / q0) ** len(w) for w in NF_BASIS])
 #: is a genuine breakdown. Those two figures were conflated in this very
 #: docstring on 2026-09-14; they differ by 7x and describe opposite
 #: situations.
-G_PINV = np.linalg.pinv(G)
+#:
+#: LAZY (bean qou-vhbw, epic qou-n72n): the float64 pseudo-inverse is taken on
+#: first access of `G_PINV` (PEP 562 module `__getattr__` below), not at
+#: import, so the many importers of this module that never touch it no longer
+#: run a float64 SVD. The value is the same `np.linalg.pinv(G)`, cached.
+_G_PINV_CACHE: list = []
+
+
+def _g_pinv():
+    if not _G_PINV_CACHE:
+        _G_PINV_CACHE.append(np.linalg.pinv(G))
+    return _G_PINV_CACHE[0]
+
+
+def __getattr__(name):
+    if name == "G_PINV":
+        return _g_pinv()
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 # Identity NF: the trivial braid [1, 0, 0, 0, 0, 0]
 _ID_NF = np.array([1.0, 0, 0, 0, 0, 0])
@@ -592,7 +609,7 @@ def gram_quotient_inverse() -> np.ndarray:
     NOTE: float64, and the rank cutoff is float64 too — see `G_PINV`'s note.
     The float64-free twin is `gram_quotient_pinv_mp()`.
     """
-    return G_PINV
+    return _g_pinv()
 
 
 def safe_inverse(M, *, what: str = "matrix", rcond: float = 1e-12) -> np.ndarray:

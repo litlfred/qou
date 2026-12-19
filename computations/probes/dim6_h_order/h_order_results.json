@@ -1,0 +1,242 @@
+{
+ "bean": "qou-ase8",
+ "convention": "T_i^2 = 1 + h T_i, h = q - q^-1",
+ "words": [
+  {
+   "name": "sigma0",
+   "strands": 2,
+   "ord+": "inf",
+   "ord-": 1,
+   "h_degree_of_word": 0
+  },
+  {
+   "name": "sigma0^-1",
+   "strands": 2,
+   "ord+": 1,
+   "ord-": "inf",
+   "h_degree_of_word": 1
+  },
+  {
+   "name": "V=sigma0 sigma1^-1",
+   "strands": 3,
+   "ord+": 1,
+   "ord-": 1,
+   "h_degree_of_word": 1
+  },
+  {
+   "name": "V^2",
+   "strands": 3,
+   "ord+": 1,
+   "ord-": 1,
+   "h_degree_of_word": 3
+  },
+  {
+   "name": "V^3",
+   "strands": 3,
+   "ord+": 2,
+   "ord-": 2,
+   "h_degree_of_word": 5
+  },
+  {
+   "name": "electron sigma0 sigma1 sigma0",
+   "strands": 3,
+   "ord+": "inf",
+   "ord-": 1,
+   "h_degree_of_word": 0
+  },
+  {
+   "name": "W = sigma0^4",
+   "strands": 2,
+   "ord+": 1,
+   "ord-": 1,
+   "h_degree_of_word": 3
+  },
+  {
+   "name": "Z-word sigma0^6",
+   "strands": 2,
+   "ord+": 1,
+   "ord-": 1,
+   "h_degree_of_word": 5
+  },
+  {
+   "name": "H-word sigma0^8",
+   "strands": 2,
+   "ord+": 1,
+   "ord-": 1,
+   "h_degree_of_word": 7
+  },
+  {
+   "name": "photon 1+phi0 s0+phi1 s1+phi01 s0 s1^-1",
+   "strands": 3,
+   "ord+": 1,
+   "ord-": 1,
+   "h_degree_of_word": 1
+  }
+ ],
+ "products": [
+  {
+   "class": "control: sigma0 * sigma0^-1",
+   "reading": "control",
+   "strands": 2,
+   "factors": [
+    "sigma0",
+    "sigma0^-1"
+   ],
+   "factor_ord+": [
+    "inf",
+    1
+   ],
+   "plain_ord+_of_product": "inf",
+   "connected_ord": "inf (a factor equals its section)",
+   "claim1": "n/a"
+  },
+  {
+   "class": "control: V * V^-1 type, sigma1^-1 sigma1^-1",
+   "reading": "control",
+   "strands": 3,
+   "factors": [
+    "s1^-1",
+    "s1^-1"
+   ],
+   "factor_ord+": [
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 2,
+   "connected_ord": 2,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "control: disjoint V(0,1) V(3,4)",
+   "reading": "control, far commutation",
+   "strands": 6,
+   "factors": [
+    "V",
+    "V"
+   ],
+   "factor_ord+": [
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 2,
+   "connected_ord": 2,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^4 via two W vertices, shared mediator strand",
+   "reading": "Reading: tree W exchange; W = sigma^4 per catalogue",
+   "strands": 3,
+   "factors": [
+    "W(0,1)",
+    "W(1,2)"
+   ],
+   "factor_ord+": [
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 2,
+   "connected_ord": 2,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^4 via two V vertices, shared strand",
+   "reading": "Reading: tree gauge exchange with strong/photon chiral vertex V",
+   "strands": 4,
+   "factors": [
+    "V(0,1,2)",
+    "V(1,2,3)"
+   ],
+   "factor_ord+": [
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 2,
+   "connected_ord": 2,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "X^3 via V^3 (three V on the same strands)",
+   "reading": "Reading (handoff note): X^3 <-> Borromean core V^3; loop-generated in AEW",
+   "strands": 3,
+   "factors": [
+    "V",
+    "V",
+    "V"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 2,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "H^6 via two H-words, shared strand",
+   "reading": "Weak reading: H = sigma^8 is a closure word of T(2,8), not a vertex word",
+   "strands": 3,
+   "factors": [
+    "H(0,1)",
+    "H(1,2)"
+   ],
+   "factor_ord+": [
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 2,
+   "connected_ord": 2,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "X^2 H^2 via V V H",
+   "reading": "Weak reading: loop-generated in AEW; H as sigma^8",
+   "strands": 3,
+   "factors": [
+    "V",
+    "V",
+    "H(0,1)"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  }
+ ],
+ "gaps": [
+  {
+   "class": "psi^2 H^3",
+   "missing": "Yukawa vertex word (catalogue: Yukawa replaced by a volume)"
+  },
+  {
+   "class": "psi^2 X H",
+   "missing": "Yukawa vertex word"
+  },
+  {
+   "class": "H^4 D^2",
+   "missing": "covariant derivative D has no word"
+  },
+  {
+   "class": "psi^2 H^2 D",
+   "missing": "covariant derivative D has no word"
+  }
+ ]
+}

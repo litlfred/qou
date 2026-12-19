@@ -39,46 +39,57 @@ instance fabricated; nothing wired; `1/(8π)` stays phase-4.
 
 -- Ref: [braden-disney-hogg-2022] https://arxiv.org/abs/2208.13692
 -/
-import Mathlib.Data.Matrix.Basic
+import Mathlib.Algebra.Module.LinearMap.End
+import Mathlib.Algebra.Module.Pi
 import Mathlib.Data.Complex.Basic
 
 namespace QOU.Archimedean.DeckRealityEquivariance
 
-open Matrix
+variable {n : Type*}
 
-variable {n : Type*} [Fintype n]
+/-- Complex-conjugate linear endomorphism `Ū(v) = star (U (star v))` on `n → ℂ`. -/
+def conjEnd (U : Module.End ℂ (n → ℂ)) : Module.End ℂ (n → ℂ) where
+  toFun v := star (U (star v))
+  map_add' v w := by
+    have hvw : star (v + w) = star v + star w := by funext i; simp
+    rw [hvw, map_add]
+    funext i; simp
+  map_smul' c v := by
+    have hcv : star (c • v) = star c • star v := by funext i; simp
+    rw [hcv, map_smul]
+    funext i
+    simp [Pi.smul_apply, Pi.star_apply]
 
-/-- Entrywise conjugation intertwines matrix action:
-`star (U·v) = (U.map star)·(star v)`. -/
-theorem mulVec_map_star (U : Matrix n n ℂ) (v : n → ℂ) :
-    star (U.mulVec v) = (U.map (starRingEnd ℂ)).mulVec (star v) := by
-  funext i
-  simp [Matrix.mulVec, dotProduct, map_sum, map_mul, Pi.star_apply,
-    Matrix.map_apply, Complex.star_def]
+/-- Entrywise conjugation intertwines endomorphism action:
+`star (U v) = (conjEnd U) (star v)`. -/
+theorem apply_map_star (U : Module.End ℂ (n → ℂ)) (v : n → ℂ) :
+    star (U v) = conjEnd U (star v) := by
+  have hvv : star (star v) = v := by funext i; simp
+  simp [conjEnd, hvv]
 
 /-- **Conjugate eigenvectors of a real operator.** If `U` is real
-(`U.map star = U`) and `U·v = μ·v`, then `U·(star v) = (conj μ)·(star v)`:
+(`conjEnd U = U`) and `U v = μ • v`, then `U (star v) = (conj μ) • (star v)`:
 the complex eigenspaces of a real operator come in conjugate pairs. -/
-theorem conj_eigenvector_of_real {U : Matrix n n ℂ}
-    (hU : U.map (starRingEnd ℂ) = U) {μ : ℂ} {v : n → ℂ}
-    (hv : U.mulVec v = μ • v) :
-    U.mulVec (star v) = (starRingEnd ℂ) μ • star v := by
+theorem conj_eigenvector_of_real {U : Module.End ℂ (n → ℂ)}
+    (hU : conjEnd U = U) {μ : ℂ} {v : n → ℂ}
+    (hv : U v = μ • v) :
+    U (star v) = (starRingEnd ℂ) μ • star v := by
   have h := congrArg star hv
-  rw [mulVec_map_star, hU] at h
+  rw [apply_map_star, hU] at h
   rw [h]
   funext i
   simp [Pi.smul_apply, Pi.star_apply, star_mul']
 
 /-- **Deck eigenspace exchange (the ρ-equivariance, proved).** For a real
-deck matrix `U`, conjugation carries the `i`-eigenspace to the
+deck endomorphism `U`, conjugation carries the `i`-eigenspace to the
 `(−i)`-eigenspace and back — `F∘ρ = conj∘F` at the eigenspace level for the
 T1 cover's deck action (multipliers ±i, derived in T1). -/
-theorem deck_eigenspace_exchange {U : Matrix n n ℂ}
-    (hU : U.map (starRingEnd ℂ) = U) {v w : n → ℂ}
-    (hv : U.mulVec v = Complex.I • v)
-    (hw : U.mulVec w = (-Complex.I) • w) :
-    U.mulVec (star v) = (-Complex.I) • star v
-      ∧ U.mulVec (star w) = Complex.I • star w := by
+theorem deck_eigenspace_exchange {U : Module.End ℂ (n → ℂ)}
+    (hU : conjEnd U = U) {v w : n → ℂ}
+    (hv : U v = Complex.I • v)
+    (hw : U w = (-Complex.I) • w) :
+    U (star v) = (-Complex.I) • star v
+      ∧ U (star w) = Complex.I • star w := by
   constructor
   · have h := conj_eigenvector_of_real hU hv
     rwa [Complex.conj_I] at h

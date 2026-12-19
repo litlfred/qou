@@ -14,6 +14,9 @@ export default theorem({
   lean: {
     ref: "qou:QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty.discrete_abel_kato_boundary_telescoping",
   },
+  authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Result-completeness drain (standing rule 2026-12-11). Statement unchanged. Item-by-item Lean in AdiabaticBoundaryObservationalUncertainty.lean: (1) discrete_abel_kato_boundary_telescoping, boundary_smoothing_cancels_defects; (2) window_vanishes_of_oversmoothed_boundaries, binomialWindow_pos_at_interior; (3) stokes_strict_decrease_below_optimal, stokes_plateau_at_optimal, stokes_strict_increase_above_optimal, stokes_optimal_floor_pos_and_minimal; (4) exp2_mul_inv_eq_four, observation_parallelogram_berry_commutator, berry_holonomy_nonvanishing_iff, h3_photon_berry_floor_pos, observational_uncertainty_decomposition. Gap closed here: the H_3(q) Frobenius norm was a definition (halfH3BerryNormSq) stated in closed form; new h3_rho_commutator and h3_berry_frobenius_norm_sq compute [rho(sigma_0), rho(sigma_1)] = [[0, beta], [-beta, 0]] from the matrices and the squared Frobenius norm of the h-scaled commutator as 2 halfH3BerryNormSq q, given beta^2 = q^2 + 1 + q^{-2}." },
+  ],
   computation: {
     engine: "mpmath",
     script:

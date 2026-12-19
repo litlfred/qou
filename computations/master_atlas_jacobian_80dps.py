@@ -11,7 +11,7 @@
 #   - tbl:master-atlas-decays
 #   - tbl:master-atlas-nuclides-summary
 #   - tbl:master-atlas-molecules
-#   - rem:recursive-atom-knot-atlas-registry
+#   - rem:recursive-atom-atlas-registry
 
 Evaluates every post-Archimedean benchmark observable O(m_e, q_0, m_pi) across
 Annex A's five Master Reference Tables (Tables A.1--A.5) at 95 guard-digit
@@ -72,8 +72,57 @@ from meson_em_sinh_closed_form import alpha_em_inv_derived  # noqa: E402
 import qbeta_e0  # noqa: E402
 import molecular_angle_master_table as _mamt  # noqa: E402  (shared exact VSEPR routine)
 
+
+def _ame2020_qbeta_mev_strs(z: int, a: int) -> tuple[str, str]:
+    """AME2020 atomic beta^- Q-value and its uncertainty in MeV, as exact decimal strings.
+
+    Read by (Z, A) from the vendored AME2020 file (single source); keV -> MeV is a decimal
+    point shift, done on the quoted digits so nothing passes through float arithmetic.
+    """
+    from codata_constants import _ame_entry  # noqa: E402, PLC0415
+
+    e = _ame_entry(z, a)
+    if e.get("beta_decay_type") != "B-" or e.get("beta_decay_energy_estimated"):
+        raise ValueError(f"AME2020 has no measured beta- Q-value for Z={z}, A={a}")
+    with mp.workdps(50):
+        q = mpf(repr(e["beta_decay_energy_keV"])) / 1000
+        u = mpf(repr(e["beta_decay_energy_unc_keV"])) / 1000
+        return mp.nstr(q, 15, strip_zeros=True), mp.nstr(u, 15, strip_zeros=True)
+
 WORK_DPS: int = 95
 SERIALIZE_DPS: int = 80
+
+# Derivatives (bean qou-zl0p, epic qou-n72n): a 4th-order central stencil
+# evaluated at ELEVATED precision, twice. Truncation is O(h^4) and rounding
+# O(10^-P / h), so each pass is good to ~10^-160 relative; the two passes use
+# different (P, h) and must agree to DERIV_AGREE_REL, which certifies every
+# serialized digit (SERIALIZE_DPS = 80) of every Jacobian entry. Replaces the
+# old 2-point stencil at WORK_DPS (h = 1e-30), good to only ~45-50 digits.
+DERIV_PASSES: tuple[tuple[int, int], ...] = ((200, 40), (260, 52))   # (dps, -log10 h)
+DERIV_AGREE_REL: mpf = mpf(10) ** (-(SERIALIZE_DPS + 10))
+
+
+def _deriv_verified(g: Callable[[mpf], mpf], x0: mpf) -> tuple[mpf, mpf]:
+    """d g / d x at x0 by a 4th-order central stencil (relative step 10^-k)
+    at elevated precision, computed for each (dps, k) in DERIV_PASSES.
+    Returns (derivative from the last pass, relative disagreement between the
+    passes); an exactly-zero derivative in both passes returns (0, 0)."""
+    vals: list[mpf] = []
+    for dps, k in DERIV_PASSES:
+        with mp.workdps(dps):
+            x = mpf(x0)
+            h = abs(x) * mpf(10) ** (-k) if x != 0 else mpf(10) ** (-k)
+            # symmetric differences first, so an x-independent g gives exactly 0
+            d1 = g(x + h) - g(x - h)
+            d2 = g(x + 2 * h) - g(x - 2 * h)
+            d = (8 * d1 - d2) / (12 * h)
+            vals.append(+d)
+    a, b = vals[0], vals[-1]
+    if a == 0 and b == 0:
+        return mpf(0), mpf(0)
+    with mp.workdps(DERIV_PASSES[-1][0]):
+        rel = abs(a - b) / max(abs(a), abs(b))
+    return b, rel
 ANNEX_A_DIR: Path = (
     REPO_ROOT / "folio" / "quantum-observable-universe" / "appendix-knot-periodic-table"
 )
@@ -151,12 +200,13 @@ def _alpha_em_inv_cs_seifert_at(q: mpf) -> mpf:
 def _n_v_ew_at(q: mpf) -> mpf:
     """Conditional Bring-Schwinger electroweak crossing fixed point N_v = v / m_p
     (QOU.StandardModel.ElectroweakBringSchwingerBridge):
-    1/alpha_v = T_EW(q) - alpha_v * H(q) * (1 - hbar_q^2 * alpha_v)."""
-    hbar_q: mpf = mpf(1) - mpf(1) / q
+    1/alpha_v = T_EW(q) - alpha_v * H(q) * (1 - h^2 * alpha_v), h = q - 1/q, the corpus
+    skein contraction (owner ruling 2026-12-18; the former c = hbar_q^2 is excluded)."""
+    h_skein: mpf = q - mpf(1) / q
     q2: mpf = _q_int(2, q)
     t_ew: mpf = q * _q_int(4, q) * _q_int(6, q) * _q_int(8, q) * (q2 / mpf(2)) + mpf(1) / mp.pi
     h_hab: mpf = q2 / (mpf(8) * mp.pi)
-    c3: mpf = (hbar_q ** 2) * h_hab
+    c3: mpf = (h_skein ** 2) * h_hab
     a_val: mpf = mpf(1) / t_ew
     for _ in range(30):
         f_val: mpf = c3 * (a_val ** 3) - h_hab * (a_val ** 2) + t_ew * a_val - mpf(1)
@@ -166,6 +216,53 @@ def _n_v_ew_at(q: mpf) -> mpf:
         if abs(step) < mpf("1e-90"):
             break
     return mpf(1) / a_val
+
+
+def _g_a_zero_at(q: mpf) -> mpf:
+    """Conditional (2,1) reflection-depleted axial charge g_A^(0) = (5/3) [3]_q / [2]_q^2
+    (conj:weak-axial-cabibbo-cayley; QOU.StandardModel.WeakAxialAndCabibboCayleyClass)."""
+    return mpf(5) / mpf(3) * _q_int(3, q) / _q_int(2, q) ** 2
+
+
+def _g_mag_at(q: mpf) -> mpf:
+    """Magnetic row's spin-isospin element G(q) = 3 - 4/[3]_q (-> 5/3 at q = 1)."""
+    return mpf(3) - mpf(4) / _q_int(3, q)
+
+
+def _g_a_shared_g_at(q: mpf) -> mpf:
+    """Conditional shared-G axial form G(q) [3]_q / [2]_q^2 (conj:shared-g-within-large-nc-band)."""
+    return _g_mag_at(q) * _q_int(3, q) / _q_int(2, q) ** 2
+
+
+def _mu_p_over_mu_n_at(q: mpf) -> mpf:
+    """Constituent moment ratio (1 + 3G)/(1 - 3G) at G = G(q) (NucleonMagneticMoment.ratio_eq)."""
+    g_val: mpf = _g_mag_at(q)
+    return (mpf(1) + mpf(3) * g_val) / (mpf(1) - mpf(3) * g_val)
+
+
+def _v_ud_sq_at(q: mpf) -> mpf:
+    """Unitary Cayley weight |V_ud|^2 = [2]_q^2 / ([2]_q^2 + 4 h^2), h = q - 1/q."""
+    q2: mpf = _q_int(2, q)
+    h: mpf = q - mpf(1) / q
+    return q2 ** 2 / (q2 ** 2 + mpf(4) * h ** 2)
+
+
+def _f0_phase_space(w0: mpf) -> mpf:
+    """Bare relativistic beta-decay phase-space integral f_0(W_0) (as in the tau_n probe)."""
+    p0: mpf = mp.sqrt(w0 ** 2 - mpf(1))
+    return (p0 / mpf(60)) * (mpf(2) * w0 ** 4 - mpf(9) * w0 ** 2 - mpf(8)) + w0 * mp.log(w0 + p0) / mpf(4)
+
+
+def _tau_n_rate_prefactor_at(m_e: mpf, q: mpf, vol41: mpf, hbar_mev_s: mpf) -> mpf:
+    """Gamma_n / f = G_F^2 m_e^5 |V_ud|^2 (1 + 3 g_A^(0)^2) / (2 pi^3 hbar), with the
+    Bring-Schwinger G_F = 1/(sqrt 2 v^2), v = N_v(q) * m_p(q), m_p = m_e Phi_p(q).
+    Same chain as computations/probes/weak_kms_passivity_couplings_and_tau_n_probe.py."""
+    v_mev: mpf = _n_v_ew_at(q) * m_e * _proton_ratio_at(q, vol41)
+    g_f: mpf = mpf(1) / (mp.sqrt(mpf(2)) * v_mev ** 2)
+    return (
+        g_f ** 2 * m_e ** 5 / (mpf(2) * mp.pi ** 3 * hbar_mev_s)
+        * _v_ud_sq_at(q) * (mpf(1) + mpf(3) * _g_a_zero_at(q) ** 2)
+    )
 
 
 def _mk_over_mpi_at(q: mpf) -> mpf:
@@ -187,6 +284,10 @@ def _qbeta_base_mev_at(m_e: mpf, q: mpf) -> mpf:
     ``derived_masses.q_beta_scored_mev`` (default "per-state"); Lean
     ``QOU.Nuclear.SectorStateNormalisation.perState_eq_share``. Still conditional on C1-C3
     (``QOU.Nuclear.DecayConjectures``, classes with no instance).
+
+    Galois reading (owner card 2026-12-14 "PR and write it into the paper", rem:np-split-galois-pairing):
+    this functional is exactly -(q - 1/q) t/3, the odd half of the nucleon weight-sector pair (q^-1 t, q t)
+    divided by 3 (Lean QOU.Nuclear.NPSplitGaloisPairing; probe np_c3_proof/probe_split_options_1_4.py, R7).
     """
     q2: mpf = q ** 2
     poly: mpf = (
@@ -346,20 +447,11 @@ def compute_master_atlas() -> dict[str, Any]:
         q_p: mpf = q_at(WORK_DPS)
         q_mu: mpf = q_muon_at(WORK_DPS)
 
-        # Implicit derivative dq_0^(p) / d(m_p/m_e) = 1 / Phi_p'(q_0^(p))
-        eps_q: mpf = mpf("1e-31")
-        dphi_dq: mpf = (
-            _proton_ratio_at(q_p * (mpf(1) + eps_q), vol41)
-            - _proton_ratio_at(q_p * (mpf(1) - eps_q), vol41)
-        ) / (mpf(2) * q_p * eps_q)
-        # Guard check against step 1e-28 (O(h^2) ~ 1e-56) to prove >52-digit derivative stability
-        eps_q_check: mpf = mpf("1e-28")
-        dphi_dq_check: mpf = (
-            _proton_ratio_at(q_p * (mpf(1) + eps_q_check), vol41)
-            - _proton_ratio_at(q_p * (mpf(1) - eps_q_check), vol41)
-        ) / (mpf(2) * q_p * eps_q_check)
-        deriv_rel_agreement: mpf = abs(dphi_dq - dphi_dq_check) / abs(dphi_dq)
-
+        # Implicit derivative dq_0^(p) / d(m_p/m_e) = 1 / Phi_p'(q_0^(p)), with
+        # Phi_p' certified to every serialized digit (two elevated-precision passes).
+        dphi_dq, deriv_rel_agreement = _deriv_verified(
+            lambda x: _proton_ratio_at(x, vol41), q_p)
+        deriv_agreements: dict[str, mpf] = {"Phi_p_prime": deriv_rel_agreement}
         dq_drp: mpf = mpf(1) / dphi_dq
         sigma_qp: mpf = abs(dq_drp) * sigma_rp
 
@@ -383,19 +475,10 @@ def compute_master_atlas() -> dict[str, Any]:
             o_at_mu: mpf = fn(m_e, q_mu, m_pi_pm)
             delta_mu_pin: mpf = o_at_mu - o_pred
 
-            eps: mpf = mpf("1e-30")
-            d_me: mpf = (
-                fn(m_e * (mpf(1) + eps), q_p, m_pi_pm)
-                - fn(m_e * (mpf(1) - eps), q_p, m_pi_pm)
-            ) / (mpf(2) * m_e * eps)
-            d_q: mpf = (
-                fn(m_e, q_p * (mpf(1) + eps), m_pi_pm)
-                - fn(m_e, q_p * (mpf(1) - eps), m_pi_pm)
-            ) / (mpf(2) * q_p * eps)
-            d_mpi: mpf = (
-                fn(m_e, q_p, m_pi_pm * (mpf(1) + eps))
-                - fn(m_e, q_p, m_pi_pm * (mpf(1) - eps))
-            ) / (mpf(2) * m_pi_pm * eps)
+            d_me, a_me = _deriv_verified(lambda x: fn(x, q_p, m_pi_pm), m_e)
+            d_q, a_q = _deriv_verified(lambda x: fn(m_e, x, m_pi_pm), q_p)
+            d_mpi, a_mpi = _deriv_verified(lambda x: fn(m_e, q_p, x), m_pi_pm)
+            deriv_agreements[key] = max(a_me, a_q, a_mpi)
 
             sigma_pred: mpf = mp.sqrt(
                 (d_me * sigma_me) ** 2
@@ -585,16 +668,21 @@ def compute_master_atlas() -> dict[str, Any]:
             "MeV",
         )
 
-        # Table A.3: 6 transfer-matrix nuclear beta^- Q-value benchmarks (bare canonical z = q^3/(q^2+1))
+        # Table A.3: 6 transfer-matrix nuclear beta^- Q-value benchmarks (bare canonical z = q^3/(q^2+1)).
+        # Reference: the AME2020 atomic Q-value and its uncertainty, read by (Z, A) from the vendored
+        # AME2020 file (single source, owner 2026-12-04), never typed. The old typed values for 60Co
+        # (0.31817) and 137Cs (0.51400) were the end-point energies of the main branch (to the 2.506 MeV
+        # level of 60Ni and to 137mBa), not Q-values (qou PR "beta Q references", 2026-12-07).
         beta_benchmarks = [
-            ("qbeta_3H_MeV", 1, 2, "${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$", "0.01861", "0.00001"),
-            ("qbeta_14C_MeV", 6, 8, "${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$", "0.15648", "0.00004"),
-            ("qbeta_60Co_MeV", 27, 33, "${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$", "0.31817", "0.00013"),
-            ("qbeta_90Sr_MeV", 38, 52, "${}^{90}\\mathrm{Sr} \\to {}^{90}\\mathrm{Y}$", "0.54590", "0.00007"),
-            ("qbeta_137Cs_MeV", 55, 82, "${}^{137}\\mathrm{Cs} \\to {}^{137}\\mathrm{Ba}$", "0.51400", "0.00021"),
-            ("qbeta_210Bi_MeV", 83, 127, "${}^{210}\\mathrm{Bi} \\to {}^{210}\\mathrm{Po}$", "1.16270", "0.00006"),
+            ("qbeta_3H_MeV", 1, 2, "${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$"),
+            ("qbeta_14C_MeV", 6, 8, "${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$"),
+            ("qbeta_60Co_MeV", 27, 33, "${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$"),
+            ("qbeta_90Sr_MeV", 38, 52, "${}^{90}\\mathrm{Sr} \\to {}^{90}\\mathrm{Y}$"),
+            ("qbeta_137Cs_MeV", 55, 82, "${}^{137}\\mathrm{Cs} \\to {}^{137}\\mathrm{Ba}$"),
+            ("qbeta_210Bi_MeV", 83, 127, "${}^{210}\\mathrm{Bi} \\to {}^{210}\\mathrm{Po}$"),
         ]
-        for b_key, zp, nn, _lbl, qexp_s, qerr_s in beta_benchmarks:
+        for b_key, zp, nn, _lbl in beta_benchmarks:
+            qexp_s, qerr_s = _ame2020_qbeta_mev_strs(zp, zp + nn)
             obs[b_key] = eval_obs(
                 b_key,
                 (lambda z_val, n_val: lambda me, q, mpi: _tm_qbare_mev_at(z_val, n_val, me, q))(zp, nn),
@@ -653,6 +741,76 @@ def compute_master_atlas() -> dict[str, Any]:
             mpf("40.657"),
             mpf("0.020"),
             "kJ/mol",
+        )
+
+        # Table 3.4a weak rows (qou-wk5c): g_A^(0), shared-G g_A, |V_ud|, |V_us|, mu_p/mu_n
+        # and the three conditional tau_n rows. Comparison targets are read only here, never
+        # upstream: FLAG 2024 lattice g_A (QCD-only scheme, a Reading), PDG 2024 |V_ud|, |V_us|
+        # and tau_n, CODATA 2022 mu_p/mu_n. The Coulomb phase space f_C = 1.6887
+        # (Behrens-Buhring) and the endpoint Delta m_np are inputs of the rate law, held fixed;
+        # W_0 = Delta m_np / m_e, so f_0 moves with m_e.
+        obs["g_a_zero"] = eval_obs(
+            "g_a_zero", lambda me, q, mpi: _g_a_zero_at(q), mpf("1.263"), mpf("0.010"), None
+        )
+        obs["g_a_shared_g"] = eval_obs(
+            "g_a_shared_g", lambda me, q, mpi: _g_a_shared_g_at(q), mpf("1.263"), mpf("0.010"), None
+        )
+        obs["v_ud_cayley"] = eval_obs(
+            "v_ud_cayley", lambda me, q, mpi: mp.sqrt(_v_ud_sq_at(q)), mpf("0.97373"), mpf("0.00031"), None
+        )
+        obs["v_us_cayley"] = eval_obs(
+            "v_us_cayley",
+            lambda me, q, mpi: mp.sqrt(mpf(1) - _v_ud_sq_at(q)),
+            mpf("0.22431"),
+            mpf("0.00085"),
+            None,
+        )
+        # CODATA 2022 moments in nuclear magnetons, as in
+        # computations/probes/magnetic_moment_definition/magnetic_moment_definition_probe.py.
+        mu_p_nm: mpf = mpf("2.79284734463")
+        mu_n_nm: mpf = mpf("-1.91304276")
+        mu_ratio_exp: mpf = mu_p_nm / mu_n_nm
+        sigma_mu_ratio: mpf = abs(mu_ratio_exp) * mp.sqrt(
+            (mpf("0.00000000082") / mu_p_nm) ** 2 + (mpf("0.00000045") / mu_n_nm) ** 2
+        )
+        obs["mu_p_mu_n"] = eval_obs(
+            "mu_p_mu_n", lambda me, q, mpi: _mu_p_over_mu_n_at(q), mu_ratio_exp, sigma_mu_ratio, None
+        )
+        hbar_mev_s: mpf = mpf(_codata.codata("planck constant").value_str) / (
+            mpf(2) * mp.pi * mpf(_codata.codata("elementary charge").value_str) * mpf(10) ** 6
+        )
+        f_c_bb: mpf = mpf("1.6887")
+        tau_n_exp: mpf = mpf("878.4")
+        sigma_tau_n_exp: mpf = mpf("0.5")
+        obs["tau_n_bare_s"] = eval_obs(
+            "tau_n_bare_s",
+            lambda me, q, mpi: mpf(1) / (
+                _tau_n_rate_prefactor_at(me, q, vol41, hbar_mev_s) * _f0_phase_space(dm_np_exp / me)
+            ),
+            tau_n_exp,
+            sigma_tau_n_exp,
+            "s",
+        )
+        obs["tau_n_coulomb_s"] = eval_obs(
+            "tau_n_coulomb_s",
+            lambda me, q, mpi: mpf(1) / (_tau_n_rate_prefactor_at(me, q, vol41, hbar_mev_s) * f_c_bb),
+            tau_n_exp,
+            sigma_tau_n_exp,
+            "s",
+        )
+        # Outer dressing delta_out = (alpha/2pi) gbar, model alpha (Form B), gbar the Sirlin
+        # average read from the outer-RC probe witness (it depends on m_N/m_e and E_m/m_e only).
+        orc_path = HERE / "probes" / "neutron-outer-rc-and-ft-ratio-probe.witness.json"
+        gbar_val: mpf = mpf(json.loads(orc_path.read_text())["data"]["outer_correction"]["gbar"])
+        obs["tau_n_outer_s"] = eval_obs(
+            "tau_n_outer_s",
+            lambda me, q, mpi: mpf(1) / (
+                _tau_n_rate_prefactor_at(me, q, vol41, hbar_mev_s) * f_c_bb
+                * (mpf(1) + gbar_val / (mpf(2) * mp.pi * _alpha_em_inv_form_b_at(q)))
+            ),
+            tau_n_exp,
+            sigma_tau_n_exp,
+            "s",
         )
 
         # Table A.4: Benchmark nuclides from vendored AME2020 with constituent-sum Frechet-Jacobian floor
@@ -767,6 +925,13 @@ def compute_master_atlas() -> dict[str, Any]:
             "m_pi_pm_MeV": fmt(m_pi_pm, dps=SERIALIZE_DPS),
             "m_pi_pm_sigma_MeV": fmt(sigma_mpi_pm, dps=SERIALIZE_DPS),
             "deriv_step_rel_agreement": fmt(deriv_rel_agreement, dps=SERIALIZE_DPS),
+            "jacobian_method": (
+                "4th-order central stencil at elevated precision, two passes "
+                + ", ".join(f"(dps {p}, h = |x| 1e-{k})" for p, k in DERIV_PASSES)
+                + f"; every entry's passes agree to < 1e-{SERIALIZE_DPS + 10} relative, "
+                "so all serialized digits are certified (bean qou-zl0p)"
+            ),
+            "jacobian_max_rel_disagreement": fmt(max(deriv_agreements.values()), dps=SERIALIZE_DPS),
         }
 
         return {
@@ -777,6 +942,7 @@ def compute_master_atlas() -> dict[str, Any]:
             "m_e": m_e,
             "vol41": vol41,
             "deriv_rel_agreement": deriv_rel_agreement,
+            "deriv_agreements": deriv_agreements,
             "vsepr_legacy_diffs": (nh3_diff, h2o_diff, c2h4_diff),
             "anchors": anchors,
             "observables": serializable_obs,
@@ -819,9 +985,17 @@ def save_witness(res: dict[str, Any]) -> Path:
         )
         w.add_assertion(
             "frechet_derivative_stability_55dps",
-            computed=bool(res["deriv_rel_agreement"] < mpf("1e-50")),
+            computed=bool(res["deriv_rel_agreement"] < DERIV_AGREE_REL),
             expected=True,
-            source="Phi_p'(q_0^(p)) central differences at eps=1e-30 vs eps=1e-22 agree to >50 digits",
+            source=f"Phi_p'(q_0^(p)): two elevated-precision 4th-order stencils agree to < 1e-{SERIALIZE_DPS + 10} relative",
+        )
+        worst = max(res["deriv_agreements"].items(), key=lambda kv: kv[1])
+        w.add_assertion(
+            "every_jacobian_entry_certified_to_serialized_width",
+            computed=bool(worst[1] < DERIV_AGREE_REL),
+            expected=True,
+            source=(f"two elevated-precision 4th-order stencils agree to < 1e-{SERIALIZE_DPS + 10} "
+                    f"relative for every observable (worst: {worst[0]}, {mp.nstr(worst[1], 3)})"),
         )
         nh3_d, h2o_d, c2h4_d = res["vsepr_legacy_diffs"]
         w.add_assertion(
@@ -1016,7 +1190,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             (
                 "$\\mathfrak{n}$ (neutron, $\\mathcal{L}_1$)",
                 "Borromean $(\\sigma_0\\sigma_1^{-1})^3 \\in B_3$ ($\\mathrm{udd}$)",
-                "$m_{\\mathfrak{p}} + m_e + \\mathfrak{Q}_\\beta^{\\mathrm{base}}$; *Conditional (C1--C3, base only)* Calibration cross-check, fails $\\times 2.404$ ([calibration inputs](#rem:calibration-inputs)).",
+                "$m_{\\mathfrak{p}} + m_e + \\mathfrak{Q}_\\beta^{\\mathrm{base}}$; *Conditional ($\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi$, base only)* Calibration cross-check, fails $\\times 2.404$ ([calibration inputs](#rem:calibration-inputs)).",
                 _pred_cell("atlas_m_n_MeV", "m_n_MeV", "MeV"),
                 "$939.56542194 \\pm 4.8 \\times 10^{-7}\\;\\mathrm{MeV}$ ([codata2022](#cite:codata2022))",
                 _pull_cell("m_n_MeV", "ppm"),
@@ -1024,7 +1198,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             (
                 "$\\Delta m_{np} = m_{\\mathfrak{n}} - m_{\\mathfrak{p}}$ ($\\mathcal{L}_1$)",
                 "Pivotal $T^3$ weight-space trace difference on $\\mathcal{B}_3$",
-                "$m_e + |\\varepsilon_{\\mathfrak{n}} - \\varepsilon_{\\mathfrak{p}}|\\,\\mathfrak{E}_0^{\\mathrm{full}}$; *Conditional (C1--C3, base only)* Calibration cross-check, fails $\\times 2.404$ ([calibration inputs](#rem:calibration-inputs)).",
+                "$m_e + |\\varepsilon_{\\mathfrak{n}} - \\varepsilon_{\\mathfrak{p}}|\\,\\mathfrak{E}_0^{\\mathrm{full}}$; *Conditional ($\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi$, base only)* Calibration cross-check, fails $\\times 2.404$ ([calibration inputs](#rem:calibration-inputs)).",
                 _pred_cell("atlas_delta_m_np_MeV", "delta_m_np_MeV", "MeV"),
                 "$1.29333251 \\pm 3.8 \\times 10^{-7}\\;\\mathrm{MeV}$ ([codata2022](#cite:codata2022))",
                 _pull_cell("delta_m_np_MeV", "pct"),
@@ -1054,21 +1228,27 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             (
                 "$\\mathfrak{n} \\to \\mathfrak{p} e^- \\bar\\nu_e$ ($\\mathcal{L}_1$ free $\\beta^-$)",
                 "$\\mathcal{B}_3$ ($\\gamma\\gamma$ Borromean $V^3$), pivotal $K^{\\otimes 3}/[2]_{q_0}^3$",
-                "$|\\varepsilon_{\\mathfrak{n}} - \\varepsilon_{\\mathfrak{p}}|\\,\\mathfrak{E}_0^{\\mathrm{full}}$ (zero $c_k$ rungs); *Conditional (C1--C3)* Calibration cross-check, fails $\\times 2.404$ ([calibration inputs](#rem:calibration-inputs)).",
+                "$|\\varepsilon_{\\mathfrak{n}} - \\varepsilon_{\\mathfrak{p}}|\\,\\mathfrak{E}_0^{\\mathrm{full}}$ (zero $c_k$ rungs); *Conditional ($\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi$)* Calibration cross-check, fails $\\times 2.404$ ([calibration inputs](#rem:calibration-inputs)).",
                 _pred_cell("atlas_q_beta_base_MeV", "q_beta_base_MeV", "MeV"),
                 "$0.78233356 \\pm 3.8 \\times 10^{-7}\\;\\mathrm{MeV}$ ([codata2022](#cite:codata2022))",
                 _pull_cell("q_beta_base_MeV", "pct"),
             ),
         ]
         tm_specs = [
-            ("qbeta_3H_MeV", "${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$ ($\\mathcal{L}_2$, $A=3$)", "$B_3$ chain ($Z: 1 \\to 2$, shell $1$)", "$0.01861 \\pm 0.00001\\;\\mathrm{MeV}$ ([nndc2024](#cite:nndc2024))"),
-            ("qbeta_14C_MeV", "${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$ ($\\mathcal{L}_3$, $A=14$)", "$B_{14}$ chain ($Z: 6 \\to 7$, $N=8$ magic)", "$0.15648 \\pm 0.00004\\;\\mathrm{MeV}$ ([nndc2024](#cite:nndc2024))"),
-            ("qbeta_60Co_MeV", "${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$ ($\\mathcal{L}_3$, $A=60$)", "$B_{60}$ chain ($Z: 27 \\to 28$, shell $5$)", "$0.31817 \\pm 0.00013\\;\\mathrm{MeV}$ ([nndc2024](#cite:nndc2024))"),
-            ("qbeta_90Sr_MeV", "${}^{90}\\mathrm{Sr} \\to {}^{90}\\mathrm{Y}$ ($\\mathcal{L}_3$, $A=90$)", "$B_{90}$ chain ($Z: 38 \\to 39$, shell $6$)", "$0.54590 \\pm 0.00007\\;\\mathrm{MeV}$ ([nndc2024](#cite:nndc2024))"),
-            ("qbeta_137Cs_MeV", "${}^{137}\\mathrm{Cs} \\to {}^{137}\\mathrm{Ba}$ ($\\mathcal{L}_3$, $A=137$)", "$B_{137}$ chain ($Z: 55 \\to 56$, $N=82$ magic)", "$0.51400 \\pm 0.00021\\;\\mathrm{MeV}$ ([nndc2024](#cite:nndc2024))"),
-            ("qbeta_210Bi_MeV", "${}^{210}\\mathrm{Bi} \\to {}^{210}\\mathrm{Po}$ ($\\mathcal{L}_3$, $A=210$)", "$B_{210}$ chain ($Z: 83 \\to 84$, $N'=126$ magic)", "$1.16270 \\pm 0.00006\\;\\mathrm{MeV}$ ([nndc2024](#cite:nndc2024))"),
+            ("qbeta_3H_MeV", "${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$ ($\\mathcal{L}_2$, $A=3$)", "$B_3$ chain ($Z: 1 \\to 2$, shell $1$)"),
+            ("qbeta_14C_MeV", "${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$ ($\\mathcal{L}_3$, $A=14$)", "$B_{14}$ chain ($Z: 6 \\to 7$, $N=8$ magic)"),
+            ("qbeta_60Co_MeV", "${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$ ($\\mathcal{L}_3$, $A=60$)", "$B_{60}$ chain ($Z: 27 \\to 28$, shell $5$)"),
+            ("qbeta_90Sr_MeV", "${}^{90}\\mathrm{Sr} \\to {}^{90}\\mathrm{Y}$ ($\\mathcal{L}_3$, $A=90$)", "$B_{90}$ chain ($Z: 38 \\to 39$, shell $6$)"),
+            ("qbeta_137Cs_MeV", "${}^{137}\\mathrm{Cs} \\to {}^{137}\\mathrm{Ba}$ ($\\mathcal{L}_3$, $A=137$)", "$B_{137}$ chain ($Z: 55 \\to 56$, $N=82$ magic)"),
+            ("qbeta_210Bi_MeV", "${}^{210}\\mathrm{Bi} \\to {}^{210}\\mathrm{Po}$ ($\\mathcal{L}_3$, $A=210$)", "$B_{210}$ chain ($Z: 83 \\to 84$, $N'=126$ magic)"),
         ]
-        for b_key, sp_lbl, nf_lbl, exp_lbl in tm_specs:
+        _tm_za = {
+            "qbeta_3H_MeV": (1, 3), "qbeta_14C_MeV": (6, 14), "qbeta_60Co_MeV": (27, 60),
+            "qbeta_90Sr_MeV": (38, 90), "qbeta_137Cs_MeV": (55, 137), "qbeta_210Bi_MeV": (83, 210),
+        }
+        for b_key, sp_lbl, nf_lbl in tm_specs:
+            _q_s, _u_s = _ame2020_qbeta_mev_strs(*_tm_za[b_key])
+            exp_lbl = f"${_q_s} \\pm {_sci_unsigned_tex(mpf(_u_s), 2)}\\;\\mathrm{{MeV}}$ ([ame2020](#cite:ame2020))"
             m_b = obs[b_key]["_mpf"]
             pred_str = (
                 f"${mp.nstr(m_b['pred'], 6)} \\pm {_sci_unsigned_tex(m_b['sigma_pred'], 2)}\\;\\mathrm{{MeV}}$ "
@@ -1215,12 +1395,12 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
 
 
 def scrub_registry_markdown(res: dict[str, Any]) -> None:
-    """Update recursive-atom-knot-atlas-registry.md to remove CAL-1/2/3 prose leaks,
+    """Update recursive-atom-atlas-registry.md to remove CAL-1/2/3 prose leaks,
     replace CAL-3 Bound headers with 80-dps (m_e, D_beta) Frechet-Jacobian sigma_pred,
     fix the +-0.00 proton floor, and quarantine circular census binding rows."""
     set_compute_dps(WORK_DPS)
     with mp.workdps(WORK_DPS):
-        reg_path = ANNEX_A_DIR / "recursive-atom-knot-atlas-registry.md"
+        reg_path = ANNEX_A_DIR / "recursive-atom-atlas-registry.md"
         txt = reg_path.read_text(encoding="utf-8")
 
         # 1. Scrub prose CAL-1/2/3 tokens & fix chiral photon word in gallery/atlas

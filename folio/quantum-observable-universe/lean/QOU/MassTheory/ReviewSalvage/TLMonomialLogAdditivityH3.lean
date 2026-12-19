@@ -45,7 +45,8 @@ noncomputable abbrev T (hq : q ≠ 0) (z : ℝ) : Hecke ℝ q q⁻¹ 2 → ℝ :
 
 theorem qtwo_ne (hq : q ≠ 0) : qtwo q ≠ 0 := by
   unfold qtwo
-  have : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+  have : q + q⁻¹ = (q ^ 2 + 1) / q := by
+    rw [eq_div_iff hq]; linear_combination inv_mul_cancel₀ hq
   rw [this]; exact div_ne_zero (by positivity) hq
 
 /-- `τ(P₋⁰) = (q − z)/[2]` for every Markov parameter `z`. -/
@@ -53,8 +54,7 @@ theorem trace_pm_general (hq : q ≠ 0) (z : ℝ) :
     T q hq z (pm q 0) = (q - z) / qtwo q := by
   simp only [T, pm, markovTrace3_add, markovTrace3_smul]
   rw [markovWeights_one, markovWeights_σ0]
-  have := qtwo_ne q hq
-  field_simp
+  simp only [div_eq_mul_inv]
   ring
 
 /-- **Jones point.** At convention D, `τ(P₋⁰) = [2]⁻²`. -/
@@ -63,8 +63,13 @@ theorem trace_pm0_convD (hq : q ≠ 0) :
   rw [trace_pm_general]
   unfold zD qtwo
   have h2 : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ h2
+  have es := mul_inv_cancel₀ (qtwo_ne q hq)
+  unfold qtwo at es
+  simp only [div_eq_mul_inv, ← inv_pow]
+  linear_combination ((q + q⁻¹)⁻¹ ^ 2 - q * (q + q⁻¹)⁻¹) * e2
+    - (q ^ 2 + 1)⁻¹ * q * (q + q⁻¹)⁻¹ * es + (q ^ 2 + 1)⁻¹ * (q + q⁻¹)⁻¹ ^ 2 * e
 
 /-- The same for `P₋¹`. -/
 theorem trace_pm1_convD (hq : q ≠ 0) :
@@ -73,8 +78,13 @@ theorem trace_pm1_convD (hq : q ≠ 0) :
   rw [markovWeights_markov_σ1, markovWeights_one]
   unfold zD qtwo
   have h2 : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ h2
+  have es := mul_inv_cancel₀ (qtwo_ne q hq)
+  unfold qtwo at es
+  simp only [div_eq_mul_inv, ← inv_pow]
+  linear_combination ((q + q⁻¹)⁻¹ ^ 2 - q * (q + q⁻¹)⁻¹) * e2
+    - (q ^ 2 + 1)⁻¹ * q * (q + q⁻¹)⁻¹ * es + (q ^ 2 + 1)⁻¹ * (q + q⁻¹)⁻¹ ^ 2 * e
 
 /-- **Idempotence** `P₋² = P₋` from the Hecke quadratic relation `σ² = (q − q⁻¹)σ + 1`. -/
 theorem pm_idem (hq : q ≠ 0) (i : Fin 2) : pm q i * pm q i = pm q i := by

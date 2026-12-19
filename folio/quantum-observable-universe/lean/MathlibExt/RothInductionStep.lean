@@ -128,7 +128,6 @@ theorem sum_index_le_index_sepW_add {K : Type*} [CommRing K] [IsDomain K]
         (∑ k, (rename Sum.inl (φ k) : MvPolynomial (σ ⊕ τ) K) * rename Sum.inr (ψ k))
       ≤ (index d₁ α (mvGenWronskian Dx φ) + index d₂ β (mvGenWronskian Dy ψ))
         + (((r : ℚ) * C : ℚ) : WithTop ℚ) := by
-  classical
   have h := sum_index_le_index_det_pderivList_add (Sum.elim d₁ d₂) (Sum.elim α β)
     (fun i j => (Dx i).map Sum.inl ++ (Dy j).map Sum.inr)
     (∑ k, (rename Sum.inl (φ k) : MvPolynomial (σ ⊕ τ) K) * rename Sum.inr (ψ k)) C hC
@@ -258,7 +257,6 @@ theorem index_le_of_rescaled_factor_bounds {K : Type*} [CommRing K] [IsDomain K]
     (hθ : ((θ : ℚ) : WithTop ℚ) ≤ index (Sum.elim d₁ d₂) (Sum.elim α β)
         (∑ k, (rename Sum.inl (φ k) : MvPolynomial (σ ⊕ τ) K) * rename Sum.inr (ψ k))) :
     θ ≤ εU + εV + ((r : ℚ) / (D₁ : ℚ) + (r : ℚ) / (D₂ : ℚ)) := by
-  classical
   have hrQ : (0 : ℚ) < (r : ℚ) := by exact_mod_cast Nat.pos_of_ne_zero hr
   set C : ℚ := (r : ℚ) / (D₁ : ℚ) + (r : ℚ) / (D₂ : ℚ) with hC
   -- rescaled factor bounds, pushed back to the unscaled weights

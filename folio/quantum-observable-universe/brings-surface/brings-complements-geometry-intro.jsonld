@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-brings-complements-geometry-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:brings-complements-geometry-intro",
+  "kind": "prose",
+  "title": "ComplÃ©ments sur la surface de Bring: Complements on Bring's Surface",
+  "text": "brings-complements-geometry-intro.md",
+  "provenance": "authored"
+}

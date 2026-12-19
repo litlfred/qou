@@ -1,30 +1,48 @@
 {
   "engine": "python+sympy (exact in q, z free)",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T10:06:22.556587+00:00",
-  "commitSha": "224800183f1a72a20811c1207fd9644fa9a88ef4",
-  "assertions": [],
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-15T23:02:48.477133+00:00",
+  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "assertions": [
+    {
+      "name": "beta_transfer_matrices_are_z_free",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "d/dz T_pp = d/dz T_nn = d/dz T_mix = 0 in beta-decay-transfer-matrix-proof.md"
+    },
+    {
+      "name": "generic_z_bridge_first_order_matches_z_minus_1",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Series of Q^A / Q^B about q = 1 + w with free symbol z matches 1 + (z - 1) h / 2 to O(w^2)"
+    }
+  ],
   "allPassed": true,
   "durationMs": 0,
   "computation": "qbeta-d-frame-bridge-generic-z",
   "scriptFile": "qbeta_d_frame_bridge_generic_z.py",
-  "scriptHash": "796f2243b9f2",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "0220de5c0181",
+  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -58,13 +76,13 @@
   },
   "phases_at_proton_pin": {
     "C": {
-      "alpha_at_q0": "-0.0523361202682284715",
-      "cos_alpha_at_q0": "0.998630777833329759",
+      "alpha_at_q0": "-0.0523361202682288388",
+      "cos_alpha_at_q0": "0.998630777833329739",
       "bar_ratio": "-1"
     },
     "D": {
-      "alpha_at_q0": "-0.0404857773406425699",
-      "cos_alpha_at_q0": "0.999180562853895953",
+      "alpha_at_q0": "-0.0404857773406427649",
+      "cos_alpha_at_q0": "0.999180562853895945",
       "bar_ratio": "(q**3 + q - 1)/(q*(q**3 - q**2 - 1))"
     }
   },
@@ -85,5 +103,5 @@
     ]
   },
   "q0Anchor": "proton",
-  "q0Value": "1.10997858275138"
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

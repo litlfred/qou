@@ -285,10 +285,12 @@ theorem iota_ne_zero_meets {p q a b c : Fin 3 → ℝ} (h : iota p q a b c ≠ 0
     rintro u (⟨hu, hS'⟩ | ⟨hu, hS'⟩)
     · exact div_nonneg hu hS'.le
     · exact div_nonneg_of_nonpos hu hS'.le
+  have eS : S * S⁻¹ = 1 := mul_inv_cancel₀ hS0
   refine ⟨(s₂ / S) • p + (-s₁ / S) • q, ⟨s₂ / S, -s₁ / S, ?_, ?_, ?_, rfl⟩, ?_⟩
   · apply nn; rcases hpos with h | h; exacts [Or.inl ⟨h.2.1, h.1⟩, Or.inr ⟨h.2.1, h.1⟩]
   · apply nn; rcases hpos with h | h; exacts [Or.inl ⟨h.2.2.1, h.1⟩, Or.inr ⟨h.2.2.1, h.1⟩]
-  · field_simp; linarith
+  · simp only [div_eq_mul_inv]
+    linear_combination eS + (-S⁻¹) * hSdef
   · have hw : ∀ u, (0 ≤ u ∧ 0 < S) ∨ (u ≤ 0 ∧ S < 0) → 0 ≤ u / S := nn
     have key : (s₂ / S) • p + (-s₁ / S) • q =
         ∑ i : Fin 3, ![d₁ / S, d₂ / S, d₃ / S] i • ![a, b, c] i := by
@@ -296,8 +298,8 @@ theorem iota_ne_zero_meets {p q a b c : Fin 3 → ℝ} (h : iota p q a b c ≠ 0
         Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
       funext i
       simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-      field_simp
-      linear_combination -(hv i)
+      simp only [div_eq_mul_inv]
+      linear_combination (-S⁻¹) * (hv i)
     rw [key]
     refine (convex_convexHull ℝ _).sum_mem (fun i _ => ?_) ?_ (fun i _ => ?_)
     · fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val_zero,
@@ -307,7 +309,8 @@ theorem iota_ne_zero_meets {p q a b c : Fin 3 → ℝ} (h : iota p q a b c ≠ 0
         Or.inr ⟨h.2.2.2.2.1, h.1⟩, Or.inl ⟨h.2.2.2.2.2, h.1⟩, Or.inr ⟨h.2.2.2.2.2, h.1⟩]
     · simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
-      field_simp; linarith
+      simp only [div_eq_mul_inv]
+      linear_combination eS + S⁻¹ * hS + (-S⁻¹) * hSdef
     · apply subset_convexHull
       fin_cases i <;> simp
 

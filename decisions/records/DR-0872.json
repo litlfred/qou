@@ -1,0 +1,94 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0872",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "α-decay follow-up: preregister and run the full symmetry-orbit average of the placement (T_d of the tetrahedral hole on the tie-break order, times the six sublattice…",
+  "decides": "What should follow the α labelling probe?",
+  "statement": "α-decay follow-up: preregister and run the full symmetry-orbit average of the placement (T_d of the tetrahedral hole on the tie-break order, times the six sublattice orientations), and open a draft PR with the work so far; nothing wired.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "alpha-em",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L937",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L937",
+      "quote": "Symmetry probe and draft PR"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgKjL65MnT3LUorHJT6Q2Hie"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`computations/probes/alpha_q_symmetry/PREREGISTRATION.md`; `docs/audits/2026-12-07-alpha-q-labelling.md`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 937"
+    }
+  ],
+  "summary": "α-decay follow-up: preregister and run the full symmetry-orbit average of the placement (T_d of the tetrahedral hole on the tie-break order, times the six sublattice…",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L937",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

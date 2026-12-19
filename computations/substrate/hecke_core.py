@@ -66,7 +66,7 @@ from pyhecke.gram import (  # noqa: E402
     # `G_INV` is gone under convention D — the form is singular, so the 6x6
     # inverse does not exist. `G_PINV` is the inverse on the quotient
     # H_3(q)/rad, and `RADICAL` is the null direction it quotients by.
-    G, G_PINV, RADICAL,
+    G, RADICAL,  # G_PINV: lazy, see __getattr__ below
     _H_FRAC, _Z_FRAC, _TR_M_FRAC, _SYM_EIG_FRAC, _ALT_EIG_FRAC,
     _Q_FRAC, _QI_FRAC,
 )
@@ -271,3 +271,11 @@ def Phi_q(z_val, max_k=2000):
         qi_pow *= qi
     return product
 
+
+def __getattr__(name):
+    # `G_PINV` is lazy in pyhecke.gram (bean qou-vhbw): re-export it lazily
+    # too, so importing this module does not take the float64 pseudo-inverse.
+    if name == "G_PINV":
+        from pyhecke import gram as _gram
+        return _gram.G_PINV
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
