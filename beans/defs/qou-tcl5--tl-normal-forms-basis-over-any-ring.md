@@ -66,3 +66,6 @@ the algebra-level Wedderburn iso and Ext¹/HH² vanishing. No overlap with PR 15
 
 ## 2026-12-19 PR 15956
 PR https://github.com/litlfred/qou/pull/15956 — KaroubiTLWedderburn.lean (TL_n ≅ ∏ Module.End blocks of size tlMult, semisimple and Ext¹ = 0 when Gram values are units; non-vacuous at TL_4(5/2) over ℚ) plus the stale basis note fix. Checks: strangler clean, nonexact green, KG pass, axioms clean. Open: HH² vanishing. Bean stays in-progress.
+
+## 2026-12-19 HH¹ = HH² = 0 added to PR 15956 (b86364444)
+`HeckeTemperleyLieb/KaroubiTLRigidity.lean`: separability family for TL_{n+1}(δ) (matrix units of the Wedderburn blocks, carried along `tlWedderburnAlg`, which fixes scalars), hence `tl_hh2_eq_zero` (every K-bilinear 2-cocycle is a coboundary) and `tl_hh1_eq_zero` (derivations inner), over any commutative ring with the [k] units. Axioms clean; strangler/nonexact/KG pass. Every step of this bean is now proved; complete it when PR 15956 merges. Not covered (outside scope): bimodule coefficients, roots of unity.
