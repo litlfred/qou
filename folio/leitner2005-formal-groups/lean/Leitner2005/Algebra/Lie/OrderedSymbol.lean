@@ -49,13 +49,15 @@ def word (x : σ → A) (J : σ →₀ ℕ) : A := ((letters J).map x).prod
 
 /-- The ordered symbol `φ : S𝔤 → A`, `x^J ↦ ∏_α x_α^{J_α}` (increasing `α`). -/
 def ordSym (x : σ → A) : MvPolynomial σ k →ₗ[k] A :=
-  Finsupp.linearCombination k (word x)
+  (Finsupp.linearCombination k (word x)).comp
+    (AddMonoidAlgebra.coeffLinearEquiv k : MvPolynomial σ k ≃ₗ[k] _).toLinearMap
 
 variable {k}
 
 lemma ordSym_monomial (x : σ → A) (J : σ →₀ ℕ) (c : k) :
-    ordSym k x (monomial J c) = c • word x J :=
-  Finsupp.linearCombination_single k c J
+    ordSym k x (monomial J c) = c • word x J := by
+  change Finsupp.linearCombination k (word x) (Finsupp.single J c) = _
+  exact Finsupp.linearCombination_single k c J
 
 lemma count_letters (J : σ →₀ ℕ) (γ : σ) : (letters J).count γ = J γ := by
   rw [letters, List.count_flatMap]
@@ -72,7 +74,7 @@ lemma sorted_letters (J : σ →₀ ℕ) : List.Pairwise (· ≤ ·) (letters J)
   unfold letters
   rw [List.pairwise_flatMap]
   refine ⟨fun α _ => List.pairwise_replicate.mpr (Or.inr le_rfl), ?_⟩
-  refine (Finset.pairwise_sort (· ≤ ·) _).imp ?_
+  refine (Finset.pairwise_sort _ (· ≤ ·)).imp ?_
   intro a b hab u hu v hv
   rw [List.eq_of_mem_replicate hu, List.eq_of_mem_replicate hv]
   exact hab
@@ -237,8 +239,8 @@ lemma word_mul_x_insert (γ : σ) (J : σ →₀ ℕ) :
       ε * ordSym k x (∑ α, if γ < α then pderiv α (monomial J (1 : k)) * br α γ else 0) := by
   have hγ : γ ∈ Finset.univ.sort (α := σ) (· ≤ ·) := (Finset.mem_sort _).mpr (Finset.mem_univ _)
   obtain ⟨s, t, hst⟩ := List.append_of_mem hγ
-  have hsort := Finset.pairwise_sort (α := σ) (· ≤ ·) Finset.univ
-  have hnd := Finset.sort_nodup (α := σ) (· ≤ ·) Finset.univ
+  have hsort := Finset.pairwise_sort (α := σ) Finset.univ (· ≤ ·)
+  have hnd := Finset.sort_nodup (α := σ) Finset.univ (· ≤ ·)
   rw [hst] at hsort hnd
   have hs : ∀ a ∈ s, a < γ := by
     intro a ha

@@ -516,7 +516,7 @@ theorem buchberger_criterion_unital
       ∀ g ∈ G, ∀ g' ∈ G, ∀ (u u' v v' : ι) (l l' : k),
         SPolyConstructible b g g' u u' v v' l l' →
           HasZeroDivisionRemainder b G (sPoly b g g' u u' v v' l l') := by
-  haveI : WellFoundedLT ι := ⟨hord.wf⟩
+  haveI : WellFoundedLT ι := ⟨hord.wf.apply⟩
   refine buchberger_criterion_of_lt_compat b G hU fun g hg u v hne => ?_
   by_cases hnt : Nontrivial k
   · have hg0 : g ≠ 0 := fun h0 => hne (by rw [h0, mul_zero, zero_mul])
@@ -599,7 +599,7 @@ theorem isGroebnerBasis_iff_LM_divides_unital
     (idealOf b G = I ∧ IsGroebnerBasis b G) ↔
       ∀ f ∈ I, f ≠ 0 → ∃ g ∈ G, ∃ ig : ι,
         LM b g = (ig : WithBot ι) ∧ ∃ u v : ι, LM b (b u * b ig * b v) = LM b f := by
-  haveI : WellFoundedLT ι := ⟨hord.wf⟩
+  haveI : WellFoundedLT ι := ⟨hord.wf.apply⟩
   rw [isGroebnerBasis_iff_LM_of_unital b I hI G hGI hU]
   constructor
   · intro hLM f hfI hf0

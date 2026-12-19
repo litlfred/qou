@@ -25,8 +25,7 @@ open CategoryTheory QOU.MathlibExt.Braid
 /-- The class of a loop at the standard configuration of `n + 1` points. -/
 noncomputable def loopClass (n : ℕ) (p : Path (UConf.mk (stdConf (n + 1))) (UConf.mk (stdConf (n + 1)))) :
     FundamentalGroup (UConf (n + 1) ℂ) (UConf.mk (stdConf (n + 1))) :=
-  asIso (⟦p⟧ : (⟨UConf.mk (stdConf (n + 1))⟩ : FundamentalGroupoid (UConf (n + 1) ℂ)) ⟶
-    ⟨UConf.mk (stdConf (n + 1))⟩)
+  FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)
 
 /-- The class of the half-twist `σᵢ`. -/
 noncomputable def halfTwistClass (n : ℕ) (i : Fin n) :
@@ -42,23 +41,18 @@ noncomputable def braidToPi1 (n : ℕ) :
         (p.trans q).Homotopic (r.trans s) →
         loopClass n q * loopClass n p = loopClass n s * loopClass n r := by
       intro p q r s h
-      apply Iso.ext
-      change (Path.Homotopic.Quotient.trans ⟦p⟧ ⟦q⟧ : Path.Homotopic.Quotient _ _) =
-        Path.Homotopic.Quotient.trans ⟦r⟧ ⟦s⟧
-      rw [← comp_lift', ← comp_lift']
-      exact Quotient.sound h
+      apply CategoryTheory.End.ext
+      change Path.Homotopic.Quotient.mk (p.trans q) = Path.Homotopic.Quotient.mk (r.trans s)
+      exact Path.Homotopic.Quotient.eq.mpr h
     have three : ∀ p q r s t u : Path (UConf.mk (stdConf (n + 1))) (UConf.mk (stdConf (n + 1))),
         (p.trans (q.trans r)).Homotopic (s.trans (t.trans u)) →
         loopClass n r * loopClass n q * loopClass n p =
           loopClass n u * loopClass n t * loopClass n s := by
       intro p q r s t u h
-      apply Iso.ext
-      change (Path.Homotopic.Quotient.trans ⟦p⟧ (Path.Homotopic.Quotient.trans ⟦q⟧ ⟦r⟧) :
-        Path.Homotopic.Quotient _ _) =
-        Path.Homotopic.Quotient.trans ⟦s⟧ (Path.Homotopic.Quotient.trans ⟦t⟧ ⟦u⟧)
-      rw [← comp_lift', ← comp_lift', ← comp_lift',
-        ← comp_lift']
-      exact Quotient.sound h
+      apply CategoryTheory.End.ext
+      change Path.Homotopic.Quotient.mk (p.trans (q.trans r)) =
+        Path.Homotopic.Quotient.mk (s.trans (t.trans u))
+      exact Path.Homotopic.Quotient.eq.mpr h
     rintro r (⟨i, j, hij, rfl⟩ | ⟨i, h, rfl⟩)
     · simp only [map_mul, map_inv, FreeGroup.lift_apply_of]
       rw [mul_inv_eq_one, mul_inv_eq_iff_eq_mul]
