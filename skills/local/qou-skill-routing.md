@@ -106,6 +106,7 @@ When a user request arrives, route to the right skill(s):
 | "notation check / symbol audit / register compliance" | `local/rendering-auditor` (pass 2) + `local/ontologist` | reader |
 | "fix rendering / rendering fix / quick fix" | `local/rendering-fixes` (qou overlay of sci `rendering-fixes`) | reader |
 | "check markdown render / GitHub view / proof markdown" | `local/markdown-render-check` | reader |
+| "section intro / chapter overview / thread of results / review intros" | `local/section-overview` | collaborator |
 | "one voice / status leak / TODO in prose / strip emoji / scholarly voice" | `local/one-voice-audit` (sweep) + `local/one-voice-style-guide` (author voice profile) | collaborator |
 | "watch one-voice / voice + AI slop + fit + framework + wall / QA reports per block / staleness map" | `local/one-voice-integration-watcher` | collaborator |
 | "/integration-watch one-voice / voice" | `local/integration-watch` (dispatcher → one-voice-integration-watcher child) | collaborator |
