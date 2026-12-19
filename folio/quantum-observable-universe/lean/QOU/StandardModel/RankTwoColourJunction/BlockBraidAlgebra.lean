@@ -5,6 +5,46 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Module.BigOperators
 
+/-!
+# Block braid relations for the rank-two colour junction, ring-first
+
+This module proves, sorry-free and at strangler stage T2 (commutative rings and algebras only, no
+matrices, modules or tensor products), the block-level algebraic core of the conjecture
+`RankTwoColourIsDeligneFactor` (`DeligneFactor.lean`). It replaces the matrix-based
+`BlockBraidCore` (retired to fsh-guts, owner card 2026-12-19 "Push everything to T2").
+
+## Setting
+
+`HeckeThree x E` is a pair of generators of `H₃(x)` inside an `R`-algebra `E`: the quadratic
+relation `g² = (x² - 1) g + x²` and the braid relation. Inside it we write down explicit elements:
+Specht vectors `v₁, v₂` and dual elements `f₁, f₂` for the `(2,1)` irrep (`f_c v_a = δ y`), the
+trivial element `z` and the sign element `s`. All identities are proved by normal-form rewriting
+in `E`.
+
+`HeckePair q p E` holds commuting flavour (`q`) and colour (`p`) copies. A crossing is
+`Σ t_{αβ} E_α(g_i) E_β(h_i)` with the rescaled idempotents `E₊ = g + 1`, `E₋ = x² - g`. Acting on
+products of the explicit elements, it acts by explicit coefficient kernels (`kern`, `gker`).
+
+## Results
+
+* `gker_braids_iff`: on the `(2,1)` irrep, `u E₊ + w E₋` braids iff
+  `(u - w)(u + w x²)(u x² + w) = 0` (three Hecke lines).
+* `kern_rankOne_core`: over a domain at generic `q, p`, the three `2 × 2` block conditions, the
+  `(2,1) ⊗ (2,1)` kernel braid relation and `t₊₊ ≠ 0` force `t₊₊ t₋₋ = t₊₋ t₋₊` (27 cases,
+  certificates by exact elimination, checked by `ring`).
+* `kblock_iff_product`: the four block relations hold iff `t₊₊ · t` is a product of Hecke lines
+  (nine product lines).
+* `kbraids_of_braid` and `HeckePair.product_of_braid`: the braid relation **in the algebra**
+  gives the kernel relations on each block, provided the products `y_V y_W`, `z_V y_W`,
+  `y_V z_W`, `y_V s_W` are torsion-free; hence the crossing is on a product line.
+
+## What is not proved here
+
+The instantiation to `End(V^{⊗3} ⊗ W^{⊗3})` (that the Hecke generators there satisfy the
+hypotheses, and the torsion-freeness of the four products) is a stage-T3 step and is not done
+here. The commutant step is in `GaugeCommutantTensor` (separate branch).
+-/
+
 namespace QOU.StandardModel.RankTwoColourJunction.BlockAlgebra
 
 variable {R E : Type*} [CommRing R] [Ring E] [Algebra R E]
@@ -612,5 +652,120 @@ theorem kbraids_21_w (t : Fin 2 → Fin 2 → R) (X : E) (m : Fin 2 → R)
 end HeckePair
 
 end Bridge
+
+/-! ### Main theorems over a domain -/
+
+section Main
+
+variable {K F : Type*} [CommRing K] [IsDomain K] [Ring F] [Algebra K F]
+
+/-- Over a domain, the kernel braid relation is unchanged by a nonzero scalar. -/
+theorem kbraids_mul_iff {ι : Type*} [Fintype ι] {s : K} (hs : s ≠ 0) (S : Fin 2 → ι → ι → K) :
+    KBraids (fun i c a => s * S i c a) ↔ KBraids S := by
+  have hk : ∀ (u : K) (κ μ : ι → ι → K),
+      kcomp (fun c a => u * κ c a) (fun c a => s * μ c a) = fun c a => u * s * kcomp κ μ c a := by
+    intro u κ μ
+    funext c a
+    simp only [kcomp, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun k _ => by ring
+  have hk' : ∀ (κ μ : ι → ι → K),
+      kcomp (fun c a => s * κ c a) (fun c a => s * μ c a) = fun c a => s * s * kcomp κ μ c a :=
+    hk s
+  unfold KBraids
+  simp only [hk', hk]
+  have h3 : s * s * s ≠ 0 := mul_ne_zero (mul_ne_zero hs hs) hs
+  constructor
+  · intro h
+    funext c a
+    exact mul_left_cancel₀ h3 (congrFun (congrFun h c) a)
+  · intro h
+    rw [h]
+
+/-- **Main theorem (kernel level).** At generic `q, p`, for weights `(a, b, c, d)` with `a ≠ 0`,
+the braid relation holds on the four blocks iff `a · t` is a product `x ⊗ y` with `x` on a Hecke
+line at `q` and `y` on a Hecke line at `p`: nine product lines. -/
+theorem kblock_iff_product {q p a b c d : K} (hq : q ≠ 0) (hp : p ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+    (hp2 : p ^ 2 + 1 ≠ 0) (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) (hp3 : p ^ 4 + p ^ 2 + 1 ≠ 0)
+    (ha : a ≠ 0) :
+    (KBraids (gker p ((q ^ 2 + 1) * a) ((q ^ 2 + 1) * b)) ∧
+        KBraids (gker q ((p ^ 2 + 1) * a) ((p ^ 2 + 1) * c)) ∧
+        KBraids (gker q ((p ^ 2 + 1) * b) ((p ^ 2 + 1) * d)) ∧
+        KBraids (fun i => kern q p (tw a b c d) i)) ↔
+      ∃ xp xm yp ym : K, heckeLine q xp xm ∧ heckeLine p yp ym ∧
+        a * a = xp * yp ∧ a * b = xp * ym ∧ a * c = xm * yp ∧ a * d = xm * ym := by
+  constructor
+  · rintro ⟨hA, hB, hC, hD⟩
+    have hA1 := (gker_braids_iff _ _ _).1 hA
+    have hB1 := (gker_braids_iff _ _ _).1 hB
+    have hC1 := (gker_braids_iff _ _ _).1 hC
+    unfold heckeLine at hA1 hB1 hC1
+    have hA' : (a - b) * (a + b * p ^ 2) * (a * p ^ 2 + b) = 0 := by
+      have h : (q ^ 2 + 1) ^ 3 * ((a - b) * (a + b * p ^ 2) * (a * p ^ 2 + b)) = 0 := by
+        linear_combination hA1
+      exact (mul_eq_zero.1 h).resolve_left (pow_ne_zero _ hq2)
+    have hB' : (a - c) * (a + c * q ^ 2) * (a * q ^ 2 + c) = 0 := by
+      have h : (p ^ 2 + 1) ^ 3 * ((a - c) * (a + c * q ^ 2) * (a * q ^ 2 + c)) = 0 := by
+        linear_combination hB1
+      exact (mul_eq_zero.1 h).resolve_left (pow_ne_zero _ hp2)
+    have hC' : (b - d) * (b + d * q ^ 2) * (b * q ^ 2 + d) = 0 := by
+      have h : (p ^ 2 + 1) ^ 3 * ((b - d) * (b + d * q ^ 2) * (b * q ^ 2 + d)) = 0 := by
+        linear_combination hC1
+      exact (mul_eq_zero.1 h).resolve_left (pow_ne_zero _ hp2)
+    have hr := kern_rankOne_core hq hp hq2 hp2 hq3 hp3 ha hA' hB' hC' hD
+    refine ⟨a, c, a, b, ?_, ?_, by ring, by ring, by ring, ?_⟩
+    · unfold heckeLine; exact hB'
+    · unfold heckeLine; exact hA'
+    · linear_combination hr
+  · rintro ⟨xp, xm, yp, ym, hx, hy, h1, h2, h3, h4⟩
+    obtain ⟨hA, hB, hC, hD⟩ := kbraids_of_product q p xp xm yp ym hx hy
+    rw [← h1, ← h2] at hA
+    rw [← h1, ← h3] at hB
+    rw [← h2, ← h4] at hC
+    rw [← h1, ← h2, ← h3, ← h4] at hD
+    have e2' : ∀ (x u : K) (m n m' n' : K), m' = a * m → n' = a * n →
+        gker x (u * m') (u * n') = fun i c a' => a * gker x (u * m) (u * n) i c a' := by
+      intro x u m n m' n' hm hn; subst hm hn; funext i c a'; simp only [gker]; ring
+    have eD : (fun i => kern q p (tw (a * a) (a * b) (a * c) (a * d)) i) =
+        fun i cd ab => a * kern q p (tw a b c d) i cd ab := by
+      funext i cd ab; simp only [kern, tw, Fin.sum_univ_two, Fin.isValue]; ring
+    rw [e2' p _ a b _ _ rfl rfl, kbraids_mul_iff ha] at hA
+    rw [e2' q _ a c _ _ rfl rfl, kbraids_mul_iff ha] at hB
+    rw [e2' q _ b d _ _ rfl rfl, kbraids_mul_iff ha] at hC
+    rw [eD, kbraids_mul_iff ha] at hD
+    exact ⟨hA, hB, hC, hD⟩
+
+/-- Scalars of the colour algebra on its trivial and sign elements. -/
+def mz (x : K) : Fin 2 → K
+  | 0 => x ^ 2 + 1 | 1 => 0
+
+def ms (x : K) : Fin 2 → K
+  | 0 => 0 | 1 => x ^ 2 + 1
+
+/-- **Main theorem (algebra level).** Let `P` hold commuting flavour (`q`) and colour (`p`) Hecke
+algebras `H₃` in one `K`-algebra, at generic parameters, and let the four products
+`y_V y_W`, `z_V y_W`, `y_V z_W`, `y_V s_W` of Specht, trivial and sign elements be torsion-free.
+If the crossing with weights `(a, b, c, d)`, `a ≠ 0`, satisfies the braid relation, then `a · t`
+is a product `x ⊗ y` on a Hecke line at `q` times a Hecke line at `p`. -/
+theorem HeckePair.product_of_braid {q p a b c d : K} (P : HeckePair q p F) (hq : q ≠ 0)
+    (hp : p ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (hp2 : p ^ 2 + 1 ≠ 0) (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0)
+    (hp3 : p ^ 4 + p ^ 2 + 1 ≠ 0) (ha : a ≠ 0)
+    (hY1 : ∀ r : K, r • (P.V.y * P.W.y) = 0 → r = 0)
+    (hY2 : ∀ r : K, r • (P.V.z * P.W.y) = 0 → r = 0)
+    (hY3 : ∀ r : K, r • (P.V.y * P.W.z) = 0 → r = 0)
+    (hY4 : ∀ r : K, r • (P.V.y * P.W.s) = 0 → r = 0)
+    (hb : P.cross (tw a b c d) 0 * P.cross (tw a b c d) 1 * P.cross (tw a b c d) 0 =
+      P.cross (tw a b c d) 1 * P.cross (tw a b c d) 0 * P.cross (tw a b c d) 1) :
+    ∃ xp xm yp ym : K, heckeLine q xp xm ∧ heckeLine p yp ym ∧
+      a * a = xp * yp ∧ a * b = xp * ym ∧ a * c = xm * yp ∧ a * d = xm * ym := by
+  have h1 := P.kbraids_21_21 _ hY1 hb
+  have h2 := P.kbraids_3_21 _ hY2 hb
+  have h3 := P.kbraids_21_w _ P.W.z (mz p) (fun j => P.commVW j _ (Or.inl rfl))
+    (fun i β => by rw [P.W.idem_z]; fin_cases β <;> rfl) hY3 hb
+  have h4 := P.kbraids_21_w _ P.W.s (ms p) (fun j => P.commVW j _ (Or.inr rfl))
+    (fun i β => by rw [P.W.idem_s]; fin_cases β <;> rfl) hY4 hb
+  simp only [tw, mz, ms, zero_mul, add_zero, zero_add] at h2 h3 h4
+  exact (kblock_iff_product hq hp hq2 hp2 hq3 hp3 ha).1 ⟨h2, h3, h4, h1⟩
+
+end Main
 
 end QOU.StandardModel.RankTwoColourJunction.BlockAlgebra
