@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-11-20T08:45:45Z
-updated_at: 2026-12-19T16:20:00Z
+updated_at: 2026-12-19T16:40:00Z
 parent: qou-7xl8
 ---
 
@@ -59,3 +59,7 @@ Owner card 15:17:57Z "Open PR, then try spin route". Spin route, exact probe com
 - Deligne-product braiding A_i⊗A_i on flavour⊗spin: q-symmetric proton weight space dim 2 at q=1, 1 at generic q (only Δ⁺): no proton state in that model.
 - gl₄ Hecke braiding on C⁴: dim 2 generic, but spin (gl₂⊗gl₂ ⊂ gl₄ tensor embedding) is not a U_q symmetry, so no covariant J=1/2 projector separates p from Δ⁺.
 Model choice is with the owner. Bean stays open.
+
+## 2026-12-19T16:40Z — spin route stage 2 (owner card 15:59Z "gl4, insertion picks states"), PR #16001 head 1b5e5a097d
+gl₄ Hecke model; covariant part e·H·e of H = Σ QᵢQⱼ(2X_ij − 1) on the rank-2 q-symmetric isotype. q=1: eigenvalues 0, 4/3 (Δ⁺, p) and −1/3, 1 (Δ⁰, n) = classical DGG. Generic q: n − p = (7q²+4q+7)/(9(q²+1)) − 2(q²+4q+1+√D)/(9(q²+1)), D = 13q⁴−16q³+42q²−16q+13; ≈ −0.33213 at q₀ (−1/3 at q=1). Probe: computations/qcov/qcov_spin_route_gl4_magnetic_probe.py.
+Open: magnetic scale (c_em); q-deformed spin exchange untested; flavour-space b not defined in this model; no Lean yet.
