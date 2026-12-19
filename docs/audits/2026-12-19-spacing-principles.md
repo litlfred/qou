@@ -54,3 +54,15 @@ effect (mean distance exceeds distance between mean positions; Fornasini et al. 
 Lean (sorry-free; axioms propext, Classical.choice, Quot.sound): `QOU/Nuclear/SpacingRoundTwo.lean`,
 `QOU/Transcendental/Nuclear/SpacingRoundTwoReal/{MeanSeparationExcess,EntropyCell}.lean`.
 d = 3a stays a Reading; bean qou-djv9 stays open.
+
+## Round 3: the one-density premises leave d/a free (no-go)
+
+Owner 15:20Z: "Do all followup". After two rounds with no derivation, `QOU/Nuclear/SpacingRatioFree.lean`
+(sorry-free, any commutative ring) proves why none was possible without a further choice. Under the same
+premises (range 2a = λ̄_π and the exponential moment tower of ρ₂), the mean Reading gives d = 3a and the mode
+Reading (`SpacingIsPairDensityMode`, no instance) gives d = 2a; `one_density_does_not_fix_spacing` shows no d
+satisfies both. Every functional of the one density gives d = c·a with its own c (round 1 and 2 list:
+2, 3, 2√3, 4, the four volume rules, 8.94), and the premises do not single out a functional. Scope (b) for
+"derive d from the one density alone": the invariant is that two Readings of one density give distinct c.
+d = 3a is therefore a chosen functional (the mean); the row reads "chosen, provably not fixed by the density".
+Bean qou-djv9 stays open for any new premise that would select the functional.
