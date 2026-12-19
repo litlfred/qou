@@ -513,3 +513,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 12:30Z re-measure (thread "Find what fixes the CKM CP sign")
+I ran `folio-assistant-sci/pipeline/conjectural-propagation-audit.ts --paper quantum-observable-universe` on origin/main. It reports 305 violators, 10 conditional-on-class, and 23 item-1-pass/item-2-fail candidates. That is against 34 violators on 2026-09-02. I have not attributed the rise: it may be the widened detector, or the 2026-11-28 conjecture-audit re-kinds. No change was made. Demotions are block content, so they need the owner.

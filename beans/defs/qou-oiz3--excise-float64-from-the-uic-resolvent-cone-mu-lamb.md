@@ -612,3 +612,6 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+## 2026-12-19 12:30Z re-measure (thread "Find what fixes the CKM CP sign")
+I checked hecke_core_legacy.py on origin/main. All nine 2026-09-12 sites are mpf now. The float64 that remains is the transfer-matrix Phi_1 path: `_phi1_from_ordering` (math.log over float64 h, z at :883), `_off_22` (math.sqrt at :1100), `_chain_M22`, `compute_phi1_full`, `atom_mass` and `q_value_beta`. None of these has a live consumer outside the file. The probes use `hecke_core_symbolic._phi1_from_ordering_sym`. `atom_mass` and `_step_chain_22` appear only as a local variable name and in a docstring. So excising that float64 moves no witness or dashboard number. I made no change.
