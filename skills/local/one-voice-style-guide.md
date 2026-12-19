@@ -238,6 +238,16 @@ Chapter openings (`lead: true`) and overview / key-results sections are the cold
 3. **Zero undefined forward glyphs or internal slang.** Do not drop raw symbols (`\dim\tau(V) = 2`, `Q = 2/3`, `\tau_0(T_i) = 0`, `z_D`) or internal shorthand (`a selected cell`, `the derived mass tower`) ahead of their definitions.
 4. **Unit-free human context alongside precision figures.** Pair parts-per-million / parts-per-billion figures with plain percentages or experimental standard-deviation context so a mathematician or general scientific reader can gauge every comparison immediately.
 
+### Section and chapter overview rule (STRICT, owner 2026-12-18)
+
+Every chapter and every section opens with a narrative overview block:
+hook, central goal, local roadmap with logical dependencies (no empty
+signposting), optional standing conventions; about 100 to 250 words for a
+section. Every chapter also carries a `prose:<chapter>-chapter-thread`
+block that walks its sections. The overview must match what the section
+actually proves. Full rule and review procedure:
+[`section-overview`](section-overview.md).
+
 ## Title Conventions (chapter / section / subsection)
 
 Titles are the table-of-contents face of the paper's story. Three

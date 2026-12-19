@@ -440,6 +440,9 @@ import MathlibExt.QCharacter
 import MathlibExt.QuadraticIrrationalBadlyApproximable
 import MathlibExt.QuantumPlaneOpposite
 import MathlibExt.DeckInvolution
+import MathlibExt.DomainWallZeroMode
+import MathlibExt.BarParityCoupling
+import MathlibExt.HiggsZOrdering
 import MathlibExt.QuantumTorus
 import MathlibExt.QuasitriangularYangBaxter
 import MathlibExt.RSZIsoformalInterfaceInstances
@@ -673,6 +676,7 @@ import QOU.BraidsAndKnots.QBetaDeltaTauSurrogateTaylorCoefficients
 import QOU.BraidsAndKnots.QBetaKeystoneInteraction
 import QOU.BraidsAndKnots.QBetaPerBlockChiClosedForms
 import QOU.BraidsAndKnots.QuantumPlaneCupHilbert
+import MathlibExt.CupEigenspace
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
 import QOU.BraidsAndKnots.QuantumTorusAJ
 import QOU.BraidsAndKnots.QuantumTorusDivision
@@ -1373,6 +1377,7 @@ import QOU.Core.UniversalRMatrixPentagonBridge
 import QOU.Core.UniversalityVolumeBlindAlgebra
 import QOU.Core.UqSl2HochschildComplex
 import QOU.Core.VacuumLoopExtension
+import QOU.Core.VacuumNoetherianRankTwo
 import QOU.Core.HeckeTranspose
 import QOU.Core.TLBraidingQuadratic
 import QOU.Core.ComponentChirality
@@ -1445,6 +1450,8 @@ import QOU.EightfoldWay.FanoOctonionRestrictionSeibergWittenDiscAndBringSpan
 import QOU.EightfoldWay.FermiPairWedge
 import QOU.EightfoldWay.FibreFunctorDimensionNotCategorical
 import QOU.EightfoldWay.FiniteFlavourCandidates
+import QOU.EightfoldWay.FlavourLevelSelection
+import QOU.EightfoldWay.FlavourEvenPartLevel
 import QOU.EightfoldWay.FlavourCartanWignerRowCapAndSpinorDoubleCover
 import QOU.EightfoldWay.FlavourColourDiscriminator
 import QOU.EightfoldWay.FlavourFundamentalMultiplets

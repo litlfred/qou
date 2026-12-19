@@ -17,7 +17,12 @@ export default chapter({
     section({
       title: "How to read this chapter",
       label: "sec:particles-defined-reading",
-      blocks: ["particles-defined-intro"],
+      blocks: [
+        "particles-defined-intro",
+        "particle-knot-notation",
+        "knot-notation-convention-table1-data",
+        "particle-knot-catalogue",
+      ],
     }),
     section({
       title: "Antiparticles",
@@ -34,6 +39,7 @@ export default chapter({
       label: "sec:particles-defined-photon-hecke",
       blocks: [
         "pd-photon-hecke-intro",
+        "photon-structure-ladder",
         "photon-cartan-split",
         "photon-cartan-split-proof",
         "photon-cartan-split-interpretation",
@@ -44,6 +50,11 @@ export default chapter({
         "photon-lie-closure",
         "photon-lie-closure-trace-kernel",
         "photons-cannot-hear-tl-kernel",
+        "photon-response-determines-q",
+        "photon-response-hears-chirality",
+        "bar-involution-geometric-kac-sunada",
+        "photon-filtration-depth-bounds",
+        "photon-stopping-depth-upper-bound",
         "photon-wavefront-example",
       ],
     }),
