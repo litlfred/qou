@@ -2,8 +2,7 @@
  "source": "NIST Chemistry WebBook, Constants of diatomic molecules (Huber & Herzberg), SI units, Mask=1000; fetched 2026-12-19",
  "url_pattern": "https://webbook.nist.gov/cgi/cbook.cgi?ID=<id>&Units=SI&Mask=1000",
  "no_constants_table": [
-  "ClF (C7790898)",
-  "IBr (C7789335)"
+  "IBr (C7789335); try isotopologue pages"
  ],
  "molecules": {
   "K2": {
@@ -73,6 +72,12 @@
    "row": "re 2.246",
    "rho_a0": 4.2443,
    "needed_pbar_minus_1": 3.197
+  },
+  "ClF": {
+   "nist_id": "C21377800",
+   "re_A": 1.628313,
+   "row": "isotopologue page '(35)Chlorine monofluoride'; the parent page C7790898 has no table"
   }
- }
+ },
+ "raw_pages": "raw/<formula>.html (unedited; ClFb.html is C21377800)"
 }
