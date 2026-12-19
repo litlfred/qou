@@ -43,3 +43,12 @@ Preregistration `PREREGISTRATION_BACKUPS.md`, probe `colour_vs_convention_d_back
 - **R1 is already half-formalised.** PR 15694 (`slN_param_deck`, `sl3_param_deck`) states the sl_N Markov parameter as z*[N] = q^N; B1 held: this is exactly z_N above for N=2,3,4, so D is `slN` at N=2 and colour is `sl3`. What is not in Lean is the vanishing/positivity statement for z_3. PR 15731 shows the nucleon colour-k trace is Habiro's Borromean formula (Askey-Wilson type), a colour-label trace distinct from the Hecke-shape weight; whether it coincides with the z_3 singlet weight is not tested here.
 - **R2 (cap is the colour):** B2 held as a negative: the 3/4 cap is not the z_3 singlet share (1, 0.020, 0.0031, 0.00091). The cap stays an unexplained count under D.
 - **R3 (second pairing):** B3 held: tr_w = w*tr_{z2} + (1-w)*tr_{z3} is normalised and positive for 0<=w<=1, with singlet weight (1-w)*s_A. It adds a free parameter w that nothing in the corpus fixes; choosing it to match a measurement would be a fit, so R3 is not usable until w is derived. A first harness bug (B2 label inverted) was fixed before the reported run.
+
+## Update 2026-12-19 (later): Habiro's colour-k trace is the D trace, not the z_3 trace
+Preregistration `PREREGISTRATION_HABIRO.md`, probe `habiro_vs_z3_probe.py`, output `probe_habiro.out.txt`. Exact, scope (a), Conditional only.
+On H_3(q) with explicit 2-dimensional (2,1) matrices (braid relation asserted), G = (s0 s1^-1)^3 (writhe 0):
+**J_1(G) = [2]^3 * tr_{z_D}(G) exactly** (H1 held; both 8.1197844141611463...), while [2]^3 tr_{z_3}(G) = 8.1176198133... differs (H2, H3 held).
+So the nucleon "colour-k" trace of PR 15731 is the Jones (sl_2) coloured trace, i.e. the D-family trace with k an sl_2 representation label.
+It does not test the sl_3 trace and gives the QCD colour singlet no weight. The word "colour" in that block names a label of the D trace, not the
+rank-3 colour channel of N34. Consequence for R1: the Habiro result neither supports nor refutes z_3; the z_3 singlet weight still has no
+independent check. The k=1 case is checked only on 3 strands (H_3); k>1 not tested against z_N.
