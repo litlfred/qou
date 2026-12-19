@@ -186,7 +186,10 @@ def run(N, L, rates=(Fr(1), Fr(2))):
 if __name__ == "__main__":
     N = int(sys.argv[sys.argv.index("--N") + 1]) if "--N" in sys.argv else 8
     L = int(sys.argv[sys.argv.index("--L") + 1]) if "--L" in sys.argv else 3
-    E2, E3, n2, e3 = run(N, L)
+    rates = (Fr(1), Fr(2))
+    if "--rates" in sys.argv:
+        rates = tuple(Fr(x) for x in sys.argv[sys.argv.index("--rates") + 1].split(","))
+    E2, E3, n2, e3 = run(N, L, rates)
     print("E2 truncated", mpm.nstr(sum(E2.values()), 15), "by l", [mpm.nstr(E2[l], 6) for l in E2])
     print("E3 truncated", e3.str(15), "norm", n2.str(10))
     for Lam, c in enumerate(run.cum):

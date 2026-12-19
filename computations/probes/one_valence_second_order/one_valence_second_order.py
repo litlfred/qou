@@ -274,7 +274,9 @@ class System:
                     if not hit:
                         continue
                     for p in range(Ca.cols):
-                        if Fv[p] != 0:
+                        # |F| below 1e-50 is a structural zero left as rounding noise
+                        # (e.g. 3s -> 3p over a closed core); its term is < 1e-90
+                        if abs(Fv[p]) > mpm.mpf(10) ** -50:
                             den = self.eps[oi] - ea[p]
                             assert abs(den) > mpm.mpf(10) ** -30, "degenerate single"
                             singles += Fv[p] ** 2 / den
