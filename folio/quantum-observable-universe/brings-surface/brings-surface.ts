@@ -182,11 +182,6 @@ export default chapter({
         "torus-knot-generators",
         "torus-knot-generators-table-data",
         "torus-knot-generators-proof",
-        "photon-response-determines-q",
-        "photon-response-hears-chirality",
-        "photon-structure-ladder",
-        "photon-filtration-depth-bounds",
-        "photon-stopping-depth-upper-bound",
       ],
     }),
     section({
@@ -194,7 +189,6 @@ export default chapter({
       label: "sec:bring-harmonics-sunset-orbifolds",
       blocks: [
         "bring-harmonics-sunset-orbifolds-intro",
-        "bar-involution-geometric-kac-sunada",
         "bring-isospectrality-question",
         "bring-harmonic-types",
         "bring-harmonic-types-proof",
