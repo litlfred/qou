@@ -145,3 +145,40 @@ and Σ_k (2 − G(kε))/k = Σ_k (2e^{−4kε} − 8kε e^{−4kε})/k = −2 ln
 **ln k₀(1S) = 2 + 4 ln 2 + Σ_{k≥1} (2/k − I_k).**
 
 The constant read off numerically is reproduced exactly. Status: derived (an analytic argument with the error bounds sketched above), checked to 32 digits against the independent so(4,2) route. It is not formalised. A Lean proof would need the uniform convergence on [ε, 1] and the remainder bound. The 2 comes from the boundary weight 8t e^{−4t}, and 4 ln 2 = 2 ln 4 comes from the scale 4ky of (1−y)^{2k}/(1+y)^{2k} ≈ e^{−4ky}.
+
+## The same series for every nS (derived constant; checked n = 1..4)
+
+For the state nS with N = n, the same steps give
+
+    N·(ln k₀(NS) + 2 ln N) = 4N ln 2 + r_N + Σ_{k≥1} (2N/k − I_k^{(N)}),
+
+where I_k^{(N)} is the y-integral of the k-th coefficient of Q(x, y) in powers of x
+(principal value at y = k/N for k < N). The constant r_N is rational and derived, not fitted:
+
+    r_N = −2Nγ + ½ ∫₀^∞ ln v · ρ_N(v) dv − 4N ln 2,
+
+where ρ_N is the inverse Laplace transform of the small-y limit lim_{y→0} Q(e^{−σy}, y)/y².
+That limit is a rational function of σ (N = 1: 4σ²/(σ+4)²; N = 2: 8σ²(σ²+8)/(σ+4)⁴), so the
+γ and ln 2 parts cancel and r_N is computed exactly by sympy.
+
+| N | r_N (exact) | numeric check of the series vs the corrected so(4,2) value |
+|---|---|---|
+| 1 | 2 | 0 |
+| 2 | 7 | −2.1e-22 |
+| 3 | 13 | 4.2e-22 |
+| 4 | 59/3 | 19.6666666666666661 (the 5e-16 gap is the old, cut-off 4S value) |
+| 5 | 161/6 | not run |
+| 6 | 172/5 | not run |
+
+**Preregistration outcome.** Before the n = 4 run I preregistered a quadratic fitted to
+r_1..r_3, which predicted r_4 = 20. That guess is **refuted**. The derived formula above,
+recorded before the n = 4 run, predicted 59/3 and **held**. Corrected 4S value at 30 digits:
+ln k₀(4S) = 2.74981184045405742214077976487 (φ cutoff fixed).
+
+**What this shows.** For every nS, ln k₀ is a γ-shaped convergent series of classical periods
+(rationals and logs of rationals) plus a rational constant. Whether the sum is itself a period
+(or an exponential period, like γ) is open. The analytic steps (change of variables, the
+exchange of sum and integral, the remainder bound) are not in Lean; the algebraic substitution
+and division steps are (QOU/Observations/BetheLogSeries.lean).
+
+Probe: `computations/probes/hydrogen_spectral_algebra/bethe_log_series_nS_probe.py`.
