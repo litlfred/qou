@@ -8,7 +8,7 @@ priority: normal
 tags:
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-19T04:30:00Z
+updated_at: 2026-12-19T05:20:00Z
 parent: qou-j79y
 ---
 
@@ -23,3 +23,14 @@ Category: math: Lean backing gap. Verdict: open; math, goes on theme card L. Che
 ## 2026-12-19 drain (thread "Close Lean backing gaps and formalise gists")
 
 Partly settled on main: the braid-letter eigenvalue item is already proved, by `PhotonPairPolygon.s0_quad` / `s1_quad` (positive letters satisfy sigma^2 = h sigma + 1, i.e. (sigma - q)(sigma + q^-1) = 0) and `p21Letter_inv`. A separate `p21Letter_hecke` lemma was written and dropped: it adds a Matrix-typed theorem, which the matrix-use ratchet blocks, and says nothing beyond s0_quad/s1_quad. Still open: that the block trace is the trace of x^k on the Specht module S^lambda (Gelfand-Tsetlin splitting and the Schur-Weyl identification). Stays todo.
+
+## 2026-12-19 narrowing (thread "Close Lean backing gaps and formalise gists")
+
+The Specht-trace item reduces to ONE cited theorem; everything after it is already in Lean.
+
+1. Cited input (not yet in `library/`): for generic q (q not a root of unity of order ≤ 3A, so H_{3A}(q) is semisimple; Tits deformation, Geck–Pfeiffer ch. 7–9, Dipper–James 1986, Mathas 1999 ch. 3), restricting the Specht module S^λ of H_{3A}(q) to the parabolic subalgebra H_3(q)^{⊗A} decomposes by the iterated Littlewood–Richardson rule, exactly as for S_{3A} ⊃ S_3^A.
+2. For a two-row λ every constituent μ_a ⊆ λ has at most two rows, so at n = 3 only (3) and (2,1) occur, never (1³).
+3. For two-row shapes the iterated LR multiplicity equals the GL_2 / SU(2) coupling count of A spins from {3/2, 1/2} to total J; that count is M(J, r), already proved as `coup_eq_M` in NucleonSpectralVariety.
+4. Then tr_{S^λ}(x^k) for x in H_3(q)^{⊗A} is the multiplicity-weighted sum of products of factor traces, which is the bean's formula. The eigenvalue half is `PhotonPairPolygon.s0_quad`/`s1_quad`.
+
+Scope caveats: x must lie in the parabolic subalgebra; the statement fails at small roots of unity. Next honest step: ingest Mathas 1999 (or Geck–Pfeiffer) and state step 1 as a cited `class` hypothesis, then prove steps 2–4 over a generic ring. Stays open.

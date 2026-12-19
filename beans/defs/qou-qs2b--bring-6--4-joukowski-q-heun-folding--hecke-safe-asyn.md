@@ -7,7 +7,7 @@ type: task
 priority: normal
 parent: qou-spz0
 created_at: 2026-12-08T19:02:38Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T05:20:00Z
 ---
 
 Scrubbed `qspacetime` Block B: formalize `QOU/BringsSurface/BringJoukowskiQHeun.lean` (`P_6(z)^2 = z^6 (W-2)(W+2)(W-W_1)^2(W-W_2)^2` + rank-2 cyclic elimination to Takemura `q`-Heun) and `QOU/Core/AsynchronousEventQuasimetric.lean` (parameterized over any strand-supported `R_N`-algebra `A` with far-commutativity so 3-row Hecke `H_n` baryons survive alongside `TL_n`; genuine weighted-DAG `WithTop Q` path-infimum triangle inequality, chiral asymmetry, and Cauchy-distributor gap); record open `Delta beta_1(H_v)` accessory-holonomy map.
@@ -26,3 +26,8 @@ Additional verified outside literature & Stage-`T0`/`T2` anchors (2026-12-08):
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math: gist formalisation. Verdict: open; math, goes on theme card G. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 narrowing (thread "Close Lean backing gaps and formalise gists")
+
+Already on main in `QOU/Spacetime/OpenInterfaceClosures.lean` (T2, sorry-free): `bring_joukowski_bar_folding` (2 + 4 → 4 bar-quotient folding) and `takemura_q_heun_accessory_shift_and_bijection`, which gives the kite-head accessory shift Δβ₁(c₁, c₂) = −(q + q⁻¹)(c₁ + c₂), invertible when q + q⁻¹ is a unit. So the "open Δβ₁(H_v) accessory-holonomy map" is settled for the (2,1) kite head.
+Still open: (a) the explicit factorisation P_6(z)² = z⁶(W−2)(W+2)(W−W₁)²(W−W₂)² and the rank-2 cyclic elimination to Takemura form; (b) `AsynchronousEventQuasimetric` (no file on main). The gist text was not fetchable from here (gist API is outside the session's repo scope), so (a) needs W₁, W₂ from the gist before it can be stated.
