@@ -106,3 +106,6 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+## 2026-12-19 re-measure (thread "Move mass producer to mpf end to end")
+Scan over computations/**/*.witness.json carrying q0Anchor whose producer (scriptFile/producer) uses json.dump/write_text and none of WitnessBuilder, stamp_staleness_metadata, atomic_write_json, q0_stamped, .save(): 48. Of those 43 already write q0Anchor in their own source (hand-rolled stamp in the payload), so their pin is produced, not backfilled. Genuinely unstamped producers: 5 witnesses / 4 producers: probes/aomega_m3_pretzel_stokes_x_exact_probe.py (2 witnesses, --write argv path), probes/beta_residual_shell_locus/mirror_probe.py and probes/pairing_strand_scale/count_probe.py (write mirror_result.json / count.witness.json in cwd, not the committed edge_link_closure/ witness names), probes/alpha_placement_disjoint_tets/joint_probe.py (writes joint.json, committed witness is boost_tiering_gap_uses/boost-tiering-joint). For those three the committed witness path is not what the producer writes, so a one-call stamp would not keep that pin alive without also fixing the output path. No change made.
