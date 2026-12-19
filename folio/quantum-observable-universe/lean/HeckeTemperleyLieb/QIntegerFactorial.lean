@@ -1,4 +1,5 @@
-import Mathlib.Algebra.GeomSum
+import Mathlib.Algebra.Group.NatPowAssoc
+import Mathlib.Algebra.Order.Field.GeomSum
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic
 import HeckeTemperleyLieb.QIntegerCanonical

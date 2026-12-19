@@ -1,5 +1,6 @@
 import Mathlib.Tactic
-import Mathlib.Algebra.GeomSum
+import Mathlib.Algebra.Group.NatPowAssoc
+import Mathlib.Algebra.Order.Field.GeomSum
 
 /-!
 # QOU.Common.BalancedQuantumTwist — the balanced/unbalanced quantum-integer twist
