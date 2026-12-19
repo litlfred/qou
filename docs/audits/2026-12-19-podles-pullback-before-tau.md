@@ -288,6 +288,34 @@ with `B* < A < B`. Each rule then lowers its word, and the irreducible words are
   * In §3c's highest-weight labelling this reads `V_{2l}`: even highest weight, multiplicity one.
   * Falsifier: an overlap that does not resolve, or a weight count that differs.
 
+**Result of the preregistered run: P5 FALSIFIED as oriented.** The probe is
+[`computations/podles/podles_pbw_multiplicity_probe.py`](../../computations/podles/podles_pbw_multiplicity_probe.py).
+
+* Three of the five overlaps resolve: `BAB*`, `B*BB*` and `BB*B`.
+* `AB*B` and `B*BA` do not. Both leave the same nonzero difference:
+  `p·B*AB − c·A + A³ − A² = 0` in the algebra. The word `B*AB` contains none of the four
+  left-hand sides, so it is irreducible.
+* P6 then fails from degree 3 on: 17 irreducible words against the 16 predicted.
+
+This is a defect in the chosen reduction system, not in the algebra. With `A` in the middle of the
+order, the two q-commutations push `A` in opposite directions, so `B*AB` is never rewritten. The
+algebra itself is unaffected.
+
+**Scope (a).** This orientation, with these four rules, is not a complete rewriting system over
+`ℤ[p, c]`. That does not exclude a complete system over `ℤ[p, c]`. For example, the missing
+relation can be oriented as `A³ → A² − c·A + p·B*AB`, which has no inverse, but it gives a different
+basis.
+
+**P5′, preregistered 2026-12-19 17:30Z, before the rerun.**
+
+* Put `A` first: the normal words are `AⁱBʲ` and `AⁱB*ᵏ`.
+* Orient `BA → p·AB`, `B*A → p⁻¹·AB*`, `B*B → A − A² + c` and `BB* → p·A − p²·A² + c`, over the
+  Laurent ring `ℤ[p, p⁻¹, c]`. A Laurent ring is still a ring, with no fractions, as for `ℤ[q, q⁻¹]`
+  elsewhere in the corpus.
+* Order words by length, then lexicographically with `A < B < B*`.
+* The overlaps are `BB*A`, `B*BA`, `BB*B` and `B*BB*`. All four are predicted to resolve, and P6's
+  counts `n − |m| + 1` to hold.
+
 **Scope.** This is the algebra side. The step "character determines the module" is cited, as is
 semisimplicity at generic `q`. P5 is checked by exact symbolic computation over `ℤ[p, c]`. The
 weight count in P6 is elementary, and is put in Lean if that is cheap.
