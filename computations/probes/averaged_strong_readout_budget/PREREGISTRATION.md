@@ -170,3 +170,23 @@ CV(k_bulk) and CV(k_total). Otherwise it is NOT SUPPORTED, and the failing condi
 Reported alongside, not part of the verdict: CV(dB / A^(2/3)) as the classical surface-shape reference,
 and the Pearson correlation of sigma with the signed relative error. Scope: a scope-(a) test of this one
 surface definition; a fail does not exclude boundary effects under another definition.
+
+## Addendum 7 (2026-12-19, before running): does the heavy-side overshoot follow the Coulomb shape?
+
+Question: after Addendum 6, the missing energy dB = B_AME - B is roughly flat for A = 40 to 200 and then
+turns negative (over-binding), reaching -62 MeV at A = 290. One reading: the model's Coulomb term
+E_C = coulomb_energy_mev(Z, A), which has the Z^2/A^(1/3) shape, is too weak at large Z. This tests that
+reading; nothing is wired, and any slope printed is a diagnostic only.
+
+Sample: the 14 nuclides with A 151 to 300 from Addendum 3. Two arms: G (swap ground state, B_gs from
+ground-state-readout.witness.json) and IP (best known, B_best from
+ground-state-exact-maximum-rescore.witness.json).
+
+Test, per arm, with Pearson correlations over the 14:
+- r_C = r(dB, E_C); controls r_A = r(dB, A), r_S = r(dB, A^(2/3)), r_sh = r(dB, shell), where
+  shell = B - (S - E_C) is the model's own shell contribution.
+- SUPPORTED iff r_C <= -0.9 AND |r_C| exceeds each of |r_A|, |r_S| and |r_sh| by at least 0.02.
+  Otherwise NOT SUPPORTED, with the failing parts named.
+Reported alongside: the least-squares slope of dB on E_C, read as the fractional Coulomb change that
+would absorb the trend (diagnostic only; not a fit to wire). Scope (a): a fail rejects this one shape,
+not a Coulomb contribution in general; a pass is a correlation, not a derivation.
