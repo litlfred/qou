@@ -62,3 +62,35 @@ Notes:
 | `probes/isospin-twist-writhe-scaling.witness.json` | `probes/isospin_twist_writhe_scaling_probe.py` | exit 1 |
 | `probes/isospin-weight-multiplicity.witness.json` | `probes/isospin_weight_multiplicity_probe.py` | exit 1 |
 | `qbeta/qbeta-extensivity-is-the-failure.witness.json` | `qbeta/qbeta_extensivity_is_the_failure_probe.py` | exit 1 |
+
+## Bisect results 2026-12-19 (thread "Drain witness and exact-arithmetic hygiene beans", PR 15771)
+
+Method: swap each producer's upstream witnesses (or imported modules) to the version at each commit that changed them, re-run the current producer, and record the moving value.
+
+### Value moves: every one is a deliberate upstream change whose downstream witness was never regenerated
+
+| witness | moved by | what |
+|---|---|---|
+| probe-full-theta-binding | bfc4dc41b4 + 8e52020e64 (qou-k54t, 2026-09-07) | D/T/3He chi regenerated on the Borromean word: global_scale 57.17 -> 512.7; then 4He: -> 289.80 |
+| probe-theta-carry-binding | same two commits | global scale 1695.6 -> 289.16; worst err 100% -> 260.6% |
+| option-e-kl-betti-contributive-deuteron | bfc4dc41b4 (qou-k54t) | chi 2.1553 -> -0.3383 (sign change); NOT b23b96cdfe as first noted |
+| option-e-v8-hecke-involution-isospin-mirror | bfc4dc41b4 (qou-k54t) | best_mirror_err -75.48 -> -36.80. Witness computedAt is 2026-08-23; 9af2885785 only re-routed AME fields |
+| ocneanu-12-em-correction-candidate | 2271edfdc8 (qou-rbdi alpha truncation fix) | rel gap 0.008029251771 -> 0.008029251656. REGENERATED in 6ef4d277d0 (precision fix, dps 50 -> 70) |
+| probes/beta-stability-line | c5ab039403 (12-02), 7462baabbb (12-05), ec9ff86bc1 (12-11) | beta_plus_side 662 -> 574 -> 398 -> 411 /1231 (0.538 -> 0.334): production mass-table changes |
+| probes/ring-mass-alpha-beta | 3d48ea3c73 (owner card 2026-12-04, Coulomb cell c = q0^2) | B_4He_ruled_em 6.7426 -> 6.9048; old - new EM = 0.861467/0.699213 = 1.23205 = q0^2; alpha_stable_side 16 -> 23 /1255 |
+| gg-binding-mass-chart | ruled E0 base change (already noted) | E0 4.227 -> 4.545 |
+
+On the current Borromean word, probe-full-theta-binding's |dtheta.im| component lands D +11.9%, T -2.9%, 3He +5.4% with one fitted scale, and 4He -99.7%. A fitted scale, not a derivation.
+
+### Failing producers
+
+| producer | cause | status |
+|---|---|---|
+| extensive_counter_family_probe | local import shadowed module import (UnboundLocalError) | FIXED 640a5061d1, also dps 40 -> 70 |
+| coulomb_cell_radius_routes_probe | R5 check multiplied the mirror ratio by q0^2, but the mirror producer already uses cell="q0sq" | FIXED c62618ce75, no value moves |
+| composite_beta_sign_decomposition, isospin_twist_term | preregistered pins of production numbers; first fail at 4a80f90144 (12-02, 3D tetrahedral binding) | owner call: re-pin or retire |
+| isospin_weight_multiplicity, isospin_twist_writhe_scaling | same; first fail at 7462baabbb (12-05, R-b bond budget) | owner call |
+| qbeta_extensivity_is_the_failure_probe | upstream qbeta-interface-w-deciding-test re-run in 90d999716f (qou-bmz8); spread now 1.24 | owner call |
+| c_knot_cancellation_conditioning_probe | assertion kappa(4He) < 0.01 was already false when the witness was committed (kappa = 0.788) | headline claim false on current data; owner call |
+
+Not regenerated (other arcs): the qou-k54t downstream four, beta-stability-line, ring-mass-alpha-beta.
