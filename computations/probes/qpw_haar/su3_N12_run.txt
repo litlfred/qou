@@ -48,3 +48,19 @@ resumed rank 4835 skip 3500
 x 3600 deg 11 rank 5027 / 6842 51s
 x 3800 deg 11 rank 5027 / 6842 206s
 x 4000 deg 11 rank 5148 / 6842 313s
+P8 Delta(D)=D(x)D: True
+monomials 293930
+loaded ideal ckpt
+ideal pivots 48620
+weight-0 unknowns 6842
+resumed rank 5148 skip 4000
+x 4200 deg 11 rank 5148 / 6842 178s
+x 4400 deg 11 rank 5148 / 6842 295s
+x 4600 deg 12 rank 5396 / 6842 328s
+x 4800 deg 12 rank 5824 / 6842 424s
+P8 Delta(D)=D(x)D: True
+monomials 293930
+loaded ideal ckpt
+ideal pivots 48620
+weight-0 unknowns 6842
+resumed rank 5235 skip 4500

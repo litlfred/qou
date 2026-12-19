@@ -54,3 +54,16 @@ weight-0 unknowns 9351
 resumed rank 5796 skip 4800
 x 5000 deg 8 rank 6909 / 9351 194s
 x 5200 deg 8 rank 7476 / 9351 361s
+P8 Delta(D)=D(x)D: True
+monomials 735471
+loaded ideal ckpt
+ideal pivots 4845
+weight-0 unknowns 9351
+resumed rank 7476 skip 5200
+x 5400 deg 8 rank 7476 / 9351 357s
+P8 Delta(D)=D(x)D: True
+monomials 735471
+loaded ideal ckpt
+ideal pivots 4845
+weight-0 unknowns 9351
+resumed rank 7476 skip 5400
