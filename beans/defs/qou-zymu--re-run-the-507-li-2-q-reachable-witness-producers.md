@@ -69,3 +69,15 @@ Was in-progress with no bean update since 2026-08-23 and no main commit naming i
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 sweep (thread "Re-home orphan beans")
+
+Measured on origin/main of 2026-12-19, in a throwaway worktree with `li_2_q` instrumented to log every call (instrumentation not committed).
+
+- Population: witnesses whose `computedAt` predates the fix (2026-08-23T13:03) and whose producer transitively imports `_li_2_q_util`. That is **109 witnesses from 108 producers**. The rest of the original 507 were regenerated after the fix. The 32 witnesses of direct `li_2_q` callers are all post-fix.
+- Each producer was re-run with a 300 s budget; its payload was diffed against the committed witness with volatile keys stripped.
+- **Result: 0 runtime calls to `li_2_q` in all 99 runs that finished or failed.** Of those, 19 producers exited non-zero, but the trace logs any call made before the failure, so the 0 holds for them too. The import reaches `_li_2_q_util`, yet no run calls `li_2_q`. So the max_k truncation cannot have reached any of these 99 witnesses. None needs a re-run for this bean.
+- 61 of them still move real payload fields on re-run. That drift comes from other causes, not `li_2_q`, and is out of scope here. The list is in the harness log.
+- **Still open: 10 producers timed out at 300 s,** so for them the 0 is not established:
+  delta_lambda_imme_quartet, delta_lambda_imme_triplet, deltalambda/helium4_mu4_cluster_moment_probe, gs_filtration_binding_components, habiro/habiro_witness_convention_adjudication_probe, orbit_trace_identity_proof, probe_4c_li6_large_d_scan, probe_4f_h3_sigma_avg_asymmetry, probes/bn_minus_bp_brane_tower_parity_probe, probes/gram_qtrace_hutchinson_probe.
+  The bean stays open for these 10.
