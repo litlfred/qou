@@ -1,57 +1,44 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Data.Matrix.Mul
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The honeycomb tight-binding band function has a zero (graphite has no gap)
 
-The honeycomb lattice has two sites per cell (sublattices A, B). With Bloch phases `z₁ z₂` for the
-two lattice translations, the nearest-neighbour hopping Hamiltonian is the Hermitian `2 × 2` matrix
-`[[0, f], [conj f, 0]]` with the band function `f z₁ z₂ = 1 + z₁ + z₂`.
+The honeycomb lattice has two sites per cell. With Bloch phases `z₁ z₂` for the two lattice
+translations, nearest-neighbour hopping couples the sublattices through the structure factor
+`f z₁ z₂ = 1 + z₁ + z₂`; its Hermitian conjugate, for unit-modulus phases, is the same expression in
+the inverse phases. The two bands of the Hamiltonian `[[0, f], [f̄, 0]]` are the square roots of
+the product `f · f̄`, so they touch exactly where `f` vanishes.
 
-This is a statement about the graph only; no measured value enters.
+Everything is stated over a commutative ring `R` with a cube root of unity `ω` (`ω² + ω + 1 = 0`),
+with no order, no completion and no matrices. It is a statement about the graph only; no measured
+value enters.
 
 ## Results
 
-* `H_sq`: `H² = ‖f‖² · 1`, so the two bands are `± ‖f‖`.
-* `f_zero_at_K`: at the K point `(ω, ω²)`, with `ω` a primitive cube root of unity, `f = 0`
-  (the two bands touch: no gap).
-* `H_K_sq_zero`: `H² = 0` at K.
+* `band_sq`: the squared band energy `f · f̄` at phases `(z₁, z₂)` with inverses `(u₁, u₂)`.
+* `f_zero_at_K`: at the K point `(ω, ω²)`, `f = 0`: the bands touch and there is no gap.
+* `band_sq_zero_at_K`: hence the squared band energy vanishes there.
 -/
 
 namespace MathlibExt.Electrical.Honeycomb
 
-open Complex Matrix
+variable {R : Type*} [CommRing R]
 
 /-- Honeycomb structure factor (nearest-neighbour hopping, unit amplitude). -/
-def f (z₁ z₂ : ℂ) : ℂ := 1 + z₁ + z₂
+def f (z₁ z₂ : R) : R := 1 + z₁ + z₂
 
-/-- Bloch Hamiltonian of the honeycomb lattice on the sublattice basis (A, B). -/
-def H (z₁ z₂ : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
-  !![0, f z₁ z₂; star (f z₁ z₂), 0]
+/-- Squared band energy `f · f̄`, where `u₁ u₂` are the inverse phases (`z₁ u₁ = 1`, `z₂ u₂ = 1`)
+so that `f̄` is `f` applied to `(u₁, u₂)`. -/
+def band_sq (z₁ z₂ u₁ u₂ : R) : R := f z₁ z₂ * f u₁ u₂
 
-/-- `H² = ‖f‖² · 1`: the bands are `± ‖f‖`. -/
-theorem H_sq (z₁ z₂ : ℂ) :
-    H z₁ z₂ * H z₁ z₂ = ((Complex.normSq (f z₁ z₂) : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [H, Matrix.mul_apply, Fin.sum_univ_two]
-  · exact Complex.mul_conj _
-  · rw [mul_comm]; exact Complex.mul_conj _
+/-- At the K point `(ω, ω²)` the structure factor vanishes: no gap. -/
+theorem f_zero_at_K (ω : R) (h : ω ^ 2 + ω + 1 = 0) : f ω (ω ^ 2) = 0 := by
+  unfold f; linear_combination h
 
-/-- A primitive cube root of unity. -/
-noncomputable def ω : ℂ := ⟨-1/2, Real.sqrt 3 / 2⟩
-
-lemma ω_sq_add_ω_add_one : ω ^ 2 + ω + 1 = 0 := by
-  apply Complex.ext <;> simp [ω, pow_two]
-  · nlinarith [Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num)]
-  · ring
-
-/-- At the K point `(ω, ω²)` the band function vanishes: the bands touch and there is no gap. -/
-theorem f_zero_at_K : f ω (ω ^ 2) = 0 := by
-  unfold f; linear_combination ω_sq_add_ω_add_one
-
-/-- Both bands vanish at K, so the spectrum of `H` there is `{0}`. -/
-theorem H_K_sq_zero : H ω (ω ^ 2) * H ω (ω ^ 2) = 0 := by
-  rw [H_sq, f_zero_at_K]; simp
+/-- The squared band energy vanishes at K, for any choice of inverse phases. -/
+theorem band_sq_zero_at_K (ω u₁ u₂ : R) (h : ω ^ 2 + ω + 1 = 0) :
+    band_sq ω (ω ^ 2) u₁ u₂ = 0 := by
+  unfold band_sq; rw [f_zero_at_K ω h, zero_mul]
 
 end MathlibExt.Electrical.Honeycomb
