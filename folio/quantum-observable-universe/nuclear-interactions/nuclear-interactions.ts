@@ -546,6 +546,7 @@ export default chapter({
         "x5-bring-prym-jacobian",
         "u1-phase-tube",
         "branch-phase-mass-tower-witness",
+        "commutative-crossing-energy-table2-data",
         "weight-identification-consequences",
         "e-minus-one",
         "geom-universality",
