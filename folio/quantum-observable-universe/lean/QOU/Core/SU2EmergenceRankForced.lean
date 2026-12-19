@@ -66,6 +66,7 @@ realisation is assumed"; it does not close it.
 import QOU.StandardModel.su2_emergence_volume_determinant
 import BraidKnotOctonion.VolumeConstraintForcesFibreTwo
 import QOU.BraidsAndKnots.WeakDoubletRankNaturality
+import QOU.BraidsAndKnots.FibreRankGrowth
 
 namespace QOU
 
@@ -163,5 +164,18 @@ theorem su2_emergence_of_rankNaturality
     N = 2 ∧ ∀ g ∈ G, g ∈ Matrix.specialUnitaryGroup (Fin N) ℂ :=
   ⟨QOU.BraidsAndKnots.WeakDoublet.RankNaturality.dim_eq_two (s := s) (n := N) inferInstance,
    fun g hg => mem_specialUnitary_of_unitary_of_det_one g (h_dag g hg) (h_det g hg)⟩
+
+/-- `thm:su2-emergence` on named choice N46 (`conj:fibre-polynomial-growth`): the
+carrier `FibrePolynomialGrowth N d` is an instance argument, so the theorem is
+conditional on N46 in its type. Polynomial growth forces `N = 2`
+(`FibrePolynomialGrowth.eq_two`), and a unitary determinant-one subgroup lies in
+`SU(N)`. Owner card 2026-12-19 ("Yes, add the carrier class"). -/
+theorem su2_emergence_of_fibrePolynomialGrowth
+    {N : ℕ} {d : ℕ → ℤ} [hN : QOU.BraidsAndKnots.FibreRankGrowth.FibrePolynomialGrowth N d]
+    (G : Set (Matrix (Fin N) (Fin N) ℂ))
+    (h_dag : ∀ g ∈ G, g * star g = 1)
+    (h_det : ∀ g ∈ G, g.det = 1) :
+    N = 2 ∧ ∀ g ∈ G, g ∈ Matrix.specialUnitaryGroup (Fin N) ℂ :=
+  ⟨hN.eq_two, fun g hg => mem_specialUnitary_of_unitary_of_det_one g (h_dag g hg) (h_det g hg)⟩
 
 end QOU
