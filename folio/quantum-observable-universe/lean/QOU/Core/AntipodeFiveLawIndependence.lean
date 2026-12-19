@@ -1,5 +1,5 @@
 import QOU.Core.Z2Witness
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.RingTheory.OrzechProperty
 
 /-!
 # Which of the five antipode laws are independent? (bean `qou-k4zx`, point 1)
@@ -28,10 +28,10 @@ with the remaining (non-antipode) laws of the structure.
   `λ` and `ε` are separate fields tied by no law, so a model with `λ ≠ ε`
   separates their invariance.
 
-* **Law 3 has no countermodel over a field.**  `unit_of_antiMul_of_invariant`:
-  in a finite-dimensional algebra over a field, an anti-multiplicative `S` that
-  preserves a non-degenerate form `φ` (in the sense `φ(b a) = 0 ∀ b ⇒ a = 0`) is
-  bijective and fixes `1`.  The snake identities make `λ` such a form, so laws
+* **Law 3 has no countermodel among finite modules.**
+  `unit_of_antiMul_of_invariant`: in an algebra over a commutative ring that is
+  finite as a module, an anti-multiplicative `S` that preserves a form `φ` with a
+  copairing is bijective and fixes `1`.  The snake identities make `λ` such a form, so laws
   1 and 5 together already force law 3; with `φ = ε` (non-degenerate because
   `ε` is the counit of a Frobenius coalgebra) laws 1 and 4 force it too.
 
@@ -42,10 +42,11 @@ law 2 (uniqueness of the copairing of `ε`), and by duality laws 2 and 3 force
 laws 1 and 4.  Those three derivations are **not** formalised here; they are
 tracked in bean `qou-k4zx`.
 
-**Scope.**  The derivations use finite-dimensionality over a field (an
-injective endomorphism is bijective).  In a general braided rigid category that
-step can fail, so whether laws 1-4 are independent *categorically* is not
-settled by this file: no countermodel is known, and none is claimed.
+**Scope.**  The derivations use a finiteness step (a surjective endomorphism of
+a finite module over a commutative ring is injective).  In a general braided
+rigid category that step has no analogue, so whether laws 1-4 are independent
+*categorically* is not settled by this file: no countermodel is known, and none
+is claimed.
 
 Pure algebra: no empirical value, no analytic input.
 
@@ -260,33 +261,44 @@ theorem formLaw_not_derivable :
 
 end countermodel
 
-/-! ## Law 3 has no countermodel over a field -/
+/-! ## Law 3 has no countermodel among finite modules -/
 
 section unitDerivation
 
-variable {k : Type*} [Field k] {A : Type*} [Ring A] [Algebra k A] [FiniteDimensional k A]
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] [Module.Finite R A]
 
 /-- **An anti-multiplicative map preserving a non-degenerate form is bijective
-    and fixes `1`.**  Over a finite-dimensional algebra over a field.
+    and fixes `1`.**  Over a commutative ring, for an algebra that is finite as a
+    module.  Non-degeneracy is given as a copairing `(u, v)`:
+    `z = Σᵢ φ(z uᵢ) vᵢ` for every `z`, which is what the snake identities say
+    elementwise.
 
-    Injective: if `S a = 0` then `φ(b a) = φ(S(b a)) = φ(S a · S b) = 0` for
-    every `b`, so `a = 0`.  Bijective by finite dimension.  Then
-    `S y = S(y · 1) = S 1 · S y` for all `y`, and surjectivity gives
-    `z = S 1 · z` for every `z`; at `z = 1` this is `S 1 = 1`.
+    Left inverse: `φ(z uᵢ) = φ(S(z uᵢ)) = φ(S uᵢ · S z)`, so
+    `L w = Σᵢ φ(S uᵢ · w) vᵢ` satisfies `L (S z) = z`.  Then `L` is surjective,
+    hence injective (Orzech property of finite modules over a commutative
+    ring), so `S` is surjective.  Finally `S y = S(y · 1) = S 1 · S y` for all
+    `y`, and surjectivity gives `S 1 = 1`.
 
     Applied with `φ = λ` this derives law 3 from laws 1 and 5; with `φ = ε`, from
     laws 1 and 4. -/
-theorem unit_of_antiMul_of_invariant (S : A →ₗ[k] A) (φ : A →ₗ[k] k)
-    (hnd : ∀ a : A, (∀ b : A, φ (b * a) = 0) → a = 0)
+theorem unit_of_antiMul_of_invariant (S : A →ₗ[R] A) (φ : A →ₗ[R] R)
+    {n : ℕ} (u v : Fin n → A) (hcop : ∀ z : A, z = ∑ i, φ (z * u i) • v i)
     (hS : ∀ a b : A, S (a * b) = S b * S a) (hφ : ∀ a : A, φ (S a) = φ a) :
     Function.Bijective S ∧ S 1 = 1 := by
-  have hinj : Function.Injective S := by
-    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-    intro a ha
-    apply hnd
-    intro b
-    rw [← hφ, hS, ha, zero_mul, map_zero]
-  have hsurj : Function.Surjective S := LinearMap.injective_iff_surjective.mp hinj
+  let L : A →ₗ[R] A := ∑ i, (LinearMap.toSpanSingleton R A (v i)) ∘ₗ
+    (φ ∘ₗ LinearMap.mulLeft R (S (u i)))
+  have hL : ∀ z, L (S z) = z := by
+    intro z
+    conv_rhs => rw [hcop z]
+    simp only [L, LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.coe_comp,
+      Function.comp_apply, LinearMap.mulLeft_apply, LinearMap.toSpanSingleton_apply]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← hS, hφ]
+  have hLsurj : Function.Surjective L := fun z => ⟨S z, hL z⟩
+  have hLinj : Function.Injective L :=
+    OrzechProperty.injective_of_surjective_endomorphism L hLsurj
+  have hsurj : Function.Surjective S := fun w => ⟨L w, hLinj (hL (L w))⟩
+  have hinj : Function.Injective S := fun a b h => by rw [← hL a, ← hL b, h]
   refine ⟨⟨hinj, hsurj⟩, ?_⟩
   obtain ⟨y, hy⟩ := hsurj 1
   have h := hS y 1
