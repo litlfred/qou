@@ -2,14 +2,14 @@
 # qou-tcl5
 $schema: bean/1.0.0
 title: 'Spanning theorem: Jones normal forms are a basis of TL_n(δ) over any R; then blocks + Ext¹/HH² vanishing'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - term-completeness
     - lean
 created_at: 2026-11-27T21:05:00Z
-updated_at: 2026-11-29T10:23:23Z
+updated_at: 2026-12-19T13:23:29Z
 parent: qou-tcl0
 ---
 
@@ -53,3 +53,13 @@ of the normal forms for general n.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-19 — claimed (thread "Prove TL normal forms are a basis")
+Step 1-2 (basis over any R) is ALREADY ON MAIN, reached by a different route than this bean planned:
+`HeckeTemperleyLieb/TLRectBridge.lean` proves `linearIndependent_elt`, `normalBasis` and
+`finrank_eq_catalan` (dim TL_{n+1}(δ) = catalan(n+1), any nontrivial commutative ring, any δ), via
+`toEnd` into the planar-matching category and the Orzech surjective-endomorphism argument. The
+"What is NOT proved" note in `TemperleyLiebNormalFormSpanning.lean` is stale; fixing it.
+Step 3 state: `KaroubiTLDecomp` gives T δ N ≅ ⨁ S_s with ballot multiplicities and Hom(S s, S t) = 0,
+`KaroubiTLSemisimple.endJWRectEquiv` gives End(S) ≃ K, both when every [k] is a unit. Remaining:
+the algebra-level Wedderburn iso and Ext¹/HH² vanishing. No overlap with PR 15926 (Hom(1,V^{⊗2k}) count).
