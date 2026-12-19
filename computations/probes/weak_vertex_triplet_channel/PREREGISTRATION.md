@@ -27,3 +27,12 @@ The scored per-state cell is built on `ε_flavour(V³)`, `V = σ₀σ₁⁻¹`, 
   scored word, because inside a trace a letter is not on a single eigenline; the factor's source
   (if any) is outside the word (for example the lepton-current vertex). Scope (a), recorded as is.
 - Near values are not matches; only exact equality counts.
+
+## Addendum 1 (written after the stop, before any rerun)
+The calibration stopped the run, as the stop rule says: the plain Markov trace `tr_M(V³)` at
+`z_D` is NOT `ε_flavour(V³)`. The corpus object is the weight-split functional
+(`QOU.QBeta.FlavourWeightSplit.epsFlavourV3`): `ε = (q⁻¹·tr_{W_n}(V³) − q·tr_{W_p}(V³))/[2]³`
+on the 3-dimensional weight spaces `(2,1)` and `(1,2)` of `V^{⊗3}` (matrices `A₁, A₂, B₁, B₂`
+of `NucleonWeightSpaceTraces.lean`). The rerun uses that functional; calibration must reproduce
+`(q²−1)P/(q⁴(q²+1)³)` exactly or the run stops again. Tests and verdicts are otherwise as above
+(it is still a linear functional, so the Lean reduction applies to it).
