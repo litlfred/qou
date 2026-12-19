@@ -95,16 +95,19 @@ theorem shift_apply_zero (f : ℕ →₀ A) : shift σ f 0 = 0 := by
 
 theorem end_mul_apply (S T : AddMonoid.End (ℕ →₀ A)) (f : ℕ →₀ A) : (S * T) f = S (T f) := rfl
 
+theorem end_add_apply (S T : AddMonoid.End (ℕ →₀ A)) (f : ℕ →₀ A) : (S + T) f = S f + T f :=
+  rfl
+
 theorem lmul_mul (a b : A) : lmul a * lmul b = lmul (a * b) := by
-  refine AddMonoidHom.ext fun f => Finsupp.ext fun m => ?_
+  refine AddMonoid.End.ext (M := ℕ →₀ A) fun f => Finsupp.ext fun m => ?_
   rw [end_mul_apply, lmul_apply, lmul_apply, lmul_apply, mul_assoc]
 
 theorem lmul_one : lmul (1 : A) = 1 := by
-  refine AddMonoidHom.ext fun f => Finsupp.ext fun m => ?_
+  refine AddMonoid.End.ext (M := ℕ →₀ A) fun f => Finsupp.ext fun m => ?_
   rw [lmul_apply, one_mul]; rfl
 
 theorem shift_mul_lmul (b : A) : shift σ * lmul b = lmul (σ b) * shift σ := by
-  refine AddMonoidHom.ext fun f => Finsupp.ext fun m => ?_
+  refine AddMonoid.End.ext (M := ℕ →₀ A) fun f => Finsupp.ext fun m => ?_
   rw [end_mul_apply, end_mul_apply]
   cases m with
   | zero => rw [shift_apply_zero, lmul_apply, shift_apply_zero, mul_zero]
@@ -145,10 +148,10 @@ theorem shift_pow_single (i j : ℕ) (b : A) :
 def lmulHom : A →+ AddMonoid.End (ℕ →₀ A) where
   toFun := lmul
   map_zero' := by
-    refine AddMonoidHom.ext fun f => Finsupp.ext fun m => ?_
+    refine AddMonoid.End.ext (M := ℕ →₀ A) fun f => Finsupp.ext fun m => ?_
     rw [lmul_apply, zero_mul]; rfl
   map_add' a b := by
-    refine AddMonoidHom.ext fun f => Finsupp.ext fun m => ?_
+    refine AddMonoid.End.ext (M := ℕ →₀ A) fun f => Finsupp.ext fun m => ?_
     rw [lmul_apply, add_mul]; rfl
 
 /-- The operator `Φ c = ∑ L_{cᵢ} Yⁱ` of a coefficient sequence `c`. -/
@@ -162,15 +165,15 @@ theorem toEnd_single (i : ℕ) (a : A) : toEnd σ (single i a) = lmul a * shift 
 theorem toEnd_apply_e (c : ℕ →₀ A) : toEnd σ c (single 0 1) = c := by
   induction c using Finsupp.induction_linear with
   | zero => rw [map_zero]; rfl
-  | add c d hc hd => rw [map_add, AddMonoidHom.add_apply, hc, hd]
+  | add c d hc hd => rw [map_add, end_add_apply, hc, hd]
   | single i a =>
     rw [toEnd_single, end_mul_apply, shift_pow_single, map_one, lmul_single, mul_one, zero_add]
 
 /-- The product rule `Φ c * Φ d = Φ (Φ c d)`. -/
 theorem toEnd_mul (c d : ℕ →₀ A) : toEnd σ c * toEnd σ d = toEnd σ (toEnd σ c d) := by
   induction c using Finsupp.induction_linear with
-  | zero => rw [map_zero, zero_mul, AddMonoidHom.zero_apply, map_zero]
-  | add c c' hc hc' => rw [map_add, add_mul, hc, hc', AddMonoidHom.add_apply, map_add]
+  | zero => rw [map_zero, zero_mul, AddMonoid.End.zero_apply, map_zero]
+  | add c c' hc hc' => rw [map_add, add_mul, hc, hc', end_add_apply, map_add]
   | single i a =>
     induction d using Finsupp.induction_linear with
     | zero => rw [map_zero, mul_zero, map_zero, map_zero]
@@ -186,7 +189,7 @@ theorem toEnd_single_apply_add (c : ℕ →₀ A) (j : ℕ) (b : A) (m : ℕ) :
   induction c using Finsupp.induction_linear with
   | zero => rw [map_zero, Finsupp.zero_apply, zero_mul]; rfl
   | add c d hc hd =>
-    rw [(toEnd σ).map_add c d, AddMonoidHom.add_apply, Finsupp.add_apply, hc, hd,
+    rw [(toEnd σ).map_add c d, end_add_apply, Finsupp.add_apply, hc, hd,
       Finsupp.add_apply, add_mul]
   | single i a =>
     rw [toEnd_single, end_mul_apply, shift_pow_single, lmul_single, Finsupp.single_apply,
@@ -200,7 +203,7 @@ theorem toEnd_single_apply_lt (c : ℕ →₀ A) (j : ℕ) (b : A) (m : ℕ) (hm
   induction c using Finsupp.induction_linear with
   | zero => rw [map_zero]; rfl
   | add c d hc hd =>
-    rw [(toEnd σ).map_add c d, AddMonoidHom.add_apply, Finsupp.add_apply, hc, hd, add_zero]
+    rw [(toEnd σ).map_add c d, end_add_apply, Finsupp.add_apply, hc, hd, add_zero]
   | single i a =>
     rw [toEnd_single, end_mul_apply, shift_pow_single, lmul_single, Finsupp.single_apply,
       if_neg (by omega)]
