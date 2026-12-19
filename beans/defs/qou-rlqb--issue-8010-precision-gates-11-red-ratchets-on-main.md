@@ -44,3 +44,11 @@ precision-gates.sh on main 1292118838: RED in 4 ratchets (q0-anchor refill 26 NE
 ## 2026-12-19 drain (qou-5vkl thread)
 
 Full `bash scripts/precision-gates.sh` on main (branch 0 behind, deps installed with `pip install mpmath -e tools/qou-substrate -e tools/pyhecke`): EXIT 1, **12 blocking reds** (was 11): q0-anchor flip (0 FLIP, 1 ANCHOR_UNRECOGNISED), q0-anchor refill ratchet (43 NEW), import-time dps, never-raises-dps, module-const precision, raw-float64 (top: probes/cable_cut_rank 30, probes/large-a-trace-network-extension 13, deltalambda/rev-excess-scaling-exponent 11), reference-literal, witness-value copy (65 NEW), witness shape guard (one payload collapsed 3,034 -> 1,942 leaves, a partial write: re-run that producer), mpf json encoder (45 NEW bare json.dump sites, mostly computations/probes/), mixed mpf/f64 serializer, witness scriptFile provenance. Each needs a producer-level fix; not drained in this pass. Audit witnesses reverted with `git checkout -- computations/`.
+
+## 2026-12-19 progress (thread "Drain process and tooling beans", PR 15798)
+
+Full `precision-gates.sh` run after batches 1-4: 12 red down to 3, then 2 of those fixed:
+- mpf json encoder ratchet: kratzer_zf3c now writes via atomic_write_json (827d47cd36), 0 NEW.
+- witness shape guard: red only from the gate run's own audit-witness rewrites; clean tree shows 0 modified, 0 collapsed.
+- Still red: q0-anchor refill ratchet, 1 witness left (lamb_q_continuum q-continuum witness); its producer is slow at q=1.02 and is re-running.
+Ratchets now green: mixed mpf/f64 serializer (22 to 0), reference-literal (0 NEW), witness-value copy (14 to 0), raw-float64 (2 to 0), scriptFile provenance, q0 consistency.
