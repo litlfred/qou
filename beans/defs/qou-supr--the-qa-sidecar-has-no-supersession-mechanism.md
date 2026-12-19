@@ -2,7 +2,7 @@
 # qou-supr
 $schema: bean/1.0.0
 title: 'The QA sidecar has no supersession mechanism: 28 criterion-slots carry two contradictory verdicts on identical source'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - qa-sidecar
 created_at: 2026-08-22T07:30:00Z
-updated_at: 2026-12-19T05:00:00Z
+updated_at: 2026-12-19T03:53:00Z
 parent: qou-5vkl
 ---
 
@@ -203,3 +203,5 @@ Category: process/tooling. Verdict: open; process or tooling. Checked against or
 ## 2026-12-19 drain
 
 2026-12-19 (drain thread): the platform already has a supersession rule, newestFirst in cat-harness-tools pipeline/qa-utils.ts (newest entry wins, tie to earlier position). scripts/qa-duplicate-verdict-check.py now applies it: on main DEFAULT_WINS 0, STALE 47 (4 with no .md), RESOLVED 9, where it used to report 56 contradictions. PR litlfred/qou#15775 (issue #15772). Complete when it merges. Platform doc inconsistency left: schemas/sdlc/block-qa.ts header says 'first entry whose field_hash matches'.
+
+Completed 2026-12-19 03:52Z: PR litlfred/qou#15775 merged.
