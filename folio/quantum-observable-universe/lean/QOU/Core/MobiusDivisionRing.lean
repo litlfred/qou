@@ -27,6 +27,9 @@ For `g : Matrix (Fin 2) (Fin 2) D` put
   to multiply `w` on the left and nothing else; this is why the quaternion formula is an
   action although the quaternions do not commute.
 * `mob_one` — the identity matrix acts trivially.
+* `mob_neg` — `-g` acts as `g`, from `mul_inverse_central_unit`: a central unit scaling
+  numerator and denominator leaves `n d⁻¹` unchanged (scalars act trivially on the
+  projective line).
 * The three generator types: `mob_translation` (`w ↦ w + s`), `mob_matS`
   (`w ↦ -w⁻¹`), `mob_diagonal` (`w ↦ c w c` for `c c' = c' c = 1`).
 * `eq_translation_matS_diagonal_translation`, `eq_diagonal_translation` — over a
@@ -111,11 +114,11 @@ theorem mob_mul (g h : Matrix (Fin 2) (Fin 2) D) {w : D} (hh : IsUnit (den h w))
     Units.val_mul, mul_assoc, ← mul_assoc (↑Q⁻¹ : D), Units.inv_mul, one_mul]
 
 /-- The identity matrix acts as the identity. -/
-theorem mob_one (w : D) : mob (1 : Matrix (Fin 2) (Fin 2) D) w = w := by
+theorem mob_one (w : D) : mob 1 w = w := by
   simp [mob, num, den, Ring.inverse_one]
 
 /-- The denominator of the identity is the unit `1`. -/
-theorem den_one (w : D) : den (1 : Matrix (Fin 2) (Fin 2) D) w = 1 := by
+theorem den_one (w : D) : den 1 w = 1 := by
   simp [den]
 
 /-! ## The generators -/
@@ -155,18 +158,25 @@ theorem mob_diagonal {c c' : D} (h₁ : c * c' = 1) (h₂ : c' * c = 1) (w : D) 
     simpa using this
   simp [mob, num, den, diagonal, hinv]
 
-/-- `Ring.inverse` commutes with negation. -/
-theorem ring_inverse_neg (x : D) : Ring.inverse (-x) = -Ring.inverse x := by
-  by_cases hx : IsUnit x
-  · obtain ⟨u, rfl⟩ := hx
-    rw [← Units.val_neg, Ring.inverse_unit, Ring.inverse_unit, ← Units.val_neg, inv_neg]
-  · have hn : ¬ IsUnit (-x) := fun h => hx (by simpa using h.neg)
-    rw [Ring.inverse_non_unit _ hn, Ring.inverse_non_unit _ hx, neg_zero]
+/-- **A central unit acts trivially on the fraction `n d⁻¹`.** Scaling numerator and
+denominator by the same central unit `u` leaves `n · d⁻¹` unchanged: this is the projective
+line's statement that scalars act trivially, with no matrix in it. -/
+theorem mul_inverse_central_unit (u : Dˣ) (hu : ∀ x : D, (u : D) * x = x * u) (n d : D) :
+    (u * n) * Ring.inverse (u * d) = n * Ring.inverse d := by
+  by_cases hd : IsUnit d
+  · obtain ⟨v, rfl⟩ := hd
+    rw [← Units.val_mul, Ring.inverse_unit, Ring.inverse_unit, _root_.mul_inv_rev,
+      Units.val_mul, ← mul_assoc, mul_assoc (u : D) n, hu (n * _), mul_assoc, Units.mul_inv,
+      mul_one]
+  · have hn : ¬ IsUnit ((u : D) * d) := fun h => hd (by simpa using h)
+    rw [Ring.inverse_non_unit _ hn, Ring.inverse_non_unit _ hd, mul_zero, mul_zero]
 
-/-- **`-g` and `g` give the same linear fractional map.** -/
+/-- **`-g` and `g` give the same linear fractional map**: negating `g` negates numerator
+and denominator, and the central unit `-1` acts trivially (`mul_inverse_central_unit`). -/
 theorem mob_neg (g : Matrix (Fin 2) (Fin 2) D) (w : D) : mob (-g) w = mob g w := by
-  simp only [mob, num, den, Matrix.neg_apply, neg_mul, ← neg_add, ring_inverse_neg,
-    mul_neg, neg_neg]
+  have hn : num (-g) w = ((-1 : Dˣ) : D) * num g w := by simp [num, neg_apply]; abel
+  have hd : den (-g) w = ((-1 : Dˣ) : D) * den g w := by simp [den, neg_apply]; abel
+  rw [mob, mob, hn, hd, mul_inverse_central_unit _ (fun x => by simp)]
 
 end Ring
 
