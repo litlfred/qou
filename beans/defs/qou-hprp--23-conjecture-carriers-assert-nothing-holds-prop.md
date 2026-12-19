@@ -2,13 +2,13 @@
 # qou-hprp
 $schema: bean/1.0.0
 title: '23 conjecture carriers assert nothing — the `holds : Prop` shape'
-status: todo
+status: completed
 type: task
 priority: medium
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T18:10:00Z
-updated_at: 2026-12-19T02:06:49Z
+updated_at: 2026-12-19T02:30:46Z
 parent: qou-5p7n
 ---
 
@@ -394,3 +394,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-19 — re-checked after #14634 (thread "Drain work items on epics")
 Not done. On main 1f81f1bc63 two live opaque fields remain: QOU/FluidDynamics/quantum_peter_weyl.lean:22 `peter_weyl_holds : Prop` (QuantumPeterWeylContext) and QOU/LiftingDescent/antiparticle_crossing_reversal.lean:50 `crossing_reversal_holds : Prop`. The HeckeAlgebra.lean:1180 hit is a removal note. #14634 typed a separate statement (OqSU2PeterWeylFiltration) but did not retire the old carrier.
+
+## 2026-12-19 — completed (thread "Drain work items on epics")
+PR #15743 merged 02:26Z (merge 7e7e364c1) retired the last two live opaque carriers, QuantumPeterWeylContext (quantum_peter_weyl.lean) and AntiparticleCrossingReversalContext (antiparticle_crossing_reversal.lean), with byte copies in fsh-guts retired-lean/2026-12-19-hprp-carriers/. Re-checked on main a2f9b6cd6: every remaining `holds : Prop` hit in folio/ (10 content-sibling files, HeckeAlgebra.lean:1180, and the two retired files) sits inside a `/- … -/` comment that records the fixed carrier. No live opaque `holds : Prop` field remains.
