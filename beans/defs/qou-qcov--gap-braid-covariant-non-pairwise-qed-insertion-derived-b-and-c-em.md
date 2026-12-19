@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-11-20T08:45:45Z
-updated_at: 2026-12-19T15:20:00Z
+updated_at: 2026-12-19T16:20:00Z
 parent: qou-7xl8
 ---
 
@@ -53,3 +53,9 @@ Plan: literature first; then test second-order covariant candidates (charge-weig
 ## 2026-12-19T15:20Z — charge-only route closed at every body order (scope b); branch claude/qcov-charge-diagonal-scalar-2026-12-19 (205c17c7e5)
 The M-coefficient of a covariant O = a·1 + b·M is its (1,2) entry. Every polynomial in Q₁,Q₂,Q₃ (pairwise, Q₁Q₂Q₃, higher) is diagonal, so it is a scalar: b = 0. Lean (ring-level, sorry-free): QOU.BraidsAndKnots.ChargeDiagonalCovariantScalar. Audit: docs/audits/2026-12-19-qcov-charge-diagonal-insertions-are-scalar.md. μ̄(123)·Q₁Q₂Q₃ alone gives b = 0.
 Still open (scope a): b ≠ 0 needs a flavour-moving operator — spin-flavour magnetic term (DGG 1975) needs spin on the strands; the U_q(gl₂) Casimir has b ≠ 0 but is not an EM insertion. c_em still underived. PR awaits owner OK (math PR rule).
+
+## 2026-12-19T16:20Z — PR #16001 (issue #15994); spin route stage 1
+Owner card 15:17:57Z "Open PR, then try spin route". Spin route, exact probe computations/qcov/qcov_spin_route_symmetric_dims_probe.py:
+- Deligne-product braiding A_i⊗A_i on flavour⊗spin: q-symmetric proton weight space dim 2 at q=1, 1 at generic q (only Δ⁺): no proton state in that model.
+- gl₄ Hecke braiding on C⁴: dim 2 generic, but spin (gl₂⊗gl₂ ⊂ gl₄ tensor embedding) is not a U_q symmetry, so no covariant J=1/2 projector separates p from Δ⁺.
+Model choice is with the owner. Bean stays open.
