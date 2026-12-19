@@ -479,7 +479,7 @@ export default chapter({
 
     // ── Non-vanishing of d_q^2 ────────────────────────────────────────
     section({
-      title: "Non-vanishing of $d_q^2$ and jet prolongation",
+      title: "Non-vanishing of $d_q^2$",
       label: "sec:dq-squared",
       blocks: [
         "dq-squared-intro",
@@ -552,7 +552,7 @@ export default chapter({
     // Detangler P2 split (2026-05-23): the 19-block
     // sec:q-special-functions was split into exp+log + dilog.
     section({
-      title: "$q$-Exponential and $q$-logarithm",
+      title: "Jackson $q$-Bessel contiguity",
       label: "sec:q-special-functions-exp-log",
       blocks: [
         "intro-q-special-functions",
