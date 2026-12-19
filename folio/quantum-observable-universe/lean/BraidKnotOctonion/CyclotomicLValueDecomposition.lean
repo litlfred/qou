@@ -3,6 +3,9 @@ import Mathlib.NumberTheory.GaussSum
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.Normed.Ring.Finite
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-!
 # Cyclotomic Cl_n decomposes into Dirichlet L-values (algebraic period-symbol core)
@@ -21,8 +24,11 @@ Dirichlet series as absolutely convergent series, `n ≥ 2`) is the analytic ste
 narrative proof. Section `Analytic` proves it for `K` prime (bean `qou-u7cl`):
 `sum_char_mul_charPolylog` (`Σ_a χ(a) Li_n(ψ(a)) = G(χ, ψ) L(χ⁻¹, n)`), the parity split
 (`sum_char_mul_im_eq_zero_of_even`, `sum_char_mul_re_eq_zero_of_odd`), and the two Clausen
-forms (`sum_char_mul_re_of_even`, `sum_char_mul_im_of_odd`). Not yet formalised: the
-inversion by character orthogonality with the trivial-character term `(K^{1-n} − 1) ζ(n)`.
+forms (`sum_char_mul_re_of_even`, `sum_char_mul_im_of_odd`). For primitive `ψ` it also proves
+the inversion: `sum_charPolylog` (`Σ_a Li_n(ψ(a)) = K^{1-n} ζ(n)`), the trivial-character term
+`sum_one_mul_charPolylog` (`(K^{1-n} − 1) ζ(n)`), character orthogonality
+`charPolylog_eq_sum_characters`, and the explicit formula `charPolylog_eq_zeta_add_gauss`:
+`(K − 1) Li_n(ψ(b)) = (K^{1-n} − 1) ζ(n) + Σ_{χ ≠ 1} χ(b⁻¹) G(χ, ψ) L(χ⁻¹, n)` for each unit `b`.
 `beta_3_from_jonquiere` is only the arithmetic step `(K - 1)(K - 2)/(3K³) = 1/32` at `K = 4`
 of the `β(3)` corollary, with period symbol `pi3 : K` (`0` `Real.pi`); the conditional class
 `LValueDecomposition` records the remaining chain and is not a proof of it.
@@ -203,6 +209,102 @@ theorem sum_char_mul_im_of_odd (χ : MulChar (ZMod K) ℂ) (hχ : χ (-1) = -1)
     intro a; conv_lhs => rw [← Complex.re_add_im (charPolylog ψ n a)]
     ring
   simp_rw [this, Finset.sum_add_distrib, ← Finset.mul_sum, hre, zero_add]
+
+/-- `ζ(n) = Σ_{m ≥ 1} 1/m^n`, written over all of `ℕ` (the `m = 0` term is `1/0 = 0`). -/
+noncomputable def zetaNat (n : ℕ) : ℂ := ∑' m : ℕ, 1 / (m : ℂ) ^ n
+
+/-- At `a = 0` the twisted polylogarithm is `ζ(n)`. -/
+theorem charPolylog_zero (ψ : AddChar (ZMod K) ℂ) (n : ℕ) :
+    charPolylog ψ n 0 = zetaNat n := by
+  simp [charPolylog, zetaNat]
+
+/-- **Sum over all `a`.** For a primitive `ψ`, `Σ_a Li_n(ψ(a)) = K^{1-n} ζ(n)`, written as
+`K / K^n · ζ(n)`: summing `ψ(a m)` over `a` gives `K` when `K ∣ m` and `0` otherwise, and the
+surviving terms `m = K j` contribute `K / (K j)^n`. -/
+theorem sum_charPolylog (ψ : AddChar (ZMod K) ℂ) (hψ : ψ.IsPrimitive) {n : ℕ} (hn : 2 ≤ n) :
+    ∑ a, charPolylog ψ n a = (K : ℂ) / (K : ℂ) ^ n * zetaNat n := by
+  have hsum : ∀ a : ZMod K, Summable fun m : ℕ => ψ (a * m) / (m : ℂ) ^ n :=
+    fun a => summable_char_div_pow _ (fun m => (AddChar.norm_apply ψ _).le) hn
+  simp only [charPolylog]
+  rw [← Summable.tsum_finsetSum fun a _ => hsum a]
+  simp_rw [← Finset.sum_div]
+  have hK : (K : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : K.Prime).ne_zero
+  set f : ℕ → ℂ := fun m => (∑ a : ZMod K, ψ (a * m)) / (m : ℂ) ^ n with hf
+  have hfm : ∀ m : ℕ, f m = if (m : ZMod K) = 0 then (K : ℂ) / (m : ℂ) ^ n else 0 := by
+    intro m
+    simp only [hf, AddChar.sum_mulShift (m : ZMod K) hψ, ZMod.card]
+    split_ifs <;> simp
+  have hinj : Function.Injective fun j : ℕ => K * j :=
+    fun _ _ h => Nat.eq_of_mul_eq_mul_left (Fact.out : K.Prime).pos h
+  have hsupp : Function.support f ⊆ Set.range fun j : ℕ => K * j := by
+    intro m hm
+    rw [Function.mem_support, hfm] at hm
+    split_ifs at hm with h
+    · obtain ⟨j, rfl⟩ := (ZMod.natCast_eq_zero_iff m K).mp h
+      exact ⟨j, rfl⟩
+    · exact absurd rfl hm
+  rw [← hinj.tsum_eq hsupp, zetaNat, ← tsum_mul_left]
+  congr 1
+  funext j
+  rw [hfm]
+  simp only [Nat.cast_mul, ZMod.natCast_self, zero_mul, if_true, mul_pow]
+  field_simp
+
+/-- **The trivial-character term.** For a primitive `ψ`, the sum of `Li_n(ψ(a))` over the units
+`a` (the trivial character's support) is `(K^{1-n} - 1) ζ(n)`. -/
+theorem sum_one_mul_charPolylog (ψ : AddChar (ZMod K) ℂ) (hψ : ψ.IsPrimitive) {n : ℕ}
+    (hn : 2 ≤ n) :
+    ∑ a, (1 : MulChar (ZMod K) ℂ) a * charPolylog ψ n a =
+      ((K : ℂ) / (K : ℂ) ^ n - 1) * zetaNat n := by
+  have hsplit : ∀ a : ZMod K, charPolylog ψ n a =
+      (1 : MulChar (ZMod K) ℂ) a * charPolylog ψ n a +
+        if a = 0 then charPolylog ψ n a else 0 := by
+    intro a
+    by_cases ha : a = 0
+    · subst ha; simp
+    · simp [ha, MulChar.one_apply (Ne.isUnit ha)]
+  have htot := sum_charPolylog ψ hψ hn
+  rw [Finset.sum_congr rfl fun a _ => hsplit a, Finset.sum_add_distrib,
+    Finset.sum_ite_eq' Finset.univ (0 : ZMod K), if_pos (Finset.mem_univ _),
+    charPolylog_zero] at htot
+  linear_combination htot
+
+/-- **Theorem (`prop:cyclotomic-l-value-decomposition`, inversion).** For `K` prime, `ψ` a
+primitive additive character, `n ≥ 2` and `b` a unit of `ZMod K`, character orthogonality
+recovers each twisted polylogarithm from the twisted sums:
+`(K - 1) Li_n(ψ(b)) = Σ_χ χ(b⁻¹) Σ_a χ(a) Li_n(ψ(a))`. The trivial character contributes
+`(K^{1-n} - 1) ζ(n)` (`sum_one_mul_charPolylog`) and every other `χ` contributes
+`χ(b⁻¹) G(χ, ψ) L(χ⁻¹, n)` (`sum_char_mul_charPolylog`). -/
+theorem charPolylog_eq_sum_characters (ψ : AddChar (ZMod K) ℂ) (n : ℕ) {b : ZMod K}
+    (hb : IsUnit b) :
+    ((K : ℂ) - 1) * charPolylog ψ n b =
+      ∑ χ : DirichletCharacter ℂ K, χ b⁻¹ * ∑ a, χ a * charPolylog ψ n a := by
+  haveI : NeZero K := ⟨(Fact.out : K.Prime).ne_zero⟩
+  simp_rw [Finset.mul_sum, ← mul_assoc]
+  rw [Finset.sum_comm]
+  simp_rw [← Finset.sum_mul, DirichletCharacter.sum_char_inv_mul_char_eq ℂ hb,
+    ite_mul, zero_mul, Finset.sum_ite_eq Finset.univ b, if_pos (Finset.mem_univ _),
+    Nat.totient_prime (Fact.out : K.Prime)]
+  rw [Nat.cast_sub (Fact.out : K.Prime).one_le, Nat.cast_one]
+
+open Classical in
+/-- **Corollary: the explicit Clausen-value formula.** Combining the inversion with the two
+twisted-sum evaluations, for primitive `ψ`, `n ≥ 2` and a unit `b`:
+`(K - 1) Li_n(ψ(b)) = (K^{1-n} - 1) ζ(n) + Σ_{χ ≠ 1} χ(b⁻¹) G(χ, ψ) L(χ⁻¹, n)`. -/
+theorem charPolylog_eq_zeta_add_gauss (ψ : AddChar (ZMod K) ℂ) (hψ : ψ.IsPrimitive) {n : ℕ}
+    (hn : 2 ≤ n) {b : ZMod K} (hb : IsUnit b) :
+    ((K : ℂ) - 1) * charPolylog ψ n b =
+      ((K : ℂ) / (K : ℂ) ^ n - 1) * zetaNat n +
+        ∑ χ ∈ Finset.univ.erase (1 : DirichletCharacter ℂ K),
+          χ b⁻¹ * (gaussSum χ ψ * charLSeries χ⁻¹ n) := by
+  rw [charPolylog_eq_sum_characters ψ n hb,
+    ← Finset.add_sum_erase _ _ (Finset.mem_univ (1 : DirichletCharacter ℂ K))]
+  congr 1
+  · have hb' : IsUnit b⁻¹ := isUnit_iff_ne_zero.mpr (inv_ne_zero (isUnit_iff_ne_zero.mp hb))
+    rw [MulChar.one_apply hb', one_mul]
+    exact sum_one_mul_charPolylog ψ hψ hn
+  · refine Finset.sum_congr rfl fun χ hχ => ?_
+    rw [sum_char_mul_charPolylog χ (Finset.ne_of_mem_erase hχ) ψ hn]
 
 end Analytic
 
