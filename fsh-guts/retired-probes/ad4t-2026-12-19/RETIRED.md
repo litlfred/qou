@@ -1,0 +1,25 @@
+# Retired to the Recycle Bin: retired-probes/ad4t-2026-12-19
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2026-12-19 | `computations/cap-free-trm-prototype.witness.json` | 6b82dd91e7 | ad4t triage: dead probe, no reader in content, code or docs; producer and witness retired together | Retire anything unless it's potentially useful | kept |
+| 2026-12-19 | `computations/cap_free_trm_prototype.py` | 6b82dd91e7 | ad4t triage: dead probe, no reader in content, code or docs; producer and witness retired together | Retire anything unless it's potentially useful | kept |
+| 2026-12-19 | `computations/casimir-mode-indexed-derivation.witness.json` | 6b82dd91e7 | ad4t triage: dead probe, no reader in content, code or docs; producer and witness retired together | Retire anything unless it's potentially useful | kept |
+| 2026-12-19 | `computations/casimir_mode_indexed_derivation.py` | 6b82dd91e7 | ad4t triage: dead probe, no reader in content, code or docs; producer and witness retired together | Retire anything unless it's potentially useful | kept |
+| 2026-12-19 | `computations/habiro/habiro-to-precision-ladder-verification.witness.json` | 6b82dd91e7 | ad4t triage: dead probe, no reader in content, code or docs; producer and witness retired together | Retire anything unless it's potentially useful | kept |
+| 2026-12-19 | `computations/habiro/habiro_to_precision_ladder_verification.py` | 6b82dd91e7 | ad4t triage: dead probe, no reader in content, code or docs; producer and witness retired together | Retire anything unless it's potentially useful | kept |
+| 2026-12-19 | `computations/mass-sweep-bar-sym-h2-coefficient.witness.json` | 6b82dd91e7 | ad4t triage: dead probe, no reader in content, code or docs; producer and witness retired together | Retire anything unless it's potentially useful | kept |
+| 2026-12-19 | `computations/mass_sweep_bar_sym_h2_coefficient_hunt.py` | 6b82dd91e7 | ad4t triage: dead probe, no reader in content, code or docs; producer and witness retired together | Retire anything unless it's potentially useful | kept |
+| 2026-12-19 | `computations/qbeta/qbeta-l1-ceiling-is-one-point-of-a-family.witness.json` | 6b82dd91e7 | ad4t triage: dead probe, no reader in content, code or docs; producer and witness retired together | Retire anything unless it's potentially useful | kept |
+| 2026-12-19 | `computations/qbeta/qbeta-phib-fibre-heat-boundary.witness.json` | 6b82dd91e7 | ad4t triage: dead probe, no reader in content, code or docs; producer and witness retired together | Retire anything unless it's potentially useful | kept |
+| 2026-12-19 | `computations/qbeta/qbeta-sp2-n2-fractional-part.witness.json` | 6b82dd91e7 | ad4t triage: dead probe, no reader in content, code or docs; producer and witness retired together | Retire anything unless it's potentially useful | kept |
+| 2026-12-19 | `computations/qbeta/qbeta_l1_ceiling_is_one_point_of_a_family_probe.py` | 6b82dd91e7 | ad4t triage: dead probe, no reader in content, code or docs; producer and witness retired together | Retire anything unless it's potentially useful | kept |
+| 2026-12-19 | `computations/qbeta/qbeta_phib_fibre_regime_heat_boundary_probe.py` | 6b82dd91e7 | ad4t triage: dead probe, no reader in content, code or docs; producer and witness retired together | Retire anything unless it's potentially useful | kept |
+| 2026-12-19 | `computations/qbeta/qbeta_sp2_n2_fractional_part_probe.py` | 6b82dd91e7 | ad4t triage: dead probe, no reader in content, code or docs; producer and witness retired together | Retire anything unless it's potentially useful | kept |
+| 2026-12-19 | `computations/script-qa/casimir_mode_indexed_derivation.script-qa.json` | 6b82dd91e7 | ad4t triage: dead probe, no reader in content, code or docs; producer and witness retired together | Retire anything unless it's potentially useful | kept |
+| 2026-12-19 | `computations/script-qa/mass_sweep_bar_sym_h2_coefficient_hunt.script-qa.json` | 6b82dd91e7 | ad4t triage: dead probe, no reader in content, code or docs; producer and witness retired together | Retire anything unless it's potentially useful | kept |
+| 2026-12-19 | `computations/script-qa/y_lambda_q_schur_lean_verify.script-qa.json` | 6b82dd91e7 | ad4t triage: dead probe, no reader in content, code or docs; producer and witness retired together | Retire anything unless it's potentially useful | kept |
+| 2026-12-19 | `computations/y-lambda-q-schur-lean-verify.witness.json` | 6b82dd91e7 | ad4t triage: dead probe, no reader in content, code or docs; producer and witness retired together | Retire anything unless it's potentially useful | kept |
+| 2026-12-19 | `computations/y_lambda_q_schur_lean_verify.py` | 6b82dd91e7 | ad4t triage: dead probe, no reader in content, code or docs; producer and witness retired together | Retire anything unless it's potentially useful | kept |
