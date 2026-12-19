@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T04:59:57.633315+00:00",
-  "commitSha": "342af87df4e1d746a0e0f086b4596f0fed016a3f",
+  "computedAt": "2026-12-19T06:03:23.735555+00:00",
+  "commitSha": "cee6cca9a98b0eeb9643d0d150c2bf8e2a914b5e",
   "assertions": [
     {
       "name": "value_target_is_compact_hecke",
@@ -27,10 +27,10 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 4,
+  "durationMs": 2,
   "computation": "keystone-valuemap-target-is-compact-hecke",
   "scriptFile": "keystone_valuemap_target_is_compact_hecke.py",
-  "scriptHash": "4e2cea9279ba",
+  "scriptHash": "e6fff2995f0e",
   "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
     "compute_dps": 70,
@@ -46,7 +46,7 @@
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
+    "cvxpy": "1.9.4",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
@@ -57,7 +57,7 @@
   },
   "description": "s013 redirect (ii) grounding: the value-map target bwS0=d_q/D is the compact SU_q(2)/Hecke quantum-dimension vector (Laurent polynomials, = Verlinde S_0λ/S_00), and the uploaded Murakami GPPV paper has no colored/decorated block (its Σ(2,3,5) block is the undecorated D=2 golden false theta). So the non-compact q-Bessel search chases the wrong function class; single-arg form refuted, multi-arg is an unfalsifiable fit without the un-uploaded Koelink–Swarttouw kernel. No fit; no q-Bessel formula written; nothing wired.",
   "data": {
-    "q0": 1.1099785827513808,
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
     "bwS0_targets": {
       "(5)": {
         "value": "1.0",

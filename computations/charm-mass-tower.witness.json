@@ -1,7 +1,7 @@
 {
   "schema": "witness/v1-informal",
   "description": "charm_mass_tower_probe: continuant-ratio tower_law vs observed charm/light hierarchy (derive-then-check).",
-  "producer": "computations/charm_mass_tower_probe.py",
+  "scriptFile": "computations/charm_mass_tower_probe.py",
   "consumes": [
     "conj:complex-mass-constituent-functional"
   ],
@@ -30,12 +30,11 @@
   },
   "verdict": "scope-(a) REFUTED as sole hierarchy mechanism: contRatio(5) ~ 5.845 at substrate X=[2]_q~2.011 gives a nearly geometric per-generation ladder that matches neither scheme (current mc/mu~577 needs X~24, off ~100x; constituent mc/mlight~4.46 is overshot by ~30%). The observed hierarchy is not a constant continuant ratio. Missing steepness must come from the complex-volume / Chern-Simons (Im) part or a non-continuant contRatio - both OPEN; no charm mass is predicted.",
   "scope": "(a) scope-limited negative: continuant-ratio contRatio alone; does NOT exclude the complex-mass functional (Im/CS part untested here).",
-  "scriptFile": "charm_mass_tower_probe.py",
-  "scriptHash": "9574f2bc5e57",
+  "scriptHash": "b87ef6c59d41",
   "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
-  "commitSha": "2d538c3f2bb2ed90f668b58f8c3015da235019fa",
+  "commitSha": "ebc17f7ea89606d90452e9f69f64f32eeff1722f",
   "engine": "python",
-  "computedAt": "2026-12-19T07:10:54.496073+00:00",
+  "computedAt": "2026-12-19T09:42:40.421673+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

@@ -83,7 +83,7 @@ theorem heavyQuarkYukawaBoundaryLocks_classical {R : Type*} [CommRing R]
   top_gauge_yukawa_eq := h.top_gauge_yukawa_eq
   bottom_tau_eq := h.bottom_tau_eq
   muon_three_strange_eq := by rw [h.muon_strange_eq, hg]; ring
-  down_three_electron_eq := by rw [h.down_electron_eq, hg]; ring
+  determinant_reciprocity := by rw [h.muon_strange_eq, h.down_electron_eq]; ring
   charm_quadratic_step := by rw [h.charm_lock, hg]; ring
 
 /-- The `q`-Clebsch is `-3` at `q = 1`. -/
