@@ -3,7 +3,6 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import QOU.StandardModel.QuarkMassConditionalConjectures
-import Mathlib.Data.Matrix.Mul
 
 /-!
 # The `q`-Clebsch `-q^{±4}[3]_q` is the `q`-traceless `B − L` weight
@@ -131,20 +130,23 @@ colour `sl₃` whose simple roots are not simple roots of `sl₄`.
 With quark entries normalised to `1`, (H) and `q`-tracelessness force
 `g = -q^{±4}[3]_q` (`qClebsch_of_colour_commutant`). -/
 
-/-- The matrix unit `e_{i,j}` on the four-dimensional fundamental. -/
-def unit4 (i j : Fin 4) : Matrix (Fin 4) (Fin 4) R :=
-  Matrix.of fun x y => if x = i ∧ y = j then 1 else 0
+/-- Entry `(x, y)` of the matrix unit `e_{i,j}` on the four-dimensional fundamental. -/
+def unitEntry (i j x y : Fin 4) : R := if x = i ∧ y = j then 1 else 0
+
+/-- `diag(a) · e_{i,j}` and `e_{i,j} · diag(a)` agree at every entry. Multiplying by a
+diagonal operator scales rows (on the left) or columns (on the right), so entry
+`(x, y)` of the two products is `a x · e_{i,j}(x, y)` and `e_{i,j}(x, y) · a y`. -/
+def CommutesWithUnit (a : Fin 4 → R) (i j : Fin 4) : Prop :=
+  ∀ x y : Fin 4, a x * unitEntry i j x y = unitEntry i j x y * a y
 
 /-- A diagonal operator commutes with `e_{i,j}` exactly when its `i` and `j` entries agree. -/
 theorem diagonal_comm_unit_iff (a : Fin 4 → R) (i j : Fin 4) :
-    Matrix.diagonal a * unit4 i j = unit4 i j * Matrix.diagonal a ↔ a i = a j := by
+    CommutesWithUnit a i j ↔ a i = a j := by
   constructor
   · intro hc
-    have := congrFun (congrFun hc i) j
-    simpa [Matrix.diagonal_mul, Matrix.mul_diagonal, unit4] using this
-  · intro h
-    ext x y
-    simp only [Matrix.diagonal_mul, Matrix.mul_diagonal, unit4, Matrix.of_apply]
+    simpa [unitEntry] using hc i j
+  · intro h x y
+    unfold unitEntry
     by_cases hx : x = i <;> by_cases hy : y = j
     · subst hx; subst hy; simp [h]
     all_goals simp [hx, hy]
@@ -152,10 +154,8 @@ theorem diagonal_comm_unit_iff (a : Fin 4 → R) (i j : Fin 4) :
 /-- Commuting with the colour generators `E₁, E₂, F₁, F₂` (nodes `{1, 2}`) forces the
 first three diagonal entries to agree. -/
 theorem colour_commutant_nodes12 (a : Fin 4 → R) :
-    (Matrix.diagonal a * unit4 0 1 = unit4 0 1 * Matrix.diagonal a ∧
-      Matrix.diagonal a * unit4 1 2 = unit4 1 2 * Matrix.diagonal a ∧
-      Matrix.diagonal a * unit4 1 0 = unit4 1 0 * Matrix.diagonal a ∧
-      Matrix.diagonal a * unit4 2 1 = unit4 2 1 * Matrix.diagonal a) ↔
+    (CommutesWithUnit a 0 1 ∧ CommutesWithUnit a 1 2 ∧
+      CommutesWithUnit a 1 0 ∧ CommutesWithUnit a 2 1) ↔
       (a 0 = a 1 ∧ a 1 = a 2) := by
   simp only [diagonal_comm_unit_iff]
   constructor
@@ -165,10 +165,8 @@ theorem colour_commutant_nodes12 (a : Fin 4 → R) :
 /-- Commuting with the colour generators of nodes `{2, 3}` forces the last three
 diagonal entries to agree. -/
 theorem colour_commutant_nodes23 (a : Fin 4 → R) :
-    (Matrix.diagonal a * unit4 1 2 = unit4 1 2 * Matrix.diagonal a ∧
-      Matrix.diagonal a * unit4 2 3 = unit4 2 3 * Matrix.diagonal a ∧
-      Matrix.diagonal a * unit4 2 1 = unit4 2 1 * Matrix.diagonal a ∧
-      Matrix.diagonal a * unit4 3 2 = unit4 3 2 * Matrix.diagonal a) ↔
+    (CommutesWithUnit a 1 2 ∧ CommutesWithUnit a 2 3 ∧
+      CommutesWithUnit a 2 1 ∧ CommutesWithUnit a 3 2) ↔
       (a 1 = a 2 ∧ a 2 = a 3) := by
   simp only [diagonal_comm_unit_iff]
   constructor
