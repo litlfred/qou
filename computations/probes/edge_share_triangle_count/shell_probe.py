@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shell-included share test (PREREGISTRATION_SHELL.md). Needs PR 12115 evaluator in /tmp/ev."""
+"""Shell-included share test (PREREGISTRATION_SHELL.md). Recorded against the evaluator at 7462baabbb (PR 12115); see common.py."""
 import statistics, json
 from common import *
 from qou_substrate.precision import fmt

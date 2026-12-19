@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Edge share s(t) rules vs AME (PREREGISTRATION.md). Needs PR 12115 evaluator in /tmp/ev. mpmath only."""
+"""Edge share s(t) rules vs AME (PREREGISTRATION.md). Recorded against the evaluator at 7462baabbb (PR 12115); see common.py. mpmath only."""
 import statistics, json
 from common import *
 SH={"R0":lambda t:mp.mpf(1)/2,"R1":lambda t:zD,"R4":lambda t:min(mp.mpf(1),2/mp.mpf(t)) if t else mp.mpf(1),

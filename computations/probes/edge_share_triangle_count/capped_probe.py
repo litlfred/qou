@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""N1 in the production capped assembly (PREREGISTRATION_CAPPED.md). Needs evaluator in /tmp/ev."""
+"""N1 in the production capped assembly (PREREGISTRATION_CAPPED.md). Recorded against the evaluator at 7462baabbb (PR 12115); see common.py."""
 from qou_substrate.witness import q0_stamped
 import statistics, json
 from common import *

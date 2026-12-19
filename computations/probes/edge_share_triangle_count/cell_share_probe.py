@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cell-level share rules N1,N3 (PREREGISTRATION_CELL.md). Needs PR 12115 evaluator in /tmp/ev."""
+"""Cell-level share rules N1,N3 (PREREGISTRATION_CELL.md). Recorded against the evaluator at 7462baabbb (PR 12115); see common.py."""
 import statistics, json
 from common import *
 from qou_substrate.precision import fmt, f64_repr_strings

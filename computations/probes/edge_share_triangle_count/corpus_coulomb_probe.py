@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-assembly share test on corpus Coulomb (PREREGISTRATION_CORPUS_COULOMB.md). Needs evaluator in /tmp/ev (== origin/main)."""
+"""One-assembly share test on corpus Coulomb (PREREGISTRATION_CORPUS_COULOMB.md). Recorded against the evaluator at 7462baabbb (PR 12115); see common.py."""
 import statistics, json
 from common import *
 RULES=("R0","R1","N1","N5")

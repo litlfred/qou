@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Network-impedance readouts of the edge share (PREREGISTRATION_IMPEDANCE.md). Needs PR 12115 evaluator in /tmp/ev."""
+"""Network-impedance readouts of the edge share (PREREGISTRATION_IMPEDANCE.md). Recorded against the evaluator at 7462baabbb (PR 12115); see common.py."""
 from qou_substrate.witness import q0_stamped
 import statistics, json, sys
 from common import *
