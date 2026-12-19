@@ -17,6 +17,11 @@ Markov parameter `z_D = q³/(q²+1)`, with the effective weights `ŷ_λ = d_λ �
   `qdeformed_weights_normalised` and `two_row_weights_carry_all_of_the_trace`);
 * `yhat_q111`, `trFull_table`: the weights at `q = 111/100` exactly, and each printed `tr_full` value, to its three decimals, at the producer's `q = 111/100`.
 
+**Prior result.** The `H₃` weights themselves are already proved from the Markov trace on all of
+`H₃(q)`, over any commutative ring, as `QOU.MassTheory.Backing.H3MarkovWenzlWeights.h3_markov_wenzl_weights`
+(`y_(3) = [4]/[2]³`, `y_(2,1) = 1/[2]²`, `y_(1³) = 0`, unique). This file states them as the
+table's effective weights `ŷ_λ` through the Ocneanu-weight route and adds the table arithmetic.
+
 **Scope of the last group.** The channel traces `tr_sym`, `tr_std` are the block's inherited
 per-atom three-channel model values (see the block's caveat: an `H_3` projection model, not the
 `H_{3A}` trace). Here they are inputs, and the theorems prove only the weighting and the rounding
