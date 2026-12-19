@@ -118,7 +118,7 @@ theorem seminormal_mul (x y : Hn (n + 1) D.q D.qi) (f : W (K := K) μ n) :
 theorem seminormal_vzero (x : Hn (n + 1) D.q D.qi) : seminormal D μ n x 0 = 0 :=
   HeckeWordAction.actQL_vzero _ (opS_add D μ n) (opS_smul D μ n) _ (opS_rel D μ n) _
 
-theorem seminormal_sum {α : Type*} (s : Finset α) (g : α → Hn (n + 1) D.q D.qi)
+theorem seminormal_sum {α : Type*} [DecidableEq α] (s : Finset α) (g : α → Hn (n + 1) D.q D.qi)
     (f : W (K := K) μ n) :
     seminormal D μ n (∑ i ∈ s, g i) f = ∑ i ∈ s, seminormal D μ n (g i) f :=
   HeckeWordAction.actQL_sum _ (opS_add D μ n) (opS_smul D μ n) _ (opS_rel D μ n) _ _ _

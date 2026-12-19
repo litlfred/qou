@@ -237,9 +237,8 @@ theorem actQ_vsmul (c : K) (v : ι → K) (x : RingQuot r) :
   obtain ⟨a, rfl⟩ := RingQuot.mkAlgHom_surjective K r x
   rw [actQ_mk, actQ_mk, actF_vsmul op hadd hsmul]
 
-theorem actQ_sum {α : Type*} (s : Finset α) (f : α → RingQuot r) (v : ι → K) :
+theorem actQ_sum {α : Type*} [DecidableEq α] (s : Finset α) (f : α → RingQuot r) (v : ι → K) :
     actQ op hadd hsmul r hr v (∑ i ∈ s, f i) = ∑ i ∈ s, actQ op hadd hsmul r hr v (f i) := by
-  classical
   induction s using Finset.induction_on with
   | empty =>
     have h0 := actQ_smul op hadd hsmul r hr v 0 0
@@ -451,9 +450,8 @@ theorem actQL_vzero (x : RingQuot r) : actQL op hadd hsmul r hr x 0 = 0 := by
   have := actFL_vsmul op hadd hsmul 0 0 a
   rwa [zero_smul, zero_smul] at this
 
-theorem actQL_sum {α : Type*} (s : Finset α) (g : α → RingQuot r) (f : ι → K) :
+theorem actQL_sum {α : Type*} [DecidableEq α] (s : Finset α) (g : α → RingQuot r) (f : ι → K) :
     actQL op hadd hsmul r hr (∑ i ∈ s, g i) f = ∑ i ∈ s, actQL op hadd hsmul r hr (g i) f := by
-  classical
   induction s using Finset.induction_on with
   | empty =>
     have h0 := actQL_smul op hadd hsmul r hr f 0 0

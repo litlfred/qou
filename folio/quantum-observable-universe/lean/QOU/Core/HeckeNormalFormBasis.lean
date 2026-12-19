@@ -112,7 +112,7 @@ theorem ev_smul (c : K) (x : Hn (n + 1) q qi) : ev q qi n (c • x) = c • ev q
 theorem ev_sub (x y : Hn (n + 1) q qi) : ev q qi n (x - y) = ev q qi n x - ev q qi n y := by
   rw [sub_eq_add_neg, ← neg_one_smul K y, ev_add, ev_smul, neg_one_smul, sub_eq_add_neg]
 
-theorem ev_sum {α : Type*} (s : Finset α) (f : α → Hn (n + 1) q qi) :
+theorem ev_sum {α : Type*} [DecidableEq α] (s : Finset α) (f : α → Hn (n + 1) q qi) :
     ev q qi n (∑ i ∈ s, f i) = ∑ i ∈ s, ev q qi n (f i) :=
   HeckeWordAction.actQ_sum (opG q qi n) (opG_add q qi n) (opG_smul q qi n) _ (opG_rel q qi n) _ _ _
 
@@ -281,9 +281,8 @@ theorem inS_smul {m : ℕ} (r : K) {x : Hn (n + 1) q qi} (hx : InS q qi n m x) :
   obtain ⟨a, rfl⟩ := hx
   exact ⟨r • a, by simp [Finset.smul_sum, smul_smul]⟩
 
-theorem inS_sum {m : ℕ} {α : Type*} (s : Finset α) (f : α → Hn (n + 1) q qi)
+theorem inS_sum {m : ℕ} {α : Type*} [DecidableEq α] (s : Finset α) (f : α → Hn (n + 1) q qi)
     (h : ∀ i ∈ s, InS q qi n m (f i)) : InS q qi n m (∑ i ∈ s, f i) := by
-  classical
   induction s using Finset.induction_on with
   | empty => simpa using inS_zero q qi n m
   | insert a s ha ih =>
