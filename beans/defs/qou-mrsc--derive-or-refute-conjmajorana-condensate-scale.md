@@ -12,7 +12,7 @@ tags:
     - neutrino
     - seesaw
 created_at: 2026-12-18T19:30:00Z
-updated_at: 2026-12-18T19:30:00Z
+updated_at: 2026-12-19T13:55:00Z
 parent: qou-8lxd
 ---
 
@@ -21,3 +21,5 @@ Tracking bean for conj:majorana-condensate-scale (folio/quantum-observable-unive
 ## Done when
 
 A structure beyond H₂ and the seesaw relation (e.g. the strand count of a ruled condensate word in B_n, whose full twist acts on S^λ by q^{2·content(λ)}, or the two-stage Weinberg threshold of ident:two-stage-weinberg-chiral-threshold-rg) fixes k before any comparison with oscillation data, proved with narrative and Lean (no sorry); or a sharp no-go for that structure; or the owner retires the premise to fsh-guts.
+
+2026-12-19 step iii done, PR #15949 (issue #15948). The writhe factor q^{-2w} removes Δ² on the neutrino pair only: ν̄ = Δ⁻²ν, τ(g) = q⁴τ(g⁻¹), both masses 1 (consistent with Majorana). The general trace defect is (q²+1)(τ(Δ²x) − q⁴τ(x)) = (1 − q⁶)(x₁ + h x₂), zero only on the g⁻¹ line. Scope (a): k and M_R are still the named premise. Bean stays todo, because the conjecture is open.
