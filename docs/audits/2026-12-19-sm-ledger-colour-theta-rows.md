@@ -37,16 +37,21 @@ hops are proportional (`c^u = λ y^d`, `y₁₂ = y₂₃`). The Jarlskog plaque
 `J_CKM = 0` for every `r` and `φ` (`plaquette_zero_on_bring_clebsches`). For the rows above:
 
 - **Row 36, θ̄ loop.** The only term not shown to vanish (degree 6) is proportional to `J`. On Bring's Clebsches
-  `J = 0`, so on those Clebsches the multi-loop `θ̄` shift computed so far vanishes at every order the file covers.
+  `J = 0`, so on those Clebsches the multi-loop `θ̄` shift vanishes there.
   This is a consequence of `J = 0`, not a separate result.
 - **Row 4, coexistence.** `StrongCPNearestNeighborSU3` shows `θ̄_tree = 0` together with `J ≠ 0` on an integer
   witness with generic hops. Bring's Clebsches are not generic: there `J = 0`, so the "θ̄ = 0 and CKM CP violation
-  both hold" picture is **not realised on the corpus's own Clebsch data** at the order of 15808. `θ̄_tree = 0` is
+  both hold" picture is **not realised on the corpus's own Clebsch data**. `θ̄_tree = 0` is
   unaffected (it needs only positive masses and nearest-neighbour mixing, or the conjugate-sector reading of 15655).
 - **Where this bites.** A vanishing `J` is a problem for the CKM row (rows 24-27, comparison with the measured
   Jarlskog invariant), not for the θ rows. It is recorded here so that no θ-row text cites "θ̄ = 0 with `J ≠ 0`" as
-  realised on Bring. Before the CKM row is called negative, check whether corrections beyond proportional Clebsches
-  (next order in `φ`, or Clebsches from the full `S₅`) restore `J ≠ 0`.
+  realised on Bring.
+- **The vanishing is exact, and the two obvious escapes are closed** (CKM thread, answer on PR 15808).
+  `plaquette_at_proportional_clebsches` is a polynomial identity, `J = −16 λ φ⁶ r y₁₂² y₂₃² (y₁₂² − y₂₃²)·D_d·D_u·F`,
+  with no truncation, so higher order in `φ` does not restore `J`. The full `S₅` gives no coupling at all:
+  `s5_W_not_in_W_tensor_W` shows `W = [2,1,1,1]` does not occur in `W ⊗ W`, so the cubic exists only sign-twisted
+  (`A₅`-equivariant, odd under odd permutations). The one route still open is up and down spurions in different
+  `A₅` representations (for example 4 and 5), which gives `J ≠ 0`; the CKM thread is testing it.
 
 ## Not checked
 
