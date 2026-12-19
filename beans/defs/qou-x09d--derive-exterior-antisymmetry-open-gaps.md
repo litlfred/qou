@@ -2,13 +2,13 @@
 # qou-x09d
 $schema: bean/1.0.0
 title: 'GAP: derive the exterior-quotient antisymmetry (sign on Λ²V, Hecke relation, Λ²W ≅ Wᘁ)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - 8f-decide
 created_at: 2026-11-27T20:00:00Z
-updated_at: 2026-11-28T23:31:27Z
+updated_at: 2026-12-19T15:30:00Z
 parent: qou-x08k
 ---
 
@@ -34,3 +34,7 @@ Open (keep this bean open until the math closes):
 
 ## Progress Update (2026-11-28)
 - Landed `ExteriorPivotalWedgeDuality.lean` via PR #10196 (`2ad9df42f6fa89d95145eac132153fad04e5b7dd`).
+
+## Progress 2026-12-19 (session_0151ZZJwdUk9m2ohQg7sXVGm)
+- Item 1 REDUCED, not closed: `QOU/Core/ExteriorSignFromLoopPositivity.lean` (sorry-free) proves that for a TL braiding `a + b e`, Yang–Baxter (`a² + abδ + b² = 0`), the pivotal twist `θ = aδ + b` and balancing `(θλ₋)² = 1` force `θλ₋ = −1` (`c = −θ⁻¹`, antisymmetric) when the loop `δ > 0`; the orthogonal sign forces `δ = −(a² + a⁻²) < 0`. Both signs solve Yang–Baxter, so loop positivity is the one extra premise. Open: derive `δ > 0` from the corpus premises. Audit `docs/audits/2026-12-19-exterior-sign-from-loop-positivity.md`.
+- Items 2, 3, 5 covered by PR 10196 (merged). Item 4 still unexamined.
