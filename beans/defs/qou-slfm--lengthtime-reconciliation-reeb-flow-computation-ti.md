@@ -47,3 +47,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math. Verdict: open; math (derivation, Lean or physics model), on a theme card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 — claimed by thread "Get length from unit ε and pressure" (relay from sibling thread)
+Not new math. Bridge to this bean from the length series (PRs 13879, 15795 and the proton-radius gap statement docs/audits/length-dimensional/2026-12-19-proton-radius-gap-statement.md): a length is a unit times a pure number; ε, P = q+1/q−2, vertex operators and q-roots add no unit. So L_cal is the only length unit, consistent with `calibration_cancels_in_observables`. Remaining open: LCQHorizonPunctureAreaConjecture (Rule 13a), and the pure number r_p/(ħc/M_p) ≈ 4.0 (underived). Math-PR gate (needs-owner-ok) stands: no PR opened. Next: check whether Reeb step count ℓ_P=1 fixes the pure number; will preregister before any probe.
