@@ -23,6 +23,8 @@ LaTeX label: `prop:weak-equiv-invariance`
 
 namespace QOU.Torsion
 
+universe u v w
+
 /-- **Weak equivalence between brane levels**.
 
     A zigzag of coface and codegeneracy maps connecting level `n`
@@ -82,9 +84,9 @@ structure LinearVacuumState (R : Type*) [CommRing R] (DL : Type*) [AddCommGroup 
     This ensures that physical predictions do not depend on which
     level of the brane tower we compute them at. -/
 -- Ref: [yekutieli2010] §3, [leitner2026] §3
-structure WeakEquivInvariance (R : Type*) [CommRing R] where
+structure WeakEquivInvariance (R : Type u) [CommRing R] where
   /-- The weak equivalence data. -/
-  weq : WeakEquivalence R
+  weq : WeakEquivalence.{u, v, w} R
   /-- The vacuum state on A_∞. -/
   vac : LinearVacuumState R weq.DirectLimit
   /-- **Invariance**: for all elements a ∈ A_∞,

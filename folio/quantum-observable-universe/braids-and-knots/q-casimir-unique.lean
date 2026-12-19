@@ -3,6 +3,9 @@ import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.Tactic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 
 /-!
 # QOU.QCasimir.unique_up_to_scalar — uniqueness of the q-Casimir
@@ -95,11 +98,11 @@ def QCasimir.dDiag : QCasimirData QCasimir.qsDiag where
   invQm_left := by
     simp only [QCasimir.qsDiag, RingHom.prod_apply, RingHom.id_apply,
       Prod.mk_mul_mk, Prod.mk_eq_one]
-    constructor <;> norm_num
+    refine Prod.ext ?_ ?_ <;> (show (2 / 3 : R_q) * (2 - 1 / 2) = 1; norm_num)
   invQm_right := by
     simp only [QCasimir.qsDiag, RingHom.prod_apply, RingHom.id_apply,
       Prod.mk_mul_mk, Prod.mk_eq_one]
-    constructor <;> norm_num
+    refine Prod.ext ?_ ?_ <;> (show (2 - 1 / 2 : R_q) * (2 / 3) = 1; norm_num)
   invQm_central := fun _ => Prod.ext (mul_comm _ _) (mul_comm _ _)
 
 /-- **The former axiom is false**: in `R_q × R_q` the central element

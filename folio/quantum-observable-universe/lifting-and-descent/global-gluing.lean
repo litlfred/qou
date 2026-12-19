@@ -25,6 +25,8 @@ LaTeX label: `prop:global-gluing`
 
 namespace QOU.Torsion
 
+universe u v w
+
 /-- **Local deformation algebra**: at each point p, the algebra
     `𝒪_{q(p)}(G)` of functions on the quantum group deformed by
     the local substrate parameter `q(p)`. -/
@@ -48,11 +50,11 @@ attribute [instance] LocalDeformation.instRing LocalDeformation.instModule
     each patch is compatible with the Čech transitions, so the
     local algebras glue into a single sheaf of algebras. -/
 -- Ref: [yekutieli2008] §4, [yekutieli2015-twisted-dq] Theorem 0.10.1
-structure TwistedQuantizationMap (R : Type*) [CommRing R] where
+structure TwistedQuantizationMap (R : Type u) [CommRing R] where
   /-- The local deformation data. -/
-  localData : LocalDeformation R
+  localData : LocalDeformation.{u, v} R
   /-- The global algebra (direct limit A_∞). -/
-  GlobalAlgebra : Type*
+  GlobalAlgebra : Type w
   /-- The global algebra is a ring. -/
   [instGlobalRing : Ring GlobalAlgebra]
   /-- Embedding of each local algebra into the global algebra. -/
@@ -74,9 +76,9 @@ attribute [instance] TwistedQuantizationMap.instGlobalRing
     This formalises: A_∞ is a well-defined global section of a sheaf
     of twisted deformation algebras on 𝒮. -/
 -- Ref: [yekutieli2008] Main Theorem, [leitner2026] §3
-structure GlobalGluing (R : Type*) [CommRing R] where
+structure GlobalGluing (R : Type u) [CommRing R] where
   /-- The twisted quantization data. -/
-  tqm : TwistedQuantizationMap R
+  tqm : TwistedQuantizationMap.{u, v, w} R
   /-- Uniqueness: the global algebra is determined by the local data.
       Any two global algebras satisfying the gluing condition are
       isomorphic as R-algebras. Full proof uses Yekutieli's theorem. -/

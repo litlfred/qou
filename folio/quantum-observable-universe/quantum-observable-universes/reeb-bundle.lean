@@ -23,12 +23,14 @@ import Mathlib.Topology.FiberBundle.Basic
 
 namespace QOU
 
+universe u v
+
 /-- The Reeb bundle over an exceptional divisor 𝒮_p.
     This is the Hopf fibration S³ → S² ≅ 𝒮_p equipped with
     the q-Reeb vector field as connection. -/
-structure ReebBundle (M : Type*) (q : ℝ) where
+structure ReebBundle (M : Type u) (q : ℝ) where
   /-- The exceptional divisor (base space) -/
-  base : QOU.ArchimedeanUniverse.ExceptionalDivisor M
+  base : QOU.ArchimedeanUniverse.ExceptionalDivisor.{u, v} M
   /-- The substrate parameter controlling the connection holonomy -/
   substrate : q > 1
   /-- The holonomy of the Reeb connection around a fibre generator
