@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: critical
 created_at: 2026-11-19T16:50:59Z
-updated_at: 2026-12-15T12:44:56Z
+updated_at: 2026-12-19T17:26:41Z
 parent: qou-ncxf
 ---
 
@@ -49,3 +49,9 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Not closed: no new RT-3 pass on main since its last note.
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+## 2026-12-19 pass 4
+- 20 more blocks (91 of 849 total), PR #16044, doc docs/audits/2026-12-19-roundtrip-blind-audit-pass4.md.
+- Lean: 13 G, 2 A, 2 T (P14 phi-b-unitary-bar-odd, P16 murphy-basis), 3 W (P05 phase-boundary-variety, P08 weinberg-dim5, P17 high-energy-impact-folding-rebound). Owner decisions listed, not applied.
+- Sampler defects: dotted decl not renamed (P20); statement split runs into proof (P11, P16, P17).
+- Bean stays open: sweep not finished.
