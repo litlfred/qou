@@ -11,3 +11,17 @@ Owner card 2026-12-19 13:55Z: "Both, second root first". This file is written be
   1. The implied exponent `k* = log(M_Z / M_R) / log(1/(q₀² − 1))`, against the fitted `k = 14` (owner ruling 2026-12-15, labelled a fit).
   2. The light mass `m_ν3 = m_D² / M_R`, with `m_D = m_τ` (the corpus's existing Dirac carrier for row 3, a choice recorded in the 2026-12-18 audit A6), against `√Δm²₃₁ ≈ 0.050 eV`.
 - **Verdict rule.** The candidate is a negative (scope a) if `M_R` is not at least `10¹⁰ GeV`, because then `m_ν3` comes out above 1 eV and fails the cosmological bound. No alternative map (a power of `α₂`, a different prefactor, or the other root of the derivative) is tried after the run, because that would be selecting against the target.
+
+## Result (one run, 2026-12-19, mp.dps = 50, proton pin q₀ = 1.10997858275138…)
+
+The cubic's roots are −262.7377…, 0.0038107029 (`α_v`, which gives v = 246.22021566 GeV) and **α₂ = 285.6139507937**.
+
+The 2026-12-19 vev σ = +1 audit first said this root was "about 1/h" (4.78). That was wrong, and it has been corrected on PR 15943. The root is about 1/(h²H), and α₂ is not near 1/h.
+
+- `M_R = m_p / α₂ = 3.285·10⁻³ GeV` (3.3 MeV).
+- Comparison 1: `k* = 7.0039`. `M_R` is a **light** scale, `M_Z·(q₀²−1)^{+7.0}`, on the opposite side of `M_Z` from a seesaw scale.
+- Comparison 2: `m_ν3 = m_τ²/M_R = 9.6·10¹¹ eV`, against about 0.05 eV.
+
+**Verdict: negative, scope (a).** The candidate fails the preregistered rule (`M_R < 10¹⁰ GeV`). The second root of the vev equation, read through the same coupling-to-scale map as the vev, is not the condensate scale. No alternative map was tried.
+
+**Flag, not a claim.** `k*` lands within 0.004 of the integer 7, which is half the fitted 14. A near-integer exponent after the fact is exactly the kind of coincidence the no-fitting rule warns about. It is recorded only so that no later session rediscovers it as a result.
