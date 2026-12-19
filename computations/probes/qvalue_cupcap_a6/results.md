@@ -22,8 +22,14 @@ Per-order B_s spread (prism, positive, over): ⁶He 30.33–30.58, ⁶Li 29.99�
 
 ## K₃,₃
 
-Pending (the non-planar network is about 100× costlier per trace than the prism). The *none* lift
-is skipped on K₃,₃: the prism already settles R2, and a *none* row costs as much as the others.
+Not computed. The bare cells ran (R1 holds), but no averaged row finished: one run on 4 cores
+went 35 minutes without completing the first row (positive lift, over transport) before the
+container was recycled, and the probe does not resume a partly done row. The non-planar network
+costs about 100× the prism per trace (about 2.6e8 flops after a RandomGreedy(1024) path search).
+The *none* lift was skipped on K₃,₃ because the prism already settles R2.
+
+The prism rows are the reported result. K₃,₃ ties the prism on bond count, so it is a second
+geometry, not a different reading; it needs a longer-lived machine to finish.
 
 ## Predictions
 
@@ -32,7 +38,7 @@ is skipped on K₃,₃: the prism already settles R2, and a *none* row costs as 
 | R1 bare cells read 9 ln[2]_q | holds, prism and K₃,₃, both transports |
 | R2 *none* lift negative for at least one nuclide | holds: negative for every order of both nuclides (prism) |
 | R3 per-order spread reported | above; the reported Q uses only the averages |
-| R4 \|ΔB_s\| < 1 MeV and Q short of 3.505 by > 1.5 MeV | holds (prism): ΔB_s −0.06 to −0.33, Q −0.39 to −0.77 |
+| R4 \|ΔB_s\| < 1 MeV and Q short of 3.505 by > 1.5 MeV | holds (prism; K₃,₃ not computed): ΔB_s −0.06 to −0.33, Q −0.39 to −0.77 |
 
 ## Reading
 
