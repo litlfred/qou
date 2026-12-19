@@ -87,4 +87,31 @@ theorem channel_lower (d : Derivation ℤ R R) (kappa beta t : R) (ht : d t = -(
       = kappa * (kappa - 1) * t ^ 2 - 2 * kappa * beta * t + beta ^ 2 := by
   rw [map_sub, d.leibniz, hb, ht, hk]; simp only [smul_eq_mul]; ring
 
+/-! ### The coupling term: the `1/r` matrix of the first-order Dirac-Coulomb system
+
+Write the radial Dirac-Coulomb pair `y = (f, g)` as `d y = (t N + C) y` with `t = 1/r`,
+`N = [[-kappa, alpha], [-alpha, kappa]]` and `C = [[0, E + 1], [-(E - 1), 0]]` constant. Differentiating
+once more, with `d t = -t^2`, the `t^2` coefficient of the squared system is the matrix `nu^2 - N`
+(`y'' = [t^2 (N^2 - N) + t (N C + C N) + C^2] y`, and `N^2 = nu^2` below). Its eigenvalues are
+`nu (nu - 1)` and `nu (nu + 1)`: the entry identities below say `N^2 = nu^2 I` and
+`(X - nu(nu-1)) (X - nu(nu+1)) = 0` for `X = nu^2 I - N`. So the inverse-square coefficient of the
+coupled system is `nu (nu +- 1)` with `nu^2 = kappa^2 - alpha^2`, exactly the shifted form of H1,
+derived here from the first-order system, which is itself imported from Dirac. The matrix `C` and the differentiation step
+are stated, not formalised. -/
+
+-- N = [[-k, a],[-a, k]]; entries of N*N
+theorem N_sq_11 (k a v : R) (h : v ^ 2 = k ^ 2 - a ^ 2) : (-k) * (-k) + a * (-a) = v ^ 2 := by linear_combination (-1 : R) * h
+theorem N_sq_12 (k a : R) : (-k) * a + a * k = 0 := by ring
+theorem N_sq_21 (k a : R) : (-a) * (-k) + k * (-a) = 0 := by ring
+theorem N_sq_22 (k a v : R) (h : v ^ 2 = k ^ 2 - a ^ 2) : (-a) * a + k * k = v ^ 2 := by linear_combination (-1 : R) * h
+-- X = v^2 I - N = [[v^2+k, -a],[a, v^2-k]]; (X - p I)(X - m I) with p = v(v-1), m = v(v+1)
+theorem X_11 (k a v : R) (h : v ^ 2 = k ^ 2 - a ^ 2) :
+    (v ^ 2 + k - v * (v - 1)) * (v ^ 2 + k - v * (v + 1)) + (-a) * a = 0 := by linear_combination (-1 : R) * h
+theorem X_12 (k a v : R) :
+    (v ^ 2 + k - v * (v - 1)) * (-a) + (-a) * (v ^ 2 - k - v * (v + 1)) = 0 := by ring
+theorem X_21 (k a v : R) :
+    a * (v ^ 2 + k - v * (v + 1)) + (v ^ 2 - k - v * (v - 1)) * a = 0 := by ring
+theorem X_22 (k a v : R) (h : v ^ 2 = k ^ 2 - a ^ 2) :
+    a * (-a) + (v ^ 2 - k - v * (v - 1)) * (v ^ 2 - k - v * (v + 1)) = 0 := by linear_combination (-1 : R) * h
+
 end QOU.Core.DiracCoulombLevelReduction
