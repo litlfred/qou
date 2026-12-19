@@ -124,7 +124,7 @@ theorem lightning_path_synthesis :
     -- The volume-determinant constraint `det(g_V) = 1` is exactly the
     -- statement that every gauge element acts as the identity on the
     -- exterior square `Λ²V` — the genuine `SU2Emergence.det_one` field.
-    (∀ {C : Type*} [CategoryTheory.Category C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
+    (∀ {C : Type*} [CategoryTheory.Category C] [CategoryTheory.MonoidalCategory C]
         {exteriorSquare : C} (emg : SU2Emergence C exteriorSquare)
         (g : emg.gaugeGroupType),
         emg.ext_sq_action g = CategoryTheory.CategoryStruct.id exteriorSquare)
