@@ -2,13 +2,13 @@
 # qou-vfy1
 $schema: bean/1.0.0
 title: 221 blocks assert computation.status "verified"; 64 are not supported by the witness they cite
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-22T05:20:00Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T15:50:00Z
 parent: qou-5vkl
 ---
 
@@ -632,3 +632,7 @@ No checks in the producer; would need checks designed (data or aggregator witnes
 ## 2026-12-19
 
 PR 15840 (existing checks recorded as assertions) merged. PR 15830 still open with the steward; close this bean when it merges.
+
+## 2026-12-19 closed
+
+PR 15830 merged as well, so both vfy1 PRs (15830, 15840) are on main.
