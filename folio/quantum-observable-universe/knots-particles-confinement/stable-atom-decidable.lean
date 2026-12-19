@@ -1,5 +1,6 @@
 import QOU.Confinement.AtomWord
 import QOU.BraidsAndKnots.ConfinementLevel
+import QOU.Core.HeckeNormalFormBasis
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -46,6 +47,13 @@ What is proved:
 * `toConfinementLevel`: the computed level is a `ConfinementLevel` in the library's sense.
 * `decideStable_iff`: `decideStable D = true ↔ Stable D`, for the computable `Bool`-valued
   `decideStable`; hence the constructive instance `decidablePredStable`.
+* Step 1 wired in: `ofWord` builds the datum whose `nf` is the computable Hecke normal form
+  `QOU.Core.HeckeNormalForm.nf` of a braid word in `H_{n+1}(q)`; `ofWord_nf` identifies it with
+  the coordinates of the word in the standard basis, and `ofWord_congr` shows the datum, hence
+  the verdict, depends only on the element of `H_{n+1}(q)` and not on the word chosen for it
+  (`QOU.Core.HeckeNormalFormBasis.nf_eq_iff`: the standard elements are a basis for every `n`).
+  The Wedderburn data `toPrim`, `energy`, `gram` are still inputs; computing them from `H_n(q)`
+  is not done here.
 -/
 
 namespace QOU.BraidKnot.StableAtomDecidable
@@ -234,5 +242,57 @@ def exampleDatumUnstable : StabilityDatum ℚ (Fin 2) (Fin 2) :=
 /-- info: false -/
 #guard_msgs in
 #eval exampleDatumUnstable.decideStable
+
+/-! ## Step 1 wired in: the normal form of a braid word -/
+
+section FromWord
+
+open QOU.Core.HeckeNormalForm QOU.Core.HeckeNormalFormBasis
+
+variable {R : Type u} [CommRing R] {ι : Type v}
+
+/-- The stability datum of the braid word `l` in `H_{n+1}(q)`: its `nf` field is the computable
+    Hecke normal form with `h = q - qi`; the Wedderburn data are supplied. -/
+def ofWord (knot : AtomWord) (q qi : R) {n : ℕ} (l : List (Fin n))
+    (toPrim : ι → Equiv.Perm (Fin (n + 1)) → R) (energy : ι → R) (gram : ι → ι → R) :
+    StabilityDatum R ι (Equiv.Perm (Fin (n + 1))) :=
+  { knot := knot, q := q, nf := nf (q - qi) l, toPrim := toPrim, energy := energy, gram := gram }
+
+/-- The `nf` field of `ofWord` is the coordinate vector of the element `σ_{i₁} ⋯ σ_{i_k}` of the
+    presented Hecke algebra `H_{n+1}(q)` in the standard basis. -/
+theorem ofWord_nf (knot : AtomWord) (q qi : R) {n : ℕ} (l : List (Fin n))
+    (toPrim : ι → Equiv.Perm (Fin (n + 1)) → R) (energy : ι → R) (gram : ι → ι → R) :
+    (ofWord knot q qi l toPrim energy gram).nf = ev q qi n (word q qi n l) :=
+  (ev_word q qi n l).symm
+
+/-- Two braid words that are equal in `H_{n+1}(q)` give the same datum, so the stability verdict
+    is a function of the Hecke element. -/
+theorem ofWord_congr (knot : AtomWord) (q qi : R) {n : ℕ} (l₁ l₂ : List (Fin n))
+    (toPrim : ι → Equiv.Perm (Fin (n + 1)) → R) (energy : ι → R) (gram : ι → ι → R)
+    (h : word q qi n l₁ = word q qi n l₂) :
+    ofWord knot q qi l₁ toPrim energy gram = ofWord knot q qi l₂ toPrim energy gram := by
+  simp only [ofWord, (nf_eq_iff q qi n l₁ l₂).1 h]
+
+end FromWord
+
+/-- `H_2(q)` at `q = 2` over `ℚ`: the change of basis to the two eigen-idempotents of `σ₀`
+    (eigenvalues `q` and `-q⁻¹`), `x₊ = a_1 + q a_σ`, `x₋ = a_1 - q⁻¹ a_σ`. The energies and Gram
+    matrix are illustrative inputs, not computed. -/
+def h2ToPrim : Fin 2 → Equiv.Perm (Fin 2) → ℚ :=
+  fun l u => if u = 1 then 1 else if l = 0 then 2 else -1 / 2
+
+def h2Datum (l : List (Fin 1)) : StabilityDatum ℚ (Fin 2) (Equiv.Perm (Fin 2)) :=
+  ofWord { Z := 1, N := 0, protonBlock := [], neutronBlock := [], interBlock := [] }
+    2 (1 / 2) l h2ToPrim ![1, 3] ![![1, 0], ![0, 1]]
+
+-- The empty word: `x = (1, 1)`, stable.
+/-- info: true -/
+#guard_msgs in
+#eval (h2Datum []).decideStable
+
+-- `σ₀² = h σ₀ + 1` with `h = 3/2`: `x = (q², q⁻²) = (4, 1/4)`, not integral, unstable.
+/-- info: false -/
+#guard_msgs in
+#eval (h2Datum [0, 0]).decideStable
 
 end QOU.BraidKnot.StableAtomDecidable
