@@ -134,3 +134,23 @@ Source notes from the translators (translated as written, for the author):
 - quantum-observable-universes, remark ending "The same bracket argument is step (3) of the proof of the fibre-adjoint involution": the remark has no bracket argument; the sentence looks misplaced.
 - quantum-observable-universes, "Slot totality": with $[k]_{q_0}\sim q_0^k/(q_0-1)$ and $q_0>1$ the series $\sum x^k/(k[k]_{q_0})$ has radius $q_0>1$ and converges at $x=1$; the source says radius $q_0^{-1}<1$ and divergence at $x=1$.
 - introduction, named-choices paragraph: says the active choices are "numbered N1 to N68" while the same sentence lists N1 and N68 as retired.
+
+## Addendum 2026-12-19: re-translation after main changed four source blocks
+
+While this branch was open, main edited four blocks in `quantum-observable-universes`: `categorical-action-notation-su2.md`, `q-gaussian-obstruction-at-q0.md`, `q-gaussian-obstruction-at-q0-proof.md` and `vertex-operator.md`. That removed 11 msgids and added 11. Each new segment pairs one-to-one with a removed one. Four were mechanical ($q_0 \to q$ in math). Seven were prose edits: the Heilermann clause, "this step is argued here and not formalised", "for every real $q > 1$", "possible substitutes, not established here", "real $q > 1$" and the vacuum vector $v_{\mathrm{vac}}$. All 55 new msgstrs (11 × ar, es, fr, ru, zh) were rewritten from the earlier translation of the paired segment, and the `.pot` and five `.po` entries were replaced in place.
+
+Mechanical QA, run: the token gate (math, `\cite`, `{#anchor}`, `:defterm`/`:refterm` byte-identical to the source) gave 0 failures on 55. `translation-drift.ts --check` reported 0 newly drifted. `check-translation-catalogue.ts` passed. Every msgid the extractor yields for the four blocks is present in the `.pot` and translated in all five locales.
+
+Blind round trip: a back-translator saw only the 55 target texts, with opaque ids, shuffled and with no English. An adjudicator then compared each back-translation with the English source. Result: 43 ok, 11 minor, 1 major.
+
+- ar, `q-gaussian-obstruction-at-q0-proof` Step 4 (major): the hedge "(this step is argued here and not formalised)" came back as "proven here in prose". Fixed: يُستدَلّ عليها هنا بالحجة ولم تُصَغ صوريًا.
+- ar, `categorical-action-notation-su2` (minor): "the diagonal matrix coefficients of $T$" read as "the coefficients of the diagonal matrix". Fixed: المعاملات القطرية لمصفوفة $T$.
+- ar (minor): "$q$-Gaussian" and "$q$-Fock space" were paraphrased as "with $q$". Logged, not changed.
+- ru (minor): "equivalently" read as "which is equivalent to", and "Fock-space construction" as "Fock construction". Logged, not changed.
+- zh (minor): "Hankel determinants" came back singular, and "a measure" as "the measure". Logged, not changed.
+- ar (minor): an added "So" before the moment-sequence sentence. Logged, not changed.
+- es, fr, zh (minor): "wall" came back as "boundary" or "barrier". These are the catalogue's existing renderings. Logged, not changed.
+- ru (minor): "at $p$" came back as "at the point $p$". Logged, not changed.
+- ar, ru (minor): "translation operator" came back as "shift operator". Logged, not changed.
+
+Every version of "for every real $q > 1$", "iff $-1 \le q \le 1$" and "not established here" came back intact in all five locales.
