@@ -1,3 +1,8 @@
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+import Mathlib.LinearAlgebra.Dimension.Free
+import Mathlib.Algebra.RingQuot
+import Mathlib.LinearAlgebra.TensorAlgebra.Basic
 import Mathlib.RingTheory.TwoSidedIdeal.Operations
 import Mathlib.Tactic
 import Mathlib.LinearAlgebra.Span.Basic
@@ -34,7 +39,8 @@ crossing of the form `σ = a + b·e`; such a crossing satisfies the braid relati
   eigenspace iff `n = 2`, and is strictly smaller for `n ≥ 3`.
 * `isNoetherianRing_of_augmentation`: a ring with a surjective ring map onto `R` (the degree-zero
   part, the augmentation of `Vac(V)`) passes left Noetherianity to `R`. Applied to the augmentation
-  of `Vac(V)` (a surjective ring map, argued in the prose proof), 3(b) makes `R = End(𝟙)` Noetherian.
+  `aug` of `Vac(V)` (`aug_surjective`), 3(b) makes `R = End(𝟙)` Noetherian (`isNoetherianRing_of_vac`).
+* `finrank_ker_eq`: the rank count `(n² − 1, 1)`; `cup_eigenspace_vacuum_algebra` bundles items 1–5.
 -/
 
 namespace CupEigenspace
@@ -193,10 +199,110 @@ theorem one_lt_choose_two {n : ℕ} (hn : 3 ≤ n) : 1 < n.choose 2 :=
   lt_of_lt_of_le (by decide : 1 < (3 : ℕ).choose 2) (Nat.choose_le_choose 2 hn)
 
 /-- **Degree zero.** A ring with a surjective ring map onto `R` (for `Vac(V)`, the augmentation
-onto its degree-zero part) passes left Noetherianity to `R`. The augmentation itself is built in
-the prose proof, not here. -/
+onto its degree-zero part) passes left Noetherianity to `R`. The augmentation itself is `aug` below. -/
 theorem isNoetherianRing_of_augmentation {A : Type*} [Ring A] [IsNoetherianRing A]
     (f : A →+* R) (hf : Function.Surjective f) : IsNoetherianRing R :=
   isNoetherianRing_of_surjective A R f hf
+
+
+/-! ### The rank count and the augmentation -/
+
+/-- **Rank count.** Over a nonzero commutative ring, if `M` is free of rank `n²` and `ker ε` is
+free, then `ker ε` has rank `n² − 1` (and `R·η` rank one): the multiplicities are `(n² − 1, 1)`. -/
+theorem finrank_ker_eq [Nontrivial R] (η : M) (ε : M →ₗ[R] R) {δ : R} (hδ : ε η = δ)
+    (hu : IsUnit δ) {n : ℕ} (e : M ≃ₗ[R] (Fin (n ^ 2) → R))
+    [Module.Free R (LinearMap.ker ε)] :
+    Module.finrank R (LinearMap.ker ε) = n ^ 2 - 1 := by
+  have hc := isCompl_span_ker η ε hδ hu
+  -- `R ≃ R·η`
+  have hinj : Function.Injective (LinearMap.toSpanSingleton R M η) :=
+    smul_eta_injective η ε hδ hu
+  let eη : R ≃ₗ[R] (R ∙ η) :=
+    (LinearEquiv.ofInjective _ hinj).trans
+      (LinearEquiv.ofEq _ _ (LinearMap.span_singleton_eq_range R M η).symm)
+  haveI : Module.Free R (R ∙ η) := Module.Free.of_equiv eη
+  haveI : Module.Finite R (R ∙ η) := Module.Finite.equiv eη
+  haveI : Module.Finite R M := Module.Finite.equiv e.symm
+  haveI : Module.Finite R (LinearMap.ker ε) :=
+    Module.Finite.of_surjective (Submodule.linearProjOfIsCompl _ _ hc.symm)
+      (Submodule.linearProjOfIsCompl_surjective _)
+  have h1 : Module.finrank R (R ∙ η) = 1 := by
+    rw [← eη.finrank_eq, Module.finrank_self]
+  have hM : Module.finrank R M = n ^ 2 := by
+    rw [e.finrank_eq, Module.finrank_fin_fun]
+  have hsum : Module.finrank R ((R ∙ η) × LinearMap.ker ε) = Module.finrank R M :=
+    (Submodule.prodEquivOfIsCompl _ _ hc).finrank_eq
+  rw [Module.finrank_prod, h1, hM] at hsum
+  omega
+
+section Vac
+
+open TensorProduct
+
+variable {V : Type*} [AddCommGroup V] [Module R V]
+
+/-- The image in `T(V)` of a degree-two tensor: `a ⊗ b ↦ ι a * ι b`. -/
+noncomputable def cupMap : V ⊗[R] V →ₗ[R] TensorAlgebra R V :=
+  TensorProduct.lift ((LinearMap.mul R (TensorAlgebra R V)).compl₁₂
+    (TensorAlgebra.ι R) (TensorAlgebra.ι R))
+
+/-- The vacuum algebra `Vac(V) = T(V)/(η)`. -/
+abbrev VacAlg (η : V ⊗[R] V) : Type _ :=
+  RingQuot (fun x y : TensorAlgebra R V => x = cupMap η ∧ y = 0)
+
+theorem algebraMapInv_cupMap (η : V ⊗[R] V) :
+    TensorAlgebra.algebraMapInv (cupMap η) = (0 : R) := by
+  induction η using TensorProduct.induction_on with
+  | zero => simp
+  | tmul a b => simp [cupMap, TensorAlgebra.algebraMapInv]
+  | add x y hx hy => rw [map_add, map_add, hx, hy, add_zero]
+
+/-- **The augmentation** `Vac(V) → R` onto degree zero, a ring map. -/
+noncomputable def aug (η : V ⊗[R] V) : VacAlg η →ₐ[R] R :=
+  RingQuot.liftAlgHom R ⟨TensorAlgebra.algebraMapInv, by
+    rintro _ _ ⟨rfl, rfl⟩; rw [algebraMapInv_cupMap, map_zero]⟩
+
+/-- The augmentation is surjective (split by the scalars). -/
+theorem aug_surjective (η : V ⊗[R] V) : Function.Surjective (aug η) :=
+  fun r => ⟨algebraMap R _ r, (aug η).commutes r⟩
+
+/-- **3(b) makes the scalar ring Noetherian.** -/
+theorem isNoetherianRing_of_vac (η : V ⊗[R] V) [IsNoetherianRing (VacAlg η)] :
+    IsNoetherianRing R :=
+  isNoetherianRing_of_augmentation (aug η).toRingHom (aug_surjective η)
+
+/-- **The proposition, items 1–5 together.** -/
+theorem cup_eigenspace_vacuum_algebra (η : V ⊗[R] V) (ε : V ⊗[R] V →ₗ[R] R) (a b : R) {δ : R}
+    (hδ : ε η = δ) (hu : IsUnit δ) :
+    -- item 1
+    (eOp η ε ∘ₗ eOp η ε = δ • eOp η ε ∧ sigma η ε a b η = (a + b * δ) • η ∧
+      ∀ x, ε x = 0 → sigma η ε a b x = a • x) ∧
+    -- item 2
+    (IsSMulRegular (V ⊗[R] V) b →
+      (∀ x, sigma η ε a b x = (a + b * δ) • x ↔ x ∈ (R ∙ η)) ∧
+      (∀ x, sigma η ε a b x = a • x ↔ ε x = 0)) ∧
+    IsCompl (R ∙ η) (LinearMap.ker ε) ∧ Function.Injective (fun r : R => r • η) ∧
+    (∀ (n : ℕ) (_ : (V ⊗[R] V) ≃ₗ[R] (Fin (n ^ 2) → R)) (_ : Nontrivial R)
+      (_ : Module.Free R (LinearMap.ker ε)), Module.finrank R (LinearMap.ker ε) = n ^ 2 - 1) ∧
+    (∀ n : ℕ, n ^ 2 - 1 = 3 ↔ n = 2) ∧
+    -- item 3
+    (IsUnit b → LinearMap.range (sigma η ε a b - a • LinearMap.id) = (R ∙ η) ∧
+      TwoSidedIdeal.span (cupMap '' (LinearMap.range (sigma η ε a b - a • LinearMap.id) :
+        Set (V ⊗[R] V))) = TwoSidedIdeal.span {cupMap η}) ∧
+    -- item 4
+    (∀ n : ℕ, n.choose 2 = 1 ↔ n = 2) ∧ (∀ n : ℕ, 3 ≤ n → 1 < n.choose 2) ∧
+    -- item 5
+    (IsNoetherianRing (VacAlg η) → IsNoetherianRing R) := by
+  refine ⟨⟨eOp_comp_eOp η ε hδ, sigma_eta η ε a b hδ, fun x hx => sigma_of_ker η ε a b hx⟩,
+    fun hb => ⟨mem_cupEigen_iff η ε a b hδ hu hb, mem_otherEigen_iff η ε a b hδ hu hb⟩,
+    isCompl_span_ker η ε hδ hu, smul_eta_injective η ε hδ hu, ?_, multiplicity_three_one_iff,
+    fun hb => ⟨range_sigma_sub_eq_span η ε a b hδ hu hb,
+      twoSidedIdeal_span_range_eq η ε a b hδ hu hb cupMap⟩,
+    choose_two_eq_one_iff, fun n hn => one_lt_choose_two hn,
+    fun h => isNoetherianRing_of_vac η⟩
+  intro n e _ _
+  exact finrank_ker_eq η ε hδ hu e
+
+end Vac
 
 end CupEigenspace

@@ -28,7 +28,7 @@
     "eigenspace",
     "noetherian"
   ],
-  "leanRef": "qou:CupEigenspace.mem_cupEigen_iff",
+  "leanRef": "qou:CupEigenspace.cup_eigenspace_vacuum_algebra",
   "text": "cup-eigenspace-vacuum-algebra.md",
   "provenance": "authored"
 }
