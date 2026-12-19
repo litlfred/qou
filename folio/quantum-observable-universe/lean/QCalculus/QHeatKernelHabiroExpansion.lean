@@ -129,6 +129,14 @@ def heatKernelHabiroCoeff (α : ℚ) : ℕ → ℚ
   | 4 => α ^ 2 * (α + 3) ^ 2 / 576
   | _ => 0
 
+@[simp] theorem heatKernelHabiroCoeff_zero (α : ℚ) : heatKernelHabiroCoeff α 0 = 1 := rfl
+@[simp] theorem heatKernelHabiroCoeff_one (α : ℚ) : heatKernelHabiroCoeff α 1 = α := rfl
+@[simp] theorem heatKernelHabiroCoeff_two (α : ℚ) : heatKernelHabiroCoeff α 2 = α ^ 2 / 4 := rfl
+@[simp] theorem heatKernelHabiroCoeff_three (α : ℚ) :
+    heatKernelHabiroCoeff α 3 = α ^ 2 * (2 * α + 3) / 72 := rfl
+@[simp] theorem heatKernelHabiroCoeff_four (α : ℚ) :
+    heatKernelHabiroCoeff α 4 = α ^ 2 * (α + 3) ^ 2 / 576 := rfl
+
 /-- At $\alpha = 1$, the first five exact rational Habiro coefficients are
 $(1, 1, 1/4, 5/72, 1/36)$, matching `q_heat_kernel_habiro_cyclotomic_expansion_probe.py`. -/
 theorem heatKernelHabiroCoeff_at_one :
@@ -137,7 +145,8 @@ theorem heatKernelHabiroCoeff_at_one :
     heatKernelHabiroCoeff 1 2 = 1 / 4 ∧
     heatKernelHabiroCoeff 1 3 = 5 / 72 ∧
     heatKernelHabiroCoeff 1 4 = 1 / 36 := by
-  unfold heatKernelHabiroCoeff
+  simp only [heatKernelHabiroCoeff_zero, heatKernelHabiroCoeff_one, heatKernelHabiroCoeff_two,
+    heatKernelHabiroCoeff_three, heatKernelHabiroCoeff_four]
   norm_num
 
 /-- **Unique Forward Triangular Elimination through Order $3$ (`triangular_solve_order3_unique`):**
@@ -154,7 +163,8 @@ theorem triangular_solve_order3_unique {α a0 a1 a2 a3 : ℚ}
     a1 = heatKernelHabiroCoeff α 1 ∧
     a2 = heatKernelHabiroCoeff α 2 ∧
     a3 = heatKernelHabiroCoeff α 3 := by
-  dsimp only [heatKernelHabiroCoeff]
+  simp only [heatKernelHabiroCoeff_zero, heatKernelHabiroCoeff_one, heatKernelHabiroCoeff_two,
+    heatKernelHabiroCoeff_three, heatKernelHabiroCoeff_four]
   refine ⟨h0, h1, ?_, ?_⟩
   · linarith
   · linarith
@@ -167,7 +177,8 @@ theorem habiro_quadratic_jet_remainder (q α : ℚ) :
     habiroPartialSum q (heatKernelHabiroCoeff α) 3 -
       (1 + α * (1 - q) + (α ^ 2 / 2) * (1 - q) ^ 2) =
       -(α ^ 2 / 4) * (1 - q) ^ 3 := by
-  simp only [habiroPartialSum_succ, habiroPartialSum_zero, heatKernelHabiroCoeff, qPoch]
+  simp only [habiroPartialSum_succ, habiroPartialSum_zero, heatKernelHabiroCoeff_zero, heatKernelHabiroCoeff_one, heatKernelHabiroCoeff_two,
+    heatKernelHabiroCoeff_three, heatKernelHabiroCoeff_four, qPoch]
   ring
 
 /-- **Cubic Heat-Kernel Jet Matching (`habiro_cubic_jet_remainder`):**
@@ -179,7 +190,8 @@ theorem habiro_cubic_jet_remainder (q α : ℚ) :
       (1 + α * (1 - q) + (α ^ 2 / 2) * (1 - q) ^ 2 + (α ^ 3 / 6) * (1 - q) ^ 3) =
       (1 - q) ^ 4 *
         ((α ^ 2 * (2 * α + 3) / 72) * (-9 + 5 * (1 - q) - (1 - q) ^ 2)) := by
-  simp only [habiroPartialSum_succ, habiroPartialSum_zero, heatKernelHabiroCoeff, qPoch]
+  simp only [habiroPartialSum_succ, habiroPartialSum_zero, heatKernelHabiroCoeff_zero, heatKernelHabiroCoeff_one, heatKernelHabiroCoeff_two,
+    heatKernelHabiroCoeff_three, heatKernelHabiroCoeff_four, qPoch]
   ring
 
 /-! ## 3. $q$-Borel Reflection Identity and Archimedean Divergence at $q_0 > 1$ -/
@@ -285,8 +297,9 @@ theorem dp_heatKernel_coeffs_specialize_rat (α : ℚ) :
       (α ^ 2 / 2) / 2 = heatKernelHabiroCoeff α 2 ∧
       (2 * (α ^ 3 / 6) + α ^ 2 / 2) / 12 = heatKernelHabiroCoeff α 3 ∧
       (4 * (α ^ 4 / 24) + 6 * (α ^ 3 / 6) + 3 * (α ^ 2 / 2)) / 96 = heatKernelHabiroCoeff α 4 := by
-  unfold heatKernelHabiroCoeff
-  refine ⟨rfl, rfl, by ring, by ring, by ring⟩
+  simp only [heatKernelHabiroCoeff_zero, heatKernelHabiroCoeff_one, heatKernelHabiroCoeff_two,
+    heatKernelHabiroCoeff_three, heatKernelHabiroCoeff_four]
+  refine ⟨trivial, trivial, by ring, by ring, by ring⟩
 
 end DividedPowerHeatKernel
 
