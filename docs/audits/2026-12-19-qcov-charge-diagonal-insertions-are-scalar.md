@@ -222,3 +222,20 @@ Coordinator order 2026-12-19 16:07Z, third item: the scale `c_em`.
   is therefore about 1% of an arm that is itself about 1% of the 0.58–1.30 MeV literature band.
 - **No choice is made against data.** Neither exchange is selected, no unit, shape or mass is changed,
   and no row is wired.
+
+## Scale result
+
+Probe: `computations/qcov/qcov_magnetic_scale_comparison_probe.py`. It uses exact Fractions and passes
+4 of 4 checks.
+
+- **S1 holds.** `c_em` is not derived. The contact density and the strand mass come from no CAL-1/2/3
+  route in the corpus, so the scale half of bean `qou-qcov` stays open, behind `qou-1jqd`.
+- **S2, comparison column only.** At `q₀` the n − p charge-spin factor is −0.332133481672 (classical
+  swap) and −0.335097589155 (q-exchange). Under the 2026-12-03 labelled reading, these give
+  `ΔE_M = +0.010075826606` MeV and `+0.010165747781` MeV. The reading's classical value is
+  +0.01011222612 MeV.
+- **The prediction holds.** Both values are within 1·10⁻⁴ MeV of the reading (−3.6·10⁻⁵ and
+  +5.4·10⁻⁵ MeV). The sign is kept, so the magnetic term still opposes Coulomb.
+- **What this means.** The q-deformation does not change the EM n − p picture. The magnetic arm stays
+  about 0.01 MeV against a 0.58–1.30 MeV band, and the gap is in the Coulomb scale and the missing
+  Cottingham pieces, not in the spin algebra. Nothing is wired, and neither exchange is selected.
