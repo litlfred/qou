@@ -57,3 +57,26 @@ Close jjge's stated purpose: there is no digit-tail refresh to do. The two
 substantive drifts, the failing deuteron assertion and the q-Bessel order,
 are real stale witnesses with consequences. They belong to their own
 producers' owners and should not be silently regenerated here.
+
+## Bisect: why binding_perblock_bond_type_a3 no longer reproduces its witness
+
+The drift does not come from `y_lambda_at`. It is the intra-nucleon braid word.
+Commit `7db032fb48` (2026-09-05, bean `qou-hu1f`) changed the default
+`intra_order` of `canonical_braid_crossings.atom_canonical_crossings` from
+`"grouped"` to `"borromean"`, so each nucleon's intra word is now β_Bor =
+(σ₀σ₁⁻¹)³. The probe calls `atomic_braid_to_crossings` without the argument,
+so it picked up the new word.
+
+Measured at H_6, proton q₀, convention D, bond energies in MeV:
+
+| intra_order | pn | pp | nn |
+|---|---|---|---|
+| `borromean` (current default) | 0.16455 | 0.43444 | 0.14261 |
+| `grouped` (pre-2026-09-05) | 2.32969 | 2.12836 | 2.43558 |
+
+The `grouped` row reproduces the committed witness. E₀ and y_λ are unchanged,
+and the convention-C y_λ gives the same `borromean` row.
+
+Whether the probe should pin `intra_order="grouped"` as a historical record or
+be re-scored on β_Bor is a question about which word is canonical. That word is
+ruled, so the decision is the owner's. Nothing is changed here.
