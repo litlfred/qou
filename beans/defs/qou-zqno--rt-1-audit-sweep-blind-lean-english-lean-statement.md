@@ -2,7 +2,7 @@
 # qou-zqno
 $schema: bean/1.0.0
 title: 'RT-1 (Audit Sweep): Blind `Lean -> English -> Lean` Statement Round-Trip & Paper Statement Equivalence Across Provable Claims'
-status: todo
+status: in-progress
 type: task
 priority: critical
 created_at: 2026-11-19T16:50:59Z
@@ -49,3 +49,12 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Not closed: no new RT-1 pass on main since its last note.
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+## 2026-12-19 pass 4 (thread "Prove TL normal forms are a basis")
+10 blocks sampled from a population of 849, sha256(label) order, excluding the 71 already audited. Audit: docs/audits/2026-12-19-roundtrip-blind-audit-pass4.md, PR 16047. Results:
+- 6 faithful.
+- P06 prop:braid-closure-geometry: the genus relation is assumed, not derived (major).
+- P09 prop:lepton-connector-monodromy: lean.ref covers 1 of 7 items, and items 5 and 7 were not located (open).
+- P07: partial reference.
+- P02 and P10: each has a tautological conjunct.
+The owner decisions are listed in §4 of the audit. Stays in-progress: further passes remain (81 of 849 done).
