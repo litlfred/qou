@@ -1562,6 +1562,7 @@ import QOU.FluidDynamics.KMOThreeDRGauge
 import QOU.FluidDynamics.KhesinHelicityAlgebraic
 import QOU.FluidDynamics.LambCalculus
 import QOU.FluidDynamics.NuQWhichHalf
+import QOU.FluidDynamics.PolynomialQuantumStress
 import QOU.FluidDynamics.QuantumPressureStability
 import QOU.FluidDynamics.RelationalQuantumPressureGradient
 import QOU.FluidDynamics.SurfaceBraidMarkovCharacter
