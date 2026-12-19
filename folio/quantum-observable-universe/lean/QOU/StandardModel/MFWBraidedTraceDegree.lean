@@ -661,7 +661,6 @@ def laurentFiltration : ZFiltration (LaurentPolynomial K) where
     rw [AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, hx n hn, neg_zero]
   mono {_ _} h _ hx n hn := hx n (by omega)
   mul_mem {j j' x y} hx hy n hn := by
-    classical
     rw [AddMonoidAlgebra.coeff_mul, Finsupp.sum]
     refine Finset.sum_eq_zero fun u hu => ?_
     rw [Finsupp.sum]
@@ -675,7 +674,6 @@ def laurentFiltration : ZFiltration (LaurentPolynomial K) where
 theorem laurent_mul_top {i j : ℤ} {x y : LaurentPolynomial K}
     (hx : x ∈ (laurentFiltration K).D i) (hy : y ∈ (laurentFiltration K).D j) :
     (x * y).coeff (i + j) = x.coeff i * y.coeff j := by
-  classical
   rw [AddMonoidAlgebra.coeff_mul, Finsupp.sum]
   rw [Finset.sum_eq_single i]
   · rw [Finsupp.sum, Finset.sum_eq_single j]

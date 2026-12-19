@@ -18,7 +18,7 @@ namespace NumberField
 
 noncomputable section
 
-open Module Matrix Finset
+open Module Finset
 
 attribute [local instance] Matrix.seminormedAddCommGroup
 

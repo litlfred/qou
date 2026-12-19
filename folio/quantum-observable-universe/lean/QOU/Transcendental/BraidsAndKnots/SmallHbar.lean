@@ -31,9 +31,9 @@ theorem norm_exp_sub_one_le (x : R) : ‖NormedSpace.exp x - 1‖ ≤ Real.exp �
   have hs := NormedSpace.expSeries_summable' (𝕂 := ℝ) x
   have hr := Real.summable_pow_div_factorial ‖x‖
   have e1 : NormedSpace.exp x = ∑' n : ℕ, ((n.factorial : ℝ))⁻¹ • x ^ n := by
-    rw [NormedSpace.exp_eq_tsum]
+    rw [NormedSpace.exp_eq_tsum ℝ]
   have e2 : Real.exp ‖x‖ = ∑' n : ℕ, ((n.factorial : ℝ))⁻¹ • ‖x‖ ^ n := by
-    rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum]
+    rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum ℝ]
   rw [e1, e2, hs.tsum_eq_zero_add,
     (NormedSpace.expSeries_summable' (𝕂 := ℝ) ‖x‖).tsum_eq_zero_add]
   simp only [pow_zero, Nat.factorial_zero, Nat.cast_one, inv_one, one_smul, add_sub_cancel_left]
@@ -88,8 +88,8 @@ theorem norm_mul_sub_one_le (x y : R) :
   rw [e]
   calc ‖(x - 1) * (y - 1) + (x - 1) + (y - 1)‖
       ≤ ‖x - 1‖ * ‖y - 1‖ + ‖x - 1‖ + ‖y - 1‖ := by
-        refine (norm_add_le _ _).trans (add_le_add_right ((norm_add_le _ _).trans
-          (add_le_add_right (norm_mul_le _ _) _)) _)
+        refine (norm_add_le _ _).trans (add_le_add_left ((norm_add_le _ _).trans
+          (add_le_add_left (norm_mul_le _ _) _)) _)
     _ = _ := by ring
 
 omit [CompleteSpace R] in
@@ -226,6 +226,11 @@ open QOU.KZ.KZPentagon
 
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R] [NormOneClass R]
 
+/-- `NormedSpace.exp` lemmas need a `ℚ`-algebra structure; restrict scalars from `ℂ`
+(Lean v4.35 port: Mathlib now states them over `ℚ`). -/
+noncomputable local instance (priority := 10) normedAlgebraRatOfCR : NormedAlgebra ℚ R :=
+  NormedAlgebra.restrictScalars ℚ ℂ R
+
 omit [NormedAlgebra ℂ R] [CompleteSpace R] [NormOneClass R] in
 theorem norm_mul_sub_one_le' {x y : R} {d e : ℝ} (hx : ‖x - 1‖ ≤ d) (hy : ‖y - 1‖ ≤ e) :
     ‖x * y - 1‖ ≤ (1 + d) * (1 + e) - 1 := by
@@ -261,7 +266,9 @@ theorem norm_Φ_sub_one_le (A B : R) (hA : NonResonant A) (hB : NonResonant B) {
   set TB' := NormedSpace.exp ((-Real.log (1 / 2)) • B)
   have hG' : S₀ * TA = S₁ * TB * Φ A B hA hB := by
     have e : (1 : ℝ) - 1 / 2 = 1 / 2 := by norm_num
-    simpa only [G₀, G₁, tpow, e] using hG
+    have h := hG
+    simp only [G₀, G₁, tpow, e] at h
+    exact h
   have hlog : |Real.log (1 / 2)| = Real.log 2 := by
     rw [one_div, Real.log_inv, abs_neg, abs_of_nonneg (Real.log_nonneg one_le_two)]
   have hlog' : |-Real.log (1 / 2)| = Real.log 2 := by rw [abs_neg, hlog]
@@ -282,7 +289,7 @@ theorem norm_Φ_sub_one_le (A B : R) (hA : NonResonant A) (hB : NonResonant B) {
     have hd4 : 0 < 1 - 4 * a := by linarith
     calc ‖S₁ - 1‖ / (1 - ‖S₁ - 1‖) ≤ (a / (1 - 3 * a)) / (1 - a / (1 - 3 * a)) := by
           gcongr
-          · linarith
+          all_goals linarith
     _ = a / (1 - 4 * a) := by
           rw [show (1 : ℝ) - a / (1 - 3 * a) = (1 - 4 * a) / (1 - 3 * a) by
             rw [eq_div_iff hd3.ne', sub_mul, div_mul_cancel₀ _ hd3.ne']; ring,

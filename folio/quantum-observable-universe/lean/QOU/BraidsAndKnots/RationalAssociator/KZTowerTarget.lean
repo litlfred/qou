@@ -2,6 +2,7 @@ import QOU.BraidsAndKnots.RationalAssociator.ExpHalfTrunc
 import QOU.BraidsAndKnots.RationalAssociator.PentagonObstruction
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Mathlib.RingTheory.Ideal.Quotient.Operations
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The KZ fallback for a rational associator: what the descent actually needs

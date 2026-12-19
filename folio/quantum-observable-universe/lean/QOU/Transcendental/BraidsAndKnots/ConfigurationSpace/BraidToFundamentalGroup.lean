@@ -43,9 +43,9 @@ noncomputable def braidToPi1 (n : ℕ) :
         loopClass n q * loopClass n p = loopClass n s * loopClass n r := by
       intro p q r s h
       apply Iso.ext
-      change (Path.Homotopic.Quotient.comp ⟦p⟧ ⟦q⟧ : Path.Homotopic.Quotient _ _) =
-        Path.Homotopic.Quotient.comp ⟦r⟧ ⟦s⟧
-      rw [← Path.Homotopic.comp_lift, ← Path.Homotopic.comp_lift]
+      change (Path.Homotopic.Quotient.trans ⟦p⟧ ⟦q⟧ : Path.Homotopic.Quotient _ _) =
+        Path.Homotopic.Quotient.trans ⟦r⟧ ⟦s⟧
+      rw [← comp_lift', ← comp_lift']
       exact Quotient.sound h
     have three : ∀ p q r s t u : Path (UConf.mk (stdConf (n + 1))) (UConf.mk (stdConf (n + 1))),
         (p.trans (q.trans r)).Homotopic (s.trans (t.trans u)) →
@@ -53,11 +53,11 @@ noncomputable def braidToPi1 (n : ℕ) :
           loopClass n u * loopClass n t * loopClass n s := by
       intro p q r s t u h
       apply Iso.ext
-      change (Path.Homotopic.Quotient.comp ⟦p⟧ (Path.Homotopic.Quotient.comp ⟦q⟧ ⟦r⟧) :
+      change (Path.Homotopic.Quotient.trans ⟦p⟧ (Path.Homotopic.Quotient.trans ⟦q⟧ ⟦r⟧) :
         Path.Homotopic.Quotient _ _) =
-        Path.Homotopic.Quotient.comp ⟦s⟧ (Path.Homotopic.Quotient.comp ⟦t⟧ ⟦u⟧)
-      rw [← Path.Homotopic.comp_lift, ← Path.Homotopic.comp_lift, ← Path.Homotopic.comp_lift,
-        ← Path.Homotopic.comp_lift]
+        Path.Homotopic.Quotient.trans ⟦s⟧ (Path.Homotopic.Quotient.trans ⟦t⟧ ⟦u⟧)
+      rw [← comp_lift', ← comp_lift', ← comp_lift',
+        ← comp_lift']
       exact Quotient.sound h
     rintro r (⟨i, j, hij, rfl⟩ | ⟨i, h, rfl⟩)
     · simp only [map_mul, map_inv, FreeGroup.lift_apply_of]

@@ -49,7 +49,7 @@ def wN (n : ℕ) : Fin n × Fin 4 → ℤ × (ℤ × ℤ) := fun p => (1, lorent
 
 theorem wN_weight_fst (n : ℕ) (d : Fin n × Fin 4 →₀ ℕ) :
     (Finsupp.weight (wN n) d).1 = (d.degree : ℤ) := by
-  rw [Finsupp.weight_apply, Finsupp.sum, Prod.fst_sum, Finsupp.degree, Nat.cast_sum]
+  rw [Finsupp.weight_apply, Finsupp.sum, Prod.fst_sum, Finsupp.degree_apply, Nat.cast_sum]
   simp [wN]
 
 theorem wN_fibre_finite (n : ℕ) (m : ℤ × (ℤ × ℤ)) :

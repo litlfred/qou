@@ -6,6 +6,9 @@ import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Algebra.Category.ModuleCat.Basic
 import Mathlib.CategoryTheory.Linear.LinearFunctor
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The fibre functor `ρ : TLCat K δ ⥤ ModuleCat K` (milestone M7)
 
@@ -126,7 +129,7 @@ theorem rho_eq_Wt (q : K) {n m : ℕ} (d : TLDiagram n m) (x : Fin m → Fin 2)
       omega
   · intro e he
     have he' := List.mem_toFinset.mp he
-    simp only
+    try simp only
     rw [partner_fst d.w he']
   · intro p _; rfl
   · intro e he
@@ -962,7 +965,7 @@ theorem good_Cap (N : ℕ) : Good q (dg (δ := δ) (TLRect.Cap N)) :=
     obtain ⟨rfl, rfl⟩ := Prod.mk.inj (Option.some.inj he)
     rw [rho_mul_Cap, pow_zero, one_smul]
 
-theorem good_toEnd (n : ℕ) (x : TLFin K δ n) : Good q (toEnd δ n x) := by
+theorem good_toEnd (n : ℕ) (x : TLFin K δ n) : Good q (toEnd δ n x).asHom := by
   induction mem_adjoin_e x using Algebra.adjoin_induction with
   | mem y hy =>
     obtain ⟨i, rfl⟩ := hy
@@ -971,7 +974,7 @@ theorem good_toEnd (n : ℕ) (x : TLFin K δ n) : Good q (toEnd δ n x) := by
   | algebraMap r =>
     rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one]
     exact good_smul r (good_id (n + 1))
-  | add x y _ _ hx hy => rw [map_add]; exact good_add hx hy
+  | add x y _ _ hx hy => rw [map_add, toEnd_add_asHom]; exact good_add hx hy
   | mul x y _ _ hx hy => rw [toEnd_mul]; exact good_comp hy hx
 
 /-- **Square diagrams are good**: each is a loop-free product of generators (`dg_mem_range`). -/
@@ -984,7 +987,7 @@ theorem good_square (N : ℕ) (d : TLDiagram N N) : Good q (dg (δ := δ) d) := 
     rw [this, ← id_eq_dg]; exact good_id 0
   | succ n =>
     obtain ⟨x, hx⟩ := dg_mem_range δ n d
-    rw [← hx]; exact good_toEnd hq hδ n x
+    rw [show dg (δ := δ) d = (toEnd δ n x).asHom from (congrArg End.asHom hx).symm]; exact good_toEnd hq hδ n x
 
 /-- **The cup is good**: `∩ ≫ ∪ = U_N`, both `∩` and `U_N` are good, and `ρ(∩)` cancels on the
 right. -/

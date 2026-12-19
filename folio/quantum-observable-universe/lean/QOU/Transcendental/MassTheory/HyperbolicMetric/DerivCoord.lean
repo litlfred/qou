@@ -11,6 +11,9 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `HyperbolicMetric`, step 32 of 35: `deriv_coord`
 
@@ -33,7 +36,7 @@ theorem deriv_coord {γ : ℝ → E} {t : ℝ} (hγ : DifferentiableAt ℝ γ t)
     HasDerivAt (fun s => (γ s) i) ((deriv γ t) i) t := by
   have h := hγ.hasDerivAt
   have := (coordCLM i).hasFDerivAt.comp_hasDerivAt t h
-  simpa [coordCLM_apply] using this
+  exact this
 
 
 end QOU.Archimedean.HyperbolicMetric

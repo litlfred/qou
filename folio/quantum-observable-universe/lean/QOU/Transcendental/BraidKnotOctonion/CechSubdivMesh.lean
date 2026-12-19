@@ -147,7 +147,8 @@ noncomputable def subdiv {a b : S.T.V} (hab : a ≠ b) : GTri Ω where
     change (S.T.H (homeo S.T.F hab q)).1 = _
     rw [S.hP]
     funext i
-    simp only [homeo_apply, fwd, add_mul, Finset.sum_add_distrib]
+    change ∑ w, fwd a b q.1 w * S.P w i = _
+    simp only [fwd, add_mul, Finset.sum_add_distrib]
     change _ = ∑ x : Option S.T.V, q.1 x * Option.elim x (fun i => (S.P a i + S.P b i) / 2) S.P i
     rw [sum_option]
     simp only [Option.elim]

@@ -8,6 +8,9 @@ import QOU.Core.Cech.ColimitH1
 import QOU.Core.Cech.OpenCocycleAlgebra
 import QOU.Core.Cech.OpenColimitAlgebra
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Cover-Colimit $\check{H}^1$, Sheaf-Torsor Classification, and Unconditional Paracompact Čech $c_1$
 
@@ -437,7 +440,7 @@ theorem cechH1Class_transition_eq_of_equivariantHom
   have hφ_nat : ∀ {V' V : Opens X} (k : V' ⟶ V) (p : P.carrier.obj (op V)),
       φV V' (P.carrier.map k.op p) = Q.carrier.map k.op (φV V p) := by
     intro V' V k p
-    exact congr_fun (φ.1.naturality (Over.homMk k (Subsingleton.elim _ _) :
+    exact ConcreteCategory.congr_hom (φ.1.naturality (Over.homMk k (Subsingleton.elim _ _) :
       Over.mk (homOfLE le_top : V' ⟶ ⊤) ⟶ Over.mk (homOfLE le_top : V ⟶ ⊤)).op) p
   have hφ_smul : ∀ (V : Opens X) (a : (contPresheaf X G ⋙ forget GrpCat).obj (op V))
       (p : P.carrier.obj (op V)),
@@ -486,6 +489,7 @@ theorem cechH1Class_transition_eq_of_equivariantHom
     simp only [op_comp, Functor.map_comp, types_comp_apply]
     erw [← Q.torsor.action.map_smul a.op (g p) (Q.carrier.map (σ₂.f p).op (s₂ p.2))]
     rw [torsorQuot_spec Q, ← hφ_nat a]
+    all_goals rfl
   have heq_mul :
       (pullOneCocycle 𝒰₁.obj σ₁.r σ₁.f (toOneCocycle (transition P s₁))).ev p q a b *
         (contPresheaf X G).map b.op (g q) =
@@ -544,7 +548,9 @@ noncomputable def cechH1EquivSheafTorsor (X : Type) [TopologicalSpace X]
           rw [← types_comp_apply, ← Functor.map_comp, ← types_comp_apply, ← Functor.map_comp,
             ← op_comp, ← op_comp]
           exact (contTorsor_transition x.adm x.c (ρ.r j) (ρ.r j') (a ≫ ρ.f j) (b ≫ ρ.f j')).symm
-        simpa only [htr_eq] using sheafTorsorIsoRel_descent P h𝒱 s'
+        have hX := sheafTorsorIsoRel_descent P h𝒱 s'
+        simp only [htr_eq] at hX
+        exact hX
       | coh 𝒰 h𝒰 c₁ c₂ hrel =>
         obtain ⟨h, hh⟩ := hrel
         let P := contTorsor h𝒰 c₁
@@ -567,7 +573,9 @@ noncomputable def cechH1EquivSheafTorsor (X : Type) [TopologicalSpace X]
           erw [hmul]
           rw [P.isMulAction.mul_smul, ← contTorsor_transition h𝒰 c₁ i j a b]
           exact rfl
-        simpa only [htr_eq] using sheafTorsorIsoRel_descent P h𝒰 s')
+        have hX := sheafTorsorIsoRel_descent P h𝒰 s'
+        simp only [htr_eq] at hX
+        exact hX)
   invFun := Quotient.lift
     (fun P => cechH1Class (torsorSectionCover P) (isOpenCover_torsorSectionCover P)
       (toOneCocycle (transition P (torsorSectionSec P))))

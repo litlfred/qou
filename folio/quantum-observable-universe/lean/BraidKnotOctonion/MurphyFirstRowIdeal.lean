@@ -131,7 +131,7 @@ theorem firstRowLens_sorted (m : ℕ) : (firstRowLens m).Pairwise (· ≥ ·) :=
   norm_num
 
 /-- The shape `(4, 1^m)`. -/
-def firstRow (m : ℕ) : YoungDiagram := YoungDiagram.ofRowLens _ (firstRowLens_sorted m)
+def firstRow (m : ℕ) : YoungDiagram := YoungDiagram.ofRowLens _ (firstRowLens_sorted m).sortedGE
 
 theorem rowLens_firstRow (m : ℕ) : (firstRow m).rowLens = firstRowLens m :=
   YoungDiagram.rowLens_ofRowLens_eq_self fun x hx => by
@@ -149,9 +149,9 @@ theorem nOf_firstRow (m : ℕ) : Specht.nOf (firstRow m) = m + 3 + 1 := by
 def firstRowPart (m : ℕ) : PartOf (m + 3 + 1) := ⟨firstRow m, nOf_firstRow m⟩
 
 theorem rowLen_firstRow_zero (m : ℕ) : (firstRow m).rowLen 0 = 4 := by
-  have h := YoungDiagram.rowLen_ofRowLens (w := firstRowLens m) (hw := firstRowLens_sorted m)
+  have h := YoungDiagram.rowLen_ofRowLens (w := firstRowLens m) (hw := (firstRowLens_sorted m).sortedGE)
     ⟨0, by simp [firstRowLens]⟩
-  simpa [firstRowLens] using h
+  exact h
 
 /-- **Every shape lexicographically at or above `(4, 1^m)` has first row at least `4`.** -/
 theorem firstRow_of_lexGe (ν : PartOf (m + 3 + 1))

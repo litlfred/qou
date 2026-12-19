@@ -83,7 +83,7 @@ theorem le_integral_mul_kern (hT : 0 < T) {G : ℝ → ℝ} (hG : Measurable G) 
   have hlow : ∫ y, (-(2 * M) * kern T y + (2 * G x₀ + M) * (Ioc (-h) h).indicator (kern T) y)
       ≤ ∫ y, (G (c - y) + G (c + y)) * kern T y := by
     refine integral_mono ((hk.const_mul _).add
-      ((hk.indicator measurableSet_Ioc).const_mul _)) (by simpa [add_mul] using i1.add i2)
+      ((hk.indicator measurableSet_Ioc).const_mul _)) (by simp only [add_mul]; exact i1.add i2)
       fun y => ?_
     have hk0 := kern_nonneg hT y
     have a1 := abs_le.1 (hM (c - y))
@@ -401,7 +401,7 @@ theorem kolmogorov_sharp {μ : Measure ℝ} [IsProbabilityMeasure μ]
     rw [hCdef, C0]; have := Real.exp_pos 1; positivity
   have hmeas : Measurable fun x : ℝ => σ⁻¹ * x := measurable_const.mul measurable_id
   set ν := μ.map (fun x : ℝ => σ⁻¹ * x) with hν
-  haveI : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map hmeas.aemeasurable
+  haveI : IsProbabilityMeasure ν := (Measure.isProbabilityMeasure_map_iff hmeas.aemeasurable).2 inferInstance
   have hνi : Integrable id ν := by
     rw [hν, integrable_map_measure measurable_id.aestronglyMeasurable hmeas.aemeasurable]
     exact (integrable_id_of_exp hexp).const_mul σ⁻¹

@@ -57,7 +57,7 @@ theorem lexSorted_of_mem_region {τ : Equiv.Perm (Fin (m + 1))} {j : Fin m}
           have := congrArg (Equiv.swap j.castSucc j.succ) h2
           simpa using this
         rw [e1, e2] at hkl
-        exact absurd hkl (not_lt.2 (Fin.castSucc_lt_succ j).le)))
+        exact absurd hkl (not_lt.2 (Fin.castSucc_lt_succ (i := j)).le)))
 
 
 end KZHolonomy

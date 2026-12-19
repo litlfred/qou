@@ -1,5 +1,8 @@
 import BraidKnotOctonion.QuantumSl2MirrorConj
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The mirror clasp and van der Veen's `C(n, t⁻¹)`
 
@@ -417,7 +420,7 @@ theorem claspBar_hwVec (j : ℕ) (hj : j ≤ m) :
   simp only [claspWith_hw_row0 j hj]
   rw [Finset.sum_congr rfl (g := fun c : Fin (m + 1) =>
       if (c : ℕ) ≤ j then vdvTerm s⁻¹ (j - c) c (m - j) else 0) (fun c _ => by
-    dsimp only
+    try dsimp only
     split_ifs with hc
     · exact mirrorTerm_eq_vdvTerm s hs hq2 m j c hc hj hm
     · rfl)]

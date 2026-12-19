@@ -1,5 +1,8 @@
 import QOU.Transcendental.MassTheory.BlochWignerFiveTermInstance.DNZInv
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `BlochWignerFiveTermInstance`, step 9 of 24: `hasFDerivAt_comp_of_hasDerivAt`
 
@@ -23,7 +26,7 @@ theorem hasFDerivAt_comp_of_hasDerivAt {F : ℂ → ℝ} {g : ℂ → ℂ} {d z 
     HasFDerivAt (fun w => F (g w))
       (Complex.imCLM.comp ((ContinuousLinearMap.mul ℝ ℂ) (cD (g z) * d))) z := by
   have h := hF.comp z (hg.hasFDerivAt.restrictScalars ℝ)
-  convert h using 1
+  refine h.congr_fderiv ?_
   ext v
   simp [DLin_apply, mul_assoc, mul_comm d v]
 

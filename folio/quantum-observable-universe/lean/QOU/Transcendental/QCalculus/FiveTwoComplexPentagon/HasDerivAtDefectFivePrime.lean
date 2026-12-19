@@ -1,5 +1,8 @@
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.HasDerivAtDefectFive
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `FiveTwoComplexPentagon`, step 14 of 43: `hasDerivAt_defectFive'`
 
@@ -24,7 +27,9 @@ theorem hasDerivAt_defectFive' (h : PentagonRegular y x) :
   obtain ⟨hx, -, h4, h5⟩ := h
   have hinner : HasDerivAt (fun w : ℂ => 1 - (1 - y) / (1 - w * y))
       (-((1 - y) * y / (1 - x * y) ^ 2)) x := by
-    simpa using (hasDerivAt_const x (1 : ℂ)).sub (hasDerivAt_argFive y hd)
+    have h := (hasDerivAt_const x (1 : ℂ)).sub (hasDerivAt_argFive y hd)
+    rw [zero_sub] at h
+    exact h
   have L5' := (Complex.hasDerivAt_log (one_sub_mem_slitPlane_iff.mpr h5.2)).comp x hinner
   have L1 := hasDerivAt_clog_one_sub (one_sub_mem_slitPlane_iff.mpr hx.2)
   have L2 := hasDerivAt_clog_one_sub_mul h4.1

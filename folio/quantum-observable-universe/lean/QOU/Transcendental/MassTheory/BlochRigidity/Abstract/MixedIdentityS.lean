@@ -8,6 +8,9 @@ import QOU.Transcendental.MassTheory.BlochRigidity.Growth
 import QOU.Transcendental.MassTheory.BlochRigidity.Vanishing
 import QOU.Transcendental.MassTheory.BlochSuslinComplex
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `Abstract`, step 9 of 23: `mixed_identityS`
 
@@ -47,10 +50,10 @@ theorem mixed_identityS (hΦ : ∀ z, z ≠ 0 → z ≠ 1 → S.mem z (fun w => 
   have mω : ∀ z, z ≠ 0 → z ≠ 1 → S.mem z ω := fun z h0 h1 => S.mem_dz (hΦ z h0 h1)
   have g1 : HasDerivAt (fun x => y / x) (-y / x ^ 2) x := by
     convert (hasDerivAt_const x y).div (hasDerivAt_id x) hx0 using 1
-    simp
+    all_goals first | ring1 | simp | (funext xx; simp)
   have g5 : HasDerivAt (fun x => (1 - x) / (1 - y)) (-1 / (1 - y)) x := by
     convert ((hasDerivAt_const x (1 : ℂ)).sub (hasDerivAt_id x)).div_const (1 - y) using 1
-    simp
+    all_goals first | ring1 | simp | (funext xx; simp)
   have g4 : HasDerivAt (fun x => y / x * ((1 - x) / (1 - y))) (-y / (x ^ 2 * (1 - y))) x := by
     convert g1.mul g5 using 1
     field_simp

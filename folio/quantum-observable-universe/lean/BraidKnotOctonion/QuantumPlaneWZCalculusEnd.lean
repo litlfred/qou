@@ -181,20 +181,20 @@ theorem dv_v_mul (x : P) : dv q (v * x) = x + q ^ 2 • (v * dv q x) := by
 /-- **`∂_v ∂_u = q ∂_u ∂_v`.** -/
 theorem dv_du (x : P) : dv q (du q x) = q • du q (dv q x) := by
   refine left_induction (C := fun x => dv q (du q x) = q • du q (dv q x))
-    (by dsimp only; rw [du_one, dv_one, map_zero, map_zero, smul_zero]) (fun h ih => ?_) (fun h ih => ?_)
+    (by (try dsimp only); rw [du_one, dv_one, map_zero, map_zero, smul_zero]) (fun h ih => ?_) (fun h ih => ?_)
     (fun a b ha hb => ?_) (fun r a ha => ?_) x
-  · dsimp only at ih ⊢
+  · try dsimp only at ih ⊢
     rw [du_u_mul, dv_u_mul, map_add, map_add, LinearMap.map_smul, LinearMap.map_smul, dv_u_mul,
       dv_v_mul, LinearMap.map_smul, du_u_mul, ih]
     simp only [smul_add, mul_smul_comm, smul_smul]
     linear_combination (norm := module)
-  · dsimp only at ih ⊢
+  · try dsimp only at ih ⊢
     rw [du_v_mul, dv_v_mul, LinearMap.map_smul, dv_v_mul, map_add, LinearMap.map_smul, du_v_mul,
       ih]
     simp only [smul_add, mul_smul_comm, smul_smul]
-  · dsimp only at ha hb ⊢
+  · try dsimp only at ha hb ⊢
     rw [map_add, map_add, map_add, map_add, ha, hb, smul_add]
-  · dsimp only at ha ⊢
+  · try dsimp only at ha ⊢
     rw [LinearMap.map_smul, LinearMap.map_smul, ha, LinearMap.map_smul, LinearMap.map_smul,
       smul_comm]
 
@@ -230,22 +230,22 @@ theorem dilat_apply (x : P) :
 /-- **The dilatation is the grading automorphism** `u ↦ q² u, v ↦ q² v`. -/
 theorem dilat_eq (x : P) : dilat q x = grade (q ^ 2) x := by
   refine left_induction (C := fun x => dilat q x = grade (q ^ 2) x)
-    (by dsimp only; rw [dilat_apply, du_one, dv_one, map_one]; simp) (fun h ih => ?_) (fun h ih => ?_)
+    (by (try dsimp only); rw [dilat_apply, du_one, dv_one, map_one]; simp) (fun h ih => ?_) (fun h ih => ?_)
     (fun a b ha hb => ?_) (fun r a ha => ?_) x
-  · dsimp only at ih ⊢
+  · try dsimp only at ih ⊢
     rw [map_mul (grade (q := q) (q ^ 2)), ← ih, grade, liftP_u, dilat_apply, dilat_apply, du_u_mul, dv_u_mul]
     simp only [smul_add, mul_add, mul_smul_comm, smul_mul_assoc, smul_smul, ← mul_assoc]
     rw [uv]
     simp only [smul_mul_assoc, smul_smul, mul_assoc]
     linear_combination (norm := module)
-  · dsimp only at ih ⊢
+  · try dsimp only at ih ⊢
     rw [map_mul (grade (q := q) (q ^ 2)), ← ih, grade, liftP_v, dilat_apply, dilat_apply, du_v_mul, dv_v_mul]
     simp only [smul_add, mul_add, mul_smul_comm, smul_mul_assoc, smul_smul, ← mul_assoc]
     rw [uv]
     simp only [smul_mul_assoc, smul_smul, mul_assoc]
     linear_combination (norm := module)
-  · dsimp only at ha hb ⊢; rw [map_add, map_add, ha, hb]
-  · dsimp only at ha ⊢; rw [LinearMap.map_smul, ha, map_smul]
+  · (try dsimp only at ha hb ⊢); rw [map_add, map_add, ha, hb]
+  · (try dsimp only at ha ⊢); rw [LinearMap.map_smul, ha, map_smul]
 
 /-! ### The Casimir is a function of the dilatation -/
 

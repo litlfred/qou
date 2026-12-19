@@ -6,7 +6,7 @@ Roth's Lemma requires.  Two pieces of glue remain before it can actually be hand
 `roth_contradiction`, and both are small enough to be invisible and large enough to be wrong.
 
 **The height.**  Siegel states its bound as a real number; `InRothPolySet` wants an integer `a`
-with `|coeff n P| ≤ a`.  `inRothPolySet_of_real_bound` takes the ceiling.  A ceiling is the only
+with `|P.coeff n| ≤ a`.  `inRothPolySet_of_real_bound` takes the ceiling.  A ceiling is the only
 choice that works in this direction — rounding down would be an assertion, not a consequence.
 
 **The index.**  Step 1 proves the index over `K`; step 2 consumes it over `ℝ`.  They are related by
@@ -45,13 +45,13 @@ variable {m : ℕ}
 `|coeff| ≤ X` over `ℝ` the only integer bound available is `⌈X⌉`. -/
 theorem inRothPolySet_of_real_bound {r : Fin m → ℕ} {P : MvPolynomial (Fin m) ℤ}
     (hne : P ≠ 0) (hdeg : ∀ h, degreeOf h P ≤ r h) {X : ℝ}
-    (hX : ∀ n, |((coeff n P : ℤ) : ℝ)| ≤ X) :
+    (hX : ∀ n, |((P.coeff n : ℤ) : ℝ)| ≤ X) :
     InRothPolySet ⌈X⌉ r P := by
   refine ⟨hne, hdeg, fun n => ?_⟩
-  have h1 : (((|coeff n P| : ℤ)) : ℝ) ≤ X := by
+  have h1 : (((|P.coeff n| : ℤ)) : ℝ) ≤ X := by
     rw [Int.cast_abs]
     exact hX n
-  have h3 : (((|coeff n P| : ℤ)) : ℝ) ≤ ((⌈X⌉ : ℤ) : ℝ) := le_trans h1 (Int.le_ceil X)
+  have h3 : (((|P.coeff n| : ℤ)) : ℝ) ≤ ((⌈X⌉ : ℤ) : ℝ) := le_trans h1 (Int.le_ceil X)
   exact_mod_cast h3
 
 variable {K : Type*} [Field K] [NumberField K]
@@ -88,7 +88,7 @@ theorem exists_rothPolySet_auxiliary (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 0)
       InRothPolySet ⌈siegelHeight r α ((m : ℚ) / 2 - ε * (m : ℚ))⌉ r P ∧
       ((((m : ℚ) / 2 - ε * (m : ℚ) : ℚ)) : WithTop ℚ)
         ≤ index r (fun h => ψ ((algebraMap (𝓞 K) K) (α h))) (map (Int.castRingHom ℝ) P) ∧
-      (∀ n, |((coeff n P : ℤ) : ℝ)|
+      (∀ n, |((P.coeff n : ℤ) : ℝ)|
         ≤ ((⌈siegelHeight r α ((m : ℚ) / 2 - ε * (m : ℚ))⌉ : ℤ) : ℝ)) := by
   obtain ⟨P, hne, hdeg, hidx, hbound⟩ :=
     exists_auxiliary_polynomial_int r α ((m : ℚ) / 2 - ε * (m : ℚ)) hpos

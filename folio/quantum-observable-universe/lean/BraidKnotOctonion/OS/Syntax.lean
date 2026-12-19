@@ -244,10 +244,14 @@ theorem whiskA_nil (f : PA R) : whiskA [] [] f = f := by
       rw [whiskA_single, show Step.whisk [] [] = id from funext Step.whisk_nil, List.map_id]
       rfl
 
+/-- Words have decidable equality, through their letter lists (constructive; Mathlib no longer
+provides this instance for `FreeMonoid` directly). -/
+instance instDecidableEqWord : DecidableEq (FreeMonoid Step) := fun a b =>
+  decidable_of_iff (a.toList = b.toList) FreeMonoid.toList.injective.eq_iff
+
 /-- Whiskering maps `supp x y` into `supp (a ++ (x ++ b)) (a ++ (y ++ b))`. -/
 theorem whiskA_mem_supp (a b : Word) {x y : Word} {f : PA R} (hf : f ∈ supp R x y) :
     whiskA a b f ∈ supp R (a ++ (x ++ b)) (a ++ (y ++ b)) := by
-  classical
   rw [supp, MonoidAlgebra.mem_supported] at hf ⊢
   intro m hm
   rw [whiskA, MonoidAlgebra.coeff_mapDomainLinearMap] at hm

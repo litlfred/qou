@@ -125,7 +125,6 @@ theorem laurentCoeff_C (r : R) (m : ℤ) :
 
 theorem laurentCoeff_C_mul (r : R) (f : LaurentPolynomial R) (m : ℤ) :
     laurentCoeff (C r * f) m = r * laurentCoeff f m := by
-  classical
   induction f using LaurentPolynomial.induction_on' with
   | add g h ihg ihh =>
     rw [mul_add, laurentCoeff_add, laurentCoeff_add, ihg, ihh, mul_add]
@@ -135,7 +134,6 @@ theorem laurentCoeff_C_mul (r : R) (f : LaurentPolynomial R) (m : ℤ) :
 
 theorem laurentCoeff_mul_T (f : LaurentPolynomial R) (d m : ℤ) :
     laurentCoeff (f * T d) m = laurentCoeff f (m - d) := by
-  classical
   induction f using LaurentPolynomial.induction_on' with
   | add g h ihg ihh =>
     rw [add_mul, laurentCoeff_add, laurentCoeff_add, ihg, ihh]

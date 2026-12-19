@@ -1,11 +1,11 @@
 import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Data.Real.StarOrdered
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
-import Mathlib.Analysis.Matrix.PosDef
 
 /-!
 # A PSD matrix of determinant one has trace at least two — and exactly two only when it is the identity
@@ -219,7 +219,7 @@ that is `eq_one_of_trace_eq_two` above. -/
 theorem card_le_trace_of_det_one {d : ℕ} {A : Matrix (Fin d) (Fin d) ℝ}
     (h : A.PosSemidef) (hdet : A.det = 1) : (d : ℝ) ≤ A.trace := by
   have h1 : A.IsHermitian := h.1
-  have hnn : ∀ i, 0 ≤ h1.eigenvalues i := Matrix.PosSemidef.eigenvalues_nonneg h
+  have hnn : ∀ i, 0 ≤ h1.eigenvalues i := PosSemidef.eigenvalues_nonneg h
   have hprod : ∏ i, h1.eigenvalues i = 1 := by
     have hd := h1.det_eq_prod_eigenvalues
     rw [hdet] at hd

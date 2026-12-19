@@ -107,7 +107,6 @@ theorem abs_coeff_mvGenWronskian_le [DecidableEq σ] {m L : ℕ} {S d B : ℤ}
     (hL : ∀ i, (D i).length ≤ L)
     (n : σ →₀ ℕ) :
     |(mvGenWronskian D f).coeff n| ≤ (m.factorial : ℤ) * (S * (d ^ L * B)) ^ m := by
-  classical
   have hd0 : (0 : ℤ) ≤ d := le_trans zero_le_one hd1
   have hentryS : ∀ i j, ((mvWronskianMatrix D f i j).support.card : ℤ) ≤ S := by
     intro i j
@@ -258,7 +257,6 @@ theorem coeff_pderiv_iterate {R : Type*} [CommRing R] [DecidableEq σ] (j : σ) 
     ((pderiv j)^[k] g).coeff n
       = (∏ i ∈ Finset.range k, ((n j + 1 + i : ℕ) : R))
           * g.coeff (n + Finsupp.single j k) := by
-  classical
   induction k generalizing n g with
   | zero => simp
   | succ k ih =>
@@ -544,7 +542,6 @@ theorem abs_coeff_prod_le' {ι : Type*} [DecidableEq ι] {S : ℤ}
     ∀ s : Finset ι, (∀ i ∈ s, ((F i).support.card : ℤ) ≤ S) →
       (∀ i ∈ s, ∀ n, |(F i).coeff n| ≤ β i) → ∀ n : σ →₀ ℕ,
       |(∏ i ∈ s, F i).coeff n| ≤ S ^ s.card * ∏ i ∈ s, β i := by
-  classical
   intro s
   induction s using Finset.induction_on with
   | empty => intro _ _ n; simpa using abs_coeff_one_le n
@@ -664,7 +661,6 @@ theorem exists_divided_wronskian {τ : Type*} [DecidableEq σ] [DecidableEq τ]
         = C ((∏ i, ((∏ h ∈ s, ((listIdx ((Dx i).map Sum.inl)) h).factorial : ℕ) : ℤ)) *
              (∏ j, ((∏ h ∈ s, ((listIdx ((Dy j).map Sum.inr)) h).factorial : ℕ) : ℤ))) * W ∧
       ∀ n, |W.coeff n| ≤ (r.factorial : ℤ) * S ^ r * (2 ^ (∑ h ∈ s, d h) * B) ^ r := by
-  classical
   set ax : Fin r → ℤ :=
     fun i => ((∏ h ∈ s, ((listIdx ((Dx i).map Sum.inl)) h).factorial : ℕ) : ℤ) with hax
   set ay : Fin r → ℤ :=
@@ -848,7 +844,6 @@ theorem exists_divided_wronskian_budget {τ : Type*} [Fintype σ] [Fintype τ]
       (Matrix.of fun i j =>
           pderivList ((Dx i).map Sum.inl ++ (Dy j).map Sum.inr) P).det = C c * W ∧
       ∀ m, |W.coeff m| ≤ 2 ^ ((2 * n + 3) * (r₀ * dfirst)) * a ^ r₀ := by
-  classical
   have ha0 : (0 : ℤ) ≤ a := le_trans zero_le_one ha
   obtain ⟨W, hW, hWB⟩ := exists_divided_wronskian (Finset.univ : Finset (σ ⊕ τ))
     (S := 2 ^ (∑ h, d h)) ha0 Dx Dy P
@@ -878,7 +873,6 @@ theorem abs_coeff_pderiv_iterate_le [DecidableEq σ] {g : MvPolynomial σ ℤ} {
     (hB0 : 0 ≤ B) (j : σ) (hd : degreeOf j g ≤ d) (hB : ∀ n, |g.coeff n| ≤ B) (k : ℕ)
     (n : σ →₀ ℕ) :
     |((pderiv j)^[k] g).coeff n| ≤ (k.factorial : ℤ) * 2 ^ d * B := by
-  classical
   rw [coeff_pderiv_iterate, abs_mul]
   have hfac : (0 : ℤ) ≤ (k.factorial : ℤ) * 2 ^ d := by positivity
   by_cases hz : g.coeff (n + Finsupp.single j k) = 0

@@ -2,6 +2,9 @@ import HeckeTemperleyLieb.TLRectAddStrand
 import HeckeTemperleyLieb.KaroubiTLSemisimple
 import HeckeTemperleyLieb.BallotNumbers
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Every object `n` of `Karoubi (TLCat)` is a biproduct of Jones–Wenzl projectors (M6)
 
@@ -244,8 +247,8 @@ include hg in
 /-- The cap summand of `ι(p₀)` on two strands is `δ⁻¹ (cap ≫ cup)`. -/
 theorem capObj0_p : ((kar δ 1).obj (capObj δ 0 (hgB hg 1))).p =
     Ring.inverse δ • (capH (δ := δ) 0 ≫ cupH 0) := by
-  show toEnd δ 1 (capI 0) = _
-  rw [cap_eq_zero (hgB hg 1), map_smul, capH_cupH]
+  show (toEnd δ 1 (capI 0)).asHom = _
+  rw [cap_eq_zero (hgB hg 1), map_smul, End.smul_asHom, capH_cupH]
 
 /-- **The cap summand `s₀ = δ⁻¹ e₁` on two strands is the empty object `S 0`.** The maps are the
 cap `2 ⟶ 0` and `δ⁻¹` times the cup: cap then cup is `δ s₀`, and cup then cap is a closed loop,
@@ -271,7 +274,7 @@ noncomputable def capIso0 : (kar δ 1).obj (capObj δ 0 (hgB hg 1)) ≅ S hg 0 w
 /-- Adding a strand to the empty object gives one strand, which is `p₀ = 1`. -/
 noncomputable def addIso0 : S hg 1 ≅ (addStrandK K δ).obj (S hg 0) :=
   isoOfEqP (X := obj δ 1) _ _ (by
-    show toEnd δ 0 (jw δ 0) = (addStrand K δ).map (𝟙 (obj δ 0))
+    show (toEnd δ 0 (jw δ 0)).asHom = (addStrand K δ).map (𝟙 (obj δ 0))
     rw [CategoryTheory.Functor.map_id]
     exact toEnd_one δ 0)
 
@@ -460,7 +463,7 @@ theorem hom_S_eq_zero {s t : ℕ} (hst : s ≠ t) (g : S hg s ⟶ S hg t) : g = 
     exact KaroubiTLSemisimple.hom_jwR_eq_zero δ (by omega) (hgB hg a) (hgB hg b) g
   | 0, b + 1, _, g =>
     apply Karoubi.hom_ext
-    have hc : 𝟙 (obj δ 0) ≫ g.f ≫ toEnd δ b (jw δ b) = g.f := g.comm
+    have hc : 𝟙 (obj δ 0) ≫ g.f ≫ (toEnd δ b (jw δ b)).asHom = g.f := g.comm
     rw [Category.id_comp] at hc
     rw [← hc, eq_sum_dg δ g.f, Preadditive.sum_comp]
     refine (Finset.sum_eq_zero fun (d : RTL.TLDiagram 0 (b + 1)) _ => ?_).trans rfl
@@ -472,7 +475,7 @@ theorem hom_S_eq_zero {s t : ℕ} (hst : s ≠ t) (g : S hg s ⟶ S hg t) : g = 
   | a + 1, 0, _, g =>
     apply Karoubi.hom_ext
     let f : obj δ (a + 1) ⟶ obj δ 0 := g.f
-    have hc : toEnd δ a (jw δ a) ≫ f ≫ 𝟙 (obj δ 0) = f := g.comm
+    have hc : (toEnd δ a (jw δ a)).asHom ≫ f ≫ 𝟙 (obj δ 0) = f := g.comm
     rw [Category.comp_id] at hc
     show f = 0
     rw [← hc, eq_sum_dg δ f, Preadditive.comp_sum]
