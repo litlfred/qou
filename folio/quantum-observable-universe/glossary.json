@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T21:29:08.848Z",
+  "generated": "2026-12-19T02:46:31.960Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -148,9 +148,9 @@
     },
     {
       "slug": "annular-particle-label",
-      "chapter": "mass-endomorphism",
-      "chapterTitle": "The Mass Endomorphism",
-      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Hadrons: mesons and baryons",
       "block": "def:annular-particle-label",
       "kind": "definition",
       "lean": "qou:QOU.MassTheory.InvariantsBeyondMassTrace.AnnularParticleLabel"
@@ -175,9 +175,9 @@
     },
     {
       "slug": "antiparticle-mass-readout",
-      "chapter": "mass-endomorphism",
-      "chapterTitle": "The Mass Endomorphism",
-      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:antiparticle-mass-readout",
       "kind": "definition",
       "lean": "qou:QOU.MassTheory.InvariantsBeyondMassTrace.AntiparticleReadout"
@@ -319,9 +319,9 @@
     },
     {
       "slug": "big-bang-state",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Jet horizons and aeon adjacency",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Gravity and horizons",
       "block": "def:big-bang-state",
       "kind": "definition",
       "lean": "qou:QOU.BigBangState"
@@ -346,9 +346,9 @@
     },
     {
       "slug": "boltzmann-constant",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Braid-partition ideal gas law and atomic partition sums",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Heat, entropy and temperature",
       "block": "def:boltzmann-constant",
       "kind": "definition",
       "lean": "qou:QOU.Information.thermalEnergy"
@@ -895,9 +895,9 @@
     },
     {
       "slug": "classical-riemann-zeta",
-      "chapter": "stochastic-mechanics",
-      "chapterTitle": "Stochastic Mechanics",
-      "section": "Classical limit: implications",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The classical limit",
       "block": "def:classical-riemann-zeta",
       "kind": "definition",
       "lean": "qou:QOU.AlgebraicSubstrate.ClassicalRiemannZeta"
@@ -1302,7 +1302,7 @@
       "slug": "delta-q-decoration",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      "section": "The $q$-dimension decoration of torus knots",
       "block": "def:delta-q-decoration",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.delta_q"
@@ -1921,9 +1921,9 @@
     },
     {
       "slug": "gravitational-constant",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Information-geometric gravitational coupling and Reeb Julia Hausdorff dimension",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Gravity and horizons",
       "block": "def:gravitational-constant",
       "kind": "definition",
       "lean": "qou:QOU.Information.gravitationalConstant"
@@ -2236,9 +2236,9 @@
     },
     {
       "slug": "information-bandwidth",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Discrete Reeb clock and Planck bandwidth",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The Reeb clock",
       "block": "def:information-bandwidth",
       "kind": "definition",
       "lean": "qou:QOU.Information.informationBandwidth"
@@ -2254,9 +2254,9 @@
     },
     {
       "slug": "information-theoretic-time",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Discrete Reeb clock and Planck bandwidth",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The Reeb clock",
       "block": "def:information-theoretic-time",
       "kind": "definition",
       "lean": "qou:QOU.informationTheoreticTime"
@@ -2416,9 +2416,9 @@
     },
     {
       "slug": "labelled-mass-trace",
-      "chapter": "mass-endomorphism",
-      "chapterTitle": "The Mass Endomorphism",
-      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:labelled-mass-trace",
       "kind": "definition",
       "lean": "qou:QOU.MassTheory.LabelledMassTrace.labelledMass"
@@ -3442,18 +3442,18 @@
     },
     {
       "slug": "ns-obstruction",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The Navier--Stokes obstruction",
       "block": "def:ns-obstruction",
       "kind": "definition",
       "lean": "qou:NSObstruction"
     },
     {
       "slug": "ns-regular-qou",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "Levi vorticity twist and NS-regular observability",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The Navier--Stokes obstruction",
       "block": "def:ns-regular-qou",
       "kind": "definition",
       "lean": "qou:QOU.GaugeFieldFluidDynamics.BoundaryObservability"
@@ -3577,18 +3577,18 @@
     },
     {
       "slug": "one-dim-qou-channel",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Optical Fibres and 1D Quantum Channels",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Computation and channels",
       "block": "def:one-dim-qou-channel",
       "kind": "definition",
       "lean": "qou:QOU.Information.OneDimChannel"
     },
     {
       "slug": "operational-entropy",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Golden Ratio, Julia Sets, and Discrete Dynamics",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The Reeb clock",
       "block": "def:operational-entropy",
       "kind": "definition",
       "lean": "qou:QOU.Information.operationalEntropy"
@@ -3712,9 +3712,9 @@
     },
     {
       "slug": "planck-time",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Discrete Reeb clock and Planck bandwidth",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The Reeb clock",
       "block": "def:planck-time",
       "kind": "definition",
       "lean": "qou:QOU.planckTime"
@@ -3903,7 +3903,7 @@
       "slug": "q-dimension-layer",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      "section": "The $q$-dimension decoration of torus knots",
       "block": "def:q-dimension-layer",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.qDimensionLayer"
@@ -3982,9 +3982,9 @@
     },
     {
       "slug": "q-navier-stokes",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "The $q$-Navier--Stokes system and two-vortex scattering channels",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "q-Navier--Stokes and vortices",
       "block": "def:q-navier-stokes",
       "kind": "definition",
       "lean": "qou:QNavierStokes"
@@ -4063,9 +4063,9 @@
     },
     {
       "slug": "qns-unit-layers",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "Unit layers, shell-tail collapse, Leray profiles, and critical-exponent universality",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "q-Navier--Stokes and vortices",
       "block": "def:qns-unit-layers",
       "kind": "definition",
       "lean": "qou:QOU.FluidDynamics.qns_unit_layers"
@@ -4108,9 +4108,9 @@
     },
     {
       "slug": "quantum-entropy",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Thermodynamic quantum entropy and Landauer--KMS passivity",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Heat, entropy and temperature",
       "block": "def:quantum-entropy",
       "kind": "definition",
       "lean": "qou:QOU.Information.IdealGasSiteCounting.hasDerivAt_freeEnergy_temp"
@@ -4171,9 +4171,9 @@
     },
     {
       "slug": "quantum-pressure",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "$q$-deformed hydrodynamics and simplicial quantum pressure",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Quantum pressure",
       "block": "def:quantum-pressure",
       "kind": "definition",
       "lean": "qou:QOU.Information.QuantumPressureWellFormed.partitionZ"
@@ -4207,9 +4207,9 @@
     },
     {
       "slug": "quantum-temperature",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Thermodynamic quantum entropy and Landauer--KMS passivity",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Heat, entropy and temperature",
       "block": "def:quantum-temperature",
       "kind": "definition",
       "lean": "qou:QOU.Information.quantumTemperature"
@@ -4234,9 +4234,9 @@
     },
     {
       "slug": "quantum-volume",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "$q$-deformed hydrodynamics and simplicial quantum pressure",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Quantum pressure",
       "block": "def:quantum-volume",
       "kind": "definition",
       "lean": "qou:QOU.Information.quantumVolume"
@@ -4909,9 +4909,9 @@
     },
     {
       "slug": "sector-labelled-mass",
-      "chapter": "mass-endomorphism",
-      "chapterTitle": "The Mass Endomorphism",
-      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:sector-labelled-mass",
       "kind": "definition",
       "lean": "qou:QOU.QBeta.FlavourC1LabelledTrace.refinedLabelledMass"
@@ -4954,9 +4954,9 @@
     },
     {
       "slug": "skein-resolution-obstruction",
-      "chapter": "stochastic-mechanics",
-      "chapterTitle": "Stochastic Mechanics",
-      "section": "Wigner obstruction reduction and twisted Hochschild tables",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The classical limit",
       "block": "def:skein-resolution-obstruction",
       "kind": "definition",
       "lean": "qou:QOU.BraidsAndKnots.SkeinResolutionObstruction"
@@ -5271,7 +5271,7 @@
       "slug": "torus-knot-top-channel-decoration",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      "section": "The $q$-dimension decoration of torus knots",
       "block": "def:torus-knot-top-channel-decoration",
       "kind": "definition",
       "lean": "qou:QOU.TorusKnotTopChannel.topChannelDecoration"
@@ -5376,6 +5376,15 @@
       "lean": "qou:QOU.StandardModel.Particles.upQuark"
     },
     {
+      "slug": "vacuum-algebra",
+      "chapter": "quantum-universes",
+      "chapterTitle": "Quantum Universes",
+      "section": "Uniqueness and the $\\mathrm{SU}(2)$ realisation",
+      "block": "def:fundamental-object",
+      "kind": "definition",
+      "lean": "qou:QOU.FundamentalObject"
+    },
+    {
       "slug": "vacuum-monoid",
       "chapter": "notation",
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
@@ -5392,15 +5401,6 @@
       "block": "rem:glossary-vacuum-monoid",
       "kind": "remark",
       "lean": null
-    },
-    {
-      "slug": "vacuum-ring",
-      "chapter": "quantum-universes",
-      "chapterTitle": "Quantum Universes",
-      "section": "Uniqueness and the $\\mathrm{SU}(2)$ realisation",
-      "block": "def:fundamental-object",
-      "kind": "definition",
-      "lean": "qou:QOU.FundamentalObject"
     },
     {
       "slug": "valuation",
@@ -5636,10 +5636,6 @@
     "row-tau-n-outer": [
       "prose:accuracy-dashboard",
       "prose:accuracy-dashboard"
-    ],
-    "vacuum-ring": [
-      "rem:glossary-vacuum-monoid",
-      "def:fundamental-object"
     ]
   }
 }

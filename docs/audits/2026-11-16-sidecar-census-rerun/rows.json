@@ -94,7 +94,7 @@
   "result": "warn"
  },
  {
-  "block": "folio/quantum-observable-universe/braids-and-knots/self-dual-higgs-real-volume.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/self-dual-higgs-real-volume.md",
   "chapter": "braids-and-knots",
   "kind": "proposition",
   "label": "prop:self-dual-higgs-real-volume",
@@ -1724,7 +1724,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/observations/strangelet-crossing-energy-proof.md",
+  "block": "folio/quantum-observable-universe/nuclear-interactions/strangelet-crossing-energy-proof.md",
   "chapter": "observations",
   "kind": "proof",
   "label": "prf:strangelet-crossing-energy",
@@ -1742,7 +1742,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/observations/local-substrate-q-proof.md",
+  "block": "folio/quantum-observable-universe/information-theory/local-substrate-q-proof.md",
   "chapter": "observations",
   "kind": "proof",
   "label": "prf:local-substrate-q",
@@ -1761,11 +1761,11 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/observations/terminal-resolution-proof.md",
+  "block": "folio/quantum-observable-universe/mass-theory/terminal-resolution-proof.md",
   "chapter": "observations",
   "kind": "proof",
   "label": "prf:terminal-resolution",
-  "lean": "folio/quantum-observable-universe/observations/terminal-resolution-proof.lean",
+  "lean": "folio/quantum-observable-universe/mass-theory/terminal-resolution-proof.lean",
   "criterion": "da-non-sequitur",
   "s": "fresh",
   "result": "fail"
@@ -3956,11 +3956,11 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.md",
   "chapter": "climax-volume-mass",
   "kind": "proposition",
   "label": "prop:skein-crossing-asymmetry",
-  "lean": "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.lean",
+  "lean": "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
@@ -4119,7 +4119,7 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational-proof.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational-proof.md",
   "chapter": "climax-volume-mass",
   "kind": "proof",
   "label": "prf:coulomb-strong-ratio-q-rational",
@@ -4137,11 +4137,11 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.md",
   "chapter": "climax-volume-mass",
   "kind": "proposition",
   "label": "prop:coulomb-strong-ratio-q-rational",
-  "lean": "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.lean",
+  "lean": "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "warn"
@@ -4156,11 +4156,11 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.md",
   "chapter": "climax-volume-mass",
   "kind": "proposition",
   "label": "prop:confinement-local-constancy",
-  "lean": "folio/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.lean",
+  "lean": "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
@@ -9135,11 +9135,11 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.md",
+  "block": "folio/quantum-observable-universe/mass-theory/homological-shell-condensation.md",
   "chapter": "mass-endomorphism",
   "kind": "proposition",
   "label": "prop:homological-shell-condensation",
-  "lean": "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.lean",
+  "lean": "folio/quantum-observable-universe/mass-theory/homological-shell-condensation.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
@@ -9532,7 +9532,7 @@
   "result": "pass"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/golden-skew-dual-node-proof.md",
+  "block": "folio/quantum-observable-universe/mass-theory/golden-skew-dual-node-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:golden-skew-dual-node",
@@ -9683,7 +9683,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/nuclear-spin-parity-proof.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/nuclear-spin-parity-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:nuclear-spin-parity",
@@ -9749,7 +9749,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/skein-finiteness-bound-proof.md",
+  "block": "folio/quantum-observable-universe/mass-theory/skein-finiteness-bound-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:skein-finiteness-bound",
@@ -9823,7 +9823,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/shell-closure-normal-form-proof.md",
+  "block": "folio/quantum-observable-universe/mass-theory/shell-closure-normal-form-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:shell-closure-normal-form",
@@ -9927,7 +9927,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/bar-self-dual-confinement-band-proof.md",
+  "block": "folio/quantum-observable-universe/mass-theory/bar-self-dual-confinement-band-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:bar-self-dual-confinement-band",
@@ -10033,7 +10033,7 @@
   "result": "warn"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/quantum-dilogarithm-volume-derivation.md",
+  "block": "folio/quantum-observable-universe/mass-theory/quantum-dilogarithm-volume-derivation.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:quantum-dilogarithm-volume",
@@ -10088,7 +10088,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/bar-t-duality-substrate-proof.md",
+  "block": "folio/quantum-observable-universe/mass-theory/bar-t-duality-substrate-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:bar-t-duality-substrate",
