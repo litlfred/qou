@@ -2,6 +2,9 @@ import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Data.Real.Basic
+import Mathlib.Topology.Connected.Clopen
+import Mathlib.Topology.Order.OrderClosed
+import Mathlib.Topology.Instances.Real.Lemmas
 
 /-!
 # Phase boundaries from principal minors: finitely many zeros
@@ -27,7 +30,17 @@ It does not show that loss of strict SDP feasibility happens **exactly** on thes
 which is the content of (1) the supporting argument says is not shown; it does not define the
 confinement SDP in Lean (it has no Lean definition yet). The general statement, that the phase
 boundaries form a semialgebraic stratification, needs Tarski–Seidenberg (quantifier elimination
-for real closed fields), which Mathlib does not have. Items 2–5 stay open.
+for real closed fields), which Mathlib does not have. Items 3–5 stay open.
+
+## Item 2, the step after strict complementarity
+
+`activeSupport_const_of_strictComplementary`: if a primal–dual pair `x_λ, u_λ` is continuous,
+nonnegative, complementary (`x_λ u_λ = 0`) and **strictly** complementary (`x_λ + u_λ > 0`) on a
+preconnected set `Ω` (a phase), then for each block `λ` either `x_λ > 0` on all of `Ω` or
+`x_λ = 0` on all of `Ω`: the active support is constant on the phase. The sets `{x_λ > 0}` and
+`{u_λ > 0}` are open, they cover `Ω`, and they are disjoint on `Ω`. What stays open in item 2 is
+the hypothesis itself: that the SDP dual pair is continuous and strictly complementary on each
+phase (Alizadeh–Haeberly–Overton give it only for generic data).
 
 Base ring: `ℝ`, because the zero set is taken on the real `q`-line. The determinant identity
 is generic.
@@ -83,5 +96,36 @@ theorem principalMinor_zeros_gt_one_finite {ι : Type*} [Fintype ι] [DecidableE
   refine ((principalMinor_unitZeros_finite G s hs).image Units.val).subset ?_
   rintro q ⟨-, u, rfl, hu⟩
   exact ⟨u, hu, rfl⟩
+
+/-- **Strict complementarity makes the active support constant on a phase.** -/
+theorem activeSupport_const_of_strictComplementary {X : Type*} [TopologicalSpace X]
+    {Ω : Set X} (hΩ : IsPreconnected Ω) (x u : X → ℝ) (hx : Continuous x) (hu : Continuous u)
+    (hx0 : ∀ q ∈ Ω, 0 ≤ x q) (hcomp : ∀ q ∈ Ω, x q * u q = 0)
+    (hstrict : ∀ q ∈ Ω, 0 < x q + u q) :
+    (∀ q ∈ Ω, 0 < x q) ∨ (∀ q ∈ Ω, x q = 0) := by
+  have hcov : Ω ⊆ {q | 0 < x q} ∪ {q | 0 < u q} := by
+    intro q hq
+    rcases (hx0 q hq).lt_or_eq with h | h
+    · exact Or.inl h
+    · right
+      have := hstrict q hq
+      rw [← h, zero_add] at this
+      exact this
+  have hdisj : Ω ∩ ({q | 0 < x q} ∩ {q | 0 < u q}) = ∅ := by
+    ext q
+    simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+    rintro ⟨hq, h1, h2⟩
+    have := hcomp q hq
+    exact (mul_pos h1 h2).ne' this
+  rcases isPreconnected_iff_subset_of_disjoint.mp hΩ _ _
+      (isOpen_lt continuous_const hx) (isOpen_lt continuous_const hu) hcov hdisj with h | h
+  · exact Or.inl fun q hq => h hq
+  · right
+    intro q hq
+    have h2 : 0 < u q := h hq
+    have := hcomp q hq
+    rcases mul_eq_zero.mp this with h0 | h0
+    · exact h0
+    · exact absurd h0 h2.ne'
 
 end QOU.Confinement.PhaseBoundaryMinorZeros
