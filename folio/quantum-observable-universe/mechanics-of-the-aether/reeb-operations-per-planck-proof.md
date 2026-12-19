@@ -4,7 +4,7 @@ $$
   n_R\,(q - 1) = n_R\bigl((q - 1)q^{-1}\bigr)q = 1 \cdot q = q.
 $$
 
-Multiplying on the right by $(q - 1)^{-1}$ gives $n_R = q(q - 1)^{-1} = t_P(q)$ ([Planck time](#def:planck-time)), while multiplying $\hbar_q\,\hbar_q^{-1} = 1$ by $n_R$ gives $n_R = \hbar_q^{-1}$. Over a strict ordered field with $q > 1$, positivity of $q > 0$ and $q - 1 > 0$ together with $q - 1 < q$ yields $0 < (q - 1)/q < 1$ and hence $n_R(q) = q/(q - 1) > 1$. $\square$
+Multiplying on the right by $(q - 1)^{-1}$ gives $n_R = q(q - 1)^{-1} = t_P(q)$ ([Planck time](#def:planck-time)), while multiplying $\hbar_q\,\hbar_q^{-1} = 1$ by $n_R$ gives $n_R = \hbar_q^{-1}$. For real $q > 1$, positivity of $q > 0$ and $q - 1 > 0$ together with $q - 1 < q$ yields $0 < (q - 1)/q < 1$ and hence $n_R(q) = q/(q - 1) > 1$. $\square$
 
 **Regime values ($q > 1$).**
 
