@@ -61,3 +61,5 @@ HeckeNormalFormBasis: explicit combinations instead of Submodule; faithfulness w
 Jones word evaluates to one basis vector T_{pi(c)} with pi injective (ev_fam, permC_injective).
 HeckeWedderburnData/Symbolic: seminormal action from words. No T3 tokens remain; standard axioms only.
 No Strangler-admit line is needed. Item 2 (existence of E_T) is still open.
+
+- 2026-12-19: PR https://github.com/litlfred/qou/pull/15865 opened (owner tap); with merge steward.
