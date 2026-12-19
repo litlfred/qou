@@ -2,9 +2,8 @@
 Copyright (c) 2026 Leitner. All rights reserved.
 Released under CC BY 4.0.
 -/
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Lie.UniversalEnveloping
-import Mathlib.Data.Matrix.Basis
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.NoncommRing
 
 /-!
 # Holonomy relations of the Casimir connection in type A
@@ -26,7 +25,8 @@ there are two kinds of rank-two subsystem:
 These are the algebraic half of flatness. They are proved here in any
 associative ring `A` containing elements `x i j` that satisfy the `𝔤𝔩_n`
 commutation relations `[x_{ij}, x_{kl}] = δ_{jk} x_{il} − δ_{li} x_{kj}`, and
-the relations hold in particular in `U(𝔤𝔩_n)` (`ugl_relations`).
+the relations hold in particular in `U(𝔤𝔩_n)` (`ugl_relations`, in
+`CasimirConnectionFlatnessUgl`, kept apart so this file stays ring-first).
 
 The proof of the `A₂` relation: `K_{ij} + K_{jk} + K_{ik}` is the Casimir of the
 copy of `𝔤𝔩_3` on the indices `{i, j, k}` minus its diagonal part
@@ -147,37 +147,5 @@ theorem casimirK_commute_A2 {x : ι → ι → A} (hx : GLRelations x) {i j k : 
     exact ((d i).add_right (d j)).add_right (d k)
   rw [hsum]
   exact hK.sub_right hD
-
-/-! ### The relations hold in `U(𝔤𝔩_n)` -/
-
-section Enveloping
-
-variable (R : Type*) [CommRing R] (n : Type*) [Fintype n] [DecidableEq n]
-
-/-- The images of the matrix units in the universal enveloping algebra of `𝔤𝔩_n`. -/
-noncomputable def uglUnit (i j : n) : UniversalEnvelopingAlgebra R (Matrix n n R) :=
-  UniversalEnvelopingAlgebra.ι R (Matrix.single i j (1 : R))
-
-/-- The matrix units satisfy the `𝔤𝔩` relations in `U(𝔤𝔩_n)`, so the holonomy
-relations above hold there. -/
-theorem ugl_relations : GLRelations (uglUnit R n) := by
-  intro i j k l
-  have hb : uglUnit R n i j * uglUnit R n k l - uglUnit R n k l * uglUnit R n i j =
-      UniversalEnvelopingAlgebra.ι R
-        ⁅Matrix.single i j (1 : R), Matrix.single k l (1 : R)⁆ := by
-    rw [LieHom.map_lie, Ring.lie_def]; rfl
-  rw [hb, Ring.lie_def]
-  by_cases hjk : j = k
-  · subst hjk
-    by_cases hli : l = i
-    · subst hli
-      simp [uglUnit, Matrix.single_mul_single_same]
-    · simp [uglUnit, Matrix.single_mul_single_same, hli]
-  · by_cases hli : l = i
-    · subst hli
-      simp [uglUnit, Matrix.single_mul_single_same, hjk]
-    · simp [hjk, hli]
-
-end Enveloping
 
 end QOU.BraidsAndKnots.CasimirFlatness
