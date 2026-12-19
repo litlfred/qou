@@ -2976,6 +2976,10 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevBeyondWindow
 import QOU.Transcendental.BraidKnotOctonion.KashaevCSigma
 import QOU.Transcendental.BraidKnotOctonion.KashaevConstant
 import QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut
+import QOU.Transcendental.BraidKnotOctonion.KashaevRatioQuartic
+import QOU.Transcendental.BraidKnotOctonion.LobTaylorFour
+import QOU.Transcendental.BraidKnotOctonion.LobTaylorFour.HasDerivAtInvSinSq
+import QOU.Transcendental.BraidKnotOctonion.LobTaylorFour.HasDerivAtNegTwoCosDivSinCube
 import QOU.Transcendental.BraidKnotOctonion.KashaevEpsJetCut
 import QOU.Transcendental.BraidKnotOctonion.KashaevEpsJetCut.AbsKashaevDivLeadSubLe
 import QOU.Transcendental.BraidKnotOctonion.KashaevEpsJetCut.EpsConjDivEpsLead
@@ -4042,6 +4046,10 @@ import QOU.Transcendental.MathlibExt.StirlingUpperBound
 import QOU.Transcendental.MathlibExt.StokesJump
 import QOU.Transcendental.MathlibExt.TauRhoHodgePiIdentities
 import QOU.Transcendental.MathlibExt.TaylorRemainder
+import QOU.Transcendental.MathlibExt.TaylorRemainderFour
+import QOU.Transcendental.MathlibExt.TaylorRemainderFour.AbsIntegralFourWeightMulLe
+import QOU.Transcendental.MathlibExt.TaylorRemainderFour.IntegralFourWeight
+import QOU.Transcendental.MathlibExt.TaylorRemainderFour.TaylorFourIntegralRemainder
 import QOU.Transcendental.MathlibExt.TrapezoidRule
 import QOU.Transcendental.MathlibExt.VanDerPutReversatPureModules
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate
