@@ -1,6 +1,7 @@
-import Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
+import Mathlib.RingTheory.Polynomial.Pochhammer
 import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import QOU.BringsSurface.TanhChartGroupLaw
 
@@ -10,17 +11,21 @@ import QOU.BringsSurface.TanhChartGroupLaw
 Jentschura–Mohr (arXiv quant-ph/0504001, eq. 4–6) write the hydrogen Bethe logarithm as
 `ln k₀(n,l) = −(3/4) P.V.∫₀¹ dt [ … P_{nl}(t) … ]`, where `P_{nl}` is rational in `t` plus a rational
 multiple of `Φ(n,t) = ₂F₁(1, −nt; 1 − nt; x²)` with `x = (1 − t)/(1 + t)`.
-This file proves the algebraic facts about that integrand that need no physics input:
+This file proves the algebraic facts about that integrand that need no physics input. Every
+statement is over a commutative ring `R`; a quotient `1/c` is written as a named inverse `w` with
+the hypothesis `c * w = 1`, so no field and no `field_simp` is used (ring-first, owner ruling
+2026-12-07; owner card 2026-12-19 for this file).
 
-* `hyp_one_coeff`: the coefficients of `₂F₁(1, b; b+1; ·)` are `b/(b+k)`, so `Φ` is a Lerch series
+* `asc_shift`, `hyp_one_coeff_cleared`: the coefficients of `₂F₁(1, b; b+1; ·)`, namely
+  `(1)_k (b)_k / ((b+1)_k k!)`, equal `b/(b+k)` (denominators cleared), so `Φ` is a Lerch series
   `b · Σ_k z^k/(k+b)` with `b = −nt`, `z = x²`.
-* `lerch_stage`: the Lerch functional equation `L(z,a) = 1/a + z·L(z,a+1)`, exactly at every
+* `lerch_stage`: the Lerch functional equation `L(z,a) = 1/a + z·L(z,a+1)`, with `w k = 1/(k+a)`, exactly at every
   finite stage `N`; for the sums (`lerch_shift`) it is the archimedean step of
   `QOU.Transcendental.Observations.BetheLogSpectralChart.LerchShift`.
-* `chart_ratio`, `chart_one_sub_sq`, `chart_nrm`: `x = (1−t)/(1+t)` is the tanh-chart coordinate
+* `chart_ratio`, `chart_one_sub_sq`, `chart_nrm`: `x = (1−t)·s` with `(1+t)·s = 1` is the tanh-chart coordinate
   of `QOU.BringsSurface.TanhChart` with `(1+x)/(1−x) = 1/t`; the Pfaff factor `1 − x²` is the
   chart norm `(1+t)² − (1−t)² = 4t` over `(1+t)²`.
-* `bound_gap`: the Lyman gaps `1 − 1/m² = (m−1)(m+1)/m²`.
+* `bound_gap`: the Lyman gaps `1 − 1/m² = (m−1)(m+1)/m²`, as `(1 − v²)·m² = (m−1)(m+1)` with `v·m = 1`.
 * `harmonicStage_shift`, `harmonicStage_succ`: at `z = 1` the Lerch shift becomes the additive
   equation `H_N(a) − H_N(a+1) = 1/a − 1/(a+N)` for `H_N(a) = Σ_{k<N} 1/(k+a)`, exactly.
 * `ascPochhammer_logDeriv`: `(a)_N' = (a)_N · H_N(a)`. With the Gauss stage of `Γ` in
@@ -41,139 +46,123 @@ namespace QOU.Observations.BetheLogSpectralChart
 open Finset
 
 section Hypergeometric
-variable {K : Type*} [Field K] [CharZero K]
+variable {R : Type*} [CommRing R]
 
-omit [CharZero K] in
-theorem asc_eval_one (n : ℕ) : (ascPochhammer K n).eval (1 : K) = (n.factorial : K) := by
+theorem asc_eval_one (n : ℕ) : (ascPochhammer R n).eval (1 : R) = (n.factorial : R) := by
   induction n with
   | zero => simp
   | succ n ih =>
     rw [ascPochhammer_succ_eval, ih, Nat.factorial_succ]; push_cast; ring
 
 /-- `(b)_n · (b + n) = b · (b+1)_n`. -/
-theorem asc_shift (b : K) (n : ℕ) :
-    (ascPochhammer K n).eval b * (b + n) = b * (ascPochhammer K n).eval (b + 1) := by
+theorem asc_shift (b : R) (n : ℕ) :
+    (ascPochhammer R n).eval b * (b + n) = b * (ascPochhammer R n).eval (b + 1) := by
   induction n with
   | zero => simp
   | succ n ih =>
     rw [ascPochhammer_succ_eval, ascPochhammer_succ_eval]; push_cast
-    calc (ascPochhammer K n).eval b * (b + n) * (b + (n + 1))
-        = b * (ascPochhammer K n).eval (b + 1) * (b + (n + 1)) := by rw [ih]
-      _ = b * ((ascPochhammer K n).eval (b + 1) * (b + 1 + n)) := by ring
+    calc (ascPochhammer R n).eval b * (b + n) * (b + (n + 1))
+        = b * (ascPochhammer R n).eval (b + 1) * (b + (n + 1)) := by rw [ih]
+      _ = b * ((ascPochhammer R n).eval (b + 1) * (b + 1 + n)) := by ring
 
-/-- The `k`-th coefficient of `₂F₁(1, b; b+1; z)` is `b/(b+k)`. -/
-theorem hyp_one_coeff (b : K) (n : ℕ) (hc : (ascPochhammer K n).eval (b + 1) ≠ 0)
-    (hb : b + n ≠ 0) :
-    ordinaryHypergeometricCoefficient (1 : K) b (b + 1) n = b / (b + n) := by
-  have hf : ((n.factorial : ℕ) : K) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n)
-  have hs := asc_shift b n
-  simp only [ordinaryHypergeometricCoefficient, asc_eval_one]
-  rw [eq_div_iff hb]
-  field_simp
-  linear_combination hs
+/-- The `n`-th coefficient of `₂F₁(1, b; b+1; z)` is `b/(b+n)`, with denominators cleared:
+`(1)_n (b)_n · (b+n) = b · ((b+1)_n · n!)`. -/
+theorem hyp_one_coeff_cleared (b : R) (n : ℕ) :
+    (ascPochhammer R n).eval 1 * (ascPochhammer R n).eval b * (b + n) =
+      b * ((ascPochhammer R n).eval (b + 1) * (n.factorial : R)) := by
+  rw [asc_eval_one, mul_assoc, asc_shift]; ring
 end Hypergeometric
 
 section Lerch
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R]
 
-/-- Lerch stage: `Σ_{k<N+1} z^k/(k+a) = 1/a + z · Σ_{k<N} z^k/(k+1+a)`, exactly. -/
-theorem lerch_stage (z a : K) (N : ℕ) :
-    ∑ k ∈ range (N + 1), z ^ k / (k + a) = 1 / a + z * ∑ k ∈ range N, z ^ k / (k + 1 + a) := by
-  rw [sum_range_succ', mul_sum]
-  simp only [pow_succ, Nat.cast_succ, pow_zero, Nat.cast_zero, zero_add]
-  rw [add_comm]
+/-- Lerch stage, with `w k` standing for `1/(k+a)`: `Σ_{k<N+1} z^k w_k = w_0 + z · Σ_{k<N} z^k w_{k+1}`.
+Since `w_{k+1}` is the inverse of `k + (a+1)`, this is `L_{N+1}(z,a) = 1/a + z·L_N(z,a+1)`. -/
+theorem lerch_stage (z : R) (w : ℕ → R) (N : ℕ) :
+    ∑ k ∈ range (N + 1), z ^ k * w k = w 0 + z * ∑ k ∈ range N, z ^ k * w (k + 1) := by
+  rw [sum_range_succ', mul_sum, add_comm]
   congr 1
-  refine sum_congr rfl fun k _ => ?_
-  ring
+  · simp
+  · refine sum_congr rfl fun k _ => ?_
+    ring
+
 /-- The second equation of the Lerch system, at every stage: applying `(k + a)` termwise
 (the action of `z d/dz + a` on `z^k`) turns the stage into the geometric stage,
-`Σ_{k<N} (k+a) · z^k/(k+a) = Σ_{k<N} z^k`, whenever no `k + a` vanishes. -/
-theorem lerch_euler_stage (z a : K) (N : ℕ) (ha : ∀ k : ℕ, (k : K) + a ≠ 0) :
-    ∑ k ∈ range N, ((k : K) + a) * (z ^ k / (k + a)) = ∑ k ∈ range N, z ^ k := by
+`Σ_{k<N} (k+a) · z^k w_k = Σ_{k<N} z^k`, where `(k + a) w_k = 1`. -/
+theorem lerch_euler_stage (z a : R) (w : ℕ → R) (N : ℕ) (hw : ∀ k : ℕ, ((k : R) + a) * w k = 1) :
+    ∑ k ∈ range N, ((k : R) + a) * (z ^ k * w k) = ∑ k ∈ range N, z ^ k := by
   refine sum_congr rfl fun k _ => ?_
-  field_simp [ha k]
+  linear_combination z ^ k * hw k
 end Lerch
 
 section Chart
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R]
 
-/-- `x = (1−t)/(1+t)` is the tanh-chart coordinate with `(1+x)/(1−x) = 1/t`. -/
-theorem chart_ratio (t : K) (ht : t ≠ 0) (h1 : 1 + t ≠ 0) (h2 : (2 : K) ≠ 0) :
-    (1 + (1 - t) / (1 + t)) / (1 - (1 - t) / (1 + t)) = 1 / t := by
-  have h3 : 1 - (1 - t) / (1 + t) = 2 * t / (1 + t) := by field_simp; ring
-  rw [h3]; field_simp; ring
+/-- `x = (1−t)·s` with `(1+t)·s = 1` is the tanh-chart coordinate: `t·(1+x) = 1 − x`,
+i.e. `(1+x)/(1−x) = 1/t`. -/
+theorem chart_ratio (t s : R) (hs : (1 + t) * s = 1) :
+    t * (1 + (1 - t) * s) = 1 - (1 - t) * s := by
+  linear_combination (1 - t) * hs
 
-/-- The Pfaff factor `1 − x²` is `4t/(1+t)²`. -/
-theorem chart_one_sub_sq (t : K) (h1 : 1 + t ≠ 0) :
-    1 - ((1 - t) / (1 + t)) ^ 2 = 4 * t / (1 + t) ^ 2 := by
-  field_simp; ring
+/-- The Pfaff factor `1 − x²` is `4t·s²`, i.e. `4t/(1+t)²`. -/
+theorem chart_one_sub_sq (t s : R) (hs : (1 + t) * s = 1) :
+    1 - ((1 - t) * s) ^ 2 = 4 * t * s ^ 2 := by
+  linear_combination (-(1 + (1 + t) * s)) * hs
 end Chart
 
 /-- In the corpus chart (`eps = +1`, tanh law) the pair `(1−t, 1+t)` has norm `4t`. -/
 theorem chart_nrm (t : Int) : QOU.BringsSurface.TanhChart.nrm 1 (1 - t, 1 + t) = 4 * t := by
   simp [QOU.BringsSurface.TanhChart.nrm]; ring
 
-/-- Lyman gaps: `1 − 1/m² = (m−1)(m+1)/m²`. -/
-theorem bound_gap (m : ℝ) (hm : m ≠ 0) : 1 - 1 / m ^ 2 = (m - 1) * (m + 1) / m ^ 2 := by
-  field_simp; ring
+/-- Lyman gaps: `1 − 1/m² = (m−1)(m+1)/m²`, cleared: `(1 − v²)·m² = (m−1)(m+1)` when `v·m = 1`. -/
+theorem bound_gap {R : Type*} [CommRing R] (m v : R) (hv : v * m = 1) :
+    (1 - v ^ 2) * m ^ 2 = (m - 1) * (m + 1) := by
+  linear_combination (-(v * m + 1)) * hv
 
 section Digamma
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R]
 
-/-- The Lerch series at `z = 1`, cut at stage `N`: `H_N(a) = Σ_{k<N} 1/(k+a)`. -/
-def harmonicStage (a : K) (N : ℕ) : K := ∑ k ∈ range N, 1 / ((k : K) + a)
+/-- The Lerch series at `z = 1`, cut at stage `N`: `H_N(a) = Σ_{k<N} w_k`, where `w_k = 1/(k+a)`. -/
+def harmonicStage (w : ℕ → R) (N : ℕ) : R := ∑ k ∈ range N, w k
 
-/-- The additive functional equation at every stage:
-`H_N(a) − H_N(a+1) = 1/a − 1/(a+N)`. In the limit (after the `ln N` regularisation, which is
-not done here) it is `ψ(a+1) − ψ(a) = 1/a`, the logarithmic derivative of `Γ(a+1) = a Γ(a)`. -/
-theorem harmonicStage_shift (a : K) (N : ℕ) (ha : ∀ k : ℕ, (k : K) + a ≠ 0) :
-    harmonicStage a N - harmonicStage (a + 1) N = 1 / a - 1 / (a + N) := by
+/-- The additive functional equation at every stage: `H_N(a) − H_N(a+1) = 1/a − 1/(a+N)`.
+With `w_k = 1/(k+a)` the family for `a+1` is `k ↦ w_{k+1}`, so the statement is the telescoping
+`H_N(w) − H_N(w ∘ succ) = w_0 − w_N`. In the limit (after the `ln N` regularisation, which is not
+done here) it is `ψ(a+1) − ψ(a) = 1/a`, the logarithmic derivative of `Γ(a+1) = a Γ(a)`. -/
+theorem harmonicStage_shift (w : ℕ → R) (N : ℕ) :
+    harmonicStage w N - harmonicStage (fun k => w (k + 1)) N = w 0 - w N := by
   induction N with
   | zero => simp [harmonicStage]
   | succ N ih =>
-    have hN := ha N
-    have hN1 := ha (N + 1)
-    have h0 : a ≠ 0 := by simpa using ha 0
-    have e1 : ((N : K) + (a + 1)) = ((N + 1 : ℕ) : K) + a := by push_cast; ring
-    have e2 : a + ((N + 1 : ℕ) : K) = ((N + 1 : ℕ) : K) + a := by ring
     simp only [harmonicStage, sum_range_succ] at ih ⊢
-    rw [show (∑ k ∈ range N, 1 / ((k : K) + a) + 1 / ((N : K) + a)) -
-        (∑ k ∈ range N, 1 / ((k : K) + (a + 1)) + 1 / ((N : K) + (a + 1))) =
-        (∑ k ∈ range N, 1 / ((k : K) + a) - ∑ k ∈ range N, 1 / ((k : K) + (a + 1))) +
-        (1 / ((N : K) + a) - 1 / ((N : K) + (a + 1))) by ring, ih, e1, e2]
-    have hNa : a + (N : K) = (N : K) + a := by ring
-    rw [hNa]
-    ring
+    linear_combination ih
 
 /-- The `z = 1` case of the Lerch stage `lerch_stage` is the same shift, read forwards. -/
-theorem harmonicStage_succ (a : K) (N : ℕ) :
-    harmonicStage a (N + 1) = 1 / a + harmonicStage (a + 1) N := by
-  have h := lerch_stage (1 : K) a N
+theorem harmonicStage_succ (w : ℕ → R) (N : ℕ) :
+    harmonicStage w (N + 1) = w 0 + harmonicStage (fun k => w (k + 1)) N := by
+  have h := lerch_stage (1 : R) w N
   simp only [one_pow, one_mul] at h
-  simp only [harmonicStage, h]
-  congr 1
-  refine sum_congr rfl fun k _ => ?_
-  ring_nf
+  simpa only [harmonicStage] using h
 
-/-- Logarithmic derivative of the Pochhammer product, exactly: if no `k + a` vanishes for
-`k < N`, then `(a)_N' = (a)_N · H_N(a)`. Since the Gauss stage of `Γ` is `N!/(a)_{N+1}`
+/-- Logarithmic derivative of the Pochhammer product, exactly: if `(k + a) w_k = 1` for `k < N`,
+then `(a)_N' = (a)_N · H_N(a)`. Since the Gauss stage of `Γ` is `N!/(a)_{N+1}`
 (`QOU.Core.GammaStep`), `−H_{N+1}(a)` is its logarithmic derivative: the finite stage of
 the digamma function, up to the `ln N` term (which is not taken here). -/
-theorem ascPochhammer_logDeriv (a : K) (N : ℕ) (hz : ∀ k < N, (k : K) + a ≠ 0) :
-    (Polynomial.derivative (ascPochhammer K N)).eval a =
-      (ascPochhammer K N).eval a * harmonicStage a N := by
+theorem ascPochhammer_logDeriv (a : R) (w : ℕ → R) (N : ℕ)
+    (hw : ∀ k < N, ((k : R) + a) * w k = 1) :
+    (Polynomial.derivative (ascPochhammer R N)).eval a =
+      (ascPochhammer R N).eval a * harmonicStage w N := by
   induction N with
   | zero => simp [harmonicStage]
   | succ N ih =>
-    have ih' := ih (fun k hk => hz k (Nat.lt_succ_of_lt hk))
-    have hN := hz N (Nat.lt_succ_self N)
+    have ih' := ih (fun k hk => hw k (Nat.lt_succ_of_lt hk))
+    have hN := hw N (Nat.lt_succ_self N)
     rw [ascPochhammer_succ_right, Polynomial.derivative_mul]
     simp only [Polynomial.derivative_add, Polynomial.derivative_X,
       Polynomial.derivative_natCast, add_zero, Polynomial.eval_add, Polynomial.eval_mul,
       Polynomial.eval_X, Polynomial.eval_natCast, mul_one, ih',
       harmonicStage, sum_range_succ]
-    field_simp
-    ring
+    linear_combination (-Polynomial.eval a (ascPochhammer R N)) * hN
 end Digamma
 
 end QOU.Observations.BetheLogSpectralChart
