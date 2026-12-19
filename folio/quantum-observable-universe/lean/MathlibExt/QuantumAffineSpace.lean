@@ -122,6 +122,12 @@ noncomputable def QA : Subalgebra R (Module.End R (M R σ)) :=
   (span c).toSubalgebra (by rw [← L_zero c]; exact L_mem_span c 0)
     (fun _ _ ha hb => mul_mem_span c ha hb)
 
+/-- At this pin `Subalgebra.toRing` is not found by instance search on a subalgebra of
+`Module.End R ((σ →₀ ℕ) →₀ R)`: the `Finsupp` additive structures reached through `AddCommGroup`
+and through `AddCommMonoid` agree only at default transparency. Supplied explicitly. -/
+noncomputable instance : Ring (QA c) :=
+  @Subalgebra.toRing R (Module.End R (M R σ)) _ _ _ (QA c)
+
 theorem L_linearIndependent : LinearIndependent R (L c) := by
   have h : (LinearMap.applyₗ (single (0 : σ →₀ ℕ) (1 : R)) : Module.End R (M R σ) →ₗ[R] M R σ)
       ∘ L c = fun m => single m 1 := by
@@ -146,6 +152,7 @@ noncomputable def basis : Module.Basis (σ →₀ ℕ) R (QA c) :=
 
 @[simp] theorem basis_coe (m : σ →₀ ℕ) : ((basis c m : QA c) : Module.End R (M R σ)) = L c m := by
   simp [basis, spanEquiv, Module.Basis.span_apply]
+  rfl
 
 theorem basis_mul (m n : σ →₀ ℕ) : basis c m * basis c n = (chi c m n : R) • basis c (m + n) := by
   apply Subtype.ext
