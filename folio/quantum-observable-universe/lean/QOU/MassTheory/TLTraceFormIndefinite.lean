@@ -13,7 +13,10 @@ So the strong-duality argument cannot use `τ(xy)` as an inner product on
 `TL_n` for `n ≥ 3`. It does not need to: `dual_of_lowerBound_functional` in
 `OperatorSelectionStrongDuality` works for functionals on any
 finite-dimensional real space. Jones positivity of `τ(x x*)` for `δ ≥ 2`
-concerns the `*`-form, a different form, and is not used.
+concerns the `*`-form, a different form, and is not used. The involution `*`
+reverses words and fixes each `eᵢ`, so `x* = e₂e₁ − e₁e₂ = −x`. Hence
+`τ(x* x) = −τ(x²) = 2 − 2/δ² > 0`, as Jones positivity predicts. The negative
+value comes from dropping `*`, not from a failure of positivity.
 -/
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Data.Real.Basic
