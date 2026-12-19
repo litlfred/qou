@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T03:43:44Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T05:40:00Z
 parent: qou-5vkl
 ---
 
@@ -502,3 +502,28 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 triage (thread "Re-home orphan beans")
+
+Re-measured on main c8987eabc: 4709 blocks scanned, **380 failing** (308 no-witness-declared, 72 unsourced-literal). The count has grown since 217.
+
+`--suggest`: 0 CONFIDENT, 0 UNIQUE, 4 WEAK, 208 AMBIGUOUS. So the tool proposes no safe link.
+
+Linked instead, by the block's OWN citation: 17 blocks that name their producer or witness in their text, where that witness carries every 4+-dp literal in the .md. PR https://github.com/litlfred/qou/pull/15828. Result: 380 -> 369 failing. 11 pass; 6 now show their exact missing literals (rounded q0, historical authorNotes values).
+
+Remaining 238 blocks with a suggestion, grouped by the CANDIDATE producer (the first greedy-cover pick: a guess, not provenance), are in /mnt/project-files/bean-triage-2026-12-19/a28x-remaining-by-producer.md (128 groups). Largest groups:
+  - computations/yekutieli_volume_join.py: 18
+  - computations/mass_table_comprehensive.py: 17
+  - (producer not found by name) computations/sublemma-2-1-A-operator-extract-h9-pn.witness.json: 13
+  - computations/meson_mass_from_hecke.py: 10
+  - computations/neutrino_mass_volume_exclusion.py: 8
+  - computations/binding_a3plus_full_theta_assembly.py: 8
+  - (producer not found by name) computations/joint-tower-sdp-rust.witness.json: 5
+  - computations/cl_n_l_value_decomposition.py: 4
+  - (producer not found by name) computations/a_operator/A-operator-extract-h9-pn.witness.json: 4
+  - computations/molecular-frobenius-lp.py: 4
+  - computations/all_nuclides_sdp_admissibility_mp.py: 4
+  - (producer not found by name) computations/probes/ales_h9/ales-h9-reading3-tower.witness.json: 3
+
+Next honest step: per group, read the block and decide whether that producer is really its source. Do not bulk-declare AMBIGUOUS covers. Stays open.
+
