@@ -49,3 +49,14 @@ Regular-map case done: S5RegularMapTorus.no_S5_regular_map_on_torus (sorry-free,
 
 
 2026-12-14 (PR #14236, commit d2f71bf59): H1 bridge closed for map surfaces. QOU/BringsSurface/S5H1Character.lean `free_hypermap_H1_character`: connected free S5-hypermap of genus 4 => tr(g | H1(-;Q)) = 2psi(g) for every g, dim H1 = 8 (with HopfTraceThreeTerm.hopf_trace and HypermapCochainTrace.trace_H1). Sorry-free, standard axioms. Character-level Chevalley-Weil H1 = 2(W x sgn) for map surfaces; no H1-irreducibility hypothesis needed. STILL OPEN: Riemann surface -> hypermap (qou-gu23), G2 (S5 base symmetry, owner-named choice). Strangler field-class/pre-transcription crossings await owner card. Keep open.
+
+## 2026-12-19 — branched-cover step in Lean (thread "Prove the N26 Borromean rank step")
+
+Sorry-free, standard axioms, lean-direct exit 0, no warnings. Not yet in a PR: it waits for PR 15914 to merge, then lands as one new PR. Copies in `/mnt/project-files/handoff/qou-gu23/`.
+
+- `MathlibExt/CoveringMonodromy.lean`: monodromy action of π₁(X,x) on a covering fibre; transitive when E is path-connected; the stabiliser is the image of π₁(E,e).
+- `MathlibExt/FreeQuotientCovering.lean`: a free continuous action of a finite group on a T2 space has a covering orbit map (`isCoveringMap_quotient_of_free`).
+- `QOU/Transcendental/BringsSurface/IsolatedFixedPoints.lean`: fixed points of a holomorphic f ≠ id on a connected Riemann surface are isolated, so finitely many on compact M; the singular set of a finite faithful holomorphic action is finite, closed and invariant, and the action is free off it.
+- `QOU/Transcendental/BringsSurface/RegularLocusCovering.lean`: the quotient of the regular locus is a covering map (`isCoveringMap_regularLocus`); the regular locus is open.
+
+Still open (bean stays open): the local branch model z ↦ z^k at singular orbits (cyclic stabiliser already proved), Riemann–Hurwitz, and identifying the monodromy with the voltage assignment.
