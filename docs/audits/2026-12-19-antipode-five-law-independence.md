@@ -25,7 +25,7 @@ snake identities for `λ`)? The task asked for five countermodels. Only one exis
 | Law | Independent? | Evidence | Status |
 |---|---|---|---|
 | 5 `λ ∘ S = λ` | **yes** | countermodel `formCountermodel` in `FreeFinModuleCat R` | Lean, sorry-free |
-| 3 `S(1) = 1` | no, over a field | follows from {1, 5} and from {1, 4} | Lean (`unit_of_antiMul_of_invariant`) |
+| 3 `S(1) = 1` | no, for finite modules over a commutative ring | follows from {1, 5} and from {1, 4} | Lean (`unit_of_antiMul_of_invariant`) |
 | 2 anti-comultiplicative | no, over a field | follows from {1, 4} | paper proof below; not in Lean |
 | 1 anti-multiplicative | no, over a field | follows from {2, 3} (dual of the above) | paper proof below; not in Lean |
 | 4 `ε ∘ S = ε` | no, over a field | follows from {2, 3} | paper proof below; not in Lean |
@@ -63,10 +63,12 @@ Frobenius relation make `⟨x, y⟩ = ε(xy)` a non-degenerate pairing with copa
 `c = Δ(1) = Σ eᵢ ⊗ fᵢ`, `ε(fᵢ eⱼ) = δᵢⱼ`, and `Δ(x) = c(1 ⊗ x) = (x ⊗ 1)c`.
 The snake identities make `λ(xy)` non-degenerate too.
 
-**{1, 5} ⇒ 3 and {1, 4} ⇒ 3** (in Lean). If `S a = 0` then for every `b`,
-`φ(ba) = φ(S(ba)) = φ(S a · S b) = 0`, with `φ = λ` or `φ = ε`, so `a = 0`. So `S`
-is injective, hence bijective. Then `S y = S(y·1) = S(1) S(y)` for all `y`, and
-surjectivity gives `S(1) = 1`.
+**{1, 5} ⇒ 3 and {1, 4} ⇒ 3** (in Lean, over any commutative ring for an
+algebra that is finite as a module). With `φ = λ` or `φ = ε` and a copairing
+`z = Σ φ(z uᵢ) vᵢ`, invariance gives `φ(z uᵢ) = φ(S uᵢ · S z)`, so
+`L w = Σ φ(S uᵢ · w) vᵢ` is a left inverse of `S`. `L` is then surjective, hence
+injective (Orzech property), so `S` is bijective. Then `S y = S(y·1) = S(1) S(y)`
+for all `y`, and surjectivity gives `S(1) = 1`.
 
 **{1, 4} ⇒ 2.** `S` is bijective (as above). The tensor
 `c' = Σ S(fᵢ) ⊗ S(eᵢ)` satisfies `ε(S(eᵢ) S(fⱼ)) = ε(S(fⱼ eᵢ)) = ε(fⱼ eᵢ) = δᵢⱼ`,
