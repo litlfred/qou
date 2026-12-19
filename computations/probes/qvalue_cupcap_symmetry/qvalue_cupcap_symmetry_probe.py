@@ -24,8 +24,9 @@ import canonical_mass  # noqa: E402
 import coulomb_energy as ce  # noqa: E402
 import certified_cut as cc  # noqa: E402
 from pauli_ladder_conditional import ladder, t1_pair_bonus  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps(60)
 Q_MEAS = {"A3": mp.mpf("0.018591"), "A6": mp.mpf("3.5051")}  # AME2020, comparison boundary only
 
 
