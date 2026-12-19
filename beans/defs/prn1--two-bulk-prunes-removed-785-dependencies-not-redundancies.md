@@ -476,3 +476,5 @@ Restoring 20: the 34 agreed minus 10 FORWARD (target after source in reading ord
 hecke-charge-mass-duality -> def:coulomb-charge restored: its ledger entry asked for a decisive further reading; both readers found it. Ledger entry kept with a reversed note.
 Note: adding edges makes 42 existing edges transitively redundant under prune-transitive-deps (2581 -> 2623 on main); not pruned, since bulk pruning is what caused prn1.
 Left: 10 forward (reorg), 10 split verdicts (need a third reading).
+## 2026-12-19 readers C and D (thread "Drain process and tooling beans", PR 15798)
+A second pair of blind readers read the same 138 (docs/audits/2026-12-19-prune-damage-two-reader-verdicts/). On the batch above's 10 split edges they decide three as restore by both (crossing-graded-mass-expansion -> thurston-volume-additivity, delta-max-uniform-bound -> mass-endomorphism-jet-tower, transfer-matrix-operator -> building-block-knots); the rest stay split, unsure or drop. A duplicate 21-edge restore on PR 15798 was reverted (8db069c140) so the citation/exposition thread's PR owns the restore.
