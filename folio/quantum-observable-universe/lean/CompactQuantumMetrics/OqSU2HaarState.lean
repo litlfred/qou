@@ -188,7 +188,7 @@ theorem mem_of_gens (S : Subalgebra R (OqSU2 R q)) (hα : α q ∈ S) (hβ : β 
   rwa [e] at hx
 
 /-- Intertwining `φ(x) T = T ψ(x)` propagates from generators to all of `O_q(SU(2))`. -/
-theorem intertwine_of_gens {B : Type*} [Ring B] [Algebra R B] (φ ψ : OqSU2 R q →ₐ[R] B) (T : B)
+theorem intertwine_of_gens {B : Type*} [Semiring B] [Algebra R B] (φ ψ : OqSU2 R q →ₐ[R] B) (T : B)
     (hα : φ (α q) * T = T * ψ (α q)) (hβ : φ (β q) * T = T * ψ (β q))
     (hγ : φ (γ q) * T = T * ψ (γ q)) (hδ : φ (δ q) * T = T * ψ (δ q)) (x : OqSU2 R q) :
     φ x * T = T * ψ x := by
