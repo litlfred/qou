@@ -2,6 +2,8 @@ import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.FinCases
+import Mathlib.Algebra.Ring.Basic
 
 /-!
 # Hecke crossings on `V^{⊗3}` as `Module.End`, and Specht vectors
@@ -129,5 +131,97 @@ theorem cross1_sW2 (x : R) : cross1 x (sW2 x) = x ^ 2 • sW2 x := by
   simp only [Fin.isValue, Fin.reduceEq, Fin.reduceLT, if_true, if_false, reduceIte,
     tmul_add, tmul_smul, map_add, map_smul, TensorProduct.assoc_symm_tmul, smul_add, smul_smul, smul_neg]
   module
+
+/-! ### Coordinates on `V^{⊗3}` -/
+
+/-- The tensor basis of `(R^n ⊗ R^n) ⊗ R^n`. -/
+noncomputable abbrev basis3 (R : Type*) [CommRing R] (n : ℕ) :
+    Module.Basis ((Fin n × Fin n) × Fin n) R (T3 R n) :=
+  ((Pi.basisFun R (Fin n)).tensorProduct (Pi.basisFun R (Fin n))).tensorProduct
+    (Pi.basisFun R (Fin n))
+
+theorem basis3_apply (a b c : Fin n) : basis3 R n ((a, b), c) = w R a b c := by
+  simp [basis3, Module.Basis.tensorProduct_apply]
+
+/-- Coordinate of `e_a ⊗ e_b ⊗ e_c`. -/
+noncomputable def coord (a b c : Fin n) : T3 R n →ₗ[R] R := (basis3 R n).coord ((a, b), c)
+
+@[simp] theorem coord_w (a b c a' b' c' : Fin n) :
+    coord a b c (w R a' b' c' : T3 R n) = if a' = a ∧ b' = b ∧ c' = c then 1 else 0 := by
+  rw [← basis3_apply, coord, Module.Basis.coord_apply, Module.Basis.repr_self,
+    Finsupp.single_apply]
+  by_cases h : a' = a ∧ b' = b ∧ c' = c
+  · obtain ⟨rfl, rfl, rfl⟩ := h; simp
+  · rw [if_neg, if_neg h]; intro h'; simp only [Prod.mk.injEq] at h'; tauto
+
+/-! ### Specht embeddings -/
+
+/-- The `(2,1)` Specht action on `R^2`, columns `[[x², x], [0, -1]]`, `[[-1, 0], [x, x²]]`. -/
+noncomputable def rho0 (x : R) : Module.End R (Fin 2 → R) :=
+  (Pi.basisFun R (Fin 2)).constr R ![x ^ 2 • e R 0, x • e R 0 - e R 1]
+noncomputable def rho1 (x : R) : Module.End R (Fin 2 → R) :=
+  (Pi.basisFun R (Fin 2)).constr R ![-e R 0 + x • e R 1, x ^ 2 • e R 1]
+
+/-- Specht embedding into `V^{⊗3}`. -/
+noncomputable def iotaV (x : R) : (Fin 2 → R) →ₗ[R] T3 R 2 :=
+  (Pi.basisFun R (Fin 2)).constr R ![sV1 x, sV2 x]
+/-- Specht embedding into `W^{⊗3}`. -/
+noncomputable def iotaW (x : R) : (Fin 2 → R) →ₗ[R] T3 R 3 :=
+  (Pi.basisFun R (Fin 2)).constr R ![sW1 x, sW2 x]
+
+@[simp] theorem iotaV_e (x : R) (i : Fin 2) : iotaV x (e R i) = ![sV1 x, sV2 x] i := by
+  simpa [iotaV] using (Pi.basisFun R (Fin 2)).constr_basis R ![sV1 x, sV2 x] i
+@[simp] theorem iotaW_e (x : R) (i : Fin 2) : iotaW x (e R i) = ![sW1 x, sW2 x] i := by
+  simpa [iotaW] using (Pi.basisFun R (Fin 2)).constr_basis R ![sW1 x, sW2 x] i
+@[simp] theorem rho0_e (x : R) (i : Fin 2) : rho0 x (e R i) = ![x ^ 2 • e R 0, x • e R 0 - e R 1] i := by
+  simpa [rho0] using (Pi.basisFun R (Fin 2)).constr_basis R ![x ^ 2 • e R 0, x • e R 0 - e R 1] i
+@[simp] theorem rho1_e (x : R) (i : Fin 2) : rho1 x (e R i) = ![-e R 0 + x • e R 1, x ^ 2 • e R 1] i := by
+  simpa [rho1] using (Pi.basisFun R (Fin 2)).constr_basis R ![-e R 0 + x • e R 1, x ^ 2 • e R 1] i
+
+theorem cross0_iotaV (x : R) : cross0 x ∘ₗ iotaV x = iotaV x ∘ₗ rho0 x := by
+  refine (Pi.basisFun R (Fin 2)).ext fun i => ?_
+  fin_cases i <;> simp [cross0_sV1, cross0_sV2, map_sub]
+theorem cross1_iotaV (x : R) : cross1 x ∘ₗ iotaV x = iotaV x ∘ₗ rho1 x := by
+  refine (Pi.basisFun R (Fin 2)).ext fun i => ?_
+  fin_cases i <;> simp [cross1_sV1, cross1_sV2, map_sub]
+theorem cross0_iotaW (x : R) : cross0 x ∘ₗ iotaW x = iotaW x ∘ₗ rho0 x := by
+  refine (Pi.basisFun R (Fin 2)).ext fun i => ?_
+  fin_cases i <;> simp [cross0_sW1, cross0_sW2, map_sub]
+theorem cross1_iotaW (x : R) : cross1 x ∘ₗ iotaW x = iotaW x ∘ₗ rho1 x := by
+  refine (Pi.basisFun R (Fin 2)).ext fun i => ?_
+  fin_cases i <;> simp [cross1_sW1, cross1_sW2, map_sub]
+
+/-- `iotaV` is injective over a domain when `x⁴ + x² + 1 ≠ 0`. -/
+theorem iotaV_injective [IsDomain R] (x : R) (h3 : x ^ 4 + x ^ 2 + 1 ≠ 0) :
+    Function.Injective (iotaV x) := by
+  rw [injective_iff_map_eq_zero]
+  intro v hv
+  have hv' : iotaV x v = v 0 • sV1 x + v 1 • sV2 x := by
+    conv_lhs => rw [show v = v 0 • e R 0 + v 1 • e R 1 by ext i; fin_cases i <;> simp]
+    simp
+  rw [hv'] at hv
+  have c1 := congrArg (coord 0 1 0) hv
+  have c2 := congrArg (coord 1 0 0) hv
+  simp [sV1, sV2] at c1 c2
+  have hb : v 1 = 0 := by
+    have : v 1 * (x ^ 4 + x ^ 2 + 1) = 0 := by linear_combination c2 - x * c1
+    exact (mul_eq_zero.mp this).resolve_right h3
+  have ha : v 0 = 0 := by rw [hb] at c1; linear_combination c1
+  ext i; fin_cases i <;> simp [ha, hb]
+
+/-- `iotaW` is injective over a domain when `x ≠ 0`. -/
+theorem iotaW_injective [IsDomain R] (x : R) (h0 : x ≠ 0) : Function.Injective (iotaW x) := by
+  rw [injective_iff_map_eq_zero]
+  intro v hv
+  have hv' : iotaW x v = v 0 • sW1 x + v 1 • sW2 x := by
+    conv_lhs => rw [show v = v 0 • e R 0 + v 1 • e R 1 by ext i; fin_cases i <;> simp]
+    simp
+  rw [hv'] at hv
+  have c1 := congrArg (coord 1 0 2) hv
+  have c2 := congrArg (coord 2 0 1) hv
+  simp [sW1, sW2] at c1 c2
+  have ha : v 0 = 0 := c1.resolve_right h0
+  have hb : v 1 = 0 := by rw [ha] at c2; linear_combination c2
+  ext i; fin_cases i <;> simp [ha, hb]
 
 end QOU.StandardModel.RankTwoColourJunction.EndForm
