@@ -6,7 +6,8 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-04T06:50:22Z
-updated_at: 2026-12-07T15:55:00Z
+updated_at: 2026-12-19T14:40:00Z
+parent: qou-v2om
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).
@@ -60,3 +61,7 @@ Preregistered (`computations/probes/shell_sign_test/PREREGISTRATION.md`, a844b88
 
 ## 2026-12-07 — scale follow-ups (PR #12953)
 Addendum R: s* = 1.41 survives pairing/Wigner/curvature in the detrend. Exploratory: s* 0.17 on magic +-2, 2.03 off-magic, so no single scale; the 1.4 is mid-shell. Addendum D (zero-stiffness deformed arm) stopped for cost (~7 h); D18 M3 already shows s* 0.99 -> 1.57 with deformation. Missing derived object: deformation stiffness. Re-run on site-sum Coulomb after PR #12890.
+
+## 2026-12-19 — bean hygiene (qou-w3yy)
+
+Had no parent (orphan). Parent set to `qou-v2om` by the owner-approved 2026-11-22 rule (orphans get a topical epic): binding shell GAP; same epic. Old parent: none.

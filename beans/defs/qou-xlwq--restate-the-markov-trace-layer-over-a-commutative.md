@@ -9,7 +9,8 @@ tags:
     - base-ring
     - strangler
 created_at: 2026-12-11T20:18:04Z
-updated_at: 2026-12-11T20:18:04Z
+updated_at: 2026-12-19T14:40:00Z
+parent: qou-stm1
 ---
 
 Owner card tap 2026-12-11, verbatim option "Re-admit, tied to a bean (Recommended)" (docs/coordination/owner-rulings.md, row 2026-12-11 base-ring). The files built on the field-only Markov-trace / seminormal layer are re-admitted as base-ring exceptions in docs/audits/base-ring-exceptions.json, each naming this work item; the entries drain when this work item lands.
@@ -27,3 +28,7 @@ Exceptions tied to this work item (2026-12-11): MarkovQuotientCounit, OcneanuWei
 
 ## 2026-12-13 claim
 Claimed by the framed-trace thread (session 0151ZZJwte43x8L1kFZma3fr). Plan: one file per PR, JonesMarkovWenzl first, lean-direct verified.
+
+## 2026-12-19 — bean hygiene (qou-w3yy)
+
+Had no parent (orphan). Parent set to `qou-stm1` by the owner-approved 2026-11-22 rule (orphans get a topical epic): restate over a commutative ring; milestone base ring. Old parent: none.

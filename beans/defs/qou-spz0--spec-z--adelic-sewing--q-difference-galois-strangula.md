@@ -1,12 +1,12 @@
 ---
+# qou-spz0
 $schema: bean/1.0.0
-id: qou-spz0
 title: 'Spec(Z) Adelic Sewing, q-Difference Galois Strangulation, Finite-Ring CA & Emergent q-Spacetime'
 status: in-progress
 type: milestone
 priority: high
 created_at: 2026-12-08T19:02:38Z
-updated_at: 2026-12-15T04:50:00Z
+updated_at: 2026-12-19T14:40:00Z
 ---
 
 Parent milestone tracking the eight owner-approved work packages (2026-12-08):
@@ -62,3 +62,7 @@ Owner-approved Wave-6 Standard Model Full 27-Monomial `L_SM` Closure Rollout (20
 
 ## 2026-12-15 — literature-first step (PR #14568)
 Verified references for the open formalisation beans were added in PR https://github.com/litlfred/qou/pull/14568 (13 papers across both milestones). `chow-li-zhou2017` (qou-qs4d) is still unidentified. Each proof goes to the owner on its own card.
+
+## 2026-12-19 — bean hygiene (qou-w3yy)
+
+Front matter carried `id: qou-spz0`, which beans does not read, in place of the `# qou-spz0` line; replaced (no other change).

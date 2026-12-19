@@ -8,8 +8,9 @@ priority: normal
 tags:
     - source-slip
 created_at: 2026-12-11T19:55:00Z
-updated_at: 2026-12-11T19:55:00Z
+updated_at: 2026-12-19T14:40:00Z
 related: [qou-4jgs]
+parent: qou-q4oa
 ---
 
 The Vol I translation refresh (qou PR #13579) found these slips. The translators could not tell what was meant, so each needs the author. Segment ids follow translations/qa/vol1-refresh-2026-12-11.md. The list is also in project files: vol1-translation-refresh-2026-12-11/source-fixes-math.md, group C.
@@ -32,3 +33,7 @@ Not math:
 ## Done when
 
 Each item is fixed or ruled as intended, with the catalogues updated to match.
+
+## 2026-12-19 — bean hygiene (qou-w3yy)
+
+Had no parent (orphan). Parent set to `qou-q4oa` by the owner-approved 2026-11-22 rule (orphans get a topical epic): source slips needing the author. Old parent: none.

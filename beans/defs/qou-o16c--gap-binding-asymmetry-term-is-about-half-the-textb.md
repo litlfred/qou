@@ -5,7 +5,8 @@ title: 'GAP: binding asymmetry term is about half the textbook size in the 3D te
 status: in-progress
 type: task
 created_at: 2026-12-04T06:50:21Z
-updated_at: 2026-12-04T13:55:00Z
+updated_at: 2026-12-19T14:40:00Z
+parent: qou-v2om
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).
@@ -19,3 +20,7 @@ Residual split: missing isobar curvature 8.30 MeV per (N-Z)^2/A (model 10.96 of 
 2026-12-04 (PR #11267, issue #11263, composite Q_beta ablation): on production B_pred the composite beta-minus median is 176 % (not the 60.5 % scorecard, which sits on the old weak Coulomb). Diagnostic reading over 1009 transitions: asymmetry step missing ~14.0 MeV coefficient, stable across all three binding columns; Coulomb gradient right. The ~3 MeV per-transition constant is NOT its own term: a surface-symmetry shape (N-Z)^2/A^(4/3) absorbs it (rms 2.886 vs 2.929 MeV), so it belongs here as the A-dependence of the missing symmetry energy (volume ~21 MeV, surface ~-27 MeV in the reading). Supplying this gradient alone would take composite Q_beta 176 % -> 54 % (diagnostic ceiling). Preregistered pass test in docs/audits/2026-12-04-composite-qbeta-error-ablation.md section 5.
 ## 2026-12-04 oscillator-shell spacing + pairing shape (PR #11277)
 Corpus oscillator shells (N+1)(N+2) with radius-law hbar*omega give A*d 59/56/53 MeV (A=40/100/208) vs Fermi gas 64.2: spacing scale has a discrete corpus route (still Reading via radius law). Shells remove 65% of the missing 8.30 curvature; degenerate shells give no mean-field odd-even (needs in-shell splitting, qou-jn4w). Pairing gap slope d lnD3/d lnA = -0.220 (residual = AME), outside the preregistered A^-1/3 window [-0.40,-0.25], far from SEMF -0.5. Pairing strength G not derived (scope-a negative). Audit docs/audits/2026-12-04-ladder-spacing-and-pairing-shape.md.
+
+## 2026-12-19 — bean hygiene (qou-w3yy)
+
+Had no parent (orphan). Parent set to `qou-v2om` by the owner-approved 2026-11-22 rule (orphans get a topical epic): binding asymmetry GAP; same epic. Old parent: none.

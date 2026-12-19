@@ -2,16 +2,17 @@
 # qou-pcit
 $schema: bean/1.0.0
 title: 'EPIC: formalise in Lean every result proved by citation (provedIn)'
-status: todo
+status: in-progress
 type: epic
-priority: normal
+priority: high
 tags:
     - result-completeness
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-11T14:40:00Z
+updated_at: 2026-12-19T14:40:00Z
 related: [qou-h0v1, qou-rbib]
+parent: qou-rtxm
 ---
 
 Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean" (rule landed in #13421).
@@ -78,3 +79,13 @@ Ten blocks' caveats said "Tracked in bean XXXX" for beans that were never filed 
 ## Done when
 
 Every child is completed, and a re-scan of main finds no provedIn block without a Lean-formalisation bean.
+
+## 2026-12-19 — bean hygiene (qou-w3yy)
+
+Two files claimed id `qou-pcit` (both the same epic, filed 2026-12-11 and 2026-12-12 by different sessions; the children of both name `parent: qou-pcit`). Merged here: this file keeps the id and takes the second file's status (`in-progress`), priority (`high`) and parent (`qou-rtxm`; previously none). The second file is re-issued as `qou-pci2` (scrapped, pointing here). Its body, verbatim:
+
+> Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Every block with `provedIn` carries a bean (`tracking: ["qou-xxxx"]`) that formalises the cited result in Lean, ring-first, no sorry.
+> 
+> Children: qou-vaxh, qou-eocf, qou-lxvm, qou-n7c8, and one bean per provedIn block that named none (filed 2026-12-12). Related: qou-mr0u, qou-rbib, qou-qy9v.
+
+Open follow-up: both sessions filed per-block children, so some blocks have two child beans (e.g. `qou-37dd` and `qou-9aj2`, Markov theorem). Not merged here; reconcile through qou-bstl.

@@ -9,8 +9,9 @@ tags:
     - source-slip
     - owner-tap
 created_at: 2026-12-11T19:55:00Z
-updated_at: 2026-12-11T19:55:00Z
+updated_at: 2026-12-19T14:40:00Z
 related: [qou-h0v1]
+parent: qou-q4oa
 ---
 
 The Vol I UN-language translation refresh (qou PR #13579) found these slips. The clear math slips were fixed in qou PR #13603, by Carl's tap on 2026-12-11 19:42Z, "Fix the 10 clear slips now". The items below change a core definition, a master parameter or an axiom count, so each one needs Carl's own tap. The list with proposed fixes is in project files: vol1-translation-refresh-2026-12-11/source-fixes-math.md, group B.
@@ -23,3 +24,7 @@ The Vol I UN-language translation refresh (qou PR #13579) found these slips. The
 ## Done when
 
 Carl has tapped on each item, and the chosen fixes are merged with the catalogues (translations/<loc>/*.po) updated to match.
+
+## 2026-12-19 — bean hygiene (qou-w3yy)
+
+Had no parent (orphan). Parent set to `qou-q4oa` by the owner-approved 2026-11-22 rule (orphans get a topical epic): owner-gated source slip. Old parent: none.

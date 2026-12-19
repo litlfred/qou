@@ -1,13 +1,13 @@
 ---
+# qou-qs3c
 $schema: bean/1.0.0
-id: qou-qs3c
 title: 'Fefferman light-cone q-Minkowski diagonalization, pp-wave Ricci form and non-abelian 1->4 Schur holonomy'
 status: todo
 type: task
 priority: high
 parent: qou-spz0
 created_at: 2026-12-08T19:02:38Z
-updated_at: 2026-12-19T05:20:00Z
+updated_at: 2026-12-19T14:40:00Z
 ---
 
 Scrubbed `qspacetime` Block C: formalize `QOU/Core/FeffermanQMinkowskiContraction.lean` (`2 dz_par odot dsigma = -c_q^2 dtau^2 + q^-2 dz'^2`, `Ric = (hbar_q^2/2) dsigma^2`, reconciled with `FeffermanFibreSourceObstruction.lean` at `hbar_q = 1` and vanishing at `O(hbar_q^2)` as `q -> 1+`) and `QOU/BraidsAndKnots/NonAbelianStellarKronRemainder.lean` (unequal-leg division-free `1->4` `G_0 L_eff` + `[Ring A]` plaquette holonomy remainder `U_ab (1 - H_tri)`, dropping duplicate equal-leg lemma & vacuous stub); record open `3+1D` braided `SO_q(3,1)` and `2<->3` Pachner holonomy interfaces.
@@ -30,3 +30,7 @@ Category: math: gist formalisation. Verdict: open; math, goes on theme card G. C
 
 Already on main in `QOU/Spacetime/OpenInterfaceClosures.lean` (T2, sorry-free): `fefferman_lightcone_diagonalization` is exactly `2 dz_par ⊙ dσ = −c_q² dτ² + q⁻² dz'²` (with q·q_inv = 1); `kashaev_luo_vartanov_pachner_2_3_angle_cocycle` and `pachner_2_3_regge_action_jump` cover the shaped 2 ↔ 3 Pachner cocycle and its Regge jump ℓ₄₅δ₄₅.
 Still open: (a) `Ric = (ħ_q²/2) dσ²` and its reconciliation with `Core/FeffermanFibreSourceObstruction.lean` at ħ_q = 1 (needs a curvature definition; not a ring identity); (b) `NonAbelianStellarKronRemainder` (no file on main; `BraidsAndKnots/StellarTetrahedron.lean` is the nearest neighbour); (c) the 3+1D braided SO_q(3,1) interface.
+
+## 2026-12-19 — bean hygiene (qou-w3yy)
+
+Front matter carried `id: qou-qs3c`, which beans does not read, in place of the `# qou-qs3c` line; replaced (no other change).

@@ -9,7 +9,8 @@ tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:55:00Z
-updated_at: 2026-12-15T17:55:00Z
+updated_at: 2026-12-19T14:40:00Z
+parent: qou-pcit
 ---
 
 prop:confinement-phase-boundaries-semialgebraic cites Bochnak-Coste-Roy (Tarski-Seidenberg; semialgebraic subsets of R) for item 1 and Alizadeh-Haeberly-Overton 1997 plus the analytic implicit function theorem for item 2.
@@ -21,3 +22,7 @@ Issue #14939; owner card tap 17:28:42Z 2026-12-15.
 - 2026-12-19 07:20Z: PR 15844 (head c62377b6ab): item 1 partial. PhaseBoundaryMinorZeros.lean proves a principal minor of a Laurent Gram matrix that is not identically zero has finitely many zeros on q > 1. Named gaps: loss of strict feasibility exactly on these sets (no Lean SDP definition); Tarski-Seidenberg missing from Mathlib. Item 2 (strict complementarity / implicit function theorem) not started.
 
 - 2026-12-19: item 2 partial on PR 15844 (b90ea7c531): active support is constant on a preconnected phase under strict complementarity. Still open for item 2: analyticity of the optimiser in q (needs the analytic implicit function theorem for the KKT system; Mathlib has the C^1 implicit function theorem only, so this gap is named). Done-when (3) needs no edit while the conjecture keeps items 2, 4, 5 open.
+
+## 2026-12-19 — bean hygiene (qou-w3yy)
+
+Had no parent (orphan). Parent set to `qou-pcit` by the owner-approved 2026-11-22 rule (orphans get a topical epic): formalise a cited result; epic for results proved by citation. Old parent: none.

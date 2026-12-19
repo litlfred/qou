@@ -1,14 +1,13 @@
 ---
 # qou-lr2s
 $schema: bean/1.0.0
-id: qou-lr2s
 title: 'Supra-Planck causal-cone rebound cores and JWST Little Red Dots open-problem section (folio/speculative-open-problems/)'
 status: todo
 type: task
 priority: normal
 parent: qou-spz0
 created_at: 2026-12-08T20:06:35Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T14:40:00Z
 ---
 
 Open coupled Fefferman-gravity + causal-cone `PolynomialQuantumStress` balance for supra-Planck rebound radius $R_{\mathrm{rebound}}(M, q_0) \gg \ell_P$ (barriers at row truncation, $q = \varphi$, and spiroid saddle $q = \varphi^2$) + two falsifiable JWST LRD bridges ($z > 10$ heavy seeds from local-aeon/rebound cores; suppressed hard-X-ray corona & jetlessness from thermalization at $R_{\mathrm{core}} \gtrsim r_S$ vs Compton-thick gas cocoons), citing CrossRef-verified `matthee2024` (*ApJ* 963, 129) and `greene2024` (*ApJ* 964, 39) with explicit core-vs-$30\text{--}150\,\mathrm{pc}$-cocoon scale separation (pairs with `qou-cs3t`).
@@ -27,3 +26,7 @@ Existing monograph anchor inspected: `folio/quantum-observable-universe/predicte
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math: gist formalisation. Verdict: open; math, goes on theme card G. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 — bean hygiene (qou-w3yy)
+
+Front matter carried a redundant `id: qou-lr2s` beside its `# qou-lr2s` line; removed the duplicate key (no other change).

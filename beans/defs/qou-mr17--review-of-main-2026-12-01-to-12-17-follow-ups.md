@@ -9,7 +9,8 @@ tags:
     - needs-owner
     - post-merge-review
 created_at: 2026-12-17T13:25:32Z
-updated_at: 2026-12-19T12:25:00Z
+updated_at: 2026-12-19T14:40:00Z
+parent: qou-xip2
 ---
 
 Digest: docs/audits/2026-12-17-main-review-2026-12-01-to-12-17.md (PR #15413, draft).
@@ -46,3 +47,7 @@ was added net (117 to 74); KG JSON-LD check and check:l1-complete pass.
   2. Two witnesses have no `computedAt`: `computations/probes/coulomb_lattice_strand_sum/lattice-strand-sum.witness.json` and `computations/probes/coulomb_site_sum_all_mirror/site-sum-all-mirror.witness.json`. Both are written via `q0_stamped`, whose `_setdefault_provenance` does not fill `computedAt`. Handed to the I14 thread (qou-7aum owner, "Finish library ingests and translations") rather than edited here, because that code is in flight there.
   There are also 11 import-cone staleness warnings (qou_substrate `_witness_io.py` and `_constants_mp.py` changed 12-19). These are warnings, not failures.
 - Items 1–3, 6 and 7 are unchanged and need the owner or their own run. The bean stays open.
+
+## 2026-12-19 — bean hygiene (qou-w3yy)
+
+Had no parent (orphan). Parent set to `qou-xip2` by the owner-approved 2026-11-22 rule (orphans get a topical epic): review-of-main follow-ups; epic "Continuous Repo Backlog Drain". Old parent: none.

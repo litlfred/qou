@@ -1,13 +1,13 @@
 ---
+# qou-ar1m
 $schema: bean/1.0.0
-id: qou-ar1m
 title: 'Causal-cone quantum-pressure boundary flux, local-aeon jet-residual glide, and q -> 1+ sign reconciliation'
 status: todo
 type: task
 priority: high
 parent: qou-spz0
 created_at: 2026-12-08T20:06:35Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T14:40:00Z
 ---
 
 `[CommRing R]` theorem on finite filtered causal cones $\mathcal{K}_{N,k}$ proving interior relational quantum-pressure pairs cancel (`RelationalQuantumPressureGradient.lean`) while net outward rebound equals the causal-horizon boundary flux across $\partial\mathcal{K}_{N,k}$; wire surviving degree-$\ge 1$ aeon-boundary jets (`aeon-boundary.md`) into formal-group glide $F(0,\varepsilon)=\varepsilon \neq 0$ (`bigbang-heatdeath.md:19`); and reconcile the inverted `Big Bang = q -> 1+` row in `gravity-spacetime/lqg-adm-ashtekar-comparison.md:26` (`0` JWST claims in main monograph; pairs with `qou-qs4d`).
@@ -15,3 +15,7 @@ updated_at: 2026-12-15T13:00:00Z
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math: gist formalisation. Verdict: open; math, goes on theme card G. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 — bean hygiene (qou-w3yy)
+
+Front matter carried `id: qou-ar1m`, which beans does not read, in place of the `# qou-ar1m` line; replaced (no other change).

@@ -8,7 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:46:27Z
-updated_at: 2026-12-19T14:20:00Z
+updated_at: 2026-12-19T14:40:00Z
+parent: qou-trd0
 ---
 
 ## Which audit (the trap — read first)
@@ -113,3 +114,7 @@ The remaining 106 need per-producer triage: stale values, a producer that does n
 - Stale (owner call): l10n36-genus, error-attribution, closed-web-qilp, hecke-h3-exact-fingerprint, m1-kappa-site-distribution, m1-opp-sign-large-n, rev-e-infinity-block-sup-relaxation.
 - Over 30 min: one-density-three-radii. Still running: rev-e-infinity-xbot-lnatural, gg-ntower, nucleus-link-jones.
 - Env: scipy and snappy were missing in the container; several NOT_WRITTEN were environment, not producer.
+
+## 2026-12-19 — bean hygiene (qou-w3yy)
+
+Had no parent (orphan). Parent set to `qou-trd0` by the owner-approved 2026-11-22 rule (orphans get a topical epic): witness provenance audit; epic "Witness, probe and QA-gate integrity". Old parent: none.

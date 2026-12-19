@@ -2,11 +2,11 @@
 # qou-w3yy
 $schema: bean/1.0.0
 title: 'EPIC: bean tracker hygiene — off-vocabulary statuses, broken parents, and an 83% orphan rate'
-status: todo
+status: in-progress
 type: epic
 priority: high
 created_at: 2026-09-26T10:50:40Z
-updated_at: 2026-11-22T21:23:26Z
+updated_at: 2026-12-19T14:40:00Z
 parent: qou-5vkl
 ---
 
@@ -48,3 +48,7 @@ Measured on the beans mount (6,467 files):
 - **Closed parents with open children:** about 130 open beans sit under completed parents, mostly `qou-6qbv` and `qou-n4nr`. Not a checker error; not touched.
 
 Stays `todo`: the 17 `open`-status beans and the items above.
+
+## 2026-12-19 — bean hygiene (qou-w3yy)
+
+Claimed by session https://claude.ai/code/session_0151ZZJvwiZvJiZySWT1zSBP (thread "Shrink generated bean and doc pages", follow-on work). Measured on the beans branch at 1d15ec43420 (7,747 files): `scripts/check-beans.sh` 14 problems (8 beans with `id:` in place of the `# <id>` line, one duplicate id `qou-pcit`); 8 beans with `status: open` (`qou-cj01..07`, `qou-cj90`, under the held meta-epic `b9cj`); 0 dangling parents; 47 open non-milestone beans with no parent.
