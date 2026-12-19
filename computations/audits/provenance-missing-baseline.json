@@ -4,7 +4,6 @@
   "4he-binding-full-pipeline.witness.json",
   "accuracy/accuracy-headlines.witness.json",
   "alpha/alpha-cluster-recursion.witness.json",
-  "beta-decay-matrix.witness.json",
   "borromean-kashaev-positive-sum-probe.witness.json",
   "charm-mass-tower.witness.json",
   "chi-deuteron-h6-at-qinv-50dps-colour-weighted.witness.json",
@@ -62,7 +61,6 @@
   "probes/bond_length_placement_all_a/placement.witness.json",
   "probes/bpp-higher-a-sparse.witness.json",
   "probes/bulk_edge_share/bulk-edge-share.witness.json",
-  "probes/centre-frobenius-pairing-is-diagonal.witness.json",
   "probes/coulomb-from-crossing-counts.witness.json",
   "probes/coulomb-pshell-shape.witness.json",
   "probes/coulomb_alpha_one_radius/coulomb-alpha-one-radius.witness.json",
@@ -83,7 +81,6 @@
   "probes/gg_quark_letters_tl/gg-quark-letters-tl.witness.json",
   "probes/gg_six_strand/six-strand-h3-residue.witness.json",
   "probes/gg_six_strand/six-strand-neutral-selection.witness.json",
-  "probes/gswz_52_symmetrization.witness.json",
   "probes/gswz_psi_section_division.witness.json",
   "probes/gt-matrix-pslq-probe.witness.json",
   "probes/hadic-lepton-trace-mzv.witness.json",
@@ -139,7 +136,6 @@
   "probes/weak_vertex_placement/placement.witness.json",
   "probes/weyl_surface_size/edge-term.witness.json",
   "probes/weyl_surface_size/weyl-surface.witness.json",
-  "qbeta-5two-enhanced-dilog.witness.json",
   "qbeta-5two-route70-sum-rule-proved.witness.json",
   "qbeta-route75-multiknot-gluing-symbolic.witness.json",
   "qbeta-route76-modstd-reach.witness.json",
@@ -156,10 +152,8 @@
   "sublemma-2-1-deuteron-branching.witness.json",
   "takata-fig8-recurrence-hunt.witness.json",
   "two-term-qtrace-weighting.witness.json",
-  "whitehead-c-sigma-fig8-calib.witness.json",
   "whitehead-c-sigma-hiprec.witness.json",
   "whitehead-c0-mpmath.witness.json",
-  "witness-staleness-triage.witness.json",
-  "y-lambda-cyclotomic-factor.witness.json"
+  "witness-staleness-triage.witness.json"
  ]
 }
