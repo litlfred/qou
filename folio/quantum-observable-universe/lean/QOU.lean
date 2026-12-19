@@ -958,6 +958,7 @@ import QOU.Core.Cech.OpenCover
 import QOU.Core.Cech.SimplicialCohomology
 import QOU.Core.Cech.SplitFamily
 import QOU.Core.Cech.TetrahedronNerve
+import QOU.Core.Cech.EdgeSubdivComplex
 import QOU.Core.ChainTraceFactorLogCuts
 import QOU.Core.ChainTraceFactorRealAlgebra
 import QOU.Core.CharPDenominatorCountermodels
