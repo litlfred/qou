@@ -729,9 +729,6 @@
   "BraidKnotOctonion/WhiteheadLemma1Derived.lean": {
    "field-tactic": 2
   },
-  "BraidKnotOctonion/WhiteheadMarkovClosure.lean": {
-   "field-class": 1
-  },
   "BraidKnotOctonion/WtraceTwistedPositivity.lean": {
    "field-class": 1,
    "field-tactic": 1
