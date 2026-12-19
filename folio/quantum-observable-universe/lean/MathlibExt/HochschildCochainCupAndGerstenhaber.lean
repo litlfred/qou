@@ -1458,7 +1458,10 @@ def braceInsert (R A : Type*) [CommRing R] [Ring A] [Algebra R A]
             Function.update (braceTuple m n i 0 x) i (g2 (subBlockTuple n i x)) := by
           funext k; simp only [braceTuple, Function.update_apply, Fin.ext_iff]
           split_ifs <;> first | rfl | omega
-        erw [h1, h2, h3, f.map_update_add]
+        show f (braceTuple m n i (g1 (subBlockTuple n i x) + g2 (subBlockTuple n i x)) x) =
+          f (braceTuple m n i (g1 (subBlockTuple n i x)) x) +
+          f (braceTuple m n i (g2 (subBlockTuple n i x)) x)
+        rw [h1, h2, h3, f.map_update_add]
       map_smul' := fun r g => by
         ext x
         dsimp only [MultilinearMap.smul_apply, LinearMap.coe_mk, AddHom.coe_mk,
@@ -1471,7 +1474,9 @@ def braceInsert (R A : Type*) [CommRing R] [Ring A] [Algebra R A]
             Function.update (braceTuple m n i 0 x) i (g (subBlockTuple n i x)) := by
           funext k; simp only [braceTuple, Function.update_apply, Fin.ext_iff]
           split_ifs <;> first | rfl | omega
-        erw [h1, h2, f.map_update_smul] }
+        show f (braceTuple m n i (r • g (subBlockTuple n i x)) x) =
+          r • f (braceTuple m n i (g (subBlockTuple n i x)) x)
+        rw [h1, h2, f.map_update_smul] }
   map_add' _ _ := by ext; rfl
   map_smul' _ _ := by ext; rfl
 
@@ -2942,7 +2947,6 @@ theorem coboundaries_gerstenhaber_cocycles_mem {R A : Type*} [CommRing R] [Ring 
         hg, map_zero, evalNat_smul, zero_add,
         smul_smul, ← pow_add]
       rw [show n + n = 2 * n by omega, neg_one_pow_even_mul, one_smul]
-      rfl
     rwa [heq] at hmem
 
 /-- Right coboundary ideal property for Gerstenhaber bracket: `[Z^{m+1}, B^{n+1}]_G ⊆ B^{m+n+1}`.
@@ -3406,7 +3410,7 @@ theorem map_hochschildCocycles_one_eq_bimoduleDer
       cochain1Equiv R A f (a * b)
         = cochain1Equiv R A f (a * b) +
             (a * cochain1Equiv R A f b - cochain1Equiv R A f (a * b) +
-              cochain1Equiv R A f a * b) := by rw [hab, add_zero]
+              cochain1Equiv R A f a * b) := by erw [hab, add_zero]
       _ = cochain1Equiv R A f a * b + a * cochain1Equiv R A f b := by abel
   · intro D hD
     refine ⟨(cochain1Equiv R A).symm D, ?_, (cochain1Equiv R A).apply_symm_apply D⟩
@@ -3698,7 +3702,7 @@ theorem starMul_assoc_iff_cocycle2 (R A : Type*) [CommRing R] [Ring A] [Algebra 
             (u.1 * c (fun i => if i.val = 0 then v.1 else w.1) -
               c (fun i => if i.val = 0 then u.1 * v.1 else w.1) +
               c (fun i => if i.val = 0 then u.1 else v.1 * w.1) -
-              c (fun i => if i.val = 0 then u.1 else v.1) * w.1) := by rw [hy, add_zero]
+              c (fun i => if i.val = 0 then u.1 else v.1) * w.1) := by erw [hy, add_zero]
         _ = u.1 * (v.1 * w.2 + v.2 * w.1 +
               c (fun i => if i.val = 0 then v.1 else w.1)) + u.2 * (v.1 * w.1) +
             c (fun i => if i.val = 0 then u.1 else v.1 * w.1) := by noncomm_ring

@@ -111,11 +111,11 @@ def wedgeZ : Additive G →+ Additive G →+ ExteriorSquareZ G :=
       AddMonoidHom.mk'
         (fun b => QuotientAddGroup.mk (a ⊗ₜ[ℤ] b))
         (fun b₁ b₂ => by
-          dsimp only
           rw [TensorProduct.tmul_add, QuotientAddGroup.mk_add]))
     (fun a₁ a₂ =>
       AddMonoidHom.ext fun b => by
         dsimp only [AddMonoidHom.mk'_apply, AddMonoidHom.add_apply]
+        change QuotientAddGroup.mk _ = QuotientAddGroup.mk _ + QuotientAddGroup.mk _
         rw [TensorProduct.add_tmul, QuotientAddGroup.mk_add])
 
 /--Alternating law $a \wedge_{\mathbb{Z}} a = 0$ in `ExteriorSquareZ G`. -/
@@ -168,11 +168,11 @@ def antisymWedgeZ : Additive G →+ Additive G →+ SuslinAntisymSquareZ G :=
       AddMonoidHom.mk'
         (fun b => QuotientAddGroup.mk (a ⊗ₜ[ℤ] b))
         (fun b₁ b₂ => by
-          dsimp only
           rw [TensorProduct.tmul_add, QuotientAddGroup.mk_add]))
     (fun a₁ a₂ =>
       AddMonoidHom.ext fun b => by
         dsimp only [AddMonoidHom.mk'_apply, AddMonoidHom.add_apply]
+        change QuotientAddGroup.mk _ = QuotientAddGroup.mk _ + QuotientAddGroup.mk _
         rw [TensorProduct.add_tmul, QuotientAddGroup.mk_add])
 
 /-- Defining antisymmetry $(a \tilde{\wedge} b) + (b \tilde{\wedge} a) = 0$ in `SuslinAntisymSquareZ G`. -/
