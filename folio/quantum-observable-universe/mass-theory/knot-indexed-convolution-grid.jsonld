@@ -15,13 +15,15 @@
   "title": "Placement of the algebraic knot-indexed convolutions at depth 0 of the bi-filtration grid",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hq-bi-filtration",
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-knot-indexed-convolution-grid"
   ],
   "cites": [
-    "references/jones1987"
+    "references/jones1987",
+    "references/hoefsmit1974"
   ],
   "tags": [
     "bi-filtration",
@@ -29,10 +31,11 @@
     "placement-table",
     "categorical-linking",
     "EW-interface-knot",
-    "graded-mikusinski"
+    "graded-mikusinski",
+    "hoefsmit",
+    "seminormal-form"
   ],
-  "leanRef": "qou:QOU.MassTheory.MarkovTracePoleStructure.knot_indexed_convolution_grid_depth_zero",
+  "leanRef": "qou:QOU.MassTheory.HoefsmitPairingPlacement.knot_indexed_convolution_grid_depth_zero_all",
   "text": "knot-indexed-convolution-grid.md",
-  "leanSource": "knot-indexed-convolution-grid.lean",
   "provenance": "authored"
 }

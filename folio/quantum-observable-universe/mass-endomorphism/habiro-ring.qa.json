@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "65c909e7dca1",
+          "ts": "acd289674fed",
+          "lean": "73bccbbef6f2",
+          "lean_statement": "aebb62f655d2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R8-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:34:16.586Z",
+        "reviewed_sha": "16be85cf576a0eb9888f9c8419547638c66d41b3",
+        "evidence": "def:habiro-ring (inverse limit of Z[q]/((q;q)_n)) vs lean.ref MarkovTracePoleStructure.habiroRing (MarkovTracePoleStructure.lean:594): the subring of prod_k Z[X]/pochIdeal k of families compatible under the quotient maps Z[X]/(poch(k+1)) -> Z[X]/(poch k); poch k = prod_{i<k}(1 - X^(i+1)) = (q;q)_k (line 502-505). That is the standard construction of the inverse limit. Compiled; axioms standard."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T14:34:16.586Z"
+}

@@ -19,8 +19,25 @@
         "reviewed_sha": "8003e5ff210f04a1eb305b98b2ca6ba7da483324",
         "evidence": "Diff vs origin/main: link target conj: -> prop:knot-indexed-convolution-grid-hoefsmit and the words 'is proved separately as'; both accurate (the target is now a proposition with proof prf:knot-indexed-convolution-grid-hoefsmit and lean.ref SeminormalRationalField.ratData). The sentence still excludes the Hoefsmit item from this proposition. No change to items 1-2. They match MarkovTracePoleStructure.lean:884 knot_indexed_convolution_grid_depth_zero: conjunct 1 is markovTrace_mem_subalgebra (proof Step 2), conjunct 2 is braidWordImage_mem with sigma^-1 = sigma - h (Step 1). The docstring says 'items 1 and 2'.",
         "notes": "Re-review after link relabel; prior pass 2026-12-11 (agent:fill-lean-review-R6). Not compiled."
+      },
+      {
+        "field_hash": {
+          "md": "4f7a9e4acc0c",
+          "ts": "b25cb50e90c6",
+          "lean": "ec00771062cf",
+          "lean_statement": "3fd22a3861f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R8-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:34:16.486Z",
+        "reviewed_sha": "16be85cf576a0eb9888f9c8419547638c66d41b3",
+        "evidence": "lean.ref knot_indexed_convolution_grid_depth_zero_all (lean/QOU/MassTheory/HoefsmitPairingPlacement.lean:168; compiled against a private overlay with GenericParameter, SeminormalParam, GenericParameterReal, SeminormalRep, MarkovTracePoleStructure rebuilt from the merged branch; axioms propext, Classical.choice, Quot.sound). Over CommRing K with q*qi=1 and GenericUnits q, for any subring S containing q, qi, Ring.inverse(1-q^m) (m != 0) and z: (1) T.tr m x in S for x in adjoin S (range sigma), any Markov trace (the .md's z = q^3/(q^2+1) is a special case); (2) braid-word images lie in the adjoin over Z[q-qi, q*qi] subset Z[q^{+-1}]; (3) trace of seminormalRepOf x in S, and (knot_indexed_convolution_grid_hoefsmit) every entry; seminormalRepOf is an AlgHom into the square-root-free form (offDiag = 1 or 1 + a(d)a(-d), checked by #print) = item 3's 'Hoefsmit's rational normalisation'. Nothing assumed that is the conclusion. The cross-reference sentence to prop:knot-indexed-convolution-grid-hoefsmit was added by R8 when merging main (main proved that item separately on 2026-12-15); no mathematical change."
       }
     ]
   },
-  "updated_at": "2026-12-15T18:16:29.665Z"
+  "updated_at": "2026-12-18T14:34:16.486Z"
 }
