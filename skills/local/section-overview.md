@@ -83,8 +83,9 @@ About 150–300 words. Name each section's role, not just its title.
 
 Two owner-supplied textbooks serve as models of good overview writing.
 Only short, attributed quotations are kept here and in the KG
-([`library/hatcher2002-algebraic-topology`](../../library/hatcher2002-algebraic-topology/referenced.json),
-[`library/vakil-foag-2023`](../../library/vakil-foag-2023/referenced.json));
+(library records [`hatcher2002-algebraic-topology`](../../library/hatcher2002-algebraic-topology/referenced.json)
+and [`vakil-foag-2023`](../../library/vakil-foag-2023/referenced.json); the excerpts are in
+[`docs/exposition-exemplars/`](../../docs/exposition-exemplars/));
 the PDFs stay in qou-private. Read the originals at the links.
 
 - **Hatcher, *Algebraic Topology*, Chapter 1 opening** \cite{hatcher2002}
