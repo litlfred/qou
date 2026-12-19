@@ -837,6 +837,7 @@ import QOU.Confinement.Interactions
 import QOU.Confinement.IsospinRaisingRoundTrip
 import QOU.Confinement.KIndependenceNearOne
 import QOU.Confinement.LeptonStrandPremise
+import QOU.Confinement.MarkovCostBlindToSignBlock
 import QOU.Confinement.MatrixTestCertificate
 import QOU.Confinement.NucleonConventionDPositivity
 import QOU.Confinement.NucleonStateWeightedSelection
