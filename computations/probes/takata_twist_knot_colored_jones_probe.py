@@ -217,7 +217,13 @@ def main() -> int:
         print(f"C  Neville on last {k} points: {mp.nstr(e, 20)}")
     lim = ests[6]
     ohtsuki = mp.mpf("0.65620337047140662")
-    closed = (2 * mp.mpf("1.16116273813391007312872008056")) ** (-mp.mpf(1) / 2)
+    # |tau_DG(5_2)| = |2 y0 + 1| / (2 |y0 - 1|), y0 the Im > 0 root of
+    # (y - 1)^3 = y (Ohtsuki); derived, was typed to 30 digits (qou-q5pf).
+    sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1]))
+    from exact_algebraic import all_roots_mp
+    y0 = all_roots_mp([1, -3, 2, -1])[1]
+    tau_dg = abs(2 * y0 + 1) / (2 * abs(y0 - 1))
+    closed = (2 * tau_dg) ** (-mp.mpf(1) / 2)
     rel_o = abs(lim / ohtsuki - 1)
     rel_c = abs(lim / closed - 1)
     print(f"C  extrapolated |omega| = {mp.nstr(lim, 20)}")

@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T15:19:31.648042+00:00",
-  "commitSha": "4a2154ef530d7dd73ea15ccf42ec137b871c73f6",
+  "computedAt": "2026-12-19T17:02:15.599161+00:00",
+  "commitSha": "c25128a413f47933f3e86abf85a84a3136688497",
   "assertions": [
     {
       "name": "bbor_satellite_cable_ratio_below_one",
@@ -132,11 +132,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8470,
+  "durationMs": 9098,
   "computation": "satellite-cable-escapes-the-bound",
   "scriptFile": "satellite_cable_escapes_the_bound_probe.py",
   "scriptHash": "422a92fd9907",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptCommitSha": "c25128a413f47933f3e86abf85a84a3136688497",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
