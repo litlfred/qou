@@ -349,7 +349,7 @@
         "computations/chemistry/row2-coulson-bent.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/row2-coulson-bent-and-bcs-alpha-preformation.ts"
+        "folio/quantum-observable-universe/particles-defined/row2-coulson-bent-and-bcs-alpha-preformation.ts"
       ],
       "scriptExists": true
     },
@@ -466,7 +466,7 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/predicted-spectra/gabriels-horn-differential-redshift-comparison.ts",
-        "folio/quantum-observable-universe/predicted-spectra/gabriels-horn-differential-redshift.ts"
+        "folio/quantum-observable-universe/gravity-spacetime/gabriels-horn-differential-redshift.ts"
       ],
       "scriptExists": true
     },
@@ -1275,7 +1275,7 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/observations/surface-symmetry-skin-and-alpha-quartet-comparison.ts",
-        "folio/quantum-observable-universe/observations/surface-symmetry-skin-and-alpha-quartet.ts"
+        "folio/quantum-observable-universe/particles-defined/surface-symmetry-skin-and-alpha-quartet.ts"
       ],
       "scriptExists": true
     },
@@ -1792,7 +1792,7 @@
         "computations/probes/em-coupling-projection-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/predicted-spectra/em-coupling-projection.ts"
+        "folio/quantum-observable-universe/mass-theory/em-coupling-projection.ts"
       ],
       "scriptExists": true
     },
@@ -2393,7 +2393,7 @@
         "computations/probes/spectrahedral-phase-collapse-frame-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.ts"
+        "folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.ts"
       ],
       "scriptExists": true
     },
@@ -2488,7 +2488,7 @@
         "computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime.ts"
+        "folio/quantum-observable-universe/nuclear-interactions/weak-kms-passivity-and-neutron-lifetime.ts"
       ],
       "scriptExists": true
     },
@@ -3092,7 +3092,7 @@
         "computations/spectral-decomposition-qvalue-d.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue.ts"
+        "folio/quantum-observable-universe/mass-theory/spectral-decomposition-qvalue.ts"
       ],
       "scriptExists": true
     },
@@ -3114,7 +3114,7 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system-comparison.ts",
-        "folio/quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system.ts"
+        "folio/quantum-observable-universe/sm-forces-and-charges/coupled-qou-beyond-sm-predictive-system.ts"
       ],
       "scriptExists": true
     },
@@ -3158,7 +3158,7 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison.ts",
-        "folio/quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales.ts"
+        "folio/quantum-observable-universe/particles-defined/miyazawa-mec-twostage-mb-and-cat6-pion-scales.ts"
       ],
       "scriptExists": true
     },

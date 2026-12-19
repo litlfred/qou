@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/predicted-spectra/integer-stability",
-    "path": "folio/quantum-observable-universe/predicted-spectra/integer-stability"
+    "id": "folio/quantum-observable-universe/nuclear-interactions/integer-stability",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/integer-stability"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -143,7 +143,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.331210Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The Lean theorem statement in folio/quantum-observable-universe/predicted-spectra/integer-stability.lean matches the mathematical statement in /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/predicted-spectra/integer-stability.md.",
+        "notes": "The Lean theorem statement in folio/quantum-observable-universe/nuclear-interactions/integer-stability.lean matches the mathematical statement in /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/nuclear-interactions/integer-stability.md.",
         "severity": "minor",
         "evidence": "integer-stability.lean:1 — Lean file exists"
       }

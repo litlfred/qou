@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse",
-    "path": "folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse"
+    "id": "folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse",
+    "path": "folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -143,7 +143,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.401431Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The Lean theorem statement in folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.lean matches the mathematical statement in /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.md.",
+        "notes": "The Lean theorem statement in folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.lean matches the mathematical statement in /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.md.",
         "severity": "minor",
         "evidence": "spectrahedral-phase-collapse.lean:1 — Lean file exists"
       }
@@ -492,7 +492,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.401431Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.lean contains 'sorry' placeholders, rendering the formal proof vacuous.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.lean contains 'sorry' placeholders, rendering the formal proof vacuous.",
         "severity": "major",
         "evidence": "spectrahedral-phase-collapse.lean:1"
       },
@@ -632,7 +632,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.401431Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "Logical gaps exist due to incomplete proof (sorry stubs) in folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.lean.",
+        "notes": "Logical gaps exist due to incomplete proof (sorry stubs) in folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.lean.",
         "severity": "minor",
         "evidence": "spectrahedral-phase-collapse.lean:1"
       },
@@ -667,9 +667,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.401431Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.lean contains sorry, causing divergence from the fully-verified narrative.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.lean contains sorry, causing divergence from the fully-verified narrative.",
         "severity": "minor",
-        "evidence": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.lean contains sorry, causing divergence from the fully-verified narrative."
+        "evidence": "The Lean sibling folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.lean contains sorry, causing divergence from the fully-verified narrative."
       },
       {
         "result": "pass",
@@ -842,9 +842,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.401431Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.lean contains sorry, indicating incomplete verification.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.lean contains sorry, indicating incomplete verification.",
         "severity": "minor",
-        "evidence": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.lean contains sorry, indicating incomplete verification."
+        "evidence": "The Lean sibling folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.lean contains sorry, indicating incomplete verification."
       },
       {
         "result": "pass",
@@ -877,11 +877,11 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.401431Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.lean contains 'sorry' placeholders.",
+        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.lean contains 'sorry' placeholders.",
         "severity": "major",
         "verdict": "open-objection",
-        "referee_argument": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.lean contains sorry placeholders, which means the main theorem remains unproved. This makes the formalization claim vacuous.",
-        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.lean contains 'sorry' placeholders."
+        "referee_argument": "The Lean sibling folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.lean contains sorry placeholders, which means the main theorem remains unproved. This makes the formalization claim vacuous.",
+        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.lean contains 'sorry' placeholders."
       },
       {
         "result": "pass",

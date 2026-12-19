@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/predicted-spectra/gabriels-horn-differential-redshift",
-    "path": "folio/quantum-observable-universe/predicted-spectra/gabriels-horn-differential-redshift"
+    "id": "folio/quantum-observable-universe/gravity-spacetime/gabriels-horn-differential-redshift",
+    "path": "folio/quantum-observable-universe/gravity-spacetime/gabriels-horn-differential-redshift"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

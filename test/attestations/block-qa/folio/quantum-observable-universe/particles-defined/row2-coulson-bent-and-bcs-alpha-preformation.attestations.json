@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/observations/row2-coulson-bent-and-bcs-alpha-preformation",
-    "path": "folio/quantum-observable-universe/observations/row2-coulson-bent-and-bcs-alpha-preformation"
+    "id": "folio/quantum-observable-universe/particles-defined/row2-coulson-bent-and-bcs-alpha-preformation",
+    "path": "folio/quantum-observable-universe/particles-defined/row2-coulson-bent-and-bcs-alpha-preformation"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

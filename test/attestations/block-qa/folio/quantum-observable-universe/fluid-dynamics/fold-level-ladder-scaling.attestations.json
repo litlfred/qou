@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/observations/fold-level-ladder-scaling",
-    "path": "folio/quantum-observable-universe/observations/fold-level-ladder-scaling"
+    "id": "folio/quantum-observable-universe/fluid-dynamics/fold-level-ladder-scaling",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/fold-level-ladder-scaling"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

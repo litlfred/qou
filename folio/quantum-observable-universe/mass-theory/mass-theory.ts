@@ -34,6 +34,8 @@ export default chapter({
         "nuclear-word-classification",
         "geom-yekutieli-alignment",
         "hoefsmit-scattering-pipeline",
+        "gauge-conformal-invariance",
+        "gauge-conformal-invariance-proof",
       ],
     }),
     section({
@@ -132,6 +134,8 @@ export default chapter({
         "kz-flat-every-n",
         "drinfeld-kohno-enveloping-algebra",
         "quantum-torus-q-difference-kernel",
+        "em-coupling-projection",
+        "em-coupling-projection-proof",
       ],
     }),
     section({
@@ -170,6 +174,7 @@ export default chapter({
         "terminal-resolution",
         "terminal-resolution-proof",
         "terminal-resolution-scope",
+        "neutron-proton-mass-splitting",
       ],
     }),
     section({
@@ -183,6 +188,10 @@ export default chapter({
         "gauge-coupling-uniqueness",
         "gauge-coupling-uniqueness-proof",
         "trace-flavour-no-go",
+        "spectrahedral-phase-collapse",
+        "spectrahedral-phase-collapse-proof",
+        "algebraic-gns-embedding",
+        "algebraic-gns-embedding-proof",
       ],
     }),
     section({
@@ -192,6 +201,8 @@ export default chapter({
         "wenzl-weights-temperley-lieb-radical-intro",
         "unit-modulus-eigenvalue",
         "unit-modulus-eigenvalue-proof",
+        "centered-hecke-variance-positive",
+        "centered-hecke-variance-positive-proof",
       ],
     }),
     section({
@@ -228,6 +239,8 @@ export default chapter({
         "tmli-constituent-composite-agreement-proof",
         "hecke-markov-transition",
         "hecke-markov-transition-proof",
+        "trace-ratio-observable",
+        "trace-ratio-observable-proof",
       ],
     }),
     section({
@@ -255,6 +268,8 @@ export default chapter({
         "cellular-depth-filtration-proof",
         "curvature-rank-gb-stratification",
         "curvature-rank-gb-stratification-table-data",
+        "bar-apply-transfer",
+        "bar-apply-transfer-proof",
       ],
     }),
     section({
@@ -317,6 +332,7 @@ export default chapter({
         "gs-spectral-sum-finite",
         "gs-archimedean-agreement-trace",
         "gs-archimedean-agreement-residue",
+        "gs-quotient-ideals-i8-i9",
       ],
     }),
     section({
@@ -436,6 +452,10 @@ export default chapter({
         "hoefsmit-V21-cos-symmetrization",
         "hoefsmit-V21-cos-symmetrization-proof",
         "hoefsmit-V21-cos-ansatz",
+        "moduli-symmetry-d4",
+        "moduli-symmetry-d4-proof",
+        "golden-quartet-galois",
+        "golden-quartet-galois-proof",
       ],
     }),
     section({
@@ -757,6 +777,8 @@ export default chapter({
         "categorical-polyjets-and-q-perturbations-proof",
         "birthday-axioms-underdetermine",
         "birthday-axioms-underdetermine-proof",
+        "cl2-pentagon-and-faddeev-partial",
+        "cl2-pentagon-and-faddeev-partial-proof",
       ],
     }),
     section({
@@ -1251,6 +1273,10 @@ export default chapter({
         "lambda-scale-substrate-form-proof",
         "topological-mass-trefoil",
         "crossing-energy-trefoil",
+        "spectral-decomposition-qvalue",
+        "spectral-decomposition-qvalue-proof",
+        "proton-identity-second-mass-functional",
+        "proton-identity-second-mass-functional-proof",
       ],
       subsections: [
         section({

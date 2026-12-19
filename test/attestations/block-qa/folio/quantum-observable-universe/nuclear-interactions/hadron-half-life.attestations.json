@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/predicted-spectra/hadron-half-life",
-    "path": "folio/quantum-observable-universe/predicted-spectra/hadron-half-life"
+    "id": "folio/quantum-observable-universe/nuclear-interactions/hadron-half-life",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/hadron-half-life"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -143,9 +143,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.435630Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The Lean sibling fails compilation, preventing statement verification: folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean:74:2: error: linarith failed to find a contradiction",
+        "notes": "The Lean sibling fails compilation, preventing statement verification: folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.lean:74:2: error: linarith failed to find a contradiction",
         "severity": "minor",
-        "evidence": "The Lean sibling fails compilation, preventing statement verification: folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean:74:2: error: linarith failed to find a contradiction"
+        "evidence": "The Lean sibling fails compilation, preventing statement verification: folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.lean:74:2: error: linarith failed to find a contradiction"
       },
       {
         "field_hash": {
@@ -419,7 +419,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.435630Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The mathematical claims in 'Hadron half-life from the $q$-deformed transition amplitude' are unverified due to compile errors in the Lean sibling file: folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean:74:2: error: linarith failed to find a contradiction.",
+        "notes": "The mathematical claims in 'Hadron half-life from the $q$-deformed transition amplitude' are unverified due to compile errors in the Lean sibling file: folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.lean:74:2: error: linarith failed to find a contradiction.",
         "severity": "minor",
         "evidence": "hadron-half-life.lean:1"
       },
@@ -454,7 +454,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.435630Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean contains 'sorry' placeholders, rendering the formal proof vacuous.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.lean contains 'sorry' placeholders, rendering the formal proof vacuous.",
         "severity": "minor",
         "evidence": "hadron-half-life.lean:1"
       },
@@ -593,7 +593,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.435630Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean.",
+        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.lean.",
         "severity": "minor",
         "evidence": "hadron-half-life.lean:1"
       },
@@ -628,9 +628,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.435630Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean fails compilation, causing divergence from the narrative.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.lean fails compilation, causing divergence from the narrative.",
         "severity": "minor",
-        "evidence": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean fails compilation, causing divergence from the narrative."
+        "evidence": "The Lean sibling folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.lean fails compilation, causing divergence from the narrative."
       },
       {
         "result": "pass",
@@ -803,9 +803,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.435630Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean fails compilation, indicating a reproducibility failure.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.lean fails compilation, indicating a reproducibility failure.",
         "severity": "minor",
-        "evidence": "hadron-half-life.lean:1 — folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean:74:2: error: linarith failed to find a contradiction"
+        "evidence": "hadron-half-life.lean:1 — folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.lean:74:2: error: linarith failed to find a contradiction"
       },
       {
         "result": "pass",
@@ -838,11 +838,11 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.435630Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean fails compilation.",
+        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.lean fails compilation.",
         "severity": "major",
         "verdict": "open-objection",
-        "referee_argument": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean fails compilation, indicating that the claims cannot be formally verified in Lean.",
-        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean fails compilation."
+        "referee_argument": "The Lean sibling folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.lean fails compilation, indicating that the claims cannot be formally verified in Lean.",
+        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.lean fails compilation."
       },
       {
         "result": "pass",

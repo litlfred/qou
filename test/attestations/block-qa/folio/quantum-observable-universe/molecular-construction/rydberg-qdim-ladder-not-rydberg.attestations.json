@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/predicted-spectra/rydberg-qdim-ladder-not-rydberg",
-    "path": "folio/quantum-observable-universe/predicted-spectra/rydberg-qdim-ladder-not-rydberg"
+    "id": "folio/quantum-observable-universe/molecular-construction/rydberg-qdim-ladder-not-rydberg",
+    "path": "folio/quantum-observable-universe/molecular-construction/rydberg-qdim-ladder-not-rydberg"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

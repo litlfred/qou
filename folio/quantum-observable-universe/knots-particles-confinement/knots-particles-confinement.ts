@@ -34,6 +34,7 @@ export default chapter({
         "interactions-are-pairwise-intro",
         "pairwise-interaction-decomposition",
         "pairwise-interaction-decomposition-proof",
+        "crossing-energy-pair-cancellation",
       ],
     }),
 
@@ -89,6 +90,10 @@ export default chapter({
         "derived-atom",
         "confinement-layer-operator-selection",
         "nucleon-from-photons-summary",
+        "rj-canonical-inner-product",
+        "rj-canonical-inner-product-proof",
+        "knot-operator-selection",
+        "knot-operator-selection-proof",
       ],
     }),
 
@@ -164,6 +169,8 @@ export default chapter({
             "lepton-ladder-confinement-chirality",
             "cohomological-embedding-hadron-remark",
             "torus-knot-generators-interpretation",
+            "weak-vertex-left-projector",
+            "weak-vertex-left-projector-proof",
           ],
         }),
       ],
@@ -195,6 +202,8 @@ export default chapter({
         "shell-transition-knot-table3-data",
         "proton-borromean-assembly",
         "proton-normaliser-colour-closure",
+        "cp-violation-spectral-form",
+        "cp-violation-spectral-form-proof",
       ],
     }),
 
@@ -429,6 +438,17 @@ export default chapter({
       ],
     }),
 
+    section({
+      title: "Torus Links, Crossing Coefficients, and Composite Stability",
+      label: "sec:torus-link-crossing-coefficients-stability",
+      blocks: [
+        "chebyshev-torus-coefficients",
+        "torus-link-t2n-genus",
+        "torus-link-t2n-genus-proof",
+        "torus-hopf-stability",
+        "torus-hopf-stability-proof",
+      ],
+    }),
     section({
       title: "Задачи: Hecke elements and normal form of the proton and neutron",
       label: "sec:kpc-zadachi",

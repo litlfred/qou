@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/predicted-spectra/rydberg-scale-balance",
-    "path": "folio/quantum-observable-universe/predicted-spectra/rydberg-scale-balance"
+    "id": "folio/quantum-observable-universe/molecular-construction/rydberg-scale-balance",
+    "path": "folio/quantum-observable-universe/molecular-construction/rydberg-scale-balance"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

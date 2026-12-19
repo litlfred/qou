@@ -26,6 +26,7 @@ export default chapter({
         "bundle-initial-conditions",
         "bundle-initial-conditions-remark",
         "observation-braid",
+        "double-slit-q-phase",
       ],
     }),
     section({

@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay",
-    "path": "folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay"
+    "id": "folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -477,7 +477,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No false claims identified in 'Brane-tower convergence: q-Laplacian exponential decay drives the $\\\\hbar_q^{2n}$ tail bound': mathematical reasoning is consistent.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.ts:1"
+        "evidence": "folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.ts:1"
       }
     ],
     "da-vacuous": [
@@ -518,7 +518,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No circular reasoning or self-assuming definitions detected in 'Brane-tower convergence: q-Laplacian exponential decay drives the $\\\\hbar_q^{2n}$ tail bound'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.ts:1"
+        "evidence": "folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.ts:1"
       }
     ],
     "da-overclaim": [
@@ -559,7 +559,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Brane-tower convergence: q-Laplacian exponential decay drives the $\\\\hbar_q^{2n}$ tail bound'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.ts:1"
+        "evidence": "folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.ts:1"
       }
     ],
     "da-non-sequitur": [
@@ -580,7 +580,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The argument flow in 'Brane-tower convergence: q-Laplacian exponential decay drives the $\\\\hbar_q^{2n}$ tail bound' is logically sound, mapping onto the cited dependencies.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.ts:1"
+        "evidence": "folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.ts:1"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -599,9 +599,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.639054Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The referenced Lean file folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.lean is missing, leading to complete divergence.",
+        "notes": "The referenced Lean file folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.lean is missing, leading to complete divergence.",
         "severity": "minor",
-        "evidence": "The referenced Lean file folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.lean is missing, leading to complete divergence."
+        "evidence": "The referenced Lean file folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.lean is missing, leading to complete divergence."
       }
     ],
     "da-citation-misuse": [
@@ -622,7 +622,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "Citations to wenzl1988 are correct and contextually appropriate.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.ts:1"
+        "evidence": "folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.ts:1"
       }
     ],
     "da-definitional-ambiguity": [
@@ -643,7 +643,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "Key terms and symbols in 'Brane-tower convergence: q-Laplacian exponential decay drives the $\\\\hbar_q^{2n}$ tail bound' are mathematically defined and unambiguous.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.ts:1"
+        "evidence": "folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.ts:1"
       }
     ],
     "da-empirical-fragility": [
@@ -664,7 +664,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The algebraic and logical relations in 'Brane-tower convergence: q-Laplacian exponential decay drives the $\\\\hbar_q^{2n}$ tail bound' are independent of empirical tuning parameters.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.ts:1"
+        "evidence": "folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.ts:1"
       }
     ],
     "da-physical-implausibility": [
@@ -685,7 +685,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The physical concepts described in 'Brane-tower convergence: q-Laplacian exponential decay drives the $\\\\hbar_q^{2n}$ tail bound' are consistent with quantum observable mechanics.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.ts:1"
+        "evidence": "folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.ts:1"
       }
     ],
     "da-reproducibility": [
@@ -706,7 +706,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The derivation steps and formal definitions in 'Brane-tower convergence: q-Laplacian exponential decay drives the $\\\\hbar_q^{2n}$ tail bound' are reproducible.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.ts:1"
+        "evidence": "folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.ts:1"
       }
     ],
     "da-referee-verdict": [
@@ -725,11 +725,11 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.639054Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.lean is missing.",
+        "notes": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.lean is missing.",
         "verdict": "open-objection",
-        "referee_argument": "The referenced Lean sibling file folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.lean is missing, preventing formal verification of the claims in 'Brane-tower convergence: q-Laplacian exponential decay drives the $\\\\hbar_q^{2n}$ tail bound'.",
+        "referee_argument": "The referenced Lean sibling file folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.lean is missing, preventing formal verification of the claims in 'Brane-tower convergence: q-Laplacian exponential decay drives the $\\\\hbar_q^{2n}$ tail bound'.",
         "severity": "critical",
-        "evidence": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.lean is missing."
+        "evidence": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.lean is missing."
       }
     ],
     "milnor-amalgamated-flow": [

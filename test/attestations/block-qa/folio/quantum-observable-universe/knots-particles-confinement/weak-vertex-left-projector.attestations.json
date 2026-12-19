@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/predicted-spectra/weak-vertex-left-projector",
-    "path": "folio/quantum-observable-universe/predicted-spectra/weak-vertex-left-projector"
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/weak-vertex-left-projector",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/weak-vertex-left-projector"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

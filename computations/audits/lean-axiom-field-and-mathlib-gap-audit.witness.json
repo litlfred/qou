@@ -1522,7 +1522,7 @@
    "name": "QOU.Archimedean.BetaDecayData",
    "short": "BetaDecayData",
    "kind": "structure",
-   "file": "folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean",
+   "file": "folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.lean",
    "line": 50,
    "prop_fields": 5,
    "fields": 10,
@@ -1574,7 +1574,7 @@
    "name": "QOU.Archimedean.BetaRateData",
    "short": "BetaRateData",
    "kind": "structure",
-   "file": "folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean",
+   "file": "folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.lean",
    "line": 177,
    "prop_fields": 4,
    "fields": 8,
@@ -3487,7 +3487,7 @@
    "name": "QOU.Archimedean.TorusKnotLabel",
    "short": "TorusKnotLabel",
    "kind": "structure",
-   "file": "folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue.lean",
+   "file": "folio/quantum-observable-universe/mass-theory/spectral-decomposition-qvalue.lean",
    "line": 34,
    "prop_fields": 1,
    "fields": 4,
@@ -9251,7 +9251,7 @@
    "consumers": 0,
    "status": "inhabited",
    "evidence": [
-    "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-exists.lean:39"
+    "folio/quantum-observable-universe/particles-defined/categorical-neutron-exists.lean:39"
    ]
   },
   {
@@ -9266,7 +9266,7 @@
    "consumers": 0,
    "status": "inhabited",
    "evidence": [
-    "folio/quantum-observable-universe/predicted-spectra/categorical-proton-exists.lean:39"
+    "folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean:39"
    ]
   },
   {
@@ -16607,7 +16607,7 @@
    "name": "QOU.NeutronProtonSplitting.ScaleHypothesis",
    "short": "ScaleHypothesis",
    "kind": "class",
-   "file": "folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean",
+   "file": "folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean",
    "line": 93,
    "prop_fields": 1,
    "fields": 1,
@@ -16741,7 +16741,7 @@
    "name": "QOU.Observations.CPViolationSpectralForm",
    "short": "CPViolationSpectralForm",
    "kind": "class",
-   "file": "folio/quantum-observable-universe/observations/cp-violation-spectral-form.lean",
+   "file": "folio/quantum-observable-universe/knots-particles-confinement/cp-violation-spectral-form.lean",
    "line": 118,
    "prop_fields": 1,
    "fields": 1,
@@ -16754,7 +16754,7 @@
    "name": "QOU.Observations.ComplexSubstrate",
    "short": "ComplexSubstrate",
    "kind": "class",
-   "file": "folio/quantum-observable-universe/observations/cp-violation-spectral-form.lean",
+   "file": "folio/quantum-observable-universe/knots-particles-confinement/cp-violation-spectral-form.lean",
    "line": 24,
    "prop_fields": 1,
    "fields": 3,
@@ -16910,7 +16910,7 @@
    "name": "QOU.Observations.WedderburnComplexCharacters",
    "short": "WedderburnComplexCharacters",
    "kind": "structure",
-   "file": "folio/quantum-observable-universe/observations/cp-violation-spectral-form.lean",
+   "file": "folio/quantum-observable-universe/knots-particles-confinement/cp-violation-spectral-form.lean",
    "line": 31,
    "prop_fields": 1,
    "fields": 3,
@@ -16936,7 +16936,7 @@
    "name": "QOU.OptimalNF.GSQuotientIdealsI8I9",
    "short": "GSQuotientIdealsI8I9",
    "kind": "structure",
-   "file": "folio/quantum-observable-universe/predicted-spectra/gs-quotient-ideals-i8-i9.lean",
+   "file": "folio/quantum-observable-universe/mass-theory/gs-quotient-ideals-i8-i9.lean",
    "line": 39,
    "prop_fields": 2,
    "fields": 4,
@@ -20429,7 +20429,7 @@
    "consumers": 0,
    "status": "inhabited",
    "evidence": [
-    "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-exists.lean:39"
+    "folio/quantum-observable-universe/particles-defined/categorical-neutron-exists.lean:39"
    ]
   },
   {
@@ -20444,7 +20444,7 @@
    "consumers": 0,
    "status": "inhabited",
    "evidence": [
-    "folio/quantum-observable-universe/predicted-spectra/categorical-proton-exists.lean:39"
+    "folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean:39"
    ]
   },
   {

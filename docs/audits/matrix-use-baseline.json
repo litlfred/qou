@@ -3992,21 +3992,21 @@
    "type": 10,
    "literal": 1
   },
-  "predicted-spectra/em-coupling-projection.lean": {
+  "mass-theory/em-coupling-projection.lean": {
    "type": 24
   },
-  "predicted-spectra/gauge-conformal-invariance.lean": {
+  "mass-theory/gauge-conformal-invariance.lean": {
    "type": 2,
    "literal": 1
   },
-  "predicted-spectra/knot-operator-selection.lean": {
+  "knots-particles-confinement/knot-operator-selection.lean": {
    "type": 13
   },
   "predicted-spectra/shell-structure-eigenvalues.lean": {
    "type": 18,
    "literal": 1
   },
-  "predicted-spectra/spectrahedral-phase-collapse.lean": {
+  "mass-theory/spectrahedral-phase-collapse.lean": {
    "type": 1
   },
   "predicted-spectra/two-component-seifert-orbital-and-spin-stats.lean": {

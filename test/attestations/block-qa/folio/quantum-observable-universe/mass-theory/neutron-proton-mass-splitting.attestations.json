@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/observations/neutron-proton-mass-splitting",
-    "path": "folio/quantum-observable-universe/observations/neutron-proton-mass-splitting"
+    "id": "folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting",
+    "path": "folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -435,7 +435,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The claim in 'Neutron--proton mass splitting from quark crossing change' is unverified due to Lean compilation failures in sibling file.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean:1"
+        "evidence": "folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean:1"
       },
       {
         "field_hash": {
@@ -510,7 +510,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No circular reasoning or self-assuming definitions detected in 'Neutron--proton mass splitting from quark crossing change'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.ts:1"
+        "evidence": "folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.ts:1"
       },
       {
         "field_hash": {
@@ -586,7 +586,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Neutron--proton mass splitting from quark crossing change'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.ts:1"
+        "evidence": "folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.ts:1"
       },
       {
         "field_hash": {
@@ -622,9 +622,9 @@
         },
         "reviewed_at": "2026-06-28T11:04:37.262Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean.",
+        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean:1"
+        "evidence": "folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean:1"
       },
       {
         "field_hash": {
@@ -660,9 +660,9 @@
         },
         "reviewed_at": "2026-06-28T11:04:37.262Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The Lean sibling folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean fails compilation, causing divergence from the narrative.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean fails compilation, causing divergence from the narrative.",
         "severity": "minor",
-        "evidence": "The Lean sibling folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean fails compilation, causing divergence from the narrative."
+        "evidence": "The Lean sibling folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean fails compilation, causing divergence from the narrative."
       },
       {
         "field_hash": {
@@ -700,7 +700,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No citations are present in 'Neutron--proton mass splitting from quark crossing change', hence no citation misuse is possible.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.ts:1"
+        "evidence": "folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.ts:1"
       },
       {
         "field_hash": {
@@ -738,7 +738,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "Key terms and symbols in 'Neutron--proton mass splitting from quark crossing change' are mathematically defined and unambiguous.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.ts:1"
+        "evidence": "folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.ts:1"
       },
       {
         "field_hash": {
@@ -776,7 +776,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The algebraic and logical relations in 'Neutron--proton mass splitting from quark crossing change' are independent of empirical tuning parameters.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.ts:1"
+        "evidence": "folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.ts:1"
       },
       {
         "field_hash": {
@@ -814,7 +814,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The physical concepts described in 'Neutron--proton mass splitting from quark crossing change' are consistent with quantum observable mechanics.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.ts:1"
+        "evidence": "folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.ts:1"
       },
       {
         "field_hash": {
@@ -850,9 +850,9 @@
         },
         "reviewed_at": "2026-06-28T11:04:37.262Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The Lean sibling folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean fails compilation, indicating a reproducibility failure.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean fails compilation, indicating a reproducibility failure.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean:1 — folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean:29:50: error: unsolved goals"
+        "evidence": "folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean:1 — folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean:29:50: error: unsolved goals"
       },
       {
         "field_hash": {
@@ -888,11 +888,11 @@
         },
         "reviewed_at": "2026-06-28T11:04:37.262Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean fails compilation: folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean:29:50: error: unsolved goals",
+        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean fails compilation: folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean:29:50: error: unsolved goals",
         "verdict": "open-objection",
-        "referee_argument": "The Lean sibling folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean contains compilation errors: folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean:29:50: error: unsolved goals, invalidating the claimed formalization.",
+        "referee_argument": "The Lean sibling folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean contains compilation errors: folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean:29:50: error: unsolved goals, invalidating the claimed formalization.",
         "severity": "critical",
-        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean fails compilation: folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean:29:50: error: unsolved goals"
+        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean fails compilation: folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean:29:50: error: unsolved goals"
       },
       {
         "field_hash": {

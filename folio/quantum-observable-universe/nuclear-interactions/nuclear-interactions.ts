@@ -258,6 +258,7 @@ export default chapter({
         "bohr-wheeler-quadrupole-shape-factors-proof",
         "fcc-missing-bond-quadrupole-stiffness",
         "fcc-missing-bond-quadrupole-stiffness-proof",
+        "inter-shell-operator",
       ],
     }),
 
@@ -287,6 +288,7 @@ export default chapter({
         "typed-garside-element-adjacent-comparison",
         "gram-weighted-qvalue",
         "gram-weight-eigenstructure",
+        "tau-decay-q-value",
       ],
     }),
 
@@ -307,6 +309,11 @@ export default chapter({
         "qbeta-trace-counit-convergence",
         "delta-pre-archimedean",
         "delta-pre-archimedean-proof",
+        "hadron-half-life",
+        "hadron-q-self-correction",
+        "hadron-q-self-correction-sign",
+        "hadron-q-self-correction-proof",
+        "nucleon-elements-gamma-gamma-base",
       ],
     }),
 
@@ -362,6 +369,8 @@ export default chapter({
         "triton-axial-mec-and-zerofit-h2o-lvap-proof",
         "triton-axial-mec-and-zerofit-h2o-lvap-conjecture",
         "beta-decay-braid-visualizer",
+        "weak-kms-passivity-and-neutron-lifetime",
+        "weak-kms-passivity-and-neutron-lifetime-proof",
       ],
     }),
 
@@ -512,6 +521,8 @@ export default chapter({
         "tetrahedron-mirror-invariance-remark",
         "level-3a-two-row-isobaric-parabola",
         "level-3a-two-row-isobaric-parabola-proof",
+        "integer-stability",
+        "integer-stability-proof",
       ],
     }),
 
@@ -533,6 +544,7 @@ export default chapter({
         "shared-cluster-octupole-alpha-and-gm-qbeta-conjecture",
         "fcc-simplicial-dihedral-closure-and-geometric-ratios",
         "fcc-simplicial-dihedral-closure-and-geometric-ratios-proof",
+        "colour-fidelity-bond-premise",
       ],
     }),
 
