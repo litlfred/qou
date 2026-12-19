@@ -121,6 +121,8 @@ def main() -> int:
         "assertions": checks, "allPassed": all(c["passed"] for c in checks),
         "durationMs": int((time.time() - t0) * 1000), "auditOnly": True,
     }
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+    _WB_prov.stamp_staleness_metadata(out, script_path=__file__, engine=out.get("engine") or "python")
     (HERE / "strand-end-merge-ceiling.witness.json").write_text(json.dumps(out, indent=2) + "\n")
     print(json.dumps(out["data"], indent=1))
     return 0 if out["allPassed"] else 1
