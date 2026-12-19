@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T04:47:35Z
+updated_at: 2026-12-19T05:03:56Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,7 +30,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-19T04:47:35Z
+- none pushed within 30 min as of 2026-12-19T05:03:56Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -52,7 +52,7 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-19T04:47:35Z from live section files._
+_Generated 2026-12-19T05:03:56Z from live section files._
 
 **Section: aether filtrations, global inverse problem** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX)) — from `section-aether-filtrations-inverse.md`
 - None for the owner. Both cards answered 23:34Z (admit; narrow statements).
@@ -91,7 +91,7 @@ _Generated 2026-12-19T04:47:35Z from live section files._
 - Open the math PR for the Lean on claude/project-thread-byavpu? (card cmsg_011bkBLBMGfXd4kzKFRJBWKuGgUJzJaVXdy1FeXYCDk9GR, recommended: open). The card named the first two files; the branch now also carries the edge Madelung identity, the box-ball results and the Hecke normal form.
   - Work-around: the commits stay on the branch; the bean notes record each result.
   - Narrowed: the change is additive (six new files plus six imports, and one wiring section in stable-atom-decidable.lean).
-- How should HeckeNormalFormBasis.lean pass the strangler check? (card cmsg_011bkBLBMGfXd4kzKFRJBWKu2p9mBzpYcpmytNRLeRKp8q, recommended: admit as T3 with a Strangler-admit line.)
+- How should HeckeNormalFormBasis.lean (and HeckeWedderburnData.lean, same case) pass the strangler check? (card cmsg_011bkBLBMGfXd4kzKFRJBWKu2p9mBzpYcpmytNRLeRKp8q, recommended: admit as T3 with a Strangler-admit line.)
   - Work-around: the file stays on the branch; nothing merges until answered.
 
 **Section: lengths from CAL, quantum pressure and proton radius (thread "Get length from unit epsilon and pressure", session 0151ZZJzjpZrunfxvGyJDVaY)** — from `section-length-from-cal-pressure.md` (owner-questions block)
@@ -132,6 +132,20 @@ _Generated 2026-12-19T04:47:35Z from live section files._
 **Section: n64-long-wavelength** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)) — from `section-n64-long-wavelength.md`
 - None for the user.
 - Register edit for N64 goes to the thread "Close the N-table choices" (cmsg_011bkBLBMGfXd4kzKFRJBWKuPrLjkbkdsKsQrnwTHhThbx).
+
+**Section: process and tooling drain (qou-5vkl), rlqb precision gates** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu2Un4kQU9tmADTJvxVdsmoT)) — from `section-process-tooling-drain.md` (owner-questions block)
+1. **The pretzel (-2,3,7) x-deformed Stokes witness has no producer in the repo.**
+- `computations/probes/aomega-m3-pretzel-stokes-x-deformed.witness.json` names
+- `aomega_m3_pretzel_stokes_x_exact_probe.py` as its script, but that script only does
+- the exact algebra and cannot write the numerical Borel-Pade values; its own docstring
+- says the Borel-Pade producers "live outside the repo, in the project files", and I could
+- not find them in /mnt/project-files. The provenance gate flagged it (NOT_A_PRODUCER).
+- After I fixed the sibling exact witness's producer (it now names its default output),
+- the gate's conservative rule reports the deformed witness as UNCONFIRMED instead, so the
+- gate is green but the mislabel is still there. Options:
+   - A. Retire the deformed witness to fsh-guts and keep its numbers in the audit doc
+- `docs/audits/2026-12-11-pretzel-237-stokes-x-deformed.md` (recommended: nothing reads it as a producer output).
+   - B. Whoever has the Borel-Pade producer commits it, and the witness is regenerated from it.
 
 **Section: proof sketches to full proofs (bean qou-skf0)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu3uJ92AgLHXiv83E6wKNsip)) — from `section-proof-sketches.md` (owner-questions block)
 - E5.3 card answered (Erratum E5.3 with a Lean pair). That work is PR 15801, which waits on the merge steward.
@@ -349,11 +363,11 @@ Next: A3 slope test with the computed S values for n = 2..12; findings doc; 70-d
   - Work-around: proved the algebraic parts in Lean (BetheLogSeries.lean); the probes carry the 90-digit value.
   - Narrowed: ln k0(1S) = 2 + 4 ln 2 + sum_k (2/k - I_k), with I_k in closed form in Q(a) + Q(a) ln(2k/(k-1)), a = (k-1)/(k+1). Same shape as gamma. Agrees with the corrected so(4,2) integral to 32 digits. Open: derive the constant 2 + 4 ln 2 (small-y regularisation) and justify the termwise interchange. Possible shared Sturmian machinery with PR 15815 (polarizability 9/2).
 
-<!-- file:section-lean-backing-gists.md (modified 2026-12-19 04:44Z) -->
+<!-- file:section-lean-backing-gists.md (modified 2026-12-19 04:55Z) -->
 #### Section: Lean backing gaps and gist formalisation (19 beans, triage group E)
 
 Thread: [Close Lean backing gaps and formalise gists](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUoxFbqdoJDBKkmqxinKQMA)
-Updated: 2026-12-19 08:00Z
+Updated: 2026-12-19 09:00Z
 
 #### Status
 - Completed (already done on main): qou-4b23, qou-8vil.
@@ -363,15 +377,16 @@ Updated: 2026-12-19 08:00Z
   - 46a099bdd: Core/BoxBallTwoSoliton.lean, decided instance of the ±2·min phase shift (qou-zb3v).
   - b92b6781e: Core/HeckeNormalForm.lean, computable Hecke normal form for every n with quadratic, far and braid relations proved (qou-ja3t step 1); box-ball one-soliton free motion for all lengths.
   - 4090e7f49: Core/HeckeNormalFormBasis.lean, the standard elements are a basis of H_{n+1}(q) for every n (Jones spanning + rank count + Orzech); nf_eq_iff solves the word problem. Strangler flags it as a new T3 module (see owner questions).
-  - 03fe799f6: stable-atom-decidable.lean, normal form wired in as step 1 (ofWord, ofWord_nf, ofWord_congr, H_2 eval examples). Wedderburn data still inputs.
+  - 03fe799f6: stable-atom-decidable.lean, normal form wired in as step 1 (ofWord, ofWord_nf, ofWord_congr, H_2 eval examples).
+  - 4346b56fe: Core/HeckeWedderburnData.lean, Wedderburn data of H_3, H_4 from the seminormal form (coordinates proved equal to seminormal diagonal entries; energies; convention-D Gram), wired as datum3/datum4. Second new T3 file, same strangler card.
 - Narrowing notes pushed: qou-3egm (Specht trace reduces to one cited LR-restriction theorem; Mathas/Geck–Pfeiffer not in library), qou-qs2b, qou-qs3c, qou-qs4d (mapped to OpenInterfaceClosures theorems already on main).
-- Left open, need owner input, network or content authoring: qou-4xrs, qou-lz3i, qou-q40u (reference verification; crossref not reachable), qou-cs3t, qou-lr2s, qou-ar1m (speculative or content sections, ask-owner), qou-ng5f (GNVW index, large), qou-ja3t (basis and step-1 wiring done on the branch; still needs Wedderburn data toPrim/energy/gram from H_n(q)), qou-9y6i (conjecture), qou-hysr part 2 (Kuperberg spider).
+- Left open, need owner input, network or content authoring: qou-4xrs, qou-lz3i, qou-q40u (reference verification; crossref not reachable), qou-cs3t, qou-lr2s, qou-ar1m (speculative or content sections, ask-owner), qou-ng5f (GNVW index, large), qou-ja3t (basis and step-1 wiring done on the branch; Wedderburn data done for n+1 = 3, 4; general n open), qou-9y6i (conjecture), qou-hysr part 2 (Kuperberg spider).
 
 #### Owner questions
 - Open the math PR for the Lean on claude/project-thread-byavpu? (card cmsg_011bkBLBMGfXd4kzKFRJBWKuGgUJzJaVXdy1FeXYCDk9GR, recommended: open). The card named the first two files; the branch now also carries the edge Madelung identity, the box-ball results and the Hecke normal form.
   - Work-around: the commits stay on the branch; the bean notes record each result.
   - Narrowed: the change is additive (six new files plus six imports, and one wiring section in stable-atom-decidable.lean).
-- How should HeckeNormalFormBasis.lean pass the strangler check? (card cmsg_011bkBLBMGfXd4kzKFRJBWKu2p9mBzpYcpmytNRLeRKp8q, recommended: admit as T3 with a Strangler-admit line.)
+- How should HeckeNormalFormBasis.lean (and HeckeWedderburnData.lean, same case) pass the strangler check? (card cmsg_011bkBLBMGfXd4kzKFRJBWKu2p9mBzpYcpmytNRLeRKp8q, recommended: admit as T3 with a Strangler-admit line.)
   - Work-around: the file stays on the branch; nothing merges until answered.
 
 <!-- file:section-lean-verify-helper.md (modified 2026-12-19 04:25Z) -->
@@ -484,7 +499,7 @@ Updated 2026-12-19 04:05Z.
 - m_H product: preregistered sewing-rule-only reading gives 106.29 GeV (-15.1 %); 6/5 is load-bearing and not from the sewing rule. Files: /mnt/project-files/mh-sewing-rule/. Audit on #15736 (head 928295ca09).
 - C (CKM CP-phase sign) and D (Weyl kinetic operator) asked of coordinator as sibling threads.
 
-<!-- file:section-n26-one-strand.md (modified 2026-12-19 04:44Z) -->
+<!-- file:section-n26-one-strand.md (modified 2026-12-19 05:01Z) -->
 #### N26: one strand per constituent (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U)
 
 Updated 2026-12-14 02:34Z. Static until the owner answers the option-3 card; no further timed refreshes until then.
@@ -556,6 +571,12 @@ PR #14243 (issue #14242), branch claude/project-thread-z5xvy2, head 684052ea3ca.
 - Exact port of confinement-operator-selection.py (float64 producer) run: max |exact - f64| = 3.4e-16, no 3dp figure moves, demand counts identical. Commit b8db3e6 on local branch claude/confinement-selection-exact-2026-12-19 (not pushed; needs permission). Copies: /mnt/project-files/confinement-selection-exact/.
 - Owner question reframed: nuclide-grid figures already mpf (all_nuclides_sdp_admissibility_mp.py); the open choice is only whether to wire the exact confinement producer (no number changes).
 
+#### Update 2026-12-19 ~05:30Z (local times in UTC)
+- PR 14243 head d215003b354: removed two intro links to retired blocks (preflight red on 2 new undefined refs). Steward told.
+- qou-akdup cross-check fix reproduced by the citations thread (PR 15767); my ac4f825 dropped.
+- qou-baye: 13 root orphan witnesses retired to fsh-guts (bin d92a7cc2de3), baselines drained 865 raw-float64 fields. Local commit 21fa364542d on claude/orphan-witness-retire-2026-12-19, waits for 14243 to merge.
+- Local, unpushed: claude/confinement-selection-exact-2026-12-19 (b8db3e6), claude/orphan-witness-retire-2026-12-19 (21fa364).
+
 <!-- file:section-n64-long-wavelength.md (modified 2026-12-19 01:03Z) -->
 #### Section: n64-long-wavelength
 Thread: [Derive N64 long-wavelength effective action](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)
@@ -596,6 +617,36 @@ Updated: 2026-12-19T01:03Z
 
 #### Refresh cadence
 - Nothing has changed for 13 hours, so scheduled refreshes have stopped. PR 14183 is subscribed, so the merge or any review or CI event wakes this thread, and this file is updated then.
+
+<!-- file:section-process-tooling-drain.md (modified 2026-12-19 04:51Z) -->
+#### Section: process and tooling drain (qou-5vkl), rlqb precision gates
+
+Thread: [Drain process and tooling beans](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu2Un4kQU9tmADTJvxVdsmoT)
+Branch: `claude/project-thread-8zx7uz` (litlfred/qou). Bean: `qou-rlqb` (12 red blocking precision gates).
+
+#### Status (2026-12-19)
+
+- PR 15775 merged: gate-bug fixes (duplicate-verdict check, canonical-mass guard, witness-refresh.yml and run_pipeline exit codes), rem-qstar 79.7 %.
+- PR 15798 open (handed to merge steward): batch 1 (import-time dps, never-raises dps, module-const) and batch 2 (mpf JSON encoder, 79 calls in 45 probes). All three gates plus the encoder gate green.
+- Batch 3 in progress on the same branch: q0-anchor refill ratchet 43 NEW down to 2 (both still re-running), q0 unrecognised anchor fixed at its producer (lepton charge channel), scriptFile provenance NOT_A_PRODUCER 2 → 0.
+- Next: raw-float64, reference-literal, witness-value copy, mixed mpf/f64 serializer.
+
+#### Owner questions
+
+1. **The pretzel (-2,3,7) x-deformed Stokes witness has no producer in the repo.**
+   `computations/probes/aomega-m3-pretzel-stokes-x-deformed.witness.json` names
+   `aomega_m3_pretzel_stokes_x_exact_probe.py` as its script, but that script only does
+   the exact algebra and cannot write the numerical Borel-Pade values; its own docstring
+   says the Borel-Pade producers "live outside the repo, in the project files", and I could
+   not find them in /mnt/project-files. The provenance gate flagged it (NOT_A_PRODUCER).
+   After I fixed the sibling exact witness's producer (it now names its default output),
+   the gate's conservative rule reports the deformed witness as UNCONFIRMED instead, so the
+   gate is green but the mislabel is still there. Options:
+   - A. Retire the deformed witness to fsh-guts and keep its numbers in the audit doc
+     `docs/audits/2026-12-11-pretzel-237-stokes-x-deformed.md` (recommended: nothing reads it as a producer output).
+   - B. Whoever has the Borel-Pade producer commits it, and the witness is regenerated from it.
+   - C. Leave it as is (UNCONFIRMED, mislabelled).
+   Default if unanswered: C, nothing changes.
 
 <!-- file:section-proof-sketches.md (modified 2026-12-19 04:34Z) -->
 #### Section: proof sketches to full proofs (bean qou-skf0)
@@ -886,3 +937,4 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T04:13:44Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T04:29:28Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T04:47:35Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T05:03:56Z keeper: heartbeat (0 live peer(s) under qou-swrm).
