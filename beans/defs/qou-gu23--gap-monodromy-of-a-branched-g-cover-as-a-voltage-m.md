@@ -60,3 +60,21 @@ Sorry-free, standard axioms, lean-direct exit 0, no warnings. Not yet in a PR: i
 - `QOU/Transcendental/BringsSurface/RegularLocusCovering.lean`: the quotient of the regular locus is a covering map (`isCoveringMap_regularLocus`); the regular locus is open.
 
 Still open (bean stays open): the local branch model z ↦ z^k at singular orbits (cyclic stabiliser already proved), Riemann–Hurwitz, and identifying the monodromy with the voltage assignment.
+
+## 2026-12-19 (afternoon): quotient is a Riemann surface; local monodromy
+
+All sorry-free with standard axioms, lean-direct exit 0. They are not in a PR yet: copies are in /mnt/project-files/handoff/qou-gu23/, and they go in one PR after #15914 merges.
+- GermLocalModel.lean: added `exists_nhds_local_model_analytic` (F = Lⁿ analytic, F' ≠ 0 off 0).
+- QuotientChart.lean: `exists_centred_chart` now also exposes the chart formula.
+- QuotientRiemannSurface.lean:
+  - `OrbitChartData`;
+  - `differentiableOn_transition` (removable singularity at the centre);
+  - `exists_orbitChartData`, `chartedSpace`;
+  - `isManifold_quotient`: M/G is `IsManifold 𝓘(ℂ) ω`;
+  - `mdifferentiable_mk`: the projection is holomorphic.
+- GermLoopLift.lean: `exists_ball_linearizing_inverse`, `loop_lift` (germ-level local monodromy).
+- LocalMonodromy.lean, `exists_local_monodromy`: a small loop around the branch value c p = 0 lifts from σ w₀ to g • σ w₀, with zpowers g = Stab(p).
+
+Still open:
+- the global voltage map (gluing the local monodromies with the regular-locus covering monodromy);
+- Riemann–Hurwitz, conditional on Radó (separate thread, qou-0nr6; the owner asked for RH on top of it).
