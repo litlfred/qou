@@ -1339,6 +1339,7 @@ import QOU.Core.RydbergBindingShape
 import QOU.Core.SDPStrongDuality
 import QOU.Core.SchurWeylCasimirContent
 import QOU.Core.SegmentCollisionDatumAlgebra
+import QOU.Core.SpinOrbitSignBookkeeping
 import QOU.Core.SelfDualityDegree
 import QOU.Core.ShellTransitionKnot
 import QOU.Core.SignedAreaVerticalPlane
