@@ -1041,6 +1041,7 @@ import QOU.Core.ExpStep
 import QOU.Core.ExteriorAntisymmetryDerivation
 import QOU.Core.ExteriorPivotalTraceAndWedgeDuality
 import QOU.Core.ExteriorQuotientNormalisation
+import QOU.Core.ExteriorSignFromLoopPositivity
 import QOU.Core.FHWExponentWindowAlgebra
 import QOU.Core.FacetCapacitorScale
 import QOU.Core.FccBallCoulombLimit
