@@ -2,9 +2,9 @@
 
 gl4 Hecke braiding; the spin swap of stage 2 is replaced by q^{-1} times the U_q(gl2) Hecke exchange on the
 spin factors (pair (1,3) by conjugation, inverse via the Hecke relation). Exact Fractions at rational q,
-mpmath (dps 40) at the proton pin for display. No witness; no measured input.
+exact Fractions at the proton pin (read from its 50-digit string), square root by integer isqrt. No witness; no measured input.
 """
-import itertools, mpmath as mp
+import itertools
 from fractions import Fraction as Fr
 def build(q, mk, one, zero):
     h=q-one/q
@@ -63,9 +63,18 @@ def run(q,one,zero,nu):
 for q in [Fr(1),Fr(2),Fr(3,2)]:
     for nu,l in [(2,'p'),(1,'n')]:
         t,d=run(q,Fr(1),Fr(0),nu); print('q=',q,l,'trace',t,'det',d)
-mp.mp.dps=40; from qou_substrate.constants import q_at; q0=mp.mpf(q_at())
+# q0: the proton pin read as an exact rational from its decimal string; then exact Fractions,
+# with the square root taken by integer isqrt at 30 digits (display only).
+from math import isqrt
+from qou_substrate.constants import Q_50_DIGIT_STR
+q0=Fr(Q_50_DIGIT_STR)
+def dec(x, d=30):
+    n=abs(x.numerator)*10**d//x.denominator
+    return ('-' if x<0 else '')+str(n//10**d)+'.'+str(n%10**d).zfill(d)
+def sqrtfr(x, d=30):
+    return Fr(isqrt(x.numerator*10**(2*d)//x.denominator), 10**d)
 res={}
 for nu,l in [(2,'p'),(1,'n')]:
-    t,d=run(q0,mp.mpf(1),mp.mpf(0),nu); t=mp.mpf(t); d=mp.mpf(d); s=mp.sqrt(t*t-4*d); res[l]=((t-s)/2,(t+s)/2)
-    print('q0',l,mp.nstr(res[l][0],12),mp.nstr(res[l][1],12))
-print('q0 n-p (J=1/2 branch):',mp.nstr(res['n'][1]-res['p'][1],12))
+    t,d=run(q0,Fr(1),Fr(0),nu); s_=sqrtfr(t*t-4*d); res[l]=((t-s_)/2,(t+s_)/2)
+    print('q0',l,str(dec(res[l][0],12)), str(dec(res[l][1],12)))
+print('q0 n-p (J=1/2 branch):', str(dec(res['n'][1]-res['p'][1],12)))
