@@ -1,6 +1,6 @@
 import MathlibExt.PhiQPiece
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeLiterature
-import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume
+import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume.TendstoLogBorromeanKashaevVol
 
 /-!
 # QOU.Kashaev — Kashaev volume conjecture as a typeclass

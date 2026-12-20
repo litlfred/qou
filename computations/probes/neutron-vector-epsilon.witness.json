@@ -1,5 +1,5 @@
 {
- "producer": "computations/probes/neutron_vector_epsilon_probe.py",
+ "scriptFile": "computations/probes/neutron_vector_epsilon_probe.py",
  "bean": "qou-99qc",
  "preregistration": [
   "ε-N1",
