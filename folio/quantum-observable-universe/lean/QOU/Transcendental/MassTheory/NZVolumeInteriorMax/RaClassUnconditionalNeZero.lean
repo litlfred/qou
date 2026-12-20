@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.NZVolumeInteriorMax.RaExistsIsVolMax
 import QOU.Transcendental.MassTheory.NZVolumeCritical
+import QOU.Transcendental.MassTheory.NZVolumeCritical.ExistsNzSolutionOfInteriorMax
 import QOU.MassTheory.RaLAngleStructure
 import QOU.MassTheory.TetraplecticNahmQuadraticClassification
 
@@ -40,7 +41,10 @@ theorem raClass_unconditional_ne_zero {a : ℕ} (h3 : 3 ≤ a) :
       0 < regulator (nzClass s) ∧
       regulator ((raB a).det • nzClass s) ≠ 0 := by
   obtain ⟨α, β, hv⟩ := ra_exists_isVolMax h3
-  obtain ⟨s, hs⟩ := exists_nzSolution_of_isVolMax (ra_isSymm_all h3) hv
+  have key := exists_nzSolution_of_isVolMax (ra_nzSymm h3) hv
+  rw [show LinearMap.toMatrix' (raAE a) = raA a from LinearMap.toMatrix'_toLin' _,
+    show LinearMap.toMatrix' (raBE a) = raB a from LinearMap.toMatrix'_toLin' _] at key
+  obtain ⟨s, hs⟩ := key
   have him : ∀ j, 0 < (s.w j : ℂ).im := fun j => (hs j).2
   refine ⟨s, him, raClass_mem_blochGroup_all h3 s,
     regulator_nzClass_pos s him, regulator_raClass_ne_zero h3 s him⟩
