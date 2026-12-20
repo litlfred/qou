@@ -248,7 +248,7 @@
   "QOU/Transcendental/HeckeTemperleyLieb/SymmetrySignAmGmReal.lean": 1,
   "QOU/Transcendental/HoefsmitSqrt.lean": 1,
   "QOU/Transcendental/HyperrealLimitTransfer.lean": 7,
-  "QOU/Transcendental/Information/IdealGasFreeEnergy.lean": 5,
+  "QOU/Transcendental/Information/IdealGasFreeEnergy.lean": 1,
   "QOU/Transcendental/Information/SingleKnotPressure.lean": 2,
   "QOU/Transcendental/InformationTheory/QCollatz.lean": 14,
   "QOU/Transcendental/Knot/FenchelPolygon.lean": 16,
