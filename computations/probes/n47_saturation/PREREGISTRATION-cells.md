@@ -14,9 +14,11 @@ bonds (pn weight b_pair, like weight b_like), mixed faces (w_face = b_pair ρ), 
 The production cells carry no d-dependence, so a profile must be supplied. Both readings normalise every cell at the stationary spacing, as in probe 1 (cell weight = production weight at d*). With g(x) = e^{−x}/x the pair Yukawa profile, x = d/a:
 
 - **Reading A (common profile):** every cell scales like the bond, weight × g(x)/g(x*).
-- **Reading B (product of bonds):** a cell with m bonds scales as (g(x)/g(x*))^m: bond m = 1, face m = 3, tetrahedron m = 6, hinge m = 9 (two tetrahedra sharing one edge).
+- **Reading B (product of bonds):** a cell with m bonds scales as (g(x)/g(x*))^m: bond m = 1, face m = 3, tetrahedron m = 6, hinge m = 11 (two tetrahedra sharing one edge: 6 + 6 − 1 bonds).
 
 e(x) = T(a)/x² − b_pair Σ_c S_c (g(x)/g(x*))^{m_c}, with T(a) = 189.12 MeV from probe 1, and x* defined self-consistently by e′(x*) = 0.
+
+**Amendment, before any code or run (13:25Z):** the first push of this file said hinge m = 9; two tetrahedra sharing one edge have 6 + 6 − 1 = 11 bonds. Corrected to 11; nothing else changed.
 
 ## Predictions (each can fail)
 - **C1 (exact, reading A):** for every S > 0, the stationary point is a minimum iff x* < φ and bound iff x* < 1; only x* moves with S (x³ + x² = 2T(a)/(S b_pair)). Checked symbolically.
