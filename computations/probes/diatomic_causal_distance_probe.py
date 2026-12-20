@@ -7,9 +7,10 @@ _J = lambda x: __import__("mpmath").nstr(x, 15)
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'qou-substrate', 'python'))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
 set_compute_dps()  # sets mp.dps from the precision module
 q = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-hb = 1 - 1/q; alpha = 1/mp.mpf("137.035999177"); a0 = mp.mpf("0.529177210903")
+hb = 1 - 1/q; alpha = 1/mp.mpf("137.035999177"); a0 = (mp.mpf(_codata_value("Bohr radius")) * 10**10)
 lamC_A = a0*alpha; mpi_me = mp.mpf("273.132")
 Q = q*hb**2
 L = {"L1_hb2": hb**2, "L2_hb": hb, "L3_q-1": q-1, "L4_absQ": Q, "L5_invsqrtQ": 1/mp.sqrt(Q)}

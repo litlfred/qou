@@ -59,7 +59,7 @@ def main():
                      "ratio_sq": str(ratio),
                      "ratio_sq_at_q0": str(sp.N(ratio.subs(q, Q0), 12)) if ratio is not None else None,
                      "ratio_is_q_minus4": bool(ratio is not None and sp.simplify(ratio - q**-4) == 0)})
-    res = {"producer": "computations/probes/emission_reading_chirality_probe.py", "bean": "qou-g0jn",
+    res = {"scriptFile": "computations/probes/emission_reading_chirality_probe.py", "bean": "qou-g0jn",
            "arithmetic": "exact (sympy over Q(q)); q0 used only for display",
            "q0_anchor": "proton (display only)",
            "q0Anchor": "proton",

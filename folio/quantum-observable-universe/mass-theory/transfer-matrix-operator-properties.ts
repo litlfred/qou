@@ -24,6 +24,7 @@ export default remark({
   ],
   cites: ["baez-fong2018"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): original wording: \"$\\gamma\\gamma \\to e^- e^+$ ([Breit--Wheeler](#def:breit-wheeler-pair-production))\" (pair-creation table row)." },
     {
       kind: "note",
       date: "2026-11-28",

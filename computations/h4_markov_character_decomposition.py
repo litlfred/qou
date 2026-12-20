@@ -237,7 +237,7 @@ def main() -> int:
         "description": "Frobenius decomposition of the level-4 Markov trace over "
                        "the five H4(q) Wedderburn blocks, with characters read "
                        "off the committed Lean block maps.",
-        "producer": "computations/h4_markov_character_decomposition.py",
+        "scriptFile": "computations/h4_markov_character_decomposition.py",
         "consumes": [
             "QOU.Machinery.HeckeH4BlockMap22.blockOf22",
             "QOU.Machinery.HeckeH4BlockMap31.blockOf31",

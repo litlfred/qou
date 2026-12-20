@@ -1,6 +1,6 @@
 The proof proceeds in two structural steps.
 
-### Step 1 — Schur–Weyl + R-matrix derivation of $\chi^{(2,1)}(\beta_{\mathrm{Bor}})$.
+**Step 1 — Schur–Weyl + R-matrix derivation of $\chi^{(2,1)}(\beta_{\mathrm{Bor}})$.**
 
 The q-Schur duality for $\mathrm{U}_q(\mathfrak{sl}_2)$ and $\mathrm{H}_3(q)$
 gives a $(\mathrm{U}_q(\mathfrak{sl}_2), \mathrm{H}_3(q))$-bimodule
@@ -79,11 +79,11 @@ $$
 
 i.e. the $h^4$ coefficient is $-3$. (This polynomial form is also
 derivable directly from the closed form of
-[Borromean Markov trace $\mathrm{tr}_M(\beta_{\mathrm{Bor}}) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)$](borromean-markov-trace-closed-form.md)
+[Borromean Markov trace $\mathrm{tr}_M(\beta_{\mathrm{Bor}}) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)$](../mass-endomorphism/borromean-markov-trace-closed-form.md)
 via the substitution $u = q^2 + q^{-2} = h^2 + 2$; the R-matrix
 derivation provides the categorical confirmation.)
 
-### Step 2 — Markov normalisation $y_{(2,1)}(q=1) = 1/[2]_q^2|_{q=1} = 1/4$.
+**Step 2 — Markov normalisation $y_{(2,1)}(q=1) = 1/[2]_q^2|_{q=1} = 1/4$.**
 
 The Frobenius expansion of the Markov trace on $\mathrm{H}_3(q)$:
 
@@ -137,12 +137,12 @@ $\mathrm{H}_3(q)$ is $y_{(3)} = [4]_q/[2]_q^3$, $y_{(2,1)} = 1/[2]_q^2$,
 $y_{(1^3)} = 0$ (identically — the Temperley–Lieb quotient kills the
 3-row partition), evaluating at $q = 1$ to the **non-uniform** vector
 $(\tfrac12, \tfrac14, 0)$. See
-[Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial)](h3-markov-wenzl-weights.md) for the
+[Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial)](../mass-endomorphism/h3-markov-wenzl-weights.md) for the
 derivation and for why a bar-involution uniformity argument fails (the
 Jones-normalised trace is chiral — not invariant under the sign-twist
 automorphism $\sigma \mapsto -q\,\sigma^{-1}$).
 
-### Combining Steps 1 and 2.
+**Combining Steps 1 and 2.**
 
 $$
   \bigl[h^4\text{-coeff of }\mathrm{tr}_M(\beta_{\mathrm{Bor}})\bigr]

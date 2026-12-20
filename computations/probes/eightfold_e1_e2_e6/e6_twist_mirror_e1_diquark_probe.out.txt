@@ -1,0 +1,9 @@
+P-E6c patterns: 15 | twist charges == SM LH charges: True
+P-E6d twist multiset symmetric: True | mirror LH multiset == generation LH multiset: True
+P-E6e neutral patterns per handedness: 1 | needed: generation+mirror 2 | generation+vector-like 5+5bar 3
+P-E6f fundamental 3 vs 3bar: C = 8/3, 8/3, equal: True
+P-E6f adjoint (self-dual): C = 6, 6, equal: True
+P-E6f Sym^2 6 vs 6bar: C = 20/3, 20/3, equal: True
+P-E6f Lambda^2 3 = 3bar vs 3: C = 8/3, 8/3, equal: True
+P-E1b N in 2..12 with dim_q Lambda^2 V == dim_q V*: [3]
+ALL PREREGISTERED PREDICTIONS HELD: True {'P-E6c': True, 'P-E6d': True, 'P-E6e': True, 'P-E6f': True, 'P-E1b': True}

@@ -1,0 +1,335 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-17T07:19:08.512264+00:00",
+  "commitSha": "01f995adb18fcb0842ff3d1eec75ed9a26374c4a",
+  "assertions": [
+    {
+      "name": "freely_reduced_b3_words_le_6_total_1457",
+      "computed": "1457",
+      "expected": "1457",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BorromeanPureBraidUniquenessAndNeutronOrientationN26.freelyReducedWords_counts_le_six"
+    },
+    {
+      "name": "zero_linking_pure_braids_len_1_to_5_count_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BorromeanPureBraidUniquenessAndNeutronOrientationN26.zero_linking_pure_len_one_to_five_impossible"
+    },
+    {
+      "name": "len6_zero_linking_pure_partition_12_artin_plus_4_borromean",
+      "computed": "12+4",
+      "expected": "12+4",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BorromeanPureBraidUniquenessAndNeutronOrientationN26.zero_linking_pure_len_six_iff"
+    },
+    {
+      "name": "symbolic_burau_trace_defect_and_sl2z_nontriviality_verified",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BorromeanPureBraidUniquenessAndNeutronOrientationN26.borromeanCubeWords6_burau_trace_and_det"
+    },
+    {
+      "name": "poly_p_galois_core_t_identity_and_per_state_flavour_match",
+      "computed": "7.022514532038297490733774120788014854872535008191274974505733180790574915010999474230e-97",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "BorromeanPureBraidUniquenessAndNeutronOrientationN26.borromeanPolyP_eq_neg_q6_mul_coreT"
+    },
+    {
+      "name": "positive_neutron_qbeta_and_zero_instance_premise_no_fit",
+      "computed": "none",
+      "expected": "none",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BorromeanPureBraidUniquenessAndNeutronOrientationN26.coupled_n5_n26_orientation_and_beta_threshold"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 15,
+  "computation": "ntable-tier2-n26-borromean-orientation",
+  "scriptFile": "ntable_tier2_n26_borromean_orientation_probe.py",
+  "scriptHash": "752ebffc2aef",
+  "scriptCommitSha": "01f995adb18fcb0842ff3d1eec75ed9a26374c4a",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_tier2_n26_borromean_orientation_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_tier2_n26_borromean_orientation_probe.py"
+  },
+  "description": "95/85-dps mpmath + symbolic probe for N-Table Tier 2E (Root N26): exhaustive classification of all 1,457 freely-reduced 3-strand words of length L <= 6 proving 0 non-empty zero-linking pure braids exist at 1 <= L <= 5 and that at L = 6 the 16 zero-linking pure words split into 12 Artin-trivial relators and exclusively the 4 single-B3-conjugacy-class chiral Borromean cubes {(s0 s1^-1)^3, (s0^-1 s1)^3, (s1 s0^-1)^3, (s1^-1 s0)^3}, paired with the N5/N26 quadratic vacuum bar-orientation and Galois weight-sector neutron-proton sign lock across locally varying q(x) > 1.",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "q0_local_ambient_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "section1_borromean_length_le_6_classification": {
+      "lengths": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "freely_reduced_counts_by_len": [
+        1,
+        4,
+        12,
+        36,
+        108,
+        324,
+        972
+      ],
+      "total_freely_reduced_words_le_6": 1457,
+      "pure_braid_counts_by_len": [
+        1,
+        0,
+        4,
+        0,
+        28,
+        0,
+        340
+      ],
+      "total_pure_braids_le_6": 373,
+      "zero_linking_pure_counts_by_len": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16
+      ],
+      "artin_identity_zero_linking_counts_by_len": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12
+      ],
+      "nontrivial_zero_linking_pure_counts_by_len": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "zero_linking_pure_len_1_to_5_count": 0,
+      "artin_identity_words_len6": [
+        "s1Inv s0Inv s1Inv s0 s1 s0",
+        "s1 s0Inv s1Inv s0Inv s1 s0",
+        "s1 s0 s1Inv s0Inv s1Inv s0",
+        "s1Inv s0Inv s1 s0 s1 s0Inv",
+        "s1Inv s0 s1 s0 s1Inv s0Inv",
+        "s1 s0 s1 s0Inv s1Inv s0Inv",
+        "s0Inv s1Inv s0Inv s1 s0 s1",
+        "s0 s1Inv s0Inv s1Inv s0 s1",
+        "s0 s1 s0Inv s1Inv s0Inv s1",
+        "s0Inv s1Inv s0 s1 s0 s1Inv",
+        "s0Inv s1 s0 s1 s0Inv s1Inv",
+        "s0 s1 s0 s1Inv s0Inv s1Inv"
+      ],
+      "borromean_chiral_cubes_len6": {
+        "borromeanWordA": {
+          "word": "s0 s1Inv s0 s1Inv s0 s1Inv",
+          "sl2z_matrix_t_neg1": [
+            13,
+            8,
+            8,
+            5
+          ],
+          "sl2z_trace_t_neg1": 18,
+          "cleared_64_matrix_t2": [
+            16,
+            -40,
+            80,
+            56
+          ],
+          "cleared_64_trace_t2": 72
+        },
+        "borromeanWordB": {
+          "word": "s0Inv s1 s0Inv s1 s0Inv s1",
+          "sl2z_matrix_t_neg1": [
+            13,
+            -8,
+            -8,
+            5
+          ],
+          "sl2z_trace_t_neg1": 18,
+          "cleared_64_matrix_t2": [
+            136,
+            -80,
+            160,
+            -64
+          ],
+          "cleared_64_trace_t2": 72
+        },
+        "borromeanWordC": {
+          "word": "s1 s0Inv s1 s0Inv s1 s0Inv",
+          "sl2z_matrix_t_neg1": [
+            5,
+            -8,
+            -8,
+            13
+          ],
+          "sl2z_trace_t_neg1": 18,
+          "cleared_64_matrix_t2": [
+            56,
+            40,
+            -80,
+            16
+          ],
+          "cleared_64_trace_t2": 72
+        },
+        "borromeanWordD": {
+          "word": "s1Inv s0 s1Inv s0 s1Inv s0",
+          "sl2z_matrix_t_neg1": [
+            5,
+            8,
+            8,
+            13
+          ],
+          "sl2z_trace_t_neg1": 18,
+          "cleared_64_matrix_t2": [
+            -64,
+            80,
+            -160,
+            136
+          ],
+          "cleared_64_trace_t2": 72
+        }
+      },
+      "all_12_artin_words_symbolic_laurent_identity_verified": true,
+      "all_4_borromean_cubes_symbolic_trace_defect_verified": true,
+      "burau_trace_at_q0": "1.999642480975380206940505261752109054161832306585869476145087672998022613216314663098",
+      "burau_trace_defect_at_q0": "-0.0003575190246197930594947382478909458381676934141305238549123270019773867836853369018324"
+    },
+    "section2_n5_n26_orientation_sign_bridge": {
+      "symbolic_poly_p_eq_neg_q6_core_t_verified": true,
+      "q0_skein_different": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "q0_borromean_core_t": "2.994185812979964086728199368018716700089139582511814834682828948496676514242747112740",
+      "q0_borromean_poly_p": "-5.599720399155302612433107369383976704087142394545759767731342235197564415041494499720",
+      "q0_eps_flavour_markov": "-0.07698053460136417243226269581244475136370759213547311839389716375978933366468554591928",
+      "q0_eps_flavour_per_state": "-0.2086551269037518368376085194998147893662547553832065225690205253226547521323879065746",
+      "q0_per_state_vs_galois_formula_abs_diff": "7.022514532038297490733774120788014854872535008191274974505733180790574915010999474230e-97",
+      "q0_bar_odd_sum_abs_residual": "1.638586724142269414504547294850536799470258168577964160718004408851134146835899877320e-96",
+      "n5_charged_lepton_writhe_skein_pairings": [
+        {
+          "generation_g": 1,
+          "positive_braid_writhe": 3,
+          "writhe_skein_pairing_q0": "0.6271808963869179462925386393890248315792724857890736661450881633769276967547497071002",
+          "mirror_writhe_skein_pairing_q0": "-0.6271808963869179462925386393890248315792724857890736661450881633769276967547497071002"
+        },
+        {
+          "generation_g": 2,
+          "positive_braid_writhe": 5,
+          "writhe_skein_pairing_q0": "1.045301493978196577154231065648374719298787476315122776908480272294879494591249511834",
+          "mirror_writhe_skein_pairing_q0": "-1.045301493978196577154231065648374719298787476315122776908480272294879494591249511834"
+        },
+        {
+          "generation_g": 3,
+          "positive_braid_writhe": 7,
+          "writhe_skein_pairing_q0": "1.463422091569475208015923491907724607018302466841171887671872381212831292427749316567",
+          "mirror_writhe_skein_pairing_q0": "-1.463422091569475208015923491907724607018302466841171887671872381212831292427749316567"
+        }
+      ],
+      "varying_patch_cone_profile": [
+        {
+          "patch_label": "patch_21_20",
+          "q_value": "1.050000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "skein_different_q_minus_qinv": "0.09761904761904761904761904761904761904761904761904761904761904761904761904761904761905",
+          "borromean_core_t": "2.999726701739868640847124239185307214721766418700456325872543541989033175465636367069",
+          "borromean_poly_p": "-4.019920676068007568359375000000000000000000000000000000000000000000000000000000000000",
+          "nucleon_galois_split_true": "0.2928304637412728911303145090633276090561724361112350222875578219560722861764073596424",
+          "nucleon_galois_split_false": "-0.2928304637412728911303145090633276090561724361112350222875578219560722861764073596424"
+        },
+        {
+          "patch_label": "patch_11_10_lean_witness",
+          "q_value": "1.100000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "skein_different_q_minus_qinv": "0.1909090909090909090909090909090909090909090909090909090909090909090909090909090909091",
+          "borromean_core_t": "2.995966593066228032791419544684038540022048351707900546467211685061931257235850190877",
+          "borromean_poly_p": "-5.307537573579000000000000000000000000000000000000000000000000000000000000000000000000",
+          "nucleon_galois_split_true": "0.5719572586762798971692710039851346303678455944169628315982858671481868763813895818947",
+          "nucleon_galois_split_false": "-0.5719572586762798971692710039851346303678455944169628315982858671481868763813895818947"
+        },
+        {
+          "patch_label": "patch_q0_local_ambient",
+          "q_value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "skein_different_q_minus_qinv": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+          "borromean_core_t": "2.994185812979964086728199368018716700089139582511814834682828948496676514242747112740",
+          "borromean_poly_p": "-5.599720399155302612433107369383976704087142394545759767731342235197564415041494499720",
+          "nucleon_galois_split_true": "0.6259653807112555105128255584994443680987642661496195677070615759679642563971637197237",
+          "nucleon_galois_split_false": "-0.6259653807112555105128255584994443680987642661496195677070615759679642563971637197237"
+        },
+        {
+          "patch_label": "patch_23_20",
+          "q_value": "1.150000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "skein_different_q_minus_qinv": "0.2804347826086956521739130434782608695652173913043478260869565217391304347826086956522",
+          "borromean_core_t": "2.980959123352184107024209514491448759428870657168816677961112524544639307026419789326",
+          "borromean_poly_p": "-6.895139592157831787109375000000000000000000000000000000000000000000000000000000000000",
+          "nucleon_galois_split_true": "0.8359646237226777169698326681943410651441832929886464162108337297092575447965394626587",
+          "nucleon_galois_split_false": "-0.8359646237226777169698326681943410651441832929886464162108337297092575447965394626587"
+        },
+        {
+          "patch_label": "patch_6_5_cone_upper",
+          "q_value": "1.200000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "skein_different_q_minus_qinv": "0.3666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "borromean_core_t": "2.943343949245541838134430727023319615912208504801097393689986282578875171467764060357",
+          "borromean_poly_p": "-8.788777938944000000000000000000000000000000000000000000000000000000000000000000000000",
+          "nucleon_galois_split_true": "1.079226114723365340649291266575217192501143118427069044352994970278920896204846822131",
+          "nucleon_galois_split_false": "-1.079226114723365340649291266575217192501143118427069044352994970278920896204846822131"
+        }
+      ],
+      "covariant_np_unit_mev": "6.115782798032480895637075158765610799435988397723458426447144073318234676360325547195",
+      "dm_np_model_line_zero_down_true_mev": "1.276089435839249790793450339633060718126421813608166112240122810158706812558987588064",
+      "dm_np_codata_mev": "1.293332510000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "dm_np_rel_err": "-0.01333228232293504259515571936480532904378796322983784561317274073725494416050240006428",
+      "q_beta_neutron_model_mev": "0.7650904851492497907934503396330607181264218136081661122401228101587068125589875880638",
+      "q_beta_neutron_codata_mev": "0.7823335593100000000000000000000000000000000000000000000000000000000000000000000000000",
+      "q_beta_neutron_rel_err": "-0.02204056563284617304825005815963183530529375826915386445340956140772713983066780162073",
+      "dm_np_model_line_zero_down_false_mev": "-1.276089435839249790793450339633060718126421813608166112240122810158706812558987588064",
+      "swapped_bit_free_proton_beta_plus_q_mev": "0.7650904851492497907934503396330607181264218136081661122401228101587068125589875880638",
+      "cleared_integer_witness_11_10_split_true": "111458289045159",
+      "cleared_integer_witness_11_10_split_false": "-111458289045159"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

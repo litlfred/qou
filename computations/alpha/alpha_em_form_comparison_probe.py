@@ -20,6 +20,14 @@ Run:  python3 -u computations/alpha/alpha_em_form_comparison_probe.py
 
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[1]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys
 from pathlib import Path
 
@@ -114,7 +122,7 @@ FORMS = [
 def main() -> int:
     entry = codata("inverse fine-structure constant")
     c22 = entry.value
-    c18 = mp.mpf("137.035999084")  # the CODATA-2018 value the doc scored against
+    c18 = _ALPHA_EM_INV  # the CODATA-2018 value the doc scored against
 
     print("=" * 76)
     print("alpha_EM closed forms — every form the corpus carries, both pins")

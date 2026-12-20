@@ -1,6 +1,6 @@
 """binding_link_psd_feasibility_probe.py — Topic 3 of PR #1712.
 
-Tests whether the **binding link** K (rather than the whole-atom knot)
+Tests whether the **binding link** K (rather than the whole-atom word)
 is the SDP-canonical object for the deuteron, per the structural
 decomposition in `conj-canonical-knot-id-sdp.md §"Structural
 decomposition"`:
@@ -47,20 +47,18 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import _path_bridge  # noqa: F401, E402
-import numpy as np  # noqa: E402
+import mpmath as mp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
+
+DPS = 85
+set_compute_dps(DPS)
+
+from hecke_characters import build_seminormal_matrices_mp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from q_parameter import Q as Q_CANONICAL  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 
-# Reuse the H_3 Hoefsmit standard representation + trivial/sign reps
-from joint_tower_sdp_solver_v2 import (  # noqa: E402
-    sdp_feasibility_h3,
-)
-
-set_compute_dps()
-
-# Per the recursive-atom-knot-atlas + conj-canonical-knot-id-sdp:
+# Per the recursive-atom-atlas + conj-canonical-knot-id-sdp:
 TESTS = [
     # (name, braid_word, classification)
     ("²H whole-atom 6_2",
@@ -82,31 +80,68 @@ TESTS = [
 ]
 
 
-def all_psd(per_block: dict) -> bool:
-    """Are all three Wedderburn blocks PSD at q_0?
+def _sdp_feasibility_h3_mp(braid_word, q_val: mp.mpf) -> dict:
+    """85-dps mpmath evaluation of H_3 Wedderburn block PSD-feasibility."""
+    h = q_val - mp.mpf(1) / q_val
+    tol = -mp.mpf("1e-9")
+    out = {}
 
-    sdp_feasibility_h3 returns:
-      - trivial_(3) / sign_(1,1,1): 1×1 blocks, key `psd` (bool)
-      - standard_(2,1): 2×2 block, key `psd_symmetric_part` (bool)
-      - top-level `all_blocks_psd_or_close` (bool) — authoritative summary
-    """
+    def _eval_block(shape):
+        sigmas, dim, _ = build_seminormal_matrices_mp(shape, q_val)
+        I = mp.eye(dim)
+        M = mp.eye(dim)
+        for g in braid_word:
+            idx = abs(g) - 1
+            S = sigmas[idx] if g > 0 else (sigmas[idx] - h * I)
+            M = M * S
+        return M, dim
+
+    M_triv, _ = _eval_block((3,))
+    v_triv = M_triv[0, 0]
+    out["trivial_(3)"] = {"value": v_triv, "psd": bool(v_triv >= tol)}
+
+    M_sgn, _ = _eval_block((1, 1, 1))
+    v_sgn = M_sgn[0, 0]
+    out["sign_(1,1,1)"] = {"value": v_sgn, "psd": bool(v_sgn >= tol)}
+
+    M_std, _ = _eval_block((2, 1))
+    M_sym = (M_std + M_std.T) / 2
+    tr = M_sym[0, 0] + M_sym[1, 1]
+    det = M_sym[0, 0] * M_sym[1, 1] - M_sym[0, 1] * M_sym[1, 0]
+    disc = max(mp.mpf(0), tr * tr - mp.mpf(4) * det)
+    root = mp.sqrt(disc)
+    e_min = (tr - root) / 2
+    e_max = (tr + root) / 2
+    out["standard_(2,1)"] = {
+        "psd_symmetric_part": bool(e_min >= tol),
+        "min_eigenvalue": e_min,
+        "max_eigenvalue": e_max,
+    }
+    out["all_blocks_psd_or_close"] = bool(
+        out["trivial_(3)"]["psd"]
+        and out["sign_(1,1,1)"]["psd"]
+        and out["standard_(2,1)"]["psd_symmetric_part"]
+    )
+    return out
+
+
+def all_psd(per_block: dict) -> bool:
+    """Are all three Wedderburn blocks PSD at q_0?"""
     if "all_blocks_psd_or_close" in per_block:
         return bool(per_block["all_blocks_psd_or_close"])
-    for blk_name, blk in per_block.items():
+    for blk in per_block.values():
         if not isinstance(blk, dict):
             continue
-        # 1D blocks use "psd"
         if "psd" in blk and not blk["psd"]:
             return False
-        # 2D blocks use "psd_symmetric_part"
         if "psd_symmetric_part" in blk and not blk["psd_symmetric_part"]:
             return False
     return True
 
 
 def main() -> int:
-    q_val = float(Q_CANONICAL)
-    print(f"Binding-link PSD-feasibility probe @ q_0 = {Q_CANONICAL}")
+    q_val = q_at(DPS)
+    print(f"Binding-link PSD-feasibility probe @ q_0 = {q_val}")
     print()
     print(f"  {'object':<40s} {'PSD?':<6s}  blocks_summary")
     print("  " + "-" * 90)
@@ -114,9 +149,8 @@ def main() -> int:
     results = []
     for name, word, classification in TESTS:
         try:
-            per_block = sdp_feasibility_h3(word, q_val)
+            per_block = _sdp_feasibility_h3_mp(word, q_val)
             psd_all = all_psd(per_block)
-            # Summarize each block (handles both 1D `psd` and 2D `psd_symmetric_part`)
             blk_summary = []
             for blk_name, blk_data in per_block.items():
                 if blk_name == "all_blocks_psd_or_close":
@@ -124,12 +158,12 @@ def main() -> int:
                 if isinstance(blk_data, dict):
                     if "psd" in blk_data:
                         ok = blk_data["psd"]
-                        val = blk_data.get("value", 0)
-                        blk_summary.append(f"{blk_name}={val:+.3f}{'✓' if ok else '✗'}")
+                        val = blk_data.get("value", mp.mpf(0))
+                        blk_summary.append(f"{blk_name}={float(val):+.3f}{'✓' if ok else '✗'}")
                     elif "psd_symmetric_part" in blk_data:
                         ok = blk_data["psd_symmetric_part"]
-                        eig_min = blk_data.get("min_eigenvalue", 0)
-                        blk_summary.append(f"{blk_name}_min_eig={eig_min:+.3f}{'✓' if ok else '✗'}")
+                        eig_min = blk_data.get("min_eigenvalue", mp.mpf(0))
+                        blk_summary.append(f"{blk_name}_min_eig={float(eig_min):+.3f}{'✓' if ok else '✗'}")
             sum_str = " ".join(blk_summary)
             mark = "✓" if psd_all else "✗"
             print(f"  {name:<40s} {mark:<6s}  {sum_str}")
@@ -138,21 +172,7 @@ def main() -> int:
                 "braid_word": list(word),
                 "classification": classification,
                 "all_psd": psd_all,
-                "per_block": {
-                    # Per Gemini #1712 review: top-level non-dict entries
-                    # (e.g. all_blocks_psd_or_close, a bool) used to be
-                    # silently coerced to {}; and inner bools were cast to
-                    # 1.0/0.0 because isinstance(True, int) is True in Python.
-                    # Fix: pass non-dicts through verbatim, and exclude bool
-                    # from float-coercion.
-                    k: ({
-                        kk: float(vv)
-                        if isinstance(vv, (int, float)) and not isinstance(vv, bool)
-                        else vv
-                        for kk, vv in v.items()
-                    } if isinstance(v, dict) else v)
-                    for k, v in per_block.items()
-                },
+                "per_block": per_block,
             })
         except Exception as e:
             print(f"  {name:<40s} ERR    {type(e).__name__}: {str(e)[:50]}")
@@ -179,7 +199,7 @@ def main() -> int:
     w_out = WitnessBuilder("binding-link-psd-feasibility-probe", engine="python")
     w_out.set_description(
         "Topic 3 of PR #1712: tests whether the BINDING LINK K (not the "
-        "whole-atom knot) is the SDP-canonical object for the deuteron, "
+        "whole-atom word) is the SDP-canonical object for the deuteron, "
         "per conj-canonical-knot-id-sdp.md structural decomposition. "
         "Tests K = L_H (Hopf) for ²H at H_3, with controls (²H 6_2 = "
         "atlas whole-atom, ³He L6a4 = PR #1698 PSD ✓, unknot = trivial)."

@@ -41,7 +41,7 @@ no first-isomorphism lemma at that generality: `Mathlib/RingTheory/Congruence/` 
 `Mathlib/RingTheory/TwoSidedIdeal/` contain `ker`, `mem_ker` and `ker_eq_bot`, and no
 `lift` or `quotientKerEquivOfSurjective`.  So the remaining step is a construction, and it
 is not done here.  Three artifacts record the isomorphism as open —
-`mass-theory/hecke-radical-is-temperley-lieb.md`, `MathlibExt/HeckeToTemperleyLieb.lean`'s
+`mass-endomorphism/hecke-radical-is-temperley-lieb.md`, `MathlibExt/HeckeToTemperleyLieb.lean`'s
 §"What this file does NOT claim", and bean `qou-0cyu` item G3 — and **they stay correct**.
 
 **Nor does it re-prove the dimension count.**  `Mathlib/TwoRowDimCatalan.dimHLF_two_row_sq_sum`

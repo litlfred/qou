@@ -15,14 +15,19 @@
   "title": "Incompleteness as degree-$0$ opacity: the Turing--Gödel--horizon triangle",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-incompleteness-implies-horizon",
+    "papers/quantum-observable-universe/blocks/prop-q-game-of-life",
+    "papers/quantum-observable-universe/blocks/prop-reeb-turing-completeness-classical",
+    "papers/quantum-observable-universe/blocks/prop-flw-jones-wenzl-density",
     "papers/quantum-observable-universe/blocks/rem-aether-computation",
     "papers/quantum-observable-universe/blocks/def-computational-horizon",
-    "papers/quantum-observable-universe/blocks/def-jet-horizon"
+    "papers/quantum-observable-universe/blocks/thm-geometry-of-incompleteness"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-incompleteness-implies-horizon",
   "cites": [
     "references/goedel1931",
     "references/turing1936",
+    "references/toffoli1980",
+    "references/bennett1973",
     "references/hawking1975"
   ],
   "tags": [

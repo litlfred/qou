@@ -12,7 +12,7 @@ export default proposition({
   tags: [
     "temperley-lieb",
     "anisotropy",
-    "convention-d",
+    "two-row-markov-trace",
     "one-dimensional",
     "spectral-regime",
   ],

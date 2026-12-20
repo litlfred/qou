@@ -21,7 +21,7 @@ LaTeX label: `prop:vertex-algebra-jet-relations`
 ## References
 - [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2
 - [jones1987] https://doi.org/10.2307/1971403
-- [yekutieli2010] https://doi.org/10.1016/j.aim.2010.06.007
+- [yekutieli2010] https://doi.org/10.1016/j.aim.2010.03.002
 
 **Ground ring**: this Lean sibling is the **archimedean specialisation
 over `ℝ`** (AGENTS.md §7c), matching the `HeckeGS` library, whose

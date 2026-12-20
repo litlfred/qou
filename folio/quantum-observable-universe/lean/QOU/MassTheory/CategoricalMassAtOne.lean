@@ -27,8 +27,6 @@ used in `docs/audits/2026-11-22-np-gap-at-q-one-unit-map.md`:
 
 namespace QOU.MassTheory.CategoricalMassAtOne
 
-open scoped Classical
-
 /-! ## Part A -/
 
 variable {n : ℕ}

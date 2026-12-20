@@ -3,10 +3,10 @@
  "description": "Binding candidate #1: scan additive/log linked-cluster interface forms vs the multiplicative deficit, x chain/complete topology, vs AME. Tests whether SUM-over-bonds (grows ~A) beats PROD-over-bonds (saturates).",
  "scriptFile": "computations/probes/binding_additive_linked_cluster_probe.py",
  "parameters": {
-  "q_0": "1.10997858275138080759166909561076887987449912187357763605672",
-  "E0_MeV": "4.185981363294475896945062158759008410143486890879650999772224232747828",
+  "q_0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "E0_MeV": "4.185981363294475896945062158759008410143486890879604982783672079638251203961215849136",
   "tau_p": "1.22036288908669305595736107223",
-  "tau_n": "0.9737730613113362084881579823528874976463453528120615981943207074361024",
+  "tau_n": "0.9737730613113362084881579823528874976463453528120597684565985895792882778062004048143",
   "free_parameters": 0
  },
  "data": {
@@ -150,12 +150,12 @@
   "closest_form": "LV/complete"
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "scriptHash": "658b35c852de",
- "scriptCommitSha": "4552fa0dd5d1d1efe7a7557c46b0c9dcf9140424",
- "commitSha": "7082789bfa658c72514e259dd82955acae1bafdb",
+ "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+ "scriptHash": "8390866ae5c0",
+ "scriptCommitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
+ "commitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
  "engine": "python",
- "computedAt": "2026-09-05T18:03:07.507926+00:00",
+ "computedAt": "2026-12-15T23:58:18.631673+00:00",
  "durationMs": 0,
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

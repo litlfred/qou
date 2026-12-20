@@ -60,7 +60,8 @@ from q_parameter import Q_MP as Q0  # noqa: E402 — canonical proton-pinned q0
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-DPS = set_compute_dps(40)
+set_compute_dps(80)
+DPS = mp.mp.dps
 q0 = mp.mpf(str(Q0))
 h = q0 - 1 / q0                       # Hecke differential q − q⁻¹
 
@@ -98,7 +99,8 @@ def main() -> int:
     trace_asym = pp - nn                           # 0.16507 (derived, no fit)
     two_q = _bracket(2)                            # [2]_q  (α_EM Habiro lead)
     # binding-link volume ratio (³H 8₁₁ vs ³He L6a4=Borromean=8G)
-    vol_811 = mp.mpf("8.2863168")
+    from knot_volumes import VOL_8_11_MPF, VOL_BORROMEAN_MPF  # noqa: E402  (bean qou-q5pf)
+    vol_811 = +VOL_8_11_MPF  # was 8 digits (bean qou-q5pf)
     vol_borr = 8 * mp.catalan
     vol_ratio = vol_811 / vol_borr                 # 1.131 (Seifert/hyperbolic)
 

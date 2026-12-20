@@ -11,7 +11,7 @@ export default remark({
   uses: [
     "def:unstable-atom",
     "def:stable-atom",
-    "conj:mass-endomorphism-tower",
+    "ident:mass-endomorphism-tower",
   ],
   tags: [
     "decay",

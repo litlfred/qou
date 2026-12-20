@@ -9,7 +9,7 @@ so N_v^script = 3 v / m_e  (E_x cancels; the 3 is the trefoil crossing count of
 observations/building-block-knots.md:40), and
     N_sym^anchor = N_v^script / prod_{k=2,3,4} [2k]^2/[2]
                  = 3 (m_p/m_e) (v/m_p) [2]^3 / ([4][6][8])^2.          (*)
-The torus-link block (conj:electroweak-higgs-torus-link-triplet,
+The torus-link block (ident:electroweak-higgs-torus-link-triplet,
 ElectroweakBringSchwingerBridge.lean) instead defines N_v = v/m_p and models it as
 the fixed point N = T_EW - H/N + H hbar^2/N^2,
     T_EW = q([2]/2)[4][6][8] + 1/pi,  H = [2]/(8 pi),  hbar = 1 - 1/q.

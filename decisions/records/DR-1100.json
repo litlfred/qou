@@ -1,15 +1,15 @@
 {
   "$schema": "decision-record/1.0.0",
   "id": "DR-1100",
-  "status": "raised",
+  "status": "closed",
   "kind": "named-choice",
   "milestone": "qou-nt00",
-  "title": "N1: The four-term photon",
+  "title": "N1: Relabelled a Reading: the four-term photon $1 + \\varphi_0\\sigma_0 + \\varphi_1\\sigma_1 + \\varphi_{01}\\sigma_0\\sigma_1^{-1}$ is the identification of which word carries the name",
   "decides": "Can named choice N1 be derived, merged or retired, or must it stay a choice?",
-  "statement": "N1: The four-term photon. Term-by-term neutrality fixes the photon weights $\\pm q^{\\pm 1}h$, and degree-two exchange neutralisation in the three-strand Hecke algebra reduces to it (absorbs former N2).",
+  "statement": "N1: Relabelled a Reading: the four-term photon $1 + \\varphi_0\\sigma_0 + \\varphi_1\\sigma_1 + \\varphi_{01}\\sigma_0\\sigma_1^{-1}$ is the identification of which word carries the name. Term-by-term neutrality fixes the photon weights $\\pm q^{\\pm 1}h$, and degree-two exchange neutralisation in the three-strand Hecke algebra reduces to it (absorbs former N2). Listed here and no longer counted as a choice.",
   "topics": [
     "named-choices",
-    "neutral-words"
+    "retired"
   ],
   "participants": [
     {
@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L5",
-      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L5"
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L57",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L57"
     }
   ],
   "history": [
@@ -43,25 +43,28 @@
   ],
   "extensions": {
     "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
-    "order": 0,
-    "groupCell": "Neutral words",
-    "group": "Neutral words",
+    "order": 52,
+    "groupCell": "",
+    "group": "Retired",
     "idCell": ":defterm[N1]{#named-choice-n1}",
-    "statementCell": "The four-term [photon](#def:photon). Term-by-term neutrality fixes the photon weights $\\pm q^{\\pm 1}h$, and degree-two exchange neutralisation in the three-strand Hecke algebra reduces to it (absorbs former :refterm[N2]{#named-choice-n2}).",
+    "statementCell": "Relabelled a Reading: the four-term [photon](#def:photon) $1 + \\varphi_0\\sigma_0 + \\varphi_1\\sigma_1 + \\varphi_{01}\\sigma_0\\sigma_1^{-1}$ is the identification of which word carries the name. Term-by-term neutrality fixes the photon weights $\\pm q^{\\pm 1}h$, and degree-two exchange neutralisation in the three-strand Hecke algebra reduces to it (absorbs former :refterm[N2]{#named-choice-n2}). Listed here and no longer counted as a choice.",
     "restsOnCell": "—",
     "ids": [
       "N1"
     ],
-    "counted": true,
-    "epic": "qou-nt02"
+    "counted": false,
+    "epic": "qou-nt00"
   },
+  "outcome": "relabelled",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
   "context": "Rests on or refers to N2.",
   "workItem": "qou-nq01",
-  "summary": "N1: The four-term photon",
+  "summary": "N1: Relabelled a Reading: the four-term photon $1 + \\varphi_0\\sigma_0 + \\varphi_1\\sigma_1 + \\varphi_{01}\\sigma_0\\sigma_1^{-1}$ is the identification of which word carries the name",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L5",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L57",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-bring-genus-adams-cabling-three-generations",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:bring-genus-adams-cabling-three-generations",
+  "kind": "theorem",
+  "title": "Bring genus-$4$ Seifert ceiling, Chebyshev--Adams trace cabling semigroup $V_a \\circ V_b = V_{ab}$, Seifert satellite Alexander factorisation of $T(2, 9)$, and derivation of $N_{\\mathrm{gen}} = 3$ cabling-indecomposable generations",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/rem-dictionary-flavor-layer"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bring-genus-adams-cabling-three-generations"
+  ],
+  "cites": [
+    "references/bring1786",
+    "references/klein1884ikosaeder",
+    "references/seifert1935",
+    "references/jones1987"
+  ],
+  "tags": [
+    "eightfold-way",
+    "three-generations",
+    "brings-surface",
+    "cabling",
+    "alexander-polynomial",
+    "chebyshev-polynomials"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.Wall2AdamsCabling.bring_seifert_adams_primitive_generations_eq_three",
+  "text": "bring-genus-adams-cabling-three-generations.md",
+  "provenance": "authored"
+}

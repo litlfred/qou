@@ -1,12 +1,14 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:bring-isospectrality-question",
+export default remark({
+  label: "rem:bring-isospectrality-question",
+  renamedFrom: ["conj:bring-isospectrality-question"],
   title: "Spectral rigidity of Bring's surface (open)",
-  uses: ["prop:photon-response-determines-q", "def:photon", "def:categorical-dirac-operator", "prop:photon-filtration-depth-bounds", "rem:photon-filtration-depth-upper-bound"],
+  uses: ["prop:photon-response-determines-q", "prop:photons-cannot-hear-tl-kernel", "def:photon", "def:categorical-dirac-operator", "prop:photon-filtration-depth-bounds", "prop:photon-stopping-depth-upper-bound"],
   cites: ["kac1966", "sunada1985", "cook2021"],
   tags: ["bring-surface", "isospectral", "spectral-geometry", "open-problem", "conjectural-framing"],
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Relabelled from conjecture to remark (issue #14945, class-B braid pullback): the block records an open question, not a statement to prove. Owner card tap 17:32:25Z 2026-12-15, verbatim option \"That, plus bin refuted blocks\", whose text read: \"three open-question blocks become remarks\"." },
     {
       kind: "status",
       date: "2026-11-25",
