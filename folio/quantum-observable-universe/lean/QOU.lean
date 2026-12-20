@@ -3349,6 +3349,11 @@ import QOU.Transcendental.BraidKnotOctonion.PLDeltaPoly.PlAmbientIsotopicOfDelta
 import QOU.Transcendental.BraidKnotOctonion.PLDoublePoint
 import QOU.Transcendental.BraidKnotOctonion.PLDropStraight
 import QOU.Transcendental.BraidKnotOctonion.PLGenericSlide
+import QOU.Transcendental.BraidKnotOctonion.PLGenericSlide.SegmentSubsetConvexHullTriple
+import QOU.Transcendental.BraidKnotOctonion.PLGenericSlide.ExistsNearOfMemConvexHull
+import QOU.Transcendental.BraidKnotOctonion.PLGenericSlide.SubMemOfMemSegment
+import QOU.Transcendental.BraidKnotOctonion.PLGenericSlide.MemSegmentOfMemConvexHull
+import QOU.Transcendental.BraidKnotOctonion.PLGenericSlide.SimpleExistsSlide
 import QOU.Transcendental.BraidKnotOctonion.PLHomeo
 import QOU.Transcendental.BraidKnotOctonion.PLIsotopy
 import QOU.Transcendental.BraidKnotOctonion.PLIsotopy.AmbientIsotopic
