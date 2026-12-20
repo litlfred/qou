@@ -22,6 +22,8 @@ commutative ring (ring-first, no fractions):
 3. `reflection_intertwiner`: for two such reflections `σ`, `σ₀`, the map `P = 1 + σ σ₀` commutes
    with `J` and carries `σ₀` to `σ` (`P σ₀ = σ P`); `det P = 2(1 + a c + b d)`.
 4. `hodgeJ_intertwines_opposite`: `J` carries `σ_{c,d}` to `σ_{-c,-d}`, covering `det P = 0`.
+5. `isometry_images_not_orientation_odd` (bridge 1, `qou-cfkj`): the images `1`, `σ` of Bring's
+   isometries on `M` are not orientation-odd, so the up/down flip is not such an image.
 
 So any two planes with a complex structure and an anticommuting involution are isomorphic by a
 map that commutes with `J`, and the reflection angle `(a, b)` is fixed only up to `p + r J`.
@@ -98,5 +100,30 @@ theorem reflection_intertwiner (a b c d : R) (hab : a * a + b * b = 1)
 theorem hodgeJ_intertwines_opposite (c d : R) :
     comp hodgeJ (reflection c d) = comp (reflection (-c) (-d)) hodgeJ := by
   ext <;> simp only [comp, hodgeJ, reflection] <;> ring
+
+/-- **Bridge 1 no-go on the multiplicity plane (`qou-cfkj`).** Isometries of Bring act on
+`M` only through `{1, σ}` (holomorphic ones trivially, by Schur; antiholomorphic ones as `σ`).
+Neither is orientation-odd (`σ X σ = -X`), so the up/down flip of the premise is not the image
+of an isometry acting through `H¹`. -/
+theorem isometry_images_not_orientation_odd {F : Type*} [CommRing F] [LinearOrder F]
+    [IsStrictOrderedRing F] (a b : F) (hab : a * a + b * b = 1) :
+    comp (reflection a b) (comp (scalar 1) (reflection a b)) ≠ neg (scalar 1) ∧
+    comp (reflection a b) (comp (reflection a b) (reflection a b)) ≠ neg (reflection a b) := by
+  constructor
+  · intro h
+    have h1 := congrArg PlaneEndo.e11 h
+    simp only [comp, scalar, reflection, neg] at h1
+    nlinarith
+  · intro h
+    have h1 := congrArg PlaneEndo.e11 h
+    have h2 := congrArg PlaneEndo.e12 h
+    simp only [comp, reflection, neg] at h1 h2
+    have ha' : a * (a * a + b * b) = -a := by linear_combination h1
+    have hb' : b * (a * a + b * b) = -b := by linear_combination h2
+    rw [hab] at ha' hb'
+    have ha : a = 0 := by linarith
+    have hb : b = 0 := by linarith
+    rw [ha, hb] at hab
+    norm_num at hab
 
 end QOU.StandardModel.BringMultiplicityPlane
