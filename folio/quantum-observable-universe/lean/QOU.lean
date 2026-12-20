@@ -4193,6 +4193,17 @@ import QOU.Transcendental.MassTheory.LogEnergyUniqueness
 import QOU.Transcendental.MassTheory.LogEnergyUniqueness.EnergyEqMulLog
 import QOU.Transcendental.MassTheory.LogEnergyUniqueness.EqMulLogOfMulAdd
 import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal.SlotFLeSelf
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal.TowerMassSummable
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal.TowerMassNonneg
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal.TowerMassLe
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal.SlotFSummable
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal.SlotFMono
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal.TowerMassDVacuum
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal.TowerMassDBounds
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal.TowerMassSEqNegD
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal.TowerMassSVacuum
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal.TowerMassSBounds
 import QOU.Transcendental.MassTheory.MTower.ColourTailBoundReal
 import QOU.Transcendental.MassTheory.MTower.ContactSpectralFunctionalReal
 import QOU.Transcendental.MassTheory.MTower.FaceTermsReal
