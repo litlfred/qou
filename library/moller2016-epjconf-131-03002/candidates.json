@@ -1,0 +1,24 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "moller2016-epjconf-131-03002",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "6d861bdb855136cbdc812e93ecbf922d4aa318032cc9a4701f5fe1f694a45f61",
+  "file": "moller2016-epjconf-131-03002.pdf"
+ },
+ "provenance": {
+  "title": "The limits of the nuclear chart set by fission and alpha decay",
+  "authors": "The limits of the nuclear chart set by fission and",
+  "arxiv": null,
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

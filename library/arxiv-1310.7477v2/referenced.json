@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Non-commutative integration, zeta functions and the Haar state for SU_q(2)",
+    "version": "v2",
+    "document_number": "arXiv:1310.7477v2",
+    "date": "2014",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-1310.7477v2.pdf",
+    "sha256": "0122d09362a427f882665b652102d51df100ff545a5accc68ab346d3afaf745d",
+    "bytes": 268636,
+    "mtime": "2026-12-19T03:28:25Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/1310.7477"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Text withheld: arXiv non-exclusive distribution licence (arxiv.org/licenses/nonexclusive-distrib/1.0/, read 2026-12-19), so fair use only under the owner's light-ingest ruling (2026-12-04, 'Light ingest unless a particular result then snapshot'). The KG holds identity, outline and short paraphrased statements of the results the folio cites, each linked back to the source."
+  }
+}
