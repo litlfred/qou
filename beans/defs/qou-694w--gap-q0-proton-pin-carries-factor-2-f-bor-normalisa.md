@@ -2,13 +2,13 @@
 # qou-694w
 $schema: bean/1.0.0
 title: 'GAP: q0 proton pin carries factor 2, F_Bor normalisation and fitted -12'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - fitted-input
 created_at: 2026-12-04T07:53:55Z
-updated_at: 2026-12-20T11:04:31Z
+updated_at: 2026-12-20T11:35:49Z
 parent: qou-myts
 ---
 
@@ -44,3 +44,6 @@ Owner relay 2026-12-20 10:49Z "drain work item backlog ... no idle". Narrowing t
 - [3]_q!/q³: named reading as the colour-singlet (monic sl₃ antisymmetriser) closure, Lean ProtonNormaliserColourClosure.lean (PR #14723, merged); the 2026-12-19 symmetrising-trace angle is negative (above).
 - −12: six preregistered weight-0 routes negative (1-loop PR #14723; charts, cone, 4₁ Habiro, S₂, S₃ PR #14842, ready); second functional with 12 Selected landed 2026-12-18 (prop:proton-identity-second-mass-functional); weight-argument remark PR #16084 (draft).
 Remaining open: a derivation of the integer 12 (and of the residual w = +4.4776e-4 m_e). Proposed after #14842/#16084 merge: close the 2 and q⁻³ parts as named readings, keep this bean for the 12 only.
+
+## 2026-12-20 11:34Z update
+PR #14842 (six negative probes) and PR #16084 (rem:proton-twelve-weight-zero-search) merged. The 2 and q⁻³ parts are named readings with Lean on main; this work item stays open for a derivation of the integer 12 only. Claim released.
