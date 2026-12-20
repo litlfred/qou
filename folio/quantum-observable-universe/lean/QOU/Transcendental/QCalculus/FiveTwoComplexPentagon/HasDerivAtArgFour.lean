@@ -2,7 +2,7 @@ import QOU.Core.FiveTwoSaddleCubic
 import QOU.Nuclear.FiveTwoSaddleRoots
 import QOU.Transcendental.QCalculus.ComplexRogersDilog
 import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule
-import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm
+import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm.ExtendedSum
 
 /-!
 # `FiveTwoComplexPentagon`, step 1 of 43: `hasDerivAt_argFour`
