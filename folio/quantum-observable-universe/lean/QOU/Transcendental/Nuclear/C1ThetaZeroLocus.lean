@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Meromorphic.Order
 import QOU.Transcendental.Nuclear.C1ConnectionPoles
+import QOU.Transcendental.Nuclear.C1ConnectionPoles.ArgumentPrincipleAnnulusFinset
 
 /-!
 # The converse q-theta zero locus
