@@ -2399,6 +2399,7 @@ import QOU.Nuclear.NormalFormLengthInvariants
 import QOU.Nuclear.NucleonContactGeometry
 import QOU.Nuclear.NucleonEMMagneticSign
 import QOU.Nuclear.NucleonEMSharedCell
+import QOU.Nuclear.NucleonChargeSumsSectorOnly
 import QOU.Nuclear.NPSelfPairingForced
 import QOU.Nuclear.NPBoundElectronVacuumRing
 import QOU.Nuclear.NPBoundElectronMarkovRatios
@@ -2574,10 +2575,8 @@ import QOU.Nuclear.UndeclaredChoicesD2cu
 import QOU.Nuclear.UnifiedHamiltonianDifferenceLaws
 import QOU.Nuclear.UnifiedTopologicalAtlasWeld
 import QOU.Nuclear.UniversalScaleMinimax
-import QOU.Nuclear.SpinIsospinEdgeChannelSplit
 import QOU.Nuclear.WignerCoefficientFromChannelSplit
 import QOU.Nuclear.QHaarChannelSplit
-import QOU.Nuclear.PauliKineticSymmetryShape
 import QOU.Nuclear.UqSU4CasimirContentIdentity
 import QOU.Nuclear.UqSU4CasimirFromFullTwist
 import QOU.Nuclear.UqSU4CasimirOfYoungShape
@@ -2587,7 +2586,6 @@ import QOU.Nuclear.WeakAmplitudeWeightTrace
 import QOU.Nuclear.WeakVertexTwoTerm
 import QOU.Nuclear.WeightShiftZeroTrace
 import QOU.Nuclear.WeightSpaceWordIsospin
-import QOU.Nuclear.WignerCoefficientFromChannelSplit
 import QOU.Nuclear.WignerContentOrdering
 import QOU.Nuclear.WindingLatticeNormForm
 import QOU.Nuclear.WritheNormalisation
