@@ -3341,80 +3341,26 @@
    "type": 6,
    "literal": 3
   },
-  "lean/QOU/Transcendental/FluidDynamics/GeometricDepletion.lean": {
-   "type": 1
-  },
   "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3.lean": {
    "type": 1
   },
   "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/AdjugateJacInvFun.lean": {
-   "type": 6
-  },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/CompInv.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/ContDiffPullPot.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/CurlEqClassical.lean": {
-   "type": 1
+   "type": 5
   },
   "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/CurlPullCov.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/CurlPullPot.lean": {
    "type": 1
   },
   "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/DFormEqCurlDotCross.lean": {
    "type": 1
   },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/DFormOfDifferentiableAt.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/DFormPullCov.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/DetJac.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/DifferentiableInvFun.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/DifferentiableToFun.lean": {
-   "type": 1
-  },
   "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/DotMulVecCrossMulVec.lean": {
    "type": 2
-  },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/EqSumE.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/FderivDotApply.lean": {
-   "type": 1
   },
   "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/FderivEqJacMulVec.lean": {
    "type": 2
   },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/HasCompactSupportPushVF.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/HelicityPushVFPullPot.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/InvComp.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/JacMulJac.lean": {
-   "type": 1
-  },
   "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/MulVecCrossMulVec.lean": {
    "type": 2
-  },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/PullCovDot.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/PushVFDotPullPot.lean": {
-   "type": 1
   },
   "lean/QOU/Transcendental/FluidDynamics/q_ns_dec_refinement.lean": {
    "type": 1
