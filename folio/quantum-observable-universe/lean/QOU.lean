@@ -1367,6 +1367,7 @@ import QOU.Core.TarskiSignUnbounded
 import QOU.Core.TauComplexity
 import QOU.Core.TetHolonomy
 import QOU.Core.TetTileGroup
+import QOU.Core.OrderedRingConvexity
 import QOU.Core.ThetaStep
 import QOU.Core.TowerDissipativeReadings
 import QOU.Core.TowerHeightAttack
