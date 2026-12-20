@@ -37,7 +37,9 @@ conflate a geometric fact with a bookkeeping sign.
 GATES (fail loudly, no fitting):
   * linearity self-check: `Σ_λ Δ²_λ` must equal the total `Δ²g` computed the old way;
   * factorisation self-check: `y_λ·Δ²|χ|_λ` must reproduce `Δ²_λ` blockwise;
-  * baseline: `c₃ = −E₀·Δ²g` must reproduce #4404's committed −1.769 (T), −1.405 (³He).
+  * baseline: `c₃ = −E₀·Δ²g` must reproduce the #4404 adjacent-pair c₃ in convention D
+    (T −0.3080, ³He −0.2913 MeV; _c3_baseline_4404). #4404's committed −1.769 / −1.405
+    were convention C and are kept as history.
 
 No Δ_λ, no μ₃ fitted, nothing wired: this measures signs and reports them either way.
 
@@ -63,6 +65,9 @@ from q_parameter import Q_MP as Q0  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+from _c3_baseline_4404 import expect_d as _expect_d, TOL as BASE_TOL  # noqa: E402
+
+EXPECT_D = _expect_d()
 
 set_compute_dps()  # repo COMPUTE_DPS (was a hard 30, below the output precision)
 q0 = mp.mpf(str(Q0))
@@ -112,7 +117,7 @@ def main() -> int:
     print(f" Wedderburn weights at n=9: {len(_Y9)} blocks, {n_neg_y} with y_λ < 0"
           f"  → the spectrum {_wnn} weight-non-negative")
 
-    expect_c3 = {"T": mp.mpf("-1.769"), "3He": mp.mpf("-1.405")}
+    expect_c3 = EXPECT_D  # #4404 adjacent pair, convention D (_c3_baseline_4404)
     results, all_gates = {}, True
     tally_all = {}
 
@@ -153,7 +158,7 @@ def main() -> int:
 
         # ---- GATE 2: baseline c₃ reproduces #4404 ----
         c3 = -E0 * d2_total
-        base_ok = abs(c3 - expect_c3[name]) < mp.mpf("0.01")
+        base_ok = abs(c3 - expect_c3[name]) < BASE_TOL
         all_gates = all_gates and lin_ok and base_ok and fact_ok
 
         tally = {}
@@ -270,8 +275,8 @@ def main() -> int:
         "block is submodular iff its joint damping falls below the Fréchet–Hoeffding lower "
         "bound r_a+r_b−1; the per-block Δ²|χ|_λ sign is therefore exactly the per-block "
         "Fréchet test on the geometry. Gated on (i) linearity Σ_λΔ²_λ = Δ²g, (ii) the "
-        "factorisation Δ²_λ = y_λ·Δ²|χ|_λ, and (iii) the #4404 baseline c₃ = −1.769 (T) / "
-        "−1.405 (³He). No fit, nothing wired."
+        "factorisation Δ²_λ = y_λ·Δ²|χ|_λ, and (iii) the #4404 baseline c₃ in convention D "
+        "(T −0.3080, ³He −0.2913 MeV). No fit, nothing wired."
     )
     w.save()
 

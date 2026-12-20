@@ -56,7 +56,7 @@ def derived_mp_mev(qv: mpf, me_mev: mpf, dps: int = 80) -> mpf:
 def solve_ew_nv(qv: mpf, dps: int = 80) -> mpf:
     """Unique root of Bring-Schwinger EW cubic in (0, 2 / T_EW) (ElectroweakVevFixedPointDecomposition)."""
     qi = mpf(1) / qv
-    hbar_sq = (mpf(1) - qi) ** 2
+    hbar_sq = (qv - qi) ** 2  # Form-B cubic coefficient h^2, h = q - 1/q (owner cards 2026-12-18/19); name kept for the call below
     q2 = q_int_at(2, q=qv, dps=dps)
     q4 = q_int_at(4, q=qv, dps=dps)
     q6 = q_int_at(6, q=qv, dps=dps)
@@ -72,7 +72,7 @@ def solve_ew_nv(qv: mpf, dps: int = 80) -> mpf:
 def solve_alpha_em(qv: mpf, dps: int = 80) -> mpf:
     """Bring-Schwinger EM fixed point (AlphaEmT35Linchpin / BringSchwingerNormalizationDerivation)."""
     qi = mpf(1) / qv
-    hbar_sq = (mpf(1) - qi) ** 2
+    hbar_sq = (qv - qi) ** 2  # Form-B cubic coefficient h^2, h = q - 1/q (owner cards 2026-12-18/19); name kept for the call below
     q2 = q_int_at(2, q=qv, dps=dps)
     q9 = q_int_at(9, q=qv, dps=dps)
     q10 = q_int_at(10, q=qv, dps=dps)

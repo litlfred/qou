@@ -11,10 +11,10 @@ import sys as _sx; from pathlib import Path as _Px  # noqa: E401
 _sx.path.insert(0, str(_Px(__file__).resolve().parents[2]))
 from exact_algebraic import schwinger_branch  # certified cut of the perturbative branch (qou-sdx8)
 from qou_substrate.precision import set_compute_dps  # noqa: E402
-from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
+from qou_substrate.constants import Q_MP  # noqa: E402
 
 set_compute_dps(50)
-q = mpf(Q_50_DIGIT_STR)   # proton pin (Carl, Nov 28)
+q = Q_MP   # proton pin (Carl, Nov 28)
 CODATA = mpf("137.035999177")           # comparison only
 
 s2 = q + 1 / q
