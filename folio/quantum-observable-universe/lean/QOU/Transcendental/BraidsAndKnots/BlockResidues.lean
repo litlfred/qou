@@ -3,6 +3,7 @@ import QOU.BraidsAndKnots.BlockResiduesAlgebra
 import QOU.Transcendental.BraidsAndKnots.KZShiftPhi
 import QOU.Transcendental.BraidsAndKnots.GLnKZ
 import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral
+import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral.HexagonRearranged
 
 /-!
 # Block KZ residues on `V^{⊗N}` and the pentagon for every four-block partition

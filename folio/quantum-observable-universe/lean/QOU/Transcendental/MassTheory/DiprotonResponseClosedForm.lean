@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.DiprotonSecondOrder
+import QOU.Transcendental.MassTheory.DiprotonSecondOrder.BoundOnQInterval
 import QOU.Core.DiprotonResponseClosedForm
 
 /-!

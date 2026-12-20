@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze.TendstoLogKashaevVol
 
 /-
   Vol(4₁) AS A CUT, ONE LEVEL AT A TIME — the explicit per-level error band of
