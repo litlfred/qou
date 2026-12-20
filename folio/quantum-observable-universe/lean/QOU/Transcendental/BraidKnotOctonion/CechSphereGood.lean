@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.CechSphereFine
+import QOU.Transcendental.BraidKnotOctonion.CechSphereFine.ExistsFine
 import QOU.Transcendental.BraidKnotOctonion.CechSphereComparison
 
 /-!
