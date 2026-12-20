@@ -23,3 +23,4 @@ Front matter carried `id: qou-ar1m`, which beans does not read, in place of the 
 ## 2026-12-20 (thread "Explore q phase transitions for BAO and little red dots")
 - Part 3 done in PR #16100 (issue #16099): the lqg-adm table row now reads Big Bang = q→∞, heat death = q→1⁺, per the owner ruling of 2026-11-28. No other paper block carries the inverted reading on main.
 - Parts 1–2 (boundary-flux theorem, aeon-jet glide) still open.
+- Part 1 done on branch `claude/causal-cone-boundary-flux-2026-12-20`: `QOU/FluidDynamics/CausalConeBoundaryFlux.lean` (`interior_flux_eq_zero`, `net_flux_eq_boundary_flux`, `net_qpGrad_flux_eq_boundary_flux`), CommRing, symmetric κ, no division by 2. Compiles, standard axioms, strangler clean. Math PR waits on an owner card.
