@@ -1202,7 +1202,7 @@
    "literal": 8
   },
   "lean/QOU/BraidsAndKnots/AppliedDeuteronRealSDP.lean": {
-   "type": 3
+   "type": 2
   },
   "lean/QOU/BraidsAndKnots/BlockResiduesAlgebra.lean": {
    "type": 13
@@ -1308,7 +1308,7 @@
    "literal": 3
   },
   "lean/QOU/BraidsAndKnots/HeckeS3BringBridge.lean": {
-   "type": 2,
+   "type": 1,
    "literal": 5
   },
   "lean/QOU/BraidsAndKnots/HeckeWeightSpaceSymmetry.lean": {
@@ -1320,7 +1320,7 @@
    "literal": 44
   },
   "lean/QOU/BraidsAndKnots/IsospinMurphyOctet.lean": {
-   "type": 3
+   "type": 2
   },
   "lean/QOU/BraidsAndKnots/IsospinMurphyOctetThreeStrand.lean": {
    "type": 24,
@@ -2056,7 +2056,7 @@
    "type": 25
   },
   "lean/QOU/EightfoldWay/NeutralLeptonFixesCharges.lean": {
-   "type": 3
+   "type": 2
   },
   "lean/QOU/EightfoldWay/PtolemyTwist.lean": {
    "type": 1
@@ -2870,7 +2870,7 @@
    "literal": 2
   },
   "lean/QOU/Nuclear/StrandPairCapHalfBudget.lean": {
-   "type": 2
+   "type": 1
   },
   "lean/QOU/Nuclear/SweedlerChargedCurrentBridge.lean": {
    "type": 21,
@@ -2966,7 +2966,7 @@
    "literal": 2
   },
   "lean/QOU/Observations/InhomogeneousLeptonLoopResolvent.lean": {
-   "type": 3
+   "type": 2
   },
   "lean/QOU/Observations/KnotConvolutionOperator.lean": {
    "type": 6
@@ -3085,7 +3085,7 @@
    "literal": 2
   },
   "lean/QOU/StandardModel/ElectronWordTrace.lean": {
-   "type": 2
+   "type": 1
   },
   "lean/QOU/StandardModel/HeckeH3Model.lean": {
    "type": 5
@@ -3147,7 +3147,7 @@
    "type": 6
   },
   "lean/QOU/StandardModel/PhotonElectronTrace.lean": {
-   "type": 3
+   "type": 2
   },
   "lean/QOU/StandardModel/PhotonWeightsForced.lean": {
    "type": 5
@@ -3369,7 +3369,7 @@
    "type": 11
   },
   "lean/QOU/Transcendental/HeckeTemperleyLieb/HoefsmitV21CosSymmetrizationReal.lean": {
-   "type": 2
+   "type": 1
   },
   "lean/QOU/Transcendental/LiftingDescent/AnalyticChenKZODE.lean": {
    "type": 28
@@ -3662,7 +3662,7 @@
    "type": 1
   },
   "lean/QOU/Transcendental/Nuclear/C1ConnectionAlgebraicIdentities.lean": {
-   "type": 3
+   "type": 1
   },
   "lean/QOU/Transcendental/Nuclear/C1ConnectionAnalyticDischarge.lean": {
    "type": 19
