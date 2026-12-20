@@ -1,14 +1,13 @@
 ---
 # qou-okkz
-$schema: bean/1.0.0
 title: Consumer-side detector for deliberate convention-C control arms (qou-q0zk drain safety)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T14:10:58Z
-updated_at: 2026-12-15T12:33:20Z
+updated_at: 2026-12-20T18:36:54Z
 parent: qou-cdx1
 ---
 
@@ -242,3 +241,5 @@ Checked, stays open: its work is not a site count the audits close (a detector t
 - Hand verdicts on those 3 (the bean's open item): `qbeta_ladder_alpha_form_filter_probe.py` reads only q, alpha_required, Q_codata_MeV; `qbeta_n1_constant_two_anchor_filter_probe.py` reads only q, Q_codata_MeV; `muon_pin_three_values_probe.py` names the file in a report list and never opens it. alpha_required, h, u and Q_A are functions of q alone (`qbeta_ladder_required_phase_probe.py:82-92`, `qbeta_utils.substrate_ladder_quantities`), so none depends on the convention. No convention-C control arm remains on main.
 
 Close when #16429 merges.
+
+## 2026-12-20: closed. PR #16429 merged into main.
