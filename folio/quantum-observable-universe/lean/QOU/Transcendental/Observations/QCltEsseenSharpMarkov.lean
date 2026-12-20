@@ -1,4 +1,4 @@
-import QOU.Transcendental.Observations.QCltEsseenSharp
+import QOU.Transcendental.Observations.QCltEsseenSharp.KolmogorovRateSharp
 import QOU.Transcendental.Observations.QCltEsseenMarkov
 
 /-!
