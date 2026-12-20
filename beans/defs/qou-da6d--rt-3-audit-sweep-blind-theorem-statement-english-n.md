@@ -110,3 +110,5 @@ Claimed by thread "Plan the paper's illustrations" (prose lane), branch claude/r
 - 2026-12-20 pass 15 done: 20 blocks (offset 270), cumulative 307/849. Lean G14 A3 T1 W2. PR #16119 (issue #16118). Verified: P13 gram-matrix-h3-symbolic names the radical q-antisymmetriser vs pass-14 P18 "braid-symmetric"; P03 cycle -q^-2 needs non-symmetric q-integers; P17 connections lack inhomogeneous term. Next: pass 16 from offset 290 (18 fresh left in the offset-270 draw).
 
 - 2026-12-20 pass 16 (illustrations thread): offset 290, 18 blocks, cumulative 325/849. Lean G14 A0 T1 W3. Verified: P03/P15 Φ₁ log tension (τ_arch(Vol_q)=ln|Vol_q0| vs CAL uses Vol(4₁)); P07 truncation bound fails at d=1,k=-2; P13 2α dumb-bell has no contact edge. Doc PR #16584. Next: pass 17 from a fresh draw at offset 310.
+
+- 2026-12-20 pass 17 (illustrations thread): offset 310, 20 blocks, cumulative 345/849. Lean G14 A2 T1 W3. Verified: P06 Burau trace typo (1-t-1/t, not 2-t-1/t; conclusion right); P15 "not the pipeline trace" contradicted (same z on H3); P09 Brunnian proof lacks non-triviality. Doc PR #16596. Next: pass 18 from offset 334.
