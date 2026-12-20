@@ -300,3 +300,17 @@ replaces them. The one helper the certified scripts used, `exponent(R)` (a basis
 for any a > 0), now lives in `certified_exponent.py`. Their witness JSON stays here as
 comparison data only: `certify_c3.py` and `certify_c54.py` check that the old exploratory
 values fall inside the certified intervals.
+
+## Outside the C3 window: what a proof of H_cut needs (2026-12-20)
+
+The lower bounds use H_w ≥ c_min(−d²/dR²) + M′ on the whole half-line, so switching the corrections on outside [3/5, 61/10] needs two facts there:
+
+1. **Potential corrections.** ΔU = E_ad + E_MV + E_D ≥ −δ, with M′ ≤ U~ − δ. E_ad ≥ 0 and E_D ≥ 0. For E_MV = −(α²/2)⟨(E−V)²⟩, the following bounds are proved for every R:
+   - sT + V ≥ −2/s (each Coulomb centre with half of sT is a hydrogen problem), and E_el ≤ −1/2, so T ≤ 7 at s = 1/2.
+   - Hardy gives ⟨r_K⁻²⟩ ≤ 8T, so ⟨V²⟩ ≤ 224.
+   - E⟨V⟩ > 0, so ⟨(E−V)²⟩ ≤ E² + ⟨V²⟩ ≤ 228.
+
+   Together these give E_MV ≥ −114α² ≈ −6.07 × 10⁻³ E_h. The margin U~ − M is 0.405 E_h below R = 0.4 and 0.0268 E_h on the C2 envelope cells outside the window, so δ = 6.07 × 10⁻³ fits for R ≤ 29. Beyond R = 29 the margin E_el,lo(29) − (c + D) is only 8.6 × 10⁻⁵ E_h. This would need ⟨(E−V)²⟩ ≤ 3.2 uniformly for R ≥ 29, against the hydrogen value 1.25. The crude chain above loses a factor of about 180.
+2. **Mass correction.** c(R) ≥ c_min, that is W_∥(R) ≤ μ²(1/(2μ) − c_min). Inside the window W_∥ is at most about 0.083, at R = 0.6. As R → ∞, W_∥ tends to the atomic value (reduced mass M/2 → M(M+1)/(2M+1)), which exceeds it. So c_min must be lowered by a proved global bound on W_∥, and the Kato–Temple gap re-checked. No such global bound is in hand.
+
+Item 2, and item 1 for R > 29, are research steps. Until they are done, H_cut stays a named hypothesis outside every proof.
