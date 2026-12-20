@@ -114,3 +114,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math. Verdict: open; math (derivation, Lean or physics model), on a theme card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-20 re-measure on main d50adb012f (thread "Drain the stability backlog chores")
+- Defect 1 settled: the block is now conj:magic-numbers-from-q, and its scope states the parity result and that the magic numbers are not maxima.
+- Defect 2 settled: the K = 10 values were reproduced from the retired producer (fsh-guts/deprecated/computations/shell_closure_compute.py --kmax 10) and are recorded in computations/probes/delta2phi_semf_pairing_probe.py (Z = 8 gives 33.2497).
+- Defect 3 open: lean/QOU/MassTheory/MagicNumbersFromQ.lean still defines Phi_signal as a three-entry table that ignores q, and stores the second-difference values as if they were Phi. No other Lean file uses its theorems (two docstring mentions in LaurentWalkCompute.lean). Owner card P posted in this thread: state the conjecture in Lean and move the table to fsh-guts (recommended), relabel it, or leave it. Narrowed to Defect 3 pending that card.

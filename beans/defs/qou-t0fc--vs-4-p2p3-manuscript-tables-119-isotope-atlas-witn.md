@@ -40,3 +40,6 @@ Correction: 2/443 table-data files use Liquid (not 3; wired ones are recomputed-
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: content/exposition (owner-scoped). Verdict: open; content-wide reorg or QA drain under its own owner card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-20 re-check (thread "Drain the stability backlog chores")
+The blocker named last (#8526, the coordinator work plan) is closed (2026-11-27). The work is a content-wide wiring of table-data blocks to witnesses and changes paper content, so it needs its own owner card under the ask-before-changing rule. Not claimed here; the stale-scriptHash half overlaps qou-w3dm (1,147 self-stale on main today).

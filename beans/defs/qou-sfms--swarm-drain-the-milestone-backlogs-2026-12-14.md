@@ -310,3 +310,6 @@ Lane: witness/producer/precision. PR #16082 (precision cap fix) with the steward
 
 ## 2026-12-20 12:10Z batch D log
 qou-qrsp completed (sweep re-run: 0 of 55 producers re-pad). qou-9f1c re-checked: #7589 closed; #8010, #9104 drained elsewhere. PR #16092 (w3dm) and #16082 with the steward. Next: pz4m (math card), sv7h, t0fc, h0v1.
+
+## 2026-12-20 12:40Z batch D log
+Lane pass done: pz4m narrowed to its Lean defect (owner card P in this thread); sv7h, t0fc, h0v1 re-checked and noted (sv7h blocker done, research left; t0fc needs its own content card; h0v1 has 9 stale open PRs). Next: the rest of the lane list.

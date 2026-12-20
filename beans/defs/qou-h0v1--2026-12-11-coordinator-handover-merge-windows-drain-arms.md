@@ -364,3 +364,6 @@ Gaps are taken from thread titles only; "Live" means started per the coordinator
 ## Filed 2026-12-15
 
 Filed under milestone qou-swrm (Swarm management (a coordinator handover record)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
+
+## 2026-12-20 re-check (thread "Drain the stability backlog chores")
+Of the 25 PRs this handover lists under "Open, ready" and "Open drafts", 16 are merged and 9 are still open, untouched since 2026-12-11 to 12-16: #13378, #13382, #13401, #13416, #13422, #13423, #13424, #13425, #13426. Swarm upkeep moved to qou-sfms. Close this record once those 9 are merged or closed.
