@@ -2,13 +2,13 @@
 # gpwr
 $schema: bean/1.0.0
 title: Regenerate GP-derived exploratory witnesses after the qou-b2ie GP fix (needs pyhecke_native wheel; canonical chain confirmed clean)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-18T01:30:00Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-20T12:50:00Z
 parent: qou-5vkl
 ---
 
@@ -60,3 +60,6 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+## 2026-12-20 claimed (thread "Drain the stability backlog chores")
+pyhecke_native is built in this container (chi_gp_trivial_rep_consistent present). Re-running the pre-fix GP witnesses.
