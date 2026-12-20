@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.27",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "[F16] C. Furey, Standard model physics from an algebra? arXiv:1611.09182 [hep-th]. [F18] C. Furey, SU(3)c × SU(2)L × U(1)Y (×U(1)X) as a symmetry of the division algebra ladder operators, Eur. Phys. J. C78 (2018) 375, 12 pages; arXiv:1806.00612 [hep-th].",
+  "issued": {
+    "date-parts": [
+      [
+        1806
+      ]
+    ]
+  }
+}

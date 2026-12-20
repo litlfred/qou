@@ -1,0 +1,206 @@
+{
+ "$schema": "translation-roundtrip-payloads/v0",
+ "locale": "es",
+ "official": false,
+ "note": "Refresh 2026-12-16 (Section 0.4 Solomon-link worked miniature: sec:introduction-worked-miniature + prose:intro-worked-miniature, 9 segments). Agent translations back-translated blind by a separate agent session (session_686bc1db21da4a978841ca0f0b6aa2f1, TOOLS_USED: send_message only, 0 repo files read, zero English msgids) and adjudicated against the English source. Unreviewed by a person.",
+ "payloads": [
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.ts",
+   "line": 1,
+   "segment": "S01",
+   "locale": "es",
+   "backTranslation": "A worked miniature example: Solomon's link from braid word to number",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, calibration labels (CAL-1, CAL-2, CAL-3), cap/cup evaluation-coevaluation glosses, Markov stabilisation invariance between W^+/- (B_2) and mu^- (B_3), local-patch q(x) > 1 framing, 12-digit q_0 evaluations, :refterm tags, and <a0> links survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "line": 1,
+   "segment": "S02",
+   "locale": "es",
+   "backTranslation": "Here is the entire calculation pipeline on the simplest particle braid outside the calibration sector. The two-crossing Hopf link ($\\sigma_1^2$) fixes two of the three calibration inputs: the electron $e^-$ (CAL-1) and the charged pion $\\pi^\\pm$ (CAL-3), alongside the proton-electron mass ratio $m_{\\mathfrak{p}}/m_e$ (CAL-2). Stepping up one even rung to four positive crossings yields a braid whose particles—the $W^\\pm$ boson on two strands and the muon $\\mu^-$ on three—use no calibration input. Every step except the last is exact algebra in $\\mathbb{Q}(q)$, and a measured number enters only at the end.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, calibration labels (CAL-1, CAL-2, CAL-3), cap/cup evaluation-coevaluation glosses, Markov stabilisation invariance between W^+/- (B_2) and mu^- (B_3), local-patch q(x) > 1 framing, 12-digit q_0 evaluations, :refterm tags, and <a0> links survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "line": 3,
+   "segment": "S03",
+   "locale": "es",
+   "backTranslation": "1. A braid word and its closure by caps and cups. Take two vertical strands and cross them four times in the same sense to form the open braid $\\beta = \\sigma_1^4$ in the two-strand braid group $B_2$. Two bottom cups (coevaluation, creating strand-and-return pairs) and two top caps (evaluation, closing each pair) join each strand to a parallel return arc. That closure turns $\\beta$ into two doubly linked loops: the positive Solomon link $\\widehat{\\beta} = T(2,4)$ ($4^2_1$). In the model's particle dictionary, $\\sigma_1^4 \\in B_2$ is the $W^\\pm$ boson, and adding a negative crossing on a third strand ($\\sigma_1^4\\sigma_2^{-1} \\in B_3$) gives the muon $\\mu^-$.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, calibration labels (CAL-1, CAL-2, CAL-3), cap/cup evaluation-coevaluation glosses, Markov stabilisation invariance between W^+/- (B_2) and mu^- (B_3), local-patch q(x) > 1 framing, 12-digit q_0 evaluations, :refterm tags, and <a0> links survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "line": 67,
+   "segment": "S04",
+   "locale": "es",
+   "backTranslation": "Figure. The four-crossing open braid $\\beta = \\sigma_1^4 \\in B_2$ (left) and its closure into Solomon's link $\\widehat{\\beta} = T(2,4)$ (right) via bottom cups and top caps. At each crossing, the strand going from left to right passes over.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, calibration labels (CAL-1, CAL-2, CAL-3), cap/cup evaluation-coevaluation glosses, Markov stabilisation invariance between W^+/- (B_2) and mu^- (B_3), local-patch q(x) > 1 framing, 12-digit q_0 evaluations, :refterm tags, and <a0> links survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "line": 69,
+   "segment": "S05",
+   "locale": "es",
+   "backTranslation": "2. An element of the Hecke algebra. In the :refterm[Hecke algebra]{#hecke-algebra} (braids with one quadratic relation per crossing), each generator satisfies $\\sigma_1^2 = h\\,\\sigma_1 + 1$ with $h = q - q^{-1}$. Squaring once reduces four crossings to a linear combination of one crossing and the empty braid: $\\sigma_1^4 = (h\\sigma_1 + 1)^2 = h^2(h\\sigma_1 + 1) + 2h\\sigma_1 + 1 = (h^3 + 2h)\\sigma_1 + (h^2 + 1)$.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, calibration labels (CAL-1, CAL-2, CAL-3), cap/cup evaluation-coevaluation glosses, Markov stabilisation invariance between W^+/- (B_2) and mu^- (B_3), local-patch q(x) > 1 framing, 12-digit q_0 evaluations, :refterm tags, and <a0> links survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "line": 71,
+   "segment": "S06",
+   "locale": "es",
+   "backTranslation": "3. A trace (closed-braid value) and link invariant in $\\mathbb{Q}(q)$. Under the <a0>Jones--Ocneanu Markov trace</a0> in Convention D (which linearly sends $1 \\mapsto 1$ and $\\sigma_1 \\mapsto z = q^3/(q^2+1)$), the algebraic value of $\\sigma_1^4$ is exact:",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, calibration labels (CAL-1, CAL-2, CAL-3), cap/cup evaluation-coevaluation glosses, Markov stabilisation invariance between W^+/- (B_2) and mu^- (B_3), local-patch q(x) > 1 framing, 12-digit q_0 evaluations, :refterm tags, and <a0> links survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "line": 79,
+   "segment": "S07",
+   "locale": "es",
+   "backTranslation": "Normalizing by the number of strands ($n = 2$) and the writhe (the signed crossing count, here $e = 4$) via $q^{-8}(q + q^{-1})$ yields the Jones link invariant of Solomon's link, $V(T(2,4)) = q^{-3} + q^{-7} - q^{-9} + q^{-11}$. By invariance under Markov stabilization, this link polynomial is identical for $\\sigma_1^4 \\in B_2$ ($W^\\pm$) and for $\\sigma_1^4\\sigma_2^{-1} \\in B_3$ ($\\mu^-$). At $q = 1$, one has $\\sigma_1^4 = 1$, $\\mathrm{tr}_M(\\sigma_1^4) = 1$, and the link value reduces to $2$ (two unlinked loops): $q \\neq 1$ is what enables the algebraic readout to detect the double linking.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, calibration labels (CAL-1, CAL-2, CAL-3), cap/cup evaluation-coevaluation glosses, Markov stabilisation invariance between W^+/- (B_2) and mu^- (B_3), local-patch q(x) > 1 framing, 12-digit q_0 evaluations, :refterm tags, and <a0> links survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "line": 81,
+   "segment": "S08",
+   "locale": "es",
+   "backTranslation": "4. A number in the local patch. The deformation $q(x) > 1$ varies locally across the different patches of the universe. In the local ambient patch, $q_0 \\approx 1.10997858$ is fixed solely by the proton-electron anchor (CAL-2, with zero input from $W^\\pm$ or $\\mu^-$). Substituting $q_0$ yields $\\mathrm{tr}_M(\\sigma_1^4) = 1.305481970122\\ldots$ and $V(T(2,4)) = 1.139315177823\\ldots$.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, calibration labels (CAL-1, CAL-2, CAL-3), cap/cup evaluation-coevaluation glosses, Markov stabilisation invariance between W^+/- (B_2) and mu^- (B_3), local-patch q(x) > 1 framing, 12-digit q_0 evaluations, :refterm tags, and <a0> links survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "line": 83,
+   "segment": "S09",
+   "locale": "es",
+   "backTranslation": "All results in the paper follow this four-step scheme with longer words and more strands. The algebra remains exact in $\\mathbb{Q}(q)$, and $q_0$ enters only at the final step.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, calibration labels (CAL-1, CAL-2, CAL-3), cap/cup evaluation-coevaluation glosses, Markov stabilisation invariance between W^+/- (B_2) and mu^- (B_3), local-patch q(x) > 1 framing, 12-digit q_0 evaluations, :refterm tags, and <a0> links survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  }
+ ]
+}

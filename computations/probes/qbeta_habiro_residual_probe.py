@@ -225,10 +225,11 @@ def main() -> int:
     # digits before it reached the witness, while every existing use of
     # the float below is unchanged (bean qou-p77d).
     qA_consistency_ppb_exact_mpf = abs(Q_A_live - Q_A) / Q_A * 1e9
-    qA_consistency_ppb = float(qA_consistency_ppb_exact_mpf)
+    qA_consistency_ppb = qA_consistency_ppb_exact_mpf
 
-    def rel_ppb(x: mp.mpf) -> float:
-        return float((x - Q_codata) / Q_codata * 1e9)
+    def rel_ppb(x: mp.mpf) -> mp.mpf:
+        # mpf end to end; the witness used to receive float64 here (bean qou-h9rd).
+        return (x - Q_codata) / Q_codata * 10**9
 
     resid_N0_ppb = rel_ppb(Q_A)
     resid_N1_ppb = rel_ppb(Q_N1)
@@ -241,20 +242,18 @@ def main() -> int:
 
     # --- decomposition -------------------------------------------------
     sigma_theory_ppb = abs(resid_N2_ppb)  # framework's own truncation residual
-    sigma_CAL_q0_ppb = float(abs(dlnQ_dlnq) * sig_q0_rel * 1e9)
-    sigma_CAL_me_ppb = float(sig_me_rel * 1e9)  # linear in m_e
+    sigma_CAL_q0_ppb = abs(dlnQ_dlnq) * sig_q0_rel * 10**9
+    sigma_CAL_me_ppb = sig_me_rel * 10**9  # linear in m_e
     # Exact mpf kept alongside the float: `float(...)` cut this to 17
     # digits before it reached the witness, while every existing use of
     # the float below is unchanged (bean qou-p77d).
     sigma_CAL_total_ppb_exact_mpf = mp.sqrt((abs(dlnQ_dlnq) * sig_q0_rel) ** 2 + sig_me_rel ** 2) * 1e9
-    sigma_CAL_total_ppb = float(
-        sigma_CAL_total_ppb_exact_mpf
-    )
-    sigma_exp_ppb = float(sig_exp_rel * 1e9)
-    target_100x_ppb = sigma_exp_ppb / 100.0
+    sigma_CAL_total_ppb = sigma_CAL_total_ppb_exact_mpf
+    sigma_exp_ppb = sig_exp_rel * 10**9
+    target_100x_ppb = sigma_exp_ppb / 100
 
     # --- 3. anchor-stability of the PRODUCTION (parameter-free) form ---
-    q0_shift_worstcase = float(abs(dlnQ_dlnq) * MU_P_Q0_SPLIT_PPB)  # ppb in Q_β
+    q0_shift_worstcase = abs(dlnQ_dlnq) * MU_P_Q0_SPLIT_PPB  # ppb in Q_β
 
     # ------------------------------------------------------------------
     print("=" * 72)
@@ -299,20 +298,20 @@ def main() -> int:
     wb.set_content_block("rem:beta-decay-energy-scale")
     wb.add_data("q0_anchor", anchor)
     wb.add_data("q0_50dps", str(q0))
-    wb.add_data("qA_witness_vs_live_consistency_ppb", qA_consistency_ppb)
-    wb.add_data("residual_N0_ppb", resid_N0_ppb)
-    wb.add_data("residual_N1_ppb", resid_N1_ppb)
-    wb.add_data("residual_N2_ppb_PRODUCTION", resid_N2_ppb)
+    wb.add_data("qA_witness_vs_live_consistency_ppb", fmt(qA_consistency_ppb))
+    wb.add_data("residual_N0_ppb", fmt(resid_N0_ppb))
+    wb.add_data("residual_N1_ppb", fmt(resid_N1_ppb))
+    wb.add_data("residual_N2_ppb_PRODUCTION", fmt(resid_N2_ppb))
     wb.add_data("dlnQ_beta_dlnq", str(dlnQ_dlnq))
-    wb.add_data("sigma_theory_ppb", sigma_theory_ppb)
-    wb.add_data("sigma_CAL_me_ppb", sigma_CAL_me_ppb)
-    wb.add_data("sigma_CAL_q0_ppb", sigma_CAL_q0_ppb)
-    wb.add_data("sigma_CAL_total_ppb", sigma_CAL_total_ppb)
-    wb.add_data("sigma_exp_target_ppb", sigma_exp_ppb)
-    wb.add_data("target_100x_ppb", target_100x_ppb)
-    wb.add_data("anchor_stability_q0_worstcase_shift_ppb", q0_shift_worstcase)
-    wb.add_data("c3_cross_anchor_swing_pct", float(C3_CROSS_ANCHOR_SWING_PCT))
-    wb.add_data("c3_dcdq", float(C3_DCDQ))
+    wb.add_data("sigma_theory_ppb", fmt(sigma_theory_ppb))
+    wb.add_data("sigma_CAL_me_ppb", fmt(sigma_CAL_me_ppb))
+    wb.add_data("sigma_CAL_q0_ppb", fmt(sigma_CAL_q0_ppb))
+    wb.add_data("sigma_CAL_total_ppb", fmt(sigma_CAL_total_ppb))
+    wb.add_data("sigma_exp_target_ppb", fmt(sigma_exp_ppb))
+    wb.add_data("target_100x_ppb", fmt(target_100x_ppb))
+    wb.add_data("anchor_stability_q0_worstcase_shift_ppb", fmt(q0_shift_worstcase))
+    wb.add_data("c3_cross_anchor_swing_pct", fmt(C3_CROSS_ANCHOR_SWING_PCT))
+    wb.add_data("c3_dcdq", fmt(C3_DCDQ))
     wb.add_data(
         "verdict",
         "The 1248 ppb is σ_theory (formula truncation), NOT σ_CAL "
@@ -339,7 +338,7 @@ def main() -> int:
         "sigma_theory_dominates_sigma_CAL",
         computed=fmt(sigma_CAL_total_ppb_exact_mpf),
         expected=0.0,
-        tolerance=sigma_theory_ppb,
+        tolerance=fmt(abs((Q_N2 - Q_codata) / Q_codata * 10**9)),  # = sigma_theory_ppb, carried as mpf (bean qou-hytc)
         source="σ_CAL << σ_theory (residual is framework's, not propagated)",
     )
     saved = wb.save()

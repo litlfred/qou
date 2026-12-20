@@ -13,7 +13,10 @@ set_option autoImplicit false
 
 Behind-the-boundary (`QOU/Transcendental/`) companion to `QOU.Nuclear.E0WeightCandidates`
 (bean `qou-dk7p`): proves the `q → 1⁺` real limits `cell_unit_limit` and `cell_weight_limit`
-and instantiates `t_sign_change_of_sq` at `Real.sqrt (247 / 100)` and `Real.sqrt (248 / 100)`.
+and proves the `q → 1⁺` real limits. The sign change of `T` between `q² = 2.47` and
+`q² = 2.48` is `t_sign_change_of_sq` (generic, any `q` with that square); at the real square
+roots it is `t_sign_change_of_sq (Real.sq_sqrt _) (Real.sq_sqrt _)`. The named copy
+`t_sign_change` is in the fsh-guts bin (per-theorem strangler, shard S1-nuclear).
 -/
 
 namespace QOU.QBeta.E0WeightCandidates
@@ -60,10 +63,5 @@ theorem cell_weight_limit :
     refine ((hc.tendsto 1).mul ?_).div ((continuous_pow 3).tendsto 1) (by norm_num)
     exact (Real.continuousAt_log one_ne_zero).tendsto
   simpa using this.mono_left nhdsWithin_le_nhds
-
-/-- `T > 0` at `q² = 2.47` and `T < 0` at `q² = 2.48`. -/
-theorem t_sign_change :
-    0 < Tpoly (Real.sqrt (247 / 100)) ∧ Tpoly (Real.sqrt (248 / 100)) < 0 :=
-  t_sign_change_of_sq (Real.sq_sqrt (by norm_num)) (Real.sq_sqrt (by norm_num))
 
 end QOU.QBeta.E0WeightCandidates

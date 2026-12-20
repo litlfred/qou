@@ -42,9 +42,10 @@ import sympy as sp  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
+from fivetwo_saddle_values import volume as _vol_5_2  # noqa: E402
 
-set_compute_dps()
-VOL52_OVER_PI = mp.mpf("2.82812208833") / mp.pi
+set_compute_dps(85)
+VOL52_OVER_PI = _vol_5_2() / mp.pi
 PI2_5 = mp.pi ** 2 / 5
 
 

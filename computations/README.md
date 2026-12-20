@@ -59,7 +59,7 @@ has 6 terms, all DERIVED:
 
 ## Joint-tower SDP (R1–R5)
 
-Per [`prop:atom-knot-mass-derivation`](../../folio/quantum-observable-universe/braids-and-knots/atom-knot-mass-derivation.md):
+Per [`prop:atom-word-mass-derivation`](../../folio/quantum-observable-universe/braids-and-knots/atom-knot-mass-derivation.md):
 
 | Script | Phase | Output |
 |---|---|---|
@@ -83,7 +83,7 @@ H_5+ blocked on Clarabel-rs algorithmic bug (PR #444 `R5_5_BUG_REPORT.md`).
 >   feed it, and `categorical_bypass`'s own docstring records that its formula
 >   does *not* reproduce those predictions.
 > - **The header edge above is one-way.** The witness declares
->   `consumed_by: "prop:atom-knot-mass-derivation"`, but all five blocks in that
+>   `consumed_by: "prop:atom-word-mass-derivation"`, but all five blocks in that
 >   proposition family cite `d_from_scratch.py` and different witnesses, and the
 >   proposition's own `computation` block is `status: "not_run"`. The
 >   declaration is producer-side only; nothing on the other end reads it.

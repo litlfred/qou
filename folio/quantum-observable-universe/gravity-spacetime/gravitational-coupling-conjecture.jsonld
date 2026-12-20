@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-action",
     "papers/quantum-observable-universe/blocks/def-q-yang-mills-levi",
-    "papers/quantum-observable-universe/blocks/prop-variational-equations",
+    "papers/quantum-observable-universe/blocks/conj-variational-einstein-yang-mills",
     "papers/quantum-observable-universe/blocks/def-gravitational-constant",
     "papers/quantum-observable-universe/blocks/prose-cr-structure-lorentzian-lift",
     "papers/quantum-observable-universe/blocks/rem-gravitational-coupling-routes"

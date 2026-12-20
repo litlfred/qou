@@ -1,6 +1,5 @@
-The identity $h_{\mathrm{corner}}(\rho_k) = 2k - 1$ makes the exponent of the
-[staircase EW-residual conjecture](#conj:staircase-ew-residual)
-*available*: the observed pairwise eigenvalue ratio
+The identity $h_{\mathrm{corner}}(\rho_k) = 2k - 1$ makes an exponent *available* for a staircase
+electroweak residual: the observed pairwise eigenvalue ratio
 $q^{1/h_{\mathrm{corner}}(\rho_k)}$ in the spectrum of
 $\beta_{\mathrm{EW}} \, \bowtie_K^{\mathrm{minimal}}$ on
 $V_{\rho_k}$ matches this corner hook as the inverse exponent.

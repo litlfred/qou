@@ -1021,7 +1021,7 @@ Do not regress either.
 
 The substrate modulus q₀ has **one** value but **two** documented pins
 (authoritative corpus:
-[`observations/three-calibration-discipline.md` §3](../../folio/quantum-observable-universe/observations/three-calibration-discipline.md),
+[`knots-particles-confinement/three-calibration-discipline.md` §3](../../folio/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.md),
 [`observations/epistemic-status-of-calibrations.md`](../../folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.md),
 [`mass-theory/rem-qstar-decay-sector-q0.md`](../../folio/quantum-observable-universe/mass-theory/rem-qstar-decay-sector-q0.md) — the decay-sector point `q*`, which is **conditional on (H1)** and is **NOT** an independent third determination; see registry §9f):
 

@@ -1,0 +1,3 @@
+Im S_2 values: {11*sqrt(3)/216}
+Re S_2 values: [-25/24, 1]
+Re differences in (1/24)Z: True

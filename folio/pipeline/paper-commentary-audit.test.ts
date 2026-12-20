@@ -40,6 +40,14 @@ describe("positives (found in chapters 1-2)", () => {
 });
 
 describe("negatives", () => {
+  it("a retraction map is mathematics, not corpus history (#14449)", () => {
+    expect(crit("with ascent $\\ell_n$ and retraction $r_n \\colon A_{n+1} \\to A_n$")).not.toContain("commentary-corpus-history");
+    expect(crit("ascent preserves units and retraction preserves counits")).not.toContain("commentary-corpus-history");
+    expect(crit("A retraction always splits off its section.")).not.toContain("commentary-corpus-history");
+    expect(crit("This claim needed a retraction.")).toContain("commentary-corpus-history");
+    expect(crit("the retraction of the claim followed")).toContain("commentary-corpus-history");
+  });
+
   it("a linked Lean declaration name is not a repo ref", () => {
     expect(crit("[`QOU.X.thm`](../lean/QOU/X/Thm.lean) proves the biconditional.")).toEqual([]);
   });

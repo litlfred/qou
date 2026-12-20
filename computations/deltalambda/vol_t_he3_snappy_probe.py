@@ -51,6 +51,13 @@ is unavailable the binding-link volumes fall back to the committed 50-dps consta
 in `computations/knot_volumes.py` (VOL_8_11_MPF, VOL_BORROMEAN_MPF).
 """
 from __future__ import annotations
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
@@ -242,7 +249,7 @@ def main() -> int:
     from qou_substrate.witness import WitnessBuilder as _WB
     _prov_payload = {
         "schema": "witness/v1",
-        "producer": "computations/deltalambda/vol_t_he3_snappy_probe.py",
+        "scriptFile": "computations/deltalambda/vol_t_he3_snappy_probe.py",
         "computation": "vol-t-he3-snappy",
         "description": (
             "Front-1 decision point: hyperbolic Vol(T), Vol(³He) of the actual "
@@ -294,7 +301,7 @@ def main() -> int:
     _prov_payload.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         _prov_payload, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(_prov_payload, indent=2) + "\n")
+    atomic_write_json(out, _prov_payload, indent=2, ensure_ascii=True)
     print(f"\nwitness -> {out.relative_to(REPO)}")
     return 0
 

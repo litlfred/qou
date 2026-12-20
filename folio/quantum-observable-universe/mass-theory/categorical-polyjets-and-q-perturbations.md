@@ -1,4 +1,4 @@
-## Differential-decimation categories and $q = 1 + \varepsilon$ perturbation jets
+**Differential-decimation categories and $q = 1 + \varepsilon$ perturbation jets**
 
 The Hahn–Exton $q$-Bessel summands of [the state-integral holomorphic-block residue identity](#thm:state-integral-residue-holomorphic-blocks) and the central-binomial kernel $B(X)$ of [the Huygens–Abel–Catalan period bridge](#thm:huygens-abel-catalan-period-bridge) sit on opposite sides of Eisenstein's algebraic power-series theorem: algebraic series have denominators controlled by a single integer multiplier $M^n$, whereas polylogarithmic, exponential, and Bessel series accumulate unbounded prime divisors across their coefficients \cite{kontsevich-zagier2001,zagier-dilogarithm}. Packaging formal power series into a Frobenius–Euler category over $R$ and lifting to the bi-graded ring $R[[\varepsilon]][[X]]$ at $q = 1 + \varepsilon$ captures both the prime-denominator obstructions and the semiclassical $\varepsilon$-expansions of $q$-Bessel and little $q$-Jacobi operators \cite{koelink-swarttouw-1994,askey1989qhermite}.
 
@@ -30,13 +30,13 @@ $$
   n(n + 1) \;+\; n(n + 1)\,\varepsilon \;+\; \frac{n(n + 1)(2n^2 + 2n - 1)}{6}\,\varepsilon^2 \;+\; O(\varepsilon^3).
 $$
 
-## Why $\varepsilon = 0$ transcendence lifts automatically to $q = 1 + \varepsilon$
+**Why $\varepsilon = 0$ transcendence lifts automatically to $q = 1 + \varepsilon$**
 
 Because $\mathbb{Q}[[\varepsilon]][[X]]$ is an integral domain, any hypothetical nonzero polynomial relation $\sum_{j=0}^d A_j(\varepsilon, X) F(\varepsilon, X)^j = 0$ with $A_j \in \mathbb{Q}[\varepsilon, X]$ can be divided by the highest common power $\varepsilon^r$ dividing every coefficient $A_j$. After stripping $\varepsilon^r$, at least one reduced coefficient $\widetilde{A}_{j_0}(0, X) \in \mathbb{Q}[X]$ is nonzero, and applying the ring homomorphism $\mathrm{ev}_{\varepsilon=0}$ projects the relation onto $\sum_{j=0}^d \widetilde{A}_j(0, X) F(0, X)^j = 0$ in $\mathbb{Q}[[X]]$. Thus formal transcendence of $\exp(X)$ immediately forces perturbative transcendence of the $q$-exponential $\exp_{1+\varepsilon}(X)$, and any classical Siegel $E$-function transcendence input for $J_\nu^{\mathrm{S}}(X)$ lifts without extra differential-Galois work to $\mathcal{J}_\nu(\varepsilon, X)$.
 
 For the little $q$-Jacobi Casimir eigenvalue $\lambda_n(q) = [n]_{q^{-2}}[n+1]_{q^2}$ on the quantum two-sphere \cite{koelink-swarttouw-1994}, setting $q = 1 + \varepsilon$ recovers the classical spherical Laplacian spectrum $n(n + 1)$ at $\varepsilon^0$, an identical linear shift $n(n + 1)\varepsilon$ from the asymmetric $q^{-2}$ versus $q^2$ conventions, and a quartic Casimir curvature $\frac{1}{6}n(n + 1)(2n^2 + 2n - 1)\varepsilon^2$.
 
-## Scope
+**Scope**
 
 Kubert–Kummer distribution relations are classical \cite{washington1997}, Diophantine remainder nonvanishing criteria underlie the irrationality and independence methods of Siegel, Bombieri, Beukers, and Nesterenko \cite{beukers1979,nesterenko1996}, and Jackson $q$-Bessel and little $q$-Jacobi orthogonal functions were developed by Askey and by Koelink and Swarttouw \cite{askey1989qhermite,koelink-swarttouw-1994}. What is assembled here is the purely algebraic jet apparatus: the Frobenius–Euler category over $R$, simultaneous prime-divisor exclusion of Eisenstein bounds across exponential, logarithmic, polylogarithmic, and Bessel jets, the $\varepsilon$-factorization lift from $\mathbb{Q}[[X]]$ to $\mathbb{Q}[[\varepsilon]][[X]]$, and the exact $\varepsilon^1$ and $\varepsilon^2$ Casimir coefficients.
 

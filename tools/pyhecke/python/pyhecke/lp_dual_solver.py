@@ -235,6 +235,17 @@ def provenance(res) -> dict:
         val = _get(key)
         if val is not None:
             out[key] = list(val)
+    # An SdpDualResult names its strings after the SDP (X_star_str,
+    # Z_star_str = [y0, *y]), but producers surface its numbers under the
+    # LP contract's names (x_star, y0_star, y_star). Emit the LP-named
+    # companions too, so each float in the row has its string beside it.
+    # Never overwrite a companion the result already carries.
+    if "x_star_str" not in out and "X_star_str" in out:
+        out["x_star_str"] = list(out["X_star_str"])
+    z_str = out.get("Z_star_str")
+    if z_str and "y0_star_str" not in out and "y_star_str" not in out:
+        out["y0_star_str"] = z_str[0]
+        out["y_star_str"] = list(z_str[1:])
     return out
 
 

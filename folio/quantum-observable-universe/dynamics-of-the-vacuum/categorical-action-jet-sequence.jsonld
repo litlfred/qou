@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-categorical-action-jet-sequence",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:categorical-action-jet-sequence",
+  "kind": "proposition",
+  "title": "The truncated action changes by the trace on each new jet piece",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-truncated-action"
+  ],
+  "tags": [
+    "action",
+    "trace",
+    "jet",
+    "additivity"
+  ],
+  "leanRef": "qou:QOU.DynamicsOfTheVacuum.ActionJet.trace_blockTri",
+  "text": "categorical-action-jet-sequence.md",
+  "leanSource": "categorical-action-jet-sequence.lean",
+  "provenance": "authored"
+}

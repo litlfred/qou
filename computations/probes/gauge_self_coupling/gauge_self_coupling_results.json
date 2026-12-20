@@ -1,0 +1,119 @@
+{
+ "convention": "sigma^2 = h sigma + 1, h = q - 1/q; block = (n-1,1) reflection rep",
+ "H3_relations": {
+  "quadratic_0": true,
+  "quadratic_1": true,
+  "braid_01": true
+ },
+ "P1_same_pair_commute": {
+  "[W01,Z01]=0": true,
+  "[W01,g01]=0": true,
+  "[Z01,g01]=0": true,
+  "[W01,Wm01]=0": true,
+  "[W12,Z12]=0": true,
+  "[W12,g12]=0": true
+ },
+ "triples": {
+  "WWgamma: T(V,W01,W12)": "-(q - 1)**2*(q + 1)**2*(q**4 + 1)**2*(q**2 - q + 1)*(q**2 + q + 1)/q**8",
+  "WWgamma mirror W: T(V,Wm01,Wm12)": "-(q - 1)**2*(q + 1)**2*(q**4 + 1)**2*(q**2 - q + 1)*(q**2 + q + 1)/q**8",
+  "WWgamma mixed: T(V,W01,Wm12)": "(q - 1)**2*(q + 1)**2*(q**4 + 1)**2*(q**2 - q + 1)*(q**2 + q + 1)/q**8",
+  "WWZ: T(Z01,W01,W12)": "0",
+  "WWZ: T(Z12,W01,W12)": "0",
+  "ggg (3 strands): T(V,g01,g12)": "-(q - 1)**2*(q + 1)**2*(q**2 - q + 1)*(q**2 + q + 1)/q**4",
+  "generator triple: T(V,s0,s1)": "-(q**2 - q + 1)*(q**2 + q + 1)/q**2"
+ },
+ "P7_order_at_q1": {
+  "WWgamma: T(V,W01,W12)": 2,
+  "WWgamma mirror W: T(V,Wm01,Wm12)": 2,
+  "WWgamma mixed: T(V,W01,Wm12)": 2,
+  "WWZ: T(Z01,W01,W12)": "inf",
+  "WWZ: T(Z12,W01,W12)": "inf",
+  "ggg (3 strands): T(V,g01,g12)": 2,
+  "generator triple: T(V,s0,s1)": 0
+ },
+ "collinear_with_traceless_sigma0": {
+  "W01": "(q - 1)*(q + 1)*(q**4 + 1)/q**3",
+  "Wm01": "-(q - 1)*(q + 1)*(q**4 + 1)/q**3",
+  "Z01": "(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)*(q**4 - q**2 + 1)/q**5",
+  "g01": "(q - 1)*(q + 1)/q"
+ },
+ "collinear_with_traceless_sigma1": {
+  "W12": "(q - 1)*(q + 1)*(q**4 + 1)/q**3",
+  "Wm12": "-(q - 1)*(q + 1)*(q**4 + 1)/q**3",
+  "Z12": "(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)*(q**4 - q**2 + 1)/q**5",
+  "g12": "(q - 1)*(q + 1)/q"
+ },
+ "P4_lambda_squared": "(q**2 - q - 1)*(q**2 - q + 1)*(q**2 + q - 1)*(q**2 + q + 1)/q**4",
+ "P4_lambda_squared_at_q1": "-3",
+ "P4_det_of_traceless_parts": {
+  "W01": "-(q - 1)**2*(q + 1)**2*(q**2 + 1)**2*(q**4 + 1)**2/(4*q**8)",
+  "W12": "-(q - 1)**2*(q + 1)**2*(q**2 + 1)**2*(q**4 + 1)**2/(4*q**8)",
+  "Z01": "-(q - 1)**2*(q + 1)**2*(q**2 + 1)**2*(q**2 - q + 1)**2*(q**2 + q + 1)**2*(q**4 - q**2 + 1)**2/(4*q**12)",
+  "g01": "-(q - 1)**2*(q + 1)**2*(q**2 + 1)**2/(4*q**4)"
+ },
+ "P4_charged_eigenvector_det": "0",
+ "P5_H3_lie_generated_by_gluon_words": [
+  3,
+  3
+ ],
+ "P5_H3_lie_generated_by_W_words": [
+  3,
+  3
+ ],
+ "P5_H3_lie_generated_by_V_alone": [
+  1,
+  3
+ ],
+ "P6_quartics": {
+  "WWWW: Q(W01,W12;W01,W12)": "-2*(q - 1)**4*(q + 1)**4*(q**4 + 1)**4*(q**2 - q + 1)*(q**2 + q + 1)/q**14",
+  "WWgammagamma: Q(W01,V;W12,V)": "-(q - 1)**2*(q + 1)**2*(q**4 + 1)**2*(q**2 - q + 1)*(q**2 + q + 1)*(q**4 - q**2 + 1)/q**10",
+  "WWgammaZ: Q(W01,V;W12,Z01)": "(q - 1)**4*(q + 1)**4*(q**4 + 1)**2*(q**2 - q + 1)**2*(q**2 + q + 1)**2*(q**4 - q**2 + 1)/q**14",
+  "WWZZ: Q(W01,Z12;W12,Z01)": "2*(q - 1)**4*(q + 1)**4*(q**4 + 1)**2*(q**2 - q + 1)**3*(q**2 + q + 1)**3*(q**4 - q**2 + 1)**2/q**18",
+  "WWZZ same-pair: Q(W01,Z01;W12,Z12)": "0",
+  "gggg (3 strands): Q(g01,g12;g01,g12)": "-2*(q - 1)**4*(q + 1)**4*(q**2 - q + 1)*(q**2 + q + 1)/q**6"
+ },
+ "P6_sl2_identity_holds": {
+  "WWWW: Q(W01,W12;W01,W12)": true,
+  "WWgammagamma: Q(W01,V;W12,V)": true,
+  "WWgammaZ: Q(W01,V;W12,Z01)": true,
+  "WWZZ: Q(W01,Z12;W12,Z01)": true,
+  "WWZZ same-pair: Q(W01,Z01;W12,Z12)": true,
+  "gggg (3 strands): Q(g01,g12;g01,g12)": true
+ },
+ "P6_order_at_q1": {
+  "WWWW: Q(W01,W12;W01,W12)": 4,
+  "WWgammagamma: Q(W01,V;W12,V)": 2,
+  "WWgammaZ: Q(W01,V;W12,Z01)": 4,
+  "WWZZ: Q(W01,Z12;W12,Z01)": 4,
+  "WWZZ same-pair: Q(W01,Z01;W12,Z12)": "inf",
+  "gggg (3 strands): Q(g01,g12;g01,g12)": 4
+ },
+ "post_run_factorisation": {
+  "[s0^2,s1^2] = f2 f2 [s0,s1]": true,
+  "[s0^4,s1^4] = f4 f4 [s0,s1]": true,
+  "[s0^4,s1^6] = f4 f6 [s0,s1]": true,
+  "[s0^6,s1^6] = f6 f6 [s0,s1]": true,
+  "[s0^2,s1^4] = f2 f4 [s0,s1]": true
+ },
+ "post_run_f": {
+  "2": "(q - 1)*(q + 1)/q",
+  "4": "(q - 1)*(q + 1)*(q**4 + 1)/q**3",
+  "6": "(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)*(q**4 - q**2 + 1)/q**5"
+ },
+ "H4_relations": {
+  "quadratic_0": true,
+  "quadratic_1": true,
+  "quadratic_2": true,
+  "braid_01": true,
+  "braid_12": true,
+  "far_02": true
+ },
+ "P5_H4_31_lie_generated_by_gluon_words": [
+  8,
+  8
+ ],
+ "P5_H4_31_lie_generated_by_two_adjacent_gluon_words": [
+  4,
+  8
+ ]
+}

@@ -30,5 +30,11 @@ export default proposition({
       body:
         "Item 1 scoped to the Lean: ut_cs_blind rests on the definition liftSign eps = eps*eps and models CS on UT(Sigma_4) as a function cs : Z^x -> A of the lift orientation alone. Both are now stated as inputs in item 1, matching the braid-chirality block. Items 2-3 unchanged. Review sm1 (disagree).",
     },
+    {
+      kind: "note",
+      date: "2026-12-15",
+      body:
+        "Item 1: the lift sign eps*eps is now proved (fibre_factor, fibre_factor_unique, lift_orientation_sign_of_area in BraidChiralityBlindToHyperchargeSign.lean); the remaining input is that CS on UT(Sigma_4) depends only on the lift orientation. Bean qou-7t4v.",
+    },
   ],
 });

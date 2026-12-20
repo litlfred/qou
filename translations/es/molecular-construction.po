@@ -23,8 +23,13 @@ msgstr "Proyectores de ensamblaje a partir de la simetría"
 
 #: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
 msgctxt "title"
-msgid "Electron shells and bonding capacity"
-msgstr "Capas electrónicas y capacidad de enlace"
+msgid "Electron shells, self-square $2n^2$ capacity, and $\\Phi_1$ shell filling"
+msgstr "Capas de electrones, capacidad autocuadrática $2n^2$ y llenado de capas $\\Phi_1$"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Quotient-atom Hecke normal forms and Bruhat palindromicity"
+msgstr "Formas normales de Hecke de átomos cociente y palindromicidad de Bruhat"
 
 #: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
 msgctxt "title"
@@ -48,8 +53,13 @@ msgstr "Metano: enlace tetraédrico a partir de la optimización de trenzas"
 
 #: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
 msgctxt "title"
-msgid "Water: $C_{2v}$ from the assembly projector"
-msgstr "Agua: $C_{2v}$ a partir del proyector de ensamblaje"
+msgid "Water: $C_{2v}$ bent geometry and tetrahedral hydrogen-bond directions"
+msgstr "Agua: geometría angular $C_{2v}$ y direcciones tetraédricas de puentes de hidrógeno"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Domain-weighted VSEPR angles, Kutzelnigg rehybridization, and Pauling ice entropy"
+msgstr "Ángulos VSEPR ponderados por dominios, rehibridación de Kutzelnigg y entropía del hielo de Pauling"
 
 #: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
 msgctxt "title"
@@ -60,3 +70,11 @@ msgstr "Benceno: deslocalización a partir de enlaces enhebrados"
 msgctxt "title"
 msgid "Iterated confinement layers and toric chemical stoichiometry"
 msgstr "Capas de confinamiento iteradas y estequiometría química tórica"
+
+#~ msgctxt "title"
+#~ msgid "Electron shells and bonding capacity"
+#~ msgstr "Capas electrónicas y capacidad de enlace"
+
+#~ msgctxt "title"
+#~ msgid "Water: $C_{2v}$ from the assembly projector"
+#~ msgstr "Agua: $C_{2v}$ a partir del proyector de ensamblaje"

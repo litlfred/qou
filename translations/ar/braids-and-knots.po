@@ -6,77 +6,256 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
-msgid "Structural Mechanics"
-msgstr "الميكانيكا البنيوية"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:100
+msgid "a consequence of the Riemann--Roch theorem on $\\mathcal{B}$ \\cite{rosen2002} (Ch. 5, Thm. 5.9). Comparing root sets on both sides, the involution $\\alpha \\mapsto q/\\alpha$ permutes the multiset $\\{\\alpha_1, \\ldots, \\alpha_{2g}\\}$. Applying Step 4 to the eigenvalue $q/\\alpha_i$ gives $|q/\\alpha_i|^2 \\leq q$, i.e. $|\\alpha_i|^2 \\geq q$. Combined with Step 4 itself,"
+msgstr "وهي نتيجة لمبرهنة ريمان–روخ على $\\mathcal{B}$ \\cite{rosen2002} (الفصل 5، المبرهنة 5.9). وبمقارنة مجموعتي الجذور في كلا الطرفين، يبدّل الالتفاف التبديلي $\\alpha \\mapsto q/\\alpha$ المجموعة المتعددة $\\{\\alpha_1, \\ldots, \\alpha_{2g}\\}$. وبتطبيق الخطوة 4 على القيمة الذاتية $q/\\alpha_i$ نحصل على $|q/\\alpha_i|^2 \\leq q$، أي $|\\alpha_i|^2 \\geq q$. وبالجمع مع الخطوة 4 ذاتها،"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
-msgid "Braids and Knots"
-msgstr "الضفائر والعقد"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:61
+msgid "and the inequality $D^2 \\leq 2(D \\cdot h)(D \\cdot v)$ becomes, after expanding the right side as $2r^2 + 2rs(1 + q^n) + 2s^2 q^n$ and cancelling,"
+msgstr "وتصبح المتباينة $D^2 \\leq 2(D \\cdot h)(D \\cdot v)$، بعد نشر الطرف الأيمن على الصورة $2r^2 + 2rs(1 + q^n) + 2s^2 q^n$ والاختزال،"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
-msgid "Introduction"
-msgstr "مقدمة"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:68
+msgid "Choosing the sign of $rs$ to match the sign of $N_n - (q^n+1)$ gives $|rs| \\cdot |N_n - (q^n+1)| \\leq g\\,(r^2 + s^2 q^n)$. Both sides are homogeneous of degree $2$ in $(r,s)$ and depend only on $|r|$ and $|s|$, so the inequality extends from integers to all positive rational ratios $x = |r/s|$ and, by continuity, to all real $x > 0$:"
+msgstr "وباختيار إشارة $rs$ لتطابق إشارة $N_n - (q^n+1)$ نحصل على $|rs| \\cdot |N_n - (q^n+1)| \\leq g\\,(r^2 + s^2 q^n)$. وكلا الطرفين متجانس من الدرجة $2$ في $(r,s)$ ولا يعتمد إلا على $|r|$ و $|s|$، فتمتد المتباينة من الأعداد الصحيحة إلى جميع النسب الكسرية الموجبة $x = |r/s|$، وبالاتصال إلى جميع الأعداد الحقيقية $x > 0$:"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
-msgid "Categorical origin of braiding: the braid action"
-msgstr "الأصل الفئوي للضفر: فعل الضفائر"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound.md:1
+msgid "Conditional on the Weil datum. Let $Z$ be the local $q$-zeta function of a smooth projective geometrically irreducible curve over $\\mathbb{F}_q$ --- concretely, assume the functional equation pairs each Frobenius eigenvalue $\\alpha_i$ with $q/\\alpha_i$, and that the Castelnuovo--Severi inequality on $\\mathcal{B} \\times \\mathcal{B}$ gives $|\\alpha_i|^2 \\le q$. Then the eight fundamental eigenvalues of the Frobenius endomorphism satisfy"
+msgstr "مشروط بمعطى فايل. لتكن $Z$ هي دالة $q$-زيتا المحلية لمنحنٍ إسقاطي أملس غير قابل للاختزال هندسياً على $\\mathbb{F}_q$ — وتحديداً، افترض أن المعادلة الدالية تقرن كل قيمة ذاتية لفروبينيوس $\\alpha_i$ بالقيمة $q/\\alpha_i$، وأن متباينة كاستيلنوفو–سيفيري على $\\mathcal{B} \\times \\mathcal{B}$ تعطي $|\\alpha_i|^2 \\le q$. عندئذٍ تحقق القيم الذاتية الأساسية الثماني لتشاكل فروبينيوس الداخلي"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
-msgid "Categorical braiding: Hecke quotient and knot eigenbasis"
-msgstr "الضفر الفئوي: خارج قسمة هيكه والقاعدة الذاتية للعقد"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:29
+msgid "Finally, $\\Delta \\cdot \\Gamma_n$ counts the fixed points of $\\mathrm{Fr}_q^n$, which are exactly the $\\mathbb{F}_{q^n}$-rational points. Every such fixed point is transverse: the differential of Frobenius vanishes identically, so $1$ is not an eigenvalue of $d(\\mathrm{Fr}_q^n)$ at any fixed point and each fixed point carries intersection multiplicity one. Hence"
+msgstr "وأخيراً، يعدّ $\\Delta \\cdot \\Gamma_n$ النقاط الثابتة للتطبيق $\\mathrm{Fr}_q^n$، وهي بالضبط النقاط الكسرية المعرَّفة على $\\mathbb{F}_{q^n}$. وكل نقطة ثابتة كهذه مستعرضة: إذ ينعدم تفاضل فروبينيوس بصفة متطابقة، فلا يكون $1$ قيمة ذاتية للتفاضل $d(\\mathrm{Fr}_q^n)$ عند أي نقطة ثابتة، وتحمل كل نقطة ثابتة تعددية تقاطع تساوي الواحد. ومن ثم"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
-msgid "The Hecke quotient"
-msgstr "خارج قسمة هيكه"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:43
+msgid "In particular $D'$ is orthogonal to the ample class $h + v$, so the Hodge index theorem on the surface $S$ gives $D'^2 \\leq 0$. Expanding $D = d_v h + d_h v + D'$ and using $h^2 = v^2 = 0$, $h \\cdot v = 1$:"
+msgstr "وعلى وجه الخصوص يكون $D'$ متعامداً مع الصنف الوافر $h + v$، فتعطي مبرهنة مؤشر هودج على السطح $S$ المتباينة $D'^2 \\leq 0$. وبنشر $D = d_v h + d_h v + D'$ واستعمال $h^2 = v^2 = 0$ و $h \\cdot v = 1$:"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
-msgid "Markov trace and normal form"
-msgstr "أثر ماركوف والصيغة الناظمية"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:15
+msgid "Let $\\Delta \\subset S$ be the diagonal and $\\Gamma_n \\subset S$ the graph of the $n$-th power Frobenius $\\mathrm{Fr}_q^n : \\mathcal{B} \\to \\mathcal{B}$. Their intersection numbers with the fibre classes are"
+msgstr "ليكن $\\Delta \\subset S$ هو القطر وليكن $\\Gamma_n \\subset S$ بيان فروبينيوس المرفوع إلى القوة $n$ أي $\\mathrm{Fr}_q^n : \\mathcal{B} \\to \\mathcal{B}$. إن أعداد تقاطعهما مع صنفي الليف هي"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
-msgid "The knot eigenbasis"
-msgstr "القاعدة الذاتية للعقد"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:7
+msgid "obtained by taking the logarithmic derivative of $Z(\\mathcal{B}, t) = P(t)/\\bigl((1-t)(1-qt)\\bigr)$ and comparing coefficients. The proof bounds $N_n - (q^n + 1)$ by intersection theory on the self-product and then converts the point-count bound into the eigenvalue bound; this is Weil's argument \\cite{weil1948}, in the form given by \\cite{rosen2002} (Ch. 5) and \\cite{milne2013} (§27)."
+msgstr "المحصَّلة بأخذ المشتق اللوغاريتمي للدالة $Z(\\mathcal{B}, t) = P(t)/\\bigl((1-t)(1-qt)\\bigr)$ ومقارنة المعاملات. يحدّ البرهان المقدار $N_n - (q^n + 1)$ بنظرية التقاطع على الجداء الذاتي ثم يحوّل حدّ عدد النقاط إلى حدّ القيم الذاتية؛ وهذه هي حجة فايل \\cite{weil1948}، بالصيغة الواردة في \\cite{rosen2002} (الفصل 5) و \\cite{milne2013} (§27)."
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
-msgid "Braid group and symmetric group"
-msgstr "زمرة الضفائر والزمرة التناظرية"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:23
+msgid "since $\\Gamma_n$ meets a vertical fibre $\\{x\\} \\times \\mathcal{B}$ in the single reduced point $(x, \\mathrm{Fr}_q^n x)$, while its scheme-theoretic intersection with a horizontal fibre $\\mathcal{B} \\times \\{c\\}$ is the fibre $(\\mathrm{Fr}_q^n)^{-1}(c)$, of degree $q^n$. The self-intersections are the standard graph formulas: the diagonal has $\\Delta^2 = \\deg T_{\\mathcal{B}} = 2 - 2g$, and for a morphism $f : \\mathcal{B} \\to \\mathcal{B}$ of degree $\\deg f$ the graph satisfies $\\Gamma_f^2 = (\\deg f)(2 - 2g)$, so"
+msgstr "نظراً لأن $\\Gamma_n$ يلقى ليفاً عمودياً $\\{x\\} \\times \\mathcal{B}$ في النقطة المختزلة الوحيدة $(x, \\mathrm{Fr}_q^n x)$، في حين أن تقاطعه بمفهوم المخططات مع ليف أفقي $\\mathcal{B} \\times \\{c\\}$ هو الليف $(\\mathrm{Fr}_q^n)^{-1}(c)$، ذو الدرجة $q^n$. أما التقاطعات الذاتية فتُعطى بصيغ البيانات القياسية: للقطر $\\Delta^2 = \\deg T_{\\mathcal{B}} = 2 - 2g$، ولأي تشاكل $f : \\mathcal{B} \\to \\mathcal{B}$ من الدرجة $\\deg f$ يحقق البيان $\\Gamma_f^2 = (\\deg f)(2 - 2g)$، ومن ثم"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:106
+msgid "Since $g = 4$ for Bring's curve, this is the asserted bound on all eight fundamental eigenvalues. $\\square$"
+msgstr "وبما أن $g = 4$ لمنحني برينغ، فهذا هو الحدّ المطلوب على جميع القيم الذاتية الأساسية الثماني. $\\square$"
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:9
+msgid "Step 1: Intersection numbers on $\\mathcal{B} \\times \\mathcal{B}$. Work on the smooth projective surface $S = \\mathcal{B} \\times \\mathcal{B}$. Let $h = \\mathcal{B} \\times \\{\\mathrm{pt}\\}$ and $v = \\{\\mathrm{pt}\\} \\times \\mathcal{B}$ be the horizontal and vertical fibre classes, so that"
+msgstr "الخطوة 1: أعداد التقاطع على $\\mathcal{B} \\times \\mathcal{B}$. نعمل على السطح الإسقاطي الأملس $S = \\mathcal{B} \\times \\mathcal{B}$. ليكن $h = \\mathcal{B} \\times \\{\\mathrm{pt}\\}$ و $v = \\{\\mathrm{pt}\\} \\times \\mathcal{B}$ صنفي الليف الأفقي والعمودي، بحيث يكون"
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:35
+msgid "Step 2: The Castelnuovo--Severi inequality from the Hodge index theorem. Let $D$ be any divisor class on $S$ and set $d_h = D \\cdot h$, $d_v = D \\cdot v$. The class $D' = D - d_v h - d_h v$ is orthogonal to both $h$ and $v$:"
+msgstr "الخطوة 2: متباينة كاستيلنوفو–سيفيري من مبرهنة مؤشر هودج. ليكن $D$ أي صنف قاسم على $S$ ولنضع $d_h = D \\cdot h$ و $d_v = D \\cdot v$. يكون الصنف $D' = D - d_v h - d_h v$ متعامداً مع كل من $h$ و $v$:"
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:51
+msgid "Step 3: The point-count bound. Fix $n \\geq 1$ and apply Step 2 to $D = r\\Delta + s\\Gamma_n$ for arbitrary integers $r, s$. From Step 1,"
+msgstr "الخطوة 3: حدّ عدد النقاط. ثبِّت $n \\geq 1$ وطبِّق الخطوة 2 على $D = r\\Delta + s\\Gamma_n$ لعددين صحيحين كيفيين $r, s$. من الخطوة 1،"
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:81
+msgid "Step 4: From the point-count bound to $|\\alpha_i|^2 \\leq q$. By the trace formula stated at the outset, the bound of Step 3 reads $\\bigl|\\sum_{i=1}^{2g} \\alpha_i^n\\bigr|^2 \\leq 4g^2 q^n$ for all $n \\geq 1$. Consider the rational function"
+msgstr "الخطوة 4: من حدّ عدد النقاط إلى $|\\alpha_i|^2 \\leq q$. بموجب صيغة الأثر المذكورة في البداية، يُقرأ حدّ الخطوة 3 على النحو $\\bigl|\\sum_{i=1}^{2g} \\alpha_i^n\\bigr|^2 \\leq 4g^2 q^n$ لكل $n \\geq 1$. لنعتبر الدالة الكسرية"
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:94
+msgid "Step 5: The functional equation forces equality. The zeta function of a smooth projective curve satisfies the functional equation"
+msgstr "الخطوة 5: المعادلة الدالية تفرض المساواة. تحقق دالة زيتا لمنحنٍ إسقاطي أملس المعادلة الدالية"
+
+#: folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function.md:1
+msgid "The :defterm[local $q$-zeta function]{#local-q-zeta-function} of Bring's curve $\\mathcal{B}$ is the generating function for point counts over finite extensions:"
+msgstr "إن :defterm[دالة $q$-زيتا المحلية]{#local-q-zeta-function} لمنحني برينغ $\\mathcal{B}$ هي الدالة المولدة لأعداد النقاط على التوسعات المنتهية:"
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:88
+msgid "The coefficient bound forces the power series to converge absolutely on the open disc $|t|^2 < q^{-1}$, so $f$ is holomorphic there. Grouping equal eigenvalues, each distinct value $\\alpha$ among the $\\alpha_i$, occurring with multiplicity $m_\\alpha \\geq 1$, contributes a simple pole of $f$ at $t = 1/\\alpha$ with residue $-m_\\alpha/\\alpha \\neq 0$; poles at distinct locations cannot cancel. Hence no $1/\\alpha_i$ lies in the disc $|t|^2 < q^{-1}$, i.e."
+msgstr "يفرض حدّ المعاملات تقارب متسلسلة القوى تقارباً مطلقاً على القرص المفتوح $|t|^2 < q^{-1}$، فتكون $f$ هولومورفية هناك. وبتجميع القيم الذاتية المتساوية، تسهم كل قيمة متمايزة $\\alpha$ من بين القيم $\\alpha_i$، المتكررة بتعددية $m_\\alpha \\geq 1$، بقطب بسيط للدالة $f$ عند $t = 1/\\alpha$ باقيه $-m_\\alpha/\\alpha \\neq 0$؛ ولا يمكن للأقطاب الواقعة في مواضع متمايزة أن يلغي بعضها بعضاً. ومن ثم لا تقع أي قيمة $1/\\alpha_i$ في القرص $|t|^2 < q^{-1}$، أي"
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:74
+msgid "The right side is minimized at $x^2 = q^n$, where its square equals $4g^2 q^n$. Therefore"
+msgstr "ويبلغ الطرف الأيمن قيمته الصغرى عند $x^2 = q^n$، حيث يساوي مربعه $4g^2 q^n$. ولذلك"
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound.md:13
+msgid "The two hypotheses are the classical theorems of Weil; what is derived here is that together they force equality rather than the inequality $|\\alpha_i|^2 \\le q$ alone. They are hypotheses rather than properties of the zeta datum as such: <a0>the local $q$-zeta function</a0> records the shape of a zeta function --- a field size, eight nonvanishing eigenvalues, and a degree-$8$ characteristic polynomial factoring over them --- and that shape alone does not determine that the data arise from a curve."
+msgstr "الفرضيتان هما المبرهنتان الكلاسيكيتان لفايل؛ وما يُشتق هنا هو أنهما معاً تفرضان المساواة بدلاً من المتباينة $|\\alpha_i|^2 \\le q$ وحدها. وهما فرضيتان وليستا خاصيتين لمعطى زيتا في حدّ ذاته: إذ تسجّل <a0>دالة $q$-زيتا المحلية</a0> شكل دالة زيتا — حجم حقل، وثماني قيم ذاتية غير منعدمة، وكثيرة حدود مميزة من الدرجة $8$ تتحلل إلى عوامل عليها — وهذا الشكل وحده لا يحدّد كون المعطيات ناشئة من منحنٍ."
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:49
+msgid "This is the Castelnuovo--Severi inequality on $\\mathcal{B} \\times \\mathcal{B}$."
+msgstr "وهذه هي متباينة كاستيلنوفو–سيفيري على $\\mathcal{B} \\times \\mathcal{B}$."
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
 msgctxt "title"
 msgid "$\\mathrm{SU}(2)$ and $\\mathrm{SO}(3)$ framework"
 msgstr "إطار $\\mathrm{SU}(2)$ و$\\mathrm{SO}(3)$"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Amphichiral cusp parity, meridian boosts, and meson fusion"
+msgstr "زوجية الشرفات ثنائية اليدوية، وتعزيزات خط الزوال، واندماج الميزونات"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Arithmetic of the braid towers"
+msgstr "حسابيات أبراج الضفائر"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Braid group and symmetric group"
+msgstr "زمرة الضفائر والزمرة التناظرية"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
 msgctxt "title"
 msgid "Braid involutions and holonomy"
 msgstr "الالتفافات التبديلية للضفائر والهولونومي"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
 msgctxt "title"
-msgid "The trefoil knot"
-msgstr "العقدة ثلاثية الفصوص"
+msgid "Braids and Knots"
+msgstr "الضفائر والعقد"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
 msgctxt "title"
-msgid "Knot fundamental groups"
-msgstr "الزمر الأساسية للعقد"
+msgid "Categorical braiding: Hecke quotient and knot eigenbasis"
+msgstr "الضفر الفئوي: خارج قسمة هيكه والقاعدة الذاتية للعقد"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
 msgctxt "title"
-msgid "Universal enveloping algebras and quantum groups"
-msgstr "الجبور المغلِّفة الشاملة والزمر الكمومية"
+msgid "Categorical origin of braiding: the braid action"
+msgstr "الأصل الفئوي للضفر: فعل الضفائر"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
 msgctxt "title"
-msgid "Leptons, mesons, and the Frobenius bridge"
-msgstr "اللبتونات والميزونات وجسر فروبينيوس"
+msgid "Colour-tower recurrences, Kenyon chains, and Coxeter duality"
+msgstr "علاقات التراجع لبرج اللون، وسلاسل كينيون، وثنوية كوكستر"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Compléments sur l'algèbre de Hecke: Complements on the Hecke Algebra"
+msgstr "Compléments sur l'algèbre de Hecke: متممات حول جبر هيكه"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Compléments sur la trace de Markov: Complements on the Markov Trace"
+msgstr "Compléments sur la trace de Markov: متممات حول أثر ماركوف"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Compléments sur les groupes quantiques: Complements on Quantum Groups"
+msgstr "Compléments sur les groupes quantiques: متممات حول الزمر الكمومية"
+
+#. Title of remark "rem:local-q-zeta-function-remark"
+#: folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function-remark.ts:1
+msgctxt "title"
+msgid "Frobenius eigenvalues of Bring's curve"
+msgstr "القيم الذاتية لفروبينيوس لمنحني برينغ"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Habiro bar-invariance and figure-eight Reeb rotation"
+msgstr "ثبات الشريط لهابيرو ودوران ريب لعقدة الرقم ثمانية"
+
+#. Title of theorem "thm:hasse-weil-bound"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound.ts:1
+msgctxt "title"
+msgid "Hasse--Weil bound for the fundamental eigenvalues"
+msgstr "حدّ هاسه–فايل للقيم الذاتية الأساسية"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Leptons, mesons, and the Hoefsmit Frobenius bridge"
+msgstr "اللبتونات، والميزونات، وجسر فروبينيوس لهوفسميت"
+
+#. Title of definition "def:local-q-zeta-function"
+#: folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function.ts:1
+msgctxt "title"
+msgid "Local $q$-zeta function of Bring's curve"
+msgstr "دالة $q$-زيتا المحلية لمنحني برينغ"
+
+#. Title of proof "prf:hasse-weil-bound"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.ts:1
+msgctxt "title"
+msgid "Proof of Hasse--Weil bound for the fundamental eigenvalues"
+msgstr "برهان حدّ هاسه–فايل للقيم الذاتية الأساسية"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Quantised enveloping algebra, the $q$-Casimir, and the $R$-matrix"
+msgstr "الجبر الغلافي المُكمَّم، وكازيمير-$q$، والمصفوفة-$R$"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Structural Mechanics"
+msgstr "الميكانيكا البنيوية"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Trefoil representations, root-of-unity factorisation, and closed-braid geometry"
+msgstr "تمثيلات العقدة الثلاثية، والتفكيك عند جذور الوحدة، وهندسة الضفائر المغلقة"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Задачи: the braid group action and the trefoil operator algebra"
+msgstr "Задачи: فعل زمرة الضفائر وجبر مؤثرات العقدة الثلاثية"
+
+#: folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function-remark.md:1
+msgid "Weil's finite-field bound constrains the absolute values of the Frobenius eigenvalues of Bring's curve; the <a0>local $q$-zeta function</a0> packages those eigenvalues as a single generating function. Because $g = 4$ for Bring's curve, the polynomial $P(t)$ has degree $2g = 8$. The roots $\\alpha_1, \\ldots, \\alpha_8$ are the fundamental eigenvalues of the Frobenius action on the first étale cohomology. The denominator factors $(1-t)$ and $(1-qt)$ correspond to $H^0$ and $H^2$ respectively."
+msgstr "يقيّد حدّ فايل للحقول المنتهية القيمَ المطلقة للقيم الذاتية لفروبينيوس لمنحني برينغ؛ وتُجمِّع <a0>دالة $q$-زيتا المحلية</a0> تلك القيم الذاتية في دالة مولدة واحدة. ونظراً لأن $g = 4$ لمنحني برينغ، فإن لكثيرة الحدود $P(t)$ الدرجة $2g = 8$. والجذور $\\alpha_1, \\ldots, \\alpha_8$ هي القيم الذاتية الأساسية لفعل فروبينيوس على التماثل المضاد الإيتالي الأول. ويقابل عاملا المقام $(1-t)$ و $(1-qt)$ الفضاءين $H^0$ و $H^2$ على الترتيب."
+
+#: folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function.md:8
+msgid "where $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ is the characteristic polynomial of the Frobenius endomorphism $\\mathrm{Fr}_q : H^1(\\mathcal{B}) \\to H^1(\\mathcal{B})$."
+msgstr "حيث $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ هي كثيرة الحدود المميزة لتشاكل فروبينيوس الداخلي $\\mathrm{Fr}_q : H^1(\\mathcal{B}) \\to H^1(\\mathcal{B})$."
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:1
+msgid "Write $\\mathcal{B}$ for Bring's curve over $\\mathbb{F}_q$, of genus $g = 4$, and let $N_n = |\\mathcal{B}(\\mathbb{F}_{q^n})|$ denote the point count over the degree-$n$ extension. By the definition of the <a0>local $q$-zeta function</a0>, the numerator $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ encodes the point counts through"
+msgstr "نكتب $\\mathcal{B}$ لمنحني برينغ على $\\mathbb{F}_q$، ذي الجنس $g = 4$، وليكن $N_n = |\\mathcal{B}(\\mathbb{F}_{q^n})|$ عدد النقاط على التوسع من الدرجة $n$. وبموجب تعريف <a0>دالة $q$-زيتا المحلية</a0>، يُرمِّز البسط $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ أعداد النقاط من خلال"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "مقدمة"
+
+#~ msgctxt "title"
+#~ msgid "The Hecke quotient"
+#~ msgstr "خارج قسمة هيكه"
+
+#~ msgctxt "title"
+#~ msgid "Markov trace and normal form"
+#~ msgstr "أثر ماركوف والصيغة الناظمية"
+
+#~ msgctxt "title"
+#~ msgid "The trefoil knot"
+#~ msgstr "العقدة ثلاثية الفصوص"
+
+#~ msgctxt "title"
+#~ msgid "Knot fundamental groups"
+#~ msgstr "الزمر الأساسية للعقد"
+
+#~ msgctxt "title"
+#~ msgid "Universal enveloping algebras and quantum groups"
+#~ msgstr "الجبور المغلِّفة الشاملة والزمر الكمومية"
+
+#~ msgctxt "title"
+#~ msgid "Leptons, mesons, and the Frobenius bridge"
+#~ msgstr "اللبتونات والميزونات وجسر فروبينيوس"
+
+#~ msgctxt "title"
+#~ msgid "Markov trace axioms and the bar involution"
+#~ msgstr "موضوعات أثر ماركوف والتفاف الشريط"
+
+#~ msgctxt "title"
+#~ msgid "Coxeter exchange and folded-walk jet bounds"
+#~ msgstr "تبادل كوكستر وحدود النفث للمسير المطوي"
+
+#~ msgctxt "title"
+#~ msgid "Inductive Markov trace and Borromean character fibres"
+#~ msgstr "أثر ماركوف الاستقرائي وألياف الشواخص البورومية"
+
+#~ msgctxt "title"
+#~ msgid "Hecke normal form, braid closure, and Temperley--Lieb anisotropy"
+#~ msgstr "الصيغة الطبيعية لهيكه، وإغلاق الضفائر، وتباين الخواص لتمبرلي–ليب"
+
+#~ msgctxt "title"
+#~ msgid "The knot eigenbasis"
+#~ msgstr "القاعدة الذاتية للعقد"

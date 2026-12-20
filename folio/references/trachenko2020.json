@@ -1,0 +1,36 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "trachenko2020",
+  "type": "article",
+  "title": "Speed of sound from fundamental physical constants",
+  "author": [
+    {
+      "family": "Trachenko",
+      "given": "Kostya"
+    },
+    {
+      "family": "Monserrat",
+      "given": "Bartomeu"
+    },
+    {
+      "family": "Pickard",
+      "given": "Chris J."
+    },
+    {
+      "family": "Brazhkin",
+      "given": "Vadim V."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "container-title": "Science Advances",
+  "volume": "6",
+  "page": "eabc8662",
+  "DOI": "10.1126/sciadv.abc8662",
+  "note": "ACCESS: light ingest. Journal, volume and article number from the PDF footer (Sci. Adv. 2020; 6: eabc8662); DOI formed from the article number, not resolved here. Given names Kostya and Bartomeu are not on the first page and are unverified. Owner upload 2026-12-13 (conductance reviews); PDF held in litlfred/qou-private commit aef1021b4 (uploads/trachenko-2020-sciadv-abc8662.pdf), not committed here."
+}

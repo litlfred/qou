@@ -1486,6 +1486,7 @@ def main() -> int:
         wb.set_content_block("thm:qou-operator-exhaustion-vs-physics-sm")
         wb.add_parameter("work_dps", WORK_DPS)
         wb.add_parameter("out_dps", OUT_DPS)
+        wb.set_output_dps(OUT_DPS)  # precisionMetadata records 95/85, not the 70/60 defaults (qou-8zve)
         q0_50_str = fmt(
             mp.mpf(data["calibration_and_derived_threshold_scales_at_q0"]["q0_proton_85dps"]), 50
         )

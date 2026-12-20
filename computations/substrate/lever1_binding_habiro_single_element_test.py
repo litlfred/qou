@@ -49,8 +49,10 @@ from young_qdim import q, qint, qfact, S  # noqa: E402
 # additionally froze the superseded value A. Route through q_parameter, which
 # resolves the anchor from the manifest, so the declaration is EFFECTIVE and
 # the value follows if the declaration later changes. Bean qou-3f7a.
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import q_at  # noqa: E402
-Q0 = str(q_at(50))
+set_compute_dps(85)
+Q0 = str(q_at(85))
 
 MMAX = 10
 print(f"[1/4] Computing binding period S(0..{MMAX}) (symbolic in q) ...", flush=True)
@@ -225,9 +227,31 @@ out = {
              "q-difference class is NOT excluded (no proved invariant forbids a higher-order/cyclotomic "
              "element). Constrains the kernel order/shape; nothing wired; no fit.",
 }
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-witness_path = WitnessBuilder.wrap_legacy(
+_wb = WitnessBuilder.wrap_legacy(
     "lever1-binding-habiro-single-element-test", out,
     script_path=__file__, engine="sympy",
-).save()
+)
+_wb.add_assertion(
+    "q_involution_recurrence_exact_at_m2_m3_and_opens_at_m4",
+    computed=1 if (D[2] == 0 and D[3] == 0 and D[4] != 0) else 0,
+    expected=1,
+    tolerance=0,
+    source="D(m) = S(m) - (S(m-1) + [m-1]_q S(m-2)) vanishes for m in {2, 3} and opens at m = 4",
+)
+_wb.add_assertion(
+    "heldout_falsifies_order1_single_qhypergeometric_ansatz_up_to_bideg_3_3",
+    computed=0 if any_single else 1,
+    expected=1,
+    tolerance=0,
+    source="Exact held-out polynomial nullspace verification on D(m) and L(m) through m = 10 (Stage 6, bean z2bn)",
+)
+_payload = _wb.build()
+_payload.setdefault("q0Anchor", "proton")
+_payload.setdefault("q0Value", Q0)
+witness_path = atomic_write_json(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "lever1-binding-habiro-single-element-test.witness.json"),
+    _payload,
+)
 print("witness ->", os.path.relpath(witness_path, os.getcwd()), flush=True)

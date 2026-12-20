@@ -1,0 +1,361 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/hecke-baer-star-generic-corollary",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/hecke-baer-star-generic-corollary"
+  },
+  "criteria": {
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "a6a19404dc0d",
+          "ts": "a0746984b992"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:h00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:18:46.319Z",
+        "reviewed_sha": "1774741be4c788e6a86af5617241bf69622832b0",
+        "evidence": "Four sentences; no assertion-by-denial.",
+        "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "4dcf17c235bc",
+          "ts": "a2faf5bd02a3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:19:48.000Z",
+        "reviewed_sha": "5f20285e49ed8b7568b7270a94df2e8de615d60e",
+        "evidence": "Rewritten remark: positive statements throughout; the conjugate pairing is stated as what the sign twist does, not by denial."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "a6a19404dc0d",
+          "ts": "a0746984b992"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:h00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:18:46.359Z",
+        "reviewed_sha": "1774741be4c788e6a86af5617241bf69622832b0",
+        "evidence": "No pivot; the last two sentences are a parallel case split (self-conjugate vs conjugate pairs).",
+        "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "4dcf17c235bc",
+          "ts": "a2faf5bd02a3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:19:48.000Z",
+        "reviewed_sha": "5f20285e49ed8b7568b7270a94df2e8de615d60e",
+        "evidence": "No pivot; the second paragraph is a stepwise justification (factor * as bar after reversal, J_k palindromic, cross-checks)."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "a6a19404dc0d",
+          "ts": "a0746984b992"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:h00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:18:46.398Z",
+        "reviewed_sha": "1774741be4c788e6a86af5617241bf69622832b0",
+        "evidence": "The single dash is in the section header \"## Corollary - complete system of bar-aware projections\", a title separator rather than prose punctuation.",
+        "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "4dcf17c235bc",
+          "ts": "a2faf5bd02a3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:19:48.000Z",
+        "reviewed_sha": "5f20285e49ed8b7568b7270a94df2e8de615d60e",
+        "evidence": "No em dashes in the rewritten remark; the header uses a colon."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "a6a19404dc0d",
+          "ts": "a0746984b992"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:h00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:18:46.436Z",
+        "reviewed_sha": "1774741be4c788e6a86af5617241bf69622832b0",
+        "evidence": "No list.",
+        "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "4dcf17c235bc",
+          "ts": "a2faf5bd02a3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:19:48.000Z",
+        "reviewed_sha": "5f20285e49ed8b7568b7270a94df2e8de615d60e",
+        "evidence": "No rhetorical triples; the list of cross-checks used is a factual enumeration."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "a6a19404dc0d",
+          "ts": "a0746984b992"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:h00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:18:46.476Z",
+        "reviewed_sha": "1774741be4c788e6a86af5617241bf69622832b0",
+        "evidence": "Ends on the conjugate-pair case, a content sentence.",
+        "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "4dcf17c235bc",
+          "ts": "a2faf5bd02a3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:19:48.000Z",
+        "reviewed_sha": "5f20285e49ed8b7568b7270a94df2e8de615d60e",
+        "evidence": "Ends on a mathematical sentence identifying the central projections with sums of e_lambda."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "a6a19404dc0d",
+          "ts": "a0746984b992"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:h00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:18:46.514Z",
+        "reviewed_sha": "1774741be4c788e6a86af5617241bf69622832b0",
+        "evidence": "None.",
+        "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "4dcf17c235bc",
+          "ts": "a2faf5bd02a3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:19:48.000Z",
+        "reviewed_sha": "5f20285e49ed8b7568b7270a94df2e8de615d60e",
+        "evidence": "None."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "a6a19404dc0d",
+          "ts": "a0746984b992"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:h00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:18:46.553Z",
+        "reviewed_sha": "1774741be4c788e6a86af5617241bf69622832b0",
+        "evidence": "The block is a corollary; its sentences state new consequences rather than restating the parent.",
+        "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "4dcf17c235bc",
+          "ts": "a2faf5bd02a3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:19:48.000Z",
+        "reviewed_sha": "5f20285e49ed8b7568b7270a94df2e8de615d60e",
+        "evidence": "States a consequence (e_lambda are *-projections, bar-fixed, paired by the sign twist) and proves it; does not restate the Baer-* proposition."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "a6a19404dc0d",
+          "ts": "a0746984b992"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:h00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:18:46.592Z",
+        "reviewed_sha": "1774741be4c788e6a86af5617241bf69622832b0",
+        "evidence": "None.",
+        "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "4dcf17c235bc",
+          "ts": "a2faf5bd02a3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:19:48.000Z",
+        "reviewed_sha": "5f20285e49ed8b7568b7270a94df2e8de615d60e",
+        "evidence": "None."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "a6a19404dc0d",
+          "ts": "a0746984b992"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:h00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:18:46.630Z",
+        "reviewed_sha": "1774741be4c788e6a86af5617241bf69622832b0",
+        "evidence": "\"complete system of orthogonal projections ... indexed by partitions of n\" is a precise claim, not inflation, and matches the Wedderburn decomposition in the sibling proof.",
+        "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "4dcf17c235bc",
+          "ts": "a2faf5bd02a3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:19:48.000Z",
+        "reviewed_sha": "5f20285e49ed8b7568b7270a94df2e8de615d60e",
+        "evidence": "'complete system of pairwise orthogonal central projections' is the precise content of cross-checks 1-2."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "a6a19404dc0d",
+          "ts": "a0746984b992"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:h00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:18:46.669Z",
+        "reviewed_sha": "1774741be4c788e6a86af5617241bf69622832b0",
+        "evidence": "\"chirality-twisted witnesses\" and \"real period witnesses\" are compact but readable technical labels.",
+        "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "4dcf17c235bc",
+          "ts": "a2faf5bd02a3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:19:48.000Z",
+        "reviewed_sha": "5f20285e49ed8b7568b7270a94df2e8de615d60e",
+        "evidence": "Removed the 'real period witnesses' / 'chirality-twisted witnesses' labels; all terms are defined in the cited blocks."
+      }
+    ]
+  }
+}

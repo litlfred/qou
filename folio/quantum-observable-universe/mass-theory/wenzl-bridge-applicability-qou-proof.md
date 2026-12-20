@@ -1,4 +1,4 @@
-*Proof.* The idea is that the aether supplies one trace on every
+The idea is that the aether supplies one trace on every
 $H_n(R, q)$, the categorical trace of $\mathbf{C}$ read through $\tau$,
 and that a Markov trace with a given parameter is unique. So the Markov
 trace is this categorical trace, and its weights can be read off from
@@ -77,7 +77,7 @@ The only inputs are the structure $(\mathbf{C}, A, \tau)$ of the
 parameter is chosen. The weights $s_\lambda(1, Q)$ vanish for $\lambda$ with
 more than two rows, consistent with the Temperley--Lieb quotient of Step 1.
 
-## Satisfaction of the hypotheses by the QOU aether
+**Satisfaction of the hypotheses by the QOU aether**
 
 | Hypothesis                                                            | QOU realisation                                                                                                                   |
 | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |

@@ -1,6 +1,6 @@
 Given a :refterm[nucleus]{#stable-nucleus} with $A$ nucleons and :refterm[transfer matrix]{#transfer-matrix-operator} chains $\{M_i\}_{i=0}^{A-2}$, this describes how adding one nucleon produces the $A+1$ nucleus. This inductive step is the engine behind every Skein polynomial computation. 
 
-## The inductive step: $A \to A+1$
+**The inductive step: $A \to A+1$**
 
 Given nucleus $\mathcal{N}(Z, N)$ with $A$ nucleons ordered $[\tau_0, \ldots, \tau_{A-1}]$ where $\tau_k \in \{\mathfrak{p}, \mathfrak{n}\}$. The braid has generators $\sigma_0, \ldots, \sigma_{A-2}$ with transfer matrix products $M_i$ and traced volumes $\hat{V}_i$.
 Add nucleon $\tau_A$ at position $A$.
@@ -30,7 +30,7 @@ where $\hat{V}_i'(q) = z \cdot (M_i')_{21} + (M_i')_{22}$, the second row of $M_
 
 **Rule 4: Crossing count grows by $A$.** Adding the $(A+1)$-th nucleon creates $A$ new crossings. The total crossing count goes from $\binom{A}{2}$ to $\binom{A+1}{2}$.
 
-## The recurrence at each generator
+**The recurrence at each generator**
 
 At generator $\sigma_i$, the coefficients $(a_i, b_i)$ in $M_i = \bigl(\begin{smallmatrix} a_i \\ b_i \end{smallmatrix}\bigr)$ satisfy the transfer matrix recurrence. Starting from $(a, b) = (0, 1)$, each new crossing with nucleon $j$ updates:
 
@@ -40,22 +40,22 @@ $$
 
 Explicitly: $a' = ac_j(q - q^{-1}) + ad_j + bc_j$ and $b' = ac_j + bd_j$.
 
-## Jet expansion interpretation
+**Jet expansion interpretation**
 
 The crossing product stratifies into jet orders. Jet order $r$ is the $(r+1)$-body correlation, present with multiplicity $\binom{k_i}{r}$. Adding nucleon $A$ increases the chiral degree at every existing generator by 1. Single beta decay is a 1-jet variation. The $Q$-value sums only over generators $\sigma_i$ with $i \leq p$, where $p$ is the converting nucleon's position. Unaffected generators cancel exactly.
 
-## Gröbner--Shirshov normal form
+**Gröbner--Shirshov normal form**
 
 The inductive construction produces a canonical normal form at every step. By Rules 1 and 2 the crossings at a fixed generator are contiguous in the braid word and the blocks are ordered by increasing generator index, so the nucleus element is a block-ordered product of linear factors $c\,\sigma_i + d \in H_A(q)$. 
 
-## Shell closure signatures
+**Shell closure signatures**
 
 At doubly-magic configurations $(p, p)$, the normal form exhibits special structure:
 1. **Palindromic histogram.** The word-length histogram is a palindrome. For $p \neq n$, it is not.
 2. **Dominant term jump.** The dominant coefficient jumps discontinuously. The ratio is larger at shell closures.
 3. **Shell energy gap.** The Hecke reduction energy drops at shell closures and jumps at the next step.
 
-## Complexity bound and magic-shell folding
+**Complexity bound and magic-shell folding**
 
 The total number of matrix multiplications to build $\bar{\mathcal{N}}(A)$ without shell-folding is $C_{\mathrm{bare}}(A) = \binom{A}{2}$.
 

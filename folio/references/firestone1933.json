@@ -1,0 +1,12 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "firestone1933",
+  "type": "article-journal",
+  "title": "A new analogy between mechanical and electrical systems",
+  "author": [{ "family": "Firestone", "given": "Floyd A." }],
+  "container-title": "Journal of the Acoustical Society of America",
+  "volume": "4",
+  "page": "249-267",
+  "issued": { "date-parts": [[1933]] },
+  "note": "Mobility analogy: mass corresponds to a grounded capacitance. Citation checked against the Wikipedia article Mobility analogy, not the paper."
+}

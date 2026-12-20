@@ -4,7 +4,7 @@ The idea is that the diagonal entry is an explicit rational function of $q$ that
 $$
   a_T(i) = \frac{q - q^{-1}}{1 - q^{-2\rho}}, \qquad \rho = \rho_T(i).
 $$
-So the diagonal entry of $A^\lambda_{\mu,\nu}(\sigma_i)$ at $T$ is $a_T(i)$. This identification is taken from those sources and is not proved here. The rest of the proof is a computation with $a_T(i)$ in the rational function field $K(q)$, valid over any field $K$.
+So the diagonal entry of $A^\lambda_{\mu,\nu}(\sigma_i)$ at $T$ is $a_T(i)$. This identification is taken from those sources. The rest of the proof is a computation with $a_T(i)$ in the rational function field $K(q)$, valid over any field $K$.
 
 *$\rho$ is never zero.* The entries $i$ and $i+1$ of a standard tableau cannot lie on the same diagonal. If they did, then since entries increase along rows and columns, $i+1$ would sit at $(r+k, c+k)$ with $k \ge 1$, where $(r,c)$ holds $i$. The cell $(r+k-1, c+k)$ directly above it lies in the diagram. It is in row at least $r$ and in a column to the right of $c$, so its entry exceeds $i$, and it is above $i+1$, so its entry is less than $i+1$. No integer lies strictly between $i$ and $i+1$. So $\rho \neq 0$, the denominator $1 - q^{-2\rho}$ is a nonzero element of $K(q)$, and the two cases below cover every tableau.
 
