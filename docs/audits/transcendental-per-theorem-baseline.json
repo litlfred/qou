@@ -280,7 +280,7 @@
   "QOU/Transcendental/MassTheory/CyclicFaddeevZeta4PartnerBridge.lean": 4,
   "QOU/Transcendental/MassTheory/DilogPartBAEAssembly.lean": 5,
   "QOU/Transcendental/MassTheory/DilogPartBAEFinal.lean": 4,
-  "QOU/Transcendental/MassTheory/DilogPartBEulerTail.lean": 5,
+  "QOU/Transcendental/MassTheory/DilogPartBEulerTail.lean": 2,
   "QOU/Transcendental/MassTheory/DiprotonResponseClosedForm.lean": 3,
   "QOU/Transcendental/MassTheory/DiprotonSecondOrder.lean": 2,
   "QOU/Transcendental/MassTheory/DirichletLChiMinus3DoubleIntegral.lean": 4,
