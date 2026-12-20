@@ -51,7 +51,7 @@
   -- Ref: [leitner2026] bean qou-52ch
 -/
 
-import QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower
+import QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower.AllAnglesGtTwoPiDivNine
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoAngleSum
 import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavity
