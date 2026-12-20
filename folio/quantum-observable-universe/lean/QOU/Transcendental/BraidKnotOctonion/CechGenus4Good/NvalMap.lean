@@ -1,6 +1,8 @@
 import QOU.Transcendental.BraidKnotOctonion.CechSubdivMesh
+import QOU.Transcendental.BraidKnotOctonion.CechSubdivMesh.DistLtOfMemFam
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4Cover
 import QOU.Transcendental.BraidKnotOctonion.CechSphereComparison
+import QOU.Transcendental.BraidKnotOctonion.CechSphereComparison.SphereEquivMap
 import QOU.Transcendental.BraidKnotOctonion.CechKummerSurface
 
 /-!
@@ -14,9 +16,7 @@ Archimedean step: T3 nval_map
 -/
 
 open CategoryTheory TopologicalSpace
-
 namespace CentralExtension.Cech
-
 open CechGerbe
 
 /-- Pushing a cochain forward changes its nerve values by the homomorphism. -/
@@ -29,4 +29,5 @@ theorem nval_map {X : Type} [TopologicalSpace X] {G H : Type} [TopologicalSpace 
   split_ifs
   · rfl
   · exact (map_one φ).symm
+
 end CentralExtension.Cech

@@ -14,17 +14,21 @@ Archimedean step: T3 degH2_injective
 -/
 
 open CategoryTheory Opposite TopologicalSpace
-namespace CentralExtension.Cech.Genus4
+namespace CentralExtension.Cech.TriSurface
 open CechGerbe
 open NerveNormalize (IsCocycle V2 V1 w1 w2)
 local notation "NC" => NerveNormalize.cob
-variable {G : Type} [TopologicalSpace G] [CommGroup G] [IsTopologicalGroup G]
-  [DiscreteTopology G]
+variable {nV nE nF : ℕ} (S : TriSurface nV nE nF)
+/-! ### The degree of a cochain on the star cover -/
 
-theorem degH2_injective : Function.Injective (degH2 (G := G)) := by
+variable {G : Type} [TopologicalSpace G] [CommGroup G] [IsTopologicalGroup G]
+  [DiscreteTopology G] [NeZero nF] [S.Valid]
+
+theorem degH2_injective : Function.Injective (S.degH2 (G := G)) := by
   intro x y h
   induction x using Quot.ind with
   | mk c₁ =>
     induction y using Quot.ind with
-    | mk c₂ => exact Quot.sound (rel_of_degS_eq c₁ c₂ h)
-end CentralExtension.Cech.Genus4
+    | mk c₂ => exact Quot.sound (S.rel_of_degS_eq c₁ c₂ h)
+
+end CentralExtension.Cech.TriSurface

@@ -74,6 +74,11 @@ export default chapter({
         "shell-filling-rule-table-data",
         "shell-filling-electronegativity-ilp",
         "valence-from-braid",
+        "rydberg-content-ladder",
+        "rydberg-scale-balance",
+        "rydberg-qdim-ladder-not-rydberg",
+        "p-shell-term-ratio",
+        "p-shell-term-ratio-proof",
       ],
     }),
     section({

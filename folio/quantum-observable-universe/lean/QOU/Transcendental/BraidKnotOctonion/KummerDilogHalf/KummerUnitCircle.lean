@@ -4,6 +4,7 @@ import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle
 import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle.TetAnglesExpSum
 import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
 import QOU.Transcendental.QCalculus.ComplexDilogarithmInversion
+import QOU.Transcendental.QCalculus.ComplexDilogarithmInversion.ContinuousAtReCLiTwoExt
 import QOU.Transcendental.BraidKnotOctonion.Clausen
 import QOU.Transcendental.BraidKnotOctonion.Clausen.HasDerivAtCl2
 
