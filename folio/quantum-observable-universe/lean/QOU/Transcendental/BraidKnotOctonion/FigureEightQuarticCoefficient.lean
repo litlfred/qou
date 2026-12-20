@@ -37,6 +37,9 @@ whose term-wise integration gives `a₂ = −τ/4` and `a₄ = −v₃/8`
 - [neumann-zagier1985] Neumann & Zagier, Topology 24 (1985). https://doi.org/10.1016/0040-9383(85)90004-7
 - [leitner2026] computations/qbeta/qbeta_ohtsuki_nz_bridge_b4_probe.py (the measurement);
   QOU/Knot/FigureEightComplexVolume.lean (the order-u² file this extends).
+
+Archimedean step: T3 `quarticModulus_pos`. The remaining 8 statement(s) of this file are one per module in the `FigureEightQuarticCoefficient/` chain; import `QOU.Transcendental.BraidKnotOctonion.FigureEightQuarticCoefficient.ImV₄₁quartic` for all of them.
+
 -/
 
 namespace QOU.Knot.FigureEightQuarticCoefficient
@@ -55,59 +58,5 @@ theorem quarticModulus_pos : 0 < quarticModulus := by
 /-- `a₄ = i·√3/24`. -/
 noncomputable def a₄ : ℂ := ⟨0, quarticModulus⟩
 
-@[simp] theorem a₄_re : a₄.re = 0 := rfl
-@[simp] theorem a₄_im : a₄.im = quarticModulus := rfl
-
-/-- The NZ longitude's linear coefficient (cusp modulus): `τ = −i·√3`.
-CCGLS A-polynomial recognition — probe-certified input, see the module
-docstring's provenance tier. -/
-noncomputable def tau : ℂ := ⟨0, -Real.sqrt 3⟩
-
-/-- The NZ longitude's cubic coefficient: `v₃ = −i·√3/3`. CCGLS
-recognition `(0, ∓1, 3)` — probe-certified input. -/
-noncomputable def v₃ : ℂ := ⟨0, -(Real.sqrt 3 / 3)⟩
-
-/-- **NZ integration, order u²:** `𝔙 = 𝔙₀ − ½∫v` integrates `τ·u` to
-`−τu²/4`, so `a₂ = −τ/4` — and the file's `a₂ = i√3/4` is exactly that. -/
-theorem a₂_eq_neg_tau_div_four : a₂ = -tau / 4 := by
-  unfold a₂ tau cuspModulus
-  apply Complex.ext <;> simp
-
-/-- **NZ integration, order u⁴:** `−½∫ v₃u³ = −v₃u⁴/8`, so `a₄ = −v₃/8` —
-and with the recognized `v₃ = −i√3/3` this IS `i·√3/24`, the E1/E1b
-measured value, now derived rather than only measured. -/
-theorem a₄_eq_neg_v₃_div_eight : a₄ = -v₃ / 8 := by
-  unfold a₄ v₃ quarticModulus
-  apply Complex.ext <;> simp
-  ring
-
-/-- The quartic-extended deformed complex volume
-`𝔙(u) = 𝔙₀ + a₂u² + a₄u⁴`. -/
-noncomputable def V₄₁quartic (u : ℂ) : ℂ := (VOL_4_1 : ℂ) + a₂ * u ^ 2 + a₄ * u ^ 4
-
-@[simp] theorem V₄₁quartic_zero : V₄₁quartic 0 = (VOL_4_1 : ℂ) := by
-  simp [V₄₁quartic]
-
-/-- The quartic extension agrees with the order-u² model up to the `a₄u⁴`
-term. -/
-theorem V₄₁quartic_eq_V₄₁_add (u : ℂ) :
-    V₄₁quartic u = V₄₁ u + a₄ * u ^ 4 := by
-  unfold V₄₁quartic V₄₁
-  ring
-
-/-- NZ evenness survives the extension: `𝔙(−u) = 𝔙(u)`. -/
-theorem V₄₁quartic_even (u : ℂ) : V₄₁quartic (-u) = V₄₁quartic u := by
-  unfold V₄₁quartic
-  ring
-
-/-- The imaginary part through order u⁴:
-`Im 𝔙 = (√3/4)(Re²u − Im²u) + (√3/24)·Re(u⁴)` — the diagonal structure of
-`imV₄₁` plus the quartic correction. -/
-theorem imV₄₁quartic (u : ℂ) :
-    (V₄₁quartic u).im
-      = cuspModulus * (u.re ^ 2 - u.im ^ 2) + quarticModulus * (u ^ 4).re := by
-  rw [V₄₁quartic_eq_V₄₁_add, Complex.add_im, imV₄₁]
-  congr 1
-  simp [Complex.mul_im]
 
 end QOU.Knot.FigureEightQuarticCoefficient

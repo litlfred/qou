@@ -6,6 +6,7 @@ import mpmath as mp
 from mpmath import mpf
 from qou_substrate.precision import set_compute_dps
 import tetrahedral_3d_simplicial_binding as T
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 set_compute_dps(30); ctx.prec = 200
 HERE = pathlib.Path(__file__).resolve().parent
 r = json.loads((HERE.parent / "two_coupling_scale_g" / "result.json").read_text(), parse_float=str)
@@ -56,4 +57,4 @@ for win in (1, 3, 10):
                           "spread_g_over_Ceff": mp.nstr(spread([x / c[0] for x, c in zip(g, C)]), 6)}
     print(win, out[f"w_in={win}"], flush=True)
 out["pass_bar_1.3"] = bool(min(mpf(out[f"w_in={w}"]["spread_g_over_Ceff"]) for w in (1, 3, 10)) <= mpf("1.3"))
-(HERE / "result.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
+(HERE / "result.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default)); print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

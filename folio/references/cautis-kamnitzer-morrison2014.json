@@ -1,6 +1,11 @@
 {
   "$schema": "folio-reference/v1",
   "id": "cautis-kamnitzer-morrison2014",
+  "library": {
+    "docId": "arxiv-1210.6437v4",
+    "dir": "library/arxiv-1210.6437v4",
+    "stage": "candidates"
+  },
   "type": "article-journal",
   "title": "Webs and quantum skew Howe duality",
   "author": [
@@ -30,5 +35,5 @@
   },
   "DOI": "10.1007/s00208-013-0984-4",
   "URL": "https://doi.org/10.1007/s00208-013-0984-4",
-  "note": "arXiv:1210.6437 [math.GT]. Crossref-verified DOI 10.1007/s00208-013-0984-4."
+  "note": "arXiv:1210.6437 [math.GT]. Crossref-verified DOI 10.1007/s00208-013-0984-4. Referenced (fair-use) entry at library/arxiv-1210.6437v4/ (arXiv v4; licence arXiv non-exclusive distribution, not open; PDF held in litlfred/qou-private), ingested 2026-12-18."
 }

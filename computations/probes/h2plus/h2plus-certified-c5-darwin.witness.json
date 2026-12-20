@@ -1,0 +1,65 @@
+{
+  "computation": "h2plus-certified-c5-darwin",
+  "issue": 14736,
+  "arithmetic": "exact rationals",
+  "alpha": "CODATA 2022 (measured input, labelled; prefactor only)",
+  "cited": [
+    "Hardy inequality 1/r^2 <= 4|grad|^2",
+    "hydrogen ground energy",
+    "Temple inequality"
+  ],
+  "points": [
+    {
+      "R": "3/2",
+      "Q_trial": [
+        "7.0102969108556",
+        "7.010296910868"
+      ],
+      "error_radius": "0.004576",
+      "psi_at_nucleus_sq": [
+        "0.278748792567",
+        "0.279112910394"
+      ],
+      "darwin_Eh": [
+        "4.66330183231e-5",
+        "4.66939330742e-5",
+        "6.09e-8"
+      ]
+    },
+    {
+      "R": "2",
+      "Q_trial": [
+        "5.2695636757168",
+        "5.2695636757184"
+      ],
+      "error_radius": "0.0009334",
+      "psi_at_nucleus_sq": [
+        "0.209632138761",
+        "0.209706414703"
+      ],
+      "darwin_Eh": [
+        "3.5070212423e-5",
+        "3.50826383472e-5",
+        "1.24e-8"
+      ]
+    },
+    {
+      "R": "3",
+      "Q_trial": [
+        "3.9266528817813",
+        "3.9266528817813"
+      ],
+      "error_radius": "9.673e-5",
+      "psi_at_nucleus_sq": [
+        "0.156232705321",
+        "0.15624040265"
+      ],
+      "darwin_Eh": [
+        "2.61368041914e-5",
+        "2.61380919088e-5",
+        "1.29e-9"
+      ]
+    }
+  ],
+  "durationMs": 337690
+}

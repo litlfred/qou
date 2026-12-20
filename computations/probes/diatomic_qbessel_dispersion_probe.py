@@ -4,6 +4,7 @@ from mpmath import mp, mpf, asin, sinh, log, pi, sqrt, nstr
 from qou_substrate.precision import set_compute_dps
 set_compute_dps()
 from qou_substrate.constants import q_at
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 q = q_at(); p = 1/q; P = q+1/q-2
 L = log(q)
 theta = 2*asin(sinh(L/2)); N = pi/theta; N0 = pi/L
@@ -37,5 +38,5 @@ for nu in (mpf(0), mpf(1)/2, mpf(1)):
     res[str(nu)] = {"zeros": [nstr(z,8) for z in zs], "ratios": rat}
 out["hahn_exton"] = res
 out["PQ1"] = bool(abs(N-N0)/N0 < mpf('0.001'))
-json.dump(out, open("docs/audits/diatomic/2026-12-12-qbessel-dispersion-output.json","w"), indent=1)
-print(json.dumps(out, indent=1))
+json.dump(out, open("docs/audits/diatomic/2026-12-12-qbessel-dispersion-output.json","w"), indent=1, default=_mpf_strict_json_default)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
