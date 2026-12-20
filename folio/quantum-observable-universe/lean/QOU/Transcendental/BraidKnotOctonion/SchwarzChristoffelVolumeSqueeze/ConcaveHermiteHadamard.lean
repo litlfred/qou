@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Convex.Deriv
 import QOU.Core.ConcaveHermiteHadamardStagedCut
 import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume
+import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume.TendstoLogBorromeanKashaevVol
 
 /-!
 # `SchwarzChristoffelVolumeSqueeze`, step 1 of 12: `concave_hermite_hadamard`
