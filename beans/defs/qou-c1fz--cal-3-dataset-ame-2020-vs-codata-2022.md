@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-10-04T15:10:19Z
-updated_at: 2026-11-29T10:26:16Z
+updated_at: 2026-12-20T11:23:52Z
 parent: qou-2002
 ---
 
@@ -28,3 +28,6 @@ Added `cal3_q_beta_dataset_diagnostics()` and `assert_cal3_q_beta_dataset_consis
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-20 — still waiting on the owner (accuracy lane triage, https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+No dataset ruling (AME-2020 vs CODATA-2022 for Q_beta) in docs/coordination/owner-rulings.md as of main d50adb012f. Default stays AME-2020. The separation is 0.207σ, so nothing downstream is gated on it. Related hygiene fix for the N=3 probe's naming: PR #16098 (qou-cgbd).
