@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-even-twist-action-convexity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:even-twist-action-convexity",
+  "kind": "proof",
+  "title": "Proof that the even-twist trace is convex",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-even-twist-action-convexity"
+  ],
+  "text": "even-twist-action-convexity-proof.md",
+  "provenance": "authored"
+}

@@ -2,6 +2,7 @@ import QOU.Transcendental.MassTheory.BlochRigidity.Abstract
 import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.EqMulOfFiveTermS
 import QOU.MassTheory.BlochRigidity.ReebPlane
 import QOU.Transcendental.MathlibExt.Dolbeault
+import QOU.Transcendental.MathlibExt.Dolbeault.DzbarDzOfRealIm
 import QOU.Transcendental.MassTheory.BlochRigidity.Regularity
 import QOU.Transcendental.MassTheory.BlochRigidity.Instance
 
