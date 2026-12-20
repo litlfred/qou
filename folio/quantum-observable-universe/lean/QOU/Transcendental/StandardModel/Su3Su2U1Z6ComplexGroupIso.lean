@@ -414,6 +414,11 @@ theorem zmod6ToRoots6_bijective : Function.Bijective zmod6ToRoots6 := by
 noncomputable def kerSmCoverEquivZMod6 : ↥smCoverHom.ker ≃* Multiplicative (ZMod 6) :=
   kerSmCoverEquivRoots6.trans (MulEquiv.ofBijective zmod6ToRoots6 zmod6ToRoots6_bijective).symm
 
+/-- Exact cardinality of `ker smCoverHom` is `6`. -/
+theorem natCard_ker_smCoverHom : Nat.card ↥smCoverHom.ker = 6 := by
+  rw [Nat.card_congr kerSmCoverEquivZMod6.toEquiv, Nat.card_congr Multiplicative.toAdd]
+  exact Nat.card_zmod 6
+
 end BaezHuertaGroupIso
 
 end QOU.StandardModel.Su3Su2U1Z6GroupAndCommutant
