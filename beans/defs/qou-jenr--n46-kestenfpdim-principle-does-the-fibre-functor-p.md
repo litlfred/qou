@@ -26,3 +26,5 @@ Owner steer: "Try. On observability axioms. See noether cooev ring". `QOU/Core/V
 
 ## 2026-12-20 — n ≥ 2 from the axioms given loop scalar ≠ 1 (PR #16162, issue #16161)
 Owner: "Can we. Derive?" (the invariant-embedding premise of #16148). It is used only for n ≥ 2. `QOU/Core/FibreRankLoopScalar.lean`: n = 0 is excluded by the axioms (volume form + faithful τ); n = 1 forces the loop scalar τ(ev∘coev) = 1 (snake identity). So loopScalar ≠ 1 + axiom 3(b) ⇒ n = 2 ⇒ co-amenable (`coamenable_of_loopScalar_ne_one`). Rank-one fibres exist at loop value 1 (Bichon 2003), so the condition is needed unless added as an axiom; owner card pending.
+
+- 2026-12-20 13:11Z owner card: "Keep it as a hypothesis" (loop scalar ≠ 1 stays a hypothesis, not an axiom; no paper change).
