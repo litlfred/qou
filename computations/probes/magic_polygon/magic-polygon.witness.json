@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T13:51:40.155022+00:00",
-  "commitSha": "4d71c05c2bb23898ccbea743a8617007b26c846f",
+  "computedAt": "2026-12-20T14:23:08.003764+00:00",
+  "commitSha": "71d9cf424abdc4a3c118547cbec654d62d32ba1c",
   "assertions": [
     {
       "name": "group_closures_are_the_ladder",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 25102,
+  "durationMs": 48972,
   "computation": "magic-polygon",
   "scriptFile": "magic_polygon_probe.py",
-  "scriptHash": "cfeaafb506eb",
-  "scriptCommitSha": "0a7f843c42171130f66aebbe8bcb051e83f1d284",
+  "scriptHash": "8591fd156fa6",
+  "scriptCommitSha": "71d9cf424abdc4a3c118547cbec654d62d32ba1c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -165,6 +165,68 @@
           82,
           126
         ]
+      }
+    },
+    "cumulative_cutoff_sensitivity": {
+      "140": {
+        "plain_C_eq_2D": {
+          "runs": [],
+          "best_hits": 5
+        },
+        "centroid_C_eq_2D": {
+          "runs": [],
+          "best_hits": 6
+        },
+        "centroid_C_eq_4D": {
+          "runs": [
+            [
+              "233/9048",
+              "403/13534"
+            ]
+          ],
+          "best_hits": 7
+        },
+        "corpus_point_q0_minus_1_mu_half_passes": true
+      },
+      "168": {
+        "plain_C_eq_2D": {
+          "runs": [],
+          "best_hits": 5
+        },
+        "centroid_C_eq_2D": {
+          "runs": [],
+          "best_hits": 5
+        },
+        "centroid_C_eq_4D": {
+          "runs": [
+            [
+              "233/9048",
+              "229/8740"
+            ]
+          ],
+          "best_hits": 7
+        },
+        "corpus_point_q0_minus_1_mu_half_passes": false
+      },
+      "184": {
+        "plain_C_eq_2D": {
+          "runs": [],
+          "best_hits": 5
+        },
+        "centroid_C_eq_2D": {
+          "runs": [],
+          "best_hits": 5
+        },
+        "centroid_C_eq_4D": {
+          "runs": [
+            [
+              "233/9048",
+              "229/8740"
+            ]
+          ],
+          "best_hits": 7
+        },
+        "corpus_point_q0_minus_1_mu_half_passes": false
       }
     },
     "exploratory_post_hoc_mu_half_candidates": {

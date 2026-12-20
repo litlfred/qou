@@ -51,5 +51,8 @@ post-hoc 1-1/q0 0.0990817160443 False [2, 8, 20, 40, 50, 82, 126]
 post-hoc ln q0 0.10434072032 True [2, 8, 20, 28, 50, 82, 126]
 post-hoc (q0-1/q0)/2 0.104530149398 True [2, 8, 20, 28, 50, 82, 126]
 post-hoc q0^(1/2)-q0^(-1/2) 0.104388058259 True [2, 8, 20, 28, 50, 82, 126]
+cap 140 {'plain_C_eq_2D': (0, 5), 'centroid_C_eq_2D': (0, 6), 'centroid_C_eq_4D': (1, 7), 'corpus_point_q0_minus_1_mu_half_passes': True}
+cap 168 {'plain_C_eq_2D': (0, 5), 'centroid_C_eq_2D': (0, 5), 'centroid_C_eq_4D': (1, 7), 'corpus_point_q0_minus_1_mu_half_passes': False}
+cap 184 {'plain_C_eq_2D': (0, 5), 'centroid_C_eq_2D': (0, 5), 'centroid_C_eq_4D': (1, 7), 'corpus_point_q0_minus_1_mu_half_passes': False}
 predictions: {'P1': True, 'P2': True, 'P3': False, 'P4': ['-1/11', '19/27'], 'P5': {'plain': '0', 'centroid': '0'}}
 ✓ Witness: magic-polygon.witness.json  (1 assertions, all passed)

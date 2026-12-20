@@ -79,8 +79,15 @@ The same exact breakpoint scan, run along rays C = rD:
 | C = 2D | none (best 5 of 7) | |
 | C = (35/6)D (MHO ²⁰⁸Pb ray, comparison only) | t ∈ [0.021589, 0.024785] | MHO point t = 0.024 passes |
 
-- **P7 holds.** There is a 7-of-7 window on the μ = ½ ray, and the corpus point C = −(q₀−1)
-  lies outside it. This confirms the numeric 6 of 7 from 2026-12-06 exactly.
+- **P7 holds at the cut-off 184, but the verdict on the corpus point depends on the
+  cut-off.** There is a 7-of-7 window on the μ = ½ ray at every cut-off tested. The corpus
+  point C = −(q₀−1) lies outside it at 168 and 184, because 164 enters the top seven. At 140,
+  the cut-off used by `framing_spin_orbit_dirac_scale_probe.py`, it lies inside: the window
+  widens to t ∈ [0.02575, 0.02978]. That probe's merged finding (q₀ inside the 7-of-7 window
+  43/39 < q < 19/17 under D = −(q−1)/4) and this one agree once the cut-off is fixed. The
+  ladder closes at 126 and the next oscillator closure is 168, so 140 never sees whether a
+  false closure appears between 126 and 168. 184 does, and that is why it is the stricter
+  test. See the sensitivity table below.
 - **P8 holds.** No t on the centroid ribbon ray works.
 - **P9 holds.** The MHO ray has a window, and the MHO point is inside it.
 
@@ -98,10 +105,27 @@ The window is s ∈ [0.10301, 0.10480].
 | (q₀ − q₀⁻¹)/2 | 0.104530 | yes |
 | q₀^½ − q₀^−½ | 0.104388 | yes |
 
+At the cut-off 140 the window is wider and q₀ − 1 passes as well (table below). So the
+split below holds only at the stricter cut-offs 168 and 184.
+
 The three that pass are odd under q ↔ 1/q, and agree with ln q₀ up to O(ln³ q₀). The two
 that fail are not odd, and differ from ln q₀ at O(ln² q₀). So the window cannot tell apart
 any strength that is bar-odd to second order. μ = ½ itself (D = C/4) is still a named
 choice, not derived.
+
+### Cut-off sensitivity (added after reconciling with the 2026-12 framing probe)
+
+The gap criterion counts closures up to a cumulative cut-off. Here are the results at three
+cut-offs, as the number of 7-of-7 runs (best hits):
+
+| cut-off | ribbon C = 2D, plain | ribbon C = 2D, centroid | μ = ½ ray, C = 4D | corpus point C = −(q₀−1), D = C/4 |
+|---|---|---|---|---|
+| 140 | 0 (5) | 0 (6) | 1 (7), t ∈ [0.02575, 0.02978] | passes |
+| 168 | 0 (5) | 0 (5) | 1 (7), t ∈ [0.02575, 0.02620] | fails (164) |
+| 184 | 0 (5) | 0 (5) | 1 (7), t ∈ [0.02575, 0.02620] | fails (164) |
+
+The single-ribbon exclusion holds at every cut-off. Whether the corpus point passes on the
+μ = ½ ray, and the bar-odd split above, depend on it.
 
 ## What this means for the conjecture
 

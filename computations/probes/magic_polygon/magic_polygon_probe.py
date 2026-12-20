@@ -347,6 +347,23 @@ def main():
         ok, top = gap_test(t, "centroid", F(4))
         post[label] = {"s": _mp.nstr(v, 20), "passes": ok, "top7": top}
         print("post-hoc", label, _mp.nstr(v, 12), ok, top)
+    # Cut-off sensitivity (added after reconciling with framing_spin_orbit_dirac_scale_probe.py,
+    # which counts closures up to 140, not 184).
+    global CUM_MAX
+    sens = {}
+    saved = CUM_MAX
+    for cap in (140, 168, 184):
+        CUM_MAX = cap
+        row = {}
+        for label, conv, r in (("plain_C_eq_2D", "plain", F(2)), ("centroid_C_eq_2D", "centroid", F(2)),
+                               ("centroid_C_eq_4D", "centroid", F(4))):
+            sc = ribbon_gap_scan(conv, r)
+            row[label] = {"runs": sc["satisfying_runs"], "best_hits": sc["best"]["hits"]}
+        row["corpus_point_q0_minus_1_mu_half_passes"] = gap_test((q0 - 1) / 4, "centroid", F(4))[0]
+        sens[str(cap)] = row
+        print("cap", cap, {k: (v if not isinstance(v, dict) else (len(v["runs"]), v["best_hits"])) for k, v in row.items()})
+    CUM_MAX = saved
+    wb.add_data("cumulative_cutoff_sensitivity", sens)
     wb.add_data("exploratory_post_hoc_mu_half_candidates", {
         "note": "not preregistered; chosen after the window was seen; look-elsewhere applies",
         "results": post})
