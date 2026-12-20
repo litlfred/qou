@@ -25,7 +25,8 @@ q0 = Q_MP
 VOL41 = 2 * mp.clsin(2, mp.pi / 3)
 Z41 = mp.expjpi(mp.mpf(1) / 3)
 MU_E = mp.mpf(MASS_RATIO_MU_E_STR)   # comparison only
-ME_MEV = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+ME_MEV = +_CODATA_M_E
 
 checks = []
 

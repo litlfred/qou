@@ -31,7 +31,8 @@ from meson_em_sinh_closed_form import _alpha_em_inv_derived  # noqa: E402
 
 mp.mp.dps = 50
 q = Q_MP
-ME = mp.mpf("0.51099895069")  # MeV; the corpus energy unit (same as ring_binding_probe)
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+ME = +_CODATA_M_E  # MeV; the corpus energy unit (same as ring_binding_probe)
 
 h = q - 1 / q
 two = q + 1 / q

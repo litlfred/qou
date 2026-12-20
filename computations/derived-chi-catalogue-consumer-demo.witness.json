@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-07T03:52:20.890787+00:00",
-  "commitSha": "ff94afa3721669f6a4699e8b7772f488e32aad0a",
+  "computedAt": "2026-12-19T06:55:21.396837+00:00",
+  "commitSha": "522eed2946be976120ffb558c95ae4e02eac5f86",
   "assertions": [
     {
       "name": "catalogue_reachable_and_schur_weyl_consistent",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 18,
   "computation": "derived-chi-catalogue-consumer-demo",
   "scriptFile": "derived_chi_catalogue_consumer_demo.py",
-  "scriptHash": "55623922041d",
-  "scriptCommitSha": "a45a9cb256e0820e17514f0879c80ba2585cfafb",
+  "scriptHash": "29fe1a8e396e",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -40,7 +40,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "40f22203f532b1f1"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -52,5 +52,7 @@
   "data": {
     "schur_weyl_identity_under_catalogue_lookup": "4·χ^(3) + 2·χ^(2,1) = tr_{V⊗³}(β_Bor) = 8 − 6h⁴ − 2h⁶  (verified to 1e-40 at q = 1.10997859556 and 1.05)",
     "phase_3_next_step": "Phase 2 adds Trefoil/Cinquefoil/4₁ rows; Phase 3 swaps extracted χ^λ reads in closed_form_tau_M.py + the per-atom mass sweep for `lookup_derived` calls. The failing-loud guard then enforces that any site asking for `tier='derived'` cannot silently consume a `cal-anchored` value."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "identity checked at test q 1.10997859556 and 1.05; no pinned q0 is used (qou-6irj)"
 }

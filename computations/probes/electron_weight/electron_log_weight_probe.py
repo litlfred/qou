@@ -32,7 +32,8 @@ tau_e = q**3 * y3
 E0 = 1 / (q * (q - 1))                 # E0/m_e
 R = tau_e / hbar**2
 M = mpf("1836.152673426")
-me_MeV = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+me_MeV = +_CODATA_M_E
 lbar_p_fm = mpf("0.21030891")
 
 checks = []

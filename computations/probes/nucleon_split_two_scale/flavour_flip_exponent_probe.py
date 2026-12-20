@@ -27,7 +27,8 @@ print("model, derived unit: flavour cell (k=2) / m_e", mp.nstr(2 * L * c, 15))
 print("model, log chart: proton mass in nats M/|c|", mp.nstr(M / c, 12))
 print()
 print("-- comparison boundary (data enter only here) --")
-me = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+me = +_CODATA_M_E
 for uname, u in (("derived |c|", c), ("E0 (comparison)", E0)):
     for lab, t in (("CODATA m_n-m_p 1.29333", mpf("1.29333205")),
                    ("GLR 2020 QCD 1.87", mpf("1.87")),
