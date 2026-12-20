@@ -3928,6 +3928,14 @@ import QOU.Transcendental.FormalGroups.LogAdditivityDomain
 import QOU.Transcendental.FormalGroups.LogAdditivityDomain.LogFDefectMemPeriod
 import QOU.Transcendental.FormalGroups.MultiplicativeFormalGroupRealPlace
 import QOU.Transcendental.FrechetShohat
+import QOU.Transcendental.FrechetShohat.HasStieltjesMomentsSchwinger
+import QOU.Transcendental.FrechetShohat.IntegrablePowSchwingerMeasure
+import QOU.Transcendental.FrechetShohat.IntegralPowSchwingerMeasure
+import QOU.Transcendental.FrechetShohat.SchwingerDensityEq
+import QOU.Transcendental.FrechetShohat.SchwingerDensityMeasurable
+import QOU.Transcendental.FrechetShohat.SchwingerMeasureIioZero
+import QOU.Transcendental.FrechetShohat.SchwingerMeasureUniv
+import QOU.Transcendental.FrechetShohat.TendstoProbabilityMeasureUnique
 import QOU.Transcendental.FrobeniusNorm
 import QOU.Transcendental.HeckeTemperleyLieb.BarWeightFamily
 import QOU.Transcendental.HeckeTemperleyLieb.ChannelRangeGrowthClassReal
