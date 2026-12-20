@@ -556,7 +556,7 @@
   "QOU/Transcendental/Nuclear/QHankelOrthogonalityAndInversionReal.lean": 1,
   "QOU/Transcendental/Nuclear/QTetFccDeficitClosedForm.lean": 5,
   "QOU/Transcendental/Nuclear/SilverRatioCounitExclusionReal.lean": 1,
-  "QOU/Transcendental/Nuclear/SpectatorEnergyMap.lean": 11,
+  "QOU/Transcendental/Nuclear/SpectatorEnergyMap.lean": 2,
   "QOU/Transcendental/Nuclear/Stokes3LargeOrderAmplitude.lean": 4,
   "QOU/Transcendental/Nuclear/ThetaKAV5DefinitionReal.lean": 2,
   "QOU/Transcendental/Nuclear/ThomaeJacksonCoulombAndAlphaTunnelingReal.lean": 1,
