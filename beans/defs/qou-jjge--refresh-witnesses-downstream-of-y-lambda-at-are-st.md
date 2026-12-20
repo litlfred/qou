@@ -2,7 +2,7 @@
 # qou-jjge
 $schema: bean/1.0.0
 title: 'REFRESH: witnesses downstream of y_lambda_at are stale in their last ~20 digits after the 30->50 cap raise'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -72,3 +72,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-20: claimed and re-measured (thread "Drain the stability backlog chores")
+PR #5641 merged 2026-08-24T12:59Z. Name-grep consumers of y_lambda_at: 177 producer files and 106 witnesses. 80 of those witnesses were regenerated after the cap raise, which leaves 25 candidates (plus module-alias readers that a name grep cannot see). Re-running the 25 with a 300 s timeout each to measure which fields actually move.
