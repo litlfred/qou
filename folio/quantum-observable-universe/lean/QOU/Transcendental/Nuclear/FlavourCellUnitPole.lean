@@ -1,3 +1,4 @@
+import QOU.Transcendental.Nuclear.FlavourCellUnitPole.CellTendstoZeroOfContinuous
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Tactic
@@ -25,71 +26,10 @@ pole at `q = 1` as `U(q) = m / ((q − 1)·g(q))`, with `g` continuous at 1 and 
 * `cell_tendsto_zero_of_continuous`: a unit without a pole (continuous at 1) gives `0`.
 
 No physical value enters. Which unit is the right one is open (U-1 is a Reading).
+
+This file is split into a chain under `FlavourCellUnitPole/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; it is the chain end.
+Names and namespaces are unchanged.
+
 -/
-
-namespace QOU.Transcendental.Nuclear.FlavourCellUnitPole
-
-open Filter Topology
-
-/-- `log q / (q − 1) → 1` as `q → 1`, `q ≠ 1`: the slope of `log` at 1. -/
-theorem log_div_sub_one_tendsto :
-    Tendsto (fun q : ℝ => Real.log q / (q - 1)) (𝓝[≠] 1) (𝓝 1) := by
-  have h := hasDerivAt_iff_tendsto_slope.mp (Real.hasDerivAt_log (one_ne_zero (α := ℝ)))
-  simp only [inv_one] at h
-  refine h.congr' (Eventually.of_forall fun q => ?_)
-  simp [slope_def_field, Real.log_one]
-
-/-- Algebraic rewriting of the cell, valid for every `q` (division by zero is zero). -/
-theorem cell_rewrite (m q gq : ℝ) :
-    2 * (m / ((q - 1) * gq)) * Real.log q = 2 * m * (Real.log q / (q - 1)) * gq⁻¹ := by
-  simp only [div_eq_mul_inv, mul_inv]
-  ring
-
-/-- **The `q = 1` value of the cell is `2m / g(1)`.** -/
-theorem cell_tendsto_two_div (m : ℝ) (g : ℝ → ℝ) (hg : ContinuousAt g 1) (hg1 : g 1 ≠ 0) :
-    Tendsto (fun q : ℝ => 2 * (m / ((q - 1) * g q)) * Real.log q) (𝓝[≠] 1)
-      (𝓝 (2 * m / g 1)) := by
-  have hgt : Tendsto g (𝓝[≠] 1) (𝓝 (g 1)) := hg.tendsto.mono_left nhdsWithin_le_nhds
-  have h := ((tendsto_const_nhds (x := 2 * m)).mul log_div_sub_one_tendsto).mul
-    (hgt.inv₀ hg1)
-  have e : 2 * m * 1 * (g 1)⁻¹ = 2 * m / g 1 := by ring
-  rw [e] at h
-  exact h.congr (fun q => (cell_rewrite m q (g q)).symm)
-
-/-- The U-1 unit `E₀ = m/(q(q − 1))` gives the cell value `2m` at `q = 1`. -/
-theorem cell_tendsto_E0 (m : ℝ) :
-    Tendsto (fun q : ℝ => 2 * (m / (q * (q - 1))) * Real.log q) (𝓝[≠] 1) (𝓝 (2 * m)) := by
-  have h := cell_tendsto_two_div m (fun q => q) continuousAt_id one_ne_zero
-  simp only [div_one] at h
-  exact h.congr (fun q => by rw [mul_comm q (q - 1)])
-
-/-- The closure unit `m/((q − 1)·g)`, `g = q⁵(q + 1)/(q² + 1)²`, gives `4m` at `q = 1`. -/
-theorem cell_tendsto_closure (m : ℝ) :
-    Tendsto (fun q : ℝ => 2 * (m / ((q - 1) * (q ^ 5 * (q + 1) / (q ^ 2 + 1) ^ 2))) * Real.log q)
-      (𝓝[≠] 1) (𝓝 (4 * m)) := by
-  have hc : ContinuousAt (fun q : ℝ => q ^ 5 * (q + 1) / (q ^ 2 + 1) ^ 2) 1 := by
-    apply ContinuousAt.div (by fun_prop) (by fun_prop)
-    positivity
-  have h := cell_tendsto_two_div m _ hc (by norm_num)
-  have e : 2 * m / ((1 : ℝ) ^ 5 * (1 + 1) / (1 ^ 2 + 1) ^ 2) = 4 * m := by ring
-  rwa [e] at h
-
-/-- The U-1 class unit `m/f`, `f = (q − 1)·q²(q + 1)/(q⁴ + 1)`, gives `2m` at `q = 1`. -/
-theorem cell_tendsto_classUnit (m : ℝ) :
-    Tendsto (fun q : ℝ => 2 * (m / ((q - 1) * (q ^ 2 * (q + 1) / (q ^ 4 + 1)))) * Real.log q)
-      (𝓝[≠] 1) (𝓝 (2 * m)) := by
-  have hc : ContinuousAt (fun q : ℝ => q ^ 2 * (q + 1) / (q ^ 4 + 1)) 1 := by
-    apply ContinuousAt.div (by fun_prop) (by fun_prop)
-    positivity
-  have h := cell_tendsto_two_div m _ hc (by norm_num)
-  have e : 2 * m / ((1 : ℝ) ^ 2 * (1 + 1) / (1 ^ 4 + 1)) = 2 * m := by ring
-  rwa [e] at h
-
-/-- A unit without a pole (continuous at 1) gives the cell value `0` at `q = 1`. -/
-theorem cell_tendsto_zero_of_continuous (U : ℝ → ℝ) (hU : ContinuousAt U 1) :
-    Tendsto (fun q : ℝ => 2 * U q * Real.log q) (𝓝 1) (𝓝 0) := by
-  have hl : ContinuousAt Real.log 1 := Real.continuousAt_log one_ne_zero
-  have h := ((tendsto_const_nhds (x := (2 : ℝ))).mul hU.tendsto).mul hl.tendsto
-  simpa [Real.log_one] using h
-
-end QOU.Transcendental.Nuclear.FlavourCellUnitPole
