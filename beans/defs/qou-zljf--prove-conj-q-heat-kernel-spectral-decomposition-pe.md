@@ -1,12 +1,12 @@
 ---
 # qou-zljf
 $schema: bean/1.0.0
-title: 'Prove conj:q-heat-kernel-spectral-decomposition (Peter-Weyl decomposition of the q-heat kernel)'
-status: todo
+title: Prove conj:q-heat-kernel-spectral-decomposition (Peter-Weyl decomposition of the q-heat kernel)
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-07T19:52:04Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-20T11:19:21Z
 parent: b9cj
 ---
 

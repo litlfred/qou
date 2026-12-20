@@ -1,12 +1,12 @@
 ---
 # qou-hd2t
 $schema: bean/1.0.0
-title: 'Formalise the combinatorial Hodge Laplacian traces (Tr Delta_0 = 2E, Tr Delta_2 = 3F, 3F + 4N_alpha) for rem:equatorial-polar-simplicial-hodge-trace-reading'
-status: todo
+title: Formalise the combinatorial Hodge Laplacian traces (Tr Delta_0 = 2E, Tr Delta_2 = 3F, 3F + 4N_alpha) for rem:equatorial-polar-simplicial-hodge-trace-reading
+status: in-progress
 type: task
 priority: low
 created_at: 2026-12-18T15:34:47Z
-updated_at: 2026-12-18T15:34:47Z
+updated_at: 2026-12-20T11:19:22Z
 parent: qou-rtxm
 ---
 

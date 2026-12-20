@@ -2,11 +2,11 @@
 # qou-wlnx
 $schema: bean/1.0.0
 title: 'M6: redo spectral-decomposition-qvalue in convention D'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-10-10T08:58:07Z
-updated_at: 2026-12-15T12:33:24Z
+updated_at: 2026-12-20T11:19:21Z
 parent: qou-d8c7
 ---
 

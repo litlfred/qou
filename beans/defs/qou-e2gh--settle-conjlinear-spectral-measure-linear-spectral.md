@@ -2,13 +2,14 @@
 # qou-e2gh
 $schema: bean/1.0.0
 title: 'Settle conj:linear-spectral-measure: Linear spectral measure of the production pair weight'
-status: todo
+status: in-progress
 type: task
+priority: normal
 tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:39:25Z
-updated_at: 2026-12-07T23:39:25Z
+updated_at: 2026-12-20T11:19:22Z
 parent: qou-dtrs
 ---
 
