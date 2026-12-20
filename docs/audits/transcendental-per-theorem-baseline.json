@@ -573,7 +573,6 @@
   "QOU/Transcendental/QCalculus/BraidKnot/TowerRatioSign.lean": 3,
   "QOU/Transcendental/QCalculus/CanonicalProductGrowth.lean": 1,
   "QOU/Transcendental/QCalculus/ComplexDilogarithm.lean": 4,
-  "QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv.lean": 6,
   "QOU/Transcendental/QCalculus/ComplexDilogarithmInversion.lean": 19,
   "QOU/Transcendental/QCalculus/ComplexDilogarithmLanden.lean": 4,
   "QOU/Transcendental/QCalculus/ComplexDilogarithmSlit.lean": 4,
