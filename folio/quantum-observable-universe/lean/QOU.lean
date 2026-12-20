@@ -3246,6 +3246,14 @@ import QOU.Transcendental.BraidKnotOctonion.LinkingWellDefinedReal.ExistsGeneric
 import QOU.Transcendental.BraidKnotOctonion.LinkingWellDefinedReal.LkSpec
 import QOU.Transcendental.BraidKnotOctonion.LinkingWellDefinedReal
 import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity
+import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity.DerivLobNeg
+import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity.StrictAntiOnLob
+import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity.LobSubLobAddPos
+import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity.LobPiDivTwo
+import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity.ConcaveOnLob
+import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity.LobNonnegOfLePiDivTwo
+import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity.LobAddLe
+import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity.LobSumNonneg
 import QOU.Transcendental.BraidKnotOctonion.LobNearZero
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorSaddle
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
