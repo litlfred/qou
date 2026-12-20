@@ -1,5 +1,5 @@
 import QOU.Core.BlochWignerFiveTermInstance
-import QOU.Transcendental.QCalculus.ComplexRogersDilog
+import QOU.Transcendental.QCalculus.ComplexRogersDilog.BranchIm
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial.Kummer
 import Mathlib.Analysis.NormedSpace.Connected
