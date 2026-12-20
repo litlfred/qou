@@ -303,7 +303,7 @@
 
 \title{Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}
 \author{Philip Foth, Frederick Leitner}
-\date{2026-12-20 (commit \href{https://github.com/litlfred/qou/commit/380f1ed938eaf680febda6988b10e72d831d36ba}{\texttt{380f1ed93}})}
+\date{2026-12-20 (commit \href{https://github.com/litlfred/qou/commit/916c12e7385ee4c97e78d4a23046ad2a4a2ed950}{\texttt{916c12e73}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -322,7 +322,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}\\[0.8em]
 {\large Philip Foth, Frederick Leitner}\\[0.4em]
-{\large 2026-12-20 (commit \href{https://github.com/litlfred/qou/commit/380f1ed938eaf680febda6988b10e72d831d36ba}{\texttt{380f1ed93}})}
+{\large 2026-12-20 (commit \href{https://github.com/litlfred/qou/commit/916c12e7385ee4c97e78d4a23046ad2a4a2ed950}{\texttt{916c12e73}})}
 \end{center}
 
 \vspace{0.8em}
@@ -560,7 +560,7 @@ So for $\xi\ne0$ the rank is at least $4$, equals $4$ exactly when $\xi$ is deco
   \label{prop:fl-rank-examples}
   \blockannot[compiled]{prop:fl-rank-examples}{FothLeitner2003.RankCorrected.ranks_four_six_seven_occur}{fothleitner2003-quaternionic-flags/quatrisson-structures/fl-rank-examples.md}
   \uses{rank-of-quatrisson, prop:fl-rank-corrected, rem:rank-divisible-by-four-withdrawn}
-\textbf{Proposition.} \emph{Let $K$ be a field and $e_0,\dots,e_7$ the standard basis of $K^8$. The 4-vectors $e_{0123}$, $e_{0123}+e_{2345}$ and $e_{0123}+e_{3456}$ have ranks $4$, $6$ and $7$ respectively.}
+\emph{Let $K$ be a field and $e_0,\dots,e_7$ the standard basis of $K^8$. The 4-vectors $e_{0123}$, $e_{0123}+e_{2345}$ and $e_{0123}+e_{3456}$ have ranks $4$, $6$ and $7$ respectively.}
 
 So the rank of a 4-vector is neither always divisible by $4$ nor always even. Each of the three, as a constant 4-vector field on $\mathbb{R}^8$, is quatrisson, since its coefficients are constant; the \hyperref[prop:fl-rank-corrected]{corrected Lemma 3.6} says which ranks are possible at all, and these examples show that no finer condition holds.
 \end{proposition}
@@ -785,11 +785,11 @@ We notice the following fact (cf. \cite{luweinstein1990}, \cite{korogodskisoibel
 The paper gives no proof; it refers to \cite{luweinstein1990} and \cite{korogodskisoibelman1998} for the Poisson analogue. A proof is supplied below (erratum E5.1).
 \end{lemma}
 
-\begin{proof}[{Proof (Lean verified): Proof of Lemma 5.3 (this edition)}]
+\begin{proof}[{Proof (Lean verified): Proof of Lemma 5.3 (this edition, erratum E5.1)}]
   \label{prf:fl-kappa-multiplicative}
   \blockannot[drafted]{prf:fl-kappa-multiplicative}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-kappa-multiplicative-proof.md}
   \uses{lem:fl-kappa-multiplicative, fl-flag-lambda}
-\textbf{Proof (this edition, erratum E5.1).} Multiplicative means $\kappa(gh)=\allowbreak{}L_{g*}\kappa(h)+\allowbreak{}R_{h*}\kappa(g)$ for all $g,h$. Write $\Lambda^\ell(x):=L_{x*}\Lambda$ and $\Lambda^r(x):=R_{x*}\Lambda$, so that $\kappa=\pm(\Lambda^\ell-\Lambda^r)$ (the sign depends on which of the two the paper calls $\Lambda^L$; the identity is linear, so the sign does not matter). Since $L_{gh}=L_g\circ L_h$, $R_{gh}=R_h\circ R_g$, and left and right translations commute,
+Multiplicative means $\kappa(gh)=\allowbreak{}L_{g*}\kappa(h)+\allowbreak{}R_{h*}\kappa(g)$ for all $g,h$. Write $\Lambda^\ell(x):=L_{x*}\Lambda$ and $\Lambda^r(x):=R_{x*}\Lambda$, so that $\kappa=\pm(\Lambda^\ell-\Lambda^r)$ (the sign depends on which of the two the paper calls $\Lambda^L$; the identity is linear, so the sign does not matter). Since $L_{gh}=L_g\circ L_h$, $R_{gh}=R_h\circ R_g$, and left and right translations commute,
 
 \[
 L_{g*}\bigl(\Lambda^\ell(h)-\Lambda^r(h)\bigr)+R_{h*}\bigl(\Lambda^\ell(g)-\Lambda^r(g)\bigr)

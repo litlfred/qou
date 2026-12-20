@@ -339,7 +339,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-20 (commit \href{https://github.com/litlfred/qou/commit/380f1ed938eaf680febda6988b10e72d831d36ba}{\texttt{380f1ed93}})}
+\date{2026-12-20 (commit \href{https://github.com/litlfred/qou/commit/916c12e7385ee4c97e78d4a23046ad2a4a2ed950}{\texttt{916c12e73}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-20 (commit \href{https://github.com/litlfred/qou/commit/380f1ed938eaf680febda6988b10e72d831d36ba}{\texttt{380f1ed93}})}
+{\large 2026-12-20 (commit \href{https://github.com/litlfred/qou/commit/916c12e7385ee4c97e78d4a23046ad2a4a2ed950}{\texttt{916c12e73}})}
 \end{center}
 
 \vspace{0.8em}
@@ -6406,7 +6406,7 @@ Over $\bot$ the ring $V_\bot$ is zero, so it has exactly one element, and that e
   \label{prop:chirality-pullback}
   \blockannot[compiled]{prop:chirality-pullback}{QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf.descent_both_levels}{quantum-observable-universe/quantum-observable-universes/chirality-pullback.md}
   \uses{prop:causal-chirality-sheaf}
-\textbf{Proposition.} Let $M$ be a presheaf of commutative monoids on a distributive lattice with $\bot$, with the finite-join coverage, and let $V$ be a presheaf of commutative rings on the same lattice with a loop value $\delta$ that restricts to itself.
+Let $M$ be a presheaf of commutative monoids on a distributive lattice with $\bot$, with the finite-join coverage, and let $V$ be a presheaf of commutative rings on the same lattice with a loop value $\delta$ that restricts to itself.
 
 \begin{enumerate}
   \item The units $a \mapsto M_a^{\times}$ form a presheaf of groups, and restriction commutes with inversion.
@@ -13669,11 +13669,11 @@ For distant generators the commutation $\sigma_i\sigma_j = \sigma_j\sigma_i$ is 
 In Lean (\texttt{Hecke\allowbreak{}Temperley\allowbreak{}Lieb/\allowbreak{}Hecke\allowbreak{}No\allowbreak{}Scalar\allowbreak{}Commutation.\allowbreak{}lean}): the trace values are \texttt{trace\_\allowbreak{}values}, using the ring-level convention-D trace \texttt{normalized\allowbreak{}Ocneanu\allowbreak{}Trace}; the theorem is \texttt{no\_\allowbreak{}scalar\_\allowbreak{}commutation}, and the distant case is \texttt{far\_\allowbreak{}commute}.
 \end{proof}
 
-\phantomsection\label{rem:hecke-satisfies-blitvic-commutation-and-odd-moments}\begin{definition}[{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections: the canonical $q \leftrightarrow q^{-1}$, $\sigma \leftrightarrow \sigma^{-1}$ involution on the Hecke algebra, splitting every $H_n(q)$-quantity into a bar-symmetric (even/cosh/cos/$\mathrm{Li}_2^q$-like) part the framework retains and a bar-anti-symmetric (odd/sinh/sin/$\Phi_q$-like) part the framework projects away.}]
+\phantomsection\label{rem:hecke-satisfies-blitvic-commutation-and-odd-moments}\begin{definition}[{Bar-involution: the Kazhdan–Lusztig ring involution $q \leftrightarrow q^{-1}$, $\sigma \leftrightarrow \sigma^{-1}$ of the Hecke algebra, and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections onto the bar-symmetric and bar-anti-symmetric parts.}]
   \label{def:bar-involution}
   \blockannot[compiled]{def:bar-involution}{QOU.BraidKnot.BarInvolutionDef.BarInvolution}{quantum-observable-universe/braids-and-knots/bar-involution.md}
   \uses{prop:q-integers-over-vacuum-ring}
-The \textbf{\defterm{bar-involution}} $\overline{(\cdot)} \colon H_n(q) \to\allowbreak{} H_n(q)$ is the ring anti-involution on the Iwahori–Hecke algebra defined by:
+The \textbf{\defterm{bar-involution}} $\overline{(\cdot)} \colon H_n(q) \to\allowbreak{} H_n(q)$ is the Kazhdan–Lusztig bar involution \cite{kazhdan-lusztig1979}: the ring involution of the Iwahori–Hecke algebra, multiplicative and semilinear over $q \mapsto q^{-1}$, defined by:
 
 \[
 \overline{\sigma_i} \;=\; \sigma_i^{-1}, \qquad \overline{q} \;=\; q^{-1}.
@@ -23160,7 +23160,7 @@ and every braid is spelled by some signed word, so every braid class is covered.
   \label{prf:mass-identity-kz-every-coupling}
   \blockannot[drafted]{prf:mass-identity-kz-every-coupling}{}{quantum-observable-universe/mass-endomorphism/mass-identity-kz-every-coupling-proof.md}
   \uses{prop:mass-identity-kz-every-coupling}
-\textbf{Proof.} The statement has two parts: a limit, which turns the holonomy of the Knizhnik--Zamolodchikov connection into ordered products, and an equality of traces between that holonomy and Jimbo's $R$-matrix action, from which the mass is read. The limit holds at every coupling: each $N$-step product of $(1 + \int X_j)$ converges to the transport along the half-turn (a Grönwall bound of order $1/N$), and the trace is continuous. So the work is the trace equality, which was known only when $q$ is not a root of unity.
+The statement has two parts: a limit, which turns the holonomy of the Knizhnik--Zamolodchikov connection into ordered products, and an equality of traces between that holonomy and Jimbo's $R$-matrix action, from which the mass is read. The limit holds at every coupling: each $N$-step product of $(1 + \int X_j)$ converges to the transport along the half-turn (a Grönwall bound of order $1/N$), and the trace is continuous. So the work is the trace equality, which was known only when $q$ is not a root of unity.
 
 There, the two representations of $H_n(q)$ on each weight space $V_k =\allowbreak{} \mathrm{span}\{e_{a_1} \otimes \cdots \otimes e_{a_n} : a_1 +\allowbreak{} \cdots +\allowbreak{} a_n =\allowbreak{} k\}$ are conjugate. Both preserve the weight spaces, both depend continuously on $\kappa$ and they agree at $\kappa = 0$. The couplings with $q$ not a root of unity form a path-connected set on which $H_n(q)$ is semisimple and its representations are rigid, so two continuous families that agree at one point are conjugate at every point. So their traces agree on each $V_k$, and any $D$ acting by a scalar on each $V_k$ gives $\mathrm{Tr}(D\,\rho_{\mathrm{KZ}}(h)) =\allowbreak{} \mathrm{Tr}(D\,\rho_{\mathrm{Jimbo}}(h))$.
 
@@ -25565,8 +25565,6 @@ is unique only up to that radical. The $L^2$-Euclidean coordinate-norm operator 
   \label{prf:t-beta-markov-frobenius-collapse-general}
   \blockannot[drafted]{prf:t-beta-markov-frobenius-collapse-general}{}{quantum-observable-universe/mass-endomorphism/t-beta-markov-frobenius-collapse-general-proof.md}
   \uses{prop:t-beta-markov-frobenius-collapse-general}
-\textbf{Proof}
-
 Let $R$, $A$, $\tau$, $S$, and $X$ be as in the statement: $R$ a strict-ordered field, $A$ a unital $R$-algebra with unit $1_A$, $\tau : A \to R$ an $R$-linear map with $\tau(1_A) = 1$ and $\tau(xy) = \tau(yx)$, $X \mapsto X^\dagger$ an $R$-linear anti-multiplicative map with $1_A^\dagger = 1_A$ and $\tau(X^\dagger) = \tau(X)$, the twisted form $\tau(Y \cdot Y^\dagger)$ positive-semi-definite, and $X \in A$ an element satisfying the constraint $\tau(X) = S$.
 
 \textbf{Step 1 — centrality of scalars.} For any $S \in R$ the element $S \cdot 1_A$ is central in $A$: the compatibility of the $R$-action with the multiplication gives $(S \cdot 1_A)\,Y =\allowbreak{} S \cdot Y =\allowbreak{} Y\,(S \cdot 1_A)$ for every $Y \in A$. In particular $S \cdot 1_A$ commutes with $X$ even when $A$ is non-commutative, and $(S \cdot 1_A)(S \cdot 1_A) =\allowbreak{} S^2 \cdot 1_A$.
@@ -38298,6 +38296,23 @@ On $H_3(q)$ the three blocks $(3)$, $(2,1)$, $(1,1,1)$ have twist scalars $q^6$,
 \]
 \end{proposition}
 
+\begin{proposition}[{At the classical point a word's Markov value returns to the identity's exactly at multiples of its order}]
+  \label{prop:classical-closure-order}
+  \blockannot[compiled]{prop:classical-closure-order}{QOU.ClassicalClosureOrder.markov_pow_eq_one_iff}{quantum-observable-universe/knots-particles-confinement/classical-closure-order.md}
+  \uses{prop:twist-block-constraints, def:confined-particle}
+\emph{Let $\pi$ be a permutation of a finite set, and let $\operatorname{cost}(\pi) =\allowbreak{} \sum_{\ell} (\ell -\allowbreak{} 1)$, summed over the lengths $\ell$ of the cycles of $\pi$. This is the number of points minus the number of cycles, the least number of transpositions whose product is $\pi$. Then:}
+
+\begin{enumerate}
+  \item \emph{$\operatorname{cost}(\pi) = 0$ exactly when $\pi$ is the identity;}
+  \item \emph{$\operatorname{cost}(\pi^m) = 0$ exactly when the order of $\pi$ divides $m$;}
+  \item \emph{for $z$ in an ordered ring with $0 < z < 1$, $z^{\operatorname{cost}(\pi^m)} = 1$ exactly when the order of $\pi$ divides $m$, and $z^{\operatorname{cost}(\pi^m)} < 1$ otherwise.}
+\end{enumerate}
+
+\textbf{Proof.} Every cycle that is not a fixed point has length at least $2$ and so contributes at least $1$ to the cost; the cost vanishes only when there is no such cycle, which is item 1. Item 2 is item 1 applied to $\pi^m$, together with the fact that $\pi^m$ is the identity exactly when the order of $\pi$ divides $m$. For item 3, a power $z^c$ with $0 < z < 1$ equals $1$ when $c = 0$ and is strictly smaller when $c \geq 1$; item 2 says when $c = 0$. $\square$
+
+At $q = 1$ the Hecke relation becomes $\sigma_i^2 = 1$, a braid word becomes a permutation, and the Ocneanu–Markov trace takes the value $t(\pi) =\allowbreak{} z^{\operatorname{cost}(\pi)}$; this is cited, not proved here \cite{jones1987}. The two-row Markov parameter $z = q^3/(q^2 + 1)$ is $1/2$ at $q = 1$, inside $0 < z < 1$. So at the classical point a power of a word reaches the identity's Markov value exactly at the multiples of its classical order, and falls short by a factor $z$ per transposition everywhere else. For the photon vertex $V = \sigma_0\sigma_1^{-1}$ the permutation is a $3$-cycle, of order $3$; for the bond word $\sigma_2\sigma_3\sigma_1\sigma_2$ of $H_6$ it is $(1\,3)(2\,4)$, of order $2$. These are the powers $V^3$ and $B^2$ that the exploratory twist-exponent probe found selected near $q = 1$ (computations/probes/twist\_exponent\_ilp); that selection for $q \neq 1$ is an observation of the probe and is not proved here.
+\end{proposition}
+
 \section{Задачи: Hecke elements and normal form of the proton and neutron}
 \label{sec:kpc-zadachi}
 \sectionannot{sec:kpc-zadachi}
@@ -45108,7 +45123,7 @@ With $N = m + 1$ strands the factor is $(z\,z_-)^{-(N-1)/2}(z/z_-)^{-e/2}$, the 
   \label{prf:writhe-normalised-markov-invariance}
   \blockannot[drafted]{prf:writhe-normalised-markov-invariance}{}{quantum-observable-universe/mass-theory/writhe-normalised-markov-invariance-proof.md}
   \uses{prop:writhe-normalised-markov-invariance, prop:markov-trace-hecke-functional}
-\textbf{Proof.} The normalising factor $a^{-m} b^{-e}$ counts strands with $a$ and crossings with $b$. Each Markov move changes the trace by a known factor and changes $m$ and $e$ by known steps, and the two relations $ab = z$ and $b^{-1}a = z_-$ are exactly what makes the two changes cancel.
+The normalising factor $a^{-m} b^{-e}$ counts strands with $a$ and crossings with $b$. Each Markov move changes the trace by a known factor and changes $m$ and $e$ by known steps, and the two relations $ab = z$ and $b^{-1}a = z_-$ are exactly what makes the two changes cancel.
 
 \emph{Conjugation.} The trace is cyclic, $\mathrm{tr}_M(XY) =\allowbreak{} \mathrm{tr}_M(YX)$, so $\mathrm{tr}_M(uXu^{-1}) =\allowbreak{} \mathrm{tr}_M(Xu^{-1}u) =\allowbreak{} \mathrm{tr}_M(X)$. Conjugation by any unit $u$, in particular by the image of a braid on the same strands, changes neither $m$ nor $e$, so the factor is unchanged.
 
@@ -45123,7 +45138,7 @@ With $N = m + 1$ strands the factor is $(z\,z_-)^{-(N-1)/2}(z/z_-)^{-e/2}$, the 
   \label{prf:transfer-matrix-level-independence-sketch}
   \blockannot[drafted]{prf:transfer-matrix-level-independence-sketch}{}{quantum-observable-universe/mass-theory/transfer-matrix-level-independence-proof.md}
   \uses{conj:transfer-matrix-level-independence, lem:tmli-constituent-composite-agreement, conj:vertex-is-exceptional-divisor, thm:markov-trace-ring-level, thm:markov-trace-product, prop:writhe-normalised-markov-invariance}
-\textbf{Proof.} All three parts rest on the fact that the categorical transfer matrix is computed from a single element of the Hecke algebra, $\rho(\beta_{\mathfrak{H}})$, through a trace. Part (1) identifies that trace with the product of constituent factors; parts (2) and (3) show that, once the trace is normalised for writhe and strand number, it depends only on the link obtained by closing the braid, so neither the route by which the braid was built nor the representative chosen can change it.
+All three parts rest on the fact that the categorical transfer matrix is computed from a single element of the Hecke algebra, $\rho(\beta_{\mathfrak{H}})$, through a trace. Part (1) identifies that trace with the product of constituent factors; parts (2) and (3) show that, once the trace is normalised for writhe and strand number, it depends only on the link obtained by closing the braid, so neither the route by which the braid was built nor the representative chosen can change it.
 
 \textbf{(1) Constituent-composite agreement.} Under the generator-monotone hypothesis (or a cyclic rotation of it), \hyperref[lem:tmli-constituent-composite-agreement]{constituent-composite agreement} gives $\prod \hat{V}_i^{\mathrm{const}} =\allowbreak{} \mathrm{tr}_M(\rho(\beta_{\mathfrak{H}})) =\allowbreak{} P_{K_{\mathfrak{H}}}(q)$ as exact elements of the coefficient ring. A cyclic rotation is a conjugation, which does not change the trace, so the rotated case reduces to the monotone one.
 
@@ -63638,7 +63653,7 @@ At $d = 2$ the parameter is $z_2 = q^3/(q^2+1)$, the convention-D value.
   \label{prf:wenzl-bridge-jimbo-model}
   \blockannot[drafted]{prf:wenzl-bridge-jimbo-model}{}{quantum-observable-universe/mass-theory/wenzl-bridge-jimbo-model-proof.md}
   \uses{prop:wenzl-bridge-jimbo-model}
-\emph{Proof.} The idea is that the Jimbo model supplies one explicit Markov trace, and that a Markov trace with a given parameter is unique, so it has to be Wenzl's.
+The idea is that the Jimbo model supplies one explicit Markov trace, and that a Markov trace with a given parameter is unique, so it has to be Wenzl's.
 
 \emph{Part 1.} The weighted trace is a trace because $\mathrm{Tr}(K_V^{\otimes(n+1)}\,\cdot\,)$ is cyclic on the image of $\rho$: $K_V^{\otimes(n+1)}$ commutes with every $\check R_i$, since $\check R$ preserves weights. It is normalised because $\mathrm{Tr}(K_V) =\allowbreak{} 1 +\allowbreak{} q^2 +\allowbreak{} \dots +\allowbreak{} q^{2(d-1)} =\allowbreak{} [d]_{q^2}$, and it is compatible with the inclusion $H_n \subset H_{n+1}$ because $\rho$ of an element of $H_n$ is $\rho(x) \otimes \mathrm{id}_V$. The Markov property comes from a partial trace over the last strand. For $x \in H_n$, tracing out the last copy of $V$ in $\rho(x \sigma_n)$ leaves $\rho(x)$ times the partial trace of a single crossing, and the curl identity $q \sum_{t} (K_V)_{t}\, \check R_{(u,t),(v,t)} =\allowbreak{} (q^2)^d\, \delta_{uv}$ says that partial trace is the scalar $(q^2)^d/q$. Dividing by the normalisation $[d]_{q^2}$ gives $z_d$.
 
@@ -63662,7 +63677,7 @@ The second sentence follows from the first by \hyperref[prop:wenzl-bridge-jimbo-
   \label{prf:wenzl-bridge-applicability-qou-sketch}
   \blockannot[drafted]{prf:wenzl-bridge-applicability-qou-sketch}{}{quantum-observable-universe/mass-theory/wenzl-bridge-applicability-qou-proof.md}
   \uses{conj:wenzl-bridge-applicability-qou}
-\emph{Proof.} The idea is that the aether supplies one trace on every
+The idea is that the aether supplies one trace on every
 $H_n(R, q)$, the categorical trace of $\mathbf{C}$ read through $\tau$,
 and that a Markov trace with a given parameter is unique. So the Markov
 trace is this categorical trace, and its weights can be read off from
@@ -72657,7 +72672,7 @@ So the stable matter of type-B folding, the $\theta$-fixed part of $H$, is the c
   \label{prf:type-b-folding-half-twist}
   \blockannot[drafted]{prf:type-b-folding-half-twist}{}{quantum-observable-universe/nuclear-interactions/type-b-folding-half-twist-proof.md}
   \uses{prop:type-b-folding-half-twist}
-\textbf{Proof.} The half twist turns the strands over, so it carries the crossing of strands $a, a+1$ to the crossing of strands $n-1-a, n-a$. The algebra records this as Garside's relation \cite{garside1969}; the rest follows because an algebra map is fixed by its values on generators.
+The half twist turns the strands over, so it carries the crossing of strands $a, a+1$ to the crossing of strands $n-1-a, n-a$. The algebra records this as Garside's relation \cite{garside1969}; the rest follows because an algebra map is fixed by its values on generators.
 
 \emph{Item 1.} Two facts about $Q_k = \sigma_0\cdots\sigma_{k-1}$ do the work. First, $Q_k$ shifts every lower generator up by one: $Q_k\,\sigma_b = \sigma_{b+1}\,Q_k$ for $b + 2 \le k$. Induct on $k$: if $b + 2 < k$, then $\sigma_{k-1}$ commutes with $\sigma_b$ and the claim for $Q_{k-1}$ applies; if $b + 2 = k$, then $Q_k = Q_b\,\sigma_b\,\sigma_{b+1}$, $\sigma_{b+1}$ commutes with $Q_b$, and the braid relation $\sigma_b\sigma_{b+1}\sigma_b =\allowbreak{} \sigma_{b+1}\sigma_b\sigma_{b+1}$ moves $\sigma_b$ across as $\sigma_{b+1}$. Second, $Q_{m+1}Q_m\,\sigma_m =\allowbreak{} \sigma_0\,Q_{m+1}Q_m$: here $Q_m\sigma_m = Q_{m+1}$, and $Q_{m+1} = \sigma_0 S$ with $S = \sigma_1\cdots\sigma_m$, while the first fact gives $Q_{m+1}Q_m = S\,Q_{m+1}$.
 
@@ -76668,14 +76683,19 @@ For Item 3, splitting the disjoint sum over $E_{\le 1} \sqcup E_{\ge 2}$ substit
 For Item 4, expanding $(a +\allowbreak{} c)^2 +\allowbreak{} (a +\allowbreak{} b)^2 +\allowbreak{} (b +\allowbreak{} c)^2 -\allowbreak{} (a^2 +\allowbreak{} b^2 +\allowbreak{} c^2) =\allowbreak{} a^2 +\allowbreak{} b^2 +\allowbreak{} c^2 +\allowbreak{} 2(ab +\allowbreak{} bc +\allowbreak{} ca) =\allowbreak{} (a +\allowbreak{} b +\allowbreak{} c)^2$ proves Garland's triangle identity, and expanding $3(x^2 +\allowbreak{} y^2 +\allowbreak{} z^2) -\allowbreak{} (x +\allowbreak{} y +\allowbreak{} z)^2 =\allowbreak{} 2(x^2 +\allowbreak{} y^2 +\allowbreak{} z^2) -\allowbreak{} 2(xy +\allowbreak{} yz +\allowbreak{} zx) =\allowbreak{} (x -\allowbreak{} y)^2 +\allowbreak{} (y -\allowbreak{} z)^2 +\allowbreak{} (z -\allowbreak{} x)^2$ proves the $K_3$ link identity. On $K_4 = \partial\Delta^3$, summing the triangle identity across the four faces $(012), (013), (023), (123)$ counts each of the six edges twice ($\|d_1 e\|^2 =\allowbreak{} \mathcal{L}_{K_4}(e) -\allowbreak{} 2\|e\|^2$), while summing the $K_3$ link identity across the four vertices $0, 1, 2, 3$ counts each squared edge twice ($\mathcal{L}_{K_4}(e) =\allowbreak{} 3 \cdot 2\|e\|^2 -\allowbreak{} \|d_0^* e\|^2 =\allowbreak{} 6\|e\|^2 -\allowbreak{} \|d_0^* e\|^2$), whence $\|d_1 e\|^2 +\allowbreak{} \|d_0^* e\|^2 =\allowbreak{} (6 -\allowbreak{} 2)\|e\|^2 =\allowbreak{} 4\|e\|^2$.
 \end{proof}
 
-\phantomsection\label{rem:equatorial-polar-simplicial-hodge-trace-reading}\begin{conjecture}[{Linear spectral measure of the production pair weight}]
+\phantomsection\label{rem:equatorial-polar-simplicial-hodge-trace-reading}\begin{conjecture}[{The generator mode carries the electron unit}]
   \label{conj:linear-spectral-measure}
-  \blockannot[spec]{conj:linear-spectral-measure}{QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure}{quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md}
-The pair weight of the production binding is $m_e \cdot q\,\mathcal{M}_1(q^{-1}) \cdot b_1$, where $\mathcal{M}_1(x) = (1+x)/(1-x)^3$ is the cubic spectral pole and $b_1$ is the one-slot Markov bond coefficient.
+  \blockannot[spec]{conj:linear-spectral-measure}{QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit}{quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md}
+The generator mode carries the electron unit: the pair current unit $I_0^2$ gives the Dirac word $X^2Y$ the weight $m_e$,
 
-The closed form $q\,\mathcal{M}_1(q^{-1}) =\allowbreak{} (1+\allowbreak{}q)/\hbar_q^3$ is proved, so under the conjecture the pair weight is $m_e (1+q) b_1/\hbar_q^3$. The hypothesis is the linear argument $x = q^{-1}$: the quadratic argument $q^{-2}$ is equally well formed, and $\mathcal{M}_1(q^{-1})/\mathcal{M}_1(q^{-2}) =\allowbreak{} (1+\allowbreak{}q^{-1})^4/(1+\allowbreak{}q^{-2})$, which is $8$ at $q \to 1$.
+\[
+  I_0^2\, w_2 = m_e, \qquad w_k = \hbar_q\, q^{-k},
+\]
+where the pair weight of the production binding is the Dirac-weighted spectral sum $I_0^2 \cdot \hbar_q q^{-1}\mathcal{M}_1(q^{-1}) \cdot b_1$, $\mathcal{M}_1(x) = (1+x)/(1-x)^3$ is the cubic spectral pole and $b_1$ is the one-slot Markov bond coefficient.
 
-The argument is derived; the prefactor is not. Under the corpus Dirac operator $\mathcal{D} = q^{-1}X + \hbar_q Y$, a word read until its first observation, $X^k Y$, carries weight $\hbar_q q^{-k}$, so spectral mode $k$ has weight ratio exactly $q^{-1}$ per step: the linear argument, not $q^{-2}$. The same law gives the spectral sum $\hbar_q q^{-1}\mathcal{M}_1(q^{-1})$, and $\hbar_q \cdot q\,\mathcal{M}_1(q^{-1}) =\allowbreak{} q^2 \cdot \hbar_q q^{-1}\mathcal{M}_1(q^{-1})$. So with the unit $I_0^2 = m_e$ the conjecture fails for every $q > 1$; it holds only if the unit carries the factor $q^2/\hbar_q$. The open datum is that unit, not the argument.
+\textbf{What follows.} Under the corpus Dirac operator $\mathcal{D} = q^{-1}X + \hbar_q Y$, a word read until its first observation, $X^k Y$, carries weight $w_k = \hbar_q q^{-k}$, so spectral mode $k$ has weight ratio exactly $q^{-1}$ per step; this fixes the argument $x = q^{-1}$ of the pole, and the quadratic argument $q^{-2}$ is excluded. Since $\hbar_q q^{-1}\mathcal{M}_1(q^{-1}) =\allowbreak{} w_2 \cdot q\,\mathcal{M}_1(q^{-1})$, the conjecture gives the pair weight $m_e \cdot q\,\mathcal{M}_1(q^{-1}) \cdot b_1 =\allowbreak{} m_e (1+\allowbreak{}q) b_1/\hbar_q^3$, and conversely this pair weight forces $I_0^2 w_2 = m_e$. The premise has two equivalent forms. Writing $m_e$ through the unit $E_0$, $E_0\, q(q-1) = m_e$, it reads $I_0^2 = q^4 E_0$. On the linear ladder of the \hyperref[prop:spectral-loop-current-scale-bridge]{spectral scale bridge}, with gap $\Delta$, uniform pole offset $\Gamma_0$ and $I_0^2 = m_e$, it reads $\Delta^2(q-1) = q^3\Gamma_0$, and at $\Gamma_0 = \hbar_q$ it reads $\Delta^2 = q^2$.
+
+\textbf{Why mode 2.} If instead the unit gives mode $j$ the weight $m_e$, the pair weight is $m_e\, q\,\mathcal{M}_1(q^{-1})\, b_1$ only for $j = 2$. Normalising the first activated mode $XY$ gives $m_e\,\mathcal{M}_1(q^{-1})\,b_1$, smaller by the factor $q$. Mode $k$ is the degree-$(k-1)$ piece $\operatorname{End}(V(k-1))$ of $\mathcal{O}(SL_2)$, of dimension $k^2$, so the conjecture says that the block $\operatorname{End}(V(1))$ of the fundamental representation carries $m_e$. No unit of the corpus is shown to do this.
 
 \textbf{The pole is a classical count.} $\mathcal{M}_1(x) =\allowbreak{} \sum_{k \ge 1} k^2 x^{k-1}$ weights spectral mode $k$ by $k^2$, the squared gap of a linear ladder $\lambda_k - \lambda_0 = k\Delta$. The Reeb-holonomy Laplacian and the content Casimir have quantum-integer eigenvalues, so the ladder carries quantum integers, and the cubic pole changes with them. With base-$x$ quantum integers $[k]_x = 1 + x + \dots + x^{k-1}$,
 
@@ -101459,7 +101479,7 @@ Notation and special cases & \hyperref[sec:notation-special-cases]{sec} & \hyper
 Notation for the categorical action & \hyperref[sec:categorical-action-notation]{sec} & \hyperref[chap:qou]{Quantum Observable Universes} \\
 Categorical-action notation for $\mathrm{SU}(2)$ & \hyperref[ex:categorical-action-notation-su2]{ex} & \hyperref[chap:qou]{Quantum Observable Universes} \\
 Tanaka–Webster inner product notation & \hyperref[sec:webster-inner-product]{sec} & \hyperref[chap:models-qou]{Models of QOUs} \\
-Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections & \hyperref[def:bar-involution]{def} & \hyperref[chap:path-integrals-braiding]{Braids and Knots} \\
+Bar-involution & \hyperref[def:bar-involution]{def} & \hyperref[chap:path-integrals-braiding]{Braids and Knots} \\
 Knot and link notation & \hyperref[sec:knot-notation-convention]{sec} & \hyperref[chap:path-integrals-braiding]{Braids and Knots} \\
 Three uses of Markov in this paper & \hyperref[rem:markov-disambiguation]{rem} & \hyperref[chap:path-integrals-braiding]{Braids and Knots} \\
 Bar-involution & \hyperref[rem:bar-involution-properties]{rem} & \hyperref[chap:path-integrals-braiding]{Braids and Knots} \\
@@ -101983,7 +102003,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[def:archimedean-realization-functor]{def} & Archimedean realization functor $\mathcal{R}_{\mathrm{top}}$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.MotivesArchimedean/QOU.BraidsKnots.ArchimedeanRealizationFunctor}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}Knots.\allowbreak{}Archimedean\allowbreak{}Realization\allowbreak{}Functor}} \\
 \hyperref[def:atom-word]{def} & Atom word via Gröbner normal form, and its branch links & Ch 8 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.AtomWord/QOU.BraidKnot.AtomWord}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Atom\allowbreak{}Word}} \\
 \hyperref[def:atomic-braid]{def} & Atomic braid $H_{A+Z}(q)$ & Ch 8 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.AtomicBraid/NeutralAtom}{\texttt{Neutral\allowbreak{}Atom}} \\
-\hyperref[def:bar-involution]{def} & Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections: the canonical $q \leftrightarrow q^{-1}$, $\sigma \leftrightarrow \sigma^{-1}$ involution on the Hecke algebra, splitting every $H_n(q)$-quantity into a bar-symmetric (even/cosh/cos/$\mathrm{Li}_2^q$-like) part the framework retains and a bar-anti-symmetric (odd/sinh/sin/$\Phi_q$-like) part the framework projects away. & Ch 6 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidsAndKnots.BarInvolution/QOU.BraidKnot.BarInvolutionDef.BarInvolution}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Bar\allowbreak{}Involution\allowbreak{}Def.\allowbreak{}Bar\allowbreak{}Involution}} \\
+\hyperref[def:bar-involution]{def} & Bar-involution: the Kazhdan–Lusztig ring involution $q \leftrightarrow q^{-1}$, $\sigma \leftrightarrow \sigma^{-1}$ of the Hecke algebra, and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections onto the bar-symmetric and bar-anti-symmetric parts. & Ch 6 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidsAndKnots.BarInvolution/QOU.BraidKnot.BarInvolutionDef.BarInvolution}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Bar\allowbreak{}Involution\allowbreak{}Def.\allowbreak{}Bar\allowbreak{}Involution}} \\
 \hyperref[def:benzene-molecular-braid]{def} & Benzene $C_6H_6$ as a molecular braid & Ch 17 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.BenzeneMolecularBraid/QOU.Molecular.BenzeneBraid}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}Benzene\allowbreak{}Braid}} \\
 \hyperref[def:beta-decay-skein]{def} & Beta decay as a Skein crossing change on the Gröbner normal form & Ch 15 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ParticlesDefined.BetaDecaySkein/QOU.Archimedean.BetaDecaySkein}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Beta\allowbreak{}Decay\allowbreak{}Skein}} \\
 \hyperref[def:big-bang-state]{def} & Big bang state (degree-$0$ trivial configuration) & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.JetHorizon/QOU.BigBangState}{\texttt{QOU.\allowbreak{}Big\allowbreak{}Bang\allowbreak{}State}} \\
@@ -102124,9 +102144,9 @@ Label & Title & Chapter & Lean \\
 \hyperref[def:operational-entropy]{def} & Operational entropy of the Reeb dynamics & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.MathConstants/QOU.Information.operationalEntropy}{\texttt{QOU.\allowbreak{}Information.\allowbreak{}operational\allowbreak{}Entropy}} \\
 \hyperref[def:parabolic-hecke-subalgebra]{def} & Parabolic Hecke subalgebra $H_\lambda(q) \hookrightarrow H_N(q)$ & Ch 17 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.ParabolicHeckeSubalgebra/QOU.Molecular.ParabolicHecke}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}Parabolic\allowbreak{}Hecke}} \\
 \hyperref[def:q-harmonic-form]{def} & Particle ($q$-harmonic form) & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.Particles/QOU.QHarmonicForm}{\texttt{QOU.\allowbreak{}QHarmonic\allowbreak{}Form}} \\
-\hyperref[def:witness-12c]{def} & Pauli witness for ${}^{12}\mathrm{C}$ (exact in $q$) & Computational, Dual-Certificate, and Transfer-Matrix Algorithms & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.PauliWitness.witness_12C}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Pauli\allowbreak{}Witness.\allowbreak{}witness\_\allowbreak{}12\allowbreak{}C}} \\
-\hyperref[def:witness-4he]{def} & Pauli witness for ${}^4\mathrm{He}$ (exact in $q$) & Computational, Dual-Certificate, and Transfer-Matrix Algorithms & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.PauliWitness.witness_4He}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Pauli\allowbreak{}Witness.\allowbreak{}witness\_\allowbreak{}4\allowbreak{}He}} \\
-\hyperref[def:witness-8be]{def} & Pauli witness for ${}^8\mathrm{Be}$ (exact in $q$) & Computational, Dual-Certificate, and Transfer-Matrix Algorithms & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.PauliWitness.witness_8Be}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Pauli\allowbreak{}Witness.\allowbreak{}witness\_\allowbreak{}8\allowbreak{}Be}} \\
+\hyperref[def:witness-12c]{def} & Pauli witness for ${}^{12}\mathrm{C}$ (exact in $q$) & Computational, Dual-Certificate, and Transfer-Matrix Algorithms & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixMassBindingAlgorithms.Witness12c/QOU.MassTheory.PauliWitness.witness_12C}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Pauli\allowbreak{}Witness.\allowbreak{}witness\_\allowbreak{}12\allowbreak{}C}} \\
+\hyperref[def:witness-4he]{def} & Pauli witness for ${}^4\mathrm{He}$ (exact in $q$) & Computational, Dual-Certificate, and Transfer-Matrix Algorithms & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixMassBindingAlgorithms.Witness4he/QOU.MassTheory.PauliWitness.witness_4He}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Pauli\allowbreak{}Witness.\allowbreak{}witness\_\allowbreak{}4\allowbreak{}He}} \\
+\hyperref[def:witness-8be]{def} & Pauli witness for ${}^8\mathrm{Be}$ (exact in $q$) & Computational, Dual-Certificate, and Transfer-Matrix Algorithms & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixMassBindingAlgorithms.Witness8be/QOU.MassTheory.PauliWitness.witness_8Be}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Pauli\allowbreak{}Witness.\allowbreak{}witness\_\allowbreak{}8\allowbreak{}Be}} \\
 \hyperref[def:per-nucleon-channel-decomposition]{def} & Per-nucleon channel decomposition via $S_3^A$ branching & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.PerNucleonChannelDecomposition}{\texttt{QOU.\allowbreak{}Confinement.\allowbreak{}Per\allowbreak{}Nucleon\allowbreak{}Channel\allowbreak{}Decomposition}} \\
 \hyperref[def:strand-twist-datum]{def} & Per-strand framing (twist) datum & Standard Model Parameter and Categorical Gauge Ledger & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixStandardModel.StrandTwistDatum/QOU.StandardModel.TwistDatum}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Twist\allowbreak{}Datum}} \\
 \hyperref[def:photon]{def} & Photon (four-term Hecke element with chiral vertex) & Ch 7 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.PhotonClass/QOU.StandardModel.PhotonClass.photonClass}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Photon\allowbreak{}Class.\allowbreak{}photon\allowbreak{}Class}} \\
@@ -103207,7 +103227,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[conj:shared-denominator-cusp-holonomy]{conj} & Shared-denominator cusp holonomy: roots of $(x; q)_n$ enforce Thurston completeness & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.SharedDenominatorCuspHolonomy/QOU.QPochhammer.shared_denominator_cusp_holonomy}{\texttt{QOU.\allowbreak{}QPochhammer.\allowbreak{}shared\_\allowbreak{}denominator\_\allowbreak{}cusp\_\allowbreak{}holonomy}} \\
 \hyperref[conj:shell-closure-nf-term-count]{conj} & Shell closure from NF term count & Ch 17 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.ShellClosureNfTermCount/QOU.Molecular.ShellClosureNFTermCount}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}Shell\allowbreak{}Closure\allowbreak{}NFTerm\allowbreak{}Count}} \\
 \hyperref[conj:magic-numbers-from-q]{conj} & Some functional of the Wedderburn-weighted Hoefsmit character data at $q_0$ carries nuclear shell structure & Ch 16 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.MagicNumbersFromQ/QOU.AtomicMass.magic_numbers_from_q}{\texttt{QOU.\allowbreak{}Atomic\allowbreak{}Mass.\allowbreak{}magic\_\allowbreak{}numbers\_\allowbreak{}from\_\allowbreak{}q}} \\
-\hyperref[conj:gs-spectral-decomposition-existence]{conj} & Spectral decomposition of the mass into descended trace and residue sum & Ch 12 & \texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}GBResidue\allowbreak{}Spectral\allowbreak{}Sum.\allowbreak{}spectral\_\allowbreak{}decomposition} \\
+\hyperref[conj:gs-spectral-decomposition-existence]{conj} & Spectral decomposition of the mass into descended trace and residue sum & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.GBResidueSpectralSum/QOU.BraidKnot.GBResidueSpectralSum.spectral_decomposition}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}GBResidue\allowbreak{}Spectral\allowbreak{}Sum.\allowbreak{}spectral\_\allowbreak{}decomposition}} \\
 \hyperref[conj:spectral-normal-form]{conj} & Spectral gap closure and singularity formation as $q \to 1$ read from normal-form exponents & Surreal and Non-Archimedean Aether Lift and Continuum Boundary & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.SpectralNormalForm}{\texttt{QOU.\allowbreak{}Observations.\allowbreak{}Spectral\allowbreak{}Normal\allowbreak{}Form}} \\
 \hyperref[conj:spin-from-so3-fiber]{conj} & Spin $\mathrm{SU}(2)_S$ from full $\mathrm{SO}(3)$ fiber action on color-sheet rotations & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/NuclearInteractions.SpinFromSo3Fiber/QOU.BraidsAndKnots.SpinFromSo3Fiber}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Spin\allowbreak{}From\allowbreak{}So3\allowbreak{}Fiber}} \\
 \hyperref[conj:shell-transition-knot]{conj} & Stability pairs from Borromean spin-orbit shell-transition knots & Ch 8 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.ShellTransitionKnot}{\texttt{QOU.\allowbreak{}Core.\allowbreak{}Shell\allowbreak{}Transition\allowbreak{}Knot}} \\
@@ -103405,7 +103425,7 @@ Definition & Title & Chapter & Lean \\
 \hyperref[def:algebraic-quantum-volume]{def} & Algebraic quantum volume $\mathrm{Vol}_q(K)$ & The Mass Endomorphism & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.AlgebraicQuantumVolume/AlgebraicQuantumVolume}{\texttt{Algebraic\allowbreak{}Quantum\allowbreak{}Volume}} \\
 \hyperref[def:arc-space]{def} & Arc space $\mathcal{L}(X)$ of the brane tower & Lifting and Descent & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.LiftingDescentRoot/QOU.LiftingDescent.ArcSpace}{\texttt{QOU.\allowbreak{}Lifting\allowbreak{}Descent.\allowbreak{}Arc\allowbreak{}Space}} \\
 \hyperref[def:mass-identity-C]{def} & Archimedean realisation: nonabelian multiplicative integration & The Mass Endomorphism & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.ArchimedeanMassIdentity/QOU.Torsion.MassIdentityC}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}Mass\allowbreak{}Identity\allowbreak{}C}} \\
-\hyperref[def:bar-involution]{def} & Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections & Braids and Knots & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidsAndKnots.BarInvolution/QOU.BraidKnot.BarInvolutionDef.BarInvolution}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Bar\allowbreak{}Involution\allowbreak{}Def.\allowbreak{}Bar\allowbreak{}Involution}} \\
+\hyperref[def:bar-involution]{def} & Bar-involution & Braids and Knots & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidsAndKnots.BarInvolution/QOU.BraidKnot.BarInvolutionDef.BarInvolution}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Bar\allowbreak{}Involution\allowbreak{}Def.\allowbreak{}Bar\allowbreak{}Involution}} \\
 \hyperref[def:big-bang-state]{def} & Big bang state (degree-$0$ trivial configuration) & Mechanics of the Aether & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.JetHorizon/QOU.BigBangState}{\texttt{QOU.\allowbreak{}Big\allowbreak{}Bang\allowbreak{}State}} \\
 \hyperref[def:birthday-grading]{def} & Birthday grading on a surreal-coefficient category & Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.BirthdayGrading}{\texttt{QOU.\allowbreak{}Observations.\allowbreak{}Birthday\allowbreak{}Grading}} \\
 \hyperref[def:boltzmann-constant]{def} & Boltzmann constant in QOU natural units & Mechanics of the Aether & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MechanicsOfTheAether.BoltzmannConstant/QOU.Information.thermalEnergy}{\texttt{QOU.\allowbreak{}Information.\allowbreak{}thermal\allowbreak{}Energy}} \\
@@ -103573,7 +103593,7 @@ Notation and special cases & \hyperref[sec:notation-special-cases]{sec} & Quantu
 Notation for the categorical action & \hyperref[sec:categorical-action-notation]{sec} & Quantum Observable Universes \\
 Categorical-action notation for $\mathrm{SU}(2)$ & \hyperref[ex:categorical-action-notation-su2]{ex} & Quantum Observable Universes \\
 Tanaka–Webster inner product notation & \hyperref[sec:webster-inner-product]{sec} & Models of QOUs \\
-Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections & \hyperref[def:bar-involution]{def} & Braids and Knots \\
+Bar-involution & \hyperref[def:bar-involution]{def} & Braids and Knots \\
 Knot and link notation & \hyperref[sec:knot-notation-convention]{sec} & Braids and Knots \\
 Three uses of Markov in this paper & \hyperref[rem:markov-disambiguation]{rem} & Braids and Knots \\
 Bar-involution & \hyperref[rem:bar-involution-properties]{rem} & Braids and Knots \\
@@ -103695,9 +103715,9 @@ Definition & Title & Chapter & Lean \\
 \hyperref[def:observable-mtc]{def} & Observable modular tensor category at $q = \zeta_N$ & Fluid Dynamics of the Brane & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/FluidDynamics.ObservableMtc/QOU.ObservableMTC}{\texttt{QOU.\allowbreak{}Observable\allowbreak{}MTC}} \\
 \hyperref[def:observable-subcategory]{def} & Observable subcategory $\mathrm{Bun}^{\circ}(\mathbb{P}(V))$ & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.ObservableSubcategory}{\texttt{QOU.\allowbreak{}Core.\allowbreak{}Observable\allowbreak{}Subcategory}} \\
 \hyperref[def:parabolic-hecke-subalgebra]{def} & Parabolic Hecke subalgebra $H_\lambda(q) \hookrightarrow H_N(q)$ & Molecular Construction from Nucleon Braids & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.ParabolicHeckeSubalgebra/QOU.Molecular.ParabolicHecke}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}Parabolic\allowbreak{}Hecke}} \\
-\hyperref[def:witness-12c]{def} & Pauli witness for ${}^{12}\mathrm{C}$ (exact in $q$) & Computational, Dual-Certificate, and Transfer-Matrix Algorithms & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.PauliWitness.witness_12C}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Pauli\allowbreak{}Witness.\allowbreak{}witness\_\allowbreak{}12\allowbreak{}C}} \\
-\hyperref[def:witness-4he]{def} & Pauli witness for ${}^4\mathrm{He}$ (exact in $q$) & Computational, Dual-Certificate, and Transfer-Matrix Algorithms & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.PauliWitness.witness_4He}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Pauli\allowbreak{}Witness.\allowbreak{}witness\_\allowbreak{}4\allowbreak{}He}} \\
-\hyperref[def:witness-8be]{def} & Pauli witness for ${}^8\mathrm{Be}$ (exact in $q$) & Computational, Dual-Certificate, and Transfer-Matrix Algorithms & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.PauliWitness.witness_8Be}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Pauli\allowbreak{}Witness.\allowbreak{}witness\_\allowbreak{}8\allowbreak{}Be}} \\
+\hyperref[def:witness-12c]{def} & Pauli witness for ${}^{12}\mathrm{C}$ (exact in $q$) & Computational, Dual-Certificate, and Transfer-Matrix Algorithms & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixMassBindingAlgorithms.Witness12c/QOU.MassTheory.PauliWitness.witness_12C}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Pauli\allowbreak{}Witness.\allowbreak{}witness\_\allowbreak{}12\allowbreak{}C}} \\
+\hyperref[def:witness-4he]{def} & Pauli witness for ${}^4\mathrm{He}$ (exact in $q$) & Computational, Dual-Certificate, and Transfer-Matrix Algorithms & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixMassBindingAlgorithms.Witness4he/QOU.MassTheory.PauliWitness.witness_4He}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Pauli\allowbreak{}Witness.\allowbreak{}witness\_\allowbreak{}4\allowbreak{}He}} \\
+\hyperref[def:witness-8be]{def} & Pauli witness for ${}^8\mathrm{Be}$ (exact in $q$) & Computational, Dual-Certificate, and Transfer-Matrix Algorithms & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixMassBindingAlgorithms.Witness8be/QOU.MassTheory.PauliWitness.witness_8Be}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Pauli\allowbreak{}Witness.\allowbreak{}witness\_\allowbreak{}8\allowbreak{}Be}} \\
 \hyperref[def:per-nucleon-channel-decomposition]{def} & Per-nucleon channel decomposition via $S_3^A$ branching & Nuclear Interactions and Binding & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.PerNucleonChannelDecomposition}{\texttt{QOU.\allowbreak{}Confinement.\allowbreak{}Per\allowbreak{}Nucleon\allowbreak{}Channel\allowbreak{}Decomposition}} \\
 \hyperref[def:strand-twist-datum]{def} & Per-strand framing (twist) datum & Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixStandardModel.StrandTwistDatum/QOU.StandardModel.TwistDatum}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Twist\allowbreak{}Datum}} \\
 \hyperref[def:phase-transition-boundary]{def} & Phase transitions as $S^3$ boundary actions & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.PhaseTransitionBoundary/QOU.Information.gasLiquidCriticalTemp}{\texttt{QOU.\allowbreak{}Information.\allowbreak{}gas\allowbreak{}Liquid\allowbreak{}Critical\allowbreak{}Temp}} \\
@@ -108291,7 +108311,7 @@ Every definition in the text, alphabetically (340 entries). Each term links to i
 \hangindent=1em\hyperref[def:atom-word]{Atom word via Gröbner normal form, and its branch links}\dotfill\ref{def:atom-word}, p.\,\pageref{def:atom-word}\,\folioleanhref{QOU.BraidKnot.AtomWord}{$\forall$}\par
 \hangindent=1em\hyperref[def:atomic-braid]{Atomic braid $H_{A+Z}(q)$}\dotfill\ref{def:atomic-braid}, p.\,\pageref{def:atomic-braid}\,\folioleanhref{NeutralAtom}{$\forall$}\par
 \par\medskip{\bfseries B}\par\nopagebreak
-\hangindent=1em\hyperref[def:bar-involution]{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections: the canonical $q \leftrightarrow q^{-1}$, $\sigma \leftrightarrow \sigma^{-1}$ involution on the Hecke algebra, splitting every $H_n(q)$-quantity into a bar-symmetric (even/cosh/cos/$\mathrm{Li}_2^q$-like) part the framework retains and a bar-anti-symmetric (odd/sinh/sin/$\Phi_q$-like) part the framework projects away.}\dotfill\ref{def:bar-involution}, p.\,\pageref{def:bar-involution}\,\folioleanhref{QOU.BraidKnot.BarInvolutionDef.BarInvolution}{$\forall$}\par
+\hangindent=1em\hyperref[def:bar-involution]{Bar-involution: the Kazhdan–Lusztig ring involution $q \leftrightarrow q^{-1}$, $\sigma \leftrightarrow \sigma^{-1}$ of the Hecke algebra, and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections onto the bar-symmetric and bar-anti-symmetric parts.}\dotfill\ref{def:bar-involution}, p.\,\pageref{def:bar-involution}\,\folioleanhref{QOU.BraidKnot.BarInvolutionDef.BarInvolution}{$\forall$}\par
 \hangindent=1em\hyperref[def:benzene-molecular-braid]{Benzene $C_6H_6$ as a molecular braid}\dotfill\ref{def:benzene-molecular-braid}, p.\,\pageref{def:benzene-molecular-braid}\,\folioleanhref{QOU.Molecular.BenzeneBraid}{$\forall$}\par
 \hangindent=1em\hyperref[def:beta-decay-skein]{Beta decay as a Skein crossing change on the Gröbner normal form}\dotfill\ref{def:beta-decay-skein}, p.\,\pageref{def:beta-decay-skein}\,\folioleanhref{QOU.Archimedean.BetaDecaySkein}{$\forall$}\par
 \hangindent=1em\hyperref[def:big-bang-state]{Big bang state (degree-$0$ trivial configuration)}\dotfill\ref{def:big-bang-state}, p.\,\pageref{def:big-bang-state}\,\folioleanhref{QOU.BigBangState}{$\forall$}\par
