@@ -271,15 +271,24 @@ noncomputable def ewFixedPointConstP (p q : K) : K :=
 noncomputable def ewHabiroNormP (p q : K) : K :=
   qIntBal q 2 * Ring.inverse (8 * p)
 
-/-- Symbolic electroweak self-consistency relation `1 / α_v = T_EW - α_v · H · (1 - h² · α_v)`
-with `h² = ewLoopContraction q`. -/
+/-- The vev loop sign `σ = +1`: the ev (pivotal) closure of the Higgs-doublet loop. By owner
+ruling 2026-12-19 (card `cmsg_011bkBLBMGfXd4kzKFRJBWKuBRQnrduQ8otapn65AXemrG`, "Switch to σ=+1"):
+the corpus Higgs has `y_H ≠ 0`, so the ε closure (`σ = −1`) is not hypercharge invariant
+(`VevDoubletLoopClosure.eps_closure_hypercharge`), and a pivotal twist that would restore it
+conflicts with the N13 Markov trace `+[2]` (`VevPivotalTwist`). Fallback if that conflict is
+resolved: set this to `-1` (`docs/audits/2026-12-19-vev-loop-sign-plus.md`). -/
+def ewLoopSign : K := 1
+
+/-- Symbolic electroweak self-consistency relation `1 / α_v = T_EW + σ · α_v · H · (1 - h² · α_v)`
+with `h² = ewLoopContraction q` and `σ = ewLoopSign`. -/
 def IsElectroweakVevFixedPointP (p q α_v : K) : Prop :=
   Ring.inverse α_v =
-    ewFixedPointConstP p q - α_v * ewHabiroNormP p q * (1 - ewLoopContraction q * α_v)
+    ewFixedPointConstP p q + ewLoopSign * (α_v * ewHabiroNormP p q * (1 - ewLoopContraction q * α_v))
 
-/-- Symbolic characteristic electroweak cubic `h² H α_v³ - H α_v² + T_EW α_v - 1`. -/
+/-- Symbolic characteristic electroweak cubic `-σ h² H α_v³ + σ H α_v² + T_EW α_v - 1`. -/
 noncomputable def ewFixedPointCubicP (p q α_v : K) : K :=
-  ewLoopContraction q * ewHabiroNormP p q * α_v ^ 3 - ewHabiroNormP p q * α_v ^ 2
+  -(ewLoopSign * (ewLoopContraction q * ewHabiroNormP p q)) * α_v ^ 3
+    + ewLoopSign * ewHabiroNormP p q * α_v ^ 2
     + ewFixedPointConstP p q * α_v - 1
 
 /-- Equivalence between the symbolic self-consistency equation and vanishing of
@@ -292,7 +301,8 @@ theorem ewFixedPoint_iff_cubicP (p q α_v : K) (hα : IsUnit α_v) :
   · intro h; linear_combination -α_v * h + e
   · intro h
     linear_combination -Ring.inverse α_v * h +
-      (ewFixedPointConstP p q - α_v * ewHabiroNormP p q * (1 - ewLoopContraction q * α_v)) * e
+      (ewFixedPointConstP p q + ewLoopSign * (α_v * ewHabiroNormP p q *
+        (1 - ewLoopContraction q * α_v))) * e
 
 /-- Symbolic ordered-ring conjecture carrier (`§3b-cond`, NO instance). -/
 class ElectroweakVevFixedPointClassP [LinearOrder K] [IsStrictOrderedRing K]
@@ -310,6 +320,46 @@ theorem ew_vev_is_fixed_point_rootP [LinearOrder K] [IsStrictOrderedRing K]
   · exact (ewFixedPoint_iff_cubicP p q α_v hα).mp inst.fixed_point
   · unfold ewFixedPointConstP
     rw [ewBringZeroModeP_eq_inverse p h2 h3]
+
+/-- The loop sign is `±1`. The current value is `+1` (owner ruling 2026-12-19); the fallback
+`σ = −1` changes `ewLoopSign` and this proof to `Or.inr`, and nothing downstream. -/
+theorem ewLoopSign_cases {K : Type*} [CommRing K] :
+    (ewLoopSign : K) = 1 ∨ (ewLoopSign : K) = -1 := Or.inl rfl
+
+/-- **The difference quotient of the shape cubic is positive on `[0, 2/T]`, for either loop sign.**
+Stated over an ordered commutative ring with `a·T ≤ 2`, `b·T ≤ 2` in place of `a, b ≤ 2/T`. -/
+theorem ewShape_factor_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {T H c a b : K} (hT : 0 < T) (hH : 0 ≤ H) (hc : 0 ≤ c)
+    (hHT : 12 * c * H + 4 * H * T < T ^ 3) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (haT : a * T ≤ 2) (hbT : b * T ≤ 2) :
+    0 < ewLoopSign * (H * (a + b) - c * H * (b ^ 2 + a * b + a ^ 2)) + T := by
+  have hA : 0 ≤ a * T := mul_nonneg ha hT.le
+  have hB : 0 ≤ b * T := mul_nonneg hb hT.le
+  have hAA : (a * T) * (a * T) ≤ (a * T) * 2 := mul_le_mul_of_nonneg_left haT hA
+  have hAB : (a * T) * (b * T) ≤ (a * T) * 2 := mul_le_mul_of_nonneg_left hbT hA
+  have hBB : (b * T) * (b * T) ≤ (b * T) * 2 := mul_le_mul_of_nonneg_left hbT hB
+  have hS : (b * T) * (b * T) + (a * T) * (b * T) + (a * T) * (a * T) ≤ 12 := by linarith
+  have hcH : 0 ≤ c * H := mul_nonneg hc hH
+  have hHT0 : 0 ≤ H * T := mul_nonneg hH hT.le
+  have h1 : c * H * ((b * T) * (b * T) + (a * T) * (b * T) + (a * T) * (a * T)) ≤ c * H * 12 :=
+    mul_le_mul_of_nonneg_left hS hcH
+  have h1' : 0 ≤ c * H * ((b * T) * (b * T) + (a * T) * (b * T) + (a * T) * (a * T)) :=
+    mul_nonneg hcH (by positivity)
+  have h2 : H * T * (a * T + b * T) ≤ H * T * 4 :=
+    mul_le_mul_of_nonneg_left (by linarith) hHT0
+  have h2' : 0 ≤ H * T * (a * T + b * T) := mul_nonneg hHT0 (by linarith)
+  have hT2 : 0 < T ^ 2 := by positivity
+  have e : T ^ 2 * (ewLoopSign * (H * (a + b) - c * H * (b ^ 2 + a * b + a ^ 2)) + T) =
+      ewLoopSign * (H * T * (a * T + b * T) -
+        c * H * ((b * T) * (b * T) + (a * T) * (b * T) + (a * T) * (a * T))) + T ^ 3 := by
+    ring
+  have hprod : 0 < T ^ 2 * (ewLoopSign * (H * (a + b) - c * H * (b ^ 2 + a * b + a ^ 2)) + T) := by
+    rw [e]
+    rcases ewLoopSign_cases (K := K) with h | h <;> rw [h] <;> linarith
+  by_contra hX
+  push_neg at hX
+  have := mul_nonpos_of_nonneg_of_nonpos hT2.le hX
+  linarith
 
 end SymbolicPeriodFixedPoint
 

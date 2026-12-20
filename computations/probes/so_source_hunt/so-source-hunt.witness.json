@@ -1,0 +1,750 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-20T14:29:13.951163+00:00",
+  "commitSha": "4f4ccd7413ad79017a9db72e0243fec83b9c9fc2",
+  "assertions": [
+    {
+      "name": "all_candidates_scored",
+      "computed": "8",
+      "expected": "8",
+      "passed": true,
+      "tolerance": 0,
+      "source": "the frozen list has 8 pairs"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 24,
+  "computation": "so-source-hunt",
+  "scriptFile": "so_source_hunt_probe.py",
+  "scriptHash": "6fb2c6cc74aa",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/so_source_hunt/so_source_hunt_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/so_source_hunt/so_source_hunt_probe.py"
+  },
+  "description": "Frozen, preregistered list of derived (C, D) spin-orbit/orbit-orbit pairs at q0, scored with the exact 7-largest-gaps test at cut-offs 140, 168, 184, plain and centroid conventions. auditOnly; nothing wired; no measured value.",
+  "contentBlock": "conj:magic-numbers-from-q",
+  "parameters": {
+    "q0": "1.1099785827513808075916690956107688798744991218736"
+  },
+  "data": {
+    "candidates": {
+      "K1": {
+        "desc": "C=-2c_so, D=-c_reeb",
+        "C": "-0.17852905917996686806",
+        "D": "-0.0098171864542750738106",
+        "C_over_D": "18.1853589123",
+        "scores": {
+          "plain_140": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              28,
+              50,
+              82,
+              136
+            ]
+          },
+          "plain_168": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              28,
+              50,
+              82,
+              136
+            ]
+          },
+          "plain_184": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              28,
+              50,
+              82,
+              136
+            ]
+          },
+          "centroid_140": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              28,
+              50,
+              82,
+              136
+            ]
+          },
+          "centroid_168": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              28,
+              50,
+              82,
+              136
+            ]
+          },
+          "centroid_184": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              28,
+              50,
+              82,
+              136
+            ]
+          }
+        }
+      },
+      "K2": {
+        "desc": "C=-c_so, D=-c_reeb",
+        "C": "-0.089264529589983434029",
+        "D": "-0.0098171864542750738106",
+        "C_over_D": "9.09267945615",
+        "scores": {
+          "plain_140": {
+            "seven_of_seven": false,
+            "hits": 5,
+            "top7": [
+              2,
+              8,
+              20,
+              40,
+              70,
+              82,
+              126
+            ]
+          },
+          "plain_168": {
+            "seven_of_seven": false,
+            "hits": 5,
+            "top7": [
+              2,
+              8,
+              20,
+              40,
+              70,
+              82,
+              126
+            ]
+          },
+          "plain_184": {
+            "seven_of_seven": false,
+            "hits": 4,
+            "top7": [
+              2,
+              8,
+              20,
+              40,
+              70,
+              126,
+              184
+            ]
+          },
+          "centroid_140": {
+            "seven_of_seven": false,
+            "hits": 4,
+            "top7": [
+              2,
+              8,
+              20,
+              40,
+              70,
+              112,
+              126
+            ]
+          },
+          "centroid_168": {
+            "seven_of_seven": false,
+            "hits": 4,
+            "top7": [
+              2,
+              8,
+              20,
+              40,
+              70,
+              112,
+              126
+            ]
+          },
+          "centroid_184": {
+            "seven_of_seven": false,
+            "hits": 3,
+            "top7": [
+              2,
+              8,
+              20,
+              40,
+              70,
+              112,
+              184
+            ]
+          }
+        }
+      },
+      "K3": {
+        "desc": "C=-2c_so, D=-c_reeb/2",
+        "C": "-0.17852905917996686806",
+        "D": "-0.0049085932271375369053",
+        "C_over_D": "36.3707178246",
+        "scores": {
+          "plain_140": {
+            "seven_of_seven": false,
+            "hits": 4,
+            "top7": [
+              2,
+              6,
+              8,
+              20,
+              32,
+              82,
+              94
+            ]
+          },
+          "plain_168": {
+            "seven_of_seven": false,
+            "hits": 4,
+            "top7": [
+              2,
+              6,
+              8,
+              20,
+              32,
+              82,
+              94
+            ]
+          },
+          "plain_184": {
+            "seven_of_seven": false,
+            "hits": 4,
+            "top7": [
+              2,
+              6,
+              8,
+              20,
+              32,
+              82,
+              94
+            ]
+          },
+          "centroid_140": {
+            "seven_of_seven": false,
+            "hits": 3,
+            "top7": [
+              2,
+              6,
+              8,
+              20,
+              32,
+              40,
+              94
+            ]
+          },
+          "centroid_168": {
+            "seven_of_seven": false,
+            "hits": 3,
+            "top7": [
+              2,
+              6,
+              8,
+              20,
+              32,
+              40,
+              94
+            ]
+          },
+          "centroid_184": {
+            "seven_of_seven": false,
+            "hits": 3,
+            "top7": [
+              2,
+              6,
+              8,
+              20,
+              32,
+              40,
+              94
+            ]
+          }
+        }
+      },
+      "K4": {
+        "desc": "C=-(q-1), D=-(q-1)^2 [control]",
+        "C": "-0.10997858275138080759",
+        "D": "-0.012095288664002316086",
+        "C_over_D": "9.09267945615",
+        "scores": {
+          "plain_140": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              40,
+              50,
+              82,
+              126
+            ]
+          },
+          "plain_168": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              40,
+              50,
+              82,
+              126
+            ]
+          },
+          "plain_184": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              40,
+              50,
+              82,
+              126
+            ]
+          },
+          "centroid_140": {
+            "seven_of_seven": false,
+            "hits": 5,
+            "top7": [
+              2,
+              8,
+              20,
+              40,
+              70,
+              82,
+              126
+            ]
+          },
+          "centroid_168": {
+            "seven_of_seven": false,
+            "hits": 5,
+            "top7": [
+              2,
+              8,
+              20,
+              40,
+              70,
+              82,
+              126
+            ]
+          },
+          "centroid_184": {
+            "seven_of_seven": false,
+            "hits": 4,
+            "top7": [
+              2,
+              8,
+              20,
+              40,
+              70,
+              126,
+              184
+            ]
+          }
+        }
+      },
+      "K5": {
+        "desc": "C=-(q-1/q), D=-(q-1/q)^2/4",
+        "C": "-0.20906029879563931543",
+        "D": "-0.010926552133130497351",
+        "C_over_D": "19.1332358322",
+        "scores": {
+          "plain_140": {
+            "seven_of_seven": false,
+            "hits": 4,
+            "top7": [
+              2,
+              6,
+              8,
+              28,
+              32,
+              50,
+              90
+            ]
+          },
+          "plain_168": {
+            "seven_of_seven": false,
+            "hits": 4,
+            "top7": [
+              2,
+              6,
+              8,
+              28,
+              32,
+              50,
+              90
+            ]
+          },
+          "plain_184": {
+            "seven_of_seven": false,
+            "hits": 4,
+            "top7": [
+              2,
+              6,
+              8,
+              28,
+              32,
+              50,
+              90
+            ]
+          },
+          "centroid_140": {
+            "seven_of_seven": false,
+            "hits": 5,
+            "top7": [
+              2,
+              8,
+              20,
+              28,
+              50,
+              90,
+              136
+            ]
+          },
+          "centroid_168": {
+            "seven_of_seven": false,
+            "hits": 5,
+            "top7": [
+              2,
+              8,
+              20,
+              28,
+              50,
+              90,
+              136
+            ]
+          },
+          "centroid_184": {
+            "seven_of_seven": false,
+            "hits": 5,
+            "top7": [
+              2,
+              8,
+              20,
+              28,
+              50,
+              90,
+              136
+            ]
+          }
+        }
+      },
+      "K6": {
+        "desc": "C=-2c_so, D=-c_so/2",
+        "C": "-0.17852905917996686806",
+        "D": "-0.044632264794991717014",
+        "C_over_D": "4.0",
+        "scores": {
+          "plain_140": {
+            "seven_of_seven": false,
+            "hits": 3,
+            "top7": [
+              2,
+              6,
+              8,
+              14,
+              28,
+              62,
+              90
+            ]
+          },
+          "plain_168": {
+            "seven_of_seven": false,
+            "hits": 3,
+            "top7": [
+              2,
+              8,
+              14,
+              28,
+              62,
+              90,
+              148
+            ]
+          },
+          "plain_184": {
+            "seven_of_seven": false,
+            "hits": 3,
+            "top7": [
+              2,
+              8,
+              14,
+              28,
+              62,
+              90,
+              148
+            ]
+          },
+          "centroid_140": {
+            "seven_of_seven": false,
+            "hits": 5,
+            "top7": [
+              2,
+              8,
+              14,
+              20,
+              28,
+              50,
+              76
+            ]
+          },
+          "centroid_168": {
+            "seven_of_seven": false,
+            "hits": 5,
+            "top7": [
+              2,
+              8,
+              14,
+              20,
+              28,
+              50,
+              76
+            ]
+          },
+          "centroid_184": {
+            "seven_of_seven": false,
+            "hits": 4,
+            "top7": [
+              2,
+              8,
+              14,
+              28,
+              50,
+              76,
+              182
+            ]
+          }
+        }
+      },
+      "K7": {
+        "desc": "C=-(1-1/q), D=-(1-1/q)/4",
+        "C": "-0.099081716044258507839",
+        "D": "-0.02477042901106462696",
+        "C_over_D": "4.0",
+        "scores": {
+          "plain_140": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              28,
+              40,
+              50,
+              82
+            ]
+          },
+          "plain_168": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              28,
+              50,
+              82,
+              164
+            ]
+          },
+          "plain_184": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              28,
+              50,
+              82,
+              164
+            ]
+          },
+          "centroid_140": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              40,
+              50,
+              82,
+              126
+            ]
+          },
+          "centroid_168": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              40,
+              50,
+              82,
+              126
+            ]
+          },
+          "centroid_184": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              40,
+              50,
+              82,
+              126
+            ]
+          }
+        }
+      },
+      "K8": {
+        "desc": "C=-(q-1), D=-(q-1)/4 [control]",
+        "C": "-0.10997858275138080759",
+        "D": "-0.027494645687845201898",
+        "C_over_D": "4.0",
+        "scores": {
+          "plain_140": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              28,
+              50,
+              82,
+              114
+            ]
+          },
+          "plain_168": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              28,
+              50,
+              82,
+              114
+            ]
+          },
+          "plain_184": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              28,
+              50,
+              82,
+              114
+            ]
+          },
+          "centroid_140": {
+            "seven_of_seven": true,
+            "hits": 7,
+            "top7": [
+              2,
+              8,
+              20,
+              28,
+              50,
+              82,
+              126
+            ]
+          },
+          "centroid_168": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              28,
+              50,
+              82,
+              164
+            ]
+          },
+          "centroid_184": {
+            "seven_of_seven": false,
+            "hits": 6,
+            "top7": [
+              2,
+              8,
+              20,
+              28,
+              50,
+              82,
+              164
+            ]
+          }
+        }
+      }
+    },
+    "preregistered_predictions": {
+      "P10_no_K1_K7_at_184": true,
+      "P11_K4_at_most_5": false,
+      "P12_K8_control": true,
+      "n_scored": 48
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

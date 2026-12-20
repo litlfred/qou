@@ -85,7 +85,8 @@ def main() -> int:
     trM = abs(trM_borromean_closed(q))
     F_Bor = trM * qfact_3 / q ** 3
 
-    m_e = mp.mpf("0.51099895069")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    m_e = +_CODATA_M_E
     m_mu = mp.mpf(M_MU_MEV_VALIDATION)
     m_p = mp.mpf(M_P_MEV_VALIDATION)
     k_required = (2 * m_mu * F_Bor - m_p) / m_e
