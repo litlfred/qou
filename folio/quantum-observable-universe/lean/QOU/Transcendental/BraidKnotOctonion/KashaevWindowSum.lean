@@ -30,6 +30,7 @@ Archimedean step: T2 sum_kashaevProd_window_sandwich (the window sum sandwiched 
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevRatioExpansion
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze.TendstoLogKashaevVol
 
 namespace QOU.Knot.FigureEightVolume
 
