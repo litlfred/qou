@@ -40,3 +40,6 @@ Category: witness. Verdict: open; card W (producer re-runs move digits). Checked
 ## 2026-12-15 — merged in PR #14880
 
 https://github.com/litlfred/qou/pull/14880 (issue #14879). WitnessBuilder now records the live working precision and declared output precision. W36 was re-run with no data change, its precisionMetadata reads 95/85, and ACCURACY.md was regenerated.
+
+## 2026-12-20 follow-up (thread "Drain the stability backlog chores")
+PR #16082 merged: precisionMetadata caps output_dps at compute_dps and records output_dps_declared when capped, fixing the negative guard digits the 12-15 change caused on non-mpmath producers.

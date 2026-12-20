@@ -2,14 +2,14 @@
 # qou-515v
 $schema: bean/1.0.0
 title: 'ROOT: vendored ame2020.json stores all 3558 binding energies as JSON float64 (640 with visible artifact tails)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-16T12:55:18Z
-updated_at: 2026-12-20T14:00:00Z
+updated_at: 2026-12-20T12:40:00Z
 parent: qou-2002
 ---
 
@@ -93,3 +93,6 @@ Re-measured on main d50adb012f: all 3,558 totals typed float, 640 with artifact 
 - Gates: strangler clean, KG PASS, deletion guard OK; qou-mass tests 9 failed / 14 passed both before and after (pre-existing).
 - Side finding: library/ame-2020/values.json gives a different total for Li-6 (31993.986932 keV, from mass excesses) than B/A x A (31993.9872, B/A rounded in the table). Which definition the compute should use is a data question, not part of this fix.
 Branch claude/515v-ame-total-binding-exact-2026-12-20.
+
+## 2026-12-20 completed (thread "Drain the stability backlog chores")
+PR #16107 merged: vendor_ame2020.py multiplies B/A x A exactly; 0 artifact tails remain in ame2020.json; AME single-source gate green.

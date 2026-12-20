@@ -322,3 +322,6 @@ qou-515v PR #16107 to the steward. qou-26f2 batch 3 (ratchet 25 -> 23) on branch
 
 ## 2026-12-20 12:45Z batch D log
 PR #16129 (raw-float64 red on main) and PR #16141 (pz4m Lean, owner card P option A) with the steward.
+
+## 2026-12-20 12:40Z batch D log
+Merged: #16082, #16092, #16107, #16112. qou-515v completed. Open with steward: #16129, #16141.

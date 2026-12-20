@@ -2,14 +2,14 @@
 # qou-w3dm
 $schema: bean/1.0.0
 title: 'MAIN-SIDE: drain witness_provenance_audit PROV_MISSING advisory backlog & dashboard-consumed scriptHash drift'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T07:40:00Z
-updated_at: 2026-12-20T11:35:00Z
+updated_at: 2026-12-20T12:40:00Z
 parent: qou-5vkl
 ---
 
@@ -155,3 +155,6 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 - dn2m thomas-rescore left to its owner (producer changed by dn2m stage 9, ec7dad8237). Note: that producer builds d_sets via float(mp.nstr(...)), a float64 entry (qou-qrsp class).
 - PROV_MISSING half: the --ratchet run shows 81 baselined, 5 NEW, 4 drained; the 5 new are averaged_strong_readout_budget witnesses, already being drained by open PRs #16038, #16039, #16043 (I14 batches). Not duplicated here.
 - Remaining: confirm-or-scrap the 1,145 non-dashboard drifted witnesses needs scoped sign-off (GUARD: no mass regeneration); AV4 blocking freshness gate.
+
+## 2026-12-20 PR #16092 merged; claim released (thread "Drain the stability backlog chores")
+The 2 scorecard witnesses are refreshed. Left: dn2m thomas-rescore (its owner), the 1,145 non-dashboard drifted witnesses (needs scoped sign-off, GUARD), and the AV4 blocking freshness gate.
