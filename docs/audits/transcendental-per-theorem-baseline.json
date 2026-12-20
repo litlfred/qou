@@ -269,7 +269,6 @@
   "QOU/Transcendental/MassTheory/BindingMassRung.lean": 2,
   "QOU/Transcendental/MassTheory/BlochRigidity/Abstract.lean": 3,
   "QOU/Transcendental/MassTheory/BlochRigidity/Derivative.lean": 3,
-  "QOU/Transcendental/MassTheory/BlochRigidity/Regularity.lean": 8,
   "QOU/Transcendental/MassTheory/BlochRigidity/Smooth.lean": 1,
   "QOU/Transcendental/MassTheory/BlochSuslinComplex.lean": 3,
   "QOU/Transcendental/MassTheory/BlochWignerMathlibFiller.lean": 3,
