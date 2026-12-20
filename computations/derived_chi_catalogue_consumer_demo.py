@@ -181,7 +181,7 @@ def main() -> int:
     print(f"    Phase 4 extends to V⊗⁵+ via Rust (B_5 isotopes, full mass-table sweep).")
     print()
 
-    out = wb.save()
+    out = wb.save({"q0Anchor": "independent", "q0AnchorReason": "identity checked at test q 1.10997859556 and 1.05; no pinned q0 is used (qou-6irj)"})
     print(f"  ✓ Witness: {out.name}")
     return 0
 

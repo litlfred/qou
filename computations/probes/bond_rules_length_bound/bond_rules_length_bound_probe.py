@@ -62,6 +62,8 @@ A = int(sys.argv[1]) if len(sys.argv) > 1 else 2
 sys.argv = [sys.argv[0], "4", str(A)]
 sys.path.insert(0, str(HERE.parent / "binding_ceiling_q0"))
 import binding_ceiling_q0_probe as bc  # noqa: E402
+sys.path.insert(0, str(next(p for p in HERE.parents if p.name == "computations") / "qbeta"))
+import qbeta_e0  # noqa: E402
 
 mp = bc.mp
 mp.mp.dps = 40
@@ -235,7 +237,9 @@ def main() -> int:
     log(f"radius of convergence of the weighted bond sum: t* = {mp.nstr(t_star, 20)}")
 
     # ---------------------------------------------------------------- rule (3a): weighted resolvent
-    E0 = bc.mp.mpf("4.2274833556290305503")   # tower E0 (ceiling witness parameter)
+    # Tower E0, derived (was typed to 20 digits; bean qou-q5pf). Same value
+    # as binding_ceiling_q0_probe's E0_tower parameter.
+    E0 = qbeta_e0.tower_summed()
     weights = {"h": H, "q*h": Q * H, "h/q": H / Q, "t*/2": t_star / 2}
     rows3a = {}
     for name, t in weights.items():

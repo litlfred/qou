@@ -68,6 +68,7 @@ from ._witness_io import (  # re-exported, incl. private names that callers read
     _TAKEOVER_OVERRIDE_ENV as _TAKEOVER_OVERRIDE_ENV,
     _check_producer_takeover as _check_producer_takeover,
     _mpf_strict_json_default as _mpf_strict_json_default,
+    _setdefault_provenance as _setdefault_provenance,
     _strip_ephemeral_fields as _strip_ephemeral_fields,
     _top_level_data_keys as _top_level_data_keys,
     _witness_builder_json_default as _witness_builder_json_default,
@@ -876,13 +877,23 @@ class WitnessBuilder:
             # The live working precision, not the package default: a producer
             # that ran set_compute_dps(95) computed at 95 (bean qou-8zve).
             _compute = int(_mpm.mp.dps)
-            _output = self._output_dps if self._output_dps is not None else OUTPUT_DPS
-            witness["precisionMetadata"] = {
+            _declared = self._output_dps if self._output_dps is not None else OUTPUT_DPS
+            # No serialised digit is better than the working precision: a
+            # producer that never raised mp.dps (15) or set it below the
+            # output precision cannot vouch for 60 digits. Cap the bound and
+            # keep the declared value beside it, so the gap is visible
+            # instead of a negative guard (bean qou-8zve follow-up).
+            _output = min(_declared, _compute)
+            pm = {
                 "compute_dps": _compute,
                 "output_dps": _output,
                 "guard_digits": _compute - _output,
                 "truncation_bound": f"1e-{_output}",
             }
+            if _output < _declared:
+                pm["output_dps_declared"] = _declared
+                pm["output_capped_by_compute"] = True
+            witness["precisionMetadata"] = pm
         except ImportError:
             pass
 
@@ -1292,6 +1303,7 @@ def q0_stamped(payload, anchor="proton", reason=None):
         out["q0AnchorReason"] = reason
     else:
         raise ValueError(f"unsupported anchor {anchor!r}")
+    _setdefault_provenance(out, sys._getframe(1).f_code.co_filename)
     return out
 
 

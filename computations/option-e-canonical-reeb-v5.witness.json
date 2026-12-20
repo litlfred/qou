@@ -1,7 +1,7 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13",
-  "computedAt": "2026-12-16T01:58:03.565766+00:00",
+  "computedAt": "2026-12-19T12:48:58.078750+00:00",
   "computation": "option-e-canonical-reeb-v5",
   "description": "Option E v5: canonical q-Reeb phase \u0394\u03b8_\u03bb = \u03b8_atom - \u03b8_free (per-rep, rotation channels only) with \u03bc\u2080 scale, 4 formula variants. Uses atom-chi-rust caches for free+atom \u03c7_\u03bb DIFFERENCE.",
   "scriptFile": "option_e_canonical_reeb_v5.py",
@@ -187,9 +187,9 @@
     "closes_uniformly_10pct": false,
     "closes_uniformly_2pct": false
   },
-  "scriptHash": "50c0ea29ef69",
-  "scriptCommitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
-  "commitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
+  "scriptHash": "845017f229e1",
+  "scriptCommitSha": "417fabe672f2690062aceab7826464b0f9b214c9",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

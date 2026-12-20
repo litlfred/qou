@@ -144,7 +144,8 @@ def resum(Z, q0, N, L, KM, x, *, period="Zn_over_n", eps=mp.mpf(0)):
 def main() -> int:
     q0 = q_at(30)                       # proton pin (owner default 2026-08-07)
     lnq = mp.log(q0)
-    me = mp.mpf("0.51099895069")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    me = +_CODATA_M_E
     B_D = mp.mpf("2.22452")
     target = B_D / me
     N, L, KM = 30, 15, 40
