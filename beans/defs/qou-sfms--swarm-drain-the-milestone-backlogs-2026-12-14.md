@@ -336,3 +336,5 @@ Merged #16129 and #16141. qou-pz4m completed.
 - 2026-12-20: PR #16314 (frso round 2) handed to the steward.
 
 - 2026-12-20 16:30Z: PR #16314 merged (spin-orbit source hunt round 2; q-oscillator orbit-orbit excluded for every C; open gap written up).
+
+- 2026-12-20 17:16Z: PR #16347 merged (4 convention-C self-stale witnesses re-run under D) and PR #16349 merged (b4 classical-half probe reads the convention-D trace). Work item qou-w3dm.
