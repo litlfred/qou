@@ -49,10 +49,11 @@ $$
 
 the per-partition object of the canonical binding
 ([Categorical mass as Markov trace](#prop:categorical-mass-markov)). This describes **any confined knot $K$**.
-The nuclear binding case — a nucleus is a confined nucleon knot,
-factorized sub-object $\mathfrak{p}^{Z}\otimes\mathfrak{n}^{N}$ — forms the
-physical instance $\mathrm{tr}_M(\mathcal{M}) = \mathrm{tr}_M(W_{\text{atom}})$
-of the canonical binding. Read over $\mathbb{C}$ the defect carries **one
+When $K$ is the closure of an atom word $W_{\text{atom}}$, whose factorized
+sub-object is a tensor product $\mathfrak{p}^{Z}\otimes\mathfrak{n}^{N}$ of the two
+three-strand blocks, this is the instance
+$\mathrm{tr}_M(\mathcal{M}) = \mathrm{tr}_M(W_{\text{atom}})$ of the canonical binding;
+its particle reading is in [Particles](#chap:particles-defined). Read over $\mathbb{C}$ the defect carries **one
 bit more information than either observable alone**: its two
 bar-parities.
 
@@ -148,7 +149,7 @@ where $\mathrm{Im}\,\mathfrak{V}(u(q^{*})) = 0$ — the deformed complex
 volume purely real. This last is **conditional on a sign flip the data
 does not establish**: each anchor value carries a $\mathrm{Cal}_\pi$ propagated
 uncertainty of $\pm 1.26$ ($130\times$ / $32\times$ the value); only the swing
-$S(\text{muon}) - S(\text{proton})$ is resolved (the cross-anchor $c_3$
+of $S$ between the two anchors is resolved (the cross-anchor $c_3$
 difference, with $\mathrm{Vol}(4_1)$ cancelled). So it is a conditional
 structural statement, not an established prediction. This makes precise that $\Phi_b$ touches binding **only**
 through this channel: remove the deformed-volume channel hypothesis and
@@ -163,11 +164,11 @@ fixed-phase ($\mathrm{Re},\mathrm{Im} \propto d$), phase-crossing
 transverse-constant ($\mathrm{Re} \propto d$, $\mathrm{Im}$ anchor-constant),
 with $d = q - q^{*}$ — are **refuted**: each is even in $d$, hence the same
 sign on both sides of $q^{*}$, so none can produce a sign flip
-$S(\text{muon}) > 0 > S(\text{proton})$ *were one present*. The surviving
+of $S$ between the two anchors *were one present*. The surviving
 necessary condition is that $u(q_0)$ must cross the diagonal
 $|\mathrm{Re}\,u| = |\mathrm{Im}\,u|$ between the anchors; $u(q_0)$ itself
 stays open. The measured values enter none of these derivations, and the individual anchor signs are not resolved by the data; the resolved
-target is the swing $S(\text{muon}) - S(\text{proton})$, and the onward
+target is the swing of $S$ between the two anchors, and the onward
 identification of this channel with the resurgent monodromy datum
 $A_\omega$ is unsupported (no literature; integrality) and not carried.
 
