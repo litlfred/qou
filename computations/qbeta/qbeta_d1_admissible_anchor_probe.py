@@ -147,7 +147,8 @@ def main() -> int:
           f"{mp.nstr(num(gap_S), 16)}")
 
     # ---- 4. calibration against committed corpus numbers --------------------
-    me = mp.mpf("0.51099895069"); Qexp = mp.mpf("0.7823334093099085")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    me = +_CODATA_M_E; Qexp = mp.mpf("0.7823334093099085")
     qn = num(q); E0 = _qbeta_e0.order_zero_scaled(me, qn)
     errs = {}
     for nm, tr in (("S", TR_S), ("L", TR_L)):

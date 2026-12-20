@@ -19,6 +19,7 @@
     "papers/quantum-observable-universe/blocks/def-borromean-baryon"
   ],
   "leanRef": "qou:QOU.Chemistry.CoulsonBentRow2Hybridization.coulson_bent_and_bcs_kramers_package",
+  "leanVerified": true,
   "text": "row2-coulson-bent-and-bcs-alpha-preformation-proof.md",
   "provenance": "authored"
 }

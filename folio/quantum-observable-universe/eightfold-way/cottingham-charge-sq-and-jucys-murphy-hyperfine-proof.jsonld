@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-nonet-annular-singlet-and-borromean-discharge"
   ],
   "leanRef": "qou:QOU.EightfoldWay.CottinghamChargeSqAndJucysMurphyHyperfine.heavy_meson_hyperfine_gap_ordering_and_cross_ratio",
+  "leanVerified": true,
   "text": "cottingham-charge-sq-and-jucys-murphy-hyperfine-proof.md",
   "provenance": "authored"
 }

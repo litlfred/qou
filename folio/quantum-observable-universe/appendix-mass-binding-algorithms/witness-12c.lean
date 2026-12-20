@@ -1,19 +1,19 @@
--- Ref: [leitner2026] §7/archimedean-universe (Pauli witness computation)
--- Pauli witness for ¹²C (Z=6, N=6, A=12), exact in q
--- Full formalization: QOU/Descartes/PauliWitness/witness-12c.lean
+import QOU.MassTheory.PauliWitness.CharacterRatio
 
--- F_Pauli(q₀) = 0.129
--- Gröbner NF: 479.6M terms collapsing to 12 after I₈ + I₉ quotient
--- Computed by hecke-engine 0.8.0
+/-!
+Pauli witness for 12C (Z = N = 6): the nucleus element has 15 proton pairs,
+15 neutron pairs and 36 mixed pairs. On it the alternating and symmetric
+one-dimensional characters of H_A(q) agree, so its Pauli ratio is exactly 1.
+-/
 
--- See QOU.Archimedean.PauliWitness.tr_alt_12c for the exact Laurent polynomial.
--- See QOU.Archimedean.PauliWitness.net_12c for the net polynomial.
+namespace QOU.MassTheory.PauliWitness
 
-namespace QOU.Archimedean.PauliWitness
+/-- Pauli witness for 12C: `χ_(1^A) = χ_(A)` on the nucleus element. -/
+theorem witness_12C {R : Type*} [CommRing R] (q qi : R) (hq : q * qi = 1) :
+    ((List.replicate 15 CrossingType.pp ++ List.replicate 15 CrossingType.nn ++
+        List.replicate (2 * 18) CrossingType.pn).map (altChar q qi)).prod
+      = ((List.replicate 15 CrossingType.pp ++ List.replicate 15 CrossingType.nn ++
+        List.replicate (2 * 18) CrossingType.pn).map (symChar q qi)).prod :=
+  altChar_eq_symChar_balanced q qi hq 15 18
 
-/-- Pauli witness for ${}^{12}\\mathrm{C}$ (exact in $q$) -/
-def witness_12C   :=
-  -- Ref: [leitner2026] def:witness-12c
-  trivial
-
-end QOU.Archimedean.PauliWitness
+end QOU.MassTheory.PauliWitness
