@@ -5389,6 +5389,13 @@ import QOU.Transcendental.Nuclear.LogTraceAdditiveEnergy.LogEnergyQsqRatio
 import QOU.Transcendental.Nuclear.LogTraceAdditiveEnergy.NoKappaForIndexCharacter
 import QOU.Transcendental.Nuclear.LogTraceAdditiveEnergy.MarkovLogSigns
 import QOU.Transcendental.Nuclear.MBetaV21SpectrumReal
+import QOU.Transcendental.Nuclear.MBetaV21SpectrumReal.UnitCirclePairDiscriminant
+import QOU.Transcendental.Nuclear.MBetaV21SpectrumReal.UnitCirclePairDiscriminantNonpos
+import QOU.Transcendental.Nuclear.MBetaV21SpectrumReal.ZCNeSeminormalD1AtFour
+import QOU.Transcendental.Nuclear.MBetaV21SpectrumReal.NotUnitCirclePairTPp
+import QOU.Transcendental.Nuclear.MBetaV21SpectrumReal.NotUnitCirclePairTNn
+import QOU.Transcendental.Nuclear.MBetaV21SpectrumReal.NotUnitCirclePairTMix
+import QOU.Transcendental.Nuclear.MBetaV21SpectrumReal.NotUnitCirclePairDeltaBeta
 import QOU.Transcendental.Nuclear.MeromorphicSameOrder
 import QOU.Transcendental.Nuclear.MichelInvariantCritical
 import QOU.Transcendental.Nuclear.N1FactorUniqueness
