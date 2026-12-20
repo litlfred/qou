@@ -1,14 +1,11 @@
-import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.DeltaPushProviderBall
-import QOU.Transcendental.BraidKnotOctonion.PLDeltaIsotopy
-import QOU.Core.PL.PolygonIndex
-import Mathlib.Topology.Algebra.Order.Floor
+import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove
 
 /-!
-# `PLDeltaMove`, step 4 of 6: `ambientIsotopic_of_delta`
+# `PLDeltaMove`, step 10 of 12: `ambientIsotopic_of_delta`
 
-Split from `QOU.Transcendental.BraidKnotOctonion.PLDeltaMove` so that each module carries one archimedean step (owner card
-2026-12-11, "Core moves, then split per precedent"). The overview is in the root file, which
-holds step 1. Names and namespaces are unchanged.
+Split from `QOU.Transcendental.BraidKnotOctonion.PLDeltaMove` so that each module carries one archimedean step
+(strangler ratchet `transcendental-per-theorem`). The overview is in the root file.
+Names and namespaces are unchanged.
 
 Archimedean step: T3 ambientIsotopic_of_delta
 -/
@@ -28,5 +25,4 @@ theorem ambientIsotopic_of_delta (L L' : PolygonalLink ℝ E) (e : Fin L.k ≃ F
   let ⟨I, _⟩ := exists_ambientIsotopy_of_delta _ L L' e m c hother hm htri
     (deltaPushProvider_ball _ _ c)
   ⟨I⟩
-
 end QOU.MathlibExt.PL
