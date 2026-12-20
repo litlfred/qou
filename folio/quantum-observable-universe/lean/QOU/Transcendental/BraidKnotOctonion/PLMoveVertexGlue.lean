@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear
+import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.EventuallyMoveConds
 
 set_option autoImplicit false
 

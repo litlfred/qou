@@ -1,5 +1,5 @@
 {
- "producer": "cyclotomic_boundary_cumulant_integrality.py",
+ "scriptFile": "cyclotomic_boundary_cumulant_integrality.py",
  "block": "conj:cyclotomic-boundary-at-keystone",
  "source": "Billey-Swanson arXiv:2305.07620 Cor. 43",
  "q0Anchor": "independent",
@@ -347,5 +347,11 @@
    ],
    "excluded_by_test": true
   }
- }
+ },
+ "scriptHash": "951010d1a447",
+ "scriptCommitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd",
+ "commitSha": "acd4054ca834579b71efc749a4d8c8ad5436dac1",
+ "engine": "python",
+ "computedAt": "2026-12-19T13:11:54.447193+00:00",
+ "durationMs": 0
 }
