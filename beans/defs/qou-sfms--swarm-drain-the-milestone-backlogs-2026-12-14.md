@@ -319,3 +319,6 @@ Completed gpwr (pre-fix GP witnesses reproduce exactly) and qou-4pdh (Q_MP is 23
 
 ## 2026-12-20 14:40Z batch D log
 qou-515v PR #16107 to the steward. qou-26f2 batch 3 (ratchet 25 -> 23) on branch claude/26f2-tautological-batch-2026-12-20. qou-2whe re-measured and narrowed.
+
+## 2026-12-20 12:45Z batch D log
+PR #16129 (raw-float64 red on main) and PR #16141 (pz4m Lean, owner card P option A) with the steward.
