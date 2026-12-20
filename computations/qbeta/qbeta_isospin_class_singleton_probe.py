@@ -77,7 +77,8 @@ ROOT = HERE.parent.parent
 DPS = 40
 mp.mp.dps = DPS
 Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-M_E = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E
 DELTA_W_EMPIRICAL = mp.mpf("6.3")   # EXTERNAL: Satula-Nazarewicz 1997
 NMAX = 14
 

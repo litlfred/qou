@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/folio/"
+    }
+  ],
+  "@id": "library/arxiv-2307.13670v1/sections/sec-010",
+  "@type": [
+    "doco:Section"
+  ],
+  "title": "Asymptotic expansion at the root of unity e2-1N",
+  "pageStart": 17,
+  "pageEnd": 23,
+  "contains": [
+    "library/arxiv-2307.13670v1/blocks/prose-sec-010",
+    "library/arxiv-2307.13670v1/blocks/lem-sec-010-01",
+    "library/arxiv-2307.13670v1/blocks/lem-sec-010-02",
+    "library/arxiv-2307.13670v1/blocks/rem-sec-010-03",
+    "library/arxiv-2307.13670v1/blocks/lem-sec-010-04",
+    "library/arxiv-2307.13670v1/blocks/prop-sec-010-05",
+    "library/arxiv-2307.13670v1/blocks/thm-sec-010-06"
+  ],
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2307.13670v1",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2307.13670v1",
+  "provenance": "ingested"
+}
