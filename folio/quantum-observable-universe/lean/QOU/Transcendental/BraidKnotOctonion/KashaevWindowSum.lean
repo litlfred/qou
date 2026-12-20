@@ -29,6 +29,7 @@
 Archimedean step: T2 sum_kashaevProd_window_sandwich (the window sum sandwiched by its log bounds).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevRatioExpansion
+import QOU.Transcendental.BraidKnotOctonion.KashaevRatioExpansion.AbsLogKashaevProdRatioGaussian
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
 
 namespace QOU.Knot.FigureEightVolume
