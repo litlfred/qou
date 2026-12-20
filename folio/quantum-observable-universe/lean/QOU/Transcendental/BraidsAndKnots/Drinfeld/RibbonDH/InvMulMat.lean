@@ -18,7 +18,6 @@ Archimedean step: T2 θinv_mul_θmat
 noncomputable section
 namespace QOU.KZ.Drinfeld
 open QOU.KZ.DrinfeldAssociator CategoryTheory MonoidalCategory Finset QOU.KZ.FuchsianFormal QOU.KZ.BlockResidues Obj
-attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 section Pairings
 variable {X Y : Obj}
 variable (c : ℂ)

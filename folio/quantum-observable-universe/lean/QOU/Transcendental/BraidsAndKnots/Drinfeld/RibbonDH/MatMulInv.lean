@@ -19,7 +19,6 @@ Archimedean step: T2 θmat_mul_θinv
 noncomputable section
 namespace QOU.KZ.Drinfeld
 open QOU.KZ.DrinfeldAssociator CategoryTheory MonoidalCategory Finset QOU.KZ.FuchsianFormal QOU.KZ.BlockResidues Obj
-attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 section Balanced
 variable (Ψ : Associator.{0}) (c : ℂ) [hc : Fact (Transcendental ℚ c)]
 omit hc in

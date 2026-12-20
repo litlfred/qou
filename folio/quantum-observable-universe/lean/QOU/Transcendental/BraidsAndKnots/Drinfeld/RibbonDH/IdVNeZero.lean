@@ -20,7 +20,6 @@ Archimedean step: T2 id_V_ne_zero
 noncomputable section
 namespace QOU.KZ.Drinfeld
 open QOU.KZ.DrinfeldAssociator CategoryTheory MonoidalCategory Finset QOU.KZ.FuchsianFormal QOU.KZ.BlockResidues Obj
-attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 section Dimension
 open QOU.MathlibExt _root_.MathlibExt BraidedCategory
 variable (Ψ : Associator.{0}) (c : ℂ)
