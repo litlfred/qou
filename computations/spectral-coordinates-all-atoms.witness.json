@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T21:17:43.979877+00:00",
-  "commitSha": "39b752b56ed1aa1309444e13055c237a6d52c975",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-19T04:50:14.718911+00:00",
+  "commitSha": "342af87df4e1d746a0e0f086b4596f0fed016a3f",
   "assertions": [
     {
       "name": "proton_converges",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 52,
+  "durationMs": 65,
   "computation": "spectral-coordinates-all-atoms",
   "scriptFile": "spectral_coordinates_all_atoms.py",
   "scriptHash": "51dfd095ac82",
-  "scriptCommitSha": "e46f710109b84bbe646d973da6d810a52df2b733",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,14 +25,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "30fd920c241a54fa"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -248,5 +249,7 @@
       }
     },
     "finding": "Li₂^q blow-up tower DIVERGES for A≥2 (max V̂ > 1 for deuteron+). The binding energy formula B = m_e × C_knot × |sum| uses the interface operator, NOT the Li₂^q blow-up expansion. C_knot = 35/6 + 2ℏ² (0.015%) is an empirical identification; its derivation requires the interface operator's eigenvalue structure, not the Li₂^q convergent series."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -81,7 +81,7 @@ for _s in (str(_HERE), str(_HERE.parent), str(_HERE.parent / "substrate")):
         sys.path.insert(0, _s)
 import _path_bridge  # noqa: F401, E402
 from mpmath import mp, mpf  # noqa: E402
-from _precision import set_compute_dps, fmt  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV, Q_BETA_MEV_ERR  # noqa: E402
 from codata_2022_source import (  # noqa: E402
@@ -340,7 +340,7 @@ def main() -> int:
         "status": "diagnostic readout; not proposed, not wired (NO FITTING)",
     })
     wb.add_data("q_beta_references", {
-        "codata_constants_Q_BETA_MEV": str(Q_BETA_MEV), "err": str(Q_BETA_MEV_ERR),
+        "codata_constants_Q_BETA_MEV": fmt_datum(Q_BETA_MEV, 8), "err": fmt_datum(Q_BETA_MEV_ERR, 2),  # data, qou-rj7d
         "precision_status": "sigma-limited (quoted to sigma/6), NOT truncated — #7118 §5 corrected",
         "witness_reference_Q_NEUTRON_MEV": repr(Q_NEUTRON_MEV),
         "witness_reference_type": type(Q_NEUTRON_MEV).__name__,
