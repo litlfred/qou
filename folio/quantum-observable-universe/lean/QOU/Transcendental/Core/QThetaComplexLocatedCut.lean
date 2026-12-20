@@ -1,5 +1,6 @@
 import QOU.Transcendental.Core.QThetaLocatedCut
 import QOU.Transcendental.Nuclear.C1ConnectionPoles
+import QOU.Transcendental.Nuclear.C1ConnectionPoles.ArgumentPrincipleAnnulusFinset
 
 /-!
 # The complex `q`-theta `θ_P(w) = ∑_{n ∈ ℤ} P^{−n(n+1)} wⁿ`, `w ∈ ℂ`, as two located cuts

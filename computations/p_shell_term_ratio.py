@@ -19,6 +19,7 @@ Usage: python3 computations/p_shell_term_ratio.py [--kernel-check] [--write]
 import functools, itertools, json, pathlib, sys
 import sympy as sp
 from sympy.physics.wigner import wigner_3j
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 WITNESS = ROOT / "computations" / "p-shell-term-ratio.witness.json"
@@ -244,7 +245,7 @@ def main():
     if "--write" in sys.argv:
         from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
         _WB_prov.stamp_staleness_metadata(w, script_path=__file__, engine=w.get("engine") or "python")
-        WITNESS.write_text(json.dumps(w, indent=2, ensure_ascii=False) + "\n")
+        WITNESS.write_text(json.dumps(q0_stamped(w, "proton"), indent=2, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

@@ -15,6 +15,7 @@ import Mathlib.Tactic.Ring
 import QOU.EightfoldWay.MesonThreeByFourCharacterization
 import QOU.MassTheory.BringSchwingerNormalizationDerivation
 import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal
+import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal.UnifiedGaugeFixedPointCubicAndPiFreeRatio
 import QOU.Transcendental.MassTheory.SchwingerMeasureShape
 
 /-!

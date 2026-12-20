@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/def-quantum-planck-constant",
     "papers/quantum-observable-universe/blocks/prop-meson-scale-independence",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
-    "papers/quantum-observable-universe/blocks/def-categorical-action"
+    "papers/quantum-observable-universe/blocks/def-categorical-action",
+    "papers/quantum-observable-universe/blocks/rem-cal2-higgs-knot-coupling"
   ],
   "cites": [
     "references/jones1985",

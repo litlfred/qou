@@ -3,7 +3,7 @@
  "computation": "probe-d-delta-tr-attribution",
  "engine": "mpmath",
  "scriptFile": "delta_tr_attribution.py",
- "commitSha": "ea057313d87d2807b254b5e59fc34e3e5639bf69",
+ "commitSha": "df25d7c6ccdcc7e675398434bd0c3bbaba8c1a51",
  "bean": "qou-xj4p",
  "auditOnly": true,
  "q0Anchor": "proton",
@@ -68,5 +68,7 @@
   "step0_minus_witness_matches_measured_c_step": true,
   "step4_equals_live_tr_m_atom_zn": true
  },
- "allPassed": true
+ "allPassed": true,
+ "computedAt": "2026-12-20T17:26:17.075415+00:00",
+ "scriptHash": "fef8dacd405e"
 }

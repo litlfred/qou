@@ -1,6 +1,6 @@
 import Mathlib.Tactic
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
-import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity
+import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.DetEqOneAtOctahedron
 
 /-!
 # `IdealTetrahedronShapeBridge`, step 1 of 5: `AngleTriple.ofShape_α`
