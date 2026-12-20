@@ -1,6 +1,7 @@
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial.TetAngle₃Eq
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial
 import QOU.Transcendental.BraidKnotOctonion.KummerDilogHalf
+import QOU.Transcendental.BraidKnotOctonion.KummerDilogHalf.KummerUnitCircle
 import QOU.Transcendental.BraidKnotOctonion.IdealTetLawOfSines
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavity
 
