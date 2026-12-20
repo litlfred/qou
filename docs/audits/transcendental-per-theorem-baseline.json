@@ -224,7 +224,7 @@
   "QOU/Transcendental/Confinement/WedderburnCatalanConfinementBridge.lean": 1,
   "QOU/Transcendental/Confinement/WedderburnMassFormulaReal.lean": 2,
   "QOU/Transcendental/Core/CategoricalHamiltonianLegendreReal.lean": 7,
-  "QOU/Transcendental/Core/InvSquareSeriesLocatedCut.lean": 11,
+  "QOU/Transcendental/Core/InvSquareSeriesLocatedCut.lean": 1,
   "QOU/Transcendental/Core/JacobiThetaLocatedCut.lean": 5,
   "QOU/Transcendental/Core/KnotFactorFrobeniusPairing.lean": 1,
   "QOU/Transcendental/Core/QBetaEnergyDictionaryReal.lean": 4,
