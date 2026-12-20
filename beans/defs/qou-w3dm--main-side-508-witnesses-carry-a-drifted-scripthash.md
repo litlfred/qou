@@ -161,3 +161,10 @@ The 2 scorecard witnesses are refreshed. Left: dn2m thomas-rescore (its owner), 
 
 ## 2026-12-20: 10 large self-stale movers found by the qou-jjge sweep
 binding-per-block-magnitude-a3, triangle-bond-submodularity, bn-minus-bp-brane-tower-parity, delta-tr-attribution, alpha-em-qt-dictionary-shape, alpha-em-b4-classical-half-origin, alpha-em-f-t4-weight-value-transport, alpha-em-reality-consistency, rho-k-full-via-wenzl-lr, qbessel-reeb-order-justification. They move by large amounts on re-run (convention and q0-pin migrations). Record: project files, backlog-lanes-2026-12-20/jjge-sweep-2026-12-20.json. Several now fail their own assertions, so each needs a re-derivation, not a blind refresh.
+
+## 2026-12-20: the 10 large movers triaged (thread "Drain the stability backlog chores")
+Every one reads Markov weights through y_lambda_at, which has been convention D since 2026-08-09. The committed records were written in convention C.
+- 4 re-run cleanly: PR #16347 (alpha-em-reality-consistency, binding-per-block-magnitude-a3, alpha-em-qt-dictionary-shape, qbessel-reeb-order-justification). Two verdict strings that hard-coded convention-C percentages now print the run's numbers.
+- 1 had a convention-C literal in a check (tr_M(sigma) at q=4: 2/5 → 64/17): PR #16349 (alpha-em-b4-classical-half-origin). Verdict unchanged.
+- 4 fail a check written in convention-C numbers: f-t4-weight-value-transport (has paper Lean HeckeTemperleyLieb/MarkovWeightValueTransport.lean), triangle-bond-submodularity (baseline from #4404), bn-minus-bp-brane-tower-parity (closed-form mismatch in the crossing words), delta-tr-attribution (compares against a record that was since refreshed). Owner card posted on migrating them.
+- rho-k-full-via-wenzl-lr: a re-run without the hecke-tr-m-wenzl-lr binary degrades the record, so it is not refreshed.
