@@ -127,4 +127,11 @@ theorem even_twist_trace_strictMono {A : Type*} [Ring A] [Algebra ℝ A]
     refine ⟨hpos', ?_⟩
     nlinarith [mul_pos hsq hpos']
 
+/-- **The two genus sets under the Bring budget.** Three positive genera
+`g₁ ≤ g₂ ≤ g₃ ≤ 3` with `g₁ + g₂ + g₃ = 6` are `(1,2,3)` or `(2,2,2)`. -/
+theorem bring_budget_three_slots (g₁ g₂ g₃ : ℕ) (h1 : 1 ≤ g₁) (h12 : g₁ ≤ g₂)
+    (h23 : g₂ ≤ g₃) (h3 : g₃ ≤ 3) (hs : g₁ + g₂ + g₃ = 6) :
+    (g₁ = 1 ∧ g₂ = 2 ∧ g₃ = 3) ∨ (g₁ = 2 ∧ g₂ = 2 ∧ g₃ = 2) := by
+  omega
+
 end QOU.ParticleInteractions.EvenTwistActionConvexity
