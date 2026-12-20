@@ -355,7 +355,7 @@
   "QOU/Transcendental/MathlibExt/AlternatingZetaTwoReal.lean": 4,
   "QOU/Transcendental/MathlibExt/ArgumentPrinciple.lean": 2,
   "QOU/Transcendental/MathlibExt/ArgumentPrincipleAnnulus.lean": 4,
-  "QOU/Transcendental/MathlibExt/BesselAiryReal.lean": 9,
+  "QOU/Transcendental/MathlibExt/BesselAiryReal.lean": 2,
   "QOU/Transcendental/MathlibExt/BlochWignerLobachevsky.lean": 7,
   "QOU/Transcendental/MathlibExt/BorelCaratheodory.lean": 2,
   "QOU/Transcendental/MathlibExt/BorelLaplace.lean": 5,
