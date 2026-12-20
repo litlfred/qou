@@ -772,8 +772,8 @@ def compute_master_atlas() -> dict[str, Any]:
         )
         # CODATA 2022 moments in nuclear magnetons, as in
         # computations/probes/magnetic_moment_definition/magnetic_moment_definition_probe.py.
-        mu_p_nm: mpf = mpf("2.79284734463")
-        mu_n_nm: mpf = mpf("-1.91304276")
+        mu_p_nm: mpf = mpf(_codata.value_str("proton mag. mom. to nuclear magneton ratio"))
+        mu_n_nm: mpf = mpf(_codata.value_str("neutron mag. mom. to nuclear magneton ratio"))
         mu_ratio_exp: mpf = mu_p_nm / mu_n_nm
         sigma_mu_ratio: mpf = abs(mu_ratio_exp) * mp.sqrt(
             (mpf("0.00000000082") / mu_p_nm) ** 2 + (mpf("0.00000045") / mu_n_nm) ** 2
