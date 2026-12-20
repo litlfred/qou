@@ -53,6 +53,7 @@ bracket form may still be wanted under the weaker hypotheses of
 
 import QOU.Transcendental.BraidKnotOctonion.LogSineSharpConstant.PhiSmoothDefectSharp
 import QOU.Transcendental.BraidKnotOctonion.EulerMaclaurinFirst
+import QOU.Transcendental.BraidKnotOctonion.EulerMaclaurinFirst.CellDefectSubMidpointLe
 import QOU.Transcendental.BraidKnotOctonion.LogSineSmoothPart
 import QOU.Transcendental.BraidKnotOctonion.LogSineSmoothPart.SmoothDefectSqueeze
 import QOU.Core.KashaevLevelProduct
