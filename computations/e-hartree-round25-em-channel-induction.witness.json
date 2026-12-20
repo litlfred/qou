@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-06-13T15:24:12.035069+00:00",
-  "commitSha": "unknown",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-20T21:49:53.199889+00:00",
+  "commitSha": "2095b8e6d23c82b2715fd1b51c59dac45abc3bf2",
   "assertions": [
     {
       "name": "Ind_{S_2 x S_2}^{S_4}(sgn (x) sgn) = (2,2)+(2,1,1)+(1^4), each multiplicity 1 (Frobenius reciprocity vs S_4 char table)",
@@ -29,14 +29,14 @@
   "allPassed": true,
   "computation": "e-hartree-round25-em-channel-induction",
   "scriptFile": "e_hartree_round25_em_channel_induction.py",
-  "scriptHash": "7cfcee2c2c18",
+  "scriptHash": "90eaf7d77759",
   "scriptCommitSha": "unknown",
   "precisionMetadata": {
     "method": "exact finite character theory of S_4 (Fraction) + partition-conjugate combinatorics",
     "stdlib_only": true
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
     "stdlib_only": true,
     "note": "no sympy/mpmath/qou_substrate (brute-force S_4 + rational character inner products)"
   },
@@ -75,5 +75,8 @@
       "(2,2)"
     ],
     "finding": "Ind_{S_2 x S_2}^{S_4}(sgn (x) sgn) = (2,2)+(2,1,1)+(1^4); (2,2) is the unique self-transpose summand, forcing the parity-symmetric covalent EM bound-state channel to (2,2).  (2,1,1)=force-carrier (corroboration), (1^4)=decoupled.  Grounds the (2,2)=EM core conditional in covalent-pair physics; does not eliminate it."
-  }
+  },
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }
