@@ -1,0 +1,13 @@
+{
+ "status": "stated",
+ "id": "http://arxiv.org/licenses/assumed-1991-2003/",
+ "basis": "The arXiv abstract page https://arxiv.org/abs/math/0608400 links the licence http://arxiv.org/licenses/assumed-1991-2003/. It grants arXiv a distribution right only and gives no right to republish, so the text is withheld (referenced kind). The PDF is not committed to public qou; it goes to litlfred/qou-private uploads (owner ruling 2026-11-25: 'pdfs stay in qou-private, derived KG is fair use').",
+ "searched": [
+  {
+   "where": "https://arxiv.org/abs/math/0608400",
+   "result": "licence link http://arxiv.org/licenses/assumed-1991-2003/",
+   "on": "2026-12-19"
+  }
+ ],
+ "written_by": "agent (claude-opus-5-5), bean qou-wtgy"
+}

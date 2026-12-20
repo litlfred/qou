@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavity
+import QOU.Transcendental.BraidKnotOctonion.RivinConcavity.StrictConcaveOnTetVolLine
 import QOU.Transcendental.MathlibExt.StrictConcaveOnSegments
 import ToricConicOpt.ConcaveOnSum
 
