@@ -266,6 +266,7 @@
   "QOU/Transcendental/Information/IdealGasFreeEnergy.lean": 5,
   "QOU/Transcendental/Information/SingleKnotPressure.lean": 2,
   "QOU/Transcendental/InformationTheory/QCollatz.lean": 14,
+  "QOU/Transcendental/Knot/FenchelPolygon.lean": 16,
   "QOU/Transcendental/LiftingDescent/MultiplicativeIntegralCurvature.lean": 9,
   "QOU/Transcendental/LiftingDescent/tm_dilogarithm_evaluation.lean": 1,
   "QOU/Transcendental/MassTheory/AlphaEmTwoLoopBlochSchwinger.lean": 4,
