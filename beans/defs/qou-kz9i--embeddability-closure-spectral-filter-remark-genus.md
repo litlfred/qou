@@ -8,7 +8,7 @@ priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:53Z
-updated_at: 2026-12-20T11:53:29Z
+updated_at: 2026-12-20T12:21:22Z
 parent: qou-uisz
 ---
 
@@ -19,3 +19,7 @@ From the narrative-proof owner-items pass, 2026-11-29.
 
 
 2026-12-20: audit PR #16117 (issue #16116) handed to the merge steward. Content fix awaits an owner card.
+
+
+
+2026-12-20: owner card "Replace with the true statement"; content fix pushed to PR #16117 (e95449d5510).

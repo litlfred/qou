@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-30T19:15:00Z
-updated_at: 2026-12-20T11:54:15Z
+updated_at: 2026-12-20T12:21:21Z
 parent: qou-mfx2
 ---
 
@@ -21,3 +21,7 @@ Still open: Probe B (character splay [2,1]*[2,1] in TL_6); binding work paused w
 
 
 2026-12-20: claimed (drum/spectral lane, session_01Qmmkt5LeXbk4ouGh7HoCAR) for Probe B, the character splay.
+
+
+
+2026-12-20: Probe B run, PR #16135. TL_6: [4,2]+[3,3] each once (claim holds). TL_12: [8,4]+3[7,5]+2[6,6], so [6,6] has multiplicity 2 and is not the only component. Complete on merge; binding stays paused.
