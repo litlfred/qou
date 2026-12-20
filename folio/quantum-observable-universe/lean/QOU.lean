@@ -3535,6 +3535,10 @@ import QOU.Transcendental.FluidDynamics.DSSObstructions
 import QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound
 import QOU.Transcendental.FluidDynamics.EquatorialPolarViscosityRatioReal
 import QOU.Transcendental.FluidDynamics.GaugeFieldFluidDynamics
+import QOU.Transcendental.FluidDynamics.GaugeFieldFluidDynamics.SolutionViscosityPos
+import QOU.Transcendental.FluidDynamics.GaugeFieldFluidDynamics.SolutionEnergyDecay
+import QOU.Transcendental.FluidDynamics.GaugeFieldFluidDynamics.SeparationPos
+import QOU.Transcendental.FluidDynamics.GaugeFieldFluidDynamics.SeparationZeroAtBlowup
 import QOU.Transcendental.FluidDynamics.GeometricDepletion
 import QOU.Transcendental.FluidDynamics.KhesinHelicityR3
 import QOU.Transcendental.FluidDynamics.LambCalculusArchimedean

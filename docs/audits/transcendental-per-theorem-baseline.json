@@ -240,7 +240,7 @@
   "QOU/Transcendental/FluidDynamics/BeltramiSteadyEuler.lean": 3,
   "QOU/Transcendental/FluidDynamics/DSSObstructions.lean": 4,
   "QOU/Transcendental/FluidDynamics/DSSTailMatching.lean": 7,
-  "QOU/Transcendental/FluidDynamics/GaugeFieldFluidDynamics.lean": 8,
+  "QOU/Transcendental/FluidDynamics/GaugeFieldFluidDynamics.lean": 4,
   "QOU/Transcendental/FluidDynamics/LogMeanChainRule.lean": 3,
   "QOU/Transcendental/FluidDynamics/burgers_core_strain_cap.lean": 2,
   "QOU/Transcendental/FluidDynamics/q_ns_alpha_dissipation_bound.lean": 4,
