@@ -140,7 +140,7 @@
   "QOU/Transcendental/BraidKnotOctonion/terms_2_6_higher_operationsReal.lean": 4,
   "QOU/Transcendental/BraidsAndKnots/AssociatorKZ.lean": 1,
   "QOU/Transcendental/BraidsAndKnots/BarSymmetricBarAntiSymmetricIdentities.lean": 4,
-  "QOU/Transcendental/BraidsAndKnots/BindingScaleCandidates.lean": 4,
+  "QOU/Transcendental/BraidsAndKnots/BindingScaleCandidates.lean": 1,
   "QOU/Transcendental/BraidsAndKnots/BlockResidues.lean": 12,
   "QOU/Transcendental/BraidsAndKnots/BondCutSymmetryFibreTowerBound.lean": 1,
   "QOU/Transcendental/BraidsAndKnots/BondCutSymmetryLogBound.lean": 4,
