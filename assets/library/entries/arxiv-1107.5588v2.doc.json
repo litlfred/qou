@@ -1291,11 +1291,11 @@
           "heading": false
         },
         {
-          "term": "cluster poisson",
+          "term": "algebraoq",
           "heading": false
         },
         {
-          "term": "algebraoq",
+          "term": "cluster poisson",
           "heading": false
         },
         {
@@ -1794,11 +1794,11 @@
           "heading": false
         },
         {
-          "term": "story",
+          "term": "nsf",
           "heading": false
         },
         {
-          "term": "nsf",
+          "term": "story",
           "heading": false
         },
         {
@@ -2471,11 +2471,11 @@
           "heading": false
         },
         {
-          "term": "non-trivial loops",
+          "term": "matchings",
           "heading": false
         },
         {
-          "term": "trivial loops",
+          "term": "non-trivial loops",
           "heading": false
         }
       ],
@@ -2717,12 +2717,12 @@
           "heading": false
         },
         {
-          "term": "identical outside",
-          "heading": false
-        },
-        {
           "term": "gluing",
           "heading": true
+        },
+        {
+          "term": "identical outside",
+          "heading": false
         }
       ],
       "extract": "Given a bipartite ribbon graph Γ, let ˆSΓ be the corresponding conjugated surface. Since the conjugated graph ˆΓ coincides with Γ as a graph, there are canonical isomorphisms: H1(ˆSΓ, Z) = H1(ˆΓ, Z) = H1(Γ, Z). (28) We denote by Λ Γ the lattice (28). It is equipped with the skew symmetric integral biline ar form (∗,∗)ˆΓ given by the intersection pairing on ˆSΓ . The boundaries ∂F of the faces F of Γ, whose",
@@ -3137,12 +3137,12 @@
           "heading": true
         },
         {
-          "term": "domains",
-          "heading": false
-        },
-        {
           "term": "torus",
           "heading": true
+        },
+        {
+          "term": "domains",
+          "heading": false
         },
         {
           "term": "medial",
@@ -3364,11 +3364,11 @@
           "heading": false
         },
         {
-          "term": "minimal graph",
+          "term": "integral polygon",
           "heading": false
         },
         {
-          "term": "integral polygon",
+          "term": "minimal graph",
           "heading": false
         },
         {

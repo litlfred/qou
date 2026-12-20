@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:qou-complements-calculus-intro</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-qou-complements-calculus-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:qou-complements-calculus-intro",
+  "kind": "prose",
+  "title": "ComplÃ©ments sur l'opÃ©rateur de Dirac: Complements on the Dirac Operator",
+  "text": "qou-complements-calculus-intro.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prose-qou-complements-calculus-intro/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:qou-complements-calculus-intro</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-qou-complements-calculus-intro</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:qou-complements-calculus-intro">en/quantum-observable-universe/#prose:qou-complements-calculus-intro</a>.</p>
+<section class="fa-node-text">
+<p><strong>ComplÃ©ments sur l'opÃ©rateur de Dirac: Complements on the Dirac Operator.</strong></p>
+<p>These notes surround the analytic half of the chapter, from the Reeb derivation to the Lichnerowicz formula, and supply the physical readings that the statements omit. Four themes organise them. The first is the Reeb flow as dynamics: the <a href="../../../../../en/quantum-observable-universe/#rem:categorical-reeb-derivation-remark">Reeb derivation as observer drift</a>, the passage <a href="../../../../../en/quantum-observable-universe/#rem:reeb-flow-bridge">from arithmetic time to the deformed flow</a>, the <a href="../../../../../en/quantum-observable-universe/#rem:reeb-contact-universal-computer">contact structure as a universal computer</a>, the physical reading of <a href="../../../../../en/quantum-observable-universe/#rem:aether-self-duality-physical">aether self-duality</a> and the <a href="../../../../../en/quantum-observable-universe/#rem:archimedean-realisations">archimedean realisations</a> of the categorical structures. The second surrounds <a href="../../../../../en/quantum-observable-universe/#sec:categorical-dirac-operator">the Dirac operator</a> and <a href="../../../../../en/quantum-observable-universe/#sec:categorical-action">the action</a>: the <a href="../../../../../en/quantum-observable-universe/#rem:categorical-dirac-operator-remark">limits of the Dirac operator</a>, its <a href="../../../../../en/quantum-observable-universe/#rem:braiding-dirac-transcription">form after transcription</a>, the <a href="../../../../../en/quantum-observable-universe/#rem:twist-casimir-origin">origin of the twist exponent</a>, the <a href="../../../../../en/quantum-observable-universe/#rem:categorical-lagrangian-remark">sectors of the Lagrangian</a>, the <a href="../../../../../en/quantum-observable-universe/#rem:categorical-action-remark">action as a closed loop</a>, the <a href="../../../../../en/quantum-observable-universe/#rem:dirac-power-expansion-action-terms">action terms from powers of the Dirac operator</a>, and the <a href="../../../../../en/quantum-observable-universe/#rem:canonical-action-obstruction">scalar ambiguity</a> that keeps uniqueness of the canonical action conjectural. The third surrounds <a href="../../../../../en/quantum-observable-universe/#sec:observation-observer-colimit">observation</a>: <a href="../../../../../en/quantum-observable-universe/#rem:wavefront-propagation">wavefront propagation</a>, the <a href="../../../../../en/quantum-observable-universe/#rem:categorical-q-ext-deriv-remark">components of <code class="language-math math-inline">d_q</code></a>, the <a href="../../../../../en/quantum-observable-universe/#rem:observation-physical-roles">roles of observation</a> and its <a href="../../../../../en/quantum-observable-universe/#rem:observation-fermion-action">action on fermions</a>, the <a href="../../../../../en/quantum-observable-universe/#rem:filtered-dynamical-slice-lawvere-jet">dual-number case</a> of a filtered slice, and the <a href="../../../../../en/quantum-observable-universe/#rem:observer-relational-place-theophrastus">relational reading of position</a>. The fourth surrounds the <a href="../../../../../en/quantum-observable-universe/#sec:geometric-interpretations">geometric interpretations</a>: the <a href="../../../../../en/quantum-observable-universe/#rem:vector-calculus-bridge">vector-calculus dictionary</a>, the <a href="../../../../../en/quantum-observable-universe/#rem:q-laplacian-interpretation"><code class="language-math math-inline">q</code>-Laplacian as averaging</a>, two consequences of the Lichnerowicz conjecture that hold only conditionally on it (<a href="../../../../../en/quantum-observable-universe/#rem:lichnerowicz-wkb-corollary">WKB reduction</a>, <a href="../../../../../en/quantum-observable-universe/#rem:lichnerowicz-q-correction">curvature term</a>), and the <a href="../../../../../en/quantum-observable-universe/#rem:q-harmonic-particle">logical chain</a> by which particles become <code class="language-math math-inline">q</code>-harmonic forms.</p>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/qou-complements-calculus-intro.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/qou-complements-calculus-intro.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:qou-complements-calculus-intro</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>ComplÃ©ments sur l'opÃ©rateur de Dirac: Complements on the Dirac Operator</dd>
+<dt>text</dt><dd>qou-complements-calculus-intro.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

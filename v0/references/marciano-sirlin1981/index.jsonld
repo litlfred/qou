@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/marciano-sirlin1981",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Precise SU(5) predictions for sin²θ_W, m_W and m_Z",
+  "dcterms:creator": [
+    "Marciano, William J.",
+    "Sirlin, Alberto"
+  ],
+  "dcterms:issued": "1981",
+  "dcterms:isPartOf": "Physical Review Letters",
+  "bibo:volume": "46",
+  "bibo:pages": "163",
+  "bibo:doi": "10.1103/PhysRevLett.46.163",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.46.163"
+}

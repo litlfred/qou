@@ -902,11 +902,11 @@
           "heading": false
         },
         {
-          "term": "r-a",
+          "term": "integer geq",
           "heading": false
         },
         {
-          "term": "integer geq",
+          "term": "r-a",
           "heading": false
         },
         {
@@ -1197,6 +1197,10 @@
           "heading": false
         },
         {
+          "term": "β0α",
+          "heading": false
+        },
+        {
           "term": "fsn",
           "heading": false
         },
@@ -1210,10 +1214,6 @@
         },
         {
           "term": "indecomposable objects",
-          "heading": false
-        },
-        {
-          "term": "sgn",
           "heading": false
         }
       ],

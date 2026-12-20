@@ -1706,11 +1706,11 @@
           "heading": false
         },
         {
-          "term": "field strength",
+          "term": "strength tensor",
           "heading": false
         },
         {
-          "term": "strength tensor",
+          "term": "field strength",
           "heading": false
         }
       ],
@@ -2424,11 +2424,11 @@
           "heading": false
         },
         {
-          "term": "neutrinos",
+          "term": "dark",
           "heading": false
         },
         {
-          "term": "dark",
+          "term": "neutrinos",
           "heading": false
         }
       ],
@@ -2815,11 +2815,11 @@
           "heading": false
         },
         {
-          "term": "complex coeﬃcients",
+          "term": "left ideals",
           "heading": false
         },
         {
-          "term": "left ideals",
+          "term": "complex coeﬃcients",
           "heading": false
         }
       ],
@@ -3197,11 +3197,11 @@
           "heading": false
         },
         {
-          "term": "singlet",
+          "term": "lie algebra",
           "heading": false
         },
         {
-          "term": "lie algebra",
+          "term": "singlet",
           "heading": false
         }
       ],
@@ -3225,11 +3225,11 @@
           "heading": true
         },
         {
-          "term": "model gauge",
+          "term": "standard model",
           "heading": false
         },
         {
-          "term": "standard model",
+          "term": "model gauge",
           "heading": false
         },
         {
@@ -3277,11 +3277,11 @@
           "heading": false
         },
         {
-          "term": "higgs field",
+          "term": "mapsto left",
           "heading": false
         },
         {
-          "term": "mapsto left",
+          "term": "higgs field",
           "heading": false
         },
         {
@@ -3385,11 +3385,11 @@
           "heading": false
         },
         {
-          "term": "model particles",
+          "term": "written underneath",
           "heading": false
         },
         {
-          "term": "written underneath",
+          "term": "model particles",
           "heading": false
         },
         {
@@ -3832,7 +3832,7 @@
           "heading": false
         },
         {
-          "term": "arxiv version",
+          "term": "crc press",
           "heading": false
         }
       ],

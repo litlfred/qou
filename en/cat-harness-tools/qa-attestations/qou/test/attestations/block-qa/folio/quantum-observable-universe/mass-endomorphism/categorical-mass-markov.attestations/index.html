@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-1t59ii2rzg0","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/categorical-mass-markov.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -308,6 +383,26 @@
       &quot;reviewed_at&quot;: &quot;2026-12-11T15:22:19.354Z&quot;,
       &quot;reviewed_sha&quot;: &quot;e48d33dc1507d1c1ab010c17d8e77f413c134b75&quot;,
       &quot;evidence&quot;: &quot;lean.ref QOU.SchurWeyl.CategoricalMassMarkovStatement.categorical_mass_markov (lean/BraidKnotOctonion/CategoricalMassMarkovStatement.lean:82-92): Field K, CharZero, q != 0, NotRootOfUnity q. Hecke K q q^-1 k has k+1 strands (wtrace sums over diagrams of k+1 cells, BraidKnotOctonion/MarkovTraceInstance.lean:79-82), so items 1-2 at Hecke (m+1) are n&gt;=2 and item 3 at Hecke (m+2) with witness W.symm(Pi.single (m+1,1,1) 1) is n&gt;=3 with shape (n-2,1,1), as stated. TraceQuot is the quotient by traceRadicalIdeal {a | forall b, tau(ab)=0} (HeckeTemperleyLieb/MarkovTraceQuotient.lean:84-119), matching the statement&#39;s rad. Item 2 is no_algHom_eq_quotTrace -&gt; wtrace_not_multiplicative (MarkovQuotientCounit.lean:118-164), whose argument (e - tau(e)1 in rad, two-row blocks (n),(n-1,1) give tau(e)=1 and 0) is the one the narrative gives. Ocneanu cell factor in the narrative matches ocneanuWeight (HeckeTemperleyLieb/OcneanuWeight.lean:100-102); checked by hand: q^2-1-qz = -1/(q^2+1) at z=q^3/(q^2+1), so factor = q^{2i}(q^{2(c+2)}-1)/(q^2+1). Non-vacuous. Nits: the identification of wtrace with &#39;the Jones-Markov trace&#39; is eq_wtrace_of_markov (MarkovTraceInstance.lean:194), outside the bundle -- cite it (thm:markov-trace-instance) in the proof&#39;s first paragraph; &#39;which is the Temperley-Lieb algebra&#39; and &#39;rad is exactly the three-row part&#39; rest on thm:hecke-radical-is-tl-kernel / traceRadicalIdeal_eq_ker -- add that link; the statement reuses A both for H_n/rad and for the QOU object in (C, A, tau), and writes varrho vs rho.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a477d4d0a3ca&quot;,
+        &quot;ts&quot;: &quot;211561548f8e&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:format-carryforward-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T14:16:51.870479Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
+      &quot;evidence&quot;: &quot;Carry-forward, not a re-review. The .md differs from the version reviewed by agent:independent-review-2026-12-11-b8 at 2026-12-11T15:22:19.354Z (md hash 1791aba31e7c) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review&#39;s verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.&quot;,
+      &quot;carried_from&quot;: {
+        &quot;reviewer&quot;: &quot;agent:independent-review-2026-12-11-b8&quot;,
+        &quot;reviewed_at&quot;: &quot;2026-12-11T15:22:19.354Z&quot;,
+        &quot;md&quot;: &quot;1791aba31e7c&quot;
+      }
     }
   ],
   &quot;proof-statement-integrity&quot;: [

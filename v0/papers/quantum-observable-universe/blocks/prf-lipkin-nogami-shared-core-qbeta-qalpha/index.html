@@ -22,6 +22,7 @@
   ],
   "label": "prf:lipkin-nogami-shared-core-qbeta-qalpha",
   "kind": "proof",
+  "leanVerified": true,
   "text": "lipkin-nogami-shared-core-qbeta-qalpha-proof.md",
   "provenance": "authored"
 }
@@ -57,7 +58,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-lipkin-nogami-shared-core-qbeta-qalpha</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:lipkin-nogami-shared-core-qbeta-qalpha">en/quantum-observable-universe/#prf:lipkin-nogami-shared-core-qbeta-qalpha</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> For Item 1, squares in the strict linearly ordered commutative ring <code class="language-math math-inline">R</code> satisfy <code class="language-math math-inline">0 \le u(i)^2</code> and <code class="language-math math-inline">0 \le v(i)^2</code>, so <code class="language-math math-inline">0 \le \Omega(i)</code> yields <code class="language-math math-inline">0 \le 4\Omega(i) u(i)^2 v(i)^2</code> for every <code class="language-math math-inline">i \in \{0, \dots, k - 1\}</code>. At <code class="language-math math-inline">i = i_0</code>, <code class="language-math math-inline">u(i_0) \neq 0</code> and <code class="language-math math-inline">v(i_0) \neq 0</code> give <code class="language-math math-inline">0 &#x3C; u(i_0)^2</code> and <code class="language-math math-inline">0 &#x3C; v(i_0)^2</code>, whence <code class="language-math math-inline">0 &#x3C; 4\Omega(i_0) u(i_0)^2 v(i_0)^2</code> and therefore <code class="language-math math-inline">0 &#x3C; \sum_{i=0}^{k-1} 4\Omega(i) u(i)^2 v(i)^2</code>. On a single degenerate shell, polynomial expansion in <code class="language-math math-inline">R</code> gives</p>
+<p><span class="fa-block-kind">Proof (Lean verified)</span> For Item 1, squares in the strict linearly ordered commutative ring <code class="language-math math-inline">R</code> satisfy <code class="language-math math-inline">0 \le u(i)^2</code> and <code class="language-math math-inline">0 \le v(i)^2</code>, so <code class="language-math math-inline">0 \le \Omega(i)</code> yields <code class="language-math math-inline">0 \le 4\Omega(i) u(i)^2 v(i)^2</code> for every <code class="language-math math-inline">i \in \{0, \dots, k - 1\}</code>. At <code class="language-math math-inline">i = i_0</code>, <code class="language-math math-inline">u(i_0) \neq 0</code> and <code class="language-math math-inline">v(i_0) \neq 0</code> give <code class="language-math math-inline">0 &#x3C; u(i_0)^2</code> and <code class="language-math math-inline">0 &#x3C; v(i_0)^2</code>, whence <code class="language-math math-inline">0 &#x3C; 4\Omega(i_0) u(i_0)^2 v(i_0)^2</code> and therefore <code class="language-math math-inline">0 &#x3C; \sum_{i=0}^{k-1} 4\Omega(i) u(i)^2 v(i)^2</code>. On a single degenerate shell, polynomial expansion in <code class="language-math math-inline">R</code> gives</p>
 <pre><code class="language-math math-display">  S_1 S_3 - S_4 = (\Omega_{\mathrm{sh}} u_{\mathrm{sh}}^3 v_{\mathrm{sh}})(\Omega_{\mathrm{sh}} u_{\mathrm{sh}} v_{\mathrm{sh}}^3) - \Omega_{\mathrm{sh}} u_{\mathrm{sh}}^4 v_{\mathrm{sh}}^4 = \Omega_{\mathrm{sh}}^2 u_{\mathrm{sh}}^4 v_{\mathrm{sh}}^4 - \Omega_{\mathrm{sh}} u_{\mathrm{sh}}^4 v_{\mathrm{sh}}^4 = S_2^2 - S_4 = \Omega_{\mathrm{sh}}(\Omega_{\mathrm{sh}} - 1) u_{\mathrm{sh}}^4 v_{\mathrm{sh}}^4,</code></pre>
 <p>and expanding the <code class="language-math math-inline">\Omega_{\mathrm{sh}}</code>-cleared pairing difference gives</p>
 <pre><code class="language-math math-display">  -G\bigl(\Omega_{\mathrm{sh}} n_{\mathrm{sh}}(\Omega_{\mathrm{sh}} - n_{\mathrm{sh}}) + n_{\mathrm{sh}}^2\bigr) - G n_{\mathrm{sh}}(\Omega_{\mathrm{sh}} - n_{\mathrm{sh}})
@@ -78,6 +79,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prf:lipkin-nogami-shared-core-qbeta-qalpha</dd>
 <dt>kind</dt><dd>proof</dd>
+<dt>leanVerified</dt><dd>true</dd>
 <dt>text</dt><dd>lipkin-nogami-shared-core-qbeta-qalpha-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

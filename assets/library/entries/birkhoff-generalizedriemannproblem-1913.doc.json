@@ -699,7 +699,7 @@
           "heading": false
         },
         {
-          "term": "variable",
+          "term": "length",
           "heading": false
         }
       ],
@@ -1095,11 +1095,11 @@
           "heading": false
         },
         {
-          "term": "analytic",
+          "term": "zeros",
           "heading": false
         },
         {
-          "term": "zeros",
+          "term": "analytic",
           "heading": false
         },
         {
@@ -1783,11 +1783,11 @@
           "heading": false
         },
         {
-          "term": "power",
+          "term": "solution",
           "heading": false
         },
         {
-          "term": "solution",
+          "term": "power",
           "heading": false
         },
         {

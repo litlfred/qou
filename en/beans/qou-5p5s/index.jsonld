@@ -14,7 +14,8 @@
   "dcterms:modified": "2026-12-08T22:03:30Z",
   "dcterms:isPartOf": {
     "@id": "../qou-spz0/",
-    "dcterms:identifier": "qou-spz0"
+    "dcterms:identifier": "qou-spz0",
+    "dcterms:title": "Spec(Z) Adelic Sewing, q-Difference Galois Strangulation, Finite-Ring CA & Emergent q-Spacetime"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5p5s--package-p5-woronowicz-3d-zero-drift-q-kostant-q-levi-civit.md"

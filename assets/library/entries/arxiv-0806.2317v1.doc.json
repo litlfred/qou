@@ -450,7 +450,7 @@
           "heading": false
         },
         {
-          "term": "parbox",
+          "term": "end align",
           "heading": false
         }
       ],
@@ -494,11 +494,11 @@
           "heading": false
         },
         {
-          "term": "minimum distance",
+          "term": "equality requires",
           "heading": false
         },
         {
-          "term": "equality requires",
+          "term": "minimum distance",
           "heading": false
         }
       ],

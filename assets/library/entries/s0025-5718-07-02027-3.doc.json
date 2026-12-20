@@ -484,11 +484,11 @@
           "heading": false
         },
         {
-          "term": "required precision",
+          "term": "gsl",
           "heading": false
         },
         {
-          "term": "gsl",
+          "term": "required precision",
           "heading": false
         },
         {
@@ -584,11 +584,11 @@
           "heading": false
         },
         {
-          "term": "jeu",
+          "term": "algebraic k-theory",
           "heading": false
         },
         {
-          "term": "algebraic k-theory",
+          "term": "jeu",
           "heading": false
         }
       ],
@@ -656,11 +656,11 @@
       "heading": false
     },
     {
-      "term": "precision max",
+      "term": "compute logn",
       "heading": false
     },
     {
-      "term": "compute logn",
+      "term": "precision max",
       "heading": false
     }
   ],

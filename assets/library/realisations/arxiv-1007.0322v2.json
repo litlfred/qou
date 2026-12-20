@@ -1,0 +1,42 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1007.0322v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1007.0322v2#result:",
+    "kind": "result",
+    "status": "none"
+   },
+   {
+    "claim": "arxiv-1007.0322v2#result:",
+    "kind": "result",
+    "status": "none"
+   },
+   {
+    "claim": "arxiv-1007.0322v2#result:",
+    "kind": "result",
+    "status": "none"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Born-Oppenheimer potential for H$_2$",
+  "reference": "pachucki2010",
+  "authors": [
+   "Krzysztof Pachucki"
+  ],
+  "issued": "2010",
+  "url": "https://arxiv.org/abs/1007.0322"
+ }
+}

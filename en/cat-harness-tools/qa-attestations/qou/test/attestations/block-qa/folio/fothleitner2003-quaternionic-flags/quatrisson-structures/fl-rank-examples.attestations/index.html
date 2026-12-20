@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-1prkoni3ma6","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/fothleitner2003-quaternionic-flags/quatrisson-structures/fl-rank-examples.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -158,6 +233,21 @@
       &quot;reviewed_at&quot;: &quot;2026-12-15T18:53:10.495Z&quot;,
       &quot;reviewed_sha&quot;: &quot;afc8f8797b18b3ef1e5f1cb8929962d91a2f3a88&quot;,
       &quot;evidence&quot;: &quot;Statement (over a field K, e_{0123}, e_{0123}+e_{2345}, e_{0123}+e_{3456} in Lambda^4 K^8 have ranks 4, 6, 7) matches FothLeitner2003.RankCorrected.ranks_four_six_seven_occur: rankOf K (dec K) = 4, rankOf K (xi K) = 6, rankOf K (xi7 K) = 7 with dec, RankErratum.xi, xi7 exactly those 4-vectors (e i = Pi.single i 1) and rankOf = RankClassification.rank by rfl (rankOf_eq_rank), the same rank as prop:fl-rank-corrected. The quatrisson remark after the statement is outside the italic statement and is marked unformalised in the status note. Rebuilt by the reviewer: lean exit 0, sorry-free, #print axioms propext, Classical.choice, Quot.sound.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3b91cba91ad1&quot;,
+        &quot;ts&quot;: &quot;24f7f98ddbf7&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-review-16075&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-20T11:54:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;444a2adbe5c5919df7bb739549f53ec24da32395&quot;,
+      &quot;evidence&quot;: &quot;Statement: over any field K, with e_0..e_7 the standard basis of K^8, the 4-vectors e_0123, e_0123+e_2345, e_0123+e_3456 have contraction ranks 4, 6, 7. lean.ref FothLeitner2003.RankCorrected.ranks_four_six_seven_occur (RankCorrected.lean:147), variable (K) [Field K], type: rankOf K (dec K) = 4 ∧ rankOf K (xi K) = 6 ∧ rankOf K (xi7 K) = 7, where V K = Fin 8 → K, e K i = Pi.single i 1, dec = e0∧e1∧e2∧e3, xi (RankErratum) = e0123 + e2345, xi7 = e0123 + e3456, and rankOf = finrank of the span of all triple contractions ⋀³V* → V read back as vectors (the rank of the rank-of-quatrisson definition). Same objects, same field generality, same three values: exact match. Non-vacuous: concrete numeric rank equalities, proved from rankOf_dec, rankOf_xi7 (via rankOf_eq_of: containment in span e_0..e_{k-1} plus each basis vector reached up to sign, fin_cases witnesses) and RankErratum.rank_xi; no True, no hypothesis assuming the conclusion. The only sorry in the imported files is lemma_3_6_as_printed (the withdrawn false lemma), which is not in this declaration&#39;s cone. Narrative proof (prf:fl-rank-examples) follows the same containment-and-reach argument with the same covector witnesses (e.g. e^{356}, e^{346}, e^{345} for e4..e6), matching the Lean. The trailing remark that each is quatrisson as a constant field is outside the italic statement and is declared unformalised in both the Lean docstring and the .ts authorNote. Diff check: git diff origin/main...HEAD changes only line 1, removing the leading &#39;**Proposition.** &#39;; statement text otherwise byte-identical, no mathematics changed. Lean not rebuilt here (no elan/lake toolchain in this container); judged by reading the source.&quot;
     }
   ]
 }</pre></dd>

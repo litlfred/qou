@@ -320,11 +320,11 @@
           "heading": false
         },
         {
-          "term": "des approximations",
+          "term": "asymptotiques des",
           "heading": false
         },
         {
-          "term": "asymptotiques des",
+          "term": "des approximations",
           "heading": false
         },
         {
@@ -531,11 +531,11 @@
           "heading": false
         },
         {
-          "term": "proximation scheme",
+          "term": "convergent fourier",
           "heading": false
         },
         {
-          "term": "convergent fourier",
+          "term": "proximation scheme",
           "heading": false
         },
         {
@@ -1015,12 +1015,12 @@
           "heading": true
         },
         {
-          "term": "approximation",
-          "heading": true
-        },
-        {
           "term": "dtv",
           "heading": false
+        },
+        {
+          "term": "approximation",
+          "heading": true
         },
         {
           "term": "approximation scheme",
@@ -1271,11 +1271,11 @@
           "heading": false
         },
         {
-          "term": "captured",
+          "term": "divisible",
           "heading": false
         },
         {
-          "term": "divisible",
+          "term": "captured",
           "heading": false
         }
       ],
@@ -1561,16 +1561,16 @@
       "heading": true
     },
     {
-      "term": "general approximation",
-      "heading": true
-    },
-    {
       "term": "signed measures",
       "heading": false
     },
     {
       "term": "divisible random",
       "heading": false
+    },
+    {
+      "term": "general approximation",
+      "heading": true
     },
     {
       "term": "gaussian approximation",

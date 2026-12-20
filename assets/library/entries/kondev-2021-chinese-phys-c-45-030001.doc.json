@@ -980,15 +980,15 @@
           "heading": false
         },
         {
+          "term": "re-evaluation",
+          "heading": false
+        },
+        {
           "term": "synchronization",
           "heading": false
         },
         {
           "term": "traceability",
-          "heading": false
-        },
-        {
-          "term": "nubase",
           "heading": false
         }
       ],
@@ -1772,11 +1772,11 @@
           "heading": false
         },
         {
-          "term": "mom",
+          "term": "nbn",
           "heading": false
         },
         {
-          "term": "nbn",
+          "term": "mom",
           "heading": false
         }
       ],
@@ -2516,7 +2516,7 @@
           "heading": false
         },
         {
-          "term": "hfp",
+          "term": "gamma rays",
           "heading": false
         }
       ],
@@ -3116,11 +3116,11 @@
           "heading": false
         },
         {
-          "term": "magnetic moment",
+          "term": "pbm",
           "heading": false
         },
         {
-          "term": "pbm",
+          "term": "magnetic moment",
           "heading": false
         }
       ],
@@ -4414,7 +4414,7 @@
       "heading": false
     },
     {
-      "term": "favored decay",
+      "term": "kev higher",
       "heading": false
     },
     {
@@ -4422,7 +4422,7 @@
       "heading": true
     },
     {
-      "term": "kev higher",
+      "term": "favored decay",
       "heading": false
     }
   ],

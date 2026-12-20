@@ -117,15 +117,15 @@
           "heading": false
         },
         {
-          "term": "phys",
-          "heading": false
-        },
-        {
           "term": "nogga",
           "heading": false
         },
         {
           "term": "kamada",
+          "heading": false
+        },
+        {
+          "term": "phys",
           "heading": false
         }
       ],

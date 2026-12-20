@@ -298,11 +298,11 @@
           "heading": false
         },
         {
-          "term": "chained octonions",
+          "term": "artin braid",
           "heading": false
         },
         {
-          "term": "artin braid",
+          "term": "chained octonions",
           "heading": false
         },
         {
@@ -418,11 +418,11 @@
           "heading": false
         },
         {
-          "term": "charges written",
+          "term": "twisting ﬁrst",
           "heading": false
         },
         {
-          "term": "twisting ﬁrst",
+          "term": "charges written",
           "heading": false
         },
         {
@@ -1002,12 +1002,12 @@
       "heading": true
     },
     {
-      "term": "helon model",
-      "heading": true
-    },
-    {
       "term": "braid groupbc",
       "heading": false
+    },
+    {
+      "term": "helon model",
+      "heading": true
     },
     {
       "term": "artin braid",

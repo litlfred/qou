@@ -196,11 +196,11 @@
           "heading": false
         },
         {
-          "term": "loop",
+          "term": "dim",
           "heading": false
         },
         {
-          "term": "dim",
+          "term": "loop",
           "heading": false
         },
         {
@@ -1132,11 +1132,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "commun",
           "heading": false
         },
         {
-          "term": "commun",
+          "term": "type invariants",
           "heading": false
         }
       ],

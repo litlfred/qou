@@ -472,15 +472,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "hep-th",
-          "heading": false
-        },
-        {
           "term": "hutp",
           "heading": false
         },
         {
           "term": "itep-th",
+          "heading": false
+        },
+        {
+          "term": "hep-th",
           "heading": false
         }
       ],
@@ -558,11 +558,11 @@
           "heading": false
         },
         {
-          "term": "gauge connection",
+          "term": "wilson lines",
           "heading": false
         },
         {
-          "term": "wilson lines",
+          "term": "gauge connection",
           "heading": false
         },
         {
@@ -578,7 +578,7 @@
           "heading": false
         },
         {
-          "term": "reversal",
+          "term": "corresponding representations",
           "heading": false
         }
       ],
@@ -1033,11 +1033,11 @@
           "heading": false
         },
         {
-          "term": "perturbative",
+          "term": "eii",
           "heading": false
         },
         {
-          "term": "eii",
+          "term": "perturbative",
           "heading": false
         },
         {
@@ -1405,11 +1405,11 @@
           "heading": false
         },
         {
-          "term": "colored jones",
+          "term": "jones polynomial",
           "heading": false
         },
         {
-          "term": "jones polynomial",
+          "term": "colored jones",
           "heading": false
         },
         {
@@ -1713,11 +1713,11 @@
           "heading": false
         },
         {
-          "term": "chern-simons gauge",
+          "term": "chern-simons invariants",
           "heading": false
         },
         {
-          "term": "chern-simons invariants",
+          "term": "chern-simons gauge",
           "heading": false
         },
         {
@@ -1729,7 +1729,7 @@
           "heading": false
         },
         {
-          "term": "dimensional gravity",
+          "term": "carlip",
           "heading": false
         }
       ],
@@ -1791,7 +1791,7 @@
       "heading": false
     },
     {
-      "term": "jones polynomial",
+      "term": "torus knot",
       "heading": true
     }
   ],

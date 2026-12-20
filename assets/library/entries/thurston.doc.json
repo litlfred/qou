@@ -821,12 +821,12 @@
           "heading": false
         },
         {
-          "term": "one-skeleton",
-          "heading": false
-        },
-        {
           "term": "geometry",
           "heading": true
+        },
+        {
+          "term": "one-skeleton",
+          "heading": false
         }
       ],
       "extract": "1. GEOMETRY AND THREE-MANIFOLDS 1.6 Another view of the ﬁgure-eight knot This knot is familiar from extension cords, as the most commonly occurring knot, after the trefoil knot In order to see this homeomorphism we can draw a more suggestive picture of the ﬁgure-eight knot, arranged along the one-skeleton of a tetrahedron. The knot can be Tetrahedron with ﬁgure-eight knot, viewed from above Thurston — The Geometry",
@@ -999,11 +999,11 @@
           "heading": false
         },
         {
-          "term": "euclidean",
+          "term": "live",
           "heading": false
         },
         {
-          "term": "live",
+          "term": "euclidean",
           "heading": false
         }
       ],
@@ -4713,11 +4713,11 @@
           "heading": false
         },
         {
-          "term": "transverse measure",
+          "term": "bending measure",
           "heading": false
         },
         {
-          "term": "bending measure",
+          "term": "transverse measure",
           "heading": false
         },
         {
@@ -4821,10 +4821,6 @@
           "heading": false
         },
         {
-          "term": "straight line",
-          "heading": false
-        },
-        {
           "term": "line segments",
           "heading": false
         },
@@ -4834,6 +4830,10 @@
         },
         {
           "term": "closed geodesic",
+          "heading": false
+        },
+        {
+          "term": "hyperbolic three-manifold",
           "heading": false
         }
       ],
@@ -5088,7 +5088,7 @@
           "heading": false
         },
         {
-          "term": "geometric limit",
+          "term": "group psl",
           "heading": false
         }
       ],

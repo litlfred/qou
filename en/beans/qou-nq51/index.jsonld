@@ -1,0 +1,38 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nq51",
+  "dcterms:title": "N51: The two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons, $2f_{7/2}$–$1h_{9/2}$) and…",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T16:30:00Z",
+  "dcterms:modified": "2026-12-11T16:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nt14/",
+    "dcterms:identifier": "qou-nt14",
+    "dcterms:title": "N-table: Production nuclear arm, selected constants (N50–N54)"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-nq50/",
+      "dcterms:identifier": "qou-nq50",
+      "dcterms:title": "N50: The Nilsson $l^2$ coefficient $D_N = \\tfrac{11}{500}$ (in units of $\\hbar\\omega_0$) of the production…"
+    }
+  ],
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-nq54/",
+      "dcterms:identifier": "qou-nq54",
+      "dcterms:title": "N54: The pair-preformation factor $\\tfrac{1}{20}$ used for α parents with $N = 126$ in the Lipkin–Nogami…"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nq51--n51-the-two-level-pairing-gaps-tfrac-27-26-e-mathr.md"
+  },
+  "dcterms:description": "Open question DR-1113 in the decision log (decisions/records/DR-1113.json): can named choice N51 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Production nuclear arm (selected constants)\"). Rests on: N50. Changing or retiring the choice needs the owner's card."
+}

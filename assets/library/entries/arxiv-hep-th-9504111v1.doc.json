@@ -121,10 +121,6 @@
       "heading": false
     },
     {
-      "term": "schwinger",
-      "heading": false
-    },
-    {
       "term": "algebra generated",
       "heading": false
     },
@@ -138,6 +134,10 @@
     },
     {
       "term": "discrete heisenberg-weyl",
+      "heading": false
+    },
+    {
+      "term": "schwinger",
       "heading": false
     },
     {

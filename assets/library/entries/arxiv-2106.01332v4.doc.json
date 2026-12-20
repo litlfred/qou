@@ -222,11 +222,11 @@
           "heading": false
         },
         {
-          "term": "quantum gravity",
+          "term": "networks",
           "heading": false
         },
         {
-          "term": "networks",
+          "term": "quantum gravity",
           "heading": false
         }
       ],
@@ -816,7 +816,7 @@
           "heading": false
         },
         {
-          "term": "nuclear physics",
+          "term": "ribbon graphs",
           "heading": false
         }
       ],
@@ -862,12 +862,12 @@
       "heading": false
     },
     {
-      "term": "bilson-thompson model",
-      "heading": false
-    },
-    {
       "term": "ribbon graphs",
       "heading": true
+    },
+    {
+      "term": "bilson-thompson model",
+      "heading": false
     },
     {
       "term": "matsuzaki moves",

@@ -245,7 +245,7 @@
           "heading": false
         },
         {
-          "term": "power bound",
+          "term": "dist",
           "heading": false
         }
       ],
@@ -343,11 +343,11 @@
       "heading": false
     },
     {
-      "term": "energy functionals",
+      "term": "minimum radius",
       "heading": false
     },
     {
-      "term": "minimum radius",
+      "term": "energy functionals",
       "heading": false
     },
     {

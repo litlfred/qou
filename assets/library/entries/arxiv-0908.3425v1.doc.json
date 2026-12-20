@@ -617,11 +617,11 @@
           "heading": false
         },
         {
-          "term": "eﬀective lagrangian",
+          "term": "power-counting problem",
           "heading": false
         },
         {
-          "term": "power-counting problem",
+          "term": "eﬀective lagrangian",
           "heading": false
         },
         {
@@ -676,15 +676,15 @@
           "heading": false
         },
         {
-          "term": "pseudoscalar octet",
-          "heading": false
-        },
-        {
           "term": "section mchpt",
           "heading": false
         },
         {
-          "term": "table qcd",
+          "term": "pseudoscalar octet",
+          "heading": false
+        },
+        {
+          "term": "chiral expansion",
           "heading": false
         }
       ],
@@ -736,11 +736,11 @@
           "heading": false
         },
         {
-          "term": "quarks",
+          "term": "flavors",
           "heading": false
         },
         {
-          "term": "flavors",
+          "term": "quarks",
           "heading": false
         },
         {
@@ -792,11 +792,11 @@
           "heading": false
         },
         {
-          "term": "quark field",
+          "term": "frac sqrt",
           "heading": false
         },
         {
-          "term": "frac sqrt",
+          "term": "quark field",
           "heading": false
         }
       ],
@@ -828,11 +828,11 @@
           "heading": false
         },
         {
-          "term": "right-handed quark",
+          "term": "gamma mbox",
           "heading": false
         },
         {
-          "term": "gamma mbox",
+          "term": "right-handed quark",
           "heading": false
         },
         {
@@ -884,11 +884,11 @@
           "heading": false
         },
         {
-          "term": "right-handed quark",
+          "term": "epsilon frac",
           "heading": false
         },
         {
-          "term": "epsilon frac",
+          "term": "right-handed quark",
           "heading": false
         },
         {
@@ -940,7 +940,7 @@
           "heading": false
         },
         {
-          "term": "qcd",
+          "term": "dagger",
           "heading": false
         }
       ],
@@ -960,12 +960,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "quark masses",
-          "heading": true
-        },
-        {
           "term": "axial-vector currents",
           "heading": false
+        },
+        {
+          "term": "quark masses",
+          "heading": true
         },
         {
           "term": "bar cal",
@@ -1084,8 +1084,8 @@
           "heading": false
         },
         {
-          "term": "adler",
-          "heading": false
+          "term": "pcac",
+          "heading": true
         }
       ],
       "extract": "[]{#subsec_pcacpeef label=\"subsec_pcacpeef\"} Finally, the technique of coupling the QCD Lagrangian to external fields also allows us to determine the current divergences for rigid external fields, i.e., fields which are *not* simultaneously transformed. For the sake of simplicity we restrict ourselves to the two-flavor sector. (The generalization to the three-flavor case is straightforward.) Consider a *global*",
@@ -1239,11 +1239,11 @@
           "heading": false
         },
         {
-          "term": "quark densities",
+          "term": "non-vanishing singlet",
           "heading": false
         },
         {
-          "term": "non-vanishing singlet",
+          "term": "quark densities",
           "heading": false
         }
       ],
@@ -1595,10 +1595,6 @@
           "heading": false
         },
         {
-          "term": "scattering",
-          "heading": true
-        },
-        {
           "term": "pipi scattering",
           "heading": false
         },
@@ -1611,11 +1607,15 @@
           "heading": false
         },
         {
-          "term": "mbox mev",
+          "term": "phi partial",
           "heading": false
         },
         {
-          "term": "phi partial",
+          "term": "cal left",
+          "heading": false
+        },
+        {
+          "term": "mbox mev",
           "heading": false
         }
       ],
@@ -2074,12 +2074,12 @@
           "heading": false
         },
         {
-          "term": "baryonic",
-          "heading": true
-        },
-        {
           "term": "bar gamma",
           "heading": false
+        },
+        {
+          "term": "baryonic",
+          "heading": true
         },
         {
           "term": "dagger right",
@@ -2174,11 +2174,11 @@
           "heading": false
         },
         {
-          "term": "bare quantities",
+          "term": "psi left",
           "heading": false
         },
         {
-          "term": "bare parameters",
+          "term": "bare quantities",
           "heading": false
         }
       ],
@@ -2393,12 +2393,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "infrared",
-          "heading": true
-        },
-        {
           "term": "frac mbox",
           "heading": false
+        },
+        {
+          "term": "infrared",
+          "heading": true
         },
         {
           "term": "int mbox",
@@ -2740,11 +2740,11 @@
           "heading": false
         },
         {
-          "term": "infrared regularization",
+          "term": "vector-meson",
           "heading": false
         },
         {
-          "term": "vector-meson",
+          "term": "infrared regularization",
           "heading": false
         },
         {
@@ -2792,11 +2792,11 @@
           "heading": false
         },
         {
-          "term": "mbox gev",
+          "term": "axial-vector current",
           "heading": false
         },
         {
-          "term": "axial-vector current",
+          "term": "mbox gev",
           "heading": false
         }
       ],
@@ -2856,15 +2856,15 @@
           "heading": false
         },
         {
+          "term": "fil kov",
+          "heading": false
+        },
+        {
           "term": "annals phys",
           "heading": false
         },
         {
           "term": "chiral perturbation",
-          "heading": false
-        },
-        {
-          "term": "fil kov",
           "heading": false
         },
         {
@@ -2943,15 +2943,15 @@
       "heading": false
     },
     {
-      "term": "chiral mbox",
-      "heading": false
-    },
-    {
       "term": "cal right",
       "heading": false
     },
     {
       "term": "aligned cal",
+      "heading": false
+    },
+    {
+      "term": "chiral mbox",
       "heading": false
     },
     {

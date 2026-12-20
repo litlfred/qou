@@ -153,7 +153,7 @@
           "heading": false
         },
         {
-          "term": "elastic",
+          "term": "lqcd",
           "heading": false
         }
       ],
@@ -305,11 +305,11 @@
           "heading": false
         },
         {
-          "term": "qcd",
+          "term": "shortcoming",
           "heading": false
         },
         {
-          "term": "shortcoming",
+          "term": "correc",
           "heading": false
         }
       ],
@@ -461,11 +461,11 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "octet baryon",
           "heading": false
         },
         {
-          "term": "octet baryon",
+          "term": "rev",
           "heading": false
         }
       ],
@@ -523,7 +523,7 @@
           "heading": false
         },
         {
-          "term": "proton structure",
+          "term": "parity violating",
           "heading": false
         }
       ],
@@ -585,11 +585,11 @@
       "heading": false
     },
     {
-      "term": "lattice qcd",
+      "term": "qed self-energy",
       "heading": false
     },
     {
-      "term": "qed self-energy",
+      "term": "lattice qcd",
       "heading": false
     },
     {

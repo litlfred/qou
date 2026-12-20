@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-tmtc41zcnt","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/gb-spectral-sequence.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -212,6 +287,22 @@
       &quot;reviewed_at&quot;: &quot;2026-12-11T21:48:24.733Z&quot;,
       &quot;reviewed_sha&quot;: &quot;f99dbc70291c40904a06b309ae4c3d156d4b82bf&quot;,
       &quot;evidence&quot;: &quot;lean.ref QOU.BraidKnot.gb_spectral_sequence_filtration (GBSpectralSequenceFiltration.lean:206-235) compiles, axioms propext/Classical.choice/Quot.sound, no sorry. Part (1): conjunct 1 = mul_le_of_generated (L_a L_b &lt;= L_{a+b} from generation in degree one with G={1}u{T_s}; the Hecke inputs L_0=R.1, T_w=T_s T_sw, the step rule are hypotheses supplied by the Setting rule, as the .md proof says); conjunct 2 = hochschildDiff_mem (d F^p C^k &lt;= F^p C^{k+1}, signs match the displayed differential; cochains as functions of tuples, multilinear case is a special case, explained in .md); F^{p+1}&lt;=F^p is InFiltration.anti and the Z-extension is extZ_mul, both proved in the same file (lines 85-103, 192-194) but not conjuncts of the bundle (note). Part (2): conjuncts 3-4 = hochschild_coxeter_weight_bounds and coxeter_hochschild_diff_vanishes_above_k_plus_two_N (window [-N,kN], d_r=0 for r&gt;(k+2)N), matching .md (2). Existence/E_0/E_1 (Weibel Thm 5.4.1), convergence (Classical Convergence Thm 5.5.1), d o d=0 and HH^0 (sec 9.1), separable vanishing (sec 9.2, Thm 9.2.11) are provedIn weibel1994: locators verified against the Weibel chapter PDFs at math.mit.edu/~hrm/palestine/weibel/. Narrative proof explains the induction and the face-weight bookkeeping. Old part (2) is in rem:gb-spectral-sequence-first-page with bean qou-6ks0; beans qou-qek8/qou-liep exist.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;46d79691403e&quot;,
+        &quot;ts&quot;: &quot;f51a41c1642d&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-review-16480&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-20T19:15:22.403Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d9efb82faf051565a7600e5b8c40c6e37d33d79a&quot;,
+      &quot;evidence&quot;: &quot;Statement parts (1)-(3) match QOU.BraidKnot.gb_spectral_sequence_length at d9efb82faf: conjunct 1 multiplicativity of a filtration generated in degree one (L0 acts, L_{a+1} in closure G*L_a, G L_b in L_{b+1}); conjunct 2 Hochschild coboundary preserves F^p over any multiplicatively filtered ring; conjunct 3 weight window [-N, kN]; conjunct 4 page bound d_r = 0 for r &gt; (k+2)N under a bounded window; conjunct 5 = FirstPage.PermLength.perm_hecke_e1_eq_hh_nilCoxeter_full for H_{n+1} over S_{n+1} with generic parameter h (the narrative h = q - q^-1 is an instance): E1Denom in Z1 (d o d = 0 via permHeckeC_assoc), proj_p sends Z1 to weight-p d_NC-cocycles of the nil-Coxeter table, every such cocycle is hit, proj_p x is a d_NC-coboundary iff x in d(F^p)+F^{p+1}, and in degree 0 kernel is F^{p+1}; this is exactly the narrative four-step proof of part (2) (graded pieces, top-length part is nil-Coxeter, d_0 = d_NC, E_1 = H(E_0) with Weibel Z_r/B_r). Existence/convergence of the spectral sequence and separable vanishing are cited to weibel1994 as the narrative says. Authoring thread reports lean-direct compiled, standard axioms.&quot;,
+      &quot;notes&quot;: &quot;Non-blocking: Lean indexes the Hecke algebra as H_{n+1} on S_{n+1} and uses a free parameter h in place of q - q^-1; the .ts authorNote says so. The n = 2..5 example table is computational and outside the Lean statement.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

@@ -658,11 +658,11 @@
           "heading": true
         },
         {
-          "term": "imaginary units",
+          "term": "cartan matrix",
           "heading": false
         },
         {
-          "term": "cartan matrix",
+          "term": "imaginary units",
           "heading": false
         },
         {
@@ -810,11 +810,11 @@
           "heading": false
         },
         {
-          "term": "tangent bundle",
+          "term": "isotopy class",
           "heading": false
         },
         {
-          "term": "isotopy class",
+          "term": "tangent bundle",
           "heading": false
         },
         {
@@ -990,15 +990,15 @@
           "heading": false
         },
         {
-          "term": "magnetic charge",
-          "heading": false
-        },
-        {
           "term": "magnetic monopole",
           "heading": false
         },
         {
           "term": "branched covering",
+          "heading": false
+        },
+        {
+          "term": "frame bundle",
           "heading": false
         }
       ],
@@ -1306,11 +1306,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "branched covering",
           "heading": false
         },
         {
-          "term": "branched covering",
+          "term": "phys",
           "heading": false
         }
       ],

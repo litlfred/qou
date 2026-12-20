@@ -700,11 +700,11 @@
           "heading": false
         },
         {
-          "term": "blm",
+          "term": "gmn",
           "heading": false
         },
         {
-          "term": "gmn",
+          "term": "blm",
           "heading": false
         }
       ],
@@ -1709,15 +1709,15 @@
           "heading": false
         },
         {
-          "term": "theory phys",
-          "heading": false
-        },
-        {
           "term": "sergei gukov",
           "heading": false
         },
         {
           "term": "ricardo schiappa",
+          "heading": false
+        },
+        {
+          "term": "theory phys",
           "heading": false
         },
         {

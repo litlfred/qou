@@ -1109,11 +1109,11 @@
           "heading": false
         },
         {
-          "term": "gluons",
+          "term": "nucleons",
           "heading": false
         },
         {
-          "term": "nucleons",
+          "term": "gluons",
           "heading": false
         },
         {
@@ -1495,7 +1495,7 @@
           "heading": false
         },
         {
-          "term": "short-time propagator",
+          "term": "phi rangle",
           "heading": false
         }
       ],
@@ -1623,7 +1623,7 @@
           "heading": true
         },
         {
-          "term": "single-particle orbital",
+          "term": "phi slater",
           "heading": false
         }
       ],
@@ -1647,12 +1647,12 @@
           "heading": false
         },
         {
-          "term": "propagator",
-          "heading": true
-        },
-        {
           "term": "tau mathcal",
           "heading": false
+        },
+        {
+          "term": "propagator",
+          "heading": true
         },
         {
           "term": "short-time propagator",
@@ -1826,11 +1826,11 @@
           "heading": false
         },
         {
-          "term": "black time",
+          "term": "frac mathcal",
           "heading": false
         },
         {
-          "term": "frac mathcal",
+          "term": "black time",
           "heading": false
         }
       ],
@@ -1950,11 +1950,11 @@
           "heading": true
         },
         {
-          "term": "fermion sign",
+          "term": "monte carlo",
           "heading": false
         },
         {
-          "term": "monte carlo",
+          "term": "fermion sign",
           "heading": false
         },
         {
@@ -2033,11 +2033,11 @@
           "heading": false
         },
         {
-          "term": "balance condition",
+          "term": "proposed transition",
           "heading": false
         },
         {
-          "term": "proposed transition",
+          "term": "balance condition",
           "heading": false
         }
       ],
@@ -2870,15 +2870,15 @@
           "heading": false
         },
         {
-          "term": "url aps",
-          "heading": false
-        },
-        {
           "term": "url org",
           "heading": false
         },
         {
           "term": "url https",
+          "heading": false
+        },
+        {
+          "term": "url aps",
           "heading": false
         },
         {
@@ -2926,11 +2926,11 @@
           "heading": false
         },
         {
-          "term": "monte carlo",
+          "term": "evar",
           "heading": false
         },
         {
-          "term": "evar",
+          "term": "monte carlo",
           "heading": false
         },
         {
@@ -3712,11 +3712,11 @@
           "heading": false
         },
         {
-          "term": "carlo calculations",
+          "term": "shanghai",
           "heading": false
         },
         {
-          "term": "shanghai",
+          "term": "carlo calculations",
           "heading": false
         },
         {

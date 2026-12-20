@@ -1,0 +1,35 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/dgkmnsv2013-part2",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Generalized Gauss maps and integrals for three-component links: toward higher helicities for magnetic fields and fluid flows, Part 2",
+  "dcterms:creator": [
+    "DeTurck, Dennis",
+    "Gluck, Herman",
+    "Komendarczyk, Rafal",
+    "Melvin, Paul",
+    "Nuchi, Haggai",
+    "Shonkwiler, Clayton",
+    "Vela-Vick, David Shea"
+  ],
+  "dcterms:issued": "2013",
+  "dcterms:isPartOf": "Algebraic & Geometric Topology",
+  "bibo:volume": "13",
+  "bibo:issue": "5",
+  "bibo:pages": "2897-2923",
+  "bibo:doi": "10.2140/agt.2013.13.2897",
+  "dcterms:identifier": "https://arxiv.org/abs/1207.1793"
+}

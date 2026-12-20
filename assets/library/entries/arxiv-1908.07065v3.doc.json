@@ -298,11 +298,11 @@
           "heading": false
         },
         {
-          "term": "supersymmetric gauge",
+          "term": "cite ims",
           "heading": false
         },
         {
-          "term": "cite ims",
+          "term": "supersymmetric gauge",
           "heading": false
         }
       ],
@@ -669,12 +669,12 @@
           "heading": false
         },
         {
-          "term": "instanton calculus",
-          "heading": true
-        },
-        {
           "term": "frac hbar",
           "heading": false
+        },
+        {
+          "term": "instanton calculus",
+          "heading": true
         },
         {
           "term": "infty hbar",
@@ -773,11 +773,11 @@
           "heading": false
         },
         {
-          "term": "mathieu operator",
+          "term": "spectral traces",
           "heading": false
         },
         {
-          "term": "spectral traces",
+          "term": "mathieu operator",
           "heading": false
         }
       ],
@@ -1017,7 +1017,7 @@
           "heading": false
         },
         {
-          "term": "resummed quantum",
+          "term": "selfdual limit",
           "heading": false
         }
       ],

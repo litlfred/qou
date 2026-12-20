@@ -382,11 +382,11 @@
           "heading": false
         },
         {
-          "term": "nonperturbative sectors",
+          "term": "instanton sectors",
           "heading": false
         },
         {
-          "term": "instanton sectors",
+          "term": "nonperturbative sectors",
           "heading": false
         },
         {
@@ -454,7 +454,7 @@
           "heading": false
         },
         {
-          "term": "perturbative series",
+          "term": "alien calculus",
           "heading": false
         }
       ],
@@ -1298,12 +1298,12 @@
           "heading": false
         },
         {
-          "term": "perturbative series",
-          "heading": false
-        },
-        {
           "term": "resonant-asymptotics",
           "heading": true
+        },
+        {
+          "term": "perturbative series",
+          "heading": false
         },
         {
           "term": "perturbative expansion",
@@ -1598,11 +1598,11 @@
           "heading": false
         },
         {
-          "term": "perturbative expansions",
+          "term": "numerical borel",
           "heading": false
         },
         {
-          "term": "numerical borel",
+          "term": "perturbative expansions",
           "heading": false
         },
         {
@@ -1694,11 +1694,11 @@
           "heading": false
         },
         {
-          "term": "nonperturbative eﬀects",
+          "term": "unsal",
           "heading": false
         },
         {
-          "term": "unsal",
+          "term": "resurgence class",
           "heading": false
         },
         {

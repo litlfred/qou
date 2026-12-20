@@ -337,11 +337,11 @@
           "heading": false
         },
         {
-          "term": "conﬁnement",
+          "term": "leptons",
           "heading": false
         },
         {
-          "term": "leptons",
+          "term": "conﬁnement",
           "heading": false
         },
         {
@@ -947,11 +947,11 @@
           "heading": false
         },
         {
-          "term": "unifying",
+          "term": "faithfulness",
           "heading": false
         },
         {
-          "term": "faithfulness",
+          "term": "unifying",
           "heading": false
         },
         {
@@ -1057,12 +1057,12 @@
       "heading": false
     },
     {
-      "term": "braided fermions",
-      "heading": false
-    },
-    {
       "term": "clifford algebras",
       "heading": true
+    },
+    {
+      "term": "braided fermions",
+      "heading": false
     },
     {
       "term": "division algebras",

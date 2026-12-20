@@ -1,0 +1,53 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0608400v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0608400v3#proposition:2.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.1"
+   },
+   {
+    "claim": "arxiv-math-0608400v3#theorem:2.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.2"
+   },
+   {
+    "claim": "arxiv-math-0608400v3#corollary:2.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.3"
+   },
+   {
+    "claim": "arxiv-math-0608400v3#corollary:2.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.4"
+   }
+  ],
+  "tally": {
+   "none": 4
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Order of current variance and diffusivity in the asymmetric simple exclusion process",
+  "reference": "balazs-seppalainen2010",
+  "authors": [
+   "Márton Balázs",
+   "Timo Seppäläinen"
+  ],
+  "issued": "2010",
+  "container": "Annals of Mathematics",
+  "url": "https://arxiv.org/abs/math/0608400"
+ }
+}

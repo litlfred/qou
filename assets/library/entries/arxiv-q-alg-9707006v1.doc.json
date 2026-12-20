@@ -535,11 +535,11 @@
           "heading": false
         },
         {
-          "term": "cos",
+          "term": "basis vectors",
           "heading": false
         },
         {
-          "term": "basis vectors",
+          "term": "cos",
           "heading": false
         },
         {
@@ -639,11 +639,11 @@
           "heading": false
         },
         {
-          "term": "q2i",
+          "term": "minimal polynomial",
           "heading": false
         },
         {
-          "term": "minimal polynomial",
+          "term": "q2i",
           "heading": false
         },
         {
@@ -801,12 +801,12 @@
       "heading": false
     },
     {
-      "term": "quantum casimir",
-      "heading": false
-    },
-    {
       "term": "curve tfq",
       "heading": true
+    },
+    {
+      "term": "quantum casimir",
+      "heading": false
     },
     {
       "term": "quantum symmetrization",
@@ -817,11 +817,11 @@
       "heading": false
     },
     {
-      "term": "quantum case",
+      "term": "dimensional blocks",
       "heading": false
     },
     {
-      "term": "dimensional blocks",
+      "term": "quantum case",
       "heading": false
     },
     {

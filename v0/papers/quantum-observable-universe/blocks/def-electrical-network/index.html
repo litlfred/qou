@@ -22,7 +22,7 @@
   ],
   "label": "def:electrical-network",
   "kind": "definition",
-  "title": "Finite electrical networks, Kirchhoff's laws and effective resistance",
+  "title": "Finite electrical networks over a commutative ring, Kirchhoff's laws and effective resistance",
   "cites": [
     "references/weyl1923",
     "references/lyons-peres2016"
@@ -37,7 +37,7 @@
     "electrical-network",
     "effective-resistance"
   ],
-  "leanRef": "qou:MathlibExt.Electrical.Network.effRes",
+  "leanRef": "qou:MathlibExt.Electrical.ConstructiveStrata.RingNet",
   "text": "electrical-network.md",
   "provenance": "authored"
 }
@@ -73,18 +73,17 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-electrical-network</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:electrical-network">en/quantum-observable-universe/#def:electrical-network</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition II.2.1</span> <strong>Finite electrical networks, Kirchhoff's laws and effective resistance.</strong> Let <code class="language-math math-inline">K</code> be an ordered field and <code class="language-math math-inline">V</code> a finite set. A <strong><dfn class="defterm" id="term-electrical-network">network</dfn></strong> on <code class="language-math math-inline">V</code> is a function <code class="language-math math-inline">c \colon V \times V \to K</code> with <code class="language-math math-inline">c(x,y) = c(y,x) \ge 0</code>, the <em>conductance</em> between <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code>; the value <code class="language-math math-inline">0</code> means that there is no edge. Its <em>Laplacian</em> and <em>current</em> are</p>
+<p><span class="fa-block-kind">Definition I.7.1</span> <strong>Finite electrical networks over a commutative ring, Kirchhoff's laws and effective resistance.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">V</code> a finite set. A <strong><dfn class="defterm" id="term-electrical-network">network</dfn></strong> on <code class="language-math math-inline">V</code> over <code class="language-math math-inline">R</code> is a function <code class="language-math math-inline">c \colon V \times V \to R</code> with <code class="language-math math-inline">c(x,y) = c(y,x)</code>, the <em>conductance</em> between <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code>; the value <code class="language-math math-inline">0</code> means that there is no edge. Its <em>Laplacian</em> and <em>current</em> are</p>
 <pre><code class="language-math math-display">(\Delta\varphi)(x) = \sum_{y} c(x,y)\,\bigl(\varphi(x) - \varphi(y)\bigr),
 \qquad
 I_\varphi(x,y) = c(x,y)\,\bigl(\varphi(x) - \varphi(y)\bigr),</code></pre>
-<p>for a potential <code class="language-math math-inline">\varphi \colon V \to K</code>. The net current leaving <code class="language-math math-inline">x</code> is <code class="language-math math-inline">(\Delta\varphi)(x)</code> (Kirchhoff's current law), and the voltage drops <code class="language-math math-inline">\varphi(x) - \varphi(y)</code> sum to zero around every closed walk (the voltage law). Conversely, on a connected network an antisymmetric voltage whose sum around every closed walk along edges is zero is <code class="language-math math-inline">\varphi(x) - \varphi(y)</code> on every edge for some potential <code class="language-math math-inline">\varphi</code>.</p>
-<p>The network is <em>Liouville</em> if <code class="language-math math-inline">\Delta\varphi = 0</code> forces <code class="language-math math-inline">\varphi</code> to be constant. A finite network is Liouville exactly when its graph of positive conductances is connected. On a Liouville network, <code class="language-math math-inline">\Delta\varphi = J</code> has a solution if and only if <code class="language-math math-inline">\sum_x J(x) = 0</code>, and the solution is unique up to a constant.</p>
-<p>The <strong><dfn class="defterm" id="term-effective-resistance">effective resistance</dfn></strong> between <code class="language-math math-inline">a, b \in V</code> is</p>
-<pre><code class="language-math math-display">R(a,b) = \varphi(a) - \varphi(b), \qquad \Delta\varphi = \mathbf 1_a - \mathbf 1_b ,</code></pre>
-<p>which on a Liouville network does not depend on the solution <code class="language-math math-inline">\varphi</code> chosen. It equals the energy <code class="language-math math-inline">\sum_x \varphi(x)(\Delta\varphi)(x)</code>. It is symmetric, <code class="language-math math-inline">R(a,a) = 0</code>, and <code class="language-math math-inline">R(a,b) > 0</code> for <code class="language-math math-inline">a \ne b</code>.</p>
-<p>Two classical identities hold exactly over <code class="language-math math-inline">K</code>. <em>Thomson's principle:</em> among antisymmetric flows <code class="language-math math-inline">\theta</code> supported on the edges with <code class="language-math math-inline">\sum_y \theta(x,y) = \mathbf 1_a(x) - \mathbf 1_b(x)</code>, the current <code class="language-math math-inline">I_\varphi</code> has the least energy <code class="language-math math-inline">\tfrac12 \sum_{x,y} \theta(x,y)^2 / c(x,y)</code>, it is the only flow with that energy, and this least energy is <code class="language-math math-inline">R(a,b)</code>. <em>Foster's theorem:</em> <code class="language-math math-inline">\sum_{x,y} c(x,y)\,R(x,y) = 2\,(|V| - 1)</code>.</p>
+<p>for a potential <code class="language-math math-inline">\varphi \colon V \to R</code>. Both laws of Kirchhoff hold over <code class="language-math math-inline">R</code> with no order and no division. The net current leaving <code class="language-math math-inline">x</code> is <code class="language-math math-inline">(\Delta\varphi)(x)</code>, and these net currents sum to zero over <code class="language-math math-inline">V</code> (the current law). The voltage drops <code class="language-math math-inline">\varphi(x) - \varphi(y)</code> sum to zero around every closed walk, because the sum telescopes (the voltage law).</p>
+<p>Grounding the network at <code class="language-math math-inline">r \in V</code> gives the reduced Laplacian <code class="language-math math-inline">L^{(r)}</code>, the matrix of <code class="language-math math-inline">\Delta</code> on the vertices other than <code class="language-math math-inline">r</code>, and its determinant <code class="language-math math-inline">T_r(N) = \det L^{(r)} \in R</code>, the <em>Kirchhoff cofactor</em>. When <code class="language-math math-inline">T_r(N)</code> is a unit of <code class="language-math math-inline">R</code>, the adjugate of <code class="language-math math-inline">L^{(r)}</code> divided by <code class="language-math math-inline">T_r(N)</code> gives a potential <code class="language-math math-inline">\varphi</code> with <code class="language-math math-inline">\Delta\varphi = \mathbf 1_a - \mathbf 1_b</code>, and the <strong><dfn class="defterm" id="term-effective-resistance">effective resistance</dfn></strong> between <code class="language-math math-inline">a, b \in V</code> is its voltage drop</p>
+<pre><code class="language-math math-display">R(a,b) = \varphi(a) - \varphi(b), \qquad \Delta\varphi = \mathbf 1_a - \mathbf 1_b .</code></pre>
+<p>Order enters only through one further hypothesis. The network is <em>passive</em> when <code class="language-math math-inline">R</code> is an ordered field <code class="language-math math-inline">K</code> and <code class="language-math math-inline">c(x,y) \ge 0</code> for all <code class="language-math math-inline">x, y</code>. Passivity is what makes the network behave like a circuit of resistors. Conversely to the voltage law, on a connected passive network an antisymmetric voltage whose sum around every closed walk along edges is zero is <code class="language-math math-inline">\varphi(x) - \varphi(y)</code> on every edge for some potential <code class="language-math math-inline">\varphi</code>. A passive network is <em>Liouville</em> if <code class="language-math math-inline">\Delta\varphi = 0</code> forces <code class="language-math math-inline">\varphi</code> to be constant, and a finite passive network is Liouville exactly when its graph of positive conductances is connected. On a Liouville network, <code class="language-math math-inline">\Delta\varphi = J</code> has a solution if and only if <code class="language-math math-inline">\sum_x J(x) = 0</code>, and the solution is unique up to a constant. So <code class="language-math math-inline">R(a,b)</code> is defined for every pair <code class="language-math math-inline">a, b</code>, does not depend on the solution <code class="language-math math-inline">\varphi</code> chosen, and equals the energy <code class="language-math math-inline">\sum_x \varphi(x)(\Delta\varphi)(x)</code>. It is symmetric, <code class="language-math math-inline">R(a,a) = 0</code>, and <code class="language-math math-inline">R(a,b) > 0</code> for <code class="language-math math-inline">a \ne b</code>.</p>
+<p>Two classical identities hold exactly on a passive network over <code class="language-math math-inline">K</code>. <em>Thomson's principle:</em> among antisymmetric flows <code class="language-math math-inline">\theta</code> supported on the edges with <code class="language-math math-inline">\sum_y \theta(x,y) = \mathbf 1_a(x) - \mathbf 1_b(x)</code>, the current <code class="language-math math-inline">I_\varphi</code> has the least energy <code class="language-math math-inline">\tfrac12 \sum_{x,y} \theta(x,y)^2 / c(x,y)</code>, it is the only flow with that energy, and this least energy is <code class="language-math math-inline">R(a,b)</code>. <em>Foster's theorem:</em> <code class="language-math math-inline">\sum_{x,y} c(x,y)\,R(x,y) = 2\,(|V| - 1)</code>.</p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/electrical-network.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/electrical-network.md</a>.</p>
@@ -92,11 +91,11 @@ I_\varphi(x,y) = c(x,y)\,\bigl(\varphi(x) - \varphi(y)\bigr),</code></pre>
 <dl>
 <dt>label</dt><dd>def:electrical-network</dd>
 <dt>kind</dt><dd>definition</dd>
-<dt>title</dt><dd>Finite electrical networks, Kirchhoff's laws and effective resistance</dd>
+<dt>title</dt><dd>Finite electrical networks over a commutative ring, Kirchhoff's laws and effective resistance</dd>
 <dt>cites</dt><dd><ul><li>references/weyl1923</li><li>references/lyons-peres2016</li></ul></dd>
 <dt>tags</dt><dd><ul><li>electrical-network</li><li>laplacian</li><li>effective-resistance</li><li>kirchhoff</li></ul></dd>
 <dt>defines</dt><dd><ul><li>electrical-network</li><li>effective-resistance</li></ul></dd>
-<dt>leanRef</dt><dd>qou:MathlibExt.Electrical.Network.effRes</dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.Electrical.ConstructiveStrata.RingNet</dd>
 <dt>text</dt><dd>electrical-network.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

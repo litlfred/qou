@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zf2a",
+  "dcterms:title": "Hydrogen-like ions and IE/E_h ladder",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T19:20:00Z",
+  "dcterms:modified": "2026-12-19T04:08:01Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-zfe2/",
+    "dcterms:identifier": "qou-zfe2",
+    "dcterms:title": "Epic: NIST ASD atomic levels, lines and ionization energies"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zf2a--hydrogen-like-ions-and-ie-e-h-ladder.md"
+  },
+  "dcterms:description": "Predictable now, conditional: IE(Z, hydrogen-like) / E_h = Z^2/2 (gross), from the same balance with kappa proportional\nto Z (state the input). Compare NIST ASD He+, Li2+, ... ionization energies. Residual: reduced mass (from QOU nuclear masses)\nand fine structure.\n\nPreregistration rule: see milestone qou-zfm0.\n\n\n## Result 2026-12-19 (zfm0 drain)\nPreregistered and run. RESULT: computations/benchmarks/RESULT_hydrogenlike_ie_zf2a.md (branch claude/project-thread-847z3v). O1 10/10, O2 10/10 (Form C scale), O3 signs positive and increasing: all pass. r(Z=10) = 1.73e-3 against a bar of 1.88e-3. The Z scaling (kappa proportional to Z) is a stated Selected input, not derived. Closed: preregistered, run, recorded.\n\n## Z scaling derived 2026-12-19 (branch claude/project-thread-847z3v)\nkappa(Z) = Z kappa(1) follows from linearity of the Green-function cross term and strand charge additivity (coulomb-charge), for a point nucleus. No new input beyond the Z=1 route. Note: docs/audits/2026-12-19-zf2a-z-scaling-from-charge-additivity.md. Adding a sentence to prop:rydberg-scale-balance waits on the owner.\n\n## Lean 2026-12-19\nLean file QOU/Observations/RydbergNuclearCharge.lean written and checked (lean-direct -DautoImplicit=false exit 0, no sorry, axioms propext/Classical.choice/Quot.sound only): division-free strand charges 3Q, nucleus 3Q = 3Z, cross term linear in the nuclear source (kappa_nucleus: point nucleus gives Z times), min_scale (Z^2). Not committed: math PR waits on the owner card. Copy at /mnt/project-files/zfm0/RydbergNuclearCharge.lean."
+}

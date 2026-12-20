@@ -97,7 +97,7 @@
           "heading": false
         },
         {
-          "term": "variational problem",
+          "term": "invariant variational",
           "heading": false
         }
       ],
@@ -203,11 +203,11 @@
       "heading": false
     },
     {
-      "term": "variational principles",
+      "term": "euler-lagrange equations",
       "heading": false
     },
     {
-      "term": "euler-lagrange equations",
+      "term": "variational principles",
       "heading": false
     }
   ],

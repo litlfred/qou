@@ -599,11 +599,11 @@
           "heading": false
         },
         {
-          "term": "calh",
+          "term": "map iota",
           "heading": false
         },
         {
-          "term": "map iota",
+          "term": "calh",
           "heading": false
         },
         {
@@ -703,12 +703,12 @@
           "heading": false
         },
         {
-          "term": "order prime",
-          "heading": false
-        },
-        {
           "term": "modules",
           "heading": true
+        },
+        {
+          "term": "order prime",
+          "heading": false
         },
         {
           "term": "series coming",
@@ -2038,10 +2038,6 @@
           "heading": false
         },
         {
-          "term": "theory phys",
-          "heading": false
-        },
-        {
           "term": "amnon besser",
           "heading": false
         },
@@ -2051,6 +2047,10 @@
         },
         {
           "term": "p-adic polylogarithms",
+          "heading": false
+        },
+        {
+          "term": "theory phys",
           "heading": false
         }
       ],

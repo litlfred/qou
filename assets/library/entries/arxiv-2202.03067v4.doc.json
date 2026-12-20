@@ -810,11 +810,11 @@
           "heading": false
         },
         {
-          "term": "leibniz compatibility",
+          "term": "bimodule map",
           "heading": false
         },
         {
-          "term": "bimodule map",
+          "term": "leibniz compatibility",
           "heading": false
         },
         {
@@ -1158,11 +1158,11 @@
           "heading": false
         },
         {
-          "term": "inﬁnite jet",
+          "term": "left-invariant bimodule",
           "heading": false
         },
         {
-          "term": "left-invariant bimodule",
+          "term": "inﬁnite jet",
           "heading": false
         }
       ],
@@ -1305,15 +1305,15 @@
           "heading": false
         },
         {
+          "term": "quantum groups",
+          "heading": false
+        },
+        {
           "term": "phys",
           "heading": false
         },
         {
           "term": "arxiv",
-          "heading": false
-        },
-        {
-          "term": "quantum groups",
           "heading": false
         }
       ],
@@ -1355,11 +1355,11 @@
       "heading": true
     },
     {
-      "term": "jet prolongation",
+      "term": "free bimodule",
       "heading": false
     },
     {
-      "term": "free bimodule",
+      "term": "jet prolongation",
       "heading": false
     },
     {
@@ -1367,11 +1367,11 @@
       "heading": false
     },
     {
-      "term": "quantum jet",
+      "term": "bullet bimodule",
       "heading": false
     },
     {
-      "term": "bullet bimodule",
+      "term": "quantum jet",
       "heading": false
     },
     {

@@ -720,7 +720,7 @@
           "heading": false
         },
         {
-          "term": "prog pari",
+          "term": "gets rational",
           "heading": false
         }
       ],
@@ -1166,11 +1166,11 @@
       "heading": true
     },
     {
-      "term": "parencite garoufalidis",
+      "term": "begin conjecture",
       "heading": false
     },
     {
-      "term": "begin conjecture",
+      "term": "parencite garoufalidis",
       "heading": false
     },
     {

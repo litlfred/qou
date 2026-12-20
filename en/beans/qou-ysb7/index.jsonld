@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-ysb7",
   "dcterms:title": "Cite queue (P5.CITE)",
   "schema:additionalType": "feature",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-10-04T15:16:57Z",
-  "dcterms:modified": "2026-10-04T15:16:57Z",
+  "dcterms:modified": "2026-12-19T15:55:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-1qhv/",
     "dcterms:identifier": "qou-1qhv",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ysb7--cite-queue-p5cite.md"
   },
-  "dcterms:description": "Groups the machine-generated 'Cite queue' beans for P5.CITE (owner decision 4, 2026-10-04: group, do not close). Each child is one queue item."
+  "dcterms:description": "Groups the machine-generated 'Cite queue' beans for P5.CITE (owner decision 4, 2026-10-04: group, do not close). Each child is one queue item.\n\n## 2026-12-19 — completed\n\nAll 18 children are completed (counted from beans/defs parent links). Grouping bean closed by thread \"Finish library ingests and translations\" under qou-nr6r."
 }

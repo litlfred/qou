@@ -363,11 +363,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "borel resummation",
+          "term": "stokes constants",
           "heading": false
         },
         {
-          "term": "stokes constants",
+          "term": "borel resummation",
           "heading": false
         },
         {
@@ -391,7 +391,7 @@
           "heading": false
         },
         {
-          "term": "simons perturbation",
+          "term": "trivial flat",
           "heading": false
         }
       ],
@@ -449,15 +449,15 @@
           "heading": false
         },
         {
-          "term": "perturbative series",
-          "heading": false
-        },
-        {
           "term": "peacock pattern",
           "heading": false
         },
         {
           "term": "stokes phenomenon",
+          "heading": false
+        },
+        {
+          "term": "colored jones",
           "heading": false
         }
       ],
@@ -1205,12 +1205,12 @@
           "heading": false
         },
         {
-          "term": "borel resummation",
-          "heading": true
-        },
-        {
           "term": "frac tilde",
           "heading": false
+        },
+        {
+          "term": "borel resummation",
+          "heading": true
         },
         {
           "term": "tilde series",

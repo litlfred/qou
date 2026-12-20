@@ -289,7 +289,7 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "double quantum",
           "heading": false
         }
       ],
@@ -433,7 +433,7 @@
           "heading": false
         },
         {
-          "term": "esr resonance",
+          "term": "gate voltages",
           "heading": false
         }
       ],
@@ -523,12 +523,12 @@
       "heading": true
     },
     {
-      "term": "electron spin-up",
-      "heading": false
-    },
-    {
       "term": "qubit coherence",
       "heading": true
+    },
+    {
+      "term": "electron spin-up",
+      "heading": false
     }
   ],
   "pageLabels": [

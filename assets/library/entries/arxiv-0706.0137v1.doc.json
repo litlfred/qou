@@ -1556,11 +1556,11 @@
           "heading": false
         },
         {
-          "term": "constraints",
+          "term": "directions",
           "heading": false
         },
         {
-          "term": "directions",
+          "term": "constraints",
           "heading": false
         }
       ],
@@ -1756,11 +1756,11 @@
           "heading": true
         },
         {
-          "term": "major",
+          "term": "paths followed",
           "heading": false
         },
         {
-          "term": "paths followed",
+          "term": "major",
           "heading": false
         },
         {
@@ -2537,7 +2537,7 @@
       "heading": true
     },
     {
-      "term": "ecalle analytic",
+      "term": "simple resurgent",
       "heading": true
     }
   ],

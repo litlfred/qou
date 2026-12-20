@@ -179,11 +179,11 @@
           "heading": false
         },
         {
-          "term": "range process",
+          "term": "asymmetric zero",
           "heading": false
         },
         {
-          "term": "asymmetric zero",
+          "term": "range process",
           "heading": false
         },
         {
@@ -191,11 +191,11 @@
           "heading": false
         },
         {
-          "term": "species ones",
+          "term": "n-tazrp",
           "heading": false
         },
         {
-          "term": "n-tazrp",
+          "term": "species ones",
           "heading": false
         },
         {
@@ -251,15 +251,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "species particles",
-          "heading": false
-        },
-        {
           "term": "bracehtipdownleft bracehtipupright",
           "heading": false
         },
         {
           "term": "bracehtipupright bracehtipupleft",
+          "heading": false
+        },
+        {
+          "term": "species particles",
           "heading": false
         },
         {

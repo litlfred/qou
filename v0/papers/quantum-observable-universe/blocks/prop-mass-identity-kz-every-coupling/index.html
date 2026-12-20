@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:mass-identity-kz-every-coupling</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-mass-identity-kz-every-coupling",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:mass-identity-kz-every-coupling",
+  "kind": "proposition",
+  "title": "The braid-class mass is a limit of multiplicative integrals of the KZ connection at every coupling",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/def-kz-connection-sl2"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-mass-identity-kz-every-coupling"
+  ],
+  "tags": [
+    "mass-identity",
+    "kz-connection",
+    "multiplicative-integral",
+    "root-of-unity",
+    "drinfeld-kohno"
+  ],
+  "leanRef": "qou:QOU.Mass.BridgeAMultiplicativeIntegral.exists_tendsto_massClass_all",
+  "text": "mass-identity-kz-every-coupling.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-mass-identity-kz-every-coupling/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:mass-identity-kz-every-coupling</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-mass-identity-kz-every-coupling</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:mass-identity-kz-every-coupling">en/quantum-observable-universe/#prop:mass-identity-kz-every-coupling</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The braid-class mass is a limit of multiplicative integrals of the KZ connection at every coupling.</strong> Let <code class="language-math math-inline">V = \mathbb{C}^2</code>, let <code class="language-math math-inline">n \geq 1</code> be a number of strands, and let <code class="language-math math-inline">\kappa, c \in \mathbb{C}</code>. Put <code class="language-math math-inline">q = e^{2\pi i \kappa}</code> and assume <code class="language-math math-inline">1 + q^2 \neq 0</code>, so that the Jones--Markov trace of the <a href="../../../../../en/quantum-observable-universe/#def:mass-identity">mass identity</a> is defined. Let <code class="language-math math-inline">\nabla</code> be the <a href="../../../../../en/quantum-observable-universe/#def:kz-connection-sl2">Knizhnik--Zamolodchikov connection</a> on <code class="language-math math-inline">V^{\otimes n}</code> with connection form <code class="language-math math-inline">\omega = \kappa \sum_{a \neq b} (P_{ab} - c)\, d\log(z_a - z_b)</code>, where <code class="language-math math-inline">P_{ab}</code> swaps the tensor factors <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code>. For <code class="language-math math-inline">c = \tfrac12</code> the operator <code class="language-math math-inline">P_{ab} - \tfrac12</code> is the Casimir <code class="language-math math-inline">\Omega_{ab}</code> of <code class="language-math math-inline">\mathfrak{sl}_2</code> on <code class="language-math math-inline">V \otimes V</code>, so <code class="language-math math-inline">\nabla</code> is that connection with its coupling rescaled by a constant. Multiply the holonomy along each crossing by the scalar <code class="language-math math-inline">s = e^{2\pi i \kappa c}</code>, so that each braid generator <code class="language-math math-inline">\sigma_j</code> satisfies the Hecke relation <code class="language-math math-inline">(\sigma_j - q)(\sigma_j + q^{-1}) = 0</code>.</p>
+<p>For a signed word <code class="language-math math-inline">\ell = \sigma_{j_1}^{\pm 1} \cdots \sigma_{j_k}^{\pm 1}</code> and <code class="language-math math-inline">N \geq 1</code>, let <code class="language-math math-inline">M_N(\ell)</code> be the ordered product, over the letters of <code class="language-math math-inline">\ell</code>, of the <code class="language-math math-inline">N</code>-step multiplicative integrals</p>
+<pre><code class="language-math math-display">  \prod_{r=1}^{N} \Bigl( 1 + \int_{(r-1)/N}^{r/N} X_j \Bigr)</code></pre>
+<p>of <code class="language-math math-inline">\nabla</code> along the half-turn exchanging the strands <code class="language-math math-inline">j</code> and <code class="language-math math-inline">j+1</code>, each multiplied by <code class="language-math math-inline">s</code> and by the swap <code class="language-math math-inline">P_{j,j+1}</code>, and inverted for a negative letter. Let <code class="language-math math-inline">K = \mathrm{diag}(1, q^2)</code> and let <code class="language-math math-inline">w(\beta)</code> be the writhe of the braid <code class="language-math math-inline">\beta</code> spelled by <code class="language-math math-inline">\ell</code>.</p>
+<p>Then, for <strong>every</strong> <code class="language-math math-inline">\kappa \in \mathbb{C}</code> with <code class="language-math math-inline">1 + q^2 \neq 0</code>, including every <code class="language-math math-inline">\kappa</code> for which <code class="language-math math-inline">q</code> is a root of unity, the mass of the braid class of <code class="language-math math-inline">\beta</code> is the limit</p>
+<pre><code class="language-math math-display">  \mathfrak{m}([\beta]) \;=\; \lim_{N \to \infty} \, q^{-n - 2 w(\beta)} \, \mathrm{Tr}\bigl( K^{\otimes n} \, M_N(\ell) \bigr),</code></pre>
+<p>and every braid is spelled by some signed word, so every braid class is covered. Before the framing correction, the same argument gives, for every <code class="language-math math-inline">\kappa \in \mathbb{C}</code> and every diagonal <code class="language-math math-inline">D</code> that acts by a scalar on each weight space of <code class="language-math math-inline">V^{\otimes n}</code>, <code class="language-math math-inline">\mathrm{Tr}(D \cdot \rho_{\mathrm{KZ}}(h)) = \mathrm{Tr}(D \cdot \rho_{\mathrm{Jimbo}}(h))</code> for every <code class="language-math math-inline">h</code> in the Hecke algebra <code class="language-math math-inline">H_n(q)</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/mass-identity-kz-every-coupling.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/mass-identity-kz-every-coupling.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:mass-identity-kz-every-coupling</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The braid-class mass is a limit of multiplicative integrals of the KZ connection at every coupling</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-mass-identity</li><li>papers/quantum-observable-universe/blocks/def-kz-connection-sl2</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-mass-identity-kz-every-coupling</dd>
+<dt>tags</dt><dd><ul><li>mass-identity</li><li>kz-connection</li><li>multiplicative-integral</li><li>root-of-unity</li><li>drinfeld-kohno</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Mass.BridgeAMultiplicativeIntegral.exists_tendsto_massClass_all</dd>
+<dt>text</dt><dd>mass-identity-kz-every-coupling.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -544,11 +544,11 @@
           "heading": false
         },
         {
-          "term": "ﬁgure eight",
+          "term": "gröbner bases",
           "heading": false
         },
         {
-          "term": "gröbner bases",
+          "term": "ﬁgure eight",
           "heading": false
         },
         {
@@ -638,12 +638,12 @@
       "heading": false
     },
     {
-      "term": "hyperbolic solutions",
-      "heading": true
-    },
-    {
       "term": "holonomy representation",
       "heading": false
+    },
+    {
+      "term": "hyperbolic solutions",
+      "heading": true
     },
     {
       "term": "hyperbolic tetrahedron",

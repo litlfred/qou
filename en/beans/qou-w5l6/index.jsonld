@@ -14,7 +14,8 @@
   "dcterms:modified": "2026-12-09T10:43:35Z",
   "dcterms:isPartOf": {
     "@id": "../qou-spz0/",
-    "dcterms:identifier": "qou-spz0"
+    "dcterms:identifier": "qou-spz0",
+    "dcterms:title": "Spec(Z) Adelic Sewing, q-Difference Galois Strangulation, Finite-Ring CA & Emergent q-Spacetime"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w5l6--wave-5a-unconditional-stage-t2-color-singlet-muon-discharge.md"

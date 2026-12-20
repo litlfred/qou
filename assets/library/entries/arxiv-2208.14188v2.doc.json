@@ -276,11 +276,11 @@
           "heading": false
         },
         {
-          "term": "chern-simons",
+          "term": "holonomy",
           "heading": false
         },
         {
-          "term": "holonomy",
+          "term": "chern-simons",
           "heading": false
         }
       ],
@@ -426,12 +426,12 @@
           "heading": false
         },
         {
-          "term": "complex chern-simons",
-          "heading": true
-        },
-        {
           "term": "stokes discontinuity",
           "heading": false
+        },
+        {
+          "term": "complex chern-simons",
+          "heading": true
         },
         {
           "term": "trans-series phi",
@@ -990,11 +990,11 @@
           "heading": false
         },
         {
-          "term": "arxiv",
+          "term": "acta math",
           "heading": false
         },
         {
-          "term": "acta math",
+          "term": "arxiv",
           "heading": false
         },
         {
@@ -1014,7 +1014,7 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "dimofte",
           "heading": false
         }
       ],

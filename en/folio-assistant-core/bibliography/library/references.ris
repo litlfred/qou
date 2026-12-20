@@ -326,6 +326,16 @@ DO  - 10.1088/1742-6596/544/1/012019
 UR  - https://doi.org/10.1088/1742-6596/544/1/012019
 ER  - 
 
+TY  - GEN
+ID  - arxiv-2104.03174v2
+TI  - Accurate Born-Oppenheimer potentials for excited Sigma+ states of the hydrogen molecule
+ER  - 
+
+TY  - GEN
+ID  - jelassi2025-scirep-s41598-025-20295-0
+TI  - Accurate evaluation of molecular potential energy functions through vibrational quantum defect analysis
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-math-9808030v1
 AU  - Ahmedov1, H.
@@ -424,6 +434,11 @@ ER  -
 TY  - GEN
 ID  - 19781611972443fm
 TI  - Algebraic and Geometric Ideas in the Theory of Discrete Optimization
+ER  - 
+
+TY  - GEN
+ID  - hatcher2002-algebraic-topology
+TI  - Algebraic Topology
 ER  - 
 
 TY  - GEN
@@ -553,6 +568,14 @@ ER  -
 TY  - GEN
 ID  - cairns1951-schoenflies
 TI  - An elementary proof of the Jordan-Schoenflies theorem
+ER  - 
+
+TY  - GEN
+ID  - moller2016-epjconf-131-03002
+AU  - and, The limits of the nuclear chart set by fission
+TI  - The limits of the nuclear chart set by fission and alpha decay
+DA  - D:20161129
+AB  - I will review how our picture of heavy-element nuclear structure has evolved through remarkably simple ideas and related models. It is well known that the Bethe-Weizsäcker semi-empirical mass model had an important role in unraveling radioactive decay and element transmutation in the heavy-element region in the 1930s. A remarkable aspect is that this model could immediately after the discovery of ﬁssion be generalized to explain this phenomenon through the consideration of deformation of a charged liquid drop. Bethe and Bacher already raised the possibility that shell structure (by them calculated in terms of a single-particle oscillator potential) could give rise to noticeable deviations between results of the macroscopic mass model and experiment but limited data prevented ﬁrm conclusions. In the 1950s the single-particle models took a realistic form and also included deformation. The possibility of the existence of a relatively stable “island” of superheavy elements was raised already then. But it was not until the work by Strutinsky in the mid 1960s that a quantitative model for the nuclear potential-energy emerged in the form of the macroscopic- microscopic model. Although new elements have been discovered at an almost steady pace since 1940, theory indicates that we are close to the end of this era: repulsive Coulomb effects will set the limit of observable elements to near Z = 120.
 ER  - 
 
 TY  - JOUR
@@ -760,6 +783,13 @@ TI  - arXiv:math-ph/0202018v1 13 Feb 2002
 DA  - D:20181023
 UR  - https://arxiv.org/abs/math-ph/0202018
 AB  - On a periodic planar graph whose edge weights satisfy a certa in simple geometric condition, the discrete Laplacian and ¯∂ operators have the property that their deter- minants and inverses only depend on the local geometry of the graph. We obtain explicit expressions for the logarithms of the (no rmalized) determinants, as well as the inverses of these operators. We relate the logarithm of the determinants to the volume plu s mean curvature of an associated hyperbolic ideal polyhedron. In the associated dimer and spanning tree models, for which t he determinants of ¯∂ and the Laplacian respectively play the role of the partitio n function, this allows us to compute the entropy and correlations in terms of the local ge ometry. In addition, we deﬁne a continuous family of special discret e analytic functions, which, via convolutions gives a general process for constru cting discrete analytic func- tions and discrete harmonic functions on critical planar gr aphs.
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-math-9703215v1
+TI  - arXiv:math/9703215v1 [math.CA] 3 Mar 1997
+DA  - D:20180221
+UR  - https://arxiv.org/abs/math/9703215
 ER  - 
 
 TY  - JOUR
@@ -1415,6 +1445,11 @@ UR  - https://arxiv.org/abs/0802.1072
 AB  - This is a review article about knots and links of braid index 3. Its goal is to gather together, in one place, some of the tools that are special to knots and links of braid index 3, in a form that could be useful for those who have a need to calculate, and need to know precisely all the exceptional cases. Knots and links which are closed 3-braids are a very special class. Like 2-bridge knots and links, they are simple enough to admit a complete classiﬁcation. At the same time they are rich enough to serve as a source of examples on which, with luck, a researcher may be able to test various conjectures. As an example, non-invertibility is a property of knots which is fairly subtle, yet we know (see Theorem 2 below) precisely which links of braid index 3 are and are not invertible. Therefore 3-braids could be very useful for testing potential invariants that might detect non-invertibility. The purpose of this note is to gather together, in one place, some of the tools that are special to knots and links of braid index 3, in a form that could be useful for those who have a need to calculate, and need to know precisely all the exceptional cases. It includes the work in an earlier preprint [4] which was restricted to 3-braid representatives of transversal knots. The preprint [4] was written when [26] was in preparation, and the authors of [26] asked us about low crossing examples to test their then-new invariants of transversal knots. Three basic theorems In this section we present the basic lemmas and theorems about links that are closed three-braids. Initially, we will use the classical presentation for the braid group B3: < σ1, σ2; σ1σ2σ1 = σ2σ1σ2 > (1) ∗this article is an expanded version of the preprint “A note on transversal knots which are closed 3-braids”, arXiv math/0703669. †partially supported by the US National Science Foundation Grant DMS 0405586. ‡partially supported by the US National Science Foundation Grant DMS 0306062 1
 ER  - 
 
+TY  - GEN
+ID  - arxiv-hep-th-0411280v2
+TI  - Black Holes, q-Deformed 2d Yang-Mills, and Non-perturbative Topological Strings
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-1002.4860v2
 AU  - BLACK, SAMSON
@@ -1534,6 +1569,11 @@ DO  - 10.3150/10-BEJ254
 UR  - https://doi.org/10.3150/10-BEJ254
 ER  - 
 
+TY  - GEN
+ID  - arxiv-hep-th-0001210v1
+TI  - Bogoliubov Renormalization Group and Symmetry of Solution in Mathematical Physics
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-hep-th-0006183v1
 AU  - Bonini, M.
@@ -1552,6 +1592,16 @@ TI  - PÓLYA-SCHUR MASTER THEOREMS FOR CIRCULAR DOMAINS AND THEIR BOUNDARIES
 DA  - D:20181107
 UR  - https://arxiv.org/abs/math/0607416
 AB  - We characterize all linear operators on ﬁnite or inﬁnite-dimensio- nal polynomial spaces that preserve the property of having the zero set inside a prescribed region Ω⊆C for arbitrary closed circular domains Ω(i.e., images of the closed unit disk under a M¨obius transformation) and their boundaries. This provides a natural framework for dealing with several long-standing fun- damental problems, which we solve in a uniﬁed way. In particular, for Ω= R our results settle open questions that go back to Laguerre and P´olya-Schur.
+ER  - 
+
+TY  - GEN
+ID  - arxiv-1007.0322v2
+TI  - Born-Oppenheimer potential for H2
+ER  - 
+
+TY  - GEN
+ID  - arxiv-2203.12080v1
+TI  - Born-Oppenheimer potentials for Pi, Delta, and Phi states of the hydrogen molecule
 ER  - 
 
 TY  - JOUR
@@ -1823,6 +1873,11 @@ DA  - D:20051230
 ER  - 
 
 TY  - GEN
+ID  - arxiv-hep-ph-9806462v1
+TI  - Can the QCD running coupling have a causal analyticity structure?
+ER  - 
+
+TY  - GEN
 ID  - ihpmay2025
 AU  - CANARY, RICHARD D.
 TI  - IHP LECTURES ON HYPERBOLIC 3-MANIFOLDS
@@ -1961,6 +2016,16 @@ TI  - A simple algebraic proof of the algebraic index theorem
 DA  - D:20181105
 UR  - https://arxiv.org/abs/math/0408210
 AB  - In math.QA/0311303 B. Feigin, G. Felder, and B. Shoikhet proposed an explicit formula for the trace density map from the quantum algebra of functions on an arbitrary symplectic manifold M to the top degree cohomology of M. They also evaluated this map on the trivial element of K-theory of the algebra of quantum functions. In our paper we evaluate the map on an arbitrary element of K-theory, and show that the result is expressed in terms of the ˆA-genus of M, the Deligne-Fedosov class of the quantum algebra, and the Chern character of the principal symbol of the element. For a smooth (real) symplectic manifold (without a boundary), this result implies the Fedosov-Nest-Tsygan algebraic index theorem.
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-2307.13670v1
+AU  - CHEN, QINGTAO
+AU  - ZHU, SHENGMAO
+TI  - On the asymptotic expansions of various quantum invariants II: the colored Jones polynomial of twist knots at the root of unity e^{2πi/(N+1/M)} and e^{2πi/N}
+DA  - D:20230726
+UR  - https://arxiv.org/abs/2307.13670
+AB  - This is the second article in a series devoted to the study of the asymptotic expansions of various quantum invariants related to the twist knots. In this article, following the method and results in [3], we present an asymptotic expansion formula for the colored Jones polynomial of twist knot Kp with p ≥6 at the root of unity e 2π√−1 N+ 1 M with M ≥2. Furthermore, by taking the limit M →+∞, we obtain an asymptotic expansion formula for the colored Jones polynomial of twist knots Kp with p ≥6 at the root of unity e 2π√−1 N .
 ER  - 
 
 TY  - JOUR
@@ -2251,12 +2316,22 @@ DA  - D:20211116
 UR  - https://arxiv.org/abs/1903.10084
 ER  - 
 
+TY  - GEN
+ID  - arxiv-1409.5488v3
+TI  - Connecting the Hadron Mass Scale to the Fundamental Mass Scale of Quantum Chromodynamics
+ER  - 
+
 TY  - JOUR
 ID  - akemann-2022-j-phys-a-math-theor-55-194002
 TI  - Consecutive level spacings in the chiral Gaussian unitary ensemble: from the hard and soft edge to the bulk
 DA  - D:20220409
 DO  - 10.1088/1751-8121/ac5f16
 UR  - https://doi.org/10.1088/1751-8121/ac5f16
+ER  - 
+
+TY  - GEN
+ID  - arxiv-1306.6519v5
+TI  - Construction of KMS States in Perturbative QFT and Renormalized Hamiltonian Dynamics
 ER  - 
 
 TY  - GEN
@@ -2613,6 +2688,14 @@ AB  - Three-component links in the 3-dimensional sphere were classiﬁed up to l
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-1604.08082v5
+AU  - Deur, Alexandre
+TI  - The QCD Running Coupling
+DA  - D:20230505
+UR  - https://arxiv.org/abs/1604.08082
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-math-0203160v3
 AU  - Dieng, Momar
 TI  - arXiv:math/0203160v3 [math.QA] 28 Oct 2002
@@ -2875,6 +2958,13 @@ ID  - tagami-shimizu-dudek2013
 TI  - Efficient method for quantum number projection and its application to tetrahedral nuclear states
 ER  - 
 
+TY  - GEN
+ID  - arxiv-1905.03522v1
+TI  - Electrical varieties as vertex integrable statistical models
+PY  - 1905
+DA  - 1905
+ER  - 
+
 TY  - JOUR
 ID  - kwiat-2024-jhepgc-elementary-fermions
 AU  - Elementary Fermions: Strings, Planck Constant
@@ -3040,6 +3130,13 @@ TI  - CHARACTER VARIETIES FOR SL(3, C): THE FIGURE EIGHT KNOT
 DA  - D:20141216
 UR  - https://arxiv.org/abs/1412.4711
 AB  - We give a description of several representation varieties of the fundamental group of the complement of the ﬁgure eight knot in PGL(3, C) or PSL(3, C). We obtain a description of the projection of the representation variety into the character variety of the boundary torus into SL(3, C).
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-2312.14928v1
+TI  - Family Puzzle, Framing Topology, c− = 24 and 3 (E8)1 Conformal Field Theories: 16 = 45 15 = 24 8 = 3 Juven Wang 1,∗ 1Center of Mathematical Sciences and Applications, Harvard University, MA 02138, USA
+DA  - D:20231225
+UR  - https://arxiv.org/abs/2312.14928
 ER  - 
 
 TY  - JOUR
@@ -3225,6 +3322,11 @@ ID  - aif-2009-59-1-347-0
 AU  - FOURIER, L’INSTITUT
 TI  - On q-summation and confluence
 DA  - D:20090224
+ER  - 
+
+TY  - GEN
+ID  - kallen-sabry1955-mfm-29-17
+TI  - Fourth order vacuum polarization
 ER  - 
 
 TY  - JOUR
@@ -3748,6 +3850,15 @@ AB  - Secondary Calculus is a formal replacement for diﬀerential cal- culus on
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-1602.03191v4
+AU  - Gia Dvali 1, 2, 3
+AU  - Lena Funcke 1, 2∗
+TI  - Small neutrino masses from gravitational θ-term
+DA  - D:20160928
+UR  - https://arxiv.org/abs/1602.03191
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-math-0006074v1
 AU  - Giachetta, Giovanni
 AU  - Mangiarotti, Luigi
@@ -4074,6 +4185,11 @@ UR  - https://arxiv.org/abs/1004.1435
 AB  - We give a systematic treatment of lattice Green functions (LGF) on the d-dimensional diamond, simple cubic, body-centred cubic and face-centred cubic lattices for arbi- trary dimensionality d ≥ 2 for the ﬁrst three lattices, and for 2 ≤ d ≤ 5 for the hyper-fcc lattice. We show that there is a close connection betwee n the LGF of the d-dimensional hypercubic lattice and that of the ( d − 1)-dimensional diamond lattice. We give constant-term formulations of LGFs for all lattices and dime nsions. Through a still under-developed connection with Mahler measures, we point o ut an unexpected connection between the coeﬃcients of the s.c., b.c.c. and diamond LG Fs and some Ramanujan-type formulae for 1 /π.
 ER  - 
 
+TY  - GEN
+ID  - arxiv-1705.03608v2
+TI  - H2+, HeH and H2: approximating potential curves, calculating rovibrational states
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-math-0605314v1
 AU  - HABIRO, KAZUO
@@ -4214,6 +4330,11 @@ TI  - GENERALIZED NEGLIGIBLE MORPHISMS AND THEIR TENSOR IDEALS
 DA  - D:20211208
 UR  - https://arxiv.org/abs/1912.09457
 AB  - We introduce a generalization of the notion of a negligible morphism and study the associated tensor ideals and thick ideals. These ideals are deﬁned by considering deformations of a given monoidal cat- egory C over a local ring R. If the maximal ideal of R is generated by a single element, we show that any thick ideal of C admits an explicitly given modiﬁed trace function. As examples we consider various Deligne categories and the categories of tilting modules for a quantum group at a root of unity and for a semisimple, simply connected algebraic group in prime characteristic. We prove an elementary geometric description of the thick ideals in quantum type A and propose a similar one in the modular case.
+ER  - 
+
+TY  - GEN
+ID  - arxiv-q-alg-9503005v1
+TI  - Heisenberg Double and Pentagon Relation
 ER  - 
 
 TY  - JOUR
@@ -4365,6 +4486,11 @@ TI  - Generating Function for Pinsky’s Combinatorial Second Moment Formula for
 DA  - D:20230503
 UR  - https://arxiv.org/abs/2301.00125
 AB  - Given a uniform random permutation π ∈Sn, let Zn,k be equal to the number of increasing subsequences of length k: so Zn,k = |{(i1, . . . , ik) ∈Zk : 1 ≤i1 < · · · < ik ≤n , πi1 < · · · < πik}|. In an important paper, Ross Pinsky proved E  Z2 n,k  is equal to P i A(k −i, i)B(n, 2k −i), where for any nonnegative integers N and j, we have B(N, j) =  N j  /j! and A(N, j) is a particular nonnegative integer, which Pinsky characterized in two diﬀerent ways. One characterization of A(N, j) involves the occupation time of the x-axis prior to a ﬁrst return to the origin. Using this, he proved a law of large numbers for the sequence Zn,kn when kn = o(n2/5) as n →∞. In a follow-up paper, he also proved the sequence Zn,kn fails to obey a law of large numbers when 1/kn = o(1/n4/9) as n →∞. Here, we return to his combinatorial formula for the the second moment of Zn,k, and we obtain a generating function for the A(N, j) triangular array. We are motivated by the hope of applying spin glass techniques to the well-known Ulam’s problem to see if this gives a new perspective.
+ER  - 
+
+TY  - GEN
+ID  - arxiv-1809.03383v2
+TI  - How perturbative are heavy sea quarks?
 ER  - 
 
 TY  - JOUR
@@ -5372,6 +5498,16 @@ UR  - https://doi.org/10.2140/ant.2020.14.1801
 ER  - 
 
 TY  - JOUR
+ID  - levine-headgordon2020-natcommun
+AU  - Levine1, Daniel S.
+AU  - Head-Gordon, Martin
+TI  - Clarifying the quantum mechanical origin of the covalent chemical bond
+DA  - D:20200923
+DO  - 10.1038/s41467-020-18670-8
+UR  - https://doi.org/10.1038/s41467-020-18670-8
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-math-0005296v1
 AU  - Li, Bang-He
 AU  - Li, Tian-Jun
@@ -5848,6 +5984,11 @@ UR  - https://arxiv.org/abs/2505.00799
 AB  - In 2010, Zagier described a new phenomenon which he called quantum mod- ularity. This connected various examples coming from disparate fields which exhibit near- modular behavior. In the fifteen years since, Zagier’s philosophy has informed new devel- opments in areas such as knot theory, 3-dimensional topology, combinatorics, and physics. More recently, the concept of holomorphic quantum modularity has emerged, pointing to a clearer structure for Zagier’s original examples. These new developments suggest connec- tions to perturbative quantum field theory, like the theory of resurgence. In 2024, Fantini and Rella proposed a means of codifying some of these connections under their program of “modular resurgence.” Inspired by their work, we unify all of the examples of quantum modular forms in Zagier’s original paper under the umbrella of resurgence. In doing so, we strengthen known quantum modularity results for holomorphic Eichler integrals of half-integer weight modular forms. Our main addition to the literature is a collection of median resummation type results which show that the examples of holomorphic quantum modular forms we consider can be recovered from their asymptotics, or the asymptotics of closely related functions.
 ER  - 
 
+TY  - GEN
+ID  - arxiv-nucl-th-9406008v1
+TI  - Mean-field description of ground-state properties of drip-line nuclei. (I) Shell-correction method
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-1011.4891v1
 TI  - Mechanical Normal Forms of Knots and Flat Knots A.B.Sossinsky Independent University of Moscow Institute for Problems in Mechanics RAS Dedicated to the memory of V.I.Arnold
@@ -6158,6 +6299,11 @@ UR  - https://arxiv.org/abs/math/0111205
 AB  - For every tensor category C there is a braided tensor category Z(C), the ‘center’ of C. It is well known to be related to Drinfel’d’s notion of the quantum double of a ﬁnite dimensional Hopf algebra H by an equivalence Z(H −mod) ⊗≃br D(H) −mod of braided tensor categories. In the Hopf algebra situation, whenever D(H) −mod is semisimple (which is the case iﬀD(H) is semisimple iﬀH is semisimple and cosemisimple iﬀS2 = id and charF ∤dim H) it is modular in the sense of Turaev, i.e. its S-matrix is invertible. (This was proven by Etingof and Gelaki in characteristic zero. We give a fairly general proof in the appendix.) The present paper is concerned with a generalization of this and other results to the quantum double (center) of more general tensor categories. We consider F-linear tensor categories C with simple unit and ﬁnitely many isomor- phism classes of simple objects. We assume that C is either a ∗-category (i.e. F = C and there is a positive ∗-operation on the morphisms) or semisimple and spherical over an al- gebraically closed ﬁeld F. In the latter case we assume dim C ≡P i d(Xi)2̸ = 0, where the summation runs over the isomorphism classes of simple objects. We prove that Z(C) (i) is a semisimple spherical (or ∗-) category and (ii) is weakly monoidally Morita equivalent (in the sense of math.CT/0111204) to C ⊗F Cop. This implies dim Z(C) = (dim C)2. (iii) We analyze the simple objects of Z(C) in terms of certain ﬁnite dimensional algebras, of which Ocneanu’s tube algebra is the smallest. We prove the conjecture of Gelfand and Kazhdan according to which the number of simple objects of Z(C) coincides with the dimension of the state space HS1×S1 of the torus in the triangulation TQFT built from C. (iv) We prove that Z(C) is modular and we compute ∆±(Z(C)) ≡P i θ(Xi)±1d(Xi)2 = dim C. (v) Finally, if C is already modular then Z(C) ⊗≃br C ⊗F ˜C ⊗≃C ⊗F Cop, where ˜C is the tensor category C with the braiding ˜cX,Y = c−1 Y,X. ∗Supported by EU through the TMR Networks
 ER  - 
 
+TY  - GEN
+ID  - arxiv-1609.05557v1
+TI  - Multiple polylogarithms in weight 4
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-math-0603217v3
 AU  - MURAKAMI, HITOSHI
@@ -6381,6 +6527,13 @@ UR  - https://arxiv.org/abs/hep-th/9803007
 ER  - 
 
 TY  - GEN
+ID  - nist-asd-2026-12
+TI  - nist-asd-2026-12
+PY  - 2026
+DA  - 2026
+ER  - 
+
+TY  - GEN
 ID  - hasse-schmidt-1937-differentialquotienten
 TI  - Noch eine Begründung der Theorie der höheren Differentialquotienten in einem algebraischen Funktionenkörper einer Unbestimmten
 PY  - 1937
@@ -6393,6 +6546,11 @@ TI  - Non-Abelian Stokes theorem in action
 DA  - D:20181022
 UR  - https://arxiv.org/abs/math-ph/0012035
 AB  - In this short review main issues related to the non-Abelian Stokes theorem have been addressed. The two principal approaches to the non- Abelian Stokes theorem, operator and two variants (coherent-state and holomorphic) of the path-integral one, have been formulated in their sim- plest possible forms. A recent generalization for a knotted loop as well as a suggestion concerning higher-degree forms have been also included. Non- perturbative applications of the non-Abelian Stokes theorem, to (semi-)to- pological gauge theories, have been presented.
+ER  - 
+
+TY  - GEN
+ID  - arxiv-1310.7477v2
+TI  - Non-commutative integration, zeta functions and the Haar state for SU_q(2)
 ER  - 
 
 TY  - GEN
@@ -6414,6 +6572,11 @@ TI  - On calibrated representations and the Plancherel Theorem f or affine Hecke
 DA  - D:20181120
 UR  - https://arxiv.org/abs/1110.6212
 AB  - This paper has two main purposes. Firstly we generalise Ram’s combina torial construc- tion [23] of calibrated representations of the aﬃne Hecke algebra t o the multi-parameter case (including the non-reduced BCn case). We then derive the Plancherel formulae for all rank 1 and rank 2 aﬃne Hecke algebras, using our calibrated repres entations to construct all representations involved.
+ER  - 
+
+TY  - GEN
+ID  - arxiv-1508.06294v1
+TI  - Nuclear ground-state masses and deformations: FRDM(2012)
 ER  - 
 
 TY  - GEN
@@ -6493,6 +6656,11 @@ AB  - This is the third article in a series devoted to the study of the asymptot
 ER  - 
 
 TY  - GEN
+ID  - arxiv-hep-th-9405030v2
+TI  - On the Construction of Trigonometric Solutions of the Yang-Baxter Equation
+ER  - 
+
+TY  - GEN
 ID  - malkin-2021-galois-action-on-motivic-fundamental-groups-thes
 TI  - On the Galois action on motivic fundamental groups of punctured elliptic and rational curves
 DA  - D:20210414
@@ -6504,6 +6672,11 @@ ID  - arxiv-math-9911033v1
 TI  - On the lower bound estimates of sections of the canonical bundles over a Riemann surface
 DA  - D:20220525
 UR  - https://arxiv.org/abs/math/9911033
+ER  - 
+
+TY  - GEN
+ID  - arxiv-1502.06698v2
+TI  - On the modular structure of the genus-one Type II superstring low energy expansion
 ER  - 
 
 TY  - GEN
@@ -6541,6 +6714,11 @@ ER  -
 TY  - GEN
 ID  - hudoba-de-badyn-summers2026
 TI  - Optimizing weighted Hodge Laplacian flows on simplicial complexes
+ER  - 
+
+TY  - GEN
+ID  - arxiv-math-0608400v3
+TI  - Order of current variance and diffusivity in the asymmetric simple exclusion process
 ER  - 
 
 TY  - JOUR
@@ -6679,6 +6857,11 @@ ER  -
 TY  - GEN
 ID  - manin1973-periods
 TI  - Periods of parabolic forms and p-adic Hecke series
+ER  - 
+
+TY  - GEN
+ID  - ruedenberg2022-jcp-5-0124417
+TI  - Perspective: Atoms and bonds in molecules as synergisms of interactions between electrons and nuclei
 ER  - 
 
 TY  - JOUR
@@ -6987,6 +7170,11 @@ UR  - https://arxiv.org/abs/hep-ph/0103325
 ER  - 
 
 TY  - GEN
+ID  - arxiv-2304.02527v2
+TI  - Quantum and classical spin network algorithms for $q$-deformed Kogut-Susskind gauge theories
+ER  - 
+
+TY  - GEN
 ID  - inoue-kuniba-terashima2023
 TI  - Quantum cluster algebras and 3D integrability: tetrahedron and 3D reflection equations
 ER  - 
@@ -7062,6 +7250,11 @@ TI  - Contact Graphs of Unit Sphere Packings Revisited ∗
 DA  - D:20180508
 UR  - https://arxiv.org/abs/1210.5756
 AB  - The contact graph of an arbitrary ﬁnite packing of unit balls in Euclidean 3-space is the (simple) graph whose vertices correspond to the packing elements and whose two vertices are connected by an edge if the corresponding two packing elements touch each other. One of the most basic questions on contact graphs is to ﬁnd the maximum number of edges that a contact graph of a packing of n unit balls can have. In this paper, improving earlier estimates, we prove that the number of touching pairs in an arbitrary packing of n unit balls in E3 is always less than 6n−0.926n 2 3 . Moreover, as a natural extension of the above problem, we propose to study the maximum number of touching triplets (resp., quadruples) in an arbitrary packing of n unit balls in Euclidean 3-space. In particular, we prove that the number of touching triplets (resp., quadruples) in an arbitrary packing of n unit balls in E3 is at most 25 3 n (resp., 11 4 n).
+ER  - 
+
+TY  - GEN
+ID  - arxiv-hep-th-0003188v1
+TI  - Renormalization in quantum field theory and the Riemann-Hilbert problem II: the $β$-function, diffeomorphisms and the renormalization group
 ER  - 
 
 TY  - JOUR
@@ -7558,6 +7751,11 @@ UR  - https://arxiv.org/abs/2007.13108
 AB  - It is well-known that measures whose density is the form e−V where V is a uniformly convex potential on Rn attain strong concentration properties. In search of a notion of log-concavity on the discrete hypercube, we consider measures on {−1, 1}n whose multi- linear extension f satisﬁes log ∇2f(x) ⪯βIn, for β ≥0, which we refer to as β-semi-log- concave. We prove that these measures satisfy a nontrivial concentration bound, namely, any Hamming Lipchitz test function ϕ satisﬁes Varν[ϕ] ≤n2−Cβ for Cβ > 0. As a corol- lary, we prove a concentration bound for measures which exhibit the so-called Rayleigh property. Namely, we show that for measures such that under any external ﬁeld (or ex- ponential tilt), the correlation between any two coordinates is non-positive, Hamming- Lipschitz functions admit nontrivial concentration.
 ER  - 
 
+TY  - GEN
+ID  - arxiv-nucl-th-9802014v1
+TI  - Shell corrections for finite depth potentials: Particle continuum effects
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-1909.06744v1
 AU  - Shoji, Toshiaki
@@ -7743,6 +7941,11 @@ AU  - SQUIEr', CRAIG C.
 TI  - The Burau representation is unitary
 DA  - D:20100123
 AB  - A slight modification of the Burau representation of the braid group is shown to be unitary relative to an explicitly defined Hermitian form. This gives a partial answer to the problem of identifying the image of the Burau representation and provides a tool for attacking the question of whether or not the Burau representation is faithful. In [2, problem 14, p. 217], Birman asked for a characterization of the image of the Burau representation /J:5„-GL„_,(Z[M-']) of the braid group Bn. We contribute the following partial answer to Birman's question, where, for M a matrix over Z[t, t~l], M* denotes the conjugate-transpose of M and the conjugate of p(t) in Z[t, i"1] is defined to bep(r_l). Theorem. There exists a nonsingular (n — 1) X (w — 1) matrix J0 over Z[t, t']] such that for each w in Bn it follows that ß(w)*J0ß(w) — J0. (See §§1 and 2 below for notation.) View Z[t, r'] as a subring of Z[s, s_1] where s2 — t. Over Z[s, s~l], a change-of-basis replaces J0 by a matrix / which is Hermi- tian: J = J*. Thus, in the new basis, the Burau representation is unitary relative to the Hermitian form /. (Below, we actually deal with / first and derive the theorem as stated as a corollary.) Finally, we note that for each of the standard generators a, of Bn, ß(ot) is a unitary reflection. (See §3 for details.) An important open question is whether or not the Burau representation is faithful. This is known for n < 3 [4] (also see [2]). It seems likely that the results presented here will help answer this question for n > 4. In §1 we establish some conventions about matrices and in §2 we describe the Burau representation. In §3 we prove the theorem and justify the remarks following its statement above. Finally, in §4 we offer two conjectures which, taken together, would imply that the Burau representation is faithful. 1. Preliminaries. Let Z denote the ring of (rational) integers, let t be an inde- terminate and let Z[t, /"'] denote the ring of Laurent polynomials with coefficients
+ER  - 
+
+TY  - GEN
+ID  - arxiv-0910.4463v1
+TI  - Stability of Strutinsky shell correction energy in relativistic mean field theory
 ER  - 
 
 TY  - GEN
@@ -8055,6 +8258,11 @@ TI  - The $q$-tetrahedron algebra and its finite-dimensional irreducible modules
 ER  - 
 
 TY  - GEN
+ID  - zagier1990-bwr-polylog
+TI  - The Bloch-Wigner-Ramakrishnan polylogarithm function
+ER  - 
+
+TY  - GEN
 ID  - conway-sloane1991
 TI  - The cell structures of certain lattices
 ER  - 
@@ -8091,8 +8299,25 @@ TI  - The partial Temperley-Lieb algebra and its representations
 ER  - 
 
 TY  - GEN
+ID  - arxiv-1509.03112v1
+TI  - The Relation between the Perturbative QCD Scale $Λ_s$ and Hadronic Masses from Light-Front Holography
+ER  - 
+
+TY  - GEN
+ID  - vakil-foag-2023
+TI  - The Rising Sea: Foundations of Algebraic Geometry (public draft, July 31, 2023)
+PY  - 2023
+DA  - 2023
+ER  - 
+
+TY  - GEN
 ID  - qi-liotta-wyss2020-single-particle-unit
 TI  - The single-particle unit for alpha decay
+ER  - 
+
+TY  - GEN
+ID  - arxiv-1706.03821v2
+TI  - The strong coupling from a nonperturbative determination of the $Λ$ parameter in three-flavor QCD
 ER  - 
 
 TY  - GEN
@@ -8103,6 +8328,11 @@ ER  -
 TY  - GEN
 ID  - mayer1991-selberg
 TI  - The thermodynamic formalism approach to Selberg's zeta function for PSL(2,Z)
+ER  - 
+
+TY  - GEN
+ID  - arxiv-physics-0508177v1
+TI  - The two electron molecular bond revisited: from Bohr orbits to two-center orbitals
 ER  - 
 
 TY  - GEN
@@ -8414,6 +8644,16 @@ TI  - A note on quantized Weyl reciprocity at roots of unity
 DA  - D:20100819
 ER  - 
 
+TY  - GEN
+ID  - nasa-tm-82706
+TI  - Universal Binding Energy Relations in Metallic Adhesion
+ER  - 
+
+TY  - GEN
+ID  - nasa-tm-86889
+TI  - Universal Binding Energy Relations in Metallic Adhesion
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-math-0506456v1
 AU  - University of Aarhus, Building 530, Ny Munkegade, 8000 Aarhus, Denmark
@@ -8670,6 +8910,11 @@ AU  - 2007
 TI  - KNOTS From combinatorics of knot diagrams to combinatorial topology based on knots
 DA  - D:20241126
 UR  - https://arxiv.org/abs/math/0703096
+ER  - 
+
+TY  - GEN
+ID  - arxiv-1210.6437v4
+TI  - Webs and quantum skew Howe duality
 ER  - 
 
 TY  - JOUR

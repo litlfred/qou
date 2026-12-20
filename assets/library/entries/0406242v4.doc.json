@@ -827,12 +827,12 @@
           "heading": false
         },
         {
-          "term": "ruling",
-          "heading": true
-        },
-        {
           "term": "ﬂat",
           "heading": false
+        },
+        {
+          "term": "ruling",
+          "heading": true
         },
         {
           "term": "vertical bar",
@@ -843,7 +843,7 @@
           "heading": false
         },
         {
-          "term": "range condition",
+          "term": "ﬂatness",
           "heading": false
         }
       ],
@@ -1451,11 +1451,11 @@
           "heading": false
         },
         {
-          "term": "twist region",
+          "term": "crossing disk",
           "heading": false
         },
         {
-          "term": "crossing disk",
+          "term": "twist region",
           "heading": false
         },
         {

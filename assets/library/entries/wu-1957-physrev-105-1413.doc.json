@@ -139,19 +139,19 @@
           "heading": false
         },
         {
-          "term": "experimental arrangement",
-          "heading": false
-        },
-        {
           "term": "magnetic moment",
           "heading": false
         },
         {
-          "term": "charge conjugation",
+          "term": "experimental arrangement",
           "heading": false
         },
         {
           "term": "cyclotron",
+          "heading": false
+        },
+        {
+          "term": "charge conjugation",
           "heading": false
         },
         {
@@ -212,11 +212,11 @@
       "heading": true
     },
     {
-      "term": "meson decays",
+      "term": "beta particles",
       "heading": false
     },
     {
-      "term": "beta particles",
+      "term": "meson decays",
       "heading": false
     },
     {

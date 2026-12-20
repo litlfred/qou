@@ -368,12 +368,12 @@
           "heading": false
         },
         {
-          "term": "sheafification",
-          "heading": true
-        },
-        {
           "term": "mathrm textup",
           "heading": false
+        },
+        {
+          "term": "sheafification",
+          "heading": true
         }
       ],
       "extract": "In this section we define and describe particular functors that generalize sheafification functors for affine schemes or projective schemes. The idea is to interpret the category of modules or graded modules respectively as a category of $R$-linear functors. More precisely: ::: defn Given a fibered category $\\stX$ over a ring $R$, an $R$-algebra $A$ and a subcategory $\\shD$ of $\\mathop{\\mathrm{\\textup{QCoh}}}\\stX$",
@@ -592,11 +592,11 @@
           "heading": false
         },
         {
-          "term": "arr shf",
+          "term": "odi stx",
           "heading": false
         },
         {
-          "term": "odi stx",
+          "term": "arr shf",
           "heading": false
         },
         {
@@ -660,7 +660,7 @@
           "heading": false
         },
         {
-          "term": "schemes",
+          "term": "mathematik",
           "heading": false
         }
       ],

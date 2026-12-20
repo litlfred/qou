@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:cell-expansion-connected</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-cell-expansion-connected",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cell-expansion-connected",
+  "kind": "proof",
+  "title": "Proof that separable observables have connected cell terms",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-cell-expansion-connected",
+    "papers/quantum-observable-universe/blocks/thm-cell-expansion-exhaustive",
+    "papers/quantum-observable-universe/blocks/def-cell-term"
+  ],
+  "tags": [
+    "mobius-inversion",
+    "product-of-power-sets"
+  ],
+  "text": "cell-expansion-connected-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-cell-expansion-connected/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:cell-expansion-connected</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-cell-expansion-connected</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:cell-expansion-connected">en/quantum-observable-universe/#prf:cell-expansion-connected</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that separable observables have connected cell terms.</strong> <strong>Split clusters carry nothing.</strong> Let <code class="language-math math-inline">S = A \cup B</code> with <code class="language-math math-inline">A</code> and <code class="language-math math-inline">B</code> nonempty, disjoint and apart. Every <code class="language-math math-inline">T \subseteq S</code> is <code class="language-math math-inline">P \cup Q</code> for exactly one pair <code class="language-math math-inline">P \subseteq A</code>, <code class="language-math math-inline">Q \subseteq B</code>, and <code class="language-math math-inline">|S \setminus T| = |A \setminus P| + |B \setminus Q|</code>. Heredity makes <code class="language-math math-inline">P</code> and <code class="language-math math-inline">Q</code> apart, so separability gives <code class="language-math math-inline">O(T) = O(P) + O(Q)</code>. The cell term therefore factors as</p>
+<pre><code class="language-math math-display">\varphi_O(S) \;=\; \varphi_O(A) \sum_{Q \subseteq B} (-1)^{|B \setminus Q|} \;+\; \Bigl(\sum_{P \subseteq A} (-1)^{|A \setminus P|}\Bigr)\, \varphi_O(B),</code></pre>
+<p>and both alternating sums vanish because <code class="language-math math-inline">A</code> and <code class="language-math math-inline">B</code> are nonempty. The empty cluster has <code class="language-math math-inline">\varphi_O(\varnothing) = O(\varnothing) = 0</code>. So every non-connected cluster has cell term <code class="language-math math-inline">0</code>, and the expansion of the exhaustiveness theorem keeps only connected clusters.</p>
+<p><strong>Conversely</strong>, suppose the cell terms vanish off connected clusters, and let <code class="language-math math-inline">A</code> and <code class="language-math math-inline">B</code> be disjoint and apart. A connected <code class="language-math math-inline">S \subseteq A \cup B</code> lies inside <code class="language-math math-inline">A</code> or inside <code class="language-math math-inline">B</code>. Otherwise <code class="language-math math-inline">S \cap A</code> and <code class="language-math math-inline">S \cap B</code> would be nonempty, disjoint and, by heredity, apart, and <code class="language-math math-inline">S</code> would split. It cannot lie in both, being nonempty. So the connected sub-clusters of <code class="language-math math-inline">A \cup B</code> are those of <code class="language-math math-inline">A</code> together with those of <code class="language-math math-inline">B</code>, and summing cell terms gives <code class="language-math math-inline">O(A \cup B) = O(A) + O(B)</code>. Also <code class="language-math math-inline">O(\varnothing) = \varphi_O(\varnothing) = 0</code>, because the empty cluster is not connected.</p>
+<p><strong>Shape.</strong> A relabelling <code class="language-math math-inline">g</code> of the sites induces a bijection <code class="language-math math-inline">T \mapsto g(T)</code> from the subsets of <code class="language-math math-inline">S</code> to those of <code class="language-math math-inline">g(S)</code> that preserves <code class="language-math math-inline">|S \setminus T|</code>. If <code class="language-math math-inline">O</code> is invariant, the two defining sums agree term by term.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/measurement-observation/cell-expansion-connected-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/measurement-observation/cell-expansion-connected-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:cell-expansion-connected</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that separable observables have connected cell terms</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-cell-expansion-connected</li><li>papers/quantum-observable-universe/blocks/thm-cell-expansion-exhaustive</li><li>papers/quantum-observable-universe/blocks/def-cell-term</li></ul></dd>
+<dt>tags</dt><dd><ul><li>mobius-inversion</li><li>product-of-power-sets</li></ul></dd>
+<dt>text</dt><dd>cell-expansion-connected-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

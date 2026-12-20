@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-h1sa",
+  "dcterms:title": "Temporary strangler admit: 4 Bethe-log probes (PR 14119), make exact once qou-sdx0 lands",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-19T13:45:00Z",
+  "dcterms:modified": "2026-12-19T13:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sdx0/",
+    "dcterms:identifier": "qou-sdx0",
+    "dcterms:title": "Milestone: exact forms everywhere — strangle non-exact saddle locations and all non-exact compute"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h1sa--temporary-strangler-admit-bethe-log-probes-pr-14119.md"
+  },
+  "dcterms:description": "PR litlfred/qou#14119 admits four probes under the nonexact-compute ratchet:\n`computations/probes/hydrogen_spectral_algebra/bethe_log_{layer_pslq,series_nS,series,so42}_probe.py`\n(quadrature, mp.dps, one PSLQ identify). They compute the hydrogen Bethe log ln k₀, a\ntranscendental number.\n\nThe admit is TEMPORARY. Owner 2026-12-19 13:38Z (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu9y5WDKhUNUtpyHH4BBpA2D):\n\"Not permanent admit on strangulations.  Need to fix once others land.  Build on top\".\nCard tap 13:36:44Z (cmsg_011bkBLBMGfXd4kzKFRJBWKuRSXPoehZZjvNUtGCnBMVoS): \"Restate chart too, admit probes\".\n\n## Done when\n- Each probe evaluates only at the end of an exact pipeline: the series terms I_k come from the\n  proved closed forms in `QOU/Transcendental/Observations/BetheLogSeries.lean` (exact in ℚ(log 2, log 3, …)\n  per term), and the tail uses a closed-form remainder (the 2304·ε comparison bound, or the\n  Riemann-sum limit), not quadrature or a typed precision.\n- The PSLQ step in `bethe_log_layer_pslq_probe.py` is either replaced by a proved identity or retired\n  to fsh-guts as a negative search record.\n- `python3 scripts/strangler-ratchet-diff.py --base origin/main` shows no nonexact-compute line for\n  these four files; the `Strangler-admit:` lines in PR 14119's body are struck.\n- Build on top of the exact-compute infrastructure from milestone qou-sdx0 once it lands."
+}

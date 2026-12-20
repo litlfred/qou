@@ -1699,7 +1699,7 @@
           "heading": false
         },
         {
-          "term": "atomic mass",
+          "term": "relative atomic",
           "heading": false
         }
       ],
@@ -1867,12 +1867,12 @@
           "heading": false
         },
         {
-          "term": "dirac",
-          "heading": true
-        },
-        {
           "term": "κð2l",
           "heading": false
+        },
+        {
+          "term": "dirac",
+          "heading": true
         },
         {
           "term": "patkóš",
@@ -1883,12 +1883,12 @@
           "heading": false
         },
         {
-          "term": "mass",
-          "heading": true
-        },
-        {
           "term": "ðzαþ",
           "heading": false
+        },
+        {
+          "term": "mass",
+          "heading": true
         }
       ],
       "extract": "The largest contribution to the electron energy, including its rest mass, is the Dirac eigenvalue for an electron bound to an infinitely heavy point nucleus, which is given by ED ¼ fðn; κÞmec2; ð28Þ with fðn; κÞ ¼ \u0005 1 þ ðZαÞ2 ðn −δÞ2 \u0006−1=2 ; ð29Þ where n is the principal quantum number, κ ¼ ð−1Þj−lþ1=2ðj þ 1=2Þ is the Dirac angular-momentum-parity quantum number, j ¼ jκj −1=2, l ¼ jκ þ 1=2j −1=2, and lj ¼ S1=2,",
@@ -2570,7 +2570,7 @@
           "heading": true
         },
         {
-          "term": "unexpanded",
+          "term": "aμþ",
           "heading": false
         }
       ],
@@ -2822,11 +2822,11 @@
           "heading": true
         },
         {
-          "term": "vacuum-polarization loops",
+          "term": "δgð2þ rec",
           "heading": false
         },
         {
-          "term": "δgð2þ rec",
+          "term": "vacuum-polarization loops",
           "heading": false
         },
         {
@@ -2866,15 +2866,15 @@
           "heading": false
         },
         {
-          "term": "hydrogenic",
-          "heading": false
-        },
-        {
           "term": "δgð4þ",
           "heading": false
         },
         {
           "term": "δgrec",
+          "heading": false
+        },
+        {
+          "term": "hydrogenic",
           "heading": false
         },
         {
@@ -3214,11 +3214,11 @@
           "heading": false
         },
         {
-          "term": "atomic mass",
+          "term": "relative atomic",
           "heading": false
         },
         {
-          "term": "relative atomic",
+          "term": "atomic mass",
           "heading": false
         },
         {
@@ -3946,11 +3946,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "advance",
+          "term": "innovative",
           "heading": false
         },
         {
-          "term": "innovative",
+          "term": "advance",
           "heading": false
         },
         {
@@ -4190,19 +4190,19 @@
           "heading": false
         },
         {
-          "term": "rev",
-          "heading": false
-        },
-        {
           "term": "yerokhin",
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "rev",
           "heading": false
         },
         {
           "term": "metrologia",
+          "heading": false
+        },
+        {
+          "term": "phys",
           "heading": false
         },
         {

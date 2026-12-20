@@ -150,11 +150,11 @@
           "heading": false
         },
         {
-          "term": "qcd",
+          "term": "bar",
           "heading": false
         },
         {
-          "term": "bar",
+          "term": "qcd",
           "heading": false
         },
         {
@@ -390,11 +390,11 @@
           "heading": false
         },
         {
-          "term": "mateu",
+          "term": "resonances",
           "heading": false
         },
         {
-          "term": "resonances",
+          "term": "mateu",
           "heading": false
         }
       ],
@@ -426,7 +426,7 @@
           "heading": false
         },
         {
-          "term": "disentangling",
+          "term": "vector--meson",
           "heading": false
         }
       ],

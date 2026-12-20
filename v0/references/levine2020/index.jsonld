@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/levine2020",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Clarifying the quantum mechanical origin of the covalent chemical bond",
+  "dcterms:creator": [
+    "Levine, Daniel S.",
+    "Head-Gordon, Martin"
+  ],
+  "dcterms:issued": "2020",
+  "dcterms:isPartOf": "Nature Communications",
+  "bibo:volume": "11",
+  "bibo:pages": "4893",
+  "bibo:doi": "10.1038/s41467-020-18670-8",
+  "dcterms:identifier": "https://doi.org/10.1038/s41467-020-18670-8"
+}

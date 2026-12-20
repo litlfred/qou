@@ -117,11 +117,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "charge noise",
+          "term": "sweet spot",
           "heading": false
         },
         {
-          "term": "sweet spot",
+          "term": "charge noise",
           "heading": false
         },
         {
@@ -473,11 +473,11 @@
           "heading": false
         },
         {
-          "term": "sive shift",
+          "term": "resonance frequency",
           "heading": false
         },
         {
-          "term": "resonance frequency",
+          "term": "sive shift",
           "heading": false
         },
         {
@@ -717,11 +717,11 @@
           "heading": false
         },
         {
-          "term": "typical acquisition",
+          "term": "acquisition time",
           "heading": false
         },
         {
-          "term": "πng",
+          "term": "typical acquisition",
           "heading": false
         }
       ],
@@ -957,11 +957,11 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "esteve",
           "heading": false
         },
         {
-          "term": "esteve",
+          "term": "rev",
           "heading": false
         }
       ],

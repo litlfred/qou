@@ -324,7 +324,7 @@
           "heading": false
         },
         {
-          "term": "string theory",
+          "term": "integrality property",
           "heading": false
         }
       ],
@@ -535,12 +535,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "cancellation",
-          "heading": true
-        },
-        {
           "term": "ahatf-def",
           "heading": false
+        },
+        {
+          "term": "cancellation",
+          "heading": true
         },
         {
           "term": "hbar epsilon",
@@ -595,11 +595,11 @@
           "heading": false
         },
         {
-          "term": "sum upsilon",
+          "term": "int varphi",
           "heading": false
         },
         {
-          "term": "int varphi",
+          "term": "sum upsilon",
           "heading": false
         },
         {

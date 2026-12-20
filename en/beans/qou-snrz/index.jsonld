@@ -10,9 +10,14 @@
   "schema:additionalType": "epic",
   "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-12-07T23:30:13Z",
-  "dcterms:modified": "2026-12-07T23:30:13Z",
+  "dcterms:modified": "2026-12-19T14:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lpep/",
+    "dcterms:identifier": "qou-lpep",
+    "dcterms:title": "Exposition & paper"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-snrz--result-completeness-drain-lifting-and-descent-and.md"
   },
-  "dcterms:description": "Drain the 37 open result-completeness findings (baseline docs/audits/result-completeness-baseline.json) in folio/quantum-observable-universe/{lifting-and-descent,climax-volume-mass}. Claimed by branch claude/project-thread-l94mr9 (QOU project thread 'Drain lifting and climax-volume proofs'), 2026-12-07. Per item: independent narrative/Lean agreement review; fix where they disagree or the Lean is vacuous; agreement verdicts on our own fixes come from an independent pass."
+  "dcterms:description": "Drain the 37 open result-completeness findings (baseline docs/audits/result-completeness-baseline.json) in folio/quantum-observable-universe/{lifting-and-descent,climax-volume-mass}. Claimed by branch claude/project-thread-l94mr9 (QOU project thread 'Drain lifting and climax-volume proofs'), 2026-12-07. Per item: independent narrative/Lean agreement review; fix where they disagree or the Lean is vacuous; agreement verdicts on our own fixes come from an independent pass.\n\n## 2026-12-19 — bean hygiene (qou-w3yy)\n\nHad no parent (orphan). Parent set to `qou-lpep` by the owner-approved 2026-11-22 rule (orphans get a topical epic): result-completeness drain (same as qou-hitc). Old parent: none."
 }

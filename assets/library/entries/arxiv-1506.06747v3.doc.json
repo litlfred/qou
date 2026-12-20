@@ -548,11 +548,11 @@
           "heading": false
         },
         {
-          "term": "quark mass",
+          "term": "low-energy theorems",
           "heading": false
         },
         {
-          "term": "low-energy theorems",
+          "term": "quark mass",
           "heading": false
         },
         {
@@ -560,11 +560,11 @@
           "heading": false
         },
         {
-          "term": "subtraction function",
+          "term": "polarizabilities",
           "heading": false
         },
         {
-          "term": "polarizabilities",
+          "term": "subtraction function",
           "heading": false
         }
       ],
@@ -648,11 +648,11 @@
           "heading": false
         },
         {
-          "term": "regge region",
+          "term": "compton scattering",
           "heading": false
         },
         {
-          "term": "compton scattering",
+          "term": "regge region",
           "heading": false
         },
         {
@@ -1050,7 +1050,7 @@
           "heading": false
         },
         {
-          "term": "inelastic",
+          "term": "sinel",
           "heading": false
         }
       ],
@@ -1197,15 +1197,15 @@
           "heading": false
         },
         {
+          "term": "χpt",
+          "heading": false
+        },
+        {
           "term": "proton",
           "heading": true
         },
         {
           "term": "chiral limit",
-          "heading": false
-        },
-        {
-          "term": "χpt",
           "heading": false
         }
       ],
@@ -1285,11 +1285,11 @@
           "heading": false
         },
         {
-          "term": "cross section",
+          "term": "parameterization",
           "heading": false
         },
         {
-          "term": "parameterization",
+          "term": "cross section",
           "heading": false
         },
         {
@@ -1381,12 +1381,12 @@
           "heading": true
         },
         {
-          "term": "prediction",
-          "heading": true
-        },
-        {
           "term": "current experimental",
           "heading": false
+        },
+        {
+          "term": "prediction",
+          "heading": true
         },
         {
           "term": "self-energy",
@@ -1473,11 +1473,11 @@
           "heading": false
         },
         {
-          "term": "inelastic",
+          "term": "ansatz",
           "heading": false
         },
         {
-          "term": "ansatz",
+          "term": "inelastic",
           "heading": false
         }
       ],
@@ -1741,11 +1741,11 @@
           "heading": false
         },
         {
-          "term": "photon virtualities",
+          "term": "pomeron exchange",
           "heading": false
         },
         {
-          "term": "pomeron exchange",
+          "term": "photon virtualities",
           "heading": false
         }
       ],
@@ -1821,7 +1821,7 @@
           "heading": false
         },
         {
-          "term": "shell",
+          "term": "vcs",
           "heading": false
         }
       ],
@@ -1949,11 +1949,11 @@
           "heading": false
         },
         {
-          "term": "kinematic singularities",
+          "term": "wigner rotations",
           "heading": false
         },
         {
-          "term": "wigner rotations",
+          "term": "kinematic singularities",
           "heading": false
         },
         {
@@ -2404,10 +2404,6 @@
       "heading": true
     },
     {
-      "term": "inelastic region",
-      "heading": false
-    },
-    {
       "term": "cross sections",
       "heading": true
     },
@@ -2416,11 +2412,15 @@
       "heading": false
     },
     {
-      "term": "regge contributions",
+      "term": "inelastic region",
       "heading": false
     },
     {
       "term": "requires subtraction",
+      "heading": false
+    },
+    {
+      "term": "regge contributions",
       "heading": false
     },
     {

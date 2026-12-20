@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nq01",
+  "dcterms:title": "N1: The four-term photon",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T16:30:00Z",
+  "dcterms:modified": "2026-12-11T16:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nt02/",
+    "dcterms:identifier": "qou-nt02",
+    "dcterms:title": "N-table B: Neutral words — photon, neutrality, Borromean selection (N1–N3)"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-nq26/",
+      "dcterms:identifier": "qou-nq26",
+      "dcterms:title": "N26: The pure-braid constituent rule: one strand per constituent, and a hadron or lepton word is the…"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nq01--n1-the-four-term-photon.md"
+  },
+  "dcterms:description": "Open question DR-1100 in the decision log (decisions/records/DR-1100.json): can named choice N1 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Neutral words\"). Rests on: nothing. Changing or retiring the choice needs the owner's card."
+}

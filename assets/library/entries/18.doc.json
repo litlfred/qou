@@ -579,12 +579,12 @@
       "heading": true
     },
     {
-      "term": "euclidean conformal",
-      "heading": true
-    },
-    {
       "term": "conformal simplex",
       "heading": false
+    },
+    {
+      "term": "euclidean conformal",
+      "heading": true
     },
     {
       "term": "hyperbolic conformal",
@@ -599,12 +599,12 @@
       "heading": false
     },
     {
-      "term": "conformal deformation",
-      "heading": true
-    },
-    {
       "term": "daryl cooper",
       "heading": false
+    },
+    {
+      "term": "conformal deformation",
+      "heading": true
     },
     {
       "term": "conformal structures",

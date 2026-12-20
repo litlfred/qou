@@ -1,0 +1,38 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nq52",
+  "dcterms:title": "N52: The reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table in…",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T16:30:00Z",
+  "dcterms:modified": "2026-12-11T16:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nt14/",
+    "dcterms:identifier": "qou-nt14",
+    "dcterms:title": "N-table: Production nuclear arm, selected constants (N50–N54)"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-nq50/",
+      "dcterms:identifier": "qou-nq50",
+      "dcterms:title": "N50: The Nilsson $l^2$ coefficient $D_N = \\tfrac{11}{500}$ (in units of $\\hbar\\omega_0$) of the production…"
+    }
+  ],
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-nq53/",
+      "dcterms:identifier": "qou-nq53",
+      "dcterms:title": "N53: The cap $\\tfrac{23}{20}$ on the Lipkin–Nogami to uniform-ladder gap ratio in the Lipkin–Nogami…"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nq52--n52-the-reference-mass-number-a-mathrm-ref-150-of.md"
+  },
+  "dcterms:description": "Open question DR-1114 in the decision log (decisions/records/DR-1114.json): can named choice N52 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Production nuclear arm (selected constants)\"). Rests on: N50. Changing or retiring the choice needs the owner's card."
+}

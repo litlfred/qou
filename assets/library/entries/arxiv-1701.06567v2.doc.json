@@ -1329,11 +1329,11 @@
           "heading": false
         },
         {
-          "term": "chiral multiplet",
+          "term": "infty right",
           "heading": false
         },
         {
-          "term": "infty right",
+          "term": "chiral multiplet",
           "heading": false
         }
       ],
@@ -1841,11 +1841,11 @@
           "heading": false
         },
         {
-          "term": "superconformal",
+          "term": "moves",
           "heading": false
         },
         {
-          "term": "moves",
+          "term": "superconformal",
           "heading": false
         },
         {
@@ -1953,11 +1953,11 @@
           "heading": false
         },
         {
-          "term": "wilson line",
+          "term": "catgeom",
           "heading": false
         },
         {
-          "term": "catgeom",
+          "term": "wilson line",
           "heading": false
         }
       ],
@@ -2265,7 +2265,7 @@
           "heading": false
         },
         {
-          "term": "jhep",
+          "term": "ﬂat connections",
           "heading": false
         }
       ],
@@ -2346,11 +2346,11 @@
       "heading": false
     },
     {
-      "term": "homological invariants",
+      "term": "mathbb ell",
       "heading": false
     },
     {
-      "term": "mathbb ell",
+      "term": "homological invariants",
       "heading": false
     }
   ],

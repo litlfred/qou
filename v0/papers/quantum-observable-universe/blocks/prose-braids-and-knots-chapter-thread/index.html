@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:braids-and-knots-chapter-thread</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-braids-and-knots-chapter-thread",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:braids-and-knots-chapter-thread",
+  "kind": "prose",
+  "title": "The thread of this chapter",
+  "text": "braids-and-knots-chapter-thread.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prose-braids-and-knots-chapter-thread/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:braids-and-knots-chapter-thread</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-braids-and-knots-chapter-thread</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:braids-and-knots-chapter-thread">en/quantum-observable-universe/#prose:braids-and-knots-chapter-thread</a>.</p>
+<section class="fa-node-text">
+<p><strong>The thread of this chapter.</strong></p>
+<p>The chapter's problem is to turn the braiding of a quantum observable universe into a finite algebra in which closed braids, and hence knots, can be evaluated exactly. Its main results are the decomposition of the tensor tower into Hecke blocks, each detected by a knotted closure, with the knot factor as a Gram pairing over those blocks; the identification of the three-strand colour singlet as the quantum-group invariant line; and the minimality and character detection of the Borromean word.</p>
+<p><a href="../../../../../en/quantum-observable-universe/#sec:categorical-braiding-action">The braid-action section</a> fixes how the braiding acts on three coloured strands, since every later trace is taken on that space. <a href="../../../../../en/quantum-observable-universe/#sec:categorical-braiding-hecke-eigenbasis">The Hecke-eigenbasis section</a> then builds the trace machinery in dependent steps: the Markov trace and bar involution, the Coxeter combinatorics that extend them to every rank, closed-form trace values and the Borromean word, the normal form and closure theorems that make traces into link invariants, and finally the knot eigenbasis, which needs all of these. The next four sections supply the classical side that the eigenbasis is compared with: <a href="../../../../../en/quantum-observable-universe/#sec:braid-symmetric">the symmetric-group section</a> fixes knot notation and the <code class="language-math math-inline">A_2</code> type at <code class="language-math math-inline">q = 1</code>, <a href="../../../../../en/quantum-observable-universe/#sec:su2-so3">the <code class="language-math math-inline">\mathrm{SU}(2)</code> section</a> and <a href="../../../../../en/quantum-observable-universe/#sec:braid-involutions">the involutions section</a> give rotation generators and the resolvent transform, and <a href="../../../../../en/quantum-observable-universe/#sec:closed-braid-geometry">the closed-braid section</a> gives the geometry of a closure. <a href="../../../../../en/quantum-observable-universe/#sec:enveloping-algebras">The enveloping-algebra section</a> connects Hecke blocks to <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{su}(2))</code> through the <code class="language-math math-inline">q</code>-Casimir and Hoefsmit's seminormal form; that explicit form is what <a href="../../../../../en/quantum-observable-universe/#sec:colour-tower-kenyon-coxeter">the colour-tower section</a>, <a href="../../../../../en/quantum-observable-universe/#sec:lepton-meson-parallel">the lepton–meson section</a>, <a href="../../../../../en/quantum-observable-universe/#sec:amphichiral-cusp-meridian-fusion">the cusp section</a> and <a href="../../../../../en/quantum-observable-universe/#sec:habiro-bar-figure-eight-reeb">the figure-eight section</a> compute with. <a href="../../../../../en/quantum-observable-universe/#sec:arithmetic-braid-towers">The arithmetic section</a> records what the towers say over finite fields. Exercises and three sets of notes close the chapter.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/braids-and-knots-chapter-thread.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/braids-and-knots-chapter-thread.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:braids-and-knots-chapter-thread</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>The thread of this chapter</dd>
+<dt>text</dt><dd>braids-and-knots-chapter-thread.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

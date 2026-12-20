@@ -301,11 +301,11 @@
           "heading": false
         },
         {
-          "term": "fermion sector",
+          "term": "handed fields",
           "heading": false
         },
         {
-          "term": "handed fields",
+          "term": "fermion sector",
           "heading": false
         },
         {
@@ -452,11 +452,11 @@
           "heading": false
         },
         {
-          "term": "mass",
+          "term": "charged",
           "heading": false
         },
         {
-          "term": "charged",
+          "term": "mass",
           "heading": false
         },
         {
@@ -536,11 +536,11 @@
           "heading": false
         },
         {
-          "term": "majorana neutrinos",
+          "term": "neutrino masses",
           "heading": false
         },
         {
-          "term": "neutrino masses",
+          "term": "majorana neutrinos",
           "heading": false
         },
         {
@@ -611,11 +611,11 @@
           "heading": false
         },
         {
-          "term": "lett",
+          "term": "maalampi",
           "heading": false
         },
         {
-          "term": "maalampi",
+          "term": "ecker",
           "heading": false
         }
       ],
@@ -657,12 +657,12 @@
       "heading": false
     },
     {
-      "term": "lepton sector",
-      "heading": true
-    },
-    {
       "term": "parity breaking",
       "heading": false
+    },
+    {
+      "term": "lepton sector",
+      "heading": true
     },
     {
       "term": "gauge boson",

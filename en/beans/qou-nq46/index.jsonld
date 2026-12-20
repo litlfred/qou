@@ -1,0 +1,46 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nq46",
+  "dcterms:title": "N46: Polynomial growth of the fibre: the ranks of the transcribed simple objects $\\tau(V_k)$ grow at most…",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T16:30:00Z",
+  "dcterms:modified": "2026-12-11T16:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nt11/",
+    "dcterms:identifier": "qou-nt11",
+    "dcterms:title": "N-table: Fibre (N46)"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-nq12/",
+      "dcterms:identifier": "qou-nq12",
+      "dcterms:title": "N12: Sub-saturating torus-link carrier and spin-involution sector assignments of the electroweak triplet…"
+    },
+    {
+      "@id": "../qou-nq28/",
+      "dcterms:identifier": "qou-nq28",
+      "dcterms:title": "N28: Coframe soldering of the gravity summand $\\mathrm{tr}(q\\cdot R_{\\int})$ of the categorical action onto…"
+    },
+    {
+      "@id": "../qou-nq34/",
+      "dcterms:identifier": "qou-nq34",
+      "dcterms:title": "N34: The colour fundamental $W$ has a volume form in degree three, $\\Lambda^3 W \\cong \\mathbf 1$, and is…"
+    },
+    {
+      "@id": "../qou-nq47/",
+      "dcterms:identifier": "qou-nq47",
+      "dcterms:title": "N47: The nuclear length is the pion Compton length: the nearest-neighbour spacing of the close-packed…"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nq46--n46-polynomial-growth-of-the-fibre-the-ranks-of-th.md"
+  },
+  "dcterms:description": "Open question DR-1101 in the decision log (decisions/records/DR-1101.json): can named choice N46 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Fibre\"). Rests on: nothing. Changing or retiring the choice needs the owner's card."
+}

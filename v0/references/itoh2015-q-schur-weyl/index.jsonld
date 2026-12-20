@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/itoh2015-q-schur-weyl",
+  "@type": [
+    "fabio:Work",
+    "bibo:Article"
+  ],
+  "dcterms:title": "A q-analogue of derivations on the tensor algebra and the q-Schur-Weyl duality",
+  "dcterms:creator": [
+    "Itoh, Minoru"
+  ],
+  "dcterms:issued": "2015",
+  "dcterms:isPartOf": "Letters in Mathematical Physics",
+  "bibo:doi": "10.1007/s11005-015-0793-7",
+  "dcterms:identifier": "https://arxiv.org/abs/1411.4125"
+}

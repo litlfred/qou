@@ -1,0 +1,987 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-2307.13670v1",
+  "title": "arxiv-2307.13670v1",
+  "variant": "pdf",
+  "pages": 24,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": "1",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-1-introduction"
+    },
+    {
+      "level": 1,
+      "title": "Preliminaries",
+      "number": "2",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-2-preliminaries"
+    },
+    {
+      "level": 2,
+      "title": "Colored Jones polynomials of the twist knot Kp",
+      "number": "2.1",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-21-colored-jones-polynomials-of-the-twist-knot-k"
+    },
+    {
+      "level": 2,
+      "title": "Dilogarithm and Lobachevsky functions",
+      "number": "2.2",
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-22-dilogarithm-and-lobachevsky-functions"
+    },
+    {
+      "level": 2,
+      "title": "Quantum dilogrithm functions",
+      "number": "2.3",
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-23-quantum-dilogrithm-functions"
+    },
+    {
+      "level": 2,
+      "title": "Saddle point method",
+      "number": "2.4",
+      "page": 6,
+      "pageLabel": "6",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-24-saddle-point-method"
+    },
+    {
+      "level": 2,
+      "title": "Conventions and Notations",
+      "number": "2.5",
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-25-conventions-and-notations"
+    },
+    {
+      "level": 1,
+      "title": "Calculations of the potential function",
+      "number": "3",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-3-calculations-of-the-potential-function"
+    },
+    {
+      "level": 1,
+      "title": "Poisson summation formula",
+      "number": "4",
+      "page": 11,
+      "pageLabel": "11",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-4-poisson-summation-formula"
+    },
+    {
+      "level": 1,
+      "title": "Asymptotic expansion at the root of unity e2-1N+1M",
+      "number": "5",
+      "page": 13,
+      "pageLabel": "13",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-5-asymptotic-expansion-at-the-root-of-unity-e2-1"
+    },
+    {
+      "level": 1,
+      "title": "Asymptotic expansion at the root of unity e2-1N",
+      "number": "6",
+      "page": 17,
+      "pageLabel": "17",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-6-asymptotic-expansion-at-the-root-of-unity-e2-1"
+    },
+    {
+      "level": 1,
+      "title": "Related Questions",
+      "number": "7",
+      "page": 23,
+      "pageLabel": "23",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-7-related-questions"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 23,
+      "pageLabel": "23",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": "1",
+      "labelEnd": "2",
+      "words": 231,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "shengmao zhu",
+          "heading": false
+        },
+        {
+          "term": "qingtao chen",
+          "heading": false
+        },
+        {
+          "term": "colored jones",
+          "heading": false
+        },
+        {
+          "term": "twist knots",
+          "heading": false
+        },
+        {
+          "term": "asymptotic expansion",
+          "heading": false
+        },
+        {
+          "term": "jones polynomial",
+          "heading": false
+        }
+      ],
+      "extract": ", ON THE ASYMPTOTIC EXPANSIONS OF VARIOUS QUANTUM INVARIANTS II: THE COLORED JONES POLYNOMIAL OF TWIST KNOTS AT THE ROOT OF UNITY e 2π√−1 N+ 1 M AND e 2π√−1 N QINGTAO CHEN AND SHENGMAO ZHU Abstract. This is the second article in a series devoted to the study of the asymptotic expansions of various quantum invariants related to the twist knots. In this article, following the method and results in [3], we present an",
+      "extractCut": true,
+      "blocks": [
+        "library/arxiv-2307.13670v1/blocks/prose-sec-front-matter"
+      ]
+    },
+    {
+      "id": "sec-000-1-introduction",
+      "number": "1",
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 4,
+      "labelStart": "2",
+      "labelEnd": "4",
+      "words": 898,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "colored jones",
+          "heading": false
+        },
+        {
+          "term": "jones polynomial",
+          "heading": false
+        },
+        {
+          "term": "twist knot",
+          "heading": false
+        },
+        {
+          "term": "asymptotic expansion",
+          "heading": false
+        },
+        {
+          "term": "x0y",
+          "heading": false
+        },
+        {
+          "term": "e2π",
+          "heading": false
+        },
+        {
+          "term": "expansion formula",
+          "heading": false
+        },
+        {
+          "term": "kashaev-murakami-murakami",
+          "heading": false
+        }
+      ],
+      "extract": "In the first paper of this series [3], we have gotten an asymptotic expansion formula of the colored Jones polynomial for twist knot at the root of unity e 2π√−1 N+ 1 2 . The motivation of that work [3] is to study a version of volume conjecture for colored Jones polynomial proposed in [6] which states that for a hyperbolic link L in S3, we have lim N→∞ 2π N log |JN(L; e 2π√−1 N+ 1 2 )| = vol(S3 \\ L). (1.1) In the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-21-colored-jones-polynomials-of-the-twist-knot-k",
+      "number": "2.1",
+      "title": "Colored Jones polynomials of the twist knot Kp",
+      "level": 2,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": "4",
+      "labelEnd": "4",
+      "words": 245,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "colored jones",
+          "heading": true
+        },
+        {
+          "term": "twist knot",
+          "heading": true
+        },
+        {
+          "term": "kefeng liu",
+          "heading": false
+        },
+        {
+          "term": "bringing him",
+          "heading": false
+        },
+        {
+          "term": "jones polynomial",
+          "heading": false
+        },
+        {
+          "term": "discussions",
+          "heading": false
+        },
+        {
+          "term": "thank",
+          "heading": false
+        }
+      ],
+      "extract": "of unity e 2π√−1 N+ 1 M . In Section 4, we prove Proposition 4.4 which expresses the colored Jones polynomial of the twist knot JN(Kp; e 2π√−1 N+ 1 M ) as a summation of Fourier coefficients by Poisson summation formula. Section 5 is devoted to the study of the asymptotic expansion of the colored Jones polynomial JN(Kp; e 2π√−1 N+ 1 M ) of the twist knot Kp by using the results directly from [3]. In Section 6, we",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-2-preliminaries",
+      "number": "2",
+      "title": "Preliminaries",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 5,
+      "labelStart": "4",
+      "labelEnd": "5",
+      "words": 122,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "twist knot",
+          "heading": false
+        },
+        {
+          "term": "half-twists",
+          "heading": false
+        },
+        {
+          "term": "n-colored",
+          "heading": false
+        }
+      ],
+      "extract": "2.1. Colored Jones polynomials of the twist knot Kp. We consider the twist knot Kp illustrated in Figure 1, where the index 2p represents 2p crossings (half-twists). For . (2.1) Figure 1. Twist knot Kp example, K−1 = 41, K1 = 31, K2 = 52. We will use the following formula for the normalized N-colored Jones polynomial of the twist knot Kp given by K. Habiro and G. Masbaum in [7, 9] JN(Kp; q) = N−1 X k=0 k X l=0",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-22-dilogarithm-and-lobachevsky-functions",
+      "number": "2.2",
+      "title": "Dilogarithm and Lobachevsky functions",
+      "level": 2,
+      "pageStart": 5,
+      "pageEnd": 5,
+      "labelStart": "5",
+      "labelEnd": "5",
+      "words": 187,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "dilogarithm",
+          "heading": true
+        },
+        {
+          "term": "e2π",
+          "heading": false
+        },
+        {
+          "term": "dilogarithm function",
+          "heading": false
+        }
+      ],
+      "extract": "2.2. Dilogarithm and Lobachevsky functions. Let log : C \\ (−∞, 0] →C be the standard logarithm function defined by log z = log |z| + √ −1 arg z (2.4) with −π < arg z < π. The dilogarithm function Li2 : C \\ (1, ∞) →C is defined by Li2(z) = − Z z 0 log(1 −x) x dx (2.5) where the integral is along any path in C\\(1, ∞) connecting 0 and z, which is holomorphic in C \\ [1, ∞) and continuous in C \\ (1, ∞). The dilogarithm",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-23-quantum-dilogrithm-functions",
+      "number": "2.3",
+      "title": "Quantum dilogrithm functions",
+      "level": 2,
+      "pageStart": 5,
+      "pageEnd": 6,
+      "labelStart": "5",
+      "labelEnd": "6",
+      "words": 460,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "e2π",
+          "heading": false
+        },
+        {
+          "term": "ret",
+          "heading": false
+        },
+        {
+          "term": "sinh",
+          "heading": false
+        },
+        {
+          "term": "log",
+          "heading": false
+        }
+      ],
+      "extract": "2, we set ξN, 1 M = e 2π√−1 N+ 1 M . We introduce the holomorphic function φN, 1 M (t) for {t ∈C|0 < Ret < 1}, by the following integral φN, 1 M (t) = Z +∞ −∞ e(2t−1)xdx 4x sinh x sinh x N+ 1 M . (2.10) Noting that this integrand has poles at nπ√−1(n ∈Z), where, to avoid the poles at 0, we choose the following contour of the integral γ = (−∞, −1] ∪{z ∈C||z| = 1, Imz ≥0} ∪[1, ∞). (2.11) Lemma 2.1. The function φN, 1",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-24-saddle-point-method",
+      "number": "2.4",
+      "title": "Saddle point method",
+      "level": 2,
+      "pageStart": 6,
+      "pageEnd": 7,
+      "labelStart": "6",
+      "labelEnd": "7",
+      "words": 321,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "enψ",
+          "heading": false
+        },
+        {
+          "term": "dz1dz",
+          "heading": false
+        },
+        {
+          "term": "embeded",
+          "heading": false
+        },
+        {
+          "term": "bijkzizjzk",
+          "heading": false
+        },
+        {
+          "term": "cijklzizjzkzl",
+          "heading": false
+        }
+      ],
+      "extract": "as shown in [13]. Proposition 2.4 ([13], Proposition 3.1). Let A be a non-singular symmetric complex 2×2 matrix, and let Ψ(z1, z2) and r(z1, z2) be holomorphic functions of the forms, Ψ(z1, z2) = zTAz + r(z1, z2), (2.19) r(z1, z2) = X i,j,k bijkzizjzk + X i,j,k,l cijklzizjzkzl + · · · ON THE ASYMPTOTIC EXPANSIONS II 7 defined in a neighborhood of 0 ∈C. The restriction of the domain {(z1, z2) ∈C2|ReΨ(z1, z2) < 0}",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-25-conventions-and-notations",
+      "number": "2.5",
+      "title": "Conventions and Notations",
+      "level": 2,
+      "pageStart": 7,
+      "pageEnd": 8,
+      "labelStart": "7",
+      "labelEnd": "8",
+      "words": 184,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "xdx sinh",
+          "heading": false
+        },
+        {
+          "term": "ˆhn",
+          "heading": false
+        },
+        {
+          "term": "qingtao",
+          "heading": false
+        }
+      ],
+      "extract": "and comparing to [3]. The roots of unity: ξN, 1 M = e 2π√−1 N+ 1 M ( so ξN, 1 2 is equal to the notation ξN used in [3]); ξN,0 = e 2π√−1 N . The Faddeev functions: φN, 1 M (t) R +∞ −∞ e(2t−1)xdx 4x sinh x sinh x N+ 1 M ( so φN, 1 2 (t) is equal to the notation φN(t) used in [3]); φN,0(t) = R +∞ −∞ e(2t−1)xdx 4x sinh x sinh x N . The Potential functions: VN 1 M (p, t, s) is given by formula (3.13) ( so VN, 1 2 (p, t,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-3-calculations-of-the-potential-function",
+      "number": "3",
+      "title": "Calculations of the potential function",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 11,
+      "labelStart": "8",
+      "labelEnd": "11",
+      "words": 1297,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "potential function",
+          "heading": true
+        },
+        {
+          "term": "e2π",
+          "heading": false
+        },
+        {
+          "term": "sin",
+          "heading": false
+        },
+        {
+          "term": "colored jones",
+          "heading": false
+        },
+        {
+          "term": "asymptotic expansions",
+          "heading": false
+        },
+        {
+          "term": "calculations",
+          "heading": true
+        }
+      ],
+      "extract": "This section is devoted to the calculations of the potential function for the colored Jones polynomial JN(Kp; q) at the root of unity ξN, 1 M = e 2π√−1 N+ 1 M . We introduce the following q-Pochhammer symbol (q)n = n Y i=1 (1 −qi). (3.1) then we have {n}! = (−1)nq −n(n+1) 4 (q)n. (3.2) From formula (2.2), we obtain JN(Kp; q) = N−1 X k=0 k X l=0 (−1)k+lqpl(l+1)+ l(l−1) 2 −Nk+ k(k+1) 2 +k (3.3) · (1 −q2l+1) (1 −qN)",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-4-poisson-summation-formula",
+      "number": "4",
+      "title": "Poisson summation formula",
+      "level": 1,
+      "pageStart": 11,
+      "pageEnd": 13,
+      "labelStart": "11",
+      "labelEnd": "13",
+      "words": 1121,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "poisson summation",
+          "heading": true
+        },
+        {
+          "term": "summation formula",
+          "heading": true
+        },
+        {
+          "term": "ˆhn",
+          "heading": false
+        },
+        {
+          "term": "big cancellation",
+          "heading": false
+        },
+        {
+          "term": "summation level",
+          "heading": false
+        },
+        {
+          "term": "e2π",
+          "heading": false
+        },
+        {
+          "term": "colored jones",
+          "heading": false
+        },
+        {
+          "term": "jones polynomial",
+          "heading": false
+        }
+      ],
+      "extract": "4. Poisson summation formula In this section, with the help of Poisson summation formula, we write the formula (3.11) as a sum of integrals. First, according to formulas (2.2) and (3.11), we have gN, 1 M (k, l) = (−1)lq k(k+3) 4 +pl(l+1){2l + 1} {N} {k}!{N + k}! {k + l + 1}!{k −l}!{N −k −1}!|q=ξN,M. (4.1) By Lemmas 2.1, 2.2, 2.3 and formula (2.9), we obtain log |{n}!| = −(N + 1 M )Λ \u0012 n + 1 2 N + 1 M \u0013 + O(log(N + 1",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-5-asymptotic-expansion-at-the-root-of-unity-e2-1",
+      "number": "5",
+      "title": "Asymptotic expansion at the root of unity e2-1N+1M",
+      "level": 1,
+      "pageStart": 13,
+      "pageEnd": 17,
+      "labelStart": "13",
+      "labelEnd": "17",
+      "words": 1237,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "e2π",
+          "heading": false
+        },
+        {
+          "term": "shengmao zhu",
+          "heading": false
+        },
+        {
+          "term": "qingtao chen",
+          "heading": false
+        },
+        {
+          "term": "x0y",
+          "heading": false
+        },
+        {
+          "term": "log",
+          "heading": false
+        },
+        {
+          "term": "asymptotic expansions",
+          "heading": false
+        },
+        {
+          "term": "critical point",
+          "heading": false
+        },
+        {
+          "term": "sin",
+          "heading": false
+        }
+      ],
+      "extract": "2π√−1 N+ 1 M The goal of this section is to estimate each Fourier coefficients ˆhN(m, n) appearing in Proposition 4.4. 14 QINGTAO CHEN AND SHENGMAO ZHU Recall that VN, 1 M (p, t, s) (5.1) = π √ −1 \u0012 (2p + 1)s2 −(2p + 3)s + \u0012 2 N + 1 M −2 \u0013 t −6p + 4 + 12 M2 12(N + 1 M )2 \u0013 + 1 N + 1 M φN, 1 M \u0012 t + s + 1 2 N + 1 M −1 \u0013 + 1 N + 1 M φN, 1 M \u0012 t −s + 1 2 N + 1 M \u0013 − 1 N + 1 M φN, 1 M (t) − 1 N + 1 M φN, 1 M \u0012 t − 1 M N",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-6-asymptotic-expansion-at-the-root-of-unity-e2-1",
+      "number": "6",
+      "title": "Asymptotic expansion at the root of unity e2-1N",
+      "level": 1,
+      "pageStart": 17,
+      "pageEnd": 23,
+      "labelStart": "17",
+      "labelEnd": "23",
+      "words": 1902,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "dtds",
+          "heading": false
+        },
+        {
+          "term": "ˆhn",
+          "heading": false
+        },
+        {
+          "term": "shengmao zhu",
+          "heading": false
+        },
+        {
+          "term": "qingtao chen",
+          "heading": false
+        },
+        {
+          "term": "sin",
+          "heading": false
+        },
+        {
+          "term": "asymptotic expansions",
+          "heading": false
+        },
+        {
+          "term": "colored jones",
+          "heading": false
+        },
+        {
+          "term": "unity",
+          "heading": true
+        }
+      ],
+      "extract": "2π√−1 N According to Proposition 4.4, we can write the colored Jones polynomial JN(Kp; ξN, 1 M ) of the twist knot Kp at the root of unity ξN, 1 M as the summation of two parts JN(Kp; ξN, 1 M ) = X (m,n)∈Z2 ˆhN, 1 M (m, n) + RN, 1 M , (6.1) where RN, 1 M = X (k,l)∈Z2 ( k+ 1 2 N+ 1 M , l+ 1 2 N+ 1 M )∈D\\D′ 0 gN, 1 M (k, l). (6.2) Lemma 6.1. There exists a constant C1 independent of M, such that |RN, 1 M |",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-7-related-questions",
+      "number": "7",
+      "title": "Related Questions",
+      "level": 1,
+      "pageStart": 23,
+      "pageEnd": 23,
+      "labelStart": "23",
+      "labelEnd": "23",
+      "words": 193,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "twist knot",
+          "heading": false
+        },
+        {
+          "term": "volume conjecture",
+          "heading": false
+        },
+        {
+          "term": "asymptotic expansion",
+          "heading": false
+        },
+        {
+          "term": "questions",
+          "heading": true
+        }
+      ],
+      "extract": "In this final section, we give two related questions which deserve to be studied further. 1. The first natural question is to study the asymptotic expansion formula for the colored Jones polynomial of the double twist knot Kp,s at the different roots of unity. 2. It is also interesting to study the asymptotic expansion for the Reshetikhin-Turaev invariants of the closed hyperbolic 3-manifolds obtained by p q-surgery",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 23,
+      "pageEnd": 24,
+      "labelStart": "23",
+      "labelEnd": "24",
+      "words": 434,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "abu dhabi",
+          "heading": false
+        },
+        {
+          "term": "turaev-viro invariants",
+          "heading": false
+        },
+        {
+          "term": "quantum topol",
+          "heading": false
+        },
+        {
+          "term": "email address",
+          "heading": false
+        },
+        {
+          "term": "asymptotic expansion",
+          "heading": false
+        },
+        {
+          "term": "figure-eight knot",
+          "heading": false
+        },
+        {
+          "term": "kashaev invariant",
+          "heading": false
+        },
+        {
+          "term": "twist knot",
+          "heading": false
+        }
+      ],
+      "extract": "[1] Q. Chen and J. Murakami, Asymptotics of quantum 6j symbols, J. Differential Geom. 123 (1) 1-20, 1 January 2023. arxiv: 1706.04887. [2] Q. Chen and T. Yang, Volume conjectures for the Reshetikhin-Turaev and the Turaev-Viro invariants, Quantum Topol. 9 (2018), 419–460. [3] Q. Chen and S. Zhu, On the asymptotic expansion of various quantum invariants I: the colored Jones polynomial of twist knots at the root of",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "tocAlignment": {
+      "listed_not_found": {
+        "count": 0,
+        "items": []
+      },
+      "found_not_listed": {
+        "count": 0,
+        "items": []
+      },
+      "page_mismatch": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "shengmao zhu",
+      "heading": false
+    },
+    {
+      "term": "qingtao chen",
+      "heading": false
+    },
+    {
+      "term": "colored jones",
+      "heading": true
+    },
+    {
+      "term": "twist knot",
+      "heading": true
+    },
+    {
+      "term": "e2π",
+      "heading": false
+    },
+    {
+      "term": "asymptotic expansion",
+      "heading": true
+    },
+    {
+      "term": "jones polynomial",
+      "heading": false
+    },
+    {
+      "term": "expansion formula",
+      "heading": false
+    },
+    {
+      "term": "n-th colored",
+      "heading": false
+    },
+    {
+      "term": "ˆhn",
+      "heading": false
+    },
+    {
+      "term": "summation formula",
+      "heading": true
+    },
+    {
+      "term": "figure-eight knot",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 17,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 18,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 19,
+      "label": "19",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 20,
+      "label": "20",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 21,
+      "label": "21",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 22,
+      "label": "22",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 23,
+      "label": "23",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 24,
+      "label": "24",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "Twist knot Kp example, K−1 = 41, K1 = 31, K2 = 52",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 13,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 14,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p23); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 14 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-2307.13670v1"
+  }
+}

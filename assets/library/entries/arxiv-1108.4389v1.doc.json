@@ -866,11 +866,11 @@
           "heading": false
         },
         {
-          "term": "four-dimensional gauge",
+          "term": "electric-magnetic duality",
           "heading": false
         },
         {
-          "term": "electric-magnetic duality",
+          "term": "four-dimensional gauge",
           "heading": false
         },
         {
@@ -1026,11 +1026,11 @@
           "heading": false
         },
         {
-          "term": "xyz model",
+          "term": "multiplet phi",
           "heading": false
         },
         {
-          "term": "multiplet phi",
+          "term": "xyz model",
           "heading": false
         }
       ],
@@ -1226,19 +1226,19 @@
           "heading": false
         },
         {
-          "term": "electric-magnetic charges",
-          "heading": false
-        },
-        {
           "term": "four-dimensional theory",
           "heading": false
         },
         {
-          "term": "abelian gauge",
+          "term": "electric-magnetic charges",
           "heading": false
         },
         {
           "term": "geodesic boundary",
+          "heading": false
+        },
+        {
+          "term": "abelian gauge",
           "heading": false
         },
         {

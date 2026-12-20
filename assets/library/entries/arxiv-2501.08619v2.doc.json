@@ -375,11 +375,11 @@
           "heading": false
         },
         {
-          "term": "quark contributions",
+          "term": "flavour combinations",
           "heading": false
         },
         {
-          "term": "flavour combinations",
+          "term": "quark contributions",
           "heading": false
         },
         {
@@ -467,11 +467,11 @@
           "heading": false
         },
         {
-          "term": "gev",
+          "term": "feynman-hellmann",
           "heading": false
         },
         {
-          "term": "feynman-hellmann",
+          "term": "gev",
           "heading": false
         }
       ],
@@ -511,15 +511,15 @@
           "heading": false
         },
         {
-          "term": "compton amplitude",
-          "heading": false
-        },
-        {
           "term": "apµ",
           "heading": false
         },
         {
-          "term": "bare quark",
+          "term": "compton amplitude",
+          "heading": false
+        },
+        {
+          "term": "lattice calculations",
           "heading": false
         }
       ],
@@ -863,7 +863,7 @@
           "heading": false
         },
         {
-          "term": "hep-lat",
+          "term": "stüben",
           "heading": false
         },
         {
@@ -871,11 +871,11 @@
           "heading": false
         },
         {
-          "term": "stüben",
+          "term": "horsley",
           "heading": false
         },
         {
-          "term": "horsley",
+          "term": "hep-lat",
           "heading": false
         },
         {

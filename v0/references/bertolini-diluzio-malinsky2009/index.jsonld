@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/bertolini-diluzio-malinsky2009",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Intermediate mass scales in the non-supersymmetric SO(10) grand unification: a reappraisal",
+  "dcterms:creator": [
+    "Bertolini, Stefano",
+    "Di Luzio, Luca",
+    "Malinský, Michal"
+  ],
+  "dcterms:issued": "2009",
+  "dcterms:isPartOf": "Physical Review D",
+  "bibo:volume": "80",
+  "bibo:pages": "015013",
+  "bibo:doi": "10.1103/PhysRevD.80.015013",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.80.015013"
+}

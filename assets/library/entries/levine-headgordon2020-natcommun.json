@@ -1,0 +1,348 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "levine-headgordon2020-natcommun",
+  "blocks": [
+    {
+      "id": "library/levine-headgordon2020-natcommun/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Clarifying the quantum mechanical origin of the covalent chemical bond",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-000-clarifying-the-quantum-mechanical-origin-of-the.md",
+      "narrative": null,
+      "content": "covalent chemical bond\nDaniel S. Levine1 & Martin Head-Gordon\n1,2✉\nLowering of the electron kinetic energy (KE) upon initial encounter of radical fragments has\nlong been cited as the primary origin of the covalent chemical bond based on Ruedenberg’s\npioneering analysis of Hþ\n2 and H2 and presumed generalization to other bonds. This work\nreports KE changes during the initial encounter corresponding to bond formation for a range\nof different bonds; the results demand a re-evaluation of the role of the KE. Bonds between\nheavier elements, such as H3C–CH3, F–F, H3C–OH, H3C–SiH3, and F–SiF3 behave i",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/levine-headgordon2020-natcommun/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "ARTICLE",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/levine-headgordon2020-natcommun/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Results",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/sec-001-results.md",
+      "narrative": null,
+      "content": "versal to other covalent bonds deserves scrutiny by alternative\napproaches.\nHere we use a stepwise variational energy decomposition\nanalysis (EDA) based on absolutely localized molecular orbitals\n(ALMOs)17–19 to show that the generalization is, in fact, not\nuniversally true in all paradigms. This EDA was designed not\nwith the purpose of separating KE and V but partitioning the\ntotal interaction energy, ΔEINT, into well-deﬁned components\nalong the bond-forming path. As all intermediate states in this\nscheme used to compute energies are valid, spin-pure wave-\nfunctions, subsequent to the EDA’s d",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/levine-headgordon2020-natcommun/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Defining the ALMO-EDA for covalent bonds",
+      "pageStart": 2,
+      "pageEnd": 3,
+      "target": "../sections/sec-002-defining-the-almo-eda-for-covalent-bonds.md",
+      "narrative": null,
+      "content": "tions in ALMO-EDA (after assembling fragments into a singlet\nsystem) are mean-ﬁeld for all electrons except for two orbitals\n(e.g., initially one from each fragment) which may engage in\nsingle bond formation. The ﬁnal wavefunction, ΨFinal, is an\nunconstrained complete active-space SCF [CAS(2,2)] wavefunc-\ntion)\n(also\nknown\nas\n1-pair\nperfect\npairing,\nand\ntwo-\nconﬁgurational SCF)17. The ALMO-EDA may also be carried\nout using a density functional theory (DFT) formalism,19 but\nwe report wavefunction results because the KE in ab initio\ntheory is rigorously deﬁned and does not rely on an approximate",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/levine-headgordon2020-natcommun/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Analysis of kinetic energy during bond formation",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/sec-003-analysis-of-kinetic-energy-during-bond-formation.md",
+      "narrative": null,
+      "content": "changes for each step of bond formation deﬁned, let us specify\nhow to test the role of kinetic energy changes in this process. KE\nchanges can be deﬁned for each term of (1): speciﬁcally ΔTPrep =\nTPrep −TFrag, ΔTCov = TCov −TPrep, and so on. We consider\nΔTCov, which involves use of the identical set of orbitals in the\nprepared fragments and the covalently coupled system to be the\nbest test of whether KE lowering accompanies the covalent step of\nbond formation or not. These numbers are reported below.\nHowever, one can imagine alternative deﬁnitions, as discussed in\nSupplementary Note 3 of the Su",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/levine-headgordon2020-natcommun/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Kinetic energy in first-row hydrides",
+      "pageStart": 3,
+      "pageEnd": 5,
+      "target": "../sections/sec-004-kinetic-energy-in-first-row-hydrides.md",
+      "narrative": null,
+      "content": "evidence for this hypothesis we consider the valence isoelectronic\nseries H2, LiH, and BeH+ (see Table 1). We have posited that the\nARTICLE\n50\n25\n0\n0.5\n1\n1.5\nH2\n+\n2\n2.5\n0.5\n1\n1.5\n2\n2.5\nECov\nECon\nEPCT\nECov\nECon\nEPCT\n–25\nEnergy (kcal/mol)\nBond length (Å)\nBond length (Å)\n–50\n–75\n25\n0\n–25\nEnergy (kcal/mol)\n–50\n–75\n–100\n105\n70\n35\n0.5\n1\n1.5\nH2\n+\n2\n2.5\nΔTCov\nΔTCon\nΔTPCT\n–35\n0\nEnergy (kcal/mol)\nBond length (Å)\n–70\n–105\n105\n70\n35\n0.5\n1\n1.5\nH2\nH2\n2\n2.5\nΔTCov\nΔTCon\nΔTPCT\n–35\n0\nEnergy (kcal/mol)\nBond length (Å)\n–70\n–105\na\nc\nd\nb\nFig. 1 Energy and kinetic energy changes for 1 and 2 e– H–H bonds. a Energy de",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/levine-headgordon2020-natcommun/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Kinetic analysis of bonds at equilibrium",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/sec-005-kinetic-analysis-of-bonds-at-equilibrium.md",
+      "narrative": null,
+      "content": "of a variety of single bond dissociation curves (HF, F2, Liþ\n2 , Li2,\nSupplementary Figs. 3–10 in the Supplementary Information)\nand equilibrium positions (H3C–SiH3, H3C–OH, F–SiF3, Sup-\nplementary Table 1 in the Supplementary Information) leads to\nthe conclusion that, while single bonds between hydrogen and\nother atoms or groups lead to large reductions in KE when the\ngroups are brought together without altering the orbitals, heavier\ngroups typically show increases in KE due to the overlap of core\nelectrons. These KE changes are uncorrelated with the total\nenergy stabilization. These data ind",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/levine-headgordon2020-natcommun/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Discussion",
+      "pageStart": 5,
+      "pageEnd": 6,
+      "target": "../sections/sec-006-discussion.md",
+      "narrative": null,
+      "content": "Our results and conclusions may appear controversial in light of\nthe literature discussed so far; therefore some additional com-\nments that connect our work to other existing literature may be\nhelpful. Analysis of electron density deformations from the pro-\nmolecule (superposed atomic densities) to the molecule, going\nback decades26,27, shows that orbital contraction is signiﬁcant for\nH2 and for HA diatomics but is not signiﬁcant in AB diatomics.\nMoreover, these authors discuss that the kinetic energy expla-\nnation of the covalent bond as described by Ruedenberg would be\ninsufﬁcient to explain",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/levine-headgordon2020-natcommun/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Methods",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/sec-007-methods.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/levine-headgordon2020-natcommun/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Computational details",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/sec-008-computational-details.md",
+      "narrative": null,
+      "content": "version of the Q-Chem program48. The aug-cc-pCVTZ basis set was used for all\nEDA and KE calculations. The geometries used for dissociation curves were those\nobtained from a constrained HF optimization with the aug-cc-pVTZ basis set.\nEquilibrium geometries were also obtained from HF/aug-cc-pVTZ calculations.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/levine-headgordon2020-natcommun/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Description of ALMO-EDA method",
+      "pageStart": 6,
+      "pageEnd": 7,
+      "target": "../sections/sec-009-description-of-almo-eda-method.md",
+      "narrative": null,
+      "content": "used in this work. The method is based on the ALMO-EDA for bonded\ninteractions17,19.\nStep 1: The two halves of the bond are computed as isolated restricted open-\nshell systems at the geometry that they will adopt in the bonded system. The energy\ndifference (due to geometric distortion) between the inﬁnite separation geometry\nfragments and the geometry they adopt in the complex is termed ΔEGEOM. In the\ncase of 1-electron bonds, one half of the bond is treated as a radical and the other as\na cation (in whichever conﬁguration is lower in energy, all cases studied here are\nsymmetrical).\nThere is a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/levine-headgordon2020-natcommun/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Data availability",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/sec-010-data-availability.md",
+      "narrative": null,
+      "content": "The authors declare that all data supporting the ﬁndings of this study are available within\nthe paper and its Supplementary Information ﬁles.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/levine-headgordon2020-natcommun/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Code availability",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/sec-011-code-availability.md",
+      "narrative": null,
+      "content": "All calculations in this work were carried out with a development version of the Q-Chem\n5.2 software package. All systems utilized code now available to general users and\ndescribed in the user manual.\nReceived: 17 May 2020; Accepted: 28 August 2020;",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/levine-headgordon2020-natcommun/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 7,
+      "pageEnd": 8,
+      "target": "../sections/sec-012-references.md",
+      "narrative": null,
+      "content": "1.\nSlater, J. C. The virial and molecular structure. J. Chem. Phys. 1, 687–691\n(1933).\n2.\nFeynman, R. P. Forces in molecules. Phys. Rev. 56, 340–343 (1939).\n3.\nCoulson, C. A. Valence, 2nd edn (Oxford University Press, 1963).\n4.\nHellman, H. Rolle der kinetischen Elektronenenergie für die\nZwischenatomaren Kräfte. Z. Phys. 180–190 (1933).\n5.\nRuedenberg, K. The physical nature of the chemical bond. Rev. Mod. Phys. 34,\n326–376 (1962).\n6.\nBacskay, G. B. & Nordholm, S. Covalent bonding: the fundamental role of the\nkinetic energy. J. Phys. Chem. A 117, 7946–7958 (2013).\n7.\nGoddard III, W. A. & Wilson,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/levine-headgordon2020-natcommun/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Acknowledgements",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-013-acknowledgements.md",
+      "narrative": null,
+      "content": "This work was supported by grant CHE-1955643 from the U.S. National Science\nFoundation.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/levine-headgordon2020-natcommun/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Author contributions",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-014-author-contributions.md",
+      "narrative": null,
+      "content": "D.S.L. wrote the code, performed calculations and analysis, and co-wrote the paper. M.H.\nG. designed the research, performed analysis, and co-wrote the paper.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/levine-headgordon2020-natcommun/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Competing interests",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-015-competing-interests.md",
+      "narrative": null,
+      "content": "The authors declare the following competing interests: M.H.G. is a part-owner of\nQ-Chem Inc. whose software was used to perform this research; D.S.L. declares no\ncompeting interests.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/levine-headgordon2020-natcommun/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Additional information",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-016-additional-information.md",
+      "narrative": null,
+      "content": "Supplementary information is available for this paper at https://doi.org/10.1038/s41467-\n020-18670-8.\nCorrespondence and requests for materials should be addressed to M.H.-G.\nPeer review information Nature Communications thanks the anonymous reviewers for\ntheir contribution to the peer review of this work. Peer review reports are available.\nReprints and permission information is available at http://www.nature.com/reprints\nPublisher’s note Springer Nature remains neutral with regard to jurisdictional claims in\npublished maps and institutional afﬁliations.\nOpen Access This article is licensed un",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

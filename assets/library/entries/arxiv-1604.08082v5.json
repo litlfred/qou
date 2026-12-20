@@ -1,0 +1,2392 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1604.08082v5",
+  "blocks": [
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 6,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "JLAB-PHY-16-2199\nSLAC–PUB–16448\nThe QCD Running Coupling\nAlexandre Deur\nThomas Jeﬀerson National Accelerator Facility, Newport News, VA 23606, USA\nStanley J. Brodsky\nSLAC National Accelerator Laboratory, Stanford University, Stanford, CA 94309, USA\nGuy F. de T´eramond\nUniversidad de Costa Rica, San Jos´e, Costa Rica\nMay 5, 2023\ndeurpam@jlab.org,\nsjbth@slac.stanford.edu,\ngdt@asterix.crnet.cr,\n(Invited review article to be published in Progress in Particle and Nuclear Physics)\narXiv:1604.08082v5  [hep-ph]  4 May 2023\nAbstract\nWe review the present theoretical and empirical knowledge for αs, the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Preamble",
+      "pageStart": 6,
+      "pageEnd": 9,
+      "target": "../sections/sec-000-1-preamble.md",
+      "narrative": null,
+      "content": "We review the status of the coupling αs(Q2), the function which sets the strength of\nthe interactions involving quarks and gluons in quantum chromodynamics (QCD), the\nfundamental gauge theory of the strong interactions, as a function of the momentum\ntransfer Q.\nIt is necessary to understand the behavior and magnitude of the QCD\ncoupling over the complete Q2 range in order to describe hadronic interactions at both\nlong and short distances. At high Q2 (short distances) precise knowledge of αs(Q2) is\nneeded to match the growing accuracy of hadron scattering experiments as well as to test\nhigh-ene",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Phenomenological overview: QCD and the behavior of s",
+      "pageStart": 9,
+      "pageEnd": 16,
+      "target": "../sections/sec-001-2-phenomenological-overview-qcd-and-the-behavior.md",
+      "narrative": null,
+      "content": "and the behavior of αs\nIn this chapter, we will present an introduction to the behavior of αs(Q2) from the\nsoft to the hard domain. A reader already familiar with this topic can skip this chapter;\nits purpose is to initiate the curious reader into the subject.\nIn Abelian quantum electrodynamics (QED), the running coupling\nα =\nα(0)\n1 −Π(Q2)\nmodiﬁes the bare coupling α = e2\n4π appearing in the QED Lagrangian by incorporating\nthe renormalization of the photon propagator with virtuality q2 = −Q2. It sums all\nvacuum polarization insertions Π(Q2) starting with the familiar Serber–Uehling con-\ntribut",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The strong coupling s in the perturbative domain",
+      "pageStart": 16,
+      "pageEnd": 17,
+      "target": "../sections/sec-002-3-the-strong-coupling-s-in-the-perturbative-doma.md",
+      "narrative": null,
+      "content": "perturbative domain\nIn this chapter, we give a more formal discussion of the strong coupling αs in the\nperturbative domain. Although the content of this chapter is well explained in textbooks\nand reviews, we will give a brief review in order to deﬁne notations as well as to set the\nbasis for a proper understanding of the behavior of αs in the IR domain, which we\npostpone until chapter 4.\nWe ﬁrst recall the equations ruling the behavior of αs in the perturbative domain.\nThen we discuss various techniques which can be used to optimize the perturbative\nseries in order to improve pQCD’s predictive",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Purpose of the running coupling",
+      "pageStart": 17,
+      "pageEnd": 18,
+      "target": "../sections/sec-003-31-purpose-of-the-running-coupling.md",
+      "narrative": null,
+      "content": "Purpose of the running coupling\nWe shall assume that quark masses can be neglected at the typical scale Q2, the\nvalue characterizing a given reaction. The QCD Lagrangian density then contains no\nmass or energy scale and is classically conformally invariant:\nL = iψγµDµψ −1\n4Ga\nµνGµν\na ,\n(3.1)\nwhere ψ is the quark ﬁeld, Ga\nµν the gluon ﬁeld strength and a the color index. The gluon\nﬁeld strength is given by Ga\nµν ≡∂µAa\nν −∂νAa\nµ + gf abcAb\nµAc\nν, with Aa\nµ the gluon ﬁeld,\nf abc the SU(3) structure constant and g the dimensionless coupling constant. The bare\ncoupling is αs = g2/4π. Although there",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The evolution of s in perturbative QCD",
+      "pageStart": 18,
+      "pageEnd": 23,
+      "target": "../sections/sec-004-32-the-evolution-of-s-in-perturbative-qcd.md",
+      "narrative": null,
+      "content": "The scale dependence of the strong coupling is controlled by the β−function which\ncan be expressed in the UV as a perturbative series:\nQ2 ∂\n∂Q2\nαs\n4π\n= β (αs) = −\n\u0000 αs\n4π\n\u00012 P\nn=0\n\u0000 αs\n4π\n\u0001n\nβn.\n(3.6)\nThe values of the ﬁrst terms of the β-series are [15]:\nβ0 = 11 −2\n3nf,\n(3.7)\n18\nand [16, 17]\nβ1 = 102 −38\n3 nf,\n(3.8)\nwith nf the number of quark ﬂavors active at the scale Q2.\nThese terms are RS-\nindependent (as long as quark masses are neglected, see Section 3.3) because of the\nUV renormalizability of QCD –only the ﬁrst two loops are dominated by small distance\nprocesses: the 1 and 2-loops inte",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Quark thresholds",
+      "pageStart": 23,
+      "pageEnd": 24,
+      "target": "../sections/sec-005-33-quark-thresholds.md",
+      "narrative": null,
+      "content": "Quark thresholds\nQ2 (GeV2)\nαs(Q2) (1 loop)\n0\n0.1\n0.2\n0.3\n0.4\n0.5\n0.6\n0.7\n10\n-1\n1\n10\n10\n2\n10\n3\n10\n4\nFigure 3.2:\nThe running coupling αs(Q2) at order β0 for a constant nf = 5 (blue line), with\nΛnf=5 chosen so that it matches the experimental coupling value at Q2 = M2\nZ (shown by the\narrow). The eﬀect of quarks becoming active is shown by the black line. The red line corrects\nfor it by threshold matching. We adjusted Λnf=2 to match the data at Q2 = M2\nZ.\nQuark masses create additional higher order perturbation terms that have, for light\nquarks, a small inﬂuence. However, they do indirectly and im",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Computation of the pQCD effective coupling",
+      "pageStart": 24,
+      "pageEnd": 27,
+      "target": "../sections/sec-006-34-computation-of-the-pqcd-effective-coupling.md",
+      "narrative": null,
+      "content": "Computation of the pQCD eﬀective coupling\nIn this section, we illustrate how the coeﬃcients βi of the perturbative β-series are\ncalculated by giving the steps leading to the expression of αs to lowest order and thus\nof β0. This allows us to understand the physical origin of the processes contributing to\nthe running of the coupling in the UV domain. The MS scheme is used and we neglect\nquark masses.\nd\nb\na\nc\nFigure 3.3:\nPanel (a): leading order (Born) contribution to quark–quark scattering. Panels\n(b), (c) and (d): quark, gluon and ghost loop corrections to the gluon propagator, respectively.\nAs",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Renormalization group",
+      "pageStart": 27,
+      "pageEnd": 28,
+      "target": "../sections/sec-007-35-renormalization-group.md",
+      "narrative": null,
+      "content": "Renormalization group\nIn this paragraph, the renormalization group (RG) approach is discussed. It provides\na more formal view of the mechanism inducing the running of αs. This more formal\nderivation of αs(Q2) is useful to understand how it is deﬁned in some of the lattice and\nSchwinger–Dyson studies in the IR, see Sections 4.4 and 4.5.\nTo regulate divergences, renormalization factors Zi(Q2) are introduced to deﬁne\nrenormalized ﬁelds:\nAa,µ = Z1/2\n3\n(Q2)AR\na,µ(Q2),\nψ = Z1/2\n2\n(Q2)ψR(Q2),\nCa = eZ1/2\n3\n(Q2)CR\na (Q2),\n(3.36)\nwhere the superscript R indicates the now scale-dependent renormalized ﬁel",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Landau pole and the QCD parameter",
+      "pageStart": 28,
+      "pageEnd": 29,
+      "target": "../sections/sec-008-36-the-landau-pole-and-the-qcd-parameter.md",
+      "narrative": null,
+      "content": "The Landau pole and the QCD parameter Λ\nThe Landau pole is the point where the perturbative expression of αs, Eq. (3.24),\ndiverges.\nIt occurs at the value of the scale parameter Λ.\nAs we shall discuss, the\ndivergence of the perturbative prediction for the running coupling does not usually\nappear in a nonperturbative approach such as AdS/QCD.\nThe value of Λ in pQCD depends on the RS, on the order of the β-series, βi, on the\nnumber of ﬂavors nf, and on the approximation chosen to solve Eq. (3.6) at orders higher\nthan β1. At order β0, the Landau singularity is a simple pole whereas at higher orde",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/ex-sec-009-01",
+      "types": [
+        "folio-assistant-core:Example",
+        "doco:Section"
+      ],
+      "kind": "example",
+      "title": "",
+      "pageStart": 29,
+      "pageEnd": 29,
+      "target": "ex-sec-009-01.md",
+      "narrative": null,
+      "content": "s of approximate values of Λ in diﬀerent renormalization schemes or",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Improvement of the perturbative series",
+      "pageStart": 29,
+      "pageEnd": 29,
+      "target": "../sections/sec-009-37-improvement-of-the-perturbative-series.md",
+      "narrative": null,
+      "content": "Improvement of the perturbative series\nNaively, one may think that at leading order, the smaller the value of Λ; i.e., the\nsmaller the momentum scale at which the Landau pole divergence occurs, the slower the\nincrease of αs(Q2) as Q2 decreases. This would imply that for expansions at moderate\nmomentum scale, renormalization schemes with small Λ are preferable. Approximate\nvalues of Λ in diﬀerent schemes are given in Table 3.1. However, such a simple criterium\nis foiled by the renormalon growth of the coeﬃcients of the perturbative series. Diﬀerent\ngrowths in diﬀerent renormalization schemes ma",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Effective charges and commensurate scale relations",
+      "pageStart": 29,
+      "pageEnd": 32,
+      "target": "../sections/sec-010-371-effective-charges-and-commensurate-scale-rel.md",
+      "narrative": null,
+      "content": "Eﬀective charges and commensurate scale relations\nIt was proposed by Grunberg that the QCD coupling can be deﬁned directly from any\nexperimental observable [4] which is predictable in pQCD. In such a case, the coupling\nis called an “eﬀective charge”. The terminology “eﬀective charges” is sometimes used\nwith diﬀerent deﬁnitions. We will use it here in the sense deﬁned by Grunberg.\nThe deﬁnition of the coupling from an observable obeys the RG Eq. (3.6) and has\nimportant advantages: an eﬀective charge is RS-independent, free of divergences and\n29\nanalytic when crossing quark thresholds; it improv",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Brodsky, Lepage and Mackenzie procedure and its extensions",
+      "pageStart": 32,
+      "pageEnd": 34,
+      "target": "../sections/sec-011-372-the-brodsky-lepage-and-mackenzie-procedure-a.md",
+      "narrative": null,
+      "content": "The Brodsky, Lepage and Mackenzie procedure and its\nextensions\nThe Brodsky, Lepage and Mackenzie (BLM) procedure [53] is a widely used method\nto optimize the perturbative series by setting the renormalization scales of the running\ncoupling αn\ns (Q∗\nn) at each order n to absorb all β terms. The coeﬃcients of the pQCD\nseries then matches the corresponding “conformal” series with β = 0. The resulting\npredictions are then RS-invariant.\n32\n1\n2\n2\nQ  (GeV  )\n10\n10\n2\ns\nα (Q )2\n0.2\n0.4\n0.6\n0\n0.8\n1\nFigure 3.4:\nThe strong coupling αs(Q2) expressed in diﬀerent renormalization schemes (black:\nMS-scheme, re",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Principle of maximum conformality",
+      "pageStart": 34,
+      "pageEnd": 36,
+      "target": "../sections/sec-012-373-principle-of-maximum-conformality.md",
+      "narrative": null,
+      "content": "The BLM procedure and its extensions are physically motivated, minimizing the\nunphysical RS-dependence of the series. This is achieved by shifting the scale µ so that\nat all orders of Eq. (3.5), the RS-dependence of αs cancels the RS-dependence of rn.\nOther procedures have been developed in which the physical basis is the non-relativistic\nheavy quark phenomenology [59] or the eﬀects of gluon radiation [60].\n3.7.3\nPrinciple of maximum conformality\nThe Principle of Maximum Conformality [61, 62, 52] provides a rigorous general-\nization of the BLM procedure. In this method, one ﬁrst generalizes th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Other optimization procedures",
+      "pageStart": 36,
+      "pageEnd": 37,
+      "target": "../sections/sec-013-38-other-optimization-procedures.md",
+      "narrative": null,
+      "content": "Other optimization procedures\nWe have discussed the BLM/PMC prescription and Commensurate Scale Relations\nin the previous sections. Other optimization procedures exist. We brieﬂy discuss here the\nFastest Apparent Convergence (FAC) principle, Principle of Minimal Sensitivity (PMS)\nand Optimized Perturbation Theory (OPT). The goal of these approaches is to devise\nan optimization procedure that sets the value of the ﬁrst ambiguously deﬁned (RS-\ndependent) parameter of the β-series (β2). The 3-loop perturbative correction to a given\nobservable (often unknown at the time when these ideas were devel",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Determination of the strong coupling s(MZ2) or the QCD scale",
+      "pageStart": 37,
+      "pageEnd": 39,
+      "target": "../sections/sec-014-39-determination-of-the-strong-coupling-smz2-or.md",
+      "narrative": null,
+      "content": "Z) or\nthe QCD scale Λ\nThe coupling αs in a convenient scheme, such as the MS scheme, can be extracted\nfrom a number of diﬀerent measurements involving hadronic reactions. Constraints can\nalso be obtained from lattice gauge theory calculations.\nA comprehensive review of\ntypical measures is given in Refs. [68, 69]. The various determinations can be compared\n37\nYear\n!s(MZ2)\n0.1\n0.105\n0.11\n0.115\n0.12\n0.125\n0.13\n0.135\n0.14\n1985\n1990\n1995\n2000\n2005\n2010\nFigure 3.5:\nEvolution of the average world data for αs(M2\nZ) (Particle Data Group average\n[1]).\nwith each other by either evolving them to a common",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Deep Inelastic Scattering",
+      "pageStart": 39,
+      "pageEnd": 41,
+      "target": "../sections/sec-015-391-deep-inelastic-scattering.md",
+      "narrative": null,
+      "content": "Deep Inelastic Scattering\nThe basic process underlying deep inelastic lepton–hadron scattering (DIS) is the\nelementary lepton–quark scattering process ℓq →ℓ′q′. The DIS (inclusive) data are sen-\nsitive to αs through violations of Bjorken scaling induced at LO by gluon bremsstrahlung\nfrom the struck quark as well as the photon–gluon fusion and pair creation processes un-\nderlying the pQCD Q2-evolution equations (Dokshitzer–Gribov–Lipatov–Altarelli–Parisi\n(DGLAP) equations [72]). At NLO, the quark–photon vertex and the quark self-energy\ncorrections enter. DIS data arguably provide the most robus",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Observables from e+e- collisions",
+      "pageStart": 41,
+      "pageEnd": 44,
+      "target": "../sections/sec-016-392-observables-from-ee--collisions.md",
+      "narrative": null,
+      "content": "Observables from e+e−collisions provide other inclusive processes to extract αs(M 2\nZ).\nAt leading order, the e+e−pair annihilates into a virtual photon or a Z0 which in turn\ndecays into a quark–antiquark pair. At the Z0-pole the observables are the Z0 decay\nwidth ΓZ, the ratio RZ of the Z0 hadronic decay width normalized to the leptonic\n41\nwidth, and the hadronic and leptonic cross-sections. The leptonic cross-section involves\nthe ΓZ width and thus is sensitive to αs. Away from the pole, virtual photon production\ncompetes with Z0 production. One can measure the ratio of the hadron production",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Observables from pp collisions",
+      "pageStart": 44,
+      "pageEnd": 45,
+      "target": "../sections/sec-017-393-observables-from-pp-collisions.md",
+      "narrative": null,
+      "content": "Observables from pp collisions\nMost of the determinations of αs from hadronic collisions have been limited to NLO.\nHowever, the CMS collaboration at LHC has recently determined αs from the inclu-\nsive cross section for top-quark pair tt production based on a NNLO analysis that is\nconstrained by PDF inputs. This analysis yields αs(M 2\nZ) = 0.1185+0.0063\n−0.0042 [103].\nAnother important result of the high energy hadron colliders, the LHC and the Teva-\ntron, is the experimental veriﬁcation of the running of αs(Q2) at very large momentum\ntransfers of order 1 TeV.\nInclusive jet production from pp c",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Lattice QCD",
+      "pageStart": 45,
+      "pageEnd": 51,
+      "target": "../sections/sec-018-394-lattice-qcd.md",
+      "narrative": null,
+      "content": "Lattice QCD\nLattice QCD can provide accurate determinations of αs(M 2\nZ) at the 1% level, al-\nthough it is not certain that all uncertainties are understood, see e.g., Refs. [3] or [68].\nConsequently, attention has focused recently on a better understanding and control of\nthe lattice systematic uncertainties. The systematic uncertainties quoted in the older\ncalculations (10 years ago or earlier) are most likely underestimated and not well con-\ntrolled. Recent unquenched calculations explicitly include quark loops up to 2+1 or\n2+1+1 quark ﬂavors. This is adequate for the momentum transfer range",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Heavy quarkonia",
+      "pageStart": 51,
+      "pageEnd": 51,
+      "target": "../sections/sec-019-395-heavy-quarkonia.md",
+      "narrative": null,
+      "content": "Heavy quarkonia\nHadronic inclusive decay rates of heavy quarkonium systems are very sensitive to\nthe value of αs: for example, the LO hadronic decay rates of the JPC = 1−−bound\nstates are proportional to α3\ns if the Zweig rule is operative. The dependence on the not-\nwell-known quarkonium wave function is eliminated by considering the ratio of hadronic\nto leptonic decays. However, pQCD quarkonium decay rate expressions are known only\nto NLO and thus, the extractions have signiﬁcant theoretical uncertainties. There is no\nrecent extraction of αs using this method. The latest one, from 2007, is α",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Holographic QCD",
+      "pageStart": 51,
+      "pageEnd": 53,
+      "target": "../sections/sec-020-396-holographic-qcd.md",
+      "narrative": null,
+      "content": "Holographic QCD\nLight-Front Holographic QCD [127, 128] originates from the direct connection of\nQCD quantized on Dirac’s light-front dynamics in our physical 3+1–dimensional space-\ntime [129], to Einstein’s gravity in a 5–dimensional Anti-de Sitter. (AdS) space-time.\n(An AdS space is the maximal symmetric space with constant negative curvature). The\nconnection is based on the AdS/CFT correspondence [9], where CFT stands for confor-\nmal ﬁeld theory, that is a theory without explicit scale dependence. The correspondence\nimplies that a weakly interacting, gravity-like, theory in d + 1–dimensional",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Pion decay constant",
+      "pageStart": 53,
+      "pageEnd": 54,
+      "target": "../sections/sec-021-397-pion-decay-constant.md",
+      "narrative": null,
+      "content": "Pion decay constant\nRecently, Kneur and Neveu have used Optimized Perturbation Theory (see Section\n3.8), supplemented by RG relations, to compute the dimensionless ratio of the pion\ndecay constant fπ to Λ [134]. The modiﬁed optimized perturbative calculations allow\nto access the strong αs regime and to account for QCD’s dynamical chiral symmetry\nbreaking characterized by fπ. The perturbative series for fπ/Λ is known to fourth order:\nfπ is deﬁned from the vacuum expectation of the autocorrelation function of the axial\ncurrent. It has been computed perturbatively up to fourth order. Relating the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Grand unification",
+      "pageStart": 54,
+      "pageEnd": 54,
+      "target": "../sections/sec-022-398-grand-unification.md",
+      "narrative": null,
+      "content": "Grand uniﬁcation\nPrecise measurements of the fundamental force couplings oﬀer a way to investi-\ngate the physics beyond the Standard Model [135]. The merging of the couplings in\nsupersymmetric extensions of the Standard Model provides a theoretical prediction,\nαs(M 2\nZ) = 0.129 ± 0.010 [136], although due to threshold eﬀects, the runnings of the\ncouplings have to be treated with care [31]. A prediction from the minimal SU(5) super-\nsymmetric extension of the Standard Model in 5–dimensions yields a prediction closer\nto the measurements, αs(M 2\nZ) = 0.118 ± 0.005 [137].",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Comparison and discussion",
+      "pageStart": 54,
+      "pageEnd": 56,
+      "target": "../sections/sec-023-399-comparison-and-discussion.md",
+      "narrative": null,
+      "content": "Comparison and discussion\nRecent world data compilations –together with the latest extractions of αs(M 2\nZ) not\nincluded in those compilations [138]– are shown in Fig. 3.6. We also highlight the most\naccurate individual determinations. Recent αs determinations that appeared during the\nﬁnal stage of writing this review could not be shown, such as the new result improving\nsigniﬁcantly the jet fragmentation function evolution shown in the ﬁgure [139].\nThis plot is only meant to be representative, rather than exhaustive, of the recent\nand most accurate measurements of αs. Fitting this choice of in",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The strong coupling in the nonperturbative domain",
+      "pageStart": 56,
+      "pageEnd": 61,
+      "target": "../sections/sec-024-4-the-strong-coupling-in-the-nonperturbative-dom.md",
+      "narrative": null,
+      "content": "nonperturbative domain\nAs mentioned in the Preamble, knowing the strong coupling in the nonperturba-\ntive domain is necessary to understand both high energy and hadronic phenomena. An\nexample is the calculation of the Sivers function [140] encountered in single-spin pseudo-\nT-odd semi-inclusive DIS. In addition, the renormalization scale at arbitrarily small\nmomenta q2 ∼v2S is required to evaluate heavy quark production as one approaches\nthreshold [141]. Finally, knowing the IR-behavior of αs is important to understand the\nmechanisms for dynamical chiral symmetry breaking [142]. The following",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Effective charges",
+      "pageStart": 61,
+      "pageEnd": 63,
+      "target": "../sections/sec-025-41-effective-charges.md",
+      "narrative": null,
+      "content": "Eﬀective charges\nAs we have noted, Eq. (3.24) implies that αs(Q2), as derived from pQCD, diverges\nwhen Q2 →Λ2.\nHowever, observables measured across the domain extending from\nQ2 ≫Λ2 to Q2 < Λ2 display no sign of discontinuity or unusual behavior. This is\nexpected since the Landau pole is unphysical and Λ is an arbitrary quantity which\ndepends on the choice of RS, see Table 3.1.\nIn contrast, observables must be RS-\nindependent. This continuity of the observables, along with Grunberg’s eﬀective charge\napproach, see Section 3.7.1, provides a deﬁnition of an eﬀective coupling that behaves\nas αpQCD",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Measurement of the effective charge from the Bjorken sum rule.",
+      "pageStart": 63,
+      "pageEnd": 66,
+      "target": "../sections/sec-026-411-measurement-of-the-effective-charge-from-the.md",
+      "narrative": null,
+      "content": "Measurement of the eﬀective charge from the Bjorken\nsum rule.\nThe eﬀective charge αg1(Q2), deﬁned from the Bjorken sum rule, has been discussed\nfor large Q2 in Sections 3.7.1 and 3.9.1, where it was shown that αg1(Q2) has a simple\nperturbative series which is known to high orders in the MS scheme. An important\nadvantage of αg1(Q2) is that data exist at low, intermediate, and high Q2 [75, 179, 180,\n181, 182, 183, 184, 185, 186]. In addition, rigorous sum rules dictate the behavior of\nαg1 in the unmeasured Q2 →0 and Q2 →∞regions. A third advantage is that the\nBjorken sum is a non-singlet quantit",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Measurement of the effective charge defined from e+e- annihilation.",
+      "pageStart": 66,
+      "pageEnd": 66,
+      "target": "../sections/sec-027-412-measurement-of-the-effective-charge-defined.md",
+      "narrative": null,
+      "content": "Measurement of the eﬀective charge deﬁned from e+e−\nannihilation.\nThe ratio Re+e−(s) of cross sections for e+e−annihilation to hadrons divided by\nmuon pair production, and the ratio of hadronic over muonic τ−decay widths, as well\nas the Adler function D(Q2) [39], have each been used to deﬁne various eﬀective charges\n[51, 53]. They are closely related to each other by CSRs. For example, in the purely per-\nturbative domain, the couplings from τ-decay and Re+e−ratios, ατ and αR respectively,\nare predicted by the CSRs to obey:\nατ(s) = 2\nZ s\n0\ndt\ns\n\u0012\n1 −t\ns\n\u00132 \u0012\n1 + 2t\ns\n\u0013\nαR(t),\n(4.5)\nwhere s and",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Sudakov effective charges",
+      "pageStart": 66,
+      "pageEnd": 68,
+      "target": "../sections/sec-028-413-sudakov-effective-charges.md",
+      "narrative": null,
+      "content": "Sudakov eﬀective charges\nAs is the case for the eﬀective charges just discussed above, the Sudakov eﬀective\ncharges introduced by Gardi and Grunberg [191] essentially fold perturbative corrections\ninto the deﬁnition of the eﬀective coupling. In the large-xBj limit of inclusive structure\nfunctions, collinear soft multi-gluon emissions dominate the perturbative series. These\neﬀects induce large logarithmic corrections (Sudakov double logarithms) which increase\n66\nwith the order of the perturbative series. These corrections can be incorporated by ex-\nponentiating (resumming) the Mellin transform",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "AdS/CFT and Holographic QCD",
+      "pageStart": 68,
+      "pageEnd": 73,
+      "target": "../sections/sec-029-42-adscft-and-holographic-qcd.md",
+      "narrative": null,
+      "content": "AdS/CFT and Holographic QCD\nThe behavior of the QCD coupling in the IR can be obtained by enforcing the\nunderlying conformal symmetry of QCD. In fact, conformal symmetry even allows one\nto identify the form of the long-range color-conﬁning potential by incorporating a method\ndue to de Alfaro, Fubini and Furlan (dAFF), as discussed below. Its scale-dependence\nthen leads to the running of the coupling in the IR as well as a constraint in the pQCD\ndomain.\nAs we discussed in Section 3.9.6, light-front holographic QCD is based on the\nAdS/CFT correspondence [9] and the light-front quantization proce",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/rem-sec-029-01",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 68,
+      "pageEnd": 73,
+      "target": "rem-sec-029-01.md",
+      "narrative": null,
+      "content": "ably, one also ﬁnds that the same modiﬁcation of the AdS5 action also de-",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The effective potential approach",
+      "pageStart": 73,
+      "pageEnd": 73,
+      "target": "../sections/sec-030-43-the-effective-potential-approach.md",
+      "narrative": null,
+      "content": "The eﬀective potential approach",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-031",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The static Q–Q potential",
+      "pageStart": 73,
+      "pageEnd": 74,
+      "target": "../sections/sec-031-431-the-static-qq-potential.md",
+      "narrative": null,
+      "content": "The static Q–Q potential\nA remarkable feature of hadron physics is that mesons and baryons composed of\nlight quarks all lie on Regge trajectories. The square of the hadron masses are linear\nin both the internal orbital angular momentum L and the principal quantum number n\nwhich is associated with the number of nodes in its wavefunction. Moreover the slope in\nL and n are identical phenomenologically. These universal features in fact follow from\nthe eigenvalues of LFSE with the harmonic oscillator potential V (ζ2) = κ4ζ2 [130]. The\nlightest eigenvalue, corresponding to the pion, has zero mass in",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-032",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Constraints on the running coupling from the hadron spectrum",
+      "pageStart": 74,
+      "pageEnd": 77,
+      "target": "../sections/sec-032-432-constraints-on-the-running-coupling-from-the.md",
+      "narrative": null,
+      "content": "Constraints on the running coupling from the hadron\nspectrum\nThe hadron spectrum is sensitive to the IR-behavior of αs when one identiﬁes the\nstrong coupling as the eﬀective charge underlying the heavy Q–Q potential.\nHence,\nthe heavy quark potential can provide a useful information on αs(Q2) in the IR. For\nexample in the Godfrey–Isgur quark/ﬂux-tube model [221], αs must freeze in the IR\nat αs(0) = 0.6.\nOther examples are the model of Zhang and Koniuk [222], or the\nwork of Badalian and collaborators using the framework of background perturbation\n74\ntheory. Badalian et al. obtain αs(0) = 0.58 fr",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-033",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Schwinger–Dyson formalism",
+      "pageStart": 77,
+      "pageEnd": 78,
+      "target": "../sections/sec-033-44-the-schwingerdyson-formalism.md",
+      "narrative": null,
+      "content": "The Schwinger–Dyson formalism\nStudies of the Schwinger–Dyson equation (SDE) for QCD have also provided impor-\ntant insights into the IR-behavior of αs(Q2). In eﬀect, the SDE (and the corresponding\nBethe-Salpeter formalism for bound states) incorporates an inﬁnite set of coupled non-\nlinear equations relating Green’s functions as well as other constraints from the QCD\nequations of motion. In this formalism, the equation for the n-point function depends\non the equation for the (n + 1)-point function. Although the SDE formalism can be\ndescribed using perturbative Feynman graphs, inﬁnite sets of d",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-034",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The QCD coupling defined from Schwinger–Dyson equations",
+      "pageStart": 78,
+      "pageEnd": 79,
+      "target": "../sections/sec-034-441-the-qcd-coupling-defined-from-schwingerdyson.md",
+      "narrative": null,
+      "content": "The QCD coupling deﬁned from Schwinger–Dyson equa-\ntions\nThe behavior of the gluon and ghost Green’s functions is directly related to the run-\nning of αs. The required propagators and vertices which deﬁne these Green’s functions\nhave been extensively studied using the Schwinger–Dyson formalism, on the lattice, and\nby using the Gribov–Zwanziger approach [163, 215], as well as other methods.\nSee\n[232, 233] for recent reviews. For example, the strong coupling derived from the ghost–\ngluon vertex αgh\ns (Q2) is given in the Landau gauge and the MOM RS by\nαgh\ns\n\u0000Q2\u0001\n= αgh\ns (µ) G2 \u0000Q2, µ\n\u0001\nZ\n\u0000Q2, µ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-035",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Gauge choices",
+      "pageStart": 79,
+      "pageEnd": 80,
+      "target": "../sections/sec-035-442-gauge-choices.md",
+      "narrative": null,
+      "content": "Gauge choices\nGreen’s functions are not directly observable, and they become gauge-dependent if\none utilizes the MOM RS. This also makes the derived results for αgh\ns , α3g\ns , α4g\ns and αqg\ns\ngauge dependent. An alternative procedure is to use Cornwall’s Pinch scheme to deﬁne\na gauge-independent three-gluon coupling [54, 236].\nMost SDE results relevant to αs are obtained in the Landau gauge, ∂µAµ = 0, since\nthe relatively small numbers of ﬁelds and vertices make computations of the SDE simpler\nrelative to many other gauges. It is also a Lorentz-covariant gauge, which, beside making\nthe Kugo–O",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-036",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Classes of solutions in the IR domain",
+      "pageStart": 80,
+      "pageEnd": 84,
+      "target": "../sections/sec-036-443-classes-of-solutions-in-the-ir-domain.md",
+      "narrative": null,
+      "content": "Classes of solutions in the IR domain\nThere is presently a consensus that two types of solutions are possible for the IR\nbehavior of the gluon propagator, and thus for the IR behavior of αs. The ﬁrst solution,\ncalled “scaling scenario” (or also “conformal scenario”, “critical solution” or “ghost\ndominance scenario”), was ﬁrst obtained and studied using the SDE formalism. Many\nresults obtained using the SDE (see e.g. [245]-[253]), Lattice (see Section 4.5), variational\napproach to the Yang–Mills Schr´’odinger equation of the vacuum [243] and the exact\nrenormalization group equations method (Sec",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-037",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The massive gluon propagator",
+      "pageStart": 84,
+      "pageEnd": 88,
+      "target": "../sections/sec-037-444-the-massive-gluon-propagator.md",
+      "narrative": null,
+      "content": "The massive gluon propagator\nThe ﬁrst studies of the gluon propagator in the IR regime using the Schwinger–\nDyson formalism began in the 1970s [266, 279, 280]. Using the Landau gauge, these\nearly results indicated that αs has no Landau pole, and that in the IR, αs(Q2) ∝1/Q2\n[279, 281]. A calculation in the axial gauge [237] reached the same conclusion. The\nsingular dependence in the IR agrees naively with the expectation of a linear potential\nin the static limit; see Section 4.3.\nHowever, in spite of this apparent consistency,\nCornwall [234] has argued that the 1/Q2 behavior is actually errone",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-038",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The coupling defined from the ghost–gluon vertex",
+      "pageStart": 88,
+      "pageEnd": 90,
+      "target": "../sections/sec-038-445-the-coupling-defined-from-the-ghostgluon-ver.md",
+      "narrative": null,
+      "content": "The coupling deﬁned from the ghost–gluon vertex\nThe ghost–gluon coupling αgh\ns\nfrom Eq. (4.25) was ﬁrst obtained using the SDE\nformalism by von Smekal, Hauck and Alkofer [246]. Their Landau gauge analysis is based\non a self-consistent truncation scheme, where the truncation implements the Slavnov–\nTaylor identities [33] for the three-point vertex function. The numerical results lead\nto a coupling agreeing with pQCD evolution at large Q2, while freezing to a value of\n88\nαgh\ns (0) ≃9.5. The following forms match well the numerical solution [288]:\nαgh\ns\n=\n0.261 + 9.2621e−2(Q2−0.0297)\n2\n0.4689\n; f",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-039",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Couplings defined from the 3-gluon and 4-gluon vertices",
+      "pageStart": 90,
+      "pageEnd": 92,
+      "target": "../sections/sec-039-446-couplings-defined-from-the-3-gluon-and-4-glu.md",
+      "narrative": null,
+      "content": "Couplings deﬁned from the 3-gluon and 4-gluon vertices\nIn addition to the deﬁnition from the ghost–gluon vertex, Eq. (4.25), couplings can\nalso be deﬁned from the 3-gluon and 4-gluon vertices:\nα3g\ns\n\u0000Q2\u0001\n= α3g\ns (µ)\n\u0002\nΓ3g(Q2, µ)\n\u00032\nZ3(Q2, µ),\n(4.41)\nα4g\ns\n\u0000Q2\u0001\n= α4g\ns (µ)\n\u0002\nΓ4g(Q2, µ)\n\u0003\nZ2(Q2, µ),\n(4.42)\nwhere Γ3g and Γ4g are the dressing functions of the tree-level 3-gluon and 4-gluon vertices.\nIn contrast to the case of αgh\ns , dressing functions appear since there are no Slavnov–\nTaylor identities for these vertices. The three couplings αgh\ns (Q2), α3g\ns (Q2) and α4g\ns (Q2)\nare diﬀerent in",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-040",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Including quarks",
+      "pageStart": 92,
+      "pageEnd": 93,
+      "target": "../sections/sec-040-447-including-quarks.md",
+      "narrative": null,
+      "content": "Including quarks\nQuark loops contribute to the running of αs in the UV in the opposite direction\nto the gluons, making αs increase with Q2. Thus one expects that their inclusion will\nbe to decrease αs(0) compared to the results obtained in the pure gauge sector. This\ncomparison is done with Λ adjusted so that α\nnf=0\ns\n(M 2\nZ) = α\nnf=5\ns\n(M 2\nZ). A contrario, if\nthe value of Λ is kept the same for any nf, the quark loops would increase the value\nof α\nnf>0\ns\n(0) compared to α\nnf=0\ns\n(0) since α\nnf>0\npQCD(Q2) > α\nnf=0\npQCD(Q2) and the Landau pole\ndivergence of the perturbative coupling is steeper",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-041",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Gauge dependence",
+      "pageStart": 93,
+      "pageEnd": 94,
+      "target": "../sections/sec-041-448-gauge-dependence.md",
+      "narrative": null,
+      "content": "Gauge dependence\nMany calculations in the SDE formalism and other frameworks yield a gauge-de-\npendent coupling αs. The question of the best choice of gauge and its inﬂuence on the\nIR-behavior of αs is open. (The gauge-dependence subsides in the UV regime). Fisher\nhas reported that couplings computed in gauges close to the Landau gauge have a weak\ngauge-dependence [231]. Fischer and Zwanziger [318] have studied the gauge-dependence\nof the scaling solution of αgh\ns using a class of transverse gauges which interpolate between\nthe Landau and Coulomb gauges.\nThe IR value αgh\ns (0) ≃2.972, found fo",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-042",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Lattice gauge theory",
+      "pageStart": 94,
+      "pageEnd": 96,
+      "target": "../sections/sec-042-45-lattice-gauge-theory.md",
+      "narrative": null,
+      "content": "Lattice gauge theory\nLattice calculations provide another important method for studying the behavior of\nthe QCD coupling αs in the IR regime. These studies connect with the SDE framework.\nBoth approaches have greatly beneﬁted from their complementarity. The basics of lattice\nQCD have been given in Section 3.9.4. Here, we will ﬁrst describe the steps for typical\nlattice calculations of αs(Q2) in the IR. We will then discuss the results obtained by\nseveral groups which use the numerical lattice approach to compute the QCD coupling\nαs in the nonperturbative infrared domain.\nOne method for obtaini",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-043",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Lattice results for s in the IR",
+      "pageStart": 96,
+      "pageEnd": 99,
+      "target": "../sections/sec-043-451-lattice-results-for-s-in-the-ir.md",
+      "narrative": null,
+      "content": "Lattice calculations for αV deﬁned by the static Q–Q potential leads to an IR-freezing\ncoupling [214].\nHowever, for αs deﬁned using Green’s functions, both IR-vanishing\nand freezing solutions exist, as for the SDE calculations. Calculations by Bloch and\ncollaborators [323], and by Furui and Nakajima [259] result in the scaling solution. On\nthe other hand, a majority of calculations [277, 324, 325, 326, 327], indicate that in the\nLandau gauge and MOM RS, αgh\ns\nvanishes when Q2 →0. Before concluding that these\nresults correspond to the decoupling solution discussed in Section 4.4.3, one needs to",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-044",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Functional renormalization group equations",
+      "pageStart": 99,
+      "pageEnd": 101,
+      "target": "../sections/sec-044-46-functional-renormalization-group-equations.md",
+      "narrative": null,
+      "content": "Functional renormalization group equations\nThe functional renormalization group (FRG) framework is similar to the SDE ap-\nproach. The central objects are Green’s functions (although, only dressed ones, while\nSDE must include both bare and dressed functions) and the method provides an inﬁnite\nsystem of “ﬂow equations”, or “exact renormalization group equations”, which fully de-\nscribe the underlying quantum ﬁeld theory in continuous Euclidean space-time. Thus,\nthe FRG equations and SDE must in principle share the same solutions. In practice, the\ndiﬀerent approximations needed to solve the FRG e",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-045",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Gribov–Zwanziger approach",
+      "pageStart": 101,
+      "pageEnd": 103,
+      "target": "../sections/sec-045-47-the-gribovzwanziger-approach.md",
+      "narrative": null,
+      "content": "The Gribov–Zwanziger approach\nGribov was the ﬁrst to point out the eﬀects of gauge-ﬁxing in a Yang–Mills the-\nory [163]. Those are directly relevant to the coupling when it is deﬁned using Green’s\nfunctions. The coupling is invariant under the local gauge symmetry given by δωAa\nµ =\n−Dab\nµ ωb (with a, b color indices). However, the standard gauge-ﬁxing relations, such as\nthe Coulomb, Feynman or Landau gauges, are not enough to uniquely specify the gauge\nﬁeld. The vanishing eigenvalues of the Faddeev-Popov operator generate copies of the\nﬁelds; i.e., physically diﬀerent ﬁelds which are related b",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-046",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Stochastic quantization",
+      "pageStart": 103,
+      "pageEnd": 104,
+      "target": "../sections/sec-046-48-stochastic-quantization.md",
+      "narrative": null,
+      "content": "Stochastic quantization\nStochastic quantization provides a method to obtain the Green’s functions of an\nEuclidean ﬁeld theory [355]. It was ﬁrst used by Zwanziger [245, 356] as a means to\nobtain and solve the SDE without the Faddeev–Popov procedure, thus circumventing\nthe Gribov copy problem just discussed.\nThe formalism of stochastic quantization is based on a diﬀusion equation analogous\nto the Fokker–Planck equation of statistical mechanics.\nThe diﬀusion equation acts\nwithin the space of gauge ﬁeld conﬁgurations; it controls the probability distribution\nP(Aµ) of the gluon ﬁeld Aµ, just as th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-047",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Analytic and dispersive approaches",
+      "pageStart": 104,
+      "pageEnd": 105,
+      "target": "../sections/sec-047-49-analytic-and-dispersive-approaches.md",
+      "narrative": null,
+      "content": "Analytic and dispersive approaches\nWe have discussed gauge-dependent and RS-dependent couplings, starting with the\nSDE approach. As already noted, these arbitrary dependences are not a major obstacle,\nsince in general αs is not an observable. Nevertheless, one can try to restore the deﬁnition\nof αs to a status close to an observable, as in the case of eﬀective charges such as αV\nor αg1, by demanding that it satisﬁes causality, i.e., that it is analytic in the complex\nQ2-plane, except for branch points or cuts on the real time-like axis. Since the Landau\npole on the space-like-axis violates cau",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-048",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Analytic approach",
+      "pageStart": 105,
+      "pageEnd": 109,
+      "target": "../sections/sec-048-491-analytic-approach.md",
+      "narrative": null,
+      "content": "Analytic approach\nThe Shirkov et al. “analytic” approach results in the folding of QCD nonperturbative\neﬀects into the coupling [360, 361, 363]. The starting point is to deﬁne the analytic\ncoupling αan(Q2) from a “spectral density” ρ(ν), following the K´’all´en–Lehman relation:\nαan(Q2) = 1\nπ\nZ ∞\n0\ndν ρ (ν)\nν + Q2,\n(4.52)\nwhere the expression of ρ(ν),\nρ (ν) = ℑm\n\u0010\nα(l)\npQCD(−ν −iε)\n\u0011\nα(l)\npQCD(−ν −iε),\n(4.53)\ndepends on α(l)\npQCD at loop order βl. The incorporation of the spectral function of Eq.\n(4.53) into Eq. (4.52) leads to a Kramer–Kr´’onig type of relation for the coupling, which\ndemonstr",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-049",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Dispersive approach",
+      "pageStart": 109,
+      "pageEnd": 110,
+      "target": "../sections/sec-049-492-dispersive-approach.md",
+      "narrative": null,
+      "content": "Dispersive approach\nThe ‘‘dispersive” approach was proposed by Y. L. Dokshitzer and collaborators [176,\n177] to manage the presence of nonperturbative µn(Q2)/Qn power corrections expected\nfrom the OPE. The parameter µn(Q2) depends logarithmically on Q2; see e.g., Eq.\n(3.25). The goal of the resulting coupling αdmw(Q2) is to represent the strength of the\nstrong interaction at large distances; it is thus parameterized by a set of phenomenolog-\nical parameters which can be extracted from inclusive observables. Hence, the resulting\ncoupling incorporates power corrections, as is the case for the eﬀ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-050",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Background perturbation theory",
+      "pageStart": 110,
+      "pageEnd": 112,
+      "target": "../sections/sec-050-410-background-perturbation-theory.md",
+      "narrative": null,
+      "content": "Background perturbation theory\nGiven the importance of nonperturbative eﬀects at low-Q2 and the successes of the\nstatic potential approach of Eq. (4.15), in which short- and long-distance forces are\nconveniently separated, several authors have proposed to formulate QCD with the gluon\n110\nﬁeld separated as a perturbative part and an eﬀective nonperturbative part [385]. Within\nthis framework, namely background perturbation theory (BPT), Simonov computed the\n1-loop coupling [220] in the pure ﬁeld case. Three possible deﬁnitions of αs have been\nconsidered, including one based on the static potenti",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-051",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Optimized perturbation theory",
+      "pageStart": 112,
+      "pageEnd": 112,
+      "target": "../sections/sec-051-411-optimized-perturbation-theory.md",
+      "narrative": null,
+      "content": "Optimized perturbation theory\nMattingly and Stevenson have applied OPT (see Section 3.8) at 3rd order to the\ne+e−total cross-section Re+e−[389].\nThis produces an IR-ﬁnite optimized coupling\nαOPT. Solving the OPT equations and demanding RS-independence yield a coupling\nwhich freezes below Q2 ≃0.1 GeV2 at the value [389, 2]:\nαOPT = π−β1 +\np\nβ2\n1 −336β2\n0c\n24β0c\n= 0.826\n(4.65)\nwith c = 10.911. This result, which is process dependent, is obtained at 3rd order in the\nOPT and for nf = 2. The 4th order result yields αOPT(0) = 0.568. (The coupling does\nnot exhibit a IR-ﬁxed point at 2nd order.)",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-052",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "quark–hadron duality",
+      "pageStart": 112,
+      "pageEnd": 113,
+      "target": "../sections/sec-052-412-quarkhadron-duality.md",
+      "narrative": null,
+      "content": "quark–hadron duality\nThis approach by Courtoy and Liuti [390], is based on global quark–hadron duality,\na phenomenon discovered in 1970 by Bloom and Gilman [132, 133]. Bloom and Gilman\nobserved a remarkable similarity between the unpolarized proton structure function F p\n2\nwhen it is measured in DIS, and its average when it is measured in the resonance region:\nin eﬀect, the DIS measurement appears as the average of the resonance contributions.\nThis matching is interpreted as limiting the size of the higher-twist contributions to\nF2. Courtoy and Liuti have noted that the large-xBj resummation c",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-053",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The IR mapping of 4 to Yang–Mills theories",
+      "pageStart": 113,
+      "pageEnd": 113,
+      "target": "../sections/sec-053-413-the-ir-mapping-of-4-to-yangmills-theories.md",
+      "narrative": null,
+      "content": "The pure gauge sector of QCD has been studied by Frasca by mapping it to the scalar\nself-interacting λφ4 theory [391]. Frasca showed that in the IR limit or the classical limit,\nthe mapping is complete. The scalar boson propagator is computed, and the running\ncoupling can be deduced from it. The non-vanishing propagator leads to α(Q2) →0 as\nQ2 →0.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-054",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Bogoliubov compensation principle",
+      "pageStart": 113,
+      "pageEnd": 113,
+      "target": "../sections/sec-054-414-the-bogoliubov-compensation-principle.md",
+      "narrative": null,
+      "content": "The Bogoliubov compensation principle\nIn Ref. [172], Arbuzov formed a nonperturbative coupling by applying the Bogoli-\nubov compensation principle [392] to QCD. One uses SDE constraints to modify the\none-loop pQCD expression of αs. The ﬁrst-order approximate solution to this approach\nyields a gauge-invariant, RS-independent (1-loop expression) coupling which presents a\nﬁnite maxima at the Landau pole position, and then vanishes in the deep IR region. The\nregulation of the Landau pole is due to a three-gluon interaction.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-055",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Curci–Ferrari model",
+      "pageStart": 113,
+      "pageEnd": 114,
+      "target": "../sections/sec-055-415-curciferrari-model.md",
+      "narrative": null,
+      "content": "Curci–Ferrari model\nTissier and collaborators have computed the gluon and ghost propagators, and the\nquark–gluon vertex with a 1-loop model including a gluon mass term [393]. They used\nthe Curci–Ferrari model [394] as an eﬀective description. The resulting coupling is ﬁnite,\nvanishes in the IR, and remains small enough to justify the use of perturbation theory in\nthe IR domain. When converted to the MS RS, one ﬁnds αMS ≲0.5, except in the Lan-\ndau gauge for which the coupling is signiﬁcantly larger. The calculations were initially\ncarried in the pure-gauge sector, with dynamical quarks subsequ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-056",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Comparison and discussion",
+      "pageStart": 114,
+      "pageEnd": 114,
+      "target": "../sections/sec-056-5-comparison-and-discussion.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-057",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Validity of the comparison",
+      "pageStart": 114,
+      "pageEnd": 119,
+      "target": "../sections/sec-057-51-validity-of-the-comparison.md",
+      "narrative": null,
+      "content": "Validity of the comparison\nIn this review we have discussed four distinct types of IR-behavior for the QCD\nrunning coupling, αs(Q2), using diﬀerent theoretical frameworks: a divergent behavior,\ntypically behaving as 1/Q2; a freezing to an IR ﬁxed point; a vanishing coupling αs(0) =\n0; or IR-ﬁnite behavior with nonzero slope. In fact, studies which agree qualitatively\nwith one of these behaviors can still diﬀer quantitatively.\nFor example, the models\nwhich predict a freezing of αs can disagree on its value by an order of magnitude. These\nqualitative and quantitative diﬀerences can have a number",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-058",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Influence of the renormalization scheme",
+      "pageStart": 119,
+      "pageEnd": 121,
+      "target": "../sections/sec-058-52-influence-of-the-renormalization-scheme.md",
+      "narrative": null,
+      "content": "Inﬂuence of the renormalization scheme\nThe inﬂuence of RS can be quantitatively assessed using the light front holographic\nQCD approach [395]. In Section 3.9.6, αpQCD in a given RS is matched to αAdS to\ndetermine the perturbative QCD scale Λ and the matching point Q0, which in turn\ndetermines the quark–hadron transition. Rather than determining Λ, one can use the\nknown value of Λ and leave the RS-dependent freezing value αs(0) as a free parameter,\ntogether with Q0. This allows the IR-behavior of αs to be established in any RS, see\nFig. 5.1. The diﬀerent freezing values obtained are given in Ta",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-059",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The contributions of nonperturbative terms to s(Q2)",
+      "pageStart": 121,
+      "pageEnd": 125,
+      "target": "../sections/sec-059-53-the-contributions-of-nonperturbative-terms-to.md",
+      "narrative": null,
+      "content": "The contributions of nonperturbative terms to\nαs(Q2)\nThe QCD running coupling αs(Q2) invariably includes dynamics associated with\nnonperturbative physics. This is particularly clear when one deﬁnes the coupling in terms\nof an eﬀective charge deﬁned from a physical observable. In addition, the coupling at\nlarge momentum transfer will also depend on the choice of the renormalization scheme.\nThe reasons behind the RS-dependence of αs(Q2) are not apparent in our previous\ndiscussion. They can be better apprehended if the explanation is recast in terms of non-\nperturbative eﬀects. In this section we",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-060",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Listing of the multiple IR-behavior found in the literature",
+      "pageStart": 125,
+      "pageEnd": 133,
+      "target": "../sections/sec-060-54-listing-of-the-multiple-ir-behavior-found-in.md",
+      "narrative": null,
+      "content": "Listing of the multiple IR-behavior found in the\nliterature\nIn order to facilitate the comparison between the multiple determinations which\ndescribe the IR-behavior of αs cited in this review, we summarize the main results in\nTables 5.2 and 5.3. The corresponding predictions for αs(0) are also plotted in Fig.\n5.3, where vertical arrows indicate divergent couplings.\n(We do not include in Fig.\n5.3 the results from couplings deﬁned from the 3-gluon and 4-gluon vertices.)\nThis\nﬁgure does not correct for diﬀerences in RS, gauges or deﬁnitions. Consequently, we\nare not necessarily comparing the same",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-061",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Conclusions",
+      "pageStart": 133,
+      "pageEnd": 137,
+      "target": "../sections/sec-061-6-conclusions.md",
+      "narrative": null,
+      "content": "The QCD coupling αs(Q2) plays a fundamental role in hadron, nuclear, and particle\nphysics, setting the strength of quark and gluon interactions over the entire range of\nmomentum transfer Q. The analytic dependence of the coupling in Q2 is determined\nby its logarithmic derivative, the QCD β-function, which not only incorporates the\nphysics of asymptotic freedom at large momentum transfer, but also the nonperturbative\ndynamics underlying color conﬁnement. It is possible that the QCD and electroweak\nrunning couplings could merge at very high momentum transfers, reﬂecting the unifying\nphysics of a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/rem-sec-061-01",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 133,
+      "pageEnd": 137,
+      "target": "rem-sec-061-01.md",
+      "narrative": null,
+      "content": "able progress has been made in the last decade determining the QCD cou-",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/rem-sec-061-02",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 133,
+      "pageEnd": 137,
+      "target": "rem-sec-061-02.md",
+      "narrative": null,
+      "content": "ably, all of the measurements of αg1(Q2) for Q2 < 1 GeV 2 are consistent",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-062",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 137)",
+      "pageStart": 137,
+      "pageEnd": 137,
+      "target": "../sections/sec-062-a-lexicon-page-137.md",
+      "narrative": null,
+      "content": "Appendix A\nLexicon\nTo make this review accessible to non-specialists, we list here some of the speciﬁc\nvocabulary associated with studies of the QCD coupling, with brief explanations and\nreferences to where it is ﬁrst discussed in the review.\n• Asymptotic series; Poincar´e series. See also “renormalons”. A series that converges\nup to an order k and then diverges. The series reaches its best convergence at\norder Nb and then diverges for orders N ≳Nb + √Nb. Quantum Field Theory\nseries typically are asymptotic and converge up to an order Nb ≃1/a, with a\nthe expansion coeﬃcient. IR renormalons gen",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-063",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 138)",
+      "pageStart": 138,
+      "pageEnd": 138,
+      "target": "../sections/sec-063-a-lexicon-page-138.md",
+      "narrative": null,
+      "content": "• Condensate (or Vacuum Expectation Value, VEV). The vacuum expectation value\nof a given local operator.\nCondensates allow one to parameterize the nonper-\nturbative OPE’s power corrections. Condensates and vacuum loop diagrams do\nnot appear in the frame-independent light-front Hamiltonian since all lines have\nk+ = k0 + k3 ≥0 and the sum of + momenta is conserved at every vertex. In the\nlight-front formalism condensates are associated with physics of the hadron wave\nfunction and are called “in-hadron” condensates, which refers to physics possibly\ncontained in the higher LF Fock states of the ha",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-064",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 139)",
+      "pageStart": 139,
+      "pageEnd": 139,
+      "target": "../sections/sec-064-a-lexicon-page-139.md",
+      "narrative": null,
+      "content": "• Higher-twist (see also “Twist”), 1/Qn power corrections, typically derived from the\nOPE analysis of the nonperturbative eﬀects of multiparton interactions. Higher-\ntwist is sometimes interpretable as kinematical phenomena, e.g. the mass M of\na nucleon introduces a power correction beyond the pQCD scaling violations, or\nas dynamical phenomena, e.g. the intermediate distance transverse forces that\nconﬁne quarks [175]. (See Section 4.1.)\n• Infrared ﬁxed point. The value of the momentum transfer scale µ where β(µ) = 0.\nThis implies either that αs either freezes in the IR (β(µ) remains 0 beyond t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-065",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 140)",
+      "pageStart": 140,
+      "pageEnd": 140,
+      "target": "../sections/sec-065-a-lexicon-page-140.md",
+      "narrative": null,
+      "content": "from the 1/Qn power corrections. The OPE typically does not provide values for\nthe nonperturbative power correction coeﬃcients. (See Section 4.1.)\n• Pinch technique. A method which adds external on-shell legs to ensure the gauge\ninvariance of an amplitude. For example, the calculation of the three-gluon vertex\nbecomes gauge invariant if the coupling to three on-shell external quark lines are\nincluded. See Refs. [31, 285]\n• Principle of Maximal Conformality (PMC). A method used to set the renormal-\nization scale, order-by-order in perturbation theory, by shifting all β terms in the\npQCD series",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-066",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 141)",
+      "pageStart": 141,
+      "pageEnd": 141,
+      "target": "../sections/sec-066-a-lexicon-page-141.md",
+      "narrative": null,
+      "content": "• Scale-ﬁxing. The renormalization scale at each order of perturbation theory is set\nby the BLM/PMC method by absorbing the contributing β terms. In the case\nof QED, scale-ﬁxing resums the vacuum polarization contributions to the photon\npropagator.\n• QCD Scale parameter Λ. The UV scale ruling the energy-dependence of αs. It\nalso provides the scale at which αs is expected to be large and nonperturbative\ntreatment of QCD is required. (See Section 3.2.)\n• Scaling solution. See also decoupling solution. One of the two classes of solutions\nfor couplings deﬁned using vertices. The scaling solution r",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-067",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 142)",
+      "pageStart": 142,
+      "pageEnd": 142,
+      "target": "../sections/sec-067-a-lexicon-page-142.md",
+      "narrative": null,
+      "content": "Bibliography\n[1] K. A. Olive et al. [Particle Data Group Collaboration], Review of Particle Physics,\nChin. Phys. C 38, 090001 (2014).\n[2] G. M. Prosperi, M. Raciti and C. Simolo, On the running coupling constant in\nQCD, Prog. Part. Nucl. Phys. 58, 387 (2007) [hep-ph/0607209].\n[3] G. Altarelli, The QCD running coupling and its measurement, PoS Corfu 2012,\n002 (2013) [arXiv:1303.6065 [hep-ph]].\n[4] G. Grunberg, Renormalization group improved perturbative QCD, Phys. Lett. B\n95, 70 (1980) [Phys. Lett. B 110, 501 (1982)]; Renormalization scheme independent\nQCD and QED: The method of eﬀective charge",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-068",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 143)",
+      "pageStart": 143,
+      "pageEnd": 143,
+      "target": "../sections/sec-068-a-lexicon-page-143.md",
+      "narrative": null,
+      "content": "[9] J. M. Maldacena, The Large N limit of superconformal ﬁeld theories and supergrav-\nity, Int. J. Theor. Phys. 38, 1113 (1999) [Adv. Theor. Math. Phys. 2, 231 (1998)]\n[hep-th/9711200].\n[10] C. G. Bollini and J. J. Giambiagi, Dimensional renormalization: The number of\ndimensions as a regularizing parameter, Nuovo Cim. B 12, 20 (1972).\n[11] G. ’t Hooft, Dimensional regularization and the renormalization group, Nucl. Phys.\nB 61, 455 (1973).\n[12] W. A. Bardeen, A. J. Buras, D. W. Duke and T. Muta, Deep inelastic scattering\nbeyond the leading order in asymptotically free gauge theories, Phys. Rev.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-069",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 144)",
+      "pageStart": 144,
+      "pageEnd": 144,
+      "target": "../sections/sec-069-a-lexicon-page-144.md",
+      "narrative": null,
+      "content": "[19] T. van Ritbergen, J. A. M. Vermaseren and S. A. Larin, The four-loop beta function\nin quantum chromodynamics, Phys. Lett. B 400, 379 (1997) [hep-ph/9701390].\n[20] K. G. Chetyrkin, P. A. Balkov and J. H. Kuhn, Towards QCD running in\n5 loops:\nquark mass anomalous dimension, PoS RADCOR 2013, 056 (2013)\n[arXiv:1402.6606 [hep-ph]].\n[21] W. E. Caswell and F. Wilczek, On the gauge dependence of renormalization group\nparameters, Phys. Lett. B 49, 291 (1974).\n[22] W. Celmaster and R. J. Gonsalves, The renormalization prescription dependence\nof the QCD coupling constant, Phys. Rev. D 20, 1420 (1979",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-070",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 145)",
+      "pageStart": 145,
+      "pageEnd": 145,
+      "target": "../sections/sec-070-a-lexicon-page-145.md",
+      "narrative": null,
+      "content": "[28] D. A. Barry, J.-Y. Parlange, L. Li, H. Prommer, C. J. Cunningham, F. Stagnitti,\nAnalytical approximations for real values of the Lambert W function, Math. Comp.\nSimul. 53 95 (2000).\n[29] K. G. Chetyrkin, B. A. Kniehl and M. Steinhauser, Strong coupling constant with\nﬂavor thresholds at four loops in the MS scheme, Phys. Rev. Lett. 79, 2184 (1997)\n[hep-ph/9706430].\n[30] S. A. Larin, T. van Ritbergen and J. A. M. Vermaseren, The large quark mass\nexpansion of Γ(Z0 →hadrons) and Γ(τ →ντ + hadrons) in the order α3\ns, Nucl.\nPhys. B 438, 278 (1995) [hep-ph/9411260].\n[31] M. Binger and S. J. Brod",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-071",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 146)",
+      "pageStart": 146,
+      "pageEnd": 146,
+      "target": "../sections/sec-071-a-lexicon-page-146.md",
+      "narrative": null,
+      "content": "and the Crewther relation to order α4\ns in a general gauge theory, Phys. Rev. Lett.\n104, 132004 (2010) [arXiv:1001.3606 [hep-ph]].\n[39] S. L. Adler, Some simple vacuum polarization phenomenology: e+e−→hadrons:\nThe muonic-atom x-ray discrepancy and gµ −2, Phys. Rev. D 10, 3714 (1974).\n[40] S. J. Brodsky, S. Menke, C. Merino and J. Rathsman, On the behavior of the\neﬀective QCD coupling ατ(s) at low scales, Phys. Rev. D 67, 055008 (2003) [hep-\nph/0212078].\n[41] S. J. Brodsky, Commensurate scale relations and the Abelian correspondence prin-\nciple, hep-ph/9806445.\n[42] W. W. Repko, M. D. Santia an",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-072",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 147)",
+      "pageStart": 147,
+      "pageEnd": 147,
+      "target": "../sections/sec-072-a-lexicon-page-147.md",
+      "narrative": null,
+      "content": "N. Brambilla, A. Pineda, J. Soto and A. Vairo, Potential NRQCD: An eﬀective\ntheory for heavy quarkonium, Nucl. Phys. B 566, 275 (2000) [hep-ph/9907240];\nB. A. Kniehl and A. A. Penin, Ultrasoft eﬀects in heavy quarkonium physics, Nucl.\nPhys. B 563, 200 (1999) [hep-ph/9907489]; A. V. Smirnov, V. A. Smirnov and\nM. Steinhauser, Fermionic contributions to the three-loop static potential, Phys.\nLett. B 668, 293 (2008) [arXiv:0809.1927 [hep-ph]]; A. V. Smirnov, V. A. Smirnov\nand M. Steinhauser, The Static quark potential to three loops in perturbation\ntheory, Nucl. Phys. Proc. Suppl. 205-206, 320 (20",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-073",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 148)",
+      "pageStart": 148,
+      "pageEnd": 148,
+      "target": "../sections/sec-073-a-lexicon-page-148.md",
+      "narrative": null,
+      "content": "[52] X. G. Wu, S. J. Brodsky and M. Mojaza, The renormalization scale-setting prob-\nlem in QCD, Prog. Part. Nucl. Phys. 72, 44 (2013) [arXiv:1302.0599 [hep-ph]];\nS. J. Brodsky, M. Mojaza and X. G. Wu, Systematic scale-setting to all orders:\nThe principle of maximum conformality and commensurate scale relations, Phys.\nRev. D 89, 014027 (2014) [arXiv:1304.4631 [hep-ph]].\n[53] S. J. Brodsky, G. P. Lepage and P. B. Mackenzie, On the elimination of scale am-\nbiguities in perturbative quantum chromodynamics, Phys. Rev. D 28, 228 (1983);\nG. P. Lepage and P. B. Mackenzie, On the viability of lattice p",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-074",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 149)",
+      "pageStart": 149,
+      "pageEnd": 149,
+      "target": "../sections/sec-074-a-lexicon-page-149.md",
+      "narrative": null,
+      "content": "NonAbelian dipole radiation and the heavy quark expansion, Phys. Rev. Lett. 80,\n3189 (1998) [hep-ph/9708372].\n[60] S. Catani, B. R. Webber and G. Marchesini, QCD coherent branching and semiinclu-\nsive processes at large x, Nucl. Phys. B 349, 635 (1991); S. Catani and L. Trentadue,\nResummation of the QCD perturbative series for hard processes, Nucl. Phys. B 327,\n323 (1989);\n[61] S. J. Brodsky and X. G. Wu, Scale setting using the extended renormalization\ngroup and the Principle of Maximum Conformality: the QCD coupling constant\nat four loops, Phys. Rev. D 85, 034038 (2012) [Phys. Rev. D 86, 079",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-075",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 150)",
+      "pageStart": 150,
+      "pageEnd": 150,
+      "target": "../sections/sec-075-a-lexicon-page-150.md",
+      "narrative": null,
+      "content": "massive quarks and leptons close to threshold,” Phys. Lett. B 359, 355 (1995) [hep-\nph/9508274]; N. J. Watson, The gauge independent QCD eﬀective charge, Nucl.\nPhys. B 494, 388 (1997) [hep-ph/9606381]; The Pinch technique beyond one loop:\nThe gauge independent two loop quark self-energy, Nucl. Phys. B 552, 461 (1999)\n[hep-ph/9812202]; J. Papavassiliou, The Pinch technique at two loops: The case of\nmassless Yang–Mills theories, Phys. Rev. D 62, 045006 (2000) [hep-ph/9912338];\nD. Binosi and J. Papavassiliou, The QCD eﬀective charge to all orders, Nucl. Phys.\nProc. Suppl. 121, 281 (2003) [hep-ph/",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-076",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 151)",
+      "pageStart": 151,
+      "pageEnd": 151,
+      "target": "../sections/sec-076-a-lexicon-page-151.md",
+      "narrative": null,
+      "content": "and e+e−annihilation by perturbation theory in quantum chromodynamics, Sov.\nPhys. JETP 46, 641 (1977) [Zh. Eksp. Teor. Fiz. 73, 1216 (1977)].\n[73] E. Leader, A. V. Sidorov and D. B. Stamenov, Impact of CLAS and COMPASS\ndata on polarized parton densities and higher twist, Phys. Rev. D 75, 074027 (2007)\n[hep-ph/0612360].\n[74] D. J. Gross and C. H. Llewellyn Smith, High-energy neutrino-nucleon scattering,\ncurrent algebra and partons, Nucl. Phys. B 14, 337 (1969).\n[75] A. Deur et al., High precision determination of the Q2 evolution of the Bjorken\nSum, Phys. Rev. D 90, 012009 (2014) [arXiv:1405.78",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-077",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 152)",
+      "pageStart": 152,
+      "pageEnd": 152,
+      "target": "../sections/sec-077-a-lexicon-page-152.md",
+      "narrative": null,
+      "content": "P. Nogueira, T. van Ritbergen and J. A. M. Vermaseren, The three-loop QCD cal-\nculation of the moments of deep inelastic structure functions, Nucl. Phys. B 492,\n338 (1997) [hep-ph/9605317].\n[80] J. Blumlein, H. Bottcher and A. Guﬀanti, Non-singlet QCD analysis of deep in-\nelastic world data at O(α3\ns), Nucl. Phys. B 774, 182 (2007) [hep-ph/0607200];\nS. Alekhin, J. Blumlein and S. Moch, Parton distribution functions and bench-\nmark cross sections at NNLO, Phys. Rev. D 86, 054009 (2012) [arXiv:1202.2281\n[hep-ph]]; S. Alekhin, J. Blumlein and S. O. Moch, ABM news and benchmarks,\nPoS DIS 2013, 039",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-078",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 153)",
+      "pageStart": 153,
+      "pageEnd": 153,
+      "target": "../sections/sec-078-a-lexicon-page-153.md",
+      "narrative": null,
+      "content": "[87] F. Le Diberder and A. Pich, The perturbative QCD prediction to Rτ revisited,\nPhys. Lett. B 286, 147 (1992); F. Le Diberder and A. Pich, Testing QCD with τ\ndecays, Phys. Lett. B 289, 165 (1992).\n[88] G. Abbas, B. Ananthanarayan, I. Caprini and J. Fischer, Perturbative expan-\nsion of the QCD Adler function improved by renormalization-group summation\nand analytic continuation in the Borel plane, Phys. Rev. D 87, 014008 (2013)\n[arXiv:1211.4316 [hep-ph]].\n[89] R. Barate et al. [ALEPH Collaboration], Measurement of the axial–vector τ spectral\nfunctions and determination of αs(M 2\nτ ) from hadro",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-079",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 154)",
+      "pageStart": 154,
+      "pageEnd": 154,
+      "target": "../sections/sec-079-a-lexicon-page-154.md",
+      "narrative": null,
+      "content": "in e+e−annihilation at 192-GeV ≤√s ≤208-GeV, Phys. Lett. B 536, 217 (2002);\nP. Achard et al. [L3 Collaboration], Studies of hadronic event structure in e+e−\nannihilation from 30-GeV to 209-GeV with the L3 detector, Phys. Rept. 399, 71\n(2004) [hep-ex/0406049].\n[95] R. Abbate, M. Fickinger, A. H. Hoang, V. Mateu and I. W. Stewart, Thrust at\nN3LL with power corrections and a precision global ﬁt for αs(mZ), Phys. Rev. D 83,\n074021 (2011) [arXiv:1006.3080 [hep-ph]]; R. Abbate, M. Fickinger, A. H. Hoang,\nV. Mateu and I. W. Stewart, Precision thrust cumulant moments at N 3LL, Phys.\nRev. D 86, 094002",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-080",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 155)",
+      "pageStart": 155,
+      "pageEnd": 155,
+      "target": "../sections/sec-080-a-lexicon-page-155.md",
+      "narrative": null,
+      "content": "[101] K. Abe et al. [SLD Collaboration], Measurement of αs(M 2\nZ) from hadronic event\nobservables at the Z0 resonance, Phys. Rev. D 51, 962 (1995) [hep-ex/9501003].\n[102] P. Bolzoni, B. A. Kniehl and A. V. Kotikov, Average gluon and quark jet multi-\nplicities at higher orders, Nucl. Phys. B 875, 18 (2013) [arXiv:1305.6017 [hep-ph]].\n[103] V. Khachatryan et al. [CMS Collaboration], Constraints on parton distribution\nfunctions and extraction of the strong coupling constant from the inclusive jet\ncross section in pp collisions at √s = 7 TeV, Eur. Phys. J. C 75, 288 (2015)\n[arXiv:1410.6765 [hep-ex",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-081",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 156)",
+      "pageStart": 156,
+      "pageEnd": 156,
+      "target": "../sections/sec-081-a-lexicon-page-156.md",
+      "narrative": null,
+      "content": "[112] See e.g., G. P. Lepage, Lattice QCD for novices, hep-lat/0506036.\n[113] See e.g. the reviews: V. Bernard and U. G. Meissner, Ann. Rev. Nucl. Part. Sci. 57,\n33 (2007) doi:10.1146/annurev.nucl.56.080805.140449 [hep-ph/0611231]; S. Scherer,\nProg. Part. Nucl. Phys. 64, 1 (2010) [arXiv:0908.3425 [hep-ph]].\n[114] C. Michael, The running coupling from lattice gauge theory, Phys. Lett. B 283, 103\n(1992) [hep-lat/9205010]; S. P. Booth et al. [UKQCD Collaboration], The running\ncoupling from SU(3) lattice gauge theory, Phys. Lett. B 294, 385 (1992) [hep-\nlat/9209008].\n[115] A. Bazavov, N. Brambilla",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-082",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 157)",
+      "pageStart": 157,
+      "pageEnd": 157,
+      "target": "../sections/sec-082-a-lexicon-page-157.md",
+      "narrative": null,
+      "content": "Lett. 95, 052002 (2005) [hep-lat/0503005]; C. T. H. Davies et al. [HPQCD Collab-\noration], Update: Accurate determinations of αs from realistic lattice QCD, Phys.\nRev. D 78, 114507 (2008) [arXiv:0807.1687 [hep-lat]].\n[120] K. Maltman, D. Leinweber, P. Moran and A. Sternbeck, The realistic lattice de-\ntermination of αs(MZ) revisited, Phys. Rev. D 78, 114504 (2008) [arXiv:0807.2020\n[hep-lat]].\n[121] A. Spitz et al. [TXL Collaboration], αs from upsilon spectroscopy with dynamical\nWilson fermions, Phys. Rev. D 60, 074502 (1999) [hep-lat/9906009].\n[122] B. Blossier et al., The strong running coupli",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-083",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 158)",
+      "pageStart": 158,
+      "pageEnd": 158,
+      "target": "../sections/sec-083-a-lexicon-page-158.md",
+      "narrative": null,
+      "content": "[128] G. F. de Teramond and S. J. Brodsky, Light-front holography: A First Approx-\nimation to QCD, Phys. Rev. Lett. 102, 081601 (2009) [arXiv:0809.4899 [hep-ph]];\nG. F. de Teramond, H. G. Dosch and S. J. Brodsky, Kinematical and dynamical\naspects of higher-spin bound-state equations in holographic QCD, Phys. Rev. D 87,\n075005 (2013) [arXiv:1301.1651 [hep-ph]].\n[129] P. A. M. Dirac, Forms of relativistic dynamics, Rev. Mod. Phys. 21, 392 (1949).\n[130] S. J. Brodsky,\nG. F. de Teramond,\nH. G. Dosch and J. Erlich,\nLight-\nfront holographic QCD and emerging conﬁnement, Phys. Rept. 584, 1 (2015)\n[arX",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-084",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 159)",
+      "pageStart": 159,
+      "pageEnd": 159,
+      "target": "../sections/sec-084-a-lexicon-page-159.md",
+      "narrative": null,
+      "content": "[137] L. J. Hall and Y. Nomura, A complete theory of grand uniﬁcation in ﬁve–\ndimensions, Phys. Rev. D 66, 075004 (2002) [hep-ph/0205067].\n[138] D. d’Enterria and R. Perez-Ramos, Extraction of αs from the energy evolution\nof jet fragmentation functions at low z, arXiv:1408.2865 [hep-ph]; R. Perez-Ramos\nand D. d’Enterria, Determination of αs at NLO*+NNLL from a global ﬁt of the\nlow-z parton–to–hadron fragmentation functions in e+e−and DIS collisions, EPJ\nWeb Conf. 90, 04001 (2015).\n[139] D. d’Enterria and R. Perez-Ramos, arXiv:1505.02624 [hep-ph].\n[140] S. J. Brodsky, D. S. Hwang and I. Schmidt",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-085",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 160)",
+      "pageStart": 160,
+      "pageEnd": 160,
+      "target": "../sections/sec-085-a-lexicon-page-160.md",
+      "narrative": null,
+      "content": "[149] A. Courtoy, S. Scopetta and V. Vento, Non-perturbative momentum dependence\nof the coupling constant and hadronic models, Eur. Phys. J. A 47, 49 (2011)\n[arXiv:1102.1599 [hep-ph]].\n[150] R. J. Crewther and L. C. Tunstall, Origin of ∆I = 1/2 Rule for Kaon Decays:\nQCD Infrared Fixed Point, arXiv:1203.1321 [hep-ph]; ∆I = 1/2 rule for kaon\ndecays derived from QCD infrared ﬁxed point, Phys. Rev. D 91, no. 3, 034016\n(2015) [arXiv:1312.3319 [hep-ph]]; “Status of Chiral-Scale Perturbation Theory,\narXiv:1510.01322 [hep-ph].\n[151] M. R. Pennington, Strong Coupling Continuum QCD, AIP Conf. Proc. 1343",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-086",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 161)",
+      "pageStart": 161,
+      "pageEnd": 161,
+      "target": "../sections/sec-086-a-lexicon-page-161.md",
+      "narrative": null,
+      "content": "[159] B. Bolder, T. Struckmann, G. S. Bali, N. Eicker, T. Lippert, B. Orth, K. Schilling\nand P. Ueberholz, A High precision study of the Q anti-Q potential from Wil-\nson loops in the regime of string breaking, Phys. Rev. D 63, 074504 (2001) [hep-\nlat/0005018].\n[160] Y. L. Dokshitzer, V. A. Khoze and S. I. Troian, Speciﬁc features of heavy quark\nproduction. LPHD approach to heavy particle spectra, Phys. Rev. D 53, 89 (1996)\n[hep-ph/9506425]; Y. L. Dokshitzer, A. Lucenti, G. Marchesini and G. P. Salam,\nOn the universality of the Milan factor for 1 / Q power corrections to jet shapes,\nJHEP 9805,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-087",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 162)",
+      "pageStart": 162,
+      "pageEnd": 162,
+      "target": "../sections/sec-087-a-lexicon-page-162.md",
+      "narrative": null,
+      "content": "Coulomb gauge QCD on isotropic and anisotropic lattices, Phys. Rev. D 83, 114503\n(2011) [arXiv:1105.6185 [hep-lat]].\n[167] A. Cucchieri and D. Zwanziger, Gluon propagator and conﬁnement scenario\nin Coulomb gauge, Nucl. Phys. Proc. Suppl. 119, 727 (2003) [hep-lat/0209068];\nJ. Greensite and S. Olejnik, Coulomb energy, vortices, and conﬁnement, Phys. Rev.\nD 67, 094503 (2003) [hep-lat/0302018].\n[168] A. I. Sanda, A Nonperturbative Determination of α(q2) and Its Experimental\nImplications, Phys. Rev. Lett. 42, 1658 (1979).\n[169] T. Banks and A. Zaks, On the Phase Structure of Vector-Like Gauge Theor",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-088",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 163)",
+      "pageStart": 163,
+      "pageEnd": 163,
+      "target": "../sections/sec-088-a-lexicon-page-163.md",
+      "narrative": null,
+      "content": "G. M. Prosperi and C. Simolo, QCD coupling below 1 GeV from quarkonium spec-\ntrum, Phys. Rev. D 77, 034013 (2008) [arXiv:0705.1695 [hep-ph]].\n[175] M. Burkardt, Transverse force on quarks in deep-inelastic scattering, Phys. Rev.\nD 88, 114502 (2013) [arXiv:0810.3589 [hep-ph]].\n[176] Y. L. Dokshitzer, G. Marchesini and B. R. Webber, Dispersive approach to power\nbehaved contributions in QCD hard processes, Nucl. Phys. B 469, 93 (1996) [hep-\nph/9512336].\n[177] Y. L. Dokshitzer and B. R. Webber, Calculation of power corrections to hadronic\nevent shapes, Phys. Lett. B 352, 451 (1995) [hep-ph/9504219",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-089",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 164)",
+      "pageStart": 164,
+      "pageEnd": 164,
+      "target": "../sections/sec-089-a-lexicon-page-164.md",
+      "narrative": null,
+      "content": "laboration], Precision measurement of the deuteron spin structure function g1(d),\nPhys. Rev. Lett. 75, 25 (1995); K. Abe et al. [E143 Collaboration], Measurements\nof the proton and deuteron spin structure function g2 and asymmetry A2, Phys.\nRev. Lett. 76, 587 (1996) [hep-ex/9511013]; K. Abe et al. [E143 Collaboration],\nMeasurements of the Q**2 dependence of the proton and deuteron spin structure\nfunctions g1(p) and g1(d), Phys. Lett. B 364, 61 (1995) [hep-ex/9511015]; K. Abe\net al. [E143 Collaboration], Measurements of the proton and deuteron spin structure\nfunctions g(1) and g(2), Phys. Rev.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-090",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 165)",
+      "pageStart": 165,
+      "pageEnd": 165,
+      "target": "../sections/sec-090-a-lexicon-page-165.md",
+      "narrative": null,
+      "content": "the proton and deuteron spin structure functions g(2) and asymmetries A(2), Phys.\nLett. B 553, 18 (2003) [hep-ex/0204028].\n[185] A. Deur et al., Experimental determination of the evolution of the Bjorken integral\nat low Q2, Phys. Rev. Lett. 93, 212001 (2004) [hep-ex/0407007]; A. Deur et al.,\nExperimental study of isovector spin sum rules, Phys. Rev. D 78, 032001 (2008)\n[arXiv:0802.3198 [nucl-ex]],\n[186] V. Y. Alexakhin et al. [COMPASS Collaboration], The Deuteron Spin-dependent\nStructure Function g1(d) and its First Moment, Phys. Lett. B 647, 8 (2007) [hep-\nex/0609038]; M. G. Alekseev et al. [",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-091",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 166)",
+      "pageStart": 166,
+      "pageEnd": 166,
+      "target": "../sections/sec-091-a-lexicon-page-166.md",
+      "narrative": null,
+      "content": "dressed gluon approximation: The Average thrust as a case study, JHEP 9911,\n016 (1999) [hep-ph/9908458]; E. Gardi and G. Grunberg, A Dispersive approach to\nSudakov resummation, Nucl. Phys. B 794, 61 (2008) [arXiv:0709.2877 [hep-ph]].\n[192] G. Grunberg, Infrared ﬁnite coupling in Sudakov resummation, hep-ph/0601140.\n[193] J. Botts and G. F. Sterman, Hard Elastic Scattering in QCD: Leading Behavior,\nNucl. Phys. B 325, 62 (1989); H. n. Li and G. F. Sterman, The Perturbative pion\nform-factor with Sudakov suppression, Nucl. Phys. B 381, 129 (1992).\n[194] V. de Alfaro, S. Fubini and G. Furlan, Confo",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-092",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 167)",
+      "pageStart": 167,
+      "pageEnd": 167,
+      "target": "../sections/sec-092-a-lexicon-page-167.md",
+      "narrative": null,
+      "content": "[203] S. Catto and F. Gursey, Algebraic treatment of eﬀective supersymmetry, Nuovo\nCim. A 86, 201 (1985).\n[204] D. B. Lichtenberg, Whither hadron supersymmetry?, arXiv:hep-ph/9912280.\n[205] A. P. Trawinski, S. D. Glazek, S. J. Brodsky, G. F. de Teramond and\nH. G. Dosch, Eﬀective conﬁning potentials for QCD, Phys. Rev. D 90, 074017\n(2014) [arXiv:1403.5651 [hep-ph]].\n[206] A. Karch, E. Katz, D. T. Son and M. A. Stephanov, Linear conﬁnement and\nAdS/QCD, Phys. Rev. D 74, 015005 (2006) [hep-ph/0602229].\n[207] I. C. Cloet and C. D. Roberts, Explanation and Prediction of Observables using\nContinuum S",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-093",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 168)",
+      "pageStart": 168,
+      "pageEnd": 168,
+      "target": "../sections/sec-093-a-lexicon-page-168.md",
+      "narrative": null,
+      "content": "Quark Systems, Ann. Rev. Nucl. Part. Sci. 37, 325 (1987); D. Ebert, R. N. Faustov\nand V. O. Galkin, Quark - anti-quark potential with retardation and radiative\ncontributions and the heavy quarkonium mass spectra, Phys. Rev. D 62, 034014\n(2000) [hep-ph/9911283]; L. P. Fulcher, Perturbative QCD, a universal QCD scale,\nlong range spin orbit potential, and the properties of heavy quarkonia, Phys. Rev.\nD 44, 2079 (1991); S. Jacobs, M. G. Olsson and C. Suchyta, III, Comparing the\nSchrodinger and Spinless Salpeter Equations for Heavy Quark Bound States, Phys.\nRev. D 33, 3338 (1986) [Phys. Rev. D 34,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-094",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 169)",
+      "pageStart": 169,
+      "pageEnd": 169,
+      "target": "../sections/sec-094-a-lexicon-page-169.md",
+      "narrative": null,
+      "content": "quarks, Phys. Rev. D 62, 054503 (2000) [hep-lat/0003012]; C. W. Bernard et al.,\nThe QCD spectrum with three quark ﬂavors, Phys. Rev. D 64, 054506 (2001) [hep-\nlat/0104002]; S. Necco and R. Sommer, The N(f) = 0 heavy quark potential from\nshort to intermediate distances, Nucl. Phys. B 622, 328 (2002) [hep-lat/0108008];\nT. T. Takahashi, H. Suganuma, Y. Nemoto and H. Matsufuru, Detailed analy-\nsis of the three quark potential in SU(3) lattice QCD, Phys. Rev. D 65, 114509\n(2002) [hep-lat/0204011]; S. Aoki et al. [JLQCD Collaboration], Light hadron spec-\ntroscopy with two ﬂavors of O(a) improved dyn",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-095",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 170)",
+      "pageStart": 170,
+      "pageEnd": 170,
+      "target": "../sections/sec-095-a-lexicon-page-170.md",
+      "narrative": null,
+      "content": "A. M. Badalian and Y. A. Simonov, Freezing of alpha(s)(Q**2) in e+ e- annihila-\ntion, Phys. Atom. Nucl. 60, 630 (1997) [Yad. Fiz. 60, 714 (1997)]. A. M. Badalian,\nRunning coupling constant in lattice QCD and nonperturbative eﬀects, Phys. Atom.\nNucl. 60, 1003 (1997) [Yad. Fiz. 60, 1122 (1997)].\n[221] S. Godfrey and N. Isgur, Mesons in a Relativized Quark Model with Chromody-\nnamics, Phys. Rev. D 32, 189 (1985).\n[222] T. Zhang and R. Koniuk, A Relativistic quark model, Phys. Lett. B 244, 493\n(1990). T. Zhang and R. Koniuk, Heavy quark mesons in a relativistic quark model,\nPhys. Rev. D 43, 1688 (",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-096",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 171)",
+      "pageStart": 171,
+      "pageEnd": 171,
+      "target": "../sections/sec-096-a-lexicon-page-171.md",
+      "narrative": null,
+      "content": "Phys. 58, 79 (2012) [arXiv:1201.3366 [nucl-th]]; C. D. Roberts and S. M. Schmidt,\nSchwinger–Dyson equations: Density, temperature and continuum strong QCD,\nProg. Part. Nucl. Phys. 45, S1 (2000) [nucl-th/0005064]; C. D. Roberts and\nA. G. Williams, Schwinger–Dyson equations and their application to hadronic\nphysics, Prog. Part. Nucl. Phys. 33, 477 (1994) [hep-ph/9403224].\n[230] R. Alkofer and L. von Smekal, The Infrared behavior of QCD Green’s functions:\nConﬁnement dynamical symmetry breaking, and hadrons as relativistic bound\nstates, Phys. Rept. 353, 281 (2001) [hep-ph/0007355].\n[231] C. S. Fis",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-097",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 172)",
+      "pageStart": 172,
+      "pageEnd": 172,
+      "target": "../sections/sec-097-a-lexicon-page-172.md",
+      "narrative": null,
+      "content": "[239] A. C. Aguilar and J. Papavassiliou, Infrared ﬁnite ghost propagator in the Feynman\ngauge, Phys. Rev. D 77, 125022 (2008) [arXiv:0712.0780 [hep-ph]].\n[240] A. C. Aguilar and J. Papavassiliou, Power-law running of the eﬀective gluon mass,\nEur. Phys. J. A 35, 189 (2008) [arXiv:0708.4320 [hep-ph]].\n[241] A. C. Aguilar and J. Papavassiliou, Gluon mass generation in the PT-BFM scheme,\nJHEP 0612, 012 (2006) [hep-ph/0610040].\n[242] M. A. L. Capri, V. E. R. Lemes, R. F. Sobreiro, S. P. Sorella and R. Thibes,\nThe Gluon and ghost propagators in Euclidean Yang–Mills theory in the maximal\nAbelian gau",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-098",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 173)",
+      "pageStart": 173,
+      "pageEnd": 173,
+      "target": "../sections/sec-098-a-lexicon-page-173.md",
+      "narrative": null,
+      "content": "[249] C. Lerche and L. von Smekal, On the infrared exponent for gluon and ghost prop-\nagation in Landau gauge QCD, Phys. Rev. D 65, 125006 (2002) [hep-ph/0202194].\n[250] C. S. Fischer, R. Alkofer and H. Reinhardt, The Elusiveness of infrared critical ex-\nponents in Landau gauge Yang–Mills theories, Phys. Rev. D 65, 094008 (2002) [hep-\nph/0202195]; C. S. Fischer and R. Alkofer, Infrared exponents and running coupling\nof SU(N) Yang–Mills theories, Phys. Lett. B 536, 177 (2002) [hep-ph/0202202];\n[251] R. Alkofer, C. S. Fischer and L. von Smekal, The Infrared behavior of the running\ncoupling in La",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-099",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 174)",
+      "pageStart": 174,
+      "pageEnd": 174,
+      "target": "../sections/sec-099-a-lexicon-page-174.md",
+      "narrative": null,
+      "content": "[258] J. M. Pawlowski, D. F. Litim, S. Nedelko and L. von Smekal, Infrared behavior\nand ﬁxed points in Landau gauge QCD, Phys. Rev. Lett. 93, 152002 (2004) [hep-\nth/0312324].\n[259] S. Furui and H. Nakajima, What the Gribov copy tells about conﬁnement and\nthe theory of dynamical chiral symmetry breaking, Phys. Rev. D 70, 094504 (2004)\n[hep-lat/0403021]; S. Furui and H. Nakajima, Infrared features of unquenched Lat-\ntice Landau Gauge QCD, Few Body Syst. 40, 101 (2006) [hep-lat/0503029]; S. Fu-\nrui, Propagator of the lattice domain wall fermion and the staggered fermion, Few\nBody Syst. 45, 51 (20",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-100",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 175)",
+      "pageStart": 175,
+      "pageEnd": 175,
+      "target": "../sections/sec-100-a-lexicon-page-175.md",
+      "narrative": null,
+      "content": "012 (2008) [arXiv:0801.2721 [hep-ph]]; P. Boucaud, J. P. Leroy, A. Le Yaouanc,\nJ. Micheli, O. Pene and J. Rodriguez-Quintero, On the IR behaviour of the Landau-\ngauge ghost propagator, JHEP 0806, 099 (2008) [arXiv:0803.2161 [hep-ph]].\n[266] J. M. Cornwall and G. Tiktopoulos, On-Shell Asymptotics of Nonabelian Gauge\nTheories, Phys. Rev. Lett. 35, 338 (1975); J. M. Cornwall and G. Tiktopoulos,\nInfrared Behavior of Nonabelian Gauge Theories, Phys. Rev. D 13, 3370 (1976);\nJ. M. Cornwall and G. Tiktopoulos, Infrared Behavior of Nonabelian Gauge The-\nories. 2., Phys. Rev. D 15, 2937 (1977); J. M. Co",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-101",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 176)",
+      "pageStart": 176,
+      "pageEnd": 176,
+      "target": "../sections/sec-101-a-lexicon-page-176.md",
+      "narrative": null,
+      "content": "[274] C. S. Fischer, A. Maas, J. M. Pawlowski and L. von Smekal, Large vol-\nume behaviour of Yang–Mills propagators, Annals Phys. 322, 2916 (2007) [hep-\nph/0701050].\n[275] C. Becchi, A. Rouet and R. Stora, Renormalization of Gauge Theories, Annals\nPhys. 98, 287 (1976). I. V. Tyutin, Gauge Invariance in Field Theory and Statistical\nPhysics in Operator Formalism, arXiv:0812.0580 [hep-th].\n[276] T. Kugo and I. Ojima, Local Covariant Operator Formalism of Nonabelian Gauge\nTheories and Quark Conﬁnement Problem, Prog. Theor. Phys. Suppl. 66, 1 (1979);\nT. Kugo, The Universal renormalization factors Z",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-102",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 177)",
+      "pageStart": 177,
+      "pageEnd": 177,
+      "target": "../sections/sec-102-a-lexicon-page-177.md",
+      "narrative": null,
+      "content": "[285] D. Binosi and J. Papavassiliou, Pinch Technique: Theory and Applications, Phys.\nRept. 479, 1 (2009) [arXiv:0909.2536 [hep-ph]]; J. M. Cornwall, J. Papavassiliou\nand D. Binosi, The Pinch Technique and its Applications to Non-Abelian Gauge\nTheories (Cambridge Monographs on Particle Physics, Nuclear Physics and Cos-\nmology), Cambridge University Press (2011).\n[286] C. R. Ji, A. F. Sill and R. M. Lombard, Leading Order Perturbative QCD Cal-\nculation of Nucleon Dirac Form-factors, Phys. Rev. D 36, 165 (1987); C. R. Ji\nand F. Amiri, Perturbative QCD Analysis of the Pion Form-factor Using a Fro",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-103",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 178)",
+      "pageStart": 178,
+      "pageEnd": 178,
+      "target": "../sections/sec-103-a-lexicon-page-178.md",
+      "narrative": null,
+      "content": "[nucl-th]]; S. x. Qin, L. Chang, Y. x. Liu, C. D. Roberts and D. J. Wilson, In-\nvestigation of rainbow-ladder truncation for excited and exotic mesons, Phys. Rev.\nC 85, 035202 (2012) [arXiv:1109.3459 [nucl-th]]; D. Binosi, L. Chang, J. Papavas-\nsiliou and C. D. Roberts, Bridging a gap between continuum-QCD and ab initio\npredictions of hadron observables, Phys. Lett. B 742, 183 (2015) [arXiv:1412.4782\n[nucl-th]].\n[293] C. W. Bernard, Monte Carlo Evaluation of the Eﬀective Gluon Mass, Phys. Lett.\nB 108, 431 (1982); C. W. Bernard, Adjoint Wilson Lines and the Eﬀective Gluon\nMass, Nucl. Phys. B 21",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-104",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 179)",
+      "pageStart": 179,
+      "pageEnd": 179,
+      "target": "../sections/sec-104-a-lexicon-page-179.md",
+      "narrative": null,
+      "content": "[299] P. Marenzoni, G. Martinelli and N. Stella, The Gluon propagator on a large vol-\nume, at beta = 6.0, Nucl. Phys. B 455, 339 (1995) [hep-lat/9410011].\n[300] O. Oliveira and P. Bicudo, Running Gluon Mass from Landau Gauge Lattice QCD\nPropagator, J. Phys. G 38, 045003 (2011) [arXiv:1002.4151 [hep-lat]].\n[301] M. A. L. Capri, D. Dudal, V. E. R. Lemes, R. F. Sobreiro, S. P. Sorella, R. Thibes\nand H. Verschelde, The Gribov–Zwanziger action in the presence of the gauge in-\nvariant, nonlocal mass operator Tr\nR\nd4xF(µν)(D2)−1F(µν) in the Landau gauge,\nEur. Phys. J. C 52, 459 (2007) [arXiv:0705.359",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-105",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 180)",
+      "pageStart": 180,
+      "pageEnd": 180,
+      "target": "../sections/sec-105-a-lexicon-page-180.md",
+      "narrative": null,
+      "content": "[311] M. Q. Huber, D. R. Campagnari and H. Reinhardt, Vertex functions of Coulomb\ngauge Yang–Mills theory, Phys. Rev. D 91, 025014 (2015) [arXiv:1410.4766 [hep-\nph]].\n[312] M. Stingl, A Systematic extended iterative solution for quantum chromodynamics,\nZ. Phys. A 353, 423 (1996) [hep-th/9502157]; L. Driesen, J. Fromm, J. Kuhrs and\nM. Stingl, Extended iterative scheme for QCD: Three point vertices, Eur. Phys. J. A\n4, 381 (1999) [hep-th/9808152]; L. Driesen and M. Stingl, Extended iterative scheme\nfor QCD: The Four gluon vertex, Eur. Phys. J. A 4, 401 (1999) [hep-th/9808155].\n[313] C. Kellermann",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-106",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 181)",
+      "pageStart": 181,
+      "pageEnd": 181,
+      "target": "../sections/sec-106-a-lexicon-page-181.md",
+      "narrative": null,
+      "content": "C. D. Roberts, Looking into the matter of light-quark hadrons, Few Body Syst. 52,\n345 (2012) [arXiv:1109.6325 [nucl-th]].\n[318] C. S. Fischer and D. Zwanziger, Infrared behaviour and running couplings in in-\nterpolating gauges in QCD, Phys. Rev. D 72, 054005 (2005) [hep-ph/0504244].\n[319] R. Alkofer, A. Maas and D. Zwanziger, Truncating ﬁrst-order Schwinger–Dyson\nequations in Coulomb-Gauge Yang–Mills theory, Few Body Syst. 47, 73 (2010)\n[arXiv:0905.4594 [hep-ph]].\n[320] M. Q. Huber, Gluon and ghost propagators in linear covariant gauges, Phys. Rev.\nD 91, 085018 (2015) [arXiv:1502.04057 [hep-ph",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-107",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 182)",
+      "pageStart": 182,
+      "pageEnd": 182,
+      "target": "../sections/sec-107-a-lexicon-page-182.md",
+      "narrative": null,
+      "content": "(2009) [arXiv:0812.2761 [hep-lat]]; V. G. Bornyakov, E. M. Ilgenfritz, C. Litwinski,\nV. K. Mitrjushkin and M. Muller-Preussker, Landau gauge ghost propagator and\nrunning coupling in SU(2) lattice gauge theory, Phys. Rev. D 92, 074505 (2015)\n[arXiv:1302.5943 [hep-lat]].\n[327] E.-M. Ilgenfritz, M. Muller-Preussker, A. Sternbeck, A. Schiller and I. L. Bogolub-\nsky, Landau gauge gluon and ghost propagators from lattice QCD, Braz. J. Phys.\n37, 193 (2007) [hep-lat/0609043]; E. M. Ilgenfritz, C. Menz, M. Muller-Preussker,\nA. Schiller and A. Sternbeck, SU(3) Landau gauge gluon and ghost propagators\nus",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-108",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 183)",
+      "pageStart": 183,
+      "pageEnd": 183,
+      "target": "../sections/sec-108-a-lexicon-page-183.md",
+      "narrative": null,
+      "content": "[332] A. Ayala, A. Bashir, D. Binosi, M. Cristoforetti and J. Rodriguez-Quintero, Quark\nﬂavour eﬀects on gluon and ghost propagators, Phys. Rev. D 86, 074512 (2012)\n[arXiv:1208.0795 [hep-ph]].\n[333] A. Maas, Some more details of minimal-Landau-gauge SU(2) Yang–Mills propa-\ngators, Phys. Rev. D 91, 034502 (2015) [arXiv:1402.5050 [hep-lat]].\n[334] A. Maas, A. Cucchieri and T. Mendes, On the infrared behavior of Green’s func-\ntions in Yang–Mills theory, [hep-lat/0610006].\n[335] A. Cucchieri and T. Mendes, Constraints on the IR behavior of the gluon propa-\ngator in Yang–Mills theories, Phys. Rev.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-109",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 184)",
+      "pageStart": 184,
+      "pageEnd": 184,
+      "target": "../sections/sec-109-a-lexicon-page-184.md",
+      "narrative": null,
+      "content": "[339] R. Horsley, H. Perlt, P. E. L. Rakow, G. Schierholz and A. Schiller, The SU(3)\nBeta Function from Numerical Stochastic Perturbation Theory, Phys. Lett. B 728,\n1 (2014) [arXiv:1309.4311 [hep-lat]].\n[340] N. Vandersickel and D. Zwanziger, The Gribov problem and QCD dynamics, Phys.\nRept. 520, 175 (2012) [arXiv:1202.1491 [hep-th]].\n[341] F. Shoji, T. Suzuki, H. Kodama and A. Nakamura, A New gauge ﬁxing method\nfor Abelian projection, Phys. Lett. B 476, 199 (2000) [hep-lat/9910042]; H. Aiso\net al. [Nal-Yamagata Collaboration], Gauge ﬁxing and gluon propagators, Prog.\nTheor. Phys. Suppl. 122, 1",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-110",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 185)",
+      "pageStart": 185,
+      "pageEnd": 185,
+      "target": "../sections/sec-110-a-lexicon-page-185.md",
+      "narrative": null,
+      "content": "[347] M. Semenov-Tyan-Shanskii and V. Franke, Zap. Nauch. Sem. Leningrad. Otde-\nleniya Matematicheskogo Instituta im V. A. Steklov, AN SSSR, vol 120, (1982) 159\n(New York: Plenum Press 1986); R. Friedberg, T. D. Lee, Y. Pang and H. C. Ren,\nA Soluble gauge model with Gribov type copies, Annals Phys. 246, 381 (1996).\nG. Dell’Antonio and D. Zwanziger, All gauge orbits and some Gribov copies en-\ncompassed by the Gribov horizon, Proceedings of the NATO Advanced Workshop\non Probabilistic Methods in Quantum Field Theory and Quantum Gravity, Cargese\n1989, Plenum. P. Damgaard, H. Huﬀel and A. Rosenblum",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-111",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 186)",
+      "pageStart": 186,
+      "pageEnd": 186,
+      "target": "../sections/sec-111-a-lexicon-page-186.md",
+      "narrative": null,
+      "content": "[353] J. A. Gracey, Low momentum propagators at two loops in gluon mass model, J.\nPhys. A 47, 445401 (2014) [arXiv:1409.0455 [hep-ph]].\n[354] A. G. Williams, Nonperturbative QCD, gauge ﬁxing, Gribov copies, and the lat-\ntice, Prog. Theor. Phys. Suppl. 151, 154 (2003) [hep-lat/0304003].\n[355] E. Nelson, Derivation of the Schrodinger equation from Newtonian mechanics,\nPhys. Rev. 150, 1079 (1966); G. Parisi and Y. s. Wu, Perturbation Theory Without\nGauge Fixing, Sci. Sin. 24, 483 (1981).\n[356] D. Zwanziger, Time independent stochastic quantization, DS equations, and in-\nfrared critical exponents",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-112",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 187)",
+      "pageStart": 187,
+      "pageEnd": 187,
+      "target": "../sections/sec-112-a-lexicon-page-187.md",
+      "narrative": null,
+      "content": "A. I. Alekseev, Eﬀective method for calculating the analytic QCD coupling constant,\nPhys. Atom. Nucl. 65, 1678 (2002) [Yad. Fiz. 65, 1722 (2002)].\n[361] A. I. Alekseev, Strong coupling constant to four loops in the analytic approach to\nQCD, Few Body Syst. 32, 193 (2003) [hep-ph/0211339].\n[362] D. V. Shirkov and I. L. Solovtsov, Ten years of the Analytic Perturbation Theory\nin QCD, Theor. Math. Phys. 150, 132 (2007) [hep-ph/0611229]; D. Shirkov, Large\nregular QCD coupling at Low Energy?, arXiv:0807.1404 [hep-ph]; N. G. Stefanis,\nTaming Landau singularities in QCD perturbation theory: The Analyt",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-113",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 188)",
+      "pageStart": 188,
+      "pageEnd": 188,
+      "target": "../sections/sec-113-a-lexicon-page-188.md",
+      "narrative": null,
+      "content": "[369] A. V. Nesterenko, Quark - anti-quark potential in the analytic approach to QCD,\nPhys. Rev. D 62, 094028 (2000) [hep-ph/9912351]; A. V. Nesterenko, Nonpertur-\nbative aspects of the QCD analytic invariant charge, Nucl. Phys. Proc. Suppl. 133,\n59 (2004) [hep-ph/0307283].\n[370] N. G. Stefanis, W. Schroers and H. C. Kim, Analytic coupling and Sudakov eﬀects\nin exclusive processes: Pion and gamma* gamma —¿ pi0 form-factors, Eur. Phys.\nJ. C 18, 137 (2000) [hep-ph/0005218].\n[371] D. V. Shirkov, Analytic perturbation theory in analyzing some QCD observables,\nEur. Phys. J. C 22, 331 (2001) [hep-ph",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-114",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 189)",
+      "pageStart": 189,
+      "pageEnd": 189,
+      "target": "../sections/sec-114-a-lexicon-page-189.md",
+      "narrative": null,
+      "content": "ph/9809510]; R. S. Pasechnik, D. V. Shirkov and O. V. Teryaev, Bjorken Sum Rule\nand pQCD frontier on the move, Phys. Rev. D 78, 071902 (2008) [arXiv:0808.0066\n[hep-ph]]; R. S. Pasechnik, D. V. Shirkov, O. V. Teryaev, O. P. Solovtsova and\nV. L. Khandramai, Nucleon spin structure and pQCD frontier on the move, Phys.\nRev. D 81, 016010 (2010) [arXiv:0911.3297 [hep-ph]]; R. S. Pasechnik, J. Soﬀer and\nO. V. Teryaev, Nucleon spin structure at low momentum transfers, Phys. Rev. D\n82, 076007 (2010) [arXiv:1009.3355 [hep-ph]]; V. L. Khandramai, R. S. Pasechnik,\nD. V. Shirkov, O. P. Solovtsova and O. V.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-115",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 190)",
+      "pageStart": 190,
+      "pageEnd": 190,
+      "target": "../sections/sec-115-a-lexicon-page-190.md",
+      "narrative": null,
+      "content": "[381] A. C. Aguilar, A. V. Nesterenko and J. Papavassiliou, Infrared enhanced analytic\ncoupling and chiral symmetry breaking in QCD, J. Phys. G 31, 997 (2005) [hep-\nph/0504195].\n[382] A. I. Alekseev and B. A. Arbuzov, An Invariant charge model for all q2 > 0 in\nQCD and gluon condensate, Mod. Phys. Lett. A 20, 103 (2005) [hep-ph/0411339];\nA. I. Alekseev and B. A. Arbuzov, Analyticity and minimality of nonperturbative\ncontributions in perturbative region for alpha-s, Mod. Phys. Lett. A 13, 1747 (1998)\n[hep-ph/9704228]; A. I. Alekseev, Analytic invariant charge in QCD with suppres-\nsion of nonper",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-116",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 191)",
+      "pageStart": 191,
+      "pageEnd": 191,
+      "target": "../sections/sec-116-a-lexicon-page-191.md",
+      "narrative": null,
+      "content": "[390] A. Courtoy and S. Liuti, Extraction of αs from deep inelastic scattering at large\nx, Phys. Lett. B 726, 320 (2013) [arXiv:1302.4439 [hep-ph]].\n[391] M. Frasca, Infrared Gluon and Ghost Propagators, Phys. Lett. B 670, 73 (2008)\n[arXiv:0709.2042 [hep-th]]; M. Frasca, Yang–Mills Propagators and QCD, Nucl.\nPhys. Proc. Suppl. 186, 260 (2009) [arXiv:0807.4299 [hep-ph]]. M. Frasca, Mapping\na Massless Scalar Field Theory on a Yang–Mills Theory: Classical Case, Mod. Phys.\nLett. A 24, 2425 (2009) [arXiv:0903.2357 [math-ph]].\n[392] N. N. Bogoliubov, Sov. Phys.-Usp. 67 (1959) 236; For a review, see",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-117",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 192)",
+      "pageStart": 192,
+      "pageEnd": 192,
+      "target": "../sections/sec-117-a-lexicon-page-192.md",
+      "narrative": null,
+      "content": "(2012) [arXiv:1206.2366 [hep-ph]]; T. A. Ryttov and R. Shrock, An Analysis of\nScheme Transformations in the Vicinity of an Infrared Fixed Point, Phys. Rev. D\n86, 085005 (2012) [arXiv:1206.6895 [hep-th]]; R. Shrock, Study of Scheme Trans-\nformations to Remove Higher-Loop Terms in the β Function of a Gauge Theory,\nPhys. Rev. D 88, 036003 (2013) [arXiv:1305.6524 [hep-ph]]; R. Shrock, Generalized\nScheme Transformations for the Elimination of Higher-Loop Terms in the Beta\nFunction of a Gauge Theory, Phys. Rev. D 90, 045011 (2014) [arXiv:1405.6244\n[hep-th]]; G. Choi and R. Shrock, New Scheme Transfo",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-118",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 193)",
+      "pageStart": 193,
+      "pageEnd": 193,
+      "target": "../sections/sec-118-a-lexicon-page-193.md",
+      "narrative": null,
+      "content": "M(eta(b)), Phys. Rev. D 49, 6007 (1994) [hep-ph/9310236]; S. Titard and F. J. Yn-\ndurain, Rigorous QCD evaluation of spectrum and other properties of heavy q\nanti-q systems. 2. Bottomium with n=2, l = 0, 1, Phys. Rev. D 51, 6348 (1995)\n[hep-ph/9403400]; S. Titard and F. J. Yndurain, The l = 1 hyperﬁne splitting in\nbottomonium as a precise probe of the QCD vacuum, Phys. Lett. B 351, 541 (1995)\n[hep-ph/9501338]; A. Pineda, More nonperturbative corrections to the ﬁne and hy-\nperﬁne splitting in the heavy quarkonium, Phys. Rev. D 55, 407 (1997) [Phys. Rev.\nD 59, 099901 (1999)] [hep-ph/9605424]; A.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-119",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 194)",
+      "pageStart": 194,
+      "pageEnd": 194,
+      "target": "../sections/sec-119-a-lexicon-page-194.md",
+      "narrative": null,
+      "content": "[409] J. Blumlein and H. Bottcher, QCD analysis of polarized deep inelastic data and\nparton distributions, Nucl. Phys. B 636, 225 (2002) [hep-ph/0203155].\n[410] X. Zheng et al. [Jeﬀerson Lab Hall A Collaboration], Precision measurement of\nthe neutron spin asymmetry AN\n1 and spin ﬂavor decomposition in the valence quark\nregion, Phys. Rev. Lett. 92, 012004 (2004) [nucl-ex/0308011]; X. Zheng et al. [Jef-\nferson Lab Hall A Collaboration], Precision measurement of the neutron spin asym-\nmetries and spin-dependent structure functions in the valence quark region, Phys.\nRev. C 70, 065207 (2004) [nucl-",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1604.08082v5/blocks/prose-sec-120",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Lexicon (page 195)",
+      "pageStart": 195,
+      "pageEnd": 195,
+      "target": "../sections/sec-120-a-lexicon-page-195.md",
+      "narrative": null,
+      "content": "Maximum Conformality,” Phys. Rev. D 93, no. 1, 014004 (2016) [arXiv:1508.03739\n[hep-ph]].\n[415] R. Horsley et al., Wilson loops to 20th order numerical stochastic perturbation the-\nory, Phys. Rev. D 86, 054502 (2012) [arXiv:1205.1659 [hep-lat]]; C. Bauer, G. S. Bali\nand A. Pineda, Compelling evidence of renormalons in QCD from high order pertur-\nbative expansions, Phys. Rev. Lett. 108, 242002 (2012) [arXiv:1111.3946 [hep-ph]];\nG. S. Bali, C. Bauer, A. Pineda and C. Torrero, Perturbative expansion of the en-\nergy of static sources at large orders in four–dimensional SU(3) gauge theory, Phys.\nRe",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

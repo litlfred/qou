@@ -468,11 +468,11 @@
           "heading": false
         },
         {
-          "term": "ﬁeld theories",
+          "term": "quantum moduli",
           "heading": false
         },
         {
-          "term": "quantum moduli",
+          "term": "ﬁeld theories",
           "heading": false
         },
         {
@@ -480,7 +480,7 @@
           "heading": false
         },
         {
-          "term": "gauge theory",
+          "term": "moduli space",
           "heading": false
         }
       ],
@@ -863,10 +863,6 @@
           "heading": false
         },
         {
-          "term": "massless particles",
-          "heading": false
-        },
-        {
           "term": "magnetic monopole",
           "heading": false
         },
@@ -875,15 +871,19 @@
           "heading": false
         },
         {
+          "term": "massless particles",
+          "heading": false
+        },
+        {
           "term": "massless ﬁelds",
           "heading": false
         },
         {
-          "term": "becomes massless",
+          "term": "bps-saturated one-particle",
           "heading": false
         },
         {
-          "term": "bps-saturated one-particle",
+          "term": "becomes massless",
           "heading": false
         },
         {
@@ -935,7 +935,7 @@
           "heading": false
         },
         {
-          "term": "four massless",
+          "term": "higgs branches",
           "heading": false
         }
       ],
@@ -1055,11 +1055,11 @@
           "heading": true
         },
         {
-          "term": "instanton amplitude",
+          "term": "one-instanton amplitude",
           "heading": false
         },
         {
-          "term": "one-instanton amplitude",
+          "term": "instanton amplitude",
           "heading": false
         },
         {
@@ -1075,11 +1075,11 @@
           "heading": false
         },
         {
-          "term": "massive theory",
+          "term": "monodromies conjugate",
           "heading": false
         },
         {
-          "term": "monodromies conjugate",
+          "term": "cubic term",
           "heading": false
         }
       ],
@@ -1203,11 +1203,11 @@
           "heading": false
         },
         {
-          "term": "massless elementary",
+          "term": "half-lattice points",
           "heading": false
         },
         {
-          "term": "half-lattice points",
+          "term": "massless elementary",
           "heading": false
         },
         {
@@ -1519,19 +1519,19 @@
           "heading": false
         },
         {
-          "term": "rev",
-          "heading": false
-        },
-        {
           "term": "olive",
           "heading": false
         },
         {
-          "term": "rabinovici",
+          "term": "hep-th",
           "heading": false
         },
         {
-          "term": "hep-th",
+          "term": "rev",
+          "heading": false
+        },
+        {
+          "term": "rabinovici",
           "heading": false
         },
         {
@@ -1581,7 +1581,7 @@
       "heading": false
     },
     {
-      "term": "massless quarks",
+      "term": "global symmetry",
       "heading": false
     },
     {
@@ -1589,7 +1589,7 @@
       "heading": false
     },
     {
-      "term": "global symmetry",
+      "term": "massless quarks",
       "heading": false
     },
     {

@@ -1,0 +1,291 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-2312.14928v1",
+  "blocks": [
+    {
+      "id": "library/arxiv-2312.14928v1/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Family Puzzle, Framing Topology, c-=24 and 3(E8)1 Conformal Field Theories:[1mm] 4816 =4515 =248 =3",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-000-family-puzzle-framing-topology-c-24-and-3e81-con.md",
+      "narrative": null,
+      "content": "48\n16 = 45\n15 = 24\n8 = 3\nJuven Wang 1,∗\n1Center of Mathematical Sciences and Applications, Harvard University, MA 02138, USA\nFamily Puzzle or Generation Problem demands an explanation of why there are 3 families or\ngenerations of quarks and leptons in the Standard Model of particle physics. Here we propose a\nnovel solution — the multiple of 3 families of 16 Weyl fermions (namely (Nf = 3)× 16) in the 3+1d\nspacetime dimensions are topologically robust due to constraints rooted in profound mathematics\n(such as Hirzebruch signature and Rokhlin’s theorems, and cobordism) and derivable in physics (s",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2312.14928v1/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Contents",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-001-contents.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-2312.14928v1/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction and Summary",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-002-introduction-and-summary.md",
+      "narrative": null,
+      "content": "A. Family Puzzle 2\nB. Background Information 2\nII. Physics Model Setup 3\nA. General Arguments: c− = 24 and 3(E 8)1 Conformal Field Theories 4\nB. Mass Domain Wall of Domain Wall Reduction Toy Model 6\nIII. From 6d Anomaly Polynomial, 5d Convertible Field Theory, 4d Anomaly of the SM to 3d Gravitational\nChern-Simons Term 8\nA. Spin×ZF\n2\nU(1)Q−NcL≡ Spinc and Spin×ZF\n2\nZ4,X with a vector U(1) Q−NcL and a chiral X 9\nB. Another Spin×ZF\n2\nU(1)≡ Spinc with a chiral U(1): 3(E 8)1 quantum Hall states 10\nC. Index Theorem and (Gravitational) Chern-Simons: Framing, String, 2-Framing, and w1-p1 structures 10",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2312.14928v1/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Family Puzzle",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/sec-003-family-puzzle.md",
+      "narrative": null,
+      "content": "SM family number Nf = 3. Any valid theoretical solution to this puzzle, unraveling the SM’s underlying mysterious\nstructure, can guide us further to explore Beyond the Standard Model physics (BSM) with elevated confidence, making\nnew predictions. What is the evidence of Nf = 3?\nOn one hand, in the quark sector, the (C)KM matrix indicates that the charge-conjugation-parity CP symmetry\nviolation of quarks via the weak interaction predicts the existence of at least 3 families of quarks in nature theoretically\n[2]. The discovery of the most massive known elementary particle, top quarkt, in 1995 by",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2312.14928v1/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Background Information",
+      "pageStart": 2,
+      "pageEnd": 3,
+      "target": "../sections/sec-004-background-information.md",
+      "narrative": null,
+      "content": "To understand and appreciate our solution better, some prior knowledge and familiarity with literature can help:\n• (1) Modular invariance of 2d conformal field theory (CFT) [12] and 3d Chern-Simons-Witten and gravitational\nChern-Simons theories [13]: framing anomaly-free with chiral central charge c− = 0 mod 24. 2\n• (2) Mapping between fermions by domain-wall reduction (see Fig. 1 and Fig. 2): crossing different dimensions\nby the sign-reversing mass domain wall of domain wall and so on. We will introduce a toy model (following [14])\nas the explicit mass domain wall m(x) reincarnation version o",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2312.14928v1/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Physics Model Setup",
+      "pageStart": 3,
+      "pageEnd": 4,
+      "target": "../sections/sec-005-physics-model-setup.md",
+      "narrative": null,
+      "content": "Standard Model (SM) [38] is a 4d chiral gauge theory with Yang-Mills spin-1 gauge fields of the Lie algebra\nGSM≡su(3)×su(2)×u(1) ˜Y (with four compatible Lie group GSMq≡ SU(3)×SU(2)×U(1) ˜Y\nZq\n, with q = 1, 2, 3, 6) coupling\ntoNf = 3 families of 15 or 16 Weyl fermions (spin- 1\n2 Weyl spinor in the 2C\nL representation of the spacetime symmetry\nSpin(1,3), written as a left-handed 15- or 16-plet ψL) in the followingGSM representation\n(ψL)I = ( ¯dR⊕lL⊕qL⊕ ¯uR⊕ ¯eR)I⊕nνI,R ¯νI,R∼\n\u0000\n(3, 1)2⊕ (1, 2)−3⊕ (3, 2)1⊕ (3, 1)−4⊕ (1, 1)6\n\u0001\nI⊕nνI,R(1, 1)0\n(4)\nfor each family label I = 1 , 2, 3. The right-hande",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2312.14928v1/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "General Arguments: c-=24 and 3(E8)1 Conformal Field Theories",
+      "pageStart": 4,
+      "pageEnd": 6,
+      "target": "../sections/sec-006-general-arguments-c-24-and-3e81-conformal-field.md",
+      "narrative": null,
+      "content": "What absolutely crucial is the dimension-reduction relationship between 3+1d’s 48 Weyl fermions in (5) and the\n1+1d 48 Majorana-Weyl fermion (each with chiral central charge c− = 1\n2) with a combined chiral central charge\nc−≡cL−cR = 1\n248 = 24. (6)\nHere are the steps of our arguments (here succinctly summarizing the main logic, later we will fill in more details):\n(1): Mass domain wall reduction maps between fermions as Lorentz Spin(d, 1) spinors crossing different di-\nmensions (see Fig. 1 (a)):\n4+1d Dirac ψ5d\nD → 3+1d Weylψ4d\nW∼ 3+1d Majorana ψ4d\nM → 2+1d Majorana ψ3d\nM → 1+1d Majorana-Weyl ψ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2312.14928v1/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Mass Domain Wall of Domain Wall Reduction Toy Model",
+      "pageStart": 6,
+      "pageEnd": 8,
+      "target": "../sections/sec-007-mass-domain-wall-of-domain-wall-reduction-toy-mo.md",
+      "narrative": null,
+      "content": "The purpose of this subsection is to introduce a concrete model filling the Argument (5) in Sec. II A. As emphasized\na few times already, the additional discrete symmetries are not crucial (for solving Family Puzzle), nonetheless\n9 MomentumP =L0− ¯L0 generates the σ1 translation, and Hamiltonian H =L0 + ¯L0− 1\n24 (c + ¯c) generates the σ2 translation. Viasoro\nalgebra for m,n∈ Z satisfies\n[Lm,Ln] = ( m−n)Lm+n + c\n12 (m3−m)δm+n,0 (16)\nwhile [ ¯Lm, ¯Ln] obeys the same but replaced with ¯c, and [Lm, ¯Ln] = 0. The factor of 12 or 24 here comes from Riemann zeta function\nregularization\nζ(s) =\n∞X\nn=1",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2312.14928v1/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "From 6d Anomaly Polynomial, 5d Convertible Field Theory, 4d Anomaly of the SM to 3d Gravitational Chern-Simons Term",
+      "pageStart": 8,
+      "pageEnd": 9,
+      "target": "../sections/sec-008-from-6d-anomaly-polynomial-5d-convertible-field.md",
+      "narrative": null,
+      "content": "THE SM TO 3D GRA VIT A TIONAL CHERN-SIMONS TERM\nThe purpose of this subsection is to fill the anomaly perspectives of the Argument (1), (2), (3), and (4) in Sec. II A.\nFollow the SM computation in [11], the anomaly polynomial of Weyl fermions follows the Atiyah-Singer index\ntheorem. The 4d anomaly of a single Weyl fermion in 4d is the degree 6 part of the 6d anomaly polynomial from\nˆA ch(E).12 The explicit expression in terms of Pontryagin and Chern characteristic classes [62–64], pj and cj, can be\nobtained using the expansions of ˆA and ch(E):\nˆA = 1 − p1\n24 + 7p2\n1− 4p2\n5760 +..., (21)\nch(E)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2312.14928v1/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "SpinZ2F U(1)Q-Nc L Spinc and SpinZ2F Z4,X with a vector U(1)Q-Nc L and a chiral X",
+      "pageStart": 9,
+      "pageEnd": 10,
+      "target": "../sections/sec-009-spinz2f-u1q-nc-l-spinc-and-spinz2f-z4x-with-a-ve.md",
+      "narrative": null,
+      "content": "2\nZ4,X with a vector U(1)Q−NcL and a chiral X\nConcerning the Spin×ZF\n2\nU(1)≡ Spinc structure with AQ−NcL background field for U(1) Q−NcL, the (24) becomes\nS5≡ (−Nf +nνR)\nZ\nM5\nAQ−NcL\n\u0012\nN3\nc\nc1(U(1)Q−NcL)2\n6 −Nc\np1(TM )\n24\n\u0013\n. (25)\nIn the familiar form, we have the relation between Pontryagin classp1 and gravitational Chern-Simons (GCS) 3-form:\np1 := − 1\n8π2 Tr[R∧R] =−dGCS/(2π),\nGCS := 1\n4π Tr[ω∧ dω + 2\n3ω∧ω∧ω], (26)\n(whereR = dω +ω∧ω is the curvature 2-form of the Levi-Civita spin-connection 1-form ω) and the relation between\nChern class and Chern-Simons (CS) 3-form:\n−c2 + 1\n2c2\n1 := 1\n8π2 Tr(F",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2312.14928v1/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Another SpinZ2F U(1) Spinc with a chiral U(1): 3(E8)1 quantum Hall states",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "../sections/sec-010-another-spinz2f-u1-spinc-with-a-chiral-u1-3e81-q.md",
+      "narrative": null,
+      "content": "For a single left-handed Weyl fermion of charge q in 4d, we take E to be the complex line bundle associated with\nthe corresponding representation of U(1). The fermionic 6d anomaly polynomial that captures the 4d anomaly is\nI6,f = [ˆA ch(E)]6 =q3c3\n1\n6 −qc1p1\n24 ,\nZ\nM6\nI6,f∈ Z. (29)\nConsider a collection of left-handed Weyl fermions in 4d with the global U(1) symmetry charges qi = 1 with\ni = 1,...,N fn for Nf families of n fermions per family (e.g. Nf = 3 and n = 15, 16).\nThe dimensional reduced 2d theory potential has U(1) 2 and gravity-gravity anomalies (2-point function under one-\nloop diagr",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2312.14928v1/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Index Theorem and (Gravitational) Chern-Simons: Framing, String, 2-Framing, and w1-p1 structures",
+      "pageStart": 10,
+      "pageEnd": 12,
+      "target": "../sections/sec-011-index-theorem-and-gravitational-chern-simons-fra.md",
+      "narrative": null,
+      "content": "Eq. (31) also shows the information of the topology of 4-manifolds. Hirzebruch signature [10] writes in terms of the\nL genus: For the dimension d = 0 mod 4, the signature σ(M)∈ Z of manifold Md is\nσ(Md) =\nZ\nMd\nLn =\nZ\nMd\nLd/4≡⟨Ld/4, [Md]⟩\nL = L0 +L1 +L2 +··· = 1 +p1\n3 +−p2\n1 + 7p2\n45 +.... (32)\nand the [Md] is the fundamental class of Md. For example, 4-manifold σ(M4) =⟨p1\n3, [M4]⟩≡ p1\n3 .\nUnder the Special Orthogonal SO structure, the SO (non-Spin) 4-manifold has a signature σ = p1\n3 ∈ Z.\nUnder the Spin structure, the Rokhlin’s theorem [37] says the σ = p1\n3 ∈ 16Z for 4-manifolds.\nBy (7), the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2312.14928v1/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Cobordism constraints of Framing, String, 2-Framing, and w1-p1 structures",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/sec-012-cobordism-constraints-of-framing-string-2-framin.md",
+      "narrative": null,
+      "content": "Finally, we like to check the bordism and cobordism constraints from the given structures (Framing, String, 2-\nFraming, and w1-p1 structures). We show that when we have Nf = 3 families or 48 Weyl fermions in 4d SM, or\nc− = 24 in 2d, the theory nicely sits in the trivial cobordism class. This will completely prove Argument (3), and (4)\nin Sec. II A.\nFirst recall, the bordism map of manifolds suggests by the Whitehead tower relation is\nΩString\nd ΩSpin\nd ΩSO\nd\nd = 3 Z24 0 0\nd = 4 0 Z Z\n×16\nSecond, the cobordism map of iFT or iTQFT as Framing or String cobordism invariants becomes 17\nTPString\nd TP",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2312.14928v1/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Conclusion and Comparison",
+      "pageStart": 12,
+      "pageEnd": 13,
+      "target": "../sections/sec-013-conclusion-and-comparison.md",
+      "narrative": null,
+      "content": "Above we have presented a theoretical solution as to why the family number Nf = 3 or its multiple Nf∈ 3Z is\nfavored due to modular invariant and framing anomaly-free. Especially with 16 Weyl fermion per generation in the\nSM, we map this Nf∈ 3Z SM to a 1+1d chiral central charge c− = 24Z CFT by the dimensional reduction.\nWe address additional refined questions about our proposed solution:\n17 We derive TPString\nd (trivialize w1,w 2, 1\n2p1 [framing]) from the ratio of the allowed relative 1\n2p1 class:\n1\n2p1∈Z\n1\n3p1∈16Z = p1∈2Z\np1∈48Z = Z24.\n18 We derive TPw1,p1\nd (trivialize w1,p 1 [Atiyah’s 2-fr",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2312.14928v1/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Acknowledgments",
+      "pageStart": 13,
+      "pageEnd": 16,
+      "target": "../sections/sec-014-acknowledgments.md",
+      "narrative": null,
+      "content": "JW appreciates the inspiring conversations (either discussions on the related topics or the feedback) with Meng\nCheng, Dan Freed, Inaki Garcia-Etxebarria, Michael Hopkins, Zohar Komargodski, Seth Koren, Stephen McKean,\n19 Although [76] uses the 6d homotopy group, π6(SU(2)) = Z12, π6(SU(3)) = Z6 and π6(G2) = Z3, to argue the nonperturbative global\nanomaly constraints in 6d, we find that the cobordism classification of nonperturbative global anomaly constraints showing them vanish\nthus these anomaly constraints may not really exist: Ω\nSpin×GSMq\n7 = 0 [77] shows no 6d nonperturbative global anoma",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

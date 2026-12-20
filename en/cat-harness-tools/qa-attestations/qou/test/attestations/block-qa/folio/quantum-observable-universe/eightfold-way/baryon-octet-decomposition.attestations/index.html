@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-27jhn6fm4h5","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/baryon-octet-decomposition.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -362,6 +437,21 @@
       &quot;reviewed_at&quot;: &quot;2026-12-14T21:12:54.119Z&quot;,
       &quot;reviewed_sha&quot;: &quot;afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e&quot;,
       &quot;notes&quot;: &quot;Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:20,25 &#39;machine-checked&#39; became &#39;proved&#39; in the Scope note; the note still says the decomposition is cited Schur--Weyl duality, the weight table comes from the subtraction count, what is proved starts from that table, and the diquark identities are proved on an explicit two-dimensional model of S^(2,1). Statement, proof and Lean (QOU/EightfoldWay/OctetWeightDegeneracy.lean:138 weight_function_cannot_separate_lambda_sigma0) unchanged, so the 2026-12-10 pass carries over.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c829100a57fc&quot;,
+        &quot;ts&quot;: &quot;178ad01495c5&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-rs3-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T14:53:12.388176Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
+      &quot;evidence&quot;: &quot;Statement as narrowed by its Scope note: decomposition = cited quantum Schur-Weyl at N=3 (jimbo1986); weight table from the subtraction count in the proof; Lean starts from the table. lean/QOU/EightfoldWay/OctetWeightDegeneracy.lean: decuplet_weights_nodup, octet_weights_not_nodup, lambda_sigma0_same_weight (count (0,0)=2, dedup 7), weight_function_cannot_separate_lambda_sigma0 (any target type), isospin_not_a_function_of_weight - match the &#39;degeneracy is a constraint&#39; bullets. Diquark section vs HyperbolicMesonClaspAndDiquarkSplit.lean projDiquark_complete_orthogonal_idempotents, jm2_jm3_comm_and_diquark_split, trace_projDiquark_V_and_V3_split: Lean uses [2]_q-cleared projectors, traces = [2]_q x stated (q^2, q^-2, q^6 ratio, V^3 difference with /[2]_q) - consistent. Independently re-checked the proof&#39;s sigma_2 matrix (braid + quadratic relation) and all four traces in sympy. Proof explains subtraction count, non-injectivity and projectors; measured masses are excluded from the proof. Both files compiled clean 2026-12-18 (rebuilt stale deps in a private overlay), no sorry. Suggest lean.ref name octet_weights_not_nodup or the module: the current ref target is rfl-trivial.&quot;
     }
   ]
 }</pre></dd>

@@ -1743,7 +1743,7 @@
           "heading": false
         },
         {
-          "term": "scattering matrix",
+          "term": "complex valued",
           "heading": false
         }
       ],
@@ -1871,11 +1871,11 @@
           "heading": false
         },
         {
-          "term": "resonance width",
+          "term": "semiclassical approximation",
           "heading": false
         },
         {
-          "term": "semiclassical approximation",
+          "term": "resonance width",
           "heading": false
         },
         {
@@ -2802,11 +2802,11 @@
           "heading": false
         },
         {
-          "term": "ζdζ",
+          "term": "box hamiltonians",
           "heading": false
         },
         {
-          "term": "box hamiltonians",
+          "term": "ζdζ",
           "heading": false
         },
         {
@@ -2858,7 +2858,7 @@
           "heading": false
         },
         {
-          "term": "ζdζ",
+          "term": "χuj",
           "heading": false
         }
       ],
@@ -2906,7 +2906,7 @@
           "heading": false
         },
         {
-          "term": "potential scattering",
+          "term": "hcomp",
           "heading": false
         }
       ],
@@ -3470,11 +3470,11 @@
           "heading": false
         },
         {
-          "term": "resonance expansions",
+          "term": "mode stability",
           "heading": false
         },
         {
-          "term": "mode stability",
+          "term": "resonance expansions",
           "heading": false
         }
       ],
@@ -3518,11 +3518,11 @@
           "heading": false
         },
         {
-          "term": "resonance free",
+          "term": "pressure condition",
           "heading": false
         },
         {
-          "term": "pressure condition",
+          "term": "resonance free",
           "heading": false
         }
       ],
@@ -3566,11 +3566,11 @@
           "heading": false
         },
         {
-          "term": "geodesic ﬂow",
+          "term": "meromorphic continuation",
           "heading": false
         },
         {
-          "term": "meromorphic continuation",
+          "term": "geodesic ﬂow",
           "heading": false
         }
       ],
@@ -3621,12 +3621,12 @@
           "heading": false
         },
         {
-          "term": "chapter",
-          "heading": true
-        },
-        {
           "term": "semiclassical",
           "heading": false
+        },
+        {
+          "term": "chapter",
+          "heading": true
         },
         {
           "term": "thp",
@@ -3901,11 +3901,11 @@
           "heading": false
         },
         {
-          "term": "resolvent estimates",
+          "term": "hyperbolic trapping",
           "heading": false
         },
         {
-          "term": "hyperbolic trapping",
+          "term": "resolvent estimates",
           "heading": false
         },
         {
@@ -4879,7 +4879,7 @@
           "heading": false
         },
         {
-          "term": "davies",
+          "term": "helﬀer",
           "heading": false
         }
       ],
@@ -5689,11 +5689,11 @@
           "heading": false
         },
         {
-          "term": "box scattering",
+          "term": "hyperbolic trapping",
           "heading": false
         },
         {
-          "term": "hyperbolic trapping",
+          "term": "black box",
           "heading": false
         },
         {

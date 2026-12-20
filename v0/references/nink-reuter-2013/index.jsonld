@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/nink-reuter-2013",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "On the physical mechanism underlying Asymptotic Safety",
+  "dcterms:creator": [
+    "Nink, Andreas",
+    "Reuter, Martin"
+  ],
+  "dcterms:issued": "2013",
+  "dcterms:isPartOf": "Journal of High Energy Physics",
+  "bibo:volume": "01",
+  "bibo:pages": "062",
+  "bibo:doi": "10.1007/JHEP01(2013)062",
+  "dcterms:identifier": "https://arxiv.org/abs/1208.0031"
+}

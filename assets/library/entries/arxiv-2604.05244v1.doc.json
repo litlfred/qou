@@ -377,11 +377,11 @@
           "heading": false
         },
         {
-          "term": "floquet scattering",
+          "term": "outgoing sideband",
           "heading": false
         },
         {
-          "term": "outgoing sideband",
+          "term": "floquet scattering",
           "heading": false
         },
         {
@@ -873,8 +873,8 @@
           "heading": false
         },
         {
-          "term": "cusps",
-          "heading": true
+          "term": "theta",
+          "heading": false
         }
       ],
       "extract": "[]{#sec:pearcey label=\"sec:pearcey\"} The Airy kernel governs a *generic* soft edge---one where two stationary-phase points in the integral representation of the scattering amplitude coalesce as a control parameter is swept. In the language of catastrophe theory [@ArnoldSingularities; @BerryUpstill1980] this is a *fold*, the simplest singularity of codimension one. When additional control parameters are available,",
@@ -913,11 +913,11 @@
           "heading": true
         },
         {
-          "term": "phase becomes",
+          "term": "gamma",
           "heading": false
         },
         {
-          "term": "gamma",
+          "term": "phase becomes",
           "heading": false
         }
       ],
@@ -993,15 +993,15 @@
           "heading": false
         },
         {
-          "term": "edge scale",
-          "heading": false
-        },
-        {
           "term": "cusp-phase",
           "heading": false
         },
         {
           "term": "two-tone-fk",
+          "heading": false
+        },
+        {
+          "term": "edge scale",
           "heading": false
         }
       ],
@@ -1532,7 +1532,7 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "noninteracting fermions",
           "heading": false
         }
       ],

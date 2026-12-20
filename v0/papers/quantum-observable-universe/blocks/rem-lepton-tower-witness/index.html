@@ -70,27 +70,25 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-lepton-tower-witness</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:lepton-tower-witness">en/quantum-observable-universe/#rem:lepton-tower-witness</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark III.1.77</span> <strong>Numerical witness: NF tower for <code class="language-math math-inline">T_{2,n}</code>, <code class="language-math math-inline">n = 0 \ldots 9</code>.</strong> Evaluating the continuant recurrence at <code class="language-math math-inline">q_0 \approx 1.1100</code> for <code class="language-math math-inline">n = 0, 1, \ldots, 9</code> yields coefficients. Their recurrence residuals are strictly bounded by <code class="language-math math-inline">10^{-12}</code>.</p>
+<p><span class="fa-block-kind">Remark III.1.57</span> <strong>Numerical witness: NF tower for <code class="language-math math-inline">T_{2,n}</code>, <code class="language-math math-inline">n = 0 \ldots 9</code>.</strong> Evaluating the continuant recurrence at <code class="language-math math-inline">q_0 \approx 1.1100</code> for <code class="language-math math-inline">n = 0, 1, \ldots, 9</code> yields coefficients. Their recurrence residuals are strictly bounded by <code class="language-math math-inline">10^{-12}</code>.</p>
 <p><strong>Full normal form table</strong></p>
 <p>See Table.</p>
-<p>Odd-<code class="language-math math-inline">n</code> torus knots <code class="language-math math-inline">T_{2,n}</code> with <code class="language-math math-inline">n \leq 7</code> exhaust the embeddable fermion spectrum on Bring's surface. The even-<code class="language-math math-inline">n</code> entries do not represent torus knots. They demonstrate the monotone growth of the net coefficient.</p>
+<p>Odd-<code class="language-math math-inline">n</code> torus knots <code class="language-math math-inline">T_{2,n}</code> with <code class="language-math math-inline">n \leq 7</code> exhaust the embeddable fermion spectrum on Bring's surface. The even-<code class="language-math math-inline">n</code> entries do not represent torus knots. The trace column is the convention-D Markov trace <code class="language-math math-inline">\mathrm{tr}_M(\sigma_0^n) = a_n + z_D b_n</code>, <code class="language-math math-inline">z_D = q^3/(q^2+1) \approx 0.6127</code>, which is <code class="language-math math-inline">y_{(2)} q^n + y_{(1,1)}(-q^{-1})^n</code> (<a href="../../../../../en/quantum-observable-universe/#prop:lepton-continuant-recurrence">the continuant recurrence</a>). It increases along odd <code class="language-math math-inline">n</code> and along even <code class="language-math math-inline">n</code> separately; the sign of the <code class="language-math math-inline">(-q^{-1})^n</code> term makes consecutive values alternate.</p>
 <p><strong>Lepton decay differences</strong></p>
-<pre><code class="language-math math-display">  \Delta\mathrm{net}(\tau \to e)
-  = \mathrm{net}(T_{2,7}) - \mathrm{net}(T_{2,3})
-  = 1.936 - 1.253
-  = +0.683</code></pre>
-<pre><code class="language-math math-display">  \Delta\mathrm{net}(\tau \to \mu)
-  = \mathrm{net}(T_{2,7}) - \mathrm{net}(T_{2,5})
-  = 1.936 - 1.560
-  = +0.376</code></pre>
-<p>The normal form difference ratio <code class="language-math math-inline">\Delta(\tau \to e) / \Delta(\tau \to \mu) \approx 1.816</code> reflects the crossing count difference. The <code class="language-math math-inline">\tau \to e</code> decay releases <code class="language-math math-inline">4</code> crossings. The <code class="language-math math-inline">\tau \to \mu</code> decay releases <code class="language-math math-inline">2</code> crossings. This ratio does not directly determine the physical branching ratio. The matrix element factorises through the weak vertex trace.</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M(T_{2,7}) - \mathrm{tr}_M(T_{2,3})
+  = 1.443 - 0.849
+  = +0.595</code></pre>
+<pre><code class="language-math math-display">  \mathrm{tr}_M(T_{2,7}) - \mathrm{tr}_M(T_{2,5})
+  = 1.443 - 1.121
+  = +0.322</code></pre>
+<p>The ratio of the two differences is <code class="language-math math-inline">\approx 1.848</code>. The <code class="language-math math-inline">\tau \to e</code> step removes <code class="language-math math-inline">4</code> crossings and the <code class="language-math math-inline">\tau \to \mu</code> step removes <code class="language-math math-inline">2</code>. This ratio does not directly determine the physical branching ratio. The matrix element factorises through the weak vertex trace.</p>
 <p><strong>Mass-ratio indicators</strong></p>
-<pre><code class="language-math math-display">  \frac{\mathrm{net}(\mu)}{\mathrm{net}(e)}
-  = \frac{1.560}{1.253} = 1.245
+<pre><code class="language-math math-display">  \frac{\mathrm{tr}_M(T_{2,5})}{\mathrm{tr}_M(T_{2,3})}
+  = \frac{1.121}{0.849} = 1.322
   \qquad
-  \frac{\mathrm{net}(\tau)}{\mathrm{net}(e)}
-  = \frac{1.936}{1.253} = 1.545</code></pre>
-<p>These values are not the physical mass ratios <code class="language-math math-inline">m_\mu / m_e \approx 206.8</code> and <code class="language-math math-inline">m_\tau / m_e \approx 3477</code>. The net coefficients parameterise the topological complexity of the torus knot. Deriving the physical mass requires evaluating the full Seiberg–Witten integral over the jet bundle prolongation.</p>
+  \frac{\mathrm{tr}_M(T_{2,7})}{\mathrm{tr}_M(T_{2,3})}
+  = \frac{1.443}{0.849} = 1.701</code></pre>
+<p>These values are not the physical mass ratios <code class="language-math math-inline">m_\mu / m_e \approx 206.8</code> and <code class="language-math math-inline">m_\tau / m_e \approx 3477</code>. The traces measure the closed torus knots at the level of the Hecke algebra; deriving the physical mass requires evaluating the full Seiberg–Witten integral over the jet bundle prolongation.</p>
 </div>
 
 </section>

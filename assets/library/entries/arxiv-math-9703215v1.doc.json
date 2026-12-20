@@ -1,0 +1,548 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-math-9703215v1",
+  "title": "arxiv-math-9703215v1",
+  "variant": "pdf",
+  "pages": 18,
+  "tocSource": "inferred",
+  "tocMethod": "font",
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": "1",
+      "page": 1,
+      "pageLabel": "1",
+      "confidence": 0.85,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style",
+        "stock-name"
+      ],
+      "source": "inferred",
+      "section": "sec-000-1-introduction"
+    },
+    {
+      "level": 1,
+      "title": "The Hahn-Exton q-Bessel function",
+      "number": "2",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-001-2-the-hahn-exton-q-bessel-function"
+    },
+    {
+      "level": 1,
+      "title": "On the zeros of the Hahn-Exton q-Bessel function",
+      "number": "3",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-002-3-on-the-zeros-of-the-hahn-exton-q-bessel-functi"
+    },
+    {
+      "level": 1,
+      "title": "On the associated q-Lommel polynomials.",
+      "number": "4",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-003-4-on-the-associated-q-lommel-polynomials"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 17,
+      "pageLabel": "17",
+      "confidence": 0.65,
+      "evidence": [
+        "style",
+        "numbered-style",
+        "stock-name"
+      ],
+      "source": "inferred",
+      "section": "sec-004-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 22,
+      "summary": null,
+      "keywords": [],
+      "extract": "arXiv:math/9703215v1 [math.CA] 3 Mar 1997 On the zeros of the Hahn-Exton q-Bessel function and associated q-Lommel polynomials H.T. Koelink ∗ R.F. Swarttouw†",
+      "extractCut": false
+    },
+    {
+      "id": "sec-000-1-introduction",
+      "number": "1",
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": "1",
+      "labelEnd": "2",
+      "words": 383,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hahn-exton q-bessel",
+          "heading": false
+        },
+        {
+          "term": "jackson q-bessel",
+          "heading": false
+        },
+        {
+          "term": "q-lommel polynomials",
+          "heading": false
+        },
+        {
+          "term": "q-bessel function",
+          "heading": false
+        },
+        {
+          "term": "associated q-lommel",
+          "heading": false
+        },
+        {
+          "term": "bessel function",
+          "heading": false
+        },
+        {
+          "term": "ismail",
+          "heading": false
+        },
+        {
+          "term": "exton",
+          "heading": false
+        }
+      ],
+      "extract": "For the Bessel function Jν (z) = ∞∑ k=0 (−1)k(z 2 )ν+2k k!Γ( ν + 1 + k) (1.1) there exist several q-analogues. The oldest q-analogues of the Bessel function were in- troduced by F.H. Jackson at the beginning of this century, se e M.E.H. Ismail [4] for the appropriate references. Another q-analogue of the Bessel function has been introduced by W. Hahn in a special case and by H. Exton in full generality, se e R.F.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-2-the-hahn-exton-q-bessel-function",
+      "number": "2",
+      "title": "The Hahn-Exton q-Bessel function",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 4,
+      "labelStart": "2",
+      "labelEnd": "4",
+      "words": 730,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hahn-exton q-bessel",
+          "heading": true
+        },
+        {
+          "term": "q-bessel function",
+          "heading": true
+        },
+        {
+          "term": "q2ν",
+          "heading": false
+        },
+        {
+          "term": "dqf",
+          "heading": false
+        },
+        {
+          "term": "dqx",
+          "heading": false
+        },
+        {
+          "term": "q-analogues",
+          "heading": false
+        },
+        {
+          "term": "jackson",
+          "heading": false
+        }
+      ],
+      "extract": "for the Jackson q-Bessel function. In our opinion both q-analogues of the Bessel function are interesting function s and possess nice properties. Moreover, from the harmonic analy sis on the quantum group of plane motions, cf. H.T. Koelink [5, §6.7], it follows that there exists a common generali- sation of the Jackson and Hahn-Exton q-Bessel function. 2 The Hahn-Exton q-Bessel function In this section we present",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-3-on-the-zeros-of-the-hahn-exton-q-bessel-functi",
+      "number": "3",
+      "title": "On the zeros of the Hahn-Exton q-Bessel function",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 8,
+      "labelStart": "4",
+      "labelEnd": "8",
+      "words": 2091,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hahn-exton q-bessel",
+          "heading": true
+        },
+        {
+          "term": "q-bessel function",
+          "heading": true
+        },
+        {
+          "term": "zeros",
+          "heading": true
+        },
+        {
+          "term": "dqx",
+          "heading": false
+        },
+        {
+          "term": "q2ν",
+          "heading": false
+        },
+        {
+          "term": "simple zeros",
+          "heading": false
+        },
+        {
+          "term": "aqx",
+          "heading": false
+        },
+        {
+          "term": "xjν",
+          "heading": false
+        }
+      ],
+      "extract": "In this section we prove some results on the zeros of the Hahn- Exton q-Bessel function. The proofs rest on an explicit evaluation of a q-integral related to the Fourier-Bessel orthogonality relations for the Hahn-Exton q-Bessel function and on some formulas relating Hahn-Exton q-Bessel functions of diﬀerent order. At the end of this sectio n we also present a result on the zeros of the q-derivative of the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-4-on-the-associated-q-lommel-polynomials",
+      "number": "4",
+      "title": "On the associated q-Lommel polynomials.",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 17,
+      "labelStart": "8",
+      "labelEnd": "17",
+      "words": 3208,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "q-lommel polynomials",
+          "heading": true
+        },
+        {
+          "term": "lommel polynomials",
+          "heading": false
+        },
+        {
+          "term": "modiﬁed lommel",
+          "heading": false
+        },
+        {
+          "term": "recurrence relation",
+          "heading": false
+        },
+        {
+          "term": "q2ν",
+          "heading": false
+        },
+        {
+          "term": "polynomials associated",
+          "heading": true
+        },
+        {
+          "term": "term recurrence",
+          "heading": false
+        },
+        {
+          "term": "jackson q-bessel",
+          "heading": false
+        }
+      ],
+      "extract": "The Bessel function Jν (z) satisﬁes the three term recurrence relation Jν+1(z) = 2ν z Jν (z) − Jν−1(z). (4.1) Preprint 9 If we iterate relation (4.1), we can express Jν+m(z), with m ∈ Z+, in terms of Jν (z) and Jν−1(z), with coeﬃcients that are polynomials in 1 z . Indeed we have Jν+m(z) = Rm,ν (z)Jν (z) − Rm−1,ν +1(z)Jν−1(z), (4.2) where Rm,ν (z) are the Lommel polynomials, see Watson [11, §9.6]. These polynomials",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 17,
+      "pageEnd": 18,
+      "labelStart": "17",
+      "labelEnd": "18",
+      "words": 215,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cambridge university",
+          "heading": false
+        },
+        {
+          "term": "q-bessel function",
+          "heading": false
+        },
+        {
+          "term": "university press",
+          "heading": false
+        },
+        {
+          "term": "bessel functions",
+          "heading": false
+        },
+        {
+          "term": "fourier transforms",
+          "heading": false
+        },
+        {
+          "term": "exton",
+          "heading": false
+        }
+      ],
+      "extract": "[1] H. Exton , A basic analogue of the Bessel-Cliﬀord equation, J˜ n¯ an¯ abha8 (1978), 49 - 56. [2] H. Exton , “ q-Hypergeometric functions and applications.” Ellis Horwo od, Chich- ester, 1983. [3] G. Gasper and M. Rahman , “Basic Hypergeometric Series,” Encyclopedia of Mathematics and its Applications 35, Cambridge University Press, Cambridge, 1990. [4] M.E.H. Ismail , The zeros of basic Bessel functions, the",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "hahn-exton q-bessel",
+      "heading": true
+    },
+    {
+      "term": "exton q-bessel",
+      "heading": false
+    },
+    {
+      "term": "jackson q-bessel",
+      "heading": false
+    },
+    {
+      "term": "q-bessel function",
+      "heading": true
+    },
+    {
+      "term": "x2q q2ν",
+      "heading": false
+    },
+    {
+      "term": "bessel function",
+      "heading": false
+    },
+    {
+      "term": "q-lommel polynomials",
+      "heading": true
+    },
+    {
+      "term": "lommel polynomials",
+      "heading": false
+    },
+    {
+      "term": "associated q-lommel",
+      "heading": true
+    },
+    {
+      "term": "q-analogues",
+      "heading": false
+    },
+    {
+      "term": "fourier-bessel orthogonality",
+      "heading": false
+    },
+    {
+      "term": "orthogonality relations",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 17,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 18,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 5,
+      "note": "inferred"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 6,
+      "note": "one level"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p17); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 6 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-math-9703215v1"
+  }
+}

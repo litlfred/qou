@@ -500,11 +500,11 @@
           "heading": false
         },
         {
-          "term": "gromov witten",
+          "term": "symplectic cohomology",
           "heading": false
         },
         {
-          "term": "symplectic cohomology",
+          "term": "gromov witten",
           "heading": false
         },
         {
@@ -618,12 +618,12 @@
       "heading": false
     },
     {
-      "term": "calabi yau",
-      "heading": true
-    },
-    {
       "term": "birational geometry",
       "heading": false
+    },
+    {
+      "term": "calabi yau",
+      "heading": true
     },
     {
       "term": "birational isomorphism",

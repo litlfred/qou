@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/aganagic-ooguri-saulina-vafa2005",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Black Holes, q-Deformed 2d Yang-Mills, and Non-perturbative Topological Strings",
+  "dcterms:creator": [
+    "Aganagic, Mina",
+    "Ooguri, Hirosi",
+    "Saulina, Natalia",
+    "Vafa, Cumrun"
+  ],
+  "dcterms:issued": "2005",
+  "dcterms:isPartOf": "Nuclear Physics B",
+  "bibo:volume": "715",
+  "bibo:pages": "304-348",
+  "bibo:doi": "10.1016/j.nuclphysb.2005.02.035",
+  "dcterms:identifier": "https://doi.org/10.1016/j.nuclphysb.2005.02.035"
+}

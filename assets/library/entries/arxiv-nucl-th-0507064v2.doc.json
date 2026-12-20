@@ -191,11 +191,11 @@
           "heading": false
         },
         {
-          "term": "neutron matter",
+          "term": "dilute fermi",
           "heading": false
         },
         {
-          "term": "dilute fermi",
+          "term": "neutron matter",
           "heading": false
         },
         {
@@ -255,11 +255,11 @@
           "heading": false
         },
         {
-          "term": "scattering phase",
+          "term": "entropy density",
           "heading": false
         },
         {
-          "term": "entropy density",
+          "term": "scattering phase",
           "heading": false
         },
         {
@@ -526,19 +526,15 @@
           "heading": false
         },
         {
-          "term": "phys",
-          "heading": false
-        },
-        {
           "term": "schwenk",
           "heading": false
         },
         {
-          "term": "pandharipande",
+          "term": "phys",
           "heading": false
         },
         {
-          "term": "nucl",
+          "term": "pandharipande",
           "heading": false
         },
         {
@@ -550,7 +546,11 @@
           "heading": false
         },
         {
-          "term": "lett",
+          "term": "nucl",
+          "heading": false
+        },
+        {
+          "term": "heenen",
           "heading": false
         }
       ],
@@ -596,11 +596,11 @@
       "heading": false
     },
     {
-      "term": "neutron matter",
+      "term": "low-density nuclear",
       "heading": false
     },
     {
-      "term": "low-density nuclear",
+      "term": "neutron matter",
       "heading": false
     },
     {

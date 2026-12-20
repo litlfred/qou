@@ -1,0 +1,25 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1508.06294v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Nuclear ground-state masses and deformations: FRDM(2012)",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1508.06294v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1508.06294v1"
+    }
+  ]
+}

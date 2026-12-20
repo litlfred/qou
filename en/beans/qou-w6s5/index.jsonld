@@ -14,7 +14,8 @@
   "dcterms:modified": "2026-12-09T11:30:21Z",
   "dcterms:isPartOf": {
     "@id": "../qou-spz0/",
-    "dcterms:identifier": "qou-spz0"
+    "dcterms:identifier": "qou-spz0",
+    "dcterms:title": "Spec(Z) Adelic Sewing, q-Difference Galois Strangulation, Finite-Ring CA & Emergent q-Spacetime"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w6s5--wave-6b2-heavy-ckm-angles-and-complex-skew-cayley-jarlskog.md"

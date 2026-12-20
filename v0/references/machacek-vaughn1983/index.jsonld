@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/machacek-vaughn1983",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Two-loop renormalization group equations in a general quantum field theory. 1. Wave function renormalization",
+  "dcterms:creator": [
+    "Machacek, Marie E.",
+    "Vaughn, Michael T."
+  ],
+  "dcterms:issued": "1983",
+  "dcterms:isPartOf": "Nuclear Physics B",
+  "bibo:volume": "222",
+  "bibo:pages": "83-103",
+  "bibo:doi": "10.1016/0550-3213(83)90610-7",
+  "dcterms:identifier": "https://doi.org/10.1016/0550-3213(83)90610-7"
+}

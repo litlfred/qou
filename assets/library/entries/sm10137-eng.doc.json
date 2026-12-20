@@ -184,7 +184,7 @@
           "heading": false
         },
         {
-          "term": "kac akhiezer",
+          "term": "wiener hopf",
           "heading": false
         }
       ],
@@ -582,12 +582,12 @@
       "heading": true
     },
     {
-      "term": "bessel operator",
-      "heading": true
-    },
-    {
       "term": "determinant det",
       "heading": false
+    },
+    {
+      "term": "bessel operator",
+      "heading": true
     },
     {
       "term": "fredholm determinants",
@@ -614,12 +614,12 @@
       "heading": false
     },
     {
-      "term": "hilbert schmidt",
-      "heading": true
-    },
-    {
       "term": "integral operator",
       "heading": false
+    },
+    {
+      "term": "hilbert schmidt",
+      "heading": true
     },
     {
       "term": "web exp",

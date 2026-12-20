@@ -67,14 +67,8 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 1,
-   "places": [
-    {
-     "path": "folio/quantum-observable-universe/predicted-spectra",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/predicted-spectra"
-    }
-   ]
+   "files": 0,
+   "places": []
   }
  },
  "source": {

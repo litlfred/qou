@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-2gevqilxx1g","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary-proof.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -172,6 +247,38 @@
         &quot;id&quot;: &quot;one-voice-audit&quot;,
         &quot;version&quot;: &quot;gemini-3.1-pro&quot;
       }
+    }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3934d35229a1&quot;,
+        &quot;ts&quot;: &quot;669e9eaec7b6&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fix14-review-rc-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T17:18:34.021134Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b&quot;,
+      &quot;evidence&quot;: &quot;pbw-corollary-proof.md:57-60 cites the Composition-Diamond lemma &#39;for a free algebra over a commutative ring whose leading coefficients are units&#39; to bokutchenli2011, but that paper states and proves it only over a field (library/arxiv-1101.1563v1/sections/sec-001-2-a-short-survey-on-gröbner-shirshov-bases.md:118 &#39;free associative algebra over a field k&#39;; Thm 4.4 is for kC(X), k a field). Fix: cite bergman1978 (references.bib:2194, diamond lemma over a commutative base ring) for the ring version, or say the commutative-ring CD lemma is the formalised SplayData.normalFormBasis. Also add one sentence that the Lean stops at the sorted-word basis of k&lt;G&gt;/J (lie_normalFormBasis_sorted) and the bijection-of-bases step U g = S g (lines 62-69) is not formalised; pbw-corollary-proof.ts note 2026-12-18 currently lists that step as part of the Lean route. The Jacobi overlap computation (lines 31-47) checked by hand: B-A = x_i[jk]-[jk]x_i + x_k[ij]-[ij]x_k + [ik]x_j-x_j[ik], reduces to the Jacobi sum; correct.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f4a8f0c87796&quot;,
+        &quot;ts&quot;: &quot;3365c0041036&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fix14-review-rd-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T17:24:11.366204Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;466be112653b6202cd0f51469805744cad303506&quot;,
+      &quot;evidence&quot;: &quot;pbw-corollary-proof.md:44-52 now cites bergman1978 (references.bib:2194, Bergman, The diamond lemma for ring theory, Adv. Math. 29 (1978) 178-218): Thm 1.2 is over a commutative associative ring k with 1, reduction rules W_sigma -&gt; f_sigma (monic, so unit leading coefficients after normalising), monoid order with DCC; (a&#39;) ambiguities resolvable relative to &lt;= iff (c) irreducible words are a k-basis of k&lt;X&gt;/I, which is the claim used; Bergman Sec. 3 itself derives PBW for Lie algebras free as k-modules. bokutchenli2011 now correctly labelled field case. Scope sentence line 62 clear: Lean stops at sorted-word basis of T g/J, U g = S g not formalised; .ts note 2026-12-18 updated consistently. Proof route = Lean route: Jacobi overlap -&gt; LieConstants.jacobiCondition/lie_isGrobnerShirshovBasis (LiePBW.lean:37), normal forms = sorted words (lie_normalForm_iff_sorted :47), CD lemma basis -&gt; lie_normalFormBasis_sorted (:63, alias cor_3_2_2_pbw Items.lean:39); grlex order matches rankDegLex. Compiled LiePBW.lean (Leitner) and QOU/GrobnerShirshov/{LiePBW,SplayPBW}.lean clean; #print axioms lie_normalFormBasis_sorted, lie_isGrobnerShirshovBasis: propext, Classical.choice, Quot.sound. Note (not a fail): Lean adds [Nontrivial k]; the trivial-ring case is trivially true.&quot;
     }
   ]
 }</pre></dd>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nt14",
+  "dcterms:title": "N-table: Production nuclear arm, selected constants (N50–N54)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T16:30:00Z",
+  "dcterms:modified": "2026-12-11T16:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nt00/",
+    "dcterms:identifier": "qou-nt00",
+    "dcterms:title": "Milestone: N-table to zero — strangle the named-choice register"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nt14--n-table-production-nuclear-arm-selected-constants.md"
+  },
+  "dcterms:description": "Epic for the register group \"Production nuclear arm\" of the N-table milestone qou-nt00. Its children are one task per open named choice (decision-log records, kind named-choice)."
+}

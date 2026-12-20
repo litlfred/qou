@@ -426,11 +426,11 @@
           "heading": false
         },
         {
-          "term": "superpotential couplings",
+          "term": "cal scfts",
           "heading": false
         },
         {
-          "term": "cal scfts",
+          "term": "superpotential couplings",
           "heading": false
         },
         {
@@ -634,7 +634,7 @@
           "heading": false
         },
         {
-          "term": "charge vector",
+          "term": "vector gamma",
           "heading": false
         }
       ],
@@ -770,11 +770,11 @@
           "heading": false
         },
         {
-          "term": "vac",
+          "term": "mathcal delta",
           "heading": false
         },
         {
-          "term": "mathcal delta",
+          "term": "vac",
           "heading": false
         },
         {
@@ -1018,7 +1018,7 @@
           "heading": false
         },
         {
-          "term": "product polarization",
+          "term": "times mathcal",
           "heading": false
         }
       ],
@@ -1302,12 +1302,12 @@
           "heading": false
         },
         {
-          "term": "gauge theory",
-          "heading": true
-        },
-        {
           "term": "mathcal tilde",
           "heading": false
+        },
+        {
+          "term": "gauge theory",
+          "heading": true
         }
       ],
       "extract": "[]{#sec:mutant label=\"sec:mutant\"} In this section, we begin to test the strength of the index as a topological invariant of 3-manifolds --- *i.e.* its ability to distinguish 3-manifolds from one another. We will specialize to the case of knot complements $M$, either in $S^3$ or in some closed 3-manifold $\\overline M$, and consider the operation of mutation [@Conway-mutation]. To perform a mutation, the knot",
@@ -1574,11 +1574,11 @@
           "heading": false
         },
         {
-          "term": "chern-simons wavefunctions",
+          "term": "hat mathcal",
           "heading": false
         },
         {
-          "term": "hat mathcal",
+          "term": "chern-simons wavefunctions",
           "heading": false
         },
         {
@@ -1674,11 +1674,11 @@
           "heading": false
         },
         {
-          "term": "vortex partition",
+          "term": "mathbb hbar",
           "heading": false
         },
         {
-          "term": "mathbb hbar",
+          "term": "vortex partition",
           "heading": false
         },
         {

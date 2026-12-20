@@ -196,6 +196,41 @@
       "dcterms:identifier": "https://arxiv.org/abs/1011.6123"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/abu-ajamieh2021higgs",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Higgs coupling measurements and the scale of new physics",
+      "dcterms:creator": [
+        "Abu-Ajamieh, Fayez",
+        "Chang, Spencer",
+        "Chen, Miranda",
+        "Luty, Markus A."
+      ],
+      "dcterms:issued": "2021",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "2021",
+      "bibo:issue": "07",
+      "bibo:pages": "056",
+      "bibo:doi": "10.1007/JHEP07(2021)056",
+      "dcterms:identifier": "https://doi.org/10.1007/JHEP07(2021)056"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/acharya-narayanaswamy-1997",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "No eigenvalue in finite quantum electrodynamics",
+      "dcterms:creator": [
+        "Acharya, R.",
+        "Narayana Swamy, P."
+      ],
+      "dcterms:issued": "1997",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/9910008"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/adams1985hyperbolic",
       "@type": [
         "fabio:Work",
@@ -276,6 +311,46 @@
         "Penneys, David"
       ],
       "dcterms:issued": "2015"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/aganagic-ooguri-saulina-vafa-2005",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Black holes, q-deformed 2d Yang--Mills, and non-perturbative topological strings",
+      "dcterms:creator": [
+        "Aganagic, Mina",
+        "Ooguri, Hirosi",
+        "Saulina, Natalia",
+        "Vafa, Cumrun"
+      ],
+      "dcterms:issued": "2005",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "715",
+      "bibo:pages": "304-348",
+      "bibo:doi": "10.1016/j.nuclphysb.2005.02.035",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/0411280"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/aganagic-ooguri-saulina-vafa2005",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Black Holes, q-Deformed 2d Yang-Mills, and Non-perturbative Topological Strings",
+      "dcterms:creator": [
+        "Aganagic, Mina",
+        "Ooguri, Hirosi",
+        "Saulina, Natalia",
+        "Vafa, Cumrun"
+      ],
+      "dcterms:issued": "2005",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "715",
+      "bibo:pages": "304-348",
+      "bibo:doi": "10.1016/j.nuclphysb.2005.02.035",
+      "dcterms:identifier": "https://doi.org/10.1016/j.nuclphysb.2005.02.035"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/aganagic2018",
@@ -474,6 +549,25 @@
       "dcterms:publisher": "Garland Science",
       "dcterms:isPartOf": "Molecular Biology of the Cell",
       "dcterms:identifier": "https://www.ncbi.nlm.nih.gov/books/NBK26862/"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/albright-rodejohann2009",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Comparing trimaximal mixing and its variants with deviations from tri-bimaximal mixing",
+      "dcterms:creator": [
+        "Albright, Carl H.",
+        "Rodejohann, Werner"
+      ],
+      "dcterms:issued": "2009",
+      "dcterms:isPartOf": "The European Physical Journal C",
+      "bibo:volume": "62",
+      "bibo:issue": "3",
+      "bibo:pages": "599-608",
+      "bibo:doi": "10.1140/epjc/s10052-009-1074-3",
+      "dcterms:identifier": "https://doi.org/10.1140/epjc/s10052-009-1074-3"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/albuquerque-majid1999",
@@ -816,6 +910,22 @@
       "dcterms:identifier": "https://arxiv.org/abs/1303.6672"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/pdg2026-quark-model",
+      "@type": [
+        "fabio:Work",
+        "bibo:Chapter"
+      ],
+      "dcterms:title": "Quark Model",
+      "dcterms:creator": [
+        "Amsler, C.",
+        "Crede, V.",
+        "DeGrand, T."
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:isPartOf": "Review of Particle Physics (F. Takahashi et al., Particle Data Group), Int. J. Mod. Phys. A 41, 2630011",
+      "dcterms:identifier": "https://pdgweb.lbl.gov/2026/reviews/rpp2026-rev-quark-model.pdf"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/andersen2014",
       "@type": [
         "fabio:Work",
@@ -1132,6 +1242,75 @@
       "dcterms:identifier": "https://doi.org/10.1016/S0370-2693(01)01127-3"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/antusch-king2005-charged-lepton",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Charged Lepton Corrections to Neutrino Mixing Angles and CP Phases Revisited",
+      "dcterms:creator": [
+        "Antusch, Stefan",
+        "King, Steve F."
+      ],
+      "dcterms:issued": "2005",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:volume": "631",
+      "bibo:pages": "42-47",
+      "bibo:doi": "10.1016/j.physletb.2005.09.075",
+      "dcterms:identifier": "https://doi.org/10.1016/j.physletb.2005.09.075"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/antusch-spinrath2009",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "New GUT predictions for quark and lepton mass ratios confronted with phenomenology",
+      "dcterms:creator": [
+        "Antusch, Stefan",
+        "Spinrath, Martin"
+      ],
+      "dcterms:issued": "2009",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "79",
+      "bibo:pages": "095004",
+      "bibo:doi": "10.1103/PhysRevD.79.095004",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.79.095004"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/antusch-maurer2011",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Large neutrino mixing angle $\\theta_{13}^{\\mathrm{MNS}}$ and quark-lepton mass ratios in unified flavour models",
+      "dcterms:creator": [
+        "Antusch, Stefan",
+        "Maurer, Vinzenz"
+      ],
+      "dcterms:issued": "2011",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "84",
+      "bibo:pages": "117301",
+      "bibo:doi": "10.1103/PhysRevD.84.117301",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.84.117301"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/antusch-king-spinrath2013",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "GUT predictions for quark-lepton Yukawa coupling ratios with messenger masses from non-singlets",
+      "dcterms:creator": [
+        "Antusch, Stefan",
+        "King, Stephen F.",
+        "Spinrath, Martin"
+      ],
+      "dcterms:issued": "2013",
+      "dcterms:identifier": "https://arxiv.org/abs/1311.0877"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/apery1979",
       "@type": [
         "fabio:Work",
@@ -1405,6 +1584,19 @@
       "bibo:doi": "10.1017/CBO9780511804090"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arrieta-diaz2026-a5cp-hecke-seesaw",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Neutrino Mass and Mixing Predictions from an Axiomatic $A_5\\times CP$ Topological Manifold",
+      "dcterms:creator": [
+        "Arrieta-Diaz, Enrique"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:identifier": "https://arxiv.org/abs/2609.31406"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/artin1964-gamma-function",
       "@type": [
         "fabio:Work",
@@ -1415,6 +1607,23 @@
         "Artin, Emil"
       ],
       "dcterms:issued": "1964"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/artin-tate-vandenbergh1991",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Modules over regular algebras of dimension 3",
+      "dcterms:creator": [
+        "Artin, Michael",
+        "Tate, John",
+        "Van den Bergh, Michel"
+      ],
+      "dcterms:issued": "1991",
+      "dcterms:isPartOf": "Inventiones Mathematicae",
+      "bibo:volume": "106",
+      "bibo:pages": "335-388"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/asad2012",
@@ -1530,6 +1739,29 @@
       "bibo:pages": "1055-1062",
       "bibo:doi": "10.1007/BF01017247",
       "dcterms:identifier": "https://doi.org/10.1007/BF01017247"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/athenodorou-etal2019",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "How perturbative are heavy sea quarks?",
+      "dcterms:creator": [
+        "Athenodorou, Andreas",
+        "Finkenrath, Jacob",
+        "Knechtli, Francesco",
+        "Korzec, Tomasz",
+        "Leder, Björn",
+        "Krstić Marinković, Marina",
+        "Sommer, Rainer"
+      ],
+      "dcterms:issued": "2019",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "943",
+      "bibo:pages": "114612",
+      "bibo:doi": "10.1016/j.nuclphysb.2019.114612",
+      "dcterms:identifier": "https://doi.org/10.1016/j.nuclphysb.2019.114612"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/atiyah1978",
@@ -1753,6 +1985,24 @@
       "dcterms:identifier": "https://arxiv.org/abs/2302.01469"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/babu-mohapatra1990-strong-cp-parity",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A solution to the strong CP problem without an axion",
+      "dcterms:creator": [
+        "Babu, K. S.",
+        "Mohapatra, R. N."
+      ],
+      "dcterms:issued": "1990",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "41",
+      "bibo:pages": "1286",
+      "bibo:doi": "10.1103/PhysRevD.41.1286",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.41.1286"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/babu-leung-pantaleone1993",
       "@type": [
         "fabio:Work",
@@ -1811,6 +2061,19 @@
       "bibo:pages": "909-942",
       "bibo:doi": "10.1090/S0894-0347-07-00589-9",
       "dcterms:identifier": "https://arxiv.org/abs/math/0608426"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bachu2023onshell",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Spontaneous Symmetry Breaking from an On-Shell Perspective",
+      "dcterms:creator": [
+        "Bachu, Brad"
+      ],
+      "dcterms:issued": "2023",
+      "dcterms:identifier": "https://arxiv.org/abs/2305.02502"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/baeyer1885",
@@ -2201,6 +2464,24 @@
       "dcterms:identifier": "https://arxiv.org/abs/1611.05460"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/balazs-seppalainen2010",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Order of current variance and diffusivity in the asymmetric simple exclusion process",
+      "dcterms:creator": [
+        "Balázs, Márton",
+        "Seppäläinen, Timo"
+      ],
+      "dcterms:issued": "2010",
+      "dcterms:isPartOf": "Annals of Mathematics",
+      "bibo:volume": "171",
+      "bibo:issue": "2",
+      "bibo:pages": "1237-1265",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0608400"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/balazs-bowen2018",
       "@type": [
         "fabio:Work",
@@ -2257,6 +2538,20 @@
         "Vergnioux, Roland"
       ],
       "dcterms:issued": "2008",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0611232"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/banicavergnioux2009",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Growth estimates for discrete quantum groups",
+      "dcterms:creator": [
+        "Banica, Teodor",
+        "Vergnioux, Roland"
+      ],
+      "dcterms:issued": "2009",
       "dcterms:identifier": "https://arxiv.org/abs/math/0611232"
     },
     {
@@ -2488,6 +2783,38 @@
       "dcterms:identifier": "https://doi.org/10.1103/PhysRevC.94.024003"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/barr1984-strong-cp-without-pq",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Solving the strong CP problem without the Peccei-Quinn symmetry",
+      "dcterms:creator": [
+        "Barr, S. M."
+      ],
+      "dcterms:issued": "1984",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "53",
+      "bibo:pages": "329"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/barr-chang-senjanovic1991-strong-cp-parity",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Strong CP problem and parity",
+      "dcterms:creator": [
+        "Barr, S. M.",
+        "Chang, D.",
+        "Senjanović, G."
+      ],
+      "dcterms:issued": "1991",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "67",
+      "bibo:pages": "2765"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/barrett-westbury1996",
       "@type": [
         "fabio:Work",
@@ -2617,6 +2944,27 @@
       "bibo:issue": "2",
       "bibo:pages": "555-609",
       "bibo:doi": "10.1103/RevModPhys.79.555"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/basak-milc2019-em",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Lattice computation of the electromagnetic contributions to kaon and pion masses",
+      "dcterms:creator": [
+        "Basak, S.",
+        "Bazavov, A.",
+        "Bernard, C.",
+        "DeTar, C.",
+        "Freeland, E."
+      ],
+      "dcterms:issued": "2019",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "99",
+      "bibo:pages": "034503",
+      "bibo:doi": "10.1103/PhysRevD.99.034503",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.99.034503"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/baseilhac-tsujimoto-vinet-zhedanov2019",
@@ -2892,6 +3240,25 @@
       "bibo:doi": "10.1103/RevModPhys.69.731"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/beg-lee-pais1964",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "SU(6) and electromagnetic interactions",
+      "dcterms:creator": [
+        "Bég, M. A. B.",
+        "Lee, B. W.",
+        "Pais, A."
+      ],
+      "dcterms:issued": "1964",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "13",
+      "bibo:issue": "16",
+      "bibo:pages": "514-517",
+      "bibo:doi": "10.1103/PhysRevLett.13.514"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/beggs-majid2020",
       "@type": [
         "fabio:Work",
@@ -3110,6 +3477,22 @@
       "dcterms:identifier": "https://arxiv.org/abs/1801.00321"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/belkale-fakhruddin-mukhopadhyay2023",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Motivic factorisation of KZ local systems and deformations of representation and fusion rings",
+      "dcterms:creator": [
+        "Belkale, Prakash",
+        "Fakhruddin, Najmuddin",
+        "Mukhopadhyay, Swarnava"
+      ],
+      "dcterms:issued": "2023",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2309.16993"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/bellaiche-dasgupta2015",
       "@type": [
         "fabio:Work",
@@ -3321,6 +3704,43 @@
       "dcterms:identifier": "https://arxiv.org/abs/1202.2795"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bento-branco-parada1991-minimal-strong-cp",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A minimal model with natural suppression of strong CP violation",
+      "dcterms:creator": [
+        "Bento, L.",
+        "Branco, G. C.",
+        "Parada, P. A."
+      ],
+      "dcterms:issued": "1991",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:volume": "267",
+      "bibo:pages": "95-99"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bento-silva-trautner2024",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The basis invariant flavor puzzle",
+      "dcterms:creator": [
+        "Bento, Miguel P.",
+        "Silva, João P.",
+        "Trautner, Andreas"
+      ],
+      "dcterms:issued": "2024",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "2024",
+      "bibo:issue": "1",
+      "bibo:pages": "24",
+      "bibo:doi": "10.1007/JHEP01(2024)024",
+      "dcterms:identifier": "https://doi.org/10.1007/JHEP01(2024)024"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/berarducci-mantova2018",
       "@type": [
         "fabio:Work",
@@ -3477,6 +3897,25 @@
       "dcterms:publisher": "Springer",
       "bibo:doi": "10.1007/BFb0068636",
       "dcterms:identifier": "https://doi.org/10.1007/BFb0068636"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bertolini-diluzio-malinsky2009",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Intermediate mass scales in the non-supersymmetric SO(10) grand unification: a reappraisal",
+      "dcterms:creator": [
+        "Bertolini, Stefano",
+        "Di Luzio, Luca",
+        "Malinský, Michal"
+      ],
+      "dcterms:issued": "2009",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "80",
+      "bibo:pages": "015013",
+      "bibo:doi": "10.1103/PhysRevD.80.015013",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.80.015013"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bertsch-bertulani-nazarewicz2009",
@@ -3732,6 +4171,20 @@
       "dcterms:identifier": "https://arxiv.org/abs/0712.2456"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bhowmick-mukhopadhyay2019",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Covariant connections on bicovariant differential calculus",
+      "dcterms:creator": [
+        "Bhowmick, Jyotishman",
+        "Mukhopadhyay, Sugato"
+      ],
+      "dcterms:issued": "2019",
+      "dcterms:identifier": "https://arxiv.org/abs/1912.04689"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/bialynicki1973",
       "@type": [
         "fabio:Work",
@@ -3831,6 +4284,22 @@
       "bibo:volume": "262",
       "bibo:pages": "703-728",
       "dcterms:identifier": "https://arxiv.org/abs/math/0502018"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bichon-dubois-violette2013",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The quantum group of a preregular multilinear form",
+      "dcterms:creator": [
+        "Bichon, Julien",
+        "Dubois-Violette, Michel"
+      ],
+      "dcterms:issued": "2013",
+      "dcterms:isPartOf": "Letters in Mathematical Physics",
+      "bibo:doi": "10.1007/s11005-012-0603-4",
+      "dcterms:identifier": "https://arxiv.org/abs/1210.5337"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/biedenharn1953",
@@ -4730,6 +5199,24 @@
       "dcterms:identifier": "https://doi.org/10.1016/0029-5582(58)90136-6"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bloch-vanhove2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The elliptic dilogarithm for the sunset graph",
+      "dcterms:creator": [
+        "Bloch, Spencer",
+        "Vanhove, Pierre"
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "Journal of Number Theory",
+      "bibo:volume": "148",
+      "bibo:pages": "328-364",
+      "bibo:doi": "10.1016/j.jnt.2014.09.032",
+      "dcterms:identifier": "https://arxiv.org/abs/1309.5865"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/bloch-kerr-vanhove2016",
       "@type": [
         "fabio:Work",
@@ -4809,6 +5296,26 @@
       "bibo:pages": "199-225",
       "bibo:doi": "10.5486/PMD.2008.3925",
       "dcterms:identifier": "https://publi.math.unideb.hu/paper/1296/download/10_5486_PMD_2008_3925.pdf"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/blum-hagedorn-hohenegger2008",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "$\\theta_C$ from the dihedral flavor symmetries $D_7$ and $D_{14}$",
+      "dcterms:creator": [
+        "Blum, A.",
+        "Hagedorn, C.",
+        "Hohenegger, A."
+      ],
+      "dcterms:issued": "2008",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "2008",
+      "bibo:issue": "03",
+      "bibo:pages": "070",
+      "bibo:doi": "10.1088/1126-6708/2008/03/070",
+      "dcterms:identifier": "https://arxiv.org/abs/0710.5061"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/boas1954",
@@ -4971,6 +5478,20 @@
       "bibo:issue": "4",
       "bibo:pages": "936",
       "bibo:doi": "10.1103/PhysRev.110.936"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bohr-mottelson1969",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Nuclear Structure, Volume I: Single-Particle Motion",
+      "dcterms:creator": [
+        "Bohr, A.",
+        "Mottelson, B. R."
+      ],
+      "dcterms:issued": "1969",
+      "dcterms:publisher": "W. A. Benjamin"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bohr-wheeler1939",
@@ -5704,6 +6225,62 @@
       "bibo:doi": "10.1214/009117905000000341"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/branco-lavoura-mota1989",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Nearest-neighbor interactions and the physical content of Fritzsch mass matrices",
+      "dcterms:creator": [
+        "Branco, G. C.",
+        "Lavoura, L.",
+        "Mota, Fátima"
+      ],
+      "dcterms:issued": "1989",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "39",
+      "bibo:issue": "11",
+      "bibo:pages": "3443-3446",
+      "bibo:doi": "10.1103/PhysRevD.39.3443"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/branco-lavoura-mota1989-nni",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Nearest-neighbor interactions and the physical content of Fritzsch mass matrices",
+      "dcterms:creator": [
+        "Branco, G. C.",
+        "Lavoura, L.",
+        "Mota, F."
+      ],
+      "dcterms:issued": "1989",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "39",
+      "bibo:pages": "3443",
+      "bibo:doi": "10.1103/PhysRevD.39.3443",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.39.3443"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/branco-emmanuel-costa-simoes2010",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Nearest-neighbour interaction from an Abelian symmetry and deviations from Hermiticity",
+      "dcterms:creator": [
+        "Branco, G. C.",
+        "Emmanuel-Costa, D.",
+        "Simões, C."
+      ],
+      "dcterms:issued": "2010",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:pages": "62-67",
+      "bibo:doi": "10.1016/j.physletb.2010.05.009",
+      "dcterms:identifier": "https://arxiv.org/abs/1001.5065"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/brandao-cramer2015",
       "@type": [
         "fabio:Work",
@@ -5992,6 +6569,45 @@
       "dcterms:identifier": "https://arxiv.org/abs/hep-th/0001202"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/broadhurst-kataev-tarasov1993",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Analytical on-shell QED results: 3-loop vacuum polarization, 4-loop $\\beta$-function and the muon anomaly",
+      "dcterms:creator": [
+        "Broadhurst, D. J.",
+        "Kataev, A. L.",
+        "Tarasov, O. V."
+      ],
+      "dcterms:issued": "1993-01",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:volume": "298",
+      "bibo:issue": "3-4",
+      "bibo:pages": "445-452",
+      "bibo:doi": "10.1016/0370-2693(93)91849-I",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-ph/9210255"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/broadhurst-kreimer1997",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Association of multiple zeta values with positive knots via Feynman diagrams up to 9 loops",
+      "dcterms:creator": [
+        "Broadhurst, D. J.",
+        "Kreimer, D."
+      ],
+      "dcterms:issued": "1997-02",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:volume": "393",
+      "bibo:issue": "3-4",
+      "bibo:pages": "403-412",
+      "bibo:doi": "10.1016/S0370-2693(96)01623-1",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/9609128"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/broadhurst1998",
       "@type": [
         "fabio:Work",
@@ -6015,6 +6631,23 @@
         "Brochier, Adrien"
       ],
       "dcterms:issued": "2009"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/brochier-jordan-snyder2018",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "On dualizability of braided tensor categories",
+      "dcterms:creator": [
+        "Brochier, Adrien",
+        "Jordan, David",
+        "Snyder, Noah"
+      ],
+      "dcterms:issued": "2018",
+      "dcterms:isPartOf": "Compositio Mathematica",
+      "bibo:doi": "10.1112/S0010437X20007630",
+      "dcterms:identifier": "https://arxiv.org/abs/1804.07538"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/broda2002",
@@ -6041,6 +6674,25 @@
         "Schlumpf, F."
       ],
       "dcterms:issued": "1994",
+      "bibo:doi": "10.1016/0370-2693(94)90525-8",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-ph/9402214"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/brodsky-schlumpf1994",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Wavefunction-independent relations between the nucleon axial-coupling $g_A$ and the nucleon magnetic moments",
+      "dcterms:creator": [
+        "Brodsky, Stanley J.",
+        "Schlumpf, Felix"
+      ],
+      "dcterms:issued": "1994",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:volume": "329",
+      "bibo:issue": "1",
+      "bibo:pages": "111-116",
       "bibo:doi": "10.1016/0370-2693(94)90525-8",
       "dcterms:identifier": "https://arxiv.org/abs/hep-ph/9402214"
     },
@@ -6271,6 +6923,49 @@
       ],
       "dcterms:issued": "2017",
       "dcterms:identifier": "https://arxiv.org/abs/1712.08953"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bruno-etal2017",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The strong coupling from a nonperturbative determination of the Λ parameter in three-flavor QCD",
+      "dcterms:creator": [
+        "Bruno, M.",
+        "Dalla Brida, M.",
+        "Fritzsch, P.",
+        "Korzec, T.",
+        "Ramos, A.",
+        "Schaefer, S.",
+        "Simma, H.",
+        "Sint, S.",
+        "Sommer, R."
+      ],
+      "dcterms:issued": "2017",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "119",
+      "bibo:pages": "102001",
+      "bibo:doi": "10.1103/PhysRevLett.119.102001",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.119.102001"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bruno2017-qcd-lambda3",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "QCD Coupling from a Nonperturbative Determination of the Three-Flavor Λ Parameter",
+      "dcterms:creator": [
+        "Bruno, Mattia",
+        "ALPHA Collaboration"
+      ],
+      "dcterms:issued": "2017",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "119",
+      "bibo:pages": "102001",
+      "bibo:doi": "10.1103/PhysRevLett.119.102001",
+      "dcterms:identifier": "https://arxiv.org/abs/1706.03821"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bryant-pl-topology",
@@ -6544,6 +7239,27 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/9902117"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/buras-ellis-gaillard-nanopoulos1978",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Aspects of the grand unification of strong, weak and electromagnetic interactions",
+      "dcterms:creator": [
+        "Buras, A. J.",
+        "Ellis, J.",
+        "Gaillard, M. K.",
+        "Nanopoulos, D. V."
+      ],
+      "dcterms:issued": "1978",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "135",
+      "bibo:issue": "1",
+      "bibo:pages": "66-92",
+      "bibo:doi": "10.1016/0550-3213(78)90214-6",
+      "dcterms:identifier": "https://doi.org/10.1016/0550-3213(78)90214-6"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/burciu2019-conjugacy-classes-centralizers",
       "@type": [
         "fabio:Work",
@@ -6554,6 +7270,22 @@
         "Burciu, Sebastian"
       ],
       "dcterms:issued": "2019"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/burdman-nomura2003",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Unification of Higgs and gauge fields in five dimensions",
+      "dcterms:creator": [
+        "Burdman, Gustavo",
+        "Nomura, Yasunori"
+      ],
+      "dcterms:issued": "2003",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:doi": "10.1016/S0550-3213(03)00088-9",
+      "dcterms:identifier": "https://doi.org/10.1016/S0550-3213(03)00088-9"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/burgisser2009",
@@ -6641,6 +7373,30 @@
       "bibo:pages": "399-423",
       "bibo:doi": "10.4171/079-1/12",
       "dcterms:identifier": "https://arxiv.org/abs/math/0612655"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/buttazzo-etal2013",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Investigating the near-criticality of the Higgs boson",
+      "dcterms:creator": [
+        "Buttazzo, Dario",
+        "Degrassi, Giuseppe",
+        "Giardino, Pier Paolo",
+        "Giudice, Gian F.",
+        "Sala, Filippo",
+        "Salvio, Alberto",
+        "Strumia, Alessandro"
+      ],
+      "dcterms:issued": "2013",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "2013",
+      "bibo:issue": "12",
+      "bibo:pages": "089",
+      "bibo:doi": "10.1007/JHEP12(2013)089",
+      "dcterms:identifier": "https://doi.org/10.1007/JHEP12(2013)089"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/buttiker1986",
@@ -7151,6 +7907,41 @@
       "dcterms:identifier": "https://arxiv.org/abs/hep-th/9209107"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/celmaster-gonsalves1979",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Renormalization-prescription dependence of the quantum-chromodynamic coupling constant",
+      "dcterms:creator": [
+        "Celmaster, William",
+        "Gonsalves, Richard J."
+      ],
+      "dcterms:issued": "1979",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "20",
+      "bibo:pages": "1420",
+      "bibo:doi": "10.1103/PhysRevD.20.1420",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.20.1420"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/centelles-chulia-li-liu-medina-penedo2026",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Fermion mass relations in one-parameter modular models",
+      "dcterms:creator": [
+        "Centelles Chuliá, Salvador",
+        "Li, Xueqi",
+        "Liu, Xiang-Gan",
+        "Medina, Omar",
+        "Penedo, J. T."
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:identifier": "https://arxiv.org/abs/2606.25027"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/chae2013adss",
       "@type": [
         "fabio:Work",
@@ -7362,6 +8153,44 @@
       "dcterms:identifier": "https://arxiv.org/abs/1208.1030"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/chamseddine-connes-vansuijlekom2013",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Beyond the spectral Standard Model: emergence of Pati–Salam unification",
+      "dcterms:creator": [
+        "Chamseddine, Ali H.",
+        "Connes, Alain",
+        "van Suijlekom, Walter D."
+      ],
+      "dcterms:issued": "2013",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "11",
+      "bibo:pages": "132",
+      "bibo:doi": "10.1007/JHEP11(2013)132",
+      "dcterms:identifier": "https://doi.org/10.1007/JHEP11(2013)132"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/chamseddine-connes-vansuijlekom2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Grand unification in the spectral Pati–Salam model",
+      "dcterms:creator": [
+        "Chamseddine, Ali H.",
+        "Connes, Alain",
+        "van Suijlekom, Walter D."
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "11",
+      "bibo:pages": "011",
+      "bibo:doi": "10.1007/JHEP11(2015)011",
+      "dcterms:identifier": "https://doi.org/10.1007/JHEP11(2015)011"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/chan2011",
       "@type": [
         "fabio:Work",
@@ -7414,6 +8243,82 @@
       "bibo:volume": "216",
       "bibo:pages": "321-345",
       "dcterms:identifier": "https://arxiv.org/abs/math/0609347"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/chang-mohapatra-parida1984b",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A new approach to left-right symmetry breaking in unified gauge theories",
+      "dcterms:creator": [
+        "Chang, D.",
+        "Mohapatra, R. N.",
+        "Parida, M. K."
+      ],
+      "dcterms:issued": "1984",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "30",
+      "bibo:pages": "1052",
+      "bibo:doi": "10.1103/PhysRevD.30.1052",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.30.1052"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/chang-mohapatra-parida1984",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Decoupling parity and SU(2)_R breaking scales: a new approach to left-right symmetric models",
+      "dcterms:creator": [
+        "Chang, D.",
+        "Mohapatra, R. N.",
+        "Parida, M. K."
+      ],
+      "dcterms:issued": "1984",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "52",
+      "bibo:pages": "1072",
+      "bibo:doi": "10.1103/PhysRevLett.52.1072",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.52.1072"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/chang-mohapatra-gipson-marshak-parida1985",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Experimental tests of new SO(10) grand unification",
+      "dcterms:creator": [
+        "Chang, D.",
+        "Mohapatra, R. N.",
+        "Gipson, J. M.",
+        "Marshak, R. E.",
+        "Parida, M. K."
+      ],
+      "dcterms:issued": "1985",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "31",
+      "bibo:pages": "1718",
+      "bibo:doi": "10.1103/PhysRevD.31.1718",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.31.1718"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/chanowitz-ellis-gaillard1977",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The price of natural flavour conservation in neutral weak interactions",
+      "dcterms:creator": [
+        "Chanowitz, M. S.",
+        "Ellis, J.",
+        "Gaillard, M. K."
+      ],
+      "dcterms:issued": "1977",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:doi": "10.1016/0550-3213(77)90057-8",
+      "dcterms:identifier": "https://doi.org/10.1016/0550-3213(77)90057-8"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/chapoton2016",
@@ -7528,6 +8433,27 @@
       "dcterms:identifier": "https://arxiv.org/abs/1001.0586"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/chen2005",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "The two electron molecular bond revisited: from Bohr orbits to two-center orbitals",
+      "dcterms:creator": [
+        "Chen, Goong",
+        "Chin, Siu A.",
+        "Dou, Yusheng",
+        "Kapale, Kishore T.",
+        "Kim, Moochan",
+        "Svidzinsky, Anatoly A.",
+        "Urtekin, Kerim",
+        "Xiong, Han",
+        "Scully, Marlan O."
+      ],
+      "dcterms:issued": "2005",
+      "dcterms:identifier": "https://arxiv.org/abs/physics/0508177"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/chen-mcphail-snyder-morrison-snyder2021",
       "@type": [
         "fabio:Work",
@@ -7577,6 +8503,59 @@
       "bibo:pages": "831-879",
       "bibo:doi": "10.1090/S0002-9904-1977-14320-6",
       "dcterms:identifier": "https://www.ams.org/journals/bull/1977-83-05/S0002-9904-1977-14320-6/S0002-9904-1977-14320-6.pdf"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/chen-fallbacher-mahanthappa-ratz-trautner2014",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "CP Violation from Finite Groups",
+      "dcterms:creator": [
+        "Chen, Mu-Chun",
+        "Fallbacher, Maximilian",
+        "Mahanthappa, K. T.",
+        "Ratz, Michael",
+        "Trautner, Andreas"
+      ],
+      "dcterms:issued": "2014",
+      "dcterms:identifier": "https://arxiv.org/abs/1402.0507"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/chen-king-medina-valle2024",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Quark-lepton mass relations from modular flavor symmetry",
+      "dcterms:creator": [
+        "Chen, Mu-Chun",
+        "King, Stephen F.",
+        "Medina, Omar",
+        "Valle, José W. F."
+      ],
+      "dcterms:issued": "2024",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "2024",
+      "bibo:pages": "160",
+      "bibo:doi": "10.1007/JHEP02(2024)160",
+      "dcterms:identifier": "https://doi.org/10.1007/JHEP02(2024)160"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/chen-li-liu-ratz2025",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Modular Flavor Symmetries and Fermion Mass Hierarchies",
+      "dcterms:creator": [
+        "Chen, Mu-Chun",
+        "Li, Xueqi",
+        "Liu, Xiang-Gan",
+        "Ratz, Michael"
+      ],
+      "dcterms:issued": "2025",
+      "dcterms:identifier": "https://arxiv.org/abs/2506.23343"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/chen-zhu-twist-knots-2023",
@@ -7969,6 +8948,25 @@
       "bibo:pages": "88-93",
       "bibo:doi": "10.1016/j.physletb.2004.09.077",
       "dcterms:identifier": "https://doi.org/10.1016/j.physletb.2004.09.077"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/choi-kaplan-nelson1993",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Is CP a Gauge Symmetry?",
+      "dcterms:creator": [
+        "Choi, Kiwoon",
+        "Kaplan, David B.",
+        "Nelson, Ann E."
+      ],
+      "dcterms:issued": "1993",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "391",
+      "bibo:pages": "515-530",
+      "bibo:doi": "10.1016/0550-3213(93)90082-Z",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-ph/9205202"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/christenson1964",
@@ -8474,6 +9472,20 @@
       "dcterms:identifier": "https://arxiv.org/abs/0910.5695"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/condon-shortley1935",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "The Theory of Atomic Spectra",
+      "dcterms:creator": [
+        "Condon, E. U.",
+        "Shortley, G. H."
+      ],
+      "dcterms:issued": "1935",
+      "dcterms:publisher": "Cambridge University Press"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/connes1994b",
       "@type": [
         "fabio:Work",
@@ -8608,6 +9620,42 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/9811068"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/connes-kreimer2001",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Renormalization in quantum field theory and the Riemann-Hilbert problem II: the β-function, diffeomorphisms and the renormalization group",
+      "dcterms:creator": [
+        "Connes, Alain",
+        "Kreimer, Dirk"
+      ],
+      "dcterms:issued": "2001",
+      "dcterms:isPartOf": "Communications in Mathematical Physics",
+      "bibo:volume": "216",
+      "bibo:pages": "215-241",
+      "bibo:doi": "10.1007/PL00005547",
+      "dcterms:identifier": "https://doi.org/10.1007/PL00005547"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/connes2004-suq2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Cyclic cohomology, quantum group symmetries and the local index formula for $SU_q(2)$",
+      "dcterms:creator": [
+        "Connes, Alain"
+      ],
+      "dcterms:issued": "2004",
+      "dcterms:isPartOf": "Journal of the Institute of Mathematics of Jussieu",
+      "bibo:volume": "3",
+      "bibo:issue": "1",
+      "bibo:pages": "17-68",
+      "bibo:doi": "10.1017/S1474748004000027",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0209142"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/connes-marcolli2004-motivic-galois",
       "@type": [
         "fabio:Work",
@@ -8620,6 +9668,20 @@
       ],
       "dcterms:issued": "2004",
       "dcterms:identifier": "https://arxiv.org/abs/math/0409306"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/connes-moscovici2006",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Type III and spectral triples",
+      "dcterms:creator": [
+        "Connes, Alain",
+        "Moscovici, Henri"
+      ],
+      "dcterms:issued": "2006",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0609703"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/connes-consani2020-weil-archimedean",
@@ -8870,6 +9932,22 @@
       "dcterms:issued": "2009",
       "bibo:doi": "10.1103/PhysRevC.80.014002",
       "dcterms:identifier": "https://arxiv.org/abs/0904.0421"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/cordova-hong-koren2024-non-invertible-pq",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Non-invertible Peccei-Quinn symmetry and the massless quark solution to the strong CP problem",
+      "dcterms:creator": [
+        "Cordova, Clay",
+        "Hong, Sungwoo",
+        "Koren, Seth"
+      ],
+      "dcterms:issued": "2024",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2402.12453"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/corteel-mallet2006",
@@ -9229,6 +10307,23 @@
       "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0210230"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/czakon2005",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The Four-Loop QCD Beta-Function and Anomalous Dimensions",
+      "dcterms:creator": [
+        "Czakon, M."
+      ],
+      "dcterms:issued": "2005",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "710",
+      "bibo:pages": "485-498",
+      "bibo:doi": "10.1016/j.nuclphysb.2005.01.012",
+      "dcterms:identifier": "https://doi.org/10.1016/j.nuclphysb.2005.01.012"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/czarnecki2019",
       "@type": [
         "fabio:Work",
@@ -9324,6 +10419,46 @@
       "bibo:issue": "6",
       "bibo:pages": "062106",
       "bibo:doi": "10.1103/PhysRevA.90.062106"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/dhoker-green-vanhove2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On the modular structure of the genus-one Type II superstring low energy expansion",
+      "dcterms:creator": [
+        "D'Hoker, Eric",
+        "Green, Michael B.",
+        "Vanhove, Pierre"
+      ],
+      "dcterms:issued": "2015-08",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "2015",
+      "bibo:issue": "8",
+      "bibo:doi": "10.1007/JHEP08(2015)041",
+      "dcterms:identifier": "https://arxiv.org/abs/1502.06698"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/dhoker-green-gurdogan-vanhove2017",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Modular graph functions",
+      "dcterms:creator": [
+        "D'Hoker, Eric",
+        "Green, Michael B.",
+        "Gürdoğan, Ömer",
+        "Vanhove, Pierre"
+      ],
+      "dcterms:issued": "2017",
+      "dcterms:isPartOf": "Communications in Number Theory and Physics",
+      "bibo:volume": "11",
+      "bibo:issue": "1",
+      "bibo:pages": "165-218",
+      "bibo:doi": "10.4310/CNTP.2017.v11.n1.a4",
+      "dcterms:identifier": "https://arxiv.org/abs/1512.06779"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/dabrowski-sitarz2003",
@@ -9790,6 +10925,44 @@
       "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.12.147"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/degrassi-fanchiotti-sirlin1991",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Relations between the on-shell and MS-bar frameworks and the M_W–M_Z interdependence",
+      "dcterms:creator": [
+        "Degrassi, Giuseppe",
+        "Fanchiotti, Sergio",
+        "Sirlin, Alberto"
+      ],
+      "dcterms:issued": "1991",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "351",
+      "bibo:pages": "49-69",
+      "bibo:doi": "10.1016/0550-3213(91)90081-8",
+      "dcterms:identifier": "https://doi.org/10.1016/0550-3213(91)90081-8"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/degrassi-gambino-sirlin1997",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Precise calculation of M_W, sin²θ_W(M_Z), and sin²θ_eff^lept",
+      "dcterms:creator": [
+        "Degrassi, Giuseppe",
+        "Gambino, Paolo",
+        "Sirlin, Alberto"
+      ],
+      "dcterms:issued": "1997",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:volume": "394",
+      "bibo:pages": "188-194",
+      "bibo:doi": "10.1016/S0370-2693(96)01677-2",
+      "dcterms:identifier": "https://doi.org/10.1016/S0370-2693(96)01677-2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/degrassi2012",
       "@type": [
         "fabio:Work",
@@ -9812,6 +10985,25 @@
       "bibo:pages": "098",
       "bibo:doi": "10.1007/JHEP08(2012)098",
       "dcterms:identifier": "https://doi.org/10.1007/JHEP08(2012)098"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/degrassi-gambino-giardino2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The m_W–m_Z interdependence in the Standard Model: a new scrutiny",
+      "dcterms:creator": [
+        "Degrassi, Giuseppe",
+        "Gambino, Paolo",
+        "Giardino, Pier Paolo"
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "05",
+      "bibo:pages": "154",
+      "bibo:doi": "10.1007/JHEP05(2015)154",
+      "dcterms:identifier": "https://doi.org/10.1007/JHEP05(2015)154"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/dehornoy2015",
@@ -10009,6 +11201,25 @@
       "bibo:pages": "209-273"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/delius-gould-zhang1994",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On the Construction of Trigonometric Solutions of the Yang-Baxter Equation",
+      "dcterms:creator": [
+        "Delius, Gustav W.",
+        "Gould, Mark D.",
+        "Zhang, Yao-Zhong"
+      ],
+      "dcterms:issued": "1994",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "432",
+      "bibo:pages": "377-403",
+      "bibo:doi": "10.1016/0550-3213(94)90607-6",
+      "dcterms:identifier": "https://doi.org/10.1016/0550-3213(94)90607-6"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/delsarte1973",
       "@type": [
         "fabio:Work",
@@ -10106,6 +11317,25 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0508341"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/deshpande-keith-pal1993",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Implications of LEP results for SO(10) grand unification with two intermediate stages",
+      "dcterms:creator": [
+        "Deshpande, N. G.",
+        "Keith, E.",
+        "Pal, Palash B."
+      ],
+      "dcterms:issued": "1993",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "47",
+      "bibo:pages": "2892-2896",
+      "bibo:doi": "10.1103/PhysRevD.47.2892",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.47.2892"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/detcherry-kalfagianni-yang2018",
       "@type": [
         "fabio:Work",
@@ -10198,6 +11428,83 @@
       "dcterms:identifier": "https://arxiv.org/abs/1101.3374"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/dgkmnsv2013-part2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Generalized Gauss maps and integrals for three-component links: toward higher helicities for magnetic fields and fluid flows, Part 2",
+      "dcterms:creator": [
+        "DeTurck, Dennis",
+        "Gluck, Herman",
+        "Komendarczyk, Rafal",
+        "Melvin, Paul",
+        "Nuchi, Haggai",
+        "Shonkwiler, Clayton",
+        "Vela-Vick, David Shea"
+      ],
+      "dcterms:issued": "2013",
+      "dcterms:isPartOf": "Algebraic & Geometric Topology",
+      "bibo:volume": "13",
+      "bibo:issue": "5",
+      "bibo:pages": "2897-2923",
+      "bibo:doi": "10.2140/agt.2013.13.2897",
+      "dcterms:identifier": "https://arxiv.org/abs/1207.1793"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/deur-brodsky-deteramond2015-lfh",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "The Relation between the Perturbative QCD Scale Λ_s and Hadronic Masses from Light-Front Holography",
+      "dcterms:creator": [
+        "Deur, A.",
+        "Brodsky, S. J.",
+        "de Teramond, G. F."
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:identifier": "https://arxiv.org/abs/1509.03112"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/deur-brodsky-deteramond2016",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The QCD Running Coupling",
+      "dcterms:creator": [
+        "Deur, A.",
+        "Brodsky, S. J.",
+        "de Teramond, G. F."
+      ],
+      "dcterms:issued": "2016",
+      "dcterms:isPartOf": "Progress in Particle and Nuclear Physics",
+      "bibo:volume": "90",
+      "bibo:pages": "1",
+      "bibo:doi": "10.1016/j.ppnp.2016.04.003",
+      "dcterms:identifier": "https://doi.org/10.1016/j.ppnp.2016.04.003"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/deur-brodsky-deteramond2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Connecting the Hadron Mass Scale to the Fundamental Mass Scale of Quantum Chromodynamics",
+      "dcterms:creator": [
+        "Deur, Alexandre",
+        "Brodsky, Stanley J.",
+        "de Teramond, Guy F."
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:volume": "750",
+      "bibo:pages": "528",
+      "bibo:doi": "10.1016/j.physletb.2015.09.063",
+      "dcterms:identifier": "https://doi.org/10.1016/j.physletb.2015.09.063"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/di-cairano2022",
       "@type": [
         "fabio:Work",
@@ -10229,6 +11536,26 @@
       "bibo:volume": "186",
       "bibo:pages": "1-59",
       "dcterms:identifier": "https://arxiv.org/abs/hep-th/9602025"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/diiura-hagedorn-meloni2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Lepton mixing from the interplay of the alternating group $A_5$ and CP",
+      "dcterms:creator": [
+        "Di Iura, A.",
+        "Hagedorn, C.",
+        "Meloni, D."
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "2015",
+      "bibo:issue": "08",
+      "bibo:pages": "037",
+      "bibo:doi": "10.1007/JHEP08(2015)037",
+      "dcterms:identifier": "https://arxiv.org/abs/1503.04140"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/dimolfetta-brachet-debbasch2014",
@@ -10520,6 +11847,44 @@
       "bibo:pages": "443009",
       "bibo:doi": "10.1088/1751-8121/aa6a5b",
       "dcterms:identifier": "https://doi.org/10.1088/1751-8121/aa6a5b"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/dine-leigh-macintire1992",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Of CP and Other Gauge Symmetries in String Theory",
+      "dcterms:creator": [
+        "Dine, M.",
+        "Leigh, R. G.",
+        "MacIntire, D. A."
+      ],
+      "dcterms:issued": "1992",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "69",
+      "bibo:pages": "2030-2032",
+      "bibo:doi": "10.1103/PhysRevLett.69.2030",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/9205011"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/ding-king-liu2019-a5-modular",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Neutrino mass and mixing with A5 modular symmetry",
+      "dcterms:creator": [
+        "Ding, G.-J.",
+        "King, S. F.",
+        "Liu, X.-G."
+      ],
+      "dcterms:issued": "2019",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "100",
+      "bibo:pages": "115005",
+      "bibo:doi": "10.1103/PhysRevD.100.115005",
+      "dcterms:identifier": "https://arxiv.org/abs/1903.12588"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/ding-iohara1997",
@@ -11322,6 +12687,23 @@
       "dcterms:identifier": "https://doi.org/10.1063/1.528916"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/dubois-violette2007-multilinear",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Multilinear forms and graded algebras",
+      "dcterms:creator": [
+        "Dubois-Violette, Michel"
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:isPartOf": "Journal of Algebra",
+      "bibo:volume": "317",
+      "bibo:issue": "1",
+      "bibo:pages": "198-225",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0604279"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/dubois-violette2016",
       "@type": [
         "fabio:Work",
@@ -11458,6 +12840,26 @@
       ],
       "dcterms:issued": "2012",
       "dcterms:identifier": "https://arxiv.org/abs/1203.6041"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/dukelsky-pittel-sierra2004",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Colloquium: Exactly solvable Richardson-Gaudin models for many-body quantum systems",
+      "dcterms:creator": [
+        "Dukelsky, J.",
+        "Pittel, S.",
+        "Sierra, G."
+      ],
+      "dcterms:issued": "2004",
+      "dcterms:isPartOf": "Reviews of Modern Physics",
+      "bibo:volume": "76",
+      "bibo:issue": "3",
+      "bibo:pages": "643-662",
+      "bibo:doi": "10.1103/RevModPhys.76.643",
+      "dcterms:identifier": "https://arxiv.org/abs/nucl-th/0405011"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/dunfield2001",
@@ -11848,6 +13250,24 @@
       "dcterms:identifier": "https://arxiv.org/abs/1310.8343"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/eichhorn-held2018",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Mass difference for charged quarks from asymptotically safe quantum gravity",
+      "dcterms:creator": [
+        "Eichhorn, Astrid",
+        "Held, Aaron"
+      ],
+      "dcterms:issued": "2018",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "121",
+      "bibo:pages": "151302",
+      "bibo:doi": "10.1103/PhysRevLett.121.151302",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.121.151302"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/eides2001",
       "@type": [
         "fabio:Work",
@@ -12011,6 +13431,20 @@
       "dcterms:issued": "2016",
       "dcterms:isPartOf": "Representation Theory",
       "dcterms:identifier": "https://arxiv.org/abs/1309.0865"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/elias-hogancamp-full-twists",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Categorical diagonalization of full twists",
+      "dcterms:creator": [
+        "Elias, Ben",
+        "Hogancamp, Matthew"
+      ],
+      "dcterms:issued": "2017",
+      "dcterms:identifier": "https://arxiv.org/abs/1801.00191"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/ellenberg-li-shusterman2020",
@@ -12287,6 +13721,21 @@
       "bibo:pages": "103-114",
       "bibo:doi": "10.4310/MRL.2004.v11.n1.a10",
       "dcterms:identifier": "https://arxiv.org/abs/math/0302130"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/etingof-geer2006",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Monodromy of trigonometric KZ equations",
+      "dcterms:creator": [
+        "Etingof, Pavel",
+        "Geer, Nathan"
+      ],
+      "dcterms:issued": "2006",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0611003"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/egno2015",
@@ -12595,6 +14044,25 @@
       "dcterms:identifier": "https://arxiv.org/abs/1412.4711"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/fanchiotti-kniehl-sirlin1993",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Incorporation of QCD effects in basic corrections of the electroweak theory",
+      "dcterms:creator": [
+        "Fanchiotti, Sergio",
+        "Kniehl, Bernd A.",
+        "Sirlin, Alberto"
+      ],
+      "dcterms:issued": "1993",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "48",
+      "bibo:pages": "307-331",
+      "bibo:doi": "10.1103/PhysRevD.48.307",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.48.307"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/fantini-rella2024",
       "@type": [
         "fabio:Work",
@@ -12760,6 +14228,22 @@
       "dcterms:identifier": "https://doi.org/10.1007/BF00255665"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/feldmann-mannel-schwertfeger2015-rg-flavour-invariants",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Renormalization group evolution of flavour invariants",
+      "dcterms:creator": [
+        "Feldmann, Thorsten",
+        "Mannel, Thomas",
+        "Schwertfeger, Steffen"
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/1507.00328"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/feldvoss2009",
       "@type": [
         "fabio:Work",
@@ -12802,6 +14286,22 @@
       "bibo:pages": "481-521",
       "bibo:doi": "10.1007/BF02099132",
       "dcterms:identifier": "https://doi.org/10.1007/BF02099132"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/feng-rowell-ming2022-braided-su-n-k",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Reconstructing braided subcategories of $SU(N)_k$",
+      "dcterms:creator": [
+        "Feng, Zhaobidan",
+        "Rowell, Eric C.",
+        "Ming, Shuang"
+      ],
+      "dcterms:issued": "2022",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2202.00121"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/fennrourke1979",
@@ -12946,6 +14446,57 @@
       "dcterms:identifier": "https://doi.org/10.1007/s00220-007-0279-2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/ferrante1981tm",
+      "@type": [
+        "fabio:Work",
+        "bibo:Report"
+      ],
+      "dcterms:title": "Universal Binding Energy Relations in Metallic Adhesion",
+      "dcterms:creator": [
+        "Ferrante, J.",
+        "Smith, J. R.",
+        "Rose, J. H."
+      ],
+      "dcterms:issued": "1981",
+      "dcterms:publisher": "NASA Lewis Research Center",
+      "dcterms:identifier": "https://ntrs.nasa.gov/citations/19820003310"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/ferrante1984tm",
+      "@type": [
+        "fabio:Work",
+        "bibo:Report"
+      ],
+      "dcterms:title": "Universal Binding Energy Relations in Metallic Adhesion",
+      "dcterms:creator": [
+        "Ferrante, J.",
+        "Smith, J. R.",
+        "Rose, J. H."
+      ],
+      "dcterms:issued": "1984",
+      "dcterms:publisher": "NASA Lewis Research Center",
+      "dcterms:identifier": "https://ntrs.nasa.gov/citations/19850003824"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/ferrante1983",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Diatomic Molecules and Metallic Adhesion, Cohesion, and Chemisorption: A Single Binding-Energy Relation",
+      "dcterms:creator": [
+        "Ferrante, John",
+        "Smith, John R.",
+        "Rose, James H."
+      ],
+      "dcterms:issued": "1983",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "50",
+      "bibo:issue": "18",
+      "bibo:pages": "1385-1386",
+      "bibo:doi": "10.1103/PhysRevLett.50.1385"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/ferreira2009",
       "@type": [
         "fabio:Work",
@@ -12975,6 +14526,43 @@
       ],
       "dcterms:issued": "2017",
       "dcterms:identifier": "https://arxiv.org/abs/1706.08749"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/feruglio-strumia-titov2023-modular-qcd-angle",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Modular invariance and the QCD angle",
+      "dcterms:creator": [
+        "Feruglio, Ferruccio",
+        "Strumia, Alessandro",
+        "Titov, Arsenii"
+      ],
+      "dcterms:issued": "2023",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "2023",
+      "bibo:issue": "07",
+      "bibo:pages": "027",
+      "bibo:doi": "10.1007/JHEP07(2023)027",
+      "dcterms:identifier": "https://arxiv.org/abs/2305.08908"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/feruglio-parriciatu-strumia-titov2024-strong-cp-without-axions",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Solving the strong CP problem without axions",
+      "dcterms:creator": [
+        "Feruglio, Ferruccio",
+        "Parriciatu, Matteo",
+        "Strumia, Alessandro",
+        "Titov, Arsenii"
+      ],
+      "dcterms:issued": "2024",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2406.01689"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/feshbach1958",
@@ -13075,6 +14663,22 @@
       ],
       "dcterms:issued": "2017",
       "dcterms:identifier": "https://arxiv.org/abs/1612.07165"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/finkelstein-cadavid2006",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Masses and Interactions of q-Fermionic Knots",
+      "dcterms:creator": [
+        "Finkelstein, Robert J.",
+        "Cadavid, A. C."
+      ],
+      "dcterms:issued": "2006",
+      "dcterms:isPartOf": "International Journal of Modern Physics A",
+      "bibo:doi": "10.1142/S0217751X06032496",
+      "dcterms:identifier": "https://doi.org/10.1142/S0217751X06032496"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/finkelstein2007",
@@ -13308,6 +14912,24 @@
       ],
       "dcterms:issued": "1994",
       "dcterms:identifier": "https://arxiv.org/abs/math/9411230"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/fock1935",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Zur Theorie des Wasserstoffatoms",
+      "dcterms:creator": [
+        "Fock, V."
+      ],
+      "dcterms:issued": "1935",
+      "dcterms:isPartOf": "Zeitschrift für Physik",
+      "bibo:volume": "98",
+      "bibo:issue": "3-4",
+      "bibo:pages": "145-154",
+      "bibo:doi": "10.1007/BF01336904",
+      "dcterms:identifier": "https://doi.org/10.1007/BF01336904"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/fock-goncharov2009",
@@ -13560,6 +15182,25 @@
       "bibo:pages": "201-226",
       "bibo:doi": "10.1007/BF01217906",
       "dcterms:identifier": "https://doi.org/10.1007/BF01217906"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/fredenhagen-lindner2014",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Construction of KMS States in Perturbative QFT and Renormalized Hamiltonian Dynamics",
+      "dcterms:creator": [
+        "Fredenhagen, Klaus",
+        "Lindner, Falk"
+      ],
+      "dcterms:issued": "2014",
+      "dcterms:isPartOf": "Communications in Mathematical Physics",
+      "bibo:volume": "332",
+      "bibo:issue": "3",
+      "bibo:pages": "895-932",
+      "bibo:doi": "10.1007/s00220-014-2141-7",
+      "dcterms:identifier": "https://arxiv.org/abs/1306.6519"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/fredkin1982",
@@ -13827,6 +15468,24 @@
       "bibo:pages": "1-81",
       "bibo:doi": "10.1016/S0146-6410(00)00102-2",
       "dcterms:identifier": "https://doi.org/10.1016/S0146-6410(00)00102-2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/fritzsch-minkowski1975",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Unified interactions of leptons and hadrons",
+      "dcterms:creator": [
+        "Fritzsch, Harald",
+        "Minkowski, Peter"
+      ],
+      "dcterms:issued": "1975",
+      "dcterms:isPartOf": "Annals of Physics",
+      "bibo:volume": "93",
+      "bibo:pages": "193-266",
+      "bibo:doi": "10.1016/0003-4916(75)90211-0",
+      "dcterms:identifier": "https://doi.org/10.1016/0003-4916(75)90211-0"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/fritzsch1979",
@@ -14208,6 +15867,51 @@
       "dcterms:identifier": "https://arxiv.org/abs/1611.09182"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/furey2024roadmapI",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "An Algebraic Roadmap of Particle Theories, Part I: General construction",
+      "dcterms:creator": [
+        "Furey, N."
+      ],
+      "dcterms:isPartOf": "Annalen der Physik",
+      "bibo:pages": "2400322",
+      "bibo:doi": "10.1002/andp.202400322",
+      "dcterms:identifier": "https://arxiv.org/abs/2312.12377"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/furey2024roadmapII",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "An Algebraic Roadmap of Particle Theories, Part II: Theoretical checkpoints",
+      "dcterms:creator": [
+        "Furey, N."
+      ],
+      "dcterms:isPartOf": "Annalen der Physik",
+      "bibo:pages": "2400323",
+      "bibo:doi": "10.1002/andp.202400323",
+      "dcterms:identifier": "https://arxiv.org/abs/2312.12799"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/furey2024roadmapIII",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "An Algebraic Roadmap of Particle Theories, Part III: Intersections",
+      "dcterms:creator": [
+        "Furey, N."
+      ],
+      "dcterms:isPartOf": "Annalen der Physik",
+      "bibo:pages": "2400324",
+      "bibo:doi": "10.1002/andp.202400324",
+      "dcterms:identifier": "https://arxiv.org/abs/2312.14207"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/furey-hughes2022",
       "@type": [
         "fabio:Work",
@@ -14224,6 +15928,52 @@
       "bibo:pages": "137186",
       "bibo:doi": "10.1016/j.physletb.2022.137186",
       "dcterms:identifier": "https://doi.org/10.1016/j.physletb.2022.137186"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/furey2025superalgebra",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A Superalgebra Within: representations of lightest standard model particles form a $\\mathbb{Z}_2^5$-graded algebra",
+      "dcterms:creator": [
+        "Furey, N."
+      ],
+      "dcterms:issued": "2025",
+      "dcterms:isPartOf": "Annalen der Physik",
+      "bibo:doi": "10.1002/andp.202500229",
+      "dcterms:identifier": "https://arxiv.org/abs/2505.07923"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/furey-hughes2024trialities",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Three Generations and a Trio of Trialities",
+      "dcterms:creator": [
+        "Furey, N.",
+        "Hughes, M. J."
+      ],
+      "dcterms:issued": "2025",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:doi": "10.1016/j.physletb.2025.139473",
+      "dcterms:identifier": "https://arxiv.org/abs/2409.17948"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/furey2026nested",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Standard Model Symmetries and the Nested Embeddings of $\\mathbb{R}\\subset\\mathbb{C}\\subset\\mathbb{H}\\subset\\mathbb{O}$",
+      "dcterms:creator": [
+        "Furey, N."
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:doi": "10.1016/j.physletb.2026.141078",
+      "dcterms:identifier": "https://arxiv.org/abs/2607.18450"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/furlan-ganchev-petkova1999",
@@ -14379,6 +16129,27 @@
       "bibo:pages": "239-403",
       "bibo:doi": "10.1016/j.aim.2012.09.027",
       "dcterms:identifier": "https://arxiv.org/abs/0907.3987"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/gaiotto-kapustin-komargodski-seiberg2017-theta-time-reversal",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Theta, time reversal, and temperature",
+      "dcterms:creator": [
+        "Gaiotto, Davide",
+        "Kapustin, Anton",
+        "Komargodski, Zohar",
+        "Seiberg, Nathan"
+      ],
+      "dcterms:issued": "2017",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "2017",
+      "bibo:issue": "05",
+      "bibo:pages": "091",
+      "bibo:doi": "10.1007/JHEP05(2017)091",
+      "dcterms:identifier": "https://arxiv.org/abs/1703.00501"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/gaitsgory-raskin2024-glc1",
@@ -14562,6 +16333,25 @@
       ],
       "dcterms:issued": "2025",
       "dcterms:identifier": "https://arxiv.org/abs/2511.10749"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/gardi-grunberg-karliner1998",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Can the QCD running coupling have a causal analyticity structure?",
+      "dcterms:creator": [
+        "Gardi, Einan",
+        "Grunberg, Georges",
+        "Karliner, Marek"
+      ],
+      "dcterms:issued": "1998",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "1998",
+      "bibo:pages": "007",
+      "bibo:doi": "10.1088/1126-6708/1998/07/007",
+      "dcterms:identifier": "https://doi.org/10.1088/1126-6708/1998/07/007"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/garland1973",
@@ -15133,6 +16923,23 @@
       "bibo:doi": "10.1016/0550-3213(85)90492-4"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/gasser-rusetsky-scimemi2003",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Electromagnetic corrections in hadronic processes",
+      "dcterms:creator": [
+        "Gasser, J.",
+        "Rusetsky, A.",
+        "Scimemi, I."
+      ],
+      "dcterms:issued": "2003",
+      "dcterms:isPartOf": "European Physical Journal C",
+      "bibo:doi": "10.1140/epjc/s2003-01383-1",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0305260"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/gasser-hoferichter-leutwyler-rusetsky-2020",
       "@type": [
         "fabio:Work",
@@ -15240,6 +17047,23 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0211450"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/gatto-sartori-tonin1968",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Weak selfmasses, Cabibbo angle, and broken SU(2) x SU(2)",
+      "dcterms:creator": [
+        "Gatto, R.",
+        "Sartori, G.",
+        "Tonin, M."
+      ],
+      "dcterms:issued": "1968",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:volume": "28",
+      "bibo:pages": "128-130"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/gautheron1996",
       "@type": [
         "fabio:Work",
@@ -15290,6 +17114,59 @@
         "Gavrilik, A. M."
       ],
       "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0103325"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/gavrilik1997",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Quantum Groups in Hadron Phenomenology",
+      "dcterms:creator": [
+        "Gavrilik, A. M."
+      ],
+      "dcterms:issued": "1997",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-ph/9712411"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/gavrilik2000-cabibbo",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Can the Cabibbo Mixing Originate from Noncommutative Extra Dimensions?",
+      "dcterms:creator": [
+        "Gavrilik, A. M."
+      ],
+      "dcterms:issued": "2000",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0011057"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/gavrilik-kachurik2003",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Linking the parameters of diquark-quark model to the Cabibbo angle",
+      "dcterms:creator": [
+        "Gavrilik, A. M.",
+        "Kachurik, I. I."
+      ],
+      "dcterms:issued": "2003",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0301020"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/gavrilik2004-cabibbo",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Quantum groups and Cabibbo mixing",
+      "dcterms:creator": [
+        "Gavrilik, A. M."
+      ],
+      "dcterms:issued": "2004",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0401086"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/ge-meng-wang-yang-2024",
@@ -15424,6 +17301,22 @@
       "bibo:volume": "145",
       "bibo:pages": "196-212",
       "bibo:doi": "10.1112/S0010437X08003795"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/geer-patureau-mirand-virelizier2011",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Traces on ideals in pivotal categories",
+      "dcterms:creator": [
+        "Geer, Nathan",
+        "Patureau-Mirand, Bertrand",
+        "Virelizier, Alexis"
+      ],
+      "dcterms:issued": "2011",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/1103.1660"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/geer-patureau-mirand-turaev-2013",
@@ -15578,6 +17471,42 @@
       "bibo:pages": "451-454",
       "bibo:doi": "10.1103/PhysRevLett.33.451",
       "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.33.451"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/georgi-randall1986-flavor-conserving-cp",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Flavor conserving CP violation in invisible axion models",
+      "dcterms:creator": [
+        "Georgi, H.",
+        "Randall, L."
+      ],
+      "dcterms:issued": "1986",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "276",
+      "bibo:pages": "241",
+      "bibo:doi": "10.1016/0550-3213(86)90022-2",
+      "dcterms:identifier": "https://doi.org/10.1016/0550-3213(86)90022-2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/georgi-glashow1974",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Unity of all elementary particle forces",
+      "dcterms:creator": [
+        "Georgi, Howard",
+        "Glashow, Sheldon L."
+      ],
+      "dcterms:issued": "1974",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "32",
+      "bibo:pages": "438-441",
+      "bibo:doi": "10.1103/PhysRevLett.32.438",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.32.438"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/georgi-jarlskog1979",
@@ -15885,6 +17814,25 @@
       "dcterms:identifier": "https://arxiv.org/abs/2601.15862"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/giunti-kim-lee1991",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Running coupling constants and grand unification models",
+      "dcterms:creator": [
+        "Giunti, Carlo",
+        "Kim, C. W.",
+        "Lee, U. W."
+      ],
+      "dcterms:issued": "1991",
+      "dcterms:isPartOf": "Modern Physics Letters A",
+      "bibo:volume": "6",
+      "bibo:pages": "1745-1755",
+      "bibo:doi": "10.1142/S0217732391001883",
+      "dcterms:identifier": "https://doi.org/10.1142/S0217732391001883"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/giusti-et-al-2017",
       "@type": [
         "fabio:Work",
@@ -15915,6 +17863,25 @@
       ],
       "dcterms:issued": "2017",
       "dcterms:identifier": "https://arxiv.org/abs/1603.06965"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/giveon-hall-sarid1991",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "SU(5) unification revisited",
+      "dcterms:creator": [
+        "Giveon, Amit",
+        "Hall, Lawrence J.",
+        "Sarid, Uri"
+      ],
+      "dcterms:issued": "1991",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:volume": "271",
+      "bibo:pages": "138-144",
+      "bibo:doi": "10.1016/0370-2693(91)91289-8",
+      "dcterms:identifier": "https://doi.org/10.1016/0370-2693(91)91289-8"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/glimm1981",
@@ -16042,6 +18009,23 @@
       ],
       "dcterms:issued": "2025",
       "dcterms:identifier": "https://arxiv.org/abs/2511.19352"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/gogoladze-mimura-nandi2003",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Unification of gauge, Higgs and matter in extra dimensions",
+      "dcterms:creator": [
+        "Gogoladze, Ilia",
+        "Mimura, Yukihiro",
+        "Nandi, S."
+      ],
+      "dcterms:issued": "2003",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:doi": "10.1016/S0370-2693(03)00564-1",
+      "dcterms:identifier": "https://doi.org/10.1016/S0370-2693(03)00564-1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/goldman-tucker1956",
@@ -16242,6 +18226,20 @@
       ],
       "dcterms:issued": "1989",
       "dcterms:publisher": "Springer-Verlag"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/gorbounov-talalaev2019",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Electrical varieties as vertex integrable statistical models",
+      "dcterms:creator": [
+        "Gorbounov, Vassily",
+        "Talalaev, Dmitry"
+      ],
+      "dcterms:issued": "2019",
+      "dcterms:identifier": "https://arxiv.org/abs/1905.03522"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/gorbunov2024",
@@ -16811,6 +18809,27 @@
       "dcterms:identifier": "https://arxiv.org/abs/hep-ph/9305356"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/grimus-joshipura-lavoura-tanimoto2004",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Symmetry realization of texture zeros",
+      "dcterms:creator": [
+        "Grimus, W.",
+        "Joshipura, A. S.",
+        "Lavoura, L.",
+        "Tanimoto, M."
+      ],
+      "dcterms:issued": "2004",
+      "dcterms:isPartOf": "The European Physical Journal C",
+      "bibo:volume": "36",
+      "bibo:issue": "2",
+      "bibo:pages": "227-232",
+      "bibo:doi": "10.1140/epjc/s2004-01896-y",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0405016"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/grinspan2002",
       "@type": [
         "fabio:Work",
@@ -16899,6 +18918,43 @@
       "bibo:volume": "109",
       "bibo:issue": "3",
       "bibo:pages": "569-581"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/gross-wilczek1973",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Ultraviolet Behavior of Non-Abelian Gauge Theories",
+      "dcterms:creator": [
+        "Gross, David J.",
+        "Wilczek, Frank"
+      ],
+      "dcterms:issued": "1973",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "30",
+      "bibo:pages": "1343-1346",
+      "bibo:doi": "10.1103/PhysRevLett.30.1343",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.30.1343"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/grosswilczek1973",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Ultraviolet Behavior of Non-Abelian Gauge Theories",
+      "dcterms:creator": [
+        "Gross, David J.",
+        "Wilczek, Frank"
+      ],
+      "dcterms:issued": "1973",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "30",
+      "bibo:issue": "26",
+      "bibo:pages": "1343-1346",
+      "bibo:doi": "10.1103/PhysRevLett.30.1343",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.30.1343"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/gross-tucker1987",
@@ -17694,6 +19750,23 @@
       "dcterms:identifier": "https://arxiv.org/abs/1501.02155"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/hall1981",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Grand unification of effective gauge theories",
+      "dcterms:creator": [
+        "Hall, Lawrence J."
+      ],
+      "dcterms:issued": "1981",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "178",
+      "bibo:pages": "75-124",
+      "bibo:doi": "10.1016/0550-3213(81)90498-3",
+      "dcterms:identifier": "https://doi.org/10.1016/0550-3213(81)90498-3"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/hall-post1967",
       "@type": [
         "fabio:Work",
@@ -18163,6 +20236,36 @@
       "bibo:doi": "10.1016/S0079-8169(08)60856-6"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/heckenberger-schmudgen1997",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Levi-Civita connections on the quantum groups $SL_q(N)$, $O_q(N)$ and $Sp_q(N)$",
+      "dcterms:creator": [
+        "Heckenberger, István",
+        "Schmüdgen, Konrad"
+      ],
+      "dcterms:issued": "1997",
+      "dcterms:isPartOf": "Comm. Math. Phys.",
+      "dcterms:identifier": "https://arxiv.org/abs/q-alg/9512001"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/heckenberger-schmudgen1998",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Classification of bicovariant differential calculi on the quantum groups $SL_q(n+1)$ and $Sp_q(2n)$",
+      "dcterms:creator": [
+        "Heckenberger, István",
+        "Schmüdgen, Konrad"
+      ],
+      "dcterms:issued": "1998",
+      "dcterms:isPartOf": "J. Reine Angew. Math.",
+      "dcterms:identifier": "https://arxiv.org/abs/q-alg/9707032"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/heckenberger-kolb2003",
       "@type": [
         "fabio:Work",
@@ -18226,6 +20329,22 @@
         "WENZL, HANS"
       ],
       "dcterms:identifier": "https://arxiv.org/abs/1912.09457"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/heinemeyer-mondragon-tracas-zoupanos2019",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Reduction of Couplings and its application in Particle Physics",
+      "dcterms:creator": [
+        "Heinemeyer, S.",
+        "Mondragón, M.",
+        "Tracas, N.",
+        "Zoupanos, G."
+      ],
+      "dcterms:issued": "2019",
+      "dcterms:identifier": "https://arxiv.org/abs/1904.00410"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/heisenberg1958",
@@ -18555,6 +20674,23 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0604094"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/hilbert1890",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Ueber die Theorie der algebraischen Formen",
+      "dcterms:creator": [
+        "Hilbert, David"
+      ],
+      "dcterms:issued": "1890",
+      "dcterms:isPartOf": "Mathematische Annalen",
+      "bibo:volume": "36",
+      "bibo:issue": "4",
+      "bibo:pages": "473-534",
+      "bibo:doi": "10.1007/BF01208503"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/hill1981",
       "@type": [
         "fabio:Work",
@@ -18571,6 +20707,24 @@
       "bibo:pages": "691-703",
       "bibo:doi": "10.1103/PhysRevD.24.691",
       "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.24.691"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/hill-simmons-2003",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Strong dynamics and electroweak symmetry breaking",
+      "dcterms:creator": [
+        "Hill, Christopher T.",
+        "Simmons, Elizabeth H."
+      ],
+      "dcterms:issued": "2003",
+      "dcterms:isPartOf": "Physics Reports",
+      "bibo:volume": "381",
+      "bibo:pages": "235-402",
+      "bibo:doi": "10.1016/S0370-1573(03)00140-6",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0203079"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/hirani2003",
@@ -18952,6 +21106,39 @@
         "Hösel, Volker"
       ],
       "dcterms:issued": "2024"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/hosotani-oda-ohnuma-sakamura2008",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Dynamical electroweak symmetry breaking in SO(5)×U(1) gauge-Higgs unification with top and bottom quarks",
+      "dcterms:creator": [
+        "Hosotani, Y.",
+        "Oda, K.",
+        "Ohnuma, T.",
+        "Sakamura, Y."
+      ],
+      "dcterms:issued": "2008",
+      "dcterms:isPartOf": "Physical Review D",
+      "dcterms:identifier": "https://arxiv.org/abs/0806.0480"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/hosotani-yamatsu2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Gauge-Higgs grand unification",
+      "dcterms:creator": [
+        "Hosotani, Yutaka",
+        "Yamatsu, Naoki"
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "Progress of Theoretical and Experimental Physics",
+      "bibo:doi": "10.1093/ptep/ptv153",
+      "dcterms:identifier": "https://doi.org/10.1093/ptep/ptv153"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/hoyer2024",
@@ -19481,6 +21668,21 @@
       "dcterms:identifier": "https://arxiv.org/abs/0805.1447"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/itoh2015-q-schur-weyl",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "A q-analogue of derivations on the tensor algebra and the q-Schur-Weyl duality",
+      "dcterms:creator": [
+        "Itoh, Minoru"
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "Letters in Mathematical Physics",
+      "bibo:doi": "10.1007/s11005-015-0793-7",
+      "dcterms:identifier": "https://arxiv.org/abs/1411.4125"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/ivanov-olshanski2003",
       "@type": [
         "fabio:Work",
@@ -19759,6 +21961,58 @@
       "bibo:doi": "10.2140/ant.2020.14.1711"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/jelassi2025",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Accurate evaluation of molecular potential energy functions through vibrational quantum defect analysis",
+      "dcterms:creator": [
+        "Jelassi, Haikel",
+        "Horchani, Ridha",
+        "Zaouak, Amira"
+      ],
+      "dcterms:issued": "2025",
+      "dcterms:isPartOf": "Scientific Reports",
+      "bibo:volume": "15",
+      "bibo:pages": "36305",
+      "bibo:doi": "10.1038/s41598-025-20295-0",
+      "dcterms:identifier": "https://doi.org/10.1038/s41598-025-20295-0"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/jenkins-manohar2009",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Algebraic Structure of Lepton and Quark Flavor Invariants and CP Violation",
+      "dcterms:creator": [
+        "Jenkins, Elizabeth E.",
+        "Manohar, Aneesh V."
+      ],
+      "dcterms:issued": "2009",
+      "dcterms:identifier": "https://arxiv.org/abs/0907.4763"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/jenkins-manohar2009-flavor-invariants",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Algebraic structure of lepton and quark flavor invariants and CP violation",
+      "dcterms:creator": [
+        "Jenkins, Elizabeth E.",
+        "Manohar, Aneesh V."
+      ],
+      "dcterms:issued": "2009",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "2009",
+      "bibo:issue": "10",
+      "bibo:pages": "094",
+      "bibo:doi": "10.1088/1126-6708/2009/10/094",
+      "dcterms:identifier": "https://arxiv.org/abs/0907.4763"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/jensen-nenciu2006a",
       "@type": [
         "fabio:Work",
@@ -19793,6 +22047,25 @@
       "dcterms:isPartOf": "Perspectives in Operator Algebras and Mathematical Physics",
       "bibo:pages": "91-103",
       "dcterms:identifier": "https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=06-157"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/jentschura-nandori2014",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Attempts at a determination of the fine-structure constant from first principles: A brief historical overview",
+      "dcterms:creator": [
+        "Jentschura, U. D.",
+        "Nándori, I."
+      ],
+      "dcterms:issued": "2014",
+      "dcterms:isPartOf": "The European Physical Journal H",
+      "bibo:volume": "39",
+      "bibo:issue": "5",
+      "bibo:pages": "591-613",
+      "bibo:doi": "10.1140/epjh/e2014-50044-7",
+      "dcterms:identifier": "https://arxiv.org/abs/1411.4673"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/jeong2014",
@@ -19923,6 +22196,26 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/9906120"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/johnson-willey-baker1967",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Vacuum Polarization in Quantum Electrodynamics",
+      "dcterms:creator": [
+        "Johnson, K.",
+        "Willey, R.",
+        "Baker, M."
+      ],
+      "dcterms:issued": "1967-11",
+      "dcterms:isPartOf": "Physical Review",
+      "bibo:volume": "163",
+      "bibo:issue": "5",
+      "bibo:pages": "1699-1715",
+      "bibo:doi": "10.1103/PhysRev.163.1699",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRev.163.1699"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/johnstone2002",
       "@type": [
         "fabio:Work",
@@ -19934,6 +22227,40 @@
       ],
       "dcterms:issued": "2002",
       "dcterms:publisher": "Oxford University Press"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/jones1974",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Two-loop diagrams in Yang-Mills theory",
+      "dcterms:creator": [
+        "Jones, D. R. T."
+      ],
+      "dcterms:issued": "1974",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "75",
+      "bibo:pages": "531-538",
+      "bibo:doi": "10.1016/0550-3213(74)90093-5",
+      "dcterms:identifier": "https://doi.org/10.1016/0550-3213(74)90093-5"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/jones1982",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The two-loop β function for a G₁ × G₂ gauge theory",
+      "dcterms:creator": [
+        "Jones, D. R. T."
+      ],
+      "dcterms:issued": "1982",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "25",
+      "bibo:pages": "581",
+      "bibo:doi": "10.1103/PhysRevD.25.581",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.25.581"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/jones1987-cyclic",
@@ -20266,6 +22593,23 @@
       ],
       "dcterms:issued": "2015",
       "dcterms:identifier": "https://arxiv.org/abs/1501.04614"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kallen-sabry1955",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Fourth order vacuum polarization",
+      "dcterms:creator": [
+        "Källén, G.",
+        "Sabry, A."
+      ],
+      "dcterms:issued": "1955",
+      "dcterms:isPartOf": "Det Kongelige Danske Videnskabernes Selskab, Matematisk-fysiske Meddelelser",
+      "bibo:volume": "29",
+      "bibo:issue": "17",
+      "dcterms:identifier": "https://gymarkiv.sdu.dk/MFM/kdvs/mfm%2020-29/MFM%2029-17.pdf"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/kamei-9-81",
@@ -21440,6 +23784,41 @@
       "dcterms:identifier": "https://doi.org/10.1090/S1088-4165-09-00346-X"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/khriplovich1986-induced-theta",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Quark electric dipole moment and induced $\\theta$ term in the Kobayashi-Maskawa model",
+      "dcterms:creator": [
+        "Khriplovich, I. B."
+      ],
+      "dcterms:issued": "1986",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:volume": "173",
+      "bibo:pages": "193",
+      "bibo:doi": "10.1016/0370-2693(86)90245-5",
+      "dcterms:identifier": "https://doi.org/10.1016/0370-2693(86)90245-5"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/khriplovich-vainshtein1994-theta-jarlskog",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Infinite renormalization of theta-term and Jarlskog invariant for CP-violation",
+      "dcterms:creator": [
+        "Khriplovich, I. B.",
+        "Vainshtein, A. I."
+      ],
+      "dcterms:issued": "1994",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "414",
+      "bibo:pages": "27-32",
+      "bibo:doi": "10.1016/0550-3213(94)90419-7",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-ph/9308334"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kibler1991",
       "@type": [
         "fabio:Work",
@@ -21569,6 +23948,21 @@
       "bibo:volume": "7",
       "bibo:issue": "Special Issue: I",
       "bibo:pages": "11-17"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/king2012-tbc",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Tri-bimaximal-Cabibbo Mixing",
+      "dcterms:creator": [
+        "King, S. F."
+      ],
+      "dcterms:issued": "2012",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:doi": "10.1016/j.physletb.2012.10.028",
+      "dcterms:identifier": "https://doi.org/10.1016/j.physletb.2012.10.028"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/kirby1978",
@@ -21827,6 +24221,20 @@
       "dcterms:identifier": "https://doi.org/10.1007/978-3-642-60896-4"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/klute2020-mit-8701",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "8.701 Introduction to Nuclear and Particle Physics, Fall 2020 (video lectures)",
+      "dcterms:creator": [
+        "Klute, Markus"
+      ],
+      "dcterms:issued": "2020",
+      "dcterms:publisher": "MIT OpenCourseWare, Massachusetts Institute of Technology",
+      "dcterms:identifier": "https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kobayashi-maskawa1973",
       "@type": [
         "fabio:Work",
@@ -21972,6 +24380,20 @@
       ],
       "dcterms:issued": "1994",
       "dcterms:identifier": "https://arxiv.org/abs/math/9407214"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/koelink1996lectures",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "8 Lectures on quantum groups and q-special functions",
+      "dcterms:creator": [
+        "Koelink, Erik"
+      ],
+      "dcterms:issued": "1996",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/q-alg/9608018"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/koelink-stokman-2003",
@@ -22231,6 +24653,42 @@
       "dcterms:isPartOf": "Advances in Mathematics",
       "bibo:volume": "267",
       "dcterms:identifier": "https://arxiv.org/abs/1207.6036"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kolos1964",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Accurate Adiabatic Treatment of the Ground State of the Hydrogen Molecule",
+      "dcterms:creator": [
+        "Kołos, W.",
+        "Wolniewicz, L."
+      ],
+      "dcterms:issued": "1964",
+      "dcterms:isPartOf": "The Journal of Chemical Physics",
+      "bibo:volume": "41",
+      "bibo:issue": "12",
+      "bibo:pages": "3663-3673",
+      "bibo:doi": "10.1063/1.1725796"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kolos1968",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Improved Theoretical Ground-State Energy of the Hydrogen Molecule",
+      "dcterms:creator": [
+        "Kołos, W.",
+        "Wolniewicz, L."
+      ],
+      "dcterms:issued": "1968",
+      "dcterms:isPartOf": "The Journal of Chemical Physics",
+      "bibo:volume": "49",
+      "bibo:issue": "1",
+      "bibo:pages": "404-410",
+      "bibo:doi": "10.1063/1.1669836"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/komendarczyk2008",
@@ -22747,6 +25205,41 @@
       "bibo:pages": "179-202"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/kubo-sibold-zimmermann1985",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Higgs and top mass from reduction of couplings",
+      "dcterms:creator": [
+        "Kubo, J.",
+        "Sibold, K.",
+        "Zimmermann, W."
+      ],
+      "dcterms:issued": "1985",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "259",
+      "bibo:issue": "2-3",
+      "bibo:pages": "331-350",
+      "bibo:doi": "10.1016/0550-3213(85)90639-X",
+      "dcterms:identifier": "https://doi.org/10.1016/0550-3213(85)90639-X"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kubo-mondragon-zoupanos1994-gyu",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Gauge-Yukawa Unification: Going Beyond GUTs",
+      "dcterms:creator": [
+        "Kubo, Jisuke",
+        "Mondragón, Myriam",
+        "Zoupanos, George"
+      ],
+      "dcterms:issued": "1994",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-ph/9411222"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kucharski-reineke-stosic-sulkowski2017",
       "@type": [
         "fabio:Work",
@@ -22974,6 +25467,19 @@
       "bibo:pages": "82-100"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/kyed2008",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "L^2-Betti numbers of coamenable quantum groups",
+      "dcterms:creator": [
+        "Kyed, David"
+      ],
+      "dcterms:issued": "2008",
+      "dcterms:identifier": "https://arxiv.org/abs/0704.1582"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kyed2008-l2-betti-coamenable",
       "@type": [
         "fabio:Work",
@@ -23109,6 +25615,23 @@
       "bibo:pages": "279-323"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/lam2008-horizontal-symmetry",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The Horizontal Symmetry for Neutrino Mixing",
+      "dcterms:creator": [
+        "Lam, C. S."
+      ],
+      "dcterms:issued": "2008",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "101",
+      "bibo:pages": "121602",
+      "bibo:doi": "10.1103/PhysRevLett.101.121602",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.101.121602"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/lam-pylyavskyy2015",
       "@type": [
         "fabio:Work",
@@ -23211,6 +25734,25 @@
       "dcterms:identifier": "https://arxiv.org/abs/1003.4045"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/landsman-vanweert1987",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Real- and imaginary-time field theory at finite temperature and density",
+      "dcterms:creator": [
+        "Landsman, N. P.",
+        "van Weert, Ch. G."
+      ],
+      "dcterms:issued": "1987",
+      "dcterms:isPartOf": "Physics Reports",
+      "bibo:volume": "145",
+      "bibo:issue": "3-4",
+      "bibo:pages": "141-249",
+      "bibo:doi": "10.1016/0370-1573(87)90121-9",
+      "dcterms:identifier": "https://doi.org/10.1016/0370-1573(87)90121-9"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/lane-thomas1958",
       "@type": [
         "fabio:Work",
@@ -23261,6 +25803,41 @@
       "bibo:doi": "10.1007/978-1-4613-0041-0"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/langacker1981",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Grand unified theories and proton decay",
+      "dcterms:creator": [
+        "Langacker, Paul"
+      ],
+      "dcterms:issued": "1981",
+      "dcterms:isPartOf": "Physics Reports",
+      "bibo:volume": "72",
+      "bibo:pages": "185-385",
+      "bibo:doi": "10.1016/0370-1573(81)90059-4",
+      "dcterms:identifier": "https://doi.org/10.1016/0370-1573(81)90059-4"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/langacker-polonsky1993",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Uncertainties in coupling constant unification",
+      "dcterms:creator": [
+        "Langacker, Paul",
+        "Polonsky, Nir"
+      ],
+      "dcterms:issued": "1993",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "47",
+      "bibo:pages": "4028-4045",
+      "bibo:doi": "10.1103/PhysRevD.47.4028",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.47.4028"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/langeloh2024",
       "@type": [
         "fabio:Work",
@@ -23275,6 +25852,22 @@
       "bibo:pages": "334-341",
       "bibo:doi": "10.1145/3666000.3669706",
       "dcterms:identifier": "https://doi.org/10.1145/3666000.3669706"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/lanzagorta-ross1995",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Infra-red fixed points revisited",
+      "dcterms:creator": [
+        "Lanzagorta, Marco",
+        "Ross, Graham G."
+      ],
+      "dcterms:issued": "1995",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:doi": "10.1016/0370-2693(95)00099-7",
+      "dcterms:identifier": "https://doi.org/10.1016/0370-2693(95)00099-7"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/larson-sweedler1969",
@@ -23611,6 +26204,24 @@
       "dcterms:issued": "1974",
       "dcterms:isPartOf": "Séminaire Équations aux dérivées partielles (Polytechnique), 1973-1974, exp. no. 23",
       "dcterms:identifier": "http://www.numdam.org/item?id=SEDP_1973-1974____A21_0"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/layzer1959",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On a screening theory of atomic spectra",
+      "dcterms:creator": [
+        "Layzer, D."
+      ],
+      "dcterms:issued": "1959",
+      "dcterms:isPartOf": "Annals of Physics",
+      "bibo:volume": "8",
+      "bibo:issue": "3",
+      "bibo:pages": "271-296",
+      "bibo:doi": "10.1016/0003-4916(59)90023-4",
+      "dcterms:identifier": "https://doi.org/10.1016/0003-4916(59)90023-4"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/lazard1955",
@@ -24034,6 +26645,35 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0103228"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/leutwyler1996-ratios",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The ratios of the light quark masses",
+      "dcterms:creator": [
+        "Leutwyler, H."
+      ],
+      "dcterms:issued": "1996",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:doi": "10.1016/0370-2693(96)00386-3",
+      "dcterms:identifier": "https://doi.org/10.1016/0370-2693(96)00386-3"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/leutwyler2009-light-quark-masses",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Light quark masses",
+      "dcterms:creator": [
+        "Leutwyler, H."
+      ],
+      "dcterms:issued": "2009",
+      "dcterms:isPartOf": "Proceedings of the 6th International Workshop on Chiral Dynamics (CD09), PoS CD09:005",
+      "dcterms:identifier": "https://arxiv.org/abs/0911.1416"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/levendorskii-soibelman1990",
       "@type": [
         "fabio:Work",
@@ -24088,6 +26728,24 @@
       "bibo:pages": "045110",
       "bibo:doi": "10.1103/PhysRevB.71.045110",
       "dcterms:identifier": "https://arxiv.org/abs/cond-mat/0404617"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/levine2020",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Clarifying the quantum mechanical origin of the covalent chemical bond",
+      "dcterms:creator": [
+        "Levine, Daniel S.",
+        "Head-Gordon, Martin"
+      ],
+      "dcterms:issued": "2020",
+      "dcterms:isPartOf": "Nature Communications",
+      "bibo:volume": "11",
+      "bibo:pages": "4893",
+      "bibo:doi": "10.1038/s41467-020-18670-8",
+      "dcterms:identifier": "https://doi.org/10.1038/s41467-020-18670-8"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/levine-raksit2020",
@@ -24394,6 +27052,20 @@
       "bibo:doi": "10.1007/BF01012066"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/lim-maru2009",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Calculable violation of gauge-Yukawa universality and top quark mass in the gauge-Higgs unification",
+      "dcterms:creator": [
+        "Lim, C. S.",
+        "Maru, Nobuhito"
+      ],
+      "dcterms:issued": "2009",
+      "dcterms:identifier": "https://arxiv.org/abs/0904.0304"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/lim2020",
       "@type": [
         "fabio:Work",
@@ -24475,6 +27147,24 @@
       "bibo:volume": "20",
       "bibo:pages": "213-225",
       "bibo:doi": "10.1007/BF01446522"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/lindner-weiser1996",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Gauge coupling unification in left-right symmetric models",
+      "dcterms:creator": [
+        "Lindner, Manfred",
+        "Weiser, Michael"
+      ],
+      "dcterms:issued": "1996",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:volume": "383",
+      "bibo:pages": "405-414",
+      "bibo:doi": "10.1016/0370-2693(96)00775-7",
+      "dcterms:identifier": "https://doi.org/10.1016/0370-2693(96)00775-7"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/littelmann1995",
@@ -24668,6 +27358,36 @@
       "dcterms:identifier": "https://arxiv.org/abs/2109.01810"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/lopezcastro-pestieau-2007",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The unit of electric charge and the mass hierarchy of heavy particles",
+      "dcterms:creator": [
+        "López Castro, Gabriel",
+        "Pestieau, Jean"
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:isPartOf": "Modern Physics Letters A",
+      "bibo:doi": "10.1142/S0217732307025868",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0609131"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/lopezcastro-pestieau-2013",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Relation between masses of particles and the Fermi constant in the electroweak Standard Model",
+      "dcterms:creator": [
+        "López Castro, Gabriel",
+        "Pestieau, Jean"
+      ],
+      "dcterms:issued": "2013",
+      "dcterms:identifier": "https://arxiv.org/abs/1305.4208"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/lorenz2011",
       "@type": [
         "fabio:Work",
@@ -24740,6 +27460,25 @@
         "Meißner, Ulf-G."
       ],
       "dcterms:issued": "2019"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/lu-liu-ding2020-modular-texture-zeros",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Modular symmetry origin of texture zeros and quark lepton unification",
+      "dcterms:creator": [
+        "Lu, J.-N.",
+        "Liu, X.-G.",
+        "Ding, G.-J."
+      ],
+      "dcterms:issued": "2020",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "101",
+      "bibo:pages": "115020",
+      "bibo:doi": "10.1103/PhysRevD.101.115020",
+      "dcterms:identifier": "https://arxiv.org/abs/1912.07573"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/luweinstein1990",
@@ -24822,6 +27561,35 @@
       "bibo:doi": "10.1007/s000390050095"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/ludl-grimus2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "A complete survey of texture zeros in general and symmetric quark mass matrices",
+      "dcterms:creator": [
+        "Ludl, P. O.",
+        "Grimus, W."
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:identifier": "https://arxiv.org/abs/1501.04942"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/ludl-grimus2015-quark-texture-zeros",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A complete survey of texture zeros in general and symmetric quark mass matrices",
+      "dcterms:creator": [
+        "Ludl, P. O.",
+        "Grimus, W."
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "Physics Letters B",
+      "dcterms:identifier": "https://arxiv.org/abs/1501.04942"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/lukac-2001",
       "@type": [
         "fabio:Work",
@@ -24892,6 +27660,23 @@
       "bibo:pages": "129-280",
       "bibo:doi": "10.4310/CDM.2008.v2008.n1.a3",
       "dcterms:identifier": "https://arxiv.org/abs/0905.0465"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/lusztig1989-affine-hecke-graded",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Affine Hecke algebras and their graded version",
+      "dcterms:creator": [
+        "Lusztig, George"
+      ],
+      "dcterms:issued": "1989",
+      "dcterms:isPartOf": "Journal of the American Mathematical Society",
+      "bibo:volume": "2",
+      "bibo:issue": "3",
+      "bibo:pages": "599-635",
+      "bibo:doi": "10.1090/S0894-0347-1989-0991016-9"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/lusztig1989",
@@ -25088,6 +27873,24 @@
       "bibo:doi": "10.1016/0022-4049(94)00045-K"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/ma-rajasekaran2001",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Softly broken $A_4$ symmetry for nearly degenerate neutrino masses",
+      "dcterms:creator": [
+        "Ma, Ernest",
+        "Rajasekaran, G."
+      ],
+      "dcterms:issued": "2001",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "64",
+      "bibo:pages": "113012",
+      "bibo:doi": "10.1103/PhysRevD.64.113012",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.64.113012"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/maclane1971",
       "@type": [
         "fabio:Work",
@@ -25145,6 +27948,24 @@
       ],
       "dcterms:issued": "1971",
       "dcterms:publisher": "Ramanujan Institute, University of Madras"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/machacek-vaughn1983",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Two-loop renormalization group equations in a general quantum field theory. 1. Wave function renormalization",
+      "dcterms:creator": [
+        "Machacek, Marie E.",
+        "Vaughn, Michael T."
+      ],
+      "dcterms:issued": "1983",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "222",
+      "bibo:pages": "83-103",
+      "bibo:doi": "10.1016/0550-3213(83)90610-7",
+      "dcterms:identifier": "https://doi.org/10.1016/0550-3213(83)90610-7"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/machleidt-entem2011",
@@ -25587,6 +28408,41 @@
       "bibo:pages": "032002"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/marciano1979",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The weak mixing angle and grand unified gauge theories",
+      "dcterms:creator": [
+        "Marciano, William J."
+      ],
+      "dcterms:issued": "1979",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "20",
+      "bibo:pages": "274",
+      "bibo:doi": "10.1103/PhysRevD.20.274",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.20.274"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/marciano-sirlin1981",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Precise SU(5) predictions for sin²θ_W, m_W and m_Z",
+      "dcterms:creator": [
+        "Marciano, William J.",
+        "Sirlin, Alberto"
+      ],
+      "dcterms:issued": "1981",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "46",
+      "bibo:pages": "163",
+      "bibo:doi": "10.1103/PhysRevLett.46.163",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.46.163"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/mardby2024",
       "@type": [
         "fabio:Work",
@@ -25788,6 +28644,24 @@
       "dcterms:identifier": "https://arxiv.org/abs/1610.02592"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/martin-ruizruiz-2001",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Paramagnetic dominance, the sign of the beta function and UV/IR mixing in non-commutative U(1)",
+      "dcterms:creator": [
+        "Martín, C. P.",
+        "Ruiz Ruiz, F."
+      ],
+      "dcterms:issued": "2001",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "597",
+      "bibo:pages": "197-227",
+      "bibo:doi": "10.1016/S0550-3213(00)00726-4",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/0007131"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/martin-saleur1994",
       "@type": [
         "fabio:Work",
@@ -25882,6 +28756,23 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0404010"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/matassa2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Non-commutative integration, zeta functions and the Haar state for $SU_q(2)$",
+      "dcterms:creator": [
+        "Matassa, Marco"
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "Mathematical Physics, Analysis and Geometry",
+      "bibo:volume": "18",
+      "bibo:issue": "1",
+      "bibo:doi": "10.1007/s11040-015-9178-5",
+      "dcterms:identifier": "https://arxiv.org/abs/1310.7477"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/mateu-2007",
       "@type": [
         "fabio:Work",
@@ -25926,6 +28817,21 @@
       "bibo:pages": "522-560",
       "bibo:doi": "10.1016/S0021-8693(02)00075-3",
       "dcterms:identifier": "https://doi.org/10.1016/S0021-8693(02)00075-3"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/mathas-soriano2006",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Seminormal forms and Gram determinants for cellular algebras",
+      "dcterms:creator": [
+        "Mathas, Andrew",
+        "Soriano, Marcos"
+      ],
+      "dcterms:issued": "2006",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0604108"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/qftnotions2002",
@@ -27008,6 +29914,39 @@
       "bibo:volume": "59",
       "bibo:pages": "185",
       "dcterms:identifier": "https://arxiv.org/abs/nucl-th/9308022"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/moller2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Nuclear ground-state masses and deformations: FRDM(2012)",
+      "dcterms:creator": [
+        "Möller, P.",
+        "Sierk, A. J.",
+        "Ichikawa, T.",
+        "Sagawa, H."
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:identifier": "https://arxiv.org/abs/1508.06294"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/moller2016epj",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The limits of the nuclear chart set by fission and alpha decay",
+      "dcterms:creator": [
+        "Möller, Peter"
+      ],
+      "dcterms:issued": "2016",
+      "dcterms:isPartOf": "EPJ Web of Conferences",
+      "bibo:volume": "131",
+      "bibo:pages": "03002",
+      "bibo:doi": "10.1051/epjconf/201613103002",
+      "dcterms:identifier": "https://doi.org/10.1051/epjconf/201613103002"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/moore-seiberg1989",
@@ -28261,6 +31200,21 @@
       "dcterms:identifier": "https://arxiv.org/abs/0707.1889"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/nazarewicz1994",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Mean-field description of ground-state properties of drip-line nuclei. (I) Shell-correction method",
+      "dcterms:creator": [
+        "Nazarewicz, W.",
+        "Werner, T. R.",
+        "Dobaczewski, J."
+      ],
+      "dcterms:issued": "1994",
+      "dcterms:identifier": "https://arxiv.org/abs/nucl-th/9406008"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/nazarov-tarasov1994",
       "@type": [
         "fabio:Work",
@@ -28340,6 +31294,21 @@
         "Nekrasov, Nikita A."
       ],
       "dcterms:identifier": "https://arxiv.org/abs/hep-th/0206161"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/nelson1984-naturally-weak-cp",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Naturally weak CP violation",
+      "dcterms:creator": [
+        "Nelson, A. E."
+      ],
+      "dcterms:issued": "1984",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:volume": "136",
+      "bibo:pages": "387-391"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/nenciu1993",
@@ -28634,6 +31603,24 @@
       "dcterms:identifier": "https://doi.org/10.2140/agt.2023.23.4309"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/nink-reuter-2013",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On the physical mechanism underlying Asymptotic Safety",
+      "dcterms:creator": [
+        "Nink, Andreas",
+        "Reuter, Martin"
+      ],
+      "dcterms:issued": "2013",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "01",
+      "bibo:pages": "062",
+      "bibo:doi": "10.1007/JHEP01(2013)062",
+      "dcterms:identifier": "https://arxiv.org/abs/1208.0031"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/niu-kamien2026-laves",
       "@type": [
         "fabio:Work",
@@ -28646,6 +31633,21 @@
       ],
       "dcterms:issued": "2026",
       "dcterms:identifier": "https://arxiv.org/abs/2604.12971"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/niu2009",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Stability of Strutinsky shell correction energy in relativistic mean field theory",
+      "dcterms:creator": [
+        "Niu, Yifei",
+        "Liang, Haozhao",
+        "Meng, Jie"
+      ],
+      "dcterms:issued": "2009",
+      "dcterms:identifier": "https://arxiv.org/abs/0910.4463"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/nogga1997",
@@ -28701,6 +31703,27 @@
       "bibo:pages": "471"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/novichkov-penedo-petcov-titov2019-gcp",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Generalised CP Symmetry in Modular-Invariant Models of Flavour",
+      "dcterms:creator": [
+        "Novichkov, P. P.",
+        "Penedo, J. T.",
+        "Petcov, S. T.",
+        "Titov, A. V."
+      ],
+      "dcterms:issued": "2019",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "2019",
+      "bibo:issue": "7",
+      "bibo:pages": "165",
+      "bibo:doi": "10.1007/JHEP07(2019)165",
+      "dcterms:identifier": "https://arxiv.org/abs/1905.11970"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/novichkov-penedo-petcov-titov2019-modular-a5",
       "@type": [
         "fabio:Work",
@@ -28720,6 +31743,26 @@
       "bibo:pages": "174",
       "bibo:doi": "10.1007/JHEP04(2019)174",
       "dcterms:identifier": "https://arxiv.org/abs/1812.02158"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/novichkov-penedo-petcov2021",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Fermion mass hierarchies, large lepton mixing and residual modular symmetries",
+      "dcterms:creator": [
+        "Novichkov, P. P.",
+        "Penedo, J. T.",
+        "Petcov, S. T."
+      ],
+      "dcterms:issued": "2021",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "2021",
+      "bibo:issue": "4",
+      "bibo:pages": "206",
+      "bibo:doi": "10.1007/JHEP04(2021)206",
+      "dcterms:identifier": "https://doi.org/10.1007/JHEP04(2021)206"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/nuiten-toen2025",
@@ -29036,6 +32079,20 @@
       "dcterms:identifier": "https://arxiv.org/abs/1502.01360"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/olivarespilon2017",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "H$_2^+$, HeH and H$_2$: approximating potential curves, calculating rovibrational states",
+      "dcterms:creator": [
+        "Olivares-Pilón, Horacio",
+        "Turbiner, Alexander V."
+      ],
+      "dcterms:issued": "2017",
+      "dcterms:identifier": "https://arxiv.org/abs/1705.03608"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/dlmf-ch10",
       "@type": [
         "fabio:Work",
@@ -29182,6 +32239,19 @@
       "dcterms:identifier": "https://arxiv.org/abs/2402.01890"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/osipov2024-cubic",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Ratios of the light quark masses: Cubic curve vs ellipse",
+      "dcterms:creator": [
+        "Osipov, A. A."
+      ],
+      "dcterms:issued": "2024",
+      "dcterms:identifier": "https://arxiv.org/abs/2404.13618"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/osterwalder1973",
       "@type": [
         "fabio:Work",
@@ -29275,6 +32345,19 @@
       ],
       "dcterms:issued": "1991",
       "dcterms:isPartOf": "European Journal of Combinatorics"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/pachucki2010",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Born-Oppenheimer potential for H$_2$",
+      "dcterms:creator": [
+        "Pachucki, Krzysztof"
+      ],
+      "dcterms:issued": "2010",
+      "dcterms:identifier": "https://arxiv.org/abs/1007.0322"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/palti2019",
@@ -29844,6 +32927,20 @@
       "dcterms:identifier": "https://arxiv.org/abs/1504.07260"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/petcov-tanimoto2023",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "A4 Modular Flavour Model of Quark Mass Hierarchies close to the Fixed Point τ = i∞",
+      "dcterms:creator": [
+        "Petcov, S. T.",
+        "Tanimoto, M."
+      ],
+      "dcterms:issued": "2023",
+      "dcterms:identifier": "https://arxiv.org/abs/2306.05730"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/petit-2005",
       "@type": [
         "fabio:Work",
@@ -30118,6 +33215,23 @@
       "bibo:issue": "1",
       "bibo:pages": "1-20",
       "dcterms:identifier": "https://arxiv.org/abs/hep-th/9402069"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/politzer1973",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Reliable Perturbative Results for Strong Interactions?",
+      "dcterms:creator": [
+        "Politzer, H. David"
+      ],
+      "dcterms:issued": "1973",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "30",
+      "bibo:pages": "1346-1349",
+      "bibo:doi": "10.1103/PhysRevLett.30.1346",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.30.1346"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/pollack-stevens2011",
@@ -30668,6 +33782,38 @@
       "dcterms:identifier": "https://github.com/litlfred/qou/pull/1896"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/quevedo-schachner2024",
+      "@type": [
+        "fabio:Work",
+        "bibo:Manuscript"
+      ],
+      "dcterms:title": "Cambridge Lectures on The Standard Model",
+      "dcterms:creator": [
+        "Quevedo, Fernando",
+        "Schachner, Andreas"
+      ],
+      "dcterms:issued": "2024",
+      "dcterms:identifier": "https://arxiv.org/abs/2409.09211"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/quigg-shrock-2009",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Gedanken worlds without Higgs: QCD-induced electroweak symmetry breaking",
+      "dcterms:creator": [
+        "Quigg, Chris",
+        "Shrock, Robert"
+      ],
+      "dcterms:issued": "2009",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "79",
+      "bibo:pages": "096002",
+      "bibo:doi": "10.1103/PhysRevD.79.096002",
+      "dcterms:identifier": "https://arxiv.org/abs/0901.3958"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/quillen1969cobordism",
       "@type": [
         "fabio:Work",
@@ -30884,6 +34030,25 @@
       "dcterms:isPartOf": "Astérisque",
       "bibo:volume": "355",
       "dcterms:identifier": "https://arxiv.org/abs/0903.0853"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/ramond-roberts-ross1993",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Stitching the Yukawa quilt",
+      "dcterms:creator": [
+        "Ramond, P.",
+        "Roberts, R. G.",
+        "Ross, G. G."
+      ],
+      "dcterms:issued": "1993",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "406",
+      "bibo:pages": "19-42",
+      "bibo:doi": "10.1016/0550-3213(93)90159-M",
+      "dcterms:identifier": "https://doi.org/10.1016/0550-3213(93)90159-M"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/rasmussen-segall1956",
@@ -31195,6 +34360,23 @@
       "dcterms:identifier": "https://arxiv.org/abs/1703.05793"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/richardson1963",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A restricted class of exact eigenstates of the pairing-force Hamiltonian",
+      "dcterms:creator": [
+        "Richardson, R. W."
+      ],
+      "dcterms:issued": "1963",
+      "dcterms:isPartOf": "Physics Letters",
+      "bibo:volume": "3",
+      "bibo:issue": "6",
+      "bibo:pages": "277-279",
+      "bibo:doi": "10.1016/0031-9163(63)90259-2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/rieffel1999",
       "@type": [
         "fabio:Work",
@@ -31280,6 +34462,32 @@
       "bibo:issue": "2",
       "bibo:pages": "438-445",
       "bibo:doi": "10.1073/pnas.60.2.438"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/rivero2011-scb",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "A new Koide tuple: strange-charm-bottom",
+      "dcterms:creator": [
+        "Rivero, Alejandro"
+      ],
+      "dcterms:issued": "2011",
+      "dcterms:identifier": "https://arxiv.org/abs/1111.7232"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/rivero2026-koide-sum-rules",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "New sum rules of the Koide type",
+      "dcterms:creator": [
+        "Rivero, Alejandro"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:identifier": "https://arxiv.org/abs/2606.10060"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/rivin2005",
@@ -31545,6 +34753,25 @@
       "dcterms:identifier": "https://arxiv.org/abs/1407.0510"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/rose1983",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Universal features of bonding in metals",
+      "dcterms:creator": [
+        "Rose, James H.",
+        "Smith, John R.",
+        "Ferrante, John"
+      ],
+      "dcterms:issued": "1983",
+      "dcterms:isPartOf": "Physical Review B",
+      "bibo:volume": "28",
+      "bibo:issue": "4",
+      "bibo:pages": "1835-1845",
+      "bibo:doi": "10.1103/PhysRevB.28.1835"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/rose1936",
       "@type": [
         "fabio:Work",
@@ -31576,6 +34803,20 @@
       "dcterms:publisher": "Springer",
       "bibo:volume": "210",
       "bibo:doi": "10.1007/978-1-4757-6046-0"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/ross-serna2008",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Unification and fermion mass structure",
+      "dcterms:creator": [
+        "Ross, Graham G.",
+        "Serna, Mario"
+      ],
+      "dcterms:issued": "2008",
+      "dcterms:identifier": "https://arxiv.org/abs/0704.1248"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/rossmann-invariant-eigendistributions-2",
@@ -31830,6 +35071,38 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0105047"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/ruedenberg1962",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The Physical Nature of the Chemical Bond",
+      "dcterms:creator": [
+        "Ruedenberg, Klaus"
+      ],
+      "dcterms:issued": "1962",
+      "dcterms:isPartOf": "Reviews of Modern Physics",
+      "bibo:volume": "34",
+      "bibo:issue": "2",
+      "bibo:pages": "326-376",
+      "bibo:doi": "10.1103/RevModPhys.34.326"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/ruedenberg2022",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Perspective: Atoms and bonds in molecules as synergisms of interactions between electrons and nuclei",
+      "dcterms:creator": [
+        "Ruedenberg, Klaus"
+      ],
+      "dcterms:issued": "2022",
+      "dcterms:isPartOf": "The Journal of Chemical Physics",
+      "bibo:doi": "10.1063/5.0124417",
+      "dcterms:identifier": "https://doi.org/10.1063/5.0124417"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/ruelle1982",
       "@type": [
         "fabio:Work",
@@ -32062,6 +35335,25 @@
       "dcterms:identifier": "https://arxiv.org/abs/1203.0779"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/sansonetti-martin2005",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Handbook of Basic Atomic Spectroscopic Data",
+      "dcterms:creator": [
+        "Sansonetti, J. E.",
+        "Martin, W. C."
+      ],
+      "dcterms:issued": "2005",
+      "dcterms:isPartOf": "Journal of Physical and Chemical Reference Data",
+      "bibo:volume": "34",
+      "bibo:issue": "4",
+      "bibo:pages": "1559-2259",
+      "bibo:doi": "10.1063/1.1800011",
+      "dcterms:identifier": "https://physics.nist.gov/PhysRefData/Handbook/"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/sartoni-stella1995",
       "@type": [
         "fabio:Work",
@@ -32226,6 +35518,23 @@
       "bibo:volume": "357",
       "bibo:doi": "10.24033/ast.924",
       "dcterms:identifier": "https://arxiv.org/abs/1112.5213"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/scharlemann-thompson1989",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Link genus and the Conway moves",
+      "dcterms:creator": [
+        "Scharlemann, Martin",
+        "Thompson, Abigail"
+      ],
+      "dcterms:issued": "1989",
+      "dcterms:isPartOf": "Commentarii Mathematici Helvetici",
+      "bibo:volume": "64",
+      "bibo:pages": "527-535",
+      "bibo:doi": "10.1007/BF02564693"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/schechtman-varchenko1991",
@@ -32529,6 +35838,23 @@
       "dcterms:identifier": "https://doi.org/10.1103/PhysRev.73.416"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/scrucca-serone-silvestrini2003",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Electroweak symmetry breaking and fermion masses from extra dimensions",
+      "dcterms:creator": [
+        "Scrucca, C. A.",
+        "Serone, M.",
+        "Silvestrini, L."
+      ],
+      "dcterms:issued": "2003",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:doi": "10.1016/j.nuclphysb.2003.07.013",
+      "dcterms:identifier": "https://doi.org/10.1016/j.nuclphysb.2003.07.013"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/segal1947",
       "@type": [
         "fabio:Work",
@@ -32686,6 +36012,19 @@
       "bibo:volume": "121",
       "bibo:pages": "241804",
       "dcterms:identifier": "https://arxiv.org/abs/1807.10197"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/seng2022-first-row",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "First row CKM unitarity",
+      "dcterms:creator": [
+        "Seng, Chien-Yeah"
+      ],
+      "dcterms:issued": "2022",
+      "dcterms:identifier": "https://arxiv.org/abs/2207.10492"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/seng-et-al2018",
@@ -32958,6 +36297,24 @@
       "dcterms:issued": "2018"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/shirkov-kovalev2001",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Bogoliubov Renormalization Group and Symmetry of Solution in Mathematical Physics",
+      "dcterms:creator": [
+        "Shirkov, Dmitrij V.",
+        "Kovalev, Vladimir F."
+      ],
+      "dcterms:issued": "2001",
+      "dcterms:isPartOf": "Physics Reports",
+      "bibo:volume": "352",
+      "bibo:pages": "219-249",
+      "bibo:doi": "10.1016/S0370-1573(01)00039-4",
+      "dcterms:identifier": "https://doi.org/10.1016/S0370-1573(01)00039-4"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/shirshov1962",
       "@type": [
         "fabio:Work",
@@ -33052,6 +36409,37 @@
       "bibo:pages": "787-789",
       "bibo:doi": "10.1103/PhysRev.52.787",
       "dcterms:identifier": "https://doi.org/10.1103/PhysRev.52.787"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/silkowski2021",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Accurate Born-Oppenheimer potentials for excited $\\Sigma^{+}$ states of the hydrogen molecule",
+      "dcterms:creator": [
+        "Siłkowski, Michał",
+        "Zientkiewicz, Magdalena",
+        "Pachucki, Krzysztof"
+      ],
+      "dcterms:issued": "2021",
+      "dcterms:identifier": "https://arxiv.org/abs/2104.03174"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/silkowski2022",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Born-Oppenheimer potentials for $\\Pi$, $\\Delta$, and $\\Phi$ states of the hydrogen molecule",
+      "dcterms:creator": [
+        "Siłkowski, Michał",
+        "Pachucki, Krzysztof"
+      ],
+      "dcterms:issued": "2022",
+      "dcterms:isPartOf": "Molecular Physics",
+      "bibo:doi": "10.1080/00268976.2022.2062471",
+      "dcterms:identifier": "https://arxiv.org/abs/2203.12080"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/silliman1963",
@@ -33213,6 +36601,23 @@
       "bibo:pages": "971-981",
       "bibo:doi": "10.1103/PhysRevD.22.971",
       "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.22.971"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/slansky1981",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Group theory for unified model building",
+      "dcterms:creator": [
+        "Slansky, Richard"
+      ],
+      "dcterms:issued": "1981",
+      "dcterms:isPartOf": "Physics Reports",
+      "bibo:volume": "79",
+      "bibo:pages": "1-128",
+      "bibo:doi": "10.1016/0370-1573(81)90092-2",
+      "dcterms:identifier": "https://doi.org/10.1016/0370-1573(81)90092-2"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/slater1930",
@@ -33590,6 +36995,24 @@
       "bibo:pages": "392-400"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/stephenson-zhang1997",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Growth of graded Noetherian rings",
+      "dcterms:creator": [
+        "Stephenson, Darin R.",
+        "Zhang, James J."
+      ],
+      "dcterms:issued": "1997",
+      "dcterms:isPartOf": "Proceedings of the American Mathematical Society",
+      "bibo:volume": "125",
+      "bibo:issue": "6",
+      "bibo:pages": "1593-1605",
+      "bibo:doi": "10.1090/S0002-9939-97-03752-0"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/stern-tong-desbrun-marsden2007",
       "@type": [
         "fabio:Work",
@@ -33606,6 +37029,22 @@
       "dcterms:isPartOf": "Geometry, Mechanics, and Dynamics (The Legacy of Jerry Marsden)",
       "bibo:doi": "10.1007/978-1-4939-2441-7_19",
       "dcterms:identifier": "https://doi.org/10.1007/978-1-4939-2441-7_19"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/stevan2010",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Chern--Simons invariants of torus links",
+      "dcterms:creator": [
+        "Stevan, Sébastien"
+      ],
+      "dcterms:issued": "2010",
+      "dcterms:isPartOf": "Annales Henri Poincaré",
+      "bibo:volume": "11",
+      "bibo:pages": "1201-1224",
+      "dcterms:identifier": "https://arxiv.org/abs/1003.2861"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/stickelberger1890",
@@ -33831,6 +37270,20 @@
       ],
       "dcterms:issued": "1993",
       "dcterms:identifier": "https://arxiv.org/abs/hep-th/9306069"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/susskind2010-sm-lectures",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "New Revolutions in Particle Physics: The Standard Model (video lectures)",
+      "dcterms:creator": [
+        "Susskind, Leonard"
+      ],
+      "dcterms:issued": "2010",
+      "dcterms:publisher": "Stanford University, Continuing Studies",
+      "dcterms:identifier": "https://cosmolearning.org/courses/particle-physics-the-standard-model-416/video-lectures"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/sutcliffe2007",
@@ -34110,6 +37563,20 @@
       "bibo:pages": "295-315"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/talmi1993",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Simple Models of Complex Nuclei: The Shell Model and Interacting Boson Model",
+      "dcterms:creator": [
+        "Talmi, Igal"
+      ],
+      "dcterms:issued": "1993",
+      "dcterms:publisher": "Harwood Academic Publishers",
+      "bibo:isbn": "9783718605507"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/tanabashi-1993",
       "@type": [
         "fabio:Work",
@@ -34343,6 +37810,20 @@
       "bibo:pages": "251-280",
       "bibo:doi": "10.1098/rspa.1971.0067",
       "dcterms:identifier": "https://doi.org/10.1098/rspa.1971.0067"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/teranishi1986-invariants-matrices",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The ring of invariants of matrices",
+      "dcterms:creator": [
+        "Teranishi, Y."
+      ],
+      "dcterms:issued": "1986",
+      "dcterms:isPartOf": "Nagoya Mathematical Journal",
+      "bibo:volume": "104"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/terashima-yamazaki2011",
@@ -34742,6 +38223,20 @@
       "bibo:doi": "10.1007/3-540-10003-2_104"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/toledano-laredo2000",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "A Kohno-Drinfeld theorem for quantum Weyl groups",
+      "dcterms:creator": [
+        "Toledano Laredo, Valerio"
+      ],
+      "dcterms:issued": "2000",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0009181"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/tolmachov-zhylinskyi2025",
       "@type": [
         "fabio:Work",
@@ -34757,6 +38252,19 @@
       "bibo:pages": "1-10",
       "bibo:doi": "10.1017/S0017089526101050",
       "dcterms:identifier": "https://doi.org/10.1017/S0017089526101050"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/tong-sm-lectures",
+      "@type": [
+        "fabio:Work",
+        "bibo:Manuscript"
+      ],
+      "dcterms:title": "The Standard Model",
+      "dcterms:creator": [
+        "Tong, David"
+      ],
+      "dcterms:publisher": "University of Cambridge",
+      "dcterms:identifier": "https://www.damtp.cam.ac.uk/user/tong/standardmodel.html"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/tong2017",
@@ -35003,6 +38511,21 @@
       "dcterms:identifier": "https://arxiv.org/abs/2605.22763"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/tuba-wenzl1999-b3-representations",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Representations of the braid group $B_3$ and of $SL(2,\\mathbb{Z})$",
+      "dcterms:creator": [
+        "Tuba, Imre",
+        "Wenzl, Hans"
+      ],
+      "dcterms:issued": "1999",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/math/9912013"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/tubbenhauer-vaz-2023",
       "@type": [
         "fabio:Work",
@@ -35217,6 +38740,18 @@
       "dcterms:publisher": "Birkhäuser"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/vakil-foag2023",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "The Rising Sea: Foundations of Algebraic Geometry",
+      "dcterms:creator": [
+        "Vakil, Ravi"
+      ],
+      "dcterms:issued": "2023"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/vaksman-korogodsky-1989",
       "@type": [
         "fabio:Work",
@@ -35268,6 +38803,25 @@
       "bibo:volume": "2",
       "bibo:issue": "5",
       "bibo:pages": "101-120"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/valenti-vecchi2023-running-topological-angles",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Perturbative running of the topological angles",
+      "dcterms:creator": [
+        "Valenti, Alessandro",
+        "Vecchi, Luca"
+      ],
+      "dcterms:issued": "2023",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "2023",
+      "bibo:issue": "01",
+      "bibo:pages": "131",
+      "bibo:doi": "10.1007/JHEP01(2023)131",
+      "dcterms:identifier": "https://arxiv.org/abs/2210.09328"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/vandaele1994",
@@ -35424,6 +38978,25 @@
       "dcterms:identifier": "https://arxiv.org/abs/0809.1775"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/vanritbergen-vermaseren-larin1997",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The four-loop beta-function in Quantum Chromodynamics",
+      "dcterms:creator": [
+        "van Ritbergen, T.",
+        "Vermaseren, J. A. M.",
+        "Larin, S. A."
+      ],
+      "dcterms:issued": "1997",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:volume": "400",
+      "bibo:pages": "379-384",
+      "bibo:doi": "10.1016/S0370-2693(97)00370-5",
+      "dcterms:identifier": "https://doi.org/10.1016/S0370-2693(97)00370-5"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/vancea2019",
       "@type": [
         "fabio:Work",
@@ -35453,6 +39026,23 @@
       "bibo:volume": "4",
       "bibo:pages": "225",
       "bibo:doi": "10.22331/q-2020-01-27-225"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/varshni1957",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Comparative Study of Potential Energy Functions for Diatomic Molecules",
+      "dcterms:creator": [
+        "Varshni, Y. P."
+      ],
+      "dcterms:issued": "1957",
+      "dcterms:isPartOf": "Reviews of Modern Physics",
+      "bibo:volume": "29",
+      "bibo:issue": "4",
+      "bibo:pages": "664-682",
+      "bibo:doi": "10.1103/RevModPhys.29.664"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/vasselli2014",
@@ -35503,6 +39093,20 @@
       "bibo:pages": "626"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/vecchi2025-cp-theta-zero-not-pi",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "When CP requires $\\bar\\theta=0$, not $\\bar\\theta=\\pi$",
+      "dcterms:creator": [
+        "Vecchi, Luca"
+      ],
+      "dcterms:issued": "2025",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/2507.10680"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/veldhorst2014",
       "@type": [
         "fabio:Work",
@@ -35528,6 +39132,23 @@
       "bibo:pages": "981-985",
       "bibo:doi": "10.1038/nnano.2014.216",
       "dcterms:identifier": "https://arxiv.org/abs/1407.1950"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/veltman1977",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Limit on mass differences in the Weinberg model",
+      "dcterms:creator": [
+        "Veltman, M. J. G."
+      ],
+      "dcterms:issued": "1977",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "123",
+      "bibo:pages": "89-99",
+      "bibo:doi": "10.1016/0550-3213(77)90342-X",
+      "dcterms:identifier": "https://doi.org/10.1016/0550-3213(77)90342-X"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/venkatesh2019-derived-hecke-algebra",
@@ -35652,6 +39273,24 @@
       "bibo:pages": "034308",
       "bibo:doi": "10.1103/PhysRevC.80.034308",
       "dcterms:identifier": "https://arxiv.org/abs/0906.0384"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/vertse1998",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Shell corrections for finite depth potentials: Particle continuum effects",
+      "dcterms:creator": [
+        "Vertse, T.",
+        "Kruppa, A. T.",
+        "Liotta, R. J.",
+        "Nazarewicz, W.",
+        "Sandulescu, N.",
+        "Werner, T. R."
+      ],
+      "dcterms:issued": "1998",
+      "dcterms:identifier": "https://arxiv.org/abs/nucl-th/9802014"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/viazovska2017",
@@ -36136,6 +39775,23 @@
       "dcterms:identifier": "https://doi.org/10.1093/qmath/os-10.1.266"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/watts1997",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Toward a q-deformed standard model",
+      "dcterms:creator": [
+        "Watts, Paul"
+      ],
+      "dcterms:issued": "1997",
+      "dcterms:isPartOf": "Journal of Geometry and Physics",
+      "bibo:volume": "24",
+      "bibo:pages": "61-81",
+      "bibo:doi": "10.1016/S0393-0440(97)00006-5",
+      "dcterms:identifier": "https://doi.org/10.1016/S0393-0440(97)00006-5"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/weber2005",
       "@type": [
         "fabio:Work",
@@ -36346,6 +40002,23 @@
       "dcterms:publisher": "Hermann"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/weinberg1972",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Mixing angle in renormalizable theories of weak and electromagnetic interactions",
+      "dcterms:creator": [
+        "Weinberg, Steven"
+      ],
+      "dcterms:issued": "1972",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "5",
+      "bibo:pages": "1962-1967",
+      "bibo:doi": "10.1103/PhysRevD.5.1962",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.5.1962"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/weinberg1977-quark-masses",
       "@type": [
         "fabio:Work",
@@ -36362,6 +40035,23 @@
       "bibo:pages": "185-201",
       "bibo:doi": "10.1111/j.2164-0947.1977.tb02958.x",
       "dcterms:identifier": "https://doi.org/10.1111/j.2164-0947.1977.tb02958.x"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/weinberg1980",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Effective gauge theories",
+      "dcterms:creator": [
+        "Weinberg, Steven"
+      ],
+      "dcterms:issued": "1980",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:volume": "91",
+      "bibo:pages": "51-55",
+      "bibo:doi": "10.1016/0370-2693(80)90660-7",
+      "dcterms:identifier": "https://doi.org/10.1016/0370-2693(80)90660-7"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/weinberg1990",
@@ -36471,6 +40161,24 @@
       "bibo:doi": "10.1007/BF02097372"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/wess-zumino1991",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Covariant differential calculus on the quantum hyperplane",
+      "dcterms:creator": [
+        "Wess, Julius",
+        "Zumino, Bruno"
+      ],
+      "dcterms:issued": "1991",
+      "dcterms:isPartOf": "Nuclear Physics B - Proceedings Supplements",
+      "bibo:volume": "18",
+      "bibo:issue": "2",
+      "bibo:pages": "302-312",
+      "dcterms:identifier": "https://ui.adsabs.harvard.edu/abs/1991NuPhS..18..302W/abstract"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/weyl1923",
       "@type": [
         "fabio:Work",
@@ -36501,6 +40209,23 @@
       "bibo:pages": "301-314",
       "bibo:doi": "10.1112/plms/s2-16.1.301",
       "dcterms:identifier": "https://doi.org/10.1112/plms/s2-16.1.301"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/wick-wightman-wigner1952",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "The intrinsic parity of elementary particles",
+      "dcterms:creator": [
+        "Wick, G. C.",
+        "Wightman, A. S.",
+        "Wigner, E. P."
+      ],
+      "dcterms:issued": "1952",
+      "dcterms:isPartOf": "Physical Review",
+      "bibo:volume": "88",
+      "bibo:pages": "101"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/widom1963",
@@ -36582,6 +40307,24 @@
       "bibo:issue": "1",
       "bibo:pages": "149-204",
       "bibo:doi": "10.2307/1968551"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/wilczek-zee1977",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Discrete flavor symmetries and a formula for the Cabibbo angle",
+      "dcterms:creator": [
+        "Wilczek, Frank",
+        "Zee, A."
+      ],
+      "dcterms:issued": "1977",
+      "dcterms:isPartOf": "Physics Letters B",
+      "bibo:volume": "70",
+      "bibo:issue": "4",
+      "bibo:pages": "418-420",
+      "bibo:doi": "10.1016/0370-2693(77)90403-8"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/wiles1995",
@@ -36754,6 +40497,23 @@
       "bibo:issue": "3",
       "bibo:pages": "351-399",
       "bibo:doi": "10.1007/BF01217730"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/witten1992-2d-revisited",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Two dimensional gauge theories revisited",
+      "dcterms:creator": [
+        "Witten, Edward"
+      ],
+      "dcterms:issued": "1992",
+      "dcterms:isPartOf": "Journal of Geometry and Physics",
+      "bibo:volume": "9",
+      "bibo:pages": "303-368",
+      "bibo:doi": "10.1016/0393-0440(92)90034-X",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/9204083"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/witten2011",
@@ -37047,6 +40807,26 @@
       ]
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/xu-li-chen-ko2010",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Analytical relations between nuclear symmetry energy and single-nucleon potentials in isospin asymmetric nuclear matter",
+      "dcterms:creator": [
+        "Xu, Chang",
+        "Li, Bao-An",
+        "Chen, Lie-Wen",
+        "Ko, Che Ming"
+      ],
+      "dcterms:issued": "2011",
+      "dcterms:isPartOf": "Nuclear Physics A",
+      "bibo:volume": "865",
+      "bibo:pages": "1",
+      "bibo:doi": "10.1016/j.nuclphysa.2011.06.027",
+      "dcterms:identifier": "https://arxiv.org/abs/1004.4403"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/xu-et-al2015-po212",
       "@type": [
         "fabio:Work",
@@ -37219,6 +40999,25 @@
       "bibo:pages": "4720-4722",
       "bibo:doi": "10.1073/pnas.72.12.4720",
       "dcterms:identifier": "https://doi.org/10.1073/pnas.72.12.4720"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/yao-liu-ding2021-a5-double-cover",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Fermion masses and mixing from the double cover and metaplectic cover of the A5 modular group",
+      "dcterms:creator": [
+        "Yao, C.-Y.",
+        "Liu, X.-G.",
+        "Ding, G.-J."
+      ],
+      "dcterms:issued": "2021",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "103",
+      "bibo:pages": "095013",
+      "bibo:doi": "10.1103/PhysRevD.103.095013",
+      "dcterms:identifier": "https://arxiv.org/abs/2011.03501"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/yao2024",
@@ -37545,6 +41344,25 @@
       "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.111.222501"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/zache-gonzalez-cuadra-zoller2023",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Quantum and classical spin network algorithms for q-deformed Kogut-Susskind gauge theories",
+      "dcterms:creator": [
+        "Zache, Torsten V.",
+        "González-Cuadra, Daniel",
+        "Zoller, Peter"
+      ],
+      "dcterms:issued": "2023",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "131",
+      "bibo:pages": "171902",
+      "bibo:doi": "10.1103/PhysRevLett.131.171902",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.131.171902"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/zagier1986",
       "@type": [
         "fabio:Work",
@@ -37559,6 +41377,24 @@
       "dcterms:isPartOf": "Arbeitstagung Bonn 1984",
       "bibo:pages": "283-299",
       "bibo:doi": "10.1007/BFb0084581"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/zagier1990",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The Bloch-Wigner-Ramakrishnan polylogarithm function",
+      "dcterms:creator": [
+        "Zagier, Don"
+      ],
+      "dcterms:issued": "1990-03",
+      "dcterms:isPartOf": "Mathematische Annalen",
+      "bibo:volume": "286",
+      "bibo:issue": "1-3",
+      "bibo:pages": "613-624",
+      "bibo:doi": "10.1007/BF01453591",
+      "dcterms:identifier": "https://doi.org/10.1007/BF01453591"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/zagier1991-utrecht-modular-forms",
@@ -37749,6 +41585,22 @@
       "dcterms:identifier": "https://doi.org/10.5802/aif.1672"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/zhang1998",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Non-Noetherian regular rings of dimension 2",
+      "dcterms:creator": [
+        "Zhang, James J."
+      ],
+      "dcterms:issued": "1998",
+      "dcterms:isPartOf": "Proceedings of the American Mathematical Society",
+      "bibo:volume": "126",
+      "bibo:issue": "6",
+      "bibo:pages": "1645-1653"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/zhao2024markov",
       "@type": [
         "fabio:Work",
@@ -37892,6 +41744,23 @@
       "bibo:pages": "489-532",
       "bibo:doi": "10.1215/00127094-2009-058",
       "dcterms:identifier": "https://doi.org/10.1215/00127094-2009-058"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/zimmermann1985",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Reduction in the number of coupling parameters",
+      "dcterms:creator": [
+        "Zimmermann, W."
+      ],
+      "dcterms:issued": "1985",
+      "dcterms:isPartOf": "Communications in Mathematical Physics",
+      "bibo:volume": "97",
+      "bibo:pages": "211-225",
+      "bibo:doi": "10.1007/BF01206187",
+      "dcterms:identifier": "https://doi.org/10.1007/BF01206187"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/zink2002",

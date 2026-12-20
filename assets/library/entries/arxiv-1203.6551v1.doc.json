@@ -527,15 +527,15 @@
           "heading": false
         },
         {
-          "term": "packing invariant",
-          "heading": false
-        },
-        {
           "term": "polyhedral decomp",
           "heading": false
         },
         {
           "term": "modulus sqrt",
+          "heading": false
+        },
+        {
+          "term": "packing invariant",
           "heading": false
         }
       ],

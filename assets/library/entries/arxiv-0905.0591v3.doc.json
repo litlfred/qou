@@ -581,11 +581,11 @@
           "heading": false
         },
         {
-          "term": "information",
+          "term": "cite",
           "heading": false
         },
         {
-          "term": "cite",
+          "term": "information",
           "heading": false
         }
       ],
@@ -1430,11 +1430,11 @@
           "heading": false
         },
         {
-          "term": "emph monic",
+          "term": "epimorphism gamma",
           "heading": false
         },
         {
-          "term": "epimorphism gamma",
+          "term": "emph monic",
           "heading": false
         }
       ],

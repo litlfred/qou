@@ -827,11 +827,11 @@
           "heading": true
         },
         {
-          "term": "fundamental domain",
+          "term": "fourier series",
           "heading": false
         },
         {
-          "term": "fourier series",
+          "term": "fundamental domain",
           "heading": false
         },
         {
@@ -883,11 +883,11 @@
           "heading": false
         },
         {
-          "term": "diﬃculties",
+          "term": "encounters",
           "heading": false
         },
         {
-          "term": "encounters",
+          "term": "diﬃculties",
           "heading": false
         },
         {
@@ -1337,11 +1337,11 @@
           "heading": true
         },
         {
-          "term": "degenerate extremum",
+          "term": "periodic schr",
           "heading": false
         },
         {
-          "term": "periodic schr",
+          "term": "degenerate extremum",
           "heading": false
         },
         {
@@ -1821,11 +1821,11 @@
           "heading": false
         },
         {
-          "term": "periodic",
+          "term": "yes",
           "heading": false
         },
         {
-          "term": "yes",
+          "term": "periodic",
           "heading": false
         }
       ],

@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "authors-note",
  "hashes": {
-  "ar": "626d60d954a376ea",
-  "es": "8c87152a1faf0db4",
-  "fr": "7b7f141e7d177269",
-  "ru": "072a2db6802f0f02",
-  "zh": "55a5e5d97b026bd5"
+  "ar": "887d16f4df66b473",
+  "es": "98d20932fd169aa0",
+  "fr": "ca50af76cf919b08",
+  "ru": "65bcf31ceb9df4ee",
+  "zh": "207814bda80f3c75"
  },
  "strings": [
   {
@@ -599,6 +599,45 @@
    }
   },
   {
+   "msgid": "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line.",
+   "hash": "b6d563dfc940706f",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note-status.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أين تقع الثغرات. جُمعت المسائل المفتوحة حيث تنشأ. وأهم مجموعتين منها هما <a0>المسائل المفتوحة في نظرية الكتلة</a0> و<a1>المسائل المفتوحة في ملحق النموذج القياسي</a1>. كما يَسِم كل فصل حدسياته بوصفها حدسيات، وكل مبرهنة تعتمد على إحداها تصرّح بهذا الاعتماد في سطرها الأول.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Dónde están las lagunas. Los problemas abiertos se recogen allí donde surgen. Las dos colecciones principales son los <a0>problemas abiertos de la teoría de la masa</a0> y los <a1>problemas abiertos del apéndice del Modelo Estándar</a1>. Cada capítulo marca además sus conjeturas como conjeturas, y un teorema que depende de una de ellas declara esa dependencia en su primera línea.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Où se trouvent les lacunes. Les problèmes ouverts sont rassemblés là où ils se posent. Les deux principaux recueils sont les <a0>problèmes ouverts de la théorie des masses</a0> et les <a1>problèmes ouverts de l'annexe sur le Modèle standard</a1>. Chaque chapitre signale en outre ses conjectures comme telles, et tout théorème qui dépend de l'une d'elles énonce cette dépendance dès sa première ligne.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Где находятся пробелы. Открытые проблемы собраны там, где они возникают. Два основных собрания — <a0>открытые проблемы теории масс</a0> и <a1>открытые проблемы приложения о Стандартной модели</a1>. Кроме того, каждая глава помечает свои гипотезы как гипотезы, а теорема, зависящая от гипотезы, указывает эту зависимость в своей первой строке.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "缺口所在。未决问题均在其出现之处汇集。两个主要的汇集处是<a0>质量理论的未决问题</a0>与<a1>标准模型附录的未决问题</a1>。每一章也将其猜想明确标注为猜想，而依赖某一猜想的定理会在其首行声明这一依赖。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgctxt": "title",
    "msgid": "Status, machine verification, compute stack, and contributions",
    "hash": "271833726deffe79",
@@ -632,45 +671,6 @@
     },
     "zh": {
      "text": "工作现状、机器验证、计算技术栈与贡献",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line.",
-   "hash": "b6d563dfc940706f",
-   "sources": [
-    "folio/quantum-observable-universe/authors-note/authors-note-status.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "أين تقع الثغرات. جُمعت المسائل المفتوحة حيث تنشأ. وأهم مجموعتين منها هما <a0>المسائل المفتوحة في نظرية الكتلة</a0> و<a1>المسائل المفتوحة في ملحق النموذج القياسي</a1>. كما يَسِم كل فصل حدسياته بوصفها حدسيات، وكل مبرهنة تعتمد على إحداها تصرّح بهذا الاعتماد في سطرها الأول.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Dónde están las lagunas. Los problemas abiertos se recogen allí donde surgen. Las dos colecciones principales son los <a0>problemas abiertos de la teoría de la masa</a0> y los <a1>problemas abiertos del apéndice del Modelo Estándar</a1>. Cada capítulo marca además sus conjeturas como conjeturas, y un teorema que depende de una de ellas declara esa dependencia en su primera línea.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Où se trouvent les lacunes. Les problèmes ouverts sont rassemblés là où ils se posent. Les deux principaux recueils sont les <a0>problèmes ouverts de la théorie des masses</a0> et les <a1>problèmes ouverts de l'annexe sur le Modèle standard</a1>. Chaque chapitre signale en outre ses conjectures comme telles, et tout théorème qui dépend de l'une d'elles énonce cette dépendance dès sa première ligne.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Где находятся пробелы. Открытые проблемы собраны там, где они возникают. Два основных собрания — <a0>открытые проблемы теории масс</a0> и <a1>открытые проблемы приложения о Стандартной модели</a1>. Кроме того, каждая глава помечает свои гипотезы как гипотезы, а теорема, зависящая от гипотезы, указывает эту зависимость в своей первой строке.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "缺口所在。未决问题均在其出现之处汇集。两个主要的汇集处是<a0>质量理论的未决问题</a0>与<a1>标准模型附录的未决问题</a1>。每一章也将其猜想明确标注为猜想，而依赖某一猜想的定理会在其首行声明这一依赖。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

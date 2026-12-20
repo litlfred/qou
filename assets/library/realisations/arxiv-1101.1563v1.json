@@ -45,8 +45,14 @@
    "remark": 1
   },
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/unital-groebner-bases/unital-groebner-bases-chapter",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/a44add17fc7a180653b52bf3c55828864fb459d7/folio/unital-groebner-bases/unital-groebner-bases-chapter"
+    }
+   ]
   }
  },
  "source": {

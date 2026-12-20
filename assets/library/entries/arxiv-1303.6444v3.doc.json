@@ -475,11 +475,11 @@
           "heading": false
         },
         {
-          "term": "firstbound",
+          "term": "leq frac",
           "heading": false
         },
         {
-          "term": "leq frac",
+          "term": "firstbound",
           "heading": false
         },
         {
@@ -679,11 +679,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "statistical mechanics",
           "heading": false
         },
         {
-          "term": "statistical mechanics",
+          "term": "phys",
           "heading": false
         },
         {

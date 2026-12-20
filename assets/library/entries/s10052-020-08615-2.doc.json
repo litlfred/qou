@@ -486,11 +486,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "inated",
+          "term": "sum rule",
           "heading": false
         },
         {
-          "term": "sum rule",
+          "term": "inated",
           "heading": false
         },
         {
@@ -850,11 +850,11 @@
           "heading": false
         },
         {
-          "term": "qcd",
+          "term": "momentum space",
           "heading": false
         },
         {
-          "term": "momentum space",
+          "term": "qcd",
           "heading": false
         },
         {
@@ -978,11 +978,11 @@
           "heading": false
         },
         {
-          "term": "qcd",
+          "term": "λqcd",
           "heading": false
         },
         {
-          "term": "λqcd",
+          "term": "qcd",
           "heading": false
         },
         {
@@ -1050,11 +1050,11 @@
           "heading": false
         },
         {
-          "term": "proton matrix",
+          "term": "mqcd",
           "heading": false
         },
         {
-          "term": "mqcd",
+          "term": "proton matrix",
           "heading": false
         },
         {
@@ -1090,11 +1090,11 @@
           "heading": true
         },
         {
-          "term": "quark masses",
+          "term": "δmλ",
           "heading": false
         },
         {
-          "term": "δmλ",
+          "term": "quark masses",
           "heading": false
         },
         {
@@ -1477,7 +1477,7 @@
           "heading": false
         },
         {
-          "term": "ﬁctitious",
+          "term": "vmd",
           "heading": false
         }
       ],
@@ -1601,11 +1601,11 @@
           "heading": false
         },
         {
-          "term": "momentum dependence",
+          "term": "tomalak",
           "heading": false
         },
         {
-          "term": "tomalak",
+          "term": "momentum dependence",
           "heading": false
         }
       ],
@@ -1869,15 +1869,15 @@
           "heading": false
         },
         {
-          "term": "quark ﬁelds",
+          "term": "gμαo",
+          "heading": false
+        },
+        {
+          "term": "gναo",
           "heading": false
         },
         {
           "term": "spin operator",
-          "heading": false
-        },
-        {
-          "term": "gμαo",
           "heading": false
         }
       ],
@@ -1953,19 +1953,19 @@
           "heading": false
         },
         {
-          "term": "nucl",
-          "heading": false
-        },
-        {
           "term": "tiburzi",
           "heading": false
         },
         {
-          "term": "gribov",
+          "term": "nucl",
           "heading": false
         },
         {
           "term": "walker-loud",
+          "heading": false
+        },
+        {
+          "term": "blümlein",
           "heading": false
         }
       ],

@@ -118,11 +118,11 @@
           "heading": false
         },
         {
-          "term": "nature phys",
+          "term": "electronic coherence",
           "heading": false
         },
         {
-          "term": "electronic coherence",
+          "term": "nature phys",
           "heading": false
         },
         {
@@ -272,12 +272,12 @@
       "heading": false
     },
     {
-      "term": "echo spectroscopy",
-      "heading": true
-    },
-    {
       "term": "light-harvesting complexes",
       "heading": false
+    },
+    {
+      "term": "echo spectroscopy",
+      "heading": true
     }
   ],
   "pageLabels": [

@@ -80,11 +80,11 @@
           "heading": false
         },
         {
-          "term": "quarks live",
+          "term": "extra ﬁelds",
           "heading": false
         },
         {
-          "term": "extra ﬁelds",
+          "term": "quarks live",
           "heading": false
         },
         {
@@ -127,11 +127,11 @@
           "heading": false
         },
         {
-          "term": "gauge bosons",
+          "term": "beyond triniﬁcation",
           "heading": false
         },
         {
-          "term": "beyond triniﬁcation",
+          "term": "gauge bosons",
           "heading": false
         },
         {
@@ -182,11 +182,11 @@
           "heading": false
         },
         {
-          "term": "massive gauge",
+          "term": "extra gauge",
           "heading": false
         },
         {
-          "term": "extra gauge",
+          "term": "massive gauge",
           "heading": false
         },
         {
@@ -296,15 +296,15 @@
           "heading": false
         },
         {
-          "term": "hep-ph",
-          "heading": false
-        },
-        {
           "term": "gauge interactions",
           "heading": false
         },
         {
           "term": "gauge symmetries",
+          "heading": false
+        },
+        {
+          "term": "yukawa couplings",
           "heading": false
         }
       ],
@@ -343,15 +343,15 @@
           "heading": false
         },
         {
-          "term": "hep-ph",
-          "heading": false
-        },
-        {
           "term": "left-right-symmetric model",
           "heading": false
         },
         {
           "term": "rev",
+          "heading": false
+        },
+        {
+          "term": "hep-ph",
           "heading": false
         },
         {
@@ -392,11 +392,11 @@
       "heading": true
     },
     {
-      "term": "gauge symmetry",
+      "term": "local baryon",
       "heading": false
     },
     {
-      "term": "local baryon",
+      "term": "gauge symmetry",
       "heading": false
     },
     {
@@ -408,15 +408,15 @@
       "heading": false
     },
     {
-      "term": "gauge interactions",
-      "heading": false
-    },
-    {
       "term": "baryon num",
       "heading": false
     },
     {
       "term": "extra ﬁelds",
+      "heading": false
+    },
+    {
+      "term": "gauge interactions",
       "heading": false
     },
     {

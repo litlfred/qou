@@ -370,11 +370,11 @@
           "heading": true
         },
         {
-          "term": "kinematical kernel",
+          "term": "pachner move",
           "heading": false
         },
         {
-          "term": "pachner move",
+          "term": "kinematical kernel",
           "heading": false
         },
         {
@@ -474,6 +474,10 @@
           "heading": false
         },
         {
+          "term": "simons theory",
+          "heading": false
+        },
+        {
           "term": "theory phys",
           "heading": false
         },
@@ -483,10 +487,6 @@
         },
         {
           "term": "quantum dilogarithm",
-          "heading": false
-        },
-        {
-          "term": "extended bloch",
           "heading": false
         }
       ],

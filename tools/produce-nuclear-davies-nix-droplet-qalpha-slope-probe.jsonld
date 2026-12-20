@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-nuclear-davies-nix-droplet-qalpha-slope-probe",
       "title": "Produce davies-nix-droplet-qalpha-slope.witness.json",
-      "description": "Run the computation `computations/nuclear/davies_nix_droplet_qalpha_slope_probe.py`, which writes `computations/nuclear/davies-nix-droplet-qalpha-slope.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/droplet-isobaric-and-davies-nix-slope-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/nuclear/davies_nix_droplet_qalpha_slope_probe.py`, which writes `computations/nuclear/davies-nix-droplet-qalpha-slope.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/droplet-isobaric-and-davies-nix-slope-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

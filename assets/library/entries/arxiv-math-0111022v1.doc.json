@@ -91,11 +91,11 @@
           "heading": false
         },
         {
-          "term": "cos varphi",
+          "term": "varphi frac",
           "heading": false
         },
         {
-          "term": "varphi frac",
+          "term": "cos varphi",
           "heading": false
         },
         {
@@ -161,11 +161,11 @@
       "heading": false
     },
     {
-      "term": "cos varphi",
+      "term": "varphi frac",
       "heading": false
     },
     {
-      "term": "varphi frac",
+      "term": "cos varphi",
       "heading": false
     }
   ],

@@ -1,0 +1,25 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/acharya-narayanaswamy-1997",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "No eigenvalue in finite quantum electrodynamics",
+  "dcterms:creator": [
+    "Acharya, R.",
+    "Narayana Swamy, P."
+  ],
+  "dcterms:issued": "1997",
+  "dcterms:identifier": "https://arxiv.org/abs/hep-th/9910008"
+}

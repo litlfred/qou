@@ -401,11 +401,11 @@
           "heading": true
         },
         {
-          "term": "strong",
+          "term": "period",
           "heading": false
         },
         {
-          "term": "period",
+          "term": "strong",
           "heading": false
         },
         {
@@ -704,11 +704,11 @@
           "heading": true
         },
         {
-          "term": "coupling uniﬁcation",
+          "term": "uniﬁcation through",
           "heading": false
         },
         {
-          "term": "uniﬁcation through",
+          "term": "coupling uniﬁcation",
           "heading": false
         },
         {
@@ -716,7 +716,7 @@
           "heading": false
         },
         {
-          "term": "electric charge",
+          "term": "gut-like symmetry",
           "heading": false
         }
       ],
@@ -908,7 +908,7 @@
           "heading": false
         },
         {
-          "term": "gut-symmetry breaking",
+          "term": "orbifold gut-models",
           "heading": false
         }
       ],
@@ -936,11 +936,11 @@
           "heading": false
         },
         {
-          "term": "low-dimensional higgs",
+          "term": "tensorial multiplets",
           "heading": false
         },
         {
-          "term": "tensorial multiplets",
+          "term": "low-dimensional higgs",
           "heading": false
         },
         {
@@ -1143,11 +1143,11 @@
           "heading": false
         },
         {
-          "term": "proton decay",
+          "term": "susy spectrum",
           "heading": false
         },
         {
-          "term": "susy spectrum",
+          "term": "proton decay",
           "heading": false
         },
         {
@@ -1163,7 +1163,7 @@
           "heading": false
         },
         {
-          "term": "gut-scale threshold",
+          "term": "dominant mode",
           "heading": false
         }
       ],

@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/def-odd-dirac-operator"
   ],
   "leanRef": "qou:QOU.PreTranscription.T2OddDirac.odd_dirac_square_laplacian",
+  "leanVerified": true,
   "text": "odd-dirac-square-laplacian-proof.md",
   "provenance": "authored"
 }

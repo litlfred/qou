@@ -1,0 +1,38 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-hep-th-9405030v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-hep-th-9405030v2#result:",
+    "kind": "result",
+    "status": "none",
+    "pages": "9-21"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "On the Construction of Trigonometric Solutions of the Yang-Baxter Equation",
+  "reference": "delius-gould-zhang1994",
+  "authors": [
+   "Gustav W. Delius",
+   "Mark D. Gould",
+   "Yao-Zhong Zhang"
+  ],
+  "issued": "1994",
+  "container": "Nuclear Physics B",
+  "url": "https://doi.org/10.1016/0550-3213(94)90607-6"
+ }
+}

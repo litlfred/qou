@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-myn9nxt4px","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/deuteron-binding-dressing-proton-net.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -225,6 +300,22 @@
       &quot;reviewed_sha&quot;: &quot;aec99e1ab0291813e19191e57541176cb1429042&quot;,
       &quot;evidence&quot;: &quot;Block moved mass-theory -&gt; nuclear-interactions. Only text change: the two relative links to def:borromean-quark change path from ../predicted-spectra/borromean-quark.md to ../mass-theory/borromean-quark.md because that block moved in the same PR; the link target and the &#39;Conditional on&#39; clause are the same. QOU/MassTheory/DeuteronBindingDressing.lean changes only Ref/docstring paths; delta_net_eq_neg_h_net_p and qbeta_eq_E0_h_net_p are unchanged.&quot;,
       &quot;notes&quot;: &quot;Re-review after PR #14495 (reading-order move of the block from mass-theory to nuclear-interactions). Statement, hypotheses and proof unchanged; the .lean diff is doc-comment paths only. The earlier pass carries over.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;321de8c51842&quot;,
+        &quot;ts&quot;: &quot;e4de0860990e&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:strangler-hub-worker&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T21:52:37.765Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0644b69d29baeb1c1a5686d98285b8bbd2f720ac&quot;,
+      &quot;evidence&quot;: &quot;Steps 1-4 (chi21 equal, chi3 and chi111 differences, convention-D trace split, trace difference in the trivial channel) match QOU.MassTheory.NucleonCharacterChannels chi21_neutron_eq_proton, chi3_neutron_sub_proton, chi111_neutron_sub_proton, markov_trace_split_conventionD, markov_trace_neutron_sub_proton, chi3_twoProton, stated for doubled nucleons 2p, 2n with q*qi=1 and w(q^2+1)=1, as the proof says. Hand-checked the sigma0 sigma1 sigma0 basis case and the sign-channel algebra.&quot;,
+      &quot;notes&quot;: &quot;minor: Step 5 (sign for q&gt;1 and the E0 reading of Q_beta) is outside this module; the positivity is proved in neutron_qvalue_symbolic and markov_trace_neutron_eq_proton_iff.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

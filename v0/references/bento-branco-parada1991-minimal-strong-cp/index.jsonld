@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/bento-branco-parada1991-minimal-strong-cp",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "A minimal model with natural suppression of strong CP violation",
+  "dcterms:creator": [
+    "Bento, L.",
+    "Branco, G. C.",
+    "Parada, P. A."
+  ],
+  "dcterms:issued": "1991",
+  "dcterms:isPartOf": "Physics Letters B",
+  "bibo:volume": "267",
+  "bibo:pages": "95-99"
+}

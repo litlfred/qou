@@ -1,0 +1,25 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/susskind2010-sm-lectures",
+  "@type": [
+    "fabio:Work",
+    "bibo:Document"
+  ],
+  "dcterms:title": "New Revolutions in Particle Physics: The Standard Model (video lectures)",
+  "dcterms:creator": [
+    "Susskind, Leonard"
+  ],
+  "dcterms:issued": "2010",
+  "dcterms:publisher": "Stanford University, Continuing Studies",
+  "dcterms:identifier": "https://cosmolearning.org/courses/particle-physics-the-standard-model-416/video-lectures"
+}

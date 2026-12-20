@@ -1,0 +1,21 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-ph-9806462v1",
+  "@type": [
+    "fabio:Work",
+    "bibo:Document"
+  ],
+  "dcterms:title": "Can the QCD running coupling have a causal analyticity structure?",
+  "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-hep-ph-9806462v1/manifest.jsonld",
+  "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-hep-ph-9806462v1"
+}

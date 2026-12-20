@@ -8,7 +8,7 @@
   "dcterms:identifier": "qou-i7xh",
   "dcterms:title": "Backfill KG nodes for Lean topic Leitner2005 (1 modules)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-11-28T20:58:32Z",
   "dcterms:modified": "2026-11-28T20:58:32Z",
   "dcterms:isPartOf": {
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i7xh--backfill-kg-nodes-for-lean-topic-leitner2005-1-mod.md"
   },
-  "dcterms:description": "Library modules in topic `Leitner2005` with no block in the paper: 1 need a block, 2 already covered (measured 2026-11-28). List them with `python3 -I scripts/lean-kg-coverage.py --topic Leitner2005`. Definition of done and conventions: parent epic qou-qm2d."
+  "dcterms:description": "Library modules in topic `Leitner2005` with no block in the paper: 1 need a block, 2 already covered (measured 2026-11-28). List them with `python3 -I scripts/lean-kg-coverage.py --topic Leitner2005`. Definition of done and conventions: parent epic qou-qm2d.\n\n2026-12-19 (session_0151ZZJxXqwNyFCdQEmYHcSo): the four modules (SkewedPoisson, DistPowCoeff, DualNumberLaws, LiePBW) were already covered by blocks that point at the thesis aliases in Thesis/Items.lean. The coverage tool did not follow `alias`. Fixed in PR 16034 (lean-decl-modules.py resolves alias targets; lean-kg-coverage credits the target module). Leitner2005 needs-block 4 -> 0. Complete when PR 16034 merges."
 }

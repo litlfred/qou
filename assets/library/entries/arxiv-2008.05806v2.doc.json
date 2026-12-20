@@ -780,11 +780,11 @@
           "heading": false
         },
         {
-          "term": "qcd",
+          "term": "momentum space",
           "heading": false
         },
         {
-          "term": "momentum space",
+          "term": "qcd",
           "heading": false
         }
       ],
@@ -892,15 +892,15 @@
           "heading": false
         },
         {
-          "term": "anomalous dimension",
-          "heading": false
-        },
-        {
           "term": "com pared",
           "heading": false
         },
         {
           "term": "leading logarithms",
+          "heading": false
+        },
+        {
+          "term": "anomalous dimension",
           "heading": false
         },
         {
@@ -1224,11 +1224,11 @@
           "heading": false
         },
         {
-          "term": "regge representation",
+          "term": "labeled represents",
           "heading": false
         },
         {
-          "term": "labeled represents",
+          "term": "regge representation",
           "heading": false
         },
         {
@@ -1356,11 +1356,11 @@
           "heading": false
         },
         {
-          "term": "abm",
+          "term": "sinel",
           "heading": false
         },
         {
-          "term": "sinel",
+          "term": "abm",
           "heading": false
         }
       ],
@@ -1695,11 +1695,11 @@
           "heading": false
         },
         {
-          "term": "inelastic contributions",
+          "term": "magnetic polarizabilities",
           "heading": false
         },
         {
-          "term": "magnetic polarizabilities",
+          "term": "inelastic contributions",
           "heading": false
         },
         {
@@ -1839,11 +1839,11 @@
           "heading": false
         },
         {
-          "term": "nucl",
+          "term": "tiburzi",
           "heading": false
         },
         {
-          "term": "tiburzi",
+          "term": "nucl",
           "heading": false
         },
         {
@@ -1936,12 +1936,12 @@
       "heading": false
     },
     {
-      "term": "elastic contributions",
-      "heading": true
-    },
-    {
       "term": "compton amplitude",
       "heading": false
+    },
+    {
+      "term": "elastic contributions",
+      "heading": true
     },
     {
       "term": "spin contributions",

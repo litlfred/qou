@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-color-tube-extensive-channel-binding-mass-probe",
       "title": "Produce color-tube-extensive-channel-binding-mass.witness.json",
-      "description": "Run the computation `computations/probes/color_tube_extensive_channel_binding_mass_probe.py`, which writes `computations/probes/color-tube-extensive-channel-binding-mass.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/color-tube-extensive-channel-and-spectral-pair-weight-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/color_tube_extensive_channel_binding_mass_probe.py`, which writes `computations/probes/color-tube-extensive-channel-binding-mass.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/color-tube-extensive-channel-and-spectral-pair-weight-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

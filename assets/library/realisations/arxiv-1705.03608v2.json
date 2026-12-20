@@ -1,0 +1,43 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1705.03608v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1705.03608v2#result:",
+    "kind": "result",
+    "status": "none"
+   },
+   {
+    "claim": "arxiv-1705.03608v2#result:",
+    "kind": "result",
+    "status": "none"
+   },
+   {
+    "claim": "arxiv-1705.03608v2#result:",
+    "kind": "result",
+    "status": "none"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "H$_2^+$, HeH and H$_2$: approximating potential curves, calculating rovibrational states",
+  "reference": "olivarespilon2017",
+  "authors": [
+   "Horacio Olivares-Pilón",
+   "Alexander V. Turbiner"
+  ],
+  "issued": "2017",
+  "url": "https://arxiv.org/abs/1705.03608"
+ }
+}

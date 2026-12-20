@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zfe4",
+  "dcterms:title": "Epic: CCCBDB geometries, rotational constants and enthalpies",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T19:20:00Z",
+  "dcterms:modified": "2026-12-11T19:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-zfm0/",
+    "dcterms:identifier": "qou-zfm0",
+    "dcterms:title": "Zero-fit molecular and atomic benchmarks (colours first)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zfe4--epic-cccbdb-geometries-rotational-constants-and-enthalpies.md"
+  },
+  "dcterms:description": "Dataset: NIST CCCBDB (SRD 101). Extends ACCURACY Table 3.3b (angles of CH4, CO2, NH3, H2O, C2H4, H2S) to every CCCBDB\nAXnEm molecule, and the organic toolbox enthalpies (Conditional) to the CCCBDB enthalpy list. Observables: angles, bond-length\nratios, Delta_f H / E_h ratios. Open: the H2S sp3 / pure-p switch is Selected; bond lengths are not predicted (only\nrem:h2-bond-length-interpretation).\n\nPreregistration rule (all children): before the first run, commit a preregistration file naming the dimensionless observable, the QOU route and its status (Proved / Conditional / Selected), the dataset and version with record ids, and the pass test (tolerance or sign). Every route that was preregistered is reported; none is chosen by its miss. Measured values live only in comparison scripts and tables, never in Lean or narrative proofs. No fitted parameter beyond CAL-1/2/3."
+}

@@ -22,6 +22,7 @@
   ],
   "label": "prf:organic-gb-confinement-toolbox",
   "kind": "proof",
+  "leanVerified": true,
   "text": "organic-gb-confinement-toolbox-proof.md",
   "provenance": "authored"
 }
@@ -57,7 +58,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-organic-gb-confinement-toolbox</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:organic-gb-confinement-toolbox">en/quantum-observable-universe/#prf:organic-gb-confinement-toolbox</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> Each of the five statements follows by ring-theoretic and finite combinatorial reduction over <code class="language-math math-inline">R</code>:</p>
+<p><span class="fa-block-kind">Proof (Lean verified)</span> Each of the five statements follows by ring-theoretic and finite combinatorial reduction over <code class="language-math math-inline">R</code>:</p>
 <ol>
 <li>
 <p><em>Item 1.</em> Enumerating the fourteen descending-segment normal-form words <code class="language-math math-inline">\{1, e_1, e_2, e_3, e_1 e_3, e_1 e_2, e_2 e_1, e_2 e_3, e_3 e_2, e_1 e_2 e_3, e_2 e_1 e_3, e_3 e_2 e_1, e_1 e_3 e_2, e_2 e_1 e_3 e_2\}</code> yields fourteen pairwise distinct fixed-point-free planar involutions on <code class="language-math math-inline">\{0, \ldots, 7\}</code>, so <code class="language-math math-inline">|\mathcal{B}_4| = 14</code>. Expanding <code class="language-math math-inline">[3]_q = (q + q_{\mathrm{inv}})^2 - 1 = q^2 + 2 q \cdot q_{\mathrm{inv}} + q_{\mathrm{inv}}^2 - 1</code> and substituting <code class="language-math math-inline">q \cdot q_{\mathrm{inv}} = 1</code> gives <code class="language-math math-inline">q^2 + 1 + q_{\mathrm{inv}}^2</code>. For each <code class="language-math math-inline">i \in \{1, 2, 3\}</code> and each basis diagram <code class="language-math math-inline">s \in \mathcal{B}_4</code>, applying the cap--cup projector <code class="language-math math-inline">e_i</code> twice closes the newly inserted top arc <code class="language-math math-inline">(i, i+1)</code> into a single internal loop of weight <code class="language-math math-inline">d</code> while preserving the planar connectivity of <code class="language-math math-inline">e_i s</code>, establishing <code class="language-math math-inline">E_i^2 = d\,E_i</code>. For the cumulative bond energies, <code class="language-math math-inline">2 E_{\mathrm{bond}}(1) - E_{\mathrm{bond}}(2) = 2 E_\sigma - (E_\sigma + E_\pi) = E_\sigma - E_\pi > 0</code> from <code class="language-math math-inline">E_\pi &#x3C; E_\sigma</code>, while <code class="language-math math-inline">E_{\mathrm{bond}}(2) - E_{\mathrm{bond}}(1) = E_\pi > \hbar_q^2 E_\sigma = E_{\mathrm{bond}}(3) - E_{\mathrm{bond}}(2)</code>.</p>
@@ -84,6 +85,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prf:organic-gb-confinement-toolbox</dd>
 <dt>kind</dt><dd>proof</dd>
+<dt>leanVerified</dt><dd>true</dd>
 <dt>text</dt><dd>organic-gb-confinement-toolbox-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

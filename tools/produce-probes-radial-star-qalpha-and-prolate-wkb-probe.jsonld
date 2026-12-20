@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-radial-star-qalpha-and-prolate-wkb-probe",
       "title": "Produce radial-star-qalpha-and-prolate-wkb.witness.json",
-      "description": "Run the computation `computations/probes/radial_star_qalpha_and_prolate_wkb_probe.py`, which writes `computations/probes/radial-star-qalpha-and-prolate-wkb.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/radial_star_qalpha_and_prolate_wkb_probe.py`, which writes `computations/probes/radial-star-qalpha-and-prolate-wkb.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

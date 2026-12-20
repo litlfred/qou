@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-xcceamneqn","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/ckm-web-port-cap-and-mode-sum.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -158,6 +233,22 @@
       &quot;reviewed_at&quot;: &quot;2026-12-14T21:12:00.373Z&quot;,
       &quot;reviewed_sha&quot;: &quot;6268a5caae760f18513d93c2093eaf968b78d5c5&quot;,
       &quot;notes&quot;: &quot;PR #14400 (#14394 group C) changed only the &#39;Evaluation at the input q_0&#39; paragraph (ckm-web-port-cap-and-mode-sum.md:27): dropped &#39;, with no Lean&#39; (moved to a .ts author note). The paragraph still says the q_0 values are an evaluation of the closed form in item 3 and not part of the proposition, so the scope is stated in mathematical words; items 1-3 are unchanged and still match ckm_discharges_three_strand_port_cap (lean/QOU/Nuclear/CKMWebPortCapAndModeSum.lean:278) and the narrative proof (ckm-web-port-cap-and-mode-sum-proof.md:11, which also keeps the evaluation outside the proof). Lean file unchanged vs main.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3ba8b2a89ece&quot;,
+        &quot;ts&quot;: &quot;3e46cf3f9885&quot;,
+        &quot;lean&quot;: &quot;74fd6ef7e581&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-rs1-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T14:39:29.893475Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
+      &quot;evidence&quot;: &quot;Change since last verdict: &#39;substrate parameter&#39; -&gt; &#39;aether parameter&#39; link text (1dcbf0c1248). lean/QOU/Nuclear/CKMWebPortCapAndModeSum.lean compiles (EXIT 0); ckm_ket_vs_density_port_cap :129, siteIncidentSum_eq_two_mul_unorderedBondSum :158, ckm_discharges_three_strand_port_cap :278, ckm_elliptic_square_reduction :437, mps_s3_s4_k3_k4_invariance :536, orbitalModeSum_finite_identity :577, polylogNegTwoSeries_identities :645, modeSumMultiplierM1_closed :725 all propext/Classical.choice/Quot.sound. Items 1-3 match clause by clause (port counts, neutrality, handshake bound, 2-sum identity, both 3A bounds, K_4/K_5 arithmetic; [2]^2-[3]=1, tadpole/circle traces with K_piv=diag(q^2,1,q^-2), bigon, E_mer^2=[3]E_mer, double-cap values; S_3/S_4 invariance and 1440 count; finite mode-sum identity, Q[[X]] identities, M_1 closed form). Lean adds W_eff symmetric/zero-diagonal in the cap bound (harmless: only i&lt;j entries enter); cap(0)=1 as in the proof. The identification of a baryon ket with a (0,3)-web is definitional (baryonKetWeb). q_0 numerics are labelled as an evaluation outside the proposition. Proof .md explains each step.&quot;
     }
   ]
 }</pre></dd>

@@ -514,12 +514,12 @@
           "heading": false
         },
         {
-          "term": "eis",
-          "heading": false
-        },
-        {
           "term": "cohomology",
           "heading": true
+        },
+        {
+          "term": "eis",
+          "heading": false
         },
         {
           "term": "sz-ybh",
@@ -821,11 +821,11 @@
           "heading": false
         },
         {
-          "term": "higher deform",
+          "term": "aligned phi",
           "heading": false
         },
         {
-          "term": "aligned phi",
+          "term": "higher deform",
           "heading": false
         }
       ],

@@ -1,0 +1,36 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2304.02527v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2304.02527v2#result:",
+    "kind": "result",
+    "status": "none",
+    "pages": "1-2"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Quantum and classical spin network algorithms for q-deformed Kogut-Susskind gauge theories",
+  "reference": "zache-gonzalez-cuadra-zoller2023",
+  "authors": [
+   "Torsten V. Zache",
+   "Daniel González-Cuadra",
+   "Peter Zoller"
+  ],
+  "issued": "2023",
+  "container": "Physical Review Letters",
+  "url": "https://doi.org/10.1103/PhysRevLett.131.171902"
+ }
+}

@@ -1,0 +1,38 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nq34",
+  "dcterms:title": "N34: The colour fundamental $W$ has a volume form in degree three, $\\Lambda^3 W \\cong \\mathbf 1$, and is…",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T16:30:00Z",
+  "dcterms:modified": "2026-12-11T16:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nt12/",
+    "dcterms:identifier": "qou-nt12",
+    "dcterms:title": "N-table: Colour, flavour and generations (N34, N37)"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-nq46/",
+      "dcterms:identifier": "qou-nq46",
+      "dcterms:title": "N46: Polynomial growth of the fibre: the ranks of the transcribed simple objects $\\tau(V_k)$ grow at most…"
+    }
+  ],
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-nq12/",
+      "dcterms:identifier": "qou-nq12",
+      "dcterms:title": "N12: Sub-saturating torus-link carrier and spin-involution sector assignments of the electroweak triplet…"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nq34--n34-the-colour-fundamental-w-has-a-volume-form-in.md"
+  },
+  "dcterms:description": "Open question DR-1103 in the decision log (decisions/records/DR-1103.json): can named choice N34 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Colour, flavour and generations\"). Rests on: N46. Changing or retiring the choice needs the owner's card."
+}

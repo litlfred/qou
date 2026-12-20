@@ -277,15 +277,15 @@
           "heading": false
         },
         {
-          "term": "high-q photonic",
-          "heading": false
-        },
-        {
           "term": "single-mode photonic",
           "heading": false
         },
         {
           "term": "dielectric waveguides",
+          "heading": false
+        },
+        {
+          "term": "high-q photonic",
           "heading": false
         }
       ],

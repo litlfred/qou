@@ -1273,11 +1273,11 @@
           "heading": false
         },
         {
-          "term": "intrinsic metric",
+          "term": "hyperbolic surface",
           "heading": false
         },
         {
-          "term": "hyperbolic surface",
+          "term": "intrinsic metric",
           "heading": false
         },
         {
@@ -1815,11 +1815,11 @@
       "heading": true
     },
     {
-      "term": "cocompact kleinian",
+      "term": "closed hyperbolic",
       "heading": false
     },
     {
-      "term": "closed hyperbolic",
+      "term": "cocompact kleinian",
       "heading": false
     },
     {

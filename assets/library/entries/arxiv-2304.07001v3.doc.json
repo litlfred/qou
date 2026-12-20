@@ -127,11 +127,11 @@
           "heading": false
         },
         {
-          "term": "dfrac alpha",
+          "term": "dfrac frac",
           "heading": false
         },
         {
-          "term": "dfrac frac",
+          "term": "dfrac alpha",
           "heading": false
         },
         {
@@ -389,11 +389,11 @@
       "heading": false
     },
     {
-      "term": "strange identity",
+      "term": "cgconj",
       "heading": false
     },
     {
-      "term": "cgconj",
+      "term": "strange identity",
       "heading": false
     },
     {
@@ -425,7 +425,7 @@
       "heading": false
     },
     {
-      "term": "alpha theta",
+      "term": "frac theta",
       "heading": false
     }
   ],

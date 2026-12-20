@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/chen-king-medina-valle2024",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Quark-lepton mass relations from modular flavor symmetry",
+  "dcterms:creator": [
+    "Chen, Mu-Chun",
+    "King, Stephen F.",
+    "Medina, Omar",
+    "Valle, José W. F."
+  ],
+  "dcterms:issued": "2024",
+  "dcterms:isPartOf": "Journal of High Energy Physics",
+  "bibo:volume": "2024",
+  "bibo:pages": "160",
+  "bibo:doi": "10.1007/JHEP02(2024)160",
+  "dcterms:identifier": "https://doi.org/10.1007/JHEP02(2024)160"
+}

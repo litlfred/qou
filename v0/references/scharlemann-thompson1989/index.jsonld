@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/scharlemann-thompson1989",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Link genus and the Conway moves",
+  "dcterms:creator": [
+    "Scharlemann, Martin",
+    "Thompson, Abigail"
+  ],
+  "dcterms:issued": "1989",
+  "dcterms:isPartOf": "Commentarii Mathematici Helvetici",
+  "bibo:volume": "64",
+  "bibo:pages": "527-535",
+  "bibo:doi": "10.1007/BF02564693"
+}

@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-charm-lock-coefficient-from-bar-even-mass",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:charm-lock-coefficient-from-bar-even-mass",
+  "kind": "proof",
+  "title": "Proof that premise B gives $c_{10} = [3]_q^2$ and turns the charm lock into the lepton-square lock",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-charm-lock-coefficient-from-bar-even-mass",
+    "papers/quantum-observable-universe/blocks/conj-bar-even-vertex-conjugate-mass",
+    "papers/quantum-observable-universe/blocks/def-bar-involution"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BarEvenVertexConjugateMass.charm_lock_norm_iff_lepton_square_lock",
+  "text": "charm-lock-coefficient-from-bar-even-mass-proof.md",
+  "provenance": "authored"
+}

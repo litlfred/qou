@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/fanchiotti-kniehl-sirlin1993",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Incorporation of QCD effects in basic corrections of the electroweak theory",
+  "dcterms:creator": [
+    "Fanchiotti, Sergio",
+    "Kniehl, Bernd A.",
+    "Sirlin, Alberto"
+  ],
+  "dcterms:issued": "1993",
+  "dcterms:isPartOf": "Physical Review D",
+  "bibo:volume": "48",
+  "bibo:pages": "307-331",
+  "bibo:doi": "10.1103/PhysRevD.48.307",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.48.307"
+}

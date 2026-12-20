@@ -320,7 +320,7 @@
           "heading": false
         },
         {
-          "term": "gauge theory",
+          "term": "particle physics",
           "heading": false
         }
       ],
@@ -384,11 +384,11 @@
           "heading": false
         },
         {
-          "term": "gauge boson",
+          "term": "electromagnetic interactions",
           "heading": false
         },
         {
-          "term": "electromagnetic interactions",
+          "term": "gauge boson",
           "heading": false
         },
         {
@@ -507,11 +507,11 @@
           "heading": false
         },
         {
-          "term": "down quarks",
+          "term": "otimes quad",
           "heading": false
         },
         {
-          "term": "otimes quad",
+          "term": "down quarks",
           "heading": false
         },
         {
@@ -810,11 +810,11 @@
           "heading": false
         },
         {
-          "term": "gauge bosons",
+          "term": "frac otimes",
           "heading": false
         },
         {
-          "term": "frac otimes",
+          "term": "gauge bosons",
           "heading": false
         },
         {
@@ -1252,14 +1252,6 @@
       "heading": false
     },
     {
-      "term": "left-handed particles",
-      "heading": false
-    },
-    {
-      "term": "right-handed fermions",
-      "heading": false
-    },
-    {
       "term": "mathbb rep",
       "heading": false
     },
@@ -1269,6 +1261,14 @@
     },
     {
       "term": "representation mathbb",
+      "heading": false
+    },
+    {
+      "term": "left-handed particles",
+      "heading": false
+    },
+    {
+      "term": "right-handed fermions",
       "heading": false
     }
   ],

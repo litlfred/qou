@@ -111,15 +111,15 @@
           "heading": false
         },
         {
-          "term": "inelastic contributions",
-          "heading": false
-        },
-        {
           "term": "unsubtracted dispersion",
           "heading": false
         },
         {
           "term": "cottingham formula",
+          "heading": false
+        },
+        {
+          "term": "inelastic contributions",
           "heading": false
         },
         {
@@ -174,19 +174,19 @@
           "heading": false
         },
         {
-          "term": "moch",
-          "heading": false
-        },
-        {
           "term": "umlein",
           "heading": false
         },
         {
-          "term": "eur",
+          "term": "moch",
           "heading": false
         },
         {
           "term": "carrazza",
+          "heading": false
+        },
+        {
+          "term": "eur",
           "heading": false
         }
       ],
@@ -232,11 +232,11 @@
       "heading": false
     },
     {
-      "term": "inelastic contributions",
+      "term": "unsubtracted dispersion",
       "heading": false
     },
     {
-      "term": "unsubtracted dispersion",
+      "term": "inelastic contributions",
       "heading": false
     },
     {

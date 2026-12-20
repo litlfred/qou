@@ -142,11 +142,11 @@
           "heading": false
         },
         {
-          "term": "predictions",
+          "term": "electromagnetic",
           "heading": false
         },
         {
-          "term": "electromagnetic",
+          "term": "predictions",
           "heading": false
         }
       ],
@@ -190,11 +190,11 @@
           "heading": false
         },
         {
-          "term": "quarks inside",
+          "term": "magnetic moments",
           "heading": false
         },
         {
-          "term": "magnetic moments",
+          "term": "quarks inside",
           "heading": false
         }
       ],
@@ -270,7 +270,7 @@
           "heading": false
         },
         {
-          "term": "polychronakos",
+          "term": "halzen",
           "heading": false
         }
       ],
@@ -324,15 +324,15 @@
       "heading": false
     },
     {
-      "term": "quarks inside",
-      "heading": false
-    },
-    {
       "term": "duu uud",
       "heading": false
     },
     {
       "term": "udd dud",
+      "heading": false
+    },
+    {
+      "term": "quarks inside",
       "heading": false
     }
   ],

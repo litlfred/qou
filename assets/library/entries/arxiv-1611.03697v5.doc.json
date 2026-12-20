@@ -1188,12 +1188,12 @@
           "heading": false
         },
         {
-          "term": "active ray",
-          "heading": false
-        },
-        {
           "term": "riemann-hilbert",
           "heading": true
+        },
+        {
+          "term": "active ray",
+          "heading": false
         },
         {
           "term": "gamma circ",
@@ -1991,11 +1991,11 @@
           "heading": false
         },
         {
-          "term": "asymptotic expansion",
+          "term": "b2g",
           "heading": false
         },
         {
-          "term": "b2g",
+          "term": "asymptotic expansion",
           "heading": false
         },
         {
@@ -2167,7 +2167,7 @@
           "heading": false
         },
         {
-          "term": "central charge",
+          "term": "cdot",
           "heading": false
         }
       ],
@@ -2247,11 +2247,11 @@
           "heading": false
         },
         {
-          "term": "bps structures",
+          "term": "nakanishi cite",
           "heading": false
         },
         {
-          "term": "nakanishi cite",
+          "term": "bps structures",
           "heading": false
         },
         {
@@ -2587,11 +2587,11 @@
           "heading": false
         },
         {
-          "term": "comp",
+          "term": "submanifolds",
           "heading": false
         },
         {
-          "term": "submanifolds",
+          "term": "comp",
           "heading": false
         },
         {
@@ -2874,11 +2874,11 @@
           "heading": false
         },
         {
-          "term": "arxiv",
+          "term": "stoppa",
           "heading": false
         },
         {
-          "term": "stoppa",
+          "term": "arxiv",
           "heading": false
         }
       ],

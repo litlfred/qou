@@ -1,0 +1,40 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1809.03383v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1809.03383v2#result:",
+    "kind": "result",
+    "status": "none",
+    "pages": "1-2"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "How perturbative are heavy sea quarks?",
+  "reference": "athenodorou-etal2019",
+  "authors": [
+   "Andreas Athenodorou",
+   "Jacob Finkenrath",
+   "Francesco Knechtli",
+   "Tomasz Korzec",
+   "Björn Leder",
+   "Marina Krstić Marinković",
+   "Rainer Sommer"
+  ],
+  "issued": "2019",
+  "container": "Nuclear Physics B",
+  "url": "https://doi.org/10.1016/j.nuclphysb.2019.114612"
+ }
+}

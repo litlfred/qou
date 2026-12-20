@@ -1,0 +1,38 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nq47",
+  "dcterms:title": "N47: The nuclear length is the pion Compton length: the nearest-neighbour spacing of the close-packed…",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T16:30:00Z",
+  "dcterms:modified": "2026-12-11T16:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nt13/",
+    "dcterms:identifier": "qou-nt13",
+    "dcterms:title": "N-table: Nuclear length and conventions (N45, N47)"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-nq46/",
+      "dcterms:identifier": "qou-nq46",
+      "dcterms:title": "N46: Polynomial growth of the fibre: the ranks of the transcribed simple objects $\\tau(V_k)$ grow at most…"
+    }
+  ],
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-nq50/",
+      "dcterms:identifier": "qou-nq50",
+      "dcterms:title": "N50: The Nilsson $l^2$ coefficient $D_N = \\tfrac{11}{500}$ (in units of $\\hbar\\omega_0$) of the production…"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nq47--n47-the-nuclear-length-is-the-pion-compton-length.md"
+  },
+  "dcterms:description": "Open question DR-1111 in the decision log (decisions/records/DR-1111.json): can named choice N47 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Nuclear length and conventions\"). Rests on: N46. Changing or retiring the choice needs the owner's card."
+}

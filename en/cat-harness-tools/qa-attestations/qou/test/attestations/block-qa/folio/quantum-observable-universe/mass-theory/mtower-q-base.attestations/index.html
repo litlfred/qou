@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-1ba5q5ipero","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/mtower-q-base.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -144,6 +219,36 @@
       &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;New bundle QOU.MassTheory.Backing.MtowerQBase.mtower_q_base (real q&gt;1): HasSum of (h/n) q^-(2m+1)n to 1/(n[n]_q) for n&gt;=1, HasSum of q^-(2m+1) to 1/h, and q - 1/[2]_q = q^3/(q^2+1). The product-form paragraph after the items is outside the itemised claim.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c233cc8004ed&quot;,
+        &quot;ts&quot;: &quot;a00326adb039&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-rs2-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T14:36:57.853949Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
+      &quot;evidence&quot;: &quot;Lean OK (lean-direct exit 0 on QOU/Transcendental/MassTheory/Backing/MtowerQBase.lean, mtower_q_base axioms [propext, Classical.choice, Quot.sound]); items (1)-(3) match exactly (qIntBal q n = (q^n-q^-n)/(q-q^-1), HasSum forms). But the statement block also asserts, unconditionally, &#39;Summing (1) over n first gives the product form -Li_2^q(-x) = h Σ_m ln(1 + x q^-(2m+1))&#39;. This is not in the Lean, not in prf:mtower-q-base (which proves only (1)-(3)), needs |x|&lt;q for the interchange of sums, and Li_2^q is defined in conj:quantum-dilogarithm. Owner rule 2026-12-11 (3): unproved trailing claim -&gt; remark (or add |x|&lt;q and a Fubini/absolute-convergence step with Lean).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3a75c4bbdf56&quot;,
+        &quot;ts&quot;: &quot;59e8d315a948&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fix14-review-ra-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T16:38:12.922097Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b0733af822335162ec7e11ed91a6e64f3789eaaa&quot;,
+      &quot;evidence&quot;: &quot;Lean OK (MtowerQBase.lean lean-direct exit 0, mtower_q_base axioms propext/Classical.choice/Quot.sound); items (1)-(3) match the HasSum conjuncts exactly; the unproved product-form paragraph is gone from the statement and is in rem:mtower-q-base-product-form; uses conj:quantum-dilogarithm moved with it. FLAG dependents: mtower-radial-trace-log.md:1 still cites prop:mtower-q-base for F(x) = -Li_2^q(-x) (now only in the remark, valid for |x|&lt;q), and thm:mtower-jacobi-triple-product-rothe (mtower-jacobi-triple-product-rothe.md:19) cites it for the product form at x and x^-1 (needs 1/q&lt;|x|&lt;q); re-point both to rem:mtower-q-base-product-form / radial-trace-log item 1 and add the range.&quot;
     }
   ]
 }</pre></dd>

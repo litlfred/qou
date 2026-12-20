@@ -1,0 +1,32 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/basak-milc2019-em",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Lattice computation of the electromagnetic contributions to kaon and pion masses",
+  "dcterms:creator": [
+    "Basak, S.",
+    "Bazavov, A.",
+    "Bernard, C.",
+    "DeTar, C.",
+    "Freeland, E."
+  ],
+  "dcterms:issued": "2019",
+  "dcterms:isPartOf": "Physical Review D",
+  "bibo:volume": "99",
+  "bibo:pages": "034503",
+  "bibo:doi": "10.1103/PhysRevD.99.034503",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.99.034503"
+}

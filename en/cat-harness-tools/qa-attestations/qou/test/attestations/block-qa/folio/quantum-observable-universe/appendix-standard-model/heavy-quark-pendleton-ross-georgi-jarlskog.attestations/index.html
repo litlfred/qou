@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-102x8ymrq80","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/appendix-standard-model/heavy-quark-pendleton-ross-georgi-jarlskog.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -142,6 +217,24 @@
       &quot;reviewed_at&quot;: &quot;2026-12-09T08:12:00.000Z&quot;,
       &quot;reviewed_sha&quot;: &quot;349705d66fe944ece93473d1817b66a1777a9e66&quot;,
       &quot;evidence&quot;: &quot;Verified 1-to-1 correspondence between Items 1-4 of prop:heavy-quark-pendleton-ross-georgi-jarlskog (and prf:heavy-quark-pendleton-ross-georgi-jarlskog) and the four conjuncts of QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch.heavy_quark_georgi_jarlskog_clebsch_package (plus ordered-ring contraction in pendleton_ross_uv_contraction_and_focusing) over [CommRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 [Field], 0 field_simp, 0 R/C, 0 Matrix, 0 ModuleCat, 0 classical).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1c08fb875ca1&quot;,
+        &quot;ts&quot;: &quot;0fc58e498f10&quot;,
+        &quot;lean&quot;: &quot;472ecaebb560&quot;,
+        &quot;lean_statement&quot;: &quot;a0ddb3124284&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:strangler-hub-worker&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T21:50:36.507Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;88cc2c3d5a5d02c7ce5d1844f86af5912e7cb0d6&quot;,
+      &quot;evidence&quot;: &quot;Independent re-review after this PR&#39;s restatement (12-fold -&gt; 6-fold clearing of the frozen-electroweak balance; q-Clebsch premise sentence in item 3; closing premises paragraph). Read statement, narrative proof and QOU/StandardModel/HeavyQuarkGeorgiJarlskogClebsch.lean. Items 1-4 correspond to the four conjuncts of heavy_quark_georgi_jarlskog_clebsch_package: binomial 16 and H = 17, 5, 45; 9Yt-16G3+14G3=0 &lt;-&gt; 9Yt=2G3; 6(9Yt)=6(2G3)+3(9G2)+17GY &lt;-&gt; 54Yt=12G3+27G2+17GY (now matches md, proof and pendleton_ross_electroweak_fixed_point_cleared); 5GY=3G1 and 54Yt=... -&gt; 3(90Yt)=3(20G3+45G2+17G1); F(uIR1-uIR2)=u01-u02; B-L trace zero, det reciprocity, ymu=3ys, yd=3ye -&gt; ymu ye = ys yd and 9 ms me = md mmu; charm lock and Yt elimination. Two md clauses are proved in the same module outside the package: the -24 g1^2 shift (sm_yukawa_hypercharge_cleared_sums, last conjunct) and the ordered-ring contraction (pendleton_ross_uv_contraction_and_focusing, over [LinearOrder R] [IsStrictOrderedRing R]). The new q-Clebsch and physical-premise sentences are stated as not proved, matching the Lean (classical identities only). Narrative now explains where the 6-fold balance comes from (one-loop flows, stationarity of Yt/G3). lean-direct: module and content-block sibling exit 0.&quot;,
+      &quot;notes&quot;: &quot;Minor, non-blocking: the -24 g1^2 clause of item 1 and the ordered contraction of item 2 are proved by sm_yukawa_hypercharge_cleared_sums and pendleton_ross_uv_contraction_and_focusing, not by conjuncts of the package named in lean.ref.&quot;
     }
   ]
 }</pre></dd>

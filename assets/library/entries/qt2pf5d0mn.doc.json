@@ -430,11 +430,11 @@
           "heading": false
         },
         {
-          "term": "strict monoidal",
+          "term": "monoidal category",
           "heading": false
         },
         {
-          "term": "monoidal category",
+          "term": "strict monoidal",
           "heading": false
         },
         {
@@ -574,12 +574,12 @@
           "heading": false
         },
         {
-          "term": "partition function",
-          "heading": false
-        },
-        {
           "term": "invariants",
           "heading": true
+        },
+        {
+          "term": "partition function",
+          "heading": false
         },
         {
           "term": "chapter",

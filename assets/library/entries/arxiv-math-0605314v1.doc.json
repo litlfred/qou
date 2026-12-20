@@ -2420,11 +2420,11 @@
           "heading": true
         },
         {
-          "term": "modp",
+          "term": "cdots times",
           "heading": false
         },
         {
-          "term": "cdots times",
+          "term": "modp",
           "heading": false
         }
       ],
@@ -2612,11 +2612,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "strands running",
+          "term": "cdots cup",
           "heading": false
         },
         {
-          "term": "cdots cup",
+          "term": "strands running",
           "heading": false
         },
         {
@@ -3134,12 +3134,12 @@
           "heading": false
         },
         {
-          "term": "unity",
-          "heading": true
-        },
-        {
           "term": "thm",
           "heading": false
+        },
+        {
+          "term": "unity",
+          "heading": true
         },
         {
           "term": "reference-type",

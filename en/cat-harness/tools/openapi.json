@@ -10394,7 +10394,7 @@
                   "properties": {
                     "viewer": {
                       "$ref": "#/components/schemas/RepoPath",
-                      "description": "`<site>/<route>/`: the thin pages (index.html, m/<stem>/, d/<stem>/), viewer.js/css, lean-decl.js, kg-render.js, extracted signature styles, config.json and `data/` (index.json, names.json, m/<Module>.jsonld, m/<Module>.<k>.sig.json, d/<stem>.jsonld, axioms.json, overlay.json)."
+                      "description": "`<site>/<route>/`: the thin pages (index.html, m/<stem>/, d/<stem>/), viewer.js/css, lean-decl.js, kg-render.js, extracted signature styles, config.json and `data/` (index.json, names.json, m/<Module>.jsonld, m/<Module>.<k>.sig.json.gz, d/<stem>.jsonld, axioms.json, overlay.json)."
                     }
                   }
                 }
@@ -15127,7 +15127,7 @@
       "post": {
         "operationId": "produce-chemistry-organic-toolbox-95dps",
         "summary": "Produce organic-toolbox-95dps.witness.json",
-        "description": "Run the computation `computations/chemistry/organic_toolbox_95dps.py`, which writes `computations/chemistry/organic-toolbox-95dps.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/organic-chemistry/organic-gb-confinement-toolbox-comparison.ts`, `folio/quantum-observable-universe/organic-chemistry/organic-gb-confinement-toolbox.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/chemistry/organic_toolbox_95dps.py`, which writes `computations/chemistry/organic-toolbox-95dps.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/organic-gb-confinement-toolbox-comparison.ts`, `folio/quantum-observable-universe/organic-chemistry/organic-gb-confinement-toolbox.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -15563,7 +15563,7 @@
       "post": {
         "operationId": "produce-codata-masses",
         "summary": "Produce 2 witnesses",
-        "description": "Run the computation `computations/codata_masses.py`, which writes `computations/cal-3-q-beta.witness.json`, `computations/codata-masses.witness.json`. Wired from 9 content block(s): `folio/quantum-observable-universe/appendix-knot-periodic-table/knot-periodic-table.ts`, `folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron-properties.ts`, `folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron.ts`, `folio/quantum-observable-universe/knots-particles-confinement/categorical-proton-properties.ts`, `folio/quantum-observable-universe/knots-particles-confinement/categorical-proton.ts`, `folio/quantum-observable-universe/knots-particles-confinement/hadron-proton-example.ts`, `folio/quantum-observable-universe/mass-theory/mass-ordering-corrected.ts`, `folio/quantum-observable-universe/nuclear-interactions/neutron-qvalue-symbolic.ts`, `folio/quantum-observable-universe/observations/three-calibration-discipline.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/codata_masses.py`, which writes `computations/cal-3-q-beta.witness.json`, `computations/codata-masses.witness.json`. Wired from 9 content block(s): `folio/quantum-observable-universe/appendix-knot-periodic-table/knot-periodic-table.ts`, `folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron-properties.ts`, `folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron.ts`, `folio/quantum-observable-universe/knots-particles-confinement/categorical-proton-properties.ts`, `folio/quantum-observable-universe/knots-particles-confinement/categorical-proton.ts`, `folio/quantum-observable-universe/knots-particles-confinement/hadron-proton-example.ts`, `folio/quantum-observable-universe/mass-theory/mass-ordering-corrected.ts`, `folio/quantum-observable-universe/nuclear-interactions/neutron-qvalue-symbolic.ts`, `folio/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -16347,7 +16347,7 @@
       "post": {
         "operationId": "produce-eightfold-way-cottingham-and-type-b-np-split-probe",
         "summary": "Produce cottingham-type-b-np-split.witness.json",
-        "description": "Run the computation `computations/eightfold_way/cottingham_and_type_b_np_split_probe.py`, which writes `computations/eightfold_way/cottingham-type-b-np-split.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/nuclear-interactions/cottingham-np-split-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/cottingham-np-split.ts`, `folio/quantum-observable-universe/observations/cottingham-np-split-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/eightfold_way/cottingham_and_type_b_np_split_probe.py`, which writes `computations/eightfold_way/cottingham-type-b-np-split.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/observations/cottingham-np-split-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/cottingham-np-split.ts`, `folio/quantum-observable-universe/observations/cottingham-np-split-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -16395,7 +16395,7 @@
       "post": {
         "operationId": "produce-eightfold-way-cottingham-inelastic-polarizability-probe",
         "summary": "Produce cottingham-inelastic-polarizability.witness.json",
-        "description": "Run the computation `computations/eightfold_way/cottingham_inelastic_polarizability_probe.py`, which writes `computations/eightfold_way/cottingham-inelastic-polarizability.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/eightfold-way/cottingham-inelastic-breit-darwin-comparison.ts`, `folio/quantum-observable-universe/eightfold-way/cottingham-inelastic-breit-darwin.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/eightfold_way/cottingham_inelastic_polarizability_probe.py`, which writes `computations/eightfold_way/cottingham-inelastic-polarizability.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/cottingham-inelastic-breit-darwin-comparison.ts`, `folio/quantum-observable-universe/eightfold-way/cottingham-inelastic-breit-darwin.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -16443,7 +16443,7 @@
       "post": {
         "operationId": "produce-eightfold-way-kaon-pion-selection-and-completeness-probe",
         "summary": "Produce kaon-pion-selection-and-completeness.witness.json",
-        "description": "Run the computation `computations/eightfold_way/kaon_pion_selection_and_completeness_probe.py`, which writes `computations/eightfold_way/kaon-pion-selection-and-completeness.witness.json`. Wired from 4 content block(s): `folio/quantum-observable-universe/eightfold-way/strange-fusion-pair-selection-and-dashen-shift-comparison.ts`, `folio/quantum-observable-universe/eightfold-way/strange-fusion-pair-selection-and-dashen-shift.ts`, `folio/quantum-observable-universe/mass-theory/operator-multipole-and-port-completeness-context.ts`, `folio/quantum-observable-universe/mass-theory/operator-multipole-and-port-completeness.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/eightfold_way/kaon_pion_selection_and_completeness_probe.py`, which writes `computations/eightfold_way/kaon-pion-selection-and-completeness.witness.json`. Wired from 4 content block(s): `folio/quantum-observable-universe/observations/strange-fusion-pair-selection-and-dashen-shift-comparison.ts`, `folio/quantum-observable-universe/eightfold-way/strange-fusion-pair-selection-and-dashen-shift.ts`, `folio/quantum-observable-universe/mass-theory/operator-multipole-and-port-completeness-context.ts`, `folio/quantum-observable-universe/mass-theory/operator-multipole-and-port-completeness.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -16520,54 +16520,6 @@
         "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-embeddable-knot-operator.jsonld",
         "x-invoke": {
           "shell": "python3 -u computations/embeddable_knot_operator.py"
-        },
-        "x-install": {
-          "none": true
-        },
-        "x-requires": {
-          "runtime": [
-            "python3"
-          ],
-          "network": false
-        },
-        "x-satisfies": [
-          "compute-integration-watcher"
-        ]
-      }
-    },
-    "/tools/produce-four-term-pair-nucleon-table": {
-      "post": {
-        "operationId": "produce-four-term-pair-nucleon-table",
-        "summary": "Produce four-term-pair-nucleon-table.witness.json",
-        "description": "Run the computation `computations/four_term_pair_nucleon_table.py`, which writes `computations/four-term-pair-nucleon-table.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/knots-particles-confinement/four-term-pair-nucleon-table1-data.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
-        "tags": [
-          "compute-integration-watcher"
-        ],
-        "externalDocs": {
-          "description": "The Tool's page",
-          "url": "qou/produce-four-term-pair-nucleon-table/"
-        },
-        "responses": {
-          "200": {
-            "description": "The Tool's declared outputs.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "four-term-pair-nucleon-table": {
-                      "$ref": "#/components/schemas/RepoPath",
-                      "description": "`computations/four-term-pair-nucleon-table.witness.json`, a computation-witness node."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-four-term-pair-nucleon-table.jsonld",
-        "x-invoke": {
-          "shell": "python3 -u computations/four_term_pair_nucleon_table.py"
         },
         "x-install": {
           "none": true
@@ -17235,7 +17187,7 @@
       "post": {
         "operationId": "produce-isospin-mass-tower-collapse",
         "summary": "Produce 2 witnesses",
-        "description": "Run the computation `computations/isospin_mass_tower_collapse.py`, which writes `computations/branch-phase-fit-to-mass-tower.witness.json`, `computations/isospin-mass-tower-collapse.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/climax-volume-mass/branch-phase-mass-tower-witness.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/isospin_mass_tower_collapse.py`, which writes `computations/branch-phase-fit-to-mass-tower.witness.json`, `computations/isospin-mass-tower-collapse.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/branch-phase-mass-tower-witness.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -17487,7 +17439,7 @@
       "post": {
         "operationId": "produce-knot-volumes",
         "summary": "Produce 2 witnesses",
-        "description": "Run the computation `computations/knot-volumes.py`, which writes `computations/q-pinning-50-digit.witness.json`, `computations/substrate/knot-volumes.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/knot-volumes-verification.ts`, `folio/quantum-observable-universe/observations/local-substrate-q-proof.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/knot-volumes.py`, which writes `computations/q-pinning-50-digit.witness.json`, `computations/substrate/knot-volumes.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/knot-volumes-verification.ts`, `folio/quantum-observable-universe/information-theory/local-substrate-q-proof.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -18921,7 +18873,7 @@
       "post": {
         "operationId": "produce-nuclear-davies-nix-droplet-qalpha-slope-probe",
         "summary": "Produce davies-nix-droplet-qalpha-slope.witness.json",
-        "description": "Run the computation `computations/nuclear/davies_nix_droplet_qalpha_slope_probe.py`, which writes `computations/nuclear/davies-nix-droplet-qalpha-slope.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/droplet-isobaric-and-davies-nix-slope-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/nuclear/davies_nix_droplet_qalpha_slope_probe.py`, which writes `computations/nuclear/davies-nix-droplet-qalpha-slope.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/droplet-isobaric-and-davies-nix-slope-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -18969,7 +18921,7 @@
       "post": {
         "operationId": "produce-nuclear-deuteron-triton-coupled-tensor-probe",
         "summary": "Produce deuteron-triton-coupled-tensor.witness.json",
-        "description": "Run the computation `computations/nuclear/deuteron_triton_coupled_tensor_probe.py`, which writes `computations/nuclear/deuteron-triton-coupled-tensor.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/nuclear-interactions/deuteron-and-hall-post-three-body.ts`, `folio/quantum-observable-universe/nuclear-interactions/few-body-tensor-hall-post-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/nuclear/deuteron_triton_coupled_tensor_probe.py`, which writes `computations/nuclear/deuteron-triton-coupled-tensor.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/nuclear-interactions/deuteron-and-hall-post-three-body.ts`, `folio/quantum-observable-universe/observations/few-body-tensor-hall-post-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -19017,7 +18969,7 @@
       "post": {
         "operationId": "produce-nuclear-fujita-miyazawa-3n-and-bbn-qvalues-probe",
         "summary": "Produce fujita-miyazawa-3n-and-bbn-qvalues.witness.json",
-        "description": "Run the computation `computations/nuclear/fujita_miyazawa_3n_and_bbn_qvalues_probe.py`, which writes `computations/nuclear/fujita-miyazawa-3n-and-bbn-qvalues.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/nuclear-interactions/fujita-miyazawa-3n-bbn-qvalues-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/fujita-miyazawa-3n-bbn-qvalues.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/nuclear/fujita_miyazawa_3n_and_bbn_qvalues_probe.py`, which writes `computations/nuclear/fujita-miyazawa-3n-and-bbn-qvalues.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/fujita-miyazawa-3n-bbn-qvalues-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/fujita-miyazawa-3n-bbn-qvalues.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -19065,7 +19017,7 @@
       "post": {
         "operationId": "produce-nuclear-isobaric-qbeta-wigner-tfs-probe",
         "summary": "Produce isobaric-qbeta-wigner-tfs.witness.json",
-        "description": "Run the computation `computations/nuclear/isobaric_qbeta_wigner_tfs_probe.py`, which writes `computations/nuclear/isobaric-qbeta-wigner-tfs.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/nuclear-interactions/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/isobaric-perturbation-wigner-and-atomic-rearrangement.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/nuclear/isobaric_qbeta_wigner_tfs_probe.py`, which writes `computations/nuclear/isobaric-qbeta-wigner-tfs.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/isobaric-perturbation-wigner-and-atomic-rearrangement.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -19113,7 +19065,7 @@
       "post": {
         "operationId": "produce-nuclear-lipkin-nogami-shared-core-qbeta-qalpha-probe",
         "summary": "Produce lipkin-nogami-shared-core-qbeta-qalpha.witness.json",
-        "description": "Run the computation `computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py`, which writes `computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.ts`, `folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py`, which writes `computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/observations/lipkin-nogami-shared-core-qbeta-qalpha-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.ts`, `folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -19161,7 +19113,7 @@
       "post": {
         "operationId": "produce-nuclear-nilsson-oddodd-qbeta-and-translead-qalpha-probe",
         "summary": "Produce nilsson-oddodd-qbeta-and-translead-qalpha.witness.json",
-        "description": "Run the computation `computations/nuclear/nilsson_oddodd_qbeta_and_translead_qalpha_probe.py`, which writes `computations/nuclear/nilsson-oddodd-qbeta-and-translead-qalpha.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/nuclear-interactions/nilsson-deformed-shell-and-oddodd-pairing-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/nilsson-deformed-shell-and-oddodd-pairing.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/nuclear/nilsson_oddodd_qbeta_and_translead_qalpha_probe.py`, which writes `computations/nuclear/nilsson-oddodd-qbeta-and-translead-qalpha.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/nilsson-deformed-shell-and-oddodd-pairing-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/nilsson-deformed-shell-and-oddodd-pairing.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -19257,7 +19209,7 @@
       "post": {
         "operationId": "produce-nuclear-shared-alpha-octupole-and-gm-spin-qbeta-probe",
         "summary": "Produce shared-alpha-octupole-and-gm-spin-qbeta.witness.json",
-        "description": "Run the computation `computations/nuclear/shared_alpha_octupole_and_gm_spin_qbeta_probe.py`, which writes `computations/nuclear/shared-alpha-octupole-and-gm-spin-qbeta.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/nuclear-interactions/shared-cluster-octupole-alpha-and-gm-qbeta-conjecture.ts`, `folio/quantum-observable-universe/nuclear-interactions/shared-cluster-octupole-alpha-and-spin-projected-beta-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/shared-cluster-octupole-alpha-and-spin-projected-beta.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/nuclear/shared_alpha_octupole_and_gm_spin_qbeta_probe.py`, which writes `computations/nuclear/shared-alpha-octupole-and-gm-spin-qbeta.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/nuclear-interactions/shared-cluster-octupole-alpha-and-gm-qbeta-conjecture.ts`, `folio/quantum-observable-universe/observations/shared-cluster-octupole-alpha-and-spin-projected-beta-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/shared-cluster-octupole-alpha-and-spin-projected-beta.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -19401,7 +19353,7 @@
       "post": {
         "operationId": "produce-nuclear-triton-axial-mec-and-zerofit-h2o-lvap-probe",
         "summary": "Produce triton-axial-mec-and-zerofit-h2o-lvap.witness.json",
-        "description": "Run the computation `computations/nuclear/triton_axial_mec_and_zerofit_h2o_lvap_probe.py`, which writes `computations/nuclear/triton-axial-mec-and-zerofit-h2o-lvap.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/nuclear/triton_axial_mec_and_zerofit_h2o_lvap_probe.py`, which writes `computations/nuclear/triton-axial-mec-and-zerofit-h2o-lvap.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/triton-axial-mec-and-zerofit-h2o-lvap-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -19449,7 +19401,7 @@
       "post": {
         "operationId": "produce-nuclear-unified-2548-nuclide-topological-atlas-weld-probe",
         "summary": "Produce unified-2548-nuclide-topological-atlas-weld.witness.json",
-        "description": "Run the computation `computations/nuclear/unified_2548_nuclide_topological_atlas_weld_probe.py`, which writes `computations/nuclear/unified-2548-nuclide-topological-atlas-weld.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld-conjecture.ts`, `folio/quantum-observable-universe/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/nuclear/unified_2548_nuclide_topological_atlas_weld_probe.py`, which writes `computations/nuclear/unified-2548-nuclide-topological-atlas-weld.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/observations/unified-2548-nuclide-topological-atlas-weld-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld-conjecture.ts`, `folio/quantum-observable-universe/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -19497,7 +19449,7 @@
       "post": {
         "operationId": "produce-nuclear-unified-bstarstar-joint-probe",
         "summary": "Produce unified-bstarstar-joint.witness.json",
-        "description": "Run the computation `computations/nuclear/unified_bstarstar_joint_probe.py`, which writes `computations/nuclear/unified-bstarstar-joint.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/unified-bstarstar-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/nuclear/unified_bstarstar_joint_probe.py`, which writes `computations/nuclear/unified-bstarstar-joint.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/unified-bstarstar-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -20279,7 +20231,7 @@
       "post": {
         "operationId": "produce-probe-operator-valued-ansatze-from-mass-endo",
         "summary": "Produce operator-valued-ansatze-from-mass-endo.witness.json",
-        "description": "Run the computation `computations/probe_operator_valued_ansatze_from_mass_endo.py`, which writes `computations/operator-valued-ansatze-from-mass-endo.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/operator-valued-magnitude-budget.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probe_operator_valued_ansatze_from_mass_endo.py`, which writes `computations/operator-valued-ansatze-from-mass-endo.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/operator-valued-magnitude-budget.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -20807,7 +20759,7 @@
       "post": {
         "operationId": "produce-probes-borromean-diquark-quadrupole-split-probe",
         "summary": "Produce borromean-diquark-quadrupole-split-probe.witness.json",
-        "description": "Run the computation `computations/probes/borromean_diquark_quadrupole_split_probe.py`, which writes `computations/probes/borromean-diquark-quadrupole-split-probe.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/nuclear-interactions/borromean-diquark-quadrupole-split-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/borromean-diquark-quadrupole-split.ts`, `folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/borromean_diquark_quadrupole_split_probe.py`, which writes `computations/probes/borromean-diquark-quadrupole-split-probe.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/borromean-diquark-quadrupole-split.ts`, `folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -20855,7 +20807,7 @@
       "post": {
         "operationId": "produce-probes-cabibbo-flavor-breaking-and-exchange-moment-probe",
         "summary": "Produce cabibbo-flavor-breaking-and-exchange-moment-probe.witness.json",
-        "description": "Run the computation `computations/probes/cabibbo_flavor_breaking_and_exchange_moment_probe.py`, which writes `computations/probes/cabibbo-flavor-breaking-and-exchange-moment-probe.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/nuclear-interactions/cabibbo-flavor-breaking-and-exchange-moment-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/cabibbo-flavor-breaking-and-exchange-moment.ts`, `folio/quantum-observable-universe/observations/cabibbo-flavor-breaking-and-exchange-moment-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/cabibbo_flavor_breaking_and_exchange_moment_probe.py`, which writes `computations/probes/cabibbo-flavor-breaking-and-exchange-moment-probe.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/observations/cabibbo-flavor-breaking-and-exchange-moment-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/cabibbo-flavor-breaking-and-exchange-moment.ts`, `folio/quantum-observable-universe/observations/cabibbo-flavor-breaking-and-exchange-moment-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -21163,7 +21115,7 @@
       "post": {
         "operationId": "produce-probes-color-tube-extensive-channel-binding-mass-probe",
         "summary": "Produce color-tube-extensive-channel-binding-mass.witness.json",
-        "description": "Run the computation `computations/probes/color_tube_extensive_channel_binding_mass_probe.py`, which writes `computations/probes/color-tube-extensive-channel-binding-mass.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/color-tube-extensive-channel-and-spectral-pair-weight-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/color_tube_extensive_channel_binding_mass_probe.py`, which writes `computations/probes/color-tube-extensive-channel-binding-mass.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/color-tube-extensive-channel-and-spectral-pair-weight-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -21403,7 +21355,7 @@
       "post": {
         "operationId": "produce-probes-composite-beta-halflives-and-benchmark-qbeta-probe",
         "summary": "Produce composite-beta-halflives-and-benchmark-qbeta-probe.witness.json",
-        "description": "Run the computation `computations/probes/composite_beta_halflives_and_benchmark_qbeta_probe.py`, which writes `computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/composite-beta-shape-and-benchmark-upgrade-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/composite_beta_halflives_and_benchmark_qbeta_probe.py`, which writes `computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/composite-beta-shape-and-benchmark-upgrade-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -21843,7 +21795,7 @@
       "post": {
         "operationId": "produce-probes-fcc-gamow-teller-halflife-selection-probe",
         "summary": "Produce fcc-gamow-teller-halflife-selection-probe.witness.json",
-        "description": "Run the computation `computations/probes/fcc_gamow_teller_halflife_selection_probe.py`, which writes `computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-halflife-benchmarks.ts`, `folio/quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/fcc_gamow_teller_halflife_selection_probe.py`, which writes `computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/fcc-gamow-teller-halflife-benchmarks.ts`, `folio/quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -21891,7 +21843,7 @@
       "post": {
         "operationId": "produce-probes-flavor-split-substrate-probe",
         "summary": "Produce flavor-split-substrate-probe.witness.json",
-        "description": "Run the computation `computations/probes/flavor_split_substrate_probe.py`, which writes `computations/probes/flavor-split-substrate-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/flavor-split-substrate-codata-comparison.ts`, `folio/quantum-observable-universe/mass-theory/flavor-split-substrate.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/flavor_split_substrate_probe.py`, which writes `computations/probes/flavor-split-substrate-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/flavor-split-substrate-codata-comparison.ts`, `folio/quantum-observable-universe/mass-theory/flavor-split-substrate.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -22183,7 +22135,7 @@
       "post": {
         "operationId": "produce-probes-gauge-coupling-uniqueness-probe",
         "summary": "Produce gauge-coupling-uniqueness-probe.witness.json",
-        "description": "Run the computation `computations/probes/gauge_coupling_uniqueness_probe.py`, which writes `computations/probes/gauge-coupling-uniqueness-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/predicted-spectra/gauge-coupling-uniqueness.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/gauge_coupling_uniqueness_probe.py`, which writes `computations/probes/gauge-coupling-uniqueness-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -22667,7 +22619,7 @@
       "post": {
         "operationId": "produce-probes-inner-gamma-w-radiative-box-beta-probe",
         "summary": "Produce inner-gamma-w-radiative-box-beta-probe.witness.json",
-        "description": "Run the computation `computations/probes/inner_gamma_w_radiative_box_beta_probe.py`, which writes `computations/probes/inner-gamma-w-radiative-box-beta-probe.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/nuclear-interactions/inner-gamma-w-radiative-box-beta-shift-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/inner-gamma-w-radiative-box-beta-shift.ts`, `folio/quantum-observable-universe/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/inner_gamma_w_radiative_box_beta_probe.py`, which writes `computations/probes/inner-gamma-w-radiative-box-beta-probe.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/observations/inner-gamma-w-radiative-box-beta-shift-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/inner-gamma-w-radiative-box-beta-shift.ts`, `folio/quantum-observable-universe/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -22763,7 +22715,7 @@
       "post": {
         "operationId": "produce-probes-jucys-murphy-4row-wigner-mass-table-probe",
         "summary": "Produce jucys-murphy-4row-wigner-mass-table.witness.json",
-        "description": "Run the computation `computations/probes/jucys_murphy_4row_wigner_mass_table_probe.py`, which writes `computations/probes/jucys-murphy-4row-wigner-mass-table.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/jucys-murphy-four-row-wigner-cusp-benchmark.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/jucys_murphy_4row_wigner_mass_table_probe.py`, which writes `computations/probes/jucys-murphy-4row-wigner-mass-table.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/jucys-murphy-four-row-wigner-cusp-benchmark.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -23391,7 +23343,7 @@
       "post": {
         "operationId": "produce-probes-muon-n5-connector-and-frechet-probe",
         "summary": "Produce 2 witnesses",
-        "description": "Run the computation `computations/probes/muon_n5_connector_and_frechet_probe.py`, which writes `computations/probes/li2q-habiro-miller-speedup-benchmark-probe.witness.json`, `computations/probes/muon-n5-connector-and-frechet-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/muon-n5-connector-and-frechet-comparison.ts`, `folio/quantum-observable-universe/mass-theory/muon-n5-connector-and-frechet.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/muon_n5_connector_and_frechet_probe.py`, which writes `computations/probes/li2q-habiro-miller-speedup-benchmark-probe.witness.json`, `computations/probes/muon-n5-connector-and-frechet-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/muon-n5-connector-and-frechet-comparison.ts`, `folio/quantum-observable-universe/mass-theory/muon-n5-connector-and-frechet.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -23443,7 +23395,7 @@
       "post": {
         "operationId": "produce-probes-muon-type-b-discharge-verify",
         "summary": "Produce muon-type-b-discharge-verify.witness.json",
-        "description": "Run the computation `computations/probes/muon_type_b_discharge_verify.py`, which writes `computations/probes/muon-type-b-discharge-verify.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/type-b-muon-equipartition-discharge-comparison.ts`, `folio/quantum-observable-universe/mass-theory/type-b-muon-equipartition-discharge.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/muon_type_b_discharge_verify.py`, which writes `computations/probes/muon-type-b-discharge-verify.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/type-b-muon-equipartition-discharge-comparison.ts`, `folio/quantum-observable-universe/mass-theory/type-b-muon-equipartition-discharge.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -23491,7 +23443,7 @@
       "post": {
         "operationId": "produce-probes-neutron-proton-two-row-and-em-bridge-probe",
         "summary": "Produce neutron-proton-two-row-and-em-bridge-probe.witness.json",
-        "description": "Run the computation `computations/probes/neutron_proton_two_row_and_em_bridge_probe.py`, which writes `computations/probes/neutron-proton-two-row-and-em-bridge-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/nuclear-interactions/neutron-proton-cottingham-kms-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/neutron-proton-isospin-two-row-em-bridge.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/neutron_proton_two_row_and_em_bridge_probe.py`, which writes `computations/probes/neutron-proton-two-row-and-em-bridge-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/neutron-proton-cottingham-kms-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/neutron-proton-isospin-two-row-em-bridge.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -24167,7 +24119,7 @@
       "post": {
         "operationId": "produce-probes-radial-star-qalpha-and-prolate-wkb-probe",
         "summary": "Produce radial-star-qalpha-and-prolate-wkb.witness.json",
-        "description": "Run the computation `computations/probes/radial_star_qalpha_and_prolate_wkb_probe.py`, which writes `computations/probes/radial-star-qalpha-and-prolate-wkb.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/radial_star_qalpha_and_prolate_wkb_probe.py`, which writes `computations/probes/radial-star-qalpha-and-prolate-wkb.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -24515,7 +24467,7 @@
       "post": {
         "operationId": "produce-probes-spin-orbit-magic-shell-and-yukawa-mirror-coulomb-probe",
         "summary": "Produce spin-orbit-magic-shell-and-yukawa-mirror-coulomb-probe.witness.json",
-        "description": "Run the computation `computations/probes/spin_orbit_magic_shell_and_yukawa_mirror_coulomb_probe.py`, which writes `computations/probes/spin-orbit-magic-shell-and-yukawa-mirror-coulomb-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/spin_orbit_magic_shell_and_yukawa_mirror_coulomb_probe.py`, which writes `computations/probes/spin-orbit-magic-shell-and-yukawa-mirror-coulomb-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -24755,7 +24707,7 @@
       "post": {
         "operationId": "produce-probes-type-b-higgs-pole-split-probe",
         "summary": "Produce type-b-higgs-pole-split-probe.witness.json",
-        "description": "Run the computation `computations/probes/type_b_higgs_pole_split_probe.py`, which writes `computations/probes/type-b-higgs-pole-split-probe.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/nuclear-interactions/type-b-higgs-pole-split-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/type-b-higgs-pole-split.ts`, `folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/type_b_higgs_pole_split_probe.py`, which writes `computations/probes/type-b-higgs-pole-split-probe.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/observations/type-b-higgs-pole-split-comparison.ts`, `folio/quantum-observable-universe/nuclear-interactions/type-b-higgs-pole-split.ts`, `folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -25203,7 +25155,7 @@
       "post": {
         "operationId": "produce-q-pinning-50-digit",
         "summary": "Produce 122 witnesses",
-        "description": "Run the computation `computations/q_pinning_50_digit.py`, which writes `## Per-element coverage`, `computations/canonical-isotope-witness-Z00.witness.json`, `computations/canonical-isotope-witness-Z01.witness.json`, `computations/canonical-isotope-witness-Z02.witness.json`, `computations/canonical-isotope-witness-Z03.witness.json`, `computations/canonical-isotope-witness-Z04.witness.json`, `computations/canonical-isotope-witness-Z05.witness.json`, `computations/canonical-isotope-witness-Z06.witness.json`, `computations/canonical-isotope-witness-Z07.witness.json`, `computations/canonical-isotope-witness-Z08.witness.json`, `computations/canonical-isotope-witness-Z09.witness.json`, `computations/canonical-isotope-witness-Z10.witness.json`, `computations/canonical-isotope-witness-Z100.witness.json`, `computations/canonical-isotope-witness-Z101.witness.json`, `computations/canonical-isotope-witness-Z102.witness.json`, `computations/canonical-isotope-witness-Z103.witness.json`, `computations/canonical-isotope-witness-Z104.witness.json`, `computations/canonical-isotope-witness-Z105.witness.json`, `computations/canonical-isotope-witness-Z106.witness.json`, `computations/canonical-isotope-witness-Z107.witness.json`, `computations/canonical-isotope-witness-Z108.witness.json`, `computations/canonical-isotope-witness-Z109.witness.json`, `computations/canonical-isotope-witness-Z11.witness.json`, `computations/canonical-isotope-witness-Z110.witness.json`, `computations/canonical-isotope-witness-Z111.witness.json`, `computations/canonical-isotope-witness-Z112.witness.json`, `computations/canonical-isotope-witness-Z113.witness.json`, `computations/canonical-isotope-witness-Z114.witness.json`, `computations/canonical-isotope-witness-Z115.witness.json`, `computations/canonical-isotope-witness-Z116.witness.json`, `computations/canonical-isotope-witness-Z117.witness.json`, `computations/canonical-isotope-witness-Z118.witness.json`, `computations/canonical-isotope-witness-Z12.witness.json`, `computations/canonical-isotope-witness-Z13.witness.json`, `computations/canonical-isotope-witness-Z14.witness.json`, `computations/canonical-isotope-witness-Z15.witness.json`, `computations/canonical-isotope-witness-Z16.witness.json`, `computations/canonical-isotope-witness-Z17.witness.json`, `computations/canonical-isotope-witness-Z18.witness.json`, `computations/canonical-isotope-witness-Z19.witness.json`, `computations/canonical-isotope-witness-Z20.witness.json`, `computations/canonical-isotope-witness-Z21.witness.json`, `computations/canonical-isotope-witness-Z22.witness.json`, `computations/canonical-isotope-witness-Z23.witness.json`, `computations/canonical-isotope-witness-Z24.witness.json`, `computations/canonical-isotope-witness-Z25.witness.json`, `computations/canonical-isotope-witness-Z26.witness.json`, `computations/canonical-isotope-witness-Z27.witness.json`, `computations/canonical-isotope-witness-Z28.witness.json`, `computations/canonical-isotope-witness-Z29.witness.json`, `computations/canonical-isotope-witness-Z30.witness.json`, `computations/canonical-isotope-witness-Z31.witness.json`, `computations/canonical-isotope-witness-Z32.witness.json`, `computations/canonical-isotope-witness-Z33.witness.json`, `computations/canonical-isotope-witness-Z34.witness.json`, `computations/canonical-isotope-witness-Z35.witness.json`, `computations/canonical-isotope-witness-Z36.witness.json`, `computations/canonical-isotope-witness-Z37.witness.json`, `computations/canonical-isotope-witness-Z38.witness.json`, `computations/canonical-isotope-witness-Z39.witness.json`, `computations/canonical-isotope-witness-Z40.witness.json`, `computations/canonical-isotope-witness-Z41.witness.json`, `computations/canonical-isotope-witness-Z42.witness.json`, `computations/canonical-isotope-witness-Z43.witness.json`, `computations/canonical-isotope-witness-Z44.witness.json`, `computations/canonical-isotope-witness-Z45.witness.json`, `computations/canonical-isotope-witness-Z46.witness.json`, `computations/canonical-isotope-witness-Z47.witness.json`, `computations/canonical-isotope-witness-Z48.witness.json`, `computations/canonical-isotope-witness-Z49.witness.json`, `computations/canonical-isotope-witness-Z50.witness.json`, `computations/canonical-isotope-witness-Z51.witness.json`, `computations/canonical-isotope-witness-Z52.witness.json`, `computations/canonical-isotope-witness-Z53.witness.json`, `computations/canonical-isotope-witness-Z54.witness.json`, `computations/canonical-isotope-witness-Z55.witness.json`, `computations/canonical-isotope-witness-Z56.witness.json`, `computations/canonical-isotope-witness-Z57.witness.json`, `computations/canonical-isotope-witness-Z58.witness.json`, `computations/canonical-isotope-witness-Z59.witness.json`, `computations/canonical-isotope-witness-Z60.witness.json`, `computations/canonical-isotope-witness-Z61.witness.json`, `computations/canonical-isotope-witness-Z62.witness.json`, `computations/canonical-isotope-witness-Z63.witness.json`, `computations/canonical-isotope-witness-Z64.witness.json`, `computations/canonical-isotope-witness-Z65.witness.json`, `computations/canonical-isotope-witness-Z66.witness.json`, `computations/canonical-isotope-witness-Z67.witness.json`, `computations/canonical-isotope-witness-Z68.witness.json`, `computations/canonical-isotope-witness-Z69.witness.json`, `computations/canonical-isotope-witness-Z70.witness.json`, `computations/canonical-isotope-witness-Z71.witness.json`, `computations/canonical-isotope-witness-Z72.witness.json`, `computations/canonical-isotope-witness-Z73.witness.json`, `computations/canonical-isotope-witness-Z74.witness.json`, `computations/canonical-isotope-witness-Z75.witness.json`, `computations/canonical-isotope-witness-Z76.witness.json`, `computations/canonical-isotope-witness-Z77.witness.json`, `computations/canonical-isotope-witness-Z78.witness.json`, `computations/canonical-isotope-witness-Z79.witness.json`, `computations/canonical-isotope-witness-Z80.witness.json`, `computations/canonical-isotope-witness-Z81.witness.json`, `computations/canonical-isotope-witness-Z82.witness.json`, `computations/canonical-isotope-witness-Z83.witness.json`, `computations/canonical-isotope-witness-Z84.witness.json`, `computations/canonical-isotope-witness-Z85.witness.json`, `computations/canonical-isotope-witness-Z86.witness.json`, `computations/canonical-isotope-witness-Z87.witness.json`, `computations/canonical-isotope-witness-Z88.witness.json`, `computations/canonical-isotope-witness-Z89.witness.json`, `computations/canonical-isotope-witness-Z90.witness.json`, `computations/canonical-isotope-witness-Z91.witness.json`, `computations/canonical-isotope-witness-Z92.witness.json`, `computations/canonical-isotope-witness-Z93.witness.json`, `computations/canonical-isotope-witness-Z94.witness.json`, `computations/canonical-isotope-witness-Z95.witness.json`, `computations/canonical-isotope-witness-Z96.witness.json`, `computations/canonical-isotope-witness-Z97.witness.json`, `computations/canonical-isotope-witness-Z98.witness.json`, `computations/canonical-isotope-witness-Z99.witness.json`, `computations/codata-masses.witness.json`, `computations/q-pinning-50-digit.witness.json`. Wired from 13 content block(s): `folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.ts`, `folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis.ts`, `folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness-context.ts`, `folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.ts`, `folio/quantum-observable-universe/mass-theory/figure-8-archimedean-illustration.ts`, `folio/quantum-observable-universe/mass-theory/mass-from-generators.ts`, `folio/quantum-observable-universe/mass-theory/thurston-volume-additivity.ts`, `folio/quantum-observable-universe/mass-theory/topological-mass-trefoil.ts`, `folio/quantum-observable-universe/observations/local-substrate-q.ts`, `folio/quantum-observable-universe/observations/skein-mass-relation.ts`, `folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/q_pinning_50_digit.py`, which writes `## Per-element coverage`, `computations/canonical-isotope-witness-Z00.witness.json`, `computations/canonical-isotope-witness-Z01.witness.json`, `computations/canonical-isotope-witness-Z02.witness.json`, `computations/canonical-isotope-witness-Z03.witness.json`, `computations/canonical-isotope-witness-Z04.witness.json`, `computations/canonical-isotope-witness-Z05.witness.json`, `computations/canonical-isotope-witness-Z06.witness.json`, `computations/canonical-isotope-witness-Z07.witness.json`, `computations/canonical-isotope-witness-Z08.witness.json`, `computations/canonical-isotope-witness-Z09.witness.json`, `computations/canonical-isotope-witness-Z10.witness.json`, `computations/canonical-isotope-witness-Z100.witness.json`, `computations/canonical-isotope-witness-Z101.witness.json`, `computations/canonical-isotope-witness-Z102.witness.json`, `computations/canonical-isotope-witness-Z103.witness.json`, `computations/canonical-isotope-witness-Z104.witness.json`, `computations/canonical-isotope-witness-Z105.witness.json`, `computations/canonical-isotope-witness-Z106.witness.json`, `computations/canonical-isotope-witness-Z107.witness.json`, `computations/canonical-isotope-witness-Z108.witness.json`, `computations/canonical-isotope-witness-Z109.witness.json`, `computations/canonical-isotope-witness-Z11.witness.json`, `computations/canonical-isotope-witness-Z110.witness.json`, `computations/canonical-isotope-witness-Z111.witness.json`, `computations/canonical-isotope-witness-Z112.witness.json`, `computations/canonical-isotope-witness-Z113.witness.json`, `computations/canonical-isotope-witness-Z114.witness.json`, `computations/canonical-isotope-witness-Z115.witness.json`, `computations/canonical-isotope-witness-Z116.witness.json`, `computations/canonical-isotope-witness-Z117.witness.json`, `computations/canonical-isotope-witness-Z118.witness.json`, `computations/canonical-isotope-witness-Z12.witness.json`, `computations/canonical-isotope-witness-Z13.witness.json`, `computations/canonical-isotope-witness-Z14.witness.json`, `computations/canonical-isotope-witness-Z15.witness.json`, `computations/canonical-isotope-witness-Z16.witness.json`, `computations/canonical-isotope-witness-Z17.witness.json`, `computations/canonical-isotope-witness-Z18.witness.json`, `computations/canonical-isotope-witness-Z19.witness.json`, `computations/canonical-isotope-witness-Z20.witness.json`, `computations/canonical-isotope-witness-Z21.witness.json`, `computations/canonical-isotope-witness-Z22.witness.json`, `computations/canonical-isotope-witness-Z23.witness.json`, `computations/canonical-isotope-witness-Z24.witness.json`, `computations/canonical-isotope-witness-Z25.witness.json`, `computations/canonical-isotope-witness-Z26.witness.json`, `computations/canonical-isotope-witness-Z27.witness.json`, `computations/canonical-isotope-witness-Z28.witness.json`, `computations/canonical-isotope-witness-Z29.witness.json`, `computations/canonical-isotope-witness-Z30.witness.json`, `computations/canonical-isotope-witness-Z31.witness.json`, `computations/canonical-isotope-witness-Z32.witness.json`, `computations/canonical-isotope-witness-Z33.witness.json`, `computations/canonical-isotope-witness-Z34.witness.json`, `computations/canonical-isotope-witness-Z35.witness.json`, `computations/canonical-isotope-witness-Z36.witness.json`, `computations/canonical-isotope-witness-Z37.witness.json`, `computations/canonical-isotope-witness-Z38.witness.json`, `computations/canonical-isotope-witness-Z39.witness.json`, `computations/canonical-isotope-witness-Z40.witness.json`, `computations/canonical-isotope-witness-Z41.witness.json`, `computations/canonical-isotope-witness-Z42.witness.json`, `computations/canonical-isotope-witness-Z43.witness.json`, `computations/canonical-isotope-witness-Z44.witness.json`, `computations/canonical-isotope-witness-Z45.witness.json`, `computations/canonical-isotope-witness-Z46.witness.json`, `computations/canonical-isotope-witness-Z47.witness.json`, `computations/canonical-isotope-witness-Z48.witness.json`, `computations/canonical-isotope-witness-Z49.witness.json`, `computations/canonical-isotope-witness-Z50.witness.json`, `computations/canonical-isotope-witness-Z51.witness.json`, `computations/canonical-isotope-witness-Z52.witness.json`, `computations/canonical-isotope-witness-Z53.witness.json`, `computations/canonical-isotope-witness-Z54.witness.json`, `computations/canonical-isotope-witness-Z55.witness.json`, `computations/canonical-isotope-witness-Z56.witness.json`, `computations/canonical-isotope-witness-Z57.witness.json`, `computations/canonical-isotope-witness-Z58.witness.json`, `computations/canonical-isotope-witness-Z59.witness.json`, `computations/canonical-isotope-witness-Z60.witness.json`, `computations/canonical-isotope-witness-Z61.witness.json`, `computations/canonical-isotope-witness-Z62.witness.json`, `computations/canonical-isotope-witness-Z63.witness.json`, `computations/canonical-isotope-witness-Z64.witness.json`, `computations/canonical-isotope-witness-Z65.witness.json`, `computations/canonical-isotope-witness-Z66.witness.json`, `computations/canonical-isotope-witness-Z67.witness.json`, `computations/canonical-isotope-witness-Z68.witness.json`, `computations/canonical-isotope-witness-Z69.witness.json`, `computations/canonical-isotope-witness-Z70.witness.json`, `computations/canonical-isotope-witness-Z71.witness.json`, `computations/canonical-isotope-witness-Z72.witness.json`, `computations/canonical-isotope-witness-Z73.witness.json`, `computations/canonical-isotope-witness-Z74.witness.json`, `computations/canonical-isotope-witness-Z75.witness.json`, `computations/canonical-isotope-witness-Z76.witness.json`, `computations/canonical-isotope-witness-Z77.witness.json`, `computations/canonical-isotope-witness-Z78.witness.json`, `computations/canonical-isotope-witness-Z79.witness.json`, `computations/canonical-isotope-witness-Z80.witness.json`, `computations/canonical-isotope-witness-Z81.witness.json`, `computations/canonical-isotope-witness-Z82.witness.json`, `computations/canonical-isotope-witness-Z83.witness.json`, `computations/canonical-isotope-witness-Z84.witness.json`, `computations/canonical-isotope-witness-Z85.witness.json`, `computations/canonical-isotope-witness-Z86.witness.json`, `computations/canonical-isotope-witness-Z87.witness.json`, `computations/canonical-isotope-witness-Z88.witness.json`, `computations/canonical-isotope-witness-Z89.witness.json`, `computations/canonical-isotope-witness-Z90.witness.json`, `computations/canonical-isotope-witness-Z91.witness.json`, `computations/canonical-isotope-witness-Z92.witness.json`, `computations/canonical-isotope-witness-Z93.witness.json`, `computations/canonical-isotope-witness-Z94.witness.json`, `computations/canonical-isotope-witness-Z95.witness.json`, `computations/canonical-isotope-witness-Z96.witness.json`, `computations/canonical-isotope-witness-Z97.witness.json`, `computations/canonical-isotope-witness-Z98.witness.json`, `computations/canonical-isotope-witness-Z99.witness.json`, `computations/codata-masses.witness.json`, `computations/q-pinning-50-digit.witness.json`. Wired from 13 content block(s): `folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.ts`, `folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis.ts`, `folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness-context.ts`, `folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.ts`, `folio/quantum-observable-universe/mass-theory/figure-8-archimedean-illustration.ts`, `folio/quantum-observable-universe/mass-theory/mass-from-generators.ts`, `folio/quantum-observable-universe/mass-theory/thurston-volume-additivity.ts`, `folio/quantum-observable-universe/mass-theory/topological-mass-trefoil.ts`, `folio/quantum-observable-universe/information-theory/local-substrate-q.ts`, `folio/quantum-observable-universe/observations/skein-mass-relation.ts`, `folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -27383,7 +27335,7 @@
       "post": {
         "operationId": "produce-sdp-gamma-gamma-to-qqbar",
         "summary": "Produce sdp-gamma-gamma-to-qqbar.witness.json",
-        "description": "Run the computation `computations/sdp_gamma_gamma_to_qqbar.py`, which writes `computations/sdp-gamma-gamma-to-qqbar.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/photon-channel-wedderburn-chain.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/sdp_gamma_gamma_to_qqbar.py`, which writes `computations/sdp-gamma-gamma-to-qqbar.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/photon-channel-wedderburn-chain.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -27723,7 +27675,7 @@
       "post": {
         "operationId": "produce-standard-model-electroweak-unitarity-triangle-probe",
         "summary": "Produce electroweak-unitarity-triangle.witness.json",
-        "description": "Run the computation `computations/standard_model/electroweak_unitarity_triangle_probe.py`, which writes `computations/standard_model/electroweak-unitarity-triangle.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/nuclear-interactions/electroweak-unitarity-triangle-and-weinberg-rg.ts`, `folio/quantum-observable-universe/nuclear-interactions/electroweak-unitarity-triangle-comparison.ts`, `folio/quantum-observable-universe/observations/electroweak-unitarity-triangle-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/standard_model/electroweak_unitarity_triangle_probe.py`, which writes `computations/standard_model/electroweak-unitarity-triangle.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/nuclear-interactions/electroweak-unitarity-triangle-and-weinberg-rg.ts`, `folio/quantum-observable-universe/observations/electroweak-unitarity-triangle-comparison.ts`, `folio/quantum-observable-universe/observations/electroweak-unitarity-triangle-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -28691,7 +28643,7 @@
       "post": {
         "operationId": "produce-tr-m-q-hecke-seminormal",
         "summary": "Produce 8 witnesses",
-        "description": "Run the computation `computations/tr_m_q_hecke_seminormal.py`, which writes `computations/atomic-tr-m-mpfr-50dps-proton.witness.json`, `computations/atomic-tr-m-mpfr-50dps.witness.json`, `computations/binding-k-solver.witness.json`, `computations/low-isotope-mass-table.witness.json`, `computations/proton-mass-codata-50dps.witness.json`, `computations/rho-k-h3a-gg-trajectory.witness.json`, `computations/rho-k-h3a-lp-dual.witness.json`, `computations/tr-m-q-hecke-seminormal.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/mass-endomorphism/q-hecke-seminormal-character-closure.ts`, `folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table-table1-data.ts`, `folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/tr_m_q_hecke_seminormal.py`, which writes `computations/atomic-tr-m-mpfr-50dps-proton.witness.json`, `computations/atomic-tr-m-mpfr-50dps.witness.json`, `computations/binding-k-solver.witness.json`, `computations/low-isotope-mass-table.witness.json`, `computations/proton-mass-codata-50dps.witness.json`, `computations/rho-k-h3a-gg-trajectory.witness.json`, `computations/rho-k-h3a-lp-dual.witness.json`, `computations/tr-m-q-hecke-seminormal.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/mass-endomorphism/q-hecke-seminormal-character-closure.ts`, `folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table1-data.ts`, `folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],

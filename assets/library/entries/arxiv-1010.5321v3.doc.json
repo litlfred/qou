@@ -369,11 +369,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "poincare",
+          "term": "half-space",
           "heading": true
         },
         {
-          "term": "half-space",
+          "term": "poincare",
           "heading": true
         },
         {

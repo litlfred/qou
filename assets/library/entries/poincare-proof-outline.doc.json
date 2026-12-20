@@ -782,11 +782,11 @@
           "heading": false
         },
         {
-          "term": "poincaré model",
+          "term": "parallels axiom",
           "heading": false
         },
         {
-          "term": "parallels axiom",
+          "term": "poincaré model",
           "heading": false
         },
         {
@@ -1785,11 +1785,11 @@
           "heading": false
         },
         {
-          "term": "simp qed",
+          "term": "assumes unit-disc",
           "heading": false
         },
         {
-          "term": "assumes unit-disc",
+          "term": "simp qed",
           "heading": false
         },
         {
@@ -2280,11 +2280,11 @@
           "heading": false
         },
         {
-          "term": "simp qed",
+          "term": "poincare-collinear",
           "heading": false
         },
         {
-          "term": "poincare-collinear",
+          "term": "simp qed",
           "heading": false
         },
         {

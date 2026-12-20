@@ -359,11 +359,11 @@
           "heading": false
         },
         {
-          "term": "string theory",
+          "term": "gromov-witten theory",
           "heading": false
         },
         {
-          "term": "gromov-witten theory",
+          "term": "string theory",
           "heading": false
         },
         {
@@ -551,11 +551,11 @@
           "heading": false
         },
         {
-          "term": "string vertex",
+          "term": "completed cycles",
           "heading": false
         },
         {
-          "term": "completed cycles",
+          "term": "string vertex",
           "heading": false
         },
         {
@@ -571,7 +571,7 @@
           "heading": false
         },
         {
-          "term": "string coupling",
+          "term": "relative gromov-witten",
           "heading": false
         }
       ],
@@ -959,11 +959,11 @@
           "heading": true
         },
         {
-          "term": "string coupling",
+          "term": "hat alpha",
           "heading": false
         },
         {
-          "term": "hat alpha",
+          "term": "string coupling",
           "heading": false
         },
         {
@@ -1343,12 +1343,12 @@
           "heading": true
         },
         {
-          "term": "determining",
-          "heading": true
-        },
-        {
           "term": "p1l",
           "heading": false
+        },
+        {
+          "term": "determining",
+          "heading": true
         },
         {
           "term": "lgl",
@@ -1553,12 +1553,12 @@
       "heading": false
     },
     {
-      "term": "yang-mills coupling",
-      "heading": false
-    },
-    {
       "term": "deformed hurwitz",
       "heading": true
+    },
+    {
+      "term": "yang-mills coupling",
+      "heading": false
     },
     {
       "term": "lvert rvert",

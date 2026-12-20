@@ -27,7 +27,6 @@
     "papers/quantum-observable-universe/blocks/def-mass-identity",
     "papers/quantum-observable-universe/blocks/def-antiparticle",
     "papers/quantum-observable-universe/blocks/def-positron-knot",
-    "papers/quantum-observable-universe/blocks/rem-time-reversal-energy-barrier",
     "papers/quantum-observable-universe/blocks/sec-introduction-named-choices"
   ],
   "tags": [
@@ -76,23 +75,22 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-antiparticle-mass-readout</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:antiparticle-mass-readout">en/quantum-observable-universe/#def:antiparticle-mass-readout</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition II.6.6</span> <strong>Antiparticle mass readout (read at <code class="language-math math-inline">q^{-1}</code>).</strong> The <strong><dfn class="defterm" id="term-antiparticle-mass-readout">antiparticle mass readout</dfn></strong> reads a particle word <code class="language-math math-inline">\beta</code> at <code class="language-math math-inline">q</code> and its <a href="../../../../../en/quantum-observable-universe/#def:antiparticle">antiparticle</a> <code class="language-math math-inline">\bar\beta</code>, the CP image, at <code class="language-math math-inline">q^{-1}</code>:</p>
+<p><span class="fa-block-kind">Definition II.1.23</span> <strong>Antiparticle mass readout (read at <code class="language-math math-inline">q^{-1}</code>).</strong> The <strong><dfn class="defterm" id="term-antiparticle-mass-readout">antiparticle mass readout</dfn></strong> reads a particle word <code class="language-math math-inline">\beta</code> at <code class="language-math math-inline">q</code> and its <a href="../../../../../en/quantum-observable-universe/#def:antiparticle">antiparticle</a> <code class="language-math math-inline">\bar\beta</code>, the CP image, at <code class="language-math math-inline">q^{-1}</code>:</p>
 <pre><code class="language-math math-display">  \mathfrak m_{\mathrm{obs}}(\beta) = \mathfrak m(\beta)(q),
   \qquad
   \mathfrak m_{\mathrm{obs}}(\bar\beta) = \mathfrak m(\bar\beta)(q^{-1}),</code></pre>
 <p>where <code class="language-math math-inline">\mathfrak m</code> is the <a href="../../../../../en/quantum-observable-universe/#def:mass-identity">mass</a>, which is unchanged. It is the named choice <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n32">N32</a> (<a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">named choices</a>), and it is not derived. The <a href="../../../../../en/quantum-observable-universe/#def:antiparticle">antiparticle</a> is the CP image of its particle, the mirror word with the dual weights. The dual weights leave every weighted trace unchanged, so they cannot compensate the mirror, and the mirror acts on the mass as <code class="language-math math-inline">q \mapsto q^{-1}</code>: <code class="language-math math-inline">\mathfrak m(\bar\beta)(q) = \mathfrak m(\beta)(q^{-1})</code>. The rule is the premise that the value of the antiparticle is read at <code class="language-math math-inline">q^{-1}</code>.</p>
 <p><strong>Why.</strong> For every three-strand word, <code class="language-math math-inline">\mathfrak m(\bar\beta)(q) = \mathfrak m(\beta)(q^{-1})</code>, and likewise on two strands for every power <code class="language-math math-inline">\sigma_1^{w}</code>. On the <code class="language-math math-inline">(2,1)</code> block, <code class="language-math math-inline">\rho(\sigma)^{-1}</code> at <code class="language-math math-inline">q</code> is <code class="language-math math-inline">\rho(\sigma)</code> at <code class="language-math math-inline">q^{-1}</code>. The two-row Markov weights are invariant under <code class="language-math math-inline">q \mapsto q^{-1}</code>, and crossing reversal negates the writhe. Without the rule, the positron would weigh <code class="language-math math-inline">q^6\,\mathfrak m(e^-)</code>, and the antimuon and the antitau would differ from the muon and the tau by factors that are not powers of <code class="language-math math-inline">q</code>, contradicting pair creation at <code class="language-math math-inline">2m_e</code>. With the rule, every antiparticle has its particle's mass exactly. No particle value moves and <code class="language-math math-inline">q_0</code> is unchanged. The proton and <code class="language-math math-inline">4_1</code> words are their own mirrors up to conjugation, so the rule does not change them.</p>
 </div>
-<div class="fa-block fa-block-definition" markdown="1">
 
 </section>
-<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/antiparticle-mass-readout.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/antiparticle-mass-readout.md</a>.</p>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/particles-defined/antiparticle-mass-readout.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/particles-defined/antiparticle-mass-readout.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>def:antiparticle-mass-readout</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Antiparticle mass readout (read at $q^{-1}$)</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-mass-identity</li><li>papers/quantum-observable-universe/blocks/def-antiparticle</li><li>papers/quantum-observable-universe/blocks/def-positron-knot</li><li>papers/quantum-observable-universe/blocks/rem-time-reversal-energy-barrier</li><li>papers/quantum-observable-universe/blocks/sec-introduction-named-choices</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-mass-identity</li><li>papers/quantum-observable-universe/blocks/def-antiparticle</li><li>papers/quantum-observable-universe/blocks/def-positron-knot</li><li>papers/quantum-observable-universe/blocks/sec-introduction-named-choices</li></ul></dd>
 <dt>tags</dt><dd><ul><li>mass</li><li>antiparticle</li><li>cpt</li><li>named-choice</li><li>conditional</li></ul></dd>
 <dt>defines</dt><dd>antiparticle-mass-readout</dd>
 <dt>leanRef</dt><dd>qou:QOU.MassTheory.InvariantsBeyondMassTrace.AntiparticleReadout</dd>

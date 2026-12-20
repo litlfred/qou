@@ -448,11 +448,11 @@
           "heading": false
         },
         {
-          "term": "pattern color",
+          "term": "line width",
           "heading": false
         },
         {
-          "term": "line width",
+          "term": "pattern color",
           "heading": false
         },
         {
@@ -460,11 +460,11 @@
           "heading": false
         },
         {
-          "term": "color rgb",
+          "term": "anchor north",
           "heading": false
         },
         {
-          "term": "anchor north",
+          "term": "color rgb",
           "heading": false
         }
       ],
@@ -704,7 +704,7 @@
           "heading": false
         },
         {
-          "term": "constraints imposed",
+          "term": "spectral form",
           "heading": false
         }
       ],
@@ -812,12 +812,12 @@
           "heading": false
         },
         {
-          "term": "conformal blocks",
-          "heading": true
-        },
-        {
           "term": "gamma mathds",
           "heading": false
+        },
+        {
+          "term": "conformal blocks",
+          "heading": true
         },
         {
           "term": "color rgb",
@@ -1368,11 +1368,11 @@
           "heading": false
         },
         {
-          "term": "gravity path",
+          "term": "cite deboer",
           "heading": false
         },
         {
-          "term": "cite deboer",
+          "term": "gravity path",
           "heading": false
         },
         {

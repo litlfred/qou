@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/chamseddine-connes-vansuijlekom2015",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Grand unification in the spectral Pati–Salam model",
+  "dcterms:creator": [
+    "Chamseddine, Ali H.",
+    "Connes, Alain",
+    "van Suijlekom, Walter D."
+  ],
+  "dcterms:issued": "2015",
+  "dcterms:isPartOf": "Journal of High Energy Physics",
+  "bibo:volume": "11",
+  "bibo:pages": "011",
+  "bibo:doi": "10.1007/JHEP11(2015)011",
+  "dcterms:identifier": "https://doi.org/10.1007/JHEP11(2015)011"
+}

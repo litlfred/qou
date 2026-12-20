@@ -1003,12 +1003,12 @@
           "heading": false
         },
         {
-          "term": "signature changes",
-          "heading": false
-        },
-        {
           "term": "links",
           "heading": true
+        },
+        {
+          "term": "signature changes",
+          "heading": false
         },
         {
           "term": "alternating knot",
@@ -1143,11 +1143,11 @@
           "heading": true
         },
         {
-          "term": "bauer",
+          "term": "four-manifolds",
           "heading": false
         },
         {
-          "term": "four-manifolds",
+          "term": "bauer",
           "heading": false
         }
       ],
@@ -1399,8 +1399,8 @@
           "heading": true
         },
         {
-          "term": "sections",
-          "heading": true
+          "term": "mapping class",
+          "heading": false
         }
       ],
       "extract": "Refik Inanc Baykur Surface bundles and Lefschetz ﬁbrations over surfaces constitute a rich source of examples of smooth, symplectic, and complex manifolds. Their sections and multisections carry interesting information on the smooth structure of the un- derlying four-manifold. In this talk we will discuss several problems and recent results on surface bundles, Lefschetz ﬁbrations, and their (multi)sections, which we",
@@ -1760,11 +1760,11 @@
       "heading": true
     },
     {
-      "term": "virtual link",
+      "term": "oberwolfach report",
       "heading": false
     },
     {
-      "term": "oberwolfach report",
+      "term": "virtual link",
       "heading": false
     },
     {
@@ -1780,7 +1780,7 @@
       "heading": false
     },
     {
-      "term": "knot diagrams",
+      "term": "knot diagram",
       "heading": false
     },
     {

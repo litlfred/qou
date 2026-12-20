@@ -1205,15 +1205,15 @@
           "heading": false
         },
         {
-          "term": "preferred choice",
-          "heading": false
-        },
-        {
           "term": "orientation operator",
           "heading": false
         },
         {
           "term": "vertical subspaces",
+          "heading": false
+        },
+        {
+          "term": "preferred choice",
           "heading": false
         },
         {
@@ -1839,11 +1839,11 @@
       "heading": false
     },
     {
-      "term": "lagrangian boundary",
+      "term": "trivial fibration",
       "heading": false
     },
     {
-      "term": "trivial fibration",
+      "term": "lagrangian boundary",
       "heading": false
     },
     {

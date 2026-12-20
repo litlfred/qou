@@ -1332,11 +1332,11 @@
           "heading": false
         },
         {
-          "term": "rule",
+          "term": "linear combination",
           "heading": false
         },
         {
-          "term": "linear combination",
+          "term": "rule",
           "heading": false
         },
         {
@@ -1587,11 +1587,11 @@
           "heading": false
         },
         {
-          "term": "potential",
+          "term": "across",
           "heading": false
         },
         {
-          "term": "across",
+          "term": "potential",
           "heading": false
         }
       ],
@@ -1655,7 +1655,7 @@
           "heading": true
         },
         {
-          "term": "conductance",
+          "term": "conductances",
           "heading": false
         },
         {

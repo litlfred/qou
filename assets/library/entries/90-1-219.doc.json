@@ -160,11 +160,11 @@
           "heading": false
         },
         {
-          "term": "chiral fermions",
+          "term": "generalized one-form",
           "heading": false
         },
         {
-          "term": "generalized one-form",
+          "term": "chiral fermions",
           "heading": false
         },
         {
@@ -172,7 +172,7 @@
           "heading": false
         },
         {
-          "term": "higgs fields",
+          "term": "coquereaux",
           "heading": false
         }
       ],
@@ -411,11 +411,11 @@
           "heading": false
         },
         {
-          "term": "gauge coupling",
+          "term": "gauge invariance",
           "heading": false
         },
         {
-          "term": "gauge invariance",
+          "term": "gauge coupling",
           "heading": false
         }
       ],
@@ -526,11 +526,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "phys",
+          "term": "scheck",
           "heading": false
         },
         {
-          "term": "scheck",
+          "term": "phys",
           "heading": false
         },
         {
@@ -550,11 +550,11 @@
           "heading": false
         },
         {
-          "term": "lett",
+          "term": "a8a",
           "heading": false
         },
         {
-          "term": "a8a",
+          "term": "ihi",
           "heading": false
         }
       ],
@@ -600,11 +600,11 @@
       "heading": false
     },
     {
-      "term": "gauge coupling",
+      "term": "dirac lagrangian",
       "heading": false
     },
     {
-      "term": "dirac lagrangian",
+      "term": "gauge coupling",
       "heading": false
     },
     {

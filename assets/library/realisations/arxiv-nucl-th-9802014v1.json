@@ -1,0 +1,47 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-nucl-th-9802014v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-nucl-th-9802014v1#result:",
+    "kind": "result",
+    "status": "none"
+   },
+   {
+    "claim": "arxiv-nucl-th-9802014v1#theorem:",
+    "kind": "theorem",
+    "status": "none"
+   },
+   {
+    "claim": "arxiv-nucl-th-9802014v1#result:",
+    "kind": "result",
+    "status": "none"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Shell corrections for finite depth potentials: Particle continuum effects",
+  "reference": "vertse1998",
+  "authors": [
+   "T. Vertse",
+   "A. T. Kruppa",
+   "R. J. Liotta",
+   "W. Nazarewicz",
+   "N. Sandulescu",
+   "T. R. Werner"
+  ],
+  "issued": "1998",
+  "url": "https://arxiv.org/abs/nucl-th/9802014"
+ }
+}

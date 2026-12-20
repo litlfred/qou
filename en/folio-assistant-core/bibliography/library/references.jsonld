@@ -579,6 +579,26 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/funaba-2014-j-phys-conf-ser-544-012019"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2104.03174v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Accurate Born-Oppenheimer potentials for excited Sigma+ states of the hydrogen molecule",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2104.03174v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2104.03174v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/jelassi2025-scirep-s41598-025-20295-0",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Accurate evaluation of molecular potential energy functions through vibrational quantum defect analysis",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/jelassi2025-scirep-s41598-025-20295-0/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/jelassi2025-scirep-s41598-025-20295-0"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-9808030v1",
       "@type": [
         "fabio:Work",
@@ -752,6 +772,16 @@
       "dcterms:title": "Algebraic and Geometric Ideas in the Theory of Discrete Optimization",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/19781611972443fm/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/19781611972443fm"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/hatcher2002-algebraic-topology",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Algebraic Topology",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/hatcher2002-algebraic-topology/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/hatcher2002-algebraic-topology"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/black-samson-phd2010sp",
@@ -987,6 +1017,21 @@
       "dcterms:title": "An elementary proof of the Jordan-Schoenflies theorem",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/cairns1951-schoenflies/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/cairns1951-schoenflies"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/moller2016-epjconf-131-03002",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "The limits of the nuclear chart set by fission and alpha decay",
+      "dcterms:creator": [
+        "and, The limits of the nuclear chart set by fission"
+      ],
+      "dcterms:issued": "D:20161129",
+      "dcterms:abstract": "I will review how our picture of heavy-element nuclear structure has evolved through remarkably simple ideas and related models. It is well known that the Bethe-Weizsäcker semi-empirical mass model had an important role in unraveling radioactive decay and element transmutation in the heavy-element region in the 1930s. A remarkable aspect is that this model could immediately after the discovery of ﬁssion be generalized to explain this phenomenon through the consideration of deformation of a charged liquid drop. Bethe and Bacher already raised the possibility that shell structure (by them calculated in terms of a single-particle oscillator potential) could give rise to noticeable deviations between results of the macroscopic mass model and experiment but limited data prevented ﬁrm conclusions. In the 1950s the single-particle models took a realistic form and also included deformation. The possibility of the existence of a relatively stable “island” of superheavy elements was raised already then. But it was not until the work by Strutinsky in the mid 1960s that a quantitative model for the nuclear potential-energy emerged in the form of the macroscopic- microscopic model. Although new elements have been discovered at an almost steady pace since 1940, theory indicates that we are close to the end of this era: repulsive Coulomb effects will set the limit of observable elements to near Z = 120.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/moller2016-epjconf-131-03002/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/moller2016-epjconf-131-03002"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1409.2799v2",
@@ -1342,6 +1387,18 @@
       "dcterms:abstract": "On a periodic planar graph whose edge weights satisfy a certa in simple geometric condition, the discrete Laplacian and ¯∂ operators have the property that their deter- minants and inverses only depend on the local geometry of the graph. We obtain explicit expressions for the logarithms of the (no rmalized) determinants, as well as the inverses of these operators. We relate the logarithm of the determinants to the volume plu s mean curvature of an associated hyperbolic ideal polyhedron. In the associated dimer and spanning tree models, for which t he determinants of ¯∂ and the Laplacian respectively play the role of the partitio n function, this allows us to compute the entropy and correlations in terms of the local ge ometry. In addition, we deﬁne a continuous family of special discret e analytic functions, which, via convolutions gives a general process for constru cting discrete analytic func- tions and discrete harmonic functions on critical planar gr aphs.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-ph-0202018v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-ph-0202018v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-9703215v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "arXiv:math/9703215v1 [math.CA] 3 Mar 1997",
+      "dcterms:issued": "D:20180221",
+      "dcterms:identifier": "https://arxiv.org/abs/math/9703215",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-9703215v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-9703215v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/symmetry-11-01298",
@@ -2460,6 +2517,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0802.1072v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-th-0411280v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Black Holes, q-Deformed 2d Yang-Mills, and Non-perturbative Topological Strings",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-hep-th-0411280v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-hep-th-0411280v2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1002.4860v2",
       "@type": [
         "fabio:Work",
@@ -2670,6 +2737,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/download"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-th-0001210v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Bogoliubov Renormalization Group and Symmetry of Solution in Mathematical Physics",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-hep-th-0001210v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-hep-th-0001210v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-th-0006183v1",
       "@type": [
         "fabio:Work",
@@ -2702,6 +2779,26 @@
       "dcterms:abstract": "We characterize all linear operators on ﬁnite or inﬁnite-dimensio- nal polynomial spaces that preserve the property of having the zero set inside a prescribed region Ω⊆C for arbitrary closed circular domains Ω(i.e., images of the closed unit disk under a M¨obius transformation) and their boundaries. This provides a natural framework for dealing with several long-standing fun- damental problems, which we solve in a uniﬁed way. In particular, for Ω= R our results settle open questions that go back to Laguerre and P´olya-Schur.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0607416v6/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0607416v6"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1007.0322v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Born-Oppenheimer potential for H2",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1007.0322v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1007.0322v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2203.12080v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Born-Oppenheimer potentials for Pi, Delta, and Phi states of the hydrogen molecule",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2203.12080v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2203.12080v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0707.3910v1",
@@ -3167,6 +3264,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/woronowicz1987-twisted-su2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-ph-9806462v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Can the QCD running coupling have a causal analyticity structure?",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-hep-ph-9806462v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-hep-ph-9806462v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/ihpmay2025",
       "@type": [
         "fabio:Work",
@@ -3409,6 +3516,23 @@
       "dcterms:abstract": "In math.QA/0311303 B. Feigin, G. Felder, and B. Shoikhet proposed an explicit formula for the trace density map from the quantum algebra of functions on an arbitrary symplectic manifold M to the top degree cohomology of M. They also evaluated this map on the trivial element of K-theory of the algebra of quantum functions. In our paper we evaluate the map on an arbitrary element of K-theory, and show that the result is expressed in terms of the ˆA-genus of M, the Deligne-Fedosov class of the quantum algebra, and the Chern character of the principal symbol of the element. For a smooth (real) symplectic manifold (without a boundary), this result implies the Fedosov-Nest-Tsygan algebraic index theorem.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0408210v3/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0408210v3"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2307.13670v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On the asymptotic expansions of various quantum invariants II: the colored Jones polynomial of twist knots at the root of unity e^{2πi/(N+1/M)} and e^{2πi/N}",
+      "dcterms:creator": [
+        "CHEN, QINGTAO",
+        "ZHU, SHENGMAO"
+      ],
+      "dcterms:issued": "D:20230726",
+      "dcterms:identifier": "https://arxiv.org/abs/2307.13670",
+      "dcterms:abstract": "This is the second article in a series devoted to the study of the asymptotic expansions of various quantum invariants related to the twist knots. In this article, following the method and results in [3], we present an asymptotic expansion formula for the colored Jones polynomial of twist knot Kp with p ≥6 at the root of unity e 2π√−1 N+ 1 M with M ≥2. Furthermore, by taking the limit M →+∞, we obtain an asymptotic expansion formula for the colored Jones polynomial of twist knots Kp with p ≥6 at the root of unity e 2π√−1 N .",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2307.13670v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2307.13670v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2207.07246v2",
@@ -3914,6 +4038,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1903.10084v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1409.5488v3",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Connecting the Hadron Mass Scale to the Fundamental Mass Scale of Quantum Chromodynamics",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1409.5488v3/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1409.5488v3"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/akemann-2022-j-phys-a-math-theor-55-194002",
       "@type": [
         "fabio:Work",
@@ -3925,6 +4059,16 @@
       "dcterms:identifier": "https://doi.org/10.1088/1751-8121/ac5f16",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/akemann-2022-j-phys-a-math-theor-55-194002/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/akemann-2022-j-phys-a-math-theor-55-194002"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1306.6519v5",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Construction of KMS States in Perturbative QFT and Renormalized Hamiltonian Dynamics",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1306.6519v5/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1306.6519v5"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/210811825v1",
@@ -4550,6 +4694,21 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0901.1612v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1604.08082v5",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The QCD Running Coupling",
+      "dcterms:creator": [
+        "Deur, Alexandre"
+      ],
+      "dcterms:issued": "D:20230505",
+      "dcterms:identifier": "https://arxiv.org/abs/1604.08082",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1604.08082v5/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1604.08082v5"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0203160v3",
       "@type": [
         "fabio:Work",
@@ -5017,6 +5176,17 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/tagami-shimizu-dudek2013"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1905.03522v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Electrical varieties as vertex integrable statistical models",
+      "dcterms:issued": "1905",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1905.03522v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1905.03522v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kwiat-2024-jhepgc-elementary-fermions",
       "@type": [
         "fabio:Work",
@@ -5303,6 +5473,18 @@
       "dcterms:abstract": "We give a description of several representation varieties of the fundamental group of the complement of the ﬁgure eight knot in PGL(3, C) or PSL(3, C). We obtain a description of the projection of the representation variety into the character variety of the boundary torus into SL(3, C).",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1412.4711v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1412.4711v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2312.14928v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Family Puzzle, Framing Topology, c− = 24 and 3 (E8)1 Conformal Field Theories: 16 = 45 15 = 24 8 = 3 Juven Wang 1,∗ 1Center of Mathematical Sciences and Applications, Harvard University, MA 02138, USA",
+      "dcterms:issued": "D:20231225",
+      "dcterms:identifier": "https://arxiv.org/abs/2312.14928",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2312.14928v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2312.14928v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2410.20973v1",
@@ -5626,6 +5808,16 @@
       "dcterms:issued": "D:20090224",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/aif-2009-59-1-347-0/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/aif-2009-59-1-347-0"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kallen-sabry1955-mfm-29-17",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Fourth order vacuum polarization",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/kallen-sabry1955-mfm-29-17/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/kallen-sabry1955-mfm-29-17"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0305275v1",
@@ -6518,6 +6710,22 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2301.02038v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1602.03191v4",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Small neutrino masses from gravitational θ-term",
+      "dcterms:creator": [
+        "Gia Dvali 1, 2, 3",
+        "Lena Funcke 1, 2∗"
+      ],
+      "dcterms:issued": "D:20160928",
+      "dcterms:identifier": "https://arxiv.org/abs/1602.03191",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1602.03191v4/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1602.03191v4"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0006074v1",
       "@type": [
         "fabio:Work",
@@ -7081,6 +7289,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1004.1435v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1705.03608v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "H2+, HeH and H2: approximating potential curves, calculating rovibrational states",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1705.03608v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1705.03608v2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0605314v1",
       "@type": [
         "fabio:Work",
@@ -7335,6 +7553,16 @@
       "dcterms:abstract": "We introduce a generalization of the notion of a negligible morphism and study the associated tensor ideals and thick ideals. These ideals are deﬁned by considering deformations of a given monoidal cat- egory C over a local ring R. If the maximal ideal of R is generated by a single element, we show that any thick ideal of C admits an explicitly given modiﬁed trace function. As examples we consider various Deligne categories and the categories of tilting modules for a quantum group at a root of unity and for a semisimple, simply connected algebraic group in prime characteristic. We prove an elementary geometric description of the thick ideals in quantum type A and propose a similar one in the modular case.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1912.09457v3/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1912.09457v3"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-q-alg-9503005v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Heisenberg Double and Pentagon Relation",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-q-alg-9503005v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-q-alg-9503005v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0410111v2",
@@ -7594,6 +7822,16 @@
       "dcterms:abstract": "Given a uniform random permutation π ∈Sn, let Zn,k be equal to the number of increasing subsequences of length k: so Zn,k = |{(i1, . . . , ik) ∈Zk : 1 ≤i1 < · · · < ik ≤n , πi1 < · · · < πik}|. In an important paper, Ross Pinsky proved E \u0002 Z2 n,k \u0003 is equal to P i A(k −i, i)B(n, 2k −i), where for any nonnegative integers N and j, we have B(N, j) = \u0000N j \u0001 /j! and A(N, j) is a particular nonnegative integer, which Pinsky characterized in two diﬀerent ways. One characterization of A(N, j) involves the occupation time of the x-axis prior to a ﬁrst return to the origin. Using this, he proved a law of large numbers for the sequence Zn,kn when kn = o(n2/5) as n →∞. In a follow-up paper, he also proved the sequence Zn,kn fails to obey a law of large numbers when 1/kn = o(1/n4/9) as n →∞. Here, we return to his combinatorial formula for the the second moment of Zn,k, and we obtain a generating function for the A(N, j) triangular array. We are motivated by the hope of applying spin glass techniques to the well-known Ulam’s problem to see if this gives a new perspective.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2301.00125v3/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2301.00125v3"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1809.03383v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "How perturbative are heavy sea quarks?",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1809.03383v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1809.03383v2"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2411.04021v1",
@@ -9379,6 +9617,23 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/ant-v14-n7-s-p05"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/levine-headgordon2020-natcommun",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Clarifying the quantum mechanical origin of the covalent chemical bond",
+      "dcterms:creator": [
+        "Levine1, Daniel S.",
+        "Head-Gordon, Martin"
+      ],
+      "dcterms:issued": "D:20200923",
+      "bibo:doi": "10.1038/s41467-020-18670-8",
+      "dcterms:identifier": "https://doi.org/10.1038/s41467-020-18670-8",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/levine-headgordon2020-natcommun/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/levine-headgordon2020-natcommun"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0005296v1",
       "@type": [
         "fabio:Work",
@@ -10221,6 +10476,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2505.00799v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-nucl-th-9406008v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Mean-field description of ground-state properties of drip-line nuclei. (I) Shell-correction method",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-nucl-th-9406008v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-nucl-th-9406008v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1011.4891v1",
       "@type": [
         "fabio:Work",
@@ -10767,6 +11032,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0111205v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1609.05557v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Multiple polylogarithms in weight 4",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1609.05557v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1609.05557v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0603217v3",
       "@type": [
         "fabio:Work",
@@ -11165,6 +11440,17 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-hep-th-9803007v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/nist-asd-2026-12",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "nist-asd-2026-12",
+      "dcterms:issued": "2026",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/nist-asd-2026-12/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/nist-asd-2026-12"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/hasse-schmidt-1937-differentialquotienten",
       "@type": [
         "fabio:Work",
@@ -11187,6 +11473,16 @@
       "dcterms:abstract": "In this short review main issues related to the non-Abelian Stokes theorem have been addressed. The two principal approaches to the non- Abelian Stokes theorem, operator and two variants (coherent-state and holomorphic) of the path-integral one, have been formulated in their sim- plest possible forms. A recent generalization for a knotted loop as well as a suggestion concerning higher-degree forms have been also included. Non- perturbative applications of the non-Abelian Stokes theorem, to (semi-)to- pological gauge theories, have been presented.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-ph-0012035v3/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-ph-0012035v3"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1310.7477v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Non-commutative integration, zeta functions and the Haar state for SU_q(2)",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1310.7477v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1310.7477v2"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/hatcher-3manifolds-notes",
@@ -11227,6 +11523,16 @@
       "dcterms:abstract": "This paper has two main purposes. Firstly we generalise Ram’s combina torial construc- tion [23] of calibrated representations of the aﬃne Hecke algebra t o the multi-parameter case (including the non-reduced BCn case). We then derive the Plancherel formulae for all rank 1 and rank 2 aﬃne Hecke algebras, using our calibrated repres entations to construct all representations involved.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1110.6212v2/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1110.6212v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1508.06294v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Nuclear ground-state masses and deformations: FRDM(2012)",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1508.06294v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1508.06294v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/schunck2003-tetrahedral",
@@ -11368,6 +11674,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2410.14661v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-th-9405030v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "On the Construction of Trigonometric Solutions of the Yang-Baxter Equation",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-hep-th-9405030v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-hep-th-9405030v2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/malkin-2021-galois-action-on-motivic-fundamental-groups-thes",
       "@type": [
         "fabio:Work",
@@ -11390,6 +11706,16 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/9911033",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-9911033v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-9911033v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1502.06698v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "On the modular structure of the genus-one Type II superstring low energy expansion",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1502.06698v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1502.06698v2"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/qi-et-al2014-geiger-nuttall",
@@ -11456,6 +11782,16 @@
       "dcterms:title": "Optimizing weighted Hodge Laplacian flows on simplicial complexes",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/hudoba-de-badyn-summers2026/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/hudoba-de-badyn-summers2026"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0608400v3",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Order of current variance and diffusivity in the asymmetric simple exclusion process",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0608400v3/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0608400v3"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-9806163v1",
@@ -11697,6 +12033,16 @@
       "dcterms:title": "Periods of parabolic forms and p-adic Hecke series",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/manin1973-periods/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/manin1973-periods"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/ruedenberg2022-jcp-5-0124417",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Perspective: Atoms and bonds in molecules as synergisms of interactions between electrons and nuclei",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/ruedenberg2022-jcp-5-0124417/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/ruedenberg2022-jcp-5-0124417"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1604.01247v2",
@@ -12239,6 +12585,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-hep-ph-0103325v4"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2304.02527v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Quantum and classical spin network algorithms for $q$-deformed Kogut-Susskind gauge theories",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2304.02527v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2304.02527v2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/inoue-kuniba-terashima2023",
       "@type": [
         "fabio:Work",
@@ -12382,6 +12738,16 @@
       "dcterms:abstract": "The contact graph of an arbitrary ﬁnite packing of unit balls in Euclidean 3-space is the (simple) graph whose vertices correspond to the packing elements and whose two vertices are connected by an edge if the corresponding two packing elements touch each other. One of the most basic questions on contact graphs is to ﬁnd the maximum number of edges that a contact graph of a packing of n unit balls can have. In this paper, improving earlier estimates, we prove that the number of touching pairs in an arbitrary packing of n unit balls in E3 is always less than 6n−0.926n 2 3 . Moreover, as a natural extension of the above problem, we propose to study the maximum number of touching triplets (resp., quadruples) in an arbitrary packing of n unit balls in Euclidean 3-space. In particular, we prove that the number of touching triplets (resp., quadruples) in an arbitrary packing of n unit balls in E3 is at most 25 3 n (resp., 11 4 n).",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1210.5756v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1210.5756v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-th-0003188v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Renormalization in quantum field theory and the Riemann-Hilbert problem II: the $β$-function, diffeomorphisms and the renormalization group",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-hep-th-0003188v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-hep-th-0003188v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1508.01627v4",
@@ -13276,6 +13642,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2007.13108v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-nucl-th-9802014v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Shell corrections for finite depth potentials: Particle continuum effects",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-nucl-th-9802014v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-nucl-th-9802014v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1909.06744v1",
       "@type": [
         "fabio:Work",
@@ -13612,6 +13988,16 @@
       "dcterms:abstract": "A slight modification of the Burau representation of the braid group is shown to be unitary relative to an explicitly defined Hermitian form. This gives a partial answer to the problem of identifying the image of the Burau representation and provides a tool for attacking the question of whether or not the Burau representation is faithful. In [2, problem 14, p. 217], Birman asked for a characterization of the image of the Burau representation /J:5„-GL„_,(Z[M-']) of the braid group Bn. We contribute the following partial answer to Birman's question, where, for M a matrix over Z[t, t~l], M* denotes the conjugate-transpose of M and the conjugate of p(t) in Z[t, i\"1] is defined to bep(r_l). Theorem. There exists a nonsingular (n — 1) X (w — 1) matrix J0 over Z[t, t']] such that for each w in Bn it follows that ß(w)*J0ß(w) — J0. (See §§1 and 2 below for notation.) View Z[t, r'] as a subring of Z[s, s_1] where s2 — t. Over Z[s, s~l], a change-of-basis replaces J0 by a matrix / which is Hermi- tian: J = J*. Thus, in the new basis, the Burau representation is unitary relative to the Hermitian form /. (Below, we actually deal with / first and derive the theorem as stated as a corollary.) Finally, we note that for each of the standard generators a, of Bn, ß(ot) is a unitary reflection. (See §3 for details.) An important open question is whether or not the Burau representation is faithful. This is known for n < 3 [4] (also see [2]). It seems likely that the results presented here will help answer this question for n > 4. In §1 we establish some conventions about matrices and in §2 we describe the Burau representation. In §3 we prove the theorem and justify the remarks following its statement above. Finally, in §4 we offer two conjectures which, taken together, would imply that the Burau representation is faithful. 1. Preliminaries. Let Z denote the ring of (rational) integers, let t be an inde- terminate and let Z[t, /\"'] denote the ring of Laurent polynomials with coefficients",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/squier-burau-unitary-1984/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/squier-burau-unitary-1984"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0910.4463v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Stability of Strutinsky shell correction energy in relativistic mean field theory",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-0910.4463v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0910.4463v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bramson-mountford2002",
@@ -14172,6 +14558,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/ito-terwilliger2007"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/zagier1990-bwr-polylog",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "The Bloch-Wigner-Ramakrishnan polylogarithm function",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/zagier1990-bwr-polylog/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/zagier1990-bwr-polylog"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/conway-sloane1991",
       "@type": [
         "fabio:Work",
@@ -14240,6 +14636,27 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/doty-giaquinto2022-partial-tl"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1509.03112v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "The Relation between the Perturbative QCD Scale $Λ_s$ and Hadronic Masses from Light-Front Holography",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1509.03112v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1509.03112v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/vakil-foag-2023",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "The Rising Sea: Foundations of Algebraic Geometry (public draft, July 31, 2023)",
+      "dcterms:issued": "2023",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/vakil-foag-2023/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/vakil-foag-2023"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/qi-liotta-wyss2020-single-particle-unit",
       "@type": [
         "fabio:Work",
@@ -14248,6 +14665,16 @@
       "dcterms:title": "The single-particle unit for alpha decay",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/qi-liotta-wyss2020-single-particle-unit/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/qi-liotta-wyss2020-single-particle-unit"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1706.03821v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "The strong coupling from a nonperturbative determination of the $Λ$ parameter in three-flavor QCD",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1706.03821v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1706.03821v2"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/tlcat",
@@ -14268,6 +14695,16 @@
       "dcterms:title": "The thermodynamic formalism approach to Selberg's zeta function for PSL(2,Z)",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/mayer1991-selberg/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/mayer1991-selberg"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-physics-0508177v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "The two electron molecular bond revisited: from Bohr orbits to two-center orbitals",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-physics-0508177v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-physics-0508177v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/turaev1988",
@@ -14825,6 +15262,26 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/du-1995-algebra-colloq-2-363"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/nasa-tm-82706",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Universal Binding Energy Relations in Metallic Adhesion",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/nasa-tm-82706/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/nasa-tm-82706"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/nasa-tm-86889",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Universal Binding Energy Relations in Metallic Adhesion",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/nasa-tm-86889/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/nasa-tm-86889"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0506456v1",
       "@type": [
         "fabio:Work",
@@ -15273,6 +15730,16 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0703096",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0703096v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0703096v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1210.6437v4",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Webs and quantum skew Howe duality",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1210.6437v4/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1210.6437v4"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0707.2003v2",

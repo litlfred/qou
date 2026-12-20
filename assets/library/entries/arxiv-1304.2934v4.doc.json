@@ -690,11 +690,11 @@
           "heading": false
         },
         {
-          "term": "naive probabilistic",
+          "term": "random variables",
           "heading": false
         },
         {
-          "term": "random variables",
+          "term": "naive probabilistic",
           "heading": false
         },
         {
@@ -702,11 +702,11 @@
           "heading": false
         },
         {
-          "term": "probabilistic models",
+          "term": "modphi",
           "heading": false
         },
         {
-          "term": "modphi",
+          "term": "probabilistic models",
           "heading": false
         }
       ],
@@ -1944,11 +1944,11 @@
           "heading": false
         },
         {
-          "term": "deviations omega",
+          "term": "frac omega",
           "heading": false
         },
         {
-          "term": "frac omega",
+          "term": "deviations omega",
           "heading": false
         },
         {
@@ -2344,11 +2344,11 @@
           "heading": true
         },
         {
-          "term": "moderate deviation",
+          "term": "random graphs",
           "heading": false
         },
         {
-          "term": "random graphs",
+          "term": "moderate deviation",
           "heading": false
         },
         {
@@ -2940,8 +2940,8 @@
           "heading": false
         },
         {
-          "term": "cumulants",
-          "heading": true
+          "term": "leq ell",
+          "heading": false
         }
       ],
       "extract": "\\label{subsec:boundcumulantchmu} \\subsubsection{The dependency graph for random character values} If $k=|\\mu|$, we are interested in the non-commutative random variables $$\\varSigma_{\\mu,n}=\\sum_{A \\in \\arr(n,k)} \\rho_{\\mu}(A) \\in \\C\\sym(n).$$ Again, to control the cumulants, we shall exhibit a dependency graph for the families of random variables $\\{\\rho_{\\mu}(A)\\}_{A \\in \\arr(n,k)}$. Due to the multiplicative form",
@@ -2980,11 +2980,11 @@
           "heading": false
         },
         {
-          "term": "mod-gaussian convergence",
+          "term": "frac alpha",
           "heading": false
         },
         {
-          "term": "frac alpha",
+          "term": "mod-gaussian convergence",
           "heading": false
         },
         {

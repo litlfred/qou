@@ -15,7 +15,7 @@
   "dcterms:isPartOf": {
     "@id": "../qou-pcit/",
     "dcterms:identifier": "qou-pcit",
-    "dcterms:title": "Epic: formalise in Lean every result proved by citation (provedIn)"
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i8u9--formalise-q-gaussian-obstruction-at-q0-in-lean.md"

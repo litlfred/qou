@@ -994,16 +994,16 @@
           "heading": false
         },
         {
-          "term": "landau",
-          "heading": true
+          "term": "non-uniqueness",
+          "heading": false
         },
         {
           "term": "perturbation theory",
           "heading": false
         },
         {
-          "term": "non-uniqueness",
-          "heading": false
+          "term": "landau",
+          "heading": true
         },
         {
           "term": "frame",
@@ -1450,11 +1450,11 @@
           "heading": false
         },
         {
-          "term": "ηµν",
+          "term": "σµν",
           "heading": false
         },
         {
-          "term": "σµν",
+          "term": "ηµν",
           "heading": false
         },
         {
@@ -1542,11 +1542,11 @@
           "heading": false
         },
         {
-          "term": "constraint",
+          "term": "one-form",
           "heading": false
         },
         {
-          "term": "one-form",
+          "term": "constraint",
           "heading": false
         },
         {
@@ -2033,11 +2033,11 @@
       "heading": true
     },
     {
-      "term": "conformal ﬂuid",
+      "term": "stress ensor",
       "heading": false
     },
     {
-      "term": "stress ensor",
+      "term": "conformal ﬂuid",
       "heading": false
     },
     {

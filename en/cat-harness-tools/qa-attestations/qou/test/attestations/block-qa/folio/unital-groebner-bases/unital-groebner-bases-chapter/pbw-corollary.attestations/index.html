@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-resz3iw3yj","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -171,6 +246,36 @@
       &quot;reviewed_at&quot;: &quot;2026-12-12T01:21:39.707Z&quot;,
       &quot;reviewed_sha&quot;: &quot;cfd388e818a5502679f654aa6a133f461e4ef1b0&quot;,
       &quot;evidence&quot;: &quot;Statement narrowed to a finite basis of at least two elements; matches lie_normalFormBasis_sorted / cor_3_2_2_pbw (LiePBW.lean) and lie_normalForm_iff_sorted. Read-only check; not compiled by reviewer.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;de8651a0ead4&quot;,
+        &quot;ts&quot;: &quot;0d5911c18a94&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fix14-review-rb-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T16:37:57.998052Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b0733af822335162ec7e11ed91a6e64f3789eaaa&quot;,
+      &quot;evidence&quot;: &quot;Conditional reading is wrong for this block: the md now says &#39;The proof given here is conditional on the converse direction of Theorem 8, Conjecture&#39; and prf:pbw says the corollary &#39;is proved conditional on it&#39;, but the block&#39;s lean.ref leitner2005:Leitner2005.Thesis.cor_3_2_2_pbw (alias of GroebnerShirshov.lie_normalFormBasis_sorted, folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov/LiePBW.lean:63, sorry-free per its caveat note) proves the finite-basis statement unconditionally: Jacobi =&gt; Groebner-Shirshov basis (lie_isGrobnerShirshovBasis :35, the composition condition), then the Composition-Diamond lemma =&gt; sorted words are a k-basis of k&lt;G&gt;/J. That is the needed &#39;converse&#39; already proved in the free-algebra setting. So the narrative proof neither explains the Lean nor reflects the block&#39;s actual status. Fix: rewrite pbw-corollary-proof.md to follow the Lean route (overlap compositions x_i x_j x_k resolve by the Jacobi identity; Composition-Diamond lemma, Leitner2005.DistPresentation.compositionDiamond_of_unit_lc / lie_pbw; sorted words &lt;-&gt; basis of S g), delete the &#39;conditional&#39; sentence from pbw-corollary.md, and keep conj:buchberger-converse in uses only as the route the source took (or a one-line remark). Statement itself agrees with the Lean (finite basis, &gt;=2 elements = hne).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ac86ab3d9f18&quot;,
+        &quot;ts&quot;: &quot;0e9f72be5a12&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fix14-review-rc-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T17:18:33.968008Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b&quot;,
+      &quot;evidence&quot;: &quot;pbw-corollary.md:1-13 conditional wording removed; statement (free on a finite basis, &gt;=2 elements) matches Leitner2005.Thesis.cor_3_2_2_pbw = GroebnerShirshov.lie_normalFormBasis_sorted (LiePBW.lean:63, Fintype G, hne gives &gt;=2 basis elements), compiled in overlay, axioms propext/Classical.choice/Quot.sound; NormalFormBasis (UGB/GrobnerShirshov/Quotient.lean:259) is a genuine basis statement, not vacuous. U g = S g step and Nontrivial k are scoped in the .ts status note 2026-12-18. Note (pre-existing): editorial note (b) still calls the freeness hypothesis &#39;proposed, not yet settled&#39; although the statement already assumes it.&quot;
     }
   ],
   &quot;voice-statement-no-interpretation&quot;: [

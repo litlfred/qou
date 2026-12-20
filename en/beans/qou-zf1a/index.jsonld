@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zf1a",
+  "dcterms:title": "Hydrogen Balmer colour: line ratios and absolute H-alpha",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-11T19:20:00Z",
+  "dcterms:modified": "2026-12-19T17:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-zfe1/",
+    "dcterms:identifier": "qou-zfe1",
+    "dcterms:title": "Epic: colours of H, H2O, O/O2 and C from zero-fit spectra"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zf1a--hydrogen-balmer-colour-line-ratios-and-absolute-h-alpha.md"
+  },
+  "dcterms:description": "Predictable now. Ladder E_n proportional to -1/n^2 from prop:rydberg-scale-balance (two stated inputs: degree -2 vs -1 balance and\nthe tau(L^2+M^2+1) coefficient) and prop:rydberg-content-ladder. Observables: wavenumber ratios sigma(H-alpha)/sigma(H-beta) = 20/27 and\nsigma(H-gamma)/sigma(H-alpha) = 189/125 (exact rationals), and lambda_vac(H-alpha) = 36/(5 R_H) with R_inf from Form C alpha\n(Conditional on conj:alpha-em-two-loop-bloch-schwinger) and R_H = R_inf/(1 + m_e/m_p) from the q0 pin. Comparison: NIST ASD\nBalmer lines (vacuum). Expected residual: the alpha^2 fine structure and Lamb shift that QOU has not derived (about 1e-5\nrelative). Pass: ratio residual within the fine-structure envelope, stated before the run. Colour: H-alpha red, H-beta cyan,\nH-gamma and H-delta violet.\n\nPreregistration rule: see milestone qou-zfm0.\n\n## 2026-12-19 closed (thread \"Read algebraic relations off hydrogen isotope spectra\")\nAlready done and on main: PR #13582 merged (commits 1bedfe0116, 4b8c68a735). Result in\ncomputations/benchmarks/RESULT_balmer_zf1a.md: all preregistered tests pass. Hα red, Hβ cyan,\nHγ/Hδ violet; line ratios agree to about 1e-6; absolute λ long by about 9e-6, uniform sign,\nfrom the fine structure and Lamb shift the route leaves out. Follow-on is qou-zf1b\n(Dirac/Sommerfeld levels). Note: PR #14119 now has Bethe-log Lean and probes that bear on zf1b's Lamb leg."
+}

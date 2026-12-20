@@ -410,12 +410,12 @@
           "heading": false
         },
         {
-          "term": "feynman diagrams",
-          "heading": true
-        },
-        {
           "term": "bbb mathbb",
           "heading": false
+        },
+        {
+          "term": "feynman diagrams",
+          "heading": true
         },
         {
           "term": "connection cal",
@@ -514,12 +514,12 @@
           "heading": false
         },
         {
-          "term": "hierarchy",
-          "heading": true
-        },
-        {
           "term": "sum biggl",
           "heading": false
+        },
+        {
+          "term": "hierarchy",
+          "heading": true
         }
       ],
       "extract": "[]{#sec:hierarchy label=\"sec:hierarchy\"} The system of Schrödinger-like equations [\\[almonz\\]](#almonz){reference-type=\"eqref\" reference=\"almonz\"} determines the perturbative $G_{{\\mathbb{C}}}$ invariant $Z^{(\\alpha)} (M;\\hbar,u)$ up to multiplication by an overall function of $\\hbar$, which can be fixed by suitable boundary conditions. In order to see in detail how the perturbative coefficients $S_n^{(\\alpha)}(u)$",
@@ -1230,11 +1230,11 @@
       "heading": false
     },
     {
-      "term": "infty hbar",
+      "term": "frac alpha",
       "heading": false
     },
     {
-      "term": "frac alpha",
+      "term": "infty hbar",
       "heading": false
     },
     {
@@ -1242,8 +1242,8 @@
       "heading": false
     },
     {
-      "term": "perturbative mathbb",
-      "heading": true
+      "term": "hbar right",
+      "heading": false
     }
   ],
   "pageLabels": [

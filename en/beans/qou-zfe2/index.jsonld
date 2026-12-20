@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zfe2",
+  "dcterms:title": "Epic: NIST ASD atomic levels, lines and ionization energies",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-11T19:20:00Z",
+  "dcterms:modified": "2026-12-11T19:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-zfm0/",
+    "dcterms:identifier": "qou-zfm0",
+    "dcterms:title": "Zero-fit molecular and atomic benchmarks (colours first)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zfe2--epic-nist-asd-atomic-levels-lines-and-ionization-energies.md"
+  },
+  "dcterms:description": "Dataset: NIST ASD (SRD 78), CSV export, per-line uncertainties. Observables: level ratios E/E_h, ionization energies IE/E_h,\nintra-species line ratios, ground-state term symbols (exact match count). Predictable now: hydrogen-like gross levels only.\nBlocked: multi-electron level energies (no Slater/Coulomb matrix elements in the Hecke model) and the Phi_1 comparisons\nbehind aufbau/Hund (rem:shell-filling-rule-aufbau-hund says neither is derived).\n\nPreregistration rule (all children): before the first run, commit a preregistration file naming the dimensionless observable, the QOU route and its status (Proved / Conditional / Selected), the dataset and version with record ids, and the pass test (tolerance or sign). Every route that was preregistered is reported; none is chosen by its miss. Measured values live only in comparison scripts and tables, never in Lean or narrative proofs. No fitted parameter beyond CAL-1/2/3."
+}

@@ -1,0 +1,40 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1508.06294v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1508.06294v1#result:",
+    "kind": "result",
+    "status": "none"
+   },
+   {
+    "claim": "arxiv-1508.06294v1#result:",
+    "kind": "result",
+    "status": "none"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Nuclear ground-state masses and deformations: FRDM(2012)",
+  "reference": "moller2015",
+  "authors": [
+   "P. Möller",
+   "A. J. Sierk",
+   "T. Ichikawa",
+   "H. Sagawa"
+  ],
+  "issued": "2015",
+  "url": "https://arxiv.org/abs/1508.06294"
+ }
+}

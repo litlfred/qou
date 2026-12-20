@@ -34,6 +34,7 @@
     "papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split"
   ],
   "leanRef": "qou:QOU.StandardModel.CabibboFlavorBreakingAndExchangeMagneticMoment.cabibbo_flavor_breaking_and_exchange_moment_package",
+  "leanVerified": true,
   "text": "cabibbo-flavor-breaking-and-exchange-moment-proof.md",
   "provenance": "authored"
 }
@@ -69,7 +70,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-cabibbo-flavor-breaking-and-exchange-moment</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:cabibbo-flavor-breaking-and-exchange-moment">en/quantum-observable-universe/#prf:cabibbo-flavor-breaking-and-exchange-moment</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the pre-fibre <code class="language-math math-inline">\mathrm{SU}(3)_F</code> Ademollo--Gatto <code class="language-math math-inline">q</code>-octet Cayley Cabibbo dressing and Siegert--Miyazawa two-body exchange magnetic-current split.</strong> <em>Item 1.</em> Expanding the right-hand side of the sum-of-squares expression in <code class="language-math math-inline">R</code> yields</p>
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>Proof of the pre-fibre <code class="language-math math-inline">\mathrm{SU}(3)_F</code> Ademollo--Gatto <code class="language-math math-inline">q</code>-octet Cayley Cabibbo dressing and Siegert--Miyazawa two-body exchange magnetic-current split.</strong> <em>Item 1.</em> Expanding the right-hand side of the sum-of-squares expression in <code class="language-math math-inline">R</code> yields</p>
 <pre><code class="language-math math-display">(c_u - c_s)^2 + (s_u - \eta s_s)^2 + (1 - \eta^2)s_s^2 = (c_u^2 + s_u^2) + (c_s^2 + s_s^2) - 2(c_u c_s + \eta s_u s_s).</code></pre>
 <p>Substituting the unit-norm hypotheses <code class="language-math math-inline">c_u^2 + s_u^2 = 1</code> and <code class="language-math math-inline">c_s^2 + s_s^2 = 1</code> reduces the right-hand side directly to <code class="language-math math-inline">2 - 2f_+(0) = 2(1 - f_+(0))</code>. Substituting <code class="language-math math-inline">c_u = 1 - \varepsilon^2 b_u</code>, <code class="language-math math-inline">c_s = 1 - \varepsilon^2 b_s</code>, <code class="language-math math-inline">s_u = \varepsilon a_u</code>, and <code class="language-math math-inline">s_s = \varepsilon a_s</code> into <code class="language-math math-inline">1 - (c_u c_s + \eta s_u s_s)</code> expands in <code class="language-math math-inline">R</code> to</p>
 <pre><code class="language-math math-display">1 - \bigl(1 - \varepsilon^2(b_u + b_s) + \varepsilon^4 b_u b_s + \varepsilon^2 \eta a_u a_s\bigr) = \varepsilon^2(b_u + b_s - \eta a_u a_s - \varepsilon^2 b_u b_s),</code></pre>
@@ -84,7 +85,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">2(2h^2) + h(2h + 3h^3) - (h^2 + h^4) - (-h^2) = 6h^2 + 2h^4 = 2h^2(h^2 + 3).</code></pre>
 <p>Finally, adding <code class="language-math math-inline">\mu_p(S, G) = S\cdot 6^{-1} + G\cdot 2^{-1}</code> and <code class="language-math math-inline">\mu_n(S, G) = S\cdot 6^{-1} - G\cdot 2^{-1}</code> (with <code class="language-math math-inline">n^{-1} := \mathrm{Ring.inverse}(n)</code> in <code class="language-math math-inline">R</code>) cancels <code class="language-math math-inline">\pm(G_{\mathrm{ax}} + \kappa e)\cdot 2^{-1}</code> identically, and <code class="language-math math-inline">g_A^{\mathrm{exch}}(G_{\mathrm{ax}}, d) = G_{\mathrm{ax}} d = g_A(d, G_{\mathrm{ax}})</code> by definition.</p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-theorem" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/cabibbo-flavor-breaking-and-exchange-moment-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/cabibbo-flavor-breaking-and-exchange-moment-proof.md</a>.</p>
@@ -95,6 +96,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Proof of the pre-fibre $\mathrm{SU}(3)_F$ Ademollo--Gatto $q$-octet Cayley Cabibbo dressing and Siegert--Miyazawa two-body exchange magnetic-current split</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-cabibbo-flavor-breaking-and-exchange-moment</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/def-hecke-normal-form</li><li>papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition</li><li>papers/quantum-observable-universe/blocks/def-constituent-magnetic-moment</li><li>papers/quantum-observable-universe/blocks/prop-magnetic-axial-joint-closure</li><li>papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.StandardModel.CabibboFlavorBreakingAndExchangeMagneticMoment.cabibbo_flavor_breaking_and_exchange_moment_package</dd>
+<dt>leanVerified</dt><dd>true</dd>
 <dt>text</dt><dd>cabibbo-flavor-breaking-and-exchange-moment-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

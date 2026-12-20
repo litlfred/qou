@@ -682,11 +682,11 @@
           "heading": false
         },
         {
-          "term": "proton kinetic",
+          "term": "xsec",
           "heading": false
         },
         {
-          "term": "xsec",
+          "term": "proton kinetic",
           "heading": false
         },
         {
@@ -698,11 +698,11 @@
           "heading": false
         },
         {
-          "term": "struck nucleon",
+          "term": "mfp approach",
           "heading": false
         },
         {
-          "term": "mfp approach",
+          "term": "struck nucleon",
           "heading": false
         }
       ],

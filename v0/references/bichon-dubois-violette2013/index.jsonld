@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/bichon-dubois-violette2013",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "The quantum group of a preregular multilinear form",
+  "dcterms:creator": [
+    "Bichon, Julien",
+    "Dubois-Violette, Michel"
+  ],
+  "dcterms:issued": "2013",
+  "dcterms:isPartOf": "Letters in Mathematical Physics",
+  "bibo:doi": "10.1007/s11005-012-0603-4",
+  "dcterms:identifier": "https://arxiv.org/abs/1210.5337"
+}

@@ -1564,7 +1564,7 @@
           "heading": false
         },
         {
-          "term": "ﬁeld",
+          "term": "curve",
           "heading": false
         }
       ],
@@ -2487,11 +2487,11 @@
           "heading": true
         },
         {
-          "term": "non abelian",
+          "term": "exact sequence",
           "heading": false
         },
         {
-          "term": "exact sequence",
+          "term": "non abelian",
           "heading": false
         },
         {

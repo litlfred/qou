@@ -22,7 +22,7 @@
   ],
   "label": "prop:vertex-algebra-relations",
   "kind": "proposition",
-  "title": "Observability and skein balance on Hecke generators",
+  "title": "Centre and skein balance on Hecke generators",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
@@ -79,12 +79,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-vertex-algebra-relations</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:vertex-algebra-relations">en/quantum-observable-universe/#prop:vertex-algebra-relations</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition II.7.24</span> <strong>Observability and skein balance on Hecke generators.</strong> <em>Let <code class="language-math math-inline">H_n(R, q)</code> be the Iwahori--Hecke algebra over a commutative ring <code class="language-math math-inline">R</code>, generated as an <code class="language-math math-inline">R</code>-algebra by the units <code class="language-math math-inline">\sigma_1, \ldots, \sigma_{n-1}</code>, which obey the Hecke relation</em></p>
+<p><span class="fa-block-kind">Proposition I.10.21</span> <strong>Centre and skein balance on Hecke generators.</strong> <em>Let <code class="language-math math-inline">H_n(R, q)</code> be the Iwahori--Hecke algebra over a commutative ring <code class="language-math math-inline">R</code>, generated as an <code class="language-math math-inline">R</code>-algebra by the units <code class="language-math math-inline">\sigma_1, \ldots, \sigma_{n-1}</code>, which obey the Hecke relation</em></p>
 <pre><code class="language-math math-display">  \sigma_i^2 = (q - q^{-1})\sigma_i + 1 \qquad (1 \leq i \leq n-1).</code></pre>
-<p><em>Two of the QU/QUO axioms, translated into relations on these generators, hold in <code class="language-math math-inline">H_n(R, q)</code>:</em></p>
+<p><em>Two of the QU/QUO axioms, translated into relations on these generators, hold in <code class="language-math math-inline">H_n(R, q)</code>. Both are facts about the Hecke algebra alone and use no observability axiom:</em></p>
 <ol>
-<li><em>(QUO-2, observability) an element <code class="language-math math-inline">w \in H_n(R, q)</code> is fixed under conjugation by every generator, <code class="language-math math-inline">\sigma_i w \sigma_i^{-1} = w</code> for all <code class="language-math math-inline">i</code>, if and only if <code class="language-math math-inline">w</code> lies in the centre <code class="language-math math-inline">Z(H_n(R, q))</code>;</em></li>
-<li><em>(QUO-3a, skein balance) every <code class="language-math math-inline">R</code>-linear functional <code class="language-math math-inline">\tau\colon H_n(R, q) \to R</code>, in particular the Markov trace <code class="language-math math-inline">\mathrm{tr}_M</code>, satisfies</em></li>
+<li><em>(centraliser of the generators; read as QUO-2) an element <code class="language-math math-inline">w \in H_n(R, q)</code> is fixed under conjugation by every generator, <code class="language-math math-inline">\sigma_i w \sigma_i^{-1} = w</code> for all <code class="language-math math-inline">i</code>, if and only if <code class="language-math math-inline">w</code> lies in the centre <code class="language-math math-inline">Z(H_n(R, q))</code>;</em></li>
+<li><em>(skein balance; read as QUO-3a) every <code class="language-math math-inline">R</code>-linear functional <code class="language-math math-inline">\tau\colon H_n(R, q) \to R</code>, in particular the Markov trace <code class="language-math math-inline">\mathrm{tr}_M</code>, satisfies</em></li>
 </ol>
 <pre><code class="language-math math-display">  \sum_{i=1}^{n-1} \bigl(\tau(\sigma_i) - \tau(\sigma_i^{-1})\bigr) = (n-1)(q - q^{-1})\,\tau(1).</code></pre>
 <p><em>The full list of the QU and QUO axioms as relations on Hecke generators is <a href="../../../../../en/quantum-observable-universe/#rem:vertex-algebra-relations-catalogue">the catalogue</a>, and that the list presents the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-vertex-operator">vertex operator algebra</a> of a QUO is conjectural.</em></p>
@@ -97,7 +97,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:vertex-algebra-relations</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>Observability and skein balance on Hecke generators</dd>
+<dt>title</dt><dd>Centre and skein balance on Hecke generators</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-vertex-algebra-relations</dd>
 <dt>cites</dt><dd><ul><li>references/kassel1995</li><li>references/jones1987</li><li>references/yekutieli2010</li></ul></dd>

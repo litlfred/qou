@@ -47,11 +47,11 @@
           "heading": false
         },
         {
-          "term": "nonperturbative hadronization",
+          "term": "leading hadronization",
           "heading": false
         },
         {
-          "term": "leading hadronization",
+          "term": "nonperturbative hadronization",
           "heading": false
         },
         {
@@ -94,19 +94,11 @@
           "heading": false
         },
         {
-          "term": "dis thrust",
-          "heading": false
-        },
-        {
           "term": "gev",
           "heading": true
         },
         {
-          "term": "hep-ph",
-          "heading": false
-        },
-        {
-          "term": "renormalon subtractions",
+          "term": "dis thrust",
           "heading": false
         },
         {
@@ -114,7 +106,15 @@
           "heading": false
         },
         {
+          "term": "hemi",
+          "heading": false
+        },
+        {
           "term": "kinematic dependence",
+          "heading": false
+        },
+        {
+          "term": "τ1a",
           "heading": false
         }
       ],
@@ -136,11 +136,11 @@
       "heading": true
     },
     {
-      "term": "dis thrust",
+      "term": "jettiness soft",
       "heading": true
     },
     {
-      "term": "jettiness soft",
+      "term": "dis thrust",
       "heading": true
     },
     {

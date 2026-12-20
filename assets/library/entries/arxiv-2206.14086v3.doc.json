@@ -425,12 +425,12 @@
           "heading": false
         },
         {
-          "term": "interacting particle",
-          "heading": false
-        },
-        {
           "term": "dlpp",
           "heading": true
+        },
+        {
+          "term": "interacting particle",
+          "heading": false
         },
         {
           "term": "step initial",

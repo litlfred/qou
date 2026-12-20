@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/moller2016-epjconf-131-03002",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "The limits of the nuclear chart set by fission and alpha decay",
+      "dcterms:creator": [
+        "and, The limits of the nuclear chart set by fission"
+      ],
+      "dcterms:issued": "D:20161129",
+      "dcterms:abstract": "I will review how our picture of heavy-element nuclear structure has evolved through remarkably simple ideas and related models. It is well known that the Bethe-Weizsäcker semi-empirical mass model had an important role in unraveling radioactive decay and element transmutation in the heavy-element region in the 1930s. A remarkable aspect is that this model could immediately after the discovery of ﬁssion be generalized to explain this phenomenon through the consideration of deformation of a charged liquid drop. Bethe and Bacher already raised the possibility that shell structure (by them calculated in terms of a single-particle oscillator potential) could give rise to noticeable deviations between results of the macroscopic mass model and experiment but limited data prevented ﬁrm conclusions. In the 1950s the single-particle models took a realistic form and also included deformation. The possibility of the existence of a relatively stable “island” of superheavy elements was raised already then. But it was not until the work by Strutinsky in the mid 1960s that a quantitative model for the nuclear potential-energy emerged in the form of the macroscopic- microscopic model. Although new elements have been discovered at an almost steady pace since 1940, theory indicates that we are close to the end of this era: repulsive Coulomb effects will set the limit of observable elements to near Z = 120.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/moller2016-epjconf-131-03002/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/moller2016-epjconf-131-03002"
+    }
+  ]
+}

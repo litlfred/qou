@@ -29,7 +29,11 @@
     "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
   ],
   "cites": [
-    "references/greenberg1964"
+    "references/zhang1998",
+    "references/greenberg1964",
+    "references/dubois-violette2007-multilinear",
+    "references/stephenson-zhang1997",
+    "references/artin-tate-vandenbergh1991"
   ],
   "tags": [
     "eightfold",
@@ -39,7 +43,8 @@
   ],
   "defines": [
     "flavoured-quantum-observable-universe",
-    "colour-fundamental"
+    "colour-fundamental",
+    "colour-vacuum-ring"
   ],
   "leanRef": "qou:QOU.FlavouredQuantumObservableUniverse",
   "text": "flavoured-quantum-observable-universe.md",
@@ -77,7 +82,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-flavoured-quantum-observable-universe</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:flavoured-quantum-observable-universe">en/quantum-observable-universe/#def:flavoured-quantum-observable-universe</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition II.5.18</span> <strong>Flavoured quantum observable universe.</strong> <em>A <dfn class="defterm" id="term-flavoured-quantum-observable-universe">flavoured quantum observable universe</dfn> is a
+<p><span class="fa-block-kind">Definition II.8.17</span> <strong>Flavoured quantum observable universe.</strong> <em>A <dfn class="defterm" id="term-flavoured-quantum-observable-universe">flavoured quantum observable universe</dfn> is a
 <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a> together with a second object
 <code class="language-math math-inline">W</code> of its category, the <dfn class="defterm" id="term-colour-fundamental">colour fundamental</dfn>, and the following
 data:</em></p>
@@ -85,7 +90,12 @@ data:</em></p>
 <li><em>an antisymmetrisation <code class="language-math math-inline">\pi_3 \colon W \otimes W \otimes W \twoheadrightarrow \Lambda^3 W</code>,
 an epimorphism;</em></li>
 <li><em>a flavour volume constraint, an isomorphism <code class="language-math math-inline">\varepsilon_3 \colon \Lambda^3 W \cong \mathbf{1}</code>;</em></li>
-<li><em>non-self-duality: <code class="language-math math-inline">\mathrm{Hom}(\mathbf{1}, W \otimes W) = 0</code>.</em></li>
+<li><em>(generator observability, the quadratic case of condition 3(b) for <code class="language-math math-inline">W</code>) for every non-degenerate coform
+<code class="language-math math-inline">\eta_W \colon \mathbf{1} \to W \otimes W</code>, the vacuum algebra <code class="language-math math-inline">R\langle \tau(W)\rangle/(\tau(\eta_W))</code> is Noetherian;</em></li>
+<li><em>(colour vacuum ring, the colour case of condition 3(b)) with <code class="language-math math-inline">w = \tau(\varepsilon_3^{-1}) \in \tau(W)^{\otimes 3}</code> the
+transcribed volume form, the <dfn class="defterm" id="term-colour-vacuum-ring">colour vacuum ring</dfn>
+<code class="language-math math-inline">R\langle \tau(W)\rangle/(\partial_1 w, \dots, \partial_n w)</code>, the derivation-quotient algebra of <code class="language-math math-inline">w</code>
+<span class="cite" data-keys="dubois-violette2007-multilinear">[<a href="../../../../../en/folio-assistant-core/bibliography/references/dubois-violette2007-multilinear/">Dubois-Violette 2007</a>]</span>, is Noetherian and Koszul.</em></li>
 </ol>
 <p><em>Condition (iii) of the definition of a quantum observable universe, <code class="language-math math-inline">\Lambda^2 V \cong \mathbf{1}</code>,
 is kept unchanged for the fundamental <code class="language-math math-inline">V</code>.</em></p>
@@ -100,23 +110,24 @@ they count colour monomials when read on <code class="language-math math-inline"
 </blockquote>
 <p><strong>Why each clause is there.</strong> At the level of a fibre of dimension <code class="language-math math-inline">n</code>, the volume constraint
 <code class="language-math math-inline">\Lambda^3 W \cong \mathbf{1}</code> is consistent only with <code class="language-math math-inline">n = 3</code> under the classical count, as <code class="language-math math-inline">\Lambda^2 V \cong \mathbf{1}</code> is
-with <code class="language-math math-inline">\dim V = 2</code> (for <code class="language-math math-inline">V</code> the rank is carried by <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n46">N46</a>, for <code class="language-math math-inline">W</code> by the datum <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n34">N34</a>); the two constraints cannot hold on one fibre, so <code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code> are different
+with <code class="language-math math-inline">\dim V = 2</code> (for <code class="language-math math-inline">V</code> the rank is carried by the <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">Noetherian vacuum algebra</a> (condition 3(b), former <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n46">N46</a>), for <code class="language-math math-inline">W</code> by clause 4, as explained below); the two constraints cannot hold on one fibre, so <code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code> are different
 objects. The constraint alone is not enough: inside the fibre's own category the spin-<code class="language-math math-inline">1</code>
 object <code class="language-math math-inline">\mathrm{Sym}^2 V</code> is, at <code class="language-math math-inline">q = 1</code>, three-dimensional with <code class="language-math math-inline">\Lambda^3 \cong \mathbf{1}</code>, but it is
-self-dual and yields <code class="language-math math-inline">\mathrm{SO}(3)</code>, not <code class="language-math math-inline">\mathrm{SU}(3)</code>. Clause 3 excludes it, and since
+self-dual and yields <code class="language-math math-inline">\mathrm{SO}(3)</code>, not <code class="language-math math-inline">\mathrm{SU}(3)</code>. Non-self-duality, derived below from clause 3, excludes it, and since
 every <code class="language-math math-inline">\mathrm{SU}(2)</code> irrep is self-dual, it excludes every object of the single-fibre
 category. So the datum asks for
 genuinely new structure, which is the content of the <code class="language-math math-inline">N = 3</code> problem.</p>
-<p><strong>A model of clause 3.</strong> The octonionic colour triple realises clause 3 at the level of linear
+<p><strong>Non-self-duality from clause 3.</strong> Clause 4 fixes <code class="language-math math-inline">\mathrm{rank}_R\,\tau(W) = 3</code>. A non-degenerate coform <code class="language-math math-inline">\eta_W</code> would make <code class="language-math math-inline">R\langle \tau(W)\rangle/(\tau(\eta_W))</code> a cup algebra <code class="language-math math-inline">R\langle x_1, x_2, x_3\rangle/(\sum E_{ij} x_i x_j)</code>, and over every non-zero commutative ring a cup algebra on three or more generators is neither left nor right Noetherian, whatever the coefficients (Lean <code>CupAlgebra.not_isNoetherianRing_of_three_le</code>, <code>CupAlgebra.not_isNoetherianRing_op_of_three_le</code>): an isotropic flag, found over the algebraic closure of a residue field and pulled back, separates an infinite ascending chain of one-sided ideals <span class="cite" data-keys="zhang1998">[<a href="../../../../../en/folio-assistant-core/bibliography/references/zhang1998/">Zhang 1998</a>]</span>. So clause 3 holds only when <code class="language-math math-inline">W</code> carries no non-degenerate coform, and for the simple object <code class="language-math math-inline">W</code> every non-zero morphism <code class="language-math math-inline">\mathbf{1} \to W \otimes W</code> is one: <code class="language-math math-inline">\mathrm{Hom}(\mathbf{1}, W \otimes W) = 0</code>. The spin-one object <code class="language-math math-inline">\mathrm{Sym}^2 V</code> satisfies clauses 1, 2 and 4 and is self-dual, so clause 4 alone does not give non-self-duality; clause 3 excludes it. The same clause read on <code class="language-math math-inline">V</code> is condition 3(b) itself, which holds at rank two, so clause 3 is the one observability condition applied to both generators.</p>
+<p><strong>A model of non-self-duality.</strong> The octonionic colour triple realises non-self-duality at the level of linear
 algebra: the stabilizer <code class="language-math math-inline">\mathfrak{su}(3) \subset \mathrm{Der}(\mathbb{O})</code> of a unit imaginary
 leaves no nonzero bilinear pairing <code class="language-math math-inline">\mathbf{3} \otimes \mathbf{3} \to \mathbf{1}</code> invariant.
 One object <code class="language-math math-inline">W</code> serves both roles: it is read as the colour fundamental and as the carrier of the light flavour weights, and the two readings are not separated. With antisymmetric matter strands, three quarks on <code class="language-math math-inline">W</code> span only <code class="language-math math-inline">\Lambda^3 W</code>, a single state; the decuplet as a colour singlet in <code class="language-math math-inline">\mathrm{Sym}^3 F \otimes \Lambda^3 C</code> <span class="cite" data-keys="greenberg1964">[<a href="../../../../../en/folio-assistant-core/bibliography/references/greenberg1964/">Greenberg 1964</a>]</span> needs a separate flavour triple <code class="language-math math-inline">F</code>, so the multiplet statements here count colour monomials on <code class="language-math math-inline">W</code> and an exact flavour object stays Open. Flavour <code class="language-math math-inline">\mathrm{SU}(3)</code> is approximate.</p>
-<p><strong>Clause 3 from a central phase.</strong> Clause 3 can be traded for a reason. Let <code class="language-math math-inline">z</code> be a
+<p><strong>Non-self-duality from a central phase.</strong> Non-self-duality also follows from a reason of another kind. Let <code class="language-math math-inline">z</code> be a
 monoidal natural automorphism of the identity functor that acts on <code class="language-math math-inline">W</code> by a scalar <code class="language-math math-inline">\omega</code>.
 Naturality on <code class="language-math math-inline">\pi_3</code> followed by <code class="language-math math-inline">\varepsilon_3</code> forces <code class="language-math math-inline">(\omega^3 - 1)\cdot \mathrm{id}_{\mathbf{1}} = 0</code>,
 so the volume form fixes the phase to be a cube root of unity; it is not chosen. On a morphism
 <code class="language-math math-inline">\mathbf{1} \to W \otimes W</code> the same naturality gives <code class="language-math math-inline">f = \omega^2 f</code>, so if <code class="language-math math-inline">1 - \omega^2</code> acts
-without torsion on <code class="language-math math-inline">\mathrm{Hom}(\mathbf{1}, W \otimes W)</code>, clause 3 holds. For the fundamental <code class="language-math math-inline">V</code>
+without torsion on <code class="language-math math-inline">\mathrm{Hom}(\mathbf{1}, W \otimes W)</code>, non-self-duality holds. For the fundamental <code class="language-math math-inline">V</code>
 the degree-2 volume form forces <code class="language-math math-inline">\omega^2 = 1</code>, so a central phase never separates <code class="language-math math-inline">V</code> from its
 dual; degree 3 is the first degree whose volume form admits a separating phase. This is a
 reduction of the datum (the phase is the <code class="language-math math-inline">N</code>-ality of <code class="language-math math-inline">\mathrm{SU}(3)</code>), not a derivation of <code class="language-math math-inline">W</code>:
@@ -161,6 +172,7 @@ antisymmetric one. The fundamental <code class="language-math math-inline">V</co
 <p><strong>The antisymmetric pin and the braiding scalar on <code class="language-math math-inline">W</code>.</strong> The structure now requires the exterior cube to be antisymmetric: the twist acts on <code class="language-math math-inline">W</code> by a scalar <code class="language-math math-inline">t</code>, both adjacent crossings act on <code class="language-math math-inline">\pi_3 \colon W^{\otimes 3} \twoheadrightarrow \Lambda^3 W</code> by one scalar <code class="language-math math-inline">c</code>, and <code class="language-math math-inline">1 - c</code> is regular on <code class="language-math math-inline">\mathrm{End}(\mathbf{1})</code>. That last condition is what excludes the one-dimensional <code class="language-math math-inline">W</code>, whose braiding is the identity. Balancing on <code class="language-math math-inline">\Lambda^3 W \cong \mathbf{1}</code> gives</p>
 <pre><code class="language-math math-display">(c^2 t)^3 = 1 ,</code></pre>
 <p>so the twist fixes the braiding scalar only up to a cube root of unity. That ambiguity is the <code class="language-math math-inline">\mathbb{Z}/3</code> phase above, and no field of the structure chooses the root. The Drinfeld–Jimbo normalisation is the choice <code class="language-math math-inline">c^2 t = 1</code>.</p>
+<p><strong>Rank three from the colour vacuum ring.</strong> Clause 4 fixes <code class="language-math math-inline">\mathrm{rank}_R\,\tau(W) = 3</code> without the classical exterior count. Write <code class="language-math math-inline">n</code> for the rank and <code class="language-math math-inline">a_k</code> for the rank of the degree-<code class="language-math math-inline">k</code> part of the colour vacuum ring, which has <code class="language-math math-inline">n</code> generators and <code class="language-math math-inline">n</code> quadratic relations. Degree <code class="language-math math-inline">k + 2</code> is <code class="language-math math-inline">\tau(W) \otimes A_{k+1}</code> modulo the image of the relations tensored with <code class="language-math math-inline">A_k</code>, so <code class="language-math math-inline">a_{k+2} \ge n\,a_{k+1} - n\,a_k</code>, the count of Golod and Shafarevich. For <code class="language-math math-inline">n \ge 4</code> this forces <code class="language-math math-inline">a_{k+1} \ge 2 a_k</code>, hence <code class="language-math math-inline">a_k \ge 2^k</code>. A connected graded Noetherian algebra has subexponential growth <span class="cite" data-keys="stephenson-zhang1997">[<a href="../../../../../en/folio-assistant-core/bibliography/references/stephenson-zhang1997/">Stephenson and Zhang 1997</a>]</span>, so <code class="language-math math-inline">n \le 3</code>. Koszulity gives the minimal resolution <code class="language-math math-inline">0 \to A \otimes w \to A \otimes R \to A \otimes \tau(W) \to A \to R \to 0</code> of the trivial module <span class="cite" data-keys="dubois-violette2007-multilinear">[<a href="../../../../../en/folio-assistant-core/bibliography/references/dubois-violette2007-multilinear/">Dubois-Violette 2007</a>]</span> <span class="cite" data-keys="artin-tate-vandenbergh1991">[<a href="../../../../../en/folio-assistant-core/bibliography/references/artin-tate-vandenbergh1991/">Artin et al. 1991</a>]</span>, whose Euler characteristic in each degree is the Hilbert series <code class="language-math math-inline">1/((1-t)(1 - (n-1)t + t^2))</code>. At <code class="language-math math-inline">n = 1</code> the ring vanishes in degree two, and at <code class="language-math math-inline">n = 2</code> its ranks run <code class="language-math math-inline">1, 2, 2, 1, 0, 0, 1</code>, so a zero degree is followed by a non-zero one, which is impossible for an algebra generated in degree one; Dubois-Violette makes this observation <span class="cite" data-keys="dubois-violette2007-multilinear">[<a href="../../../../../en/folio-assistant-core/bibliography/references/dubois-violette2007-multilinear/">Dubois-Violette 2007</a>]</span>. So <code class="language-math math-inline">n = 3</code>, and the ranks <code class="language-math math-inline">a_k = \binom{k+2}{2}</code> are those of a polynomial ring in three variables. Conversely, the antisymmetric form <code class="language-math math-inline">\varepsilon</code> on <code class="language-math math-inline">R^3</code> is nondegenerate, cyclic and 3-regular over every commutative ring, and its derivation-quotient algebra is the polynomial ring, which is Noetherian and Koszul, so clause 4 is satisfiable at rank three. The same holds for the <code class="language-math math-inline">q</code>-antisymmetric form <code class="language-math math-inline">w_q = \sum_\sigma (-q)^{\ell(\sigma)} x_{\sigma(1)} x_{\sigma(2)} x_{\sigma(3)}</code> whenever <code class="language-math math-inline">q</code> is a unit: it is nondegenerate, twisted cyclic with twist <code class="language-math math-inline">\mathrm{diag}(q^2, 1, q^{-2})</code>, and 3-regular, and its derivation-quotient algebra is quantum three-space <code class="language-math math-inline">x_j x_k = q\,x_k x_j</code> (<code class="language-math math-inline">j &#x3C; k</code>), an iterated Ore extension with a PBW basis, hence Noetherian and Koszul. Lean: <code>QOU.BraidsAndKnots.ColourVacuumRingGrowth</code> (<code>two_pow_le_of_presentation</code>, <code>cubicHilbert_of_koszul</code>, <code>eq_three_of_koszul</code>, <code>eps3_threeRegular</code>, <code>epsq_threeRegular</code>).</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -172,9 +184,9 @@ antisymmetric one. The fundamental <code class="language-math math-inline">V</co
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Flavoured quantum observable universe</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold</li><li>papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth</li></ul></dd>
-<dt>cites</dt><dd>references/greenberg1964</dd>
+<dt>cites</dt><dd><ul><li>references/zhang1998</li><li>references/greenberg1964</li><li>references/dubois-violette2007-multilinear</li><li>references/stephenson-zhang1997</li><li>references/artin-tate-vandenbergh1991</li></ul></dd>
 <dt>tags</dt><dd><ul><li>eightfold</li><li>flavour</li><li>axiom-datum</li><li>volume-form</li></ul></dd>
-<dt>defines</dt><dd><ul><li>flavoured-quantum-observable-universe</li><li>colour-fundamental</li></ul></dd>
+<dt>defines</dt><dd><ul><li>flavoured-quantum-observable-universe</li><li>colour-fundamental</li><li>colour-vacuum-ring</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.FlavouredQuantumObservableUniverse</dd>
 <dt>text</dt><dd>flavoured-quantum-observable-universe.md</dd>
 <dt>provenance</dt><dd>authored</dd>

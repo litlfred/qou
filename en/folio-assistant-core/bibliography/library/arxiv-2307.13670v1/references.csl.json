@@ -1,0 +1,23 @@
+[
+  {
+    "id": "arxiv-2307.13670v1",
+    "type": "article-journal",
+    "title": "On the asymptotic expansions of various quantum invariants II: the colored Jones polynomial of twist knots at the root of unity e^{2πi/(N+1/M)} and e^{2πi/N}",
+    "author": [
+      {
+        "family": "CHEN",
+        "given": "QINGTAO"
+      },
+      {
+        "family": "ZHU",
+        "given": "SHENGMAO"
+      }
+    ],
+    "issued": {
+      "raw": "D:20230726"
+    },
+    "URL": "https://arxiv.org/abs/2307.13670",
+    "abstract": "This is the second article in a series devoted to the study of the asymptotic expansions of various quantum invariants related to the twist knots. In this article, following the method and results in [3], we present an asymptotic expansion formula for the colored Jones polynomial of twist knot Kp with p ≥6 at the root of unity e 2π√−1 N+ 1 M with M ≥2. Furthermore, by taking the limit M →+∞, we obtain an asymptotic expansion formula for the colored Jones polynomial of twist knots Kp with p ≥6 at the root of unity e 2π√−1 N .",
+    "note": "arXiv:2307.13670"
+  }
+]

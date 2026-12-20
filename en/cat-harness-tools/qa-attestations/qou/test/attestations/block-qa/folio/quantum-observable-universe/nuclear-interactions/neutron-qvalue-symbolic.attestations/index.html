@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-21hppzy8rct","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/neutron-qvalue-symbolic.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -423,6 +498,37 @@
       &quot;reviewed_at&quot;: &quot;2026-12-14T21:12:10.824Z&quot;,
       &quot;reviewed_sha&quot;: &quot;6268a5caae760f18513d93c2093eaf968b78d5c5&quot;,
       &quot;notes&quot;: &quot;PR #14400 (#14394 group C) removed parenthetical Lean names from the comparison paragraphs (neutron-qvalue-symbolic.md:75, :82, :94, :100): DecayFunctionalIsWeightTrace / sectorDecay_isWeightTrace, isWeightTrace_iff_eq_epsIso, epsFlavourV3_eq_neg_h_trace, pivot_conj_lower / bar_lower_eq_raise_coeff, pivot_trace_three, lower_kms, all now in .ts author notes; each still exists (DecayConjectures.lean:127, FlavourDecayIsospinCommutator.lean:122 and :152, PivotVertexCommutation.lean:46, :56, :64, :91). The mathematical claims they backed (C1 a theorem, the isospin-commutator form, the KMS factor q^-2, the pivotal trace [2]_q^3) are stated unchanged, and the conditionality on C2 and C3 is kept. The headline statement and neutron_qvalue_symbolic (lean/QOU/Confinement/neutron_qvalue_symbolic.lean:201) are untouched, so the agreement recorded by reviewer-nuclear-b1 stands.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;10ffdedace33&quot;,
+        &quot;ts&quot;: &quot;8f65c691470d&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-rs1-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T14:40:07.290398Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
+      &quot;evidence&quot;: &quot;Change since last verdict: &#39;convention-D trace&#39; renamed &#39;pivotal quantum trace&#39; in the comparison section (335b8a7db81), no math change. lean/QOU/Confinement/neutron_qvalue_symbolic.lean compiles (EXIT 0); neutron_qvalue_symbolic :202 axioms propext/Classical.choice/Quot.sound. Lean takes exactly the inputs the proof names as conditional (typed-crossing NF(p)=s0(s1-h/2), NF(n)=(s0-h/2)(s1-h), linear trace with tr1=1, tr s_i=z, z(q^2+1)=q^3, decay functional |tr Delta|·E0 with E0·q(q-1)(1-hbar^2)=m_e) and proves Q_beta·2q(q^2+1)(2q-1)=m_e(q+1)(q^4+1) for q&gt;1 over an ordered CommRing - the closed form of proof Step 4 and of the md &#39;Q-value from two inputs&#39; section; Delta and sign of tr Delta (Steps 2-3) are the intermediate lemmas. Proof .md explains each step and names its two conditional inputs. Numerical/CODATA comparison is outside the proof. Note: the italic statement is prose (&#39;derived symbolically&#39;); the formula is given only in the following section, and the md writes the unit as gamma (= bare photon), the proof as 1.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c0fa7a8b16b1&quot;,
+        &quot;ts&quot;: &quot;29d5be297aaf&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:strangler-hub-worker&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T21:52:38.687Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;0644b69d29baeb1c1a5686d98285b8bbd2f720ac&quot;,
+      &quot;evidence&quot;: &quot;The new closed form h(q^4+1)/(2q(q^2+1)) * m_e/(q(q-1)(1-hbar_q^2)) equals the proof&#39;s Step 4 and the lean.ref conclusion |tr(Delta)| E0 * 2q(q^2+1)(2q-1) = m_e (q+1)(q^4+1) of QOU.ParticleInteractions.neutron_qvalue_symbolic (z(q^2+1)=q^3, 2t=1, q&gt;1); the character sentences cite prop:deuteron-binding-dressing-proton-net, proved in NucleonCharacterChannels. Removed Form A text is no longer claimed.&quot;,
+      &quot;notes&quot;: &quot;minor: numerical evaluation and comparison sections are unscored/comparison text outside the formal claim.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

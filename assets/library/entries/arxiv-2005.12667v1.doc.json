@@ -1286,15 +1286,15 @@
           "heading": false
         },
         {
-          "term": "transmon regime",
-          "heading": false
-        },
-        {
           "term": "josephson energy",
           "heading": false
         },
         {
           "term": "transmon qubit",
+          "heading": false
+        },
+        {
+          "term": "transmon regime",
           "heading": false
         },
         {
@@ -1477,12 +1477,12 @@
           "heading": false
         },
         {
-          "term": "spectrum",
-          "heading": true
-        },
-        {
           "term": "ˆhjc",
           "heading": false
+        },
+        {
+          "term": "spectrum",
+          "heading": true
         },
         {
           "term": "energy levels",
@@ -1541,8 +1541,8 @@
           "heading": false
         },
         {
-          "term": "regime",
-          "heading": true
+          "term": "labelled",
+          "heading": false
         }
       ],
       "extract": "On resonance, ∆= 0, the dressed-states Eq. (39) are maximally entangled qubit-resonator states implying that the qubit is, by itself, never in a well-deﬁned state, i.e. the reduced state of the qubit found by tracing over the res- onator is not pure. For quantum information processing, it is therefore more practical to work in the dispersive regime where the qubit-resonator detuning is large with respect to the",
@@ -1585,11 +1585,11 @@
           "heading": false
         },
         {
-          "term": "photon number",
+          "term": "qubit",
           "heading": false
         },
         {
-          "term": "qubit",
+          "term": "photon number",
           "heading": false
         }
       ],
@@ -2348,7 +2348,7 @@
           "heading": false
         },
         {
-          "term": "qubit states",
+          "term": "qubit state",
           "heading": false
         }
       ],
@@ -2443,11 +2443,11 @@
           "heading": false
         },
         {
-          "term": "limited scaling",
+          "term": "high-ﬁdelity",
           "heading": false
         },
         {
-          "term": "high-ﬁdelity",
+          "term": "limited scaling",
           "heading": false
         }
       ],
@@ -2655,11 +2655,11 @@
           "heading": false
         },
         {
-          "term": "strong coupling",
+          "term": "dispersive shifts",
           "heading": false
         },
         {
-          "term": "dispersive shifts",
+          "term": "strong coupling",
           "heading": false
         },
         {
@@ -2699,16 +2699,16 @@
           "heading": false
         },
         {
-          "term": "coupling regime",
-          "heading": true
-        },
-        {
           "term": "qubit frequency",
           "heading": false
         },
         {
           "term": "rabi splitting",
           "heading": false
+        },
+        {
+          "term": "coupling regime",
+          "heading": true
         },
         {
           "term": "probe frequency",
@@ -2747,11 +2747,11 @@
           "heading": false
         },
         {
-          "term": "dispersive interaction",
+          "term": "qubit-state dependent",
           "heading": false
         },
         {
-          "term": "qubit-state dependent",
+          "term": "dispersive interaction",
           "heading": false
         },
         {
@@ -2791,11 +2791,11 @@
           "heading": false
         },
         {
-          "term": "spectroscopy drive",
+          "term": "qubit population",
           "heading": false
         },
         {
-          "term": "qubit population",
+          "term": "spectroscopy drive",
           "heading": false
         },
         {
@@ -3522,11 +3522,11 @@
           "heading": false
         },
         {
-          "term": "cat states",
+          "term": "hofheinz",
           "heading": false
         },
         {
-          "term": "hofheinz",
+          "term": "cat states",
           "heading": false
         },
         {
@@ -3977,12 +3977,12 @@
           "heading": false
         },
         {
-          "term": "coupling",
-          "heading": true
-        },
-        {
           "term": "llc",
           "heading": false
+        },
+        {
+          "term": "coupling",
+          "heading": true
         },
         {
           "term": "capacitance",
@@ -4037,12 +4037,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "perturbation theory",
-          "heading": true
-        },
-        {
           "term": "diﬀerent subspaces",
           "heading": false
+        },
+        {
+          "term": "perturbation theory",
+          "heading": true
         },
         {
           "term": "ˆpµ",

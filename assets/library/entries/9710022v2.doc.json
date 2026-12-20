@@ -841,7 +841,7 @@
           "heading": false
         },
         {
-          "term": "dense",
+          "term": "algebra",
           "heading": false
         }
       ],
@@ -2212,11 +2212,11 @@
           "heading": false
         },
         {
-          "term": "study",
+          "term": "symbols",
           "heading": false
         },
         {
-          "term": "symbols",
+          "term": "study",
           "heading": false
         },
         {
@@ -2302,7 +2302,7 @@
           "heading": false
         },
         {
-          "term": "gat",
+          "term": "q'q",
           "heading": false
         }
       ],
@@ -2489,11 +2489,11 @@
           "heading": false
         },
         {
-          "term": "constraints",
+          "term": "m-n",
           "heading": false
         },
         {
-          "term": "m-n",
+          "term": "constraints",
           "heading": false
         },
         {
@@ -2536,7 +2536,7 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "combinatorial quantization",
           "heading": false
         },
         {
@@ -2544,7 +2544,7 @@
           "heading": false
         },
         {
-          "term": "combinatorial quantization",
+          "term": "phys",
           "heading": false
         },
         {
@@ -2583,11 +2583,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "roussel",
           "heading": false
         },
         {
-          "term": "roussel",
+          "term": "phys",
           "heading": false
         },
         {
@@ -2727,7 +2727,7 @@
       "heading": false
     },
     {
-      "term": "star lie",
+      "term": "let pol",
       "heading": false
     }
   ],

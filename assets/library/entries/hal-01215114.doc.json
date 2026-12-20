@@ -293,11 +293,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "zonal spherical",
+          "term": "zonal polynomials",
           "heading": false
         },
         {
-          "term": "zonal polynomials",
+          "term": "zonal spherical",
           "heading": false
         },
         {
@@ -389,11 +389,11 @@
           "heading": false
         },
         {
-          "term": "deﬁnitions",
+          "term": "aut",
           "heading": false
         },
         {
-          "term": "aut",
+          "term": "deﬁnitions",
           "heading": false
         }
       ],

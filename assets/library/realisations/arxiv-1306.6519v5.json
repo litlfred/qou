@@ -1,0 +1,50 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1306.6519v5",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1306.6519v5#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1"
+   },
+   {
+    "claim": "arxiv-1306.6519v5#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2"
+   },
+   {
+    "claim": "arxiv-1306.6519v5#proposition:3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3"
+   },
+   {
+    "claim": "arxiv-1306.6519v5#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3"
+   },
+   {
+    "claim": "arxiv-1306.6519v5#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4"
+   }
+  ],
+  "tally": {
+   "none": 5
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

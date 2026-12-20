@@ -121,15 +121,15 @@
           "heading": false
         },
         {
-          "term": "infinite jet",
-          "heading": false
-        },
-        {
           "term": "parencites",
           "heading": false
         },
         {
           "term": "differential geometry",
+          "heading": false
+        },
+        {
+          "term": "infinite jet",
           "heading": false
         }
       ],
@@ -225,7 +225,7 @@
           "heading": false
         },
         {
-          "term": "differential jet",
+          "term": "formal smooth",
           "heading": false
         }
       ],

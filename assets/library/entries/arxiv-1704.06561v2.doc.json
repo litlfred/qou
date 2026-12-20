@@ -281,11 +281,11 @@
           "heading": false
         },
         {
-          "term": "qcd simulations",
+          "term": "qed approximation",
           "heading": false
         },
         {
-          "term": "qed approximation",
+          "term": "qcd simulations",
           "heading": false
         },
         {
@@ -877,11 +877,11 @@
           "heading": false
         },
         {
-          "term": "hep-lat",
+          "term": "etm coll",
           "heading": false
         },
         {
-          "term": "etm coll",
+          "term": "hep-lat",
           "heading": false
         },
         {
@@ -927,12 +927,12 @@
       "heading": true
     },
     {
-      "term": "pion mass",
-      "heading": true
-    },
-    {
       "term": "bmd bmu",
       "heading": false
+    },
+    {
+      "term": "pion mass",
+      "heading": true
     },
     {
       "term": "kaon mass",
@@ -943,16 +943,16 @@
       "heading": false
     },
     {
+      "term": "quenched qed",
+      "heading": true
+    },
+    {
       "term": "qcd qed",
       "heading": false
     },
     {
       "term": "syst gev",
       "heading": false
-    },
-    {
-      "term": "quenched qed",
-      "heading": true
     },
     {
       "term": "mass mud",

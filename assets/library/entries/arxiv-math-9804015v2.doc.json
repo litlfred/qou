@@ -409,12 +409,12 @@
           "heading": false
         },
         {
-          "term": "strong morphism",
-          "heading": false
-        },
-        {
           "term": "popa",
           "heading": true
+        },
+        {
+          "term": "strong morphism",
+          "heading": false
         },
         {
           "term": "non-trivial corepresentations",

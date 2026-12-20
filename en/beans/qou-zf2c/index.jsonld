@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zf2c",
+  "dcterms:title": "Noble-gas ionization peaks (ordinal test)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-12-11T19:20:00Z",
+  "dcterms:modified": "2026-12-19T03:41:33Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-zfe2/",
+    "dcterms:identifier": "qou-zfe2",
+    "dcterms:title": "Epic: NIST ASD atomic levels, lines and ionization energies"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zf2c--noble-gas-ionization-peaks-ordinal-test.md"
+  },
+  "dcterms:description": "Partly predictable: rem:noble-gas-ionization-affinity states IE peaks at closed shells. Observable: IE(Z) is a local maximum at\nZ = 2, 10, 18, 36, 54, 86 (sign test, NIST ASD). Needs the qualitative claim turned into a proved statement first.\n\nPreregistration rule: see milestone qou-zfm0.\n\n\n## Result 2026-12-19 (zfm0 drain), bean stays open\nRESULT: computations/benchmarks/RESULT_noble_ie_zf2c.md (branch claude/project-thread-847z3v). O1 local maxima 6/6, O2 period maxima 6/6 (NIST ASD). Control: Zn, Cd, Hg local but not period maxima. Open: the done-when asks for a proved statement; the route is a remark (Selected)."
+}

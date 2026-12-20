@@ -227,12 +227,12 @@
           "heading": false
         },
         {
-          "term": "bosonic generators",
-          "heading": true
-        },
-        {
           "term": "k-j ldots",
           "heading": false
+        },
+        {
+          "term": "bosonic generators",
+          "heading": true
         },
         {
           "term": "tikzpicture draw",
@@ -387,11 +387,11 @@
           "heading": false
         },
         {
-          "term": "unreduced colored",
+          "term": "node bullet",
           "heading": false
         },
         {
-          "term": "node bullet",
+          "term": "unreduced colored",
           "heading": false
         }
       ],
@@ -627,11 +627,11 @@
           "heading": false
         },
         {
-          "term": "arxiv",
+          "term": "link homology",
           "heading": false
         },
         {
-          "term": "link homology",
+          "term": "arxiv",
           "heading": false
         }
       ],
@@ -669,11 +669,11 @@
       "heading": true
     },
     {
-      "term": "colored differentials",
+      "term": "lambda colored",
       "heading": false
     },
     {
-      "term": "lambda colored",
+      "term": "colored differentials",
       "heading": false
     },
     {

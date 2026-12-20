@@ -280,15 +280,15 @@
           "heading": true
         },
         {
-          "term": "optimum value",
-          "heading": false
-        },
-        {
           "term": "trefoil knot",
           "heading": false
         },
         {
           "term": "white circles",
+          "heading": false
+        },
+        {
+          "term": "optimum value",
           "heading": false
         }
       ],
@@ -354,24 +354,24 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "charge solitons",
-      "heading": true
-    },
-    {
       "term": "energy soliton",
       "heading": false
+    },
+    {
+      "term": "charge solitons",
+      "heading": true
     },
     {
       "term": "knot solitons",
       "heading": false
     },
     {
-      "term": "hopf charge",
-      "heading": true
-    },
-    {
       "term": "soliton solutions",
       "heading": false
+    },
+    {
+      "term": "hopf charge",
+      "heading": true
     },
     {
       "term": "energy minima",

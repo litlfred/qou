@@ -798,7 +798,7 @@
           "heading": false
         },
         {
-          "term": "ambiguities",
+          "term": "inner-product",
           "heading": false
         }
       ],
@@ -1421,11 +1421,11 @@
           "heading": false
         },
         {
-          "term": "thermal equilibrium",
+          "term": "anchoring time",
           "heading": false
         },
         {
-          "term": "anchoring time",
+          "term": "thermal equilibrium",
           "heading": false
         },
         {
@@ -1876,11 +1876,11 @@
           "heading": true
         },
         {
-          "term": "thermal photon",
+          "term": "original shock",
           "heading": false
         },
         {
-          "term": "original shock",
+          "term": "thermal photon",
           "heading": false
         },
         {
@@ -1940,11 +1940,11 @@
           "heading": false
         },
         {
-          "term": "alice perturbation",
+          "term": "recurrence time",
           "heading": false
         },
         {
-          "term": "recurrence time",
+          "term": "alice perturbation",
           "heading": false
         }
       ],
@@ -2158,11 +2158,11 @@
           "heading": false
         },
         {
-          "term": "extracted",
+          "term": "thermodynamics",
           "heading": false
         },
         {
-          "term": "thermodynamics",
+          "term": "extracted",
           "heading": false
         },
         {

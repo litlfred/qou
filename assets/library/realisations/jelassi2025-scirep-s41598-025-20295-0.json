@@ -1,0 +1,40 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "jelassi2025-scirep-s41598-025-20295-0",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "jelassi2025-scirep-s41598-025-20295-0#result:",
+    "kind": "result",
+    "status": "none"
+   },
+   {
+    "claim": "jelassi2025-scirep-s41598-025-20295-0#result:",
+    "kind": "result",
+    "status": "none"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Accurate evaluation of molecular potential energy functions through vibrational quantum defect analysis",
+  "reference": "jelassi2025",
+  "authors": [
+   "Haikel Jelassi",
+   "Ridha Horchani",
+   "Amira Zaouak"
+  ],
+  "issued": "2025",
+  "container": "Scientific Reports",
+  "url": "https://doi.org/10.1038/s41598-025-20295-0"
+ }
+}

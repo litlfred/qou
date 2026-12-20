@@ -927,15 +927,15 @@
           "heading": false
         },
         {
+          "term": "sergei gukov",
+          "heading": false
+        },
+        {
           "term": "theory phys",
           "heading": false
         },
         {
-          "term": "modern phys",
-          "heading": false
-        },
-        {
-          "term": "sergei gukov",
+          "term": "rinat kashaev",
           "heading": false
         }
       ],
@@ -992,10 +992,6 @@
       "heading": false
     },
     {
-      "term": "perturbative series",
-      "heading": false
-    },
-    {
       "term": "stokes rays",
       "heading": true
     },
@@ -1009,6 +1005,10 @@
     },
     {
       "term": "stokes matrices",
+      "heading": false
+    },
+    {
+      "term": "perturbative series",
       "heading": false
     },
     {

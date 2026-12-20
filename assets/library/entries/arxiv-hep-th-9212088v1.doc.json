@@ -439,11 +439,11 @@
           "heading": false
         },
         {
-          "term": "theoretical values",
+          "term": "row",
           "heading": false
         },
         {
-          "term": "row",
+          "term": "theoretical values",
           "heading": false
         },
         {
@@ -603,15 +603,15 @@
           "heading": false
         },
         {
-          "term": "rev",
-          "heading": false
-        },
-        {
           "term": "sth",
           "heading": false
         },
         {
           "term": "nowak",
+          "heading": false
+        },
+        {
+          "term": "rev",
           "heading": false
         }
       ],
@@ -665,15 +665,15 @@
       "heading": false
     },
     {
+      "term": "zero modes",
+      "heading": false
+    },
+    {
       "term": "qcd vacuum",
       "heading": false
     },
     {
       "term": "chiral condensate",
-      "heading": false
-    },
-    {
-      "term": "zero modes",
       "heading": false
     }
   ],

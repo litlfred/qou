@@ -386,11 +386,11 @@
           "heading": false
         },
         {
-          "term": "res times",
+          "term": "times mathcal",
           "heading": false
         },
         {
-          "term": "times mathcal",
+          "term": "res times",
           "heading": false
         },
         {
@@ -504,12 +504,12 @@
       "heading": true
     },
     {
-      "term": "equivariant derived",
-      "heading": true
-    },
-    {
       "term": "times mathcal",
       "heading": false
+    },
+    {
+      "term": "equivariant derived",
+      "heading": true
     }
   ],
   "pageLabels": [

@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/dhoker-green-vanhove2015",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "On the modular structure of the genus-one Type II superstring low energy expansion",
+  "dcterms:creator": [
+    "D'Hoker, Eric",
+    "Green, Michael B.",
+    "Vanhove, Pierre"
+  ],
+  "dcterms:issued": "2015-08",
+  "dcterms:isPartOf": "Journal of High Energy Physics",
+  "bibo:volume": "2015",
+  "bibo:issue": "8",
+  "bibo:doi": "10.1007/JHEP08(2015)041",
+  "dcterms:identifier": "https://arxiv.org/abs/1502.06698"
+}

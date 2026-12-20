@@ -857,11 +857,11 @@
           "heading": false
         },
         {
-          "term": "particle systems",
+          "term": "thelocal",
           "heading": false
         },
         {
-          "term": "thelocal",
+          "term": "particle systems",
           "heading": false
         },
         {
@@ -1440,11 +1440,11 @@
           "heading": false
         },
         {
-          "term": "space𝑆and let𝑐",
+          "term": "markov chain",
           "heading": false
         },
         {
-          "term": "markov chain",
+          "term": "space𝑆and let𝑐",
           "heading": false
         },
         {
@@ -1628,11 +1628,11 @@
           "heading": false
         },
         {
-          "term": "interacting particle",
+          "term": "𝑇is continuous",
           "heading": false
         },
         {
-          "term": "𝑇is continuous",
+          "term": "interacting particle",
           "heading": false
         },
         {
@@ -1855,7 +1855,7 @@
           "heading": false
         },
         {
-          "term": "as𝑁",
+          "term": "upp",
           "heading": false
         }
       ],
@@ -2039,11 +2039,11 @@
           "heading": false
         },
         {
-          "term": "sde",
+          "term": "e𝑥",
           "heading": false
         },
         {
-          "term": "e𝑥",
+          "term": "sde",
           "heading": false
         }
       ],
@@ -3184,7 +3184,7 @@
           "heading": false
         },
         {
-          "term": "backward stochastic",
+          "term": "fin",
           "heading": false
         }
       ],
@@ -3591,12 +3591,12 @@
       "heading": true
     },
     {
-      "term": "stochastic interacting",
-      "heading": false
-    },
-    {
       "term": "contact process",
       "heading": true
+    },
+    {
+      "term": "stochastic interacting",
+      "heading": false
     },
     {
       "term": "continuous-time markov",

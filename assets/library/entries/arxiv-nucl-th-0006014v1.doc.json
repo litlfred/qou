@@ -367,7 +367,7 @@
           "heading": false
         },
         {
-          "term": "relativistic effects",
+          "term": "exchange diagrams",
           "heading": false
         }
       ],
@@ -1089,11 +1089,11 @@
           "heading": false
         },
         {
-          "term": "proton mass",
+          "term": "diﬀerences listed",
           "heading": false
         },
         {
-          "term": "coupling constants",
+          "term": "proton mass",
           "heading": false
         }
       ],
@@ -1265,19 +1265,19 @@
           "heading": false
         },
         {
-          "term": "rev",
-          "heading": false
-        },
-        {
           "term": "nucl-th",
           "heading": false
         },
         {
-          "term": "nucl",
+          "term": "rev",
           "heading": false
         },
         {
           "term": "few-body systems",
+          "heading": false
+        },
+        {
+          "term": "nucl",
           "heading": false
         },
         {
@@ -1321,15 +1321,15 @@
           "heading": false
         },
         {
-          "term": "williams",
-          "heading": false
-        },
-        {
           "term": "klarsfeld",
           "heading": false
         },
         {
           "term": "pearce",
+          "heading": false
+        },
+        {
+          "term": "williams",
           "heading": false
         }
       ],
@@ -1401,11 +1401,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "machleidt",
           "heading": false
         },
         {
-          "term": "machleidt",
+          "term": "phys",
           "heading": false
         },
         {
@@ -1453,11 +1453,11 @@
           "heading": false
         },
         {
-          "term": "nucl",
+          "term": "holinde",
           "heading": false
         },
         {
-          "term": "holinde",
+          "term": "nucl",
           "heading": false
         },
         {
@@ -1679,11 +1679,11 @@
           "heading": false
         },
         {
-          "term": "none",
+          "term": "urich",
           "heading": false
         },
         {
-          "term": "urich",
+          "term": "none",
           "heading": false
         }
       ],
@@ -2254,11 +2254,11 @@
       "heading": false
     },
     {
-      "term": "ope potential",
+      "term": "mev available",
       "heading": false
     },
     {
-      "term": "mev available",
+      "term": "ope potential",
       "heading": false
     },
     {

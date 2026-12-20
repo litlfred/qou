@@ -436,19 +436,19 @@
           "heading": false
         },
         {
-          "term": "uller theory",
-          "heading": false
-        },
-        {
           "term": "quantum teichm",
           "heading": false
         },
         {
-          "term": "chern-simons theories",
+          "term": "uller theory",
           "heading": false
         },
         {
           "term": "symbols",
+          "heading": false
+        },
+        {
+          "term": "chern-simons theories",
           "heading": false
         },
         {
@@ -931,7 +931,7 @@
           "heading": false
         },
         {
-          "term": "three-punctured",
+          "term": "dαs",
           "heading": false
         }
       ],
@@ -1338,12 +1338,12 @@
           "heading": true
         },
         {
-          "term": "theories",
-          "heading": true
-        },
-        {
           "term": "superfield",
           "heading": false
+        },
+        {
+          "term": "theories",
+          "heading": true
         },
         {
           "term": "flavor symmetry",
@@ -1700,7 +1700,7 @@
           "heading": false
         },
         {
-          "term": "susy gauge",
+          "term": "teschner",
           "heading": false
         }
       ],

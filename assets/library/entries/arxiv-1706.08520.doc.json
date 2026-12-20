@@ -812,11 +812,11 @@
           "heading": false
         },
         {
-          "term": "lorentz singlets",
+          "term": "derivative equivalence",
           "heading": false
         },
         {
-          "term": "derivative equivalence",
+          "term": "lorentz singlets",
           "heading": false
         },
         {
@@ -876,7 +876,7 @@
           "heading": false
         },
         {
-          "term": "lorentz",
+          "term": "little group",
           "heading": false
         }
       ],
@@ -916,16 +916,16 @@
           "heading": false
         },
         {
-          "term": "massless",
-          "heading": false
+          "term": "non-linear",
+          "heading": true
         },
         {
           "term": "particle module",
           "heading": false
         },
         {
-          "term": "non-linear",
-          "heading": true
+          "term": "appropriate single",
+          "heading": false
         }
       ],
       "extract": "Our approach thus far has been to start with an IR free theory and use the symmetries of theS-matrix—namely, Poincaré symmetry—to build up the operator basis. Are there any other assumptions that we can make within this framework? The hallmark of IR free theories is the absence of long range interactions. If there are massless particles, this means interactions vanish asp→ 0. Suppose we have some massless scalar",
@@ -1152,7 +1152,7 @@
           "heading": false
         },
         {
-          "term": "scaling dim",
+          "term": "spinl",
           "heading": false
         }
       ],
@@ -1508,11 +1508,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "kinematic",
+          "term": "constructing",
           "heading": true
         },
         {
-          "term": "constructing",
+          "term": "kinematic",
           "heading": true
         },
         {
@@ -1656,12 +1656,12 @@
           "heading": false
         },
         {
-          "term": "tree-level",
-          "heading": false
-        },
-        {
           "term": "operators",
           "heading": true
+        },
+        {
+          "term": "tree-level",
+          "heading": false
         },
         {
           "term": "andk",
@@ -2408,7 +2408,7 @@
           "heading": false
         },
         {
-          "term": "gauge ﬁeld",
+          "term": "ofξ",
           "heading": false
         }
       ],
@@ -3112,10 +3112,6 @@
           "heading": false
         },
         {
-          "term": "conformal collider",
-          "heading": false
-        },
-        {
           "term": "conformal correlators",
           "heading": false
         },
@@ -3124,7 +3120,11 @@
           "heading": false
         },
         {
-          "term": "jhep",
+          "term": "conformal collider",
+          "heading": false
+        },
+        {
+          "term": "conformal field",
           "heading": false
         }
       ],

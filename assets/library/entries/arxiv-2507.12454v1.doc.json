@@ -348,10 +348,6 @@
           "heading": false
         },
         {
-          "term": "coulomb",
-          "heading": true
-        },
-        {
           "term": "geometric engineering",
           "heading": false
         },
@@ -362,6 +358,10 @@
         {
           "term": "mathscr otimes",
           "heading": false
+        },
+        {
+          "term": "coulomb",
+          "heading": true
         },
         {
           "term": "coulomb branch",
@@ -573,11 +573,11 @@
       "heading": false
     },
     {
-      "term": "mathrm pure",
+      "term": "mathbb subset",
       "heading": false
     },
     {
-      "term": "mathbb subset",
+      "term": "mathrm pure",
       "heading": false
     },
     {

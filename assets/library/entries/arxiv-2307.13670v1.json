@@ -1,0 +1,680 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-2307.13670v1",
+  "blocks": [
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": ",\nON THE ASYMPTOTIC EXPANSIONS OF VARIOUS QUANTUM\nINVARIANTS II: THE COLORED JONES POLYNOMIAL OF TWIST\nKNOTS AT THE ROOT OF UNITY e\n2π√−1\nN+ 1\nM\nAND e\n2π√−1\nN\nQINGTAO CHEN AND SHENGMAO ZHU\nAbstract. This is the second article in a series devoted to the study of the asymptotic\nexpansions of various quantum invariants related to the twist knots.\nIn this article,\nfollowing the method and results in [3], we present an asymptotic expansion formula for\nthe colored Jones polynomial of twist knot Kp with p ≥6 at the root of unity e\n2π√−1\nN+ 1\nM\nwith M ≥2. Furthermore, by taking the limit M →+∞, we obt",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 2,
+      "pageEnd": 4,
+      "target": "../sections/sec-000-1-introduction.md",
+      "narrative": null,
+      "content": "In the first paper of this series [3], we have gotten an asymptotic expansion formula of\nthe colored Jones polynomial for twist knot at the root of unity e\n2π√−1\nN+ 1\n2 . The motivation\nof that work [3] is to study a version of volume conjecture for colored Jones polynomial\nproposed in [6] which states that for a hyperbolic link L in S3, we have\nlim\nN→∞\n2π\nN log |JN(L; e\n2π√−1\nN+ 1\n2 )| = vol(S3 \\ L).\n(1.1)\nIn the present paper, we first consider the colored Jones polynomial at more general\nroot of unity e\n2π√−1\nN+ 1\nM with M ≥2. We obtain an similar asymptotic expansion formula\nfor the colore",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/rem-sec-000-04",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 2,
+      "pageEnd": 4,
+      "target": "rem-sec-000-04.md",
+      "narrative": null,
+      "content": "We need the condition p ≥6 in the above two theorems since we use the",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/thm-sec-000-01",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 2,
+      "pageEnd": 4,
+      "target": "thm-sec-000-01.md",
+      "narrative": null,
+      "content": "For p ≥6 and M ≥2, the asymptotic expansion of the colored Jones",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/thm-sec-000-02",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 2,
+      "pageEnd": 4,
+      "target": "thm-sec-000-02.md",
+      "narrative": null,
+      "content": "holds for any M ≥2, note that we have the following",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/thm-sec-000-03",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 2,
+      "pageEnd": 4,
+      "target": "thm-sec-000-03.md",
+      "narrative": null,
+      "content": "For p ≥6, the asymptotic expansion of the colored Jones polynomial of",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Colored Jones polynomials of the twist knot Kp",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/sec-001-21-colored-jones-polynomials-of-the-twist-knot-k.md",
+      "narrative": null,
+      "content": "of unity e\n2π√−1\nN+ 1\nM . In Section 4, we prove Proposition 4.4 which expresses the colored Jones\npolynomial of the twist knot JN(Kp; e\n2π√−1\nN+ 1\nM ) as a summation of Fourier coefficients by\nPoisson summation formula. Section 5 is devoted to the study of the asymptotic expansion\nof the colored Jones polynomial JN(Kp; e\n2π√−1\nN+ 1\nM ) of the twist knot Kp by using the results\ndirectly from [3]. In Section 6, we obtain the asymptotic expansion of the colored Jones\npolynomial JN(Kp; e\n2π√−1\nN\n) of the twist knot Kp by taking the limit M →+∞.\nAcknowledgements.\nThe first author would like to tha",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Preliminaries",
+      "pageStart": 4,
+      "pageEnd": 5,
+      "target": "../sections/sec-002-2-preliminaries.md",
+      "narrative": null,
+      "content": "2.1. Colored Jones polynomials of the twist knot Kp. We consider the twist knot\nKp illustrated in Figure 1, where the index 2p represents 2p crossings (half-twists). For\n.\n(2.1)\nFigure 1. Twist knot Kp\nexample, K−1 = 41, K1 = 31, K2 = 52.\nWe will use the following formula for the normalized N-colored Jones polynomial of the\ntwist knot Kp given by K. Habiro and G. Masbaum in [7, 9]\nJN(Kp; q) =\nN−1\nX\nk=0\nk\nX\nl=0\n(−1)lq\nk(k+3)\n4\n+pl(l+1)\n{k}!{2l + 1}\n{k + l + 1}!{k −l}!\nk\nY\ni=1\n({N + i}{N −i}),\n(2.2)\nwhere\n{n} = q\nn\n2 −q−n\n2 ,\nfor a positive integer n.\n(2.3)\nON THE ASYMPTOTIC EXPANSIONS II",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/lem-sec-004-01",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 5,
+      "pageEnd": 6,
+      "target": "lem-sec-004-01.md",
+      "narrative": null,
+      "content": "We have the following identities:",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/lem-sec-004-02",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 5,
+      "pageEnd": 6,
+      "target": "lem-sec-004-02.md",
+      "narrative": null,
+      "content": "(1)For every t with 0 < Ret < 1,",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Dilogarithm and Lobachevsky functions",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/sec-003-22-dilogarithm-and-lobachevsky-functions.md",
+      "narrative": null,
+      "content": "2.2. Dilogarithm and Lobachevsky functions. Let log : C \\ (−∞, 0] →C be the\nstandard logarithm function defined by\nlog z = log |z| +\n√\n−1 arg z\n(2.4)\nwith −π < arg z < π.\nThe dilogarithm function Li2 : C \\ (1, ∞) →C is defined by\nLi2(z) = −\nZ z\n0\nlog(1 −x)\nx\ndx\n(2.5)\nwhere the integral is along any path in C\\(1, ∞) connecting 0 and z, which is holomorphic\nin C \\ [1, ∞) and continuous in C \\ (1, ∞).\nThe dilogarithm function satisfies the following properties\nLi2\n\u00121\nz\n\u0013\n= −Li2(z) −π2\n6 −1\n2(log(−z))2.\n(2.6)\nIn the unit disk {z ∈C||z| < 1}, Li2(z) = P∞\nn=1\nzn\nn2, and on the unit circle\n{z = e2π√−",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Quantum dilogrithm functions",
+      "pageStart": 5,
+      "pageEnd": 6,
+      "target": "../sections/sec-004-23-quantum-dilogrithm-functions.md",
+      "narrative": null,
+      "content": "2, we set\nξN, 1\nM\n= e\n2π√−1\nN+ 1\nM .\nWe introduce the holomorphic function φN, 1\nM\n(t) for {t ∈C|0 < Ret < 1}, by the\nfollowing integral\nφN, 1\nM\n(t) =\nZ +∞\n−∞\ne(2t−1)xdx\n4x sinh x sinh\nx\nN+ 1\nM\n.\n(2.10)\nNoting that this integrand has poles at nπ√−1(n ∈Z), where, to avoid the poles at 0,\nwe choose the following contour of the integral\nγ = (−∞, −1] ∪{z ∈C||z| = 1, Imz ≥0} ∪[1, ∞).\n(2.11)\nLemma 2.1. The function φN, 1\nM\n(t) satisfies\n(ξN, 1\nM\n)n = exp\n \nφN, 1\nM\n \n1\n2\n\u0000N + 1\nM\n\u0001\n!\n−φN, 1\nM\n \n2n + 1\n2\n\u0000N + 1\nM\n\u0001\n!!\n(2.12)\n6\nQINGTAO CHEN AND SHENGMAO ZHU\nfor 0 ≤n ≤N, and\n(ξN, 1\nM\n)n = exp\n \nφN, 1\nM",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prop-sec-005-01",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "[13], Proposition 3.1",
+      "pageStart": 6,
+      "pageEnd": 7,
+      "target": "prop-sec-005-01.md",
+      "narrative": null,
+      "content": "Let A be a non-singular symmetric complex 2×2",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prop-sec-005-03",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 6,
+      "pageEnd": 7,
+      "target": "prop-sec-005-03.md",
+      "narrative": null,
+      "content": "to the case where Ψ(z1, z2) depends on N in such a way that Ψ(z1, z2) is",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Saddle point method",
+      "pageStart": 6,
+      "pageEnd": 7,
+      "target": "../sections/sec-005-24-saddle-point-method.md",
+      "narrative": null,
+      "content": "as shown in [13].\nProposition 2.4 ([13], Proposition 3.1). Let A be a non-singular symmetric complex 2×2\nmatrix, and let Ψ(z1, z2) and r(z1, z2) be holomorphic functions of the forms,\nΨ(z1, z2) = zTAz + r(z1, z2),\n(2.19)\nr(z1, z2) =\nX\ni,j,k\nbijkzizjzk +\nX\ni,j,k,l\ncijklzizjzkzl + · · ·\nON THE ASYMPTOTIC EXPANSIONS II\n7\ndefined in a neighborhood of 0 ∈C. The restriction of the domain\n{(z1, z2) ∈C2|ReΨ(z1, z2) < 0}\n(2.20)\nto a neighborhood of 0 ∈C2 is homotopy equivalent to S1. Let D be an oriented disk\nembeded in C2 such that ∂D is included in the domain (2.20) whose inclusion is homotopic\nto a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/rem-sec-005-02",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "[13], Remark 3.2",
+      "pageStart": 6,
+      "pageEnd": 7,
+      "target": "rem-sec-005-02.md",
+      "narrative": null,
+      "content": "As mentioned in Remark 3.6 of [11], we can extend",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Conventions and Notations",
+      "pageStart": 7,
+      "pageEnd": 8,
+      "target": "../sections/sec-006-25-conventions-and-notations.md",
+      "narrative": null,
+      "content": "and comparing to [3].\nThe roots of unity:\nξN, 1\nM\n= e\n2π√−1\nN+ 1\nM ( so ξN, 1\n2\nis equal to the notation ξN used in [3]);\nξN,0 = e\n2π√−1\nN\n.\nThe Faddeev functions:\nφN, 1\nM\n(t)\nR +∞\n−∞\ne(2t−1)xdx\n4x sinh x sinh\nx\nN+ 1\nM\n( so φN, 1\n2\n(t) is equal to the notation φN(t) used in\n[3]);\nφN,0(t) =\nR +∞\n−∞\ne(2t−1)xdx\n4x sinh x sinh x\nN\n.\nThe Potential functions:\nVN 1\nM\n(p, t, s) is given by formula (3.13) ( so VN, 1\n2\n(p, t, s) is equal to the notation\nVN(p, t, s) used in [3]);\nVN,0(p, t, s) is given by the formula (6.28).\nThe Fourier coefficients:\nˆhN, 1\nM\n(m, n) is given by formula (4.13) ( so ˆhN, 1",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prop-sec-007-01",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 8,
+      "pageEnd": 11,
+      "target": "prop-sec-007-01.md",
+      "narrative": null,
+      "content": "The normalized N-th colored Jones polynomial of the twist Kp at the",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Calculations of the potential function",
+      "pageStart": 8,
+      "pageEnd": 11,
+      "target": "../sections/sec-007-3-calculations-of-the-potential-function.md",
+      "narrative": null,
+      "content": "This section is devoted to the calculations of the potential function for the colored Jones\npolynomial JN(Kp; q) at the root of unity ξN, 1\nM\n= e\n2π√−1\nN+ 1\nM .\nWe introduce the following q-Pochhammer symbol\n(q)n =\nn\nY\ni=1\n(1 −qi).\n(3.1)\nthen we have\n{n}! = (−1)nq\n−n(n+1)\n4\n(q)n.\n(3.2)\nFrom formula (2.2), we obtain\nJN(Kp; q) =\nN−1\nX\nk=0\nk\nX\nl=0\n(−1)k+lqpl(l+1)+ l(l−1)\n2\n−Nk+ k(k+1)\n2\n+k\n(3.3)\n· (1 −q2l+1)\n(1 −qN)\n(q)k(q)N+k\n(q)k+l+1(q)k−l(q)N−k−1\n.\nHence, at the root of unity ξN, 1\nM\n, we have\nJN(Kp; ξN, 1\nM\n) =\nN−1\nX\nk=0\nk\nX\nl=0\n(−1)k+l+1 sin π(2l+1)\nN+ 1\nM\nsin\nπ\nM\nN+ 1\nM\n(3.4)\n· ξ\n(p+ 1\n2 )l",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/lem-sec-008-03",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 13,
+      "target": "lem-sec-008-03.md",
+      "narrative": null,
+      "content": "We have the following identity",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prop-sec-008-02",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 13,
+      "target": "prop-sec-008-02.md",
+      "narrative": null,
+      "content": "For p ≥6 and M ≥2, the normalized N-th colored Jones polynomial",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Poisson summation formula",
+      "pageStart": 11,
+      "pageEnd": 13,
+      "target": "../sections/sec-008-4-poisson-summation-formula.md",
+      "narrative": null,
+      "content": "4. Poisson summation formula\nIn this section, with the help of Poisson summation formula, we write the formula (3.11)\nas a sum of integrals. First, according to formulas (2.2) and (3.11), we have\ngN, 1\nM\n(k, l) = (−1)lq\nk(k+3)\n4\n+pl(l+1){2l + 1}\n{N}\n{k}!{N + k}!\n{k + l + 1}!{k −l}!{N −k −1}!|q=ξN,M.\n(4.1)\nBy Lemmas 2.1, 2.2, 2.3 and formula (2.9), we obtain\nlog |{n}!| = −(N + 1\nM )Λ\n\u0012 n + 1\n2\nN + 1\nM\n\u0013\n+ O(log(N + 1\nM ))\n(4.2)\nfor any integer 0 < n ≤N and at q = ξN, 1\nM\n.\nWe put\nvN, 1\nM\n(t, s) = Λ\n\u0012\nt + s −1 +\n1\n2\nN + 1\nM\n\u0013\n+ Λ\n\u0012\nt −s +\n1\n2\nN + 1\nM\n\u0013\n(4.3)\n−Λ\n\u0012\nt −\n1\nM\nN + 1\nM\n\u0013\n−Λ (t) −Λ\n\u0012\nt",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/rem-sec-008-01",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 13,
+      "target": "rem-sec-008-01.md",
+      "narrative": null,
+      "content": "We can take ε > 0 small enough (such as ε = 0.00001), and set",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/rem-sec-008-04",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 13,
+      "target": "rem-sec-008-04.md",
+      "narrative": null,
+      "content": "Formula (4.18) implies that",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/lem-sec-009-01",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 13,
+      "pageEnd": 17,
+      "target": "lem-sec-009-01.md",
+      "narrative": null,
+      "content": "For any L > 0, in the region",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prop-sec-009-02",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "[3], Proposition 5.3",
+      "pageStart": 13,
+      "pageEnd": 17,
+      "target": "prop-sec-009-02.md",
+      "narrative": null,
+      "content": "The critical point equations (5.12), (5.13) has a",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Asymptotic expansion at the root of unity e2-1N+1M",
+      "pageStart": 13,
+      "pageEnd": 17,
+      "target": "../sections/sec-009-5-asymptotic-expansion-at-the-root-of-unity-e2-1.md",
+      "narrative": null,
+      "content": "2π√−1\nN+ 1\nM\nThe goal of this section is to estimate each Fourier coefficients ˆhN(m, n) appearing in\nProposition 4.4.\n14\nQINGTAO CHEN AND SHENGMAO ZHU\nRecall that\nVN, 1\nM\n(p, t, s)\n(5.1)\n= π\n√\n−1\n\u0012\n(2p + 1)s2 −(2p + 3)s +\n\u0012\n2\nN + 1\nM\n−2\n\u0013\nt −6p + 4 + 12\nM2\n12(N + 1\nM )2\n\u0013\n+\n1\nN + 1\nM\nφN, 1\nM\n\u0012\nt + s +\n1\n2\nN + 1\nM\n−1\n\u0013\n+\n1\nN + 1\nM\nφN, 1\nM\n\u0012\nt −s +\n1\n2\nN + 1\nM\n\u0013\n−\n1\nN + 1\nM\nφN, 1\nM\n(t) −\n1\nN + 1\nM\nφN, 1\nM\n\u0012\nt −\n1\nM\nN + 1\nM\n\u0013\n−\n1\nN + 1\nM\nφN, 1\nM\n\u0012\nt +\n1\nM\nN + 1\nM\n\u0013\n−π√−1\n12\n.\nand\nV (p, t, s; m, n)\n(5.2)\n= π\n√\n−1\n\u0000(2p + 1)s2 −(2p + 3 + 2n)s −(2 + 2m)t\n\u0001\n+\n1\n2π√−1\n\u0012\nLi2(e2π√−1(t+s)) + Li2(e2π√−1(t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/rem-sec-009-03",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 13,
+      "pageEnd": 17,
+      "target": "rem-sec-009-03.md",
+      "narrative": null,
+      "content": ", we only need to verify the assumption of Proposition 2.4 for the function",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/thm-sec-009-04",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 13,
+      "pageEnd": 17,
+      "target": "thm-sec-009-04.md",
+      "narrative": null,
+      "content": "For p ≥6 and M ≥2, the asymptotic expansion of the colored Jones",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/lem-sec-010-01",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 17,
+      "pageEnd": 23,
+      "target": "lem-sec-010-01.md",
+      "narrative": null,
+      "content": "There exists a constant C1 independent of M, such that",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/lem-sec-010-02",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 17,
+      "pageEnd": 23,
+      "target": "lem-sec-010-02.md",
+      "narrative": null,
+      "content": "There exists a constant C2 independent of M, such that",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/lem-sec-010-04",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 17,
+      "pageEnd": 23,
+      "target": "lem-sec-010-04.md",
+      "narrative": null,
+      "content": "The following identity holds",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prop-sec-010-05",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 17,
+      "pageEnd": 23,
+      "target": "prop-sec-010-05.md",
+      "narrative": null,
+      "content": "For p ≥6, the colored Jones polynomial of the twist knot Kp at the",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Asymptotic expansion at the root of unity e2-1N",
+      "pageStart": 17,
+      "pageEnd": 23,
+      "target": "../sections/sec-010-6-asymptotic-expansion-at-the-root-of-unity-e2-1.md",
+      "narrative": null,
+      "content": "2π√−1\nN\nAccording to Proposition 4.4, we can write the colored Jones polynomial JN(Kp; ξN, 1\nM\n)\nof the twist knot Kp at the root of unity ξN, 1\nM\nas the summation of two parts\nJN(Kp; ξN, 1\nM\n) =\nX\n(m,n)∈Z2\nˆhN, 1\nM\n(m, n) + RN, 1\nM\n,\n(6.1)\nwhere\nRN, 1\nM\n=\nX\n(k,l)∈Z2\n(\nk+ 1\n2\nN+ 1\nM\n,\nl+ 1\n2\nN+ 1\nM\n)∈D\\D′\n0\ngN, 1\nM\n(k, l).\n(6.2)\nLemma 6.1. There exists a constant C1 independent of M, such that\n|RN, 1\nM\n| ≤C1eN(ζR(p)−ϵ).\n(6.3)\nfor some sufficiently small ϵ.\nProof. For any (k, l) ∈Z2 with (\nk+ 1\n2\nN+ 1\nM\n,\nl+ 1\n2\nN+ 1\nM\n) ∈D \\ D′\n0, by modifying the proof of Propo-\nsition 4.3 in [3] slightly, we",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/rem-sec-010-03",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 17,
+      "pageEnd": 23,
+      "target": "rem-sec-010-03.md",
+      "narrative": null,
+      "content": "By the above formula (6.22), if we let",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/thm-sec-010-06",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 17,
+      "pageEnd": 23,
+      "target": "thm-sec-010-06.md",
+      "narrative": null,
+      "content": "For p ≥6, the asymptotic expansion of the colored Jones polynomial of",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Related Questions",
+      "pageStart": 23,
+      "pageEnd": 23,
+      "target": "../sections/sec-011-7-related-questions.md",
+      "narrative": null,
+      "content": "In this final section, we give two related questions which deserve to be studied further.\n1. The first natural question is to study the asymptotic expansion formula for the\ncolored Jones polynomial of the double twist knot Kp,s at the different roots of unity.\n2. It is also interesting to study the asymptotic expansion for the Reshetikhin-Turaev\ninvariants of the closed hyperbolic 3-manifolds obtained by p\nq-surgery along the twist knot\nat the root of unity e\n4π√−1\nr\n.\n3. We prove the volume conjecture for twist knot Kp with p ≥6 in this paper. Ohtsuki’s\nwork [11, 12] imply that the volume con",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2307.13670v1/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 23,
+      "pageEnd": 24,
+      "target": "../sections/sec-012-references.md",
+      "narrative": null,
+      "content": "[1] Q. Chen and J. Murakami, Asymptotics of quantum 6j symbols, J. Differential Geom. 123 (1) 1-20,\n1 January 2023. arxiv: 1706.04887.\n[2] Q. Chen and T. Yang, Volume conjectures for the Reshetikhin-Turaev and the Turaev-Viro invariants,\nQuantum Topol. 9 (2018), 419–460.\n[3] Q. Chen and S. Zhu, On the asymptotic expansion of various quantum invariants I: the colored Jones\npolynomial of twist knots at the root of unity e\n2π√−1\nN+ 1\n2 , arXiv:2307.12963.\n[4] Q. Chen and S. Zhu, On the asymptotic expansion of various quantum invariants III: the Reshetikhin-\nTuraev invariants of closed hyperbolic",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

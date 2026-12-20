@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/hosotani-oda-ohnuma-sakamura2008",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Dynamical electroweak symmetry breaking in SO(5)×U(1) gauge-Higgs unification with top and bottom quarks",
+  "dcterms:creator": [
+    "Hosotani, Y.",
+    "Oda, K.",
+    "Ohnuma, T.",
+    "Sakamura, Y."
+  ],
+  "dcterms:issued": "2008",
+  "dcterms:isPartOf": "Physical Review D",
+  "dcterms:identifier": "https://arxiv.org/abs/0806.0480"
+}

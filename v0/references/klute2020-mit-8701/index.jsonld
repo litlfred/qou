@@ -1,0 +1,25 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/klute2020-mit-8701",
+  "@type": [
+    "fabio:Work",
+    "bibo:Document"
+  ],
+  "dcterms:title": "8.701 Introduction to Nuclear and Particle Physics, Fall 2020 (video lectures)",
+  "dcterms:creator": [
+    "Klute, Markus"
+  ],
+  "dcterms:issued": "2020",
+  "dcterms:publisher": "MIT OpenCourseWare, Massachusetts Institute of Technology",
+  "dcterms:identifier": "https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/"
+}

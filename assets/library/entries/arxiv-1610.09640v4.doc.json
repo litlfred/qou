@@ -2970,7 +2970,7 @@
           "heading": false
         },
         {
-          "term": "derived categories",
+          "term": "graded module",
           "heading": false
         }
       ],
@@ -3657,11 +3657,11 @@
           "heading": false
         },
         {
-          "term": "single object",
+          "term": "loc",
           "heading": false
         },
         {
-          "term": "loc",
+          "term": "single object",
           "heading": false
         }
       ],
@@ -4245,11 +4245,11 @@
           "heading": false
         },
         {
-          "term": "left resolutions",
+          "term": "localization functor",
           "heading": false
         },
         {
-          "term": "localization functor",
+          "term": "left resolutions",
           "heading": false
         }
       ],
@@ -5256,11 +5256,11 @@
           "heading": false
         },
         {
-          "term": "backward adjunction",
+          "term": "functor cindu",
           "heading": false
         },
         {
-          "term": "functor cindu",
+          "term": "backward adjunction",
           "heading": false
         }
       ],
@@ -5536,11 +5536,11 @@
           "heading": false
         },
         {
-          "term": "minimal injective",
+          "term": "indecomposable injective",
           "heading": false
         },
         {
-          "term": "indecomposable injective",
+          "term": "minimal injective",
           "heading": false
         },
         {
@@ -6692,11 +6692,11 @@
           "heading": false
         },
         {
-          "term": "quasi-inverse adcm",
+          "term": "isomorphism adcm",
           "heading": false
         },
         {
-          "term": "isomorphism adcm",
+          "term": "quasi-inverse adcm",
           "heading": false
         },
         {

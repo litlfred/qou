@@ -776,20 +776,20 @@
           "heading": false
         },
         {
-          "term": "chromodynamics",
-          "heading": true
-        },
-        {
           "term": "weak force",
           "heading": false
+        },
+        {
+          "term": "chromodynamics",
+          "heading": true
         },
         {
           "term": "strong coupling",
           "heading": false
         },
         {
-          "term": "quark conﬁnement",
-          "heading": false
+          "term": "standard model",
+          "heading": true
         }
       ],
       "extract": "chromodynamics The standard model of particle physics consists of the fundamental particles and the fundamental forces. The particles are quarks on the one hand and leptons on the other hand. The quarks consist of (u)p, (d)own, (s)trange, (c)harm, (b)ottom and (t)op quarks and they interact via gluons. Besides, the leptons consist of electron, muon and tau as well as electron neutrino, muon neutrino and tau",
@@ -1462,7 +1462,7 @@
           "heading": true
         },
         {
-          "term": "eﬀective range",
+          "term": "ﬁnite volume",
           "heading": false
         }
       ],
@@ -1889,11 +1889,11 @@
           "heading": false
         },
         {
-          "term": "lattice predictions",
+          "term": "smearing factor",
           "heading": false
         },
         {
-          "term": "smearing factor",
+          "term": "lattice predictions",
           "heading": false
         },
         {
@@ -1909,7 +1909,7 @@
           "heading": false
         },
         {
-          "term": "regularization scheme",
+          "term": "smeared contact",
           "heading": false
         }
       ],
@@ -1933,11 +1933,11 @@
           "heading": false
         },
         {
-          "term": "eﬀective range",
+          "term": "spacing dependence",
           "heading": false
         },
         {
-          "term": "spacing dependence",
+          "term": "eﬀective range",
           "heading": false
         },
         {
@@ -2071,11 +2071,11 @@
           "heading": false
         },
         {
-          "term": "smearing parameter",
+          "term": "n2lo",
           "heading": false
         },
         {
-          "term": "n2lo",
+          "term": "smearing parameter",
           "heading": false
         },
         {
@@ -2119,7 +2119,7 @@
           "heading": false
         },
         {
-          "term": "phase shift",
+          "term": "phase shifts",
           "heading": false
         },
         {
@@ -2730,15 +2730,15 @@
           "heading": false
         },
         {
-          "term": "bound-state energy",
-          "heading": false
-        },
-        {
           "term": "lattice improvement",
           "heading": false
         },
         {
           "term": "n2lo",
+          "heading": false
+        },
+        {
+          "term": "bound-state energy",
           "heading": false
         }
       ],
@@ -2810,11 +2810,11 @@
           "heading": false
         },
         {
-          "term": "nuclear eﬀective",
+          "term": "ﬁnest lattice",
           "heading": false
         },
         {
-          "term": "ﬁnest lattice",
+          "term": "nuclear eﬀective",
           "heading": false
         },
         {
@@ -3125,15 +3125,15 @@
           "heading": true
         },
         {
-          "term": "hep-lat",
-          "heading": false
-        },
-        {
           "term": "rev",
           "heading": false
         },
         {
-          "term": "arxiv",
+          "term": "hep-lat",
+          "heading": false
+        },
+        {
+          "term": "epelbaum",
           "heading": false
         }
       ],
@@ -3167,12 +3167,12 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "lattice eﬀective",
-      "heading": false
-    },
-    {
       "term": "lattice spacing",
       "heading": true
+    },
+    {
+      "term": "lattice eﬀective",
+      "heading": false
     },
     {
       "term": "lattice n2lo",

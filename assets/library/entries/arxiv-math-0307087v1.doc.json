@@ -1410,11 +1410,11 @@
           "heading": true
         },
         {
-          "term": "chen",
+          "term": "surjection",
           "heading": false
         },
         {
-          "term": "surjection",
+          "term": "chen",
           "heading": false
         }
       ],
@@ -1442,11 +1442,11 @@
           "heading": false
         },
         {
-          "term": "linking graph",
+          "term": "connected modulo",
           "heading": false
         },
         {
-          "term": "connected modulo",
+          "term": "linking graph",
           "heading": false
         },
         {

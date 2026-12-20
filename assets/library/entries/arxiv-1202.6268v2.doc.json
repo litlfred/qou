@@ -1000,11 +1000,11 @@
           "heading": false
         },
         {
-          "term": "tau mathcal",
+          "term": "indep",
           "heading": false
         },
         {
-          "term": "indep",
+          "term": "tau mathcal",
           "heading": false
         },
         {
@@ -1343,6 +1343,10 @@
           "heading": false
         },
         {
+          "term": "indep",
+          "heading": false
+        },
+        {
           "term": "triangulation mathcal",
           "heading": false
         },
@@ -1353,10 +1357,6 @@
         {
           "term": "torsion",
           "heading": true
-        },
-        {
-          "term": "indep",
-          "heading": false
         },
         {
           "term": "triang",
@@ -1915,11 +1915,11 @@
           "heading": false
         },
         {
-          "term": "utor",
+          "term": "partial mathbf",
           "heading": false
         },
         {
-          "term": "partial mathbf",
+          "term": "utor",
           "heading": false
         },
         {

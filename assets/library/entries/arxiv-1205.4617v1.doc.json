@@ -137,11 +137,11 @@
           "heading": false
         },
         {
-          "term": "quantum chromo",
+          "term": "quaternion units",
           "heading": false
         },
         {
-          "term": "quaternion units",
+          "term": "textquoteright field",
           "heading": false
         }
       ],
@@ -185,11 +185,11 @@
           "heading": false
         },
         {
-          "term": "begin spacing",
+          "term": "hermitian matrices",
           "heading": false
         },
         {
-          "term": "hermitian matrices",
+          "term": "begin spacing",
           "heading": false
         }
       ],
@@ -281,11 +281,11 @@
           "heading": false
         },
         {
-          "term": "gauge theories",
+          "term": "grand unified",
           "heading": false
         },
         {
-          "term": "grand unified",
+          "term": "gauge theories",
           "heading": false
         }
       ],
@@ -319,12 +319,12 @@
       "heading": false
     },
     {
-      "term": "gauge symmetry",
-      "heading": true
-    },
-    {
       "term": "quaternion units",
       "heading": false
+    },
+    {
+      "term": "gauge symmetry",
+      "heading": true
     },
     {
       "term": "octonion reformulation",

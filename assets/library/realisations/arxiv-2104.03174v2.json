@@ -1,0 +1,34 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2104.03174v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2104.03174v2#result:",
+    "kind": "result",
+    "status": "none"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Accurate Born-Oppenheimer potentials for excited $\\Sigma^{+}$ states of the hydrogen molecule",
+  "reference": "silkowski2021",
+  "authors": [
+   "Michał Siłkowski",
+   "Magdalena Zientkiewicz",
+   "Krzysztof Pachucki"
+  ],
+  "issued": "2021",
+  "url": "https://arxiv.org/abs/2104.03174"
+ }
+}

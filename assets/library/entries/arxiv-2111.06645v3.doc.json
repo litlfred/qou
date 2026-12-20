@@ -624,6 +624,10 @@
           "heading": false
         },
         {
+          "term": "habiro ring",
+          "heading": false
+        },
+        {
           "term": "divergent series",
           "heading": false
         },
@@ -632,15 +636,11 @@
           "heading": false
         },
         {
-          "term": "habiro ring",
-          "heading": false
-        },
-        {
-          "term": "perturbative series",
-          "heading": false
-        },
-        {
           "term": "refined quantum",
+          "heading": false
+        },
+        {
+          "term": "smoothed optimal",
           "heading": false
         }
       ],
@@ -926,11 +926,11 @@
           "heading": true
         },
         {
-          "term": "qmcb",
+          "term": "phi gamma",
           "heading": false
         },
         {
-          "term": "phi gamma",
+          "term": "qmcb",
           "heading": false
         },
         {
@@ -1645,11 +1645,11 @@
           "heading": false
         },
         {
-          "term": "bloch group",
+          "term": "sec",
           "heading": false
         },
         {
-          "term": "sec",
+          "term": "bloch group",
           "heading": false
         },
         {
@@ -2633,15 +2633,15 @@
           "heading": false
         },
         {
-          "term": "modern phys",
-          "heading": false
-        },
-        {
           "term": "quantum topol",
           "heading": false
         },
         {
-          "term": "theory phys",
+          "term": "simons theory",
+          "heading": false
+        },
+        {
+          "term": "modern phys",
           "heading": false
         },
         {
@@ -2691,12 +2691,12 @@
       "heading": false
     },
     {
-      "term": "power series",
-      "heading": true
-    },
-    {
       "term": "mathbf mathrm",
       "heading": false
+    },
+    {
+      "term": "power series",
+      "heading": true
     },
     {
       "term": "zeta mathbf",
@@ -2715,7 +2715,7 @@
       "heading": false
     },
     {
-      "term": "series alpha",
+      "term": "alpha mathbb",
       "heading": false
     }
   ],

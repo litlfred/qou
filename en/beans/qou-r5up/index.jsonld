@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-r5up",
   "dcterms:title": "MATH anomalies from trap-drain obs-b0: hbar_q misidentifications (brane-tower-q-laplacian-decay: ~(q-q^-1)^-2n wrong object; breit-wheeler: hbar_q = 1.25 MeV unit conflation) + borromean-quark 2-body-pair-as-triple gloss — need author/derivation review",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-15T11:27:01Z",
-  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:modified": "2026-12-20T10:55:43Z",
   "dcterms:isPartOf": {
     "@id": "../qou-mub3/",
     "dcterms:identifier": "qou-mub3",

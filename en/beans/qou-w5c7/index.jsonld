@@ -14,7 +14,8 @@
   "dcterms:modified": "2026-12-09T10:22:17Z",
   "dcterms:isPartOf": {
     "@id": "../qou-spz0/",
-    "dcterms:identifier": "qou-spz0"
+    "dcterms:identifier": "qou-spz0",
+    "dcterms:title": "Spec(Z) Adelic Sewing, q-Difference Galois Strangulation, Finite-Ring CA & Emergent q-Spacetime"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w5c7--wave-5c-row2-coulson-bent-vsepr-and-bcs-alpha-preformation.md"

@@ -203,11 +203,11 @@
           "heading": false
         },
         {
-          "term": "pontryagin homotopy",
+          "term": "thmref below",
           "heading": false
         },
         {
-          "term": "thmref below",
+          "term": "pontryagin homotopy",
           "heading": false
         },
         {
@@ -691,7 +691,7 @@
           "heading": false
         },
         {
-          "term": "lev pontryagin",
+          "term": "jean-baptiste biot",
           "heading": false
         }
       ],
@@ -737,12 +737,12 @@
       "heading": false
     },
     {
-      "term": "pontryagin invariant",
-      "heading": true
-    },
-    {
       "term": "alpha textup",
       "heading": false
+    },
+    {
+      "term": "pontryagin invariant",
+      "heading": true
     },
     {
       "term": "huge hskip",

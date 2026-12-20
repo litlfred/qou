@@ -1,0 +1,120 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "moller2016-epjconf-131-03002",
+  "blocks": [
+    {
+      "id": "library/moller2016-epjconf-131-03002/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-000-1-introduction.md",
+      "narrative": null,
+      "content": "Most insights into and understanding of nuclear properties have historically and are\ncurrently obtained in terms of surprisingly simple models. In systems which depend mainly\non electron behaviour the system properties can be obtained from solving the Schrödinger\nequation with realistic, known Coulomb potentials. The nuclear system with its up to\na few hundred nucleons leads to a many-body Schrödinger equation which cannot be\nsolved, because the potential is based on the much more complicated nuclear forces.\nTherefore other types of models are used. They are often referred to in a condescendin",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/moller2016-epjconf-131-03002/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "Nobel Symposium NS160 – Chemistry and Physics of Heavy and Superheavy Elements\nThe limits of the nuclear chart set by ﬁssion and\nalpha decay\nPeter Möllera\nP. Moller Scientiﬁc Computing and Graphics, Inc., PO Box 1440, Los Alamos, NM 87544, USA\nAbstract. I will review how our picture of heavy-element nuclear structure\nhas evolved through remarkably simple ideas and related models. It is\nwell known that the Bethe-Weizsäcker semi-empirical mass model had an\nimportant role in unraveling radioactive decay and element transmutation\nin the heavy-element region in the 1930s. A remarkable aspect is tha",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/moller2016-epjconf-131-03002/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The liquid-drop model and limits to nuclear stability",
+      "pageStart": 2,
+      "pageEnd": 3,
+      "target": "../sections/sec-001-2-the-liquid-drop-model-and-limits-to-nuclear-st.md",
+      "narrative": null,
+      "content": "The liquid-drop model has its origin in the semi-empirical mass model, usually attributed to\nvon Weizsäcker [1] and Bethe and Bacher [2]. The nuclear mass is\nM(Z, N, shape) = MHZ + MnN −B(N, Z).\n(1)\nThe ﬁrst two terms are obviously giving the mass of all the nucleons and electrons (hydrogen\nmass is the sum of the a proton and an electron mass). The last term is the binding energy and\naccounts for the mass deﬁcit of a nucleus relative to the sum of the masses of the separated\nparticles. In the semi-empirical mass model it is given by\nB(N, Z) = +avA −asA2/3 −aC\nZ2\nA1/3 −aI\n(N −Z)2\nA\n−\u0001(A).\n(2)\nT",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/moller2016-epjconf-131-03002/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Macroscopic-microscopic model and single-particle shell effects and their benchmarks",
+      "pageStart": 3,
+      "pageEnd": 6,
+      "target": "../sections/sec-002-3-macroscopic-microscopic-model-and-single-parti.md",
+      "narrative": null,
+      "content": "effects and their benchmarks\nAlready Bethe and Bacher [2] considered the possibility that microscopic effects might give\nrise to deviations from the semi-empirical mass model. They noted that in an oscillator\npotential there are large gaps in the corresponding single-particle level spectrum and\ninvestigated if there were unusually large deviations between their theory and measured\nmasses at Z = 20, N = 20, namely 40Ca. They found none, but concluded that the masses\nwere not measured sufﬁciently accurately to observe the effect they expected. In Fig. 1 we\ncompare masses calculated in a modern l",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/moller2016-epjconf-131-03002/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Superheavy nuclei",
+      "pageStart": 6,
+      "pageEnd": 8,
+      "target": "../sections/sec-003-4-superheavy-nuclei.md",
+      "narrative": null,
+      "content": "It is unclear who ﬁrst suggested the existence of a region of nuclei stabilized by magic\nnumbers, beyond the region of increasingly unstable nuclei at the end of the nuclear chart.\nGertrud Scharff-Goldhaber mentions the possibility of a stable region centered at Z = 126\nin a rather subdued fashion in Ref. [36] in 1957, so we conclude it was generally discussed\nalready at that time. Later it was concluded that Z = 114 was more likely [37] the next\nmagic proton number. We give in Fig. 4 some examples of how the FRDM(1992) and\nFRLDM(1992) have predicted \u0002-decay properties of some superheavy nucle",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/moller2016-epjconf-131-03002/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-004-references.md",
+      "narrative": null,
+      "content": "[1]\nC.F. von Weizsäcker, Z. Phys. 96, 431 (1935).\n[2]\nH.A. Bethe and R.F. Bacher, Rev. Mod. Phys. 8, 82 (1936).\n[3]\nP. Möller, A.J. Sierk, T. Ichikawa, H. Sagawa, At. Data Nucl. Data Tables 109–110, 1\n(2016).\n[4]\nO. Hahn and F. Strassmann, Naturwiss. 27, 11 (1939).\n[5]\nL. Meitner and O.R. Frisch, Nature 143, 239 (1939).\n[6]\nN. Bohr and J.A. Wheeler, Phys. Rev. 56, 426 (1939).\n[7]\nP. Möller, J.R. Nix, K.-L. Kratz, At. Data Nucl. Data Tables 66, 131 (1997).\n[8]\nP. Möller, S.G. Nilsson, J.R. Nix, Nucl. Phys. A229, 292 (1974).\n[9]\nP. Möller and J.R. Nix, Nucl. Phys. A361, 117 (1981).\n[10]\nP. Mölle",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

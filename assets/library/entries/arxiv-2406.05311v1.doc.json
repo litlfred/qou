@@ -430,11 +430,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "color magenta",
+          "term": "color royalblue",
           "heading": false
         },
         {
-          "term": "color royalblue",
+          "term": "color magenta",
           "heading": false
         },
         {
@@ -1484,11 +1484,11 @@
       "heading": false
     },
     {
-      "term": "magenta rule",
+      "term": "vcentcolon mathbf",
       "heading": false
     },
     {
-      "term": "vcentcolon mathbf",
+      "term": "magenta rule",
       "heading": false
     },
     {

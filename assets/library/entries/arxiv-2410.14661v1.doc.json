@@ -841,15 +841,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "formula-vtheta hat",
-          "heading": false
-        },
-        {
           "term": "nonumber theta",
           "heading": false
         },
         {
           "term": "gamma theta",
+          "heading": false
+        },
+        {
+          "term": "formula-vtheta hat",
           "heading": false
         },
         {
@@ -1009,11 +1009,11 @@
           "heading": false
         },
         {
-          "term": "chen",
+          "term": "figure-eight knot",
           "heading": false
         },
         {
-          "term": "figure-eight knot",
+          "term": "chen",
           "heading": false
         }
       ],

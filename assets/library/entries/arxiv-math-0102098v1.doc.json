@@ -327,12 +327,12 @@
           "heading": false
         },
         {
-          "term": "views",
-          "heading": true
-        },
-        {
           "term": "linear combination",
           "heading": false
+        },
+        {
+          "term": "views",
+          "heading": true
         },
         {
           "term": "centre",
@@ -665,11 +665,11 @@
       "heading": false
     },
     {
-      "term": "skein theory",
+      "term": "skein relation",
       "heading": false
     },
     {
-      "term": "skein relation",
+      "term": "skein theory",
       "heading": false
     },
     {

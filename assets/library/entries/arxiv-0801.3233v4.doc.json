@@ -677,6 +677,10 @@
           "heading": false
         },
         {
+          "term": "ldd",
+          "heading": false
+        },
+        {
           "term": "cosimplicial quantum",
           "heading": false
         },
@@ -690,10 +694,6 @@
         },
         {
           "term": "twisted poisson",
-          "heading": false
-        },
-        {
-          "term": "twisted associative",
           "heading": false
         }
       ],

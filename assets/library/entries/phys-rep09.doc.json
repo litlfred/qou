@@ -1571,11 +1571,11 @@
           "heading": false
         },
         {
-          "term": "mer",
+          "term": "exact solution",
           "heading": false
         },
         {
-          "term": "exact solution",
+          "term": "mer",
           "heading": false
         },
         {
@@ -2533,7 +2533,7 @@
           "heading": false
         },
         {
-          "term": "schrodinger",
+          "term": "forn",
           "heading": false
         }
       ],
@@ -3016,8 +3016,8 @@
           "heading": false
         },
         {
-          "term": "numerical schemes",
-          "heading": false
+          "term": "numerical",
+          "heading": true
         },
         {
           "term": "transition probabilities",
@@ -3304,11 +3304,11 @@
           "heading": false
         },
         {
-          "term": "schemes based",
+          "term": "exponentials appearing",
           "heading": false
         },
         {
-          "term": "exponentials appearing",
+          "term": "schemes based",
           "heading": false
         },
         {
@@ -3543,7 +3543,7 @@
           "heading": false
         },
         {
-          "term": "fourth-order",
+          "term": "differential equation",
           "heading": false
         }
       ],
@@ -4127,7 +4127,7 @@
           "heading": false
         },
         {
-          "term": "polarization state",
+          "term": "differential equation",
           "heading": false
         }
       ],
@@ -4219,11 +4219,11 @@
           "heading": true
         },
         {
-          "term": "drift",
+          "term": "controllability",
           "heading": false
         },
         {
-          "term": "controllability",
+          "term": "drift",
           "heading": false
         },
         {

@@ -108,11 +108,11 @@
           "heading": false
         },
         {
-          "term": "hep-lat",
+          "term": "low-lying",
           "heading": false
         },
         {
-          "term": "low-lying",
+          "term": "hep-lat",
           "heading": false
         }
       ],
@@ -207,11 +207,11 @@
           "heading": false
         },
         {
-          "term": "gauge coupling",
+          "term": "slash",
           "heading": false
         },
         {
-          "term": "slash",
+          "term": "ritz",
           "heading": false
         }
       ],
@@ -335,11 +335,11 @@
           "heading": false
         },
         {
-          "term": "overlap fermions",
+          "term": "deconfinement phase",
           "heading": false
         },
         {
-          "term": "deconfinement phase",
+          "term": "overlap fermions",
           "heading": false
         },
         {

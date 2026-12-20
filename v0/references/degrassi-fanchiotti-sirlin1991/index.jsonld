@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/degrassi-fanchiotti-sirlin1991",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Relations between the on-shell and MS-bar frameworks and the M_W–M_Z interdependence",
+  "dcterms:creator": [
+    "Degrassi, Giuseppe",
+    "Fanchiotti, Sergio",
+    "Sirlin, Alberto"
+  ],
+  "dcterms:issued": "1991",
+  "dcterms:isPartOf": "Nuclear Physics B",
+  "bibo:volume": "351",
+  "bibo:pages": "49-69",
+  "bibo:doi": "10.1016/0550-3213(91)90081-8",
+  "dcterms:identifier": "https://doi.org/10.1016/0550-3213(91)90081-8"
+}

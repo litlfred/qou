@@ -169,11 +169,11 @@
           "heading": false
         },
         {
-          "term": "jet manifold",
+          "term": "sheaf",
           "heading": false
         },
         {
-          "term": "sheaf",
+          "term": "jet manifold",
           "heading": false
         },
         {
@@ -673,15 +673,15 @@
           "heading": false
         },
         {
-          "term": "hadronic press",
-          "heading": false
-        },
-        {
           "term": "world scientiﬁc",
           "heading": false
         },
         {
           "term": "krupka",
+          "heading": false
+        },
+        {
+          "term": "hadronic press",
           "heading": false
         },
         {
@@ -767,19 +767,15 @@
       "heading": false
     },
     {
-      "term": "jet manifolds",
-      "heading": false
-    },
-    {
       "term": "variational sequence",
       "heading": false
     },
     {
-      "term": "variational operator",
+      "term": "jet manifolds",
       "heading": false
     },
     {
-      "term": "ﬁxed jet",
+      "term": "variational operator",
       "heading": false
     },
     {
@@ -788,6 +784,10 @@
     },
     {
       "term": "ﬁber bundle",
+      "heading": false
+    },
+    {
+      "term": "ﬁxed jet",
       "heading": false
     }
   ],

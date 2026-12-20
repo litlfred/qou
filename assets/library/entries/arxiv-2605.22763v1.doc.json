@@ -292,11 +292,11 @@
           "heading": false
         },
         {
-          "term": "pending goals",
+          "term": "sorry lemma",
           "heading": false
         },
         {
-          "term": "sorry lemma",
+          "term": "pending goals",
           "heading": false
         },
         {
@@ -778,7 +778,7 @@
           "heading": false
         },
         {
-          "term": "aps",
+          "term": "thoughts",
           "heading": false
         }
       ],
@@ -1373,11 +1373,11 @@
           "heading": false
         },
         {
-          "term": "heavy vertex",
+          "term": "light vertices",
           "heading": false
         },
         {
-          "term": "light vertices",
+          "term": "heavy vertex",
           "heading": false
         },
         {
@@ -1393,7 +1393,7 @@
           "heading": false
         },
         {
-          "term": "every vertex",
+          "term": "every edge",
           "heading": false
         },
         {

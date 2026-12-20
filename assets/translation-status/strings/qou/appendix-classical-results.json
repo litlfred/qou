@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "appendix-classical-results",
  "hashes": {
-  "ar": "b17232e336c4addd",
-  "es": "55de1cf16018a25f",
-  "fr": "de4850ba6cf7080e",
-  "ru": "530b48b913a82b8d",
-  "zh": "3b787cd011353fa4"
+  "ar": "fb7c0c538d907393",
+  "es": "f5444ceec6b16999",
+  "fr": "7ffc64dccbfdad04",
+  "ru": "46117824cc7bb08a",
+  "zh": "30b111b743d813c5"
  },
  "strings": [
   {
@@ -251,7 +251,6 @@
    "msgid": "Background theorems cited, not restated",
    "hash": "d1c55fa9f6c6220b",
    "sources": [
-    "folio/quantum-observable-universe/appendix-classical-results/appendix-classical-results.ts",
     "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.ts"
    ],
    "locales": {

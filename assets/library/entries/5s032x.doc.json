@@ -548,6 +548,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "x2i x3j",
+          "heading": false
+        },
+        {
           "term": "singling out",
           "heading": false
         },
@@ -570,10 +574,6 @@
         {
           "term": "spacetime",
           "heading": true
-        },
-        {
-          "term": "x3j",
-          "heading": false
         },
         {
           "term": "minkowski space",

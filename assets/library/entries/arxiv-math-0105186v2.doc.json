@@ -640,8 +640,8 @@
           "heading": false
         },
         {
-          "term": "vanishing",
-          "heading": true
+          "term": "symplectic form",
+          "heading": false
         }
       ],
       "extract": "A vanishing theorem Let L be a framed exact Lagrangian sphere in an exact symplectic manifold M. According to Proposition 1.11 one can associate to it a standard ﬁbration (EL, πL) over ¯D(r) for some r > 0. Each ﬁbre EL z , z̸ = 0, contains a dis- tinguished Lagrangian sphere ΣL z , described by Lemma 1.12(i); for z = r, the isomorphism φL : EL r →M takes ΣL r to L. Deﬁne the standard Lagrangian boundary condition",

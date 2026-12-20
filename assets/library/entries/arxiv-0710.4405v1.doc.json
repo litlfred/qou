@@ -176,10 +176,6 @@
           "heading": false
         },
         {
-          "term": "qcd",
-          "heading": true
-        },
-        {
           "term": "resonance fields",
           "heading": false
         },
@@ -188,7 +184,11 @@
           "heading": false
         },
         {
-          "term": "underlying chiral",
+          "term": "qcd",
+          "heading": true
+        },
+        {
+          "term": "cirigliano",
           "heading": false
         }
       ],
@@ -251,11 +251,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "hep-ph",
+          "term": "annals phys",
           "heading": false
         },
         {
-          "term": "annals phys",
+          "term": "hep-ph",
           "heading": false
         },
         {
@@ -275,11 +275,11 @@
           "heading": false
         },
         {
-          "term": "nucl",
+          "term": "rafael",
           "heading": false
         },
         {
-          "term": "rafael",
+          "term": "nucl",
           "heading": false
         }
       ],
@@ -321,11 +321,11 @@
       "heading": false
     },
     {
-      "term": "partonic qcd",
+      "term": "resonance contributions",
       "heading": false
     },
     {
-      "term": "resonance contributions",
+      "term": "partonic qcd",
       "heading": false
     },
     {

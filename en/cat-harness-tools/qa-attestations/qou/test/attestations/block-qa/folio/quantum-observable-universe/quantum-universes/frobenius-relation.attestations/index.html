@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-1dar3k3v5qw","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/frobenius-relation.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -716,6 +791,36 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;Re-read at d8c74f6949d (d8c74f69). .md unchanged. lean.ref resolves to lean/QOU/frobenius_relation.lean. FrobeniusCopairingData carries eps : A -&gt;l R, gamma : A ⊗ A and the snake identity on an R-algebra (CommRing R, Ring A); frobeniusComul := (mu ⊗ id) ∘ assoc^-1 ∘ (- ⊗ gamma). frobenius_relation states (mu ⊗ id) ∘ assoc^-1 ∘ (id ⊗ Delta) = Delta ∘ mu as linear maps A ⊗ A -&gt; A ⊗ A and proves it by TensorProduct.ext&#39; and induction on gamma with mul_assoc. Not a projection, not True. lean-direct exit 0; #print axioms [propext, Quot.sound]. The proof is the narrative proof&#39;s associativity computation verbatim.&quot;,
       &quot;notes&quot;: &quot;Two scope gaps, both disclosed in the docstring and authorNote: (1) Lean is for an R-algebra (C = R-modules), not a Frobenius object in a general monoidal C of a quantum universe; (2) Delta_mu is defined in copairing form, and its identification with the transpose of mu is cited [kock2004, §2.3], not formalised.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;d7a5154e0b71&quot;,
+        &quot;ts&quot;: &quot;e1d4ba914047&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-rs3-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T14:33:01.390765Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
+      &quot;evidence&quot;: &quot;Statement is set in a quantum universe (C, A) - per def:quantum-universe a ring-free balanced braided monoidal category with no linearity - with copairing written as a sum. lean/TwistedFrobeniusHopf/frobenius_relation.lean:61 QOU.frobenius_relation proves it only for an R-algebra A in R-modules (FrobeniusCopairingData over CommRing R, TensorProduct, induction on the copairing). Lean is a specialisation (hidden hypothesis: C = Mod_R, A an R-algebra); narrative proof also uses elements and sums. Fix: state for R-algebras, or formalise in a Mathlib MonoidalCategory (the relation follows from associativity of mu alone). The snake hypothesis is unused by the proof (fine). Content otherwise matches.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;d22f364ecc64&quot;,
+        &quot;ts&quot;: &quot;64ed599e9abc&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fix14-review-rb-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T16:37:29.985479Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b0733af822335162ec7e11ed91a6e64f3789eaaa&quot;,
+      &quot;evidence&quot;: &quot;Re-review at b0733af8223. lean.ref now QOU.frobenius_relation_monoidal (folio/quantum-observable-universe/lean/TwistedFrobeniusHopf/frobenius_relation.lean:57): in any Mathlib MonoidalCategory, A with associative mu (hypothesis hassoc) and any copairing gamma : 1 -&gt; A⊗A, Delta = rho^-1 ≫ A◁gamma ≫ alpha^-1 ≫ mu▷A satisfies (A◁Delta) ≫ alpha^-1 ≫ mu▷A = mu ≫ Delta. This is the md statement (Delta written with alpha^-1, rho^-1; quantum-universe C is monoidal; no ring needed), resolving the rs3 fail (Lean was R-algebra only). Narrative proof gives the categorical argument (unitor/associator naturality, interchange, associativity, coherence) matching the rw chain + &#39;monoidal&#39; tactic, plus the R-algebra computation = QOU.frobenius_relation. Compiled exit 0; axioms propext/Classical.choice/Quot.sound; no sorry. &#39;dual to mu&#39; / &#39;Frobenius algebra&#39; sentences are cited (kock2004), not claimed formal.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

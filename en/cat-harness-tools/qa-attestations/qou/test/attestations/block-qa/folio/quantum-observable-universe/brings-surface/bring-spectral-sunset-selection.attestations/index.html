@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-o7ejc5yyhg","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/bring-spectral-sunset-selection.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -160,6 +235,40 @@
       &quot;reviewed_at&quot;: &quot;2026-12-11T15:38:47.671Z&quot;,
       &quot;reviewed_sha&quot;: &quot;6c67db3ea0d6beb4392fcf5277155c1d2d74570b&quot;,
       &quot;evidence&quot;: &quot;md now states (S) as a hypothesis (md:9); Lean Core/BringSpectralSunsetStatement.lean spectral_sunset_statement takes it as TypedCut.selection, proves allowed-only sum, typed regrouping, forbidden partials zero, counts 572/200/343, 0&lt;=N&lt;=2, N([2,1^3]^3)=0. Proof explains both parts; Schur justification in rem:bring-sunset-selection-schur (bean qou-kmno exists). Axioms standard.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79a5ce61d1a8&quot;,
+        &quot;ts&quot;: &quot;9b48102a04f1&quot;,
+        &quot;lean&quot;: &quot;18e35409b8d8&quot;,
+        &quot;lean_statement&quot;: &quot;95e1d9a2504f&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fill-lean-review-R4-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T21:10:21.302Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d8d03ce41e70047a6de14f3329be308b7d23168c&quot;,
+      &quot;evidence&quot;: &quot;Reviewer R4 edited this block (re-review needed). Lean QOU/Core/BringSunsetSchur.lean spectral_sunset_statement_of_schur compiles (rebased onto main 08e06d962), axioms standard; (S) is now derived (bring_selection from SchurTypedDatum.selection: Schur averaging with |G| unit, isotypic pullback, parity with 2 unit), not a field. But the datum still carries the field no_invariants (N = 0 =&gt; no nonzero invariants in rho_a(x)rho_b(x)rho_c), which the statement .md did not state as a hypothesis and the proof stated only as a cited fact. Fix: statement now assumes it (character formula over C, serre1977, assumed for the coefficient ring); proof says only that direction is used and that Lean takes it as an assumption. Invariance of the integral stays a stated hypothesis. Counts/regrouping match. rem:bring-sunset-selection-schur verified retired to fsh-guts (cat/cat-harness/fsh-guts: fsh-guts/retired-blocks/brings-surface/, RETIRED.md rows), no dangling references; its content is in the proof.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79a5ce61d1a8&quot;,
+        &quot;ts&quot;: &quot;9b48102a04f1&quot;,
+        &quot;lean&quot;: &quot;18e35409b8d8&quot;,
+        &quot;lean_statement&quot;: &quot;95e1d9a2504f&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fill-lean-review-R6-2026-12-11&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-11T22:00:07.665Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;31ad18c23e9acf0d0f4955b6ff1d53e4c1ea1cdf&quot;,
+      &quot;evidence&quot;: &quot;QOU/Core/BringSunsetSchur.lean:58 spectral_sunset_statement_of_schur over SchurTypedDatum (MathlibExt/InvariantTrilinearSchur.lean:156): every structure field is now a stated hypothesis: S5 and reflection invariance of the triple integral (invariant, refl_invariant), modes in isotypic pieces and reflection eigenvectors (mem_isotypic, refl_eigen, in the Let), 120 and 2 units (card_unit, two_unit; the ring paragraph), and R4&#39;s added no-invariants hypothesis (no_invariants :179) with the character formula cited serre1977 and marked assumed; proof&#39;s selection-rule paragraph names it and explains the averaging Schur and parity steps the Lean uses (selection :193); counts 572/200/343/0&lt;=N&lt;=2/N([2,1^3]^3)=0 match. Compiled (InvariantTrilinearSchur in private overlay), axioms propext/Classical.choice/Quot.sound&quot;
     }
   ],
   &quot;proof-substantive&quot;: [

@@ -1,0 +1,39 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "nasa-tm-86889",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "nasa-tm-86889#result:",
+    "kind": "result",
+    "status": "none"
+   },
+   {
+    "claim": "nasa-tm-86889#result:",
+    "kind": "result",
+    "status": "none"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Universal Binding Energy Relations in Metallic Adhesion",
+  "reference": "ferrante1984tm",
+  "authors": [
+   "J. Ferrante",
+   "J. R. Smith",
+   "J. H. Rose"
+  ],
+  "issued": "1984",
+  "url": "https://ntrs.nasa.gov/citations/19850003824"
+ }
+}

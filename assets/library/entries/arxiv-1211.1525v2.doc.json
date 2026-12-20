@@ -872,11 +872,11 @@
           "heading": false
         },
         {
-          "term": "upper-bounded",
+          "term": "sif",
           "heading": false
         },
         {
-          "term": "right-hand side",
+          "term": "upper-bounded",
           "heading": false
         }
       ],

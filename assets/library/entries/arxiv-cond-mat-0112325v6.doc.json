@@ -291,11 +291,11 @@
           "heading": false
         },
         {
-          "term": "ddot dfrac",
+          "term": "dfrac big",
           "heading": false
         },
         {
-          "term": "dfrac big",
+          "term": "ddot dfrac",
           "heading": false
         },
         {
@@ -393,15 +393,15 @@
       "heading": false
     },
     {
-      "term": "two-gap superconductor",
-      "heading": true
-    },
-    {
       "term": "dfrac rho",
       "heading": false
     },
     {
       "term": "non-abelian vortex",
+      "heading": true
+    },
+    {
+      "term": "two-gap superconductor",
       "heading": true
     },
     {

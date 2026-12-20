@@ -241,7 +241,7 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "phd",
           "heading": false
         }
       ],
@@ -268,19 +268,19 @@
           "heading": false
         },
         {
-          "term": "phys",
-          "heading": false
-        },
-        {
           "term": "damgaard",
           "heading": false
         },
         {
-          "term": "nucl",
+          "term": "phys",
           "heading": false
         },
         {
           "term": "nagao",
+          "heading": false
+        },
+        {
+          "term": "nucl",
           "heading": false
         },
         {
@@ -292,7 +292,7 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "forrester",
           "heading": false
         }
       ],

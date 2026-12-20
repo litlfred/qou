@@ -821,6 +821,10 @@
           "heading": false
         },
         {
+          "term": "centre optical",
+          "heading": false
+        },
+        {
           "term": "infrared zpls",
           "heading": false
         },
@@ -829,19 +833,15 @@
           "heading": false
         },
         {
-          "term": "centre optical",
-          "heading": false
-        },
-        {
           "term": "infrared band",
           "heading": false
         },
         {
-          "term": "intermediate singlet",
+          "term": "optical dynamics",
           "heading": false
         },
         {
-          "term": "optical dynamics",
+          "term": "intermediate singlet",
           "heading": false
         },
         {
@@ -873,6 +873,10 @@
           "heading": true
         },
         {
+          "term": "kohn-sham orbitals",
+          "heading": false
+        },
+        {
           "term": "von barth",
           "heading": false
         },
@@ -881,19 +885,15 @@
           "heading": false
         },
         {
-          "term": "dft",
-          "heading": false
-        },
-        {
           "term": "centre electronic",
           "heading": false
         },
         {
-          "term": "barth procedure",
+          "term": "dft",
           "heading": false
         },
         {
-          "term": "slater determinants",
+          "term": "barth procedure",
           "heading": false
         }
       ],
@@ -1184,7 +1184,7 @@
           "heading": false
         },
         {
-          "term": "infrared",
+          "term": "impressions",
           "heading": false
         }
       ],
@@ -1300,12 +1300,12 @@
           "heading": false
         },
         {
-          "term": "radiative transitions",
-          "heading": false
-        },
-        {
           "term": "optical",
           "heading": true
+        },
+        {
+          "term": "radiative transitions",
+          "heading": false
         },
         {
           "term": "non-radiative decay",
@@ -1500,15 +1500,15 @@
       "heading": true
     },
     {
-      "term": "optical spin",
-      "heading": true
-    },
-    {
       "term": "state optical",
       "heading": true
     },
     {
       "term": "optical transitions",
+      "heading": true
+    },
+    {
+      "term": "optical spin",
       "heading": true
     },
     {

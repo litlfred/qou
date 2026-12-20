@@ -339,7 +339,7 @@
           "heading": false
         },
         {
-          "term": "london",
+          "term": "berlin",
           "heading": false
         }
       ],
@@ -724,11 +724,11 @@
           "heading": true
         },
         {
-          "term": "crucial isomorphism",
+          "term": "mathcal",
           "heading": false
         },
         {
-          "term": "mathcal",
+          "term": "crucial isomorphism",
           "heading": false
         }
       ],

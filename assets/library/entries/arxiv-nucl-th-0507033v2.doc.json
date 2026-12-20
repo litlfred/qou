@@ -600,11 +600,11 @@
           "heading": false
         },
         {
-          "term": "heavy nuclei",
+          "term": "color online",
           "heading": false
         },
         {
-          "term": "color online",
+          "term": "heavy nuclei",
           "heading": false
         }
       ],
@@ -732,11 +732,11 @@
           "heading": false
         },
         {
-          "term": "density range",
+          "term": "alpha particles",
           "heading": false
         },
         {
-          "term": "alpha particles",
+          "term": "density range",
           "heading": false
         },
         {
@@ -824,14 +824,6 @@
           "heading": false
         },
         {
-          "term": "nucl",
-          "heading": false
-        },
-        {
-          "term": "astrophys",
-          "heading": false
-        },
-        {
           "term": "karataglidis",
           "heading": false
         },
@@ -840,7 +832,15 @@
           "heading": false
         },
         {
+          "term": "nucl",
+          "heading": false
+        },
+        {
           "term": "phase shifts",
+          "heading": false
+        },
+        {
+          "term": "astrophys",
           "heading": false
         },
         {

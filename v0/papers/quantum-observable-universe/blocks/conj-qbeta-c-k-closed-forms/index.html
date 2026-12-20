@@ -24,7 +24,8 @@
   "kind": "conjecture",
   "title": "Closed-form conjectures for $c_4, c_5, c_6, c_7$ in the $\\mathfrak{Q}_\\beta$ precision ladder ($z = \\sqrt{q}/(q+1)$ frame)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-per-block-hopf-jones-absorption-pattern"
+    "papers/quantum-observable-universe/blocks/rem-per-block-hopf-jones-absorption-pattern",
+    "papers/quantum-observable-universe/blocks/def-qbeta-d-frame-ck-ladder"
   ],
   "cites": [
     "references/khovanov2000",
@@ -79,15 +80,16 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-qbeta-c-k-closed-forms</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:qbeta-c-k-closed-forms">en/quantum-observable-universe/#conj:qbeta-c-k-closed-forms</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture II.6.91</span> <strong>Closed-form conjectures for <code class="language-math math-inline">c_4, c_5, c_6, c_7</code> in the <code class="language-math math-inline">\mathfrak{Q}_\beta</code> precision ladder (<code class="language-math math-inline">z = \sqrt{q}/(q+1)</code> frame).</strong> <strong>Closed-form conjectures for the <code class="language-math math-inline">\mathfrak{Q}_\beta</code> precision-ladder coefficients <code class="language-math math-inline">c_4, c_5, c_6, c_7</code>.</strong></p>
+<p><span class="fa-block-kind">Conjecture</span> <strong>Closed-form conjectures for <code class="language-math math-inline">c_4, c_5, c_6, c_7</code> in the <code class="language-math math-inline">\mathfrak{Q}_\beta</code> precision ladder (<code class="language-math math-inline">z = \sqrt{q}/(q+1)</code> frame).</strong> <strong>Closed-form conjectures for the <code class="language-math math-inline">\mathfrak{Q}_\beta</code> precision-ladder coefficients <code class="language-math math-inline">c_4, c_5, c_6, c_7</code>.</strong></p>
 <p>In terms of the Hopf–Jones seed <code class="language-math math-inline">c_3 = -2</code> and the Kashiwara coupling <code class="language-math math-inline">b</code>, the conjectured closed forms are</p>
 <pre><code class="language-math math-display">  c_4 = c_3\, b^4 = -2 b^4, \qquad
   c_5 = -\bigl(b^2 + \tfrac{1}{2}\bigr), \qquad
   c_6 = c_3^2\, b^2 = 4 b^2, \qquad
   c_7 = c_3^3 = -8.</code></pre>
-<p><strong>Scope.</strong> The ladder these coefficients belong to is formulated at the auxiliary loop parameter <code class="language-math math-inline">z_{\mathrm{aux}} = \sqrt q/(q+1)</code>; at the canonical Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code>, no corresponding <code class="language-math math-inline">c_k</code> ladder has been derived. The conjecture therefore applies to the <code class="language-math math-inline">z_{\mathrm{aux}} = \sqrt q/(q+1)</code> expansion only.</p>
-<p>The comparison of these forms with extracted values, the open derivation paths, and the precision record are in <a href="../../../../../en/quantum-observable-universe/conj-qbeta-c-k-closed-forms-derivation.md">Open derivation paths, precision leverage, and SDP evidence for the <code class="language-math math-inline">c_k</code></a>.</p>
+<p><strong>Scope.</strong> The ladder these coefficients belong to is formulated at the auxiliary loop parameter <code class="language-math math-inline">z_{\mathrm{aux}} = \sqrt q/(q+1)</code>; at the canonical Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code> the ladder is <a href="../../../../../en/quantum-observable-universe/#def:qbeta-d-frame-ck-ladder">the D-frame <code class="language-math math-inline">c_k</code> ladder</a>, and the closed forms below do not hold on it. The conjecture therefore applies to the <code class="language-math math-inline">z_{\mathrm{aux}} = \sqrt q/(q+1)</code> expansion only.</p>
+<p>The comparison of these forms with extracted values, the open derivation paths, and the precision record are in <a href="../../../../../en/quantum-observable-universe/#rem:qbeta-c-k-closed-forms-derivation">Open derivation paths, precision leverage, and SDP evidence for the <code class="language-math math-inline">c_k</code></a>.</p>
 </div>
+<div class="fa-block fa-block-definition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/conj-qbeta-c-k-closed-forms.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/conj-qbeta-c-k-closed-forms.md</a>.</p>
@@ -96,7 +98,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>conj:qbeta-c-k-closed-forms</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>Closed-form conjectures for $c_4, c_5, c_6, c_7$ in the $\mathfrak{Q}_\beta$ precision ladder ($z = \sqrt{q}/(q+1)$ frame)</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-per-block-hopf-jones-absorption-pattern</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-per-block-hopf-jones-absorption-pattern</li><li>papers/quantum-observable-universe/blocks/def-qbeta-d-frame-ck-ladder</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/khovanov2000</li><li>references/khovanov-rozansky2008</li><li>references/khovanovlauda2009</li><li>references/wenzl1988</li><li>references/hoefsmit1974</li><li>references/jones1985</li></ul></dd>
 <dt>tags</dt><dd><ul><li>lean-infrastructure</li><li>open-rd</li><li>precision-ladder</li><li>empirical-conjecture</li><li>khovanov-rozansky</li><li>klr-canonical-basis</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidKnot.QBetaCKClosedForms</dd>

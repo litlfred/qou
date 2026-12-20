@@ -49,7 +49,7 @@
           "heading": false
         },
         {
-          "term": "symmetry-breaking term",
+          "term": "strangeness-changing vector",
           "heading": false
         }
       ],
@@ -88,11 +88,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "glashow",
           "heading": false
         },
         {
-          "term": "glashow",
+          "term": "phys",
           "heading": false
         },
         {
@@ -237,15 +237,15 @@
           "heading": false
         },
         {
+          "term": "admixture",
+          "heading": false
+        },
+        {
           "term": "symmetry violation",
           "heading": false
         },
         {
           "term": "chiral symmetry",
-          "heading": false
-        },
-        {
-          "term": "admixture",
           "heading": false
         },
         {
@@ -312,7 +312,7 @@
       "heading": false
     },
     {
-      "term": "mass term",
+      "term": "chiral symmetry",
       "heading": false
     }
   ],

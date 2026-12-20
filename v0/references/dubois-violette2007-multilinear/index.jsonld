@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/dubois-violette2007-multilinear",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Multilinear forms and graded algebras",
+  "dcterms:creator": [
+    "Dubois-Violette, Michel"
+  ],
+  "dcterms:issued": "2007",
+  "dcterms:isPartOf": "Journal of Algebra",
+  "bibo:volume": "317",
+  "bibo:issue": "1",
+  "bibo:pages": "198-225",
+  "dcterms:identifier": "https://arxiv.org/abs/math/0604279"
+}

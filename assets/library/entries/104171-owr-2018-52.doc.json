@@ -524,12 +524,12 @@
           "heading": false
         },
         {
-          "term": "springer",
-          "heading": true
-        },
-        {
           "term": "equivariant cohomology",
           "heading": false
+        },
+        {
+          "term": "springer",
+          "heading": true
         },
         {
           "term": "ﬁbres",
@@ -1381,8 +1381,8 @@
       "heading": true
     },
     {
-      "term": "aﬃne weyl",
-      "heading": false
+      "term": "satake category",
+      "heading": true
     }
   ],
   "pageLabels": [

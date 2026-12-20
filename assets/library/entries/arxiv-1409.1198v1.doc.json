@@ -638,12 +638,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "categorified quantum",
-          "heading": true
-        },
-        {
           "term": "ucat ast",
           "heading": false
+        },
+        {
+          "term": "categorified quantum",
+          "heading": true
         },
         {
           "term": "quantum fsl",
@@ -765,11 +765,11 @@
           "heading": false
         },
         {
-          "term": "fill red",
+          "term": "dir",
           "heading": false
         },
         {
-          "term": "dir",
+          "term": "fill red",
           "heading": false
         },
         {
@@ -1256,11 +1256,11 @@
           "heading": false
         },
         {
-          "term": "ei1λ",
+          "term": "anna beliakova",
           "heading": false
         },
         {
-          "term": "anna beliakova",
+          "term": "ei1λ",
           "heading": false
         },
         {
@@ -1690,12 +1690,12 @@
       "heading": true
     },
     {
-      "term": "functor modc",
-      "heading": false
-    },
-    {
       "term": "linear category",
       "heading": true
+    },
+    {
+      "term": "functor modc",
+      "heading": false
     },
     {
       "term": "fill blue",

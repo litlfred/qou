@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-13sgeg5g3we","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/mtower-markov-moves.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -162,6 +237,51 @@
       &quot;reviewed_sha&quot;: &quot;572073008ad34f5ca42647fb9eef3071ab7617aa&quot;,
       &quot;evidence&quot;: &quot;Only change in #15037: one prose link anchor #conj:mass-endomorphism-tower -&gt; #ident:mass-endomorphism-tower in the &#39;What fails&#39; paragraph. Statement, proof and Lean unchanged; prior pass stands.&quot;,
       &quot;notes&quot;: &quot;Re-review after PR #15037 (Identification relabel). Reviewer did not author #15037. Diff read from the PR&#39;s file list.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2f80044763da&quot;,
+        &quot;ts&quot;: &quot;6672e12e41d5&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-rs1-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T14:38:32.890422Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
+      &quot;evidence&quot;: &quot;Change since last verdict: &#39;convention D&#39; renamed &#39;two-row Markov parameter&#39; (335b8a7db81), no math change. lean/QOU/MassTheory/Backing/MtowerMarkovMoves.lean compiles (EXIT 0); mtower_markov_moves :160ff axioms propext/Classical.choice/Quot.sound. Item 1: move/move_neg (:40, :75) give unchanged R_k, k&lt;n, and appended (1+hz)/z^2, (1-h zbar)/zbar^2; convD_appended/convD_closed_forms give [4]q^-3, [4]q^3, R+=massE, R+R-=[4]^2, inverse duality and equal g-terms. Item 2: two_slot_cumulant (any z). Item 3: ursell_regrouping (pair regrouping, slot of value 1, vacuum-shift blindness, Mobius coefficient 1). Hypotheses Lean adds: real q&gt;0 (statement&#39;s setting is the real *-algebra of def:mtower-slot-ratio; q&gt;0 only used for z, zbar != 0), N(x) != 0 (implicit in the slot ratio being defined, def:mtower-slot-ratio), tower property E_k E_n = E_k (stated and used in the proof .md). Proof .md explains the traciality + quadratic + Markov computation of N(x sigma_n).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;9416ee50f7f6&quot;,
+        &quot;ts&quot;: &quot;6672e12e41d5&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;79d40dc61f039f31f7788f5f2e9733bd0cfb0a1e&quot;,
+      &quot;evidence&quot;: &quot;mtower_markov_moves (QOU/MassTheory/Backing/MtowerMarkovMoves.lean) takes exactly the proof block&#39;s premises (star s = s, s*s = 1 + (q-q^-1)s, Markov rule E_n(a s) = z a with z = q^3/(q^2+1), tower property E_k∘E_n = E_k, x ∈ S_n, N x ≠ 0) and concludes: R_k unchanged for k&lt;n under x↦xs and x↦x(s-h), appended ratios ratioPos = [4]q^-3 and ratioNeg = [4]q^3 (convD_appended shows (1+hz)/z^2 and (1-h zbar)/zbar^2 with zbar = z-h = 1/(q(q^2+1))), ratioPos = massE, R+R- = [4]^2, R±/[4] mutually inverse, equal g-terms for g(t)=g(1/t); (2) two-slot factorisation for any z (stronger than stated); (3) pairSum_regroup, towerConn_cons_one, binding_vacuum_blind, Möbius pair coefficient 1. Edited sentence: massE is defined in ElectronRingMassReading.lean as the framing-corrected [2]^3 q^-6 tau_e = [4]/q^3 (massE_eq), matching &#39;framing-corrected form [4]_q/q^3&#39;. The parenthetical [4]/(q^3[2]^2) is a remark not proved in this Lean but follows from def:mass-identity (divide by [2]^c, c=2); sympy check: [4]/(q^3[2]^2) - (q^4+1)/(q^4(q^2+1)) = 0, matching the Hopf-link value in mass-identity.md. Minor staleness (non-blocking): MarkovRatio.lean docstrings still call massE &#39;the electron ring mass&#39;, and the .ts authorNote says &#39;the Lean covers the closed forms only&#39; though the Backing theorem now also proves the moves.&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;9416ee50f7f6&quot;,
+        &quot;ts&quot;: &quot;6672e12e41d5&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;79d40dc61f039f31f7788f5f2e9733bd0cfb0a1e&quot;,
+      &quot;evidence&quot;: &quot;No sorry/admit/axiom in MtowerMarkovMoves.lean, MarkovRatio.lean, CumulantH3.lean, TowerUrsellConnected.lean, MassTowerExact.lean, ElectronRingMassReading.lean (grep; only a doc comment mentions &#39;No sorry&#39;). The move theorem is a real derivation over an abstract MarkovTower star algebra (traciality, quadratic relation, Markov rule, tower property, N_smul) and move_neg derives the inverse-letter hypotheses; ratio_pos/ratio_neg are nontrivial linear_combination certificates over a commutative ring with Ring.inverse; two-slot cumulant uses the H_3 Markov trace. Hypotheses are satisfiable (q&gt;0 gives z, zbar ≠ 0). The Möbius pair-coefficient-1 conjunct is a near-trivial ring identity, but it matches the near-trivial prose claim. Build not run: lean-direct reported missing olean for QOU.MassTheory.MTower.Links12 (not built in this checkout).&quot;
     }
   ]
 }</pre></dd>

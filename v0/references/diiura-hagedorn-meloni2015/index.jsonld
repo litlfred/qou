@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/diiura-hagedorn-meloni2015",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Lepton mixing from the interplay of the alternating group $A_5$ and CP",
+  "dcterms:creator": [
+    "Di Iura, A.",
+    "Hagedorn, C.",
+    "Meloni, D."
+  ],
+  "dcterms:issued": "2015",
+  "dcterms:isPartOf": "Journal of High Energy Physics",
+  "bibo:volume": "2015",
+  "bibo:issue": "08",
+  "bibo:pages": "037",
+  "bibo:doi": "10.1007/JHEP08(2015)037",
+  "dcterms:identifier": "https://arxiv.org/abs/1503.04140"
+}

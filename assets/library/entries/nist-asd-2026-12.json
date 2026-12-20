@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "nist-asd-2026-12",
+  "blocks": [
+    {
+      "id": "library/nist-asd-2026-12/blocks/table-001",
+      "types": [
+        "cat-harness:Block",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": null,
+      "pageEnd": null,
+      "target": null,
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    }
+  ]
+}

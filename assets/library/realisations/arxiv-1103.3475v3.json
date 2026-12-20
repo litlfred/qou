@@ -94,6 +94,55 @@
    }
   },
   {
+   "claim": "arxiv-1103.3475v3#remark:4.1",
+   "kind": "remark",
+   "number": "4.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Electrical.BraidFamily.electrical_braid_deformed",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalBraidFamily.lean",
+      "line": 25
+     },
+     "package": "qou",
+     "module": "MathlibExt.Electrical.ElectricalBraidFamily",
+     "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalBraidFamily/MathlibExt.Electrical.BraidFamily.electrical_braid_deformed",
+     "description": {
+      "layer": "L2",
+      "text": "Lam–Pylyavskyy, Remark 4.1: the one-parameter family joining Lusztig's relation (`t = 0`)\nto the electrical braid relation (`t = 1`, their Theorem 4.1 (3))."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "6-7",
+   "section": "The electrical Lie group EL2n",
+   "sectionFile": "sections/sec-006-4-the-electrical-lie-group-el2n.md",
+   "block": "rem-sec-006-01",
+   "excerpt": {
+    "text": "There is a one-parameter deformation which connects the relation Theorem",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1103.3475v3/remark-4-1.png",
+    "page": 6,
+    "width": 1033,
+    "height": 526,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  },
+  {
    "claim": "arxiv-1103.3475v3#theorem:4.1",
    "kind": "theorem",
    "number": "4.1",
@@ -338,17 +387,17 @@
    "remark": 2
   },
   "citedBy": {
-   "files": 3,
+   "files": 5,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
-     "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/a44add17fc7a180653b52bf3c55828864fb459d7/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/a44add17fc7a180653b52bf3c55828864fb459d7/folio/quantum-observable-universe/quantum-networks-and-entanglement"
     }
    ]
   }

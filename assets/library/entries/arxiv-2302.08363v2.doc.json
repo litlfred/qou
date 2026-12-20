@@ -342,11 +342,11 @@
           "heading": false
         },
         {
-          "term": "perturbative series",
+          "term": "n-dependent constant",
           "heading": false
         },
         {
-          "term": "n-dependent constant",
+          "term": "perturbative series",
           "heading": false
         },
         {
@@ -785,11 +785,11 @@
           "heading": false
         },
         {
-          "term": "richardson",
+          "term": "estimate",
           "heading": false
         },
         {
-          "term": "estimate",
+          "term": "richardson",
           "heading": false
         },
         {
@@ -869,10 +869,6 @@
           "heading": false
         },
         {
-          "term": "renormalons",
-          "heading": false
-        },
-        {
           "term": "bajnok",
           "heading": false
         },
@@ -882,6 +878,10 @@
         },
         {
           "term": "wiegmann",
+          "heading": false
+        },
+        {
+          "term": "renormalons",
           "heading": false
         },
         {

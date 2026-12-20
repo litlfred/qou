@@ -660,11 +660,11 @@
           "heading": false
         },
         {
-          "term": "revisions",
+          "term": "françois",
           "heading": false
         },
         {
-          "term": "françois",
+          "term": "revisions",
           "heading": false
         },
         {
@@ -1100,11 +1100,11 @@
           "heading": false
         },
         {
-          "term": "hyperbolic distance",
+          "term": "horosize",
           "heading": false
         },
         {
-          "term": "horosize",
+          "term": "hyperbolic distance",
           "heading": false
         },
         {
@@ -1176,11 +1176,11 @@
           "heading": true
         },
         {
-          "term": "cusp neighborhood",
+          "term": "disjoint disks",
           "heading": false
         },
         {
-          "term": "disjoint disks",
+          "term": "cusp neighborhood",
           "heading": false
         },
         {
@@ -1632,7 +1632,7 @@
           "heading": false
         },
         {
-          "term": "fran cois",
+          "term": "hyperbolic dehn",
           "heading": false
         }
       ],

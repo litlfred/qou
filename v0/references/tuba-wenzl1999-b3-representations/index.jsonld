@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/tuba-wenzl1999-b3-representations",
+  "@type": [
+    "fabio:Work",
+    "bibo:Article"
+  ],
+  "dcterms:title": "Representations of the braid group $B_3$ and of $SL(2,\\mathbb{Z})$",
+  "dcterms:creator": [
+    "Tuba, Imre",
+    "Wenzl, Hans"
+  ],
+  "dcterms:issued": "1999",
+  "dcterms:isPartOf": "arXiv",
+  "dcterms:identifier": "https://arxiv.org/abs/math/9912013"
+}

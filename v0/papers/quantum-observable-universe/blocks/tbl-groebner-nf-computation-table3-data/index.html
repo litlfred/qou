@@ -22,7 +22,7 @@
   ],
   "label": "tbl:groebner-nf-computation-table3-data",
   "kind": "table",
-  "title": "Pauli-suppression factors $F_{\\mathrm{Pauli}}^{(A)}$ across light nuclei and doubly magic closures",
+  "title": "Pauli factors $F_{\\mathrm{Pauli}}^{(A)}$ across light nuclei, in characters",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-groebner-nf-computation"
   ],
@@ -65,76 +65,87 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#tbl:groebner-nf-computation-table3-data">en/quantum-observable-universe/#tbl:groebner-nf-computation-table3-data</a>.</p>
 <section class="fa-node-text">
 <div class="fa-numbered fa-numbered-table" markdown="1">
-<p><strong>Table 210.</strong> <em>Pauli-suppression factors <code class="language-math math-inline">F_{\mathrm{Pauli}}^{(A)}</code> across light nuclei and doubly magic closures</em> <a href="../../../../../en/quantum-observable-universe/#tbl:groebner-nf-computation-table3-data" class="block-anchor" aria-label="Link to Table 210" title="Link to Table 210"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
+<p><strong>Table 249.</strong> <em>Pauli factors <code class="language-math math-inline">F_{\mathrm{Pauli}}^{(A)}</code> across light nuclei, in characters</em> <a href="../../../../../en/quantum-observable-universe/#tbl:groebner-nf-computation-table3-data" class="block-anchor" aria-label="Link to Table 249" title="Link to Table 249"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
 <table>
 <thead>
 <tr>
 <th align="center"><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-stable-nucleus">Nucleus</a></th>
-<th align="center"><code class="language-math math-inline">A</code></th>
-<th align="center"><code class="language-math math-inline">F_{\mathrm{Pauli}}^{(A)}</code></th>
+<th align="center"><code class="language-math math-inline">(Z, N)</code></th>
+<th align="center"><code class="language-math math-inline">F_{\mathrm{Pauli}}^{(A)} = (-1)^{\binom{A}{2}} q^{2(\binom{N}{2}-\binom{Z}{2})}</code></th>
+<th align="center">at <code class="language-math math-inline">q_0</code></th>
 <th align="center">Magic?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td align="center"><code class="language-math math-inline">{}^4\mathrm{He}</code></td>
-<td align="center"><code class="language-math math-inline">4</code></td>
-<td align="center"><code class="language-math math-inline">0.812</code></td>
+<td align="center"><code class="language-math math-inline">(2, 2)</code></td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><code class="language-math math-inline">1</code></td>
 <td align="center"><code class="language-math math-inline">\star\star</code> doubly magic</td>
 </tr>
 <tr>
 <td align="center"><code class="language-math math-inline">{}^5\mathrm{He}</code></td>
-<td align="center"><code class="language-math math-inline">5</code></td>
-<td align="center"><code class="language-math math-inline">0.638</code></td>
+<td align="center"><code class="language-math math-inline">(2, 3)</code></td>
+<td align="center"><code class="language-math math-inline">q^{4}</code></td>
+<td align="center"><code class="language-math math-inline">\approx 1.518</code></td>
 <td align="center"></td>
 </tr>
 <tr>
 <td align="center"><code class="language-math math-inline">{}^6\mathrm{Li}</code></td>
-<td align="center"><code class="language-math math-inline">6</code></td>
-<td align="center"><code class="language-math math-inline">0.472</code></td>
+<td align="center"><code class="language-math math-inline">(3, 3)</code></td>
+<td align="center"><code class="language-math math-inline">-1</code></td>
+<td align="center"><code class="language-math math-inline">-1</code></td>
 <td align="center"></td>
 </tr>
 <tr>
 <td align="center"><code class="language-math math-inline">{}^7\mathrm{Li}</code></td>
-<td align="center"><code class="language-math math-inline">7</code></td>
-<td align="center"><code class="language-math math-inline">0.438</code></td>
+<td align="center"><code class="language-math math-inline">(3, 4)</code></td>
+<td align="center"><code class="language-math math-inline">-q^{6}</code></td>
+<td align="center"><code class="language-math math-inline">\approx -1.870</code></td>
 <td align="center"></td>
 </tr>
 <tr>
 <td align="center"><code class="language-math math-inline">{}^8\mathrm{Be}</code></td>
-<td align="center"><code class="language-math math-inline">8</code></td>
-<td align="center"><code class="language-math math-inline">0.368</code></td>
+<td align="center"><code class="language-math math-inline">(4, 4)</code></td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><code class="language-math math-inline">1</code></td>
 <td align="center"></td>
 </tr>
 <tr>
 <td align="center"><code class="language-math math-inline">{}^{9}\mathrm{Be}</code></td>
-<td align="center"><code class="language-math math-inline">9</code></td>
-<td align="center"><code class="language-math math-inline">0.843</code></td>
+<td align="center"><code class="language-math math-inline">(4, 5)</code></td>
+<td align="center"><code class="language-math math-inline">q^{8}</code></td>
+<td align="center"><code class="language-math math-inline">\approx 2.304</code></td>
 <td align="center"></td>
 </tr>
 <tr>
 <td align="center"><code class="language-math math-inline">{}^{10}\mathrm{B}</code></td>
-<td align="center"><code class="language-math math-inline">10</code></td>
-<td align="center"><code class="language-math math-inline">0.295</code></td>
+<td align="center"><code class="language-math math-inline">(5, 5)</code></td>
+<td align="center"><code class="language-math math-inline">-1</code></td>
+<td align="center"><code class="language-math math-inline">-1</code></td>
 <td align="center"></td>
 </tr>
 <tr>
 <td align="center"><code class="language-math math-inline">{}^{11}\mathrm{B}</code></td>
-<td align="center"><code class="language-math math-inline">11</code></td>
-<td align="center"><code class="language-math math-inline">0.296</code></td>
+<td align="center"><code class="language-math math-inline">(5, 6)</code></td>
+<td align="center"><code class="language-math math-inline">-q^{10}</code></td>
+<td align="center"><code class="language-math math-inline">\approx -2.839</code></td>
 <td align="center"></td>
 </tr>
 <tr>
 <td align="center"><code class="language-math math-inline">{}^{12}\mathrm{C}</code></td>
-<td align="center"><code class="language-math math-inline">12</code></td>
-<td align="center"><code class="language-math math-inline">0.129</code></td>
+<td align="center"><code class="language-math math-inline">(6, 6)</code></td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><code class="language-math math-inline">1</code></td>
 <td align="center"></td>
 </tr>
 <tr>
 <td align="center"><code class="language-math math-inline">{}^{16}\mathrm{O}</code></td>
-<td align="center"><code class="language-math math-inline">16</code></td>
-<td align="center"><code class="language-math math-inline">\approx 0.059</code></td>
-<td align="center"><code class="language-math math-inline">\star\star</code> doubly magic (float)</td>
+<td align="center"><code class="language-math math-inline">(8, 8)</code></td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><code class="language-math math-inline">\star\star</code> doubly magic</td>
 </tr>
 </tbody>
 </table>
@@ -146,7 +157,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>tbl:groebner-nf-computation-table3-data</dd>
 <dt>kind</dt><dd>table</dd>
-<dt>title</dt><dd>Pauli-suppression factors $F_{\mathrm{Pauli}}^{(A)}$ across light nuclei and doubly magic closures</dd>
+<dt>title</dt><dd>Pauli factors $F_{\mathrm{Pauli}}^{(A)}$ across light nuclei, in characters</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-groebner-nf-computation</dd>
 <dt>tags</dt><dd>extracted-table</dd>
 <dt>text</dt><dd>groebner-nf-computation-table3-data.md</dd>

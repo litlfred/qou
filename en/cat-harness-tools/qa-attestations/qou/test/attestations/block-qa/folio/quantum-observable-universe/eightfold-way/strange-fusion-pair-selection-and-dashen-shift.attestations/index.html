@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-1my5cixcujp","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/strange-fusion-pair-selection-and-dashen-shift.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -143,6 +218,36 @@
       &quot;reviewed_at&quot;: &quot;2026-12-09T21:44:52.423Z&quot;,
       &quot;reviewed_sha&quot;: &quot;eef603a312387c34d5370fe7e227dbfac993d9a4&quot;,
       &quot;evidence&quot;: &quot;Verified 1-to-1 equivalence between Items 1-5 of thm:strange-fusion-pair-selection-and-dashen-shift (and its inline narrative proof) and the five conjuncts of QOU.EightfoldWay.StrangeFusionPairSelectionAndDashenShift.strange_fusion_pair_selection_and_dashen_shift_package over [CommRing R] / [IsStrictOrderedRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 division, 0 R/C).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e16de587c98b&quot;,
+        &quot;ts&quot;: &quot;803b899f84cf&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-rs2-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T14:36:57.775901Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
+      &quot;evidence&quot;: &quot;Lean OK (lean-direct exit 0, package axioms [propext, Classical.choice, Quot.sound]) and items 1-4 agree, but item 5 of the .md misstates what the Lean proves: (a) &#39;4+4h-2h^2+h^3 (representing 4(1+ln(1+h)) through order h^3)&#39; is false — 4(1+ln(1+h)) = 4+4h-2h^2+(4/3)h^3, so the cubic only matches the log jet through h^2; (b) the first displayed identity 4(2+2h-h^2+h^3)^2-16(1+2h)=h^4(20-8h+4h^2) (cleared_order2_em_resummation_jets, StrangeFusionPairSelectionAndDashenShift.lean:212) is about the polynomial 2+2h-h^2+h^3 (twice the sqrt(1+2h) jet through h^3), not about 4+4h-2h^2+h^3, so &#39;the jet agrees with sqrt(1+2h) ... separating at quartic order&#39; is not what it shows. The two polynomial identities themselves are correct (checked) and match Lean. Needs fix: restate item 5 framing (order h^2, name which cubic each identity is about).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f8fcb1e17310&quot;,
+        &quot;ts&quot;: &quot;803b899f84cf&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fix14-review-ra-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T16:38:12.859977Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b0733af822335162ec7e11ed91a6e64f3789eaaa&quot;,
+      &quot;evidence&quot;: &quot;Lean OK (lean-direct exit 0, strange_fusion_pair_selection_and_dashen_shift_package axioms propext/Classical.choice/Quot.sound). Item 5 fixed: first identity now attributed to the sqrt cubic 2+2h-h^2+h^3, second to the Pade cubic 4+4h-2h^2+h^3, both exactly cleared_order2_em_resummation_jets (StrangeFusionPairSelectionAndDashenShift.lean:212); sympy: both identities 0, series sqrt(1+2h)=1+h-h^2/2+h^3/2, (2+3h)/(2+h)=1+h-h^2/2+h^3/4, 1+ln(1+h)=1+h-h^2/2+h^3/3; &#39;agree through h^2, cubic coeffs 1/3,1/2,1/4&#39; correct; proof item 5 explains it. Nit: the Lean docstring at :207 still says &#39;order-2 logarithmic jet against sqrt&#39;, statement unaffected.&quot;
     }
   ]
 }</pre></dd>

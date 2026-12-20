@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zfe6",
+  "dcterms:title": "Epic: METLIN SMRT reversed-phase elution order",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-12-11T19:20:00Z",
+  "dcterms:modified": "2026-12-11T19:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-zfm0/",
+    "dcterms:identifier": "qou-zfm0",
+    "dcterms:title": "Zero-fit molecular and atomic benchmarks (colours first)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zfe6--epic-metlin-smrt-reversed-phase-elution-order.md"
+  },
+  "dcterms:description": "Dataset: METLIN SMRT, about 80k molecules, one C18 protocol (figshare 8038913, cite Domingo-Almenara 2019).\nObservable: pairwise elution-order accuracy sign(t_A - t_B). Blocked behind qou-zfe5 plus aqueous solvation and the\nhydrophobic effect. Last epic; do not start before zfe5 has a derived retention free energy.\n\nPreregistration rule (all children): before the first run, commit a preregistration file naming the dimensionless observable, the QOU route and its status (Proved / Conditional / Selected), the dataset and version with record ids, and the pass test (tolerance or sign). Every route that was preregistered is reported; none is chosen by its miss. Measured values live only in comparison scripts and tables, never in Lean or narrative proofs. No fitted parameter beyond CAL-1/2/3."
+}

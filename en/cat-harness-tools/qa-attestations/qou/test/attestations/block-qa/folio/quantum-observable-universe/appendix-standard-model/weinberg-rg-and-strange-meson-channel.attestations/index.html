@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-itkakmnqx9","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/appendix-standard-model/weinberg-rg-and-strange-meson-channel.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -174,6 +249,22 @@
       &quot;reviewed_at&quot;: &quot;2026-12-09T05:11:46.582Z&quot;,
       &quot;reviewed_sha&quot;: &quot;a7aef8ad3653ea7803241fd23ec9b586e8699f4e&quot;,
       &quot;notes&quot;: &quot;Verified 1-to-1 correspondence between all 4 items of thm:weinberg-rg-and-strange-meson-channel / prf:weinberg-rg-and-strange-meson-channel and weinberg_rg_and_strange_meson_channel_package in QOU/StandardModel/WeinbergAngleRgAndStrangeMesonChannel.lean (0 sorry, 0 custom axioms, 0 R/C, 0 [Field]).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;897f7e6b13a7&quot;,
+        &quot;ts&quot;: &quot;19bd380d7d1e&quot;,
+        &quot;lean&quot;: &quot;bde3a2c63c30&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-rs2-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T14:36:57.436228Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
+      &quot;evidence&quot;: &quot;lean-direct exit 0 on QOU/StandardModel/WeinbergAngleRgAndStrangeMesonChannel.lean; package axioms [propext, Classical.choice, Quot.sound]. Package (l.914) items: (1) thirtyBeta1/sixBeta2/30(b1-b2)/eighteenBetaEM at (3,1) = 123,-19,218,66 = md item 1; (2) GQW cleared running with the three evolution laws plus 3αEM=8αU+11t and αEM sW^2=α2 hyps = md item 2 (checked 9αEM-109t = 24αU-76t by hand); (3) splitBundleMinDeg (n-1)+2a+b &gt;= 3, =3 iff (2,0,2) under 2&lt;=n, 2&lt;=a+b = md item 3; (4) [2]dim_q W(0,2)=[3][4]=[2]+[4]+[6], [4]!=[2]!([3][4]), q-(1+G(0,ħ))=qħ^2 = md item 4. qDimSl3U branch (a+1,b+1 odd) matches the proof&#39;s &#39;even parity of a+b+2&#39; step. Proof md walks each computation.&quot;
     }
   ]
 }</pre></dd>

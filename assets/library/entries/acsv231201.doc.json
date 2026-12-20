@@ -1263,11 +1263,11 @@
           "heading": false
         },
         {
-          "term": "analytic combinatorics",
+          "term": "chapters",
           "heading": false
         },
         {
-          "term": "chapters",
+          "term": "analytic combinatorics",
           "heading": false
         }
       ],
@@ -1311,11 +1311,11 @@
           "heading": false
         },
         {
-          "term": "univariate theory",
+          "term": "generating functions",
           "heading": false
         },
         {
-          "term": "generating functions",
+          "term": "univariate theory",
           "heading": false
         }
       ],
@@ -1883,11 +1883,11 @@
           "heading": false
         },
         {
-          "term": "dominant asymptotic",
+          "term": "distinct roots",
           "heading": false
         },
         {
-          "term": "distinct roots",
+          "term": "dominant asymptotic",
           "heading": false
         },
         {
@@ -2662,11 +2662,11 @@
           "heading": false
         },
         {
-          "term": "inside minus",
+          "term": "zeros poles",
           "heading": false
         },
         {
-          "term": "zeros poles",
+          "term": "inside minus",
           "heading": false
         },
         {
@@ -3206,7 +3206,7 @@
           "heading": false
         },
         {
-          "term": "lexicographic order",
+          "term": "divis ible",
           "heading": false
         }
       ],
@@ -3586,11 +3586,11 @@
           "heading": false
         },
         {
-          "term": "quantum walk",
+          "term": "torality hypothesis",
           "heading": false
         },
         {
-          "term": "torality hypothesis",
+          "term": "quantum walk",
           "heading": false
         }
       ],
@@ -3878,7 +3878,7 @@
           "heading": false
         },
         {
-          "term": "leading term",
+          "term": "critical points",
           "heading": false
         }
       ],
@@ -4322,12 +4322,12 @@
           "heading": false
         },
         {
-          "term": "transfer matrices",
-          "heading": true
-        },
-        {
           "term": "time spent",
           "heading": false
+        },
+        {
+          "term": "transfer matrices",
+          "heading": true
         },
         {
           "term": "spent among",
@@ -4394,7 +4394,7 @@
           "heading": false
         },
         {
-          "term": "leading term",
+          "term": "snaps",
           "heading": false
         }
       ],
@@ -4742,11 +4742,11 @@
           "heading": true
         },
         {
-          "term": "pulled",
+          "term": "ﬂowing",
           "heading": false
         },
         {
-          "term": "ﬂowing",
+          "term": "pulled",
           "heading": false
         },
         {
@@ -4894,12 +4894,12 @@
           "heading": false
         },
         {
-          "term": "conclusion",
-          "heading": true
-        },
-        {
           "term": "obner basis",
           "heading": false
+        },
+        {
+          "term": "conclusion",
+          "heading": true
         },
         {
           "term": "eﬀective methods",
@@ -5722,11 +5722,11 @@
           "heading": false
         },
         {
-          "term": "asymptotic enumeration",
+          "term": "princeton university",
           "heading": false
         },
         {
-          "term": "princeton university",
+          "term": "asymptotic enumeration",
           "heading": false
         }
       ],

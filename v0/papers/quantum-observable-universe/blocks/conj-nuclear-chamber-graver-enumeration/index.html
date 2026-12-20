@@ -22,7 +22,7 @@
   ],
   "label": "conj:nuclear-chamber-graver-enumeration",
   "kind": "conjecture",
-  "title": "Graver and Gröbner-fan enumeration of the cluster chamber, its reduced Gröbner basis, and shell confluence",
+  "title": "Graver and Gröbner-fan enumeration of the cluster matrix",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-nuclear-chamber-groebner-basis"
   ],
@@ -72,13 +72,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-nuclear-chamber-graver-enumeration</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:nuclear-chamber-graver-enumeration">en/quantum-observable-universe/#conj:nuclear-chamber-graver-enumeration</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture II.9.42</span> <strong>Graver and Gröbner-fan enumeration of the cluster chamber, its reduced Gröbner basis, and shell confluence.</strong> <em>Let <code class="language-math math-inline">A_0</code>, <code class="language-math math-inline">I_{A_0}</code>, the physical chamber <code class="language-math math-inline">\mathcal{C}_{\mathrm{phys}}</code> and the eleven binomials <code class="language-math math-inline">\mathcal{G}_{\mathrm{phys}}</code> be as in <a href="../../../../../en/quantum-observable-universe/#prop:nuclear-chamber-groebner-basis">the physical cluster chamber proposition</a>. Then:</em></p>
-<ol>
-<li><em><strong>Graver and Gröbner fan structure.</strong> Over <code class="language-math math-inline">\mathbb{Q}</code>, the integer kernel <code class="language-math math-inline">\ker_{\mathbb{Z}}(A_0)</code> admits <code class="language-math math-inline">28</code> unsigned primitive Graver binomials <span class="cite" data-keys="graver1975">[<a href="../../../../../en/folio-assistant-core/bibliography/references/graver1975/">Graver 1975</a>]</span> (<code class="language-math math-inline">17</code> unsigned circuits), a <code class="language-math math-inline">27</code>-element unsigned universal Gröbner basis (excluding only <code class="language-math math-inline">x_\alpha - x_p x_n x_d</code>), and <code class="language-math math-inline">73</code> full-dimensional Gröbner fan chambers in <code class="language-math math-inline">R^6 / \mathrm{row}(A_0) \cong R^4</code>.</em></li>
-<li><em><strong>Reduced Gröbner basis.</strong> For every cost in <code class="language-math math-inline">\mathcal{C}_{\mathrm{phys}}</code>, <code class="language-math math-inline">\mathcal{G}_{\mathrm{phys}}</code> is the minimal reduced Gröbner basis of <code class="language-math math-inline">I_{A_0}</code>.</em></li>
-<li><em><strong>Shell confluence.</strong> On the capacitated Mayer--Jensen shell fibers <code class="language-math math-inline">u_s + w_s = C_s</code>, <code class="language-math math-inline">C_s \ge 1</code>, the <code class="language-math math-inline">S - 1</code> adjacent single-shell promotions <code class="language-math math-inline">u_{s+1} w_s \to u_s w_{s+1}</code> are globally confluent.</em></li>
-</ol>
-<p>The counts of item 1 are the output of an exact finite enumeration of <code class="language-math math-inline">\ker_{\mathbb{Z}}(A_0)</code> in the attached computation; no proof is given here. The proposition proves that every rule of <code class="language-math math-inline">\mathcal{G}_{\mathrm{phys}}</code> is strictly cost-decreasing on <code class="language-math math-inline">\mathcal{C}_{\mathrm{phys}}</code>, which is necessary for item 2 but does not establish that the rules form a Gröbner basis. For item 3 the proposition proves only that no shell fiber with <code class="language-math math-inline">C_s \ge 1</code> is both empty and full, so no intermediate shell can block an adjacent promotion; turning that into confluence of the rewriting system needs a critical-pair argument.</p>
+<p><span class="fa-block-kind">Conjecture</span> <strong>Graver and Gröbner-fan enumeration of the cluster matrix.</strong> <em>Let <code class="language-math math-inline">A_0</code> and the toric ideal <code class="language-math math-inline">I_{A_0}</code> be as in <a href="../../../../../en/quantum-observable-universe/#prop:nuclear-chamber-groebner-basis">the physical cluster chamber proposition</a>. Then over <code class="language-math math-inline">\mathbb{Q}</code> the integer kernel <code class="language-math math-inline">\ker_{\mathbb{Z}}(A_0)</code> admits <code class="language-math math-inline">28</code> unsigned primitive Graver binomials <span class="cite" data-keys="graver1975">[<a href="../../../../../en/folio-assistant-core/bibliography/references/graver1975/">Graver 1975</a>]</span> (<code class="language-math math-inline">17</code> unsigned circuits), a <code class="language-math math-inline">27</code>-element unsigned universal Gröbner basis (excluding only <code class="language-math math-inline">x_\alpha - x_p x_n x_d</code>), and <code class="language-math math-inline">73</code> full-dimensional Gröbner fan chambers in <code class="language-math math-inline">R^6 / \mathrm{row}(A_0) \cong R^4</code>.</em></p>
+<p>The counts are the output of an exact finite enumeration of <code class="language-math math-inline">\ker_{\mathbb{Z}}(A_0)</code> in the attached computation; no proof is given here. A proof needs a bound on the entries of primitive kernel elements, so that the enumeration covers every Graver element, and the reduced Gröbner basis of every chamber. The proposition proves the statements about the physical chamber alone: the eleven rules are the minimal reduced Gröbner basis there, and the shell promotions are confluent.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -88,7 +83,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>conj:nuclear-chamber-graver-enumeration</dd>
 <dt>kind</dt><dd>conjecture</dd>
-<dt>title</dt><dd>Graver and Gröbner-fan enumeration of the cluster chamber, its reduced Gröbner basis, and shell confluence</dd>
+<dt>title</dt><dd>Graver and Gröbner-fan enumeration of the cluster matrix</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-nuclear-chamber-groebner-basis</dd>
 <dt>cites</dt><dd><ul><li>references/graver1975</li><li>references/conti-traverso1991</li><li>references/sturmfels-thomas1997</li></ul></dd>
 <dt>tags</dt><dd><ul><li>toric-ideal</li><li>groebner-fan</li><li>graver-basis</li><li>nuclear-binding</li></ul></dd>

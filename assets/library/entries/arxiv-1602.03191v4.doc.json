@@ -1,0 +1,888 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-1602.03191v4",
+  "title": "arxiv-1602.03191v4",
+  "variant": "pdf",
+  "pages": 14,
+  "tocSource": "undetermined",
+  "tocMethod": "regex",
+  "toc": [],
+  "sections": [
+    {
+      "id": "page-001",
+      "number": null,
+      "title": "Page 1",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 837,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "neutrino condensate",
+          "heading": false
+        },
+        {
+          "term": "neutrino condensation",
+          "heading": false
+        },
+        {
+          "term": "neutrino mass",
+          "heading": false
+        },
+        {
+          "term": "cosmological neutrino",
+          "heading": false
+        },
+        {
+          "term": "right-handed neutrino",
+          "heading": false
+        },
+        {
+          "term": "neutrino masses",
+          "heading": false
+        },
+        {
+          "term": "vacuum θ-angle",
+          "heading": false
+        },
+        {
+          "term": "gravitational θ-term",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:1602.03191v4 [hep-ph] 28 Sep 2016 Small neutrino masses from gravitational θ-term Gia Dvali 1, 2, 3 and Lena Funcke 1, 2∗ 1 Arnold Sommerfeld Center, Ludwig-Maximilians-Universit ¨ at, Theresienstraße 37, 80333 M¨ unchen, Germany 2 Max-Planck-Institut f¨ ur Physik, F¨ ohringer Ring 6, 80805 M¨ unchen, Germany and 3 Center for Cosmology and Particle Physics, Department of Ph ysics, New York University, 4",
+      "extractCut": true
+    },
+    {
+      "id": "page-002",
+      "number": null,
+      "title": "Page 2",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 844,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "axial neutrino",
+          "heading": false
+        },
+        {
+          "term": "neutrino mass",
+          "heading": false
+        },
+        {
+          "term": "chern-simons three-form",
+          "heading": false
+        },
+        {
+          "term": "bound neutrino",
+          "heading": false
+        },
+        {
+          "term": "neutrino sector",
+          "heading": false
+        },
+        {
+          "term": "neutrino masses",
+          "heading": false
+        },
+        {
+          "term": "neutrino symmetry",
+          "heading": false
+        },
+        {
+          "term": "gravitational θ-term",
+          "heading": false
+        }
+      ],
+      "extract": "QCD have a similar topological structure: the gravita- tional Chern-Simons three-form enters the Higgs phase provided the theory contains a fermion with zero bare mass, such as the neutrino. As shown in [15], an im- portant consequence of this three-form Higgs eﬀect fol- lows for the neutrinos: they are the analogon to the light quarks in QCD, and consequently the neutrino sector de- livers a pseudo-Goldstone boson",
+      "extractCut": true
+    },
+    {
+      "id": "page-003",
+      "number": null,
+      "title": "Page 3",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": "3",
+      "labelEnd": "3",
+      "words": 766,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "massless pole",
+          "heading": false
+        },
+        {
+          "term": "massless quarks",
+          "heading": false
+        },
+        {
+          "term": "qcd vacuum",
+          "heading": false
+        },
+        {
+          "term": "mass gap",
+          "heading": false
+        },
+        {
+          "term": "electric ﬁeld",
+          "heading": false
+        },
+        {
+          "term": "vacuum expectation",
+          "heading": false
+        },
+        {
+          "term": "three-form",
+          "heading": false
+        },
+        {
+          "term": "qcd scale",
+          "heading": false
+        }
+      ],
+      "extract": "its topological vacuum susceptibility ⟨G ˜G, G ˜G⟩ does not vanish in the limit of zero momentum, ⟨G ˜G, G ˜G⟩q→0 ≡ lim q→0 ∫ d4x eiqx⟨T [G ˜G(x)G ˜G(0)]⟩ = const ⁄= 0. (7) Expressed in terms of the ﬁeld C, the nonvanishing corre- lator (7) implies that C has a massless pole for vanishing momentum, ⟨C, C⟩q→0 = 1 q2 , (8) implying that C is a massless gauge ﬁeld. This fact com- bined with the gauge symmetry of C",
+      "extractCut": true
+    },
+    {
+      "id": "page-004",
+      "number": null,
+      "title": "Page 4",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": "4",
+      "labelEnd": "4",
+      "words": 819,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "axial neutrino",
+          "heading": false
+        },
+        {
+          "term": "massless neutrino",
+          "heading": false
+        },
+        {
+          "term": "neutrino lepton",
+          "heading": false
+        },
+        {
+          "term": "neutrino symmetry",
+          "heading": false
+        },
+        {
+          "term": "anomalous symmetry",
+          "heading": false
+        },
+        {
+          "term": "eﬀective low-energy",
+          "heading": false
+        },
+        {
+          "term": "gravita tional",
+          "heading": false
+        },
+        {
+          "term": "mass gap",
+          "heading": false
+        }
+      ],
+      "extract": "Here, Γ is the Christoﬀel connection, R is the Riemann tensor, and ˜R is its Hodge dual. Our starting assumption is that in the absence of mass- less fermions (for example in a theory with pure gravity) the gravitational vacuum angle θG would be physical, i.e., the topological vacuum susceptibility would not vanish, ⟨R ˜R, R ˜R⟩q→0 = const ⁄= 0. (18) The strength of the correlator ⟨R ˜R, R ˜R⟩q→0 is given by a scale",
+      "extractCut": true
+    },
+    {
+      "id": "page-005",
+      "number": null,
+      "title": "Page 5",
+      "level": 1,
+      "pageStart": 5,
+      "pageEnd": 5,
+      "labelStart": "5",
+      "labelEnd": "5",
+      "words": 927,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "axial neutrino",
+          "heading": false
+        },
+        {
+          "term": "neutrino condensate",
+          "heading": false
+        },
+        {
+          "term": "neutrino vacuum",
+          "heading": false
+        },
+        {
+          "term": "neutrino mass",
+          "heading": false
+        },
+        {
+          "term": "chern-pontryagin density",
+          "heading": false
+        },
+        {
+          "term": "pseudo-goldstone boson",
+          "heading": false
+        },
+        {
+          "term": "bare neutrino",
+          "heading": false
+        },
+        {
+          "term": "gravitational θ-term",
+          "heading": false
+        }
+      ],
+      "extract": "where θG is an integration constant. Inserting this expression for EG into Eq. (27), we get □ ην + Λ 2 G(ην − θGΛ G) = 0 . (30) We see that ην is a massive ﬁeld with the vacuum ex- pectation value exactly at the point ην = θGΛ G, which makes EG zero in the vacuum. From the eﬀective Lagrangian (26) it is clear that an axial rotation of the neutrinos results into the shift of ην by a constant. This conforms the",
+      "extractCut": true
+    },
+    {
+      "id": "page-006",
+      "number": null,
+      "title": "Page 6",
+      "level": 1,
+      "pageStart": 6,
+      "pageEnd": 6,
+      "labelStart": "6",
+      "labelEnd": "6",
+      "words": 887,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "neutrino condensate",
+          "heading": false
+        },
+        {
+          "term": "massless goldstones",
+          "heading": false
+        },
+        {
+          "term": "neutrino ﬂavors",
+          "heading": false
+        },
+        {
+          "term": "neutrino mass",
+          "heading": false
+        },
+        {
+          "term": "anomalous axial",
+          "heading": false
+        },
+        {
+          "term": "breaking scale",
+          "heading": false
+        },
+        {
+          "term": "quantum gravity",
+          "heading": false
+        },
+        {
+          "term": "symmetry breaking",
+          "heading": false
+        }
+      ],
+      "extract": "Quantity QCD Gravity Anomalous axial U (1) symmetry q → exp(iγ5χ )q ν → exp(iγ5χ )ν Anomalous axial U (1) current jµ 5 = ¯qγ µ γ5q j µ 5 = ¯νγ µ γ5ν Corresponding anomalous divergence ∂µ jµ 5 = G ˜G + mq ¯qγ 5q ∂ µ jµ 5 = R ˜R + mν ¯νγ 5ν Corresponding pseudoscalar η′ → ¯qγ 5q/ Λ 2 ην → ¯νγ 5ν/ Λ 2 G Chern-Simons three-form C ≡ AdA − 3 2 AAA, C G ≡ ΓdΓ − 3 2 ΓΓΓ Chern-Pontryagin density E ≡ G ˜G = dC E G ≡ R ˜R =",
+      "extractCut": true
+    },
+    {
+      "id": "page-007",
+      "number": null,
+      "title": "Page 7",
+      "level": 1,
+      "pageStart": 7,
+      "pageEnd": 7,
+      "labelStart": "7",
+      "labelEnd": "7",
+      "words": 822,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "neutrino condensate",
+          "heading": false
+        },
+        {
+          "term": "neutrino masses",
+          "heading": false
+        },
+        {
+          "term": "eﬀective neutrino",
+          "heading": false
+        },
+        {
+          "term": "neutrino mass",
+          "heading": false
+        },
+        {
+          "term": "vacuum condensate",
+          "heading": false
+        },
+        {
+          "term": "neu trino",
+          "heading": false
+        },
+        {
+          "term": "nonperturbative gravitational",
+          "heading": false
+        },
+        {
+          "term": "mass generation",
+          "heading": false
+        }
+      ],
+      "extract": "ν ν ν ν ν ν FIG. 1. Neutrino mass generation through the condensate (crossed blue circles) via nonperturbative interaction (s triped green circle). and an eﬀective neutrino mass term L ⊃ gvv¯νν. (40) There are three important points to notice: (1) The mass term is not forbidden by any symmetries since chiral symmetry is broken by the chiral neu- trino condensate formed through nonperturbative gravitational eﬀects,",
+      "extractCut": true
+    },
+    {
+      "id": "page-008",
+      "number": null,
+      "title": "Page 8",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 979,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "neutrino free-streaming",
+          "heading": false
+        },
+        {
+          "term": "higgs condensate",
+          "heading": false
+        },
+        {
+          "term": "fermion condensate",
+          "heading": false
+        },
+        {
+          "term": "neutrino mass",
+          "heading": false
+        },
+        {
+          "term": "neutrino sector",
+          "heading": false
+        },
+        {
+          "term": "fermion ﬂavors",
+          "heading": false
+        },
+        {
+          "term": "neﬀ",
+          "heading": false
+        },
+        {
+          "term": "oﬀ-diagonal couplings",
+          "heading": false
+        }
+      ],
+      "extract": "determined by the following set of equations: ∂V ∂xj = x∗ j ( ∑ n c2n|x|2(n−1) j ) = 0. (43) It is clear that the vacuum expectation values are de- termined as the roots of the polynomial in the brack- ets and can be diﬀerent and even hierarchical depend- ing on the parameters c2n. The symmetry breaking U (3)L × U (3)R → U (3)V corresponds to a particular choice of a single root, x1 = x2 = x3. While this choice is",
+      "extractCut": true
+    },
+    {
+      "id": "page-009",
+      "number": null,
+      "title": "Page 9",
+      "level": 1,
+      "pageStart": 9,
+      "pageEnd": 9,
+      "labelStart": "9",
+      "labelEnd": "9",
+      "words": 929,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cosmological neutrino",
+          "heading": false
+        },
+        {
+          "term": "neutrino mass",
+          "heading": false
+        },
+        {
+          "term": "neutrino decays",
+          "heading": false
+        },
+        {
+          "term": "enhanced neutrino",
+          "heading": false
+        },
+        {
+          "term": "phase transition",
+          "heading": false
+        },
+        {
+          "term": "mass bound",
+          "heading": false
+        },
+        {
+          "term": "mev",
+          "heading": false
+        },
+        {
+          "term": "couplings",
+          "heading": false
+        }
+      ],
+      "extract": "The smallest possible mass of the heaviest neutrino, mνheavy ∼ 50 meV [55], and the maximal coupling of the condensate to this neutrino, gv = 4 π, requires at least a scale of Λ G ∼ 4 meV. In the following we will thus denote the scale of the phase transition as Λ G ∼ meV, which will serve as a short-hand notation for a possible range of Λ G between 4 and 256 meV. B. Invalidity of cosmological neutrino mass bound",
+      "extractCut": true
+    },
+    {
+      "id": "page-010",
+      "number": null,
+      "title": "Page 10",
+      "level": 1,
+      "pageStart": 10,
+      "pageEnd": 10,
+      "labelStart": "10",
+      "labelEnd": "10",
+      "words": 895,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "neu trino",
+          "heading": false
+        },
+        {
+          "term": "neutrino decays",
+          "heading": false
+        },
+        {
+          "term": "neutrino mass",
+          "heading": false
+        },
+        {
+          "term": "ﬂavor ratio",
+          "heading": false
+        },
+        {
+          "term": "trino ﬂux",
+          "heading": false
+        },
+        {
+          "term": "enhanced decays",
+          "heading": false
+        },
+        {
+          "term": "equal ﬂavor",
+          "heading": false
+        },
+        {
+          "term": "ﬂavor content",
+          "heading": false
+        }
+      ],
+      "extract": "just like the neutrino annihilation, which we will discuss in the next subsection. The process, in which a physical φ particle is emitted, is only suppressed by g2 ij. The decay rate Γ i of the sum of the two processes νi → νj + φ and νi → ¯νj + φ in the rest frame of νi is [52, 68] Γ i = g2 ijmi (45) if we neglect the masses of the ﬁnal states and omit nu- merical factors of order O(10−2). In the medium frame the",
+      "extractCut": true
+    },
+    {
+      "id": "page-011",
+      "number": null,
+      "title": "Page 11",
+      "level": 1,
+      "pageStart": 11,
+      "pageEnd": 11,
+      "labelStart": "11",
+      "labelEnd": "11",
+      "words": 1018,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "relic neutrinos",
+          "heading": false
+        },
+        {
+          "term": "cosmological neutrino",
+          "heading": false
+        },
+        {
+          "term": "low-energy neutrino",
+          "heading": false
+        },
+        {
+          "term": "enhanced neutrino",
+          "heading": false
+        },
+        {
+          "term": "neutrino mass",
+          "heading": false
+        },
+        {
+          "term": "cold dark",
+          "heading": false
+        },
+        {
+          "term": "dark matter",
+          "heading": false
+        },
+        {
+          "term": "phase transition",
+          "heading": false
+        }
+      ],
+      "extract": "states. However, in the following we want to consider other possible fates of the cosmological neutrino back- ground in case this proposal does not hold true. Relic neutrinos and antineutrinos can annihilate into massless Goldstones with an annihilation rate in the non- relativistic limit of [57] Γ( T ) = ⟨σv⟩neq = g4T ( T mν ) 3/ 2 e−mν /T , (53) where σ is the annihilation cross section, v is the neutrino",
+      "extractCut": true
+    },
+    {
+      "id": "page-012",
+      "number": null,
+      "title": "Page 12",
+      "level": 1,
+      "pageStart": 12,
+      "pageEnd": 12,
+      "labelStart": "12",
+      "labelEnd": "12",
+      "words": 878,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "neutrino masses",
+          "heading": false
+        },
+        {
+          "term": "neutrino mass",
+          "heading": false
+        },
+        {
+          "term": "relic neutrinos",
+          "heading": false
+        },
+        {
+          "term": "neutrino decays",
+          "heading": false
+        },
+        {
+          "term": "bound neutrino",
+          "heading": false
+        },
+        {
+          "term": "neutrino state",
+          "heading": false
+        },
+        {
+          "term": "gravitational eﬀects",
+          "heading": false
+        },
+        {
+          "term": "vacuum condensate",
+          "heading": false
+        }
+      ],
+      "extract": "parameter range is diﬀerent. It would be interesting to explore this question in future. V. DISCUSSION AND CONCLUSIONS In the current paper, we presented how neutrino con- densation and small neutrino masses directly emerge from a topological formulation of gravitational anomaly. In order to clarify our argument, we ﬁrst outlined the analogy to well-known QCD eﬀects. Based on [13–15], we recapitulated that gravity",
+      "extractCut": true
+    },
+    {
+      "id": "page-013",
+      "number": null,
+      "title": "Page 13",
+      "level": 1,
+      "pageStart": 13,
+      "pageEnd": 13,
+      "labelStart": "13",
+      "labelEnd": "13",
+      "words": 849,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "dvali",
+          "heading": false
+        },
+        {
+          "term": "phys",
+          "heading": false
+        },
+        {
+          "term": "rev",
+          "heading": false
+        },
+        {
+          "term": "hep-ph",
+          "heading": false
+        },
+        {
+          "term": "lett",
+          "heading": false
+        },
+        {
+          "term": "arxiv",
+          "heading": false
+        },
+        {
+          "term": "black hole",
+          "heading": false
+        },
+        {
+          "term": "nucl",
+          "heading": false
+        }
+      ],
+      "extract": "rather on striking similarities between the topological and anomaly structures of the two theories. Second, the scale Λ G has to be understood not as a scale of perturba- tive strong coupling, but as the exponentially small scale where collective nonperturbative phenomena become im- portant. Finally, we would like to discuss our model’s implica- tions on CP violation in gravity. As shown in [15], the ην boson",
+      "extractCut": true
+    },
+    {
+      "id": "page-014",
+      "number": null,
+      "title": "Page 14",
+      "level": 1,
+      "pageStart": 14,
+      "pageEnd": 14,
+      "labelStart": "14",
+      "labelEnd": "14",
+      "words": 869,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "astro-ph",
+          "heading": false
+        },
+        {
+          "term": "rev",
+          "heading": false
+        },
+        {
+          "term": "phys",
+          "heading": false
+        },
+        {
+          "term": "astropart",
+          "heading": false
+        },
+        {
+          "term": "hep-ph",
+          "heading": false
+        },
+        {
+          "term": "arxiv",
+          "heading": false
+        },
+        {
+          "term": "ligo scientiﬁc",
+          "heading": false
+        },
+        {
+          "term": "hannestad",
+          "heading": false
+        }
+      ],
+      "extract": "[39] W. A. Bardeen, C. T. Hill, and M. Lindner, Phys. Rev. D 41, 1647 (1990). [40] Y. Nambu and G. Jona-Lasinio, Phys. Rev. 122, 345 (1961). [41] Recent Developments in Gauge Theories (edited by G. ’t Hooft et al. , Plenum Press, New York, 1980). [42] G. ’t Hooft, Phys. Rept. 142, 357 (1986). [43] T. Banks, Y. Nir, and N. Seiberg, arXiv:hep-ph/9403203. [44] N. Brambilla et al. , Eur. Phys. J. C74, 2981 (2014),",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "neutrino condensate",
+      "heading": true
+    },
+    {
+      "term": "neutrino mass",
+      "heading": true
+    },
+    {
+      "term": "neutrino vacuum",
+      "heading": false
+    },
+    {
+      "term": "massless neutrino",
+      "heading": false
+    },
+    {
+      "term": "axial neutrino",
+      "heading": false
+    },
+    {
+      "term": "neutrino masses",
+      "heading": false
+    },
+    {
+      "term": "relic neutrino",
+      "heading": false
+    },
+    {
+      "term": "neutrino symmetry",
+      "heading": false
+    },
+    {
+      "term": "cosmological neutrino",
+      "heading": false
+    },
+    {
+      "term": "eﬀective neutrino",
+      "heading": false
+    },
+    {
+      "term": "bound neutrino",
+      "heading": false
+    },
+    {
+      "term": "enhanced neutrino",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "Neutrino mass generation through the condensate (crossed blue circles) via nonperturbative interaction (striped green circle)",
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "not-extracted",
+      "note": "split one section per page; no contents was trusted"
+    },
+    {
+      "kind": "sections",
+      "state": "partial",
+      "count": 14,
+      "note": "one per page, not by heading"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 14 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-1602.03191v4"
+  }
+}

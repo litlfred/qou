@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-9dypa0sr8","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-networks-and-entanglement/electrical-collision-rewrite-bridge.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -178,6 +253,43 @@
       &quot;reviewed_at&quot;: &quot;2026-12-08T00:41:53.663Z&quot;,
       &quot;reviewed_sha&quot;: &quot;0c251307f48d7ea058125d623513c5727532312a&quot;,
       &quot;evidence&quot;: &quot;electrical-collision-rewrite-bridge.lean:22-129: item 1 Kennelly &#39;(s/y)(s/z)/d = x&#39; cyclically + kennellyYDelta (a def, not axiom), trace under units of Matrix n n R over CommRing, writhe invariance under inverse pair and same-sign braid move plus &#39;+-1&#39; shift for a single twist; series &#39;(2c)(2c)/(2c+2c) = c&#39; and subdiv effRes; signedParallelCancel current/lap unchanged over CommRing. Item 2 thomson_edge_power_zero_iff_current_zero and the Dirichlet shift &#39;(1/2) dc (phi u - phi v)^2&#39;. Item 3 over R: resolvent_convex, R_antitone, cushion_oneport_nogo with dropOne = R0 - (R0+(A-1)RA)/A (matches D(A)), Sherman-Morrison drop = cushionDrop, &#39;alpha/beta &lt;= R(0)&#39;; scalar bounds, F(0) = -(kappa alpha), strong-convexity identity, outward force past kappa alpha/rho. Item 4 restitutionSq values. Remark keeps the physical regime reading unproved. Sorry-free, standard axioms. Narrative explains Thomson max-of-affine convexity, convex combination for D(3),D(4), Sherman-Morrison and Cauchy-Schwarz.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f631b1cea8ae&quot;,
+        &quot;ts&quot;: &quot;f8fe8290c611&quot;,
+        &quot;lean&quot;: &quot;2db6f4157e9f&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;evidence&quot;: &quot;Class B: QOU.QuantumNetworks.electrical_collision_rewrite_bridge (sorry-free) states the Y–Δ clause only as the scalar identities ga*gb/d = x etc. and kennellyYDelta, not the network claim &#39;leaving the Kron-reduced terminal response unchanged&#39;; the sorry-free ToricConicOpt.ElectricalCollisionSaddle.kron_r3_star_to_triangle_exact (N.kron ... c a b = N.c a b + x, needs 0&lt;x,y,z) exists but is not a conjunct. Items 1 (series/signed-parallel, trace, writhe), 2, 3 (Cushion.R convex/antitone, dropOne bounds, Sherman–Morrison, α/β ≤ R(0), U_eff/F_rebound) and 4 match.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-20T17:21:54.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;809d3fa1b3f3ad357718de8246382f384e18ac95&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-equiv-review-2026-12-20&quot;,
+        &quot;agent_skill&quot;: &quot;local/proof-narrative-lean-equivalence&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-5&quot;,
+        &quot;agent_date&quot;: &quot;2026-12-20&quot;
+      },
+      &quot;severity&quot;: &quot;major&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f631b1cea8ae&quot;,
+        &quot;ts&quot;: &quot;f8fe8290c611&quot;,
+        &quot;lean&quot;: &quot;3a43387d6600&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;QOU.QuantumNetworks.electrical_collision_rewrite_bridge re-checked whole: new first conjunct (kron_r3_star_to_triangle_exact via stellar_exact, sorry-free) gives (N.kron).c ab/bc/ca = N.c + x/y/z for a degree-3 star u with conductances (s/y, s/z, s/x), matching &#39;recovers the triangle conductances (x, y, z) simultaneously on all three terminal pairs ... leaving the Kron-reduced terminal response unchanged&#39;; x,y,z&gt;0 is forced by passivity, Liouville follows from Connected; items 1-4 (trace, writhe, series/signed-parallel, Thomson, rank-one Dirichlet, R(y) convex/antitone, D(3)&lt;=2D(2), D(4)&lt;=3D(2), Sherman-Morrison drop, rebound/strong convexity, restitution) all match, extra hypotheses on the restitution and cushion-bound conjuncts being instantiable.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-20T17:29:58.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;02b234d9c281f694e4218d3a4a8c09beb6af9c9a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-equiv-review-2026-12-20&quot;,
+        &quot;agent_skill&quot;: &quot;local/proof-narrative-lean-equivalence&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-5&quot;,
+        &quot;agent_date&quot;: &quot;2026-12-20&quot;
+      }
     }
   ]
 }</pre></dd>

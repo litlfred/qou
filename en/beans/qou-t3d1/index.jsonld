@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t3d1",
+  "dcterms:title": "Drain the 15844 admit: split PhaseBoundaryMinorZeros (matrix-use 2, per-theorem 3)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-19T15:00:00Z",
+  "dcterms:modified": "2026-12-19T15:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-t3cf/",
+    "dcterms:identifier": "qou-t3cf",
+    "dcterms:title": "Formalise the cited confinement-phase results (Tarski-Seidenberg boundary count, analytic stability index)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t3d1--drain-15844-admit-split-phaseboundaryminorzeros.md"
+  },
+  "dcterms:description": "On 2026-12-19 at 14:50Z the owner tapped \"Admit temporarily, then drain\" on the card in the thread \"Write proof sketches as full proofs\". This followed the owner's ruling at 13:38Z: \"Not permanent admit on strangulations. Need to fix once others land.\"\n\nAdmitted in PR 15844:\n- `docs/audits/matrix-use-baseline.json`: `lean/QOU/Transcendental/Confinement/PhaseBoundaryMinorZeros.lean` type 2.\n- `docs/audits/transcendental-per-theorem-baseline.json`: the same module, debt 3.\n\nDrain, once the other PRs have landed:\n- Move `laurent_unitZeros_finite`, `principalMinor_unitZeros_finite` and `principalMinor_zeros_gt_one_finite` to a Core module over a domain.\n- State the minors through the End or Gram route. Case 4 of the matrix-to-end skill may keep Matrix; if it does, ask the owner.\n- Run `--shrink` on both baselines.\n\n## 2026-12-19 16:00Z — partly drained (PR 15844, head 5cce558965)\n\n- `laurent_unitZeros_finite` moved to `QOU/Confinement/PhaseBoundaryMinorZeros.lean`, over `[CommRing R] [IsDomain R]`.\n- The per-theorem admit is down from 3 to 2. The two principal-minor theorems stay in the Transcendental module, now stated over a generic domain.\n- A first attempt (c4185b2bfb) moved them to Core too. The pre-transcription ratchet then flagged the module as new post-transcription T4 (0 -> 4), so it was reverted.\n- What is left: debt 2 and matrix-use type 2. Clearing either needs a Matrix-free statement of the minors, or an owner ruling that T4 Gram-minor modules may sit outside the boundary."
+}

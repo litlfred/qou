@@ -1,0 +1,48 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1706.03821v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1706.03821v2#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "6-6"
+   },
+   {
+    "claim": "arxiv-1706.03821v2#result:",
+    "kind": "result",
+    "status": "none",
+    "pages": "1"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "The strong coupling from a nonperturbative determination of the Λ parameter in three-flavor QCD",
+  "reference": "bruno-etal2017",
+  "authors": [
+   "M. Bruno",
+   "M. Dalla Brida",
+   "P. Fritzsch",
+   "T. Korzec",
+   "A. Ramos",
+   "S. Schaefer",
+   "H. Simma",
+   "S. Sint",
+   "R. Sommer"
+  ],
+  "issued": "2017",
+  "container": "Physical Review Letters",
+  "url": "https://doi.org/10.1103/PhysRevLett.119.102001"
+ }
+}

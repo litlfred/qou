@@ -585,11 +585,11 @@
           "heading": true
         },
         {
-          "term": "potential function",
+          "term": "dz1dz",
           "heading": false
         },
         {
-          "term": "exp",
+          "term": "potential function",
           "heading": false
         }
       ],
@@ -657,12 +657,12 @@
       "heading": false
     },
     {
-      "term": "whitehead link",
-      "heading": true
-    },
-    {
       "term": "frac right",
       "heading": false
+    },
+    {
+      "term": "whitehead link",
+      "heading": true
     },
     {
       "term": "frac left",

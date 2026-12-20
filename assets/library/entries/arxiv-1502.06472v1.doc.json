@@ -658,12 +658,12 @@
           "heading": false
         },
         {
-          "term": "normal",
-          "heading": true
-        },
-        {
           "term": "bokut",
           "heading": false
+        },
+        {
+          "term": "normal",
+          "heading": true
         },
         {
           "term": "standard normal",

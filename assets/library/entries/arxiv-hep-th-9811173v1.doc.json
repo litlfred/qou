@@ -881,11 +881,11 @@
           "heading": false
         },
         {
-          "term": "todo",
+          "term": "frac right",
           "heading": false
         },
         {
-          "term": "frac right",
+          "term": "todo",
           "heading": false
         }
       ],
@@ -965,11 +965,11 @@
           "heading": false
         },
         {
-          "term": "clausen values",
+          "term": "right left",
           "heading": false
         },
         {
-          "term": "right left",
+          "term": "clausen values",
           "heading": false
         },
         {
@@ -1236,12 +1236,12 @@
           "heading": false
         },
         {
-          "term": "essential dihedral",
+          "term": "meitner",
           "heading": false
         },
         {
-          "term": "hyperbolic",
-          "heading": true
+          "term": "essential dihedral",
+          "heading": false
         }
       ],
       "extract": "In [@DD], Andrei Davydychev and Bob Delbourgo made a fine discovery: the dilogarithms of the box diagram for particle scattering are those which give the volume of a tetrahedron in hyperbolic 3-space (or its analytic continuation). In the 3-dimensional [@Nickel] studies of statistical physics, one-loop Feynman diagrams yield logarithms; in the 4 space-time dimensions of relativistic quantum field theory (QFT), they",
@@ -1356,11 +1356,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "feynman knots",
+          "term": "dedekind zeta",
           "heading": true
         },
         {
-          "term": "dedekind zeta",
+          "term": "feynman knots",
           "heading": true
         },
         {
@@ -1620,11 +1620,11 @@
           "heading": false
         },
         {
-          "term": "feynman diagrams",
+          "term": "schl aﬂi",
           "heading": false
         },
         {
-          "term": "schl aﬂi",
+          "term": "feynman diagrams",
           "heading": false
         }
       ],

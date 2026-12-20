@@ -404,11 +404,11 @@
           "heading": false
         },
         {
-          "term": "continuous fourier",
+          "term": "wrapped central",
           "heading": false
         },
         {
-          "term": "wrapped central",
+          "term": "continuous fourier",
           "heading": false
         }
       ],
@@ -607,11 +607,11 @@
           "heading": false
         },
         {
-          "term": "dyson brownian",
+          "term": "frac vert",
           "heading": false
         },
         {
-          "term": "frac vert",
+          "term": "dyson brownian",
           "heading": false
         },
         {
@@ -1135,15 +1135,15 @@
           "heading": false
         },
         {
-          "term": "fourier dyson",
-          "heading": false
-        },
-        {
           "term": "rangle alpha",
           "heading": false
         },
         {
           "term": "mathbf alpha",
+          "heading": false
+        },
+        {
+          "term": "fourier dyson",
           "heading": false
         }
       ],

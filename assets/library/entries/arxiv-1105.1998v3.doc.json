@@ -353,12 +353,12 @@
           "heading": false
         },
         {
-          "term": "connection formula",
-          "heading": true
-        },
-        {
           "term": "frac zeta",
           "heading": false
+        },
+        {
+          "term": "connection formula",
+          "heading": true
         },
         {
           "term": "hankel function",
@@ -453,19 +453,19 @@
           "heading": false
         },
         {
-          "term": "q-bessel",
-          "heading": false
-        },
-        {
           "term": "differential equations",
           "heading": false
         },
         {
-          "term": "hahn",
+          "term": "q-bessel",
           "heading": false
         },
         {
           "term": "zhang",
+          "heading": false
+        },
+        {
+          "term": "hahn",
           "heading": false
         },
         {

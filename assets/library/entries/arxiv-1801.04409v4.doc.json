@@ -430,11 +430,11 @@
           "heading": false
         },
         {
-          "term": "charneg",
+          "term": "lambda dim",
           "heading": false
         },
         {
-          "term": "lambda dim",
+          "term": "charneg",
           "heading": false
         },
         {
@@ -518,11 +518,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnite dimensionality",
+          "term": "monoidal functor",
           "heading": false
         },
         {
-          "term": "monoidal functor",
+          "term": "ﬁnite dimensionality",
           "heading": false
         },
         {
@@ -530,11 +530,11 @@
           "heading": false
         },
         {
-          "term": "exists pivotal",
+          "term": "morphism spaces",
           "heading": false
         },
         {
-          "term": "morphism spaces",
+          "term": "exists pivotal",
           "heading": false
         }
       ],
@@ -654,12 +654,12 @@
           "heading": false
         },
         {
-          "term": "negli",
-          "heading": false
-        },
-        {
           "term": "surjective tensor",
           "heading": true
+        },
+        {
+          "term": "negli",
+          "heading": false
         },
         {
           "term": "negligible",

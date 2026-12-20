@@ -597,11 +597,11 @@
           "heading": false
         },
         {
-          "term": "mapsto alpha",
+          "term": "alpha end",
           "heading": false
         },
         {
-          "term": "alpha end",
+          "term": "mapsto alpha",
           "heading": false
         },
         {
@@ -908,7 +908,7 @@
           "heading": false
         },
         {
-          "term": "through bmw",
+          "term": "item forall",
           "heading": false
         }
       ],

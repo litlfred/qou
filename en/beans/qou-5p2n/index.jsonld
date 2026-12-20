@@ -14,7 +14,8 @@
   "dcterms:modified": "2026-12-08T22:56:14Z",
   "dcterms:isPartOf": {
     "@id": "../qou-spz0/",
-    "dcterms:identifier": "qou-spz0"
+    "dcterms:identifier": "qou-spz0",
+    "dcterms:title": "Spec(Z) Adelic Sewing, q-Difference Galois Strangulation, Finite-Ring CA & Emergent q-Spacetime"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5p2n--package-p2-radical-free-hoefsmit-specht-h3q-borromean-v3.md"

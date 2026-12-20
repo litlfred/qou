@@ -507,11 +507,11 @@
           "heading": false
         },
         {
-          "term": "feynman integrals",
+          "term": "sunset case",
           "heading": false
         },
         {
-          "term": "sunset case",
+          "term": "feynman integrals",
           "heading": false
         },
         {
@@ -1506,11 +1506,11 @@
           "heading": false
         },
         {
-          "term": "spencer bloch",
+          "term": "classes inh",
           "heading": false
         },
         {
-          "term": "classes inh",
+          "term": "spencer bloch",
           "heading": false
         },
         {
@@ -1721,10 +1721,6 @@
           "heading": false
         },
         {
-          "term": "hep-ph",
-          "heading": false
-        },
-        {
           "term": "spencer bloch",
           "heading": false
         },
@@ -1734,6 +1730,10 @@
         },
         {
           "term": "mirror symmetry",
+          "heading": false
+        },
+        {
+          "term": "hep-ph",
           "heading": false
         }
       ],

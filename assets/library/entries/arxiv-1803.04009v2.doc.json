@@ -291,7 +291,7 @@
           "heading": false
         },
         {
-          "term": "flavor symmetry",
+          "term": "irred",
           "heading": false
         }
       ],
@@ -479,7 +479,7 @@
           "heading": false
         },
         {
-          "term": "superpotential coupling",
+          "term": "twisted superpotential",
           "heading": false
         }
       ],
@@ -563,7 +563,7 @@
           "heading": true
         },
         {
-          "term": "ﬂat connection",
+          "term": "boundary cycle",
           "heading": false
         }
       ],
@@ -587,11 +587,11 @@
           "heading": true
         },
         {
-          "term": "monopole charge",
+          "term": "dgg theory",
           "heading": false
         },
         {
-          "term": "dgg theory",
+          "term": "monopole charge",
           "heading": false
         },
         {
@@ -711,11 +711,11 @@
           "heading": false
         },
         {
-          "term": "dehn-filled",
+          "term": "text weeks",
           "heading": false
         },
         {
-          "term": "text weeks",
+          "term": "dehn-filled",
           "heading": false
         },
         {
@@ -1019,7 +1019,7 @@
           "heading": false
         },
         {
-          "term": "arxiv",
+          "term": "tachikawa",
           "heading": false
         },
         {
@@ -1027,7 +1027,7 @@
           "heading": false
         },
         {
-          "term": "tachikawa",
+          "term": "jhep",
           "heading": false
         }
       ],
@@ -1098,16 +1098,16 @@
       "heading": false
     },
     {
+      "term": "dgg label",
+      "heading": false
+    },
+    {
       "term": "topological symmetry",
       "heading": false
     },
     {
       "term": "symmetry enhancement",
       "heading": true
-    },
-    {
-      "term": "dgg label",
-      "heading": false
     }
   ],
   "pageLabels": [

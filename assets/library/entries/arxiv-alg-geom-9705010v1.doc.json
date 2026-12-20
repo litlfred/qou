@@ -498,11 +498,11 @@
           "heading": false
         },
         {
-          "term": "string theory",
+          "term": "seiberg-witten",
           "heading": false
         },
         {
-          "term": "seiberg-witten",
+          "term": "string theory",
           "heading": false
         },
         {
@@ -510,7 +510,7 @@
           "heading": false
         },
         {
-          "term": "physical theory",
+          "term": "monopole equations",
           "heading": false
         }
       ],
@@ -634,11 +634,11 @@
           "heading": true
         },
         {
-          "term": "coupling constant",
+          "term": "lagrangian density",
           "heading": false
         },
         {
-          "term": "lagrangian density",
+          "term": "coupling constant",
           "heading": false
         },
         {
@@ -690,12 +690,12 @@
           "heading": false
         },
         {
-          "term": "supersymmetry",
-          "heading": true
-        },
-        {
           "term": "odd directions",
           "heading": false
+        },
+        {
+          "term": "supersymmetry",
+          "heading": true
         }
       ],
       "extract": "Supermathematics is the habit of adding the preﬁx “super” to ordinary, com- mutative objects, to denote their sign-commutative generalization. Thus, a super space is a locally ringed topological space whose structure sheaf O = O0 ⊕O1 is Z2 graded, O0 is central, and multiplication O1 × O1 →O0 is skew symmetric. Aﬃne super space Rm,n is the topologcal space Rm with the sheaf C∞(Rm) ⊗Λ·(Rn) and the Z2 grading coming",
@@ -822,11 +822,11 @@
           "heading": false
         },
         {
-          "term": "loop around",
+          "term": "elliptic curve",
           "heading": false
         },
         {
-          "term": "elliptic curve",
+          "term": "loop around",
           "heading": false
         },
         {

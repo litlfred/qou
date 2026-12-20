@@ -727,12 +727,12 @@
           "heading": false
         },
         {
-          "term": "quark masses",
-          "heading": false
-        },
-        {
           "term": "chiral",
           "heading": true
+        },
+        {
+          "term": "quark masses",
+          "heading": false
         },
         {
           "term": "massless theory",
@@ -1031,12 +1031,12 @@
           "heading": true
         },
         {
-          "term": "chiral transformation",
-          "heading": false
-        },
-        {
           "term": "leutwyler",
           "heading": true
+        },
+        {
+          "term": "chiral transformation",
+          "heading": false
         },
         {
           "term": "gasser",
@@ -1123,12 +1123,12 @@
           "heading": false
         },
         {
-          "term": "stands",
-          "heading": true
+          "term": "txl",
+          "heading": false
         },
         {
-          "term": "rab",
-          "heading": false
+          "term": "stands",
+          "heading": true
         }
       ],
       "extract": "^ab I F• -- tr([A\",Ah]F,) ~ab u tr = ~tr ([A , A,][A ~, A~'])+] tr ({A\", Ah}o \") (7.10) The contribution of the one-loop graphs to the generating functional is given by the gaussian integral ........... I d/z[~c] e e,.Z (t/2 = N(det D) -~/: . (7.1 I) To evaluate Zo.¢ toop we therefore need to calculate the determinant of the differential operator D: Zone ~oor = ~i In det D. (7.12) We regularize the determinant by",
@@ -1713,11 +1713,11 @@
           "heading": false
         },
         {
-          "term": "chiral perturbation",
+          "term": "low-energy expansion",
           "heading": false
         },
         {
-          "term": "low-energy expansion",
+          "term": "chiral perturbation",
           "heading": false
         },
         {
@@ -1773,12 +1773,12 @@
           "heading": false
         },
         {
-          "term": "coupling constant",
-          "heading": false
-        },
-        {
           "term": "leutwyler",
           "heading": true
+        },
+        {
+          "term": "coupling constant",
+          "heading": false
         }
       ],
       "extract": "J. Gasser. H. Leutwyler / Chiral perturbation theory are measured (Ao,~o = 0.21, At =0.22, AM = +0.09) and which (at the order in the low-energy expansion we are considering) are determined by the constants L~, L7 and L~. It therefore suffices to solve the three relations (10.10) - (10.12) for L~, L7 and L~. The result for L7 is L7 = -(0.4±0.15). 10 -3 . (12.18) The sign is negative, as is required if the 71' is the",
@@ -1953,11 +1953,11 @@
           "heading": false
         },
         {
-          "term": "coupling constants",
+          "term": "scattering lengths",
           "heading": false
         },
         {
-          "term": "scattering lengths",
+          "term": "coupling constants",
           "heading": false
         },
         {
@@ -1985,11 +1985,11 @@
           "heading": false
         },
         {
-          "term": "zweig",
+          "term": "p-k",
           "heading": false
         },
         {
-          "term": "p-k",
+          "term": "zweig",
           "heading": false
         }
       ],
@@ -2013,19 +2013,19 @@
           "heading": false
         },
         {
-          "term": "infrared stable",
-          "heading": false
-        },
-        {
           "term": "mass ratios",
           "heading": false
         },
         {
-          "term": "infrared singularities",
+          "term": "infrared stable",
           "heading": false
         },
         {
           "term": "fixed ratios",
+          "heading": false
+        },
+        {
+          "term": "infrared singularities",
           "heading": false
         },
         {
@@ -2150,15 +2150,15 @@
           "heading": false
         },
         {
-          "term": "lett",
-          "heading": false
-        },
-        {
           "term": "vecchia",
           "heading": false
         },
         {
-          "term": "zakharov",
+          "term": "lett",
+          "heading": false
+        },
+        {
+          "term": "shifman",
           "heading": false
         }
       ],

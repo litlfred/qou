@@ -346,7 +346,7 @@
           "heading": false
         },
         {
-          "term": "potential",
+          "term": "bsf",
           "heading": false
         }
       ],
@@ -386,11 +386,11 @@
           "heading": false
         },
         {
-          "term": "energy density",
+          "term": "phi infty",
           "heading": false
         },
         {
-          "term": "phi infty",
+          "term": "energy density",
           "heading": false
         },
         {
@@ -707,12 +707,12 @@
       "heading": false
     },
     {
-      "term": "breaking potential",
-      "heading": false
-    },
-    {
       "term": "energy isosurfaces",
       "heading": true
+    },
+    {
+      "term": "breaking potential",
+      "heading": false
     }
   ],
   "pageLabels": [

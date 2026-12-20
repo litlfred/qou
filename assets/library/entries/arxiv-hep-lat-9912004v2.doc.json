@@ -401,11 +401,11 @@
           "heading": false
         },
         {
-          "term": "lowest",
+          "term": "chrmt",
           "heading": false
         },
         {
-          "term": "chrmt",
+          "term": "lowest",
           "heading": false
         }
       ],
@@ -589,11 +589,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "damgaard",
           "heading": false
         },
         {
-          "term": "damgaard",
+          "term": "phys",
           "heading": false
         },
         {
@@ -647,11 +647,11 @@
       "heading": false
     },
     {
-      "term": "chiral phase",
+      "term": "chrmt space",
       "heading": false
     },
     {
-      "term": "chrmt space",
+      "term": "chiral phase",
       "heading": false
     },
     {

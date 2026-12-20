@@ -32,6 +32,7 @@
     "papers/quantum-observable-universe/blocks/prop-demand-stability"
   ],
   "leanRef": "qou:QOU.Nuclear.NilssonDeformedShellAndOddOddPairing.nilsson_oddodd_and_translead_cliff_package",
+  "leanVerified": true,
   "text": "nilsson-deformed-shell-and-oddodd-pairing-proof.md",
   "provenance": "authored"
 }
@@ -67,7 +68,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-nilsson-deformed-shell-and-oddodd-pairing</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:nilsson-deformed-shell-and-oddodd-pairing">en/quantum-observable-universe/#prf:nilsson-deformed-shell-and-oddodd-pairing</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the Nilsson quadrupole subshell trace-zero open-shell gain, Gallagher--Moszkowski odd-odd residual pairing <code class="language-math math-inline">\alpha</code>-invariance, and trans-magic closed-shell cliff asymmetry.</strong> The three claims follow over <code class="language-math math-inline">R</code> by denominator-free polynomial telescoping across half-integer Kramers projections, mod-<code class="language-math math-inline">2</code> parity preservation along two-proton two-neutron steps, and chord-versus-cusp comparison on <code class="language-math math-inline">w > 2</code>.</p>
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>Proof of the Nilsson quadrupole subshell trace-zero open-shell gain, Gallagher--Moszkowski odd-odd residual pairing <code class="language-math math-inline">\alpha</code>-invariance, and trans-magic closed-shell cliff asymmetry.</strong> The three claims follow over <code class="language-math math-inline">R</code> by denominator-free polynomial telescoping across half-integer Kramers projections, mod-<code class="language-math math-inline">2</code> parity preservation along two-proton two-neutron steps, and chord-versus-cusp comparison on <code class="language-math math-inline">w > 2</code>.</p>
 <p><em>Item 1.</em> Induction on <code class="language-math math-inline">m \in \mathbb{N}</code> shows that the partial sum of <code class="language-math math-inline">q_2(n, k) = 3(2k + 1)^2 - (2n + 1)(2n + 3)</code> satisfies the closed polynomial identity</p>
 <pre><code class="language-math math-display">\sum_{k = 0}^{m - 1} q_2(n, k) = 4m\bigl(m^2 - (n + 1)^2\bigr)</code></pre>
 <p>in every commutative ring <code class="language-math math-inline">R</code> (<a href="../../../../../en/quantum-observable-universe/#prop:framing-spin-orbit-belt-scale">Jones--Wenzl ribbon spin--orbit shape</a>). At <code class="language-math math-inline">m = 0</code>, both sides vanish. Assuming the formula at <code class="language-math math-inline">m</code>, adding <code class="language-math math-inline">q_2(n, m) = 3(2m + 1)^2 - (2n + 1)(2n + 3) = 12m^2 + 12m + 3 - (4n^2 + 8n + 3) = 12m^2 + 12m - 4n^2 - 8n</code> gives</p>
@@ -80,7 +81,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">w\,(4\,s_{\mathrm{cusp}} - \Delta_{\mathrm{quad}}) = 4w\,s_{\mathrm{cusp}} - 8\,s_{\mathrm{cusp}} = (w - 2)(4\,s_{\mathrm{cusp}}).</code></pre>
 <p>Since <code class="language-math math-inline">2 &#x3C; w</code> implies <code class="language-math math-inline">0 &#x3C; w - 2</code> and <code class="language-math math-inline">0 &#x3C; w</code>, and <code class="language-math math-inline">0 &#x3C; s_{\mathrm{cusp}}</code> implies <code class="language-math math-inline">0 &#x3C; 4\,s_{\mathrm{cusp}}</code>, the right-hand side <code class="language-math math-inline">(w - 2)(4\,s_{\mathrm{cusp}})</code> is strictly positive in <code class="language-math math-inline">R</code>; canceling the positive left factor <code class="language-math math-inline">w > 0</code> forces <code class="language-math math-inline">0 &#x3C; 4\,s_{\mathrm{cusp}} - \Delta_{\mathrm{quad}}</code>, that is, <code class="language-math math-inline">\Delta_{\mathrm{quad}} &#x3C; 4\,s_{\mathrm{cusp}}</code>. Finally, <code class="language-math math-inline">s_{\mathrm{in},N} &#x3C; s_{\mathrm{out},Z}</code> gives <code class="language-math math-inline">s_{\mathrm{out},Z} - s_{\mathrm{in},N} > 0</code> and therefore <code class="language-math math-inline">2(s_{\mathrm{out},Z} - s_{\mathrm{in},N}) > 0</code>.</p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/nilsson-deformed-shell-and-oddodd-pairing-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/nilsson-deformed-shell-and-oddodd-pairing-proof.md</a>.</p>
@@ -91,6 +92,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Proof of the Nilsson quadrupole subshell trace-zero open-shell gain, Gallagher--Moszkowski odd-odd residual pairing $\alpha$-invariance, and trans-magic closed-shell cliff asymmetry</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-nilsson-deformed-shell-and-oddodd-pairing</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-categorical-lagrangian</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale</li><li>papers/quantum-observable-universe/blocks/prop-demand-stability</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Nuclear.NilssonDeformedShellAndOddOddPairing.nilsson_oddodd_and_translead_cliff_package</dd>
+<dt>leanVerified</dt><dd>true</dd>
 <dt>text</dt><dd>nilsson-deformed-shell-and-oddodd-pairing-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

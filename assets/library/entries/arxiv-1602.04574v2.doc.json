@@ -868,19 +868,15 @@
           "heading": false
         },
         {
-          "term": "asymmetric exclusion",
-          "heading": false
-        },
-        {
           "term": "okado",
           "heading": false
         },
         {
-          "term": "maruyama",
+          "term": "asymmetric exclusion",
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "maruyama",
           "heading": false
         },
         {
@@ -889,6 +885,10 @@
         },
         {
           "term": "tetrahedron equation",
+          "heading": false
+        },
+        {
+          "term": "phys",
           "heading": false
         }
       ],

@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-1g0d75rtczl","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/color-tube-extensive-channel-and-spectral-pair-weight.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -142,6 +217,38 @@
       &quot;reviewed_at&quot;: &quot;2026-12-09T01:10:43.028Z&quot;,
       &quot;reviewed_sha&quot;: &quot;17512756514167e9821596b6258d2fde843b5e85&quot;,
       &quot;notes&quot;: &quot;Verified exact 1-to-1 correspondence across all 4 items of thm:color-tube-extensive-channel-and-spectral-pair-weight / prf:color-tube-extensive-channel-and-spectral-pair-weight and colorTube_extensive_and_spectralPairWeight_package in QOU/Nuclear/ColorTubeExtensiveChannelAndSpectralPairWeight.lean (Stage T2, 0 sorry, 0 custom axioms, 0 R/C, 0 [Field], 0 classical, 0 Matrix).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3cba63a03a00&quot;,
+        &quot;ts&quot;: &quot;3739f82ed71d&quot;,
+        &quot;lean&quot;: &quot;43d55ffa41e1&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-rs2-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T14:40:44.967468Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
+      &quot;evidence&quot;: &quot;Lean OK (lean-direct exit 0, package axioms [propext, Classical.choice, Quot.sound]) and statement items 1-4 match colorTube_extensive_and_spectralPairWeight_package (ColorTubeExtensiveChannelAndSpectralPairWeight.lean:424) incl. the TwoEndpointPivotalClosedLoopUnit hyp c(1-q^-1)=q^2 stated in item 2. But the narrative proof, item 2, justifies monotonicity of M1 with a wrong formula: it says M1(y)-M1(x) has cleared numerator (y-x)((1-x)(1-y)+3(1+x)(1-y)+3(1+y)(1-x)-(1-x)(1-y)) = 6(1-xy)(y-x). The correct cleared numerator over (1-x)^3(1-y)^3 is (y-x)(2(a^2+ab+b^2)-ab(a+b)) with a=1-x, b=1-y. Counterexample x=0,y=1/2: true numerator 1.375, formula gives 3 (factor 2.75 vs 3). The conclusion (strictly increasing on [0,1)) is true and Lean proves it (spectralMultiplierM1_strictMono in LinearSpectralMeasureReduction.lean). Needs fix: replace the parenthetical with the correct factorisation and positivity reason a^2(2-b)+b^2(2-a)+2ab&gt;0.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3cba63a03a00&quot;,
+        &quot;ts&quot;: &quot;3739f82ed71d&quot;,
+        &quot;lean&quot;: &quot;43d55ffa41e1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fix14-review-ra-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T16:38:13.053458Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b0733af822335162ec7e11ed91a6e64f3789eaaa&quot;,
+      &quot;evidence&quot;: &quot;Supersedes the 2026-12-18T14:40 fail (wrong monotonicity numerator in the proof). Lean OK (lean-direct exit 0 with rebuilt deps in private overlay, colorTube_extensive_and_spectralPairWeight_package axioms propext/Classical.choice/Quot.sound); statement items 1-4 unchanged and match the package (ColorTubeExtensiveChannelAndSpectralPairWeight.lean:424). Proof item 2 now has the correct cleared numerator (y-x)(2(a^2+ab+b^2)-ab(a+b)) = (y-x)(a^2(2-b)+b^2(2-a)+2ab), a=1-x,b=1-y (hand-checked: (2-b)a^3-(2-a)b^3 = (a-b)(2(a^2+ab+b^2)-ab(a+b))), positive for 0&lt;=x&lt;y&lt;1.&quot;
     }
   ]
 }</pre></dd>

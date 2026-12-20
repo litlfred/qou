@@ -1,0 +1,272 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1602.03191v4",
+  "blocks": [
+    {
+      "id": "library/arxiv-1602.03191v4/blocks/prose-page-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 1",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/page-001.md",
+      "narrative": null,
+      "content": "arXiv:1602.03191v4  [hep-ph]  28 Sep 2016\nSmall neutrino masses from gravitational θ-term\nGia Dvali 1, 2, 3 and Lena Funcke 1, 2∗\n1 Arnold Sommerfeld Center, Ludwig-Maximilians-Universit ¨ at, Theresienstraße 37, 80333 M¨ unchen, Germany\n2 Max-Planck-Institut f¨ ur Physik, F¨ ohringer Ring 6, 80805 M¨ unchen, Germany and\n3 Center for Cosmology and Particle Physics, Department of Ph ysics,\nNew York University, 4 Washington Place, New York, NY 10003, USA\n(Dated: September 29, 2016)\nWe present how a neutrino condensate and small neutrino mass es emerge from a topological for-\nmulation of gravitat",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.03191v4/blocks/prose-page-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 2",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/page-002.md",
+      "narrative": null,
+      "content": "QCD have a similar topological structure: the gravita-\ntional Chern-Simons three-form enters the Higgs phase\nprovided the theory contains a fermion with zero bare\nmass, such as the neutrino. As shown in [15], an im-\nportant consequence of this three-form Higgs eﬀect fol-\nlows for the neutrinos: they are the analogon to the light\nquarks in QCD, and consequently the neutrino sector de-\nlivers a pseudo-Goldstone boson of broken axial neutrino\nsymmetry, ην , which becomes a longitudinal component\nof the Chern-Simons gauge three-form and generates a\nmass gap in the theory. This pseudo-Goldstone bos",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.03191v4/blocks/prose-page-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 3",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/page-003.md",
+      "narrative": null,
+      "content": "its topological vacuum susceptibility ⟨G ˜G, G ˜G⟩ does not\nvanish in the limit of zero momentum,\n⟨G ˜G, G ˜G⟩q→0 ≡ lim\nq→0\n∫\nd4x eiqx⟨T [G ˜G(x)G ˜G(0)]⟩\n= const ⁄= 0. (7)\nExpressed in terms of the ﬁeld C, the nonvanishing corre-\nlator (7) implies that C has a massless pole for vanishing\nmomentum,\n⟨C, C⟩q→0 = 1\nq2 , (8)\nimplying that C is a massless gauge ﬁeld. This fact com-\nbined with the gauge symmetry of C leads to the follow-\ning eﬀective Lagrangian describing the topological struc-\nture of the QCD vacuum, which is simply a gauge theory\nof the massless three-form C [13]:\nL = 1\nΛ 4 E2 + θ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.03191v4/blocks/prose-page-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 4",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/page-004.md",
+      "narrative": null,
+      "content": "Here, Γ is the Christoﬀel connection, R is the Riemann\ntensor, and ˜R is its Hodge dual.\nOur starting assumption is that in the absence of mass-\nless fermions (for example in a theory with pure gravity)\nthe gravitational vacuum angle θG would be physical, i.e.,\nthe topological vacuum susceptibility would not vanish,\n⟨R ˜R, R ˜R⟩q→0 = const ⁄= 0. (18)\nThe strength of the correlator ⟨R ˜R, R ˜R⟩q→0 is given by a\nscale Λ G, which will appear as an eﬀective cutoﬀ scale in\na low-energy theory of the gravitational three-form CG.\nThe scale Λ G is unknown and will be treated as a param-\neter, solely ﬁ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.03191v4/blocks/prose-page-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 5",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/page-005.md",
+      "narrative": null,
+      "content": "where θG is an integration constant.\nInserting this expression for EG into Eq. (27), we get\n□ ην + Λ 2\nG(ην − θGΛ G) = 0 . (30)\nWe see that ην is a massive ﬁeld with the vacuum ex-\npectation value exactly at the point ην = θGΛ G, which\nmakes EG zero in the vacuum.\nFrom the eﬀective Lagrangian (26) it is clear that an\naxial rotation of the neutrinos results into the shift of\nην by a constant. This conforms the self-consistency of\nthe statement that ην is a pseudo-Goldstone boson of\nthe spontaneously broken axial neutrino symmetry. It is\nobvious to identify the order parameter of this symmetry\nb",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.03191v4/blocks/prose-page-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 6",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/page-006.md",
+      "narrative": null,
+      "content": "Quantity QCD Gravity\nAnomalous axial U (1) symmetry q → exp(iγ5χ )q ν → exp(iγ5χ )ν\nAnomalous axial U (1) current jµ\n5 = ¯qγ µ γ5q j µ\n5 = ¯νγ µ γ5ν\nCorresponding anomalous divergence ∂µ jµ\n5 = G ˜G + mq ¯qγ 5q ∂ µ jµ\n5 = R ˜R + mν ¯νγ 5ν\nCorresponding pseudoscalar η′ → ¯qγ 5q/ Λ 2 ην → ¯νγ 5ν/ Λ 2\nG\nChern-Simons three-form C ≡ AdA − 3\n2 AAA, C G ≡ ΓdΓ − 3\n2 ΓΓΓ\nChern-Pontryagin density E ≡ G ˜G = dC E G ≡ R ˜R = dCG\nTopological vacuum susceptibility ⟨G ˜G⟩q→0 = −θmq⟨¯qq⟩ ⟨ R ˜R⟩q→0 = −θGmν ⟨¯νν ⟩\nTABLE I. Overview of the analogy between QCD and gravity. For simplicity, only a single fermion ﬂ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.03191v4/blocks/prose-page-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 7",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/page-007.md",
+      "narrative": null,
+      "content": "ν\nν\nν\nν\nν\nν\nFIG. 1. Neutrino mass generation through the condensate\n(crossed blue circles) via nonperturbative interaction (s triped\ngreen circle).\nand an eﬀective neutrino mass term\nL ⊃ gvv¯νν. (40)\nThere are three important points to notice:\n(1) The mass term is not forbidden by any symmetries\nsince chiral symmetry is broken by the chiral neu-\ntrino condensate formed through nonperturbative\ngravitational eﬀects, as shown in Fig. 1.\n(2) We are not making any extra assumption when\npointing out that the neutrino condensate provides\neﬀective neutrino masses. This anomalous neutrino\nmass generati",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.03191v4/blocks/prose-page-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 8",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/page-008.md",
+      "narrative": null,
+      "content": "determined by the following set of equations:\n∂V\n∂xj\n= x∗\nj\n( ∑\nn\nc2n|x|2(n−1)\nj\n)\n= 0. (43)\nIt is clear that the vacuum expectation values are de-\ntermined as the roots of the polynomial in the brack-\nets and can be diﬀerent and even hierarchical depend-\ning on the parameters c2n. The symmetry breaking\nU (3)L × U (3)R → U (3)V corresponds to a particular\nchoice of a single root, x1 = x2 = x3. While this choice\nis conventionally assumed to be realized in QCD, there\nis no a priori reason to expect the same in other cases.\nIV. PHENOMENOLOGICAL IMPLICATIONS\nAs we presented in the Introduction, nu",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.03191v4/blocks/prose-page-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 9",
+      "pageStart": 9,
+      "pageEnd": 9,
+      "target": "../sections/page-009.md",
+      "narrative": null,
+      "content": "The smallest possible mass of the heaviest neutrino,\nmνheavy ∼ 50 meV [55], and the maximal coupling of the\ncondensate to this neutrino, gv = 4 π, requires at least\na scale of Λ G ∼ 4 meV. In the following we will thus\ndenote the scale of the phase transition as Λ G ∼ meV,\nwhich will serve as a short-hand notation for a possible\nrange of Λ G between 4 and 256 meV.\nB. Invalidity of cosmological neutrino mass bound\nThe recent idea of a neutrinoless universe [57] sparked a\nlot of excitement among cosmologists since it eludes the\ncosmological neutrino mass bound emerging from large\nscale structure",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.03191v4/blocks/prose-page-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 10",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "../sections/page-010.md",
+      "narrative": null,
+      "content": "just like the neutrino annihilation, which we will discuss\nin the next subsection.\nThe process, in which a physical φ particle is emitted,\nis only suppressed by g2\nij. The decay rate Γ i of the sum\nof the two processes νi → νj + φ and νi → ¯νj + φ in the\nrest frame of νi is [52, 68]\nΓ i = g2\nijmi (45)\nif we neglect the masses of the ﬁnal states and omit nu-\nmerical factors of order O(10−2). In the medium frame\nthe rate is reduced by a Lorentz factor of mi/E.\nThis transfers for the lowest possible normal-ordered\nmasses of m1 = 0 meV, m2 = 9 meV, and m3 = 50 meV\n[55] into the neutrino rest-frame",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.03191v4/blocks/prose-page-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 11",
+      "pageStart": 11,
+      "pageEnd": 11,
+      "target": "../sections/page-011.md",
+      "narrative": null,
+      "content": "states. However, in the following we want to consider\nother possible fates of the cosmological neutrino back-\nground in case this proposal does not hold true.\nRelic neutrinos and antineutrinos can annihilate into\nmassless Goldstones with an annihilation rate in the non-\nrelativistic limit of [57]\nΓ( T ) = ⟨σv⟩neq = g4T\n( T\nmν\n) 3/ 2\ne−mν /T , (53)\nwhere σ is the annihilation cross section, v is the neutrino\nvelocity, neq is the neutrino equilibrium density, and g is\nthe diagonal or oﬀ-diagonal coupling. We omit numerical\nfactors of order O(10−4).\nThe enhanced neutrino decays imply that all the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.03191v4/blocks/prose-page-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 12",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/page-012.md",
+      "narrative": null,
+      "content": "parameter range is diﬀerent. It would be interesting to\nexplore this question in future.\nV. DISCUSSION AND CONCLUSIONS\nIn the current paper, we presented how neutrino con-\ndensation and small neutrino masses directly emerge\nfrom a topological formulation of gravitational anomaly.\nIn order to clarify our argument, we ﬁrst outlined the\nanalogy to well-known QCD eﬀects. Based on [13–15], we\nrecapitulated that gravity and QCD have a very similar\ntopological and anomaly structure. This similarity relies\non only one assumption: that the gravitational θ-term is\nphysical. In the presence of chiral fer",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.03191v4/blocks/prose-page-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 13",
+      "pageStart": 13,
+      "pageEnd": 13,
+      "target": "../sections/page-013.md",
+      "narrative": null,
+      "content": "rather on striking similarities between the topological\nand anomaly structures of the two theories. Second, the\nscale Λ G has to be understood not as a scale of perturba-\ntive strong coupling, but as the exponentially small scale\nwhere collective nonperturbative phenomena become im-\nportant.\nFinally, we would like to discuss our model’s implica-\ntions on CP violation in gravity. As shown in [15], the ην\nboson presented in our scenario plays the role of the ax-\nion for the gravitational analog of the QCD θ-term, since\nthe gravitational chiral anomaly generates the coupling\nην R ˜R in the Lagran",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.03191v4/blocks/prose-page-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 14",
+      "pageStart": 14,
+      "pageEnd": 14,
+      "target": "../sections/page-014.md",
+      "narrative": null,
+      "content": "[39] W. A. Bardeen, C. T. Hill, and M. Lindner, Phys. Rev.\nD 41, 1647 (1990).\n[40] Y. Nambu and G. Jona-Lasinio, Phys. Rev. 122, 345\n(1961).\n[41] Recent Developments in Gauge Theories (edited by G. ’t\nHooft et al. , Plenum Press, New York, 1980).\n[42] G. ’t Hooft, Phys. Rept. 142, 357 (1986).\n[43] T. Banks, Y. Nir, and N. Seiberg,\narXiv:hep-ph/9403203.\n[44] N. Brambilla et al. , Eur. Phys. J. C74, 2981 (2014),\narXiv:1404.3723 [hep-ph].\n[45] Q. R. Ahmad et al. (SNO Collaboration), Phys. Rev.\nLett. 89, 011301 (2002), arXiv:0204008 [nucl-ex].\n[46] G. Mangano, G. Miele, S. Pastor, T. Pinto, O. Pis",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

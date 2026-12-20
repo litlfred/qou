@@ -1,0 +1,977 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "levine-headgordon2020-natcommun",
+  "title": "Clarifying the quantum mechanical origin of the covalent chemical bond",
+  "variant": "pdf",
+  "pages": 8,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Clarifying the quantum mechanical origin of the covalent chemical bond",
+      "number": null,
+      "page": 1,
+      "pageLabel": "1",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-clarifying-the-quantum-mechanical-origin-of-the"
+    },
+    {
+      "level": 2,
+      "title": "Results",
+      "number": null,
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-results"
+    },
+    {
+      "level": 3,
+      "title": "Defining the ALMO-EDA for covalent bonds",
+      "number": null,
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-defining-the-almo-eda-for-covalent-bonds"
+    },
+    {
+      "level": 3,
+      "title": "Analysis of kinetic energy during bond formation",
+      "number": null,
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-analysis-of-kinetic-energy-during-bond-formation"
+    },
+    {
+      "level": 3,
+      "title": "Kinetic energy in first-row hydrides",
+      "number": null,
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-kinetic-energy-in-first-row-hydrides"
+    },
+    {
+      "level": 3,
+      "title": "Kinetic analysis of bonds at equilibrium",
+      "number": null,
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-kinetic-analysis-of-bonds-at-equilibrium"
+    },
+    {
+      "level": 2,
+      "title": "Discussion",
+      "number": null,
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-discussion"
+    },
+    {
+      "level": 2,
+      "title": "Methods",
+      "number": null,
+      "page": 6,
+      "pageLabel": "6",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-methods"
+    },
+    {
+      "level": 3,
+      "title": "Computational details",
+      "number": null,
+      "page": 6,
+      "pageLabel": "6",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-computational-details"
+    },
+    {
+      "level": 3,
+      "title": "Description of ALMO-EDA method",
+      "number": null,
+      "page": 6,
+      "pageLabel": "6",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-description-of-almo-eda-method"
+    },
+    {
+      "level": 2,
+      "title": "Data availability",
+      "number": null,
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-data-availability"
+    },
+    {
+      "level": 2,
+      "title": "Code availability",
+      "number": null,
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-code-availability"
+    },
+    {
+      "level": 2,
+      "title": "References",
+      "number": null,
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-references"
+    },
+    {
+      "level": 2,
+      "title": "Acknowledgements",
+      "number": null,
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-013-acknowledgements"
+    },
+    {
+      "level": 2,
+      "title": "Author contributions",
+      "number": null,
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-014-author-contributions"
+    },
+    {
+      "level": 2,
+      "title": "Competing interests",
+      "number": null,
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-015-competing-interests"
+    },
+    {
+      "level": 2,
+      "title": "Additional information",
+      "number": null,
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-016-additional-information"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 1,
+      "summary": null,
+      "keywords": [],
+      "extract": "ARTICLE",
+      "extractCut": false,
+      "blocks": [
+        "library/levine-headgordon2020-natcommun/blocks/prose-sec-front-matter"
+      ]
+    },
+    {
+      "id": "sec-000-clarifying-the-quantum-mechanical-origin-of-the",
+      "number": null,
+      "title": "Clarifying the quantum mechanical origin of the covalent chemical bond",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": "1",
+      "labelEnd": "2",
+      "words": 539,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "chemical bond",
+          "heading": true
+        },
+        {
+          "term": "covalent chemical",
+          "heading": true
+        },
+        {
+          "term": "radical fragments",
+          "heading": false
+        },
+        {
+          "term": "electron kinetic",
+          "heading": false
+        },
+        {
+          "term": "origin",
+          "heading": true
+        },
+        {
+          "term": "h3c",
+          "heading": false
+        },
+        {
+          "term": "kinetic energy",
+          "heading": false
+        },
+        {
+          "term": "virial theorem",
+          "heading": false
+        }
+      ],
+      "extract": "covalent chemical bond Daniel S. Levine1 & Martin Head-Gordon 1,2✉ Lowering of the electron kinetic energy (KE) upon initial encounter of radical fragments has long been cited as the primary origin of the covalent chemical bond based on Ruedenberg’s pioneering analysis of Hþ 2 and H2 and presumed generalization to other bonds. This work reports KE changes during the initial encounter corresponding to bond formation",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-results",
+      "number": null,
+      "title": "Results",
+      "level": 2,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 284,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "covalent bonds",
+          "heading": false
+        },
+        {
+          "term": "orbital contraction",
+          "heading": false
+        },
+        {
+          "term": "eda",
+          "heading": false
+        },
+        {
+          "term": "bond-forming",
+          "heading": false
+        },
+        {
+          "term": "lowering",
+          "heading": false
+        },
+        {
+          "term": "balance",
+          "heading": false
+        },
+        {
+          "term": "atoms",
+          "heading": false
+        },
+        {
+          "term": "hydrogen",
+          "heading": false
+        }
+      ],
+      "extract": "versal to other covalent bonds deserves scrutiny by alternative approaches. Here we use a stepwise variational energy decomposition analysis (EDA) based on absolutely localized molecular orbitals (ALMOs)17–19 to show that the generalization is, in fact, not universally true in all paradigms. This EDA was designed not with the purpose of separating KE and V but partitioning the total interaction energy, ΔEINT, into",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-defining-the-almo-eda-for-covalent-bonds",
+      "number": null,
+      "title": "Defining the ALMO-EDA for covalent bonds",
+      "level": 3,
+      "pageStart": 2,
+      "pageEnd": 3,
+      "labelStart": "2",
+      "labelEnd": "3",
+      "words": 863,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "covalent bonds",
+          "heading": true
+        },
+        {
+          "term": "fragment orbitals",
+          "heading": false
+        },
+        {
+          "term": "charge-shift bonds",
+          "heading": false
+        },
+        {
+          "term": "almo-eda",
+          "heading": true
+        },
+        {
+          "term": "chemical bonds",
+          "heading": false
+        },
+        {
+          "term": "orbital contraction",
+          "heading": false
+        },
+        {
+          "term": "virtual orbitals",
+          "heading": false
+        },
+        {
+          "term": "ﬁxed fragment",
+          "heading": false
+        }
+      ],
+      "extract": "tions in ALMO-EDA (after assembling fragments into a singlet system) are mean-ﬁeld for all electrons except for two orbitals (e.g., initially one from each fragment) which may engage in single bond formation. The ﬁnal wavefunction, ΨFinal, is an unconstrained complete active-space SCF [CAS(2,2)] wavefunc- tion) (also known as 1-pair perfect pairing, and two- conﬁgurational SCF)17. The ALMO-EDA may also be carried",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-analysis-of-kinetic-energy-during-bond-formation",
+      "number": null,
+      "title": "Analysis of kinetic energy during bond formation",
+      "level": 3,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": "3",
+      "labelEnd": "3",
+      "words": 898,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "bond formation",
+          "heading": true
+        },
+        {
+          "term": "kinetic energy",
+          "heading": true
+        },
+        {
+          "term": "butane radical",
+          "heading": false
+        },
+        {
+          "term": "butane cation",
+          "heading": false
+        },
+        {
+          "term": "electron bond",
+          "heading": false
+        },
+        {
+          "term": "radical orbitals",
+          "heading": false
+        },
+        {
+          "term": "bond distances",
+          "heading": false
+        },
+        {
+          "term": "prepared fragments",
+          "heading": false
+        }
+      ],
+      "extract": "changes for each step of bond formation deﬁned, let us specify how to test the role of kinetic energy changes in this process. KE changes can be deﬁned for each term of (1): speciﬁcally ΔTPrep = TPrep −TFrag, ΔTCov = TCov −TPrep, and so on. We consider ΔTCov, which involves use of the identical set of orbitals in the prepared fragments and the covalently coupled system to be the best test of whether KE lowering",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-kinetic-energy-in-first-row-hydrides",
+      "number": null,
+      "title": "Kinetic energy in first-row hydrides",
+      "level": 3,
+      "pageStart": 3,
+      "pageEnd": 5,
+      "labelStart": "3",
+      "labelEnd": "5",
+      "words": 779,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "kinetic energy",
+          "heading": true
+        },
+        {
+          "term": "kcal mol",
+          "heading": false
+        },
+        {
+          "term": "relaxed dissociation",
+          "heading": false
+        },
+        {
+          "term": "bond length",
+          "heading": false
+        },
+        {
+          "term": "central bond",
+          "heading": false
+        },
+        {
+          "term": "binding energy",
+          "heading": false
+        },
+        {
+          "term": "energy decomposition",
+          "heading": false
+        },
+        {
+          "term": "covalent",
+          "heading": false
+        }
+      ],
+      "extract": "evidence for this hypothesis we consider the valence isoelectronic series H2, LiH, and BeH+ (see Table 1). We have posited that the ARTICLE 50 25 0 0.5 1 1.5 H2 + 2 2.5 0.5 1 1.5 2 2.5 ECov ECon EPCT ECov ECon EPCT –25 Energy (kcal/mol) Bond length (Å) Bond length (Å) –50 –75 25 0 –25 Energy (kcal/mol) –50 –75 –100 105 70 35 0.5 1 1.5 H2 + 2 2.5 ΔTCov ΔTCon ΔTPCT –35 0 Energy (kcal/mol) Bond length (Å) –70 –105 105",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-kinetic-analysis-of-bonds-at-equilibrium",
+      "number": null,
+      "title": "Kinetic analysis of bonds at equilibrium",
+      "level": 3,
+      "pageStart": 5,
+      "pageEnd": 5,
+      "labelStart": "5",
+      "labelEnd": "5",
+      "words": 128,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "bonds",
+          "heading": true
+        },
+        {
+          "term": "supplementary information",
+          "heading": false
+        },
+        {
+          "term": "h3c",
+          "heading": false
+        },
+        {
+          "term": "equilibrium",
+          "heading": true
+        }
+      ],
+      "extract": "of a variety of single bond dissociation curves (HF, F2, Liþ 2 , Li2, Supplementary Figs. 3–10 in the Supplementary Information) and equilibrium positions (H3C–SiH3, H3C–OH, F–SiF3, Sup- plementary Table 1 in the Supplementary Information) leads to the conclusion that, while single bonds between hydrogen and other atoms or groups lead to large reductions in KE when the groups are brought together without altering",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-discussion",
+      "number": null,
+      "title": "Discussion",
+      "level": 2,
+      "pageStart": 5,
+      "pageEnd": 6,
+      "labelStart": "5",
+      "labelEnd": "6",
+      "words": 1138,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "covalent bond",
+          "heading": false
+        },
+        {
+          "term": "covalent bonding",
+          "heading": false
+        },
+        {
+          "term": "covalent wavefunction",
+          "heading": false
+        },
+        {
+          "term": "radical orbitals",
+          "heading": false
+        },
+        {
+          "term": "fragment orbitals",
+          "heading": false
+        },
+        {
+          "term": "bond formation",
+          "heading": false
+        },
+        {
+          "term": "wavefunction interference",
+          "heading": false
+        },
+        {
+          "term": "chemical bonding",
+          "heading": false
+        }
+      ],
+      "extract": "Our results and conclusions may appear controversial in light of the literature discussed so far; therefore some additional com- ments that connect our work to other existing literature may be helpful. Analysis of electron density deformations from the pro- molecule (superposed atomic densities) to the molecule, going back decades26,27, shows that orbital contraction is signiﬁcant for H2 and for HA diatomics but is",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-methods",
+      "number": null,
+      "title": "Methods",
+      "level": 2,
+      "pageStart": 6,
+      "pageEnd": 6,
+      "labelStart": "6",
+      "labelEnd": "6",
+      "words": 0,
+      "summary": null,
+      "keywords": [],
+      "extract": null,
+      "extractCut": false
+    },
+    {
+      "id": "sec-008-computational-details",
+      "number": null,
+      "title": "Computational details",
+      "level": 3,
+      "pageStart": 6,
+      "pageEnd": 6,
+      "labelStart": "6",
+      "labelEnd": "6",
+      "words": 44,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "q-chem",
+          "heading": false
+        },
+        {
+          "term": "eda",
+          "heading": false
+        },
+        {
+          "term": "geometries",
+          "heading": false
+        }
+      ],
+      "extract": "version of the Q-Chem program48. The aug-cc-pCVTZ basis set was used for all EDA and KE calculations. The geometries used for dissociation curves were those obtained from a constrained HF optimization with the aug-cc-pVTZ basis set. Equilibrium geometries were also obtained from HF/aug-cc-pVTZ calculations.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-009-description-of-almo-eda-method",
+      "number": null,
+      "title": "Description of ALMO-EDA method",
+      "level": 3,
+      "pageStart": 6,
+      "pageEnd": 7,
+      "labelStart": "6",
+      "labelEnd": "7",
+      "words": 1033,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "occupied orbitals",
+          "heading": false
+        },
+        {
+          "term": "electron bonded",
+          "heading": false
+        },
+        {
+          "term": "virtual orbitals",
+          "heading": false
+        },
+        {
+          "term": "electron bonds",
+          "heading": false
+        },
+        {
+          "term": "relaxed fragments",
+          "heading": false
+        },
+        {
+          "term": "prepared fragments",
+          "heading": false
+        },
+        {
+          "term": "orbital rotations",
+          "heading": false
+        },
+        {
+          "term": "bonded system",
+          "heading": false
+        }
+      ],
+      "extract": "used in this work. The method is based on the ALMO-EDA for bonded interactions17,19. Step 1: The two halves of the bond are computed as isolated restricted open- shell systems at the geometry that they will adopt in the bonded system. The energy difference (due to geometric distortion) between the inﬁnite separation geometry fragments and the geometry they adopt in the complex is termed ΔEGEOM. In the case of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-data-availability",
+      "number": null,
+      "title": "Data availability",
+      "level": 2,
+      "pageStart": 7,
+      "pageEnd": 7,
+      "labelStart": "7",
+      "labelEnd": "7",
+      "words": 22,
+      "summary": null,
+      "keywords": [],
+      "extract": "The authors declare that all data supporting the ﬁndings of this study are available within the paper and its Supplementary Information ﬁles.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-011-code-availability",
+      "number": null,
+      "title": "Code availability",
+      "level": 2,
+      "pageStart": 7,
+      "pageEnd": 7,
+      "labelStart": "7",
+      "labelEnd": "7",
+      "words": 41,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "code",
+          "heading": true
+        },
+        {
+          "term": "q-chem",
+          "heading": false
+        },
+        {
+          "term": "manual",
+          "heading": false
+        }
+      ],
+      "extract": "All calculations in this work were carried out with a development version of the Q-Chem 5.2 software package. All systems utilized code now available to general users and described in the user manual. Received: 17 May 2020; Accepted: 28 August 2020;",
+      "extractCut": false
+    },
+    {
+      "id": "sec-012-references",
+      "number": null,
+      "title": "References",
+      "level": 2,
+      "pageStart": 7,
+      "pageEnd": 8,
+      "labelStart": "7",
+      "labelEnd": "8",
+      "words": 1133,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "covalent bonding",
+          "heading": false
+        },
+        {
+          "term": "chemical bonding",
+          "heading": false
+        },
+        {
+          "term": "charge-shift bonding",
+          "heading": false
+        },
+        {
+          "term": "covalent bonds",
+          "heading": false
+        },
+        {
+          "term": "two-center bonds",
+          "heading": false
+        },
+        {
+          "term": "valence bond",
+          "heading": false
+        },
+        {
+          "term": "quasi-atomic orbitals",
+          "heading": false
+        },
+        {
+          "term": "chem",
+          "heading": false
+        }
+      ],
+      "extract": "1. Slater, J. C. The virial and molecular structure. J. Chem. Phys. 1, 687–691 (1933). 2. Feynman, R. P. Forces in molecules. Phys. Rev. 56, 340–343 (1939). 3. Coulson, C. A. Valence, 2nd edn (Oxford University Press, 1963). 4. Hellman, H. Rolle der kinetischen Elektronenenergie für die Zwischenatomaren Kräfte. Z. Phys. 180–190 (1933). 5. Ruedenberg, K. The physical nature of the chemical bond. Rev. Mod. Phys. 34,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-acknowledgements",
+      "number": null,
+      "title": "Acknowledgements",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 13,
+      "summary": null,
+      "keywords": [],
+      "extract": "This work was supported by grant CHE-1955643 from the U.S. National Science Foundation.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-014-author-contributions",
+      "number": null,
+      "title": "Author contributions",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 23,
+      "summary": null,
+      "keywords": [],
+      "extract": "D.S.L. wrote the code, performed calculations and analysis, and co-wrote the paper. M.H. G. designed the research, performed analysis, and co-wrote the paper.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-015-competing-interests",
+      "number": null,
+      "title": "Competing interests",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 27,
+      "summary": null,
+      "keywords": [],
+      "extract": "The authors declare the following competing interests: M.H.G. is a part-owner of Q-Chem Inc. whose software was used to perform this research; D.S.L. declares no competing interests.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-016-additional-information",
+      "number": null,
+      "title": "Additional information",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 204,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "commons license",
+          "heading": false
+        },
+        {
+          "term": "creative commons",
+          "heading": false
+        },
+        {
+          "term": "peer review",
+          "heading": false
+        },
+        {
+          "term": "article creative",
+          "heading": false
+        },
+        {
+          "term": "information",
+          "heading": true
+        },
+        {
+          "term": "credit",
+          "heading": false
+        }
+      ],
+      "extract": "Supplementary information is available for this paper at https://doi.org/10.1038/s41467- 020-18670-8. Correspondence and requests for materials should be addressed to M.H.-G. Peer review information Nature Communications thanks the anonymous reviewers for their contribution to the peer review of this work. Peer review reports are available. Reprints and permission information is available at",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [
+      "figure 1",
+      "figure 2"
+    ],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "covalent bond",
+      "heading": true
+    },
+    {
+      "term": "bond energy",
+      "heading": true
+    },
+    {
+      "term": "covalent bonding",
+      "heading": false
+    },
+    {
+      "term": "chemical bond",
+      "heading": true
+    },
+    {
+      "term": "electron bond",
+      "heading": false
+    },
+    {
+      "term": "contraction orbitals",
+      "heading": false
+    },
+    {
+      "term": "covalent wavefunction",
+      "heading": false
+    },
+    {
+      "term": "fragment orbitals",
+      "heading": true
+    },
+    {
+      "term": "bond formation",
+      "heading": true
+    },
+    {
+      "term": "bond polarization",
+      "heading": false
+    },
+    {
+      "term": "valence bond",
+      "heading": false
+    },
+    {
+      "term": "radical orbitals",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.85
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "3",
+      "title": "At the stretched distance shown (2.2 Å), we see that the orbitals of the geometrically prepared fragment are just beginning to signiﬁcantly overlap, but the cores of the atoms are still well separated. This is the location where we would hypothesize the kinetic energy to be most lowered, and indeed",
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "graphic"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 17,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 18,
+      "note": "3 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p7); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 18 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/levine-headgordon2020-natcommun"
+  }
+}

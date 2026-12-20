@@ -31,6 +31,7 @@
     "papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split"
   ],
   "leanRef": "qou:QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity.diquark_quadrupole_and_cottingham_type_b_package",
+  "leanVerified": true,
   "text": "cottingham-np-split-proof.md",
   "provenance": "authored"
 }
@@ -66,7 +67,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-cottingham-np-split</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:cottingham-np-split">en/quantum-observable-universe/#prf:cottingham-np-split</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the diquark squared-charge quadrupole <code class="language-math math-inline">S_3</code> cancellation, <code class="language-math math-inline">\mathrm{SU}(6)</code> spin--flavour polarization contrast, Pell-hyperbola Euclidean Cottingham reduction, and <code class="language-math math-inline">O(Q^{-11})</code> dipole power counting.</strong> <em>Item 1.</em> Expanding <code class="language-math math-inline">Q_{\mathrm{iso}}^{\mathrm{cl}}(u_a, u_b, u_c) = u_a^2 + u_b^2 - 2u_c^2</code> over all six permutations of <code class="language-math math-inline">(u_1, u_2, u_3)</code> places each <code class="language-math math-inline">u_i^2</code> four times with coefficient <code class="language-math math-inline">+1</code> (in the first two slots) and twice with coefficient <code class="language-math math-inline">-2</code> (in the third slot). Collecting like squares over <code class="language-math math-inline">R</code> yields <code class="language-math math-inline">(4 - 4)(u_1^2 + u_2^2 + u_3^2) = 0</code>.</p>
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>Proof of the diquark squared-charge quadrupole <code class="language-math math-inline">S_3</code> cancellation, <code class="language-math math-inline">\mathrm{SU}(6)</code> spin--flavour polarization contrast, Pell-hyperbola Euclidean Cottingham reduction, and <code class="language-math math-inline">O(Q^{-11})</code> dipole power counting.</strong> <em>Item 1.</em> Expanding <code class="language-math math-inline">Q_{\mathrm{iso}}^{\mathrm{cl}}(u_a, u_b, u_c) = u_a^2 + u_b^2 - 2u_c^2</code> over all six permutations of <code class="language-math math-inline">(u_1, u_2, u_3)</code> places each <code class="language-math math-inline">u_i^2</code> four times with coefficient <code class="language-math math-inline">+1</code> (in the first two slots) and twice with coefficient <code class="language-math math-inline">-2</code> (in the third slot). Collecting like squares over <code class="language-math math-inline">R</code> yields <code class="language-math math-inline">(4 - 4)(u_1^2 + u_2^2 + u_3^2) = 0</code>.</p>
 <p><em>Item 2.</em> Evaluating <code class="language-math math-inline">Q_{\mathrm{iso}}^{\mathrm{cl}}</code> on <code class="language-math math-inline">(u_u, u_d) = (2, -1) \in R^2</code> gives</p>
 <pre><code class="language-math math-display">Q_{\mathrm{iso}}^{\mathrm{cl}}(-1, -1, 2) = 1 + 1 - 8 = -6, \qquad Q_{\mathrm{iso}}^{\mathrm{cl}}(2, 2, -1) = 4 + 4 - 2 = 6,</code></pre>
 <pre><code class="language-math math-display">Q_{\mathrm{iso}}^{\mathrm{cl}}(-1, 2, -1) = 1 + 4 - 2 = 3, \qquad Q_{\mathrm{iso}}^{\mathrm{cl}}(2, -1, 2) = 4 + 1 - 8 = -3.</code></pre>
@@ -81,7 +82,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">3s^2(s + r)^2 - 2r^2\bigl(2s^2 + (s + r)^2\bigr) = d(3d^3 + 18d^2 r + 33dr^2 + 20r^3) > 0.</code></pre>
 <p>Likewise, <code class="language-math math-inline">(\Lambda_D^2 + Q^2)^4 - Q^8 = \Lambda_D^8 + 4\Lambda_D^6 Q^2 + 6\Lambda_D^4 Q^4 + 4\Lambda_D^2 Q^6 > 0</code> for <code class="language-math math-inline">0 &#x3C; Q</code> and <code class="language-math math-inline">0 &#x3C; \Lambda_D</code>. Multiplying <code class="language-math math-inline">4r^3(2s + r) &#x3C; 3s^2(s + r)^2</code> by <code class="language-math math-inline">Q^8 > 0</code> and applying <code class="language-math math-inline">Q^8 &#x3C; (\Lambda_D^2 + Q^2)^4</code> multiplied by <code class="language-math math-inline">3s^2(s + r)^2 > 0</code> yields <code class="language-math math-inline">4r^3(2s + r)Q^8 &#x3C; 3s^2(s + r)^2(\Lambda_D^2 + Q^2)^4</code> by transitivity.</p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-theorem" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/cottingham-np-split-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/cottingham-np-split-proof.md</a>.</p>
@@ -92,6 +93,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Proof of the diquark squared-charge quadrupole $S_3$ cancellation, $\mathrm{SU}(6)$ spin--flavour polarization contrast, Pell-hyperbola Euclidean Cottingham reduction, and $O(Q^{-11})$ dipole power counting</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-cottingham-np-split</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/prop-type-b-higgs-pole-split</li><li>papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity.diquark_quadrupole_and_cottingham_type_b_package</dd>
+<dt>leanVerified</dt><dd>true</dd>
 <dt>text</dt><dd>cottingham-np-split-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

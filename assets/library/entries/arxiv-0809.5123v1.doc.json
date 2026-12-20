@@ -308,12 +308,12 @@
           "heading": false
         },
         {
-          "term": "lattice",
-          "heading": true
-        },
-        {
           "term": "root polytope",
           "heading": false
+        },
+        {
+          "term": "lattice",
+          "heading": true
         },
         {
           "term": "cross polytope",

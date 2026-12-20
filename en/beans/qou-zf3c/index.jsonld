@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zf3c",
+  "dcterms:title": "Derive a vibrational ladder (anharmonicity)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-11T19:20:00Z",
+  "dcterms:modified": "2026-12-19T03:41:34Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-zfe3/",
+    "dcterms:identifier": "qou-zfe3",
+    "dcterms:title": "Epic: HITRAN rovibrational line positions"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zf3c--derive-a-vibrational-ladder-anharmonicity.md"
+  },
+  "dcterms:description": "Derivation task, the main blocker of zf1e, zf1f and zfe3. Goal: an anharmonic ladder E_v for a bond from the braid/Hecke\nmodel with no fitted constant. Dimensionless targets: omega_e x_e / omega_e for H2, OH, C2; overtone ratios. Literature\nfirst (q-oscillators, Morse as su(1,1), Chebyshev ladders already in chebyshev-torus-coefficients).\n\nPreregistration rule: see milestone qou-zfm0.\n\n\n## Note 2026-12-19 (zfm0 drain)\nPrereg and RESULT already on main (RESULT_kratzer_zf3c.md): O1 fail, O2 pass. Left open; the remaining step is the Morse range, bean qou-zf3f."
+}

@@ -803,8 +803,8 @@
           "heading": true
         },
         {
-          "term": "simple exclusion",
-          "heading": false
+          "term": "triple product",
+          "heading": true
         }
       ],
       "extract": "In this section we assume the setup of Section 5 for the state s pace Ω and the model ω(t). Recall the deﬁnition (5.3), and notice that for a ∈ H n and due to ηmax − ηmin = 1 − 0 = 1 (these now play the role of ωmin and ωmax in the ASEP η(t)), (6.4) allows to ﬁne tune N (a) in steps of 1 by simply shifting the conﬁguration. Also, for the same reason, Corollaries 6.2 and 6.3 allow recursions of the dist ribution of N",

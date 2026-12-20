@@ -1,0 +1,39 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-nucl-th-9406008v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-nucl-th-9406008v1#result:",
+    "kind": "result",
+    "status": "none"
+   },
+   {
+    "claim": "arxiv-nucl-th-9406008v1#result:",
+    "kind": "result",
+    "status": "none"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Mean-field description of ground-state properties of drip-line nuclei. (I) Shell-correction method",
+  "reference": "nazarewicz1994",
+  "authors": [
+   "W. Nazarewicz",
+   "T. R. Werner",
+   "J. Dobaczewski"
+  ],
+  "issued": "1994",
+  "url": "https://arxiv.org/abs/nucl-th/9406008"
+ }
+}

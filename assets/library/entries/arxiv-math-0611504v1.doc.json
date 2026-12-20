@@ -416,11 +416,11 @@
           "heading": false
         },
         {
-          "term": "bcj",
+          "term": "valued ﬂattenings",
           "heading": false
         },
         {
-          "term": "valued ﬂattenings",
+          "term": "bcj",
           "heading": false
         },
         {
@@ -508,11 +508,11 @@
           "heading": false
         },
         {
-          "term": "bordism",
+          "term": "n-state",
           "heading": false
         },
         {
-          "term": "n-state",
+          "term": "bordism",
           "heading": false
         },
         {
@@ -1031,12 +1031,12 @@
           "heading": false
         },
         {
-          "term": "hamiltonian subcomplex",
-          "heading": false
-        },
-        {
           "term": "variants",
           "heading": true
+        },
+        {
+          "term": "hamiltonian subcomplex",
+          "heading": false
         },
         {
           "term": "qhfte",
@@ -1401,7 +1401,7 @@
       "heading": true
     },
     {
-      "term": "ﬂat charged",
+      "term": "every qhg",
       "heading": false
     }
   ],

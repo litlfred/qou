@@ -980,11 +980,11 @@
           "heading": false
         },
         {
-          "term": "mbox mev",
+          "term": "bar gamma",
           "heading": false
         },
         {
-          "term": "bar gamma",
+          "term": "mbox mev",
           "heading": false
         }
       ],
@@ -1060,11 +1060,11 @@
           "heading": false
         },
         {
-          "term": "hadron spectrum",
+          "term": "broken generators",
           "heading": false
         },
         {
-          "term": "broken generators",
+          "term": "hadron spectrum",
           "heading": false
         },
         {
@@ -1355,8 +1355,8 @@
           "heading": false
         },
         {
-          "term": "chiral",
-          "heading": true
+          "term": "power formula",
+          "heading": false
         }
       ],
       "extract": "Effective Lagrangians have infinitely many terms, and an unlimited number of Feynman graphs can be calculated from them. Therefore, we need a scheme that makes the theory manageable and calculable. This scheme which tells us how to distinguish between large (important) and small (unimportant) contributions is chiral perturbation theory (ChPT). In ChPT, graphs are analyzed in terms of powers of small external momenta",
@@ -1538,11 +1538,11 @@
           "heading": false
         },
         {
-          "term": "one-loop graphs",
+          "term": "v1π",
           "heading": false
         },
         {
-          "term": "v1π",
+          "term": "one-loop graphs",
           "heading": false
         }
       ],
@@ -1968,11 +1968,11 @@
           "heading": false
         },
         {
-          "term": "pdf vspace",
+          "term": "centering vspace",
           "heading": false
         },
         {
-          "term": "centering vspace",
+          "term": "pdf vspace",
           "heading": false
         },
         {
@@ -1980,11 +1980,11 @@
           "heading": false
         },
         {
-          "term": "phase shifts",
+          "term": "lambda rightarrow",
           "heading": false
         },
         {
-          "term": "lambda rightarrow",
+          "term": "phase shifts",
           "heading": false
         }
       ],
@@ -2016,11 +2016,11 @@
           "heading": false
         },
         {
-          "term": "counting scheme",
+          "term": "regulator independence",
           "heading": false
         },
         {
-          "term": "regulator independence",
+          "term": "counting scheme",
           "heading": false
         },
         {
@@ -2291,11 +2291,11 @@
           "heading": false
         },
         {
-          "term": "nnlo",
+          "term": "topologies",
           "heading": false
         },
         {
-          "term": "topologies",
+          "term": "nnlo",
           "heading": false
         },
         {
@@ -2391,11 +2391,11 @@
           "heading": false
         },
         {
-          "term": "nnlo",
+          "term": "topologies",
           "heading": false
         },
         {
-          "term": "topologies",
+          "term": "nnlo",
           "heading": false
         }
       ],
@@ -2431,11 +2431,11 @@
           "heading": false
         },
         {
-          "term": "n3lo",
+          "term": "kaiser",
           "heading": false
         },
         {
-          "term": "kaiser",
+          "term": "n3lo",
           "heading": false
         },
         {
@@ -2678,7 +2678,7 @@
           "heading": false
         },
         {
-          "term": "pion ﬁelds",
+          "term": "destruction",
           "heading": false
         }
       ],
@@ -2714,7 +2714,7 @@
           "heading": false
         },
         {
-          "term": "perturbation theory",
+          "term": "isospin component",
           "heading": false
         }
       ],
@@ -3284,16 +3284,16 @@
           "heading": true
         },
         {
-          "term": "phase shift",
+          "term": "phase shifts",
+          "heading": false
+        },
+        {
+          "term": "m2π",
           "heading": false
         },
         {
           "term": "contributions",
           "heading": true
-        },
-        {
-          "term": "m2π",
-          "heading": false
         },
         {
           "term": "π2f",
@@ -3340,11 +3340,11 @@
           "heading": false
         },
         {
-          "term": "partial waves",
+          "term": "curve plus",
           "heading": false
         },
         {
-          "term": "curve plus",
+          "term": "partial waves",
           "heading": false
         },
         {
@@ -3412,11 +3412,11 @@
           "heading": true
         },
         {
-          "term": "idaho n3lo",
+          "term": "van kolck",
           "heading": false
         },
         {
-          "term": "van kolck",
+          "term": "idaho n3lo",
           "heading": false
         },
         {
@@ -3428,11 +3428,11 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "partial-wave parameters",
           "heading": false
         },
         {
-          "term": "partial-wave parameters",
+          "term": "rev",
           "heading": false
         },
         {

@@ -132,15 +132,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "lattice qcd",
-          "heading": false
-        },
-        {
           "term": "δmγ",
           "heading": false
         },
         {
           "term": "δmmd",
+          "heading": false
+        },
+        {
+          "term": "lattice qcd",
           "heading": false
         },
         {
@@ -196,15 +196,15 @@
           "heading": false
         },
         {
-          "term": "electromagnetic self-energy",
-          "heading": false
-        },
-        {
           "term": "δmγ",
           "heading": false
         },
         {
           "term": "compton scattering",
+          "heading": false
+        },
+        {
+          "term": "electromagnetic self-energy",
           "heading": false
         }
       ],
@@ -256,15 +256,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "hep-ph",
-          "heading": false
-        },
-        {
           "term": "rev",
           "heading": false
         },
         {
           "term": "phys",
+          "heading": false
+        },
+        {
+          "term": "hep-ph",
           "heading": false
         },
         {
@@ -310,12 +310,12 @@
       "heading": true
     },
     {
-      "term": "self-energy contribution",
-      "heading": false
-    },
-    {
       "term": "cottingham formula",
       "heading": true
+    },
+    {
+      "term": "self-energy contribution",
+      "heading": false
     },
     {
       "term": "δmγ",
@@ -330,11 +330,11 @@
       "heading": false
     },
     {
-      "term": "subtraction function",
+      "term": "isovector magnetic",
       "heading": false
     },
     {
-      "term": "isovector magnetic",
+      "term": "subtraction function",
       "heading": false
     },
     {

@@ -1,0 +1,41 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-hep-th-0001210v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-hep-th-0001210v1#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "1-3"
+   },
+   {
+    "claim": "arxiv-hep-th-0001210v1#result:",
+    "kind": "result",
+    "status": "none",
+    "pages": "12-14"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Bogoliubov Renormalization Group and Symmetry of Solution in Mathematical Physics",
+  "reference": "shirkov-kovalev2001",
+  "authors": [
+   "Dmitrij V. Shirkov",
+   "Vladimir F. Kovalev"
+  ],
+  "issued": "2001",
+  "container": "Physics Reports",
+  "url": "https://doi.org/10.1016/S0370-1573(01)00039-4"
+ }
+}

@@ -56,15 +56,15 @@
           "heading": false
         },
         {
-          "term": "static hamiltonian",
-          "heading": false
-        },
-        {
           "term": "bogomolny type",
           "heading": false
         },
         {
           "term": "noether charge",
+          "heading": false
+        },
+        {
+          "term": "bogomolny bound",
           "heading": false
         }
       ],
@@ -149,10 +149,6 @@
       "heading": false
     },
     {
-      "term": "static hamiltonian",
-      "heading": false
-    },
-    {
       "term": "approximate vortex",
       "heading": false
     },
@@ -162,6 +158,10 @@
     },
     {
       "term": "wave solutions",
+      "heading": false
+    },
+    {
+      "term": "static hamiltonian",
       "heading": false
     },
     {

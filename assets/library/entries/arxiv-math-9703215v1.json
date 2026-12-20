@@ -1,0 +1,120 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-math-9703215v1",
+  "blocks": [
+    {
+      "id": "library/arxiv-math-9703215v1/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-000-1-introduction.md",
+      "narrative": null,
+      "content": "For the Bessel function\nJν (z) =\n∞∑\nk=0\n(−1)k(z\n2\n)ν+2k\nk!Γ( ν + 1 + k) (1.1)\nthere exist several q-analogues. The oldest q-analogues of the Bessel function were in-\ntroduced by F.H. Jackson at the beginning of this century, se e M.E.H. Ismail [4] for the\nappropriate references. Another q-analogue of the Bessel function has been introduced by\nW. Hahn in a special case and by H. Exton in full generality, se e R.F. Swarttouw [9] for\na historic overview.\nHere we concentrate on properties of the Hahn-Exton q-Bessel function and in par-\nticular on its zeros and the associated q-Lommel polynomials.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9703215v1/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:math/9703215v1  [math.CA]  3 Mar 1997\nOn the zeros of the Hahn-Exton q-Bessel function and\nassociated q-Lommel polynomials\nH.T. Koelink ∗ R.F. Swarttouw†",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9703215v1/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Hahn-Exton q-Bessel function",
+      "pageStart": 2,
+      "pageEnd": 4,
+      "target": "../sections/sec-001-2-the-hahn-exton-q-bessel-function.md",
+      "narrative": null,
+      "content": "for the Jackson q-Bessel function.\nIn our opinion both q-analogues of the Bessel function are interesting function s and\npossess nice properties. Moreover, from the harmonic analy sis on the quantum group of\nplane motions, cf. H.T. Koelink [5, §6.7], it follows that there exists a common generali-\nsation of the Jackson and Hahn-Exton q-Bessel function.\n2 The Hahn-Exton q-Bessel function\nIn this section we present the Hahn-Exton q-Bessel function and some of its properties.\nReferences for these results are T.H. Koornwinder and R.F. S warttouw [6] and R.F. Swart-\ntouw [9]. The q-Bessel functions",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9703215v1/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "On the zeros of the Hahn-Exton q-Bessel function",
+      "pageStart": 4,
+      "pageEnd": 8,
+      "target": "../sections/sec-002-3-on-the-zeros-of-the-hahn-exton-q-bessel-functi.md",
+      "narrative": null,
+      "content": "In this section we prove some results on the zeros of the Hahn- Exton q-Bessel function.\nThe proofs rest on an explicit evaluation of a q-integral related to the Fourier-Bessel\northogonality relations for the Hahn-Exton q-Bessel function and on some formulas relating\nHahn-Exton q-Bessel functions of diﬀerent order. At the end of this sectio n we also present\na result on the zeros of the q-derivative of the Hahn-Exton q-Bessel function.\nThe starting point in the derivation of the results on the zer os of the Hahn-Exton\nq-Bessel function is the following proposition. It is closel y related to th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9703215v1/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "On the associated q-Lommel polynomials.",
+      "pageStart": 8,
+      "pageEnd": 17,
+      "target": "../sections/sec-003-4-on-the-associated-q-lommel-polynomials.md",
+      "narrative": null,
+      "content": "The Bessel function Jν (z) satisﬁes the three term recurrence relation\nJν+1(z) = 2ν\nz Jν (z) − Jν−1(z). (4.1)\nPreprint 9\nIf we iterate relation (4.1), we can express Jν+m(z), with m ∈ Z+, in terms of Jν (z) and\nJν−1(z), with coeﬃcients that are polynomials in 1\nz . Indeed we have\nJν+m(z) = Rm,ν (z)Jν (z) − Rm−1,ν +1(z)Jν−1(z), (4.2)\nwhere Rm,ν (z) are the Lommel polynomials, see Watson [11, §9.6]. These polynomials\nsatisfy the three term recurrence relation, cf. [11, 9.63(2 )]\nRm+1,ν (z) = 2(ν + m)\nz Rm,ν (z) − Rm−1,ν (z), (4.3)\nwith R0,ν (z) = 1 and R1,ν (z) = 2ν\nz . Usually a related set of",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-9703215v1/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 17,
+      "pageEnd": 18,
+      "target": "../sections/sec-004-references.md",
+      "narrative": null,
+      "content": "[1] H. Exton , A basic analogue of the Bessel-Cliﬀord equation, J˜ n¯ an¯ abha8 (1978),\n49 - 56.\n[2] H. Exton , “ q-Hypergeometric functions and applications.” Ellis Horwo od, Chich-\nester, 1983.\n[3] G. Gasper and M. Rahman , “Basic Hypergeometric Series,” Encyclopedia of\nMathematics and its Applications 35, Cambridge University Press, Cambridge, 1990.\n[4] M.E.H. Ismail , The zeros of basic Bessel functions, the functions Jν+ax(x), and as-\nsociated orthogonal polynomials, Journal of Mathematical Analysis and Applications\n86 (1982), 1-19.\n[5] H.T. Koelink, On q-Bessel functions related to the q",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

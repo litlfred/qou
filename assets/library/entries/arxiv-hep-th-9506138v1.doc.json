@@ -505,11 +505,11 @@
           "heading": false
         },
         {
-          "term": "light-front gauge",
+          "term": "spacelike separation",
           "heading": false
         },
         {
-          "term": "spacelike separation",
+          "term": "light-front gauge",
           "heading": false
         },
         {
@@ -521,11 +521,11 @@
           "heading": false
         },
         {
-          "term": "string theory",
+          "term": "local ﬁelds",
           "heading": false
         },
         {
-          "term": "local ﬁelds",
+          "term": "string theory",
           "heading": false
         },
         {
@@ -573,11 +573,11 @@
           "heading": false
         },
         {
-          "term": "high-energy theory",
+          "term": "string theory",
           "heading": false
         },
         {
-          "term": "string theory",
+          "term": "high-energy theory",
           "heading": false
         }
       ],
@@ -616,16 +616,16 @@
           "heading": false
         },
         {
-          "term": "light-front open",
-          "heading": false
-        },
-        {
           "term": "string ﬁelds",
           "heading": false
         },
         {
           "term": "commutator",
           "heading": true
+        },
+        {
+          "term": "light-front open",
+          "heading": false
         },
         {
           "term": "spacelike separated",
@@ -664,11 +664,11 @@
           "heading": false
         },
         {
-          "term": "light-front gauge",
+          "term": "low-energy minkowski",
           "heading": false
         },
         {
-          "term": "low-energy minkowski",
+          "term": "light-front gauge",
           "heading": false
         },
         {
@@ -831,7 +831,7 @@
           "heading": false
         },
         {
-          "term": "scaling",
+          "term": "functions appropriate",
           "heading": false
         }
       ],
@@ -985,6 +985,10 @@
       "heading": false
     },
     {
+      "term": "string ﬁelds",
+      "heading": false
+    },
+    {
       "term": "light-front string",
       "heading": false
     },
@@ -1014,10 +1018,6 @@
     },
     {
       "term": "transverse string",
-      "heading": false
-    },
-    {
-      "term": "light-front time",
       "heading": false
     },
     {

@@ -243,11 +243,11 @@
           "heading": false
         },
         {
-          "term": "roots supporting",
+          "term": "stokes factors",
           "heading": false
         },
         {
-          "term": "stokes factors",
+          "term": "roots supporting",
           "heading": false
         },
         {
@@ -877,7 +877,7 @@
           "heading": false
         },
         {
-          "term": "fundamental solutions",
+          "term": "stokes",
           "heading": false
         }
       ],
@@ -1296,7 +1296,7 @@
           "heading": false
         },
         {
-          "term": "sector",
+          "term": "tangent",
           "heading": false
         }
       ],

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8ziw",
+  "dcterms:title": "GB length spectral sequence: n >= 6 pages and the prod [k]_q obstruction conjecture",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-20T11:16:26Z",
+  "dcterms:modified": "2026-12-20T11:16:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8ziw--gb-length-spectral-sequence-n-6-pages-and-the-prod.md"
+  },
+  "dcterms:description": "Split from qou-533j on 2026-12-20. Landed: (2=2) collapse retired (atom-word-mass-derivation.lean:96, owner ruling 2026-12-04); E5/E7 in Lean (LengthSpectralSequenceH3*/H4*, NonKoszulLengthFiltrationStabilization; 573fcdcab69). Open: pages for n >= 6; conjecture 'the obstruction vanishes exactly where prod [k]_q = 0' (audit only, docs/audits/2026-12-04-gg-derivation-chain-red-team.md); SkewSYT.lean:999,1105 docstrings still quote C_q ~ 0.088 (content-adjacent, ask owner). Next: preregistered exact probe over Q[h] for n = 5."
+}

@@ -136,11 +136,11 @@
           "heading": false
         },
         {
-          "term": "virial series",
+          "term": "tree-graph identity",
           "heading": false
         },
         {
-          "term": "tree-graph identity",
+          "term": "virial series",
           "heading": false
         },
         {
@@ -475,15 +475,15 @@
           "heading": false
         },
         {
+          "term": "mathcal prod",
+          "heading": false
+        },
+        {
           "term": "teo",
           "heading": false
         },
         {
           "term": "int mathbb",
-          "heading": false
-        },
-        {
-          "term": "mathcal prod",
           "heading": false
         },
         {
@@ -585,11 +585,11 @@
       "heading": false
     },
     {
-      "term": "order mayer",
+      "term": "mathcal prod",
       "heading": false
     },
     {
-      "term": "mathcal prod",
+      "term": "order mayer",
       "heading": false
     },
     {
@@ -597,11 +597,11 @@
       "heading": false
     },
     {
-      "term": "penrose-ruelle bound",
+      "term": "mathcal left",
       "heading": false
     },
     {
-      "term": "mathcal left",
+      "term": "penrose-ruelle bound",
       "heading": false
     },
     {

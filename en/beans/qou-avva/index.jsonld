@@ -10,7 +10,7 @@
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
   "dcterms:created": "2026-11-29T16:44:48Z",
-  "dcterms:modified": "2026-11-29T16:44:48Z",
+  "dcterms:modified": "2026-12-20T11:23:52Z",
   "dcterms:isPartOf": {
     "@id": "../qou-myts/",
     "dcterms:identifier": "qou-myts",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-avva--estimate-status-two-axes-how-made-how-well-it-agre.md"
   },
-  "dcterms:description": "Owner chose two axes. Platform side is folio-assistant-sci#255 (issue #253). The qou PR (two status columns linked to the glossary, witness on two axes, muon relabel) waits on the owner's A/B/C card in thread \"Formalize estimate status terms and error propagation\".\n\nSource: /mnt/project-files/estimate-status-2026-11-29/ (filed 2026-11-29 by the thread \"File today's explorations under milestones\")."
+  "dcterms:description": "Owner chose two axes. Platform side is folio-assistant-sci#255 (issue #253). The qou PR (two status columns linked to the glossary, witness on two axes, muon relabel) waits on the owner's A/B/C card in thread \"Formalize estimate status terms and error propagation\".\n\nSource: /mnt/project-files/estimate-status-2026-11-29/ (filed 2026-11-29 by the thread \"File today's explorations under milestones\").\n\n## 2026-12-20 — still waiting on the owner (accuracy lane triage, https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)\nNo ruling row for the A/B/C card on two-axis estimate status in owner-rulings.md as of main d50adb012f. Nothing in qou can move until it is answered; the coordinator should re-ask it if the card has gone stale."
 }

@@ -248,7 +248,7 @@
           "heading": false
         },
         {
-          "term": "qcd simulations",
+          "term": "localized states",
           "heading": false
         }
       ],
@@ -556,11 +556,11 @@
           "heading": false
         },
         {
-          "term": "inverse temperature",
+          "term": "ipr",
           "heading": false
         },
         {
-          "term": "ipr",
+          "term": "inverse temperature",
           "heading": false
         },
         {
@@ -692,11 +692,11 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "del debbio",
           "heading": false
         },
         {
-          "term": "del debbio",
+          "term": "rev",
           "heading": false
         },
         {
@@ -704,7 +704,7 @@
           "heading": false
         },
         {
-          "term": "hep lat",
+          "term": "kovacs",
           "heading": false
         },
         {
@@ -712,7 +712,7 @@
           "heading": false
         },
         {
-          "term": "kovacs",
+          "term": "hep lat",
           "heading": false
         },
         {
@@ -754,11 +754,11 @@
       "heading": true
     },
     {
-      "term": "quark modes",
+      "term": "delocalized states",
       "heading": false
     },
     {
-      "term": "delocalized states",
+      "term": "quark modes",
       "heading": false
     },
     {

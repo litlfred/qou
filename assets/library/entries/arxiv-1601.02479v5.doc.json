@@ -460,11 +460,11 @@
           "heading": false
         },
         {
-          "term": "mathcal upmu",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "mathcal upmu",
           "heading": false
         },
         {

@@ -645,12 +645,12 @@
           "heading": true
         },
         {
-          "term": "coupling phase",
-          "heading": false
-        },
-        {
           "term": "gross-witten-wadia",
           "heading": true
+        },
+        {
+          "term": "coupling phase",
+          "heading": false
         },
         {
           "term": "infty sum",
@@ -745,11 +745,11 @@
           "heading": false
         },
         {
-          "term": "gww transition",
+          "term": "plancherel measure",
           "heading": false
         },
         {
-          "term": "plancherel measure",
+          "term": "gww transition",
           "heading": false
         },
         {
@@ -1205,12 +1205,12 @@
       "heading": false
     },
     {
-      "term": "young lattice",
-      "heading": true
-    },
-    {
       "term": "duttagopakumar ben",
       "heading": false
+    },
+    {
+      "term": "young lattice",
+      "heading": true
     },
     {
       "term": "random young",

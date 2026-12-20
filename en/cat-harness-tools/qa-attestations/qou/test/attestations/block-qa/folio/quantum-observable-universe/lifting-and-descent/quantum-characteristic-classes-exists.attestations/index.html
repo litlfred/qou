@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-bvmtiesvhg","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/lifting-and-descent/quantum-characteristic-classes-exists.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -331,6 +406,23 @@
       &quot;reviewed_at&quot;: &quot;2026-12-08T00:06:06.105Z&quot;,
       &quot;reviewed_sha&quot;: &quot;57e6581303dbe0058fbddc7315963de74147d313&quot;,
       &quot;evidence&quot;: &quot;Read .ts/.md/-proof.md; Lean QuantumCharClasses.defect_is_band_cocycle (sibling, exit 0 sorry-free): defect kernel-valued and satisfies c_abc c_acd = c_bcd c_abd, which matches the narrative&#39;s cocycle identity; the proof discloses the group-valued transition model and cites Yekutieli Thm 4.17 for the gerbe-to-Cech passage and the lifting criterion. Degree-2 remark correct. Note: .ts caveat 2026-11-29 about QuantumCharClasses.exists is stale w.r.t. the lean.ref.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4ff583b74e6b&quot;,
+        &quot;ts&quot;: &quot;4a4582adcf52&quot;,
+        &quot;lean&quot;: &quot;f51009d70f6d&quot;,
+        &quot;lean_statement&quot;: &quot;03465a6f001f&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-cech-2026-12-20&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-20T17:14:42.142Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7ad9caeb3dff333ba224e71a8dbaf8a44d88c0e9&quot;,
+      &quot;evidence&quot;: &quot;Independent review: the md statement matches QOU.QuantumCharClasses.defect_is_band_cocycle exactly. Hypotheses: homomorphism pi with central kernel (hcent), G-valued cocycle g (hg), lifts xi with pi(xi)=g (hxi). Conclusions: (1) defect lies over 1, i.e. in the band; (2) c_abc c_acd = c_bcd c_abd, same order as Lean; (3) band-valued coboundary iff some lifts xi&#39; of g have trivial defect. The narrative proof follows the Lean lemmas step by step: defect_mem_ker (apply pi, cocycle downstairs); defect_cocycle (compare xi_ab xi_bc xi_cd with xi_ad through xi_ac directly and through xi_bd, moving the central c_bcd past xi_ab, matching h1/h2); defect_coboundary_iff_lift via defect_change_of_lift with xi&#39;=beta^-1 xi and conversely beta=xi xi&#39;^-1. Each step checked by hand and is correct. The gerbe remark attributes the gerbe-to-Cech reading and the sheaf-level lifting theorem to Giraud and Yekutieli [Thm 4.17] and claims no Lean. Non-blocking nits: cochain named beta clashes with index beta; &#39;lifting the extension of the band&#39; wording is garbled; the .lean module docstring still describes the old Giraud/Nonempty statement.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

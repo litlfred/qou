@@ -266,11 +266,11 @@
           "heading": false
         },
         {
-          "term": "qubit lifetimes",
+          "term": "wet etch",
           "heading": false
         },
         {
-          "term": "wet etch",
+          "term": "qubit lifetimes",
           "heading": false
         }
       ],
@@ -329,12 +329,12 @@
           "heading": false
         },
         {
-          "term": "mbar",
+          "term": "kgaa",
           "heading": false
         },
         {
-          "term": "fabrication",
-          "heading": true
+          "term": "mbar",
+          "heading": false
         }
       ],
       "extract": "Fabrication procedure The 2D transmon qubits are fabricated on c-plane sapphire substrates (Crystec GmbH) that are 0.53 mm thick and double-side polished (Fig. S1). Prior to deposition, the wafer is dipped in a piranha solution then cleaned with an oxygen plasma (Technics PE-IIA System) immediately before loading into the sputterer. Tantalum is deposited on the sapphire substrate at high temperature (approximately",

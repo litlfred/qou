@@ -361,11 +361,11 @@
           "heading": false
         },
         {
-          "term": "perturbative series",
+          "term": "stokes constants",
           "heading": false
         },
         {
-          "term": "stokes constants",
+          "term": "cite ghm",
           "heading": false
         }
       ],
@@ -512,11 +512,11 @@
           "heading": false
         },
         {
-          "term": "perturbative series",
+          "term": "ref full-bts",
           "heading": false
         },
         {
-          "term": "ref full-bts",
+          "term": "perturbative series",
           "heading": false
         },
         {
@@ -563,11 +563,11 @@
           "heading": false
         },
         {
-          "term": "fermionic spectral",
+          "term": "cite ggm",
           "heading": false
         },
         {
-          "term": "cite ggm",
+          "term": "fermionic spectral",
           "heading": false
         },
         {
@@ -583,11 +583,11 @@
           "heading": false
         },
         {
-          "term": "topological string",
+          "term": "boldsymbol kappa",
           "heading": false
         },
         {
-          "term": "boldsymbol kappa",
+          "term": "topological string",
           "heading": false
         }
       ],
@@ -1087,11 +1087,11 @@
           "heading": false
         },
         {
-          "term": "perturbative series",
+          "term": "peacock patterns",
           "heading": false
         },
         {
-          "term": "peacock patterns",
+          "term": "perturbative series",
           "heading": false
         },
         {
@@ -1281,7 +1281,7 @@
           "heading": false
         },
         {
-          "term": "non-perturbative eﬀects",
+          "term": "exponential bps",
           "heading": false
         }
       ],
@@ -1331,20 +1331,20 @@
       "heading": false
     },
     {
-      "term": "asymptotic series",
-      "heading": true
-    },
-    {
       "term": "equation phi",
       "heading": false
     },
     {
-      "term": "perturbative series",
+      "term": "asymptotic series",
       "heading": true
     },
     {
       "term": "frac phi",
       "heading": false
+    },
+    {
+      "term": "perturbative series",
+      "heading": true
     },
     {
       "term": "resurgent structure",
@@ -1359,7 +1359,7 @@
       "heading": true
     },
     {
-      "term": "conifold expansion",
+      "term": "integer stokes",
       "heading": false
     }
   ],

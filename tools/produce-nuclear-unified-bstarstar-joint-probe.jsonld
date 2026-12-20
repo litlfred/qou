@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-nuclear-unified-bstarstar-joint-probe",
       "title": "Produce unified-bstarstar-joint.witness.json",
-      "description": "Run the computation `computations/nuclear/unified_bstarstar_joint_probe.py`, which writes `computations/nuclear/unified-bstarstar-joint.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/unified-bstarstar-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/nuclear/unified_bstarstar_joint_probe.py`, which writes `computations/nuclear/unified-bstarstar-joint.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/unified-bstarstar-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

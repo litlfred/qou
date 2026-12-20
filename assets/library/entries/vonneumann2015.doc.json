@@ -2447,8 +2447,8 @@
           "heading": false
         },
         {
-          "term": "domain",
-          "heading": false
+          "term": "support",
+          "heading": true
         }
       ],
       "extract": "with compact support), Sf = f ′. Show that S is preclosed. (ii) Deﬁne T from L2(R) to C by D(T) = L1(R) ∩L2(R), T(f) = R R f. Show that T is not preclosed. Deﬁnition 12.1.12. Suppose T is a closed operator. A core for T is a linear subspace D0 ⊂D(T) such that T|D0 = T. 86 We can perform basic arithmetic operations with (unbounded) operators as follows: S + T is the operator with domain D(S + T) = D(S) ∩D(T) and (S +",
@@ -2566,12 +2566,12 @@
           "heading": false
         },
         {
-          "term": "polar",
-          "heading": true
-        },
-        {
           "term": "projection onto",
           "heading": false
+        },
+        {
+          "term": "polar",
+          "heading": true
         },
         {
           "term": "exercise",
@@ -3363,11 +3363,11 @@
           "heading": true
         },
         {
-          "term": "quasi-free states",
+          "term": "complex hilbert",
           "heading": false
         },
         {
-          "term": "complex hilbert",
+          "term": "quasi-free states",
           "heading": false
         },
         {
@@ -3646,11 +3646,11 @@
           "heading": false
         },
         {
-          "term": "expecta",
+          "term": "algebra generated",
           "heading": false
         },
         {
-          "term": "algebra generated",
+          "term": "expecta",
           "heading": false
         }
       ],

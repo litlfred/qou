@@ -1025,16 +1025,16 @@
           "heading": false
         },
         {
-          "term": "scattering",
-          "heading": true
-        },
-        {
           "term": "pcm",
           "heading": false
         },
         {
           "term": "ﬁnite-volume energy",
           "heading": false
+        },
+        {
+          "term": "scattering",
+          "heading": true
         },
         {
           "term": "energy levels",
@@ -1129,11 +1129,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "richards",
           "heading": false
         },
         {
-          "term": "richards",
+          "term": "phys",
           "heading": false
         },
         {
@@ -1366,12 +1366,12 @@
       "heading": true
     },
     {
-      "term": "pion momenta",
-      "heading": false
-    },
-    {
       "term": "pion operators",
       "heading": true
+    },
+    {
+      "term": "pion momenta",
+      "heading": false
     },
     {
       "term": "group irrep",

@@ -513,12 +513,12 @@
           "heading": false
         },
         {
-          "term": "distortion",
-          "heading": true
-        },
-        {
           "term": "frac alpha",
           "heading": false
+        },
+        {
+          "term": "distortion",
+          "heading": true
         },
         {
           "term": "big rangle",

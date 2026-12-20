@@ -291,11 +291,11 @@
           "heading": false
         },
         {
-          "term": "sin left",
+          "term": "frac right",
           "heading": false
         },
         {
-          "term": "frac right",
+          "term": "sin left",
           "heading": false
         },
         {
@@ -303,7 +303,7 @@
           "heading": false
         },
         {
-          "term": "lambda-l",
+          "term": "end eqnarray",
           "heading": false
         }
       ],

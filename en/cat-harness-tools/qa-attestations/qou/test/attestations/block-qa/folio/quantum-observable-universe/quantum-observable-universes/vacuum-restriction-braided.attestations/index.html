@@ -109,6 +109,81 @@
   100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
 }
 
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>
 </head>
 <body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-1qsxkw0kymn","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/vacuum-restriction-braided.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
@@ -143,6 +218,21 @@
       &quot;reviewed_at&quot;: &quot;2026-12-13T22:58:14.047Z&quot;,
       &quot;reviewed_sha&quot;: &quot;2a5e998e02e1a45fc611b3e2be8595b060a3385b&quot;,
       &quot;evidence&quot;: &quot;Lean MathlibExt.MugerCentre.vacuum_restriction (MugerCentre.lean:216-224) matches the .md item by item. vacIn=(rho_X)^-1 &gt;&gt; X◁eta = iota, vacOut = X◁eps &gt;&gt; rho_X = pi, vacuumRestrict F = vacIn&gt;&gt;F&gt;&gt;vacOut = pi∘F∘iota. Split vacuum eta&gt;&gt;eps=𝟙 = eps∘eta=id. Item 2: Lean r((f▷Y)&gt;&gt;F&gt;&gt;(g▷Y)) = f&gt;&gt;rF&gt;&gt;g is .md r((g⊗Y)∘F∘(f⊗Y)) = g∘r(F)∘f (left/right placement correct). Item 3: StabilisesVacuum (vacIn&gt;&gt;F = g&gt;&gt;vacIn) is F∘iota = iota∘h; conclusion r(F&gt;&gt;G)=rF&gt;&gt;rG is r(G∘F)=r(G)∘r(F). Item 4: doubleBraiding = (β_X Y).hom&gt;&gt;(β_Y X).hom = β_{Y,X}∘β_{X,Y}. Non-vacuous: genuine equations, no sorry/axiom/native_decide in file; item 2 needs no hv in Lean and none in prose. Narrative proof explains via retract pi∘iota=id, interchange slides, stabiliser, braiding-with-unit = unitor; no wrong step (minor: in (4) the appeal to (3) is redundant since r(D)=pi∘D∘iota=pi∘iota directly, but not incorrect). Not compiled in this review.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bd00f1319239&quot;,
+        &quot;ts&quot;: &quot;92d561b5c25b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-rs1-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T14:41:48.766777Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
+      &quot;evidence&quot;: &quot;Change since last verdict: notation only (f ⊗ Y -&gt; f ⊗ id_Y, X ⊗ eta -&gt; id_X ⊗ eta), 335b8a7db81. lean/MathlibExt/MugerCentre.lean compiles (EXIT 0); vacuum_restriction :216 axioms propext/Classical.choice/Quot.sound. Definitions vacIn :139 = rho^-1 ≫ X◁eta (iota), vacOut :143 = X◁eps ≫ rho (pi), vacuumRestrict :147 = iota ≫ F ≫ pi, StabilisesVacuum :178 = ∃h, iota ≫ F = h ≫ iota, doubleBraiding :49 = beta_XY ≫ beta_YX match the statement after translating diagrammatic ≫ to ∘: (1) r(f▷Y)=f, (2) r((f▷Y)≫F≫(g▷Y)) = f≫r(F)≫g i.e. r((g⊗id)∘F∘(f⊗id)) = g∘r(F)∘f, (3) r(F≫G)=r(F)≫r(G) for vacuum-stabilising F i.e. r(G∘F)=r(G)∘r(F), (4) r(double braiding)=id, under eta≫eps=id only; braided monoidal, no linearity, no transparency. Proof .md explains via pi∘iota=id, interchange/unitor naturality and braiding naturality with the unit.&quot;
     }
   ]
 }</pre></dd>

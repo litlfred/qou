@@ -235,11 +235,11 @@
           "heading": false
         },
         {
-          "term": "lattice green",
+          "term": "walker starting",
           "heading": false
         },
         {
-          "term": "walker starting",
+          "term": "lattice green",
           "heading": false
         },
         {
@@ -283,7 +283,7 @@
           "heading": false
         },
         {
-          "term": "gument",
+          "term": "yea",
           "heading": false
         }
       ],
@@ -555,12 +555,12 @@
           "heading": false
         },
         {
-          "term": "lattice",
-          "heading": true
-        },
-        {
           "term": "order ode",
           "heading": false
+        },
+        {
+          "term": "lattice",
+          "heading": true
         },
         {
           "term": "dth power",

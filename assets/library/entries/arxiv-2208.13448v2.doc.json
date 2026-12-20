@@ -581,7 +581,7 @@
           "heading": false
         },
         {
-          "term": "mathrm diag",
+          "term": "mathcal phi",
           "heading": false
         }
       ],
@@ -849,7 +849,7 @@
           "heading": false
         },
         {
-          "term": "gunip left",
+          "term": "pmatrix bigg",
           "heading": false
         }
       ],

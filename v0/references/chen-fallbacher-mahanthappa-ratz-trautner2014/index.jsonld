@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/chen-fallbacher-mahanthappa-ratz-trautner2014",
+  "@type": [
+    "fabio:Work",
+    "bibo:Article"
+  ],
+  "dcterms:title": "CP Violation from Finite Groups",
+  "dcterms:creator": [
+    "Chen, Mu-Chun",
+    "Fallbacher, Maximilian",
+    "Mahanthappa, K. T.",
+    "Ratz, Michael",
+    "Trautner, Andreas"
+  ],
+  "dcterms:issued": "2014",
+  "dcterms:identifier": "https://arxiv.org/abs/1402.0507"
+}

@@ -898,12 +898,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "gauge transformations",
-          "heading": true
-        },
-        {
           "term": "array ccl",
           "heading": false
+        },
+        {
+          "term": "gauge transformations",
+          "heading": true
         },
         {
           "term": "infinitesimal crossed",
@@ -1014,15 +1014,15 @@
           "heading": false
         },
         {
-          "term": "corfu summer",
-          "heading": false
-        },
-        {
           "term": "bundles",
           "heading": true
         },
         {
           "term": "begin array",
+          "heading": false
+        },
+        {
+          "term": "corfu summer",
           "heading": false
         }
       ],

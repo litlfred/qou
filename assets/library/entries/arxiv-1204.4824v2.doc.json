@@ -1194,11 +1194,11 @@
           "heading": false
         },
         {
-          "term": "relative homology",
+          "term": "end equation",
           "heading": false
         },
         {
-          "term": "end equation",
+          "term": "relative homology",
           "heading": false
         }
       ],
@@ -1742,11 +1742,11 @@
           "heading": false
         },
         {
-          "term": "inprod bar",
+          "term": "tilde sigma",
           "heading": false
         },
         {
-          "term": "tilde sigma",
+          "term": "inprod bar",
           "heading": false
         },
         {
@@ -1965,11 +1965,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "phases vartheta",
+          "term": "wnet vartheta",
           "heading": false
         },
         {
-          "term": "wnet vartheta",
+          "term": "phases vartheta",
           "heading": false
         },
         {
@@ -2653,12 +2653,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "nonabelianization",
-          "heading": true
-        },
-        {
           "term": "wnet vartheta",
           "heading": false
+        },
+        {
+          "term": "nonabelianization",
+          "heading": true
         },
         {
           "term": "psi wnet",

@@ -158,10 +158,6 @@
           "heading": false
         },
         {
-          "term": "rev",
-          "heading": false
-        },
-        {
           "term": "donoghue",
           "heading": false
         },
@@ -170,7 +166,15 @@
           "heading": false
         },
         {
+          "term": "rev",
+          "heading": false
+        },
+        {
           "term": "planck collaboration",
+          "heading": false
+        },
+        {
+          "term": "holdom",
           "heading": false
         },
         {
@@ -179,10 +183,6 @@
         },
         {
           "term": "cosmol",
-          "heading": false
-        },
-        {
-          "term": "holdom",
           "heading": false
         }
       ],
@@ -236,11 +236,11 @@
       "heading": false
     },
     {
-      "term": "energy phys",
+      "term": "quantum gravity",
       "heading": false
     },
     {
-      "term": "quantum gravity",
+      "term": "energy phys",
       "heading": false
     },
     {

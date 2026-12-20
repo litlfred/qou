@@ -24,7 +24,10 @@
   "kind": "proposition",
   "title": "The lepton ladder's Alexander polynomials from the coloured Burau matrices",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-lepton-ladder-annulus-index"
+    "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary"
+  ],
+  "cites": [
+    "references/rolfsen"
   ],
   "tags": [
     "generation",
@@ -70,31 +73,32 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-lepton-ladder-burau-alexander</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:lepton-ladder-burau-alexander">en/quantum-observable-universe/#prop:lepton-ladder-burau-alexander</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition II.3.101</span> <strong>The lepton ladder's Alexander polynomials from the coloured Burau matrices.</strong> Colour the three strands of a braid word by the variables <code class="language-math math-inline">t_1, t_2</code>. A positive crossing <code class="language-math math-inline">\sigma_i</code> acts on positions <code class="language-math math-inline">i, i+1</code> by</p>
+<p><span class="fa-block-kind">Proposition II.7.40</span> <strong>The lepton ladder's Alexander polynomials from the coloured Burau matrices.</strong> Colour the three strands of a braid word by the variables <code class="language-math math-inline">t_1, t_2</code>. A positive crossing <code class="language-math math-inline">\sigma_i</code> acts on positions <code class="language-math math-inline">i, i+1</code> by</p>
 <pre><code class="language-math math-display">\begin{pmatrix} 1 - t &#x26; t \\ 1 &#x26; 0 \end{pmatrix},</code></pre>
 <p>where <code class="language-math math-inline">t</code> is the colour of the strand at position <code class="language-math math-inline">i+1</code>. A negative crossing <code class="language-math math-inline">\sigma_i^{-1}</code> acts by</p>
 <pre><code class="language-math math-display">\begin{pmatrix} 0 &#x26; 1 \\ t^{-1} &#x26; 1 - t^{-1} \end{pmatrix},</code></pre>
 <p>where <code class="language-math math-inline">t</code> is the colour of the strand at position <code class="language-math math-inline">i</code>. The product of these matrices along the word is the coloured Burau matrix <code class="language-math math-inline">B(w)</code>. Write <code class="language-math math-inline">M_{00}(w)</code> for the principal minor of <code class="language-math math-inline">I - B(w)</code> obtained by deleting the first row and column.</p>
-<p><strong>Proposition (conditional on hypothesis H5).</strong> <em>For the words <code class="language-math math-inline">e = \sigma_0\sigma_1\sigma_0</code>, <code class="language-math math-inline">\mu = \sigma_0^4\sigma_1^{-1}</code> and <code class="language-math math-inline">\tau = \sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1}</code>, colour each strand by its component of the closure, with strand <code class="language-math math-inline">0</code> coloured <code class="language-math math-inline">t_1</code>. Then the colouring closes up, and</em></p>
+<p><strong>Proposition (conditional on hypothesis H5).</strong> <em>For the words <code class="language-math math-inline">e = \sigma_0\sigma_1\sigma_0</code>, <code class="language-math math-inline">\mu = \sigma_0^4\sigma_1^{-1}</code> and <code class="language-math math-inline">\tau = \sigma_0^6\sigma_1^{-1}</code>, colour each strand by its component of the closure, with strand <code class="language-math math-inline">0</code> coloured <code class="language-math math-inline">t_1</code>. Then the colouring closes up, and</em></p>
 <pre><code class="language-math math-display">M_{00}(e) = 1 - t_1, \qquad
 M_{00}(\mu) = t_2^{-1}(1 - t_1)(1 + t_1 t_2), \qquad
-M_{00}(\tau) = -(t_1 t_2)^{-1}(1 - t_1)(t_1 - 1)(t_2 - 1).</code></pre>
+M_{00}(\tau) = t_2^{-1}(1 - t_1)\bigl(1 + t_1 t_2 + (t_1 t_2)^2\bigr).</code></pre>
 <p><em>Under H5 the Alexander polynomials of the three closures are</em></p>
-<pre><code class="language-math math-display">\Delta_e = 1, \qquad \Delta_\mu = 1 + t_1 t_2, \qquad \Delta_\tau = (t_1 - 1)(t_2 - 1).</code></pre>
-<p><strong>H5.</strong> <em>For each of the three closures, <code class="language-math math-inline">M_{00} = u\,(1 - t_1)\,\Delta</code>, with <code class="language-math math-inline">u</code> the signed monomial shown above.</em> This is Morton's formula for the coloured Burau matrix of a closed braid, specialised to these links; it is cited. The Alexander polynomial is defined only up to a factor <code class="language-math math-inline">\pm t_1^a t_2^b</code>, so fixing <code class="language-math math-inline">u</code> fixes the representative.</p>
+<pre><code class="language-math math-display">\Delta_e = 1, \qquad \Delta_\mu = 1 + t_1 t_2, \qquad \Delta_\tau = 1 + t_1 t_2 + (t_1 t_2)^2.</code></pre>
+<p><strong>H5.</strong> <em>For each of the three closures, <code class="language-math math-inline">M_{00} = u\,(1 - t_1)\,\Delta</code>, with <code class="language-math math-inline">u</code> the monomial shown above.</em> This is Morton's formula for the coloured Burau matrix of a closed braid, specialised to these links; it is cited. The Alexander polynomial is defined only up to a factor <code class="language-math math-inline">\pm t_1^a t_2^b</code>, so fixing <code class="language-math math-inline">u</code> fixes the representative.</p>
 <p><em>Proof.</em> The three minors are products of <code class="language-math math-inline">3 \times 3</code> matrices with entries in <code class="language-math math-inline">\mathbb{Z}[t_1^{\pm 1}, t_2^{\pm 1}]</code>. Given H5, cancel the nonzero factor <code class="language-math math-inline">u\,(1 - t_1)</code> when <code class="language-math math-inline">t_1 \neq 1</code>. <code class="language-math math-inline">\square</code></p>
-<p>These are the polynomials that enter the ladder values of the orientation-annulus index in <a href="../../../../../en/quantum-observable-universe/lepton-ladder-annulus-index.md">the annulus-index proposition</a>. With this result, that input is computed from the braid words rather than read from a table, and the remaining topological step is the single named hypothesis H5.</p>
+<p>These are the Alexander polynomials of the torus links <code class="language-math math-inline">T(2,2)</code>, <code class="language-math math-inline">T(2,4)</code> and <code class="language-math math-inline">T(2,6)</code>, <code class="language-math math-inline">\Delta_{T(2,2k)} = \sum_{j=0}^{k-1}(t_1t_2)^j</code> for <code class="language-math math-inline">k = 1, 2, 3</code> <span class="cite" data-keys="rolfsen">[<a href="../../../../../en/folio-assistant-core/bibliography/references/rolfsen/">Knots and Links</a>]</span>. With this result they are computed from the braid words rather than read from a table, and the remaining topological step is the single named hypothesis H5.</p>
 </div>
-<div class="fa-block fa-block-identification" markdown="1">
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
-<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/lepton-ladder-burau-alexander.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/lepton-ladder-burau-alexander.md</a>.</p>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/lepton-ladder-burau-alexander.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/lepton-ladder-burau-alexander.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prop:lepton-ladder-burau-alexander</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>The lepton ladder's Alexander polynomials from the coloured Burau matrices</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-lepton-ladder-annulus-index</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary</dd>
+<dt>cites</dt><dd>references/rolfsen</dd>
 <dt>tags</dt><dd><ul><li>generation</li><li>leptons</li><li>alexander-polynomial</li><li>burau</li><li>three-braid</li><li>two-component-link</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BringsSurface.LeptonColouredBurau.tabulated_delta_of_burau</dd>
 <dt>text</dt><dd>lepton-ladder-burau-alexander.md</dd>

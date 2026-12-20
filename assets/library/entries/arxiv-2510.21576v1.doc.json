@@ -236,12 +236,12 @@
           "heading": false
         },
         {
-          "term": "relativistic",
-          "heading": true
-        },
-        {
           "term": "washington university",
           "heading": false
+        },
+        {
+          "term": "relativistic",
+          "heading": true
         },
         {
           "term": "short-time",
@@ -292,7 +292,7 @@
           "heading": false
         },
         {
-          "term": "inclusive cross",
+          "term": "electron scattering",
           "heading": false
         }
       ],
@@ -380,11 +380,11 @@
           "heading": false
         },
         {
-          "term": "begin aligned",
+          "term": "aligned label",
           "heading": false
         },
         {
-          "term": "aligned label",
+          "term": "begin aligned",
           "heading": false
         }
       ],
@@ -564,11 +564,11 @@
           "heading": false
         },
         {
-          "term": "real-time propagator",
+          "term": "alpha rangle",
           "heading": false
         },
         {
-          "term": "alpha rangle",
+          "term": "real-time propagator",
           "heading": false
         },
         {
@@ -612,11 +612,11 @@
           "heading": false
         },
         {
-          "term": "relativistic kinematical",
+          "term": "density e1e",
           "heading": false
         },
         {
-          "term": "density e1e",
+          "term": "relativistic kinematical",
           "heading": false
         },
         {
@@ -668,7 +668,7 @@
           "heading": false
         },
         {
-          "term": "inclusive",
+          "term": "pastore",
           "heading": false
         },
         {
@@ -848,11 +848,11 @@
           "heading": false
         },
         {
-          "term": "kinematical relativistic",
+          "term": "alamos national",
           "heading": false
         },
         {
-          "term": "alamos national",
+          "term": "kinematical relativistic",
           "heading": false
         },
         {
@@ -892,15 +892,15 @@
           "heading": false
         },
         {
-          "term": "gev",
-          "heading": false
-        },
-        {
           "term": "alamos national",
           "heading": false
         },
         {
           "term": "national laboratory",
+          "heading": false
+        },
+        {
+          "term": "gev",
           "heading": false
         },
         {
@@ -948,15 +948,15 @@
           "heading": false
         },
         {
-          "term": "rev",
-          "heading": false
-        },
-        {
           "term": "gandolfi",
           "heading": false
         },
         {
           "term": "lovato",
+          "heading": false
+        },
+        {
+          "term": "rev",
           "heading": false
         },
         {

@@ -1116,7 +1116,7 @@
           "heading": false
         },
         {
-          "term": "loop sigma",
+          "term": "path sigma",
           "heading": false
         }
       ],
@@ -1699,11 +1699,11 @@
           "heading": false
         },
         {
-          "term": "delo",
+          "term": "constructible vector",
           "heading": false
         },
         {
-          "term": "constructible vector",
+          "term": "delo",
           "heading": false
         },
         {
@@ -1795,11 +1795,11 @@
           "heading": false
         },
         {
-          "term": "cal eff",
+          "term": "constructible isomorphism",
           "heading": false
         },
         {
-          "term": "constructible isomorphism",
+          "term": "cal eff",
           "heading": false
         },
         {
@@ -2619,12 +2619,12 @@
           "heading": false
         },
         {
-          "term": "orientation data",
-          "heading": true
-        },
-        {
           "term": "ext bullet",
           "heading": false
+        },
+        {
+          "term": "orientation data",
+          "heading": true
         },
         {
           "term": "let cal",

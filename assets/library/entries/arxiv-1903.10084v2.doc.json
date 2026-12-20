@@ -124,19 +124,19 @@
           "heading": false
         },
         {
-          "term": "gluon distribution",
-          "heading": false
-        },
-        {
           "term": "heavy-ion collisions",
           "heading": false
         },
         {
-          "term": "unpolarized nucleon",
+          "term": "gluon distribution",
           "heading": false
         },
         {
           "term": "hadronic heavy-ion",
+          "heading": false
+        },
+        {
+          "term": "unpolarized nucleon",
           "heading": false
         }
       ],
@@ -180,11 +180,11 @@
           "heading": false
         },
         {
-          "term": "sudakov suppression",
+          "term": "polarized photon",
           "heading": false
         },
         {
-          "term": "polarized photon",
+          "term": "sudakov suppression",
           "heading": false
         }
       ],
@@ -204,19 +204,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "hep-ph",
-          "heading": false
-        },
-        {
           "term": "mulders",
           "heading": false
         },
         {
-          "term": "doi",
+          "term": "hep-ph",
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "doi",
           "heading": false
         },
         {
@@ -228,7 +224,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "rev",
+          "heading": false
+        },
+        {
+          "term": "physrevc",
           "heading": false
         },
         {
@@ -278,15 +278,15 @@
       "heading": false
     },
     {
-      "term": "unpolarized gluon",
-      "heading": false
-    },
-    {
       "term": "heavy-ion collisions",
       "heading": false
     },
     {
       "term": "photon distribution",
+      "heading": false
+    },
+    {
+      "term": "unpolarized gluon",
       "heading": false
     },
     {

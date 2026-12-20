@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nq18",
+  "dcterms:title": "N18, N20: Extensivity (N18): the cost is additive over independent parts",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T16:30:00Z",
+  "dcterms:modified": "2026-12-11T16:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nt06/",
+    "dcterms:identifier": "qou-nt06",
+    "dcterms:title": "N-table F: Mass tower (N16–N21, N23–N25)"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-nq24/",
+      "dcterms:identifier": "qou-nq24",
+      "dcterms:title": "N24: The tower term is attractive: in the colour–fidelity chart the vacuum is the maximum of the tower…"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nq18--n18-n20-extensivity-n18-the-cost-is-additive-over.md"
+  },
+  "dcterms:description": "Open question DR-1107 in the decision log (decisions/records/DR-1107.json): can named choice N18, N20 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Mass tower ([assumed principles](#rem:mtower-assumed-principles); each relaxable)\"). Rests on: nothing. Changing or retiring the choice needs the owner's card."
+}

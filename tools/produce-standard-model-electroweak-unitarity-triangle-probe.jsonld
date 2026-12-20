@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-standard-model-electroweak-unitarity-triangle-probe",
       "title": "Produce electroweak-unitarity-triangle.witness.json",
-      "description": "Run the computation `computations/standard_model/electroweak_unitarity_triangle_probe.py`, which writes `computations/standard_model/electroweak-unitarity-triangle.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/nuclear-interactions/electroweak-unitarity-triangle-and-weinberg-rg.ts`, `folio/quantum-observable-universe/nuclear-interactions/electroweak-unitarity-triangle-comparison.ts`, `folio/quantum-observable-universe/observations/electroweak-unitarity-triangle-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/standard_model/electroweak_unitarity_triangle_probe.py`, which writes `computations/standard_model/electroweak-unitarity-triangle.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/nuclear-interactions/electroweak-unitarity-triangle-and-weinberg-rg.ts`, `folio/quantum-observable-universe/observations/electroweak-unitarity-triangle-comparison.ts`, `folio/quantum-observable-universe/observations/electroweak-unitarity-triangle-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

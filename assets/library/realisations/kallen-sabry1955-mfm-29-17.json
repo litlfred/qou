@@ -1,0 +1,32 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "kallen-sabry1955-mfm-29-17",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "kallen-sabry1955-mfm-29-17#proposition:(49)",
+    "kind": "proposition",
+    "status": "none",
+    "number": "(49)",
+    "pages": "9-14"
+   },
+   {
+    "claim": "kallen-sabry1955-mfm-29-17#proposition:(57)",
+    "kind": "proposition",
+    "status": "none",
+    "number": "(57)",
+    "pages": "14-17"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

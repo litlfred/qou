@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/richardson1963",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "A restricted class of exact eigenstates of the pairing-force Hamiltonian",
+  "dcterms:creator": [
+    "Richardson, R. W."
+  ],
+  "dcterms:issued": "1963",
+  "dcterms:isPartOf": "Physics Letters",
+  "bibo:volume": "3",
+  "bibo:issue": "6",
+  "bibo:pages": "277-279",
+  "bibo:doi": "10.1016/0031-9163(63)90259-2"
+}

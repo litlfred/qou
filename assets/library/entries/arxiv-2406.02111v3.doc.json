@@ -715,12 +715,12 @@
           "heading": false
         },
         {
-          "term": "volume operator",
-          "heading": true
-        },
-        {
           "term": "tensor kappa",
           "heading": false
+        },
+        {
+          "term": "volume operator",
+          "heading": true
         },
         {
           "term": "alpha kappa",
@@ -915,11 +915,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "string-net model",
           "heading": false
         },
         {
-          "term": "string-net model",
+          "term": "phys",
           "heading": false
         }
       ],

@@ -1,0 +1,582 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "moller2016-epjconf-131-03002",
+  "title": "The limits of the nuclear chart set by fission and alpha decay",
+  "variant": "pdf",
+  "pages": 8,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": "1",
+      "page": 1,
+      "pageLabel": "1",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-1-introduction"
+    },
+    {
+      "level": 1,
+      "title": "The liquid-drop model and limits to nuclear stability",
+      "number": "2",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-2-the-liquid-drop-model-and-limits-to-nuclear-st"
+    },
+    {
+      "level": 1,
+      "title": "Macroscopic-microscopic model and single-particle shell effects and their benchmarks",
+      "number": "3",
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-3-macroscopic-microscopic-model-and-single-parti"
+    },
+    {
+      "level": 1,
+      "title": "Superheavy nuclei",
+      "number": "4",
+      "page": 6,
+      "pageLabel": "6",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-4-superheavy-nuclei"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 261,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "superheavy elements",
+          "heading": false
+        },
+        {
+          "term": "ﬁssion",
+          "heading": false
+        },
+        {
+          "term": "mass model",
+          "heading": false
+        },
+        {
+          "term": "single-particle",
+          "heading": false
+        },
+        {
+          "term": "macroscopic",
+          "heading": false
+        },
+        {
+          "term": "raised",
+          "heading": false
+        },
+        {
+          "term": "nuclear",
+          "heading": false
+        },
+        {
+          "term": "decay",
+          "heading": false
+        }
+      ],
+      "extract": "Nobel Symposium NS160 – Chemistry and Physics of Heavy and Superheavy Elements The limits of the nuclear chart set by ﬁssion and alpha decay Peter Möllera P. Moller Scientiﬁc Computing and Graphics, Inc., PO Box 1440, Los Alamos, NM 87544, USA Abstract. I will review how our picture of heavy-element nuclear structure has evolved through remarkably simple ideas and related models. It is well known that the",
+      "extractCut": true,
+      "blocks": [
+        "library/moller2016-epjconf-131-03002/blocks/prose-sec-front-matter"
+      ]
+    },
+    {
+      "id": "sec-000-1-introduction",
+      "number": "1",
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": "1",
+      "labelEnd": "2",
+      "words": 181,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "nuclear properties",
+          "heading": false
+        },
+        {
+          "term": "schrödinger equation",
+          "heading": false
+        },
+        {
+          "term": "superheavy",
+          "heading": false
+        },
+        {
+          "term": "insights",
+          "heading": false
+        },
+        {
+          "term": "phenomenological",
+          "heading": false
+        }
+      ],
+      "extract": "Most insights into and understanding of nuclear properties have historically and are currently obtained in terms of surprisingly simple models. In systems which depend mainly on electron behaviour the system properties can be obtained from solving the Schrödinger equation with realistic, known Coulomb potentials. The nuclear system with its up to a few hundred nucleons leads to a many-body Schrödinger equation which",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-2-the-liquid-drop-model-and-limits-to-nuclear-st",
+      "number": "2",
+      "title": "The liquid-drop model and limits to nuclear stability",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 3,
+      "labelStart": "2",
+      "labelEnd": "3",
+      "words": 756,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "liquid-drop model",
+          "heading": true
+        },
+        {
+          "term": "ﬁssion barriers",
+          "heading": false
+        },
+        {
+          "term": "semi-empirical mass",
+          "heading": false
+        },
+        {
+          "term": "ava asa",
+          "heading": false
+        },
+        {
+          "term": "coulomb energy",
+          "heading": false
+        },
+        {
+          "term": "nuclear",
+          "heading": true
+        },
+        {
+          "term": "surface shape",
+          "heading": false
+        },
+        {
+          "term": "spherical shape",
+          "heading": false
+        }
+      ],
+      "extract": "The liquid-drop model has its origin in the semi-empirical mass model, usually attributed to von Weizsäcker [1] and Bethe and Bacher [2]. The nuclear mass is M(Z, N, shape) = MHZ + MnN −B(N, Z). (1) The ﬁrst two terms are obviously giving the mass of all the nucleons and electrons (hydrogen mass is the sum of the a proton and an electron mass). The last term is the binding energy and accounts for the mass deﬁcit of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-3-macroscopic-microscopic-model-and-single-parti",
+      "number": "3",
+      "title": "Macroscopic-microscopic model and single-particle shell effects and their benchmarks",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 6,
+      "labelStart": "3",
+      "labelEnd": "6",
+      "words": 1544,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "single-particle model",
+          "heading": true
+        },
+        {
+          "term": "calculated single-particle",
+          "heading": false
+        },
+        {
+          "term": "ground-state shape",
+          "heading": false
+        },
+        {
+          "term": "macroscopic liquid-drop",
+          "heading": false
+        },
+        {
+          "term": "masses calculated",
+          "heading": false
+        },
+        {
+          "term": "measured masses",
+          "heading": false
+        },
+        {
+          "term": "single-particle level",
+          "heading": false
+        },
+        {
+          "term": "versus shape",
+          "heading": false
+        }
+      ],
+      "extract": "effects and their benchmarks Already Bethe and Bacher [2] considered the possibility that microscopic effects might give rise to deviations from the semi-empirical mass model. They noted that in an oscillator potential there are large gaps in the corresponding single-particle level spectrum and investigated if there were unusually large deviations between their theory and measured masses at Z = 20, N = 20, namely",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-4-superheavy-nuclei",
+      "number": "4",
+      "title": "Superheavy nuclei",
+      "level": 1,
+      "pageStart": 6,
+      "pageEnd": 8,
+      "labelStart": "6",
+      "labelEnd": "8",
+      "words": 576,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "superheavy",
+          "heading": true
+        },
+        {
+          "term": "nuclei",
+          "heading": true
+        },
+        {
+          "term": "nobel symposium",
+          "heading": false
+        },
+        {
+          "term": "superheavy elements",
+          "heading": false
+        },
+        {
+          "term": "frdm",
+          "heading": false
+        },
+        {
+          "term": "proton number",
+          "heading": false
+        },
+        {
+          "term": "neutron number",
+          "heading": false
+        },
+        {
+          "term": "riken",
+          "heading": false
+        }
+      ],
+      "extract": "It is unclear who ﬁrst suggested the existence of a region of nuclei stabilized by magic numbers, beyond the region of increasingly unstable nuclei at the end of the nuclear chart. Gertrud Scharff-Goldhaber mentions the possibility of a stable region centered at Z = 126 in a rather subdued fashion in Ref. [36] in 1957, so we conclude it was generally discussed already at that time. Later it was concluded that Z =",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 433,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "möller",
+          "heading": false
+        },
+        {
+          "term": "data nucl",
+          "heading": false
+        },
+        {
+          "term": "nix",
+          "heading": false
+        },
+        {
+          "term": "fys",
+          "heading": false
+        },
+        {
+          "term": "kgl",
+          "heading": false
+        },
+        {
+          "term": "data tables",
+          "heading": false
+        },
+        {
+          "term": "phys",
+          "heading": false
+        },
+        {
+          "term": "medd",
+          "heading": false
+        }
+      ],
+      "extract": "[1] C.F. von Weizsäcker, Z. Phys. 96, 431 (1935). [2] H.A. Bethe and R.F. Bacher, Rev. Mod. Phys. 8, 82 (1936). [3] P. Möller, A.J. Sierk, T. Ichikawa, H. Sagawa, At. Data Nucl. Data Tables 109–110, 1 (2016). [4] O. Hahn and F. Strassmann, Naturwiss. 27, 11 (1939). [5] L. Meitner and O.R. Frisch, Nature 143, 239 (1939). [6] N. Bohr and J.A. Wheeler, Phys. Rev. 56, 426 (1939). [7] P. Möller, J.R. Nix, K.-L. Kratz,",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "superheavy nuclei",
+      "heading": true
+    },
+    {
+      "term": "ﬁssion barriers",
+      "heading": false
+    },
+    {
+      "term": "nobel symposium",
+      "heading": false
+    },
+    {
+      "term": "single-particle model",
+      "heading": true
+    },
+    {
+      "term": "calculated single-particle",
+      "heading": true
+    },
+    {
+      "term": "superheavy elements",
+      "heading": false
+    },
+    {
+      "term": "liquid-drop model",
+      "heading": true
+    },
+    {
+      "term": "semi-empirical mass",
+      "heading": false
+    },
+    {
+      "term": "nuclear shape",
+      "heading": true
+    },
+    {
+      "term": "nuclear chart",
+      "heading": false
+    },
+    {
+      "term": "deformed single-particle",
+      "heading": false
+    },
+    {
+      "term": "macroscopic liquid-drop",
+      "heading": true
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.85
+    }
+  ],
+  "figures": [
+    {
+      "kind": "table",
+      "number": "1",
+      "title": "Calculated values of the ﬁssility parameter x for some sample nuclei. Z",
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "Top panel: difference between experimental masses and masses calculated in a modern macroscopic liquid-drop model. These are also called “experimental” shell corrections, but do depend somewhat on the theoretical macroscopic model used. Middle panel: microscopic corrections calculated by use of Stru",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "Calculated single-particle levels versus nuclear shape [7]. The higher multipole ϵ4 values are",
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "title": "Comparison between masses calculated in the FRDM (1992) to measured masses that were not known when the mass table was ﬁnalized, see text for further discussion",
+      "page": 6,
+      "pageLabel": "6",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "title": "Measured \u0002-decay Q values compared to calculated ground-state to ground-state Q values. For Z = 113 different colors indicate different decay chains. The measured values may not correspond to ground-state to ground-state transitions as evidenced by the differences between Z = 113 chains",
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "title": "Calculated ﬁssion-barrier heights in the heavy region. See text and Ref. [35] for extensive discussions of barriers and the r-process",
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 5,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 6,
+      "note": "one level"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted",
+      "note": "1 captioned in the text"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p8); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 6 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/moller2016-epjconf-131-03002"
+  }
+}

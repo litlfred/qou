@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/connes2004-suq2",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Cyclic cohomology, quantum group symmetries and the local index formula for $SU_q(2)$",
+  "dcterms:creator": [
+    "Connes, Alain"
+  ],
+  "dcterms:issued": "2004",
+  "dcterms:isPartOf": "Journal of the Institute of Mathematics of Jussieu",
+  "bibo:volume": "3",
+  "bibo:issue": "1",
+  "bibo:pages": "17-68",
+  "bibo:doi": "10.1017/S1474748004000027",
+  "dcterms:identifier": "https://arxiv.org/abs/math/0209142"
+}

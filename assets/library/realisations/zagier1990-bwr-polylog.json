@@ -1,0 +1,46 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "zagier1990-bwr-polylog",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "zagier1990-bwr-polylog#proposition:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1",
+    "pages": "614-615"
+   },
+   {
+    "claim": "zagier1990-bwr-polylog#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "615-620"
+   },
+   {
+    "claim": "zagier1990-bwr-polylog#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "621-622"
+   },
+   {
+    "claim": "zagier1990-bwr-polylog#conjecture:1-2",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1-2",
+    "pages": "622-623"
+   }
+  ],
+  "tally": {
+   "none": 4
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

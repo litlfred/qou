@@ -287,7 +287,7 @@
           "heading": false
         },
         {
-          "term": "nucleon mass",
+          "term": "effective field",
           "heading": false
         }
       ],
@@ -378,11 +378,11 @@
           "heading": false
         },
         {
-          "term": "contact interaction",
+          "term": "ncsm",
           "heading": false
         },
         {
-          "term": "ncsm",
+          "term": "contact interaction",
           "heading": false
         },
         {
@@ -542,7 +542,7 @@
           "heading": false
         },
         {
-          "term": "lattice qcd",
+          "term": "storage",
           "heading": false
         }
       ],
@@ -636,15 +636,15 @@
       "heading": false
     },
     {
-      "term": "nuclear many-body",
-      "heading": false
-    },
-    {
       "term": "gerry group",
       "heading": false
     },
     {
-      "term": "chiral symmetry",
+      "term": "nuclear many-body",
+      "heading": false
+    },
+    {
+      "term": "gerry brown",
       "heading": false
     }
   ],

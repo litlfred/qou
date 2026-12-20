@@ -385,15 +385,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "holographic codes",
-          "heading": false
-        },
-        {
           "term": "error-correcting codes",
           "heading": false
         },
         {
-          "term": "holographic quantum",
+          "term": "holographic codes",
+          "heading": false
+        },
+        {
+          "term": "quantum error-correcting",
           "heading": false
         },
         {
@@ -444,11 +444,11 @@
           "heading": false
         },
         {
-          "term": "entanglement renormalization",
+          "term": "error-correcting codes",
           "heading": false
         },
         {
-          "term": "error-correcting codes",
+          "term": "entanglement renormalization",
           "heading": false
         },
         {
@@ -492,11 +492,11 @@
           "heading": false
         },
         {
-          "term": "physical spins",
+          "term": "two-index tensor",
           "heading": false
         },
         {
-          "term": "two-index tensor",
+          "term": "physical spins",
           "heading": false
         },
         {
@@ -767,7 +767,7 @@
           "heading": false
         },
         {
-          "term": "residual region",
+          "term": "n-index perfect",
           "heading": false
         }
       ],
@@ -915,11 +915,11 @@
           "heading": false
         },
         {
-          "term": "green bulk",
+          "term": "blue isometry",
           "heading": false
         },
         {
-          "term": "blue isometry",
+          "term": "green bulk",
           "heading": false
         },
         {
@@ -1015,12 +1015,12 @@
           "heading": false
         },
         {
-          "term": "reconstruction",
-          "heading": true
-        },
-        {
           "term": "greedy algorithm",
           "heading": false
+        },
+        {
+          "term": "reconstruction",
+          "heading": true
         },
         {
           "term": "bulk geodesic",
@@ -1071,11 +1071,11 @@
           "heading": false
         },
         {
-          "term": "triangle code",
+          "term": "greedy entanglement",
           "heading": false
         },
         {
-          "term": "greedy entanglement",
+          "term": "triangle code",
           "heading": false
         },
         {
@@ -1870,12 +1870,12 @@
       "heading": true
     },
     {
-      "term": "bulk legs",
-      "heading": true
-    },
-    {
       "term": "perfect code",
       "heading": false
+    },
+    {
+      "term": "bulk legs",
+      "heading": true
     },
     {
       "term": "holographic entanglement",
@@ -1890,11 +1890,11 @@
       "heading": false
     },
     {
-      "term": "bulk boundary",
+      "term": "pentagon code",
       "heading": true
     },
     {
-      "term": "pentagon code",
+      "term": "bulk boundary",
       "heading": true
     },
     {

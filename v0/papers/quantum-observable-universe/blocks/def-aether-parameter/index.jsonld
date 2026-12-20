@@ -16,8 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/cor-vacuum-ring",
     "papers/quantum-observable-universe/blocks/def-categorical-trace",
-    "papers/quantum-observable-universe/blocks/ex-universal-temperley-lieb-vacuum-ring",
-    "papers/quantum-observable-universe/blocks/thm-su2-emergence"
+    "papers/quantum-observable-universe/blocks/ex-universal-temperley-lieb-vacuum-ring"
   ],
   "examples": [
     "papers/quantum-observable-universe/blocks/ex-aether-parameter-su2"

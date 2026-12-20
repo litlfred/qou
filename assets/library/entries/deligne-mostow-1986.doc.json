@@ -318,11 +318,11 @@
           "heading": false
         },
         {
-          "term": "lattices arising",
+          "term": "multivalued function",
           "heading": false
         },
         {
-          "term": "multivalued function",
+          "term": "lattices arising",
           "heading": false
         },
         {
@@ -558,11 +558,11 @@
           "heading": false
         },
         {
-          "term": "forj",
+          "term": "local system",
           "heading": false
         },
         {
-          "term": "local system",
+          "term": "forj",
           "heading": false
         }
       ],
@@ -1063,11 +1063,11 @@
           "heading": false
         },
         {
-          "term": "pure math",
+          "term": "monodromy group",
           "heading": false
         },
         {
-          "term": "monodromy group",
+          "term": "pure math",
           "heading": false
         }
       ],
@@ -1129,7 +1129,7 @@
       "heading": false
     },
     {
-      "term": "complex local",
+      "term": "compact neighborhood",
       "heading": false
     }
   ],

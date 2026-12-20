@@ -1172,15 +1172,15 @@
           "heading": true
         },
         {
+          "term": "kernel",
+          "heading": true
+        },
+        {
           "term": "gaussian kernel",
           "heading": false
         },
         {
           "term": "ridge",
-          "heading": true
-        },
-        {
-          "term": "regression",
           "heading": true
         }
       ],
@@ -1220,11 +1220,11 @@
           "heading": false
         },
         {
-          "term": "coordinate system",
+          "term": "optimisation",
           "heading": false
         },
         {
-          "term": "optimisation",
+          "term": "coordinate system",
           "heading": false
         },
         {
@@ -1276,7 +1276,7 @@
           "heading": false
         },
         {
-          "term": "support vectors",
+          "term": "real kernel",
           "heading": false
         }
       ],
@@ -1456,11 +1456,11 @@
           "heading": false
         },
         {
-          "term": "speech signal",
+          "term": "ieee transactions",
           "heading": false
         },
         {
-          "term": "ieee transactions",
+          "term": "speech signal",
           "heading": false
         }
       ],

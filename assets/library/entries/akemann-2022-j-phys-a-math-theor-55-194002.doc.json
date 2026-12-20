@@ -385,12 +385,12 @@
           "heading": false
         },
         {
-          "term": "spacing distribution",
-          "heading": false
-        },
-        {
           "term": "airy",
           "heading": true
+        },
+        {
+          "term": "spacing distribution",
+          "heading": false
         },
         {
           "term": "soft edge",
@@ -799,15 +799,15 @@
           "heading": false
         },
         {
-          "term": "qcd",
-          "heading": true
-        },
-        {
           "term": "poisson statistics",
           "heading": false
         },
         {
-          "term": "qcd dirac",
+          "term": "qcd",
+          "heading": true
+        },
+        {
+          "term": "overlap dirac",
           "heading": false
         }
       ],
@@ -883,7 +883,7 @@
           "heading": false
         },
         {
-          "term": "jlqcd",
+          "term": "behalf",
           "heading": false
         }
       ],
@@ -1001,7 +1001,7 @@
           "heading": false
         },
         {
-          "term": "nucl",
+          "term": "nishigaki",
           "heading": false
         }
       ],

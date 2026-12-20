@@ -1,0 +1,120 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-hep-th-0003188v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-hep-th-0003188v1#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "6-13"
+   },
+   {
+    "claim": "arxiv-hep-th-0003188v1#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "6-13"
+   },
+   {
+    "claim": "arxiv-hep-th-0003188v1#corollary:3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3",
+    "pages": "6-13"
+   },
+   {
+    "claim": "arxiv-hep-th-0003188v1#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "13-15"
+   },
+   {
+    "claim": "arxiv-hep-th-0003188v1#corollary:5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5",
+    "pages": "13-15"
+   },
+   {
+    "claim": "arxiv-hep-th-0003188v1#corollary:7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7",
+    "pages": "13-15"
+   },
+   {
+    "claim": "arxiv-hep-th-0003188v1#lemma:9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9",
+    "pages": "15-24"
+   },
+   {
+    "claim": "arxiv-hep-th-0003188v1#theorem:10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "10",
+    "pages": "15-24"
+   },
+   {
+    "claim": "arxiv-hep-th-0003188v1#lemma:11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "11",
+    "pages": "24-27"
+   },
+   {
+    "claim": "arxiv-hep-th-0003188v1#theorem:12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "12",
+    "pages": "24-27"
+   },
+   {
+    "claim": "arxiv-hep-th-0003188v1#corollary:13",
+    "kind": "corollary",
+    "status": "none",
+    "number": "13",
+    "pages": "24-27"
+   },
+   {
+    "claim": "arxiv-hep-th-0003188v1#theorem:14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "14",
+    "pages": "24-27"
+   },
+   {
+    "claim": "arxiv-hep-th-0003188v1#lemma:11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "11",
+    "pages": "24-27"
+   }
+  ],
+  "tally": {
+   "none": 13
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Renormalization in quantum field theory and the Riemann-Hilbert problem II: the β-function, diffeomorphisms and the renormalization group",
+  "reference": "connes-kreimer2001",
+  "authors": [
+   "Alain Connes",
+   "Dirk Kreimer"
+  ],
+  "issued": "2001",
+  "container": "Communications in Mathematical Physics",
+  "url": "https://doi.org/10.1007/PL00005547"
+ }
+}

@@ -769,11 +769,11 @@
           "heading": false
         },
         {
-          "term": "quantum",
+          "term": "standard",
           "heading": true
         },
         {
-          "term": "standard",
+          "term": "quantum",
           "heading": true
         }
       ],
@@ -857,11 +857,11 @@
           "heading": false
         },
         {
-          "term": "path dependence",
+          "term": "native",
           "heading": false
         },
         {
-          "term": "native",
+          "term": "path dependence",
           "heading": false
         }
       ],
@@ -1664,7 +1664,7 @@
           "heading": false
         },
         {
-          "term": "gauge theories",
+          "term": "g2-symmetric",
           "heading": false
         }
       ],
@@ -2215,6 +2215,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "associative",
+          "heading": true
+        },
+        {
           "term": "associative conﬁnement",
           "heading": false
         },
@@ -2240,10 +2244,6 @@
         },
         {
           "term": "octonionic",
-          "heading": false
-        },
-        {
-          "term": "strategy",
           "heading": false
         }
       ],
@@ -2363,11 +2363,11 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "quaternionic quantum",
           "heading": false
         },
         {
-          "term": "quaternionic quantum",
+          "term": "rev",
           "heading": false
         }
       ],

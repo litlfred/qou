@@ -1820,11 +1820,11 @@
           "heading": false
         },
         {
-          "term": "pure ghost",
+          "term": "antiﬁeld number",
           "heading": false
         },
         {
-          "term": "ghost number",
+          "term": "pure ghost",
           "heading": false
         }
       ],
@@ -1984,10 +1984,6 @@
           "heading": false
         },
         {
-          "term": "gauge-ﬁxing",
-          "heading": true
-        },
-        {
           "term": "brst variations",
           "heading": false
         },
@@ -1998,6 +1994,10 @@
         {
           "term": "brst diﬀerential",
           "heading": false
+        },
+        {
+          "term": "gauge-ﬁxing",
+          "heading": true
         },
         {
           "term": "brst symmetry",
@@ -2128,7 +2128,7 @@
           "heading": false
         },
         {
-          "term": "lagrangianl",
+          "term": "vatives",
           "heading": false
         }
       ],
@@ -2583,7 +2583,7 @@
           "heading": false
         },
         {
-          "term": "pure yang-mills",
+          "term": "equati ons",
           "heading": false
         }
       ],
@@ -2735,11 +2735,11 @@
           "heading": false
         },
         {
-          "term": "yang-mills",
+          "term": "provi",
           "heading": false
         },
         {
-          "term": "provi",
+          "term": "yang-mills",
           "heading": false
         }
       ],
@@ -3126,15 +3126,15 @@
           "heading": false
         },
         {
-          "term": "gauge theories",
-          "heading": false
-        },
-        {
           "term": "reducibility conditions",
           "heading": false
         },
         {
           "term": "reducibility identity",
+          "heading": false
+        },
+        {
+          "term": "gauge theories",
           "heading": false
         },
         {
@@ -3870,11 +3870,11 @@
           "heading": false
         },
         {
-          "term": "pure ghost",
+          "term": "dηm",
           "heading": false
         },
         {
-          "term": "dηm",
+          "term": "pure ghost",
           "heading": false
         },
         {
@@ -4433,11 +4433,11 @@
           "heading": false
         },
         {
-          "term": "eqs",
+          "term": "diﬀerential",
           "heading": false
         },
         {
-          "term": "diﬀerential",
+          "term": "eqs",
           "heading": false
         }
       ],
@@ -4517,11 +4517,11 @@
           "heading": false
         },
         {
-          "term": "ghost number",
+          "term": "representatives",
           "heading": false
         },
         {
-          "term": "representatives",
+          "term": "ghost number",
           "heading": false
         },
         {
@@ -4660,15 +4660,11 @@
           "heading": false
         },
         {
-          "term": "algebraic poincar",
-          "heading": false
-        },
-        {
           "term": "lorentz-invariant",
           "heading": false
         },
         {
-          "term": "ghost number",
+          "term": "algebraic poincar",
           "heading": false
         },
         {
@@ -4676,7 +4672,11 @@
           "heading": false
         },
         {
-          "term": "precise formulation",
+          "term": "ghost number",
+          "heading": false
+        },
+        {
+          "term": "form-degree",
           "heading": false
         }
       ],
@@ -4920,12 +4920,12 @@
           "heading": true
         },
         {
-          "term": "ghost numbers",
-          "heading": false
-        },
-        {
           "term": "theories",
           "heading": true
+        },
+        {
+          "term": "ghost numbers",
+          "heading": false
         },
         {
           "term": "free abelian",
@@ -5067,11 +5067,11 @@
           "heading": false
         },
         {
-          "term": "special gauge",
+          "term": "µνf",
           "heading": false
         },
         {
-          "term": "µνf",
+          "term": "special gauge",
           "heading": false
         },
         {
@@ -5362,11 +5362,11 @@
           "heading": false
         },
         {
-          "term": "gauge-invariant",
+          "term": "extra terms",
           "heading": false
         },
         {
-          "term": "extra terms",
+          "term": "gauge-invariant",
           "heading": false
         },
         {
@@ -5450,11 +5450,11 @@
           "heading": false
         },
         {
-          "term": "gauge transformations",
+          "term": "defor mation",
           "heading": false
         },
         {
-          "term": "defor mation",
+          "term": "gauge transformations",
           "heading": false
         },
         {
@@ -5462,11 +5462,11 @@
           "heading": false
         },
         {
-          "term": "gauge ﬁelds",
+          "term": "fij",
           "heading": false
         },
         {
-          "term": "fij",
+          "term": "gauge ﬁelds",
           "heading": false
         }
       ],
@@ -5733,15 +5733,15 @@
           "heading": false
         },
         {
+          "term": "batalin",
+          "heading": false
+        },
+        {
           "term": "poincar phys",
           "heading": false
         },
         {
           "term": "gauge theories",
-          "heading": false
-        },
-        {
-          "term": "batalin",
           "heading": false
         }
       ],
@@ -5793,10 +5793,6 @@
       "heading": true
     },
     {
-      "term": "ghost ﬁelds",
-      "heading": false
-    },
-    {
       "term": "gauge theories",
       "heading": true
     },
@@ -5805,15 +5801,19 @@
       "heading": false
     },
     {
+      "term": "ghost ﬁelds",
+      "heading": false
+    },
+    {
       "term": "abelian gauge",
       "heading": true
     },
     {
-      "term": "gauge symmetries",
+      "term": "local forms",
       "heading": true
     },
     {
-      "term": "local forms",
+      "term": "gauge symmetries",
       "heading": true
     },
     {

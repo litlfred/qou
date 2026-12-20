@@ -181,11 +181,11 @@
           "heading": false
         },
         {
-          "term": "lattice qcd",
+          "term": "simone romiti",
           "heading": false
         },
         {
-          "term": "simone romiti",
+          "term": "lattice qcd",
           "heading": false
         },
         {
@@ -381,15 +381,15 @@
           "heading": false
         },
         {
-          "term": "gev",
-          "heading": false
-        },
-        {
           "term": "𝑄𝐸𝐷",
           "heading": false
         },
         {
           "term": "𝑄𝐶𝐷",
+          "heading": false
+        },
+        {
+          "term": "gev",
           "heading": false
         }
       ],
@@ -473,11 +473,11 @@
           "heading": false
         },
         {
-          "term": "qcd qed",
+          "term": "mass lattice",
           "heading": false
         },
         {
-          "term": "mass lattice",
+          "term": "qcd qed",
           "heading": false
         },
         {
@@ -515,11 +515,11 @@
       "heading": false
     },
     {
-      "term": "qcd qed",
+      "term": "qed fves",
       "heading": true
     },
     {
-      "term": "qed fves",
+      "term": "qcd qed",
       "heading": true
     },
     {

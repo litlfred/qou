@@ -813,11 +813,11 @@
           "heading": false
         },
         {
-          "term": "hat mathbb",
+          "term": "equiv frac",
           "heading": false
         },
         {
-          "term": "equiv frac",
+          "term": "hat mathbb",
           "heading": false
         }
       ],
@@ -1105,10 +1105,6 @@
           "heading": false
         },
         {
-          "term": "charges",
-          "heading": true
-        },
-        {
           "term": "electric charges",
           "heading": false
         },
@@ -1122,6 +1118,10 @@
         },
         {
           "term": "magnetic charges",
+          "heading": false
+        },
+        {
+          "term": "lambda cong",
           "heading": false
         }
       ],
@@ -1161,11 +1161,11 @@
           "heading": false
         },
         {
-          "term": "iia picture",
+          "term": "hat invariant",
           "heading": false
         },
         {
-          "term": "hat invariant",
+          "term": "iia picture",
           "heading": false
         },
         {
@@ -1285,11 +1285,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "chl models",
+          "term": "bps-states",
           "heading": false
         },
         {
-          "term": "bps-states",
+          "term": "chl models",
           "heading": false
         },
         {
@@ -1477,11 +1477,11 @@
           "heading": false
         },
         {
-          "term": "rvert upsilon",
+          "term": "het leftrightarrow",
           "heading": false
         },
         {
-          "term": "het leftrightarrow",
+          "term": "rvert upsilon",
           "heading": false
         },
         {
@@ -1680,12 +1680,12 @@
           "heading": false
         },
         {
-          "term": "quantum symmetry",
-          "heading": true
-        },
-        {
           "term": "orbifold theory",
           "heading": false
+        },
+        {
+          "term": "quantum symmetry",
+          "heading": true
         },
         {
           "term": "twining",

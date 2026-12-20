@@ -398,7 +398,7 @@
           "heading": false
         },
         {
-          "term": "origin",
+          "term": "invariants",
           "heading": false
         }
       ],
@@ -1297,12 +1297,12 @@
       "heading": false
     },
     {
-      "term": "q-diﬀerence case",
-      "heading": false
-    },
-    {
       "term": "newton polytope",
       "heading": true
+    },
+    {
+      "term": "q-diﬀerence case",
+      "heading": false
     },
     {
       "term": "quasi-polynomial solutions",

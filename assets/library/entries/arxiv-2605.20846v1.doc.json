@@ -321,7 +321,7 @@
           "heading": false
         },
         {
-          "term": "prime structures",
+          "term": "frobenius object",
           "heading": false
         }
       ],
@@ -416,11 +416,11 @@
           "heading": false
         },
         {
-          "term": "prime bordism",
+          "term": "prime decompositions",
           "heading": false
         },
         {
-          "term": "prime decompositions",
+          "term": "prime bordism",
           "heading": false
         },
         {
@@ -1148,11 +1148,11 @@
       "heading": false
     },
     {
-      "term": "sqcup circ",
+      "term": "times operatorname",
       "heading": false
     },
     {
-      "term": "times operatorname",
+      "term": "sqcup circ",
       "heading": false
     },
     {

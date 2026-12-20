@@ -1105,7 +1105,7 @@
           "heading": false
         },
         {
-          "term": "simple poles",
+          "term": "label int",
           "heading": false
         }
       ],
@@ -1317,11 +1317,11 @@
           "heading": false
         },
         {
-          "term": "color blue",
+          "term": "node infty",
           "heading": false
         },
         {
-          "term": "node infty",
+          "term": "color blue",
           "heading": false
         },
         {

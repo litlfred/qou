@@ -317,7 +317,7 @@
           "heading": false
         },
         {
-          "term": "noindent",
+          "term": "braid",
           "heading": false
         }
       ],
@@ -361,11 +361,11 @@
           "heading": false
         },
         {
-          "term": "medium inner",
+          "term": "horizontal a-segments",
           "heading": false
         },
         {
-          "term": "horizontal a-segments",
+          "term": "medium inner",
           "heading": false
         }
       ],
@@ -508,11 +508,11 @@
           "heading": true
         },
         {
-          "term": "emph schreier",
+          "term": "sigma mathrm",
           "heading": false
         },
         {
-          "term": "sigma mathrm",
+          "term": "emph schreier",
           "heading": false
         },
         {

@@ -202,19 +202,19 @@
       "summary": null,
       "keywords": [
         {
-          "term": "non-invariant couplings",
-          "heading": false
-        },
-        {
           "term": "non-invariant counterterms",
           "heading": false
         },
         {
-          "term": "wilsonian eﬀective",
+          "term": "non-invariant couplings",
           "heading": false
         },
         {
           "term": "relevant non-invariant",
+          "heading": false
+        },
+        {
+          "term": "wilsonian eﬀective",
           "heading": false
         },
         {
@@ -498,11 +498,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "becchi",
           "heading": false
         },
         {
-          "term": "becchi",
+          "term": "phys",
           "heading": false
         },
         {
@@ -510,11 +510,11 @@
           "heading": false
         },
         {
-          "term": "renormalization group",
+          "term": "morris",
           "heading": false
         },
         {
-          "term": "morris",
+          "term": "renormalization group",
           "heading": false
         }
       ],

@@ -1098,11 +1098,11 @@
           "heading": false
         },
         {
-          "term": "wilson loops",
+          "term": "alpha right",
           "heading": false
         },
         {
-          "term": "alpha right",
+          "term": "wilson loops",
           "heading": false
         },
         {
@@ -1268,12 +1268,12 @@
       "heading": true
     },
     {
-      "term": "non-abelian gauge",
-      "heading": false
-    },
-    {
       "term": "stokes theorem",
       "heading": true
+    },
+    {
+      "term": "non-abelian gauge",
+      "heading": false
     },
     {
       "term": "non-abelian version",

@@ -175,6 +175,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "θ-angles",
+          "heading": false
+        },
+        {
           "term": "line operators",
           "heading": false
         },
@@ -188,10 +192,6 @@
         },
         {
           "term": "gauge group",
-          "heading": false
-        },
-        {
-          "term": "θ-angle",
           "heading": false
         },
         {
@@ -322,11 +322,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "gauge symmetry",
+          "term": "compactified",
           "heading": false
         },
         {
-          "term": "compactified",
+          "term": "gauge symmetry",
           "heading": false
         },
         {
@@ -434,11 +434,11 @@
           "heading": false
         },
         {
-          "term": "gauge field",
+          "term": "para",
           "heading": false
         },
         {
-          "term": "para",
+          "term": "gauge field",
           "heading": false
         }
       ],
@@ -550,11 +550,11 @@
           "heading": false
         },
         {
-          "term": "hooft line",
+          "term": "minimum magnetic",
           "heading": false
         },
         {
-          "term": "minimum magnetic",
+          "term": "hooft line",
           "heading": false
         },
         {
@@ -666,7 +666,7 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "moedal",
           "heading": false
         }
       ],

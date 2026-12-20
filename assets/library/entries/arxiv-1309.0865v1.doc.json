@@ -1187,11 +1187,11 @@
           "heading": false
         },
         {
-          "term": "braidreln",
+          "term": "end equation",
           "heading": false
         },
         {
-          "term": "end equation",
+          "term": "braidreln",
           "heading": false
         }
       ],
@@ -1840,11 +1840,11 @@
           "heading": false
         },
         {
-          "term": "crossingless matching",
+          "term": "jones-wenzl morphism",
           "heading": false
         },
         {
-          "term": "jones-wenzl morphism",
+          "term": "crossingless matching",
           "heading": false
         },
         {
@@ -2524,7 +2524,7 @@
           "heading": false
         },
         {
-          "term": "reduced expression",
+          "term": "span",
           "heading": false
         }
       ],
@@ -2572,7 +2572,7 @@
           "heading": false
         },
         {
-          "term": "light leaves",
+          "term": "trivalent vertex",
           "heading": false
         }
       ],

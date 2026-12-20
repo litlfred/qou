@@ -289,7 +289,7 @@
           "heading": false
         },
         {
-          "term": "conformal group",
+          "term": "descendant operators",
           "heading": false
         }
       ],
@@ -425,15 +425,15 @@
           "heading": false
         },
         {
-          "term": "fermion generation",
-          "heading": false
-        },
-        {
           "term": "haar measures",
           "heading": false
         },
         {
-          "term": "mass dimension",
+          "term": "fermion generation",
+          "heading": false
+        },
+        {
+          "term": "lorentz group",
           "heading": false
         }
       ],
@@ -581,11 +581,11 @@
           "heading": false
         },
         {
-          "term": "all-order",
+          "term": "de-ac02-05ch",
           "heading": false
         },
         {
-          "term": "de-ac02-05ch",
+          "term": "all-order",
           "heading": false
         },
         {
@@ -625,7 +625,7 @@
           "heading": false
         },
         {
-          "term": "lehman",
+          "term": "nding",
           "heading": false
         }
       ],

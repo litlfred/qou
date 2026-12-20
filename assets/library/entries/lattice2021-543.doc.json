@@ -289,12 +289,12 @@
           "heading": false
         },
         {
-          "term": "universal qed",
-          "heading": false
-        },
-        {
           "term": "separation",
           "heading": true
+        },
+        {
+          "term": "universal qed",
+          "heading": false
         }
       ],
       "extract": "Counterterms and separation between QCD and QED In tmQCD the inclusion of QED introduces counterterms to the critical and physical masses. In this work the former are tuned from the inﬁnite volume limit of the PCAC Ward Identity (WI) integrated over the 3 spatial directions. Our values of 푎푚푐푟 0 have been already tuned to get maximal twist in absence of IB [16]. Here we require to preserve maximal twist (and hence",
@@ -499,12 +499,12 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "qcd qed",
-      "heading": true
-    },
-    {
       "term": "simone romiti",
       "heading": false
+    },
+    {
+      "term": "qcd qed",
+      "heading": true
     },
     {
       "term": "qed fves",

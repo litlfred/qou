@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nq32",
+  "dcterms:title": "N32: Antiparticles are read at $q^{-1}$: the antiparticle is the CP image of its particle (dual weights and…",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T16:30:00Z",
+  "dcterms:modified": "2026-12-11T16:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nt05/",
+    "dcterms:identifier": "qou-nt05",
+    "dcterms:title": "N-table E: States and electroweak (N12, N13, N15)"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-nq26/",
+      "dcterms:identifier": "qou-nq26",
+      "dcterms:title": "N26: The pure-braid constituent rule: one strand per constituent, and a hadron or lepton word is the…"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nq32--n32-antiparticles-are-read-at-q-1-the-antiparticle.md"
+  },
+  "dcterms:description": "Open question DR-1106 in the decision log (decisions/records/DR-1106.json): can named choice N32 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Electroweak and antiparticles\"). Rests on: N26, N37. Changing or retiring the choice needs the owner's card."
+}

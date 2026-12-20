@@ -610,11 +610,11 @@
           "heading": false
         },
         {
-          "term": "massive green",
+          "term": "periodic isoradial",
           "heading": false
         },
         {
-          "term": "periodic isoradial",
+          "term": "massive green",
           "heading": false
         },
         {
@@ -2229,15 +2229,15 @@
           "heading": false
         },
         {
+          "term": "epsilon function",
+          "heading": false
+        },
+        {
           "term": "concluded",
           "heading": false
         },
         {
           "term": "simple pole",
-          "heading": false
-        },
-        {
-          "term": "epsilon function",
           "heading": false
         },
         {
@@ -2269,11 +2269,11 @@
           "heading": false
         },
         {
-          "term": "eiβ",
+          "term": "residue theorem",
           "heading": false
         },
         {
-          "term": "residue theorem",
+          "term": "eiβ",
           "heading": false
         },
         {
@@ -2603,12 +2603,12 @@
       "heading": false
     },
     {
-      "term": "massive exponential",
-      "heading": true
-    },
-    {
       "term": "quasicrystalline isoradial",
       "heading": false
+    },
+    {
+      "term": "massive exponential",
+      "heading": true
     },
     {
       "term": "rooted spanning",
@@ -2619,12 +2619,12 @@
       "heading": true
     },
     {
-      "term": "massive harmonic",
-      "heading": true
-    },
-    {
       "term": "isoradial embedding",
       "heading": false
+    },
+    {
+      "term": "massive harmonic",
+      "heading": true
     }
   ],
   "pageLabels": [

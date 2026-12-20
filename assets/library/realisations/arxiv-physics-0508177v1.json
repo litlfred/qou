@@ -1,0 +1,55 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-physics-0508177v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-physics-0508177v1#result:",
+    "kind": "result",
+    "status": "none"
+   },
+   {
+    "claim": "arxiv-physics-0508177v1#theorem:",
+    "kind": "theorem",
+    "status": "none"
+   },
+   {
+    "claim": "arxiv-physics-0508177v1#theorem:",
+    "kind": "theorem",
+    "status": "none"
+   },
+   {
+    "claim": "arxiv-physics-0508177v1#result:",
+    "kind": "result",
+    "status": "none"
+   }
+  ],
+  "tally": {
+   "none": 4
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "The two electron molecular bond revisited: from Bohr orbits to two-center orbitals",
+  "reference": "chen2005",
+  "authors": [
+   "Goong Chen",
+   "Siu A. Chin",
+   "Yusheng Dou",
+   "Kishore T. Kapale",
+   "Moochan Kim",
+   "Anatoly A. Svidzinsky",
+   "Kerim Urtekin",
+   "Han Xiong",
+   "Marlan O. Scully"
+  ],
+  "issued": "2005",
+  "url": "https://arxiv.org/abs/physics/0508177"
+ }
+}

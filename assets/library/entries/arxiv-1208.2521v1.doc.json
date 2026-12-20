@@ -33,11 +33,11 @@
           "heading": false
         },
         {
-          "term": "hahn",
+          "term": "orthogonality relations",
           "heading": false
         },
         {
-          "term": "orthogonality relations",
+          "term": "hahn",
           "heading": false
         },
         {
@@ -72,11 +72,11 @@
           "heading": false
         },
         {
-          "term": "exton",
+          "term": "cosines",
           "heading": false
         },
         {
-          "term": "cosines",
+          "term": "exton",
           "heading": false
         }
       ],
@@ -209,11 +209,11 @@
           "heading": false
         },
         {
-          "term": "q-exponential",
+          "term": "hahn-exton",
           "heading": false
         },
         {
-          "term": "hahn-exton",
+          "term": "q-exponential",
           "heading": false
         }
       ],
@@ -832,11 +832,11 @@
       "heading": false
     },
     {
-      "term": "exton notation",
+      "term": "right-hand side",
       "heading": false
     },
     {
-      "term": "right-hand side",
+      "term": "type orthogonality",
       "heading": false
     }
   ],

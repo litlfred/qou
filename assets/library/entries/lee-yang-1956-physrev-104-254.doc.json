@@ -45,11 +45,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "atomic",
           "heading": false
         },
         {
-          "term": "atomic",
+          "term": "phys",
           "heading": false
         }
       ],
@@ -94,11 +94,11 @@
           "heading": false
         },
         {
-          "term": "interference terms",
+          "term": "forbidden spectra",
           "heading": false
         },
         {
-          "term": "forbidden spectra",
+          "term": "interference terms",
           "heading": false
         },
         {
@@ -236,6 +236,10 @@
           "heading": false
         },
         {
+          "term": "preponderance",
+          "heading": false
+        },
+        {
           "term": "sin8d",
           "heading": false
         },
@@ -253,10 +257,6 @@
         },
         {
           "term": "elementary particles",
-          "heading": false
-        },
-        {
-          "term": "inter",
           "heading": false
         }
       ],

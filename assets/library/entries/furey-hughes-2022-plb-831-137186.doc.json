@@ -743,19 +743,19 @@
           "heading": false
         },
         {
-          "term": "energy phys",
-          "heading": false
-        },
-        {
           "term": "furey",
           "heading": false
         },
         {
-          "term": "hep",
+          "term": "energy phys",
           "heading": false
         },
         {
           "term": "clifford algebras",
+          "heading": false
+        },
+        {
+          "term": "division algebraic",
           "heading": false
         }
       ],

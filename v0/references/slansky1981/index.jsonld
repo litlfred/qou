@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/slansky1981",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Group theory for unified model building",
+  "dcterms:creator": [
+    "Slansky, Richard"
+  ],
+  "dcterms:issued": "1981",
+  "dcterms:isPartOf": "Physics Reports",
+  "bibo:volume": "79",
+  "bibo:pages": "1-128",
+  "bibo:doi": "10.1016/0370-1573(81)90092-2",
+  "dcterms:identifier": "https://doi.org/10.1016/0370-1573(81)90092-2"
+}

@@ -346,11 +346,11 @@
           "heading": false
         },
         {
-          "term": "sikora cite",
+          "term": "sigma invariant",
           "heading": false
         },
         {
-          "term": "sigma invariant",
+          "term": "sikora cite",
           "heading": false
         },
         {
@@ -441,12 +441,12 @@
           "heading": false
         },
         {
-          "term": "cabled",
-          "heading": true
-        },
-        {
           "term": "begin lemma",
           "heading": false
+        },
+        {
+          "term": "cabled",
+          "heading": true
         },
         {
           "term": "begin proof",

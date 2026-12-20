@@ -224,11 +224,11 @@
           "heading": false
         },
         {
-          "term": "mass relations",
+          "term": "deformed mass",
           "heading": false
         },
         {
-          "term": "deformed mass",
+          "term": "mass relations",
           "heading": false
         },
         {
@@ -308,11 +308,11 @@
           "heading": false
         },
         {
-          "term": "δij",
+          "term": "aij",
           "heading": false
         },
         {
-          "term": "aij",
+          "term": "δij",
           "heading": false
         }
       ],
@@ -384,11 +384,11 @@
           "heading": false
         },
         {
-          "term": "mass relations",
+          "term": "eiπ",
           "heading": false
         },
         {
-          "term": "eiπ",
+          "term": "mass relations",
           "heading": false
         }
       ],
@@ -536,11 +536,11 @@
           "heading": false
         },
         {
-          "term": "charge speciﬁc",
+          "term": "gmo",
           "heading": false
         },
         {
-          "term": "gmo",
+          "term": "charge speciﬁc",
           "heading": false
         }
       ],
@@ -672,11 +672,11 @@
           "heading": false
         },
         {
-          "term": "preprint hep-ph",
+          "term": "baryon mass",
           "heading": false
         },
         {
-          "term": "baryon mass",
+          "term": "preprint hep-ph",
           "heading": false
         },
         {
@@ -742,12 +742,12 @@
       "heading": true
     },
     {
-      "term": "mass relations",
-      "heading": true
-    },
-    {
       "term": "decuplet correction",
       "heading": false
+    },
+    {
+      "term": "mass relations",
+      "heading": true
     },
     {
       "term": "deformed mass",

@@ -366,7 +366,7 @@
           "heading": false
         },
         {
-          "term": "roichman",
+          "term": "characters",
           "heading": false
         }
       ],
@@ -1032,11 +1032,11 @@
           "heading": false
         },
         {
-          "term": "l-r sum",
+          "term": "sigma leq",
           "heading": false
         },
         {
-          "term": "sigma leq",
+          "term": "l-r sum",
           "heading": false
         },
         {
@@ -1286,11 +1286,11 @@
       "heading": false
     },
     {
-      "term": "gathered sigma",
+      "term": "sigma tilde",
       "heading": false
     },
     {
-      "term": "sigma tilde",
+      "term": "gathered sigma",
       "heading": false
     },
     {

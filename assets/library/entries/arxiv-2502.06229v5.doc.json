@@ -335,12 +335,12 @@
           "heading": false
         },
         {
-          "term": "field theories",
-          "heading": true
-        },
-        {
           "term": "drinfeld category",
           "heading": false
+        },
+        {
+          "term": "field theories",
+          "heading": true
         },
         {
           "term": "tensor equivalence",
@@ -419,11 +419,11 @@
           "heading": false
         },
         {
-          "term": "superselection sectors",
+          "term": "quasi-hopf algebras",
           "heading": false
         },
         {
-          "term": "quasi-hopf algebras",
+          "term": "superselection sectors",
           "heading": false
         },
         {
@@ -775,11 +775,11 @@
           "heading": true
         },
         {
-          "term": "zhu algebra",
+          "term": "fusion category",
           "heading": false
         },
         {
-          "term": "fusion category",
+          "term": "zhu algebra",
           "heading": false
         }
       ],
@@ -1067,8 +1067,8 @@
           "heading": true
         },
         {
-          "term": "observable algebras",
-          "heading": false
+          "term": "aqft",
+          "heading": true
         }
       ],
       "extract": "reconstruction in AQFT on the relevance of duality for the fundamental representation in the construction of quantum gauge group We also remark that Schur-Weyl duality plays an important role in the abstract duality theory for compact groups by Doplicher and Roberts. It is thanks to the fact that the usual permutation symmetry of the category of Hilbert spaces represents all the the intertwining operators between",
@@ -1199,10 +1199,6 @@
           "heading": false
         },
         {
-          "term": "nuclear phys",
-          "heading": false
-        },
-        {
           "term": "selecta math",
           "heading": false
         },
@@ -1212,6 +1208,10 @@
         },
         {
           "term": "modular tensor",
+          "heading": false
+        },
+        {
+          "term": "pure math",
           "heading": false
         }
       ],
@@ -1269,11 +1269,11 @@
       "heading": false
     },
     {
-      "term": "vertex tensor",
+      "term": "tensor equivalence",
       "heading": false
     },
     {
-      "term": "tensor equivalence",
+      "term": "vertex tensor",
       "heading": false
     }
   ],

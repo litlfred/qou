@@ -307,11 +307,11 @@
           "heading": false
         },
         {
-          "term": "lattice green",
+          "term": "random walks",
           "heading": false
         },
         {
-          "term": "random walks",
+          "term": "lattice green",
           "heading": false
         },
         {
@@ -795,11 +795,11 @@
           "heading": false
         },
         {
-          "term": "cubic lattice",
+          "term": "diﬀerential equation",
           "heading": false
         },
         {
-          "term": "diﬀerential equation",
+          "term": "cubic lattice",
           "heading": false
         }
       ],
@@ -973,11 +973,11 @@
       "heading": false
     },
     {
-      "term": "fcc lat",
+      "term": "d-dimensional fcc",
       "heading": false
     },
     {
-      "term": "d-dimensional fcc",
+      "term": "fcc lat",
       "heading": false
     },
     {

@@ -546,11 +546,11 @@
           "heading": false
         },
         {
-          "term": "total uncertainties",
+          "term": "systematic errors",
           "heading": false
         },
         {
-          "term": "systematic errors",
+          "term": "total uncertainties",
           "heading": false
         },
         {
@@ -566,7 +566,7 @@
           "heading": false
         },
         {
-          "term": "oscillator strengths",
+          "term": "f-r-sun",
           "heading": false
         }
       ],
@@ -690,11 +690,11 @@
           "heading": false
         },
         {
-          "term": "uranium line",
+          "term": "solar r-process",
           "heading": false
         },
         {
-          "term": "solar r-process",
+          "term": "uranium line",
           "heading": false
         },
         {
@@ -885,11 +885,11 @@
       "heading": true
     },
     {
-      "term": "solar r-process",
+      "term": "abundance log",
       "heading": true
     },
     {
-      "term": "abundance log",
+      "term": "solar r-process",
       "heading": true
     },
     {
