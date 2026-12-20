@@ -2,6 +2,7 @@ import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Meromorphic.Basic
 import QOU.Transcendental.MathlibExt.MultiplicativeEllipticLiouville
 import QOU.Transcendental.Nuclear.C1ThetaZeroLocus
+import QOU.Transcendental.Nuclear.C1ThetaZeroLocus.QThetaCAnalyticOrderAtNegZpow
 import QOU.Transcendental.Nuclear.C1SeriesConvergence
 import QOU.Transcendental.Nuclear.C1ConnectionAlgebraicIdentities
 
