@@ -1560,9 +1560,6 @@
    "type": 17,
    "literal": 1
   },
-  "lean/QOU/Confinement/BetaReceptivity.lean": {
-   "type": 1
-  },
   "lean/QOU/Confinement/BorromeanUnique.lean": {
    "type": 2
   },
@@ -1634,9 +1631,6 @@
   },
   "lean/QOU/Confinement/NuclearOperatorRegimes.lean": {
    "type": 2
-  },
-  "lean/QOU/Confinement/NucleonNFWitness.lean": {
-   "type": 1
   },
   "lean/QOU/Confinement/NucleonPhotonColourWeights.lean": {
    "type": 10
@@ -2350,9 +2344,6 @@
   "lean/QOU/MassTheory/MassGapGm.lean": {
    "type": 2
   },
-  "lean/QOU/MassTheory/MultiGeneratorSpectrum.lean": {
-   "type": 1
-  },
   "lean/QOU/MassTheory/NahmBlochBridge.lean": {
    "type": 7
   },
@@ -2425,9 +2416,6 @@
   },
   "lean/QOU/MassTheory/QuantumTraceTower.lean": {
    "type": 12
-  },
-  "lean/QOU/MassTheory/RaLAngleStructure.lean": {
-   "type": 1
   },
   "lean/QOU/MassTheory/RaLDeterminant.lean": {
    "type": 6
