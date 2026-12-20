@@ -1,6 +1,7 @@
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Whisker
 import QOU.BraidsAndKnots.Drinfeld.DualsAlgebra
 import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral
+import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral.HexagonRearranged
 
 /-!
 # The associator of `D_ℏ`

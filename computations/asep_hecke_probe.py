@@ -160,10 +160,10 @@ h = q - 1 / q
 def _run_a2c(tr_bor, q_sym) -> bool:
     try:
         import mpmath as mp
-        from qou_substrate.constants import Q_50_DIGIT_STR
+        from qou_substrate.constants import Q_MP
 
         with mp.workdps(max(80, mp.mp.dps)):
-            val = sp.lambdify(q_sym, tr_bor, "mpmath")(mp.mpf(Q_50_DIGIT_STR))
+            val = sp.lambdify(q_sym, tr_bor, "mpmath")(Q_MP)
             REG = mp.mpf("0.998562163836787265951")  # trace-convention registry, convention D
             ok_local = abs(val - REG) < mp.mpf(10) ** -20
             print("     tr_D(beta_Bor) closed form:", tr_bor)
@@ -359,13 +359,13 @@ for L in range(1, 7):
 def _run_a9(ok_in: bool) -> bool:
     try:
         import mpmath as mp
-        from qou_substrate.constants import Q_50_DIGIT_STR
+        from qou_substrate.constants import Q_MP
 
         sys.path.insert(0, str(_REPO / "computations"))
         from _li_2_q_util import li_2_q
 
         with mp.workdps(max(80, mp.mp.dps)):
-            q0 = mp.mpf(Q_50_DIGIT_STR)
+            q0 = Q_MP
             ok_local = ok_in
             for xv in (mp.mpf(1) / 2, mp.mpf(1) / 10):
                 lnXi = mp.fsum(mp.log1p(xv * q0 ** (-1 - 2 * k)) for k in range(4000))

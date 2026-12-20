@@ -1,0 +1,50 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-hep-th-0411280v2",
+  "document_class": "math",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "5e34113c1c727ac732a9514d28c5e40ed2b79211e5edf2840e133850c14dce5c",
+    "file": "arxiv-hep-th-0411280v2.pdf"
+  },
+  "provenance": {
+    "title": "Black Holes, q-Deformed 2d Yang-Mills, and Non-perturbative Topological Strings",
+    "authors": "Mina Aganagic, Hirosi Ooguri, Natalia Saulina, Cumrun Vafa",
+    "arxiv": {
+      "id": "hep-th/0411280",
+      "version": "2",
+      "primary_class": "hep-th",
+      "stamp_date": "2005-01-28"
+    },
+    "doi": "10.1016/j.nuclphysb.2005.02.035"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index plus short statements in this folio's own words for the results the alpha-s work cites; no full text, no proofs. Read the source via https://arxiv.org/abs/hep-th/0411280.",
+  "summary": {
+    "candidates": 1,
+    "by_kind": {
+      "result": 1
+    },
+    "formalization_candidates": 1
+  },
+  "candidates": [
+    {
+      "kind": "result",
+      "source_kind": null,
+      "number": null,
+      "name": null,
+      "statement": "q-deformed 2d Yang-Mills on a Riemann surface, with q = exp(-g_s), is the D4-brane theory of local Calabi-Yau black holes; at large N its partition function relates to |Z_top|^2, giving a nonperturbative completion of the topological string.",
+      "section_file": null,
+      "section_title": "The q-Deformed 2d YM Theory I",
+      "pages": "14-18",
+      "evidence_location": "in-paper",
+      "evidence_kind": "analytic-derivation",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "added_by_hand": "alpha-s ingest 2026-12-18: result the extractor missed (physics paper, no theorem environment)",
+      "fair_use": "statement in this folio's own words identifying a result the alpha-s work cites; read the source for the full statement"
+    }
+  ]
+}
