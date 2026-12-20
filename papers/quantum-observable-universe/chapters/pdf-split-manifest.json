@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 1848,
+  "total_pages": 1850,
   "outputs": [
     {
       "slug": "introduction",
@@ -268,7 +268,7 @@
       "title": "Measurement and Observation",
       "pages": [
         1392,
-        1398
+        1400
       ],
       "path": "measurement-observation.pdf"
     },
@@ -276,8 +276,8 @@
       "slug": "predicted-spectra",
       "title": "Predicted Particle Spectra",
       "pages": [
-        1399,
-        1475
+        1401,
+        1477
       ],
       "path": "predicted-spectra.pdf"
     },
@@ -285,8 +285,8 @@
       "slug": "observations",
       "title": "Physical Observations",
       "pages": [
-        1476,
-        1557
+        1478,
+        1559
       ],
       "path": "observations.pdf"
     },
@@ -294,8 +294,8 @@
       "slug": "appendix-knot-periodic-table",
       "title": "Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas",
       "pages": [
-        1558,
-        1574
+        1560,
+        1576
       ],
       "path": "appendix-knot-periodic-table.pdf"
     },
@@ -303,8 +303,8 @@
       "slug": "appendix-mass-binding-algorithms",
       "title": "Computational, Dual-Certificate, and Transfer-Matrix Algorithms",
       "pages": [
-        1575,
-        1616
+        1577,
+        1618
       ],
       "path": "appendix-mass-binding-algorithms.pdf"
     },
@@ -312,8 +312,8 @@
       "slug": "appendix-standard-model",
       "title": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
       "pages": [
-        1617,
-        1681
+        1619,
+        1683
       ],
       "path": "appendix-standard-model.pdf"
     },
@@ -321,8 +321,8 @@
       "slug": "appendix-surreals",
       "title": "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations",
       "pages": [
-        1682,
-        1754
+        1684,
+        1756
       ],
       "path": "appendix-surreals.pdf"
     },
@@ -330,8 +330,8 @@
       "slug": "appendix-formalisation-notes",
       "title": "Formal Verification Architecture, MathlibExt, and Reservoir Libraries",
       "pages": [
-        1755,
-        1763
+        1757,
+        1765
       ],
       "path": "appendix-formalisation-notes.pdf"
     },
@@ -339,8 +339,8 @@
       "slug": "notation",
       "title": "Notation Register, Categorical Glossary, and Index of Definitions",
       "pages": [
-        1764,
-        1783
+        1766,
+        1785
       ],
       "path": "notation.pdf"
     },
@@ -348,8 +348,8 @@
       "slug": "glossary",
       "title": "Glossary of monoidal, rigid, and enriched categorical notions",
       "pages": [
-        1784,
-        1791
+        1786,
+        1793
       ],
       "path": "glossary.pdf"
     },
@@ -357,8 +357,8 @@
       "slug": "index-of-definitions",
       "title": "Index of definitions, theorems, and per-volume notation indices",
       "pages": [
-        1792,
-        1804
+        1794,
+        1806
       ],
       "path": "index-of-definitions.pdf"
     },
@@ -366,8 +366,8 @@
       "slug": "appendix-classical-results",
       "title": "Classical Results Used by Reference",
       "pages": [
-        1805,
-        1848
+        1807,
+        1850
       ],
       "path": "appendix-classical-results.pdf"
     },
