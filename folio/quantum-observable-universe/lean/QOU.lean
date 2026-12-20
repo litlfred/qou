@@ -3085,6 +3085,17 @@ import QOU.Transcendental.BraidKnotOctonion.PLMoiseAssembly
 import QOU.Transcendental.BraidKnotOctonion.PLMoiseGap
 import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexGlue
 import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear
+import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.CornerAdj
+import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.CornerAdjZero
+import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.CornerAdjCore
+import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.CornerDisjIA
+import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.CornerDisjLast
+import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.CornerVNotMemCore
+import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.CornerNe
+import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.CornerNotSameRay
+import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.ContinuousRatioPt
+import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.ExistsRatio
+import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.EventuallyMoveConds
 import QOU.Transcendental.BraidKnotOctonion.PLParamBiLip
 import QOU.Transcendental.BraidKnotOctonion.PLParamSample
 import QOU.Transcendental.BraidKnotOctonion.PLPerturb
