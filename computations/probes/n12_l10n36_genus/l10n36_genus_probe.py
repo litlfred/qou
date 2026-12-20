@@ -31,6 +31,7 @@ from spherogram.links.seifert import seifert_circles  # noqa: E402
 from _reverse import reverse_component_pd  # noqa: E402
 import _perm_twisted as PT  # noqa: E402
 import _hyperbolic_torsion as HT  # noqa: E402
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 WORD = [1, 1, 2, 2, 1, -3, -2, -2, -2, -3]
 PHIS = [(1, 1), (1, -1), (1, 0), (0, 1)]
@@ -165,7 +166,7 @@ def main():
            "word": WORD, "assertions": assertions, "data": W,
            "allPassed": all(a["passed"] for a in assertions)}
     with open(os.path.join(HERE, "l10n36-genus.witness.json"), "w") as f:
-        json.dump(out, f, indent=1, default=str)
+        json.dump(q0_stamped(out, "independent", 'exact link topology (snappy/spherogram/sympy); reads no q0'), f, indent=1, default=str)
     print("allPassed", out["allPassed"])
 
 
