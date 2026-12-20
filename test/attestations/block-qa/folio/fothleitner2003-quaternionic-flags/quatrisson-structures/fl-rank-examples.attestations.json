@@ -39,6 +39,21 @@
         "reviewed_at": "2026-12-15T18:53:10.495Z",
         "reviewed_sha": "afc8f8797b18b3ef1e5f1cb8929962d91a2f3a88",
         "evidence": "Statement (over a field K, e_{0123}, e_{0123}+e_{2345}, e_{0123}+e_{3456} in Lambda^4 K^8 have ranks 4, 6, 7) matches FothLeitner2003.RankCorrected.ranks_four_six_seven_occur: rankOf K (dec K) = 4, rankOf K (xi K) = 6, rankOf K (xi7 K) = 7 with dec, RankErratum.xi, xi7 exactly those 4-vectors (e i = Pi.single i 1) and rankOf = RankClassification.rank by rfl (rankOf_eq_rank), the same rank as prop:fl-rank-corrected. The quatrisson remark after the statement is outside the italic statement and is marked unformalised in the status note. Rebuilt by the reviewer: lean exit 0, sorry-free, #print axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "3b91cba91ad1",
+          "ts": "24f7f98ddbf7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-16075",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-20T11:54:09.000Z",
+        "reviewed_sha": "444a2adbe5c5919df7bb739549f53ec24da32395",
+        "evidence": "Statement: over any field K, with e_0..e_7 the standard basis of K^8, the 4-vectors e_0123, e_0123+e_2345, e_0123+e_3456 have contraction ranks 4, 6, 7. lean.ref FothLeitner2003.RankCorrected.ranks_four_six_seven_occur (RankCorrected.lean:147), variable (K) [Field K], type: rankOf K (dec K) = 4 ∧ rankOf K (xi K) = 6 ∧ rankOf K (xi7 K) = 7, where V K = Fin 8 → K, e K i = Pi.single i 1, dec = e0∧e1∧e2∧e3, xi (RankErratum) = e0123 + e2345, xi7 = e0123 + e3456, and rankOf = finrank of the span of all triple contractions ⋀³V* → V read back as vectors (the rank of the rank-of-quatrisson definition). Same objects, same field generality, same three values: exact match. Non-vacuous: concrete numeric rank equalities, proved from rankOf_dec, rankOf_xi7 (via rankOf_eq_of: containment in span e_0..e_{k-1} plus each basis vector reached up to sign, fin_cases witnesses) and RankErratum.rank_xi; no True, no hypothesis assuming the conclusion. The only sorry in the imported files is lemma_3_6_as_printed (the withdrawn false lemma), which is not in this declaration's cone. Narrative proof (prf:fl-rank-examples) follows the same containment-and-reach argument with the same covector witnesses (e.g. e^{356}, e^{346}, e^{345} for e4..e6), matching the Lean. The trailing remark that each is quatrisson as a constant field is outside the italic statement and is declared unformalised in both the Lean docstring and the .ts authorNote. Diff check: git diff origin/main...HEAD changes only line 1, removing the leading '**Proposition.** '; statement text otherwise byte-identical, no mathematics changed. Lean not rebuilt here (no elan/lake toolchain in this container); judged by reading the source."
       }
     ]
   }

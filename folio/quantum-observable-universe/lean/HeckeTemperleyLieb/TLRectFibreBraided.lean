@@ -557,7 +557,9 @@ theorem qS_isUnit : IsUnit (qS s) := by
 theorem ringInverse_qS : Ring.inverse (qS s) = (s : K) ^ 2 := by
   rw [qS_eq_unit, Ring.inverse_unit, inv_inv, Units.val_pow_eq_pow_val]
 
-/-- The Kauffman loop value is the fibre-functor loop value: `−(s² + s⁻²) = −(q + q⁻¹)`. -/
+/-- The Kauffman loop value is the fibre-functor loop value: `−(s² + s⁻²) = −(q + q⁻¹)`. Its
+negative `q + q⁻¹` is the vacuum loop `d`, closed by the sign-twisted cup
+(`TLRectFibre.loop_val_twisted`). -/
 theorem δS_eq : δS s = -(qS s + Ring.inverse (qS s)) := by
   rw [ringInverse_qS, δS, qS]; ring
 

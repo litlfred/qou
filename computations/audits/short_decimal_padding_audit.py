@@ -164,7 +164,8 @@ def _selftest() -> int:
     # unpadded 70-dps strings and broke --selftest 3/5).
     with mp.workdps(50):
         _ame_d_50 = mpf("2.2245662")
-        _m_e_50 = mpf("0.51099895069")
+        from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+        _m_e_50 = +_CODATA_M_E
     mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
     ame_d = mp.nstr(_ame_d_50, 60, strip_zeros=False)
     m_e = mp.nstr(_m_e_50, 70, strip_zeros=False)

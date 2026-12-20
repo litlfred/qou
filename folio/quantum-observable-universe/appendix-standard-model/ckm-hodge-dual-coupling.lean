@@ -10,14 +10,17 @@ set_option autoImplicit false
 /-!
 # Folio block Lean companion — `conj:ckm-hodge-dual-coupling`
 
-The conjecture (restated on the owner card of 2026-12-18 19:52Z) is the zero-instance class
-`QOU.StandardModel.CkmCyclicSelectionRuleTexture.OrientationOddFlipPremise`: the up/down flip `X`
-on the `S₅`-multiplicity plane of `H¹(Bring; ℝ)` carries the orientation character
-(`σ X σ = -X`), and is holomorphic and non-zero. This file bundles its equivalence with the CP-odd
-and Hodge-dual forms, its consequences, and the corpus fact behind the premise: the weak-strand
-swap `(34)` is odd and, in the reflection-odd copy, preserves hypercharge only together with the
-orientation reversal `c` (`prop:hypercharge-sign-is-bring-orientation`). No instance is provided,
-no proof holes.
+The conjecture (restated on the owner card of 2026-12-18 20:56:57Z, "Restate over the vacuum ring")
+is the zero-instance class
+`QOU.StandardModel.CkmCyclicSelectionRuleTexture.VacuumMirrorCouplingPremise`: the up/down flip `X`
+is a holomorphic map of the rank-two fibre `τ(V)` that carries the vacuum algebra
+`Vac(V) = R⟨τ(V)⟩/(τ(coev))` onto its orientation reversal (`Xᵀ E_s X = μ E_sᵀ`), at `0 < s ≠ 1`
+(`q ≠ ±1`). For such `s` it is equivalent to the earlier premise `OrientationOddFlipPremise`
+(`σ X σ = -X` on the `S₅`-multiplicity plane of `H¹(Bring; ℝ)`), with the real structure `σ` an
+explicit field (the interpretation step identifying `τ(V)` with that plane). This file bundles
+that equivalence, the CP-odd and Hodge-dual forms, the consequences, and the corpus fact that the
+weak-strand swap `(34)` is paired with the orientation reversal `c`
+(`prop:hypercharge-sign-is-bring-orientation`). No instance is provided, no proof holes.
 
 -- Ref: [farkas-kra1992] Hodge star on `H¹` of a compact Riemann surface
 -- Ref: [leitner2026] conj:ckm-hodge-dual-coupling — content block
@@ -58,6 +61,27 @@ theorem conj_ckm_hodge_dual_coupling_consequences {R : Type*} [CommRing R] [Line
     orientation_odd_flip_gives_phase_shape a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23,
     real_spurions_no_cp _ _ _ _,
     plaquette_odd_under_orientation_flip _ _ _ _⟩
+
+/-- **The vacuum-algebra premise and what it gives.** At `0 < s ≠ 1`, `VacuumMirrorCouplingPremise`
+implies `OrientationOddFlipPremise` (and conversely), so `X = r J`, the up steps are `i a_u`, `i c_u`
+with `a_u > 0`, and the down steps are positive reals. -/
+theorem conj_ckm_hodge_dual_coupling_vacuum_algebra {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (s a b : R) (X : PlaneEndo R) (cu12 cu23 yd12 yd23 phid : R)
+    (w12 w23 z12 z23 : CkmGauss R)
+    [inst : VacuumMirrorCouplingPremise s a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23] :
+    OrientationOddFlipPremise a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23 ∧
+    (X = PlaneEndo.multJ X.e21 ∧
+      w12 = ⟨0, X.e21 * cu12 * phid⟩ ∧ 0 < X.e21 * cu12 * phid ∧
+      w23 = ⟨0, X.e21 * cu23 * phid⟩ ∧
+      z12 = ⟨yd12 * phid, 0⟩ ∧ 0 < yd12 * phid ∧
+      z23 = ⟨yd23 * phid, 0⟩ ∧ 0 < yd23 * phid) ∧
+    (∀ s' : R, 0 < s' ∧ s' ≠ 1 →
+      OrientationOddFlipPremise a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23 →
+      VacuumMirrorCouplingPremise s' a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23) :=
+  ⟨vacuumMirrorCoupling_gives_orientationOddFlip s a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23,
+    vacuum_mirror_coupling_gives_phase_shape s a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23,
+    fun s' hs' h => orientationOddFlip_gives_vacuumMirrorCoupling s' a b hs' X cu12 cu23 yd12 yd23
+      phid w12 w23 z12 z23 (h := h)⟩
 
 open Equiv QOU.StandardModel.BringOrientation QOU.StandardModel.BringTwist in
 /-- **The up/down swap is paired with the orientation reversal (corpus fact).** The weak-strand
