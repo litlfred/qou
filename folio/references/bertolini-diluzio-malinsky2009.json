@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bertolini-diluzio-malinsky2009",
+  "type": "article-journal",
+  "title": "Intermediate mass scales in the non-supersymmetric SO(10) grand unification: a reappraisal",
+  "author": [
+    {
+      "family": "Bertolini",
+      "given": "Stefano"
+    },
+    {
+      "family": "Di Luzio",
+      "given": "Luca"
+    },
+    {
+      "family": "Malinský",
+      "given": "Michal"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "volume": "80",
+  "page": "015013",
+  "DOI": "10.1103/PhysRevD.80.015013",
+  "URL": "https://doi.org/10.1103/PhysRevD.80.015013",
+  "note": "arXiv:0903.4049. Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}
