@@ -541,7 +541,7 @@
   "QOU/Transcendental/Nuclear/TwoChannelTotalBindingFloor.lean": 4,
   "QOU/Transcendental/Nuclear/UniformShuntPressure.lean": 3,
   "QOU/Transcendental/Nuclear/UnitaryLineNoEnergy.lean": 1,
-  "QOU/Transcendental/Nuclear/WindingGFTransform.lean": 6,
+  "QOU/Transcendental/Nuclear/WindingGFTransform.lean": 0,
   "QOU/Transcendental/Observations/BraneTowerResolvent.lean": 2,
   "QOU/Transcendental/Observations/CasimirEpsilonVacuumReal.lean": 2,
   "QOU/Transcendental/Observations/ConjecturesReal.lean": 4,
