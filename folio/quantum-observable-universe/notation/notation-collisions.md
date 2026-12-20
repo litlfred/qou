@@ -81,15 +81,15 @@ A handful of common letters carry overloaded meanings in the literature. One enf
 
   One has a fourth scalar that does NOT belong to the weight family but is easy to misread as one because of the symbol $\mu_\lambda$:
 
-    - $\mu_\lambda(q)$ = $q$-Laplacian eigenvalue on $V_\lambda$ from [Peter--Weyl decomposition of the $q$-heat kernel (archimedean)](../information-theory/q-heat-kernel-peter-weyl.md) — the heat-flow decay rate $\hbar_q^2 \sum_{x \in \lambda} [c(x)]_q [c(x)+1]_q$. This is NOT a Markov-trace ingredient. It does not multiply $\chi^\lambda$, does not sum to anything normalised, and does not appear in the Frobenius expansion. Symbol-similarity to $w_\lambda(q)$ / $w_\lambda(1)$ makes conflation tempting. One avoids it.
+    - $\mu_\lambda(q)$ = $q$-Laplacian eigenvalue on $V_\lambda$ from [Peter--Weyl decomposition of the $q$-heat kernel (archimedean)](../mechanics-of-the-aether/q-heat-kernel-peter-weyl.md) — the eigenvalue $\sum_{x \in \lambda} [c(x)]_q [c(x)+1]_q$ of the central content-Casimir $\Delta_\xi^{(q)}$ (proved there; Lean `QOU.qHeatKernel_reebLaplacian_block_eigenvalue`). At $q = 1$ it is $\sum_{x} c(x)(c(x)+1)$. This is NOT a Markov-trace ingredient. It does not multiply $\chi^\lambda$, does not sum to anything normalised, and does not appear in the Frobenius expansion. Symbol-similarity to $w_\lambda(q)$ / $w_\lambda(1)$ makes conflation tempting. One avoids it.
 
   **Concrete $H_3$ values at $q = 1$** (Jones-normalised $V / [2]_q^{c-1}$ convention of [Borromean Markov trace $\mathrm{tr}_M(\beta_{\mathrm{Bor}}) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)$](../mass-endomorphism/borromean-markov-trace-closed-form.md) and [Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial)](../mass-endomorphism/h3-markov-wenzl-weights.md)):
 
   | $\lambda$ | $d_\lambda$ | $y_\lambda(1)$ | $w_\lambda(1)$ | $\mu_\lambda(1)$ |
   |---|---|---|---|---|
-  | $(3)$ | $1$ | $1/2$ | $1/6$ | $0$ |
-  | $(2,1)$ | $2$ | $1/4$ | $2/3$ | $2 \hbar_q^2$ |
-  | $(1^3)$ | $1$ | $0$ | $1/6$ | $0$ |
+  | $(3)$ | $1$ | $1/2$ | $1/6$ | $8$ |
+  | $(2,1)$ | $2$ | $1/4$ | $2/3$ | $2$ |
+  | $(1^3)$ | $1$ | $0$ | $1/6$ | $2$ |
   | sum identity | — | $\sum y_\lambda d_\lambda = 1$ | $\sum w_\lambda(1) = 1$ | (no sum) |
 
   The $y_\lambda$ vector $(1/2, 1/4, 0)$ is not uniform and $y_{(1^3)} = 0$ identically (Temperley–Lieb quotient — Jones factors through TL). The Wenzl-bridge $y_\lambda = w_\lambda(q)$ fails at $\lambda = (2,1)$ here ($1/4 \neq 2/3$) because the bridge identity uses a different (non-Jones, Schur-element) normalisation of $y_\lambda$. They coincide on the self-conjugate stratum after matching normalisation conventions. When in doubt, one cites the source proposition.
