@@ -6,7 +6,7 @@
   "QOU/Transcendental/BraidKnotOctonion/BlochWignerPositive.lean": 2,
   "QOU/Transcendental/BraidKnotOctonion/BorromeanMomentScalingExclusion.lean": 5,
   "QOU/Transcendental/BraidKnotOctonion/BraidClosureUnknotReal.lean": 8,
-  "QOU/Transcendental/BraidKnotOctonion/BringResidueEnergy.lean": 10,
+  "QOU/Transcendental/BraidKnotOctonion/BringResidueEnergy.lean": 2,
   "QOU/Transcendental/BraidKnotOctonion/CatalanValueBounds.lean": 8,
   "QOU/Transcendental/BraidKnotOctonion/CechCofinalCover.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/CechEdgeSubdiv.lean": 18,
