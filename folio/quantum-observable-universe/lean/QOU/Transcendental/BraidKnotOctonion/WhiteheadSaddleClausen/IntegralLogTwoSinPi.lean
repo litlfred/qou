@@ -1,5 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.Clausen
-import QOU.Transcendental.BraidKnotOctonion.WhiteheadVolumeConjecture
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadVolumeConjecture.WhiteheadVolumeConjecture
 
 /-!
 # `WhiteheadSaddleClausen`, step 1 of 28: `integral_log_two_sin_pi`
