@@ -422,7 +422,7 @@
   "QOU/Transcendental/MathlibExt/GermStabiliserCyclicReal.lean": 10,
   "QOU/Transcendental/MathlibExt/GibbsRatioMonotonicity.lean": 8,
   "QOU/Transcendental/MathlibExt/H4VertexEnergyReal.lean": 1,
-  "QOU/Transcendental/MathlibExt/HadamardFactorization.lean": 10,
+  "QOU/Transcendental/MathlibExt/HadamardFactorization.lean": 1,
   "QOU/Transcendental/MathlibExt/HadamardZeroFree.lean": 4,
   "QOU/Transcendental/MathlibExt/HalfPlaneNonCancellation.lean": 1,
   "QOU/Transcendental/MathlibExt/IdealTetrahedronConcavity.lean": 0,
