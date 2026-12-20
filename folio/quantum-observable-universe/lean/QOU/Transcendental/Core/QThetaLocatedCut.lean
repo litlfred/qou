@@ -1,5 +1,6 @@
 import QOU.Transcendental.Core.RatioMajorantLocatedCut
 import QOU.Transcendental.Nuclear.C1ConnectionPoles
+import QOU.Transcendental.Nuclear.C1ConnectionPoles.ArgumentPrincipleAnnulusFinset
 
 /-!
 # The two-sided real `q`-theta `θ_P(w) = ∑_{n ∈ ℤ} P^{−n(n+1)} wⁿ` as a located cut

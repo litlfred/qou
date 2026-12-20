@@ -789,6 +789,44 @@ def self_test() -> int:
     return 0
 
 
+def _witness_script_hash(rel: str) -> "str | None":
+    """The `scriptHash` a witness was stamped with, or None (bean qou-kn46)."""
+    try:
+        w = json.loads((ROOT / rel).read_text())
+    except (OSError, ValueError):
+        return None
+    h = w.get("scriptHash") if isinstance(w, dict) else None
+    return h if isinstance(h, str) and h else None
+
+
+def _producer_note(rel: str, recorded: "dict[str, str]") -> str:
+    """Whether a regressed witness was written by the producer its baseline count was measured at."""
+    was, now = recorded.get(rel), _witness_script_hash(rel)
+    if was is None:
+        return "  [baseline records no producer hash]"
+    if now is None:
+        return "  [witness carries no scriptHash]"
+    if was != now:
+        return f"  [producer re-run: baseline {was[:12]}, now {now[:12]}]"
+    return "  [same producer as the baseline]"
+
+
+def _banked_producers(banked: "dict[str, int]", held: list, baseline_path: "Path") -> "dict[str, str]":
+    held_files = {f for f, _o, _n in held}
+    prev: dict[str, str] = {}
+    if baseline_path.exists():
+        try:
+            prev = json.loads(baseline_path.read_text()).get("producerHashes") or {}
+        except (json.JSONDecodeError, OSError):
+            prev = {}
+    out: dict[str, str] = {}
+    for f in sorted(banked):
+        h = prev.get(f) if f in held_files else _witness_script_hash(f)
+        if h:
+            out[f] = h
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--self-test", action="store_true")
@@ -837,8 +875,11 @@ def main() -> int:
     found = scan(scan_root)
     baseline_path = _baseline_path(scan_root)
     prior: dict[str, int] = {}
+    prior_producers: dict[str, str] = {}
     if baseline_path.exists():
-        prior = json.loads(baseline_path.read_text())["files"]
+        _bl = json.loads(baseline_path.read_text())
+        prior = _bl["files"]
+        prior_producers = _bl.get("producerHashes") or {}
 
     new_files = {f: n for f, n in found.items() if f not in prior}
     grew = {f: (prior[f], n) for f, n in found.items()
@@ -923,7 +964,15 @@ def main() -> int:
     if grew:
         print("\n  REGRESSED — these witnesses gained raw float64:")
         for f, (was, now) in sorted(grew.items(), key=lambda kv: kv[1][0] - kv[1][1])[:25]:
-            print(f"    {was:6d} -> {now:<6d}  {f}")
+            print(f"    {was:6d} -> {now:<6d}  {f}{_producer_note(f, prior_producers)}")
+        # Bean qou-kn46: a baseline count was measured on the witness as
+        # committed, which an OLDER producer may have written. Re-running that
+        # producer then reads as a regression billed to whoever re-ran it. The
+        # note on each line says which case it is; the gate verdict is unchanged.
+        print("  A line marked 'producer re-run' was written by a different producer "
+              "version than\n  the baseline count: if this branch did not change "
+              "that producer, the float64\n  was already in main's producer. Fix it "
+              "there either way.")
 
     if drained:
         print(f"\n  Drained (progress): {len(drained)} file(s)")
@@ -1008,7 +1057,11 @@ def main() -> int:
                              f"entry in scripts/precision-gates.sh"),
              "files_count": len(_banked),
              "fields_count": sum(_banked.values()),
-             "files": dict(sorted(_banked.items()))}
+             "files": dict(sorted(_banked.items())),
+             # Bean qou-kn46: the producer each count was measured at (the
+             # witness's own `scriptHash`). An entry held at its floor keeps
+             # the hash of the run that set the floor.
+             "producerHashes": _banked_producers(_banked, _would_grow, baseline_path)}
         _prov_payload_1.setdefault("scriptFile", _os.path.basename(__file__))
         _WB.stamp_staleness_metadata(
             _prov_payload_1, script_path=__file__, engine=None, q0_anchor=False)

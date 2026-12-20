@@ -22,4 +22,5 @@ export default remark({
     "beta-decay",
   ],
   uses: ["cor:spectral-decomposition-qvalue"],
+  computation: { engine: "python", status: "verified", script: "computations/spectral_decomposition_qvalue_d.py", witness: ["computations/spectral-decomposition-qvalue-d.witness.json"] },
 });

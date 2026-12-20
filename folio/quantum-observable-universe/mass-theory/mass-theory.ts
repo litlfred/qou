@@ -1507,6 +1507,7 @@ export default chapter({
         "phi-q-categorical-truncation-proof",
         "plancherel-weight-boundedness-comparison",
         "plancherel-weight-boundedness-interpretation",
+        "spectral-sequence-collapse-centre-projection",
         "spectral-sequence-collapse-strata",
         "plancherel-term-7-formulation-comparison",
         "confinement-curvature-rank",
