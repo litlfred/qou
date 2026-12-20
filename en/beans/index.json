@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2083,
+      "count": 2082,
       "unit": "open beans"
     }
   },
@@ -25124,14 +25124,14 @@
     {
       "id": "qou-6ks0",
       "title": "Formalise E_1 of the length spectral sequence as Hochschild cohomology of the nil-Coxeter algebra (rem:gb-spectral-sequence-first-page)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "low",
       "parent": "qou-rtxm",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T21:00:00Z",
-      "updatedAt": "2026-12-20T19:06:25Z",
+      "updatedAt": "2026-12-20T20:39:39Z",
       "preview": "Owner card 2026-12-11 \"Formalise part 1, cite Weibel\" for prop:gb-spectral-sequence. The former part (2) of that proposition (E_1^{p,k} is the weight-p part of HH^k(gr_L H_n, gr_L H_n), gr_L H_n the nil-Coxeter algebra) is neither formalised nor proved by the Weibel citation (Weibel gives E_1 = H(gr C); identifying gr C with the Hochschild complex of the nil-Coxeter algebra is Hecke-specific). Und",
       "file": "beans/defs/qou-6ks0--formalise-e1-page-of-length-spectral-sequence-nil-coxeter.md",
       "page": "qou-6ks0/"
@@ -119513,13 +119513,13 @@
         "status": "in-progress",
         "epics": 27,
         "total": 692,
-        "closed": 391,
-        "open": 301,
-        "inProgress": 32,
+        "closed": 392,
+        "open": 300,
+        "inProgress": 31,
         "todo": 268,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.565028901734104,
+        "share": 0.5664739884393064,
         "page": "qou-rtxm/"
       },
       {
@@ -119780,8 +119780,8 @@
       }
     ],
     "orphanOpen": 35,
-    "openTotal": 2083,
-    "coveredOpen": 2031,
+    "openTotal": 2082,
+    "coveredOpen": 2030,
     "duplicateIds": 0
   }
 }

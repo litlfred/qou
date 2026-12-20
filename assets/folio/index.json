@@ -41981,8 +41981,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 324751,
-          "size": "317.1 KB"
+          "bytes": 340095,
+          "size": "332.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -54131,8 +54131,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/FlipSymmetryGenInverse.lean",
-          "bytes": 5022,
-          "size": "4.9 KB"
+          "bytes": 5602,
+          "size": "5.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/FormCTwoLoopChannelShare.lean",
@@ -64161,8 +64161,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/BorromeanVolume.lean",
-          "bytes": 5515,
-          "size": "5.4 KB"
+          "bytes": 5605,
+          "size": "5.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/BorromeanVolume/AbsLogBorromeanTermDeviation.lean",
@@ -64501,18 +64501,18 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4Good.lean",
-          "bytes": 11609,
-          "size": "11.3 KB"
+          "bytes": 11689,
+          "size": "11.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4Good/NvalMap.lean",
-          "bytes": 1230,
-          "size": "1.2 KB"
+          "bytes": 1310,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4Good/SingleSubSqLe.lean",
-          "bytes": 1333,
-          "size": "1.3 KB"
+          "bytes": 1413,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4PoincareHopf.lean",
@@ -64671,8 +64671,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechSimplicialComparison.lean",
-          "bytes": 16089,
-          "size": "15.7 KB"
+          "bytes": 16169,
+          "size": "15.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechSphereBoxes.lean",
@@ -64681,8 +64681,38 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechSphereComparison.lean",
-          "bytes": 8589,
-          "size": "8.4 KB"
+          "bytes": 3244,
+          "size": "3.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechSphereComparison/CechClassOneEq.lean",
+          "bytes": 1987,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechSphereComparison/HemiComputesCechOfGood.lean",
+          "bytes": 1740,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechSphereComparison/IsCoverDirectedIsOpenCover.lean",
+          "bytes": 1052,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechSphereComparison/SphereEquivCechClass.lean",
+          "bytes": 1380,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechSphereComparison/SphereEquivEqOneIff.lean",
+          "bytes": 1496,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechSphereComparison/SphereEquivMap.lean",
+          "bytes": 2711,
+          "size": "2.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechSphereFine.lean",
@@ -64776,8 +64806,43 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechSphereGood.lean",
-          "bytes": 9706,
-          "size": "9.5 KB"
+          "bytes": 2188,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechSphereGood/AbsCoordLeOne.lean",
+          "bytes": 912,
+          "size": "912 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechSphereGood/DistLtOfMemBox.lean",
+          "bytes": 3861,
+          "size": "3.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechSphereGood/HasGoodRefinementSphere.lean",
+          "bytes": 3100,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechSphereGood/MulLeOneOfTsgn.lean",
+          "bytes": 1012,
+          "size": "1012 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechSphereGood/NormLeSumAbs.lean",
+          "bytes": 1316,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechSphereGood/NormSubLeOfRescale.lean",
+          "bytes": 2176,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechSphereGood/TfunLeThree.lean",
+          "bytes": 934,
+          "size": "934 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechSphereHemispheres.lean",
@@ -65361,8 +65426,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeLiterature/LogKashaevNonneg.lean",
-          "bytes": 672,
-          "size": "672 B"
+          "bytes": 762,
+          "size": "762 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSaddle.lean",
@@ -65421,8 +65486,38 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze.lean",
-          "bytes": 14391,
-          "size": "14.1 KB"
+          "bytes": 2878,
+          "size": "2.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze/AbsDeviationLeMasterErr.lean",
+          "bytes": 1017,
+          "size": "1017 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze/FLeHalfVol.lean",
+          "bytes": 2042,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze/KashaevProdPos.lean",
+          "bytes": 1639,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze/TendstoLogKashaevVol.lean",
+          "bytes": 1428,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze/TendstoMasterErr.lean",
+          "bytes": 774,
+          "size": "774 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze/TendstoTwoPiLogKashaev.lean",
+          "bytes": 8805,
+          "size": "8.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FiveTwoAngleSum.lean",
@@ -65546,8 +65641,43 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FlatTetrahedra.lean",
-          "bytes": 7911,
-          "size": "7.7 KB"
+          "bytes": 3308,
+          "size": "3.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FlatTetrahedra/ArgOfRealZeroOrPi.lean",
+          "bytes": 1476,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FlatTetrahedra/BlochWignerLobEqZeroOfImEqZero.lean",
+          "bytes": 1206,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FlatTetrahedra/BlochWignerLobOfReal.lean",
+          "bytes": 1774,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FlatTetrahedra/EdgeEquationsDoNotDetectHyperbolicity.lean",
+          "bytes": 1571,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FlatTetrahedra/ShapedTriangulationVolumeEqZeroOfFlat.lean",
+          "bytes": 1887,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FlatTetrahedra/TrefoilVolumeZero.lean",
+          "bytes": 1594,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FlatTetrahedra/VolumeEqZeroOfFlat.lean",
+          "bytes": 1359,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FourOneModelWindow.lean",
@@ -65611,8 +65741,43 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/IdealTetLawOfSines.lean",
-          "bytes": 6323,
-          "size": "6.2 KB"
+          "bytes": 3033,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/IdealTetLawOfSines/LogSinSubLogSin.lean",
+          "bytes": 1442,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/IdealTetLawOfSines/NormEqSinDivSin.lean",
+          "bytes": 1516,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/IdealTetLawOfSines/SinTetAngle.lean",
+          "bytes": 1073,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/IdealTetLawOfSines/SinTetAngleEq.lean",
+          "bytes": 990,
+          "size": "990 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/IdealTetLawOfSines/SinTetAnglePos.lean",
+          "bytes": 885,
+          "size": "885 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/IdealTetLawOfSines/SinTetAnglePosX.lean",
+          "bytes": 898,
+          "size": "898 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/IdealTetLawOfSines/SinTetAngleX.lean",
+          "bytes": 1546,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/IdealTetrahedronVolumeConcave.lean",
@@ -65751,8 +65916,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevAsymptotic.lean",
-          "bytes": 13452,
-          "size": "13.1 KB"
+          "bytes": 13526,
+          "size": "13.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevAsymptoticBounds.lean",
@@ -66091,33 +66256,33 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevLevelCut.lean",
-          "bytes": 5023,
-          "size": "4.9 KB"
+          "bytes": 5113,
+          "size": "5.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevLevelCut/AbsTwoPiLogKashaevSubVolLe.lean",
-          "bytes": 1544,
-          "size": "1.5 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevLevelCut/ClausenLeNearSaddle.lean",
-          "bytes": 2805,
-          "size": "2.7 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevLevelCut/LevelLeTwoPiLogKashaev.lean",
-          "bytes": 3040,
-          "size": "3.0 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevLevelCut/SaddleGridMem.lean",
-          "bytes": 1686,
+          "bytes": 1634,
           "size": "1.6 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevLevelCut/ClausenLeNearSaddle.lean",
+          "bytes": 2895,
+          "size": "2.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevLevelCut/LevelLeTwoPiLogKashaev.lean",
+          "bytes": 3130,
+          "size": "3.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevLevelCut/SaddleGridMem.lean",
+          "bytes": 1776,
+          "size": "1.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevLevelCut/Vol41MemLevelCut.lean",
-          "bytes": 1313,
-          "size": "1.3 KB"
+          "bytes": 1403,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevLogAsymptotic.lean",
@@ -66171,7 +66336,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevPeakValue.lean",
-          "bytes": 8865,
+          "bytes": 8944,
           "size": "8.7 KB"
         },
         {
@@ -66196,13 +66361,38 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevRatioExpansion.lean",
-          "bytes": 18208,
-          "size": "17.8 KB"
+          "bytes": 3538,
+          "size": "3.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevRatioExpansion/AbsCotSubLe.lean",
+          "bytes": 1853,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevRatioExpansion/AbsLogKashaevProdRatioGaussian.lean",
+          "bytes": 6951,
+          "size": "6.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevRatioExpansion/AbsLogKashaevProdRatioLe.lean",
+          "bytes": 1871,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevRatioExpansion/AbsLogKashaevProdRatioTaylor.lean",
+          "bytes": 5791,
+          "size": "5.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevRatioExpansion/AbsLogTwoSinSubLe.lean",
+          "bytes": 2313,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevRatioQuartic.lean",
-          "bytes": 7927,
-          "size": "7.7 KB"
+          "bytes": 8024,
+          "size": "7.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevReflectionTrapezoid.lean",
@@ -66256,8 +66446,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevTailBound/CotAntitoneOn.lean",
-          "bytes": 2050,
-          "size": "2.0 KB"
+          "bytes": 2129,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevTailBound/CotTwoPiDivThree.lean",
@@ -66376,13 +66566,13 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevWindowSum.lean",
-          "bytes": 7200,
-          "size": "7.0 KB"
+          "bytes": 7387,
+          "size": "7.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevWindowTermModel.lean",
-          "bytes": 5292,
-          "size": "5.2 KB"
+          "bytes": 5382,
+          "size": "5.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KeystoneHabiroInfiniteRigidity.lean",
@@ -66451,78 +66641,103 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerDilogHalf.lean",
-          "bytes": 12135,
-          "size": "11.9 KB"
+          "bytes": 6456,
+          "size": "6.3 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial.lean",
-          "bytes": 2949,
-          "size": "2.9 KB"
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerDilogHalf/ExpMemNotCut.lean",
+          "bytes": 1956,
+          "size": "1.9 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/ArgOneSubEq.lean",
-          "bytes": 1169,
-          "size": "1.1 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/EqOfHasDerivAtZeroIoi.lean",
-          "bytes": 1520,
-          "size": "1.5 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/HasDerivAtDefectZero.lean",
-          "bytes": 2236,
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerDilogHalf/HasDerivAtCLiTwoExtExp.lean",
+          "bytes": 2211,
           "size": "2.2 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/HasDerivAtImCLiTwoExtRay.lean",
-          "bytes": 2533,
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerDilogHalf/HasDerivAtImCLiTwoExtExp.lean",
+          "bytes": 2575,
           "size": "2.5 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/HasDerivAtLobSide.lean",
-          "bytes": 3826,
-          "size": "3.7 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/HasDerivAtTetAngle₂Ray.lean",
-          "bytes": 2822,
-          "size": "2.8 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/Kummer.lean",
-          "bytes": 2427,
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerDilogHalf/ImCLiTwoExtExp.lean",
+          "bytes": 2473,
           "size": "2.4 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerDilogHalf/KummerUnitCircle.lean",
+          "bytes": 2127,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial.lean",
+          "bytes": 3105,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/ArgOneSubEq.lean",
+          "bytes": 1325,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/EqOfHasDerivAtZeroIoi.lean",
+          "bytes": 1676,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/HasDerivAtDefectZero.lean",
+          "bytes": 2392,
+          "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/HasDerivAtImCLiTwoExtRay.lean",
+          "bytes": 2689,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/HasDerivAtLobSide.lean",
+          "bytes": 3982,
+          "size": "3.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/HasDerivAtTetAngle₂Ray.lean",
+          "bytes": 2978,
+          "size": "2.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/Kummer.lean",
+          "bytes": 2583,
+          "size": "2.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/RayArg.lean",
-          "bytes": 1150,
-          "size": "1.1 KB"
+          "bytes": 1306,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/RayIm.lean",
-          "bytes": 1257,
-          "size": "1.2 KB"
+          "bytes": 1413,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/TetAngle₂Eq.lean",
-          "bytes": 1534,
-          "size": "1.5 KB"
+          "bytes": 1690,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/TetAngle₂Mem.lean",
-          "bytes": 1182,
-          "size": "1.2 KB"
+          "bytes": 1338,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/TetAngle₃Eq.lean",
-          "bytes": 1259,
-          "size": "1.2 KB"
+          "bytes": 1415,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/TetAngle₃Mem.lean",
-          "bytes": 1133,
-          "size": "1.1 KB"
+          "bytes": 1289,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerUnitCircle.lean",
@@ -66641,8 +66856,33 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LinkingCount.lean",
-          "bytes": 6799,
-          "size": "6.6 KB"
+          "bytes": 2136,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LinkingCount/DisjointOfSep'.lean",
+          "bytes": 1201,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LinkingCount/DisjointOfSep.lean",
+          "bytes": 1559,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LinkingCount/IotaEventuallyZeroOfDisjoint.lean",
+          "bytes": 2258,
+          "size": "2.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LinkingCount/LkConeVEventuallyOfStable.lean",
+          "bytes": 2237,
+          "size": "2.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LinkingCount/LkEqLkConeOfStable.lean",
+          "bytes": 1386,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LinkingInvariant.lean",
@@ -66836,63 +67076,93 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobMonotonicity.lean",
-          "bytes": 2798,
-          "size": "2.7 KB"
+          "bytes": 2872,
+          "size": "2.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobMonotonicity/ConcaveOnLob.lean",
-          "bytes": 1752,
-          "size": "1.7 KB"
+          "bytes": 1826,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobMonotonicity/DerivLobNeg.lean",
-          "bytes": 1239,
-          "size": "1.2 KB"
+          "bytes": 1313,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobMonotonicity/LobAddLe.lean",
-          "bytes": 2224,
+          "bytes": 2298,
           "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobMonotonicity/LobNonnegOfLePiDivTwo.lean",
-          "bytes": 2107,
+          "bytes": 2181,
           "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobMonotonicity/LobPiDivTwo.lean",
-          "bytes": 1750,
-          "size": "1.7 KB"
+          "bytes": 1824,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobMonotonicity/LobSubLobAddPos.lean",
-          "bytes": 1334,
-          "size": "1.3 KB"
+          "bytes": 1408,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobMonotonicity/LobSumNonneg.lean",
-          "bytes": 2185,
-          "size": "2.1 KB"
+          "bytes": 2259,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobMonotonicity/StrictAntiOnLob.lean",
-          "bytes": 1346,
-          "size": "1.3 KB"
+          "bytes": 1420,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobNearZero.lean",
-          "bytes": 9964,
-          "size": "9.7 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobTaylorFour.lean",
-          "bytes": 3776,
+          "bytes": 3744,
           "size": "3.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobNearZero/AbsLobSubNearZero.lean",
+          "bytes": 3679,
+          "size": "3.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobNearZero/ContinuousLob.lean",
+          "bytes": 731,
+          "size": "731 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobNearZero/ContinuousOnLogSinc.lean",
+          "bytes": 1026,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobNearZero/IntegralLogSincEq.lean",
+          "bytes": 2091,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobNearZero/IntegralLogTwoMul.lean",
+          "bytes": 1525,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobNearZero/LogTwoSinEqLogSincAdd.lean",
+          "bytes": 1162,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobTaylorFour.lean",
+          "bytes": 3855,
+          "size": "3.8 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobTaylorFour/HasDerivAtInvSinSq.lean",
-          "bytes": 977,
-          "size": "977 B"
+          "bytes": 1056,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobTaylorFour/HasDerivAtNegTwoCosDivSinCube.lean",
@@ -66901,8 +67171,38 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobTaylorSaddle.lean",
-          "bytes": 6293,
-          "size": "6.1 KB"
+          "bytes": 2564,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobTaylorSaddle/AbsLobTaylorSaddle.lean",
+          "bytes": 1564,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobTaylorSaddle/AbsLobTaylorTwo.lean",
+          "bytes": 2562,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobTaylorSaddle/CosFivePiDivSix.lean",
+          "bytes": 872,
+          "size": "872 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobTaylorSaddle/CotFivePiDivSix.lean",
+          "bytes": 899,
+          "size": "899 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobTaylorSaddle/HasDerivAtLobDeriv2.lean",
+          "bytes": 912,
+          "size": "912 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobTaylorSaddle/SinFivePiDivSix.lean",
+          "bytes": 1006,
+          "size": "1006 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobachevskyDerivative.lean",
@@ -67106,8 +67406,53 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LogSineSharpConstant.lean",
-          "bytes": 14380,
-          "size": "14.0 KB"
+          "bytes": 3321,
+          "size": "3.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LogSineSharpConstant/ContinuousOnPhiDeriv.lean",
+          "bytes": 1633,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LogSineSharpConstant/HasDerivAtPhiDeriv.lean",
+          "bytes": 1654,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LogSineSharpConstant/HasDerivAtPhiPrime.lean",
+          "bytes": 1104,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LogSineSharpConstant/PhiDerivAntitoneOn.lean",
+          "bytes": 1983,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LogSineSharpConstant/PhiInteriorBracket.lean",
+          "bytes": 3391,
+          "size": "3.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LogSineSharpConstant/PhiRiemannSumBracket.lean",
+          "bytes": 2613,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LogSineSharpConstant/PhiSmoothDefectSharp.lean",
+          "bytes": 2348,
+          "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LogSineSharpConstant/PhiSubCellBracket.lean",
+          "bytes": 2605,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LogSineSharpConstant/SumPhiDerivTelescope.lean",
+          "bytes": 1427,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LogSineSingularPart.lean",
@@ -67166,8 +67511,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/M004VolumeMaximum.lean",
-          "bytes": 4022,
-          "size": "3.9 KB"
+          "bytes": 4105,
+          "size": "4.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/M1DescentDPPConvergence.lean",
@@ -67196,8 +67541,33 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/MultiTetVolumeConcave.lean",
-          "bytes": 15102,
-          "size": "14.7 KB"
+          "bytes": 9613,
+          "size": "9.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/MultiTetVolumeConcave/ConvexM004Polytope.lean",
+          "bytes": 2465,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/MultiTetVolumeConcave/M004VolConcaveOn.lean",
+          "bytes": 2324,
+          "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/MultiTetVolumeConcave/M004VolMaximizerUnique.lean",
+          "bytes": 1689,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/MultiTetVolumeConcave/TotalVolMaximizerUnique.lean",
+          "bytes": 1659,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/MultiTetVolumeConcave/TotalVolSymmetricMaximizerUnique.lean",
+          "bytes": 2091,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/PLAlexander.lean",
@@ -68526,8 +68896,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChainVolume/SinGridPos.lean",
-          "bytes": 2189,
-          "size": "2.1 KB"
+          "bytes": 2279,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChainVolume/WhiteheadDenPos.lean",
@@ -68701,8 +69071,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadLemma4Reduction.lean",
-          "bytes": 5457,
-          "size": "5.3 KB"
+          "bytes": 5489,
+          "size": "5.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadLemma4Reduction/HalfSqrtLeNormTsumWhiteheadGauss.lean",
@@ -68951,8 +69321,33 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadPhaseAlgebra.lean",
-          "bytes": 7762,
-          "size": "7.6 KB"
+          "bytes": 2413,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadPhaseAlgebra/TendstoCenterLinearArg.lean",
+          "bytes": 2182,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadPhaseAlgebra/TendstoCenterLinearPhase.lean",
+          "bytes": 1041,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadPhaseAlgebra/TendstoWhiteheadLinkGlobalPhase.lean",
+          "bytes": 1582,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadPhaseAlgebra/WhiteheadLinkPhaseArgAtHalfEven.lean",
+          "bytes": 916,
+          "size": "916 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadPhaseAlgebra/WhiteheadLinkPhaseDecomp.lean",
+          "bytes": 1467,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadSaddleClausen.lean",
@@ -69736,8 +70131,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/BlockResidues.lean",
-          "bytes": 8179,
-          "size": "8.0 KB"
+          "bytes": 8255,
+          "size": "8.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/BondCutSymmetryFibreTowerBound.lean",
@@ -69751,8 +70146,38 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/BondCutSymmetryNoSignDefiniteLogBound.lean",
-          "bytes": 10126,
-          "size": "9.9 KB"
+          "bytes": 3755,
+          "size": "3.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/BondCutSymmetryNoSignDefiniteLogBound/ClassBRescaledSymmetryCoeffLe.lean",
+          "bytes": 2473,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/BondCutSymmetryNoSignDefiniteLogBound/ClassBSymmetryCoeffLeOfConvex.lean",
+          "bytes": 2003,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/BondCutSymmetryNoSignDefiniteLogBound/EnergySlopeBondRescale.lean",
+          "bytes": 1648,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/BondCutSymmetryNoSignDefiniteLogBound/ExistsBondRescaleAllEnergiesNeg.lean",
+          "bytes": 3031,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/BondCutSymmetryNoSignDefiniteLogBound/InterfaceBelowOfGtConvexCap.lean",
+          "bytes": 2094,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/BondCutSymmetryNoSignDefiniteLogBound/InterfaceBelowOfGtTwoLog.lean",
+          "bytes": 2020,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/BringFiberActionInstance.lean",
@@ -69771,8 +70196,38 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Cl3Zeta5PslqIndependence.lean",
-          "bytes": 7820,
-          "size": "7.6 KB"
+          "bytes": 3177,
+          "size": "3.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Cl3Zeta5PslqIndependence/Cl3DiffEqSqrt5L3Chi5.lean",
+          "bytes": 2615,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Cl3Zeta5PslqIndependence/CosDiffEqChi5.lean",
+          "bytes": 2389,
+          "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Cl3Zeta5PslqIndependence/CosEightPiDivFive.lean",
+          "bytes": 828,
+          "size": "828 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Cl3Zeta5PslqIndependence/CosFourPiDivFive.lean",
+          "bytes": 714,
+          "size": "714 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Cl3Zeta5PslqIndependence/CosSixPiDivFive.lean",
+          "bytes": 794,
+          "size": "794 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Cl3Zeta5PslqIndependence/SummableCubeBound.lean",
+          "bytes": 1177,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/BraidMix.lean",
@@ -69861,8 +70316,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Drinfeld/Assoc.lean",
-          "bytes": 3941,
-          "size": "3.8 KB"
+          "bytes": 4017,
+          "size": "3.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Drinfeld/Braided.lean",
@@ -69971,8 +70426,38 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Drinfeld/HeckeStrands.lean",
-          "bytes": 5916,
-          "size": "5.8 KB"
+          "bytes": 2824,
+          "size": "2.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Drinfeld/HeckeStrands/BraidStrand.lean",
+          "bytes": 897,
+          "size": "897 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Drinfeld/HeckeStrands/FarStrand.lean",
+          "bytes": 810,
+          "size": "810 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Drinfeld/HeckeStrands/GIsYB.lean",
+          "bytes": 568,
+          "size": "568 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Drinfeld/HeckeStrands/HeckeMonodromyOfDH.lean",
+          "bytes": 1576,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Drinfeld/HeckeStrands/HeckeMonodromyShadowTrivial.lean",
+          "bytes": 1393,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Drinfeld/HeckeStrands/HeckeStrand.lean",
+          "bytes": 807,
+          "size": "807 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Drinfeld/Hexagon.lean",
@@ -70071,8 +70556,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/DrinfeldAssociator.lean",
-          "bytes": 20517,
-          "size": "20.0 KB"
+          "bytes": 20593,
+          "size": "20.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/DrinfeldAssociator/KzPhi.lean",
@@ -70176,8 +70661,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/FuchsianAnalytic/BoundedOnKzSolution.lean",
-          "bytes": 1444,
-          "size": "1.4 KB"
+          "bytes": 1516,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/FuchsianAnalytic/GaugeSeries.lean",
@@ -70226,13 +70711,38 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/FuchsianAnalytic/SummableNormOfBounded.lean",
-          "bytes": 1920,
+          "bytes": 1992,
           "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/FuchsianConvergence.lean",
-          "bytes": 9243,
-          "size": "9.0 KB"
+          "bytes": 3334,
+          "size": "3.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/FuchsianConvergence/BoundedWeighted.lean",
+          "bytes": 3870,
+          "size": "3.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/FuchsianConvergence/KzSummable.lean",
+          "bytes": 1289,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/FuchsianConvergence/NormCoeffLe.lean",
+          "bytes": 1463,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/FuchsianConvergence/NormLeOfIndicial.lean",
+          "bytes": 1211,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/FuchsianConvergence/SummableNormMulPow.lean",
+          "bytes": 1613,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/FuchsianParam.lean",
@@ -70696,13 +71206,43 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/KZHexagonCentral.lean",
-          "bytes": 7207,
-          "size": "7.0 KB"
+          "bytes": 1708,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/KZHexagonCentral/EPiAdd.lean",
+          "bytes": 960,
+          "size": "960 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/KZHexagonCentral/EPiMulEPiNeg.lean",
+          "bytes": 1014,
+          "size": "1014 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/KZHexagonCentral/EPiNegMulEPi.lean",
+          "bytes": 1015,
+          "size": "1015 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/KZHexagonCentral/HexagonCentral.lean",
+          "bytes": 2819,
+          "size": "2.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/KZHexagonCentral/HexagonPhi.lean",
+          "bytes": 1476,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/KZHexagonCentral/HexagonRearranged.lean",
+          "bytes": 3549,
+          "size": "3.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/KZIntertwine.lean",
-          "bytes": 7062,
-          "size": "6.9 KB"
+          "bytes": 7138,
+          "size": "7.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/KZPentagon.lean",
@@ -70726,8 +71266,43 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/LadderConventionLocalisation.lean",
-          "bytes": 9421,
-          "size": "9.2 KB"
+          "bytes": 2894,
+          "size": "2.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/LadderConventionLocalisation/DWeightsAtOne.lean",
+          "bytes": 1342,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/LadderConventionLocalisation/HoefsmitBSqEqBracketThreeDivBracketTwoSq.lean",
+          "bytes": 2683,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/LadderConventionLocalisation/HoefsmitBSqEqOneSubStdWeightD.lean",
+          "bytes": 2057,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/LadderConventionLocalisation/HoefsmitBSqEqTrivWeightDAddStdWeightD.lean",
+          "bytes": 1012,
+          "size": "1012 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/LadderConventionLocalisation/N2FactorEqBracketRatio.lean",
+          "bytes": 1104,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/LadderConventionLocalisation/QBetaCategoricalEqOfPhase.lean",
+          "bytes": 1847,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/LadderConventionLocalisation/QBetaCategoricalOfPhaseTailCommon.lean",
+          "bytes": 1297,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/MobiusEnergyClassicalLimit.lean",
@@ -71231,8 +71806,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ZigZag.lean",
-          "bytes": 10675,
-          "size": "10.4 KB"
+          "bytes": 10751,
+          "size": "10.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Bridges/Exponential/CosRootOfUnity.lean",
@@ -71341,7 +71916,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Bridges/Periods/VolumeConjectureFourOne.lean",
-          "bytes": 7324,
+          "bytes": 7414,
           "size": "7.2 KB"
         },
         {
@@ -71531,8 +72106,43 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/OhtsukiKappaDependence.lean",
-          "bytes": 3183,
-          "size": "3.1 KB"
+          "bytes": 1395,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/OhtsukiKappaDependence/Kappa141EqSym.lean",
+          "bytes": 1238,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/OhtsukiKappaDependence/Kappa141Pos.lean",
+          "bytes": 1325,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/OhtsukiKappaDependence/Kappa241EqSym.lean",
+          "bytes": 1051,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/OhtsukiKappaDependence/Kappa241Pos.lean",
+          "bytes": 1126,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/OhtsukiKappaDependence/Kappa41Relation.lean",
+          "bytes": 1376,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/OhtsukiKappaDependence/KappaTailAnnihilated.lean",
+          "bytes": 1350,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/OhtsukiKappaDependence/Ohtsuki41GradeZero.lean",
+          "bytes": 1622,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/QRHReebPeriodicityAndExplicitTail.lean",
@@ -71551,8 +72161,43 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/ScratchZeta5.lean",
-          "bytes": 3933,
-          "size": "3.8 KB"
+          "bytes": 1550,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/ScratchZeta5/CosTwoPiFifths.lean",
+          "bytes": 1207,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/ScratchZeta5/GaussSum5Abs.lean",
+          "bytes": 813,
+          "size": "813 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/ScratchZeta5/GaussSum5Eval.lean",
+          "bytes": 916,
+          "size": "916 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/ScratchZeta5/GaussSum5Reduced.lean",
+          "bytes": 837,
+          "size": "837 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/ScratchZeta5/Zeta5AddInv.lean",
+          "bytes": 1625,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/ScratchZeta5/Zeta5Reductions.lean",
+          "bytes": 857,
+          "size": "857 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/ScratchZeta5/Zeta5ResidueMonodromyPhase.lean",
+          "bytes": 1067,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/WeilZeta.lean",
@@ -71841,8 +72486,48 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Core/CategoricalHamiltonianLegendreReal.lean",
-          "bytes": 11164,
-          "size": "10.9 KB"
+          "bytes": 1542,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Core/CategoricalHamiltonianLegendreReal/BraidRestEnergyEqHolonomyMassDivSqOfBoostEquiv.lean",
+          "bytes": 2043,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Core/CategoricalHamiltonianLegendreReal/BraidWorldlineMassShellOfBoostEquiv.lean",
+          "bytes": 1825,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Core/CategoricalHamiltonianLegendreReal/WorldlineEnergyEq.lean",
+          "bytes": 2126,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Core/CategoricalHamiltonianLegendreReal/WorldlineEnergyLorentzGamma.lean",
+          "bytes": 2080,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Core/CategoricalHamiltonianLegendreReal/WorldlineEnergyRest.lean",
+          "bytes": 1737,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Core/CategoricalHamiltonianLegendreReal/WorldlineLagrangianHasDerivAtMomentum.lean",
+          "bytes": 2939,
+          "size": "2.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Core/CategoricalHamiltonianLegendreReal/WorldlineLagrangianNewtonianKineticIdentity.lean",
+          "bytes": 2010,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Core/CategoricalHamiltonianLegendreReal/WorldlineMassShellIdentity.lean",
+          "bytes": 2166,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Core/ClassicalLimitLocatedCut.lean",
@@ -71851,8 +72536,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Core/ClausenCos3LocatedCut.lean",
-          "bytes": 1673,
-          "size": "1.6 KB"
+          "bytes": 1760,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Core/ClausenTwoLocatedCut.lean",
@@ -74581,7 +75266,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/BlochWignerFiveTermInstance/DLinApply.lean",
-          "bytes": 1324,
+          "bytes": 1333,
           "size": "1.3 KB"
         },
         {
@@ -75126,28 +75811,28 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ComplexDilogReflectionExt.lean",
-          "bytes": 5682,
-          "size": "5.5 KB"
+          "bytes": 5691,
+          "size": "5.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ComplexDilogReflectionExt/AnalyticOnNhdReflCombo.lean",
-          "bytes": 1460,
+          "bytes": 1469,
           "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ComplexDilogReflectionExt/BallHalfSubsetReflDomain.lean",
-          "bytes": 1068,
-          "size": "1.0 KB"
+          "bytes": 1077,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ComplexDilogReflectionExt/CLiTwoExtReflection.lean",
-          "bytes": 2078,
+          "bytes": 2087,
           "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ComplexDilogReflectionExt/IsOpenReflDomain.lean",
-          "bytes": 962,
-          "size": "962 B"
+          "bytes": 971,
+          "size": "971 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ComplexVolumeFibreDescent.lean",
@@ -75691,13 +76376,38 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/DiprotonResponseClosedForm.lean",
-          "bytes": 5193,
+          "bytes": 5267,
           "size": "5.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/DiprotonSecondOrder.lean",
-          "bytes": 6270,
-          "size": "6.1 KB"
+          "bytes": 2814,
+          "size": "2.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/DiprotonSecondOrder/BindingMagnitudeSecondOrder.lean",
+          "bytes": 2008,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/DiprotonSecondOrder/BindingNegativeOfPosResponse.lean",
+          "bytes": 1133,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/DiprotonSecondOrder/BoundAtSmallHSq.lean",
+          "bytes": 1525,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/DiprotonSecondOrder/BoundOnQInterval.lean",
+          "bytes": 1236,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/DiprotonSecondOrder/LeLogOneAdd.lean",
+          "bytes": 1061,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/DirichletLChiMinus3DoubleIntegral.lean",
@@ -76036,7 +76746,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/Fig8TowerCuts/VolMemLevel.lean",
-          "bytes": 1180,
+          "bytes": 1270,
           "size": "1.2 KB"
         },
         {
@@ -76161,8 +76871,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/HornUnitPow.lean",
-          "bytes": 1704,
-          "size": "1.7 KB"
+          "bytes": 1891,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/KashaevProdGeMin.lean",
@@ -78661,8 +79371,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZHolonomy/LocalMonodromy.lean",
-          "bytes": 10276,
-          "size": "10.0 KB"
+          "bytes": 10348,
+          "size": "10.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZHolonomy/LocalMonodromy/ContinuousHeckeDefect.lean",
@@ -79131,38 +79841,38 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KnotRateRelations.lean",
-          "bytes": 3004,
-          "size": "2.9 KB"
+          "bytes": 3094,
+          "size": "3.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KnotRateRelations/Fig8IrrationalIffRate.lean",
-          "bytes": 1280,
+          "bytes": 1370,
           "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KnotRateRelations/Fig8LinearRelationIffRate.lean",
-          "bytes": 1441,
-          "size": "1.4 KB"
+          "bytes": 1531,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KnotRateRelations/FiveTwoIrrationalIffRate.lean",
-          "bytes": 1757,
-          "size": "1.7 KB"
+          "bytes": 1847,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KnotRateRelations/FiveTwoLinearRelationIffRate.lean",
-          "bytes": 1943,
-          "size": "1.9 KB"
+          "bytes": 2033,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KnotRateRelations/IrrationalIffTendsto.lean",
-          "bytes": 1238,
-          "size": "1.2 KB"
+          "bytes": 1328,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KnotRateRelations/RationalIffTendsto.lean",
-          "bytes": 1206,
-          "size": "1.2 KB"
+          "bytes": 1296,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoAssembly.lean",
@@ -79656,8 +80366,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/LobAnalytic/AnalyticAtLob.lean",
-          "bytes": 3903,
-          "size": "3.8 KB"
+          "bytes": 3980,
+          "size": "3.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/LobBarrier.lean",
@@ -80381,8 +81091,33 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MuonCarrierHeckeObstruction.lean",
-          "bytes": 15444,
-          "size": "15.1 KB"
+          "bytes": 10635,
+          "size": "10.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MuonCarrierHeckeObstruction/EnergyReadingCarrier.lean",
+          "bytes": 1186,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MuonCarrierHeckeObstruction/EnergyReadingNeCarrier.lean",
+          "bytes": 1270,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MuonCarrierHeckeObstruction/QvolumeTermLogDeriv.lean",
+          "bytes": 2475,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MuonCarrierHeckeObstruction/RationalChartLeadingCoeffHbar.lean",
+          "bytes": 1727,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MuonCarrierHeckeObstruction/TauElectronLogDerivAtOne.lean",
+          "bytes": 1840,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MuonConditional/ParkTorsionFig8.lean",
@@ -81626,8 +82361,33 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/SpuriousClosureBinding.lean",
-          "bytes": 4905,
-          "size": "4.8 KB"
+          "bytes": 2151,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/SpuriousClosureBinding/FreeEnergyAbsorb.lean",
+          "bytes": 928,
+          "size": "928 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/SpuriousClosureBinding/SpuriousBindingAbsorbedEqZero.lean",
+          "bytes": 1766,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/SpuriousClosureBinding/SpuriousBindingPos.lean",
+          "bytes": 1060,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/SpuriousClosureBinding/SpuriousPerNucleonLtLog.lean",
+          "bytes": 1154,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/SpuriousClosureBinding/SpuriousPerNucleonMono.lean",
+          "bytes": 1442,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/StokesSingularCountAffineAnalytic.lean",
@@ -82221,8 +82981,13 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/BlochWignerLobachevsky.lean",
-          "bytes": 23969,
-          "size": "23.4 KB"
+          "bytes": 23316,
+          "size": "22.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/BlochWignerLobachevsky/ArgMemIooOfImPos.lean",
+          "bytes": 1120,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/BlochWignerLobachevsky/Cl2AddTwoPi.lean",
@@ -82278,6 +83043,11 @@
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/BlochWignerLobachevsky/LobZero.lean",
           "bytes": 578,
           "size": "578 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/BlochWignerLobachevsky/RegularTetAnglesSum.lean",
+          "bytes": 1135,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/BlochWignerLobachevsky/SinNatMulPiSub.lean",
@@ -82636,8 +83406,13 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CechLocalLog.lean",
-          "bytes": 8374,
-          "size": "8.2 KB"
+          "bytes": 8094,
+          "size": "7.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CechLocalLog/MemSlitPlaneOfNe.lean",
+          "bytes": 1420,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CechPrincipalCircleClassification.lean",
@@ -82651,8 +83426,33 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CircleIntegralFinsetSum.lean",
-          "bytes": 10472,
-          "size": "10.2 KB"
+          "bytes": 3026,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CircleIntegralFinsetSum/AnalyticOrderAtEqOfFinsetFactorisation.lean",
+          "bytes": 2529,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CircleIntegralFinsetSum/CodiscreteWithinNeBot.lean",
+          "bytes": 1550,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CircleIntegralFinsetSum/DivisorSupportFiniteOfSubset.lean",
+          "bytes": 1387,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CircleIntegralFinsetSum/EqOnOfEventuallyEqCodiscreteWithin.lean",
+          "bytes": 1090,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CircleIntegralFinsetSum/ExistsFinsetFactorisation.lean",
+          "bytes": 3701,
+          "size": "3.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CitedLatticeCountsReal.lean",
@@ -82671,8 +83471,18 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ComplexGaussianSumNonCancellation.lean",
-          "bytes": 9611,
-          "size": "9.4 KB"
+          "bytes": 8847,
+          "size": "8.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ComplexGaussianSumNonCancellation/NormCpowHalfSq.lean",
+          "bytes": 925,
+          "size": "925 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ComplexGaussianSumNonCancellation/NormTsumSubFinsetSumLe.lean",
+          "bytes": 1480,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CompositeEulerMaclaurin.lean",
@@ -83201,8 +84011,38 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ExponentOfConvergence.lean",
-          "bytes": 13106,
-          "size": "12.8 KB"
+          "bytes": 3063,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ExponentOfConvergence/CountLeRpow.lean",
+          "bytes": 2718,
+          "size": "2.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ExponentOfConvergence/DivisorBallEq.lean",
+          "bytes": 985,
+          "size": "985 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ExponentOfConvergence/SumDivisorLeCount.lean",
+          "bytes": 1882,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ExponentOfConvergence/SummableDivisorFloorGenus.lean",
+          "bytes": 1298,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ExponentOfConvergence/SummableDivisorMulRpowNeg.lean",
+          "bytes": 5980,
+          "size": "5.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ExponentOfConvergence/SummableDivisorMulRpowNegOfForallGt.lean",
+          "bytes": 1352,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ExponentialGrowthRate.lean",
@@ -84341,8 +85181,43 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MultiplicativeEllipticLiouville.lean",
-          "bytes": 35735,
-          "size": "34.9 KB"
+          "bytes": 4295,
+          "size": "4.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MultiplicativeEllipticLiouville/AnalyticOnNhdDslope.lean",
+          "bytes": 1772,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MultiplicativeEllipticLiouville/ConstOfDifferentiableOnComplZeroMulPeriodic.lean",
+          "bytes": 2736,
+          "size": "2.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MultiplicativeEllipticLiouville/ConstOfDifferentiableOnPuncturedBallMulPeriodic.lean",
+          "bytes": 5009,
+          "size": "4.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MultiplicativeEllipticLiouville/DerivNeZeroOrbitOfThetaMultiplier.lean",
+          "bytes": 3604,
+          "size": "3.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MultiplicativeEllipticLiouville/EqConstMulOfSameThetaMultiplierPuncturedBall.lean",
+          "bytes": 20955,
+          "size": "20.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MultiplicativeEllipticLiouville/ExistsZpowMemClosedAnnulus.lean",
+          "bytes": 1576,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MultiplicativeEllipticLiouville/IsPreconnectedPuncturedBall.lean",
+          "bytes": 2706,
+          "size": "2.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/NeumannChernSimonsRogers.lean",
@@ -85286,8 +86161,33 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/RothContradiction.lean",
-          "bytes": 15560,
-          "size": "15.2 KB"
+          "bytes": 6305,
+          "size": "6.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/RothContradiction/LeIndexRationalOfLog.lean",
+          "bytes": 2673,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/RothContradiction/LogProdPow.lean",
+          "bytes": 975,
+          "size": "975 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/RothContradiction/LogTaylorConst.lean",
+          "bytes": 2512,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/RothContradiction/RothContradiction.lean",
+          "bytes": 2756,
+          "size": "2.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/RothContradiction/RothContradictionAtWitness.lean",
+          "bytes": 3395,
+          "size": "3.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/RothFinalAssembly.lean",
@@ -85311,13 +86211,13 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/RothIntegerChain.lean",
-          "bytes": 7903,
-          "size": "7.7 KB"
+          "bytes": 7985,
+          "size": "7.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/RothNormalisation.lean",
-          "bytes": 15308,
-          "size": "14.9 KB"
+          "bytes": 15390,
+          "size": "15.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/RothSiegelBound.lean",
@@ -85621,8 +86521,38 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/BondWordOptionsReal.lean",
-          "bytes": 5253,
-          "size": "5.1 KB"
+          "bytes": 1931,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/BondWordOptionsReal/BondB10ClassicalDrop.lean",
+          "bytes": 1392,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/BondWordOptionsReal/ClassicalBondEqZeroIff.lean",
+          "bytes": 1360,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/BondWordOptionsReal/ClassicalBondGeTwoOfEven.lean",
+          "bytes": 1575,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/BondWordOptionsReal/ClassicalBondPosIff.lean",
+          "bytes": 1440,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/BondWordOptionsReal/LogDropCupcap.lean",
+          "bytes": 999,
+          "size": "999 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/BondWordOptionsReal/LogDropTz.lean",
+          "bytes": 1545,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/BoostFactorNZNormalization.lean",
@@ -85836,62 +86766,62 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/C1ConnectionAnalyticDischarge/ZeroSideSeriesZero.lean",
-          "bytes": 1821,
+          "bytes": 1865,
           "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/C1ConnectionPoles.lean",
-          "bytes": 35782,
-          "size": "34.9 KB"
+          "bytes": 35821,
+          "size": "35.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/C1ConnectionPoles/ArgumentPrincipleAnnulusFilter.lean",
-          "bytes": 7837,
+          "bytes": 7876,
           "size": "7.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/C1ConnectionPoles/ArgumentPrincipleAnnulusFinset.lean",
-          "bytes": 2260,
+          "bytes": 2299,
           "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/C1ConnectionPoles/ArgumentPrincipleAnnulusSingle.lean",
-          "bytes": 5689,
+          "bytes": 5728,
           "size": "5.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/C1ConnectionPoles/IntegralInvSubInside.lean",
-          "bytes": 1430,
+          "bytes": 1469,
           "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/C1ConnectionPoles/IntegralInvSubOutside.lean",
-          "bytes": 1799,
+          "bytes": 1838,
           "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/C1ConnectionPoles/LogDerivPowSubMul.lean",
-          "bytes": 1914,
+          "bytes": 1953,
           "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/C1ConnectionPoles/LogDerivProdPowSubMul.lean",
-          "bytes": 2397,
-          "size": "2.3 KB"
+          "bytes": 2436,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/C1ConnectionPoles/MultiplicityEqOneOfWindingStep.lean",
-          "bytes": 3086,
-          "size": "3.0 KB"
+          "bytes": 3125,
+          "size": "3.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/C1ConnectionPoles/QThetaWindingStep.lean",
-          "bytes": 4177,
+          "bytes": 4216,
           "size": "4.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/C1ConnectionPoles/WindingStep.lean",
-          "bytes": 2448,
+          "bytes": 2487,
           "size": "2.4 KB"
         },
         {
@@ -86146,8 +87076,43 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/DeltaLambdaBindingAssemblyReal.lean",
-          "bytes": 4260,
-          "size": "4.2 KB"
+          "bytes": 2030,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/DeltaLambdaBindingAssemblyReal/BindingFormulaEqHarmonicBindingQuad.lean",
+          "bytes": 1278,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/DeltaLambdaBindingAssemblyReal/BindingFormulaOfImV.lean",
+          "bytes": 1170,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/DeltaLambdaBindingAssemblyReal/BindingFormulaSubOfSameRe.lean",
+          "bytes": 1489,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/DeltaLambdaBindingAssemblyReal/BindingSignNegOfSpinDominated.lean",
+          "bytes": 1328,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/DeltaLambdaBindingAssemblyReal/BindingSignPosOfBoostDominated.lean",
+          "bytes": 1340,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/DeltaLambdaBindingAssemblyReal/RealSubstratePhaseFrozen.lean",
+          "bytes": 1234,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/DeltaLambdaBindingAssemblyReal/SignFlipForcesBothRegimes.lean",
+          "bytes": 1368,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/DeltaLambdaT5Assembly.lean",
@@ -86256,8 +87221,33 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/EigenphaseQuantization.lean",
-          "bytes": 11374,
-          "size": "11.1 KB"
+          "bytes": 7466,
+          "size": "7.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/EigenphaseQuantization/BraidEigenphaseQuantized.lean",
+          "bytes": 1186,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/EigenphaseQuantization/CosRungLtOfBaseShortLadder.lean",
+          "bytes": 982,
+          "size": "982 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/EigenphaseQuantization/NotBraidEigenphaseOfTwoCosMemIoo.lean",
+          "bytes": 1407,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/EigenphaseQuantization/PhaseQuantized.lean",
+          "bytes": 2093,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/EigenphaseQuantization/TwoCosEqIntCases.lean",
+          "bytes": 1696,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/EllipticRTheta.lean",
@@ -86356,8 +87346,33 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoArgSector.lean",
-          "bytes": 10977,
-          "size": "10.7 KB"
+          "bytes": 7352,
+          "size": "7.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoArgSector/ArgNonnegOfImNonpos.lean",
+          "bytes": 812,
+          "size": "812 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoArgSector/ArgPosRealRoot.lean",
+          "bytes": 1798,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoArgSector/BranchIntEqZeroOfRoots.lean",
+          "bytes": 1587,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoArgSector/BranchIntEqZeroOfSector.lean",
+          "bytes": 1305,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoArgSector/SumWindow.lean",
+          "bytes": 1248,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoBranchByArgument.lean",
@@ -86431,8 +87446,33 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoDiscriminantReal.lean",
-          "bytes": 3133,
-          "size": "3.1 KB"
+          "bytes": 1535,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoDiscriminantReal/ExistsUnitCircleDiscZero.lean",
+          "bytes": 1129,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoDiscriminantReal/NormOnCircle.lean",
+          "bytes": 892,
+          "size": "892 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoDiscriminantReal/NormSqOnCircle.lean",
+          "bytes": 805,
+          "size": "805 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoDiscriminantReal/OnCircleAddInv.lean",
+          "bytes": 1300,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoDiscriminantReal/OnCircleNeZero.lean",
+          "bytes": 797,
+          "size": "797 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoEnvelopeAssembly.lean",
@@ -87191,8 +88231,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoRootStructure.lean",
-          "bytes": 12496,
-          "size": "12.2 KB"
+          "bytes": 12570,
+          "size": "12.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoStepALogAlgebra.lean",
@@ -87261,8 +88301,43 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FlavourCellUnitPole.lean",
-          "bytes": 4907,
-          "size": "4.8 KB"
+          "bytes": 1934,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FlavourCellUnitPole/CellRewrite.lean",
+          "bytes": 947,
+          "size": "947 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FlavourCellUnitPole/CellTendstoClassUnit.lean",
+          "bytes": 1277,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FlavourCellUnitPole/CellTendstoClosure.lean",
+          "bytes": 1280,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FlavourCellUnitPole/CellTendstoE0.lean",
+          "bytes": 1065,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FlavourCellUnitPole/CellTendstoTwoDiv.lean",
+          "bytes": 1290,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FlavourCellUnitPole/CellTendstoZeroOfContinuous.lean",
+          "bytes": 1153,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FlavourCellUnitPole/LogDivSubOneTendsto.lean",
+          "bytes": 1041,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FloorRemainderFromDerivedShapeFields.lean",
@@ -87421,8 +88496,43 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/MBetaV21SpectrumReal.lean",
-          "bytes": 2614,
-          "size": "2.6 KB"
+          "bytes": 1618,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/MBetaV21SpectrumReal/NotUnitCirclePairDeltaBeta.lean",
+          "bytes": 960,
+          "size": "960 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/MBetaV21SpectrumReal/NotUnitCirclePairTMix.lean",
+          "bytes": 902,
+          "size": "902 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/MBetaV21SpectrumReal/NotUnitCirclePairTNn.lean",
+          "bytes": 864,
+          "size": "864 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/MBetaV21SpectrumReal/NotUnitCirclePairTPp.lean",
+          "bytes": 843,
+          "size": "843 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/MBetaV21SpectrumReal/UnitCirclePairDiscriminant.lean",
+          "bytes": 876,
+          "size": "876 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/MBetaV21SpectrumReal/UnitCirclePairDiscriminantNonpos.lean",
+          "bytes": 911,
+          "size": "911 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/MBetaV21SpectrumReal/ZCNeSeminormalD1AtFour.lean",
+          "bytes": 1040,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/MeromorphicSameOrder.lean",
@@ -87651,8 +88761,38 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/PhiBProdStripBound.lean",
-          "bytes": 9047,
-          "size": "8.8 KB"
+          "bytes": 2098,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/PhiBProdStripBound/NormPhiBProdLeOfDenLower.lean",
+          "bytes": 1400,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/PhiBProdStripBound/NormTprodDenFactorLe.lean",
+          "bytes": 1271,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/PhiBProdStripBound/NormTprodNumFactorLe.lean",
+          "bytes": 1354,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/PhiBProdStripBound/NormTprodOneAddLe.lean",
+          "bytes": 1914,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/PhiBProdStripBound/SummableNormDenFactorSubOne.lean",
+          "bytes": 2785,
+          "size": "2.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/PhiBProdStripBound/SummableNormNumFactorSubOne.lean",
+          "bytes": 2564,
+          "size": "2.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/PhiBProdStripLowerBound.lean",
@@ -87981,8 +89121,43 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/WindingGFTransform.lean",
-          "bytes": 18336,
-          "size": "17.9 KB"
+          "bytes": 3150,
+          "size": "3.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/WindingGFTransform/AOmegaEqTsum.lean",
+          "bytes": 2205,
+          "size": "2.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/WindingGFTransform/GfThreeTerm.lean",
+          "bytes": 5239,
+          "size": "5.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/WindingGFTransform/GfThreeTermOfSqDominated.lean",
+          "bytes": 2943,
+          "size": "2.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/WindingGFTransform/PairedWindowSumUnitSheetImZero.lean",
+          "bytes": 2460,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/WindingGFTransform/Reindexed.lean",
+          "bytes": 2861,
+          "size": "2.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/WindingGFTransform/SummableSqDominatedNat.lean",
+          "bytes": 3721,
+          "size": "3.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/WindingGFTransform/SummableWindingOfSqDominated.lean",
+          "bytes": 2939,
+          "size": "2.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/WritheGradingRpow.lean",
@@ -88346,8 +89521,43 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltEsseenKolmogorov.lean",
-          "bytes": 9491,
-          "size": "9.3 KB"
+          "bytes": 2212,
+          "size": "2.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltEsseenKolmogorov/AtomicRealIic.lean",
+          "bytes": 1374,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltEsseenKolmogorov/C0Le.lean",
+          "bytes": 2110,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltEsseenKolmogorov/CharFunAtomic.lean",
+          "bytes": 1458,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltEsseenKolmogorov/IsProbabilityMeasureAtomic.lean",
+          "bytes": 1246,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltEsseenKolmogorov/KolmogorovAtomic.lean",
+          "bytes": 4434,
+          "size": "4.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltEsseenKolmogorov/KolmogorovRateAtomic.lean",
+          "bytes": 2559,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltEsseenKolmogorov/PsiEqCharFun.lean",
+          "bytes": 1236,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/QCltEsseenMarkov.lean",
@@ -89001,8 +90211,43 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv.lean",
-          "bytes": 13088,
-          "size": "12.8 KB"
+          "bytes": 3767,
+          "size": "3.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv/AnalyticOnNhdCLiTwoExt.lean",
+          "bytes": 1090,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv/DifferentiableOnCLiTwoExt.lean",
+          "bytes": 918,
+          "size": "918 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv/ExistsUniformLowerBound.lean",
+          "bytes": 2925,
+          "size": "2.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv/HasDerivAtCLiTwoExt.lean",
+          "bytes": 4175,
+          "size": "4.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv/HasDerivAtCLiTwoExtPrime.lean",
+          "bytes": 2484,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv/HasDerivAtIntegrand.lean",
+          "bytes": 1446,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv/IsOpenNotCut.lean",
+          "bytes": 1096,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmInversion.lean",
@@ -89181,8 +90426,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexRogersDilog.lean",
-          "bytes": 7042,
-          "size": "6.9 KB"
+          "bytes": 3318,
+          "size": "3.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexRogersDilog/ArgLePiDivTwoOfReNonneg.lean",
@@ -89200,9 +90445,24 @@
           "size": "690 B"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexRogersDilog/BranchEqOfWindow.lean",
+          "bytes": 1226,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexRogersDilog/BranchIm.lean",
+          "bytes": 593,
+          "size": "593 B"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexRogersDilog/CRogersLAddInv.lean",
           "bytes": 1790,
           "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexRogersDilog/CRogersLAddInvOfImNeg.lean",
+          "bytes": 977,
+          "size": "977 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexRogersDilog/ClogCubeMul.lean",
@@ -89243,6 +90503,16 @@
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexRogersDilog/ClogPentagonExpansions.lean",
           "bytes": 1637,
           "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexRogersDilog/EqIntMulTwoPiIOfExpEqOne.lean",
+          "bytes": 1455,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexRogersDilog/ExpBranchEqOne.lean",
+          "bytes": 985,
+          "size": "985 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexRogersDilog/HasDerivAtCRogersL.lean",
@@ -89556,8 +90826,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/FiveTwoComplexPentagon/HasDerivAtArgFour.lean",
-          "bytes": 1171,
-          "size": "1.1 KB"
+          "bytes": 1180,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/FiveTwoComplexPentagon/HasDerivAtArgThree.lean",
@@ -89931,8 +91201,38 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/HadamardAssembly.lean",
-          "bytes": 14205,
-          "size": "13.9 KB"
+          "bytes": 2404,
+          "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/HadamardAssembly/ExistsPolynomialOfEqExpMulCanonicalProduct.lean",
+          "bytes": 2901,
+          "size": "2.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/HadamardAssembly/ExistsSeparatedRadius.lean",
+          "bytes": 2504,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/HadamardAssembly/ExpNegLeNormCanonicalProduct.lean",
+          "bytes": 2834,
+          "size": "2.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/HadamardAssembly/HadamardFactorizationUnconditionalStatement.lean",
+          "bytes": 2999,
+          "size": "2.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/HadamardAssembly/NormExpLeOfEqExpMulCanonicalProduct.lean",
+          "bytes": 5035,
+          "size": "4.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/HadamardAssembly/SeparatedOfNormEq.lean",
+          "bytes": 1257,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/HadamardMinimumModulus.lean",
@@ -90011,8 +91311,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/HadamardQuotient.lean",
-          "bytes": 27870,
-          "size": "27.2 KB"
+          "bytes": 27955,
+          "size": "27.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/LiTwoNegOne.lean",
@@ -90571,8 +91871,33 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/RpowSqrtHelpers.lean",
-          "bytes": 3581,
-          "size": "3.5 KB"
+          "bytes": 1710,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/RpowSqrtHelpers/RealLtSqrtOfSqLt.lean",
+          "bytes": 921,
+          "size": "921 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/RpowSqrtHelpers/RealRpowHalfEqSqrt.lean",
+          "bytes": 1498,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/RpowSqrtHelpers/RealRpowNegHalfEq.lean",
+          "bytes": 753,
+          "size": "753 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/RpowSqrtHelpers/RealSqrtLtOfLtSq.lean",
+          "bytes": 864,
+          "size": "864 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/RpowSqrtHelpers/SqrtAddInvGeTwo.lean",
+          "bytes": 825,
+          "size": "825 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/SqueezeModulus.lean",
@@ -122916,7 +124241,7 @@
         },
         {
           "path": "quantum-observable-universe/notation/definition-index.md",
-          "bytes": 431729,
+          "bytes": 431766,
           "size": "421.6 KB"
         },
         {
