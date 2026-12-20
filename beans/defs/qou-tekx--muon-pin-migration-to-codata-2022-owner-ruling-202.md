@@ -2,13 +2,13 @@
 # qou-tekx
 $schema: bean/1.0.0
 title: Muon pin migration to CODATA 2022 (owner ruling 2026-08-30) — staging, not a sweep
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T10:45:49Z
-updated_at: 2026-12-15T11:57:48Z
+updated_at: 2026-12-20T11:38:48Z
 parent: qou-2002
 ---
 
@@ -667,3 +667,10 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
 Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T2-anchors-literals (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).
+
+## 2026-12-20 — COMPLETED: measured done on main d50adb012f (accuracy lane, https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+- The anchor-defining witness `computations/q-pinning-50-digit.witness.json` holds C (1.10997859564273904668…), CODATA 2022.
+- `computations/audits/muon_pin_A_residual_surface_audit.py`, re-run: 4851 witnesses scanned, 18 carry the A literal, 1 computed at A, and that one is `_deprecated/hadron-knot-table.witness.json`. **Zero live witnesses are computed at A.** The 17 others quote A in labelled comparison fields.
+- `computations/audits/muon_pin_three_values_probe.py`, re-run: B (CODATA 2018) is no longer found in the probe witnesses it tracks; A-pin and live derivation agree.
+- Both probes now FAIL on re-run because the defect they measured is gone (they assert "exactly one live A witness" and "B located"). Their committed witnesses are left as the historical record; no gate re-runs them. Re-run them only after rewriting their assertions to the finished state.
+- The remaining per-witness stale-q₀ cases (term5, h4, build-six-term, delta-n2, top-level alpha-k) are tracked on qou-q0dr, not here.
