@@ -3,8 +3,8 @@ import QOU.BraidsAndKnots.GBSpectralSequenceE1
 /-!
 # `QOU.BraidKnot.FirstPage` — `d ∘ d = 0` for the coordinate Hochschild complex, and `E₁ = H(E₀)` for the length spectral sequence of `H_{n+1}(R, q)` without hypotheses
 
-LaTeX label: `rem:gb-spectral-sequence-first-page` (interpreting `prop:gb-spectral-sequence`;
-bean `qou-6ks0`). `GBSpectralSequenceE1` proves `E₁ ≅ H(E₀)` for the length filtration of the
+LaTeX label: `prop:gb-spectral-sequence`, part (2)
+(bean `qou-6ks0`). `GBSpectralSequenceE1` proves `E₁ ≅ H(E₀)` for the length filtration of the
 Hochschild complex in coordinates (`coordDiff`), except that the inclusion
 `B₀^p + Z₀^{p+1} ⊆ Z₁^p` (`inE1Denom_zr`), which makes the first page a quotient, takes
 `d ∘ d = 0` as a hypothesis. This file proves `d ∘ d = 0` for every associative table of
@@ -44,6 +44,9 @@ hypothesis.
   `PermLength.perm_hecke_e1_eq_hh_nilCoxeter_full` — **for every `n`, `E₁^{p,k}` of the length
   spectral sequence of `H_{n+1}(R, q)` is `HH^k(NC_{n+1})_p`**, as a bijection whose
   well-definedness is now proved.
+* `gb_spectral_sequence_length` — the block's `lean.ref`: part (1) of the proposition
+  (`gb_spectral_sequence_filtration`) and part (2) (`perm_hecke_e1_eq_hh_nilCoxeter_full`) in one
+  statement.
 
 Ring-first: generic `CommRing R`, no field, no fraction, no matrix, no module API, no
 `classical`; case splits are on natural-number and integer comparisons and on decidable
@@ -628,5 +631,53 @@ theorem perm_hecke_e1_eq_hh_nilCoxeter_full (n : ℕ) (h : R) (p : ℤ) :
 end PermLength
 
 end FirstPage
+
+/-! ## The proposition, both parts -/
+
+universe u v w
+
+open LengthFiltration FirstPage FirstPage.PermLength in
+/-- **`prop:gb-spectral-sequence`, both parts.** Part (1), for any ring `A`
+(`gb_spectral_sequence_filtration`): a filtration generated in degree one is multiplicative;
+the Hochschild coboundary preserves the cochain filtration of a multiplicatively filtered ring;
+an elementary cochain of the Coxeter length filtration has weight in `[-N, kN]`; and the page
+differentials out of cochain degree `k` vanish for `r > (k + 2) N`. Part (2), for every `n`
+(`perm_hecke_e1_eq_hh_nilCoxeter_full`): the first page
+`E₁^{p,k} = Z₁^{p,k} / (B₀^{p,k} + Z₀^{p+1,k})` of the length spectral sequence of
+`H_{n+1}(R, q)` (`h = q − q⁻¹`) is in bijection, through the weight-`p` projection, with the
+weight-`p` Hochschild cohomology `HH^k(NC_{n+1})_p` of the nil-Coxeter algebra. -/
+theorem gb_spectral_sequence_length (A : Type v) [Ring A] (R : Type w) [CommRing R] :
+    ((∀ (L : ℕ → AddSubgroup A) (G : Set A),
+        (∀ b (x y : A), x ∈ L 0 → y ∈ L b → x * y ∈ L b) →
+        (∀ a, L (a + 1) ≤ AddSubgroup.closure {z | ∃ g ∈ G, ∃ x ∈ L a, z = g * x}) →
+        (∀ b (g y : A), g ∈ G → y ∈ L b → g * y ∈ L (b + 1)) →
+        IsMulFiltered L) ∧
+    (∀ (L : ℤ → AddSubgroup A), IsMulFiltered L →
+        ∀ (k : ℕ) (p : ℤ) (f : (Fin k → A) → A),
+          InFiltration L p f → InFiltration L p (hochschildDiff f)) ∧
+    (∀ (N k : ℕ) (inLen : Fin k → ℕ) (outLen : ℕ),
+        (∀ i, inLen i ≤ N) → outLen ≤ N →
+        -(N : ℤ) ≤ (∑ i, (inLen i : ℤ)) - (outLen : ℤ) ∧
+          (∑ i, (inLen i : ℤ)) - (outLen : ℤ) ≤ (k : ℤ) * (N : ℤ)) ∧
+    (∀ (S : FilteredSpectralPageSystem.{u}) (N : ℕ),
+        S.HasBoundedFiltrationWindow (fun _ => -(N : ℤ)) (fun k => max 0 k * (N : ℤ)) →
+        ∀ (c : SSBidegreeIndex), 0 ≤ c.totDeg → (c.totDeg + 2) * (N : ℤ) < (c.r : ℤ) →
+          ∀ x : S.cell c, S.diff c x = 0)) ∧
+    (∀ (n : ℕ) (h : R) (p : ℤ),
+      let ℓ := (permLengthData n).zlen
+      let c := permHeckeC n h
+      let nc : Equiv.Perm (Fin (n + 1)) → Equiv.Perm (Fin (n + 1)) → Equiv.Perm (Fin (n + 1)) → R :=
+        nilCoxeterTable (permLengthData n)
+      (∀ k x, E1Denom ℓ c p k x → Z1 ℓ c p (k + 1) x) ∧
+      (∀ k x, Z1 ℓ c p k x → IsHomog ℓ p (proj ℓ p x) ∧ coordDiff nc (proj ℓ p x) = 0) ∧
+      (∀ k (g : (Fin k → Equiv.Perm (Fin (n + 1))) → Equiv.Perm (Fin (n + 1)) → R),
+        IsHomog ℓ p g → coordDiff nc g = 0 → ∃ x, Z1 ℓ c p k x ∧ proj ℓ p x = g) ∧
+      (∀ k x, Z1 ℓ c p (k + 1) x →
+        ((∃ g, proj ℓ p x = coordDiff nc g) ↔ E1Denom ℓ c p k x)) ∧
+      (∀ x, Z1 ℓ c p 0 x →
+        (proj ℓ p x = 0 ↔
+          Zr (fun k => coordDiffHom c k) (fun p k => inFSub ℓ p k) 0 (p + 1) 0 x))) :=
+  ⟨gb_spectral_sequence_filtration.{u, v} A,
+   fun n h p => perm_hecke_e1_eq_hh_nilCoxeter_full n h p⟩
 
 end QOU.BraidKnot

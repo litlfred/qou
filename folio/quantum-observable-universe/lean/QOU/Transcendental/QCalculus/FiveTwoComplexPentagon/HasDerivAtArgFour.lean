@@ -2,6 +2,7 @@ import QOU.Core.FiveTwoSaddleCubic
 import QOU.Nuclear.FiveTwoSaddleRoots
 import QOU.Transcendental.QCalculus.ComplexRogersDilog.BranchIm
 import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule
+import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.ReVRealRootEqRogers
 import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm.ExtendedSum
 
 /-!
