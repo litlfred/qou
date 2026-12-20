@@ -4520,6 +4520,16 @@ import QOU.Transcendental.Nuclear.DEigenphaseLeCoshLogTwoMul
 import QOU.Transcendental.Nuclear.DEigenphaseRealFactorLeOne
 import QOU.Transcendental.Nuclear.DEigenphaseRealOfDiscNonpos
 import QOU.Transcendental.Nuclear.DLadderRadiusAlgebraicity
+import QOU.Transcendental.Nuclear.DLadderRadiusAlgebraicity.DerivUtildeEqZeroIff
+import QOU.Transcendental.Nuclear.DLadderRadiusAlgebraicity.UtildeAtFold
+import QOU.Transcendental.Nuclear.DLadderRadiusAlgebraicity.OneLtCbrtTwo
+import QOU.Transcendental.Nuclear.DLadderRadiusAlgebraicity.CbrtTwoCube
+import QOU.Transcendental.Nuclear.DLadderRadiusAlgebraicity.CbrtTwoSq
+import QOU.Transcendental.Nuclear.DLadderRadiusAlgebraicity.UtildeAtCbrtTwo
+import QOU.Transcendental.Nuclear.DLadderRadiusAlgebraicity.UtildeSq
+import QOU.Transcendental.Nuclear.DLadderRadiusAlgebraicity.QyUtildeSqEqZero
+import QOU.Transcendental.Nuclear.DLadderRadiusAlgebraicity.UtildeBracket
+import QOU.Transcendental.Nuclear.DLadderRadiusAlgebraicity.ExistsRealRootQyOfUtildeSq
 import QOU.Transcendental.Nuclear.DeltaCouplingSubstrateForm
 import QOU.Transcendental.Nuclear.DeltaLambdaBindingAssemblyReal
 import QOU.Transcendental.Nuclear.DeuteronBondDropReal
