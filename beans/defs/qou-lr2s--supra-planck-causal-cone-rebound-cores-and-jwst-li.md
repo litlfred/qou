@@ -2,7 +2,7 @@
 # qou-lr2s
 $schema: bean/1.0.0
 title: 'Supra-Planck causal-cone rebound cores and JWST Little Red Dots open-problem section (folio/speculative-open-problems/)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 parent: qou-spz0
@@ -30,3 +30,6 @@ Category: math: gist formalisation. Verdict: open; math, goes on theme card G. C
 ## 2026-12-19 — bean hygiene (qou-w3yy)
 
 Front matter carried a redundant `id: qou-lr2s` beside its `# qou-lr2s` line; removed the duplicate key (no other change).
+
+## Progress 2026-12-20 (thread "Explore q phase transitions for BAO and little red dots")
+- Step 2 (differential-q redshift lever) already exists in `GabrielsHornDifferentialRedshift.lean`; nothing to add. LRD throat (u ≤ 1e-3) crosses no q-ILP edge (audit `docs/audits/2026-12-15-baryon-pressure-ladder.md` §3, PR #15012).

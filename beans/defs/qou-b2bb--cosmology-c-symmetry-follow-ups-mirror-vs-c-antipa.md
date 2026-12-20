@@ -2,7 +2,7 @@
 # qou-b2bb
 $schema: bean/1.0.0
 title: 'Cosmology / C-symmetry follow-ups: mirror vs C antiparticle; Vol(mirror) lemma for bare_mass_invariance; density bar-parity; C-equivariance of gamma-gamma production'
-status: todo
+status: in-progress
 type: task
 tags:
     - reorg-2026-10-04
@@ -24,3 +24,6 @@ Untouched on main. Of the four follow-ups, the Vol(mirror) lemma is pure mathema
 ## 2026-11-21 — superseded-premise check (owner instruction 2026-11-21, physics-scope sibling)
 
 Superseded-basis risk: 'C-equivariance of gamma-gamma production' was extracted 2026-10-04, before the current photon ruling. Any work must use γ = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹ and no virtual photons; do not reuse earlier γγ interface letters.
+
+## Progress 2026-12-20 (thread "Explore q phase transitions for BAO and little red dots")
+- Vol(mirror) lemma written: `QOU/Transcendental/MassTheory/MirrorVolumeInvariance.lean`, `mirror_volume_eq : Σ D((z̄_k)⁻¹) = Σ D(z_k)` from `blochD_inv` + `blochD_conj`. Compiles under lean-direct; axioms propext/Classical.choice/Quot.sound only; strangler diff clean. Branch `claude/mirror-volume-2026-12-20`; math PR waits on an owner card.
