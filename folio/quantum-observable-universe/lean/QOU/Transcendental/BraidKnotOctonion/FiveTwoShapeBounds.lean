@@ -45,7 +45,7 @@
 
   -- Ref: [neumann2004] Prop 2.5 (the 5₂ root data)
 -/
-import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant
+import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant.EdgeTwo
 import QOU.Core.FiveTwoShapeRoot
 
 namespace QOU.Knot.FiveTwoShapeBounds

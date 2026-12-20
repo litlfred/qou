@@ -3226,9 +3226,6 @@
   "lean/QOU/Transcendental/BraidKnotOctonion/BraidClosureUnknotReal.lean": {
    "type": 7
   },
-  "lean/QOU/Transcendental/BraidKnotOctonion/FiveTwoVolumeConstant.lean": {
-   "type": 5
-  },
   "lean/QOU/Transcendental/BraidKnotOctonion/LinkingInvariant.lean": {
    "type": 2
   },

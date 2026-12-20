@@ -1,4 +1,4 @@
-import QOU.Transcendental.Observations.QCltEsseenSharpKernel
+import QOU.Transcendental.Observations.QCltEsseenSharpKernel.IntegralIocKernGe
 import QOU.Transcendental.Observations.QCltEsseenSharpFourier
 import QOU.Transcendental.Observations.QCltEsseenSmoothing
 import QOU.Transcendental.Observations.QCltEsseenCharFun

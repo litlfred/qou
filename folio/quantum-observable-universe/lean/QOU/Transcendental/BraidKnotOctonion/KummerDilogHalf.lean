@@ -93,7 +93,7 @@ Archimedean step: T1 `kummer_unit_circle` (T1: analyticity in a continuous varia
 -/
 import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle
 import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
-import QOU.Transcendental.QCalculus.ComplexDilogarithmInversion
+import QOU.Transcendental.QCalculus.ComplexDilogarithmInversion.ContinuousAtReCLiTwoExt
 import QOU.Transcendental.BraidKnotOctonion.Clausen
 
 namespace QOU.Knot.Kummer

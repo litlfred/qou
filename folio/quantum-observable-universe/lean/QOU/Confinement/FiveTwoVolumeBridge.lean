@@ -71,7 +71,7 @@
   -- Ref: [neumann-zagier1985] §2
 -/
 import QOU.Transcendental.BraidKnotOctonion.ManifoldVolumeBridge
-import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant
+import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant.EdgeTwo
 import QOU.Confinement.FigureEightVolumeBridge
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeChord
 
