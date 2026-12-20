@@ -102,3 +102,5 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-20 pass 13 claimed
 Claimed by thread "Plan the paper's illustrations" (prose lane), branch claude/rt3-pass13-2026-12-20. Draw: `roundtrip-blind-sample.py 40 --offset 230`, first 20 not in passes 1-12. Previous runner quiet since 2026-12-19T18:55Z.
+
+- 2026-12-20 pass 13 done: 20 blocks (offset 230), cumulative 267/849. Lean G14 A2 T1 W3. Doc docs/audits/2026-12-20-roundtrip-blind-audit-pass13.md, PR #16088 (issue #16087). Verified: P19 d=−[2] vs e²=[2]e; P13 "rank n²" should be n⁴, Lean covers only integer inequalities; P01 tabulated B in statement. Bean stays open for pass 14+.
