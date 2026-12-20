@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tuba-wenzl1999-b3-representations",
+  "type": "article",
+  "title": "Representations of the braid group $B_3$ and of $SL(2,\\mathbb{Z})$",
+  "author": [
+    {
+      "family": "Tuba",
+      "given": "Imre"
+    },
+    {
+      "family": "Wenzl",
+      "given": "Hans"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "number": "arXiv:math/9912013",
+  "URL": "https://arxiv.org/abs/math/9912013",
+  "note": "ACCESS: arXiv open page; arXiv licence assumed-1991-2003 (not an open licence), read from the arXiv abstract page 2026-12-18. Full text not read; not placed in library/ or redistributed (light ingest, owner 2026-12-04). Verified 2026-12-18 from https://arxiv.org/abs/math/9912013 (curl) and the arXiv API: title, authors, year, arXiv number; no journal reference or DOI shown there. UNVERIFIED: journal venue, volume, pages and DOI. Depth: abstract only (v1). Verdict: classifies simple representations of B_3 of dimension at most 5 over an algebraically closed field: determined by the eigenvalues of a generator (d = 2, 3) plus a root of det rho(sigma_1) (d = 4, 5), existing off explicit polynomials Q_ij. Determinant and eigenvalue data for the B_3 Garside amphichirality block. Not used by QOU; nothing wired."
+}

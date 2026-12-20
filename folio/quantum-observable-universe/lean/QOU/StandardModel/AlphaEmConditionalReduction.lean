@@ -22,6 +22,7 @@ import QOU.StandardModel.ElectroweakConditionalDischarge
 import QOU.Transcendental.MassTheory.AlphaEmFormCConditionalContent
 import QOU.Transcendental.MassTheory.EmPerLoopMeasureConditionalReal
 import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit
+import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit.PartialProductLogEqMseries
 
 /-!
 # Conditional-to-Proved Reduction for Electromagnetic `α_EM` & Rydberg `R_∞` (`qou-vhm1`)
