@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T13:38:44.808682+00:00",
-  "commitSha": "99a2875f6f817003f460d881257feb3645c790cc",
+  "computedAt": "2026-12-20T13:51:40.155022+00:00",
+  "commitSha": "4d71c05c2bb23898ccbea743a8617007b26c846f",
   "assertions": [
     {
       "name": "group_closures_are_the_ladder",
@@ -14,18 +14,16 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1586,
+  "durationMs": 25102,
   "computation": "magic-polygon",
   "scriptFile": "magic_polygon_probe.py",
-  "scriptHash": "71b8b6fc89b9",
-  "scriptCommitSha": "1c3bfac94ec79b0850491d741159d0003cae437b",
+  "scriptHash": "cfeaafb506eb",
+  "scriptCommitSha": "0a7f843c42171130f66aebbe8bcb051e83f1d284",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
@@ -63,6 +61,7 @@
       "n_breakpoints": 1123,
       "n_tests": 2247,
       "satisfying_t": [],
+      "satisfying_runs": [],
       "best": {
         "hits": 5,
         "t": "1/59",
@@ -77,6 +76,166 @@
         ]
       },
       "t_max": "1/2"
+    },
+    "ray_gap_scans": {
+      "centroid_C_eq_4D_mu_half": {
+        "ratio_C_over_D": "4",
+        "runs": [
+          [
+            "233/9048",
+            "229/8740"
+          ]
+        ],
+        "best": {
+          "hits": 7,
+          "t": "1/39",
+          "top7": [
+            2,
+            8,
+            20,
+            28,
+            50,
+            82,
+            126
+          ]
+        },
+        "n_breakpoints": 872,
+        "comparison_t": "68736614219613004744793184756730549921561951171/2500000000000000000000000000000000000000000000000",
+        "comparison_t_decimal": "0.027494645688",
+        "comparison_passes": false,
+        "comparison_top7": [
+          2,
+          8,
+          20,
+          28,
+          50,
+          82,
+          164
+        ]
+      },
+      "centroid_C_eq_2D": {
+        "ratio_C_over_D": "2",
+        "runs": [],
+        "best": {
+          "hits": 5,
+          "t": "1/51",
+          "top7": [
+            2,
+            8,
+            20,
+            40,
+            70,
+            82,
+            126
+          ]
+        },
+        "n_breakpoints": 827
+      },
+      "centroid_MHO_ray_35_over_6": {
+        "ratio_C_over_D": "35/6",
+        "runs": [
+          [
+            "10005/463426",
+            "8715/351626"
+          ]
+        ],
+        "best": {
+          "hits": 7,
+          "t": "3/139",
+          "top7": [
+            2,
+            8,
+            20,
+            28,
+            50,
+            82,
+            126
+          ]
+        },
+        "n_breakpoints": 8235,
+        "comparison_t": "3/125",
+        "comparison_t_decimal": "0.024000000000",
+        "comparison_passes": true,
+        "comparison_top7": [
+          2,
+          8,
+          20,
+          28,
+          50,
+          82,
+          126
+        ]
+      }
+    },
+    "exploratory_post_hoc_mu_half_candidates": {
+      "note": "not preregistered; chosen after the window was seen; look-elsewhere applies",
+      "results": {
+        "q0-1": {
+          "s": "0.10997858275138080759",
+          "passes": false,
+          "top7": [
+            2,
+            8,
+            20,
+            28,
+            50,
+            82,
+            164
+          ]
+        },
+        "1-1/q0": {
+          "s": "0.099081716044258507839",
+          "passes": false,
+          "top7": [
+            2,
+            8,
+            20,
+            40,
+            50,
+            82,
+            126
+          ]
+        },
+        "ln q0": {
+          "s": "0.10434072031951951232",
+          "passes": true,
+          "top7": [
+            2,
+            8,
+            20,
+            28,
+            50,
+            82,
+            126
+          ]
+        },
+        "(q0-1/q0)/2": {
+          "s": "0.10453014939781965772",
+          "passes": true,
+          "top7": [
+            2,
+            8,
+            20,
+            28,
+            50,
+            82,
+            126
+          ]
+        },
+        "q0^(1/2)-q0^(-1/2)": {
+          "s": "0.10438805825918163783",
+          "passes": true,
+          "top7": [
+            2,
+            8,
+            20,
+            28,
+            50,
+            82,
+            126
+          ]
+        }
+      }
     },
     "regions": {
       "plain": {

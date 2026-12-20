@@ -233,6 +233,16 @@ def ribbon_gap_scan(conv="plain", ratio=F(2)):
             tests.append(b)
         prev = b
     good = [t for t in tests if gap_test(t, conv, ratio)[0]]
+    # Contiguous runs of passing tests -> intervals [first, last] between failing neighbours.
+    intervals, run = [], None
+    for t in tests:
+        if gap_test(t, conv, ratio)[0]:
+            run = [t, t] if run is None else [run[0], t]
+        elif run is not None:
+            intervals.append(run)
+            run = None
+    if run is not None:
+        intervals.append(run)
     best = {}
     for t in tests:
         ok, top = gap_test(t, conv, ratio)
@@ -240,6 +250,7 @@ def ribbon_gap_scan(conv="plain", ratio=F(2)):
         if hits > best.get("hits", -1):
             best = {"hits": hits, "t": str(t), "top7": top}
     return {"n_breakpoints": len(pts), "n_tests": len(tests), "satisfying_t": [str(t) for t in good],
+            "satisfying_runs": [[str(a), str(b)] for a, b in intervals],
             "best": best, "t_max": str(TMAX)}
 
 
@@ -302,6 +313,43 @@ def main():
     print("ribbon gap scan:", scan["n_breakpoints"], "breakpoints;", "satisfying:",
           scan["satisfying_t"][:10], "best:", scan["best"])
     wb.add_data("ribbon_line_gap_scan", scan)
+    sys.path.insert(0, str(_root / "computations" / "substrate"))
+    from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+    q0 = F(Q_50_DIGIT_STR)
+    rays = {}
+    for label, r, tcmp in (("centroid_C_eq_4D_mu_half", F(4), (q0 - 1) / 4),
+                           ("centroid_C_eq_2D", F(2), None),
+                           ("centroid_MHO_ray_35_over_6", F(35, 6), F(24, 1000))):
+        sc = ribbon_gap_scan("centroid", r)
+        rec = {"ratio_C_over_D": str(r), "runs": sc["satisfying_runs"], "best": sc["best"],
+               "n_breakpoints": sc["n_breakpoints"]}
+        if tcmp is not None:
+            ok, top = gap_test(tcmp, "centroid", r)
+            rec["comparison_t"] = str(tcmp)
+            rec["comparison_t_decimal"] = f"{float(tcmp):.12f}"
+            rec["comparison_passes"] = ok
+            rec["comparison_top7"] = top
+        rays[label] = rec
+        print("ray", label, "runs:", [[f"{float(a):.6f}", f"{float(b):.6f}"] for a, b in
+              [(F(x), F(y)) for x, y in sc["satisfying_runs"]]], "best:", sc["best"],
+              "cmp:", rec.get("comparison_passes"), rec.get("comparison_top7"))
+    wb.add_data("ray_gap_scans", rays)
+    # EXPLORATORY, NOT PREREGISTERED: chosen after seeing the mu = 1/2 window, so subject to
+    # look-elsewhere. Spin-orbit strength s with C = -s, D = -s/4 (centroid), s from q0.
+    import mpmath as _mp
+    from _precision import set_compute_dps  # noqa: E402
+    set_compute_dps()
+    qm = _mp.mpf(Q_50_DIGIT_STR)
+    post = {}
+    for label, v in (("q0-1", qm - 1), ("1-1/q0", 1 - 1 / qm), ("ln q0", _mp.log(qm)),
+                     ("(q0-1/q0)/2", (qm - 1 / qm) / 2), ("q0^(1/2)-q0^(-1/2)", _mp.sqrt(qm) - 1 / _mp.sqrt(qm))):
+        t = F(_mp.nstr(v / 4, 55))
+        ok, top = gap_test(t, "centroid", F(4))
+        post[label] = {"s": _mp.nstr(v, 20), "passes": ok, "top7": top}
+        print("post-hoc", label, _mp.nstr(v, 12), ok, top)
+    wb.add_data("exploratory_post_hoc_mu_half_candidates", {
+        "note": "not preregistered; chosen after the window was seen; look-elsewhere applies",
+        "results": post})
     wb.add_data("regions", results)
 
     wb.add_assertion("group_closures_are_the_ladder",

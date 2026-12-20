@@ -69,6 +69,40 @@ Outcomes against the preregistered predictions, unedited:
   7, at t = 1/59: closures 2, 8, 20, 40, 70, 82, 126. This confirms the 2026-12-04 numeric
   scan.
 
+### Ray scans (Addendum 2, centroid convention)
+
+The same exact breakpoint scan, run along rays C = rD:
+
+| ray | t giving 7 of 7 | comparison |
+|---|---|---|
+| C = 4D (Nilsson μ = ½) | one run, t ∈ [233/9048, 229/8740] ≈ [0.025752, 0.026201] | corpus point t = (q₀−1)/4 = 0.027495 fails: 2, 8, 20, 28, 50, 82, 164 |
+| C = 2D | none (best 5 of 7) | |
+| C = (35/6)D (MHO ²⁰⁸Pb ray, comparison only) | t ∈ [0.021589, 0.024785] | MHO point t = 0.024 passes |
+
+- **P7 holds.** There is a 7-of-7 window on the μ = ½ ray, and the corpus point C = −(q₀−1)
+  lies outside it. This confirms the numeric 6 of 7 from 2026-12-06 exactly.
+- **P8 holds.** No t on the centroid ribbon ray works.
+- **P9 holds.** The MHO ray has a window, and the MHO point is inside it.
+
+### Exploratory, not preregistered: which strength falls in the μ = ½ window
+
+These candidates were chosen after the window was seen, so look-elsewhere applies. This
+is a lead, not evidence. Write s for the spin-orbit strength, with C = −s and D = −s/4.
+The window is s ∈ [0.10301, 0.10480].
+
+| s | value | 7 of 7? |
+|---|---|---|
+| q₀ − 1 | 0.109979 | no (164 in place of 126) |
+| 1 − 1/q₀ | 0.099082 | no (40 in place of 28) |
+| ln q₀ | 0.104341 | yes |
+| (q₀ − q₀⁻¹)/2 | 0.104530 | yes |
+| q₀^½ − q₀^−½ | 0.104388 | yes |
+
+The three that pass are odd under q ↔ 1/q, and agree with ln q₀ up to O(ln³ q₀). The two
+that fail are not odd, and differ from ln q₀ at O(ln² q₀). So the window cannot tell apart
+any strength that is bar-odd to second order. μ = ½ itself (D = C/4) is still a named
+choice, not derived.
+
 ## What this means for the conjecture
 
 1. **Ordering is cheap, gaps are not.** The ladder as an ordering holds arbitrarily close to

@@ -43,5 +43,13 @@
    active: ('N6i13/2', 'N6i11/2', '-13/2', '0', '0')
    active: ('N6i13/2', 'N6g9/2', '-1', '-22', '0')
 ribbon gap scan: 1123 breakpoints; satisfying: [] best: {'hits': 5, 't': '1/59', 'top7': [2, 8, 20, 40, 70, 82, 126]}
+ray centroid_C_eq_4D_mu_half runs: [['0.025752', '0.026201']] best: {'hits': 7, 't': '1/39', 'top7': [2, 8, 20, 28, 50, 82, 126]} cmp: False [2, 8, 20, 28, 50, 82, 164]
+ray centroid_C_eq_2D runs: [] best: {'hits': 5, 't': '1/51', 'top7': [2, 8, 20, 40, 70, 82, 126]} cmp: None None
+ray centroid_MHO_ray_35_over_6 runs: [['0.021589', '0.024785']] best: {'hits': 7, 't': '3/139', 'top7': [2, 8, 20, 28, 50, 82, 126]} cmp: True [2, 8, 20, 28, 50, 82, 126]
+post-hoc q0-1 0.109978582751 False [2, 8, 20, 28, 50, 82, 164]
+post-hoc 1-1/q0 0.0990817160443 False [2, 8, 20, 40, 50, 82, 126]
+post-hoc ln q0 0.10434072032 True [2, 8, 20, 28, 50, 82, 126]
+post-hoc (q0-1/q0)/2 0.104530149398 True [2, 8, 20, 28, 50, 82, 126]
+post-hoc q0^(1/2)-q0^(-1/2) 0.104388058259 True [2, 8, 20, 28, 50, 82, 126]
 predictions: {'P1': True, 'P2': True, 'P3': False, 'P4': ['-1/11', '19/27'], 'P5': {'plain': '0', 'centroid': '0'}}
 ✓ Witness: magic-polygon.witness.json  (1 assertions, all passed)
