@@ -20,7 +20,7 @@
     "nuclear-binding",
     "edge-share"
   ],
-  "leanRef": "qou:QOU.Nuclear.ProjectorBondShare.projector_share_port_bound",
+  "leanRef": "qou:QOU.Nuclear.ProjectorBondShare.projector_share_port_bound_package",
   "text": "projector-share-port-bound.md",
   "provenance": "authored"
 }
