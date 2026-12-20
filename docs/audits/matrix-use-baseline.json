@@ -2159,6 +2159,9 @@
   "lean/QOU/MassTheory/FlipSymmetryAtOneBridge.lean": {
    "type": 10
   },
+  "lean/QOU/MassTheory/FlipSymmetryGenInverse.lean": {
+   "type": 5
+  },
   "lean/QOU/MassTheory/FormCTwoLoopChannelShare.lean": {
    "type": 4
   },
@@ -2320,6 +2323,9 @@
   },
   "lean/QOU/MassTheory/NormalisedLagrangian.lean": {
    "type": 20
+  },
+  "lean/QOU/MassTheory/NucleonAetherLink.lean": {
+   "type": 1
   },
   "lean/QOU/MassTheory/NucleonDiracVanishesAtOne.lean": {
    "type": 14,
@@ -2603,6 +2609,9 @@
   },
   "lean/QOU/Nuclear/MarkovLensBernoulliTwist.lean": {
    "type": 5
+  },
+  "lean/QOU/Nuclear/NPBoundElectronMarkovRatios.lean": {
+   "type": 1
   },
   "lean/QOU/Nuclear/NPSplittingSignOrientation.lean": {
    "type": 14,
