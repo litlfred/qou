@@ -632,6 +632,7 @@
   },
   "q0AnchorReason": "measures the mu-p substrate tension: the probe solves both pins itself (q_proton from m_p/m_e, q_muon from m_mu/m_e) and reports each under its own key",
   "engine": "python",
-  "scriptHash": "1f4c159bdd9c",
-  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82"
+  "computedAt": "2026-12-20T11:57:15.492726+00:00",
+  "scriptHash": "720f31193a38",
+  "commitSha": "8febf18dd152d0dfff3ecde325a5113d8ccf962e"
 }
