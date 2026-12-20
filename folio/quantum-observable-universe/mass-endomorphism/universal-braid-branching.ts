@@ -20,6 +20,7 @@ export default proposition({
   // surreal-valuation notation, and a remark carries no premise.
   uses: ["prop:figure-eight-branching-rule"],
   cites: ["hoefsmit1974", "wenzl1988"],
+  tracking: ["qou-urho"],
   provedIn: {
     cite: "wenzl1988",
     locator:
