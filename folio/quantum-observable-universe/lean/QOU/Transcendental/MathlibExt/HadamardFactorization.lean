@@ -115,6 +115,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.Degree.Definitions
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate
+import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate.NormOneSubWeierstrassFactorLe
 
 namespace HadamardFactorization
 
