@@ -59,6 +59,7 @@ Audit: `docs/audits/2026-08-19-l41-was-already-proved-on-main.md`.
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import QOU.Transcendental.BraidKnotOctonion.Clausen
+import QOU.Transcendental.BraidKnotOctonion.Clausen.HasDerivAtCl2
 
 namespace QOU.Knot.FigureEightVolume
 
