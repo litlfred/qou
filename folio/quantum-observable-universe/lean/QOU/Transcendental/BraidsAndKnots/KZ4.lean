@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidsAndKnots.KZComplex
+import QOU.Transcendental.BraidsAndKnots.KZComplex.EqOnMulOfIsUnit
 import QOU.BraidsAndKnots.KZResidues
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Inv
