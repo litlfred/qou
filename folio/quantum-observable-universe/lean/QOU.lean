@@ -1504,6 +1504,7 @@ import QOU.EightfoldWay.LightQuarkSplitWeakIsospinAndBruhatPsl27
 import QOU.EightfoldWay.LinkingDoesNotFixCharge
 import QOU.EightfoldWay.MarkovTraceKeepsBothChannels
 import QOU.EightfoldWay.MesonCableAverageReadings
+import QOU.EightfoldWay.MesonCasimirJet
 import QOU.EightfoldWay.MesonEmEndpointNotQDim
 import QOU.EightfoldWay.MesonFusionReadingNotSelected
 import QOU.EightfoldWay.MesonGammaGammaRatioEquivalence
@@ -2685,6 +2686,7 @@ import QOU.PreTranscription.T2FundamentalCalculusClassicalLimit
 import QOU.PreTranscription.T2BimoduleMetricRatio
 import QOU.PreTranscription.T2NoBicovariantQLC
 import QOU.PreTranscription.T2N44CellGluingLayers
+import QOU.PreTranscription.T2N44SplitIndependence
 import QOU.PreTranscription.T2N12BarParitySpin
 import QOU.PreTranscription.T2ReebMassGap
 import QOU.PreTranscription.T2ReebUnitWeight
@@ -2749,6 +2751,7 @@ import QOU.StandardModel.BosonLadderWeinbergBarGradingAndPlancherelN12
 import QOU.StandardModel.BraidChiralityBlindToHyperchargeSign
 import QOU.StandardModel.BraidingNaturalitySimplicityN68AndEulerPositivityN20
 import QOU.StandardModel.CkmCyclicSelectionRuleTexture
+import QOU.StandardModel.CkmVacuumMirrorDeck
 import QOU.StandardModel.N68ChiralityTranscribedSimplicity
 import QOU.StandardModel.BringA4SeesawPMNS
 import QOU.StandardModel.BringConjugationOnGm
@@ -2907,6 +2910,7 @@ import QOU.StandardModel.QuarkBraidChargeObstruction
 import QOU.StandardModel.QuarkHyperchargeFromDeterminant
 import QOU.StandardModel.QuarkTopRowFromWeightSymmetry
 import QOU.StandardModel.QuarkWordMassDeterminant
+import QOU.StandardModel.CharmStrangeLabelCollapse
 import QOU.StandardModel.QuaternionicElectroweak
 import QOU.StandardModel.QuaternionicSpectralResolvents
 import QOU.StandardModel.RankFourReadingsDiffer
@@ -2971,6 +2975,7 @@ import QOU.StandardModel.WeinbergTable37cRgAndGoldstoneOrbit
 import QOU.StandardModel.WritheChargeLeavesNoHypercharge
 import QOU.StandardModel.WritheIndependenceCriterion
 import QOU.StandardModel.WritheLevelParity
+import QOU.StandardModel.YukawaCovariantVertexWords
 import QOU.StandardModel.markov_identification
 import QOU.StandardModel.su2_emergence_dagger_unitarity
 import QOU.StandardModel.su2_emergence_volume_determinant
