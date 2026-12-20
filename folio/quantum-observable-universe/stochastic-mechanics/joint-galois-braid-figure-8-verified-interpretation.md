@@ -1,7 +1,5 @@
-The verification works because the bar and braid actions touch disjoint structure. Braid acts on the cell $e_{(2,2)} \in Z(H_4(q))$, which is fixed by inner automorphisms. Bar acts on the coefficient ring $q$ and the shape parameter $\zeta_6 \in F^\times$. Disjoint actions commute trivially. This verifies the easiest case; the structurally non-trivial case is chiral pairs.
+The coefficient bar is semilinear. It changes the scalars by $q \mapsto q^{-1}$, so it cannot commute with a linear action whose matrices involve $q$. What it does is send each generator to its inverse. This is the form in which a bar involution and a group action fit together: bar transports the action of $w$ to the action of $\bar w$, as the Kazhdan–Lusztig bar involution $T_w \mapsto T_{w^{-1}}^{-1}$, $q \mapsto q^{-1}$ does on the whole Hecke algebra.
 
-**Verified**: $(\lambda, K) = ((2, 2), 4_1)$ — a self-conjugate cell. By extension, any self-conjugate cell with a polylog argument in $F^\times$ has commuting bar $\times$ braid action.
+The braid group also acts by conjugation, and it fixes the central idempotent $e_{(2,2)}$. Since $(2,2)$ is self-conjugate, the sign twist $\sigma_i \mapsto -\sigma_i^{-1}$ fixes $e_{(2,2)}$ as well. Those two facts concern the idempotent. The proposition is about the action on the cell itself.
 
-**Remaining (open)**: chiral-pair cases. For the trefoil case ($n = 3$), verification is possible by direct computation but technical.
-
-The joint-action conjecture is verified at the figure-8 row. The figure-8 row of the :refterm[bi-filtration]{#hq-bi-filtration} carries the full graded-Mikusiński structure as a theorem.
+The identity holds on every cell of $H_4(q)$ of dimension greater than one, not only the self-conjugate one. So self-conjugacy is not what makes bar compatible with the braid action. The figure-8 row of [the depth correspondence](#conj:b1-figure-8-row-theorem) is a separate question.

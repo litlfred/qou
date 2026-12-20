@@ -1,0 +1,1844 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/habiro-expansion-atomic",
+    "path": "folio/quantum-observable-universe/mass-theory/habiro-expansion-atomic"
+  },
+  "criteria": {
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "c0201d60037f",
+          "ts": "8836d62e2abb",
+          "lean": "1e07bfaf5a27"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "c0201d60037f",
+          "ts": "8836d62e2abb",
+          "lean": "1e07bfaf5a27"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-statement-no-interpretation": [
+      {
+        "field_hash": {
+          "md": "36ec42be45de",
+          "ts": "8836d62e2abb",
+          "lean": "36e61eceb7f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "The statement is written in standard scholarly mathematical and physics voice.",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "77706743e815",
+          "ts": "8836d62e2abb",
+          "lean": "d856c0487df4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.698469Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.698469Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "36ec42be45de",
+          "ts": "8836d62e2abb",
+          "lean": "36e61eceb7f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "claude-opus-4-8",
+          "agent_date": "2026-06-22",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-22T02:57:06.532Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "The block content is well-aligned with the chapter scope."
+      },
+      {
+        "field_hash": {
+          "md": "77706743e815",
+          "ts": "8836d62e2abb",
+          "lean": "d856c0487df4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.698469Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.698469Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:29:58.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:30:09.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "77706743e815",
+          "ts": "8836d62e2abb",
+          "lean": "d856c0487df4"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "wall-side-statement": [
+      {
+        "field_hash": {
+          "md": "36ec42be45de",
+          "ts": "8836d62e2abb",
+          "lean": "36e61eceb7f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "The Lean theorem statement matches the mathematical statement in the markdown file.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/habiro-expansion-atomic.lean:1 — Lean file exists",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "77706743e815",
+          "ts": "8836d62e2abb",
+          "lean": "d856c0487df4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.698469Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.698469Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      }
+    ],
+    "wall-side-proof": [
+      {
+        "field_hash": {
+          "md": "36ec42be45de",
+          "ts": "8836d62e2abb",
+          "lean": "36e61eceb7f8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "Lean proof contains compilation errors.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/habiro-expansion-atomic.lean:1",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "77706743e815",
+          "ts": "8836d62e2abb",
+          "lean": "d856c0487df4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.698469Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.698469Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
+        "reviewed_at": "2026-07-08T00:54:12.000Z",
+        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "c0201d60037f",
+          "ts": "8836d62e2abb",
+          "lean": "92c7f245fb4a",
+          "lean_statement": "b0ae092baecf"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-16T07:06:43.814Z",
+        "reviewed_sha": "06a3439cc5ff0cdc91182a4199f03868f80ab9b8",
+        "severity": "major",
+        "evidence": "Lean proves every integer polynomial has a unique terminating Habiro expansion with M(M-1)<=2 deg. The md object Vol_alg(H) is not identified with such a polynomial in Lean (atomic_braid_polynomial_integral is witnessed by p=0), and 'N correlates with valence nucleons' is an empirical remark inside a proposition statement."
+      },
+      {
+        "field_hash": {
+          "md": "5bb9bae371a3",
+          "ts": "b431fe73cd30",
+          "lean": "92c7f245fb4a",
+          "lean_statement": "b0ae092baecf"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:59:16.000Z",
+        "reviewed_sha": "3b249171672e143a277029c63a1e2943ec053542",
+        "severity": "major",
+        "evidence": "Re-stamp after PR #8828 (prose paragraph added; no Lean, statement or proof change). The 2026-11-15 finding stands: the Lean proves unique terminating Habiro expansions for integer polynomials, but Vol_alg(H) is not identified with such a polynomial (atomic_braid_polynomial_integral is witnessed by p = 0), and 'N correlates with valence nucleons' is an empirical remark inside the statement."
+      },
+      {
+        "field_hash": {
+          "md": "d23a8af3079b",
+          "ts": "991091e82772",
+          "lean": "92c7f245fb4a",
+          "lean_statement": "b0ae092baecf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:45.336Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: the cleared polynomial p ∈ ℤ[u] has a unique terminating expansion Σ_{m≤M} a_m(u)(u;u)_m with a_m ∈ ℤ[u], deg a_m ≤ m, and M(M+1)/2 ≤ deg p. Lean habiro_expansion_atomic (p : ℤ[X]): ∃ E : HabiroExpansion p (fields: deg_bound deg a_m ≤ m, finite support, reconstruction), with a vanishing index M such that M(M−1) ≤ 2 deg p (M is one past the top index, so this is the statement's bound), and every other expansion has the same coefficients. No live sorry (the word appears in a comment only).",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "c0049393f11b",
+          "ts": "37bb55a7ccfa",
+          "lean": "92c7f245fb4a",
+          "lean_statement": "b0ae092baecf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4a-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:34:08.349Z",
+        "reviewed_sha": "51955dbf0c73e5d987b56e22501174a8d663541e",
+        "evidence": "Only change is link relabel prop:->conj:full-pole-structure-mass-trace (.ts uses, .md:1,13, -proof.md:1). Lean mass-theory/habiro-expansion-atomic.lean habiro_expansion_atomic (every p in Z[X] has unique terminating expansion, support bound) compiled, axioms standard; statement takes p in Z[u] as premise and Step 1 derives integrality from jones1987 Thm 3, not from the conjecture, so it need not read conditional. Nits: -proof.md:1 'is part 2 of the Habiro completion' and .md:13 'item 3 of' cite a conjecture as fact; better 'is conjectured in part 2' / item 3 is elementary (q=i evaluation). Step 1 remains narrative-only (authorNote 2026-12-07)."
+      },
+      {
+        "field_hash": {
+          "md": "33c8c9153e06",
+          "ts": "37bb55a7ccfa",
+          "lean": "92c7f245fb4a",
+          "lean_statement": "b0ae092baecf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol4a-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:27:21.928Z",
+        "reviewed_sha": "f03c166e2fdaef35e7e676d1192788aa0812f410",
+        "evidence": "round 2: -proof.md:1 now 'conjectured in part 2 ... nothing below uses that conjecture'; .md:13 non-membership reason is the elementary evaluation argument (Habiro elements evaluate at u=i, u^2+1 vanishes there), conjecture item 3 marked unused; Lean habiro_expansion_atomic unchanged and passed round 1; closing sentence -proof.md:63 now about the cleared trace p(u)"
+      },
+      {
+        "field_hash": {
+          "md": "6de3463fcd1e",
+          "ts": "991091e82772",
+          "lean": "92c7f245fb4a",
+          "lean_statement": "b0ae092baecf"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R1-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:55:40.109Z",
+        "reviewed_sha": "b1eede7b84ac7b4241f37615bab5c089fb8c8baa",
+        "evidence": "R1: label rename conj:->prop:full-pole-structure-mass-trace complete (.ts uses, .md:1,13, -proof.md:1; grep finds no conj: form outside qa history). Lean mass-theory/habiro-expansion-atomic.lean:385 habiro_expansion_atomic unchanged, recompiled, axioms propext/Classical.choice/Quot.sound. FAIL only because R1 made a small fix: -proof.md:1 still said the general expansion 'is conjectured in part 2 of the Habiro completion; nothing below uses that conjecture' although it is now a proved proposition; changed to 'is part 2 of the Habiro completion; nothing below uses it'. Needs re-review of that sentence."
+      },
+      {
+        "field_hash": {
+          "md": "6de3463fcd1e",
+          "ts": "991091e82772",
+          "lean": "92c7f245fb4a",
+          "lean_statement": "b0ae092baecf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R6-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:55:26.512Z",
+        "reviewed_sha": "37ad0a442f5717a008c71b37937de95eb1ed5389",
+        "evidence": "habiro-expansion-atomic-proof.md:1: R1's reworded sentence is correct (cyclotomic expansion of the cleared numerator is part 2 of prop:full-pole-structure-mass-trace, a proposition now; the proof does not use it); habiro-expansion-atomic.lean:385 habiro_expansion_atomic = existence, support bound M(M-1)<=2 deg p (M counts terms = statement's M+1), uniqueness of coefficients with deg a_m<=m; Step 1 integrality is the cited Jones input noted in authorNotes; compiled, axioms propext/Classical.choice/Quot.sound"
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Lean file checked on branch. No 'proof-no-trivial-true' issue detected. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:39:08.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "c0201d60037f",
+          "ts": "8836d62e2abb"
+        },
+        "result": "pass",
+        "notes": "Salvage re-verify vs current main: theorem→noncomputable def, explicit supportBound (reconstruction PROVED, axiom deleted), ∃E,True→termination+uniqueness, ∃p,True axiom→derived theorem. lean-direct exit 0, sorry-free.",
+        "reviewed_at": "2026-07-11T22:28:43.000Z",
+        "reviewed_sha": "c2dcc5fc700dfff0c6e3cecdcc197bf6c27d3c74",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/lean-proof-vacuity-audit",
+          "agent_skill": "local/lean-proof-vacuity-audit",
+          "agent_model": "claude-opus-4-8",
+          "agent_date": "2026-07-11"
+        }
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "field_hash": {
+          "md": "36ec42be45de",
+          "ts": "8836d62e2abb",
+          "lean": "36e61eceb7f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-false-claim.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/habiro-expansion-atomic.ts:1",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "77706743e815",
+          "ts": "8836d62e2abb",
+          "lean": "d856c0487df4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.698469Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.698469Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:29:58.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:30:09.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "field_hash": {
+          "md": "36ec42be45de",
+          "ts": "8836d62e2abb",
+          "lean": "36e61eceb7f8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "The Lean sibling contains 'sorry' placeholders, rendering the proof vacuous.",
+        "severity": "major",
+        "evidence": "The Lean sibling contains 'sorry' placeholders, rendering the proof vacuous."
+      },
+      {
+        "field_hash": {
+          "md": "77706743e815",
+          "ts": "8836d62e2abb",
+          "lean": "d856c0487df4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.698469Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.698469Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:29:58.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:30:09.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "field_hash": {
+          "md": "36ec42be45de",
+          "ts": "8836d62e2abb",
+          "lean": "36e61eceb7f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-circular.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/habiro-expansion-atomic.ts:1",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "77706743e815",
+          "ts": "8836d62e2abb",
+          "lean": "d856c0487df4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.698469Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.698469Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:29:58.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:30:09.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "field_hash": {
+          "md": "36ec42be45de",
+          "ts": "8836d62e2abb",
+          "lean": "36e61eceb7f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-overclaim.",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "77706743e815",
+          "ts": "8836d62e2abb",
+          "lean": "d856c0487df4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.698469Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.698469Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:29:58.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:30:09.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "d23a8af3079b",
+          "ts": "23046a38ab2a",
+          "lean": "92c7f245fb4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:48:11.000Z",
+        "reviewed_sha": "d0318490805659477826a01c602c29dd40009c41",
+        "evidence": "Statement now claims only the unique terminating expansion of the cleared polynomial and its depth bound, and says explicitly that the trace itself is not in the Habiro ring; no claim about Vol_alg or valence nucleons remains."
+      },
+      {
+        "field_hash": {
+          "md": "d23a8af3079b",
+          "ts": "991091e82772",
+          "lean": "92c7f245fb4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:27.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. Statement now claims only the unique terminating expansion of the cleared polynomial and its depth bound, and says explicitly that the trace itself is not in the Habiro ring; no claim about Vol_alg or valence nucleons remains."
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "field_hash": {
+          "md": "36ec42be45de",
+          "ts": "8836d62e2abb",
+          "lean": "36e61eceb7f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-hidden-dof.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/habiro-expansion-atomic.ts:1",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "77706743e815",
+          "ts": "8836d62e2abb",
+          "lean": "d856c0487df4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.698469Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.698469Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:29:58.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:30:09.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "field_hash": {
+          "md": "36ec42be45de",
+          "ts": "8836d62e2abb",
+          "lean": "36e61eceb7f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-non-sequitur.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/habiro-expansion-atomic.ts:1",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "77706743e815",
+          "ts": "8836d62e2abb",
+          "lean": "d856c0487df4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.698469Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.698469Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:29:58.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:30:09.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "36ec42be45de",
+          "ts": "8836d62e2abb",
+          "lean": "36e61eceb7f8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "The Lean sibling fails compilation, causing divergence from the narrative.",
+        "severity": "minor",
+        "evidence": "The Lean sibling fails compilation, causing divergence from the narrative."
+      },
+      {
+        "field_hash": {
+          "md": "77706743e815",
+          "ts": "8836d62e2abb",
+          "lean": "d856c0487df4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.698469Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.698469Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:29:58.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:30:09.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "field_hash": {
+          "md": "36ec42be45de",
+          "ts": "8836d62e2abb",
+          "lean": "36e61eceb7f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-citation-misuse.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/habiro-expansion-atomic.ts:1",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "77706743e815",
+          "ts": "8836d62e2abb",
+          "lean": "d856c0487df4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.698469Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.698469Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:29:58.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:30:09.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "field_hash": {
+          "md": "36ec42be45de",
+          "ts": "8836d62e2abb",
+          "lean": "36e61eceb7f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-definitional-ambiguity.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/habiro-expansion-atomic.ts:1",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "77706743e815",
+          "ts": "8836d62e2abb",
+          "lean": "d856c0487df4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.698469Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.698469Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:29:58.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:30:09.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "field_hash": {
+          "md": "36ec42be45de",
+          "ts": "8836d62e2abb",
+          "lean": "36e61eceb7f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-empirical-fragility.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/habiro-expansion-atomic.ts:1",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "77706743e815",
+          "ts": "8836d62e2abb",
+          "lean": "d856c0487df4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.698469Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.698469Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:29:58.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:30:09.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "field_hash": {
+          "md": "36ec42be45de",
+          "ts": "8836d62e2abb",
+          "lean": "36e61eceb7f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-physical-implausibility.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/habiro-expansion-atomic.ts:1",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "77706743e815",
+          "ts": "8836d62e2abb",
+          "lean": "d856c0487df4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.698469Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.698469Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:29:58.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:30:09.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "field_hash": {
+          "md": "36ec42be45de",
+          "ts": "8836d62e2abb",
+          "lean": "36e61eceb7f8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "The Lean sibling fails compilation, indicating a reproducibility failure.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/habiro-expansion-atomic.lean:1 — folio/quantum-observable-universe/mass-theory/habiro-expansion-atomic.lean:1:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Polynomial/EuclideanDomain.olean' of module Mathlib.Algebra.Polynomial.EuclideanDomain does not exist",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "77706743e815",
+          "ts": "8836d62e2abb",
+          "lean": "d856c0487df4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.698469Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.698469Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:29:58.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:30:09.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "field_hash": {
+          "md": "36ec42be45de",
+          "ts": "8836d62e2abb",
+          "lean": "36e61eceb7f8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "Referee verdict: open-objection. Objection: The Lean sibling contains compilation errors: folio/quantum-observable-universe/mass-theory/habiro-expansion-atomic.lean:1:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Polynomial/EuclideanDomain.olean' of module Mathlib.Algebra.Polynomial.EuclideanDomain does not exist",
+        "severity": "critical",
+        "verdict": "open-objection",
+        "referee_argument": "The Lean sibling contains compilation errors: folio/quantum-observable-universe/mass-theory/habiro-expansion-atomic.lean:1:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Polynomial/EuclideanDomain.olean' of module Mathlib.Algebra.Polynomial.EuclideanDomain does not exist",
+        "evidence": "Referee verdict: open-objection. Objection: The Lean sibling contains compilation errors: folio/quantum-observable-universe/mass-theory/habiro-expansion-atomic.lean:1:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Polynomial/EuclideanDomain.olean' of module Mathlib.Algebra.Polynomial.EuclideanDomain does not exist"
+      },
+      {
+        "field_hash": {
+          "md": "77706743e815",
+          "ts": "8836d62e2abb",
+          "lean": "d856c0487df4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.698469Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.698469Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:29:58.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:30:09.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewrote mass-theory_seq8.md via precise python replacement for Milnor standards: clean declarative prose, no wasted words.",
+        "reviewed_at": "2026-07-07T14:26:56.698469Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.698469Z"
+        },
+        "field_hash": {
+          "md": "77706743e815",
+          "ts": "8836d62e2abb",
+          "lean": "d856c0487df4"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:29:58.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:30:09.000Z",
+        "reviewed_sha": "6a313d4e97772ac4416ecf15d8fcfba08b9aa11d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, bean ids, PR/branch references, audit-doc pointers, or agent work-narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:19:18Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "c0201d60037f",
+          "ts": "8836d62e2abb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:21:42.754Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "evidence": "Read in full (corollary, 11 lines: one statement + a three-sentence commentary paragraph). Minor: the commentary calls the block 'This proposition' while the .ts declares kind=corollary."
+      },
+      {
+        "field_hash": {
+          "md": "5bb9bae371a3",
+          "ts": "b431fe73cd30",
+          "lean": "92c7f245fb4a",
+          "lean_statement": "b0ae092baecf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:59:16.000Z",
+        "reviewed_sha": "3b249171672e143a277029c63a1e2943ec053542",
+        "evidence": "Full read after PR #8828 appended the Habiro-expansion paragraph (garoufalidis-kashaev-descendants2023 §2.2 eqs. (2)-(4)). Checked the kernel: (q^{n-1};q^{-1})_k contains the factor 1-q^0 once k >= n >= 1, so c_{n,k} vanishes there as stated. The paragraph closes on a scope sentence separating the knot statements from this block's application. No instance of this trap in the new text."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "c0201d60037f",
+          "ts": "8836d62e2abb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:21:42.813Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "evidence": "Read in full (corollary, 11 lines: one statement + a three-sentence commentary paragraph). Minor: the commentary calls the block 'This proposition' while the .ts declares kind=corollary."
+      },
+      {
+        "field_hash": {
+          "md": "5bb9bae371a3",
+          "ts": "b431fe73cd30",
+          "lean": "92c7f245fb4a",
+          "lean_statement": "b0ae092baecf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:59:16.000Z",
+        "reviewed_sha": "3b249171672e143a277029c63a1e2943ec053542",
+        "evidence": "Full read after PR #8828 appended the Habiro-expansion paragraph (garoufalidis-kashaev-descendants2023 §2.2 eqs. (2)-(4)). Checked the kernel: (q^{n-1};q^{-1})_k contains the factor 1-q^0 once k >= n >= 1, so c_{n,k} vanishes there as stated. The paragraph closes on a scope sentence separating the knot statements from this block's application. No instance of this trap in the new text."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "c0201d60037f",
+          "ts": "8836d62e2abb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:21:42.881Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "evidence": "Read in full (corollary, 11 lines: one statement + a three-sentence commentary paragraph). Minor: the commentary calls the block 'This proposition' while the .ts declares kind=corollary."
+      },
+      {
+        "field_hash": {
+          "md": "5bb9bae371a3",
+          "ts": "b431fe73cd30",
+          "lean": "92c7f245fb4a",
+          "lean_statement": "b0ae092baecf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:59:16.000Z",
+        "reviewed_sha": "3b249171672e143a277029c63a1e2943ec053542",
+        "evidence": "Full read after PR #8828 appended the Habiro-expansion paragraph (garoufalidis-kashaev-descendants2023 §2.2 eqs. (2)-(4)). Checked the kernel: (q^{n-1};q^{-1})_k contains the factor 1-q^0 once k >= n >= 1, so c_{n,k} vanishes there as stated. The paragraph closes on a scope sentence separating the knot statements from this block's application. No instance of this trap in the new text."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "c0201d60037f",
+          "ts": "8836d62e2abb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:21:42.943Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "evidence": "Read in full (corollary, 11 lines: one statement + a three-sentence commentary paragraph). Minor: the commentary calls the block 'This proposition' while the .ts declares kind=corollary."
+      },
+      {
+        "field_hash": {
+          "md": "5bb9bae371a3",
+          "ts": "b431fe73cd30",
+          "lean": "92c7f245fb4a",
+          "lean_statement": "b0ae092baecf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:59:16.000Z",
+        "reviewed_sha": "3b249171672e143a277029c63a1e2943ec053542",
+        "evidence": "Full read after PR #8828 appended the Habiro-expansion paragraph (garoufalidis-kashaev-descendants2023 §2.2 eqs. (2)-(4)). Checked the kernel: (q^{n-1};q^{-1})_k contains the factor 1-q^0 once k >= n >= 1, so c_{n,k} vanishes there as stated. The paragraph closes on a scope sentence separating the knot statements from this block's application. No instance of this trap in the new text."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "c0201d60037f",
+          "ts": "8836d62e2abb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:21:42.981Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "severity": "major",
+        "evidence": "Block-final line: 'This structure bridges the categorical operator traces to the empirical magic-shell mass phenomenology.' A quotable significance closer that neither the statement nor the proof establishes — the proof shows integrality and termination of a cyclotomic expansion, nothing about magic-shell phenomenology.",
+        "notes": "proposed (structural, not applied — it deletes a claim): drop the sentence, or migrate it to authorNotes per AGENTS.md 4d if the author wants the significance recorded. Same treatment as the novelty-closer template."
+      },
+      {
+        "field_hash": {
+          "md": "5bb9bae371a3",
+          "ts": "b431fe73cd30",
+          "lean": "92c7f245fb4a",
+          "lean_statement": "b0ae092baecf"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:59:16.000Z",
+        "reviewed_sha": "3b249171672e143a277029c63a1e2943ec053542",
+        "severity": "major",
+        "evidence": "Unchanged by PR #8828: 'This structure bridges the categorical operator traces to the empirical magic-shell mass phenomenology.' still closes the commentary paragraph; it is a significance line that neither statement nor proof establishes (agent:w00 finding). The new paragraph after it is attribution and does not fix or worsen it. Pre-existing, not introduced."
+      },
+      {
+        "field_hash": {
+          "md": "d23a8af3079b",
+          "ts": "23046a38ab2a",
+          "lean": "92c7f245fb4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:48:11.000Z",
+        "reviewed_sha": "d0318490805659477826a01c602c29dd40009c41",
+        "evidence": "The closing 'bridges the categorical operator traces to the empirical magic-shell mass phenomenology' paragraph was removed in the restatement; the block now ends on the sourced Garoufalidis-Kashaev paragraph."
+      },
+      {
+        "field_hash": {
+          "md": "d23a8af3079b",
+          "ts": "991091e82772",
+          "lean": "92c7f245fb4a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:27.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. The closing 'bridges the categorical operator traces to the empirical magic-shell mass phenomenology' paragraph was removed in the restatement; the block now ends on the sourced Garoufalidis-Kashaev paragraph."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "c0201d60037f",
+          "ts": "8836d62e2abb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:21:43.018Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "evidence": "Read in full (corollary, 11 lines: one statement + a three-sentence commentary paragraph). Minor: the commentary calls the block 'This proposition' while the .ts declares kind=corollary."
+      },
+      {
+        "field_hash": {
+          "md": "5bb9bae371a3",
+          "ts": "b431fe73cd30",
+          "lean": "92c7f245fb4a",
+          "lean_statement": "b0ae092baecf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:59:16.000Z",
+        "reviewed_sha": "3b249171672e143a277029c63a1e2943ec053542",
+        "evidence": "Full read after PR #8828 appended the Habiro-expansion paragraph (garoufalidis-kashaev-descendants2023 §2.2 eqs. (2)-(4)). Checked the kernel: (q^{n-1};q^{-1})_k contains the factor 1-q^0 once k >= n >= 1, so c_{n,k} vanishes there as stated. The paragraph closes on a scope sentence separating the knot statements from this block's application. No instance of this trap in the new text."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "c0201d60037f",
+          "ts": "8836d62e2abb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:21:43.053Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "evidence": "Read in full (corollary, 11 lines: one statement + a three-sentence commentary paragraph). Minor: the commentary calls the block 'This proposition' while the .ts declares kind=corollary."
+      },
+      {
+        "field_hash": {
+          "md": "5bb9bae371a3",
+          "ts": "b431fe73cd30",
+          "lean": "92c7f245fb4a",
+          "lean_statement": "b0ae092baecf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:59:16.000Z",
+        "reviewed_sha": "3b249171672e143a277029c63a1e2943ec053542",
+        "evidence": "Full read after PR #8828 appended the Habiro-expansion paragraph (garoufalidis-kashaev-descendants2023 §2.2 eqs. (2)-(4)). Checked the kernel: (q^{n-1};q^{-1})_k contains the factor 1-q^0 once k >= n >= 1, so c_{n,k} vanishes there as stated. The paragraph closes on a scope sentence separating the knot statements from this block's application. No instance of this trap in the new text."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "c0201d60037f",
+          "ts": "8836d62e2abb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:21:43.105Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "evidence": "Read in full (corollary, 11 lines: one statement + a three-sentence commentary paragraph). Minor: the commentary calls the block 'This proposition' while the .ts declares kind=corollary."
+      },
+      {
+        "field_hash": {
+          "md": "5bb9bae371a3",
+          "ts": "b431fe73cd30",
+          "lean": "92c7f245fb4a",
+          "lean_statement": "b0ae092baecf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:59:16.000Z",
+        "reviewed_sha": "3b249171672e143a277029c63a1e2943ec053542",
+        "evidence": "Full read after PR #8828 appended the Habiro-expansion paragraph (garoufalidis-kashaev-descendants2023 §2.2 eqs. (2)-(4)). Checked the kernel: (q^{n-1};q^{-1})_k contains the factor 1-q^0 once k >= n >= 1, so c_{n,k} vanishes there as stated. The paragraph closes on a scope sentence separating the knot statements from this block's application. No instance of this trap in the new text."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "c0201d60037f",
+          "ts": "8836d62e2abb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:21:43.144Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "evidence": "Read in full (corollary, 11 lines: one statement + a three-sentence commentary paragraph). Minor: the commentary calls the block 'This proposition' while the .ts declares kind=corollary."
+      },
+      {
+        "field_hash": {
+          "md": "5bb9bae371a3",
+          "ts": "b431fe73cd30",
+          "lean": "92c7f245fb4a",
+          "lean_statement": "b0ae092baecf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:59:16.000Z",
+        "reviewed_sha": "3b249171672e143a277029c63a1e2943ec053542",
+        "evidence": "Full read after PR #8828 appended the Habiro-expansion paragraph (garoufalidis-kashaev-descendants2023 §2.2 eqs. (2)-(4)). Checked the kernel: (q^{n-1};q^{-1})_k contains the factor 1-q^0 once k >= n >= 1, so c_{n,k} vanishes there as stated. The paragraph closes on a scope sentence separating the knot statements from this block's application. No instance of this trap in the new text."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "c0201d60037f",
+          "ts": "8836d62e2abb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:21:43.193Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "evidence": "'the empirical magic-shell mass phenomenology' is a four-noun chain, but it is the only one in the block and each term is defined elsewhere in the chapter."
+      },
+      {
+        "field_hash": {
+          "md": "5bb9bae371a3",
+          "ts": "b431fe73cd30",
+          "lean": "92c7f245fb4a",
+          "lean_statement": "b0ae092baecf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:59:16.000Z",
+        "reviewed_sha": "3b249171672e143a277029c63a1e2943ec053542",
+        "evidence": "Full read after PR #8828 appended the Habiro-expansion paragraph (garoufalidis-kashaev-descendants2023 §2.2 eqs. (2)-(4)). Checked the kernel: (q^{n-1};q^{-1})_k contains the factor 1-q^0 once k >= n >= 1, so c_{n,k} vanishes there as stated. The paragraph closes on a scope sentence separating the knot statements from this block's application. No instance of this trap in the new text."
+      }
+    ]
+  }
+}

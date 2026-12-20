@@ -7,7 +7,7 @@ export default remark({
     "The channel rotation in the Askey scheme: same eigenfunctions rotated, different measures",
   lean: {
     ref: "qou:QOU.MassTheory.rotation_step",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "conj:binding-qbeta-complex-volume",

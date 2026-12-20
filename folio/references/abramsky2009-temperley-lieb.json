@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "abramsky2009-temperley-lieb",
+  "type": "article",
+  "title": "Temperley-Lieb algebra: from knot theory to logic and computation via quantum mechanics",
+  "author": [
+    {
+      "family": "Abramsky",
+      "given": "Samson"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0910.2737",
+  "note": "ACCESS: light ingest. arXiv:0910.2737v1 [quant-ph], 14 Oct 2009, identified from the first page (title there ends at 'Logic and Computation'; the 'via quantum mechanics' subtitle and the book venue are not verified here). Owner upload 2026-12-13; PDF held in litlfred/qou-private commit 9ada33321 (uploads/0910.2737v1.pdf), not committed here."
+}

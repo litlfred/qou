@@ -12,7 +12,7 @@ bean `qou-dk7p`): continuity and limits at `s = e^{πi/N}`.
 
 namespace QOU.Knot.FigureEightVolume
 
-open Matrix QOU.Mass.QuantumSl2
+open QOU.Mass.QuantumSl2.Alg
 
 /-! ### The Kashaev-point value is the limit of the trace
 
@@ -26,8 +26,9 @@ hold on a punctured neighbourhood of any square root `σ₀` of it. So the Kasha
 `σ = 0`, where the representation is not defined). -/
 noncomputable def whiteheadTraceSide (m : ℕ) (σ : ℂ) : ℂ :=
   if hσ : σ = 0 then 0 else
-    (-1) ^ m * (qint (σ ^ 2) (m + 1))⁻¹ * trace (deltaK (σ ^ 2) m m
-      * (beltW σ hσ m * ((σ ^ 2) ^ ((m : ℤ) * (m + 2)) • clasp σ hσ m)))
+    (-1) ^ m * (qint (σ ^ 2) (m + 1))⁻¹ * LinearMap.trace ℂ _ (kk σ σ⁻¹ m
+      * (beltT (sigma_mul_inv hσ) m
+        * ((σ ^ 2) ^ ((m : ℤ) * (m + 2)) • claspX (sigma_mul_inv hσ) m)))
 
 theorem qint_ne_zero_of_pow {q : ℂ} (hq : q ≠ 0) (h1 : q ^ 2 ≠ 1) {i : ℕ} (hi : q ^ (2 * i) ≠ 1) :
     qint q i ≠ 0 := by

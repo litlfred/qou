@@ -5,7 +5,7 @@ import Mathlib.Tactic
 
 **Refinement scaffolding** for the RT-route SM mass derivation, per
 [`docs/audits/2026-05-24-pr1122-retraction-and-existing-canonical-adaptation.md`](../../../../../docs/audits/2026-05-24-pr1122-retraction-and-existing-canonical-adaptation.md)
-§3.B + [`docs/audits/2026-05-24-rt-binomial-cherry-pick-trace-evaluation`](../../../../../computations/rt-binomial-trace-evaluation-probe.witness.json).
+§3.B + [`docs/audits/2026-05-24-rt-binomial-cherry-pick-trace-evaluation`](../../../../../computations/probes/rt-binomial-trace-evaluation-probe.witness.json).
 
 The hyperbolic-knot mass-derivation chain uses
 [`QOU.Kashaev.VolumeConjecture`](../Kashaev.lean) to identify

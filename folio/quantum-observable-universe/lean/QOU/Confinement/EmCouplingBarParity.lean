@@ -1,5 +1,5 @@
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Algebra.Ring.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
@@ -32,109 +32,97 @@ assignment exists. Numeric twin (proton pin, 60 dps):
 
 namespace QOU.Interactions
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- The quantum integer `[n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹)`. -/
-def qint (n : ℕ) (q : K) : K := (q ^ n - q⁻¹ ^ n) / (q - q⁻¹)
+/-- The quantum integer `[n]_q = (qⁿ − q⁻ⁿ) · h⁻¹` for unit `q : Kˣ` and unit step `h : Kˣ`
+(`h = q − q⁻¹`). -/
+def qint (n : ℕ) (q h : Kˣ) : K := ((q : K) ^ n - (↑q⁻¹ : K) ^ n) * (↑h⁻¹ : K)
 
-/-- `[n]_q` is bar-even: invariant under `q ↦ q⁻¹`. No hypotheses — the
-degenerate denominators agree on both sides under the field convention. -/
-theorem qint_bar_even (n : ℕ) (q : K) : qint n q⁻¹ = qint n q := by
+private theorem inv_neg_unit (h : Kˣ) : (↑((-h)⁻¹ : Kˣ) : K) = -(↑h⁻¹ : K) := by
+  symm
+  apply Units.eq_inv_of_mul_eq_one_left
+  calc (↑(-h : Kˣ) : K) * -(↑h⁻¹ : K) = (-(h : K)) * -(↑h⁻¹ : K) := rfl
+    _ = (h : K) * (↑h⁻¹ : K) := by ring
+    _ = 1 := h.mul_inv
+
+/-- `[n]_q` is bar-even: invariant under `q ↦ q⁻¹`, `h ↦ −h`. -/
+theorem qint_bar_even (n : ℕ) (q h : Kˣ) : qint n q⁻¹ (-h) = qint n q h := by
   unfold qint
-  rw [inv_inv, ← neg_sub (q ^ n), ← neg_sub q, neg_div_neg_eq]
+  rw [inv_inv, inv_neg_unit]
+  ring
 
 /-- The bare electromagnetic coupling object `C(q) = q·[9]_q·[10]_q`. -/
-def emCouplingBare (q : K) : K := q * (qint 9 q * qint 10 q)
+def emCouplingBare (q h : Kˣ) : K := (q : K) * (qint 9 q h * qint 10 q h)
 
 /-- Bar image of the coupling: only the exponential prefactor moves. -/
-theorem emCouplingBare_bar (q : K) :
-    emCouplingBare q⁻¹ = q⁻¹ * (qint 9 q * qint 10 q) := by
+theorem emCouplingBare_bar (q h : Kˣ) :
+    emCouplingBare q⁻¹ (-h) = (↑q⁻¹ : K) * (qint 9 q h * qint 10 q h) := by
   unfold emCouplingBare
-  rw [qint_bar_even 9 q, qint_bar_even 10 q]
+  rw [qint_bar_even 9 q h, qint_bar_even 10 q h]
 
-/-- **Exact bar decomposition of the EM coupling**: its even part is the
-cosh-channel multiple of the bar-invariant `B = [9]_q·[10]_q` and its odd
-part the sinh-channel multiple — the EM coupling is the full exponential
-mix, not a pure bar channel. -/
-theorem emCouplingBare_even_odd (q : K) :
-    emCouplingBare q + emCouplingBare q⁻¹
-        = (q + q⁻¹) * (qint 9 q * qint 10 q) ∧
-    emCouplingBare q - emCouplingBare q⁻¹
-        = (q - q⁻¹) * (qint 9 q * qint 10 q) := by
+/-- **Exact bar decomposition of the EM coupling**. -/
+theorem emCouplingBare_even_odd (q h : Kˣ) :
+    emCouplingBare q h + emCouplingBare q⁻¹ (-h)
+        = ((q : K) + (↑q⁻¹ : K)) * (qint 9 q h * qint 10 q h) ∧
+    emCouplingBare q h - emCouplingBare q⁻¹ (-h)
+        = ((q : K) - (↑q⁻¹ : K)) * (qint 9 q h * qint 10 q h) := by
   constructor <;> · rw [emCouplingBare_bar]; unfold emCouplingBare; ring
 
-/-- The odd and even parts differ by the sinh/cosh factor pair: twice the
-even part is `(q+q⁻¹)·B`, twice the odd part is `(q−q⁻¹)·B`, whose ratio is
-the `tanh` of the substrate rapidity (numerically ≈ 0.104 at the proton
-pin — the probe's measured value). Stated multiplicatively to avoid a
-division hypothesis. -/
-theorem emCoupling_channel_ratio (q : K) :
-    (q - q⁻¹) * (emCouplingBare q + emCouplingBare q⁻¹)
-      = (q + q⁻¹) * (emCouplingBare q - emCouplingBare q⁻¹) := by
-  obtain ⟨he, ho⟩ := emCouplingBare_even_odd q
+/-- The odd and even parts differ by the sinh/cosh factor pair. -/
+theorem emCoupling_channel_ratio (q h : Kˣ) :
+    ((q : K) - (↑q⁻¹ : K)) * (emCouplingBare q h + emCouplingBare q⁻¹ (-h))
+      = ((q : K) + (↑q⁻¹ : K)) * (emCouplingBare q h - emCouplingBare q⁻¹ (-h)) := by
+  obtain ⟨he, ho⟩ := emCouplingBare_even_odd q h
   rw [he, ho]; ring
 
 /-! ## Observable level: `α` and the Hartree scale `α²` -/
 
-/-- The fine-structure object itself, `α = C(q)⁻¹`. The EM sector's
-comparison observables (Coulomb energy, Hartree/Rydberg scale) carry their
-`q`-dependence through `α` and `α²`; the remaining factors are
-`q`-independent calibration constants. -/
-def emAlpha (q : K) : K := (emCouplingBare q)⁻¹
+/-- The fine-structure object itself, `α = q⁻¹ · B⁻¹`, for invertible invariant factor
+`B : Kˣ` (`B = [9]_q · [10]_q`). -/
+def emAlpha (q B : Kˣ) : K := (↑q⁻¹ : K) * (↑B⁻¹ : K)
 
-theorem emAlpha_bar (q : K) :
-    emAlpha q⁻¹ = q * (qint 9 q * qint 10 q)⁻¹ := by
+theorem emAlpha_bar (q B : Kˣ) :
+    emAlpha q⁻¹ B = (q : K) * (↑B⁻¹ : K) := by
   unfold emAlpha
-  rw [emCouplingBare_bar, mul_inv, inv_inv]
+  rw [inv_inv]
 
-/-- `α` carries the **conjugate** exponential `e^{−λ}`: its bar-even part
-is the cosh multiple and its bar-odd part the *negative* sinh multiple of
-the bar-invariant `B⁻¹` — opposite odd-part sign to the coupling. -/
-theorem emAlpha_even_odd (q : K) :
-    emAlpha q + emAlpha q⁻¹ = (q + q⁻¹) * (qint 9 q * qint 10 q)⁻¹ ∧
-    emAlpha q - emAlpha q⁻¹ = (q⁻¹ - q) * (qint 9 q * qint 10 q)⁻¹ := by
-  constructor <;>
-    · rw [emAlpha_bar]; unfold emAlpha emCouplingBare; rw [mul_inv]; ring
+/-- `α` carries the **conjugate** exponential `e^{−λ}`. -/
+theorem emAlpha_even_odd (q B : Kˣ) :
+    emAlpha q B + emAlpha q⁻¹ B = ((q : K) + (↑q⁻¹ : K)) * (↑B⁻¹ : K) ∧
+    emAlpha q B - emAlpha q⁻¹ B = ((↑q⁻¹ : K) - (q : K)) * (↑B⁻¹ : K) := by
+  constructor <;> · unfold emAlpha; rw [inv_inv]; ring
 
-/-- The observable scale `α²` (the Hartree/Rydberg `q`-dependence)
-decomposes with the doubled conjugate exponential `e^{−2λ}`. -/
-theorem emAlphaSq_even_odd (q : K) :
-    emAlpha q ^ 2 + emAlpha q⁻¹ ^ 2
-        = (q ^ 2 + q⁻¹ ^ 2) * ((qint 9 q * qint 10 q)⁻¹) ^ 2 ∧
-    emAlpha q ^ 2 - emAlpha q⁻¹ ^ 2
-        = (q⁻¹ ^ 2 - q ^ 2) * ((qint 9 q * qint 10 q)⁻¹) ^ 2 := by
-  constructor <;>
-    · rw [emAlpha_bar]; unfold emAlpha emCouplingBare; rw [mul_inv]; ring
+/-- The observable scale `α²` decomposes with the doubled conjugate exponential `e^{−2λ}`. -/
+theorem emAlphaSq_even_odd (q B : Kˣ) :
+    emAlpha q B ^ 2 + emAlpha q⁻¹ B ^ 2
+        = ((q : K) ^ 2 + (↑q⁻¹ : K) ^ 2) * (↑B⁻¹ : K) ^ 2 ∧
+    emAlpha q B ^ 2 - emAlpha q⁻¹ B ^ 2
+        = ((↑q⁻¹ : K) ^ 2 - (q : K) ^ 2) * (↑B⁻¹ : K) ^ 2 := by
+  constructor <;> · unfold emAlpha; rw [inv_inv]; ring
 
-/-! ## The electromagnetic objects are provably NOT pure-parity
+/-! ## The electromagnetic objects are provably NOT pure-parity -/
 
-Under nondegeneracy — `q² ≠ 1`, `q² ≠ −1`, `B ≠ 0`, all of which hold at
-the real substrate anchor `q₀ ≈ 1.11` — the coupling is neither bar-even
-nor bar-odd. So the electromagnetic cell of the taxonomy is not merely
-unassigned: **no pure-parity assignment exists**, unlike binding (pure
-even) and `Q_β` (pure odd). -/
-
-theorem emCouplingBare_not_bar_even (q : K) (hq : q ≠ 0) (h2 : q ^ 2 ≠ 1)
-    (hB : qint 9 q * qint 10 q ≠ 0) :
-    emCouplingBare q⁻¹ ≠ emCouplingBare q := by
+theorem emCouplingBare_not_bar_even [NoZeroDivisors K] (q h : Kˣ)
+    (h2 : (q : K) ^ 2 ≠ 1) (hB : qint 9 q h * qint 10 q h ≠ 0) :
+    emCouplingBare q⁻¹ (-h) ≠ emCouplingBare q h := by
   rw [emCouplingBare_bar]
   unfold emCouplingBare
-  intro h
-  have hqq : (q⁻¹ : K) = q := mul_right_cancel₀ hB h
-  have h1 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  intro heq
+  have hqq : (↑q⁻¹ : K) = (q : K) := mul_right_cancel₀ hB heq
+  have h1 : (q : K) * (↑q⁻¹ : K) = 1 := q.mul_inv
   rw [hqq] at h1
   exact h2 (by rw [sq]; exact h1)
 
-theorem emCouplingBare_not_bar_odd (q : K) (hq : q ≠ 0) (h2 : q ^ 2 ≠ -1)
-    (hB : qint 9 q * qint 10 q ≠ 0) :
-    emCouplingBare q⁻¹ ≠ -emCouplingBare q := by
+theorem emCouplingBare_not_bar_odd [NoZeroDivisors K] (q h : Kˣ)
+    (h2 : (q : K) ^ 2 ≠ -1) (hB : qint 9 q h * qint 10 q h ≠ 0) :
+    emCouplingBare q⁻¹ (-h) ≠ -emCouplingBare q h := by
   rw [emCouplingBare_bar]
   unfold emCouplingBare
-  intro h
-  have h' : q⁻¹ * (qint 9 q * qint 10 q) = -q * (qint 9 q * qint 10 q) := by
-    rw [neg_mul]; exact h
-  have hqq : (q⁻¹ : K) = -q := mul_right_cancel₀ hB h'
-  have h1 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  intro heq
+  have h' : (↑q⁻¹ : K) * (qint 9 q h * qint 10 q h) = -(q : K) * (qint 9 q h * qint 10 q h) := by
+    rw [neg_mul]; exact heq
+  have hqq : (↑q⁻¹ : K) = -(q : K) := mul_right_cancel₀ hB h'
+  have h1 : (q : K) * (↑q⁻¹ : K) = 1 := q.mul_inv
   rw [hqq] at h1
   exact h2 (by rw [sq]; linear_combination -h1)
 

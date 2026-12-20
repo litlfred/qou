@@ -39,10 +39,9 @@ values, so it is archimedean by nature.
 @module QOU.MassTheory.ExtremalPrincipleDoesNotDetermine
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
 
 set_option autoImplicit false
 
@@ -56,16 +55,14 @@ noncomputable def singleSupportCost (w a b : ℝ) : ℝ := w * |b| / |a|
 /-- The comparison between two coordinates depends on the constraint only
 through `|aᵢ|`, and on the cost only through `wᵢ` — as the single ratio
 `wᵢ / |aᵢ|`.  The target `b` cancels entirely. -/
-theorem cost_lt_iff (w₁ w₂ a₁ a₂ b : ℝ) (ha₁ : a₁ ≠ 0) (ha₂ : a₂ ≠ 0) (hb : b ≠ 0) :
+theorem cost_lt_iff (w₁ w₂ a₁ a₂ b : ℝ) (_ha₁ : a₁ ≠ 0) (_ha₂ : a₂ ≠ 0) (hb : b ≠ 0) :
     singleSupportCost w₁ a₁ b < singleSupportCost w₂ a₂ b
       ↔ w₁ / |a₁| < w₂ / |a₂| := by
-  have h1 : (0 : ℝ) < |a₁| := abs_pos.mpr ha₁
-  have h2 : (0 : ℝ) < |a₂| := abs_pos.mpr ha₂
   have hbp : (0 : ℝ) < |b| := abs_pos.mpr hb
   have e₁ : singleSupportCost w₁ a₁ b = (w₁ / |a₁|) * |b| := by
-    unfold singleSupportCost; field_simp
+    unfold singleSupportCost; rw [mul_div_right_comm]
   have e₂ : singleSupportCost w₂ a₂ b = (w₂ / |a₂|) * |b| := by
-    unfold singleSupportCost; field_simp
+    unfold singleSupportCost; rw [mul_div_right_comm]
   rw [e₁, e₂, mul_lt_mul_iff_left₀ hbp]
 
 /-- **The refutation.**  For ANY single constraint, both orderings of any two

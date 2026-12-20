@@ -13,4 +13,4 @@ $$
 1. *$w_\lambda(q) > 0$ for every $\lambda \vdash n$;*
 2. *$\sum_{\lambda \vdash n} w_\lambda(q) = 1$.*
 
-*Consequently, for any grading $\mathrm{depth}$ of the partitions of $n$ by non-negative integers, the stratum masses $\sum_{\mathrm{depth}(\lambda) = k} w_\lambda(q)$ sum to $1$ over the strata that occur, and the functionals $\Phi_k = \sum_{\mathrm{depth}(\lambda) = k} w_\lambda(q)\log|P_\lambda|$ of [the curvature-rank residue functional](#conj:plancherel-term-7-formulation) sum over $k$ to the full Molien average $\sum_{\lambda \vdash n} w_\lambda(q)\log|P_\lambda|$, for any non-zero block values $P_\lambda$.*
+*Consequently, for any grading $\mathrm{depth}$ of the partitions of $n$ by non-negative integers, the stratum masses $\sum_{\mathrm{depth}(\lambda) = k} w_\lambda(q)$ sum to $1$ over the strata that occur, and the functionals $\Phi_k = \sum_{\mathrm{depth}(\lambda) = k} w_\lambda(q)\log|P_\lambda|$ sum over $k$ to the full Molien average $\sum_{\lambda \vdash n} w_\lambda(q)\log|P_\lambda|$, for any non-zero block values $P_\lambda$.*

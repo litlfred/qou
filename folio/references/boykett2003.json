@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "boykett2003",
+  "type": "article",
+  "title": "Towards a Noether-like conservation law theorem for one dimensional reversible cellular automata",
+  "author": [
+    {
+      "family": "Boykett",
+      "given": "Tim"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/nlin/0312003",
+  "note": "arXiv:nlin/0312003"
+}

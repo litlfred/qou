@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "morishita2012",
+  "type": "book",
+  "title": "Knots and Primes: An Introduction to Arithmetic Topology",
+  "author": [
+    {
+      "family": "Morishita",
+      "given": "Masanori"
+    }
+  ],
+  "publisher": "Springer London",
+  "collection-title": "Universitext",
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "ISBN": "9781447121572",
+  "DOI": "10.1007/978-1-4471-2158-9"
+}

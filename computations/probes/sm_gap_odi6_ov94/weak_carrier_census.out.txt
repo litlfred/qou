@@ -1,0 +1,52 @@
+W1 sigma_0^4 in B_2: permutation [0, 1] components 2
+   (sigma_0 sigma_1)^5 in B_3: permutation [2, 0, 1] components 1
+W3 ACCURACY.md lines naming T(3,5): 0
+W4 blocks labelling T(3,5) weak/beta: 45
+     folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-heavy-atom-examples.md
+     folio/quantum-observable-universe/appendix-standard-model/sm-params-lepton-masses.md
+     folio/quantum-observable-universe/brings-surface/fivefold-crystallographic-obstruction.md
+     folio/quantum-observable-universe/brings-surface/fivefold-symmetry-table1-data.md
+     folio/quantum-observable-universe/brings-surface/fivefold-symmetry-table2-data.md
+     folio/quantum-observable-universe/brings-surface/fivefold-symmetry.md
+     folio/quantum-observable-universe/brings-surface/torus-knot-generators-interpretation.md
+     folio/quantum-observable-universe/information-theory/jet-planck-encodability-vs-scattering.md
+     folio/quantum-observable-universe/introduction/intro-named-choices.md
+     folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md
+     folio/quantum-observable-universe/knots-particles-confinement/binding-knots-visual-inventory-table1-data.md
+     folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.md
+     folio/quantum-observable-universe/knots-particles-confinement/knot-particle-dictionary-table1-data.md
+     folio/quantum-observable-universe/knots-particles-confinement/knot-particle-generation-table-data.md
+     folio/quantum-observable-universe/knots-particles-confinement/unmapped-torus-knots.md
+     folio/quantum-observable-universe/mass-theory/beta-decay-transfer-matrix.md
+     folio/quantum-observable-universe/mass-theory/torus-knot-top-channel-decoration-remark.md
+     folio/quantum-observable-universe/notation/definition-index.md
+     folio/quantum-observable-universe/notation/glossary-q-bit-skein.md
+     folio/quantum-observable-universe/nuclear-interactions/audit/box-braid-irreducibility-probe.md
+     folio/quantum-observable-universe/nuclear-interactions/beta-decay-braid-visualizer.md
+     folio/quantum-observable-universe/nuclear-interactions/box-braid-irreducibility-interpretation.md
+     folio/quantum-observable-universe/nuclear-interactions/transfer-beta-decay-q-beta-spectral-intro.md
+     folio/quantum-observable-universe/observations/building-block-knots-table1-data.md
+     folio/quantum-observable-universe/observations/fine-structure-data.md
+     folio/quantum-observable-universe/observations/hadron-half-life-verification.md
+     folio/quantum-observable-universe/observations/hydrogen-knot-structure.md
+     folio/quantum-observable-universe/predicted-spectra/beta-decay-skein-properties.md
+     folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.md
+     folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.md
+     folio/quantum-observable-universe/predicted-spectra/chern-simons-as-knot-invariant.md
+     folio/quantum-observable-universe/predicted-spectra/force-carrier-spectral-interpretation.md
+     folio/quantum-observable-universe/predicted-spectra/force-knot-identification.md
+     folio/quantum-observable-universe/predicted-spectra/gram-determinant-plancherel-ratio.md
+     folio/quantum-observable-universe/predicted-spectra/hadron-half-life-fermi.md
+     folio/quantum-observable-universe/predicted-spectra/hadron-half-life-proof.md
+     folio/quantum-observable-universe/predicted-spectra/hadron-half-life.md
+     folio/quantum-observable-universe/predicted-spectra/intro-stable-nucleus-torus-knots.md
+     folio/quantum-observable-universe/predicted-spectra/shell-construction-rules.md
+     folio/quantum-observable-universe/predicted-spectra/tau-branching-ratio-witness.md
+     folio/quantum-observable-universe/predicted-spectra/tau-leptonic-universality.md
+     folio/quantum-observable-universe/predicted-spectra/tau-universality-parity-spin-intro.md
+     folio/quantum-observable-universe/predicted-spectra/torus-knot-prime-powers.md
+     folio/quantum-observable-universe/predicted-spectra/weak-kms-neutron-lifetime-comparison.md
+     folio/quantum-observable-universe/predicted-spectra/weak-vertex-left-projector-scope.md
+   blocks calling {T(2,9), T(3,5)} the EM/strong sector: 1
+     folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.md
+RESULT: T(3,5) is one-component, so not an electroweak particle under N12; no ACCURACY line reads it; the corpus gives it two labels. W1-W4 held.

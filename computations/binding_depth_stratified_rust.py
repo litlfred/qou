@@ -30,6 +30,7 @@ Ref: PR #761 (Rust kernel cherry-picked)
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import json
 import sys
 from pathlib import Path
@@ -39,7 +40,9 @@ sys.path.insert(0, str(HERE))
 
 import mpmath as mp
 
-from _precision import set_compute_dps, fmt
+from _precision import set_compute_dps, fmt, fmt_datum
+set_compute_dps(85)
+
 from witness_base import WitnessBuilder
 from codata_constants import (
     AME_B_DEUTERON_MEV_VALIDATION,
@@ -62,9 +65,9 @@ B_AME = {
     "6Li": AME_B_LI6_MEV_VALIDATION,
     "7Li": AME_B_LI7_MEV_VALIDATION,
 }
+_AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9, "6Li": 8, "7Li": 8}
 
-ZN = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2),
-      "6Li": (3, 3), "7Li": (3, 4)}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He", "6Li", "7Li")}
 
 
 def alpha_k(k: int) -> mp.mpf:
@@ -140,14 +143,14 @@ def compute_atom_binding_rust(atom: str) -> dict:
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     builder = WitnessBuilder("binding-depth-stratified-rust")
     builder.set_description(
         "Depth-stratified α_k · Φ_k binding with full H_{3A} chi from "
         "Rust kernel (compute_atom_chi_rust.py). Closes ⁴He H_12 "
         "(53/77 partitions previously missing) via PR #761 cherry-pick."
     )
-    builder.add_parameter("m_e_CAL1_MeV", str(M_E_MEV))
+    builder.add_parameter("m_e_CAL1_MeV", fmt_datum(M_E_MEV, 11))
 
     print(f"{'atom':<6} {'Z':>3} {'N':>3} {'n_str':>6} "
           f"{'B_MeV':>10} {'B_AME':>10} {'ratio':>8} {'n_λ':>5}")
@@ -163,7 +166,7 @@ def main() -> int:
         B_pred = mp.mpf(r["B_MeV"])
         B_emp = B_AME.get(atom, mp.mpf(0))
         ratio = B_pred / B_emp if B_emp > 0 else mp.mpf("nan")
-        r["B_AME_MeV"] = fmt(B_emp)
+        r["B_AME_MeV"] = fmt_datum(B_emp, _AME_SIG[atom])
         r["ratio_pred_over_AME"] = float(ratio)
         results[atom] = r
         print(f"  {atom:<6} {r['Z']:>3} {r['N']:>3} {r['n_strands']:>6} "
@@ -197,9 +200,9 @@ def main() -> int:
 
     builder.add_assertion(
         "data_loaded",
-        computed=B_AME["D"],
-        expected=AME_B_DEUTERON_MEV_VALIDATION,
-        tolerance=1e-10,
+        computed=fmt_datum(B_AME["D"], 8),
+        expected=fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8),
+        tolerance="1e-10",
         unit="B(D) MeV",
         source="AME 2020 deuteron binding",
     )

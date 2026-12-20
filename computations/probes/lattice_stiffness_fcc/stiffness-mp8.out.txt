@@ -1,0 +1,51 @@
+G0: a_vol = 14.760050, a_surf = 15.926586 (production 14.76 / 15.93)
+G0b: deformed-cluster selection at the hole, beta = 0, equals production's closed shells: True
+G0 PASS; y(A) = 11.00516, 11.15993, 11.64689, 12.01730, 12.04381, 12.28834, 12.19739, 12.53324
+min degree over all clusters: 3
+
+A = 150 (Z = 62): E_s(prod) = 449.62 MeV, E_C(site, β=0) = 489.60 MeV
+  functional    κ<100>    κ<110>    κ<111>   κ(Leb26)  κ(Leb14)   Δ aniso   K3/K2(avg axes)
+  M_raw         1.0243    0.7904    0.8594    0.8749    0.9253    -0.189    -0.395
+  M_port           nan       nan       nan       nan       nan       nan       nan
+  M_gm          2.9261    1.0316    2.2731    1.8922    2.5343    -0.345    -0.388
+  M_tet         0.9746    1.3436    1.8101    1.3581    1.4759     0.615    -1.004
+  B_arm4        0.4028    0.2457    0.3775    0.3245    0.3876    -0.078    21.253
+  S_coul       -0.4091   -0.4163   -0.4176   -0.4146   -0.4142     0.021     0.342
+  central-difference checks, κ at h = 0.1 / 0.2 (axis <100>, <111>):
+    M_raw    <100> 0.6897 / 0.7932; <111> 0.6294 / 1.2048
+    B_arm4   <100> -2.0343 / -0.1969; <111> -0.2001 / 0.8155
+    S_coul   <100> -0.4120 / -0.4172; <111> -0.3804 / -0.4251
+  R = κ_arm4/κ_raw = 0.3708  -> weak
+  C2 (d²E/dα₂², MeV): lattice -57.10 (surface 145.89, Coulomb -202.99); Bohr–Wheeler 163.86; arm_4 db_def 81.93 (added to binding)
+
+A = 166 (Z = 68): E_s(prod) = 481.06 MeV, E_C(site, β=0) = 572.54 MeV
+  functional    κ<100>    κ<110>    κ<111>   κ(Leb26)  κ(Leb14)   Δ aniso   K3/K2(avg axes)
+  M_raw         1.0435    0.9452    0.6405    0.8949    0.8017    -0.450    -0.019
+  M_port           nan       nan       nan       nan       nan       nan       nan
+  M_gm          3.0643    2.4174    0.4206    2.0888    1.4781    -1.266     5.613
+  M_tet         0.4554    1.2718    0.9994    0.9685    0.7818     0.562     0.177
+  B_arm4        1.8149    1.2479   -0.2946    1.0133    0.5492    -2.082    -1.432
+  S_coul       -0.4180   -0.4231   -0.4120   -0.4188   -0.4144    -0.014     0.475
+  central-difference checks, κ at h = 0.1 / 0.2 (axis <100>, <111>):
+    M_raw    <100> 0.8380 / 1.0636; <111> 1.3617 / 0.6869
+    B_arm4   <100> 2.4313 / 2.7427; <111> 1.7911 / -0.3762
+    S_coul   <100> -0.4227 / -0.4103; <111> -0.4224 / -0.4061
+  R = κ_arm4/κ_raw = 1.1322  -> carries surface stiffness
+  C2 (d²E/dα₂², MeV): lattice 247.67 (surface 487.44, Coulomb -239.77); Bohr–Wheeler 155.83; arm_4 db_def 77.91 (added to binding)
+
+A = 238 (Z = 92): E_s(prod) = 611.66 MeV, E_C(site, β=0) = 944.89 MeV
+  functional    κ<100>    κ<110>    κ<111>   κ(Leb26)  κ(Leb14)   Δ aniso   K3/K2(avg axes)
+  M_raw         1.0952    1.0859    0.9147    1.0445    0.9869    -0.173    -0.865
+  M_port           nan       nan       nan       nan       nan       nan       nan
+  M_gm          4.0182    3.3135    2.2486    3.2410    2.9564    -0.546    -2.276
+  M_tet         0.5674    1.2859    1.3470    1.0963    1.0352     0.711    -0.802
+  B_arm4        1.3744    1.5494    1.2518    1.4229    1.3008    -0.086    -4.675
+  S_coul       -0.4115   -0.4244   -0.4206   -0.4197   -0.4170     0.022     0.318
+  central-difference checks, κ at h = 0.1 / 0.2 (axis <100>, <111>):
+    M_raw    <100> 1.8234 / 1.2663; <111> 1.0890 / 1.0795
+    B_arm4   <100> -0.0899 / 0.5417; <111> 3.8900 / 1.3037
+    S_coul   <100> -0.4325 / -0.4085; <111> -0.4477 / -0.4265
+  R = κ_arm4/κ_raw = 1.3622  -> carries surface stiffness
+  C2 (d²E/dα₂², MeV): lattice 473.71 (surface 870.31, Coulomb -396.60); Bohr–Wheeler 111.37; arm_4 db_def 55.68 (added to binding)
+
+runtime 4613s

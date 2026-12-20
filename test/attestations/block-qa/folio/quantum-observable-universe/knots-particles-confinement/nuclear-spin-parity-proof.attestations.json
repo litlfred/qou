@@ -1,0 +1,585 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/nuclear-spin-parity-proof",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/nuclear-spin-parity-proof"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:22:01Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "8fb6938d69f0",
+          "ts": "962df73a7006"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "8fb6938d69f0",
+          "ts": "962df73a7006"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "8fb6938d69f0",
+          "ts": "962df73a7006"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:56:03.528Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "(S↔P column of prop:nuclear-spin-parity row) Library ref `QOU/Archimedean/nuclear_spin_parity.lean:50` returns the class field `claim_spin_parity` (:42) verbatim (self-assuming). Sibling `.lean:32` (different file) *defines* `nuclearSpinParity A := if A % 2 = 0 then integer else halfInteger` (claimed value taken as a definition); no J, no tensor product. Proof: the (½)^{⊗A} Clebsch–Gordan argument is correct for q not a root of unity, but the block's \"braid group perspective\" (prf:17-27) states writhe parity determines statistics and then derives w ≡ A(A−1)/2, which makes A=5 (odd) bosonic: an internal contradiction the text waves away. \"Knots carry half-integral spin; links integral\" (prf:2) is asserted, not proved. Empirical content in the proof block: ¹⁴N J=1, the pre-1932 proton-electron model (prf:32,37). δ = −(q^½+q^−½) (prf:30) is a convention-C-style loop value"
+      },
+      {
+        "field_hash": {
+          "md": "11c1eed2a96f",
+          "ts": "962df73a7006"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:10:14.261Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "major",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice changes, label references replaced by titles, and witness/Lean file names removed from the prose. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: (S↔P column of prop:nuclear-spin-parity row) Library ref `QOU/Archimedean/nuclear_spin_parity.lean:50` returns the class field `claim_spin_parity` (:42) verbatim (self-assuming). Sibling `.lean:32` (different file) *defines* `nuclearSpinParity A := if A % 2 = 0 then integer else halfInteger` (claimed value taken as a definition); no J, no tensor product. Proof: the (½)^{⊗A} Clebsch–Gordan argument is correct for q not a root of unity, but the block's \"braid group perspective\" (prf:17-27) states writhe parity determines statistics and then derives w ≡ A(A−1)/2, which makes A=5 (odd) bosonic: an internal contradiction the text waves away. \"Knots carry half-integral spin; links integral\" (prf:2) is asserted, not proved. Empirical content in the proof block: ¹⁴N J=1, the pre-1932 proton-electron model (prf:32,37). δ = −(q^½+q^−½) (prf:30) is a convention-C-style loop value"
+      },
+      {
+        "field_hash": {
+          "md": "3369119b6d8e",
+          "ts": "10825bc91534"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:33:10Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Objection no longer applies: the braid-writhe section (with the A=5 contradiction), the knots/links spin assertion, the 14N and proton-electron data and the loop value are gone. The proof takes spin-1/2 per nucleon as the stated premise and argues by weights of V_1/2^(xA): every weight is congruent to A/2 mod 1, every summand's highest weight is a weight, the q-Clebsch-Gordan rule realises both directions, and braiding acts by module endomorphisms. Fix: the opening sentence now says each added nucleon moves J by one half-unit (was an imprecise 'whole multiples' phrase)."
+      },
+      {
+        "field_hash": {
+          "md": "5bd00b83bef6",
+          "ts": "10825bc91534"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T20:00:55.931Z",
+        "reviewed_sha": "2a113c26045f6777a98a6070332327108b90b729",
+        "notes": "Objection no longer applies: the braid-writhe section (with the A=5 contradiction), the knots/links spin assertion, the 14N and proton-electron data and the loop value are gone. The proof takes spin-1/2 per nucleon as the stated premise and argues by weights of V_1/2^(xA): every weight is congruent to A/2 mod 1, every summand's highest weight is a weight, the q-Clebsch-Gordan rule realises both directions, and braiding acts by module endomorphisms. Fix: the opening sentence now says each added nucleon moves J by one half-unit (was an imprecise 'whole multiples' phrase). [Re-stamped after wording fix (no bare not-proved-here line); mathematics unchanged.]"
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "8fb6938d69f0",
+          "ts": "962df73a7006"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:31:29.164Z",
+        "reviewed_sha": "bd4965cd4b4489d605a110447fea92664e9c9cff",
+        "evidence": "'Knots carry half-integral spin; links carry integral spin' is a stated dichotomy, not an assert-by-denying construction; no negation-contrast anywhere in the block.",
+        "notes": "pass on the trap criterion. THE BATCH'S PRINCIPAL FINDING, not fixed inline: the proof's opening sentence is false in the framework's own terms, and it is load-bearing. It reads 'Each nucleon — proton p = B_3(u,u,d) or neutron n = B_3(u,d,d) — is a knot (a single-component link closure of the Borromean braid)'. I computed the closure: B_3 = (sigma_0 sigma_1^{-1})^3, whose underlying permutation on 3 strands is ((01)(12))^3 = the identity, giving THREE fixed points and therefore THREE components. That is exactly what makes it the Borromean rings, and the corpus says so elsewhere — rem:meson-to-proton-via-borromean has B_3 'confining three quarks', and rem:linking-relations-table-table1-data gives p (+) n = 6 components, i.e. 3 per nucleon. Why it is load-bearing rather than a slip of wording: the very next sentence is the proof's engine, 'Knots carry half-integral spin; links carry integral spin.' Under that dictionary a 3-component nucleon has INTEGRAL spin, which contradicts the spin-1/2 nucleon the whole proposition rests on and would give every nucleus integral spin regardless of A. Either the dictionary or the identification has to change; the two cannot both stand. The same false 'single-component knot' appears in the proposition block. Note also that the dictionary itself is an external postulate — component count does not determine spin as a matter of topology — which contradicts rem:nuclear-spin-parity-novelty's claim that the framework reproduces spin-statistics 'without external postulates'."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "8fb6938d69f0",
+          "ts": "962df73a7006"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:31:29.201Z",
+        "reviewed_sha": "bd4965cd4b4489d605a110447fea92664e9c9cff",
+        "evidence": "The candidate is the braid-group section's closer: 'However, the q-deformed spin-statistics theorem follows directly from representation theory, independent of writhe.' It has the setup-then-reframe shape, but it is a substantive logical retreat — the block is withdrawing reliance on the writhe route — not manufactured emphasis, so it does not fire this criterion.",
+        "notes": "pass on the trap criterion. SECOND MATH FINDING, not fixed inline: that 'However' sentence dismisses a contradiction rather than resolving it, and leaves the contradiction on the page. The section states w(beta) = C(A,2) mod 2 and then 'w even <=> bosonic <=> J in Z'. Since C(A,2) is even exactly when A = 0 or 1 mod 4 — which the block itself derives — that chain yields J in Z iff A = 0,1 mod 4, whereas the proposition says J in Z iff A is even. They disagree for every A = 1 or 2 mod 4, and the table one block over refutes the writhe version outright: 1H has A = 1 (C(1,2) = 0, even, so 'bosonic') yet J = 1/2, and 2H has A = 2 (C(2,2) = 1, odd, so 'fermionic') yet J = 1. Proposed: either drop the writhe-parity equivalences, or state the writhe criterion as a separate claim that is refuted by the data, with the (a)/(b) scope classification. Two lesser notes. (a) The Jones--Wenzl paragraph does no work as written: it says p_14 projects onto V_7 while 14N has J = 1, then asserts 'the nuclear link's embedding selects the J = 1 subrepresentation via the coupling pattern of 7 protons and 7 neutrons' with no mechanism — the projector gives the wrong answer and the correction is unspecified. (b) On the convention question, which I checked rather than assumed: delta = -(q^{1/2} + q^{-1/2}) is the STANDARD Temperley--Lieb loop parameter, and its use here is not a convention-C dependence. Its reciprocal is numerically z_C — at the proton pin 1/(q^{1/2}+q^{-1/2}) = 0.499320334184 and sqrt(q)/(q+1) = 0.499320334184, identical because the two expressions are algebraically equal — but delta appears here as the TL loop value, not as a Markov parameter, so the 2026-08-15 convention-D ruling does not bite on this block. Recording it because the numeral 0.4993 is otherwise the convention-C fingerprint."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "8fb6938d69f0",
+          "ts": "962df73a7006"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:31:28.848Z",
+        "reviewed_sha": "bd4965cd4b4489d605a110447fea92664e9c9cff",
+        "evidence": "Full read of the proof and its three appended sections (braid-group perspective, Jones--Wenzl projector, key examples). Verified what is right, and much of it is: the SU_q(2) tensor decomposition with J_min = 0 for even A and 1/2 for odd A is standard and correct; the q-Clebsch--Gordan rule V_{1/2} tensor V_J = V_{J+1/2} + V_{J-1/2} for J >= 1/2 is correct; 'Every summand V_J shares the parity of A/2 mod 1' is correct; the Jones--Wenzl projector p_A does project onto the highest-weight V_{A/2}; and the historical claim is accurate — the pre-1932 proton-electron model of 14N gave 14 protons + 7 electrons = 21 fermions and hence half-integer spin, contradicted by the observed J = 1 (the nitrogen catastrophe). I also checked the writhe-parity arithmetic: C(A,2) is even exactly when A = 0 or 1 mod 4, as the block says. Em-dashes are the parenthetical pair around 'proton ... or neutron' plus the compounds Temperley--Lieb, Clebsch--Gordan, Jones--Wenzl; no triple, no aphorism, no warmth, no meta-commentary beyond a plain 'In our framework'.",
+        "notes": "no trap of this class; full-context read"
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "8fb6938d69f0",
+          "ts": "962df73a7006"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:31:28.888Z",
+        "reviewed_sha": "bd4965cd4b4489d605a110447fea92664e9c9cff",
+        "evidence": "Full read of the proof and its three appended sections (braid-group perspective, Jones--Wenzl projector, key examples). Verified what is right, and much of it is: the SU_q(2) tensor decomposition with J_min = 0 for even A and 1/2 for odd A is standard and correct; the q-Clebsch--Gordan rule V_{1/2} tensor V_J = V_{J+1/2} + V_{J-1/2} for J >= 1/2 is correct; 'Every summand V_J shares the parity of A/2 mod 1' is correct; the Jones--Wenzl projector p_A does project onto the highest-weight V_{A/2}; and the historical claim is accurate — the pre-1932 proton-electron model of 14N gave 14 protons + 7 electrons = 21 fermions and hence half-integer spin, contradicted by the observed J = 1 (the nitrogen catastrophe). I also checked the writhe-parity arithmetic: C(A,2) is even exactly when A = 0 or 1 mod 4, as the block says. Em-dashes are the parenthetical pair around 'proton ... or neutron' plus the compounds Temperley--Lieb, Clebsch--Gordan, Jones--Wenzl; no triple, no aphorism, no warmth, no meta-commentary beyond a plain 'In our framework'.",
+        "notes": "no trap of this class; full-context read"
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "8fb6938d69f0",
+          "ts": "962df73a7006"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:31:28.928Z",
+        "reviewed_sha": "bd4965cd4b4489d605a110447fea92664e9c9cff",
+        "evidence": "Full read of the proof and its three appended sections (braid-group perspective, Jones--Wenzl projector, key examples). Verified what is right, and much of it is: the SU_q(2) tensor decomposition with J_min = 0 for even A and 1/2 for odd A is standard and correct; the q-Clebsch--Gordan rule V_{1/2} tensor V_J = V_{J+1/2} + V_{J-1/2} for J >= 1/2 is correct; 'Every summand V_J shares the parity of A/2 mod 1' is correct; the Jones--Wenzl projector p_A does project onto the highest-weight V_{A/2}; and the historical claim is accurate — the pre-1932 proton-electron model of 14N gave 14 protons + 7 electrons = 21 fermions and hence half-integer spin, contradicted by the observed J = 1 (the nitrogen catastrophe). I also checked the writhe-parity arithmetic: C(A,2) is even exactly when A = 0 or 1 mod 4, as the block says. Em-dashes are the parenthetical pair around 'proton ... or neutron' plus the compounds Temperley--Lieb, Clebsch--Gordan, Jones--Wenzl; no triple, no aphorism, no warmth, no meta-commentary beyond a plain 'In our framework'.",
+        "notes": "no trap of this class; full-context read"
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "8fb6938d69f0",
+          "ts": "962df73a7006"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:31:28.967Z",
+        "reviewed_sha": "bd4965cd4b4489d605a110447fea92664e9c9cff",
+        "evidence": "Full read of the proof and its three appended sections (braid-group perspective, Jones--Wenzl projector, key examples). Verified what is right, and much of it is: the SU_q(2) tensor decomposition with J_min = 0 for even A and 1/2 for odd A is standard and correct; the q-Clebsch--Gordan rule V_{1/2} tensor V_J = V_{J+1/2} + V_{J-1/2} for J >= 1/2 is correct; 'Every summand V_J shares the parity of A/2 mod 1' is correct; the Jones--Wenzl projector p_A does project onto the highest-weight V_{A/2}; and the historical claim is accurate — the pre-1932 proton-electron model of 14N gave 14 protons + 7 electrons = 21 fermions and hence half-integer spin, contradicted by the observed J = 1 (the nitrogen catastrophe). I also checked the writhe-parity arithmetic: C(A,2) is even exactly when A = 0 or 1 mod 4, as the block says. Em-dashes are the parenthetical pair around 'proton ... or neutron' plus the compounds Temperley--Lieb, Clebsch--Gordan, Jones--Wenzl; no triple, no aphorism, no warmth, no meta-commentary beyond a plain 'In our framework'.",
+        "notes": "no trap of this class; full-context read"
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "8fb6938d69f0",
+          "ts": "962df73a7006"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:31:29.007Z",
+        "reviewed_sha": "bd4965cd4b4489d605a110447fea92664e9c9cff",
+        "evidence": "Full read of the proof and its three appended sections (braid-group perspective, Jones--Wenzl projector, key examples). Verified what is right, and much of it is: the SU_q(2) tensor decomposition with J_min = 0 for even A and 1/2 for odd A is standard and correct; the q-Clebsch--Gordan rule V_{1/2} tensor V_J = V_{J+1/2} + V_{J-1/2} for J >= 1/2 is correct; 'Every summand V_J shares the parity of A/2 mod 1' is correct; the Jones--Wenzl projector p_A does project onto the highest-weight V_{A/2}; and the historical claim is accurate — the pre-1932 proton-electron model of 14N gave 14 protons + 7 electrons = 21 fermions and hence half-integer spin, contradicted by the observed J = 1 (the nitrogen catastrophe). I also checked the writhe-parity arithmetic: C(A,2) is even exactly when A = 0 or 1 mod 4, as the block says. Em-dashes are the parenthetical pair around 'proton ... or neutron' plus the compounds Temperley--Lieb, Clebsch--Gordan, Jones--Wenzl; no triple, no aphorism, no warmth, no meta-commentary beyond a plain 'In our framework'.",
+        "notes": "no trap of this class; full-context read"
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "8fb6938d69f0",
+          "ts": "962df73a7006"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:31:29.046Z",
+        "reviewed_sha": "bd4965cd4b4489d605a110447fea92664e9c9cff",
+        "evidence": "Full read of the proof and its three appended sections (braid-group perspective, Jones--Wenzl projector, key examples). Verified what is right, and much of it is: the SU_q(2) tensor decomposition with J_min = 0 for even A and 1/2 for odd A is standard and correct; the q-Clebsch--Gordan rule V_{1/2} tensor V_J = V_{J+1/2} + V_{J-1/2} for J >= 1/2 is correct; 'Every summand V_J shares the parity of A/2 mod 1' is correct; the Jones--Wenzl projector p_A does project onto the highest-weight V_{A/2}; and the historical claim is accurate — the pre-1932 proton-electron model of 14N gave 14 protons + 7 electrons = 21 fermions and hence half-integer spin, contradicted by the observed J = 1 (the nitrogen catastrophe). I also checked the writhe-parity arithmetic: C(A,2) is even exactly when A = 0 or 1 mod 4, as the block says. Em-dashes are the parenthetical pair around 'proton ... or neutron' plus the compounds Temperley--Lieb, Clebsch--Gordan, Jones--Wenzl; no triple, no aphorism, no warmth, no meta-commentary beyond a plain 'In our framework'.",
+        "notes": "no trap of this class; full-context read"
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "8fb6938d69f0",
+          "ts": "962df73a7006"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:31:29.086Z",
+        "reviewed_sha": "bd4965cd4b4489d605a110447fea92664e9c9cff",
+        "evidence": "Full read of the proof and its three appended sections (braid-group perspective, Jones--Wenzl projector, key examples). Verified what is right, and much of it is: the SU_q(2) tensor decomposition with J_min = 0 for even A and 1/2 for odd A is standard and correct; the q-Clebsch--Gordan rule V_{1/2} tensor V_J = V_{J+1/2} + V_{J-1/2} for J >= 1/2 is correct; 'Every summand V_J shares the parity of A/2 mod 1' is correct; the Jones--Wenzl projector p_A does project onto the highest-weight V_{A/2}; and the historical claim is accurate — the pre-1932 proton-electron model of 14N gave 14 protons + 7 electrons = 21 fermions and hence half-integer spin, contradicted by the observed J = 1 (the nitrogen catastrophe). I also checked the writhe-parity arithmetic: C(A,2) is even exactly when A = 0 or 1 mod 4, as the block says. Em-dashes are the parenthetical pair around 'proton ... or neutron' plus the compounds Temperley--Lieb, Clebsch--Gordan, Jones--Wenzl; no triple, no aphorism, no warmth, no meta-commentary beyond a plain 'In our framework'.",
+        "notes": "no trap of this class; full-context read"
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "8fb6938d69f0",
+          "ts": "962df73a7006"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:31:29.126Z",
+        "reviewed_sha": "bd4965cd4b4489d605a110447fea92664e9c9cff",
+        "evidence": "Full read of the proof and its three appended sections (braid-group perspective, Jones--Wenzl projector, key examples). Verified what is right, and much of it is: the SU_q(2) tensor decomposition with J_min = 0 for even A and 1/2 for odd A is standard and correct; the q-Clebsch--Gordan rule V_{1/2} tensor V_J = V_{J+1/2} + V_{J-1/2} for J >= 1/2 is correct; 'Every summand V_J shares the parity of A/2 mod 1' is correct; the Jones--Wenzl projector p_A does project onto the highest-weight V_{A/2}; and the historical claim is accurate — the pre-1932 proton-electron model of 14N gave 14 protons + 7 electrons = 21 fermions and hence half-integer spin, contradicted by the observed J = 1 (the nitrogen catastrophe). I also checked the writhe-parity arithmetic: C(A,2) is even exactly when A = 0 or 1 mod 4, as the block says. Em-dashes are the parenthetical pair around 'proton ... or neutron' plus the compounds Temperley--Lieb, Clebsch--Gordan, Jones--Wenzl; no triple, no aphorism, no warmth, no meta-commentary beyond a plain 'In our framework'.",
+        "notes": "no trap of this class; full-context read"
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3369119b6d8e",
+          "ts": "10825bc91534"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:33:10Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "evidence": "Partial: lean.ref QOU.MassTheory.nuclear_spin_parity does not resolve (the library decl is QOU.Archimedean.nuclear_spin_parity and returns its own class field). Added sorry-free QOU.Archimedean.nuclear_spin_parity_weights in nuclear-spin-parity.lean: for signs eps_i in {+1,-1}, Even (sum eps_i) iff Even A (twice a weight of V_1/2^(xA) has the parity of A), and twoJ_coupling_parity (Clebsch-Gordan step flips parity of 2J). Not formal: that each summand's highest weight J is a weight (U_q(sl2) representation theory).",
+        "notes": "Partial: lean.ref QOU.MassTheory.nuclear_spin_parity does not resolve (the library decl is QOU.Archimedean.nuclear_spin_parity and returns its own class field). Added sorry-free QOU.Archimedean.nuclear_spin_parity_weights in nuclear-spin-parity.lean: for signs eps_i in {+1,-1}, Even (sum eps_i) iff Even A (twice a weight of V_1/2^(xA) has the parity of A), and twoJ_coupling_parity (Clebsch-Gordan step flips parity of 2J). Not formal: that each summand's highest weight J is a weight (U_q(sl2) representation theory)."
+      },
+      {
+        "field_hash": {
+          "md": "5bd00b83bef6",
+          "ts": "10825bc91534"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T20:00:55.960Z",
+        "reviewed_sha": "2a113c26045f6777a98a6070332327108b90b729",
+        "severity": "major",
+        "evidence": "Partial: lean.ref QOU.MassTheory.nuclear_spin_parity does not resolve (the library decl is QOU.Archimedean.nuclear_spin_parity and returns its own class field). Added sorry-free QOU.Archimedean.nuclear_spin_parity_weights in nuclear-spin-parity.lean: for signs eps_i in {+1,-1}, Even (sum eps_i) iff Even A (twice a weight of V_1/2^(xA) has the parity of A), and twoJ_coupling_parity (Clebsch-Gordan step flips parity of 2J). Not formal: that each summand's highest weight J is a weight (U_q(sl2) representation theory). [Re-stamped after wording fix (no bare not-proved-here line); mathematics unchanged.]"
+      }
+    ]
+  }
+}

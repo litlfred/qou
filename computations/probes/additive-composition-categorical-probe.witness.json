@@ -42,7 +42,7 @@
     "reproduce": "python3 -u computations/probes/additive_composition_categorical_probe.py"
   },
   "description": "Probe of the categorical origin of the ADDITIVE composition rule for the two Faddeev factors in the Bring + compact-q-dilog h⁴ candidate linking_weight. Tests 4 hypotheses (H_4 Wedderburn direct sum, S_4 ↓ S_3 restriction, half-symmetric Frobenius reciprocity, KLR positivity / Kashiwara crystal). All four converge on ADDITIVE as the canonical composition: the Family A linking_weight (1/4)·Σ_{λ ⊢ 4} dim_q V_λ has inherent sum-over-partitions structure; Bring color-tube and compact-q-dilog h⁴ both decompose as KLR canonical-basis sums with positive integer coefficients; Frobenius reciprocity + KLR positivity force the additive composition. Empirical match (additive 108 ppm vs multiplicative 1243 ppm at q_0) is consistent with the categorical prediction.",
-  "contentBlock": "conj:borromean-baryon-mass-formula",
+  "contentBlock": "ident:borromean-baryon-mass-formula",
   "data": {
     "hypotheses": [
       {

@@ -1,4 +1,4 @@
-## Mechanism
+**Mechanism**
 
 The Maxwell sector of the categorical Lagrangian restricts to the UV-completing Bring surface $M_4$. The surface carries the force-carrier pair $\{T_{2,9}, T_{3,5}\}$ ([$(T_{2,9}, T_{3,5})$ is the unique pair of genus-$4$ torus knots](#prop:force-carrier-bring-uniqueness)). The zero-momentum two-point function is governed by the kernel of the $1$-form Laplacian $\Delta_1$. By Hodge theory, $\dim\ker\Delta_1 = b_1(M_g) = 2g$. The heat-kernel zero-mode of a Laplacian contributes one constant mode $1/\mathrm{Vol}$ per harmonic generator. This yields an infrared shift of $b_1/\mathrm{Area}$. Gauss–Bonnet fixes the area at curvature $-1$ to $4\pi(g-1)$. The resulting infrared shift is $2g/(4\pi(g-1))$. It evaluates to $2/(3\pi)$ at $g=4$.
 

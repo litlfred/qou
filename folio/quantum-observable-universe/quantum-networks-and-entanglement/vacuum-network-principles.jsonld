@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-vacuum-network-principles",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:vacuum-network-principles",
+  "kind": "proposition",
+  "title": "Tellegen, Thomson, Rayleigh and the maximum principle over a commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-electrical-network"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-vacuum-network-principles"
+  ],
+  "cites": [
+    "references/lyons-peres2016",
+    "references/doyle-snell1984"
+  ],
+  "tags": [
+    "electrical-network",
+    "tellegen",
+    "thomson",
+    "rayleigh",
+    "maximum-principle",
+    "semifield"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.VacuumPrinciples.thomson_min",
+  "text": "vacuum-network-principles.md",
+  "provenance": "authored"
+}

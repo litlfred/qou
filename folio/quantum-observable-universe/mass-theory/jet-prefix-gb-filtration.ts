@@ -6,7 +6,7 @@ export default conjecture({
     "Jet-level prefix formula via Gröbner–Shirshov filtration (candidate Term 6)",
   lean: {
     ref: "qou:BraidKnotOctonion.jet_prefix_gb_filtration",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "conj:confinement-grading-correspondence",

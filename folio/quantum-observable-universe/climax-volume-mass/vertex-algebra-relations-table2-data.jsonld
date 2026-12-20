@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Defining Hecke, Yang–Baxter, and locality relations of the vertex-operator braid algebra",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-vertex-algebra-relations"
+    "papers/quantum-observable-universe/blocks/rem-vertex-algebra-relations-catalogue"
   ],
   "tags": [
     "extracted-table"

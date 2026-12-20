@@ -1,4 +1,4 @@
-*Proof.* The lemma transports a classical fact through the fibre functor. Categorical Chern classes are defined by applying $\tau$ and taking the Chern classes of the resulting vector bundle, $c_i(X) := c_i(\tau(X))$, so any statement about $c_i(\mathrm{Ad}(A))$ is a statement about the bundle $\tau(\mathrm{Ad}(A))$.
+The lemma transports a classical fact through the fibre functor. Categorical Chern classes are defined by applying $\tau$ and taking the Chern classes of the resulting vector bundle, $c_i(X) := c_i(\tau(X))$, so any statement about $c_i(\mathrm{Ad}(A))$ is a statement about the bundle $\tau(\mathrm{Ad}(A))$.
 
 Chern classes depend only on the isomorphism class of a complex vector bundle: an isomorphism of bundles pulls back the classifying map up to homotopy, and the classes are pulled back from the classifying space. The hypothesis $\tau(\mathrm{Ad}(A)) \cong \mathrm{Ad}(P)$ therefore gives
 
