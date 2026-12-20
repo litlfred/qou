@@ -4401,6 +4401,13 @@ import QOU.Transcendental.QCalculus.ComplexRogersDilog
 import QOU.Transcendental.QCalculus.DilogPartBFaddeevScaling
 import QOU.Transcendental.QCalculus.FaddeevCompactCurve
 import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral
+import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral.PhaseSelfDual
+import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral.PhiBSelfDual
+import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral.NormPhiB
+import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral.PhiBInversion
+import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral.PhiBZero
+import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral.NormFibreQParam
+import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral.PhiBMulConj
 import QOU.Transcendental.QCalculus.FaddeevQuantumDilogarithm
 import QOU.Transcendental.QCalculus.FaddeevRatioPeriodic
 import QOU.Transcendental.QCalculus.FaddeevStripGrowthConstructor
