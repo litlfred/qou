@@ -3882,6 +3882,8 @@ import QOU.Transcendental.BringsSurface.BringUTContactChirality.LegendrianDualit
 import QOU.Transcendental.BringsSurface.BringUTContactChirality.ReebContractionZero
 import QOU.Transcendental.BringsSurface.BringUTContactChirality.ReebPositivelyTransverse
 import QOU.Transcendental.BringsSurface.ChartStep
+import QOU.Transcendental.BringsSurface.ChartStep.SymmZero
+import QOU.Transcendental.BringsSurface.ChartStep.IsCyclicStabilizerOfChart
 import QOU.Transcendental.BringsSurface.ConditionalClasses
 import QOU.Transcendental.BringsSurface.ConditionalCorollaries
 import QOU.Transcendental.BringsSurface.IdentityTheorem
