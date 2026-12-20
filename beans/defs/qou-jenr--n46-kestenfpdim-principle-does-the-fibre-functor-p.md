@@ -16,3 +16,6 @@ Tracks conj:fibre-preserves-fpdim (added 2026-12-13, thread Close fundamental na
 ## Progress (2026-12-17T06:40:41Z)
 - Merged PR `#15366` (`9569529bfe17`): 28-theorem ring-first Lean 4 module `QOU.BraidsAndKnots.MaximalTorusWeightCompletenessAndSl3ModularN46` + 85-dps witness (`9/9` assertions) proving Option-4 2-strand maximal-torus & intrinsic KMS/Reeb modular-clock `[Temperley-Lieb Process x KMS Clock]` CSCO completeness (`2n^2 - (2 + n(n+1)) = (n-2)(n+1) <= 0 <-> n = 2`), universal rank-3 degree-5 tensor-clock collapse, Reeb spinor neutral-vector obstruction `U_* v_0 = v_0`, division-free companion independence witness `E in SL_3(Z[q,q^-1])`, and modular `M_E` spectrum.
 - Merged PR `#15367` (`3a0265221ccf`): upgraded `conj:fibre-polynomial-growth` (`fibre-polynomial-growth.md`), `DR-1101.json`, `intro-named-choices.md`, and 5-locale `introduction.po` (`5/5` untainted blind round-trip QA), keeping `N46` counted in the `16` active named choices per owner Q2 tap.
+
+## 2026-12-20 — tensor-power dimensions in Lean (PR #16127)
+Ribbon trace multiplicative (#16086) gives dimR [n] = δ^{n+1} in the TL ribbon category (dimR_vpow, dimR_incl). Remaining for the principle: positivity / uniqueness of the positive character (Perron–Frobenius) and the identification with the fibre rank. Session https://claude.ai/code/session_01Qmmkt6YsGenE59W7DeRwEr
