@@ -175,7 +175,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Torus-knot generators and the Hecke photon vertex",
+      title: "Torus-knot generators",
       label: "sec:archimedean-condition-genus-completeness",
       blocks: [
         "archimedean-condition-genus-intro",
@@ -207,11 +207,10 @@ export default chapter({
       ],
     }),
     section({
-      title: "Photon stopping depth, cohomological embedding, and Chebyshev genus",
+      title: "Cohomological embedding and Chebyshev genus",
       label: "sec:cohomological-embedding-chebyshev-genus",
       blocks: [
         "cohomological-embedding-chebyshev-genus-intro",
-        "photon-stopping-depth",
         "cohomological-embedding",
         "cohomological-embedding-table1-data",
         "cohomological-embedding-proof",
@@ -296,7 +295,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Bring fibres, the inter-nucleon channel, and charge conjugation",
+      title: "Bring fibres, colour-weighted crossings, and charge conjugation",
       label: "sec:bring-fibres-charge-conjugation",
       renamedFrom: ["sec:brings-surface-orphan-reconnect"],
       blocks: [
@@ -373,7 +372,6 @@ export default chapter({
         "descartes-elliptic-curve-interpretation",
         "archimedean-calabi-yau",
         "descent-one-dim",
-        "archimedean-chirality",
         "light-cone-affine",
         "descartes-braid-structure-generality",
         "descartes-knot-eigenbasis-derivation",

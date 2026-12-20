@@ -66,7 +66,7 @@ $$
 >
 > **(a) Restrict to the radical quotient.** Read $C_{\dim_q}$ and the identity on $\mathrm{TL}_n(q) = H_n(q)/I_n$, i.e. sum only over $\ell(\lambda) \leq 2$. The identity then holds verbatim with a smaller right-hand side. **Cost:** every published value computed through the co-Casimir, in particular Term 4 of the six-term mass identity $\mathrm{tr}(G^{-1} \cdot D)$, is computed on a different index set and would change accordingly.
 >
-> **(b) Retire the co-Casimir route.** Drop it alongside the refuted Frobenius / co-Casimir deuteron result. **Cost:** Term 4 loses its derivation and the six-term identity is reduced to five derived terms plus a gap.
+> **(b) Retire the co-Casimir route.** Drop it alongside the refuted Frobenius / co-Casimir result on the two-block atom word. **Cost:** Term 4 loses its derivation and the six-term identity is reduced to five derived terms plus a gap.
 >
 > Until this is decided, Term 4 cannot simultaneously retain its published value and assert that the co-Casimir identity holds on $H_n(R,q)$ at $z = q^{3}/(q^{2}+1)$.
 

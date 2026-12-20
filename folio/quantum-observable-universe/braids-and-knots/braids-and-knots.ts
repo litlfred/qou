@@ -224,7 +224,6 @@ export default chapter({
         "murphy-basis",
         "murphy-basis-proof",
         "hoefsmit-ew-cell-content",
-        "hoefsmit-ew-cell-content-table1-data",
         "hoefsmit-ew-cell-content-table2-data",
         "feynman-eigenbasis-decomposition",
         "feynman-eigenbasis-decomposition-proof",
@@ -252,9 +251,9 @@ export default chapter({
       ],
     }),
 
-    // ── Lepton–meson parallel ──────────────────────────────────────────
+    // ── Frobenius bridge ──────────────────────────────────────────
     section({
-      title: "Leptons, mesons, and the Hoefsmit Frobenius bridge",
+      title: "Two-strand channels, the Hoefsmit block $V_{(2,1)}$, and the Frobenius bridge",
       label: "sec:lepton-meson-parallel",
       blocks: [
         "lepton-meson-parallel-intro",
@@ -269,7 +268,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Amphichiral cusp parity, meridian boosts, and meson fusion",
+      title: "Amphichiral cusp parity, meridian boosts, and $q$-Clebsch–Gordan fusion",
       label: "sec:amphichiral-cusp-meridian-fusion",
       blocks: [
         "amphichiral-cusp-meridian-fusion-intro",
@@ -420,7 +419,6 @@ export default chapter({
         "winding-parity-sign-transport",
         "figure-eight-reeb-rotation-reeb-reading",
         "figure-eight-reeb-theta-value",
-        "figure-eight-muon-anchor-reading",
         "shaped-tetrahedra-qsc-and-nonabelian-stokes-complements",
         "vertex-operator-affine-coordinate",
         "maximal-torus-kms-csco-and-sl3-modular",
