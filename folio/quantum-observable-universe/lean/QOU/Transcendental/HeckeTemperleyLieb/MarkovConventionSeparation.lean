@@ -63,9 +63,9 @@ Archimedean step: T2 markovZC_eq_kernel_sqrt (the real square root `√q`; the k
 
 namespace QOU.BraidKnot
 
-export QOU.Core.MarkovConventionKernel (markovKernel markovZD sq_add_one_pos markovKernel_le_half
-  neg_half_le_markovKernel half_lt_markovZD no_kernel_instantiation_is_conventionD markovZD_one
-  markovZD_eq_sq_mul_kernel)
+export QOU.Core.MarkovConventionKernel (markovKernel markovZD markovZD_eq_sq_mul_kernel
+  two_mul_markovZD_one sq_add_one_pos inverse_pos two_mul_markovKernel_le_one
+  neg_one_le_two_mul_markovKernel one_lt_two_mul_markovZD no_kernel_instantiation_is_conventionD)
 
 /-- Convention **C**, excised. Kept here only as the object being separated. -/
 noncomputable def markovZC (q : ℝ) : ℝ := Real.sqrt q / (q + 1)
@@ -78,7 +78,7 @@ theorem markovZC_one : markovZC 1 = 1 / 2 := by
 what the Tier-2 generic form is, for `0 ≤ q`. -/
 theorem markovZC_eq_kernel_sqrt {q : ℝ} (hq : 0 ≤ q) :
     markovZC q = markovKernel (Real.sqrt q) := by
-  rw [markovZC, markovKernel, Real.sq_sqrt hq]
+  rw [markovZC, markovKernel, Real.sq_sqrt hq, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- **Corollary for the migration.** At any substrate point above `q = 1` the
 two conventions are unequal, so a file that defines its Markov parameter through
@@ -86,7 +86,8 @@ the kernel is convention C and stays convention C however it is instantiated. -/
 theorem markovZC_ne_markovZD {q : ℝ} (hq : 1 < q) (hq0 : 0 ≤ q) :
     markovZC q ≠ markovZD q := by
   intro h
-  exact no_kernel_instantiation_is_conventionD hq
-    ⟨Real.sqrt q, by rw [← markovZC_eq_kernel_sqrt hq0, h]⟩
+  exact no_kernel_instantiation_is_conventionD hq (sq_add_one_pos q).ne'.isUnit
+    ⟨Real.sqrt q, (sq_add_one_pos _).ne'.isUnit, by
+      rw [← markovZC_eq_kernel_sqrt hq0, h]⟩
 
 end QOU.BraidKnot
