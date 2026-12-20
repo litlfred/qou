@@ -1,0 +1,17 @@
+b_pair (corpus bond, MeV)      = 2.27828018651
+m_pi (Cal_pi, MeV)             = 13957039/100000
+m_N (corpus p,n mean, MeV)     = 938.910134145
+T(a) Fermi kinetic at d = a    = 189.124505286 MeV
+
+nearest neighbours (6 bonds): K = 27.6706535637161, x* in [2.725367844, 2.725367846], d*/lambda_pi = x*/2 = 1.3626839, e(d*) = 11.792614 MeV
+plus second shell (S4): K = 27.6706535637161, x* in [2.583007989, 2.583007989], d*/lambda_pi = x*/2 = 1.2915040
+
+S1 (unique positive root): HOLDS
+S2 (2.5 <= x* <= 3.5, the test): HOLDS
+S3 (bound, e(d*) < 0): FAILS
+S4 (second shell moves x* by < 0.2; reported, not scored): HOLDS (shift 0.142360)
+
+Post-hoc, not preregistered (exact, symbolic):
+  e''(x*) = (6 b/x*^2)(1 + x* - x*^2): a minimum iff x* < phi = 1.618...
+  e(x*)   = 3 b (x* - 1): bound iff x* < 1
+  here x* = 2.7253678 > phi, so the stationary point is a local MAXIMUM (a barrier), not saturation
