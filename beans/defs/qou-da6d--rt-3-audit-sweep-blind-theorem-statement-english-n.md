@@ -106,3 +106,5 @@ Claimed by thread "Plan the paper's illustrations" (prose lane), branch claude/r
 - 2026-12-20 pass 13 done: 20 blocks (offset 230), cumulative 267/849. Lean G14 A2 T1 W3. Doc docs/audits/2026-12-20-roundtrip-blind-audit-pass13.md, PR #16088 (issue #16087). Verified: P19 d=−[2] vs e²=[2]e; P13 "rank n²" should be n⁴, Lean covers only integer inequalities; P01 tabulated B in statement. Bean stays open for pass 14+.
 
 - 2026-12-20 pass 14 done: 20 blocks (offset 250), cumulative 287/849. Lean G13 A2 T1 W4. PR #16105 (issue #16104). Verified: P18 H3 spectrum lists 5 of 6 eigenvalues, kernel called braid-symmetric is the q-antisymmetriser; P05 bond terms vanish only off canonical z. Next: pass 15 from offset 270 (39 fresh left in the offset-250 draw).
+
+- 2026-12-20 pass 15 done: 20 blocks (offset 270), cumulative 307/849. Lean G14 A3 T1 W2. PR #16119 (issue #16118). Verified: P13 gram-matrix-h3-symbolic names the radical q-antisymmetriser vs pass-14 P18 "braid-symmetric"; P03 cycle -q^-2 needs non-symmetric q-integers; P17 connections lack inhomogeneous term. Next: pass 16 from offset 290 (18 fresh left in the offset-270 draw).
