@@ -1,8 +1,8 @@
 ---
 # qou-6ks0
 $schema: bean/1.0.0
-title: 'Formalise E_1 of the length spectral sequence as Hochschild cohomology of the nil-Coxeter algebra (rem:gb-spectral-sequence-first-page)'
-status: todo
+title: Formalise E_1 of the length spectral sequence as Hochschild cohomology of the nil-Coxeter algebra (rem:gb-spectral-sequence-first-page)
+status: in-progress
 type: task
 priority: low
 tags:
@@ -11,7 +11,7 @@ tags:
     - spectral-sequence
     - nil-coxeter
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-14T23:38:48Z
+updated_at: 2026-12-20T12:41:21Z
 parent: qou-rtxm
 ---
 
@@ -20,3 +20,7 @@ Owner card 2026-12-11 "Formalise part 1, cite Weibel" for prop:gb-spectral-seque
 ## Done when
 
 A Lean theorem: for an algebra with a basis split filtration whose top-weight multiplication is a graded algebra B, gr^p of the Hochschild cochain complex is the weight-p Hochschild cochain complex of B, with d_0 its coboundary; instantiated for H_n(R, q) and the nil-Coxeter algebra; then the remark is promoted back into the proposition.
+
+
+
+2026-12-20: claimed (drum/spectral lane, session_01Qmmkt5LeXbk4ouGh7HoCAR). Working the generic Lean theorem on branch claude/qou-6ks0-hochschild-gr.

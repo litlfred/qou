@@ -4,11 +4,12 @@ $schema: bean/1.0.0
 title: 'Settle conj:gravity-spectral-prefactor: Catalan''s $G$ as the universal-residue prefactor of the unified mass formula'
 status: todo
 type: task
+priority: normal
 tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:38:12Z
-updated_at: 2026-12-07T23:38:12Z
+updated_at: 2026-12-20T12:41:21Z
 parent: qou-dtrs
 ---
 
@@ -18,3 +19,7 @@ Tracking bean for the conjecture block `folio/quantum-observable-universe/observ
 Either (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.
 
 Created by the observations result-completeness drain (epic qou-dtrs).
+
+
+
+2026-12-20 triage (drum/spectral lane): left todo. A gravity-sector conjecture needing an owner steer on direction; no derivation route from the vacuum ring found in this pass. Not claimed.

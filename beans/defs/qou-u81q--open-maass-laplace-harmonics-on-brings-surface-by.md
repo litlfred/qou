@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-27T21:59:36Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-20T12:41:22Z
 parent: b9cj
 ---
 
@@ -48,3 +48,7 @@ Bring's group = O^1(√5) in the maximal order of (−1, φ / Q(√5)) (Takeuchi
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: structural carriers and constructions (card G2).
+
+
+
+2026-12-20 triage (drum/spectral lane): left todo. The algebraic half is on main (#9855); the analytic Maass values need transcendental numerics that may not enter a proof. Nothing tractable without a new exact route.

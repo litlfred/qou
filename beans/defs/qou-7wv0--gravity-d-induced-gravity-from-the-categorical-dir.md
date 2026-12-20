@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: low
 created_at: 2026-11-29T16:44:45Z
-updated_at: 2026-11-29T16:44:45Z
+updated_at: 2026-12-20T12:41:22Z
 parent: qou-e5dy
 ---
 
@@ -19,3 +19,7 @@ prop:dirac-power-expansion (QOU/Core/DiracPowerExpansion.lean, sorry-free): over
 
 ## 2026-12-03: candidate wedge_q
 PR #11040 (issue #11038): Woronowicz q-antisymmetriser P = [2]^-1 (q - sigma), sorry-free (P^2 = P, sigma P = -q^-1 P). Still open: whether Omega^1 (x) Omega^1 carries that braiding, and star_q. Note: docs/audits/2026-12-03-woronowicz-wedge-and-d2-split.md.
+
+
+
+2026-12-20 triage (drum/spectral lane): left todo. A gravity-sector conjecture needing an owner steer on direction; no derivation route from the vacuum ring found in this pass. Not claimed.
