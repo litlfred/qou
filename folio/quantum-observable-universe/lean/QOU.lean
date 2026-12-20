@@ -1248,6 +1248,7 @@ import QOU.Core.OddModulus
 import QOU.Core.OddPowerStep
 import QOU.Core.OhtsukiKappaDependence
 import QOU.Core.OneHandedVertexRate
+import QOU.Core.ModularSlotWeight
 import QOU.Core.OntologicalTranscriptionAndCountingTower
 import QOU.Core.OpenProblemChecks
 import QOU.Core.OpenProblemQSeries
@@ -1580,6 +1581,7 @@ import QOU.FluidDynamics.CrowInstabilityDispersion
 import QOU.FluidDynamics.DECYekutieliStokes
 import QOU.FluidDynamics.DiscreteLichnerowicz
 import QOU.FluidDynamics.DiscreteQuantumPressure
+import QOU.FluidDynamics.KestenFusionGap
 import QOU.FluidDynamics.DiscreteWeylConjugation
 import QOU.FluidDynamics.EquatorialPolarKineticAndSimplicialHodge
 import QOU.FluidDynamics.EuclideanColeHopf
@@ -4311,6 +4313,8 @@ import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.VolumeConjectureFiveTw
 import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.VolumeConjectureFiveTwoCLiTwoExt
 import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.VolumeConjectureFiveTwoWired
 import QOU.Transcendental.MassTheory.FormBMeasureBettiBridge
+import QOU.Transcendental.MassTheory.FormCDefectNoSecondOrderGerm
+import QOU.Transcendental.MassTheory.FormCMasslessBoseLine
 import QOU.Transcendental.MassTheory.FormCMellinOrder
 import QOU.Transcendental.MassTheory.FormCThermalInsertion
 import QOU.Transcendental.MassTheory.FormCQWalkLocatedCuts
@@ -5724,6 +5728,8 @@ import QOU.Transcendental.Realisation.CutArithmeticRealisation
 import QOU.Transcendental.Realisation.CutArithmeticSignedRealisation
 import QOU.Transcendental.Realisation.CutOrderRealisation
 import QOU.Transcendental.Realisation.CutRealisation
+import QOU.Transcendental.Realisation.KestenNormRealisation
+import QOU.Transcendental.Realisation.ModularSlotRealisation
 import QOU.Transcendental.Realisation.DividedPowerRatRealisation
 import QOU.Transcendental.Realisation.FactorialDividedPowerRealisation
 import QOU.Transcendental.Realisation.HasseDeltaRealisation
