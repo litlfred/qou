@@ -947,6 +947,7 @@ import QOU.Core.C1SeriesCoeffs
 import QOU.Core.CalculusDimensionObstruction
 import QOU.Core.CatalanConstantTermPeriodResidues
 import QOU.Core.CategoricalBraKet
+import QOU.Core.CategoricalDiracOddPair
 import QOU.Core.CategoricalDqSquared
 import QOU.Core.CategoricalDynamics
 import QOU.Core.CategoricalHamiltonianLegendre
@@ -1023,6 +1024,7 @@ import QOU.Core.DilogPentagonAssociator
 import QOU.Core.DiprotonResponseClosedForm
 import QOU.Core.DiprotonSecondOrder
 import QOU.Core.DiracHorizontalVerticalWeights
+import QOU.Core.DiracOperatorBridges
 import QOU.Core.DividedPowerGrowth
 import QOU.Core.E0PlanckReading
 import QOU.Core.E0ReductionWordCount
