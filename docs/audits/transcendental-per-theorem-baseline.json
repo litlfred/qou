@@ -557,7 +557,7 @@
   "QOU/Transcendental/Observations/QCltEsseenSharpKernel.lean": 19,
   "QOU/Transcendental/Observations/QCltEsseenSharpMarkov.lean": 4,
   "QOU/Transcendental/Observations/QCltEsseenSmoothing.lean": 27,
-  "QOU/Transcendental/Observations/QCltFreeEnergyDensity.lean": 7,
+  "QOU/Transcendental/Observations/QCltFreeEnergyDensity.lean": 2,
   "QOU/Transcendental/Observations/QCltMarkovJonesFaithfulReal.lean": 2,
   "QOU/Transcendental/Observations/QCltMarkovJonesLawS.lean": 2,
   "QOU/Transcendental/Observations/QCltMarkovJonesPositivity.lean": 3,
