@@ -7,6 +7,7 @@ export default proposition({
   tags: ["braid-group", "mtc", "anyons", "fractional-statistics"],
   uses: ["def:observable-mtc"],
   cites: ["kitaev2006", "kassel1995"],
+  tracking: ["qou-d6of"],
   provedIn: {
     cite: "kassel1995",
     locator:
