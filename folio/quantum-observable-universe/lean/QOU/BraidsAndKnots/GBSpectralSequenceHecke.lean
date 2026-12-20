@@ -51,10 +51,12 @@ Both proofs are inductions on `ℓ u` along a left descent. For (a): `c(su, w, z
 `z = (su)w`, if lengths add, and `T_s T_z` only `v = sz = uw`, if `ℓ(sz) = ℓ z + 1`; the two
 length conditions together say `ℓ(uw) = ℓ u + ℓ w`, by `ℓ((su)w) ≤ ℓ(su) + ℓ w`.
 
-**Not formalised here.** That structure constants with `IsHeckeTable` exist for `S_n` with
-`n ≥ 4` (the `T_w` are a basis of `H_n(R, q)`, [geckpfeiffer2000] Thm. 4.4.6), and a
-`CoxeterSystem (CoxeterMatrix.Aₙ _) (Equiv.Perm (Fin n))` instance (not in Mathlib at the
-pinned revision); `E₁ = H(E₀)` ([weibel1994] §5.4).
+**Elsewhere.** The length data of `S_{n+1}` (adjacent transpositions, inversion count) is
+`PermLength.permLengthData` in `GBSpectralSequencePerm`, which does not go through a
+`CoxeterSystem` instance (none for `Equiv.Perm (Fin n)` in Mathlib at the pinned revision);
+the existence of structure constants with `IsHeckeTable` is `GBSpectralSequenceHeckeExists`,
+and for `S_{n+1}` `PermLength.permHeckeC_isHeckeTable`. **Not formalised:** `E₁ = H(E₀)`
+([weibel1994] §5.4).
 
 Ring-first: no field, no fraction, no `classical`; case splits are on decidable equality of
 `W` and on natural-number equalities of lengths.
