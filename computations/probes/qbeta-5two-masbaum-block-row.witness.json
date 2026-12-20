@@ -1,15 +1,15 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-08-30T04:51:15.627944+00:00",
-  "commitSha": "091916d186dde354770d7f8ab5d3135253f95944",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-20T13:15:03.214052+00:00",
+  "commitSha": "fd7b012ef9626ff76faf0c632e6688532ce07c71",
   "assertions": [
     {
       "name": "truncated_series_matches_fconv",
-      "computed": "0.22593988612649847566255711192997276945013189394986239610316",
+      "computed": "0.225939886126498475662557111929972769450131893949862396103160",
       "expected": 0.0,
       "passed": true,
-      "tolerance": 1.4397054075439577,
+      "tolerance": "1.43970540754395774083170643522035210519110664598499106046230",
       "source": "exact-series truncation vs committed F_conv within the truncation bound"
     },
     {
@@ -19,28 +19,38 @@
       "passed": true,
       "tolerance": "0.5",
       "source": "the 18 printed GGM H-tables reproduced by the basis generator at the probe truncation"
+    },
+    {
+      "name": "solve_family_completed",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "all 21 pre-registered exact solves completed and recorded"
     }
   ],
   "allPassed": true,
   "durationMs": 0,
   "computation": "qbeta-5two-masbaum-block-row",
   "scriptFile": "qbeta_5two_masbaum_block_row_probe.py",
-  "scriptHash": "b139af514a9b",
-  "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
+  "scriptHash": "3f290d1579e3",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "ac75fea5c01de435"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -51,10 +61,6 @@
   "description": "B1.3 (bean qou-hrmo): the λ-row selection question answered by exact formal-series linear algebra — the Masbaum tail built as an exact u-series from the integer-Laurent C_n, its u-parity recorded, and its membership in the ℚ-span of the 18 GGM block series H±_(j,λ) (re-gated against the printed tables at the probe truncation) decided by exact rational rank/solve over a pre-registered dressed family (q;q)_∞^p·q^s·F, p ∈ −3..3, s ∈ 0..2 — every solve reported, a solution means every residual order vanishes identically. No numerics in the decision; the numeric F_conv gate is truncation-consistency only. auditOnly; no c_k wired; no fit.",
   "contentBlock": "prop:phi-b-unitary-bar-odd",
   "data": {
-    "solve_family_completed": {
-      "value": 21,
-      "source": "all 21 pre-registered exact solves completed and recorded"
-    },
     "u_parity": {
       "odd_u_terms": 0,
       "parity": "even (integer-q series)",

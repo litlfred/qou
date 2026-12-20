@@ -59,6 +59,8 @@ value enters this file.
 
 -- Ref: [leitner2026] prop:em-coupling-bring-zero-mode
 -- Ref: [leitner2026] rem:em-coupling-chern-simons
+
+Archimedean step: T3 csShift_one
 -/
 
 namespace QOU.AlphaEM.ClassicalLimit
@@ -95,65 +97,8 @@ def csTower (T κ q : ℝ) : ℝ :=
 theorem csShift_one : csShift 1 = 0 := by
   simp [csShift]
 
-/-- The CS shift tends to `0` as `q → 1`. -/
-theorem csShift_tendsto_zero : Tendsto csShift (𝓝 1) (𝓝 0) := by
-  have hc : ContinuousAt csShift 1 := by
-    unfold csShift
-    have hinv : ContinuousAt (fun q : ℝ => q⁻¹) 1 :=
-      continuousAt_inv₀ one_ne_zero
-    fun_prop (disch := exact one_ne_zero)
-  simpa [csShift_one] using hc.tendsto
-
-/-- **The CS tower is the bare tree at `q = 1`, for every `κ` and every `T`.** -/
-theorem csTower_at_one (T κ : ℝ) : csTower T κ 1 = T := by
-  simp [csTower, csShift_one]
-
-/-- `H(1) = 1/(4π)`. -/
-theorem formBH_one : formBH 1 = 1 / (4 * Real.pi) := by
-  unfold formBH
-  have hπ : Real.pi ≠ 0 := Real.pi_ne_zero
-  field_simp
-  norm_num
-
 /-- `h(1) = 0`: the Schwinger factor is invisible at `q = 1`. -/
 theorem hecke_one : hecke 1 = 0 := by simp [hecke]
-
-/-- At `q = 1` the Form-B relation no longer depends on `c`. -/
-theorem isFormB_one_iff (T c α : ℝ) :
-    IsFormB T c 1 α ↔ 1 / α = T + zeroMode + α / (4 * Real.pi) := by
-  unfold IsFormB
-  rw [hecke_one, formBH_one]
-  constructor <;> intro h <;> (rw [h]; ring)
-
-theorem zeroMode_pos : 0 < zeroMode := by
-  unfold zeroMode; have := Real.pi_pos; positivity
-
-/-- **Every positive Form-B coupling at `q = 1` has `1/α > T + 2/(3π)`**, for
-    every Schwinger coefficient `c`. -/
-theorem formB_at_one_gt (T c α : ℝ) (hα : 0 < α) (h : IsFormB T c 1 α) :
-    T + zeroMode < 1 / α := by
-  rw [isFormB_one_iff] at h
-  rw [h]
-  have : 0 < α / (4 * Real.pi) := by have := Real.pi_pos; positivity
-  linarith
-
-/-- **Form B and the CS tower disagree at `q = 1`, whatever `c`, `κ` and `T`.**
-    A positive Form-B coupling `α` at `q = 1` never has `1/α` equal to the CS
-    tower's value there. -/
-theorem formB_ne_csTower_at_one (T c κ α : ℝ) (hα : 0 < α)
-    (h : IsFormB T c 1 α) : 1 / α ≠ csTower T κ 1 := by
-  rw [csTower_at_one]
-  have := formB_at_one_gt T c α hα h
-  have := zeroMode_pos
-  intro heq
-  linarith
-
-/-- **Form A and Form B coincide at `q = 1`.**  The Schwinger coefficient is the
-    only thing separating them, and it multiplies `h² = 0` there.  So A and B are
-    one construction; the CS tower is another. -/
-theorem formA_iff_formB_at_one (T c α : ℝ) :
-    IsFormB T 0 1 α ↔ IsFormB T c 1 α := by
-  rw [isFormB_one_iff, isFormB_one_iff]
 
 /-! ## Forms A and B each define a unique small coupling
 
@@ -220,17 +165,6 @@ theorem formB_large_root (S H k α : ℝ) (hS : 0 < S) (hH : 0 < H) (hα : 0 < �
   push_neg at hc
   nlinarith
 
-/-- The Form-A/B equation at `q > 0` in the shape of `IsFormB`. -/
-theorem isFormB_existsUnique_small (T c q : ℝ) (hT : 0 < T) (hq : 0 < q)
-    (h2 : 2 * (c * hecke q ^ 2) ≤ T + zeroMode) :
-    ∃! α, α ∈ Set.Ioc 0 (1 / (T + zeroMode)) ∧ IsFormB T c q α := by
-  have hS : 0 < T + zeroMode := by have := zeroMode_pos; linarith
-  have hH : 0 < formBH q := by unfold formBH; have := Real.pi_pos; positivity
-  obtain ⟨α, hα, huniq⟩ := formB_existsUnique_small _ _ _ hS hH h2
-  refine ⟨α, ⟨hα.1, by unfold IsFormB; rw [hα.2]⟩, ?_⟩
-  rintro β ⟨hβ1, hβ2⟩
-  exact huniq β ⟨hβ1, by unfold IsFormB at hβ2; rw [hβ2]⟩
-
 /-! ## The CS Gram ratio is regular at `q = 1`
 
 `κ(q) = det G_cl / det G_q`, with `G_q` the `q`-integer substitution used by
@@ -258,22 +192,6 @@ def detGcl : ℝ :=
   (Real.pi ^ 2 * (10 / 9) + Real.pi ^ 2 * 8 ^ 2 / 18 ^ 2) *
       (Real.pi ^ 2 * (16 / 15) + Real.pi ^ 2 * 8 ^ 2 / 15 ^ 2) -
     (Real.pi ^ 2 * 17 ^ 2 / (18 * 15)) ^ 2
-
-theorem detGcl_eq : detGcl = Real.pi ^ 4 * (45375 / 72900) := by
-  unfold detGcl; ring
-
-theorem detGcl_ne_zero : detGcl ≠ 0 := by
-  rw [detGcl_eq]; have := Real.pi_pos; positivity
-
-/-- **`G_q(1) = G_cl`**: the `q`-deformed Gram determinant equals the classical one. -/
-theorem detGq_one : detGq 1 = detGcl := by
-  simp only [detGq, qN_one, gramDiag, detGcl]
-  push_cast
-  ring
-
-/-- **`κ(1) = 1`.** -/
-theorem kappa_one : detGcl / detGq 1 = 1 := by
-  rw [detGq_one]; exact div_self detGcl_ne_zero
 
 end
 

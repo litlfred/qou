@@ -5,6 +5,7 @@ import QOU.Core.ImaginaryUnitZpow
 import QOU.Core.TwistFillingNZAlgebra
 import QOU.Core.FillingContraction
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial
+import QOU.Transcendental.BraidKnotOctonion.KummerRadial.Kummer
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingVolume
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingVolume.CurveVolumeEqTwistVolume
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune

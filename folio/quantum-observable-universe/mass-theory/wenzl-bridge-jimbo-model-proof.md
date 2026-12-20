@@ -1,4 +1,4 @@
-*Proof.* The idea is that the Jimbo model supplies one explicit Markov trace, and that a Markov trace with a given parameter is unique, so it has to be Wenzl's.
+The idea is that the Jimbo model supplies one explicit Markov trace, and that a Markov trace with a given parameter is unique, so it has to be Wenzl's.
 
 *Part 1.* The weighted trace is a trace because $\mathrm{Tr}(K_V^{\otimes(n+1)}\,\cdot\,)$ is cyclic on the image of $\rho$: $K_V^{\otimes(n+1)}$ commutes with every $\check R_i$, since $\check R$ preserves weights. It is normalised because $\mathrm{Tr}(K_V) = 1 + q^2 + \dots + q^{2(d-1)} = [d]_{q^2}$, and it is compatible with the inclusion $H_n \subset H_{n+1}$ because $\rho$ of an element of $H_n$ is $\rho(x) \otimes \mathrm{id}_V$. The Markov property comes from a partial trace over the last strand. For $x \in H_n$, tracing out the last copy of $V$ in $\rho(x \sigma_n)$ leaves $\rho(x)$ times the partial trace of a single crossing, and the curl identity $q \sum_{t} (K_V)_{t}\, \check R_{(u,t),(v,t)} = (q^2)^d\, \delta_{uv}$ says that partial trace is the scalar $(q^2)^d/q$. Dividing by the normalisation $[d]_{q^2}$ gives $z_d$.
 

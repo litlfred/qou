@@ -51,7 +51,6 @@ open QOU.KnotTheory QOU.KnotRegistry
 namespace QOU.Archimedean
 open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.ConstantOffOnePoint
 
-
 /-! ## §0  Catalan's constant (used in `vol_B3 := 8 · G`)
 
 `catalan_G` and its numerical bounds were previously declared in
@@ -152,7 +151,6 @@ theorem catalan_G_pos : catalan_G > 0 := by
   have h := catalan_G_numerical_bounds
   linarith [h.1]
 
-
 /-! ## §1  Volume extraction
 
 The three QOU volumes used in `SingleVolumeIrrational` /
@@ -179,7 +177,6 @@ The three QOU volumes used in `SingleVolumeIrrational` /
     `observations/skein-mass-relation.lean` — while the rest of the
     corpus has `2 · Cl₂(π/3)` correctly. -/
 noncomputable def vol_4_1 : ℝ := figureEightEntry.volume.value
-
 
 /-- Hyperbolic volume of the three-twist knot 5₂ (strange quark
     per `computations/substrate/knot-volumes.witness.json`
@@ -210,7 +207,6 @@ noncomputable def vol_4_1 : ℝ := figureEightEntry.volume.value
     there for full provenance. -/
 noncomputable def vol_5_2 : ℝ := 2.82812208833078
 
-
 /-- Hyperbolic volume of the Borromean rings 𝓑₃ (nucleon).
 
     **Exact**: `Vol(𝓑₃) = 8 · G` where `G` is Catalan's constant
@@ -230,9 +226,7 @@ noncomputable def vol_5_2 : ℝ := 2.82812208833078
             601-606. DOI: 10.2307/2045438. -/
 noncomputable def vol_B3 : ℝ := 8 * catalan_G
 
-
 /-! ## §2  Positivity (proved) -/
-
 
 /-- Vol(4₁) > 0. -/
 -- Ref: [turaev2010] Turaev, "Quantum Invariants of Knots and 3-Manifolds," de Gruyter 2010
@@ -240,13 +234,11 @@ theorem vol_4_1_pos : vol_4_1 > 0 := by
   unfold vol_4_1 figureEightEntry vol_figure_eight
   norm_num
 
-
 /-- Vol(5₂) > 0. -/
 -- Ref: [turaev2010] Turaev, "Quantum Invariants of Knots and 3-Manifolds," de Gruyter 2010
 theorem vol_5_2_pos : vol_5_2 > 0 := by
   unfold vol_5_2
   norm_num
-
 
 /-- Vol(𝓑₃) > 0.  Proof: `vol_B3 = 8 · catalan_G` and `catalan_G > 0`. -/
 -- Ref: [turaev2010] Turaev, "Quantum Invariants of Knots and 3-Manifolds," de Gruyter 2010
@@ -255,21 +247,10 @@ theorem vol_B3_pos : vol_B3 > 0 := by
   have := catalan_G_pos
   linarith
 
-
 /-! ## §3  Nonzero (corollaries of positivity) -/
-
-
-/-- Vol(4₁) ≠ 0. -/
-theorem vol_4_1_ne_zero : vol_4_1 ≠ 0 := ne_of_gt vol_4_1_pos
-
 
 /-- Vol(5₂) ≠ 0. -/
 theorem vol_5_2_ne_zero : vol_5_2 ≠ 0 := ne_of_gt vol_5_2_pos
-
-
-/-- Vol(𝓑₃) ≠ 0. -/
-theorem vol_B3_ne_zero : vol_B3 ≠ 0 := ne_of_gt vol_B3_pos
-
 
 /-! ## §4  Pairwise distinctness (proved from numerical bounds)
 
@@ -278,34 +259,6 @@ proofs need the `catalan_G_numerical_bounds` axiom to convert the
 symbolic bound `0.915 < G < 0.916` into the concrete numerical
 gap `vol_B3 ∈ (7.32, 7.328)` separating it from the 4₁ / 5₂
 literals. -/
-
-/-- Vol(4₁) ≠ Vol(𝓑₃).  Proof: 4₁ ≈ 2.030 < 7.32 < 8·G = vol_B3. -/
-theorem vol_4_1_ne_vol_B3 : vol_4_1 ≠ vol_B3 := by
-  unfold vol_4_1 vol_B3 figureEightEntry vol_figure_eight
-  have ⟨hlo, _⟩ := catalan_G_numerical_bounds
-  intro h
-  linarith
-
-
-/-- Vol(4₁) ≠ Vol(5₂). -/
-theorem vol_4_1_ne_vol_5_2 : vol_4_1 ≠ vol_5_2 := by
-  unfold vol_4_1 vol_5_2 figureEightEntry vol_figure_eight
-  norm_num
-
-
-/-- Vol(5₂) ≠ Vol(𝓑₃).  Proof: 5₂ ≈ 2.828 < 7.32 < 8·G = vol_B3. -/
-theorem vol_5_2_ne_vol_B3 : vol_5_2 ≠ vol_B3 := by
-  unfold vol_5_2 vol_B3
-  have ⟨hlo, _⟩ := catalan_G_numerical_bounds
-  intro h
-  linarith
-
-
-/-- All three QOU hyperbolic volumes are pairwise distinct. -/
-theorem pairwise_distinct :
-    vol_4_1 ≠ vol_5_2 ∧ vol_4_1 ≠ vol_B3 ∧ vol_5_2 ≠ vol_B3 :=
-  ⟨vol_4_1_ne_vol_5_2, vol_4_1_ne_vol_B3, vol_5_2_ne_vol_B3⟩
-
 
 /-! ## §5  Tower-level volume decomposition (Conjecture, bean qou-12ge)
 
@@ -335,7 +288,6 @@ structure VolumeTowerDecomposition where
   /-- Classical limit: at level 0, the baseline holonomy gives
       the dominant contribution. -/
   baseline_dominant : levelContribution 0 > 0
-
 
 /-- Baseline tower decomposition: all volume concentrated at level 0.
 
@@ -370,7 +322,6 @@ noncomputable def baselineDecomposition
     exact hasSum_ite_eq 0 vol
   baseline_dominant := by simpa using hvol
 
-
 /-- Non-collapsing geometric tower decomposition:
     `Φ_n(K) = (vol / 2) · (1 / 2)^n > 0` for every level `n : ℕ`, with
     `∑_{n=0}^∞ Φ_n(K) = (vol / 2) · (1 - 1/2)⁻¹ = vol`.
@@ -404,7 +355,6 @@ noncomputable def geometricDecomposition
   baseline_dominant := by
     linarith
 
-
 /-- Every level contribution of `geometricDecomposition` is strictly positive. -/
 theorem geometricDecomposition_level_pos
     (tower : QOU.Torsion.RecursiveBraneTower) (vol : ℝ) (hvol : 0 < vol) (n : ℕ) :
@@ -412,13 +362,11 @@ theorem geometricDecomposition_level_pos
   change 0 < (vol / 2) * (1 / 2 : ℝ) ^ n
   positivity
 
-
 /-- Every level contribution of `geometricDecomposition` is non-zero. -/
 theorem geometricDecomposition_level_ne_zero
     (tower : QOU.Torsion.RecursiveBraneTower) (vol : ℝ) (hvol : 0 < vol) (n : ℕ) :
     (geometricDecomposition tower vol hvol).levelContribution n ≠ 0 :=
   ne_of_gt (geometricDecomposition_level_pos tower vol hvol n)
-
 
 /-- Tower decomposition for Vol(4₁) (non-collapsing geometric refinement). -/
 -- Ref: [turaev2010] Turaev, "Quantum Invariants of Knots and 3-Manifolds," de Gruyter 2010
@@ -427,7 +375,6 @@ noncomputable def volumeTowerDecomp_4_1
     VolumeTowerDecomposition :=
   geometricDecomposition tower vol_4_1 vol_4_1_pos
 
-
 /-- Tower decomposition for Vol(5₂) (non-collapsing geometric refinement). -/
 -- Ref: [turaev2010] Turaev, "Quantum Invariants of Knots and 3-Manifolds," de Gruyter 2010
 noncomputable def volumeTowerDecomp_5_2
@@ -435,14 +382,12 @@ noncomputable def volumeTowerDecomp_5_2
     VolumeTowerDecomposition :=
   geometricDecomposition tower vol_5_2 vol_5_2_pos
 
-
 /-- Tower decomposition for Vol(𝓑₃) (non-collapsing geometric refinement). -/
 -- Ref: [turaev2010] Turaev, "Quantum Invariants of Knots and 3-Manifolds," de Gruyter 2010
 noncomputable def volumeTowerDecomp_B3
     (tower : QOU.Torsion.RecursiveBraneTower) :
     VolumeTowerDecomposition :=
   geometricDecomposition tower vol_B3 vol_B3_pos
-
 
 /-- **CS evaluation faithfulness.**
     If the Yekutieli obstruction class κ_n is non-trivial, then
@@ -462,7 +407,6 @@ structure CSEvaluationFaithful where
     Nonempty (ylc.obstructionClass n) →
     vtd.levelContribution n ≠ 0
 
-
 /-- Concrete `CSEvaluationFaithful` witness built from `geometricDecomposition`
     for any positive volume `vol > 0` and any `YekutieliLiftingCondition ℝ`. -/
 noncomputable def csFaithfulOfGeometric
@@ -473,7 +417,6 @@ noncomputable def csFaithfulOfGeometric
   tower_eq := rfl
   faithful := fun n _ => geometricDecomposition_level_ne_zero ylc.tower vol hvol n
 
-
 /-- Concrete `CSEvaluationFaithful` witnesses for `Vol(4₁)`, `Vol(5₂)`, and
     `Vol(𝓑₃)` using the non-collapsing canonical decompositions
     `volumeTowerDecomp_4_1`, `volumeTowerDecomp_5_2`, and `volumeTowerDecomp_B3`. -/
@@ -481,16 +424,13 @@ noncomputable def csFaithful_4_1
     (ylc : QOU.Torsion.YekutieliLiftingCondition ℝ) : CSEvaluationFaithful :=
   csFaithfulOfGeometric ylc vol_4_1 vol_4_1_pos
 
-
 noncomputable def csFaithful_5_2
     (ylc : QOU.Torsion.YekutieliLiftingCondition ℝ) : CSEvaluationFaithful :=
   csFaithfulOfGeometric ylc vol_5_2 vol_5_2_pos
 
-
 noncomputable def csFaithful_B3
     (ylc : QOU.Torsion.YekutieliLiftingCondition ℝ) : CSEvaluationFaithful :=
   csFaithfulOfGeometric ylc vol_B3 vol_B3_pos
-
 
 /-- **Conjecture (Algebraic independence of QOU hyperbolic volumes).**
 
@@ -522,7 +462,6 @@ class HyperbolicVolumeIndependence where
         (f ijk : ℝ) * vol_4_1 ^ ijk.1 * vol_5_2 ^ ijk.2.1 * vol_B3 ^ ijk.2.2) = 0 →
       ∀ ijk, f ijk = 0
 
-
 /-- **Conjecture (Irrationality of a single volume).**
     Vol(4₁) = 2 Cl₂(π/3) = 6 Λ(π/3) is irrational.
 
@@ -535,7 +474,6 @@ class SingleVolumeIrrational where
   vol_5_2_irrational : Irrational vol_5_2
   /-- Vol(𝓑₃) ∉ ℚ. -/
   vol_B3_irrational : Irrational vol_B3
-
 
 /-- **Conjecture (Borel–Zagier for QOU volumes).**
     The three volumes are ℚ-linearly independent: no non-trivial
@@ -550,7 +488,6 @@ class BorelZagierQOU where
       (a₁ : ℝ) * vol_4_1 + (a₂ : ℝ) * vol_5_2 + (a₃ : ℝ) * vol_B3 = 0 →
       a₁ = 0 ∧ a₂ = 0 ∧ a₃ = 0
 
-
 /-- **Tower-noncollapse → independence — typeclass.**
 
     Conjectural Nesterenko-type bridge: any Yekutieli lifting
@@ -561,8 +498,5 @@ class TowerNoncollapseImpliesIndependence
     (_ylc : QOU.Torsion.YekutieliLiftingCondition ℝ) : Prop where
   /-- The independence witness produced by the bridge. -/
   independence : HyperbolicVolumeIndependence
-
-
-
 
 end QOU.Archimedean

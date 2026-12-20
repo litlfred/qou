@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.CechNerveTetrahedron
+import QOU.Transcendental.BraidKnotOctonion.CechNerveTetrahedron.DegH2Injective
 import QOU.Core.Cech.SplitCore
 import QOU.Core.CutLimit
 

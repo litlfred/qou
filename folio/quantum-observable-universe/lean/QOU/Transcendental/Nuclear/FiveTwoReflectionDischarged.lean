@@ -26,7 +26,7 @@ Nothing is assumed: no `sorry`, no axiom, no hypothesis left on `Li`.
 -/
 import QOU.Transcendental.MassTheory.ComplexDilogReflectionExt
 import QOU.Transcendental.MassTheory.ComplexDilogReflectionExt.CLiTwoExtReflection
-import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon
+import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.FiveTwoSaddleSumRuleHolds
 
 namespace QOU.QBeta.FiveTwo
 

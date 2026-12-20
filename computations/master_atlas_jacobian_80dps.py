@@ -426,7 +426,8 @@ def compute_master_atlas() -> dict[str, Any]:
         alpha_inv_exp: mpf = mpf(alpha_entry.value_str)
         sigma_alpha_inv: mpf = mpf(alpha_entry.uncertainty_str)
 
-        m_e: mpf = mpf("0.51099895069")
+        from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+        m_e: mpf = +_CODATA_M_E
         sigma_me: mpf = mpf("0.00000000016")
         m_p_exp: mpf = mpf("938.27208943")
         sigma_mp_exp: mpf = mpf("0.00000029")
@@ -977,9 +978,10 @@ def save_witness(res: dict[str, Any]) -> Path:
         w.add_data("nuclide_summary", res["nuclide_summary"])
 
         # Falsifiable 80-dps precision and round-trip assertions
+        from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
         p_rt_resid = abs(
             mpf(res["observables"]["m_p_MeV"]["pred"])
-            - mpf("0.51099895069") * mpf("1836.152673426")
+            - +_CODATA_M_E * mpf("1836.152673426")
         )
         w.add_assertion(
             "proton_pin_roundtrip_80dps",

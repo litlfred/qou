@@ -13,6 +13,7 @@ default tolerances. No float value enters a reported S.
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -123,9 +124,20 @@ def main():
     gs = json.loads((HERE / "ground-state-readout.witness.json").read_text())
     rows_in = [r for r in gs["rows"] if not r["exact"]]
     print(f"{len(rows_in)} nuclides", flush=True)
+    ckpt = Path(os.environ.get("IP_CHECKPOINT", str(HERE / "ground-state-exact-maximum.checkpoint.jsonl")))
+    done = {}
+    if ckpt.exists():
+        for line in ckpt.read_text().splitlines():
+            if line.strip():
+                row = json.loads(line)
+                done[(row["Z"], row["N"])] = row
+    print(f"checkpoint {ckpt}: {len(done)} done", flush=True)
     out_rows = []
     for r in rows_in:
         z, n = r["Z"], r["N"]
+        if (z, n) in done:
+            out_rows.append(done[(z, n)])
+            continue
         C = Cells(ev, z + n)
         zl = min(z, n)
         s_swap = mp.mpf(r["S_gs_MeV"])
@@ -138,6 +150,8 @@ def main():
                          "S_ip_exact_MeV": fmt(s_ip, 15), "ip_minus_swap_MeV": fmt(s_ip - s_swap, 10),
                          "highs_status": status, "highs_dual_bound_total_float": fmt(dual_total, 12),
                          "swap_search_optimal": optimal_swap})
+        with ckpt.open("a") as fh:
+            fh.write(json.dumps(out_rows[-1]) + "\n")
         print(f"Z={z} N={n} swap={mp.nstr(s_swap, 10)} ip={mp.nstr(s_ip, 10)} "
               f"diff={mp.nstr(s_ip - s_swap, 4)} bound={mp.nstr(dual_total, 10)} {status} "
               f"opt={optimal_swap} {time.time()-t0:.0f}s", flush=True)
