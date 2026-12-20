@@ -5136,3 +5136,6 @@ A 201-item content ledger; every fix is a content change, so it needs the owner.
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: math/content. Verdict: open; math or content, owned elsewhere or too large for this round; no card. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+## 2026-12-20 render-class re-measure (render lane, session https://claude.ai/code/session_01Qmmkt4tjYwXRkDpmxdQaM7)
+The five platform render checks (render-value-resolves, -value-outside-math, -tex-outside-math, -math-parses, -kind-label-once; cat-harness-tools PR 2676) report 0 render defects over all folio blocks after qou PRs 14915 and 16075, so the RENDER half of this ledger is clean. What remains is the math/content half (L-V14, L-V18, L-V28, L-V39, L-V44/45b, L-V46b, L-V63, L-V64), which needs the author. Not claimed.
