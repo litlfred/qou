@@ -16,7 +16,7 @@ The symbol register above is the primary notation index. Notation that a chapter
 | Notation for the categorical action | [sec:categorical-action-notation](#sec:categorical-action-notation) | [Quantum Observable Universes](#chap:qou) |
 | Categorical-action notation for $\mathrm{SU}(2)$ | [ex:categorical-action-notation-su2](#ex:categorical-action-notation-su2) | [Quantum Observable Universes](#chap:qou) |
 | Tanaka–Webster inner product notation | [sec:webster-inner-product](#sec:webster-inner-product) | [Models of QOUs](#chap:models-qou) |
-| Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections | [def:bar-involution](#def:bar-involution) | [Braids and Knots](#chap:path-integrals-braiding) |
+| Bar-involution | [def:bar-involution](#def:bar-involution) | [Braids and Knots](#chap:path-integrals-braiding) |
 | Knot and link notation | [sec:knot-notation-convention](#sec:knot-notation-convention) | [Braids and Knots](#chap:path-integrals-braiding) |
 | Three uses of Markov in this paper | [rem:markov-disambiguation](#rem:markov-disambiguation) | [Braids and Knots](#chap:path-integrals-braiding) |
 | Bar-involution | [rem:bar-involution-properties](#rem:bar-involution-properties) | [Braids and Knots](#chap:path-integrals-braiding) |
