@@ -43,3 +43,9 @@ Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked agains
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platform-migration story, not started in qou. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-20: started, one file at a time (owner card tap 17:58Z, "One file at a time")
+
+Re-checked against today's repos: 11 of the 12 forks listed in October still exist in qou (qa-agent-drain-queue was retired in October).
+1. `scripts/setup-elan-symlinks.sh`: still byte-identical to `cat-harness-tools/scripts/setup-elan-symlinks.sh`. Retired to fsh-guts (`retired-scripts/t11-forks`), and the SessionStart hook runs the platform copy after `mount-fsh-guts.sh`. PR #16441, issue #16440.
+Next: `scripts/install-beans.sh`; then lean-env.sh, setup-lean-toolchain.sh and lean-build-bg.sh, which need platform PRs first because qou is ahead.
