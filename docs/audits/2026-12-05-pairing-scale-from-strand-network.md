@@ -261,3 +261,15 @@ Oka–Yazaki / Stoks–Rijken for the NN ¹S₀ channel in the 27 and the deuter
   with no channel averaging; this is why the output-braiding averages (Addendum 4) miss: the channel is fixed by Y and I, not averaged. Dimension check 1+8+8+10+10̄+27 = 64 passes.
 * **Not derived:** (i) that the pair closure counts the channel's states by the quantum trace of the identity, giving dim_q(27) = 29.43 (a hypothesis; the Lean class `PairClosure27` carries it as `G·A = dim_q(27)·ε`);
   (ii) the unit ε as energy per state; (iii) the q-number convention (q² version misses); (iv) the A-shape. Reading, scope (a), nothing wired; Conditional only behind the Lean class and an owner call.
+
+## Addendum 16 — which doublet does the H2 pair closure act on? (prereg 16, scope (a))
+
+Literature/corpus: Jimbo q-Schur-Weyl; Wigner SU(4); corpus edge-isospin-channels (strands are the isospin doublet, charge symmetry a theorem). Zero fit, exact, 3 trials ([PREREGISTRATION_DOUBLET.md](../../computations/probes/pairing_strand_scale/PREREGISTRATION_DOUBLET.md), [doublet_probe.py](../../computations/probes/pairing_strand_scale/doublet_probe.py)).
+
+| trial | result |
+|---|---|
+| T1 isospin: deuteron (I=0) -> y_(1,1), cell 2.953*y_(1,1) | 67.2 % off AME 2.2246 |
+| T2 spin: deuteron (S=1) -> y_(2), cell 2.953*y_(2) | 0.084 % |
+| T3 one doublet fits deuteron AND the like-pair count (27 share 0.7606 vs y_(2), 1.05 %) | fails: the count needs like pair -> y_(2) (isospin), the deuteron needs spin; spin would send the like pair to y_(1,1) (208 % off) |
+
+Result (scope (a)): no single doublet reproduces both. The corpus Hecke strand is the isospin doublet (derived there), so the deuteron cell holding at 0.084 % is not explained by it; the y_(2)=[3]/[2]^2 identity holds for either doublet and so cannot decide. A decision needs the SU(4) spin-isospin object (class `UqSU4CasimirOfYoungShape`, not written). No Lean class added (nothing derived); nothing wired. Disclosure: the first probe run (wrong e) preceded the prereg commit; the prediction (T3 fails) was written before the corrected run.

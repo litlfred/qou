@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/moller2016-epjconf-131-03002/sections/sec-002",
+  "@type": [
+    "doco:Section"
+  ],
+  "title": "Macroscopic-microscopic model and single-particle shell effects and their benchmarks",
+  "pageStart": 3,
+  "pageEnd": 6,
+  "contains": [
+    "library/moller2016-epjconf-131-03002/blocks/prose-sec-002"
+  ],
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/moller2016-epjconf-131-03002",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/moller2016-epjconf-131-03002",
+  "provenance": "ingested"
+}
