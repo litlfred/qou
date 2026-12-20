@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import QOU.Transcendental.BraidKnotOctonion.CechSubdivMesh
+import QOU.Transcendental.BraidKnotOctonion.CechSubdivMesh.DistLtOfMemFam
 import QOU.Transcendental.BraidKnotOctonion.CechSphereComparison
 import QOU.Transcendental.BraidKnotOctonion.CechSphereComparison.SphereEquivMap
 import Mathlib.GroupTheory.QuotientGroup.Basic
