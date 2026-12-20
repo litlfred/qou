@@ -1,0 +1,27 @@
+---
+# qou-mx63
+$schema: bean/1.0.0
+title: 'matrix-use ratchet: 9 unbaselined entries on main (PRs 15489, 15821)'
+status: in-progress
+type: task
+priority: high
+created_at: 2026-12-20T20:30:00Z
+updated_at: 2026-12-20T20:30:00Z
+---
+
+`python3 scripts/matrix-use-ratchet.py --check` on main reports 9 NEW entries
+(33772 vs baseline 33534) in five files that merged without a baseline row:
+
+| File | type | literal | Case (skills/local/matrix-to-end.md) |
+|---|---|---|---|
+| QOU/MassTheory/FlipSymmetryGenInverse.lean (PR 15821) | 15 | 0 | 1 (generic ring) for the inverse lemmas; residual 5 is case 3 |
+| QOU/MassTheory/NucleonAetherLink.lean (PR 15489) | 26 | 2 | 3/4: concrete 3x3 representations eP0/eP1, rhoP/rhoN |
+| QOU/Nuclear/NPBoundElectronMarkovRatios.lean | 103 | 57 | 3: explicit Fin 4/Fin 6 entry literals |
+| QOU/Nuclear/NPChargeSymmetryTheta.lean | 30 | 8 | 3: S0, S1, K3, G, P on Fin 8 |
+| QOU/Nuclear/NPPremiseNTwoStrand.lean | 4 | 3 | 3: Rj, FF, Sw literals |
+
+## Done when
+- [ ] FlipSymmetryGenInverse inverse lemmas restated over a generic ring (no statement change): 15 -> 5.
+- [ ] Owner decides on the case-3 residual: baseline the counts, or restate the
+  representations as Module.End (a statement change).
+- [ ] `matrix-use-ratchet.py --check` clean on main.
