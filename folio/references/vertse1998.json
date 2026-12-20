@@ -1,0 +1,46 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "vertse1998",
+  "library": {
+    "docId": "arxiv-nucl-th-9802014v1",
+    "dir": "library/arxiv-nucl-th-9802014v1",
+    "stage": "candidates"
+  },
+  "type": "article",
+  "title": "Shell corrections for finite depth potentials: Particle continuum effects",
+  "author": [
+    {
+      "family": "Vertse",
+      "given": "T."
+    },
+    {
+      "family": "Kruppa",
+      "given": "A. T."
+    },
+    {
+      "family": "Liotta",
+      "given": "R. J."
+    },
+    {
+      "family": "Nazarewicz",
+      "given": "W."
+    },
+    {
+      "family": "Sandulescu",
+      "given": "N."
+    },
+    {
+      "family": "Werner",
+      "given": "T. R."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/nucl-th/9802014",
+  "note": "Ingested at library/arxiv-nucl-th-9802014v1/ as a referenced (fair-use) entry; PDF held in litlfred/qou-private library/arxiv-nucl-th-9802014v1/ (owner upload 2026-12-11). Intake table: docs/external/2026-12-11-h2-binding-intake.md."
+}
