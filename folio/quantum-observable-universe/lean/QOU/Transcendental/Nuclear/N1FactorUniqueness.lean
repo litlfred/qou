@@ -45,6 +45,8 @@ statement that the rule's output has the forced phase.
 
 `ℝ` throughout, and genuinely so: every statement is about `Real.cos` and the
 `2π`-periodicity of the reals.  There is no generic-ring content to separate.
+
+Archimedean step: T3 `barMidpoint_eq`. The remaining 7 statement(s) of this file are one per module in the `N1FactorUniqueness/` chain; import `QOU.Transcendental.Nuclear.N1FactorUniqueness.CRuleIsVacuous` for all of them.
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
@@ -79,88 +81,5 @@ theorem barMidpoint_eq (δ a : ℝ) :
   have h2 : (a - (δ - a)) / 2 = a - δ / 2 := by ring
   rw [h1, h2]
   ring
-
-/-- **The constant is FREE.**  For *every* `K`, re-centring by `δ/2` gives a
-bar-invariant factor.  So conditions (i)–(iii) leave `K` unconstrained — a
-proved negative, not an unfound constraint. -/
-theorem const_free (δ K : ℝ) : BarInvariant δ (δ / 2) K := by
-  intro a
-  unfold candidate barPhase
-  have : δ - a - δ / 2 = -(a - δ / 2) := by ring
-  rw [this, Real.cos_neg]
-
-/-- **The phase re-centring is FORCED**, modulo `π`.
-
-Bar-invariance for a nonzero `K` holds **iff** `c = δ/2 - kπ` for some integer
-`k`.  The arc's continuity argument (`c(0) = 0`, `c` continuous) selects
-`k = 0`, giving `c = δ/2`; that selection is outside this statement. -/
-theorem phase_forced {δ c K : ℝ} (hK : K ≠ 0) :
-    BarInvariant δ c K ↔ ∃ k : ℤ, c = δ / 2 - k * π := by
-  constructor
-  · intro h
-    -- Instantiate at `a = c`: the left factor becomes `cos 0 = 1`.
-    have hc := h c
-    unfold candidate barPhase at hc
-    rw [sub_self, Real.cos_zero] at hc
-    have hcos : Real.cos (δ - c - c) = 1 := by
-      have := mul_right_cancel₀ hK hc
-      linarith [this]
-    obtain ⟨n, hn⟩ := (Real.cos_eq_one_iff _).mp hcos
-    exact ⟨n, by linarith [hn]⟩
-  · rintro ⟨k, rfl⟩ a
-    unfold candidate barPhase
-    have hL : δ - a - (δ / 2 - k * π) = -(a - δ / 2) + k * π := by ring
-    have hR : a - (δ / 2 - k * π) = (a - δ / 2) + k * π := by ring
-    rw [hL, hR, Real.cos_add_int_mul_pi, Real.cos_add_int_mul_pi, Real.cos_neg]
-
-/-- The arc's chosen factor `M(a) = cos(a - δ/2)·cos(δ/2)` is bar-invariant —
-the entry-2 bar-midpoint rule's output, in the forced phase. -/
-theorem barMidpoint_barInvariant (δ : ℝ) : BarInvariant δ (δ / 2) (Real.cos (δ / 2)) :=
-  const_free δ _
-
-/-- **The convention-C limit.**  At `δ = 0` the factor is a bare cosine, which
-is condition (iii); and there the bar action is `a ↦ -a`, under which `cos` is
-already invariant.  This is why C could use a bare cosine and D cannot — the
-bar-midpoint rule is *vacuous* in C, not satisfied by accident. -/
-theorem c_limit (a : ℝ) :
-    (Real.cos a + Real.cos (barPhase 0 a)) / 2 = Real.cos a := by
-  rw [barMidpoint_eq]
-  norm_num
-
-/-- **CONTROL — the forcing has teeth.**
-
-If bar-invariance held for every `c`, everything above would be vacuous.  It
-does not: the *un-recentred* cosine (`c = 0`, the convention-C form) is
-bar-invariant only in the degenerate case `δ = 2kπ`.  Stated for arbitrary `δ`
-rather than at one sample point, and proved from `phase_forced` itself. -/
-theorem uncentred_fails {δ : ℝ} (hδ : ∀ k : ℤ, δ ≠ 2 * k * π) :
-    ¬ BarInvariant δ 0 1 := by
-  intro h
-  obtain ⟨k, hk⟩ := (phase_forced (δ := δ) (c := 0) (K := 1) one_ne_zero).mp h
-  exact hδ k (by linarith [hk])
-
-/-- The physically relevant form: for a defect strictly between `0` and `2π` —
-which the D-frame `δ = h²/2` is, being small and positive — the un-recentred
-cosine is not bar-invariant.  Needs only `0 < π`, no numeric bound. -/
-theorem uncentred_fails_of_pos_of_lt {δ : ℝ} (h0 : 0 < δ) (h2 : δ < 2 * π) :
-    ¬ BarInvariant δ 0 1 := by
-  refine uncentred_fails (fun k hk => ?_)
-  subst hk
-  have hpi : (0:ℝ) < π := Real.pi_pos
-  have hk1 : (0:ℝ) < (k:ℝ) := by nlinarith
-  have hk2 : ((k:ℝ)) < 1 := by nlinarith
-  have : (0:ℤ) < k := by exact_mod_cast hk1
-  have : k < 1 := by exact_mod_cast hk2
-  omega
-
-/-- **CONTROL — the C limit is not an accident of `δ = 0` arithmetic.**
-
-Under convention C the bar action is `a ↦ -a` and `cos` is even, so the
-bar-midpoint rule returns its input unchanged: the rule is *vacuous* in C.  That
-is why C could carry a bare cosine, and the reason its unavailability under D is
-structural rather than a gap in the search. -/
-theorem c_rule_is_vacuous (a : ℝ) : Real.cos (barPhase 0 a) = Real.cos a := by
-  unfold barPhase
-  rw [zero_sub, Real.cos_neg]
 
 end QOU.QBeta.N1FactorUniqueness

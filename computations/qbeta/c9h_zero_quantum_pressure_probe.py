@@ -22,7 +22,7 @@ import mpmath as mp
 import sympy as sp
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools/qou-substrate/python"))
-from qou_substrate.constants import Q_50_DIGIT_STR  # proton pin (package default)
+from qou_substrate.constants import Q_MP  # proton pin (package default)
 
 mp.mp.dps = 80
 checks = []
@@ -46,7 +46,7 @@ zeros = sp.solve(sp.Eq(2 - two_q, 0), q)
 check("bulk Q = 0 only at q = 1", zeros == [1], f"roots {zeros}")
 
 # 2. Values at q0.
-q0 = mp.mpf(Q_50_DIGIT_STR)
+q0 = Q_MP
 Qb = 2 - (q0 + 1 / q0)
 check("bulk Q(q0) < 0", Qb < 0, mp.nstr(Qb, 20))
 check("equals -(q0^1/2 - q0^-1/2)^2",

@@ -1,6 +1,7 @@
 import QOU.Transcendental.MathlibExt.LiouvilleThird.NormExpTwoPiIMul
 import QOU.Transcendental.MathlibExt.EllipticDivisorDegree
 import QOU.Transcendental.MathlibExt.EllipticAnnulusDescent
+import QOU.Transcendental.MathlibExt.EllipticAnnulusDescent.AnnulusPullbackMul
 import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding
 
 /-!
