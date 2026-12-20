@@ -1,4 +1,5 @@
 import QOU.Transcendental.Information.IdealGasFreeEnergy
+import QOU.Transcendental.Information.IdealGasFreeEnergy.FreeGasAnomalyIff
 
 /-!
 # Pressure of the vacuum (archimedean step)
