@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidKnotOctonion.CechPLComplex
+import QOU.Transcendental.BraidKnotOctonion.CechPLComplex.ConnFamilyStar
 
 /-!
 # Stellar subdivision of an edge, as a homeomorphism (route R3, step S3b)
