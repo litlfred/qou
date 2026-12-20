@@ -92,9 +92,11 @@
 Archimedean step: T1 `kummer_unit_circle` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle
+import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle.TetAnglesExpSum
 import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
 import QOU.Transcendental.QCalculus.ComplexDilogarithmInversion
 import QOU.Transcendental.BraidKnotOctonion.Clausen
+import QOU.Transcendental.BraidKnotOctonion.Clausen.HasDerivAtCl2
 
 namespace QOU.Knot.Kummer
 

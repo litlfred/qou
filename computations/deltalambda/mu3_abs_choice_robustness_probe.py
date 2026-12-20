@@ -13,8 +13,9 @@ that one `abs()`.  This probe measures the risk directly by recomputing the door
 readings.
 
 GATES:
-  * the `|χ|` column must reproduce the committed #4404 baseline
-    `c₃ = −1.769 (T) / −1.405 (³He)` — otherwise the comparison is not against the real
+  * the `|χ|` column must reproduce the #4404 baseline in convention D
+    `c₃ = −0.3080 (T) / −0.2913 (³He)` (_c3_baseline_4404; the committed
+    −1.769 / −1.405 were convention C) — otherwise the comparison is not against the real
     published result;
   * both readings must be computed from the SAME braid words and the SAME `y_λ`, so the only
     difference is the transform applied to `χ`.
@@ -42,6 +43,9 @@ from q_parameter import Q_MP as Q0  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+from _c3_baseline_4404 import expect_d as _expect_d, TOL as BASE_TOL  # noqa: E402
+
+EXPECT_D = _expect_d()
 
 set_compute_dps(30)
 q0 = mp.mpf(str(Q0))
@@ -49,7 +53,7 @@ E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))
 # EXPERIMENTAL-LAYER ANCHOR (owner directive 2026-08-07) — see the note in
 # mu3_frechet_perblock_probe.py.  y_lambda live at the proton q0, matching chi's anchor.
 _Y9 = y_lambda_at_q0_mpmath(9, q0)
-EXPECT = {"T": mp.mpf("-1.769"), "3He": mp.mpf("-1.405")}
+EXPECT = EXPECT_D  # #4404 adjacent pair, convention D (_c3_baseline_4404)
 
 
 def chis(word):
@@ -90,7 +94,7 @@ def main() -> int:
                   f"   door {door}")
             row[key] = {"d2": mp.nstr(d2, 20), "c3_MeV": mp.nstr(c3, 20),
                         "submodular": bool(d2 < 0)}
-        base_ok = abs(mp.mpf(row["abs"]["c3_MeV"]) - EXPECT[name]) < mp.mpf("0.01")
+        base_ok = abs(mp.mpf(row["abs"]["c3_MeV"]) - EXPECT[name]) < BASE_TOL
         gates_ok = gates_ok and base_ok
         row["baseline_gate_ok"] = bool(base_ok)
         shift = (abs(mp.mpf(row["raw"]["d2"]) - mp.mpf(row["abs"]["d2"]))

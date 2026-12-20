@@ -7,6 +7,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import QOU.Transcendental.Nuclear.PhiBSArgumentIdentificationReal
+import QOU.Transcendental.Nuclear.PhiBSArgumentIdentificationReal.ExistsCsVanishing
 
 /-!
 # QOU.QBeta.WindingGFTransform — the winding generating-function transform

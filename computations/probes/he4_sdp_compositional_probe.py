@@ -60,7 +60,6 @@ import time  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 import mpmath as mp  # noqa: E402
-import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parent
@@ -71,7 +70,8 @@ for _p in (str(COMP), str(COMP / "substrate"),
 
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from lp_dual_solver import solve_operator_selection_lp  # noqa: E402
+from exact_lp import simplex_lp_min, as_lp_dual_result  # noqa: E402
+from _precision import fmt  # noqa: E402
 
 # Channel table: (name, constituent keys in the anchor witness).
 CHANNELS = [
@@ -160,9 +160,10 @@ def main() -> int:
             for _, consts in CHANNELS]
     n_target_mp = d_he4 - 2 * d_he3      # Δ_coupling(2,2)
 
-    t = np.array([float(x) for x in t_mp], dtype=float)
-    G = np.eye(3)                        # channels orthogonal at leading order
-    n_target = float(n_target_mp)
+    # mpf end to end (NO-FLOAT64): the LP has G = I_3, so it is solved in
+    # closed form with a verified dual certificate (exact_lp.simplex_lp_min).
+    t = list(t_mp)
+    n_target = n_target_mp
 
     print("=" * 78)
     print(" ⁴He compositional-channel operator-selection LP "
@@ -170,7 +171,7 @@ def main() -> int:
     print("=" * 78)
     for (name, consts), ti, md in zip(CHANNELS, t, MD_T):
         print(f"  t[{name:<6}] = {ti:12.6f} MeV   "
-              f"(constituent sum {float(d_he4) - ti:8.4f};  .md: {md})")
+              f"(constituent sum {float(d_he4 - ti):8.4f};  .md: {md})")
     print(f"  n_target    = {n_target:12.6f} MeV   (.md: {MD_N_TARGET})")
     print()
 
@@ -181,8 +182,18 @@ def main() -> int:
     # the Rust binary happened to be built; pinning `clarabel` answers it, and
     # QOU_REQUIRE_CLARABEL=1 makes a missing binary an error rather than a
     # changed answer. Bean `qou/ftuv`.
-    res = solve_operator_selection_lp(t, G, n_target, backend="clarabel")
-    rd = res.to_dict()
+    _r = simplex_lp_min(t, n_target, tol=mp.mpf(10) ** (-(mp.mp.dps - 10)))
+    assert _r["certified"], f"LP certificate failed: {_r['certificate']}"
+    res = as_lp_dual_result(_r, backend="closed-form simplex_lp_min (exact_lp), mpf")
+    res.precision_bits = int(mp.mp.prec)
+    # witness LP-dual record: decimal strings from the mpf values, never floats
+    rd = {
+        "x_star": list(res.x_star_str), "y0_star": res.y0_star_str,
+        "y_star": list(res.y_star_str), "active_set": list(res.active_set),
+        "primal_obj": res.primal_obj_str, "dual_obj": res.dual_obj_str,
+        "duality_gap": res.duality_gap_str, "feasible": True,
+        "backend": res.backend, "certified": bool(res.certified),
+    }
 
     print(f"  x*          = {[f'{x:.6f}' for x in res.x_star]}")
     print(f"  y0*         = {res.y0_star:.6f}   (.md: {MD_Y0})")
@@ -247,16 +258,16 @@ def main() -> int:
                           {name: consts for name, consts in CHANNELS})
     builder.add_parameter("G", "I_3 (identity Gram — channels orthogonal "
                                "at leading order)")
-    builder.add_parameter("n_target_MeV", n_target)
+    builder.add_parameter("n_target_MeV", fmt(n_target))
     # REPORTED, not asserted — the literal used to say "scipy linprog (HiGHS,
     # f64)" and stayed put when the solve moved to clarabel-MPFR (2026-08-23),
     # so the witness declared a backend it had not used. Bean `qou/ftuv`.
     builder.add_parameter("lp_backend", f"{res.backend} @ {res.precision_bits} bits")
 
     builder.add_data("delta_cat_MeV",
-                     {k: float(v) for k, v in delta_cat.items()})
+                     {k: fmt(v) for k, v in delta_cat.items()})
     builder.add_data("t_residuals_MeV",
-                     {name: float(t[i]) for i, (name, _) in enumerate(CHANNELS)})
+                     {name: fmt(t[i]) for i, (name, _) in enumerate(CHANNELS)})
     # Full LP-dual field set per AGENTS.md §LP/SDP duals — first-class
     # infra: x_star, y0_star, y_star, active_set, primal_obj, dual_obj,
     # duality_gap, feasible (also mirrored top-level via save(extra=…)).
@@ -266,18 +277,18 @@ def main() -> int:
 
     builder.add_assertion(
         name="unique_primal_optimum_on_Tp",
-        computed=float(res.x_star[IDX_TP]),
-        expected=n_target,
-        tolerance=1e-8,
+        computed=res.x_star_str[IDX_TP],
+        expected=fmt(n_target),
+        tolerance="1e-8",
         unit="MeV",
         source="claim 1: x*_{T⊕p} = n_target, all other x*_i = 0 "
                "(strict-min cost channel ⇒ unique vertex optimum)",
     )
     builder.add_assertion(
         name="off_Tp_primal_weights_zero",
-        computed=float(abs(res.x_star[IDX_DD]) + abs(res.x_star[IDX_3HEN])),
-        expected=0.0,
-        tolerance=1e-9,
+        computed=fmt(abs(_r["x_star"][IDX_DD]) + abs(_r["x_star"][IDX_3HEN])),
+        expected="0",
+        tolerance="1e-9",
         source="claim 1 (complement): x*_{D⊕D} = x*_{³He⊕n} = 0",
     )
     builder.add_assertion(
@@ -295,24 +306,24 @@ def main() -> int:
     )
     builder.add_assertion(
         name="strong_duality_gap_zero",
-        computed=float(res.duality_gap),
-        expected=0.0,
-        tolerance=1e-8,
+        computed=res.duality_gap_str,
+        expected="0",
+        tolerance="1e-8",
         source="primal_obj = dual_obj (strong LP duality)",
     )
     builder.add_assertion(
         name="primal_obj_matches_md",
-        computed=float(res.primal_obj),
-        expected=MD_OBJ,
-        tolerance=MD_TOL,
+        computed=res.primal_obj_str,
+        expected=str(MD_OBJ),
+        tolerance=str(MD_TOL),
         unit="MeV",
         source="he4-channel-active-set.md §Solution (268.949, 3-decimal)",
     )
     builder.add_assertion(
         name="y0_star_matches_md",
-        computed=float(res.y0_star),
-        expected=MD_Y0,
-        tolerance=MD_TOL,
+        computed=res.y0_star_str,
+        expected=str(MD_Y0),
+        tolerance=str(MD_TOL),
         unit="MeV",
         source="he4-channel-active-set.md §Solution (y0* = 20.380)",
     )

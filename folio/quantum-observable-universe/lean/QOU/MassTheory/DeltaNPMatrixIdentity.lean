@@ -1,4 +1,5 @@
 import QOU.MassTheory.HolonomyConnectionSplit
+import QOU.Core.CyclicFunctional
 
 /-!
 # The n − p difference of `tr(𝒟²)` on the nucleon weight blocks
@@ -29,15 +30,13 @@ def Dblock (q t : R) (V : Matrix (Fin 3) (Fin 3) R) : Matrix (Fin 3) (Fin 3) R :
 theorem trace_sq_affine (a c : R) (X : Matrix (Fin 3) (Fin 3) R) :
     trace ((a • X + c • (1 : Matrix (Fin 3) (Fin 3) R)) ^ 2) =
       a ^ 2 * trace (X ^ 2) + 2 * a * c * trace X + 3 * c ^ 2 := by
-  simp only [sq, Matrix.add_mul, Matrix.mul_add, Matrix.smul_mul, Matrix.mul_smul,
-    Matrix.mul_one, Matrix.one_mul, trace_add, trace_smul, trace_one,
-    Fintype.card_fin, smul_eq_mul]
-  push_cast
-  ring
+  refine QOU.Core.CyclicFunctional.sq_affine (n := 3) Matrix.trace (fun x y => trace_add x y)
+    (fun a x => by simp) (by simp) a c X
 
 theorem trace_conj (P M : Matrix (Fin 3) (Fin 3) R) (hP : IsUnit P.det) :
-    trace (P * M * P⁻¹) = trace M := by
-  rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hP, Matrix.one_mul]
+    trace (P * M * P⁻¹) = trace M :=
+  QOU.Core.CyclicFunctional.conj_eq Matrix.trace Matrix.trace_mul_comm
+    (Matrix.nonsing_inv_mul _ hP) M
 
 theorem delta_np_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h2 : (2 : R) ≠ 0) :
     trace (Dblock q (-(1 / 2)) (Vn q) ^ 2) - trace (Dblock q (1 / 2) (Vp q) ^ 2) =

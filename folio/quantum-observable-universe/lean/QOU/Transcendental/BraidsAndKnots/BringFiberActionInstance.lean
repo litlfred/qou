@@ -34,6 +34,8 @@ distinct-angles half — with the validated icosahedral angles, making
 does **not** close residual (i) (the separate `W_λ = d_q²/D²` Plancherel/MTC-matching obligation,
 formalized as `BeasleyWittenLocalization`), and it imports the #2591-validated character/angle data as
 the map's definition rather than re-deriving Bring's quintic automorphism from scratch.
+
+Archimedean step: T3 reebAngle_inj
 -/
 
 namespace QOU.BraidsAndKnots
@@ -85,28 +87,5 @@ instance of `conj:s5-so3-fiber-action`, making `s5_so3_fiber_action_scaffold` un
 noncomputable instance bringFiberAction_icosahedral : BringFiberAction where
   irrepToRotation l := ⟨{ axis_x := 0, axis_y := 0, axis_z := 1, angle := reebAngle l }⟩
   five_distinct_classes := reebAngle_inj
-
-/-- **`s5_so3_fiber_action_scaffold` is now unconditional** (the `BringFiberAction` hypothesis is
-discharged by the icosahedral Reeb map): the partition `dim²` sum is `120`, conjugation is involutive,
-and conjugate partitions share a fibre rotation. -/
-theorem s5_so3_fiber_action_unconditional :
-    (PartitionOf5.allList.map (fun p => p.dim ^ 2)).sum = 120 ∧
-    (∀ p : PartitionOf5, p.conjugate.conjugate = p) ∧
-    (∀ p : PartitionOf5,
-      bringFiberAction_icosahedral.irrepToRotation p.conjugate.toA5Irrep
-        = bringFiberAction_icosahedral.irrepToRotation p.toA5Irrep) :=
-  s5_so3_fiber_action_scaffold
-
-/-- **Weighted character orthogonality on the 5-fold class (`uer8`).**
-Weighting `reebCos l = χ_l(C₅)/dim_l` by `dim_l²` across the five irreps of `A₅`
-(`1, 3, 3, 4, 5`) recovers the column orthogonality relation `∑_l dim_l · χ_l(C₅) = 0`. -/
-theorem reebCos_dim_sq_weighted_sum_zero :
-    (1 : ℝ) ^ 2 * reebCos .A + (3 : ℝ) ^ 2 * reebCos .T₁ +
-      (3 : ℝ) ^ 2 * reebCos .T₂ + (4 : ℝ) ^ 2 * reebCos .G +
-      (5 : ℝ) ^ 2 * reebCos .H = 0 := by
-  have hA : reebCos .A = 1 := rfl
-  have hH : reebCos .H = 0 := rfl
-  dsimp [reebCos]
-  ring
 
 end QOU.BraidsAndKnots

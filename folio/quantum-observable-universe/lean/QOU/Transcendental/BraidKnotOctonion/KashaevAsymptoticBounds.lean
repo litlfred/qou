@@ -25,6 +25,7 @@ Archimedean step: T2 kashaev_bounds_of_model (the peak-term bounds read through 
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevFullSum
 import QOU.Transcendental.BraidKnotOctonion.KashaevLogAsymptotic
+import QOU.Transcendental.BraidKnotOctonion.KashaevLogAsymptotic.LeLogKashaev
 
 namespace QOU.Knot.FigureEightVolume
 

@@ -2,6 +2,7 @@ import QOU.MassTheory.EmCouplingBringZeroMode
 import QOU.Transcendental.MassTheory.EmCouplingBringZeroModeBloch
 import QOU.Transcendental.MassTheory.CatalanClausenBridge
 import QOU.Transcendental.BraidKnotOctonion.Clausen
+import QOU.Transcendental.BraidKnotOctonion.Clausen.HasDerivAtCl2
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
