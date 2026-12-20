@@ -19,3 +19,4 @@ Tracks conj:fibre-preserves-fpdim (added 2026-12-13, thread Close fundamental na
 
 ## 2026-12-20 — tensor-power dimensions in Lean (PR #16127)
 Ribbon trace multiplicative (#16086) gives dimR [n] = δ^{n+1} in the TL ribbon category (dimR_vpow, dimR_incl). Remaining for the principle: positivity / uniqueness of the positive character (Perron–Frobenius) and the identification with the fibre rank. Session https://claude.ai/code/session_01Qmmkt6YsGenE59W7DeRwEr
+- 2026-12-20: owner picked N46 on a card. PR #16139: dimR_retract, dimR_split (dimension additive over direct sums). With #16086 the quantum dimension is a fusion-ring character. Next: identify it with the fibre rank / FPdim (positivity + uniqueness).
