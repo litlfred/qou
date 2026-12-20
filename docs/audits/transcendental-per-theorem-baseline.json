@@ -576,7 +576,7 @@
   "QOU/Transcendental/QCalculus/ComplexDilogarithm.lean": 4,
   "QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv.lean": 6,
   "QOU/Transcendental/QCalculus/ComplexDilogarithmInversion.lean": 19,
-  "QOU/Transcendental/QCalculus/ComplexDilogarithmLanden.lean": 8,
+  "QOU/Transcendental/QCalculus/ComplexDilogarithmLanden.lean": 4,
   "QOU/Transcendental/QCalculus/ComplexDilogarithmSlit.lean": 4,
   "QOU/Transcendental/QCalculus/ComplexDilogarithmUnique.lean": 7,
   "QOU/Transcendental/QCalculus/ComplexRogersDilog.lean": 6,
