@@ -109,9 +109,7 @@ theorem kron_independent_loops (hind : ∀ u v, u ∉ S → v ∉ S → u ≠ v 
         (∑ y ∈ univ.erase x, N.c x y) * (N.c x b / ∑ w ∈ univ.erase x, N.c x w) := by
       rw [sum_mul, ← sum_erase_add _ _ (mem_univ x), if_pos rfl, add_zero]
       exact sum_congr rfl fun y hy => if_neg (ne_of_mem_erase hy)
-    rw [hsplit]
-    field_simp
-    ring
+    rw [hsplit, mul_div_assoc', mul_div_cancel_left₀ _ hdx, sub_self]
   change N.kronC hL hS a b = _
   rw [kronC, if_neg hab, hext]
   have hψa : ψ a = 0 := by simp [hψ, a.2, delta, hab']

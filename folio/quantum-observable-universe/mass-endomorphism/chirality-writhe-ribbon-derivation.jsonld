@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Ribbon-framed chirality factor $1 + w \\langle c\\rangle_\\beta \\cdot h$ from ribbon-twist framing (writhe $w$)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
+    "papers/quantum-observable-universe/blocks/conj-chirality-from-frobenius-self-pairing"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-chirality-writhe-ribbon-derivation"
