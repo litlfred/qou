@@ -4342,6 +4342,13 @@ import QOU.Transcendental.MassTheory.RelativeReebDatum
 import QOU.Transcendental.MassTheory.ReviewSalvage.EnergyBridgeLogUniqueness
 import QOU.Transcendental.MassTheory.ReviewSalvage.EnergyBridgeLogUniqueness.EqMulLogOfContinuousOn
 import QOU.Transcendental.MassTheory.RingMassLinkingNumber
+import QOU.Transcendental.MassTheory.RingMassLinkingNumber.HasDerivAtQInt3One
+import QOU.Transcendental.MassTheory.RingMassLinkingNumber.HasDerivAtMassFnOne
+import QOU.Transcendental.MassTheory.RingMassLinkingNumber.UAtOneEq
+import QOU.Transcendental.MassTheory.RingMassLinkingNumber.UAtOneEven
+import QOU.Transcendental.MassTheory.RingMassLinkingNumber.UAtOneOdd
+import QOU.Transcendental.MassTheory.RingMassLinkingNumber.UAtOneHopf
+import QOU.Transcendental.MassTheory.RingMassLinkingNumber.NotConstThree
 import QOU.Transcendental.MassTheory.RingMassLinkingThreeStrand
 import QOU.Transcendental.MassTheory.SWGaussianLogNormalMoments
 import QOU.Transcendental.MassTheory.SaddleOffsetZeroCut
