@@ -22,6 +22,8 @@ three loops linked so that no two are directly joined, the Borromean
 rings, is the :refterm[proton]{#categorical-proton} or :refterm[neutron]{#categorical-neutron}. The same objects can be read as
 vortex lines in a fluid, and the later chapters use both pictures.
 
+Two signs govern every word in $\sigma_0, \sigma_1, \ldots$. By the right-hand rule a right-handed crossing is $\sigma_i$ and a left-handed one is $\sigma_i^{-1}$ (handedness); the position of a crossing in the word is a separate sign (order). The two commute. Both are stated in full under [Knot and link notation](#sec:knot-notation-convention).
+
 The idea that particles are knots has a history. Helmholtz proved in
 1858 that in an ideal fluid a vortex tube moves with the flow and keeps
 its strength \cite{helmholtz1858}, so a knotted vortex ring keeps its

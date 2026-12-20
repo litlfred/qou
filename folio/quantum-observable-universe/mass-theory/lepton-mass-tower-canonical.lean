@@ -25,9 +25,9 @@ Also proved:
     bar-equivariant ratio function is bar-invariant
 
 Conjectural content (with sorry):
-  - lepton_mass_ratio (muon/tau cases) — Ref: conj:lepton-mass-tower-canonical
+  - lepton_mass_ratio (muon/tau cases) — Ref: ident:lepton-mass-tower-canonical
 
-Ref: [leitner2026] conj:lepton-mass-tower-canonical
+Ref: [leitner2026] ident:lepton-mass-tower-canonical
 Ref: [leitner2026] docs/audits/2026-05-24-m-mu-over-m-e-operator-rederivation.md
 
 Generic over `[CommRing R]` per AGENTS.md §7c base-ring discipline.
@@ -51,15 +51,15 @@ class LeptonMassRatioConjecture {R : Type*} [CommRing R] (q : R) where
 
     For the electron, by calibration convention `F_electron(q) = 1`
     (electron is CAL-1, the mass unit). For muon and tau, the formula
-    is conjectural per `conj:lepton-mass-tower-canonical`. -/
+    is conjectural per `ident:lepton-mass-tower-canonical`. -/
 noncomputable def lepton_mass_ratio
     {R : Type*} [CommRing R] (q : R) [hi : LeptonMassRatioConjecture q] : LeptonType → R
   | LeptonType.electron => (1 : R)  -- calibration convention
   | LeptonType.muon     =>
-      -- Ref: [leitner2026] conj:lepton-mass-tower-canonical
+      -- Ref: [leitner2026] ident:lepton-mass-tower-canonical
       hi.muon_ratio
   | LeptonType.tau      =>
-      -- Ref: [leitner2026] conj:lepton-mass-tower-canonical
+      -- Ref: [leitner2026] ident:lepton-mass-tower-canonical
       hi.tau_ratio
 
 /-- **THEOREM.** The electron mass ratio is the multiplicative identity
@@ -157,14 +157,14 @@ theorem figure_eight_reduction
 
     What stays conjectural is the hypothesis `hF` for the lepton ratio
     functions `F_ℓ`, whose explicit form is not derived
-    (`conj:lepton-mass-tower-canonical`, property 1). -/
+    (`ident:lepton-mass-tower-canonical`, property 1). -/
 theorem lepton_mass_ratio_modulus_bar_invariant
     {R : Type*} [CommRing R] (bar : R →+* R) (hbar : ∀ x, bar (bar x) = x)
     (F : R → R) (hF : ∀ q, F (bar q) = bar (F q)) (q : R) :
     F (bar q) * bar (F (bar q)) = F q * bar (F q) := by
   rw [hF, hbar]
   ring
-  -- Ref: [leitner2026] conj:lepton-mass-tower-canonical, property 1
+  -- Ref: [leitner2026] ident:lepton-mass-tower-canonical, property 1
 
 /-- **THEOREM.** The lepton-tower index walk: leptons are indexed by
     natural numbers via the T(2, 2m+1) torus-knot tower

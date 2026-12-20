@@ -4,7 +4,7 @@ As set out in [the exact-arithmetic lemma for the leading $\varepsilon^6$ coeffi
 
 That content factorises into two atomic axioms:
 
-## The two atomic axioms
+**The two atomic axioms**
 
 1. **Markov-closure of a 2-strand 2-crossing braid is the Hopf link**:
    $$\widehat{\sigma_1^2 \in B_2} \;=\; \text{Hopf link}$$
@@ -14,7 +14,7 @@ That content factorises into two atomic axioms:
    $$J_{\text{Hopf}}(q{=}1) \;=\; -2$$
    Already proved, by direct evaluation.
 
-## Result
+**Result**
 
 The three-fold Markov Hopf extraction was previously a single broad hypothesis. Now, that content is split into two atomic axioms, each representing a recorded knot-theoretic result:
 

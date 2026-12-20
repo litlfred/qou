@@ -3,26 +3,35 @@
   "computation": "whitehead_factor_hi",
   "audit_only": true,
   "precision": "mpmath dps=50 exact-root, weight-block engine",
-  "vol_4G": "3.663862376708876060218414059729536443096597497126688537065992455245813",
-  "figure_eight_calibration_c0": -0.26948094255139365,
-  "figure_eight_target": -0.27465307216702745,
+  "vol_4G": "3.66386237670887606021841405972953644309659749712668853706599245524581324753879740373",
+  "figure_eight_calibration_c0": "-0.269480942551394",
+  "figure_eight_target": "-0.2746530721670274228488113",
   "whitehead_values": {
-    "6": 362.3920528929998,
-    "8": 1635.4283652320307,
-    "10": 7062.35924065477,
-    "12": 29287.27767465885,
-    "14": 117161.33858,
-    "16": 459573.16421033826
+    "6": "362.392052893",
+    "8": "1635.42836523203",
+    "10": "7062.35924065477",
+    "12": "29287.2776746588",
+    "14": "117161.33858",
+    "16": "466634.778837826"
   },
   "c0_fits": {
-    "1term_all": -0.5624195114177655,
-    "2term_all": -0.43554799915823156,
-    "2term_hi": -0.24513177136025563
+    "1term_all": "-0.551893335622076",
+    "2term_all": "-0.392011323990453",
+    "2term_hi": "0.242827867535888"
   },
-  "c0_mean": -0.41436642731208423,
-  "c0_spread": 0.1586438700287549,
-  "factor": 2.4874725265232045,
-  "nearest_factor": 2,
+  "c0_mean": "-0.233692264025547",
+  "c0_spread": "0.397360601578982",
+  "factor": "3.57017806232226",
+  "nearest_factor": 4,
   "note": "through N=16",
-  "timestamp": "2026-08-23T10:00:02+00:00"
+  "timestamp": "2026-12-16T02:33:30+00:00",
+  "scriptFile": "whitehead_factor_hi.py",
+  "scriptHash": "1c248dce5d9f",
+  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "engine": "python",
+  "computedAt": "2026-12-16T02:33:30.865067+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

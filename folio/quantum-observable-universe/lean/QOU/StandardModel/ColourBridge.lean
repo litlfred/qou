@@ -1101,4 +1101,29 @@ theorem commutant_iff_mem_adjoin {K : Type*} [CommRing K] [SchurWeylCommutant K]
   have := (Subalgebra.mem_centralizer_iff K).mp (hle hT) _ rfl
   exact this.symm
 
+/-! ## The restated colour conjecture (owner cards 2026-12-15)
+
+`conj:sm-colour-stabilizer-action` asks for an injective Lie map from the colour algebra into
+the endomorphisms of the model's three-strand state space that commutes with both strand
+crossings and with the fibre gauge algebra. `CrossingGaugeCompatible` is that property over a
+caller-supplied state space `V`, crossings `c₁`, `c₂` and gauge operators `G`; the class
+`ColourCrossingGaugeAction` is the conjecture (no instance for the model's own state space).
+The rank-3 case is `FureyIdeal.colourCrossingGauge_rank_three`; the rank-2 single-fibre
+exclusion is `ColourOnSingleFibre.no_colour_action_commuting_with_braiding_and_su2`. -/
+
+/-- An injective Lie map `g → End V` whose image commutes with the crossings `c₁`, `c₂` and
+with every gauge operator `G i`. -/
+def CrossingGaugeCompatible (K : Type*) [CommRing K] (g : Type*) [LieRing g] [LieAlgebra K g]
+    (V : Type*) [AddCommGroup V] [Module K V] (c₁ c₂ : Module.End K V) {ι : Type*}
+    (G : ι → Module.End K V) : Prop :=
+  ∃ Φ : g →ₗ⁅K⁆ Module.End K V, Function.Injective Φ ∧
+    ∀ x, c₁ * Φ x = Φ x * c₁ ∧ c₂ * Φ x = Φ x * c₂ ∧ ∀ i, G i * Φ x = Φ x * G i
+
+/-- **`conj:sm-colour-stabilizer-action`** on a caller-supplied three-strand state space. No
+instance is provided for the model's own state space: the class is the conjecture. -/
+class ColourCrossingGaugeAction (K : Type*) [CommRing K] (g : Type*) [LieRing g]
+    [LieAlgebra K g] (V : Type*) [AddCommGroup V] [Module K V] (c₁ c₂ : Module.End K V)
+    {ι : Type*} (G : ι → Module.End K V) : Prop where
+  action : CrossingGaugeCompatible K g V c₁ c₂ G
+
 end QOU.StandardModel.JimboColour

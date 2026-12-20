@@ -12,6 +12,15 @@ export default proposition({
     ref: "qou:QOU.StandardModel.StrandDifferentials.h0K_is_signed_strand_charges",
   },
   tags: ["appendix", "standard-model", "brings-surface"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/standard_model/ntable_hadron_tower_gravity_probe.py",
+    witness:
+      "computations/standard_model/ntable-hadron-tower-gravity.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     {
       kind: "status",

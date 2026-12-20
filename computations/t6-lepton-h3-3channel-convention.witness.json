@@ -1,15 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T13:19:33.194622+00:00",
-  "commitSha": "235ae1e38ae465d1eb26a3c6fa775cca7ebcbed3",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 117,
+  "computedAt": "2026-12-16T06:44:09.528066+00:00",
+  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "durationMs": 133,
   "computation": "t6-lepton-h3-3channel-convention",
   "scriptFile": "t6_lepton_h3_3channel_convention.py",
-  "scriptHash": "69dc2011189c",
-  "scriptCommitSha": "235ae1e38ae465d1eb26a3c6fa775cca7ebcbed3",
+  "scriptHash": "1194a893b0cc",
+  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,15 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -86,7 +84,7 @@
       "relative_error_percent": "-99.94103719929699492322726349356056318627830530299679881741620482807235"
     }
   },
-  "timestamp": "2026-12-15T13:19:33+00:00",
+  "timestamp": "2026-12-16T06:44:09+00:00",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

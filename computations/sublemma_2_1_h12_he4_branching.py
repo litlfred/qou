@@ -41,16 +41,20 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+from _precision import set_compute_dps  # noqa: E402
 from char_fast import _compiled_sigmas, chi_lambda_fast  # noqa: E402
 from hecke_characters import standard_young_tableaux  # noqa: E402
 from lr_coefficients import partitions_of, get_lr_table  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from sublemma_2_1_h9_branching_basis import (  # noqa: E402
     syt_restriction_shape, wedderburn_projector_nu,
 )
 from sublemma_2_1_h9_tritium_verify import (  # noqa: E402
     _proton_body, _neutron_body, H,
 )
+
+set_compute_dps(85)
+Q0 = q_at(85)
 
 # The canonical 4He word comes from the corpus constructor, NOT from a local
 # rebuild — see he4_braid_canonical's docstring and bean qou-oppb. The p-n

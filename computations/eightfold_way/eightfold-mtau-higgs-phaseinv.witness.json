@@ -1,0 +1,182 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T21:29:17.038563+00:00",
+  "commitSha": "a023f09f3a0433535a6451fdba26a82d6f6049fb",
+  "assertions": [
+    {
+      "name": "se9w_pvu4_muon_chain_chebyshev_bend_strip_and_lagrange_identities",
+      "computed": "4.96257693597373022678520037869019716410992473912183431531738e-95",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "TauHeckeChainHiggsT28LevelAndPhaseInvariance.h2_lepton_bend_strip_and_two_mode_log_convexity"
+    },
+    {
+      "name": "se9w_pvu4_h2_character_bend_strictly_inside_1_to_25_over_21",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "TauHeckeChainHiggsT28LevelAndPhaseInvariance.h2_lepton_character_bend_lt_25_over_21"
+    },
+    {
+      "name": "pgzo_t27_t28_fig8_dichotomy_and_quartic_trace_identities",
+      "computed": "7.67045853952769773921214367966605569214877423828038994548680e-93",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "TauHeckeChainHiggsT28LevelAndPhaseInvariance.higgs_quartic_and_trace_ratio_underdetermined"
+    },
+    {
+      "name": "pgzo_no_candidate_passes_both_boson_components_and_self_conjugate_lk",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "TauHeckeChainHiggsT28LevelAndPhaseInvariance.two_strand_t27_t28_and_fig8_dichotomy"
+    },
+    {
+      "name": "hjs8_gauss_pair_phase_invariance_and_bar_even_mass_symmetry",
+      "computed": "2.24720465025225519703480771865216475355921120262120799184183e-95",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "TauHeckeChainHiggsT28LevelAndPhaseInvariance.crossing_discriminant_gauss_phase_invariant"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 6,
+  "computation": "eightfold-mtau-higgs-phaseinv",
+  "scriptFile": "eightfold_mtau_higgs_phaseinv_probe.py",
+  "scriptHash": "2be754698e7a",
+  "scriptCommitSha": "a023f09f3a0433535a6451fdba26a82d6f6049fb",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_mtau_higgs_phaseinv_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_mtau_higgs_phaseinv_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification of Wave-12C Eightfold Way Stage-T2 reductions (TauHeckeChainHiggsT28LevelAndPhaseInvariance.lean) evaluated at our local ambient patch benchmark q_0 (while q(x) > 1 varies locally across patches): (1) qou-se9w & qou-pvu4 cleared muon-anchored Hecke-energy chain, universal H_2 character bend strip 1 < chi_5^2 / (chi_3 chi_7) < 25/21, two-mode Lagrange log-convexity exclusion, and honest negative across pre-declared corpus F_tau candidates (selected = 'none'); (2) qou-pgzo T(2,7) vs T(2,8) vs 4_1 component/linking self-conjugacy dichotomy, tree-level quartic non-identifiability g_2^2 m_H^2 = 8 lambda m_W^2, O(1) trace ratio P_4(h)/P_2(h), and zero-instance HiggsT28LevelSelectionPremise (selected = 'none'); (3) qou-hjs8 R[i] phase-rotation invariance of positive-braid delta_CP = (r^2 - 1)/(r^2 + 1) = tanh(ln r) and mixed-braid |S_c(H)|^2 - |S_c(H^sigma)|^2 = (n_+^2 - n_-^2)(r^2 - r^{-2}), plus bar-even rho separation from crossing-energy asymmetry (selected = 'none').",
+  "auditOnly": "docs/audits/2026-12-16-eightfold-mtau-higgs-phaseinv.md",
+  "data": {
+    "se9w_pvu4_muon_anchored_chain_and_bend_exclusions": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "codata_reference_strings": {
+        "tau_muon_mass_ratio": "16.8170",
+        "tau_electron_mass_ratio": "3477.23",
+        "muon_electron_mass_ratio": "206.7682827",
+        "empirical_lepton_bend_6sig": "12.2952"
+      },
+      "muon_model_ratio_vol41_over_hbar_q0_sq": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+      "h2_odd_torus_characters_at_q0": {
+        "chi_3_trefoil": "0.6363181294019515139253712488142545739471077114432856525408475083536769452157110667038",
+        "chi_5_cinquefoil": "1.091387012864929717055132249115480620271302912384958173558037893635091527885714149470",
+        "chi_7_septafoil": "1.594156284701868797602245650114350220181861076834695654333573384122147375197425696866",
+        "qint7_over_qint5_eq_chi7_over_chi5": "1.460670015228742610892948385438333718156898281483564294598807378491605340201076610652",
+        "h2_character_bend_chi5_sq_over_chi3_chi7": "1.174227833309156322847189641829755887645448198211550553703265521136728495190640586990",
+        "universal_upper_bound_25_over_21": "1.190476190476190476190476190476190476190476190476190476190476190476190476190476190476",
+        "upper_bound_slack_poly_h4": "0.3461257775415306659265155258833282812209402666686898237321492402168885593486145085662"
+      },
+      "predeclared_F_tau_candidates_honest_negative": {
+        "chi7_over_chi5_eq_qint7_over_qint5": {
+          "F_tau_85dps": "1.460670015228742610892948385438333718156898281483564294598807378491605340201076610652",
+          "abs_rel_diff_vs_codata_pct_6sig": "91.3143"
+        },
+        "chi7_over_chi5_div_hbar_q": {
+          "F_tau_85dps": "14.74207425491379662738294675397521893623830204274358483361616615695465837666634871731",
+          "abs_rel_diff_vs_codata_pct_6sig": "12.3383"
+        },
+        "chi7_over_chi5_div_hbar_q_sq": {
+          "F_tau_85dps": "148.7870299736099109842632494975741411305787680564675715731122104191466139948889455758",
+          "abs_rel_diff_vs_codata_pct_6sig": "784.742"
+        },
+        "seifert_ratio_25_over_21_div_hbar_q": {
+          "F_tau_85dps": "12.01509459065505403702853613768736019489898377222369317238083964386828246068436028280",
+          "abs_rel_diff_vs_codata_pct_6sig": "28.5539"
+        },
+        "seifert_ratio_sq_div_hbar_q": {
+          "F_tau_85dps": "14.30368403649411194884349540200876213678450449074249187188195195698605054843376224143",
+          "abs_rel_diff_vs_codata_pct_6sig": "14.9451"
+        },
+        "kaon_form_chi_ratio_mul_seifert_sq_div_hbar_q": {
+          "F_tau_85dps": "20.89296237941297707962435764452270257403387477713093088664422641291759974017339670821",
+          "abs_rel_diff_vs_codata_pct_6sig": "24.2372"
+        }
+      },
+      "TauHeckeEnergyFactorPremise": "zero instances (selected = 'none')"
+    },
+    "pgzo_higgs_t28_topology_and_level_selection_gate": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "carrier_table": {
+        "T_2_6": {
+          "components": 2,
+          "seifert_genus": 2,
+          "seifert_euler": -4,
+          "lk": 3
+        },
+        "T_2_7": {
+          "components": 1,
+          "seifert_genus": 3,
+          "seifert_euler": -5,
+          "lk": 0
+        },
+        "T_2_8": {
+          "components": 2,
+          "seifert_genus": 3,
+          "seifert_euler": -6,
+          "lk": 4
+        },
+        "fig8_4_1": {
+          "components": 1,
+          "seifert_genus": 1,
+          "seifert_euler": -1,
+          "lk": 0
+        },
+        "candidates_passing_both_2comp_and_lk0": 0
+      },
+      "trace_polynomial_ratios_at_q0": {
+        "two_P2_h0": "2.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+        "two_P4_h0": "2.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+        "P4_over_P2_at_q0": "1.086477726620638109124649556669221596671233219039414079728353577192552956709371530290",
+        "six_fifths_times_1_minus_2G_h0_pow_4": "1.195800702246332248870513616840680070016835136658928073433533203720909375363428592536"
+      },
+      "HiggsT28LevelSelectionPremise": "zero instances (selected = 'none')"
+    },
+    "hjs8_delta_cp_phase_invariance_and_mass_vs_crossing_separation": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "delta_cp_at_q0_exact_r2_minus_1_over_r2_plus_1": "0.1039637100524101456766528585363901355661986041617910358470885666561382542669362912586",
+      "max_phase_rotation_residual_across_5_pythagorean_angles": "2.247204650252255197034807718652164753559211202621207991841834617852983972803519831754e-95",
+      "cp_violation_evidence_block2_defect": {
+        "codata_fine_structure_constant": "7.2973525643e-3",
+        "codata_inverse_fine_structure_constant": "137.035999177",
+        "block2_alpha_scaled_6sig": "0.00075866",
+        "theorem_over_block2_ratio_6sig": "137.036"
+      },
+      "bar_even_rho_mass_asymmetry_at_q0": "0.0",
+      "BarEvenMassFactorAndCpReadingPremise": "zero instances (selected = 'none')"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

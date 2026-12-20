@@ -244,6 +244,26 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "QOU.MassTheory.Backing.ReebPnMagnitudeCriticality.reeb_pn_magnitude_criticality proves items 1-4 over any CommRing with v a unit (deformation identity, M(b)^2=(1+b^2)1 and the value 5 at b=2, det(1+gM(b)) = 1-g^2(1+b^2) and its vanishing iff g^2(1+[2]_v^2)=1, D S(a,w) D = S(a,-w) with det and mixed-trace invariance) and the closing clause square-root-free (s^2=1+z^2, s g = z, z[2]_v=1)."
+      },
+      {
+        "field_hash": {
+          "md": "e690be75a83b",
+          "ts": "d39a7672cc7f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:lean-backing-mass-theory at 2026-12-07T19:39:18.684Z (md hash f8cc358af6fc) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:lean-backing-mass-theory",
+          "reviewed_at": "2026-12-07T19:39:18.684Z",
+          "md": "f8cc358af6fc"
+        }
       }
     ]
   }

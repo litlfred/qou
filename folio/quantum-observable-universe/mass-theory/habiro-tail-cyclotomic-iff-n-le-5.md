@@ -1,4 +1,4 @@
-**Proposition (computer-assisted).** *Let $S(n) = \sum_{\lambda \vdash n}\dim_q(\lambda)$ with
+*Let $S(n) = \sum_{\lambda \vdash n}\dim_q(\lambda)$ with
 balanced quantum integers, and $D(n) = S(n) - S(n-1) - [n-1]_q\,S(n-2)$. For $2 \le n \le 9$,
 $D(n)$ is of the form $c\,q^j\prod_i\Phi_{k_i}(q)$ with $c \in \mathbb Z$ if and only if $n \le 5$.*
 

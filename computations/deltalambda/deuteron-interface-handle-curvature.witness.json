@@ -1,7 +1,7 @@
 {
  "computation": "deuteron-interface-handle-curvature",
  "scriptFile": "deuteron_interface_handle_curvature_probe.py",
- "computedAt": "2026-09-03T08:57:03.538280+00:00",
+ "computedAt": "2026-12-15T20:11:25.130196+00:00",
  "engine": "mpmath mpf (H\u2086 Hoefsmit seminormal via build_seminormal_matrices_mp; 0 free params)",
  "free_parameters": 0,
  "inputs": {
@@ -9,13 +9,14 @@
   "q0_pin": "proton (experimental pin, resolved)",
   "h": "0.209060298795639315430846213129674943859757495263063078255215",
   "q0_precision_note": "RESOLVED from substrate.q_parameter at run time, not frozen. It was a 17-digit muon literal until 2026-08-29 (bean qou-1c4y); a frozen literal cannot follow an anchor move, which is how this witness came to record the superseded muon pin under the label \"muon\".",
-  "arithmetic": "mpmath mpf at 70 dps (no float64 anywhere)",
+  "arithmetic": "mpmath mpf at 85 dps (no float64 anywhere)",
   "q_eq_1_reference": "exact classical Young seminormal limit (was q = 1 + 1e-7)",
   "deuteron_H6_word": "proton{\u03c30,\u03c31}\u00b7INTERFACE \u03c32\u00b7neutron{\u03c33,\u03c34}",
   "interface_operator": "\u03c32 = \u03c3 \u2212 h(\u00bd\u2212\u03b4/4)\u00b7I (bring_color_weighted; dressing central \u21d2 drops out)",
   "handles": "A_a=\u03c1_\u03bb(\u03c32) [interface], A_b=\u03c1_\u03bb(\u03c33) [neutron-adjacent] \u2014 the unique non-abelian pair"
  },
  "results": {
+  "weight_family": "quantum_plancherel_dq2_over_n_factorial",
   "per_partition": [
    {
     "lambda": [
@@ -225,8 +226,8 @@
  "notes": "Feeds surface2Form(V_trefoil,[A_a,A_b])=[A_a,A_b]=F_q (Lean). Remaining: the canonical binding pairing (qou-jqof/qou-dp32).",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "scriptHash": "bbb912984bd4",
- "scriptCommitSha": "cd2f526be6803f6a830fc3b80663d15a7a9d4a06",
- "commitSha": "0aef01c7766ec7e152f8ef3fefafb3cb3fbf0563",
+ "scriptHash": "248e85867333",
+ "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+ "commitSha": "db2b0fad62ac812870673219a069a14bf5c74550",
  "durationMs": 0
 }

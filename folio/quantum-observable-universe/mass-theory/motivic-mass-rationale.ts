@@ -8,7 +8,7 @@ export default remark({
   uses: [
     "thm:wedderburn-mass-formula",
     "def:motivic-mass-measure",
-    "conj:mass-endomorphism-tower",
+    "ident:mass-endomorphism-tower",
     "conj:topological-mass-formula",
     "def:archimedean-realization-functor",
   ],

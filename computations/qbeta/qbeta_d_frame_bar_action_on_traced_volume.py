@@ -87,11 +87,13 @@ import sympy as sp
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 COMP = REPO / "computations"
-for _p in (str(COMP), str(COMP / "substrate")):
+for _p in (str(COMP), str(COMP / "substrate"), str(REPO / "tools" / "qou-substrate" / "python")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import q_at  # noqa: E402 — proton pin
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 q = sp.Symbol("q", positive=True)
@@ -103,6 +105,7 @@ def bar(e):
 
 
 def main() -> int:
+    set_compute_dps(85)
     z_C = sp.sqrt(q) / (q + 1)
     z_D = q**3 / (q**2 + 1)
     out_rows = {}
@@ -160,7 +163,7 @@ def main() -> int:
     midpoint = sp.simplify((V_D + bar(V_D)) / 2)
     c_is_midpoint = bool(c_sol and sp.simplify(c_sol[0] - midpoint) == 0)
 
-    q0 = q_at(40)
+    q0 = q_at(85)
     payload = {
         "description": (
             "The bar involution acts on the Q_beta traced volume as an AFFINE "
@@ -209,10 +212,35 @@ def main() -> int:
         "q0Value": str(q0),
     }
 
-    out = WitnessBuilder.wrap_legacy(
+    _wb = WitnessBuilder.wrap_legacy(
         "qbeta-d-frame-bar-action-on-traced-volume", payload,
         script_path=__file__, engine="python+sympy (exact in q)",
-    ).save()
+    )
+    _wb.add_assertion(
+        "bar_action_on_Vhat_is_affine_in_C_and_weight_minus2_in_D",
+        computed=1 if (
+            out_rows["C"]["bar_is_affine_reflection_2_minus_V"]
+            and out_rows["D"]["bar_is_multiplicative_weight_minus2"]
+            and inv["D"]["closed_form_verified"]
+        ) else 0,
+        expected=1,
+        tolerance=0,
+        source="Exact identities bar(Vhat_C) = 2 - Vhat_C and bar(Vhat_D) = Vhat_D / q^2 in Q(sqrt(q))",
+    )
+    _wb.add_assertion(
+        "d_frame_bar_oddness_offset_equals_q_dependent_bar_midpoint",
+        computed=1 if (
+            c_is_midpoint
+            and sp.simplify(sp.diff(c_sol[0], q)) != 0
+        ) else 0,
+        expected=1,
+        tolerance=0,
+        source="Unique solution c of bar(Vhat_D - c - h) + (Vhat_D - c - h) = 0 is (q^4 + 1)/(2 q^2), non-constant in q",
+    )
+    out = atomic_write_json(
+        HERE / "qbeta-d-frame-bar-action-on-traced-volume.witness.json",
+        _wb.build(),
+    )
 
     print("=== How bar acts on the traced volume Vhat = z*h + 1 ===")
     for nm in ("C", "D"):

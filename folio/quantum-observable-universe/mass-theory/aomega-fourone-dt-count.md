@@ -6,7 +6,7 @@ $$
   A_\omega(4_1) \;=\; \dim \mathcal{H}_{\mathrm{BPS}}\big(T[4_1]\big) \;=\; 3 .
 $$
 
-### Derivation (through the bridge)
+**Derivation (through the bridge)**
 
 The bridge supplies two identifications, valid for every knot $K$:
 
@@ -19,7 +19,7 @@ Specialise to $K = 4_1$ and feed the **bridge-independent, certified** Stokes
 datum: the Garoufalidis--Gu--Mariño eq-(60) $q \to 0$ off-diagonal of the $4_1$
 Stokes matrix is $\mathfrak{S}(4_1) = S^+(0)_{01} = 3$, proved unconditionally by
 decidable integer-matrix algebra from the certified GGM/DGG $q$-series
-$W_{-1}(0)$ (see [the physical role of $\mathrm{Im}\,q$](#conj:im-q-physical-role)). Composing,
+$W_{-1}(0)$ (see [the physical role of $\mathrm{Im}\,q$](#rem:im-q-physical-role)). Composing,
 
 $$
   \dim \mathcal{H}_{\mathrm{BPS}}(T[4_1])
@@ -33,7 +33,7 @@ class asserts no value of $A_\omega$. So the theorem *derives* that the
 figure-eight observable $A_\omega$ **is** the BPS degeneracy of $T[4_1]$ and
 equals $3$ — it does not assume it (the non-degeneracy requirement of the bridge class).
 
-### Scope
+**Scope**
 
 The result is **conditional** on the adopted bridge
 [Resurgent Stokes constants are Donaldson--Thomas / BPS degeneracies](#conj:stokes-dt-bps-bridge) **for $4_1$ as well as

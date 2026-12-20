@@ -56,6 +56,24 @@
         "reviewed_at": "2026-12-10T23:33:20.788Z",
         "reviewed_sha": "f15f660ded7fd5d814343ebf69925f2782300a07",
         "notes": "Re-review after SM-0 cut (#13372): item 2 names the word (sigma1 sigma2^-1)^3 instead of the proton, item 3 names sigma1 sigma2 sigma1 instead of the electron. Mathematical content unchanged; the 2026-12-07 agreement (lepton_linkSums, proton_higgs_linkSum, mirror_negates_linkSum, charge_not_function_of_linkSum) still matches item by item."
+      },
+      {
+        "field_hash": {
+          "md": "2da2a10a5a11",
+          "ts": "62b014ff9c5e",
+          "lean": "9b9982e8a1d7",
+          "lean_statement": "ad98e671ead3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:36:01.647Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
       }
     ]
   }

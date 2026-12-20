@@ -1,4 +1,4 @@
-This remark records the ranks of the eight joint projectors $E_{abc}$ of
+We give the ranks of the eight joint projectors $E_{abc}$ of
 [weak spectral completeness](#prop:weak-spectral-completeness) in the generic
 Hecke algebra $H_6(q)$, together with the pure-vector trace of the three carriers.
 The argument below is a finite count in Young's seminormal basis, recorded here rather than in the statement.
@@ -121,7 +121,7 @@ is **not** bar-self-dual and differs from $\mathrm{tr}_{\rm pure}$
 by a factor of $\sim 22$ at $q_0$. It is retained only as a
 legacy/degenerate reference; the cell-content trace is operative.
 
-### Open downstream question — the weak-scale crossing count
+**Open downstream question — the weak-scale crossing count**
 
 This section states an open question that this proposition does not
 settle. The weak-scale crossing count $N_v$ is proposed to be a function

@@ -1,15 +1,14 @@
-*Conjecture. The atomic Markov-trace denominator shift exponent of the canonical atomic braid (pppnnn ordering) obeys the additive recurrence*
+*Let $W(Z, N)$ be the atom word with $Z \geq 1$ protons followed by $N \geq 1$ neutrons, in the production layout: nucleon blocks on strands $3k, 3k+1, 3k+2$, joined by the bond letters $\sigma_{3k+2} + d_k$ with $d = 0$ between protons, $d_{pn} = -h\,(\tfrac12 - \tfrac{\delta}{4})$ at the interface and $d = -h$ between neutrons. Then for every additive valuation $v$ of the ground ring,*
 
 $$
-  \mathrm{shift}(Z+1, N) \;-\; \mathrm{shift}(Z, N) \;=\; 18,
-  \qquad
-  \mathrm{shift}(Z, N+1) \;-\; \mathrm{shift}(Z, N) \;=\; 21,
+  v\bigl(\mathrm{tr}_M W(Z, N)\bigr)
+  \;=\; Z\,\bigl(v(P_p) + v(z)\bigr) \;+\; N\,\bigl(v(P_n) + v(z - h)\bigr) \;+\; \bigl(v(z + d_{pn}) - v(z) - v(z - h)\bigr),
 $$
 
-*for all $(Z, N)$ with $A = Z + N \geq 2$, and hence, with base case $\mathrm{shift}(1, 1) = 40$,*
+*where $P_p$ and $P_n$ are the traces of the proton and neutron words on three strands, whose averaged letters are $\sigma - h/2$. In particular, at the Markov parameter $z = q^3/(q^2+1)$ with $h = q - q^{-1}$, $\delta = (q-1)^2(1 - q^{-4})/3$ and $q = u^2$, the pole order of $\mathrm{tr}_M W(Z, N)$ at $u = 0$ is*
 
 $$
-  \mathrm{shift}(Z, N) \;=\; 18Z + 21N + 1.
+  \mathrm{ord}^{\mathrm{pole}}_{u=0}\, \mathrm{tr}_M W(Z, N) \;=\; 12Z + 20N + 14 .
 $$
 
-**Evidence.** The closed form follows from the two increments by induction on $Z$ and $N$ from the base case $40 = 18 + 21 + 1$, so the content of the conjecture is the increments. Both are exact for the computed transitions up to $A = 6$ (deuteron through ${}^6$Li). Two values are established by exact symbolic Hoefsmit pole-order computation: for the proton, $\mathrm{ord}_{u=0}\,\mathrm{tr}_M(\mathcal{B}_p) = 19 = 18 + 1$; for the deuteron, the per-term orders $\mathrm{ord}_{u=0}(y_\lambda \chi^\lambda)$ in $H_6(q)$ have a unique maximum $40$ at $\lambda = (4,1,1)$, so no cancellation can lower it and $\mathrm{ord}_{u=0}\,\mathrm{tr}_M(\beta_D) = 40$. A proof for all $(Z, N)$ needs a general argument for the $u = 0$ pole order of $\mathrm{tr}_M$ when one nucleon block is appended, including that the leading term does not cancel. Each new nucleon adds $12$ generators to the braid word, so the increments correspond to pole increments of $9$ and $10.5$, that is cancellations of $3$ and $1.5$ against the generator count; these cancellation counts are observed, not derived.
+Adding a proton raises the pole order by $12$ and adding a neutron raises it by $20$, whatever the host nucleus. The exact symbolic traces at $(Z, N) = (1,1), (2,1), (1,2), (2,2)$ have pole orders $46, 58, 66, 78$ in $u$, as the formula gives.

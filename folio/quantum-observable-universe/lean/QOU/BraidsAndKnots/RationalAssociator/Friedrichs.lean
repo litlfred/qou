@@ -1,8 +1,8 @@
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Lie.Subalgebra
+import Mathlib.Algebra.Module.Prod
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Algebra.FreeAlgebra
-import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic.NoncommRing
 import QOU.BraidsAndKnots.RationalAssociator.Prop57Link
 
@@ -87,36 +87,54 @@ theorem IsPrimitive.smul {p : F2} (hp : IsPrimitive p) (c : ℚ) : IsPrimitive (
 
 /-! ### The Euler (degree) derivation -/
 
-/-- The algebra map `p ↦ [[p, D p], [0, p]]` with `D (ι i) = ι i`. -/
-def triE : F2 →ₐ[ℚ] Matrix (Fin 2) (Fin 2) F2 :=
-  FreeAlgebra.lift ℚ (fun i => !![g i, g i; 0, g i])
+/-- Upper-triangular `ℚ`-linear endomorphism `(u, v) ↦ (a * u + b * v, a * v)` on `F₂ × F₂`. -/
+def triEndE (a b : F2) : Module.End ℚ (F2 × F2) where
+  toFun v := (a * v.1 + b * v.2, a * v.2)
+  map_add' u v := by ext; (simp [mul_add]; abel); simp [mul_add]
+  map_smul' r v := by ext <;> simp
 
-theorem triE_entries (p : F2) : triE p 0 0 = p ∧ triE p 1 0 = 0 ∧ triE p 1 1 = p := by
-  induction p using FreeAlgebra.induction with
-  | grade0 r => simp [Matrix.algebraMap_matrix_apply]
-  | grade1 i => simp [triE]
+@[simp]
+theorem triEndE_apply (a b : F2) (v : F2 × F2) :
+    triEndE a b v = (a * v.1 + b * v.2, a * v.2) := rfl
+
+/-- The algebra map `p ↦ ((u, v) ↦ (p u + D(p) v, p v))` with `D (ι i) = ι i`. -/
+def triE : F2 →ₐ[ℚ] Module.End ℚ (F2 × F2) :=
+  FreeAlgebra.lift ℚ (fun i => triEndE (g i) (g i))
+
+theorem triE_entries (p u v : F2) :
+    triE p (u, v) = (p * u + (triE p (0, 1)).1 * v, p * v) := by
+  induction p using FreeAlgebra.induction generalizing u v with
+  | grade0 r =>
+    simp [Module.algebraMap_end_apply, Algebra.smul_def]
+  | grade1 i =>
+    simp [triE]
   | mul p q hp hq =>
-    obtain ⟨p0, p1, p2⟩ := hp
-    obtain ⟨q0, q1, q2⟩ := hq
-    simp only [map_mul, Matrix.mul_apply, Fin.sum_univ_two, p0, p1, p2, q0, q1, q2]
-    simp
+    have h1 : ∀ u' v', triE (p * q) (u', v') =
+        (p * (q * u' + (triE q (0, 1)).1 * v') + (triE p (0, 1)).1 * (q * v'), p * (q * v')) := by
+      intro u' v'
+      rw [map_mul, Module.End.mul_apply, hq u' v', hp (q * u' + (triE q (0, 1)).1 * v') (q * v')]
+    rw [h1 u v, h1 0 1]
+    ext <;> dsimp only <;> noncomm_ring
   | add p q hp hq =>
-    obtain ⟨p0, p1, p2⟩ := hp
-    obtain ⟨q0, q1, q2⟩ := hq
-    simp [map_add, p0, p1, p2, q0, q1, q2]
+    have h1 : ∀ u' v', triE (p + q) (u', v') =
+        (p * u' + (triE p (0, 1)).1 * v', p * v') + (q * u' + (triE q (0, 1)).1 * v', q * v') := by
+      intro u' v'
+      rw [map_add, LinearMap.add_apply, hp u' v', hq u' v']
+    rw [h1 u v, h1 0 1]
+    ext <;> simp only [Prod.fst_add, Prod.snd_add] <;> noncomm_ring
 
 /-- The **Euler derivation** `D`: the derivation of `ℚ⟨X, Y⟩` with `D (ι i) = ι i`, so a word of
 length `n` is multiplied by `n`. -/
 def eulerD : F2 →ₗ[ℚ] F2 where
-  toFun p := triE p 0 1
+  toFun p := (triE p (0, 1)).1
   map_add' p q := by simp [map_add]
   map_smul' r p := by simp [map_smul]
 
 theorem eulerD_mul (p q : F2) : eulerD (p * q) = p * eulerD q + eulerD p * q := by
-  obtain ⟨p0, -, -⟩ := triE_entries p
-  obtain ⟨-, -, q2⟩ := triE_entries q
-  simp only [eulerD, LinearMap.coe_mk, AddHom.coe_mk, map_mul, Matrix.mul_apply,
-    Fin.sum_univ_two, p0, q2]
+  dsimp only [eulerD, LinearMap.coe_mk, AddHom.coe_mk]
+  rw [map_mul, Module.End.mul_apply, triE_entries q 0 1, triE_entries p]
+  dsimp only
+  noncomm_ring
 
 theorem eulerD_one : eulerD (1 : F2) = 0 := by
   simp [eulerD]

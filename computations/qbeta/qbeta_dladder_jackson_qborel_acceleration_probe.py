@@ -67,7 +67,7 @@ import json  # noqa: E402
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import fmt  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
 
 def _serialise(obj):
@@ -105,10 +105,13 @@ for _p_qp in (_Path_qp(__file__).resolve().parent,
         _sys_qp.path.insert(0, str(_p_qp))
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps(85)
 GATE_TOL = mp.mpf("0.15")          # pre-registered estimator-consistency gate
 R3 = sp.sqrt(3)
-QSTAR = mp.mpf("1.109978593031523288402328")   # anchor A2 (S=0 witness)
+_QSTAR_WIT = json.loads(
+    (HERE / "qbeta-magnitude-taylor-qstar.witness.json").read_text(encoding="utf-8")
+)
+QSTAR = mp.mpf(str(_QSTAR_WIT["data"]["magnitude_taylor_qstar_readout"]["q_star"]))   # anchor A2 (S=0 witness)
 
 
 def d_exact():

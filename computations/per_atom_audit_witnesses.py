@@ -66,21 +66,21 @@ from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 _UPSTREAM_RECORDS: list = []
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402  (drain qou-7ot6-a)
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 # Exact-arithmetic port (issue #14781): q0 is the proton pin (owner ruling
 # 2026-11-28) read through q_parameter, and tr_M comes from the Rust+MPFR
 # atomic pipeline at the compute precision, not the float64 y_λ·χ_λ sum.
 # QOU_Q0_ANCHOR=muon switches the pin.
 from q_parameter import q_str  # noqa: E402
-DPS = mp.mp.dps
+DPS = 85
 Q0_STR = q_str(DPS)
 q0 = mp.mpf(Q0_STR)
 h = q0 - 1 / q0
 h_sq = h * h
 
-M_E = mp.mpf(M_E_MEV)  # registry (was the truncated literal 0.510998950)
+M_E = mp.mpf(M_E_MEV)  # registry canonical M_E_MEV
 VOL_BOR = 8 * mp.catalan
 
 
@@ -174,9 +174,9 @@ def compute_canonical_candidate(A: int) -> dict | None:
         return {
             "n_strands": n,
             "num_partitions": num_partitions,
-            "tr_M_via_rust_atlas": mp.nstr(tr_M, DPS - 10),
-            "B_atlas_corrected_MeV": mp.nstr(B_atlas_corrected, DPS - 10),
-            "elapsed_seconds": float(elapsed),
+            "tr_M_via_rust_atlas": fmt(tr_M),
+            "B_atlas_corrected_MeV": fmt(B_atlas_corrected),
+            "elapsed_seconds": mp.nstr(mp.mpf(str(elapsed)), 6),
         }
     except Exception as e:
         return {"error": str(e)}
@@ -210,7 +210,7 @@ def main() -> int:
             print(f"  canonical: tr_M={_s(mp.mpf(canonical['tr_M_via_rust_atlas']), 8)}, "
                   f"B_corrected={_s(mp.mpf(canonical['B_atlas_corrected_MeV']), 8)} MeV "
                   f"(Δ from prod: {_s(mp.mpf(canonical['B_atlas_corrected_MeV']) - B_prod, 6)} MeV) "
-                  f"in {canonical['elapsed_seconds']:.1f}s")
+                  f"in {float(mp.mpf(canonical['elapsed_seconds'])):.1f}s")
         elif canonical and "skipped" in canonical:
             print(f"  canonical: SKIPPED ({canonical['reason']})")
         elif canonical and "error" in canonical:

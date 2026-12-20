@@ -1,7 +1,7 @@
 """per_atom_hyperbolic_volume_witness.py
 
-Compute Vol(K_atom) for the canonical atom-knot atlas (per
-`folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas.md`)
+Compute Vol(K_atom) for the canonical atom-word atlas (per
+`folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.md`)
 using SnapPy.  These volumes are the input to the per-knot
 `per_knot_density_per_block(vol_K, tr_M_K, q)` evaluation for Subgoal-1
 m_avg closure.
@@ -52,7 +52,7 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / "tools" / "qou-substrate" / "python"))
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
-# Canonical atom-knot atlas (recursive-atom-knot-atlas.md §"Detailed entries")
+# Canonical atom-word atlas (recursive-atom-atlas.md §"Detailed entries")
 # Each entry: (knot_name, snappy_identifier, braid_word_or_None)
 ATLAS = {
     "p":   ("B_3 (Borromean)", "braid:[1,-2,1,-2,1,-2]", "principled-derivation"),
@@ -109,7 +109,7 @@ def main() -> int:
     w = WitnessBuilder("per-atom-hyperbolic-volume", engine="snappea")
     w.set_description(
         "Per-atom hyperbolic volumes Vol(K_atom) for the canonical "
-        "atom-knot atlas (proton=𝓑₃, ²H=6_2, ³H=8_11, ³He=L6a4, "
+        "atom-word atlas (proton=𝓑₃, ²H=6_2, ³H=8_11, ³He=L6a4, "
         "⁴He=4·8G magic-A). Input to Subgoal-1 per-knot mass formula "
         "via per_knot_density_per_block(vol_K, tr_M_K, q)."
     )
@@ -123,7 +123,7 @@ def main() -> int:
             computed=(v == v),  # NaN check
             expected=True,
             tolerance=0,
-            source=f"Canonical knot {knot} per recursive-atom-knot-atlas.md",
+            source=f"Canonical knot {knot} per recursive-atom-atlas.md",
         )
 
     out = w.save()

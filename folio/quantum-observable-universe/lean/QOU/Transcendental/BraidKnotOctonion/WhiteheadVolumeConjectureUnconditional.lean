@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidKnotOctonion.WhiteheadInnerGaussianProof
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadInnerGaussianProof.FinalLe
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma4Reduction
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadMajorantRate
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma1RootOfUnityKashaev

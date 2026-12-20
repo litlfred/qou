@@ -43,7 +43,7 @@ def _canonical_q0() -> float:
     a stale constant. Bean `qou/ftuv`.
     """
     from pyhecke import gram as _pg
-    return float(_pg.q0)
+    return float(_pg.q0)  # float64-ok: PyO3 f64 native binding test against pyhecke.gram.q0
 
 
 def _pyhecke_native_dir():
@@ -158,7 +158,7 @@ def test_bridge_det_uses_native():
 
     det = bridge.gram_det_from_rust()
     assert det == pytest.approx(
-        pyhecke_native.gram_determinant(float(pg.q0)), abs=1e-12
+        pyhecke_native.gram_determinant(float(pg.q0)), abs=1e-12  # float64-ok: PyO3 f64 native binding test against pyhecke.gram.q0
     ), "bridge is not returning the native determinant"
     assert abs(det) < 1e-12, (
         f"det(G) = {det!r}; the H_3 Gram is singular, so a nonzero determinant "

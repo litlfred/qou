@@ -1,0 +1,1 @@
+The electron is the lightest charged particle: the particle of electric current and the outer shell of every atom. Its word is the longest element of the three-strand braid group, and its closure is the Hopf link, two rings linked once. The definition fixes the word only; the electron's mass is a calibration input, not something the word predicts.

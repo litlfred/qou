@@ -1,0 +1,24 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/particle.schema.json",
+ "id": "deuteron",
+ "label": "def:deuteron",
+ "symbol": "d",
+ "kind": "nucleus",
+ "nuclide": [
+  1,
+  1
+ ],
+ "leanData": [
+  "qou:QOU.StandardModel.Particles.deuteron"
+ ],
+ "word": null,
+ "charge": null,
+ "antiparticle": null,
+ "generation": null,
+ "comparison": [
+  "qou.library.codata-2022.deuteron-mass-energy-equivalent-in-mev"
+ ],
+ "labels": [
+  "nucleus"
+ ]
+}

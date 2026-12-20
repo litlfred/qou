@@ -24,8 +24,7 @@
     "papers/quantum-observable-universe/blocks/def-adelic-base-ring",
     "papers/quantum-observable-universe/blocks/rem-chern-simons-as-knot-invariant",
     "papers/quantum-observable-universe/blocks/def-phi-q-piece",
-    "papers/quantum-observable-universe/blocks/conj-reeb-u1-chart-swap",
-    "papers/speculative-open-problems/blocks/rem-yang-mills-surreal-bound"
+    "papers/quantum-observable-universe/blocks/conj-reeb-u1-chart-swap"
   ],
   "cites": [
     "references/faddeev1994",

@@ -241,6 +241,22 @@
         "reviewed_at": "2026-12-14T21:12:58.625Z",
         "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
         "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:88-89 'cited; its Lean statement is pending, and Worpitzky's identity with it' became 'cited, as is Worpitzky's identity'; the tier sentence still says this is standard mathematics with a proved arithmetic instance. proof.md:19 duality 'a cited input'. RowCapObstruction.lean:101 weyl_dim_alt_eq_zero_iff unchanged; the agreement holds."
+      },
+      {
+        "field_hash": {
+          "md": "c99217c2276c",
+          "ts": "2e5b2ba75d28",
+          "lean": "6b99794195cd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-15325",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-17T02:17:07.272Z",
+        "reviewed_sha": "af84e275b8978e8ff8aebb23d6817ac79281c312",
+        "notes": "Re-review after jargon purge (#15325): .md:97,121 replaced 'scope-(b) exclusion' with 'structural exclusion' and dropped dangling tag '(T3b)'. Scoped statement, proof, and MathlibExt/RowCapObstruction.lean (weyl_dim_alt_eq_zero_iff, schur_weyl_cube_split_two_three, decuplet_forces_three, singlet_forces_three) are unchanged; agreement holds."
       }
     ]
   }
