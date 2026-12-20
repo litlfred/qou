@@ -63,6 +63,7 @@
 import Mathlib.Tactic
 import Mathlib.Analysis.Calculus.MeanValue
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
+import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative.DerivDerivLobPos
 import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.DetEqOneAtOctahedron
 import QOU.Core.OrderedRingConvexity
 
