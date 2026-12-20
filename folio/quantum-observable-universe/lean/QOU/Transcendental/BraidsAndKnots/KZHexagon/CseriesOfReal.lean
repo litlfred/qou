@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidsAndKnots.KZHalfMonodromy
+import QOU.Transcendental.BraidsAndKnots.KZHalfMonodromy.HalfMonodromy
 import QOU.Core.KZHalfMonodromy
 import QOU.Transcendental.MathlibExt.KZHolonomy.FlatTransport.FlatTransportEqOfEndpoints
 
