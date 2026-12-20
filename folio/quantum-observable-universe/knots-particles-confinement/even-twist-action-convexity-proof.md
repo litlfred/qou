@@ -10,4 +10,4 @@ For item 2, multiply that relation by $X^k$: $X^{k+2} + X^k = (q^2 + q^{-2})X^{k
 
 Item 3 is item 2 with $2f(k+1)$ subtracted from both sides, using $q^2 + q^{-2} - 2 = (q - q^{-1})^2$. Item 4 is item 3 at $k = 2$, rearranged. Item 5 follows from item 4: a nonzero real square is positive and $f(3) > 0$, so the right-hand side of item 4 is positive.
 
-Read as a statement about least action, item 4 says that the trace is a convex function of the twist $k$. A convex function with a fixed total $k_1 + k_2 + k_3 = 9$ is smallest at the equal split, so minimising the total trace over three slots with this genus budget picks $k = (3,3,3)$, three copies of $T(2,6)$, and not the electroweak triple $(2,3,4)$.
+Item 5 compares two triples with the same total twist $k_1 + k_2 + k_3 = 9$: under its hypotheses the electroweak triple $(2,3,4)$ has the larger total trace, so minimising the total trace over these two picks $(3,3,3)$, three copies of $T(2,6)$.
