@@ -20,6 +20,7 @@ export default proposition({
   ],
   proofs: ["prf:macdonald-hook-telescope"],
   cites: ["macdonald1995", "stanley1999", "wenzl1988"],
+  tracking: ["qou-vs34"],
   provedIn: {
     cite: "wenzl1988",
     locator:
