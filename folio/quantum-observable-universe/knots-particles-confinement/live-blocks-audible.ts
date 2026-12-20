@@ -13,5 +13,6 @@ export default proposition({
       date: "2026-12-14",
       body: "Step 5 of the drum restatement (owner, 2026-12-14: \"Add proposition. The ILP I was talking about was for the solving the gamma gamma interaction. It's used a bunch of places\"). Lean `QOU.LiveBlocksAudible` over any commutative ring, abstract central orthogonal idempotents and additive block characters, no matrices: `trace_block`, `silent_block_inaudible`, `live_block_audible`, `radical_iff_live_blocks_vanish`, `live_character_mod_radical`. The Wedderburn form of the Markov trace and non-degeneracy of the block characters are cited, not proved here.",
     },
+    { kind: "note", date: "2026-12-14", body: "Lean statement pending for the cited block decomposition of the Markov trace (moved from prose)." },
   ],
 });

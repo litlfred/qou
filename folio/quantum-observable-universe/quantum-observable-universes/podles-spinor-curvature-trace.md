@@ -16,4 +16,4 @@ $$
 a nonzero integer polynomial with $P(1) = 0$.
 4. **The classical limit.** At $q = 1$, $c(R^{S}) = \tfrac12\,\mathrm{Id} = \tfrac14 r\,\mathrm{Id}$, and the formula is the Lichnerowicz formula $D^2 = \nabla^*\nabla + \tfrac14 R$ \cite{lichnerowicz1963}.
 
-So on the one $q$-deformed sphere where the Weitzenböck formula is proved, the curvature term of the [categorical Lichnerowicz conjecture](#conj:categorical-lichnerowicz) is an endomorphism, not the scalar $\tfrac14 r$.
+So on the one $q$-deformed sphere where the Weitzenböck formula is proved, the curvature term of the categorical Lichnerowicz conjecture is an endomorphism, not the scalar $\tfrac14 r$.

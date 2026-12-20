@@ -29,10 +29,4 @@ constant along each cycle, and any two strands with the same index are at most
 two steps apart along the cycle. So the cycles are exactly its level sets, and
 it takes the $A + 1$ values $0, 1, \dots, A$.
 
-The Lean proves this for every $A$. It builds the signed word from the block
-and interface data and shows its generators are those above (`signedWord_gens`).
-It computes the permutation in closed form by the induction just described
-(`run_wordGens`), proves that two strands share a cycle exactly when they share
-the index (`sameOrbit_iff`, and for the signed word of any flavour sequence
-`signedWord_sameOrbit_iff`), and counts the cycles: the quotient of the $3A$
-strands by "same cycle" has $A + 1$ elements (`orbit_count`).
+This holds for every $A$. The signed word built from the block and interface data has the generators above; the induction just described gives its permutation in closed form; two strands share a cycle exactly when they share the index, also for the signed word of any flavour sequence; and so the quotient of the $3A$ strands by "same cycle" has $A + 1$ elements.

@@ -7,14 +7,14 @@ combinatorics, then a computation that only sees three contents at a time.
 *The scalar identities.* For $\rho \neq 0$, $a_\rho + a_{-\rho} = h$ and
 $c_\rho c_{-\rho} = a_\rho a_{-\rho} + 1$; both are proved in (ii) below. Next,
 $a_1 = h/(1 - q^{-2}) = q$ and $a_{-1} = h - q = -q^{-1}$, so $c_{-1} = 0$; and $c_1$ never
-matters, because $s_i s$ is not standard when $\rho = 1$, so we may take $c_1 = 0$ (we
-return to this below). The last identity is the three-term relation
+matters, because $s_i s$ is not standard when $\rho = 1$, so one may take $c_1 = 0$ (this point is
+taken up again below). The last identity is the three-term relation
 
 $$
   a_u\, a_v \;=\; a_{u+v}\,\big(a_u + a_v - h\big), \qquad u,\ v,\ u + v \neq 0 .
 $$
 
-With $x = q^{-2u}$ and $y = q^{-2v}$ we have $a_u = h/(1-x)$, $a_v = h/(1-y)$,
+With $x = q^{-2u}$ and $y = q^{-2v}$, $a_u = h/(1-x)$, $a_v = h/(1-y)$,
 $a_{u+v} = h/(1-xy)$, and
 
 $$
@@ -71,7 +71,7 @@ so $\rho_\lambda$ is a representation.
 
 That the $\rho_\lambda$, $\lambda \vdash n$, are irreducible, pairwise non-isomorphic and
 exhaust the irreducibles is Hoefsmit's theorem \cite{hoefsmit1974} (§2.3, Theorem (2.3.1)),
-in the form given by Ram \cite{ram1997} (§3, Theorem 3.23), which we cite.
+in the form given by Ram \cite{ram1997} (§3, Theorem 3.23), cited here.
 
 **(ii) The $2\times 2$ blocks.** Fix $s$ with $s_i s$ standard, so $i$ and $i{+}1$ lie in
 different rows and columns and $\rho \neq 0$; swapping them reverses the axial distance,
@@ -124,7 +124,7 @@ $a_2q^{-1} = \frac{q^2}{1+q^2}$ differ by $-1$. So $\sigma_1\sigma_2\sigma_1 = \
 Finally $a_{-2}a_2 + 1 = \frac{q^4 + q^2 + 1}{(1+q^2)^2} > 0$, so the real number $b$
 exists. $\square$
 
-### Remarks (not part of the proof)
+**Remarks (not part of the proof)**
 
 *Generality.* The argument uses only the four scalar identities, so the relations hold over any
 commutative ring in which $q$ and every $q^{2k} - 1$, $k \neq 0$, are invertible. Over $\mathbb{R}$

@@ -41,15 +41,16 @@ for _p in (ROOT, ROOT / "substrate", HERE):
 import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 
-from _precision import fmt, set_compute_dps  # noqa: E402
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
+
+WORK_DPS = 85
+set_compute_dps(WORK_DPS)
+
 from canonical_mass import proton_neutron_mass_mev  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 import qbeta_e0 as _qbeta_e0  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-
-
-WORK_DPS = 85
 
 PUBLISHED = {
     "z_D": "0.6126880371",
@@ -71,7 +72,6 @@ PUBLISHED_PPM = {
 
 def _configure_precision() -> int:
     set_compute_dps(WORK_DPS)
-    mp.mp.dps = max(int(mp.mp.dps), WORK_DPS)
     return int(mp.mp.dps)
 
 
@@ -226,8 +226,8 @@ def main() -> int:
     wb.add_parameter("compute_dps", dps)
     wb.add_parameter("q0_anchor", "proton")
     wb.add_parameter("q0", fmt(q))
-    wb.add_parameter("m_e_MeV", fmt(m_e))
-    wb.add_parameter("Q_beta_ref_MeV", fmt(Q_ref))
+    wb.add_parameter("m_e_MeV", fmt_datum(m_e, 11))
+    wb.add_parameter("Q_beta_ref_MeV", fmt_datum(Q_ref, 11))
     wb.add_parameter("convention", "D (z = q^3/(q^2+1)); C rows historical only")
     wb.add_data("z_D", fmt(z_D))
     wb.add_data("h", fmt(h))

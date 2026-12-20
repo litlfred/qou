@@ -183,25 +183,31 @@ theorem sigma_split_s_between (q h w ws : R) :
 /-! ### The isospin values, as in the probe (order `u < d < s`) -/
 
 /-- Isospin weight `I₃ = (1/2, −1/2, 0)`, order `u < d < s`, `h = q − q⁻¹`:
-`D_N = −3q²`. Over a field with `2 ≠ 0` (the weights use `1/2`). -/
-theorem isospin_nucleon_split {K : Type*} [Field K] (q : K) (h2 : (2 : K) ≠ 0) :
-    splitN q 0 (q - q⁻¹) (1 / 2) (-1 / 2) = -3 * q ^ 2 := by
+`D_N = −3q²`. Over any commutative ring in which `2` is invertible (the weights use `⅟2`);
+`q⁻¹` is read as `Ring.inverse q`. The field forms are `isospin_nucleon_split` etc. below. -/
+theorem isospin_nucleon_splitR (q : R) [Invertible (2 : R)] :
+    splitN q 0 (q - Ring.inverse q) (⅟2) (-⅟2) = -3 * q ^ 2 := by
+  have i2 : (2 : R) * ⅟2 = 1 := mul_invOf_self 2
   simp only [splitN, murphyTrace_eq]
-  field_simp
-  ring
+  linear_combination (-3 * q ^ 2) * i2
 
-theorem isospin_xi_split {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
-    splitXi q 0 (q - q⁻¹) 0 (q - q⁻¹) (1 / 2) (-1 / 2) 0 = -(q ^ 6 + 2) / q ^ 2 := by
-  simp only [splitXi, murphyTrace_eq]
-  field_simp
-  ring
+theorem isospin_xi_splitR (q : R) (hq : IsUnit q) [Invertible (2 : R)] :
+    splitXi q 0 (q - Ring.inverse q) 0 (q - Ring.inverse q) (⅟2) (-⅟2) 0 =
+      -(q ^ 6 + 2) * Ring.inverse (q ^ 2) := by
+  have i2 : (2 : R) * ⅟2 = 1 := mul_invOf_self 2
+  have e := Ring.mul_inverse_cancel q hq
+  simp only [splitXi, murphyTrace_eq, ← Ring.inverse_pow]
+  linear_combination (-Ring.inverse q ^ 2 * q ^ 2 - 2 * Ring.inverse q ^ 2 + 2 * Ring.inverse q * q ^ 3 + 4 * Ring.inverse q * q - q ^ 4 - 2 * q ^ 2 - 3) * i2 +
+    (Ring.inverse q * q ^ 5 - Ring.inverse q * q + q ^ 4 + 2 * q ^ 2 + 3) * e
 
-theorem isospin_sigma_split {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
-    splitSigma q 0 (q - q⁻¹) 0 (q - q⁻¹) (1 / 2) (-1 / 2) 0 =
-      -(q ^ 6 + 3 * q ^ 4 + 2) / q ^ 2 := by
-  simp only [splitSigma, murphyTrace_eq]
-  field_simp
-  ring
+theorem isospin_sigma_splitR (q : R) (hq : IsUnit q) [Invertible (2 : R)] :
+    splitSigma q 0 (q - Ring.inverse q) 0 (q - Ring.inverse q) (⅟2) (-⅟2) 0 =
+      -(q ^ 6 + 3 * q ^ 4 + 2) * Ring.inverse (q ^ 2) := by
+  have i2 : (2 : R) * ⅟2 = 1 := mul_invOf_self 2
+  have e := Ring.mul_inverse_cancel q hq
+  simp only [splitSigma, murphyTrace_eq, ← Ring.inverse_pow]
+  linear_combination (-Ring.inverse q ^ 2 * q ^ 2 - 2 * Ring.inverse q ^ 2 + 2 * Ring.inverse q * q ^ 3 + 4 * Ring.inverse q * q - q ^ 4 - 5 * q ^ 2 - 3) * i2 +
+    (Ring.inverse q * q ^ 5 + 3 * Ring.inverse q * q ^ 3 - Ring.inverse q * q + q ^ 4 + 5 * q ^ 2 + 3) * e
 
 /-! ### Bridge: the block is the repo's Jimbo braiding on three strands
 
@@ -216,6 +222,28 @@ section Bridge
 open StrangeStrandOctet
 
 variable {K : Type*} [Field K] {n : ℕ}
+
+/-! ### The isospin values over a field (corollaries of the ring forms) -/
+
+/-- Isospin weight `I₃ = (1/2, −1/2, 0)`, order `u < d < s`, `h = q − q⁻¹`:
+`D_N = −3q²`. Over a field with `2 ≠ 0` (the weights use `1/2`). -/
+theorem isospin_nucleon_split (q : K) (h2 : (2 : K) ≠ 0) :
+    splitN q 0 (q - q⁻¹) (1 / 2) (-1 / 2) = -3 * q ^ 2 := by
+  letI := invertibleOfNonzero h2
+  simpa only [Ring.inverse_eq_inv', invOf_eq_inv, one_div, neg_div] using isospin_nucleon_splitR q
+
+theorem isospin_xi_split (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
+    splitXi q 0 (q - q⁻¹) 0 (q - q⁻¹) (1 / 2) (-1 / 2) 0 = -(q ^ 6 + 2) / q ^ 2 := by
+  letI := invertibleOfNonzero h2
+  simpa only [Ring.inverse_eq_inv', invOf_eq_inv, one_div, neg_div, div_eq_mul_inv, one_mul, neg_one_mul] using
+    isospin_xi_splitR q hq.isUnit
+
+theorem isospin_sigma_split (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
+    splitSigma q 0 (q - q⁻¹) 0 (q - q⁻¹) (1 / 2) (-1 / 2) 0 =
+      -(q ^ 6 + 3 * q ^ 4 + 2) / q ^ 2 := by
+  letI := invertibleOfNonzero h2
+  simpa only [Ring.inverse_eq_inv', invOf_eq_inv, one_div, neg_div, div_eq_mul_inv, one_mul, neg_one_mul] using
+    isospin_sigma_splitR q hq.isUnit
 
 /-- Words on three strands. -/
 abbrev Word (n : ℕ) := Fin n × Fin n × Fin n

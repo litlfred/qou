@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-ym-ns-gm-torsion-coupling",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:ym-ns-gm-torsion-coupling",
+  "kind": "remark",
+  "title": "Shared $\\mathbb{G}_m$-torsion and quantum-pressure coupling between Rung 3a gauge gaps and Rung 3b $q$-hydrodynamics",
+  "uses": [
+    "papers/speculative-open-problems/blocks/rem-ym-quantum-pressure-and-bogomolny",
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/def-qns-unit-layers",
+    "papers/quantum-observable-universe/blocks/rem-aether-gm-torsion"
+  ],
+  "tags": [
+    "yang-mills",
+    "navier-stokes",
+    "gm-torsion",
+    "quantum-pressure",
+    "rung-3a",
+    "rung-3b"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MassGapGm",
+  "text": "ym-ns-gm-torsion-coupling.md",
+  "provenance": "authored"
+}

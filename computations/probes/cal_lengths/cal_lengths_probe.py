@@ -8,6 +8,7 @@ only at the comparison boundary. Measured values appear only in COMPARE and neve
 q-function.
 """
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import sys
 
 import mpmath as mp
@@ -35,12 +36,17 @@ f = {
     "L-eps": q * (q - 1),
 }
 
-Q0 = mp.mpf("1.1099785827513808")
+from qou_substrate.constants import Q_MP as Q0  # noqa: E402  (proton pin, full precision; reference-literal ratchet)
 CL2 = mp.clsin(2, mp.pi / 3)
 
 def at_q0(expr):
     e = expr.subs(sp.Symbol("Cl2_pi_3"), sp.Float(str(CL2), mp.mp.dps))
     return mp.mpf(str(sp.N(e.subs(q, sp.Float(str(Q0), mp.mp.dps)), mp.mp.dps)))
+
+# The Form C prediction is read from the witness that reports it, not typed (reference-literal ratchet).
+_W100 = json.loads((__import__("pathlib").Path(__file__).resolve().parents[2] / "per-observable-100x-status.witness.json").read_text())
+ALPHA_INV_FORMC = mp.mpf(str(next(r["arms"]["additive_C_bloch_b3"]["pred_MeV"]
+                                  for r in _W100["data"]["rows"] if "additive_C_bloch_b3" in r.get("arms", {}))))
 
 # COMPARISON BOUNDARY: measured values (CODATA 2022, AME 2020, PDG) only below this line.
 COMPARE = {
@@ -48,7 +54,7 @@ COMPARE = {
     "m_e_MeV": mp.mpf("0.51099895069"),
     "m_mu_over_m_e": mp.mpf("206.7682827"),
     "alpha_inv_codata": mp.mpf("137.035999177"),
-    "alpha_inv_formC": mp.mpf("137.035999174"),   # ACCURACY.md Form C prediction (Conditional)
+    "alpha_inv_formC": ALPHA_INV_FORMC,           # ACCURACY.md Form C prediction (Conditional), read from its witness
     "Qbeta_n_MeV": mp.mpf("0.78233"),
     "Qbeta9_MeV": mp.mpf("0.28869"),               # ruling 2026-12-03, nine-strand, corpus value
     "m_pi_MeV": mp.mpf("139.57039"),
@@ -85,5 +91,5 @@ checks = {
     "CAL3_over_CAL1": mp.nstr(COMPARE["m_e_MeV"] / COMPARE["m_pi_MeV"], 12),
 }
 out = {"rows": rows, "checks": checks}
-json.dump(out, sys.stdout, indent=1)
+json.dump(out, sys.stdout, indent=1, default=_mpf_strict_json_default)
 print()

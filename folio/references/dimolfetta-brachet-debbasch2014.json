@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dimolfetta-brachet-debbasch2014",
+  "type": "article-journal",
+  "title": "Quantum walks in artificial electric and gravitational fields",
+  "author": [
+    {
+      "family": "Di Molfetta",
+      "given": "Giuseppe"
+    },
+    {
+      "family": "Brachet",
+      "given": "Marc"
+    },
+    {
+      "family": "Debbasch",
+      "given": "Fabrice"
+    }
+  ],
+  "container-title": "Physica A: Statistical Mechanics and its Applications",
+  "volume": "397",
+  "page": "157-168",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.physa.2013.11.036",
+  "URL": "https://arxiv.org/abs/1309.4923"
+}

@@ -4,7 +4,7 @@
 Yekutieli finite-slice multiplicative integral for the Borromean braid.
 
 Implements the non-abelian Stokes curvature extraction directly from
-the Hecke algebra, following `atom-knot-mass-derivation.md`:
+the Hecke algebra, following `atom-word-mass-derivation.md`:
 
   "The Hecke quadratic relation σ_i² = (q − q⁻¹)σ_i + 1 IS the
    curvature 2-form of non-abelian Stokes at adjacent slices."

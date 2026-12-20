@@ -1,0 +1,4 @@
+C1 ratio 12: [] of 196
+C1 diff-ratio 12: 96 of 28900
+C3 combined ratio 12: 0 of 256 []
+C2: twist ratio q^(C(X)-C(Y)) is a monomial; [3][4] is not (3 terms+)

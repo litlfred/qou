@@ -170,23 +170,24 @@ end DepthThree
 
 section Reachability
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- **The three-term target carries no information.** For a nonzero two-body
-term, every pair of 3- and 4-body values is realised by some depth-3 kernel, via
-`c₂ = t₃/a₂` and `c₁ = (t₄ − t₃²/a₂)/a₂`. Matching the measured ratio therefore
+/-- **The three-term target carries no information.** For a unit two-body
+term `a2 : Rˣ`, every pair of 3- and 4-body values is realised by some depth-3 kernel, via
+`c₂ = t₃ · a₂⁻¹` and `c₁ = (t₄ − t₃² · a₂⁻¹) · a₂⁻¹`. Matching the measured ratio therefore
 *solves for* the kernel rather than testing it. -/
-theorem depth_three_kernel_reaches {a2 : R} (ha2 : a2 ≠ 0) (t3 t4 : R) :
-    ∃ c1 c2 : R, c2 * a2 = t3 ∧ c1 * a2 + c2 * t3 = t4 := by
-  refine ⟨(t4 - t3 * t3 / a2) / a2, t3 / a2, by field_simp, ?_⟩
-  field_simp
-  ring
+theorem depth_three_kernel_reaches (a2 : Rˣ) (t3 t4 : R) :
+    ∃ c1 c2 : R, c2 * (a2 : R) = t3 ∧ c1 * (a2 : R) + c2 * t3 = t4 := by
+  refine ⟨(t4 - t3 * t3 * (↑a2⁻¹ : R)) * (↑a2⁻¹ : R), t3 * (↑a2⁻¹ : R), ?_, ?_⟩
+  · rw [mul_assoc, a2.inv_mul, mul_one]
+  · rw [mul_assoc, a2.inv_mul, mul_one]
+    ring
 
 /-- `c₀` remains free after `a³` and `a⁴` are fixed, so `a⁵` is reachable too. -/
-theorem a_five_free {a2 a3 a4 : R} (ha2 : a2 ≠ 0) (c1 c2 t5 : R) :
-    ∃ c0 : R, c0 * a2 + c1 * a3 + c2 * a4 = t5 := by
-  refine ⟨(t5 - c1 * a3 - c2 * a4) / a2, ?_⟩
-  field_simp
+theorem a_five_free (a2 : Rˣ) {a3 a4 : R} (c1 c2 t5 : R) :
+    ∃ c0 : R, c0 * (a2 : R) + c1 * a3 + c2 * a4 = t5 := by
+  refine ⟨(t5 - c1 * a3 - c2 * a4) * (↑a2⁻¹ : R), ?_⟩
+  rw [mul_assoc, a2.inv_mul, mul_one]
   ring
 
 /-- The measured body-order target of 2026-08-29, normalised to `a₂ = 1`:
@@ -194,13 +195,13 @@ theorem a_five_free {a2 a3 a4 : R} (ha2 : a2 ≠ 0) (c1 c2 t5 : R) :
 theorem measured_target_reachable :
     ∃ c1 c2 : ℚ, c2 * 1 = (-519787 / 1000000 : ℚ) ∧
       c1 * 1 + c2 * (-519787 / 1000000 : ℚ) = (445038 / 100000 : ℚ) :=
-  depth_three_kernel_reaches one_ne_zero _ _
+  depth_three_kernel_reaches (1 : ℚˣ) _ _
 
 /-- **Uniqueness of the inverted depth-3 kernel (`bean qou-i5yp`).**
-For `a2 ≠ 0`, any two pairs `(c1, c2)` and `(c1', c2')` reproducing the same
+For `a2 ≠ 0` in a domain, any two pairs `(c1, c2)` and `(c1', c2')` reproducing the same
 `(t3, t4)` target coincide (`c2 = c2' ∧ c1 = c1'`), proving that matching `(a₂, a₃, a₄)`
 is an exact bijection onto `(c₁, c₂)`. -/
-theorem depth_three_kernel_unique {a2 t3 t4 c1 c2 c1' c2' : R} (ha2 : a2 ≠ 0)
+theorem depth_three_kernel_unique [IsDomain R] {a2 t3 t4 c1 c2 c1' c2' : R} (ha2 : a2 ≠ 0)
     (h3 : c2 * a2 = t3) (h3' : c2' * a2 = t3)
     (h4 : c1 * a2 + c2 * t3 = t4) (h4' : c1' * a2 + c2' * t3 = t4) :
     c2 = c2' ∧ c1 = c1' := by

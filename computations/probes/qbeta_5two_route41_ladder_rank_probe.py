@@ -228,7 +228,7 @@ def galois_sum_li2(co):
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     gates = []
     rc = polyroots([1, 1, 0, -1], maxsteps=500, extraprec=1500)
 
@@ -314,13 +314,15 @@ def main() -> int:
     # ---- G5: the target is unmoved ------------------------------------------
     A = galois_sum_li2([1, -2, 3, -1])
     C1, C2 = galois_sum_li2([1, 1, 0, -1]), galois_sum_li2([1, -1, 2, -1])
+    _r70 = json.loads((pathlib.Path(__file__).resolve().parents[1] / "qbeta-5two-route70-sum-rule-proved.witness.json").read_text(encoding="utf-8"))
+    _A_ref = mpf(str(_r70["gates"][1]["A_recorded_in_corpus"]))
     gates.append({
         "gate": "G5",
         "claim": "the target is unmoved. A = sum Li2(y_j) over the roots of y^3-2y^2+3y-1 is "
                  "still exactly what the sum rule needs and still has no proof. This gate exists "
                  "so nothing above can be misread as progress toward it",
         "A": nstr(A, 30), "C_1": nstr(C1, 25), "C_2 (= B)": nstr(C2, 25),
-        "pass": bool(fabs(A - mpf("0.9717306814686482591277741699")) < mpf(10) ** -25),
+        "pass": bool(fabs(A - _A_ref) < mpf(10) ** -25),
     })
 
     out = {
@@ -356,11 +358,11 @@ def main() -> int:
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
     import os as _os  # noqa: E402 -- provenance stamp
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json as _atomic_write_json
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    _atomic_write_json(dest, out)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim'][:76]}")
     print(f"\nwitness -> {dest}")

@@ -5,6 +5,7 @@ export default proof({
   title: "Proof of Knot operator selection via Frobenius dual",
   uses: ["prop:knot-operator-selection", "prop:rj-canonical-inner-product", "def:frobenius-pairing", "def:frobenius-dual-h3", "def:demand-profile"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"The formal check is `QOU.Archimedean.KnotOperatorSelection.knot_operator_selection_iii`, which proves the four items for every real $q$. $\\square$\"" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): — [`MarkovGramDegenerate.lean`](../lean/QOU/QBeta/MarkovGramDegenerate.lean) (cited for: on $H_n$ itself $\\det G = 0$ exactly, the $(1^3)$ block being the radical)" },
     {
       kind: "note",

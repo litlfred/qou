@@ -8,4 +8,4 @@ The two formulas of the statement, the Weitzenböck formula with its curvature e
 
 **The classical limit.** At $q = 1$ both entries are $\tfrac12$ and $r = 2 \cdot 2/2 = 2$, so $c(R^{S}) = \tfrac12\,\mathrm{Id} = \tfrac14 r\,\mathrm{Id}$, the curvature term of the Lichnerowicz formula on the round sphere.
 
-The Lean theorem `QOU.PodlesSpinorCurvature.podles_spinor_curvature_trace` proves the algebraic claims, items 1 to 4 of the statement, over any commutative ring, with $q^{-1}$ and $s^{-1}$ carried as named inverses rather than fractions. $\square$
+The algebraic claims, items 1 to 4 of the statement, hold over any commutative ring, with $q^{-1}$ and $s^{-1}$ carried as named inverses rather than fractions. $\square$

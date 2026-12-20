@@ -205,7 +205,7 @@ different levels interact non-trivially.
 
 The framework has **categorically exactly three** external
 calibration inputs (per
-[`def:three-calibration-discipline`](../../folio/quantum-observable-universe/observations/three-calibration-discipline.md)):
+[`def:three-calibration-discipline`](../../folio/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.md)):
 
 | ID | Calibration | (Co)homology | Role |
 |----|-------------|--------------|------|

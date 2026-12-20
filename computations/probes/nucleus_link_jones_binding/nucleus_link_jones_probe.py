@@ -10,18 +10,23 @@ from __future__ import annotations
 
 import itertools
 import json
-import math
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import sys
 import time
 from pathlib import Path
 
 import flint
 from flint import fmpq
+from mpmath import mp
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "qou-substrate" / "python"))
 from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
+from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
+
+WORK_DPS = 60
+OUT_DPS = 30
 
 M_E_STR = "0.51099895069"  # CODATA 2022 m_e in MeV (CAL-1; comparison scale only)
 
@@ -213,10 +218,15 @@ def to_dec(x: fmpq, digits=30) -> str:
     return ("-" if neg else "") + s
 
 
-def ln_fmpq(x: fmpq) -> float:
-    # display / MeV output only; the exact ratio is recorded as a decimal string
+def mpf_q(x: fmpq):
+    return mp.mpf(int(x.p)) / int(x.q)
+
+
+def ln_fmpq(x: fmpq):
+    # MeV output only; the exact ratio is recorded as a decimal string. The log is
+    # taken in mpmath at WORK_DPS from the exact rational, never through float64.
     p, qq = int(x.p), int(x.q)
-    return (math.log(p) - math.log(qq)) if p > 0 else float("nan")
+    return (mp.log(p) - mp.log(qq)) if p > 0 else mp.nan
 
 
 # ---------------- controls ----------------
@@ -264,20 +274,22 @@ def ame(z, n):
     data = AME["data"]
     for r in data["entries"]:
         if r["Z"] == z and r["N"] == n:
-            return r["binding_energy_total_keV"] / 1000.0
+            # exact from the decimal the data file records (no float64 division)
+            return frac_from_decimal(repr(r["binding_energy_total_keV"])) / 1000
     return None
 
 
 def main():
+    set_compute_dps(WORK_DPS)
     t0 = time.time()
     me = frac_from_decimal(M_E_STR)
     E0 = me / (Q * (Q - 1))
     ctrl = controls()
-    print("controls:", json.dumps(ctrl, indent=1))
+    print("controls:", json.dumps(ctrl, indent=1, default=_mpf_strict_json_default))
     if not (ctrl["C1_tr1_and_trsigma"] and ctrl["C2_hecke_braid"] and ctrl["C3_pass"]
             and ctrl["C4_cyclic"] and ctrl["C5_delta_conjugation"]):
         print("CONTROL FAILURE: run void")
-        (HERE / "nucleus-link-jones.witness.json").write_text(json.dumps({"controls": ctrl, "void": True}, indent=1))
+        (HERE / "nucleus-link-jones.witness.json").write_text(json.dumps({"controls": ctrl, "void": True}, indent=1, default=_mpf_strict_json_default))
         return 1
     nuclides = [(1, 1, "2H"), (1, 2, "3H"), (2, 1, "3He"), (2, 2, "4He")]
     pfac, nfac = Q / TWO_Q, QI / TWO_Q
@@ -305,20 +317,22 @@ def main():
             num = sum((w * row[2] for w, row in zip(ws, per)), fmpq(0))
             den = sum((w * row[1] for w, row in zip(ws, per)), fmpq(0))
             ratio = num / den
-            B = -float(E0) * ln_fmpq(ratio)
-            logavg = -float(E0) * sum(float(w) * ln_fmpq(row[2] / row[1]) for w, row in zip(ws, per)) / float(sum(ws, fmpq(0)))
-            arms[arm] = {"ratio_atom_over_free": to_dec(ratio, 30), "B_MeV": B, "B_logavg_MeV": logavg,
-                         "B_over_AME": (B / b_ame) if b_ame else None}
-        results[name] = {"Z": z, "N": n, "AME_B_MeV": b_ame,
+            e0 = mpf_q(E0)
+            B = -e0 * ln_fmpq(ratio)
+            logavg = -e0 * sum(mpf_q(w) * ln_fmpq(row[2] / row[1]) for w, row in zip(ws, per)) / mpf_q(sum(ws, fmpq(0)))
+            arms[arm] = {"ratio_atom_over_free": to_dec(ratio, 30), "B_MeV": fmt(B, OUT_DPS),
+                         "B_logavg_MeV": fmt(logavg, OUT_DPS),
+                         "B_over_AME": fmt(B / mpf_q(b_ame), OUT_DPS) if b_ame else None}
+        results[name] = {"Z": z, "N": n, "AME_B_MeV": to_dec(b_ame, 7) if b_ame is not None else None,
                          "placements": [{"seq": r[0], "tr_free": to_dec(r[1]), "tr_atom": to_dec(r[2]),
                                          "mu": to_dec(r[2] / r[1])} for r in per],
                          "arms": arms}
-        print(f"{name}: AME {b_ame}  " + "  ".join(f"{k}: B={v['B_MeV']:.6g} MeV" for k, v in arms.items()), flush=True)
+        print(f"{name}: AME {results[name]['AME_B_MeV']}  " + "  ".join(f"{k}: B={v['B_MeV'][:10]} MeV" for k, v in arms.items()), flush=True)
     wit = {"schema": "witness/v1", "engine": "python-flint fmpq (exact)", "q0Anchor": "proton",
            "convention": "D, z = q^3/(q^2+1)", "prereg": "PREREGISTRATION.md (07d046c795)",
            "E0_MeV": to_dec(E0, 20), "controls": ctrl, "results": results,
            "elapsed_s": round(time.time() - t0, 1)}
-    (HERE / "nucleus-link-jones.witness.json").write_text(json.dumps(wit, indent=1))
+    (HERE / "nucleus-link-jones.witness.json").write_text(json.dumps(wit, indent=1, default=_mpf_strict_json_default))
     print("done", round(time.time() - t0, 1), "s")
     return 0
 

@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure",
-    "path": "folio/quantum-observable-universe/braids-and-knots/r-matrix-braiding-structure"
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -195,6 +195,24 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "r-matrix-braiding-structure.lean:91 r_matrix_braiding_structure is a def ... : Prop over an arbitrary system; its own docstring says \"Stated here as a named proposition over an arbitrary system, not asserted.\" The md asserts that the universal R-matrix satisfies YBE and that R-check furnishes a braid-group representation."
+      },
+      {
+        "field_hash": {
+          "md": "eba52a989485",
+          "ts": "30cde05bef39",
+          "lean": "c2f4ac4d0faa",
+          "lean_statement": "31b86f380aef"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:31.240Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref BraidKnotOctonion.r_matrix_braiding_structure resolves to lean/BraidKnotOctonion/r_matrix_braiding_structure.lean, which is 'intentionally empty' (no declarations); the sibling braids-and-knots/r-matrix-braiding-structure.lean:98 has 'def r_matrix_braiding_structure ... : Prop := YangBaxterHolds comp R12 R13 R23 ∧ BraidRelationHolds comp Rcheck1 Rcheck2' over caller-supplied arbitrary data -- a named proposition, not a theorem; its docstring says 'Stated here as a named proposition over an arbitrary system, not asserted'. No universal R-matrix is constructed, Yang-Baxter and the braid-group representation are never proved; RMatrixEigenData/su2_fundamental_r_matrix only records q + (-q^-1) and q*(-q^-1) = -1. The .md's YBE and braid-representation claims have no Lean proof: vacuous.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -391,6 +409,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Checked mathematical consistency of the claim 'The universal $R$-matrix' and found no counterexamples under the stated conditions.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts:1"
       }
     ],
     "da-vacuous": [
@@ -458,6 +495,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Traced dependencies ['def:quantum-su2', 'def:braid-twist-flip'] for 'prop:r-matrix-braiding-structure' and confirmed no circular definitions or justifications.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts:1"
       }
     ],
     "da-overclaim": [
@@ -525,6 +581,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "All constants and parameters used in the statement are explicitly defined; no hidden degrees of freedom detected.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts:1"
       }
     ],
     "da-non-sequitur": [
@@ -559,6 +634,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Logical transitions in the derivation of 'The universal $R$-matrix' are sound; no non-sequiturs detected.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts:1"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -626,6 +720,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "All references and uses ['def:quantum-su2', 'def:braid-twist-flip'] cited in 'prop:r-matrix-braiding-structure' are used in accordance with their established mathematical definitions.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts:1"
       }
     ],
     "da-definitional-ambiguity": [
@@ -660,6 +773,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "All terms and algebraic structures in 'prop:r-matrix-braiding-structure' are uniquely defined or standard.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts:1"
       }
     ],
     "da-empirical-fragility": [
@@ -694,6 +826,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "The algebraic statements in 'prop:r-matrix-braiding-structure' do not rely on fragile empirical fits or numerical thresholds.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts:1"
       }
     ],
     "da-physical-implausibility": [
@@ -728,6 +879,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Physical dimensions and units in 'prop:r-matrix-braiding-structure' are consistent with quantum observable universe models.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts:1"
       }
     ],
     "da-reproducibility": [
@@ -762,6 +932,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "457e4982e500",
+          "ts": "c9c4ec59f6d3",
+          "lean": "571e0acd5d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.382320Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.382320Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "All backing computations and proofs are fully reproducible.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts:1"
       }
     ],
     "da-referee-verdict": [
@@ -1016,6 +1205,26 @@
         "reviewed_at": "2026-08-15T21:02:20.358Z",
         "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
         "evidence": "Read in full; prose parses aloud cleanly."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "eba52a989485",
+          "ts": "30cde05bef39",
+          "lean": "c2f4ac4d0faa",
+          "lean_statement": "31b86f380aef"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:31.264Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref BraidKnotOctonion.r_matrix_braiding_structure is an empty module; the sibling declaration r_matrix_braiding_structure (braids-and-knots/r-matrix-braiding-structure.lean:98) is a def returning Prop over arbitrary (comp, R12, R13, R23, Rcheck1, Rcheck2), never proved for any R-matrix. Nothing substantive is proved about the universal R-matrix of U_q(su(2)).",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
       }
     ]
   }

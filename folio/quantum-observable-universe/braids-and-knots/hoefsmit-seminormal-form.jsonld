@@ -29,7 +29,7 @@
     "young-tableaux",
     "representation-theory"
   ],
-  "leanRef": "qou:QOU.BraidKnot.SeminormalGeneral.gen_braid",
+  "leanRef": "qou:QOU.BraidKnot.SeminormalGeneral.hoefsmit_seminormal_form_rep",
   "text": "hoefsmit-seminormal-form.md",
   "leanSource": "hoefsmit-seminormal-form.lean",
   "provenance": "authored"

@@ -1,0 +1,219 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-17T02:26:30.567444+00:00",
+  "commitSha": "ee9d3b3925308840b83a15b36ad38e8eab26657d",
+  "assertions": [
+    {
+      "name": "sm_wall6_klein_49a1_and_bring_50a1_50b_50a3_exact_negative_rational_j_invariants",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.klein_and_bring_elliptic_quotients_negative_rational_j"
+    },
+    {
+      "name": "sm_wall6_tate_j_sduality_vs_jacobi_theta_and_colour_eq_patch_disjointness_95dps",
+      "computed": "4.417014219027338060854490387674846137683860436700863555105138803969496787013156912791e-93",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.split_tate_and_colour_curve_disjoint_from_negative_rational_j"
+    },
+    {
+      "name": "sm_wall6_rank3_companion_cayley_hamilton_unimodular_and_stokes_commutant_dichotomy_95dps",
+      "computed": "4.389071582523935931708608825492509284295334380119546859066083237994109321881874671394e-98",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.gluon_and_fig8_companion3_unimodular_and_stokes_dichotomy"
+    },
+    {
+      "name": "sm_wall6_rsz_three_slope_newton_polygon_splitting_vs_scalar_single_slope",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.rsz_newton_three_slope_sum_and_scalar_vs_companion_splitting"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 66,
+  "computation": "sm-wall6-klein-rational-j-rank3-qdiff",
+  "scriptFile": "sm_wall6_klein_rational_j_rank3_qdiff_probe.py",
+  "scriptHash": "9f591943b69f",
+  "scriptCommitSha": "ee9d3b3925308840b83a15b36ad38e8eab26657d",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/sm_wall6_klein_rational_j_rank3_qdiff_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/sm_wall6_klein_rational_j_rank3_qdiff_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification witness for Tier-2 SM Wall 6: Klein (49a1, j = -3375) and Bring (50a1 j = -25/2, 50b Riera-Rodriguez j = -64/25, 50a3 j = -121945/32) rational elliptic quotient j-invariant disjointness from real split Tate curves E_{q_T} (j > 1728 > 0) and colour curve E_q (j > 0), local cosmic patch variation in k_q = k[X]/(X^2 - delta X + 1), and coordinate-array-free rank-3 companion q-difference RSZ 3-slope Newton-polygon splitting (#15335).",
+  "auditOnly": "docs/audits/2026-12-17-sm-wall6-klein-rational-j-rank3-qdiff.md",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "issue": "#15335",
+    "wall": "SM-Wall-6",
+    "extends_prs": [
+      "#15275",
+      "#15300",
+      "#15307"
+    ],
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.lean",
+    "audit_report": "docs/audits/2026-12-17-sm-wall6-klein-rational-j-rank3-qdiff.md",
+    "anti_fit_declaration": {
+      "admissible_calibrations": [
+        "Cal_e",
+        "Cal_q",
+        "Cal_pi"
+      ],
+      "fitted_parameters": 0,
+      "selected": "none",
+      "local_q_patch_note": "q(x) > 1 varies locally across spacetime patches via the quadratic extension k_{q(x)} = k[X]/(X^2 - delta(x) X + 1) with delta(x) = q(x) + q(x)^-1; q_0 = q_at(95) is evaluated strictly as our local proton-pinned ambient patch benchmark."
+    },
+    "substrate_benchmark_q0": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "qi0_tate_nome_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "sqrt_q0_85dps": "1.053555211059857464170468698670719182583882973170469125026245901613973026578032427656",
+      "delta0_aether_trace_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "aether_extension_discriminant_delta2_minus_4_85dps": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394"
+    },
+    "section1_klein_bring_rational_j_vs_tate_and_colour_eq": {
+      "klein_49a1_cm_quotient": {
+        "weierstrass_coeffs": [
+          1,
+          -1,
+          0,
+          -2,
+          -1
+        ],
+        "c4": 105,
+        "c6": 1323,
+        "disc": -343,
+        "syzygy_c4_cubed_minus_c6_sq_eq_1728_disc": true,
+        "j_num": -3375,
+        "j_den": 1,
+        "j_rational": "-3375",
+        "j_negative": true
+      },
+      "bring_50a1_quotient": {
+        "weierstrass_coeffs": [
+          1,
+          0,
+          1,
+          -1,
+          -2
+        ],
+        "c4": 25,
+        "c6": 1475,
+        "disc": -1250,
+        "syzygy_c4_cubed_minus_c6_sq_eq_1728_disc": true,
+        "j_num": -25,
+        "j_den": 2,
+        "j_rational": "-25/2",
+        "j_negative": true
+      },
+      "bring_50b_riera_rodriguez_quotient": {
+        "weierstrass_coeffs": [
+          0,
+          2,
+          0,
+          1,
+          2
+        ],
+        "c4": 16,
+        "c6": -1664,
+        "disc": -1600,
+        "syzygy_c4_cubed_minus_c6_sq_eq_1728_disc": true,
+        "j_num": -64,
+        "j_den": 25,
+        "j_rational": "-64/25",
+        "j_negative": true
+      },
+      "bring_50a3_quotient": {
+        "weierstrass_coeffs": [
+          1,
+          1,
+          1,
+          -3,
+          1
+        ],
+        "c4": 145,
+        "c6": -2105,
+        "disc": -800,
+        "syzygy_c4_cubed_minus_c6_sq_eq_1728_disc": true,
+        "j_num": -121945,
+        "j_den": 32,
+        "j_rational": "-121945/32",
+        "j_negative": true
+      },
+      "tate_j_at_qi0_sduality_85dps": "2.088916107088612486912015891731334633162890243370873521176147751479943528094464746912e+164",
+      "tate_j_sduality_vs_jacobi_theta_rel_err_85dps": "4.417014219027338060854490387674846137683860436700863555105138803969496787013156912791e-93",
+      "colour_curve_p4_at_sqrt_q0_85dps": "2.360016251793461253716421875242104539746290747087022917253709991555485702538158915348",
+      "colour_curve_n12_at_sqrt_q0_85dps": "25.91244471172782294631336389184728013063875533000569564595823898368925792206588634112",
+      "colour_curve_j_at_sqrt_q0_85dps": "129.8603466478476057402956321019185375269330239127377174719171031137932262895452965209",
+      "colour_curve_j_at_shifted_patch_85dps": "129.8603794682606131943640320178621873593253430941672197936672179600164273828433443906"
+    },
+    "section2_rank3_companion_qdiff_and_rsz_slopes": {
+      "selected": "none",
+      "gluon_h3_valuations": [
+        0,
+        -2,
+        -2,
+        0
+      ],
+      "gluon_h3_rsz_slopes": [
+        -2,
+        0,
+        2
+      ],
+      "figure_eight_g2_valuations": [
+        0,
+        -4,
+        -4,
+        0
+      ],
+      "figure_eight_g2_rsz_slopes": [
+        -4,
+        0,
+        4
+      ],
+      "scalar_rank3_degenerate_slopes": [
+        -2,
+        -2,
+        -2
+      ],
+      "gluon_companion_cayley_hamilton_norm_85dps": "0.0",
+      "fig8_companion_cayley_hamilton_norm_85dps": "4.389071582523935931708608825492509284295334380119546859066083237994109321881874671394e-98",
+      "stokes_unipotent_3slope_commutator_norm_85dps": "0.4203986998010058731375896913938840599311488851204934939306230554792777786926481943039",
+      "stokes_unipotent_scalar_commutator_norm_85dps": "0.0"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

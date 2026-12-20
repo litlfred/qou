@@ -9,6 +9,13 @@ mpmath-only; no float64 in the c₀ number.  Audit-only.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 import time
@@ -79,7 +86,7 @@ def write_witness(vals, note):
     w.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         w, script_path=__file__, engine=None, q0_anchor=False)
-    OUT.write_text(json.dumps(w, indent=2))
+    atomic_write_json(OUT, w, indent=2, ensure_ascii=True)
     print(f"    witness updated ({note}): c0_mean={c0_mean:.4f} factor={factor:.2f} -> factor {nearest}", flush=True)
 
 

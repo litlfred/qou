@@ -19,10 +19,10 @@
     "cancellation": {
       "coherent_opp": "(y1-y2)·s",
       "observe_last_opp": "(y1+y2)·s",
-      "q0": "27749464889/25000000000",
-      "eta0": 0.10434073185903867,
+      "q0": "693736614219613004744793184756730549921561951171/625000000000000000000000000000000000000000000000",
+      "eta0": 0.1043407203195195,
       "coherent_at_equal_weight": 0.0,
-      "observe_last_at_equal_weight": 0.20906032200042224
+      "observe_last_at_equal_weight": 0.2090602987956393
     },
     "phi2_reconciliation": {
       "Phi1": "sqrt(2) (bar-EVEN, cross-anchor swing 0)",
@@ -57,11 +57,11 @@
   "allPassed": true,
   "verdict": "MECHANISM-INGREDIENTS-PROVEN. The exp(kη)=cosh±sinh grading, h=2sinhη (bar-odd), [2]_q=2coshη (bar-even), χ^(2,1)(σ_1)=h (pure sinh, growth channel), torus pure-cosh, and the coherent-vs-observe-last gap are all exact. OPEN (heavy per-λ probe): whether the ACTUAL c_3 cancellation occurs depends on the real Wenzl weights y_λ and the proton↔neutron character difference — and the cancellation is a rotation((1-dim))-vs-growth((2,1)) effect, NOT a 1-dim transpose-pair effect (both 1-dim reps are rotation channels).",
   "scriptFile": "qbeta_coherent_collapse_sinh_cosh.py",
-  "scriptHash": "8be40c4ed96c",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "scriptHash": "2d8dad9b1159",
+  "scriptCommitSha": "d26002907b3e7374e80b876a2cfc726e03125138",
+  "commitSha": "868dba75ae5274292f274cc341f3151bdf5d3371",
   "engine": "sympy",
-  "computedAt": "2026-12-06T04:48:18.231435+00:00",
+  "computedAt": "2026-12-15T12:25:25.198762+00:00",
   "durationMs": 0,
   "engineVersion": "sympy 1.14.0",
   "q0Anchor": "proton",

@@ -55,35 +55,38 @@ namespace QOU.BraidKnot
 
 open QOU.SchurWeyl YoungDiagram
 
-/-- Convention D's Markov parameter, `z_D = q³/(q²+1)`, as a named function of `q`. -/
-noncomputable def markovZD (q : ℝ) : ℝ := q ^ 3 / (q ^ 2 + 1)
+/-- Convention D's Markov parameter, `z_D = q³/(q²+1)`, as a named function of `q`.
+Named `canonicalMarkovZD` rather than `markovZD`: the same body is declared as
+`QOU.BraidKnot.markovZD` in `MarkovConventionSeparation`, and two declarations with one
+fully-qualified name keep their modules from ever being imported together. -/
+noncomputable def canonicalMarkovZD (q : ℝ) : ℝ := q ^ 3 / (q ^ 2 + 1)
 
 /-- **`y₍₃₎` is the derived trivial-block weight.**  `canonical_y3 q = markovWeight0 q z_D`. -/
 theorem canonical_y3_eq_markovWeight0 (q : ℝ) :
-    canonical_y3 q = markovWeight0 q (markovZD q) := by
+    canonical_y3 q = markovWeight0 q (canonicalMarkovZD q) := by
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  unfold canonical_y3 markovWeight0 markovZD
+  unfold canonical_y3 markovWeight0 canonicalMarkovZD
   field_simp
   ring
 
 /-- **`y₍₂,₁₎` is the derived two-dimensional-block weight.**
 `canonical_y21 q = markovWeight2 q z_D`. -/
 theorem canonical_y21_eq_markovWeight2 (q : ℝ) :
-    canonical_y21 q = markovWeight2 q (markovZD q) := by
+    canonical_y21 q = markovWeight2 q (canonicalMarkovZD q) := by
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  unfold canonical_y21 markovWeight2 markovZD
+  unfold canonical_y21 markovWeight2 canonicalMarkovZD
   field_simp
   ring
 
 /-- **`y₍₁³₎ = 0` is the derived sign-block weight at `z_D`.**  The vanishing is not imposed:
 `markovWeight1` carries the factor `z(q²+1) − q³`, which is zero exactly at `z_D`. -/
 theorem markovWeight1_at_markovZD (q : ℝ) :
-    markovWeight1 q (markovZD q) = 0 := by
+    markovWeight1 q (canonicalMarkovZD q) = 0 := by
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  unfold markovWeight1 markovZD
+  unfold markovWeight1 canonicalMarkovZD
   field_simp
   ring
 
@@ -92,9 +95,9 @@ elaborate through instance resolution; the right sides are `HeckeMarkov3`'s solv
 `z_D`.  Block order: `y3 ↔ (3) ↔ markovWeight0`, `y21 ↔ (2,1) ↔ markovWeight2`,
 `y111 ↔ (1³) ↔ markovWeight1`. -/
 theorem canonicalInstance_eq_markovWeights (q : ℝ) :
-    CanonicalMarkovWeightsH3.y3 q = markovWeight0 q (markovZD q)
-      ∧ CanonicalMarkovWeightsH3.y21 q = markovWeight2 q (markovZD q)
-      ∧ CanonicalMarkovWeightsH3.y111 q = markovWeight1 q (markovZD q) :=
+    CanonicalMarkovWeightsH3.y3 q = markovWeight0 q (canonicalMarkovZD q)
+      ∧ CanonicalMarkovWeightsH3.y21 q = markovWeight2 q (canonicalMarkovZD q)
+      ∧ CanonicalMarkovWeightsH3.y111 q = markovWeight1 q (canonicalMarkovZD q) :=
   ⟨canonical_y3_eq_markovWeight0 q, canonical_y21_eq_markovWeight2 q,
     by rw [markovWeight1_at_markovZD]; rfl⟩
 
@@ -102,11 +105,11 @@ theorem canonicalInstance_eq_markovWeights (q : ℝ) :
 partitions of `3`.  Chained through `OcneanuWeightMarkov3`, which needs `q² ≠ 1` for its hook
 denominators. -/
 theorem canonicalInstance_eq_ocneanuWeight (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
-    CanonicalMarkovWeightsH3.y3 q = ocneanuWeight q (markovZD q) (ofRowLens [3] (by decide))
+    CanonicalMarkovWeightsH3.y3 q = ocneanuWeight q (canonicalMarkovZD q) (ofRowLens [3] (by decide))
       ∧ CanonicalMarkovWeightsH3.y21 q
-          = ocneanuWeight q (markovZD q) (ofRowLens [2, 1] (by decide))
+          = ocneanuWeight q (canonicalMarkovZD q) (ofRowLens [2, 1] (by decide))
       ∧ CanonicalMarkovWeightsH3.y111 q
-          = ocneanuWeight q (markovZD q) (ofRowLens [1, 1, 1] (by decide)) := by
+          = ocneanuWeight q (canonicalMarkovZD q) (ofRowLens [1, 1, 1] (by decide)) := by
   rw [ocneanuWeight_rowLens_three q _ hq2, ocneanuWeight_rowLens_twoOne q _ hq2,
     ocneanuWeight_rowLens_oneCubed q _ hq2]
   exact canonicalInstance_eq_markovWeights q
@@ -137,9 +140,9 @@ theorem canonicalMarkovWeightsH3_canonical_spec (q : ℝ) :
     (CanonicalMarkovWeightsH3.canonicalInstance.y3 q = (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 ∧
       CanonicalMarkovWeightsH3.canonicalInstance.y21 q = q ^ 2 / (q ^ 2 + 1) ^ 2 ∧
       CanonicalMarkovWeightsH3.canonicalInstance.y111 q = 0) ∧
-    (CanonicalMarkovWeightsH3.y3 q = markovWeight0 q (markovZD q)
-      ∧ CanonicalMarkovWeightsH3.y21 q = markovWeight2 q (markovZD q)
-      ∧ CanonicalMarkovWeightsH3.y111 q = markovWeight1 q (markovZD q)) :=
+    (CanonicalMarkovWeightsH3.y3 q = markovWeight0 q (canonicalMarkovZD q)
+      ∧ CanonicalMarkovWeightsH3.y21 q = markovWeight2 q (canonicalMarkovZD q)
+      ∧ CanonicalMarkovWeightsH3.y111 q = markovWeight1 q (canonicalMarkovZD q)) :=
   ⟨⟨rfl, rfl, rfl⟩, canonicalInstance_eq_markovWeights q⟩
 
 end QOU.BraidKnot

@@ -4,7 +4,7 @@ export default definition({
   label: "def:bar-involution",
   defines: ["bar-involution"],
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.BarInvolution",
+    ref: "qou:QOU.BraidKnot.BarInvolutionDef.BarInvolution",
     validation: "not_checked",
   },
   title:

@@ -9,7 +9,8 @@ set_compute_dps()
 q = q_at(); o = mp.tanh(mp.log(q))
 P = json.load(open("computations/m-p-substrate-identity-50dps.witness.json"))["data"]["predictions"]
 mp0, mn0, Q0, M0 = (mp.mpf(P[k]) for k in ("m_p_MeV", "m_n_MeV", "Q_beta_MeV", "M_N_MeV"))
-me = mp.mpf("0.51099895069"); D0 = mn0 - mp0
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+me = +_CODATA_M_E; D0 = mn0 - mp0
 W = {(int(r["Z"]), int(r["N"])): r for r in json.load(open("computations/mass-table-comprehensive.witness.json"))["data"]["rows"]}
 ame = json.load(open("computations/data/ame2020.json"))["entries"]
 import _path_bridge  # noqa: F401

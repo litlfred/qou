@@ -18,9 +18,9 @@ Since $\operatorname{grad}(\sigma h) = \sigma \operatorname{grad}(h)$, both subs
 
 **Step 4: dimensions.** A skew array on $\{1,\dots,10\}$ is determined by its values on the $\binom{10}{2} = 45$ pairs $i<j$, and these values can be chosen freely. A vector of $V_{\mathrm{std}}$ is determined by its first 9 coordinates, since the last is minus their sum. A divergence-free flow on 10 vertices is determined by its restriction to the first 9 vertices. That restriction is an arbitrary skew array on 9 vertices, because the zero row sums force the last row and column. So the dimensions are $45$, $9$ and $\binom{9}{2} = 36$, and since $9 \neq 36$ the two irreducible summands are not isomorphic.
 
-Steps 1–4 are formalised in `QOU.MassTheory.ExteriorSquarePerm`. The general statements hold over any commutative domain of characteristic 0, with the one division step needing nonzero scalars to be invertible. They are assembled for $n = 10$ over $\mathbb{C}$ in `exterior_square_nat_decomposition_S10`.
+Steps 1–4 hold over any commutative domain of characteristic 0, with the one division step needing nonzero scalars to be invertible, and specialise to $n = 10$ over $\mathbb{C}$.
 
-**Step 5: the labels (cited).** The irreducible $V_{\mathrm{std}}$ is the Specht module $V_{(9,1)}$, and $\Lambda^k V_{\mathrm{std}}$ is the hook $V_{(n-k,1^k)}$ \cite[Ex. 4.6]{fulton-harris1991}, so $\Lambda^2 V_{\mathrm{std}} = V_{(8,1,1)}$ for $n = 10$. This identification is not formalised, because Mathlib has no Specht modules. $\square$
+**Step 5: the labels (cited).** The irreducible $V_{\mathrm{std}}$ is the Specht module $V_{(9,1)}$, and $\Lambda^k V_{\mathrm{std}}$ is the hook $V_{(n-k,1^k)}$ \cite[Ex. 4.6]{fulton-harris1991}, so $\Lambda^2 V_{\mathrm{std}} = V_{(8,1,1)}$ for $n = 10$. This identification is cited. $\square$
 
 **Remarks (not part of the proof).**
 

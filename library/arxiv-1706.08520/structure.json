@@ -2,12 +2,15 @@
  "_schema": "pdf-structure/v1",
  "doc_id": "arxiv-1706.08520",
  "source": {
-  "file": "JHEP102017199.pdf.txt",
-  "sha256": "ac22c2d0e3ec11f150c82a2ae7e5f7bb405773bc488dad41336a70bea639e102",
-  "bytes": 301919,
-  "pages": 101,
-  "text_source": "supplied-text",
-  "extractor": "none (text supplied by the owner)"
+  "file": "1706.08520v1.pdf",
+  "sha256": "e54cd4b54826eea8853d22a86ab9f44cc1d18e7be7a920e55d171997cb568b04",
+  "bytes": 1763265,
+  "pages": 112,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-12-14T19:46:35Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
  },
  "metadata": {
   "arxiv": {
@@ -16,165 +19,2392 @@
   "doi": "10.1007/JHEP10(2017)199",
   "title": "Operator bases, S-matrices, and their partition functions",
   "authors_raw": "Brian Henning, Xiaochuan Lu, Tom Melia, Hitoshi Murayama",
+  "title_lines": [
+   "Typeset in JHEP format",
+   "IPMU17-0083"
+  ],
+  "abstract": "Relativistic quantum systems that admit scattering experiments are quan- titatively described by eﬀective ﬁeld theories, whereS-matrix kinematics and symmetry considerations are encoded in the operator spectrum of the EFT. In this paper we use the S-matrix to derive the structure of the EFT operator basis, providing complementary descriptions in (i) position space utilizing the conformal algebra and cohomology and (ii) momentumspaceviaanalgebraicformulationintermsofaringofmomentawithkinematics implemented as an ideal. These frameworks systematically handle redundancies associated with equations of motion (on-shell) and integration by parts (momentum conservation). We introduce a partition function, termed the Hilbert series, to enumerate the operator basis—correspondingly, theS-matrix—and derive a matrix integral expression to compute the Hilbert series. The expression is general, easily applied in any spacetime dimension, with arbitrary ﬁeld content and (linearly realized) symmetries. In addition to counting, we discuss construction of the basis. Simple algorithms follow from the algebraic formulation in momentum space. We explicitly compute the basis for operators involving up ton = 5 scalar ﬁelds. This construction universally applies to ﬁelds with spin, since the operator basis for scalars encodes the momentum dependence ofn-point amplitudes. We discuss in detail the operator basis for non-linearly realized symmetries. In the presence of massless particles, there is freedom to impose additional structure on theS- matrix in the form of soft limits. The most naïve implementation for massless scalars leads to the operator basis for pions, which we conﬁrm using the standard CCWZ formulation for non-linear realizations. Although primarily discussed in the language of EFT, some of our results—conceptual and quantitative—may be of broader use in studying conformal ﬁeld theories as well as the AdS/CFT correspondence. arXiv:1706.08520v1 [hep-th] 26 Jun 2017",
+  "docinfo": {
+   "Author": "",
+   "CreationDate": "D:20170628001053Z",
+   "Creator": "LaTeX with hyperref package",
+   "Producer": "medialab",
+   "Title": ""
+  },
+  "title_raw": "Typeset in JHEP format IPMU17-0083",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "Typeset in JHEP format IPMU17-0083",
+   "corroborated_by": [],
+   "browser_print": false
+  },
   "year": 2017
  },
- "toc": [],
- "sections": [
+ "toc": [
   {
-   "id": "sec-000-pages-1-5",
-   "title": "pages 1-5",
-   "pages": [
-    1,
-    5
+   "level": 1,
+   "title": "Introduction",
+   "page": 3,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "1"
+  },
+  {
+   "level": 1,
+   "title": "The operator basis",
+   "page": 8,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "Single particle modules",
+   "page": 8,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "The operator basis via cohomology and conformal representation theory",
+   "page": 11,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 2,
+   "title": "The operator basis as Feynman rules",
+   "page": 12,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 2,
+   "title": "Non-linear realizations",
+   "page": 14,
+   "source": "outline",
+   "number": "2.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 2,
+   "title": "Gauge symmetries, topological terms and discrete spacetime symmetries",
+   "page": 15,
+   "source": "outline",
+   "number": "2.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 2,
+   "title": "A partition function for the operator basis",
+   "page": 16,
+   "source": "outline",
+   "number": "2.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 1,
+   "title": "Conformal representations and characters",
+   "page": 16,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 2,
+   "title": "Unitary conformal representations",
+   "page": 17,
+   "source": "outline",
+   "number": "3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 2,
+   "title": "Character formulae",
+   "page": 18,
+   "source": "outline",
+   "number": "3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 2,
+   "title": "Character orthogonality",
+   "page": 23,
+   "source": "outline",
+   "number": "3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "21"
+  },
+  {
+   "level": 2,
+   "title": "Summary",
+   "page": 24,
+   "source": "outline",
+   "number": "3.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "22"
+  },
+  {
+   "level": 1,
+   "title": "Counting operators: Hilbert series",
+   "page": 25,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "23"
+  },
+  {
+   "level": 2,
+   "title": "Deriving a matrix integral formula for the Hilbert series",
+   "page": 26,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "24"
+  },
+  {
+   "level": 2,
+   "title": "Multiple fields and internal symmetries",
+   "page": 31,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "29"
+  },
+  {
+   "level": 2,
+   "title": "Parity invariance: from SO(d) to O(d)",
+   "page": 33,
+   "source": "outline",
+   "number": "4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "31"
+  },
+  {
+   "level": 2,
+   "title": "Reweighting and summary of main formulas",
+   "page": 35,
+   "source": "outline",
+   "number": "4.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "33"
+  },
+  {
+   "level": 1,
+   "title": "Constructing operators: kinematic polynomial rings",
+   "page": 37,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "35"
+  },
+  {
+   "level": 2,
+   "title": "Polynomial ring in particle momenta",
+   "page": 38,
+   "source": "outline",
+   "number": "5.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "36"
+  },
+  {
+   "level": 2,
+   "title": "Tour of the four point ring",
+   "page": 41,
+   "source": "outline",
+   "number": "5.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "39"
+  },
+  {
+   "level": 2,
+   "title": "Interpreting the ring in terms of operators and amplitudes",
+   "page": 44,
+   "source": "outline",
+   "number": "5.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "42"
+  },
+  {
+   "level": 2,
+   "title": "Constructing the basis at higher n: generators and algebraic properties",
+   "page": 45,
+   "source": "outline",
+   "number": "5.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "43"
+  },
+  {
+   "level": 3,
+   "title": "The Cohen-Macaulay property",
+   "page": 46,
+   "source": "outline",
+   "number": "5.4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "44"
+  },
+  {
+   "level": 3,
+   "title": "A set of primary invariants in the absence of Gram conditions",
+   "page": 49,
+   "source": "outline",
+   "number": "5.4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "47"
+  },
+  {
+   "level": 3,
+   "title": "Relationship between J and K",
+   "page": 50,
+   "source": "outline",
+   "number": "5.4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "48"
+  },
+  {
+   "level": 3,
+   "title": "Generalizations with spin",
+   "page": 50,
+   "source": "outline",
+   "number": "5.4.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "48"
+  },
+  {
+   "level": 2,
+   "title": "Conformal primaries and elements of Mn,KG",
+   "page": 51,
+   "source": "outline",
+   "number": "5.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "49"
+  },
+  {
+   "level": 2,
+   "title": "Algorithms for operator construction and the n=5 basis",
+   "page": 52,
+   "source": "outline",
+   "number": "5.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "50"
+  },
+  {
+   "level": 3,
+   "title": "The n=5 operator basis",
+   "page": 54,
+   "source": "outline",
+   "number": "5.6.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "52"
+  },
+  {
+   "level": 2,
+   "title": "Summary",
+   "page": 56,
+   "source": "outline",
+   "number": "5.7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "54"
+  },
+  {
+   "level": 1,
+   "title": "Applications and examples of Hilbert series",
+   "page": 57,
+   "source": "outline",
+   "number": "6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "55"
+  },
+  {
+   "level": 2,
+   "title": "Hilbert series for a real scalar field in d=4",
+   "page": 58,
+   "source": "outline",
+   "number": "6.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "56"
+  },
+  {
+   "level": 2,
+   "title": "Closed form Hilbert series for n distinguishable scalars in d=2,3",
+   "page": 61,
+   "source": "outline",
+   "number": "6.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "59"
+  },
+  {
+   "level": 2,
+   "title": "Hilbert series for spinning particles",
+   "page": 64,
+   "source": "outline",
+   "number": "6.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "62"
+  },
+  {
+   "level": 2,
+   "title": "Quantifying the effects of EOM, IBP, and Gram redundancy",
+   "page": 67,
+   "source": "outline",
+   "number": "6.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "65"
+  },
+  {
+   "level": 1,
+   "title": "Non-linear realizations",
+   "page": 68,
+   "source": "outline",
+   "number": "7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "66"
+  },
+  {
+   "level": 2,
+   "title": "Linearly transforming building blocks",
+   "page": 69,
+   "source": "outline",
+   "number": "7.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "67"
+  },
+  {
+   "level": 2,
+   "title": "Computing the Hilbert series",
+   "page": 71,
+   "source": "outline",
+   "number": "7.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "69"
+  },
+  {
+   "level": 2,
+   "title": "Summary",
+   "page": 75,
+   "source": "outline",
+   "number": "7.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "73"
+  },
+  {
+   "level": 1,
+   "title": "Discussion",
+   "page": 76,
+   "source": "outline",
+   "number": "8",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "74"
+  },
+  {
+   "level": 1,
+   "title": "A Character formulae for classical Lie groups",
+   "page": 78,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "76"
+  },
+  {
+   "level": 1,
+   "title": "B Weyl integration formula",
+   "page": 82,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "80"
+  },
+  {
+   "level": 2,
+   "title": "B.1 A simplification when f(g) is Weyl invariant",
+   "page": 85,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "83"
+  },
+  {
+   "level": 2,
+   "title": "B.2 The measures for the classical Lie groups",
+   "page": 86,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "84"
+  },
+  {
+   "level": 1,
+   "title": "C Parity",
+   "page": 88,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "86"
+  },
+  {
+   "level": 2,
+   "title": "C.1 Representations and characters of O(2r)",
+   "page": 88,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "86"
+  },
+  {
+   "level": 2,
+   "title": "C.2 Understanding the parity odd character: folding so2r",
+   "page": 89,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "87"
+  },
+  {
+   "level": 2,
+   "title": "C.3 Hilbert series with parity",
+   "page": 93,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "91"
+  },
+  {
+   "level": 2,
+   "title": "C.4 Examples",
+   "page": 95,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "93"
+  },
+  {
+   "level": 1,
+   "title": "D Computation of H",
+   "page": 98,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "96"
+  },
+  {
+   "level": 1,
+   "title": "E Hilbert series for C[s12,s13,s14,s23,s24,s34]S4",
+   "page": 100,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "98"
+  },
+  {
+   "level": 1,
+   "title": "F Counting helicity amplitudes",
+   "page": 101,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "99"
+  },
+  {
+   "level": 1,
+   "title": "G EOM for non-linear realizations",
+   "page": 107,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "105"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "Contact interaction contributions to the n-point scattering amplitude from Feynman diagrams associated with the operators",
+   "page": 45,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "43"
+  },
+  {
+   "kind": "table",
+   "number": "1",
+   "title": "Hilbert series of the form N/D (see eq. (6.6)) at ﬁxed order φn, and to all-orders in the power of derivatives. Results are for both SO(4) and O(4) spacetime groups",
+   "page": 60,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "58"
+  },
+  {
+   "kind": "table",
+   "number": "2",
+   "title": "Hilbert series for n = 4 gauge ﬁelds in d = 4, 5 dimensions. The top half of the table is for distinguishable gauge ﬁelds; the bottom identical (accounts for S4 permutations). The second t2)2 and",
+   "page": 64,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "62"
+  },
+  {
+   "kind": "table",
+   "number": "3",
+   "title": "Same as Table 2, but for n = 5 gauge ﬁelds. The denominators of the Hilbert series are t12) for identical. The",
+   "page": 66,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "64"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Growth of the number of independent scalar operators with grading dimension ([φ] = 1 and [∂] = 1) in the EFT of a real scalar ﬁeld, up to dimension 80. Red curves are when spacetime rank conditions (Gram conditions) are not enforced, which is equivalent to considering spacetime dimension d",
+   "page": 67,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "65"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Relevant Dynkin diagrams: (a) The Dr Dynkin diagram possesses a reﬂection symmetry about the horizontal axis. This symmetry corresponds to the outer automorphism of the so2r Lie (b) The Dynkin diagram Br−1 (corresponding to Lie",
+   "page": 91,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "89"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
    ]
   },
   {
-   "id": "sec-001-pages-6-10",
-   "title": "pages 6-10",
-   "pages": [
-    6,
-    10
+   "physical": 4,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
    ]
   },
   {
-   "id": "sec-002-pages-11-15",
-   "title": "pages 11-15",
-   "pages": [
-    11,
-    15
+   "physical": 5,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
    ]
   },
   {
-   "id": "sec-003-pages-16-20",
-   "title": "pages 16-20",
-   "pages": [
-    16,
-    20
+   "physical": 6,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
    ]
   },
   {
-   "id": "sec-004-pages-21-25",
-   "title": "pages 21-25",
-   "pages": [
-    21,
-    25
+   "physical": 7,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
    ]
   },
   {
-   "id": "sec-005-pages-26-30",
-   "title": "pages 26-30",
-   "pages": [
-    26,
-    30
+   "physical": 8,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
    ]
   },
   {
-   "id": "sec-006-pages-31-35",
-   "title": "pages 31-35",
-   "pages": [
-    31,
-    35
+   "physical": 9,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
    ]
   },
   {
-   "id": "sec-007-pages-36-40",
-   "title": "pages 36-40",
-   "pages": [
-    36,
-    40
+   "physical": 10,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
    ]
   },
   {
-   "id": "sec-008-pages-41-45",
-   "title": "pages 41-45",
-   "pages": [
-    41,
-    45
+   "physical": 11,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
    ]
   },
   {
-   "id": "sec-009-pages-46-50",
-   "title": "pages 46-50",
-   "pages": [
-    46,
-    50
+   "physical": 12,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
    ]
   },
   {
-   "id": "sec-010-pages-51-55",
-   "title": "pages 51-55",
-   "pages": [
-    51,
-    55
+   "physical": 13,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
    ]
   },
   {
-   "id": "sec-011-pages-56-60",
-   "title": "pages 56-60",
-   "pages": [
-    56,
-    60
+   "physical": 14,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
    ]
   },
   {
-   "id": "sec-012-pages-61-65",
-   "title": "pages 61-65",
-   "pages": [
-    61,
-    65
+   "physical": 15,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
    ]
   },
   {
-   "id": "sec-013-pages-66-70",
-   "title": "pages 66-70",
-   "pages": [
-    66,
-    70
+   "physical": 16,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
    ]
   },
   {
-   "id": "sec-015-pages-76-80",
-   "title": "pages 76-80",
-   "pages": [
-    76,
-    80
+   "physical": 17,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
    ]
   },
   {
-   "id": "sec-017-pages-86-90",
-   "title": "pages 86-90",
-   "pages": [
-    86,
-    90
+   "physical": 18,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
    ]
   },
   {
-   "id": "sec-018-pages-91-95",
-   "title": "pages 91-95",
-   "pages": [
-    91,
-    95
+   "physical": 19,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
    ]
   },
   {
-   "id": "sec-019-pages-96-100",
-   "title": "pages 96-100",
-   "pages": [
-    96,
-    100
+   "physical": 20,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
    ]
   },
   {
-   "id": "sec-020-pages-101-101",
-   "title": "pages 101-101",
-   "pages": [
-    101,
-    101
+   "physical": 21,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 28,
+   "label": "26",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 29,
+   "label": "27",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 30,
+   "label": "28",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 31,
+   "label": "29",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 32,
+   "label": "30",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 33,
+   "label": "31",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 34,
+   "label": "32",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 35,
+   "label": "33",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 36,
+   "label": "34",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 37,
+   "label": "35",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 38,
+   "label": "36",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 39,
+   "label": "37",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 40,
+   "label": "38",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 41,
+   "label": "39",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 42,
+   "label": "40",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 43,
+   "label": "41",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 44,
+   "label": "42",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 45,
+   "label": "43",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 46,
+   "label": "44",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 47,
+   "label": "45",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 48,
+   "label": "46",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 49,
+   "label": "47",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 50,
+   "label": "48",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 51,
+   "label": "49",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 52,
+   "label": "50",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 53,
+   "label": "51",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 54,
+   "label": "52",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 55,
+   "label": "53",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 56,
+   "label": "54",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 57,
+   "label": "55",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 58,
+   "label": "56",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 59,
+   "label": "57",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 60,
+   "label": "58",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 61,
+   "label": "59",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 62,
+   "label": "60",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 63,
+   "label": "61",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 64,
+   "label": "62",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 65,
+   "label": "63",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 66,
+   "label": "64",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 67,
+   "label": "65",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 68,
+   "label": "66",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 69,
+   "label": "67",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 70,
+   "label": "68",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 71,
+   "label": "69",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 72,
+   "label": "70",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 73,
+   "label": "71",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 74,
+   "label": "72",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 75,
+   "label": "73",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 76,
+   "label": "74",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 77,
+   "label": "75",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 78,
+   "label": "76",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 79,
+   "label": "77",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 80,
+   "label": "78",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 81,
+   "label": "79",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 82,
+   "label": "80",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 83,
+   "label": "81",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 84,
+   "label": "82",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 85,
+   "label": "83",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 86,
+   "label": "84",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 87,
+   "label": "85",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 88,
+   "label": "86",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 89,
+   "label": "87",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 90,
+   "label": "88",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 91,
+   "label": "89",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 92,
+   "label": "90",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 93,
+   "label": "91",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 94,
+   "label": "92",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 95,
+   "label": "93",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 96,
+   "label": "94",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 97,
+   "label": "95",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 98,
+   "label": "96",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 99,
+   "label": "97",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 100,
+   "label": "98",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 101,
+   "label": "99",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 102,
+   "label": "100",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 103,
+   "label": "101",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 104,
+   "label": "102",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 105,
+   "label": "103",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 106,
+   "label": "104",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 107,
+   "label": "105",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 108,
+   "label": "106",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 109,
+   "label": "107",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 110,
+   "label": "108",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 111,
+   "label": "109",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 112,
+   "label": "110",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
    ]
   }
  ],
- "provenance": {
-  "kind": "agent",
-  "note": "Manual ingest 2026-12-13 from an owner upload; the folio-assistant pdf-structure.py pipeline was not available in this container. Sections are split by page (or by 120-line chunk for supplied text), not by heading. No candidates.json; re-run the full pipeline when available."
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 3,
+   "n_chars": 5072,
+   "n_words": 743,
+   "label_start": null,
+   "label_end": "1"
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 8,
+   "n_chars": 15208,
+   "n_words": 2326,
+   "label_start": "1",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-001-2-the-operator-basis",
+   "number": "2",
+   "title": "The operator basis",
+   "level": 1,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 1185,
+   "n_words": 172,
+   "label_start": "6",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-002-21-single-particle-modules",
+   "number": "2.1",
+   "title": "Single particle modules",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 11,
+   "n_chars": 7115,
+   "n_words": 1133,
+   "label_start": "6",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-003-22-the-operator-basis-via-cohomology-and-conform",
+   "number": "2.2",
+   "title": "The operator basis via cohomology and conformal representation theory",
+   "level": 2,
+   "page_start": 11,
+   "page_end": 12,
+   "n_chars": 5056,
+   "n_words": 806,
+   "label_start": "9",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-004-23-the-operator-basis-as-feynman-rules",
+   "number": "2.3",
+   "title": "The operator basis as Feynman rules",
+   "level": 2,
+   "page_start": 12,
+   "page_end": 14,
+   "n_chars": 3962,
+   "n_words": 641,
+   "label_start": "10",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-005-24-non-linear-realizations",
+   "number": "2.4",
+   "title": "Non-linear realizations",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 15,
+   "n_chars": 2415,
+   "n_words": 404,
+   "label_start": "12",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-006-25-gauge-symmetries-topological-terms-and-discre",
+   "number": "2.5",
+   "title": "Gauge symmetries, topological terms and discrete spacetime symmetries",
+   "level": 2,
+   "page_start": 15,
+   "page_end": 16,
+   "n_chars": 3016,
+   "n_words": 459,
+   "label_start": "13",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-007-26-a-partition-function-for-the-operator-basis",
+   "number": "2.6",
+   "title": "A partition function for the operator basis",
+   "level": 2,
+   "page_start": 16,
+   "page_end": 16,
+   "n_chars": 1858,
+   "n_words": 293,
+   "label_start": "14",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-008-3-conformal-representations-and-characters",
+   "number": "3",
+   "title": "Conformal representations and characters",
+   "level": 1,
+   "page_start": 16,
+   "page_end": 17,
+   "n_chars": 1194,
+   "n_words": 177,
+   "label_start": "14",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-009-31-unitary-conformal-representations",
+   "number": "3.1",
+   "title": "Unitary conformal representations",
+   "level": 2,
+   "page_start": 17,
+   "page_end": 18,
+   "n_chars": 5484,
+   "n_words": 899,
+   "label_start": "15",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-010-32-character-formulae",
+   "number": "3.2",
+   "title": "Character formulae",
+   "level": 2,
+   "page_start": 18,
+   "page_end": 23,
+   "n_chars": 9856,
+   "n_words": 1702,
+   "label_start": "16",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-011-33-character-orthogonality",
+   "number": "3.3",
+   "title": "Character orthogonality",
+   "level": 2,
+   "page_start": 23,
+   "page_end": 24,
+   "n_chars": 3068,
+   "n_words": 534,
+   "label_start": "21",
+   "label_end": "22"
+  },
+  {
+   "id": "sec-012-34-summary",
+   "number": "3.4",
+   "title": "Summary",
+   "level": 2,
+   "page_start": 24,
+   "page_end": 25,
+   "n_chars": 2381,
+   "n_words": 391,
+   "label_start": "22",
+   "label_end": "23"
+  },
+  {
+   "id": "sec-013-4-counting-operators-hilbert-series",
+   "number": "4",
+   "title": "Counting operators: Hilbert series",
+   "level": 1,
+   "page_start": 25,
+   "page_end": 26,
+   "n_chars": 1827,
+   "n_words": 273,
+   "label_start": "23",
+   "label_end": "24"
+  },
+  {
+   "id": "sec-014-41-deriving-a-matrix-integral-formula-for-the-hi",
+   "number": "4.1",
+   "title": "Deriving a matrix integral formula for the Hilbert series",
+   "level": 2,
+   "page_start": 26,
+   "page_end": 31,
+   "n_chars": 10974,
+   "n_words": 1879,
+   "label_start": "24",
+   "label_end": "29"
+  },
+  {
+   "id": "sec-015-42-multiple-fields-and-internal-symmetries",
+   "number": "4.2",
+   "title": "Multiple fields and internal symmetries",
+   "level": 2,
+   "page_start": 31,
+   "page_end": 33,
+   "n_chars": 2834,
+   "n_words": 450,
+   "label_start": "29",
+   "label_end": "31"
+  },
+  {
+   "id": "sec-016-43-parity-invariance-from-sod-to-od",
+   "number": "4.3",
+   "title": "Parity invariance: from SO(d) to O(d)",
+   "level": 2,
+   "page_start": 33,
+   "page_end": 35,
+   "n_chars": 7021,
+   "n_words": 1205,
+   "label_start": "31",
+   "label_end": "33"
+  },
+  {
+   "id": "sec-017-44-reweighting-and-summary-of-main-formulas",
+   "number": "4.4",
+   "title": "Reweighting and summary of main formulas",
+   "level": 2,
+   "page_start": 35,
+   "page_end": 37,
+   "n_chars": 3617,
+   "n_words": 583,
+   "label_start": "33",
+   "label_end": "35"
+  },
+  {
+   "id": "sec-018-5-constructing-operators-kinematic-polynomial-ri",
+   "number": "5",
+   "title": "Constructing operators: kinematic polynomial rings",
+   "level": 1,
+   "page_start": 37,
+   "page_end": 38,
+   "n_chars": 2038,
+   "n_words": 320,
+   "label_start": "35",
+   "label_end": "36"
+  },
+  {
+   "id": "sec-019-51-polynomial-ring-in-particle-momenta",
+   "number": "5.1",
+   "title": "Polynomial ring in particle momenta",
+   "level": 2,
+   "page_start": 38,
+   "page_end": 41,
+   "n_chars": 8427,
+   "n_words": 1420,
+   "label_start": "36",
+   "label_end": "39"
+  },
+  {
+   "id": "sec-020-52-tour-of-the-four-point-ring",
+   "number": "5.2",
+   "title": "Tour of the four point ring",
+   "level": 2,
+   "page_start": 41,
+   "page_end": 44,
+   "n_chars": 5807,
+   "n_words": 980,
+   "label_start": "39",
+   "label_end": "42"
+  },
+  {
+   "id": "sec-021-53-interpreting-the-ring-in-terms-of-operators-a",
+   "number": "5.3",
+   "title": "Interpreting the ring in terms of operators and amplitudes",
+   "level": 2,
+   "page_start": 44,
+   "page_end": 45,
+   "n_chars": 2970,
+   "n_words": 486,
+   "label_start": "42",
+   "label_end": "43"
+  },
+  {
+   "id": "sec-022-54-constructing-the-basis-at-higher-n-generators",
+   "number": "5.4",
+   "title": "Constructing the basis at higher n: generators and algebraic properties",
+   "level": 2,
+   "page_start": 45,
+   "page_end": 46,
+   "n_chars": 1957,
+   "n_words": 329,
+   "label_start": "43",
+   "label_end": "44"
+  },
+  {
+   "id": "sec-023-541-the-cohen-macaulay-property",
+   "number": "5.4.1",
+   "title": "The Cohen-Macaulay property",
+   "level": 3,
+   "page_start": 46,
+   "page_end": 49,
+   "n_chars": 9434,
+   "n_words": 1537,
+   "label_start": "44",
+   "label_end": "47"
+  },
+  {
+   "id": "sec-024-542-a-set-of-primary-invariants-in-the-absence-o",
+   "number": "5.4.2",
+   "title": "A set of primary invariants in the absence of Gram conditions",
+   "level": 3,
+   "page_start": 49,
+   "page_end": 50,
+   "n_chars": 1277,
+   "n_words": 209,
+   "label_start": "47",
+   "label_end": "48"
+  },
+  {
+   "id": "sec-025-543-relationship-between-j-and-k",
+   "number": "5.4.3",
+   "title": "Relationship between J and K",
+   "level": 3,
+   "page_start": 50,
+   "page_end": 50,
+   "n_chars": 925,
+   "n_words": 169,
+   "label_start": "48",
+   "label_end": "48"
+  },
+  {
+   "id": "sec-026-544-generalizations-with-spin",
+   "number": "5.4.4",
+   "title": "Generalizations with spin",
+   "level": 3,
+   "page_start": 50,
+   "page_end": 51,
+   "n_chars": 2758,
+   "n_words": 430,
+   "label_start": "48",
+   "label_end": "49"
+  },
+  {
+   "id": "sec-027-55-conformal-primaries-and-elements-of-mnkg",
+   "number": "5.5",
+   "title": "Conformal primaries and elements of Mn,KG",
+   "level": 2,
+   "page_start": 51,
+   "page_end": 52,
+   "n_chars": 1712,
+   "n_words": 257,
+   "label_start": "49",
+   "label_end": "50"
+  },
+  {
+   "id": "sec-028-56-algorithms-for-operator-construction-and-the",
+   "number": "5.6",
+   "title": "Algorithms for operator construction and the n=5 basis",
+   "level": 2,
+   "page_start": 52,
+   "page_end": 54,
+   "n_chars": 5718,
+   "n_words": 973,
+   "label_start": "50",
+   "label_end": "52"
+  },
+  {
+   "id": "sec-029-561-the-n5-operator-basis",
+   "number": "5.6.1",
+   "title": "The n=5 operator basis",
+   "level": 3,
+   "page_start": 54,
+   "page_end": 56,
+   "n_chars": 6322,
+   "n_words": 1131,
+   "label_start": "52",
+   "label_end": "54"
+  },
+  {
+   "id": "sec-030-57-summary",
+   "number": "5.7",
+   "title": "Summary",
+   "level": 2,
+   "page_start": 56,
+   "page_end": 57,
+   "n_chars": 2341,
+   "n_words": 385,
+   "label_start": "54",
+   "label_end": "55"
+  },
+  {
+   "id": "sec-031-6-applications-and-examples-of-hilbert-series",
+   "number": "6",
+   "title": "Applications and examples of Hilbert series",
+   "level": 1,
+   "page_start": 57,
+   "page_end": 58,
+   "n_chars": 1395,
+   "n_words": 236,
+   "label_start": "55",
+   "label_end": "56"
+  },
+  {
+   "id": "sec-032-61-hilbert-series-for-a-real-scalar-field-in-d4",
+   "number": "6.1",
+   "title": "Hilbert series for a real scalar field in d=4",
+   "level": 2,
+   "page_start": 58,
+   "page_end": 61,
+   "n_chars": 9017,
+   "n_words": 1592,
+   "label_start": "56",
+   "label_end": "59"
+  },
+  {
+   "id": "sec-033-62-closed-form-hilbert-series-for-n-distinguisha",
+   "number": "6.2",
+   "title": "Closed form Hilbert series for n distinguishable scalars in d=2,3",
+   "level": 2,
+   "page_start": 61,
+   "page_end": 64,
+   "n_chars": 6809,
+   "n_words": 1366,
+   "label_start": "59",
+   "label_end": "62"
+  },
+  {
+   "id": "sec-034-63-hilbert-series-for-spinning-particles",
+   "number": "6.3",
+   "title": "Hilbert series for spinning particles",
+   "level": 2,
+   "page_start": 64,
+   "page_end": 67,
+   "n_chars": 6911,
+   "n_words": 1201,
+   "label_start": "62",
+   "label_end": "65"
+  },
+  {
+   "id": "sec-035-64-quantifying-the-effects-of-eom-ibp-and-gram-r",
+   "number": "6.4",
+   "title": "Quantifying the effects of EOM, IBP, and Gram redundancy",
+   "level": 2,
+   "page_start": 67,
+   "page_end": 68,
+   "n_chars": 2375,
+   "n_words": 395,
+   "label_start": "65",
+   "label_end": "66"
+  },
+  {
+   "id": "sec-036-7-non-linear-realizations",
+   "number": "7",
+   "title": "Non-linear realizations",
+   "level": 1,
+   "page_start": 68,
+   "page_end": 69,
+   "n_chars": 2179,
+   "n_words": 350,
+   "label_start": "66",
+   "label_end": "67"
+  },
+  {
+   "id": "sec-037-71-linearly-transforming-building-blocks",
+   "number": "7.1",
+   "title": "Linearly transforming building blocks",
+   "level": 2,
+   "page_start": 69,
+   "page_end": 71,
+   "n_chars": 4586,
+   "n_words": 706,
+   "label_start": "67",
+   "label_end": "69"
+  },
+  {
+   "id": "sec-038-72-computing-the-hilbert-series",
+   "number": "7.2",
+   "title": "Computing the Hilbert series",
+   "level": 2,
+   "page_start": 71,
+   "page_end": 75,
+   "n_chars": 8531,
+   "n_words": 1394,
+   "label_start": "69",
+   "label_end": "73"
+  },
+  {
+   "id": "sec-039-73-summary",
+   "number": "7.3",
+   "title": "Summary",
+   "level": 2,
+   "page_start": 75,
+   "page_end": 76,
+   "n_chars": 1722,
+   "n_words": 292,
+   "label_start": "73",
+   "label_end": "74"
+  },
+  {
+   "id": "sec-040-8-discussion",
+   "number": "8",
+   "title": "Discussion",
+   "level": 1,
+   "page_start": 76,
+   "page_end": 78,
+   "n_chars": 4874,
+   "n_words": 763,
+   "label_start": "74",
+   "label_end": "76"
+  },
+  {
+   "id": "sec-041-a-character-formulae-for-classical-lie-groups",
+   "number": null,
+   "title": "A Character formulae for classical Lie groups",
+   "level": 1,
+   "page_start": 78,
+   "page_end": 82,
+   "n_chars": 7917,
+   "n_words": 1640,
+   "label_start": "76",
+   "label_end": "80"
+  },
+  {
+   "id": "sec-042-b-weyl-integration-formula",
+   "number": null,
+   "title": "B Weyl integration formula",
+   "level": 1,
+   "page_start": 82,
+   "page_end": 85,
+   "n_chars": 6224,
+   "n_words": 1084,
+   "label_start": "80",
+   "label_end": "83"
+  },
+  {
+   "id": "sec-043-b1-a-simplification-when-fg-is-weyl-invariant",
+   "number": null,
+   "title": "B.1 A simplification when f(g) is Weyl invariant",
+   "level": 2,
+   "page_start": 85,
+   "page_end": 86,
+   "n_chars": 2301,
+   "n_words": 406,
+   "label_start": "83",
+   "label_end": "84"
+  },
+  {
+   "id": "sec-044-b2-the-measures-for-the-classical-lie-groups",
+   "number": null,
+   "title": "B.2 The measures for the classical Lie groups",
+   "level": 2,
+   "page_start": 86,
+   "page_end": 88,
+   "n_chars": 1946,
+   "n_words": 434,
+   "label_start": "84",
+   "label_end": "86"
+  },
+  {
+   "id": "sec-045-c-parity",
+   "number": null,
+   "title": "C Parity",
+   "level": 1,
+   "page_start": 88,
+   "page_end": 88,
+   "n_chars": 820,
+   "n_words": 136,
+   "label_start": "86",
+   "label_end": "86"
+  },
+  {
+   "id": "sec-046-c1-representations-and-characters-of-o2r",
+   "number": null,
+   "title": "C.1 Representations and characters of O(2r)",
+   "level": 2,
+   "page_start": 88,
+   "page_end": 89,
+   "n_chars": 3778,
+   "n_words": 607,
+   "label_start": "86",
+   "label_end": "87"
+  },
+  {
+   "id": "sec-047-c2-understanding-the-parity-odd-character-foldin",
+   "number": null,
+   "title": "C.2 Understanding the parity odd character: folding so2r",
+   "level": 2,
+   "page_start": 89,
+   "page_end": 93,
+   "n_chars": 8450,
+   "n_words": 1450,
+   "label_start": "87",
+   "label_end": "91"
+  },
+  {
+   "id": "sec-048-c3-hilbert-series-with-parity",
+   "number": null,
+   "title": "C.3 Hilbert series with parity",
+   "level": 2,
+   "page_start": 93,
+   "page_end": 95,
+   "n_chars": 4056,
+   "n_words": 770,
+   "label_start": "91",
+   "label_end": "93"
+  },
+  {
+   "id": "sec-049-c4-examples",
+   "number": null,
+   "title": "C.4 Examples",
+   "level": 2,
+   "page_start": 95,
+   "page_end": 98,
+   "n_chars": 4001,
+   "n_words": 684,
+   "label_start": "93",
+   "label_end": "96"
+  },
+  {
+   "id": "sec-050-d-computation-of-h",
+   "number": null,
+   "title": "D Computation of H",
+   "level": 1,
+   "page_start": 98,
+   "page_end": 100,
+   "n_chars": 3302,
+   "n_words": 618,
+   "label_start": "96",
+   "label_end": "98"
+  },
+  {
+   "id": "sec-051-e-hilbert-series-for-cs12s13s14s23s24s34s4",
+   "number": null,
+   "title": "E Hilbert series for C[s12,s13,s14,s23,s24,s34]S4",
+   "level": 1,
+   "page_start": 100,
+   "page_end": 101,
+   "n_chars": 1632,
+   "n_words": 263,
+   "label_start": "98",
+   "label_end": "99"
+  },
+  {
+   "id": "sec-052-f-counting-helicity-amplitudes",
+   "number": null,
+   "title": "F Counting helicity amplitudes",
+   "level": 1,
+   "page_start": 101,
+   "page_end": 107,
+   "n_chars": 14372,
+   "n_words": 2552,
+   "label_start": "99",
+   "label_end": "105"
+  },
+  {
+   "id": "sec-053-g-eom-for-non-linear-realizations",
+   "number": null,
+   "title": "G EOM for non-linear realizations",
+   "level": 1,
+   "page_start": 107,
+   "page_end": 112,
+   "n_chars": 14222,
+   "n_words": 2069,
+   "label_start": "105",
+   "label_end": "110"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 54,
+  "toc_inferred_entries": 0,
+  "figure_entries": 6,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "toc_alignment": {
+   "listed_not_found": {
+    "count": 0,
+    "items": []
+   },
+   "found_not_listed": {
+    "count": 2,
+    "items": [
+     "6.1 Hilbert series for a real scalar ﬁeld in d = 4",
+     "6.2 Closed form Hilbert series for n distinguishable scalars in d = 2, 3"
+    ]
+   },
+   "page_mismatch": {
+    "count": 1,
+    "items": [
+     "Introduction: listed p3, found p17"
+    ]
+   }
+  },
+  "sections": 55,
+  "chars_total": 266249,
+  "furniture_lines_stripped": 0
  }
 }

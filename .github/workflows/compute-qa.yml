@@ -31,4 +31,4 @@ permissions:
 
 jobs:
   publish:
-    uses: litlfred/cat-harness-tools/.github/workflows/layer-qa-publish.yml@425f07262c425f695761cfa15760ad280d27f0dc # index.lock.json
+    uses: litlfred/cat-harness-tools/.github/workflows/layer-qa-publish.yml@8c78cedeec817055a07e803ae92356fb96295f13 # index.lock.json

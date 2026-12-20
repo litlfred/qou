@@ -1,8 +1,8 @@
 import Mathlib.Algebra.FreeAlgebra
+import Mathlib.Algebra.Module.Prod
 import Mathlib.Algebra.RingQuot
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Matrix.Basis
+import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
@@ -24,7 +24,7 @@ all 7 defining relations:
    - `diagCharAlgHom` — diagonal `U(1)` character `(α, β, γ, δ) ↦ (u, 0, 0, u⁻¹)`, proving
      `Nontrivial (OqSU2 R q)` over any `[Nontrivial R]`, `α ≠ 0`, and `ν_q(α) ≠ α` when
      `q² ≠ 1` (`nuAlgEquiv_alpha_ne_alpha`).
-   - `borel2AlgHom` — explicit `2 × 2` Borel matrix representation proving `β ≠ 0` and
+   - `borel2AlgHom` — explicit `R × R` Borel endomorphism representation proving `β ≠ 0` and
      `α * β ≠ β * α` whenever `(q : R) ≠ 1` (`alpha_mul_beta_ne_beta_mul_alpha`).
 2. **Modular Twist `ν_q`, Squared Antipode `S²`, and Pure-`T₃` Cartan Extraction:**
    - `nuAlgEquiv` — `O_q(SU(2)) ≃ₐ[R] O_q(SU(2))` scaling `(α, β, γ, δ) ↦ (q² α, β, γ, q⁻² δ)`.
@@ -259,48 +259,57 @@ theorem alpha_ne_zero [Nontrivial R] (q : Rˣ) : α (R := R) q ≠ 0 := by
   simp only [diagCharAlgHom, liftQuadruple_alpha, Units.val_one, map_zero] at hval
   exact one_ne_zero hval
 
-/-- `2 × 2` Borel matrix representation `(α, β, γ, δ) ↦ (diag(q, 1), E₀₁, 0, diag(q⁻¹, 1))`,
+/-- Upper-triangular `R`-linear endomorphism `(x, y) ↦ (a * x + b * y, d * y)` on `R × R`. -/
+def borelEnd (a b d : R) : Module.End R (R × R) where
+  toFun v := (a * v.1 + b * v.2, d * v.2)
+  map_add' u v := by ext <;> simp <;> ring
+  map_smul' r v := by ext <;> simp <;> ring
+
+@[simp]
+theorem borelEnd_apply (a b d : R) (v : R × R) :
+    borelEnd a b d v = (a * v.1 + b * v.2, d * v.2) := rfl
+
+/-- `R × R` Borel endomorphism representation
+`(α, β, γ, δ) ↦ (borelEnd q 0 1, borelEnd 0 1 0, 0, borelEnd q⁻¹ 0 1)`,
 witnessing both `β ≠ 0` and genuine `q`-noncommutativity `α * β ≠ β * α` when `q ≠ 1`. -/
-noncomputable def borel2AlgHom (q : Rˣ) : OqSU2 R q →ₐ[R] Matrix (Fin 2) (Fin 2) R :=
+noncomputable def borel2AlgHom (q : Rˣ) : OqSU2 R q →ₐ[R] Module.End R (R × R) :=
   liftQuadruple q
-    (Matrix.of ![![(q : R), 0], ![0, 1]])
-    (Matrix.of ![![0, (1 : R)], ![0, 0]])
+    (borelEnd (q : R) 0 1)
+    (borelEnd 0 (1 : R) 0)
     0
-    (Matrix.of ![![(((q⁻¹ : Rˣ) : R)), 0], ![0, 1]])
+    (borelEnd (((q⁻¹ : Rˣ) : R)) 0 1)
     { ab := by
-        ext i j
-        fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+        apply LinearMap.ext; intro ⟨x, y⟩
+        ext <;> simp [Module.End.mul_apply]
       ag := by simp
       bd := by
-        ext i j
-        fin_cases i <;> fin_cases j <;>
-          simp [Matrix.mul_apply, Fin.sum_univ_two, Units.mul_inv]
+        apply LinearMap.ext; intro ⟨x, y⟩
+        ext <;> simp [Module.End.mul_apply]
       gd := by simp
       bg := by simp
       det_left := by
-        ext i j
-        fin_cases i <;> fin_cases j <;>
-          simp [Matrix.mul_apply, Fin.sum_univ_two, Units.mul_inv]
+        apply LinearMap.ext; intro ⟨x, y⟩
+        ext <;> simp [Module.End.mul_apply]
       det_right := by
-        ext i j
-        fin_cases i <;> fin_cases j <;>
-          simp [Matrix.mul_apply, Fin.sum_univ_two, Units.inv_mul] }
+        apply LinearMap.ext; intro ⟨x, y⟩
+        ext <;> simp [Module.End.mul_apply] }
 
 /-- Generator `β` is nonzero over every nontrivial commutative ring `R`. -/
 theorem beta_ne_zero [Nontrivial R] (q : Rˣ) : β (R := R) q ≠ 0 := by
   intro h0
-  have hmat := congr_fun (congr_fun (congr_arg (borel2AlgHom (R := R) q) h0) 0) 1
-  simp [borel2AlgHom] at hmat
+  have hval := congr_arg (fun f : Module.End R (R × R) => (f (0, 1)).1)
+    (congr_arg (borel2AlgHom (R := R) q) h0)
+  simp [borel2AlgHom] at hval
 
 /-- Genuine `q`-noncommutativity: whenever `(q : R) ≠ 1`, `α * β ≠ β * α` in `OqSU2 R q`. -/
 theorem alpha_mul_beta_ne_beta_mul_alpha {q : Rˣ} (hq : (q : R) ≠ 1) :
     α (R := R) q * β q ≠ β q * α q := by
   intro heq
-  have hmat := congr_fun (congr_fun (congr_arg (borel2AlgHom (R := R) q) heq) 0) 1
+  have hval := congr_arg (fun f : Module.End R (R × R) => (f (0, 1)).1)
+    (congr_arg (borel2AlgHom (R := R) q) heq)
   simp only [map_mul, borel2AlgHom, liftQuadruple_alpha, liftQuadruple_beta,
-    Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, mul_one, mul_zero, add_zero, zero_add] at hmat
-  exact hq hmat
+    Module.End.mul_apply, borelEnd_apply, mul_one, mul_zero, add_zero, zero_add] at hval
+  exact hq hval
 
 /-! ## 3. Torus Automorphisms, Modular Twist `ν_q`, and Squared Antipode `S²` -/
 

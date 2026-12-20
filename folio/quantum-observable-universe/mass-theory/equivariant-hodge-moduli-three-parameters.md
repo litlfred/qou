@@ -1,4 +1,4 @@
-**Theorem.** *The :refterm[equivariant polarised Hodge data]{#equivariant-polarised-hodge-datum} on $\mathbb{R}^2 \otimes W$ are in bijection with $\mathbb{R}^{\times} \times \mathbb{H}$, where $\mathbb{H}$ is the upper half-plane. The bijection sends $(\lambda, \tau)$, $\tau = x + iy$, to*
+*The :refterm[equivariant polarised Hodge data]{#equivariant-polarised-hodge-datum} on $\mathbb{R}^2 \otimes W$ are in bijection with $\mathbb{R}^{\times} \times \mathbb{H}$, where $\mathbb{H}$ is the upper half-plane. The bijection sends $(\lambda, \tau)$, $\tau = x + iy$, to*
 
 $$
   Q = \lambda\,\varepsilon \otimes g, \qquad

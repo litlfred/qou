@@ -21,7 +21,8 @@ mp = F2C.mp
 mp.mp.dps = 60
 Q0 = F2C.q
 KMAX = 3
-ME = mp.mpf("0.51099895069")          # CODATA 2022, MeV (CAL-1)
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+ME = +_CODATA_M_E          # CODATA 2022, MeV (CAL-1)
 DNP = mp.mpf("1.29333251")            # m_n - m_p, CODATA 2022, MeV (comparison only)
 QB = DNP - ME                         # Q_beta(n) (comparison only; CAL-2 proxy)
 

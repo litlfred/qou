@@ -5,7 +5,7 @@ $$
 n(\lambda) = \sum_{i \ge 1} (i-1)\,\lambda_i .
 $$
 
-**Value leg.** The graded object in question is the Springer shadow $G_\lambda$ of $\lambda$: the Wedderburn module $V_\lambda$ placed in cohomological degree $n(\lambda)$, with every other graded piece zero. This placement is where the grade $n(\lambda)$ comes from. For a unipotent element of Jordan type $\lambda$, the Springer fibre has dimension $n(\lambda)$, and $V_\lambda$ is the representation of the symmetric group carried by its top cohomology, up to the usual twist by the sign character, which does not change the dimension. This geometric input is cited from \cite{springer1976}; its Lean statement is pending. Given it,
+**Value leg.** The graded object in question is the Springer shadow $G_\lambda$ of $\lambda$: the Wedderburn module $V_\lambda$ placed in cohomological degree $n(\lambda)$, with every other graded piece zero. This placement is where the grade $n(\lambda)$ comes from. For a unipotent element of Jordan type $\lambda$, the Springer fibre has dimension $n(\lambda)$, and $V_\lambda$ is the representation of the symmetric group carried by its top cohomology, up to the usual twist by the sign character, which does not change the dimension. This geometric input is cited from \cite{springer1976}. Given it,
 $$
 \dim \mathrm{gr}_k = \begin{cases} \dim V_\lambda, & k = n(\lambda),\\ 0, & 0 \le k < n(\lambda),\end{cases}
 $$
