@@ -1,6 +1,6 @@
 import QOU.Transcendental.Observations.QCltMarkovJonesRoot
 import QOU.Observations.QCltMarkovJonesRootPath
-import QOU.Transcendental.Observations.QCltMarkovJonesPositivity
+import QOU.Transcendental.Observations.QCltMarkovJonesPositivity.JonesKolmogorovOfTwoLe
 
 /-!
 # `QCltMarkovJonesRoot`, step 2 of 15: `exists_law_graph`

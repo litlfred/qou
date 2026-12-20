@@ -105,9 +105,9 @@ export default chapter({
       ],
     }),
 
-    // ── Vectors, hadrons, PawLei basis ────────────────────────────────
+    // ── Vectors, Schur–Weyl duality, PawLei basis ────────────────────────────────
     section({
-      title: "Vectors, hadrons, and the PawLei basis",
+      title: "Vectors, Schur--Weyl duality, and the PawLei basis",
       label: "sec:vectors-hadrons",
       blocks: [
         "vectors-hadrons-intro",

@@ -899,7 +899,7 @@
    "stage": 4
   },
   "QOU/Confinement/NuclearRegimeShellRule.lean": {
-   "stage": 4
+   "stage": 2
   },
   "QOU/Confinement/NucleonNFWitness.lean": {
    "stage": 4
@@ -2054,7 +2054,7 @@
    "stage": 4
   },
   "QOU/MassTheory/AffineCountMultiplicityWindow.lean": {
-   "stage": 4
+   "stage": 2
   },
   "QOU/MassTheory/AggregatorFamilyExclusions.lean": {
    "stage": 4
@@ -2081,7 +2081,7 @@
    "stage": 4
   },
   "QOU/MassTheory/B3SignOneRoot.lean": {
-   "stage": 4
+   "stage": 2
   },
   "QOU/MassTheory/B4CumulantBarEven.lean": {
    "stage": 4
@@ -2195,7 +2195,7 @@
    "stage": 4
   },
   "QOU/MassTheory/BindingEigenfunctionTwoTier.lean": {
-   "stage": 4
+   "stage": 2
   },
   "QOU/MassTheory/BindingQBesselKernel.lean": {
    "stage": 4
@@ -2492,7 +2492,7 @@
    "stage": 4
   },
   "QOU/MassTheory/GGMAlternationOnset.lean": {
-   "stage": 4
+   "stage": 2
   },
   "QOU/MassTheory/GPMTThreeRowCumulantBridge.lean": {
    "stage": 4

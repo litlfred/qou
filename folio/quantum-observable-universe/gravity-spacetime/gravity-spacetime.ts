@@ -42,6 +42,8 @@ export default chapter({
         "gravitational-coupling-routes-intro",
         "gravitational-coupling-conjecture",
         "gravitational-coupling-routes",
+        "gabriels-horn-differential-redshift",
+        "gabriels-horn-differential-redshift-proof",
         "outro-gravity-spacetime",
       ],
     }),
