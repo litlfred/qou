@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T10:51:53.982175+00:00",
-  "commitSha": "fc0f9fb1406d2d5db726f9bb782ab60f82c8ca1e",
+  "computedAt": "2026-12-19T12:43:16.718296+00:00",
+  "commitSha": "73e7b2f19dfa32d37a5479bacc3721d0e4f29b18",
   "assertions": [
     {
       "name": "he3_bondcount_residual_pct",
-      "computed": "-2.968654748233188696671842124835890357736514424361588563476783498020436",
+      "computed": "-2.96865474823318710188657882242402363181563193076980663611304",
       "expected": -2.9686547,
       "passed": true,
       "tolerance": "0.001",
@@ -15,7 +15,7 @@
     },
     {
       "name": "derived_coulomb_fraction",
-      "computed": "0.3111881099218833587438368968588999246955864019805201486631606408478167",
+      "computed": "0.311188109921883358743836896858899924695586401980528735934269",
       "expected": 0.31118811,
       "passed": true,
       "tolerance": "1e-05",
@@ -23,11 +23,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "a3-mirror-residual-reconciliation",
   "scriptFile": "a3_mirror_residual_reconciliation.py",
-  "scriptHash": "b43f1a1eaf07",
-  "scriptCommitSha": "820230f04daccea1088cfaf5025bd624ec287a6c",
+  "scriptHash": "a43fb42dd44a",
+  "scriptCommitSha": "0859eceadd4942bfa8422c3c11ed3cd8b9debb8d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -35,14 +35,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -53,8 +54,8 @@
   "description": "The ~3% ³He residual of the linear-chain bond-count binding reconciles with the corpus-derived pp-Coulomb mechanism (def:coulomb-charge): the bond-count VOLUME gap (8_11 vs L6a4) and the pp-Coulomb reduction are the same mirror-split object. Residual = the OPEN two-like-charge EM-linking invariant (owner-gated; 3.2× remaining of the split). No fit — fitting a pp-Coulomb constant is a CAL-4 violation.",
   "data": {
     "bond_count": {
-      "3H_err_pct": -0.1556014990299123,
-      "3He_err_pct": -2.9686547482331886
+      "3H_err_pct": -0.15560149902991727,
+      "3He_err_pct": -2.9686547482331873
     },
     "coulomb": {
       "split_AME_MeV": 0.76375488,
@@ -64,11 +65,11 @@
     "upstream_witness_hashes": [
       {
         "path": "per-bond-growth-a3.witness.json",
-        "sha256": "6e187a84f13fef26687538acfd613c021151560dd31cddd64ece2e604107c884",
-        "size_bytes": 1990,
-        "commitSha": "c6866be7687c39f1bb4071c9625f06d4393220cf",
-        "scriptCommitSha": "c3a7e16856de4a8ad7f97d1e6c959f27c3aedc55",
-        "computedAt": "2026-08-21T14:57:35.973470+00:00"
+        "sha256": "3257b8f42010d4b560cf33ce3a0e8c723abd1b712bd899f1dd50fb484244f427",
+        "size_bytes": 3402,
+        "commitSha": "738f2c10d0cc0f91df3a9bb4f6dafeb2570146f6",
+        "scriptCommitSha": "ebc21d1ae73e13c7e8e15b6c6876350fc9b0086f",
+        "computedAt": "2026-08-30T09:47:44.732999+00:00"
       }
     ]
   }

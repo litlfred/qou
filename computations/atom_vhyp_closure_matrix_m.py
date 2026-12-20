@@ -46,8 +46,15 @@ sys.path.insert(0, str(HERE / "substrate"))
 
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 from codata_constants import M_E_MEV as _M_E_MEV  # noqa: E402  (registry, P31)
+from mpmath import mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-M_E_MEV = float(_M_E_MEV)
+set_compute_dps()  # package default (70)
+# Carried as mpf end to end (bean qou-pb4c, NO-FLOAT64): the upstream
+# tr-m-atom-via-transfer witness records tr_M to 30 digits and AME binding
+# energies as decimal strings; a float() cast here threw that away.
+M_E_MEV = mp.mpf(str(_M_E_MEV))
+_S = lambda x: mp.nstr(x, 30)  # serialise mpf as a decimal string
 AME = HERE / "ame-2020-binding-energies.witness.json"
 
 # (label, AME binding key, Z, N, atom_symbol)
@@ -69,7 +76,7 @@ def main() -> int:
         print(f"Error: {transfer_path} not found")
         return 1
     transfer_data = json.loads(transfer_path.read_text())["data"]["rows"]
-    tr_m_by_atom = {r["atom"]: float(r["tr_M_atom"]) for r in transfer_data}
+    tr_m_by_atom = {r["atom"]: mp.mpf(r["tr_M_atom"]) for r in transfer_data}
 
     rows = []
     for label, bkey, Z, N, atom_sym in NUCLEI:
@@ -77,7 +84,7 @@ def main() -> int:
             rows.append({"label": label, "status": f"{atom_sym} missing from transfer witness"})
             continue
         tr_M = tr_m_by_atom[atom_sym]
-        B = float(ame[bkey])
+        B = mp.mpf(str(ame[bkey]))
         A = Z + N
         delta_bar = B / (M_E_MEV * tr_M)   # required λ-independent Δ̄
         rows.append({
@@ -87,6 +94,7 @@ def main() -> int:
             "delta_bar_required": delta_bar,   # = B / (m_e · tr_M)
             "B_per_A_MeV": B / A,
         })
+        # rows are serialised as strings below
 
     solved = [r for r in rows if "delta_bar_required" in r]
     deltas = [r["delta_bar_required"] for r in solved]
@@ -99,46 +107,52 @@ def main() -> int:
         "Δ_λ closure check on the CANONICAL H_{3A} matrix-M tr_M (EXPLORATORY). "
         "Quantifies the required λ-independent Δ̄(K)=B/(m_e·tr_M) on the O(1) "
         "matrix-M Markov trace — the object the binding formula uses — vs the "
-        "H₃-local NF used by #2076. Shows Δ̄ is mild (O(1–10)), not the 10^459 "
-        "H₃-local scale gate; the per-nucleus Δ̄(K) is the target for the "
-        "Stage-② volume route."
+        "H₃-local NF used by #2076. Records the measured spread of Δ̄ across "
+        "nuclei against the 10^459 H₃-local scale gate; the per-nucleus Δ̄(K) "
+        "is the target for the Stage-② volume route."
     )
-    w.add_data("m_e_MeV", M_E_MEV)
-    w.add_data("rows", rows)
+    def _ser(r):
+        return {k: (_S(v) if isinstance(v, mp.mpf) else v) for k, v in r.items()}
+    w.add_data("m_e_MeV", _S(M_E_MEV))
+    w.add_data("rows", [_ser(r) for r in rows])
     w.add_data("canonical_trM_is_O1", {
-        "tr_M_values": trms,
-        "range": [min(trms), max(trms)] if trms else None,
+        "tr_M_values": [_S(x) for x in trms],
+        "range": [_S(min(trms)), _S(max(trms))] if trms else None,
         "note": "H_{3A} matrix-M Markov trace — O(1), decreasing with A; "
                 "contrast the H₃-local NF (#2076) reaching 10^1025.",
     })
     w.add_data("required_delta_bar", {
-        "values": deltas,
-        "spread_factor": spread,
+        "values": [_S(x) for x in deltas],
+        "spread_factor": _S(spread) if spread is not None else None,
         "scale_gated": False,
+        # Stated from the measured numbers. Until 2026-12-19 this sentence was
+        # hard-coded as "mild ... O(1-10)", written when only one nucleus had a
+        # tr_M row; with all of D..7Li present the spread is ~1.7e4 (qou-pb4c).
         "conclusion": (
-            "On the canonical O(1) tr_M the required Δ̄(K) is mild "
-            f"({min(deltas):.2f}–{max(deltas):.2f}, ~{spread:.1f}× over "
-            "A=2→3) — NOT the H₃-local 10^459 gate. Δ_λ(K) remains the last "
-            "un-derived input, now a per-nucleus O(1–10) volume/density "
-            "factor to be produced by Stage ② (no scale obstruction)."
+            "On the canonical matrix-M tr_M the required Δ̄(K) runs "
+            f"{mp.nstr(min(deltas), 6)} to {mp.nstr(max(deltas), 6)} over "
+            f"{len(deltas)} nuclei (spread ~{mp.nstr(spread, 4)}x). That is far "
+            "below the H₃-local 10^459 gate, but it is not an O(1-10) "
+            "per-nucleus factor: it grows steeply with A."
             if deltas else "no matrix-M witnesses available"
         ),
     })
     # Sanity: tr_M is O(1), not exponential (the whole point of the correction)
     w.add_assertion(
         name="canonical_trM_is_order_unity",
-        computed=float(max(trms)) if trms else 0.0, expected=1.0, tolerance=2.0,
+        computed=_S(max(trms)) if trms else "0", expected="1", tolerance="2",
         source="matrix-M tr_M(q0) ∈ [~1, 2] — not the H₃-local 10^1025",
     )
 
-    out = w.save()
+    out = w.save({"q0Anchor": "proton",
+                  "q0AnchorReason": "tr_M read from tr-m-atom-via-transfer, a proton-pinned witness (qou-pb4c)"})
     print(f"m_e = {M_E_MEV} MeV")
     for r in solved:
-        print(f"  {r['label']:9s} A={r['A']}  tr_M={r['tr_M_canonical_matrixM']:.5f}  "
-              f"B={r['B_AME_MeV']:.4f} MeV  Δ̄_req={r['delta_bar_required']:.3f}")
+        print(f"  {r['label']:9s} A={r['A']}  tr_M={mp.nstr(r['tr_M_canonical_matrixM'], 6)}  "
+              f"B={mp.nstr(r['B_AME_MeV'], 8)} MeV  Δ̄_req={mp.nstr(r['delta_bar_required'], 8)}")
     if deltas:
-        print(f"required Δ̄ spread: {min(deltas):.2f}–{max(deltas):.2f} "
-              f"(~{spread:.1f}×) — MILD, not scale-gated (H₃-local was 10^459)")
+        print(f"required Δ̄ spread: {mp.nstr(min(deltas), 6)}–{mp.nstr(max(deltas), 6)} "
+              f"(~{mp.nstr(spread, 4)}x); H₃-local gate was 10^459")
     print(f"Witness: {out}")
     return 0
 

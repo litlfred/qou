@@ -56,7 +56,7 @@ def main():
     q0 = Q_MP
     m_e = mp.mpf(M_E_MEV)
     m_p_codata = mp.mpf(M_P_MEV_VALIDATION)
-    Vol = mp.mpf("2.0298832128")
+    Vol = 2 * mp.clsin(2, mp.pi / 3)  # derived, was 11 digits (bean qou-q5pf)
 
     h = q0 - 1 / q0
     hbar_q = (q0 - 1) / q0

@@ -46,7 +46,8 @@ from codata_constants import AME_B_DEUTERON_MEV_VALIDATION  # noqa: E402  (AME r
 set_compute_dps()
 HERE = Path(__file__).parent
 
-M_E_MEV = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 AME_B = {
     "deuteron": AME_B_DEUTERON_MEV_VALIDATION,
     "tritium": mp.mpf("8.4818"),
