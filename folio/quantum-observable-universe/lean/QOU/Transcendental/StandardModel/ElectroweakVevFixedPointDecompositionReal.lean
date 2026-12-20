@@ -3,6 +3,7 @@ import Mathlib.Tactic
 import QOU.StandardModel.ElectroweakVevFixedPointDecomposition
 import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
 import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal
+import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal.UnifiedGaugeFixedPointCubicAndPiFreeRatio
 
 /-!
 # Real (`p = Real.pi`) & IVT Companion for `ElectroweakVevFixedPointDecomposition`
