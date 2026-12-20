@@ -55,6 +55,7 @@ import QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower.AllAnglesGtTwoPiDi
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoAngleSum
 import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavity
+import QOU.Transcendental.BraidKnotOctonion.RivinConcavity.StrictConcaveOnTetVolLine
 
 namespace QOU.Knot.FiveTwoVolumeChord
 
