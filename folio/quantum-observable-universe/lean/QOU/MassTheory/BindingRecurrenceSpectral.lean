@@ -87,12 +87,12 @@ theorem root_add_partner [CommRing K] (τ l : K) : l + (τ - l) = τ := by ring
 exceeds `1`; with `λ · (τ − λ) = 1` its partner is `< 1`. The depth-2 binding kernel
 therefore has a growing (extensive) general solution — the property a saturating
 multiplicative trace (`τ = 2`, `λ = 1`) lacks. -/
-theorem dominantRoot_gt_one [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem dominantRoot_gt_one [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {τ l : K} (hτ : 2 < τ) (hdom : τ ≤ 2 * l) : 1 < l := by
   linarith
 
 /-- The partner of the dominant root lies strictly between `0` and `1`. -/
-theorem partner_lt_one [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem partner_lt_one [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {τ l : K} (hτ : 2 < τ) (hl : l ^ 2 - τ * l + 1 = 0) (hdom : τ ≤ 2 * l) :
     0 < τ - l ∧ τ - l < 1 := by
   have h1 := dominantRoot_gt_one hτ hdom
