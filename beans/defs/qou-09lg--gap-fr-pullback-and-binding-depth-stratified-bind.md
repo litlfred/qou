@@ -79,3 +79,7 @@ consumption would move this file out of the actionable set.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-20 re-measure on main d50adb012f (thread "Drain the stability backlog chores")
+- fr_pullback family: fixed. cosh_h and k1_k2 use their own mpmath dim_q/qfac; k1_k2 imports Q_MP; k3 computes dim_q_mp in MPFR (work item qou-u6zt). borromean_h3a still imports the float Q as Q0_PROTON, but only a docstring uses it (its dim_q is local).
+- Still float-q: binding_depth_stratified_knot_weighted, _lr and _rust import qou_substrate.constants.Q (a Python float, 1.1099785827513808) and pass it to mass_at_3A_proper's dim_q/qfac. _lr and _rust also use E_0_CALIBRATION_MEV, a fitted calibration. Raising q's precision in producers built on a fitted constant has little value; whether to retire these three to fsh-guts or upgrade them is an owner question. Not claimed.
