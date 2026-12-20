@@ -9,8 +9,14 @@ Each transition Aₙ ↪ A_{n+1} defines a central extension of gerbes.
 The quantum characteristic classes κₙ are the obstruction classes
 in H²(𝒮, ℬ) that measure whether the gerbe extends.
 
-The obstruction at level 0 equals the Euler class of the Reeb bundle;
-under the trace map, κ₀ ↦ χ(A) = tr(id_A).
+The obstruction at level 0 is not a field here. It is computed, not assumed: the
+obstruction to lifting a `U(1)` class through `ℤ → ℝ → U(1)` is its first Chern class
+(`CechChernGoodCoverLift.principalCircleChernCechH2Hom_eq_zero_iff`), and for the tangent
+bundle of a triangulated surface its degree is `V − E + F`
+(`CentralExtension.Cech.TriSurface.deg_chern_tangentCocycle`). On Bring's 24-vertex,
+60-triangle triangulation this is `24 − 90 + 60 = 2 − 2·4`
+(`CentralExtension.Cech.TriSurface.kappaZeroBring`). That this triangulation is Bring's
+curve is a citation (bean `qou-mlo7`).
 
 ## References
 
@@ -54,10 +60,6 @@ structure QuantumCharacteristicSequence where
   [addCommGroup : AddCommGroup ObstructionSpace]
   /-- The obstruction class at each level. -/
   kappa : ℕ → ObstructionSpace
-  /-- The Euler characteristic χ(A) = tr(id_A). -/
-  eulerChar : ObstructionSpace
-  /-- κ₀ equals the Euler class. -/
-  kappa_zero_euler : kappa 0 = eulerChar
   /-- Jet corrections at level n live in a complementary subgroup, so they
       do not cancel κ₀: the correction at each level is independent of the
       base obstruction. Encoded: if κₙ ≠ 0 then κ_{n+1} ≠ 0 (persistence). -/
