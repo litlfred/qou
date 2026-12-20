@@ -30,6 +30,7 @@ Usage:
   python3 computations/witness_hollowness_audit.py [--strict] [--json]
 """
 from __future__ import annotations
+from decimal import Decimal, InvalidOperation
 import json, sys, glob, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -47,6 +48,36 @@ VERIFIED_RE = re.compile(r"\b(verified|passed|pass|ok|success)\b", re.I)
 
 def _is_empty(v) -> bool:
     return v is None or v == [] or v == {} or v == ""
+
+
+#: The canonical LP path's own threshold: `pyhecke.lp_dual_solver` builds
+#: `active_set = [i for i, y in enumerate(y_star) if abs(y) > dual_tol]` with
+#: `dual_tol = 1e-9`. Kept as a string and compared through `Decimal`, so no
+#: float64 enters the comparison.
+ACTIVE_TOL = Decimal("1e-9")
+
+
+def _genuinely_empty_active_set(block: dict) -> bool:
+    """True when `block["active_set"] == []` is the ANSWER, not a placeholder.
+
+    An empty active set is the correct result when every shadow price in the
+    same block is at or below the solver's threshold: no constraint binds.
+    Measured 2026-12-19 (bean `qou-lpio`): `option-b-proton-mass-full-chain`
+    (max y* 2.6e-42), `r5-full-canonical-knot-solver` (9.4e-87) and
+    `wedderburn-lp-ew-wiring` (1.2e-105) all carry a populated dual block whose
+    `active_set` is `[]` for exactly this reason, and all three were reported
+    as null-dual. A block with no `y_star`, or a `y_star` that is itself empty
+    or holds a value above the threshold, is NOT excused.
+    """
+    if block.get("active_set") != []:
+        return False
+    ys = block.get("y_star")
+    if not isinstance(ys, list) or not ys:
+        return False
+    try:
+        return all(Decimal(str(y)).copy_abs() <= ACTIVE_TOL for y in ys)
+    except (InvalidOperation, TypeError, ValueError):
+        return False
 
 
 def _claims_success(w: dict) -> bool:
@@ -98,7 +129,11 @@ def _occurrences(obj, key: str, out: list) -> None:
     if isinstance(obj, dict):
         for k, v in obj.items():
             if k == key:
-                out.append(v)
+                if key == "active_set" and _genuinely_empty_active_set(obj):
+                    # A real empty answer counts as populated (see above).
+                    out.append(["<empty by result: max y* <= 1e-9>"])
+                else:
+                    out.append(v)
             _occurrences(v, key, out)
     elif isinstance(obj, list):
         for x in obj:

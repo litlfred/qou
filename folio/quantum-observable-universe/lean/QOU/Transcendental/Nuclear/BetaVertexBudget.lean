@@ -1,4 +1,5 @@
 import QOU.Transcendental.Nuclear.SpectatorEnergyMap
+import QOU.Transcendental.Nuclear.SpectatorEnergyMap.Qd2IsPartition
 import QOU.Transcendental.Nuclear.WeightSpaceNucleonReal
 
 set_option autoImplicit false

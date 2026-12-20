@@ -32,6 +32,11 @@ Nothing here identifies `X²` with the curvature morphism
 respect composition, which is a hypothesis about the representative,
 not a theorem.
 
+The link to the categorical operator is proved downstream, in
+`QOU.Core.CategoricalDiracOddPair`: `CategoricalDiracOperator.dirac_eq_twoTerm` states
+`𝒟 = twoTerm q⁻¹ (1 − q⁻¹) N P` in `End A`, and `reebTerm_eq_even_laplacian` identifies `P`
+with the even Laplacian of the odd pair `(∇, (A ◁ ι) ≫ μ)`.
+
 LaTeX: `\label{prop:dirac-power-expansion}`
 
 ## References

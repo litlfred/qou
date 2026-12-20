@@ -20,6 +20,7 @@ export default chapter({
       renamedFrom: ["sec:measurement-observation-intro"],
       blocks: [
         "measurement-observation-intro",
+        "measurement-observation-chapter-thread",
         "bundle-observation-intro",
         "quarks-borromean-picture",
         "bundle-initial-conditions",
@@ -45,6 +46,19 @@ export default chapter({
         "bundle-category",
         "adiabatic-boundary-observational-uncertainty",
         "adiabatic-boundary-observational-uncertainty-proof",
+      ],
+    }),
+    section({
+      title: "The cell expansion of an observable",
+      label: "sec:cell-expansion",
+      blocks: [
+        "cell-expansion-intro",
+        "cell-term",
+        "cell-expansion-exhaustive",
+        "cell-expansion-exhaustive-proof",
+        "cell-expansion-connected",
+        "cell-expansion-connected-proof",
+        "cell-expansion-catalogue",
         "outro-measurement-observation",
       ],
     }),

@@ -1,0 +1,592 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-2312.14928v1",
+ "source": {
+  "file": "2312.14928v1.pdf",
+  "sha256": "63d2f8e4c9ec99060b3ea59f4cb7e8368eb73644585083eb450c33935d132cb6",
+  "bytes": 1015578,
+  "pages": 16,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-12-19T14:03:40Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "2312.14928",
+   "version": "1",
+   "primary_class": "hep-th",
+   "stamp_date": "22 Dec 2023"
+  },
+  "doi": null,
+  "title": "Family Puzzle, Framing Topology, c\u2212 = 24 and 3 (E8)1 Conformal Field Theories: 16 = 45 15 = 24 8 = 3 Juven Wang 1,\u2217 1Center of Mathematical Sciences and Applications, Harvard University, MA 02138, USA",
+  "authors_raw": null,
+  "title_lines": [
+   "Family Puzzle, Framing Topology, c\u2212 = 24 and 3 (E8)1 Conformal Field Theories:",
+   "16 = 45",
+   "15 = 24",
+   "8 = 3",
+   "Juven Wang 1,\u2217",
+   "1Center of Mathematical Sciences and Applications, Harvard University, MA 02138, USA"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Author": "",
+   "CreationDate": "D:20231225013742Z",
+   "Creator": "LaTeX with hyperref",
+   "Producer": "pdfTeX-1.40.25",
+   "Title": ""
+  },
+  "title_raw": "Family Puzzle, Framing Topology, c\u2212 = 24 and 3 (E8)1 Conformal Field Theories: 16 = 45 15 = 24 8 = 3 Juven Wang 1,\u2217 1Center of Mathematical Sciences and Applications, Harvard University, MA 02138, USA",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Family Puzzle, Framing Topology, c-=24 and 3(E8)1 Conformal Field Theories:[1mm] 4816 =4515 =248 =3",
+   "text": "Family Puzzle, Framing Topology, c\u2212 = 24 and 3 (E8)1 Conformal Field Theories: 16 = 45 15 = 24 8 = 3 Juven Wang 1,\u2217 1Center of Mathematical Sciences and Applications, Harvard University, MA 02138, USA",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Family Puzzle, Framing Topology, c-=24 and 3(E8)1 Conformal Field Theories:[1mm] 4816 =4515 =248 =3",
+   "page": 1,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Abstract",
+   "page": 1,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Contents",
+   "page": 1,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Introduction and Summary",
+   "page": 2,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 3,
+   "title": "Family Puzzle",
+   "page": 2,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 3,
+   "title": "Background Information",
+   "page": 2,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "Physics Model Setup",
+   "page": 3,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 3,
+   "title": "General Arguments: c-=24 and 3(E8)1 Conformal Field Theories",
+   "page": 4,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 3,
+   "title": "Mass Domain Wall of Domain Wall Reduction Toy Model",
+   "page": 6,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "From 6d Anomaly Polynomial, 5d Convertible Field Theory, 4d Anomaly of the SM to 3d Gravitational Chern-Simons Term",
+   "page": 8,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 3,
+   "title": "SpinZ2F U(1)Q-Nc L Spinc and SpinZ2F Z4,X with a vector U(1)Q-Nc L and a chiral X",
+   "page": 9,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 3,
+   "title": "Another SpinZ2F U(1) Spinc with a chiral U(1): 3(E8)1 quantum Hall states",
+   "page": 10,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 3,
+   "title": "Index Theorem and (Gravitational) Chern-Simons: Framing, String, 2-Framing, and w1-p1 structures",
+   "page": 10,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 3,
+   "title": "Cobordism constraints of Framing, String, 2-Framing, and w1-p1 structures",
+   "page": 12,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 2,
+   "title": "Conclusion and Comparison",
+   "page": 12,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 2,
+   "title": "Acknowledgments",
+   "page": 13,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 2,
+   "title": "References",
+   "page": 14,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "(a) This subfigure is a key step in our argument. Here the left column d labels the total spacetime dimension of fermionic theories in the same row. For example, in d = 2, we have Majorana-Weyl (MW) \u03c82d",
+   "page": 5,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "5"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Domain wall of domain wall reduction and so on. The extra discrete symmetries (namely, the extra Z2 quotient in",
+   "page": 7,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "7"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-000-family-puzzle-framing-topology-c-24-and-3e81-con",
+   "number": null,
+   "title": "Family Puzzle, Framing Topology, c-=24 and 3(E8)1 Conformal Field Theories:[1mm] 4816 =4515 =248 =3",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 1903,
+   "n_words": 314,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-001-contents",
+   "number": null,
+   "title": "Contents",
+   "level": 2,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-002-introduction-and-summary",
+   "number": null,
+   "title": "Introduction and Summary",
+   "level": 2,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 998,
+   "n_words": 162,
+   "label_start": null,
+   "label_end": "2"
+  },
+  {
+   "id": "sec-003-family-puzzle",
+   "number": null,
+   "title": "Family Puzzle",
+   "level": 3,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 1892,
+   "n_words": 314,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-004-background-information",
+   "number": null,
+   "title": "Background Information",
+   "level": 3,
+   "page_start": 2,
+   "page_end": 3,
+   "n_chars": 4442,
+   "n_words": 686,
+   "label_start": "2",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-005-physics-model-setup",
+   "number": null,
+   "title": "Physics Model Setup",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 4,
+   "n_chars": 3715,
+   "n_words": 598,
+   "label_start": "3",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-006-general-arguments-c-24-and-3e81-conformal-field",
+   "number": null,
+   "title": "General Arguments: c-=24 and 3(E8)1 Conformal Field Theories",
+   "level": 3,
+   "page_start": 4,
+   "page_end": 6,
+   "n_chars": 11149,
+   "n_words": 2146,
+   "label_start": "4",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-007-mass-domain-wall-of-domain-wall-reduction-toy-mo",
+   "number": null,
+   "title": "Mass Domain Wall of Domain Wall Reduction Toy Model",
+   "level": 3,
+   "page_start": 6,
+   "page_end": 8,
+   "n_chars": 5566,
+   "n_words": 1018,
+   "label_start": "6",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-008-from-6d-anomaly-polynomial-5d-convertible-field",
+   "number": null,
+   "title": "From 6d Anomaly Polynomial, 5d Convertible Field Theory, 4d Anomaly of the SM to 3d Gravitational Chern-Simons Term",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 3223,
+   "n_words": 605,
+   "label_start": "8",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-009-spinz2f-u1q-nc-l-spinc-and-spinz2f-z4x-with-a-ve",
+   "number": null,
+   "title": "SpinZ2F U(1)Q-Nc L Spinc and SpinZ2F Z4,X with a vector U(1)Q-Nc L and a chiral X",
+   "level": 3,
+   "page_start": 9,
+   "page_end": 10,
+   "n_chars": 3988,
+   "n_words": 706,
+   "label_start": "9",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-010-another-spinz2f-u1-spinc-with-a-chiral-u1-3e81-q",
+   "number": null,
+   "title": "Another SpinZ2F U(1) Spinc with a chiral U(1): 3(E8)1 quantum Hall states",
+   "level": 3,
+   "page_start": 10,
+   "page_end": 10,
+   "n_chars": 1593,
+   "n_words": 337,
+   "label_start": "10",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-011-index-theorem-and-gravitational-chern-simons-fra",
+   "number": null,
+   "title": "Index Theorem and (Gravitational) Chern-Simons: Framing, String, 2-Framing, and w1-p1 structures",
+   "level": 3,
+   "page_start": 10,
+   "page_end": 12,
+   "n_chars": 5068,
+   "n_words": 923,
+   "label_start": "10",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-012-cobordism-constraints-of-framing-string-2-framin",
+   "number": null,
+   "title": "Cobordism constraints of Framing, String, 2-Framing, and w1-p1 structures",
+   "level": 3,
+   "page_start": 12,
+   "page_end": 12,
+   "n_chars": 1232,
+   "n_words": 275,
+   "label_start": "12",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-013-conclusion-and-comparison",
+   "number": null,
+   "title": "Conclusion and Comparison",
+   "level": 2,
+   "page_start": 12,
+   "page_end": 13,
+   "n_chars": 4955,
+   "n_words": 854,
+   "label_start": "12",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-014-acknowledgments",
+   "number": null,
+   "title": "Acknowledgments",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 16,
+   "n_chars": 13676,
+   "n_words": 1886,
+   "label_start": "13",
+   "label_end": "16"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 17,
+  "toc_inferred_entries": 0,
+  "figure_entries": 2,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 15,
+  "chars_total": 63400,
+  "furniture_lines_stripped": 15
+ }
+}

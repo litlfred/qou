@@ -185,6 +185,8 @@ def compute_atom(atom: str, q: mp.mpf, fresh: bool = False,
     n_strands, word = _word_for_braid_word_3a(Z, N)
     n = n_strands
     out = HERE / f"chi-{atom}-h{n}-at-q0-50dps-matrix-m.witness.json"
+    from _witness_owner import check_witness_owner  # noqa: E402
+    check_witness_owner(out, __file__)  # bean qou-s5ik
 
     # Idempotent / resumable: a COMPLETE cache (lossless, all λ) is reused as-is
     # so a batch re-run (e.g. to refresh the summary witness) never recomputes a

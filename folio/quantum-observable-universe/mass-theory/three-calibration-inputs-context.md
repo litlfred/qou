@@ -10,7 +10,7 @@ All three are the three real degrees of freedom of the single $H^1 = 2(W \otimes
 
 The three canonical inputs are **weak-sector observables** — a leptonic
 mass scale and two bar-parity channels $(m_\mathfrak{e}, P_{\mathrm{skew}}^{\beta},
-P_{\mathrm{avg}}^{\pi})$, entering at successive orders $h^0, h^2, h^3$. They
+P_{\mathrm{avg}}^{\pi})$, entering at successive orders $h^0, h^2, h^3$. A reading pairs each input with the scale of one gauge force: $m_\mathfrak{e}$ with $\alpha_{\mathrm{EM}}$ sets the electromagnetic scale, $P_{\mathrm{skew}}^{\beta}$ carries the Fermi constant and so the weak scale, and the pion channel carries the strong scale through the pion decay constant $f_\pi$, which is how lattice QCD fixes $\alpha_s$ \cite{bruno2017-qcd-lambda3}; the pion mass alone cannot, since $m_\pi^2$ is proportional to the light-quark masses \cite{gellmannoakesrenner1968}. This pairing is a reading, not a derived result: the strong leg needs a derived $\Lambda_{\mathrm{QCD}}/f_\pi$, which the framework does not yet supply. They
 are read off their most precisely measured **proxies** — the masses
 $m_\mathfrak{e}$, $m_\pi$ and the $Q$-value $\mathfrak{Q}_\beta =
 \hbar/P_{\mathrm{skew}}^{\beta}$. $m_\mathfrak{e}$ sets the unit, so the
@@ -49,12 +49,12 @@ $H_3(R, q)$ ([three parameters from Wedderburn](#prop:three-parameters-wedderbur
       (order-zero backup, $\mathrm{Cal}_e$ + $\mathrm{Cal}_q$ only),
     - $\mathfrak{E}_0^{\text{full}} = \mathfrak{E}_0^{(N=0)}/(1-\hbar_q^2) \approx 4.228$ MeV
       (tower-summed backup, $\mathrm{Cal}_e$ + $\mathrm{Cal}_q$ only),
-    - $\mathfrak{E}_0^{(\text{cal})} = \mathfrak{Q}_\beta(n)/|\Delta(\mathrm{net})| \approx 4.155$ MeV
+    - $\mathfrak{E}_0^{(\text{cal})} = \mathfrak{Q}_\beta(n)/|\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})| \approx 7.364$ MeV
       ($\mathrm{Cal}_q$ cross-check via CODATA).
   See the [notation register](../notation/notation-register.md) energy
   row and the [collisions note](../notation/notation-collisions.md)
   for the convention $\mathfrak{E}_0 \neq \mathfrak{Q}_\beta(n)$ (they differ by
-  the dimensionless factor $1/|\Delta(\mathrm{net})| \approx 5.31$).
+  the dimensionless factor $1/|\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})| \approx 9.41$).
 - $m_e$ enters as the unique dimensional bridge from $\mathbb{Q}(q_0)$
   to MeV.
 

@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-mass-complements-dilogarithm-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:mass-complements-dilogarithm-intro",
+  "kind": "prose",
+  "title": "ComplÃ©ments sur les piÃ¨ces du dilogarithme: Complements on Dilogarithms",
+  "text": "mass-complements-dilogarithm-intro.md",
+  "provenance": "authored"
+}

@@ -1,6 +1,8 @@
 import BraidKnotOctonion.WhiteheadJonesLaurent
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadBraidVolumeConjecture
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadBraidVolumeConjecture.WhiteheadBraidVolumeConjecture
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma1RootOfUnityKashaev
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma1RootOfUnityKashaev.VdvWhiteheadLinkJonesAtKashaevPoint
 
 /-!
 # The Whitehead-braid Laurent polynomial at the Kashaev point
@@ -16,8 +18,6 @@ and the volume limit use the exponential.
 namespace QOU.Knot.FigureEightVolume
 
 open Polynomial Finset
-open QOU.Mass.QuantumSl2
-open QOU.Mass.QuantumSl2.MarkovTrace
 open QOU.IwahoriHecke.BraidGroup (BraidGroupN)
 open QOU.Torsion.MassTraceMarkovClass (artinTower)
 open QOU.MathlibExt.MarkovMoves

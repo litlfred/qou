@@ -1,0 +1,50 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-1809.03383v2",
+  "document_class": "math",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "4e2f3fa653224a74243380ec050274c567a0ceba9841e74066c9d48d53e702ce",
+    "file": "arxiv-1809.03383v2.pdf"
+  },
+  "provenance": {
+    "title": "How perturbative are heavy sea quarks?",
+    "authors": "Andreas Athenodorou, Jacob Finkenrath, Francesco Knechtli, Tomasz Korzec, Björn Leder, Marina Krstić Marinković, Rainer Sommer",
+    "arxiv": {
+      "id": "1809.03383",
+      "version": "2",
+      "primary_class": "hep-lat",
+      "stamp_date": "2019-04-08"
+    },
+    "doi": "10.1016/j.nuclphysb.2019.114612"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index plus short statements in this folio's own words for the results the alpha-s work cites; no full text, no proofs. Read the source via https://arxiv.org/abs/1809.03383.",
+  "summary": {
+    "candidates": 1,
+    "by_kind": {
+      "result": 1
+    },
+    "formalization_candidates": 0
+  },
+  "candidates": [
+    {
+      "kind": "result",
+      "source_kind": null,
+      "number": null,
+      "name": null,
+      "statement": "At leading order in 1/M the heavy-quark-mass dependence of low-energy quantities is fixed by the ratio of Lambda parameters of the decoupled effective theory and the full theory; comparison with lattice results for a model with heavy quarks tests how accurate perturbative decoupling is at the charm mass.",
+      "section_file": null,
+      "section_title": "Front matter",
+      "pages": "1-2",
+      "evidence_location": "in-paper",
+      "evidence_kind": "computational-simulation",
+      "external_refs": [],
+      "formalization_candidate": false,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "compute-check",
+      "added_by_hand": "alpha-s ingest 2026-12-18: result the extractor missed (physics paper, no theorem environment)",
+      "fair_use": "statement in this folio's own words identifying a result the alpha-s work cites; read the source for the full statement"
+    }
+  ]
+}

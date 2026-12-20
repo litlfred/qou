@@ -3,8 +3,9 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import QOU.Nuclear.DeltaLambdaBindingAssembly
-import QOU.Transcendental.BraidKnotOctonion.FigureEightComplexVolume
+import QOU.Transcendental.BraidKnotOctonion.FigureEightComplexVolume.ImV41LeadingUnreachableOfLt
 import QOU.Transcendental.Nuclear.ArgUPhaseBranchSelection
+import QOU.Transcendental.Nuclear.ArgUPhaseBranchSelection.PhaseSensitivityTimesFrozenDisplacement
 
 /-!
 # Archimedean `4₁` Complex-Volume Binding Assembly (`DeltaLambdaBindingAssemblyReal`)

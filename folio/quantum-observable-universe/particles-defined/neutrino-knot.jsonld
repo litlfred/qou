@@ -15,7 +15,7 @@
   "title": "Neutrino",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-torus-knot-generators",
-    "papers/quantum-observable-universe/blocks/sec-knot-notation-convention",
+    "papers/quantum-observable-universe/blocks/sec-particle-knot-notation",
     "papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger",
     "papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges",
     "papers/quantum-observable-universe/blocks/conj-helicity-conservation",

@@ -2,19 +2,21 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:ckm-hodge-dual-coupling",
-  tracking: ["qou-jyhx"],
-  title: "Hodge-dual coupling: the up/down flip on Bring's cohomology is orientation-odd",
+  tracking: ["qou-jyhx", "qou-cfkj", "qou-89sw"],
+  title: "Hodge-dual coupling: the up/down flip carries the vacuum algebra onto its orientation reversal",
   lean: {
-    ref: "qou:QOU.StandardModel.CkmCyclicSelectionRuleTexture.OrientationOddFlipPremise",
+    ref: "qou:QOU.StandardModel.CkmCyclicSelectionRuleTexture.VacuumMirrorCouplingPremise",
   },
   uses: [
     "thm:complex-skew-cayley-full-ckm-jarlskog",
     "prop:strand-charges-are-holomorphic-differentials",
     "prop:bring-harmonic-types",
     "prop:hypercharge-sign-is-bring-orientation",
+    "prop:transcription-fibre-rank-two",
   ],
   cites: [
     "farkas-kra1992",
+    "braden-disney-hogg-2022",
     "chen-fallbacher-mahanthappa-ratz-trautner2014",
     "fritzsch-xing2000",
     "grimus-joshipura-lavoura-tanimoto2004",
@@ -30,6 +32,16 @@ export default conjecture({
     "hodge",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-19",
+      body: "Bridge 2 restated on owner card 2026-12-19 01:38Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMCsFnnbtg5QoqNepd5Zjk8A), verbatim option \"Lean PR + restate bridge 2\": the interpretation step is now that the transcribed cup is Bring's intersection form with the sigma-even line weighted by s = q^-1 (2 E_s = E_1 P_s, P_s = (1+s) + (s-1) sigma). Lean `QOU/StandardModel/CkmVacuumMirrorDeck.lean`: `deformed_cup_not_congruent_to_intersection` ((1-s)^2 (det X)^2 = 0, so the intersection form is the cup only at q = 1), `hodgeJ_preserves_intersection`, `reflection_reverses_intersection`, `two_vacuumE_eq_cup_weight`, `hodgeJ_conj_weight`; mirror = deck: `transpose_vacuumE_eq` (E_s^T = -s E_{s^-1}), `mirror_iff_deck`, `hodgeJ_pulls_to_deck`, `vacuumMirrorCoupling_is_deck`, `deck_blind_to_orientation`. Axioms within propext, Classical.choice, Quot.sound. Old wording retired to fsh-guts retired-blocks/appendix-standard-model/ckm-hodge-dual-coupling-vacuum-ring-2026-12-19 (c63ee7fd21). Bean qou-89sw.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body: "Restated on owner card 2026-12-18 20:56:57Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMPNPUr9rhiJxgipmn4ugEPF), verbatim option \"Restate over the vacuum ring\": the premise is that the down-to-up coupling is a holomorphic map of the rank-two fibre tau(V) carrying the vacuum algebra Vac(V) (owner naming ruling 2026-12-18 19:15Z) onto its orientation reversal, X^T E_s X = mu E_s^T, for q != ±1. Lean: zero-instance class `VacuumMirrorCouplingPremise`; `vacuumMirrorCoupling_gives_orientationOddFlip` (implies the 19:52Z premise `OrientationOddFlipPremise`, via `holomorphic_vacuum_morphism_dichotomy`), converse `orientationOddFlip_gives_vacuumMirrorCoupling`, `vacuum_mirror_coupling_gives_phase_shape`, witness `vacuumMirrorCouplingPremise_consistent_int`. The real structure sigma is an explicit field; identifying tau(V) with the H^1 multiplicity plane is a stated interpretation step (bridge 2, bean qou-89sw); the map from Bring isometries to maps of tau(V) is bridge 1 (bean qou-cfkj). Old wording retired to fsh-guts retired-blocks/appendix-standard-model/ckm-hodge-dual-coupling-orientation-odd-2026-12-18 (2c0010fa45). Same day: kappa = sign(J_CKM)*sign(Y) is C-invariant; value open (it depends on the coupling magnitudes; correction from siblings S4/S7, PR #15493, ledger fix PR #15627).",
+    },
     {
       kind: "status",
       date: "2026-12-18",

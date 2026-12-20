@@ -9,6 +9,8 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.LinearCombination
 import QOU.PreTranscription.T2BraidedPreFibre
+import Mathlib.Algebra.Category.ModuleCat.Basic
+import MathlibExt.CategoryTheory.OddDirac
 
 /-!
 # The square of a Dolbeault–Dirac operator is block-diagonal
@@ -159,3 +161,45 @@ export QOU.PreTranscription.T2BraidedPreFibre
    scaled_biprodOddDirac_sq_degree_zero)
 
 end QOU.Lichnerowicz.DolbeaultDirac
+
+/-! ### The Dolbeault operator is the odd Dirac operator (owner card 2026-12-19, `docs/audits/2026-12-19-dirac-operator-usage-audit.md` §6 D2) -/
+
+section DiracBridge
+open CategoryTheory CategoryTheory.Limits
+
+namespace QOU.DiracBridges
+
+section Dolbeault
+universe v
+variable {R : Type v} [CommRing R] {V₀ V₁ : Type v} [AddCommGroup V₀] [Module R V₀]
+  [AddCommGroup V₁] [Module R V₁]
+
+/-- The product `V₀ × V₁` as a biproduct presentation in `ModuleCat R`. -/
+def prodBicone : BinaryBicone (ModuleCat.of R V₀) (ModuleCat.of R V₁) where
+  pt := ModuleCat.of R (V₀ × V₁)
+  fst := ModuleCat.ofHom (LinearMap.fst R V₀ V₁)
+  snd := ModuleCat.ofHom (LinearMap.snd R V₀ V₁)
+  inl := ModuleCat.ofHom (LinearMap.inl R V₀ V₁)
+  inr := ModuleCat.ofHom (LinearMap.inr R V₀ V₁)
+  inl_fst := by ext; rfl
+  inl_snd := by ext; rfl
+  inr_fst := by ext; rfl
+  inr_snd := by ext; rfl
+
+/-- **The Dolbeault–Dirac copy is an odd Dirac operator.** -/
+theorem DolbeaultDirac.oddDirac_prodBicone (A : V₀ →ₗ[R] V₁) (A' : V₁ →ₗ[R] V₀) :
+    (MathlibExt.OddDirac.oddDirac prodBicone (ModuleCat.ofHom A) (ModuleCat.ofHom A')).hom =
+      QOU.Lichnerowicz.DolbeaultDirac.dirac A A' := by
+  ext v; simp [MathlibExt.OddDirac.oddDirac, prodBicone]
+
+/-- The odd Dirac grading on the product bicone is `id × (−id)`. -/
+theorem grading_prodBicone :
+    (MathlibExt.OddDirac.grading (prodBicone (R := R) (V₀ := V₀) (V₁ := V₁))).hom =
+      LinearMap.prodMap LinearMap.id (-LinearMap.id) := by
+  ext v; simp [MathlibExt.OddDirac.grading, prodBicone]
+
+end Dolbeault
+
+end QOU.DiracBridges
+
+end DiracBridge

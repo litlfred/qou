@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavity
+import QOU.Transcendental.BraidKnotOctonion.RivinConcavity.StrictConcaveOnTetVolLine
 import ToricConicOpt.L6a4AngleStructure
 import ToricConicOpt.ConcaveOnSum
 import Mathlib.Analysis.Convex.Deriv
@@ -42,6 +43,8 @@ Archimedean (ℝ).
 
 -- Ref: [rivin1994] https://doi.org/10.2307/2118572 (volume maximisation on the
 --      angle-structure polytope)
+
+Archimedean step: T3 segment_subset
 -/
 
 namespace QOU.Knot.L6a4VolumeMaximum
@@ -67,15 +70,6 @@ noncomputable def lineTerm (p x : Pt) (t : Fin 8) (s : ℝ) : ℝ :=
 
 /-- The volume along the segment. -/
 noncomputable def line (p x : Pt) (s : ℝ) : ℝ := ∑ t, lineTerm p x t s
-
-theorem line_zero (p x : Pt) : line p x 0 = vol p := by
-  simp [line, lineTerm, tetVolLine, vol, tetTerm]
-
-/-- The segment ends at `x`. Bridge (definitional): `line`/`vol` are
-`QOU.Core.L6a4SegmentLine.segLine Lob π`/`segVol Lob π` by unfolding, so this is the Core
-`ring` identity `segLine_one`, which holds for any function in place of `Lob`. -/
-theorem line_one (p x : Pt) : line p x 1 = vol x :=
-  QOU.Core.L6a4SegmentLine.segLine_one BlochWignerLobachevsky.Lob π p x
 
 /-- Per-tetrahedron sums, for any feasible point. -/
 theorem tet_sum {x : Pt} (h : GA x) (t : Fin 8) :
@@ -116,121 +110,5 @@ theorem segment_subset {p x : Pt} (hp : Positive p) (hx : Positive x) (t : Fin 8
         = π * x (3 * t.val + k) := by ring
     rw [this]; exact mul_pos pi_pos (hx _ (by omega))
   exact ⟨by simpa using key 0 (by norm_num), key 1 (by norm_num), key 2 (by norm_num)⟩
-
-theorem lineTerm_sum {p : Pt} (hp : GA p) (t : Fin 8) :
-    π * p (3 * t.val) + π * p (3 * t.val + 1) + π * p (3 * t.val + 2) = π := by
-  have := tet_sum hp t; linear_combination π * this
-
-theorem lineTerm_tan {p x : Pt} (hp : GA p) (hx : GA x) (t : Fin 8) :
-    π * (x (3 * t.val) - p (3 * t.val)) + π * (x (3 * t.val + 1) - p (3 * t.val + 1))
-      + π * (x (3 * t.val + 2) - p (3 * t.val + 2)) = 0 := by
-  have h1 := tet_sum hx t; have h2 := tet_sum hp t
-  linear_combination π * h1 - π * h2
-
-/-- Each tetrahedron's piece is concave on the segment. -/
-theorem lineTerm_concaveOn {p x : Pt} (hp : GA p) (hx : GA x) (hp' : Positive p)
-    (hx' : Positive x) (t : Fin 8) : ConcaveOn ℝ (Icc 0 1) (lineTerm p x t) := by
-  by_cases h : π * (x (3 * t.val) - p (3 * t.val)) = 0
-      ∧ π * (x (3 * t.val + 1) - p (3 * t.val + 1)) = 0
-  · have htan := lineTerm_tan hp hx t
-    have hw : π * (x (3 * t.val + 2) - p (3 * t.val + 2)) = 0 := by linarith [h.1, h.2]
-    have hc : lineTerm p x t = fun _ => lineTerm p x t 0 := by
-      funext s
-      simp only [lineTerm, tetVolLine, h.1, h.2, hw, mul_zero]
-    rw [hc]; exact concaveOn_const _ (convex_Icc 0 1)
-  · exact ((strictConcaveOn_tetVolLine (lineTerm_sum hp t) (lineTerm_tan hp hx t) h).subset
-      (segment_subset hp' hx' t) (convex_Icc 0 1)).concaveOn
-
-/-- Derivative of the segment volume at `s = 0`. -/
-theorem hasDerivAt_line {p x : Pt} (hp : GA p) (hx : GA x) (hp' : Positive p)
-    (hx' : Positive x) :
-    HasDerivAt (line p x) (∑ t : Fin 8,
-      (-Real.log (2 * Real.sin (π * p (3 * t.val))) * (π * (x (3 * t.val) - p (3 * t.val)))
-      + -Real.log (2 * Real.sin (π * p (3 * t.val + 1)))
-          * (π * (x (3 * t.val + 1) - p (3 * t.val + 1)))
-      + -Real.log (2 * Real.sin (π * p (3 * t.val + 2)))
-          * (π * (x (3 * t.val + 2) - p (3 * t.val + 2))))) 0 := by
-  have : line p x = ∑ t : Fin 8, lineTerm p x t := by
-    funext s; simp [line]
-  rw [this]
-  refine HasDerivAt.sum fun t _ => ?_
-  have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
-  have := hasDerivAt_tetVolLine (lineTerm_sum hp t) (lineTerm_tan hp hx t)
-    (segment_subset hp' hx' t h0)
-  simpa [lineTerm] using this
-
-theorem log_two_sin_quarter : Real.log (2 * Real.sin (π * (1 / 4))) = Real.log 2 / 2 := by
-  rw [show π * (1 / 4) = π / 4 by ring, Real.sin_pi_div_four,
-    show 2 * (√2 / 2) = √2 by ring, Real.log_sqrt (by norm_num)]
-
-theorem log_two_sin_half : Real.log (2 * Real.sin (π * (1 / 2))) = Real.log 2 := by
-  rw [show π * (1 / 2) = π / 2 by ring, Real.sin_pi_div_two, mul_one]
-
-/-- **First-order condition.** At the octahedron point the derivative along every
-feasible direction vanishes — a linear combination of the gluing equations. -/
-theorem deriv_line_zero {x : Pt} (hx : GA x) (hx' : Positive x) :
-    HasDerivAt (line regularOctahedron x) 0 0 := by
-  have hp := GA_regularOctahedron
-  have hp' : Positive regularOctahedron := by
-    intro i _; unfold regularOctahedron; split_ifs <;> norm_num
-  have h := hasDerivAt_line hp hx hp' hx'
-  convert h using 1
-  simp only [Fin.sum_univ_eight, Fin.val_zero, Fin.val_one, Fin.val_two]
-  norm_num [regularOctahedron, log_two_sin_quarter, log_two_sin_half]
-  linear_combination
-    (π * Real.log 2 / 2) * (hx.tet0 + hx.tet1 + hx.tet2 + hx.tet3 + hx.tet4 + hx.tet5
-      + hx.tet6 + hx.tet7) + (π * Real.log 2 / 4) * (hx.edge1 + hx.edge2 + hx.edge5 + hx.edge6)
-
-/-- **Existence: the octahedron point maximises the L6a4 volume** on the open
-polytope. -/
-theorem vol_le_regularOctahedron {x : Pt} (hx : GA x) (hx' : Positive x) :
-    vol x ≤ vol regularOctahedron := by
-  have hp := GA_regularOctahedron
-  have hp' : Positive regularOctahedron := by
-    intro i _; unfold regularOctahedron; split_ifs <;> norm_num
-  have hcon : ConcaveOn ℝ (Icc 0 1) (line regularOctahedron x) := by
-    have := QOU.MathlibExt.ConcaveOn.sum Finset.univ (convex_Icc (0:ℝ) 1)
-      (fun t _ => lineTerm_concaveOn hp hx hp' hx' t)
-    simpa [line] using this
-  have hd := deriv_line_zero hx hx'
-  have hsl := hcon.slope_le_deriv ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩ zero_lt_one
-    hd.differentiableAt
-  rw [hd.deriv, slope_def_field] at hsl
-  rw [← line_one regularOctahedron x, ← line_zero regularOctahedron x]
-  linarith [hsl]
-
-/-- **Uniqueness: any feasible point that moves some tetrahedron has strictly smaller
-volume.** "Moves tetrahedron `t`" is stated on its first two angles; the third is
-then forced by the tetrahedron sum. -/
-theorem vol_lt_regularOctahedron {x : Pt} (hx : GA x) (hx' : Positive x) (t : Fin 8)
-    (ht : x (3 * t.val) ≠ regularOctahedron (3 * t.val)
-      ∨ x (3 * t.val + 1) ≠ regularOctahedron (3 * t.val + 1)) :
-    vol x < vol regularOctahedron := by
-  have hp := GA_regularOctahedron
-  have hp' : Positive regularOctahedron := by
-    intro i _; unfold regularOctahedron; split_ifs <;> norm_num
-  have hne : ¬(π * (x (3 * t.val) - regularOctahedron (3 * t.val)) = 0
-      ∧ π * (x (3 * t.val + 1) - regularOctahedron (3 * t.val + 1)) = 0) := by
-    rintro ⟨h1, h2⟩
-    rcases mul_eq_zero.1 h1 with h | h
-    · exact pi_ne_zero h
-    rcases mul_eq_zero.1 h2 with h' | h'
-    · exact pi_ne_zero h'
-    rcases ht with ht | ht
-    · exact ht (sub_eq_zero.1 h)
-    · exact ht (sub_eq_zero.1 h')
-  have hstrict : StrictConcaveOn ℝ (Icc 0 1) (line regularOctahedron x) := by
-    have := QOU.MathlibExt.StrictConcaveOn.sum_of_mem (Finset.mem_univ t)
-      (convex_Icc (0:ℝ) 1)
-      ((strictConcaveOn_tetVolLine (lineTerm_sum hp t) (lineTerm_tan hp hx t) hne).subset
-        (segment_subset hp' hx' t) (convex_Icc 0 1))
-      (fun i _ _ => lineTerm_concaveOn hp hx hp' hx' i)
-    simpa [line, lineTerm] using this
-  have hd := deriv_line_zero hx hx'
-  have hsl := hstrict.slope_lt_deriv ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩ zero_lt_one
-    hd.differentiableAt
-  rw [hd.deriv, slope_def_field] at hsl
-  rw [← line_one regularOctahedron x, ← line_zero regularOctahedron x]
-  linarith [hsl]
 
 end QOU.Knot.L6a4VolumeMaximum
