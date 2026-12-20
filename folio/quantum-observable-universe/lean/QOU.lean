@@ -4601,6 +4601,10 @@ import QOU.Transcendental.Observations.CasimirEpsilonVacuumReal
 import QOU.Transcendental.Observations.ConjecturesReal
 import QOU.Transcendental.Observations.ConnectorStokesJacobianReal
 import QOU.Transcendental.Observations.ConnectorVol41ChainReal
+import QOU.Transcendental.Observations.ConnectorVol41ChainReal.SixLobPiDivThree
+import QOU.Transcendental.Observations.ConnectorVol41ChainReal.M004RegIsMax
+import QOU.Transcendental.Observations.ConnectorVol41ChainReal.M004MaxValue
+import QOU.Transcendental.Observations.ConnectorVol41ChainReal.M004MaxEqVOL41
 import QOU.Transcendental.Observations.CrossingDiscriminantThetaFree
 import QOU.Transcendental.Observations.DeBroglieBoostedReebPhase
 import QOU.Transcendental.Observations.DiophantineBirthdayReal
