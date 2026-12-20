@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.HadamardFactorization
+import QOU.Transcendental.MathlibExt.HadamardFactorization.HadamardFactorization
 import QOU.Transcendental.QCalculus.HadamardApplicability
 
 /-!

@@ -158,8 +158,8 @@ try:
     set_compute_dps(60)
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "..",
                                     "tools", "qou-substrate", "python"))
-    from qou_substrate.constants import Q_50_DIGIT_STR
-    q0 = mp.mpf(Q_50_DIGIT_STR)
+    from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP
+    q0 = Q_MP
     ev = lambda expr: mp.nstr(mp.mpf(str(sp.N(expr.subs(q, sp.Float(Q_50_DIGIT_STR, 60)), 55))), 20)
     pin = {"q0": Q_50_DIGIT_STR, "J_e": ev(J_e), "J_e_over_q(q-1)": ev(ratio_e),
            "epsIso(V3)": ev(res["V3"]["epsIso"]), "C-b(V3)": ev(res["V3"]["C-b"]),
