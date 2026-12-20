@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chang-mohapatra-parida1984",
+  "type": "article-journal",
+  "title": "Decoupling parity and SU(2)_R breaking scales: a new approach to left-right symmetric models",
+  "author": [
+    {
+      "family": "Chang",
+      "given": "D."
+    },
+    {
+      "family": "Mohapatra",
+      "given": "R. N."
+    },
+    {
+      "family": "Parida",
+      "given": "M. K."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        1984
+      ]
+    ]
+  },
+  "volume": "52",
+  "page": "1072",
+  "DOI": "10.1103/PhysRevLett.52.1072",
+  "URL": "https://doi.org/10.1103/PhysRevLett.52.1072",
+  "note": "Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}

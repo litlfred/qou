@@ -226,6 +226,7 @@ export default chapter({
         "chi-per-irrep-cyclotomic-closed-forms-table1-data",
         "per-block-hopf-jones-absorption-pattern",
         "conj-qbeta-c-k-closed-forms",
+        "def-qbeta-d-frame-ck-ladder",
       ],
     }),
     section({

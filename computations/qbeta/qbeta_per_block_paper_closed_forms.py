@@ -207,7 +207,10 @@ def main() -> None:
         tolerance=1e-7,
         source="Σ y_λ · χ_λ(β_n - β_p) = τ_M(β_n - β_p) at q_0",
     )
-    w.save()
+    import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
+    _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",
+                 "q0Value": _qp.Q_50_DIGIT_STR, "q0AnchorReason": "reads q through q_parameter"}
+    w.save(_Q0_STAMP)
 
 
 if __name__ == "__main__":
