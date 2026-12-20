@@ -19,5 +19,10 @@
     "O3_spearman_X_parent_vs_w": "0.179652",
     "O3_holds": false,
     "verdict": "no overlap"
-  }
+  },
+  "engine": "python",
+  "computedAt": "2026-12-20T12:25:25.247972+00:00",
+  "scriptFile": "alpha_q_dn2m_overlap_probe.py",
+  "scriptHash": "a36c2aa9bef4",
+  "commitSha": "01311edecf5b5d3ff732265dbf30d05a81720726"
 }

@@ -180,5 +180,10 @@
     ],
     "A3_holds": false,
     "corpus_object_explains_sign_falsified": true
-  }
+  },
+  "engine": "python",
+  "computedAt": "2026-12-20T12:25:24.288656+00:00",
+  "scriptFile": "alpha_q_casimir_drivers_probe.py",
+  "scriptHash": "ac1bedd5f7b6",
+  "commitSha": "01311edecf5b5d3ff732265dbf30d05a81720726"
 }

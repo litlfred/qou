@@ -44,10 +44,33 @@ def spearman(a, b):
     num = sum((x - ma) * (y - mb) for x, y in zip(ra, rb)); da = sum((x - ma) ** 2 for x in ra); db = sum((y - mb) ** 2 for y in rb)
     # return rho^2 sign-carrying as exact rational rho^2 and sign; rho = sign*sqrt(rho2)
     return num, da * db
+class ExactRho:
+    """Spearman rho = num / sqrt(den), kept exact: rho^2 = num^2/den is rational.
+
+    Comparisons use rho^2 exactly; the decimal is the exact truncation of rho to
+    30 places (integer square root), so no working precision is set.
+    """
+    def __init__(self, num, den):
+        self.num, self.den = num, den
+    def __abs__(self):
+        return AbsRho(self.num * self.num / self.den)
+    def __str__(self):
+        from math import isqrt
+        r2 = self.num * self.num / self.den
+        k = 30
+        t = isqrt(r2.numerator * 10 ** (2 * k) // r2.denominator)  # floor(|rho| * 10^k)
+        s = f"{t // 10**k}.{t % 10**k:0{k}d}"
+        return ("-" if self.num < 0 else "") + s
+    def __float__(self):
+        return float(str(self))
+class AbsRho:
+    def __init__(self, r2):
+        self.r2 = r2
+    def __gt__(self, x):
+        x = F(str(x)); return x < 0 or self.r2 > x * x
 def rho(a, b):
-    import mpmath as mp
-    mp.mp.dps = 30; num, den = spearman(a, b)
-    return mp.mpf(num.numerator) / num.denominator / mp.sqrt(mp.mpf(den.numerator) / den.denominator)
+    num, den = spearman(a, b)
+    return ExactRho(num, den)
 
 w = json.load(open(os.path.join(ROOT, "computations/mass-table-comprehensive.witness.json")), parse_float=str)
 rows = {(r["A"], r["Z"]): r for r in w["data"]["rows"] if r.get("B_pred_MeV") is not None}
@@ -85,7 +108,9 @@ for (A, Z) in ak:
     T.append(dict(A=A, Z=Z, s0=s0, d=d, e0=e0, e3=e3, w=e3 - e0, qe=qe, near=nm, small=small))
 # --- Amendment 3: overlap with the DeltaN=2 per-nuclide minimum (X fixed in the preregistration, commit 7a3b89c) ---
 import subprocess
-dn = json.loads(subprocess.check_output(["git", "show", "origin/claude/dn2m-deformed-oscillator-2026-12-11:computations/nuclear/dn2m-stage3prime-full-range-certified.witness.json"], cwd=os.path.join(HERE, "..", "..", "..")))["data"]["per_nuclide_minimum"]
+# The stage-3prime witness was retired to fsh-guts on 2026-12-19 (owner card, PR 13543);
+# it is read from the Recycle Bin branch (git fetch origin cat/cat-harness/fsh-guts).
+dn = json.loads(subprocess.check_output(["git", "show", "origin/cat/cat-harness/fsh-guts:fsh-guts/retired-probes/dn2m-deformed-oscillator/dn2m-stage3prime-full-range-certified.witness.json"], cwd=os.path.join(HERE, "..", "..", "..")))["data"]["per_nuclide_minimum"]
 def fr(s): return F(str(s))
 X = {(int(r["A"]), int(r["Z"])): abs(fr(r["de_p_star_hw"]) - fr(r["de_p_sph_hw"])) + abs(fr(r["de_n_star_hw"]) - fr(r["de_n_sph_hw"])) for r in dn}
 xs = sorted(v for (A, Z), v in X.items() if A >= 150)
