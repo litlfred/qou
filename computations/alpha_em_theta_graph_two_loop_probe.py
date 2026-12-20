@@ -38,6 +38,14 @@ auditOnly; nothing wired; scope-(a).
 """
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys
 import time
 from pathlib import Path
@@ -54,7 +62,7 @@ from q_parameter import Q_50_DIGIT_STR, q_muon_at  # noqa: E402
 from witness_base import q0_comparison  # noqa: E402
 
 q = sp.Symbol("q", positive=True)
-CODATA_INV_ALPHA = "137.035999084"
+CODATA_INV_ALPHA = mp.nstr(_ALPHA_EM_INV, 12)  # "137.035999084", CODATA 2018 Cs recoil
 SIGMA_PPB = 0.15
 Q_PROTON = Q_50_DIGIT_STR   # proton pin BY NAME (bean qou-4bef, 2026-09-03)
 
@@ -146,10 +154,10 @@ def main() -> int:
         Ta = qa * qba(9) * qba(10) + mp.mpf(8) / (12 * mp.pi)
         L1a = qba(2) / (8 * mp.pi)
         L2a = qba(3) / (8 * mp.pi) ** 2
-        # 1 = T·α + L1·α² − L2·α³  ⇒  −L2 α³ + L1 α² + T α − 1 = 0
-        roots = mp.polyroots([-L2a, L1a, Ta, -1])
-        aa = min([mp.re(r) for r in roots if abs(mp.im(r)) < mp.mpf("1e-30") and mp.re(r) > 0],
-                 key=lambda r: abs(r - mp.mpf("0.0073")))
+        # 1 = T·α + L1·α² − L2·α³ = T·α + α·L1·(1 − (L2/L1)·α)
+        from exact_algebraic import schwinger_branch
+        aa = schwinger_branch(Ta, L1a, L2a / L1a)
+        assert abs(((-L2a * aa + L1a) * aa + Ta) * aa - mp.mpf(1)) < mp.mpf("1e-60")
         res_ppb = (1 / aa - inva_c) / inva_c * mp.mpf(10) ** 9   # mpf, never float64
         lad[aname] = res_ppb
         print(f"    {aname:7s}: 1/α = {mp.nstr(1/aa, 15)}   residual = {mp.nstr(res_ppb, 5)} ppb "

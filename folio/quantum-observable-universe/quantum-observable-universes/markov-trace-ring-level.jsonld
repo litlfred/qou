@@ -12,8 +12,9 @@
   ],
   "label": "thm:markov-trace-ring-level",
   "kind": "theorem",
-  "title": "The Markov trace on the Hecke tower over a commutative ring",
+  "title": "The Markov trace on the Hecke tower over an aether algebra",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/def-braid-group"
   ],
   "proofs": [

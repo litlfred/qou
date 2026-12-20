@@ -33,13 +33,14 @@ from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import _path_bridge as _bridge  # noqa: F401,E402
-import json, os, sys
+import os, sys
 
 sys.path.insert(0, os.path.join(os.getcwd(), "tools", "qou-substrate", "python"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sympy as sp
 import mpmath as mp
 from qou_substrate import constants as C
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 # Shared, cached Young-diagram / symmetric quantum-dimension machinery (bean z3a2; PR #2952).
 # Replaces the formerly inline qint_sym/qfact/partitions/hooks/dim_q/S — same symbolic results,
@@ -237,9 +238,7 @@ from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy")
 witness["scriptFile"] = os.path.basename(__file__)
 out = os.path.join(os.path.dirname(__file__), "lever1-qinvolution-kernel-test.witness.json")
-with open(out, "w", encoding="utf-8") as f:
-    json.dump(witness, f, indent=2)
-    f.write("\n")
+atomic_write_json(out, witness, indent=2, ensure_ascii=True)
 
 print(f"q=1 limit = involution numbers? {q1_ok}")
 for m in range(0, MMAX + 1):

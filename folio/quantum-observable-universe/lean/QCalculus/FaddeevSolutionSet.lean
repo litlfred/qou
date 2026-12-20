@@ -75,51 +75,52 @@ theorem faddeevPhi_mul_periodic (hΦ : FaddeevPhi b Φ) (E : ℂ → ℂ)
     rw [hΦ.shift_binv z hz, hE]
     ring
 
-open scoped Classical in
 /-- The indicator of the period lattice `ℤ·ib + ℤ·(i/b)`: doubly periodic by
 construction, and visibly not continuous anywhere near the lattice. -/
-noncomputable def latticeIndicator (b : ℂ) (z : ℂ) : ℂ :=
+noncomputable def latticeIndicator (b : ℂ)
+    [∀ w : ℂ, Decidable (∃ m n : ℤ, w = (m : ℂ) * (I * b) + (n : ℂ) * (I / b))] (z : ℂ) : ℂ :=
   if ∃ m n : ℤ, z = (m : ℂ) * (I * b) + (n : ℂ) * (I / b) then 1 else 0
 
-open scoped Classical in
-theorem latticeIndicator_periodic_b (b z : ℂ) :
+theorem latticeIndicator_periodic_b (b : ℂ)
+    [∀ w : ℂ, Decidable (∃ m n : ℤ, w = (m : ℂ) * (I * b) + (n : ℂ) * (I / b))] (z : ℂ) :
     latticeIndicator b (z + I * b) = latticeIndicator b z := by
+  have hiff : (∃ m n : ℤ, z + I * b = (m : ℂ) * (I * b) + (n : ℂ) * (I / b)) ↔
+      (∃ m n : ℤ, z = (m : ℂ) * (I * b) + (n : ℂ) * (I / b)) :=
+    ⟨fun ⟨m, n, hmn⟩ => ⟨m - 1, n, by push_cast; linear_combination hmn⟩,
+     fun ⟨m, n, hmn⟩ => ⟨m + 1, n, by push_cast; linear_combination hmn⟩⟩
   unfold latticeIndicator
-  congr 1
-  apply propext
-  constructor
-  · rintro ⟨m, n, hmn⟩
-    exact ⟨m - 1, n, by push_cast; linear_combination hmn⟩
-  · rintro ⟨m, n, hmn⟩
-    exact ⟨m + 1, n, by push_cast; linear_combination hmn⟩
+  by_cases h : ∃ m n : ℤ, z = (m : ℂ) * (I * b) + (n : ℂ) * (I / b)
+  · rw [if_pos (hiff.mpr h), if_pos h]
+  · rw [if_neg (fun h' => h (hiff.mp h')), if_neg h]
 
-open scoped Classical in
-theorem latticeIndicator_periodic_binv (b z : ℂ) :
+theorem latticeIndicator_periodic_binv (b : ℂ)
+    [∀ w : ℂ, Decidable (∃ m n : ℤ, w = (m : ℂ) * (I * b) + (n : ℂ) * (I / b))] (z : ℂ) :
     latticeIndicator b (z + I / b) = latticeIndicator b z := by
+  have hiff : (∃ m n : ℤ, z + I / b = (m : ℂ) * (I * b) + (n : ℂ) * (I / b)) ↔
+      (∃ m n : ℤ, z = (m : ℂ) * (I * b) + (n : ℂ) * (I / b)) :=
+    ⟨fun ⟨m, n, hmn⟩ => ⟨m, n - 1, by push_cast; linear_combination hmn⟩,
+     fun ⟨m, n, hmn⟩ => ⟨m, n + 1, by push_cast; linear_combination hmn⟩⟩
   unfold latticeIndicator
-  congr 1
-  apply propext
-  constructor
-  · rintro ⟨m, n, hmn⟩
-    exact ⟨m, n - 1, by push_cast; linear_combination hmn⟩
-  · rintro ⟨m, n, hmn⟩
-    exact ⟨m, n + 1, by push_cast; linear_combination hmn⟩
+  by_cases h : ∃ m n : ℤ, z = (m : ℂ) * (I * b) + (n : ℂ) * (I / b)
+  · rw [if_pos (hiff.mpr h), if_pos h]
+  · rw [if_neg (fun h' => h (hiff.mp h')), if_neg h]
 
-open scoped Classical in
 /-- It is `1` on the lattice — in particular at `0`, so it is not the zero
 function, and together with any off-lattice point it is non-constant. -/
-theorem latticeIndicator_zero (b : ℂ) : latticeIndicator b 0 = 1 := by
+theorem latticeIndicator_zero (b : ℂ)
+    [∀ w : ℂ, Decidable (∃ m n : ℤ, w = (m : ℂ) * (I * b) + (n : ℂ) * (I / b))] :
+    latticeIndicator b 0 = 1 := by
   unfold latticeIndicator
   rw [if_pos]
   exact ⟨0, 0, by simp⟩
 
-open scoped Classical in
 /-- **The witness.** Multiplying any `FaddeevPhi b` solution by the lattice
 indicator gives another `FaddeevPhi b` solution. Since the indicator takes only
 the values `0` and `1`, the two solutions do NOT have a differentiable ratio
 wherever the indicator is discontinuous — so `hratio` (bean qou-cons) is not
 derivable from the class. -/
-theorem faddeevPhi_mul_latticeIndicator (hΦ : FaddeevPhi b Φ) :
+theorem faddeevPhi_mul_latticeIndicator (hΦ : FaddeevPhi b Φ)
+    [∀ w : ℂ, Decidable (∃ m n : ℤ, w = (m : ℂ) * (I * b) + (n : ℂ) * (I / b))] :
     FaddeevPhi b (fun z => Φ z * latticeIndicator b z) :=
   faddeevPhi_mul_periodic hΦ _ (latticeIndicator_periodic_b b)
     (latticeIndicator_periodic_binv b)

@@ -1,12 +1,12 @@
 The Bethe–Weizsäcker semi-empirical mass formula (SEMF) requires five fitted coefficients. The Wedderburn formula ([three-invariant atomic mass](#rem:wedderburn-functional-atomic-reading)) derives binding from the Hecke algebra trace with zero fitted parameters. The SEMF is not the only external benchmark: modern nuclear theory is organised as a sequence of effective field theories (chiral, pionless, halo/cluster), each an expansion around a different low-energy limit of QCD with its own range of validity in energy and in nucleon number \cite{hammer2019}.
 
-## Term dictionary
+**Term dictionary**
 
 See [Table 1](#tbl:feynman-qou-comparison-table1-data).
 
 The table pairs each SEMF term with a channel of the Wedderburn formula term by term. The Coulomb row is such a pairing, not a derivation: the determinant channel $\Phi_2$ is not shown to be a Coulomb pair term, and on two nucleon blocks no braid insertion or invariant pair coupling gives one at $n = 6$ (see [the Coulomb-charge definition](#def:coulomb-charge)).
 
-## Comparison
+**Comparison**
 
 See [Table 2](#tbl:feynman-qou-comparison-table2-data).
 
@@ -14,7 +14,7 @@ The $\mathfrak{m}_{\mathrm{QOU}}$ column in Table 2 records the evaluation at th
 
 Across $Z = 1\text{--}20$, the five-parameter SEMF achieves a mean error of $0.023\%$ using eight inputs and five fitted coefficients, while the Wedderburn formula at $z = q^3/(q^2+1)$ achieves $0.183\%$ (about $7.9\times$ the SEMF mean error) using two inputs ($q_0$, $m_e$) and zero fitted parameters.
 
-## Sources of discrepancy
+**Sources of discrepancy**
 
 The error in the Wedderburn formula tracks the nuclear shell model:
 
@@ -24,6 +24,6 @@ The error in the Wedderburn formula tracks the nuclear shell model:
 
 The near-zero volume at generator $k$ encodes nuclear saturation.
 
-## Improving: the pion channel
+**Improving: the pion channel**
 
 Including the hook channel supplies missing shell structure.

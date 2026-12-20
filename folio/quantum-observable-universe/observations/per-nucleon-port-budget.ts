@@ -11,6 +11,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.Nuclear.NuclearBindingConjectures.PerNucleonPortBudget" },
   tags: ["binding", "port-cap", "colour-ports"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"(owner card 2026-12-04, \"Add it as a Conditional row\")\"" },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): prop:ckm-web-port-cap-and-mode-sum" },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`PerNucleonPortBudget.budget`) | (`min_rule_maximal`) | Lean: class `PerNucleonPortBudget` and theorems `PerNucleonPortBudget.budget`, `min_rule_budget`, `min_rule_maximal` in [`NuclearBindingConjectures.lean`](../lean/QOU/Nuclear/NuclearBindingConjectures.lean)." },
     {

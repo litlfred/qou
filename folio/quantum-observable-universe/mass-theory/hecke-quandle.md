@@ -1,7 +1,7 @@
 A quandle encodes the three Reidemeister moves algebraically via idempotency, right-invertibility, and self-distributivity. The Hecke algebra's quadratic relation $\sigma_i^2 = h \sigma_i + 1$ defines the natural Hecke quandle $Q_H(q)$:
 
 $$
-  a \triangleright_H b
+  a \triangleleft b
   \;:=\;
   h \cdot b + \sigma_i^{-1} a \sigma_i.
 $$

@@ -364,6 +364,7 @@ def _selftest() -> int:
         "q0Anchor": "independent",
         "q0AnchorReason": "derives q from Vol(4_1) and m_mu/m_e; reads no pin",
         "assertions": [{"name": "substrate q", "computed": float(_SELFTEST_STALE),
+                        # reference-literal-intentional: _selftest() fixture mirroring knot-volumes.py's independent derived-output 5-sig-fig range check.
                         "expected": 1.10997, "tolerance": 1e-3}],
     }
 

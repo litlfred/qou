@@ -124,7 +124,8 @@ tau = peval(T([(0, False), (1, False), (0, False)], 3), q0) / (q0 + 1 / q0) ** 3
 check("K0b T/[2]^n is the convention-D trace", abs(tau - q0**3 * (q0**4 + 1) / (q0**2 + 1) ** 2) < eps)
 
 U_e = 3 - pdlog(int4, q0)          # = -q d ln([4]/q^3)
-ME = mp.mpf("0.51099895069")       # MeV, comparison only (CAL-1 unit)
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+ME = +_CODATA_M_E       # MeV, comparison only (CAL-1 unit)
 hbar = 1 - 1 / q0
 E0 = ME / (q0 * (q0 - 1) * (1 - hbar ** 2))   # tower E0, as in the binding-ceiling probes
 

@@ -17,7 +17,7 @@ namespace QOU.Transcendental.MassTheory.QWalkHeatKernel
 theorem flatKernel_hasSum_genFun (t z : ℝ) (hz : z ≠ 0) :
     HasSum (fun n : ℤ => flatKernel t n * z ^ n) (Real.exp (t * (z + z⁻¹ - 2))) := by
   have h := qWalkKernel_hasSum_genFun 1 t z one_ne_zero hz
-  simp only [one_mul, inv_one, qTwo] at h
+  simp only [one_mul, inv_one, qTwo, Ring.inverse_eq_inv'] at h
   rw [show (1 : ℝ) + 1 = 2 by norm_num] at h
   exact h
 

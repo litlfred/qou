@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-30T09:31:07.560974+00:00",
-  "commitSha": "7791294df1215689e2253b1d72f9c7b9a379299f",
+  "computedAt": "2026-12-19T05:18:40.843260+00:00",
+  "commitSha": "342af87df4e1d746a0e0f086b4596f0fed016a3f",
   "assertions": [
     {
       "name": "controls_reproduce_3822_genuine_smatrix",
@@ -50,7 +50,7 @@
   "computation": "alpha-em-smatrix-perloop",
   "scriptFile": "alpha_em_smatrix_perloop_probe.py",
   "scriptHash": "8e6a8b0d3a90",
-  "scriptCommitSha": "37e3a33bc6eb6f3b817a7fedacf29968f1610ac8",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -58,14 +58,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -129,5 +130,7 @@
       "classification": "(a) scope-limited negative on VALUE + (b) structural exclusion on pi-axis",
       "not_excluded": "a LARGER MTC (more primary fields than the D=2 Sigma(2,3,5) family) whose total quantum dimension equals b1=8 could still supply the reciprocal count; but no S-matrix can supply the bare pi (that is archimedean)"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

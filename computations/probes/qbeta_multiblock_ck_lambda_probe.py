@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import json
 import sys
 from pathlib import Path
 import mpmath as mp
@@ -23,7 +24,11 @@ def main():
     q_m = q_muon_at(60)
     
     Q_BETA_CODATA = mp.mpf("0.78233341")
-    Q_N2 = mp.mpf("0.782334410277840137760143636388")
+    # READ from the habiro-cascade witness, not typed (qou-g158).
+    Q_N2 = mp.mpf(json.loads(
+        (Path(__file__).resolve().parents[2] / "computations"
+         / "mn-delta-pn-qbeta-habiro-cascade-probe.witness.json").read_text()
+    )["data"]["Q_beta_N2_MeV"])
     C3_TARGET = __import__("qbeta_utils").c3_proton_extracted(60)
     
     q_sym = sp.Symbol("q", positive=True)

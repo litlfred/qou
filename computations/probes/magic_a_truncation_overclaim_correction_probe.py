@@ -35,7 +35,8 @@ from _precision import set_compute_dps  # noqa: E402
 from codata_constants import AME_B_HE4_MEV_VALIDATION
 
 set_compute_dps()
-ME = mp.mpf("0.51099895069")          # MeV
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+ME = +_CODATA_M_E          # MeV
 AME_4HE = AME_B_HE4_MEV_VALIDATION
 TAU = mp.mpf("2.6423863")              # depth-2 kernel τ(q₀)
 A = 4

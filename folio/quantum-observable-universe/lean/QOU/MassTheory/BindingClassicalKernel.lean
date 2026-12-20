@@ -77,7 +77,8 @@ theorem aDClassical_variable_coeff (n : ℕ) :
   have h2 : ((n : ℚ) + 2) ≠ 0 := by positivity
   have h3 : ((n : ℚ) + 3) ≠ 0 := by positivity
   push_cast
-  field_simp
+  rw [mul_div_cancel₀ _ h3, mul_div_cancel₀ _ h2, mul_assoc ((n : ℚ) + 2),
+    mul_div_cancel₀ _ h1]
 
 /-- The classical kernel is **not** the fixed-`τ` model: at a place where the variable
 coefficient `(n+2)` differs from the constant one, the two recurrences disagree. Concretely

@@ -2,7 +2,7 @@
 meaning through the Borel transform and its Laplace–Borel sums
 \cite{ecalle1981}.
 
-## Definition
+**Definition**
 
 Let $K$ be a field of characteristic zero and let
 
@@ -24,7 +24,7 @@ $K \subseteq \mathbb{C}$ — its coefficients grow at most
 geometrically, so $\mathcal{B}\tilde f$ is a germ analytic on the
 disc $|\xi| < A$.
 
-## Lateral Laplace–Borel sums and Stokes rays
+**Lateral Laplace–Borel sums and Stokes rays**
 
 Suppose $\mathcal{B}\tilde f$ continues analytically along the ray
 $e^{i\theta} \mathbb{R}_{\geq 0}$ with at most exponential growth. The
@@ -46,7 +46,7 @@ $\mathcal{L}^{\theta^+}$, $\mathcal{L}^{\theta^-}$ (deformed on either
 side of $\omega$) are defined. Their difference is exponentially
 small, of order $e^{-\omega z}$ — the Stokes phenomenon.
 
-## Median resummation
+**Median resummation**
 
 The **median resummation** $\mathcal{L}^{\mathrm{med}}$ is the
 canonical average of the two lateral sums across a Stokes ray — in
@@ -57,7 +57,7 @@ of the Stokes automorphism \cite{ecalle1981}. For a series with real
 coefficients whose Stokes ray is the positive real axis, the median
 sum is the unique **real and single-valued** resummation.
 
-## Beyond a single series: trans-series
+**Beyond a single series: trans-series**
 
 The definition above resums one Gevrey-1 series. A trans-series
 $\Phi = \sum_{\ell \ge 0} y^{\ell} \varphi_\ell(g)$ adds a second layer.

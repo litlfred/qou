@@ -36,6 +36,32 @@ docs/audits/2026-05-28-mu-p-tension-substrate-floor.md).
 Audit-only; no production wiring. E₀ = m_e/(q₀(q₀−1)) (CAL-1 + CAL-2).
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import _path_bridge  # noqa: F401, E402
 import sys
@@ -47,15 +73,15 @@ from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from codata_constants import M_E_MEV as _ME, M_P_MEV_VALIDATION  # noqa: E402
 from tr_m_atom_via_transfer import tr_m_atom_zn  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
 # Neutron chains: (Z, [N ...]); A = Z+N kept ≤ 6 (transfer path, ~0.2 s each)
 CHAINS = [(1, [1, 2, 3, 4]), (2, [1, 2, 3, 4])]
 
 # μ–p tension residual for the back-extrapolation comparison (context only,
 # not a fit target): −242 ppb on m_p per the substrate-floor audit.
-MU_P_RESIDUAL_PPB = 242.0
-M_P_MEV_CODATA = float(M_P_MEV_VALIDATION)  # from codata_constants registry (validation target)
+MU_P_RESIDUAL_PPB = 242
+M_P_MEV_CODATA = str(M_P_MEV_VALIDATION)  # from codata_constants registry (validation target)
 
 
 def ladder_values(Z: int, N: int, qi):
@@ -66,8 +92,8 @@ def ladder_values(Z: int, N: int, qi):
     passing an explicit q would re-lift the word instead. Only the q₀⁻¹
     leg needs the explicit `q=` argument.
     """
-    ta0, tf0, _, _ = tr_m_atom_zn(Z, N, dps=50)
-    tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=50)
+    ta0, tf0, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
+    tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=50, max_rows=2)
     ta0, tf0, tai, tfi = (mp.mpf(str(x)) for x in (ta0, tf0, tai, tfi))
     return (tf0 - ta0, tfi - tai, mp.log(tf0 / ta0), mp.log(tfi / tai))
 
@@ -81,7 +107,7 @@ def implied_c(seq):
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     q0 = mp.mpf(Q_50_DIGIT_STR)  # canonical 50-digit substrate q₀
     qi = mp.mpf(1) / q0
     E0 = mp.mpf(str(_ME)) / (q0 * (q0 - 1))
@@ -137,7 +163,7 @@ def main() -> int:
                     # (MeV, CAL-1 + CAL-2) converts to MeV — same convention
                     # as binding_bar_even_odd_probe.py.
                     v0_mev = E0 * v0_even
-                    resid_mev = mp.mpf(MU_P_RESIDUAL_PPB) * 1e-9 * mp.mpf(M_P_MEV_CODATA)
+                    resid_mev = mp.mpf(MU_P_RESIDUAL_PPB) * mp.mpf("1e-9") * mp.mpf(M_P_MEV_CODATA)
                     print(f"      V₀^even backextrap (bare p defect, {form}) = {float(v0_even):.6e}"
                           f"  → E₀·V₀ = {float(v0_mev):.6e} MeV  vs μ–p residual {float(resid_mev):.3e} MeV")
                     chain_w[form]["E0_V0_even_MeV"] = str(v0_mev)
@@ -151,7 +177,7 @@ def main() -> int:
         if not vals:
             return None
         m = mp.fsum(vals) / len(vals)
-        return float(max(abs(v - m) for v in vals) / abs(m)) if m != 0 else None
+        return fmt(max(abs(v - m) for v in vals) / abs(m)) if m != 0 else None
 
     verdict = {}
     for zkey, cw in witness_chains.items():
@@ -163,9 +189,9 @@ def main() -> int:
             verdict[f"{zkey}_{form}"] = {
                 "test1_constancy_rel_spread_q0": spread(c_q0),
                 "test2_bar_even_rel_gap": (
-                    float(abs(c_q0[0] - c_qi[0]) / abs(c_q0[0])) if c_q0 and c_q0[0] != 0 else None),
+                    fmt(abs(c_q0[0] - c_qi[0]) / abs(c_q0[0])) if c_q0 and c_q0[0] != 0 else None),
                 "test3_parity_tie_rel_gap": (
-                    float(abs(c_ev[0] - c_od[0]) / abs(c_ev[0])) if c_ev and c_ev[0] != 0 else None),
+                    fmt(abs(c_ev[0] - c_od[0]) / abs(c_ev[0])) if c_ev and c_ev[0] != 0 else None),
             }
     print("  verdict (rel gaps; ≪1 everywhere = holomorphic tie holds in that form/chain):")
     for k, v in verdict.items():
@@ -194,7 +220,7 @@ def main() -> int:
         "linear-defect and log forms only; a failure here does not exclude "
         "the tie in a different ladder variable (e.g. the u = b*hbar_q^2 "
         "c_k rungs).")
-    out = wb.save()
+    out = _save_silent_witness(wb)
     print(f"\n  Witness: {out}")
     return 0
 

@@ -64,6 +64,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Calculus.MeanValue
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
 import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity
+import QOU.Core.OrderedRingConvexity
 
 namespace QOU.Archimedean
 open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
@@ -88,29 +89,6 @@ theorem tetVol_symm₁₂ (p : ℝ × ℝ) : tetVol (p.2, p.1) = tetVol p := by
   simp only [tetVol]
   ring_nf
 
-/-- A convex combination of two positive reals is positive. -/
-private theorem cc_pos {a b x y : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1)
-    (hx : 0 < x) (hy : 0 < y) : 0 < a * x + b * y := by
-  rcases ha.lt_or_eq with ha' | ha'
-  · have h1 : 0 < a * x := mul_pos ha' hx
-    have h2 : 0 ≤ b * y := mul_nonneg hb hy.le
-    linarith
-  · have ha0 : a = 0 := ha'.symm
-    have hb1 : b = 1 := by linarith
-    rw [ha0, hb1]; simpa using hy
-
-/-- A convex combination of two reals below `c` stays below `c`. -/
-private theorem cc_lt {a b x y c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1)
-    (hx : x < c) (hy : y < c) : a * x + b * y < c := by
-  rcases ha.lt_or_eq with ha' | ha'
-  · have h1 : a * x < a * c := mul_lt_mul_of_pos_left hx ha'
-    have h2 : b * y ≤ b * c := mul_le_mul_of_nonneg_left hy.le hb
-    have hc : a * c + b * c = c := by rw [← add_mul, hab, one_mul]
-    linarith
-  · have ha0 : a = 0 := ha'.symm
-    have hb1 : b = 1 := by linarith
-    rw [ha0, hb1]; simpa using hy
-
 /-- The simplex is convex (a finite intersection of open half-planes). -/
 theorem convex_tetSimplex : Convex ℝ tetSimplex := by
   intro x hx y hy a b ha hb hab
@@ -119,10 +97,10 @@ theorem convex_tetSimplex : Convex ℝ tetSimplex := by
   have e1 : (a • x + b • y).1 = a * x.1 + b * y.1 := by simp [Prod.smul_fst]
   have e2 : (a • x + b • y).2 = a * x.2 + b * y.2 := by simp [Prod.smul_snd]
   refine ⟨?_, ?_, ?_⟩
-  · rw [e1]; exact cc_pos ha hb hab hx1 hy1
-  · rw [e2]; exact cc_pos ha hb hab hx2 hy2
+  · rw [e1]; exact QOU.Core.OrderedRingConvexity.convex_combo_pos ha hb hab hx1 hy1
+  · rw [e2]; exact QOU.Core.OrderedRingConvexity.convex_combo_pos ha hb hab hx2 hy2
   · rw [e1, e2]
-    have key := cc_lt ha hb hab hx3 hy3
+    have key := QOU.Core.OrderedRingConvexity.convex_combo_lt ha hb hab hx3 hy3
     nlinarith [key]
 
 /-! ## The line restriction and its second derivative -/

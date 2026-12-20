@@ -1,4 +1,4 @@
-**Proof.** The class exists for the same reason any central extension produces a degree-$2$ obstruction: local lifts always exist, but on triple overlaps they fail to compose by an element of the kernel, and centrality makes that failure a cocycle. Degree $2$ appears because the thing being lifted is an object, glued by isomorphisms on double overlaps, so the first place the gluing can fail is on triple overlaps.
+The class exists for the same reason any central extension produces a degree-$2$ obstruction: local lifts always exist, but on triple overlaps they fail to compose by an element of the kernel, and centrality makes that failure a cocycle. Degree $2$ appears because the thing being lifted is an object, glued by isomorphisms on double overlaps, so the first place the gluing can fail is on triple overlaps.
 
 *The setting.* The [jet prolongation](#prop:jet-prolongation) produces a central extension $1 \to \mathcal{B} \to \mathfrak{G}_{n+1} \to \mathfrak{G}_n \to 1$ of gerbes, with $\mathcal{B}$ the sheaf of units. The extension is given; what is to be lifted is a global object $g$ of $\mathfrak{G}_n$, the Frobenius–Hopf object of level $n$.
 
@@ -6,4 +6,4 @@
 
 *The class.* Changing the local lifts changes $c$ by a coboundary, which is the [uniqueness](#prop:quantum-characteristic-classes-unique) statement, so the class $\kappa_n = [c] \in H^2(\mathcal{S}, \mathcal{B})$ is well defined. That $g$ lifts to a global object of $\mathfrak{G}_{n+1}$ exactly when $\kappa_n = 0$ is Yekutieli's lifting theorem \cite[Theorem 4.17]{yekutieli2010}.
 
-The Lean declaration `QOU.QuantumCharClasses.defect_is_band_cocycle` checks the cocycle step on the Čech data of a fixed cover, with the gerbes modelled by group-valued transition data: for lifts $\xi$ through a homomorphism with central kernel of a cocycle $g$, the defect lies in the kernel and satisfies the $2$-cocycle identity. The passage from gerbes to this Čech model and the lifting theorem are cited and not formalised. $\square$
+On the Čech data of a fixed cover, with the gerbes modelled by group-valued transition data, the cocycle step reads: for lifts $\xi$ through a homomorphism with central kernel of a cocycle $g$, the defect lies in the kernel and satisfies the $2$-cocycle identity. The passage from gerbes to this Čech model and the lifting theorem are cited inputs. $\square$

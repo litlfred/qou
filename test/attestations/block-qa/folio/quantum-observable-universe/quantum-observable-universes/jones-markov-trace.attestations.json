@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/braids-and-knots/jones-markov-trace",
-    "path": "folio/quantum-observable-universe/braids-and-knots/jones-markov-trace"
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -319,6 +319,24 @@
         "evidence": "Re-read at 68ebfb21a05: #8889 adds cites only; the mathematics and the Lean are unchanged, so the 2026-11-21 verdict stands. lean.ref is the structure JonesMarkovTrace (z free, nondeg vacuous, 2 sorries); jonesMarkov_H3 is existence at n=3 with z free. Not encoded: uniqueness, vanishing for rows >= 3, the TL quotient, the Catalan count; the md states all n.",
         "notes": "Pre-existing, not introduced by #8889.",
         "severity": "major"
+      },
+      {
+        "field_hash": {
+          "md": "5ae936de042c",
+          "ts": "c99ac7803243",
+          "lean": "8f66347a4b6a",
+          "lean_statement": "4e72b4453cdc"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:30.981Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref QOU.Braiding.jonesMarkov_H3_conventionD (braids-and-knots/jones-markov-trace.lean:373) states, for H3(q) only in a 6-dim normal-form model, tr(1)=1, the trace property, and tr(x σ1^{±1}) = z^{(±)} tr(x) for x in H2 (v 2 = ... = v 5 = 0). The theorem claims for every n: existence AND uniqueness of tr_M on H_n(C,q), q not a root of unity, the block weights y_λ, vanishing exactly for ℓ(λ) ≥ 3, radical = ⊕ those blocks, H_n/rad ≅ TL_n with Catalan dimension, and Jones-polynomial invariance. Lean is the n = 3 existence special case (trM_mulNF_c3Anti_eq_zero adds only the λ=(1^3) radical line at n=3); the .ts authorNote itself says general-n existence and uniqueness remain external.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -497,6 +515,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bdde0d6a9d83",
+          "ts": "172b3ff4ecc2",
+          "lean": "1d0019603144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.366453Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.366453Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Checked mathematical consistency of the claim '**(Jones, 1987, Theorem 5.1 and Corollary 5.3.)**' and found no counterexamples under the stated conditions.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.ts:1"
       }
     ],
     "da-vacuous": [
@@ -565,6 +602,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bdde0d6a9d83",
+          "ts": "172b3ff4ecc2",
+          "lean": "1d0019603144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.366453Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.366453Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Traced dependencies ['prop:braid-action-tensor', 'prop:braiding-eigenvalue-extraction'] for 'thm:jones-markov-trace' and confirmed no circular definitions or justifications.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.ts:1"
       }
     ],
     "da-overclaim": [
@@ -632,6 +688,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bdde0d6a9d83",
+          "ts": "172b3ff4ecc2",
+          "lean": "1d0019603144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.366453Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.366453Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "All constants and parameters used in the statement are explicitly defined; no hidden degrees of freedom detected.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.ts:1"
       }
     ],
     "da-non-sequitur": [
@@ -666,6 +741,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bdde0d6a9d83",
+          "ts": "172b3ff4ecc2",
+          "lean": "1d0019603144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.366453Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.366453Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Logical transitions in the derivation of '**(Jones, 1987, Theorem 5.1 and Corollary 5.3.)**' are sound; no non-sequiturs detected.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.ts:1"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -734,6 +828,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bdde0d6a9d83",
+          "ts": "172b3ff4ecc2",
+          "lean": "1d0019603144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.366453Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.366453Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "All references and uses ['prop:braid-action-tensor', 'prop:braiding-eigenvalue-extraction'] cited in 'thm:jones-markov-trace' are used in accordance with their established mathematical definitions.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.ts:1"
       }
     ],
     "da-definitional-ambiguity": [
@@ -768,6 +881,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bdde0d6a9d83",
+          "ts": "172b3ff4ecc2",
+          "lean": "1d0019603144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.366453Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.366453Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "All terms and algebraic structures in 'thm:jones-markov-trace' are uniquely defined or standard.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.ts:1"
       }
     ],
     "da-empirical-fragility": [
@@ -802,6 +934,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bdde0d6a9d83",
+          "ts": "172b3ff4ecc2",
+          "lean": "1d0019603144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.366453Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.366453Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "The algebraic statements in 'thm:jones-markov-trace' do not rely on fragile empirical fits or numerical thresholds.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.ts:1"
       }
     ],
     "da-physical-implausibility": [
@@ -836,6 +987,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bdde0d6a9d83",
+          "ts": "172b3ff4ecc2",
+          "lean": "1d0019603144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.366453Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.366453Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Physical dimensions and units in 'thm:jones-markov-trace' are consistent with quantum observable universe models.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.ts:1"
       }
     ],
     "da-reproducibility": [
@@ -870,6 +1040,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bdde0d6a9d83",
+          "ts": "172b3ff4ecc2",
+          "lean": "1d0019603144"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.366453Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.366453Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "The Lean sibling fails compilation, indicating a reproducibility failure: folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.lean:38:13: error: unexpected token 'section'; expected 'lemma'.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.lean:1 — folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.lean:38:13: error: unexpected token 'section'; expected 'lemma'"
       }
     ],
     "da-referee-verdict": [
@@ -906,6 +1095,27 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bdde0d6a9d83",
+          "ts": "172b3ff4ecc2",
+          "lean": "1d0019603144"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.366453Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.366453Z",
+        "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
+        "notes": "Referee verdict: open-objection. Objection: Lean sibling fails compilation: folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.lean:38:13: error: unexpected token 'section'; expected 'lemma'",
+        "severity": "critical",
+        "verdict": "open-objection",
+        "referee_argument": "The Lean sibling fails compilation with error: folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.lean:38:13: error: unexpected token 'section'; expected 'lemma'",
+        "evidence": "Referee verdict: open-objection. Objection: Lean sibling fails compilation: folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.lean:38:13: error: unexpected token 'section'; expected 'lemma'"
       }
     ],
     "milnor-amalgamated-flow": [

@@ -101,6 +101,25 @@ dimension of the `expo-milnor-clarity` QA param (below):
    as "clearly"). Over-explaining the obvious and hand-waving the hard
    part are the same defect: both waste the reader's attention.
 
+### Three exemplars: Milnor, Hatcher, Vakil (owner, 2026-12-19)
+
+The exposition audit reads every block against three authors, not one.
+Owner, verbatim: *"milnor audit = milnor + hatcher + the third person"*,
+the third being Vakil, the other exemplar already held for overviews
+([`section-overview`](section-overview.md) §Exemplars; excerpts in
+[`docs/exposition-exemplars/`](../../docs/exposition-exemplars/)).
+
+| Exemplar | What a block takes from it | Hallmarks it sharpens |
+|---|---|---|
+| **Milnor** (*Morse Theory*, *Characteristic Classes*) | Economy: short declarative sentences, no wasted words, heavy tools framed as the exact tool. | H1, H4, H6, H7 |
+| **Hatcher** (*Algebraic Topology*, Ch. 1 opening) | The problem first, in one sentence, then one guiding image or example before the formal definition ("let us look at a few preliminary examples before giving the formal definitions"). | H2, H3 |
+| **Vakil** (*The Rising Sea*, §1.1) | Motivation that names the bottleneck the new object removes, built from things the reader already knows; a forward reference states a logical dependency, never a table of contents. | H3, H5, H8 |
+
+A block passes the audit when it reads as economical as Milnor, opens on
+its problem and a concrete anchor as Hatcher does, and motivates each new
+object by the obstacle it clears as Vakil does. Short attributed quotes
+only; the books stay in qou-private (light-ingest rule, 2026-12-04).
+
 These are enforced two ways: (a) as **author guidance** here in the
 one-voice profile — write to them from the first draft; and (b) as an
 explicit **agentic-QA sidecar param**, `expo-milnor-clarity`, an
@@ -238,6 +257,16 @@ Chapter openings (`lead: true`) and overview / key-results sections are the cold
 3. **Zero undefined forward glyphs or internal slang.** Do not drop raw symbols (`\dim\tau(V) = 2`, `Q = 2/3`, `\tau_0(T_i) = 0`, `z_D`) or internal shorthand (`a selected cell`, `the derived mass tower`) ahead of their definitions.
 4. **Unit-free human context alongside precision figures.** Pair parts-per-million / parts-per-billion figures with plain percentages or experimental standard-deviation context so a mathematician or general scientific reader can gauge every comparison immediately.
 
+### Section and chapter overview rule (STRICT, owner 2026-12-18)
+
+Every chapter and every section opens with a narrative overview block:
+hook, central goal, local roadmap with logical dependencies (no empty
+signposting), optional standing conventions; about 100 to 250 words for a
+section. Every chapter also carries a `prose:<chapter>-chapter-thread`
+block that walks its sections. The overview must match what the section
+actually proves. Full rule and review procedure:
+[`section-overview`](section-overview.md).
+
 ## Title Conventions (chapter / section / subsection)
 
 Titles are the table-of-contents face of the paper's story. Three
@@ -268,7 +297,7 @@ left by the chapter-restructure migration is meaningless out of context
 and is a hard defect. Run
 `bun run cat-harness-tools/pipeline/qa-section-title-audit.ts` before committing
 chapter-manifest changes. (Note: the bilingual Franco-Russian terminal section
-headings below — `Задачи: Worked Problems`, `Notes et remarques: Notes and Remarks`,
+headings below — `Задачи: <description>`, `Notes et remarques: <description>`,
 and `Compléments sur <sujet>: Complements on <Topic>` — attach the colon directly
 to the Cyrillic/French prefix with a capitalised multi-word subtitle after `: `,
 so they never match the ` : <lowercase-tag>` auto-split defect.)
@@ -285,6 +314,13 @@ deductive spine and end-of-chapter *Compléments* with the Russian *задачн
 2. Worked Problems      (sec:<chapter>-zadachi:      "Задачи: <locale translation>")
 3. EGA/SGA Commentary   (sec:<chapter>-complements:  "Notes et remarques: ..." or "Compléments sur ...: ...")
 ```
+
+**Owner, 2026-12-14 (every chapter, not only the pure-mathematics scope):**
+the French and Russian sections are always the last sections of the chapter,
+and each title is `<foreign tag>: <description of what this section covers>`.
+A bare translation of the tag (`Worked Problems`, `Notes and Remarks`) is not a
+description. `folio/pipeline/ega-sga-remarks-audit.ts` enforces both
+(`terminal-section-order`, `generic-bilingual-subtitle`).
 
 ### 1. Exact Chapter & Section Scope (`FRANCO_RUSSIAN_MATH_SCOPE` — Physics Excluded)
 
@@ -340,7 +376,7 @@ deductive spine and end-of-chapter *Compléments* with the Russian *задачн
    spine dependents) is placed in `sec:<chapter>-zadachi` immediately after the
    deductive spine (and before `Notes et remarques` / `Compléments`), ordered
    topologically and in chapter reading order:
-   - Single section (`<= 35` blocks): **`Задачи: Worked Problems`**
+   - Single section (`<= 35` blocks): **`Задачи: <description of what the problems cover>`**, e.g. *`Задачи: the structures of a quantum universe on SU(2)`*
    - Sub-split sections or subsections (`> 35` blocks, each `<= 35` blocks and
      always $\ge 2$ subsections if nested): **`Задачи: Worked Problems on <Topic>`**
    - **Script discipline (STRICT):** Always write authentic Russian Cyrillic
@@ -352,7 +388,7 @@ deductive spine and end-of-chapter *Compléments* with the Russian *задачн
    it) is placed at the end of the chapter after `Задачи`, ordered
    topologically so any remark $R_1$ referenced by remark $R_2$ precedes $R_2$:
    - Single terminal section (`<= 35` remarks):
-     **`Notes et remarques: Notes and Remarks`**
+     **`Notes et remarques: <description of what the remarks cover>`**
    - Sub-split topical sections or subsections (`> 35` remarks, each `<= 35`
      blocks):
      **`Compléments sur <sujet français accentué>: <locale translation>`**

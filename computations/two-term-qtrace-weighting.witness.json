@@ -124,5 +124,9 @@
     "insertion: adjacent Q12+Q23 (pre-registered, not braid-covariant #8552) vs all-pairs",
     "raw (pre-registered) vs connected (the compute's scored object)",
     "overall sign: +m_e·t (pre-registered) vs −m_e·t (compute connected rows, selected)"
-  ]
+  ],
+  "engine": "python",
+  "scriptFile": "two_term_qtrace_weighting.py",
+  "scriptHash": "62fab687aa79",
+  "commitSha": "5d48ea82186f3f0556c68310e1476f5da7ad2364"
 }

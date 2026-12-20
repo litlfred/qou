@@ -1,47 +1,48 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T08:53:50.399069+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "computedAt": "2026-12-16T02:08:19.820387+00:00",
+  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "assertions": [
     {
       "name": "two_loop_not_resummation",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": "1",
+      "expected": "1",
       "passed": true,
       "tolerance": "0.5",
       "source": "exp/linear Schwinger resid differ by <0.01 ppb (h4a2~1e-7 negligible)"
     },
     {
       "name": "c2_entropy_blocked",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": "1",
+      "expected": "1",
       "passed": true,
       "tolerance": "0.5",
       "source": "c2 known to ~1 sig fig (residual pin+sigma limited) => PSLQ hopeless"
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 26,
   "computation": "alpha-em-two-loop-structure",
   "scriptFile": "alpha_em_two_loop_structure_probe.py",
-  "scriptHash": "e79287251fe9",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "0e3ad84b61af",
+  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -53,15 +54,15 @@
   "contentBlock": "prop:em-coupling-bring-zero-mode",
   "data": {
     "resummation_test": {
-      "f=1 (no Schwinger)": 1.6723270482102428,
-      "f=1-h2*a (linear, derived)": 0.31342795361624903,
-      "f=exp(-h2*a) (resummed)": 0.3136446339559317,
-      "f=1/(1+h2*a) (resummed)": 0.3138612221822922
+      "f=1 (no Schwinger)": "1.67232704569642452875772108579920573628539589939430971579143",
+      "f=1-h2*a (linear, derived)": "0.313427951102430775170368346974613104107414468870540405673477",
+      "f=exp(-h2*a) (resummed)": "0.313644631442113400885824827498181285357497250743494463272749",
+      "f=1/(1+h2*a) (resummed)": "0.313861219668473901794444360890934992166252163084569057193289"
     },
-    "resummation_shift_ppb": 0.00021668033968264,
+    "resummation_shift_ppb": "0.000216680339682625715456480523568181250082781872954057599272192",
     "c2": {
-      "value": "0.000806569",
-      "sig_figs_known": 0.1739184324334386,
+      "value": "0.000806569388401494811696021475001745122243748929478139354107462",
+      "sig_figs_known": "0.173918428950222132538326984311343035853218048569726279094831",
       "pslq": "entropy-blocked (~1 sig fig)"
     },
     "remaining_conjecture": {

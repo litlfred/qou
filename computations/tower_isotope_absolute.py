@@ -14,7 +14,7 @@ violation.
 
 Pure tower formula for absolute M(isotope) — no CODATA m_p, m_n inputs.
 
-Per conj:mass-endomorphism-tower:
+Per ident:mass-endomorphism-tower:
   𝔪(ρ) = |Π_i V̂_i^full|  +  Σ_i Φ_q(|V̂_i^full|)
          +  z² · Σ_{|i-j|=1} Φ_q(|V̂_i^full · V̂_j^full|)
 
@@ -69,7 +69,7 @@ QI = Q_INV_MP
 B2 = Q0 + QI                            # [2]_q
 HBAR = (Q0 - mp.mpf(1)) / Q0            # ℏ_q
 HBAR_SQ = HBAR * HBAR
-Z_MP = mp.mpf(str(float(Z_MARKOV)))
+Z_MP = Q_MP ** 3 / (Q_MP ** 2 + 1)  # exact z = q^3/(q^2+1) at the high-precision pin (was an f64 round-trip, qou-b7cf)
 Z_SQ = Z_MP * Z_MP
 
 # CODATA masses (MeV) — atomic masses, neutral atom

@@ -1,0 +1,59 @@
+{
+  "target": "Σ_{λ ⊢ n} (f^λ)² = n!, so Δ_λ = f^λ is the regular-representation multiplicity",
+  "target_value": "Σ_{λ ⊢ n} (f^λ)² = n!",
+  "target_tolerance": 0.0,
+  "description": "Chain for the magnitude half of Δ_λ: |Δ_λ| = f^λ = dim V_λ is the multiplicity of V_λ in the regular representation of S_n (equivalently of H_n(q) at generic q, by Wedderburn), and Burnside's identity Σ (f^λ)² = n! is the dimension count. Standard representation theory (Fulton–Harris; Sagan); Lean has the concrete cases n = 3..6 (RSK.burnside_3 … burnside_6). The producer checks the identity with hook-length f^λ in exact integers for S_2 through S_20. It does not touch the many-body binding magnitude, which stays open.",
+  "steps": [
+    {
+      "name": "Wedderburn decomposition of the group algebra",
+      "operation": "ℂ[S_n] ≅ ⊕_{λ ⊢ n} End(V_λ); at generic q, H_n(q) has the same block structure.",
+      "inputs": [
+        "Wedderburn"
+      ],
+      "output_name": "wedderburn_blocks",
+      "output_value": "ℂ[S_n] ≅ ⊕_λ M_{f^λ}(ℂ)",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "fulton-harris1991"
+    },
+    {
+      "name": "Regular-representation multiplicity",
+      "operation": "In the regular representation V_λ appears dim V_λ = f^λ times, f^λ = number of standard Young tableaux of shape λ (hook-length formula).",
+      "inputs": [
+        "wedderburn_blocks",
+        "Schur"
+      ],
+      "output_name": "f_lambda",
+      "output_value": "mult(V_λ, ℂ[S_n]) = f^λ",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "sagan2001"
+    },
+    {
+      "name": "Burnside dimension count",
+      "operation": "Comparing dimensions on both sides of the Wedderburn decomposition gives Σ_λ (f^λ)² = n!. Lean checks n = 3, 4, 5, 6 by decide.",
+      "inputs": [
+        "f_lambda"
+      ],
+      "output_name": "burnside",
+      "output_value": "Σ_λ (f^λ)² = n!",
+      "trust_basis": "lean-proven",
+      "jet_order": 0,
+      "lean_ref": "qou:QOU.Archimedean.RSK.burnside_6",
+      "citation": "sagan2001",
+      "notes": "Lean holds the concrete cases burnside_3..burnside_6 only, not the general-n statement; the general statement is the cited textbook result."
+    },
+    {
+      "name": "Exhaustive integer check, S_2 to S_20",
+      "operation": "Enumerates partitions of n = 2..20, computes f^λ by the hook-length formula in exact integers and checks Σ (f^λ)² = n!.",
+      "inputs": [
+        "burnside"
+      ],
+      "output_name": "check",
+      "output_value": "Burnside S_2 … S_20 pass",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "notes": "script: computations/delta_lambda_dim_weight_proof.py"
+    }
+  ]
+}

@@ -48,6 +48,14 @@ from __future__ import annotations
 # Path bridge (subdirectory refactor — Phase 1, 2026-06-02).
 # Puts the flat computations/ dir + cluster subdirs on sys.path so
 # flat-namespace imports resolve from the probes/ subdirectory.
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[1]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -91,7 +99,7 @@ def main() -> int:
 
     # Targets
     shift_target = mp.mpf(2) / (3 * mp.pi)
-    codata_inv = mp.mpf("137.035999084")
+    codata_inv = _ALPHA_EM_INV
     alpha = 1 / codata_inv
     h = q - 1 / q
     se_target = qint(2, q) / (8 * mp.pi) * (1 - h ** 2 * alpha)

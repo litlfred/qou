@@ -14,9 +14,8 @@
   "kind": "remark",
   "title": "Erratum E3.1, formalised",
   "uses": [
-    "papers/fothleitner2003-quaternionic-flags/blocks/lem-rank-divisible-by-four"
+    "papers/fothleitner2003-quaternionic-flags/blocks/rem-rank-divisible-by-four-withdrawn"
   ],
-  "interprets": "papers/fothleitner2003-quaternionic-flags/blocks/lem-rank-divisible-by-four",
   "cites": [
     "references/fothleitner2003"
   ],

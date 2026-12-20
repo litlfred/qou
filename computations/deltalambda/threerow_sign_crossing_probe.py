@@ -65,6 +65,7 @@ sys.path[:0] = [
     str(Path(__file__).resolve().parent.parent / "hecke"),       # hecke_characters
 ]
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import math  # noqa: E402
 import numpy as np  # noqa: E402
@@ -85,7 +86,7 @@ set_compute_dps(50)
 
 Q0 = mp.mpf(Q_50_DIGIT_STR)          # experimental proton anchor (q_parameter)
 Q_LO = mp.mpf("1.0001")              # combinatorial limit surrogate (q→1⁺)
-ZN = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 # n=6 (D) and n=9 (T,³He) complete in seconds via the pure-Python f64 Hoefsmit
 # seminormal fallback. n=12 (⁴He) builds dim-in-the-thousands f64 matrices for
 # ~60 ℓ≥3 partitions per grid point (>4 min/point, GB-scale RAM) — a documented

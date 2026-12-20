@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-covariant-q-laplacian-central",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:covariant-q-laplacian-central",
+  "kind": "proof",
+  "title": "Proof that the covariant $q$-Laplacian is central",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-covariant-q-laplacian-central"
+  ],
+  "text": "covariant-q-laplacian-central-proof.md",
+  "provenance": "authored"
+}
