@@ -1,7 +1,7 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13",
-  "computedAt": "2026-12-16T03:39:07.470815+00:00",
+  "computedAt": "2026-12-19T12:48:59.685919+00:00",
   "computation": "option-e-v7-involution-aware",
   "description": "Option E v7: involution-aware Δ_λ probe. Tests partition-transpose λ ↔ λᵀ symmetry (self-conjugate + bar-(anti)symmetric combinations) with 5 scale candidates (m_e, μ₀, μ₀·ℏ_q, m_π, m_π·ℏ_q) × 7 involution sums. Addresses user question 'are we using involution / bar / skew symmetry appropriately?'",
   "scriptFile": "option_e_v7_involution_aware.py",
@@ -259,9 +259,9 @@
   "best_absolute_max_err": "94.8809864613174303436558876058521757654994024807313719224362",
   "best_mirror": "m_π · (bar_sym_sum_diff)",
   "best_mirror_err": "7.62157446384056771661456844653736322430056511636292521178439",
-  "scriptHash": "e1a1691290e8",
-  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
-  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "scriptHash": "f1cced366094",
+  "scriptCommitSha": "6d185c91063e1a892f06029280c8230c6b89fcc3",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

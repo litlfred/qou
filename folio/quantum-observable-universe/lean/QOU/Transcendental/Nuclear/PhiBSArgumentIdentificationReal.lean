@@ -7,6 +7,7 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral
+import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral.PhiBMulConj
 
 /-!
 # Archimedean Fibre `b`-Map and Faddeev `Φ_b` Phase Readout (`PhiBSArgumentIdentificationReal`)

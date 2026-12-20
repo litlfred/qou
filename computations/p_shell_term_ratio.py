@@ -243,6 +243,8 @@ def main():
         w["omega_kernel_check"] = kernel_check()
     print(json.dumps(w, indent=2, ensure_ascii=False))
     if "--write" in sys.argv:
+        from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+        _WB_prov.stamp_staleness_metadata(w, script_path=__file__, engine=w.get("engine") or "python")
         WITNESS.write_text(json.dumps(q0_stamped(w, "proton"), indent=2, ensure_ascii=False) + "\n")
 
 

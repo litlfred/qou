@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-06T14:43:17.525041+00:00",
-  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
+  "computedAt": "2026-12-19T12:50:41.472636+00:00",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
   "assertions": [
     {
       "name": "flavor_split_route_to_qbeta_worse_than_habiro",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 6,
   "computation": "flavor-split-alpha-qbeta-amplification",
   "scriptFile": "flavor_split_alpha_qbeta_amplification_probe.py",
-  "scriptHash": "2715dc5f1c06",
-  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "scriptHash": "3888fe5863bc",
+  "scriptCommitSha": "dfa446934587bff769c11ee1f49d6b8424a1fe08",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -33,7 +33,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "40f22203f532b1f1"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -58,7 +58,7 @@
       "flavor_split_geometric_alpha1": {
         "split": "0.00137760338725166715234369065918068263793335618742675222053401974757769",
         "Q_beta": "0.7824587937574760364097034223704361079392539332610342389011197208337684",
-        "err_ppb": "160078.071540853084541855776671511350167920819669431369774841921536651",
+        "err_ppb": "160078.0715408530845418557766715113501679208196694313697748419215366742",
         "amplification": "1.653332813165110387816712848115537793289827692718455471700401036492727"
       },
       "flavor_split_posited_1plus_hbar3": {
