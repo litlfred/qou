@@ -54,5 +54,7 @@
  "He4_over_H2": {
   "model": "11/5",
   "ame": "12.7196315398"
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact rational model against AME ratios; no q0"
 }

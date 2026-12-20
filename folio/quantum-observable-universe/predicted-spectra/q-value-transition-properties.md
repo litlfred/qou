@@ -4,7 +4,7 @@ This definition is consistent with mass accuracy. If $|\Delta M/M| \approx 0.002
 
 At $k = 11$: $Q(n \to {}^1\mathrm{H}) = 0.782$ MeV ($0.00\%$), $Q({}^3\mathrm{H} \to {}^3\mathrm{He}) = 0.01823$ MeV ($-2.1\%$).
 
-## Crossing-level decomposition
+**Crossing-level decomposition**
 
 The parent normal form $\mathcal{N}(p,n)$ and daughter normal form $\mathcal{N}(p+1, n-1)$ differ at exactly $|\delta p|$ crossings. These are the quarks of the converting nucleon. At each changed crossing:
 
@@ -26,7 +26,7 @@ $$
 
 The unknot has trivial action. Drop $\mathfrak{S}_q(\nu^{\sigma}) = 0$.
 
-## Classical limit and the $q$-anomaly
+**Classical limit and the $q$-anomaly**
 
 **Warning.** Classical energy conservation is not assumed.
 
@@ -68,7 +68,7 @@ $$
 
 This anomaly is a genuine physical effect of the $q$-deformation. It does not vanish in general.
 
-## Structure of the $q$-anomaly
+**Structure of the $q$-anomaly**
 
 The $q$-anomaly arises from the non-commutativity of the Iwahori--Hecke algebra. The Skein crossing change converts one quark. The re-reduction to Gröbner--Shirshov normal form introduces R2 moves $T^2 = (q - q^{-1})T + 1$. Each R2 move shifts the local $q$-environment:
 
@@ -100,7 +100,7 @@ $$
 
 **At the aether parameter $q$:** $\delta_q \neq 0$. For tritium ($A = 3$), $\Delta q_{\mathrm{eff}} = 2/9 \cdot \hbar_q^2 \approx 0.0022$. This gives a correction $\delta_q / Q \sim 5\%$. This correction brings the tritium half-life prediction from 13 yr to 12.4 yr (observed 12.32 yr).
 
-## $Q$ is not conserved
+**$Q$ is not conserved**
 
 The $q$-anomaly $\delta_q$ implies that $Q$ is not the sum of kinetic energies. The $q$-deformation of the vacuum absorbs the missing energy. The effective aether parameter shifts from $q$ to $q + \Delta q_{\mathrm{eff}}$.
 
@@ -120,7 +120,7 @@ $$
 
 Evaluate the daughter at the shifted $q$. This is the $q$-analogue of energy conservation.
 
-## Limits
+**Limits**
 
 | $q$ | Regime | $Q$ | $\delta_q$ |
 |-----|--------|:---:|:---:|
@@ -128,7 +128,7 @@ Evaluate the daughter at the shifted $q$. This is the $q$-analogue of energy con
 | the aether $q$ | Observed universe | $\mathcal{Q}_{\exp} + \delta_q$ | $\neq 0$ |
 | $q \to \infty$ | Deep-quantum | $\to \infty$ | $\to \infty$ |
 
-## $q$-Momentum
+**$q$-Momentum**
 
 The $q$-momentum satisfies a similar non-conservation. Classically:
 

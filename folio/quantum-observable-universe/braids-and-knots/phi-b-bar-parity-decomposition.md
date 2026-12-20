@@ -1,4 +1,4 @@
-# Bar-parity (sinh/cosh) decomposition under the bar involution
+**Bar-parity (sinh/cosh) decomposition under the bar involution**
 
 *Let $R$ be a commutative ring and $\sigma\colon R\to R$ a
 ring involution — the bar $q\mapsto q^{-1}$. For every $f\in R$,*

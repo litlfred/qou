@@ -43,6 +43,13 @@ Run:  PYTHONPATH=computations python3 -u computations/probes/kz_pullback_monodro
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json
 import os
 import sys
@@ -165,7 +172,7 @@ def main() -> int:
     if os.path.exists(B1_WITNESS):
         try:
             wdata = json.load(open(B1_WITNESS))
-            blob = json.dumps(wdata)
+            blob = json.dumps(wdata, default=_mpf_strict_json_default)
             checks.append(("B1 witness on disk mentions all six words", all(k in blob for k in ("s1^-1 s2 s1", "s2 s1 s2^-1"))))
         except Exception:
             pass

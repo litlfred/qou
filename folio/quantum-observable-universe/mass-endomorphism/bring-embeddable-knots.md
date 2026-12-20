@@ -6,9 +6,9 @@ $$
   \bigl\{ K \,:\, g(K) \;\leq\; 4 \bigr\}.
 $$
 
-By the [generation completeness theorem](#prop:knot-eigenbasis-complete), a finite list of torus-knot generators combined with skein crossing changes generates this class. The recursive atom-knot atlas lists the canonical low-genus representatives.
+By the [generation completeness theorem](#prop:knot-eigenbasis-complete), a finite list of torus-knot generators combined with skein crossing changes generates this class. The recursive atom-word atlas lists the canonical low-genus representatives.
 
-### Genus stratification and generators
+**Genus stratification and generators**
 
 The full enumeration of Bring-embeddable knots by genus appears in [Table: Bring-embeddable knot table](#tbl:bring-embeddable-knots-table-data). Every Bring-embeddable knot derives from seven torus-knot generators:
 
@@ -18,7 +18,7 @@ $$
 
 via skein crossing changes. These generators satisfy $g(T(p, q)) = (p-1)(q-1)/2 \in [1, 4]$, and appropriate skein moves preserve the $g \leq 4$ bound.
 
-### Falsifiability and depth-2 witnesses
+**Falsifiability and depth-2 witnesses**
 
 For each Bring-embeddable knot $K$ with dominant cell $\lambda_K$ in $H_n(q)$ and shape parameter $z_K \in \overline{\mathbb{Q}}^\times$:
 

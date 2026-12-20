@@ -222,7 +222,7 @@ theorem two_knot_decomposition_insufficient
           = bringZeroModeValue) : False :=
   hQ.no_two_knot_decomp a b h
 
-/-- The recursive atom-knot atlas lists 5 hyperbolic objects with
+/-- The recursive atom-word atlas lists 5 hyperbolic objects with
     explicit BW content as named particles / atoms (figure-8,
     Borromean, 6_2, 8_11, L_6a4). The ambient Bloch group
     `B(Q(ζ_60)) ⊗ Q` has rank 8. The naming-level count is
@@ -233,7 +233,7 @@ theorem two_knot_decomposition_insufficient
     the knot-operator-table witness), so the BW-reachable
     sub-space can in principle reach the full rank-8 image
     through products in higher H_n(q). -/
--- Ref: [leitner2026] recursive-atom-knot-atlas
+-- Ref: [leitner2026] recursive-atom-atlas
 -- Ref: [leitner2026] knot-operator-lp-selection
 -- Ref: [leitner2026] binding-scale-catalan
 def atlasHyperbolicCount : ℕ := 5

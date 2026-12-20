@@ -88,16 +88,18 @@ sys.path.insert(0, str(COMP / "substrate"))
 import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
+from q_parameter import Q_MUON_50_DIGIT_STR  # noqa: E402
+from qou_substrate.constants import Q_50_DIGIT_STR, q_muon_at  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
+set_compute_dps(85)
 
 #: Every registered `q0` this corpus carries, so the test is not a two-way guess.
 PINS = {
-    "proton": "1.1099785827513808075916690956107688798744991218736",
-    "muon_live": ("1.109978595642739046681795129380001752700065561029011"
-                  "556974045769999095"),
+    "proton": Q_50_DIGIT_STR,
+    "muon_live": mp.nstr(q_muon_at(90), 70, strip_zeros=True),
     "retired": "1.1099785955541805752815940796095093779932822799587",
-    "frozen_A": "1.1099785955573347",
+    "frozen_A": Q_MUON_50_DIGIT_STR[:18],
 }
 
 CITED_WITNESS = COMP / "delta-q-decoration.witness.json"

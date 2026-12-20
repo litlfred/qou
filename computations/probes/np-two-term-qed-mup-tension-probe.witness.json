@@ -1,5 +1,5 @@
 {
-  "producer": "computations/probes/np_two_term_qed_mup_tension_probe.py",
+  "scriptFile": "computations/probes/np_two_term_qed_mup_tension_probe.py",
   "beans": [
     "qou-eas4",
     "qou-hipg",
@@ -630,5 +630,8 @@
     "muon": "1.109978595642739046681795129380001752700065561029011",
     "proton": "1.109978582751380807591669095610768879874499121873578"
   },
-  "q0AnchorReason": "measures the mu-p substrate tension: the probe solves both pins itself (q_proton from m_p/m_e, q_muon from m_mu/m_e) and reports each under its own key"
+  "q0AnchorReason": "measures the mu-p substrate tension: the probe solves both pins itself (q_proton from m_p/m_e, q_muon from m_mu/m_e) and reports each under its own key",
+  "engine": "python",
+  "scriptHash": "1f4c159bdd9c",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82"
 }

@@ -98,15 +98,16 @@ from q_parameter import Q_MP  # noqa: E402 — exact mpf, not the f64 twin
 from codata_constants import M_N_MEV_VALIDATION, M_P_MEV_VALIDATION
 from codata_constants import M_C12_ATOMIC_MEV_VALIDATION, M_HE4_ATOMIC_MEV_VALIDATION  # noqa: E402  (AME registry)
 from mpmath import nstr as _ame_nstr  # noqa: E402  (AME registry, string form)
+from _precision import set_compute_dps  # noqa: E402
 
-mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
+set_compute_dps(85)
 
 # --- inputs carried from the recovered producer witness -----------------------
 # git show 1359fe23ac:folio-assistant/computations/atom-mass-complete-wedderburn.witness.json
 SOURCE_COMMIT = "1359fe23ac"
 SOURCE_PATH = "folio-assistant/computations/atom-mass-complete-wedderburn.witness.json"
 
-M_E = "0.510999"        # recorded; CODATA 0.51099895
+M_E = "0.510999"        # recorded; compare codata_constants.M_E_MEV
 M_P = "938.230457"      # recorded; CODATA M_P_MEV_VALIDATION  (-44 ppm)
 M_N = "939.532005"      # recorded; CODATA M_N_MEV_VALIDATION  (-36 ppm)
 CODATA_M_P = "938.27208816"

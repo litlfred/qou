@@ -151,7 +151,8 @@ theorem euler_two_factor {q qi ei : R} (hq : q * qi = 1) (he : (q + qi) * ei = 1
 
 /-- Hecke relation `σ² = hσ + 1` and invertibility give `σ⁻¹ = σ - h`; hence the Markov
 parameter of the negative stabilisation is `z - h`. -/
-theorem trace_inv {A : Type*} [Ring A] [Algebra R A] (τ : A →ₗ[R] R) (σ σ' : A) (h z : R)
+theorem trace_inv {A : Type*} [Ring A] [Algebra R A] (τ : A →+ R)
+    (hτ_smul : ∀ (r : R) (y : A), τ (r • y) = r * τ y) (σ σ' : A) (h z : R)
     (hinv' : σ' * σ = 1) (hecke : σ * σ = algebraMap R A h * σ + 1)
     (hz : ∀ x : A, τ (x * σ) = z * τ x) (x : A) :
     τ (x * σ') = (z - h) * τ x := by
@@ -162,7 +163,7 @@ theorem trace_inv {A : Type*} [Ring A] [Algebra R A] (τ : A →ₗ[R] R) (σ σ
     have h3 : σ' * (σ * σ) = σ := by rw [← mul_assoc, hinv', one_mul]
     rw [h3, h2] at h1
     rw [h1, add_sub_cancel_left]
-  rw [e, mul_sub, map_sub, hz, ← Algebra.commutes h x, ← Algebra.smul_def, map_smul, smul_eq_mul]
+  rw [e, mul_sub, map_sub, hz, ← Algebra.commutes h x, ← Algebra.smul_def, hτ_smul]
   ring
 
 theorem stab_term {z : R} (a : ℕ → R) (ha : ∀ k, a (k + 1) = z * a k) (k : ℕ) :

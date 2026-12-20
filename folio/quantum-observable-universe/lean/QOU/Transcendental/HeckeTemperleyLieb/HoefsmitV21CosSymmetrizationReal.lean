@@ -20,7 +20,8 @@ open QOU.BraidKnot Matrix
 /-- Nonnegativity of `hoefsmit_b_sq q` for nonzero `q : ℝ`. -/
 lemma hoefsmit_b_sq_nonneg (q : ℝ) (hq : q ≠ 0) :
     0 ≤ hoefsmit_b_sq q := by
-  rw [hoefsmit_b_sq_closed_form q hq (by positivity)]
+  rw [hoefsmit_b_sq_closed_form q hq.isUnit (by positivity : q ^ 2 + 1 ≠ 0).isUnit,
+    Ring.inverse_eq_inv']
   positivity
 
 /-- Archimedean positive coupling root `Real.sqrt (hoefsmit_b_sq q)`. -/
@@ -38,9 +39,10 @@ noncomputable def hoefsmit_sigma1_real (q : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
 
 theorem hoefsmit_sigma1_real_hecke_quadratic (q : ℝ) (hq : q ≠ 0) :
     hoefsmit_sigma1_real q * hoefsmit_sigma1_real q
-      = (q - q⁻¹) • hoefsmit_sigma1_real q + 1 :=
-  hoefsmit_sigma1_hecke_quadratic q (hoefsmitBReal q) hq (by positivity)
-    (hoefsmitBReal_sq q hq)
+      = (q - q⁻¹) • hoefsmit_sigma1_real q + 1 := by
+  have h := hoefsmit_sigma1_hecke_quadratic q (hoefsmitBReal q) hq.isUnit
+    (by positivity : q ^ 2 + 1 ≠ 0).isUnit (hoefsmitBReal_sq q hq)
+  rwa [Ring.inverse_eq_inv'] at h
 
 /-- Trigonometric `arccos` eigenphase identity for bounded real traces `|t| ≤ 2`. -/
 theorem eigenphase_forced_real (t : ℝ) (ht : |t| ≤ 2) :

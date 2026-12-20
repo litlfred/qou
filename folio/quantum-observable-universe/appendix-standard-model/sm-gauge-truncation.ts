@@ -14,7 +14,7 @@ export default conjecture({
     "thm:su2-emergence",
     "def:coulomb-charge",
     "conj:g-action-on-aether",
-    "conj:electroweak-higgs-torus-link-triplet",
+    "ident:electroweak-higgs-torus-link-triplet",
   ],
   tags: [
     "appendix",

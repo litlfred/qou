@@ -8,7 +8,7 @@ $$
 
 Thus $a_{k+1} = h a_k + b_k$ and $b_{k+1} = a_k$, with initial conditions $a_0 = 0$ and $b_0 = 1$. See [Table 1](#tbl:markov-trace-axiomatic-closed-form-table1-data) for the direct enumeration.
 
-**Step 2: Expansion of the :refterm[proton]{#categorical-proton} word.** Using the recurrence, one expands:
+**Step 2: Expansion of the word.** Using the recurrence, one expands:
 
 $$
   \sigma_1^7 \sigma_2^4 \;=\; (a_7 \sigma_1 + b_7)(a_4 \sigma_2 + b_4)
@@ -32,7 +32,7 @@ $$
 
 The argument uses only the Hecke quadratic relation, the Markov axioms and cyclicity; no representation theory, seminormal (Hoefsmit–Wenzl) matrices or character tables enter. This is also why the value is forced: Steps 1 and 2 reduce the word to the basis, and on the basis Step 3 leaves no freedom, so any functional satisfying the three axioms takes the stated value on $\sigma_1^7\sigma_2^4$.
 
-## References
+**References**
 
 - [Jones 1987] *Hecke algebra representations of braid groups and link polynomials*, Annals of Math. **126**, 335-388.
 - [Kassel 1995] *Quantum Groups*, Springer GTM 155, Ch. III §3 (Markov trace via Frobenius integral).

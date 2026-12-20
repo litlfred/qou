@@ -101,7 +101,6 @@ Output: `d-frame-neutron-cyclotomic-rule.witness.json`.
 """
 from __future__ import annotations
 
-import json
 import pathlib
 import sys
 import time
@@ -109,8 +108,9 @@ import time
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 for _p in ("computations", "computations/markov", "computations/hecke",
-           "computations/substrate"):
+           "computations/substrate", "tools/qou-substrate/python"):
     sys.path.insert(0, str(REPO / _p))
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 import sympy as sp  # noqa: E402
 import hecke_symbolic as hs  # noqa: E402
@@ -285,7 +285,7 @@ def main() -> int:
         pathlib.Path(__file__).resolve().relative_to(
             REPO / "computations"))
     out = REPO / "computations" / "d-frame-neutron-cyclotomic-rule.witness.json"
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\n  allPassed = {witness['allPassed']}   "
           f"-> {out.relative_to(REPO)}")
     return 0 if witness["allPassed"] else 1

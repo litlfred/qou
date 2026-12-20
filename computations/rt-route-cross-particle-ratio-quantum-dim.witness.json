@@ -1,15 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-06T11:22:29.060311+00:00",
-  "commitSha": "d008450a263dc86a0ef46879a7331467de9e5803",
-  "assertions": [],
-  "allPassed": true,
+  "computedAt": "2026-12-16T06:44:00.138967+00:00",
+  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "durationMs": 0,
   "computation": "rt-route-cross-particle-ratio-quantum-dim",
   "scriptFile": "rt_route_cross_particle_ratio_quantum_dim.py",
-  "scriptHash": "301086f8f87c",
-  "scriptCommitSha": "78c74bc5ed41508eeaae49152a2f301530de648d",
+  "scriptHash": "9f5a6d352b32",
+  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,14 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -644,6 +643,14 @@
   "best_combinations": [
     {
       "N_key": "N=2",
+      "formula": "|J_N|·[N]_q·m_e (MeV)",
+      "total_deviation_pct": "63.8090910375310157682954566693880335604203630633192387889390",
+      "W_over_Z_dev_pct": "-28.8585104064717020419485185761345433424477680665585345201584",
+      "Z_over_H_dev_pct": "-3.55966880915706534986665315910963819848461312990601913714207",
+      "W_over_H_dev_pct": "-31.3909118219022483764802849341438520194879818668546851316385"
+    },
+    {
+      "N_key": "N=2",
       "formula": "|J_N|·N·m_e (MeV)",
       "total_deviation_pct": "63.8090910375310157682954566693880335604203630633192387889390",
       "W_over_Z_dev_pct": "-28.8585104064717020419485185761345433424477680665585345201584",
@@ -653,14 +660,6 @@
     {
       "N_key": "N=2",
       "formula": "|J_N|·m_e (MeV)",
-      "total_deviation_pct": "63.8090910375310157682954566693880335604203630633192387889390",
-      "W_over_Z_dev_pct": "-28.8585104064717020419485185761345433424477680665585345201584",
-      "Z_over_H_dev_pct": "-3.55966880915706534986665315910963819848461312990601913714207",
-      "W_over_H_dev_pct": "-31.3909118219022483764802849341438520194879818668546851316385"
-    },
-    {
-      "N_key": "N=2",
-      "formula": "|J_N|·[N]_q·m_e (MeV)",
       "total_deviation_pct": "63.8090910375310157682954566693880335604203630633192387889390",
       "W_over_Z_dev_pct": "-28.8585104064717020419485185761345433424477680665585345201584",
       "Z_over_H_dev_pct": "-3.55966880915706534986665315910963819848461312990601913714207",
@@ -692,7 +691,7 @@
     },
     {
       "N_key": "N=4",
-      "formula": "|J_N|·[N]_q·m_e (MeV)",
+      "formula": "|J_N|·m_e (MeV)",
       "total_deviation_pct": "179.958530474321814046117664363839534452611682220149244259119",
       "W_over_Z_dev_pct": "-58.7869320406297191696375653115428988468662732193592211725309",
       "Z_over_H_dev_pct": "-44.1776864525113537283538920864516117376028625472788960404499",
@@ -700,7 +699,7 @@
     },
     {
       "N_key": "N=4",
-      "formula": "|J_N|·m_e (MeV)",
+      "formula": "|J_N|·[N]_q·m_e (MeV)",
       "total_deviation_pct": "179.958530474321814046117664363839534452611682220149244259119",
       "W_over_Z_dev_pct": "-58.7869320406297191696375653115428988468662732193592211725309",
       "Z_over_H_dev_pct": "-44.1776864525113537283538920864516117376028625472788960404499",

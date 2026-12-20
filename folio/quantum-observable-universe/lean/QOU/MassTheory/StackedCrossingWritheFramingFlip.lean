@@ -42,7 +42,8 @@ theorem stacked_writhe_decompositions (z h : ℚ) (h1 : 1 - h ≠ 0) :
     muEffNeg2 z h - 1 = h * (1 - z + h) / (1 - h) := by
   unfold muEffPos2 muRawNeg2 muEffNeg2
   refine ⟨by ring, by ring, ?_⟩
-  field_simp [h1]
+  rw [div_sub_one h1]
+  congr 1
   ring
 
 /-- For `0 < h < z < 1`, writhe normalisation reverses the unbinding verdict of both

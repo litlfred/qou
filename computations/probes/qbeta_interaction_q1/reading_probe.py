@@ -4,6 +4,13 @@
 Readings are judged by sign consistency with the energy map they use; the CODATA numbers are
 printed last and are not used to decide anything.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json, sys
 from pathlib import Path
 _ROOT = Path(__file__).resolve().parents[3]
@@ -67,5 +74,5 @@ out["checks"] = [{"check": d, "pass": bool(c)} for d, c in checks]
 out["description"] = ("Addendum 3: reading of E0*F for the one-sided nucleon-rule lepton factor. "
                       "Linear and log energy maps; sign consistency decides, CODATA printed only.")
 out["q0Anchor"] = "proton"
-(Path(__file__).parent / "qbeta-one-sided-reading.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+atomic_write_json(Path(__file__).parent / "qbeta-one-sided-reading.witness.json", out, indent=2, ensure_ascii=True)
 sys.exit(0 if ok == len(checks) else 1)

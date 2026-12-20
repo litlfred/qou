@@ -38,6 +38,32 @@ and shows S_free per isotope so the magnitude of the exchange effect is explicit
 Output: symmetrized-binding-probe.witness.json
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590) order-zero E_0 routed + labelled, owner ruling 2026-11-20
 import json
@@ -204,7 +230,7 @@ def main() -> int:
         "S_free_bosonic_4He": float(frob(pp, 2) * frob(pn, 2)
                                     / ((tau_p ** 2) * (tau_n ** 2))),
     })
-    out = w.save()
+    out = _save_silent_witness(w)
     print(" STRUCTURAL: free & bound share the same identical-particle factor → it "
           "CANCELS in the log-ratio binding.")
     print(" ⇒ symmetrizing tr_free alone is inconsistent; the binding signal is the "

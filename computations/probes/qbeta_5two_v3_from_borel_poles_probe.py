@@ -149,10 +149,11 @@ BASIS = _HERE / "qbeta-5two-phi-series-engine.witness.json"
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-set_compute_dps()
+set_compute_dps(85)
 
-V3_GGM = mp.mpf("-7.69319081986683")          # published, GGM eq 234 | x=1
-V3_LEGACY = mp.mpf("-2.7580990292")           # corpus literal, provenance unknown
+V3_GGM = saddle_values("ggm")[2]               # published, GGM eq 234 | x=1
+_PROV_WIT = record_upstream(_HERE / "qbeta-5two-saddle-sum-rule-and-provenance.witness.json", _UPSTREAM_RECORDS)
+V3_LEGACY = mp.mpf(str(_PROV_WIT["data"]["provenance"]["legacy_V3"]))  # corpus literal, provenance unknown
 
 PADE_ORDERS = [(9, 10), (10, 11), (11, 12)]
 

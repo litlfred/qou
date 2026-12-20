@@ -35,6 +35,9 @@ def main():
         key = "positive" if sign > 0 else "negative"
         out[key] = {"T": {str(k): v for k, v in sorted(T.items())}, "L_over_lnd": mp.nstr(L / mp.log(d), 20)}
         print(key, sorted(T.items()), mp.nstr(L / mp.log(d), 12))
+    from qou_substrate.constants import Q_50_DIGIT_STR as _Q0_STAMP  # noqa: E402
+    out.update({"q0Anchor": "proton", "q0Value": _Q0_STAMP,
+                 "q0AnchorReason": "reads Q_MP (proton pin) for display"})
     (HERE / "all-bonds-deuteron.witness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
 
 

@@ -37,13 +37,14 @@ import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _path_bridge  # noqa: F401, E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from codata_2022_source import M_MU_OVER_M_E  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
 from codata_constants import M_E_MEV
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
 
     # Vol(4_1) EXACT = 2*Cl_2(pi/3); the literal printed 53 digits, correct to 19 (qou-ckbv)
     Vol_4_1 = 2 * mp.clsin(2, mp.pi / 3)
@@ -141,14 +142,14 @@ def main() -> int:
             r_check = cal3_residual(theta_zero)
             cal2_check = Vol_4_1 * mp.fabs(q_zero)**2 / mp.fabs(q_zero - 1)**2 - cal2_target
             refined.append({
-                "theta": str(theta_zero),
-                "theta_deg": float(theta_zero) * 180 / _NI.PI,
-                "q_real": str(q_zero.real),
-                "q_imag": str(q_zero.imag),
-                "cal2_residual": str(cal2_check),
-                "cal3_residual_MeV": str(r_check),
-                "abs_q": str(mp.fabs(q_zero)),
-                "is_real_axis": float(mp.fabs(q_zero.imag)) < 1e-15,
+                "theta": fmt(theta_zero),
+                "theta_deg": fmt(theta_zero * 180 / mp.pi),
+                "q_real": fmt(q_zero.real),
+                "q_imag": fmt(q_zero.imag),
+                "cal2_residual": fmt(cal2_check),
+                "cal3_residual_MeV": fmt(r_check),
+                "abs_q": fmt(mp.fabs(q_zero)),
+                "is_real_axis": mp.fabs(q_zero.imag) < mp.mpf("1e-15"),
             })
             deg = float(theta_zero) * 180 / _NI.PI
             print(f"  θ = {deg:+.6f}°  =>  q = {float(q_zero.real):+.10f} + {float(q_zero.imag):+.10f}i")
@@ -188,7 +189,7 @@ def main() -> int:
         "description": "Test 1 Phase A v2 — Apollonius parametrization on (CAL-2, CAL-3) for complex q under Q_β ansatz",
         "computation": "q_beta_complex_q_test1_phaseA_v2",
         "audit_only": True,
-        "precision_dps": 50,
+        "precision_dps": 85,
         "context": {
             "method": "1D parametrization on CAL-2 Apollonius circle; CAL-3 residual scanned on the circle then refined at sign changes",
             "source_audits": [
@@ -199,17 +200,17 @@ def main() -> int:
             "ansatz_status": "ANSATZ (per pre-archimedean-derivation-chain.md:391 'by construction')",
         },
         "constants": {
-            "Vol_4_1": str(Vol_4_1),
-            "cal2_target_m_mu_over_m_e": str(cal2_target),
-            "cal3_target_Q_beta_MeV": str(cal3_target),
-            "m_e_MeV": str(m_e),
+            "Vol_4_1": fmt(Vol_4_1),
+            "cal2_target_m_mu_over_m_e": fmt_datum(cal2_target, 10),
+            "cal3_target_Q_beta_MeV": fmt_datum(cal3_target, 11),
+            "m_e_MeV": fmt_datum(m_e, 11),
         },
         "apollonius_circle": {
-            "k_squared": str(k_sq),
-            "k": str(k),
-            "center_real": str(center),
-            "radius": str(radius),
-            "real_axis_intercepts": [str(center + radius), str(center - radius)],
+            "k_squared": fmt(k_sq),
+            "k": fmt(k),
+            "center_real": fmt(center),
+            "radius": fmt(radius),
+            "real_axis_intercepts": [fmt(center + radius), fmt(center - radius)],
         },
         "scan": {
             "N_samples": N,
@@ -226,13 +227,34 @@ def main() -> int:
     }
 
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    out = WitnessBuilder.wrap_legacy(
+    out = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "q-beta-complex-q-test1-phasea-v2", witness,
         script_path=__file__, engine="mpmath",
-    ).save()
+    ))
     print(f"\nWitness: {out}")
 
     return 0
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

@@ -48,6 +48,32 @@ Sub-ansätze (within the 2-row stratum):
 Output: `delta-lambda-2row-stratum.witness.json`.
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
@@ -67,7 +93,7 @@ if str(HERE) not in sys.path:
 
 
 from _precision import set_compute_dps, fmt  # noqa: E402
-set_compute_dps()
+set_compute_dps(85)
 
 from q_parameter import Q_MP  # noqa: E402
 
@@ -208,8 +234,8 @@ def _terms_for(atom: str, Z: int, N: int) -> list[dict]:
             rows = cached.get("by_partition")
             if rows and not cached.get("partial"):
                 return [{"partition": e["partition"],
-                         "y_at_q0": float(e["y_lambda"]),
-                         "chi_q_at_q0": float(e["chi_lambda"])}
+                         "y_at_q0": mp.mpf(str(e["y_lambda"])),
+                         "chi_q_at_q0": mp.mpf(str(e["chi_lambda"]))}
                         for e in rows]
             print(f"    NOTE: {name} is partial/empty — recomputing {atom}",
                   flush=True)
@@ -238,13 +264,15 @@ def analyse_2row_sector(atom: str, atom_data: dict) -> dict:
     for t in terms:
         lam = tuple(t["partition"])
         n_rows = len(lam)
-        c_l = mp.mpf(t["y_at_q0"]) * mp.mpf(t["chi_q_at_q0"])
+        y_mp = mp.mpf(str(t["y_at_q0"]))
+        chi_mp = mp.mpf(str(t["chi_q_at_q0"]))
+        c_l = y_mp * chi_mp
         rows_by_count.setdefault(n_rows, []).append({
             "lambda": list(lam),
-            "y_at_q0": float(t["y_at_q0"]),
-            "chi_q_at_q0": float(t["chi_q_at_q0"]),
-            "contribution": float(c_l),
-            "abs_contribution": float(abs(c_l)),
+            "y_at_q0": y_mp,
+            "chi_q_at_q0": chi_mp,
+            "contribution": c_l,
+            "abs_contribution": abs(c_l),
             "specht_dim": specht_dim(lam),
             "content_sum": content_sum(lam),
         })
@@ -266,14 +294,14 @@ def analyse_2row_sector(atom: str, atom_data: dict) -> dict:
     # ─── Sub-ansatz (e1) 2-row single-block sweep ───────────────
     e1_candidates = []
     for r in rows_2row:
-        c_l = mp.mpf(r["contribution"])
+        c_l = r["contribution"]
         if abs(c_l) < mp.mpf("1e-30"):
             continue
         delta = target_signed / c_l
         e1_candidates.append({
             "lambda": r["lambda"],
-            "delta": float(delta),
-            "abs_delta": float(abs(delta)),
+            "delta": delta,
+            "abs_delta": abs(delta),
         })
     e1_candidates.sort(key=lambda x: x["abs_delta"])
 
@@ -305,7 +333,7 @@ def analyse_2row_sector(atom: str, atom_data: dict) -> dict:
         "max_y": max(rows_2row, key=lambda r: r["y_at_q0"]),
         "max_abs_chi": max(rows_2row, key=lambda r: abs(r["chi_q_at_q0"])),
         "max_abs_contribution": max(rows_2row, key=lambda r: r["abs_contribution"]),
-        "max_dim_q": max(rows_2row, key=lambda r: float(dim_q_at_q0(tuple(r["lambda"])))),
+        "max_dim_q": max(rows_2row, key=lambda r: dim_q_at_q0(tuple(r["lambda"]))),
         "max_specht_dim": max(rows_2row, key=lambda r: r["specht_dim"]),
     }
     # Also test the "(3A - N, N)" canonical hypothesis
@@ -326,28 +354,31 @@ def analyse_2row_sector(atom: str, atom_data: dict) -> dict:
         "N": N,
         "n_partitions_total": len(terms),
         "n_partitions_2row": len(rows_2row),
-        "abs_tr_M": str(abs_tr_M),
-        "tr_M_signed": str(tr_M),
-        "contribution_total_abs": str(contribution_total),
-        "sector_mass_2row": str(mass_2row),
-        "sector_mass_gt_2row": str(mass_gt_2row),
-        "fraction_in_2row_sector": float(frac_2row),
+        "abs_tr_M": fmt(abs_tr_M),
+        "tr_M_signed": fmt(tr_M),
+        "contribution_total_abs": fmt(contribution_total),
+        "sector_mass_2row": fmt(mass_2row),
+        "sector_mass_gt_2row": fmt(mass_gt_2row),
+        "fraction_in_2row_sector": fmt(frac_2row),
         "rows_2row_top5": [
-            {"lambda": r["lambda"], "y": r["y_at_q0"],
-             "chi": r["chi_q_at_q0"], "abs_contrib": r["abs_contribution"]}
+            {"lambda": r["lambda"], "y": fmt(r["y_at_q0"]),
+             "chi": fmt(r["chi_q_at_q0"]), "abs_contrib": fmt(r["abs_contribution"])}
             for r in rows_2row[:5]
         ],
-        "e1_2row_single_block_top3": e1_candidates[:3],
+        "e1_2row_single_block_top3": [
+            {"lambda": x["lambda"], "delta": fmt(x["delta"]), "abs_delta": fmt(x["abs_delta"])}
+            for x in e1_candidates[:3]
+        ],
         "e2_2row_content_monotonic": {
-            "alpha": str(alpha_e2),
-            "norm_delta_2": str(norm_delta_e2),
+            "alpha": fmt(alpha_e2),
+            "norm_delta_2": fmt(norm_delta_e2),
         },
         "e3_2row_uniform": {
-            "delta": str(delta_e3),
+            "delta": fmt(delta_e3),
         },
         "e4_selector_hypotheses": {
             name: {"lambda": sel.get("lambda"),
-                   "abs_contribution": sel.get("abs_contribution", "n/a")}
+                   "abs_contribution": fmt(sel["abs_contribution"]) if "abs_contribution" in sel else "n/a"}
             for name, sel in selectors.items()
         },
         "canonical_3A_minus_N_N_predicted": list(canonical_lambda),
@@ -360,7 +391,7 @@ def main() -> int:
     # float64 from wedderburn_jones_markov; per-stratum analysis is
     # mostly mpmath but inherits float64 precision.
     from witness_base import WitnessBuilder
-    w = (WitnessBuilder("delta-lambda-2row-stratum", engine="python")
+    w = (WitnessBuilder("delta-lambda-2row-stratum", engine="mpmath")
          .set_description(
             "2-row Wedderburn stratum analysis follow-up to Proposal 1's "
             "empirical Δ_λ tabulation. The dominant block per atom always "
@@ -403,16 +434,16 @@ def main() -> int:
         print(f"    Σ |y χ| (total):    {float(r['contribution_total_abs']):.6f}")
         print(f"    Σ |y χ| (2-row):    {float(r['sector_mass_2row']):.6f}")
         print(f"    Σ |y χ| (>2-row):   {float(r['sector_mass_gt_2row']):.6e}")
-        print(f"    fraction in 2-row:  {r['fraction_in_2row_sector']*100:.4f}%")
+        print(f"    fraction in 2-row:  {float(mp.mpf(r['fraction_in_2row_sector']))*100:.4f}%")
         print(f"\n    2-row top-5 by |contribution|:")
         for row in r["rows_2row_top5"]:
             print(f"      λ = {str(row['lambda']):<14} "
-                  f"y = {row['y']:>10.6f}  χ = {row['chi']:>10.6f}  "
-                  f"|y·χ| = {row['abs_contrib']:>10.6f}")
+                  f"y = {float(mp.mpf(row['y'])):>10.6f}  χ = {float(mp.mpf(row['chi'])):>10.6f}  "
+                  f"|y·χ| = {float(mp.mpf(row['abs_contrib'])):>10.6f}")
 
         print(f"\n    Sub-ansätze inside 2-row stratum:")
         print(f"      (e1) single-block min |δ|: {r['e1_2row_single_block_top3'][0]['lambda']} "
-              f"|δ|={r['e1_2row_single_block_top3'][0]['abs_delta']:.4f}")
+              f"|δ|={float(mp.mpf(r['e1_2row_single_block_top3'][0]['abs_delta'])):.4f}")
         print(f"      (e2) Δ-monotonic α(c(λ)):  α={r['e2_2row_content_monotonic']['alpha'][:14]} "
               f"‖Δ‖₂={r['e2_2row_content_monotonic']['norm_delta_2'][:14]}")
         print(f"      (e3) Δ-uniform on 2-row:   δ={r['e3_2row_uniform']['delta'][:14]}")
@@ -430,9 +461,10 @@ def main() -> int:
     print("  " + "-" * 70)
     for atom, r in results.items():
         e1 = r['e1_2row_single_block_top3'][0] if r['e1_2row_single_block_top3'] else {}
-        print(f"  {atom:<6}{r['n']:>3}{r['fraction_in_2row_sector']*100:>11.4f}%"
+        e1_abs = float(mp.mpf(e1['abs_delta'])) if 'abs_delta' in e1 else float('nan')
+        print(f"  {atom:<6}{r['n']:>3}{float(mp.mpf(r['fraction_in_2row_sector']))*100:>11.4f}%"
               f"{str(e1.get('lambda', '?')):>14}"
-              f"{e1.get('abs_delta', float('nan')):>14.4f}"
+              f"{e1_abs:>14.4f}"
               f"{r['e3_2row_uniform']['delta'][:14]:>16}")
 
     # Test: which selector hypothesis recovers the actual λ* per atom?
@@ -472,7 +504,7 @@ def main() -> int:
         "prop:sigma-shell-from-beta-chain-derivation",
         "prop:categorical-mass-markov",
     ])
-    out = w.save()
+    out = _save_silent_witness(w)
     print(f"\n  Witness: {out}")
     return 0
 

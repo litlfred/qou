@@ -36,6 +36,15 @@ export default proposition({
   // is the row-cap obstruction the module is named for: the alternating
   // channel (1³) has dimension zero iff N < 3.
   lean: { ref: "qou:RowCapObstruction.weyl_dim_alt_eq_zero_iff" },
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/eightfold_way/eightfold_bring_klein_yjunction_l6a4_probe.py",
+    witness:
+      "computations/eightfold_way/eightfold-bring-klein-yjunction-l6a4.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): is standard and cited; its Lean statement is pending, and Worpitzky's identity with it" },
     { kind: "note", date: "2026-12-07", body: "Statement fix (review ew.json, verdict disagree): the italic statement now carries its conditions (dim V = 3, quantum Schur--Weyl duality cited as jimbo1986, hook-content formula cited as fulton1997) and names what `weyl_dim_alt_eq_zero_iff` and its module prove (the row-cap arithmetic). The Sym² paragraph said the Günaydin--Gürsey complex type was 'now proved rather than cited'; it now says 'is proved' and links prop:color-su3-from-g2, whose proof was harmonised to cite `colourTriple_not_selfConjugate`. The proof names that declaration and `BraidKnotOctonion/JimboActionKernel.lean` for the $N = 2$ half." },

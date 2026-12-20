@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
 """Addendum 5: the window a non-product final-state trace must land in."""
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json, sys
 from pathlib import Path
 _ROOT = Path(__file__).resolve().parents[3]
@@ -28,7 +35,6 @@ for name, (g, _) in maps.items():
     out["maps"][name] = {"E(n)-E(p)_MeV": mp.nstr(np_, 12), "x_for_pair_eq_me": mp.nstr(x, 15),
                          "x_in_window": bool(eN < x < eP), "Q_then_MeV": mp.nstr(Q, 12),
                          "cross_term_needed": mp.nstr(x - prod, 15)}
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 print("CODATA (printed only): Q_beta 0.78233 MeV, m_n-m_p 1.29333 MeV")
-(Path(__file__).parent / "qbeta-nonproduct-window.witness.json").write_text(
-    json.dumps({"description": "Addendum 5: window for a non-product final-state trace", "q0Anchor": "proton", **out}, indent=2) + "\n")
+atomic_write_json(Path(__file__).parent / "qbeta-nonproduct-window.witness.json", {"description": "Addendum 5: window for a non-product final-state trace", "q0Anchor": "proton", **out}, indent=2, ensure_ascii=True)

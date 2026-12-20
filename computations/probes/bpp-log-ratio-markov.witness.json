@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T17:36:07.821966+00:00",
-  "commitSha": "86c133daf79505fa24516b700eb05d1a6f27f3c4",
+  "computedAt": "2026-12-15T19:58:39.008550+00:00",
+  "commitSha": "db2b0fad62ac812870673219a069a14bf5c74550",
   "assertions": [
     {
       "name": "ratio_is_z_power_A2_borromean",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 66146,
+  "durationMs": 67275,
   "computation": "bpp-log-ratio-markov",
   "scriptFile": "bpp_log_ratio_markov_probe.py",
-  "scriptHash": "6c20d06a0422",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "ae609838a780",
+  "scriptCommitSha": "762e6da2d5892deb074a43df5528d93f4066cf9f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -67,7 +67,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -142,5 +142,8 @@
         "difference_bond_MeV": "1.851585613543003212897842"
       }
     ]
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "evaluates at q_parameter.Q_MP"
 }
