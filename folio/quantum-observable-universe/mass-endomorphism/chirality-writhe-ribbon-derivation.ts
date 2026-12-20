@@ -7,7 +7,7 @@ export default proposition({
   lean: {
     ref: "qou:QOU.BraidKnot.RibbonTwistRemainder.chirality_writhe_ribbon_remainder",
   },
-  uses: ["prop:hoefsmit-seminormal-form"],
+  uses: ["prop:hoefsmit-seminormal-form", "conj:chirality-from-frobenius-self-pairing"],
   cites: ["mathas1999", "kassel1995", "jones1987", "ram1997"],
   provedIn: {
     cite: "ram1997",
