@@ -2,7 +2,7 @@
 # qou-cfkj
 $schema: bean/1.0.0
 title: 'conj:ckm-hodge-dual-coupling bridge 1: a map from Bring isometries to maps of the fibre tau(V)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -12,7 +12,7 @@ tags:
     - ckm
     - vacuum-algebra
 created_at: 2026-12-18T21:15:00Z
-updated_at: 2026-12-18T21:15:00Z
+updated_at: 2026-12-20T15:00:00Z
 parent: qou-8lxd
 ---
 
@@ -21,3 +21,11 @@ Bridge 1 of conj:ckm-hodge-dual-coupling as restated over the rank-two vacuum al
 ## Done when
 
 A map from Aut^±(Bring) (or the relevant subgroup) to maps of tau(V) is constructed under which the orientation reversal goes to a map carrying Vac(V) onto its opposite, and the down->up coupling is shown to be the image of ((34),c) (narrative + Lean, no proof holes); or a no-go is proved; or the owner retires the bridge.
+
+
+## 2026-12-20 — claimed; candidate no-go for the multiplicity-plane route (EW lane drain)
+Uses the bridge-2 decomposition recorded on qou-89sw: H¹(B;R) ≅ 4' ⊗ M, M the multiplicity plane, Aut^±(B) = S5 × ⟨c⟩ (Riera–Rodríguez), c commuting with S5.
+- S5 acts on the 4' factor only (Schur), so every holomorphic isometry acts on M as the identity, and every antiholomorphic one (g·c) acts on M as σ = c*|_M. The isometry group's image in GL(M) is {1, σ}.
+- The premise needs X with XJ = JX (holomorphic) and σXσ = −X (orientation_odd in OrientationOddFlipPremise). 1: σ·1·σ = 1 ≠ −1. σ: σσσ = σ ≠ −σ, and σ anticommutes with J so is not holomorphic either (2 regular). So **no isometry of Bring, acting through H¹, gives the up/down flip on M**; in particular ((34), c) acts on M as σ.
+- The weak-strand swap (34) acts on the 4' factor (the C5 lines, sign −1 on the coupling line, PR 15808), not on M. So the isometry data lives in the 4' factor and the coupling X lives in M; holomorphic + orientation-odd forces X = rJ (holomorphic_definite_cp_parity), the Hodge star itself, a Kähler datum rather than an isometry image. This points bridge 1 back at qou-jyhx (why the up/down coupling is J).
+Narrowed open question: either a functor to maps of τ(V) that does not factor through H¹ (none known), or restate bridge 1 as "X = rJ" and drop the isometry-image wording. Lean for the no-go is a few PlaneEndo lines (images {1,σ} not orientation-odd); content change needs an owner card.
