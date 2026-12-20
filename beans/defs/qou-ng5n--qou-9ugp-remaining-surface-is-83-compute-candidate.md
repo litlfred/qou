@@ -1,5 +1,6 @@
 ---
 # qou-ng5n
+$schema: bean/1.0.0
 title: qou-9ugp remaining surface is 83 COMPUTE candidates, not the 48 reported — 35 in computations/ top level are counted nowhere
 status: todo
 type: task

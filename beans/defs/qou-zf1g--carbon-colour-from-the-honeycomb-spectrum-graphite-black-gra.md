@@ -1,5 +1,6 @@
 ---
 # qou-zf1g
+$schema: bean/1.0.0
 title: 'Carbon colour from the honeycomb spectrum: graphite black, graphene absorbs pi*alpha'
 status: todo
 type: task

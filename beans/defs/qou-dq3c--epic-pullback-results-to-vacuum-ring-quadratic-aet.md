@@ -1,5 +1,6 @@
 ---
 # qou-dq3c
+$schema: bean/1.0.0
 title: 'Epic: Pullback results to vacuum ring & quadratic aether extension; clarify QU vs QOU axioms vs transcription functor and clean up hypotheses'
 status: in-progress
 type: epic

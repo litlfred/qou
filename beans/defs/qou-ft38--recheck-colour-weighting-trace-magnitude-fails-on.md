@@ -1,5 +1,6 @@
 ---
 # qou-ft38
+$schema: bean/1.0.0
 title: 'RECHECK: colour-weighting trace magnitude fails on β_Bor (reference witness on the other word)'
 status: in-progress
 type: task

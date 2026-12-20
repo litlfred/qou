@@ -1,5 +1,6 @@
 ---
 # qou-zf3a
+$schema: bean/1.0.0
 title: Licence, registration and HAPI fetch for HITRAN
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-tfe7
+$schema: bean/1.0.0
 title: Drain Remaining 51 CODATA-2018 137.035999084, 7 Muon 137.035944, and 17 pyhecke Float64 Constants Across Compute Scripts
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-8vvq
+$schema: bean/1.0.0
 title: 'RECHECK: aoperator A=5 crosscheck — combiner vs transfer disagree by 28.8 (rel) on β_Bor'
 status: in-progress
 type: task

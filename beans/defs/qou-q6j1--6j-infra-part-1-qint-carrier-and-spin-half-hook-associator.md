@@ -1,5 +1,6 @@
 ---
 # qou-q6j1
+$schema: bean/1.0.0
 title: '6j infra part 1: qInt / qFact / qBinom carrier and the spin-1/2 hook associator'
 status: completed
 type: task

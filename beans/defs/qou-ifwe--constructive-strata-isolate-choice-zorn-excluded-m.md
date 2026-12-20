@@ -1,5 +1,6 @@
 ---
 # qou-ifwe
+$schema: bean/1.0.0
 title: Constructive, analytic & divided-power stratification — isolate choice, Zorn, EM & noncomputable/analytic defs and move R/Q statements to CommRing R
 status: in-progress
 type: milestone

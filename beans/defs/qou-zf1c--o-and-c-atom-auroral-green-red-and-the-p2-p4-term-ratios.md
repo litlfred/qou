@@ -1,5 +1,6 @@
 ---
 # qou-zf1c
+$schema: bean/1.0.0
 title: 'O and C atom: auroral green/red and the p2/p4 term ratios'
 status: todo
 type: task

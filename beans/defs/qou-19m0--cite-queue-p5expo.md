@@ -1,5 +1,6 @@
 ---
 # qou-19m0
+$schema: bean/1.0.0
 title: Cite queue (P5.EXPO)
 status: completed
 type: feature

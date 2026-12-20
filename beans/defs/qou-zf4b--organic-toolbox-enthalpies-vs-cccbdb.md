@@ -1,5 +1,6 @@
 ---
 # qou-zf4b
+$schema: bean/1.0.0
 title: Organic toolbox enthalpies vs CCCBDB
 status: todo
 type: task

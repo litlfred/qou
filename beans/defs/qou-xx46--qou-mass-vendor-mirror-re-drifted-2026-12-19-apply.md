@@ -1,5 +1,6 @@
 ---
 # qou-xx46
+$schema: bean/1.0.0
 title: 'qou-mass vendor mirror re-drifted 2026-12-19: --apply touches 21 modules and 125 witnesses'
 status: todo
 type: task

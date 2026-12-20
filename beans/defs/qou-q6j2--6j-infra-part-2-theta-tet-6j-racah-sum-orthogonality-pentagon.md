@@ -1,5 +1,6 @@
 ---
 # qou-q6j2
+$schema: bean/1.0.0
 title: '6j infra part 2: theta, tetrahedron, cleared 6j symbol, Racah sum, orthogonality, pentagon, symmetries'
 status: in-progress
 type: task

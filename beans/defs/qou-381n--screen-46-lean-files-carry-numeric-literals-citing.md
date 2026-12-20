@@ -1,5 +1,6 @@
 ---
 # qou-381n
+$schema: bean/1.0.0
 title: 'SCREEN: 46 Lean files carry numeric literals citing a producer whose witness no longer matches its source — 1 confirmed (JetOrderIndependence), 45 unverified'
 status: todo
 type: task

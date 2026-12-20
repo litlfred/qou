@@ -2,7 +2,7 @@
 # qou-ref10
 $schema: bean/1.0.0
 title: 'TASK: ten lean.refs with no formalisation — and two of them DO exist elsewhere'
-status: todo
+status: completed
 type: task
 priority: medium
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-ref
     - reorg-2026-10-04
 created_at: 2026-08-08T13:00:00Z
-updated_at: 2026-11-29T10:24:20Z
+updated_at: 2026-12-20T11:20:00Z
 parent: qou-6qbv
 ---
 
@@ -97,3 +97,6 @@ of four stated properties formalised). Those need formalisation, not a repoint.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-20 closed
+On main d50adb012f all ten refs resolve: JSJ and Weierstrass were repointed earlier; the seven module refs exist; `QOU.BraidKnot.GBResidueSpectralSum.spectral_decomposition` is a class field (namespace QOU.BraidKnot, file QOU/BraidsAndKnots/GBResidueSpectralSum.lean) that lean-ref-check.py reports missing only because its source scan does not index fields. Thread "Rank tractable gaps in the N-table top hierarchy".

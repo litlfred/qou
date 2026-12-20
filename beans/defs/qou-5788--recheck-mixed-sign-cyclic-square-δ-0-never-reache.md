@@ -1,5 +1,6 @@
 ---
 # qou-5788
+$schema: bean/1.0.0
 title: 'RECHECK: mixed-sign cyclic square — ''Δ = 0 never reached'' fails on β_Bor (9 of 3024)'
 status: todo
 type: task

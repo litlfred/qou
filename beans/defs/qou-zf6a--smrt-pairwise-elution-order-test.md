@@ -1,5 +1,6 @@
 ---
 # qou-zf6a
+$schema: bean/1.0.0
 title: SMRT pairwise elution-order test
 status: todo
 type: task

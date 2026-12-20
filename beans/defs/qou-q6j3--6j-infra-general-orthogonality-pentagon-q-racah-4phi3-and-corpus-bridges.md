@@ -1,5 +1,6 @@
 ---
 # qou-q6j3
+$schema: bean/1.0.0
 title: '6j infra: general orthogonality, Biedenharn-Elliott pentagon, q-Racah 4phi3 identification, and bridges to the existing corpus'
 status: todo
 type: task

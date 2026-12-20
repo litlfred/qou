@@ -1,5 +1,6 @@
 ---
 # qou-ty63
+$schema: bean/1.0.0
 title: 'Witness drift found 2026-12-19: 31 producers whose re-run on main changes their witness'
 status: in-progress
 type: task

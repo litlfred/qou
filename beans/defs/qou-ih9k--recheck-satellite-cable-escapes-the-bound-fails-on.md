@@ -1,5 +1,6 @@
 ---
 # qou-ih9k
+$schema: bean/1.0.0
 title: 'RECHECK: satellite cable — ''escapes the bound'' fails on β_Bor (ratio 0.193 vs 4.99)'
 status: in-progress
 type: task

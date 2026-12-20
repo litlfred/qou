@@ -1,5 +1,6 @@
 ---
 # qou-qdwi
+$schema: bean/1.0.0
 title: 'Tranche 5 (Monograph Hypothesis Alignment): Upfront V0/V1/V2/QU/QOU/tau reference boundary & block-statement hypothesis cleanup'
 status: todo
 type: task

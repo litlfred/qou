@@ -1,5 +1,6 @@
 ---
 # qou-ftuv
+$schema: bean/1.0.0
 title: LP-dual witnesses carry raw float64 by construction — draining needs the shared contract changed
 status: todo
 type: task

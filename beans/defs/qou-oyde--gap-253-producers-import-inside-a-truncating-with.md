@@ -1,5 +1,6 @@
 ---
 # qou-oyde
+$schema: bean/1.0.0
 title: 'GAP: 253 producers import inside a truncating with-open(w); one has already destroyed its witness on main'
 status: completed
 type: task

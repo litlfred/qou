@@ -1,5 +1,6 @@
 ---
 # qou-zf1d
+$schema: bean/1.0.0
 title: 'O2 singlet bands: A band, B band, blue liquid oxygen'
 status: todo
 type: task

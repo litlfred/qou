@@ -1,5 +1,6 @@
 ---
 # qou-zf1f
+$schema: bean/1.0.0
 title: 'C2 Swan bands: the blue-green of flames'
 status: todo
 type: task

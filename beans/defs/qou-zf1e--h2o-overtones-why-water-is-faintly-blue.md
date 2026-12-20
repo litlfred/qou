@@ -1,5 +1,6 @@
 ---
 # qou-zf1e
+$schema: bean/1.0.0
 title: 'H2O overtones: why water is faintly blue'
 status: todo
 type: task

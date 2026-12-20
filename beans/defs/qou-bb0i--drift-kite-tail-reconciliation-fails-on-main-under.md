@@ -1,5 +1,6 @@
 ---
 # qou-bb0i
+$schema: bean/1.0.0
 title: 'DRIFT: kite-tail reconciliation fails on main under both intra words'
 status: todo
 type: task

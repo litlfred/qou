@@ -1,5 +1,6 @@
 ---
 # qou-zf5b
+$schema: bean/1.0.0
 title: Preregistered elution-order signs for C6 isomers
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-zf3b
+$schema: bean/1.0.0
 title: Isotopologue rotational ratios B(H2)/B(D2), B(H2O)/B(D2O)
 status: completed
 type: task

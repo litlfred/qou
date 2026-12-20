@@ -1,5 +1,6 @@
 ---
 # qou-4dm5
+$schema: bean/1.0.0
 title: 'Lean: one Markov factor z per inter-block connector (connected-sum multiplicativity of the Ocneanu trace)'
 status: in-progress
 type: task

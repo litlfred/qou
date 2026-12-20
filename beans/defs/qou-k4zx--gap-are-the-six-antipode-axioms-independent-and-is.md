@@ -1,5 +1,6 @@
 ---
 # qou-k4zx
+$schema: bean/1.0.0
 title: 'GAP: are the six antipode axioms independent, and is the braiding instance over-applied?'
 status: todo
 type: task

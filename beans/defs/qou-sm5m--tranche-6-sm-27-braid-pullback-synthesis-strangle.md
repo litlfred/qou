@@ -1,5 +1,6 @@
 ---
 # qou-sm5m
+$schema: bean/1.0.0
 title: 'Tranche 6 (SM-27 Braid-Pullback Synthesis): Strangle SM-27 hub wrappers & formalize Five Master Theorems unifying all 27 SM rows'
 status: in-progress
 type: task
