@@ -6,7 +6,7 @@ As $q$ varies from $1$ to $\infty$:
 | Regime | $q$ | $j(\mathcal{E}_q)$ | Physics |
 |--------|-----|----------|---------|
 | Classical | $q = 1$ | $128$ | No crossing asymmetry; $E_1$ is smooth |
-| Sub-golden | $q < 1/\varphi^2$ | undefined | $\mathcal{E}_q$ singular; no stable color fibers |
-| Golden threshold | $q = 1/\varphi^2$ | $\to \infty$ | Cusp; color degeneration |
+| Sub-golden | $q < 1/\varphi^2$ | finite, $< 1728$ | $\mathcal{E}_q$ smooth with $r < 0$; no stable color fibers |
+| Golden threshold | $q = 1/\varphi^2$ | $1728$ (maximum) | $r = 0$; $\mathcal{E}_q$ is $y^2 = x^3 + x$, smooth, with an extra symmetry of order $4$ |
 | Physical | the :refterm[aether]{#aether} $q$ | $129.9$ | The observed universe; $\mathcal{E}_q$ smooth with $\Delta < 0$ |
-| Deep quantum | $q \to \infty$ | $\to 0$ | $j \to 0$; curve approaches CM curve |
+| Deep quantum | $q \to \infty$ | $\to 128$ | $j \to 128$, the classical value at $q = 1$ |

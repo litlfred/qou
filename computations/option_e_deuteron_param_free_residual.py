@@ -27,16 +27,17 @@ from pathlib import Path
 from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 from mpmath import mpf, mp
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
-from _precision import set_compute_dps  # noqa: E402
-from codata_constants import AME_B_DEUTERON_MEV_VALIDATION
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
 
 # Precision must be raised BEFORE the module-scope constants below: at
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
-mp.dps = 50
+set_compute_dps(85)
+from codata_constants import AME_B_DEUTERON_MEV_VALIDATION
 
 
-M_E_MEV = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 B_D_AME_MEV = AME_B_DEUTERON_MEV_VALIDATION  # deuteron binding (AME), as used in v6/v7
 # ARCHIVAL: the v9-era substrate literal, 243,000 ppb (0.024 %) from
 # both live pins. NOT migrated on purpose — these files ARE the record
@@ -108,7 +109,7 @@ def load_y(repo_root):
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     repo_root = Path(__file__).resolve().parent.parent
 
     chi_free, chi_atom = load_chi(repo_root)
@@ -127,16 +128,18 @@ def main() -> int:
         S += term
         per_lambda.append({
             "lambda": str(p),
-            "y": str(y[p]),
-            "chi_atom": str(chi_atom[p]),
+            "y": fmt(y[p]),
+            "chi_atom": fmt(chi_atom[p]),
             "sgn_w0": sgn,
             "f_lambda": int(f_lam),
-            "term": str(term),
+            "term": fmt(term),
         })
 
     B_pred = M_E_MEV * abs(S)
-    rel_err_pct = float((B_pred - B_D_AME_MEV) / B_D_AME_MEV * 100)
-    captured = float(B_pred / B_D_AME_MEV * 100)
+    rel_err_pct_mp = (B_pred - B_D_AME_MEV) / B_D_AME_MEV * 100
+    captured_mp = B_pred / B_D_AME_MEV * 100
+    rel_err_pct = float(rel_err_pct_mp)
+    captured = float(captured_mp)
     residual_pred = S  # signed Δ_λ residual prediction in m_e
     unaccounted = target_signed - (-abs(S))  # m_e still missing
     c_knot = B_D_AME_MEV / (M_E_MEV * abs(S))  # the fitted back-solve factor
@@ -166,26 +169,26 @@ def main() -> int:
             "'does_not_close'."
         ),
         "scriptFile": "option_e_deuteron_param_free_residual.py",
-        "precisionMetadata": {"compute_dps": 50, "output_dps": 30},
+        "precisionMetadata": {"compute_dps": 85, "output_dps": 60},
         "closure_status": "does_not_close",
         "is_closure_candidate": False,
         "inputs_provenance": {
             "chi_lambda": "atom-chi-rust-d.witness.json (interface-inclusive)",
             "y_lambda": "chi-deuteron-h6-at-q0-50dps.witness.json",
-            "m_e_MeV": str(M_E_MEV),
-            "B_D_AME_MeV": str(B_D_AME_MEV),
-            "q_0": str(Q_0),
+            "m_e_MeV": fmt_datum(M_E_MEV, 11),
+            "B_D_AME_MeV": fmt_datum(B_D_AME_MEV, 8),
+            "q_0": fmt_datum(Q_0, 11),
         },
         "deuteron_residual": {
-            "target_signed_m_e": str(target_signed),
-            "sum_signed_m_e": str(S),
-            "B_pred_MeV": str(B_pred),
-            "B_AME_MeV": str(B_D_AME_MEV),
-            "rel_err_pct": rel_err_pct,
-            "captured_fraction_pct": captured,
-            "residual_pred_signed_m_e": str(-abs(S)),
-            "unaccounted_m_e": str(unaccounted),
-            "C_knot_backsolve_factor": str(c_knot),
+            "target_signed_m_e": fmt(target_signed),
+            "sum_signed_m_e": fmt(S),
+            "B_pred_MeV": fmt(B_pred),
+            "B_AME_MeV": fmt_datum(B_D_AME_MEV, 8),
+            "rel_err_pct": fmt(rel_err_pct_mp),
+            "captured_fraction_pct": fmt(captured_mp),
+            "residual_pred_signed_m_e": fmt(-abs(S)),
+            "unaccounted_m_e": fmt(unaccounted),
+            "C_knot_backsolve_factor": fmt(c_knot),
             "C_knot_note": "C_knot == B_AME/(m_e·|Σ|); a back-solve, not a derived factor; matches retraction 5.852",
         },
         "per_lambda_terms": per_lambda,

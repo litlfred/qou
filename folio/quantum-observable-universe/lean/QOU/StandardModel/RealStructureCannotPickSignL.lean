@@ -22,8 +22,8 @@ theorem real_matrix_trace_zero :
       a * d - b * c = -1 → a + d = 0 := by
   decide
 
-theorem linear_map_cannot_separate_signs {M : Type*} [AddCommGroup M] [Module (ZMod 3) M]
-    (f : M →ₗ[ZMod 3] M) (L : M) (h : f L = L) : f (-L) = -L := by
+theorem linear_map_cannot_separate_signs {M : Type*} [AddCommGroup M]
+    (f : M →+ M) (L : M) (h : f L = L) : f (-L) = -L := by
   rw [map_neg, h]
 
 end QOU.StandardModel.RealStructureCannotPickSignL

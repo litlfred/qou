@@ -46,14 +46,15 @@ import _path_bridge as _bridge  # noqa: E402, F401
 
 from mpmath import mp, mpf, cos, sqrt  # noqa: E402
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from witness_base import WitnessBuilder  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     wb = WitnessBuilder("qbeta-sa-qa-chain-gamma", engine="mpmath")
 
     q = Q_MP
@@ -133,7 +134,8 @@ def main() -> int:
         print(f"  Q_N{k} = {mp.nstr(Q_partial[k], 14):>22} MeV  "
               f"err = {err_ppb:+12.4f} ppb")
     final_k = max(Q_partial.keys())
-    final_err_ppb = float((Q_partial[final_k] - Q_codata) / Q_codata * 1e9)
+    final_err_ppb_mp = (Q_partial[final_k] - Q_codata) / Q_codata * mpf(10) ** 9
+    final_err_ppb = float(final_err_ppb_mp)
 
     # Step 3: c_{k+1}/c_k trend
     print()
@@ -152,9 +154,9 @@ def main() -> int:
         ratio_normalized = ratio / one_over_u
         ratios.append({
             "k": k,
-            "c_k": mp.nstr(c_ks[k], 18),
-            "c_{k+1}/c_k": float(ratio),
-            "c_{k+1}/c_k / (1/u)": float(ratio_normalized),
+            "c_k": fmt(c_ks[k]),
+            "c_{k+1}/c_k": fmt(ratio),
+            "c_{k+1}/c_k / (1/u)": fmt(ratio_normalized),
         })
         print(f"  k={k}: c_{k_next}/c_{k} = {mp.nstr(ratio, 12):>18}  "
               f"normalized: {float(ratio_normalized):.4f} "
@@ -197,38 +199,40 @@ def main() -> int:
     # Witness assertions
     wb.add_assertion(
         "q_N_7_matches_q_codata_within_1_ppb",
-        computed=Q_partial[final_k],
-        expected=Q_codata,
-        tolerance=mpf("1e-9"),
+        computed=fmt(Q_partial[final_k]),
+        expected=fmt_datum(Q_codata, 11),
+        tolerance="1e-9",
         source="cal-anchored c_3..c_7 by construction give Q_codata",
     )
     wb.add_assertion(
         "q_a_finite_at_q_0_no_pole",
-        computed=mp.isfinite(Q_A) and abs(Q_A) > mpf("1e-10"),
-        expected=True,
+        computed="1" if (mp.isfinite(Q_A) and abs(Q_A) > mpf("1e-10")) else "0",
+        expected="1",
+        tolerance="0",
         source="Q_A = m_e · |q²−2q−1| · (q+1) / (2q³) — polynomial in q, finite at q₀ ≈ 1.11",
     )
     wb.add_assertion(
         "cos_alpha_bhbar_finite_bounded_at_q_0",
-        computed=abs(N1_factor) <= mpf(1) + mpf("1e-30"),
-        expected=True,
+        computed="1" if (abs(N1_factor) <= mpf(1) + mpf("1e-30")) else "0",
+        expected="1",
+        tolerance="0",
         source="cosine is bounded by 1 in absolute value",
     )
 
-    wb.add_data("u_substrate", mp.nstr(u, 30))
-    wb.add_data("one_over_u_substrate", mp.nstr(one_over_u, 30))
-    wb.add_data("q_a_at_q0_MeV", mp.nstr(Q_A, 30))
-    wb.add_data("cos_factor_at_q0", mp.nstr(N1_factor, 30))
-    wb.add_data("q_codata_MeV", mp.nstr(Q_codata, 30))
+    wb.add_data("u_substrate", fmt(u))
+    wb.add_data("one_over_u_substrate", fmt(one_over_u))
+    wb.add_data("q_a_at_q0_MeV", fmt(Q_A))
+    wb.add_data("cos_factor_at_q0", fmt(N1_factor))
+    wb.add_data("q_codata_MeV", fmt_datum(Q_codata, 11))
     wb.add_data("partial_products_pi_k_at_u_sub", {
-        str(k): mp.nstr(pp, 30) for k, pp in partial_products.items()
+        str(k): fmt(pp) for k, pp in partial_products.items()
     })
-    wb.add_data("c_k_extracted", {str(k): mp.nstr(c, 30) for k, c in c_ks.items()})
+    wb.add_data("c_k_extracted", {str(k): fmt(c) for k, c in c_ks.items()})
     wb.add_data("q_n_partial_MeV", {
-        str(k): mp.nstr(qn, 30) for k, qn in Q_partial.items()
+        str(k): fmt(qn) for k, qn in Q_partial.items()
     })
     wb.add_data("c_k_plus_1_over_c_k_ratios", ratios)
-    wb.add_data("final_q_n_err_ppb", final_err_ppb)
+    wb.add_data("final_q_n_err_ppb", fmt(final_err_ppb_mp))
     wb.add_data("pole_not_in_q_a_cos", bool(pole_NOT_in_qa_cos))
     wb.add_data("interpretation", (
         "Family γ canonical decomposition verified: Q_A and cos at q₀ are "

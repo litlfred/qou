@@ -85,7 +85,10 @@ def main() -> None:
     print()
 
     # Numerical at q_0
-    q_0_str = json.load(open(_pb.witness_path("q-pinning-50-digit.witness.json", HERE)))["derived_50_digit"]["q"]
+    # q0 (proton pin, ruling 2026-11-28, via q_parameter so QOU_Q0_ANCHOR=muon still
+    # selects muon; it read the muon anchor file q-pinning-50-digit directly, qou-1c4y)
+    from q_parameter import q_str  # noqa: E402
+    q_0_str = q_str(50)
     # 50, not 30: the pin string carries 50 digits and the consumers of this
     # witness work at 50 dps, so evaluating at 30 discards precision that is
     # present in the input.

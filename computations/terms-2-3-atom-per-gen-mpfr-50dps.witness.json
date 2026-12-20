@@ -1,15 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T09:31:01.281133+00:00",
-  "commitSha": "f8612ad245261ab15b3b6f43f990348ff4800cde",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 6,
+  "computedAt": "2026-12-16T08:02:04.363032+00:00",
+  "commitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
+  "durationMs": 5,
   "computation": "terms-2-3-atom-per-gen-mpfr-50dps",
   "scriptFile": "terms_2_3_atom_per_gen_mpfr_50dps.py",
-  "scriptHash": "274d1e950a08",
-  "scriptCommitSha": "3f63d180a4b8bfaa425f98971fe64eb17fe32670",
+  "scriptHash": "125ff1a5d731",
+  "scriptCommitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,14 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "825fe60e51bf0442"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -45,7 +44,8 @@
       "tritium",
       "helium3"
     ],
-    "precision_dps": 50
+    "precision_dps": 50,
+    "vhat_weights": "pre-convention-D mixture (q-Plancherel W_sym/W_std/W_alt), kept by owner ruling 2026-11-20 until the Phi_q pole (qou-2tuv) is resolved; convention-D z*a+b gives m_p/m_e = inf (PR #8590)"
   },
   "results": [
     {

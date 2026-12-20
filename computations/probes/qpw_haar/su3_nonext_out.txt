@@ -1,0 +1,6 @@
+P8 Delta(D)=D(x)D: True
+monomials 715
+ideal pivots 10
+rows 22761 built in 0.4s
+modular rank 715 of 715 in 0.1s
+81 pairs, mismatches: 0

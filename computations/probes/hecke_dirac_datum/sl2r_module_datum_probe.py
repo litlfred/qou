@@ -23,6 +23,13 @@ Exact sympy over Q(q, sqrt(q^4+q^2+1)); point values at the proton-pinned q0 wit
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -118,7 +125,7 @@ def main():
     from qou_substrate.witness import WitnessBuilder  # noqa: PLC0415
     WitnessBuilder.stamp_staleness_metadata(out, script_path=__file__, engine="sympy", q0_anchor="proton")
     p = HERE / "sl2r-module-datum.witness.json"
-    p.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(p, out, indent=2, ensure_ascii=True)
     print("wrote", p)
 
 

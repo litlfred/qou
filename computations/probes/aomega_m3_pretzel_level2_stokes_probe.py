@@ -78,6 +78,13 @@ mpmath appears only in the numerical gates, at mp.dps = 30.  No float64 anywhere
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import os
 import time
@@ -674,9 +681,7 @@ def main():
     }
     _WB.stamp_staleness_metadata(wit, script_path=__file__, engine=None, q0_anchor=False)
     out = os.path.join(HERE, "aomega-m3-pretzel-level2-stokes.witness.json")
-    with open(out, "w") as fh:
-        json.dump(wit, fh, indent=2, ensure_ascii=False)
-        fh.write("\n")
+    atomic_write_json(out, wit, indent=2, ensure_ascii=False)
     nfail = sum(1 for a in assertions if not a["passed"])
     print(f"\n witness: {out}\n assertions: {len(assertions) - nfail}/{len(assertions)} passed  "
           f"[{time.time() - t0:.0f}s]")

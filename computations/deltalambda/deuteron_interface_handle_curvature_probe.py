@@ -54,7 +54,7 @@ from _precision import fmt, set_compute_dps  # noqa: E402
 
 # NO-FLOAT64 (AGENTS.md, owner directive 2026-08-18: "PROBES ARE NOT EXEMPT").
 # dps raised at MODULE scope, before the first mpf below is constructed.
-set_compute_dps()
+set_compute_dps(85)
 
 from hecke_characters import build_seminormal_matrices_mp  # noqa: E402
 
@@ -239,6 +239,7 @@ def main() -> None:
             "handles": "A_a=ρ_λ(σ2) [interface], A_b=ρ_λ(σ3) [neutron-adjacent] — the unique non-abelian pair",
         },
         "results": {
+            "weight_family": "quantum_plancherel_dq2_over_n_factorial",
             "per_partition": rows,
             "all_Fq_traceless": bool(all_traceless),
             "all_proton_neutron_far_commute": bool(all_far_commute),

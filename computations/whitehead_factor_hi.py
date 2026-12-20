@@ -25,13 +25,22 @@ from whitehead_weightblock_numeric import reduced_at_root  # noqa: E402
 from whitehead_c0_mpmath import fig8_exact_logJ, fit_c0, VOL_WHITEHEAD, VOL_4_1  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 OUT = Path(__file__).resolve().parent / "whitehead-factor-hi.witness.json"
-# EXACT-root anchors (mpmath) from the merged whitehead-c0-mpmath tower; the
-# float64 δ-extrap tower (N≥16) carries ~1e-3, so these anchor the low-N scale.
-SEED = {6: 362.3920528929998, 8: 1635.4283652320307,
-        10: 7062.35924065477, 12: 29287.27767465885, 14: 117161.33858}
+_C0_UPSTREAM = json.loads(
+    (Path(__file__).resolve().parent / "whitehead-c0-mpmath.witness.json").read_text(
+        encoding="utf-8"
+    )
+)["whitehead_exact_values"]
+# EXACT-root anchors (mpmath) from the merged whitehead-c0-mpmath tower (N=6..12)
+# plus this probe's exact-root N=14 evaluation; the float64 δ-extrap tower
+# (N>=16) carries ~1e-3, so these anchor the low-N scale.
+SEED = {
+    **{int(k): float(v) for k, v in _C0_UPSTREAM.items()},
+    14: 117161.33858,
+}
 
 
 def write(vals, note):
@@ -59,10 +68,13 @@ def write(vals, note):
         "computation": "whitehead_factor_hi", "audit_only": True,
         "precision": "mpmath dps=50 exact-root, weight-block engine",
         "vol_4G": str(VOL_WHITEHEAD),
-        "figure_eight_calibration_c0": c0_fig, "figure_eight_target": float(-mp.log(3)/4),
-        "whitehead_values": {str(N): vals[N] for N in Nw},
-        "c0_fits": fits, "c0_mean": c0, "c0_spread": spread,
-        "factor": factor, "nearest_factor": nearest, "note": note,
+        "figure_eight_calibration_c0": f"{c0_fig:.15g}",
+        "figure_eight_target": mp.nstr(-mp.log(3) / 4, 25),
+        "whitehead_values": {str(N): f"{vals[N]:.15g}" for N in Nw},
+        "c0_fits": {k: f"{v:.15g}" for k, v in fits.items()},
+        "c0_mean": f"{c0:.15g}",
+        "c0_spread": f"{spread:.15g}",
+        "factor": f"{factor:.15g}", "nearest_factor": nearest, "note": note,
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     # Provenance stamp (bean qou-4un2): this producer writes its
@@ -74,7 +86,7 @@ def write(vals, note):
     w.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         w, script_path=__file__, engine=None, q0_anchor=False)
-    OUT.write_text(json.dumps(w, indent=2))
+    atomic_write_json(OUT, w)
     print(f"  [{note}] N={Nw[-1] if Nw else '-'}  c0={c0:.4f}±{spread:.4f}  factor={factor:.3f}->{nearest}", flush=True)
 
 

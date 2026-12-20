@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "poulain-dandecy2023-habilitation",
+  "type": "article",
+  "title": "Centralisers and Hecke algebras in Representation Theory with applications to Knots and Physics",
+  "author": [
+    {
+      "family": "Poulain d'Andecy",
+      "given": "Loïc"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "number": "arXiv:2304.00850",
+  "URL": "https://arxiv.org/abs/2304.00850",
+  "note": "ACCESS: arXiv open page; licence of the arXiv copy not checked (arxiv.org blocked from this container, and the uploaded copy prints no licence). PDF read for this ingest 2026-12-12 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages and DOI (authors, title, year and arXiv number are from the PDF itself). Habilitation memoir (Universite de Reims), 81 pp, arXiv v1 of 3 Apr 2023. Depth: abstract, introduction and contents read; chapters not read. Verdict: surveys Schur-Weyl duality for the Hecke algebra, Markov traces on braid-group quotients and link invariants, fused Hecke algebras (a Yang-Baxter solution inside them) and Yokonuma-Hecke algebras (isomorphism with Hecke algebras and classification of Markov traces on them). Background for the Markov-trace parameter z and the Jones-Ocneanu trace classification; not used by QOU; nothing wired."
+}

@@ -15,6 +15,15 @@ export default conjecture({
     "gauge-theory",
     "open-problem",
   ],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/eightfold_way/eightfold_gaugehecke_rgscale_tritangents_probe.py",
+    witness:
+      "computations/eightfold_way/eightfold-gaugehecke-rgscale-tritangents.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     { kind: "note", date: "2026-12-09", body: "Relocated from reader prose during Tranche 12 voice drain (qou-6dtd): As formalised in Lean, the minimal class asks for some injective homomorphism into H, while the canonical braid-quotient reading is formalised separately." },
     { kind: "status", date: "2026-12-07", body: "Tracked by bean qou-4wjm (open work on this conjecture)." },

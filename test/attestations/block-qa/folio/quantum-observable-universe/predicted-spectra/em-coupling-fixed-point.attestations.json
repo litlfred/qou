@@ -1,0 +1,573 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/predicted-spectra/em-coupling-fixed-point",
+    "path": "folio/quantum-observable-universe/predicted-spectra/em-coupling-fixed-point"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:22:01Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2adeb4eb0915",
+          "ts": "8d079521a063",
+          "lean": "fa17502120c2",
+          "lean_statement": "a71c5014fc2a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:56:00.077Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "Sibling `.lean:174` (ref resolves only there). The cubic conjunct is honestly derived (`fixedPoint_iff_cubic`; I re-derived 1/α = T + αH(1−h²α) ⇔ −h²Hα³ + Hα² + Tα − 1 = 0 for α ≠ 0), but the hypothesis field `b3_normalization` *is* the fixed-point equation, so the \"B₃(ℂ) normalization\" content is nowhere in Lean. The second conjunct \\ | 1/α − 137.035999177\\ | < 10⁻³ is the class field `codata_consistent` returned verbatim (self-assuming), and it is an empirical CODATA comparison inside the theorem statement (md:29, Lean :158, `codataInvAlpha` :122). For the record (mpmath 50 dps, q₀ = 1.109978595642739): the positive small root gives α⁻¹ = 137.036010147, 1.1×10⁻⁵ above CODATA 2022, so the class is not obviously empty at q₀"
+      },
+      {
+        "field_hash": {
+          "md": "165fe4740c55",
+          "ts": "cc799ad1e217",
+          "lean": "fa17502120c2",
+          "lean_statement": "a71c5014fc2a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:10:15.359Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "major",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice changes, label references and Lean or class names replaced by prose, and convention-D wording tidied. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Sibling `.lean:174` (ref resolves only there). The cubic conjunct is honestly derived (`fixedPoint_iff_cubic`; I re-derived 1/α = T + αH(1−h²α) ⇔ −h²Hα³ + Hα² + Tα − 1 = 0 for α ≠ 0), but the hypothesis field `b3_normalization` *is* the fixed-point equation, so the \"B₃(ℂ) normalization\" content is nowhere in Lean. The second conjunct \\ | 1/α − 137.035999177\\ | < 10⁻³ is the class field `codata_consistent` returned verbatim (self-assuming), and it is an empirical CODATA comparison inside the theorem statement (md:29, Lean :158, `codataInvAlpha` :122). For the record (mpmath 50 dps, q₀ = 1.109978595642739): the positive small root gives α⁻¹ = 137.036010147, 1.1×10⁻⁵ above CODATA 2022, so the class is not obviously empty at q₀"
+      },
+      {
+        "field_hash": {
+          "md": "af1a1dfafb3d",
+          "ts": "cc799ad1e217",
+          "lean": "3af83391a0a6",
+          "lean_statement": "fbb40d2888a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:26.973Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "evidence": "em-coupling-fixed-point.lean:174 alpha_em_is_fixed_point_root: under class AlphaEmFixedPointNormalization q α (fields alpha_pos : 0<α, b3_normalization : 1/α = T + αH(1-h²α) with T = q[9]_q[10]_q + 2/(3π), H=[2]_q/(8π), h=q-q⁻¹) proves alphaCubic q α = -h²Hα³+Hα²+Tα-1 = 0, via fixedPoint_iff_cubic (div_eq_iff + linear_combination, a genuine iff for α≠0). This matches md: assume the O(α²) normalization hypothesis (the fixed-point relation), conclude P(α)=0; the proof block argues the same clearing of 1/α and its converse. No measured value in the statement (CODATA field removed). lean-verify exit 0, sorry-free (after the Transcendental EmCouplingBringZeroModeReal oleans appeared in the cache; earlier a stale cached QOU.MassTheory.EmCouplingBringZeroMode olean made it fail, rebuilt fresh it checks).",
+        "notes": "Minor, statement wording: the md asserts 'This is the archimedean image of a class in B3(C)' as if a fact; Lean's hypothesis carries only the fixed-point equation and α>0, so the B3 identification is an interpretive label of the assumed hypothesis. Phrase it as part of the assumption and state α>0 in the hypothesis, as the proof block already does."
+      },
+      {
+        "field_hash": {
+          "md": "af1a1dfafb3d",
+          "ts": "563bbe7b42e0",
+          "lean": "3af83391a0a6",
+          "lean_statement": "fbb40d2888a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:56.229Z",
+        "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
+        "evidence": "em-coupling-fixed-point.lean:171 alpha_em_is_fixed_point_root: from class AlphaEmFixedPointNormalization (:151, fields alpha_pos and b3_normalization = fixed-point equation; the cubic is not a field) derives alphaCubic q alpha = 0 via fixedPoint_iff_cubic (:112). Statement unchanged; it names the normalisation hypothesis. The demoted conj:photon-ir-zero-mode-bring / conj:em-coupling-bring-zero-mode only motivate the constant T, which the statement writes out; caveat note added. Nit: Lean docstring :163 still calls 2/(3pi) 'the proved zero-mode'. lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)"
+      },
+      {
+        "field_hash": {
+          "md": "af1a1dfafb3d",
+          "ts": "563bbe7b42e0",
+          "lean": "acfb94c1eabf",
+          "lean_statement": "fbb40d2888a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:26:52.303Z",
+        "reviewed_sha": "bab89a6701476f1c2df5e7379eae61d03b76262e",
+        "evidence": "Round 2: em-coupling-fixed-point.lean diff vs 01f39351f is docstrings/Ref comments only (2/(3pi) now called a constant whose zero-mode identification is conj:photon-ir-zero-mode-bring). Recompiled; alpha_em_is_fixed_point_root : [AlphaEmFixedPointNormalization q a] -> alphaCubic q a = 0, axioms propext, Classical.choice, Quot.sound. Statement/proof unchanged and still consistent."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "1bb231efbc1e",
+          "ts": "5cf2d51fddc8",
+          "lean": "d8679da00b03"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "1bb231efbc1e",
+          "ts": "5cf2d51fddc8",
+          "lean": "d8679da00b03"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:51:49.000Z",
+        "reviewed_sha": "774fdfcf687c6d3f8f7d7d594f39c2e5a5662795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:51:49.000Z",
+        "reviewed_sha": "774fdfcf687c6d3f8f7d7d594f39c2e5a5662795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:51:49.000Z",
+        "reviewed_sha": "774fdfcf687c6d3f8f7d7d594f39c2e5a5662795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:51:49.000Z",
+        "reviewed_sha": "774fdfcf687c6d3f8f7d7d594f39c2e5a5662795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:51:49.000Z",
+        "reviewed_sha": "774fdfcf687c6d3f8f7d7d594f39c2e5a5662795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:51:49.000Z",
+        "reviewed_sha": "774fdfcf687c6d3f8f7d7d594f39c2e5a5662795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:51:49.000Z",
+        "reviewed_sha": "774fdfcf687c6d3f8f7d7d594f39c2e5a5662795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:51:49.000Z",
+        "reviewed_sha": "774fdfcf687c6d3f8f7d7d594f39c2e5a5662795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:51:49.000Z",
+        "reviewed_sha": "774fdfcf687c6d3f8f7d7d594f39c2e5a5662795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:51:49.000Z",
+        "reviewed_sha": "774fdfcf687c6d3f8f7d7d594f39c2e5a5662795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:51:49.000Z",
+        "reviewed_sha": "774fdfcf687c6d3f8f7d7d594f39c2e5a5662795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:51:49.000Z",
+        "reviewed_sha": "774fdfcf687c6d3f8f7d7d594f39c2e5a5662795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:51:49.000Z",
+        "reviewed_sha": "774fdfcf687c6d3f8f7d7d594f39c2e5a5662795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:51:49.000Z",
+        "reviewed_sha": "774fdfcf687c6d3f8f7d7d594f39c2e5a5662795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:51:49.000Z",
+        "reviewed_sha": "774fdfcf687c6d3f8f7d7d594f39c2e5a5662795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "0f7667ceb2bc",
+          "ts": "8d079521a063"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:26:45.338Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the conditional theorem statement (proposition kind, conditional banner present per 3b-cond). Short formal statement block: no negation-contrast, no pivot, no spaced em-dash, no aphoristic or restating closer (it ends on the CODATA inequality), no narrated emphasis, no warm register."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "0f7667ceb2bc",
+          "ts": "8d079521a063"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:26:45.377Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the conditional theorem statement (proposition kind, conditional banner present per 3b-cond). Short formal statement block: no negation-contrast, no pivot, no spaced em-dash, no aphoristic or restating closer (it ends on the CODATA inequality), no narrated emphasis, no warm register."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "0f7667ceb2bc",
+          "ts": "8d079521a063"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:26:45.418Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the conditional theorem statement (proposition kind, conditional banner present per 3b-cond). Short formal statement block: no negation-contrast, no pivot, no spaced em-dash, no aphoristic or restating closer (it ends on the CODATA inequality), no narrated emphasis, no warm register."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "0f7667ceb2bc",
+          "ts": "8d079521a063"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:26:45.624Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "The one triple is the display defining T, H and h - three distinct quantities the cubic actually needs. Substantive."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "0f7667ceb2bc",
+          "ts": "8d079521a063"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:26:45.459Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the conditional theorem statement (proposition kind, conditional banner present per 3b-cond). Short formal statement block: no negation-contrast, no pivot, no spaced em-dash, no aphoristic or restating closer (it ends on the CODATA inequality), no narrated emphasis, no warm register."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "0f7667ceb2bc",
+          "ts": "8d079521a063"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:26:45.500Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the conditional theorem statement (proposition kind, conditional banner present per 3b-cond). Short formal statement block: no negation-contrast, no pivot, no spaced em-dash, no aphoristic or restating closer (it ends on the CODATA inequality), no narrated emphasis, no warm register."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "0f7667ceb2bc",
+          "ts": "8d079521a063"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:26:45.541Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the conditional theorem statement (proposition kind, conditional banner present per 3b-cond). Short formal statement block: no negation-contrast, no pivot, no spaced em-dash, no aphoristic or restating closer (it ends on the CODATA inequality), no narrated emphasis, no warm register."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "0f7667ceb2bc",
+          "ts": "8d079521a063"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:26:45.583Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the conditional theorem statement (proposition kind, conditional banner present per 3b-cond). Short formal statement block: no negation-contrast, no pivot, no spaced em-dash, no aphoristic or restating closer (it ends on the CODATA inequality), no narrated emphasis, no warm register."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "0f7667ceb2bc",
+          "ts": "8d079521a063"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:26:45.665Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "No maximum-strength claims; the one quantitative claim is bounded and hedged by an explicit inequality."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "0f7667ceb2bc",
+          "ts": "8d079521a063"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:26:45.705Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "severity": "minor",
+        "evidence": "Two register defects in a ~100-word statement: 'Then $\\alpha$ constitutes a root of the characteristic cubic' (verb-for-'is' swap) and 'its inverse yields CODATA-consistency' (nominalised predicate where a plain comparison is meant). Concentration in a short block is the tell.",
+        "notes": "FIX APPLIED (pure prose, no math and no meaning change): 'Then $\\alpha$ constitutes a root of the characteristic cubic:' -> 'Then $\\alpha$ is a root of the characteristic cubic:'. NOT fixed (proposed only, statement-bearing): 'and its inverse yields CODATA-consistency: $|\\alpha^{-1}-137.035999084|<10^{-3}$' -> 'and its inverse agrees with CODATA: $|\\alpha^{-1}-137.035999084|<10^{-3}$'. Math delimiters re-checked after the edit (6 x $$, balanced)."
+      }
+    ]
+  }
+}

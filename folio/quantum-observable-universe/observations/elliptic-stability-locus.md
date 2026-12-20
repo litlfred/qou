@@ -143,6 +143,6 @@ The genus-$0$ stability cubic accounts for all stable nuclei via lattice-point e
 - The Descartes elliptic curve $\mathcal{E}_q$ exists and carries the stated invariants (exact, from the color fibration).
 - Under $X = t$ at $z = -(cp+1)$, the color cubic and the stability cubic share their quadratic coefficient; their linear coefficients never agree (exact, by the table above).
 - No substitution $X \mapsto \alpha X + \beta$ carries (S) to (C) at real $z$, since $J_C > 0 > J_S$ (proved).
-- The golden ratio degeneration at $q = 1/\varphi^2$ holds (exact, from the $(s^2 + s - 1)$ factor).
+- The golden-ratio point at $q = 1/\varphi^2$, where $r = 0$ and $j = 1728$, holds (exact, from the $(s^2 + s - 1)$ factor).
 
 The full numerical computation is carried out at 100-digit precision.

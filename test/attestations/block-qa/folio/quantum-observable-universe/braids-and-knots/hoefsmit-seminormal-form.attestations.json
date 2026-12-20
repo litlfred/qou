@@ -1,0 +1,779 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/hoefsmit-seminormal-form",
+    "path": "folio/quantum-observable-universe/braids-and-knots/hoefsmit-seminormal-form"
+  },
+  "criteria": {
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "0f335be63dbc",
+          "ts": "9ed2147358a8",
+          "lean": "aec1fce0dd41"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "0f335be63dbc",
+          "ts": "9ed2147358a8",
+          "lean": "aec1fce0dd41"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "0f335be63dbc",
+          "ts": "9ed2147358a8",
+          "lean": "f2d22a192ea1",
+          "lean_statement": "999538934e90"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:57:35.243Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "evidence": "lean/QOU/BraidKnot/hoefsmit_seminormal_form.lean: `rw [ctx.repMatrix_def]` (class field); docstring 'b = √(1 − a_ρ²)' vs md:25 'b = √(a_ρ·a_{−ρ}+1)'",
+        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "6948d669679a",
+          "ts": "d51034058f63",
+          "lean": "f2d22a192ea1",
+          "lean_statement": "999538934e90"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:44:51.974Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Ref does not resolve; actual decl QOU.BraidKnot.hoefsmit_seminormal_form restates the matrix-entry definition carried by a Context class field (repMatrix_def), and nothing about the Hecke or braid relations is proved. A general-lambda seminormal representation needs SYT/content infrastructure not in Mathlib."
+      },
+      {
+        "field_hash": {
+          "md": "5f1676acfbea",
+          "ts": "9adb6ebd5224",
+          "lean": "7014b787c13e",
+          "lean_statement": "cd2d17ab4ca7"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b4-indep-review-2026-12-14b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:28:21.648Z",
+        "reviewed_sha": "7ff6907b8039a6acfa5c25e354ac213cd2ce86e5",
+        "evidence": "hoefsmit-seminormal-form.md:48 (and title, .ts:14) asserts 'These matrices are the explicit R-matrix evaluations that dictate topological crossings' - neither proved, nor in provedIn (which covers part (i) only), nor marked; it is also only true for l(lambda)<=dim V. Parts (i)-(iii) otherwise sound: (iii) HoefsmitH3.braid/hecke_sigma1/2/hecke_one_dim/entries_hoefsmit/real_instance compile with standard axioms, hypotheses q*qi=1,u(1+q^2)=1,b^2=aa'+1 do not carry the conclusion; (ii) via hoefsmit_block_trace (general rho) + offdiag_product + HoefsmitOrth42 hoefsmitBlock_quadratic_and_intertwine. Lean :292-298 figure_eight_hoefsmit_trace docstring claims a trace but proves only 2-[3]=-1-h^2; header :11 'Pre-Archimedean stub' stale.",
+        "notes": "Fix: move the R-matrix sentence out of the statement into Remarks (cite jimbo1986, restrict to l(lambda)<=2), retitle; fix figure_eight docstring; status note should name hoefsmit_block_trace+offdiag_product for (ii) (trace_block is rho=2 only)."
+      },
+      {
+        "field_hash": {
+          "md": "3c32da6df738",
+          "ts": "82ca75cde97a",
+          "lean": "620c14d328fb",
+          "lean_statement": "cd2d17ab4ca7"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b4-indep-review-2026-12-14c",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:33:04.651Z",
+        "reviewed_sha": "dfc83932883eadee6bfe8ec1ca2a298e3a6ff6ad",
+        "evidence": "hoefsmit-seminormal-form.lean:2 header title still 'Hoefsmit seminormal matrices as R-matrix evaluations in H_n(q)'; hoefsmit-seminormal-form-proof.ts:5 proof title same R-matrix claim, which neither statement nor proof establishes; .lean:4-5 asserts general-λ representation without marking it cited. Statement (i) cited (Ram Thms 3.22-3.23, Hoefsmit 2.3.1), (ii) offdiag_product:336 + HoefsmitOrth42 hoefsmitBlock_quadratic_and_intertwine, (iii) HoefsmitH3.braid:394/hecke_sigma1/2/real_instance all compile, std axioms; figure_eight docstring fixed.",
+        "notes": "Math is right; R-matrix overclaim survives in Lean header and proof title."
+      },
+      {
+        "field_hash": {
+          "md": "3c32da6df738",
+          "ts": "82ca75cde97a",
+          "lean": "fae937c9b4ed",
+          "lean_statement": "cd2d17ab4ca7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b4-indep-review-2026-12-14d",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:35:02.472Z",
+        "reviewed_sha": "87100febc2362665c59eb9c84e98d1e60f012c92",
+        "evidence": ".lean:1-8 header 'checked on H_3(q)', general-lambda 'cited ... not formalised here' (no R-matrix claim); .lean:323 general-lambda cited Hoefsmit Thm 2.3.1 / Ram 3.22-3.23; proof.ts:95 title no 'R-matrix evaluations'; proof.md:99-103 part (i) 'We use it as cited'; proof.md:158 R-matrix remark limited to l(lambda)<=2, :184-185 likewise; .lean:337-431 offdiag_product, entries_hoefsmit, trace_block, hecke_sigma1/2, braid, real_instance match proof.md (ii)-(iii)",
+        "notes": "Prior defects fixed; (i) cited via provedIn, (ii)-(iii) proved in ring-first Lean consistent with narrative. Nit: statement (i) writes H_n(R,q) without defining R."
+      },
+      {
+        "field_hash": {
+          "md": "3c32da6df738",
+          "ts": "82ca75cde97a",
+          "lean": "1527bf689c62",
+          "lean_statement": "c3882ec87a16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b4-indep-review-2026-12-14e",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:53:22.212Z",
+        "reviewed_sha": "156644415cb344c47af7f75aabcb03a74a090aaa",
+        "evidence": "hoefsmit-seminormal-form.lean:349-357 sigma1/sigma2 as Module.End R (R x R) with (x,y)->(qx,-q^-1 y) and (a_-2 x + b y, b x + a_2 y), exactly the md (iii) matrices on basis (v_s,v_t); hecke_sigma1 l.385, hecke_sigma2 l.396, braid l.405, hecke_one_dim, real_instance (b exists over R); (ii) via offdiag_product l.335, hoefsmit_block_trace l.213, hoefsmit_block_det l.121 and QOU.Mass.HoefsmitAlgebraic.hoefsmitBlock_quadratic_and_intertwine; (i) cited via provedIn ram1997/hoefsmit1974. Compiles; braid axioms propext, Quot.sound only. Hypotheses q*qi=1, u(1+q^2)=1, b^2=a_-2 a_2+1 do not carry the conclusion. Narrative explains trace/det/Cayley-Hamilton and the braid scalar identities.",
+        "notes": "End rewrite faithful; ring-first, general over CommRing; pass."
+      },
+      {
+        "field_hash": {
+          "md": "3c32da6df738",
+          "ts": "9b0d4d9574f9",
+          "lean": "3c8f6603814e",
+          "lean_statement": "c3882ec87a16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:formalize-cited-indep-review-2026-12-14b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:29:28.201Z",
+        "reviewed_sha": "d9c0f4dd2c819c175b6b8fd26d0d9ca18aa15940",
+        "evidence": "SeminormalGeneral.lean:282-297 SeminormalData = scalar identities only (no relation fields); gen:435 matches statement action (gen_vec:532); gen_sq:478, gen_braid:487, gen_comm:501 proved via all-fillings lift (gen_pull:461) as in narrative; hoefsmitData:690 discharges hypotheses from a_rho=h/(1-q^-2rho), ratData non-vacuous; axioms propext/choice/Quot.sound; block sibling compiles. Irreducibility/completeness cited (provedIn ram1997 Thm 3.23) and marked in proof.",
+        "notes": "Relations for every lambda proved ring-first; narrative explains the enlarged-basis argument and three-term identity; cited half clearly marked."
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Rewrote mass-theory_seq2.md for Milnor standards: clean prose, declarative.",
+        "reviewed_at": "2026-07-06T22:30:00Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1"
+        }
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:53:03.000Z",
+        "reviewed_sha": "0a4b7ece677c40862c27f1563fa7ed905dc18146",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:53:03.000Z",
+        "reviewed_sha": "0a4b7ece677c40862c27f1563fa7ed905dc18146",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:53:03.000Z",
+        "reviewed_sha": "0a4b7ece677c40862c27f1563fa7ed905dc18146",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:53:03.000Z",
+        "reviewed_sha": "0a4b7ece677c40862c27f1563fa7ed905dc18146",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:53:03.000Z",
+        "reviewed_sha": "0a4b7ece677c40862c27f1563fa7ed905dc18146",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:53:03.000Z",
+        "reviewed_sha": "0a4b7ece677c40862c27f1563fa7ed905dc18146",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:53:03.000Z",
+        "reviewed_sha": "0a4b7ece677c40862c27f1563fa7ed905dc18146",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:53:03.000Z",
+        "reviewed_sha": "0a4b7ece677c40862c27f1563fa7ed905dc18146",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:53:03.000Z",
+        "reviewed_sha": "0a4b7ece677c40862c27f1563fa7ed905dc18146",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:53:03.000Z",
+        "reviewed_sha": "0a4b7ece677c40862c27f1563fa7ed905dc18146",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:53:03.000Z",
+        "reviewed_sha": "0a4b7ece677c40862c27f1563fa7ed905dc18146",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:53:03.000Z",
+        "reviewed_sha": "0a4b7ece677c40862c27f1563fa7ed905dc18146",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:53:03.000Z",
+        "reviewed_sha": "0a4b7ece677c40862c27f1563fa7ed905dc18146",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:53:03.000Z",
+        "reviewed_sha": "0a4b7ece677c40862c27f1563fa7ed905dc18146",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formula explicitly defining complex algebraic boundaries accurately across theoretical frameworks.",
+        "reviewed_at": "2026-07-08T18:53:03.000Z",
+        "reviewed_sha": "0a4b7ece677c40862c27f1563fa7ed905dc18146",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, bean ids, PR/branch references, audit-doc pointers, or agent work-narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:19:18Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "0f335be63dbc",
+          "ts": "9ed2147358a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:28:17.158Z",
+        "reviewed_sha": "fd127d5c9fdc3c6ab61e41d75d0e7a04af26d61b",
+        "evidence": "Full read; no assertion-by-denial."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "0f335be63dbc",
+          "ts": "9ed2147358a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:28:17.213Z",
+        "reviewed_sha": "fd127d5c9fdc3c6ab61e41d75d0e7a04af26d61b",
+        "evidence": "No setup-then-reframe."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "0f335be63dbc",
+          "ts": "9ed2147358a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:28:17.294Z",
+        "reviewed_sha": "fd127d5c9fdc3c6ab61e41d75d0e7a04af26d61b",
+        "evidence": "Zero em-dashes."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "0f335be63dbc",
+          "ts": "9ed2147358a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:28:17.367Z",
+        "reviewed_sha": "fd127d5c9fdc3c6ab61e41d75d0e7a04af26d61b",
+        "evidence": "The three-case matrix display is an exhaustive definition."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "0f335be63dbc",
+          "ts": "9ed2147358a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:28:17.413Z",
+        "reviewed_sha": "fd127d5c9fdc3c6ab61e41d75d0e7a04af26d61b",
+        "evidence": "Closes on the Hecke/braid relations and the R-matrix identification — content."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "0f335be63dbc",
+          "ts": "9ed2147358a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:28:17.451Z",
+        "reviewed_sha": "fd127d5c9fdc3c6ab61e41d75d0e7a04af26d61b",
+        "evidence": "No narration of emphasis."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "0f335be63dbc",
+          "ts": "9ed2147358a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:28:17.493Z",
+        "reviewed_sha": "fd127d5c9fdc3c6ab61e41d75d0e7a04af26d61b",
+        "evidence": "No closing restatement."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "0f335be63dbc",
+          "ts": "9ed2147358a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:28:17.553Z",
+        "reviewed_sha": "fd127d5c9fdc3c6ab61e41d75d0e7a04af26d61b",
+        "evidence": "Institutional register."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "0f335be63dbc",
+          "ts": "9ed2147358a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:28:17.592Z",
+        "reviewed_sha": "fd127d5c9fdc3c6ab61e41d75d0e7a04af26d61b",
+        "evidence": "No inflation."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "0f335be63dbc",
+          "ts": "9ed2147358a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:28:17.634Z",
+        "reviewed_sha": "fd127d5c9fdc3c6ab61e41d75d0e7a04af26d61b",
+        "evidence": "Definition-style prose, reads aloud.",
+        "notes": "VERIFIED, and correct: with a_rho = h/(1-q^{-2 rho}) I confirmed symbolically that a_rho + a_{-rho} = h identically and a_rho a_{-rho} - b^2 = -1 for b^2 = a_rho a_{-rho} + 1, so each 2x2 block has char poly x^2 - hx - 1 with roots q and -q^{-1} exactly as the sibling proof asserts. Minor notes: (1) the codomain is written M_{d_lambda}(C) while the source is H_n(R,q) — a base-ring straddle under AGENTS.md 7c; (2) the hypothesis \"q > 1\" is an archimedean ordering, needed only for the real square root in b, and could be stated as such; (3) uses[] is empty."
+      }
+    ]
+  }
+}

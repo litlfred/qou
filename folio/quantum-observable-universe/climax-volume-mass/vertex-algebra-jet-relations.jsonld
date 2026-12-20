@@ -12,10 +12,10 @@
   ],
   "label": "prop:vertex-algebra-jet-relations",
   "kind": "proposition",
-  "title": "QU/QUO and cohomological relations on the jet bundle",
+  "title": "Descent idempotence and observability on the jet bundle",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-vertex-algebra-relations",
-    "papers/quantum-observable-universe/blocks/rem-prolongation-categorical"
+    "papers/quantum-observable-universe/blocks/def-recursive-brane-tower"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-vertex-algebra-jet-relations"
@@ -33,7 +33,7 @@
     "knot-coordinates",
     "relations"
   ],
-  "leanRef": "qou:QOU.VertexAlgebra.JetRelations.euler_level_stable",
+  "leanRef": "qou:QOU.VertexAlgebra.JetRelations.vertex_algebra_jet_relations_proved",
   "text": "vertex-algebra-jet-relations.md",
   "leanSource": "vertex-algebra-jet-relations.lean",
   "provenance": "authored"

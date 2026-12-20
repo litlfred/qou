@@ -170,7 +170,6 @@ theorem det_gram_map_ne_zero_of_linearIndependent' {ι κ : Type*} [Fintype ι] 
     [DecidableEq ι] {k : Type*} [Field k] [CharZero k] (M : Matrix ι κ ℤ)
     (hM : LinearIndependent ℚ (M.map (Int.cast : ℤ → ℚ)).row) :
     ((M.map (Int.cast : ℤ → k)) * (M.map (Int.cast : ℤ → k))ᵀ).det ≠ 0 := by
-  classical
   set eι := Fintype.equivFin ι with heι
   set eκ := Fintype.equivFin κ with heκ
   -- transport `M` to `Fin`-indices

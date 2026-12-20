@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-21T12:14:00.247526+00:00",
-  "commitSha": "d10c58cc00086b00d7ff4fc74c9bd9ff05257faf",
+  "computedAt": "2026-12-16T01:00:08.395276+00:00",
+  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "assertions": [
     {
       "name": "u_levels_computed_for_proton",
@@ -18,27 +18,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 21,
   "computation": "iterative-lp-dual-levels",
   "scriptFile": "iterative_lp_dual_levels.py",
-  "scriptHash": "08cb157eb057",
-  "scriptCommitSha": "0d4e4a005e3e7a4d358ab3816a8825ea69dac169",
+  "scriptHash": "358c9333bbdf",
+  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "8094096a28948d48"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -50,9 +50,9 @@
   "contentBlock": "prop:mass-formula-iterative-lp-dual",
   "parameters": {
     "q_0": "1.10997858275138080759166909561076887987449912187357873607281",
-    "M_p_codata": "938.27208943",
-    "M_n_codata": "939.56542179",
-    "M_e_codata": "0.51099895069",
+    "M_p_codata": "938.272089430000000000000000000000000000000000000000000000000",
+    "M_n_codata": "939.565421790000000000000000000000000000000000000000000000000",
+    "M_e_codata": "0.510998950690000000000000000000000000000000000000000000000000",
     "hecke_level_n": 3
   },
   "data": {
@@ -93,7 +93,7 @@
       "3": "0.272153198529231352855872521586448334840480612826017185718503"
     },
     "sum_u_levels_proton_MeV": "1.68834725891330666914166273973357591940859081974482924161162",
-    "sum_vs_codata_pct": "-99.8200578192687179851453074089235870403197977538984424227327407564235",
+    "sum_vs_codata_pct": "-99.8200578192687179851453074089235870403197977538984424227327",
     "interpretation": "Σ_ℓ u^{(ℓ)*}(p) at H_3 does NOT recover m_p; the sum captures only the H_3-internal structure. The full iterative LP-dual unification (per term7-alpha5) is at H_n with n = 3A, where atomic-braid binding and gluon dressing are encoded. The H_3 levels reported here are necessary infrastructure but not sufficient for absolute mass."
   },
   "q0Anchor": "proton",

@@ -1,4 +1,4 @@
-**Proof.** The assumed decomposition splits a mass into a geometric part, weighted by hyperbolic volume, and a skein part. The lemma follows once one sees that the Hopf link has no geometric part: its complement is too simple to carry hyperbolic volume.
+The assumed decomposition splits a mass into a geometric part, weighted by hyperbolic volume, and a skein part. The lemma follows once one sees that the Hopf link has no geometric part: its complement is too simple to carry hyperbolic volume.
 
 For a link that is not hyperbolic, $\mathrm{Vol}$ is read as the simplicial volume of the complement (normalised by the volume of the regular ideal tetrahedron), which agrees with the hyperbolic volume whenever the latter exists. The Hopf link is the $(2,2)$ torus link. Its complement in $S^3$ is homeomorphic to $T^2 \times (0,1)$: each component is the core of one solid torus in the genus-one Heegaard splitting of $S^3$, and removing both cores leaves the product region between them. This space is Seifert fibred, so it carries no complete hyperbolic structure, and its simplicial volume is zero \cite{thurston1978}. Hence $\mathrm{Vol}(\mathcal{L}_{\mathrm{Hopf}}) = 0$.
 

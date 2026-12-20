@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/unital-groebner-bases/unital-groebner-bases-chapter/buchberger-converse-source-argument",
+    "path": "folio/unital-groebner-bases/unital-groebner-bases-chapter/buchberger-converse-source-argument"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "52ca63736ba4",
+          "ts": "f8cb9c5ac12f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rb-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:37:57.933092Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Remark interprets conj:buchberger-converse; body from 'We show that' to the end is byte-identical to prf:buchberger at a105485cf77 (diff empty), prefaced by a sentence saying it is not machine-checked and Theorem 8 does not rely on it. Status note lists the two points a formaliser must settle (bean qou-bk8c)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-vertex-algebra-jet-presentation",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:vertex-algebra-jet-presentation",
+  "kind": "conjecture",
+  "title": "Presentation of the QOU vertex algebra on the jet bundle",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-vertex-algebra-presentation",
+    "papers/quantum-observable-universe/blocks/rem-vertex-algebra-jet-relations-catalogue",
+    "papers/quantum-observable-universe/blocks/prop-vertex-algebra-jet-relations",
+    "papers/quantum-observable-universe/blocks/def-recursive-brane-tower"
+  ],
+  "cites": [
+    "references/kassel1995",
+    "references/jones1987",
+    "references/yekutieli2010"
+  ],
+  "tags": [
+    "vertex-operator",
+    "jet-prolongation",
+    "brane-tower",
+    "presentation",
+    "conjecture"
+  ],
+  "text": "vertex-algebra-jet-presentation.md",
+  "provenance": "authored"
+}

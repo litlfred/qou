@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "heckenberger-schmudgen1997",
+  "type": "article-journal",
+  "title": "Levi-Civita connections on the quantum groups $SL_q(N)$, $O_q(N)$ and $Sp_q(N)$",
+  "author": [
+    {
+      "family": "Heckenberger",
+      "given": "István"
+    },
+    {
+      "family": "Schmüdgen",
+      "given": "Konrad"
+    }
+  ],
+  "container-title": "Comm. Math. Phys.",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/q-alg/9512001",
+  "note": "arXiv:q-alg/9512001. Lemma l-invmetrika, Cor. f-symmmetrik, Thm t-lcza read from the arXiv TeX source 2026-12-18. UNVERIFIED: volume and pages (recorded elsewhere as 185, 177--196)."
+}

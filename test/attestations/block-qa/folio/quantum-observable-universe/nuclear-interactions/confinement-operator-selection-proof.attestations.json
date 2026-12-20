@@ -1,0 +1,299 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/confinement-operator-selection-proof",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/confinement-operator-selection-proof"
+  },
+  "criteria": {
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "799d5b64bfe5",
+          "ts": "ddc9611b66c3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:11:02.003Z",
+        "reviewed_sha": "a383457aa353e067908574df707e546b4e4b30dd",
+        "severity": "major",
+        "evidence": "Full-context read of prf:confinement-operator-selection (4 sections, 2 displays). Verified the knot theory: the Borromean rings ARE the crossing-minimal nontrivial Brunnian link, their three pairwise linking numbers vanish and every 2-component sublink is the unlink, and no braid of fewer than six crossings is nontrivially Brunnian - all four claims correct. Verified the arithmetic against the witness: the unconfined-proton NF coefficients sum to 0.989, which is exactly the witness's net for the identity operator, so 'The identity leaves the quark demand profile unchanged' checks out numerically; the neutron gamma = -0.211 is about twice the proton's -0.105, consistent with the extra down quark's -h_A shift. 'We evaluate nine candidate confinement operators' is CORRECT - the witness carries exactly nine proton candidates - which makes Table 1's six rows the defect, not this sentence. The naive ranking also checks out: among the three zero-demand candidates, L_+ minimises crossing_energy (0.1517 vs 0.2603 and 0.3537), so 'Minimising demand channels and then E_cross selects L_+' is right.",
+        "notes": "Defensive assert-by-denial opener 'We do not assert the Borromean braid B_3 = (sigma_0 sigma_1^-1)^3 as the confinement operator out of convenience; a topological principle selects it.' - it rebuts a charge no one made instead of stating the claim. FIXED -> 'A topological principle selects the Borromean braid B_3 = (sigma_0 sigma_1^-1)^3 as the confinement operator.' The second paragraph's 'on braid space, not on the Frobenius Gram matrix' is left alone: that contrast IS the section's argument and the next two sentences develop it."
+      },
+      {
+        "field_hash": {
+          "md": "b0a9d55de9f5",
+          "ts": "ddc9611b66c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:30:08Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Opener now states the claim directly ('A topological principle selects...'); no assert-by-denial. Also corrected the cost sentence: NF(B_3) is nearly the identity, the most costly channel, so cost minimisation picks L_pm."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "799d5b64bfe5",
+          "ts": "ddc9611b66c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:11:02.044Z",
+        "reviewed_sha": "a383457aa353e067908574df707e546b4e4b30dd",
+        "severity": "major",
+        "evidence": "Full-context read of prf:confinement-operator-selection (4 sections, 2 displays). Verified the knot theory: the Borromean rings ARE the crossing-minimal nontrivial Brunnian link, their three pairwise linking numbers vanish and every 2-component sublink is the unlink, and no braid of fewer than six crossings is nontrivially Brunnian - all four claims correct. Verified the arithmetic against the witness: the unconfined-proton NF coefficients sum to 0.989, which is exactly the witness's net for the identity operator, so 'The identity leaves the quark demand profile unchanged' checks out numerically; the neutron gamma = -0.211 is about twice the proton's -0.105, consistent with the extra down quark's -h_A shift. 'We evaluate nine candidate confinement operators' is CORRECT - the witness carries exactly nine proton candidates - which makes Table 1's six rows the defect, not this sentence. The naive ranking also checks out: among the three zero-demand candidates, L_+ minimises crossing_energy (0.1517 vs 0.2603 and 0.3537), so 'Minimising demand channels and then E_cross selects L_+' is right.",
+        "notes": "No trap of this category."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "799d5b64bfe5",
+          "ts": "ddc9611b66c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:11:02.085Z",
+        "reviewed_sha": "a383457aa353e067908574df707e546b4e4b30dd",
+        "severity": "minor",
+        "evidence": "Full-context read of prf:confinement-operator-selection (4 sections, 2 displays). Verified the knot theory: the Borromean rings ARE the crossing-minimal nontrivial Brunnian link, their three pairwise linking numbers vanish and every 2-component sublink is the unlink, and no braid of fewer than six crossings is nontrivially Brunnian - all four claims correct. Verified the arithmetic against the witness: the unconfined-proton NF coefficients sum to 0.989, which is exactly the witness's net for the identity operator, so 'The identity leaves the quark demand profile unchanged' checks out numerically; the neutron gamma = -0.211 is about twice the proton's -0.105, consistent with the extra down quark's -h_A shift. 'We evaluate nine candidate confinement operators' is CORRECT - the witness carries exactly nine proton candidates - which makes Table 1's six rows the defect, not this sentence. The naive ranking also checks out: among the three zero-demand candidates, L_+ minimises crossing_energy (0.1517 vs 0.2603 and 0.3537), so 'Minimising demand channels and then E_cross selects L_+' is right.",
+        "notes": "No trap of this category."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "799d5b64bfe5",
+          "ts": "ddc9611b66c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:11:02.125Z",
+        "reviewed_sha": "a383457aa353e067908574df707e546b4e4b30dd",
+        "severity": "minor",
+        "evidence": "Full-context read of prf:confinement-operator-selection (4 sections, 2 displays). Verified the knot theory: the Borromean rings ARE the crossing-minimal nontrivial Brunnian link, their three pairwise linking numbers vanish and every 2-component sublink is the unlink, and no braid of fewer than six crossings is nontrivially Brunnian - all four claims correct. Verified the arithmetic against the witness: the unconfined-proton NF coefficients sum to 0.989, which is exactly the witness's net for the identity operator, so 'The identity leaves the quark demand profile unchanged' checks out numerically; the neutron gamma = -0.211 is about twice the proton's -0.105, consistent with the extra down quark's -h_A shift. 'We evaluate nine candidate confinement operators' is CORRECT - the witness carries exactly nine proton candidates - which makes Table 1's six rows the defect, not this sentence. The naive ranking also checks out: among the three zero-demand candidates, L_+ minimises crossing_energy (0.1517 vs 0.2603 and 0.3537), so 'Minimising demand channels and then E_cross selects L_+' is right.",
+        "notes": "No trap of this category."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "799d5b64bfe5",
+          "ts": "ddc9611b66c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:11:02.167Z",
+        "reviewed_sha": "a383457aa353e067908574df707e546b4e4b30dd",
+        "severity": "major",
+        "evidence": "Full-context read of prf:confinement-operator-selection (4 sections, 2 displays). Verified the knot theory: the Borromean rings ARE the crossing-minimal nontrivial Brunnian link, their three pairwise linking numbers vanish and every 2-component sublink is the unlink, and no braid of fewer than six crossings is nontrivially Brunnian - all four claims correct. Verified the arithmetic against the witness: the unconfined-proton NF coefficients sum to 0.989, which is exactly the witness's net for the identity operator, so 'The identity leaves the quark demand profile unchanged' checks out numerically; the neutron gamma = -0.211 is about twice the proton's -0.105, consistent with the extra down quark's -h_A shift. 'We evaluate nine candidate confinement operators' is CORRECT - the witness carries exactly nine proton candidates - which makes Table 1's six rows the defect, not this sentence. The naive ranking also checks out: among the three zero-demand candidates, L_+ minimises crossing_energy (0.1517 vs 0.2603 and 0.3537), so 'Minimising demand channels and then E_cross selects L_+' is right.",
+        "notes": "No trap of this category."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "799d5b64bfe5",
+          "ts": "ddc9611b66c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:11:02.208Z",
+        "reviewed_sha": "a383457aa353e067908574df707e546b4e4b30dd",
+        "severity": "major",
+        "evidence": "Full-context read of prf:confinement-operator-selection (4 sections, 2 displays). Verified the knot theory: the Borromean rings ARE the crossing-minimal nontrivial Brunnian link, their three pairwise linking numbers vanish and every 2-component sublink is the unlink, and no braid of fewer than six crossings is nontrivially Brunnian - all four claims correct. Verified the arithmetic against the witness: the unconfined-proton NF coefficients sum to 0.989, which is exactly the witness's net for the identity operator, so 'The identity leaves the quark demand profile unchanged' checks out numerically; the neutron gamma = -0.211 is about twice the proton's -0.105, consistent with the extra down quark's -h_A shift. 'We evaluate nine candidate confinement operators' is CORRECT - the witness carries exactly nine proton candidates - which makes Table 1's six rows the defect, not this sentence. The naive ranking also checks out: among the three zero-demand candidates, L_+ minimises crossing_energy (0.1517 vs 0.2603 and 0.3537), so 'Minimising demand channels and then E_cross selects L_+' is right.",
+        "notes": "No trap of this category."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "799d5b64bfe5",
+          "ts": "ddc9611b66c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:11:02.249Z",
+        "reviewed_sha": "a383457aa353e067908574df707e546b4e4b30dd",
+        "severity": "major",
+        "evidence": "Full-context read of prf:confinement-operator-selection (4 sections, 2 displays). Verified the knot theory: the Borromean rings ARE the crossing-minimal nontrivial Brunnian link, their three pairwise linking numbers vanish and every 2-component sublink is the unlink, and no braid of fewer than six crossings is nontrivially Brunnian - all four claims correct. Verified the arithmetic against the witness: the unconfined-proton NF coefficients sum to 0.989, which is exactly the witness's net for the identity operator, so 'The identity leaves the quark demand profile unchanged' checks out numerically; the neutron gamma = -0.211 is about twice the proton's -0.105, consistent with the extra down quark's -h_A shift. 'We evaluate nine candidate confinement operators' is CORRECT - the witness carries exactly nine proton candidates - which makes Table 1's six rows the defect, not this sentence. The naive ranking also checks out: among the three zero-demand candidates, L_+ minimises crossing_energy (0.1517 vs 0.2603 and 0.3537), so 'Minimising demand channels and then E_cross selects L_+' is right.",
+        "notes": "No trap of this category."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "799d5b64bfe5",
+          "ts": "ddc9611b66c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:11:02.290Z",
+        "reviewed_sha": "a383457aa353e067908574df707e546b4e4b30dd",
+        "severity": "minor",
+        "evidence": "Full-context read of prf:confinement-operator-selection (4 sections, 2 displays). Verified the knot theory: the Borromean rings ARE the crossing-minimal nontrivial Brunnian link, their three pairwise linking numbers vanish and every 2-component sublink is the unlink, and no braid of fewer than six crossings is nontrivially Brunnian - all four claims correct. Verified the arithmetic against the witness: the unconfined-proton NF coefficients sum to 0.989, which is exactly the witness's net for the identity operator, so 'The identity leaves the quark demand profile unchanged' checks out numerically; the neutron gamma = -0.211 is about twice the proton's -0.105, consistent with the extra down quark's -h_A shift. 'We evaluate nine candidate confinement operators' is CORRECT - the witness carries exactly nine proton candidates - which makes Table 1's six rows the defect, not this sentence. The naive ranking also checks out: among the three zero-demand candidates, L_+ minimises crossing_energy (0.1517 vs 0.2603 and 0.3537), so 'Minimising demand channels and then E_cross selects L_+' is right.",
+        "notes": "No trap of this category."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "799d5b64bfe5",
+          "ts": "ddc9611b66c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:11:02.330Z",
+        "reviewed_sha": "a383457aa353e067908574df707e546b4e4b30dd",
+        "severity": "minor",
+        "evidence": "Full-context read of prf:confinement-operator-selection (4 sections, 2 displays). Verified the knot theory: the Borromean rings ARE the crossing-minimal nontrivial Brunnian link, their three pairwise linking numbers vanish and every 2-component sublink is the unlink, and no braid of fewer than six crossings is nontrivially Brunnian - all four claims correct. Verified the arithmetic against the witness: the unconfined-proton NF coefficients sum to 0.989, which is exactly the witness's net for the identity operator, so 'The identity leaves the quark demand profile unchanged' checks out numerically; the neutron gamma = -0.211 is about twice the proton's -0.105, consistent with the extra down quark's -h_A shift. 'We evaluate nine candidate confinement operators' is CORRECT - the witness carries exactly nine proton candidates - which makes Table 1's six rows the defect, not this sentence. The naive ranking also checks out: among the three zero-demand candidates, L_+ minimises crossing_energy (0.1517 vs 0.2603 and 0.3537), so 'Minimising demand channels and then E_cross selects L_+' is right.",
+        "notes": "No trap of this category."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "799d5b64bfe5",
+          "ts": "ddc9611b66c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:11:02.371Z",
+        "reviewed_sha": "a383457aa353e067908574df707e546b4e4b30dd",
+        "severity": "minor",
+        "evidence": "Full-context read of prf:confinement-operator-selection (4 sections, 2 displays). Verified the knot theory: the Borromean rings ARE the crossing-minimal nontrivial Brunnian link, their three pairwise linking numbers vanish and every 2-component sublink is the unlink, and no braid of fewer than six crossings is nontrivially Brunnian - all four claims correct. Verified the arithmetic against the witness: the unconfined-proton NF coefficients sum to 0.989, which is exactly the witness's net for the identity operator, so 'The identity leaves the quark demand profile unchanged' checks out numerically; the neutron gamma = -0.211 is about twice the proton's -0.105, consistent with the extra down quark's -h_A shift. 'We evaluate nine candidate confinement operators' is CORRECT - the witness carries exactly nine proton candidates - which makes Table 1's six rows the defect, not this sentence. The naive ranking also checks out: among the three zero-demand candidates, L_+ minimises crossing_energy (0.1517 vs 0.2603 and 0.3537), so 'Minimising demand channels and then E_cross selects L_+' is right.",
+        "notes": "No trap of this category."
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "field_hash": {
+          "md": "799d5b64bfe5",
+          "ts": "ddc9611b66c3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:56:05.076Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "Minimality of B₃ among 3-component Brunnian links (`:39`) asserted, neither proved nor cited. \"Confinement ⇔ Brunnian\" is a physical premise. Empirical in proof: `:37` \"far from the physical proton mass\", `:41` \"against the physical data\", q₀ numerics at `:14,:24`"
+      },
+      {
+        "field_hash": {
+          "md": "8ddc26874470",
+          "ts": "ddc9611b66c3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:13:15.560Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "major",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: first-person pronouns removed. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Minimality of B₃ among 3-component Brunnian links (`:39`) asserted, neither proved nor cited. \"Confinement ⇔ Brunnian\" is a physical premise. Empirical in proof: `:37` \"far from the physical proton mass\", `:41` \"against the physical data\", q₀ numerics at `:14,:24`"
+      },
+      {
+        "field_hash": {
+          "md": "584c15e113e4",
+          "ts": "ddc9611b66c3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:30:29.000Z",
+        "reviewed_sha": "bc225d97743d9814652a45adf60eb302f3bfddcf",
+        "evidence": "Full re-read at head bc225d977 after the gamma -> 1 label rename (3facd4a91, label only). The earlier verdict stands, unchanged by this PR: (i) 'B_3 provides the crossing-minimal such link' and 'No braid of fewer than six crossings is nontrivially Brunnian' are asserted, neither proved nor cited; (ii) 'Confinement requires ... Equivalently, the braid closure must be a Brunnian link' is a physical premise stated as an equivalence; (iii) empirical comparison inside a proof block: 'far from the physical proton mass' and 'confirmed against the physical data'. Item (iii) also conflicts with the owner ruling 'no empirical values inside formal proofs'.",
+        "severity": "major"
+      },
+      {
+        "field_hash": {
+          "md": "3f110571f5bb",
+          "ts": "ddc9611b66c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:41:19.000Z",
+        "reviewed_sha": "b4462291792db2960aeddb6ad2c5595c8a0af760",
+        "evidence": "Re-read after 4a20837fa. Resolved: confinement is stated as the model's encoding (not an equivalence); the Brunnian property is cited (kawauchi1996); the fewer-than-six-crossings claim is argued from Rolfsen's table (prime three-component links start at six crossings) plus the split and composite cases; the comparisons with physical data are moved out of the proof into the interpretation remark."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b0a9d55de9f5",
+          "ts": "ddc9611b66c3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:30:08Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "evidence": "Gap: QOU.Confinement.confinement_operator_selection rests on the context class BorromeanConfinement, and crossing-minimality (borromean_crossing_minimal) is proved by native_decide, which qou-lean-rules forbids; the narrative's Rolfsen-table argument is not formalised.",
+        "notes": "Gap: QOU.Confinement.confinement_operator_selection rests on the context class BorromeanConfinement, and crossing-minimality (borromean_crossing_minimal) is proved by native_decide, which qou-lean-rules forbids; the narrative's Rolfsen-table argument is not formalised."
+      }
+    ]
+  }
+}

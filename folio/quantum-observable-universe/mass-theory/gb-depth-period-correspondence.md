@@ -31,7 +31,7 @@ of $\pi_1(X) \to \pi_1(\mathbb{G}_m)$ and $D^n$ is its lower central series
 \cite{deligne-goncharov2005} (§6.1). The grading by $D$-degree exists only
 in the $\omega$-realisation (§6.2 of the same reference).
 
-### Stratification dictionary
+**Stratification dictionary**
 
 | Depth $n$ | Grouplike at depth $n$ | Goncharov class |
 |---|---|---|
@@ -54,7 +54,7 @@ $n \geq 4$ the grouplikes $\mathrm{Li}_k^q$, $k \leq n$, can reach at most the
 part of the weight-$n$ periods spanned by classical polylogarithms and their
 products.
 
-### Structural content of the statement
+**Structural content of the statement**
 
 The classical Mikusiński operational calculus on $C[0,\infty)$ takes
 $f * g \mapsto \tilde f \cdot \tilde g$ under Laplace, turning ODEs
@@ -74,7 +74,7 @@ present conjecture supplies the structural answer:
   hyperbolic gluing equations) is an **archimedean accident** — it
   holds only in $\mathbb{R}$, not over $\mathcal{H}_q$ generically.
 
-### Surreal envelope
+**Surreal envelope**
 
 Lift the standard-part map $\mathrm{std} \colon \mathbf{No} \to \mathbb{R}$
 to the level of grouplikes. The depth filtration extends:
@@ -91,7 +91,7 @@ or limits. The "delta at depth $n$" of graded Mikusiński is the
 surreal element $1/\omega^n$, and $\mathrm{std}$ collapses each layer
 to its archimedean image.
 
-### Existing depth-2 evidence
+**Existing depth-2 evidence**
 
 The paper already records a depth-2 instance in
 [Figure-8 knot $4_1$ as illustration of the algebraic / archimedean dichotomy](#rem:figure-8-archimedean-illustration):
@@ -100,7 +100,7 @@ volume $2\,\mathrm{Cl}_2(\pi/3) = 2\,\mathrm{Im}\,\mathrm{Li}_2(e^{i\pi/3})$.
 One $\mathrm{Li}_2$ factor $\Rightarrow$ iterated-integral depth $2$,
 matching the Bloch-regulator class of the archimedean image.
 
-### Discharge targets
+**Discharge targets**
 
 **Open.** The conjecture is structural (no concrete computation
 suffices to discharge it), but admits a clean reduction to known

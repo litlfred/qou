@@ -15,4 +15,13 @@ export default remark({
   uses: [
     "def:borromean-baryon",
   ],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/eightfold_way/wilson_arealaw_multilevel_tau_probe.py",
+    witness:
+      "computations/eightfold_way/wilson-arealaw-multilevel-tau.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
 });

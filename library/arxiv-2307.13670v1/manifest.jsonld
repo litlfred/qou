@@ -1,0 +1,80 @@
+{
+  "@context": [
+    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/folio/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2307.13670v1",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-2307.13670v1",
+  "contains": [
+    "library/arxiv-2307.13670v1/sections/sec-front-matter",
+    "library/arxiv-2307.13670v1/sections/sec-000",
+    "library/arxiv-2307.13670v1/sections/sec-001",
+    "library/arxiv-2307.13670v1/sections/sec-002",
+    "library/arxiv-2307.13670v1/sections/sec-003",
+    "library/arxiv-2307.13670v1/sections/sec-004",
+    "library/arxiv-2307.13670v1/sections/sec-005",
+    "library/arxiv-2307.13670v1/sections/sec-006",
+    "library/arxiv-2307.13670v1/sections/sec-007",
+    "library/arxiv-2307.13670v1/sections/sec-008",
+    "library/arxiv-2307.13670v1/sections/sec-009",
+    "library/arxiv-2307.13670v1/sections/sec-010",
+    "library/arxiv-2307.13670v1/sections/sec-011",
+    "library/arxiv-2307.13670v1/sections/sec-012"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "On the asymptotic expansions of various quantum invariants II: the colored Jones polynomial of twist knots at the root of unity e^{2πi/(N+1/M)} and e^{2πi/N} — This is the second article in a series\n\n**On the asymptotic expansions of various quantum invariants II: the colored Jones polynomial of twist knots at the root of unity e^{2πi/(N+1/M)} and e^{2πi/N}**\n\n*QINGTAO CHEN AND SHENGMAO ZHU*\n\n24 pp, 14 sections.\n\n**Abstract.** This is the second article in a series devoted to the study of the asymptotic expansions of various quantum invariants related to the twist knots. In this article, following the method and results in [3], we present an asymptotic expansion formula for the colored Jones polynomial of twist knot Kp with p ≥6 at the root of unity e 2π√−1 N+ 1 M with M ≥2. Furthermore, by taking the limit M →+∞, we obtain an asymptotic expansion formula for the colored Jones polynomial of twist knots Kp with p ≥6 at the root of unity e 2π√−1 N .\n\n**Outline.** Front matter; 1 Introduction; 2.1 Colored Jones polynomials of the twist kno; 2 Preliminaries; 2.2 Dilogarithm and Lobachevsky functions; 2.3 Quantum dilogrithm functions; 2.4 Saddle point method; 2.5 Conventions and Notations; 3 Calculations of the potential function; 4 Poisson summation formula; 5 Asymptotic expansion at the root of unity e2; 6 Asymptotic expansion at the root of unity e2; 7 Related Questions; References\n\n**Extracted claims (proposals, not verified).**\n- Theorem 1.1: For p ≥6 and M ≥2, the asymptotic expansion of the colored Jones\n- Theorem 1.1: holds for any M ≥2, note that we have the following\n- Theorem 1.2: For p ≥6, the asymptotic expansion of the colored Jones polynomial of\n- Theorem 5.3: For p ≥6 and M ≥2, the asymptotic expansion of the colored Jones\n- Theorem 6.6: For p ≥6, the asymptotic expansion of the colored Jones polynomial of\n- Proposition 2.4: Let A be a non-singular symmetric complex 2×2",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-12-19"
+    }
+  ],
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "http://creativecommons.org/licenses/by/4.0/",
+    "basis": "The arXiv abstract page https://arxiv.org/abs/2307.13670 links the licence http://creativecommons.org/licenses/by/4.0/ for this submission.",
+    "attribution": "Qingtao Chen and Shengmao Zhu, On the asymptotic expansions of various quantum invariants II: the colored Jones polynomial of twist knots at the root of unity e^{2 pi i/(N+1/M)} and e^{2 pi i/N}, arXiv:2307.13670v1 (2023), CC BY 4.0.",
+    "searched": [
+      {
+        "where": "https://arxiv.org/abs/2307.13670",
+        "result": "licence link http://creativecommons.org/licenses/by/4.0/",
+        "on": "2026-12-19"
+      },
+      {
+        "where": "https://oaipmh.arxiv.org (OAI-PMH GetRecord)",
+        "result": "not reachable from this container (proxy refused); licence read from the abstract page instead",
+        "on": "2026-12-19"
+      }
+    ],
+    "written_by": "agent (claude-opus-5-5), bean qou-ou7a"
+  },
+  "meta": {
+    "doc_id": "arxiv-2307.13670v1",
+    "title_source": "slug",
+    "source_file": "arxiv-2307.13670v1.pdf",
+    "source_sha256": "5571040f461efac1eddca957c20aa18885ae01429a03864444cbf39f6aa2e3c6",
+    "pages": 24,
+    "arxiv": {
+      "id": "2307.13670",
+      "version": "1",
+      "primary_class": "math.GT",
+      "stamp_date": "25 Jul 2023"
+    },
+    "doi": null,
+    "document_class": "math",
+    "extractor_validated": true,
+    "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean"
+  }
+}

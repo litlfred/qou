@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-weighted-channel-collapse",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-weighted-channel-collapse",
+  "kind": "proposition",
+  "title": "A colour-weighted crossing collapses to one Hecke parameter",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-colour-weighted-channel-collapse"
+  ],
+  "tags": [
+    "color-tube",
+    "channel-assignment",
+    "inter-nucleon",
+    "hecke-algebra",
+    "bar-involution"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.ColourWeightedChannelCollapse.two_smul_colourWeighted",
+  "text": "colour-weighted-channel-collapse.md",
+  "provenance": "authored"
+}

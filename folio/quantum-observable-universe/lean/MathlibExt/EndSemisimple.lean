@@ -32,7 +32,6 @@ namespace EndSemisimple
 instance isSemisimpleRing_end (K V : Type*) [Field K] [AddCommGroup V]
     [Module K V] [Module.Finite K V] :
     IsSemisimpleRing (Module.End K V) := by
-  classical
   exact ((algEquivMatrix (Module.Free.chooseBasis K V)).toRingEquiv).symm.isSemisimpleRing
 
 end EndSemisimple

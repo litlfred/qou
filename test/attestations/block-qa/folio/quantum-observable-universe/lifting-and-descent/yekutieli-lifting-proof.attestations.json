@@ -238,6 +238,21 @@
         "reviewed_at": "2026-12-07T14:20:43.000Z",
         "reviewed_sha": "36e67cd7263240b5b53e541c50b5df2d1f0830cc",
         "notes": "Degree confusion fixed: the band B is a sheaf whose sections are automorphisms of a lift over the identity, the lifts of a fixed object form a B-gerbe classified in H^2(M,B), and torsors (H^1) are named only as the ambiguity of a lift; lean.ref is now the proved group-level lift_iff. Warn because the proposition remains conditional: that jet prolongation yields a B-banded gerbe of Hopf lifts is a hypothesis of the statement, and the proof says so; the gerbe-level Theorem 4.17 is cited, not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "d4633ae0c62f",
+          "ts": "1dce1065ac28"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:27.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "The gerbe and central-extension hypothesis is now in the statement; from it the lifts of an object form a B-gerbe classified in H^2(M,B), so a lift exists iff kappa_n = 0, and the archimedean band has H^2 = 0 on a closed surface by the exponential sequence."
       }
     ],
     "da-lean-narrative-divergence": [
