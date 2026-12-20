@@ -1,6 +1,6 @@
 import QOU.Transcendental.BraidsAndKnots.KZHalfMonodromy
 import QOU.Core.KZHalfMonodromy
-import QOU.Transcendental.MathlibExt.KZHolonomy.FlatTransport
+import QOU.Transcendental.MathlibExt.KZHolonomy.FlatTransport.FlatTransportEqOfEndpoints
 
 /-!
 # `KZHexagon`, step 1 of 14: `cseries_ofReal`
