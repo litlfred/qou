@@ -188,6 +188,6 @@
   }
  },
  "claim_S_holds": true,
- "method": "exact Gaussian-integer arithmetic; float solve is a hint only",
+ "method": "exact Gaussian-integer arithmetic; coefficients from an exact rational solve",
  "selected": "none"
 }
