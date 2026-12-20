@@ -2,7 +2,7 @@
 # qou-mx63
 $schema: bean/1.0.0
 title: 'matrix-use ratchet: 9 unbaselined entries on main (PRs 15489, 15821)'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-20T20:30:00Z
@@ -23,5 +23,5 @@ updated_at: 2026-12-20T23:00:00Z
 ## Done when
 - [x] FlipSymmetryGenInverse inverse lemmas restated over a generic ring (no statement change): 15 -> 5. PR 16555 (merged).
 - [x] Owner decides on the case-3 residual: "Restate as Module.End" (card tap 21:06Z). PR 16691: four files 233 -> 2.
-- [ ] Residual 7 tokens (2 bridges in PR 16691, 5 in FlipSymmetryGenInverse from upstream `gen`): owner card on baseline rows vs restating FlipSymmetryAtOneBridge.
-- [ ] `matrix-use-ratchet.py --check` clean on main.
+- [x] Residual 7 tokens (2 bridges in PR 16691, 5 in FlipSymmetryGenInverse from upstream `gen`): owner card on baseline rows vs restating FlipSymmetryAtOneBridge.
+- [x] `matrix-use-ratchet.py --check` clean on main (PR 16691 merged, baseline rows per owner tap 23:13Z).
