@@ -518,7 +518,6 @@
   "QOU/Transcendental/Nuclear/LatticeOrbitalMoment.lean": 2,
   "QOU/Transcendental/Nuclear/LaurentBoundedness.lean": 2,
   "QOU/Transcendental/Nuclear/LogFormUniqueness.lean": 1,
-  "QOU/Transcendental/Nuclear/MBetaV21SpectrumReal.lean": 7,
   "QOU/Transcendental/Nuclear/MeromorphicSameOrder.lean": 5,
   "QOU/Transcendental/Nuclear/MichelInvariantCritical.lean": 4,
   "QOU/Transcendental/Nuclear/MonodromyDatumRigidity.lean": 2,
