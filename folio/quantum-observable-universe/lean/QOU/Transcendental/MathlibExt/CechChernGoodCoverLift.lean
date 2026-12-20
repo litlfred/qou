@@ -6,6 +6,7 @@ Archimedean step: T3 `circle_exp_pi_ne_one`. The remaining 11 statement(s) of th
 
 -/
 import QOU.Transcendental.MathlibExt.CechChernClassH2
+import QOU.Transcendental.MathlibExt.CechChernClassH2.CechChernEqOneIff
 import MathlibExt.CechH2ColimitAndBundleClassification
 import QOU.Transcendental.MathlibExt.CechLocalLog
 import QOU.Core.CutLimit
