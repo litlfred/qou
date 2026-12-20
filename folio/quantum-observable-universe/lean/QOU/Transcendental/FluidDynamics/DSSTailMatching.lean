@@ -1,6 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import QOU.Transcendental.FluidDynamics.BeltramiSteadyEuler
+import QOU.Transcendental.FluidDynamics.BeltramiSteadyEuler.AbcNsExact
 import QOU.Core.DSSTailMatching
 
 /-!
