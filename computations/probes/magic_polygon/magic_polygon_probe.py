@@ -165,6 +165,84 @@ def line_meets_interior(cons, r):
     return ok, (None if lo is None else str(lo), None if hi is None else str(hi))
 
 
+LADDER = [2, 8, 20, 28, 50, 82, 126]
+CUM_MAX = 184
+
+
+def gap_test(t, conv="plain", ratio=F(2)):
+    """Gap criterion at C = -ratio*t, D = -t: the 7 largest gaps sit at the ladder (no ties)."""
+    C, D = -ratio * t, -t
+    es = {}
+    for lv in levels():
+        c0, cC, cD = coeffs(lv, conv)
+        e = c0 + cC * C + cD * D
+        es[e] = es.get(e, 0) + lv[2] + 1
+    order = sorted(es)
+    cum, gaps = 0, []
+    for i in range(len(order) - 1):
+        cum += es[order[i]]
+        if cum > CUM_MAX:
+            break
+        gaps.append((order[i + 1] - order[i], cum))
+    gaps.sort(key=lambda g: -g[0])
+    if len(gaps) < 8:
+        return False, gaps
+    top = sorted(c for _, c in gaps[:7])
+    return (top == LADDER and gaps[6][0] > gaps[7][0]), sorted(c for _, c in gaps[:7])
+
+
+def ribbon_gap_scan(conv="plain", ratio=F(2)):
+    """Exact scan over t > 0: rational breakpoints from level crossings and gap equalities."""
+    lv = levels()
+    lin = []
+    for x in lv:
+        c0, cC, cD = coeffs(x, conv)
+        lin.append((c0, -ratio * cC - cD))  # e(t) = c0 + slope*t
+    bps = set()
+    for i in range(len(lin)):
+        for j in range(i + 1, len(lin)):
+            (a0, a1), (b0, b1) = lin[i], lin[j]
+            if a1 != b1:
+                t = (b0 - a0) / (a1 - b1)
+                if t > 0:
+                    bps.add(t)
+    # gap-equality breakpoints: differences of level pairs are linear; equal gaps between
+    # any two pairs (i,j),(k,l) give candidates. Restrict to pairs adjacent somewhere is
+    # costly to track, so use all pairs among levels with N <= 8 but bounded t range.
+    diffs = {}
+    for i in range(len(lin)):
+        for j in range(len(lin)):
+            if i != j:
+                d = (lin[j][0] - lin[i][0], lin[j][1] - lin[i][1])
+                diffs[d] = True
+    dl = list(diffs)
+    TMAX = F(1, 2)
+    for u in range(len(dl)):
+        for v in range(u + 1, len(dl)):
+            (p0, p1), (q0, q1) = dl[u], dl[v]
+            if p1 != q1:
+                t = (q0 - p0) / (p1 - q1)
+                if 0 < t <= TMAX:
+                    bps.add(t)
+    pts = sorted(b for b in bps if b <= TMAX)
+    tests = []
+    prev = F(0)
+    for b in pts + [TMAX + 1]:
+        tests.append((prev + b) / 2)
+        if b <= TMAX:
+            tests.append(b)
+        prev = b
+    good = [t for t in tests if gap_test(t, conv, ratio)[0]]
+    best = {}
+    for t in tests:
+        ok, top = gap_test(t, conv, ratio)
+        hits = len(set(top) & set(LADDER))
+        if hits > best.get("hits", -1):
+            best = {"hits": hits, "t": str(t), "top7": top}
+    return {"n_breakpoints": len(pts), "n_tests": len(tests), "satisfying_t": [str(t) for t in good],
+            "best": best, "t_max": str(TMAX)}
+
+
 def main():
     wb = WitnessBuilder("magic-polygon", engine="python", output_dir=HERE)
     wb.set_description(
@@ -220,6 +298,10 @@ def main():
         s += n
         cum.append(s)
     wb.add_data("cumulative_closures", cum)
+    scan = ribbon_gap_scan()
+    print("ribbon gap scan:", scan["n_breakpoints"], "breakpoints;", "satisfying:",
+          scan["satisfying_t"][:10], "best:", scan["best"])
+    wb.add_data("ribbon_line_gap_scan", scan)
     wb.add_data("regions", results)
 
     wb.add_assertion("group_closures_are_the_ladder",
@@ -229,6 +311,7 @@ def main():
     wb.add_data("preregistered_predictions", {
         "P1_nonempty_both": p["plain"]["nonempty_interior"] and p["centroid"]["nonempty_interior"],
         "P2_MHO_inside_centroid": p["centroid"]["MHO_208Pb_point_inside"],
+        "P6_no_t_on_ribbon_line_meets_gap_criterion": not scan["satisfying_t"],
         "P3_ribbon_line_misses_plain": not p["plain"]["ribbon_line_C_eq_2D_meets_region"],
         "P4_mu_range_centroid": p["centroid"]["mu_2D_over_C_range_over_vertices"],
         "P5_C_negative_everywhere": {k: (p[k]["max_C_over_closure"] is not None

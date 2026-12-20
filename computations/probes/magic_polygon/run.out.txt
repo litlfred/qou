@@ -42,5 +42,6 @@
    active: ('N5p1/2', 'N7j15/2', '9/2', '39', '2')
    active: ('N6i13/2', 'N6i11/2', '-13/2', '0', '0')
    active: ('N6i13/2', 'N6g9/2', '-1', '-22', '0')
+ribbon gap scan: 1123 breakpoints; satisfying: [] best: {'hits': 5, 't': '1/59', 'top7': [2, 8, 20, 40, 70, 82, 126]}
 predictions: {'P1': True, 'P2': True, 'P3': False, 'P4': ['-1/11', '19/27'], 'P5': {'plain': '0', 'centroid': '0'}}
 ✓ Witness: magic-polygon.witness.json  (1 assertions, all passed)

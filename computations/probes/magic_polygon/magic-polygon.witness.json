@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T13:37:20.425593+00:00",
-  "commitSha": "399c0ce78bfe2f40ac4f0e60716d7220dd15a034",
+  "computedAt": "2026-12-20T13:38:44.808682+00:00",
+  "commitSha": "99a2875f6f817003f460d881257feb3645c790cc",
   "assertions": [
     {
       "name": "group_closures_are_the_ladder",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 24,
+  "durationMs": 1586,
   "computation": "magic-polygon",
   "scriptFile": "magic_polygon_probe.py",
-  "scriptHash": "638f64efdd08",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "71b8b6fc89b9",
+  "scriptCommitSha": "1c3bfac94ec79b0850491d741159d0003cae437b",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -59,6 +59,25 @@
       82,
       126
     ],
+    "ribbon_line_gap_scan": {
+      "n_breakpoints": 1123,
+      "n_tests": 2247,
+      "satisfying_t": [],
+      "best": {
+        "hits": 5,
+        "t": "1/59",
+        "top7": [
+          2,
+          8,
+          20,
+          40,
+          70,
+          82,
+          126
+        ]
+      },
+      "t_max": "1/2"
+    },
     "regions": {
       "plain": {
         "n_constraints": 197,
@@ -318,6 +337,7 @@
     "preregistered_predictions": {
       "P1_nonempty_both": true,
       "P2_MHO_inside_centroid": true,
+      "P6_no_t_on_ribbon_line_meets_gap_criterion": true,
       "P3_ribbon_line_misses_plain": false,
       "P4_mu_range_centroid": [
         "-1/11",
