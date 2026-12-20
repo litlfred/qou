@@ -1,4 +1,4 @@
-import QOU.Transcendental.MassTheory.FigureEightVolumeCDT
+import QOU.Transcendental.MassTheory.FigureEightVolumeCDT.Basic
 
 /-!
 # `FigureEightVolumeCDT`, step 1 of 15: `summable_sixTail`

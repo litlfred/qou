@@ -1,4 +1,4 @@
-import QOU.Transcendental.MassTheory.FigureEightVolumeCDT.LinearIndependentSqrt3VolOfCDT
+import QOU.Transcendental.MassTheory.FigureEightVolumeCDT
 
 /-!
 # `FigureEightVolumeCDT`, step 12 of 15: `irrational_sqrt3_mul_vol_of_CDT`
