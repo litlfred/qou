@@ -2,13 +2,13 @@
 # qou-cuur
 $schema: bean/1.0.0
 title: 'Task-0 audit: no inverted-CODATA value is wired to production; 3 labelling defects + AGENTS.md lambda_A wording'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T13:40:48Z
-updated_at: 2026-12-20T11:23:10Z
+updated_at: 2026-12-20T11:58:41Z
 parent: qou-2002
 ---
 
@@ -100,3 +100,7 @@ Status unchanged. Math or content, not a chore. Precision/witness-hygiene group:
 - FINDING for the owner: on re-run against current upstream, delta-lambda-z4N-phase4 FAILS all four of its assertions; the Z^-4-per-N closure of docs/audits/2026-05-19-delta-lambda-phase4-z4N-closure.md no longer holds. No paper block cites it.
 - (a) NARROWED: "λ_A is a CODATA-implied fit" is the owner's own ruling of 2026-06-24 (docs/coordination/2026-06-24-lambda-a-fit-excised-per-knot-density.md). The wording stays unless the owner revisits it.
 - (c) OPEN: auditOnly is still a doc-path string; no tool refuses a production consumer of an auditOnly witness.
+
+## 2026-12-20 — (c) measured: `auditOnly` cannot be made the enforcement tag (https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+`WitnessBuilder.set_audit_only` (tools/qou-substrate/python/qou_substrate/witness.py:241) defines auditOnly as "not expected to wire to a content block; excluded from the orphan tally of scripts/audit-wiring.ts". It says nothing about fitted inputs. On main d50adb012f, 786 witnesses carry it (154 as `true`, the rest as a doc path), and production scripts read 9 of them, e.g. canonical_mass.py and m_p_borromean_verification_50dps.py read m-p-substrate-identity-50dps.witness.json, which is auditOnly. So a "no production consumer of an auditOnly witness" gate would flag the production chain itself.
+What (c) actually needs is a NEW, separate field for CODATA-inverted targets (for example `fitTarget: "<what was inverted>"`). Set it on delta-lambda-empirical-tabulation and its six readers, and gate the production set (the skill production-vs-exploratory-discipline §PRODUCTION) against reading any fitTarget witness. That is a tooling design choice; nothing else is open on this bean.
