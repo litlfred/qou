@@ -1,14 +1,13 @@
 ---
 # qou-ng7j
-$schema: bean/1.0.0
 title: Detector is blind to non-y_lambda convention-C quantities (tr_M, z); Schur-Weyl is the real per-weight test
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T18:42:38Z
-updated_at: 2026-12-15T12:33:22Z
+updated_at: 2026-12-20T18:36:42Z
 parent: qou-cdx1
 ---
 
@@ -434,3 +433,5 @@ Checked, stays open: its work is not a site count the audits close (a detector t
 3. PR #16417 documents in `_is_convention_c` that tr_M, z at other pins and derived quantities are not seen, and names the audits that do cover tr_M in derivation docs and z bindings in code.
 
 Close when #16417 merges. Not done: the controlled `markov_convention` vocabulary in the witness schema (2026-10-10 note) is a separate item and stays open somewhere; it is not in this bean's close condition.
+
+## 2026-12-20: closed. The PR named above merged into main.
