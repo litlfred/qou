@@ -5021,6 +5021,14 @@ import QOU.Transcendental.MathlibExt.RpowAlgebra
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge
 import QOU.Transcendental.MathlibExt.SinCubeBounds
 import QOU.Transcendental.MathlibExt.StirlingRobbins
+import QOU.Transcendental.MathlibExt.StirlingRobbins.LogStirlingSeqDiffLeRobbins
+import QOU.Transcendental.MathlibExt.StirlingRobbins.LogStirlingSeqSubLeRobbins
+import QOU.Transcendental.MathlibExt.StirlingRobbins.LogStirlingSeqSubLogSqrtPiLe
+import QOU.Transcendental.MathlibExt.StirlingRobbins.LogFactorialLeStirlingRobbins
+import QOU.Transcendental.MathlibExt.StirlingRobbins.LogStirlingSeqDiffGeRobbins
+import QOU.Transcendental.MathlibExt.StirlingRobbins.LogStirlingSeqSubGeRobbins
+import QOU.Transcendental.MathlibExt.StirlingRobbins.LeLogStirlingSeqSubLogSqrtPi
+import QOU.Transcendental.MathlibExt.StirlingRobbins.LeLogFactorialStirlingRobbins
 import QOU.Transcendental.MathlibExt.StirlingUpperBound
 import QOU.Transcendental.MathlibExt.StokesJump
 import QOU.Transcendental.MathlibExt.TauRhoHodgePiIdentities
