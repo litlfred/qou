@@ -401,7 +401,7 @@
   "QOU/Transcendental/MathlibExt/DilogPartBBoundarySeed.lean": 1,
   "QOU/Transcendental/MathlibExt/DilogPartBIteratedLimit.lean": 4,
   "QOU/Transcendental/MathlibExt/DilogReflection.lean": 4,
-  "QOU/Transcendental/MathlibExt/DilogarithmArchimedeanLimit.lean": 15,
+  "QOU/Transcendental/MathlibExt/DilogarithmArchimedeanLimit.lean": 9,
   "QOU/Transcendental/MathlibExt/DirichletL.lean": 1,
   "QOU/Transcendental/MathlibExt/Dolbeault.lean": 22,
   "QOU/Transcendental/MathlibExt/DoublyPeriodicLiouvilleReal.lean": 3,
