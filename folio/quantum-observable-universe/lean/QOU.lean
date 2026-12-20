@@ -3733,6 +3733,8 @@ import QOU.Transcendental.BraidsAndKnots.KZEdge.GaugeZero
 import QOU.Transcendental.BraidsAndKnots.KZEdge.ExistsHasDerivAtRingInverse
 import QOU.Transcendental.BraidsAndKnots.KZEdge.Edge
 import QOU.Transcendental.BraidsAndKnots.KZFunctorial
+import QOU.Transcendental.BraidsAndKnots.KZFunctorial.MapTpow
+import QOU.Transcendental.BraidsAndKnots.KZFunctorial.MapΦ
 import QOU.Transcendental.BraidsAndKnots.KZHalfMonodromy.EventuallyEqOfGauge
 import QOU.Transcendental.BraidsAndKnots.KZHalfMonodromy.HasDerivAtRho
 import QOU.Transcendental.BraidsAndKnots.KZHalfMonodromy.LogNegDiv
