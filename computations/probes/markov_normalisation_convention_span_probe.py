@@ -116,7 +116,8 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 mp.dps = 40
 
-M_E_MEV = mp.mpf("0.51099895069")   # CODATA
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E   # CODATA
 STRANDS_PER_NUCLEON = 3             # corpus: n_strands = 12 at ⁴He
 B_OVER_A_PLATEAU = mp.mpf("8.5")    # MeV/nucleon, empirical
 SEMF_A_V = mp.mpf("15.8")           # MeV, semi-empirical mass formula

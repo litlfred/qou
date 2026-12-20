@@ -2,7 +2,7 @@
  "computation": "he4-vol4-prediction-test",
  "description": "4He Vol4=8.05 falsifiable prediction test of the bond-count tower B = m_e*Sum (n-1)*Vol_n: exact AME back-out of the implied Vol4 (from AME2020 B(4He), CODATA m_e, corpus Vol(L6a4)/Vol(8_11)), SnapPy comparison against in-advance-named structural candidates, and a guarded 4-component census density tabulation. NEGATIVE for the single-link linear-chain reading; link assignment itself is the open model input (gated on R5-full SDP #604). Scope-(a).",
  "audit_only": true,
- "computedAt": "2026-07-18T13:38:38.620769+00:00",
+ "computedAt": "2026-12-19T12:43:26.418841+00:00",
  "engine": "mpmath",
  "inputs": {
   "m_e_MeV": {
@@ -35,7 +35,7 @@
  },
  "tolerances": {
   "strict": 0.05,
-  "model_band": 0.3122808314244869,
+  "model_band": 0.31228083142448687,
   "model_band_rationale": "+/-3% (worst A=3 residual) on the n=3 term, propagated"
  },
  "corpus_validation": {
@@ -154,10 +154,12 @@
   }
  ],
  "allPassed": true,
- "scriptHash": "a90fe50236ca",
- "scriptCommitSha": "9042c79a55e804c3d7dec2e3fedb1932eb057f53",
- "commitSha": "68c6dff36581d2135136fc081e000ec34ddbf716",
+ "scriptFile": "he4_vol4_prediction_test_probe.py",
+ "scriptHash": "458aeb28b741",
+ "scriptCommitSha": "338c2a5960827238d62c0594c337e0f664b28bbd",
+ "commitSha": "73e7b2f19dfa32d37a5479bacc3721d0e4f29b18",
  "durationMs": 0,
- "engineVersion": "mpmath 1.3.0",
- "scriptFile": "he4_vol4_prediction_test_probe.py"
+ "engineVersion": "mpmath 1.4.1",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
