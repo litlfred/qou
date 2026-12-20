@@ -136,7 +136,7 @@
   "QOU/Transcendental/BraidKnotOctonion/UnknotReal.lean": 15,
   "QOU/Transcendental/BraidKnotOctonion/WhiteheadBraidVolumeConjecture.lean": 10,
   "QOU/Transcendental/BraidKnotOctonion/WhiteheadChainVolume.lean": 5,
-  "QOU/Transcendental/BraidKnotOctonion/WhiteheadInnerGaussianProof.lean": 14,
+  "QOU/Transcendental/BraidKnotOctonion/WhiteheadInnerGaussianProof.lean": 3,
   "QOU/Transcendental/BraidKnotOctonion/WhiteheadJonesLaurentKashaev.lean": 3,
   "QOU/Transcendental/BraidKnotOctonion/WhiteheadLemma1DerivedKashaev.lean": 4,
   "QOU/Transcendental/BraidKnotOctonion/WhiteheadLemma1RootOfUnityKashaev.lean": 11,
