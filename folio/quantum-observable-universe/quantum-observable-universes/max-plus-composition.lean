@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Polynomial.Degree.Operations
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Mathlib.Algebra.Order.Ring.Defs
-import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
 # QOU.LeastAction.MaxPlusComposition — `prop:max-plus-composition`
@@ -67,25 +67,31 @@ theorem natDegree_sum_of_pos {ι : Type*} (s : Finset ι) (hs : s.Nonempty) (f :
         leadingCoeff_add_of_degree_lt' (degree_lt_degree h)]
       exact ⟨by rw [← ih'.1]; exact (max_eq_left h.le).symm, hfa⟩
 
-variable {n : Type*} [Fintype n] [DecidableEq n]
+variable {n : Type*} [Fintype n]
+
+/-- Composition of index families: `(A ⋆ B) i j = ∑ k, A i k * B k j`. -/
+noncomputable def comp (A B : n → n → R[X]) (i j : n) : R[X] := ∑ k, A i k * B k j
+
+/-- The trace of an index family: `∑ i, A i i`. -/
+noncomputable def trace (A : n → n → R[X]) : R[X] := ∑ i, A i i
 
 /-- The support of the `(i, j)` path sum: intermediate indices with both factors nonzero. -/
-noncomputable def pathSupport (A B : Matrix n n R[X]) (i j : n) : Finset n :=
+noncomputable def pathSupport (A B : n → n → R[X]) (i j : n) : Finset n :=
   Finset.univ.filter (fun k => A i k ≠ 0 ∧ B k j ≠ 0)
 
 /-- **Composition becomes max-plus.** If every entry of `A` and `B` is zero or has positive
 leading coefficient, so does every entry of `A * B`; the entry is zero when no path
 `i → k → j` has both steps nonzero, and otherwise its degree is the best path:
 `max_k (deg A i k + deg B k j)`. -/
-theorem mul_entry_maxPlus (A B : Matrix n n R[X]) (hA : ∀ i k, PosOrZero (A i k))
+theorem mul_entry_maxPlus (A B : n → n → R[X]) (hA : ∀ i k, PosOrZero (A i k))
     (hB : ∀ k j, PosOrZero (B k j)) (i j : n) :
-    PosOrZero ((A * B) i j) ∧
-      (pathSupport A B i j = ∅ → (A * B) i j = 0) ∧
+    PosOrZero (comp A B i j) ∧
+      (pathSupport A B i j = ∅ → comp A B i j = 0) ∧
       (∀ hs : (pathSupport A B i j).Nonempty,
-        ((A * B) i j).natDegree =
+        (comp A B i j).natDegree =
           (pathSupport A B i j).sup' hs (fun k => (A i k).natDegree + (B k j).natDegree)) := by
-  have hsum : (A * B) i j = ∑ k ∈ pathSupport A B i j, A i k * B k j := by
-    rw [Matrix.mul_apply, pathSupport, Finset.sum_filter]
+  have hsum : comp A B i j = ∑ k ∈ pathSupport A B i j, A i k * B k j := by
+    rw [comp, pathSupport, Finset.sum_filter]
     refine Finset.sum_congr rfl (fun k _ => ?_)
     by_cases h : A i k ≠ 0 ∧ B k j ≠ 0
     · rw [if_pos h]
@@ -114,15 +120,15 @@ theorem mul_entry_maxPlus (A B : Matrix n n R[X]) (hA : ∀ i k, PosOrZero (A i 
 /-- **The trace becomes the best closed loop.** If every diagonal entry is zero or has
 positive leading coefficient and some is nonzero, the degree of the trace is the largest
 degree of a diagonal entry. -/
-theorem trace_maxPlus (A : Matrix n n R[X]) (hA : ∀ i, PosOrZero (A i i))
+theorem trace_maxPlus (A : n → n → R[X]) (hA : ∀ i, PosOrZero (A i i))
     (hs : (Finset.univ.filter (fun i => A i i ≠ 0)).Nonempty) :
-    (Matrix.trace A).natDegree =
+    (trace A).natDegree =
       (Finset.univ.filter (fun i => A i i ≠ 0)).sup' hs (fun i => (A i i).natDegree) := by
-  have hsum : Matrix.trace A = ∑ i ∈ Finset.univ.filter (fun i => A i i ≠ 0), A i i := by
-    rw [Matrix.trace, Finset.sum_filter]
+  have hsum : trace A = ∑ i ∈ Finset.univ.filter (fun i => A i i ≠ 0), A i i := by
+    rw [trace, Finset.sum_filter]
     refine Finset.sum_congr rfl (fun i _ => ?_)
     by_cases h : A i i ≠ 0
-    · rw [if_pos h]; rfl
+    · rw [if_pos h]
     · push_neg at h; rw [if_neg (not_not.mpr h)]; exact h
   rw [hsum]
   refine (natDegree_sum_of_pos _ hs _ (fun i hi => ?_)).1

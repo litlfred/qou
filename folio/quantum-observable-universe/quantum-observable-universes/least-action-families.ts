@@ -14,6 +14,8 @@ export default remark({
     "rem:ilp-covalent-bond",
     "rem:knot-operator-selection-postulate",
     "rem:collision-lagrangian-height",
+    "prop:confinement-lp",
+    "rem:operator-selection-lp-degeneracy",
     "def:categorical-hamiltonian",
   ],
 });

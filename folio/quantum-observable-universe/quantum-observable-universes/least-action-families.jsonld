@@ -23,6 +23,8 @@
     "papers/quantum-observable-universe/blocks/rem-ilp-covalent-bond",
     "papers/quantum-observable-universe/blocks/rem-knot-operator-selection-postulate",
     "papers/quantum-observable-universe/blocks/rem-collision-lagrangian-height",
+    "papers/quantum-observable-universe/blocks/prop-confinement-lp",
+    "papers/quantum-observable-universe/blocks/rem-operator-selection-lp-degeneracy",
     "papers/quantum-observable-universe/blocks/def-categorical-hamiltonian"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-least-action-principle",
