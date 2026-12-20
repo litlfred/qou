@@ -2,11 +2,11 @@
 # qou-jocz
 $schema: bean/1.0.0
 title: Nucleon threshold and two-nucleon window in q (LRD aeon route)
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-28T21:54:18Z
-updated_at: 2026-11-29T16:45:00Z
+updated_at: 2026-12-20T11:00:00Z
 parent: qou-v2om
 ---
 
@@ -18,3 +18,12 @@ Thread 'Model JWST little red dots as aeon relics', owner chose 'Exclusion then 
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-20 — progress (thread "Explore q phase transitions for BAO and little red dots")
+
+Status todo → in-progress. PR #15012 (issue #15009), audit `docs/audits/2026-12-15-baryon-pressure-ladder.md`:
+- Proved in Lean (`QOU/MassTheory/BaryonPressureLadder.lean`): the edges in the quantum pressure P = q + q⁻¹ − 2 via (q − q⁻¹)² = P(P+4); the nucleon word's own recurrence (M³)² = (t³−3t)M³ − 1; elliptic iff x < 1 (q < φ); V^{3m} feasible iff C_m(2 − 3x² − x³) ≥ 0.
+- q(t): searched; corpus has a clock (t = ħ_q·𝒯) but no law; T_q-as-radiation-temperature refuted. Item "q(t)" stays open; it needs a kinetic term for the aether field.
+- η: word-count and equilibrium ideal-gas routes both negative (rounds 3–4); η is a frozen asymmetry needing q(t).
+- Mirror test: nucleon/antinucleon, e±, 4₁ symmetric under the q-ILP; only the single crossing is asymmetric (= δ_CP).
+Still open from this bean: binding energy functional; A = 4 scan off the pin.
