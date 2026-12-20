@@ -46,3 +46,21 @@ P4. Over R (centroid), mu = 2D/C ranges over an interval strictly inside (0, 1).
 P5. Every point of R has C < 0 (spin-orbit lowers the high-j level).
 
 Whatever comes out is reported, and the predictions are not edited after the run.
+
+## Addendum 1 (written 2026-12-20 after the first run, before the second part runs)
+
+First-run outcome, unedited: P1, P2, P5 hold; P3 fails (the ribbon line C = 2D meets the
+ordering region for D in (-1/35, 0) plain, (-1/28, 0) centroid; the binding pair is
+1p1/2 (N=5) below 0i11/2 (N=6)); P4 fails as stated (mu = 2D/C ranges over [-1/11, 19/27] on
+the closure, so negative mu is allowed). Strict ordering is therefore a weak criterion: it
+holds arbitrarily close to (C, D) = (0, 0).
+
+Second part, the gap criterion of the 2026-12-04 audit, made exact along the ribbon line.
+Levels N <= 8, C = -2t, D = -t (t > 0, plain). Energies are linear in t, so the level order
+and the consecutive gaps are piecewise linear with rational breakpoints. Criterion: the 7
+largest gaps among filling positions with cumulative count <= 184 fall exactly at
+2, 8, 20, 28, 50, 82, 126, with no ties at the 7th place. The probe finds all breakpoints
+exactly and tests each open interval and each breakpoint.
+
+P6. No t > 0 satisfies the gap criterion on the ribbon line (exact form of the audit's
+    numeric "at most 5 of 7 at any strength").
