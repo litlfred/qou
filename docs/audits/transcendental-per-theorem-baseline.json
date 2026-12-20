@@ -579,7 +579,7 @@
   "QOU/Transcendental/Observations/QCltEsseenKolmogorov.lean": 6,
   "QOU/Transcendental/Observations/QCltEsseenMarkov.lean": 4,
   "QOU/Transcendental/Observations/QCltEsseenSharp.lean": 2,
-  "QOU/Transcendental/Observations/QCltEsseenSharpFourier.lean": 10,
+  "QOU/Transcendental/Observations/QCltEsseenSharpFourier.lean": 6,
   "QOU/Transcendental/Observations/QCltEsseenSharpKernel.lean": 19,
   "QOU/Transcendental/Observations/QCltEsseenSharpMarkov.lean": 4,
   "QOU/Transcendental/Observations/QCltEsseenSmoothing.lean": 27,
