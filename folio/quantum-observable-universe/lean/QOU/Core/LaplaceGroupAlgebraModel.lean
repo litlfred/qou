@@ -1,46 +1,25 @@
-import QOU.Core.QIntegralTransforms
 import Mathlib.Algebra.MonoidAlgebra.Basic
 
 /-!
-# QOU.Core.LaplaceGroupAlgebraModel — a no-go for `CategoricalLaplace` and a group-algebra model
+# QOU.Core.LaplaceGroupAlgebraModel — the group-algebra Laplace model
 
-Two results about the categorical Laplace transform.
+The categorical Laplace transform lives on the group algebra `R[G]`
+(`MonoidAlgebra R G`), whose product is the convolution dual to the
+group-like coproduct `Δ g = g ⊗ g`.  A character `χ : G →* R` induces the
+algebra map `MonoidAlgebra.lift R G R χ`, which is multiplicative for
+convolution and unital ("the Laplace transform is monoidal"), and an
+algebra map `R[G] → R` is determined by its values on group elements
+("the mate of `Δ` is unique").  Composing a character with a ring
+homomorphism `φ : R →+* S` (a Wick rotation) gives a character into `S`
+whose induced map is again multiplicative.
 
-1. **No-go.** `CategoricalLaplace.monoidal_mul` quantifies the convolution
-   `q_conv` over *every* binary operation on `A → A`.  Choosing the constant
-   operation `fun _ _ => id` and the unit law `monoidal_unit` forces
-   `transform f s = id` for every `f` and `s`: every inhabitant of the
-   structure is the trivial transform (`CategoricalLaplace.transform_eq_id`).
-
-2. **Model.** The honest statement lives on the group algebra `R[G]`
-   (`MonoidAlgebra R G`), whose product is the convolution dual to the
-   group-like coproduct `Δ g = g ⊗ g`.  A character `χ : G →* R` induces the
-   algebra map `MonoidAlgebra.lift R G R χ`, which is multiplicative for
-   convolution and unital ("the Laplace transform is monoidal"), and an
-   algebra map `R[G] → R` is determined by its values on group elements
-   ("the mate of `Δ` is unique").  Composing a character with a ring
-   homomorphism `φ : R →+* S` (a Wick rotation) gives a character into `S`
-   whose induced map is again multiplicative.
+`QOU.CategoricalLaplace` (`QOU.Core.QIntegralTransforms`) is built on this
+model: its transform at a spectral parameter `s` is `laplace (exp s)`.
 
 Everything is ring-level: no field, no division.
 -/
 
 namespace QOU
-
-namespace CategoricalLaplace
-
-/-- **No-go.** Every inhabitant of `CategoricalLaplace` has the trivial
-    transform: instantiating `monoidal_mul` at `g := id` and the constant
-    convolution `fun _ _ => id`, and rewriting with `monoidal_unit`, gives
-    `id = transform f s`. -/
-theorem transform_eq_id {A : Type*} (L : CategoricalLaplace A)
-    (f : A → A) (s : Archimedean.R_q) : L.transform f s = id := by
-  have h := L.monoidal_mul f id s (fun _ _ => id)
-  simp only [L.monoidal_unit] at h
-  funext x
-  exact (congrFun h x).symm
-
-end CategoricalLaplace
 
 namespace LaplaceGroupAlgebraModel
 

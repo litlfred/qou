@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidsAndKnots.KZ4
+import QOU.Transcendental.BraidsAndKnots.KZ4.HasDerivAtWE
 import QOU.Transcendental.BraidsAndKnots.FuchsianParam
 import QOU.Transcendental.BraidsAndKnots.FuchsianParam.ExistsIsUnitHpar
 import QOU.Transcendental.BraidsAndKnots.Flat2D
