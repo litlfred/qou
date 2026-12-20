@@ -13,6 +13,13 @@ records that structural fact + the absence of a clean bare-D identification.
 
 Emits computations/alphaem-dilog-bloch-probe.witness.json.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 from mpmath import mp, mpf, pi, polylog, im, arg, log, sqrt, e, mpc, expjpi, fabs
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
@@ -95,9 +102,8 @@ witness["scriptFile"] = _os.path.basename(__file__)
 # computations/computations/… whenever this ran from inside computations/.
 _OUT = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)),
                      "alphaem-dilog-bloch-probe.witness.json")
-with open(_OUT, "w") as f:
-    json.dump(witness, f, indent=2)
+atomic_write_json(_OUT, witness, indent=2, ensure_ascii=True)
 print("VERDICT:", verdict)
-print("\nsingle-pi signature:", json.dumps(signature, indent=2))
+print("\nsingle-pi signature:", json.dumps(signature, indent=2, default=_mpf_strict_json_default))
 print("\nany clean rational multiple?",
       [r["clean_rational"] for r in results])

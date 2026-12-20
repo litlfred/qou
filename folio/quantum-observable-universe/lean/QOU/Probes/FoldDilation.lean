@@ -10,28 +10,26 @@ invertible `C` (a Jucys–Murphy element) satisfied the same relation `X C = τ 
 determinants forces `τ ^ n = 1`. So for `τ ≠` a root of unity of order dividing `n`, no fold
 word is that dilation on any finite irrep. Generic `[CommRing R]`, no division (§7c).
 -/
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Determinant
+import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.Tactic
 
 namespace QOU.Probes.FoldDilation
 
-open Matrix
-
-/-- **Determinant obstruction.** If `X * C = τ • (C * X)` and `det X * det C` is a unit, then
-`τ ^ n = 1`. -/
-theorem dilation_obstruction {R : Type*} [CommRing R] {n : ℕ}
-    (X C : Matrix (Fin n) (Fin n) R) (τ : R) (h : X * C = τ • (C * X))
-    (hu : IsUnit (X.det * C.det)) : τ ^ n = 1 := by
-  have h1 := congrArg Matrix.det h
-  rw [Matrix.det_mul, Matrix.det_smul, Matrix.det_mul, Fintype.card_fin] at h1
-  have h2 : (τ ^ n - 1) * (X.det * C.det) = 0 := by
+/-- **Determinant obstruction (basis-free on `Module.End R V`).** If `X * C = τ • (C * X)` on a
+free finite `R`-module `V` and `det X * det C` is a unit, then `τ ^ finrank R V = 1`. -/
+theorem dilation_obstruction {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
+    [Module.Free R V] [Module.Finite R V]
+    (X C : Module.End R V) (τ : R) (h : X * C = τ • (C * X))
+    (hu : IsUnit (LinearMap.det X * LinearMap.det C)) : τ ^ Module.finrank R V = 1 := by
+  have h1 := congrArg LinearMap.det h
+  rw [map_mul, LinearMap.det_smul, map_mul] at h1
+  have h2 : (τ ^ Module.finrank R V - 1) * (LinearMap.det X * LinearMap.det C) = 0 := by
     linear_combination (-1 : R) * h1
-  have h3 : τ ^ n - 1 = 0 := by
+  have h3 : τ ^ Module.finrank R V - 1 = 0 := by
     obtain ⟨u, hu'⟩ := hu
     have := congrArg (· * (↑u⁻¹ : R)) h2
     simpa [← hu', mul_assoc] using this
   exact sub_eq_zero.mp h3
-
-#print axioms dilation_obstruction
 
 end QOU.Probes.FoldDilation

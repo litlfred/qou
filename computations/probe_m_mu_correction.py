@@ -1,3 +1,11 @@
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import mpmath as mp
 import _path_bridge
 from codata_constants import M_MU_MEV_VALIDATION  # noqa: E402 (codata sweep)
@@ -32,7 +40,7 @@ def main():
     
     print(f"\nAdditive gap (m_mu_codata/m_e - m_mu_pred/m_e): {additive_gap}")
     
-    alpha_inv = mp.mpf('137.035999084')
+    alpha_inv = _ALPHA_EM_INV
     alpha = 1 / alpha_inv
     bring = (3*q**2 - 1) / (2*q**2)
     

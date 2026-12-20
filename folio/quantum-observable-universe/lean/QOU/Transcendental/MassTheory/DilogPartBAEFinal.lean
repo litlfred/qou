@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.DilogPartBAEAssembly
+import QOU.Transcendental.MassTheory.DilogPartBAEAssembly.TendstoBoundaryMajorant
 import QOU.Transcendental.MassTheory.DilogPartBWindowMeasure
 
 /-!

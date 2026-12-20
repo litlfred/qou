@@ -1,30 +1,48 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-28T18:18:01.588907+00:00",
-  "commitSha": "196d2d050777be6725f4585a86358dd96e5a2e95",
-  "assertions": [],
+  "computedAt": "2026-12-15T23:02:56.303241+00:00",
+  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "assertions": [
+    {
+      "name": "noncyclotomic_cores_m6_to_m11_are_palindromic_and_positive_at_q1",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "q^deg(R_m) R_m(1/q) = R_m(q) and R_m(1) > 0 for all m = 6..11 (Stage 8, bean z2bn)"
+    },
+    {
+      "name": "noncyclotomic_cores_m6_to_m11_are_Q_irreducible_and_pairwise_coprime",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Irreducibility over Q[q] and gcd(R_m, R_{m'}) = 1 for 6 <= m < m' <= 11"
+    }
+  ],
   "allPassed": true,
   "durationMs": 0,
   "computation": "lever1-binding-core-characterization",
   "scriptFile": "lever1_binding_core_characterization.py",
-  "scriptHash": "024e19723e3c",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "274dec090dbc",
+  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -37,11 +55,11 @@
     "upstream_witness_hashes": [
       {
         "path": "lever1-binding-correction-cyclotomic-structure.witness.json",
-        "sha256": "b3b15d84b641c56c51acc428c96ef084f021e0a93392e15d818dd57400ba6715",
-        "size_bytes": 5389,
-        "commitSha": "dae5529271403c2a8beef93cfc3a02cc2ec86385",
-        "scriptCommitSha": "6a36fefb981b89f057038817750b47a58e5e02df",
-        "computedAt": "2026-08-21T22:05:39.893603+00:00"
+        "sha256": "9c7987bdae2e974a4af8c415dd676e8ab618bc00df7d07ebdfa20fddc83d3c0b",
+        "size_bytes": 6393,
+        "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+        "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+        "computedAt": "2026-12-15T23:02:43.131297+00:00"
       }
     ]
   },
@@ -52,7 +70,7 @@
     "reads": "computations/substrate/lever1-binding-correction-cyclotomic-structure.witness.json"
   },
   "params": {
-    "q0": "1.10997858275138"
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798971311666607799"
   },
   "core_analysis": {
     "m=6": {
@@ -183,5 +201,5 @@
   "verdict": "The growing core R_m is UNIFORMLY PALINDROMIC (q↔1/q bar-symmetric); R_m(1)≠0 (all positive); each R_m is IRREDUCIBLE over ℚ; the cores share NO common factor across m (each order brings a genuinely new bar-symmetric core). This pins the binding correction's essential content: a (q−1)² × Φ_d cyclotomic tower (Stage 7) times a tower of bar-symmetric, q=1-nonvanishing cores that grow and do not nest — the genuine cyclotomic-completion (Habiro) residue, not reducible to a single finite element.",
   "scope": "(a)/(b) per AGENTS.md: palindromy / irreducibility / no-nesting / R_m(1)≠0 are exact derived facts on the available m=6..11; 'core grows unboundedly / not a single finite element' remains a bounded-MMAX observation, not a proved (b)-exclusion. Nothing wired; no fit; binding side (exact data).",
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798971311666607799"
 }

@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dlmf-ch10",
+  "type": "chapter",
+  "title": "Bessel Functions (Chapter 10)",
+  "author": [
+    {
+      "family": "Olver",
+      "given": "Frank W. J."
+    },
+    {
+      "family": "Maximon",
+      "given": "Leonard C."
+    }
+  ],
+  "container-title": "NIST Digital Library of Mathematical Functions (release 1.2.x)",
+  "publisher": "National Institute of Standards and Technology",
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "URL": "https://dlmf.nist.gov/10",
+  "note": "10.32.1: I_0(z) = pi^{-1} int_0^pi e^{z cos theta} d theta; 10.40.1: I_nu(z) ~ e^z / sqrt(2 pi z)."
+}

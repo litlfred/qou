@@ -606,18 +606,19 @@ entirely — the traversal becomes a filter over `Fin n` in the natural order,
 which is both closer to a specification and far easier to reason about than a
 fold carrying a visited-set. -/
 
-open scoped Classical in
 /-- `p` starts a component: it is the least position in its own cycle. -/
 def IsLeader (f : Equiv.Perm (Fin n)) (p : Fin n) : Prop :=
   ∀ q, f.SameCycle p q → p ≤ q
 
-open scoped Classical in
+private instance decIsLeader {n : ℕ} (f : Equiv.Perm (Fin n)) (p : Fin n) :
+    Decidable (IsLeader f p) := by
+  unfold IsLeader; infer_instance
+
 /-- **Every position has a leader in its own cycle** — so every component is
 reached by the traversal, none is skipped. The least element of a nonempty
 finite set. -/
 theorem exists_leader (f : Equiv.Perm (Fin n)) (p : Fin n) :
     ∃ q, IsLeader f q ∧ f.SameCycle q p := by
-  classical
   let S : Finset (Fin n) := Finset.univ.filter (fun q => f.SameCycle q p)
   have hpS : p ∈ S :=
     Finset.mem_filter.mpr ⟨Finset.mem_univ p, Equiv.Perm.SameCycle.refl f p⟩
@@ -629,7 +630,6 @@ theorem exists_leader (f : Equiv.Perm (Fin n)) (p : Fin n) :
   exact S.min'_le r
     (Finset.mem_filter.mpr ⟨Finset.mem_univ r, hr.symm.trans hmin_sc⟩)
 
-open scoped Classical in
 /-- **Uniqueness**: a cycle has exactly one leader, so no component is walked
 twice. Together with `exists_leader` this is what the mutable `seen_start` set
 was doing. -/
@@ -653,7 +653,6 @@ def stepPerm (w : BraidWord n) : Equiv.Perm (Fin n) :=
 @[simp] theorem stepPerm_apply (w : BraidWord n) (p : Fin n) :
     stepPerm w p = lapStep w p := (lapStep_eq w p).symm
 
-open scoped Classical in
 /-- The traversal as a **list of laps**, in order: every component (by
 increasing least position), each walked once, one entry per lap.
 
@@ -666,7 +665,6 @@ noncomputable def lapsOf (w : BraidWord n) : List (List (Option Bool)) :=
     (fun p => (walk (stepPerm w) p (cycleLen (stepPerm w) p)).map
       (lapVerdicts w))
 
-open scoped Classical in
 /-- The full traversal, flattened. -/
 noncomputable def traversalVerdicts (w : BraidWord n) : List (Option Bool) :=
   (lapsOf w).flatten
@@ -675,19 +673,16 @@ noncomputable def traversalVerdicts (w : BraidWord n) : List (Option Bool) :=
 column well defined. -/
 theorem length_of_mem_lapsOf (w : BraidWord n) {lap : List (Option Bool)}
     (h : lap ∈ lapsOf w) : lap.length = w.length := by
-  classical
   simp only [lapsOf, List.mem_flatMap, List.mem_map] at h
   obtain ⟨_, _, _, _, rfl⟩ := h
   exact lapVerdicts_length _ _
 
-open scoped Classical in
 /-- The verdicts recorded for crossing `k`, in traversal order — the `k`-th
 column of the laps, with the strands not involved dropped. By `card_involved`
 this list has exactly two entries: one `over` and one `under`. -/
 noncomputable def verdictsFor (w : BraidWord n) (k : ℕ) : List Bool :=
   (lapsOf w).filterMap (fun lap => (lap[k]?).join)
 
-open scoped Classical in
 /-- **Descending**: every crossing is *first met as an over-crossing*.
 
 This is the hypothesis the MFW base case is about, and it is now a definition
@@ -713,7 +708,6 @@ happens to close the walk. -/
 /-- A strand that closes up alone needs one lap. -/
 theorem cycleLen_of_fixed (f : Equiv.Perm (Fin n)) {p : Fin n} (hp : f p = p) :
     cycleLen f p = 1 := by
-  classical
   have : f.cycleOf p = 1 := (Equiv.Perm.cycleOf_eq_one_iff f).mpr hp
   simp [cycleLen, this]
 
@@ -808,7 +802,6 @@ theorem leaderOf_sameCycle (f : Equiv.Perm (Fin n)) (p : Fin n) :
   (sameCycle_of_mem_cycleOrbitFinset
     ((cycleOrbitFinset f p).min'_mem ⟨p, mem_cycleOrbitFinset_self f p⟩)).symm
 
-open scoped Classical in
 /-- **Two positions share a leader exactly when they share a cycle** — so the
 fibres of `leaderOf` are precisely the components. -/
 theorem leaderOf_eq_iff (f : Equiv.Perm (Fin n)) (p q : Fin n) :
@@ -820,19 +813,16 @@ theorem leaderOf_eq_iff (f : Equiv.Perm (Fin n)) (p q : Fin n) :
     exact leader_unique f (leaderOf_isLeader f p) (leaderOf_isLeader f q)
       ((leaderOf_sameCycle f p).trans (h.trans (leaderOf_sameCycle f q).symm))
 
-open scoped Classical in
 /-- A leader is its own leader. -/
 @[simp] theorem leaderOf_of_isLeader (f : Equiv.Perm (Fin n)) {p : Fin n}
     (hp : IsLeader f p) : leaderOf f p = p :=
   leader_unique f (leaderOf_isLeader f p) hp (leaderOf_sameCycle f p)
 
-open scoped Classical in
 /-- **A leader's fibre is its component, and its size is `cycleLen`.** The two
 cases are the two shapes a component can have: a lone fixed strand, or a genuine
 cycle. -/
 theorem card_fiber_leader (f : Equiv.Perm (Fin n)) {l : Fin n} (hl : IsLeader f l) :
     (Finset.univ.filter (fun q => leaderOf f q = l)).card = cycleLen f l := by
-  classical
   have hfib : ∀ q, leaderOf f q = l ↔ f.SameCycle l q := by
     intro q
     constructor
@@ -863,13 +853,11 @@ theorem card_fiber_leader (f : Equiv.Perm (Fin n)) {l : Fin n} (hl : IsLeader f 
       exact ⟨fun h => ⟨h, hmem⟩, fun h => h.1⟩
     rw [hset, cycleLen_eq_card_support f hfix]
 
-open scoped Classical in
 /-- **The partition fact.** The components cover `Fin n` exactly: summing each
 leader's component size gives `n`. Proved by counting the fibres of `leaderOf`,
 which `card_fiber_leader` identifies with the components. -/
 theorem sum_cycleLen_leaders (f : Equiv.Perm (Fin n)) :
     ∑ l ∈ Finset.univ.filter (fun p => IsLeader f p), cycleLen f l = n := by
-  classical
   have hmaps : Set.MapsTo (leaderOf f) (↑(Finset.univ : Finset (Fin n)))
       (↑(Finset.univ.filter (fun p => IsLeader f p))) := by
     intro q _
@@ -883,18 +871,15 @@ theorem sum_cycleLen_leaders (f : Equiv.Perm (Fin n)) :
   rw [h2]
   exact hcard.symm
 
-open scoped Classical in
 /-- **One lap per strand: the traversal takes exactly `n` laps.**
 
 The List/Finset step is definitional — for `Fin n` a `Finset.sum` over a
 filtered `univ` and a `List.sum` over a filtered `finRange` are the *same term*,
 so no transfer lemma is needed. -/
 theorem lapsOf_length (w : BraidWord n) : (lapsOf w).length = n := by
-  classical
   simp only [lapsOf, List.length_flatMap, List.length_map, walk_length]
   exact sum_cycleLen_leaders (stepPerm w)
 
-open scoped Classical in
 /-- **Walks from distinct leaders never meet.** Different components are
 disjoint, so no strand is walked twice.
 
@@ -941,12 +926,10 @@ theorem cycleLen_inv (f : Equiv.Perm (Fin n)) (p : Fin n) :
   congr!
 
 
-open scoped Classical in
 /-- **A component walk does not repeat.** The orbit is traversed exactly once,
 so the walk visits each strand of its component a single time. -/
 theorem walk_nodup (g : Equiv.Perm (Fin n)) (p : Fin n) :
     (walk g p (cycleLen g p)).Nodup := by
-  classical
   refine List.Nodup.map_on ?_ List.nodup_range
   intro i hi j hj hij
   simp only [List.mem_range] at hi hj
@@ -981,25 +964,20 @@ theorem walk_nodup (g : Equiv.Perm (Fin n)) (p : Fin n) :
     · exact key i j h hij (by omega)
     · exact (key j i h hij.symm (by omega)).symm
 
-open scoped Classical in
 /-- The starting positions of the laps, in traversal order. -/
 noncomputable def lapStarts (w : BraidWord n) : List (Fin n) :=
   ((List.finRange n).filter (fun p => decide (IsLeader (stepPerm w) p))).flatMap
     (fun p => walk (stepPerm w) p (cycleLen (stepPerm w) p))
 
-open scoped Classical in
 /-- The laps are exactly the laps of the starting positions. -/
 theorem lapsOf_eq_map (w : BraidWord n) :
     lapsOf w = (lapStarts w).map (lapVerdicts w) := by
-  classical
   simp [lapsOf, lapStarts, List.map_flatMap]
 
-open scoped Classical in
 /-- **No strand is walked twice.** Nodup within each component
 (`walk_nodup`) and disjointness across components
 (`walk_disjoint_of_ne_leader`), combined over the concatenation. -/
 theorem lapStarts_nodup (w : BraidWord n) : (lapStarts w).Nodup := by
-  classical
   rw [lapStarts, List.nodup_flatMap]
   refine ⟨fun p _ => walk_nodup _ p, ?_⟩
   refine List.Pairwise.imp_of_mem ?_ ((List.nodup_finRange n).filter _)

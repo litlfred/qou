@@ -37,7 +37,7 @@ import mpmath as mp
 from sympy import QQ, simplify
 from sympy.polys.fields import field
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "computations" / "qbeta"))

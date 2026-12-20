@@ -43,7 +43,7 @@ The truncation mechanism — driven by the vanishing of the $q$-integer $[\kappa
 
 At a fixed root of unity $q = e^{i\pi/\kappa}$, a truncated $q$-NS Galerkin model retains at most $(\kappa-1)/2$ active vortex modes:
 
-- Within generic $q > 1$: modes above $[k]_q > \mathrm{Re}_q^{1/2}$ undergo exponential damping while remaining nonzero.
+- Within generic $q > 1$: modes above $[k]_q > \mathrm{Re}(N)^{1/2}$, for a flow spanning $N$ grains, undergo exponential damping while remaining nonzero.
 - At a root of unity: modes with $j > (\kappa-2)/2$ vanish in the quotient category, leaving a finite-dimensional ODE system that is globally smooth by Picard--Lindelöf.
 
 **The $q = 1$ accumulation.**

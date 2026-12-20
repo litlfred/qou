@@ -169,7 +169,7 @@ def main() -> int:
         "q0Value": anchor["q0Value"],
         "schema": "thomson-minimum-bnb-certificate/v1",
         "description": __doc__.strip().splitlines()[0],
-        "producer": "computations/audits/thomson_minimum_bnb_certificate.py",
+        "scriptFile": "computations/audits/thomson_minimum_bnb_certificate.py",
         "subject": "computations/probes/watson_cserti_fcc_greens_coulomb_probe.py",
         "method": "integer branch and bound, Gilmore-Lawler bound, pair energies bracketed floor/ceil at scale 10^14",
         "assertions": {

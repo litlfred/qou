@@ -3,10 +3,10 @@ general-purpose obstructions — Lebesgue measure, Hilbert-space
 completion, hyperbolic geometry — that surreal numbers famously
 lack \cite{alling1987}. An honest audit of the **actual** QOU
 content, however, finds that most of these obstructions are
-*not triggered* by the main paper. This remark records which
+*not triggered* by the main paper. We sort out which
 obstructions genuinely bite and which are only apparent.
 
-## 0. An audit, not an axiomatisation
+**0. An audit, not an axiomatisation**
 
 The shortcut of axiomatising a single integration operator on $\mathbf{No}$ is mathematically closed. Costin, Ehrlich, and Friedman \cite{costin-ehrlich-friedman2015} prove a two-sided result on integration over the surreals:
 
@@ -29,7 +29,7 @@ The shortcut of axiomatising a single integration operator on $\mathbf{No}$ is m
 
 No measure on all of $C(\mathbf{No})$ is postulated. That object does not exist. Manufacturing one via a categorical proxy (e.g. asserting the Frobenius pairing $\int_A : A \otimes A \to \mathbf{1}$ at $A = C(\mathbf{No})$) smuggles the obstruction into the axiom. Instead, each genuine use of an analytic structure in this paper is audited to determine whether the use lifts to $\mathbf{No}$ on the CEF-positive side (algebraic / transserial) or requires a custom workaround. The audit follows.
 
-## 1. Lebesgue measure: one genuine use, no others
+**1. Lebesgue measure: one genuine use, no others**
 
 Lebesgue, Haar, and Hausdorff measures are evaluated throughout this paper. Almost all instances are *categorical* or *algebraic* upon inspection:
 
@@ -37,12 +37,12 @@ See [Table 1](#tbl:analytic-obstructions-table1-data).
 
 **Net effect.** The Möbius energy proof is the only block whose
 argument genuinely depends on Lebesgue measure, and it is used
-as a motivational cross-check rather than as a load-bearing step
+as a motivational cross-check rather than as a step of any argument
 in the mass formula. The mass formula itself — Hoefsmit $\to$
 Markov trace $\to$ Jones $\to$ aether value $\to$ categorical mass —
 never integrates.
 
-## 2. Hilbert-space completion: stylistic, not load-bearing
+**2. Hilbert-space completion: stylistic, not essential**
 
 Only one place in this paper writes down a Hilbert-
 space completion: [Proof of Completeness of the knot-type eigenbasis](#prf:knot-eigenbasis-complete) (part 3 of
@@ -67,7 +67,7 @@ be restated in its algebraic form without loss:
 
 This is the statement actually used downstream. The Hilbert
 framing is a stylistic choice (anticipating a physical
-interpretation) rather than a load-bearing argument. **No
+interpretation) rather than an essential argument. **No
 spectral theorem, functional calculus, or unitary
 representation is used anywhere in the paper**; Hoefsmit's
 diagonalisation is an *algebraic* diagonalisation of a matrix
@@ -78,7 +78,7 @@ Consequence: the Hilbert obstruction is only an obstruction to
 with physical Hilbert spaces). The current paper survives without
 it.
 
-## 3. Genuine obstructions that remain
+**3. Genuine obstructions that remain**
 
 Three narrow obstructions do bite:
 
@@ -108,7 +108,7 @@ Three narrow obstructions do bite:
    [classical limit as standard-part](#conj:classical-limit-stpart)),
    which is an *exact substitute*, not a weakening.
 
-## 4. Things that look like obstructions but are not
+**4. Things that look like obstructions but are not**
 
 For bookkeeping, the following were considered and ruled out as
 obstructions after audit:
@@ -123,14 +123,14 @@ obstructions after audit:
 - **Smooth-manifold structure on $M$** — the main paper treats
   $M$ via the brane tower (algebraic) and the
   frame bundle $\mathcal{S}$ (algebraically described).
-  Smoothness is a convenience, not load-bearing.
+  Smoothness is a convenience, not essential.
 - **Spectral decomposition of Hecke generators** — Hoefsmit
   gives it algebraically over $\mathbb{Q}(q^{1/2})$.
 - **$\mathrm{PSL}(2, \mathbb{C})$ action on $\mathbb{CP}^1$** —
   used only in knot-complement discussion and Möbius energy
-  setup; not load-bearing for the mass formula.
+  setup; not needed for the mass formula.
 
-## 5. Revised summary
+**5. Revised summary**
 
 See [Table 2](#tbl:analytic-obstructions-table2-data).
 

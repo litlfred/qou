@@ -40,7 +40,7 @@ class WeakEquivInvarianceContext where
 Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe and let
 $\{A_n\}_{n \geq 0}$ be its recursive brane tower with cosimplicial
 crossed groupoid structure
-([cosimplicial crossed groupoid](#prop:cosimplicial-crossed-groupoid)); let $q$ denote the substrate parameter.  Let
+([cosimplicial crossed groupoid](#conj:cosimplicial-crossed-groupoid)); let $q$ denote the substrate parameter.  Let
 $\tau \colon \mathcal{A}_\infty \to \mathbb{C}$ be the
 ([vacuum state](#prop:vacuum-state)).  A *weak equivalence* between
 brane levels $n$ and $m$ is a zigzag of coface and codegeneracy maps

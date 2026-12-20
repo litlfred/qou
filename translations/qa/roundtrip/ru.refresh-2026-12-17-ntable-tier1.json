@@ -1,0 +1,404 @@
+{
+ "$schema": "translation-roundtrip-payloads/v0",
+ "locale": "ru",
+ "official": false,
+ "note": "Refresh 2026-12-17 (N-table Tier 1D register enactment DR-1153: 19 -> 16 active choices, retiring N65 and N50, merging N24 into N18, and narrowing N5, F3, and F12 in intro-named-choices.md, 18 prose segments). Agent translations back-translated blind by a separate agent session (session_686bc1db21da4a978841ca0f0b6aa2f1, TOOLS_USED: send_message only, 0 repo files read, zero English msgids) and adjudicated against the English source. Unreviewed by a person.",
+ "payloads": [
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 89,
+   "segment": "S01",
+   "locale": "ru",
+   "backTranslation": "C2 conditional-expectation projection premise in the electron-vertex tower-stability criterion: the tree-level value $g_0 = 2$ (from the noncommutative Weizenböck identity for the Pauli–Clifford algebra) and tower-height invariance under C2 are proved, leaving only the C2 conditional-expectation projection premise itself (the number immediately after the flavor and Higgs rows is reserved for it should it be adopted into the choice count)",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "F12 narrowing (tree-level g_0 = 2 from Pauli-Clifford Weizenbock identity, C2 tower-height invariance proved, leaving only the C2 conditional-expectation projection premise and reserved post-flavour/Higgs slot) survives the blind round trip intact.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 64,
+   "segment": "S02",
+   "locale": "ru",
+   "backTranslation": "Dependencies and independent choices. The open questions form a hierarchy at whose top level stand seven choices: :refterm[N26]{#named-choice-n26} (one strand per constituent; relies only on the photon identification :refterm[N1]{#named-choice-n1}), :refterm[N46]{#named-choice-n46} (fiber growth), :refterm[N18]{#named-choice-n18} together with :refterm[N20]{#named-choice-n20} (mass-tower extensivity), :refterm[N43]{#named-choice-n43} (spin–orbit normalization), :refterm[N64]{#named-choice-n64} (long-wavelength effective action), and :refterm[N68]{#named-choice-n68} (simple fundamental object). The other 9 of the 16 choices are dependent: each relies via the last column of the table on one or more of these seven and is listed under them below rather than as a separate open choice. Seven gives an upper bound on the number of independent choices rather than their exact count: a root choice may in principle turn out to be derivable, and a dependent choice is stated in terms of its roots rather than derived from them.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Updated 7-root / 9-of-16 dependent hierarchy paragraph and all seven :refterm[N*]{#...} root links survive the blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 53,
+   "segment": "S03",
+   "locale": "ru",
+   "backTranslation": "Derived from :refterm[N43]{#named-choice-n43}, clauses (b) and (d) (eliminating the rounded literature fit $\\tfrac{11}{500}$): the parameter-free Thomas orbit–orbit coefficient in raw normalization $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ lies simultaneously inside the Mayer–Jensen intruder cone and the false-positive-free seven-magic-number chamber across the entire interval $41/37 \\le q \\le 111/100$ ($D_{\\mathrm{Thomas}}(q_0) \\approx 0.022316$, within $1/3000$ of $\\tfrac{11}{500}$, <a0>framing spin–orbit belt scale</a0>) and directly replaces $\\tfrac{11}{500}$ in the <a1>Lipkin–Nogami shared-core spectrum</a1> with no independent constant.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Retired N50 derivation from N43 clauses (b) and (d), exact raw-normalised Thomas formula D_Thomas(q) = (q - 1)/(4q^2), Mayer-Jensen cone + seven-magic-number chamber across 41/37 <= q <= 111/100, D_Thomas(q_0) ≈ 0.022316 within 1/3000 of 11/500, and zero-constant replacement in Lipkin-Nogami shared-core spectrum survive intact.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 61,
+   "segment": "S04",
+   "locale": "ru",
+   "backTranslation": "Derived from :refterm[N64]{#named-choice-n64}: on the nearest-neighbor lattice of spacing $a$ with the row-34 bulk quantum-pressure mass gap $\\lvert Q\\rvert = (q - 1)^2/q = q + q^{-1} - 2$, the homogeneous Helmholtz–Yukawa recurrence $(-\\Delta_{\\mathrm{lat}} + \\lvert Q\\rvert)G_n = 0$ ($n > 0$) has characteristic polynomial $z^2 - (2 + (q-1)^2/q)z + 1 = (z - q)(z - q^{-1}) = 0$, so its unique decaying Green's function for $q(x) > 1$ is $G_n = G_0\\,q^{-n}$ with exact asymptotic decay rate $\\xi^{-1} = -\\lim_{n\\to\\infty}(na)^{-1}\\ln G_n = (\\ln q)/a$, that is, $q = e^{a/\\xi}$ identically to all orders for $q > 1$ (the factor $1 + \\lambda^2/12$ reflects the continuum-versus-lattice dispersion difference between $4\\sinh^2(\\lambda/2)$ and $\\lambda^2$, not an error in the lattice pole).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Retired N65 derivation from N64 via row-34 bulk quantum-pressure gap |Q| = (q - 1)^2/q = q + q^{-1} - 2, Helmholtz-Yukawa characteristic polynomial (z - q)(z - q^{-1}) = 0, unique decaying Green's function G_n = G_0 q^{-n}, exact q = e^{a/xi}, and 1 + lambda^2/12 dispersion note survive verbatim.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 35,
+   "segment": "S05",
+   "locale": "ru",
+   "backTranslation": "Derived: the stretching criterion follows from :refterm[N18]{#named-choice-n18} (absorbing former :refterm[N24]{#named-choice-n24}) and former :refterm[N25]{#named-choice-n25} (<a0>color–fidelity map</a0>).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Retired N22 note attributing the stretch criterion to N18 (absorbing former N24) and former N25 (<a0>colour-fidelity chart</a0>) survives accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 80,
+   "segment": "S06",
+   "locale": "ru",
+   "backTranslation": "$O(h^4)$ doublet-mean normalization convention in the ratio $m_{\\nu_2}/m_{\\nu_3} = 4h_0^2$: the integer prefactor $4 = [2]_1^2$ is derived over every commutative ring from the identity $[2]_q^2 - h^2 = 4$ ($([2]_q h)^2 = 4h^2 + h^4$), leaving only the $O(h^4)$ doublet-mean normalization convention",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "F3 narrowing (integer prefactor 4 = [2]_1^2 derived over every commutative ring from [2]_q^2 - h^2 = 4, leaving only the O(h^4) doublet-mean normalisation convention in m_{nu_2}/m_{nu_3} = 4h_0^2) survives intact.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 1,
+   "segment": "S07",
+   "locale": "ru",
+   "backTranslation": "Each named choice listed below is adopted rather than derived; its full statement is given in the linked block, and every block using it links back here. There are 16 active choices, numbered across the range N1 to N68 not counting conventions N37 and N45 (choices N1, N2, N3, N4, N6, N7, N8, N9, N10, N11, N14, N15, N16, N17, N19, N21, N22, N23, N24, N25, N27, N29, N30, N31, N33, N35, N38, N39, N40, N41, N42, N48, N49, N50, N51, N52, N53, N54, N65, and N67 are retired: merged into another row, derived, or reclassified as a fit; N13 and N36 are cited premises). The open questions form a hierarchy with seven top-level choices; the other 9 depend on those seven (see \"Dependencies and independent choices\" below). The three calibrations, which fix the scale and $q_0$ from measurement, form a separate class and are not included here. Rows are grouped by what they fix, in an order where each choice relies only on its own group or an earlier one; the last column lists the choices in terms of which it is stated.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Opening count update (16 active choices N1..N68 excluding conventions N37 and N45, complete retired list including N24/N50/N65, cited premises N13 and N36, 7 roots + 9 dependents, and 3 uncounted calibrations) survives accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 13,
+   "segment": "S08",
+   "locale": "ru",
+   "backTranslation": "Extensivity (:refterm[N18]{#named-choice-n18}): cost is additive over independent parts. On a link, those parts are the pieces of its canonical decomposition (split components, and then prime summands), so mass is additive under $\\#$ and $\\sqcup$; within a site they are its levels, with the cost of a set of levels given by a single function of their joint factor (absorbs former :refterm[N17]{#named-choice-n17}). On link pieces, given invariance, extensivity is equivalent to cluster locality, whereas growth bounds in the number of pieces do not entail additivity. On pieces glued along a cable of any single-row or single-column color, the Markov trace factors through the cable symmetrizer and additivity of the log normalized trace is a theorem; what :refterm[N18]{#named-choice-n18} chooses is extensivity on pieces glued across a cable of mixed Young shape, where the scalar cut fails, as well as across the levels of a site. Passivity of non-negative mass excitations above the unknot vacuum—the unit of $\\sqcup$ ($\\mathcal{M}(\\mathrm{unknot}) = 0$ and $\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$ for every word whose <a0>color–fidelity map</a0> differs from the vacuum's, ruling out an unbounded negative-energy $\\sqcup$-component creation instability and matching the negative bulk quantum pressure $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) fixes the positive sign of the site cost $\\lambda > 0$ (absorbs former :refterm[N24]{#named-choice-n24}). The same premise fixes the electroweak trace normalization (former :refterm[N15]{#named-choice-n15}): the trace is additive on direct sums of representations, i.e., linear on the Grothendieck ring, and among power means of the doublet weights $\\{q, q^{-1}\\}$ only the arithmetic mean $[2]_q/2$ has this property (multiplicativity on $V \\otimes V$ holds for every power mean and singles out none of them). Totality (:refterm[N20]{#named-choice-n20}): the mass formula is defined for every fugacity $x \\ge 0$ and every $q > 1$ (in base-ring terms, $t$-adic convergence of the site series at every fugacity in $\\mathbb Z[q, q^{-1}]$).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Expanded N18 + N20 extensivity/totality entry incorporating non-negative mass excitation passivity above the sqcup-unit unknot vacuum (M(unknot) = 0, Delta E(W) := -M(W) >= 0, negative bulk quantum pressure q Q_bulk(q) = -(q - 1)^2 < 0 fixing lambda > 0 and absorbing former N24) survives with all formulas and roles intact.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 120,
+   "segment": "S09",
+   "locale": "ru",
+   "backTranslation": "Lattice correlation-length pole $q = e^{a/\\xi}$ from the nearest-neighbor Helmholtz–Yukawa Green's function $G_n = G_0\\,q^{-n}$ at the row-34 bulk quantum-pressure gap $\\lvert Q\\rvert = (q - 1)^2/q$ (former :refterm[N65]{#named-choice-n65}) and uniform plumpness of the cell complex under homothetic refinement (former :refterm[N67]{#named-choice-n67})",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Derived-given-N64 summary row pairing the lattice correlation-length pole q = e^{a/xi} from Helmholtz-Yukawa G_n = G_0 q^{-n} at |Q| = (q - 1)^2/q (former N65) with uniform cell-complex plumpness (former N67) survives intact.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 37,
+   "segment": "S10",
+   "locale": "ru",
+   "backTranslation": "Merged into :refterm[N18]{#named-choice-n18}: under extensivity, the unknot is the $\\sqcup$-unit vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$) and every word whose <a0>color–fidelity map</a0> differs from the vacuum's satisfies $\\sum_k w_k(f(x_k) - f(1)) < 0$, so passivity of non-negative mass excitations above the unknot vacuum ($\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$, ruling out an unbounded negative-energy $\\sqcup$-component creation instability and matching the negative bulk quantum pressure $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) holds if and only if $\\lambda > 0$.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Retired N24 entry recording its merge into N18 via unknot sqcup-unit vacuum passivity (sum_k w_k(f(x_k) - f(1)) < 0 and Delta E(W) := -M(W) >= 0 iff lambda > 0, matching q Q_bulk(q) = -(q - 1)^2 < 0) survives intact.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 69,
+   "segment": "S11",
+   "locale": "ru",
+   "backTranslation": "N18 and N20 (extensivity): N44 (bond-edge share); N24 (positive sign of site cost) is merged into N18.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Updated N18 and N20 dependency bullet (N44 bond-edge share; N24 positive site-cost sign merged into N18) survives accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 72,
+   "segment": "S12",
+   "locale": "ru",
+   "backTranslation": "N43 (spin–orbit normalization): no dependent choices; N50 (Nilsson orbit–orbit coefficient) is retired as derivable from clauses (b) and (d).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Updated N43 dependency bullet (no dependents; N50 Nilsson orbit-orbit coefficient retired as derived from clauses (b) and (d)) survives accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 67,
+   "segment": "S13",
+   "locale": "ru",
+   "backTranslation": "N46 (fiber growth): N34 (color volume form, a Reading), N12 (electroweak carrier), N28 (coframe soldering), N47 (nuclear length scale).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Updated N46 dependency bullet (N34, N12, N28, N47, with retired N50 arrow removed) survives accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 70,
+   "segment": "S14",
+   "locale": "ru",
+   "backTranslation": "N64 (effective action): no dependent choices; N65 (lattice correlation length) and N67 (plump cell complex) are retired as derivable given N64.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Updated N64 dependency bullet (no dependents; N65 lattice correlation length and N67 plump cell complex retired as derived given N64) survives accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 109,
+   "segment": "S15",
+   "locale": "ru",
+   "backTranslation": "Positive sign of site cost $\\lambda > 0$ from passivity of non-negative excitations above the $\\sqcup$-unit unknot vacuum (former :refterm[N24]{#named-choice-n24}), stretching criterion for binding (former :refterm[N22]{#named-choice-n22}), and fidelity fugacity (former :refterm[N25]{#named-choice-n25})",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Derived-given-(N18, N20) summary row listing positive site-cost sign lambda > 0 from unknot vacuum passivity (former N24), stretch criterion (former N22), and fidelity fugacity (former N25) survives accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 112,
+   "segment": "S16",
+   "locale": "ru",
+   "backTranslation": "Two-strand pure-braid ladder $T(2,2g)$ with the <a0>meson</a0> $\\sigma_0^{\\pm 2}$, charged-lepton steps $e \\to \\mu \\to \\tau$ conjugate to $V = \\sigma_0\\sigma_1^{-1}$ along its order-three orbit in $S_3$ with generation cutoff $g \\in \\{1, 2, 3\\}$ from sub-saturation on Bring's surface $\\Sigma_4$ and Chebyshev–Adams cabling indecomposability, and shortest non-split three-strand pure words of zero pairwise linking $V^3$",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Derived-given-N26 summary row including the g in {1, 2, 3} generation cutoff from Bring's surface Sigma_4 sub-saturation and Chebyshev-Adams cabling indecomposability survives intact.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 8,
+   "segment": "S17",
+   "locale": "ru",
+   "backTranslation": "The lepton ladder: the generation-$g$ charged lepton corresponds to the positive class $T(2,2g)$ of the pure-braid ladder of :refterm[N26]{#named-choice-n26}, so its linking number is $g$ for $g \\in \\{1, 2, 3\\}$; the <a0>electron</a0> at $g = 1$ has word $\\sigma_0\\sigma_1\\sigma_0$ (<a1>lepton word register</a1>; absorbs former choices :refterm[N6]{#named-choice-n6}, :refterm[N7]{#named-choice-n7}). Proved without retiring the choice: the electron word is conjugate to the positive stabilization $\\sigma_0^2\\sigma_1$ of $\\sigma_0^2$, both generation connectors shift and conjugate to the photon vertex $V = \\sigma_0\\sigma_1^{-1}$ of :refterm[N1]{#named-choice-n1} (whose permutation image in $S_3$ has order three), and the generation cutoff $g \\in \\{1, 2, 3\\}$ is derived: on the genus-$4$ Bring surface $\\Sigma_4$, strict sub-saturation $0 \\le g_{\\mathrm{Seifert}}(T(2, 2g)) = g - 1 < g(\\Sigma_4) = 4$ restricts all two-component pure matter rungs (including the genus-$0$ non-split Hopf ground state at $g = 1$, which shifts fermion genera by $-1$ relative to the bosonic triple $\\{1,2,3\\}$ with $g_{\\mathrm{Seifert}} > 0$) to $g \\in \\{1, 2, 3, 4\\}$, and on three strands the once-stabilized word $\\beta_g^{\\pm} = \\sigma_0^{2g}\\sigma_1^{\\pm 1} \\in B_3$ has crossing length $L(g) = 2g + 1 \\in \\{3, 5, 7, 9\\}$, where Chebyshev–Adams cabling indecomposability ($V_9 = V_3 \\circ V_3$ is composite at $g = 4$, whereas $T(2,8)$ is occupied in the bosonic sector by the Higgs scalar boson) uniquely selects $g \\in \\{1, 2, 3\\}$ ($L \\in \\{3, 5, 7\\}$, matching the three-element coset orbit in $S_3$ of the vertex $V = \\sigma_0\\sigma_1^{-1}$) alongside the single-component genus-$0$ neutrino $\\sigma_0^{\\pm 1}$ ($g = 0$). What remains chosen is the particle-dictionary assignment of these words to the leptons and the sign bit of positive versus mirror orientation. The ladder orientation—positive rather than mirror words for $q > 1$—is the sign bit choosing between $q$ and $q^{-1}$. It would be tied to a binary observation—free-neutron $\\beta$ decay (the channel $n \\to p\\, e\\, \\bar\\nu$ together with the sign $m_n > m_p + m_e$)—once the direction of the map from the neutron–proton trace difference to their mass difference is derived. That direction remains open, and this link also assumes that nucleon masses depend on the trace alone. The neutrino rung (former :refterm[N8]{#named-choice-n8}): the <a2>neutrino</a2> is the $+1$-framed unknot, the closure of $\\sigma_0 \\in B_2$, and the <a3>antineutrino</a3> is the closure of $\\sigma_0^{-1}$ with framing $-1$; framing, not knot type, distinguishes them. Among two-strand words of length at most two, these are the only single-component closures with nonzero writhe, and they are mirror images of each other. Since this braid is not pure, it is not given by :refterm[N26]{#named-choice-n26}; what is chosen is that the neutrino is such a closure. Which of the two mirror closures is the neutrino ties to a binary observation if $+1$ framing is read as negative helicity—a sign dictionary still awaiting derivation and depending on the orientation bit above: the neutrino has negative helicity (Goldhaber, Grodzins and Sunyar, 1958).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Narrowed N5 lepton-ladder entry discharging the g in {1, 2, 3} cutoff via strict sub-saturation 0 <= g_Seifert(T(2, 2g)) = g - 1 < g(Sigma_4) = 4 on Bring's surface Sigma_4 and three-strand Chebyshev-Adams cabling indecomposability on L(g) = 2g + 1 in {3, 5, 7, 9} (V_9 = V_3 o V_3 composite at g = 4, Higgs at T(2,8)), leaving particle-dictionary assignment and orientation sign bit, plus the N8 neutrino rung, survives with every mathematical expression and link tag intact.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 119,
+   "segment": "S18",
+   "locale": "ru",
+   "backTranslation": "Parameter-free Thomas orbit–orbit coefficient in raw normalization $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ inside the seven-magic-number chamber across the entire interval $41/37 \\le q \\le 111/100$ (<a0>framing spin–orbit belt scale</a0>; former :refterm[N50]{#named-choice-n50})",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Derived-given-(N43, N46) summary row for the zero-parameter raw-normalised Thomas coefficient D_Thomas(q) = (q - 1)/(4q^2) inside the seven-magic-number chamber across 41/37 <= q <= 111/100 (former N50) survives intact.",
+   "uncertainties": []
+  }
+ ]
+}

@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Spectral--chart correspondence: the chart transition of $\\mathbb{P}_q(V)$",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction"
   ],
   "proofs": [

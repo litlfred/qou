@@ -15,7 +15,7 @@ namespace QOU.BraidKnot
 noncomputable def qBetaC4Categorical (q : ℝ) : ℝ := jonesHopfClassicalLimit * (hoefsmitB q) ^ 4
 
 -- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2
 class QbetaC4StructuralFormClass : Prop where
   c4_is_jones_kashiwara :
     ∀ (q : ℝ), q > 0 →

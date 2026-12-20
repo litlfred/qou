@@ -1,5 +1,5 @@
-Let $R$ be a commutative algebra with unity. Let $A$ be an $R$-algebra which is
-free as an $R$-module and without quasi-zeros. Let $(\mathcal{B},<)$ be an
+Let $R$ be a commutative algebra with unity. Let $A$ be the free associative
+$R$-algebra on a set of generators. Let $(\mathcal{B},<)$ be an
 [admissible system](#def:admissible-system) on $A$ and let $I$ be a two-sided
 ideal of $A$ with a [unital](#def:unital) [Gröbner basis](#def:groebner-basis)
 $\mathcal{G}$. Define $\tilde{O}(\mathcal{G})$ to be the free $R$-module spanned
@@ -9,6 +9,8 @@ $\mathcal{G}$. Then:
 1. There is an $R$-module isomorphism $A/I \simeq \tilde{O}(\mathcal{G})$ of
    free $R$-modules.
 2. $A = I \oplus \tilde{O}(\mathcal{G})$.
+
+The source states the theorem for an arbitrary $R$-algebra that is free as an $R$-module and without quasi-zeros; that generality is not proved here.
 
 *Editorial notes.* (a) The source has "a $k$-module isomorphism" in (1); no $k$
 is in scope and the isomorphism is one of free $R$-modules, so $R$ is written.

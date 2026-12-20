@@ -91,6 +91,7 @@ Usage:
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — substrate/ subdir bridge
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import argparse  # noqa: E402
 import sys  # noqa: E402
 import time  # noqa: E402
@@ -133,10 +134,7 @@ B_AME = {
     "7Li": mpmath.mpf("39.24454"),
 }
 
-ZN = {
-    "D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2),
-    "6Li": (3, 3), "7Li": (3, 4),
-}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He", "6Li", "7Li")}
 
 ATOMS_DEFAULT = ["D", "T", "3He", "4He"]
 ATOMS_LITHIUM = ["6Li", "7Li"]

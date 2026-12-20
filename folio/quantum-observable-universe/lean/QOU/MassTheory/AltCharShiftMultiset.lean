@@ -77,8 +77,11 @@ ordering. The two shapes agree up to a fold, `(q²+1)/(2q) = [2]_q/2`.
 
 ## Base ring (§7c)
 
-`Letter` and `wordChar` are stated over a generic `[Field R] [CharZero R]` —
-`CharZero` only so that `2 ≠ 0` for the `−h/2` shift; no ordering, no `Real`.
+`letterChar` and `wordChar` are stated over any commutative ring, with
+`Ring.inverse` in place of `⁻¹`; the closed forms assume `IsUnit q` and
+`IsUnit (2 : R)` (the latter only for the `−h/2` shift). Over a field with
+`CharZero` these are `q ≠ 0` and automatic, and the field forms are kept as
+corollaries under one `[Field R] [CharZero R]` binder; no ordering, no `Real`.
 Only the final section, where negativity is used to separate the value from
 `1`, specialises to `ℝ`. Nothing here reads AME, CODATA, or a census.
 -/
@@ -236,40 +239,55 @@ inductive Letter
   | dd
   deriving DecidableEq, Repr
 
-variable {R : Type*} [Field R] [CharZero R]
+section RingForms
+
+variable {R : Type*} [CommRing R]
+
+local notation "ri" => Ring.inverse
+
+/-- `Ring.inverse a = b` from `a * b = 1`. -/
+private theorem ri_eq {a b : R} (h : a * b = 1) : ri a = b :=
+  Ring.inverse_unit ⟨a, b, h, by rw [mul_comm]; exact h⟩
 
 /-- The alternating character of a single shifted letter. Since the character
 is an algebra hom, `χ(σᵢ + d·1) = χ(σᵢ) + d = −q⁻¹ + d`; `letterChar_eq_shift`
-checks that these three values are exactly that, for the three corpus shifts. -/
-def letterChar (q : R) : Letter → R
-  | .uu => -q⁻¹
-  | .ud => -(q ^ 2 + 1) / (2 * q)
+checks that these three values are exactly that, for the three corpus shifts.
+Over a commutative ring `⁻¹` is `Ring.inverse`. -/
+noncomputable def letterChar (q : R) : Letter → R
+  | .uu => -ri q
+  | .ud => -(q ^ 2 + 1) * ri (2 * q)
   | .dd => -q
 
 /-- The alternating character of a shifted-letter word. -/
-def wordChar (q : R) (w : List Letter) : R := (w.map (letterChar q)).prod
+noncomputable def wordChar (q : R) (w : List Letter) : R := (w.map (letterChar q)).prod
+
+@[simp] theorem letterChar_dd (q : R) : letterChar q .dd = -q := rfl
+
+private theorem ri_two_mul {q : R} (hq : IsUnit q) (h2 : IsUnit (2 : R)) :
+    ri (2 * q) = ri 2 * ri q := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel (2 : R) h2
+  exact ri_eq (by linear_combination (2 * ri (2 : R)) * e + e2)
 
 /-- **The three letter characters are `S + d` for the corpus shifts**, with
-`S = −q⁻¹` and `h = q − q⁻¹`. This is the tie to the corpus; without it the
-constants below would be free-floating. -/
-theorem letterChar_eq_shift {q : R} (hq : q ≠ 0) :
-    letterChar q .uu = -q⁻¹ + 0 ∧
-    letterChar q .ud = -q⁻¹ + -(q - q⁻¹) / 2 ∧
-    letterChar q .dd = -q⁻¹ + -(q - q⁻¹) := by
-  refine ⟨by simp [letterChar], ?_, ?_⟩ <;>
-    · simp only [letterChar]
-      field_simp
-      ring
+`S = −q⁻¹` and `h = q − q⁻¹`, over any commutative ring in which `q` and `2`
+are units. -/
+theorem letterChar_eq_shiftR {q : R} (hq : IsUnit q) (h2 : IsUnit (2 : R)) :
+    letterChar q .uu = -ri q + 0 ∧
+    letterChar q .ud = -ri q + -(q - ri q) * ri 2 ∧
+    letterChar q .dd = -ri q + -(q - ri q) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel (2 : R) h2
+  refine ⟨by simp [letterChar], ?_, by simp only [letterChar]; ring⟩
+  simp only [letterChar, ri_two_mul hq h2]
+  linear_combination (-q * ri (2 : R)) * e + (-ri q) * e2
 
-omit [CharZero R] in
 theorem wordChar_nil (q : R) : wordChar q [] = 1 := by simp [wordChar]
 
-omit [CharZero R] in
 theorem wordChar_append (q : R) (u v : List Letter) :
     wordChar q (u ++ v) = wordChar q u * wordChar q v := by
   simp [wordChar, List.map_append, List.prod_append]
 
-omit [CharZero R] in
 /-- **Ordering blindness.** The character of a shifted-letter word depends only
 on the multiset of its letters — it is a product of scalars, and `R` is
 commutative. This is the lemma that makes the exclusion below cover every
@@ -278,13 +296,11 @@ theorem wordChar_of_perm {q : R} {u v : List Letter} (h : u.Perm v) :
     wordChar q u = wordChar q v :=
   (h.map (letterChar q)).prod_eq
 
-omit [CharZero R] in
 /-- One γγ vertex, as a pair of shifted letters: `(−q⁻¹)(−q) = 1`. -/
-theorem uu_mul_dd {q : R} (hq : q ≠ 0) :
+theorem uu_mul_ddR {q : R} (hq : IsUnit q) :
     letterChar q .uu * letterChar q .dd = 1 := by
   simp only [letterChar]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (1) * (mul_inv_cancel₀ hq)
+  linear_combination Ring.inverse_mul_cancel q hq
 
 /-! ## The corpus words -/
 
@@ -298,30 +314,83 @@ def protonWord : List Letter := core ++ [.uu, .ud, .ud] ++ [.uu, .uu]
 /-- The same for the neutron: quark block `ud ud dd`. -/
 def neutronWord : List Letter := core ++ [.ud, .ud, .dd] ++ [.uu, .uu]
 
-omit [CharZero R] in
 /-- **Positive control.** The three-vertex core has character `1`, so the model
 can see a γγ word. -/
-theorem core_char {q : R} (hq : q ≠ 0) : wordChar q core = 1 := by
+theorem core_charR {q : R} (hq : IsUnit q) : wordChar q core = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
   simp only [wordChar, core, letterChar, List.map_cons, List.map_nil,
     List.prod_cons, List.prod_nil]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (q^2*q⁻¹^2 + q*q⁻¹ + 1) * (mul_inv_cancel₀ hq)
+  linear_combination (q ^ 2 * ri q ^ 2 + q * ri q + 1) * e
+
+theorem protonWord_charR {q : R} (hq : IsUnit q) (h2 : IsUnit (2 : R)) :
+    wordChar q protonWord = -(q ^ 2 + 1) ^ 2 * ri (4 * q ^ 5) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel (2 : R) h2
+  have h45 : ri (4 * q ^ 5) = ri 2 ^ 2 * ri q ^ 5 := ri_eq (by
+    linear_combination ((2 * ri (2 : R)) ^ 2 * ((q * ri q) ^ 4 + (q * ri q) ^ 3
+      + (q * ri q) ^ 2 + q * ri q + 1)) * e + (2 * ri (2 : R) + 1) * e2)
+  simp only [wordChar, protonWord, core, letterChar, List.map_append,
+    List.map_cons, List.map_nil, List.prod_append, List.prod_cons,
+    List.prod_nil, ri_two_mul hq h2, h45]
+  linear_combination (-(q ^ 2 + 1) ^ 2 * ri (2 : R) ^ 2 * ri q ^ 5
+    * ((q * ri q) ^ 2 + q * ri q + 1)) * e
+
+theorem neutronWord_charR {q : R} (hq : IsUnit q) (h2 : IsUnit (2 : R)) :
+    wordChar q neutronWord = -(q ^ 2 + 1) ^ 2 * ri (4 * q ^ 3) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel (2 : R) h2
+  have h43 : ri (4 * q ^ 3) = ri 2 ^ 2 * ri q ^ 3 := ri_eq (by
+    linear_combination ((2 * ri (2 : R)) ^ 2 * ((q * ri q) ^ 2 + q * ri q + 1)) * e
+      + (2 * ri (2 : R) + 1) * e2)
+  simp only [wordChar, neutronWord, core, letterChar, List.map_append,
+    List.map_cons, List.map_nil, List.prod_append, List.prod_cons,
+    List.prod_nil, ri_two_mul hq h2, h43]
+  linear_combination (-(q ^ 2 + 1) ^ 2 * ri (2 : R) ^ 2 * ri q ^ 3
+    * ((q * ri q) ^ 3 + (q * ri q) ^ 2 + q * ri q + 1)) * e
+
+end RingForms
+
+/-! ### Field forms
+
+Over a field `Ring.inverse` is `⁻¹`, `IsUnit q` is `q ≠ 0`, and with `CharZero`
+the unit `2` is automatic, so the statements below are the original ones. -/
+
+section FieldForms
+
+variable {R : Type*} [Field R] [CharZero R]
+
+theorem letterChar_uu_field (q : R) : letterChar q .uu = -q⁻¹ := by
+  simp [letterChar, Ring.inverse_eq_inv]
+
+theorem letterChar_ud_field (q : R) : letterChar q .ud = -(q ^ 2 + 1) / (2 * q) := by
+  simp only [letterChar, Ring.inverse_eq_inv, div_eq_mul_inv]
+
+theorem letterChar_eq_shift {q : R} (hq : q ≠ 0) :
+    letterChar q .uu = -q⁻¹ + 0 ∧
+    letterChar q .ud = -q⁻¹ + -(q - q⁻¹) / 2 ∧
+    letterChar q .dd = -q⁻¹ + -(q - q⁻¹) := by
+  simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using
+    letterChar_eq_shiftR (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr two_ne_zero)
+
+/-- One γγ vertex, as a pair of shifted letters: `(−q⁻¹)(−q) = 1`. -/
+theorem uu_mul_dd {q : R} (hq : q ≠ 0) :
+    letterChar q .uu * letterChar q .dd = 1 :=
+  uu_mul_ddR (isUnit_iff_ne_zero.mpr hq)
+
+theorem core_char {q : R} (hq : q ≠ 0) : wordChar q core = 1 :=
+  core_charR (isUnit_iff_ne_zero.mpr hq)
 
 theorem protonWord_char {q : R} (hq : q ≠ 0) :
     wordChar q protonWord = -(q ^ 2 + 1) ^ 2 / (4 * q ^ 5) := by
-  simp only [wordChar, protonWord, core, letterChar, List.map_append,
-    List.map_cons, List.map_nil, List.prod_append, List.prod_cons,
-    List.prod_nil]
-  field_simp
-  ring
+  simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using
+    protonWord_charR (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr two_ne_zero)
 
 theorem neutronWord_char {q : R} (hq : q ≠ 0) :
     wordChar q neutronWord = -(q ^ 2 + 1) ^ 2 / (4 * q ^ 3) := by
-  simp only [wordChar, neutronWord, core, letterChar, List.map_append,
-    List.map_cons, List.map_nil, List.prod_append, List.prod_cons,
-    List.prod_nil]
-  field_simp
-  ring
+  simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using
+    neutronWord_charR (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr two_ne_zero)
+
+end FieldForms
 
 /-! ## The obstruction, and the exclusion -/
 
@@ -345,19 +414,20 @@ theorem ud_mul_ne_one (hq : 0 < q) (hq1 : q ≠ 1) (l : Letter) :
     letterChar q .ud * letterChar q l ≠ 1 := by
   have hq0 : q ≠ 0 := hq.ne'
   have hs := sq_ne_one hq hq1
+  have e := mul_inv_cancel₀ hq0
   cases l
   · intro hcon
-    simp only [letterChar] at hcon
-    field_simp at hcon
-    exact hs (by nlinarith)
+    simp only [letterChar_ud_field, letterChar_uu_field, div_eq_mul_inv, mul_inv] at hcon
+    exact hs (by linear_combination (-2 * q ^ 2) * hcon + (q ^ 2 + 1) * (q * q⁻¹ + 1) * e)
   · intro hcon
-    simp only [letterChar] at hcon
-    field_simp at hcon
-    exact hs (by nlinarith)
+    simp only [letterChar_ud_field, div_eq_mul_inv, mul_inv] at hcon
+    have h' : (q ^ 2 - 1) ^ 2 = 0 := by
+      linear_combination (4 * q ^ 2) * hcon - (q ^ 2 + 1) ^ 2 * (q * q⁻¹ + 1) * e
+    have := pow_eq_zero_iff (two_ne_zero) |>.mp h'
+    exact hs (by linear_combination this)
   · intro hcon
-    simp only [letterChar] at hcon
-    field_simp at hcon
-    exact hs (by nlinarith)
+    simp only [letterChar_ud_field, letterChar_dd, div_eq_mul_inv, mul_inv] at hcon
+    exact hs (by linear_combination 2 * hcon - (q ^ 2 + 1) * e)
 
 /-! ### Sign parity — the character's sign is `(−1)^{length}`, for EVERY word
 
@@ -416,11 +486,11 @@ the reason the parity below holds, and it fails the moment a letter with shift
 (`d ∈ {0, −1/2, −1}` against a threshold of `≈ 4.31` at the substrate pin). -/
 theorem letterChar_neg (hq : 0 < q) (l : Letter) : letterChar q l < 0 := by
   cases l
-  · simp only [letterChar]
+  · simp only [letterChar_uu_field]
     exact neg_lt_zero.mpr (inv_pos.mpr hq)
-  · simp only [letterChar]
+  · simp only [letterChar_ud_field]
     exact div_neg_of_neg_of_pos (by nlinarith [sq_nonneg q]) (by linarith)
-  · simp only [letterChar]
+  · simp only [letterChar_dd]
     exact neg_lt_zero.mpr hq
 
 /-- **The sign of a word's alternating character is `(−1)^{length}`.**

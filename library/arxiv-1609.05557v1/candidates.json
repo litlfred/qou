@@ -1,0 +1,98 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-1609.05557v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "1325aa9d300345c0f740250a9e6ed65d3d721e26ccbac02681107e58649a9569",
+  "file": "arxiv-1609.05557v1.pdf"
+ },
+ "provenance": {
+  "title": "Multiple polylogarithms in weight 4",
+  "authors": null,
+  "arxiv": {
+   "id": "1609.05557",
+   "version": "1",
+   "primary_class": "math.NT",
+   "stamp_date": "18 Sep 2016"
+  },
+  "doi": null
+ },
+ "disposition": "referenced kind (licence grants arXiv distribution only): result index with agent paraphrases, no text from the source. Read the source via the reference's URL. Bean qou-ou7a, 2026-12-19.",
+ "summary": {
+  "candidates": 4,
+  "by_kind": {
+   "remark": 2,
+   "proposition": 1,
+   "theorem": 1
+  },
+  "formalization_candidates": 0
+ },
+ "candidates": [
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "§1.1",
+   "name": null,
+   "statement": "Paraphrase: in weight 2 and 3 every multiple polylogarithm is expressible through the classical Li_2 and Li_3.",
+   "section_file": null,
+   "section_title": "§1.1",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": false,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation).",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; no text from the source; read the source for the full statement"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "1",
+   "name": null,
+   "statement": "Paraphrase: Li_{2,1} and Li_{1,1,1} reduce to Li_3 terms modulo products.",
+   "section_file": null,
+   "section_title": "§3",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": false,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation).",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; no text from the source; read the source for the full statement"
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "§3.3",
+   "name": null,
+   "statement": "Paraphrase: in weight 4 not every iterated integral reduces to Li_4 alone; a depth-2 function (I_{3,1}) is needed.",
+   "section_file": null,
+   "section_title": "§3.3",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": false,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation).",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; no text from the source; read the source for the full statement"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "17",
+   "name": null,
+   "statement": "Paraphrase: a symbol-level identity writing Goncharov's I_{3,1}(V(x,y),z) combination through Li_4 terms (the paper states 122 are needed).",
+   "section_file": null,
+   "section_title": "",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": false,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation).",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; no text from the source; read the source for the full statement"
+  }
+ ]
+}

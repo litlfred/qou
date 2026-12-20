@@ -102,7 +102,7 @@ violation.
 Numerical verification of the Borromean baryon mass formula at q_0.
 
 Tests
-[`conj:borromean-baryon-mass-formula`](../../folio/quantum-observable-universe/braids-and-knots/borromean-baryon-mass-formula.md)
+[`ident:borromean-baryon-mass-formula`](../../folio/quantum-observable-universe/braids-and-knots/borromean-baryon-mass-formula.md)
 against CODATA proton + neutron masses at MPFR 50 dps.
 
 ## The formula (canonical, post-PR #1080)
@@ -280,7 +280,9 @@ with _warnings.catch_warnings():
 # DO NOT use as production inputs.  Pre-PR #1080 framing: these were
 # fitted values of a hypothetical separate λ_scale; post-#1080 they
 # are simply audit-only constants with no production role.
+# witness-copy-intentional: excised historical CAL-4 fit literal (owner ruling 2026-06-24) retained solely as the audited reference subject
 LINKING_WEIGHT_PROTON_FITTED_FROM_CODATA_AUDIT_ONLY = mp.mpf("2.4599527869")
+# witness-copy-intentional: excised historical CAL-4 fit literal (owner ruling 2026-06-24) retained solely as the audited reference subject
 LINKING_WEIGHT_NEUTRON_FITTED_FROM_CODATA_AUDIT_ONLY = mp.mpf("2.4633436333")
 
 
@@ -289,7 +291,7 @@ def main() -> int:
     w.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     w.set_description(
         "AUDIT-VERIFICATION at MPFR 50 dps of the EXCISED λ_A "
-        "Borromean-VolDensity path (`conj:borromean-baryon-mass-formula`) "
+        "Borromean-VolDensity path (`ident:borromean-baryon-mass-formula`) "
         "against CODATA m_p, m_n. λ_A was ruled a CODATA-implied FIT and "
         "excised as a mass density (owner ruling 2026-06-24); the canonical "
         "absolute nucleon mass is the muon-anchored Hecke energy via "
@@ -320,7 +322,7 @@ def main() -> int:
         "VolDensity(𝓑₃) categorical-exactness refinement gap at h² "
         "order, NOT as a separate λ_scale closure."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     # Discipline markers — λ_A excised as mass density 2026-06-24;
     # this witness audits the excised path, it is not the production
     # absolute-mass route (that is canonical_mass.py).

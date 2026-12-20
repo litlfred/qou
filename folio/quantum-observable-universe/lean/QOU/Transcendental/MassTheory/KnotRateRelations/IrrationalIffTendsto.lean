@@ -3,6 +3,7 @@ import QOU.Transcendental.MassTheory.KnotRateRelations
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
 import QOU.Transcendental.MassTheory.Fig8FailureRestatements
 import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge
+import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.VolumeConjectureFiveTwoCLiTwoExt
 
 /-!
 # `KnotRateRelations`, step 3 of 7: `irrational_iff_tendsto`
