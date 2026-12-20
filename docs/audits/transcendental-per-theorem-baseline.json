@@ -551,7 +551,7 @@
   "QOU/Transcendental/Nuclear/PhiBProdStripLowerBound.lean": 3,
   "QOU/Transcendental/Nuclear/PhiBProdUniquenessMeromorphic.lean": 1,
   "QOU/Transcendental/Nuclear/PhiBSArgumentIdentificationReal.lean": 9,
-  "QOU/Transcendental/Nuclear/PressureRadiusGrowth.lean": 9,
+  "QOU/Transcendental/Nuclear/PressureRadiusGrowth.lean": 5,
   "QOU/Transcendental/Nuclear/PretzelRemainderFromPtolemy.lean": 3,
   "QOU/Transcendental/Nuclear/QHankelOrthogonalityAndInversionReal.lean": 1,
   "QOU/Transcendental/Nuclear/QTetFccDeficitClosedForm.lean": 5,
