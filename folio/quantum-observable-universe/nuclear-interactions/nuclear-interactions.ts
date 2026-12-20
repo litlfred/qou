@@ -258,6 +258,7 @@ export default chapter({
         "bohr-wheeler-quadrupole-shape-factors-proof",
         "fcc-missing-bond-quadrupole-stiffness",
         "fcc-missing-bond-quadrupole-stiffness-proof",
+        "nuclear-cell-catalogue",
         "inter-shell-operator",
         "bond-factor-tree-vs-cycle",
         "bond-factor-tree-vs-cycle-proof",
@@ -444,6 +445,7 @@ export default chapter({
         "lipkin-nogami-shared-core-qbeta-qalpha",
         "lipkin-nogami-shared-core-qbeta-qalpha-proof",
         "lipkin-nogami-shared-core-qbeta-qalpha-conjecture",
+        "deformed-level-pairing-shell-conjecture",
       ],
     }),
 

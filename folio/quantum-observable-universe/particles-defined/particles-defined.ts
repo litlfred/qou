@@ -39,7 +39,7 @@ export default chapter({
     section({
       title: "The photon",
       label: "sec:particles-defined-photon",
-      blocks: ["pd-photon-guide", "photon"],
+      blocks: ["pd-photon-guide", "photon", "particle-conjugacy-class"],
     }),
     section({
       title: "The photon in the Hecke algebra",

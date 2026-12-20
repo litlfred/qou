@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1706.03821v2",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "The strong coupling from a nonperturbative determination of the $Λ$ parameter in three-flavor QCD",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "basis": "arXiv abstract page https://arxiv.org/abs/1706.03821 licence link, read 2026-12-18. Not an open licence: arXiv may distribute, this folio may not. Referenced (fair-use) entry only; PDF not committed to public qou, held in litlfred/qou-private.",
+    "written_by": "alpha-s conditional literature ingest (2026-12-18)"
+  },
+  "meta": {
+    "doc_id": "arxiv-1706.03821v2",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "arxiv-1706.03821v2.pdf",
+    "source_sha256": "e41e01642d69d9bf5bdbb7395043f4f50b128ac9d8956450d0aecd612c7b0d5a",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

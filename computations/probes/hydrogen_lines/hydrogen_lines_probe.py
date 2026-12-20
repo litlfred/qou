@@ -1,7 +1,8 @@
 """Hydrogen Lyman/Balmer lines from the model Rydberg Form C value. See PREREGISTRATION.md.
 Diagnostic only. Experimental values are the comparison column, never inputs."""
 import json, sys
-from fractions import Fraction as mpf  # exact rationals; no floating or arbitrary-precision arithmetic
+from fractions import Fraction as Fr  # exact rationals; no floating or arbitrary-precision arithmetic
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 def nstr(x, d):
     # decimal rendering of an exact rational, d significant digits (display only)
@@ -22,17 +23,17 @@ def _fmt(x, d):
 class mp:
     nstr = staticmethod(nstr)
 
-RY_MODEL = mpf("13.605693124")        # eV, ACCURACY.md Table 3.3a Form C (model)
-RY_CODATA = mpf("13.605693123")       # eV, comparison only
-HC_EV_NM = mpf("1239.841984")         # eV nm, unit conversion constant
-MP_OVER_ME = mpf("1836.152673426")    # calibration ratio
+RY_MODEL = Fr("13.605693124")        # eV, ACCURACY.md Table 3.3a Form C (model)
+RY_CODATA = Fr("13.605693123")       # eV, comparison only
+HC_EV_NM = Fr("1239.841984")         # eV nm, unit conversion constant
+MP_OVER_ME = Fr("1836.152673426")    # calibration ratio
 # Measured vacuum wavelengths (nm), comparison column
-EXP = {("L", 2): mpf("121.5670"), ("L", 3): mpf("102.5722"), ("L", 4): mpf("97.2537"),
-       ("B", 3): mpf("656.4696"), ("B", 4): mpf("486.2721"), ("B", 5): mpf("434.1692")}
+EXP = {("L", 2): Fr("121.5670"), ("L", 3): Fr("102.5722"), ("L", 4): Fr("97.2537"),
+       ("B", 3): Fr("656.4696"), ("B", 4): Fr("486.2721"), ("B", 5): Fr("434.1692")}
 
 def lam(n1, n2, reduced):
-    mu = 1 / (1 + 1 / MP_OVER_ME) if reduced else mpf(1)
-    return HC_EV_NM / (RY_MODEL * mu * (mpf(1) / n1**2 - mpf(1) / n2**2))
+    mu = 1 / (1 + 1 / MP_OVER_ME) if reduced else Fr(1)
+    return HC_EV_NM / (RY_MODEL * mu * (Fr(1) / n1**2 - Fr(1) / n2**2))
 
 rows, ok, rels = [], True, {}
 for (s, n2), e in EXP.items():
@@ -46,8 +47,8 @@ for (s, n2), e in EXP.items():
 ratio = (RY_MODEL - RY_CODATA) / RY_CODATA
 print("Rydberg row relative error", mp.nstr(ratio, 4))
 rel_h = rels[("B", 3)]
-p3 = abs(rel_h) < mpf(1, 10**6)
+p3 = abs(rel_h) < Fr(1, 10**6)
 print("prediction 3 (H-alpha within 1e-6):", p3)
-json.dump({"rows": rows, "rydberg_rel_err": mp.nstr(ratio, 4), "pred3_holds": bool(p3),
-           "status": "diagnostic, scope (a), nothing wired"},
+json.dump(q0_stamped({"rows": rows, "rydberg_rel_err": mp.nstr(ratio, 4), "pred3_holds": bool(p3),
+           "status": "diagnostic, scope (a), nothing wired"}, "proton"),
           open(sys.argv[1] if len(sys.argv) > 1 else "/tmp/hydrogen-lines.witness.json", "w"), indent=1)

@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "computations"))
 import _path_bridge  # noqa: F401, E402
 import mpmath as mp  # noqa: E402
 from mpmath import mpf  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402
 
 mp.mp.dps = 60
@@ -37,7 +37,7 @@ def solve(tree_pref, loop_hbar2, q):
 
 
 def main() -> None:
-    q = mpf(Q_50_DIGIT_STR)
+    q = Q_MP
     qi = 1 / q
     h = q - qi
     m_p = M_P_MEV_VALIDATION / mpf(1000)

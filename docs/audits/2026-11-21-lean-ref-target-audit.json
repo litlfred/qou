@@ -5590,9 +5590,9 @@
    "lean_ref": "QOU.BraidKnot.atomicMassGBNF",
    "names": "def",
    "detail": "",
-   "file": "folio/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.lean",
+   "file": "folio/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.lean",
    "has_proof_block": false,
-   "stmt_ts": "folio/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.ts"
+   "stmt_ts": "folio/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.ts"
   },
   {
    "label": "prop:q-dilogarithm-exists",

@@ -1465,7 +1465,7 @@
     "QOU.Observations.CPViolationSpectralForm": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/cp-violation-spectral-form.lean",
+      "lean_path": "folio/quantum-observable-universe/observations/cp-violation-spectral-form.lean",
       "lean_sha": "0ee9f692882a",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9323,7 +9323,7 @@
     "QOU.BraidKnot.atomicMassGBNF": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.lean",
       "lean_sha": "30bea67e4599",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"

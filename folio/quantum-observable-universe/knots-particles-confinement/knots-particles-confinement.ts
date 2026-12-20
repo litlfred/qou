@@ -266,6 +266,9 @@ export default chapter({
         "electroweak-triplet-far-commuting-minimal",
         "electroweak-triplet-far-commuting-minimal-proof",
         "electroweak-triplet-far-commuting-minimal-scope",
+        "even-twist-action-convexity",
+        "even-twist-action-convexity-proof",
+        "even-twist-action-convexity-reading",
         "torus-knot-genus-four-unique",
         "torus-knot-genus-four-unique-proof",
         "force-carrier-bring-uniqueness",
@@ -439,6 +442,7 @@ export default chapter({
         "gamma-gamma-endpoint-selection-proof",
         "live-blocks-audible",
         "twist-block-constraints",
+        "classical-closure-order",
       ],
     }),
 

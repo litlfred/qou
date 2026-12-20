@@ -5,6 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import QOU.Transcendental.MassTheory.DirichletLChiMinus3DoubleIntegral
+import QOU.Transcendental.MassTheory.DirichletLChiMinus3DoubleIntegral.VolFigureEightSeriesEqDoubleIntegral
 import QOU.Core.ZagierCaseCCertificate
 
 /-!

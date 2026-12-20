@@ -85,7 +85,8 @@ mp.mp.dps = 60
 
 # ---- inputs (exact decimal strings) ---------------------------------------
 # CODATA 2022
-M_E_MEV = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 M_E_MEV_ERR = mp.mpf("0.00000000016")
 # CODATA 2022 Fermi coupling  G_F/(hbar c)^3, GeV^-2
 G_F_GEV2 = mp.mpf("1.1663787e-5")

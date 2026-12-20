@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "deur-brodsky-deteramond2015-lfh",
+  "library": {
+    "docId": "arxiv-1509.03112v1",
+    "dir": "library/arxiv-1509.03112v1",
+    "stage": "candidates"
+  },
+  "type": "article",
+  "title": "The Relation between the Perturbative QCD Scale Λ_s and Hadronic Masses from Light-Front Holography",
+  "author": [
+    {
+      "family": "Deur",
+      "given": "A."
+    },
+    {
+      "family": "Brodsky",
+      "given": "S. J."
+    },
+    {
+      "family": "de Teramond",
+      "given": "G. F."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1509.03112",
+  "note": "arXiv:1509.03112. Metadata from the arXiv API record (journal ref: none). Referenced (fair-use) entry at library/arxiv-1509.03112v1/ (arXiv v1); licence http://arxiv.org/licenses/nonexclusive-distrib/1.0/ (not open), so no full text in public qou; PDF held in litlfred/qou-private. Ingested 2026-12-18 for the alpha_s conditional."
+}

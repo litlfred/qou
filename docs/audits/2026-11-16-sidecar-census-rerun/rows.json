@@ -9257,11 +9257,11 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.md",
   "chapter": "mass-endomorphism",
   "kind": "proposition",
   "label": "prop:atomic-mass-gb-nf",
-  "lean": "folio/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.lean",
+  "lean": "folio/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "stale",
   "result": "fail"
@@ -9702,7 +9702,7 @@
   "result": "warn"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/parity-violation-skein-proof.md",
+  "block": "folio/quantum-observable-universe/particles-defined/parity-violation-skein-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:parity-violation-skein",
@@ -9740,7 +9740,7 @@
   "result": "warn"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique-proof.md",
+  "block": "folio/quantum-observable-universe/particles-defined/categorical-proton-unique-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:categorical-proton-unique",
@@ -9887,11 +9887,11 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.md",
+  "block": "folio/quantum-observable-universe/particles-defined/categorical-neutron-unique.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:categorical-neutron-unique",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.lean",
+  "lean": "folio/quantum-observable-universe/particles-defined/categorical-neutron-unique.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
@@ -9907,11 +9907,11 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique.md",
+  "block": "folio/quantum-observable-universe/particles-defined/categorical-proton-unique.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:categorical-proton-unique",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique.lean",
+  "lean": "folio/quantum-observable-universe/particles-defined/categorical-proton-unique.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
@@ -9956,11 +9956,11 @@
   "result": "pass"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/parity-violation-skein.md",
+  "block": "folio/quantum-observable-universe/particles-defined/parity-violation-skein.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:parity-violation-skein",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/parity-violation-skein.lean",
+  "lean": "folio/quantum-observable-universe/particles-defined/parity-violation-skein.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
@@ -10051,7 +10051,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique-proof.md",
+  "block": "folio/quantum-observable-universe/particles-defined/categorical-neutron-unique-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:categorical-neutron-unique",

@@ -4057,7 +4057,7 @@
   "QOUBlocks:MassEndomorphism.AtomicMassGbNf": {
    "library": "QOUBlocks",
    "module": "MassEndomorphism.AtomicMassGbNf",
-   "source": "folio/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.lean",
+   "source": "folio/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -7944,7 +7944,7 @@
   "QOUBlocks:Observations.CpViolationSpectralForm": {
    "library": "QOUBlocks",
    "module": "Observations.CpViolationSpectralForm",
-   "source": "folio/quantum-observable-universe/knots-particles-confinement/cp-violation-spectral-form.lean",
+   "source": "folio/quantum-observable-universe/observations/cp-violation-spectral-form.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,

@@ -66,7 +66,7 @@ for _p in (COMP / "substrate", COMP):
 import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 
-from _precision import fmt, set_compute_dps  # noqa: E402
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
 from canonical_mass import proton_neutron_mass_mev  # noqa: E402
 from codata_constants import M_E_MEV, M_PI_PM_MEV_VALIDATION  # noqa: E402
 import coulomb_energy as ce  # noqa: E402
@@ -689,10 +689,10 @@ def main() -> int:
 
         wb.add_data("scales", {
             "q0": fmt(q0),
-            "m_e_MeV": fmt(m_e),
+            "m_e_MeV": fmt_datum(m_e, 11),  # CODATA datum, qou-rj7d
             "m_p_MeV": fmt(m_p),
             "m_n_MeV": fmt(m_n),
-            "m_pi_pm_MeV": fmt(m_pi),
+            "m_pi_pm_MeV": fmt_datum(m_pi, 8),
             "hbar_c_MeV_fm": fmt(hbar_c),
             "lambda_bar_pi_fm": fmt(lam_pi_fm),
             "rho_0_fcc_fm_inv3": fmt(rho_0_fm3),

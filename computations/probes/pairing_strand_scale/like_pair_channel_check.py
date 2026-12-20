@@ -2,6 +2,7 @@
 Highest weight of irrep (p,q): Y = (p+2q)/3, I = p/2 (Dynkin labels). Group theory only, no data."""
 import json
 from fractions import Fraction as F
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 irreps = {'1': (0, 0), '8a': (1, 1), '8s': (1, 1), '10': (3, 0), '10bar': (0, 3), '27': (2, 2)}
 dim = lambda p, q: (p+1)*(q+1)*(p+q+2)//2
 assert sum(dim(*v) for v in irreps.values()) == 64
@@ -13,4 +14,4 @@ res = {'Ymax': {k: str(v) for k, v in ymax.items()}, 'contains_Y2': cands,
        'I_of_highest_weight': {k: str(F(p, 2)) for k, (p, q) in irreps.items()}}
 # irreps reaching Y=2: 27 (hw I=1) and 10bar (hw I=0); the 27 holds the 3 I=1 states, 10bar the I=0 state
 assert [k for k, v in cands.items() if v] == ['10bar', '27']
-json.dump(res, open('like_pair_channel.witness.json', 'w'), indent=1); print(res)
+json.dump(q0_stamped(res, "independent", 'exact Fraction group-theory count; reads no q0'), open('like_pair_channel.witness.json', 'w'), indent=1); print(res)

@@ -2155,12 +2155,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.ts",
+        "path": "content/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.ts",
         "label": "prop:atomic-mass-gb-nf",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.lean",
+        "lean_path": "content/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": true,
         "probe_witness_count": 5,

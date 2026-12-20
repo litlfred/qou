@@ -1617,7 +1617,7 @@
       "lean_sha": "62de90678018",
       "checked_at": "2026-06-13T03:15:39.370Z"
     },
-    "content/quantum-observable-universe/mass-theory/algebraic-gns-embedding.lean": {
+    "content/quantum-observable-universe/observations/algebraic-gns-embedding.lean": {
       "errors": [],
       "lean_sha": "bd8618214bc2",
       "checked_at": "2026-06-13T03:15:39.380Z"
@@ -1642,7 +1642,7 @@
       "lean_sha": "ea49a119b19e",
       "checked_at": "2026-06-13T03:15:39.390Z"
     },
-    "content/quantum-observable-universe/mass-theory/centered-hecke-variance-positive.lean": {
+    "content/quantum-observable-universe/observations/centered-hecke-variance-positive.lean": {
       "errors": [],
       "lean_sha": "ec2a04933560",
       "checked_at": "2026-06-13T03:15:39.396Z"
@@ -1657,7 +1657,7 @@
       "lean_sha": "d386697fbe5b",
       "checked_at": "2026-06-13T03:15:39.401Z"
     },
-    "content/quantum-observable-universe/knots-particles-confinement/cp-violation-spectral-form.lean": {
+    "content/quantum-observable-universe/observations/cp-violation-spectral-form.lean": {
       "errors": [],
       "lean_sha": "25447490fcf6",
       "checked_at": "2026-06-13T03:15:39.401Z"
@@ -2557,7 +2557,7 @@
       "lean_sha": "b6b2c68cfcc0",
       "checked_at": "2026-06-13T03:15:39.785Z"
     },
-    "content/quantum-observable-universe/knots-particles-confinement/rj-canonical-inner-product.lean": {
+    "content/quantum-observable-universe/predicted-spectra/rj-canonical-inner-product.lean": {
       "errors": [],
       "lean_sha": "d972f68a6819",
       "checked_at": "2026-06-13T03:15:39.785Z"
@@ -3832,7 +3832,7 @@
       "lean_sha": "ab4cb2a3350c",
       "checked_at": "2026-06-13T03:15:38.437Z"
     },
-    "content/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.lean": {
+    "content/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.lean": {
       "errors": [],
       "lean_sha": "06a845f0f0eb",
       "checked_at": "2026-06-13T03:15:38.456Z"

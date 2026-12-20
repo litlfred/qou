@@ -63,6 +63,8 @@ export default chapter({
         "vortex-spectrum-intro",
         "vortex-intensity-modes",
         "vortex-intensity-modes-table-data",
+        "vortex-filament-q-laplacian",
+        "vortex-filament-q-laplacian-proof",
         "discrete-vortex-spectrum",
         "discrete-vortex-physical",
         "helicity-physical",

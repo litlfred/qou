@@ -20,6 +20,11 @@ export default conjecture({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-20",
+      body: "Lean restated (owner card 2026-12-20, \"State it, bin the table\"): `magic_numbers_from_q` is now the conjectured property as a `Prop`, with no instance claimed. The earlier q-independent table and the positivity theorems proved from it are in fsh-guts (retired-lean/magic-numbers-table-2026-12-20/). Work item qou-pz4m.",
+    },
+    {
+      kind: "status",
       date: "2026-12-07",
       body: "Tracked by bean qou-5zjp: what proves, refutes or supersedes this conjecture.",
     },
