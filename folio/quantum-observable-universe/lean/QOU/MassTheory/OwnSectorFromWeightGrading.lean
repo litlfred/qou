@@ -1,5 +1,5 @@
 import QOU.MassTheory.NeutronCartanConstant
-import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Trace
 
 /-!
 # What the sector decomposition gives the own-sector premise, and what it does not
@@ -33,22 +33,49 @@ open Matrix QOU.MassTheory.NeutronCartanConstant
 
 section Sectors
 
+/-! The two sector statements hold for any linear endomorphism of any `R`-module `M`, with the
+trace `LinearMap.trace R M`; the matrix statements below are the case `M = n → R`. -/
+
+section Endomorphisms
+
+variable {R M ι : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Fintype ι]
+
+/-- **Sector decomposition of the quantum trace, for endomorphisms.** If the pivotal element is
+a torus element `K = Σ_N λ_N π_N`, the quantum trace `tr(K x)` is the `λ`-weighted sum of the
+sector traces `tr(π_N x)`. Only the linearity of the trace is used. -/
+theorem qtrace_eq_sum_sectors_end (π : ι → Module.End R M) (lam : ι → R) (x : Module.End R M) :
+    LinearMap.trace R M ((∑ i, lam i • π i) * x) = ∑ i, lam i * LinearMap.trace R M (π i * x) := by
+  rw [Finset.sum_mul, map_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [smul_mul_assoc, map_smul, smul_eq_mul]
+
+/-- For an idempotent `p` commuting with `x`, `p x p = p x`, in any semigroup. -/
+theorem idempotent_mul_mul_self {S : Type*} [Semigroup S] (p x : S) (hp : p * p = p)
+    (hc : p * x = x * p) : p * x * p = p * x := by
+  rw [mul_assoc, ← hc, ← mul_assoc, hp]
+
+/-- For an endomorphism `x` commuting with an idempotent sector projector `p`, the sector trace
+is the trace of the restriction `p x p`: the trace on the sector itself. -/
+theorem sector_trace_eq_restriction_end (p x : Module.End R M) (hp : p * p = p)
+    (hc : p * x = x * p) : LinearMap.trace R M (p * x) = LinearMap.trace R M (p * x * p) := by
+  rw [idempotent_mul_mul_self p x hp hc]
+
+end Endomorphisms
+
 variable {R : Type*} [CommRing R] {n ι : Type*} [Fintype n] [Fintype ι]
 
-/-- **Sector decomposition of the quantum trace.** If the pivotal element is a torus element
-`K = Σ_N λ_N π_N`, the quantum trace `tr(K x)` is the `λ`-weighted sum of the sector traces
-`tr(π_N x)`. -/
+/-- **Sector decomposition of the quantum trace** (matrix form). The case `M = n → R` of
+`qtrace_eq_sum_sectors_end`. -/
 theorem qtrace_eq_sum_sectors (π : ι → Matrix n n R) (lam : ι → R) (x : Matrix n n R) :
     trace ((∑ i, lam i • π i) * x) = ∑ i, lam i * trace (π i * x) := by
   rw [Finset.sum_mul, trace_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [smul_mul_assoc, trace_smul, smul_eq_mul]
 
-/-- For an `x` commuting with an idempotent sector projector, the sector trace is the trace of
-the restriction `π x π`: the trace on the sector itself. -/
+/-- Matrix form of `sector_trace_eq_restriction_end`. -/
 theorem sector_trace_eq_restriction (p x : Matrix n n R) (hp : p * p = p) (hc : p * x = x * p) :
     trace (p * x) = trace (p * x * p) := by
-  rw [mul_assoc, ← hc, ← mul_assoc, hp]
+  rw [idempotent_mul_mul_self p x hp hc]
 
 end Sectors
 
