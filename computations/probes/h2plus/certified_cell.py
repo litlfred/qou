@@ -32,7 +32,7 @@ import certified_logmoments as LM  # noqa: E402
 from certify_c5_expect import sqrt_up  # noqa: E402
 from certify_c5_dboc import ii, h_apply, pmul, padd, sc, W, XI  # noqa: E402
 from certified_ritz import xi_moment  # noqa: E402
-import h2plus_adiabatic_probe as AD  # noqa: E402  (exponent(R) only)
+import certified_exponent as AD  # noqa: E402  (exponent(R) only)
 
 # cos((2m+1) pi / 16), m = 0..7, rounded: interpolation nodes (any distinct nodes are valid)
 NODES = [F(98079, 100000), F(83147, 100000), F(55557, 100000), F(19509, 100000),

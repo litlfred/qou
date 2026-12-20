@@ -42,7 +42,7 @@ import certify_c5_residual as C5  # noqa: E402
 import certify_c3_lower as C3L  # noqa: E402
 from certify_c5_expect import sqrt_up, q, MU  # noqa: E402
 from certified_ritz import matrices, xi_moment, eta_moment  # noqa: E402
-import h2plus_adiabatic_probe as AD  # noqa: E402  (exponent(R) only)
+import certified_exponent as AD  # noqa: E402  (exponent(R) only)
 
 pmul, padd, sc, dx, de, W = C5.pmul, C5.padd, C5.sc, C5.dx, C5.de, C5.W
 XI = {(1, 0): F(1)}

@@ -32,9 +32,10 @@ import mpmath as mp
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[1]))
 import certify_c5_residual as C5  # noqa: E402
 from certified_ritz import xi_moment, eta_moment  # noqa: E402
-import h2plus_adiabatic_probe as AD  # noqa: E402  (exponent(R) only)
+import certified_exponent as AD  # noqa: E402  (exponent(R) only)
 from codata_2022_source import MASS_RATIO_P_E  # noqa: E402
 
 MU = F(str(mp.nstr(MASS_RATIO_P_E, 30))) / 2

@@ -33,7 +33,7 @@ sys.path.insert(0, str(HERE))
 from certified_ritz import matrices, xi_moment, eta_moment  # noqa: E402
 import certified_separated as CS  # noqa: E402
 import certified_logint as LI  # noqa: E402
-import h2plus_adiabatic_probe as AD  # noqa: E402  (exponent(R) only)
+import certified_exponent as AD  # noqa: E402  (exponent(R) only)
 
 
 def pmul(P, Q):

@@ -289,3 +289,14 @@ Scripts: [`certify_c54_cell.py`](../../../computations/probes/h2plus/certify_c54
 - The measured value enters only this comparison, never a proof.
 - QED (α³), relativistic recoil and the second-order nonadiabatic potential are outside the model. The probes estimate them at about 0.01 cm⁻¹, below the present width.
 - The width (about 0.28 cm⁻¹) comes almost entirely from the ΔU enclosures, mainly the weighted ‖|r|∇δ‖ term of the adiabatic derivative. A larger electronic basis is the direct way to tighten it.
+
+## Exploratory probes retired (2026-12-20)
+
+The six preregistered float probes (`h2plus_bo_probe.py`, `h2plus_adiabatic_probe.py`,
+`h2plus_adiabatic_levels.py`, `h2plus_nonadiabatic_probe.py`, `h2plus_relativistic_probe.py`,
+`two_centre.py`) were moved to the Recycle Bin, `fsh-guts/retired-probes/h2plus/` on branch
+`cat/cat-harness/fsh-guts`, with `scripts/retire-to-fsh-guts.sh`. The certified chain C1–C5.4
+replaces them. The one helper the certified scripts used, `exponent(R)` (a basis choice, valid
+for any a > 0), now lives in `certified_exponent.py`. Their witness JSON stays here as
+comparison data only: `certify_c3.py` and `certify_c54.py` check that the old exploratory
+values fall inside the certified intervals.

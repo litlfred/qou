@@ -30,7 +30,7 @@ sys.path.insert(0, str(HERE))
 import certify_c5_residual as C5  # noqa: E402
 from certify_c5_expect import sqrt_up, q, ALPHA  # noqa: E402
 from certify_c5_dboc import ii, h_apply, _inv_w, _gap, pmul, padd, sc, dx, de, W, XI  # noqa: E402
-import h2plus_adiabatic_probe as AD  # noqa: E402  (exponent(R) only)
+import certified_exponent as AD  # noqa: E402  (exponent(R) only)
 
 
 def certify(R, beta, I_=13, J_=6, pool=None):
