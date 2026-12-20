@@ -79,7 +79,7 @@
   "QOU/Transcendental/BraidKnotOctonion/LinkingCount.lean": 5,
   "QOU/Transcendental/BraidKnotOctonion/LinkingInvariant.lean": 3,
   "QOU/Transcendental/BraidKnotOctonion/LinkingWellDefinedReal.lean": 1,
-  "QOU/Transcendental/BraidKnotOctonion/LobMonotonicity.lean": 8,
+  "QOU/Transcendental/BraidKnotOctonion/LobMonotonicity.lean": 0,
   "QOU/Transcendental/BraidKnotOctonion/LobNearZero.lean": 6,
   "QOU/Transcendental/BraidKnotOctonion/LobTaylorSaddle.lean": 6,
   "QOU/Transcendental/BraidKnotOctonion/LobachevskyDerivative.lean": 7,
