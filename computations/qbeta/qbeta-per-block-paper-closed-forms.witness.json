@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T13:58:49.579179+00:00",
-  "commitSha": "e318402e04f5793259c3c8849028c7b3bcce9a34",
+  "computedAt": "2026-12-20T16:19:26.284583+00:00",
+  "commitSha": "aa7ad268386443e1cb78664e034a98b10c8fa65d",
   "assertions": [
     {
       "name": "paper_and_clean_forms_agree",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 82,
+  "durationMs": 62,
   "computation": "qbeta-per-block-paper-closed-forms",
   "scriptFile": "qbeta_per_block_paper_closed_forms.py",
-  "scriptHash": "e5617320cc59",
-  "scriptCommitSha": "0237002adba7c33612121c21f570507cc114ae35",
+  "scriptHash": "67b0c0a669c8",
+  "scriptCommitSha": "7fffc7c1c9f89ddb416dacd4fe80d5b7d72ca07e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -35,13 +35,13 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
+    "cvxpy": "1.9.4",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
@@ -107,5 +107,8 @@
       "(2,1)": "(-q**5 - q**4 - q - 1)/(4*q**2)",
       "(1,1,1)": "(1 - q**2)*(q**2 + 1)**2/(4*q**4*(q - 1))"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reads q through q_parameter"
 }

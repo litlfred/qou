@@ -2,6 +2,7 @@ import QOU.Transcendental.MassTheory.BlochRigidity.Smooth.COneFderiv
 import QOU.Transcendental.MassTheory.BlochRigidity.Abstract
 import QOU.MassTheory.BlochRigidity.ReebPlane
 import QOU.Transcendental.MathlibExt.Dolbeault
+import QOU.Transcendental.MathlibExt.Dolbeault.DzbarDzOfRealIm
 import QOU.Transcendental.MassTheory.BlochRigidity.Regularity
 import QOU.Transcendental.MassTheory.BlochRigidity.Instance
 
