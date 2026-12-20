@@ -26,18 +26,29 @@ from pathlib import Path
 import mpmath as mp
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO / "computations" / "probes"))
-from chirality_weighted_3body_cluster_probe import (  # noqa: E402
-    E0, AME, q0, atom_braid_word_3A, perblock, word_with,
-)
+for _p in (
+    REPO / "computations",
+    REPO / "computations" / "substrate",
+    REPO / "computations" / "probes",
+    REPO / "tools" / "qou-substrate" / "python",
+):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 # Precision must be raised BEFORE the module-scope constants below: at
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-mp.mp.dps = 50
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
 
-B2 = mp.mpf("2.224566")  # deuteron, MeV
+from chirality_weighted_3body_cluster_probe import (  # noqa: E402
+    E0, AME, q0, atom_braid_word_3A, perblock, word_with,
+)
+from codata_constants import AME_B_DEUTERON_MEV_VALIDATION  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+
+B2 = AME_B_DEUTERON_MEV_VALIDATION  # deuteron, MeV
 
 
 def main():
@@ -103,9 +114,17 @@ def main():
         "data": {"rows": rows, "per_bond_deficit_spread_pct": mp.nstr(spread, 6)},
     }
     from witness_base import WitnessBuilder
-    out = WitnessBuilder.wrap_legacy(
+    _payload = WitnessBuilder.wrap_legacy(
         "pairwise-magnitude-gap-decomposition", witness, script_path=__file__,
-        engine="mpmath", output_dir=str(REPO / "computations")).save()
+        engine="mpmath", output_dir=str(REPO / "computations")).build()
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(q0)
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    out = atomic_write_json(
+        REPO / "computations" / "pairwise-magnitude-gap-decomposition.witness.json",
+        _payload,
+    )
     print(f"\nwrote {out.relative_to(REPO)}")
 
 

@@ -19,7 +19,7 @@ partition is either self-conjugate or half of the pair $\{\lambda,\lambda'\}$.
 So the boxed formula below restates that definition; the content of this
 conjecture is the existence of a realisation for which it is non-degenerate.
 
-### Statement
+**Statement**
 
 For every partition $\lambda$ (of any $n \geq 1$), the iterated-
 integral depth predicted by the two-filtration bridge conjecture
@@ -36,7 +36,8 @@ $$
     \end{cases}
   \;}
 $$
-### Corollaries
+
+**Corollaries**
 
 **Scope**: the small-cases table at $n \leq 4$ is a comparison (the
 cell-to-knot assignment there is chosen, not derived), so it does not
@@ -50,7 +51,7 @@ cell-to-knot assignment there is chosen, not derived), so it does not
 - For each chiral pair, its depth-3 row is conditional on the CS
  computation per knot.
 
-### Cross-references
+**Cross-references**
 
 - Proved core: [Cell-depth filtration of $Z(H_n(q))$](#prop:cellular-depth-filtration)
 - Bridge conjecture: [Two-filtration bridge: iterated-integral depth $\leftrightarrow$ partition-cellular GB-depth via $e_\lambda$](#conj:two-filtration-bridge)

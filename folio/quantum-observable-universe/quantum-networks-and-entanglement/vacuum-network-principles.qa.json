@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6d818f5e9554",
+          "ts": "3725695eb86d",
+          "lean": "70e4f6b7509f",
+          "lean_statement": "090ab24db805"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5.5-braid-interactions",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:21:13.636Z",
+        "reviewed_sha": "0cd0ff17542e6c66b0d4a271cd2f27106125b61e",
+        "notes": "Item 1 tellegen/tellegen_closed (antisymmetric theta, factor 2, div theta). Item 2 thomson_split (hη antisymm, div η = 0, r c η = η) and thomson_min (Subsemiring S with r and squares). Item 3 rayleigh_variation (symmetric c, c', same J, doubled). Item 4 mean_value / maximum_principle (degree inverse d, weights in S, M - φ y in S). CommRing only; doubled energy as in the narrative. Sorry-free."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T17:21:13.636Z"
+}

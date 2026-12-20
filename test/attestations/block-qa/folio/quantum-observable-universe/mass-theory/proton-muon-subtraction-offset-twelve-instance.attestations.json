@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/proton-muon-subtraction-offset-twelve-instance",
+    "path": "folio/quantum-observable-universe/mass-theory/proton-muon-subtraction-offset-twelve-instance"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ad64f080576e",
+          "ts": "0b0d7445c2c4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-re-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:58:54.715751Z",
+        "reviewed_sha": "5711c735185848ddd9127192a818fe59f7816a62",
+        "evidence": "md:1-3 Status: Selected, 12 fitted, bean qou-694w (exists on cat/cat-harness/beans, beans/defs/qou-694w--gap-q0-proton-pin-carries-factor-2-f-bor-normalisa.md, status todo). Displayed identity md:10-14 = muon_rel_error_eq_twelve_sub_kReq_div_of_withSub (folio/quantum-observable-universe/lean/QOU/MassTheory/ProtonMuonCarrierAndFactorTwoBridge.lean:239-247: hp : massProton q v = mpRatio via massProtonWithSub_twelve folio/quantum-observable-universe/lean/QOU/MassTheory/ProtonMuonCarrierAndFactorTwoBridge.lean:174-177), hypotheses listed md:16-18 match Lean. Axioms [propext, Classical.choice, Quot.sound]. Core massProton (MassInRing.lean:71) untouched."
+      }
+    ]
+  }
+}

@@ -13,7 +13,7 @@ THE MECHANISM (already in the corpus -- this probe does not discover it)
 ------------------------------------------------------------------------
 In the `pn` atom word the proton occupies generators {0,1} and the neutron {3,4}.
 Every cross pair has |i-j| >= 2, so the two nucleons act on *disjoint strand
-sets*. `braids-and-knots/markov-axioms-primitive.md` derives from the Markov
+sets*. `quantum-observable-universes/markov-axioms-primitive.md` derives from the Markov
 axioms that
 
     tr_M(K1 |_| K2) = tr_M(K1) . tr_M(K2)

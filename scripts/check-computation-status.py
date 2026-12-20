@@ -76,7 +76,7 @@ def witness_paths(raw: str):
     return re.findall(r'"([^"]+\.json)"', raw)
 
 
-def scan(only=None):
+def scan(only=None, no_witness=None):
     out = []
     for ts in sorted(CONTENT.rglob("*.ts")):
         if only is not None and str(ts.relative_to(REPO)) not in only:
@@ -85,6 +85,11 @@ def scan(only=None):
         if "computation:" not in text:
             continue
         lab, st, wit = LABEL.search(text), STATUS.search(text), WITNESS.search(text)
+        if lab and st and not wit and st.group(1) == "verified" \
+                and no_witness is not None:
+            # A `verified` block that cites NO witness: nothing on disk backs
+            # the claim. Reported, never a gate (qou-vfy1).
+            no_witness.append((lab.group(1), ts))
         if not (lab and st and wit):
             continue
         for w in witness_paths(wit.group(1)):
@@ -113,7 +118,8 @@ def main() -> int:
     # Judging each (block, witness) pair on its own reported a block correctly
     # marked `failed` as wrong, because its *other* witness was green.
     per_block, missing, checked, no_verdict = {}, [], 0, 0
-    for lab, st, w, ts in scan(only):
+    no_witness = []
+    for lab, st, w, ts in scan(only, no_witness):
         e = per_block.setdefault(lab, {"st": st, "ts": ts, "any_false": False,
                                        "fails": [], "wit": [],
                                        "absent": [], "vacuous": [],
@@ -213,6 +219,13 @@ def main() -> int:
               f"(often legitimate: a data-only witness).")
     if missing:
         print(f"  {len(missing)} cited witness file(s) missing or unparseable.")
+    if no_witness:
+        # Report only: no flag turns this into a failure. Whether a `verified`
+        # block may name a producer with no witness is an owner question.
+        print(f"\n{len(no_witness)} `verified` block(s) cite NO witness "
+              f"(report only, not gated):")
+        for lab, ts in sorted(no_witness):
+            print(f"  - {lab}   {ts.relative_to(REPO)}")
     fail = bool(args.strict and bad) or bool(args.strict_unbacked and (bad or unbacked))
     return 1 if fail else 0
 

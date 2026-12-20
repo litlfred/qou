@@ -183,12 +183,8 @@ class ScalarLPProjection (n : ℕ) [HasSDPBindingMultiplicity n]
 -- `scalarLPProjection_of_strongDuality`, which discharged `ScalarLPProjection` from the
 -- retired class `HasConfinementSDPStrongDuality`, was retired with it (2026-12-07).
 
-/-- **Scalar-LP projection — per-instance form.** -/
-theorem sdp_lp_projection (n : ℕ)
-    [HasSDPBindingMultiplicity n] [HasConfinementSDPData n]
-    (h : bindingMultiplicity n = 1)
-    [hi : ScalarLPProjection n h] :
-    primalOpt n = nTarget n * y0Star n :=
-  hi.agrees
+-- `sdp_lp_projection` restated the hypothesis `ScalarLPProjection.agrees` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch2/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `ScalarLPProjection.agrees`.
 
 end QOU.Interactions

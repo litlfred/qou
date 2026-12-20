@@ -19,7 +19,7 @@ export default proposition({
     { kind: "status", date: "2026-12-11", body: "Owner cards 2026-12-11: \"Habiro cyclotomic evaluation\" (cmsg_01CLiYvjTLE97k3bqmy2GDQM2pK5oHzN4MCfj14kydSCYQ) and \"Open PR, restate as prop\" (cmsg_01CLiYvjTLE97k3bqmy2GDQM6VzVr4ydry23No1cyW6quv). Promoted from conj:descended-level-zero. The zeta rules alone are framing-dependent (audit docs/audits/2026-12-04-mtower-m2-premise-p-descent.md section 9); in the Habiro evaluation every transient regularises to 0. Bean qou-m2tr closes with this." },
     { kind: "status", date: "2026-12-04", body: "Restated by Carl's card answer \"Telescoping + named conj\" (2026-12-04 23:31Z): the counted-once reading is now prop:descended-counted-once (proved, Lean QOU.Descent.Telescope.trace_telescope); this block keeps the literal display as a named conjecture, shown equivalent to tracelessness of the transients (Lean QOU.Descent.Telescope.literal_iff_transients_traceless). The norm in the old display predates the MassInRing ruling and is dropped." },
     { kind: "status", date: "2026-12-04", body: "M2 (PR pending, audit docs/audits/2026-12-04-mtower-m2-premise-p-descent.md; Lean QOU/LiftingDescent/DescendedLevelZeroTelescope.lean): the counted-once reading is PROVED over any commutative ring: tr α_N = tr α_0 + Σ_{n<N} tr((1 − τ̂_n) α_{n+1}) (trace_telescope), given D∘L = id, trace compatibility (trace_ascent_end, cyclicity) and descent of the integrand (lem:descent step 2, commutative case). The literal display (descended component = base trace at every level) holds IFF every transient part is traceless (literal_iff_transients_traceless). Proposed restatement awaits Carl's card. Statement unchanged." },
-    { kind: "status", date: "2026-11-30", body: "Owner, 2026-11-30: \"be honest in paper. if needs to be a conj. make it so\"; the lead applied option 1 of the F9 card (demote conj:descended-level-zero, audit its users one level down). Was conj:descended-level-zero. CONJECTURE: no proof exists. The Lean ref names the claim as a Prop and does not prove it (bean qou-lo1t), and there is no narrative proof. It rests on conj:mass-endomorphism-tower and on prf:topological-mass, the proof of conj:topological-mass." },
+    { kind: "status", date: "2026-11-30", body: "Owner, 2026-11-30: \"be honest in paper. if needs to be a conj. make it so\"; the lead applied option 1 of the F9 card (demote conj:descended-level-zero, audit its users one level down). Was conj:descended-level-zero. CONJECTURE: no proof exists. The Lean ref names the claim as a Prop and does not prove it (bean qou-lo1t), and there is no narrative proof. It rests on ident:mass-endomorphism-tower and on prf:topological-mass, the proof of conj:topological-mass." },
     {
       kind: "note",
       date: "2026-08-23",
@@ -41,6 +41,6 @@ export default proposition({
         "visibly open instead of discharging it by assumption.",
     },
   ],
-  uses: ["prop:descended-counted-once", "rem:descended-level-zero-commutative-model", "prf:topological-mass", "conj:mass-endomorphism-tower", "thm:markov-trace-factorization"],
+  uses: ["prop:descended-counted-once", "rem:descended-level-zero-commutative-model", "prf:topological-mass", "ident:mass-endomorphism-tower", "thm:markov-trace-factorization"],
   cites: ["leitner2026", "habiro2008"],
 });

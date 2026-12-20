@@ -4,6 +4,10 @@ export default remark({
   label: "rem:skein-filtration-trichotomy",
   title: "Length-filtration trichotomy on abstract observation systems, and why sharing a type does not couple problems",
   interprets: "conj:qou-p-neq-np",
+  lean: {
+    ref: "qou:QOU.InformationTheory.SkeinObservationBridge",
+    validation: "leanok",
+  },
   uses: [
     "conj:q-collatz",
     "conj:qou-p-neq-np",

@@ -24,7 +24,8 @@ output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/fin
 > **Platform rules win (owner, 2026-11-27).** Where this local skill differs from the cat-harness KG rules (`req:agent-workflow`, `req:content-lifecycle`) or from [`merge-manager-watcher`](https://github.com/litlfred/cat-harness/blob/main/sdlc/skills/sdlc-core/merge-manager-watcher.md), those win. In short: questions only on cards; beans are the tracker; threads never self-merge and send the PR number and full head SHA to the merge manager; the KG JSON-LD check is the only red pre-merge gate and all other QA runs after the merge; merges run under time-boxed grants, with the owner's card outside one; no repository secrets; one shared non-constructive axiom; no unverified external report as a source. Step 3's merge is the merge manager's, under a live grant or the owner's card.
 
 Bring every narrative block up to the **Milnor exposition standard**
-(one-voice style guide → "The Milnor exposition standard"), at scale,
+(one-voice style guide → "The Milnor exposition standard", read with its
+three exemplars Milnor, Hatcher and Vakil, owner 2026-12-19), at scale,
 autonomously, without hand-editing block by block.
 
 ## 0. When to use
@@ -88,8 +89,13 @@ author-facing: `one-voice-style-guide.md` → "The Milnor exposition standard"):
 `12 ≤ T ≤ 15` → **warn**; `T ≤ 11` → **fail**. Perfection is the bar.
 
 Also flag the deterministic narrative defects (independent of the score):
-- **proof-sketch-vs-kind** — a provable-kind block presenting "Proof
-  (sketch)"/an incompleteness admission.
+- **proof-sketch-vs-kind** — a proof block whose Markdown is only a sketch
+  (or admits it is incomplete) but is not marked `sketch: true`. Owner,
+  2026-12-18: a sketch is a proof block with `sketch: true`, rendered
+  "Proof (sketch)" and warned by QA (`proof-sketch`); the QA rule
+  `proof-sketch-candidate` lists unmarked proofs that read like sketches.
+  Mark it (or set `sketch: false` once reviewed as a full proof); do not
+  demote it to a remark.
 - **proof-no-lean-mention-in-prose** — prose naming the Lean/sorry/Mathlib
   apparatus.
 - **proof-cross-block-duplication** — a proof authored twice across
@@ -117,8 +123,9 @@ Resolve agents edit `.md` prose only. They **must not**:
 - change any mathematical statement, definition, equation, hypothesis, or
   proof step;
 - invent mathematics or fake a proof;
-- convert a "Proof (sketch)" to "Proof" unless the complete argument is
-  **already present** (else leave it and set `needs_owner`).
+- clear `sketch: true` (turning "Proof (sketch)" into "Proof") unless the
+  complete argument is **already present** (else leave it and set
+  `needs_owner`).
 
 **DO-NOT-TOUCH-DERIVATIONS rule (STRICT, added 2026-07-04 after a live
 incident).** A resolve agent must **not edit the prose of a derivation,

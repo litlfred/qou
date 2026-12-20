@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-30T14:42:30.609413+00:00",
-  "commitSha": "9cd039b8d435cb9bd094af28341098e5747b27b2",
+  "computedAt": "2026-12-15T23:58:20.984209+00:00",
+  "commitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
   "assertions": [
     {
       "name": "casimir_difference_is_exactly_2l_plus_1",
@@ -22,26 +22,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "framing-spin-orbit-magic",
   "scriptFile": "framing_spin_orbit_magic_probe.py",
-  "scriptHash": "5fbba4d542f2",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "34c54e8ba0de",
+  "scriptCommitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e186e42e6d8dd38a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -52,12 +53,12 @@
   "description": "Framing spin-orbit route to the magic numbers. DERIVED, parameter-free: the ribbon twist acts by q^Casimir and l.s is a difference of Casimirs, so the twist ratio between j = l +/- 1/2 carries the exponent 2l+1 exactly -- the standard spin-orbit l-dependence, nothing chosen. NOT derived: the strength. ln(q0)=0.10434 lands inside the window that reproduces the ladder, but that window spans 46.7% of the scanned coupling range, so membership constrains almost nothing. Shape yes, scale no. Scope (a).",
   "parameters": {
     "n_top_gaps": 7,
-    "q0": "1.1099785827513808"
+    "q0": "1.1099785827513808076"
   },
   "data": {
     "casimir_diff_equals_2l_plus_1": true,
     "casimir_counterexamples": [],
-    "ln_q0": "0.10434072031951950548",
+    "ln_q0": "0.10434072031951951232",
     "window_lo": "0.060000",
     "window_hi": "0.195000",
     "window_fraction_of_scanned_range": "0.466667",
@@ -81,5 +82,5 @@
     "Scope (a): a negative about the SCALE only. The 2l+1 shape result is positive and unaffected; it says the ribbon twist supplies the right l-dependence without a parameter."
   ],
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

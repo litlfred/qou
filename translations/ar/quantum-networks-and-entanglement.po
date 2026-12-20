@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Quantum Networks and Entanglement"
+msgstr "الشبكات الكمومية والتشابك"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Electrical networks and Kron reduction"
+msgstr "الشبكات الكهربائية واختزال كرون"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "$\\mathrm{SU}_q(2)$ circuit laws, gyrator inductance, and Gröbner elimination"
+msgstr "قوانين الدارات لـ $\\mathrm{SU}_q(2)$، ومحاثة المدوِّر، وحذف غروبنر"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Network collisions, rebound forces, and current rerouting"
+msgstr "تصادمات الشبكات، وقوى الارتداد، وإعادة توجيه التيار"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Electroweak Cartan projection, continuum Maxwell limit, and constructive base-ring strata"
+msgstr "إسقاط كارتان الكهروضعيف، ونهاية ماكسويل المتصلة، وطبقات حلقة الأساس البنائية"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Huygens $q$-geodesics and tetrahedral belt folding"
+msgstr "جيوديسيات-$q$ لهويغنز وطيّ الحزام رباعي الوجوه"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Notes et remarques: Kron reductions and Huygens $q$-geodesics"
+msgstr "Notes et remarques: اختزالات كرون وجيوديسيات-$q$ لهويغنز"

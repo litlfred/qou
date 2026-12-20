@@ -1,4 +1,4 @@
-For $A \in \{2, 3, 4\}$ baryon $(3, 3)$-web density nodes ([the $\mathfrak{sl}_3$ web port-cap proposition](#prop:ckm-web-port-cap-and-mode-sum)) at [substrate parameter](#def:aether-parameter) $q > 0$ ($q \neq 1$), integrating out intra-nucleon quark degrees of freedom reduces the $3A$-strand resolvent determinant to the $A \times A$ Kirchhoff--Tellegen port matrix
+For $A \in \{2, 3, 4\}$ baryon $(3, 3)$-web density nodes ([the $\mathfrak{sl}_3$ web port-cap proposition](#prop:ckm-web-port-cap-and-mode-sum)) at [aether parameter](#def:aether-parameter) $q > 0$ ($q \neq 1$), integrating out intra-nucleon quark degrees of freedom reduces the $3A$-strand resolvent determinant to the $A \times A$ Kirchhoff--Tellegen port matrix
 
 $$
 \mathcal{L}_A = I_A + L(\delta\chi) + G_{\mathrm{Tellegen}},

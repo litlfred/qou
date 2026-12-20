@@ -30,11 +30,10 @@ from pathlib import Path
 import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
 from witness_base import WitnessBuilder
 from codata_constants import AME_B_HE4_MEV_VALIDATION  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
-
-set_compute_dps()
 
 
 def main() -> int:
@@ -124,8 +123,10 @@ def main() -> int:
 
     # Mass interpretation (m_e · A · 8G · tr_M formula from alpha_k_jones_markov_h12)
     print("\n=== Mass interpretation ===")
-    m_e_MeV = mp.mpf("0.51099895069")
-    vol_8G = mp.mpf("7.327724753417752")  # Kashaev vol(L6a4)
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    m_e_MeV = +_CODATA_M_E
+    from knot_volumes import VOL_8_11_MPF, VOL_BORROMEAN_MPF  # noqa: E402  (bean qou-q5pf)
+    vol_8G = +VOL_BORROMEAN_MPF  # Kashaev vol(L6a4)
     A_he4 = 4
     factor = m_e_MeV * A_he4 * vol_8G  # ≈ 14.98 MeV per unit tr_M
     print(f"  m_e · A · 8G                = {mp.nstr(factor, 6)} MeV (per unit tr_M)")
@@ -153,6 +154,7 @@ def main() -> int:
     out.add_data("partial_tr_M_at_q0", mp.nstr(partial_tr_M, 30))
     out.add_data("n_blocks_evaluated", len(contributions_evaluated))
     out.add_data("n_blocks_total", 77)
+    out.add_data("weight_family", "markov_y_lambda_convention_D")
 
     top10 = [
         {

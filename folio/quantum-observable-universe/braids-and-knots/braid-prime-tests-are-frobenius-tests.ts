@@ -21,6 +21,8 @@ export default proposition({
       date: "2026-12-11",
       body: "Result-completeness drain (owner standing rule 2026-12-11, rules 3 and 4). New lean.ref QOU.MassTheory.Backing.BraidPrimeFrobenius.braid_prime_tests_are_frobenius_tests (was frob_8321, which covered only the N = 8321 Frobenius computation). The bundled theorem first proved, besides the arithmetic, a matrix Cayley-Hamilton step, the Burau traces 40 and 36 and the B_3 non-conjugacy; the restatement noted above replaced these by the ring-level root transfer and moved the rest to the remark (bean qou-rpjz). Axioms: propext, Classical.choice, Quot.sound. The interpretation paragraph moved to rem:braid-prime-tests-interpretation; the proof was rewritten to explain the Lean argument.",
     },
+    { kind: "note", date: "2026-12-14", body: "The formal proof evaluates Mathlib's Jacobi symbol directly (moved from prose)." },
+    { kind: "note", date: "2026-12-14", body: "Both computations are run by the Lean kernel (moved from prose)." },
   ],
   tags: ["primality", "frobenius-test", "two-bridge-link", "stern-brocot", "negative-result"],
 });

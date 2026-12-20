@@ -2,7 +2,7 @@
   "target": "per-Z isotope shard rows (layered framework predictions + AME 2020 reference)",
   "target_value": "row(Z,N) = { layer L1: |tr_M(β_atom, q₀)| ; layer L2: B(nα) = n·B(⁴He) + C(n,2)·c_αα ; layer L4: M(A,Z) = N·m_n + Z·m_p − B(A,Z) } with AME 2020 reference attached",
   "target_tolerance": 0.0,
-  "content_block": "prop:recursive-atom-knot-atlas",
+  "content_block": "prop:recursive-atom-atlas",
   "description": "COMPOSITION chain for the per-Z isotope shards emitted by canonical_isotope_witness.py (120 shard witnesses, canonical-isotope-witness-Z<NN>). The producer is deliberately a read-many/compute-little ORCHESTRATOR: it assembles layer predictions computed by upstream producers, attaches AME 2020 reference values, and records upstream witness sha256/commitSha provenance. This chain therefore records ASSEMBLY AND PROVENANCE — it is NOT a first-principles derivation, and its trust profile says so: {derived: 1, script-cited: 4, axiom: 0, mathlib-cited: 0}. The audit's own vocabulary carries the distinction: a chain with any SCRIPT_CITED step is `derivation-backed` (provenance is explicit), never `derivation-fully-trusted` (first-principles). The physics content lives in the upstream producers, whose own chains remain to be authored — draining this family makes the composition auditable, it does not make the inputs derived. Absolute-mass note (owner ruling 2026-08-11, qou-exam): the layer-L4 composite is an m_e-scaled realization of the dimensionless ratio, not a claimed absolute-mass prediction; the shard rows carry an `excised` field marking exactly that.",
   "steps": [
     {

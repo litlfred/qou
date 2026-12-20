@@ -114,6 +114,14 @@ theorem wigner_pauli_exclusion_gt_four (k : ℕ) (hk : 4 < k) :
   rw [spinIsospinState_card, hs] at hle
   omega
 
+/-- **The proved part of the Wigner block, bundled** (`prop:wigner-spin-isospin-singlet`): the
+    single-nucleon spin-isospin space has 4 basis states, the four-nucleon totally antisymmetric
+    space is one-dimensional, and it is zero above four nucleons. -/
+theorem wigner_spin_isospin_singlet :
+    Fintype.card SpinIsospinState = 4 ∧ Fintype.card (AntisymSlaterState 4) = 1 ∧
+      ∀ k, 4 < k → IsEmpty (AntisymSlaterState k) :=
+  ⟨spinIsospinState_card, wigner_a_four_antisymmetric_singlet, wigner_pauli_exclusion_gt_four⟩
+
 /-- **α-cluster quadruplet decomposition:** every mass number `A` decomposes
     uniquely into `A / 4` closed `SU(4)` singlet quadruplets (`4 * (A / 4)`)
     plus a valence remainder `A % 4 < 4`, with exact quadruplet closure

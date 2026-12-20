@@ -225,7 +225,6 @@ private theorem caratheodory_aux (v : ι → E) :
       exact linearIndependent_empty_type
   | succ k ih =>
       intro s x hcard hx hoff
-      classical
       by_cases hli : LinearIndependent ℝ (fun i : s => v (i : ι))
       · exact ⟨s, hli, x, hx, hoff, rfl⟩
       have reduce : ∀ mu : ι → ℝ, (∑ i, mu i • v i) = 0 → (∀ i ∉ s, mu i = 0) →
@@ -337,7 +336,6 @@ variable [NormedAddCommGroup E] [NormedSpace ℝ E] [DecidableEq ι]
 
 /-- Each generator lies in the cone it generates. -/
 theorem mem_coneSpan_generator (v : ι → E) (i : ι) : v i ∈ coneSpan v := by
-  classical
   refine ⟨fun j => if j = i then 1 else 0, fun j => by by_cases h : j = i <;> simp [h], ?_⟩
   simp
 
@@ -478,7 +476,6 @@ what `farkas_vector` consumes. -/
 theorem exists_solution_of_mem_coneSpan_ineqGens (B : Fin p → Fin k → ℝ)
     (d : EuclideanSpace ℝ (Fin p)) (hd : d ∈ coneSpan (ineqGens B)) :
     ∃ l : Fin k → ℝ, ∀ q, ∑ j, B q j * l j ≤ d q := by
-  classical
   obtain ⟨x, hx, hsum⟩ := hd
   refine ⟨fun j => x (Sum.inl (Sum.inl j)) - x (Sum.inl (Sum.inr j)), fun q => ?_⟩
   have hq : d q = (∑ j, x (Sum.inl (Sum.inl j)) * B q j)
@@ -508,7 +505,6 @@ theorem farkas_inequality (B : Fin p → Fin k → ℝ) (d : EuclideanSpace ℝ 
     (hinf : ¬ ∃ l : Fin k → ℝ, ∀ q, ∑ j, B q j * l j ≤ d q) :
     ∃ z : Fin p → ℝ, (∀ q, 0 ≤ z q) ∧ (∀ j, ∑ q, z q * B q j = 0) ∧
       (∑ q, z q * d q) < 0 := by
-  classical
   have hb : d ∉ coneSpan (ineqGens B) := fun hmem =>
     hinf (exists_solution_of_mem_coneSpan_ineqGens B d hmem)
   obtain ⟨z, hz, hzd⟩ := farkas_vector (ineqGens B) hb
@@ -561,7 +557,6 @@ theorem farkas_alternative_real (A : Fin m → Fin n → ℝ) (a : Fin m → ℝ
     (hlb : ¬ ∃ x' : Fin n → ℝ, ((∀ i, ∑ j, A i j * x' j = a i) ∧ (∀ j, 0 ≤ x' j))
       ∧ (∑ j, c j * x' j) < γ) :
     ∃ l : Fin m → ℝ, (∀ j, ∑ i, l i * A i j ≤ c j) ∧ γ ≤ ∑ i, a i * l i := by
-  classical
   by_contra hcon
   push_neg at hcon
   obtain ⟨x₀, hx₀eq, hx₀nn⟩ := hpf

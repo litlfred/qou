@@ -6,7 +6,7 @@ export default conjecture({
     "Existence of the cyclotomic residue at each filtration level",
   lean: {
     ref: "qou:BraidKnotOctonion.ResidueAtRoot",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "conj:gs-graded-markov-trace-existence",

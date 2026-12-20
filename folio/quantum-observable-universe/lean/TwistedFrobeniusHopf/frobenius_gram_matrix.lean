@@ -7,7 +7,7 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 **Proposition** ([`prop:frobenius-gram-matrix`](../../../quantum-observable-universe/archimedean-universe/frobenius-gram-matrix.md)).
 
 *The `6 × 6` Gram matrix `G_{ij} = tr_M(b_i · b_j)` over the NF basis
-`{γ, σ₀, σ₁, L₊, L₋, e⁻}` in `H₃(q)` is the symmetric matrix*
+`{1, σ₀, σ₁, L₊, L₋, e⁻}` in `H₃(q)` is the symmetric matrix*
 
 ```
 G =
@@ -53,7 +53,7 @@ open Matrix
 variable {R : Type*} [CommRing R] (h z : R)
 
 /-- The Markov–Frobenius `6 × 6` Gram matrix on the NF basis
-    `{γ, σ₀, σ₁, L₊, L₋, e⁻}` of `H₃(q)`, parameterised by
+    `{1, σ₀, σ₁, L₊, L₋, e⁻}` of `H₃(q)`, parameterised by
     `h = q − q⁻¹` (Hecke parameter) and `z` (Markov parameter; under
     Convention D, `z = q³ / (q² + 1)`), with `e = h * z ^ 2 + z` for
     `tr_M(σ₀σ₁σ₀)`.  Entries are polynomial in `h` and `z`.
@@ -75,7 +75,7 @@ noncomputable def frobeniusGramMatrix : Matrix (Fin 6) (Fin 6) R :=
       z ^ 2, e,         e,         g34,   g15,   g35 ;
       e,     g15,       g15,       g35,   g35,   g55 ]
 
-/-- **Top-left entry**: `G[0,0] = tr_M(γ · γ) = tr_M(1) = 1`.
+/-- **Top-left entry**: `G[0,0] = tr_M(1 · 1) = tr_M(1) = 1`.
 
     This is the Markov-trace normalisation `tr_M(1) = 1`, recorded
     here as a direct entry of the matrix. -/

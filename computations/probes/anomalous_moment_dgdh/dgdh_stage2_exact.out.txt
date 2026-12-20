@@ -1,0 +1,14 @@
+r = 6/5  odd-in-sin(theta) part vanishes: True
+x = 11/50  re-derived = -172*log(72)/11 + 7501/1296 + 172*log(50)/11   Eq.12 = 7501/1296 - 172*log(36/25)/11   difference = 0
+r = 3/2  odd-in-sin(theta) part vanishes: True
+x = 5/8  re-derived = -34*log(18)/5 + 466/81 + 102*log(2)/5   Eq.12 = 466/81 - 34*log(9/4)/5   difference = 0
+r = 2  odd-in-sin(theta) part vanishes: True
+x = 3/2  re-derived = 93/16 - log(256)   Eq.12 = 93/16 - 4*log(4)   difference = 0
+r = 3  odd-in-sin(theta) part vanishes: True
+x = 4  re-derived = 478/81 - 11*log(3)/2   Eq.12 = 478/81 - 11*log(9)/4   difference = 0
+r = 5  odd-in-sin(theta) part vanishes: True
+x = 12  re-derived = 3726/625 - 9*log(5)/2   Eq.12 = 3726/625 - 9*log(25)/4   difference = 0
+r = 7/3  odd-in-sin(theta) part vanishes: True
+x = 20/9  re-derived = -67*log(7)/10 + 14046/2401 + 67*log(3)/10   Eq.12 = 14046/2401 - 67*log(49/9)/20   difference = 0
+r = 9  odd-in-sin(theta) part vanishes: True
+x = 40  re-derived = 39286/6561 - 83*log(3)/10   Eq.12 = 39286/6561 - 83*log(81)/40   difference = 0

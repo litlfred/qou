@@ -31,7 +31,7 @@ whereas a Borromean triple of $\alpha$-clusters opens the gate.
 
 All four parts are proved, over a generic commutative ring where the
 statement permits; part (3) fails in characteristic $2$, where the sign
-representation is trivial. The companion CAL-3 class-selection statement for part (4)
+representation is trivial. The companion $\mathrm{Cal}_\pi$ class-selection statement for part (4)
 is a *conditional* result: it depends on a binding-volume ledger that is an
 open input, not part of this proposition's proved content.
 

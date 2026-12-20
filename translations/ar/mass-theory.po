@@ -18,8 +18,18 @@ msgstr "مصفوفة النقل والكتلة الطوبولوجية"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Wedderburn Trace Decomposition and the Three-Calibration Discipline"
-msgstr "تفكيك أثر ويدربرن وانضباط المعايرات الثلاث"
+msgid "Hecke Mass Normal Form and the Three-Calibration Wedderburn Count"
+msgstr "الصيغة الطبيعية لكتلة هيكه وعدّ ويدربيرن ذو المعايرات الثلاث"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Markov-Trace Normalization, Staircase Hooks, and Error Amplification"
+msgstr "تطبيع أثر ماركوف، وخطاطيف السلّم، وتضخيم الخطأ"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Bar-Parity Energy Decomposition and the Three-Invariant Mass Formula"
+msgstr "تفكيك الطاقة وفق زوجية الشريط وصيغة الكتلة ذات اللامتغيرات الثلاثة"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
@@ -28,73 +38,33 @@ msgstr "انعدام اليدوانية، وصيغة هوفسميت شبه ال�
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Transfer Matrices, Skein Mass, and Two-Row Markov Corrections"
-msgstr "مصفوفات النقل، وكتلة السكين، وتصحيحات ماركوف ثنائية الصفوف"
+msgid "Transfer-Matrix Factorization, Photon Vertices, and Drinfeld–Kohno Flatness"
+msgstr "تفكيك مصفوفة النقل، ورؤوس الفوتون، وتسطّح درينفلد–كونو"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Transfer matrices and Skein mass"
-msgstr "مصفوفات النقل وكتلة السكين"
+msgid "Transfer-Matrix Identities, Ground-State Multisets, and Skein Linking"
+msgstr "متطابقات مصفوفة النقل، والمجموعات المتعددة للحالة الأرضية، وربط الخصل"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Markov corrections, the Temperley–Lieb radical, and the Gram matrix"
-msgstr "تصحيحات ماركوف، وجذر تمبرلي–ليب، ومصفوفة غرام"
+msgid "Borromean Nucleon Topology and the Aether Flavor-Split Polynomial"
+msgstr "طوبولوجيا النوكليون البورومية وكثيرة حدود انشطار النكهة في الأثير"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Bi-filtration and the adelic base ring"
-msgstr "الترشيح الثنائي وحلقة القاعدة الأديلية"
+msgid "Frobenius Gram Duality, Spectral Completeness, and the Borromean Trace"
+msgstr "ثنوية غرام–فروبينيوس، والتمام الطيفي، والأثر البورومي"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Hoefsmit Convergence and the $z$-Habiro Completion"
-msgstr "تقارب هوفسميت وإتمام هابيرو $z$"
+msgid "Closed-Form Wenzl Weights and the Temperley–Lieb Trace Radical"
+msgstr "أوزان فينزل ذات الصيغة المغلقة وجذر الأثر لتمبرلي–ليب"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Per-Partition Brane-Tower Convergence"
-msgstr "تقارب برج الأغشية لكل تجزئة"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Hoefsmit Convergence: Magic-Shell Consequences and $q$-Difference Prolongation"
-msgstr "تقارب هوفسميت: عواقب القشرات السحرية والإطالة بالفروق $q$"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "He-4 channel and magic-A binding"
-msgstr "قناة He-4 والربط عند A السحري"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Binding generating function and closure"
-msgstr "دالة توليد الربط والانغلاق"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "q-difference prolongation and periods"
-msgstr "الإطالة بالفروق q والدورات"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Aether cohomology calibration"
-msgstr "معايرة كوهومولوجيا الأثير"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Complex-Volume Precision Ladder: $\\operatorname{Re}(\\mathfrak{V})$ and $\\operatorname{Im}(\\mathfrak{V})$"
-msgstr "سلّم دقة الحجم العقدي: $\\operatorname{Re}(\\mathfrak{V})$ و$\\operatorname{Im}(\\mathfrak{V})$"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "$\\mathfrak{Q}_\\beta$ Precision Ladder: Formalize-First Gates and the $c_k$ Recursion"
-msgstr "سلّم الدقة $\\mathfrak{Q}_\\beta$: بوابات الصياغة الصورية أولًا وعلاقة التكرار $c_k$"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Gröbner–Shirshov Axiomatic Backing"
-msgstr "السند المسلّماتي لغروبنر–شيرشوف"
+msgid "Markov–Gram Star Positivity and the Connes Kernel Obstruction"
+msgstr "إيجابية النجمة لماركوف–غرام وعائق نواة كون"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
@@ -113,68 +83,88 @@ msgstr "تحليل الرؤوس ومطابقات سعات فاينمان"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
+msgid "Bar Involutions, Cellular Depth Filtration, and Hecke Curvature Rank"
+msgstr "التفافات الشريط، وترشيح العمق الخلوي، ورتبة انحناء هيكه"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Knot-Indexed Bi-Filtration and the Adelic Base Ring"
+msgstr "الترشيح الثنائي المفهرس بالعقد وحلقة الأساس الأديلية"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Hoefsmit Convergence and the $z$-Habiro Completion"
+msgstr "تقارب هوفسميت وإتمام هابيرو $z$"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Per-Partition Brane-Tower Convergence"
+msgstr "تقارب برج الأغشية لكل تجزئة"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Gröbner–Shirshov Axiomatic Backing"
+msgstr "السند المسلّماتي لغروبنر–شيرشوف"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Two-Row Wedderburn Dominance and Markov-Trace Frobenius Selection"
+msgstr "هيمنة ويدربيرن ثنائية الصفوف وانتقاء فروبينيوس بأثر ماركوف"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Minimum-Frobenius-Norm Collapse and the Bring Resolvent"
+msgstr "انهيار معيار فروبينيوس الأصغري ومحلِّل برينغ"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Jet-Order Binding Filtration and Hypertranscendental $q$-Difference Recurrence"
+msgstr "ترشيح الارتباط برتبة النفث وعلاقة التراجع الفوق-متسامية لفروق-$q$"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Keystone Cyclotomic Tail Boundary and Extensive Brane-Tower Growth"
+msgstr "حدّ الذيل الدويري المحوري والنموّ الشمولي لبرج الأغشية"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Linear-Chain Bond Multiplicity and Palindromic Content Closure"
+msgstr "تعدّدية الروابط للسلاسل الخطية وإغلاق المحتوى المتناظر قرائياً"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "$q$-Difference Kernel Prolongation and Conserved $\\mathfrak{sl}_2$ Periods"
+msgstr "إطالة نواة فروق-$q$ وأدوار $\\mathfrak{sl}_2$ المحفوظة"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Aether Cohomology and Three-Parameter Hodge Moduli"
+msgstr "كوهومولوجيا الأثير وفضاءات معلمات هودج ثلاثية الوسطاء"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Complex-Volume Precision Ladder: $\\operatorname{Re}(\\mathfrak{V})$ and $\\operatorname{Im}(\\mathfrak{V})$"
+msgstr "سلّم دقة الحجم العقدي: $\\operatorname{Re}(\\mathfrak{V})$ و$\\operatorname{Im}(\\mathfrak{V})$"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Toroidal Harmonics, Classical Shadow Vanishing, and $q$-Holonomic $c_k$ Recursion"
+msgstr "التوافقيات الطورية، وتلاشي الظل الكلاسيكي، والتراجع الهولونومي بـ $q$ للمتتالية $c_k$"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Jackson $q$-Bessel Contiguity and Modular-Double $\\Phi_b$ Uniqueness"
+msgstr "تجاور دوال بيسل-$q$ لجاكسون ووحدانية الثنائي النمطي $\\Phi_b$"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Bar-Even Kernel Invariance, Shadow Gates, and Magnitude Screens"
+msgstr "ثبات النواة زوجية الشريط، وبوابات الظل، ومصافي المقدار"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
 msgid "Kashiwara–Jones Crystal Bridge and the Quantum Dilogarithm"
 msgstr "جسر البلّورة لكاشيوارا–جونز واللوغاريتم الثنائي الكمومي"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Archimedean Realization ($\\tau_{\\mathrm{arch}}$) and Kashaev Hyperbolic Volume"
-msgstr "التحقيق الأرخميدي ($\\tau_{\\mathrm{arch}}$) والحجم الزائدي لكاشاييف"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Mass–Volume Factorisation and the Crossing-Graded Expansion"
-msgstr "تحليل الكتلة–الحجم والمنشور المدرَّج بالتقاطعات"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Mutant Knot Separation and Bloch-Group Closure"
-msgstr "فصل العقد الطافرة وانغلاق زمرة بلوخ"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "$\\varphi_q$ Resummation, the Lepton Mass Tower, and Schur–Weyl Positivity"
-msgstr "إعادة جمع $\\varphi_q$، وبرج كتل اللبتونات، وموجبية شور–فايل"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Markov trace resummation"
-msgstr "إعادة جمع أثر ماركوف"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "The lepton mass tower"
-msgstr "برج كتل اللبتونات"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Schur–Weyl decomposition and positivity"
-msgstr "تفكيك شور–فايل والموجبية"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "$\\varphi_q$ Resummation: Residue and Habiro Identifications"
-msgstr "إعادة جمع $\\varphi_q$: مطابقات الرواسب وهابيرو"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Cyclotomic Depth-3 Trilogarithm Identities"
-msgstr "متطابقات اللوغاريتم الثلاثي الدائرية ذات العمق 3"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Aether Binding Setup and Frobenius Self-Duality"
-msgstr "إعداد ربط الأثير والثنوية الذاتية لفروبينيوس"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "The Canonical Closure as a Link: Cumulants, the Chain Form, and Trace Factorisation"
-msgstr "الانغلاق القانوني بوصفه وصلة: التراكمات، وصيغة السلسلة، وتحليل الأثر"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "LP-Dual Invariance and Jucys–Murphy Central Elements"
-msgstr "لا تغيّر الثنوية في البرمجة الخطية والعناصر المركزية ليوتسيس–مورفي"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
@@ -188,8 +178,133 @@ msgstr "فرض الصيغة الناظمية للحبس والإزاحة لكل 
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Plancherel–$\\alpha$ Spectral Foundations"
-msgstr "الأسس الطيفية لبلانشريل–$\\alpha$"
+msgid "Plancherel Measure Boundedness and Spectral-Sequence Collapse"
+msgstr "محدودية قياس بلانشيريل وانهيار المتتالية الطيفية"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Hochschild $E_\\infty$ Strata, Ribbon Chirality, and Confinement LP Selection"
+msgstr "طبقات هوخشيلد $E_\\infty$، ويدوية الأشرطة، وانتقاء الحصر بالبرمجة الخطية"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Archimedean Realization ($\\tau_{\\mathrm{arch}}$) and Kashaev Hyperbolic Volume"
+msgstr "التحقيق الأرخميدي ($\\tau_{\\mathrm{arch}}$) والحجم الزائدي لكاشاييف"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Period Factorisation Through $\\tau_{\\mathrm{arch}}$ and Depth-Stratified Witnesses"
+msgstr "تفكيك الأدوار عبر $\\tau_{\\mathrm{arch}}$ والشواهد المطبَّقة بالعمق"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Markov-Tower Slot Ratios, Jackson Trace Logarithms, and Bilateral Rothe Identities"
+msgstr "نِسَب مواضع برج ماركوف، ولوغاريتمات أثر جاكسون، ومتطابقات روته الثنائية الجانب"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Framed Colour-Tower Invariance and $K_0$-Valued Mass States"
+msgstr "ثبات برج اللون المؤطَّر وحالات الكتلة ذات القيم في $K_0$"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Ideal-Tetrahedron Gluing, Shape Fields, and Rivin Concavity"
+msgstr "لصق رباعيات الوجوه المثالية، وحقول الشكل، وتقعّر ريفين"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Ideal Law of Sines, Figure-Eight Triangulation, and the $5_2$ Saddle Collision"
+msgstr "قانون الجيوب المثالي، وتثليث عقدة الرقم ثمانية، وتصادم السرج للعقدة $5_2$"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Rogers–Abel Five-Term Identities, State-Integral Residues, and Poly-Jets"
+msgstr "متطابقات روجرز–آبل خماسية الحدود، ورواسب تكامل الحالة، والنفثات المتعددة"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Reeb-Complement Volume, Crossing-Graded Expansion, and Cocentre Descent"
+msgstr "حجم متمّم ريب، والنشر المدرَّج بالتقاطع، والنزول إلى المركز المصاحب"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Jet-Tower Tail Bounds, Traced Pair Commutation, and Uniform Residuals"
+msgstr "حدود الذيل لبرج النفث، وتبادل الأزواج المقتفاة، والبواقي المنتظمة"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Knot-Indexed Convolution Grid and Non-Commutative Fourier Inversion"
+msgstr "شبكة الالتفاف المفهرسة بالعقد وعكس فورييه غير الإبدالي"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Pieri Photon Shifts, Dilogarithm Limits, and Borromean Bloch Closure"
+msgstr "إزاحات الفوتون لبييري، ونهايات ثنائي اللوغاريتم، وإغلاق بلوخ البورومي"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Markov-Trace Ratio Resummation and Recursive Ascent"
+msgstr "إعادة جمع نِسَب أثر ماركوف والصعود العودي"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Koide Fibre Weights, the Lepton Mass Tower, and Donaldson–Thomas Parity"
+msgstr "أوزان ألياف كويدي، وبرج كتل اللبتونات، وزوجية دونالدسون–توماس"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Schur–Weyl Mass Positivity and Cyclotomic Residue Sums"
+msgstr "إيجابية الكتلة لشور–فايل ومجاميع الرواسب الدويرية"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "$\\varphi_q$ Resummation, Cleared Pole Structure, and Graded Residue Splits"
+msgstr "إعادة جمع $\\varphi_q$، وبنية الأقطاب المُزالة، وانشطارات الرواسب المدرَّجة"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Habiro–Residue Equivalence, Borromean $h^4$ Factorisation, and Pochhammer Bridges"
+msgstr "تكافؤ هابيرو–الرواسب، والتفكيك البورومي من الرتبة $h^4$، وجسور بوخهامر"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Cyclotomic Trilogarithm Imaginary Parts and Clausen Orbit Sums"
+msgstr "الأجزاء التخيلية لثلاثي اللوغاريتم الدويري ومجاميع مدارات كلاوزن"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Jonquière Tate-Rationality and All-Depth Cyclotomic Dimension Synthesis"
+msgstr "نسبية تايت لجونكيير وتركيب الأبعاد الدويرية لكلّ الأعماق"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Cyclotomic Strand Doubling and the Level-Two Verlinde Witness at $\\zeta_8$"
+msgstr "مضاعفة الخيوط الدويرية وشاهد فيرلينده من المستوى الثاني عند $\\zeta_8$"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Aether Binding Setup, Trefoil Insertion, and Canonical Torus-Chain Closures"
+msgstr "إعداد الارتباط في الأثير، وإدراج العقدة الثلاثية، والإغلاقات القانونية للسلاسل الطورية"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Jet-Filtered Knot Factors, Wigner Pairing, and Light-Isotope Mass Comparisons"
+msgstr "عوامل العقد المرشَّحة بالنفث، واقتران فيغنر، ومقارنات كتل النظائر الخفيفة"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Deformed Exchange Criticality, Wigner Factorials, and Frobenius LP-Dual Extraction"
+msgstr "حرجيّة التبادل المشوَّه، ومضاريب فيغنر، واستخراج ثنوي البرمجة الخطية لفروبينيوس"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Canonical Link Closures and Subset Cumulant Recursion"
+msgstr "الإغلاقات القانونية للروابط والتراجع التراكمي للمجموعات الجزئية"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "LP-Dual Invariance and Jucys–Murphy Central Elements"
+msgstr "لا تغيّر الثنوية في البرمجة الخطية والعناصر المركزية ليوتسيس–مورفي"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
@@ -233,13 +348,8 @@ msgstr "باقي البروتون وفق مجموع التجزئات وأنظم�
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Six-Term Mass Formula and Crystal Isospin"
-msgstr "صيغة الكتلة ذات الحدود الستة واللفّ النظيري البلّوري"
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Crystal Bases and Chirality Duality"
-msgstr "قواعد البلّورة وثنوية اليدوانية"
+msgid "Six-Term Mass Formula, Crystal Isospin, and Antipode Duality"
+msgstr "صيغة الكتلة سداسية الحدود، واللفّ النظائري البلوري، وثنوية الضديد"
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
@@ -248,5 +358,146 @@ msgstr "الطيف الفيزيائي: كتل الهادرونات، والرب�
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
+msgid "Hecke–Seifert Meson Ratios and the Artin $B_3$ Muon–Electron Connector"
+msgstr "نِسَب الميزونات لهيكه–سايفرت ورابط الميون–الإلكترون لآرتين $B_3$"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Three-Channel Brane-Tower Binding and the $Z = 1$–$20$ Mass Atlas"
+msgstr "ارتباط برج الأغشية ثلاثي القنوات وأطلس الكتلة للنطاق $Z = 1$–$20$"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
 msgid "Open Problems: Mass-Tower Structure and Crystal Basis"
 msgstr "مسائل مفتوحة: بنية برج الكتل وقاعدة البلّورة"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur les matrices de transfert: Complements on Mass Traces"
+msgstr "Compléments sur les matrices de transfert: متممات حول آثار الكتلة"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur l'anneau de Habiro: Complements on the Habiro Ring"
+msgstr "Compléments sur l'anneau de Habiro: متممات حول حلقة هابيرو"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur les pièces du dilogarithme: Complements on Dilogarithms"
+msgstr "Compléments sur les pièces du dilogarithme: متممات حول ثنائيات اللوغاريتم"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur la filtration de Vassiliev: Complements on Mass Towers"
+msgstr "Compléments sur la filtration de Vassiliev: متممات حول أبراج الكتلة"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur les éléments de Jucys-Murphy: Complements on LP Duals"
+msgstr "Compléments sur les éléments de Jucys-Murphy: متممات حول ثنويات البرمجة الخطية"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur la mesure de Plancherel: Complements on Spectral Bounds"
+msgstr "Compléments sur la mesure de Plancherel: متممات حول الحدود الطيفية"
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur les bases cristallines: Complements on Crystal Bases"
+msgstr "Compléments sur les bases cristallines: متممات حول القواعد البلورية"
+
+#~ msgctxt "title"
+#~ msgid "Wedderburn Trace Decomposition and the Three-Calibration Discipline"
+#~ msgstr "تفكيك أثر ويدربرن وانضباط المعايرات الثلاث"
+
+#~ msgctxt "title"
+#~ msgid "Transfer Matrices, Skein Mass, and Two-Row Markov Corrections"
+#~ msgstr "مصفوفات النقل، وكتلة السكين، وتصحيحات ماركوف ثنائية الصفوف"
+
+#~ msgctxt "title"
+#~ msgid "Transfer matrices and Skein mass"
+#~ msgstr "مصفوفات النقل وكتلة السكين"
+
+#~ msgctxt "title"
+#~ msgid "Markov corrections, the Temperley–Lieb radical, and the Gram matrix"
+#~ msgstr "تصحيحات ماركوف، وجذر تمبرلي–ليب، ومصفوفة غرام"
+
+#~ msgctxt "title"
+#~ msgid "Bi-filtration and the adelic base ring"
+#~ msgstr "الترشيح الثنائي وحلقة القاعدة الأديلية"
+
+#~ msgctxt "title"
+#~ msgid "Hoefsmit Convergence: Magic-Shell Consequences and $q$-Difference Prolongation"
+#~ msgstr "تقارب هوفسميت: عواقب القشرات السحرية والإطالة بالفروق $q$"
+
+#~ msgctxt "title"
+#~ msgid "He-4 channel and magic-A binding"
+#~ msgstr "قناة He-4 والربط عند A السحري"
+
+#~ msgctxt "title"
+#~ msgid "Binding generating function and closure"
+#~ msgstr "دالة توليد الربط والانغلاق"
+
+#~ msgctxt "title"
+#~ msgid "q-difference prolongation and periods"
+#~ msgstr "الإطالة بالفروق q والدورات"
+
+#~ msgctxt "title"
+#~ msgid "Aether cohomology calibration"
+#~ msgstr "معايرة كوهومولوجيا الأثير"
+
+#~ msgctxt "title"
+#~ msgid "$\\mathfrak{Q}_\\beta$ Precision Ladder: Formalize-First Gates and the $c_k$ Recursion"
+#~ msgstr "سلّم الدقة $\\mathfrak{Q}_\\beta$: بوابات الصياغة الصورية أولًا وعلاقة التكرار $c_k$"
+
+#~ msgctxt "title"
+#~ msgid "Mass–Volume Factorisation and the Crossing-Graded Expansion"
+#~ msgstr "تحليل الكتلة–الحجم والمنشور المدرَّج بالتقاطعات"
+
+#~ msgctxt "title"
+#~ msgid "Mutant Knot Separation and Bloch-Group Closure"
+#~ msgstr "فصل العقد الطافرة وانغلاق زمرة بلوخ"
+
+#~ msgctxt "title"
+#~ msgid "$\\varphi_q$ Resummation, the Lepton Mass Tower, and Schur–Weyl Positivity"
+#~ msgstr "إعادة جمع $\\varphi_q$، وبرج كتل اللبتونات، وموجبية شور–فايل"
+
+#~ msgctxt "title"
+#~ msgid "Markov trace resummation"
+#~ msgstr "إعادة جمع أثر ماركوف"
+
+#~ msgctxt "title"
+#~ msgid "The lepton mass tower"
+#~ msgstr "برج كتل اللبتونات"
+
+#~ msgctxt "title"
+#~ msgid "Schur–Weyl decomposition and positivity"
+#~ msgstr "تفكيك شور–فايل والموجبية"
+
+#~ msgctxt "title"
+#~ msgid "$\\varphi_q$ Resummation: Residue and Habiro Identifications"
+#~ msgstr "إعادة جمع $\\varphi_q$: مطابقات الرواسب وهابيرو"
+
+#~ msgctxt "title"
+#~ msgid "Cyclotomic Depth-3 Trilogarithm Identities"
+#~ msgstr "متطابقات اللوغاريتم الثلاثي الدائرية ذات العمق 3"
+
+#~ msgctxt "title"
+#~ msgid "Aether Binding Setup and Frobenius Self-Duality"
+#~ msgstr "إعداد ربط الأثير والثنوية الذاتية لفروبينيوس"
+
+#~ msgctxt "title"
+#~ msgid "The Canonical Closure as a Link: Cumulants, the Chain Form, and Trace Factorisation"
+#~ msgstr "الانغلاق القانوني بوصفه وصلة: التراكمات، وصيغة السلسلة، وتحليل الأثر"
+
+#~ msgctxt "title"
+#~ msgid "Plancherel–$\\alpha$ Spectral Foundations"
+#~ msgstr "الأسس الطيفية لبلانشريل–$\\alpha$"
+
+#~ msgctxt "title"
+#~ msgid "Six-Term Mass Formula and Crystal Isospin"
+#~ msgstr "صيغة الكتلة ذات الحدود الستة واللفّ النظيري البلّوري"
+
+#~ msgctxt "title"
+#~ msgid "Crystal Bases and Chirality Duality"
+#~ msgstr "قواعد البلّورة وثنوية اليدوانية"

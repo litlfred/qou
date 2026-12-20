@@ -22,7 +22,7 @@ $z \in \mathbb{C} \setminus \{0,1\}$, where:*
    $\tau_{\text{arch}}$ is a continuous, antisymmetric, real-valued
    functional on $B(\mathbb{C})$ — the structural content provided by
    the cosimplicial / :refterm[Yekutieli triple]{#yekutieli-triple} machinery
-   ([Cosimplicial crossed groupoid](#prop:cosimplicial-crossed-groupoid))
+   ([Cosimplicial crossed groupoid](#conj:cosimplicial-crossed-groupoid))
    together with the archimedean limit assumed in the opening
    banner.*
 - *(C2) Bloch-Suslin pentagon-uniqueness [`suslin1991`,

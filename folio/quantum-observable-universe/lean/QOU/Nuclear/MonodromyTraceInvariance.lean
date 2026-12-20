@@ -49,40 +49,36 @@ rather than by conjugation, which is precisely the hypothesis
 non-abelian Stokes", so that is the corpus's intended shape; its own wording
 just does not capture it.
 -/
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.NormNum
+import Mathlib.LinearAlgebra.Trace
+import Mathlib.Tactic.Ring
 
 namespace QOU.QBeta
 
-open Matrix
-
-/-- **Conjugation preserves the trace.** Stated with a one-sided inverse so it
-needs no `Invertible` instance: `Q * P = 1` is all the gauge equivalence
-supplies, and all the argument uses.
+/-- **Conjugation preserves the trace.** Stated basis-free on `Module.End R V` with a one-sided
+inverse so it needs no `Invertible` instance: `Q * P = 1` is all the gauge equivalence supplies,
+and all the argument uses.
 
 This is the whole of why branch 3's monodromy reading closes. A connection whose
 monodromy reproduces the Hecke braiding has holonomies of the form `P * ρ(w) * Q`
 with `Q * P = 1`; their traces are therefore *exactly* `tr ρ(w)`, which the probe
 measures to be Laurent polynomials in `q`. The carrier needs a transcendental
 trace, so no such monodromy is a carrier. -/
-theorem trace_conj_of_mul_eq_one {n : Type*} [Fintype n] [DecidableEq n]
-    {R : Type*} [CommRing R] (P Q M : Matrix n n R) (h : Q * P = 1) :
-    Matrix.trace (P * M * Q) = Matrix.trace M := by
-  rw [Matrix.trace_mul_comm, ← mul_assoc, h, one_mul]
+theorem trace_conj_of_mul_eq_one {R V : Type*} [CommRing R]
+    [AddCommGroup V] [Module R V]
+    (P Q M : Module.End R V) (h : Q * P = 1) :
+    LinearMap.trace R V (P * M * Q) = LinearMap.trace R V M := by
+  rw [LinearMap.trace_mul_comm, ← mul_assoc, h, one_mul]
 
 /-- Every generator of the braid image has `det = −1` in the `(2,1)` block
 (measured in the probe), so an **even-length** word has `det = +1` exactly. The
-carrier's `M.det = 1` field is automatic on the braid image — it was never the
+carrier's `det = 1` field is automatic on the braid image — it was never the
 obstruction; the trace field is. -/
-theorem det_even_word (k : ℕ) : ((-1 : ℝ)) ^ (2 * k) = 1 := by
-  rw [pow_mul]
-  norm_num
+theorem det_even_word {R : Type*} [CommRing R] (k : ℕ) : ((-1 : R)) ^ (2 * k) = 1 := by
+  rw [pow_mul, neg_one_sq, one_pow]
 
 /-- And an odd-length word has `det = −1`, so it cannot meet the `det = 1` field
 at all — the braid image splits cleanly by parity. -/
-theorem det_odd_word (k : ℕ) : ((-1 : ℝ)) ^ (2 * k + 1) = -1 := by
-  rw [pow_succ, det_even_word]
-  norm_num
+theorem det_odd_word {R : Type*} [CommRing R] (k : ℕ) : ((-1 : R)) ^ (2 * k + 1) = -1 := by
+  rw [pow_succ, det_even_word, one_mul]
 
 end QOU.QBeta

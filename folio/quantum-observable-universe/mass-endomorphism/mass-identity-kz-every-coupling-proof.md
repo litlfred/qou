@@ -1,0 +1,15 @@
+The statement has two parts: a limit, which turns the holonomy of the Knizhnik--Zamolodchikov connection into ordered products, and an equality of traces between that holonomy and Jimbo's $R$-matrix action, from which the mass is read. The limit holds at every coupling: each $N$-step product of $(1 + \int X_j)$ converges to the transport along the half-turn (a Grönwall bound of order $1/N$), and the trace is continuous. So the work is the trace equality, which was known only when $q$ is not a root of unity.
+
+There, the two representations of $H_n(q)$ on each weight space $V_k = \mathrm{span}\{e_{a_1} \otimes \cdots \otimes e_{a_n} : a_1 + \cdots + a_n = k\}$ are conjugate. Both preserve the weight spaces, both depend continuously on $\kappa$ and they agree at $\kappa = 0$. The couplings with $q$ not a root of unity form a path-connected set on which $H_n(q)$ is semisimple and its representations are rigid, so two continuous families that agree at one point are conjugate at every point. So their traces agree on each $V_k$, and any $D$ acting by a scalar on each $V_k$ gives $\mathrm{Tr}(D\,\rho_{\mathrm{KZ}}(h)) = \mathrm{Tr}(D\,\rho_{\mathrm{Jimbo}}(h))$.
+
+At a root of unity, $H_n(q)$ need not be semisimple and the conjugacy argument is not available. The trace equality does not need it. Fix a word $h = \sigma_{j_1} \cdots \sigma_{j_r}$ in the generators and consider the two functions of $\kappa \in \mathbb{C}$
+$$
+  F(\kappa) = \mathrm{Tr}\bigl(D \cdot \rho_{\mathrm{KZ},\kappa}(\sigma_{j_1}) \cdots \rho_{\mathrm{KZ},\kappa}(\sigma_{j_r})\bigr),
+  \qquad
+  G(\kappa) = \mathrm{Tr}\bigl(D \cdot \rho_{\mathrm{Jimbo},q}(\sigma_{j_1}) \cdots \rho_{\mathrm{Jimbo},q}(\sigma_{j_r})\bigr).
+$$
+Each generator image is a continuous function of $\kappa$, a finite product of continuous matrix-valued functions is continuous, and $X \mapsto \mathrm{Tr}(D X)$ is linear, so $F$ and $G$ are continuous on $\mathbb{C}$. They agree wherever $q$ is not a root of unity. The remaining couplings satisfy $e^{2\pi i k \kappa} = 1$ for some $k \geq 1$, so $\kappa \in \mathbb{Q}$: a countable set, whose complement is dense in $\mathbb{C}$. Two continuous functions that agree on a dense set agree everywhere, so $F = G$ on all of $\mathbb{C}$.
+
+At a fixed coupling the generators generate $H_n(q)$ as an algebra, so the words in them span it as a vector space. Both sides of the trace identity are linear in $h$, so it holds for every $h \in H_n(q)$. Taking $D = K^{\otimes n}$, which acts on $V_k$ by $q^{2k}$, and $h$ the image of a braid $\beta$, the Jones--Markov trace of $\beta$ equals the weighted trace of its Knizhnik--Zamolodchikov holonomy. The framing correction multiplies both sides by the same factor $q^{-n-2w(\beta)}$, which gives the mass of the class. The limit in the statement then follows from the convergence of $M_N(\ell)$ and continuity of the trace. $\square$
+
+The proof transports traces, not representations. At a root of unity the Knizhnik--Zamolodchikov and Jimbo representations may fail to be conjugate, and nothing here claims that they are. The mass identity reads only traces.

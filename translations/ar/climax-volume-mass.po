@@ -35,3 +35,13 @@ msgstr "طاقة مؤثر العقدة"
 msgctxt "title"
 msgid "Braiding Relations and the Spectral Filter"
 msgstr "علاقات الضفر والمرشِّح الطيفي"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Задачи: trefoil crossing energy and building-block $q$-momenta"
+msgstr "Задачи: طاقة التقاطع للعقدة الثلاثية والزخوم-$q$ للّبِنات الأساسية"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Notes et remarques: crossing weights and the three energy terms"
+msgstr "Notes et remarques: أوزان التقاطع وحدود الطاقة الثلاثة"
