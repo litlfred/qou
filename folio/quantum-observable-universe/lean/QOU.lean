@@ -1198,6 +1198,7 @@ import QOU.Core.LogFormUniqueness
 import QOU.Core.LogSinCut
 import QOU.Core.MagicNumbersBring
 import QOU.Core.MarginalRatioExtensivity
+import QOU.Core.MarkovConventionKernel
 import QOU.Core.MarkovTrace
 import QOU.Core.MassComparison
 import QOU.Core.MassComputationChainRoadmap
