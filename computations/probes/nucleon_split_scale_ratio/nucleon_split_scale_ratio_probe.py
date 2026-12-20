@@ -42,7 +42,8 @@ assert abs(alpha_inv - (t0_em + hab_norm * alpha * (mpf(1) - h**2 * alpha))) < m
 assert abs(alpha_inv - mpf("137.03599912695091242")) < mpf("1e-16")
 Q = mpf(1) / mpf(3)
 ratio = mpf(2) * L / (alpha * Q)  # |flavour / EM|, any energy map
-E0 = mpf("0.51099895069") / (q * (q - mpf(1)))
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+E0 = +_CODATA_M_E / (q * (q - mpf(1)))
 
 print("log q0               ", mp.nstr(L, 20))
 print("Form-B alpha_em^-1   ", mp.nstr(alpha_inv, 20))

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""N1 in the production capped assembly (PREREGISTRATION_CAPPED.md). Needs evaluator in /tmp/ev."""
+"""N1 in the production capped assembly (PREREGISTRATION_CAPPED.md). Recorded against the evaluator at 7462baabbb (PR 12115); see common.py."""
 from qou_substrate.witness import q0_stamped
 import statistics, json
 from common import *
@@ -33,4 +33,4 @@ for (Z,N),v in big.items():
     if Z!=N: byA.setdefault(Z+N,[]).append(v)
 out["band"]={c:fmt(max(abs(_median([x[c] for x in vs])) for A,vs in byA.items() if A>=7)) for c in "PUK"}
 print(json.dumps(out,indent=1,default=str))
-(HERE/"capped-share.witness.json").write_text(json.dumps(q0_stamped({"schema":"witness/v1","producer":"computations/probes/edge_share_triangle_count/capped_probe.py","audit_only":True,"free_parameters":0,"result":out},"proton"),indent=1,default=str)+"\n")
+(HERE/"capped-share.witness.json").write_text(json.dumps(q0_stamped({"schema":"witness/v1","scriptFile":"computations/probes/edge_share_triangle_count/capped_probe.py","audit_only":True,"free_parameters":0,"result":out},"proton"),indent=1,default=str)+"\n")

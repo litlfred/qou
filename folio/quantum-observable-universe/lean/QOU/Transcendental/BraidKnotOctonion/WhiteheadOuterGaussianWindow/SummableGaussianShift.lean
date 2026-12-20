@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma4Reduction
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma4Reduction.VdVWhiteheadLemma4OfGaussianModel
 import QOU.Transcendental.MathlibExt.GaussianThetaBound
 
 /-!
