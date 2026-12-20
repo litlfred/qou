@@ -1071,7 +1071,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 | [`computations/atom-electron-mass.witness.json`](computations/atom-electron-mass.witness.json) | `6510e13aa39e` | `allPassed: true` | §3.3a |
 | [`computations/probes/electroweak-bring-schwinger-bridge.witness.json`](computations/probes/electroweak-bring-schwinger-bridge.witness.json) | `1ab9cfcd512d` | `allPassed: true` | §2, §3.4a, §5.1 |
 | [`computations/mass-table-comprehensive.witness.json`](computations/mass-table-comprehensive.witness.json) | `ae8c7037ee34` | `allPassed: true` | §2, §3.1b–c, §3.2b, §3.4b, §3.5b, §4 |
-| [`computations/data/ame2020.json`](computations/data/ame2020.json) | `86ac27ae75a2` | Reference dataset (`3558` entries) | §2, §3.1b–c, §3.2a–b, §3.4b, §3.5b |
+| [`computations/data/ame2020.json`](computations/data/ame2020.json) | `61a6863a3f07` | Reference dataset (`3558` entries) | §2, §3.1b–c, §3.2a–b, §3.4b, §3.5b |
 | [`computations/probes/gap1b_4he_tetrahedral_k4_flux_ring/gap1b-4he-tetrahedral-k4-flux-ring.witness.json`](computations/probes/gap1b_4he_tetrahedral_k4_flux_ring/gap1b-4he-tetrahedral-k4-flux-ring.witness.json) | `180acee9e8c9` | `allPassed: true` | §2, §3.2a, §3.5b |
 | [`computations/probes/gap2b_mtau_s3_circulant_koide_test/gap2b-mtau-s3-circulant-koide-probe.witness.json`](computations/probes/gap2b_mtau_s3_circulant_koide_test/gap2b-mtau-s3-circulant-koide-probe.witness.json) | `ab0996ecb99d` | `allPassed: true` | §2, §3.1a |
 | [`computations/probes/gap3b_t29_composite_decay_threshold/gap3b-t29-composite-decay-threshold.witness.json`](computations/probes/gap3b_t29_composite_decay_threshold/gap3b-t29-composite-decay-threshold.witness.json) | `3dd1d4382857` | `allPassed: true` | §2, §3.5a |
