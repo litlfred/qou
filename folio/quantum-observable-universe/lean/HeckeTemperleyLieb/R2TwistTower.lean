@@ -67,8 +67,25 @@ theorem w_two (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
   rw [ocneanuWeight, zD,
     show (ofRowLens [2] (by decide : _)).cells = {(0, 0), (0, 1)} from by decide]
   norm_num [k0, k1]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^10*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹^2 - q^8*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2
+      + 2*q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹^2 - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹
+      + q^4*(q ^ 2 + 1)⁻¹^2 + 2*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹ + q^2*(q ^ 2 + 1)⁻¹^2
+      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2 - (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹ + (q ^ 2
+      + 1)⁻¹^2) * (mul_inv_cancel₀ h2) + ((q ^ 2 - 1)⁻¹*(q - 1)*(q
+      + 1)*(q^10*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹^2 - q^8*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2
+      + 2*q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹^2 - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹
+      + q^4*(q ^ 2 + 1)⁻¹^2 + 2*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹ + q^2*(q ^ 2 + 1)⁻¹^2
+      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2 - (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹ + (q ^ 2
+      + 1)⁻¹^2)) * (mul_inv_cancel₀ h4) + (-(q ^ 2 - 1)⁻¹^2*(q ^ 4 - 1)⁻¹^2*(q - 1)^4*(q
+      + 1)^4*(q^2 + 1)*(q^4*(q ^ 2 + 1)⁻¹ + q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹
+      + 1)) * (mul_inv_cancel₀ hp)
 
 theorem w_oneOne (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
     ocneanuWeight q (zD q) (ofRowLens [1, 1] (by decide)) = q ^ 2 / (q ^ 2 + 1) ^ 2 := by
@@ -79,8 +96,22 @@ theorem w_oneOne (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
   rw [ocneanuWeight, zD,
     show (ofRowLens [1, 1] (by decide : _)).cells = {(0, 0), (1, 0)} from by decide]
   norm_num [k0, k1]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^2*(q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2
+      + q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹^2 - 2*q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹ - q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2
+      + q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 2*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹
+      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2 - (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹ + (q ^ 2
+      + 1)⁻¹^2)) * (mul_inv_cancel₀ h2) + (q^2*(q ^ 2 - 1)⁻¹*(q - 1)*(q
+      + 1)*(q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2
+      + q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹^2 - 2*q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹ - q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2
+      + q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 2*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹
+      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2 - (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹ + (q ^ 2
+      + 1)⁻¹^2)) * (mul_inv_cancel₀ h4) + (-q^2*(q ^ 2 - 1)⁻¹^2*(q ^ 4 - 1)⁻¹^2*(q - 1)^4*(q
+      + 1)^4*(q^2 + 1)*((q ^ 2 + 1)⁻¹ + 1)) * (mul_inv_cancel₀ hp)
 
 theorem w_three (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
     ocneanuWeight q (zD q) (ofRowLens [3] (by decide)) = (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 := by
@@ -88,8 +119,21 @@ theorem w_three (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   rw [ocneanuWeight_rowLens_three _ _ hq2, markovWeight0, zD]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(q ^ 2 + 1)⁻¹*(q^12*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + 3*q^10*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^10*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + 5*q^8*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^8*(q ^ 2 + 1)⁻¹^3 + 2*q^8*(q ^ 2
+      + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 6*q^6*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^6*(q ^ 2
+      + 1)⁻¹^3 + 3*q^6*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^6*(q ^ 2 + 1)⁻¹^2 + q^6*(q ^ 2
+      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + 5*q^4*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^4*(q ^ 2
+      + 1)⁻¹^3 + 3*q^4*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 + 1)⁻¹^2 + 2*q^4*(q ^ 2
+      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 + 1)⁻¹ + 3*q^2*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - 2*q^2*(q ^ 2 + 1)⁻¹^3 + 2*q^2*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^2*(q ^ 2
+      + 1)⁻¹^2 + q^2*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - (q ^ 2 + 1)⁻¹^3 + (q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹^2 + (q ^ 2
+      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹ + (q ^ 4 + q ^ 2
+      + 1)⁻¹)) * (mul_inv_cancel₀ hp) + ((q ^ 2 + 1)⁻¹^5*(q^2 + 1)^3*(q^4
+      + 1)) * (mul_inv_cancel₀ hp')
 
 theorem w_twoOne (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
     ocneanuWeight q (zD q) (ofRowLens [2, 1] (by decide)) = q ^ 2 / (q ^ 2 + 1) ^ 2 := by
@@ -97,8 +141,14 @@ theorem w_twoOne (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   rw [ocneanuWeight_rowLens_twoOne _ _ hq2, markovWeight2, zD]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^2*(q^6*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^4*(q ^ 2
+      + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^4*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^4*(q ^ 2
+      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^2*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^2*(q ^ 2
+      + 1)⁻¹^3 + q^2*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - (q ^ 2 + 1)⁻¹^3 + (q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹^2 + (q ^ 2
+      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + (q ^ 4 + q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ hp) + (q^2*(q ^ 2
+      + 1)⁻¹^4*(q^2 + 1)^2) * (mul_inv_cancel₀ hp')
 
 theorem w_oneCubed (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
     ocneanuWeight q (zD q) (ofRowLens [1, 1, 1] (by decide)) = 0 := by
@@ -106,8 +156,9 @@ theorem w_oneCubed (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   rw [ocneanuWeight_rowLens_oneCubed _ _ hq2, markovWeight1, zD]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^6*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^2*(q ^ 2
+      + 1)⁻¹ - 1)) * (mul_inv_cancel₀ hp)
 
 theorem kappa1_eq (q : ℝ) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
     kappa1 q = (q ^ 2 - 1) * (q ^ 8 + q ^ 6 + q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 := by
@@ -115,8 +166,8 @@ theorem kappa1_eq (q : ℝ) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
   rw [kappa1, twist3, twist2, w_two q hq2, w_oneOne q hq2, w_three q hq2, w_twoOne q hq2,
     w_oneCubed q hq2]
   simp only [zpow_neg, zpow_ofNat]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(q ^ 2 + 1)⁻¹^2*(q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
 
 theorem kappa1_ne_zero (q : ℝ) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) : kappa1 q ≠ 0 := by
   rw [kappa1_eq q hq hq2]

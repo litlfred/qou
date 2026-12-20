@@ -10,6 +10,7 @@ export default remark({
     "prop:collision-no-metastability",
     "def:confined-particle",
     "alg:collision-height-sdp-certificate",
+    "prop:live-blocks-audible",
   ],
   computation: {
     engine: "python+mpmath",

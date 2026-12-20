@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-causal-chirality-sheaf",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:causal-chirality-sheaf",
+  "kind": "proposition",
+  "title": "Chirality roots form a sheaf on the causal prefix site",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-component-chirality-gluing"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-causal-chirality-sheaf"
+  ],
+  "tags": [
+    "chirality",
+    "causal-filtration",
+    "sheaf",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf.roots_isJoinSheaf",
+  "text": "causal-chirality-sheaf.md",
+  "provenance": "authored"
+}

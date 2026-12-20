@@ -23,7 +23,7 @@ a theorem: the combination vanishes for
 , so two arbitrarily different breaking patterns
 give the same answer.
 
-## Why it vanishes
+**Why it vanishes**
 
 Two standard premises, and both are needed.  First, isospin is exact in the
 strong sector, so the strong mass depends only on the isospin multiplet ---
@@ -47,7 +47,7 @@ $\Xi^-$.  Switching the electromagnetic shifts off makes each splitting vanish
 separately, so the relation is empty
 without electromagnetism rather than being a statement about the strong sector.
 
-## One difference from the other two null results
+**One difference from the other two null results**
 
 Gell-Mann--Okubo and [the decuplet equal-spacing
 rule](#rem:decuplet-equal-spacing) each follow from a single premise.
@@ -63,7 +63,7 @@ distinguish among the mechanisms satisfying both, and the framework has offered
 no reason to doubt either premise.  **Reproducing Coleman--Glashow would
 therefore be no evidence for this framework, or for any other.**
 
-## What remains testable
+**What remains testable**
 
 On the microscopic connected Borromean $V^3$ pairwise charge trace at
 strand charges $u = +\tfrac{2}{3}$ and $d = s = -\tfrac{1}{3}$, all three

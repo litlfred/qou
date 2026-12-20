@@ -8,6 +8,7 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import QOU.Nuclear.C1DeterminantRelation
 import QOU.Nuclear.C1RamifiedLeadingBlocks
 import QOU.Transcendental.MathlibExt.QGevreyOrder
+import QOU.Transcendental.MathlibExt.QGevreyOrder.CauchyMulOrderNoCancellationInsufficient
 import QOU.Core.C1ConnectionAlgebraicIdentities
 
 set_option autoImplicit false

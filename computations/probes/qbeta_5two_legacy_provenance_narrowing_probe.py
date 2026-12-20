@@ -35,13 +35,23 @@ V₃ = −2·Re(V₁) − 3π²/2); this is cold forensics → recommend `wontfi
 
 Self-contained (mpmath only). No fit; no production wiring.
 """
-import mpmath as mp
 import itertools
+import json
+import sys
+from pathlib import Path
 
-mp.mp.dps = max(50, mp.mp.dps)
+import mpmath as mp
+
+_HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(_HERE.parent))
+import _path_bridge as _bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(85)
 I = mp.mpc(0, 1)
-L1 = mp.mpf("1.3790860299")
-L3 = mp.mpf("-2.7580990292")
+_PROV_WIT = json.loads((_HERE / "qbeta-5two-saddle-sum-rule-and-provenance.witness.json").read_text(encoding="utf-8"))
+L1 = mp.mpf(str(_PROV_WIT["data"]["provenance"]["legacy_im_V1"]))
+L3 = mp.mpf(str(_PROV_WIT["data"]["provenance"]["legacy_V3"]))
 
 
 def _sV(y, branch, pi):
@@ -54,16 +64,16 @@ def _ext(y, branch, pi=None):
 
 
 def _roots(dps=40):
-    mp.mp.dps = dps
-    rts = mp.polyroots([1, -2, 3, -1], maxsteps=400, extraprec=400)
-    y3 = next(r for r in rts if abs(mp.im(r)) < mp.mpf(10) ** (-dps // 3))
-    y1 = next(r for r in rts if mp.im(r) > 0)
-    return y1, y3
+    with mp.workdps(dps):
+        rts = mp.polyroots([1, -2, 3, -1], maxsteps=400, extraprec=400)
+        y3 = next(r for r in rts if abs(mp.im(r)) < mp.mpf(10) ** (-dps // 3))
+        y1 = next(r for r in rts if mp.im(r) > 0)
+        return y1, y3
 
 
 def main() -> int:
-    mp.mp.dps = 40
-    y1, y3 = _roots()
+    set_compute_dps(85)
+    y1, y3 = _roots(85)
     s1t, s3t = _ext(y1, -1), _ext(y3, +1)
     print("qou-hfei — provenance narrowing of the legacy 5₂ V literals\n")
     print(f"  TRUE   σ₁ = {mp.nstr(s1t, 15)}   σ₃ = {mp.nstr(s3t, 15)}")
@@ -117,13 +127,14 @@ def main() -> int:
 
     # H5 low working precision
     def _lp(dps):
-        y1d, y3d = _roots(dps)
-        s1 = mp.mpf(str(_ext(y1d, -1)))
-        s3 = mp.mpf(str(_ext(y3d, +1)))
-        mp.mp.dps = 40
+        with mp.workdps(dps):
+            y1d, y3d = _roots(dps)
+            s1_str = str(_ext(y1d, -1))
+            s3_str = str(_ext(y3d, +1))
+        s1 = mp.mpf(s1_str)
+        s3 = mp.mpf(s3_str)
         return max(abs(s1 - L1), abs(s3 - L3))
     refuted["H5_low_precision_min_maxerr"] = mp.nstr(min(_lp(d) for d in (6, 7, 8, 9, 10)), 4)
-    mp.mp.dps = 40
 
     print("  Refuted error sources (min |error| vs legacy, over the swept parameter):")
     for k, v in refuted.items():

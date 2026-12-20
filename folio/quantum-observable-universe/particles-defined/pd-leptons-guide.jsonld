@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-pd-leptons-guide",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:pd-leptons-guide",
+  "kind": "prose",
+  "title": "Leptons in plain words",
+  "text": "pd-leptons-guide.md",
+  "provenance": "authored"
+}

@@ -1,5 +1,5 @@
 {
- "producer": "computations/probes/qcd_octonion_colour_strand/octonion_norm_tl_probe.py",
+ "scriptFile": "computations/probes/qcd_octonion_colour_strand/octonion_norm_tl_probe.py",
  "prereg": "computations/probes/qcd_octonion_colour_strand/PREREG.md (S1 follow-up)",
  "arithmetic": "exact rationals (fractions.Fraction, sympy Rational); no floats",
  "q0Anchor": "independent",

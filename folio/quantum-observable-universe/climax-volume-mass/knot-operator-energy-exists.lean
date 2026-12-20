@@ -70,4 +70,65 @@ theorem KnotOperatorEnergy.exists {R : Type u} [CommRing R]
     Nonempty (KnotOperatorEnergy dualValue partition q) :=
   ⟨KnotOperatorEnergy.ofDualValue dualValue partition q⟩
 
+/-! ## The shadow price and its energy, from the generic locus
+
+The theorems below carry the content of `prop:knot-operator-energy-exists`
+ring-first, with no fraction.  `F` stands for `[k]_q!`, `P` for the product
+`∏_{b ∈ λ} [h(b)]_q` of quantum hook lengths and `t` for the unit `q^{c_λ}`;
+`d` is the quantum dimension `d_λ(q)` and `w` the Wedderburn weight `w_λ(q)`.
+The quantum hook-length formula is the relation `d · P = t · F`, and the
+definition of the weight is `F · w = d²`.  The generic locus is `F` a unit
+(over a field: `[k]_q! ≠ 0`).
+
+* `d` is then a unit: `d · P` equals the unit `t · F`.
+* The shadow price `u = w/d − 1/F` is, with denominators cleared, the unique
+  `u` with `F · u = d − 1`; any such `u` satisfies `F · d · u = F · w − d`,
+  which is `u = w/d − 1/F` multiplied through by the unit `F · d`.
+* The energy `|u|` for an absolute value `abv` is then one element of the
+  image of `abv`. -/
+
+/-- **Existence of the shadow price** (`prop:knot-operator-energy-exists`, ring
+    part).  In the generic locus (`F = [k]_q!` a unit), with the quantum
+    hook-length relation `d · P = t · F` (`t = q^{c_λ}` a unit) and the weight
+    relation `F · w = d²`: the quantum dimension `d` is a unit, there is exactly
+    one `u` with `F · u = d − 1`, and that `u` is the shadow price
+    `w/d − 1/F` in cleared form `F · d · u = F · w − d`. -/
+-- Ref: [leitner2026] climax-volume-mass/knot-operator-energy-exists
+theorem knotShadowPrice_exists {R : Type u} [CommRing R]
+    (F P t d w : R) (hF : IsUnit F) (ht : IsUnit t)
+    (hhook : d * P = t * F) (hw : F * w = d ^ 2) :
+    IsUnit d ∧ (∃! u : R, F * u = d - 1) ∧
+      ∀ u : R, F * u = d - 1 → F * d * u = F * w - d := by
+  refine ⟨?_, ?_, ?_⟩
+  · have h : IsUnit (d * P) := hhook ▸ ht.mul hF
+    exact isUnit_of_mul_isUnit_left h
+  · obtain ⟨G, rfl⟩ := hF
+    refine ⟨↑G⁻¹ * (d - 1), ?_, ?_⟩
+    · show (G : R) * (↑G⁻¹ * (d - 1)) = d - 1
+      rw [← mul_assoc, Units.mul_inv, one_mul]
+    · intro v hv
+      calc v = ↑G⁻¹ * ((G : R) * v) := by rw [← mul_assoc, Units.inv_mul, one_mul]
+        _ = ↑G⁻¹ * (d - 1) := by rw [hv]
+  · intro u hu
+    calc F * d * u = d * (F * u) := by ring
+      _ = d * (d - 1) := by rw [hu]
+      _ = d ^ 2 - d := by ring
+      _ = F * w - d := by rw [hw]
+
+/-- **Existence of the knot operator energy** (`prop:knot-operator-energy-exists`).
+    For an absolute value `abv : R → S`, in the generic locus and under the
+    hook-length relation, there is exactly one energy value `E ∈ abv(R)` of the
+    form `E = abv u` with `F · u = d − 1`: the energy `|u_λ(q)|` exists in the
+    absolute-value image and is determined by `F` and `d`. -/
+-- Ref: [leitner2026] climax-volume-mass/knot-operator-energy-exists
+theorem knotOperatorEnergy_exists {R S : Type*} [CommRing R] [Semiring S] [PartialOrder S]
+    (abv : AbsoluteValue R S)
+    (F P t d w : R) (hF : IsUnit F) (ht : IsUnit t)
+    (hhook : d * P = t * F) (hw : F * w = d ^ 2) :
+    ∃! E : S, E ∈ Set.range abv ∧ ∃ u : R, F * u = d - 1 ∧ E = abv u := by
+  obtain ⟨-, ⟨u, hu, huniq⟩, -⟩ := knotShadowPrice_exists F P t d w hF ht hhook hw
+  refine ⟨abv u, ⟨⟨u, rfl⟩, u, hu, rfl⟩, ?_⟩
+  rintro E ⟨-, v, hv, rfl⟩
+  rw [huniq v hv]
+
 end QOU.BraidKnot

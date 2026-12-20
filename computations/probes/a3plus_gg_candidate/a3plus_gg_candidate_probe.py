@@ -24,6 +24,13 @@ Usage:
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import shutil
 import subprocess
@@ -101,9 +108,8 @@ def main() -> int:
             for f in ASM_INPUTS:
                 shutil.copy(COMP / f, tdp / f)
             for name, slug, Z, N in ATOMS:
-                (tdp / f"atom-chi-rust-{slug}.witness.json").write_text(json.dumps(
-                    {"data": {"free": {"by_partition": chi[name]["free"]},
-                              "atom": {"by_partition": chi[name][arm]}}}))
+                atomic_write_json(tdp / f"atom-chi-rust-{slug}.witness.json", {"data": {"free": {"by_partition": chi[name]["free"]},
+                              "atom": {"by_partition": chi[name][arm]}}}, indent=2, ensure_ascii=True)
             env_path = f"{COMP}:{COMP / 'substrate'}"
             for p in PRODUCERS:
                 r = subprocess.run([sys.executable, str(tdp / p)], cwd=COMP,

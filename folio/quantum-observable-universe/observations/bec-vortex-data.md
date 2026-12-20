@@ -10,7 +10,7 @@ Above a critical rotation frequency $\Omega_c$, BECs nucleate regular lattices o
 Bretin et al. \cite{bretin2003} observed quadrupole oscillations of a single vortex in a ${}^{87}\mathrm{Rb}$ condensate, identified as the lowest Kelvin mode ($k = 1$). The measured frequency $\omega_1^{\text{exp}} = 2\pi \times (6.2 \pm 0.1)$ Hz matches the Kelvin dispersion relation. The $q$-deformed prediction replaces $k^2$ with $[k]_q^2 = [1]_q^2 = 1 + O((q-1)^2)$. This is indistinguishable from the classical value at laboratory $q$.
 
 **4. Vortex clustering and turbulence.**
-Gauthier et al. \cite{gauthier2019} observed giant vortex clusters in 2D ${}^{87}\mathrm{Rb}$ condensates, where same-sign vortices aggregate into macroscopic circulation structures. The cluster circulation is quantised in multiples of the single-vortex quantum. This directly demonstrates the additive structure $j_{\text{cluster}} = j_1 + j_2 + \cdots$. In the $q$-deformed framework, cluster formation corresponds to the tensor product of $\mathrm{SU}_q(2)$ representations. The total spin $j_{\text{total}}$ follows the Clebsch--Gordan decomposition of $\mathrm{SU}_q(2)$.
+Gauthier et al. \cite{gauthier2019} observed giant clusters of same-sign vortices in a two-dimensional superfluid. Each vortex in a cluster carries one circulation quantum, so a cluster's net circulation is the sum of the quanta of its members; this is the setting of the additive structure $j_{\text{cluster}} = j_1 + j_2 + \cdots$. In the $q$-deformed framework, cluster formation corresponds to the tensor product of $\mathrm{SU}_q(2)$ representations. The total spin $j_{\text{total}}$ follows the Clebsch--Gordan decomposition of $\mathrm{SU}_q(2)$.
 
 **Summary of observed results.**
 
@@ -19,4 +19,4 @@ Gauthier et al. \cite{gauthier2019} observed giant vortex clusters in 2D ${}^{87
 | Circulation quantum | $\Gamma_n = nh/m$, integer $n$ only | $[j]_q[j+1]_q \to j(j+1)$ |
 | Vortex lattice count | Feynman rule $N_v$ | $N_v^{(q)} \to N_v$ |
 | Kelvin $k=1$ frequency | $2\pi \times 6.2$ Hz | $[1]_q^2 \to 1$ |
-| Cluster circulation | integer multiples of $h/m$ | $\mathrm{SU}_q(2) \to \mathrm{SU}(2)$ Clebsch--Gordan |
+| Vortex clusters | giant clusters of same-sign vortices | $\mathrm{SU}_q(2) \to \mathrm{SU}(2)$ Clebsch--Gordan |

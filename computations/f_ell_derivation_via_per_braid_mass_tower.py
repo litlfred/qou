@@ -9,7 +9,7 @@ WITHOUT the SUPERSEDED `ρ_q = 1/ℏ_q²` dimensional factor.
 
 If YES: F_ℓ IS the per-braid mass tower (no separate ξ_ℓ needed);
 the SUPERSEDED ρ_q is an artifact of the Skein-formula
-specialisation, and conj:lepton-mass-tower-canonical is settled
+specialisation, and ident:lepton-mass-tower-canonical is settled
 constructively.
 
 If NO: per-braid mass tower alone is insufficient for lepton
@@ -55,20 +55,27 @@ from _li_2_q_util import li_2_q as _li_2_q_cert  # noqa: E402 — certified Li_2
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _path_bridge  # noqa: F401, E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from codata_2022_source import M_MU_OVER_M_E  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+
+set_compute_dps(85)
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    set_compute_dps(85)
 
     # Substrate at q_0 (canonical 50-dps pinning, same as q_pinning_50_digit)
     # Vol(4_1) EXACT = 2*Cl_2(pi/3); the literal printed 53 digits, correct to 19 (qou-ckbv)
     Vol_4_1 = 2 * mp.clsin(2, mp.pi / 3)
     cal2_target = M_MU_OVER_M_E
     cal_tau_e   = mp.mpf("3477.23")
-    hbar_q_sq = Vol_4_1 / cal2_target
-    hbar_q = mp.sqrt(hbar_q_sq)
-    q0 = mp.mpf(1) / (mp.mpf(1) - hbar_q)
+    # q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+    # QOU_Q0_ANCHOR=muon still selects the muon pin. It was solved inline from
+    # m_mu/m_e = Vol(4_1)/hbar_q^2, the CAL-2 muon layer (bean qou-1c4y).
+    q0 = q_at(mp.mp.dps)
+    hbar_q = 1 - 1 / q0
+    hbar_q_sq = hbar_q ** 2
 
     h = q0 - 1 / q0
     # convention D (owner ruling 2026-08-15, reaffirmed 2026-08-23):
@@ -209,7 +216,7 @@ def main() -> int:
             "m_muon_dimensionless": str(m_muon_A),
             "ratio_m_mu_over_m_e": str(ratio_A),
             "codata_ratio": str(cal2_target),
-            "relative_error_percent": float((ratio_A - cal2_target) / cal2_target * 100),
+            "relative_error_percent": fmt((ratio_A - cal2_target) / cal2_target * 100),
             "caveat": (
                 "V̂_0=0.989, V̂_1=0.971 are PROTON-specific values from "
                 "mass-endomorphism-tower.md line 362-363. Using them for muon is "
@@ -229,11 +236,18 @@ def main() -> int:
     import sys as _sys  # noqa: E402
     _sys.path.insert(0, str(here / "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    out = WitnessBuilder.wrap_legacy(
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json  # noqa: E402
+    _wb = WitnessBuilder.wrap_legacy(
         "f-ell-derivation-via-per-braid-mass-tower", witness,
         script_path=__file__, engine="mpmath", start_time=_T0,
         output_dir=str(here),
-    ).save()
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    out = atomic_write_json(_out_path, _payload)
     print(f"Witness: {out}")
     return 0
 

@@ -1,4 +1,6 @@
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
+import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.PairwiseDistinct
+import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.ImpliesBorelZagier
 import QOU.Transcendental.MassTheory.CatalanClausenBridge
 import QOU.Transcendental.BraidKnotOctonion.Clausen
 import Mathlib.Data.Real.Basic

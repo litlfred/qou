@@ -1,6 +1,6 @@
 {
  "schema": "witness/v1",
- "producer": "computations/probes/deuteron_descent_split/deuteron_descent_split_probe.py",
+ "scriptFile": "computations/probes/deuteron_descent_split/deuteron_descent_split_probe.py",
  "computation": "deuteron-descent-split",
  "audit_only": true,
  "free_parameters": 0,
@@ -8,7 +8,7 @@
  "q0Anchor": "proton",
  "convention": "D",
  "result": {
-  "wenzl_QR_minus_Q2": "4.08852688302618e-32",
+  "wenzl_QR_minus_Q2": "0.0",
   "nucleons": {
    "tr_p": "0.629328402202922",
    "tr_n": "0.475133517155682",

@@ -127,7 +127,6 @@ theorem offColumn_sum (μ : YoungDiagram) (s : Fin (Specht.nOf μ))
         j.val < s.val ∧ Equiv.swap j s ∉ Specht.colStab (colSuperstandard μ)),
           Specht.polytabloid (k := k) ((Equiv.swap j s) • (colSuperstandard μ))
       = ((colSuperstandard μ s : ℕ × ℕ).2) • Specht.polytabloid (k := k) (colSuperstandard μ) := by
-  classical
   rw [offColumn_filter_eq]
   rw [Finset.sum_biUnion (by
     intro a _ b _ hab
@@ -201,7 +200,6 @@ theorem colGarnir_annihilation (μ : YoungDiagram) (s : Fin (Specht.nOf μ)) (c 
         (Equiv.Perm.sign σ : ℤ) •
           Specht.Mtab.rep (k := k) μ σ (Specht.polytabloid (k := k) (colSuperstandard μ))
       = 0 := by
-  classical
   refine SpechtStandardBasis.sum_sign_rep_polytabloid_eq_zero_of_family
     (k := k) (colSuperstandard μ) _ (fun ρ => ?_)
   -- The column pattern is `colStab`-invariant, so `s` keeps its column in `ρ • T₀`.

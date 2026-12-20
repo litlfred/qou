@@ -31,7 +31,7 @@
     "volume-conjecture",
     "lepton-channel-rotation"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.figureEightOp_eigenvalue_unit_modulus",
+  "leanRef": "qou:QOU.BraidsAndKnots.figure_eight_reeb_rotation",
   "text": "figure-eight-reeb-rotation.md",
   "leanSource": "figure-eight-reeb-rotation.lean",
   "provenance": "authored"

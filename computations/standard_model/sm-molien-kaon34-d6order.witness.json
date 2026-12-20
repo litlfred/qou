@@ -1,0 +1,155 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T15:38:38.198036+00:00",
+  "commitSha": "55ec30639dbfff8736bdc33ba1ba9f539886c35d",
+  "assertions": [
+    {
+      "name": "esvm_1gen_molien_weyl_hilbert_d5_eq_2_and_d6_eq_84",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "MolienWeylSeriesKaonChannelAndDim6QOrder.sm1Gen_molien_weyl_hilbert_d5_eq_two & sm1Gen_molien_weyl_hilbert_d6_warsaw_84"
+    },
+    {
+      "name": "mk34_gell_mann_okubo_and_octet_ratio_equivalence_at_q0",
+      "computed": "8.988818601009020788139230874608659014236844810484831967367338471411935891214079327014e-95",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "MolienWeylSeriesKaonChannelAndDim6QOrder.mk34_gmor_octet_gmo_equivalence"
+    },
+    {
+      "name": "mk34_self_normalised_powers_distinct_from_p34",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "MolienWeylSeriesKaonChannelAndDim6QOrder.mk34_no_self_normalised_power_ratio_eq_p34"
+    },
+    {
+      "name": "vh3_q_minus_one_factorization_identities_at_q0",
+      "computed": "2.340838177346099163577924706929338284957511669397091658168577726930191638336999824743e-97",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "MolienWeylSeriesKaonChannelAndDim6QOrder.dim6_sweedler_and_pressure_q_minus_one_filtration"
+    },
+    {
+      "name": "vh3_strict_q_order_hierarchy_and_warsaw_84_partition",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "MolienWeylSeriesKaonChannelAndDim6QOrder.dim6_sweedler_and_pressure_q_minus_one_filtration & warsaw_84_to_qou_catalog_mapping_and_baryon_superselection"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 49,
+  "computation": "sm-molien-kaon34-d6order",
+  "scriptFile": "sm_molien_kaon34_d6order_probe.py",
+  "scriptHash": "e0c2cd3d00ab",
+  "scriptCommitSha": "55ec30639dbfff8736bdc33ba1ba9f539886c35d",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/sm_molien_kaon34_d6order_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/sm_molien_kaon34_d6order_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification of Wave-6 Standard Model and Eightfold Way Stage-T2 reductions (MolienWeylSeriesKaonChannelAndDim6QOrder.lean) evaluated at our local ambient patch benchmark q_0 (while q(x) > 1 varies locally): (1) qou-esvm (L1) 1-generation SU(3) x SU(2) x U(1) x SL(2, C)_Lorentz Molien-Weyl Hilbert series up to d <= 6 proving d = 5 -> 2 and d = 6 -> 84 = 76 (Delta B = 0) + 8 (|Delta B| = 1) across all 9 Warsaw families; (2) qou-mk34 strange (3, 4) meson Gell-Mann-Okubo and GMOR equivalence m_s / m_hat = 2 [3]_q [4]_q - 1 and self-normalised single-meson power obstruction; (3) qou-6vh3 exact (q - 1)-order filtration of dimension-6 and higher operators across m_q in {1, 2, 4, 14, infinity} against the 36-row QOU catalog.",
+  "auditOnly": "docs/audits/2026-12-16-sm-molien-kaon34-d6order-drain.md",
+  "parameters": {
+    "work_dps": 95,
+    "output_dps": 85,
+    "local_patch_benchmark_q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "data": {
+    "esvm_sm_1gen_molien_weyl_hilbert_series": {
+      "selected": "none",
+      "eom_ibp_reduced_counts_by_mass_dimension": {
+        "d_1": 0,
+        "d_2": 1,
+        "d_3": 0,
+        "d_4_eom_reduced": 9,
+        "d_5_weinberg": 2,
+        "d_6_warsaw_real_dof": 84
+      },
+      "d6_warsaw_9_family_breakdown": {
+        "H0_X0_psi4_D0_abs3B_0": 30,
+        "H0_X0_psi4_D0_abs3B_3": 8,
+        "H0_X3_psi0_D0_abs3B_0": 4,
+        "H1_X1_psi2_D0_abs3B_0": 16,
+        "H2_X0_psi2_D1_abs3B_0": 9,
+        "H2_X2_psi0_D0_abs3B_0": 8,
+        "H3_X0_psi2_D0_abs3B_0": 6,
+        "H4_X0_psi0_D2_abs3B_0": 2,
+        "H6_X0_psi0_D0_abs3B_0": 1
+      },
+      "d6_delta_B_eq_0_real_dof": 76,
+      "d6_abs_delta_B_eq_1_real_dof": 8,
+      "scope_conclusion": "Computes from first-principles SU(3) x SU(2) x U(1) x SL(2, C)_Lorentz Weyl integration with Adams plethystic symmetries, free EOM, and total-derivative IBP subtraction the 1-generation SMEFT Hilbert series up to d <= 6, proving d = 5 -> 2 ((LH)^2 + h.c.) and d = 6 -> 84 = 76 (Delta B = 0) + 8 (|Delta B| = 1) matching Henning-Lu-Melia-Murayama (arXiv:1512.03433)."
+    },
+    "mk34_strange_34_gmor_octet_equivalence_and_self_norm_obstruction": {
+      "selected": "none",
+      "q3_at_local_benchmark_q0": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "q4_at_local_benchmark_q0": "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764179",
+      "p34_eq_q3_mul_q4_at_local_benchmark_q0": "12.50866587009051554637631594583811577986947207947874535470915163561924674137570094757",
+      "gmor_implied_ms_over_mhat_2_p34_minus_1_at_q0": "24.01733174018103109275263189167623155973894415895749070941830327123849348275140189514",
+      "gmor_implied_ms_over_mhat_classical_q_eq_1": "23.00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "gmo_implied_m_eta8_sq_over_m_pi_sq_at_q0": "16.34488782678735406183508792778415437315929610597166047294553551415899565516760126343",
+      "self_normalised_power_ratios_at_q0": {
+        "selected": "none",
+        "r_eq_1_q4_div_q3": "1.350223093045949352715974084090101560157297571180263916884425725548564791494786468604",
+        "r_eq_2_q4_div_q3_sq": "1.823102400994570403293132299670975033417510027856300715767084797722754617587160003001"
+      },
+      "comparison_boundary_only": {
+        "pdg2024_mK_sq_over_mPi_sq": "12.51120685113764675494353357581313801243125398088030629780286319396287168539306435436",
+        "flag2024_ms_over_mud_2GeV": "27.42000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "scope_conclusion": "Proves over [CommRing R] that on the pseudoscalar octet 8 (satisfying 4 M_K^2 = 3 M_{eta_8}^2 + M_pi^2 identically), M_K^2 / M_pi^2 = [3]_q [4]_q is algebraically equivalent to the octet breaking ratio a(P_34 - 1) = 2 c(1 - 4 P_34) and under GMOR to m_s / m_hat = 2 [3]_q [4]_q - 1 (24.01733 at local benchmark q_0 vs 23 at q = 1), while no self-normalised power ratio ([h_K]_q / [h_pi]_q)^r (for any r in N) equals [3]_q [4]_q. Honest scope (a): N40 remains labelled Selected until m_s / m_hat or the unnormalised cross-meson normalization is independently derived."
+    },
+    "vh3_dim6_q_minus_one_order_filtration_and_warsaw_mapping": {
+      "selected": "none",
+      "epsilon_q0_minus_1": "0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+      "sweedler_u0_q0_sq_minus_1": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "q_order_1_row35_habiro_1_minus_qinv": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "q_order_2_row33_34_bulk_pressure": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "q_order_2_symanzik_hypercubic_a_over_xi_sq_div_12": "0.0009072488263996826700228146800348744975572352113456050962425320797381884419484378722644",
+      "q_order_4_row28_29_heavy_H2_matching_u4": "0.002899643880665579286983565434573024314727317563061870825908747829541728714478181727938",
+      "q_order_14_row30_31_patisalam_seesaw_u14": "0.000000001312823438415558794352564197620870782925179865811118880264247546188782009478926188092",
+      "comparison_scale_benchmarks_from_mZ_GeV": {
+        "M_H2_k2_GeV": "1693.415200646603063111500065710713186499040405303421411280842175814663982285496942939",
+        "M_4C_k7_GeV": "2516706.811955273474400747222087000477639045726221237021651292380856254422403338001375",
+        "M_R_k14_GeV": "69459149899.13185828661503061298951317402009096062541125981342242086487960209929895655"
+      },
+      "warsaw_84_to_qou_catalog_summary": {
+        "direct_uv_chiral_threshold_row31_patisalam_lq": 2,
+        "heavy_H2_row28_29_tree_and_loop_lorentz_deltaB0": 70,
+        "pure_gauge_X3_loop_only_cp_even_2_cp_odd_tree_zero_2": 4,
+        "baryon_violating_abs_deltaB_1_forbidden_exact_zero": 8,
+        "non_warsaw_hypercubic_B4_symanzik_row34_order_2": "outside Lorentz-invariant Warsaw basis"
+      },
+      "scope_conclusion": "Establishes the strict (q - 1)-order filtration 0 < u^{14} < u^4 < (q - 1)^2 / q < 1 - q^{-1} across QOU's d >= 5 and d >= 6 sectors at local patch benchmark q_0, recording three sharp structural mismatches against generic unconstrained SMEFT: (i) 0 of 8 |Delta B| = 1 d = 6 operators exist (m_q = infinity, Delta(3B) = 0); (ii) m_q = 2 lattice Symanzik d = 6 operators are B_4-hypercubic (Row 34) rather than Lorentz-invariant Warsaw operators; (iii) Lorentz-invariant Delta B = 0 d = 6 operators enter only at heavy-threshold orders m_q = 4 (Row 28/29 H_2) and m_q = 14 (Row 31 Pati-Salam)."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

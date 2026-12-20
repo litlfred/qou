@@ -14,7 +14,7 @@ where $H_{\mathrm{XXZ}} = \sum_i \bigl(\sigma^x_i \sigma^x_{i+1} + \sigma^y_i \s
 
 The identification is not an additional hypothesis. It follows from the two scalar identities recorded in the proposition, which are exactly the entries of the two-site operator in the singlet channel; the remaining entries are identically zero on both sides.
 
-## Consequences
+**Consequences**
 
 Three follow without further input.
 
@@ -24,7 +24,7 @@ Three follow without further input.
 
 **Bound states in one dimension need not be pairwise.** In the exactly soluble attractive case, an $n$-particle string binds as $n(n^2-1)$ rather than as the $\binom{n}{2}$ of a pairwise sum, an enhancement of $(n+1)/3$ over pairwise additivity. This is the shape of object the many-body binding term elsewhere in the framework is missing, and it is available here in closed form.
 
-## Scope
+**Scope**
 
 The matrix identity above is verified numerically at both documented aether anchors, to the precision of the computation, and is not proved; what is proved are the scalar identities on which it rests, not the assembly.
 

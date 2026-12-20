@@ -1,35 +1,49 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-15T20:05:26.838808+00:00",
-  "commitSha": "f361e9ab436eebde3d6665bb1ac3166dbeed0307",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-20T12:20:47.112230+00:00",
+  "commitSha": "8febf18dd152d0dfff3ecde325a5113d8ccf962e",
   "assertions": [
     {
-      "name": "T2_independent_rep_reproduces_witness",
-      "computed": "1",
-      "expected": "1",
+      "name": "T2_independent_rep_hecke_relations_at_q0",
+      "computed": "9.75752e-41",
+      "expected": "0",
       "passed": true,
-      "source": "gg-four-strand.witness.json"
+      "tolerance": "1e-30",
+      "source": "check_relations (max matrix 1-norm of the relation residuals)"
+    },
+    {
+      "name": "T2_independent_rep_reproduces_witness",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "source": "gg-four-strand.witness.json (count of words whose pass flag or min character disagrees)"
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "gg-four-strand-pure-threshold",
   "scriptFile": "gg_four_strand_pure_threshold_probe.py",
-  "scriptHash": "1491701a9f32",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "701c91c60b5a",
+  "scriptCommitSha": "380f1ed938eaf680febda6988b10e72d831d36ba",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 40,
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -94,5 +108,6 @@
       "first_failing_char": "(2, (1, 1))",
       "minimiser": "B0.B0.V0.V0.B0.B0.B1.V1.B1.V0.V0.B0"
     }
-  }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

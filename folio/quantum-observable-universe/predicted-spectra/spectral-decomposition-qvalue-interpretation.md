@@ -1,12 +1,12 @@
 The torus knots embeddable on $\Sigma_4$ form a **complete, self-dual basis** for the regular representation of the Iwahori--Hecke algebra $H_n(q)$. The $Q$-value of :refterm[beta decay]{#beta-decay-skein} is the spectral decomposition of the decay operator in this basis. The decomposition is **exact and finite**. It terminates at degree $2$ because the embeddability bound on $\Sigma_4$ kills all higher jets.
 
-### The six embeddable torus knots on $\Sigma_4$
+**The six embeddable torus knots on $\Sigma_4$**
 
 See [Table 1](#tbl:spectral-decomposition-qvalue-table1-data).
 
 Degree-$1$ knots are already encoded in $\mathcal{Q}_{\mathrm{bare}}$ through distinct vertex weights ($\mathfrak{p} {}^i\!\oplus_j \mathfrak{p}$, $\mathfrak{n} {}^i\!\oplus_j \mathfrak{n}$, $\mathfrak{p} {}^i\!\oplus_j \mathfrak{n}$ — inter-particle Hopf links with crossing indices $i, j$), so $F = 1$ for shells $1$–$4$. The active correction comes from degree-$2$ knots only.
 
-### Jet bundle structure
+**Jet bundle structure**
 
 The knot operators form a **jet bundle over the exceptional divisor chain** of $\Sigma_g$. The jet index is the Gröbner--Shirshov class (the degree in the degree tower) of each torus knot.
 
@@ -14,7 +14,7 @@ See [Table 2](#tbl:spectral-decomposition-qvalue-table2-data).
 
 The jet decomposition is exact and finite. This finiteness arises not from truncation, but from the finite dimensionality of the regular representation of $H_n(q)$ on $\Sigma_g$. Completeness follows from the self-duality $\tau(r,s) \leftrightarrow \tau(s,r)$ and the Rosso–Jones expansion. Every irrep of $H_n(q)$ is recoverable from the torus knot invariants. Consequently, the knots form a complete orthogonal basis under the Markov trace inner product.
 
-### Geometric interpretation
+**Geometric interpretation**
 
 Each factor in $Q$ reads geometrically:
 
@@ -22,7 +22,7 @@ See [Table 3](#tbl:spectral-decomposition-qvalue-table3-data).
 
 The ratio $\hbar_q / \ln q = 0.9496$ is the **discretisation correction**. The exceptional divisors are $q$-spaced (discrete), not $e$-spaced (continuous).
 
-### Shell correction proportions
+**Shell correction proportions**
 
 The product $\prod F(\tau, N)$ reduces to two categorically defined proportions for shells $\geq 5$ ($N > 28$):
 
@@ -77,7 +77,7 @@ $$
 
 where $[\cdot]$ is the Iverson bracket. At $z = q^3/(q^2+1)$, $F_{\mathrm{deg2}} \approx 3.6844$ and the Markov-trace Pauli factor vanishes on filled shells (such as ${}^{137}\mathrm{Cs}$ with $N = 82$).
 
-### Benchmark $Q$-values at $z = q^3/(q^2+1)$
+**Benchmark $Q$-values at $z = q^3/(q^2+1)$**
 
 The bare term and the combined formula, evaluated at the proton-anchored $q_0$ with $z = q^3/(q^2+1)$, the normalisation $|\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})|\cdot\hbar_q\cdot m_e/3$ of the corollary, and nucleons ordered protons first ($F_{\mathrm{deg2}} \approx 3.6844$ applied for converting-neutron shells $\geq 5$; for ${}^{137}\mathrm{Cs}$ at $N = 82$, the Markov-trace Pauli factor gives $0$). ${}^{3}\mathrm{H}$ ($N = 2$) and ${}^{14}\mathrm{C}$ ($N = 8$) also fill a shell, but lie in shells $1$–$4$, where $F = 1$; read literally, part (iii) of the corollary would give $Q = 0$ for them as well.
 
@@ -92,6 +92,6 @@ The bare term and the combined formula, evaluated at the proton-anchored $q_0$ w
 
 The bare term misses by $8$–$98\%$ and the combined formula by $1$–$100\%$. The single close entry (${}^{60}\mathrm{Co}$) sits among misses of tens of percent on both sides and is not evidence for the formula. The same computation reproduces Table 1 and the values of $J$ and $F_{\mathrm{deg2}}$ above.
 
-### Error structure
+**Error structure**
 
 Let $\varepsilon = \delta q / q \approx 1.2 \times 10^{-8}$ (CODATA \cite{codata2022}). The parametric error is $O(\varepsilon)$, which is negligible. The structural errors are $O(1)$ relative to $\varepsilon$: at $z = q^3/(q^2+1)$ they are $8$–$98\%$ for $\mathcal{Q}_{\mathrm{bare}}$ and $1$–$100\%$ for the combined formula (table above), arising from nucleon ordering in $\mathcal{Q}_{\mathrm{bare}}$, degree-$2$ Rosso--Jones weighting over two knots, degree-tower truncation, and the vanishing of the $(1^3)$ Pauli branch. Whether the decomposition is complete is a separate claim; these residuals do not test it.

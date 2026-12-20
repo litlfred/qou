@@ -22,34 +22,28 @@ opposite sides of unity, contradiction. `mirror_test_excludes_rho_trM_true_vol` 
 **scope-(a).** `ρ = tr_M` is refuted under both readings; the radial handle survives only with a
 DERIVED `ρ ≠ tr_M` whose T/³He ratio exceeds `~2.1` (never a `ρ` fitted to `C_knot`). No fit.
 -/
-import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Data.Real.Basic
 
 namespace QOU.MassTheory.VolTHe3RadialHandle
 
-variable {R : Type*} [Field R]
-
-/-- **General two-volume ratio identity.** If `C_knot(K) = Vol(K)·ρ(K)/h` with a shared `h = ℏ_q²` but
-possibly DISTINCT volumes, then `C_knot(T)/C_knot(³He) = (Vol(T)·ρ(T))/(Vol(³He)·ρ(³He))` — only `h`
-cancels, the volume factor survives (generic field; `V_He, r_He, h ≠ 0`). Reduces to the equal-Vol
-identity of `RadialVolRhoMirrorTest.mirror_ratio_of_radial` when `V_T = V_He`. -/
-theorem radial_ratio_general {vT vHe rT rHe h cT cHe : R}
-    (hh : h ≠ 0) (hVHe : vHe ≠ 0) (hRHe : rHe ≠ 0)
+/-- **General two-volume ratio identity.** If `C_knot(K) = Vol(K)·ρ(K)/h` with a shared `h = ℏ_q² ≠ 0`
+but possibly DISTINCT volumes, then `C_knot(T)/C_knot(³He) = (Vol(T)·ρ(T))/(Vol(³He)·ρ(³He))` — only `h`
+cancels, the volume factor survives. Reduces to the equal-Vol identity of
+`RadialVolRhoMirrorTest.mirror_ratio_of_radial` when `V_T = V_He`. -/
+theorem radial_ratio_general {vT vHe rT rHe h cT cHe : ℝ}
+    (hh : h ≠ 0) (_hVHe : vHe ≠ 0) (_hRHe : rHe ≠ 0)
     (hcT : cT = vT * rT / h) (hcHe : cHe = vHe * rHe / h) :
     cT / cHe = (vT * rT) / (vHe * rHe) := by
   subst hcT hcHe
-  field_simp
+  exact div_div_div_cancel_right₀ hh (vT * rT) (vHe * rHe)
 
-/-- **A degenerate (zero) volume annihilates the handle.** If `Vol(K) = 0` then the radial dressing
-`Vol(K)·ρ(K)/h = 0`, so it cannot equal a nonzero `C_knot`. This is Reading 1: the mass-braid H₉
-closures are non-hyperbolic (SnapPy), `Vol ≡ 0`, hence the handle is identically 0 and no nonzero
-binding deficit is reproduced. -/
-theorem degenerate_vol_kills_handle {vK rK h cK : R}
-    (hVol : vK = 0) (hCk : cK ≠ 0) : cK ≠ vK * rK / h := by
+/-- **A degenerate (zero) volume annihilates the handle.** Over any commutative ring `R`, if
+`Vol(K) = 0` then `Vol(K)·ρ(K)·h⁻¹ = 0`, so it cannot equal a nonzero `C_knot`. -/
+theorem degenerate_vol_kills_handle {R : Type*} [CommRing R] {vK rK hinv cK : R}
+    (hVol : vK = 0) (hCk : cK ≠ 0) : cK ≠ vK * rK * hinv := by
   rw [hVol]
   simpa using hCk
 

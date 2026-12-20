@@ -4,7 +4,7 @@
 **Sibling-resolution stub** for content block
 [`def:viz-brings-surface`](viz-brings-surface.md).  The buildable
 formalisation lives in
-[`QOU/BringsSurface.lean §Viewport`](../../quantum-observable-universe/lean/QOU/BringsSurface.lean)
+[`QOU/BringsSurface.lean §Viewport`](../../quantum-observable-universe/lean/QOU/BringsSurface/BringsSurfaceRoot.lean)
 and is compiled by `lake build QOU`.
 
 Canonical declarations:

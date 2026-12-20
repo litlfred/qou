@@ -1,4 +1,4 @@
-*For each filtration level $\ell \in \{0, 1, \ldots, \ell(K, q)\}$ and each primitive $\ell$-th root of unity $\zeta_\ell$, the cyclotomic projection*
+*For each filtration level $\ell \in \{0, 1, \ldots, \ell(K, q)\}$ at which the graded Markov trace $\mathrm{tr}_{M, \ell}$ exists ([graded Markov trace existence](#conj:gs-graded-markov-trace-existence)), and each primitive $\ell$-th root of unity $\zeta_\ell$, the cyclotomic projection*
 
 $$
   \mathrm{Res}_{q \to \zeta_\ell}\bigl[\Phi_q(u) \cdot \mathrm{tr}_{M, \ell}(T_w)\bigr] \;\in\; \mathbb{R}

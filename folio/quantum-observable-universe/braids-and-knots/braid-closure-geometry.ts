@@ -2,13 +2,19 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:braid-closure-geometry",
-  lean: { ref: "qou:QOU.BraidsAndKnots.BraidClosure.lcm_componentLengths" },
+  lean: { ref: "qou:QOU.BraidsAndKnots.BraidClosure.braid_closure_geometry" },
   title: "Closed braids in the solid torus: components, period, a collision-free rotor model and the Seifert count",
   uses: ["def:braid-group"],
   cites: ["birman1974", "seifert1935"],
   proofs: ["prf:braid-closure-geometry"],
   tags: ["braid-closure", "permutation", "seifert-surface", "simulator", "rotor"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-10",
+      body:
+        "lean.ref is `braid_closure_geometry` (sibling `.lean`), which bundles items 1 to 4 from the library module and adds `strandPerm_setSigns` (signs do not affect the strand permutation) and `odd_word_genus` (2g = L − 3 for every odd word in B₃). The cycle/component identification and χ = n − L are taken as Seifert's construction, as the narrative proof says.",
+    },
     {
       kind: "status",
       date: "2026-11-30",

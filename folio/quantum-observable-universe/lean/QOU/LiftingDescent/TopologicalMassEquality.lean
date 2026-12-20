@@ -72,29 +72,27 @@ variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 sum. -/
 theorem sameRay_sum_right {ι : Type*} (s : Finset ι) (x : E) (f : ι → E)
     (h : ∀ i ∈ s, SameRay ℝ x (f i)) : SameRay ℝ x (∑ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp
-  | insert a s ha ih =>
-    rw [sum_insert ha]
-    exact (h a (mem_insert_self a s)).add_right
-      (ih fun i hi => h i (mem_insert_of_mem hi))
+  | cons a s ha ih =>
+    rw [sum_cons]
+    exact (h a (mem_cons_self a s)).add_right
+      (ih fun i hi => h i (mem_cons.2 (Or.inr hi)))
 
 /-- **Sufficiency (any real normed space).** If the summands are pairwise on a
 common ray, the norm of the sum is the sum of the norms. -/
 theorem norm_sum_eq_sum_norm_of_pairwise_sameRay {ι : Type*} (s : Finset ι)
     (f : ι → E) (h : ∀ i ∈ s, ∀ j ∈ s, SameRay ℝ (f i) (f j)) :
     ‖∑ i ∈ s, f i‖ = ∑ i ∈ s, ‖f i‖ := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp
-  | insert a s ha ih =>
-    rw [sum_insert ha, sum_insert ha]
+  | cons a s ha ih =>
+    rw [sum_cons, sum_cons]
     have hray : SameRay ℝ (f a) (∑ i ∈ s, f i) :=
       sameRay_sum_right s (f a) f fun i hi =>
-        h a (mem_insert_self a s) i (mem_insert_of_mem hi)
+        h a (mem_cons_self a s) i (mem_cons.2 (Or.inr hi))
     rw [hray.norm_add,
-      ih fun i hi j hj => h i (mem_insert_of_mem hi) j (mem_insert_of_mem hj)]
+      ih fun i hi j hj => h i (mem_cons.2 (Or.inr hi)) j (mem_cons.2 (Or.inr hj))]
 
 end Seminormed
 
@@ -123,16 +121,46 @@ theorem sameRay_of_norm_sum_eq_sum_norm {ι : Type*} [DecidableEq ι]
   have := norm_add_le (f i) (f j)
   linarith
 
+private theorem exists_cons_of_mem {ι : Type*} :
+    ∀ (s : Finset ι) {i : ι}, i ∈ s → ∃ (t : Finset ι) (hit : i ∉ t), t.cons i hit = s := by
+  intro s
+  induction s using Finset.cons_induction with
+  | empty => intro _ hi; simp at hi
+  | cons a s ha ih =>
+    intro i hi
+    rcases mem_cons.1 hi with rfl | his
+    · exact ⟨s, ha, rfl⟩
+    · obtain ⟨t, hit, rfl⟩ := ih his
+      have hne : i ≠ a := fun h => ha (mem_cons.2 (Or.inl h.symm))
+      have hat : a ∉ t := fun h => ha (mem_cons.2 (Or.inr h))
+      refine ⟨t.cons a hat, fun h => ?_, ?_⟩
+      · rcases mem_cons.1 h with hia | hit'
+        · exact hne hia
+        · exact hit hit'
+      · ext x
+        simp only [mem_cons]
+        exact ⟨fun h => h.elim (fun h1 => Or.inr (Or.inl h1))
+          (fun h2 => h2.elim Or.inl (fun h3 => Or.inr (Or.inr h3))),
+          fun h => h.elim (fun h1 => Or.inr (Or.inl h1))
+          (fun h2 => h2.elim Or.inl (fun h3 => Or.inr (Or.inr h3)))⟩
+
 /-- **Equality in the finite triangle inequality.** In a strictly convex real
 normed space, `‖Σ f‖ = Σ ‖f‖` iff all summands lie pairwise on a common ray. -/
 theorem norm_sum_eq_sum_norm_iff {ι : Type*} (s : Finset ι) (f : ι → E) :
     ‖∑ i ∈ s, f i‖ = ∑ i ∈ s, ‖f i‖ ↔
       ∀ i ∈ s, ∀ j ∈ s, SameRay ℝ (f i) (f j) := by
-  classical
   refine ⟨fun heq i hi j hj => ?_, norm_sum_eq_sum_norm_of_pairwise_sameRay s f⟩
-  by_cases hij : i = j
-  · subst hij; exact SameRay.rfl
-  · exact sameRay_of_norm_sum_eq_sum_norm s f heq hi hj hij
+  obtain ⟨t₁, hi₁, rfl⟩ := exists_cons_of_mem s hi
+  rcases mem_cons.1 hj with rfl | hj₁
+  · exact SameRay.rfl
+  · obtain ⟨t₂, hj₂, rfl⟩ := exists_cons_of_mem t₁ hj₁
+    rw [sum_cons, sum_cons, sum_cons, sum_cons] at heq
+    have hle : ‖f i + (f j + ∑ k ∈ t₂, f k)‖ ≤ ‖f i + f j‖ + ∑ k ∈ t₂, ‖f k‖ := by
+      rw [← add_assoc]
+      exact (norm_add_le _ _).trans (by gcongr; exact norm_sum_le _ _)
+    rw [sameRay_iff_norm_add]
+    have := norm_add_le (f i) (f j)
+    linarith
 
 /-- **Strict inequality off a common ray.** If two summands are not on a common
 ray, the triangle inequality is strict. -/

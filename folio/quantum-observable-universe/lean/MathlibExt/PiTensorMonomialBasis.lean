@@ -108,7 +108,6 @@ theorem ofMono_apply (g : (α → κ) → R) :
       (fun i => (Pi.single (f i) (1 : R) : κ → R)) := rfl
 
 theorem toMono_ofMono (g : (α → κ) → R) : toMono (R := R) (ofMono g) = g := by
-  classical
   funext h
   rw [ofMono_apply, map_sum]
   simp only [map_smul, toMono_tprod, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
@@ -128,7 +127,6 @@ theorem toMono_ofMono (g : (α → κ) → R) : toMono (R := R) (ofMono g) = g :
 tensor, `v i = ∑ k, v i k • single k 1` pushed through multilinearity. -/
 theorem ofMono_toMono_tprod (v : α → (κ → R)) :
     ofMono (R := R) (toMono (PiTensorProduct.tprod R v)) = PiTensorProduct.tprod R v := by
-  classical
   have hv : (fun i => ∑ k : κ, v i k • (Pi.single k (1 : R) : κ → R)) = v := by
     funext i
     funext j
@@ -146,7 +144,6 @@ theorem ofMono_toMono_tprod (v : α → (κ → R)) :
     _ = PiTensorProduct.tprod R v := by rw [hv]
 
 theorem ofMono_toMono (x : ⨂[R] _ : α, (κ → R)) : ofMono (R := R) (toMono x) = x := by
-  classical
   refine x.induction_on ?_ ?_
   · intro r v
     rw [map_smul, map_smul, ofMono_toMono_tprod]
@@ -172,7 +169,6 @@ This is what transports the `q = 1` character computation from the concrete mode
 the actual tensor power. -/
 theorem monoEquiv_tensorPerm (σ : Equiv.Perm α) (x : ⨂[R] _ : α, (κ → R)) (g : α → κ) :
     monoEquiv (tensorPerm σ x) g = monoEquiv (R := R) x (g ∘ σ) := by
-  classical
   refine x.induction_on ?_ ?_
   · intro r v
     simp only [map_smul, tensorPerm, PiTensorProduct.reindex_tprod, Pi.smul_apply,

@@ -97,7 +97,6 @@ CONE = [
     "partition_spectral_log_rate",
     "_partition_table_exact",
     "conjugate_pair_cross_term",
-    "unified_iterative_correction_jet",
     "atom_markov_trace",
     "atom_frobenius_norm_sq",
 ]

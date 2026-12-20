@@ -1,4 +1,4 @@
-**Proof.** The deformed bracket is the classical bracket scaled by $q^{-1}$ plus a correction along the Reeb field. For two horizontal fields the correction vanishes, but their bracket is no longer horizontal, because the contact distribution is not integrable. So when that bracket is fed into a second bracket the correction switches on, and it is this term, proportional to the Levi form, that survives the cyclic sum. The classical part cancels by the ordinary Jacobi identity.
+The deformed bracket is the classical bracket scaled by $q^{-1}$ plus a correction along the Reeb field. For two horizontal fields the correction vanishes, but their bracket is no longer horizontal, because the contact distribution is not integrable. So when that bracket is fed into a second bracket the correction switches on, and it is this term, proportional to the Levi form, that survives the cyclic sum. The classical part cancels by the ordinary Jacobi identity.
 
 **The inner bracket.** By [the $q$-deformed bracket](#ex:q-lie-bracket),
 

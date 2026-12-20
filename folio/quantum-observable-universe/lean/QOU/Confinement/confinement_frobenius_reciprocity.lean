@@ -5,7 +5,9 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 /-!
 # QOU.ParticleInteractions.confinement_frobenius_reciprocity
 
-**Conjecture** ([`conj:confinement-frobenius-reciprocity`](../../../quantum-observable-universe/particle-interactions/confinement-frobenius-reciprocity.md)):
+**Proposition** ([`prop:gram-inverse-active-pairing-under-stationarity`](../../../nuclear-interactions/gram-inverse-active-pairing-under-stationarity.md)),
+the algebra of the identification
+[`ident:confinement-frobenius-reciprocity`](../../../nuclear-interactions/confinement-frobenius-reciprocity.md):
 *confinement Frobenius reciprocity.*
 
 Let `T ∈ H_n(q)` be a confined bound-state operator selected by the
@@ -59,7 +61,7 @@ theorem mem_activeSet {d : ℕ} (u : Fin d → ℝ) (i : Fin d) :
   simp [activeSet]
 
 /-- **Confinement Frobenius reciprocity, conditional on stationarity**
-    ([`conj:confinement-frobenius-reciprocity`]).
+    ([`prop:gram-inverse-active-pairing-under-stationarity`]).
 
     Given the primal optimum `x`, shadow prices `u`, a symmetric dual-basis
     matrix `Ginv`, linearity of the expectation in `x`, and stationarity
@@ -75,13 +77,12 @@ theorem confinement_frobenius_reciprocity {d : ℕ} {Obs : Type*}
     (hsymm : ∀ i j, Ginv i j = Ginv j i)
     (hlin : ∀ O, physExp O = ∑ j, x j * pairing O j)
     (hstat : ∀ j ∈ activeSet u, x j = ∑ i ∈ activeSet u, Ginv j i * u i)
-    (hsupp : ∀ j, j ∉ activeSet u → x j = 0)
-    (hnontriv : ∃ i, x i ≠ 0) :
+    (hsupp : ∀ j, j ∉ activeSet u → x j = 0) :
     (∀ O, physExp O = ∑ i ∈ activeSet u, ∑ j ∈ activeSet u,
         u i * Ginv i j * pairing O j) ∧
     (∀ i, i ∈ activeSet u ↔ 0 < u i) ∧
-    (activeSet u).Nonempty := by
-  refine ⟨fun O => ?_, mem_activeSet u, ?_⟩
+    ((∃ i, x i ≠ 0) → (activeSet u).Nonempty) := by
+  refine ⟨fun O => ?_, mem_activeSet u, fun hnontriv => ?_⟩
   · rw [hlin O, ← Finset.sum_subset (Finset.subset_univ (activeSet u))
       (fun j _ hj => by rw [hsupp j hj, zero_mul])]
     calc ∑ j ∈ activeSet u, x j * pairing O j

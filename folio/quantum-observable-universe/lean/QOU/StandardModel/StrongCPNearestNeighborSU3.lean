@@ -3,6 +3,7 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
@@ -59,9 +60,13 @@ coexistence problem without an axion:
      unit `SU(3)` determinant `(D_u³ D_d³, 0)`, strictly positive real `det(M_u^{cl} M_d^{cl})`,
      non-zero `Im(V₁₂^{cl} * conj V₁₃^{cl})`, and strictly non-zero 4-entry Jarlskog plaquette
      `Im(V₁₁^{cl} V₂₂^{cl} * conj V₁₂^{cl} * conj V₂₁^{cl}) ≠ 0`.
+   - `jarlskogPlaquette12Cleared_sq_le` (`§5b`): `(J^{cl})² ≤ (D_u D_d)⁸`, i.e. `|J_CP| ≤ 1`, from
+     unitarity alone.
    - `StrongCPNearestNeighborSU3Class`: `[Conditional]` hypothesis carrier (`0` global instances,
      `ℤ` consistency witness) packaging `θ_YM = 0`, nearest-neighbor `SU(3)` bi-unitary mass
-     positivity, non-zero Jarlskog CKM CP violation, and Ellis–Gaillard loop bound compatibility.
+     positivity, non-zero Jarlskog CKM CP violation, and Jarlskog suppression of the loop shift
+     by an abstract loop factor; the derived bound is `θ̄_eff² ≤ loopFactor²`. No measured
+     bound enters the class; the neutron-EDM comparison is a comparison column.
 
 -- Ref: [ellis-gaillard1979]
 -- Ref: [vafa-witten1984]
@@ -663,6 +668,131 @@ theorem jarlskog_plaquette_nonzero_with_real_positive_mass_det_int :
 
 end JarlskogCoexistence
 
+/-! ## §5b. Unitarity Bound on the Cleared Jarlskog Plaquette (`|J_CP| ≤ 1`) -/
+
+section JarlskogUnitarityBound
+
+namespace GaussPair
+
+variable {R : Type*} [CommRing R]
+
+theorem normSq_mul (z w : GaussPair R) : normSq (mul z w) = normSq z * normSq w := by
+  dsimp [normSq, mul]; ring
+
+theorem normSq_conj (z : GaussPair R) : normSq (conj z) = normSq z := by
+  dsimp [normSq, conj]; ring
+
+theorem im_sq_le_normSq {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (z : GaussPair R) : z.im ^ 2 ≤ normSq z := by
+  dsimp [normSq]; nlinarith [sq_nonneg z.re]
+
+theorem normSq_nonneg {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (z : GaussPair R) : 0 ≤ normSq z := by
+  dsimp [normSq]; positivity
+
+end GaussPair
+
+namespace Mat3G
+
+variable {R : Type*} [CommRing R]
+
+theorem mul_assoc' (A B C : Mat3G R) : mul (mul A B) C = mul A (mul B C) := by
+  ext <;> dsimp [mul, sum3, GaussPair.add, GaussPair.mul] <;> ring
+
+theorem conjTranspose_mul (A B : Mat3G R) :
+    conjTranspose (mul A B) = mul (conjTranspose B) (conjTranspose A) := by
+  ext <;> dsimp [conjTranspose, mul, sum3, GaussPair.add, GaussPair.mul, GaussPair.conj] <;> ring
+
+theorem conjTranspose_conjTranspose (A : Mat3G R) : conjTranspose (conjTranspose A) = A := by
+  ext <;> dsimp [conjTranspose, GaussPair.conj] <;> ring
+
+theorem mul_scaleReal_one3 (c : R) (A : Mat3G R) :
+    mul A (scaleReal c one3) = scaleReal c A := by
+  ext <;> dsimp [mul, sum3, scaleReal, one3, GaussPair.add, GaussPair.mul, GaussPair.scaleReal,
+    GaussPair.one, GaussPair.zero] <;> ring
+
+theorem scaleReal_mul (c : R) (A B : Mat3G R) :
+    mul (scaleReal c A) B = scaleReal c (mul A B) := by
+  ext <;> dsimp [mul, sum3, scaleReal, GaussPair.add, GaussPair.mul, GaussPair.scaleReal] <;> ring
+
+theorem scaleReal_scaleReal (c d : R) (A : Mat3G R) :
+    scaleReal c (scaleReal d A) = scaleReal (c * d) A := by
+  ext <;> dsimp [scaleReal, GaussPair.scaleReal] <;> ring
+
+end Mat3G
+
+variable {R : Type*} [CommRing R]
+
+/-- Row unitarity of the cleared CKM matrix: `V^{cl} (V^{cl})† = (D_u D_d)² I₃`. -/
+theorem ckmCleared3_mul_conjTranspose (w12 w23 z12 z23 : GaussPair R) :
+    Mat3G.mul (ckmCleared3 w12 w23 z12 z23) (Mat3G.conjTranspose (ckmCleared3 w12 w23 z12 z23)) =
+      Mat3G.scaleReal ((cayleyDenom w12 w23 * cayleyDenom z12 z23) ^ 2) Mat3G.one3 := by
+  have hu := (nearest_neighbor_cayley_su3_unitarity_and_unit_det w12 w23).1
+  have hd := (nearest_neighbor_cayley_su3_unitarity_and_unit_det z12 z23).2.1
+  try dsimp only at hu hd
+  unfold ckmCleared3
+  rw [Mat3G.conjTranspose_mul, Mat3G.conjTranspose_conjTranspose, Mat3G.mul_assoc',
+    ← Mat3G.mul_assoc' (cayleyNumer3 z12 z23), hd, ← Mat3G.mul_assoc',
+    Mat3G.mul_scaleReal_one3, Mat3G.scaleReal_mul, hu, Mat3G.scaleReal_scaleReal]
+  congr 1
+  ring
+
+/-- A matrix with `V V† = S I₃` has first-row and second-row squared moduli summing to `S`. -/
+theorem rows_normSq_of_mul_conjTranspose (V : Mat3G R) (S : R)
+    (h : Mat3G.mul V (Mat3G.conjTranspose V) = Mat3G.scaleReal S Mat3G.one3) :
+    GaussPair.normSq V.a11 + GaussPair.normSq V.a12 + GaussPair.normSq V.a13 = S ∧
+    GaussPair.normSq V.a21 + GaussPair.normSq V.a22 + GaussPair.normSq V.a23 = S := by
+  have h1 := congrArg (fun M => M.a11.re) h
+  have h2 := congrArg (fun M => M.a22.re) h
+  dsimp [Mat3G.mul, Mat3G.sum3, Mat3G.conjTranspose, Mat3G.scaleReal, Mat3G.one3,
+    GaussPair.add, GaussPair.mul, GaussPair.conj, GaussPair.scaleReal, GaussPair.one,
+    GaussPair.zero] at h1 h2
+  constructor
+  · dsimp [GaussPair.normSq]; linear_combination h1
+  · dsimp [GaussPair.normSq]; linear_combination h2
+
+/-- **Unitarity bound on the cleared Jarlskog plaquette (`jarlskogPlaquette12Cleared_sq_le`):**
+over any strict linearly ordered `[CommRing R]`,
+`(J^{cl})² ≤ (D_u D_d)⁸`, i.e. the normalised invariant `J_CP = J^{cl} / (D_u D_d)⁴` obeys
+`|J_CP| ≤ 1`. Derived from `V^{cl} (V^{cl})† = (D_u D_d)² I₃` alone; no measured input. -/
+theorem jarlskogPlaquette12Cleared_sq_le {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (w12 w23 z12 z23 : GaussPair R) :
+    (jarlskogPlaquette12Cleared (ckmCleared3 w12 w23 z12 z23)) ^ 2 ≤
+      (cayleyDenom w12 w23 * cayleyDenom z12 z23) ^ 8 := by
+  set V := ckmCleared3 w12 w23 z12 z23 with hV
+  set S := (cayleyDenom w12 w23 * cayleyDenom z12 z23) ^ 2 with hS
+  obtain ⟨r1, r2⟩ := rows_normSq_of_mul_conjTranspose V S (ckmCleared3_mul_conjTranspose ..)
+  have n11 := GaussPair.normSq_nonneg V.a11
+  have n12 := GaussPair.normSq_nonneg V.a12
+  have n13 := GaussPair.normSq_nonneg V.a13
+  have n21 := GaussPair.normSq_nonneg V.a21
+  have n22 := GaussPair.normSq_nonneg V.a22
+  have n23 := GaussPair.normSq_nonneg V.a23
+  have b11 : GaussPair.normSq V.a11 ≤ S := by linarith
+  have b12 : GaussPair.normSq V.a12 ≤ S := by linarith
+  have b21 : GaussPair.normSq V.a21 ≤ S := by linarith
+  have b22 : GaussPair.normSq V.a22 ≤ S := by linarith
+  have hS0 : 0 ≤ S := le_trans n11 b11
+  have hIm := GaussPair.im_sq_le_normSq
+    (GaussPair.mul (GaussPair.mul V.a11 V.a22)
+      (GaussPair.mul (GaussPair.conj V.a12) (GaussPair.conj V.a21)))
+  rw [GaussPair.normSq_mul, GaussPair.normSq_mul, GaussPair.normSq_mul,
+    GaussPair.normSq_conj, GaussPair.normSq_conj] at hIm
+  have hA : GaussPair.normSq V.a11 * GaussPair.normSq V.a22 ≤ S * S :=
+    mul_le_mul b11 b22 n22 hS0
+  have hB : GaussPair.normSq V.a12 * GaussPair.normSq V.a21 ≤ S * S :=
+    mul_le_mul b12 b21 n21 hS0
+  have hAB : (GaussPair.normSq V.a11 * GaussPair.normSq V.a22) *
+      (GaussPair.normSq V.a12 * GaussPair.normSq V.a21) ≤ (S * S) * (S * S) :=
+    mul_le_mul hA hB (mul_nonneg n12 n21) (mul_nonneg hS0 hS0)
+  have hfin : (S * S) * (S * S) = (cayleyDenom w12 w23 * cayleyDenom z12 z23) ^ 8 := by
+    rw [hS]; ring
+  unfold jarlskogPlaquette12Cleared
+  rw [← hfin]
+  exact le_trans hIm hAB
+
+end JarlskogUnitarityBound
+
 /-! ## §6. `[Conditional]` Hypothesis Carrier (`0` Global Instances) & Master Stage-`T2` Package -/
 
 /-- **`[Conditional]` Hypothesis Carrier `StrongCPNearestNeighborSU3Class` (`0` global instances):**
@@ -671,11 +801,18 @@ packages over any strict linearly ordered `[CommRing R]` the physical reading co
 2. Nearest-neighbor (`z₁₃ = w₁₃ = 0`) complex skew-Cayley `SU(3)` chiral generation structure of
    `M_u` and `M_d` with strictly positive self-adjoint eigenvalues `m_u, m_c, m_t, m_d, m_s, m_b > 0`;
 3. Non-zero CKM Jarlskog CP violation `jarlskogPlaquette12Cleared (ckmCleared3 w12L w23L z12L z23L) ≠ 0`;
-4. Radiative 3-loop Ellis–Gaillard shift `|deltaThetaLoop| < thetaNeutronEdmBound` (`~10⁻¹⁶ ≪ 10⁻¹⁰`).
+4. **Jarlskog suppression of the radiative shift** (Ellis–Gaillard form): the loop shift is at most
+   a loop factor `loopFactor` times the normalised Jarlskog invariant,
+   `|deltaThetaLoop| ≤ loopFactor · |J_CP|` with `J_CP = J^{cl} / (D_u D_d)⁴`, written without
+   division as `deltaThetaLoop² (D_u D_d)⁸ ≤ loopFactor² (J^{cl})²`.
+
+`loopFactor` is an abstract parameter of the hypothesis, not a measured number: no experimental
+bound enters the class. The comparison of the resulting `θ̄_eff` with the neutron-EDM limit is a
+comparison-column statement (`computations/standard_model/strong_cp_su3_audit.py`), not a field.
 -- Ref: [ellis-gaillard1979], [vafa-witten1984], [jarlskog1985] -/
 class StrongCPNearestNeighborSU3Class
     (R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    (thetaYM deltaThetaLoop thetaNeutronEdmBound : R)
+    (thetaYM deltaThetaLoop loopFactor : R)
     (w12L w23L w12R w23R z12L z23L z12R z23R : GaussPair R)
     (mu mc mt md ms mb : R) : Prop where
   thetaYM_zero : thetaYM = 0
@@ -688,17 +825,21 @@ class StrongCPNearestNeighborSU3Class
   ckm_jarlskog_nonzero :
     jarlskogPlaquette12Cleared (ckmCleared3 w12L w23L z12L z23L) ≠ 0
   loop_shift_nonneg : 0 ≤ deltaThetaLoop
-  ellis_gaillard_within_edm_bound : deltaThetaLoop < thetaNeutronEdmBound
+  loop_shift_jarlskog_suppressed :
+    deltaThetaLoop ^ 2 * (cayleyDenom w12L w23L * cayleyDenom z12L z23L) ^ 8 ≤
+      loopFactor ^ 2 * (jarlskogPlaquette12Cleared (ckmCleared3 w12L w23L z12L z23L)) ^ 2
 
 /-- Conditional consequences derived from `StrongCPNearestNeighborSU3Class`:
 tree-level `θ̄_tree = thetaYM + 0 = 0`, strictly positive real `det₃(M_u^{cl} M_d^{cl}) > 0`
-(eliminating `θ = π`), non-zero Jarlskog CP violation, and `θ̄_eff = thetaYM + deltaThetaLoop < thetaNeutronEdmBound`. -/
+(eliminating `θ = π`), non-zero Jarlskog CP violation, and the **derived** bound
+`θ̄_eff² = (thetaYM + deltaThetaLoop)² ≤ loopFactor²`, obtained from the Jarlskog suppression field
+and the unitarity bound `|J_CP| ≤ 1` (`jarlskogPlaquette12Cleared_sq_le`). -/
 theorem strong_cp_nearest_neighbor_su3_derived
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    (thetaYM deltaThetaLoop thetaNeutronEdmBound : R)
+    (thetaYM deltaThetaLoop loopFactor : R)
     (w12L w23L w12R w23R z12L z23L z12R z23R : GaussPair R)
     (mu mc mt md ms mb : R)
-    [inst : StrongCPNearestNeighborSU3Class R thetaYM deltaThetaLoop thetaNeutronEdmBound
+    [inst : StrongCPNearestNeighborSU3Class R thetaYM deltaThetaLoop loopFactor
       w12L w23L w12R w23R z12L z23L z12R z23R mu mc mt md ms mb] :
     let Mu := biunitaryQuarkMassCleared w12L w23L w12R w23R mu mc mt
     let Md := biunitaryQuarkMassCleared z12L z23L z12R z23R md ms mb
@@ -708,7 +849,7 @@ theorem strong_cp_nearest_neighbor_su3_derived
     0 < (Mat3G.det3 (Mat3G.mul Mu Md)).re ∧
     (Mat3G.det3 V).im = 0 ∧
     jarlskogPlaquette12Cleared V ≠ 0 ∧
-    thetaYM + deltaThetaLoop < thetaNeutronEdmBound := by
+    (thetaYM + deltaThetaLoop) ^ 2 ≤ loopFactor ^ 2 := by
   dsimp only
   have hMass :=
     biunitary_quark_mass_det_real_positive w12L w23L w12R w23R z12L z23L z12R z23R
@@ -717,14 +858,26 @@ theorem strong_cp_nearest_neighbor_su3_derived
   have hCkmIm : (Mat3G.det3 (ckmCleared3 w12L w23L z12L z23L)).im = 0 := by
     rw [hCkmDet]
     rfl
-  have hBound : thetaYM + deltaThetaLoop < thetaNeutronEdmBound := by
-    linarith [inst.thetaYM_zero, inst.ellis_gaillard_within_edm_bound]
+  have hJ := jarlskogPlaquette12Cleared_sq_le w12L w23L z12L z23L
+  have hSup := inst.loop_shift_jarlskog_suppressed
+  have hP : 0 < (cayleyDenom w12L w23L * cayleyDenom z12L z23L) ^ 8 := by
+    have h1 : 0 < cayleyDenom w12L w23L := hMass.1
+    have h2 : 0 < cayleyDenom z12L z23L := hMass.2.2.1
+    positivity
+  have hBound : (thetaYM + deltaThetaLoop) ^ 2 ≤ loopFactor ^ 2 := by
+    rw [inst.thetaYM_zero, zero_add]
+    have hk : loopFactor ^ 2 * (jarlskogPlaquette12Cleared (ckmCleared3 w12L w23L z12L z23L)) ^ 2
+        ≤ loopFactor ^ 2 * (cayleyDenom w12L w23L * cayleyDenom z12L z23L) ^ 8 :=
+      mul_le_mul_of_nonneg_left hJ (sq_nonneg _)
+    exact le_of_mul_le_mul_right (le_trans hSup hk) hP
   exact ⟨inst.thetaYM_zero, hMass.2.2.2.2.1, hMass.2.2.2.2.2.2, hCkmIm,
     inst.ckm_jarlskog_nonzero, hBound⟩
 
-/-- Concrete `ℤ` consistency witness for `StrongCPNearestNeighborSU3Class` (`0` global instances). -/
+/-- Concrete `ℤ` consistency witness for `StrongCPNearestNeighborSU3Class` (`0` global instances):
+loop shift `1`, loop factor `20`, at the integer CKM witness of §5 (`J^{cl} = 161280`,
+`D_u D_d = 3 · 14`), so the suppression field reads `42⁸ ≤ 20² · 161280²`. -/
 theorem strongCPNearestNeighborSU3Class_consistent_int :
-    StrongCPNearestNeighborSU3Class ℤ 0 1 1000000
+    StrongCPNearestNeighborSU3Class ℤ 0 1 20
       ⟨0, 1⟩ ⟨1, 0⟩ ⟨0, 1⟩ ⟨1, 0⟩ ⟨2, 0⟩ ⟨3, 0⟩ ⟨2, 0⟩ ⟨3, 0⟩
       1 2 3 1 2 4 := by
   refine
@@ -737,7 +890,7 @@ theorem strongCPNearestNeighborSU3Class_consistent_int :
       mb_pos := by norm_num
       ckm_jarlskog_nonzero := jarlskog_plaquette_nonzero_with_real_positive_mass_det_int.2.2.2.2
       loop_shift_nonneg := by norm_num
-      ellis_gaillard_within_edm_bound := by norm_num }
+      loop_shift_jarlskog_suppressed := by decide }
 
 /-- **Master Stage-`T2` Package (`thm:nearest-neighbor-complex-cayley-su3`):**
 bundles (1) the general `3 × 3` skew-Hermitian `2 * Im(z₁₂ z₂₃ z̄₁₃)` triangle-loop leak vs.
