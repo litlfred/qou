@@ -14,33 +14,37 @@ Archimedean step: T3 rel_of_degS_eq
 -/
 
 open CategoryTheory Opposite TopologicalSpace
-namespace CentralExtension.Cech.Genus4
+namespace CentralExtension.Cech.TriSurface
 open CechGerbe
 open NerveNormalize (IsCocycle V2 V1 w1 w2)
 local notation "NC" => NerveNormalize.cob
+variable {nV nE nF : ℕ} (S : TriSurface nV nE nF)
+/-! ### The degree of a cochain on the star cover -/
+
 variable {G : Type} [TopologicalSpace G] [CommGroup G] [IsTopologicalGroup G]
-  [DiscreteTopology G]
+  [DiscreteTopology G] [NeZero nF] [S.Valid]
 
 /-- **Equal degrees force cohomologous cocycles.** -/
-theorem rel_of_degS_eq (c₁ c₂ : TwoCocycle U4 (contPresheaf Surf G))
-    (hd : degS c₁.toTwoCochain = degS c₂.toTwoCochain) : TwoCocycle.Rel c₁ c₂ := by
-  rw [rel_iff_nval connFamily_star]
-  set V : Fin 19 → Fin 19 → Fin 19 → Additive G := fun i j k =>
-    vals c₂.toTwoCochain i j k - vals c₁.toTwoCochain i j k
-  have hV : IsCocycle Q4 V := fun i j k l hq => by
-    have e₁ := vals_cocycle c₁ i j k l hq
-    have e₂ := vals_cocycle c₂ i j k l hq
+theorem rel_of_degS_eq (c₁ c₂ : TwoCocycle S.openStar (contPresheaf S.Surf G))
+    (hd : S.degS c₁.toTwoCochain = S.degS c₂.toTwoCochain) : TwoCocycle.Rel c₁ c₂ := by
+  rw [rel_iff_nval S.connFamily_star]
+  set V : Fin nV → Fin nV → Fin nV → Additive G := fun i j k =>
+    S.vals c₂.toTwoCochain i j k - S.vals c₁.toTwoCochain i j k
+  have hV : IsCocycle S.Q V := fun i j k l hq => by
+    have e₁ := S.vals_cocycle c₁ i j k l hq
+    have e₂ := S.vals_cocycle c₂ i j k l hq
     simp only [V]; linear_combination (norm := abel) e₂ - e₁
-  have hd' : deg V = 0 := by
+  have hd' : S.deg V = 0 := by
     simp only [V]; rw [deg_sub]
     have := congrArg Additive.ofMul hd
     simp only [degS, ofMul_toMul] at this
     rw [this, sub_self]
   obtain ⟨w, hw⟩ := exists_cob_of_deg_eq_zero hV hd'
   refine ⟨fun i j => Additive.toMul (w i j), fun i j k hne => ?_⟩
-  have e := hw i j k ((star3_nonempty_iff i j k).mp hne)
+  have e := hw i j k ((S.star3_nonempty_iff i j k).mp hne)
   apply Additive.ofMul.injective
   simp only [ofMul_mul, ofMul_inv, ofMul_toMul]
   simp only [V, vals, NerveNormalize.cob] at e
   linear_combination (norm := abel) e
-end CentralExtension.Cech.Genus4
+
+end CentralExtension.Cech.TriSurface

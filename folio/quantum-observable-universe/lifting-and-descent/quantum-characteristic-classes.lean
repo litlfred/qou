@@ -12,11 +12,11 @@ in H²(𝒮, ℬ) that measure whether the gerbe extends.
 The obstruction at level 0 is not a field here. It is computed, not assumed: the
 obstruction to lifting a `U(1)` class through `ℤ → ℝ → U(1)` is its first Chern class
 (`CechChernGoodCoverLift.principalCircleChernCechH2Hom_eq_zero_iff`), and for the tangent
-bundle of the genus-4 model surface its degree is `V − E + F = 2 − 2·4`
-(`CentralExtension.Cech.Genus4.deg_chern_tangentCocycle_genus4`, named
-`CentralExtension.Cech.Genus4.kappaZeroModel`). Carrying that to Bring's surface
-uses the named premise `CentralExtension.Cech.Genus4.BringKappaZeroAgreesWithModel`
-(bean `qou-mlo7`).
+bundle of a triangulated surface its degree is `V − E + F`
+(`CentralExtension.Cech.TriSurface.deg_chern_tangentCocycle`). On Bring's 24-vertex,
+60-triangle triangulation this is `24 − 90 + 60 = 2 − 2·4`
+(`CentralExtension.Cech.TriSurface.kappaZeroBring`). That this triangulation is Bring's
+curve is a citation (bean `qou-mlo7`).
 
 ## References
 
