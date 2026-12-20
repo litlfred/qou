@@ -3694,6 +3694,12 @@ import QOU.Transcendental.BraidsAndKnots.KZHexagon.HasDerivAtKzΩ
 import QOU.Transcendental.BraidsAndKnots.KZHexagon.ContinuousAtKzΩPrime
 import QOU.Transcendental.BraidsAndKnots.KZHexagon.MemBallOfNormSq
 import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral
+import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral.EPiAdd
+import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral.HexagonPhi
+import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral.HexagonCentral
+import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral.EPiNegMulEPi
+import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral.EPiMulEPiNeg
+import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral.HexagonRearranged
 import QOU.Transcendental.BraidsAndKnots.KZIntertwine
 import QOU.Transcendental.BraidsAndKnots.KZPentagon
 import QOU.Transcendental.BraidsAndKnots.KZShift
