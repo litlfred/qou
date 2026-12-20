@@ -1,6 +1,6 @@
 import QOU.Transcendental.BraidsAndKnots.KZHalfMonodromy
 import QOU.Core.KZHalfMonodromy
-import QOU.Transcendental.MathlibExt.KZHolonomy.FlatTransport
+import QOU.Transcendental.MathlibExt.KZHolonomy.FlatTransport.FlatTransportEqOfEndpoints
 
 /-!
 # The hexagon relation for the KZ associator
