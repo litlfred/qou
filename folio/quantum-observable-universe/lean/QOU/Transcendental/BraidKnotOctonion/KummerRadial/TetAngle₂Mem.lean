@@ -2,6 +2,7 @@ import QOU.Transcendental.BraidKnotOctonion.KummerRadial.HasDerivAtTetAngle₂Ra
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial
 import QOU.Transcendental.BraidKnotOctonion.KummerDilogHalf
 import QOU.Transcendental.BraidKnotOctonion.IdealTetLawOfSines
+import QOU.Transcendental.BraidKnotOctonion.IdealTetLawOfSines.LogSinSubLogSin
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavity
 
 /-!
