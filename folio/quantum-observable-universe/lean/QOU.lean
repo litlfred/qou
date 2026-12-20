@@ -2941,6 +2941,7 @@ import QOU.StandardModel.Sm36MobiusCumulant
 import QOU.StandardModel.Sm36FermionMultiplets
 import QOU.StandardModel.Sm36YangMillsNonAbelian
 import QOU.StandardModel.Sm36YangMillsU1
+import QOU.StandardModel.Sm36GroupLinks
 import QOU.StandardModel.Sm36RealOperators
 import QOU.StandardModel.StrandChargesAreHolomorphicDifferentials
 import QOU.StandardModel.StrandComponentLedger
