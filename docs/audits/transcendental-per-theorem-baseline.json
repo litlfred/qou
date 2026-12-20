@@ -524,7 +524,7 @@
   "QOU/Transcendental/Nuclear/PressureRadiusGrowth.lean": 5,
   "QOU/Transcendental/Nuclear/PretzelRemainderFromPtolemy.lean": 3,
   "QOU/Transcendental/Nuclear/QHankelOrthogonalityAndInversionReal.lean": 1,
-  "QOU/Transcendental/Nuclear/QTetFccDeficitClosedForm.lean": 5,
+  "QOU/Transcendental/Nuclear/QTetFccDeficitClosedForm.lean": 2,
   "QOU/Transcendental/Nuclear/SilverRatioCounitExclusionReal.lean": 1,
   "QOU/Transcendental/Nuclear/SpectatorEnergyMap.lean": 2,
   "QOU/Transcendental/Nuclear/Stokes3LargeOrderAmplitude.lean": 4,

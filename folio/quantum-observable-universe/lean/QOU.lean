@@ -5508,6 +5508,9 @@ import QOU.Transcendental.Nuclear.PretzelRemainderFromPtolemy
 import QOU.Transcendental.Nuclear.ProjectorBridgeOrdering
 import QOU.Transcendental.Nuclear.QHankelOrthogonalityAndInversionReal
 import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm
+import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm.OneSubCosHalfDeficitPos
+import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm.OneSubCosHalfDeficitQ
+import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm.HalfDeficitQPos
 import QOU.Transcendental.Nuclear.Qsqrt3SaddleArithmetic
 import QOU.Transcendental.Nuclear.Qsqrt3SaddleArithmetic.SinSaddle
 import QOU.Transcendental.Nuclear.Qsqrt3SaddleArithmetic.SinSaddlePrime
