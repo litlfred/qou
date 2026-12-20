@@ -77,15 +77,25 @@ theorem gen_sq {q h : R} (hq : q * q = h * q + 1) (i j : Fin n) :
       · subst h1; simp only [if_neg hn, if_true]; ring
       · simp only [if_neg h1]; split_ifs <;> ring
 
+/-- In any ring that is an `R`-algebra (scalars commute and associate), an element with `x² = h·x + 1` has right inverse `x − h·1`. -/
+theorem mul_sub_smul_one_of_sq {A : Type*} [Ring A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] {x : A} {h : R}
+    (hx : x * x = h • x + 1) : x * (x - h • (1 : A)) = 1 := by
+  rw [mul_sub, hx, mul_smul_comm, mul_one, add_sub_cancel_left]
+
+/-- In any ring that is an `R`-algebra (scalars commute and associate), an element with `x² = h·x + 1` has left inverse `x − h·1`. -/
+theorem sub_smul_one_mul_of_sq {A : Type*} [Ring A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] {x : A} {h : R}
+    (hx : x * x = h • x + 1) : (x - h • (1 : A)) * x = 1 := by
+  rw [sub_mul, hx, smul_mul_assoc, one_mul, add_sub_cancel_left]
+
 /-- The inverse letter `σ − h·1` is a right inverse of the generator. -/
 theorem gen_mul_invLetter {q h : R} (hq : q * q = h * q + 1) (i j : Fin n) :
-    gen q h i j * (gen q h i j - h • (1 : Matrix (St n) (St n) R)) = 1 := by
-  rw [Matrix.mul_sub, gen_sq hq i j, Matrix.mul_smul, Matrix.mul_one, add_sub_cancel_left]
+    gen q h i j * (gen q h i j - h • 1) = 1 :=
+  mul_sub_smul_one_of_sq (gen_sq hq i j)
 
 /-- The inverse letter `σ − h·1` is a left inverse of the generator. -/
 theorem invLetter_mul_gen {q h : R} (hq : q * q = h * q + 1) (i j : Fin n) :
-    (gen q h i j - h • (1 : Matrix (St n) (St n) R)) * gen q h i j = 1 := by
-  rw [Matrix.sub_mul, gen_sq hq i j, Matrix.smul_mul, Matrix.one_mul, add_sub_cancel_left]
+    (gen q h i j - h • 1) * gen q h i j = 1 :=
+  sub_smul_one_mul_of_sq (gen_sq hq i j)
 
 /-- The hypothesis holds for `h = q − q⁻¹`: `q² = (q − qi)·q + 1` whenever `q·qi = 1`. -/
 theorem sq_eq_of_mul_inv {q qi : R} (hqi : q * qi = 1) : q * q = (q - qi) * q + 1 := by
@@ -94,8 +104,8 @@ theorem sq_eq_of_mul_inv {q qi : R} (hqi : q * qi = 1) : q * q = (q - qi) * q + 
 
 /-- For `h = q − q⁻¹` the letters `σ` and `σ − h·1` are mutually inverse. -/
 theorem gen_invLetter_of_mul_inv {q qi : R} (hqi : q * qi = 1) (i j : Fin n) :
-    gen q (q - qi) i j * (gen q (q - qi) i j - (q - qi) • (1 : Matrix (St n) (St n) R)) = 1 ∧
-    (gen q (q - qi) i j - (q - qi) • (1 : Matrix (St n) (St n) R)) * gen q (q - qi) i j = 1 :=
+    gen q (q - qi) i j * (gen q (q - qi) i j - (q - qi) • 1) = 1 ∧
+    (gen q (q - qi) i j - (q - qi) • 1) * gen q (q - qi) i j = 1 :=
   ⟨gen_mul_invLetter (sq_eq_of_mul_inv hqi) i j, invLetter_mul_gen (sq_eq_of_mul_inv hqi) i j⟩
 
 end QOU.MassTheory.FlipSymmetryAtOne
