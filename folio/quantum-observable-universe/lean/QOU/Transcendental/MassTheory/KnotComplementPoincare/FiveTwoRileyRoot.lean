@@ -20,7 +20,7 @@ set_option linter.style.longLine false
 
 namespace QOU.Archimedean.KnotComplementPoincare
 
-open MeasureTheory Set Matrix
+open MeasureTheory Set
 open QOU.Core.IdealGluingCombinatorics QOU.Core.IdealGluingCycles QOU.Core.RileyParabolicRepresentation
 open QOU.Core.RileyIdealTriangulations QOU.Core.RileyPoincareWords
 open QOU.Core.MobiusDivisionRing
