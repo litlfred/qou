@@ -34,3 +34,9 @@ Owner tapped "Move files, keep :val, re-scope rest" (2026-12-15). Blocked on the
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: tooling/migration. Verdict: open; platform migration or owner-gated architecture; nothing on main settles it. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+## 2026-12-20: platform blocker addressed in cat-harness-tools PR #2708 (issue #2707)
+
+The sweep now writes `test/results/script-qa/<script dir>/<stem>.script-qa.json` (qou ignores `test/results/`, so it stays off main and `qa:publish` carries it to `qa-reports`), reads that first and the legacy `<dir>/script-qa/` copy second, never writes the legacy one. Same contract as block verdicts in `pipeline/qa-paths.ts`. Tried on qou for `markov/markov_peel.py`: legacy read, history kept, results-tree copy written, git status clean.
+
+Next, once #2708 merges and qou re-pins cat-harness-tools: copy the 1,236 tracked `*/script-qa/*.script-qa.json` byte for byte to fsh-guts (owner consent: 2026-12-15 card "Move files, keep :val, re-scope rest"), remove them from main, and move the two qou readers (`computations/audits/silent_self_check_audit.py`, `computations/cal4_disguise_hunt.py`) to the same read order.
