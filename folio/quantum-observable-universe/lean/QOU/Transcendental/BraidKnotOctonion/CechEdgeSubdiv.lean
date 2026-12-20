@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidKnotOctonion.CechPLComplex
+import QOU.Transcendental.BraidKnotOctonion.CechPLComplex.ConnFamilyStar
 
 /-!
 # Stellar subdivision of an edge, as a homeomorphism (route R3, step S3b)
@@ -27,6 +27,8 @@ a citation, and `hχ` (Poincaré–Hopf) stays a hypothesis downstream.
 Bean `qou-skn4`.
 
 -- Ref: [leitner2026] lifting-and-descent, route R3, surface step S3/S4
+
+Archimedean step: T3 `continuous_fwd`. The remaining 3 statement(s) of this file are one per module in the `CechEdgeSubdiv/` chain; import `QOU.Transcendental.BraidKnotOctonion.CechEdgeSubdiv.HomeoSymmApply` for all of them.
 -/
 open Topology TopologicalSpace
 
@@ -226,29 +228,6 @@ theorem bwd_fwd (hab : a ≠ b) {q : Option V → ℝ} (hq : q ∈ Real4 (sub F 
 
 theorem continuous_fwd : Continuous (fwd (V := V) a b) :=
   continuous_pi fun w => (continuous_apply _).add (continuous_const.mul (continuous_apply _))
-
-theorem continuous_bwd : Continuous (bwd (V := V) a b) := by
-  have hm : Continuous fun p : V → ℝ => min (p a) (p b) :=
-    (continuous_apply a).min (continuous_apply b)
-  refine continuous_pi fun x => ?_
-  cases x with
-  | none => exact continuous_const.mul hm
-  | some w => exact (continuous_apply w).sub (continuous_const.mul hm)
-
-/-- **Edge subdivision is a homeomorphism of realisations.** -/
-noncomputable def homeo (F : Finset (Finset V)) (hab : a ≠ b) : PSpace (sub F a b) ≃ₜ PSpace F where
-  toFun q := ⟨fwd a b q.1, fwd_mem hab q.2⟩
-  invFun p := ⟨bwd a b p.1, bwd_mem hab p.2⟩
-  left_inv q := Subtype.ext (bwd_fwd hab q.2)
-  right_inv p := Subtype.ext (fwd_bwd hab p.1)
-  continuous_toFun := (continuous_fwd.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_bwd.comp continuous_subtype_val).subtype_mk _
-
-theorem homeo_apply (hab : a ≠ b) (q : PSpace (sub F a b)) :
-    (homeo F hab q).1 = fwd a b q.1 := rfl
-
-theorem homeo_symm_apply (hab : a ≠ b) (p : PSpace F) :
-    ((homeo F hab).symm p).1 = bwd a b p.1 := rfl
 
 /-! ### The new stars in old coordinates -/
 

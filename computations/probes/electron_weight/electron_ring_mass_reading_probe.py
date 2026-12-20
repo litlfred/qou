@@ -23,7 +23,8 @@ from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
 mp.mp.dps = 30
 q0 = mp.mpf(Q_50_DIGIT_STR)
-ME_MEV = mp.mpf("0.51099895069")   # comparison only
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+ME_MEV = +_CODATA_M_E   # comparison only
 
 checks = []
 

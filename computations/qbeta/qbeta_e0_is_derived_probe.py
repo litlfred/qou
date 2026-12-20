@@ -83,7 +83,8 @@ ROOT = HERE.parent.parent
 DPS = 30
 mp.mp.dps = DPS
 Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-M_E = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E
 C_Q = 1/(Q0 - 1)                      # q-speed of information
 HBAR_Q = (Q0 - 1)/Q0                  # one q-Planck tick is t_P = 1/hbar_q
 TWO_Q = Q0 + 1/Q0                     # the pinned loop value (qou-xf14)
