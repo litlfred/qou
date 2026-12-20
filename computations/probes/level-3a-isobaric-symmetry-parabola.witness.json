@@ -1,7 +1,7 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T10:51:39.811482+00:00",
+  "computedAt": "2026-12-20T11:07:55.462938+00:00",
   "commitSha": "d50adb012f74f6d80af26229fd872cd02e48933e",
   "assertions": [
     {
@@ -70,7 +70,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 3,
   "computation": "level-3a-isobaric-symmetry-parabola",
   "scriptFile": "level_3a_isobaric_symmetry_parabola_probe.py",
   "scriptHash": "29674d3aeca7",
@@ -83,13 +83,13 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
+    "cvxpy": "absent",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {

@@ -1,7 +1,7 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T10:53:34.875095+00:00",
+  "computedAt": "2026-12-20T11:09:07.667717+00:00",
   "commitSha": "d50adb012f74f6d80af26229fd872cd02e48933e",
   "assertions": [
     {
@@ -46,7 +46,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "simplicial-hodge-binding-and-composite-qbeta",
   "scriptFile": "simplicial_hodge_binding_and_composite_qbeta_probe.py",
   "scriptHash": "a4ff8cb0bb9a",
@@ -59,13 +59,13 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
+    "cvxpy": "absent",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
@@ -85,8 +85,8 @@
       "m_n_pred_MeV": "939.548178863163497154733500000000000000000000000000000000000",
       "m_pi_pm_MeV": "139.57039",
       "qn_t3_MeV": "0.765090485149249790793450339633060718126421813608166112240123",
-      "precompute_ms": "111744.650023000000000000000000000000000000000000000000000000",
-      "o1_sweep_eval_ms": "144.170275000000000000000000000000000000000000000000000000000"
+      "precompute_ms": "70698.7646800000000000000000000000000000000000000000000000000",
+      "o1_sweep_eval_ms": "114.577584000000000000000000000000000000000000000000000000000"
     },
     "equatorial_polar_diffusivity_and_kinetic_scales": {
       "nu_q0_over_nu1": "1.00453673777898037128755258920151636154799430021675459772277",

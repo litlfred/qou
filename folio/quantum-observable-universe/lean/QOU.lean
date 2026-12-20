@@ -1198,6 +1198,7 @@ import QOU.Core.LogFormUniqueness
 import QOU.Core.LogSinCut
 import QOU.Core.MagicNumbersBring
 import QOU.Core.MarginalRatioExtensivity
+import QOU.Core.MarkovConventionKernel
 import QOU.Core.MarkovTrace
 import QOU.Core.MassComparison
 import QOU.Core.MassComputationChainRoadmap
@@ -1367,6 +1368,7 @@ import QOU.Core.TarskiSignUnbounded
 import QOU.Core.TauComplexity
 import QOU.Core.TetHolonomy
 import QOU.Core.TetTileGroup
+import QOU.Core.OrderedRingConvexity
 import QOU.Core.ThetaStep
 import QOU.Core.TowerDissipativeReadings
 import QOU.Core.TowerHeightAttack
