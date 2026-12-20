@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.FuchsianConvergence
+import QOU.Transcendental.BraidsAndKnots.FuchsianConvergence.KzSummable
 import Mathlib.Analysis.Calculus.SmoothSeries
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv

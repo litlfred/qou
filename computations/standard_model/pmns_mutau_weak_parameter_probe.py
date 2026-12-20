@@ -18,6 +18,8 @@ import mpmath as mp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pmns_theta13_hecke_deformation_probe import sigma, reduced_word, order3  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 DPS = 50
 set_compute_dps(DPS)
@@ -89,7 +91,7 @@ def run():
             settings[name] = {"rows": rows, "distinct_reactor_q0": sorted({r["reactor_q0"] for r in rows})}
         out["arms"][arm] = {"qc": mp.nstr(qc, 20), "qw": mp.nstr(qw, 20), "checks": chk, "settings": settings}
     with open(_HERE / "pmns-mutau-weak-parameter.witness.json", "w") as f:
-        json.dump(out, f, indent=1, sort_keys=True)
+        json.dump(q0_stamped(out, "proton"), f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
         f.write("\n")
     for arm, A in out["arms"].items():
         print(arm, A["qc"], A["qw"], A["checks"])

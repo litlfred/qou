@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.BraidKnotOctonion.PLGenericSlide
+import QOU.Transcendental.BraidKnotOctonion.PLGenericSlide.SimpleExistsSlide
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import QOU.Core.PL.PlaneCollinear
 

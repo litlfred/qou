@@ -5,17 +5,17 @@ export default proposition({
   title:
     "Length-filtration spectral sequence of the Hochschild complex of $H_n(R, q)$",
   lean: {
-    ref: "qou:QOU.BraidKnot.gb_spectral_sequence_filtration",
+    ref: "qou:QOU.BraidKnot.gb_spectral_sequence_length",
     validation: "not_checked",
   },
   provedIn: {
     cite: "weibel1994",
     locator:
-      "Thm 5.4.1 (spectral sequence of a filtered complex, E_0 = F^p/F^{p+1}, E_1 = H(E_0)) and Classical Convergence Thm 5.5.1 (bounded filtration converges to H), stated for chain complexes and applied to cochains by reindexing; §9.1 (Hochschild complex, d o d = 0, HH^0 = centre) and §9.2 (separable algebras have HH^k = 0 for k >= 1). Part (1)'s filtration statements and part (2)'s weight window and page bound are proved in Lean.",
+      "Thm 5.4.1 (spectral sequence of a filtered complex, E_0 = F^p/F^{p+1}, E_1 = H(E_0)) and Classical Convergence Thm 5.5.1 (bounded filtration converges to H), stated for chain complexes and applied to cochains by reindexing; §9.1 (Hochschild complex, d o d = 0, HH^0 = centre) and §9.2 (separable algebras have HH^k = 0 for k >= 1). Part (1)'s filtration statements, part (2)'s first page (E_1 = H(E_0) with E_0 the weight-p Hochschild complex of the nil-Coxeter algebra) and part (3)'s weight window and page bound are proved in Lean.",
   },
   tracking: ["qou-qek8"],
   uses: ["def:hecke-normal-form"],
-  cites: ["geckpfeiffer2000", "weibel1994", "lux-szoke2003", "lux-pahlings2010"],
+  cites: ["geckpfeiffer2000", "weibel1994", "humphreys1990", "lux-szoke2003", "lux-pahlings2010"],
   tags: [
     "spectral-sequence",
     "cohomology",
@@ -26,6 +26,11 @@ export default proposition({
     "convergence",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-20",
+      body: "Owner card 2026-12-20 (cmsg_01H9cBvdoT3vcjHkS7QAyTqgAyAm2tS1knoN5csJWGWa6T, \"Promote the first-page remark back into the proposition?\"), option verbatim \"Promote it, cite Weibel\"; owner verbatim \"Formalize\". Part (2) is the first page, E_1^{p,k} = HH^k(gr_L H_n)_p with gr_L H_n the nil-Coxeter algebra; former part (2) is now part (3). lean.ref is QOU.BraidKnot.gb_spectral_sequence_length (GBSpectralSequenceDSquared.lean), the conjunction of gb_spectral_sequence_filtration (part (1) and part (3)'s window and page bound) and FirstPage.PermLength.perm_hecke_e1_eq_hh_nilCoxeter_full (part (2), every n; Lean indexes H_{n+1} with S_{n+1}). Supporting files: GBSpectralSequenceFirstPage (proj_coordDiff, d_0 = d_NC), GBSpectralSequenceHecke (top-length part of the Hecke table is nil-Coxeter), GBSpectralSequenceHeckeExists (Hecke constants exist and are unique), GBSpectralSequencePerm (S_{n+1} via inversions), GBSpectralSequenceE1 (E_1 = H(E_0), Weibel 5.4), GBSpectralSequenceDSquared (d o d = 0, associativity). The superseded remark rem:gb-spectral-sequence-first-page and this block's previous wording are in fsh-guts. Bean qou-6ks0.",
+    },
     {
       kind: "status",
       date: "2026-12-11",

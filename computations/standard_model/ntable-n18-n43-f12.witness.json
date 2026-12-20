@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T13:52:44.938120+00:00",
-  "commitSha": "18ecb02cb10101467acc893dea6315c9b54a61cb",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-19T11:45:50.055460+00:00",
+  "commitSha": "b09143502a07819efcb9c5d3d7e0d9573728d17f",
   "assertions": [
     {
       "name": "n18_product_madelung_and_divided_power_log_identities",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 5,
   "computation": "ntable-n18-n43-f12",
   "scriptFile": "ntable_n18_n43_f12_probe.py",
-  "scriptHash": "b03def9d6300",
-  "scriptCommitSha": "18ecb02cb10101467acc893dea6315c9b54a61cb",
+  "scriptHash": "abcdf72c6bed",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -74,15 +74,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -158,11 +155,11 @@
       "c2_internal_electron_vertex_F1_at_q0": "0.6911664783584445261477195309790462066142411186780995347696930553188189330789845369877",
       "c2_internal_electron_vertex_F2_all_n_ge_3": "0.0",
       "external_strand_vertex_F2_defect_at_q0": "-0.09981628672704789353044258777549184375622304870166713621965420300123100020151819033278",
-      "inv_alpha_em_formB_at_q0_85dps": "137.0359992713411341151215889253484585354435573925035363872066164021590245281406996405",
-      "schwinger_1loop_ae_alpha_over_2pi_85dps": "0.001161409731298102932107043551858694734435083181294715922168703750371656312337121346580",
-      "g_electron_1loop_q0_85dps": "2.002322819462596205864214087103717389468870166362589431844337407500743312624674242693",
+      "inv_alpha_em_formB_at_q0_85dps": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112",
+      "schwinger_1loop_ae_alpha_over_2pi_85dps": "0.001161409732521841290269772747502523731415945823236729997400110071975232573027855093835",
+      "g_electron_1loop_q0_85dps": "2.002322819465043682580539545495005047462831891646473459994800220143950465146055710188",
       "pdg2024_ae_comparison_boundary": "0.001159652180590000000000000000000000000000000000000000000000000000000000000000000000000",
-      "schwinger_1loop_rel_pct_vs_pdg2024": "0.1515584360138690322266909866506056681447887117895702803874594292031858815479094670327",
+      "schwinger_1loop_rel_pct_vs_pdg2024": "0.1515585415401965505454909638772321136041113436673520910789556432228441749525545843537",
       "scope_conclusion": "Proves over arbitrary non-commutative [Ring A] the Pauli-Dirac Clifford Weizenbock identity (sigma . Pi)^2 = Pi^2 - e (sigma . B) fixing tree-level g_0 = 2, and proves that under C2 (H_3 conditional-expectation retraction E_{n,3}(iota_{3,n}(v)) = v followed by Z(H_3) projection) any internal (sigma_0, sigma_1) electron vertex preserves F_1 = q^3(q^4+1)/(q^2+1)^2 and F_2 = 0 (g_0 = 2) identically across all tower heights n >= 3, whereas an external-strand vertex yields F_2 = -q/(q^2+1)^3 < 0; C2 itself remains an honestly named reading (reserved N62 / F12), contrasted without selection against the 1-loop Schwinger shift a_e^{(1)} = alpha_EM(q_0)/(2 pi) = 0.00116141."
     }
   },

@@ -10,6 +10,7 @@ from mass_at_3A_proper import atom_braid_word_3A
 import mass_binding_dashboard as D
 h = F.h
 import chi_general_word as _cgw
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 _orig = _cgw.chi_all_lambda_any
 def _fast(word, n, **kw):
     kw['fast'] = (n >= 12)
@@ -60,7 +61,7 @@ def main():
         for tag, (a, fr_) in (('raw', r), ('framed', f)):
             B = alpha * mp.log(fr_ / a)
             row[f'B_{tag}'] = mp.nstr(B, 10); row[f'Berr_pct_{tag}'] = mp.nstr((B - bame) / bame * 100, 6)
-        res[name] = row; print(name, json.dumps(row), flush=True)
-        Path(__file__).with_name('framed_complete_graph_%s.out.json' % name).write_text(json.dumps(row, indent=1))
+        res[name] = row; print(name, json.dumps(row, default=_mpf_strict_json_default), flush=True)
+        Path(__file__).with_name('framed_complete_graph_%s.out.json' % name).write_text(json.dumps(row, indent=1, default=_mpf_strict_json_default))
 
 if __name__ == '__main__': main()

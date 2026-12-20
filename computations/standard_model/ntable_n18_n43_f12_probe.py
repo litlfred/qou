@@ -404,8 +404,9 @@ def main() -> int:
     # 1-loop Schwinger shift a_e^{(1)} = alpha_EM(q_0) / (2 pi) from closed-form Bring-Schwinger cubic:
     h_hab = d0 / (eight * mp.pi)
     t_em = q0 * _qbal(9, q0, qi) * _qbal(10, q0, qi) + two / (three * mp.pi)
+    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_em_q0 = _solve_real_cubic_closed_form(
-        (hbar_q0 ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+        (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
     )
     inv_alpha_em_q0 = one / alpha_em_q0
     ae_schwinger_1loop = alpha_em_q0 / (two * mp.pi)
