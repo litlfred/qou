@@ -6,6 +6,7 @@ import Mathlib.NumberTheory.LSeries.RiemannZeta
 import QOU.Transcendental.MathlibExt.Polylog.Clausen
 import QOU.Transcendental.MathlibExt.Polylog.Clausen.Cl2PiDivTwoEqCatalanSeries
 import QOU.Transcendental.BraidKnotOctonion.Clausen
+import QOU.Transcendental.BraidKnotOctonion.Clausen.HasDerivAtCl2
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 
 /-!

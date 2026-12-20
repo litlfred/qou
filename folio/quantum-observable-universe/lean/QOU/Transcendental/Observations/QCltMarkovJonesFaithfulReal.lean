@@ -1,5 +1,6 @@
 import QOU.Observations.QCltMarkovJonesFaithful
 import QOU.Transcendental.Observations.QCltMarkovJonesLawS
+import QOU.Transcendental.Observations.QCltMarkovJonesLawS.LawSEqJones
 
 /-!
 # Transcendental Measure-Theoretic Layer of `QCltMarkovJonesFaithful`

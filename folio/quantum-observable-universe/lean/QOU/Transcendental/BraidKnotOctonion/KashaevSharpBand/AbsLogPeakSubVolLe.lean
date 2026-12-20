@@ -1,6 +1,7 @@
 import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand.PeakMainEqVol
 import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand
 import QOU.Transcendental.BraidKnotOctonion.KashaevLogAsymptotic
+import QOU.Transcendental.BraidKnotOctonion.KashaevLogAsymptotic.LeLogKashaev
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 import Mathlib.Analysis.Real.Pi.Bounds
