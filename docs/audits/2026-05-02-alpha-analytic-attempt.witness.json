@@ -1,59 +1,68 @@
 {
   "computation": "alpha-analytic-attempt",
-  "computedAt": "2026-05-03T00:24:44.395838+00:00",
-  "alpha_fit_target": 339.4,
+  "computedAt": "2026-12-15T23:32:23.673243+00:00",
+  "alpha_fit_target": "339.4",
   "predictions_me": [
     {
-      "expr": "m_e \u00b7 6 / z\u00b3",
-      "val_MeV": 24.628247026766434
+      "expr": "m_e · 6 / z³",
+      "val_MeV": "13.33070311709872645989971154802724033281155806293093463764597287919587015471990050538"
     },
     {
-      "expr": "m_e \u00b7 6 \u00b7 [3]_q / z\u00b3",
-      "val_MeV": 74.96114861948611
+      "expr": "m_e · 6 · [3]_q / z³",
+      "val_MeV": "40.57474384161723721893572923118104428143741416514222140580514420535665825336559327113"
     },
     {
-      "expr": "m_e \u00b7 [9]_q!/[6]_q! / z\u00b3",
-      "val_MeV": 2901.7676547806236
+      "expr": "m_e · [9]_q!/[6]_q! / z³",
+      "val_MeV": "1570.659911436263081632227347433506494893407269840117857339364371265797948354111460785"
     },
     {
-      "expr": "m_e \u00b7 m_\u03bc/m_e",
-      "val_MeV": 105.65837550630283
+      "expr": "m_e · m_μ/m_e",
+      "val_MeV": "105.6583754956732800630000000000000000000000000000000000000000000000000000000000000000"
     },
     {
-      "expr": "m_e \u00b7 m_\u03bc/m_e \u00b7 z\u00b3",
-      "val_MeV": 13.15351081636002
+      "expr": "m_e · m_μ/m_e · z³",
+      "val_MeV": "24.30088729857617966395003106654309916253551091054549482792490894031938351366522517856"
     }
   ],
   "predictions_e0": [
     {
-      "expr": "E_0 \u00b7 6 / z\u00b3",
-      "val_MeV": 201.41081792298925
+      "expr": "E_0 · 6 / z³",
+      "val_MeV": "109.0190492446129849799807458760878292289362085881035586260079906941225669393149692091"
     },
     {
-      "expr": "E_0 \u00b7 m_\u03bc/m_e / 2.5",
-      "val_MeV": 345.63141758340316
+      "expr": "E_0 · m_μ/m_e / 2.5",
+      "val_MeV": "345.6314506470096434428083893310394568382973030123245202917007922266346832052034591300"
     },
     {
-      "expr": "E_0 \u00b7 [82]_q",
-      "val_MeV": 103895.13304027346
+      "expr": "E_0 · [82]_q",
+      "val_MeV": "103895.0563913392848702213711631267158312421783956977303238192490028706588101999839858"
     },
     {
-      "expr": "E_0 \u00b7 81",
-      "val_MeV": 338.496606177453
+      "expr": "E_0 · 81",
+      "val_MeV": "338.4966390496575556129465248953073111234734062043632543990239873762491878985543292604"
     },
     {
-      "expr": "E_0 \u00b7 82",
-      "val_MeV": 342.6755766240882
+      "expr": "E_0 · 82",
+      "val_MeV": "342.6756099021224637069335190298172779274669050463924303792588514179312766380426543130"
     },
     {
-      "expr": "E_0 \u00b7 80 \u00b7 z\u00b2/z\u00b2",
-      "val_MeV": 334.31763573081776
+      "expr": "E_0 · 80 · z²/z²",
+      "val_MeV": "334.3176681971926475189595307607973443194799073623340784187891233345670991590660042078"
     }
   ],
   "closest_prediction": {
-    "expr": "E_0 \u00b7 81",
-    "value_MeV": 338.496606177453,
-    "error_pct": -0.26617378389717217
+    "expr": "E_0 · 81",
+    "value_MeV": "338.4966390496575556129465248953073111234734062043632543990239873762491878985543292604",
+    "error_pct": "-0.2661640985098539737930097538870621321527972291210210963394262297439045673086831878623"
   },
-  "interpretation": "Framework-only attempts to predict \u03b1 without AME data. Best framework prediction (m_e \u00b7 6 / z\u00b3) lands far from \u03b1_fit; the missing ingredient is \u27e8\u03a6_q\u27e9 averaged over triple-type Markov traces, a finer structural quantity than the level-0 hybrid currently provides. \u03b1 stays empirically calibrated until this gap is closed."
+  "interpretation": "Framework-only attempts to predict α without AME data. Best framework prediction (m_e · 6 / z³) lands far from α_fit; the missing ingredient is ⟨Φ_q⟩ averaged over triple-type Markov traces, a finer structural quantity than the level-0 hybrid currently provides. α stays empirically calibrated until this gap is closed.",
+  "scriptFile": "audit_2026_05_02_alpha_analytic_attempt.py",
+  "durationMs": 0,
+  "scriptHash": "424eae33effd",
+  "scriptCommitSha": "83ff78b382a099b538b43e8fc3876f95422e2105",
+  "commitSha": "83ff78b382a099b538b43e8fc3876f95422e2105",
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

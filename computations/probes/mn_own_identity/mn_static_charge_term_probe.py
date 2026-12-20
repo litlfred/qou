@@ -2,6 +2,13 @@
 L' = D^2 + S, S = QPair * hol (QPair = 0 on W_p, -1/3 on W_n); electron S = 0 (no quark strands).
 E = lambda * T(L'), lambda = m_e / T(L'_e). Exact sympy; mpmath 60 dps at the proton pin. No float64.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json, itertools, sympy as sp, mpmath as mp
 from qou_substrate import constants as C
 
@@ -53,5 +60,5 @@ for name, (Tp, Tn, Te, DS) in arms.items():
         "limit_q_to_1": str(sp.limit(ratio, q, 1)),
     }
 res["comparison_printed_after"] = "CODATA m_n - m_p = 1293.33 keV (context only; nothing selected)"
-s = json.dumps(res, indent=2); print(s)
+s = json.dumps(res, indent=2, default=_mpf_strict_json_default); print(s)
 open(__file__.replace('.py', '.out.json'), 'w').write(s + "\n")

@@ -48,6 +48,13 @@ Run:  python3 -u lp_dual_kkt_residual_50dps.py 2>&1 | tee /tmp/kkt.log
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json
 import subprocess
 import sys
@@ -97,7 +104,7 @@ def solve(G_str, t_str, n_target: str, m_bound: str, prec_bits: int = 167) -> di
     payload = {"t": t_str, "G": G_str, "n_target": n_target,
                "m_bound": m_bound, "dual_tol": "1e-9",
                "prec_bits": int(prec_bits)}
-    proc = subprocess.run([str(binp)], input=json.dumps(payload),
+    proc = subprocess.run([str(binp)], input=json.dumps(payload, default=_mpf_strict_json_default),
                           capture_output=True, text=True)
     if proc.returncode != 0:
         raise RuntimeError(f"clarabel exit {proc.returncode}: {proc.stderr[:300]}")

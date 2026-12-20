@@ -93,12 +93,16 @@ import hecke_core_legacy as H  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 # Module-scope constants below are built at import time; mpmath's default is
 # 15 dps, so raise it first (import-time dps ratchet).
 set_compute_dps()
 
-ATOMS = [(1, 1, "2H"), (1, 2, "3H"), (2, 1, "3He"), (2, 2, "4He"), (3, 3, "6Li")]
+ATOMS = [(*_nuclide(_lab).zn, _lab) for _lab in ("2H", "3H", "3He", "4He", "6Li")]
 CAPS_2H = (6, 8, 10)
 ZERO = mp.mpf("1e-40")
 CHECKS: list[tuple[str, bool]] = []

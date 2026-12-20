@@ -38,6 +38,7 @@ Run (~20–40 min):
 """
 from __future__ import annotations
 
+import json
 import sys
 import time
 from pathlib import Path
@@ -61,7 +62,11 @@ set_compute_dps()
 E_SUM = 64            # winding window: at |w| = q₀² the terms peak O(30)
                       # near e ≈ 30–40 and fall below 1e-10 by e ≈ 55–60
                       # (I(0,60)·q₀^{120} ≈ 5.6e-11); E = 64 adds margin.
-TOWER_REF = mp.mpf("0.42764420131745803633")   # honest w=1 tower (13d, #4433/g3)
+# honest w=1 tower (13d, #4433/g3), READ from its witness, not typed (qou-g158)
+TOWER_REF = mp.mpf(json.loads(
+    (Path(__file__).resolve().parents[2] / "computations" / "probes"
+     / "qbeta-3bp8-sigma12-substrate.witness.json").read_text()
+)["data"]["entry_values"]["S11"]["value"])
 # T4 sheets — DERIVED from the canonical q₀ (bean qou-vbw1), not typed. The
 # former 8-digit literals 0.05894648 / 0.20323503 were inverted at a q₀ that
 # was a unit conflation (h = q₀ − 1/q₀ read as 2·ln q₀). Still A_ω-conditioned.

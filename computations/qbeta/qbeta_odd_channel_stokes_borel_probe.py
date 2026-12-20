@@ -86,18 +86,19 @@ import mpmath as mp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 import qbeta_dladder_generating_function_structure_probe as P  # noqa: E402
 
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()  # package default; was 60 (bean qou-q5pf)
 R3 = sp.sqrt(3)
 
 CANDIDATES = {
     "1/(2pi)": 1 / (2 * mp.pi),
-    "Vol(4_1)/(4pi)": mp.mpf("2.02988321281930725") / (4 * mp.pi),
+    "Vol(4_1)/(4pi)": 2 * mp.clsin(2, mp.pi / 3) / (4 * mp.pi),
     "sqrt3/(4pi)": mp.sqrt(3) / (4 * mp.pi),
     "1/(2sqrt3)": 1 / (2 * mp.sqrt(3)),
     "pi/18": mp.pi / 18,
     "1/6": mp.mpf(1) / 6,
     "1/pi": 1 / mp.pi,
-    "Vol(4_1)/pi": mp.mpf("2.02988321281930725") / mp.pi,
+    "Vol(4_1)/pi": 2 * mp.clsin(2, mp.pi / 3) / mp.pi,
 }
 
 

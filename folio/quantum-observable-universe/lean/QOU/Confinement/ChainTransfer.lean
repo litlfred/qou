@@ -7,12 +7,11 @@
   commute with the bonds that touch it, the same word is an ORDERED product of
   local steps `V 0 · (V 1 · B 0) · (V 2 · B 1) · …` — the discrete
   path-ordered product along the chain.  `chainTransfer` is the matching
-  ordered product of per-step transfer matrices.
+  ordered product of per-step transfer operators in any monoid (in particular `Module.End R V`).
 
   Ref: [leitner2026] thread "Try polytope methods for three particles", PR #10243.
 -/
 import Mathlib.Algebra.Group.Commute.Defs
-import Mathlib.Data.Matrix.Mul
 
 namespace QOU.Confinement.ChainTransfer
 
@@ -74,24 +73,25 @@ end Word
 
 section Transfer
 
-variable {R : Type*} [CommRing R] {k : ℕ}
+variable {A : Type*} [Monoid A]
 
-/-- Ordered product of per-step transfer matrices `T 0 * T 1 * … * T (n-1)`. -/
-def chainTransfer (T : ℕ → Matrix (Fin k) (Fin k) R) : ℕ → Matrix (Fin k) (Fin k) R
+/-- Ordered product of per-step transfer operators `T 0 * T 1 * … * T (n-1)` in any monoid
+(in particular `Module.End R V`). -/
+def chainTransfer (T : ℕ → A) : ℕ → A
   | 0 => 1
   | n + 1 => chainTransfer T n * T n
 
 /-- **Cut rule.** The transfer over `m + n` steps is the transfer over the first `m`
 steps times the transfer over the remaining `n` (shifted) steps.  This is the
 statement that the chain contracts one cut at a time. -/
-theorem chainTransfer_add (T : ℕ → Matrix (Fin k) (Fin k) R) (m : ℕ) :
+theorem chainTransfer_add (T : ℕ → A) (m : ℕ) :
     ∀ n, chainTransfer T (m + n) = chainTransfer T m * chainTransfer (fun i => T (m + i)) n
   | 0 => by simp [chainTransfer]
   | n + 1 => by
       have ih := chainTransfer_add T m n
       show chainTransfer T (m + n) * T (m + n) = _
       rw [ih]
-      simp [chainTransfer, Matrix.mul_assoc]
+      simp [chainTransfer, mul_assoc]
 
 end Transfer
 

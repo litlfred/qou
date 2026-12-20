@@ -9,7 +9,7 @@ import Mathlib.Algebra.RingQuot
 # `U_q(sl₂)` as an algebra, its coproduct, and its matrix-coefficient form
 
 The corpus had `U_q(sl₂)` only through its representations
-(`BraidKnotOctonion/QuantumSl2Fundamental.lean`, `Rep.tensor`). This file presents the
+(`BraidKnotOctonion/QuantumSl2RepAlgebra.lean`, `RepIn.tensor`). This file presents the
 algebra over a generic commutative ring `R`, with `q : Rˣ` and a scalar `c` standing for
 `(q - q⁻¹)⁻¹`:
 

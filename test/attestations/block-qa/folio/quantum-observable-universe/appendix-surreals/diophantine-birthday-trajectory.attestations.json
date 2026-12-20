@@ -1,0 +1,429 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-surreals/diophantine-birthday-trajectory",
+    "path": "folio/quantum-observable-universe/appendix-surreals/diophantine-birthday-trajectory"
+  },
+  "criteria": {
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "25ff9ee9e6af",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:03:50.472Z",
+        "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
+        "severity": "major",
+        "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "e1887582eda4",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:07:37.968Z",
+        "reviewed_sha": "9c1703f679593b54f11f03b2688828ccbd210fb1",
+        "severity": "major",
+        "evidence": "'for a reason that is a theorem rather than a hope' and 'the redirection is not a change of wording; it moves to...' were manufactured; 'a *formalisation*, not a proof' and 'not open - it is **impossible**' ARE the block's thesis and are kept",
+        "notes": "fixes applied: -> 'and for a reason that is a theorem:'; -> 'So the redirection moves to a criterion that survives...'"
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "25ff9ee9e6af",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:03:50.511Z",
+        "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
+        "severity": "major",
+        "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "e1887582eda4",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:07:37.889Z",
+        "reviewed_sha": "9c1703f679593b54f11f03b2688828ccbd210fb1",
+        "severity": "major",
+        "evidence": "section header was a setup-then-reframe: 'The obstruction does not transfer, and it nearly did' - the second clause carried the drama, not the content",
+        "notes": "fix applied: header -> 'The obstruction does not transfer'"
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "25ff9ee9e6af",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:03:50.550Z",
+        "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
+        "severity": "minor",
+        "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "e1887582eda4",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:07:38.048Z",
+        "reviewed_sha": "9c1703f679593b54f11f03b2688828ccbd210fb1",
+        "severity": "minor",
+        "evidence": "16 spaced em-dashes in ~940 words (~1 per 59) - the highest density in this batch; many append clauses a comma or full stop would carry ('- the path -', '- and *every* real is approximable to order 1 for free', '- and returns the **additive-combinatorics** result')",
+        "notes": "proposed: the appositive glosses can stay; recast the appending dashes. Not applied: it is a whole-block pass, beyond the 2-sentence inline limit"
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "25ff9ee9e6af",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:03:50.589Z",
+        "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
+        "severity": "minor",
+        "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "e1887582eda4",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:08:00.218Z",
+        "reviewed_sha": "82b146b27bc262e44d68e3a3853f84ab74a5b341",
+        "severity": "minor",
+        "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates; re-recorded after the inline fixes",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "25ff9ee9e6af",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:03:50.627Z",
+        "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
+        "severity": "major",
+        "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "e1887582eda4",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:07:37.929Z",
+        "reviewed_sha": "9c1703f679593b54f11f03b2688828ccbd210fb1",
+        "severity": "major",
+        "evidence": "two quotable closers: 'The bracket rate is the denominator, not the discriminator.' (wordplay) and '...is a proved implication, not a slogan.'",
+        "notes": "fixes applied: first sentence deleted (the preceding sentence already states the point); second trimmed to '...is a proved implication.'"
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "25ff9ee9e6af",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:03:50.666Z",
+        "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
+        "severity": "major",
+        "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "e1887582eda4",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:07:38.008Z",
+        "reviewed_sha": "9c1703f679593b54f11f03b2688828ccbd210fb1",
+        "severity": "major",
+        "evidence": "'the distinction matters more than usual here' narrates the emphasis rather than placing it",
+        "notes": "fix applied: -> 'the distinction matters here, because ...' (the three mislabelings that justify it are retained)"
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "25ff9ee9e6af",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:03:50.706Z",
+        "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
+        "severity": "major",
+        "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "e1887582eda4",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:08:00.258Z",
+        "reviewed_sha": "82b146b27bc262e44d68e3a3853f84ab74a5b341",
+        "severity": "major",
+        "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates; re-recorded after the inline fixes",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "25ff9ee9e6af",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:03:50.745Z",
+        "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
+        "severity": "minor",
+        "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "e1887582eda4",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:08:00.301Z",
+        "reviewed_sha": "82b146b27bc262e44d68e3a3853f84ab74a5b341",
+        "severity": "minor",
+        "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates; re-recorded after the inline fixes",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "25ff9ee9e6af",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:03:50.786Z",
+        "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
+        "severity": "minor",
+        "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "e1887582eda4",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:08:00.343Z",
+        "reviewed_sha": "82b146b27bc262e44d68e3a3853f84ab74a5b341",
+        "severity": "minor",
+        "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates; re-recorded after the inline fixes",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "25ff9ee9e6af",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:03:50.826Z",
+        "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
+        "severity": "minor",
+        "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "e1887582eda4",
+          "ts": "d8c4c20b14e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T07:08:00.383Z",
+        "reviewed_sha": "82b146b27bc262e44d68e3a3853f84ab74a5b341",
+        "severity": "minor",
+        "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates; re-recorded after the inline fixes",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9c8f5b2e0f11",
+          "ts": "f2d49beb7e05",
+          "lean": "168b248e5b46",
+          "lean_statement": "6a6b6db2f0a8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:55:45.714Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "minor",
+        "evidence": "appendix-surreals/diophantine-birthday-trajectory.md:44 'a run of $k$ identical signs **freezes one endpoint**' and :55 '\\Bigl(\\text{runs of length } \\ge n t \\text{ for infinitely many } n\\Bigr)' vs lean/QOU/Observations/DiophantineBirthdayTrajectory.lean:330-333 '(∀ (α : ℝ) (t : ℕ), Irrational α → (∀ N : ℕ, ∃ n, N ≤ n ∧ Bracketed (expandState α n) ∧ (expandState α n).gap ≤ 1 ∧ ∀ j, j < n * t → ((expandState α (n + j)).value : ℝ) < α) → LiouvilleWith (t : ℝ) α)'",
+        "notes": "Lean diophantine_birthday_trajectory (QOU/Observations/DiophantineBirthdayTrajectory.lean:320, sorry-free, std axioms) matches the birthday-predicate collapse, rational-shift invariance, LiouvilleWith 2 separation, Liouville direction with liouvilleNumber 2, and the Roth-conditional separation (Roth taken as the explicit hypothesis RothExponent, as the narrative says). But the run implication is proved only for runs of + signs (value < alpha at every step) with t : ℕ, while the statement asserts it for runs of k identical signs of either kind. Fix: add the symmetric − case (value > alpha, frozen lower endpoint) to liouvilleWith_of_frequent_runs and the bundle (or an Or of both), or narrow the .md to + runs and natural t."
+      },
+      {
+        "field_hash": {
+          "md": "9c8f5b2e0f11",
+          "ts": "f2d49beb7e05",
+          "lean": "92f4777c3f52",
+          "lean_statement": "3e0ae9506021"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:25:17.508Z",
+        "reviewed_sha": "7c258d1083ad4a0851d1af5803aaf1b724fe3259",
+        "notes": "diophantine_birthday_trajectory now takes runs of either sign (Or of value<alpha / alpha<=value, via liouvilleWith_of_frequent_sign_runs and the new minus-run chain freezing lo), matching the statement's 'run of k identical signs freezes one endpoint'; other clauses unchanged and faithful (Roth as explicit RothExponent hypothesis). Minor: t ranges over N in Lean, which the .md leaves implicit. Sorry-free, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "9c41bbb235f6",
+          "ts": "f2d49beb7e05"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:surreals-agreement-rereview-2026-12-08 at 2026-12-08T01:25:17.508Z (md hash 9c8f5b2e0f11) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:surreals-agreement-rereview-2026-12-08",
+          "reviewed_at": "2026-12-08T01:25:17.508Z",
+          "md": "9c8f5b2e0f11"
+        }
+      }
+    ]
+  }
+}

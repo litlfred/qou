@@ -313,7 +313,6 @@ theorem eq_const_mul_of_same_theta_multiplier_puncturedBall
     (hΘ_zero : ∀ z : ℂ, z ≠ 0 → (Θ z = 0 ↔ ∃ k : ℤ, z = p ^ k * w₀))
     (hΘ_deriv : deriv Θ w₀ ≠ 0) :
     ∃ c : ℂ, ∀ z ∈ Metric.ball (0 : ℂ) R \ {(0 : ℂ)}, Φ z = c * Θ z := by
-  classical
   have hp0 : 0 < ‖p‖ := lt_trans zero_lt_one hp
   have hp_ne : p ≠ 0 := norm_pos_iff.mp hp0
   have hΘ_an : AnalyticOnNhd ℂ Θ {(0 : ℂ)}ᶜ := hΘ.analyticOnNhd isOpen_compl_singleton

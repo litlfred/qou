@@ -29,7 +29,6 @@ set_option autoImplicit false
 
 namespace QOU.Optimization.EDMultiplier
 
-open Matrix
 open QOU.Optimization.LagrangianCollisionFlow
 
 section OrderedFieldBounds

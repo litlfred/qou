@@ -22,7 +22,7 @@ class QaBlockVerdictsTests(unittest.TestCase):
         stem = mod.resolve_block_stem("tbl:unified-iterative-correction-table-data")
         self.assertEqual(
             stem.as_posix(),
-            "folio/quantum-observable-universe/mass-theory/unified-iterative-correction-table-data",
+            "folio/quantum-observable-universe/observations/unified-iterative-correction-table-data",
         )
         report = mod.collect_verdicts(stem, min_chars=400)
         self.assertGreaterEqual(report["count"], 1)

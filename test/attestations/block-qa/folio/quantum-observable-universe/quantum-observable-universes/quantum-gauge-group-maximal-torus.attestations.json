@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/quantum-gauge-group-maximal-torus",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/quantum-gauge-group-maximal-torus"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b80099e9b742",
+          "ts": "dd3101fa01bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-15279-5a1c37cc",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T21:52:06.295Z",
+        "reviewed_sha": "56253b9b75e755722c0162f0d9155c024f2bbb98",
+        "notes": "Independent subagent review (session 5a1c37cc, #15279): quantum-gauge-group-maximal-torus.md:1-4 and -proof.md:1-5 match OqSU2Characters.lean (charConv_diagChar, diagChar_injective, char_eq_diagChar, charEquivUnits, exists_nondiag_char_at_one) 1-to-1 over [CommRing R] (q : R^x, q^2 - 1 in R^x for Clause 1, [Nontrivial R] at q = 1 for Clause 2); Tannaka-Krein Aut^x(tau) reading and Haar invariance under [k+1]_{q^2} in R^x isolated in Remark."
+      }
+    ]
+  }
+}

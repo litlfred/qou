@@ -1,4 +1,4 @@
-# Conjecture: per-irrep character differences factor via $\Phi_{4 f_\lambda}(q)$
+**Conjecture: per-irrep character differences factor via $\Phi_{4 f_\lambda}(q)$**
 
 The closed-form data from [All three $V_\lambda$ per-irrep character difference closed forms with **cyclotomic factor pattern**](#rem:chi-per-irrep-cyclotomic-closed-forms) exposes a specific pattern for the per-irrep character differences:
 
@@ -10,7 +10,7 @@ $$
 
 where $f_\lambda = n! / H(\lambda)$ is the number of standard Young tableaux of shape $\lambda$. This is equivalently the dimension of $V_\lambda$ as a representation of $S_n$. The character differences factor via $\Phi_d(q)$ with $d$ tied to the irrep's content sum or Frobenius rank.
 
-## $n = 3$ verification
+**$n = 3$ verification**
 
 | $\lambda$ | $H(\lambda)$ | $f_\lambda = 3!/H$ | $d_\lambda = 4 f_\lambda$ | $\Phi_{d_\lambda}(q)$ | Observed factor |
 |---|---:|---:|---:|---|---|
@@ -20,7 +20,7 @@ where $f_\lambda = n! / H(\lambda)$ is the number of standard Young tableaux of 
 
 All three match the proved closed-form numerators $-(q^2-1) \cdot \Phi_{d_\lambda}^{m_\lambda}$ exactly.
 
-## Multiplicity formula
+**Multiplicity formula**
 
 At $n = 3$, the total numerator degree is 6 over a $(q^2-1)$ factor of degree 2. The exponent $m_\lambda$ satisfies:
 
@@ -34,7 +34,7 @@ This total cyclotomic degree is fixed at 4 by the typed-$B_3$ word length. One v
 - $V_{(2,1)}$: $\varphi(8) = 4$, $m_{(2,1)} = 4/4 = 1$.
 - $V_{(1,1,1)}$: $\varphi(4) = 2$, $m_{(1,1,1)} = 4/2 = 2$.
 
-## Predicted cyclotomic structure at $n = 4$
+**Predicted cyclotomic structure at $n = 4$**
 
 The conjecture extrapolates to the five $H_4(q)$ irreps:
 
@@ -47,13 +47,13 @@ The conjecture extrapolates to the five $H_4(q)$ irreps:
 | $(1,1,1,1)$ | $24$ | $1$ | $4$ | $q^2 + 1$ |
 
 
-## Significance
+**Significance**
 
 If the conjecture holds at all $n$, it provides a structural prediction for the per-irrep contribution to $\mathrm{tr}_M$ as a function of purely combinatorial partition data ($f_\lambda$, $H(\lambda)$, $c(\lambda)$). Combined with the Wenzl-bridge $y_\lambda$ weights and the precision-ladder $c_k$ extraction, this closes the categorical-chain derivation at every order for arbitrary multi-baryon typed braids. For example, $B_3 \to c_k$ for the proton/neutron, $B_6 \to c_k$ for the deuteron, $B_9 \to c_k$ for tritium or ${}^3$He, and $B_{12} \to c_k$ for the $\alpha$-particle (${}^{4}$He).
 
 This cyclotomic structure also provides a literature bridge to Ariki-Koike cyclotomic Hecke algebras, where Specht modules decompose along $\Phi_d(q)$ factors.
 
-## Verified cases
+**Verified cases**
 
 For the three irreducibles $V_{(3)}$, $V_{(2,1)}$ and $V_{(1,1,1)}$ of $H_3(q)$, the conjectured numerator is proved to equal the proved closed-form numerator. The general statement remains conjectural.
 

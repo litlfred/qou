@@ -175,7 +175,7 @@ def main() -> int:
         "an additional axis of categorical distinctness between the "
         "three candidates."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     w.add_parameter("dps", 80)
     w.add_parameter("q_0", mp.nstr(Q0, 50))
     w.add_data("rows", rows)

@@ -1,0 +1,1165 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum",
+    "path": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.",
+        "reviewed_at": "2026-08-08T08:22:35.606Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "a81b38a6e5f0",
+          "ts": "b258e70e97d7",
+          "lean": "51c5bb0a705c",
+          "lean_statement": "e61b3696b7ac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-9iqh-ch1-4-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:22:57.098Z",
+        "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
+        "notes": "Remediated raw labels / formalisation / branch commentary into direct third-person Milnor mathematical prose (qou-9iqh, qou-vbjg Ch1-4)."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "5ac8d58276a2",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "5ac8d58276a2",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "96553d059106",
+          "ts": "a8170904835a",
+          "lean": "07322a2a854a",
+          "lean_statement": "29c9de1f70bb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:11.512Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "vacuous: the headline identity is the structure field period_eq (sw-period-residue-sum.lean:73); period_eq_zero_of_total_residue_vanishes (:110) is rw [S.period_eq, h, mul_zero].",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "d6fe837d25b2",
+          "ts": "2d4e747d08db",
+          "lean": "33fa7f3009fd",
+          "lean_statement": "29c9de1f70bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:27:25.199Z",
+        "reviewed_sha": "f8b689380cd70e5c42675d4989f283d198000003",
+        "evidence": "supersedes the 2026-12-07 vacuity fail, which was about the placeholder Lean declaration: the block no longer has a lean field (case (c), provedIn + Lean bean; fix round f8b689380), and the narrative proof is substantive (checked round 2)"
+      }
+    ],
+    "voice-statement-no-interpretation": [
+      {
+        "field_hash": {
+          "md": "602168a02862",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.036009Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.036009Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Statement is a bare mathematical claim."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "602168a02862",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.036009Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.036009Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "The block content is well-aligned with the chapter scope."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact analytic reduction converting the Seiberg-Witten period into a finite algebraic residue sum over branch points.",
+        "reviewed_at": "2026-07-08T13:07:24.000Z",
+        "reviewed_sha": "5a415a68635d9f9d0adcbd8e8c77b3980bf2f45a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "602168a02862",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "wall-side-statement": [
+      {
+        "field_hash": {
+          "md": "602168a02862",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.036009Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.036009Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Statement respects the chapter's base-ring regime."
+      }
+    ],
+    "wall-side-proof": [
+      {
+        "field_hash": {
+          "md": "602168a02862",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.036009Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.036009Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Proof machinery matches the statement regime."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
+        "reviewed_at": "2026-07-08T00:54:12.000Z",
+        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "0f0e11cde617",
+          "ts": "e1eb74ceaf5d",
+          "lean": "51c5bb0a705c",
+          "lean_statement": "e61b3696b7ac"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T22:00:11.278Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "[sidecar review 2026-11-15, issue #8030] Lean `sw_period_eq_residue_sum` returns the structure field `period_eq` verbatim; its own docstring calls it \"a projection, not a derivation\" (self-assuming). The derived content is `period_eq_zero_of_total_residue_vanishes`, which is not what the `.ts` ref names. prf: the bounding-cycle residue formula is the standard residue theorem and is fine. But the prf places the poles of a form on the exceptional divisor 𝒮_c ≅ ℙ¹ \"at the branch points z_c\", which are points of the z-line, not of 𝒮_c. The statement's \"Residue support and body order\" paragraph (\"the period at vertical degree n yields the n-body contribution\"; \"each residue constitutes a per-block quantum-dimensional weight\") is physical/structural content the prf never touches. Checked exactly (sympy): disc_X = −16z⁶−24z⁵−35z⁴−50z³−35z²−24z−16, squarefree, palindromic; w = z+1/z reduction 16w³+24w²−13w+2, discriminant −80000, …"
+      },
+      {
+        "field_hash": {
+          "md": "4aef4ab4f25e",
+          "ts": "b258e70e97d7",
+          "lean": "51c5bb0a705c",
+          "lean_statement": "e61b3696b7ac"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T07:39:26.322Z",
+        "reviewed_sha": "845e2f8200142fec69a10571d6695218dce8525e",
+        "severity": "major",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: Lean names were removed from the prose and the 'pole-order growth versus partition count' paragraph was reworded with the same content (a count bound on poles does not fix the numerical identity). No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] Lean `sw_period_eq_residue_sum` returns the structure field `period_eq` verbatim; its own docstring calls it \"a projection, not a derivation\" (self-assuming). The derived content is `period_eq_zero_of_total_residue_vanishes`, which is not what the `.ts` ref names. prf: the bounding-cycle residue formula is the standard residue theorem and is fine. But the prf places the poles of a form on the exceptional divisor 𝒮_c ≅ ℙ¹ \"at the branch points z_c\", which are points of the z-line, not of 𝒮_c. The statement's \"Residue support and body order\" paragraph (\"the period at vertical degree n yields the n-body contribution\"; \"each residue constitutes a per-block quantum-dimensional weight\") is physical/structural content the prf never touches. Checked exactly (sympy): disc_X = −16z⁶−24z⁵−35z⁴−50z³−35z²−24z−16, squarefree, palindromic; w = z+1/z reduction 16w³+24w²−13w+2, discriminant −80000, …"
+      },
+      {
+        "field_hash": {
+          "md": "96553d059106",
+          "ts": "a8170904835a",
+          "lean": "07322a2a854a",
+          "lean_statement": "29c9de1f70bb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:11.483Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "vacuous: the headline identity is the structure field period_eq (sw-period-residue-sum.lean:73); period_eq_zero_of_total_residue_vanishes (:110) is rw [S.period_eq, h, mul_zero].",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "fa349973f120",
+          "ts": "f0a9ba23354f",
+          "lean": "33fa7f3009fd",
+          "lean_statement": "29c9de1f70bb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:39:31.200Z",
+        "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
+        "evidence": "Case (c), non-blocking for the ratchet. Citation sound: forster1981 Thm 10.21 (residues on a compact Riemann surface sum to zero) + Stokes for the bounding-cycle form; the proof no longer uses conj:mi-sw-abelianisation. lean.ref period_eq_zero_of_total_residue_vanishes takes 'period = 2 pi i sum residues' as a record field (proof md says so), so Lean does not state the proposition. Also the statement asserts D(z,1) squarefree / six distinct poles, which prop:color-elliptic deliberately dropped as unproved; prove it (one resultant) or soften. Bean qou-w8z3."
+      },
+      {
+        "field_hash": {
+          "md": "d6fe837d25b2",
+          "ts": "2d4e747d08db",
+          "lean": "33fa7f3009fd",
+          "lean_statement": "29c9de1f70bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:27:11.630Z",
+        "reviewed_sha": "f8b689380cd70e5c42675d4989f283d198000003",
+        "evidence": "round 2 (f8b689380): case (c); placeholder lean field dropped; provedIn forster1981 Thm 10.21, bean qou-w8z3 exists; 'D squarefree' now proved in sw-period-residue-sum-proof.md:11 (D(0,1) = -16; -z^-3 D = C(w) = 16w^3+24w^2-13w+2 checked; disc C = -80000 checked; C(2) = 200, C(-2) = -4 checked, so 3 x 2 distinct roots); statement sw-period-residue-sum.md:19 points to that argument"
+      },
+      {
+        "field_hash": {
+          "md": "80110811b1c8",
+          "ts": "2d4e747d08db",
+          "lean": "33fa7f3009fd",
+          "lean_statement": "29c9de1f70bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r3-vol3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T17:00:31.222Z",
+        "reviewed_sha": "b462e9a06c5e30276d7fcb7d3c9f761ff2254280",
+        "evidence": "Case (c), no lean field; provedIn forster1981 Thm 10.21, bean qou-w8z3 exists on cat/cat-harness/beans and its body now also covers bar-symmetry, six poles, classical-jet vanishing. sw-period-residue-sum.md:19 root moduli rechecked: roots of 16z^6+24z^5+35z^4+50z^3+35z^2+24z+16 have |z| = 0.94310, 1 (exact: real root of C(w) in (-2,-1)), 1.06034 = 1/0.94310, so 'one pair on |z|=1, two pairs at ~0.943 and ~1.060, reciprocal' is right; the off-circle conjugate pairs {z, zbar} and {1/z, 1/zbar} are consistent with the {z,1/z} grouping in the bar-symmetry paragraph. Computed values, not measured."
+      },
+      {
+        "field_hash": {
+          "md": "80110811b1c8",
+          "ts": "3a8284c98da0",
+          "lean": "33fa7f3009fd",
+          "lean_statement": "29c9de1f70bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R8-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:47:27.391Z",
+        "reviewed_sha": "4ccb14160cb91fb8492453ea1244dac13a01798d",
+        "evidence": "Statement unchanged; case (c) provedIn forster1981 for the general residue theorem. The updated status note (sw-period-residue-sum.ts:14) is accurate: the 2+4 position (unique real root w0 in (-2,-1); exactly two zeros of Delta on |z|=1, a conjugate pair with z+1/z = w0) is now branch_points_on_unit_circle + cubic_root_unique, compiled with standard axioms; only the residue theorem for a general bounding cycle stays cited."
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "field_hash": {
+          "md": "602168a02862",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.036009Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.036009Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "Checked mathematical consistency of the claim 'Let $\\mathcal{S}_c \\cong \\mathbb{P}^1(\\mathbb{C})$ be the exceptional divisor at a' and found no counterexamples under the stated conditions.",
+        "evidence": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum.ts:1",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact analytic reduction converting the Seiberg-Witten period into a finite algebraic residue sum over branch points.",
+        "reviewed_at": "2026-07-08T13:07:24.000Z",
+        "reviewed_sha": "5a415a68635d9f9d0adcbd8e8c77b3980bf2f45a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "field_hash": {
+          "md": "602168a02862",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.036009Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.036009Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "No vacuous stubs or tautologies detected in the formulation of 'prop:sw-period-residue-sum'.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact analytic reduction converting the Seiberg-Witten period into a finite algebraic residue sum over branch points.",
+        "reviewed_at": "2026-07-08T13:07:24.000Z",
+        "reviewed_sha": "5a415a68635d9f9d0adcbd8e8c77b3980bf2f45a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "field_hash": {
+          "md": "602168a02862",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.036009Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.036009Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "Traced dependencies ['prop:mi-sw-abelianisation', 'rem:brings-smoothness'] for 'prop:sw-period-residue-sum' and confirmed no circular definitions or justifications.",
+        "evidence": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum.ts:1",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact analytic reduction converting the Seiberg-Witten period into a finite algebraic residue sum over branch points.",
+        "reviewed_at": "2026-07-08T13:07:24.000Z",
+        "reviewed_sha": "5a415a68635d9f9d0adcbd8e8c77b3980bf2f45a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "field_hash": {
+          "md": "602168a02862",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.036009Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.036009Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "Verified that the scope of 'prop:sw-period-residue-sum' is appropriately restricted to the proven regime without overclaiming structural validity.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact analytic reduction converting the Seiberg-Witten period into a finite algebraic residue sum over branch points.",
+        "reviewed_at": "2026-07-08T13:07:24.000Z",
+        "reviewed_sha": "5a415a68635d9f9d0adcbd8e8c77b3980bf2f45a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "field_hash": {
+          "md": "602168a02862",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.036009Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.036009Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "All constants and parameters used in the statement are explicitly defined; no hidden degrees of freedom detected.",
+        "evidence": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum.ts:1",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact analytic reduction converting the Seiberg-Witten period into a finite algebraic residue sum over branch points.",
+        "reviewed_at": "2026-07-08T13:07:24.000Z",
+        "reviewed_sha": "5a415a68635d9f9d0adcbd8e8c77b3980bf2f45a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "field_hash": {
+          "md": "602168a02862",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.036009Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.036009Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "Logical transitions in the derivation of 'Let $\\mathcal{S}_c \\cong \\mathbb{P}^1(\\mathbb{C})$ be the exceptional divisor at a' are sound; no non-sequiturs detected.",
+        "evidence": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum.ts:1",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact analytic reduction converting the Seiberg-Witten period into a finite algebraic residue sum over branch points.",
+        "reviewed_at": "2026-07-08T13:07:24.000Z",
+        "reviewed_sha": "5a415a68635d9f9d0adcbd8e8c77b3980bf2f45a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "602168a02862",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.036009Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.036009Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "Lean sibling verification matches the narrative statements.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact analytic reduction converting the Seiberg-Witten period into a finite algebraic residue sum over branch points.",
+        "reviewed_at": "2026-07-08T13:07:24.000Z",
+        "reviewed_sha": "5a415a68635d9f9d0adcbd8e8c77b3980bf2f45a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "field_hash": {
+          "md": "602168a02862",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.036009Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.036009Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "All references and uses ['prop:mi-sw-abelianisation', 'rem:brings-smoothness'] cited in 'prop:sw-period-residue-sum' are used in accordance with their established mathematical definitions.",
+        "evidence": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum.ts:1",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact analytic reduction converting the Seiberg-Witten period into a finite algebraic residue sum over branch points.",
+        "reviewed_at": "2026-07-08T13:07:24.000Z",
+        "reviewed_sha": "5a415a68635d9f9d0adcbd8e8c77b3980bf2f45a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "field_hash": {
+          "md": "602168a02862",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.036009Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.036009Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "All terms and algebraic structures in 'prop:sw-period-residue-sum' are uniquely defined or standard.",
+        "evidence": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum.ts:1",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact analytic reduction converting the Seiberg-Witten period into a finite algebraic residue sum over branch points.",
+        "reviewed_at": "2026-07-08T13:07:24.000Z",
+        "reviewed_sha": "5a415a68635d9f9d0adcbd8e8c77b3980bf2f45a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "field_hash": {
+          "md": "602168a02862",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.036009Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.036009Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "The algebraic statements in 'prop:sw-period-residue-sum' do not rely on fragile empirical fits or numerical thresholds.",
+        "evidence": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum.ts:1",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact analytic reduction converting the Seiberg-Witten period into a finite algebraic residue sum over branch points.",
+        "reviewed_at": "2026-07-08T13:07:24.000Z",
+        "reviewed_sha": "5a415a68635d9f9d0adcbd8e8c77b3980bf2f45a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "field_hash": {
+          "md": "602168a02862",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.036009Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.036009Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "Physical dimensions and units in 'prop:sw-period-residue-sum' are consistent with quantum observable universe models.",
+        "evidence": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum.ts:1",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact analytic reduction converting the Seiberg-Witten period into a finite algebraic residue sum over branch points.",
+        "reviewed_at": "2026-07-08T13:07:24.000Z",
+        "reviewed_sha": "5a415a68635d9f9d0adcbd8e8c77b3980bf2f45a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "field_hash": {
+          "md": "602168a02862",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.036009Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.036009Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "All backing computations and proofs are fully reproducible.",
+        "evidence": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum.ts:1",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact analytic reduction converting the Seiberg-Witten period into a finite algebraic residue sum over branch points.",
+        "reviewed_at": "2026-07-08T13:07:24.000Z",
+        "reviewed_sha": "5a415a68635d9f9d0adcbd8e8c77b3980bf2f45a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "field_hash": {
+          "md": "602168a02862",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.036009Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.036009Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "Referee verdict: clean.",
+        "verdict": "clean",
+        "referee_argument": "No significant objections; the mathematical claims are consistent.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact analytic reduction converting the Seiberg-Witten period into a finite algebraic residue sum over branch points.",
+        "reviewed_at": "2026-07-08T13:07:24.000Z",
+        "reviewed_sha": "5a415a68635d9f9d0adcbd8e8c77b3980bf2f45a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewrote brings-surface_seq7.md applying Milnor standard. Replaced passive verbs, enhanced clarity. Simplified the narrative transition lines.",
+        "reviewed_at": "2026-07-07T14:26:55.036009Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.036009Z"
+        },
+        "field_hash": {
+          "md": "602168a02862",
+          "ts": "5e4e9a47ba2e",
+          "lean": "b9507b5520ea"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact analytic reduction converting the Seiberg-Witten period into a finite algebraic residue sum over branch points.",
+        "reviewed_at": "2026-07-08T13:07:24.000Z",
+        "reviewed_sha": "5a415a68635d9f9d0adcbd8e8c77b3980bf2f45a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "5ac8d58276a2",
+          "ts": "5e4e9a47ba2e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.874Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "'no contour integration is required' is a substantive computational claim, not manufactured emphasis",
+        "notes": "pass-with-note: substantive contrast"
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "5ac8d58276a2",
+          "ts": "5e4e9a47ba2e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.908Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no rhetorical-pivot construction found"
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "5ac8d58276a2",
+          "ts": "5e4e9a47ba2e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.949Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no em-dash construction found"
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "5ac8d58276a2",
+          "ts": "5e4e9a47ba2e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.998Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no triples construction found"
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "5ac8d58276a2",
+          "ts": "5e4e9a47ba2e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:57.040Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no closing-aphorism construction found"
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "5ac8d58276a2",
+          "ts": "5e4e9a47ba2e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:57.092Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no meta-commentary construction found"
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "5ac8d58276a2",
+          "ts": "5e4e9a47ba2e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:57.127Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no thesis-restatement construction found"
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "5ac8d58276a2",
+          "ts": "5e4e9a47ba2e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:57.159Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no performed-warmth construction found"
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "5ac8d58276a2",
+          "ts": "5e4e9a47ba2e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:57.194Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no superlative construction found"
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "5ac8d58276a2",
+          "ts": "5e4e9a47ba2e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:57.227Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no nonspeakable construction found"
+      }
+    ]
+  }
+}

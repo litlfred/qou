@@ -1,0 +1,52 @@
+{
+ "$schema": "translation-roundtrip-payloads/v0",
+ "locale": "fr",
+ "official": false,
+ "note": "Refresh 2026-12-17 (Section 0.3 Chapter overview conditional two-loop Bring-Schwinger fine-structure fixed-point equation and four-term evaluation at proton-pinned local ambient patch q_0 in chapter-overview.md, 2 segments). Agent translation back-translated blind by a separate agent session (session_686bc1db21da4a978841ca0f0b6aa2f1, TOOLS_USED: send_message only, 0 repo files read, zero English msgids) and adjudicated against the English source. Unreviewed by a person.",
+ "payloads": [
+  {
+   "block": "folio/quantum-observable-universe/introduction/chapter-overview.md",
+   "line": 46,
+   "segment": "S01",
+   "locale": "fr",
+   "backTranslation": "As a concrete example, the fine-structure constant $\\alpha$ satisfies the conditional two-loop Bring–Schwinger fixed-point equation (<a0>electromagnetic coupling fixed point</a0>, <a1>two-loop Bloch–Schwinger fixed point</a1>). Denoting $[n]_q := (q^n - q^{-n})/(q - q^{-1})$ the balanced quantum integer, $h := q - q^{-1}$ the Hecke skein step, and $\\mathrm{Li}_3(z) := \\sum_{m \\ge 1} z^m/m^3$ the trilogarithm, the self-consistent coupling relation writes as",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Conditional two-loop Bring-Schwinger fixed-point framing for the fine-structure constant alpha, both cross-links (<a0>EM coupling fixed point</a0>, <a1>two-loop Bloch-Schwinger fixed point</a1>), and all three inline symbol definitions ([n]_q := (q^n - q^-n)/(q - q^-1), h := q - q^-1, and Li_3(z) := sum_{m >= 1} z^m/m^3) survive the blind round trip intact.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/chapter-overview.md",
+   "line": 57,
+   "segment": "S02",
+   "locale": "fr",
+   "backTranslation": "At the proton-fixed local ambient patch parameter $q_0 \\approx 1.109978582751$ ($\\mathrm{Cal}_q$, with no electromagnetic input datum, where $[2]_{q_0} \\approx 2.010897$ and $h_0 := q_0 - q_0^{-1} \\approx 0.209060$), the four terms evaluate in succession: the bare $9/10$-strand holonomy gives $q_0[9]_{q_0}[10]_{q_0} \\approx 136.823208854$ (with $[9]_{q_0} \\approx 10.363518$ and $[10]_{q_0} \\approx 11.894275$); the Gauss–Bonnet zero mode of the genus-$4$ Bring surface, $b_1/\\mathrm{Area} = 2g/(4\\pi(g - 1)) = 2/(3\\pi)$, adds $+0.212206591$, bringing the tree-plus-zero-mode sum to $137.035415444$; the one-loop Habiro self-energy $+\\alpha([2]_{q_0}/(8\\pi))(1 - h_0^2\\alpha)$ adds $+0.000583683$, giving the Form-B one-loop fixed point $1/\\alpha \\approx 137.035999127$ ($-0.37\\;\\mathrm{ppb}$, $-2.38\\sigma$ relative to CODATA 2022 \\cite{codata2022}); and the weight-three two-loop Bloch defect $+c_2\\alpha^2$ with $c_2 := [2]_{q_0}(\\zeta(3) - \\mathrm{Li}_3(q_0^{-2}))/(64\\pi^2)$ adds $+0.000000047$, giving the conditional Form-C two-loop fixed point $1/\\alpha \\approx 137.035999174$ against the CODATA 2022 measurement of $137.035999177(21)$ ($-0.024\\;\\mathrm{ppb}$, $-0.16\\sigma$, within $1\\sigma$). Three algebraic ingredients of this equation are proved: the Clebsch–Gordan parabolic index algebra $[9]_q[10]_q$, the zero-mode ratio $b_1/\\mathrm{Area} = 2/(3\\pi)$ from the genus-$4$ Bring tiling and Gauss–Bonnet, as well as the bar-odd vertex-pair scalar $-h^2$. Named conditional premises still govern the full relation: the two-strand index selection $N = 9$ accompanied by the leading factor $q$, the per-loop period share $\\mu_1 = 1/(8\\pi)$, the additive Dyson self-energy assembly, and the two-loop Bloch defect coefficient $c_2$, alongside the integer $12$ in the proton anchor fixing $q_0$.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Evaluation at the proton-pinned local ambient patch parameter q_0 approx 1.109978582751 (Cal_q, zero electromagnetic input, [2]_{q_0} approx 2.010897, h_0 := q_0 - q_0^-1 approx 0.209060), all four terms (bare 9/10-strand holonomy q_0[9]_{q_0}[10]_{q_0} approx 136.823208854 with [9]_{q_0} approx 10.363518 and [10]_{q_0} approx 11.894275; genus-4 Bring Gauss-Bonnet zero mode b_1/Area = 2g/(4pi(g-1)) = 2/(3pi) approx +0.212206591 giving 137.035415444; one-loop Habiro self-energy +alpha([2]_{q_0}/(8pi))(1 - h_0^2 alpha) approx +0.000583683 giving one-loop Form-B fixed point 137.035999127, -0.37 ppb, -2.38 sigma vs CODATA 2022; two-loop weight-three Bloch defect +c_2 alpha^2 with c_2 := [2]_{q_0}(zeta(3) - Li_3(q_0^-2))/(64pi^2) approx +0.000000047 giving conditional two-loop Form-C fixed point 137.035999174 vs CODATA 2022 137.035999177(21), -0.024 ppb, -0.16 sigma, within 1 sigma), and the exact separation between the three proved algebraic ingredients ([9]_q[10]_q Clebsch-Gordan parabolic algebra, b_1/Area = 2/(3pi), bar-odd vertex-pair scalar -h^2) and the named conditional premises (N = 9 and factor q, per-loop period share mu_1 = 1/(8pi), Dyson additive self-energy assembly, two-loop Bloch coefficient c_2, and integer 12 in the proton pin) all survive intact.",
+   "uncertainties": []
+  }
+ ]
+}

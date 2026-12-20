@@ -78,14 +78,16 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
+from codata_constants import M_E_MEV  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 WITNESS = ROOT / "computations" / "complex-volume-unification.witness.json"
 
-Q0 = mp.mpf("1.10997858275138080759166909561076887987449912187357873607281")
-M_E = mp.mpf("0.51099895069")
+Q0 = q_at(85)
+M_E = M_E_MEV
 
 
 def main() -> int:

@@ -10,7 +10,7 @@ whose only field is pinned to a definition already in scope cannot fail to be
 satisfiable, and an argument that leaned on its non-vacuity would be leaning on
 nothing.
 
-## What remains open, and why it is not vacuity
+**What remains open, and why it is not vacuity**
 
 The class does not assert that *some* coupling satisfies the rule. It asserts that the
 coupling induced by the **physical** interface is $\mathrm{select}$. No formal

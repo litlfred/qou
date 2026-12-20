@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T20:10:37.379869+00:00",
-  "commitSha": "5e121467421ebe6edff9daaf669a081865e064cd",
+  "computedAt": "2026-12-13T06:02:49.106440+00:00",
+  "commitSha": "6cc4d481ce0e1bb9c9ace8480965ae46aa7c36a4",
   "assertions": [
     {
       "name": "operator-selection LP strong duality (gap ~ 0)",
@@ -56,11 +56,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 499,
+  "durationMs": 1213,
   "computation": "molecular-frobenius-lp",
   "scriptFile": "molecular-frobenius-lp.py",
-  "scriptHash": "93469ab9f448",
-  "scriptCommitSha": "5e121467421ebe6edff9daaf669a081865e064cd",
+  "scriptHash": "a6d25ddfe12d",
+  "scriptCommitSha": "6cc4d481ce0e1bb9c9ace8480965ae46aa7c36a4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -69,14 +69,12 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
+    "mpmath": "1.3.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "1.9.4"
   },
   "invocation": {
     "argv": [
@@ -216,63 +214,63 @@
     "bond_H-H": {
       "ops": "s1i,s1i,s1i,s1i",
       "n_crossings": 4,
-      "E_eV": 8.802299221407528,
-      "tr_M": 0.11842011996177898,
+      "E_eV": "8.802299221407528",
+      "tr_M": "0.11842011996177898",
       "frobenius_passes": true
     },
     "bond_C-H": {
       "ops": "s1i,s1i,s1i,s1i",
       "n_crossings": 4,
-      "E_eV": 3.833980928572443,
-      "tr_M": 29.569099920596468,
+      "E_eV": "3.833980928572443",
+      "tr_M": "29.569099920596468",
       "frobenius_passes": true
     },
     "bond_C-O": {
       "ops": "s1i,s1i,s1i,s0i",
       "n_crossings": 4,
-      "E_eV": 3.3641860668905426,
-      "tr_M": 11746.356996557231,
+      "E_eV": "3.3641860668905426",
+      "tr_M": "11746.356996557231",
       "frobenius_passes": true
     },
     "bond_C-C": {
       "ops": "s1i,s1i,s1i,s0i",
       "n_crossings": 4,
-      "E_eV": 3.616999742983442,
-      "tr_M": 2540.1335718243918,
+      "E_eV": "3.616999742983442",
+      "tr_M": "2540.1335718243918",
       "frobenius_passes": true
     },
     "bond_O-H": {
       "ops": "s1i,s1i,s1i,s1i",
       "n_crossings": 4,
-      "E_eV": 3.553333005826207,
-      "tr_M": 141.68208113675678,
+      "E_eV": "3.553333005826207",
+      "tr_M": "141.68208113675678",
       "frobenius_passes": true
     },
     "molecules": [
       {
         "name": "H2",
-        "predicted_eV": "8.80229922140752840675759216537699103355407714843750000000000",
-        "observed_eV": 4.478
+        "predicted_eV": "8.802299221407528",
+        "observed_eV": "4.478"
       },
       {
         "name": "CO",
-        "predicted_eV": "10.0925582006716272331914296955801546573638916015625000000000",
-        "observed_eV": 11.09
+        "predicted_eV": "10.092558200671627",
+        "observed_eV": "11.09"
       },
       {
         "name": "CO2",
-        "predicted_eV": "13.4567442675621702363741860608570277690887451171875000000000",
-        "observed_eV": 16.56
+        "predicted_eV": "13.45674426756217",
+        "observed_eV": "16.56"
       },
       {
         "name": "CH4",
-        "predicted_eV": "15.3359237142897715244771461584605276584625244140625000000000",
-        "observed_eV": 17.9
+        "predicted_eV": "15.335923714289772",
+        "observed_eV": "17.9"
       },
       {
         "name": "C6H6",
-        "predicted_eV": "55.5568832582856373392132809385657310485839843750000000000000",
-        "observed_eV": 57.4
+        "predicted_eV": "55.55688325828564",
+        "observed_eV": "57.4"
       }
     ],
     "sdp_lift": [

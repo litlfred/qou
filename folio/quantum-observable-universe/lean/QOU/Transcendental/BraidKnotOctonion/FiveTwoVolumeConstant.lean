@@ -71,7 +71,8 @@
   -- Ref: [ohtsuki2016] https://doi.org/10.4171/QT/83
 -/
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial
-import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon
+import QOU.Transcendental.BraidKnotOctonion.KummerRadial.Kummer
+import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.FiveTwoSaddleSumRuleHolds
 import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation
 
 namespace QOU.Knot.FiveTwoVolume

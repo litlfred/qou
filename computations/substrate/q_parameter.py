@@ -115,194 +115,152 @@ if not _anchor:
     except Exception:
         pass
 
-if _anchor in ("ideal", "muon", "canonical"):
-  try:
-    import json as _json
-    import math as _math
-
-    # ── Owner ruling 2026-08-22: "A --> CODATA 2022" ────────────────────
-    # The ideal/muon anchor IS the CODATA-2022 muon derivation, taken LIVE
-    # from `q_muon_at()`, not read back out of q-pinning-50-digit.witness.json.
-    #
-    # Why the read is gone rather than re-pointed at a newer literal: the
-    # witness is written by q_pinning_50_digit.py, which is itself listed
-    # `ideal_muon`, so this branch rebound `q_at` for that very producer and it
-    # wrote back the value it had just read -- the anchor certified itself.
-    # Inverting the stored value gave m_mu/m_e = 206.768282989315, which matches
-    # no published CODATA and disagrees by 1.4 ppb with the ratio the same
-    # witness DECLARES ("206.7682827", CODATA 2022). Deriving closes that loop:
-    # the witness now records a value it did not choose.
-    #
-    # `constants.MASS_RATIO_MU_E_STR` reads the NIST table (PR #5149), so this
-    # follows the next CODATA revision without anyone editing a digit -- which
-    # is what q_pinning_50_digit.py's own header says was intended. The old
-    # frozen literal was CODATA-2018-era and had drifted 0.077 ppb from the
-    # 2022 derivation.
-    #
-    # The witness is no longer the SOURCE, so the old startswith() guard is
-    # gone from here; the committed artifact is checked against this derivation
-    # by tests/test_muon_anchor_codata_2022.py instead. An import-time raise
-    # would deadlock regeneration (the producer needs this module to run).
-    import mpmath as _mp_anchor
-
-    with _mp_anchor.workdps(90):
-        _d = {"q": _mp_anchor.nstr(q_muon_at(70), 70)}  # noqa: F405 (import *)
-
-    # ── f64 family ──
-    # Take ONLY q from the witness (its f64 IS bit-identical to the committed
-    # q0_f64), then derive every dependent with the SAME f64 ops as
-    # constants.py lines 84-103 — NOT from the witness's q_inv/hbar_q strings,
-    # which round ~1 ULP differently and would perturb dim_q at the ~15th digit.
-    Q         = float(_d["q"])
-    HBAR_Q    = 1.0 - 1.0 / Q
-    HBAR_Q_SQ = HBAR_Q * HBAR_Q
-    Q_INV     = 1.0 / Q
-    HA        = Q - Q_INV
-    E_CROSS   = 0.5 * HA
-    S_SKEIN   = _math.sqrt(Q) - 1.0 / _math.sqrt(Q)
-    TWO_Q     = Q + Q_INV
-    TANH_LN_Q = HA / TWO_Q
-    LN_Q      = _math.log(Q)
-    Q_50_DIGIT_STR = _d["q"]
-
-    # ── q-closure functions re-defined over the muon globals ──
-    # (the imported `q_int`/`log_q` close over qou_substrate's PROTON globals;
-    #  redefine here so `from q_parameter import q_int` gets the muon value.)
-    def log_q(x, _LN_Q=LN_Q):
-        return _math.log(x) / _LN_Q
-
-    # EXACT as of 2026-09-19 (bean `qou-oiz3`). This used to close over
-    # the muon binary64 globals as default arguments:
-    #     def q_int(n, _Q=Q, _QI=Q_INV, _HA=HA):
-    #         return (_Q**n - _QI**n) / _HA
-    # which is the SECOND float64 definition of [n]_q in the corpus and
-    # the one no grep of `qou_substrate` can reach. Fixing only
-    # constants.py would have left the whole muon layer on float64.
-    #
-    # It resolves the muon `q_at` from module globals at CALL time, so
-    # it picks up the rebind ~60 lines below (the 70-digit muon witness
-    # string) rather than qou_substrate's proton Newton solve. Cache is
-    # keyed on the working precision and built inside an explicit
-    # precision context, so it cannot inherit an ambient `mp.dps`.
-    _Q_INT_MUON_CACHE: dict = {}
-    _Q_INT_DPS_FLOOR = 50
-
-    def q_int(n):
-        """Quantum integer [n]_q at the IDEAL/MUON anchor, exact mpmath
-        at ``max(mp.dps, 50)``. Returns an ``mpf``."""
-        import mpmath as _m
-        d = max(_m.mp.dps, _Q_INT_DPS_FLOOR)
-        key = (n, d)
-        val = _Q_INT_MUON_CACHE.get(key)
-        if val is None:
-            prev = _m.mp.dps
-            try:
-                _m.mp.dps = max(prev, d + 10)
-                qq = q_at(d + 10)          # muon-rebound below
-                v = (qq ** n - qq ** (-n)) / (qq - 1 / qq)
-                _m.mp.dps = max(prev, d)
-                val = +v
-            finally:
-                _m.mp.dps = prev
-            _Q_INT_MUON_CACHE[key] = val
-        return val
-
-    def q_int_err(n, _Q=Q, _QI=Q_INV, _HA=HA, _QE=Q_ERR):
-        num_deriv = n * (_Q**(n - 1) + _QI**(n + 1))
-        denom_corr = (_Q**n - _QI**n) * (1 + _QI**2) / _HA
-        return abs(num_deriv / _HA - denom_corr / _HA) * _QE
-
-    # ── derived uncertainty family, recomputed over the muon Q ──
-    # The `import *` above brought PROTON-era Q_INV_ERR/HA_ERR/… (constants.py
-    # lines 116-121); leaving them bound to the proton Q while Q itself is now
-    # muon makes uncertainty propagation inconsistent for the ~6 downstream
-    # importers (e.g. mass-from-q-symbolic.py imports HA_ERR/S_SKEIN_ERR/…).
-    # Q_ERR stays the anchor's absolute q-uncertainty (~3.2e-12); only the
-    # Q-dependent derivatives are re-evaluated at the muon point.
-    Q_INV_ERR     = Q_ERR / Q**2
-    HA_ERR        = Q_ERR * (1 + Q_INV**2)
-    E_CROSS_ERR   = 0.5 * HA_ERR
-    S_SKEIN_ERR   = Q_ERR * 0.5 * (Q**(-0.5) + Q**(-1.5))
-    TWO_Q_ERR     = Q_ERR * abs(1 - Q_INV**2)
-    TANH_LN_Q_ERR = Q_ERR * 2.0 / TWO_Q**2
-
-    # ── mpmath _MP family (mirror constants.py lines 249-266, muon base) ──
+def _build_muon_anchor_overrides(_anchor_val: str) -> dict[str, object]:
+    """Construct the IDEAL/MUON q-family overrides inside explicit workdps
+    precision contexts (bean qou-j6gb: zero unprotected module-scope mpf calls
+    before working precision is raised)."""
     try:
-        import mpmath as _mp
-        # Owner directive 2026-07-06: "global dps 50 for compute accuracy".
-        # The muon-anchored compute runs at a standing global precision of
-        # 50 dps — this is the intended compute floor, NOT a temporary bump,
-        # so it is set globally (superseding the workdps-restore of Copilot
-        # #3419: 50 dps is where compute should stay). 50 dps ≫ the 1e-10
-        # observable reproduction tolerance and the 1e-15 (1 ppQ) L1 target,
-        # so it does not regress either precision leg; the q-pinning witness's
-        # 70-digit q is read in full and only the compute working precision is
-        # pinned at 50. Producers that need more raise it via set_compute_dps().
-        _mp.mp.dps = max(_mp.mp.dps, 50)
-        # ── the _MP family is built at 70, not at the 50 above ──────
-        # (2026-09-19, bean `qou-5eg1`).  The global floor on the line
-        # above is the owner's 2026-07-06 ruling and is UNCHANGED; what
-        # was wrong is that these module-level constants were then
-        # ROUNDED to it.  `_d["q"]` carries 70 significant digits, and a
-        # producer that later calls `set_compute_dps()` (70) cannot
-        # recover what was thrown away at import.  Building them inside
-        # an explicit 70-dps context is the mirror of `_DPS_DEFAULT`
-        # 50 -> 70 in `qou_substrate/constants.py`; leaving one side at
-        # 50 would put the proton and muon layers at different
-        # precisions, which is the layer-straddle AGENTS.md forbids.
-        with _mp.workdps(max(_mp.mp.dps, 70)):
-            Q_MP         = _mp.mpf(_d["q"])
-            Q_INV_MP     = _mp.mpf(1) / Q_MP
-            HBAR_Q_MP    = _mp.mpf(1) - Q_INV_MP
-            HBAR_Q_SQ_MP = HBAR_Q_MP ** 2
-            HA_MP        = Q_MP - Q_INV_MP
-            E_CROSS_MP   = HA_MP / 2
-            S_SKEIN_MP   = _mp.sqrt(Q_MP) - _mp.mpf(1) / _mp.sqrt(Q_MP)
-            TWO_Q_MP     = Q_MP + Q_INV_MP
-            TANH_LN_Q_MP = HA_MP / TWO_Q_MP
-            LN_Q_MP      = _mp.log(Q_MP)
+        import math as _math
+        import mpmath as _mp_anchor
 
-        # ── q_at / q_str re-bound to the canonical MUON source ──
-        # The imported `q_at`/`q_str` (from `import *`) Newton-solve the PROTON
-        # pin, so a producer doing `from q_parameter import q_at; q_at(dps)` got
-        # PROTON even under the ideal anchor — the bean-`yfvb` sweep (2026-07-06)
-        # found this is why muon-committed producers still drifted proton-ward
-        # (both the direct-`qou_substrate` importers and the ones already on
-        # `q_parameter.q_at`). Re-bind to the 70-digit muon witness string so
-        # `q_at(dps)` is muon-consistent at any working precision (the witness is
-        # the ONLY faithful muon source — matches neither the proton solve nor the
-        # `q_muon_at()` closed form). `dps` sets the mpf working precision; the 70
-        # significant digits are the canonical muon ceiling.
-        _MUON_Q_STR = _d["q"]
+        # ── Owner ruling 2026-08-22: "A --> CODATA 2022" ────────────────────
+        # The ideal/muon anchor IS the CODATA-2022 muon derivation, taken LIVE
+        # from `q_muon_at()`, not read back out of q-pinning-50-digit.witness.json.
+        # The committed artifact is checked against this derivation by
+        # tests/test_muon_anchor_codata_2022.py instead.
+        with _mp_anchor.workdps(90):
+            _d = {"q": _mp_anchor.nstr(q_muon_at(70), 70)}  # noqa: F405 (import *)
 
-        def q_at(dps: int = 50, _s=_MUON_Q_STR, _m=_mp):
-            prev = _m.mp.dps
-            try:
-                _m.mp.dps = max(prev, dps)
-                return +_m.mpf(_s)
-            finally:
-                _m.mp.dps = prev
+        # ── f64 family ──
+        _q_f64     = float(_d["q"])
+        _hbar_q    = 1.0 - 1.0 / _q_f64
+        _hbar_q_sq = _hbar_q * _hbar_q
+        _q_inv     = 1.0 / _q_f64
+        _ha        = _q_f64 - _q_inv
+        _e_cross   = 0.5 * _ha
+        _s_skein   = _math.sqrt(_q_f64) - 1.0 / _math.sqrt(_q_f64)
+        _two_q     = _q_f64 + _q_inv
+        _tanh_ln_q = _ha / _two_q
+        _ln_q      = _math.log(_q_f64)
+        _q50_str   = _d["q"]
 
-        def q_str(dps: int = 50, _s=_MUON_Q_STR, _m=_mp):
-            return _m.nstr(_m.mpf(_s), dps, strip_zeros=False)
-    except ImportError as _ie:
-        # NO SILENT FALLBACK (owner directive 2026-07-06): under the ideal anchor
-        # the caller explicitly asked for muon. mpmath is required to bind the
-        # _MP family AND the muon `q_at`/`q_str`; without it those names stay the
-        # proton values from `import *`, so a producer would silently emit PROTON
-        # under an ideal request — exactly the tnjb corruption this branch closes.
+        # ── q-closure functions re-defined over the muon globals ──
+        def _log_q(x, _LN_Q=_ln_q):
+            return _math.log(x) / _LN_Q
+
+        # ── derived uncertainty family, recomputed over the muon Q ──
+        _q_inv_err     = Q_ERR / _q_f64**2  # noqa: F405
+        _ha_err        = Q_ERR * (1 + _q_inv**2)  # noqa: F405
+        _e_cross_err   = 0.5 * _ha_err
+        _s_skein_err   = Q_ERR * 0.5 * (_q_f64**(-0.5) + _q_f64**(-1.5))  # noqa: F405
+        _two_q_err     = Q_ERR * abs(1 - _q_inv**2)  # noqa: F405
+        _tanh_ln_q_err = Q_ERR * 2.0 / _two_q**2  # noqa: F405
+
+        def _q_int_err(n, _Q=_q_f64, _QI=_q_inv, _HA=_ha, _QE=Q_ERR):  # noqa: F405
+            num_deriv = n * (_Q**(n - 1) + _QI**(n + 1))
+            denom_corr = (_Q**n - _QI**n) * (1 + _QI**2) / _HA
+            return abs(num_deriv / _HA - denom_corr / _HA) * _QE
+
+        # ── mpmath _MP family (mirror constants.py lines 249-266, muon base) ──
+        try:
+            import mpmath as _mp
+            # Owner directive 2026-07-06: "global dps 50 for compute accuracy".
+            _mp.mp.dps = max(_mp.mp.dps, 50)
+            # ── the _MP family is built at >= 70, not at the 50 above ──────
+            # (2026-09-19, bean `qou-5eg1`).
+            with _mp.workdps(max(_mp.mp.dps, 70)):
+                _q_mp         = _mp.mpf(_d["q"])
+                _q_inv_mp     = _mp.mpf(1) / _q_mp
+                _hbar_q_mp    = _mp.mpf(1) - _q_inv_mp
+                _hbar_q_sq_mp = _hbar_q_mp ** 2
+                _ha_mp        = _q_mp - _q_inv_mp
+                _e_cross_mp   = _ha_mp / 2
+                _s_skein_mp   = _mp.sqrt(_q_mp) - _mp.mpf(1) / _mp.sqrt(_q_mp)
+                _two_q_mp     = _q_mp + _q_inv_mp
+                _tanh_ln_q_mp = _ha_mp / _two_q_mp
+                _ln_q_mp      = _mp.log(_q_mp)
+
+            _muon_q_str = _d["q"]
+
+            def _q_at(dps: int = 50, _s=_muon_q_str, _m=_mp):
+                with _m.workdps(max(_m.mp.dps, dps)):
+                    return +_m.mpf(_s)
+
+            def _q_str(dps: int = 50, _s=_muon_q_str, _m=_mp):
+                with _m.workdps(max(_m.mp.dps, dps + 5)):
+                    return _m.nstr(_m.mpf(_s), dps, strip_zeros=False)
+        except ImportError as _ie:
+            raise RuntimeError(
+                "q_parameter: ideal/muon anchor requested (QOU_Q0_ANCHOR="
+                f"{_anchor_val!r}) but mpmath is unavailable — cannot establish the muon "
+                "q_at/_MP family; refusing to fall back to proton silently."
+            ) from _ie
+
+        # EXACT as of 2026-09-19 (bean `qou-oiz3`).
+        _q_int_muon_cache: dict = {}
+        _q_int_dps_floor = 50
+
+        def _q_int(n, _qat=_q_at, _cache=_q_int_muon_cache, _floor=_q_int_dps_floor):
+            """Quantum integer [n]_q at the IDEAL/MUON anchor, exact mpmath
+            at ``max(mp.dps, 50)``. Returns an ``mpf``."""
+            import mpmath as _m
+            d = max(_m.mp.dps, _floor)
+            key = (n, d)
+            val = _cache.get(key)
+            if val is None:
+                with _m.workdps(max(_m.mp.dps, d + 10)):
+                    qq = _qat(d + 10)
+                    v = (qq ** n - qq ** (-n)) / (qq - 1 / qq)
+                with _m.workdps(max(_m.mp.dps, d)):
+                    val = +v
+                _cache[key] = val
+            return val
+
+        return {
+            "Q": _q_f64,
+            "HBAR_Q": _hbar_q,
+            "HBAR_Q_SQ": _hbar_q_sq,
+            "Q_INV": _q_inv,
+            "HA": _ha,
+            "E_CROSS": _e_cross,
+            "S_SKEIN": _s_skein,
+            "TWO_Q": _two_q,
+            "TANH_LN_Q": _tanh_ln_q,
+            "LN_Q": _ln_q,
+            "Q_50_DIGIT_STR": _q50_str,
+            "log_q": _log_q,
+            "q_int": _q_int,
+            "q_int_err": _q_int_err,
+            "Q_INV_ERR": _q_inv_err,
+            "HA_ERR": _ha_err,
+            "E_CROSS_ERR": _e_cross_err,
+            "S_SKEIN_ERR": _s_skein_err,
+            "TWO_Q_ERR": _two_q_err,
+            "TANH_LN_Q_ERR": _tanh_ln_q_err,
+            "Q_MP": _q_mp,
+            "Q_INV_MP": _q_inv_mp,
+            "HBAR_Q_MP": _hbar_q_mp,
+            "HBAR_Q_SQ_MP": _hbar_q_sq_mp,
+            "HA_MP": _ha_mp,
+            "E_CROSS_MP": _e_cross_mp,
+            "S_SKEIN_MP": _s_skein_mp,
+            "TWO_Q_MP": _two_q_mp,
+            "TANH_LN_Q_MP": _tanh_ln_q_mp,
+            "LN_Q_MP": _ln_q_mp,
+            "q_at": _q_at,
+            "q_str": _q_str,
+        }
+    except Exception as _exc:
+        # NO SILENT FALLBACK: an unreadable/non-canonical q-pinning witness under the
+        # ideal anchor must HARD-FAIL, not leave the proton `import *` values in place
+        # (which would silently proton-drift the witness). A requested muon anchor that
+        # cannot be satisfied is an error, never a silent proton result.
         raise RuntimeError(
-            "q_parameter: ideal/muon anchor requested (QOU_Q0_ANCHOR="
-            f"{_anchor!r}) but mpmath is unavailable — cannot establish the muon "
-            "q_at/_MP family; refusing to fall back to proton silently."
-        ) from _ie
-  except Exception as _exc:
-    # NO SILENT FALLBACK: an unreadable/non-canonical q-pinning witness under the
-    # ideal anchor must HARD-FAIL, not leave the proton `import *` values in place
-    # (which would silently proton-drift the witness). A requested muon anchor that
-    # cannot be satisfied is an error, never a silent proton result.
-    raise RuntimeError(
-        f"q_parameter: ideal/muon anchor requested (QOU_Q0_ANCHOR={_anchor!r}) but "
-        f"the muon override could not be established: {_exc!r}. Refusing to fall "
-        "back to proton silently (bean yfvb / tnjb anti-corruption)."
-    ) from _exc
+            f"q_parameter: ideal/muon anchor requested (QOU_Q0_ANCHOR={_anchor_val!r}) but "
+            f"the muon override could not be established: {_exc!r}. Refusing to fall "
+            "back to proton silently (bean yfvb / tnjb anti-corruption)."
+        ) from _exc
+
+
+if _anchor in ("ideal", "muon", "canonical"):
+    globals().update(_build_muon_anchor_overrides(_anchor))

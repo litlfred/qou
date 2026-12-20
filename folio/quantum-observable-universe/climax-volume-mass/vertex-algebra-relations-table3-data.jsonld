@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "De Rham nilpotence, $q$-curvature obstruction, and Frobenius–Poincaré duality relations",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-vertex-algebra-relations"
+    "papers/quantum-observable-universe/blocks/rem-vertex-algebra-relations-catalogue"
   ],
   "tags": [
     "extracted-table"
