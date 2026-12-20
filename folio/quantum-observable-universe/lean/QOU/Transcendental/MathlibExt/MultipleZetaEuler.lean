@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.MultipleZetaReal
+import QOU.Transcendental.MathlibExt.MultipleZetaReal.MzvTwoTwo
 
 /-!
 # QOU.Transcendental.MathlibExt.MultipleZetaEuler — Euler's Identity `ζ(2, 1) = ζ(3)`

@@ -188,6 +188,7 @@ export default chapter({
         "proton-borromean-assembly-pre-archimedean-proof",
         "proton-identity-second-mass-functional",
         "proton-identity-second-mass-functional-proof",
+        "proton-twelve-weight-zero-search",
         "muon-cone-bloch-mass",
         "muon-cone-bloch-mass-proof",
         "lepton-mass-rule-loop-form",
@@ -340,6 +341,8 @@ export default chapter({
         "double-magic-delta-i-bound-table1-data",
         "magic-numbers-from-q",
         "magic-numbers-from-q-computation",
+        "spin-orbit-ladder-ribbon-exclusion",
+        "spin-orbit-ladder-ribbon-exclusion-proof",
         // Relocated from quantum-observable-universes/
         // sec:algebraic-layer-reeb (2026-07-07): the conjectured
         // full-seven-magic-numbers ↔ S₅-stable Bring period-lattice

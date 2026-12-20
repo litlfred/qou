@@ -86,7 +86,8 @@ theorem intertwine_word (q : R) (hq : IsUnit q) (w : List Bool) :
   exact QOU.Core.BraidWordIntertwine.intertwine_wordM (intertwine₁ q hq) (intertwine₂ q hq) w
 
 /-- **Equal plain traces.** For `q` and `q² + 1` units, every braid word has the same
-trace on the proton-type `(2,1)` and the neutron-type `(1,2)` weight spaces. -/
+trace on the neutron-type `(2,1)` and the proton-type `(1,2)` weight spaces (`d = e₁`, owner
+ruling 2026-12-05). -/
 theorem trace_word_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (w : List Bool) :
     trace (word (A₁ q) (A₂ q) w) = trace (word (B₁ q) (B₂ q) w) := by
   have hdet : IsUnit (P q).det := by
@@ -96,5 +97,30 @@ theorem trace_word_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (w : Li
   rw [word_eq_wordM, word_eq_wordM]
   exact QOU.Core.BraidWordIntertwine.trace_wordM_eq Matrix.trace Matrix.trace_mul_comm hP
     (intertwine₁ q hq) (intertwine₂ q hq) w
+
+/-- **Quantum-trace ratio of the two nucleon weight spaces.** `K^{⊗3}`, `K = diag(q, q⁻¹)`, acts
+on the `(2,1)` weight space (two `e₁`) by the scalar `q` and on the `(1,2)` weight space by
+`q⁻¹`. With equal plain traces (`trace_word_eq`) the two quantum traces differ by exactly
+`q²`, for every braid word. -/
+theorem quantumTrace_ratio (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (w : List Bool) :
+    q * trace (word (A₁ q) (A₂ q) w) =
+      q ^ 2 * (Ring.inverse q * trace (word (B₁ q) (B₂ q) w)) := by
+  rw [trace_word_eq q hq hq2 w, ← mul_assoc, sq, mul_assoc q q, Ring.mul_inverse_cancel q hq,
+    mul_one]
+
+/-- Quantum trace of the braid word `w` on the neutron weight space `(2,1)`, where `K^{⊗3}`
+acts by `q`. -/
+noncomputable def qtrNeutron (q : R) (w : List Bool) : R :=
+  q * trace (word (A₁ q) (A₂ q) w)
+
+/-- Quantum trace of the braid word `w` on the proton weight space `(1,2)`, where `K^{⊗3}`
+acts by `q⁻¹`. -/
+noncomputable def qtrProton (q : R) (w : List Bool) : R :=
+  Ring.inverse q * trace (word (B₁ q) (B₂ q) w)
+
+/-- The neutron and proton quantum traces differ by the factor `q²`, for every word. -/
+theorem qtrNeutron_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (w : List Bool) :
+    qtrNeutron q w = q ^ 2 * qtrProton q w :=
+  quantumTrace_ratio q hq hq2 w
 
 end QOU.BraidsAndKnots.NucleonWeightSpaceTraces
