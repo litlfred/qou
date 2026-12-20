@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["GAMMA_W_GEV","GAMMA_Z_GEV","M_H_GEV","M_K_PM_MEV","M_PI0_MEV","M_PI_PM_MEV","M_TAU_MEV","M_W_GEV","M_Z_GEV","TAU_N_S"]};

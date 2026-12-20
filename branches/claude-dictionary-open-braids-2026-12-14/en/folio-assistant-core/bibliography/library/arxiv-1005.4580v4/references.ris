@@ -1,8 +1,0 @@
-TY  - JOUR
-ID  - arxiv-1005.4580v4
-AU  - ALIDIS, STA VROS GAROUF
-TI  - THE DEGREE OF A q-HOLONOMIC SEQUENCE IS A QUADRATIC QUASI-POLYNOMIAL
-DA  - D:20211025
-UR  - https://arxiv.org/abs/1005.4580
-AB  - A sequence of rational functions in a variable q is q-holonomic if it satisﬁes a linear recursion with coeﬃcients polynomials in q and qn. W e prove that the degree of a q-holonomic sequence is eventually a quadratic quasi-polynomial, and that the leading term sat isﬁes a linear recursion relation with constant coeﬃcients. Our proof uses diﬀerential Galois theory (adap ting proofs regarding holonomic D-modules to the case of q-holonomic D-modules) combined with the Lech-Mahler-Skolem theorem fr om number theory. En route, we use the Newton polygon of a linear q-diﬀerence equation, and introduce the notion of regular- singular q-diﬀerence equation and a WKB basis of solutions of a linear q-diﬀerence equation at q = 0. W e then use the Skolem-Mahler-Lech theorem to study the vanish ing of their leading term. Unlike the case of q = 1, there are no analytic problems regarding convergence of the WKB solutions. Our proofs are constructive, and they are illustrated by an explicit examp le.
-ER  - 

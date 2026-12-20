@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["ALL","STATUS_STYLE","SUBDIVIDE_EXPAND","SWEEP_MOD_P"],"mod":["cpu"],"struct":["Shader"]};

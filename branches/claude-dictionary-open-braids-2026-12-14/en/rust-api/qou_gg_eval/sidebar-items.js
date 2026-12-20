@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["atom_nf_batch","h3","h4_flavoured","lepton_pair_6s","light_nuclei_t3","scalars","tower_gt"]};

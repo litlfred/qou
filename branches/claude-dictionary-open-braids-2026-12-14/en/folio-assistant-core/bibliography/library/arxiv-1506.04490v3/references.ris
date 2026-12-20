@@ -1,9 +1,0 @@
-TY  - JOUR
-ID  - arxiv-1506.04490v3
-AU  - ATSUO KUNIBA, SHOUYA MARUYAMA
-AU  - OKADO, MASATO
-TI  - MULTISPECIES TASEP AND COMBINATORIAL R
-DA  - D:20210620
-UR  - https://arxiv.org/abs/1506.04490
-AB  - We identify the algorithm for constructing steady states of the n-species totally asymmetric simple exclusion process (TASEP) on L site periodic chain by Ferrari and Martin with a compo- sition of combinatorial R for the quantum aﬃne algebra Uq( ˆslL) in crystal base theory. Based on this connection and the factorized form of the R matrix derived recently from the tetrahedron equation, we establish a new matrix product formula for the steady state of the TASEP which is expressed in terms of corner transfer matrices of the q-oscillator valued ﬁve-vertex model at q = 0.
-ER  - 

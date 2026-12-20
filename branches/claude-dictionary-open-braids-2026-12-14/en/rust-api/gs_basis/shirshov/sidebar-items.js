@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["CriticalPairKind","ShirshovError"],"struct":["CompletionCertificate","CompletionConfig","RewriteRule","ShirshovEngine"],"trait":["NormalFormBasis"]};

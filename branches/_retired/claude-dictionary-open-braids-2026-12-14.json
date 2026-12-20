@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-dictionary-open-braids-2026-12-14",
+  "branch": "claude/dictionary-open-braids-2026-12-14",
+  "pr": 14287,
+  "prClosedAt": "2026-12-16T17:18:58Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-16T18:40:49Z",
+    "commit": "1962b07385430b53ec501a20d720283f35659941",
+    "base": "fe1afd21d348debcf35cd7f81c42f7e5ae63a6b0",
+    "builder": "agent"
+  }
+}

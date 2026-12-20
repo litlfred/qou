@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["B_2H_MEV","B_3HE_MEV","B_3H_MEV","B_4HE_MEV"]};

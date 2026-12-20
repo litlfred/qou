@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["NucleonKind","QuarkFlavour"],"fn":["borromean_baryon_word","charged_pion_word","electron_hopf_word","g_cofactor_poly","ln_matrix","lp_matrix","mat3_identity","mat3_mul","mat3_sub","mat3_trace","mn_matrix","mp_matrix","photon_pair_matrix"],"type":["Mat3"]};

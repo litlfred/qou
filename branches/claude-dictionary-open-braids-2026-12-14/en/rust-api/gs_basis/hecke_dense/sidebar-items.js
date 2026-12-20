@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["lehmer_rank","lehmer_unrank"],"struct":["DensePermutahedron"]};

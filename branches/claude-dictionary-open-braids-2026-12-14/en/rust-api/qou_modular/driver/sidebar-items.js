@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["Certainty"],"fn":["lift_vector"],"struct":["Lifted"]};

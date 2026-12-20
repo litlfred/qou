@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["compute_vol_figure_eight","decimal","muon","muon_with","parse_dec","proton","proton_anchor_residual","solve_q0_proton"]};

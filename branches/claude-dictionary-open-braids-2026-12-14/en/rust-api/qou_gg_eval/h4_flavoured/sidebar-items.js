@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["evaluate_h4_flavoured_census"],"struct":["H4Elem","H4FlavouredCensusReport","H4NucleonWordRow","H8FlavouredAtomRow"]};

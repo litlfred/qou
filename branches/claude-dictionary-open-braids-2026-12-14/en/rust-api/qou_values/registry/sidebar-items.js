@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["Category","EpistemicTier","ExpRefSpec"],"fn":["evaluate_all","evaluate_by_key","evaluate_spec","find_spec","list_observables","normalize_lookup_key"],"static":["OBSERVABLES"],"struct":["EvalPoint","EvaluatedObservable","JacobianRecord","ObservableListEntry","ObservableSpec"]};

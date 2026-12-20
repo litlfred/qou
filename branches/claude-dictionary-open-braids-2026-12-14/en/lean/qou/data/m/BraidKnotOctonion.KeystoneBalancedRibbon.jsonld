@@ -1,1 +1,0 @@
-{"@context":{"lean":"lean:","block":"block:","imports":{"@type":"@id"}},"@graph":[{"@id":"lean:module:BraidKnotOctonion.KeystoneBalancedRibbon","@type":"LeanModule","name":"BraidKnotOctonion.KeystoneBalancedRibbon","imports":["lean:module:Init","lean:module:MathlibExt.Ribbon"],"declarations":0,"chunks":0}]}

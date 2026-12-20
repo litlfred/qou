@@ -1,9 +1,0 @@
-TY  - JOUR
-ID  - arxiv-1509.09018v1
-AU  - ATSUO KUNIBA, SHOUYA MARUYAMA
-AU  - OKADO, MASATO
-TI  - MULTISPECIES TASEP AND THE TETRAHEDRON EQUATION
-DA  - D:20210115
-UR  - https://arxiv.org/abs/1509.09018
-AB  - We introduce a family of layer to layer transfer matrices in a three-d imensional (3D) lattice model which can be viewed as partition functions of the q-oscillator valued six-vertex model on m× n square lattice. By invoking the tetrahedron equation we establish t heir commutativity and bilinear relations mixing various boundary conditions. At q = 0 and m = n, they ultimately yield a new proof of the steady state formula for the n-species totally asymmetric simple exclusion process (TASEP) obtained recently by the authors, revealing the 3D integr ability in the matrix product construction.
-ER  - 

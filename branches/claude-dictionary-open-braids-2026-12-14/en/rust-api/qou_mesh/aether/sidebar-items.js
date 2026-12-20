@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["aether","forced_shunt","fusion_graph","nu_q","quantum_dims","quantum_integers","vacuum_green"],"struct":["ScreenedNetwork"]};
