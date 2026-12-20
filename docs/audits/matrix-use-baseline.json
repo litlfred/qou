@@ -3683,24 +3683,24 @@
    "type": 10,
    "literal": 1
   },
-  "predicted-spectra/em-coupling-projection.lean": {
+  "mass-theory/em-coupling-projection.lean": {
    "type": 24
   },
-  "predicted-spectra/gauge-conformal-invariance.lean": {
+  "mass-theory/gauge-conformal-invariance.lean": {
    "type": 2,
    "literal": 1
   },
-  "predicted-spectra/knot-operator-selection.lean": {
+  "knots-particles-confinement/knot-operator-selection.lean": {
    "type": 13
   },
   "predicted-spectra/shell-structure-eigenvalues.lean": {
    "type": 18,
    "literal": 1
   },
-  "predicted-spectra/spectrahedral-phase-collapse.lean": {
+  "mass-theory/spectrahedral-phase-collapse.lean": {
    "type": 1
   },
-  "predicted-spectra/two-component-seifert-orbital-and-spin-stats.lean": {
+  "knots-particles-confinement/two-component-seifert-orbital-and-spin-stats.lean": {
    "type": 4
   },
   "quantum-networks-and-entanglement/electrical-collision-rewrite-bridge.lean": {
@@ -3709,7 +3709,7 @@
   "quantum-networks-and-entanglement/high-energy-impact-folding-rebound.lean": {
    "type": 6
   },
-  "quantum-networks-and-entanglement/qem-cartan-line-projection.lean": {
+  "knots-particles-confinement/qem-cartan-line-projection.lean": {
    "type": 6
   },
   "quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit.lean": {
