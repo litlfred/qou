@@ -11,7 +11,7 @@ tags:
     - spectral-sequence
     - nil-coxeter
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-20T15:58:48Z
+updated_at: 2026-12-20T19:06:25Z
 parent: qou-rtxm
 ---
 
@@ -36,3 +36,7 @@ A Lean theorem: for an algebra with a basis split filtration whose top-weight mu
 
 
 2026-12-20: #16244 merged (first page, H_3). Follow-up PR #16310: every H_{n+1} (permLengthData, permHeckeC, perm_hecke_first_page_all; Hecke constants exist and are unique). E_1 = H(E_0) stays cited. Owner card posted on promoting the remark.
+
+
+
+2026-12-20: E1 = H(E0) (#16359), d^2 = 0 and unconditional E1 = HH(NC) for every H_n (#16394), promotion into prop:gb-spectral-sequence part (2) (#16480). Close when #16480 merges.
