@@ -23,5 +23,14 @@ msgstr "Молекулярные цепочки и кольца Хопфа"
 
 #: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
-msgid "Carbon chains, benzene, and organic chain taxonomy"
-msgstr "Углеродные цепочки, бензол и таксономия органических цепочек"
+msgid "Linear $\\mathrm{C}_6$, benzene, and the cyclisation barrier"
+msgstr "Линейный $\\mathrm{C}_6$, бензол и барьер циклизации"
+
+#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+msgctxt "title"
+msgid "Organic chain taxonomy and the four-strand confinement toolbox"
+msgstr "Таксономия органических цепей и четырёхнитевой инструментарий конфайнмента"
+
+#~ msgctxt "title"
+#~ msgid "Carbon chains, benzene, and organic chain taxonomy"
+#~ msgstr "Углеродные цепочки, бензол и таксономия органических цепочек"

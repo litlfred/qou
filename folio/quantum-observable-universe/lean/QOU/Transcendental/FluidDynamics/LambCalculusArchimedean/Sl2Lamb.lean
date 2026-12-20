@@ -42,21 +42,4 @@ noncomputable def coord : LambCalculus SField (Fin 3 → SField) where
     · simpa [LambCalculus.crossLin_apply] using lamb₂ (toV u) hu x y z
     · simpa [LambCalculus.crossLin_apply] using lamb₃ (toV u) hu x y z
 
-/-! ## Left-invariant fields on `sl₂(ℝ)` -/
-
-/-- Coefficients `(a, b, c)` as an `L3`. -/
-def toL3 (v : Fin 3 → ℝ) : L3 ℝ := ⟨v 0, v 1, v 2⟩
-
-/-- An `L3` as a coefficient vector. -/
-def ofL3 (u : L3 ℝ) : Fin 3 → ℝ := ![u.a, u.b, u.c]
-
-/-- **The left-invariant Lamb identity** on `(sl₂(ℝ), diag(1,1,s²))`:
-`∇_u u = −u × curl u`. -/
-theorem sl2_lamb {s : ℝ} (hs : s ≠ 0) (v : Fin 3 → ℝ) :
-    ofL3 (L3.nab s (toL3 v) (toL3 v)) = 0 - sl2Cross s v (ofL3 (L3.curl s (toL3 v))) := by
-  ext i
-  fin_cases i <;>
-    simp [ofL3, toL3, sl2Cross_apply, L3.nab, L3.K, L3.g, L3.br, L3.curl, L3.e3,
-      L3.eX, L3.eY, L3.eV, Ring.inverse_eq_inv] <;> field_simp <;> ring
-
 end QOU.FluidDynamics.LambCalculusArchimedean

@@ -926,7 +926,7 @@
           "certified": true,
           "inputs_precision": {
             "cost_and_gram": "exact (upstream 60-digit strings)",
-            "constraint_rows": "binary64 doubles, read exactly",
+            "constraint_rows": "exact",
             "net_target": "exact"
           },
           "primal_obj": 2.2245662,
@@ -944,17 +944,17 @@
             1000000.0
           ],
           "duality_gap": 0.0,
-          "primal_obj_str": "2.2245661999999999380861481768079102039337158203125",
-          "dual_obj_str": "2.2245661999999999380861481768079102039337158203125",
+          "primal_obj_str": "2.2245662",
+          "dual_obj_str": "2.2245662",
           "x_star_str": [
-            "12.3662016408882496882680187292841519642423410456553536866582",
+            "12.3662016408882500324426160101697429445151884634046278364096",
             "0.0",
             "0.0",
             "-1000000.0",
             "0.0",
             "-1000000.0",
             "-1000000.0",
-            "-12.2142332998934859040943171255089119904692255324095234182059",
+            "-12.2142332998934862482689144063945029707420729501587975679573",
             "1000000.0",
             "1000000.0",
             "1000000.0"
@@ -1008,7 +1008,7 @@
           "certified": true,
           "inputs_precision": {
             "cost_and_gram": "exact (upstream 60-digit strings)",
-            "constraint_rows": "binary64 doubles, read exactly",
+            "constraint_rows": "exact",
             "net_target": "exact"
           },
           "primal_obj": null,
@@ -1279,10 +1279,10 @@
     "phase_C_dual_solve": "diagnostic (unbounded on full space; bounded on positive subspace)",
     "phase_D_lean_wiring": "pending (deuteron_emptySDP -> deuteron_realSDP)"
   },
-  "scriptHash": "068f85890429",
-  "scriptCommitSha": "fdb0d329fae528c7f9c122a689aa16f0cdd0a5e5",
-  "commitSha": "3c8b8f4157ef4b5664a865f8191d92df55d76bb7",
-  "computedAt": "2026-12-15T15:29:06.916761+00:00",
+  "scriptHash": "5d271c28f21f",
+  "scriptCommitSha": "351c5b8edd0cda2d8ef5d4d9fc42f628f7113ce1",
+  "commitSha": "351c5b8edd0cda2d8ef5d4d9fc42f628f7113ce1",
+  "computedAt": "2026-12-16T00:05:48.385858+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

@@ -1,19 +1,17 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-24T16:26:10.821252+00:00",
-  "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 5,
+  "computedAt": "2026-12-16T07:31:19.473121+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "durationMs": 7,
   "computation": "low-isotope-mass-table",
   "scriptFile": "low_isotope_mass_table.py",
-  "scriptHash": "bd6388b989ba",
-  "scriptCommitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
+  "scriptHash": "df23be465786",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 15,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -45,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -23,8 +21,9 @@
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "56872bc54313b172"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -920,8 +919,8 @@
     "upstream_witness_hashes": [
       {
         "path": "canonical-mass-table-extended.witness.json",
-        "sha256": "43a1a73f15b0238aab9ed25ec16327372d1f2603a329a86c80c1fb3aed443795",
-        "size_bytes": 77057,
+        "sha256": "528ab12bcdcb7ff4efb97bff66f6df219c39edc234f1977711c1fe9547dc00aa",
+        "size_bytes": 77058,
         "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
         "scriptCommitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
         "computedAt": "2026-11-24T15:47:46.529629+00:00"

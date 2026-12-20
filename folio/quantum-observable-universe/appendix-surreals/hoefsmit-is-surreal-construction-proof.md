@@ -1,5 +1,3 @@
-**Proof.**
-
 The idea is that both sides of the correspondence are binary trees grown one step at a time, and $\Phi$ is the map that reads off which branch was taken at each step.
 
 *The tableau side.* A standard tableau $t$ with at most two rows and $n$ boxes is the same thing as the order in which its boxes were added: box $1$ always opens row 1, and each later box $k = 2, \dots, n$ goes either into row 1 or into row 2. Record this as a word $s(t) \in \{+, -\}^{n-1}$, with $+$ for row 1 and $-$ for row 2. Standardness says that row 2 never becomes longer than row 1, that is, every prefix of $s(t)$ satisfies the ballot inequality $\#\{-\} \le \#\{+\} + 1$; conversely every word with this prefix property is the record of exactly one standard two-row tableau. The Young--Jucys--Murphy chain $H_1(q) \subset \cdots \subset H_n(q)$ underlying the [Hoefsmit seminormal form](#prop:hoefsmit-seminormal-form) is indexed by exactly these paths in Young's lattice \cite{hoefsmit1974}, so a YJM edge $t \to t'$ is the addition of one box to row 1 or to row 2, which appends $+$ or $-$ to $s(t)$. This is item 2, together with the length count $|s(t)| = n - 1$.

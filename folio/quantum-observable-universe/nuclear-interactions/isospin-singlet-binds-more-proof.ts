@@ -9,5 +9,5 @@ export default proof({
     validation: "not_checked",
   },
   uses: ["prop:isospin-singlet-binds-more", "def:mass-identity"],
-  tags: ["isospin", "nn-channel", "convention-d"],
+  tags: ["isospin", "nn-channel", "two-row-markov-trace"],
 });

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.427Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -46,5 +46,10 @@ msgstr ""
 
 #: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
 msgctxt "title"
-msgid "Exact $5_2$ trace-field and Habiro star identities"
+msgid "Exact $5_2$ trace-field, saddle sum rule, and chirality spectrum"
+msgstr ""
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Unimodular Stokes matrices, level-seven transport, and collision-height certificates"
 msgstr ""

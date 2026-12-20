@@ -242,6 +242,9 @@ def main():
         print(m)
     witness = dict(description="Averaged (weight-space trace) strong readout probe; prereg PREREGISTRATION.md; diagnostic, nothing wired",
                    q0=nstr(q, 30), data=out, u_rows=rows, elapsed_s=round(time.time() - t0, 1))
+    from qou_substrate.constants import Q_50_DIGIT_STR as _Q0_STAMP  # noqa: E402
+    witness.update({"q0Anchor": "proton", "q0Value": _Q0_STAMP,
+                 "q0AnchorReason": "evaluates at P.mtc.q_at, the proton default"})
     atomic_write_json(os.path.join(HERE, "probe.witness.json"), witness)
 
 

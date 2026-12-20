@@ -164,9 +164,37 @@ out = {
              "facts (positive); 'not a finite cyclotomic object' is a bounded-MMAX observation, not a "
              "proved (b)-exclusion. Nothing wired; no fit; binding side (exact data).",
 }
+from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-witness_path = WitnessBuilder.wrap_legacy(
+
+set_compute_dps(85)
+_wb = WitnessBuilder.wrap_legacy(
     "lever1-binding-correction-cyclotomic-structure", out,
     script_path=__file__, engine="sympy",
-).save()
+)
+_wb.add_assertion(
+    "universal_q_minus_1_squared_divides_all_D_m_4_to_11",
+    computed=1 if qminus1_universal_2 else 0,
+    expected=1,
+    tolerance=0,
+    source="(q - 1)^2 divides D(m) = S(m) - (S(m-1) + [m-1]_q S(m-2)) for all m = 4..11",
+)
+_wb.add_assertion(
+    "noncyclotomic_core_opens_at_m6_and_grows_through_m11",
+    computed=1 if (nontrivial_core_from == 6 and core_grows) else 0,
+    expected=1,
+    tolerance=0,
+    source="Exact cyclotomic factorization over Q[q] for m = 4..11 (Stage 7, bean z2bn)",
+)
+_payload = _wb.build()
+_payload["q0Anchor"] = "independent"
+_payload["q0AnchorReason"] = (
+    "Pure symbolic Laurent and cyclotomic polynomial factorization in formal "
+    "indeterminate q over Q; evaluates no numeric q_0 pin."
+)
+witness_path = atomic_write_json(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "lever1-binding-correction-cyclotomic-structure.witness.json"),
+    _payload,
+)
 print("witness ->", os.path.relpath(witness_path, os.getcwd()), flush=True)

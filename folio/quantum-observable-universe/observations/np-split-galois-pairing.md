@@ -1,4 +1,4 @@
-**Remark.** The $K$-weighted traces of $V^3$, with $V = \sigma_0\sigma_1^{-1}$, on the four weight sectors of $V^{\otimes 3}$ are
+The $K$-weighted traces of $V^3$, with $V = \sigma_0\sigma_1^{-1}$, on the four weight sectors of $V^{\otimes 3}$ are
 $$\operatorname{Tr}_0 = q^{-3},\qquad \operatorname{Tr}_1 = q^{-1}t,\qquad \operatorname{Tr}_2 = q\,t,\qquad \operatorname{Tr}_3 = q^{3},\qquad t = 3 - (q-q^{-1})^4[3].$$
 The two nucleon sectors are therefore $t$ times the two roots $q^{-1}$ and $q$ of $x^2 - [2]x + 1$, which generates the quadratic extension $k' = k[x]/(x^2 - [2]x + 1)$ of the vacuum ring $k = \mathbb{Z}[[2]]$. The Galois involution $q \leftrightarrow q^{-1}$ of $k'$ swaps sector $j$ with sector $3-j$, so each pair splits into an even (trace) half and an odd half.
 

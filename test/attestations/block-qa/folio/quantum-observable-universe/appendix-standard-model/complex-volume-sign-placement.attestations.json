@@ -76,6 +76,24 @@
         "reviewed_sha": "ea9f551439799ea3647a2d9f714a4db7d84b61f3",
         "evidence": "Lean ref mirror_flips_readout (QOU/StandardModel/ComplexVolumeSignPlacement.lean), no sorry. Item 1: the lift sign eps*eps = +1 is now proved upstream (fibre_factor, lift_orientation_sign_of_area); the one remaining input, that CS on UT(Sigma_4) depends only on the lift orientation, is stated as an input and is the Lean modelling cs : Z^x -> A in ut_cs_blind / no_hypercharge_from_ut_cs. Items 2-3 are unchanged: mirror_flips_readout, readout_ne_zero (sgn(-a) = -sgn a via sgn_neg), amphichiral_cs_zero / amphichiral_readout_zero (no 2-torsion in a linearly ordered group).",
         "notes": "Independent review, PR #14658 head ea9f551439799ea3647a2d9f714a4db7d84b61f3."
+      },
+      {
+        "field_hash": {
+          "md": "32d5b8229dfe",
+          "ts": "6d1054258f73",
+          "lean": "f90c6d7e8fa1",
+          "lean_statement": "580ae2dfa915"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:35:42.922Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
       }
     ]
   }

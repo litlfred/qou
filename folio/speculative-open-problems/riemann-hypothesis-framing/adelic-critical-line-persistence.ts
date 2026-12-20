@@ -10,8 +10,8 @@ export default conjecture({
   uses: [
     "conj:classical-riemann-hypothesis",
     "quantum-observable-universe:def:classical-riemann-zeta",
-    "thm:hasse-weil-bound",
-    "cor:spectral-half-line",
+    "quantum-observable-universe:thm:hasse-weil-bound",
+    "quantum-observable-universe:prop:bring-frobenius-traces",
   ],
   cites: ["weil1948"],
   tags: ["riemann-hypothesis", "l-function", "local-to-global", "brings-surface"],

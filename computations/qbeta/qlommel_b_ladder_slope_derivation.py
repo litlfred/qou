@@ -59,14 +59,14 @@ from collections import Counter  # noqa: E402
 import mpmath as mp  # noqa: E402
 
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 
 def _q0():
-    from q_parameter import Q
-    return mp.mpf(str(Q() if callable(Q) else Q))
+    from q_parameter import q_at
+    return q_at(85)
 
 
 def _crossing_counts(Z, N):
@@ -164,10 +164,10 @@ def main() -> int:
         "the derived b. Lean: two_root_geometric + first_kind_geometric_b. Open: the "
         "absolute Δ_λ scale (the offset) — a normalization question, NOT a recurrence "
         "one, so it does NOT gate the b ladder. NOT wired.")
-     .add_parameter("q0", mp.nstr(q0, 12))
+     .add_parameter("q0", fmt(q0))
      .add_parameter("slope", "10")
-     .add_parameter("geometric_ratio_r", mp.nstr(r, 12))
-     .add_parameter("b_derived_2cosh10eta", mp.nstr(b, 12))
+     .add_parameter("geometric_ratio_r", fmt(r))
+     .add_parameter("b_derived_2cosh10eta", fmt(b))
      .add_data("slope_extended_rows", slope_rows)
      .add_data("offset_independence_max_residual", resid_rows)
      .add_data("bootstrap_DT_to_4He", boot)
@@ -192,8 +192,8 @@ def main() -> int:
     # ASSERTION 2 — b is the derived 2cosh(10η).
     w.add_assertion(
         "b_equals_2cosh_10_eta",
-        computed=mp.nstr(b, 10), expected=mp.nstr(2 * mp.cosh(10 * eta), 10),
-        tolerance=1e-9,
+        computed=fmt(b), expected=fmt(2 * mp.cosh(10 * eta)),
+        tolerance=mp.mpf("1e-9"),
         source="b = q0^10 + q0^-10 = 2cosh(10 log q0)")
     # ASSERTION 3 — offset-independence: the recurrence residual is ~0 for every
     # offset C, so b is set by the slope (ratio), not the offset.

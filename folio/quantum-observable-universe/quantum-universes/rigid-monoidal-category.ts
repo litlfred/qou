@@ -11,7 +11,7 @@ export default definition({
   uses: ["def:snake-identity", "rem:glossary-no-quasi-zeros"],
   examples: ["ex:rigid-monoidal-vect"],
   rendered: [
-    { mime: "image/svg+xml", url: "rendered/rigid-monoidal-category-0.svg", blockIndex: 0, hash: "dcde857fc6e5" },
+    { mime: "image/svg+xml", url: "rendered/rigid-monoidal-category-0.svg", blockIndex: 0, hash: "fa6419e46ffb" },
   ],
 
 });

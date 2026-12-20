@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-30T02:57:22.556665+00:00",
-  "commitSha": "18515c1b8d99cdac62d47c4f1c97654695c72cd1",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T01:01:38.327358+00:00",
+  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "assertions": [
     {
       "name": "local_qpRatio_anchor_blind",
@@ -22,15 +22,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 7,
   "computation": "qbeta-c3-two-route-cross-pin",
   "scriptFile": "qbeta_c3_two_route_cross_pin_probe.py",
-  "scriptHash": "c4a037fa6278",
-  "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
+  "scriptHash": "d1589c45398d",
+  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 40,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -20,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -38,9 +38,11 @@
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "ac75fea5c01de435"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -51,7 +53,7 @@
   "description": "Two-route cross-pin of the c₃ bar-odd A_ω datum. Route A = smooth ladder S = c3_target + Vol41 (the TARGET swing S_p/S_m ≈ -4.0751). Route B = the scale-invariant local Φ_b quasi-period readout qpRatio = Φ_b(z0+ib)/Φ_b(z0) at the substrate b-map (arg b = +π/4), validated evaluator. RESULT: the local qpRatio cross-anchor ratio is 1 - 3e-9 (anchor-BLIND) — it supplies neither the S swing nor any pre-named integer/count ratio. Scope-(a): the c₃ bar-odd swing is NOT in the local Φ_b monodromy but in the dual/large-arg (Stokes) monodromy — the 3d-index/GGM face owned by siblings #3805/#3826. Empirically confirms QOU.QBeta.MonodromyDatumRigidity (local readout solution/anchor-independent) and the non-perturbative phase law (c821747763). No fit; no c_k wired; consumes #3826 I_Δ(0,0) only as a cited reference.",
   "contentBlock": "prop:phi-b-unitary-bar-odd",
   "data": {
-    "S_swing_target_ratio": "-3.936920509461592627",
+    "S_swing_target_ratio": "0.84484020130211509526",
     "local_qpRatio_cross_anchor": {
       "re": "0.99999999717220647906",
       "abs": "0.99999999717220647906",

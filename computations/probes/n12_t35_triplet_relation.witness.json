@@ -1,0 +1,116 @@
+{
+  "T1_burau_equal": true,
+  "T2_burau_vs_formula_T35_ratio": "t**2",
+  "T2_alexander": {
+    "T(3,5)": "t**8 - t**7 + t**5 - t**4 + t**3 - t + 1",
+    "T(2,9)": "(t**2 - t + 1)*(t**6 - t**3 + 1)",
+    "T(2,4)": "(t - 1)*(t**2 + 1)",
+    "T(2,6)": "(t - 1)*(t**2 - t + 1)*(t**2 + t + 1)",
+    "T(2,8)": "(t - 1)*(t**2 + 1)*(t**4 + 1)",
+    "T(3,4)": "(t**2 - t + 1)*(t**4 - t**2 + 1)"
+  },
+  "T2_cyclotomic_check_T35_is_Phi15": true,
+  "T2_gcd_T35_with_triplet_product": "1",
+  "T2_resultants": {
+    "T(2,4)": 1,
+    "T(2,6)": 25,
+    "T(2,8)": 1,
+    "T(2,9)": 1,
+    "T(3,4)": 1
+  },
+  "T2_bezout_over_ZZ": {
+    "u": "14*t**14 - 34*t**13 + 53*t**12 - 87*t**11 + 115*t**10 - 137*t**9 + 160*t**8 - 163*t**7 + 154*t**6 - 139*t**5 + 110*t**4 - 86*t**3 + 53*t**2 - 26*t + 18",
+    "v": "-14*t**7 + 6*t**6 + 15*t**5 - 5*t**4 - 3*t**3 - 14*t**2 - 5*t + 13",
+    "N": "5",
+    "Ptrip": "t**15 - 3*t**14 + 6*t**13 - 10*t**12 + 14*t**11 - 18*t**10 + 21*t**9 - 23*t**8 + 23*t**7 - 21*t**6 + 18*t**5 - 14*t**4 + 10*t**3 - 6*t**2 + 3*t - 1"
+  },
+  "T3_trefoil_calibration_ok": true,
+  "T3_convention_sign": 1,
+  "T3_jones_in_s=t^(1/2)": {
+    "T(3,5)": "-s**8*(s**12 - s**4 - 1)",
+    "T(2,4)": "-s**3*(s**8 - s**6 + s**4 + 1)",
+    "T(2,6)": "-s**5*(s**4 + 1)*(s**8 - s**6 + 1)",
+    "T(2,8)": "-s**7*(s**16 - s**14 + s**12 - s**10 + s**8 - s**6 + s**4 + 1)",
+    "T(2,9)": "-s**8*(s**18 - s**16 + s**14 - s**12 + s**10 - s**8 + s**6 - s**4 - 1)",
+    "Hopf=closure(s0 s1 s0)": "-s*(s**4 + 1)"
+  },
+  "T3_T35_matches_jones_formula": true,
+  "T3_gcd_jones_T35_with": {
+    "T(2,4)": "1",
+    "T(2,6)": "1",
+    "T(2,8)": "1"
+  },
+  "T4_T35_monodromy_rank": 8,
+  "T4_T35_monodromy_order": 15,
+  "T4_charpoly_h^3": "(t**4 + t**3 + t**2 + t + 1)**2",
+  "T4_charpoly_h^5": "(t**2 + t + 1)**4",
+  "T4_trace_h^3": -2,
+  "T4_trace_h^5": -4,
+  "T4_triplet_monodromy_charpolys": {
+    "T(2,4)": "(t - 1)*(t**2 + 1)",
+    "T(2,6)": "(t - 1)*(t**2 - t + 1)*(t**2 + t + 1)",
+    "T(2,8)": "(t - 1)*(t**2 + 1)*(t**4 + 1)"
+  },
+  "T4_common_eigenvalues": {
+    "T(2,4)": "1",
+    "T(2,6)": "1",
+    "T(2,8)": "1"
+  },
+  "T5_H1Bring_charpoly_3cycle": "(t - 1)**4*(t**2 + t + 1)**2",
+  "T5_H1Bring_charpoly_5cycle": "(t**4 + t**3 + t**2 + t + 1)**2",
+  "T5_h^5_vs_3cycle_equal": false,
+  "T5_h^3_vs_5cycle_equal": true,
+  "T5_S5_element_orders": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "T5_std_character_values": [
+    -1,
+    0,
+    1,
+    2,
+    4
+  ],
+  "T5_T29_monodromy_order": 18,
+  "T5_T29_h^9_is_minus_identity": true,
+  "T5_minus_identity_needs_std_char": "-4 (on 2*std) : not among S5 std (or std(x)sgn) character values",
+  "T5_lefschetz_fixed_points": {
+    "3-cycle": 0,
+    "5-cycle": 4,
+    "h^5 on y^3=x^5-1": 6,
+    "h^3 on y^3=x^5-1": 4
+  },
+  "T6_milnor_numbers": {
+    "T(2,2)=A1": 1,
+    "T(2,4)=A3": 3,
+    "T(2,6)=A5": 5,
+    "T(2,8)=A7": 7,
+    "T(2,9)=A8": 8,
+    "T(3,4)=E6": 6,
+    "T(3,5)=E8": 8
+  },
+  "T6_A_k_in_E8_dynkin": {
+    "A3": true,
+    "A5": true,
+    "A7": true,
+    "A8": false
+  },
+  "T6_A_k_in_A8_dynkin": {
+    "A3": true,
+    "A5": true,
+    "A7": true
+  },
+  "scriptFile": "n12_t35_triplet_relation.py",
+  "scriptHash": "5aa74e102286",
+  "scriptCommitSha": "e61518fc8b2dc97e5ff58fc22622603dab3a3520",
+  "commitSha": "700670f381c9bff893418863aee0f2dcbc34e318",
+  "engine": "python",
+  "computedAt": "2026-12-19T05:41:32.407030+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
+}

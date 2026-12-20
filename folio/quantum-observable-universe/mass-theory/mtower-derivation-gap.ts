@@ -3,8 +3,8 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:mtower-derivation-gap",
   title: "Inputs the mass tower does not yet derive",
-  interprets: "conj:mass-endomorphism-tower",
-  uses: ["conj:mass-endomorphism-tower", "def:mass-identity", "prop:mtower-radial-trace-log", "prop:mtower-verma-origin", "def:mass-tower-su-q2-valued", "prop:mass-states-classification"],
+  interprets: "ident:mass-endomorphism-tower",
+  uses: ["ident:mass-endomorphism-tower", "def:mass-identity", "prop:mtower-radial-trace-log", "prop:mtower-verma-origin", "def:mass-tower-su-q2-valued", "prop:mass-states-classification"],
   tags: ["mass-tower", "open-problem"],
   authorNotes: [
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"is a bond-count diagnostic (superseded letters, 2026-11-21).\"" },

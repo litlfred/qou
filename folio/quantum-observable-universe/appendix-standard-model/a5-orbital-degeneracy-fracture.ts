@@ -12,6 +12,15 @@ export default remark({
     "brings-surface",
   ],
   uses: ["conj:sm-gauge-truncation"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/eightfold_way/eightfold_sp2sl2_a5chirality_unknotting_probe.py",
+    witness:
+      "computations/eightfold_way/eightfold-sp2sl2-a5chirality-unknotting.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The branching arithmetic is pinned in the witness `a5-so3-branching.witness.json`." },
     {

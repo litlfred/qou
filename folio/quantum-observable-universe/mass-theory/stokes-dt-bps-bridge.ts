@@ -14,7 +14,7 @@ export default conjecture({
     witness: "computations/probes/aomega-bps-sector-nondegeneracy.witness.json",
     status: "verified",
   },
-  uses: ["conj:im-q-physical-role"],
+  uses: ["rem:im-q-physical-role"],
   cites: [
     "garoufalidis2013",
     "bridgeland2016",

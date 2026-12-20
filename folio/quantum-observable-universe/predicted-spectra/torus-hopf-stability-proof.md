@@ -1,4 +1,4 @@
-**Proof.** The idea is that the crossing energy only counts crossings by sign, so the stability condition is a comparison between two crossing counts, weighted by $q$ and $q^{-1}$.
+The idea is that the crossing energy only counts crossings by sign, so the stability condition is a comparison between two crossing counts, weighted by $q$ and $q^{-1}$.
 
 By the [crossing-energy definition](#def:crossing-energy), each positive crossing of the braid word contributes $q$ and each negative crossing contributes $-q^{-1}$. Summing over the word of $\mathfrak{H}$ gives
 

@@ -1,6 +1,6 @@
 The :defterm[$q$-bit–Skein identification]{#q-bit-skein} of one $q$-bit with one Skein operation unifies several structures in this paper.
 
-### One $q$-bit $=$ one crossing resolution
+**One $q$-bit $=$ one crossing resolution**
 
 Each application of the Skein relation
 
@@ -10,7 +10,7 @@ $$
 
 resolves one crossing. The resolution produces exactly one $q$-bit ($= \eta_q$) of information: the choice between the symmetric channel and the antisymmetric channel. The $q$-bit is the information content of this binary choice, weighted by the Hecke eigenvalues.
 
-### Transfer matrix as $q$-bit register
+**Transfer matrix as $q$-bit register**
 
 The categorical transfer matrix factorizes the Markov trace over generators:
 
@@ -22,7 +22,7 @@ $$
 
 Each vertex volume $\hat{V}_i$ is a one-point correlation function. The transfer matrix is a register of $q$-bits: each generator $\sigma_i$ stores one $q$-bit, and the Markov trace reads out the entire register. The transfer matrix product is the exact factorization of the $n$-point function into $n-1$ single-$q$-bit evaluations.
 
-### Physical processes as $q$-bit computations
+**Physical processes as $q$-bit computations**
 
 Every physical process in the QOU is a $q$-bit computation:
 
@@ -36,7 +36,7 @@ Every physical process in the QOU is a $q$-bit computation:
 
 Beta decay consumes $10$ $q$-bits because the weak boson $T_{3,5} = (\sigma_1 \sigma_2)^5$ has $10$ crossings. Each crossing resolution is one $q$-bit.
 
-### Justification of $Q_{\mathrm{cat}}$
+**Justification of $Q_{\mathrm{cat}}$**
 
 The categorical $Q$-value of a nuclear reaction is the net $q$-bit balance. It is the difference between the $q$-bits stored in the parent braid and the $q$-bits stored in the daughter braids. Because each crossing is one $q$-bit, the $Q$-value is the crossing number difference:
 

@@ -40,7 +40,7 @@ export default proposition({
     "connes-distance",
     "spectral-triple",
     "radical",
-    "convention-d",
+    "two-row-markov-trace",
     "trace-convention",
   ],
 });

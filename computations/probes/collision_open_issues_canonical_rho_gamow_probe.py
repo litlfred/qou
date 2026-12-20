@@ -424,7 +424,8 @@ def run_coulomb_mirror_splitting(q: mpf) -> dict:
     )
     alpha = mpf(1) / alpha_inv
     M_p_over_me = mpf("1836.152673426")  # CAL-2 proton pin
-    me_MeV = mpf("0.51099895069")  # CAL-1 electron rest-energy unit
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    me_MeV = +_CODATA_M_E  # CAL-1 electron rest-energy unit
 
     tau_e = q**3 * (q**4 + mpf(1)) / (q**2 + mpf(1)) ** 2
     c_der = mpf(1) / (-log(tau_e))  # derived per-nat unit (#9718)

@@ -1,4 +1,4 @@
-## Operator multi-indices and the three structural laws
+**Operator multi-indices and the three structural laws**
 
 This block holds the detailed ledger behind [the introduction's comparison with the Standard Model](#prose:intro-sm-completeness-synopsis).
 

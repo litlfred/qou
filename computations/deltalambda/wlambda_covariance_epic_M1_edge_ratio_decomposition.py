@@ -48,6 +48,13 @@ Exact Fraction throughout; mpmath only for display. Honesty: measurement for the
 OPEN uniform bound; scope-(a); no fit; nothing wired; gap qou-k5r5 stays OPEN.
 """
 from __future__ import annotations
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 from collections import defaultdict
 from fractions import Fraction as F
 import json
@@ -322,7 +329,7 @@ def main():
     #     payload (subjects 0/7, on a harness where controls moved 2/2).
     # The sweep's pattern is right for a producer that READS q0; this one
     # does not.
-    wit.write_text(json.dumps(out, indent=1) + "\n")
+    atomic_write_json(wit, out, indent=1, ensure_ascii=True)
     print()
     for c in checks:
         print(("  PASS  " if c["pass"] else "  FAIL  ") + c["name"] + " -- " + c["detail"])

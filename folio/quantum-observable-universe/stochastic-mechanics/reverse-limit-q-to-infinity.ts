@@ -10,7 +10,7 @@ export default conjecture({
   },
   uses: [
     "def:bar-involution",
-    "conj:crystal-isospin-degeneracy",
+    "conj:crystal-graph-realization",
   ],
   cites: [
     "kashiwara1991",

@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.Polylog.Clausen.ClausenTwoTwoMul
+import QOU.Transcendental.Realisation.BernoulliFunRealisation
 
 /-!
 # Clausen and Glaisher–Clausen values from the Bernoulli Fourier series
@@ -74,16 +75,7 @@ theorem clausenTwo_pi_div_two :
   rw [zero_add] at h2
   exact (hasSum_clausenTwo (π / 2)).unique h2
 
-/-! ### Low Bernoulli polynomials -/
-
-/-- The second Bernoulli polynomial: `B₂(x) = x² − x + 1/6` (algebra in `QOU.Core.BernoulliFunLowDegree`). -/
-theorem bernoulliFun_two (x : ℝ) : bernoulliFun 2 x = x ^ 2 - x + 1 / 6 := by
-  have := QOU.Core.BernoulliFunLowDegree.eval_bernoulli_two (R := ℝ) x
-  simpa [bernoulliFun] using this
-
-/-- The third Bernoulli polynomial: `B₃(x) = x³ − (3/2)x² + (1/2)x`. -/
-theorem bernoulliFun_three (x : ℝ) : bernoulliFun 3 x = x ^ 3 - 3 / 2 * x ^ 2 + 1 / 2 * x := by
-  have := QOU.Core.BernoulliFunLowDegree.eval_bernoulli_three (R := ℝ) x
-  simpa [bernoulliFun] using this
+/- `bernoulliFun_two` and `bernoulliFun_three` live in `QOU.Core.BernoulliFunLowDegree`
+(namespace `Polylog.Clausen` preserved, re-exported via the `Clausen/` chain). -/
 
 end Polylog.Clausen

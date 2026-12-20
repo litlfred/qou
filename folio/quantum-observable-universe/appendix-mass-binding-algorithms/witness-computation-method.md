@@ -1,6 +1,6 @@
 An inductive Gröbner–Shirshov reduction is the natural vehicle for the Pauli witnesses. It runs entirely in exact Laurent arithmetic over $\mathbb{Z}[\check{q}, \check{q}^{-1}]$, preventing floating-point error accumulation during algebraic reduction, and grows the braid one strand at a time in lockstep with the mass-number induction in $H_A(q)$.
 
-## Crossing convention
+**Crossing convention**
 
 All computations use the unimodular $(1, -h_{\mathrm{A}})$ crossing convention, writing $h_{\mathrm{A}} = q - q^{-1}$ for the Hecke relation's discriminant:
 
@@ -12,7 +12,7 @@ All computations use the unimodular $(1, -h_{\mathrm{A}})$ crossing convention, 
 
 This yields $\det T_{nn} = -1$ (unimodular), consistent with the Iwahori–Hecke inverse relation.
 
-## Inductive construction
+**Inductive construction**
 
 The engine builds the normal form strand by strand, from $A = 2$ up to the target mass number. At each step $A \to A + 1$:
 
@@ -20,14 +20,14 @@ The engine builds the normal form strand by strand, from $A = 2$ up to the targe
 2. **Reduce**: apply the Iwahori–Hecke relation $\sigma_i^2 = (q - q^{-1})\sigma_i + 1$ to eliminate all non-reduced words.
 3. **Strip $I_8$** (the adjacency-correlation ideal): absorb adjacency correlations $\sigma_i \sigma_{i+1}$ into single-generator terms.
 4. **Strip $I_9$** (the closed-shell-chain ideal): collapse closed shell chains by absorbing $w \cdot \sigma_j$ into its prefix $w$ when both are present.
-5. **Accumulate**: update the Pauli accumulator $\mathrm{tr}_{\mathrm{alt}} = \sum_w c_w \cdot (-q^{-1})^{\ell(w)}$ and the net trace $\mathrm{net} = \sum_w c_w \cdot q^{\ell(w)}$.
+5. **Accumulate**: evaluate the two one-dimensional characters on the kept terms, $\chi_{(1^A)} = \sum_w c_w \cdot (-q^{-1})^{\ell(w)}$ and $\chi_{(A)} = \sum_w c_w \cdot q^{\ell(w)}$.
 
-Steps 3 and 4 project the expanded terms to keep the support bounded: quotienting each extended word through the adjacency and chain-collapse ideals absorbs structurally determined words back into the per-generator transfer-matrix factorization, avoiding the $A!$ dimension growth of $H_A(q)$.
+Steps 3 and 4 are a choice. They keep the support bounded and avoid the $A!$ dimension growth of $H_A(q)$, but they are not quotients by ideals on which the characters vanish: $\chi_{(A)}(\sigma_i\sigma_{i+1}) = q^2$, while the single-generator term that absorbs it has $\chi_{(A)} = q$. The values $\sum_w c_w q^{\ell(w)}$ of the projected normal form therefore differ from the character values of the nucleus element. Without the projection the characters factor over the crossings, and the :refterm[Pauli witness]{#witness-4he} takes the closed form $(-1)^{\binom{A}{2}} q^{2(\binom{N}{2} - \binom{Z}{2})}$, which needs no reduction at all.
 
-## Arithmetic
+**Arithmetic**
 
-Intermediate computations use exact Laurent polynomials in $\mathbb{Z}[\check{q}, \check{q}^{-1}]$, where $\check{q} = q^{1/2}$ is the spinor information rate. No real-number specialization enters until final evaluation at $q_0$. The denominator $2^{p_n}$ (from the averaged $\mathfrak{p}\mathfrak{n}$ crossing) is tracked separately and cancels in the Pauli ratio $F_{\mathrm{Pauli}} = |\mathrm{tr}_{\mathrm{alt}}| / |\mathrm{net}|$.
+Intermediate computations use exact Laurent polynomials in $\mathbb{Z}[\check{q}, \check{q}^{-1}]$, where $\check{q} = q^{1/2}$ is the spinor information rate. No real-number specialization enters until final evaluation at $q_0$. The denominator $2^{p_n}$ (from the averaged $\mathfrak{p}\mathfrak{n}$ crossing) is tracked separately and cancels in the Pauli ratio $F_{\mathrm{Pauli}} = \chi_{(1^A)} / \chi_{(A)}$.
 
-## Scalability
+**Scalability**
 
 For $A \leq 12$, the symbolic Laurent polynomial reduction completes directly. For medium and heavy nuclei ($A \geq 13$), factored $2 \times 2$ monotone transfer-matrix evaluation at $q_0$ is carried out in arbitrary-precision arithmetic ($\ge 80$ decimal digits, zero IEEE-754 binary64 rounding), avoiding exponential polynomial expansion while preserving full numerical precision.

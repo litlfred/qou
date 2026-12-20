@@ -66,7 +66,8 @@ def main():
                 print(f"n={page['n']} {k}: {mine[k]} vs {page.get(k)}"); bad += 1
         print("page agrees with the exact mirror" if not bad else f"{bad} differences")
         sys.exit(1 if bad else 0)
-    witness = {"$schema": "qou-figure-witness/v1", "figure": "fig:knot-in-exceptional-divisor",
+    witness = {"$schema": "qou-figure-witness/v1", "q0Anchor": "independent",
+         "q0AnchorReason": "exact knot invariants with no q0 value; q0 is not read", "figure": "fig:knot-in-exceptional-divisor",
                "generator": "computations/figures/knot_exceptional_divisor/knot_exceptional_divisor.py",
                "construction": "closure of sigma_0^n in B_2, drawn as the torus link T(2, n) round S_p; base schematic",
                "illustrative": "n = 2 is the electron word (owner ruling 2026-12-13); other n are illustrative",

@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Choice of the tree factor at the electroweak fixed point",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-electroweak-vev-fixed-point",
-    "papers/quantum-observable-universe/blocks/conj-electroweak-higgs-torus-link-triplet"
+    "papers/quantum-observable-universe/blocks/ident-electroweak-vev-fixed-point",
+    "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-electroweak-vev-fixed-point",
+  "interprets": "papers/quantum-observable-universe/blocks/ident-electroweak-vev-fixed-point",
   "tags": [
     "electroweak",
     "higgs-vev"

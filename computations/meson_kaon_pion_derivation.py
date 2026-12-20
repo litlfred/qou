@@ -56,7 +56,7 @@ import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules mo
 import sys
 from pathlib import Path
 
-from mpmath import mpf, fabs, pi as mppi
+from mpmath import mpf, fabs, nstr, pi as mppi
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -112,13 +112,13 @@ def main():
     from codata_constants import M_PI_PM_MEV_VALIDATION, M_K_PM_MEV_VALIDATION  # noqa: E402
     target = M_K_PM_MEV_VALIDATION / M_PI_PM_MEV_VALIDATION
 
-    err_ppm = float(fabs(m_K_over_m_pi - target) / target * 1e6)
-    err_pct = float(fabs(m_K_over_m_pi - target) / target * 100)
+    err_ppm = fabs(m_K_over_m_pi - target) / target * 1000000
+    err_pct = fabs(m_K_over_m_pi - target) / target * 100
 
     # === Alternative: old 7/8 × [2]_q² formula ===
     two_q = q + 1 / q
     old_formula = mpf(7) * two_q ** 2 / 8
-    old_err_ppm = float(fabs(old_formula - target) / target * 1e6)
+    old_err_ppm = fabs(old_formula - target) / target * 1000000
 
     # === Jones polynomial ratio (for cross-check) ===
     jones_ratio = chi_5 / chi_3  # [5]_q / [3]_q
@@ -132,18 +132,21 @@ def main():
     # === Decomposition ===
     # Verify: chi_5 = h × [5]_q
     check_chi5 = h * qi_5
-    chi5_match = float(fabs(chi_5 - check_chi5))
+    chi5_match = fabs(chi_5 - check_chi5)
 
     # Verify: seifert_ratio = 9/5 exactly
-    seifert_check = float(fabs(seifert_ratio - mpf(9) / 5))
+    seifert_check = fabs(seifert_ratio - mpf(9) / 5)
 
     # === Squaring proof structure ===
     # n_q = 2 for meson (qq̄), n_q = 3 for baryon (qqq)
     # Test: what if we use (9/5)^1 instead of (9/5)^2?
     pred_power1 = chi_5 * seifert_ratio
-    err_power1 = float(fabs(pred_power1 - target) / target * 1e6)
+    err_power1 = fabs(pred_power1 - target) / target * 1000000
     pred_power3 = chi_5 * seifert_ratio ** 3
-    err_power3 = float(fabs(pred_power3 - target) / target * 1e6)
+    err_power3 = fabs(pred_power3 - target) / target * 1000000
+
+    def _S(x):
+        return nstr(x, 30)
 
     # === Witness ===
     wb.set_description(
@@ -166,40 +169,40 @@ def main():
         "h_times_5q": str(check_chi5),
         "[5]_q": str(qi_5),
         "[3]_q": str(qi_3),
-        "jones_ratio_[5]/[3]": str(float(jones_ratio)),
-        "markov_trace_ratio_H2": str(float(markov_ratio)),
+        "jones_ratio_[5]/[3]": _S(jones_ratio),
+        "markov_trace_ratio_H2": _S(markov_ratio),
         "note": "χ_{(2,1)}(σ₁ⁿ) = qⁿ + (−q⁻¹)ⁿ = qⁿ − q⁻ⁿ for odd n",
     })
     wb.add_data("seifert_volumes", {
-        "V_T23": str(float(v_T23)),
-        "V_T25": str(float(v_T25)),
-        "e_T23": str(float(seifert_euler_number(2, 3))),
-        "e_T25": str(float(seifert_euler_number(2, 5))),
-        "ratio": str(float(seifert_ratio)),
+        "V_T23": _S(v_T23),
+        "V_T25": _S(v_T25),
+        "e_T23": _S(seifert_euler_number(2, 3)),
+        "e_T25": _S(seifert_euler_number(2, 5)),
+        "ratio": _S(seifert_ratio),
         "ratio_exact": "9/5",
-        "ratio_squared": str(float(seifert_sq)),
+        "ratio_squared": _S(seifert_sq),
         "note": "V_S = 2π|e|, e(T(2,n)) = 1 − 1/2 − 1/n = (n−2)/(2n)",
     })
     wb.add_data("formula", {
         "expression": "m_K/m_π = (q₀⁵ − q₀⁻⁵) × (9/5)²",
         "equivalent": "m_K/m_π = h·[5]_q × 81/25",
-        "predicted": str(float(m_K_over_m_pi)),
-        "PDG_ratio": str(float(target)),
-        "err_ppm": err_ppm,
-        "err_percent": err_pct,
+        "predicted": _S(m_K_over_m_pi),
+        "PDG_ratio": _S(target),
+        "err_ppm": _S(err_ppm),
+        "err_percent": _S(err_pct),
     })
     wb.add_data("squaring_proof", {
         "n_quarks_meson": 2,
         "n_quarks_baryon": 3,
-        "power_1_prediction": str(float(pred_power1)),
-        "power_1_err_ppm": err_power1,
-        "power_2_prediction": str(float(m_K_over_m_pi)),
-        "power_2_err_ppm": err_ppm,
-        "power_3_prediction": str(float(pred_power3)),
-        "power_3_err_ppm": err_power3,
-        "conclusion": f"Power = 2 (meson qq̄) gives {err_ppm:.0f} ppm; "
-                      f"power = 1 gives {err_power1:.0f} ppm; power = 3 "
-                      f"gives {err_power3:.0f} ppm.",
+        "power_1_prediction": _S(pred_power1),
+        "power_1_err_ppm": _S(err_power1),
+        "power_2_prediction": _S(m_K_over_m_pi),
+        "power_2_err_ppm": _S(err_ppm),
+        "power_3_prediction": _S(pred_power3),
+        "power_3_err_ppm": _S(err_power3),
+        "conclusion": f"Power = 2 (meson qq̄) gives {nstr(err_ppm, 4)} ppm; "
+                      f"power = 1 gives {nstr(err_power1, 4)} ppm; power = 3 "
+                      f"gives {nstr(err_power3, 4)} ppm.",
         "scope": "This scan is a CONSISTENCY CHECK, not a derivation, and "
                  "the key name `squaring_proof` overstates it. The two-body "
                  "rationale names n_q = 2 in advance; the alternatives miss "
@@ -212,30 +215,30 @@ def main():
     })
     wb.add_data("comparison_to_prior", {
         "prior_formula": "7/8 × [2]_q² (kaon_pion_ratio_7_8_probe.py)",
-        "prior_err_ppm": old_err_ppm,
+        "prior_err_ppm": _S(old_err_ppm),
         "this_formula": "(q⁵−q⁻⁵) × (9/5)²",
-        "this_err_ppm": err_ppm,
-        "improvement": f"{old_err_ppm/err_ppm:.1f}× tighter",
+        "this_err_ppm": _S(err_ppm),
+        "improvement": f"{nstr(old_err_ppm/err_ppm, 4)}× tighter",
         "categorical_status": "DERIVED (Hecke character + Seifert volume)",
     })
 
     wb.add_assertion(
         "m_K_over_m_pi_within_500ppm",
-        computed=m_K_over_m_pi,
-        expected=target,
+        computed=_S(m_K_over_m_pi),
+        expected=_S(target),
         tolerance=0.002,
         source="(q₀⁵ − q₀⁻⁵) × (9/5)²",
     )
     wb.add_assertion(
         "chi5_equals_h_times_5q",
-        computed=chi5_match,
+        computed=_S(chi5_match),
         expected=0,
         tolerance=1e-40,
         source="q⁵−q⁻⁵ = h·[5]_q identity",
     )
     wb.add_assertion(
         "seifert_ratio_is_9_over_5",
-        computed=seifert_check,
+        computed=_S(seifert_check),
         expected=0,
         tolerance=1e-40,
         source="V(T(2,5))/V(T(2,3)) = 9/5",
@@ -250,7 +253,10 @@ def main():
                "exponent -- see data.squaring_proof.scope.",
     )
 
-    wb.save()
+    import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
+    _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",
+                 "q0Value": _qp.Q_50_DIGIT_STR, "q0AnchorReason": "reads q through q_parameter"}
+    wb.save(_Q0_STAMP)
 
     # === Print ===
     print("=" * 70)
@@ -263,7 +269,7 @@ def main():
     print(f"          = {float(chi_5):.10f} × {float(seifert_sq):.6f}")
     print(f"          = {float(m_K_over_m_pi):.10f}")
     print(f"  PDG     = {float(target):.10f}")
-    print(f"  Error   = {err_ppm:.1f} ppm ({err_pct:.4f}%)")
+    print(f"  Error   = {float(err_ppm):.1f} ppm ({float(err_pct):.4f}%)")
     print()
     print("COMPONENTS:")
     print(f"  Algebraic: χ_{{(2,1)}}(σ₁⁵) = q⁵ − q⁻⁵ = h·[5]_q = {float(chi_5):.15f}")
@@ -275,16 +281,16 @@ def main():
     print(f"    (9/5)² = 81/25 = {float(seifert_sq):.6f}")
     print()
     print("SQUARING EXPONENT (power scan — a consistency check, NOT a proof):")
-    print(f"  (9/5)¹ → {float(pred_power1):.8f}  err = {err_power1:>8.0f} ppm")
-    print(f"  (9/5)² → {float(m_K_over_m_pi):.8f}  err = {err_ppm:>8.0f} ppm  ← BEST")
-    print(f"  (9/5)³ → {float(pred_power3):.8f}  err = {err_power3:>8.0f} ppm")
+    print(f"  (9/5)¹ → {float(pred_power1):.8f}  err = {float(err_power1):>8.0f} ppm")
+    print(f"  (9/5)² → {float(m_K_over_m_pi):.8f}  err = {float(err_ppm):>8.0f} ppm  ← BEST")
+    print(f"  (9/5)³ → {float(pred_power3):.8f}  err = {float(err_power3):>8.0f} ppm")
     print("  Consistent with exponent = n_quarks = 2 (meson qq̄), which the")
     print("  two-body rationale names in advance. The alternatives miss by 44%")
     print("  and 80%, not marginally, so this check cannot distinguish an")
     print("  a-priori exponent from one selected against the data — it only")
     print("  fails to contradict. Not evidence for the exponent.")
     print()
-    print(f"COMPARISON: 7/8×[2]_q² = {float(old_formula):.10f} (err {old_err_ppm:.0f} ppm)")
+    print(f"COMPARISON: 7/8×[2]_q² = {float(old_formula):.10f} (err {float(old_err_ppm):.0f} ppm)")
     print(f"  Improvement: {old_err_ppm/err_ppm:.1f}× tighter + categorically derived")
 
 

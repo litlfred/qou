@@ -42,6 +42,21 @@
         "reviewed_at": "2026-12-14T21:14:26.902Z",
         "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
         "notes": "Re-review after PR #14397. Only change (line 10): 'cited, not proved here' became 'cited' for the two ribbon/Temperley-Lieb facts; 'Lean statement pending' moved to .ts. The sentence still marks them as cited inputs used only to read items 2-3, not part of what QOU.ConventionDRibbon.convention_d_of_markov (lean/QOU/StandardModel/ConventionDRibbon.lean) proves. Statement and proof unchanged. Earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "721982077ca3",
+          "ts": "082e95859354"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs3-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:29:11.206905Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Read .md (statement items 1-4 + inline Proof) and lean/QOU/StandardModel/ConventionDRibbon.lean (hecke_of_tl :38, curl_hecke :48, convention_d_of_markov :55, curl_rescaled :63). Hypotheses match one-to-one: q*qi=1, delta=q+qi, e*e=delta e, P additive + R-homogeneous (k-linear), P 1=delta, P e=1, t additive+homogeneous with t 1=1, u*u=q with unit ui. Conclusions match items 1-4 exactly; no hidden hypotheses, not vacuous (ring identities with real content). Narrative proof explains the loop/zigzag mechanism and each expansion, matching the module/linear_combination steps. Compiled lean-direct 2026-12-18 clean; #print axioms: propext, Classical.choice, Quot.sound only."
       }
     ],
     "proof-substantive": [

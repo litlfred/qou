@@ -17,7 +17,7 @@ export default proposition({
     "calibration",
     "length",
     "units",
-    "convention-d",
+    "two-row-markov-trace",
     "classical-limit",
     "bar-involution",
   ],

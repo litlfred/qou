@@ -191,3 +191,17 @@ algebra; additivity is not the right way to put it back.
   16.13 (−4.1 %). All 4 fail.
 Net: the closest rule so far is −4.1 %, and it is still ~800 σ from PDG. No derivation of the τ
 scale has been found.
+
+## 1-loop (torsion) dressing (PREREG computations/probes/tau_one_loop, run once)
+Dimofte–Garoufalidis 1-loop invariant (arXiv:1202.6268, Def. 1.2), computed exactly from the
+SnapPy Neumann–Zagier data with an integer flattening (Smith form). It is unchanged by a 2–3 move
+(N = 2 → 3 and 4 → 5), and on the knot 4_1 it gives √3/2 at the knot meridian, which is the
+published normalisation. The peripheral row SnapPy calls "meridian" on b++ bundles is the fibre
+boundary.
+| | RL (μ) | R³L (τ) |
+|---|---|---|
+| fibre-boundary row | 3 | 14.6023 |
+| other row | 0.8660 | 12.8065 |
+Rule T(e) = S1 · |τ_τ/τ_μ|^e: T(−½) = 6.74 (−60 %), T(0) = 14.86 (S1), T(+½) = 32.79 (+95 %).
+With the other row, it is 3.86 and 57.2. All fail. The 1-loop term moves the τ by factors of 2–4,
+not the 13 % that is missing.

@@ -26,16 +26,16 @@ The antecedent, that the mass-channel trace is the categorical trace of the fibr
 |---|---:|---:|---|---|---|
 | Jones–Markov $\mathrm{tr}_M$ ($z = q^{3}/(q^{2}+1)$) | $1$ | $q^{3}/(q^{2}+1)$ | $y_{(n-k,k)} = [\,n-2k+1\,]_q / [2]_q^{\,n}$; $y_\lambda = 0$ for $\ell(\lambda) \geq 3$ | the Temperley–Lieb ideal $I_n$ (zero for $n \leq 2$) | **no** on $H_n(q)$; **yes** on $\mathrm{TL}_n(q) = H_n(q)/I_n$ |
 
-## Context: from the aether to the Markov trace
+**Context: from the aether to the Markov trace**
 
 The chain from the QOU aether to the Markov trace runs through four
 steps:
 
-### Step 1: Cat-action of $\mathbf{C}$ on the state bundle
+**Step 1: Cat-action of $\mathbf{C}$ on the state bundle**
 
 A quantum observable universe specifies a rigid monoidal category $\mathbf{C}$ with a fibre functor $\tau \colon \mathbf{C} \to \mathbf{Vect}$. The category fixes the acting Frobenius–Hopf algebra $A$. The typical case is $A = H_n(R, q)$.
 
-### Step 2: Non-abelian Stokes at finite slice
+**Step 2: Non-abelian Stokes at finite slice**
 
 Yekutieli's non-abelian Stokes theorem at finite slice depth yields the multiplicative trace on the closed surface obtained by Markov closure of the braid word $T_w$:
 
@@ -46,7 +46,7 @@ $$
 $$
 This trace is the categorical trace in $\mathbf{C}$. It depends on the fibre functor $\tau$.
 
-### Step 3: Frobenius pairing
+**Step 3: Frobenius pairing**
 
 The categorical trace descends to an integral $\int_A \colon A \to R$, defining the symmetric associative bilinear form
 
@@ -76,7 +76,7 @@ The **Jones–Markov form** $\mathrm{tr}_M$ satisfies:
 
 Its block weights are $\mathrm{tr}_M(p_\lambda) = y_\lambda$, given by the Ocneanu hook–content product at framing ratio $a^2 = z / z_{-}$, where $z_{-} = z - (q - q^{-1})$. At $z = q^{3}/(q^{2}+1)$ that ratio is exactly $q^{4}$, since $z_{-} = 1/(q(q^{2}+1))$ and hence $z / z_{-} = q^{4}$ identically in $q$. The numerator factor $z \, q^{c(x)} - z_{-} \, q^{-c(x)}$ therefore vanishes precisely on cells of content $c(x) = -2$, the cells in position $(r+2, r)$, the first of which is $(3,1)$; and a Young diagram contains such a cell if and only if $\ell(\lambda) \geq 3$. Hence $y_\lambda = 0 \iff \ell(\lambda) \geq 3$: the row cap is not an extra input to the weight formula but a reading of it, and the vanishing set is *exactly* the Temperley–Lieb ideal. The Markov-trace uniqueness theorem then fixes $\mathrm{tr}_M$ among traces with this $z$; it says nothing about non-degeneracy.
 
-### Step 4: Wedderburn + Markov-trace formula
+**Step 4: Wedderburn + Markov-trace formula**
 
 The trace $\mathrm{tr}_M$ admits the explicit form:
 
@@ -85,6 +85,6 @@ $$
 $$
 where the sum runs over $\lambda \vdash n$ with $\ell(\lambda) \leq 2$, every other character being annihilated, and $y_{(n-k,k)} = [\,n-2k+1\,]_q / [2]_q^{\,n}$. Equivalently $\mathrm{tr}_M$ factors through $\mathrm{TL}_n(q)$, whose dimension is $\mathrm{Catalan}(n)$ \cite{kimlee2018}, and the surviving blocks carry $\sum d_\lambda^2 = \mathrm{Catalan}(n)$ of the $n!$ dimensions of $H_n(q)$. For a geometric construction of a two-parameter trace on the Hecke algebra whose expansion in irreducible characters is given by Lusztig's Fourier transform and mixed Poincaré polynomials of character sheaves, see \cite{webster-williamson-2014-markov}, Cor. 13.
 
-## Discussion
+**Discussion**
 
 This proposition is a structural theorem about the representation theory of the Hecke algebra. No fitting or empirical input enters, and no numerical $q_0$: the selection is division-free over a generic commutative domain. What it is **conditional** on is one named categorical premise, which is open: that the mass-channel trace is the categorical trace of the fibre action on $V^{\otimes n}$. Conditional-proved is not premise-established.

@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-knot-eigenbasis-detection",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:knot-eigenbasis-detection",
+  "kind": "proof",
+  "title": "Proof that every summand is detected by a knotted closure",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-detection",
+    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/rolfsen",
+    "references/lickorish1997"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.KnotClosureDetection.exists_odd_powers_ne_zero",
+  "leanVerified": true,
+  "text": "knot-eigenbasis-detection-proof.md",
+  "provenance": "authored"
+}
