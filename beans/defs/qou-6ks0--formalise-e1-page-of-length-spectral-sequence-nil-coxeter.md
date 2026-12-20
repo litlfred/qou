@@ -2,7 +2,7 @@
 # qou-6ks0
 $schema: bean/1.0.0
 title: Formalise E_1 of the length spectral sequence as Hochschild cohomology of the nil-Coxeter algebra (rem:gb-spectral-sequence-first-page)
-status: in-progress
+status: completed
 type: task
 priority: low
 tags:
@@ -11,7 +11,7 @@ tags:
     - spectral-sequence
     - nil-coxeter
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-20T19:06:25Z
+updated_at: 2026-12-20T20:39:39Z
 parent: qou-rtxm
 ---
 
@@ -40,3 +40,5 @@ A Lean theorem: for an algebra with a basis split filtration whose top-weight mu
 
 
 2026-12-20: E1 = H(E0) (#16359), d^2 = 0 and unconditional E1 = HH(NC) for every H_n (#16394), promotion into prop:gb-spectral-sequence part (2) (#16480). Close when #16480 merges.
+
+Done 2026-12-20: PR 16480 merged. prop:gb-spectral-sequence part (2) now states the first page for every H_n, fully formalised (E1 = H(E0) per Weibel 5.4, d squared = 0, unconditional; PRs 16310, 16359, 16394, 16480).
