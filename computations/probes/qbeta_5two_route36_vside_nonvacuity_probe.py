@@ -74,6 +74,7 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 
 def roots_at(ph):
@@ -89,7 +90,7 @@ def in_not_cut(w):
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     N = 199
     REAL_TOL = mpf(10) ** -30      # below this, an "imaginary part" is noise
     gates = []
@@ -239,7 +240,7 @@ def main() -> int:
         rvals.append(re(w))
         if not (re(w) < 1):
             res_ok = False
-    rq = findroot(lambda u: u ** 5 - u ** 3 + 1, mpf("-1.2365057033914990243"),
+    rq = findroot(lambda u: u ** 5 - u ** 3 + 1, mpf("-1.25"),
                   tol=mpf(10) ** -35)
     cq = mpmath_cos(zs[0]) if zs else None
     gates.append({
@@ -673,7 +674,7 @@ def main() -> int:
             pts = [0, tc, 1]
         return -quad(lambda t: log(1 - w * t) / t, pts)
 
-    r_cut = mpf("2.246979603717467")
+    r_cut = 1 + 2 * mpmath_cos(2 * pi / 7)
     v_on = cLiTwoExt_num(mpc(r_cut, 0))
     below, above = [], []
     for e in ["1e-3", "1e-5", "1e-7", "1e-9"]:
@@ -957,7 +958,7 @@ def main() -> int:
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(dest, out)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim'][:84]}")
     print(f"\nwitness -> {dest}")

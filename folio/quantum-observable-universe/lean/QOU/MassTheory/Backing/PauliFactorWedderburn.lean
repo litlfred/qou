@@ -1,13 +1,15 @@
-import QOU.Core.HeckeGoldmanIwahori
+import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
 
 /-!
 # Backing for `prop:pauli-factor-wedderburn`
 
-The two one-dimensional blocks of `H_n(R, q)` are the trivial character
-`ε₊(σᵢ) = q` (`QOU.GoldmanIwahori.trivialChar`) and the sign character
-`ε₋(σᵢ) = −q⁻¹`, which is `ε₊ ∘ θ` for the Goldman–Iwahori involution
-`θ(σᵢ) = −σᵢ⁻¹` (`QOU.GoldmanIwahori.theta`). Both are `R`-algebra maps out of the
-Hecke algebra, so they are characters of `H_n(R, q)`.
+The Hecke algebra is the canonical two-parameter σ-form `QOU.SchurWeyl.Hecke R q q' m`
+(presentation C of the 2026-12-07 owner ruling; `σᵢ² = (q − q')σᵢ + q q'`, which is
+`σᵢ² = (q − q⁻¹)σᵢ + 1` once `q q' = 1`). Its two one-dimensional blocks are the trivial
+character `ε₊(σᵢ) = q` (`trivialChar`) and the sign character `ε₋(σᵢ) = −q⁻¹`
+(`signChar`, the image of `ε₊` under the Goldman–Iwahori involution `σᵢ ↦ −σᵢ⁻¹`). Both are
+`R`-algebra maps out of the Hecke algebra, built by its universal property, so they are
+characters of `H_n(R, q)`.
 
 For a braid word with `p` positive letters `σᵢ` and `m` negative letters `σᵢ⁻¹`
 (writhe `w = p − m`), `ε₊ = q^p q⁻ᵐ` and `ε₋ = (−q⁻¹)^p (−q)^m`, so
@@ -33,23 +35,37 @@ set_option autoImplicit false
 
 namespace QOU.MassTheory.Backing.PauliFactorWedderburn
 
-open QOU.GoldmanIwahori
+open QOU.SchurWeyl
 
 variable {R : Type*} [CommRing R] {m : ℕ} {q q' : R}
 
+/-- The positive crossing `σᵢ`. -/
+def gen (i : Fin m) : Hecke R q q' m := Hecke.σ R q q' m i
+
 /-- The negative crossing `σᵢ⁻¹ = σᵢ − h`, `h = q − q⁻¹`. -/
-def genInv (i : Fin m) : Hecke R m q q' := gen i - algebraMap R _ (q - q')
+def genInv (i : Fin m) : Hecke R q q' m := gen i - algebraMap R _ (q - q')
 
-theorem gen_mul_genInv (i : Fin m) : gen (q := q) (q' := q') i * genInv i = 1 := by
-  rw [genInv, mul_sub, gen_sq, Algebra.algebraMap_eq_smul_one, mul_smul_comm, mul_one]
-  abel
+theorem gen_mul_genInv (hq : q * q' = 1) (i : Fin m) :
+    gen (q := q) (q' := q') i * genInv i = 1 := by
+  have h := Hecke.σ_mul_σInv R q q' m hq i
+  simpa [gen, genInv, Hecke.σInv, Algebra.algebraMap_eq_smul_one] using h
 
-theorem genInv_mul_gen (i : Fin m) : genInv (q := q) (q' := q') i * gen i = 1 := by
-  rw [genInv, sub_mul, gen_sq, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
-  abel
+theorem genInv_mul_gen (hq : q * q' = 1) (i : Fin m) :
+    genInv (q := q) (q' := q') i * gen i = 1 := by
+  have h := Hecke.σInv_mul_σ R q q' m hq i
+  simpa [gen, genInv, Hecke.σInv, Algebra.algebraMap_eq_smul_one] using h
+
+/-- The trivial character `ε₊(σᵢ) = q`, an `R`-algebra map `H_n(R, q) → R`. -/
+def trivialChar (_hq : q * q' = 1) : Hecke R q q' m →ₐ[R] R :=
+  Hecke.lift R q q' m (fun _ => q) (fun _ => by simp only [smul_eq_mul]; ring)
+    (fun _ _ => by ring) (fun _ _ _ => by ring)
+
+@[simp] theorem trivialChar_gen (hq : q * q' = 1) (i : Fin m) :
+    trivialChar hq (gen (q := q) (q' := q') i) = q := by
+  simp [trivialChar, gen]
 
 /-- A braid word: a list of letters `(i, true) = σᵢ`, `(i, false) = σᵢ⁻¹`. -/
-def wordVal : List (Fin m × Bool) → Hecke R m q q'
+def wordVal : List (Fin m × Bool) → Hecke R q q' m
   | [] => 1
   | (i, true) :: w => gen i * wordVal w
   | (i, false) :: w => genInv i * wordVal w
@@ -68,12 +84,13 @@ def nNeg : List (Fin m × Bool) → ℕ
 
 variable (hq : q * q' = 1)
 
-/-- The sign character `ε₋ = ε₊ ∘ θ`, an `R`-algebra map `H_n(R, q) → R`. -/
-def signChar : Hecke R m q q' →ₐ[R] R := (trivialChar hq).comp (theta (q := q) (q' := q')).toAlgHom
+/-- The sign character `ε₋(σᵢ) = −q⁻¹`, an `R`-algebra map `H_n(R, q) → R`. -/
+def signChar (_hq : q * q' = 1) : Hecke R q q' m →ₐ[R] R :=
+  Hecke.lift R q q' m (fun _ => -q') (fun _ => by simp only [smul_eq_mul]; ring)
+    (fun _ _ => by ring) (fun _ _ _ => by ring)
 
-include hq in
-theorem signChar_gen (i : Fin m) : signChar hq (gen (q := q) (q' := q') i) = -q' :=
-  trivialChar_theta_gen hq i
+theorem signChar_gen (i : Fin m) : signChar hq (gen (q := q) (q' := q') i) = -q' := by
+  simp [signChar, gen]
 
 include hq in
 theorem signChar_genInv (i : Fin m) : signChar hq (genInv (q := q) (q' := q') i) = -q := by
@@ -131,7 +148,7 @@ characters. Then for every braid word `β` of writhe `w = p − m`,
   `∫ e₁ β · ∫ e₀ = (−1)^{p+m} q⁻²ᵖ q²ᵐ · ∫ e₀ β · ∫ e₁`,
 
 the division-free form of `F_Pauli(β) = (−1)^w q^{−2w} · (∫ e₁)/(∫ e₀)`. -/
-theorem pauli_factor_wedderburn (τ : Hecke R m q q' →ₗ[R] R) (e₀ e₁ : Hecke R m q q')
+theorem pauli_factor_wedderburn (τ : Hecke R q q' m →ₗ[R] R) (e₀ e₁ : Hecke R q q' m)
     (h₀ : ∀ a, e₀ * a = trivialChar hq a • e₀) (h₁ : ∀ a, e₁ * a = signChar hq a • e₁)
     (w : List (Fin m × Bool)) :
     τ (e₁ * wordVal w) * τ e₀

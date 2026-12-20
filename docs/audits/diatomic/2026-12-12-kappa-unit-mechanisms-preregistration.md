@@ -1,6 +1,6 @@
 # Preregistration: Coulomb and Kron mechanisms for the force-constant unit (issue #13793)
 
-Committed before `computations/probes/diatomic_kappa_unit_probe.py` runs. Scope (a), Conditional readings only; no Lean class, so no ACCURACY row. Target: measured kappa = mu (omega_e/E_h)^2 in E_h/a0^2 for H2, HD, D2, N2, CO, HCl (library/nist-webbook-*, earlier probe output). Bond order n: H2, HD, D2, HCl 1; N2, CO 3 (InChI thread table, an ansatz).
+Committed before `computations/probes/diatomic_kappa_unit_probe.py` runs. Scope (a), Conditional readings only; no Lean class, so no ACCURACY row. Target: measured kappa = mu (omega_e/E_h)^2 in E_h/a0^2 for H2, HD, D2, N2, CO, HCl (computations/data/nist-webbook-*, earlier probe output). Bond order n: H2, HD, D2, HCl 1; N2, CO 3 (InChI thread table, an ansatz).
 
 Literature first: the corpus has the Kron ladder conductance `1 - 1/q` per colour step (`2026-12-04-binding-error-anatomy.md`, `mtower-network-reading`, Dirichlet-to-Neumann) and a Coulomb edge weight (`2026-12-05-tait-edge-weight-derivation.md`). Neither is stated as a force constant, so each needs a reading with a free choice, declared below. The textbook reference is that the curvature of a Coulomb pair potential is 2/r^3; this is stated as the candidate, not as a derivation.
 

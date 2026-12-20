@@ -56,7 +56,7 @@ LaTeX label: `prop:gb-residue-spectral-sum`
 namespace QOU.BraidKnot
 
 -- Generic over the ambient ring, matching the library declaration
--- (`lean/QOU/BraidKnot/GBResidueSpectralSum.lean:46`). This mirror had `ℝ`
+-- (`lean/QOU/BraidsAndKnots/GBResidueSpectralSum.lean:46`). This mirror had `ℝ`
 -- hardcoded throughout, which is the direction of drift opposite to most of
 -- bean `qou-u87j`: here the library is AHEAD and the sibling never picked up
 -- the generalisation. The block settles it — `gb-residue-spectral-sum.md`
@@ -121,25 +121,28 @@ class GBResidueSpectralSum (R : Type*) [CommRing R] [LinearOrder R] where
       so the two are independent data.  Encoding it needs the Habiro-ring
       infrastructure the module header defers. -/
   residue : Fin levelBound → R
-  /-- The spectral sum:
-      `𝔪 = |descended| + Σ_ℓ residue ℓ`.
 
-      Equivalent to the previous statement
-      `mass = |descended| + Σ_ℓ residueAtRoot ℓ.val (roots ℓ) q`,
-      with `residue ℓ` standing in for the unfolded
-      `residueAtRoot ℓ.val (roots ℓ) q` term. -/
-  mass : R
-  /-- Consistency: the mass is the descended term plus the sum of residues over
-      filtration levels.  This is the content of `prop:gb-residue-spectral-sum`, and
-      the **only** `Prop` field of the class.
+/-- **The spectral mass** `𝔪 = |descended| + Σ_ℓ residue ℓ`, a *definition*
+    (bean `qou-rdg8`).
 
-      Note what it does and does not buy.  It constrains `mass` — but `mass` is
-      itself a free field, so any tuple inhabits the class: choose the six data
-      fields freely, set `mass := |descended| + ∑ residue ℓ`, and discharge this by
-      `rfl`.  So it fixes one field relative to the others rather than constraining
-      anything outside the class. -/
-  spectral_decomposition :
-    mass = |descended| + ∑ ℓ : Fin levelBound, residue ℓ
+    It was a free class field `mass`, constrained only by a Prop field
+    `spectral_decomposition : mass = |descended| + ∑ residue ℓ` that any tuple
+    satisfied by setting `mass` to the right-hand side and discharging by `rfl`.
+    As a definition it says the same thing without posing as an assumption.
+    The conjectural content — that `residue ℓ` is the cyclotomic projection of
+    `Φ_q · gradedTrace ℓ` — is still not encoded (see the field docstrings). -/
+def GBResidueSpectralSum.spectralMass (S : GBResidueSpectralSum R) : R :=
+  |S.descended| + ∑ ℓ : Fin S.levelBound, S.residue ℓ
+
+/-- Short name for `spectralMass`, kept so `S.mass` reads as before. -/
+abbrev GBResidueSpectralSum.mass (S : GBResidueSpectralSum R) : R :=
+  S.spectralMass
+
+/-- The spectral decomposition `𝔪 = |descended| + Σ_ℓ residue ℓ`.  True by
+    definition of `spectralMass` (bean `qou-rdg8`); formerly a class field. -/
+theorem GBResidueSpectralSum.spectral_decomposition (S : GBResidueSpectralSum R) :
+    S.mass = |S.descended| + ∑ ℓ : Fin S.levelBound, S.residue ℓ :=
+  rfl
 
 /-- Convenience accessor: the residue at level `ℓ` for a spectral-sum
     instance.  Replaces the previous `opaque residueAtRoot ℓ ζ q`. -/
@@ -199,7 +202,7 @@ def GBResidueSpectralSum.residueAtLevel (S : GBResidueSpectralSum R) (l : ℕ) :
     The vanishing proved here is of the **canonical zero-extension**, which is
     what makes finiteness statable at all. It is not the conjectural claim, and
     the library twin `QOU.BraidKnot.spectral_sum_finite` in
-    `lean/QOU/BraidKnot/GBResidueSpectralSum.lean` states that correctly: the
+    `lean/QOU/BraidsAndKnots/GBResidueSpectralSum.lean` states that correctly: the
     substantive content of `conj:gs-spectral-sum-finite` is that `levelBound`
     *truly equals* the confinement level `ℓ(K, q₀)` of the underlying braid, so
     that any **analytic** extension of `residue` to `ℕ` vanishes above the
@@ -235,7 +238,7 @@ theorem spectral_decomposition_extended (S : GBResidueSpectralSum R) :
 
 A concrete `GBResidueSpectralSum` is determined by the data
 `(descended, levelBound, q, roots, gradedTrace, residue)`; the
-`mass` and `spectral_decomposition` fields are then forced.  The
+mass is then `spectralMass`, a definition.  The
 constructor below packages this fact and is the post-class
 analogue of "discharging" the previous `opaque` declarations: any
 caller that supplies the data gets a concrete instance with no
@@ -250,9 +253,8 @@ categorical R-matrix action evaluated at the crystal limit
 `term7-s-crystal-4he.derivation.json`. -/
 
 /-- Construct a `GBResidueSpectralSum` from explicit per-level
-    data.  The `mass` field is forced to the canonical decomposition
-    `|descended| + Σ_ℓ residue ℓ`, and `spectral_decomposition`
-    holds by `rfl`. -/
+    data.  Its mass is `spectralMass`, so the decomposition
+    `|descended| + Σ_ℓ residue ℓ` holds by definition. -/
 def GBResidueSpectralSum.fromCrystalData
     (descended : R) (levelBound : ℕ) (q : R)
     (roots : Fin levelBound → RootOfUnity R)
@@ -264,7 +266,5 @@ def GBResidueSpectralSum.fromCrystalData
   roots := roots
   gradedTrace := gradedTrace
   residue := residue
-  mass := |descended| + ∑ ℓ : Fin levelBound, residue ℓ
-  spectral_decomposition := rfl
 
 end QOU.BraidKnot

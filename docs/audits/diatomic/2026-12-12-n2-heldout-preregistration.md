@@ -1,6 +1,6 @@
 # Preregistration: held-out n = 2 and halogen test of the bond-order rule (issue #13793)
 
-Committed before `computations/probes/diatomic_heldout_probe.py` runs. Data: NIST pages for O2, F2, NO, Cl2 (library/nist-webbook-*), supplied by the owner on 2026-12-12. Rule frozen from the earlier preregistration (`2026-12-12-bond-order-rule-preregistration.md`): kappa_X = n_X kappa(H2), kappa = mu (omega_e/E_h)^2. No change to the rule, to n, or to the 15 percent pass line is allowed after scoring.
+Committed before `computations/probes/diatomic_heldout_probe.py` runs. Data: NIST pages for O2, F2, NO, Cl2 (computations/data/nist-webbook-*), supplied by the owner on 2026-12-12. Rule frozen from the earlier preregistration (`2026-12-12-bond-order-rule-preregistration.md`): kappa_X = n_X kappa(H2), kappa = mu (omega_e/E_h)^2. No change to the rule, to n, or to the 15 percent pass line is allowed after scoring.
 
 Disclosure: I read the omega_e values off the pages and made a rough mental estimate of the kappa ratios before writing this, so the predictions below are not blind.
 

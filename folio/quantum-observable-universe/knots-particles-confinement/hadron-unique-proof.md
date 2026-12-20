@@ -1,4 +1,4 @@
-**Proof.** A Hecke normal form is a representative: it is a word in the
+A Hecke normal form is a representative: it is a word in the
 generators that evaluates back to the element it was computed from. So two
 elements with the same normal form are the same element, and anything computed
 from the element, the Markov trace included, agrees. The braid word is only

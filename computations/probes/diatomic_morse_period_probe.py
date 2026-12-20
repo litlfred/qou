@@ -16,7 +16,7 @@ def qn(n): return (q**n-1)/(q-1)
 def qinv(x): return mp.log(1+x*(q-1))/mp.log(q)
 rows = {}
 for k,(d,A,B) in S.items():
-    c = json.load(open(f"library/nist-webbook-{d}/constants.json")); c = c.get("X_1Sigma_g_plus", c.get("X_state", c))
+    c = json.load(open(f"computations/data/nist-webbook-{d}/constants.json")); c = c.get("X_1Sigma_g_plus", c.get("X_state", c))
     mu = m[A]*m[B]/(m[A]+m[B])*amu
     pa, pb = per[A], per[B]
     rows[k] = dict(re=mp.mpf(c["r_e"]), mu=mu, ob=mp.mpf(c["omega_e_x_e"]), AM=mp.mpf(pa+pb)/2, QM=qinv((qn(pa)+qn(pb))/2))

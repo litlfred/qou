@@ -1,5 +1,5 @@
 {
- "producer": "computations/probes/emission_reading_chirality_probe.py",
+ "scriptFile": "computations/probes/emission_reading_chirality_probe.py",
  "bean": "qou-g0jn",
  "arithmetic": "exact (sympy over Q(q)); q0 used only for display",
  "q0_anchor": "proton (display only)",

@@ -10,4 +10,4 @@ $$
   \mathrm{tr}_n\bigl(\mathfrak{d}_{n+1}(\alpha)\bigr).
 $$
 
-Nothing about $\alpha$ is used beyond its being an endomorphism of $A_{n+1}$; in particular the argument needs no order or norm on $R$. Under hypothesis (D) one substitutes $\alpha_0$ for $\mathfrak{d}_{n+1}(\alpha)$ in the right-hand side, which gives the second claim. Hypothesis (D) asks that compressing by $r_n$ and $\ell_n$ commute with $(\int_A \otimes \mathrm{id}) \circ \Delta$; it is not derived here. $\square$
+Nothing about $\alpha$ is used beyond its being an endomorphism of $A_{n+1}$; in particular the argument needs no order or norm on $R$. Under hypothesis (D) one substitutes $\alpha_0$ for $\mathfrak{d}_{n+1}(\alpha)$ in the right-hand side, which gives the second claim. Hypothesis (D) asks that compressing by $r_n$ and $\ell_n$ commute with $(\int_A \otimes \mathrm{id}) \circ \Delta$; it is pending ([reading the descended trace as the base-level mass](#rem:topological-mass-cat-descended-mass-reading)). $\square$

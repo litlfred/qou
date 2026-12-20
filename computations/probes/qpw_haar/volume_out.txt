@@ -1,0 +1,14 @@
+2 ab=qba True
+2 ac=qca True
+2 bd=qdb True
+2 cd=qdc True
+2 bc=cb True
+2 ad-da=(q-1/q)bc True
+2 ad-q bc=1 True
+3/2 ab=qba True
+3/2 ac=qca True
+3/2 bd=qdb True
+3/2 cd=qdc True
+3/2 bc=cb True
+3/2 ad-da=(q-1/q)bc True
+3/2 ad-q bc=1 True

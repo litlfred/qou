@@ -1,10 +1,11 @@
 import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration.Anchor2BasePt₁Mem
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions
+import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions.LexSortedOfMemRegion
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfGeneric
 import QOU.Core.KZConfRegionsOrder
 
 /-!
-# `ArtinGeneration`, step 6 of 7: `artin_generation`
+# `ArtinGeneration`, step 20 of 21: `artin_generation`
 
 Split from `QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration` so that each module carries one archimedean step (owner card
 2026-12-11, "Core moves, then split per precedent"). The overview is in the root file, which

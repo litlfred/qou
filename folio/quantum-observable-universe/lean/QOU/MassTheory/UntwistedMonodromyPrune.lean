@@ -20,14 +20,15 @@ Scope-(b): the invariant is finiteness/quasi-unipotence of geometric monodromy, 
 statement below is the only arithmetic it needs. It says nothing about *twisted*
 Gauss–Manin systems, which are the surviving candidate (C3′ of the plan).
 
-Base ring: a linearly ordered field; the reals are one instance. No archimedean analysis.
+Base ring: `[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]`; the reals are one instance.
+No archimedean analysis.
 -/
 
 namespace QOU.Mass.UntwistedMonodromyPrune
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- A finite-order eigenvalue is never a real number greater than one. -/
+/-- A finite-order eigenvalue is never a ring element greater than one. -/
 theorem finite_order_eigen_ne_gt_one {l : K} (hl : 1 < l) {k : ℕ} (hk : 1 ≤ k) :
     l ^ k ≠ 1 := by
   intro h
@@ -35,26 +36,34 @@ theorem finite_order_eigen_ne_gt_one {l : K} (hl : 1 < l) {k : ℕ} (hk : 1 ≤ 
   rw [h] at this
   exact lt_irrefl _ this
 
-/-- Quasi-unipotence `(λ^k − 1)^m = 0` (with `m ≥ 1`) already forces `λ^k = 1` in a field,
-so a quasi-unipotent eigenvalue is never `> 1` either. -/
+/-- Quasi-unipotence `(λ^k − 1)^m = 0` (with `m ≥ 1`) already forces `λ^k = 1` in a strict ordered
+ring, so a quasi-unipotent eigenvalue is never `> 1` either. -/
 theorem quasi_unipotent_eigen_ne_gt_one {l : K} (hl : 1 < l) {k m : ℕ} (hk : 1 ≤ k)
     (hm : 1 ≤ m) : (l ^ k - 1) ^ m ≠ 0 := by
   intro h
   have h0 : l ^ k - 1 = 0 := pow_eq_zero_iff (by omega) |>.mp h
   exact finite_order_eigen_ne_gt_one hl hk (sub_eq_zero.mp h0)
 
-/-- The negative Hecke eigenvalue `−q⁻¹` is not of finite order either (for `q > 1`):
+/-- The negative Hecke eigenvalue `−q⁻¹` is not of finite order either (for unit `q > 1`):
 its `k`-th power has absolute value `q^{−k} < 1`. -/
-theorem neg_inv_eigen_ne_one {q : K} (hq : 1 < q) {k : ℕ} (hk : 1 ≤ k) :
-    (-q⁻¹) ^ k ≠ 1 := by
+theorem neg_inv_eigen_ne_one {q : Kˣ} (hq : 1 < (q : K)) {k : ℕ} (hk : 1 ≤ k) :
+    (-(↑q⁻¹ : K)) ^ k ≠ 1 := by
   intro h
-  have hq0 : 0 < q := lt_trans zero_lt_one hq
-  have habs : |(-q⁻¹) ^ k| = (q⁻¹) ^ k := by
-    rw [abs_pow, abs_neg, abs_inv, abs_of_pos hq0]
-  have hlt : (q⁻¹) ^ k < 1 := by
-    have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-    have h0 : 0 < q⁻¹ := inv_pos.mpr hq0
-    exact pow_lt_one₀ h0.le this (by omega)
+  have hq0 : (0 : K) < (q : K) := lt_trans zero_lt_one hq
+  have h0 : (0 : K) < (↑q⁻¹ : K) := by
+    by_contra hle
+    push_neg at hle
+    have hnp : (q : K) * (↑q⁻¹ : K) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq0.le hle
+    rw [q.mul_inv] at hnp
+    exact not_lt_of_ge hnp zero_lt_one
+  have hlt1 : (↑q⁻¹ : K) < 1 := by
+    have hmul : (q : K) * (↑q⁻¹ : K) < (q : K) * 1 := by
+      rw [q.mul_inv, mul_one]
+      exact hq
+    exact lt_of_mul_lt_mul_left hmul hq0.le
+  have habs : |(-(↑q⁻¹ : K)) ^ k| = (↑q⁻¹ : K) ^ k := by
+    rw [abs_pow, abs_neg, abs_of_pos h0]
+  have hlt : (↑q⁻¹ : K) ^ k < 1 := pow_lt_one₀ h0.le hlt1 (by omega)
   rw [h, abs_one] at habs
   rw [← habs] at hlt
   exact lt_irrefl _ hlt

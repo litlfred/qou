@@ -1,0 +1,5 @@
+The model's squared pion and kaon masses obey the leading-order chiral laws, with one condensate scale $B$ and one electromagnetic shift $\Delta_{\mathrm{EM}}$ of which the charged kaon carries the share $\varepsilon_{\mathrm{EM}}$:
+$$M_{\pi^0}^2 = B(m_u + m_d),\quad M_{\pi^+}^2 = B(m_u + m_d) + \Delta_{\mathrm{EM}},\quad M_{K^+}^2 = B(m_u + m_s) + \varepsilon_{\mathrm{EM}}\Delta_{\mathrm{EM}},\quad M_{K^0}^2 = B(m_d + m_s),$$
+and the strange quark mass is $m_s / \hat m = 3\,[3]_q^2$ times the average $\hat m = (m_u + m_d)/2$.
+
+Under the conjecture $2Bm_u$ and $2Bm_d$ are read off the four meson masses ([Weinberg–Dashen extraction](#thm:weinberg-dim5-rg-and-chiral-ckm-alpha)), which gives $m_u/m_d$. That the laws hold for the model's mesons, and the value $3[3]_q^2$ of the strange ratio, are the hypothesis \cite{dashen1969,weinberg1977-quark-masses,gasser-leutwyler1982}. The conjecture does not fix $\varepsilon_{\mathrm{EM}}$: the ratio is computed for each of its structural values ($1$, $[3]_q/2$, $[2]_q$), and the value shown in the ledger, at $\varepsilon_{\mathrm{EM}} = [2]_q$, is a choice made in the comparison, not part of this hypothesis.

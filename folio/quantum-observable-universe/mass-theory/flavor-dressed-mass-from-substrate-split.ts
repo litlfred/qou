@@ -51,7 +51,7 @@ export default proposition({
         "carried this proposition's own conclusion as its `split` field, so the Lean " +
         "theorem projected its hypothesis (§3b-cond item 5). It is replaced by " +
         "`FlavorSplitSubstrateMass m_p m_n q`, the Lean class of " +
-        "`conj:flavor-split-aether-mass` (no instance), which carries only the " +
+        "`ident:flavor-split-aether-mass` (no instance), which carries only the " +
         "nucleon split. The theorem now derives `μ_d − μ_u = M_N · s(q)` from that " +
         "class and the nucleon form of the pair Skein formula, an explicit hypothesis.",
     },
@@ -77,7 +77,7 @@ export default proposition({
   ],
   uses: [
     "def:flavor-dressing-functor",
-    "conj:flavor-split-aether-mass",
+    "ident:flavor-split-aether-mass",
     "lem:pair-skein-mass-formula",
     "prop:terminal-resolution",
   ],

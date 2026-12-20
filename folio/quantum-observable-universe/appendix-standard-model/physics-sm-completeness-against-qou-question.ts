@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:physics-sm-completeness-against-qou",
   title:
-    "Formal Question: Is the Physics Standard Model Complete With Respect to QOU's Exhausted Operator Algebra?",
+    "Completeness of the Standard Model against the exhausted operator algebra",
   conjectureKind: "formal",
   lean: {
     ref: "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmCompletenessAgainstQouQuestion",

@@ -1,4 +1,4 @@
-The raw normal form contains up to $A!$ terms. Quotienting by the adjacency and chain-collapse ideals $I_8$ and $I_9$ ([quotient ideals](#def:gs-quotient-ideals-I8-I9)) reduces a support of the right shape to exactly $A$ terms.
+The raw normal form of the [sequential build](#prop:shell-closure-normal-form) contains up to $A!$ terms. Quotienting by the adjacency and chain-collapse ideals $I_8$ and $I_9$ ([quotient ideals](#def:gs-quotient-ideals-I8-I9)) reduces a support of the right shape to exactly $A$ terms.
 
 **Theorem (Optimal Normal Form).**
 *Let $A \geq 2$ and let $S$ be a finite set of words in the generators $\sigma_0, \ldots, \sigma_{A-2}$ of $H_A(q)$ such that*

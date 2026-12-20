@@ -15,7 +15,7 @@
 The p-n factors are written $\sigma - h/2$, the $\delta = 0$ convention; the
 canonical colour-tube-weighted form is $\sigma - h(1/2 - \delta/4)$, with
 $\delta$ the :refterm[aether]{#aether} flavour split of
-[the aether flavor split conjecture](#conj:flavor-split-aether-mass). The dominant
+[the aether flavor split identification](#ident:flavor-split-aether-mass). The dominant
 terms do not depend on $\delta$: the shift is a multiple of $h$ for every $\delta$, and the dominant term is read off modulo $h$. The convention is recorded because the operators are written in
 it, not because the conclusion depends on it.
 

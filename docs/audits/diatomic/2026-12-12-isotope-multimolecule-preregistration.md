@@ -1,7 +1,7 @@
 # Preregistration: isotope and multi-molecule checks (issue #13793, gap 2)
 
 Written and committed before the probe `computations/probes/diatomic_isotope_multimolecule_probe.py` is run.
-Data: `library/nist-webbook-*` (NIST WebBook, Huber and Herzberg, owner-permitted, 2026-12-12). Hand-transcribed from a garbled text layout; digits to be rechecked against the PDFs.
+Data: `computations/data/nist-webbook-*` (NIST WebBook, Huber and Herzberg, owner-permitted, 2026-12-12). Hand-transcribed from a garbled text layout; digits to be rechecked against the PDFs.
 
 Status of every claim below: scope-(a) tests of the units frame, Conditional at most, never Derived.
 

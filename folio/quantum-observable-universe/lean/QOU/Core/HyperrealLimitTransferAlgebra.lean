@@ -35,7 +35,6 @@ noncomputable def hyperrealOfReal : ℝ →+* ℝ* where
 theorem hyperrealOfReal_strictMono : StrictMono hyperrealOfReal :=
   fun _ _ h => Hyperreal.coe_lt_coe.2 h
 
-open scoped Classical in
 /-- **The two-valued candidate birthday**: everything nonzero is born on day 1.
 
 This is transparently *not* Conway's birthday — under Conway, `birthday 2 = 2`,
