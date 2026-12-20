@@ -21,7 +21,6 @@
     "references/jones1987"
   ],
   "leanRef": "qou:QOU.BraidsAndKnots.TFromTraceCyclicityAll.t_from_trace_cyclicity_package",
-  "leanVerified": true,
   "text": "t-from-trace-cyclicity-proof.md",
   "provenance": "authored"
 }

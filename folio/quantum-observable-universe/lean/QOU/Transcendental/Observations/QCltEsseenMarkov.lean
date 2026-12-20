@@ -1,6 +1,7 @@
 import QOU.Transcendental.Observations.QCltEsseenKolmogorov
 import QOU.Transcendental.Observations.QCltMarkovJonesFaithfulReal
 import QOU.Transcendental.Observations.QCltMarkovJonesRoot
+import QOU.Transcendental.Observations.QCltMarkovJonesRoot.WSNonnegRoot
 
 /-!
 # Berry–Esseen-type bounds for the Temperley–Lieb generator sum, without `FMNCorollary30`

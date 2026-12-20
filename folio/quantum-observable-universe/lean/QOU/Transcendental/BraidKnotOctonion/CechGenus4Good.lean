@@ -6,7 +6,7 @@ import QOU.Transcendental.BraidKnotOctonion.CechKummerSurface
 /-!
 # The star cover of a triangulated surface computes `Ȟ²` (route R3, steps S3–S4)
 
-`CechGenus4Cover` computes `H²` of the open-star cover `S.U` of the realised
+`CechGenus4Cover` computes `H²` of the open-star cover `S.openStar` of the realised
 surface `S.Surf` of a valid `S : TriSurface` as the coefficient group `G`. This
 file shows that this cover computes the colimit `Ȟ²(S.Surf, G)` over **all**
 open covers (S3). It then builds `KummerSurfaceData` on `S.Surf` with no
@@ -17,16 +17,16 @@ genus-4 surface (`Genus4.genus4`) and Bring's 24-vertex surface
 The proof does not use Leray's theorem. `S.Surf` is a linear triangulation of
 itself (`base`). Longest-edge bisection (`CechSubdivMesh.exists_fine`) produces
 star covers with arbitrarily small stars, and each of them is reached from
-`S.U` by a bijection on `H²` (`CechSubdivCover.reach_subdiv`). By the Lebesgue
+`S.openStar` by a bijection on `H²` (`CechSubdivCover.reach_subdiv`). By the Lebesgue
 number lemma such a star cover refines any open cover, which gives the good
 refinements that `toCech_bijective_of_good` needs.
 
 ## Results (all sorry-free)
 
-* `base`: the identity linear triangulation of `S.Surf`, with `base_fam : S.base.T.fam = S.U`.
+* `base`: the identity linear triangulation of `S.Surf`, with `base_fam : S.base.T.fam = S.openStar`.
 * `hasGoodRefinement`: every open cover of `S.Surf` has a good refinement
-  relative to `S.U`.
-* `toCech_bijective` (**S3**): `H²(S.U) → Ȟ²(S.Surf, G)` is a bijection.
+  relative to `S.openStar`.
+* `toCech_bijective` (**S3**): `H²(S.openStar) → Ȟ²(S.Surf, G)` is a bijection.
 * `cechEquiv`, `cechEquiv_eq_one_iff`, `cechEquiv_map`: `Ȟ²(S.Surf, G) ≃ G`,
   detecting the trivial class, natural in `G`.
 * `kummerSurfaceData` (**S4**): `KummerSurfaceData S.Surf n` over all open
@@ -89,7 +89,7 @@ def base : PL.GTri (Genus4.Real4 S.face) where
     change q.1 i = _
     simp [Pi.single_apply]
 
-theorem base_fam : S.base.T.fam = S.U := by
+theorem base_fam : S.base.T.fam = S.openStar := by
   funext v; ext x; rfl
 
 theorem single_sub_sq_le (x y i : Fin nV) :
@@ -120,7 +120,7 @@ noncomputable def pt : S.Surf :=
     (Finset.mem_image_of_mem _ (Finset.mem_univ 0)) (Finset.Subset.refl _)⟩
 
 /-- The star cover as a cover of `⊤`. -/
-def cover : Cover.{0} (⊤ : Opens S.Surf) := ⟨Fin nV, S.U, fun _ => homOfLE le_top⟩
+def cover : Cover.{0} (⊤ : Opens S.Surf) := ⟨Fin nV, S.openStar, fun _ => homOfLE le_top⟩
 
 omit [NeZero nF] [S.Valid] in
 theorem cover_isOpenCover : SupForm.IsOpenCover S.cover := by
@@ -131,8 +131,8 @@ theorem cover_isOpenCover : SupForm.IsOpenCover S.cover := by
 variable (G : Type) [TopologicalSpace G] [CommGroup G] [IsTopologicalGroup G] [DiscreteTopology G]
 
 omit [NeZero nF] [S.Valid] in
-theorem reach_base : PL.Reach G S.U S.base.T.fam := by
-  refine PL.reach_congr S.base_fam.symm ⟨Equiv.refl (Fin nV), fun j => (rfl : S.U j = S.U j).le, ?_⟩
+theorem reach_base : PL.Reach G S.openStar S.base.T.fam := by
+  refine PL.reach_congr S.base_fam.symm ⟨Equiv.refl (Fin nV), fun j => (rfl : S.openStar j = S.openStar j).le, ?_⟩
   exact reindex_pull_bijective (Equiv.refl _) (fun _ => rfl) S.connFamily_star
 
 omit [S.Valid] in
@@ -183,7 +183,7 @@ variable {G}
 noncomputable def cechEquiv : CechH2 (contPresheaf S.Surf G) (SupForm.IsOpenCover (X := S.Surf)) ≃ G :=
   (Equiv.ofBijective _ (S.toCech_bijective G)).symm.trans S.h2Equiv
 
-theorem cechEquiv_cechClass (c : TwoCocycle S.U (contPresheaf S.Surf G)) :
+theorem cechEquiv_cechClass (c : TwoCocycle S.openStar (contPresheaf S.Surf G)) :
     S.cechEquiv (cechClass (Cov := SupForm.IsOpenCover (X := S.Surf)) S.cover S.cover_isOpenCover c) =
       S.degS c.toTwoCochain := by
   have : cechClass (Cov := SupForm.IsOpenCover (X := S.Surf)) S.cover S.cover_isOpenCover c =
@@ -198,7 +198,7 @@ theorem cechEquiv_eq_one_iff (𝒰 : Cover.{0} (⊤ : Opens S.Surf)) (h𝒰 : Su
     S.cechEquiv x = 1 ↔ x = cechClass 𝒰 h𝒰 TwoCocycle.one := by
   rw [cechClass_one_eq 𝒰 S.cover h𝒰 S.cover_isOpenCover]
   have h1 : S.cechEquiv (cechClass (Cov := SupForm.IsOpenCover (X := S.Surf)) S.cover
-      S.cover_isOpenCover (TwoCocycle.one : TwoCocycle S.U (contPresheaf S.Surf G))) = 1 := by
+      S.cover_isOpenCover (TwoCocycle.one : TwoCocycle S.openStar (contPresheaf S.Surf G))) = 1 := by
     rw [cechEquiv_cechClass]; exact S.degS_one
   rw [← h1]
   exact S.cechEquiv.injective.eq_iff
@@ -206,7 +206,7 @@ theorem cechEquiv_eq_one_iff (𝒰 : Cover.{0} (⊤ : Opens S.Surf)) (h𝒰 : Su
 variable {H : Type} [TopologicalSpace H] [CommGroup H] [IsTopologicalGroup H] [DiscreteTopology H]
 
 omit [DiscreteTopology G] [DiscreteTopology H] [NeZero nF] [S.Valid] in
-theorem degS_map (φ : G →* H) (hφ : Continuous φ) (c : TwoCocycle S.U (contPresheaf S.Surf G)) :
+theorem degS_map (φ : G →* H) (hφ : Continuous φ) (c : TwoCocycle S.openStar (contPresheaf S.Surf G)) :
     S.degS (c.map (postcomp S.Surf φ hφ)).toTwoCochain = φ (S.degS c.toTwoCochain) := by
   have e : S.vals (c.map (postcomp S.Surf φ hφ)).toTwoCochain =
       fun i j k => (MonoidHom.toAdditive φ) (S.vals c.toTwoCochain i j k) := by

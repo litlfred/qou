@@ -1,4 +1,4 @@
-import QOU.Transcendental.QCalculus.HadamardMinimumModulus
+import QOU.Transcendental.QCalculus.HadamardMinimumModulus.SummableSqRpowNeg
 import QOU.Transcendental.QCalculus.HadamardQuotient
 
 /-!

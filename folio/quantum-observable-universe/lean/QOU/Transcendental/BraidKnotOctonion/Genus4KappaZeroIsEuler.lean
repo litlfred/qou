@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4PoincareHopf
+import QOU.Transcendental.BraidKnotOctonion.CechGenus4PoincareHopf.Genus4TangentSpinSqrtExists
 
 /-!
 # `κ₀ = e` on the genus-4 model and on Bring's 24-vertex triangulation

@@ -3,7 +3,7 @@ import QOU.Transcendental.BraidKnotOctonion.CechGenus4Space
 /-!
 # `H²` of the open-star cover of a triangulated surface (route R3, step S2b)
 
-Let `S.U` be the open-star cover of the realised surface `S.Surf` of a valid
+Let `S.openStar` be the open-star cover of the realised surface `S.Surf` of a valid
 `S : TriSurface` (`CechGenus4Space`), and `G` a discrete commutative topological group. A
 2-cochain is a function on ordered triples of vertices (`nval`,
 `CechNerveValues`), and its degree `degS` is the combinatorial degree
@@ -13,7 +13,7 @@ Let `S.U` be the open-star cover of the realised surface `S.Surf` of a valid
 
 * `rel_of_degS_eq`, `degH2_injective`: equal degrees force cohomologous cocycles.
 * `degS_ofNval`, `degH2_surjective`: every `g : G` is a degree.
-* `h2Equiv`: hence `H²(S.U, G) ≃ G`.
+* `h2Equiv`: hence `H²(S.openStar, G) ≃ G`.
 * `degH2_eq_one_iff`: the degree detects the trivial class.
 
 ## What this does NOT do
@@ -39,13 +39,13 @@ local notation "NC" => NerveNormalize.cob
 variable {nV nE nF : ℕ} (S : TriSurface nV nE nF)
 
 theorem U_inter4 (i j k l : Fin nV) :
-    ((S.U i ⊓ S.U j ⊓ S.U k ⊓ S.U l : Opens S.Surf) : Set S.Surf) =
+    ((S.openStar i ⊓ S.openStar j ⊓ S.openStar k ⊓ S.openStar l : Opens S.Surf) : Set S.Surf) =
       {x : S.Surf | ∀ v ∈ ({i, j, k, l} : Finset (Fin nV)), 0 < x.1 v} := by
-  ext x; simp [TriSurface.U, Genus4.star, and_assoc]
+  ext x; simp [TriSurface.openStar, Genus4.star, and_assoc]
 
 /-- Four stars meet iff the four vertices lie in one face. -/
 theorem star4_nonempty_iff (i j k l : Fin nV) :
-    ((S.U i ⊓ S.U j ⊓ S.U k ⊓ S.U l : Opens S.Surf) : Set S.Surf).Nonempty ↔ S.Q {i, j, k, l} := by
+    ((S.openStar i ⊓ S.openStar j ⊓ S.openStar k ⊓ S.openStar l : Opens S.Surf) : Set S.Surf).Nonempty ↔ S.Q {i, j, k, l} := by
   show _ ↔ ∃ f, ({i, j, k, l} : Finset (Fin nV)) ⊆ S.face f
   rw [U_inter4, ← Genus4.inter_nonempty_iff S.face (by simp : ({i, j, k, l} : Finset (Fin nV)).Nonempty),
     ← Genus4.star_set_eq, Set.image_nonempty]
@@ -56,21 +56,21 @@ variable {G : Type} [TopologicalSpace G] [CommGroup G] [IsTopologicalGroup G]
   [DiscreteTopology G] [NeZero nF] [S.Valid]
 
 /-- Values of a 2-cochain, written additively. -/
-noncomputable def vals (c : TwoCochain S.U (contPresheaf S.Surf G)) (i j k : Fin nV) :
+noncomputable def vals (c : TwoCochain S.openStar (contPresheaf S.Surf G)) (i j k : Fin nV) :
     Additive G :=
   Additive.ofMul (nval c i j k)
 
-theorem vals_cocycle (c : TwoCocycle S.U (contPresheaf S.Surf G)) :
+theorem vals_cocycle (c : TwoCocycle S.openStar (contPresheaf S.Surf G)) :
     IsCocycle S.Q (S.vals c.toTwoCochain) := fun i j k l hq => by
   have e := congrArg Additive.ofMul
     (nval_cocycle S.connFamily_star c i j k l ((S.star4_nonempty_iff i j k l).mpr hq))
   simpa only [vals, ofMul_mul] using e
 
 /-- **The degree** of a 2-cochain of the star cover. -/
-noncomputable def degS (c : TwoCochain S.U (contPresheaf S.Surf G)) : G :=
+noncomputable def degS (c : TwoCochain S.openStar (contPresheaf S.Surf G)) : G :=
   Additive.toMul (S.deg (S.vals c))
 
-theorem degS_rel {c₁ c₂ : TwoCocycle S.U (contPresheaf S.Surf G)} (h : TwoCocycle.Rel c₁ c₂) :
+theorem degS_rel {c₁ c₂ : TwoCocycle S.openStar (contPresheaf S.Surf G)} (h : TwoCocycle.Rel c₁ c₂) :
     S.degS c₂.toTwoCochain = S.degS c₁.toTwoCochain := by
   obtain ⟨w, hw⟩ := (rel_iff_nval S.connFamily_star c₁ c₂).mp h
   unfold degS
@@ -81,7 +81,7 @@ theorem degS_rel {c₁ c₂ : TwoCocycle S.U (contPresheaf S.Surf G)} (h : TwoCo
   simp only [vals, NerveNormalize.cob, e, sub_eq_add_neg]
 
 /-- **Equal degrees force cohomologous cocycles.** -/
-theorem rel_of_degS_eq (c₁ c₂ : TwoCocycle S.U (contPresheaf S.Surf G))
+theorem rel_of_degS_eq (c₁ c₂ : TwoCocycle S.openStar (contPresheaf S.Surf G))
     (hd : S.degS c₁.toTwoCochain = S.degS c₂.toTwoCochain) : TwoCocycle.Rel c₁ c₂ := by
   rw [rel_iff_nval S.connFamily_star]
   set V : Fin nV → Fin nV → Fin nV → Additive G := fun i j k =>
@@ -104,7 +104,7 @@ theorem rel_of_degS_eq (c₁ c₂ : TwoCocycle S.U (contPresheaf S.Surf G))
   linear_combination (norm := abel) e
 
 /-- The degree on `H²` of the star cover. -/
-noncomputable def degH2 : H2 S.U (contPresheaf S.Surf G) → G :=
+noncomputable def degH2 : H2 S.openStar (contPresheaf S.Surf G) → G :=
   Quot.lift (fun c => S.degS c.toTwoCochain) (fun _ _ h => (S.degS_rel h).symm)
 
 theorem degH2_injective : Function.Injective (S.degH2 (G := G)) := by
@@ -115,7 +115,7 @@ theorem degH2_injective : Function.Injective (S.degH2 (G := G)) := by
     | mk c₂ => exact Quot.sound (S.rel_of_degS_eq c₁ c₂ h)
 
 /-- The cocycle realising degree `g`. -/
-noncomputable def gCocycle (g : G) : TwoCocycle S.U (contPresheaf S.Surf G) :=
+noncomputable def gCocycle (g : G) : TwoCocycle S.openStar (contPresheaf S.Surf G) :=
   ofNval (fun i j k => Additive.toMul (S.Vg (Additive.ofMul g) i j k)) fun i j k l hne => by
     have e := Vg_cocycle (Additive.ofMul g) i j k l ((S.star4_nonempty_iff i j k l).mp hne)
     apply Additive.ofMul.injective
@@ -133,12 +133,12 @@ theorem degH2_surjective : Function.Surjective (S.degH2 (G := G)) :=
   fun g => ⟨Quot.mk _ (S.gCocycle g), S.degS_gCocycle g⟩
 
 /-- **`H²` of the star cover is `G`.** -/
-noncomputable def h2Equiv : H2 S.U (contPresheaf S.Surf G) ≃ G :=
+noncomputable def h2Equiv : H2 S.openStar (contPresheaf S.Surf G) ≃ G :=
   Equiv.ofBijective S.degH2 ⟨S.degH2_injective, S.degH2_surjective⟩
 
 omit [DiscreteTopology G] in
-theorem degS_one : S.degS (TwoCocycle.one : TwoCocycle S.U (contPresheaf S.Surf G)).toTwoCochain = 1 := by
-  have h0 : S.vals (TwoCocycle.one : TwoCocycle S.U (contPresheaf S.Surf G)).toTwoCochain =
+theorem degS_one : S.degS (TwoCocycle.one : TwoCocycle S.openStar (contPresheaf S.Surf G)).toTwoCochain = 1 := by
+  have h0 : S.vals (TwoCocycle.one : TwoCocycle S.openStar (contPresheaf S.Surf G)).toTwoCochain =
       fun _ _ _ => 0 := by
     funext i j k
     simp only [vals]
@@ -148,7 +148,7 @@ theorem degS_one : S.degS (TwoCocycle.one : TwoCocycle S.U (contPresheaf S.Surf 
   rw [this]; rfl
 
 /-- **The degree detects the trivial class.** -/
-theorem degH2_eq_one_iff (c : TwoCocycle S.U (contPresheaf S.Surf G)) :
+theorem degH2_eq_one_iff (c : TwoCocycle S.openStar (contPresheaf S.Surf G)) :
     S.degS c.toTwoCochain = 1 ↔ TwoCocycle.Rel TwoCocycle.one c := by
   constructor
   · intro h; exact S.rel_of_degS_eq _ _ (by rw [S.degS_one, h])

@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
+import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.PairwiseDistinct
 import QOU.BraidsAndKnots.KnotTheory
 import QOU.BraidsAndKnots.KnotRegistry
 import QOU.LiftingDescent.YekutieliTriple
