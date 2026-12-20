@@ -363,7 +363,7 @@
   "QOU/Transcendental/MathlibExt/CechChernClassH2.lean": 3,
   "QOU/Transcendental/MathlibExt/CechChernClassReal.lean": 7,
   "QOU/Transcendental/MathlibExt/CechChernGoodCoverLift.lean": 20,
-  "QOU/Transcendental/MathlibExt/CechChernRefinementIndep.lean": 5,
+  "QOU/Transcendental/MathlibExt/CechChernRefinementIndep.lean": 1,
   "QOU/Transcendental/MathlibExt/CechLocalLog.lean": 6,
   "QOU/Transcendental/MathlibExt/CechPrincipalCircleClassification.lean": 11,
   "QOU/Transcendental/MathlibExt/CechRealLiftRefinement.lean": 6,
