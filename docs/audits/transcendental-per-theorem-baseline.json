@@ -388,7 +388,7 @@
   "QOU/Transcendental/MathlibExt/C1GevreyLinearCoeff.lean": 10,
   "QOU/Transcendental/MathlibExt/CechChernClassH2.lean": 13,
   "QOU/Transcendental/MathlibExt/CechChernClassReal.lean": 14,
-  "QOU/Transcendental/MathlibExt/CechChernGoodCoverLift.lean": 31,
+  "QOU/Transcendental/MathlibExt/CechChernGoodCoverLift.lean": 24,
   "QOU/Transcendental/MathlibExt/CechChernRefinementIndep.lean": 5,
   "QOU/Transcendental/MathlibExt/CechLocalLog.lean": 7,
   "QOU/Transcendental/MathlibExt/CechPrincipalCircleClassification.lean": 11,
