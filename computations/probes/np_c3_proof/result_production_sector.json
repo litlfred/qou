@@ -1,0 +1,16 @@
+{
+  "Q1_share_trace_at_q0": "0.9985621638367872659512131",
+  "Q1_matches_witness": true,
+  "Q2_per_state_uud_udd_at_q0": [
+    "0.89917224815817865837",
+    "1.1078273750619304952"
+  ],
+  "Q2_split_MeV": "197.338492922",
+  "Q2_split_over_codata_(comparison)": "152.58146",
+  "Q3_hadronic_unit": "1850.81384049724",
+  "Q3_C3_unit": "11.9682883688398",
+  "Q3_ratio": "154.643152258593",
+  "Q3_ratio_symbolic": "2 Vol(4_1) [3]! q^-3 / (hbar^2 * [2]^2 T / m_rw) = 2 Vol [3]! h (1-hbar^2) / (q^5 [2] hbar^2)",
+  "Q4_trM_is_dim_weighted_sum": true,
+  "Q4_classical_weights_sum": "8/[2]^3 -> 1 at q = 1"
+}

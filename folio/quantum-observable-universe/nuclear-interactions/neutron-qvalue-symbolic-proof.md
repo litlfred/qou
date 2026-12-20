@@ -1,4 +1,4 @@
-The derivation is conditional on two inputs, and we name them before using them. The first is the single-wrap picture of the nucleons as products of [typed crossing operators](#def:typed-crossing-operator) in $H_3(q)$, which is part of the [Borromean quark model](#def:borromean-quark). The second is the decay functional: the $Q$-value is taken to be $|\mathrm{tr}_M(\Delta)|$ times the energy scale $E_0$ of the [energy-scale remark](#rem:energy-scale-planck), where $\Delta$ is the neutron element minus the proton element. Everything between these two inputs is algebra in $H_3(q)$ and holds for every $q > 1$.
+The derivation is conditional on two inputs, named here before they are used. The first is the single-wrap picture of the nucleons as products of [typed crossing operators](#def:typed-crossing-operator) in $H_3(q)$, which is part of the [Borromean quark model](#def:borromean-quark). The second is the decay functional: the $Q$-value is taken to be $|\mathrm{tr}_M(\Delta)|$ times the energy scale $E_0$ of the [energy-scale remark](#rem:energy-scale-planck), where $\Delta$ is the neutron element minus the proton element. Everything between these two inputs is algebra in $H_3(q)$ and holds for every $q > 1$.
 
 **The idea.** A proton and a neutron differ in one quark, $uud$ against $udd$. In the typed-crossing model the flavour of a quark is felt only through the crossings it takes part in, so the two nucleon elements differ only in the correction terms that the $d$ quarks attach to their crossings. Subtracting the two elements cancels the shared part and leaves a short element $\Delta$ built from $\mathbf{1}$, $\sigma_0$ and $\sigma_1$. A trace turns $\Delta$ into a number, and $E_0$ turns that number into an energy. Since $E_0$ is built from $m_e$ and $q$, and the trace values are rational in $q$, the result uses no input beyond $m_e$ and $q$.
 
@@ -32,7 +32,7 @@ $$
   \mathrm{tr}_M(\Delta) = \frac{h^2}{2} - h z = -\frac{h\,(2z - h)}{2}.
 $$
 
-At $z = q^3/(q^2+1)$ we have $2z - h = (q^4+1)/\bigl(q(q^2+1)\bigr) > 0$, and $h > 0$ for $q > 1$, so the trace is negative and
+At $z = q^3/(q^2+1)$, $2z - h = (q^4+1)/\bigl(q(q^2+1)\bigr) > 0$, and $h > 0$ for $q > 1$, so the trace is negative and
 
 $$
   \bigl|\mathrm{tr}_M(\Delta)\bigr| = \frac{(q^2-1)(q^4+1)}{2q^2(q^2+1)} .

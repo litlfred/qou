@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1160",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N67: Derived given the periodic lattice of N64: a cell complex with finitely many cells up to translation, refined homothetically, is uniformly fat in the sense of Cheeger, Müller and…",
+  "decides": "Can named choice N67 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N67: Derived given the periodic lattice of N64: a cell complex with finitely many cells up to translation, refined homothetically, is uniformly fat in the sense of Cheeger, Müller and Schrader with one constant (Freudenthal 1942); for the Kuhn triangulation of $\\mathbb Z^d$ every $k$-face has fatness $\\theta^2 \\ge 1/((k!)^2 d^k)$. What remains is the refinement itself, which is N64. A product of geometric axes $q^{\\mathbb Z} \\times q^{\\mathbb Z}$ in Euclidean coordinates is not uniformly fat.",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L62",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L62"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 58"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 57,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N67]{#named-choice-n67}",
+    "statementCell": "Derived given the periodic lattice of :refterm[N64]{#named-choice-n64}: a cell complex with finitely many cells up to translation, refined homothetically, is uniformly fat in the sense of Cheeger, Müller and Schrader with one constant (Freudenthal 1942); for the Kuhn triangulation of $\\mathbb Z^d$ every $k$-face has fatness $\\theta^2 \\ge 1/((k!)^2 d^k)$. What remains is the refinement itself, which is :refterm[N64]{#named-choice-n64}. A product of geometric axes $q^{\\mathbb Z} \\times q^{\\mathbb Z}$ in Euclidean coordinates is not uniformly fat.",
+    "restsOnCell": ":refterm[N64]{#named-choice-n64}",
+    "ids": [
+      "N67"
+    ],
+    "counted": false,
+    "epic": "qou-nt00"
+  },
+  "outcome": "derived",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N64.",
+  "summary": "N67: Derived given the periodic lattice of N64: a cell complex with finitely many cells up to translation, refined homothetically, is uniformly fat in the sense of Cheeger, Müller and…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L62",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-15T23:05:39.449578+00:00",
-  "commitSha": "a3de2b63555ed5a5181878dd98c1312b17f80b42",
+  "computedAt": "2026-12-19T02:43:18.067018+00:00",
+  "commitSha": "a54f10137f1f634267f007fd9a7b6d94f57e02ee",
   "assertions": [
     {
       "name": "T1_trace_matches_chi31",
@@ -16,12 +16,12 @@
   "durationMs": 4,
   "computation": "gg-four-strand-j4-projected",
   "scriptFile": "gg_four_strand_j4_projected_probe.py",
-  "scriptHash": "cdef6445fed3",
-  "scriptCommitSha": "82b901e236d602295cc0ce85e7ec093896fa15ab",
+  "scriptHash": "4e9829808856",
+  "scriptCommitSha": "a54f10137f1f634267f007fd9a7b6d94f57e02ee",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 40,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -20,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -33,7 +33,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "24ca776b0ad05497"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -3680,5 +3680,6 @@
       "chi31": "2.97677705669",
       "projected_pass": true
     }
-  }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

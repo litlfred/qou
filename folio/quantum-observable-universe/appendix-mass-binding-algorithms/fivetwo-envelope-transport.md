@@ -13,7 +13,7 @@ $$
 S(\pi) - S(0) = \pi^{2} .
 $$
 
-## The one exceptional point is not a fudge
+**The one exceptional point is not a fudge**
 
 The excluded point is $\varphi_0$, where the discriminant of the saddle curve
 vanishes. There two root branches collide, and no differentiable labelling of
@@ -33,7 +33,7 @@ symmetric function of a family of roots is insensitive to the monodromy that
 permutes them, and an obstruction to labelling the branches is not an
 obstruction to the symmetric total.
 
-## Non-vacuity is proved, not assumed
+**Non-vacuity is proved, not assumed**
 
 A conditional statement is worthless if its hypotheses are unsatisfiable, and
 that is checked here: a companion result
@@ -43,7 +43,7 @@ conclusion reading $\pi^{2} = 0 + \pi^{2}$.
 That example is deliberately trivial: its purpose is to rule out the vacuous
 reading, not to supply evidence. The content check is the actual envelope, below.
 
-## Scope
+**Scope**
 
 As stated, the proposition is the integration step: it takes the derivative
 and continuity as hypotheses and passes from them to the total $\pi^{2}$,

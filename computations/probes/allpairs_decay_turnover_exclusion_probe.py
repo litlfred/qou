@@ -162,10 +162,11 @@ import _path_bridge as _bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 
 from _li_2_q_util import flavor_split_leading  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 from codata_constants import _ame_binding_mev  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 50
+set_compute_dps(85)
+from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
 # --- the t-ladder, rebuilt from the SAME committed data R9 uses --------------
 A_LIGHT = 3
@@ -316,7 +317,9 @@ def main() -> int:
     print(f"          sign -- a resid-convention difference, not a discrepancy")
     print(f"          in the data.  The invariant is UNAFFECTED: what P1 needs")
     print(f"          is the turnover M(3) > M(4), and M(1) < M(2) still holds.")
-    assert abs(abs(m1) - mp.mpf("0.1218526500000021")) < mp.mpf("1e-9"), (
+    _li7_wit = _json.loads((_DL / "alpha-activation-brunnian.witness.json").read_text(encoding="utf-8"))
+    _li7_resid_mag = abs(mp.mpf(str(_li7_wit["model_G_per_isotope"]["7Li"]["resid_MeV"])))
+    assert abs(abs(m1) - _li7_resid_mag) < mp.mpf("1e-9"), (
         "M(1) must match the committed 7Li resid magnitude")
     assert m1 < M[2] < M[3], "the rising leg must hold too"
 

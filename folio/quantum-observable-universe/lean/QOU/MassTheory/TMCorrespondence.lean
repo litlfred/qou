@@ -586,19 +586,10 @@ instance instMatrixChainEqBuildChains (config : NuclearConfig) (j : ℕ)
     (hj : j + 1 < config.length) : MatrixChainEqBuildChains config j hj :=
   ⟨matrixChain_eq_buildChains_unconditional config j hj⟩
 
-/-- Per-instance form, kept for compatibility.
-
-    **The name is now a misnomer and the disclosure it used to carry is
-    withdrawn**: this is no longer an axiom pass-through, because the class
-    is proved (`instMatrixChainEqBuildChains`).  Prefer
-    `matrixChain_eq_buildChains_unconditional`.  Retained so that any caller
-    written against the conditional API keeps working. -/
-theorem matrixChain_eq_buildChains_axiom (config : NuclearConfig) (j : ℕ)
-    (hj : j + 1 < config.length)
-    [hi : MatrixChainEqBuildChains config j hj] :
-    matrixChain (chainCrossings config j) =
-    (buildChains config).get! j :=
-  hi.eq
+-- `matrixChain_eq_buildChains_axiom` returned the field `MatrixChainEqBuildChains.eq`
+-- verbatim and had no callers; retired to fsh-guts/retired-lean/vacuous-batch2/ on
+-- 2026-12-15 (owner card "Fix all 30 in batches now"). The statement is proved:
+-- use `matrixChain_eq_buildChains_unconditional`.
 
 /-- The matrix chain from `chainCrossings` equals the corresponding
     entry in `buildChains`.

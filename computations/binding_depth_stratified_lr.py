@@ -32,6 +32,7 @@ Ref: lr_coefficients.py (LR tables for 3⊗3→6, 3⊗6→9, 6⊗6→12)
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import ast
 import json
 import sys
@@ -42,7 +43,9 @@ sys.path.insert(0, str(HERE))
 
 import mpmath as mp
 
-from _precision import set_compute_dps, fmt
+from _precision import set_compute_dps, fmt, fmt_datum
+set_compute_dps(85)
+
 from witness_base import WitnessBuilder
 from codata_constants import (
     AME_B_DEUTERON_MEV_VALIDATION,
@@ -62,8 +65,9 @@ B_AME = {
     "3He": AME_B_HE3_MEV_VALIDATION,
     "4He": AME_B_HE4_MEV_VALIDATION,
 }
+_AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 
-ZN = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 
 CHI_FILES = {
     "p":   "chi-proton-h3-at-q0-50dps.witness.json",
@@ -166,7 +170,7 @@ def phi_k_from_dict(chi_dict: dict, n_strands: int, k: int) -> mp.mpf:
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     builder = WitnessBuilder("binding-depth-stratified-lr")
     builder.set_description(
         "Depth-stratified α_k · Φ_k binding on D, T, ³He, ⁴He at "
@@ -176,9 +180,9 @@ def main() -> int:
         "without H_12 character recomputation (uses 24 cached "
         "partitions per the existing chi-helium-4-h12 witness)."
     )
-    builder.add_parameter("m_e_CAL1_MeV", str(M_E_MEV))
+    builder.add_parameter("m_e_CAL1_MeV", fmt_datum(M_E_MEV, 11))
     builder.add_parameter("alpha_k_geq_4_MeV",
-                           str(mp.mpf(str(M_E_MEV)) * 8 * mp.catalan))
+                           fmt(M_E_MEV * 8 * mp.catalan))
 
     # Expected partition count p(n) — surface a ⚠ warning when the
     # cached atom chi witness is partial (missing partitions become 0
@@ -249,7 +253,7 @@ def main() -> int:
             "n_partitions_free": len(chi_free),
             "per_depth": per_depth,
             "B_MeV": fmt(B_MeV),
-            "B_AME_MeV": fmt(B_emp),
+            "B_AME_MeV": fmt_datum(B_emp, _AME_SIG[atom]),
             "ratio_pred_over_AME": float(ratio),
             "B_pred_sign": "+" if B_MeV > 0 else "-",
             "canonical_status": "canonical-with-empirical-assignment",
@@ -289,9 +293,9 @@ def main() -> int:
 
     builder.add_assertion(
         "data_loaded",
-        computed=B_AME["D"],
-        expected=AME_B_DEUTERON_MEV_VALIDATION,
-        tolerance=1e-10,
+        computed=fmt_datum(B_AME["D"], 8),
+        expected=fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8),
+        tolerance="1e-10",
         unit="B(D) MeV",
         source="AME 2020 deuteron binding",
     )

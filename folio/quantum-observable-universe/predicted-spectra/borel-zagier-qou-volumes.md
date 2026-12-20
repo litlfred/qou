@@ -10,7 +10,7 @@ $$
 
 This represents a special case of the Borel--Zagier conjecture. The Borel--Zagier conjecture asserts the $\mathbb{Q}$-linear independence of volumes of pairwise non-commensurable hyperbolic 3-manifolds.
 
-#### Non-commensurability
+**Non-commensurability**
 
 Two manifolds are commensurable if they share a finite-sheeted cover. The three QOU complements occupy distinct commensurability classes:
 
@@ -18,7 +18,7 @@ Two manifolds are commensurable if they share a finite-sheeted cover. The three 
 - $S^3 \setminus 5_2$: A non-arithmetic complement with a cubic trace field. This field breaks commensurability with $4_1$.
 - $S^3 \setminus \mathcal{B}_3$: An arithmetic link complement with invariant trace field $\mathbb{Q}(i)$. The three invariant trace fields $\mathbb{Q}(\sqrt{-3})$, the cubic field of $5_2$, and $\mathbb{Q}(i)$ are distinct, and the invariant trace field is a commensurability invariant, so the three complements are pairwise non-commensurable. The ratios $\mathrm{Vol}(\mathcal{B}_3)/\mathrm{Vol}(4_1) \approx 3.610$ and $\mathrm{Vol}(\mathcal{B}_3)/\mathrm{Vol}(5_2) \approx 2.592$ confirm the link volume is not a simple rational multiple of either knot volume.
 
-#### $K$-theoretic formulation
+**$K$-theoretic formulation**
 
 The Borel regulator maps $K_3(\overline{\mathbb{Q}}) \to \mathbb{R}$. Volumes of hyperbolic 3-manifolds lie in its image. The conjecture equates to the statement that the Borel regulator acts injectively (modulo torsion) on the $K_3$-elements corresponding to these three complements.
 

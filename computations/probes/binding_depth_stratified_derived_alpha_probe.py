@@ -56,13 +56,16 @@ sys.path.insert(0, str(HERE.parent))
 import _path_bridge  # noqa: F401, E402
 import mpmath as mp
 
-from _precision import set_compute_dps, fmt
+from _precision import set_compute_dps, fmt, fmt_datum
+set_compute_dps(85)
 from witness_base import WitnessBuilder
 from codata_constants import M_E_MEV
-from q_parameter import Q as Q0
+from q_parameter import Q_MP as Q0
 from binding_depth_stratified_lr import (
     B_AME, ZN, load_chi_dict, free_chi_for_atom, phi_k_from_dict,
 )
+
+AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 
 
 def alpha_k_production(k: int) -> mp.mpf:
@@ -119,15 +122,15 @@ def evaluate(alpha_fn) -> dict:
         ratio = B / B_AME[atom]
         out[atom] = {
             "Z": Z, "N": N, "A": Z + N,
-            "B_MeV": fmt(B), "B_AME_MeV": fmt(B_AME[atom]),
-            "ratio_pred_over_AME": float(ratio),
+            "B_MeV": fmt(B), "B_AME_MeV": fmt_datum(B_AME[atom], AME_SIG[atom]),
+            "ratio_pred_over_AME": fmt(ratio),
             "per_depth": per_depth,
         }
     return out
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     builder = WitnessBuilder("binding-depth-stratified-derived-alpha-probe",
                              output_dir=HERE)
     builder.set_description(
@@ -147,24 +150,24 @@ def main() -> int:
     summary = {}
     for name, fn in ASSIGNMENTS.items():
         res = evaluate(fn)
-        ratios = [abs(r["ratio_pred_over_AME"]) for r in res.values()]
-        mom = max(ratios) / min(ratios) if min(ratios) > 0 else float("inf")
+        ratios = [abs(mp.mpf(r["ratio_pred_over_AME"])) for r in res.values()]
+        mom = max(ratios) / min(ratios) if min(ratios) > 0 else mp.inf
         summary[name] = {
             "per_atom": res,
             "ratios": {a: r["ratio_pred_over_AME"] for a, r in res.items()},
-            "max_over_min_abs": float(mom),
+            "max_over_min_abs": fmt(mom) if mp.isfinite(mom) else "inf",
         }
         print(f"\n== {name} ==")
         for a, r in res.items():
             print(f"  {a:<5} B={float(mp.mpf(r['B_MeV'])):>9.4f}  "
-                  f"ratio={r['ratio_pred_over_AME']:>7.4f}")
-        print(f"  max/min |ratio| = {mom:.4f}")
+                  f"ratio={float(mp.mpf(r['ratio_pred_over_AME'])):>7.4f}")
+        print(f"  max/min |ratio| = {float(mom):.4f}")
 
     prod = summary["production_empirical"]
     der = summary["derived_h3_markov_pairing"]
-    improved_variance = der["max_over_min_abs"] < prod["max_over_min_abs"]
+    improved_variance = mp.mpf(der["max_over_min_abs"]) < mp.mpf(prod["max_over_min_abs"])
     improved_closure = all(
-        abs(1 - der["ratios"][a]) < abs(1 - prod["ratios"][a])
+        abs(1 - mp.mpf(der["ratios"][a])) < abs(1 - mp.mpf(prod["ratios"][a]))
         for a in der["ratios"]
     )
     if improved_variance and improved_closure:
@@ -192,8 +195,8 @@ def main() -> int:
     builder.add_assertion(
         "production_baseline_reproduced_D",
         computed=prod["ratios"]["D"],
-        expected=0.2728,
-        tolerance=0.01,
+        expected="0.2728",
+        tolerance="0.01",
         unit="B_pred/B_AME (D)",
         source="binding-depth-stratified-rust.witness.json regen 2026-06-22",
     )

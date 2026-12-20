@@ -1,6 +1,6 @@
 **Archimedean specialisation.**
 
-## Archimedean realisation and trace commutativity
+**Archimedean realisation and trace commutativity**
 
 Two independently defined binding traces — the exact active-partition factorization $B_{\mathrm{sym}}$ and the factorised log-trace chain proxy $B_{\mathrm{qCLT}}$, which is Conditional on the factorised-log-sum ansatz and is not a central limit theorem — must land on the *same* macroscopic observable, and the standard-part map is what guarantees it. Here $\mathcal{F}_{Arch}$ denotes the **object-level standard-part map** $\mathrm{st} \colon \mathbf{No}_{\mathrm{fin}} \to \mathbb{R}$ — a surjective ring homomorphism — applied to the real-valued binding traces; it is the underlying evaluation of the categorical standard-part *functor* $\mathrm{St}$ ([the standard-part functor](#def:standard-part-functor)), not a functor in its own right. It transforms algebraic traces into physical macroscopic observables, so that the evaluation of nuclear binding traces rigorously commutes as the scale $A \to \infty$. The payoff is already concrete in the tritium / helium-3 splitting: both routes agree that the $n$–$n$ bond of tritium binds more tightly than the $p$–$p$ bond of helium-3.
 
@@ -32,7 +32,7 @@ flowchart TD
     M_qclt -.->|"Approximates"| M_obs
 ```
 
-### Numerical realization
+**Numerical realization**
 
 The scale $\alpha$ in the diagram is the canonical energy scale $\alpha = E_0 =
 \mathfrak{m}_e/\bigl(q_0(q_0-1)\bigr)$, the electron mass lifted by the aether

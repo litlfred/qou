@@ -1,0 +1,63 @@
+{
+ "preregistration": "PREREGISTRATION.md",
+ "two_term": {
+  "a_vol": "14.7600501877",
+  "a_surf": "15.9265858996"
+ },
+ "three_term": [
+  "17.4842203079",
+  "-44.7096357988",
+  "73.7565133831"
+ ],
+ "T1_shell_residuals": [
+  {
+   "A": 68,
+   "resid_two_term_MeV": "10.0029",
+   "resid_three_term_MeV": "3.23369"
+  },
+  {
+   "A": 104,
+   "resid_two_term_MeV": "-22.1944",
+   "resid_three_term_MeV": "-15.8206"
+  },
+  {
+   "A": 140,
+   "resid_two_term_MeV": "-6.4292",
+   "resid_three_term_MeV": "5.25517"
+  },
+  {
+   "A": 180,
+   "resid_two_term_MeV": "14.0414",
+   "resid_three_term_MeV": "24.8422"
+  },
+  {
+   "A": 216,
+   "resid_two_term_MeV": "-13.3509",
+   "resid_three_term_MeV": "-8.12089"
+  },
+  {
+   "A": 240,
+   "resid_two_term_MeV": "21.8687",
+   "resid_three_term_MeV": "21.2998"
+  },
+  {
+   "A": 276,
+   "resid_two_term_MeV": "-32.1516",
+   "resid_three_term_MeV": "-44.0991"
+  },
+  {
+   "A": 312,
+   "resid_two_term_MeV": "37.8775",
+   "resid_three_term_MeV": "11.7452"
+  }
+ ],
+ "T2_curvature_term_MeV_at_A": {
+  "208": "437.007",
+  "238": "457.081"
+ },
+ "T3_shift_of_bulk_binding_MeV_median_by_band": {
+  "A57-150": "-7.08079415466393",
+  "A151-208": "-11.075815869818102",
+  "A>208": "-2.522558916926106"
+ }
+}

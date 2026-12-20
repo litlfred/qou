@@ -1,16 +1,15 @@
 The proposal is that the Frobenius–Hopf :refterm[aether]{#aether} $A$ in $\mathbf{Rep}(\mathrm{SU}_q(2))$ admits a unique $G$-equivariant structure under $G = \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$. This structure is governed by four constraints linking the categorical data to the electroweak sector. The constraints are intended to give the symmetric-channel Frobenius trace $\mathcal{N}_{\rm sym}(q) = \mathrm{tr}_F(e_{\rm sym}^{\rm EW} \cdot e_H)$ in closed form. The closed form depends on how the trace composes across the hosts, which is not yet fixed (see below).
 
-### The four constraints
+**The four constraints**
 
 **Constraint (G-1) — $G$-isotypic decomposition.**
-The aether $A$ decomposes as a direct sum of $G$-isotypic components:
+The aether $A$ decomposes as a direct sum of $G$-isotypic components, one for each irreducible representation $(j, y)$ of $G = \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ that occurs:
 
 $$
-  A \;=\; A^{(\gamma)} \;\oplus\; A^{(W^+)} \;\oplus\; A^{(W^-)}
-  \;\oplus\; A^{(Z)} \;\oplus\; A^{(H)} \;\oplus\; A^{(\rm matter)}
+  A \;=\; A^{(W)} \;\oplus\; A^{(B)} \;\oplus\; A^{(H)} \;\oplus\; A^{(\rm matter)},
 $$
 
-where each $A^{(X)}$ carries a unique irreducible representation of $G$. See [Table 1](#tbl:g-action-on-aether-table1-data).
+with $A^{(W)}$ the adjoint $(1, 0)$, $A^{(B)}$ the trivial $(0, 0)$ and $A^{(H)}$ the doublet $(\tfrac12, \tfrac12)$. The $W^+$ and $W^-$ are the $T^{+}$ and $T^{-}$ weight lines of $A^{(W)}$, and $W^3$ is its $T^3 = 0$ line. The photon and the $Z$ are **not** $G$-isotypic: they are the two orthogonal mixtures of the $W^3$ line and $A^{(B)}$, $\gamma = \sin\theta_W\,W^3 + \cos\theta_W\,B$ and $Z = \cos\theta_W\,W^3 - \sin\theta_W\,B$, and become separate only after the Higgs vacuum of (G-3) breaks $G$ to $\mathrm{U}(1)_{\rm em}$. Below, $A^{(W^\pm)}$ and $A^{(Z)}$ denote these lines (the $W^\pm$ lines of $A^{(W)}$ and the $Z$ line of $A^{(W)} \oplus A^{(B)}$); they are subspaces, not $G$-submodules. See [Table 1](#tbl:g-action-on-aether-table1-data).
 
 **Constraint (G-2) — Per-host $q$-dimension assignment.**
 The categorical $q$-dimension of each component is determined by its torus-link host:
@@ -50,12 +49,12 @@ $$
 
 The idempotent factors through the monoidal unit: $e_H = \varrho_\Phi \circ \bigl(t^{-1}\varrho_\Phi^*\bigr)$ with $t = \mathrm{tr}_F(\varrho_\Phi^* \cdot \varrho_\Phi)$, and $\varrho_\Phi^* \cdot \varrho_\Phi = t \cdot \mathrm{id}_{\mathbf{1}}$. Cyclicity of the trace gives $\mathrm{tr}_F(e_H) = \mathrm{tr}_F(\mathrm{id}_{\mathbf{1}})$, which is $1$ for a unit-normalised cyclic trace. The value $[2]_q$ of (G-2) is the $q$-dimension of all of $A^{(H)}$, not the trace of its rank-one image.
 
-### The closed form for $\mathcal{N}_{\rm sym}(q)$
+**The closed form for $\mathcal{N}_{\rm sym}(q)$**
 
 Writing
 $\mathrm{tr}_F(e_{\rm sym}^{\rm EW} \cdot e_H)$ as $\dim_q$ of the image of $e_{\rm sym}^{\rm EW}$ on $A^{(W^+)} \oplus A^{(W^-)} \oplus A^{(Z)}$ times $\dim_q(e_H \cdot A^{(H)})$, and then multiplying the per-host dimensions, is not justified, for two reasons.
 
-1. *$q$-dimension is additive over direct sums and multiplicative over tensor products.* (G-1) makes $A^{(W^+)}$, $A^{(W^-)}$, $A^{(Z)}$ and $A^{(H)}$ direct summands of $A$, so the $q$-dimension of their direct sum is the sum of the per-host values, not their product.
+1. *$q$-dimension is additive over direct sums and multiplicative over tensor products.* $A^{(W^+)}$, $A^{(W^-)}$, $A^{(Z)}$ and $A^{(H)}$ are direct summands of $A$ as modules over the coefficient ring, so the $q$-dimension of their direct sum is the sum of the per-host values, not their product.
 2. *The trace of a composite of idempotents is not in general a product of traces.* If $e_{\rm sym}^{\rm EW}$ and $e_H$ are idempotents of $A$ supported on the orthogonal summands of (G-1), then $e_{\rm sym}^{\rm EW} \cdot e_H = 0$. A non-zero value of $\mathrm{tr}_F(e_{\rm sym}^{\rm EW} \cdot e_H)$ therefore needs the two idempotents to act on different tensor factors, which (G-1) does not supply.
 
 The corpus does not settle which object is meant. Two readings are recorded, and neither is selected.
@@ -83,13 +82,13 @@ $$
 taking $e_{\rm sym}^{\rm EW}$ to act as the identity on each host, as (G-2) assumes. Keeping the outer factor $\dim_q(e_H \cdot A^{(H)}) = \mathrm{tr}_F(e_H) = 1$ gives $\mathcal{N}_{\rm sym}^{(b)}(q) = 2\,[4]_q + [6]_q$. By point 2 this is not $\mathrm{tr}_F(e_{\rm sym}^{\rm EW} \cdot e_H)$. It is the $q$-dimension of the symmetric-channel image, and the composition rule that would turn it into the trace is not specified.
 
 - **What the trace algebra decides.** For any additive, cyclic, unit-normalised trace, the composite reading of $\mathrm{tr}_F(e_{\rm sym}^{\rm EW}\cdot e_H)$ is a vacuum expectation value. Because $e_H$ factors through $\mathbf{1}$, $\mathrm{tr}_F(f\circ e_H) = t^{-1}\langle\varrho_\Phi^*, f\,\varrho_\Phi\rangle$ for every endomorphism $f$ of the host of $e_H$. When $f$ is an idempotent commuting with $e_H$ this value is $0$ or $1$, and it is $0$ when $f$ and $e_H$ live on different summands. The dimension of the electroweak host never enters. A $q$-dimension-valued $\mathcal{N}_{\rm sym}$ therefore needs the product to be the tensor product $e_{\rm sym}^{\rm EW}\otimes e_H$, on a tensor power of $A$ rather than on $A$, and then $\mathcal{N}_{\rm sym} = \mathrm{tr}_F(e_{\rm sym}^{\rm EW})$. The trace is additive on direct sums and multiplicative on tensor products, so it cannot decide between (a) and (b): that is a question about the host object.
-- **What the rest of the corpus fixes.** Neither reading matches the host structure used elsewhere. In the [Hoefsmit realisation](#thm:hoefsmit-ew-cell-content), distinct carriers are tensor factors: $W$, $Z$ and $T(2,8)$ act on disjoint strand pairs, in $H_2(q)^{\otimes 3} \subset H_6(q)$. There is a single $W$ slot. The [charge–spin theorem](#thm:ew-triplet-charge-spin-from-involution) gives $W^-$ the swap-image $a_{W^-} = a_{W^+}^{-1}$, so the two sector vectors are negatives of each other and span one line. $W^+$ and $W^-$ are therefore neither two tensor factors, as (a) assumes, nor two independent summands, as (b) counts. [Table 1](#tbl:g-action-on-aether-table1-data) agrees, listing them as the $T^\pm$ weight spaces of one adjoint. Taking (G-2) and (G-4) as given, this structure gives $[4]_q\,[6]_q \approx 26.25$ at $q_0$, conditional on [the torus-link identification](#conj:electroweak-higgs-torus-link-triplet). It does not justify (G-2) itself: the slot object is $V \otimes V$ with $\dim_q = [2]_q^2 = [3]_q + 1$, while $[4]_q$ and $[6]_q$ are $\dim_q V_{3/2}$ and $\dim_q V_{5/2}$, which are not among the representations of Table 1. They come from crossing counts, not from a $q$-dimension the corpus derives.
+- **What the rest of the corpus fixes.** Neither reading matches the host structure used elsewhere. In the [Hoefsmit realisation](#thm:hoefsmit-ew-cell-content), distinct carriers are tensor factors: $W$, $Z$ and $T(2,8)$ act on disjoint strand pairs, in $H_2(q)^{\otimes 3} \subset H_6(q)$. There is a single $W$ slot. The [charge–spin theorem](#thm:ew-triplet-charge-spin-from-involution) gives $W^-$ the swap-image $a_{W^-} = a_{W^+}^{-1}$, so the two sector vectors are negatives of each other and span one line. $W^+$ and $W^-$ are therefore neither two tensor factors, as (a) assumes, nor two independent summands, as (b) counts. [Table 1](#tbl:g-action-on-aether-table1-data) agrees, listing them as the $T^\pm$ weight spaces of one adjoint. Taking (G-2) and (G-4) as given, this structure gives $[4]_q\,[6]_q \approx 26.25$ at $q_0$, conditional on [the torus-link identification](#ident:electroweak-higgs-torus-link-triplet). It does not justify (G-2) itself: the slot object is $V \otimes V$ with $\dim_q = [2]_q^2 = [3]_q + 1$, while $[4]_q$ and $[6]_q$ are $\dim_q V_{3/2}$ and $\dim_q V_{5/2}$, which are not among the representations of Table 1. They come from crossing counts, not from a $q$-dimension the corpus derives.
 
-The factor $1$ in both readings is (G-4): $e_H$ factors through $\mathbf{1}$ ([the Higgs vacuum-residual idempotent](#prop:higgs-vacuum-residual-idempotent)). The host labels $T(2,4)$ and $T(2,6)$ of (G-2) come from [the electroweak/Higgs torus-link identification](#conj:electroweak-higgs-torus-link-triplet), which is itself a conjecture. See [Table 2](#tbl:g-action-on-aether-table2-data).
+The factor $1$ in both readings is (G-4): $e_H$ factors through $\mathbf{1}$ ([the Higgs vacuum-residual idempotent](#prop:higgs-vacuum-residual-idempotent)). The host labels $T(2,4)$ and $T(2,6)$ of (G-2) come from [the electroweak/Higgs torus-link identification](#ident:electroweak-higgs-torus-link-triplet), which is itself a conjecture. See [Table 2](#tbl:g-action-on-aether-table2-data).
 
-### The value on the strand-pair slots
+**The value on the strand-pair slots**
 
-Suppose the hosts of (G-1) are the strand pairs of the [Hoefsmit realisation](#thm:hoefsmit-ew-cell-content): $W$, $Z$ and $H$ act on the strand pairs $(1,2)$, $(3,4)$, $(5,6)$ of $V^{\otimes 6}$, with carriers $\sigma_1^4$, $\sigma_3^6$, $\sigma_5^8$. Call this hypothesis (H1). The labels $W$, $Z$, $H$ come from [the torus-link identification](#conj:electroweak-higgs-torus-link-triplet), so (H1) is conditional on that conjecture, and (G-1) as stated, a direct sum, does not imply it. Under (H1) and a choice of trace, stated in step 3, the value of $\mathcal{N}_{\rm sym}$ is forced:
+Suppose the hosts of (G-1) are the strand pairs of the [Hoefsmit realisation](#thm:hoefsmit-ew-cell-content): $W$, $Z$ and $H$ act on the strand pairs $(1,2)$, $(3,4)$, $(5,6)$ of $V^{\otimes 6}$, with carriers $\sigma_1^4$, $\sigma_3^6$, $\sigma_5^8$. Call this hypothesis (H1). The labels $W$, $Z$, $H$ come from [the torus-link identification](#ident:electroweak-higgs-torus-link-triplet), so (H1) is conditional on that conjecture, and (G-1) as stated, a direct sum, does not imply it. Under (H1) and a choice of trace, stated in step 3, the value of $\mathcal{N}_{\rm sym}$ is forced:
 
 1. Each carrier $\sigma_i^{2k}$ has exactly the two eigenvalues $q^{2k}$ and $q^{-2k}$, and its spectral projectors are the projectors $e^{+}$, $e^{-}$ of $\sigma_i$ itself, for every $k$. So $e_{\rm sym}^{\rm EW}$ is $e^{+}$ on the $W$ and $Z$ slots.
 2. By (G-3), $e_H$ factors through $\mathbf{1}$. On a slot $V \otimes V$ the invariant line is the $-q^{-1}$ eigenline of $\sigma_5$, which is one-dimensional, so $e_H = e^{-}(\sigma_5)$, with $\mathrm{tr}_F(e_H) = 1$ as (G-4) requires. The identification of the invariants with that eigenline is quantum Schur–Weyl duality \cite{jimbo1986}.
@@ -102,11 +101,11 @@ $$
   \mathcal{N}_{\rm sym}(q) \;=\; [3]_q^2, \qquad \mathcal{N}_{\rm sym}(q_0) \approx 9.2641 .
 $$
 
-This is none of readings (a) and (b) and differs from the slot value $[4]_q\,[6]_q$ above, which took (G-2) as given. Under (H1), (G-2) does not hold: the symmetric image of every carrier is the adjoint $V_1$, of $q$-dimension $[3]_q$ for each $k$, which is the adjoint of [Table 1](#tbl:g-action-on-aether-table1-data), and not $V_{k-1/2}$ of $q$-dimension $[2k]_q$. The idempotent $e_H = e^{-}(\sigma_5)$ is the alternating eigenprojector, whereas [the torus-link identification](#conj:electroweak-higgs-torus-link-triplet) places $H$ in the bar-even part $A_+$ of $\sigma_5^8$, a grading component rather than a spectral projector; the two descriptions are not reconciled.
+This is none of readings (a) and (b) and differs from the slot value $[4]_q\,[6]_q$ above, which took (G-2) as given. Under (H1), (G-2) does not hold: the symmetric image of every carrier is the adjoint $V_1$, of $q$-dimension $[3]_q$ for each $k$, which is the adjoint of [Table 1](#tbl:g-action-on-aether-table1-data), and not $V_{k-1/2}$ of $q$-dimension $[2k]_q$. The idempotent $e_H = e^{-}(\sigma_5)$ is the alternating eigenprojector, whereas [the torus-link identification](#ident:electroweak-higgs-torus-link-triplet) places $H$ in the bar-even part $A_+$ of $\sigma_5^8$, a grading component rather than a spectral projector; the two descriptions are not reconciled.
 
-### The anchor value is not a host trace
+**The anchor value is not a host trace**
 
-The anchor value $\mathcal{N}_{\rm sym}(q_0) \approx 213.11$ is defined as $N_v / \prod_{k=2,3,4} [2k]_q^2/[2]_q$, with $N_v = v/(E_\times \mu_0)$. Since the electron [trefoil](#def:lepton-meson-torus-knot-dictionary) $T(2,3)$ has three crossings, $m_e = 3\,E_\times \mu_0$, so this $N_v$ is $v$ counted in crossings, $3v/m_e$. Writing it through the weak scale $v/m_p$ of [the torus-link identification](#conj:electroweak-higgs-torus-link-triplet) gives the identity
+The anchor value $\mathcal{N}_{\rm sym}(q_0) \approx 213.11$ is defined as $N_v / \prod_{k=2,3,4} [2k]_q^2/[2]_q$, with $N_v = v/(E_\times \mu_0)$. Since the electron [trefoil](#def:lepton-meson-torus-knot-dictionary) $T(2,3)$ has three crossings, $m_e = 3\,E_\times \mu_0$, so this $N_v$ is $v$ counted in crossings, $3v/m_e$. Writing it through the weak scale $v/m_p$ of [the torus-link identification](#ident:electroweak-higgs-torus-link-triplet) gives the identity
 
 $$
   \mathcal{N}_{\rm sym}^{\rm anchor} \;=\; 3\,\frac{m_p}{m_e}\cdot\frac{v}{m_p}\cdot\frac{[2]_q^3}{\bigl([4]_q\,[6]_q\,[8]_q\bigr)^2}.

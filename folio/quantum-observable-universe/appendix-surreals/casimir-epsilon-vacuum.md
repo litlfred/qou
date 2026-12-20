@@ -1,18 +1,15 @@
-Assume the [$\varepsilon$-relaxed vacuum axiom](#conj:vacuum-epsilon). Let two parallel conducting plates of area $A$ separated by $d$ constrain the unknot-component count of the vacuum to a surreal-valued density $N_{\bigcirc}^{\text{in}}(A, d)$ between the plates and $N_{\bigcirc}^{\text{out}}(A, d)$ outside. The standard Casimir force per unit area
-$$
-  \frac{F_{\text{Cas}}(d)}{A} \approx -\frac{\pi^{2}\hbar c}{240 d^{4}}
-$$
-is recovered as the standard-part of the surreal-energy gradient
-$$
-  \frac{F_{\text{Cas}}(d)}{A} = -\mathrm{st}\!\left(\frac{1}{A}\frac{\partial}{\partial d}\bigl[N_{\bigcirc}^{\text{in}}(A, d) - N_{\bigcirc}^{\text{out}}(A, d)\bigr] \cdot \varepsilon\right).
-$$
+Assume the [$\varepsilon$-relaxed vacuum axiom](#conj:vacuum-epsilon). All quantities below are in lattice units and carry no physical dimension; identifying the lattice spacing with a length and an energy scale with $\hbar c$ is a separate calibration step outside this statement.
 
-The standard part $\mathrm{st}$ annihilates $X \cdot \varepsilon$ when $X$ is finite; it need not when $X$ is infinite (for $\varepsilon = \omega^{-1}$, $\omega \cdot \varepsilon = 1$). The conjecture takes the unknot-component count between the plates to be surreal-infinite. Concretely, the assertion is
-$$
-  N_{\bigcirc}^{\text{in}}(A, d) - N_{\bigcirc}^{\text{out}}(A, d) = -\frac{\pi^{2}}{720}\frac{A}{d^{3}}\hbar^{2}_{q}\hbar c \cdot \varepsilon^{-1} + \text{lower-birthday corrections}.
-$$
-The $\hbar^{2}_{q}$ factor is chosen to match the Hoefsmit normalisation: it cancels the denominator in $\mathrm{Geom}_\varepsilon$, leaving a finite real energy, whose $d$-derivative is the force above.
+**Plates and modes.** For an integer $L \geq 2$, two plates at distance $L$ are modelled by the truncation of the representation category at $q = e^{i\pi/L}$, the second regime of [the root-of-unity truncation](#conj:root-of-unity-truncation). The fusion graph of $V_1$ becomes the path $A_{L-1}$ with both ends held at zero. Its graph Laplacian has eigenvalues $4\sin^2(k\pi/2L)$, $k = 1, \dots, L-1$, so the modes across the gap are $\omega_k = 2\sin(k\pi/2L)$, and the ground amplitude is the vector of quantum dimensions $[k]_q$, as in part (e) of [the discrete quantum pressure](#prop:discrete-quantum-pressure). The mode count is the number $L - 1$ of these eigenvalues, not a count of knots: the unknot is the vacuum and is not counted as a particle.
 
-The textbook force is a physics target, not an input to any proof. The mode-count formula is postulated so as to reproduce it; nothing in the corpus derives it. If the conjecture held, the vacuum energy would be an infinite count times an infinitesimal, a product with an archimedean form $\infty \cdot 0$ but a definite value in $\mathbf{No}$. This recasts the cosmological-constant problem; it does not solve it, since no value of the vacuum energy is derived.
+**What is proved across the gap.** The half-sum of the modes is finite and has the exact closed form
+$$
+  E(L) = \frac12 \sum_{k=1}^{L-1} \omega_k = \frac12\left(\cot\frac{\pi}{4L} - 1\right) = \frac{2L}{\pi} - \frac12 - \frac{\pi}{24L} + O(L^{-3})
+$$
+(the expansion is the Laurent series of the cotangent). The three terms are a bulk term proportional to $L$, a boundary term, and the Casimir term $-\pi/(24L)$ of one dimension across the plates, $\tfrac{\pi}{2L}\,\zeta(-1)$. No regulator enters, because the sum is finite.
 
-No derivation is given. The conjecture requires proving the existence of $N_{\bigcirc}^{\text{in}}(A, d)$ as a categorical object via a homotopy lift. It requires showing the $A/d^{3} \cdot \varepsilon^{-1}$ scaling and deriving the numerical prefactor $\pi^{2}/720$ from $\zeta(-3)$. Falsification occurs if the categorical mode-count does not match the predicted surreal coefficient.
+**Directions along the plates.** Adding two continuous directions parallel to the plates gives the modes $\sqrt{|k_\parallel|^2 + \omega_k^2}$. In the continuum limit across the gap, $\omega_k \to k\pi/L$, the sum over $k$ becomes $\sum_n n^3$, which diverges. Its finite part depends on the regulator. With a smooth regulator the $L$-dependent finite part of the energy per unit area is $-\tfrac{\pi^{2}}{6}\,\zeta(-3)\,L^{-3} = -\tfrac{\pi^{2}}{720}\,L^{-3}$ \cite{casimir1948}, where $\pi^2/6$ comes from the integral over $k_\parallel$. The number-theoretic part is proved: $\zeta(-3) = 1/120$ and $\pi^{2}/720 = \zeta(2)\,\zeta(-3)$; that this $\pi^2/6$ equals $\zeta(2)$ is a numerical identity, not part of the derivation. A sharp cutoff gives a different finite part: $\sum_{n \le N} n^3 = N^2(N+1)^2/4$ has constant term $0$, so cutting the sum off at a surreal $\omega$ yields $0$, not $\zeta(-3)$.
+
+**Conjecture.** There is a surreal weight $w$ on the modes, fixed by the $\varepsilon$-relaxed vacuum axiom and not chosen to fit, with $\mathrm{st}\,w(n) = 1$ for every finite mode, such that the standard part of the $\varepsilon$-weighted surreal mode sum, after removing the bulk and boundary terms, equals the smooth-regulator finite part $-\pi^2/(720 L^3)$ per unit area. The textbook force $-\pi^2\hbar c/(240 d^4)$ per unit area \cite{casimir1948} is a physics target for this statement after calibration, not an input to any proof.
+
+Open: the weight $w$; the passage from the truncation at $q = e^{i\pi/L}$ to the aether parameter $q_0$, which is not a root of unity; and the two directions along the plates, which the categorical model does not yet supply. Falsification: the conjecture fails if the weight forced by the axiom is a sharp cutoff, since that gives finite part $0$.

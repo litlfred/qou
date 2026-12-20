@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Algebraic independence as the transcendence shadow of non-vanishing obstructions",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-cosimplicial-crossed-groupoid"
+    "papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-hyperbolic-volume-transcendence",
   "cites": [

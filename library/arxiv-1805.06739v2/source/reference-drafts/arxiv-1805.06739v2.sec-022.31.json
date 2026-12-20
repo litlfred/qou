@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.31",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "F. G¨ursey, Octonionic structures in particle physics, Group Theoreti-cal Methods in Physics, Lecture Notes in Physics 94, Springer, 1979, pp. 508-521; F. G¨ursey, C.-H. Tze, The Role of Division, Jordan and Related Algebras in Particle Physics, World Scintiﬁc, 1996 (460 pages).",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  }
+}

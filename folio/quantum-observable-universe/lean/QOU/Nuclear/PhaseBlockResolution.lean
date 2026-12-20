@@ -1,6 +1,5 @@
 import Mathlib.Algebra.Ring.Defs
 import Mathlib.Algebra.Group.Units.Basic
-import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
@@ -44,8 +43,11 @@ variable {R : Type*} [CommRing R]
 /-- Coordinates of `Δ = NF(n) − NF(p)` in the Gröbner–Shirshov basis
 `[γ, σ₀, σ₁, L₊, L₋, e⁻]` of `H₃(q)`, with the Hecke parameter `h = q − q⁻¹`.
 This is the vector the Q_β ansatz evaluates. -/
-def deltaCoords [Invertible (2 : R)] (h : R) : Fin 6 → R :=
-  ![h ^ 2 * ⅟(2 : R), -(h * ⅟(2 : R)), -(h * ⅟(2 : R)), 0, 0, 0]
+def deltaCoords [Invertible (2 : R)] (h : R) : Fin 6 → R
+  | 0 => h ^ 2 * ⅟(2 : R)
+  | 1 => -(h * ⅟(2 : R))
+  | 2 => -(h * ⅟(2 : R))
+  | _ => 0
 
 /-- A linear functional on `H₃(q)` applied to a coordinate vector: the pairing
 of its values on the six basis elements against the vector. -/
@@ -72,8 +74,7 @@ theorem chi_two_one_delta_eq_zero [Invertible (2 : R)]
     (h : R) (chi : Fin 6 → R)
     (hdim : chi 0 = 2) (hs0 : chi 1 = h) (hs1 : chi 2 = h) :
     pair chi (deltaCoords h) = 0 := by
-  simp only [pair, deltaCoords, Matrix.cons_val_zero, Matrix.cons_val_one,
-    hdim, hs0, hs1, Matrix.cons_val]
+  simp only [pair, deltaCoords, hdim, hs0, hs1]
   ring
 
 /-! ### 2. The commutator floor is bar-even -/

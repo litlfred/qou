@@ -18,6 +18,6 @@ The operators' own braid words, with the shifts dropped, close to the same links
 
 The knot types progress from the one-crossing unknot (second nucleon) through the unknot closure of a $3$-cycle (third nucleon) to the Hopf link (fourth nucleon): the fourth nucleon is the first whose addition operator closes to a link that is not the unknot. Its dominant term $e^- = \sigma_0\sigma_1\sigma_0$ is the electron word of the [knot–particle dictionary](#rem:knot-particle-dictionary).
 
-The appearance of the first non-trivial closure at the fourth nucleon is read as the topological counterpart of the strong binding per nucleon of ${}^4\!\mathrm{He}$ among light nuclei; that reading is not derived here.
+The appearance of the first non-trivial closure at the fourth nucleon is read as the topological counterpart of the strong binding per nucleon of ${}^4\!\mathrm{He}$ among light nuclei; that reading is pending.
 
 At the aether value of $q$ the same dominance is visible numerically, with margins of $4.7\times$ to $9.6\times$ across all eight dominance inequalities against a relative perturbation of $\delta/2 \approx 6.9 \times 10^{-4}$ on the p-n shift.
