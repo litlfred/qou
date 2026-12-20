@@ -1,0 +1,27 @@
+q0 (muon pin) = 1.1099785956427390466817951293800017527000
+v = sqrt(q0), 40 digits = 1.053555217177884344172039864465160263074
+
+H_3: T-basis negative structure constants = 0; C'-basis negative = 0; mu values = [1]
+H_4: T-basis negative structure constants = 0; C'-basis negative = 0; mu values = [1]
+
+exact T-basis and C'-basis results agree on every word (C'->T change of basis)
+
+word                       P   lost T   lost C   neg coeffs T/C in result
+Borromean (s0 s1^-1)^3    15      0.0      0.0   2/2
+s0 s1 s0                  15        0      0.0   0/3
+(s0 s1)^6                 15      0.0      0.0   0/2
+(s0 s1 s2)^4              15      0.0    0.225   0/11
+(s0 s1^-1 s2)^4           15      0.0      0.0   9/11
+(s0^-1 s1 s2^-1)^4        15      0.0      0.0   13/14
+Borromean (s0 s1^-1)^3    30      0.0      0.0   2/2
+s0 s1 s0                  30        0      0.0   0/3
+(s0 s1)^6                 30      0.0      0.0   0/2
+(s0 s1 s2)^4              30      0.0    0.218   0/11
+(s0 s1^-1 s2)^4           30      0.0      0.0   9/11
+(s0^-1 s1 s2^-1)^4        30      0.0      0.0   13/14
+
+P1: HOLDS
+P2: HOLDS
+P3: HOLDS
+P4: HOLDS
+P5: HOLDS
