@@ -563,7 +563,7 @@
   "QOU/Transcendental/Nuclear/PretzelRemainderFromPtolemy.lean": 3,
   "QOU/Transcendental/Nuclear/QHankelOrthogonalityAndInversionReal.lean": 1,
   "QOU/Transcendental/Nuclear/QTetFccDeficitClosedForm.lean": 5,
-  "QOU/Transcendental/Nuclear/Qsqrt3SaddleArithmetic.lean": 12,
+  "QOU/Transcendental/Nuclear/Qsqrt3SaddleArithmetic.lean": 0,
   "QOU/Transcendental/Nuclear/SilverRatioCounitExclusionReal.lean": 1,
   "QOU/Transcendental/Nuclear/SpectatorEnergyMap.lean": 11,
   "QOU/Transcendental/Nuclear/Stokes3LargeOrderAmplitude.lean": 4,
