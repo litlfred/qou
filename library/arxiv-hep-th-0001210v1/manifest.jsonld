@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-hep-th-0001210v1",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Bogoliubov Renormalization Group and Symmetry of Solution in Mathematical Physics",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "basis": "arXiv abstract page https://arxiv.org/abs/hep-th/0001210 licence link, read 2026-12-18. Not an open licence: arXiv may distribute, this folio may not. Referenced (fair-use) entry only; PDF not committed to public qou, held in litlfred/qou-private.",
+    "written_by": "alpha-s conditional literature ingest (2026-12-18)"
+  },
+  "meta": {
+    "doc_id": "arxiv-hep-th-0001210v1",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "arxiv-hep-th-0001210v1.pdf",
+    "source_sha256": "2f5b3043bbe1804ceecfd2c0ebe488014fba45933dc22412a40f75c2b3621cca",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

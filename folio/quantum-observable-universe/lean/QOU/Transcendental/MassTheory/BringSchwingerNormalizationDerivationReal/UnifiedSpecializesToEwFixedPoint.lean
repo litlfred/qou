@@ -31,12 +31,12 @@ open QOU.StandardModel (ewBringZeroMode ewBringZeroMode_eq_one_div_pi
 section UnifiedGaugeFixedPoint
 
 
-/-- **Specialization to the Electroweak Sector (`s = -1`, `G = 6`, `c_loop = (ewHbarQ q)²`)**:
-At `s = -1`, `T_tree = ewDressedTreeComplexity q`, `G = ewSeifertGenusSum = 6`, and
+/-- **Specialization to the Electroweak Sector (`s = ewLoopSign`, `G = 6`, `c_loop = (ewHbarQ q)²`)**:
+At `s = ewLoopSign` (`+1`, owner ruling 2026-12-19), `T_tree = ewDressedTreeComplexity q`, `G = ewSeifertGenusSum = 6`, and
 `c_loop = (ewHbarQ q)²`, `IsUnifiedBringFixedPoint` coincides with
 `IsElectroweakVevFixedPoint q α_v` of `QOU.StandardModel.ElectroweakBringSchwingerBridge`. -/
 theorem unified_specializes_to_ew_fixed_point (q α_v : ℝ) (hqsub : q - q⁻¹ ≠ 0) :
-    IsUnifiedBringFixedPoint (-1) (ewDressedTreeComplexity q) (ewSeifertGenusSum : ℝ)
+    IsUnifiedBringFixedPoint QOU.StandardModel.ewLoopSign (ewDressedTreeComplexity q) (ewSeifertGenusSum : ℝ)
       q (QOU.StandardModel.ewLoopContraction q) α_v ↔
     IsElectroweakVevFixedPoint q α_v := by
   unfold IsUnifiedBringFixedPoint IsElectroweakVevFixedPoint ewFixedPointConst

@@ -3,6 +3,7 @@ import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma4Reduction
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma4Reduction.VdVWhiteheadLemma4OfGaussianModel
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadMajorantRate
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma1RootOfUnityKashaev
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma1RootOfUnityKashaev.VdvWhiteheadLinkJonesAtKashaevPoint
 
 /-!
 # The Whitehead-link volume conjecture, unconditional

@@ -87,10 +87,10 @@ print()
 print("-- comparison only (q0 from the corpus pin) --")
 sys.path.insert(0, "computations/substrate")
 try:
-    from q_parameter import Q_50_DIGIT_STR
+    from q_parameter import Q_MP
     import mpmath as mp
     mp.mp.dps = 30
-    q0 = mp.mpf(Q_50_DIGIT_STR)
+    q0 = Q_MP
     for k in range(3):
         print(f"k={k}: m/m_e = q0^-{6*k} = {mp.nstr(q0 ** (-6 * k), 12)}")
 except Exception as exc:  # comparison is optional

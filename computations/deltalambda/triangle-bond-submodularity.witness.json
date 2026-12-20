@@ -1,8 +1,8 @@
 {
   "engine": "pyhecke_native",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-07-27T19:54:06.606003+00:00",
-  "commitSha": "7e159709f9eb64705deacad0d602a38e05ea9ddb",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-20T17:20:32.019212+00:00",
+  "commitSha": "2b5738b503ca087047dde242c80085640c77ba59",
   "assertions": [
     {
       "name": "baseline_reproduces_4404_c3",
@@ -18,25 +18,37 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 12,
   "computation": "triangle-bond-submodularity",
   "scriptFile": "triangle_bond_submodularity_probe.py",
-  "scriptHash": "eaf6d31df84a",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "d1ab530785ce",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 30,
+    "output_dps": 30,
+    "guard_digits": 0,
+    "truncation_bound": "1e-30",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
-  "description": "GAP-3 (bean qou-dpu1, epic qou-xu6t): adds the non-adjacent (1–3) bond that #4404's audit flagged as the untested derived lever on the μ₃ sign door. The long-range 0↔2 interface is the Birman–Ko–Lee band generator a_{7,3} = (σ₆σ₅σ₄)σ₃(σ₄⁻¹σ₅⁻¹σ₆⁻¹) (0-based: (g₅g₄g₃)g₂(g₃⁻¹g₄⁻¹g₅⁻¹)), with its flavour template DERIVED from the isotope's own word — the adjacent templates (1,0)=p–p, (1,−h/2·…)=p–n, (1,−h)=n–n pin the order to T=(p,n,n), ³He=(p,p,n), so the 0↔2 bond is p–n for both. All eight subset traces g(S) and every pairwise Δ²g plus the triple Ursell term are measured at H₉ with zero fit. RESULT: every pair involving the new band bond is SUPERMODULAR (Δ²g > 0), the same wrong side as the adjacent pair and the multiplicative model — so the long-range bond does NOT open the μ₃ sign door. Scope-(a) negative on a third derived operator; the door remains open in principle (the FKG epic found f^λ is not universally log-supermodular, so there is no forced invariant), but three independent tried operators now agree. Baseline reproduces #4404's committed c₃ (−1.769 T, −1.405 ³He). Ordering caveat: the band word is appended after the selected adjacent interfaces. No Δ_λ, no μ₃ fitted, nothing wired.",
+  "invocation": {
+    "argv": [
+      "computations/deltalambda/triangle_bond_submodularity_probe.py"
+    ],
+    "reproduce": "python3 -u computations/deltalambda/triangle_bond_submodularity_probe.py"
+  },
+  "description": "GAP-3 (bean qou-dpu1, epic qou-xu6t): adds the non-adjacent (1–3) bond that #4404's audit flagged as the untested derived lever on the μ₃ sign door. The long-range 0↔2 interface is the Birman–Ko–Lee band generator a_{7,3} = (σ₆σ₅σ₄)σ₃(σ₄⁻¹σ₅⁻¹σ₆⁻¹) (0-based: (g₅g₄g₃)g₂(g₃⁻¹g₄⁻¹g₅⁻¹)), with its flavour template DERIVED from the isotope's own word — the adjacent templates (1,0)=p–p, (1,−h/2·…)=p–n, (1,−h)=n–n pin the order to T=(p,n,n), ³He=(p,p,n), so the 0↔2 bond is p–n for both. All eight subset traces g(S) and every pairwise Δ²g plus the triple Ursell term are measured at H₉ with zero fit. RESULT: every pair involving the new band bond is SUPERMODULAR (Δ²g > 0), the same wrong side as the adjacent pair and the multiplicative model — so the long-range bond does NOT open the μ₃ sign door. Scope-(a) negative on a third derived operator; the door remains open in principle (the FKG epic found f^λ is not universally log-supermodular, so there is no forced invariant), but three independent tried operators now agree. Baseline reproduces the #4404 adjacent-pair c₃ in convention D (the convention-C −1.769 T / −1.405 ³He is history). Ordering caveat: the band word is appended after the selected adjacent interfaces. No Δ_λ, no μ₃ fitted, nothing wired.",
   "contentBlock": "conj:binding-manybody-eq-jet-filtration",
   "data": {
     "triangle_bond": {
@@ -44,18 +56,18 @@
       "flavour_derivation": "adjacent templates pin T=(p,n,n), ³He=(p,p,n) ⇒ 0↔2 is p–n",
       "results": {
         "T": {
-          "a·b (adjacent, #4404)": 0.42254733975683445,
-          "a·c (0↔1 × 0↔2 band)": 0.38976397826584674,
-          "b·c (1↔2 × 0↔2 band)": 0.4196726581870658,
-          "triple_ursell": -0.3279882658445112,
-          "c3_adjacent_MeV": -1.768775289331768
+          "a·b (adjacent, #4404)": 0.07358940298715627,
+          "a·c (0↔1 × 0↔2 band)": 0.08470903056914206,
+          "b·c (1↔2 × 0↔2 band)": 0.052530457958065366,
+          "triple_ursell": -0.08464563348215882,
+          "c3_adjacent_MeV": -0.308043869440203
         },
         "3He": {
-          "a·b (adjacent, #4404)": 0.3357455132617763,
-          "a·c (0↔1 × 0↔2 band)": 0.3623482585977731,
-          "b·c (1↔2 × 0↔2 band)": 0.41427511325273964,
-          "triple_ursell": -0.24588852851849796,
-          "c3_adjacent_MeV": -1.4054244613235343
+          "a·b (adjacent, #4404)": 0.06958181149164307,
+          "a·c (0↔1 × 0↔2 band)": 0.07653531973663213,
+          "b·c (1↔2 × 0↔2 band)": 0.05252783549545187,
+          "triple_ursell": -0.05710209723281069,
+          "c3_adjacent_MeV": -0.29126816612828726
         }
       },
       "all_pairs_supermodular": "True",

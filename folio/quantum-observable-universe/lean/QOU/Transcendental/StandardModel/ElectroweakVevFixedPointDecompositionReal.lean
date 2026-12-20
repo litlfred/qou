@@ -84,29 +84,41 @@ theorem ewFixedPointCubic_eq_shape (q α : ℝ) :
   rw [hcub, hc, hh]
   exact ewFixedPointCubicP_eq_shape Real.pi q α
 
-/-- **Existence and uniqueness (IVT on `ℝ`).** Under `T > 0`, `H ≥ 0`, `c ≥ 0`, `4H < T²`, the cubic
-`ewShapeCubic T H c` has a unique root in `(0, 2/T)`. -/
+/-- **Existence and uniqueness (IVT on `ℝ`).** Under `T > 0`, `H ≥ 0`, `c ≥ 0`,
+`12·c·H + 4·H·T < T³`, the cubic `ewShapeCubic T H c` has a unique root in `(0, 2/T)`, for either
+loop sign. -/
 theorem ewShapeCubic_existsUnique_root {T H c : ℝ} (hT : 0 < T) (hH : 0 ≤ H) (hc : 0 ≤ c)
-    (hHT : 4 * H < T ^ 2) :
+    (hHT : 12 * c * H + 4 * H * T < T ^ 3) :
     ∃! α : ℝ, α ∈ Set.Ioo 0 (2 / T) ∧ ewShapeCubic T H c α = 0 := by
   set t : ℝ := 2 / T with ht
   have htpos : 0 < t := by positivity
   have htT : t * T = 2 := by rw [ht]; field_simp
+  have hT3 : 0 < T ^ 3 := by positivity
+  have hcH : 0 ≤ c * H := mul_nonneg hc hH
   have hHt : H * t ^ 2 < 1 := by
-    have e : H * t ^ 2 * T ^ 2 = 4 * H := by
-      have : H * t ^ 2 * T ^ 2 = H * (t * T) ^ 2 := by ring
+    have e : H * t ^ 2 * T ^ 3 = 4 * H * T := by
+      have : H * t ^ 2 * T ^ 3 = H * (t * T) ^ 2 * T := by ring
       rw [this, htT]; ring
     by_contra hcon
     push_neg at hcon
-    have hT2 : 0 < T ^ 2 := by positivity
+    have : T ^ 3 ≤ H * t ^ 2 * T ^ 3 := by nlinarith
+    nlinarith
+  have hcHt : c * H * t ^ 3 < 1 := by
+    have e : c * H * t ^ 3 * T ^ 3 = 8 * (c * H) := by
+      have : c * H * t ^ 3 * T ^ 3 = c * H * (t * T) ^ 3 := by ring
+      rw [this, htT]; ring
+    by_contra hcon
+    push_neg at hcon
+    have : T ^ 3 ≤ c * H * t ^ 3 * T ^ 3 := by nlinarith
     nlinarith
   have hP0 : ewShapeCubic T H c 0 = -1 := by unfold ewShapeCubic; ring
   have hPt : 0 < ewShapeCubic T H c t := by
     have hct : 0 ≤ c * H * t ^ 3 := by positivity
-    have : ewShapeCubic T H c t = c * H * t ^ 3 - H * t ^ 2 + t * T - 1 := by
+    have hht : 0 ≤ H * t ^ 2 := by positivity
+    have : ewShapeCubic T H c t = ewLoopSign * (H * t ^ 2 - c * H * t ^ 3) + t * T - 1 := by
       unfold ewShapeCubic; ring
     rw [this, htT]
-    linarith
+    rcases ewLoopSign_cases (K := ℝ) with h | h <;> rw [h] <;> linarith
   have hcont : ContinuousOn (ewShapeCubic T H c) (Set.Icc 0 t) := by
     have : Continuous (ewShapeCubic T H c) := by
       unfold ewShapeCubic; fun_prop
@@ -120,7 +132,9 @@ theorem ewShapeCubic_existsUnique_root {T H c : ℝ} (hT : 0 < T) (hH : 0 ≤ H)
   exact hmono.injOn ⟨hβ.1.le, hβ.2.le⟩ ⟨hα.1.le, hα.2.le⟩ (hPβ.trans hPα.symm)
 
 theorem ew_vev_unique_in_window (q α_v : ℝ) [inst : ElectroweakVevFixedPointClass q α_v]
-    (hT : 0 < ewFixedPointConst q) (hHT : 4 * ewHabiroNorm q < (ewFixedPointConst q) ^ 2)
+    (hT : 0 < ewFixedPointConst q)
+    (hHT : 12 * ewLoopContraction q * ewHabiroNorm q + 4 * ewHabiroNorm q * ewFixedPointConst q <
+      (ewFixedPointConst q) ^ 3)
     (hH : 0 ≤ ewHabiroNorm q) (hwin : α_v < 2 / ewFixedPointConst q) (β : ℝ)
     (hβ : β ∈ Set.Ioo 0 (2 / ewFixedPointConst q)) (hPβ : ewFixedPointCubic q β = 0) :
     β = α_v := by
@@ -138,7 +152,7 @@ class EwVevHypotheses (q Nv treeTerm zeroMode s c αloop : ℝ) : Prop where
   assembly : Nv = treeTerm + zeroMode + s * αloop * ewHabiroNorm q * (1 - c * αloop)
   tree : treeTerm = ewDressedTreeComplexity q
   zero_mode : zeroMode = carrierRuleZeroMode (ewSeifertGenusSum : ℝ)
-  sign : s = -1
+  sign : s = ewLoopSign
   c_loop : c = ewLoopContraction q
   self_consistency : αloop * Nv = 1
 

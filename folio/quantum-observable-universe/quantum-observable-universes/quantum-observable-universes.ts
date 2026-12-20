@@ -52,6 +52,7 @@ export default chapter({
             "emergence-volume-rigidity-intro",
         "fibre-rank-naturality",
         "fibre-polynomial-growth",
+        "fibre-preserves-fpdim",
             "volume-from-rigidity",
             "volume-from-rigidity-proof",
             "su2-emergence",
