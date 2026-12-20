@@ -1,4 +1,5 @@
 import QOU.Transcendental.QCalculus.ComplexDilogarithm
+import QOU.Transcendental.QCalculus.ComplexDilogarithm.CLiTwoExtOneIm
 
 /-!
 # `cLiTwoExt` on all of `ℂ ∖ [1,∞)`, and its derivative along rays

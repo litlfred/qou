@@ -1,6 +1,6 @@
 import BraidKnotOctonion.Topology.PL.BraidClosure
 import BraidKnotOctonion.Topology.PL.BraidClosureUnknot
-import QOU.Transcendental.BraidKnotOctonion.UnknotReal
+import QOU.Transcendental.BraidKnotOctonion.UnknotReal.RectDeltaEquivUnknot
 
 /-!
 # `BraidClosureUnknotReal`, step 1 of 12: `strandPoly_n`
