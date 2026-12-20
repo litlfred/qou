@@ -4267,6 +4267,9 @@ import QOU.Transcendental.MassTheory.DilogPartBBorelCantelli
 import QOU.Transcendental.MassTheory.DilogPartBBranchPhase
 import QOU.Transcendental.MassTheory.DilogPartBBranchPointLimit
 import QOU.Transcendental.MassTheory.DilogPartBEulerTail
+import QOU.Transcendental.MassTheory.DilogPartBEulerTail.EulerTailJseriesTendsto
+import QOU.Transcendental.MassTheory.DilogPartBEulerTail.EulerTailLambertRearrange
+import QOU.Transcendental.MassTheory.DilogPartBEulerTail.EulerTailAsymptotic
 import QOU.Transcendental.MassTheory.DilogPartBJointAssembly
 import QOU.Transcendental.MassTheory.DilogPartBWP1Refutation
 import QOU.Transcendental.MassTheory.DilogPartBWindowMeasure
