@@ -5,7 +5,7 @@ export default conjecture({
   title:
     "Algebraic-geometric dilogarithm equivalence: $\\Phi_n(x; q)$ poles map to ideal-tetrahedron cusps",
   lean: {
-    ref: "qou:QPochhammer.algebraic_geometric_equivalence",
+    ref: "qou:QOU.QPochhammer.algebraic_geometric_equivalence",
     validation: "not_checked",
   },
   uses: [

@@ -43,20 +43,36 @@ msgstr "الجسر الفئوي–التفاضلي"
 
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
-msgid "Non-Archimedean models"
-msgstr "النماذج غير الأرخميدية"
+msgid "Non-Archimedean models, formal groups, and Witt-vector lifting"
+msgstr "النماذج غير الأرخميدية، والزمر الصورية، ورفع متجهات فيت"
 
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
-msgid "Lifting via Formal Groups and Witt Vectors"
-msgstr "الرفع عبر الزمر الصورية ومتجهات فيت"
+msgid "Finite-field Jones invariants, Mostow confinement, and the Archimedean wall"
+msgstr "لامتغيرات جونز على الحقول المنتهية، وحصر موستو، والجدار الأرخميدي"
 
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
-msgid "Finite fields and Jones polynomials"
-msgstr "الحقول المنتهية وكثيرات حدود جونز"
+msgid "Задачи: geometric, $p$-adic and finite-field realisations"
+msgstr "Задачи: التحقيقات الهندسية و$p$-الأديكية وعلى الحقول المنتهية"
 
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
-msgid "Mostow confinement and the Archimedean wall"
-msgstr "حبس موستو والجدار الأرخميدي"
+msgid "Notes et remarques: aether geometry and the spatial realisation"
+msgstr "Notes et remarques: هندسة الأثير والتحقيق المكاني"
+
+#~ msgctxt "title"
+#~ msgid "Non-Archimedean models"
+#~ msgstr "النماذج غير الأرخميدية"
+
+#~ msgctxt "title"
+#~ msgid "Lifting via Formal Groups and Witt Vectors"
+#~ msgstr "الرفع عبر الزمر الصورية ومتجهات فيت"
+
+#~ msgctxt "title"
+#~ msgid "Finite fields and Jones polynomials"
+#~ msgstr "الحقول المنتهية وكثيرات حدود جونز"
+
+#~ msgctxt "title"
+#~ msgid "Mostow confinement and the Archimedean wall"
+#~ msgstr "حبس موستو والجدار الأرخميدي"

@@ -29,7 +29,8 @@ assert lim == sp.Rational(-3, 2)
 
 mp.mp.dps = 70
 q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-me = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+me = +_CODATA_M_E
 codata = mp.mpf("0.78233")
 Q = abs(sp.lambdify(q, r, "mpmath")(q0)) * me
 out = {

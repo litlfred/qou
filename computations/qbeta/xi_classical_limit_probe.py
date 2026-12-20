@@ -111,13 +111,13 @@ for _p_qm in (_Path_qm(__file__).resolve().parent,
               _Path_qm(__file__).resolve().parent.parent / 'substrate'):
     if str(_p_qm) not in _sys_qm.path:
         _sys_qm.path.insert(0, str(_p_qm))
-from q_parameter import q_muon_at as _q_muon_at  # noqa: E402
-Q_MUON_LIVE_STR = str(_q_muon_at(50))
+set_compute_dps(85)
 
-set_compute_dps()
+from q_parameter import q_at as _q_at, q_muon_at as _q_muon_at  # noqa: E402
+Q_MUON_LIVE_STR = str(_q_muon_at(85))
 
 # Proton = experimental/default pin per AGENTS.md; muon = ideal CAL-2 proxy.
-Q_PROTON = mpf("1.1099785827513808")
+Q_PROTON = _q_at(85)
 Q_MUON = mpf(Q_MUON_LIVE_STR)
 
 
@@ -129,7 +129,7 @@ def weierstrass(q):
     """
     s = sqrt(q)
     p_q = 2 * (q * q - q + 1) / (3 * q) + (q - 1) / (3 * s)
-    r_q = (20 * (q - 1) ** 3 / (27 * q ** mpf("1.5")) + 5 * (q - 1) ** 2 / (9 * q)
+    r_q = (20 * (q - 1) ** 3 / (27 * q * s) + 5 * (q - 1) ** 2 / (9 * q)
            + 5 * (s - 1 / s) / 9 + mpf(20) / 27)
     p_s = (2 * s ** 4 + s ** 3 - 2 * s ** 2 - s + 2) / (3 * s ** 2)
     r_s = (5 * (s ** 2 + s - 1) * (4 * s ** 4 - s ** 3 - 4 * s ** 2 + s + 4)

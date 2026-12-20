@@ -15,33 +15,31 @@ import os
 import time
 from pathlib import Path
 
-os.environ.setdefault("QOU_COMPUTE_DPS", "65")
-os.environ.setdefault("QOU_OUTPUT_DPS", "50")
-
-from _precision import set_compute_dps
-set_compute_dps(65)
-import sympy as sp
-import mpmath as mp
-mp.mp.dps = 65
+os.environ.setdefault("QOU_COMPUTE_DPS", "85")
+os.environ.setdefault("QOU_OUTPUT_DPS", "75")
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "hecke"))
-try:
-    import qou_substrate.constants as qs
-except ImportError:
+if str(HERE.parent.parent / "tools" / "qou-substrate" / "python") not in sys.path:
     sys.path.insert(0, str(HERE.parent.parent / "tools" / "qou-substrate" / "python"))
-    import qou_substrate.constants as qs
 
+from _precision import set_compute_dps
+set_compute_dps(85)
+import sympy as sp
+import mpmath as mp
+import qou_substrate.constants as qs
+from qou_substrate.witness import atomic_write_json
 from witness_base import WitnessBuilder
 
 def main():
     t0 = time.monotonic()
+    set_compute_dps(85)
     
-    q_val = mp.mpf(qs.Q_50_DIGIT_STR)
-    c2_emp = mp.mpf("-1.0")
+    q_val = qs.q_at(85)
+    c2_emp = -mp.mpf(1)
     c3_emp = mp.mpf("-2.02161553125628729290")
-    c3_ratio_emp = c3_emp / c2_emp # ~ 2.0216
+    c3_ratio_emp = c3_emp / c2_emp  # ~ 2.0216 (20-digit empirical reference)
     
     builder = WitnessBuilder(
         "qbeta-sturm-liouville-symbolic-derivation",
@@ -69,8 +67,8 @@ def main():
     results.append({
         "model": "(sigma_q - 1)^2 F - 2u sigma_q F = 0",
         "recurrence": "c_k = 2 q^{k-1} / (q^k - 1)^2 * c_{k-1}",
-        "c3_over_c2": str(m1_ratio),
-        "error_vs_empirical": str(abs(m1_ratio - c3_ratio_emp))
+        "c3_over_c2": mp.nstr(m1_ratio, 20),
+        "error_vs_empirical": mp.nstr(abs(m1_ratio - c3_ratio_emp), 20)
     })
     
     # Model 2: Jackson q-derivative D_q^2 F - 2 u^{-1} F = 0
@@ -81,8 +79,8 @@ def main():
     results.append({
         "model": "D_q^2 F - 2 u^{-1} F = 0",
         "recurrence": "c_k = 2 q (q-1)^2 / ((q^k-1)(q^k-q)) * c_{k-1}",
-        "c3_over_c2": str(m2_ratio),
-        "error_vs_empirical": str(abs(m2_ratio - c3_ratio_emp))
+        "c3_over_c2": mp.nstr(m2_ratio, 20),
+        "error_vs_empirical": mp.nstr(abs(m2_ratio - c3_ratio_emp), 20)
     })
     
     # Model 3: q-Bessel variant (q sigma_q^2 - (1+q) sigma_q + 1) F - 2u sigma_q F = 0
@@ -93,8 +91,8 @@ def main():
     results.append({
         "model": "q-Bessel variant: (q sigma_q - 1)(sigma_q - 1) F - 2u sigma_q F = 0",
         "recurrence": "c_k = 2 q^{k-1} / ((q^{k+1}-1)(q^k-1)) * c_{k-1}",
-        "c3_over_c2": str(m3_ratio),
-        "error_vs_empirical": str(abs(m3_ratio - c3_ratio_emp))
+        "c3_over_c2": mp.nstr(m3_ratio, 20),
+        "error_vs_empirical": mp.nstr(abs(m3_ratio - c3_ratio_emp), 20)
     })
     
     for r in results:
@@ -103,9 +101,17 @@ def main():
         print(f"c_3/c_2 at q_p: {r['c3_over_c2']}")
         print(f"Error vs empirical: {r['error_vs_empirical']}")
 
-    builder.add_data("empirical_c3_over_c2", str(c3_ratio_emp))
+    builder.add_data("empirical_c3_over_c2", mp.nstr(c3_ratio_emp, 20))
     builder.add_data("models", results)
-    builder.save()
+    _payload = builder.build()
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(q_val)
+    atomic_write_json(
+        HERE / "qbeta-sturm-liouville-symbolic-derivation.witness.json",
+        _payload,
+    )
     
     return 0
 

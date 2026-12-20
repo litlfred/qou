@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-09T05:18:25.228278+00:00",
-  "commitSha": "a7aef8ad3653ea7803241fd23ec9b586e8699f4e",
+  "computedAt": "2026-12-16T21:46:32.747859+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "stage_t2_skew_cayley_3x3_and_gqw_symbolic_exact",
@@ -54,15 +54,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 29,
+  "durationMs": 20,
   "computation": "electroweak-unitarity-triangle",
   "scriptFile": "electroweak_unitarity_triangle_probe.py",
   "scriptHash": "6e4906eb6a34",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "2e56dc73a0e53bdc9e0b84c3554737e7a5d73c8e",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 95,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 35,
     "truncation_bound": "1e-60"
   },
   "environment": {

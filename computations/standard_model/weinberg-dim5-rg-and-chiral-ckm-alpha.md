@@ -39,7 +39,7 @@ Anchored to QOU's zero-fit Georgi-Jarlskog $m_d(2\;\mathrm{GeV}) = 4.054425\;\ma
 | `weinberg_1977_LO_dashen_eps_1` | `1.000000` | `24.31265` | `0.558514` | `1.5091 sigma` | `2.264454` | `0.045746` | `1.92e-93` |
 | `weinberg_qou_typeB_eps_qDim3_half_LO_S` | `1.521853` | `22.86452` | `0.515843` | `0.7471 sigma` | `2.091447` | `0.043964` | `3.84e-93` |
 | `weinberg_qou_doublet_eps_qDim2_LO_S` | `2.010896` | `21.71285` | `0.477922` | `0.0700 sigma` | `1.937701` | `0.042317` | `7.67e-93` |
-| `kaplan_manohar_NLO_ellipse_typeB_Q_and_3qDim3sq_S` | `1.521853` | `22.86452` | `0.461029` | `-0.231 sigma` | `1.869208` | `0.041562` | `0.0` |
+| `kaplan_manohar_NLO_ellipse_typeB_Q_and_gmor_n40_S` | `1.521853` | `22.86452` | `0.568176` | `1.6817 sigma` | `2.303628` | `0.046140` | `1.92e-93` |
 
 ## 3. Skew-Cayley $U_u^\dagger U_d \in SU(3)$ Unitarity-Triangle $\alpha$, $|V_{ub}|$, $J_{\mathrm{CP}}$, & Exact $\bar\theta_{\mathrm{tree}} = 0$ (`selected = "none"`)
 
@@ -48,10 +48,10 @@ Anchored to QOU's zero-fit Georgi-Jarlskog $m_d(2\;\mathrm{GeV}) = 4.054425\;\ma
 | `geometric_step_foil_q0_framed_orth_pi2` | `0.95807` | `0.059916` | `0.0039511` (`2.434s`) | `3.076e-5` (`-0.02s`) | `93.743` (`1.7798s`) | `25.07` | `61.187` | `3.02e-98` |
 | `chiral_weinberg_LO_q0_framed_orth_pi2` | `0.55851` | `0.045747` | `0.0035963` (`-1.50s`) | `2.755e-5` (`-2.16s`) | `96.114` (`2.2736s`) | `22.959` | `60.927` | `1.84e-98` |
 | `chiral_qou_doublet_eps_q2_q0_framed_orth_pi2` | `0.47792` | `0.042318` | `0.0035129` (`-2.43s`) | `2.68e-5` (`-2.66s`) | `96.795` (`2.4155s`) | `22.437` | `60.768` | `1.61e-99` |
-| `chiral_kaplan_manohar_NLO_q0_framed_orth_pi2` | `0.46103` | `0.041563` | `0.0034947` (`-2.63s`) | `2.664e-5` (`-2.77s`) | `96.951` (`2.4480s`) | `22.322` | `60.727` | `5.53e-99` |
+| `chiral_kaplan_manohar_NLO_q0_framed_orth_pi2` | `0.56818` | `0.046141` | `0.0036059` (`-1.40s`) | `2.764e-5` (`-2.10s`) | `96.038` (`2.2579s`) | `23.019` | `60.943` | `1.17e-98` |
 | `chiral_weinberg_typeB_q0_framed_bring_Z5_pentagon` | `0.51584` | `0.043964` | `0.0034498` (`-3.13s`) | `2.378e-5` (`-4.67s`) | `83.852` (`-0.280s`) | `26.499` | `69.649` | `1.7e-100` |
 | `chiral_qou_doublet_q0_framed_bring_Z5_pentagon` | `0.47792` | `0.042318` | `0.0034154` (`-3.51s`) | `2.351e-5` (`-4.85s`) | `84.084` (`-0.232s`) | `26.266` | `69.65` | `1.02e-98` |
-| `chiral_kaplan_manohar_NLO_q0_framed_bring_Z5_pentagon` | `0.46103` | `0.041563` | `0.0033997` (`-3.69s`) | `2.339e-5` (`-4.93s`) | `84.193` (`-0.209s`) | `26.16` | `69.647` | `3.35e-98` |
+| `chiral_kaplan_manohar_NLO_q0_framed_bring_Z5_pentagon` | `0.56818` | `0.046141` | `0.0034955` (`-2.62s`) | `2.414e-5` (`-4.44s`) | `83.556` (`-0.342s`) | `26.805` | `69.639` | `4.73e-99` |
 | `chiral_weinberg_oakes_LO_q0_framed_orth_pi2` | `0.55851` | `0.045747` | `0.0037832` (`0.569s`) | `3.094e-5` (`0.096s`) | `96.682` (`2.3920s`) | `22.412` | `60.906` | `1.91e-98` |
 | `chiral_weinberg_oakes_doublet_q0_framed_orth_pi2` | `0.47792` | `0.042318` | `0.003775` (`0.477s`) | `3.151e-5` (`0.470s`) | `97.569` (`2.5768s`) | `21.74` | `60.691` | `5.59e-99` |
 | `chiral_weinberg_oakes_typeB_q0_framed_bring_Z5_pentagon` | `0.51584` | `0.043964` | `0.0036797` (`-0.58s`) | `2.747e-5` (`-2.21s`) | `84.301` (`-0.187s`) | `25.889` | `69.81` | `1.01e-98` |

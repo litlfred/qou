@@ -41,7 +41,7 @@
     "reproduce": "python3 -u computations/lambda_scale_h2_concrete_test.py"
   },
   "description": "Concrete test per 2026-05-23-lambda-scale-canonical-unification.md §'Concrete test': symbolic h-expansion of `1/(1 − h_q · q_0^10)` around h = 0 (with q = (h + √(h²+4))/2). Compares h² coefficient to canonical Family A `3/4` and to canonical + Yekutieli additive `3/4 − G`. Reports h⁴ coefficient as concrete target for Option A h⁴ categorical derivation. Informs whether Path C (Bring color-tube) IS the resummed Path B (additive Yekutieli) at leading order.",
-  "contentBlock": "conj:borromean-baryon-mass-formula",
+  "contentBlock": "ident:borromean-baryon-mass-formula",
   "parameters": {
     "dps": 80,
     "expansion_variable": "h = q − q^{-1} around h = 0",

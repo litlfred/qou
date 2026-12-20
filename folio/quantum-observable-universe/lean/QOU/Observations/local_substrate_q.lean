@@ -27,7 +27,7 @@ class LocalSubstrateQContext (R : Type*) [CommRing R] [LinearOrder R] [IsStrictO
 
 /-- **Content statement** (from manuscript), named as a `Prop`:
 `|q − q_measured| ≤ Δq`. -/
--- Ref: [leitner2026] quantum-observable-universe/observations/local-substrate-q.ts
+-- Ref: [leitner2026] quantum-observable-universe/information-theory/local-substrate-q.ts
 def LocalAetherQ (ctx : LocalSubstrateQContext R) : Prop :=
     |ctx.q - ctx.q_measured| ≤ ctx.Δq
 

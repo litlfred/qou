@@ -40,12 +40,13 @@ import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _path_bridge  # noqa: F401, E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from codata_2022_source import M_MU_OVER_M_E  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
 
     # Constants (CODATA 2022)
     cal2_target = M_MU_OVER_M_E           # m_μ / m_e
@@ -84,15 +85,15 @@ def main() -> int:
             "m": m,
             "knot": f"T(2, {2*m+1})",
             "label": {1: "trefoil (electron)", 2: "cinquefoil", 3: "septafoil (tau?)", 4: "T(2,9)"}.get(m, "—") if m >= 1 else "trivial",
-            "P_m": str(P_m),
-            "Q_m": str(Q_m),
-            "tr_M_conv_A": str(tr_M_A),
-            "tr_M_conv_B": str(tr_M_B),
-            # str(), like every sibling field. These two were raw mpf and
+            "P_m": fmt(P_m),
+            "Q_m": fmt(Q_m),
+            "tr_M_conv_A": fmt(tr_M_A),
+            "tr_M_conv_B": fmt(tr_M_B),
+            # fmt(), like every sibling field. These two were raw mpf and
             # json.dumps cannot serialize that -- the producer crashed at the
             # very last line, after doing all its work.
-            "abs_tr_M_A": str(mp.fabs(tr_M_A)),
-            "abs_tr_M_B": str(mp.fabs(tr_M_B)),
+            "abs_tr_M_A": fmt(mp.fabs(tr_M_A)),
+            "abs_tr_M_B": fmt(mp.fabs(tr_M_B)),
         })
         print(f"  m={m}  T(2,{2*m+1:2d})  P_m = {float(P_m):.8f}  Q_m = {float(Q_m):.8f}  |tr_M(A)| = {float(mp.fabs(tr_M_A)):.6f}")
         # Step
@@ -154,46 +155,42 @@ def main() -> int:
         "description": "Probe 1 — cinquefoil-as-muon T(2,2m+1) lepton-tower hypothesis test",
         "computation": "lepton_tower_probe_1_cinquefoil_muon",
         "audit_only": True,
-        "precision_dps": 50,
+        "precision_dps": 85,
         "context": {
             "source_audit": "docs/audits/2026-05-25-lepton-tower-structure.md",
             "lean_theorem": "qou:QOU.BraidKnot.LeptonMassTowerCanonical.torus_knot_odd_reduction_exists",
             "method": "Algebraic closed-form via Hecke recursion P_{m+1} = h²P_m + P_m + hQ_m; Q_{m+1} = hP_m + Q_m",
         },
         "constants": {
-            "q_0": str(q0),
-            "h": str(h),
-            "z_markov": str(z),
-            "hbar_q_sq": str(hbar_q_sq),
-            "inv_hbar_q_sq": str(1/hbar_q_sq),
-            "cal2_target_m_mu_over_m_e": str(cal2_target),
-            "cal_tau_e_codata": str(cal_tau_e),
+            "q_0": fmt(q0),
+            "h": fmt(h),
+            "z_markov": fmt(z),
+            "hbar_q_sq": fmt(hbar_q_sq),
+            "inv_hbar_q_sq": fmt(1/hbar_q_sq),
+            "cal2_target_m_mu_over_m_e": fmt_datum(cal2_target, 10),
+            "cal_tau_e_codata": fmt_datum(cal_tau_e, 6),
         },
         "tower_table": rows,
         "ratios": {
-            "trM_cinquefoil_over_trefoil": str(ratio_mu_cinquefoil),
-            "trM_septafoil_over_trefoil": str(ratio_tau),
-            "trM_4_1_over_trefoil": str(ratio_4_1),
-            "codata_m_mu_over_m_e": str(cal2_target),
-            "codata_m_tau_over_m_e": str(cal_tau_e),
-            "codata_m_tau_over_m_mu": str(codata_tau_mu),
+            "trM_cinquefoil_over_trefoil": fmt(ratio_mu_cinquefoil),
+            "trM_septafoil_over_trefoil": fmt(ratio_tau),
+            "trM_4_1_over_trefoil": fmt(ratio_4_1),
+            "codata_m_mu_over_m_e": fmt_datum(cal2_target, 10),
+            "codata_m_tau_over_m_e": fmt_datum(cal_tau_e, 6),
+            "codata_m_tau_over_m_mu": fmt(codata_tau_mu),
         },
         "required_xi_prefactors": {
-            "xi_2_cinquefoil_muon_hypothesis": str(xi_2),
-            "xi_3_septafoil_tau": str(xi_3),
-            "xi_3_over_xi_2": str(xi_ratio_3_2),
-            "xi_4_1_canonical_muon": str(xi_4_1),
+            "xi_2_cinquefoil_muon_hypothesis": fmt(xi_2),
+            "xi_3_septafoil_tau": fmt(xi_3),
+            "xi_3_over_xi_2": fmt(xi_ratio_3_2),
+            "xi_4_1_canonical_muon": fmt(xi_4_1),
         },
         "verdict": {
             "cinquefoil_as_muon_uniform_xi_tower": verdict_cinquefoil,
-            # NOT float(): these are witness VALUES, not display. AGENTS.md
-            # permits float(x) only inside an f-string, and mp.nstr keeps the
-            # substrate precision the rest of this witness carries.
-            "ratio_xi_3_xi_2_match_codata_tau_mu": mp.nstr(xi_ratio_3_2, 12),
-            "expected_if_uniform": mp.nstr(codata_tau_mu, 12),
-            # mp.nstr preserves substrate precision in the JSON emit.
-            "relative_diff_percent": mp.nstr(
-                mp.fabs(xi_ratio_3_2 - codata_tau_mu) / codata_tau_mu * 100, 12),
+            "ratio_xi_3_xi_2_match_codata_tau_mu": fmt(xi_ratio_3_2),
+            "expected_if_uniform": fmt(codata_tau_mu),
+            "relative_diff_percent": fmt(
+                mp.fabs(xi_ratio_3_2 - codata_tau_mu) / codata_tau_mu * 100),
         },
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
@@ -205,11 +202,11 @@ def main() -> int:
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
     import os as _os  # noqa: E402 -- provenance stamp
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json as _atomic_write_json
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(witness, indent=2))
+    _atomic_write_json(out, witness, indent=2)
     print(f"Witness: {out}")
     return 0
 

@@ -101,7 +101,7 @@ commit `4796c68a0`):
 with w_λ = dim_q²(λ)/[n]_q! Plancherel-bounded. Verify against
 shell-diagnostic ℓ=5 RMSE = 342 MeV signal.
 
-### For atom-knot derivation fork (W3):
+### For atom-word derivation fork (W3):
 The **6_1 knot identification** for Δm_{n-p} is the template.
 Per `prop:curvature-rank-gb-stratification`, each isotope has a
 GB-filtration × jet-order location for its distinguishing knot.

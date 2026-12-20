@@ -1,6 +1,4 @@
-import QOU.Transcendental.MassTheory.CoordinationSurfaceDeficit
-import QOU.Core.SurfaceExponentChainAlgebra
-import Mathlib.Tactic
+import QOU.Transcendental.MassTheory.SurfaceExponentIsDimension.ChainNeSemf
 
 /-!
 # QOU.Mass.SurfaceExponentIsDimension — the surface exponent is not free, and the production chain's value is excluded
@@ -111,57 +109,15 @@ Ground ring `ℝ` (§7c: archimedean — real powers).
 -- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/MassTheory/ChainBindingNoSaturationPeak.lean
 -- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/Mass/AffineCountIsNotASurfaceTerm.lean
 -- Ref: [leitner2026] computations/mass_at_3A_proper.py (atom_braid_word_3A: one bond letter per pair)
+
+The earlier steps of this file are a chain of modules under `SurfaceExponentIsDimension/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 perNucleon_surfaceExponent
 -/
 
 namespace QOU.Mass.SurfaceExponentIsDimension
-
 open QOU.Mass.CoordinationSurfaceDeficit
-
-/-! ## The production chain, exactly -/
-
-/-- The chain's law is the `d = 1` member of the family `B/A = a − b·A^(−1/d)`: taking
-`a = ε`, `b = ε` and `1/d = 1` reproduces it exactly. -/
-theorem chain_is_dimension_one (ε A : ℝ) (hA : 0 < A) :
-    ε * bondCount 2 1 (A - 2) 2 / A = ε - ε * A ^ (-(1 : ℝ)) := by
-  rw [chain_perNucleon ε A (ne_of_gt hA), Real.rpow_neg_one]
-  ring
-
-/-! ## The exponent determines the dimension -/
-
-/-- The per-nucleon law with surface exponent `p`: `B/A = a − b·A^(−p)`. For a compact
-`d`-dimensional cluster `p = 1/d`. -/
-noncomputable def perNucleonExp (a b p A : ℝ) : ℝ := a - b * A ^ (-p)
-
-/-- The chain is `perNucleonExp ε ε 1`. -/
-theorem chain_eq_perNucleonExp (ε A : ℝ) (hA : 0 < A) :
-    ε * bondCount 2 1 (A - 2) 2 / A = perNucleonExp ε ε 1 A := by
-  unfold perNucleonExp
-  simpa using chain_is_dimension_one ε A hA
-
-/-- **Distinct exponents are distinct laws.** If two laws with the same nonzero amplitude agree
-at every `A > 0`, their exponents are equal. So the exponent is not free: measuring it measures
-`1/d`, and no choice of the other constants can disguise a wrong dimension. -/
-theorem perNucleonExp_exponent_inj (a b p p' : ℝ) (hb : b ≠ 0)
-    (h : ∀ A : ℝ, 0 < A → perNucleonExp a b p A = perNucleonExp a b p' A) : p = p' := by
-  have h2 := h 2 (by norm_num)
-  unfold perNucleonExp at h2
-  have hrp : (2 : ℝ) ^ (-p) = (2 : ℝ) ^ (-p') := by
-    have : b * (2 : ℝ) ^ (-p) = b * (2 : ℝ) ^ (-p') := by linarith
-    exact mul_left_cancel₀ hb this
-  have h2pos : (1 : ℝ) < (2 : ℝ) := by norm_num
-  have hle : -p ≤ -p' := (Real.rpow_le_rpow_left_iff h2pos).mp (le_of_eq hrp)
-  have hge : -p' ≤ -p := (Real.rpow_le_rpow_left_iff h2pos).mp (le_of_eq hrp.symm)
-  linarith
-
-/-- **The chain cannot be the SEMF surface law.** The `d = 1` chain law `ε − ε/A` and any
-`d ≠ 1` law with the same amplitude differ at some `A > 0`. In particular the SEMF's `p = 1/3`
-(a three-dimensional cluster) is not reachable by the production word's path graph, whatever
-`ε` is. -/
-theorem chain_ne_semf (ε : ℝ) (hε : ε ≠ 0) (p : ℝ) (hp : p ≠ 1) :
-    ∃ A : ℝ, 0 < A ∧ perNucleonExp ε ε 1 A ≠ perNucleonExp ε ε p A := by
-  by_contra hcon
-  push_neg at hcon
-  exact hp (perNucleonExp_exponent_inj ε ε 1 p hε (fun A hA => hcon A hA)).symm
 
 /-- The `d`-dimensional surface fraction, as a hypothesis-level definition: a compact
 `d`-dimensional cluster has boundary of dimension `d − 1`, so `A_surf/A = c·A^(−1/d)`. -/

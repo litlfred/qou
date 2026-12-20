@@ -118,6 +118,7 @@ recomputed here and agree with the previous probe to `1e-9`.
 """
 from __future__ import annotations
 
+import json
 import sys
 import warnings
 from itertools import permutations
@@ -136,6 +137,7 @@ import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
 import numpy as np  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from pyhecke.atom import atom_gen_chains, nucleon_gen_chains  # noqa: E402
 from pyhecke.constants import PN_CONVENTION  # noqa: E402
 from pyhecke.gram import _hm_mp, gram_matrix_mp  # noqa: E402
@@ -147,10 +149,12 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 25
+set_compute_dps(85)
 _QH = q_at(mp.mp.dps)
 H_Q0 = float(_QH - 1 / _QH)
-PREV_P, PREV_N = 0.477184636796, 0.569840290998
+_PREV_WIT = json.loads((HERE / "nucleon_chain_sets_the_transition_probe.witness.json").read_text(encoding="utf-8"))
+PREV_P = float(_PREV_WIT["data"]["transitions_margin_root"]["proton"])
+PREV_N = float(_PREV_WIT["data"]["transitions_margin_root"]["neutron"])
 
 _CACHE: dict = {}
 

@@ -99,13 +99,14 @@ generator `s`, the interface letter `s + d` splits as
 `tr (x (s + d) y) = z · tr x · tr y + d · tr x · tr y`. Removing the
 split channel `d · tr x · tr y` leaves the connected part `z · tr x · tr y`. -/
 theorem connected_part_interface {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
-    (tr : A →ₗ[R] R) (x y s : A) (z d : R)
+    (tr : A →+ R) (htr_smul : ∀ (r : R) (w : A), tr (r • w) = r * tr w)
+    (x y s : A) (z d : R)
     (hsplit : tr (x * y) = tr x * tr y)
     (hcross : tr (x * s * y) = z * (tr x * tr y)) :
     tr (x * (s + algebraMap R A d) * y) - d * (tr x * tr y) = z * (tr x * tr y) := by
   have h1 : x * (s + algebraMap R A d) * y = x * s * y + d • (x * y) := by
     rw [mul_add, add_mul, Algebra.smul_def, ← Algebra.commutes d x, mul_assoc, mul_assoc]
-  rw [h1, map_add, map_smul, hcross, hsplit, smul_eq_mul]
+  rw [h1, map_add, htr_smul, hcross, hsplit]
   ring
 
 /-! ## 3. Convention-D weights and the master functional on the identity

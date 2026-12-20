@@ -196,6 +196,45 @@
         "evidence": "Boilerplate 'Archimedean specialisation' paragraph is noun-heavy.",
         "notes": "Standard corpus boilerplate, and here it genuinely precedes archimedean content (the q0 evaluation), unlike lp-confined.md / lp-stable.md / n-equals-1-vacuous-magic.md where the same banner precedes nothing."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "38594eaa7437",
+          "ts": "715133d6f37f",
+          "lean": "38b9abccdd34",
+          "lean_statement": "aa661bb7be01"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:40:47.357Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "mu_singlet_lt_mu_triplet (ordered field, z = q^3/(q^2+1)) proves exactly the statement via h_lt_two_z_conventionD (2z-h = (q^4+1)/(q(q^2+1))); mu_sum_eq_one and singlet_binds_more (OrderedLogComparison, alpha>0) match the opening and the transport paragraph."
+      },
+      {
+        "field_hash": {
+          "md": "d147bae9e5b7",
+          "ts": "93d7fc9b6434"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:proof-qa-rerun-2026-12-07 at 2026-12-07T18:40:47.357Z (md hash 38594eaa7437) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:proof-qa-rerun-2026-12-07",
+          "reviewed_at": "2026-12-07T18:40:47.357Z",
+          "md": "38594eaa7437"
+        }
+      }
     ]
   }
 }

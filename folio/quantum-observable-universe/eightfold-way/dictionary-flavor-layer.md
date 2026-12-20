@@ -9,7 +9,6 @@ each dictionary entry now carries the $A_2$ quantum numbers $(I_3, Y)$
 from the hexagonal weight lattice.
 
 ```tex
-\begin{center}
 \begin{tabular}{l l c c l}
 \hline
 Particle & Braid & $I_3$ & $Y$ & Status \\
@@ -35,7 +34,6 @@ $\Omega^-$    & symmetric $(sss)$ & $0$ & $-2$ & decuplet \\
 $r, g, b$ & $G_2$ stabilizer (\S\ref{sec:color-algebra}) & --- & --- & passes the Sym$^2$ gate (complex type, proved) \\
 \hline
 \end{tabular}
-\end{center}
 ```
 
 **Epistemic tiers.**

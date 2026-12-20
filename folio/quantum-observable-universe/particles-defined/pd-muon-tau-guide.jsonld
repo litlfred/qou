@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-pd-muon-tau-guide",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:pd-muon-tau-guide",
+  "kind": "prose",
+  "title": "The muon and the tau in plain words",
+  "text": "pd-muon-tau-guide.md",
+  "provenance": "authored"
+}

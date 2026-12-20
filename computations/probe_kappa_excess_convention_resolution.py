@@ -41,9 +41,11 @@ _SUB = _P(__file__).resolve().parent / "substrate"
 if str(_SUB) not in sys.path:
     sys.path.insert(0, str(_SUB))
 import mpmath as mp  # noqa: E402
-from _precision import fmt, COMPUTE_DPS  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-mp.mp.dps = COMPUTE_DPS
+set_compute_dps(85)
 
 
 def _ser(o):
@@ -70,7 +72,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from codata_constants import M_E_MEV
 
-Q0 = mp.mpf("1.1099785827513808")
+Q0 = q_at(85)
 Q0_PIN = "proton (experimental layer), m_p/m_e"
 M_E_MEV = M_E_MEV
 MAGIC = [2, 8, 20, 28, 50, 82, 126]
@@ -201,7 +203,7 @@ def main() -> None:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2)
     print(f"\nwitness -> {out.name}  (allPassed={witness_raw['allPassed']})")
 
 

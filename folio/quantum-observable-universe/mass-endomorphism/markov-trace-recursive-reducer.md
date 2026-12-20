@@ -16,7 +16,7 @@ The algorithm is **parametric in $z$**: no step below
 evaluates the Markov parameter, so the statement holds for whatever value the
 Markov axiom is given. The [Jones–Markov trace](#thm:jones-markov-trace) is the case $z = q^{3}/(q^{2}+1)$.
 
-## The algorithm
+**The algorithm**
 
 **Input:** braid word $\beta = \sigma_{i_1}^{\varepsilon_1} \cdots \sigma_{i_m}^{\varepsilon_m}$ with $\varepsilon_j \in \{\pm 1\}$ and $1 \leq i_j \leq n - 1$.
 
@@ -47,7 +47,7 @@ def tr_M(perm, n):
 
 **Step 3 (combine).** Output $\mathrm{tr}_M(\beta) = \sum_w c_w \cdot \mathrm{tr}_M(T_w)$.
 
-## Remark on the axioms
+**Remark on the axioms**
 
 Besides stripping and cyclicity, the trace uses two properties that do not follow from them: **normalisation** $\mathrm{tr}_M(1) = 1$, and **stability under the trivial embedding** $H_n \subset H_{n+1}$, so that the value of a word does not depend on the ambient algebra.
 
@@ -67,7 +67,7 @@ the top letter yields $z^{\ell(\beta)}$ only when every generator of $\beta$
 occurs once; for repeated generators the recursion alternates peeling with the
 quadratic relation $\sigma_i^2 = h\sigma_i + 1$.
 
-## Empirical verification
+**Empirical verification**
 
 | atom | braid word | $H_n$ | $\mathrm{tr}_M(q_0)$ |
 |---|---|---|---|
@@ -91,7 +91,7 @@ that the reducer reaches by an independent route (Hecke-basis expansion, then
 recursive descent), whereas the two table entries above have no independent
 reference to be checked against.
 
-## References
+**References**
 
 - [Jones 1987] *Hecke algebra representations of braid groups and link polynomials*, Annals of Math. **126**, 335-388.
 - [Kassel 1995] *Quantum Groups*, Springer GTM 155, Ch. III §3.

@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-30T13:52:32.143295+00:00",
-  "commitSha": "837b5acb3b07d6cda32c950271818b04c01571c2",
+  "computedAt": "2026-12-16T02:08:42.105130+00:00",
+  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "assertions": [
     {
       "name": "cross_anchor_spread_matches_15th_power_propagation",
-      "computed": "1.5731608324264271195e-6",
-      "expected": "1.5731621704851471314e-6",
+      "computed": "1.5840425615636683525e-6",
+      "expected": "1.5840439181974230974e-6",
       "passed": true,
       "tolerance": "5e-12",
       "unit": "relative spread of A/ℏ_q^15 between the proton and muon anchors",
@@ -22,26 +22,27 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 4,
+  "durationMs": 6,
   "computation": "qbeta-chain4-kashiwara-step3-cross-anchor",
   "scriptFile": "qbeta_chain4_kashiwara_step3_cross_anchor.py",
-  "scriptHash": "bb59da5640d5",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "2d21511ac817",
+  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "9916510690677ea8"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -49,23 +50,23 @@
     ],
     "reproduce": "python3 -u computations/qbeta/qbeta_chain4_kashiwara_step3_cross_anchor.py"
   },
-  "description": "Step 3 of PR #1772 Chain 4 — cross-anchor validation of Step 2's NEAR-1PCT candidate cocharge_(1,1,1,1) = 6 at q_proton. The candidate is anchor-INDEPENDENT (combinatorial), but the target A / ℏ_q^15 differs between q_proton and q_muon by 1.573e-6 relative. Verdict: WIDE MISS — candidate refuted at cross-anchor.",
+  "description": "Step 3 of PR #1772 Chain 4 — cross-anchor validation of Step 2's NEAR-1PCT candidate cocharge_(1,1,1,1) = 6 at q_proton. The candidate is anchor-INDEPENDENT (combinatorial), but the target A / ℏ_q^15 differs between q_proton and q_muon by 1.584e-6 relative. Verdict: WIDE MISS — candidate refuted at cross-anchor.",
   "data": {
     "residue_A": "0.000000000000001804",
-    "q_proton": "1.10997858275138080759166909561",
-    "q_muon": "1.10997859555418057528159407961",
+    "q_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "q_muon": "1.109978595642739046681795129380001752700065561029011556974045769999095081429031077159",
     "hbar_q_proton": "0.09908171604425851",
-    "hbar_q_muon": "0.09908172643569889",
+    "hbar_q_muon": "0.0990817265075777",
     "target_proton": "2.071732777361374",
-    "target_muon": "2.071729518192513",
+    "target_muon": "2.071729495648478",
     "candidate_value": "6.0",
     "ratio_proton": "2.8961264047",
-    "ratio_muon": "2.89613096078",
+    "ratio_muon": "2.8961309923",
     "tier_proton": "MISS",
     "tier_muon": "MISS",
     "verdict": "WIDE MISS — candidate refuted at cross-anchor",
-    "cross_anchor_spread_direct": "1.5731608324264271195e-6",
-    "cross_anchor_spread_analytic": "1.5731621704851471314e-6",
+    "cross_anchor_spread_direct": "1.5840425615636683525e-6",
+    "cross_anchor_spread_analytic": "1.5840439181974230974e-6",
     "step2_noncanonical_hbar_target": "6.04960177379"
   },
   "caveats": [

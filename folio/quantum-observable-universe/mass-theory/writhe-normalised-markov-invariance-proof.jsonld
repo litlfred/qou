@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-writhe-normalised-markov-invariance",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:writhe-normalised-markov-invariance",
+  "kind": "proof",
+  "title": "Proof that the writhe-normalised Markov trace is unchanged by the Markov moves",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-writhe-normalised-markov-invariance",
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional"
+  ],
+  "cites": [
+    "references/markov1936",
+    "references/birman1974"
+  ],
+  "text": "writhe-normalised-markov-invariance-proof.md",
+  "provenance": "authored"
+}

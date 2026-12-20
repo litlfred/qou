@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:colour-relabel-singlet",
   lean: {
     ref: "qou:QOU.Braiding.ColourRelabel.swap01_eps_proportional_iff",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title: "Swapping two colours preserves the quantum singlet only at q squared equal to one",
   tags: ["colour", "quantum-group", "braid-group"],

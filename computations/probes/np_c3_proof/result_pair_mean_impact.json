@@ -1,0 +1,33 @@
+{
+  "q0_current": "1.109978582751380807591669",
+  "q0_pair_mean": "1.110242416238562502425235",
+  "shift": "0.0002638334872",
+  "at_q0_current": {
+    "m_mu/m_e": {
+      "value": "206.768326371",
+      "vs_comparison_%": "2.09755e-5"
+    },
+    "dnp_MeV": {
+      "value": "1.27608943584",
+      "vs_comparison_%": "-1.33319"
+    },
+    "Qbeta_MeV": {
+      "value": "0.765090485149",
+      "vs_comparison_%": "-2.20361"
+    }
+  },
+  "at_q0_pair_mean": {
+    "m_mu/m_e": {
+      "value": "205.877665932",
+      "vs_comparison_%": "-0.430732"
+    },
+    "dnp_MeV": {
+      "value": "1.27675957275",
+      "vs_comparison_%": "-1.28138"
+    },
+    "Qbeta_MeV": {
+      "value": "0.765760622061",
+      "vs_comparison_%": "-2.11795"
+    }
+  }
+}

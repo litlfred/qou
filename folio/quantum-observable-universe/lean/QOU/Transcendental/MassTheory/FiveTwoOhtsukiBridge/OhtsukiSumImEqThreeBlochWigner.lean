@@ -1,4 +1,4 @@
-import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.IsKummerAtOhtsukiArgs.ofUpperHalfPlane
+import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.IsKummerAtOhtsukiArgsOfUpperHalfPlane
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
@@ -9,6 +9,7 @@ import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 import QOU.Transcendental.MassTheory.BlochWignerSymmetry
 import QOU.Transcendental.MathlibExt.ExponentialGrowthRate
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial
+import QOU.Transcendental.BraidKnotOctonion.KummerRadial.Kummer
 import QOU.Core.FiveTwoFormalGaussian
 import QOU.MassTheory.FiveTwoOhtsukiAlgebra
 

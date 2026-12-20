@@ -8,7 +8,6 @@ import HeckeTemperleyLieb.BraidHeckeFactor
 import BraidKnotOctonion.JMProjectorContinuity
 import BraidKnotOctonion.TensorEmbedding
 import BraidKnotOctonion.JimboActionKernel
-import Mathlib.Analysis.Matrix
 import Mathlib.Analysis.NormedSpace.Connected
 import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
@@ -32,7 +31,6 @@ open QOU.SchurWeyl QOU.SchurWeyl.JMProjector
 open _root_.KZHolonomy QOU.Mass.BraidHeckeFactor QOU.MathlibExt.Braid
 open Complex Set
 section Assembly
-attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 
 theorem qOf_ne_one {t : ℝ} (ht : t ≠ 0) : qOf t ≠ 1 := by
   rw [qOf_eq]

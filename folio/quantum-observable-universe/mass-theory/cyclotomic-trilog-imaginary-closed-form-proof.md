@@ -76,7 +76,7 @@ $$
   \;=\; \frac{(n-1)(n-2)\,\pi^3}{3\,n^3}.
 $$
 
-### Verifications
+**Verifications**
 
 Substituting into the closed form:
 

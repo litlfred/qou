@@ -213,15 +213,14 @@ theorem partialFraction_unique [Infinite K] {ι : Type*} [DecidableEq ι] (s : F
     (p : ι → K) (hp : Set.InjOn p s) (c : ι → K)
     (h : ∀ t : K, (∀ j ∈ s, t ≠ p j) → ∑ j ∈ s, c j / (t - p j) = 0) :
     ∀ j ∈ s, c j = 0 := by
-  classical
   set g : K[X] := ∑ j ∈ s, C (c j) * ∏ k ∈ s.erase j, (X - C (p k)) with hg
   have hg0 : g = 0 := by
     apply Polynomial.eq_zero_of_infinite_isRoot
-    have hsub : ((s.image p : Finset K) : Set K)ᶜ ⊆ {t | g.IsRoot t} := by
+    have hsub : (p '' (s : Set ι))ᶜ ⊆ {t | g.IsRoot t} := by
       intro t ht
       have ht' : ∀ j ∈ s, t ≠ p j := by
         intro j hj e
-        exact ht (Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨j, hj, e.symm⟩))
+        exact ht ⟨j, hj, e.symm⟩
       simp only [Set.mem_setOf_eq, IsRoot.def, hg, eval_finset_sum, eval_mul, eval_C,
         eval_prod, eval_sub, eval_X]
       have hne : ∀ j ∈ s, t - p j ≠ 0 := fun j hj => sub_ne_zero.mpr (ht' j hj)
@@ -231,7 +230,7 @@ theorem partialFraction_unique [Infinite K] {ι : Type*} [DecidableEq ι] (s : F
       rw [show ∏ k ∈ s, (t - p k) = (t - p j) * ∏ k ∈ s.erase j, (t - p k) from
         (Finset.mul_prod_erase s (fun k => t - p k) hj).symm]
       field_simp [hne j hj]
-    exact ((s.image p).finite_toSet.infinite_compl).mono hsub
+    exact ((s.finite_toSet.image p).infinite_compl).mono hsub
   intro j hj
   have hev := congrArg (Polynomial.eval (p j)) hg0
   simp only [hg, eval_finset_sum, eval_mul, eval_C, eval_prod, eval_sub, eval_X,
@@ -305,7 +304,6 @@ all `m ≠ j`. -/
 theorem arnoldCoeff_injective [Infinite K] {M N : Fin n → Fin n → A}
     (h : ∀ z : Fin n → K, Function.Injective z → ∀ m, arnoldCoeff M z m = arnoldCoeff N z m) :
     ∀ m j, m ≠ j → M m j = N m j := by
-  classical
   intro m j hmj
   -- a base configuration with distinct coordinates
   let z0 : Fin n → K := fun i => Infinite.natEmbedding K (i : ℕ)
@@ -359,7 +357,6 @@ theorem arnoldForm_congr_offDiag {M N : Fin n → Fin n → A} (h : ∀ i j, i �
 /-- Coefficients of `dz_m` are read off the form by `u = e_m`. -/
 theorem arnoldForm_single (M : Fin n → Fin n → A) (z : Fin n → K) (m : Fin n) :
     arnoldForm M z (Pi.single m 1) = arnoldCoeff M z m := by
-  classical
   unfold arnoldForm
   rw [Finset.sum_eq_single m]
   · simp

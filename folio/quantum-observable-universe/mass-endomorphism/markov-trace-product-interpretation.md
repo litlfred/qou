@@ -8,7 +8,7 @@ For a generator-monotone braid, the product formula represents the exact factori
 
 The degree bound $\deg P_\beta \leq n^2 - 1$ follows from the conformal weight. The total conformal weight of the product is bounded by $\sum_i (2k_i + 1) \leq (n-1)(n+1) = n^2 - 1$.
 
-## The factorization chain
+**The factorization chain**
 
 $$
   \mathbb{Z}[B_n] \to H_n(R, q) \to \prod_{i} (a_i \sigma_i + b_i) \to \prod_{i} \hat{V}_i(q) = P_\beta(q)

@@ -50,8 +50,8 @@ import Mathlib.Tactic
 namespace QOU.BraidKnot.Keystone
 
 /-- **Shared-factor cancellation (pure function identity).** A ratio `(h·a)/(h·b)` equals `a/b`
-wherever the shared factor `h` is nonzero — the anchor cancels. Stated over any field, pointwise. -/
-theorem ratio_shared_factor_eq {𝕜 : Type*} [Field 𝕜]
+wherever the shared factor `h` is nonzero — the anchor cancels. Stated over any `CommGroupWithZero`, pointwise. -/
+theorem ratio_shared_factor_eq {𝕜 : Type*} [CommGroupWithZero 𝕜]
     (h a b : 𝕜 → 𝕜) (hh : ∀ x, h x ≠ 0) :
     (fun x => (h x * a x) / (h x * b x)) = (fun x => a x / b x) := by
   funext x
