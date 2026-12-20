@@ -1,0 +1,107 @@
+{
+ "H2": {
+  "smiles": "[H][H]",
+  "inchi": "InChI=1S/H2/h1H",
+  "inchikey": "UFHFLCQGNIYNRP-UHFFFAOYSA-N",
+  "atoms": 2,
+  "nucleon_strands": 6,
+  "bond_orders": [
+   1
+  ],
+  "charges": []
+ },
+ "HD": {
+  "smiles": "[H][2H]",
+  "inchi": "InChI=1S/H2/h1H/i1+1",
+  "inchikey": "UFHFLCQGNIYNRP-OUBTZVSYSA-N",
+  "atoms": 2,
+  "nucleon_strands": 9,
+  "bond_orders": [
+   1
+  ],
+  "charges": []
+ },
+ "D2": {
+  "smiles": "[2H][2H]",
+  "inchi": "InChI=1S/H2/h1H/i1+1D",
+  "inchikey": "UFHFLCQGNIYNRP-VVKOMZTBSA-N",
+  "atoms": 2,
+  "nucleon_strands": 12,
+  "bond_orders": [
+   1
+  ],
+  "charges": []
+ },
+ "H2O": {
+  "smiles": "O",
+  "inchi": "InChI=1S/H2O/h1H2",
+  "inchikey": "XLYOFNOQVPJJNP-UHFFFAOYSA-N",
+  "atoms": 3,
+  "nucleon_strands": 54,
+  "bond_orders": [
+   1,
+   1
+  ],
+  "charges": []
+ },
+ "HDO": {
+  "smiles": "[2H]O",
+  "inchi": "InChI=1S/H2O/h1H2/i/hD",
+  "inchikey": "XLYOFNOQVPJJNP-DYCDLGHISA-N",
+  "atoms": 3,
+  "nucleon_strands": 57,
+  "bond_orders": [
+   1,
+   1
+  ],
+  "charges": []
+ },
+ "D2O": {
+  "smiles": "[2H]O[2H]",
+  "inchi": "InChI=1S/H2O/h1H2/i/hD2",
+  "inchikey": "XLYOFNOQVPJJNP-ZSJDYOACSA-N",
+  "atoms": 3,
+  "nucleon_strands": 60,
+  "bond_orders": [
+   1,
+   1
+  ],
+  "charges": []
+ },
+ "N2": {
+  "smiles": "N#N",
+  "inchi": "InChI=1S/N2/c1-2",
+  "inchikey": "IJGRMHOSHXDMSA-UHFFFAOYSA-N",
+  "atoms": 2,
+  "nucleon_strands": 84,
+  "bond_orders": [
+   3
+  ],
+  "charges": []
+ },
+ "CO": {
+  "smiles": "[C-]#[O+]",
+  "inchi": "InChI=1S/CO/c1-2",
+  "inchikey": "UGFAIRIUMAVXCW-UHFFFAOYSA-N",
+  "atoms": 2,
+  "nucleon_strands": 84,
+  "bond_orders": [
+   3
+  ],
+  "charges": [
+   -1,
+   1
+  ]
+ },
+ "HCl": {
+  "smiles": "Cl",
+  "inchi": "InChI=1S/ClH/h1H",
+  "inchikey": "VEXZGXHMUGYJMC-UHFFFAOYSA-N",
+  "atoms": 2,
+  "nucleon_strands": 108,
+  "bond_orders": [
+   1
+  ],
+  "charges": []
+ }
+}

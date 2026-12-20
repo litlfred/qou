@@ -26,6 +26,7 @@ export default conjecture({
     "genus-3",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-18", body: "Recorded negative (owner card 2026-12-18 15:49:59Z, cmsg_01CLiYvjTLE97k3bqmy2GDQMFkdFeDykJdmCo2PLX7YhGb, option \"Promote, record t28 negative\"). Under the sewing rule, one rule for all carriers (conj:wz-carrier-fibre-surface-mass: CarrierMassOnFibreSurface with the raw Euler weight D^{-χ(F_k)} = D^{2k-2}, StepFromHeckeTrace, MassLinear), H/W = (P₄/P₂)·D⁴ and H/Z = (P₄/P₃)·D². With QOU's M_W (proton-pinned q₀) this gives m_H = 106.12 GeV, −15 % from 125.20 GeV. So the anchor dressings D^{+1} (W) and D^{−1} (Z) in the mass paragraph of this block are inconsistent with CarrierMassOnFibreSurface: both cannot hold. Lean QOU/StandardModel/CarrierFibreSurfaceMassRatio.lean: `hw_mass_ratio`, `hz_mass_ratio`, `anchors_ne_fibre_rule` (CommRing, no sorry). The scorecard Higgs row rests on m_H = [3]_{q₀}v/6 (Plancherel) and uses neither, so it is unchanged; no other Higgs block is changed." },
     { kind: "status", date: "2026-12-15", body: "The plain knot facts are proved in prop:torus-link-t2n-genus: T(2,8) is a two-component link with Conway polynomial z⁷ + 6z⁵ + 10z³ + 4z and Seifert genus 3 (χ = 2 − 8, μ = 2), and T(2,2k) has genus k − 1, the Genus column of the table. The Divisors-spanned column, the spin-0 reading and the mass formula stay conjectural; the block is not relabelled. Braid-pullback series, brief I (owner \"work newly tractable\", 2026-12-15)." },
     {
       kind: "caveat",

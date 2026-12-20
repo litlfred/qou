@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.NZVolumeInteriorMax.RaPosOfDichotomy
 import QOU.Transcendental.MassTheory.NZVolumeCritical
+import QOU.Transcendental.MassTheory.NZVolumeCritical.ExistsNzSolutionOfInteriorMax
 import QOU.MassTheory.RaLAngleStructure
 import QOU.MassTheory.TetraplecticNahmQuadraticClassification
 
@@ -31,7 +32,7 @@ noncomputable section
 `RaLAngleStructure.ra_angleStructure` by `π / N`. -/
 theorem ra_exists_pos_glue {a : ℕ} (h3 : 3 ≤ a) :
     ∃ α_in β_in : Fin (a + 1) → ℝ,
-      Pos α_in β_in ∧ Glue (raA a) (raB a) α_in β_in := by
+      Pos α_in β_in ∧ Glue (raAE a) (raBE a) α_in β_in := by
   obtain ⟨N, αZ, βZ, hposZ, hglueZ⟩ := ra_angleStructure h3
   have hNpos : (0 : ℝ) < (N : ℝ) := by
     obtain ⟨h0, h1, h2⟩ := hposZ ⟨0, by omega⟩
@@ -52,6 +53,7 @@ theorem ra_exists_pos_glue {a : ℕ} (h3 : 3 ≤ a) :
   · have hzk : ((∑ j, (raA a k j * αZ j - raB a k j * βZ j) : ℤ) : ℝ) = 0 := by
       simp [hglueZ k]
     push_cast at hzk
+    simp only [ent_raAE, ent_raBE]
     calc ∑ j, ((raA a k j : ℝ) * (c * (αZ j : ℝ)) - (raB a k j : ℝ) * (c * (βZ j : ℝ)))
         = c * ∑ j, ((raA a k j : ℝ) * (αZ j : ℝ) - (raB a k j : ℝ) * (βZ j : ℝ)) := by
             rw [Finset.mul_sum]
