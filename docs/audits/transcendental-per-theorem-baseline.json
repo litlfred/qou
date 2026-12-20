@@ -572,7 +572,7 @@
   "QOU/Transcendental/QCalculus/ComplexDilogarithmInversion.lean": 19,
   "QOU/Transcendental/QCalculus/ComplexDilogarithmLanden.lean": 4,
   "QOU/Transcendental/QCalculus/ComplexDilogarithmSlit.lean": 4,
-  "QOU/Transcendental/QCalculus/ComplexDilogarithmUnique.lean": 7,
+  "QOU/Transcendental/QCalculus/ComplexDilogarithmUnique.lean": 5,
   "QOU/Transcendental/QCalculus/ComplexRogersDilog.lean": 1,
   "QOU/Transcendental/QCalculus/FaddeevPhiBRealIntegral.lean": 19,
   "QOU/Transcendental/QCalculus/FiveTwoComplexPentagon.lean": 2,

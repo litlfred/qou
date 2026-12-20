@@ -51,6 +51,9 @@ that closing it does not move the sum rule; Route 5 is a restatement, and even
 the whole chain leaves an unevaluated real integral.
 
 Archimedean step: T1 `eqOn_cLiTwoExt_of_eqOn_ball` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
+
+Archimedean step: T3 `eqOn_cLiTwoExt_of_eqOn_ball`. The remaining 2 statement(s) of this file are one per module in the `ComplexDilogarithmUnique/` chain; import `QOU.Transcendental.QCalculus.ComplexDilogarithmUnique.EqOnOfAnalyticOnNhdOfEventuallyEq` for all of them.
+
 -/
 
 namespace QOU.MathlibExt
@@ -131,26 +134,5 @@ theorem eqOn_cLiTwoExt_of_eqOn_ball {g : ℂ → ℂ}
     rw [hagree z hz', cLiTwoExt_eq_cLiTwo hz']
   exact (hev.filter_mono nhdsWithin_le_nhds).frequently
 
-/-- **Non-vacuity.** `eqOn_cLiTwoExt_of_eqOn_ball` is universally quantified over
-`g`, and a uniqueness theorem whose hypotheses nothing satisfies proves nothing.
-They are satisfiable: `cLiTwoExt` itself meets them.
-
-The check with real bite is numerical and lives in Route 23 G1: mpmath's
-`polylog(2, ·)` is an **independently implemented** analytic continuation
-(functional equations and series acceleration, nothing to do with this integral),
-so uniqueness predicts it must agree with `cLiTwoExt` everywhere off the cut. It
-does — to 30 dps at `‖y‖ = 40`, far outside the disc where the series diverges. -/
-theorem eqOn_cLiTwoExt_hypotheses_satisfiable :
-    AnalyticOnNhd ℂ cLiTwoExt notCut ∧ ∀ z : ℂ, ‖z‖ < 1 → cLiTwoExt z = cLiTwo z :=
-  ⟨analyticOnNhd_cLiTwoExt, fun _ hz => cLiTwoExt_eq_cLiTwo hz⟩
-
-/-- The same statement phrased against `cLiTwoExt` itself: two analytic functions
-on `ℂ ∖ [1,∞)` agreeing near `0` agree everywhere on it. -/
-theorem eqOn_of_analyticOnNhd_of_eventuallyEq {f g : ℂ → ℂ}
-    (hf : AnalyticOnNhd ℂ f notCut) (hg : AnalyticOnNhd ℂ g notCut)
-    (h : ∀ᶠ z in nhds (0 : ℂ), f z = g z) :
-    Set.EqOn f g notCut :=
-  hf.eqOn_of_preconnected_of_frequently_eq hg isPreconnected_notCut zero_mem_notCut
-    (h.filter_mono nhdsWithin_le_nhds).frequently
 
 end QOU.MathlibExt
