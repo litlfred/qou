@@ -1867,6 +1867,9 @@
   "QOU/Gravity/EinsteinBianchiHalf.lean": {
    "stage": 3
   },
+  "QOU/Gravity/GravitonInvolutionModel.lean": {
+   "stage": 3
+  },
   "QOU/Gravity/PalatiniFrameVariation.lean": {
    "stage": 3
   },
