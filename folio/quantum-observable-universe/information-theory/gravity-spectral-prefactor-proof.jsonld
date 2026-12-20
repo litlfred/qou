@@ -16,7 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-gravity-spectral-prefactor"
   ],
-  "proofSketch": true,
   "text": "gravity-spectral-prefactor-proof.md",
   "provenance": "authored"
 }
