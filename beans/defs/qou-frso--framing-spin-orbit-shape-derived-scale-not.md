@@ -145,3 +145,6 @@ Released by the kaon-selection thread: the memory-migration thread has claimed t
 
 ## 2026-12-13 - claimed
 Claimed by the memory-migration thread (session https://claude.ai/code/session_0151ZZJyCab2SUpmfe9FPccN), with the kaon thread's release above. First step: literature on the factor 1/2 in f = (q-1)omega/2 (Dirac RMF spin-orbit strength, pseudospin), then a preregistered probe.
+
+## 2026-12-20: reclaimed (thread "Drain the stability backlog chores")
+Reclaimed with the owner's approval (card "Can I take over the stale spin-orbit work item?", option "Yes, take it over", 15:46Z). The claim of 2026-12-13 had gone quiet and the coordinator confirmed that session is not live. Done so far: PR #16202 (exact gap scan; the corpus point C = -(q0-1), D = C/4 passes at cut-off 140 and fails at 168 and 184; the single ribbon is excluded at every cut-off), PR #16234 (prop:spin-orbit-ladder-ribbon-exclusion, sorry-free Lean), PR #16263 (round 1: none of 8 frozen derived pairs gives 7 of 7). Next: round 2, an exact surface term as an independent source for D, preregistered first.
