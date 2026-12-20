@@ -69,7 +69,8 @@ def check(label, ok, detail=""):
         failures.append(label)
 
 
-M_E = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E
 # AME/CODATA experimental binding energies, MeV
 # Read from the registry (reference-literal ratchet): the literals 2.224566 /
 # 7.718058 / 28.295673 truncated or diverged from AME2020 at 1e-7..2e-6.
