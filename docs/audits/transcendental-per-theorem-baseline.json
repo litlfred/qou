@@ -254,6 +254,7 @@
   "QOU/Transcendental/Information/SingleKnotPressure.lean": 2,
   "QOU/Transcendental/InformationTheory/QCollatz.lean": 14,
   "QOU/Transcendental/Knot/FenchelPolygon.lean": 16,
+  "QOU/Transcendental/Knot/MilnorCrofton.lean": 37,
   "QOU/Transcendental/LiftingDescent/MultiplicativeIntegralCurvature.lean": 5,
   "QOU/Transcendental/LiftingDescent/tm_dilogarithm_evaluation.lean": 1,
   "QOU/Transcendental/MassTheory/AlphaEmTwoLoopBlochSchwinger.lean": 4,
