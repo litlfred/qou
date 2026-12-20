@@ -614,7 +614,7 @@
   "QOU/Transcendental/QCalculus/ComplexDilogarithmSlit.lean": 4,
   "QOU/Transcendental/QCalculus/ComplexDilogarithmUnique.lean": 7,
   "QOU/Transcendental/QCalculus/ComplexRogersDilog.lean": 6,
-  "QOU/Transcendental/QCalculus/FaddeevPhiBRealIntegral.lean": 26,
+  "QOU/Transcendental/QCalculus/FaddeevPhiBRealIntegral.lean": 19,
   "QOU/Transcendental/QCalculus/FiveTwoComplexPentagon.lean": 2,
   "QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEight.lean": 8,
   "QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometric.lean": 1,
