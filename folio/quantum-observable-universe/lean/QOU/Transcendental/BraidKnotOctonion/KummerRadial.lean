@@ -40,6 +40,7 @@
 import QOU.Transcendental.BraidKnotOctonion.KummerDilogHalf
 import QOU.Transcendental.BraidKnotOctonion.KummerDilogHalf.KummerUnitCircle
 import QOU.Transcendental.BraidKnotOctonion.IdealTetLawOfSines
+import QOU.Transcendental.BraidKnotOctonion.IdealTetLawOfSines.LogSinSubLogSin
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavity
 
 /-! Archimedean step: T3 `ray_norm`. The remaining 13 statement(s) of this file are one per module in the `KummerRadial/` chain; import `QOU.Transcendental.BraidKnotOctonion.KummerRadial.Kummer` for all of them. -/
