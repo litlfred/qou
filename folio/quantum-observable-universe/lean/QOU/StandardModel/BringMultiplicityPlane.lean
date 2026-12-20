@@ -126,4 +126,81 @@ theorem isometry_images_not_orientation_odd {F : Type*} [CommRing F] [LinearOrde
     rw [ha, hb] at hab
     norm_num at hab
 
+/-! ## The vacuum relation and the axioms (bridge 1, `qou-cfkj`)
+
+`E_s = (0, 1; -s, 0)` is the coefficient matrix of the rank-two vacuum algebra (axiom 3(b) fixes
+the rank). A map `X` pulls the relation back to `Xᵀ E_s X`. -/
+
+/-- The coefficient matrix `E_s` of the vacuum relation. -/
+def vacForm (s : R) : PlaneEndo R := ⟨0, 1, -s, 0⟩
+
+/-- Transpose. -/
+def transpose (X : PlaneEndo R) : PlaneEndo R := ⟨X.e11, X.e21, X.e12, X.e22⟩
+
+/-- Scalar multiple. -/
+def smul (μ : R) (X : PlaneEndo R) : PlaneEndo R := ⟨μ * X.e11, μ * X.e12, μ * X.e21, μ * X.e22⟩
+
+/-- **Gauge automorphisms are diagonal.** A monoidal gauge automorphism fixes the unit and is
+natural, so it fixes the coform: `gᵀ E_s g = E_s`. When `s² ≠ 1` (two-strand chirality, axiom 5)
+over a domain, `g` is diagonal with `g₁₁ g₂₂ = 1`: a torus element. In particular no gauge
+automorphism carries the vacuum algebra onto its orientation reversal. -/
+theorem gauge_fixing_vacForm_diagonal {F : Type*} [CommRing F] [IsDomain F] (s : F)
+    (hs : s * s ≠ 1) (g : PlaneEndo F)
+    (h : comp (transpose g) (comp (vacForm s) g) = vacForm s) :
+    g.e12 = 0 ∧ g.e21 = 0 ∧ g.e11 * g.e22 = 1 := by
+  obtain ⟨a, b, c, d⟩ := g
+  have h1 := congrArg PlaneEndo.e11 h
+  have h2 := congrArg PlaneEndo.e12 h
+  have h3 := congrArg PlaneEndo.e21 h
+  have h4 := congrArg PlaneEndo.e22 h
+  simp only [comp, transpose, vacForm] at h1 h2 h3 h4
+  have hs1 : (1 - s) ≠ 0 := by
+    intro h0
+    apply hs
+    have : s = 1 := by linear_combination -h0
+    rw [this]; ring
+  have hs2 : (1 - s * s) ≠ 0 := fun h0 => hs (by linear_combination -h0)
+  have hbc : b * c * (1 - s * s) = 0 := by linear_combination h3 + s * h2
+  have hbc0 : b * c = 0 := (mul_eq_zero.mp hbc).resolve_right hs2
+  have had : a * d = 1 := by linear_combination h2 + s * hbc0
+  have hac : a * c * (1 - s) = 0 := by linear_combination h1
+  have hbd : b * d * (1 - s) = 0 := by linear_combination h4
+  have hac0 : a * c = 0 := (mul_eq_zero.mp hac).resolve_right hs1
+  have hbd0 : b * d = 0 := (mul_eq_zero.mp hbd).resolve_right hs1
+  have ha : a ≠ 0 := fun h0 => by rw [h0] at had; simp at had
+  have hd : d ≠ 0 := fun h0 => by rw [h0] at had; simp at had
+  refine ⟨(mul_eq_zero.mp hbd0).resolve_right hd, (mul_eq_zero.mp hac0).resolve_left ha, had⟩
+
+/-- **The premise forces `X = r J`.** If `X` commutes with `J` and carries the vacuum algebra onto
+its orientation reversal, `Xᵀ E_s X = μ E_sᵀ`, then, when `s² ≠ 1` over a domain, `X = r J`.
+At `s = 1` (jet order zero) the second condition holds for every `X` commuting with `J`, so the
+selection is a first-jet statement. -/
+theorem holomorphic_orientation_reversing_eq_multJ {F : Type*} [CommRing F] [IsDomain F]
+    (s μ : F) (hs : s * s ≠ 1) (X : PlaneEndo F)
+    (hJ : comp X hodgeJ = comp hodgeJ X)
+    (h : comp (transpose X) (comp (vacForm s) X) = smul μ (transpose (vacForm s))) :
+    X = multJ X.e21 := by
+  have hX := hodgeJ_centraliser X hJ
+  obtain ⟨a, b, c, d⟩ := X
+  simp only [PlaneEndo.mk.injEq] at hX
+  obtain ⟨-, hb, -, hd⟩ := hX
+  rw [hb, hd] at h ⊢
+  have h2 := congrArg PlaneEndo.e12 h
+  have h3 := congrArg PlaneEndo.e21 h
+  simp only [comp, transpose, vacForm, smul] at h2 h3
+  have hs2 : (1 - s * s) ≠ 0 := fun h0 => hs (by linear_combination -h0)
+  have haa : a * a * (1 - s * s) = 0 := by linear_combination h2 + s * h3
+  have ha : a = 0 := by
+    have := (mul_eq_zero.mp haa).resolve_right hs2
+    exact mul_self_eq_zero.mp this
+  rw [ha]
+  rfl
+
+/-- **At jet order zero the orientation condition is vacuous on holomorphic maps.** At `s = 1`,
+every `X = a + c J` satisfies `Xᵀ E_1 X = μ E_1ᵀ` with `μ = -(a² + c²)`. -/
+theorem jet_zero_orientation_vacuous (a c : R) :
+    comp (transpose ⟨a, -c, c, a⟩) (comp (vacForm 1) ⟨a, -c, c, a⟩) =
+      smul (-(a * a + c * c)) (transpose (vacForm 1)) := by
+  ext <;> simp only [comp, transpose, vacForm, smul] <;> ring
+
 end QOU.StandardModel.BringMultiplicityPlane
