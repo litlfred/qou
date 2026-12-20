@@ -4331,6 +4331,13 @@ import QOU.Transcendental.MathlibExt.BorelWatsonShift
 import QOU.Transcendental.MathlibExt.BorelWatsonUniqueness
 import QOU.Transcendental.MathlibExt.C1GevreyLinearCoeff
 import QOU.Transcendental.MathlibExt.CechChernClassReal
+import QOU.Transcendental.MathlibExt.CechChernClassReal.ContinuousKappa
+import QOU.Transcendental.MathlibExt.CechChernClassReal.LocalRootLift
+import QOU.Transcendental.MathlibExt.CechChernClassReal.KummerObstruction
+import QOU.Transcendental.MathlibExt.CechChernClassReal.KummerPiApply
+import QOU.Transcendental.MathlibExt.CechChernClassReal.ExistsNthRootOfDvd
+import QOU.Transcendental.MathlibExt.CechChernClassReal.KappaKappaSection
+import QOU.Transcendental.MathlibExt.CechChernClassReal.ExistsNthRootIff
 import QOU.Transcendental.MathlibExt.CechChernGoodCoverLift
 import QOU.Transcendental.MathlibExt.CechChernGoodCoverLift.CechGerbeH2IntEquivCechH2EqZeroIff
 import QOU.Transcendental.MathlibExt.CechChernGoodCoverLift.CechGerbeH2IntEquivCechH2One
