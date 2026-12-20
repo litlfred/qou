@@ -64,3 +64,18 @@ exactly and tests each open interval and each breakpoint.
 
 P6. No t > 0 satisfies the gap criterion on the ribbon line (exact form of the audit's
     numeric "at most 5 of 7 at any strength").
+
+## Addendum 2 (written 2026-12-20, before the ray scans run)
+
+The corpus has one parameter-free candidate in the numeric window
+(`docs/audits/2026-12-06-spin-orbit-ratio-window.md`): C = -(q0 - 1), D = -(q0 - 1)/4, centroid
+convention, i.e. Nilsson mu = 1/2, the ray C = 4D. The numeric scan gave 6 of 7 there (126
+missed, 164 a false positive). The same exact breakpoint scan is run along rays C = r D in
+the centroid convention for r in {2, 4} and along the MHO literature ray r = 35/6
+(C/D = 0.14/0.024, comparison only).
+
+P7. On the ray C = 4D (centroid) the gap criterion holds on a non-empty set of t, and the
+    corpus point t = (q0 - 1)/4 is NOT in it (agreeing with the numeric 6 of 7).
+P8. The ray C = 2D (centroid) admits no t (as in the plain convention, P6).
+P9. The MHO ray r = 35/6 admits t, and the MHO point t = 0.024 is in that set.
+q0 enters only as the comparison t = (q0 - 1)/4, evaluated from the repo's exact q0 string.
