@@ -182,7 +182,7 @@ conjecture. The QOU relevance is concentrated at $4_1$ because it is
 the first hyperbolic closure, so any appearance of a hyperbolic volume
 in the paper's formulas is backed, at $4_1$, by a proved equality
 rather than a conjectural limit. The aether parameter $q_0$ is pinned
-by the proton anchor (CAL-2); the earlier muon anchor
+by the proton anchor ($\mathrm{Cal}_q$); the earlier muon anchor
 $\mathfrak{m}_\mu = \mathfrak{m}_e \cdot \mathrm{Vol}(4_1)/\hbar_q^2$
 is superseded and is not used here.
 
@@ -243,7 +243,7 @@ $(\log \omega)/\omega$, which in the Berarducci--Mantova hierarchy
 \cite{berarducci-mantova2018} sits **strictly between grade $-1$ and
 grade $0$**: it exceeds $c/\omega$ for every real $c$, and is exceeded by
 $\omega^{-1+\varepsilon}$ for every real $\varepsilon > 0$. Two statements
-follow, and both are load-bearing:
+follow, and both are needed:
 
 1. $\mathrm{ord}_\omega(\delta) = -1$ in the **coarse** grading. The
    remainder is a first-order infinitesimal, so $\mathrm{st}(\delta) = 0$

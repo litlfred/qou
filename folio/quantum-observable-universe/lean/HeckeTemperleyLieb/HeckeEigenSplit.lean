@@ -52,11 +52,10 @@ theorem eigen_quadratic (A : Matrix n n K) (h : K) (hA : A * A = h • A + 1)
   · exact absurd h4 hv0
 
 /-- **Determinant and trace from the two eigenvalues.** -/
-theorem det_trace_split (A : Matrix n n K) (q : K) (hq : q ≠ 0) (hsep : q ≠ -q⁻¹)
+theorem det_trace_split [DecidableEq K] (A : Matrix n n K) (q : K) (hq : q ≠ 0) (hsep : q ≠ -q⁻¹)
     (hA : A * A = (q - q⁻¹) • A + 1) (hs : A.charpoly.Splits (RingHom.id K)) :
     ∃ dp dm : ℕ, dp + dm = Fintype.card n ∧ A.det = q ^ dp * (-q⁻¹) ^ dm ∧
       A.trace = dp * q - dm * q⁻¹ := by
-  classical
   set R := A.charpoly.roots with hR
   have hmem : ∀ r ∈ R, r = q ∨ r = -q⁻¹ := by
     intro r hr

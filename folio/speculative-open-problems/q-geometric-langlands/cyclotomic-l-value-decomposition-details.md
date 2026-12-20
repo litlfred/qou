@@ -28,7 +28,7 @@ odd $n$. One real dimension, matching Theorem G.
 
 The graded-Mikusiński framework's depth-$n$ cyclotomic content
 **IS** the Dirichlet $L$-value content at integer $n$, up to
-$\mathbb{Q}(\zeta_K)$-linear combinations.  Three consequences follow:
+$F_{K,n}$-linear combinations, $F_{K,n} = \mathbb{Q}(\zeta_{K(K-1)}, \varepsilon_n)$ as in the proposition.  Three consequences follow:
 
 1. **Classical L-value identities follow from Theorem A**:
    $\beta(3) = \pi^3/32$, $\beta(5) = 5\pi^5/1536$,
@@ -55,5 +55,5 @@ dim 1 = $\mathrm{Cl}_2(2\pi/3)$ (Gieseking).
 
 **Cross-references**
 
-- Theorem A: [General Jonquière Tate-rationality](quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality)
-- Theorem G: [Cyclotomic dimension synthesis at every depth: $(K - 3)/2$ for $n$ odd, $(K - 1)/2$ for $n$ even](quantum-observable-universe:conj:cyclotomic-dimension-synthesis-all-depths)
+- Theorem A: [General Jonquière Tate-rationality](#quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality)
+- Theorem G: [Cyclotomic dimension synthesis at every depth: $(K - 3)/2$ for $n$ odd, $(K - 1)/2$ for $n$ even](#quantum-observable-universe:conj:cyclotomic-dimension-synthesis-all-depths)

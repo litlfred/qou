@@ -27,7 +27,7 @@ The framework's existing bar-symmetric / bar-anti-symmetric decomposition is bui
 
 The interpretation of the two new channels remains open. This proposition only records the structural existence of the decomposition; it does not claim either new channel corresponds to physical structure.
 
-**Non-claims of this proposition (CAL-4 caveat)**
+**Non-claims of this proposition (no fourth calibration)**
 
 - It does not claim $\mathrm{Im}(q_0) \neq 0$.
 - It does not claim the two new channels carry physical content.

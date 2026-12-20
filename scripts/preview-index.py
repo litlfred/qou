@@ -65,6 +65,19 @@ def pulls(repo: str, state: str, pages: int) -> list[dict]:
     return got
 
 
+def pr_of_commit(repo: str, sha: str, slug: str) -> tuple[dict | None, dict | None]:
+    """(open PR, closed PR) whose head branch has this slug and holds `sha`."""
+    try:
+        found = gh(f"repos/{repo}/commits/{sha}/pulls")
+    except (RuntimeError, json.JSONDecodeError):
+        return None, None
+    for p in found:
+        if slug_of(p["head"]["ref"]) != slug:
+            continue
+        return (p, None) if p.get("state") == "open" else (None, p)
+    return None, None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True)
@@ -75,12 +88,8 @@ def main() -> int:
     try:
         listing = gh(f"repos/{a.repo}/contents/branches?ref=gh-pages")
     except RuntimeError as e:
-        # No branches/ at all is a determined answer: no preview is live
-        # (2026-12-15: it was deleted when gh-pages passed Pages' 1 GB limit).
-        if "Not Found" not in str(e) and "404" not in str(e):
-            print(f"preview-index: cannot list branches/ on gh-pages: {e}", file=sys.stderr)
-            return 1
-        listing = []
+        print(f"preview-index: cannot list branches/ on gh-pages: {e}", file=sys.stderr)
+        return 1
     slugs = sorted(e["name"] for e in listing if e.get("type") == "dir" and SLUG_OK.match(e["name"]))
 
     open_by_slug = {slug_of(p["head"]["ref"]): p for p in pulls(a.repo, "open", 5)
@@ -99,8 +108,16 @@ def main() -> int:
         except (RuntimeError, json.JSONDecodeError):
             rec = {}
         pr = open_by_slug.get(slug)
-        if pr is None and slug in closed_by_slug:
-            c = closed_by_slug[slug]
+        closed = closed_by_slug.get(slug)
+        if pr is None and closed is None and rec.get("commit"):
+            # The closed listing covers only the most recently updated PRs, and
+            # this repo closes hundreds a day, so a preview can outlive its PR's
+            # place in it (claude-dictionary-open-braids-2026-12-14 stayed live,
+            # with no branch, after #14287 merged). The build record's commit
+            # names the PR exactly.
+            pr, closed = pr_of_commit(a.repo, rec["commit"], slug)
+        if pr is None and closed is not None:
+            c = closed
             retired.append(slug)
             d = a.out / "branches" / "_retired"
             d.mkdir(parents=True, exist_ok=True)

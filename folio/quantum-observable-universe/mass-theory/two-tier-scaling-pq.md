@@ -41,7 +41,7 @@ a derivation. Three natural anchors appear in the literature:
 
 | Anchor | Value | Setting |
 |--------|-------|---------|
-| Leptonic mass | $m_e \approx 0.511\;\mathrm{MeV}$ | adopted by QOU as **CAL-1** ([calibration inputs](#rem:calibration-inputs)) |
+| Leptonic mass | $m_e \approx 0.511\;\mathrm{MeV}$ | adopted by QOU as **$\mathrm{Cal}_e$** ([calibration inputs](#rem:calibration-inputs)) |
 | Higgs VEV | $v \approx 246\;\mathrm{GeV}$ | electroweak-localised models |
 | Planck mass | $M_{\mathrm{Pl}} \approx 1.22 \times 10^{19}\;\mathrm{GeV}$ | spacetime-fabric models |
 

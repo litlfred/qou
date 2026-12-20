@@ -1,0 +1,19 @@
+form D1
+  u0=0.05 rho=1.0004167 alpha(u->0)=88.3462deg alpha(psi=0)=180.0deg max=180.0deg@u=0.05 min=88.3462deg@u=6.25e-5 neg_den=235/800 interior_extrema(800)=0 (400)=0 k*(max)=0.4792
+  u0=0.5 rho=1.0421906 alpha(u->0)=73.6414deg alpha(psi=0)=180.0deg max=180.0deg@u=0.5 min=73.6414deg@u=0.000625 neg_den=232/800 interior_extrema(800)=0 (400)=0 k*(max)=4.792
+  u0=1.0 rho=1.1752012 alpha(u->0)=58.3117deg alpha(psi=0)=180.0deg max=180.0deg@u=1.0 min=58.3117deg@u=0.00125 neg_den=226/800 interior_extrema(800)=0 (400)=0 k*(max)=9.584
+  u0=1.5 rho=1.4195196 alpha(u->0)=44.7863deg alpha(psi=0)=180.0deg max=180.0deg@u=1.5 min=44.7863deg@u=0.001875 neg_den=216/800 interior_extrema(800)=0 (400)=0 k*(max)=14.38
+  u0=2.0 rho=1.8134302 alpha(u->0)=33.4661deg alpha(psi=0)=180.0deg max=180.0deg@u=2.0 min=33.4661deg@u=0.0025 neg_den=205/800 interior_extrema(800)=0 (400)=0 k*(max)=19.17
+  u0=3.0 rho=3.3392916 alpha(u->0)=17.4256deg alpha(psi=0)=180.0deg max=180.0deg@u=3.0 min=17.4256deg@u=0.00375 neg_den=182/800 interior_extrema(800)=0 (400)=0 k*(max)=28.75
+  u0=4.0 rho=6.8224793 alpha(u->0)=8.42856deg alpha(psi=0)=180.0deg max=180.0deg@u=4.0 min=8.42856deg@u=0.005 neg_den=162/800 interior_extrema(800)=0 (400)=0 k*(max)=38.34
+  u0=6.0 rho=33.61886 alpha(u->0)=1.70457deg alpha(psi=0)=180.0deg max=180.0deg@u=6.0 min=1.70457deg@u=0.0075 neg_den=132/800 interior_extrema(800)=0 (400)=0 k*(max)=57.5
+form D2
+  u0=0.05 rho=0.050041681 alpha(u->0)=0.14312deg alpha(psi=0)=180.0deg max=180.0deg@u=0.05 min=0.14312deg@u=6.25e-5 neg_den=235/800 interior_extrema(800)=0 (400)=0 k*(max)=0.4792
+  u0=0.5 rho=0.54308063 alpha(u->0)=0.131877deg alpha(psi=0)=180.0deg max=180.0deg@u=0.5 min=0.131877deg@u=0.000625 neg_den=224/800 interior_extrema(800)=0 (400)=0 k*(max)=4.792
+  u0=1.0 rho=1.3810978 alpha(u->0)=0.103714deg alpha(psi=0)=180.0deg max=180.0deg@u=1.0 min=0.103714deg@u=0.00125 neg_den=202/800 interior_extrema(800)=0 (400)=0 k*(max)=9.584
+  u0=1.5 rho=3.022554 alpha(u->0)=0.0710855deg alpha(psi=0)=180.0deg max=180.0deg@u=1.5 min=0.0710855deg@u=0.001875 neg_den=179/800 interior_extrema(800)=0 (400)=0 k*(max)=14.38
+  u0=2.0 rho=6.5770582 alpha(u->0)=0.0435575deg alpha(psi=0)=180.0deg max=180.0deg@u=2.0 min=0.0435575deg@u=0.0025 neg_den=160/800 interior_extrema(800)=0 (400)=0 k*(max)=19.17
+  u0=3.0 rho=33.452606 alpha(u->0)=0.0128457deg alpha(psi=0)=180.0deg max=180.0deg@u=3.0 min=0.0128457deg@u=0.00375 neg_den=132/800 interior_extrema(800)=0 (400)=0 k*(max)=28.75
+  u0=4.0 rho=186.1849 alpha(u->0)=0.00307741deg alpha(psi=0)=180.0deg max=180.0deg@u=4.0 min=0.00307741deg@u=0.005 neg_den=112/800 interior_extrema(800)=0 (400)=0 k*(max)=38.34
+  u0=6.0 rho=6781.3663 alpha(u->0)=0.00012674deg alpha(psi=0)=180.0deg max=180.0deg@u=6.0 min=0.00012674deg@u=0.0075 neg_den=87/800 interior_extrema(800)=0 (400)=0 k*(max)=57.5
+1/ln q0 = 9.583986

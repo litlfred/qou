@@ -23,6 +23,38 @@
         "reviewed_at": "2026-12-09T01:10:43.028Z",
         "reviewed_sha": "17512756514167e9821596b6258d2fde843b5e85",
         "notes": "Verified exact 1-to-1 correspondence across all 4 items of thm:color-tube-extensive-channel-and-spectral-pair-weight / prf:color-tube-extensive-channel-and-spectral-pair-weight and colorTube_extensive_and_spectralPairWeight_package in QOU/Nuclear/ColorTubeExtensiveChannelAndSpectralPairWeight.lean (Stage T2, 0 sorry, 0 custom axioms, 0 R/C, 0 [Field], 0 classical, 0 Matrix)."
+      },
+      {
+        "field_hash": {
+          "md": "3cba63a03a00",
+          "ts": "3739f82ed71d",
+          "lean": "43d55ffa41e1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs2-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:40:44.967468Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Lean OK (lean-direct exit 0, package axioms [propext, Classical.choice, Quot.sound]) and statement items 1-4 match colorTube_extensive_and_spectralPairWeight_package (ColorTubeExtensiveChannelAndSpectralPairWeight.lean:424) incl. the TwoEndpointPivotalClosedLoopUnit hyp c(1-q^-1)=q^2 stated in item 2. But the narrative proof, item 2, justifies monotonicity of M1 with a wrong formula: it says M1(y)-M1(x) has cleared numerator (y-x)((1-x)(1-y)+3(1+x)(1-y)+3(1+y)(1-x)-(1-x)(1-y)) = 6(1-xy)(y-x). The correct cleared numerator over (1-x)^3(1-y)^3 is (y-x)(2(a^2+ab+b^2)-ab(a+b)) with a=1-x, b=1-y. Counterexample x=0,y=1/2: true numerator 1.375, formula gives 3 (factor 2.75 vs 3). The conclusion (strictly increasing on [0,1)) is true and Lean proves it (spectralMultiplierM1_strictMono in LinearSpectralMeasureReduction.lean). Needs fix: replace the parenthetical with the correct factorisation and positivity reason a^2(2-b)+b^2(2-a)+2ab>0."
+      },
+      {
+        "field_hash": {
+          "md": "3cba63a03a00",
+          "ts": "3739f82ed71d",
+          "lean": "43d55ffa41e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-ra-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:38:13.053458Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Supersedes the 2026-12-18T14:40 fail (wrong monotonicity numerator in the proof). Lean OK (lean-direct exit 0 with rebuilt deps in private overlay, colorTube_extensive_and_spectralPairWeight_package axioms propext/Classical.choice/Quot.sound); statement items 1-4 unchanged and match the package (ColorTubeExtensiveChannelAndSpectralPairWeight.lean:424). Proof item 2 now has the correct cleared numerator (y-x)(2(a^2+ab+b^2)-ab(a+b)) = (y-x)(a^2(2-b)+b^2(2-a)+2ab), a=1-x,b=1-y (hand-checked: (2-b)a^3-(2-a)b^3 = (a-b)(2(a^2+ab+b^2)-ab(a+b))), positive for 0<=x<y<1."
       }
     ]
   }

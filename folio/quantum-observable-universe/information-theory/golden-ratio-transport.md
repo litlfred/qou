@@ -12,13 +12,13 @@ Consider a parallelogram $\Pi(q)$ in the period lattice with diagonal-to-side ra
   % Π(q_0): a parallelogram with golden diagonal
   \draw[thick] (0,0) -- (2.0,0) -- (2.6,1.236) -- (0.6,1.236) -- cycle;
   \draw[dashed,->] (0,0) -- (2.6,1.236) node[midway,sloped,above]{$\varphi$};
-  \node[below] at (1.0,0) {$\Pi(q_0)$: torus, diagonal $=\varphi$};
+  \node[below=3pt] at (1.1,0) {$\Pi(q_0)$: torus, diagonal $=\varphi$};
   % arrow
-  \draw[->,thick] (3.4,0.6) -- (4.6,0.6) node[midway,above]{transport};
-  \node at (4.0,0.2) {$q_0 \to q_{\mathrm{gold}}$};
+  \draw[->,thick] (3.6,0.6) -- (5.4,0.6) node[midway,above]{transport};
+  \node at (4.5,0.2) {$q_0 \to q_{\mathrm{gold}}$};
   % square lattice at the golden point
-  \draw[thick] (5.0,0) -- (6.2,0) -- (6.2,1.2) -- (5.0,1.2) -- cycle;
-  \node[below] at (5.6,0) {$\Pi(q_{\mathrm{gold}})$: square torus, $\tau = i$};
+  \draw[thick] (6.6,0) -- (7.8,0) -- (7.8,1.2) -- (6.6,1.2) -- cycle;
+  \node[below=3pt] at (7.2,0) {$\Pi(q_{\mathrm{gold}})$: square torus, $\tau = i$};
 \end{tikzpicture}
 ```
 

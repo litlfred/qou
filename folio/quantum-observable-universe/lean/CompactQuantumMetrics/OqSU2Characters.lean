@@ -211,4 +211,19 @@ theorem modularAut_eq_twoSided :
 
 end haar
 
+/-- **The characters of `O_q(SU(2))` are the maximal torus.** `u ↦ χ_u` carries multiplication
+to convolution and is injective; when `q² − 1` is a unit every character is `χ_u` for exactly
+one unit `u`; and at `q = 1` over a nontrivial ring there is a character with `χ(β) ≠ 0`. -/
+theorem characters_eq_maximal_torus (q : Rˣ) :
+    (∀ u v : Rˣ, charConv q (diagCharAlgHom q u) (diagCharAlgHom q v)
+        = diagCharAlgHom (R := R) q (u * v)) ∧
+    Function.Injective (diagCharAlgHom (R := R) q) ∧
+    (IsUnit ((q : R) ^ 2 - 1) →
+      ∀ χ : OqSU2 R q →ₐ[R] R, ∃! u : Rˣ, χ = diagCharAlgHom q u) ∧
+    (Nontrivial R → ∃ χ : OqSU2 R (1 : Rˣ) →ₐ[R] R, χ (β 1) ≠ 0) :=
+  ⟨charConv_diagChar q, diagChar_injective q,
+    fun hq χ => ⟨charUnit hq χ, char_eq_diagChar hq χ,
+      fun _ hu => diagChar_injective q (hu.symm.trans (char_eq_diagChar hq χ))⟩,
+    fun _ => exists_nondiag_char_at_one⟩
+
 end QOU.AlgebraicSubstrate.OqSU2

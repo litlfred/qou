@@ -49,7 +49,7 @@ closure):
 | $\bar\mu$ sign-rep obstruction (coupling through $\lvert\bar\mu\rvert$ only) | proved |
 | Milnor-indeterminacy gate (Hopf spectator $\Rightarrow$ inactive; $\alpha$-only activation) | proved (+ literature `milnor1954`) |
 | W-plane annihilation on $\mathrm{Vol}=0$ bond channels | proved |
-| CAL-3 bond-channel class selection | conditional (on an open binding-volume ledger hypothesis) |
+| $\mathrm{Cal}_\pi$ bond-channel class selection | conditional (on an open binding-volume ledger hypothesis) |
 | $\alpha\cdot\alpha$ activation applied to specific isotopes ($^8\mathrm{Be}\approx 0$, $k\ge 3$) | conditional on the Brunnian arrangement model |
 | $b = 0.78\ \mathrm{MeV/nucleon}$ | **empirical** (calibrated on 3 one-bond composites) |
 | $\binom{k}{2}$ saturation counting | **data-selected** |

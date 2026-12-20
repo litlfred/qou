@@ -15,8 +15,8 @@
   "title": "Quantum computational universality via descent to roots of unity",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-reeb-turing-completeness-classical",
+    "papers/quantum-observable-universe/blocks/prop-flw-jones-wenzl-density",
     "papers/quantum-observable-universe/blocks/rem-toffoli-q-and",
-    "papers/quantum-observable-universe/blocks/rem-jet-planck-steps",
     "papers/quantum-observable-universe/blocks/rem-complex-aether-interpretation"
   ],
   "cites": [
@@ -34,8 +34,7 @@
     "hecke-algebra",
     "path-integral"
   ],
-  "leanRef": "qou:QOU.InformationTheory.QuantumComputationalUniversality",
+  "leanRef": "qou:QOU.QuantumComputationalUniversality.QuantumComputationalUniversality",
   "text": "quantum-computational-universality.md",
-  "leanSource": "quantum-computational-universality.lean",
   "provenance": "authored"
 }

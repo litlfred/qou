@@ -129,7 +129,7 @@ One tested three single-level approaches for the proton ($uud$) and neutron ($ud
 
 None of these single-level computations reproduce the neutron-to-proton mass ratio. The quantum dilogarithm $\Phi_q = \sum \log \lvert\hat{V}_i\rvert$ is the candidate for binding-energy differences between nuclei (Q-values at Level 0); it does not give single-nucleon absolute masses, and the binding magnitude remains open.
 
-The framework does not predict the proton mass in MeV. The pair Skein formula $m_p = \mathcal{S}_{uu} + 2\mathcal{S}_{ud}$ reaches the CODATA value only with the dressed quark mass $\mu_\mathfrak{u} \approx 311$ MeV as an input fitted to CODATA $m_p$, so the MeV value is a fit. The structural content (pair formula, splitting isolation) is categorically derived. The predictive content lies in dimensionless ratios, with $m_e$ (CAL-1) setting the MeV scale.
+The framework does not predict the proton mass in MeV. The pair Skein formula $m_p = \mathcal{S}_{uu} + 2\mathcal{S}_{ud}$ reaches the CODATA value only with the dressed quark mass $\mu_\mathfrak{u} \approx 311$ MeV as an input fitted to CODATA $m_p$, so the MeV value is a fit. The structural content (pair formula, splitting isolation) is categorically derived. The predictive content lies in dimensionless ratios, with $m_e$ ($\mathrm{Cal}_e$) setting the MeV scale.
 
 **Candidate structures**
 

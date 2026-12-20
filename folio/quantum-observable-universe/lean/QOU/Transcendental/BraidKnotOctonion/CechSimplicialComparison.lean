@@ -56,6 +56,10 @@ open CechGerbe
 
 /-! ## §2. Nerve Comparison `H2 T.fam (contPresheaf X G) ≃ SimplicialH2 T.F G` on Any `PL.Tri X` -/
 
+private instance decIsSimplexLocal {V : Type} [DecidableEq V] (F : Finset (Finset V))
+    (S : Finset V) : Decidable (IsSimplex F S) := by
+  unfold IsSimplex; infer_instance
+
 section TriComparison
 
 variable {X : Type} [TopologicalSpace X] (T : PL.Tri X)
@@ -91,7 +95,6 @@ noncomputable def twoCocycleToSimplicialZ2 (c : TwoCocycle T.fam (contPresheaf X
 `TwoCocycle` on `T.fam`. -/
 noncomputable def simplicialZ2ToTwoCocycle (z : SimplicialZ2 T.F G) :
     TwoCocycle T.fam (contPresheaf X G) := by
-  classical
   refine ofNval (fun i j k => if h : IsSimplex T.F {i, j, k} then z.1 ⟨(i, j, k), h⟩ else 1) ?_
   intro i j k l hne
   have h4 : IsSimplex T.F {i, j, k, l} := (tri_star4_nonempty_iff T i j k l).mp hne
@@ -122,7 +125,6 @@ noncomputable def starH2EquivSimplicialH2 :
       obtain ⟨w, hw⟩ := hmem
       apply (TwoCocycle.class_eq_iff (contPresheaf_comm (X := X)) _ _).mpr
       rw [rel_iff_nval T.connFamily_fam]
-      classical
       refine ⟨fun i j => if h : IsSimplex T.F {i, j} then w ⟨(i, j), h⟩ else 1,
         fun i j k hne => ?_⟩
       have h3 : IsSimplex T.F {i, j, k} := (tri_star3_nonempty_iff T i j k).mp hne

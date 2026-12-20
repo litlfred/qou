@@ -7,7 +7,7 @@ import QOU.StandardModel.ElectroweakVevFixedPointDecomposition
 
 `QOU.StandardModel.EwVevDecomposition.EwVevHypotheses` splits the electroweak vev fixed point
 
-  `N_v = q·([2]_q/2)·[4]_q[6]_q[8]_q + 1/π − α·H·(1 − ℏ_q²·α)`,  `α = 1/N_v`,
+  `N_v = q·([2]_q/2)·[4]_q[6]_q[8]_q + 1/π − α·H·(1 − h²·α)`, `h = q − q⁻¹`,  `α = 1/N_v`,
 
 into named hypotheses. This module attempts each open slot and records what follows.
 Audit: `docs/audits/2026-11-20-ew-vev-gaps.md`; probe:
@@ -40,7 +40,7 @@ Audit: `docs/audits/2026-11-20-ew-vev-gaps.md`; probe:
 4. **Loop sign (proved arithmetic, reduction).** With the one-loop coefficient
    `b₀ = −(11/3)C_A + (2/3)ΣT(Weyl) + (1/3)ΣT(complex scalar)`, the SM `SU(2)_L` content
    gives `b₀ = −19/6` (`b0_su2_sm`), and any abelian group with a charged fermion gives
-   `b₀ > 0` (`b0_abelian_pos`). The rule `s = −sgn b₀` gives `s = −1` for `SU(2)_L` and
+   `b₀ > 0` (`b0_abelian_pos`). The rule `s = sgn b₀` (`signRule`, in this `b₀` convention) gives `s = −1` for `SU(2)_L` and
    `s = +1` for an abelian group (`signRule_su2`, `signRule_abelian`). This reduces the sign to
    the hypothesis that the vev sector's loop is the `SU(2)_L` loop.
 

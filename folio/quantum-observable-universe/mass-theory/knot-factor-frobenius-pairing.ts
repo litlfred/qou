@@ -10,7 +10,7 @@ export default conjecture({
   uses: [
     "conj:nuclear-word-classification",
     "rem:fibre-functor-rigidity",
-    "conj:confinement-frobenius-reciprocity",
+    "ident:confinement-frobenius-reciprocity",
     "def:q-casimir",
     "rem:adjoint-trace",
     "def:q-heat-equation",

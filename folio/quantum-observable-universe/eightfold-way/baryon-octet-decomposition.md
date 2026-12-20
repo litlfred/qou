@@ -72,7 +72,7 @@ $\mathfrak{m}_{\Sigma^0} \approx 1192.6$ MeV --- a $77$ MeV gap, about $7\%$,
 about nine times the $0.8\%$ Coleman--Glashow residual.
 The class is excluded outright.
 
-This is a scope-(b) structural exclusion, and the invariant justifying it is
+This is a structural exclusion, and the invariant justifying it is
 proved rather than asserted: non-injectivity of the weight map on the octet.
 The obligation it creates falls on every framework, this one included --- a
 label beyond $(2I_3, Y)$ must be supplied.  Physically that label is isospin,

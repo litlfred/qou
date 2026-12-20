@@ -12,7 +12,7 @@ Each exposes different structure:
 The (GB-NF) form constitutes the abstract algebraic statement. The
 other two constitute concrete evaluations that fix $\rho_K$ via different
 calibration data. Throughout, the predictive content is the dimensionless
-mass ratio $\mathfrak{m}(K)/m_e$: the leading $m_e$ factor is the CAL-1 scale
+mass ratio $\mathfrak{m}(K)/m_e$: the leading $m_e$ factor is the $\mathrm{Cal}_e$ scale
 set by fiat, so the MeV figures are that ratio rendered against the $m_e$ unit,
 not an independent absolute-mass prediction.
 
