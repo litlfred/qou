@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 31843,
+  "type": 31816,
   "literal": 1866
  },
  "files": {
@@ -1207,7 +1207,7 @@
    "type": 1
   },
   "lean/QCalculus/GaroufalidisWheelerSlash.lean": {
-   "type": 35
+   "type": 23
   },
   "lean/QOU/BraidsAndKnots/AdjointTorsionSaddlePrefactors.lean": {
    "type": 10,
