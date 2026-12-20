@@ -1248,6 +1248,7 @@ import QOU.Core.OddModulus
 import QOU.Core.OddPowerStep
 import QOU.Core.OhtsukiKappaDependence
 import QOU.Core.OneHandedVertexRate
+import QOU.Core.ModularSlotWeight
 import QOU.Core.OntologicalTranscriptionAndCountingTower
 import QOU.Core.OpenProblemChecks
 import QOU.Core.OpenProblemQSeries
@@ -1580,6 +1581,7 @@ import QOU.FluidDynamics.CrowInstabilityDispersion
 import QOU.FluidDynamics.DECYekutieliStokes
 import QOU.FluidDynamics.DiscreteLichnerowicz
 import QOU.FluidDynamics.DiscreteQuantumPressure
+import QOU.FluidDynamics.KestenFusionGap
 import QOU.FluidDynamics.DiscreteWeylConjugation
 import QOU.FluidDynamics.EquatorialPolarKineticAndSimplicialHodge
 import QOU.FluidDynamics.EuclideanColeHopf
@@ -4213,6 +4215,7 @@ import QOU.Transcendental.MassTheory.BondRecurrenceReal
 import QOU.Transcendental.MassTheory.BorelProperTimeMomentAnalytic
 import QOU.Transcendental.MassTheory.BorromeanLPStabilityReal
 import QOU.Transcendental.Knot.FenchelPolygon
+import QOU.Transcendental.Knot.MilnorCrofton
 import QOU.Transcendental.MassTheory.BranchIntegerPinning
 import QOU.Transcendental.MassTheory.BridgeAColourSplit
 import QOU.Transcendental.MassTheory.BridgeADeligneKZ
@@ -4327,6 +4330,8 @@ import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.VolumeConjectureFiveTw
 import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.VolumeConjectureFiveTwoCLiTwoExt
 import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.VolumeConjectureFiveTwoWired
 import QOU.Transcendental.MassTheory.FormBMeasureBettiBridge
+import QOU.Transcendental.MassTheory.FormCDefectNoSecondOrderGerm
+import QOU.Transcendental.MassTheory.FormCMasslessBoseLine
 import QOU.Transcendental.MassTheory.FormCMellinOrder
 import QOU.Transcendental.MassTheory.FormCThermalInsertion
 import QOU.Transcendental.MassTheory.FormCQWalkLocatedCuts
@@ -4798,6 +4803,12 @@ import QOU.Transcendental.MathlibExt.BesselAiryReal.BesselSeriesSummable
 import QOU.Transcendental.MathlibExt.BesselAiryReal.OneLeGammaOfTwoLe
 import QOU.Transcendental.MathlibExt.BorelCaratheodory
 import QOU.Transcendental.MathlibExt.BorelLaplace
+import QOU.Transcendental.MathlibExt.BorelLaplace.BorelSumEqTsum
+import QOU.Transcendental.MathlibExt.BorelLaplace.IntegrableOnBorelIntegrand
+import QOU.Transcendental.MathlibExt.BorelLaplace.IntegralNormBorelIntegrand
+import QOU.Transcendental.MathlibExt.BorelLaplace.LaplaceBorelTerm
+import QOU.Transcendental.MathlibExt.BorelLaplace.LaplacePowEqFactorial
+import QOU.Transcendental.MathlibExt.BorelLaplace.LintegralEnormBorelIntegrand
 import QOU.Transcendental.MathlibExt.BorelResummation
 import QOU.Transcendental.MathlibExt.BorelResummation.BorelTransformFactorialTendsto
 import QOU.Transcendental.MathlibExt.BorelResummation.BorelTransformValueFactorial
@@ -4927,6 +4938,12 @@ import QOU.Transcendental.MathlibExt.ExponentOfConvergence.SummableDivisorMulRpo
 import QOU.Transcendental.MathlibExt.ExponentOfConvergence.SummableDivisorMulRpowNegOfForallGt
 import QOU.Transcendental.MathlibExt.ExponentOfConvergence.SummableDivisorFloorGenus
 import QOU.Transcendental.MathlibExt.ExponentialGrowthRate
+import QOU.Transcendental.MathlibExt.ExponentialGrowthRate.TendstoConstDivNatCastAtTop
+import QOU.Transcendental.MathlibExt.ExponentialGrowthRate.TendstoLogDivOfSandwich
+import QOU.Transcendental.MathlibExt.ExponentialGrowthRate.TendstoLogDivOfSandwichConst
+import QOU.Transcendental.MathlibExt.ExponentialGrowthRate.TendstoLogNatCastDivAtTop
+import QOU.Transcendental.MathlibExt.ExponentialGrowthRate.TendstoLogNormDivOfTendstoOne
+import QOU.Transcendental.MathlibExt.ExponentialGrowthRate.TendstoLogNormModel
 import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm.LogInnerLeft
 import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm.LogOneSubInnerLeft
 import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm.LogInnerRight
@@ -5014,6 +5031,12 @@ import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.HessianNegDefinit
 import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.HessianDetEqOne
 import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.DetEqOneAtOctahedron
 import QOU.Transcendental.MathlibExt.ImplicitScalar
+import QOU.Transcendental.MathlibExt.ImplicitScalar.ExistsHasDerivAtImplicit
+import QOU.Transcendental.MathlibExt.ImplicitScalar.ExistsSqrtBranch
+import QOU.Transcendental.MathlibExt.ImplicitScalar.StraightenApply
+import QOU.Transcendental.MathlibExt.ImplicitScalar.StraightenEquivApply
+import QOU.Transcendental.MathlibExt.ImplicitScalar.StraightenEquivSymmApply
+import QOU.Transcendental.MathlibExt.ImplicitScalar.UnstraightenApply
 import QOU.Transcendental.MathlibExt.JensenZeroCounting
 import QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking
 import QOU.Transcendental.MathlibExt.LiouvilleThird
@@ -5243,6 +5266,12 @@ import QOU.Transcendental.Nuclear.BondWordOptionsReal.ClassicalBondPosIff
 import QOU.Transcendental.Nuclear.BondWordOptionsReal.ClassicalBondGeTwoOfEven
 import QOU.Transcendental.Nuclear.BondWordOptionsReal.BondB10ClassicalDrop
 import QOU.Transcendental.Nuclear.BoostFactorNZNormalization
+import QOU.Transcendental.Nuclear.BoostFactorNZNormalization.BoostFactorSqrtTwo
+import QOU.Transcendental.Nuclear.BoostFactorNZNormalization.CuspPotentialPos
+import QOU.Transcendental.Nuclear.BoostFactorNZNormalization.CuspShapeEqSinPiDivThree
+import QOU.Transcendental.Nuclear.BoostFactorNZNormalization.CuspShapeEqTwoMulPot
+import QOU.Transcendental.Nuclear.BoostFactorNZNormalization.CuspShapePos
+import QOU.Transcendental.Nuclear.BoostFactorNZNormalization.ShapeOverPotEqTwo
 import QOU.Transcendental.Nuclear.BraidImageEigenphaseAlgebraic
 import QOU.Transcendental.Nuclear.BraidImageEigenphaseExclusion
 import QOU.Transcendental.Nuclear.BraidImageEigenphaseExclusion.CosNegTwoPiMul
@@ -5658,6 +5687,8 @@ import QOU.Transcendental.QCalculus.ComplexDilogarithmLanden.LandenComboOfRealEq
 import QOU.Transcendental.QCalculus.ComplexDilogarithmOnCut
 import QOU.Transcendental.QCalculus.ComplexDilogarithmSlit
 import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique
+import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique.EqOnCLiTwoExtHypothesesSatisfiable
+import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique.EqOnOfAnalyticOnNhdOfEventuallyEq
 import QOU.Transcendental.QCalculus.ComplexRogersDilog
 import QOU.Transcendental.QCalculus.ComplexRogersDilog.CRogersLAddInvOfImNeg
 import QOU.Transcendental.QCalculus.ComplexRogersDilog.EqIntMulTwoPiIOfExpEqOne
@@ -5760,6 +5791,8 @@ import QOU.Transcendental.Realisation.CutArithmeticRealisation
 import QOU.Transcendental.Realisation.CutArithmeticSignedRealisation
 import QOU.Transcendental.Realisation.CutOrderRealisation
 import QOU.Transcendental.Realisation.CutRealisation
+import QOU.Transcendental.Realisation.KestenNormRealisation
+import QOU.Transcendental.Realisation.ModularSlotRealisation
 import QOU.Transcendental.Realisation.DividedPowerRatRealisation
 import QOU.Transcendental.Realisation.FactorialDividedPowerRealisation
 import QOU.Transcendental.Realisation.HasseDeltaRealisation
