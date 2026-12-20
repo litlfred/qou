@@ -2,13 +2,13 @@
 # qou-w61k
 $schema: bean/1.0.0
 title: 'prop:volume-from-rigidity refs the WEAKER of two formalisations'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T10:38:07Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-20T14:00:00Z
 parent: b9cj
 ---
 
@@ -75,3 +75,9 @@ P5 (#14934) gives Vol(4_1), Vol(5_2) via Poincare's polyhedron theorem, replacin
 
 ## 2026-12-15 — second look (thread "Build a hyperbolic 3-space library in Lean")
 Second look after P5 merged (#14934): correction to the earlier note. This bean is a mis-aimed `lean.ref` on a monoidal-category factorisation block (`volume-from-rigidity`), not a volume computation, so the Poincare-polyhedron route does not bear on it. Stays open; not hyperbolic-library work.
+
+
+## 2026-12-20 — completed (EW lane drain, thread "Derive the electroweak triplet N12"); checked on origin/main
+- One formalisation: `quantum-observable-universes/volume-from-rigidity.lean` now holds both `VolumeFormFactorisation` (monoidal category) and `SymplecticSelfDualContext` with `exterior_rank_eq_one` (the free `simple`/`claim_rank_eq_two` cartoon is gone; no `claim_rank_eq_two` anywhere on main).
+- The ref no longer aims at the weaker one: `volume-from-rigidity.ts` lean.ref = `qou:QOU.volume_from_rigidity_conditional` (re-pointed 2026-12-18, hypotheses match the statement, RankNaturality n s 1).
+- The bare projection is gone: `volume_form_is_nondegen` now derives `Epi ε` from the field `epsilon_iso : IsIso ε` (instance inference), not a copy of an `Epi` field.
