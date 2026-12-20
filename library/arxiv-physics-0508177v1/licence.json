@@ -1,0 +1,12 @@
+{
+  "status": "unknown",
+  "searched": [
+    {
+      "where": "arXiv abs page via export.arxiv.org (fetch tool)",
+      "result": "no licence shown to the agent; most arXiv pages were refused (robots_disallowed) on 2026-12-11",
+      "on": "2026-12-11"
+    }
+  ],
+  "note": "PDF not committed to public qou: held in litlfred/qou-private at library/arxiv-physics-0508177v1/arxiv-physics-0508177v1.pdf (owner upload 2026-12-11 20:05Z). Fair-use referenced entry only. Private copy: litlfred/qou-private at library/arxiv-physics-0508177v1/arxiv-physics-0508177v1.pdf (sha256 ed8bf19ce23e32c788cfa0fb4720df69146d50ac945287a0a018fc25d051d799, 1333474 bytes, from https://arxiv.org/abs/physics/0508177, retrieved 2026-12-11T20:05:10Z). Recorded here because check:l1-complete does not accept a private-copy.json child.",
+  "written_by": "thread 'Ingest the eight H2 binding papers' (2026-12-11)"
+}
