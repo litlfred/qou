@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dubois-violette2007-multilinear",
+  "type": "article-journal",
+  "title": "Multilinear forms and graded algebras",
+  "author": [
+    {
+      "family": "Dubois-Violette",
+      "given": "Michel"
+    }
+  ],
+  "container-title": "Journal of Algebra",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "volume": "317",
+  "issue": "1",
+  "page": "198-225",
+  "URL": "https://arxiv.org/abs/math/0604279",
+  "note": "J. Algebra 317 (2007) 198-225; arXiv:math/0604279 (v4 read, uploaded by the owner 2026-12-18). Theorem 5 and eq. (16): Koszul resolution 0 -> A(x)w -> A(x)R -> A(x)E -> A -> K -> 0 of a gl.dim-3 Gorenstein algebra A = A(w,N); eq. (20) Poincare series; p. 13 excludes (s+1,N) = (2,2); Corollary 17: 3-regular w with A(w,N) Koszul gives gl.dim 3 Gorenstein; p. 27 counterexample (3-regular, not Koszul); Section 6.3: A(epsilon,2) is the polynomial algebra. Cited for the colour vacuum ring (clause 4 of def:flavoured-quantum-observable-universe). Journal data from the arXiv record."
+}

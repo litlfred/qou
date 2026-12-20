@@ -1,5 +1,6 @@
 import QOU.Transcendental.Core.InvSquareSeriesLocatedCut
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
+import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.PairwiseDistinct
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.ImpliesBorelZagier
 
 /-!

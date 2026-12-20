@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "c": "hbar_q",
+   "F_MeV": "92.96561",
+   "y": "0.0142732",
+   "l4bar_needed": "-0.57698",
+   "F_pi_with_lattice_l4bar_MeV": "98.8041",
+   "gap_pct": "7.163",
+   "verdict": "scope-(a) negative"
+  },
+  {
+   "c": "o",
+   "F_MeV": "97.54625",
+   "y": "0.0129642",
+   "l4bar_needed": "-4.2276",
+   "F_pi_with_lattice_l4bar_MeV": "103.111",
+   "gap_pct": "11.83",
+   "verdict": "scope-(a) negative"
+  },
+  {
+   "c": "ln_q",
+   "F_MeV": "97.89999",
+   "y": "0.0128707",
+   "l4bar_needed": "-4.5237",
+   "F_pi_with_lattice_l4bar_MeV": "103.444",
+   "gap_pct": "12.2",
+   "verdict": "scope-(a) negative"
+  },
+  {
+   "c": "s",
+   "F_MeV": "176.72",
+   "y": "0.00394998",
+   "l4bar_needed": "-121.08",
+   "F_pi_with_lattice_l4bar_MeV": "179.791",
+   "gap_pct": "95.0",
+   "verdict": "scope-(a) negative"
+  },
+  {
+   "c": "h",
+   "F_MeV": "196.1554",
+   "y": "0.00320602",
+   "l4bar_needed": "-165.3",
+   "F_pi_with_lattice_l4bar_MeV": "198.923",
+   "gap_pct": "115.8",
+   "verdict": "scope-(a) negative"
+  }
+ ],
+ "selected": null,
+ "wired": false,
+ "status": "reading; l4bar not derived; F <-> coordinate unproved"
+}

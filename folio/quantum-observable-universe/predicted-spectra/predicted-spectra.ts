@@ -23,6 +23,14 @@ export default chapter({
   title: "Predicted Particle Spectra",
   label: "chap:predicted-spectra",
   sections: [
+    // Owner ruling 2026-12-18 (17:31Z): Volume III takes R = the real
+    // numbers and cites the lemma or definition that defines each model
+    // quantity. This opening says how.
+    section({
+      title: "Reading the model over the real numbers",
+      label: "sec:vol-iii-real-numbers",
+      blocks: ["vol-iii-real-numbers-intro", "predicted-spectra-chapter-thread"],
+    }),
     section({
       title: "Fundamental fermions",
       label: "sec:fundamental-fermions",
@@ -52,7 +60,6 @@ export default chapter({
         "q-value-transition-properties",
         "tau-decay-q-value",
         "gamma-gamma-generates-particles",
-        "breit-wheeler-pair-production-derivation",
         "breit-wheeler-pair-production-table-data",
         "rj-canonical-inner-product",
         "rj-canonical-inner-product-proof",
@@ -82,14 +89,12 @@ export default chapter({
         "mesons-nucleons-categorical-proton-unique-intro",
         "categorical-proton-unique",
         "categorical-proton-unique-proof",
-        "meson-to-proton-via-borromean",
         "categorical-neutron-table-data",
         "categorical-neutron-exists",
         "categorical-neutron-exists-proof",
         "categorical-neutron-unique",
         "categorical-neutron-unique-proof",
         "borromean-closure-position-symmetry",
-        "antiparticle-crossing-reversal-proof",
         "antiparticle-mirror-volume",
         "chirality-trefoil-electron-positron",
       ],
@@ -245,7 +250,6 @@ export default chapter({
         "parity-violation-skein-proof",
         "parity-violation-skein-interpretation",
         "nuclear-spin-parity-table-data",
-        "nuclear-spin-parity-proof",
         "nuclear-spin-parity-comparison",
       ],
     }),
@@ -308,7 +312,6 @@ export default chapter({
         "p-shell-term-ratio-proof",
         "p-shell-term-ratio-comparison",
         "quantum-dilogarithm-binding-energy",
-        "quantum-dilogarithm-volume-derivation",
         "quantum-dilogarithm-volume-consequences",
         "quantum-dilogarithm-volume-motivation",
       ],
@@ -324,7 +327,6 @@ export default chapter({
         "topology-geometry-boundary",
         "topology-geometry-boundary-table-data",
         "shell-closure-normal-form-table4-data",
-        "shell-closure-normal-form-proof",
       ],
     }),
     section({
@@ -373,7 +375,6 @@ export default chapter({
         "skein-finiteness-bound-table2-data",
         "skein-finiteness-bound-table3-data",
         "skein-finiteness-bound-table4-data",
-        "skein-finiteness-bound-proof",
         "skein-finiteness-bound-comparison",
         "skein-finiteness-bound-interpretation",
       ],
@@ -444,7 +445,6 @@ export default chapter({
         "baryon-product-from-alt",
         "baryon-product-from-alt-proof",
         "golden-skew-dual-node-table-data",
-        "golden-skew-dual-node-proof",
         "golden-skew-dual-node-comparison",
         "golden-skew-dual-node-interpretation",
       ],
@@ -454,9 +454,7 @@ export default chapter({
       label: "sec:topological-mass-pl-sw-duality",
       blocks: [
         "topological-mass-pl-sw-duality-intro",
-        "bar-self-dual-confinement-band-proof",
         "bar-self-dual-confinement-band-comparison",
-        "bar-t-duality-substrate-proof",
         "bar-apply-transfer",
         "bar-apply-transfer-proof",
         "golden-quartet-galois",

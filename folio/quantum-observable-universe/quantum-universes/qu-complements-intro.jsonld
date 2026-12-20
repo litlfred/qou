@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-qu-complements-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:qu-complements-intro",
+  "kind": "prose",
+  "title": "The axioms and Tannaka--Krein duality",
+  "text": "qu-complements-intro.md",
+  "provenance": "authored"
+}

@@ -1,3 +1,10 @@
+import QOU.Transcendental.MathlibExt.RothFinalAssembly.SelectionNormalisation
+import QOU.Transcendental.MathlibExt.RothIntegerChain
+import QOU.Transcendental.MathlibExt.RothNormalisation
+import QOU.Transcendental.MathlibExt.RothSiegelBound
+import Mathlib.RingTheory.Localization.Integral
+import Mathlib.RingTheory.Algebraic.Integral
+import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 /-
 # The parameter selection, in the currency the final inequality is stated in
 
@@ -27,54 +34,14 @@ produces.
 `δ`, the approximation excess, is not a slack — it is the budget the other three are paid out of,
 which is what `slack_pos` says.
 -/
-import QOU.Transcendental.MathlibExt.RothIntegerChain
-import QOU.Transcendental.MathlibExt.RothNormalisation
-import QOU.Transcendental.MathlibExt.RothSiegelBound
-import Mathlib.RingTheory.Localization.Integral
-import Mathlib.RingTheory.Algebraic.Integral
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+
+set_option autoImplicit false
 
 open NumberField Finset
-
--- The same local instance Mathlib's own `SiegelsLemma` uses: `auxMatrixInt`'s sup norm, which
--- `siegelHeight` is defined from, needs a `Norm` on matrices.
 attribute [local instance] Matrix.seminormedAddCommGroup
-
 namespace MvPolynomial
-
 section Logs
 
-/-- `H^k ≤ N`, in logs.  The selection's new clause, made usable. -/
-theorem log_pow_le_log {Hh N k : ℕ} (hH : 2 ≤ Hh) (hpow : Hh ^ k ≤ N) :
-    (k : ℝ) * Real.log Hh ≤ Real.log N := by
-  have hHpos : (0 : ℝ) < (Hh : ℝ) := by
-    have : 0 < Hh := by omega
-    exact_mod_cast this
-  have hcast : ((Hh : ℝ)) ^ k ≤ (N : ℝ) := by exact_mod_cast hpow
-  have h := Real.log_le_log (by positivity) hcast
-  rwa [Real.log_pow] at h
-
-/-- **The normalisation slack is `1/k`.**  `rothDegrees_log_bounds` is two-sided to within
-`log H_h`, and the selection's `(H h)^k ≤ N` bounds that by `(1/k)·log N`.  So the degrees satisfy
-`(1 − η)·log N ≤ r_h·log H_h ≤ (1 + η)·log N` with `η = 1/k`, uniformly in `h` — which is what
-`hT` and `hL'` need, and neither can get from a one-sided estimate. -/
-theorem selection_normalisation {m : ℕ} (H : Fin m → ℕ) (N k : ℕ) (hN : N ≠ 0)
-    (hH : ∀ h, 2 ≤ H h) (hk : 0 < k) (hpow : ∀ h, (H h) ^ k ≤ N) (h : Fin m) :
-    (rothDegrees H N h : ℝ) * Real.log (H h) ≤ (1 + 1 / (k : ℝ)) * Real.log N
-      ∧ (1 - 1 / (k : ℝ)) * Real.log N ≤ (rothDegrees H N h : ℝ) * Real.log (H h) := by
-  have hkR : (0 : ℝ) < (k : ℝ) := by exact_mod_cast hk
-  have hstep : Real.log (H h) ≤ (1 / (k : ℝ)) * Real.log N := by
-    have hle := log_pow_le_log (hH h) (hpow h)
-    rw [one_div, inv_mul_eq_div, le_div_iff₀ hkR]
-    linarith
-  obtain ⟨hlow, hhigh⟩ := rothDegrees_log_bounds H N hN hH h
-  constructor
-  · calc (rothDegrees H N h : ℝ) * Real.log (H h) ≤ Real.log N + Real.log (H h) := hhigh
-      _ ≤ Real.log N + (1 / (k : ℝ)) * Real.log N := by linarith
-      _ = (1 + 1 / (k : ℝ)) * Real.log N := by ring
-  · calc (1 - 1 / (k : ℝ)) * Real.log N = Real.log N - (1 / (k : ℝ)) * Real.log N := by ring
-      _ ≤ Real.log N - Real.log (H h) := by linarith
-      _ ≤ (rothDegrees H N h : ℝ) * Real.log (H h) := hlow
 
 end Logs
 
@@ -985,3 +952,5 @@ theorem finite_approximations_of_isAlgebraic {x : ℝ} (hx : IsAlgebraic ℚ x) 
 end Algebraic
 
 end MvPolynomial
+
+

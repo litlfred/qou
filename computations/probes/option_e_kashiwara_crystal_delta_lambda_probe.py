@@ -64,7 +64,8 @@ COMPUTE_DIR = HERE.parent
 # (B_D ≈ 2.2245 MeV; m_e ≈ 0.51099895069 MeV → −4.35313...).  Hard-pin
 # to the audit-doc rounded value −4.353 used for the gate test.
 TARGET_SIGNED = mp.mpf("-4.353")
-TARGET_PRECISE = mp.mpf("-2.2245") / mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+TARGET_PRECISE = mp.mpf("-2.2245") / +_CODATA_M_E
 
 # Canonical 50-dps q₀ — matches every chi-cache witness header.
 Q_0_50DPS = Q_50_DIGIT_STR

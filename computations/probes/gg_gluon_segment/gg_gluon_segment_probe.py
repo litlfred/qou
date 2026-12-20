@@ -40,6 +40,7 @@ for _p in ("computations", "computations/qbeta", "computations/substrate",
         sys.path.insert(0, _s)
 
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import fmt_datum  # noqa: E402
 
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 import qbeta_e0  # noqa: E402
@@ -322,7 +323,7 @@ def main() -> int:
         "q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR,
         "convention": "D, z = q^3/(q^2+1)",
         "E0": {"function": "qbeta_e0.canonical() (tower_summed)", "value_MeV": s(E0, 15)},
-        "Q_beta_codata_MeV": str(Q_BETA_MEV),
+        "Q_beta_codata_MeV": fmt_datum(Q_BETA_MEV, 11),  # datum, qou-rj7d
         "reference_nuc11_interleaved": ref_row,
         "rows": rows,
         "reading3_survivors_k": survivors,

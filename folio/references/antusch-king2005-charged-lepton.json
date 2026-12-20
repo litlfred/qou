@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "antusch-king2005-charged-lepton",
+  "type": "article-journal",
+  "title": "Charged Lepton Corrections to Neutrino Mixing Angles and CP Phases Revisited",
+  "author": [
+    {
+      "family": "Antusch",
+      "given": "Stefan"
+    },
+    {
+      "family": "King",
+      "given": "Steve F."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "631",
+  "page": "42-47",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.physletb.2005.09.075",
+  "URL": "https://doi.org/10.1016/j.physletb.2005.09.075",
+  "_comment": [
+    "arXiv:hep-ph/0508044. theta13 = theta12^e sin(theta23) from a 1-2 charged-lepton rotation."
+  ]
+}

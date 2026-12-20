@@ -1,14 +1,14 @@
 {
   "schema": "witness/v1",
-  "producer": "computations/deltalambda/brane_tower_level_coordination_edge_probe.py",
+  "scriptFile": "computations/deltalambda/brane_tower_level_coordination_edge_probe.py",
   "computation": "brane-tower-level-coordination-edge",
   "description": "GAP-A-4 DERIVE-OR-WALL for the A=3 \u0394_\u03bb 3-body magnitude from the coordination-graph EDGE structure (jet-filtration depth), not the tower LEVEL. #4364's H\u2089 word (\u0394_A\u00b7\u0394_B\u207b\u00b9)\u00b3 uses only 2 of 3 cable-pairs = the path P\u2083 (2 edges); the physical triton is K\u2083 (3 edges). Forward edge ratio 3/2. This probe adds the third (wraparound) bond \u0394_C=(1 2)(0 1)(1 2) and measures whether a symmetric 3-edge word scales the amplitude by ~3/2 at O(h\u2074) (DERIVATION/NEAR-MISS) or breaks the Brunnian order-suppression and overshoots (WALL). 0 fit; \u03bc\u2083 only a target; nothing wired. Verdict: WALL(scope-a) \u2014 adding the third coordination bond BREAKS the Brunnian O(h\u2074) order-suppression (order drops toward 2), so the 3/2 edge count does NOT translate to a 3/2 amplitude; braid Brunnian-ness is fragile, the coordination-edge reading walls",
-  "timestamp": "2026-08-01T18:43:32.958496+00:00",
+  "timestamp": "2026-12-19T10:45:18.214429+00:00",
   "parameters": {
     "free_parameters": 0,
-    "q0": "1.1099785827513808",
-    "h": "0.209060298795639301677370394164",
-    "E0_MeV": "4.18598136329447621452746090153",
+    "q0": "1.10997858275138080759166909561",
+    "h": "0.209060298795639315430846213128",
+    "E0_MeV": "4.18598136329447589694506215879",
     "edge_ratio_K3_over_P3": "3/2",
     "needed_r_star": "1.58518518518518518518518518519",
     "dC_convention": "(0 2)=(1 2)(0 1)(1 2) \u21d2 \u0394_C=\u0394_B\u00b7\u0394_A\u00b7\u0394_B",
@@ -17,50 +17,50 @@
   "results": {
     "candidates": {
       "path_P3_2edge": {
-        "deficit": "0.0494257550551276345093706745026",
-        "c3_MeV": "0.206895289527522024891296792744",
-        "measured_h_order": "4.09821273508120310196579280777",
-        "c3_over_mu3": "0.439454735614957571986611709312",
+        "deficit": "0.0432820323040373355217121428118",
+        "c3_MeV": "0.181177780590209751434401461342",
+        "measured_h_order": "4.04571653978018997430182197431",
+        "c3_over_mu3": "0.384829610429502445697539212707",
         "grid_deficits": [
-          "0.0000513943191724080423652667657928",
-          "0.000822441140896215823898569931694",
-          "0.0134477322345213992766275974074"
+          "0.0000500771063169088035453186004067",
+          "0.000781844073200545171156113313638",
+          "0.0122012160164610305460109071295"
         ]
       },
       "triangle_K3_3edge": {
-        "deficit": "-45.2314371748042689980421220868",
-        "c3_MeV": "-189.3379530487556255955160385",
-        "measured_h_order": "1.77603037219936954332204309965",
-        "c3_over_mu3": "-402.162177248843724714350124256",
+        "deficit": "-135.115622808881923120052789449",
+        "c3_MeV": "-565.591478967905735266075991459",
+        "measured_h_order": "2.4051783763406646292965984759",
+        "c3_over_mu3": "-1201.34128922664769597722173207",
         "grid_deficits": [
-          "0.663501712612953178419561536355",
-          "0.0517992723234799081108748147885",
-          "-7.40641898850825797724777213639"
+          "0.616996214349224417221904686343",
+          "-0.270839973422561302130251358772",
+          "-16.1887594374350675863448256782"
         ]
       },
       "cyclic_S3_symmetric": {
-        "deficit": "-9.59709432969108436112222073288e-15",
-        "c3_MeV": "-4.01732580058659726915887680925e-14",
-        "measured_h_order": "0.295471766216897776290902114332",
-        "c3_over_mu3": "-8.53297748637764925479795414029e-14",
+        "deficit": "-1.08210029354847587548495184882e-14",
+        "c3_MeV": "-4.52965166200940160636231951845e-14",
+        "measured_h_order": "0.290960903954119133860833891743",
+        "c3_over_mu3": "-9.62118025065718268131333797461e-14",
         "grid_deficits": [
-          "3.7531015597289585373656719729e-15",
-          "-2.75404726981659945565136640941e-15",
-          "-5.60664946710442056961196415417e-15"
+          "4.27571121155408792392341136428e-15",
+          "-2.96503400458803558623764268503e-15",
+          "-6.34834143480546460029098453727e-15"
         ]
       }
     },
     "edge_count_hypothesis": {
-      "path_c3_MeV": "0.206895289527522024891296792744",
+      "path_c3_MeV": "0.181177780590209751434401461342",
       "path_reproduces_4364": false,
-      "three_halves_prediction_MeV": "0.310342934291283037336945189116",
-      "three_halves_pct_vs_mu3": "-34.0817896577563642020082436032",
-      "triangle_c3_MeV": "-189.3379530487556255955160385",
-      "triangle_order": "1.77603037219936954332204309965",
+      "three_halves_prediction_MeV": "0.271766670885314627151602192014",
+      "three_halves_pct_vs_mu3": "-42.275558435574633145369118094",
+      "triangle_c3_MeV": "-565.591478967905735266075991459",
+      "triangle_order": "2.4051783763406646292965984759",
       "triangle_brunnian_preserved": false,
       "triangle_matches_3half_pred": false,
-      "cyclic_c3_MeV": "-4.01732580058659726915887680925e-14",
-      "cyclic_order": "0.295471766216897776290902114332",
+      "cyclic_c3_MeV": "-4.52965166200940160636231951845e-14",
+      "cyclic_order": "0.290960903954119133860833891743",
       "cyclic_brunnian_preserved": false,
       "cyclic_matches_3half_pred": false
     },
@@ -72,8 +72,12 @@
       "mu3_inverted": false
     }
   },
-  "scriptCommitSha": "uncommitted",
+  "scriptCommitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd",
+  "scriptHash": "c05511aa8356",
+  "commitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd",
+  "engine": "python",
+  "computedAt": "2026-12-19T10:45:18.424171+00:00",
+  "durationMs": 0,
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808",
-  "q0AnchorReason": "recovered by transcription from this witness's own payload (key(s): parameters.q0). No producer was re-run and no number changed; the pin was always recorded, under a non-canonical key."
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
