@@ -188,6 +188,7 @@ export default chapter({
         "proton-borromean-assembly-pre-archimedean-proof",
         "proton-identity-second-mass-functional",
         "proton-identity-second-mass-functional-proof",
+        "proton-twelve-weight-zero-search",
         "muon-cone-bloch-mass",
         "muon-cone-bloch-mass-proof",
         "lepton-mass-rule-loop-form",
