@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-05T20:10:29.221405+00:00",
-  "commitSha": "2266629b17c4165a8700c452cfaf446985c2f8db",
+  "computedAt": "2026-12-20T22:19:00.095490+00:00",
+  "commitSha": "89e41621c09243b86d9ea3754d24e0433ae4acb1",
   "assertions": [
     {
       "name": "rows_found",
@@ -13,10 +13,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 10,
   "computation": "gg-trace-vs-contact-budget",
   "scriptFile": "gg_trace_vs_contact_budget_probe.py",
-  "scriptHash": "5a4bc1759d47",
+  "scriptHash": "48952154e348",
   "scriptCommitSha": "unknown",
   "precisionMetadata": {
     "compute_dps": 70,
@@ -28,16 +28,21 @@
     "python": "3.13.18",
     "numpy": "2.5.3",
     "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "cvxpy": "absent"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
-      "computations/probes/gg_trace_vs_contact_budget/gg_trace_vs_contact_budget_probe.py"
+      "gg_trace_vs_contact_budget_probe.py"
     ],
-    "reproduce": "python3 -u computations/probes/gg_trace_vs_contact_budget/gg_trace_vs_contact_budget_probe.py"
+    "reproduce": "python3 -u gg_trace_vs_contact_budget_probe.py"
   },
   "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "reads proton-pin h2-gg-atom witness and evaluator",
   "description": "PROBE scope (a): gamma-gamma V^3 bond trace ratio vs 2H contact budget; nothing wired.",
   "weight_family": "markov_y_lambda_convention_D",
@@ -120,6 +125,5 @@
   ],
   "max_minus_ln_rho": "0.00260825983752",
   "outcome": "ii",
-  "order_dependent": true,
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "order_dependent": true
 }
