@@ -3255,6 +3255,11 @@ import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle.TetAnglesExpSum
 import QOU.Transcendental.BraidKnotOctonion.LNaturalConcaveForm
 import QOU.Transcendental.BraidKnotOctonion.Li2qUniqueness
 import QOU.Transcendental.BraidKnotOctonion.LinkingCount
+import QOU.Transcendental.BraidKnotOctonion.LinkingCount.IotaEventuallyZeroOfDisjoint
+import QOU.Transcendental.BraidKnotOctonion.LinkingCount.LkConeVEventuallyOfStable
+import QOU.Transcendental.BraidKnotOctonion.LinkingCount.LkEqLkConeOfStable
+import QOU.Transcendental.BraidKnotOctonion.LinkingCount.DisjointOfSep
+import QOU.Transcendental.BraidKnotOctonion.LinkingCount.DisjointOfSep'
 import QOU.Transcendental.BraidKnotOctonion.LinkingInvariant.IsClosedCarrier
 import QOU.Transcendental.BraidKnotOctonion.LinkingInvariant.BaseConfNear
 import QOU.Transcendental.BraidKnotOctonion.LinkingInvariant.LkConeVEventuallyOf

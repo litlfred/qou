@@ -71,7 +71,7 @@
   "QOU/Transcendental/BraidKnotOctonion/L6a4VolumeMaximum.lean": 2,
   "QOU/Transcendental/BraidKnotOctonion/LNaturalConcaveForm.lean": 7,
   "QOU/Transcendental/BraidKnotOctonion/Li2qUniqueness.lean": 2,
-  "QOU/Transcendental/BraidKnotOctonion/LinkingCount.lean": 5,
+  "QOU/Transcendental/BraidKnotOctonion/LinkingCount.lean": 0,
   "QOU/Transcendental/BraidKnotOctonion/LinkingInvariant.lean": 3,
   "QOU/Transcendental/BraidKnotOctonion/LinkingWellDefinedReal.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/LobNearZero.lean": 6,
