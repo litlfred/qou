@@ -14,9 +14,6 @@
   "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChainVolume.lean": {
    "compact": "compactness gives a maximiser; the critical equation then pins it exactly at y = pi/4"
   },
-  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/BorromeanVolume.lean": {
-   "compact": "compactness gives a maximiser; the critical equation then pins it exactly at a = 3pi/4"
-  },
   "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSaddle.lean": {
    "compact": "compactness gives a minimiser; the critical equation then pins it exactly at 5pi/3"
   },
@@ -34,6 +31,9 @@
   },
   "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevEpsJetCut.lean": {
    "doc:numeric": "'truncat' here is the optimal truncation of the divergent series in h, not a saddle location; the saddle is exact: x0 = 5/6, cot = -sqrt3, critical equation 4 sin^2(pi x0) = 1 proved in Core/FourOneEpsJet (saddle_cscSq_eq_four)"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/BorromeanVolume/BorromeanFunctionalLe.lean": {
+   "compact": "borromeanFunctional_le: compactness gives a maximiser; the same declaration's critical equation (2 sin a)^2 = 2 sin(2a - pi) then pins it exactly at a = 3pi/4 (moved verbatim from BorromeanVolume.lean by the strangler split)"
   }
  }
 }
