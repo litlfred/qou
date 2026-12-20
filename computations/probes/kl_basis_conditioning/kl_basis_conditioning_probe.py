@@ -27,10 +27,69 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-import mpmath as mp
+from math import isqrt
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+
+
+# ---------------------------------------------------------------- rounded arithmetic
+# The working precision is modelled exactly: every intermediate result is a
+# Fraction rounded to P significant decimal digits (round half to even), so the
+# probe needs no floating point and no mp.dps setting. Decimal rather than binary
+# rounding; the digits-lost comparison is between bases at the same P.
+def round_sig(x: Fraction, P: int) -> Fraction:
+    if x == 0:
+        return x
+    sign = -1 if x < 0 else 1
+    a = abs(x)
+    e = len(str(a.numerator // a.denominator)) if a >= 1 else 0
+    if a < 1:
+        while a * 10 ** (-e + 1) < 1:
+            e -= 1
+    scale = Fraction(10) ** (P - e)
+    return sign * Fraction(round(a * scale)) / scale
+
+
+class Rounded:
+    __slots__ = ("x", "P")
+
+    def __init__(self, x, P):
+        self.x = round_sig(Fraction(x), P)
+        self.P = P
+
+    def _w(self, o):
+        return o.x if isinstance(o, Rounded) else Fraction(o)
+
+    def __add__(self, o):
+        return Rounded(self.x + self._w(o), self.P)
+
+    __radd__ = __add__
+
+    def __mul__(self, o):
+        return Rounded(self.x * self._w(o), self.P)
+
+    __rmul__ = __mul__
+
+    def __ne__(self, o):
+        return self.x != self._w(o)
+
+    def __eq__(self, o):
+        return self.x == self._w(o)
+
+
+def sci(x: Fraction) -> str:
+    """Exact scientific rendering of a nonnegative Fraction, three digits."""
+    if x == 0:
+        return "0"
+    e = 0
+    while x >= 10:
+        x /= 10
+        e += 1
+    while x < 1:
+        x *= 10
+        e -= 1
+    return f"{round(x * 100) / 100:.2f}e{e}"
 
 
 # ---------------------------------------------------------------- S_n combinatorics
@@ -223,9 +282,9 @@ def main() -> int:
     q0_str = (wit.get("derived_50_digit") or {}).get("q")
     if q0_str is None:
         raise SystemExit("could not read the muon pin from q-pinning-50-digit.witness.json")
-    mp.mp.dps = 60
-    v_str = mp.nstr(mp.sqrt(mp.mpf(q0_str)), 40, strip_zeros=False)
-    v = Fraction(v_str)
+    q0 = Fraction(q0_str)
+    v = Fraction(isqrt(q0.numerator * 10 ** 80 // q0.denominator), 10 ** 40)  # 40-digit truncation
+    v_str = f"{v.numerator // 10 ** 40}.{v.numerator % 10 ** 40:040d}"
     lines = [f"q0 (muon pin) = {q0_str[:42]}", f"v = sqrt(q0), 40 digits = {v_str}", ""]
     ok = {}
 
@@ -255,33 +314,38 @@ def main() -> int:
     lines.append("")
 
     def rel_err(num, ex):
-        scale = max(abs(mp.mpf(e.numerator) / e.denominator) for e in ex)
-        return max(abs(a - mp.mpf(e.numerator) / e.denominator) for a, e in zip(num, ex)) / scale
+        scale = max(abs(e) for e in ex)
+        return max(abs(a.x - e) for a, e in zip(num, ex)) / scale
+
+    def digits_lost(err, P):
+        """P minus the number of correct significant digits, floor(-log10 err), exactly."""
+        if err == 0:
+            return 0
+        k = 0
+        while err * 10 ** (k + 1) <= 1:
+            k += 1
+        return max(P - k, 0)
 
     def neg_terms(ex):
         return sum(1 for e in ex if e < 0)
 
-    lines.append(f"{'word':<24}{'P':>4}{'lost T':>9}{'lost C':>9}   neg coeffs T/C in result")
+    lines.append(f"{'word':<24}{'P':>4}{'lost T':>9}{'lost C':>9}{'err T':>11}{'err C':>11}   neg coeffs T/C in result")
     p3, p4, p5 = True, True, True
     for P in (15, 30):
         for n, name, w in WORDS:
             A = algebras[n]
-            mp.mp.dps = P
-            conv = lambda f: mp.mpf(f.numerator) / f.denominator
+            conv = lambda f, P=P: Rounded(f, P)
             xt = evaluate(w, "T", A, conv)
             xc = evaluate(w, "C", A, conv)
-            mp.mp.dps = 80
             et, ec = rel_err(xt, exact[name][0]), rel_err(xc, exact[name][1])
-            lt = P + (mp.log10(et) if et > 0 else -P)
-            lc = P + (mp.log10(ec) if ec > 0 else -P)
-            lt, lc = max(lt, mp.mpf(0)), max(lc, mp.mpf(0))
-            lines.append(f"{name:<24}{P:>4}{mp.nstr(lt, 3):>9}{mp.nstr(lc, 3):>9}   "
+            lt, lc = digits_lost(et, P), digits_lost(ec, P)
+            lines.append(f"{name:<24}{P:>4}{lt:>9}{lc:>9}{sci(et):>11}{sci(ec):>11}   "
                          f"{neg_terms(exact[name][0])}/{neg_terms(exact[name][1])}")
             if name in POSITIVE:
-                p3 &= bool(lt <= 1 and lc >= lt)
+                p3 &= lt <= 1 and lc >= lt
             else:
-                p4 &= bool(lc >= lt - 1)
-            p5 &= bool(lt <= 3 and lc <= 3)
+                p4 &= lc >= lt - 1
+            p5 &= lt <= 3 and lc <= 3
     ok["P3"], ok["P4"], ok["P5"] = p3, p4, p5
     lines.append("")
     for k in ("P1", "P2", "P3", "P4", "P5"):
