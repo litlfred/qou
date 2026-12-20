@@ -1,5 +1,11 @@
 {
-  "schema": "block-qa/v1",
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/measurement-observation/cell-expansion-connected",
+    "path": "folio/quantum-observable-universe/measurement-observation/cell-expansion-connected"
+  },
   "criteria": {
     "proof-narrative-lean-equiv": [
       {
@@ -19,6 +25,5 @@
         "notes": "Review for PR #13520, read against QOU/Core/CellExpansion.lean."
       }
     ]
-  },
-  "updated_at": "2026-12-19T04:09:54.000Z"
+  }
 }
