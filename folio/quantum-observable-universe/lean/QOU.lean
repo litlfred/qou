@@ -4780,6 +4780,16 @@ import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm.ExtendedSum
 import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm
 import QOU.Transcendental.MathlibExt.FiveTwoRogersReflection
 import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule
+import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.LogNegOfImNeg
+import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.LogNegOfPosReal
+import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.BranchShiftEqLogNeg
+import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.ReLogNegSqOfImPos
+import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.ReLogNegSqOfImNeg
+import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.ReLogNegSqOfPosReal
+import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.ReLogNegSqConjOfImPos
+import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.SumReLogNegSq
+import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.ReLogNegSqOfBranchRelation
+import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.ReVRealRootEqRogers
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsGaussPolyLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsGaussPolyLeHalfDecay
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsGaussWindowSubSqrtLe
