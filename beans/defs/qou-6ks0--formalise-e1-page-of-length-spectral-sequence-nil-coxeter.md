@@ -11,7 +11,7 @@ tags:
     - spectral-sequence
     - nil-coxeter
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-20T15:23:36Z
+updated_at: 2026-12-20T15:58:48Z
 parent: qou-rtxm
 ---
 
@@ -32,3 +32,7 @@ A Lean theorem: for an algebra with a basis split filtration whose top-weight mu
 
 
 2026-12-20: PR #16244 head cd4d7e650a0: general Coxeter step proved (IsHeckeTable.isLengthFiltered, topPart_eq_nilCoxeter, proj_coordDiff; coxeter_hecke_first_page). Remaining: Hecke structure constants for S_n (n>=4) and S_n as CoxeterLengthData / Mathlib CoxeterSystem; then promote the remark.
+
+
+
+2026-12-20: #16244 merged (first page, H_3). Follow-up PR #16310: every H_{n+1} (permLengthData, permHeckeC, perm_hecke_first_page_all; Hecke constants exist and are unique). E_1 = H(E_0) stays cited. Owner card posted on promoting the remark.
