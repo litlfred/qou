@@ -4700,6 +4700,8 @@ import QOU.Transcendental.MathlibExt.CechPrincipalCircleClassification
 import QOU.Transcendental.MathlibExt.CitedLatticeCountsReal
 import QOU.Transcendental.MathlibExt.ClausenSeries
 import QOU.Transcendental.MathlibExt.ComplexGaussianSumNonCancellation
+import QOU.Transcendental.MathlibExt.ComplexGaussianSumNonCancellation.NormTsumSubFinsetSumLe
+import QOU.Transcendental.MathlibExt.ComplexGaussianSumNonCancellation.NormCpowHalfSq
 import QOU.Transcendental.MathlibExt.CompositeEulerMaclaurin
 import QOU.Transcendental.MathlibExt.ConstantOffOnePoint
 import QOU.Transcendental.MathlibExt.ContactManifold

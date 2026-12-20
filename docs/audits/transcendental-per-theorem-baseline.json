@@ -253,6 +253,7 @@
   "QOU/Transcendental/Information/IdealGasFreeEnergy.lean": 5,
   "QOU/Transcendental/Information/SingleKnotPressure.lean": 2,
   "QOU/Transcendental/InformationTheory/QCollatz.lean": 14,
+  "QOU/Transcendental/Knot/FenchelPolygon.lean": 16,
   "QOU/Transcendental/LiftingDescent/MultiplicativeIntegralCurvature.lean": 5,
   "QOU/Transcendental/LiftingDescent/tm_dilogarithm_evaluation.lean": 1,
   "QOU/Transcendental/MassTheory/AlphaEmTwoLoopBlochSchwinger.lean": 4,
@@ -371,7 +372,7 @@
   "QOU/Transcendental/MathlibExt/CechRealLiftRefinement.lean": 6,
   "QOU/Transcendental/MathlibExt/CircleIntegralFinsetSum.lean": 6,
   "QOU/Transcendental/MathlibExt/ClausenFunctionMathlibFiller.lean": 4,
-  "QOU/Transcendental/MathlibExt/ComplexGaussianSumNonCancellation.lean": 7,
+  "QOU/Transcendental/MathlibExt/ComplexGaussianSumNonCancellation.lean": 5,
   "QOU/Transcendental/MathlibExt/CompositeEulerMaclaurin.lean": 1,
   "QOU/Transcendental/MathlibExt/ContSheafTorsor.lean": 4,
   "QOU/Transcendental/MathlibExt/CorrectedTrapezoid.lean": 8,
@@ -605,7 +606,6 @@
   "QOU/Transcendental/StandardModel/RibbonPantBernKosowerGluonVertex.lean": 7,
   "QOU/Transcendental/StandardModel/Su3Su2U1Z6ComplexGroupIso.lean": 16,
   "QOU/Transcendental/StochasticMechanics/MacroscopicStabilityEquivalence.lean": 2,
-  "QOU/Transcendental/ToricConicOpt/LagrangianCollisionFlowReal.lean": 2,
-  "QOU/Transcendental/Knot/FenchelPolygon.lean": 16
+  "QOU/Transcendental/ToricConicOpt/LagrangianCollisionFlowReal.lean": 2
  }
 }
