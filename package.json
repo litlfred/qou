@@ -3,7 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check:l1-complete": "bash scripts/library-check-warn.sh",
     "cat": "bun .github/cat.ts",
     "site:document": "bash scripts/site-step.sh document",
     "site:export": "bash scripts/site-step.sh export",

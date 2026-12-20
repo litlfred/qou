@@ -1,115 +1,87 @@
 # Round-trip blind audit, pass 5 (2026-12-19)
 
-Bean `qou-zqno` (RT-1, epic `qou-ncxf`). Previous pass:
-[pass 4](2026-12-19-roundtrip-blind-audit-pass4.md), with links back to
-passes 1 to 3.
+Bean `qou-da6d` (RT-3, epic `qou-ncxf`). Previous pass:
+[pass 4](2026-12-19-roundtrip-blind-audit-pass4.md) (method, legs and classes
+are the same; read §1 there).
 
-This pass **records findings and fixes no block.** One fix is included: a fix
-to the sampler (§4). Restatements, kind changes and moves of `lean.ref` are
-owner decisions (§5).
+This pass **records findings and fixes no block.** Every restatement, kind
+change or disclosure in §4 is an owner decision.
 
-## 1. Method
+## 1. Sample
 
-- Sampler: `scripts/roundtrip-blind-sample.py 60` on `main` `3368248bd4`.
-- Population: 849, in sha256(label) order.
-- Selection: the next 10 labels not audited in passes 1 to 4 (81 audited so far).
-- Legs:
-  - RT-1 A: Lean → English, blind.
-  - RT-1 B: English → Lean, blind, run on the 7 packets that were complete.
-- Adjudication is mine, against the real files. It is not blind.
+The same 60-packet draw from `scripts/roundtrip-blind-sample.py 60`
+(population 849, sha256(label) order), minus the 91 labels audited in passes
+1 to 4. Exactly 20 remained (P01 to P20). One label in the draw was skipped as
+`decl-not-found`: `prop:huygens-q-geodesic-caustic-and-belt-folding` (a
+`lean.ref` defect of the `qou-5d0x` class).
 
-Three packets were cut short by a sampler bug (§4). I re-extracted them after
-the fix and ran leg A again on the full statements.
+### Packet limitation (sampler defect)
 
-## 2. Sample and verdicts
+- **P05:** the statement split stopped at the `:=` inside the named argument
+  `(F := F)`, so the Lean statement was cut at `Function.Surjective (quot (F`
+  and the rest landed in the proof field (verified). The splitter must skip
+  `:=` inside parentheses.
 
-| # | label | leg-A flags (after re-run) | verdict |
+## 2. Lean proof class (leg B)
+
+| Class | Blocks |
+|---|---|
+| G | P01, P08 (thin), P11, P12, P16, P19 |
+| A | P06 (`z² = hz + 1`), P07 (`hP2`, `hP3`) |
+| T | P04, P05 |
+| W | P02, P03, P09, P10, P13, P15, P17, P18 |
+| T + A + W | P14 |
+| G/W | P20 |
+
+Many of these proofs call lemmas that are not in the packet, so the verdicts
+rest on the statement and the visible proof steps.
+
+## 3. Per-block findings
+
+**verified** = checked against the files by this session; **agent** = blind-leg
+finding not yet checked by hand.
+
+| # | Label | Lean | Findings |
 |---|---|---|---|
-| P01 | `prop:collision-gap-threshold` | opaque-helpers, possibly vacuous (1, 6a) | **faithful** to all five `.md` items. The "iff ≤ gap" clauses are least-element facts and are meant as such. |
-| P02 | `prop:loop-parameter-lift` | conclusion-in-hypothesis (conjuncts 1, 2) | **faithful.** Items 1 and 2 are one-line consequences, as the `.md` presents them; items 3 and 4 have real content. |
-| P03 | `prop:color-su3-from-g2` | none | **faithful to its scope note.** The `.md` says only the Sym² singlet step and the complex type of the colour triple are proved, and the headline is the first of these. |
-| P04 | `prop:phi-b-unitary-bar-odd` | opaque-helpers, redundant 4th conjunct | **faithful.** The `.md` itself calls item 3 "equivalently". The Lean takes any ring endomorphism, which is more general than the `.md`'s involution. |
-| P05 | `prop:pivotal-structures-torsor` | opaque-helpers | **faithful** |
-| P06 | `prop:murphy-basis` | vacuous | **referenced statement is true by construction** (F1) |
-| P07 | `prop:high-energy-impact-folding-rebound` | opaque-helpers, vacuous, conclusion-in-hypothesis, finite-case | **omnibus statement with filler conjuncts** (F2) |
-| P08 | `thm:markov-moves-trace-identities` | opaque-helpers | **faithful** |
-| P09 | `prop:strange-ratio-from-kaon-pion-core` | conclusion-in-hypothesis | **faithful.** The conclusion is substitution and cancellation (F3, note only). |
-| P10 | `prop:categorical-hodge-star-unique` | none | **faithful** |
+| P01 | prop:bond-order-le-three | G | Lean proves at most 3 nonzero pairwise-orthogonal vectors fit in ℝ³; the knot-operator context is unused, and the content sits in the modelling step that channels are orthogonal directions (agent). |
+| P02 | cor:descartes-braid-structure | W | 14 conjuncts from unshown lemmas; key step (ρ₃ on the multiplicity space is twisted reduced Burau) asserted without matrices (agent). |
+| P03 | prop:bar-t-duality-aether | W | Elementary polynomial facts; "nodes" at z = ±1 where the curve is nonsingular; equation may be a tautology if ι_* is defined by the parametrisation (agent). |
+| P04 | prop:schur-weyl-eightfold | T | Unfolds to Mathlib's `Nat.choose_eq_zero_iff`; status prose inside the statement (agent). |
+| P05 | prop:bloch-group-quotient-construction | T | Surjectivity and universal property of a quotient hold by construction; `pentagonGenerator` unused (agent). Packet truncated, see §1. |
+| P06 | prop:sequential-capture-variance-factor | A | Multiplicativity needs `z² = hz + 1`, the degenerate parameter; one item needs q to be an indeterminate (agent). |
+| P07 | prop:charm-lock-coefficient-from-bar-even-mass | A | Physics carried by `hP2`, `hP3`; after substitution the iff is g·g_C = [3]². Narrative item (3) argues in the wrong direction (norm form follows from the per-block equations, not conversely) (agent). |
+| P08 | prop:he4-two-row-dominance | G (thin) | Statement is conditional on a recorded numerical block fingerprint (verified). Legs A and C: the two-row share is 1 by construction at z = q³/(q²+1) for any braid, so the "≥ 0.80" claim is degenerate and ⁴He plays no role (agent). |
+| P09 | prop:molecular-bond-binding-from-trefoil-insertion | W | Linearity proved by `ring` under the name "bond energy" (agent). |
+| P10 | prop:six-canonical-knot-operators | W | Finite table check; no B₃ → S₃ homomorphism is built though the docstring says so; narrative is conditional on a definition that stipulates the result (agent). |
+| P11 | prop:cyclotomic-dimension-upper-bound | G | Genuine rank–nullity. Needs K odd and a definition of L_n; "primitive root" wording wrong; one hypothesis unused (agent). |
+| P12 | prop:shell-filling-rule | G | Thin wrapper; LP has no x_s ≤ 1 bound and no integrality, so "shell filling" does not follow from the LP as stated (agent). |
+| P13 | thm:woronowicz-3d-kostant-quillen-bismut-spinor | W | Structure-field consequences and ring identities under literature names; Λ_{2LC}, D_q^{3D} undefined (agent). |
+| P14 | thm:post-landing-sm-class-discharges | T + A + W | Hypothesis `hsub : Etow 9 ≤ 3 * Etow 3` is restated as the conclusion `¬ (3 * Etow 3 < Etow 9)` (verified). Item 1's hypothesis is the Koide relation in disguise; item 3 (zero proton width) assumes the proton is the lightest baryon; five unrelated items bundled (agent). |
+| P15 | prop:borromean-decuplet | W | Dimension counts for classical Sym³V identified with the image of the Hecke symmetriser without proof; characteristic-2/3 remark holds only at q = 1 (agent). |
+| P16 | prop:weighted-repulsion-global-minimum | G | Certificate-based minimality, identity recomputed by legs C and D. Each of the four geometries still has to be shown to admit a certificate (agent). |
+| P17 | prop:bring-trefoil-cinquefoil-channel | W | Four unrelated facts bundled; Gauss-sum part genuine; item (2) shows only that the order-5 action is trivial (agent). |
+| P18 | prop:colour-ladder-massive-kenyon-chain | W | Mostly q-field identities under physics names, including `q + q⁻¹ = 2 + (q + q⁻¹ − 2)`; "ordered field" too weak (square roots and tan needed); item 8 needs xy < 1 (agent). |
+| P19 | prop:block-rigidity | G | Elementary central-idempotent facts; sound (agent). |
+| P20 | prop:cpt-d6-d7-d8-closure | G/W | μ is an arbitrary unit, unconstrained in the statement (verified); with writhe(cpt w) = −writhe w the μ factors cancel, so the normaliser framing adds nothing; content is in the unshown `qcpt_law` (agent). |
 
-Leg B rebuilt the shape of each of the 7 complete packets. Where it diverged,
-the cause was a helper whose definition leg A could not see (`IsSigmaUnitary`,
-`qTrRight`, the pivotal data). None of these divergences is a defect of the
-block.
+Identities recomputed by the blind legs (none found false): P14 trace formula at
+z = q³/(q²+1) and the B_r relations, P15 quantum-dimension sum and symmetriser,
+P16 one-pair identity, P17 Gauss-sum identity, P18 items 2, 3 and 7.
 
-## 3. Findings
+## 4. Owner decisions raised (not applied)
 
-**F1. P06: `murphyBasisT` is a `Module.Basis`, so the referenced theorem holds by construction.**
-`murphyBasisT` is defined as `murphyBasis.map (algEquiv …).symm`
-(`BraidKnotOctonion/MurphyBasisCanonical.lean:58`). The referenced theorem,
-"linearly independent and spanning", is therefore the two fields every basis
-carries. The mathematics the `.md` states is that the Murphy elements
-`m_st = T*_{d(s)} x_λ T_{d(t)}` form a basis. That content lives in two
-places:
+1. **P14:** the conclusion `¬ (3·E(3) < E(9))` is a hypothesis restated. Drop it
+   from the package, or derive it. The bundle of five items is a split candidate.
+2. **P08:** the "≥ 0.80" dominance claim appears to hold with share 1 for any
+   braid at convention D. If confirmed, restate as that general fact.
+3. **W blocks P02, P03, P09, P10, P13, P15, P17, P18:** restate the Lean to the
+   `.md`, narrow the `.md` to the Lean, or split bundled statements.
+4. **T blocks P04, P05:** cite the Mathlib or by-construction fact as such.
+5. **Unstated hypotheses:** P11 (K odd), P12 (x_s ≤ 1, integrality), P18
+   (xy < 1, a real-closed field).
 
-- the construction of `MurphyBasis.murphyBasis`;
-- `murphyBasis_apply` (`BraidKnotOctonion/MurphyBasis.lean:137`), which
-  identifies the basis vectors.
+## 5. Running total
 
-Neither is the referenced declaration. Nothing is unproved. The reference
-points at the wrapper rather than at the content. Severity: medium. A reader
-who follows `lean.ref` sees a tautology.
-
-**F2. P07: an 86-conjunct omnibus statement, with filler conjuncts.**
-The statement holds about 30 sub-statements. Among them:
-
-- `(R_tail + R_unfold) − (R_tail + R_fold) = R_unfold − R_fold` (a ring identity);
-- the Hecke quadratic relation re-expanded as `T² = stepTwo • T + 1` from `(T − q)(T + qinv) = 0`;
-- concrete conductances on one `unitK4Net`.
-
-These sit beside substantive ones: network-quotient monotonicity, the
-Laplacian pull-back, and the Frobenius fold-energy bounds. The `.md` is
-correspondingly long. The fillers are not false. They make the block's claim
-hard to read, and they inflate what "proved" covers. Severity: medium. This is
-an exposition and Lean-shape issue.
-
-**F3. P09: the conclusion is an algebraic rearrangement (note only).**
-Substitute the three GMOR equalities, then cancel `B`. The physics is in the
-hypotheses, and the `.md` labels these honestly: GMOR is "external physics",
-and the core-equals-QCD-ratio identification is "named here". So this is
-consistent with the no-fitting and no-measured-values rules. No action.
-
-## 4. Sampler fix (included in this PR)
-
-`scripts/roundtrip-blind-sample.py` cut the statement at the first `:=` that
-was not inside `let` or `have`. A named argument such as `murphyBasisT (n := n)`
-also contains `:=`, so P01, P06 and P07 were truncated:
-
-| packet | characters before | characters after |
-|---|---|---|
-| P01 | 1150 | 1865 |
-| P06 | 77 | 157 |
-| P07 | 4751 | 12655 |
-
-The fix skips any `:=` at bracket depth above 0, counting `( [ { ⟨` against
-`) ] } ⟩`. I checked the pass-4 sample, and none of its 10 statements was
-affected.
-
-## 5. Owner decisions (none taken here)
-
-| finding | options | my recommendation |
-|---|---|---|
-| F1 (P06) | (a) repoint `lean.ref` at a statement that names the elements, e.g. `murphyBasis_apply` together with the basis; (b) leave as is | (a). It is cheap and the content already exists. |
-| F2 (P07) | (a) split the block into its separate propositions; (b) drop the filler conjuncts from the headline statement; (c) leave as is | (b) now; (a) the next time the block is edited. |
-| F3 | none | none |
-
-If nothing is decided, nothing changes; this document and bean `qou-zqno`
-hold the record.
-
-## 6. Running totals
-
-Pass 5 audited 10 blocks:
-
-- 8 are faithful, some with minor notes;
-- 2 have medium findings: P06 (the theorem holds by construction) and P07 (filler conjuncts).
-
-Across passes 1 to 5, 91 of 849 labels have now been audited.
+Passes 1 to 5 have audited **111** of 849 eligible blocks. The next pass needs a
+new draw (`scripts/roundtrip-blind-sample.py` with a larger N or an offset past
+60), after the P05 splitter fix.

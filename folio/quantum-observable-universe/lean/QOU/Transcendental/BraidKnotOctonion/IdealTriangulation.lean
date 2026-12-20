@@ -51,6 +51,7 @@
   -- Ref: [neumann-zagier1985] eq. (37)–(39)
 -/
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial
+import QOU.Transcendental.BraidKnotOctonion.KummerRadial.Kummer
 import BraidKnotOctonion.IdealTetrahedronShape
 
 namespace QOU.MathlibExt
