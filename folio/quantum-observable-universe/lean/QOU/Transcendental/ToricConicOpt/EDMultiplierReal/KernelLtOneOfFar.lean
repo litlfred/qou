@@ -12,7 +12,7 @@ Archimedean step: T3 kernel_lt_one_of_far
 set_option autoImplicit false
 set_option linter.dupNamespace false
 namespace QOU.Optimization.EDMultiplier
-open Real Filter Topology Matrix
+open Real Filter Topology
 open EDCoherentLocality QOU.Optimization.LagrangianCollisionFlow
 
 /-- **Explicit outer radius**: `K_n(γ) < 1` once `32 < (n − 1) γ⁴`. -/
