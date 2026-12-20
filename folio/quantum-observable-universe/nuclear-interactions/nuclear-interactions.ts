@@ -431,6 +431,7 @@ export default chapter({
         "lipkin-nogami-shared-core-qbeta-qalpha",
         "lipkin-nogami-shared-core-qbeta-qalpha-proof",
         "lipkin-nogami-shared-core-qbeta-qalpha-conjecture",
+        "deformed-level-pairing-shell-conjecture",
       ],
     }),
 

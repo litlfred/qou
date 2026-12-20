@@ -1702,12 +1702,12 @@
    ]
   },
   "AME2020_B_B11_MEV": {
-   "value": "76.20505529999999",
+   "value": "76.2050553",
    "kind": "measured",
    "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json), single source",
    "quantity": "total binding energy, 11B, MEV",
    "match": "AME2020 single source (owner, 2026-12-04)",
-   "reference": "76.20505529999999",
+   "reference": "76.2050553",
    "reference_key": "AME2020_B_B11_MEV",
    "typed_before": [
     "76.2054",
@@ -1741,24 +1741,24 @@
    ]
   },
   "AME2020_B_B9_MEV": {
-   "value": "56.31364169999999",
+   "value": "56.3136417",
    "kind": "measured",
    "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json), single source",
    "quantity": "total binding energy, 9B, MEV",
    "match": "AME2020 single source (owner, 2026-12-04)",
-   "reference": "56.31364169999999",
+   "reference": "56.3136417",
    "reference_key": "AME2020_B_B9_MEV",
    "typed_before": [
     "56.3145"
    ]
   },
   "AME2020_B_Be10_MEV": {
-   "value": "64.976306000000004",
+   "value": "64.976306",
    "kind": "measured",
    "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json), single source",
    "quantity": "total binding energy, 10Be, MEV",
    "match": "AME2020 single source (owner, 2026-12-04)",
-   "reference": "64.976306000000004",
+   "reference": "64.976306",
    "reference_key": "AME2020_B_Be10_MEV",
    "typed_before": [
     "64.9771",
@@ -1868,12 +1868,12 @@
    ]
   },
   "AME2020_B_C9_MEV": {
-   "value": "39.036809700000005",
+   "value": "39.0368097",
    "kind": "measured",
    "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json), single source",
    "quantity": "total binding energy, 9C, MEV",
    "match": "AME2020 single source (owner, 2026-12-04)",
-   "reference": "39.036809700000005",
+   "reference": "39.0368097",
    "reference_key": "AME2020_B_C9_MEV",
    "typed_before": [
     "39.0366"
@@ -1907,12 +1907,12 @@
    ]
   },
   "AME2020_B_F19_MEV": {
-   "value": "147.80136479999998",
+   "value": "147.8013648",
    "kind": "measured",
    "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json), single source",
    "quantity": "total binding energy, 19F, MEV",
    "match": "AME2020 single source (owner, 2026-12-04)",
-   "reference": "147.80136479999998",
+   "reference": "147.8013648",
    "reference_key": "AME2020_B_F19_MEV",
    "typed_before": [
     "147.80",
@@ -1921,12 +1921,12 @@
    ]
   },
   "AME2020_B_Fe56_MEV": {
-   "value": "492.25995279999997",
+   "value": "492.2599528",
    "kind": "measured",
    "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json), single source",
    "quantity": "total binding energy, 56Fe, MEV",
    "match": "AME2020 single source (owner, 2026-12-04)",
-   "reference": "492.25995279999997",
+   "reference": "492.2599528",
    "reference_key": "AME2020_B_Fe56_MEV",
    "typed_before": [
     "492.254"
@@ -2008,12 +2008,12 @@
    ]
   },
   "AME2020_B_He6_MEV": {
-   "value": "29.271119400000003",
+   "value": "29.2711194",
    "kind": "measured",
    "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json), single source",
    "quantity": "total binding energy, 6He, MEV",
    "match": "AME2020 single source (owner, 2026-12-04)",
-   "reference": "29.271119400000003",
+   "reference": "29.2711194",
    "reference_key": "AME2020_B_He6_MEV",
    "typed_before": [
     "29.26836",
@@ -2045,12 +2045,12 @@
    ]
   },
   "AME2020_B_Li6_MEV": {
-   "value": "31.993987199999996",
+   "value": "31.9939872",
    "kind": "measured",
    "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json), single source",
    "quantity": "total binding energy, 6Li, MEV",
    "match": "AME2020 single source (owner, 2026-12-04)",
-   "reference": "31.993987199999996",
+   "reference": "31.9939872",
    "reference_key": "AME2020_B_Li6_MEV",
    "typed_before": [
     "31.994",
@@ -2106,12 +2106,12 @@
    ]
   },
   "AME2020_B_Mg24_MEV": {
-   "value": "198.25704720000003",
+   "value": "198.2570472",
    "kind": "measured",
    "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json), single source",
    "quantity": "total binding energy, 24Mg, MEV",
    "match": "AME2020 single source (owner, 2026-12-04)",
-   "reference": "198.25704720000003",
+   "reference": "198.2570472",
    "reference_key": "AME2020_B_Mg24_MEV",
    "typed_before": [
     "198.25690",
@@ -2119,12 +2119,12 @@
    ]
   },
   "AME2020_B_N12_MEV": {
-   "value": "74.04131999999999",
+   "value": "74.04132",
    "kind": "measured",
    "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json), single source",
    "quantity": "total binding energy, 12N, MEV",
    "match": "AME2020 single source (owner, 2026-12-04)",
-   "reference": "74.04131999999999",
+   "reference": "74.04132",
    "reference_key": "AME2020_B_N12_MEV",
    "typed_before": [
     "74.0410"
@@ -2146,12 +2146,12 @@
    ]
   },
   "AME2020_B_N15_MEV": {
-   "value": "115.49190449999999",
+   "value": "115.4919045",
    "kind": "measured",
    "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json), single source",
    "quantity": "total binding energy, 15N, MEV",
    "match": "AME2020 single source (owner, 2026-12-04)",
-   "reference": "115.49190449999999",
+   "reference": "115.4919045",
    "reference_key": "AME2020_B_N15_MEV",
    "typed_before": [
     "115.49",
@@ -2171,12 +2171,12 @@
    ]
   },
   "AME2020_B_Ne20_MEV": {
-   "value": "160.64482400000002",
+   "value": "160.644824",
    "kind": "measured",
    "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json), single source",
    "quantity": "total binding energy, 20Ne, MEV",
    "match": "AME2020 single source (owner, 2026-12-04)",
-   "reference": "160.64482400000002",
+   "reference": "160.644824",
    "reference_key": "AME2020_B_Ne20_MEV",
    "typed_before": [
     "160.64486",
@@ -2278,12 +2278,12 @@
    ]
   },
   "AME2020_B_Si28_MEV": {
-   "value": "236.53684600000002",
+   "value": "236.536846",
    "kind": "measured",
    "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json), single source",
    "quantity": "total binding energy, 28Si, MEV",
    "match": "AME2020 single source (owner, 2026-12-04)",
-   "reference": "236.53684600000002",
+   "reference": "236.536846",
    "reference_key": "AME2020_B_Si28_MEV",
    "typed_before": [
     "236.54"

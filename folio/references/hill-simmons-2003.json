@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hill-simmons-2003",
+  "type": "article-journal",
+  "title": "Strong dynamics and electroweak symmetry breaking",
+  "author": [
+    {
+      "family": "Hill",
+      "given": "Christopher T."
+    },
+    {
+      "family": "Simmons",
+      "given": "Elizabeth H."
+    }
+  ],
+  "container-title": "Physics Reports",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "volume": "381",
+  "page": "235-402",
+  "DOI": "10.1016/S0370-1573(03)00140-6",
+  "URL": "https://arxiv.org/abs/hep-ph/0203079",
+  "note": "arXiv:hep-ph/0203079 (VERIFIED). UNVERIFIED: pages, DOI. Ingest: ingest/hill-simmons-2003.md."
+}

@@ -1210,8 +1210,15 @@
    "B_AME_MeV": "2072.63000000"
   }
  ],
- "wall_seconds": 45,
+ "wall_seconds": 48,
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "q0AnchorReason": "evaluates at mtc.q_at, the proton default"
+ "q0AnchorReason": "evaluates at mtc.q_at, the proton default",
+ "scriptFile": "ground_state_readout.py",
+ "scriptHash": "14814387b27e",
+ "scriptCommitSha": "unknown",
+ "commitSha": "8b5c25af3513316d73b242847690e22775b7b0db",
+ "engine": "python",
+ "computedAt": "2026-12-19T13:09:03.165282+00:00",
+ "durationMs": 0
 }

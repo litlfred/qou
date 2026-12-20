@@ -56,6 +56,7 @@ Archimedean (ℝ): `dH`, `‖·‖`, ordering `0 < z` — §7c.
 -/
 
 import QOU.Transcendental.MassTheory.HyperbolicNormalization
+import QOU.Transcendental.MassTheory.HyperbolicNormalization.ExistsNormalization
 import QOU.Transcendental.MassTheory.HyperbolicGeodesic
 import QOU.Transcendental.MassTheory.HyperbolicGeodesicZAxisUniqueness
 
