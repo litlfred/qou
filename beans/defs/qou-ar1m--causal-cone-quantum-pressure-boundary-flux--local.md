@@ -2,7 +2,7 @@
 # qou-ar1m
 $schema: bean/1.0.0
 title: 'Causal-cone quantum-pressure boundary flux, local-aeon jet-residual glide, and q -> 1+ sign reconciliation'
-status: todo
+status: in-progress
 type: task
 priority: high
 parent: qou-spz0
@@ -19,3 +19,7 @@ Category: math: gist formalisation. Verdict: open; math, goes on theme card G. C
 ## 2026-12-19 — bean hygiene (qou-w3yy)
 
 Front matter carried `id: qou-ar1m`, which beans does not read, in place of the `# qou-ar1m` line; replaced (no other change).
+
+## 2026-12-20 (thread "Explore q phase transitions for BAO and little red dots")
+- Part 3 done in PR #16100 (issue #16099): the lqg-adm table row now reads Big Bang = q→∞, heat death = q→1⁺, per the owner ruling of 2026-11-28. No other paper block carries the inverted reading on main.
+- Parts 1–2 (boundary-flux theorem, aeon-jet glide) still open.
