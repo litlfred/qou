@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T15:49:33.610386+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-20T17:12:28.123982+00:00",
+  "commitSha": "f5efb3562847211e56746e6d1194d4263365c7ee",
   "assertions": [
     {
       "name": "Delta_S: parity decomposition A = A_e + h A_o, B = B_e + h B_o, all parts in F",
@@ -162,10 +162,10 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0.5",
-      "source": "dropped/Q = 8.82e-10 = witness-vs-AME rel 8.821e-10"
+      "source": "dropped/Q = 8.82e-10 = witness-vs-AME rel 8.82e-10"
     },
     {
-      "name": "Q_BETA_MEV is σ-limited (quoted to σ/6), not truncated",
+      "name": "Q_BETA_MEV_AME is σ-limited (quoted to σ/6), not truncated",
       "computed": "1",
       "expected": "1",
       "passed": true,
@@ -189,7 +189,15 @@
       "source": "190.852 ppb, 0.208 σ — consistent, DIFFERENT dataset"
     },
     {
-      "name": "adopting the registry Q_beta moves c_3 by ≈ +0.31 (≈ 15 %) — a blast radius, put to the owner",
+      "name": "codata_constants.Q_BETA_MEV is the CODATA-2022 registry value (owner 2026-11-20, qou-0e2p)",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "Q_BETA_MEV = 0.78233355931 MeV"
+    },
+    {
+      "name": "adopting the registry Q_beta moves c_3 by ≈ +0.31 (≈ 15 %) — adopted (owner 2026-11-20; c_3 re-derived 2026-12-06, PRs #12428/#12448)",
       "computed": "1",
       "expected": "1",
       "passed": true,
@@ -198,11 +206,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 13,
   "computation": "qbeta-bar-odd-qq-coefficient-leg",
   "scriptFile": "qbeta_bar_odd_qq_coefficient_leg_probe.py",
-  "scriptHash": "1e334af24f99",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "f2d523db45fb",
+  "scriptCommitSha": "f5efb3562847211e56746e6d1194d4263365c7ee",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -210,14 +218,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -225,7 +234,7 @@
     ],
     "reproduce": "python3 -u computations/qbeta/qbeta_bar_odd_qq_coefficient_leg_probe.py"
   },
-  "description": "Q(q)-coefficient leg of the bar-odd element discriminator (#7118 §4a (i)). With F = Q(q+1/q) the bar-fixed field, the solution set of bar(aA+bB) = -(aA+bB) is an F-space of dimension 3 for BOTH Delta_S and Delta_L — over Q(q) the criterion is VACUOUS ((h/A, 0) always works). Restricting to bar-EVEN coefficients (a, b in F, the p<->n-neutral ones): Delta_S admits all of F^2, Delta_L exactly ONE q-dependent F-line (a:b) = (B_e:-A_e). Restricting to Q reproduces #7118 (F^2 vs {0}). The unique normalised bar-odd functional on Delta_L over F is a mixture a tr_q + b tr_{z_D} with ab != 0, and the Markov property at two levels forces ab (q - z_D)^2 = 0, so it is NOT a Markov trace for any z' — Option-G territory; its readout at the proton pin is recorded as a diagnostic, not proposed. Also corrects #7118 §5: Q_BETA_MEV = 0.78233341(61) is sigma-limited, not truncated; the 8.8e-10 is the rounding of the derived m_n literal inside the witness's own float64 reference Q_NEUTRON_MEV. The CODATA-2022 registry gives Q_beta = 0.78233355931(38), +191 ppb (0.3 sigma), which would move c_3 by ~+0.31 through 1/u^3 — a dataset choice put to the owner, not made.",
+  "description": "Q(q)-coefficient leg of the bar-odd element discriminator (#7118 §4a (i)). With F = Q(q+1/q) the bar-fixed field, the solution set of bar(aA+bB) = -(aA+bB) is an F-space of dimension 3 for BOTH Delta_S and Delta_L — over Q(q) the criterion is VACUOUS ((h/A, 0) always works). Restricting to bar-EVEN coefficients (a, b in F, the p<->n-neutral ones): Delta_S admits all of F^2, Delta_L exactly ONE q-dependent F-line (a:b) = (B_e:-A_e). Restricting to Q reproduces #7118 (F^2 vs {0}). The unique normalised bar-odd functional on Delta_L over F is a mixture a tr_q + b tr_{z_D} with ab != 0, and the Markov property at two levels forces ab (q - z_D)^2 = 0, so it is NOT a Markov trace for any z' — Option-G territory; its readout at the proton pin is recorded as a diagnostic, not proposed. Also corrects #7118 §5: Q_BETA_MEV = 0.78233341(61) is sigma-limited, not truncated; the 8.8e-10 is the rounding of the derived m_n literal inside the witness's own float64 reference Q_NEUTRON_MEV. The CODATA-2022 registry gives Q_beta = 0.78233355931(38), +191 ppb (0.3 sigma), which moves c_3 by ~+0.31 through 1/u^3. The owner adopted it on 2026-11-20 (qou-0e2p) and c_3 was re-derived on it on 2026-12-06 (PRs #12428, #12448); codata_constants.Q_BETA_MEV now carries it, and the AME value is read from codata_2022_source.Q_BETA_MEV_AME.",
   "parameters": {
     "q0_pin": "proton (q_parameter.Q_50_DIGIT_STR), exact Rational at readout",
     "convention": "D: z_D = q^3/(q^2+1); augmentation z = q",
@@ -273,13 +282,13 @@
       "status": "diagnostic readout; not proposed, not wired (NO FITTING)"
     },
     "q_beta_references": {
-      "codata_constants_Q_BETA_MEV": "0.7823334099999999999999999999999999999999999999999994098296040398407753",
-      "err": "0.0000006100000000000000000000000000000000000000000000000004695054444291958375",
+      "codata_constants_Q_BETA_MEV": "0.78233356",
+      "err": "3.8e-7",
       "precision_status": "sigma-limited (quoted to sigma/6), NOT truncated — #7118 §5 corrected",
-      "witness_reference_Q_NEUTRON_MEV": "0.7823334093099085",
+      "witness_reference_Q_NEUTRON_MEV": "0.78233340931",
       "witness_reference_type": "float",
       "m_n_literal_rounding_dropped_MeV": "6.90000e-10",
-      "rel_7118": "8.82094e-10",
+      "rel_7118": "8.81977e-10",
       "registry_Q_beta_MeV": "0.78233355931000000000",
       "registry_err_MeV": "3.80000e-7",
       "registry_source": "qou_substrate.codata: 'neutron-proton mass difference energy equivalent in MeV' = 1.29333251(0.00000038) minus 'electron mass energy equivalent in MeV'",

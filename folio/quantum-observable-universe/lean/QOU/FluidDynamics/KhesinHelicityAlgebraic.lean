@@ -19,7 +19,8 @@ Pure constructive algebraic & ordered-ring core (§7c / `qou-dk7p`) extracted fr
 2. **Division-free `[CommRing R]` unimodular inverse-adjugate & covector-vector pairing:**
    * `det_eq_one_of_mul_eq_one`: `M * N = 1 ∧ M.det = 1 ⟹ N.det = 1`
    * `adjugate_eq_of_mul_eq_one_of_det_one`: `M * N = 1 ∧ M.det = 1 ⟹ N.adjugate = M` (proved
-     purely via `N * N.adjugate = N.det • 1` without `Matrix.inv` or `Ring.inverse`!)
+     purely via `N * N.adjugate = N.det • 1` and the monoid fact that a left inverse equals a
+     right inverse, without `Matrix.inv` or `Ring.inverse`!)
    * `mulVec_dot_transpose_mulVec_of_mul_eq_one`: `N * M = 1 ⟹ (M *ᵥ ξ) ⬝ᵥ (Nᵀ *ᵥ A) = ξ ⬝ᵥ A`
 3. **Ordered-ring squared & absolute helicity bounds (`[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`):**
    * `helicity_sq_le_of_norm_sq_bound` & `abs_helicity_le_of_norm_sq_bound` (`0` `Real.sqrt`,
@@ -59,11 +60,8 @@ theorem adjugate_eq_of_mul_eq_one_of_det_one {n : Type*} [Fintype n] [DecidableE
     {M N : Matrix n n R} (hMN : M * N = 1) (hM : M.det = 1) : N.adjugate = M := by
   have hN : N.det = 1 := det_eq_one_of_mul_eq_one hMN hM
   have hadj : N * N.adjugate = 1 := by rw [Matrix.mul_adjugate, hN, one_smul]
-  calc N.adjugate = 1 * N.adjugate := (Matrix.one_mul _).symm
-    _ = (M * N) * N.adjugate := by rw [hMN]
-    _ = M * (N * N.adjugate) := Matrix.mul_assoc M N N.adjugate
-    _ = M * 1 := by rw [hadj]
-    _ = M := Matrix.mul_one M
+  -- In any monoid a left inverse equals a right inverse (`left_inv_eq_right_inv`).
+  exact (left_inv_eq_right_inv hMN hadj).symm
 
 /-- Algebraic helicity-density pairing invariance `(M ξ) ⬝ᵥ (Nᵀ A) = ξ ⬝ᵥ A` whenever `N * M = 1`. -/
 theorem mulVec_dot_transpose_mulVec_of_mul_eq_one {n : Type*} [Fintype n] [DecidableEq n]
