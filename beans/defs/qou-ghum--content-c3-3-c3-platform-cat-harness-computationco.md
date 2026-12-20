@@ -2,7 +2,7 @@
 # qou-ghum
 $schema: bean/1.0.0
 title: '[CONTENT C3] (platform, cat-harness): computation.consumers, and nested unknown-field reporting'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - content
     - upstream-fa
 created_at: 2026-10-04T16:35:55Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-20T12:30:00Z
 parent: qou-5lsb
 ---
 
@@ -23,3 +23,6 @@ Owner hard rule: no math or physics content is changed. Done-when must include t
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platform-migration story, not started in qou. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-20 fix up (tooling lane, session https://claude.ai/code/session_01Qmmkt4tjYwXRkDpmxdQaM7)
+cat-harness-tools PR 2705 (issue 2704) declares `computation.consumers` and makes the validator report nested unknown fields with their paths. Across qou the nested check adds 0 warnings. P-C holds: no qou edits. Close when it merges and qou re-pins.
