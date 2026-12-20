@@ -281,7 +281,7 @@
   "QOU/Transcendental/MassTheory/ArchimedeanTraceBridge.lean": 10,
   "QOU/Transcendental/MassTheory/B4NonSaturatingBracket.lean": 3,
   "QOU/Transcendental/MassTheory/BindingMassRung.lean": 2,
-  "QOU/Transcendental/MassTheory/BlochRigidity/Abstract.lean": 24,
+  "QOU/Transcendental/MassTheory/BlochRigidity/Abstract.lean": 3,
   "QOU/Transcendental/MassTheory/BlochRigidity/Derivative.lean": 15,
   "QOU/Transcendental/MassTheory/BlochRigidity/Regularity.lean": 8,
   "QOU/Transcendental/MassTheory/BlochRigidity/Smooth.lean": 23,
