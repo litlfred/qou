@@ -128,7 +128,8 @@ def main() -> int:
     print(f"G  = {mp.nstr(G, 25)}")
 
     # === Empirical c_4 from m_p anchor ===
-    m_e = mp.mpf("0.51099895069")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    m_e = +_CODATA_M_E
     m_p = mp.mpf(M_P_MEV_VALIDATION)
     hbar_q = 1 - qi
     vol_b3 = 8 * G

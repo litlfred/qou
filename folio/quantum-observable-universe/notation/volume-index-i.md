@@ -28,7 +28,7 @@ This volume covers [Quantum Universes](#chap:qu), [Dynamics of the Vacuum](#chap
 | [def:algebraic-quantum-volume](#def:algebraic-quantum-volume) | Algebraic quantum volume $\mathrm{Vol}_q(K)$ | The Mass Endomorphism | [`AlgebraicQuantumVolume`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.AlgebraicQuantumVolume/AlgebraicQuantumVolume) |
 | [def:arc-space](#def:arc-space) | Arc space $\mathcal{L}(X)$ of the brane tower | Lifting and Descent | [`QOU.LiftingDescent.ArcSpace`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.LiftingDescentRoot/QOU.LiftingDescent.ArcSpace) |
 | [def:mass-identity-C](#def:mass-identity-C) | Archimedean realisation: nonabelian multiplicative integration | The Mass Endomorphism | [`QOU.Torsion.MassIdentityC`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.ArchimedeanMassIdentity/QOU.Torsion.MassIdentityC) |
-| [def:bar-involution](#def:bar-involution) | Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections | Braids and Knots | [`QOU.BraidKnot.BarInvolutionDef.BarInvolution`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidsAndKnots.BarInvolution/QOU.BraidKnot.BarInvolutionDef.BarInvolution) |
+| [def:bar-involution](#def:bar-involution) | Bar-involution | Braids and Knots | [`QOU.BraidKnot.BarInvolutionDef.BarInvolution`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidsAndKnots.BarInvolution/QOU.BraidKnot.BarInvolutionDef.BarInvolution) |
 | [def:big-bang-state](#def:big-bang-state) | Big bang state (degree-$0$ trivial configuration) | Mechanics of the Aether | [`QOU.BigBangState`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.JetHorizon/QOU.BigBangState) |
 | [def:birthday-grading](#def:birthday-grading) | Birthday grading on a surreal-coefficient category | Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations | [`QOU.Observations.BirthdayGrading`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.BirthdayGrading) |
 | [def:boltzmann-constant](#def:boltzmann-constant) | Boltzmann constant in QOU natural units | Mechanics of the Aether | [`QOU.Information.thermalEnergy`](https://litlfred.github.io/qou/en/lean/qou/#/m/MechanicsOfTheAether.BoltzmannConstant/QOU.Information.thermalEnergy) |
@@ -190,7 +190,7 @@ This volume covers [Quantum Universes](#chap:qu), [Dynamics of the Vacuum](#chap
 | Notation for the categorical action | [sec:categorical-action-notation](#sec:categorical-action-notation) | Quantum Observable Universes |
 | Categorical-action notation for $\mathrm{SU}(2)$ | [ex:categorical-action-notation-su2](#ex:categorical-action-notation-su2) | Quantum Observable Universes |
 | Tanaka–Webster inner product notation | [sec:webster-inner-product](#sec:webster-inner-product) | Models of QOUs |
-| Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections | [def:bar-involution](#def:bar-involution) | Braids and Knots |
+| Bar-involution | [def:bar-involution](#def:bar-involution) | Braids and Knots |
 | Knot and link notation | [sec:knot-notation-convention](#sec:knot-notation-convention) | Braids and Knots |
 | Three uses of Markov in this paper | [rem:markov-disambiguation](#rem:markov-disambiguation) | Braids and Knots |
 | Bar-involution | [rem:bar-involution-properties](#rem:bar-involution-properties) | Braids and Knots |

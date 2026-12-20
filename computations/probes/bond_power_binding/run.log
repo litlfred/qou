@@ -1,0 +1,29 @@
+C1 passed: sum y f = 1 exactly at n = 6, 12
+alpha = E0 (tower) = 4.2274833556290305503 MeV
+C2 passed 2H: exact traces match tr_m_atom_zn to 1e-40
+C3 2H m=1: tr_b/tr_f == prod(a_m z + b_m) exactly: True
+C3 2H m=2: tr_b/tr_f == prod(a_m z + b_m) exactly: True
+C2 passed 4He: exact traces match tr_m_atom_zn to 1e-40
+C3 4He m=1: tr_b/tr_f == prod(a_m z + b_m) exactly: True
+C3 4He m=2: tr_b/tr_f == prod(a_m z + b_m) exactly: True
+
+| model | nucleus | m | tr_free | tr_bonded | ratio | B_log MeV | B_can0 MeV | B_AME MeV (comparison) |
+|---|---|---|---|---|---|---|---|---|
+| I | 2H | 1 | 0.2990150172 | 0.1519683392 | 0.5082297894 | 2.861252 | 0.62163738 | 2.2245662 ± 4.0e-7 |
+| I | 2H | 2 | 0.2990150172 | 0.3023040724 | 1.010999632 | -0.046246876 | -0.013904426 | 2.2245662 ± 4.0e-7 |
+| I | 4He | 1 | 0.0894099805 | 0.01123741766 | 0.1256841529 | 8.7677296 | 0.33047321 | 28.295662 ± 8.0e-7 |
+| I | 4He | 2 | 0.0894099805 | 0.09336719925 | 1.044259251 | -0.18308293 | -0.016729076 | 28.295662 ± 8.0e-7 |
+| II | 2H | 1 | 0.997126395 | 0.2465711983 | 0.2472817884 | 5.9067528 | 3.1729596 | 2.2245662 ± 4.0e-7 |
+| II | 2H | 2 | 0.997126395 | 1.029930317 | 1.032898459 | -0.13683894 | -0.13867803 | 2.2245662 ± 4.0e-7 |
+| II | 4He | 1 | 0.9942610477 | 0.01503416345 | 0.01512094181 | 17.720235 | 4.1396654 | 28.295662 ± 8.0e-7 |
+| II | 4He | 2 | 0.9942610477 | 1.095653712 | 1.10197791 | -0.41051681 | -0.4286358 | 28.295662 ± 8.0e-7 |
+
+Mass shift dM = M(m=2) - M(m=1) = -(B(2) - B(1)):
+  I 2H: dM_log = 2.9074989 MeV, dM_can0 = 0.63554181 MeV
+  I 4He: dM_log = 8.9508126 MeV, dM_can0 = 0.34720228 MeV
+  II 2H: dM_log = 6.0435918 MeV, dM_can0 = 3.3116376 MeV
+  II 4He: dM_log = 18.130752 MeV, dM_can0 = 4.5683012 MeV
+P1: SUPPORTED
+P2: SUPPORTED
+P3: SUPPORTED
+P4: SUPPORTED
