@@ -313,3 +313,6 @@ qou-qrsp completed (sweep re-run: 0 of 55 producers re-pad). qou-9f1c re-checked
 
 ## 2026-12-20 12:40Z batch D log
 Lane pass done: pz4m narrowed to its Lean defect (owner card P in this thread); sv7h, t0fc, h0v1 re-checked and noted (sv7h blocker done, research left; t0fc needs its own content card; h0v1 has 9 stale open PRs). Next: the rest of the lane list.
+
+## 2026-12-20 14:00Z batch D log
+Completed gpwr (pre-fix GP witnesses reproduce exactly) and qou-4pdh (Q_MP is 236 bits on main). qou-09lg narrowed. qou-515v claimed, fixed at the AME generator, PR next.
