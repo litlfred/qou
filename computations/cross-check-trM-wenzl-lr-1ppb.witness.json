@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-07T10:23:56.513615+00:00",
-  "commitSha": "e0fa8d7e50029b30e2e972daf610417359aee37d",
+  "computedAt": "2026-12-20T16:57:46.149931+00:00",
+  "commitSha": "2a095cc44df17214b60329489f52ef4f191dec04",
   "assertions": [
     {
       "name": "within_1ppb[deuteron][hoefsmit_vs_markov_peel]",
-      "computed": "2.55579e-50",
+      "computed": "6.59537e-51",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-9",
@@ -14,7 +14,7 @@
     },
     {
       "name": "within_1ppb[helium-3][hoefsmit_vs_markov_peel]",
-      "computed": "3.47527e-50",
+      "computed": "7.69723e-50",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-9",
@@ -22,7 +22,7 @@
     },
     {
       "name": "within_1ppb[neutron][hoefsmit_vs_markov_peel]",
-      "computed": "3.7883e-50",
+      "computed": "6.60972e-50",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-9",
@@ -30,7 +30,7 @@
     },
     {
       "name": "within_1ppb[proton][hoefsmit_vs_markov_peel]",
-      "computed": "2.33274e-50",
+      "computed": "1.6988e-50",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-9",
@@ -38,7 +38,7 @@
     },
     {
       "name": "within_1ppb[tritium][hoefsmit_vs_markov_peel]",
-      "computed": "4.37088e-50",
+      "computed": "1.10337e-49",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-9",
@@ -50,22 +50,25 @@
   "computation": "cross-check-trM-wenzl-lr-1ppb",
   "scriptFile": "cross_check_trM_wenzl_lr_1ppb.py",
   "scriptHash": "6f4a5bb0688c",
-  "scriptCommitSha": "613f9d8821ae2076c87b933a958cf85c2b092759",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e87a23f8d6fd6732"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -86,9 +89,9 @@
       "pair": "hoefsmit_vs_markov_peel",
       "compares_same_object": true,
       "scope_note": null,
-      "value_a": "0.57517224391777187083",
-      "value_b": "0.57517224391777187083",
-      "rel_diff": "2.55579e-50",
+      "value_a": "0.15196833920423160759",
+      "value_b": "0.15196833920423160759",
+      "rel_diff": "6.59537e-51",
       "within_1ppb": true
     },
     {
@@ -96,9 +99,9 @@
       "pair": "hoefsmit_vs_wenzl_lr",
       "compares_same_object": false,
       "scope_note": "disjoint tensor product vs canonical braid — the Wenzl LR identity does not apply to the canonical atomic braid (inter-nucleon arc crossings); see rho_k_full_via_wenzl_lr.py docstring",
-      "value_a": "0.57517224391777187083",
-      "value_b": "0.11183289906575560998",
-      "rel_diff": "0.805566",
+      "value_a": "0.15196833920423160759",
+      "value_b": "0.04748022697006177483",
+      "rel_diff": "0.687565",
       "within_1ppb": false
     },
     {
@@ -106,9 +109,9 @@
       "pair": "markov_peel_vs_wenzl_lr",
       "compares_same_object": false,
       "scope_note": "disjoint tensor product vs canonical braid — the Wenzl LR identity does not apply to the canonical atomic braid (inter-nucleon arc crossings); see rho_k_full_via_wenzl_lr.py docstring",
-      "value_a": "0.57517224391777187083",
-      "value_b": "0.11183289906575560998",
-      "rel_diff": "0.805566",
+      "value_a": "0.15196833920423160759",
+      "value_b": "0.04748022697006177483",
+      "rel_diff": "0.687565",
       "within_1ppb": false
     },
     {
@@ -116,9 +119,9 @@
       "pair": "hoefsmit_vs_markov_peel",
       "compares_same_object": true,
       "scope_note": null,
-      "value_a": "0.40376703685142817037",
-      "value_b": "0.40376703685142817037",
-      "rel_diff": "3.47527e-50",
+      "value_a": "0.058596253654436380219",
+      "value_b": "0.058596253654436380219",
+      "rel_diff": "7.69723e-50",
       "within_1ppb": true
     },
     {
@@ -126,9 +129,9 @@
       "pair": "hoefsmit_vs_wenzl_lr",
       "compares_same_object": false,
       "scope_note": "disjoint tensor product vs canonical braid — the Wenzl LR identity does not apply to the canonical atomic braid (inter-nucleon arc crossings); see rho_k_full_via_wenzl_lr.py docstring",
-      "value_a": "0.40376703685142817037",
-      "value_b": "0.041787715543397486616",
-      "rel_diff": "0.896505",
+      "value_a": "0.058596253654436380219",
+      "value_b": "0.011947976350683686255",
+      "rel_diff": "0.796097",
       "within_1ppb": false
     },
     {
@@ -136,9 +139,9 @@
       "pair": "markov_peel_vs_wenzl_lr",
       "compares_same_object": false,
       "scope_note": "disjoint tensor product vs canonical braid — the Wenzl LR identity does not apply to the canonical atomic braid (inter-nucleon arc crossings); see rho_k_full_via_wenzl_lr.py docstring",
-      "value_a": "0.40376703685142817037",
-      "value_b": "0.041787715543397486616",
-      "rel_diff": "0.896505",
+      "value_a": "0.058596253654436380219",
+      "value_b": "0.011947976350683686255",
+      "rel_diff": "0.796097",
       "within_1ppb": false
     },
     {
@@ -146,9 +149,9 @@
       "pair": "markov_peel_vs_wenzl_lr",
       "compares_same_object": false,
       "scope_note": "disjoint tensor product vs canonical braid — the Wenzl LR identity does not apply to the canonical atomic braid (inter-nucleon arc crossings); see rho_k_full_via_wenzl_lr.py docstring",
-      "value_a": "0.16097414544240738183",
-      "value_b": "0.012506597313451481983",
-      "rel_diff": "0.922307",
+      "value_a": "0.011237417659767421564",
+      "value_b": "0.0022543719531285815468",
+      "rel_diff": "0.799387",
       "within_1ppb": false
     },
     {
@@ -156,9 +159,9 @@
       "pair": "hoefsmit_vs_markov_peel",
       "compares_same_object": true,
       "scope_note": null,
-      "value_a": "0.98774368811580957163",
-      "value_b": "0.98774368811580957163",
-      "rel_diff": "3.7883e-50",
+      "value_a": "0.47513351715568221251",
+      "value_b": "0.47513351715568221251",
+      "rel_diff": "6.60972e-50",
       "within_1ppb": true
     },
     {
@@ -166,9 +169,9 @@
       "pair": "hoefsmit_vs_markov_peel",
       "compares_same_object": true,
       "scope_note": null,
-      "value_a": "1.1457596924573008697",
-      "value_b": "1.1457596924573008697",
-      "rel_diff": "2.33274e-50",
+      "value_a": "0.62932840220292191817",
+      "value_b": "0.62932840220292191817",
+      "rel_diff": "1.6988e-50",
       "within_1ppb": true
     },
     {
@@ -176,9 +179,9 @@
       "pair": "hoefsmit_vs_markov_peel",
       "compares_same_object": true,
       "scope_note": null,
-      "value_a": "0.22931010210455650733",
-      "value_b": "0.22931010210455650733",
-      "rel_diff": "4.37088e-50",
+      "value_a": "0.029144042360972065357",
+      "value_b": "0.029144042360972065357",
+      "rel_diff": "1.10337e-49",
       "within_1ppb": true
     },
     {
@@ -186,9 +189,9 @@
       "pair": "hoefsmit_vs_wenzl_lr",
       "compares_same_object": false,
       "scope_note": "disjoint tensor product vs canonical braid — the Wenzl LR identity does not apply to the canonical atomic braid (inter-nucleon arc crossings); see rho_k_full_via_wenzl_lr.py docstring",
-      "value_a": "0.22931010210455650733",
-      "value_b": "0.033470339711649018989",
-      "rel_diff": "0.854039",
+      "value_a": "0.029144042360972065357",
+      "value_b": "0.0089586796012834081961",
+      "rel_diff": "0.692607",
       "within_1ppb": false
     },
     {
@@ -196,9 +199,9 @@
       "pair": "markov_peel_vs_wenzl_lr",
       "compares_same_object": false,
       "scope_note": "disjoint tensor product vs canonical braid — the Wenzl LR identity does not apply to the canonical atomic braid (inter-nucleon arc crossings); see rho_k_full_via_wenzl_lr.py docstring",
-      "value_a": "0.22931010210455650733",
-      "value_b": "0.033470339711649018989",
-      "rel_diff": "0.854039",
+      "value_a": "0.029144042360972065357",
+      "value_b": "0.0089586796012834081961",
+      "rel_diff": "0.692607",
       "within_1ppb": false
     }
   ],
@@ -206,17 +209,17 @@
     "hoefsmit_vs_markov_peel": {
       "n": 5,
       "n_diverge": 0,
-      "max_rel_diff": "4.37088e-50"
+      "max_rel_diff": "1.10337e-49"
     },
     "hoefsmit_vs_wenzl_lr": {
       "n": 3,
       "n_diverge": 3,
-      "max_rel_diff": "0.896505"
+      "max_rel_diff": "0.796097"
     },
     "markov_peel_vs_wenzl_lr": {
       "n": 4,
       "n_diverge": 4,
-      "max_rel_diff": "0.922307"
+      "max_rel_diff": "0.799387"
     }
   }
 }

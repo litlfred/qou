@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "langacker-polonsky1993",
+  "type": "article-journal",
+  "title": "Uncertainties in coupling constant unification",
+  "author": [
+    {
+      "family": "Langacker",
+      "given": "Paul"
+    },
+    {
+      "family": "Polonsky",
+      "given": "Nir"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "volume": "47",
+  "page": "4028-4045",
+  "DOI": "10.1103/PhysRevD.47.4028",
+  "URL": "https://doi.org/10.1103/PhysRevD.47.4028",
+  "note": "arXiv:hep-ph/9210235. Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}
