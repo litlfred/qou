@@ -767,7 +767,7 @@
    "stage": 4
   },
   "QOU/Confinement/AtomicityGroupRank.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/Confinement/AtomicityLieChain.lean": {
    "stage": 4
