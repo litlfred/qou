@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-09T00:55:48.445988+00:00",
-  "commitSha": "0e515ce3aee7b05c6db0607f680d5d8a113e53ee",
+  "computedAt": "2026-12-16T21:42:00.274272+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "stage_t2_radiative_kln_born_and_atomic_symbolic_exact",
@@ -54,15 +54,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 23,
   "computation": "inner-gamma-w-radiative-box-beta-probe",
   "scriptFile": "inner_gamma_w_radiative_box_beta_probe.py",
   "scriptHash": "f18d64676808",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "7558df31cd8c98a95b1537e493e7e8907d9adacf",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 95,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 35,
     "truncation_bound": "1e-60"
   },
   "environment": {

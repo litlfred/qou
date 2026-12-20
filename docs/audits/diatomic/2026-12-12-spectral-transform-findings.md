@@ -33,3 +33,7 @@ Item 3, Compton unit. Proved identity `qCompton_numerator`: hbar_q * c_q^-1 = (1
 
 ## R-C against the kinetic-inertia offset u (PR 13827), preregistered
 Prereg 2026-12-12-rc-vs-kinetic-inertia-preregistration.md; probe computations/probes/diatomic_rc_u_probe.py. C profile, unit scaled by 1 / u / 1/u (u = sqrt q): 13/13, 9/13 (N2 +20.1, CO +16.9, I2 +17.1, HI +15.5 fail), 11/13 (F2 -15.9, Cl2 -15.8 fail). Predictions held (u-variants fail, scale 1 passes). So R-C without the u offset is the only variant the molecular data accepts, consistent with 13827's negative (u not absorbed). Limit: the failures are 0.5 to 5 points past the cut, so this separates by pass count but is weak; the window is the same narrow one, in-sample for 10 of 13.
+
+
+## Units erratum (2026-12-12, PR 13879)
+The unit written "lambda_C" here, with r_e/lambda_C = rho alpha = 0.0102, is l_E = hbar c/E_h = lambda_C/alpha^2 (r_e/lambda_C = rho/alpha = 192). Numbers and rankings are unchanged; see `UNITS.md`.

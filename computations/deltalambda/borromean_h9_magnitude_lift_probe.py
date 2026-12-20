@@ -52,6 +52,13 @@ hit it. "No seventh fit-based ansatz" + PROBE-4 KL-prune stand. Nothing wired.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys as _sys
 from pathlib import Path as _Path
 _COMP = _Path(__file__).resolve().parent.parent
@@ -264,7 +271,7 @@ def main() -> int:
 
     witness = {
         "schema": "witness/v1",
-        "producer": "computations/deltalambda/borromean_h9_magnitude_lift_probe.py",
+        "scriptFile": "computations/deltalambda/borromean_h9_magnitude_lift_probe.py",
         "computation": "borromean-h9-magnitude-lift",
         "description": (
             "DERIVE-OR-WALL for the A=3 Borromean 3-body MAGNITUDE. #4360 proved the "
@@ -365,7 +372,7 @@ def main() -> int:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(witness, indent=2))
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\nwitness -> {out.relative_to(_COMP.parent)}")
     return 0
 

@@ -1,0 +1,3 @@
+delta_S coords (1, sigma0, sigma1) = (h^2/2, -h/2, -h/2); exponents (0,1,1)
+raw trace -0.1062356398 Q 0.48284436 pct -38.2815
+framed N=2 trace -0.08211060579 Q 0.37319531 pct -52.2972

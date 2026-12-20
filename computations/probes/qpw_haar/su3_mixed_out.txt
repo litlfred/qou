@@ -1,0 +1,13 @@
+modular rank 715 of 715 in 0.1s
+S^2(u_11)-u_11 reduces mod (D-1) to {}
+S^2(u_22)-u_22 reduces mod (D-1) to {}
+S^2(u_33)-u_33 reduces mod (D-1) to {}
+h(u_11 S(u_11)) = 1/651
+h(u_22 S(u_22)) = 25/651
+h(u_33 S(u_33)) = 625/651
+rows 521907 built in 17.8s
+modular rank 5005 of 5005 in 3.9s
+S^2(u_11)-u_11 reduces mod (D-1) to {}
+S^2(u_22)-u_22 reduces mod (D-1) to {}
+S^2(u_33)-u_33 reduces mod (D-1) to {}
+h(c S(c)) = 1/425 predicted 1/425

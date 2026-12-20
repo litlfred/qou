@@ -73,8 +73,11 @@ import mpmath as mp  # noqa: E402
 mp.mp.dps = 70
 
 from witness_base import WitnessBuilder  # noqa: E402
+from q_parameter import q_str  # noqa: E402
 
-Q0_MP_PIN = "1.1099785955573347198997632204832250266562084087802"
+# q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter
+# so the muon pin stays one switch away (QOU_Q0_ANCHOR=muon).
+Q0_MP_PIN = q_str(50)
 
 
 def q_pochhammer(U: sp.Symbol, m: int) -> sp.Expr:
@@ -85,10 +88,10 @@ def q_pochhammer(U: sp.Symbol, m: int) -> sp.Expr:
 
 
 def habiro_trM(atom: dict, U: sp.Symbol) -> sp.Expr:
-    D = sp.sympify(atom["denom_in_u"], locals={"check_q": U})
+    D = sp.sympify(atom["denom_in_u"], locals={"check_q": U, "u": U})
     total = sp.Integer(0)
     for c in atom["habiro_coefficients"]:
-        total += sp.sympify(c["a_m"], locals={"check_q": U}) \
+        total += sp.sympify(c["a_m"], locals={"check_q": U, "u": U}) \
             * q_pochhammer(U, int(c["m"]))
     return sp.cancel(total / D)
 
@@ -164,9 +167,10 @@ def main() -> int:
     print()
 
     # numeric value at q0 (sanity)
-    q0 = mp.mpf(Q0_MP_PIN)
-    dq_num = complex(sp.N(dq.subs(q, sp.Float(str(q0), 50)), 30)).real
-    print(f"  Δtr_M(q₀) = {dq_num:.12f}  (numeric sanity at m_p-pin q₀)")
+    # Evaluated in SymPy at 50 digits and carried into mpmath as a decimal
+    # string (no float64 round trip).
+    dq_num = mp.mpf(str(sp.N(dq.subs(q, sp.Float(Q0_MP_PIN, 50)), 50)))
+    print(f"  Δtr_M(q₀) = {mp.nstr(dq_num, 13)}  (numeric sanity at m_p-pin q₀)")
     print()
 
     print("=" * 78)
@@ -194,7 +198,8 @@ def main() -> int:
     builder.add_data("delta_trM_closed_form", {
         "in_q": str(dq),
         "value_at_q_eq_1": str(dtrM_at_1),
-        "value_at_q0": mp.nstr(mp.mpf(str(dq_num)), 15),
+        "value_at_q0": mp.nstr(dq_num, 30),
+        "q0": Q0_MP_PIN,
     })
     builder.add_data("variable_expansions", {
         "u_habiro_sqrt_q": str(u_hab_ser),

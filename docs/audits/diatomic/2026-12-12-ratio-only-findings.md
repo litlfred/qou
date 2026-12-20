@@ -16,3 +16,7 @@ Preregistration check: R1 held (10/12, F2 and Cl2 fail). R3 held (8, borderline)
 - Ratios are no more discriminating than absolute lengths; H2 sets the same +6.6% bias. The ratio form does not rescue the halogens (F2, Cl2 stay at about -17%).
 - B_e ratios double the length error and add masses (data inputs), and the halogen B_e ratios fail by 44%.
 - Quantities that need an absolute length: B_e in cm^-1, any wavelength in nm or energy in eV for rotational/vibrational lines, r_e in angstrom. Expressed in E_h or a0 they still need alpha through |Q|/alpha (r_e/a0 = (|Q|/alpha) C(p)), so the unit class is not droppable for absolute rows; it is droppable for ratios, and for omega_e only after a kappa rule exists (none).
+
+
+## Units erratum (2026-12-12, PR 13879)
+The unit written "lambda_C" here, with r_e/lambda_C = rho alpha = 0.0102, is l_E = hbar c/E_h = lambda_C/alpha^2 (r_e/lambda_C = rho/alpha = 192). Numbers and rankings are unchanged; see `UNITS.md`.

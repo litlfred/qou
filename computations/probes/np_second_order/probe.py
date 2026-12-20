@@ -13,6 +13,7 @@ COMP = next(p for p in HERE.parents if p.name == "computations")
 sys.path.insert(0, str(COMP))
 import derived_masses as dm  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 set_compute_dps()
 q = sp.symbols("q", positive=True)
@@ -55,4 +56,4 @@ out["cells"] = rows
 for k, v in rows.items():
     print(f"{k:18s} {v['MeV']:>14s} {v['rel']:>12s} q=1:{v['at_q1']} lead={v['lead_0.1pct']}")
 print("F_need", out["F_need"])
-(HERE / "result.json").write_text(json.dumps(out, indent=1) + "\n")
+(HERE / "result.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")

@@ -29,4 +29,8 @@ export default proposition({
     "marginal-stability",
     "gap-a4",
   ],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/reeb-pn-magnitude-criticality-0.svg", blockIndex: 0, hash: "d8ece9608e01" },
+  ],
+
 });

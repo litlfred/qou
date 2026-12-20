@@ -48,7 +48,8 @@ COMPUTE_DIR = HERE.parent
 
 Q_0_50DPS = Q_50_DIGIT_STR
 
-M_E_MEV = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 M_P_MEV = mp.mpf(M_P_MEV_VALIDATION)  # CODATA validation (codata_constants registry)
 M_N_MEV = mp.mpf(M_N_MEV_VALIDATION)  # CODATA validation (codata_constants registry)
 M_HE3_MEV = mp.mpf("2808.39160743")

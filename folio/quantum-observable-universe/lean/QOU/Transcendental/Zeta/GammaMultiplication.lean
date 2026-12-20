@@ -1,12 +1,9 @@
-import MathlibExt.RootsOfUnityProduct
-import QOU.Core.GammaMultiplicationAlgebra
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.RingTheory.RootsOfUnity.Complex
+import QOU.Transcendental.Zeta.GammaMultiplication.PPos
 
 /-!
 # Gauss's multiplication formula for `Γ`, proved
 
-Archimedean step: T1 one_sub_exp_two_mul (the marker formerly named `gauss_multiplication`, now in the chain)
+Archimedean step: T1 P_add_one (the marker formerly named `gauss_multiplication`, now in the chain)
 
 For every `n ≥ 1` and every `z ∈ ℂ`,
 `∏_{k<n} Γ(z + k/n) = (2π)^{(n−1)/2} n^{1/2 − nz} Γ(nz)`
@@ -35,38 +32,12 @@ namespace QOU.Transcendental.Zeta.GammaMultiplication
 open Complex Finset RootsOfUnityProduct
 open scoped Real Topology
 noncomputable section
-
-/-- `1 - e^{2iθ} = -2i sin θ e^{iθ}`. -/
-theorem one_sub_exp_two_mul (θ : ℂ) : 1 - exp (2 * θ * I) = -2 * I * sin θ * exp (θ * I) := by
-  rw [sin, show 2 * θ * I = θ * I + θ * I by ring, exp_add]
-  have h1 : exp (-θ * I) * exp (θ * I) = 1 := by rw [← exp_add]; simp
-  have h2 : I * I = -1 := I_mul_I
-  linear_combination (-1 : ℂ) * h1 + (exp (-θ * I) * exp (θ * I) - exp (θ * I) * exp (θ * I)) * h2
-
-end
-end QOU.Transcendental.Zeta.GammaMultiplication
-
-namespace QOU.Transcendental.Zeta.GammaMultiplication
-open Complex Finset RootsOfUnityProduct
-open scoped Real Topology
-noncomputable section
 namespace GaussReal
 open Real Set
 
-/-- The product `P_n(x) = ∏_{k<n} Γ((x+k)/n)`. -/
-noncomputable def P (n : ℕ) (x : ℝ) : ℝ := ∏ k ∈ range n, Real.Gamma ((x + k) / n)
-
-/-- `P_n(x) > 0` for `x > 0`. -/
-theorem P_pos (n : ℕ) {x : ℝ} (hx : 0 < x) : 0 < P n x := by
-  rcases n.eq_zero_or_pos with rfl | hn
-  · simp [P]
-  refine prod_pos fun k _ => Gamma_pos_of_pos ?_
-  have : (0 : ℝ) < n := by exact_mod_cast hn
-  positivity
-
 /-- `P_n(x+1) = (x/n) P_n(x)`: the factor `Γ((x+n)/n)` is `(x/n) Γ(x/n)`. -/
 theorem P_add_one (n : ℕ) (hn : 0 < n) {x : ℝ} (hx : 0 < x) :
-    P n (x + 1) = x / n * P n x := by
+    gammaProd n (x + 1) = x / n * gammaProd n x := by
   have hnR : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
   have hG : Real.Gamma (x / n) ≠ 0 := (Gamma_pos_of_pos (by positivity)).ne'
   have key := QOU.Core.GammaMultiplicationAlgebra.translate_prod Real.Gamma (1 / n) x n
@@ -74,8 +45,8 @@ theorem P_add_one (n : ℕ) (hn : 0 < n) {x : ℝ} (hx : 0 < x) :
       rw [show 1 / (n : ℝ) * x = x / n by ring]
       exact Real.Gamma_add_one (by positivity))
   simp only [one_div, inv_mul_eq_div] at key
-  have hP1 : P n (x + 1) = ∏ k ∈ range n, Real.Gamma ((x + 1 + k) / n) := rfl
-  have hP : P n x = ∏ k ∈ range n, Real.Gamma ((x + k) / n) := rfl
+  have hP1 : gammaProd n (x + 1) = ∏ k ∈ range n, Real.Gamma ((x + 1 + k) / n) := rfl
+  have hP : gammaProd n x = ∏ k ∈ range n, Real.Gamma ((x + k) / n) := rfl
   rw [hP1, hP]
   refine mul_left_cancel₀ hG ?_
   rw [key]; ring

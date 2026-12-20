@@ -1,6 +1,6 @@
 # q-spiral step rule: held-out findings (issue 13793, PR 13794)
 
-Preregistration: 2026-12-12-qspiral-heldout-preregistration.md (commit e88150fd1, before the pages were opened). Probe: computations/probes/diatomic_qspiral_heldout_probe.py. NIST sheets in library/nist-webbook-{hydrogen-bromide,hydrogen-iodide,iodine-monochloride,lithium-dimer,disodium}/. Scope (a), Conditional only, nothing wired.
+Preregistration: 2026-12-12-qspiral-heldout-preregistration.md (commit e88150fd1, before the pages were opened). Probe: computations/probes/diatomic_qspiral_heldout_probe.py. NIST sheets in computations/data/nist-webbook-{hydrogen-bromide,hydrogen-iodide,iodine-monochloride,lithium-dimer,disodium}/. Scope (a), Conditional only, nothing wired.
 
 Rule (unchanged): r_e = a0 (|Q|/alpha)(1 + (p̄-1)/r), r^2 = q+1+1/q.
 

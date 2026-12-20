@@ -3,6 +3,7 @@ import json, mpmath as mp
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 set_compute_dps()
 q = mp.mpf("1.1099785827513808075916690956107688798744991218736")
 C = lambda p: (q**(p+1)-1)/(q**2-1)
@@ -13,7 +14,7 @@ S = {"H2": ("h2","H","H"), "HCl": ("hydrogen-chloride","H","Cl"), "HBr": ("hydro
      "F2": ("fluorine","F","F"), "Cl2": ("chlorine","Cl","Cl"), "Br2": ("bromine","Br","Br"), "I2": ("iodine","I","I"), "ICl": ("iodine-monochloride","I","Cl")}
 d = {}
 for m, (k, A, B) in S.items():
-    J = json.load(open(f"library/nist-webbook-{k}/constants.json")); c = J.get("X_state") or J["X_1Sigma_g_plus"]
+    J = json.load(open(f"computations/data/nist-webbook-{k}/constants.json")); c = J.get("X_state") or J["X_1Sigma_g_plus"]
     d[m] = dict(p=mp.mpf(per[A]+per[B])/2, r=mp.mpf(str(c["r_e"])), B=(mp.mpf(str(c["B_e"])) if "B_e" in c else None), mu=mass[A]*mass[B]/(mass[A]+mass[B]))
 pr = lambda m: C(d[m]["p"])
 res = {}
@@ -32,4 +33,4 @@ for m in d:
 for k in ("R1", "R2", "R3"):
     v = [x for n, x in res.items() if n.startswith(k)]
     print(k, "pass15:", sum(abs(x) <= 15 for x in v), "/", len(v))
-json.dump({k: mp.nstr(v, 8) for k, v in res.items()}, open("docs/audits/diatomic/2026-12-12-ratio-only-output.json", "w"), indent=1)
+json.dump({k: mp.nstr(v, 8) for k, v in res.items()}, open("docs/audits/diatomic/2026-12-12-ratio-only-output.json", "w"), indent=1, default=_mpf_strict_json_default)

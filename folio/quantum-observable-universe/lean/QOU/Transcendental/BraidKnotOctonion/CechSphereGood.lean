@@ -163,8 +163,8 @@ theorem dist_lt_of_mem_box {i : Fin 4} {a b c d η : ℝ} (hab : a < b) (hL : b 
 variable (G : Type) [TopologicalSpace G] [CommGroup G] [IsTopologicalGroup G] [DiscreteTopology G]
 
 /-- **Every open cover of `S²` has a good refinement** relative to the hemispheres. -/
-theorem hasGoodRefinement_sphere (𝒱 : Cover.{0} (⊤ : Opens S2)) (h𝒱 : IsOpenCover 𝒱) :
-    HasGoodRefinement (IsOpenCover (X := S2)) (tetCover hemi) (contPresheaf S2 G) 𝒱 := by
+theorem hasGoodRefinement_sphere (𝒱 : Cover.{0} (⊤ : Opens S2)) (h𝒱 : SupForm.IsOpenCover 𝒱) :
+    HasGoodRefinement (SupForm.IsOpenCover (X := S2)) (tetCover hemi) (contPresheaf S2 G) 𝒱 := by
   have hcov : (Set.univ : Set S2) ⊆ ⋃ i, ((𝒱.obj i : Opens S2) : Set S2) := by
     intro x _
     obtain ⟨i, hi⟩ := Opens.mem_iSup.1 (h𝒱 (Set.mem_univ x))
@@ -190,7 +190,7 @@ theorem hasGoodRefinement_sphere (𝒱 : Cover.{0} (⊤ : Opens S2)) (h𝒱 : Is
       exact ⟨hne.some, fun q hq => absurd hq (hj q)⟩
   choose ρ hρ using hsub
   let W : Cover.{0} (⊤ : Opens S2) := ⟨κ, D.fam, fun _ => homOfLE le_top⟩
-  have hW : IsOpenCover W := by
+  have hW : SupForm.IsOpenCover W := by
     intro x _
     obtain ⟨j, hj⟩ := hc x
     exact Opens.mem_iSup.2 ⟨j, hj⟩
@@ -205,7 +205,7 @@ instance hemiComputesCech_inst : HemiComputesCech G :=
 /-- **C3, now unconditional.** The 2-sphere carries `KummerSurfaceData` over all
 open covers. -/
 noncomputable def kummerSurfaceData_sphere' (n : ℕ) [NeZero n] :
-    KummerSurfaceData S2 n (IsOpenCover (X := S2)) :=
+    KummerSurfaceData S2 n (SupForm.IsOpenCover (X := S2)) :=
   kummerSurfaceData_sphere n
 
 end CentralExtension.Cech

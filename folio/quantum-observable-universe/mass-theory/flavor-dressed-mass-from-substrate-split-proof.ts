@@ -5,7 +5,7 @@ export default proof({
   title: "Proof of the aether-pure dressed-quark mass splitting",
   uses: [
     "prop:flavor-dressed-mass-from-aether-split",
-    "conj:flavor-split-aether-mass",
+    "ident:flavor-split-aether-mass",
     "lem:pair-skein-mass-formula",
     "prop:terminal-resolution",
     "def:flavor-dressing-functor",

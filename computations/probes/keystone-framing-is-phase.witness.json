@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T09:23:47.412367+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "computedAt": "2026-12-16T02:08:22.891551+00:00",
+  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "assertions": [
     {
       "name": "framing_is_pure_phase_fibre_probability_framing_free_all_blocks",
@@ -14,26 +14,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 6,
   "computation": "keystone-framing-is-phase",
   "scriptFile": "keystone_framing_is_phase.py",
-  "scriptHash": "0dab714e0c03",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "6941820ac7fb",
+  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -44,15 +45,15 @@
   "description": "Geometric W_lambda: the ribbon-twist framing theta_lambda^f is a PURE PHASE on the fibre. d_q(lambda)=[mark]_q (#3685/#3699) is real on the unit circle (= sin(m phi)/sin(phi) SU(2) character), so theta_lambda(zeta)=zeta^{c(lambda)} has |theta|=1 and the fibre probability |S_0lambda*theta^f|^2 = |S_0lambda|^2 = W_lambda(zeta) for EVERY block (framing phase cancels). Thus the observable W_lambda(q0)=d_q0^2/D^2 (the #3681 Habiro/probability ordering) is framing-FREE for all 7 blocks, not only the electron; the q0^{f*c} residual of #3701 is an amplitude-ordering artifact. Seifert framing pinned f=-1 (Sigma(2,3,5)=-1 surgery on the left trefoil; orbifold e=-1/30). Honest refocus: the open object is the modulus identification |S_0lambda^{Sigma(2,3,5)}|=d_zeta/D (the deferred colored Lawrence-Rozansky compute), NOT the framing. No fit.",
   "data": {
     "f_geom": -1,
-    "orbifold_euler": -0.03333333333333333,
+    "orbifold_euler": "-0.0333333333333333333333333333333333333333333333333333333333333",
     "q0_amplitude_residual": {
-      "(5,)": 0.35225239871280073,
-      "(4, 1)": 0.5935085498228317,
-      "(3, 2)": 0.811653735642081,
-      "(3, 1, 1)": 1.0,
-      "(2, 2, 1)": 1.232052482588431,
-      "(2, 1, 1, 1)": 1.6848956940864797,
-      "(1, 1, 1, 1, 1)": 2.8388734999511596
+      "(5,)": "0.352252439342567882348926820513303597408754696214055178199635",
+      "(4, 1)": "0.593508584051290603023777070219055928490136130718444114758691",
+      "(3, 2)": "0.811653754365758058132214822141752124918532537796506307552664",
+      "(3, 1, 1)": "1.00000000000000000000000000000000000000000000000000000000000",
+      "(2, 2, 1)": "1.23205245416676393126980451353563618484968142291699980148329",
+      "(2, 1, 1, 1)": "1.68489559691622032007890931933453654876143904310340228831673",
+      "(1, 1, 1, 1, 1)": "2.83887317250766638137278904418573560704794500488839580746641"
     }
   }
 }

@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-closed-edge-carries-turnback",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:closed-edge-carries-turnback",
+  "kind": "conjecture",
+  "title": "A closed edge carries the turnback",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-one-cell-edge-share-rule"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "edge-share"
+  ],
+  "leanRef": "qou:QOU.Nuclear.TurnbackTraceShare.ClosedEdgeCarriesTurnback",
+  "text": "closed-edge-carries-turnback.md",
+  "provenance": "authored"
+}

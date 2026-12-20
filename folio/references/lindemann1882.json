@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lindemann1882",
+  "type": "article-journal",
+  "title": "Ueber die Zahl $\\pi$",
+  "author": [
+    {
+      "family": "Lindemann",
+      "given": "F."
+    }
+  ],
+  "container-title": "Mathematische Annalen",
+  "volume": "20",
+  "page": "213-225",
+  "issued": {
+    "date-parts": [
+      [
+        1882
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01446522",
+  "note": "Proof that $\\pi$ is transcendental. Cited at thm:grothendieck-period-proton-pin-bridge, part 2 (transcendence degree of $\\mathbb{Q}[\\pi]$). Bibliographic data checked 2026-12-14 against EuDML (urn:eudml:doc:157031) and the DOI record."
+}

@@ -4,7 +4,7 @@ Committed before the probe `computations/probes/diatomic_bond_order_probe.py` ru
 
 ## Inputs
 - Bond order n per molecule from the InChI thread's table (`computations/probes/inchi_braid_map/molecule_table.json`, PR 13822, an ansatz: order b is b crossings, single kink, Hopf, trefoil): H2 1, HD 1, D2 1, N2 3, CO 3, HCl 1. InChI itself has no bond order; n is read from the structure.
-- kappa_X = mu_X (omega_e / E_h)^2 in E_h/a0^2 from NIST (library/nist-webbook-*), atomic masses, as in the earlier probe.
+- kappa_X = mu_X (omega_e / E_h)^2 in E_h/a0^2 from NIST (computations/data/nist-webbook-*), atomic masses, as in the earlier probe.
 
 ## Rule under test
 kappa_X = n_X * kappa_1, one unit kappa_1. The corpus does not supply kappa_1 (the V(c) value 0.04355 was 8.5 times too small), so the test is of the RATIOS only; the unit is taken from H2 (one free scale, declared).

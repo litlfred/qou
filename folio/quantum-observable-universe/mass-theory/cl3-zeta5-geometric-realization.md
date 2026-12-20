@@ -13,9 +13,9 @@ $\mathcal{P}_3 / \mathcal{P}_2$ in Goncharov's period filtration.
 **Open question**: which geometric or topological invariant
 realises this number on the archimedean side?
 
-### Three candidate identifications, in order of plausibility
+**Three candidate identifications, in order of plausibility**
 
-#### Candidate 1: hyperbolic 4-manifold volume on a Bring-natural cusped quotient
+**Candidate 1: hyperbolic 4-manifold volume on a Bring-natural cusped quotient**
 
 Goncharov (1995, 2002) and Beilinson–Levin connect $\mathrm{Li}_3$
 values at algebraic points to volumes of hyperbolic 4-manifolds
@@ -32,7 +32,7 @@ via the regulator $K_5^{\mathrm{ind}}(\overline{\mathbb{Q}}) \otimes \mathbb{Q}
 **Discharge target**: identify the specific 4-manifold and its
 $\mathbb{Q}$-coefficient in $\mathrm{Cl}_3(2\pi/5)$.
 
-#### Candidate 2: Chern–Simons of an icosahedrally-symmetric knot in $S^3$
+**Candidate 2: Chern–Simons of an icosahedrally-symmetric knot in $S^3$**
 
 The icosahedral group $A_5 \subset S_5$ acts on $\mathbb{P}^1(\mathbb{C})$
 with three orbits of size 12, 20, 30 (the icosahedral configuration).
@@ -57,7 +57,7 @@ for explicit $\alpha, \beta \in \mathbb{Q}$.
 
 > **Canonical refutation.** A PSLQ canonical experiment on the CS invariants of the seven Bring-natural torus-knot generators $\{T(2, 3), T(2, 5), T(2, 7), T(2, 9), T(3, 4), T(3, 5), T(5, 2)\}$ reveals that their Chern-Simons invariants are exactly rational (e.g., $\mathrm{CS}(T(2,5)) = 1/20, \mathrm{CS}(T(2,3)) = -1/12$). Therefore, their CS invariants cannot be expressed as non-trivial $\mathbb{Q}$-linear combinations of transcendental numbers like $\zeta(3)$ and $\mathrm{Cl}_3(2\pi/5)$. This strictly rules out torus knots as direct geometric realisations for this depth-3 period under Candidate 2.
 
-#### Candidate 3: iterated integral on $\overline{\mathcal{M}}_{0, 5}$
+**Candidate 3: iterated integral on $\overline{\mathcal{M}}_{0, 5}$**
 
 Goncharov's motivic fundamental groupoid of $\mathbb{P}^1 \setminus \{0, 1, \infty\}$
 generalises to $\overline{\mathcal{M}}_{0, 5}$, the moduli of 5
@@ -86,7 +86,7 @@ $\int_\gamma \omega$ on $\overline{\mathcal{M}}_{0, 5}$ whose
 period evaluates to $\mathrm{Cl}_3(2\pi/5)$ for the right contour
 $\gamma$ and form $\omega$.
 
-### Comparison: all three candidates are conjecturally equivalent
+**Comparison: all three candidates are conjecturally equivalent**
 
 The three candidates above are conjecturally **the same**
 mathematical content viewed through three lenses:
@@ -104,7 +104,7 @@ most directly compatible with the existing knot-theoretic framework;
 Candidate 1 is the cleanest from the period-theoretic side;
 Candidate 3 is most general.
 
-### Consequences of an explicit identification
+**Consequences of an explicit identification**
 
 Identifying *any one* of the three candidates explicitly would:
 

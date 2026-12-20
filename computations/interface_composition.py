@@ -25,6 +25,7 @@ Witness: `canonical-braid-interface-composition.witness.json`
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from typing import Iterable, Literal
 
 Nucleon = Literal["p", "n"]
@@ -33,27 +34,7 @@ Nucleon = Literal["p", "n"]
 # Known atoms (Z, N).  Extended beyond the {D, T, ³He, ⁴He}
 # magic-shell empirical bench to give richer (n_pp, n_pn, n_nn)
 # coverage for fitting α, β, γ.
-ATOM_TABLE: dict[str, tuple[int, int]] = {
-    "D":   (1, 1),
-    "T":   (1, 2),
-    "3He": (2, 1),
-    "4He": (2, 2),
-    "5Li": (3, 2),
-    "6He": (2, 4),
-    "6Li": (3, 3),
-    "6Be": (4, 2),
-    "7Li": (3, 4),
-    "7Be": (4, 3),
-    "8Be": (4, 4),
-    "8Li": (3, 5),
-    "8B":  (5, 3),
-    "9Be": (4, 5),
-    "9B":  (5, 4),
-    "10B": (5, 5),
-    "12C": (6, 6),
-    "14N": (7, 7),
-    "16O": (8, 8),
-}
+ATOM_TABLE: dict[str, tuple[int, int]] = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He", "5Li", "6He", "6Li", "6Be", "7Li", "7Be", "8Be", "8Li", "8B", "9Be", "9B", "10B", "12C", "14N", "16O")}
 
 
 def pppnnn_ordering(Z: int, N: int) -> list[Nucleon]:

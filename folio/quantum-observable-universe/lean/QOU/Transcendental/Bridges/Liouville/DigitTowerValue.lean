@@ -49,43 +49,11 @@ open QOU.Transcendental.Realisation.CutRealisation Filter
 /-- The ratio `1/10`. -/
 abbrev r : ℚ := 1 / 10
 
-theorem r_pos : (0 : ℚ) < r := by norm_num
-theorem r_le_one : r ≤ 1 := by norm_num
-
-theorem stage_mono (d : ℕ → Bool) : Monotone (stage r d) := by
-  refine monotone_nat_of_le_succ fun n => ?_
-  rw [stage_succ]
-  split_ifs
-  · have : (0 : ℚ) ≤ r ^ (n + 1).factorial := pow_nonneg r_pos.le _
-    linarith
-  · simp
-
-/-- `(n+1)! < (n+2)!`, as an exponent gap of at least one. -/
-theorem factorial_succ_lt (n : ℕ) : (n + 1).factorial + 1 ≤ (n + 2).factorial := by
-  have h1 : 1 ≤ (n + 1).factorial := Nat.one_le_iff_ne_zero.2 (Nat.factorial_ne_zero _)
-  rw [Nat.factorial_succ (n + 1)]
-  nlinarith
-
-/-- The tail bound, in the form `s_m − s_n ≤ 2 rⁿ⁺¹! − 2 rᵐ⁺¹!`. -/
-theorem stage_sub_le (d : ℕ → Bool) (n : ℕ) :
-    ∀ m, n ≤ m → stage r d m - stage r d n ≤ 2 * r ^ (n + 1).factorial
-      - 2 * r ^ (m + 1).factorial := by
-  intro m hm
-  induction m, hm using Nat.le_induction with
-  | base => simp
-  | succ m hm ih =>
-    have hgap : r ^ (m + 2).factorial ≤ r ^ (m + 1).factorial * r := by
-      rw [← pow_succ]
-      exact pow_le_pow_of_le_one r_pos.le r_le_one (factorial_succ_lt m)
-    have hinc : (if d (m + 1) then r ^ (m + 1).factorial else 0) ≤ r ^ (m + 1).factorial := by
-      split_ifs
-      · exact le_rfl
-      · exact pow_nonneg r_pos.le _
-    rw [stage_succ]
-    have hr : r = 1 / 10 := rfl
-    have hp : 0 ≤ r ^ (m + 1).factorial := pow_nonneg r_pos.le _
-    rw [hr] at hgap
-    nlinarith
+/-! The factorial exponent-gap, monotonicity, tail-rate and integer-clearing lemmas live in
+`QOU.Core.DigitTower` (over any commutative / strictly ordered commutative ring) and are
+re-exported here under their original names. -/
+export QOU.Core.DigitTower
+  (r_pos r_le_one stage_mono factorial_succ_lt stage_sub_le stage_mul_pow_int exponent_gap)
 
 /-- **The archimedean step.** The digit tower at `t = 1/10`, realised in `ℚ`
 with tail rate `2 · 10^{-(n+1)!}`. -/
@@ -96,16 +64,19 @@ def liouvilleStep (d : ℕ → Bool) : AdelicStep ℚ ℚ where
   tail n m hnm := by
     show |stage r d m - stage r d n| ≤ 2 * r ^ (n + 1).factorial
     rw [abs_le]
-    have h1 := stage_sub_le d n m hnm
-    have h2 := stage_mono d hnm
-    have h3 : 0 ≤ r ^ (m + 1).factorial := pow_nonneg r_pos.le _
-    have h4 : 0 ≤ r ^ (n + 1).factorial := pow_nonneg r_pos.le _
+    have hr0 : (0 : ℚ) ≤ r := (r_pos (b := (10 : ℚ)) (by norm_num) (by norm_num)).le
+    have h1 := stage_sub_le hr0 (by norm_num : 2 * r ≤ 1) d n m hnm
+    have h2 := stage_mono hr0 d hnm
+    have h3 : 0 ≤ r ^ (m + 1).factorial := pow_nonneg hr0 _
+    have h4 : 0 ≤ r ^ (n + 1).factorial := pow_nonneg hr0 _
     constructor <;> linarith
   rate_small ε hε := by
     obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one (half_pos hε) (by norm_num : r < 1)
     refine ⟨k, ?_⟩
+    have hr0 : (0 : ℚ) ≤ r := (r_pos (b := (10 : ℚ)) (by norm_num) (by norm_num)).le
+    have hr1 : r ≤ 1 := r_le_one (b := (10 : ℚ)) (by norm_num) (by norm_num)
     have : r ^ (k + 1).factorial ≤ r ^ k :=
-      pow_le_pow_of_le_one r_pos.le r_le_one
+      pow_le_pow_of_le_one hr0 hr1
         ((Nat.self_le_factorial (k + 1)).trans' (Nat.le_succ k))
     linarith
 
@@ -129,46 +100,18 @@ theorem exists_rat_eq_of_eventuallyZero {d : ℕ → Bool} (h : EventuallyZero d
   filter_upwards [eventually_ge_atTop N] with n hn
   rw [hN n hn]
 
-/-- The stage `N` is a fraction with denominator `10^{N!}`. -/
-theorem stage_mul_pow_int (d : ℕ → Bool) (N : ℕ) :
-    ∃ a : ℤ, stage r d N * 10 ^ N.factorial = a := by
-  induction N with
-  | zero =>
-    refine ⟨if d 0 then 1 else 0, ?_⟩
-    rw [stage_zero]; split_ifs <;> norm_num
-  | succ N ih =>
-    obtain ⟨a, ha⟩ := ih
-    have hle : N.factorial ≤ (N + 1).factorial := Nat.factorial_le (Nat.le_succ N)
-    refine ⟨a * 10 ^ ((N + 1).factorial - N.factorial) + if d (N + 1) then 1 else 0, ?_⟩
-    have hsplit : (10 : ℚ) ^ (N + 1).factorial =
-        10 ^ N.factorial * 10 ^ ((N + 1).factorial - N.factorial) := by
-      rw [← pow_add, Nat.add_sub_cancel' hle]
-    rw [stage_succ, add_mul, hsplit, ← mul_assoc, ha]
-    push_cast
-    congr 1
-    split_ifs
-    · rw [← hsplit, ← mul_pow]; norm_num
-    · simp
-
-/-- The exponent gap behind the Liouville estimate: `n·N! + 1 ≤ (N+1)!` for `n ≤ N`. -/
-theorem exponent_gap {n N : ℕ} (h : n ≤ N) : n * N.factorial + 1 ≤ (N + 1).factorial := by
-  have h1 : 1 ≤ N.factorial := Nat.one_le_iff_ne_zero.2 (Nat.factorial_ne_zero _)
-  have h2 : n * N.factorial ≤ N * N.factorial := Nat.mul_le_mul_right _ h
-  have h3 : (N + 1).factorial = N * N.factorial + N.factorial := by
-    rw [Nat.factorial_succ, Nat.succ_mul]
-  omega
-
 /-- The value lies above every stage. -/
 theorem stage_le_value (d : ℕ → Bool) (M : ℕ) : ((stage r d M : ℚ) : ℝ) ≤ liouvilleValue d := by
   have h := (realise_spec (liouvilleStep d).realCut (liouvilleStep d).located).1
-  exact h _ ⟨M, fun m hm => stage_mono d hm⟩
+  have hr0 : (0 : ℚ) ≤ r := (r_pos (b := (10 : ℚ)) (by norm_num) (by norm_num)).le
+  exact h _ ⟨M, fun m hm => stage_mono hr0 d hm⟩
 
 /-- **Infinitely many digits: a Liouville number.** -/
 theorem liouville_of_not_eventuallyZero {d : ℕ → Bool} (h : ¬ EventuallyZero d) :
     Liouville (liouvilleValue d) := by
   intro n
   set N := n + 1 with hNdef
-  obtain ⟨a, ha⟩ := stage_mul_pow_int d N
+  obtain ⟨a, ha⟩ := stage_mul_pow_int (B := (10 : ℤ)) (t := r) (by norm_num) d N
   -- a later nonzero digit
   have : ∃ M, N + 1 ≤ M ∧ d M = true := by
     by_contra hc
@@ -179,18 +122,21 @@ theorem liouville_of_not_eventuallyZero {d : ℕ → Bool} (h : ¬ EventuallyZer
   refine ⟨a, 10 ^ N.factorial, hb, ?_⟩
   have hpos : (0 : ℚ) < 10 ^ N.factorial := by positivity
   have hq : (stage r d N : ℚ) = a / 10 ^ N.factorial := by
-    rw [← ha]; field_simp
+    have ha' : stage r d N * (10 : ℚ) ^ N.factorial = a := by simpa using ha
+    rw [← ha']; field_simp
   have hqR : ((a : ℤ) : ℝ) / ((10 ^ N.factorial : ℤ) : ℝ) = ((stage r d N : ℚ) : ℝ) := by
     rw [hq]; push_cast; ring
   rw [hqR]
+  have hrp : (0 : ℚ) < r := r_pos (b := (10 : ℚ)) (by norm_num) (by norm_num)
+  have hr1 : r ≤ 1 := r_le_one (b := (10 : ℚ)) (by norm_num) (by norm_num)
   -- strict lower bound: the digit at M lifts the value above stage N
   have hgt : ((stage r d N : ℚ) : ℝ) < liouvilleValue d := by
     have h1 : stage r d N < stage r d M := by
       have hM' : stage r d (M - 1) + r ^ M.factorial = stage r d M := by
         obtain ⟨k, rfl⟩ : ∃ k, M = k + 1 := ⟨M - 1, by omega⟩
         rw [stage_succ, if_pos hdM]; simp
-      have hmono := stage_mono d (show N ≤ M - 1 by omega)
-      have : 0 < r ^ M.factorial := pow_pos r_pos _
+      have hmono := stage_mono hrp.le d (show N ≤ M - 1 by omega)
+      have : 0 < r ^ M.factorial := pow_pos hrp _
       linarith
     exact lt_of_lt_of_le (by exact_mod_cast h1) (stage_le_value d M)
   refine ⟨ne_of_gt hgt, ?_⟩
@@ -201,7 +147,7 @@ theorem liouville_of_not_eventuallyZero {d : ℕ → Bool} (h : ¬ EventuallyZer
   have hkey : 2 * r ^ (N + 1).factorial < 1 / ((10 : ℚ) ^ N.factorial) ^ n := by
     have hexp : n * N.factorial + 1 ≤ (N + 1).factorial := exponent_gap (by omega)
     have h1 : r ^ (N + 1).factorial ≤ r ^ (n * N.factorial + 1) :=
-      pow_le_pow_of_le_one r_pos.le r_le_one hexp
+      pow_le_pow_of_le_one hrp.le hr1 hexp
     have h2 : r ^ (n * N.factorial + 1) = 1 / ((10 : ℚ) ^ N.factorial) ^ n / 10 := by
       rw [pow_succ, pow_mul, ← pow_mul, mul_comm n N.factorial, pow_mul]
       simp only [r, one_div, inv_pow]

@@ -32,13 +32,38 @@ msgstr "基于线性规划的算子选择"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Semidefinite selection and dual stability"
-msgstr "半定选择与对偶稳定性"
+msgid "Semidefinite selection, shell closure, and level sufficiency"
+msgstr "半正定选择、壳层闭合与阶充分性"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Isospin Selection, Wigner $SU(4)$ Supermultiplets, and the Interface Band"
-msgstr "同位旋选择、维格纳 $SU(4)$ 超多重态与界面带"
+msgid "Phase stratification, physical cluster chambers, and LP duality"
+msgstr "相分层、物理集团室与 LP 对偶"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Algebraic primality and Convention-D bar parity"
+msgstr "代数素性与约定 D 杠宇称"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Two-Nucleon Isospin Selection and Cauchy Logarithmic Binding"
+msgstr "双核子同位旋选择与 Cauchy 对数结合"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "The Interface Band, Wigner $\\mathrm{SU}(4)$ Supermultiplets, and $A_3 \\cong D_3$ Crystal Geometry"
+msgstr "界面带、Wigner $\\mathrm{SU}(4)$ 超多重态与 $A_3 \\cong D_3$ 晶体几何"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Four-Row Jucys–Murphy Wigner Cusps, Monopole Drift, and Electroweak Running"
+msgstr "四行 Jucys–Murphy Wigner 尖点、单极漂移与电弱跑动"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Kirchhoff–Tellegen Port Reduction and Few-Body Primordial Binding"
+msgstr "Kirchhoff–Tellegen 端口约化与少体原初结合"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
@@ -57,8 +82,23 @@ msgstr "带类型的加赛德元与格拉姆加权的 $\\mathcal{Q}_q$ 值"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Transfer Matrices and Beta-Decay Transitions"
-msgstr "转移矩阵与 β 衰变跃迁"
+msgid "Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction"
+msgstr "转移矩阵、符号中子 $Q$-值与余单位约化"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "The $\\mathfrak{Q}_\\beta$ Spectral Bridge, Silver-Ratio Degeneracy, and Deficit Observability"
+msgstr "$\\mathfrak{Q}_\\beta$ 谱桥、白银比简并与亏损可观测性"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Gamow–Teller Selection, Type-B Boundary Poles, and Radiative Box Shifts"
+msgstr "Gamow–Teller 选择、B 型边界极点与辐射盒位移"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Cabibbo Exchange Moments, Behrens–Bühring Shape Factors, and Axial Meson-Exchange Currents"
+msgstr "Cabibbo 交换矩、Behrens–Bühring 形状因子与轴矢介子交换流"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
@@ -72,8 +112,18 @@ msgstr "原子辫质量：交叉分次局部性与 CPT 闭合"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Branching $Q$-Value Factorisation"
-msgstr "分支 $Q$ 值分解"
+msgid "Per-Nucleon Channel Decomposition, Spectator Normalisation, and Parity Dispatch"
+msgstr "逐核子通道分解、旁观者归一化与宇称分派"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Frobenius Positivity Filtering, Seniority Preformation, and Prolate $Q_\\alpha$ Tunneling"
+msgstr "Frobenius 正性滤波、资历预形成与长椭球 $Q_\\alpha$ 隧穿"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Few-Body Halo Geometry, Simplicial Regime Boundaries, and Davies–Nix Droplet Slopes"
+msgstr "少体晕几何、单纯形区制边界与 Davies–Nix 液滴斜率"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
@@ -82,10 +132,35 @@ msgstr "对产生与任意子坍缩"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Beta-Stability Closure"
-msgstr "β 稳定性闭合"
+msgid "The Canonical Binding Lagrangian, Tetrahedral Mirror Framing, and Two-Row Isobaric Parabolas"
+msgstr "典范结合拉格朗日量、四面体镜像标架与双行同量异位抛物线"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Extensive Color-Tube Channels, Exact $B^{**}$ Difference Laws, and Isobaric Rearrangement"
+msgstr "广延色管通道、精确 $B^{**}$ 差分律与同量异位重排"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
 msgid "Varying Euler Characteristic, Mirror Bundle, and Geometric Universality"
 msgstr "变化的欧拉示性数、镜像丛与几何普适性"
+
+#~ msgctxt "title"
+#~ msgid "Semidefinite selection and dual stability"
+#~ msgstr "半定选择与对偶稳定性"
+
+#~ msgctxt "title"
+#~ msgid "Isospin Selection, Wigner $SU(4)$ Supermultiplets, and the Interface Band"
+#~ msgstr "同位旋选择、维格纳 $SU(4)$ 超多重态与界面带"
+
+#~ msgctxt "title"
+#~ msgid "Transfer Matrices and Beta-Decay Transitions"
+#~ msgstr "转移矩阵与 β 衰变跃迁"
+
+#~ msgctxt "title"
+#~ msgid "Branching $Q$-Value Factorisation"
+#~ msgstr "分支 $Q$ 值分解"
+
+#~ msgctxt "title"
+#~ msgid "Beta-Stability Closure"
+#~ msgstr "β 稳定性闭合"

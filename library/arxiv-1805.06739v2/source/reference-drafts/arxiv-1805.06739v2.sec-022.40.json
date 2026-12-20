@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.40",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "[R08] G. Roos, Exceptional symmetric domains, in: Bruce Guilling et al. (eds.), Symmetries in Complex Analysis, AMS, Contemporary Mathe-matics 468 (2008) 157-189; arXiv:0801.4076 [math.CV].",
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  }
+}

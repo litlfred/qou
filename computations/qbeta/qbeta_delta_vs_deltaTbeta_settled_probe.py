@@ -84,7 +84,7 @@ sys.path[:0] = [str(_COMPUTATIONS),
                 str(_COMPUTATIONS / "hecke"),
                 str(_COMPUTATIONS / "substrate")]
 import mpmath as mp
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 from chi_monotone_transfer import chi_all_lambda
 from closed_form_tau_M import compute_tau_M_nucleon_H3
 from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric

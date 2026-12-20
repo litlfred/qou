@@ -1,0 +1,40 @@
+{
+ "l=1": {
+  "eigenvalues": {
+   "s**4": 4,
+   "s**(-8)": 2
+  },
+  "expected_q^(4 L.S)": {
+   "s**4": 4,
+   "s**(-8)": 2
+  },
+  "B1": true
+ },
+ "l=2": {
+  "eigenvalues": {
+   "s**8": 6,
+   "s**(-12)": 4
+  },
+  "expected_q^(4 L.S)": {
+   "s**8": 6,
+   "s**(-12)": 4
+  },
+  "B1": true
+ },
+ "l=3": {
+  "eigenvalues": {
+   "s**12": 8,
+   "s**(-16)": 6
+  },
+  "expected_q^(4 L.S)": {
+   "s**12": 8,
+   "s**(-16)": 6
+  },
+  "B1": true
+ },
+ "B3_dim_q_V_half": "(s**4 + 1)/s**2",
+ "B3_framed_curl_normalised_trace": "s**2/(s**4 + 1)",
+ "B2_log_weight_per_L.S_in_units_log_q": 4,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact sympy U_q(sl2) monodromy on V_l (x) V_1/2; never reads q0"
+}

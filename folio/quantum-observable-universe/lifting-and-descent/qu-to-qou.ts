@@ -6,8 +6,7 @@ export default theorem({
   title: "Quantum universe with observability and categorical lifting is a QOU",
   tags: ["main-theorem", "qou", "yekutieli", "descent"],
   examples: ["ex:qu-to-qou-su2"],
-  uses: [
-    "prop:yekutieli-lifting",
+  uses: ["def:quantum-universe-model", "prop:yekutieli-lifting",
     "lem:unit-tangent-euler-number",
     "lem:riemann-hurwitz",
   ],

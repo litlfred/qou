@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T21:28:52.329394+00:00",
-  "commitSha": "0f870c65032f26d79ef299355d5ae0153bfeed3e",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-15T13:34:16.024631+00:00",
+  "commitSha": "d96b9ed84a1a4db56fad96f035cfcb1f16296085",
   "assertions": [
     {
       "name": "j_at_q1_eq_128",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 23,
+  "durationMs": 18,
   "computation": "lever1-descartes-eq-qfamily-geometry",
   "scriptFile": "lever1_descartes_eq_qfamily_geometry.py",
-  "scriptHash": "6fb29aaabb43",
-  "scriptCommitSha": "ca73dcc1820c0935a92c642ce2d5aa91fb4aee39",
+  "scriptHash": "ff20c0a87d78",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,14 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e186e42e6d8dd38a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

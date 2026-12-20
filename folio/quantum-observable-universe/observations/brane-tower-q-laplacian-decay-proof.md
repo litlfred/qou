@@ -12,4 +12,4 @@ $$
 $$
 Squaring, multiplying by $c_k^2$ and summing over modes gives, by Parseval, $\|T(\rho) - \hbar_q^2\Delta_q\rho\| \leq \hbar_q^4\|\Delta_q^2\rho\|$.
 
-**Step 4: The series.** For $0 \leq x < 1$ the geometric series gives $\sum_{n \geq 1} (-1)^{n+1} x^n = x/(1+x)$. For $x \geq 1$ the terms $x^n$ do not tend to $0$, so $\sum_{n\geq 1} x^n$ diverges. The formal check is `QOU.Observations.BraneTowerResolvent.brane_tower_q_laplacian_decay`, which proves items 1 and 2 in the coordinates $c_k$ (as inequalities between sums of squares) and item 3 mode by mode. $\square$
+**Step 4: The series.** For $0 \leq x < 1$ the geometric series gives $\sum_{n \geq 1} (-1)^{n+1} x^n = x/(1+x)$. For $x \geq 1$ the terms $x^n$ do not tend to $0$, so $\sum_{n\geq 1} x^n$ diverges. Items 1 and 2 hold in the coordinates $c_k$, as inequalities between sums of squares, and item 3 holds mode by mode. $\square$

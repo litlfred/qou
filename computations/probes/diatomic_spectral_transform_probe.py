@@ -3,9 +3,10 @@ docs/audits/diatomic/2026-12-12-spectral-transform-preregistration.md. mpmath on
 import json, sys, os, mpmath as mp
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'qou-substrate', 'python'))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
 set_compute_dps()
 q = mp.mpf("1.1099785827513808075916690956107688798744991218736"); qi = 1/q
-alpha = 1/mp.mpf("137.035999177"); a0 = mp.mpf("0.529177210903")
+alpha = 1/mp.mpf("137.035999177"); a0 = (mp.mpf(_codata_value("Bohr radius")) * 10**10)
 base = (q-1)**2/q/alpha; r = mp.sqrt(q+1+qi)
 per = dict(H=1, C=2, N=2, O=2, F=2, Cl=3, Br=4, I=5)
 S = {"H2": ("h2","H","H","X_state"), "HCl": ("hydrogen-chloride","H","Cl","X_state"), "N2": ("nitrogen","N","N","X_state"),
@@ -16,7 +17,7 @@ S = {"H2": ("h2","H","H","X_state"), "HCl": ("hydrogen-chloride","H","Cl","X_sta
 HELD = {"HBr", "HI", "ICl"}
 d = {}
 for m, (k, A, B, key) in S.items():
-    J = json.load(open(f"library/nist-webbook-{k}/constants.json")); c = J.get(key) or J["X_1Sigma_g_plus"]
+    J = json.load(open(f"computations/data/nist-webbook-{k}/constants.json")); c = J.get(key) or J["X_1Sigma_g_plus"]
     d[m] = (mp.mpf(per[A]+per[B])/2, mp.mpf(str(c["r_e"]))/a0)
 sym = lambda n, a, b: (a**n-b**n)/(a-b)
 Cf = lambda p: (q**(p+1)-1)/(q**2-1)
