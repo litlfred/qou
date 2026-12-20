@@ -4778,6 +4778,15 @@ import QOU.Transcendental.Nuclear.FiveTwoEnvelopeAssembly
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeInstance
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeSum
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring
+import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring.HasDerivAtLogNegOfSlitPlane
+import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring.HasDerivAtLogNegOfReal
+import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring.HasDerivAtDeformedVPath
+import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring.HasDerivAtDeformedVEnvelope
+import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring.HasDerivAtRe
+import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring.HasDerivAtReDeformedVEnvelope
+import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring.DVdyEqZeroIffExp
+import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring.ExistsIntDVdyMul
+import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring.ReDVdyMulEqZeroOfReal
 import QOU.Transcendental.Nuclear.FiveTwoExtendIdentification
 import QOU.Transcendental.Nuclear.FiveTwoFlattenedPentagon
 import QOU.Transcendental.Nuclear.FiveTwoLevelSevenAssembly
