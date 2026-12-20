@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dhoker-green-gurdogan-vanhove2017",
+  "type": "article-journal",
+  "title": "Modular graph functions",
+  "author": [
+    {
+      "family": "D'Hoker",
+      "given": "Eric"
+    },
+    {
+      "family": "Green",
+      "given": "Michael B."
+    },
+    {
+      "family": "Gürdoğan",
+      "given": "Ömer"
+    },
+    {
+      "family": "Vanhove",
+      "given": "Pierre"
+    }
+  ],
+  "container-title": "Communications in Number Theory and Physics",
+  "volume": "11",
+  "issue": "1",
+  "page": "165-218",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "DOI": "10.4310/CNTP.2017.v11.n1.a4",
+  "URL": "https://arxiv.org/abs/1512.06779",
+  "note": "Fields verified 2026-12-18 against arXiv:1512.06779v2 and the INSPIRE record."
+}
