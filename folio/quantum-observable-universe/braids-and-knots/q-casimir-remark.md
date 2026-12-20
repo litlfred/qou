@@ -3,4 +3,4 @@ $$
   C_q  =  E F  +  \frac{q^{-1}\,K + q\,K^{-1} - (q + q^{-1})}
                         {(q - q^{-1})^2}.
 $$
-By [existence](#prop:q-casimir-exists), $C_q$ is central and acts on the $(2j+1)$-dimensional highest-weight module $V_j$ as the scalar $[j]_q\,[j+1]_q$, where $[n]_q = (q^n - q^{-n})/(q - q^{-1})$. Centrality makes $C_q$ an endomorphism of the identity functor on $\mathbf{Rep}(\mathrm{SU}_q(2))$, the categorical counterpart of the angular-momentum-squared operator.
+By [existence](#prop:q-casimir-exists), $C_q$ is central, and by [its eigenvalue](#rem:q-casimir-eigenvalue) it acts on the $(2j+1)$-dimensional highest-weight module $V_j$ as the scalar $[j]_q\,[j+1]_q$, where $[n]_q = (q^n - q^{-n})/(q - q^{-1})$. Centrality makes $C_q$ an endomorphism of the identity functor on $\mathbf{Rep}(\mathrm{SU}_q(2))$, the categorical counterpart of the angular-momentum-squared operator.

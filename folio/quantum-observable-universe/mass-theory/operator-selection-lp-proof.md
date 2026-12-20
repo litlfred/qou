@@ -1,10 +1,10 @@
 The whole argument rests on one observation: the NF basis contains the identity $b_1 = \mathbf{1}$, so the first row of the Gram matrix is the objective vector, $G_{1j} = \mathrm{tr}_M(\mathbf{1} \cdot b_j) = t_j$. This supplies an explicit dual certificate directly and locates the common optimal value of the two programs. The price, discussed in [the degeneracy of the program](#rem:operator-selection-lp-degeneracy), is that the bound the certificate gives is the constraint $t \cdot x \geq 0$ itself.
 
-## Item 1: the objective is bounded by its own constraint
+**Item 1: the objective is bounded by its own constraint**
 
 The Frobenius constraint at $i = 1$ reads $(Gx)_1 = \sum_j G_{1j} x_j = \sum_j t_j x_j \geq 0$, because $G_{1j} = t_j$. So every feasible $x$ has non-negative objective.
 
-## Item 2: weak duality
+**Item 2: weak duality**
 
 Let $x$ be primal-feasible and $(y_0, y, w)$ dual-feasible. Substitute the dual
 equality $t_j = y_0 + \sum_i G_{ij} y_i + w_j$ into the objective and regroup:
@@ -20,7 +20,7 @@ constraint, the second by Frobenius positivity together with $y_i \geq 0$,
 the third by the box together with $w_j \geq 0$. Every primal value
 therefore bounds every dual value from above.
 
-## Items 3 and 4: the identity-row certificate
+**Items 3 and 4: the identity-row certificate**
 
 The point $y_0 = 0$, $y = e_1$, $w = 0$ has $y \ge 0$ and $w \ge 0$, and its dual
 equality reads $t_j = G_{1j}$, which holds; its dual value is

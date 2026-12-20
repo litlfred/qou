@@ -131,6 +131,7 @@ sys.path.insert(0, str(ROOT / "tools" / "pyhecke" / "python"))
 sys.path.insert(0, str(COMP / "substrate"))
 sys.path.insert(0, str(COMP))
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
@@ -146,7 +147,7 @@ except Exception:  # pragma: no cover
     _HAVE_WB = False
 
 mp.mp.dps = 50
-ISO = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2), ("6Li", 3, 3)]
+ISO = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li")]
 
 
 def ame():

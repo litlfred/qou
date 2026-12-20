@@ -130,7 +130,7 @@ def main() -> int:
         "Skein S(B) interpretation. NO FITTING — all targets are "
         "computed from CODATA via the Borromean formula."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     w.add_parameter("q_0", mp.nstr(Q, 25))
     w.add_parameter("h", mp.nstr(H, 25))
     w.add_parameter("G_catalan", mp.nstr(G, 25))

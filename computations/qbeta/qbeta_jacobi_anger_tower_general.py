@@ -70,6 +70,13 @@ Ref: computations/qbeta/qbeta_reeb_tower_jacobi_anger_physical_weight.py
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import sys
 from fractions import Fraction as Fr
 from pathlib import Path
@@ -308,7 +315,7 @@ def main():
         "physical_weight_reference_residual_n3": mp.nstr(PHYSICAL_WEIGHT_RESIDUAL_N3, 6),
         "n3": results,
     }
-    print(json.dumps(out, indent=2))
+    print(json.dumps(out, indent=2, default=_mpf_strict_json_default))
 
     # Witness emission
     try:

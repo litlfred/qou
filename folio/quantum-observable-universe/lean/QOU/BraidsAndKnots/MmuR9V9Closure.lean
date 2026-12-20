@@ -196,7 +196,7 @@ theorem habiroT25_framing_family_exists (q : ℝ) :
     ∃ (framing : ℕ → ℝ → ℝ),
       framing 5 q = habiroT25 q ∧
       ∀ n, framing n q = quantumInt 3 q / (n : ℝ) ^ 2 := by
-  -- Ref: [jones1985] doi:10.2307/1971403 (Jones polynomial of T(2,n))
+  -- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2 (Jones polynomial of T(2,n))
   -- Ref: [habiro2004cyclotomic] arXiv:math/0209324 (Habiro ring of unity)
   refine ⟨fun n _ => quantumInt 3 q / (n : ℝ) ^ 2, ?_, fun _ => rfl⟩
   unfold habiroT25

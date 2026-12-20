@@ -1,4 +1,5 @@
-import QOU.Transcendental.Zeta.HasseFractionalDividedPower.HasDerivAtSub
+import QOU.Transcendental.Zeta.HasseFractionalDividedPower.InjOnSub
+import QOU.Transcendental.Realisation.HasseDeltaRealisation
 
 /-!
 # The Hasse terms as moments of a divided power of complex index
@@ -8,7 +9,8 @@ divided power:
 `Δ_n(s) = ∫₀¹ u^n γ_{s−1}(ℓ(u)) du`, with `ℓ(u) = −log(1 − u)` and `γ_a(x) = x^a/Γ(a+1)`
 (`delta_eq_integral_dividedPower`). The factor `u^n` is the Newton ideal `(t^n)`.
 
-At natural index everything is algebra (`MathlibExt.HasseDividedPower`):
+At natural index everything is algebra (`MathlibExt.HasseDividedPower`,
+`QOU.Core.HasseDeltaNegNat`):
 `γ_m(ℓ) = Σ_N c(N,m) u^N/N!` with `c` the Stirling numbers of the first kind, the integral is
 `u^N ↦ 1/(N+1)`, and `Δ_n(1) = 1/(n+1)`. On the coefficient side `Δ_n(−m) = φ_n(m)
 = (−1)^n n! S(m+1, n+1)` (`delta_neg_nat`).
@@ -46,30 +48,13 @@ namespace QOU.Transcendental.Zeta.HasseFractionalDividedPower
 open Set MeasureTheory Complex
 open QOU.Transcendental.Zeta.HasseConvergence
 
-theorem injOn_sub : InjOn sub (Ioi 0) := by
-  intro x _ y _ h
-  simp only [sub, sub_right_inj] at h
-  simpa using Real.exp_injective h
-
 theorem neg_log_one_sub_sub (t : ℝ) : -Real.log (1 - sub t) = t := by
   simp [sub]
 
-/-! ## The coefficient side and Ramanujan's master theorem -/
+/-! ## The coefficient side and Ramanujan's master theorem
 
-/-- **`Δ_n(−m) = φ_n(m) = (−1)^n n! S(m+1, n+1)`**: at negative integers the Hasse term is the
-coefficient sequence of `F_n`. -/
-theorem delta_neg_nat (n m : ℕ) :
-    delta n (-(m : ℂ)) = (HasseNewton.d n m : ℂ) ∧
-      (HasseNewton.d n m : ℂ) =
-        (-1 : ℂ) ^ n * (n.factorial : ℂ) * (Nat.stirlingSecond (m + 1) (n + 1) : ℂ) := by
-  constructor
-  · rw [delta, HasseNewton.d]
-    push_cast
-    refine Finset.sum_congr rfl fun k _ => ?_
-    beta_reduce
-    rw [neg_neg, cpow_natCast]
-  · have := congrArg (fun q : ℚ => (q : ℂ)) (HasseDividedPower.d_eq_stirlingSecond n m)
-    simpa using this
+`delta_neg_nat` and `delta_one` are proved algebraically in `QOU.Core.HasseDeltaNegNat`
+(in namespace `QOU.Transcendental.Zeta.HasseFractionalDividedPower`). -/
 
 /-- The finite exponential sum `φ̃_n(z) = Σ_k (−1)^k C(n,k)(k+1)^z` extending `φ_n` from `ℕ`
 to `ℂ`. -/
@@ -88,17 +73,5 @@ def RamanujanMasterTheorem : Prop :=
     (∀ z : ℂ, -δ < z.re → ‖φ z‖ ≤ C * Real.exp (P * z.re + A * |z.im|)) →
     (∀ x : ℝ, 0 < x → HasSum (fun k : ℕ => φ k * (-(x : ℂ)) ^ k / (k.factorial : ℂ)) (F x)) →
     ∀ s : ℂ, 0 < s.re → s.re < δ → mellin F s = Gamma s * φ (-s)
-
-/-- At `s = 1`: `Δ_n(1) = ∫₀¹ u^n du = 1/(n+1)`. -/
-theorem delta_one (n : ℕ) : delta n 1 = 1 / ((n : ℂ) + 1) := by
-  have h := HasseDividedPower.hasseTerm_one n
-  have h1 := congrArg (fun q : ℚ => (q : ℂ)) h.1
-  simp only [HasseDividedPower.hasseTermOne] at h1
-  push_cast at h1
-  rw [delta, ← h1]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  have hk : ((k : ℂ) + 1) ≠ 0 := by norm_cast
-  beta_reduce
-  rw [cpow_neg_one]; field_simp
 
 end QOU.Transcendental.Zeta.HasseFractionalDividedPower

@@ -59,7 +59,7 @@ production change. The α-cluster recursion's existing
 
 ## Cross-references
 
-- `prop:atom-knot-mass-derivation` (the canonical formula)
+- `prop:atom-word-mass-derivation` (the canonical formula)
 - `docs/audits/2026-05-25-track-b-r5-full-sdp-extension-design.md`
   (Phase B-4 in the execution plan)
 - `computations/alpha_cluster_recursion.py`

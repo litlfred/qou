@@ -44,4 +44,4 @@ Items 1–7 use no rigidity, trace or pivotal structure. Item 8 takes the trace 
 
 *(c)* Cyclicity lets the trace move $\varrho$ past $\varrho^{*}$: $\mathrm{tr}(e) = t^{-1}\,\mathrm{tr}(\varrho \circ \varrho^{*}) = t^{-1}\,\mathrm{tr}(\varrho^{*} \circ \varrho) = t^{-1}\,\mathrm{tr}(t\,\mathrm{id}_U) = \mathrm{tr}(\mathrm{id}_U)$, and additivity gives $\mathrm{tr}(r) = \mathrm{tr}(\mathrm{id}_X) - \mathrm{tr}(e)$. For $U = \mathbf{1}$ with $\mathrm{tr}(\mathrm{id}_{\mathbf{1}}) = 1$ this is $\mathrm{tr}(e) = 1$: item 8.
 
-All eight items, in Mathlib's diagrammatic order ($f \circ g$ is `g ≫ f`), are checked together in Lean as `QOU.QuantumObservableUniverses.PointCopoint.higgs_vacuum_residual_idempotent`. $\square$
+$\square$

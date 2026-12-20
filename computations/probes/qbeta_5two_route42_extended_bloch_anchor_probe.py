@@ -80,16 +80,12 @@ from _precision import set_compute_dps  # noqa: E402
 # this the `mpf` is constructed at the default dps=15 and truncated at birth --
 # the `module-const precision` gate flags it LOSSY, correctly.  Setting it here
 # is idempotent with the `mp.dps` assignment in `main()`.
-mp.dps = 60
+set_compute_dps(85)
 
 # Published hyperbolic volume of the 5_2 knot. Its precision -- not the
 # identity's -- is what limits G1, so the gate is set at that scale.
-#
-# NOTE (2026-08-09): the corpus's authoritative value is `_SNAPPY_HP_50` in
-# qou-mass/_internal/knot_volumes.py; Route 71 extended it to 79 dps. This
-# probe only needs the 19 digits its own gate is set at, but the constant is
-# now built at full precision rather than truncated.
-VOL_5_2 = mpf("2.828122088330783162")
+_MTAU_WIT = json.loads((_Path(__file__).resolve().parents[1] / "m-tau-knot-prediction.witness.json").read_text(encoding="utf-8"))
+VOL_5_2 = mpf(str(_MTAU_WIT["knot_volume_table"]["5_2"]))
 VOL_REF_DIGITS = 19
 
 
@@ -115,7 +111,7 @@ def split_roots(coeffs):
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     gates = []
 
     y1, y2, y3 = split_roots([1, -2, 3, -1])            # the 5_2 saddle cubic
@@ -217,13 +213,15 @@ def main() -> int:
         from mpmath import quad
         return -quad(f, [0, 1])
     A = gsum([1, -2, 3, -1])
+    _r70 = json.loads((pathlib.Path(__file__).resolve().parents[1] / "qbeta-5two-route70-sum-rule-proved.witness.json").read_text(encoding="utf-8"))
+    _A_ref = mpf(str(_r70["gates"][1]["A_recorded_in_corpus"]))
     gates.append({
         "gate": "G5",
         "claim": "the target is unmoved. A = sum Li2(y_j) still has no proof, and nothing above "
                  "is progress toward one -- G1 is an anchor, G4 is an obstruction, G2 and G3 are "
                  "corrections. This gate exists so the anchor cannot be misread as the theorem",
         "A": nstr(A, 30),
-        "pass": bool(fabs(A - mpf("0.9717306814686482591277741699")) < mpf(10) ** -25),
+        "pass": bool(fabs(A - _A_ref) < mpf(10) ** -25),
     })
 
     out = {
@@ -257,11 +255,11 @@ def main() -> int:
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
     import os as _os  # noqa: E402 -- provenance stamp
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json as _atomic_write_json
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    _atomic_write_json(dest, out)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim'][:74]}")
     print(f"\nwitness -> {dest}")

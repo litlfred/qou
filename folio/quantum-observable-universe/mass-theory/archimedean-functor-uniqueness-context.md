@@ -4,7 +4,7 @@ are its only unproved inputs; both are well-established results in the
 literature (on the dilogarithm, the Bloch group and the Suslin map) and
 enter as cited inputs.
 
-## Pre-archimedean / archimedean separation
+**Pre-archimedean / archimedean separation**
 
 The QOU aether is pre-archimedean: every block in the
 [motivic base ring](#def:motivic-base-ring) and the
@@ -42,7 +42,7 @@ Transcendental numbers enter the framework exclusively at the boundary of observ
 
 To satisfy the Descartes condition $\chi = -6$, the physical state space restricts to Bring's surface, a genus-$4$ curve with maximal $S_5$ automorphism. The observable particle spectrum consists entirely of knots that embed within this genus-$4$ handlebody. After applying $\tau_{\text{arch}}$, the Kashaev–Murakami–Murakami volume conjecture identifies the limit of the algebraic state sum with the classical hyperbolic volume of these specific knot complements. In this limit, the quantum dilogarithm $\Phi_q(z_i)$ evaluated at each exceptional divisor degenerates into the Bloch-Wigner dilogarithm $D(z_i)$. The Bloch-Wigner dilogarithm is uniquely characterized as the function satisfying the 5-term pentagon identity, providing the exact geometric measure of the ideal tetrahedra that triangulate the knot complement.
 
-## Corollaries
+**Corollaries**
 
 **(a) Forecloses arbitrary $\pi$-imports.** Any candidate closed
 form for a QOU observable that includes a transcendental constant
@@ -67,7 +67,7 @@ particle interactions; $\tau_{\text{arch}}$ supplies the
 transcendental continuum required for geometric measurement. See
 [figure-8 archimedean illustration](#rem:figure-8-archimedean-illustration).
 
-## Open problems
+**Open problems**
 
 1. **K-theoretic identification.** Make the Bloch-group factoring
    of the QOU mass-formula state sum precise: which class in
@@ -87,7 +87,7 @@ transcendental continuum required for geometric measurement. See
    \cite{suslin1991} is used as a cited input and is not proved
    here.
 
-## Witness
+**Witness**
 
 No canonical witness is appropriate for a uniqueness claim. The
 relevant cross-check is that any new closed form for a QOU

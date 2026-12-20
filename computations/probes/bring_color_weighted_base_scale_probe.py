@@ -40,17 +40,17 @@ from _li_2_q_util import (  # noqa: E402
     flavor_split_leading,
 )
 from _precision import set_compute_dps  # noqa: E402
-from q_parameter import Q_MP as Q_CANONICAL  # noqa: E402
-from codata_constants import M_P_MEV_VALIDATION, M_N_MEV_VALIDATION  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+from codata_constants import M_E_MEV, M_P_MEV_VALIDATION, M_N_MEV_VALIDATION  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(80)
 
-q = mp.mpf(str(Q_CANONICAL))
-m_e = mp.mpf("0.51099895000")  # CAL-1 anchor (MeV)
+q = q_at(80)
+m_e = +M_E_MEV  # CAL-1 anchor (MeV, codata_constants registry)
 
 # CODATA targets (codata_constants registry)
-m_p_codata = mp.mpf(M_P_MEV_VALIDATION)
-m_n_codata = mp.mpf(M_N_MEV_VALIDATION)
+m_p_codata = +M_P_MEV_VALIDATION
+m_n_codata = +M_N_MEV_VALIDATION
 m_avg_codata = (m_p_codata + m_n_codata) / 2
 
 print(f"=== bring_color_weighted base-scale probe at q_0 = {mp.nstr(q, 12)} ===\n")

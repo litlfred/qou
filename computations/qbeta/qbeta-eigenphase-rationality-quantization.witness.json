@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T04:45:56.326282+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T03:39:49.752055+00:00",
+  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
   "assertions": [
     {
       "name": "1. det rho(sigma_i) = -1 identically",
@@ -96,24 +96,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "qbeta-eigenphase-rationality-quantization",
   "scriptFile": "qbeta_eigenphase_rationality_quantization_probe.py",
-  "scriptHash": "a374710295a2",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "c0cf4883d687",
+  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -153,7 +156,7 @@
         "retired_z_eq_1": "+0.170"
       },
       "stale_figure_corrected": "This probe first hardcoded Q_D = 0.4447004 (-43.157%, factor 1.7592). That cell had ALREADY MOVED when written: the scored base is nuc11_interleaved at -16.678% (factor 1.2002). Conclusion unaffected (still > 1); the number was wrong by 1.47x. Part 4 of this same probe names that failure class.",
-      "Q_codata_MeV": "0.782333559310000000000000000000000000000000000000000142468838",
+      "Q_codata_MeV": "0.78233355931",
       "required_ladder_factor_live_cell": "1.20016322219821895777825784306665706536088908091500444060392",
       "N1_cos_rung_upper_bound": "1",
       "N2_rung_at_c2_minus_1": "0.999927456715617626498201895199068388200910824829000565864302",
@@ -172,19 +175,19 @@
       "anchors": {
         "proton": {
           "q": "1.10997858275138080759166909561076887987449912187357873607281",
-          "alpha_required": "-0.0523553161061304928166179008418925757566022316558260610830135",
-          "window": "0.0000109195442428746793419719263365858049736279786141475234283435",
+          "alpha_required": "-0.0523553161061304928166179008418925757566022316558097497296714",
+          "window": "0.0000109195442428746793419719263365858049736279786141506661566694",
           "alpha_C": "-0.0523361202682288387988645268899341706130483170063913394628427",
-          "C_windows_from_required": "1.75793398283814464845821318407086185606424967901977448695728",
-          "c3_implied_by_C": "-1.76045485833244113729941248537926622785094931846760078724592"
+          "C_windows_from_required": "1.75793398283814464845821318407086185606424967752549251986265",
+          "c3_implied_by_C": "-1.76045485833244113729941248537926622785094931697142931455447"
         },
         "muon": {
           "q": "1.10997859564273904668179512938000175270006556102901155697405",
-          "alpha_required": "-0.0523547825189130403116212223786234859784829051993678256016908",
-          "window": "0.0000109196538089950162221657682336622333108292377758430081882028",
+          "alpha_required": "-0.0523547825189130403116212223786234859784829051993515140945437",
+          "window": "0.0000109196538089950162221657682336622333108292377758461510073311",
           "alpha_C": "-0.0523361261306329914387156968056517003995486652718903362771579",
-          "C_windows_from_required": "1.70851462934482008017153269700535063758973990138841857545613",
-          "c3_implied_by_C": "-1.71097277973195176697774085810501554513190946153355049220390"
+          "C_windows_from_required": "1.70851462934482008017153269700535063758973989989415172551969",
+          "c3_implied_by_C": "-1.71097277973195176697774085810501554513190946003737992355114"
         }
       }
     }

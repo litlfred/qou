@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "685bf8b8ff63",
+          "ts": "9dd0701e2a24",
+          "lean": "e5dec719ee41",
+          "lean_statement": "3814e1424a3a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-2026-12-13",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T23:23:41.301Z",
+        "reviewed_sha": "175428e04193e76d90a09d2b4b3951fbc9d3938e",
+        "evidence": "Item 1 (roots form a presheaf) is VacuumPresheaf.roots, restriction preserves the root equation via map_add/map_mul and res_delta. Item 2 is roots_isJoinSheaf (hV : V.toPresheaf.IsJoinSheaf), equivalent by PrefixPresheaf.isJoinSheaf_iff to UniqueInitial plus BinaryGluing, exactly the .md hypotheses. Narrative proof matches roots_uniqueInitial, roots_binaryGluing, eq_zero_of_res. No sorry, axiom or native_decide."
+      }
+    ]
+  },
+  "updated_at": "2026-12-13T23:23:41.301Z"
+}

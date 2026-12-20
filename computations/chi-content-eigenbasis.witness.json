@@ -4,7 +4,7 @@
   "auditOnly": true,
   "probe": true,
   "q0Anchor": "independent",
-  "eigenbasis": "content / twist (Jucys–Murphy content c(λ); full-twist ribbon eigenvalue θ_λ=q^{2c}, Lean-proved in QOU/BraidKnot/ChiralityWritheRibbon.lean)",
+  "eigenbasis": "content / twist (Jucys–Murphy content c(λ); full-twist ribbon eigenvalue θ_λ=q^{2c}, Lean-proved for generic q as seminormalRep_gamma_pow in BraidKnotOctonion/AlphaShiftTorus/FullTwistValuation.lean)",
   "twist_eigenvalues": {
     "[3]": "q^6",
     "[2, 1]": "q^0",
@@ -21,7 +21,7 @@
       "[2, 1]": {
         "pole_at_t": "q^0",
         "content": 0,
-        "chi": "(-q**6 + q**4 - q**2 + 1)/(4*q**3)"
+        "chi": "(2*q**18 - 7*q**16 + 12*q**14 - 17*q**12 + 20*q**10 - 20*q**8 + 17*q**6 - 12*q**4 + 7*q**2 - 2)/(4*q**9)"
       },
       "[1, 1, 1]": {
         "pole_at_t": "q^6",
@@ -37,8 +37,11 @@
       "5": "-1/4"
     },
     "[2, 1]": {
-      "1": "1/2",
-      "3": "-1/2"
+      "1": "10",
+      "3": "-17/2",
+      "5": "6",
+      "7": "-7/2",
+      "9": "1"
     },
     "[1, 1, 1]": {
       "3": "-1/4",
@@ -84,15 +87,15 @@
     }
   ],
   "witness": {
-    "scriptCommitSha": "1972d5a10035849a7bf3bbf70c34eb9c1fe7501c",
-    "scriptHash": "463770aa4626",
+    "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+    "scriptHash": "fd729a6d61bb",
     "producer": "computations/probes/chi_content_eigenbasis_probe.py"
   },
-  "scriptHash": "463770aa4626",
-  "scriptCommitSha": "1972d5a10035849a7bf3bbf70c34eb9c1fe7501c",
-  "commitSha": "1972d5a10035849a7bf3bbf70c34eb9c1fe7501c",
+  "scriptFile": "chi_content_eigenbasis_probe.py",
+  "scriptHash": "fd729a6d61bb",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "commitSha": "07510cc4c61e6a1f41e487552cb925ecaced5fff",
   "engine": "python",
-  "computedAt": "2026-08-24T19:32:59.534692+00:00",
-  "durationMs": 0,
-  "scriptFile": "chi_content_eigenbasis_probe.py"
+  "computedAt": "2026-12-19T13:47:28.274259+00:00",
+  "durationMs": 0
 }

@@ -17,4 +17,7 @@ export default remark({
     "prop:braiding-eigenvalue-extraction",
     "rem:tqft-context",
   ],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Formal names and formal-status wording moved from the prose by the jargon/voice drain (2026-12-14, issue #14394), verbatim: «conditional on $V\\otimes V=\\mathrm{Sym}^2\\oplus\\mathrm{Alt}^2$ (Lean: `kink_identity`);»" },
+  ],
 });

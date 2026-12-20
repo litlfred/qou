@@ -1,0 +1,266 @@
+{
+ "2": [
+  {
+   "line": "1->2",
+   "pred": 0.4162537757845875,
+   "nist_shell": 0.41628999999999994,
+   "err_pct": -0.008701678015911806,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "1->3",
+   "pred": 0.0791124067986263,
+   "nist_shell": 0.079123,
+   "err_pct": -0.013388270633948006,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "1->4",
+   "pred": 0.02899500372547823,
+   "nist_shell": 0.0289982,
+   "err_pct": -0.011022320425981195,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "1->5",
+   "pred": 0.013940254729582862,
+   "nist_shell": 0.013942,
+   "err_pct": -0.012518077873601435,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "1->6",
+   "pred": 0.007800561977367952,
+   "nist_shell": 0.007801499999999999,
+   "err_pct": -0.012023618945678202,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "2->3",
+   "pred": 0.6408348870263899,
+   "nist_shell": 0.64094775,
+   "err_pct": -0.01760876352403582,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "2->4",
+   "pred": 0.11933750224825623,
+   "nist_shell": 0.11936564999999999,
+   "err_pct": -0.023581115458054074,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "2->5",
+   "pred": 0.04467641863171205,
+   "nist_shell": 0.044687125,
+   "err_pct": -0.023958507708759434,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "2->6",
+   "pred": 0.02209584799258508,
+   "nist_shell": 0.0221012575,
+   "err_pct": -0.02447601642087771,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "3->4",
+   "pred": 0.8422118033475611,
+   "nist_shell": 0.8424065555555555,
+   "err_pct": -0.023118553234196856,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "3->5",
+   "pred": 0.1506047268802992,
+   "nist_shell": 0.15064221333333336,
+   "err_pct": -0.024884427946647917,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "3->6",
+   "pred": 0.05584790310166369,
+   "nist_shell": 0.055862057777777786,
+   "err_pct": -0.02533862280978915,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  }
+ ],
+ "3": [
+  {
+   "line": "1->2",
+   "pred": 0.41622926795357074,
+   "nist_shell": 0.41620999999999997,
+   "err_pct": 0.004629382660379948,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "1->3",
+   "pred": 0.0791077488865305,
+   "nist_shell": 0.079106,
+   "err_pct": 0.0022108140096802403,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "1->4",
+   "pred": 0.0289932965826414,
+   "nist_shell": 0.0289926,
+   "err_pct": 0.0024026221911741348,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "1->5",
+   "pred": 0.013939433967280828,
+   "nist_shell": 0.013939,
+   "err_pct": 0.003113331521828595,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "1->6",
+   "pred": 0.0078001027026036165,
+   "nist_shell": 0.007799800000000001,
+   "err_pct": 0.0038809021207682265,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "1->7",
+   "pred": 0.004814327304590167,
+   "nist_shell": 0.0048141,
+   "err_pct": 0.004721642470382213,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "1->8",
+   "pred": 0.003183676274462882,
+   "nist_shell": 0.0031834999999999997,
+   "err_pct": 0.005537127780187788,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "2->3",
+   "pred": 0.6407971565022853,
+   "nist_shell": 0.6408785,
+   "err_pct": -0.01269249907973419,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "2->4",
+   "pred": 0.11933047599766294,
+   "nist_shell": 0.11935594999999999,
+   "err_pct": -0.021342884319587568,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "2->5",
+   "pred": 0.04467378821204512,
+   "nist_shell": 0.044684274999999996,
+   "err_pct": -0.02346863176112615,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "2->6",
+   "pred": 0.022094547052292697,
+   "nist_shell": 0.022100087500000004,
+   "err_pct": -0.025069799869828796,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "3->4",
+   "pred": 0.842162216326956,
+   "nist_shell": 0.8423092666666666,
+   "err_pct": -0.017457998567742668,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "3->5",
+   "pred": 0.1505958597050051,
+   "nist_shell": 0.15063583111111112,
+   "err_pct": -0.02653512501718546,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  },
+  {
+   "line": "3->6",
+   "pred": 0.0558446149369635,
+   "nist_shell": 0.055859302222222226,
+   "err_pct": -0.026293356118728482,
+   "grades": [
+    "AA"
+   ],
+   "lower_complete": true
+  }
+ ]
+}

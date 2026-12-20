@@ -1,4 +1,4 @@
-**Proof.** The question is whether $\mathrm{tr}_M|_{J^\ell}$ factors
+The question is whether $\mathrm{tr}_M|_{J^\ell}$ factors
 through the quotient map $\pi : J^\ell \twoheadrightarrow J^\ell/J^{\ell+1}$.
 That is a statement about the kernel $J^{\ell+1}$ of $\pi$, and the second
 half of the proposition turns it into a statement about $J^{\ell+1}$ itself,

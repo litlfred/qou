@@ -1,21 +1,19 @@
--- Ref: [leitner2026] §7/archimedean-universe (Pauli witness computation)
--- Pauli witness for ⁴He (Z=2, N=2, A=4), exact in q
--- Full formalization: QOU/Descartes/PauliWitness/witness-4he.lean
+import QOU.MassTheory.PauliWitness.CharacterRatio
 
--- ★★ DOUBLY MAGIC
--- F_Pauli(q₀) = 0.8116 (strong antisymmetric dominance)
--- Gröbner NF: 12 terms matching q-multinomial coefficient
--- Denominator: 2⁴ = 16
--- Computed by hecke-engine 0.8.0
+/-!
+Pauli witness for 4He (Z = N = 2): the nucleus element has 1 proton pairs,
+1 neutron pairs and 4 mixed pairs. On it the alternating and symmetric
+one-dimensional characters of H_A(q) agree, so its Pauli ratio is exactly 1.
+-/
 
--- See QOU.Archimedean.PauliWitness.tr_alt_4he for the exact Laurent polynomial.
--- See QOU.Archimedean.PauliWitness.net_4he for the net polynomial.
+namespace QOU.MassTheory.PauliWitness
 
-namespace QOU.Archimedean.PauliWitness
+/-- Pauli witness for 4He: `χ_(1^A) = χ_(A)` on the nucleus element. -/
+theorem witness_4He {R : Type*} [CommRing R] (q qi : R) (hq : q * qi = 1) :
+    ((List.replicate 1 CrossingType.pp ++ List.replicate 1 CrossingType.nn ++
+        List.replicate (2 * 2) CrossingType.pn).map (altChar q qi)).prod
+      = ((List.replicate 1 CrossingType.pp ++ List.replicate 1 CrossingType.nn ++
+        List.replicate (2 * 2) CrossingType.pn).map (symChar q qi)).prod :=
+  altChar_eq_symChar_balanced q qi hq 1 2
 
-/-- Pauli witness for ${}^4\\mathrm{He}$ (exact in $q$) -/
-def witness_4He   :=
-  -- Ref: [leitner2026] def:witness-4he
-  trivial
-
-end QOU.Archimedean.PauliWitness
+end QOU.MassTheory.PauliWitness

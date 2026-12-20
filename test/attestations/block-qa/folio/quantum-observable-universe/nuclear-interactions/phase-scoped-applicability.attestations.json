@@ -1,0 +1,1211 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/phase-scoped-applicability",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/phase-scoped-applicability"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.",
+        "reviewed_at": "2026-08-08T08:22:35.606Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "0f1328516faf"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "bb84c064663d"
+        },
+        "result": "warn",
+        "severity": "minor",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. The .md is unchanged since the merge base; the .ts interprets now names conj:confinement-phase-boundaries in place of prop:confinement-phase-stratification. The first sentence still calls its subject 'The phase stratification proposition', and the list 'Phase-scoped theorems (these hold only within a single Omega_alpha)' states as fact the scope claim (4) that is now only conjectured in conj:confinement-phase-boundaries. The remark may interpret a conjecture, but its wording should say so."
+      },
+      {
+        "field_hash": {
+          "md": "a72b7b9b4a78",
+          "ts": "bb84c064663d"
+        },
+        "result": "warn",
+        "severity": "minor",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The first sentence now reads 'The phase-boundary conjecture (conj:confinement-phase-boundaries) proposes the scope caveat ...' in place of 'The phase stratification proposition is the scope caveat ...'. The 'proposition' wording is fixed. Left: the list header 'Phase-scoped theorems (these hold only within a single Omega_alpha)' still states the conjectured scope as fact."
+      },
+      {
+        "field_hash": {
+          "md": "94908f297ce7",
+          "ts": "bb84c064663d"
+        },
+        "result": "warn",
+        "severity": "minor",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:59:59.000Z",
+        "reviewed_sha": "e7cbb8fee046436e18aba0a701a42216aa85d63b",
+        "evidence": "Re-read at e7cbb8f. 28b40d0730 changed the list header 'Phase-scoped theorems (these hold only within a single Omega_alpha)' to 'Conjecturally phase-scoped results (conjectured to hold only within a single Omega_alpha)'. Nothing else changed. The header is fixed. Left: two later sentences still call the scoped results theorems: 'Boundary phenomena — not covered by within-phase theorems' and 'all within-phase theorems apply' in 'Practical reading'."
+      },
+      {
+        "field_hash": {
+          "md": "abfa9f8224a2",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:40:00.000Z",
+        "reviewed_sha": "f50ee4d123c16258153252f238f0c13c1c419a07",
+        "evidence": "Re-read at f50ee4d. Fixed: 'within-phase theorems' (twice) is gone. Both sites now say 'phase-scoped results', which matches the list header 'Conjecturally phase-scoped results' and no longer calls conjectured statements theorems. Nit, not a fail: 'the phase-scoped results apply wherever they hold' is close to a tautology. 'apply, to the extent the conjecture holds' would say what is meant."
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "0f1328516faf"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. The .md is unchanged since the merge base; the .ts interprets now names conj:confinement-phase-boundaries in place of prop:confinement-phase-stratification. No issue."
+      },
+      {
+        "field_hash": {
+          "md": "a72b7b9b4a78",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The first sentence now reads 'The phase-boundary conjecture (conj:confinement-phase-boundaries) proposes the scope caveat ...' in place of 'The phase stratification proposition is the scope caveat ...'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "94908f297ce7",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:59:59.000Z",
+        "reviewed_sha": "e7cbb8fee046436e18aba0a701a42216aa85d63b",
+        "evidence": "Re-read at e7cbb8f. 28b40d0730 changed the list header 'Phase-scoped theorems (these hold only within a single Omega_alpha)' to 'Conjecturally phase-scoped results (conjectured to hold only within a single Omega_alpha)'. Nothing else changed. No issue for this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "abfa9f8224a2",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:40:00.000Z",
+        "reviewed_sha": "f50ee4d123c16258153252f238f0c13c1c419a07",
+        "evidence": "Re-read at f50ee4d. Changes: 5 spaced em dashes replaced by a comma or colons; 'Boundary phenomena — not covered by within-phase theorems' -> 'Boundary phenomena (not covered by the phase-scoped results)'; 'all within-phase theorems apply' -> 'the phase-scoped results apply wherever they hold'. No em dash remains in the .md. No instance of this criterion."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:43.000Z",
+        "reviewed_sha": "51411824036096964bb92cf6a5dbe5565bb6848e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:43.000Z",
+        "reviewed_sha": "51411824036096964bb92cf6a5dbe5565bb6848e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:43.000Z",
+        "reviewed_sha": "51411824036096964bb92cf6a5dbe5565bb6848e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:43.000Z",
+        "reviewed_sha": "51411824036096964bb92cf6a5dbe5565bb6848e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:43.000Z",
+        "reviewed_sha": "51411824036096964bb92cf6a5dbe5565bb6848e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:43.000Z",
+        "reviewed_sha": "51411824036096964bb92cf6a5dbe5565bb6848e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:43.000Z",
+        "reviewed_sha": "51411824036096964bb92cf6a5dbe5565bb6848e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:43.000Z",
+        "reviewed_sha": "51411824036096964bb92cf6a5dbe5565bb6848e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:43.000Z",
+        "reviewed_sha": "51411824036096964bb92cf6a5dbe5565bb6848e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:43.000Z",
+        "reviewed_sha": "51411824036096964bb92cf6a5dbe5565bb6848e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:43.000Z",
+        "reviewed_sha": "51411824036096964bb92cf6a5dbe5565bb6848e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:43.000Z",
+        "reviewed_sha": "51411824036096964bb92cf6a5dbe5565bb6848e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:43.000Z",
+        "reviewed_sha": "51411824036096964bb92cf6a5dbe5565bb6848e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:43.000Z",
+        "reviewed_sha": "51411824036096964bb92cf6a5dbe5565bb6848e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewrote seq19"
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:43:43.000Z",
+        "reviewed_sha": "51411824036096964bb92cf6a5dbe5565bb6848e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "0f1328516faf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:33:13.783Z",
+        "reviewed_sha": "f190ba5ff40520299ae8b81ebc0347ac36920b93",
+        "evidence": "Read full block in context (kind remark); no negation contrast construction present."
+      },
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. The .md is unchanged since the merge base; the .ts interprets now names conj:confinement-phase-boundaries in place of prop:confinement-phase-stratification. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "a72b7b9b4a78",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The first sentence now reads 'The phase-boundary conjecture (conj:confinement-phase-boundaries) proposes the scope caveat ...' in place of 'The phase stratification proposition is the scope caveat ...'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "94908f297ce7",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:59:59.000Z",
+        "reviewed_sha": "e7cbb8fee046436e18aba0a701a42216aa85d63b",
+        "evidence": "Re-read at e7cbb8f. 28b40d0730 changed the list header 'Phase-scoped theorems (these hold only within a single Omega_alpha)' to 'Conjecturally phase-scoped results (conjectured to hold only within a single Omega_alpha)'. Nothing else changed. No issue for this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "abfa9f8224a2",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:40:00.000Z",
+        "reviewed_sha": "f50ee4d123c16258153252f238f0c13c1c419a07",
+        "evidence": "Re-read at f50ee4d. Changes: 5 spaced em dashes replaced by a comma or colons; 'Boundary phenomena — not covered by within-phase theorems' -> 'Boundary phenomena (not covered by the phase-scoped results)'; 'all within-phase theorems apply' -> 'the phase-scoped results apply wherever they hold'. No em dash remains in the .md. No instance of this criterion."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "0f1328516faf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:33:13.826Z",
+        "reviewed_sha": "f190ba5ff40520299ae8b81ebc0347ac36920b93",
+        "evidence": "Read full block in context (kind remark); no rhetorical pivot construction present."
+      },
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. The .md is unchanged since the merge base; the .ts interprets now names conj:confinement-phase-boundaries in place of prop:confinement-phase-stratification. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "a72b7b9b4a78",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The first sentence now reads 'The phase-boundary conjecture (conj:confinement-phase-boundaries) proposes the scope caveat ...' in place of 'The phase stratification proposition is the scope caveat ...'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "94908f297ce7",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:59:59.000Z",
+        "reviewed_sha": "e7cbb8fee046436e18aba0a701a42216aa85d63b",
+        "evidence": "Re-read at e7cbb8f. 28b40d0730 changed the list header 'Phase-scoped theorems (these hold only within a single Omega_alpha)' to 'Conjecturally phase-scoped results (conjectured to hold only within a single Omega_alpha)'. Nothing else changed. No issue for this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "abfa9f8224a2",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:40:00.000Z",
+        "reviewed_sha": "f50ee4d123c16258153252f238f0c13c1c419a07",
+        "evidence": "Re-read at f50ee4d. Changes: 5 spaced em dashes replaced by a comma or colons; 'Boundary phenomena — not covered by within-phase theorems' -> 'Boundary phenomena (not covered by the phase-scoped results)'; 'all within-phase theorems apply' -> 'the phase-scoped results apply wherever they hold'. No em dash remains in the .md. No instance of this criterion."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "0f1328516faf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:33:13.869Z",
+        "reviewed_sha": "f190ba5ff40520299ae8b81ebc0347ac36920b93",
+        "evidence": "Read full block in context (kind remark); no em dash construction present."
+      },
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "bb84c064663d"
+        },
+        "result": "fail",
+        "severity": "minor",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. The .md is unchanged since the merge base; the .ts interprets now names conj:confinement-phase-boundaries in place of prop:confinement-phase-stratification. Agrees with the script: 5 spaced em dashes in about 238 words (pre-existing text)."
+      },
+      {
+        "field_hash": {
+          "md": "a72b7b9b4a78",
+          "ts": "bb84c064663d"
+        },
+        "result": "fail",
+        "severity": "minor",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The first sentence now reads 'The phase-boundary conjecture (conj:confinement-phase-boundaries) proposes the scope caveat ...' in place of 'The phase stratification proposition is the scope caveat ...'. Unchanged: 5 spaced em dashes in about 240 words."
+      },
+      {
+        "field_hash": {
+          "md": "94908f297ce7",
+          "ts": "bb84c064663d"
+        },
+        "result": "fail",
+        "severity": "minor",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:59:59.000Z",
+        "reviewed_sha": "e7cbb8fee046436e18aba0a701a42216aa85d63b",
+        "evidence": "Re-read at e7cbb8f. 28b40d0730 changed the list header 'Phase-scoped theorems (these hold only within a single Omega_alpha)' to 'Conjecturally phase-scoped results (conjectured to hold only within a single Omega_alpha)'. Nothing else changed. Unchanged: 5 spaced em dashes in about 240 words ('— a single confinement phase', 'Level sufficiency —', 'Shell-closure stability —', 'Multi-operator binding structure —', 'Boundary phenomena —')."
+      },
+      {
+        "field_hash": {
+          "md": "abfa9f8224a2",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:40:00.000Z",
+        "reviewed_sha": "f50ee4d123c16258153252f238f0c13c1c419a07",
+        "evidence": "Re-read at f50ee4d. Fixed: the 5 spaced em dashes are gone (one is now a comma, three are colons, and the boundary-phenomena header is a parenthesis). grep finds no em dash left in the .md."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "0f1328516faf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:33:13.910Z",
+        "reviewed_sha": "f190ba5ff40520299ae8b81ebc0347ac36920b93",
+        "evidence": "Read full block in context (kind remark); no compulsive triple construction present."
+      },
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. The .md is unchanged since the merge base; the .ts interprets now names conj:confinement-phase-boundaries in place of prop:confinement-phase-stratification. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "a72b7b9b4a78",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The first sentence now reads 'The phase-boundary conjecture (conj:confinement-phase-boundaries) proposes the scope caveat ...' in place of 'The phase stratification proposition is the scope caveat ...'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "94908f297ce7",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:59:59.000Z",
+        "reviewed_sha": "e7cbb8fee046436e18aba0a701a42216aa85d63b",
+        "evidence": "Re-read at e7cbb8f. 28b40d0730 changed the list header 'Phase-scoped theorems (these hold only within a single Omega_alpha)' to 'Conjecturally phase-scoped results (conjectured to hold only within a single Omega_alpha)'. Nothing else changed. No issue for this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "abfa9f8224a2",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:40:00.000Z",
+        "reviewed_sha": "f50ee4d123c16258153252f238f0c13c1c419a07",
+        "evidence": "Re-read at f50ee4d. Changes: 5 spaced em dashes replaced by a comma or colons; 'Boundary phenomena — not covered by within-phase theorems' -> 'Boundary phenomena (not covered by the phase-scoped results)'; 'all within-phase theorems apply' -> 'the phase-scoped results apply wherever they hold'. No em dash remains in the .md. No instance of this criterion."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "0f1328516faf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:33:13.950Z",
+        "reviewed_sha": "f190ba5ff40520299ae8b81ebc0347ac36920b93",
+        "evidence": "Read full block in context (kind remark); no closing aphorism construction present."
+      },
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. The .md is unchanged since the merge base; the .ts interprets now names conj:confinement-phase-boundaries in place of prop:confinement-phase-stratification. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "a72b7b9b4a78",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The first sentence now reads 'The phase-boundary conjecture (conj:confinement-phase-boundaries) proposes the scope caveat ...' in place of 'The phase stratification proposition is the scope caveat ...'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "94908f297ce7",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:59:59.000Z",
+        "reviewed_sha": "e7cbb8fee046436e18aba0a701a42216aa85d63b",
+        "evidence": "Re-read at e7cbb8f. 28b40d0730 changed the list header 'Phase-scoped theorems (these hold only within a single Omega_alpha)' to 'Conjecturally phase-scoped results (conjectured to hold only within a single Omega_alpha)'. Nothing else changed. No issue for this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "abfa9f8224a2",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:40:00.000Z",
+        "reviewed_sha": "f50ee4d123c16258153252f238f0c13c1c419a07",
+        "evidence": "Re-read at f50ee4d. Changes: 5 spaced em dashes replaced by a comma or colons; 'Boundary phenomena — not covered by within-phase theorems' -> 'Boundary phenomena (not covered by the phase-scoped results)'; 'all within-phase theorems apply' -> 'the phase-scoped results apply wherever they hold'. No em dash remains in the .md. No instance of this criterion."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "0f1328516faf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:33:13.990Z",
+        "reviewed_sha": "f190ba5ff40520299ae8b81ebc0347ac36920b93",
+        "evidence": "Read full block in context (kind remark); no meta commentary construction present."
+      },
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. The .md is unchanged since the merge base; the .ts interprets now names conj:confinement-phase-boundaries in place of prop:confinement-phase-stratification. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "a72b7b9b4a78",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The first sentence now reads 'The phase-boundary conjecture (conj:confinement-phase-boundaries) proposes the scope caveat ...' in place of 'The phase stratification proposition is the scope caveat ...'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "94908f297ce7",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:59:59.000Z",
+        "reviewed_sha": "e7cbb8fee046436e18aba0a701a42216aa85d63b",
+        "evidence": "Re-read at e7cbb8f. 28b40d0730 changed the list header 'Phase-scoped theorems (these hold only within a single Omega_alpha)' to 'Conjecturally phase-scoped results (conjectured to hold only within a single Omega_alpha)'. Nothing else changed. No issue for this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "abfa9f8224a2",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:40:00.000Z",
+        "reviewed_sha": "f50ee4d123c16258153252f238f0c13c1c419a07",
+        "evidence": "Re-read at f50ee4d. Changes: 5 spaced em dashes replaced by a comma or colons; 'Boundary phenomena — not covered by within-phase theorems' -> 'Boundary phenomena (not covered by the phase-scoped results)'; 'all within-phase theorems apply' -> 'the phase-scoped results apply wherever they hold'. No em dash remains in the .md. No instance of this criterion."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "0f1328516faf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:33:14.030Z",
+        "reviewed_sha": "f190ba5ff40520299ae8b81ebc0347ac36920b93",
+        "evidence": "Read full block in context (kind remark); no thesis restatement construction present."
+      },
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. The .md is unchanged since the merge base; the .ts interprets now names conj:confinement-phase-boundaries in place of prop:confinement-phase-stratification. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "a72b7b9b4a78",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The first sentence now reads 'The phase-boundary conjecture (conj:confinement-phase-boundaries) proposes the scope caveat ...' in place of 'The phase stratification proposition is the scope caveat ...'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "94908f297ce7",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:59:59.000Z",
+        "reviewed_sha": "e7cbb8fee046436e18aba0a701a42216aa85d63b",
+        "evidence": "Re-read at e7cbb8f. 28b40d0730 changed the list header 'Phase-scoped theorems (these hold only within a single Omega_alpha)' to 'Conjecturally phase-scoped results (conjectured to hold only within a single Omega_alpha)'. Nothing else changed. No issue for this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "abfa9f8224a2",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:40:00.000Z",
+        "reviewed_sha": "f50ee4d123c16258153252f238f0c13c1c419a07",
+        "evidence": "Re-read at f50ee4d. Changes: 5 spaced em dashes replaced by a comma or colons; 'Boundary phenomena — not covered by within-phase theorems' -> 'Boundary phenomena (not covered by the phase-scoped results)'; 'all within-phase theorems apply' -> 'the phase-scoped results apply wherever they hold'. No em dash remains in the .md. No instance of this criterion."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "0f1328516faf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:33:14.070Z",
+        "reviewed_sha": "f190ba5ff40520299ae8b81ebc0347ac36920b93",
+        "evidence": "Read full block in context (kind remark); no performed warmth construction present."
+      },
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. The .md is unchanged since the merge base; the .ts interprets now names conj:confinement-phase-boundaries in place of prop:confinement-phase-stratification. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "a72b7b9b4a78",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The first sentence now reads 'The phase-boundary conjecture (conj:confinement-phase-boundaries) proposes the scope caveat ...' in place of 'The phase stratification proposition is the scope caveat ...'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "94908f297ce7",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:59:59.000Z",
+        "reviewed_sha": "e7cbb8fee046436e18aba0a701a42216aa85d63b",
+        "evidence": "Re-read at e7cbb8f. 28b40d0730 changed the list header 'Phase-scoped theorems (these hold only within a single Omega_alpha)' to 'Conjecturally phase-scoped results (conjectured to hold only within a single Omega_alpha)'. Nothing else changed. No issue for this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "abfa9f8224a2",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:40:00.000Z",
+        "reviewed_sha": "f50ee4d123c16258153252f238f0c13c1c419a07",
+        "evidence": "Re-read at f50ee4d. Changes: 5 spaced em dashes replaced by a comma or colons; 'Boundary phenomena — not covered by within-phase theorems' -> 'Boundary phenomena (not covered by the phase-scoped results)'; 'all within-phase theorems apply' -> 'the phase-scoped results apply wherever they hold'. No em dash remains in the .md. No instance of this criterion."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "0f1328516faf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:33:14.112Z",
+        "reviewed_sha": "f190ba5ff40520299ae8b81ebc0347ac36920b93",
+        "evidence": "Read full block in context (kind remark); no superlative inflation construction present."
+      },
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. The .md is unchanged since the merge base; the .ts interprets now names conj:confinement-phase-boundaries in place of prop:confinement-phase-stratification. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "a72b7b9b4a78",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The first sentence now reads 'The phase-boundary conjecture (conj:confinement-phase-boundaries) proposes the scope caveat ...' in place of 'The phase stratification proposition is the scope caveat ...'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "94908f297ce7",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:59:59.000Z",
+        "reviewed_sha": "e7cbb8fee046436e18aba0a701a42216aa85d63b",
+        "evidence": "Re-read at e7cbb8f. 28b40d0730 changed the list header 'Phase-scoped theorems (these hold only within a single Omega_alpha)' to 'Conjecturally phase-scoped results (conjectured to hold only within a single Omega_alpha)'. Nothing else changed. No issue for this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "abfa9f8224a2",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:40:00.000Z",
+        "reviewed_sha": "f50ee4d123c16258153252f238f0c13c1c419a07",
+        "evidence": "Re-read at f50ee4d. Changes: 5 spaced em dashes replaced by a comma or colons; 'Boundary phenomena — not covered by within-phase theorems' -> 'Boundary phenomena (not covered by the phase-scoped results)'; 'all within-phase theorems apply' -> 'the phase-scoped results apply wherever they hold'. No em dash remains in the .md. No instance of this criterion."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "0f1328516faf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q12",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:33:14.156Z",
+        "reviewed_sha": "f190ba5ff40520299ae8b81ebc0347ac36920b93",
+        "evidence": "Read full block in context (kind remark); no nonspeakable syntax construction present."
+      },
+      {
+        "field_hash": {
+          "md": "fcbc394b0808",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. The .md is unchanged since the merge base; the .ts interprets now names conj:confinement-phase-boundaries in place of prop:confinement-phase-stratification. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "a72b7b9b4a78",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The first sentence now reads 'The phase-boundary conjecture (conj:confinement-phase-boundaries) proposes the scope caveat ...' in place of 'The phase stratification proposition is the scope caveat ...'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "94908f297ce7",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:59:59.000Z",
+        "reviewed_sha": "e7cbb8fee046436e18aba0a701a42216aa85d63b",
+        "evidence": "Re-read at e7cbb8f. 28b40d0730 changed the list header 'Phase-scoped theorems (these hold only within a single Omega_alpha)' to 'Conjecturally phase-scoped results (conjectured to hold only within a single Omega_alpha)'. Nothing else changed. No issue for this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "abfa9f8224a2",
+          "ts": "bb84c064663d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:40:00.000Z",
+        "reviewed_sha": "f50ee4d123c16258153252f238f0c13c1c419a07",
+        "evidence": "Re-read at f50ee4d. Changes: 5 spaced em dashes replaced by a comma or colons; 'Boundary phenomena — not covered by within-phase theorems' -> 'Boundary phenomena (not covered by the phase-scoped results)'; 'all within-phase theorems apply' -> 'the phase-scoped results apply wherever they hold'. No em dash remains in the .md. No instance of this criterion."
+      }
+    ]
+  }
+}
