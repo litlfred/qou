@@ -413,5 +413,7 @@
  },
  "measured_inputs": "none",
  "preregistration": "docs/audits/2026-12-13-flavour-texture-derivation-preregistration.md",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact sympy over Q(zeta) on the Bring curve; reads no q0",
  "selected": "none"
 }

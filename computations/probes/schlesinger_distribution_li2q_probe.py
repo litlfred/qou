@@ -95,8 +95,8 @@ def main() -> int:
     e_ok = all(sp.simplify(qi(n * m, Q) - qi(n, Q) * qi(m, Q ** n)) == 0
                for n in range(1, 7) for m in range(1, 7))
     print(f"E  [nm]_q = [n]_q [m]_(q^n), n,m = 1..6: {e_ok}")
-    from qou_substrate.constants import Q_50_DIGIT_STR
-    q0 = mp.mpf(Q_50_DIGIT_STR)
+    from qou_substrate.constants import Q_MP
+    q0 = Q_MP
     qs = [q0, mp.mpf(3) / 2, mp.mpf(2)]
     xs = [mp.mpf(3) / 10, -mp.mpf(7) / 10, mp.mpc(mp.mpf(1) / 2, mp.mpf(2) / 5)]
     worst = mp.mpf(0)
