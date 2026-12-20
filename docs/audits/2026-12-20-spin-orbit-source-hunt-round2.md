@@ -45,3 +45,28 @@ oscillator deformation at q₀, for example a surface or radial term. The 2026-1
 found none of those l-resolved in the corpus. Or the oscillator's deformation must be a
 different function of q₀ (Raychev's fitted τ is 0.022, about ln(q₀)/4.75). The second is a
 named choice unless it is derived.
+
+## The open gap, stated as a target
+
+The corpus already proves the exact target region, under its own criterion (a
+zero-false-positive seven-gap chamber with cumulative count ≤ 184): the item-3 hexagon of
+`prop:framing-spin-orbit-belt-scale`, `nuclear-interactions/framing-spin-orbit-belt-scale-proof.md`.
+It gives 41/676 < C/ω < 4/53 and 1/53 < D/ω < 11/430, that is,
+C/ω ∈ (0.0607, 0.0755) and D/ω ∈ (0.0189, 0.0256).
+
+What the corpus supplies against that target:
+
+- Spin-orbit C: the shape 2l+1 is derived from the ribbon twist. The strength is the class
+  hypothesis C = −(q − 1) (`RadialSpinOrbitReductionHypothesis.h_so_dirac`), which has no
+  instance.
+- Orbit-orbit D: the class hypothesis 4D = −(q − 1) (`h_woods_saxon_ratio`), which also has
+  no instance. The only derived candidate, the u_q(3) deformation at q₀, gives τ = ln q₀ ≈ 0.104.
+  That is about four times the upper end of the D window, and this round shows that it admits
+  no C at all.
+- No l-resolved surface or radial term is derived (2026-12-06 audits: the Weyl law is
+  l-blind and the Neumann ball scores 0).
+
+So the gap is: **derive from the axioms an orbit-orbit strength with D/ω in (1/53, 11/430)**,
+or equivalently an oscillator deformation τ(q₀) ≈ ln(q₀)/4. Until then the magic ladder rests
+on the two class hypotheses. No search over q-functions is proposed, because the window is
+narrow and any search would be fishing; a candidate needs a derivation first.
