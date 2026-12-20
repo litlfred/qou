@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chang-mohapatra-parida1984b",
+  "type": "article-journal",
+  "title": "A new approach to left-right symmetry breaking in unified gauge theories",
+  "author": [
+    {
+      "family": "Chang",
+      "given": "D."
+    },
+    {
+      "family": "Mohapatra",
+      "given": "R. N."
+    },
+    {
+      "family": "Parida",
+      "given": "M. K."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        1984
+      ]
+    ]
+  },
+  "volume": "30",
+  "page": "1052",
+  "DOI": "10.1103/PhysRevD.30.1052",
+  "URL": "https://doi.org/10.1103/PhysRevD.30.1052",
+  "note": "Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}
