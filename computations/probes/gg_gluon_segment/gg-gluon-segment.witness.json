@@ -1,7 +1,7 @@
 {
  "scriptFile": "computations/probes/gg_gluon_segment/gg_gluon_segment_probe.py",
  "engine": "sympy exact over Q(q) + mpmath 60 dps display",
- "commitSha": "0301dad6665e96b442cf60135353a5c87169b2ff",
+ "commitSha": "f5efb3562847211e56746e6d1194d4263365c7ee",
  "recipe": "computations/probes/gg_gluon_segment/preregistration.md (a341245311 step 1, a9ca10d266 step 2)",
  "bean_parent": "qou-99qc",
  "q0Anchor": "proton",

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T04:13:26.641227+00:00",
-  "commitSha": "0301dad6665e96b442cf60135353a5c87169b2ff",
+  "computedAt": "2026-12-20T17:14:52.608170+00:00",
+  "commitSha": "f5efb3562847211e56746e6d1194d4263365c7ee",
   "assertions": [
     {
       "name": "qstar_reproduced_ladder_independent",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 11,
   "computation": "qbeta-c3-qstar-k31-repin",
   "scriptFile": "qbeta_c3_qstar_k31_repin_probe.py",
-  "scriptHash": "eda99d914672",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "f8634af71f02",
+  "scriptCommitSha": "f5efb3562847211e56746e6d1194d4263365c7ee",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -75,7 +75,7 @@
     "dqstar_dQbeta": {
       "value": "-0.538965177187",
       "committed": "-0.5389652",
-      "Q_BETA_MEV": "0.78233355931",
+      "Q_BETA_MEV": "0.78233356",
       "note": "extractor contains no d_k; q* limited by experimental neutron Q_beta"
     },
     "carrier_saturation": {
