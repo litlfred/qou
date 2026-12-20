@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/markov-trace-product",
-    "path": "folio/quantum-observable-universe/mass-theory/markov-trace-product"
+    "id": "folio/quantum-observable-universe/mass-endomorphism/markov-trace-product",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/markov-trace-product"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -38,6 +38,23 @@
         "reviewed_sha": "06a3439cc5ff0cdc91182a4199f03868f80ab9b8",
         "severity": "major",
         "evidence": "markov_trace_product builds a MarkovTraceProduct whose traceValue is set to the product, so the conclusion is rfl (the proof comment says so). The md theorem (tr_M of a generator-monotone word equals the product) is not encoded. I checked the md counterexample: sigma0 sigma1 sigma0 sigma1 gives h^2z^2 + hz + z^2 against (hz+1)^2, difference -(q^4+q^2+1)/(q^2+1)^2."
+      },
+      {
+        "field_hash": {
+          "md": "c9f7fbb83009",
+          "ts": "2d062d9da723",
+          "lean": "405b74ba81a4",
+          "lean_statement": "2324e6afd3ad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-i-p-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:46.299Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "evidence": "markov_trace_product (MarkovTraceProduct.lean) proves tr(chainListWord) = prod (z a_i + b_i) for every Markov trace from the Markov axiom by induction, as the narrative does; a_i, b_i are the reduced letters a_i sigma_i + b_i the statement introduces. Rotation invariance is tr_mul_comm. The counterexample sigma0 sigma1 sigma0 sigma1 is tr_interleaved_sigma01_sq_sub_grouped and markov_interleaved_defect_cleared (BlockMultiplicativityVFree.lean)."
       }
     ],
     "milnor-amalgamated-flow": [

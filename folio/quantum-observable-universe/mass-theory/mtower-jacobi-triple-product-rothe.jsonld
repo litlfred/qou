@@ -14,8 +14,8 @@
   "kind": "theorem",
   "title": "Formal Jacobi triple product from bilateral Rothe stabilization",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-mtower-q-base",
-    "papers/quantum-observable-universe/blocks/prop-mtower-radial-trace-log"
+    "papers/quantum-observable-universe/blocks/prop-mtower-radial-trace-log",
+    "papers/quantum-observable-universe/blocks/rem-mtower-q-base-product-form"
   ],
   "cites": [
     "references/andrews1976",

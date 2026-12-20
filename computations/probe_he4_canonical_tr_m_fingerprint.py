@@ -51,7 +51,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps, str_at_true_precision  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 from partition_utils import hook_lengths  # noqa: E402
@@ -107,7 +107,7 @@ CITED_PCT = {
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Idempotent. Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-set_compute_dps()
+set_compute_dps(85)
 
 # The two cumulatives are DIFFERENT QUANTITIES since 2026-09-05
 # (they coincided at 91.130 while every block was positive).
@@ -117,7 +117,7 @@ CITED_TR_M = mp.mpf("0.011237417659767421564199549374410607269662696081262")
 
 
 def main() -> int:
-    set_compute_dps(50)
+    set_compute_dps(85)
 
     w = WitnessBuilder(
         "he4-canonical-tr-m-block-fingerprint",
@@ -208,7 +208,7 @@ def main() -> int:
                 "y_lambda": mp.nstr(v["y_lambda"], 8),
                 "chi_lambda": mp.nstr(v["chi_lambda"], 8),
                 "contribution": mp.nstr(v["contribution"], 12),
-                "pct_of_abs_tr_M": float(pct),
+                "pct_of_abs_tr_M": mp.nstr(pct, 12),
                 # SIGNED share. Identical to the line above until the
                 # 2026-09-05 intra-ordering ruling, because every block
                 # was positive; two are now negative, so the two figures
@@ -280,21 +280,22 @@ def main() -> int:
         w.add_data("tr_M_at_q0", mp.nstr(tr_M, 30))
         w.add_data("abs_tr_M_at_q0", mp.nstr(abs_tr_M, 30))
         w.add_data("two_row_stratum_sum", mp.nstr(two_row_sum, 30))
-        w.add_data("two_row_stratum_ratio", float(two_row_ratio))
-        w.add_data("top5_cumulative_pct", float(top5_cum_pct))
+        w.add_data("two_row_stratum_ratio", fmt(two_row_ratio))
+        w.add_data("top5_cumulative_pct", mp.nstr(top5_cum_pct, 12))
         w.add_data("top5_signed_cumulative_pct",
                    mp.nstr(top5_signed_cum_pct, 12))
         w.add_data("top5_all_two_row", top5_all_two_row)
-        w.add_data("trivial_rep_pct", float(trivial_pct))
-        w.add_data("sign_rep_abs_contribution", float(sign_contrib))
+        w.add_data("trivial_rep_pct", mp.nstr(trivial_pct, 12))
+        w.add_data("sign_rep_abs_contribution", fmt(sign_contrib))
+        w.add_data("weight_family", "markov_y_lambda_convention_D")
         w.add_data("per_block_ranked", per_block)
 
         # ── Cross-check assertions vs cited values ────────────────
         w.add_assertion(
             name="tr_M_at_q0",
-            computed=abs_tr_M,
-            expected=CITED_TR_M,
-            tolerance=5e-7,
+            computed=fmt(abs_tr_M),
+            expected=str_at_true_precision(CITED_TR_M),
+            tolerance="5e-7",
             source=(
                 "prop:he4-two-row-dominance cites tr_M(β_⁴He)(q_0) = "
                 "0.160974145442 (canonical Markov trace, Σ_{λ⊢12} y_λ χ^λ)"
@@ -315,9 +316,9 @@ def main() -> int:
         )
         w.add_assertion(
             name="top5_cumulative_pct",
-            computed=top5_cum_pct,
-            expected=CITED_TOP5_ABS_PCT,
-            tolerance=0.2,
+            computed=fmt(top5_cum_pct),
+            expected=str_at_true_precision(CITED_TOP5_ABS_PCT),
+            tolerance="0.2",
             source=(
                 "prop:he4-two-row-dominance: the five blocks of largest "
                 "|c_lambda|, summed in MAGNITUDE. Not the figure the "
@@ -327,9 +328,9 @@ def main() -> int:
         )
         w.add_assertion(
             name="top5_signed_cumulative_pct",
-            computed=top5_signed_cum_pct,
-            expected=CITED_TOP5_SIGNED_PCT,
-            tolerance=0.2,
+            computed=fmt(top5_signed_cum_pct),
+            expected=str_at_true_precision(CITED_TOP5_SIGNED_PCT),
+            tolerance="0.2",
             source=(
                 "prop:he4-two-row-dominance: 'The five blocks of "
                 "largest magnitude sum to 88.715%.' This is the sum of "
@@ -346,9 +347,9 @@ def main() -> int:
         )
         w.add_assertion(
             name="trivial_rep_pct",
-            computed=trivial_pct,
-            expected=85.398,
-            tolerance=0.15,
+            computed=fmt(trivial_pct),
+            expected="85.398",
+            tolerance="0.15",
             source="prop:he4-two-row-dominance: trivial rep (12) ~ 2.9%",
         )
         w.add_assertion(
@@ -367,9 +368,9 @@ def main() -> int:
             pct = v["contribution"] / abs_tr_M * 100
             w.add_assertion(
                 name=f"pct_block_{'_'.join(map(str, part))}",
-                computed=pct,
-                expected=cited,
-                tolerance=0.15,
+                computed=fmt(pct),
+                expected=f"{cited:.3f}",
+                tolerance="0.15",
                 source=(
                     f"prop:he4-two-row-dominance table: λ={part} carries "
                     f"{cited}% of |tr_M| (signed)"

@@ -1,8 +1,10 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.Group.Invertible.Defs
+import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Data.Fintype.Sum
 import Mathlib.Data.Fintype.Prod
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -88,63 +90,63 @@ end Orthogonal
 /-! ### 3. `W⁻` is the negative of `W⁺` in the σ-odd sector -/
 
 section Sector
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R] [Invertible (2 : R)]
 
-/-- σ-odd projection of a two-block carrier vector (half the swap-difference). -/
-def oddPart (p : R × R) : R × R := ((2 : R)⁻¹ * (p.1 - p.2), (2 : R)⁻¹ * (p.2 - p.1))
+/-- σ-odd projection of a two-block carrier vector (half the swap-difference, `⅟(2 : R)`). -/
+def oddPart (p : R × R) : R × R := (⅟(2 : R) * (p.1 - p.2), ⅟(2 : R) * (p.2 - p.1))
 
 /-- The σ-odd vectors of `W⁺ = (a, a⁻¹)` and `W⁻ = (a⁻¹, a)` are negatives. -/
-theorem oddPart_Wminus_eq_neg_Wplus (a : R) :
-    oddPart (a⁻¹, a) = -oddPart (a, a⁻¹) := by
+theorem oddPart_Wminus_eq_neg_Wplus (a : Rˣ) :
+    oddPart ((↑a⁻¹ : R), (a : R)) = -oddPart ((a : R), (↑a⁻¹ : R)) := by
   ext <;> simp [oddPart] <;> ring
 
 /-- Hence they are linearly dependent: `1 • v₊ + 1 • v₋ = 0`. -/
-theorem Wplus_Wminus_dependent (a : R) :
-    oddPart (a, a⁻¹) + oddPart (a⁻¹, a) = 0 := by
+theorem Wplus_Wminus_dependent (a : Rˣ) :
+    oddPart ((a : R), (↑a⁻¹ : R)) + oddPart ((↑a⁻¹ : R), (a : R)) = 0 := by
   rw [oddPart_Wminus_eq_neg_Wplus]; exact add_neg_cancel _
 
-/-- …and the line is non-zero exactly when `a² ≠ 1` (the theorem's hypothesis),
-    given `2 ≠ 0` and `a ≠ 0`. -/
-theorem oddPart_ne_zero (a : R) (h2 : (2 : R) ≠ 0) (ha : a ≠ 0) (hsq : a ^ 2 ≠ 1) :
-    oddPart (a, a⁻¹) ≠ 0 := by
+/-- …and the line is non-zero whenever `a² ≠ 1` (`a : Rˣ`, `2` invertible). -/
+theorem oddPart_ne_zero (a : Rˣ) (hsq : (a : R) ^ 2 ≠ 1) :
+    oddPart ((a : R), (↑a⁻¹ : R)) ≠ 0 := by
   intro h
   have h1 := congrArg Prod.fst h
   simp only [oddPart, Prod.fst_zero] at h1
-  have hd : a - a⁻¹ = 0 := by
-    rcases mul_eq_zero.mp h1 with h' | h'
-    · exact absurd (inv_eq_zero.mp h') h2
-    · exact h'
+  have hd : (a : R) - (↑a⁻¹ : R) = 0 := by
+    calc (a : R) - (↑a⁻¹ : R)
+        = ((2 : R) * ⅟(2 : R)) * ((a : R) - (↑a⁻¹ : R)) := by
+          rw [mul_invOf_self (2 : R), one_mul]
+      _ = (2 : R) * (⅟(2 : R) * ((a : R) - (↑a⁻¹ : R))) := by ring
+      _ = 0 := by rw [h1, mul_zero]
   apply hsq
-  have : a = a⁻¹ := sub_eq_zero.mp hd
-  calc a ^ 2 = a * a := by ring
-    _ = a * a⁻¹ := by rw [← this]
-    _ = 1 := mul_inv_cancel₀ ha
+  linear_combination (a : R) * hd + a.mul_inv
 
 end Sector
 
 /-! ### 4. `dim_q (V ⊗ V) = [2]_q² = [3]_q + [1]_q` -/
 
 section QDim
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- Symmetric `[2]_q = q + q⁻¹`. -/
-def q2 (q : R) : R := q + q⁻¹
+def q2 (q : Rˣ) : R := (q : R) + (↑q⁻¹ : R)
 
 /-- Symmetric `[3]_q = q² + 1 + q⁻²`. -/
-def q3 (q : R) : R := q ^ 2 + 1 + q⁻¹ ^ 2
+def q3 (q : Rˣ) : R := (q : R) ^ 2 + 1 + (↑q⁻¹ : R) ^ 2
 
 /-- Symmetric `[4]_q = q³ + q + q⁻¹ + q⁻³`. -/
-def q4 (q : R) : R := q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3
+def q4 (q : Rˣ) : R := (q : R) ^ 3 + (q : R) + (↑q⁻¹ : R) + (↑q⁻¹ : R) ^ 3
 
 /-- Clebsch–Gordan at the level of `dim_q`: `V_{1/2} ⊗ V_{1/2} = V_1 ⊕ V_0`.
     The two-strand Hoefsmit slot carries `[2]_q² = [3]_q + 1`, not `[4]_q`. -/
-theorem q2_sq_eq_q3_add_one (q : R) (hq : q ≠ 0) : q2 q ^ 2 = q3 q + 1 := by
-  unfold q2 q3; field_simp; ring
+theorem q2_sq_eq_q3_add_one (q : Rˣ) : q2 q ^ 2 = q3 q + 1 := by
+  unfold q2 q3
+  linear_combination 2 * q.mul_inv
 
 /-- `[4]_q = [2]_q · [3]_q − [2]_q`, i.e. `V_{1/2} ⊗ V_1 = V_{3/2} ⊕ V_{1/2}`:
     `[4]_q` is `dim_q V_{3/2}`, a spin not present in Table 1 of the block. -/
-theorem q4_eq (q : R) (hq : q ≠ 0) : q4 q = q2 q * q3 q - q2 q := by
-  unfold q2 q3 q4; field_simp; ring
+theorem q4_eq (q : Rˣ) : q4 q = q2 q * q3 q - q2 q := by
+  unfold q2 q3 q4
+  linear_combination -((q : R) + (↑q⁻¹ : R)) * q.mul_inv
 
 end QDim
 

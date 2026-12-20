@@ -8,6 +8,13 @@ DEVIATION from the pre-registration wording: the proton-right control TRANSLATES
 (photon on generators 1,2 with fourth term s1 s2^-1, as in §43) and REFLECTS only the capture. A full
 strand reflection would turn the photon's fourth term into s_{i+1} s_i^-1, which is not the ruled
 photon. post_hoc_observations are not pre-registered."""
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json, itertools, sympy as sp, mpmath as mp
 from qou_substrate import constants as C
 mp.mp.dps = 60
@@ -180,5 +187,5 @@ for gname in ("G0", "GV", "Gs1", "GLm"):
         verdict[f"{gname}|{cname}"] = {"neutral_at_q0": neut, "orientation_fixed": fixed}
 out["verdict"] = verdict; out["checks"] = checks
 out["checks_passed"] = f"{sum(c['pass'] for c in checks)}/{len(checks)}"
-open(__file__.replace('.py', '.out.json'), 'w').write(json.dumps(out, indent=1) + "\n")
+atomic_write_json(__file__.replace('.py', '.out.json'), out, indent=1, ensure_ascii=True)
 print(out["checks_passed"], verdict)

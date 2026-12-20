@@ -10,7 +10,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from qou_substrate.precision import set_compute_dps
 set_compute_dps()  # sets mp.dps from the precision module
 q = mpf("1.1099785827513808075916690956107688798744991218736")
-mpe = mpf("1836.15267343")  # proton pin ratio m_p/m_e (input)
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
+mpe = mpf(_codata_value("proton-electron mass ratio"))  # proton pin ratio m_p/m_e (input)
 mu = mpe/2
 lam = log(q)
 k_tilde = 4*lam**2            # E_unit / a0^2 per unit c^2

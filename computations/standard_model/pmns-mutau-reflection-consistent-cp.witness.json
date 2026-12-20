@@ -1,0 +1,1040 @@
+{
+ "grid_sin2_th13": [
+  "0.005",
+  "0.010",
+  "0.015",
+  "0.020",
+  "0.025",
+  "0.030"
+ ],
+ "preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P10b",
+ "q0": "1.10997858275138080759166909561",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "rows": [
+  {
+   "arm": "A'",
+   "fixed_strand": 4,
+   "g": [
+    2,
+    3,
+    1,
+    4
+   ],
+   "points": [
+    {
+     "reachable": false,
+     "sin2_th13": "0.005"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.010"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.015"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.020"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.025"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.030"
+    }
+   ],
+   "q": "q0",
+   "reactor_at_theta0": "0.0",
+   "word": [
+    1,
+    2
+   ]
+  },
+  {
+   "arm": "A'",
+   "fixed_strand": 4,
+   "g": [
+    2,
+    3,
+    1,
+    4
+   ],
+   "points": [
+    {
+     "reachable": false,
+     "sin2_th13": "0.005"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.010"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.015"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.020"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.025"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.030"
+    }
+   ],
+   "q": "q_to_1",
+   "reactor_at_theta0": "0.0",
+   "word": [
+    1,
+    2
+   ]
+  },
+  {
+   "arm": "A'",
+   "fixed_strand": 3,
+   "g": [
+    2,
+    4,
+    3,
+    1
+   ],
+   "points": [
+    {
+     "reachable": false,
+     "sin2_th13": "0.005"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.010"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.015"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.020"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.025"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.030"
+    }
+   ],
+   "q": "q0",
+   "reactor_at_theta0": "5.5531e-102",
+   "word": [
+    1,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "arm": "A'",
+   "fixed_strand": 3,
+   "g": [
+    2,
+    4,
+    3,
+    1
+   ],
+   "points": [
+    {
+     "reachable": false,
+     "sin2_th13": "0.005"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.010"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.015"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.020"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.025"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.030"
+    }
+   ],
+   "q": "q_to_1",
+   "reactor_at_theta0": "1.2311e-102",
+   "word": [
+    1,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "arm": "A'",
+   "fixed_strand": 4,
+   "g": [
+    3,
+    1,
+    2,
+    4
+   ],
+   "points": [
+    {
+     "reachable": false,
+     "sin2_th13": "0.005"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.010"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.015"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.020"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.025"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.030"
+    }
+   ],
+   "q": "q0",
+   "reactor_at_theta0": "0.0",
+   "word": [
+    2,
+    1
+   ]
+  },
+  {
+   "arm": "A'",
+   "fixed_strand": 4,
+   "g": [
+    3,
+    1,
+    2,
+    4
+   ],
+   "points": [
+    {
+     "reachable": false,
+     "sin2_th13": "0.005"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.010"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.015"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.020"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.025"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.030"
+    }
+   ],
+   "q": "q_to_1",
+   "reactor_at_theta0": "0.0",
+   "word": [
+    2,
+    1
+   ]
+  },
+  {
+   "arm": "A'",
+   "fixed_strand": 3,
+   "g": [
+    4,
+    1,
+    3,
+    2
+   ],
+   "points": [
+    {
+     "reachable": false,
+     "sin2_th13": "0.005"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.010"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.015"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.020"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.025"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.030"
+    }
+   ],
+   "q": "q0",
+   "reactor_at_theta0": "5.5531e-102",
+   "word": [
+    2,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "arm": "A'",
+   "fixed_strand": 3,
+   "g": [
+    4,
+    1,
+    3,
+    2
+   ],
+   "points": [
+    {
+     "reachable": false,
+     "sin2_th13": "0.005"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.010"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.015"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.020"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.025"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.030"
+    }
+   ],
+   "q": "q_to_1",
+   "reactor_at_theta0": "1.2311e-102",
+   "word": [
+    2,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "arm": "B'",
+   "fixed_strand": 4,
+   "g": [
+    2,
+    3,
+    1,
+    4
+   ],
+   "points": [
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.325172684795",
+     "sin2_th13": "0.005",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.123678474589",
+     "tm1_classical": "0.329983249581",
+     "tm2_classical": "0.335008375209"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.321764466031",
+     "sin2_th13": "0.010",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.175359573792",
+     "tm1_classical": "0.326599326599",
+     "tm2_classical": "0.3367003367"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.318321646062",
+     "sin2_th13": "0.015",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.215331920185",
+     "tm1_classical": "0.323181049069",
+     "tm2_classical": "0.338409475465"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.314843695276",
+     "sin2_th13": "0.020",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.249301197973",
+     "tm1_classical": "0.319727891156",
+     "tm2_classical": "0.340136054422"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.311330073201",
+     "sin2_th13": "0.025",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.279472831201",
+     "tm1_classical": "0.316239316239",
+     "tm2_classical": "0.34188034188"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.307780228217",
+     "sin2_th13": "0.030",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.306976020223",
+     "tm1_classical": "0.312714776632",
+     "tm2_classical": "0.343642611684"
+    }
+   ],
+   "q": "q0",
+   "reactor_at_theta0": "0.0",
+   "word": [
+    1,
+    2
+   ]
+  },
+  {
+   "arm": "B'",
+   "fixed_strand": 4,
+   "g": [
+    2,
+    3,
+    1,
+    4
+   ],
+   "points": [
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.329983249581",
+     "sin2_th13": "0.005",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.122782758758",
+     "tm1_classical": "0.329983249581",
+     "tm2_classical": "0.335008375209"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.326599326599",
+     "sin2_th13": "0.010",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.174083010636",
+     "tm1_classical": "0.326599326599",
+     "tm2_classical": "0.3367003367"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.323181049069",
+     "sin2_th13": "0.015",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.213756132472",
+     "tm1_classical": "0.323181049069",
+     "tm2_classical": "0.338409475465"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.319727891156",
+     "sin2_th13": "0.020",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.24746706317",
+     "tm1_classical": "0.319727891156",
+     "tm2_classical": "0.340136054422"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.316239316239",
+     "sin2_th13": "0.025",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.27740551649",
+     "tm1_classical": "0.316239316239",
+     "tm2_classical": "0.34188034188"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.312714776632",
+     "sin2_th13": "0.030",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.304692654015",
+     "tm1_classical": "0.312714776632",
+     "tm2_classical": "0.343642611684"
+    }
+   ],
+   "q": "q_to_1",
+   "reactor_at_theta0": "0.0",
+   "word": [
+    1,
+    2
+   ]
+  },
+  {
+   "arm": "B'",
+   "fixed_strand": 3,
+   "g": [
+    2,
+    4,
+    3,
+    1
+   ],
+   "points": [
+    {
+     "mutau_max_diff": "2.0046e-51",
+     "reachable": true,
+     "sin2_th12": "0.33482860288",
+     "sin2_th13": "0.005",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.121899956115",
+     "tm1_classical": "0.329983249581",
+     "tm2_classical": "0.335008375209"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.331469151379",
+     "sin2_th13": "0.010",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.172824993533",
+     "tm1_classical": "0.326599326599",
+     "tm2_classical": "0.3367003367"
+    },
+    {
+     "mutau_max_diff": "2.0046e-51",
+     "reachable": true,
+     "sin2_th12": "0.328075593772",
+     "sin2_th13": "0.015",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.212203419177",
+     "tm1_classical": "0.323181049069",
+     "tm2_classical": "0.338409475465"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.324647408026",
+     "sin2_th13": "0.020",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.245660003398",
+     "tm1_classical": "0.319727891156",
+     "tm2_classical": "0.340136054422"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.321184061401",
+     "sin2_th13": "0.025",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.275368972153",
+     "tm1_classical": "0.316239316239",
+     "tm2_classical": "0.34188034188"
+    },
+    {
+     "mutau_max_diff": "1.3364e-51",
+     "reachable": true,
+     "sin2_th12": "0.317685010171",
+     "sin2_th13": "0.030",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.302443562787",
+     "tm1_classical": "0.312714776632",
+     "tm2_classical": "0.343642611684"
+    }
+   ],
+   "q": "q0",
+   "reactor_at_theta0": "5.5531e-102",
+   "word": [
+    1,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "arm": "B'",
+   "fixed_strand": 3,
+   "g": [
+    2,
+    4,
+    3,
+    1
+   ],
+   "points": [
+    {
+     "mutau_max_diff": "3.341e-52",
+     "reachable": true,
+     "sin2_th12": "0.329983249581",
+     "sin2_th13": "0.005",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.122782758758",
+     "tm1_classical": "0.329983249581",
+     "tm2_classical": "0.335008375209"
+    },
+    {
+     "mutau_max_diff": "1.3364e-51",
+     "reachable": true,
+     "sin2_th12": "0.326599326599",
+     "sin2_th13": "0.010",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.174083010636",
+     "tm1_classical": "0.326599326599",
+     "tm2_classical": "0.3367003367"
+    },
+    {
+     "mutau_max_diff": "2.0046e-51",
+     "reachable": true,
+     "sin2_th12": "0.323181049069",
+     "sin2_th13": "0.015",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.213756132472",
+     "tm1_classical": "0.323181049069",
+     "tm2_classical": "0.338409475465"
+    },
+    {
+     "mutau_max_diff": "2.0046e-51",
+     "reachable": true,
+     "sin2_th12": "0.319727891156",
+     "sin2_th13": "0.020",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.24746706317",
+     "tm1_classical": "0.319727891156",
+     "tm2_classical": "0.340136054422"
+    },
+    {
+     "mutau_max_diff": "2.0046e-51",
+     "reachable": true,
+     "sin2_th12": "0.316239316239",
+     "sin2_th13": "0.025",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.27740551649",
+     "tm1_classical": "0.316239316239",
+     "tm2_classical": "0.34188034188"
+    },
+    {
+     "mutau_max_diff": "3.341e-52",
+     "reachable": true,
+     "sin2_th12": "0.312714776632",
+     "sin2_th13": "0.030",
+     "sin2_th23": "0.5",
+     "sin_delta": "1.0",
+     "theta": "0.304692654015",
+     "tm1_classical": "0.312714776632",
+     "tm2_classical": "0.343642611684"
+    }
+   ],
+   "q": "q_to_1",
+   "reactor_at_theta0": "1.2311e-102",
+   "word": [
+    1,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "arm": "B'",
+   "fixed_strand": 4,
+   "g": [
+    3,
+    1,
+    2,
+    4
+   ],
+   "points": [
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.325172684795",
+     "sin2_th13": "0.005",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.123678474589",
+     "tm1_classical": "0.329983249581",
+     "tm2_classical": "0.335008375209"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.321764466031",
+     "sin2_th13": "0.010",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.175359573792",
+     "tm1_classical": "0.326599326599",
+     "tm2_classical": "0.3367003367"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.318321646062",
+     "sin2_th13": "0.015",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.215331920185",
+     "tm1_classical": "0.323181049069",
+     "tm2_classical": "0.338409475465"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.314843695276",
+     "sin2_th13": "0.020",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.249301197973",
+     "tm1_classical": "0.319727891156",
+     "tm2_classical": "0.340136054422"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.311330073201",
+     "sin2_th13": "0.025",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.279472831201",
+     "tm1_classical": "0.316239316239",
+     "tm2_classical": "0.34188034188"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.307780228217",
+     "sin2_th13": "0.030",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.306976020223",
+     "tm1_classical": "0.312714776632",
+     "tm2_classical": "0.343642611684"
+    }
+   ],
+   "q": "q0",
+   "reactor_at_theta0": "0.0",
+   "word": [
+    2,
+    1
+   ]
+  },
+  {
+   "arm": "B'",
+   "fixed_strand": 4,
+   "g": [
+    3,
+    1,
+    2,
+    4
+   ],
+   "points": [
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.329983249581",
+     "sin2_th13": "0.005",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.122782758758",
+     "tm1_classical": "0.329983249581",
+     "tm2_classical": "0.335008375209"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.326599326599",
+     "sin2_th13": "0.010",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.174083010636",
+     "tm1_classical": "0.326599326599",
+     "tm2_classical": "0.3367003367"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.323181049069",
+     "sin2_th13": "0.015",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.213756132472",
+     "tm1_classical": "0.323181049069",
+     "tm2_classical": "0.338409475465"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.319727891156",
+     "sin2_th13": "0.020",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.24746706317",
+     "tm1_classical": "0.319727891156",
+     "tm2_classical": "0.340136054422"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.316239316239",
+     "sin2_th13": "0.025",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.27740551649",
+     "tm1_classical": "0.316239316239",
+     "tm2_classical": "0.34188034188"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.312714776632",
+     "sin2_th13": "0.030",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.304692654015",
+     "tm1_classical": "0.312714776632",
+     "tm2_classical": "0.343642611684"
+    }
+   ],
+   "q": "q_to_1",
+   "reactor_at_theta0": "0.0",
+   "word": [
+    2,
+    1
+   ]
+  },
+  {
+   "arm": "B'",
+   "fixed_strand": 3,
+   "g": [
+    4,
+    1,
+    3,
+    2
+   ],
+   "points": [
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.33482860288",
+     "sin2_th13": "0.005",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.121899956115",
+     "tm1_classical": "0.329983249581",
+     "tm2_classical": "0.335008375209"
+    },
+    {
+     "mutau_max_diff": "2.0046e-51",
+     "reachable": true,
+     "sin2_th12": "0.331469151379",
+     "sin2_th13": "0.010",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.172824993533",
+     "tm1_classical": "0.326599326599",
+     "tm2_classical": "0.3367003367"
+    },
+    {
+     "mutau_max_diff": "2.0046e-51",
+     "reachable": true,
+     "sin2_th12": "0.328075593772",
+     "sin2_th13": "0.015",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.212203419177",
+     "tm1_classical": "0.323181049069",
+     "tm2_classical": "0.338409475465"
+    },
+    {
+     "mutau_max_diff": "3.341e-51",
+     "reachable": true,
+     "sin2_th12": "0.324647408026",
+     "sin2_th13": "0.020",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.245660003398",
+     "tm1_classical": "0.319727891156",
+     "tm2_classical": "0.340136054422"
+    },
+    {
+     "mutau_max_diff": "2.0046e-51",
+     "reachable": true,
+     "sin2_th12": "0.321184061401",
+     "sin2_th13": "0.025",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.275368972153",
+     "tm1_classical": "0.316239316239",
+     "tm2_classical": "0.34188034188"
+    },
+    {
+     "mutau_max_diff": "0.0",
+     "reachable": true,
+     "sin2_th12": "0.317685010171",
+     "sin2_th13": "0.030",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.302443562787",
+     "tm1_classical": "0.312714776632",
+     "tm2_classical": "0.343642611684"
+    }
+   ],
+   "q": "q0",
+   "reactor_at_theta0": "5.5531e-102",
+   "word": [
+    2,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "arm": "B'",
+   "fixed_strand": 3,
+   "g": [
+    4,
+    1,
+    3,
+    2
+   ],
+   "points": [
+    {
+     "mutau_max_diff": "1.3364e-51",
+     "reachable": true,
+     "sin2_th12": "0.329983249581",
+     "sin2_th13": "0.005",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.122782758758",
+     "tm1_classical": "0.329983249581",
+     "tm2_classical": "0.335008375209"
+    },
+    {
+     "mutau_max_diff": "2.0046e-51",
+     "reachable": true,
+     "sin2_th12": "0.326599326599",
+     "sin2_th13": "0.010",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.174083010636",
+     "tm1_classical": "0.326599326599",
+     "tm2_classical": "0.3367003367"
+    },
+    {
+     "mutau_max_diff": "2.0046e-51",
+     "reachable": true,
+     "sin2_th12": "0.323181049069",
+     "sin2_th13": "0.015",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.213756132472",
+     "tm1_classical": "0.323181049069",
+     "tm2_classical": "0.338409475465"
+    },
+    {
+     "mutau_max_diff": "1.3364e-51",
+     "reachable": true,
+     "sin2_th12": "0.319727891156",
+     "sin2_th13": "0.020",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.24746706317",
+     "tm1_classical": "0.319727891156",
+     "tm2_classical": "0.340136054422"
+    },
+    {
+     "mutau_max_diff": "2.0046e-51",
+     "reachable": true,
+     "sin2_th12": "0.316239316239",
+     "sin2_th13": "0.025",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.27740551649",
+     "tm1_classical": "0.316239316239",
+     "tm2_classical": "0.34188034188"
+    },
+    {
+     "mutau_max_diff": "2.0046e-51",
+     "reachable": true,
+     "sin2_th12": "0.312714776632",
+     "sin2_th13": "0.030",
+     "sin2_th23": "0.5",
+     "sin_delta": "-1.0",
+     "theta": "0.304692654015",
+     "tm1_classical": "0.312714776632",
+     "tm2_classical": "0.343642611684"
+    }
+   ],
+   "q": "q_to_1",
+   "reactor_at_theta0": "1.2311e-102",
+   "word": [
+    2,
+    3,
+    2,
+    1
+   ]
+  }
+ ]
+}

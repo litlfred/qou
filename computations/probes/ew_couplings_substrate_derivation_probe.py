@@ -50,13 +50,14 @@ del _sys, _Path, _bridge
 import json
 import subprocess
 import sys
-from math import comb
+from math import comb  # float64-ok: exact integer binomial only
 from pathlib import Path
 
 import mpmath as mp
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from mpmath import mpf
 from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 
 set_compute_dps()
 
@@ -83,19 +84,20 @@ SCALAR_GAUGE_RATIO = SCALAR_FACTOR / GAUGE_FACTOR  # ≈ 1.196
 
 def report_match(label: str, predicted, target, tolerance_pct: float = 5.0):
     """Standard reporting + match-marker."""
-    p = float(predicted)
-    t = float(target)
+    p = mpf(predicted)
+    t = mpf(target)
     if t == 0:
-        return f"  {label:<60} pred={p:+.6f}  target=0      (skip)"
+        return f"  {label:<60} pred={mp.nstr(p, 8)}  target=0      (skip)"
     dev = (p - t) / t * 100
     marker = "  ✓ MATCH" if abs(dev) < tolerance_pct else "  ~ close" if abs(dev) < 20 else ""
-    return f"  {label:<60} pred={p:+.6f}  target={t:+.6f}  dev={dev:+.2f}%{marker}"
+    return (f"  {label:<60} pred={mp.nstr(p, 8)}  target={mp.nstr(t, 8)}  "
+            f"dev={mp.nstr(dev, 4)}%{marker}")
 
 
 def main():
     print("Systematic candidate-formula search: SM EW parameters from substrate")
-    print(f"50-dps mpmath; q_0 = {Q_0}; h_0 = {float(H_0):.6f}; ℏ_q = {float(HBAR_Q):.6f}")
-    print(f"Vol(B_3) = {float(VOL_B3):.6f}; Catalan G = {float(G_CATALAN):.6f}")
+    print(f"50-dps mpmath; q_0 = {Q_0}; h_0 = {mp.nstr(H_0, 8)}; ℏ_q = {mp.nstr(HBAR_Q, 8)}")
+    print(f"Vol(B_3) = {mp.nstr(VOL_B3, 8)}; Catalan G = {mp.nstr(G_CATALAN, 8)}")
     print("=" * 90)
 
     all_hypotheses = []
@@ -121,8 +123,8 @@ def main():
     for label, val in g_candidates.items():
         print(report_match(label, val, SM_g))
         g_results.append({
-            "label": label, "value": float(val), "target": float(SM_g),
-            "deviation_pct": float((val - SM_g) / SM_g * 100),
+            "label": label, "value": val, "target": SM_g,
+            "deviation_pct": (val - SM_g) / SM_g * 100,
         })
 
     print("\n" + "=" * 90)
@@ -144,8 +146,8 @@ def main():
     for label, val in g_prime_candidates.items():
         print(report_match(label, val, SM_g_prime))
         g_prime_results.append({
-            "label": label, "value": float(val), "target": float(SM_g_prime),
-            "deviation_pct": float((val - SM_g_prime) / SM_g_prime * 100),
+            "label": label, "value": val, "target": SM_g_prime,
+            "deviation_pct": (val - SM_g_prime) / SM_g_prime * 100,
         })
 
     print("\n" + "=" * 90)
@@ -166,8 +168,8 @@ def main():
     for label, val in g_over_g_prime_candidates.items():
         print(report_match(label, val, sm_g_over_g_prime))
         ratio_results.append({
-            "label": label, "value": float(val), "target": float(sm_g_over_g_prime),
-            "deviation_pct": float((val - sm_g_over_g_prime) / sm_g_over_g_prime * 100),
+            "label": label, "value": val, "target": sm_g_over_g_prime,
+            "deviation_pct": (val - sm_g_over_g_prime) / sm_g_over_g_prime * 100,
         })
 
     # ===== Task 2: v_framework / v_SM ≈ 1.78 =====
@@ -193,8 +195,8 @@ def main():
     for label, val in v_ratio_candidates.items():
         print(report_match(label, val, SM_v_ratio))
         v_ratio_results.append({
-            "label": label, "value": float(val), "target": float(SM_v_ratio),
-            "deviation_pct": float((val - SM_v_ratio) / SM_v_ratio * 100),
+            "label": label, "value": val, "target": SM_v_ratio,
+            "deviation_pct": (val - SM_v_ratio) / SM_v_ratio * 100,
         })
 
     # ===== Task 3: 171/143 ≈ 1.196 =====
@@ -219,8 +221,8 @@ def main():
     for label, val in sg_ratio_candidates.items():
         print(report_match(label, val, SCALAR_GAUGE_RATIO))
         sg_ratio_results.append({
-            "label": label, "value": float(val), "target": float(SCALAR_GAUGE_RATIO),
-            "deviation_pct": float((val - SCALAR_GAUGE_RATIO) / SCALAR_GAUGE_RATIO * 100),
+            "label": label, "value": val, "target": SCALAR_GAUGE_RATIO,
+            "deviation_pct": (val - SCALAR_GAUGE_RATIO) / SCALAR_GAUGE_RATIO * 100,
         })
 
     # ===== Summary: cleanest matches =====
@@ -239,7 +241,7 @@ def main():
         print(f"\n{category}:")
         for r in best[:3]:
             marker = "  ← BEST" if r == best[0] else ""
-            print(f"  dev {r['deviation_pct']:+6.2f}%   {r['label']:<55}  {r['value']:.4f}{marker}")
+            print(f"  dev {mp.nstr(r['deviation_pct'], 4)}%   {r['label']:<55}  {mp.nstr(r['value'], 6)}{marker}")
 
     # Witness
     witness = {
@@ -260,10 +262,10 @@ def main():
             "VOL_B3": str(VOL_B3),
             "G_CATALAN": str(G_CATALAN),
             "GOLDEN_PHI": str(GOLDEN_PHI),
-            "SM_g": float(SM_g),
-            "SM_g_prime": float(SM_g_prime),
-            "SM_v_ratio": float(SM_v_ratio),
-            "SCALAR_GAUGE_RATIO": float(SCALAR_GAUGE_RATIO),
+            "SM_g": SM_g,
+            "SM_g_prime": SM_g_prime,
+            "SM_v_ratio": SM_v_ratio,
+            "SCALAR_GAUGE_RATIO": SCALAR_GAUGE_RATIO,
         },
         "results": {
             "g_candidates": g_results,
@@ -308,7 +310,7 @@ def main():
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out_path.write_text(json.dumps(witness, indent=2, sort_keys=True) + "\n")
+    out_path.write_text(json.dumps(witness, indent=2, sort_keys=True, default=_mpf_strict_json_default) + "\n")
     print(f"\nWitness: {out_path.relative_to(Path.cwd())}")
 
 

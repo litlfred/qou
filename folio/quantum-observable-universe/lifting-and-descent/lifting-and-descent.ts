@@ -22,6 +22,7 @@ export default chapter({
       label: "sec:jet-prolongation",
       blocks: [
         "jet-prolongation-intro",
+        "lifting-and-descent-chapter-thread",
         "jet-prolongation",
         "jet-prolongation-categorical-jet",
         "jet-prolongation-categorical-jet-proof",
@@ -68,9 +69,10 @@ export default chapter({
         "yekutieli-lifting-condition",
         "quantum-characteristic-classes",
         "quantum-characteristic-classes-exists",
-        "quantum-characteristic-classes-exists-proof",
         "quantum-characteristic-classes-unique",
         "quantum-characteristic-classes-unique-proof",
+        "quantum-characteristic-classes-exists-proof",
+        "quantum-characteristic-classes-gerbe",
         "yekutieli-lifting",
         "yekutieli-lifting-proof",
         "unit-tangent-euler-number",
@@ -139,6 +141,7 @@ export default chapter({
         "mass-brane-intro",
         "euler-char-stability",
         "euler-char-stability-proof",
+        "euler-char-stability-C",
         "tower-geometric-lower-bound",
         "tower-geometric-lower-bound-proof",
         "level-selection-not-linear",
@@ -183,8 +186,8 @@ export default chapter({
       blocks: [
         "cosimplicial-intro",
         "yekutieli-triple",
-        "cosimplicial-crossed-groupoid",
         "ccg-cosimplicial-identities",
+        "cosimplicial-crossed-groupoid",
         "ccg-crossed-module-structure",
         "ccg-crossed-module-structure-proof",
         "cosimplicial-crossed-groupoid-proof",
@@ -213,16 +216,30 @@ export default chapter({
         "jet-prolongation-C",
         "jet-prolongation-C-proof",
         "qu-to-qou-proof",
-        "euler-char-stability-C",
         "brane-boundary-structure-proof",
         "outro-lifting-and-descent",
       ],
     }),
 
+    // ── Causal cone and the energy–momentum relation (owner, 2026-12-10: end of Volume I) ─
     section({
-      title: "Задачи: Worked Problems",
+      title: "The causal cone and the energy--momentum relation",
+      label: "sec:causal-cone-energy-momentum",
+      blocks: [
+        "causal-cone-energy-momentum-intro",
+        "information-speed-of-light",
+        "energy-momentum-relation",
+        "energy-momentum-relation-proof",
+        "mass-energy-equivalence",
+        "mass-energy-legendre-proof",
+      ],
+    }),
+
+    section({
+      title: "Задачи: descent and lifting for $\\mathrm{SU}(2)$",
       label: "sec:lifting-zadachi",
       blocks: [
+        "lifting-zadachi-intro",
         "jet-prolongation-su2",
         "recursive-brane-tower-su2",
         "brane-tower-levels",
@@ -240,9 +257,10 @@ export default chapter({
     }),
 
     section({
-      title: "Notes et remarques: Notes and Remarks",
+      title: "Notes et remarques: the brane tower and the direct limit algebra",
       label: "sec:lifting-complements",
       blocks: [
+        "lifting-complements-intro",
         "prolongation-categorical",
         "arc-space-brane-tower",
         "reeb-primes-as-orbits",
@@ -272,20 +290,6 @@ export default chapter({
         "blowup-cohomological-address",
         "localized-knot-remark",
         "yekutieli-archimedean-band",
-      ],
-    }),
-
-    // ── Causal cone and the energy–momentum relation (owner, 2026-12-10: end of Volume I) ─
-    section({
-      title: "The causal cone and the energy--momentum relation",
-      label: "sec:causal-cone-energy-momentum",
-      blocks: [
-        "causal-cone-energy-momentum-intro",
-        "information-speed-of-light",
-        "energy-momentum-relation",
-        "energy-momentum-relation-proof",
-        "mass-energy-equivalence",
-        "mass-energy-legendre-proof",
       ],
     }),
   ],

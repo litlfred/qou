@@ -28,12 +28,12 @@
     "buchberger",
     "s-polynomial"
   ],
-  "leanRef": "leitner2005:Leitner2005.DistPresentation.compositionDiamond_of_unit_lc",
+  "leanRef": "ugb:UGB.UnitalGroebner.Buchberger.buchberger_forward",
   "text": "buchberger.md",
   "meta": {
     "paperNumber": "8",
     "paperLocation": "§2, p. 8",
-    "formalStatus": "related-different-statement"
+    "formalStatus": "proved"
   },
   "provenance": "authored"
 }

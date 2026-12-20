@@ -101,9 +101,10 @@ theorem det3_eq_zero_of_construction (x ψ : Fin 3 → ℝ) (c a : ℝ) :
 /-- **The test has teeth.** A grid on which the determinant is nonzero exists, so
 `not_realizable_of_det3_ne_zero` has non-empty hypotheses. -/
 theorem det3_ne_zero_example :
-    det3 ![1, 2, 3] ![1, 4, 9] ![0, 0, 1] ≠ 0 := by
-  norm_num [det3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-    Matrix.cons_val_two, Matrix.tail_cons]
+    det3 (fun | 0 => 1 | 1 => 2 | _ => 3)
+         (fun | 0 => 1 | 1 => 4 | _ => 9)
+         (fun | 0 => 0 | 1 => 0 | _ => 1) ≠ 0 := by
+  norm_num [det3]
 
 /-! ### Test 2 — pure power laws -/
 

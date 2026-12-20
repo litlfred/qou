@@ -40,8 +40,6 @@ Output: gs-filtration-binding-components.witness.json
 """
 from __future__ import annotations
 
-import json
-import math
 import sys
 import time
 from pathlib import Path
@@ -52,50 +50,60 @@ sys.path.insert(0, str(HERE / "substrate"))
 sys.path.insert(0, str(HERE / "hecke"))
 sys.path.insert(0, str(HERE / "markov"))
 
+import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 
-from witness_base import WitnessBuilder  # noqa: E402
-from q_parameter import Q as Q0, HA as H0  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from binding_canonical import build_atom_symbolic  # noqa: E402
-from markov_trace_canonical import tr_M_word  # noqa: E402
 from hecke_symbolic import q as q_sym  # noqa: E402
+from markov_trace_canonical import tr_M_word  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+from witness_base import WitnessBuilder  # noqa: E402
 
+DPS = 85
 ATOMS = [("D", 1, 1), ("T", 1, 2), ("helium-3", 2, 1), ("helium-4", 2, 2)]
 
 
-def _bridges_in(word, A):
+def _bridges_in(word, A: int):
     """Distinct inter-nucleon bridges σ_{3i} (i=1..A-1) present in a word."""
     return {g for g in word if g > 0 and g % 3 == 0 and g // 3 < A}
 
 
-def _num_coeff(c, q0):
-    """Evaluate a sympy-q coefficient at q0 → float."""
-    try:
-        return float(sp.N(c.subs(q_sym, q0))) if hasattr(c, "subs") else float(c)
-    except (TypeError, ValueError):
-        v = complex(sp.N(c.subs(q_sym, q0)))
-        return v.real
+def _num_coeff(c, q0_rat: sp.Rational) -> mp.mpf:
+    """Evaluate a sympy-q coefficient at q0_rat → 85-dps mpmath.mpf."""
+    if hasattr(c, "subs"):
+        ev = sp.N(c.subs(q_sym, q0_rat), DPS + 5)
+        re_part, _ = ev.as_real_imag()
+        return mp.mpf(str(re_part))
+    return mp.mpf(str(c))
 
 
-def analyse(name, Z, N, q0, z0, h0):
+def _to_mpf(v) -> mp.mpf:
+    if isinstance(v, mp.mpf):
+        return v
+    if hasattr(v, "real") and not isinstance(v, sp.Basic):
+        return mp.mpf(str(v.real))
+    return mp.mpf(str(v))
+
+
+def analyse(name: str, Z: int, N: int, q0_rat: sp.Rational, z0: mp.mpf, h0: mp.mpf):
     A = Z + N
     n = 3 * A
     atom = build_atom_symbolic(Z, N, include_inter=True)
     free = build_atom_symbolic(Z, N, include_inter=False)
 
-    # Length grading + total trace for an element.
+    # Length grading + total trace for an element in 85-dps mpmath.
     def grade(elem):
         by_len: dict[int, dict] = {}
-        total = 0.0
+        total = mp.mpf(0)
         for w, c in elem.terms.items():
             ww = tuple(g for g in w if g >= 0)
-            cf = _num_coeff(c, q0)
-            tw = tr_M_word(ww, n, z0, h0)
-            tw = float(tw) if not hasattr(tw, "is_number") else float(tw)
+            cf = _num_coeff(c, q0_rat)
+            tw = _to_mpf(tr_M_word(ww, n, z0, h0))
             contrib = cf * tw
             total += contrib
             L = len(ww)
-            d = by_len.setdefault(L, {"n_terms": 0, "trace": 0.0})
+            d = by_len.setdefault(L, {"n_terms": 0, "trace": mp.mpf(0)})
             d["n_terms"] += 1
             d["trace"] += contrib
         return total, by_len
@@ -108,106 +116,116 @@ def analyse(name, Z, N, q0, z0, h0):
     for w, c in atom.terms.items():
         ww = tuple(g for g in w if g >= 0)
         nb = len(_bridges_in(ww, A))
-        cf = _num_coeff(c, q0)
-        tw = tr_M_word(ww, n, z0, h0)
-        tw = float(tw) if not hasattr(tw, "is_number") else float(tw)
-        d = by_nbridge.setdefault(nb, {"n_terms": 0, "trace": 0.0})
+        cf = _num_coeff(c, q0_rat)
+        tw = _to_mpf(tr_M_word(ww, n, z0, h0))
+        d = by_nbridge.setdefault(nb, {"n_terms": 0, "trace": mp.mpf(0)})
         d["n_terms"] += 1
         d["trace"] += cf * tw
 
     dtr = tr_free - tr_atom
-    # Core (0-bridge) trace of W_atom vs tr_free; the bond pieces.
-    tr_core = by_nbridge.get(0, {"trace": 0.0})["trace"]
-    tr_1bridge = by_nbridge.get(1, {"trace": 0.0})["trace"]
-    tr_multibridge = sum(v["trace"] for k, v in by_nbridge.items() if k >= 2)
+    tr_core = by_nbridge.get(0, {"trace": mp.mpf(0)})["trace"]
+    tr_1bridge = by_nbridge.get(1, {"trace": mp.mpf(0)})["trace"]
+    tr_multibridge = mp.fsum(
+        (v["trace"] for k, v in by_nbridge.items() if k >= 2),
+    )
+    bond_tot = tr_1bridge + tr_multibridge
+    ext_frac = (
+        tr_1bridge / bond_tot
+        if abs(bond_tot) > mp.mpf("1e-30")
+        else None
+    )
 
-    return {
-        "atom": name, "Z": Z, "N": N, "A": A, "n_strands": n,
-        "n_bridges_max": A - 1,
-        "n_atom_NF_terms": atom.n_terms(),
-        "n_free_NF_terms": free.n_terms(),
-        "tr_M_atom": round(tr_atom, 6),
-        "tr_M_free": round(tr_free, 6),
-        "Delta_tr": round(dtr, 6),
-        "length_grading_atom": {str(k): {"n_terms": v["n_terms"],
-                                         "trace": round(v["trace"], 6)}
-                                for k, v in sorted(atom_by_len.items())},
-        "bridge_count_grading_atom": {
-            str(k): {"n_terms": v["n_terms"], "trace": round(v["trace"], 6)}
-            for k, v in sorted(by_nbridge.items())},
-        "tr_core_0bridge": round(tr_core, 6),
-        "tr_1bridge_sum": round(tr_1bridge, 6),
-        "tr_multibridge_corr": round(tr_multibridge, 6),
-        # Extensive fraction: how much of the bond trace (everything beyond
-        # the 0-bridge cores) sits in the 1-bridge (per-bond) layer.
-        "bond_trace_total": round(tr_1bridge + tr_multibridge, 6),
-        "extensive_frac_1bridge": (
-            round(tr_1bridge / (tr_1bridge + tr_multibridge), 4)
-            if abs(tr_1bridge + tr_multibridge) > 1e-12 else None),
-    }
+    return (
+        {
+            "atom": name, "Z": Z, "N": N, "A": A, "n_strands": n,
+            "n_bridges_max": A - 1,
+            "n_atom_NF_terms": atom.n_terms(),
+            "n_free_NF_terms": free.n_terms(),
+            "tr_M_atom": fmt(tr_atom),
+            "tr_M_free": fmt(tr_free),
+            "Delta_tr": fmt(dtr),
+            "length_grading_atom": {
+                str(k): {"n_terms": v["n_terms"], "trace": fmt(v["trace"])}
+                for k, v in sorted(atom_by_len.items())
+            },
+            "bridge_count_grading_atom": {
+                str(k): {"n_terms": v["n_terms"], "trace": fmt(v["trace"])}
+                for k, v in sorted(by_nbridge.items())
+            },
+            "tr_core_0bridge": fmt(tr_core),
+            "tr_1bridge_sum": fmt(tr_1bridge),
+            "tr_multibridge_corr": fmt(tr_multibridge),
+            "bond_trace_total": fmt(bond_tot),
+            "extensive_frac_1bridge": fmt(ext_frac) if ext_frac is not None else None,
+        },
+        (tr_atom, tr_free, dtr),
+    )
 
 
 def main() -> int:
     t0 = time.time()
-    q0 = float(Q0)
-    h0 = float(H0)
-    z0 = q0**3 / (q0**2 + 1)
+    set_compute_dps(DPS)
+    q0 = q_at(DPS)
+    h0 = q0 - mp.mpf(1) / q0
+    z0 = q0 ** 3 / (q0 ** 2 + mp.mpf(1))
+    q0_rat = sp.Rational(mp.nstr(q0, DPS, strip_zeros=False))
 
     rows = []
+    exact_traces: list[tuple[str, int, mp.mpf, mp.mpf, mp.mpf]] = []
     for name, Z, N in ATOMS:
         try:
             t1 = time.time()
-            r = analyse(name, Z, N, q0, z0, h0)
-            r["compute_sec"] = round(time.time() - t1, 1)
+            r, (tr_atom, tr_free, dtr) = analyse(name, Z, N, q0_rat, z0, h0)
+            elapsed = time.time() - t1
+            r["compute_sec"] = round(elapsed, 1)
             rows.append(r)
+            exact_traces.append((name, Z + N, tr_atom, tr_free, dtr))
             print(f"\n{name} (A={Z+N}, n={3*(Z+N)}, bridges≤{Z+N-1}):  "
-                  f"tr_atom={r['tr_M_atom']:.4f}  tr_free={r['tr_M_free']:.4f}  "
-                  f"Δtr={r['Delta_tr']:.4f}  [{r['compute_sec']}s]", flush=True)
-            print(f"   bridge-count grading of W_atom (trace by #bonds present):")
+                  f"tr_atom={float(tr_atom):.4f}  tr_free={float(tr_free):.4f}  "
+                  f"Δtr={float(dtr):.4f}  [{r['compute_sec']}s]", flush=True)
+            print("   bridge-count grading of W_atom (trace by #bonds present):")
             for k, v in r["bridge_count_grading_atom"].items():
                 print(f"      {k}-bridge: {v['n_terms']:>4} terms  "
-                      f"trace={v['trace']:+.5f}")
+                      f"trace={float(mp.mpf(v['trace'])):+.5f}")
             ef = r["extensive_frac_1bridge"]
-            print(f"   core(0)={r['tr_core_0bridge']:+.4f}  "
-                  f"1-bond={r['tr_1bridge_sum']:+.4f}  "
-                  f"≥2-bond corr={r['tr_multibridge_corr']:+.4f}  "
-                  f"→ extensive(1-bond) frac={ef}")
+            ef_disp = f"{float(mp.mpf(ef)):.4f}" if ef is not None else "None"
+            print(f"   core(0)={float(mp.mpf(r['tr_core_0bridge'])):+.4f}  "
+                  f"1-bond={float(mp.mpf(r['tr_1bridge_sum'])):+.4f}  "
+                  f"≥2-bond corr={float(mp.mpf(r['tr_multibridge_corr'])):+.4f}  "
+                  f"→ extensive(1-bond) frac={ef_disp}")
         except Exception as e:  # noqa: BLE001
             print(f"\n{name}: ERROR {type(e).__name__}: {e}", flush=True)
             rows.append({"atom": name, "Z": Z, "N": N, "A": Z + N,
                          "error": f"{type(e).__name__}: {e}"})
 
-    # ── Multiplicative per-bond suppression + log-ratio extensivity ──
-    # tr_atom ≈ tr_free · f^(bonds): the bonds suppress the trace
-    # MULTIPLICATIVELY. f = (tr_atom/tr_free)^(1/bonds) ≈ const ⇒ the linear
-    # Δtr = tr_free(1−f^bonds) SATURATES (intensive); the EXTENSIVE invariant
-    # is log(tr_free/tr_atom) = bonds·|log f|.
     mult = []
-    for r in rows:
-        if "tr_M_atom" not in r:
-            continue
-        bonds = r["A"] - 1
-        ta, tf = r["tr_M_atom"], r["tr_M_free"]
+    fvals: list[mp.mpf] = []
+    for atom_name, A_val, ta, tf, dtr_val in exact_traces:
+        bonds = A_val - 1
         if bonds > 0 and ta > 0 and tf > 0:
+            f_supp = (ta / tf) ** (mp.mpf(1) / mp.mpf(bonds))
+            log_ratio = mp.log(tf / ta)
+            fvals.append(f_supp)
             mult.append({
-                "atom": r["atom"], "A": r["A"], "bonds": bonds,
-                "per_bond_suppression_f": round((ta / tf) ** (1.0 / bonds), 4),
-                "log_ratio_free_over_atom": round(math.log(tf / ta), 4),
-                "Delta_tr_linear_saturating": r["Delta_tr"],
+                "atom": atom_name,
+                "A": A_val,
+                "bonds": bonds,
+                "per_bond_suppression_f": fmt(f_supp),
+                "log_ratio_free_over_atom": fmt(log_ratio),
+                "Delta_tr_linear_saturating": fmt(dtr_val),
             })
-    fvals = [m["per_bond_suppression_f"] for m in mult]
-    f_mean = round(sum(fvals) / len(fvals), 4) if fvals else None
-    f_spread = round(max(fvals) - min(fvals), 4) if fvals else None
+    f_mean = mp.fsum(fvals) / mp.mpf(len(fvals)) if fvals else None
+    f_spread = (max(fvals) - min(fvals)) if fvals else None
     print("\n" + "=" * 78)
     print(" Multiplicative per-bond suppression  tr_atom = tr_free · f^bonds")
-    print(f"   f per nucleus: " + ", ".join(
-        f"{m['atom']}={m['per_bond_suppression_f']}" for m in mult))
-    print(f"   f mean = {f_mean} (spread {f_spread}) → tr_atom suppressed "
-          f"MULTIPLICATIVELY per bond.")
-    print(f"   ⇒ Δtr linear SATURATES (intensive); log(tr_free/tr_atom) = "
-          f"bonds·|log f| is EXTENSIVE.")
+    print("   f per nucleus: " + ", ".join(
+        f"{m['atom']}={float(mp.mpf(m['per_bond_suppression_f'])):.4f}" for m in mult))
+    print(f"   f mean = {float(f_mean):.4f} (spread {float(f_spread):.4f}) → tr_atom suppressed "
+          f"MULTIPLICATIVELY per bond." if f_mean is not None and f_spread is not None else "")
+    print("   ⇒ Δtr linear SATURATES (intensive); log(tr_free/tr_atom) = "
+          "bonds·|log f| is EXTENSIVE.")
 
-    w = WitnessBuilder("gs-filtration-binding-components", engine="sympy+python",
+    w = WitnessBuilder("gs-filtration-binding-components", engine="sympy+mpmath",
                        start_time=t0)
     w.set_description(
         "GS-filtration decomposition of the canonical binding trace. GS-reduces "
@@ -221,16 +239,12 @@ def main() -> int:
         "— no production rewire; feeds the Δ_λ extensivity attack "
         "(delta_lambda_energy_scale_extensivity_probe.py)."
     )
-    w.add_parameter("q0", q0)
+    w.add_parameter("q0", fmt(q0))
     w.add_data("rows", rows)
-    # Verdict: across nuclei with ≥1 bridge, is the bond trace dominated by
-    # the 1-bridge (extensive) layer?
-    fracs = [r.get("extensive_frac_1bridge") for r in rows
-             if r.get("extensive_frac_1bridge") is not None]
     w.add_data("multiplicative_suppression", {
         "per_bond": mult,
-        "f_mean": f_mean,
-        "f_spread": f_spread,
+        "f_mean": fmt(f_mean) if f_mean is not None else None,
+        "f_spread": fmt(f_spread) if f_spread is not None else None,
         "model": "tr_atom ≈ tr_free · f^bonds  (f = per-bond trace suppression)",
         "consequence": "Δtr = tr_free·(1 − f^bonds) saturates (intensive) ⇒ "
                        "B = Q_β·Δtr is bounded by Q_β·tr_free ≈ 0.78 MeV, "

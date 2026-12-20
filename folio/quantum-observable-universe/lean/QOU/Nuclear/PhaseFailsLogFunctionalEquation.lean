@@ -60,14 +60,14 @@ theorem const_mul_additive_doubles {K : Type*} [CommRing K] {L : K → K}
   ring
 
 /-- The ladder phase under **convention D**, `α_D = (z_D − 1)·h/2` with
-`z_D = q³/(q²+1)` and `h = q − q⁻¹`. -/
-def alphaD {K : Type*} [Field K] (q : K) : K :=
+`z_D = q³/(q²+1)` and `h = q − q⁻¹`, evaluated over `ℚ` for the rational doubling witness. -/
+def alphaD (q : ℚ) : ℚ :=
   (q ^ 3 / (q ^ 2 + 1) - 1) * (q - q⁻¹) / 2
 
 /-- The ladder phase under **convention C**, in the square-root variable
 `u = √q`: `z_C = u/(u²+1)` and `h = u² − u⁻²`.  Writing it in `u` keeps the
 statement algebraic; `q ↦ q²` corresponds to `u ↦ u²`. -/
-def alphaC {K : Type*} [Field K] (u : K) : K :=
+def alphaC (u : ℚ) : ℚ :=
   (u / (u ^ 2 + 1) - 1) * (u ^ 2 - (u ^ 2)⁻¹) / 2
 
 /-- `α_D (2) = 9/20`. -/

@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "phung-ho-hai2003-homological-determinant",
+  "type": "article",
+  "title": "The homological determinant of quantum groups of type A",
+  "author": [
+    {
+      "family": "Phùng",
+      "given": "Hồ Hải"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0305115",
+  "note": "ACCESS: light ingest. arXiv:math/0305115v1 [math.QA], 8 May 2003, identified from the first page; journal venue not verified here. Open-access arXiv preprint; PDF held in litlfred/qou-private commit cb48742d2 (uploads/math-0305115v1.pdf), from the 2026-12-13 project uploads, not committed here."
+}

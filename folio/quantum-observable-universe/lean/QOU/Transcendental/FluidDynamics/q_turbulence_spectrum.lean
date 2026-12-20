@@ -45,9 +45,11 @@ Now:
   algebra (`finite_cascade_depth_of_cutoff`, sorry-free).
 
 The base class carries only **data + genuine physical inputs** (`1 < q`,
-`Re_q = 2/(q−1)`, `0 < ε`, `0 < C_q`, the opaque mode count); no field
+the flow scale `N_flow ≥ 1` with `Re_q = 2·N_flow`, `0 < ε`, `0 < C_q`, the opaque mode count); no field
 is any of the four conclusions.  The cascade-model class adds the one
 named modeling hypothesis; the file is now sorry-free.
+
+The remaining 4 archimedean statement(s) of this file are one per module in the `q_turbulence_spectrum/` chain (one archimedean step per module, per the precedent of #16146); import `QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.CanonicalQTurbulenceSpectrum` for all of them.
 -/
 
 namespace QOU.FluidDynamics
@@ -60,9 +62,13 @@ class QTurbulenceSpectrumContext where
   /-- The substrate parameter `q : ℝ`. -/
   q : ℝ
   q_gt_one : 1 < q
-  /-- Planck–Reynolds number `Re_q = 2 / (q − 1)`. -/
+  /-- Number of grains the flow spans (the flow scale, a positive count). -/
+  N_flow : ℕ
+  N_flow_pos : 0 < N_flow
+  /-- Planck–Reynolds number at that scale, `Re = 2·N_flow`
+      (`rem:planck-reynolds`: velocity, length and viscosity in one chart). -/
   Re_q : ℝ
-  Re_q_eq : Re_q = 2 / (q - 1)
+  Re_q_eq : Re_q = 2 * (N_flow : ℝ)
   /-- Number of active modes in the cascade (opaque physical datum;
       claim (iii) bounds it). -/
   N_modes : ℕ
@@ -181,72 +187,28 @@ theorem finite_cascade_depth_of_cutoff [cm : QTurbulenceCascadeModel] :
   have hlogq : 0 < Real.log cm.q := Real.log_pos hq
   have hRe : 0 < cm.Re_q := by
     rw [cm.Re_q_eq]
-    exact div_pos two_pos (sub_pos.mpr hq)
+    exact mul_pos two_pos (Nat.cast_pos.mpr cm.N_flow_pos)
   have hlog : Real.log (cm.q ^ cm.N_modes) ≤ Real.log (cm.Re_q ^ ((3 : ℝ) / 4)) :=
     Real.log_le_log (pow_pos hq0 _) cm.cutoff
   rw [Real.log_pow, Real.log_rpow hRe] at hlog
   rw [le_div_iff₀ hlogq]
   exact hlog
 
-/-- **The unconditional form of claim (iii) is refutable as written** — the
-    base class never relates the fields the conclusion names, so
-    `∀ instances` admits ones that simply disagree. Not an open gap: no
-    unconditional `sorry` could ever be discharged. The fix is
-    `QTurbulenceCascadeModel` above (bean `qou-octr`, criterion §10
-    `proof-unclosable-context-sorry`): the cutoff hypothesis is exactly
-    what this counterexample violates (`2^1000000 > 2^{3/4}`). -/
-theorem finite_cascade_depth_unconstrained_false :
-    ¬ ∀ ctx : QTurbulenceSpectrumContext,
-        (ctx.N_modes : ℝ) ≤ (3 : ℝ) / 4 * Real.log ctx.Re_q / Real.log ctx.q := by
-  intro h
-  have := h { q := 2, q_gt_one := by norm_num, Re_q := 2 / (2 - 1), Re_q_eq := rfl,
-              N_modes := 1000000, ε := 1, ε_pos := by norm_num,
-              C_q := 1, C_q_pos := by norm_num }
-  norm_num at this
-
 end QTurbulence
-
-/-- **q-deformed energy cascade and modified Kolmogorov spectrum**
-    ([`prop:q-turbulence-spectrum`]) — the resolving declaration for
-    `lean.ref` `qou:QOU.FluidDynamics.q_turbulence_spectrum`.
-
-    **Conditional on the cascade model** (`QTurbulenceCascadeModel`,
-    explicit instance binder per §3b-cond): conjoins the four
-    sub-claims, now **sorry-free**. (i) and (ii) hold definitionally
-    (`E_q` / `transferRate` are honest `def`s of the manuscript
-    formulas); (iii) the cascade-depth bound is **derived** from the
-    dissipation-cutoff hypothesis `q^N ≤ Re_q^{3/4}`
-    (`QTurbulence.finite_cascade_depth_of_cutoff`); (iv) the
-    spectral-gap positivity is **derived** from `q > 1`
-    (`QTurbulence.ΔE_gap_pos`) via monotonicity of the symmetric
-    q-integer and of `x ↦ x^{−5/3}`.  No conjunct projects a class
-    field; the only assumed content is the named cutoff hypothesis. -/
--- Ref: [leitner2026] quantum-observable-universe/fluid-dynamics/q-turbulence-spectrum.md (prop:q-turbulence-spectrum)
-theorem q_turbulence_spectrum [cm : QTurbulenceCascadeModel] :
-    (∀ k : ℕ, 1 ≤ k →
-      QTurbulence.E_q k = cm.C_q * cm.ε ^ ((2 : ℝ) / 3) *
-        (QTurbulence.qIntBal k) ^ ((-5 : ℝ) / 3) /
-        ((QTurbulence.qIntBal k) / (k : ℝ))) ∧
-    (∀ k : ℕ, QTurbulence.transferRate k = cm.ε *
-      ((QTurbulence.qIntBal (k + 1)) ^ ((2 : ℝ) / 3) -
-       (QTurbulence.qIntBal k) ^ ((2 : ℝ) / 3)) /
-      (QTurbulence.qIntBal (k + 1) - QTurbulence.qIntBal k)) ∧
-    ((cm.N_modes : ℝ) ≤ (3 : ℝ) / 4 * Real.log cm.Re_q / Real.log cm.q) ∧
-    0 < (QTurbulence.ΔE_gap : ℝ) :=
-  ⟨fun _ _ => rfl, fun _ => rfl,
-   QTurbulence.finite_cascade_depth_of_cutoff, QTurbulence.ΔE_gap_pos⟩
 
 /-- **Concrete multi-mode inhabited witness** for `QTurbulenceCascadeModel`
     (bean `q_turbulence_spectrum` under `qou-uot9`).
-    At `q = 9/8 > 1`, the Planck–Reynolds number is
-    `Re_q = 2 / (9/8 − 1) = 16 = 2⁴`, so the Kolmogorov dissipation scale is
+    At `q = 9/8 > 1` and a flow across `N_flow = 8` grains, the Planck–Reynolds
+    number is `Re_q = 2·8 = 16 = 2⁴`, so the Kolmogorov dissipation scale is
     `Re_q^{3/4} = (2⁴)^{3/4} = 2³ = 8`.  With `N_modes = 3` active modes,
     `q^3 = (9/8)^3 = 729/512 ≤ 8 = Re_q^{3/4}`, discharging `cutoff` with
     strictly positive mode count `N_modes = 3`. -/
 noncomputable def canonicalQTurbulenceCascadeModel : QTurbulenceCascadeModel where
   q := 9 / 8
   q_gt_one := by norm_num
-  Re_q := 2 / (9 / 8 - 1)
+  N_flow := 8
+  N_flow_pos := by norm_num
+  Re_q := 2 * ((8 : ℕ) : ℝ)
   Re_q_eq := rfl
   N_modes := 3
   ε := 1
@@ -254,26 +216,8 @@ noncomputable def canonicalQTurbulenceCascadeModel : QTurbulenceCascadeModel whe
   C_q := 1
   C_q_pos := by norm_num
   cutoff := by
-    have h16 : (2 / (9 / 8 - 1) : ℝ) = (2 : ℝ) ^ (4 : ℝ) := by norm_num
+    have h16 : (2 * ((8 : ℕ) : ℝ) : ℝ) = (2 : ℝ) ^ (4 : ℝ) := by norm_num
     rw [h16, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
     norm_num
-
-/-- `QTurbulenceCascadeModel` is inhabited by a 3-mode cascade witness. -/
-theorem nonempty_qTurbulenceCascadeModel :
-    Nonempty QTurbulenceCascadeModel :=
-  ⟨canonicalQTurbulenceCascadeModel⟩
-
-/-- **Unconditional instantiation of `q_turbulence_spectrum`** on the
-    3-mode witness `canonicalQTurbulenceCascadeModel`, verifying that the
-    cascade-depth bound `3 ≤ ¾ · log 16 / log (9/8)` and positive spectral
-    gap `0 < ΔE_gap` hold unconditionally on a concrete model. -/
-theorem canonical_q_turbulence_spectrum :
-    letI : QTurbulenceCascadeModel := canonicalQTurbulenceCascadeModel
-    ((canonicalQTurbulenceCascadeModel.N_modes : ℝ) ≤
-      (3 : ℝ) / 4 * Real.log canonicalQTurbulenceCascadeModel.Re_q /
-        Real.log canonicalQTurbulenceCascadeModel.q) ∧
-    0 < (QTurbulence.ΔE_gap (ctx := canonicalQTurbulenceCascadeModel.toQTurbulenceSpectrumContext) : ℝ) := by
-  letI : QTurbulenceCascadeModel := canonicalQTurbulenceCascadeModel
-  exact ⟨(q_turbulence_spectrum).2.2.1, (q_turbulence_spectrum).2.2.2⟩
 
 end QOU.FluidDynamics

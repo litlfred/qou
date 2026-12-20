@@ -2,13 +2,15 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   authorNotes: [
+    { kind: "status", date: "2026-12-19", body: "Restated on the fibre weights (owner card 2026-12-19, verbatim: \"Restate on weights\"). Flavour is the weight of V (d = e₁ on K = q, ruling 2026-12-05), the neutron is the (2,1) weight space and the proton the (1,2) one, and Φ_w is the log of the quantum trace of a braid word on that space. ΔΦ_w = 2 log q for every word with non-zero plain trace (Lean `QOU.NeutronProtonSplitting.deltaPhi_eq`, from `NucleonWeightSpaceTraces.quantumTrace_ratio`; axioms propext, Classical.choice, Quot.sound). Model value 0.7814 MeV (−39.6 % vs CODATA), replacing 1.0541 MeV (−18.5 %) from the crossing-type rule uu→σ, dd→σ⁻¹, ud→(σ+σ⁻¹)/2, which is no longer used. (H_α) is still a named hypothesis with no instance. Probe: computations/probes/np_splitting/np_weight_reading_restatement_probe.py (preregistered, 9/9)." },
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): Neutron heavier for $1 < q \\le 23/20$: Lean `QOU.Nuclear.NPSplittingSign.np_pos_of_positive_betaMinus`." },
     { kind: "status", date: "2026-12-07", body: "Re-kinded from proposition to definition (owner card 2026-12-07, verbatim: \"Definition plus comparison remark\"; thread \"Back knots, observation and fluid proofs with Lean\"). The block defines the model splitting Δm under (H_α); the evaluation at q₀, the measured value (an input) and the second model route are in rem:neutron-proton-mass-splitting-comparison. The proof block prf:neutron-proton-mass-splitting and the numeric Lean theorems splitting_value / splitting_of_scaleHypothesis (hard-coded rounded volumes, 50-digit q₀ pin, α = 3.7445) were retired to fsh-guts (retired-blocks/observations/, retired-lean/observations/). Lean is now symbolic in q: massSplitting, massSplitting_nonneg, massSplitting_smul, ScaleHypothesis; axioms propext, Classical.choice, Quot.sound." },
     { kind: "note", date: "2026-12-07", body: "Provenance relocated from the block prose by the voice-leak drain (qou-d4kh, 2026-12-07); see docs/coordination/owner-rulings.md for each ruling: (owner ruling 2026-12-05)" },
     {
       kind: "status",
       date: "2026-11-21",
       body:
-        "Two n–p values now coexist. This block: 1.0541 MeV (−18.5 %), conditional on (H_α). " +
+        "Two n–p values now coexist. This block: 1.0541 MeV (−18.5 %) at the time, 0.7814 MeV (−39.6 %) since the 2026-12-19 weight restatement; conditional on (H_α). " +
         "Owner ruling 2026-11-20 (D1 = A, D2 = Q_β): |t_n − t_p|·E₀^full = 0.325434 MeV is Q_β, " +
         "so Q_β + m_e = 0.836433 MeV (−35.33 %). The sign of the mass ordering is open. " +
         "See np-splitting audit §23, bean qou-99qc, issue #7965.",
@@ -77,9 +79,14 @@ export default definition({
   ],
   label: "def:neutron-proton-mass-splitting",
   renamedFrom: ["prop:neutron-proton-mass-splitting"],
-  title: "Model neutron--proton mass splitting from the quark crossing change",
+  title: "Model neutron--proton mass splitting from the fibre weights",
   lean: { ref: "qou:QOU.NeutronProtonSplitting.massSplitting",
     validation: "not_checked",
   },
   uses: ["thm:wedderburn-mass-formula", "def:beta-decay-skein"],
+  computation: {
+    engine: "python",
+    script: "computations/probes/np_splitting/np_weight_reading_restatement_probe.py",
+    status: "verified",
+  },
 });

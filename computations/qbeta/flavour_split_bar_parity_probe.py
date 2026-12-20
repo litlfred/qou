@@ -4,7 +4,7 @@
 WHAT THIS ESTABLISHES
 ---------------------
 `flavour_split_baseline_is_augmentation_trace_probe.py` identified the
-`(q^2 - q^-2)` factor of `conj:flavor-split-habiro-derivation`'s baseline as the
+`(q^2 - q^-2)` factor of `ident:flavor-split-habiro-derivation`'s baseline as the
 Markov trace of the k = 2 crossing reversal at the augmentation, and left the
 PREFACTOR `hbar_q^2/3` explicitly underived.  This probe measures one structural
 constraint on that prefactor, under the bar involution `q -> 1/q`.

@@ -105,7 +105,7 @@ if [ -d beans/defs ]; then
   if [ -n "$ACTIVE_BEANS" ]; then
     echo "**Active beans (bean work-plan — \`beans/defs/\`, non-completed):**"
     printf '%s\n' "$ACTIVE_BEANS"
-    echo "_Agent work-plans are **bean-based** (anti-stall, cross-session). Identify/claim the bean your PR works and narrate open/close. CLI: \`bash scripts/install-beans.sh\` then \`beans list\`; or read \`beans/defs/\` directly. See \`.claude/skills/local/bean-coordination.md\`._"
+    echo "_Agent work-plans are **bean-based** (anti-stall, cross-session). Identify/claim the bean your PR works and narrate open/close. CLI: \`bash cat-harness-tools/scripts/install-beans.sh\` then \`beans list\`; or read \`beans/defs/\` directly. See \`.claude/skills/local/bean-coordination.md\`._"
     echo
   fi
 else

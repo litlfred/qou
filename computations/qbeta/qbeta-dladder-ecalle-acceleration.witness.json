@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T04:05:26.408475+00:00",
-  "commitSha": "5d7ae1c4a2112b50f87ce2af5bbe965e9347801a",
+  "computedAt": "2026-12-15T13:23:27.250803+00:00",
+  "commitSha": "6d0a15878a0fffb88ef45d28be5aa36e7abd1bfa",
   "assertions": [
     {
       "name": "exact_dk_reproduce_committed_witness",
@@ -34,11 +34,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 37,
+  "durationMs": 16,
   "computation": "qbeta-dladder-ecalle-acceleration",
   "scriptFile": "qbeta_dladder_ecalle_acceleration_probe.py",
-  "scriptHash": "bae3e7cf7732",
-  "scriptCommitSha": "d1e8e0dee29ecb44a97a453f1d0d1c73443ca1ef",
+  "scriptHash": "5f8234380408",
+  "scriptCommitSha": "e05d5e2b31cc9c0583f555b848bea0d90c0d965e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -46,14 +46,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "825fe60e51bf0442"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -69,7 +70,7 @@
     "KMAX": 21,
     "gate_tolerance": 0.15,
     "parity_tolerance": 0.25,
-    "q0": "1.109978595642739046681795129380001752700065561029"
+    "q0": "1.1099785827513808075916690956107688798744991218736"
   },
   "data": {
     "arm1_borel_leroy_scan": [
@@ -339,7 +340,7 @@
       {
         "t": 0.15,
         "root_slope": "0.0194837",
-        "rho_rt": "0.19739634",
+        "rho_rt": "0.19739633",
         "rho_dlog": "0.11399264",
         "gap": "0.4225",
         "n_conv": 3,
@@ -348,7 +349,7 @@
       {
         "t": 0.2,
         "root_slope": "0.00632749",
-        "rho_rt": "0.20688343",
+        "rho_rt": "0.20688342",
         "rho_dlog": "0.11465388",
         "gap": "0.4458",
         "n_conv": 3,
@@ -356,7 +357,7 @@
       },
       {
         "t": 0.25,
-        "root_slope": "-0.00594016",
+        "root_slope": "-0.00594015",
         "rho_rt": "0.21682353",
         "rho_dlog": "0.11532131",
         "gap": "0.4681",
@@ -366,8 +367,8 @@
       {
         "t": 0.3,
         "root_slope": "-0.0173673",
-        "rho_rt": "0.22723814",
-        "rho_dlog": "0.11599127",
+        "rho_rt": "0.22723813",
+        "rho_dlog": "0.11599126",
         "gap": "0.4896",
         "n_conv": 3,
         "gate": false
@@ -375,8 +376,8 @@
       {
         "t": 0.35,
         "root_slope": "-0.0279997",
-        "rho_rt": "0.23814975",
-        "rho_dlog": "0.11666475",
+        "rho_rt": "0.23814974",
+        "rho_dlog": "0.11666474",
         "gap": "0.5101",
         "n_conv": 3,
         "gate": false
@@ -384,7 +385,7 @@
       {
         "t": 0.4,
         "root_slope": "-0.0378806",
-        "rho_rt": "0.24958192",
+        "rho_rt": "0.2495819",
         "rho_dlog": "0.11734165",
         "gap": "0.5298",
         "n_conv": 3,
@@ -392,8 +393,8 @@
       },
       {
         "t": 0.45,
-        "root_slope": "-0.0470512",
-        "rho_rt": "0.26155932",
+        "root_slope": "-0.0470511",
+        "rho_rt": "0.26155931",
         "rho_dlog": "0.11802176",
         "gap": "0.5488",
         "n_conv": 3,
@@ -402,21 +403,21 @@
       {
         "t": 0.5,
         "root_slope": "-0.0555505",
-        "rho_rt": "0.27410779",
+        "rho_rt": "0.27410778",
         "rho_dlog": "0.11870602",
         "gap": "0.5669",
         "n_conv": 3,
         "gate": false
       }
     ],
-    "arm2_t_star": "0.22534926",
+    "arm2_t_star": "0.22534929",
     "arm2_headline_gate_at_t_star": {
       "rho_rt": "0.2118649745",
       "rho_dlog": "0.1149923328",
       "rho_min": "0.1149913752",
       "rho_max": "0.1149926403",
       "gap": "0.4572376437",
-      "spread": "1.100194611e-5",
+      "spread": "1.100194612e-5",
       "n_conv": 8,
       "gate": false,
       "details": {
@@ -490,11 +491,11 @@
         "consistent_within_spread": null
       },
       "u_substrate=b*hbar_q^2": {
-        "value": "0.008517236352",
+        "value": "0.00851723455",
         "consistent_within_spread": null
       },
       "u_tilde_substrate=q0*u": {
-        "value": "0.009453950045",
+        "value": "0.009453947935",
         "consistent_within_spread": null
       },
       "abs_S_muon_KC21": {
@@ -517,6 +518,6 @@
     "The gate-pass rho values are accelerated-plane singularity locations (transform-order dependent); consistent-within-spread wording only, no identification claims, no instanton action wired.",
     "Committed-order run (ORD 43, k<=21) — the ORD-63 / k~31 extension is the running sibling arm; rerun this probe on its exact pairs when it lands (the core API is any-length)."
   ],
-  "q0Anchor": "muon",
-  "q0Value": "1.109978595642739046681795129380001752700065561029011556974045769999095"
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

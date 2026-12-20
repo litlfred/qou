@@ -1,30 +1,27 @@
-The :refterm[proton]{#categorical-proton} has quark content $\mathfrak{u}\mathfrak{u}\mathfrak{d}$ and the :refterm[neutron]{#categorical-neutron} has $\mathfrak{u}\mathfrak{d}\mathfrak{d}$. At the quark level the crossing types evaluate as
+The flavour of a quark is its weight on the fibre $V = \mathbb{C}^2$ of the weak doublet. The down line $\mathfrak{d}$ is the basis vector $e_1$, on which $K = \mathrm{diag}(q, q^{-1})$ acts by $q$, and the up line $\mathfrak{u}$ is $e_2$, on which $K$ acts by $q^{-1}$. So the :refterm[neutron]{#categorical-neutron} $\mathfrak{u}\mathfrak{d}\mathfrak{d}$ is the weight space $W_{\mathfrak{n}}$ of weight $(2,1)$ in $V^{\otimes 3}$ (two copies of $e_1$), and the :refterm[proton]{#categorical-proton} $\mathfrak{u}\mathfrak{u}\mathfrak{d}$ is the weight space $W_{\mathfrak{p}}$ of weight $(1,2)$. Both are preserved by the braiding $\sigma_1, \sigma_2$, and $K^{\otimes 3}$ acts on them by the scalars $q$ and $q^{-1}$.
 
-- $\mathfrak{u}\mathfrak{u}$: same-type $\to \sigma$ (eigenvalue $q$);
-- $\mathfrak{d}\mathfrak{d}$: same-type $\to \sigma^{-1}$ (eigenvalue $q^{-1}$);
-- $\mathfrak{u}\mathfrak{d}$: mixed $\to \tfrac{1}{2}(\sigma + \sigma^{-1})$.
-
-For a quark ordering $K$, the **quark-ordering traced volume** $\Phi(K)$ is the Hecke traced volume of that ordering, with each strand paired with every later strand, at the Markov parameter $z = q^3/(q^2+1)$:
+For a braid word $w$ in $\sigma_1, \sigma_2$, the **per-state traced volume** of a nucleon is
 
 $$
-  \Phi(\mathfrak{u}\mathfrak{u}\mathfrak{d}) = \log\left\lvert \frac{(z q^2 + 2q - z)(q^2 - 2zq - 1)}{4q^2} \right\rvert,
+  \Phi_w(\mathfrak{n}) = \log\bigl\lvert \mathrm{Tr}_{W_{\mathfrak{n}}}(K^{\otimes 3} w) \bigr\rvert,
   \qquad
-  \Phi(\mathfrak{u}\mathfrak{d}\mathfrak{d}) = \log\left\lvert \frac{(q^2+1)^2 (q^2 - zq - 1)}{4q^3} \right\rvert .
+  \Phi_w(\mathfrak{p}) = \log\bigl\lvert \mathrm{Tr}_{W_{\mathfrak{p}}}(K^{\otimes 3} w) \bigr\rvert .
 $$
 
-Passing from $\mathfrak{u}\mathfrak{u}\mathfrak{d}$ to $\mathfrak{u}\mathfrak{d}\mathfrak{d}$ replaces one $\mathfrak{u}\mathfrak{u}$ crossing by one $\mathfrak{d}\mathfrak{d}$ crossing and changes the traced volume by $\Delta\Phi = \Phi(\mathfrak{u}\mathfrak{d}\mathfrak{d}) - \Phi(\mathfrak{u}\mathfrak{u}\mathfrak{d})$.
-
-Assume $(\mathrm{H}_\alpha)$: a change of the quark-ordering traced volume is converted to energy by the nuclear binding scale $\alpha = m_e \times 8G$, as $\alpha\,\lvert\Delta\Phi\rvert$. Under $(\mathrm{H}_\alpha)$, the **model neutron--proton mass splitting** is
+The braiding acts on $W_{\mathfrak{n}}$ and $W_{\mathfrak{p}}$ by conjugate matrices, so every word has the same plain trace on the two spaces. The quantum traces therefore differ only by the scalars of $K^{\otimes 3}$, and whenever that plain trace is non-zero,
 
 $$
-  \Delta m
-  := \alpha \cdot
-    \bigl\lvert
-      \Phi(\mathfrak{u}\mathfrak{d}\mathfrak{d}) -
-      \Phi(\mathfrak{u}\mathfrak{u}\mathfrak{d})
-    \bigr\rvert .
+  \Delta\Phi_w = \Phi_w(\mathfrak{n}) - \Phi_w(\mathfrak{p}) = 2 \log q ,
+$$
+
+the same for every word.
+
+Assume $(\mathrm{H}_\alpha)$: a change of the per-state traced volume is converted to energy by the nuclear binding scale $\alpha = m_e \times 8G$, as $\alpha\,\lvert\Delta\Phi_w\rvert$. Under $(\mathrm{H}_\alpha)$, the **model neutron--proton mass splitting** is
+
+$$
+  \Delta m := \alpha \cdot \lvert \Delta\Phi_w \rvert = 2\alpha \log q \qquad (q \ge 1).
 $$
 
 $(\mathrm{H}_\alpha)$ is a named hypothesis and is pending; the evaluation of $\Delta m$ at $q_0$ and its comparison with the measured splitting are in [the comparison remark](#rem:neutron-proton-mass-splitting-comparison).
 
-**Sign of the splitting.** On the $\gamma\gamma$ base the convention-D trace gives $m_n - m_p$ proportional to $w_d - w_u$, where $w_d$ and $w_u$ are the pivotal weights of the down and up lines. [Beta decay](#def:beta-decay-skein) inserts a positive braid for $\beta^-$, so the $\beta^-$ lepton–quark exchange is a positive crossing. That puts $\mathfrak{d}$ and $e^-$ on the $K = q$ line, so $w_d = q > q^{-1} = w_u$ and the neutron is heavier for $1 < q \le 23/20$. Lean: `QOU.Nuclear.NPSplittingSign.np_pos_of_positive_betaMinus`. The size of the splitting is not fixed by this.
+**Sign of the splitting.** The $\mathfrak{d}$ line carries the larger pivotal weight, $w_{\mathfrak{d}} = q > q^{-1} = w_{\mathfrak{u}}$: [beta decay](#def:beta-decay-skein) inserts a positive braid for $\beta^-$, so the $\beta^-$ lepton–quark exchange is a positive crossing, which puts $\mathfrak{d}$ and $e^-$ on the $K = q$ line. So $\Delta\Phi_w > 0$ for $q > 1$, and the neutron is heavier for $1 < q \le 23/20$. The size of the splitting is not fixed by this.

@@ -1,0 +1,488 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "furey-hughes-2022-plb-831-137186",
+ "source": {
+  "file": "furey-hughes-2022-plb-831-137186.pdf",
+  "sha256": "37212aeea3150659dfce888fd67e74a4a46e28a0829fb265199c7b2283ac4cb6",
+  "bytes": 359977,
+  "pages": 7,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-12-13T22:02:02Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": null,
+  "doi": "10.1016/j.physletb.2022.137186",
+  "title": "Division algebraic symmetry breaking",
+  "authors_raw": "N. Fureya,b,c,\u2217, M.J. Hughesa,b,c",
+  "title_lines": [
+   "Physics Letters B",
+   "www.elsevier.com/locate/physletb",
+   "Division algebraic symmetry breaking"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Author": "N. Furey",
+   "CreationDate": "D:20220614094654+03'00'",
+   "Creator": "Elsevier",
+   "Producer": "Acrobat Distiller 9.5.5 (Windows)",
+   "Title": "Division algebraic symmetry breaking"
+  },
+  "title_raw": "Physics Letters B www.elsevier.com/locate/physletb Division algebraic symmetry breaking",
+  "title_source": "metadata",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "Division algebraic symmetry breaking",
+   "outline": "Division algebraic symmetry breaking",
+   "text": "Physics Letters B www.elsevier.com/locate/physletb Division algebraic symmetry breaking",
+   "corroborated_by": [
+    "outline",
+    "text",
+    "page"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Division algebraic symmetry breaking",
+   "page": 1,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Why do symmetries break?",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Cascade of particle models",
+   "page": 2,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 3,
+   "title": "Overview",
+   "page": 2,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 3,
+   "title": "Choosing a complex structure",
+   "page": 2,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 3,
+   "title": "Cascade of Lie algebras",
+   "page": 3,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "Quaternionic triality Higgs",
+   "page": 4,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 3,
+   "title": "Introduction to triality",
+   "page": 4,
+   "source": "outline",
+   "number": "3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 3,
+   "title": "Quaternionic triality Higgs",
+   "page": 5,
+   "source": "outline",
+   "number": "3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 3,
+   "title": "Explicit demonstration of H-triality Higgs",
+   "page": 5,
+   "source": "outline",
+   "number": "3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 2,
+   "title": "Conclusion",
+   "page": 6,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "Towards three generations",
+   "page": 6,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "Declaration of competing interest",
+   "page": 6,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "Acknowledgements",
+   "page": 6,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "References",
+   "page": 6,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "A cascade of Lie algebras connected via complex structures, or more precisely,",
+   "page": 4,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "4"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 128,
+   "n_words": 15,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-division-algebraic-symmetry-breaking",
+   "number": null,
+   "title": "Division algebraic symmetry breaking",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 1393,
+   "n_words": 216,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-001-1-why-do-symmetries-break",
+   "number": "1",
+   "title": "Why do symmetries break?",
+   "level": 2,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 4613,
+   "n_words": 721,
+   "label_start": null,
+   "label_end": "2"
+  },
+  {
+   "id": "sec-002-2-cascade-of-particle-models",
+   "number": "2",
+   "title": "Cascade of particle models",
+   "level": 2,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-003-21-overview",
+   "number": "2.1",
+   "title": "Overview",
+   "level": 3,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 895,
+   "n_words": 156,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-004-22-choosing-a-complex-structure",
+   "number": "2.2",
+   "title": "Choosing a complex structure",
+   "level": 3,
+   "page_start": 2,
+   "page_end": 3,
+   "n_chars": 5790,
+   "n_words": 1091,
+   "label_start": "2",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-005-23-cascade-of-lie-algebras",
+   "number": "2.3",
+   "title": "Cascade of Lie algebras",
+   "level": 3,
+   "page_start": 3,
+   "page_end": 4,
+   "n_chars": 5096,
+   "n_words": 978,
+   "label_start": "3",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-006-3-quaternionic-triality-higgs",
+   "number": "3",
+   "title": "Quaternionic triality Higgs",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 4,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "4",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-007-31-introduction-to-triality",
+   "number": "3.1",
+   "title": "Introduction to triality",
+   "level": 3,
+   "page_start": 4,
+   "page_end": 5,
+   "n_chars": 3879,
+   "n_words": 706,
+   "label_start": "4",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-008-32-quaternionic-triality-higgs",
+   "number": "3.2",
+   "title": "Quaternionic triality Higgs",
+   "level": 3,
+   "page_start": 5,
+   "page_end": 5,
+   "n_chars": 1633,
+   "n_words": 290,
+   "label_start": "5",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-009-33-explicit-demonstration-of-h-triality-higgs",
+   "number": "3.3",
+   "title": "Explicit demonstration of H-triality Higgs",
+   "level": 3,
+   "page_start": 5,
+   "page_end": 6,
+   "n_chars": 3388,
+   "n_words": 720,
+   "label_start": "5",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-010-4-conclusion",
+   "number": "4",
+   "title": "Conclusion",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 1225,
+   "n_words": 194,
+   "label_start": "6",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-011-5-towards-three-generations",
+   "number": "5",
+   "title": "Towards three generations",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 1935,
+   "n_words": 304,
+   "label_start": "6",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-012-declaration-of-competing-interest",
+   "number": null,
+   "title": "Declaration of competing interest",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 171,
+   "n_words": 27,
+   "label_start": "6",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-013-acknowledgements",
+   "number": null,
+   "title": "Acknowledgements",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 1183,
+   "n_words": 174,
+   "label_start": "6",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-014-references",
+   "number": null,
+   "title": "References",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 6116,
+   "n_words": 926,
+   "label_start": "6",
+   "label_end": "7"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 15,
+  "toc_inferred_entries": 0,
+  "figure_entries": 1,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 16,
+  "chars_total": 37445,
+  "furniture_lines_stripped": 6
+ }
+}

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-deuteron-binding-dressing-proton-net",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:deuteron-binding-dressing-proton-net",
+  "kind": "proposition",
+  "title": "The neutron–proton trace difference is the proton's trivial channel times $-h/q$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-borromean-quark",
+    "papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic",
+    "papers/quantum-observable-universe/blocks/def-bar-involution"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-deuteron-binding-dressing-proton-net"
+  ],
+  "tags": [
+    "binding",
+    "deuteron",
+    "bar-parity",
+    "q-value",
+    "conditional",
+    "observation-tier"
+  ],
+  "leanRef": "qou:QOU.MassTheory.NucleonCharacterChannels.markov_trace_neutron_sub_proton",
+  "text": "deuteron-binding-dressing-proton-net.md",
+  "provenance": "authored"
+}

@@ -32,7 +32,7 @@ uses `computedAt`. Most witnesses pre-dating the schema use
 | α-indexing in `strict-3cal-unified-mass.witness.json` | 1 file | Document convention divergence in metadata, OR migrate to closed-form values |
 | `precision` field consistency | mixed `f64_numeric_fallback`, `mpfr_50dps`, `symbolic_q` | Already standardized via PR #427 metadata |
 
-### B. ⁶Li, ⁷Li atom-knot identification
+### B. ⁶Li, ⁷Li atom-word identification
 
 Mass-table-ppb in main has all of D, T, ³He, ⁴He, ⁸Be, ¹²C, ¹⁶O,
 ²⁰Ne, ²⁴Mg, ⁴⁰Ca but NOT ⁶Li/⁷Li (no rule). With the new MPFR
@@ -94,7 +94,7 @@ open problem**, not addressable by single-session computation.
 ## Order of work in this branch
 
 1. **C** (units bridge probe) — ✅ implemented, NEGATIVE result documented.
-2. **B** (⁶Li/⁷Li atom-knot ID) — pending; needs Wenzl-bridge extension to n=21 first.
+2. **B** (⁶Li/⁷Li atom-word ID) — pending; needs Wenzl-bridge extension to n=21 first.
 3. **A** (schema standardization to `computedAt`) — pending bulk migration.
 
 Each will be a separate commit + content block. Branch will be

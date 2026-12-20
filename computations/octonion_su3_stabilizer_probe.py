@@ -78,12 +78,47 @@ witness = {
   "scope": "exact-arithmetic; cross-checks sibling dim Der=14; NEW: su(3) subset g2 realised, S^6=G2/SU(3) dim. Anti-laundering: exact linear algebra, not a fit.",
 }
 import os as _os, sys as _sys  # noqa: E402
+_REPO = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_sys.path.insert(0, _os.path.join(_REPO, "tools", "qou-substrate", "python"))
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "substrate"))
+from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-WitnessBuilder.wrap_legacy(
+set_compute_dps(85)
+_wb = WitnessBuilder.wrap_legacy(
     "octonion-su3-stabilizer", witness,
     script_path=__file__, engine="python", start_time=_T0,
-).save()
+)
+_wb.add_assertion(
+    "dim_Der_O_equals_14_g2",
+    computed=dimDer,
+    expected=14,
+    tolerance=0,
+    source="Exact rational nullspace of 512x64 Leibniz derivation system over Q (dim g_2 = 14)",
+)
+_wb.add_assertion(
+    "stabilizer_of_unit_imaginary_octonions_has_dim_8_su3",
+    computed=1 if all(
+        res[f"e_{t}"]["dim_stabilizer"] == 8
+        and res[f"e_{t}"]["rank_ev"] == 6
+        and res[f"e_{t}"]["im_perp_e0"]
+        and res[f"e_{t}"]["im_perp_et"]
+        for t in (1, 2, 4)
+    ) else 0,
+    expected=1,
+    tolerance=0,
+    source="Stab_{G_2}(e_t) = su(3) has dim 8 and evaluation rank 6 = dim S^6 across t in {1, 2, 4}",
+)
+_payload = _wb.build()
+_payload["q0Anchor"] = "independent"
+_payload["q0AnchorReason"] = (
+    "Exact rational linear algebra over Q on Baez octonion derivations Der(O); "
+    "independent of q_0."
+)
+atomic_write_json(
+    _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "octonion-su3-stabilizer.witness.json"),
+    _payload,
+)
 print("dim Der(O) =", dimDer, "(expect 14)")
 for t,v in res.items(): print(f"  stab({t}): rank(ev)={v['rank_ev']} dim su3={v['dim_stabilizer']} im_perp(e0,e_t)={v['im_perp_e0']},{v['im_perp_et']}")
 print("\nVERDICT:", verdict)
