@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "feldmann-mannel-schwertfeger2015-rg-flavour-invariants",
+  "type": "article",
+  "title": "Renormalization group evolution of flavour invariants",
+  "author": [
+    {
+      "family": "Feldmann",
+      "given": "Thorsten"
+    },
+    {
+      "family": "Mannel",
+      "given": "Thomas"
+    },
+    {
+      "family": "Schwertfeger",
+      "given": "Steffen"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "number": "arXiv:1507.00328",
+  "URL": "https://arxiv.org/abs/1507.00328",
+  "note": "ACCESS: arXiv open page; arXiv licence non-exclusive distribution 1.0 (not an open licence), read from the arXiv abstract page 2026-12-18. Full text not read; not placed in library/ or redistributed (light ingest, owner 2026-12-04). Verified 2026-12-18 from https://arxiv.org/abs/1507.00328 (curl) and the arXiv API: title, authors, year, arXiv number; the arXiv page shows report numbers SI-HEP-2014-15, QFET-2014-10 and no journal reference or DOI. UNVERIFIED: journal venue, volume, pages and DOI. Depth: abstract only (v1). Verdict: a convenient complete set of quark flavour invariants and the general form of their RG equations, with simplifications from Yukawa hierarchies. Per the strong-CP literature search, arg det Y is one-loop RG invariant there (not checked in the text here). Bears on loop_shift_jarlskog_suppressed. Not used by QOU; nothing wired."
+}

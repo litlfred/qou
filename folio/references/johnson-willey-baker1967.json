@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "johnson-willey-baker1967",
+  "type": "article-journal",
+  "title": "Vacuum Polarization in Quantum Electrodynamics",
+  "author": [
+    {
+      "family": "Johnson",
+      "given": "K."
+    },
+    {
+      "family": "Willey",
+      "given": "R."
+    },
+    {
+      "family": "Baker",
+      "given": "M."
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "163",
+  "issue": "5",
+  "page": "1699-1715",
+  "issued": {
+    "date-parts": [
+      [
+        1967,
+        11
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRev.163.1699",
+  "URL": "https://doi.org/10.1103/PhysRev.163.1699",
+  "note": "Fields verified 2026-12-18 against the Crossref record. Author order is Johnson, Willey, Baker as Crossref gives it (often cited as Johnson-Baker-Willey). Paywalled; not read. The two-loop asymptotic constant 5/24 - zeta(3) is checked in broadhurst-kataev-tarasov1993 eq. (15), not in this paper."
+}

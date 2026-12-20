@@ -40,6 +40,8 @@ Archimedean step: T2 zig_ne_zero (the zigzag scalar of `Φ_KZ` is nonzero, from 
 `‖Φ_KZ − 1‖ < 1/2` for `|ℏ| ≤ 1/12`; the KZ associator is the family's T2 step).
 -/
 
+
+
 noncomputable section
 
 namespace QOU.KZ.ZigZag
@@ -221,3 +223,5 @@ theorem zigzag_identities (hc : ‖c‖ ≤ 1 / 12) :
 end Main
 
 end QOU.KZ.ZigZag
+
+end
