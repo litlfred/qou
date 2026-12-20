@@ -2,6 +2,7 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevRatioExpansion
 import QOU.Transcendental.BraidKnotOctonion.KashaevRatioExpansion.AbsLogKashaevProdRatioGaussian
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze.TendstoLogKashaevVol
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative.DerivDerivLobPos
 import QOU.Core.FiveTwoHornAlgebra
