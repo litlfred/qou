@@ -334,3 +334,5 @@ Merged #16129 and #16141. qou-pz4m completed.
 - 2026-12-20: PR #16186 (qou-cdvx resolver fix, PRODUCER_NOT_FOUND 21 to 2) and PR #16202 (magic-numbers exact region, owner ask) handed to the steward. Owner card on the next magic-numbers step is posted.
 - 2026-12-20: PR #16234 (owner card, magic-numbers write-up) handed to the steward; PR #16202 updated with cut-off sensitivity.
 - 2026-12-20: PR #16314 (frso round 2) handed to the steward.
+
+- 2026-12-20 16:30Z: PR #16314 merged (spin-orbit source hunt round 2; q-oscillator orbit-orbit excluded for every C; open gap written up).
