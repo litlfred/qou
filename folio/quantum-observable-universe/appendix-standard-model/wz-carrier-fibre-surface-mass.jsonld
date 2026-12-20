@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-wz-carrier-fibre-surface-mass",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:wz-carrier-fibre-surface-mass",
+  "kind": "conjecture",
+  "title": "$W$ and $Z$ carrier masses on their fibre surfaces: $M_Z/M_W = (P_3/P_2)\\,([2]_q/2)^2$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet",
+    "papers/quantum-observable-universe/blocks/prop-torus-link-t2n-genus"
+  ],
+  "cites": [
+    "references/atiyah1988",
+    "references/kassel2008"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "electroweak",
+    "weinberg-angle",
+    "torus-link",
+    "tqft",
+    "open-problem"
+  ],
+  "leanRef": "qou:QOU.StandardModel.CarrierFibreSurfaceMassRatio.WZCarrierFibreSurfaceMass",
+  "text": "wz-carrier-fibre-surface-mass.md",
+  "provenance": "authored"
+}

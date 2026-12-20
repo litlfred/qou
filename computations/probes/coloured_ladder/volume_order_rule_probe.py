@@ -14,7 +14,7 @@ import mpmath as mp
 ROOT = Path(__file__).resolve().parents[3]
 for p in ("computations/substrate", "computations", "tools/qou-substrate/python"):
     sys.path.insert(0, str(ROOT / p))
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 
 mp.mp.dps = 30
 checks = []
@@ -39,7 +39,7 @@ check("Vol(4_1) = 2.029883212819...", abs(VOL41 - mp.mpf("2.02988321281930725004
 check("Vol(5_2) = 2.828122088330...", abs(VOL52 - mp.mpf("2.82812208833078316276389880928")) < 1e-25)
 check("order: Vol(4_1) < Vol(5_2)", VOL41 < VOL52)
 
-q0 = mp.mpf(Q_50_DIGIT_STR)
+q0 = Q_MP
 h = 1 - 1 / q0
 ratio = VOL52 / VOL41
 check("m_tau/m_mu is q-free", abs((VOL52 / h**2) / (VOL41 / h**2) - ratio) < 1e-25)

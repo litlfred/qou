@@ -1,0 +1,34 @@
+{
+ "description": "R1, Dirac-Coulomb part: the alpha^2 Z^3 coefficient of the core-valence Coulomb",
+ "alpha_in_model": "none (coefficients of alpha^2 only)",
+ "arithmetic": "exact (sympy); R1_coulomb is a closed form in 1, ln 2, ln 3, ln 5; the display string is for reading only",
+ "lithium_like": {
+  "2s": {
+   "e1_nonrel": "290/729",
+   "R1_coulomb": "-2485*log(3)/1458 + 2050/2187 + 1168*log(2)/729",
+   "R1_coulomb_display": "0.17545057826779583426"
+  },
+  "2p": {
+   "e1_nonrel": "3074/6561",
+   "R1_coulomb": "-30557*log(3)/19683 + 4492/6561 + 32704*log(2)/19683",
+   "R1_coulomb_display": "0.13079254626840540361"
+  }
+ },
+ "sodium_like": {
+  "3s": {
+   "e1_nonrel": "276822787043/320000000000",
+   "R1_coulomb": "-2482210757893*log(2)/720000000000 - 213667543*log(5)/175781250 + 9834784070641/6400000000000 + 897695890461*log(3)/320000000000",
+   "R1_coulomb_display": "0.27266489435758453184"
+  },
+  "3p": {
+   "e1_nonrel": "3006527040371/3200000000000",
+   "R1_coulomb": "-6416121144817*log(2)/1728000000000 - 2808020953*log(5)/2636718750 + 189894097832727/128000000000000 + 8779315123341*log(3)/3200000000000",
+   "R1_coulomb_display": "0.20995178444813537490"
+  },
+  "3d": {
+   "e1_nonrel": "16625281710187/16000000000000",
+   "R1_coulomb": "-1141710735261419*log(2)/360000000000000 - 20152692923*log(5)/21972656250 + 2772885280998743/3200000000000000 + 42667675928469*log(3)/16000000000000",
+   "R1_coulomb_display": "0.12183828405491077192"
+  }
+ }
+}

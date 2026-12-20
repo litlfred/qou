@@ -81,3 +81,9 @@ Nothing is adopted, nothing is wired, no Conditional row is added.
 The probe ran end to end (10/10). Its charges are exact Fractions, and its energies come from the
 corpus's own `coulomb_energy.py` at 50 dps. The precision gates did not run here (`qou_substrate` is
 not installed as a package in this container). Lean: `lean -DautoImplicit=false -s 65536` exits 0 against the restored Mathlib cache (lean-direct, no `lake build`). `#print axioms` on `ratio_eq`, `ratio_cube`, `ratio_cell_free`: propext, Classical.choice, Quot.sound; no `sorryAx`. The theorems hold conditional on the class `SharedCellCoulomb`, which has no instance.
+
+## Addendum (2026-12-11): not additive to the R2 cell
+
+Under the owner's R2 reading (2026-12-07), the scored n–p cell is the whole `m_n − m_p`. The
+n–p arm of this audit (`emNP`) is a scheme-dependent split of that difference, not a term to add
+to the cell. See `2026-12-11-np-em-accounting-sector-only.md`. The ³He − ³H use is unaffected.
