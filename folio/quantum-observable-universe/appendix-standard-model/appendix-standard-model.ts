@@ -120,6 +120,7 @@ export default chapter({
         "common-scale-skew-cayley-ckm-texture",
         "ckm-hodge-dual-coupling",
         "ckm-three-plus-one-lines",
+        "ckm-coupling-line-stabiliser",
         "complex-skew-cayley-full-ckm-jarlskog-comparison",
       ],
     }),
