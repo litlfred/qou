@@ -471,7 +471,7 @@
   "QOU/Transcendental/MathlibExt/TaylorRemainder.lean": 3,
   "QOU/Transcendental/MathlibExt/TrapezoidRule.lean": 5,
   "QOU/Transcendental/MathlibExt/VanDerPutReversatPureModules.lean": 1,
-  "QOU/Transcendental/MathlibExt/WeierstrassFactorEstimate.lean": 15,
+  "QOU/Transcendental/MathlibExt/WeierstrassFactorEstimate.lean": 7,
   "QOU/Transcendental/Nuclear/AfreeThetaConstraintReal.lean": 1,
   "QOU/Transcendental/Nuclear/ArgUPhaseBranchSelection.lean": 8,
   "QOU/Transcendental/Nuclear/BarEvenForcesStationarity.lean": 3,
