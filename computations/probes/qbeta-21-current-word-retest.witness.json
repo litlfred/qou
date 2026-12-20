@@ -1,0 +1,165 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-20T21:11:48.740252+00:00",
+  "commitSha": "449d489d062f6f53ad415067f29d8b85b176eeb5",
+  "assertions": [
+    {
+      "name": "bar_odd_table_matches_preregistration",
+      "computed": "True",
+      "expected": "True",
+      "passed": true
+    },
+    {
+      "name": "P1_R1_fails",
+      "computed": "True",
+      "expected": "True",
+      "passed": true
+    },
+    {
+      "name": "P2_R2_fails",
+      "computed": "True",
+      "expected": "True",
+      "passed": true
+    },
+    {
+      "name": "P3_signs_alternate_both_anchors",
+      "computed": "True",
+      "expected": "True",
+      "passed": true
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 13,
+  "computation": "qbeta-21-current-word-retest",
+  "scriptFile": "qbeta_21_current_word_retest_probe.py",
+  "scriptHash": "f3ddf88a44d6",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/qbeta_21_current_word_retest_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/qbeta_21_current_word_retest_probe.py"
+  },
+  "description": "EXPLORATORY, preregistered (docs/preregistrations/2026-12-20-qbeta-21-current-word-retest.md). The §4a single-x Jacobi–Anger tower test on the current (alternating-core) braid word, orders 1..9, physical Wenzl weights, both anchors. R1 classical Bessel, R2 Hahn–Exton q-Bessel at base q0^-2. Pass = every over-determined residual < 1% at both anchors and root swing < 1%. Nothing fitted, nothing wired.",
+  "parameters": {
+    "preregistration": "docs/preregistrations/2026-12-20-qbeta-21-current-word-retest.md",
+    "gate": "0.01"
+  },
+  "data": {
+    "bar_odd_coefficients": {
+      "[3]": {
+        "3": "-1/4",
+        "5": "-1/4"
+      },
+      "[2, 1]": {
+        "1": "10",
+        "3": "-17/2",
+        "5": "6",
+        "7": "-7/2",
+        "9": "1"
+      },
+      "[1, 1, 1]": {
+        "3": "-1/4",
+        "5": "-1/4"
+      }
+    },
+    "R1": {
+      "proton": {
+        "q": "1.10997858275138080759166909561",
+        "W": {
+          "1": "2.4729788674803459841",
+          "3": "-2.2283830939842767872",
+          "5": "1.3574362638622248896",
+          "7": "-0.86554260361812109442",
+          "9": "0.24729788674803459841"
+        },
+        "x": "5.2702520445010855391",
+        "residuals": {
+          "5": "2.55569909646",
+          "7": "0.420522565714",
+          "9": "1.23828448356"
+        }
+      },
+      "muon": {
+        "q": "1.10997859564273904668179512938",
+        "W": {
+          "1": "2.4729788615083945219",
+          "3": "-2.2283830892067156175",
+          "5": "1.3574362599804564392",
+          "7": "-0.86554260152793808265",
+          "9": "0.24729788615083945219"
+        },
+        "x": "5.2702520441507302644",
+        "residuals": {
+          "5": "2.55569909696",
+          "7": "0.420522565897",
+          "9": "1.23828448345"
+        }
+      }
+    },
+    "R1_verdict": {
+      "verdict": "FAIL",
+      "detail": "max residual proton 2.5557, muon 2.5557; x swing 6.64779e-11"
+    },
+    "R2": {
+      "proton": {
+        "q": "1.10997858275138080759166909561",
+        "W": {
+          "1": "2.4729788674803459841",
+          "3": "-2.2283830939842767872",
+          "5": "1.3574362638622248896",
+          "7": "-0.86554260361812109442",
+          "9": "0.24729788674803459841"
+        },
+        "x": "0.48920949660321858406",
+        "residuals": {
+          "5": "3.50070587658",
+          "7": "1.24661296369",
+          "9": "4.11921492409"
+        }
+      },
+      "muon": {
+        "q": "1.10997859564273904668179512938",
+        "W": {
+          "1": "2.4729788615083945219",
+          "3": "-2.2283830892067156175",
+          "5": "1.3574362599804564392",
+          "7": "-0.86554260152793808265",
+          "9": "0.24729788615083945219"
+        },
+        "x": "0.48920954483106787378",
+        "residuals": {
+          "5": "3.50070599336",
+          "7": "1.24661325038",
+          "9": "4.1192156591"
+        }
+      }
+    },
+    "R2_verdict": {
+      "verdict": "FAIL",
+      "detail": "max residual proton 4.11921, muon 4.11922; x swing 9.85832e-8"
+    },
+    "P3_signs_alternate": {
+      "proton": true,
+      "muon": true
+    }
+  }
+}
