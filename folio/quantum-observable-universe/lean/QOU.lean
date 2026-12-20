@@ -5172,6 +5172,12 @@ import QOU.Transcendental.Nuclear.BohrWheelerSpheroidShapeFactors
 import QOU.Transcendental.Nuclear.BondDecayRates
 import QOU.Transcendental.Nuclear.BondScaleUniversality
 import QOU.Transcendental.Nuclear.BondWordOptionsReal
+import QOU.Transcendental.Nuclear.BondWordOptionsReal.LogDropCupcap
+import QOU.Transcendental.Nuclear.BondWordOptionsReal.LogDropTz
+import QOU.Transcendental.Nuclear.BondWordOptionsReal.ClassicalBondEqZeroIff
+import QOU.Transcendental.Nuclear.BondWordOptionsReal.ClassicalBondPosIff
+import QOU.Transcendental.Nuclear.BondWordOptionsReal.ClassicalBondGeTwoOfEven
+import QOU.Transcendental.Nuclear.BondWordOptionsReal.BondB10ClassicalDrop
 import QOU.Transcendental.Nuclear.BoostFactorNZNormalization
 import QOU.Transcendental.Nuclear.BraidImageEigenphaseAlgebraic
 import QOU.Transcendental.Nuclear.BraidImageEigenphaseExclusion
