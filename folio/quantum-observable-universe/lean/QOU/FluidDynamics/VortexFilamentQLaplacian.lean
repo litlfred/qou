@@ -15,8 +15,8 @@ square of the `q`-Euler operator, `Δ_q = c · E_q²`, with `c` standing for `�
   `R[z, z⁻¹]` sending `z` to `q z` (`dil`). Every mode is a joint eigenvector:
   `D_q zᵏ = qᵏ zᵏ` and `D_q z⁻ᵏ = q⁻ᵏ z⁻ᵏ` (`dil_T_nat`, `dil_T_neg`).
 * **The `q`-Euler operator** `E_q = (D_q − D_{q⁻¹})/(q − q⁻¹)`, with the denominator cleared:
-  an `R`-linear `E` is a `q`-Euler operator when `(q − q⁻¹) • E f = D_q f − D_{q⁻¹} f` for every
-  `f` (`IsQEuler`). One exists over every commutative ring (`qEuler`, `qEuler_isQEuler`).
+  an additive `E` commuting with the scalars is a `q`-Euler operator when
+  `(q − q⁻¹) E f = D_q f − D_{q⁻¹} f` for every `f` (`IsQEuler`). One exists over every commutative ring (`qEuler`, `qEuler_isQEuler`).
 * **Eigenvalues.** If `q − q⁻¹` is a non-zero-divisor of `R`, every `q`-Euler operator acts on
   `z^{±k}` by `±[k]_q` (`IsQEuler.apply_T_nat`, `IsQEuler.apply_T_neg`), where
   `[k]_q = q^{k−1} + q^{k−3} + ⋯ + q^{−(k−1)}` is the Laurent-sum quantum integer
@@ -82,22 +82,34 @@ def qIntSigned (q : Rˣ) : ℤ → R
   | Int.negSucc k => -qintOf (q : R) ((q⁻¹ : Rˣ) : R) (k + 1)
 
 /-- An `R`-linear operator `E` on `R[z, z⁻¹]` is a **`q`-Euler operator** when
-`(q − q⁻¹) • E = D_q − D_{q⁻¹}`: the operator `(D_q − D_{q⁻¹})/(q − q⁻¹)` with its
-denominator cleared. -/
-def IsQEuler (q : Rˣ) (E : R[T;T⁻¹] →ₗ[R] R[T;T⁻¹]) : Prop :=
-  ∀ f, ((q : R) - ((q⁻¹ : Rˣ) : R)) • E f = dil q f - dil q⁻¹ f
+`(q − q⁻¹) E = D_q − D_{q⁻¹}`: the operator `(D_q − D_{q⁻¹})/(q − q⁻¹)` with its denominator
+cleared. Linearity is stated as additivity and commuting with the scalars `C a`. -/
+structure IsQEuler (q : Rˣ) (E : R[T;T⁻¹] → R[T;T⁻¹]) : Prop where
+  map_add : ∀ f g, E (f + g) = E f + E g
+  map_C_mul : ∀ a f, E (C a * f) = C a * E f
+  dilation : ∀ f, C ((q : R) - ((q⁻¹ : Rˣ) : R)) * E f = dil q f - dil q⁻¹ f
 
-/-- The `q`-Euler operator built mode by mode: `zⁿ ↦ (signed [n]_q) zⁿ`. -/
-noncomputable def qEuler (q : Rˣ) : R[T;T⁻¹] →ₗ[R] R[T;T⁻¹] :=
-  Finsupp.lsum R fun n : ℤ => qIntSigned q n • LinearMap.toSpanSingleton R R[T;T⁻¹] (T n)
+/-- The `q`-Euler operator built mode by mode: `a zⁿ ↦ (signed [n]_q) a zⁿ`, extended
+additively. -/
+noncomputable def qEuler (q : Rˣ) (f : R[T;T⁻¹]) : R[T;T⁻¹] :=
+  Finsupp.sum f fun n a => C (qIntSigned q n * a) * T n
 
 theorem qEuler_C_mul_T (q : Rˣ) (n : ℤ) (a : R) :
     qEuler q (C a * T n) = C (qIntSigned q n * a) * T n := by
-  rw [← single_eq_C_mul_T, ← single_eq_C_mul_T]
-  show Finsupp.lsum R _ (Finsupp.single n a) = _
-  rw [Finsupp.lsum_single]
-  simp only [LinearMap.smul_apply, LinearMap.toSpanSingleton_apply, smul_smul]
-  rw [single_eq_C_mul_T, ← smul_eq_C_mul, smul_eq_C_mul, mul_comm]
+  rw [← single_eq_C_mul_T, qEuler, Finsupp.sum_single_index]
+  simp
+
+theorem qEuler_add (q : Rˣ) (f g : R[T;T⁻¹]) : qEuler q (f + g) = qEuler q f + qEuler q g := by
+  unfold qEuler
+  exact Finsupp.sum_add_index' (fun n => by simp) fun n a b => by
+    rw [mul_add, map_add, add_mul]
+
+theorem qEuler_C_mul (q : Rˣ) (a : R) (f : R[T;T⁻¹]) : qEuler q (C a * f) = C a * qEuler q f := by
+  induction f using LaurentPolynomial.induction_on' with
+  | add f g hf hg => rw [mul_add, qEuler_add, qEuler_add, hf, hg, mul_add]
+  | C_mul_T n b =>
+    rw [← mul_assoc, ← map_mul, qEuler_C_mul_T, qEuler_C_mul_T]
+    simp only [map_mul]; ring
 
 theorem qIntSigned_natCast (q : Rˣ) (k : ℕ) :
     qIntSigned q k = qintOf (q : R) ((q⁻¹ : Rˣ) : R) k := rfl
@@ -128,20 +140,23 @@ theorem dil_sub_dil_T (q : Rˣ) (n : ℤ) :
     ring
 
 /-- **The mode-by-mode operator is a `q`-Euler operator**, over every commutative ring:
-`(q − q⁻¹) • qEuler q f = D_q f − D_{q⁻¹} f` for every Laurent polynomial `f`. -/
-theorem qEuler_isQEuler (q : Rˣ) : IsQEuler q (qEuler q) := by
-  intro f
-  induction f using LaurentPolynomial.induction_on' with
-  | add f g hf hg => rw [map_add, smul_add, hf, hg, map_add, map_add]; ring
-  | C_mul_T n a =>
-    rw [qEuler_C_mul_T, dil_C_mul, dil_C_mul, ← mul_sub, dil_sub_dil_T, smul_eq_C_mul]
-    simp only [map_mul]; ring
+`(q − q⁻¹) qEuler q f = D_q f − D_{q⁻¹} f` for every Laurent polynomial `f`. -/
+theorem qEuler_isQEuler (q : Rˣ) : IsQEuler q (qEuler q) where
+  map_add := qEuler_add q
+  map_C_mul := qEuler_C_mul q
+  dilation f := by
+    induction f using LaurentPolynomial.induction_on' with
+    | add f g hf hg => rw [qEuler_add, mul_add, hf, hg, map_add, map_add]; ring
+    | C_mul_T n a =>
+      rw [qEuler_C_mul_T, dil_C_mul, dil_C_mul, ← mul_sub, dil_sub_dil_T]
+      simp only [map_mul]; ring
 
 /-! ### Eigenvalues, through the dilation relation -/
 
 /-- Cancelling a non-zero-divisor scalar on `R[z, z⁻¹]`, coefficient by coefficient. -/
-theorem smul_cancel {r : R} (hreg : ∀ x : R, r * x = 0 → x = 0) {f g : R[T;T⁻¹]}
-    (h : r • f = r • g) : f = g := by
+theorem C_mul_cancel {r : R} (hreg : ∀ x : R, r * x = 0 → x = 0) {f g : R[T;T⁻¹]}
+    (h : C r * f = C r * g) : f = g := by
+  rw [← smul_eq_C_mul, ← smul_eq_C_mul] at h
   refine Finsupp.ext fun n => ?_
   have hn : r * f n = r * g n := by
     have := congrArg (fun p : R[T;T⁻¹] => (p : ℤ →₀ R) n) h
@@ -150,21 +165,21 @@ theorem smul_cancel {r : R} (hreg : ∀ x : R, r * x = 0 → x = 0) {f g : R[T;T
 
 /-- **Every `q`-Euler operator acts on the mode `zⁿ` by the signed `[n]_q`**, when `q − q⁻¹` is
 a non-zero-divisor. The proof uses only the dilation relation: `zⁿ` is an eigenvector of both
-dilations, so `(q − q⁻¹) • E zⁿ = (q − q⁻¹) • (signed [n]_q) zⁿ`, and the factor cancels. -/
-theorem IsQEuler.apply_T {q : Rˣ} {E : R[T;T⁻¹] →ₗ[R] R[T;T⁻¹]} (hE : IsQEuler q E)
+dilations, so `(q − q⁻¹) E zⁿ = (q − q⁻¹) (signed [n]_q) zⁿ`, and the factor cancels. -/
+theorem IsQEuler.apply_T {q : Rˣ} {E : R[T;T⁻¹] → R[T;T⁻¹]} (hE : IsQEuler q E)
     (hreg : ∀ x : R, ((q : R) - ((q⁻¹ : Rˣ) : R)) * x = 0 → x = 0) (n : ℤ) :
     E (T n) = C (qIntSigned q n) * T n := by
-  refine smul_cancel hreg ?_
-  rw [hE, dil_sub_dil_T, smul_eq_C_mul, ← mul_assoc, ← map_mul]
+  refine C_mul_cancel hreg ?_
+  rw [hE.dilation, dil_sub_dil_T, ← mul_assoc, ← map_mul]
 
 /-- `E_q zᵏ = [k]_q zᵏ`. -/
-theorem IsQEuler.apply_T_nat {q : Rˣ} {E : R[T;T⁻¹] →ₗ[R] R[T;T⁻¹]} (hE : IsQEuler q E)
+theorem IsQEuler.apply_T_nat {q : Rˣ} {E : R[T;T⁻¹] → R[T;T⁻¹]} (hE : IsQEuler q E)
     (hreg : ∀ x : R, ((q : R) - ((q⁻¹ : Rˣ) : R)) * x = 0 → x = 0) (k : ℕ) :
     E (T k) = C (qintOf (q : R) ((q⁻¹ : Rˣ) : R) k) * T k :=
   hE.apply_T hreg k
 
 /-- `E_q z⁻ᵏ = −[k]_q z⁻ᵏ`. -/
-theorem IsQEuler.apply_T_neg {q : Rˣ} {E : R[T;T⁻¹] →ₗ[R] R[T;T⁻¹]} (hE : IsQEuler q E)
+theorem IsQEuler.apply_T_neg {q : Rˣ} {E : R[T;T⁻¹] → R[T;T⁻¹]} (hE : IsQEuler q E)
     (hreg : ∀ x : R, ((q : R) - ((q⁻¹ : Rˣ) : R)) * x = 0 → x = 0) (k : ℕ) :
     E (T (-(k : ℤ))) = C (-qintOf (q : R) ((q⁻¹ : Rˣ) : R) k) * T (-(k : ℤ)) := by
   cases k with
@@ -174,29 +189,27 @@ theorem IsQEuler.apply_T_neg {q : Rˣ} {E : R[T;T⁻¹] →ₗ[R] R[T;T⁻¹]} (
     simpa using h0
   | succ k => exact hE.apply_T hreg (Int.negSucc k)
 
-/-- **The `q`-Laplacian on the filament**: `Δ_q = c • E_q²`, `c` standing for `ℏ_q / L_q²`. -/
-noncomputable def qLaplacian (c : R) (E : R[T;T⁻¹] →ₗ[R] R[T;T⁻¹]) :
-    R[T;T⁻¹] →ₗ[R] R[T;T⁻¹] :=
-  c • (E ∘ₗ E)
+/-- **The `q`-Laplacian on the filament**: `Δ_q = c E_q²`, `c` standing for `ℏ_q / L_q²`. -/
+noncomputable def qLaplacian (c : R) (E : R[T;T⁻¹] → R[T;T⁻¹]) (f : R[T;T⁻¹]) :
+    R[T;T⁻¹] :=
+  C c * E (E f)
 
-/-- Squaring an operator that acts on `zⁿ` by `s`: `c • E² zⁿ = (c s²) zⁿ`. -/
-theorem qLaplacian_of_eigen (c : R) {E : R[T;T⁻¹] →ₗ[R] R[T;T⁻¹]} (n : ℤ) (s : R)
+/-- Squaring an operator that commutes with scalars and acts on `zⁿ` by `s`:
+`c E² zⁿ = (c s²) zⁿ`. -/
+theorem qLaplacian_of_eigen (c : R) {E : R[T;T⁻¹] → R[T;T⁻¹]}
+    (hC : ∀ a f, E (C a * f) = C a * E f) (n : ℤ) (s : R)
     (h : E (T n) = C s * T n) : qLaplacian c E (T n) = C (c * s ^ 2) * T n := by
-  have h' : E (C s * T n) = C s * (C s * T n) := by
-    calc E (C s * T n) = E (s • T n) := by rw [smul_eq_C_mul]
-      _ = s • E (T n) := LinearMap.map_smul E s (T n)
-      _ = C s * (C s * T n) := by rw [h, smul_eq_C_mul]
-  show c • E (E (T n)) = _
-  rw [h, h', smul_eq_C_mul]
+  rw [qLaplacian, h, hC, h]
   simp only [map_mul, map_pow]; ring
 
 /-- **The vortex-filament `q`-Laplacian spectrum** ([`prop:vortex-filament-q-laplacian`]).
 
 Over any commutative ring `R`, with `q` a unit and `c` a ring element standing for `ℏ_q / L_q²`:
 
-1. a `q`-Euler operator exists: `qEuler q` satisfies `(q − q⁻¹) • E_q = D_q − D_{q⁻¹}`;
+1. a `q`-Euler operator exists: `qEuler q` is additive, commutes with scalars and satisfies
+   `(q − q⁻¹) E_q = D_q − D_{q⁻¹}`;
 2. if `q − q⁻¹` is a non-zero-divisor of `R`, then for **every** `q`-Euler operator `E`, the
-   `q`-Laplacian `Δ_q = c • E²` has each mode `z^{±k}` as an eigenvector, with eigenvalue
+   `q`-Laplacian `Δ_q = c E²` has each mode `z^{±k}` as an eigenvector, with eigenvalue
    `c · [k]_q²`, `[k]_q = qintOf q q⁻¹ k = q^{k−1} + q^{k−3} + ⋯ + q^{−(k−1)}`.
 
 The eigenvalues are reached through the dilation relation (`IsQEuler.apply_T`), not by
@@ -205,13 +218,13 @@ unfolding a diagonal definition: part 2 holds for any operator satisfying the re
 theorem vortex_filament_q_laplacian (q : Rˣ) (c : R) :
     IsQEuler q (qEuler q) ∧
     ((∀ x : R, ((q : R) - ((q⁻¹ : Rˣ) : R)) * x = 0 → x = 0) →
-      ∀ E : R[T;T⁻¹] →ₗ[R] R[T;T⁻¹], IsQEuler q E → ∀ k : ℕ,
+      ∀ E : R[T;T⁻¹] → R[T;T⁻¹], IsQEuler q E → ∀ k : ℕ,
         qLaplacian c E (T k) = C (c * qintOf (q : R) ((q⁻¹ : Rˣ) : R) k ^ 2) * T k ∧
         qLaplacian c E (T (-(k : ℤ)))
           = C (c * qintOf (q : R) ((q⁻¹ : Rˣ) : R) k ^ 2) * T (-(k : ℤ))) := by
   refine ⟨qEuler_isQEuler q, fun hreg E hE k => ⟨?_, ?_⟩⟩
-  · exact qLaplacian_of_eigen c _ _ (hE.apply_T_nat hreg k)
-  · rw [qLaplacian_of_eigen c _ _ (hE.apply_T_neg hreg k), neg_sq]
+  · exact qLaplacian_of_eigen c hE.map_C_mul _ _ (hE.apply_T_nat hreg k)
+  · rw [qLaplacian_of_eigen c hE.map_C_mul _ _ (hE.apply_T_neg hreg k), neg_sq]
 
 /-! ### Discreteness: distinct `|k|`, distinct eigenvalues -/
 
