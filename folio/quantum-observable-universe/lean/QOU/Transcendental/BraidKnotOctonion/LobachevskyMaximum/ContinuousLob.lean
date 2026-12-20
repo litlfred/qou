@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.IdealTetrahedronVolumeConcavity
+import QOU.Transcendental.BraidKnotOctonion.IdealTetrahedronVolumeConcavity.VolChartMaximiserUnique
 import QOU.Transcendental.BraidKnotOctonion.Clausen
 
 /-!
