@@ -151,3 +151,6 @@ crossing census changed.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8381, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-20 note (backlog drain)
+The probe is still on main with intra_order="grouped". It falls under the owner ruling 2026-12-19 (re-score the 19 intra-word-dependent witnesses on β_Bor, bean per flipped conclusion; branch claude/rescore-intra-word-bbor-2026-12-19, PR #15869 sweep). Left todo for that re-score, not worked here.
