@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.KZHolonomy.FlatTransport
+import QOU.Transcendental.MathlibExt.KZHolonomy.FlatTransport.FlatTransportEqOfEndpoints
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport.GaugeLocal
 
 /-!
