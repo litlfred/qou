@@ -3064,9 +3064,6 @@
    "type": 9,
    "literal": 2
   },
-  "lean/QOU/StandardModel/TorusFamilyTrace.lean": {
-   "type": 1
-  },
   "lean/QOU/StandardModel/TwoPhotonExponent.lean": {
    "type": 2
   },
@@ -3329,9 +3326,6 @@
   "lean/QOU/Transcendental/MassTheory/GammaGammaStageLadder/TracePowEqTwoCos.lean": {
    "type": 1
   },
-  "lean/QOU/Transcendental/MassTheory/GammaGammaVertexEigenvalues.lean": {
-   "type": 1
-  },
   "lean/QOU/Transcendental/MassTheory/GeodesicFaceH3.lean": {
    "type": 2
   },
@@ -3417,9 +3411,6 @@
   "lean/QOU/Transcendental/MassTheory/KZPullbackGeneratorsKZ/KzGen3Eq.lean": {
    "type": 5
   },
-  "lean/QOU/Transcendental/MassTheory/KnotComplementPoincare.lean": {
-   "type": 1
-  },
   "lean/QOU/Transcendental/MassTheory/KnotComplementPoincare/FigureEightConditions.lean": {
    "type": 3
   },
@@ -3430,17 +3421,8 @@
   "lean/QOU/Transcendental/MassTheory/KnotComplementPoincare/FigureEightVolume.lean": {
    "type": 1
   },
-  "lean/QOU/Transcendental/MassTheory/KnotComplementPoincare/FiveTwoAngleRelation.lean": {
-   "type": 1
-  },
   "lean/QOU/Transcendental/MassTheory/KnotComplementPoincare/FiveTwoConditions.lean": {
    "type": 3
-  },
-  "lean/QOU/Transcendental/MassTheory/KnotComplementPoincare/FiveTwoRileyRoot.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/MassTheory/KnotComplementPoincare/FiveTwoVertices.lean": {
-   "type": 1
   },
   "lean/QOU/Transcendental/MassTheory/KnotComplementPoincare/FiveTwoVolume.lean": {
    "type": 1
@@ -3539,9 +3521,6 @@
   "lean/QOU/Transcendental/Nuclear/NucleonSplitSingleElementReal.lean": {
    "type": 1
   },
-  "lean/QOU/Transcendental/Nuclear/NucleusFlavourTermLog.lean": {
-   "type": 1
-  },
   "lean/QOU/Transcendental/Observations/ConnectorVol41ChainReal.lean": {
    "type": 4
   },
@@ -3571,65 +3550,8 @@
    "type": 33,
    "literal": 8
   },
-  "lean/QOU/Transcendental/StandardModel/StrongCPWritheCancellationAndStringTension.lean": {
-   "type": 1
-  },
   "lean/QOU/Transcendental/StandardModel/Su3Su2U1Z6ComplexGroupIso.lean": {
    "type": 60
-  },
-  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/EdMultiplierSelectsFree.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/EdMultiplierSelectsFreeOfKernelLt.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/EdMultiplierSelectsIlp.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/EdMultiplierZero.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/KernelAntitoneOn.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/KernelGtOneOfNear.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/KernelLe.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/KernelLtOneOfFar.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/KernelNonneg.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/KernelTendstoZero.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/KernelZero.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/OverlapAntitoneOn.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/OverlapLeOne.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/OverlapLtOne.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/OverlapNonneg.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/PeakMultiplierSelectsFree.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/PeakMultiplierZero.lean": {
-   "type": 1
   },
   "lean/ToricConicOpt/BovierKramersResistanceAndCanonicalPenalty.lean": {
    "type": 1
