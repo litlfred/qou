@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.CechChernClassH2
+import QOU.Transcendental.MathlibExt.CechChernClassH2.CechChernEqOneIff
 import QOU.Transcendental.MathlibExt.CechRealLiftRefinement
 
 /-!
