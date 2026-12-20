@@ -2097,7 +2097,7 @@
    "literal": 2
   },
   "lean/QOU/FluidDynamics/KhesinHelicityAlgebraic.lean": {
-   "type": 13
+   "type": 10
   },
   "lean/QOU/FluidDynamics/RelationalQuantumPressureGradient.lean": {
    "type": 44,
