@@ -1,4 +1,4 @@
-Let $N = (V, c)$ be a finite [electrical network](#def:electrical-network) over an ordered field $K$, or a symmetric conductance network over a commutative ring $R$, obtained from the checkerboard shading of a braid diagram whose kept terminal vertices represent external particle ports.
+Let $N = (V, c)$ be a finite passive [electrical network](#def:electrical-network) over an ordered field $K$, or a finite electrical network over a commutative ring $R$, obtained from the checkerboard shading of a braid diagram whose kept terminal vertices represent external particle ports.
 
 1. *Elastic moves preserve terminal response, block traces, and interior writhe.*
    - **Star–triangle ($\mathrm{Y}$–$\Delta$) exactness.** On a three-strand pocket $\sigma_i \sigma_{i+1} \sigma_i \leftrightarrow \sigma_{i+1} \sigma_i \sigma_{i+1}$, eliminating the degree-$3$ interior star vertex with conductances $(s/y,\, s/z,\, s/x)$ where $s = xy + yz + zx \ne 0$ recovers the triangle conductances $(x, y, z)$ simultaneously on all three terminal pairs ([Kron-exact refinements](#prop:kennelly-stellar-exact)), leaving the [Kron-reduced](#prop:kron-reduction) terminal response unchanged.

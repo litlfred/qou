@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T18:05:07.624519+00:00",
-  "commitSha": "a50a1cb57a9179cfca141d00b63adc3a3259f623",
+  "computedAt": "2026-12-20T18:04:36.676064+00:00",
+  "commitSha": "0052691b0ca60a3ccfdcc73caeeb6c84a941a262",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "e73f42fbf600",
-  "scriptCommitSha": "a50a1cb57a9179cfca141d00b63adc3a3259f623",
+  "scriptHash": "8d71a29b2bfd",
+  "scriptCommitSha": "0052691b0ca60a3ccfdcc73caeeb6c84a941a262",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -555,6 +555,7 @@
           "A3",
           "A4",
           "A10",
+          "A17",
           "A11"
         ],
         "name": "binding with Pauli ladder"
@@ -634,46 +635,6 @@
           "A14"
         ],
         "name": "binding with one-cell edge share"
-      },
-      "binding_projector_bond_share": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/ProjectorBondShare.lean",
-        "basis_excerpt": "class BondShareIsProjectorTrace",
-        "gloss": "bond share tr P0 = 1/[2]^2 on every edge (P0 = e/[2], the j=0 channel projector of the ruled cup-cap bond e = q - sigma); conditional on BondShareIsProjectorTrace (a share is the trace probability of its channel projector; no instance) and on the production spectral measure; proved: tr P0 + tr P1 = 1 and 4 tr P0 <= 1 for every q (equality only at q^2 = 1), so the port count holds; preregistered (commit df6bb889c4); edges carry half the production edge term, the flat ~34 % shortfall is the missing cell binding (qou-h1e0); shell term fixed per nucleus; corpus Coulomb at its default cell",
-        "conjectures": [
-          {
-            "label": "conj:bond-share-is-projector-trace",
-            "md": "folio/quantum-observable-universe/observations/bond-share-is-projector-trace.md",
-            "lean_ref": "qou:QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace",
-            "title": "A bond's share is the trace of its channel projector"
-          },
-          {
-            "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
-        "depends_on": [
-          {
-            "row": "tetrahedral_3d_simplicial",
-            "verified": true,
-            "note": "production binding with the bond share 1/2 replaced by tr P0 = 1/[2]^2 on every edge"
-          }
-        ],
-        "rests_on": [
-          "A2",
-          "A17"
-        ],
-        "name": "binding with projector bond share"
       },
       "binding_turnback_bulk_share": {
         "status": "Selected",
@@ -803,6 +764,7 @@
           "A3",
           "A4",
           "A10",
+          "A17",
           "A11"
         ],
         "name": "beta-decay Q-values with Pauli ladder"
@@ -859,6 +821,7 @@
           "A3",
           "A4",
           "A10",
+          "A17",
           "A11",
           "A12"
         ],
@@ -1077,6 +1040,7 @@
           "A3",
           "A4",
           "A10",
+          "A17",
           "A8",
           "A9",
           "A15"
@@ -1157,6 +1121,7 @@
           "A3",
           "A4",
           "A10",
+          "A17",
           "A8",
           "A9",
           "A15",
@@ -1327,12 +1292,30 @@
         "name": "helium-3 to tritium Coulomb split, FCC discrete Poisson"
       },
       "mirror_coulomb": {
-        "status": "Unclassified",
-        "derivation_status": "unclassified",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
-        "basis": "computations/mirror-nuclei-coulomb-systematics.witness.json",
-        "basis_excerpt": "cell c = q₀²",
-        "gloss": "not yet classified"
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombSiteSum.lean",
+        "basis_excerpt": "class SitePackedCharge",
+        "gloss": "production Coulomb (owner card 2026-12-07): A >= 5 conditional on SitePackedCharge (d = (3/2) lambda_pi not derived, range lambda_pi/2; no instance); A = 3 conditional on CellFibreSteps (c = q0^2)",
+        "conjectures": [
+          {
+            "label": "conj:site-packed-charge",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/site-packed-charge.md",
+            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
+            "title": "Nuclear charge sits on packed sites one bond apart"
+          },
+          {
+            "label": "conj:coulomb-cell-fibre-steps",
+            "md": "folio/quantum-observable-universe/observations/coulomb-cell-fibre-steps.md",
+            "lean_ref": "qou:QOU.Nuclear.CoulombCellFibreSteps.CellFibreSteps",
+            "title": "The Coulomb cell is two meridian steps"
+          }
+        ],
+        "rests_on": [
+          "C3",
+          "A17"
+        ]
       },
       "mirror_coulomb_cell_q0sq": {
         "status": "Selected",
@@ -1398,6 +1381,7 @@
           "A3",
           "A4",
           "A10",
+          "A17",
           "A13"
         ]
       },
@@ -1435,6 +1419,7 @@
           "A3",
           "A4",
           "A10",
+          "A17",
           "A13",
           "A6",
           "A7"
@@ -2410,7 +2395,7 @@
       "Selected": 13,
       "Conditional": 55,
       "Identification": 1,
-      "Unclassified": 8
+      "Unclassified": 7
     },
     "conditional_without_paper_conjecture": [],
     "mass_binding_inventory": {
@@ -2497,9 +2482,9 @@
           "status": "D² half derived: kinetic a_kin = ε_F/3 = 11.6732 MeV at r₀^FCC (#13387); Pauli filling gives pure D². D(D+4) = 4T(T+2) half: shape and coefficient Reading (virial), not derived (owner card 2026-12-11)."
         },
         "A17": {
-          "item": "`BondShareIsProjectorTrace`: a bond's share is tr P0 = 1/[2]^2, the trace of its j = 0 channel projector",
-          "where": "`QOU/Nuclear/ProjectorBondShare.lean`",
-          "status": "Open (Reading). Proved under it: partition of unity tr P0 + tr P1 = 1 and the port bound 4s <= 1 for every q (PR 15460)."
+          "item": "`SitePackedCharge` in production: Coulomb for A ≥ 5 is the FCC site sum, spacing d = (3/2)λ̄_π, range λ̄_π/2 (A ≤ 4 keeps the 0s q-Hankel ball at c = q₀², `CellFibreSteps`)",
+          "where": "`QOU/Nuclear/CoulombSiteSum.lean`, `computations/coulomb_energy.py`",
+          "status": "Open: d not derived; owner card 2026-12-07, issue #12889."
         },
         "B1": {
           "item": "Mass tower chart R̂_k uses the centre average E_Z, which is not a trace; the per-bond sum is a definition",
@@ -2609,7 +2594,6 @@
         "binding_one_cell_edge_share",
         "binding_light_full_bond_share",
         "binding_turnback_bulk_share",
-        "binding_projector_bond_share",
         "binding_edge_share_unknown_mechanism",
         "binding_pauli_ladder",
         "binding_pauli_ladder_edge_share",
@@ -2623,6 +2607,7 @@
         "coulomb_3h_3he_fcc_poisson",
         "mirror_coulomb_cell_q0sq",
         "mirror_coulomb_site_sum",
+        "mirror_coulomb",
         "mirror_coulomb_watson_fcc"
       ]
     }
