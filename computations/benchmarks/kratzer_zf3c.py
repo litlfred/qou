@@ -7,7 +7,6 @@ Targets: NIST Chemistry WebBook, SRD 69, diatomic constants (Huber & Herzberg 19
 ground states, cm^-1. Comparison only; never used in any proof. Exact rational arithmetic.
 """
 import json
-from decimal import Decimal, getcontext
 from fractions import Fraction as F
 from pathlib import Path
 
@@ -44,12 +43,14 @@ T = {
     "F2": ("11.236", "0.89019", "0.013847"),
     "Cl2": ("2.675", "0.24399", "0.00149"),
 }
-getcontext().prec = 30
-
-
-def _dec(q: F) -> str:
-    """An exact rational as a 30-significant-digit decimal string (no float64)."""
-    return str(Decimal(q.numerator) / Decimal(q.denominator))
+def _dec(q: F, digits: int = 30) -> str:
+    """An exact rational as a decimal string truncated toward zero after `digits`
+    fractional digits, by integer long division (no float64, no rounding mode)."""
+    sign = "-" if q < 0 else ""
+    n, d = abs(q.numerator), q.denominator
+    whole, rem = divmod(n, d)
+    frac = (rem * 10 ** digits) // d
+    return f"{sign}{whole}.{frac:0{digits}d}"
 
 
 rows = []
