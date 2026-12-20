@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit
+import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit.PartialProductLogEqMseries
 
 /-!
 # Part A of `conj:dilogarithm-archimedean-limit` — the Riemann-sum reduction
