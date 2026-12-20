@@ -1,0 +1,68 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "jelassi2025-scirep-s41598-025-20295-0",
+  "document_class": "science",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "baa252c526b2ca9b1b975b3eb97278062a88bd600193b35e40ff3ea13369142f",
+    "file": "jelassi2025-scirep-s41598-025-20295-0.pdf"
+  },
+  "provenance": {
+    "title": "Accurate evaluation of molecular potential energy functions through vibrational quantum defect analysis",
+    "authors": "Haikel Jelassi, Ridha Horchani, Amira Zaouak",
+    "document_number": "doi:10.1038/s41598-025-20295-0",
+    "url": "https://doi.org/10.1038/s41598-025-20295-0"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index with short paraphrased statements and locators; no full text, no proofs. Read the source via the reference's URL.",
+  "relevance": {
+    "verdict": "supporting",
+    "group": "ground",
+    "rationale": "Vibrational quantum defect (VQD) test: from measured RKR levels, compute delta(v) by inverting each model's closed-form level formula, and plot delta against energy; a good potential gives a flat delta. Applied to Morse, improved Manning-Rosen, improved Poschl-Teller and Tietz-Hua for Li2, Na2, K2, Cs2 and CO. A cheap, parameter-free diagnostic of a ladder's shape that the anharmonic-ladder thread can run on its braid-derived Morse ladder against H2 levels; the potentials it compares are all fitted."
+  },
+  "summary": {
+    "candidates": 2,
+    "by_kind": {
+      "result": 2
+    },
+    "formalization_candidates": 0
+  },
+  "candidates": [
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "Vibrational quantum defect: write the model's level formula as E(v + delta) and solve for the non-integer shift delta(v) that reproduces each measured level.",
+      "section_file": null,
+      "section_title": "Method section",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "analytic-derivation",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "A comparison procedure, not a theorem.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "For the dimers studied, models with more adjustable parameters (Tietz-Hua) give the flattest VQD; Morse and improved Poschl-Teller agree closely for ground states.",
+      "section_file": null,
+      "section_title": "Results and Conclusion",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "empirical-measurement",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Comparison only.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    }
+  ]
+}

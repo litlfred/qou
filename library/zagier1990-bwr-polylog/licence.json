@@ -1,0 +1,17 @@
+{
+ "status": "unknown",
+ "searched": [
+  {
+   "where": "https://doi.org/10.1007/BF01453591",
+   "result": "no licence statement found; copyrighted by default, so fair use only",
+   "on": "2026-12-18"
+  },
+  {
+   "where": "people.mpim-bonn.mpg.de/zagier (author's page, scan of the Math. Ann. print)",
+   "result": "no licence statement on the PDF or hosting page; copyrighted by default, so fair use only",
+   "on": "2026-12-19"
+  }
+ ],
+ "note": "Licence not established: recorded by reference under fair use (owner 2026-12-04, light ingest). No PDF committed. The PDF was fetched from people.mpim-bonn.mpg.de/zagier (author's page, scan of the Math. Ann. print) on 2026-12-19 and read once by referenced-source.py to write referenced.json (sha256 e56ae90511b60119c1276293e1d6cf342be8764543dfa4de7333c2fba67193bf); manifest.jsonld written by gen-library-jsonld.ts --entry.",
+ "written_by": "alpha-em prior-art intake (decision card tapped 2026-12-18 14:33Z, 'Add all and ingest top five')"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "langacker1981",
+  "type": "article-journal",
+  "title": "Grand unified theories and proton decay",
+  "author": [
+    {
+      "family": "Langacker",
+      "given": "Paul"
+    }
+  ],
+  "container-title": "Physics Reports",
+  "issued": {
+    "date-parts": [
+      [
+        1981
+      ]
+    ]
+  },
+  "volume": "72",
+  "page": "185-385",
+  "DOI": "10.1016/0370-1573(81)90059-4",
+  "URL": "https://doi.org/10.1016/0370-1573(81)90059-4",
+  "note": "Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}

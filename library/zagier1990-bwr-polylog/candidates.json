@@ -1,0 +1,98 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "zagier1990-bwr-polylog",
+  "document_class": "math",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": null,
+    "file": null,
+    "url": "https://doi.org/10.1007/BF01453591"
+  },
+  "provenance": {
+    "title": "The Bloch-Wigner-Ramakrishnan polylogarithm function",
+    "authors": "Don Zagier",
+    "doi": "10.1007/BF01453591"
+  },
+  "reference": "zagier1990",
+  "disposition": "fair-use profile (owner, 2026-12-04): hand-written result index with short own-words statements for the results relevant to the alpha_EM Form C open steps; no full text, no proofs. Read the source via the reference's URL. The PDF could not be downloaded into the agent container: the session proxy refused the host (HTTP 403 on CONNECT, 2026-12-18). The paper was read through the agent's web-fetch service, so no sha256, no outline and no referenced.json (which needs the bytes) are recorded. Re-run cat-harness-tools/scripts/referenced-source.py on a machine that can fetch the PDF to complete the record.",
+  "summary": {
+    "candidates": 4,
+    "by_kind": {
+      "proposition": 1,
+      "theorem": 2,
+      "conjecture": 1
+    },
+    "formalization_candidates": 4
+  },
+  "candidates": [
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "1",
+      "name": "Single-valued polylogarithm D_m",
+      "statement": "D_m(x), built from Li_m(x) and powers of log|x| (real part for m even, imaginary part for m odd, plus a log^m correction), is real-analytic on C minus {0,1} and satisfies D_m(1/x) = (-1)^{m-1} D_m(x).",
+      "section_file": null,
+      "section_title": "1 Definition of the function D_m(x)",
+      "pages": "614-615",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short statement in our own words of a result relevant to the alpha_EM Form C open steps; read the source for the full statement",
+      "added_by_hand": true
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "1",
+      "name": "q-averaged D_{a,b} as a Kronecker double series",
+      "statement": "The q-average of D_{a,b} over the multiplicative lattice q^l x (with a correction term) is an elliptic function whose Fourier expansion is a Kronecker-Eisenstein double series over (m,n) != (0,0) with denominators (m tau + n)^a (m tau-bar + n)^b. This is the 'polylog of a fugacity summed over a lattice' mechanism.",
+      "section_file": null,
+      "section_title": "2 The functions D_{a,b}(x) and Kronecker double series",
+      "pages": "615-620",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short statement in our own words of a result relevant to the alpha_EM Form C open steps; read the source for the full statement",
+      "added_by_hand": true
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "3",
+      "name": "zeta_F(2) through D_2 = Bloch-Wigner",
+      "statement": "For a number field F, zeta_F(2) is an explicit multiple of a determinant of Bloch-Wigner values D_2 at algebraic points.",
+      "section_file": null,
+      "section_title": "4 D_m and special values of Dedekind zeta functions",
+      "pages": "621-622",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short statement in our own words of a result relevant to the alpha_EM Form C open steps; read the source for the full statement",
+      "added_by_hand": true
+    },
+    {
+      "kind": "conjecture",
+      "source_kind": "conjecture",
+      "number": "1-2",
+      "name": "zeta_F(m) through D_m (Zagier's conjecture); m = 3 examples",
+      "statement": "The analogue for zeta_F(m) with D_m; for m = 3 the paper gives numerical examples (real quadratic fields) of zeta_F(3) as combinations of D_3 values.",
+      "section_file": null,
+      "section_title": "4 D_m and special values of Dedekind zeta functions",
+      "pages": "622-623",
+      "evidence_location": "none",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short statement in our own words of a result relevant to the alpha_EM Form C open steps; read the source for the full statement",
+      "added_by_hand": true
+    }
+  ]
+}
