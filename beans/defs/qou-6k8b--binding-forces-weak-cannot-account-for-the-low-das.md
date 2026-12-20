@@ -126,3 +126,7 @@ carried over. The two findings are coupled and must move together.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8205, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-20 — narrowed (EW lane drain, thread "Derive the electroweak triplet N12")
+The title question (can the weak force account for the low-dashboard miss?) is answered in this bean and nothing on main contradicts it: the parity-violating NN term is ~1e-6 MeV, six to seven orders too small, and the weak sector enters only through CAL-2 pinning q0. Nothing more for the electroweak lane.
+What stays open is a strong-sector question, not a weak one: the pp/nn inter-nucleon crossings are still assigned σ and σ⁻¹ on main (computations/mass_at_3A_proper.py:764-765, qou-mass/src/qou_mass/_internal/mass_at_3A_proper.py:761-762), which breaks charge symmetry and drives the 2.97x mirror overshoot; changing it re-derives the "5" in g_reeb (coupled, see above). That is a model change and needs an owner card. Suggest re-homing to the nuclear-binding lane (qou-v2om / qou-h7mh) and retitling to "charge-symmetric pp/nn crossings". Left todo, unclaimed.
