@@ -32,8 +32,8 @@ theorem prop_heavy_quark_pendleton_ross_georgi_jarlskog {R : Type*} [CommRing R]
       twelveHyperchargeYukawaCoeff (sixYQ : R) (sixYd : R) = 5 ∧
       twelveHyperchargeYukawaCoeff (sixYL : R) (sixYe : R) = 45) ∧
     ((9 * yt_sq - 16 * g3_sq + 14 * g3_sq = 0 ↔ 9 * yt_sq = 2 * g3_sq) ∧
-      ((12 * (9 * yt_sq) = 12 * (2 * g3_sq) + 3 * (9 * g2_sq) + 17 * gY_sq) ↔
-        108 * yt_sq = 24 * g3_sq + 27 * g2_sq + 17 * gY_sq) ∧
+      ((6 * (9 * yt_sq) = 6 * (2 * g3_sq) + 3 * (9 * g2_sq) + 17 * gY_sq) ↔
+        54 * yt_sq = 12 * g3_sq + 27 * g2_sq + 17 * gY_sq) ∧
       (5 * gY_sq = 3 * g1_sq →
         54 * yt_sq = 12 * g3_sq + 27 * g2_sq + 17 * gY_sq →
         3 * (90 * yt_sq) = 3 * (20 * g3_sq + 45 * g2_sq + 17 * g1_sq)) ∧

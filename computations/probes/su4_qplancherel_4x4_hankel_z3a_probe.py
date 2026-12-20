@@ -72,6 +72,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import mpmath as mp  # noqa: E402
 import qou_substrate.precision as _qsp  # noqa: E402
 from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
@@ -613,11 +614,7 @@ def main() -> int:
                 ame_measured.append((Z_i, N_i, A_i, b_mev))
 
         # Verify the 10 benchmark rows of bean qou-br4t (including A=2,3 light anchors)
-        bean_benchmarks = [
-            ("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2),
-            ("12C", 6, 6), ("16O", 8, 8), ("40Ca", 20, 20), ("56Fe", 26, 30),
-            ("208Pb", 82, 126), ("238U", 92, 146),
-        ]
+        bean_benchmarks = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "12C", "16O", "40Ca", "56Fe", "208Pb", "238U")]
         benchmark_rows = []
         for iso, Z_b, N_b in bean_benchmarks:
             A_b = Z_b + N_b

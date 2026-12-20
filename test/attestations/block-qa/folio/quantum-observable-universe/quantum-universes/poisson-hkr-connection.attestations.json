@@ -1,0 +1,978 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-universes/poisson-hkr-connection",
+    "path": "folio/quantum-observable-universe/quantum-universes/poisson-hkr-connection"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:22:01Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "5ea2268a6dbf",
+          "ts": "74463cecc9bb"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "5ea2268a6dbf",
+          "ts": "74463cecc9bb"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "severity": "minor",
+        "evidence": "Re-read at c8da524af60. 'a bracket on a splay of one-dimensional distribution algebras': Thm 3.7 of arXiv:math/0602138 does not require one-dimensional H_i. Otherwise the comparison is now hedged correctly ('whether it is a specialisation ... is not shown')."
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "field_hash": {
+          "md": "5ea2268a6dbf",
+          "ts": "74463cecc9bb"
+        },
+        "result": "fail",
+        "severity": "major",
+        "score": {
+          "value": 7,
+          "max": 16,
+          "rubric": {
+            "H1": 1,
+            "H2": 1,
+            "H3": 1,
+            "H4": 0,
+            "H5": 1,
+            "H6": 2,
+            "H7": 0,
+            "H8": 1
+          }
+        },
+        "evidence": "H4/H7: in 190 words the remark introduces $\\mathrm{Mod}(\\mathbb F_p)$, $\\mathcal O(H)$, $\\pi_<$, $HH^2(\\mathcal U_q,\\mathrm{Ad})$, $\\phi_1$, $\\Gamma(\\Lambda^2T_A)$ and a 'non-commutative formal group $G/\\mathbb Z_p$', none defined here. HKR is invoked as an isomorphism on $HH^2(A,A)$ (L6) without its smoothness hypothesis, for an algebra that at $q\\neq1$ is noncommutative (def:hochschild-homology L21 says HKR then fails).",
+        "notes": "Milnor H1-H8 = [1, 1, 1, 0, 1, 2, 0, 1] (T=7/16, fail); weakest: H1, H2, H3, H4, H5, H7, H8. Suggested rewrite (not applied; owner rule 'ask before changing'): Reduce to the one point: 'Classically, a first-order deformation of a commutative algebra is a Hochschild 2-class, and for smooth $A$ the HKR theorem identifies it with a bivector [Loday]. The internal Poisson object is that bivector, defined inside $\\mathbf C$ without passing through $\\tau$.' Move the $\\mathbb F_p$ model to the skew-Poisson chapter. Audit doc: docs/audits/2026-10-10-milnor-voice-audit-ch1-ch2.md",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/expo-milnor-rater",
+          "version": "1.0",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-10-10"
+        },
+        "reviewed_at": "2026-10-10T12:00:00.000Z",
+        "reviewed_sha": "2a34fae18ddada8e2c9c253e21edde777dfb97fd"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "5ea2268a6dbf",
+          "ts": "74463cecc9bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:08.393Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "major",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/poisson-hkr-connection.md (18 lines, kind=remark, title=\"HKR and skew-Poisson integration\"). searched for assert-by-denying constructions ('not X but Y', 'X, not Y', 'rather than'); none present beyond substantive mathematical contrast that is itself the block's claim",
+        "notes": "no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "severity": "major",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "5ea2268a6dbf",
+          "ts": "74463cecc9bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:08.433Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "major",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/poisson-hkr-connection.md (18 lines, kind=remark, title=\"HKR and skew-Poisson integration\"). searched for setup-then-reframe sentences whose second clause carries the claim; none present",
+        "notes": "no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "severity": "major",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "5ea2268a6dbf",
+          "ts": "74463cecc9bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:08.470Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "minor",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/poisson-hkr-connection.md (18 lines, kind=remark, title=\"HKR and skew-Poisson integration\"). Zero em-dashes; the four '--' occurrences are all name-internal (Frobenius--Hopf, Hochschild--Kostant--Rosenberg, Maurer--Cartan).",
+        "notes": "no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "severity": "minor",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "5ea2268a6dbf",
+          "ts": "74463cecc9bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:08.510Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "minor",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/poisson-hkr-connection.md (18 lines, kind=remark, title=\"HKR and skew-Poisson integration\"). Three bold-headed paragraphs ('From Hochschild to bivectors', 'Internal vs. external', 'Model: skew-Poisson integration'); each carries distinct content, and the third is the block's cited model.",
+        "notes": "no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "severity": "minor",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "5ea2268a6dbf",
+          "ts": "74463cecc9bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:08.548Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "major",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/poisson-hkr-connection.md (18 lines, kind=remark, title=\"HKR and skew-Poisson integration\"). final sentence is \"The integration theorem lifts $(H, \\pi_<)$ to a non-commutative formal group $G / \\mathbb{Z}_p$.\" - a substantive statement, not a placed quotable closer",
+        "notes": "no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "severity": "major",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "5ea2268a6dbf",
+          "ts": "74463cecc9bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:08.585Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "major",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/poisson-hkr-connection.md (18 lines, kind=remark, title=\"HKR and skew-Poisson integration\"). searched for 'we emphasize' / 'note the framing' / 'the key takeaway' / self-narration of emphasis; none present",
+        "notes": "no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "severity": "major",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "5ea2268a6dbf",
+          "ts": "74463cecc9bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:08.623Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "major",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/poisson-hkr-connection.md (18 lines, kind=remark, title=\"HKR and skew-Poisson integration\"). final sentence is \"The integration theorem lifts $(H, \\pi_<)$ to a non-commutative formal group $G / \\mathbb{Z}_p$.\" - it advances or points forward rather than restating what the block already established",
+        "notes": "no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "severity": "major",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "5ea2268a6dbf",
+          "ts": "74463cecc9bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:08.661Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "minor",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/poisson-hkr-connection.md (18 lines, kind=remark, title=\"HKR and skew-Poisson integration\"). no personal register, gratitude, 'journey' or excitement language; institutional mathematical prose throughout",
+        "notes": "no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "severity": "minor",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "5ea2268a6dbf",
+          "ts": "74463cecc9bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:08.702Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "minor",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/poisson-hkr-connection.md (18 lines, kind=remark, title=\"HKR and skew-Poisson integration\"). no unqualified maximum-strength claim; technical absolutes present ('non-degenerate', 'unique', 'simple') are definitional, not rhetorical inflation",
+        "notes": "no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "severity": "minor",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "5ea2268a6dbf",
+          "ts": "74463cecc9bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:08.742Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "minor",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/poisson-hkr-connection.md (18 lines, kind=remark, title=\"HKR and skew-Poisson integration\"). prose reads aloud without stalling; no noun-chain built for the eye only",
+        "notes": "no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "049cd221f151",
+          "ts": "1cb712892779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "severity": "minor",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
+      }
+    ]
+  }
+}

@@ -686,30 +686,33 @@ VARIANTS = (
 # hypotheses -- and its proof term `⟨ctx.bkm_necessity, ctx.bkm_continuation⟩`
 # is shape-identical to the defect.  A rule 3 that widens until it catches that
 # is worse than no rule 3, so the selftest pins BOTH ends.
+# The positive fixtures are frozen copies under scripts/fixtures/lean-self-assuming/
+# (2026-12-15): the corpus theorems they pinned were retired to fsh-guts under the
+# owner card "Fix all 30 in batches now", so the corpus no longer holds a positive.
 _SELFTEST = (
-    ("folio/quantum-observable-universe/lean/QOU/JetHorizon.lean",
+    ("scripts/fixtures/lean-self-assuming/JetHorizon.lean.fixture",
      "qou_is_ccc", "conjunction-is-conclusion"),
-    ("folio/quantum-observable-universe/lean/QOU/JetHorizon.lean",
+    ("scripts/fixtures/lean-self-assuming/JetHorizon.lean.fixture",
      "ccc_boundary_data_exists", "conjunction-is-conclusion"),
     ("folio/quantum-observable-universe/lean/QOU/FluidDynamics/"
      "q_bkm_criterion.lean", "q_bkm_criterion", None),
-    ("folio/quantum-observable-universe/lean/QOU/Information/"
+    ("folio/quantum-observable-universe/lean/MathlibExt/"
      "PNeqNpEquivalence.lean", "equivalence_of_faithfulness", None),
     # A structure-instance constructor that PERMUTES its components: content,
     # not re-bundling, and structurally excluded because `Positive a b c` has
     # no top-level `∧`.
-    ("folio/quantum-observable-universe/lean/QOU/Knot/"
+    ("folio/quantum-observable-universe/lean/ToricConicOpt/"
      "M004AngleStructure.lean", "Positive.sigma", None),
     # Was the pin for STRIP_LAMBDA_ASCRIPTIONS (a 4-way re-bundle). Rewritten
     # in 642d84bd0 as a real derivation from LP strong duality, so it is now a
     # NEGATIVE fixture: the detector must not flag a genuine proof. The lambda
     # arm has no corpus positive left to pin it (measured 2026-11-22).
-    ("folio/quantum-observable-universe/lean/QOU/ParticleInteractions/"
+    ("folio/quantum-observable-universe/lean/QOU/Confinement/"
      "lp_dual_stability.lean", "lp_dual_stability", None),
     # The rules the conjunctive arm must not disturb.
-    ("folio/quantum-observable-universe/lean/QOU/Torsion/"
-     "JetProlongation.lean", "jet_prolongation_C", "class-field-is-conclusion"),
-    ("folio/quantum-observable-universe/lean/QOU/MathlibExt/SDP.lean",
+    ("scripts/fixtures/lean-self-assuming/"
+     "JetProlongation.lean.fixture", "jet_prolongation_C", "class-field-is-conclusion"),
+    ("scripts/fixtures/lean-self-assuming/SDP.lean.fixture",
      "strong_duality", "class-field-is-conclusion"),
 )
 

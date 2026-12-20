@@ -449,12 +449,25 @@ def _emit_witness(q: mp.mpf, start_time: float) -> str:
     """Write the witness beside this module."""
     from witness_base import WitnessBuilder  # late import; keeps the evaluator lean
 
-    return (WitnessBuilder.wrap_legacy(
+    wb = WitnessBuilder.wrap_legacy(
         "sigma-all-evaluator", build_witness(q),
         script_path=__file__,
         engine="python",
         start_time=start_time,
-    ).save())
+    )
+    with mp.workdps(max(85, int(mp.mp.dps))):
+        q_mp = mp.mpf(str(q))
+        expected_ratio = 3 * (q_mp ** 4 - 1) ** 2 / (8 * q_mp ** 4)
+        for A in (1, 2, 3, 4):
+            got_ratio = sigma_all_closed(A + 2, q_mp, dps=85) / sigma_all_closed(A, q_mp, dps=85)
+            wb.add_assertion(
+                f"two_step_ratio_identity_A{A}_to_A{A+2}",
+                computed=got_ratio,
+                expected=expected_ratio,
+                tolerance=mp.mpf("1e-45"),
+                source="Exact algebraic two-step recurrence ratio Sigma_all(A+2)/Sigma_all(A) = 3(q^4-1)^2/(8 q^4)",
+            )
+    return wb.save()
 
 
 # ── Self-verification: when run as a script, compare against the
@@ -462,8 +475,10 @@ def _emit_witness(q: mp.mpf, start_time: float) -> str:
 if __name__ == "__main__":
     import time
 
+    from _precision import set_compute_dps  # late import; script entry only
     from q_parameter import Q_MP, q_at  # late import; not needed at use-site
 
+    set_compute_dps(85)
     _t0 = time.monotonic()
 
     # Reference values from `sigma_all_symbolic_decay.py` (independent sympy
@@ -492,27 +507,27 @@ if __name__ == "__main__":
     # string defers the conversion to full working precision.
     _SELFTEST_Q0 = "1.1099785955541805752815940796095093779932822799587"
 
-    expected = {
-        1:  0.5295037320168715,
-        2: -0.3357233125749398,
-        3:  0.035093211913212914,
-        4: -0.022250285767622852,
-        5:  0.002325825953473032,
-        6: -0.001474652483748414,
-    }
+    with mp.workdps(85):
+        expected = {
+            1: mp.mpf("0.5295037320168715"),
+            2: mp.mpf("-0.3357233125749398"),
+            3: mp.mpf("0.035093211913212914"),
+            4: mp.mpf("-0.022250285767622852"),
+            5: mp.mpf("0.002325825953473032"),
+            6: mp.mpf("-0.001474652483748414"),
+        }
+        max_rel = mp.mpf(0)
 
     print(f"Σ_all closed-form evaluator self-test at the table's q_0 = "
           f"{_SELFTEST_Q0}")
     print(f"{'A':>3} {'closed-form':>22} {'symbolic-table':>22} {'rel err':>12}")
     print("-" * 64)
-    max_rel = 0.0
-    q_hi = q_at(50)
+    q_hi = q_at(85)
     for A, exp in expected.items():
-        got = sigma_all_closed(A, _SELFTEST_Q0, dps=50)
-        got_f = float(got)
-        rel = abs(got_f - exp) / abs(exp)
+        got = sigma_all_closed(A, _SELFTEST_Q0, dps=85)
+        rel = abs(got - exp) / abs(exp)
         max_rel = max(max_rel, rel)
-        print(f"{A:>3} {got_f:>22.16e} {exp:>22.16e} {rel:>12.2e}")
+        print(f"{A:>3} {float(got):>22.16e} {float(exp):>22.16e} {float(rel):>12.2e}")
     # Tolerance: the symbolic-table values were stored as f64 truncations
     # of full-precision symbolic evaluations, so the agreement floor is
     # dominated by f64 rounding (~1e-15) once the mpmath result is cast

@@ -53,8 +53,9 @@ M_E = mp.mpf(str(M_E_MEV))
 B_T = mp.mpf(str(AME_B_TRITIUM_MEV_VALIDATION))    # ³H (p-n-n)
 B_HE3 = mp.mpf(str(AME_B_HE3_MEV_VALIDATION))      # ³He (p-p-n)
 
-VOL_8_11 = mp.mpf("8.286316817806593")   # ³H link
-VOL_L6A4 = mp.mpf("7.327724753417752")   # ³He link
+from knot_volumes import VOL_8_11_MPF, VOL_BORROMEAN_MPF  # noqa: E402  (bean qou-q5pf)
+VOL_8_11 = +VOL_8_11_MPF   # ³H link
+VOL_L6A4 = +VOL_BORROMEAN_MPF   # ³He link
 
 
 def main() -> int:

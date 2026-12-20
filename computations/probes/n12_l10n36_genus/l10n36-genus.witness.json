@@ -1,0 +1,307 @@
+{
+ "engine": "python",
+ "engineVersion": "python 3.13.18",
+ "snappyVersion": "3.3.2",
+ "computedAt": "2026-12-18T16:49:41.578499+00:00",
+ "commitSha": "093d9900c14d7778ad47fa40556a9ff94310305d",
+ "word": [
+  1,
+  1,
+  2,
+  2,
+  1,
+  -3,
+  -2,
+  -2,
+  -2,
+  -3
+ ],
+ "assertions": [
+  {
+   "name": "identify_L10n36",
+   "computed": "True",
+   "expected": "True",
+   "passed": true,
+   "tolerance": "0",
+   "source": "SnapPy census identification"
+  },
+  {
+   "name": "linking_number",
+   "computed": "0.0",
+   "expected": "0",
+   "passed": true,
+   "tolerance": "0",
+   "source": "linking matrix of the braid closure"
+  },
+  {
+   "name": "K0_seifert_genus_HFK",
+   "computed": "2",
+   "expected": "2",
+   "passed": true,
+   "tolerance": "0",
+   "source": "HFK-hat of component K0 (knots-only HFK)"
+  },
+  {
+   "name": "K0_tau_zero_square_knot",
+   "computed": "(0, 9, True)",
+   "expected": "(0, 9, True)",
+   "passed": true,
+   "tolerance": "0",
+   "source": "HFK of 3_1#3_1* : ranks 1,2,3,2,1, tau 0 (granny has tau=+-2)"
+  },
+  {
+   "name": "multivariable_alexander_zero",
+   "computed": "['0', '0', '0']",
+   "expected": "['0', '0', '0']",
+   "passed": true,
+   "tolerance": "0",
+   "source": "Fox calculus over Z[t1^+-,t2^+-]; Knot Atlas lists Delta(L10n36)=0"
+  },
+  {
+   "name": "control_S3_twisted_T(2,4) braid",
+   "computed": "{(1, 1): 2, (1, -1): None, (1, 0): 1, (0, 1): 1}",
+   "expected": "{(1, 1): 2, (1, -1): None, (1, 0): 1, (0, 1): 1}",
+   "passed": true,
+   "tolerance": "0",
+   "source": "known Thurston norms; None = twisted polynomial vanishes (annulus class)"
+  },
+  {
+   "name": "control_S3_twisted_Whitehead L5a1",
+   "computed": "{(1, 1): 2, (1, -1): 2, (1, 0): 1, (0, 1): 1}",
+   "expected": "{(1, 1): 2, (1, -1): 2, (1, 0): 1, (0, 1): 1}",
+   "passed": true,
+   "tolerance": "0",
+   "source": "known Thurston norms; None = twisted polynomial vanishes (annulus class)"
+  },
+  {
+   "name": "braid_seifert_upper_O+",
+   "computed": "6",
+   "expected": "6",
+   "passed": true,
+   "tolerance": "0",
+   "source": "closed 4-braid, 10 crossings, connected: -chi = 10 - 4"
+  },
+  {
+   "name": "reversal_flips_exactly_mixed_crossings",
+   "computed": "4",
+   "expected": "4",
+   "passed": true,
+   "tolerance": "0",
+   "source": "K1 has 4 crossings, all mixed"
+  },
+  {
+   "name": "seifert_upper_O+",
+   "computed": "4",
+   "expected": "4",
+   "passed": true,
+   "tolerance": "0",
+   "source": "min (c - #Seifert circles) over 300 randomized diagrams"
+  },
+  {
+   "name": "seifert_upper_O-",
+   "computed": "4",
+   "expected": "4",
+   "passed": true,
+   "tolerance": "0",
+   "source": "min (c - #Seifert circles) over 300 randomized diagrams"
+  },
+  {
+   "name": "S3_lower_(1,1)",
+   "computed": "4",
+   "expected": "4",
+   "passed": true,
+   "tolerance": "0",
+   "source": "Friedl-Kim: x(phi) >= deg(Wada)/k, k=2"
+  },
+  {
+   "name": "S3_lower_(1,0)",
+   "computed": "3",
+   "expected": "3",
+   "passed": true,
+   "tolerance": "0",
+   "source": "Friedl-Kim, k=2"
+  },
+  {
+   "name": "holonomy_torsion_lower_(1,1)",
+   "computed": "4",
+   "expected": "4",
+   "passed": true,
+   "tolerance": "0",
+   "source": "exact SL2(Z[i]) holonomy, Friedl-Kim k=2"
+  },
+  {
+   "name": "holonomy_torsion_lower_(1,-1)",
+   "computed": "2",
+   "expected": "2",
+   "passed": true,
+   "tolerance": "0",
+   "source": "exact SL2(Z[i]) holonomy"
+  },
+  {
+   "name": "O+_minus_chi_exact",
+   "computed": "(4, 4)",
+   "expected": "(4, 4)",
+   "passed": true,
+   "tolerance": "0",
+   "source": "lower = upper = 4"
+  }
+ ],
+ "data": {
+  "components": {
+   "K0": "3_1 # 3_1* (square knot), genus 2 by HFK",
+   "K1": "unknot (no self-crossings in the braid diagram)",
+   "component_crossing_labels": [
+    [
+     "x0",
+     "x1",
+     "x2",
+     "x3",
+     "x4",
+     "x5",
+     "x6",
+     "x7",
+     "x8",
+     "x9"
+    ],
+    [
+     "x2",
+     "x3",
+     "x5",
+     "x9"
+    ]
+   ]
+  },
+  "controls_S3_twisted": {
+   "T(2,4) braid": {
+    "(1, 1)": 2,
+    "(1, -1)": null,
+    "(1, 0)": 1,
+    "(0, 1)": 1
+   },
+   "Whitehead L5a1": {
+    "(1, 1)": 2,
+    "(1, -1)": 2,
+    "(1, 0)": 1,
+    "(0, 1)": 1
+   }
+  },
+  "S3_twisted_lower_bounds": {
+   "homs_up_to_conjugacy": 6,
+   "(1, 1)": "4",
+   "(1, -1)": "2",
+   "(1, 0)": "3",
+   "(0, 1)": "None"
+  },
+  "hyperbolic_torsion_QI": {
+   "gens": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "rels": [
+    "bCBc",
+    "acAdcDC",
+    "aBDCadbcAd"
+   ],
+   "h1": {
+    "a": [
+     -1,
+     0
+    ],
+    "b": [
+     0,
+     1
+    ],
+    "c": [
+     0,
+     0
+    ],
+    "d": [
+     1,
+     0
+    ]
+   },
+   "relator_signs": {
+    "bCBc": 1,
+    "acAdcDC": -1,
+    "aBDCadbcAd": 1
+   },
+   "lift_eps": {
+    "a": 1,
+    "b": 1,
+    "c": -1,
+    "d": 1
+   },
+   "holonomy_ZI": {
+    "a": "[[(1+1i), (-5-2i)], [(1+0i), (-3+1i)]]",
+    "b": "[[(-1+0i), (5+0i)], [(0+0i), (-1+0i)]]",
+    "c": "[[(1+0i), (0+2i)], [(0+0i), (1+0i)]]",
+    "d": "[[(1+0i), (0+0i)], [(1+0i), (1+0i)]]"
+   },
+   "bounds": {
+    "(1, 1)": "4",
+    "(1, -1)": "2",
+    "(1, 0)": "3",
+    "(0, 1)": "0"
+   },
+   "tau_(1,1)": {
+    "deg": 8,
+    "bound": "4",
+    "num": {
+     "-10": "(4+0i)",
+     "-9": "(0-8i)",
+     "-8": "(-8+16i)",
+     "-7": "(8-8i)",
+     "-6": "(-4-16i)",
+     "-5": "(-32+48i)",
+     "-4": "(-4-16i)",
+     "-3": "(8-8i)",
+     "-2": "(-8+16i)",
+     "-1": "(0-8i)",
+     "0": "(4+0i)"
+    },
+    "den": {
+     "-2": "(1+0i)",
+     "-1": "(2-2i)",
+     "0": "(1+0i)"
+    },
+    "col": "a"
+   }
+  },
+  "result": {
+   "O+ (braid orientation)": {
+    "minus_chi_min": 4,
+    "chi": -4,
+    "genus": 2,
+    "status": "exact (lower 4 = upper 4)",
+    "sewing_weight": "D^4"
+   },
+   "O- (K1 reversed)": {
+    "minus_chi_bounds": [
+     2,
+     4
+    ],
+    "genus_bounds": [
+     1,
+     2
+    ],
+    "status": "open: 2 <= -chi <= 4",
+    "sewing_weight": "D^2 or D^4"
+   },
+   "Thurston norm": {
+    "x(1,1)": 4,
+    "x(1,-1)": "2 or 4",
+    "x(1,0)": "3 (>=3 twisted; also K0 genus 2 => >=3)",
+    "x(0,1)": ">=1 (parity + non-split), <=?"
+   },
+   "preregistered_vs_actual": "O+ prereg 'most likely genus 1'; actual genus 2 (D^4, same as Z=T(2,6))."
+  },
+  "tool_notes": {
+   "LinkInfo": "unreachable from this session (proxy 403 / robots); no tabulated value read",
+   "HFK": "snappy knot_floer_homology is knots-only; used for component K0 only",
+   "regina/tnorm": "install not permitted in this session"
+  }
+ },
+ "allPassed": true
+}

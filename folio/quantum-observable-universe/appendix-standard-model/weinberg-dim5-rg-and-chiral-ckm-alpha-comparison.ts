@@ -12,6 +12,7 @@ export default remark({
     "thm:weinberg-rg-and-strange-meson-channel",
     "thm:nearest-neighbor-complex-cayley-su3",
     "thm:higgs-plancherel-and-spectral-quartic",
+    "prop:strange-ratio-from-kaon-pion-core",
   ],
   cites: [
     "babu-leung-pantaleone1993",
@@ -23,6 +24,10 @@ export default remark({
     "edge1978",
     "codata2022",
     "pdg2024",
+    "leutwyler1996-ratios",
+    "osipov2024-cubic",
+    "basak-milc2019-em",
+    "leutwyler2009-light-quark-masses",
   ],
   computation: {
     engine: "mpmath",
@@ -49,6 +54,12 @@ export default remark({
       date: "2026-12-09",
       body:
         "85-dps proton-pinned comparison remark for `thm:weinberg-dim5-rg-and-chiral-ckm-alpha`, backed by `QOU/StandardModel/WeinbergOperatorRgAndChiralQuarkRatio.lean` (Stage `T2`, `0` `sorry`) and `computations/standard_model/weinberg-dim5-rg-and-chiral-ckm-alpha.witness.json` (bean `qou-w7a3`). Zero fitted parameters (`selected = none` across all seesaw RG, chiral `m_u / m_d`, and CKM holonomy arms).",
+    },
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body:
+        "Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM3fq3e2bqkVVRCW1C9RsUtG (15:43Z 2026-12-18), verbatim \"Replace with derived m_s\": the ellipse arm's ratio S = 3[3]_{q_0}^2 = 27.789 (postulate, retired) is replaced by S = 2[3]_{q_0}[4]_{q_0} - 1 = 24.0173 from prop:strange-ratio-from-kaon-pion-core (LO GMOR + N40). Direct substitution in the producer (`s_nlo_qou`); witness regenerated. Changed values, ellipse arm: m_u/m_d 0.46103 (-0.23 sigma) -> 0.56818 (+1.68 sigma), m_s/m_d 20.2997 -> 18.8317, m_u(2 GeV) 1.8692 -> 2.3036 MeV, theta12_u 0.041563 -> 0.046141; CKM Georgi-Jarlskog + Kaplan-Manohar Bring arm: |V_ub| 0.003400 -> 0.003496, J_CP 2.339e-5 -> 2.414e-5, alpha 84.193 -> 83.556 deg. The other three eps_EM arms are unchanged. The new S is a leading-order meson-scheme ratio inserted into the NLO ellipse; that scheme mismatch is stated in the text.",
     },
   ],
 });

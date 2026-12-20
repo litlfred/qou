@@ -105,6 +105,7 @@ from math import comb
 from pathlib import Path
 
 import _path_bridge  # noqa: F401, E402 — Phase-6 bridge
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from mpmath import mpf  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
@@ -120,7 +121,7 @@ q0 = mpf(str(Q0))
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
 E0 = _qbeta_e0.order_zero_scaled(M_E, q0)   # 𝔈₀ ≈ 4.186 MeV (calibration-fixed)
 
-ZN = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 AME_B = {"D": AME_B_DEUTERON_MEV_VALIDATION, "T": AME_B_TRITIUM_MEV_VALIDATION,
          "3He": mpf("7.7180"), "4He": AME_B_HE4_MEV_VALIDATION}
 BOND_ZN = {"pp": (2, 0), "pn": (1, 1), "nn": (0, 2)}

@@ -25,8 +25,40 @@ GitHub Actions run of `build` was dispatched for that commit and succeeded.
 ```bash
 cd ~/space_cats/qou        # or the container's checkout
 bash scripts/setup-folio-assistant.sh   # once per container; installs the pinned platform
-git fetch origin main && git switch main && git pull --ff-only
+git fetch -q --no-tags origin '+refs/heads/main:refs/remotes/origin/main' && git switch main && git merge --ff-only origin/main
 bash scripts/publish-main-local.sh --deploy
+```
+
+### Shallow-safe `git worktree add` local publish pattern (swarm / disk-constrained hosts — STRICT, 2026-12-16)
+
+When publishing from a merge-steward worktree `$MR` whose parent repository is a **shallow** checkout, **NEVER use `git clone --shared`** to stage a temporary publish directory. `git clone --shared` omits `.git/shallow` in the new clone, causing `publish-main-local.sh`'s internal `git fetch origin main` to unshallow all `~1.65M` objects (`multi-GB` packfile) and fail with root-disk `ENOSPC`.
+
+Instead, attach an ephemeral `git worktree add` off `$MR` (which inherits `.git/shallow` and shares the object store at `0` duplicate packfile bytes) inside an `EXIT`-trapped subshell that cleans up `.gh-pages-worktree`, `/private/tmp/qou-pub`, `/private/tmp/qou-shared-cargo-target`, and `$TMPDIR/published-root-*` automatically:
+
+```bash
+(
+  set -euo pipefail
+  MR="/Users/litlfred/space_cats/qou-wt/merge-runner"   # active merge-steward checkout
+  PUB_ROOT="/private/tmp/qou-pub"
+  PUB_WT="$PUB_ROOT/qou"
+  trap '
+    rm -rf "$PUB_WT/.gh-pages-worktree" /private/tmp/qou-shared-cargo-target "${TMPDIR:-/tmp}"/published-root-* 2>/dev/null || true
+    git -C "$MR" worktree remove --force "$PUB_WT" 2>/dev/null || rm -rf "$PUB_WT"
+    rm -rf "$PUB_ROOT"
+    git -C "$MR" worktree prune 2>/dev/null || true
+  ' EXIT
+  rm -rf "$PUB_ROOT" && mkdir -p "$PUB_ROOT"
+  nice -n 15 git -C "$MR" fetch -q --no-tags origin '+refs/heads/main:refs/remotes/origin/main'
+  git -C "$MR" worktree add -B main "$PUB_WT" origin/main
+  cd "$PUB_WT"
+  # Copy-on-write APFS clone (or symlink) pinned platform mounts if needed:
+  for layer in cat-harness cat-harness-tools folio-assistant-core folio-assistant-sci; do
+    [ -e "$MR/$layer" ] && [ ! -e "$PUB_WT/$layer" ] && /bin/cp -cR "$MR/$layer" "$PUB_WT/$layer"
+  done
+  [ -e "$MR/node_modules" ] && [ ! -e "$PUB_WT/node_modules" ] && ln -s "$MR/node_modules" "$PUB_WT/node_modules"
+  LEAN_NUM_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 15 \
+    bash scripts/publish-main-local.sh --deploy
+)
 ```
 
 `publish-main-local.sh` runs the same steps, in the same order, as the

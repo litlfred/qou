@@ -1,4 +1,4 @@
-**Proposition.** *Let $K$ be a field and $C_2 \xrightarrow{d_2} C_1 \xrightarrow{d_1} C_0$ finite-dimensional $K$-vector spaces with $d_1 d_2 = 0$. Let $(f_0, f_1, f_2)$ be a chain map, $d_1 f_1 = f_0 d_1$ and $d_2 f_2 = f_1 d_2$. With $H_0 = C_0/\operatorname{im} d_1$, $H_1 = \ker d_1/\operatorname{im} d_2$ and $H_2 = \ker d_2$,*
+*Let $K$ be a field and $C_2 \xrightarrow{d_2} C_1 \xrightarrow{d_1} C_0$ finite-dimensional $K$-vector spaces with $d_1 d_2 = 0$. Let $(f_0, f_1, f_2)$ be a chain map, $d_1 f_1 = f_0 d_1$ and $d_2 f_2 = f_1 d_2$. With $H_0 = C_0/\operatorname{im} d_1$, $H_1 = \ker d_1/\operatorname{im} d_2$ and $H_2 = \ker d_2$,*
 
 $$
 \operatorname{tr} f_0 - \operatorname{tr} f_1 + \operatorname{tr} f_2 = \operatorname{tr}(f \mid H_0) - \operatorname{tr}(f \mid H_1) + \operatorname{tr}(f \mid H_2).

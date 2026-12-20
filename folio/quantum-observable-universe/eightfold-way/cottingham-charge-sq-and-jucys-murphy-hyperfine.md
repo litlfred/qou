@@ -1,0 +1,34 @@
+Let $R$ be a commutative ring with invertible :refterm[aether parameter]{#aether-parameter} $q \in R^\times$ ([aether parameter](#def:aether-parameter)) and Hecke skein step $h := q - q^{-1} \in R$:
+
+1. *Three-quark cleared-$9$ charge-square polarization and unconditional negative Cottingham shift.* For cleared quark charges $(q_1, q_2, q_3) \in R^3$ with $3 Q_u := 2$ and $3 Q_d := -1$, define the cleared-$9$ one-body self-energy sum $S_1(q_1, q_2, q_3) := q_1^2 + q_2^2 + q_3^2$ and two-body pairwise Coulomb sum $S_2(q_1, q_2, q_3) := q_1 q_2 + q_1 q_3 + q_2 q_3$. Over $R$, $(q_1 + q_2 + q_3)^2 = S_1 + 2 S_2$, evaluating on the :refterm[proton]{#categorical-proton} (`uud` $= (2, 2, -1)$) and :refterm[neutron]{#categorical-neutron} (`udd` $= (2, -1, -1)$) of [the baryon-octet weight diagram](#prop:baryon-octet-decomposition) to
+
+$$
+  \bigl(S_1(\mathfrak{p}),\,S_2(\mathfrak{p}),\,(3 Q_{\mathfrak{p}})^2\bigr) \;=\; (9,\,0,\,9),
+  \qquad
+  \bigl(S_1(\mathfrak{n}),\,S_2(\mathfrak{n}),\,(3 Q_{\mathfrak{n}})^2\bigr) \;=\; (6,\,-3,\,0),
+$$
+
+with equal cleared-$9$ differences $S_1(\mathfrak{n}) - S_1(\mathfrak{p}) = -3$ and $S_2(\mathfrak{n}) - S_2(\mathfrak{p}) = -3$ (both $-\tfrac{1}{3}$ after dividing by $9$) \cite{cottingham1963}. Over any strict linearly ordered commutative ring $R$, for all kernels $k_1, k_2 \ge 0$ with $k_1 + k_2 > 0$, the cleared-$9$ electromagnetic shift satisfies $9\,\Delta E_{\mathrm{EM}}(\mathfrak{n} - \mathfrak{p}) = -3(k_1 + k_2) < 0$.
+
+2. *Chiral strong-isospin sign opposition on locally varying $q(x) > 1$ patches and Kaplan--Manohar ratio bridge.* When $R$ is strict linearly ordered with $q > 1$, the chiral crossing gap $q - q^{-1} > 0$ drives $(m_d - m_u)_{\mathrm{strong}} > 0$ opposite in sign to $\Delta E_{\mathrm{EM}}(\mathfrak{n} - \mathfrak{p}) < 0$: whenever $\Delta m_{\mathfrak{n}\mathfrak{p}} = \Delta_{\mathrm{strong}} + \Delta E_{\mathrm{EM}} > 0$ with $\Delta E_{\mathrm{EM}} < 0$, one has $\Delta_{\mathrm{strong}} = \Delta m_{\mathfrak{n}\mathfrak{p}} - \Delta E_{\mathrm{EM}} > \Delta m_{\mathfrak{n}\mathfrak{p}} > 0$. Moreover, whenever cleared chiral mass ratios satisfy $4 Q_{\mathrm{KM}}^2(m_d - m_u) = (S^2 - 1)(m_u + m_d)$ \cite{kaplan-manohar1986}, regrouping in $R$ yields
+
+$$
+  \bigl(4 Q_{\mathrm{KM}}^2 + S^2 - 1\bigr)\,m_u
+  \;=\;
+  \bigl(4 Q_{\mathrm{KM}}^2 - S^2 + 1\bigr)\,m_d.
+$$
+
+3. *Universal braid Jucys--Murphy commutativity, centrality in $H_3(R, q)$, and Young-content eigenvalues.* In every monoid $M$ whose elements $T_1, T_2$ satisfy the Artin braid relation $T_1 T_2 T_1 = T_2 T_1 T_2$, the multiplicative Jucys--Murphy elements $J_2 := T_1^2$ and $J_3 := T_2 T_1^2 T_2$ commute ($J_2 J_3 = J_3 J_2$) \cite{jucys1974, murphy1992}. On the six-element Coxeter basis $\{1, T_1, T_2, T_1 T_2, T_2 T_1, T_1 T_2 T_1\}$ of $H_3(R, q)$ with $T_i^2 = h T_i + 1$ ([annular-nonet Jucys--Murphy twist](#prop:nonet-annular-singlet-and-borromean-discharge)) \cite{kazhdan-lusztig1979}, $J_2 = 1 + h T_1$ and $J_3 = 1 + h T_2 + h T_1 T_2 T_1$ have central sum $J_2 + J_3 \in Z(H_3(R, q))$ and central product $J_2 J_3 \in Z(H_3(R, q))$, and act across the three irreducible sectors by denominator-free Young-content powers:
+   - on the symmetric sector $(3)$: $(J_2, J_3, J_2 + J_3, J_2 J_3) \mapsto (q^2,\,q^4,\,q^2 + q^4,\,q^6)$;
+   - on the alternating sector $(1, 1, 1)$: $(J_2, J_3, J_2 + J_3, J_2 J_3) \mapsto (q^{-2},\,q^{-4},\,q^{-2} + q^{-4},\,q^{-6})$;
+   - on the two-dimensional hook sector $(2, 1)$: $J_2 + J_3 \mapsto (q^2 + q^{-2})\,I_2$ and $J_2 J_3 \mapsto I_2$, with division-free simultaneous eigenvectors $v_+ = (q + q^{-1}, 1)$ of $(J_2, J_3)$-eigenvalues $(q^2, q^{-2})$ and $v_- = (0, 1)$ of eigenvalues $(q^{-2}, q^2)$.
+
+4. *Strict hyperfine gap ordering and cleared cross-ratio cancellation.* Over strict linearly ordered $R$ with $q > 1$, the two-strand vector-minus-pseudoscalar Jucys--Murphy spin gap and three-strand central sums satisfy \cite{de-rujula-georgi-glashow1975}
+
+$$
+  q^2 - q^{-2} \;=\; (q - q^{-1})(q + q^{-1}) \;>\; 0,
+  \qquad
+  q^{-2} + q^{-4} \;<\; q^2 + q^{-2} \;<\; q^2 + q^4,
+$$
+
+and for any two heavy-meson spin doublets obeying the cleared contact law $m_{Q_r}\,m_{\bar{q}_r}\,\Delta M_r = \kappa\,w_r\,(q^2 - q^{-2})$ ($r = 1, 2$), the universal gap $(q^2 - q^{-2})$ and coupling $\kappa$ cancel in the cross-product $m_{Q_1} m_{\bar{q}_1} w_2\,\Delta M_1 = m_{Q_2} m_{\bar{q}_2} w_1\,\Delta M_2$.

@@ -329,6 +329,18 @@
       }
     },
     {
+      "id": "search-index",
+      "path": "search-index/",
+      "storage": {
+        "branch": "cat/qou/search-index",
+        "keyedBy": "route"
+      },
+      "graphTypologies": [
+        "basic-cdn-site"
+      ],
+      "description": "The site's search indexes, kept off gh-pages (owner, 2026-12-15: \"search-data should be [off the site] ... have site pull from repo branch (via raw GitHub?)\", then \"use existing infra\"). A root publish runs cat-harness-tools' search-offload after the split: the whole index, every scope and every prebuilt index move here, are written wholesale to cat/qou/search-index by publishRoute, and the site's manifest (assets/js/search/manifest.json, which stays on gh-pages) names them by `base`, the raw GitHub URL of this directory at the pushed commit. Nothing is committed to main but a .gitkeep, which keeps the declared directory present so it resolves; the rest is gitignored. Only English is indexed."
+    },
+    {
       "id": "lean",
       "path": "folio/quantum-observable-universe/lean/",
       "graphTypologies": [
@@ -610,6 +622,16 @@
         ],
         "title": "Glossary coverage and Lean links",
         "because": "A reader can check what a mathematical term means only if the paper's glossary defines it and links a Lean declaration (qou, Mathlib or the litlfred/mathlib4 fork). Advisory: a gap is a warning. Drawn on the kg axis: the platform axis set (cat-harness-tools schemas/sdlc/qa-axis.ts) has no glossary axis, and glossary coverage is graph coverage."
+      },
+      {
+        "id": "site-render-qa",
+        "axis": "site-build",
+        "run": "bash \"${INSTANCE:-.}/scripts/qa-writer.sh\" site",
+        "writes": [
+          "site-qa/**"
+        ],
+        "title": "Published site: pages that do not load, missing block pages, leaked markers, raw values, dead links, missing translations",
+        "because": "Bean qou-uirq (owner card 2026-12-11, \"The qou site (all of it)\"): one warn-only pass over the built site after each merge, with a ratchet (docs/qa/site-render-baseline.json) so the counts only go down."
       }
     ],
     "axes": [
@@ -618,7 +640,8 @@
       "compute",
       "domain",
       "kg",
-      "block-qa"
+      "block-qa",
+      "site-build"
     ]
   },
   "_qa_comment": "The integrated QA page (cat-harness-tools scripts/qa-page.ts, schemas/sdlc/qa-axis.ts) draws one section per axis from what the writers above publish to the qa-reports branch. Each `run` is executed from the index checkout by layer-qa-publish.yml (INSTANCE=qou, QA_HOME=qou/test/results) and from qou's root by scripts/qa-publish-local.sh; scripts/qa-writer.sh resolves both. Owner decision 2026-11-24 (\"4y\").",

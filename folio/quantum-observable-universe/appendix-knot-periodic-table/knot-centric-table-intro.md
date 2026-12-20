@@ -1,17 +1,5 @@
-The conventional periodic table indexes each element by its atomic
-number $Z$ and :refterm[electron]{#electron-knot} configuration, an ordering imposed from
-outside the object it catalogues.  In the present framework an
-element *is* a knot: a nuclear Borromean shell structure dressed by
-electrons, the level words $e_n = \sigma_0\sigma_1\sigma_0\sigma_2\cdots\sigma_n$ of its occupied shells.  Its most natural label is
-therefore intrinsic — the braid whose closure realizes that knot —
-and organizing the table knot-centrically replaces the external
-atomic-number bookkeeping with the element's own topological data.
+The [nuclide registry](#sec:knot-periodic-table) lists elements by atomic number $Z$, an ordering imposed from outside the objects it catalogues. Each element is a knot, a nuclear Borromean shell structure dressed by the electron level words $e_n = \sigma_0\sigma_1\sigma_0\sigma_2\cdots\sigma_n$ of its occupied shells, so it can instead be indexed by its own topological data. This section builds that [knot-centric periodic table](#rem:knot-centric-table).
 
-Reading the table from its simplest cell makes the scheme concrete.
-Hydrogen occupies the first cell of the first row (the $N = 0$
-harmonic-oscillator shell), where the nuclear side carries a single
-Borromean unit; heavier elements are built by adding shells to this
-seed.  Each element is then indexed by its braid representative
-together with its Hecke level, and the grid arranges these indices so
-that rows track the nuclear harmonic-oscillator level $N$ and columns
-track the :refterm[proton]{#categorical-proton} sub-shell filling order.
+The grid has two axes, each fixed by a table. Rows follow the nuclear harmonic-oscillator level $N$, split at the [magic proton closures](#tbl:knot-centric-table-table1-data); columns follow the [Mayer--Jensen proton sub-shell order](#tbl:knot-centric-table-table2-data). Hydrogen, a single Borromean unit in the $N = 0$ shell, seeds the first cell, and heavier elements add shells to it. The [nucleon-pair crossing weights](#tbl:knot-centric-table-table3-data) give the $2 \times 2$ transfer matrices whose product is the nuclear skein polynomial of each cell, and beta decay shifts every crossing by one universal matrix. The [interactive table](#sim:knot-periodic-table) displays the grid, with beta decay between cells.
+
+The row structure rests on the [shell-transition conjecture](#conj:shell-transition-knot), so the reading of the magic numbers as consequences of the Borromean crossing count is conditional on that conjecture.

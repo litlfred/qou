@@ -1,8 +1,8 @@
 {
   "engine": "python+pyhecke-native+numpy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T17:38:55.419213+00:00",
-  "commitSha": "df6f0827ba8a107168a634aa3994fe64751cb94d",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T12:09:09.444385+00:00",
+  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
   "assertions": [
     {
       "name": "all_77_y_lambda_computed",
@@ -15,7 +15,7 @@
     },
     {
       "name": "markov_normalization_holds",
-      "computed": "1.0000000000000002",
+      "computed": "0.9999999999999996",
       "expected": "1.0",
       "passed": true,
       "tolerance": "1e-6",
@@ -27,8 +27,8 @@
   "durationMs": 22,
   "computation": "alpha-k-jones-markov-h12",
   "scriptFile": "alpha_k_jones_markov_h12.py",
-  "scriptHash": "629b948b9bab",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "7f717bc55803",
+  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -36,14 +36,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "0aaae20308e9cca7"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -56,20 +57,21 @@
     "q_0_f64": "1.1099785827513808",
     "z_mark_f64": "0.6126880371464652",
     "n_partitions": 77,
-    "chi_matrix_condition_number": "7984.908312037897",
-    "sum_y_dim_check": "1.0000000000000002",
-    "elapsed_seconds": "330.13",
-    "tr_M_he4_via_y_lambda": "0.9942610476982464",
+    "chi_matrix_condition_number": "7984.908312037907",
+    "sum_y_dim_check": "0.9999999999999996",
+    "elapsed_seconds": "178.79",
+    "tr_M_he4_via_y_lambda": "0.9942610476982461",
     "tr_M_he4_multiplicative": "0.9942610476982431"
   },
   "data": {
+    "weight_family": "markov_y_lambda_convention_D",
     "y_lambda_table": [
       {
         "partition": [
           12
         ],
         "dim_S_lambda": 1,
-        "y_lambda": "0.003965758016123073"
+        "y_lambda": "0.003965758016123093"
       },
       {
         "partition": [
@@ -77,7 +79,7 @@
           1
         ],
         "dim_S_lambda": 11,
-        "y_lambda": "0.003100348549414107"
+        "y_lambda": "0.0031003485494141307"
       },
       {
         "partition": [
@@ -85,7 +87,7 @@
           2
         ],
         "dim_S_lambda": 54,
-        "y_lambda": "0.0023704435629293787"
+        "y_lambda": "0.0023704435629293796"
       },
       {
         "partition": [
@@ -102,7 +104,7 @@
           3
         ],
         "dim_S_lambda": 154,
-        "y_lambda": "0.0017441416771205775"
+        "y_lambda": "0.001744141677120581"
       },
       {
         "partition": [
@@ -129,7 +131,7 @@
           4
         ],
         "dim_S_lambda": 275,
-        "y_lambda": "0.0011940696111622734"
+        "y_lambda": "0.001194069611162275"
       },
       {
         "partition": [
@@ -176,7 +178,7 @@
           5
         ],
         "dim_S_lambda": 297,
-        "y_lambda": "0.000696185800631777"
+        "y_lambda": "0.0006961858006317781"
       },
       {
         "partition": [
@@ -245,7 +247,7 @@
           6
         ],
         "dim_S_lambda": 132,
-        "y_lambda": "0.00022872963188107334"
+        "y_lambda": "0.00022872963188107277"
       },
       {
         "partition": [
@@ -928,23 +930,23 @@
     ],
     "dead_block_solve_residue": {
       "n_dead_blocks": 70,
-      "max_abs_residue": "9.163718683397107e-18",
+      "max_abs_residue": "1.518067502857667e-17",
       "note": "ell(lambda) >= 3 blocks are exactly 0 under convention D (Schur-Weyl, two-dimensional fibre). The table above reports that exact 0; this is the numerical residue the 77x77 solve left in those entries, kept as a conditioning diagnostic."
     },
     "candidate_B_4He_MeV": {
       "B_prod (2·m_e·A·8G, ν=2)": "29.95567723908384",
-      "m_e·A·8G·tr_M(β_⁴He)_H12": "14.891881518121007",
-      "2·m_e·A·8G·tr_M(β_⁴He)_H12": "29.783763036242014"
+      "m_e·A·8G·tr_M(β_⁴He)_H12": "14.891881518121002",
+      "2·m_e·A·8G·tr_M(β_⁴He)_H12": "29.783763036242004"
     },
-    "B_4He_AME_MeV": "28.2956912",
+    "B_4He_AME_MeV": "mpf('28.2956624')",
     "upstream_witness_hashes": [
       {
         "path": "q-pinning-50-digit.witness.json",
-        "sha256": "29f2a0298501e8630c4a484a24f3f6b5f18ca989577bbb5b1550efe9de476d4f",
-        "size_bytes": 6237,
-        "commitSha": "1e5a6cfd5b1d56efec2eb2710db535639d3d400d",
-        "scriptCommitSha": "101c11ff754d647b4242dacb9c7a12cc92624ae2",
-        "computedAt": "2026-08-21T15:53:19.212262+00:00"
+        "sha256": "2614db24633cfa8e1ffddb85b06245a7618947f3a79c5237a6cc02dba823d247",
+        "size_bytes": 6301,
+        "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
+        "scriptCommitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
+        "computedAt": "2026-11-24T09:08:52.109433+00:00"
       }
     ]
   },

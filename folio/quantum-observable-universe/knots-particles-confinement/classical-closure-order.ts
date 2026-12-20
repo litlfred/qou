@@ -1,0 +1,17 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:classical-closure-order",
+  title: "At the classical point a word's Markov value returns to the identity's exactly at multiples of its order",
+  lean: { ref: "qou:QOU.ClassicalClosureOrder.markov_pow_eq_one_iff" },
+  uses: ["prop:twist-block-constraints", "def:confined-particle"],
+  cites: ["jones1987"],
+  tags: ["confinement", "ilp", "markov-trace", "symmetric-group", "classical-limit", "twist-cost"],
+  authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-14",
+      body: "Drum follow-up (owner, 2026-12-14: \"A B\", card option \"Twist cost as a proposition\"). Lean `QOU.ClassicalClosureOrder` (Mathlib cycle types): `cost_eq_zero_iff`, `cost_pow_eq_zero_iff`, `markov_pow_eq_one_iff`. The value t(pi) = z^cost(pi) of the Ocneanu trace at q = 1 is cited (jones1987), and the selection of m = 2 near q = 1 stays an observation of the exploratory twist-exponent probe.",
+    },
+  ],
+});

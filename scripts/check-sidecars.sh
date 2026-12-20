@@ -19,6 +19,16 @@
 # when a touched paper has a stale/missing <block>.jsonld or cannot be checked
 # (owner, 2026-11-25). Look for ⚠ lines — they need agent action.
 
+# Story C4 (#14507): a block's QA record may be the in-tree sidecar, the derived
+# report qa-sweep writes, or (judgements only) the attestation store. Print the
+# first that exists, else the sidecar path so the "no sidecar" branch still fires.
+qa_record() {
+  for c in "$1.qa.json" "test/results/block-qa/$1.qa.json" "test/attestations/block-qa/$1.attestations.json"; do
+    [ -f "$c" ] && { echo "$c"; return; }
+  done
+  echo "$1.qa.json"
+}
+
 set -uo pipefail
 ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "not a git repo"; exit 0; }
 cd "$ROOT"
@@ -116,7 +126,7 @@ for f in "${files[@]}"; do
       base="${f%.lean}"
       if [ -f "$base.md" ] || [ -f "$base.ts" ]; then
         # Content-block Lean — has (or should have) a .qa.json sidecar.
-        qa="$base.qa.json"
+        qa="$(qa_record "$base")"
         echo "▸ $f  [content-block Lean]"
         if [ -f "$qa" ]; then
           crits=$(grep -oE '"(q-usage-[a-z0-9-]+|wall-side-correct|[a-z-]+-statement-integrity|da-[a-z0-9-]+|one-voice-[a-z0-9-]+)"' "$qa" 2>/dev/null | tr -d '"' | sort -u | paste -sd', ' -)
@@ -316,7 +326,7 @@ for f in "${files[@]}"; do
       ;;
     folio/*.md|folio/*.ts)
       base="${f%.*}"
-      qa="$base.qa.json"
+      qa="$(qa_record "$base")"
       # A chapter/paper MANIFEST is `<dir>/<dir>.ts` with no `.md` sibling — it
       # lists blocks, it is not one. 47 of them exist, and without this the arm
       # below reports "(no sidecar yet)" and prints a qa-sweep line that cannot

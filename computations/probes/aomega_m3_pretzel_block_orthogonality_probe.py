@@ -207,7 +207,7 @@ def main():
                "GZ quadratic relation and the level-2 analogue of GGM (Wortho). The integer Stokes matrix "
                "S+(x;0) is not extracted here.")
     out = {
-        "producer": os.path.basename(__file__),
+        "scriptFile": os.path.basename(__file__),
         "beans": ["qou-x3iv", "qou-m3ad", "qou-gz37"],
         "passed": len(assertions) - nfail, "total": len(assertions),
         "verdict": verdict,

@@ -31,6 +31,33 @@ Output: `q-beta-operator-valued-N3.witness.json`.
 """
 from __future__ import annotations
 
+
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from codata_constants import M_P_MEV_VALIDATION, M_N_MEV_VALIDATION  # noqa: E402 (codata sweep)
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
@@ -47,7 +74,7 @@ sys.path.insert(0, str(HERE))
 from _precision import set_compute_dps, fmt  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 
 def _q_0_50dps() -> mp.mpf:
@@ -115,7 +142,10 @@ def _q_0_50dps() -> mp.mpf:
 def main() -> int:
     q = _q_0_50dps()
     m_e = mp.mpf(str(M_E_MEV))
-    Q_AME = mp.mpf(M_N_MEV_VALIDATION) - mp.mpf(M_P_MEV_VALIDATION) - m_e
+    # Q_beta from the CODATA-2022 validation table (m_n - m_p - m_e), NOT
+    # from AME: one dataset per quantity (bean qou-cgbd). The witness key
+    # "Q_AME" is kept as an alias because four consumers read it.
+    Q_BETA_CODATA = mp.mpf(M_N_MEV_VALIDATION) - mp.mpf(M_P_MEV_VALIDATION) - m_e
     Q_A = m_e * mp.fabs(q ** 2 - 2 * q - 1) * (q + 1) / (2 * q ** 3)
     h = q - 1 / q
     z = q**3 / (q**2 + 1)
@@ -133,8 +163,8 @@ def main() -> int:
     cos_N1 = mp.cos(alpha_N1)
     Q_N1 = Q_A * cos_N1
     Q_N2 = Q_N1 * (1 - b ** 2 * hbar_q4)
-    eps_N1 = (Q_N1 / Q_AME - 1) * mp.mpf("1e6")
-    eps_N2 = (Q_N2 / Q_AME - 1) * mp.mpf("1e6")
+    eps_N1 = (Q_N1 / Q_BETA_CODATA - 1) * mp.mpf("1e6")
+    eps_N2 = (Q_N2 / Q_BETA_CODATA - 1) * mp.mpf("1e6")
 
     print("=" * 96)
     print("  Q_β N=3 brane-tower truncation — Kashiwara b³ prediction")
@@ -155,11 +185,11 @@ def main() -> int:
 
     # Solve for empirical c_3 in the ansatz:
     #   Q_β^CODATA = Q_A · cos(α_N1) · (1 - b²·ℏ_q^4) · (1 + c_3·b³·ℏ_q^6)
-    Q_emp_factor = Q_AME / Q_N2  # residual factor we need
+    Q_emp_factor = Q_BETA_CODATA / Q_N2  # residual factor we need
     # Q_emp_factor = 1 + c_3 · b³ · ℏ_q^6   ⇒  c_3 = (Q_emp_factor - 1) / (b³ · ℏ_q^6)
     c3_emp_additive = (Q_emp_factor - 1) / (b ** 3 * hbar_q6)
     print(f"  Empirical c_3 (additive ansatz):")
-    print(f"    target factor = Q_AME / Q_N2 = {mp.nstr(Q_emp_factor, 14)}")
+    print(f"    target factor = Q_BETA_CODATA / Q_N2 = {mp.nstr(Q_emp_factor, 14)}")
     print(f"    (factor - 1) / (b³·ℏ_q^6) = {mp.nstr(c3_emp_additive, 14)}")
     print()
 
@@ -213,7 +243,7 @@ def main() -> int:
     best_name, best_eps = "Q_N2 (no N=3 correction)", eps_N2
     eps_N2_abs = mp.fabs(eps_N2)
     for name, val in candidates.items():
-        eps = (val / Q_AME - 1) * mp.mpf("1e6")
+        eps = (val / Q_BETA_CODATA - 1) * mp.mpf("1e6")
         if mp.fabs(eps) < mp.fabs(best_eps):
             best_name, best_eps = name, eps
         eps_abs = mp.fabs(eps)
@@ -233,8 +263,8 @@ def main() -> int:
         print(f"    {name:<70} {float(eps):>+12.4f}  {verdict}")
         results.append({
             "name": name,
-            "Q_pred_MeV": str(val),
-            "eps_ppm": float(eps),
+            "Q_pred_MeV": fmt(val),
+            "eps_ppm": fmt(eps),
         })
     print()
     print(f"  BEST candidate: {best_name}")
@@ -275,13 +305,16 @@ def main() -> int:
                 "Q_A": str(Q_A),
                 "Q_N1": str(Q_N1),
                 "Q_N2": str(Q_N2),
-                "Q_AME": str(Q_AME),
-                "eps_N1_ppm": float(eps_N1),
-                "eps_N2_ppm": float(eps_N2),
-                "c_3_empirical_additive": str(c3_emp_additive),
+                "Q_beta_CODATA2022_MeV": str(Q_BETA_CODATA),
+                "Q_AME": str(Q_BETA_CODATA),
+                "Q_AME_key_note": ("legacy key name kept for its four readers; "
+                                   "the value is the CODATA-2022 Q_beta, not AME"),
+                "eps_N1_ppm": fmt(eps_N1),
+                "eps_N2_ppm": fmt(eps_N2),
+                "c_3_empirical_additive": fmt(c3_emp_additive),
                 "candidates": results,
                 "best_candidate_name": best_name,
-                "best_eps_ppm": float(best_eps),
+                "best_eps_ppm": fmt(best_eps),
                 "under_N3_ceiling": bool(mp.fabs(best_eps) < mp.mpf("0.0094")),
                 "under_N2_ceiling": bool(mp.fabs(best_eps) < mp.mpf("0.96")),
                 "tightening_vs_N2": (
@@ -293,7 +326,7 @@ def main() -> int:
         script_path=__file__,
         engine="mpmath",
     )
-    out_path = builder.save()
+    out_path = _save_silent_witness(builder)
     print(f"\n  Witness: {Path(out_path).name}")
     return 0
 

@@ -1,4 +1,4 @@
-*Let $q > 1$, $h = q - q^{-1}$, $[n]_q$ the symmetric $q$-integer, and $F(x) = h\sum_{m \ge 0}\ln(1 + x\,q^{-(2m+1)}) = -\mathrm{Li}_2^q(-x)$ ([the $q$-base proposition](#prop:mtower-q-base)).*
+*Let $q > 1$, $h = q - q^{-1}$, $[n]_q$ the symmetric $q$-integer, and $F(x) = h\sum_{m \ge 0}\ln(1 + x\,q^{-(2m+1)})$ for $x \ge 0$. For $0 \le x < q$ this is $F(x) = -\mathrm{Li}_2^q(-x)$, the product form of the $q$-dilogarithm on the disc $|x| < q$ ([the product-form remark](#rem:mtower-q-base-product-form)); the items below use only the product $F$.*
 
 1. *(Symmetric Jackson integral.) For $x \ge 0$, $F(x) = h\sum_{m\ge 0}\ln(1 + x\,q^{-(2m+1)})$ solves the symmetric $q$-difference equation*
 $$

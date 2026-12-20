@@ -1,4 +1,4 @@
-A nuclear shell at nucleon count $n \in \mathfrak{M} = \{2, 8, 20,
+A nuclear shell at block count $n \in \mathfrak{M} = \{2, 8, 20,
 28, 50, 82, 126\}$ is **saturated** in the QOU framework: the
 algebraic structure of the shell admits no further crossing-energy
 absorption. The proposition names the categorical content of
@@ -7,7 +7,7 @@ seminormal forms at $k = 3, \dots, 10$, blocked at $k \geq 12$ by
 combinatorial growth) with a homological / algebraic-geometry
 statement about a global section.
 
-## Notation
+**Notation**
 
 Let $\mathbf{C}$ be the rigid :refterm[braided monoidal category]{#braided-monoidal-category} of the QOU
 aether (Frobenius–Hopf object $A$, fibre functor $\tau$). For

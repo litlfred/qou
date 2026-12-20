@@ -8,7 +8,7 @@ export default remark({
     "rem:borromean-baryon-interpretation",
     "conj:chirality-residue-mass-term",
     "cor:gauge-coupling-uniqueness",
-    "conj:cp-violation-spectral-form",
+    "prop:cp-character-ratio-writhe",
     "prop:force-carrier-bring-uniqueness",
   ],
   authorNotes: [
