@@ -1306,6 +1306,7 @@ import QOU.Core.QIntegerConventionBridge
 import QOU.Core.QIntegralTransforms
 import QOU.Core.QLiouville
 import QOU.Core.QPochhammerHornSplit
+import QOU.Core.QPochhammerQDifference
 import QOU.Core.QPochhammerThetaTerm
 import QOU.Core.QReebEigenphaseCompact
 import QOU.Core.QStep
@@ -3278,6 +3279,7 @@ import QOU.Transcendental.Core.PolylogLocatedCut
 import QOU.Transcendental.Core.PolylogLocatedCut.PolylogImConvergesToOfNormLe
 import QOU.Transcendental.Core.QBetaEnergyDictionaryReal
 import QOU.Transcendental.Core.QExpEntire
+import QOU.Transcendental.Core.QPochhammerQDifferenceReal
 import QOU.Transcendental.Core.ReebHamiltonianChartBridgeReal
 import QOU.Transcendental.Core.observation_energyReal
 import QOU.Transcendental.Core.u1EquivariantReduction
