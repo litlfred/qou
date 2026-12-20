@@ -14,7 +14,7 @@ the two-row isotypic part of the Hecke induction product. By Tits deformation th
 
 Two independent routes, which must agree:
 
-- R1. Full Littlewood–Richardson in n = 3k variables (sympy Schur bialternants, exact integers), k = 2; then keep the parts with at most two rows. For k = 4 only R2 is run (12 variables is not needed: the two-variable map is a ring homomorphism).
+- R1. Full Littlewood–Richardson at k = 2 (planned: sympy Schur bialternants in 6 variables; see the amendment below), then keep the parts with at most two rows. For k = 4 only R2 is run (the two-variable map is a ring homomorphism).
 - R2. Two variables: s_{a,b}(x1, x2) = (x1 x2)^b h_{a-b}(x1, x2); multiply and decompose by leading monomial (exact integers), k = 2 and 4.
 
 ## Controls (a failure stops the run)
@@ -27,3 +27,7 @@ Two independent routes, which must agree:
 - P1 (two nucleons, TL_6). s_{21}² = s_{42} + s_{411} + s_{33} + 2 s_{321} + s_{3111} + s_{222} + s_{2211}. Two-row part: **[4,2] + [3,3], each with multiplicity one.** The paste's claim holds exactly.
 - P2 (four nucleons, TL_12). In two variables s_{21} = x1x2·s_1, so s_{21}^4 = (x1x2)^4 (s_4 + 3 s_{31} + 2 s_{22}) = **s_{8,4} + 3 s_{7,5} + 2 s_{6,6}.** The paste's "4N -> [6,6]" holds as a component, **with multiplicity two, and it is not the only component**; [6,6] is the unique component with spin zero (equal rows), occurring twice, matching the two spin-zero channels of (spin ½)^⊗4.
 - P3. At a root of unity the TL algebra is not semisimple and these multiplicities become composition-factor counts; this probe does not compute that case and claims nothing about it.
+
+## Amendment (2026-12-20, before any result was read)
+
+The 6-variable bialternant route for R1 did not finish in two minutes (sympy determinants) and was stopped with no output. R1 is computed instead as an S_6 character inner product (Frobenius reciprocity with Murnaghan–Nakayama characters, exact integers), which is still independent of R2. Controls and predictions are unchanged.
