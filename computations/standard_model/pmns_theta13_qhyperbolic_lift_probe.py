@@ -18,6 +18,8 @@ import mpmath as mp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pmns_theta13_hecke_deformation_probe import sigma, reduced_word, order3  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 DPS = 50
 set_compute_dps(DPS)
@@ -75,9 +77,9 @@ def run():
     out["P5_pair_same"] = len(set(p5.values())) == 1
     out["P5_pair"] = p5
     with open(_HERE / "pmns-theta13-qhyperbolic-lift.witness.json", "w") as f:
-        json.dump(out, f, indent=1, sort_keys=True)
+        json.dump(q0_stamped(out, "proton"), f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
         f.write("\n")
-    print(json.dumps(checks))
+    print(json.dumps(checks, default=_mpf_strict_json_default))
     for name, s in out["settings"].items():
         print(name, s["distinct_reactor_q0"])
         for r in s["rows"]:

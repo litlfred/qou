@@ -5,6 +5,7 @@ import QOU.Transcendental.Bridges.Periods.ClausenPiThird
 import QOU.Transcendental.Realisation.CutOrderRealisation
 import QOU.Transcendental.Realisation.PolynomialCutRealisation
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze.TendstoLogKashaevVol
 
 /-!
 # QOU.Transcendental.Bridges.Periods.VolumeConjectureFourOne — the 4₁ volume conjecture holds on cuts

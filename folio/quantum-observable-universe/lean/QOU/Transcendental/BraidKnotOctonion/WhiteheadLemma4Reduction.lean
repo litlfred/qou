@@ -40,7 +40,7 @@ positive-sum shape estimate**; no oscillatory analysis remains.
 -- Ref: [vanderveen2008] library/arxiv-math-0611181v2/0611181v2.pdf, Lemma 4 (Steps 3–6)
 -/
 
-import QOU.Transcendental.BraidKnotOctonion.WhiteheadPhaseAlgebra
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadPhaseAlgebra.WhiteheadLinkPhaseArgAtHalfEven
 import QOU.Transcendental.MathlibExt.ComplexGaussianSumNonCancellation
 import Mathlib.Analysis.Real.Pi.Bounds
 
