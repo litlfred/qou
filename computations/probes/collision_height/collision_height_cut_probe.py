@@ -237,6 +237,8 @@ def main():
     wb.add_parameter("arb_prec_bits", 600)
     wb.add_parameter("blend_eps", cert["blend_eps"])
     wb.add_data("checks", checks)
+    for name, ok_ in checks.items():          # the checks are the claim (qou-vfy1)
+        wb.add_assertion(name, "true" if ok_ else "false", "true")
     wb.add_data("g_L", str(gL))
     wb.add_data("g_R", str(gR))
     wb.add_data("g_L_decimal", dec(gL))

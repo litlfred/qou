@@ -1,4 +1,4 @@
-**Proof.** The normalising factor $a^{-m} b^{-e}$ counts strands with $a$ and crossings with $b$. Each Markov move changes the trace by a known factor and changes $m$ and $e$ by known steps, and the two relations $ab = z$ and $b^{-1}a = z_-$ are exactly what makes the two changes cancel.
+The normalising factor $a^{-m} b^{-e}$ counts strands with $a$ and crossings with $b$. Each Markov move changes the trace by a known factor and changes $m$ and $e$ by known steps, and the two relations $ab = z$ and $b^{-1}a = z_-$ are exactly what makes the two changes cancel.
 
 *Conjugation.* The trace is cyclic, $\mathrm{tr}_M(XY) = \mathrm{tr}_M(YX)$, so $\mathrm{tr}_M(uXu^{-1}) = \mathrm{tr}_M(Xu^{-1}u) = \mathrm{tr}_M(X)$. Conjugation by any unit $u$, in particular by the image of a braid on the same strands, changes neither $m$ nor $e$, so the factor is unchanged.
 

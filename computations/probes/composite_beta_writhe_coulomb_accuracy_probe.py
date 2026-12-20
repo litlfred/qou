@@ -61,7 +61,7 @@ for _p in (COMP / "substrate", COMP):
 import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 
-from _precision import fmt, set_compute_dps  # noqa: E402
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
 from canonical_mass import proton_neutron_mass_mev  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 import coulomb_energy as ce  # noqa: E402
@@ -486,7 +486,7 @@ def main() -> int:
     wb.add_parameter("n_total_transitions", len(transitions))
 
     wb.add_data("q0_proton", fmt(q0))
-    wb.add_data("m_e_MeV", fmt(m_e))
+    wb.add_data("m_e_MeV", fmt_datum(m_e, 11))  # CODATA datum, qou-rj7d
     wb.add_data("m_p_pred_MeV", fmt(m_p))
     wb.add_data("m_n_pred_MeV", fmt(m_n))
     wb.add_data("Q_free_neutron_baseline_MeV", fmt(q_free_n))

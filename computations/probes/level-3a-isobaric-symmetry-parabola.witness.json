@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T04:14:09.256884+00:00",
-  "commitSha": "0301dad6665e96b442cf60135353a5c87169b2ff",
+  "computedAt": "2026-12-20T11:07:55.462938+00:00",
+  "commitSha": "d50adb012f74f6d80af26229fd872cd02e48933e",
   "assertions": [
     {
       "name": "two_row_casimir_identities_exact_A_1_to_84",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 3,
   "computation": "level-3a-isobaric-symmetry-parabola",
   "scriptFile": "level_3a_isobaric_symmetry_parabola_probe.py",
-  "scriptHash": "b867214c703b",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "29674d3aeca7",
+  "scriptCommitSha": "b79300a9725785a509ec29d47db040e189cf38f9",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -102,10 +102,10 @@
   "data": {
     "scales": {
       "q0": "1.10997858275138080759166909561076887987449912187357873607281",
-      "m_e_MeV": "0.510998950690000000000000000000000000000000000000000000000000",
+      "m_e_MeV": "0.51099895069",
       "m_p_MeV": "938.272089427324247363940000000000000000000000000000000000000",
       "m_n_MeV": "939.548178863163497154733500000000000000000000000000000000000",
-      "m_pi_pm_MeV": "139.570390000000000000000000000000000000000000000000000000000",
+      "m_pi_pm_MeV": "139.57039",
       "hbar_c_MeV_fm": "197.326980415200000000000000000000000000000000000000000000000",
       "lambda_bar_pi_fm": "1.41381693076303648646392691171816600928033517711027389118853",
       "rho_0_fcc_fm_inv3": "0.176925515619167296115695183515077685897730053389835037977657",
