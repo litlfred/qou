@@ -1212,6 +1212,7 @@ import QOU.Core.MobiusMutualChannelAlgebra
 import QOU.Core.MonomialAlgebraicCut
 import QOU.Core.MultiplicativeFormalGroupDomain
 import QOU.Core.MultiplicityNotExtensiveCuts
+import QOU.Core.MuCubicRootRealPart
 import QOU.Core.NSymHostStructure
 import QOU.Core.NSymSlotDerivation
 import QOU.Core.NSymTraceAlgebra
