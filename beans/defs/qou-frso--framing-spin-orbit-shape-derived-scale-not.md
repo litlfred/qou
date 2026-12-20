@@ -2,7 +2,7 @@
 # qou-frso
 $schema: bean/1.0.0
 title: 'Framing spin-orbit: the 2l+1 shape is derived, the scale is not'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -151,3 +151,6 @@ Reclaimed with the owner's approval (card "Can I take over the stale spin-orbit 
 
 ## 2026-12-20: round 2 (PR #16314)
 Orbit-orbit term from the u_q(3) oscillator at q0, spin-orbit C scanned exactly over [-1, 0) (exact and first-order forms, cut-offs 140, 168 and 184). No C gives the ladder; the best is 3 of 7. So identifying the oscillator deformation with q0 is incompatible with the ladder for any spin-orbit strength. Open: an orbit-orbit source other than the oscillator deformation at q0.
+
+## 2026-12-20: open gap stated (PR #16314 audit)
+Target, from the proved hexagon of prop:framing-spin-orbit-belt-scale: 41/676 < C/omega < 4/53 and 1/53 < D/omega < 11/430. The corpus derives neither strength: both are class hypotheses with no instance (h_so_dirac, h_woods_saxon_ratio). The u_q(3) deformation at q0 gives tau = ln q0, about 4x above the D window, and admits no C (round 2). Released to todo: work resumes once there is a derivation of D (or of tau(q0)) from the axioms. No search over q-functions (it would be fishing).
