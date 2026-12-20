@@ -1,7 +1,7 @@
 import BraidKnotOctonion.Topology.PL.LinkingWellDefined
 import BraidKnotOctonion.Topology.PL.VertexMove
 import QOU.Transcendental.BraidKnotOctonion.Topology.PL.ThinTriangle
-import QOU.Transcendental.BraidKnotOctonion.GeneralPositionReal
+import QOU.Transcendental.BraidKnotOctonion.GeneralPositionReal.IotaEqOfIsPreconnected
 
 /-!
 # `LinkingWellDefinedReal`, step 1 of 20: `Polygon.withV_next`
