@@ -1,7 +1,8 @@
 # Audit: the genus bound under a crossing change in the spectral-filter remark
 
-Bean: `qou-kz9i` (parent `qou-uisz`). Date: 2026-12-20. Audit only: the content
-block is unchanged.
+Bean: `qou-kz9i` (parent `qou-uisz`). Date: 2026-12-20. Owner card 2026-12-20 chose option A
+("Replace with the true statement"); the fix is in the same PR, and the old wording is in
+fsh-guts at `retired-wording/brings-surface/`.
 
 ## 1. The claim
 
@@ -103,4 +104,5 @@ remark, at lines 5–10.
   for the 4-genus. It is not: the filter and the theorem are about the Seifert genus, so
   C is not advised.
 
-Any option is a math change. Under `ask-owner-before-changing` it waits for an owner card.
+Any option is a math change. Under `ask-owner-before-changing` it waited for an owner card;
+the owner chose A on 2026-12-20.
