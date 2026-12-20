@@ -14,10 +14,10 @@ variable {nV nE nF : ℕ} (S : TriSurface nV nE nF) [NeZero nF] [hS : S.Valid]
 open CechGerbe
 
 /-- **Key Exact Cancellation Lemma:** on every oriented face `f = (S.fA f, S.fB f, S.fC f)` and every
-point `x ∈ S.U (S.fA f) ⊓ S.U (S.fB f) ⊓ S.U (S.fC f)`,
+point `x ∈ S.openStar (S.fA f) ⊓ S.openStar (S.fB f) ⊓ S.openStar (S.fC f)`,
 `S.tauFn (S.fA f) (S.fB f) x.1 + S.tauFn (S.fB f) (S.fC f) x.1 - S.tauFn (S.fA f) (S.fC f) x.1 = S.faceChernInt f`. -/
 theorem tauFn_cob_on_face (f : Fin nF) (x : S.Surf)
-    (ha : x ∈ S.U (S.fA f)) (hb : x ∈ S.U (S.fB f)) (hc : x ∈ S.U (S.fC f)) :
+    (ha : x ∈ S.openStar (S.fA f)) (hb : x ∈ S.openStar (S.fB f)) (hc : x ∈ S.openStar (S.fC f)) :
     S.tauFn (S.fA f) (S.fB f) x.1 + S.tauFn (S.fB f) (S.fC f) x.1 - S.tauFn (S.fA f) (S.fC f) x.1 =
       (S.faceChernInt f : ℝ) := by
   obtain ⟨dab, dbc, dac⟩ := hS.face_distinct f

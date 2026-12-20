@@ -19,7 +19,7 @@ open CechGerbe
 face `f`. -/
 theorem chernClass_tangent_ev_of_face (f : Fin nF) {i j k : Fin nV}
     (hi : i ∈ S.face f) (hj : j ∈ S.face f) (hk : k ∈ S.face f)
-    {T : Opens S.Surf} (a : T ⟶ S.U i) (b : T ⟶ S.U j) (c : T ⟶ S.U k) :
+    {T : Opens S.Surf} (a : T ⟶ S.openStar i) (b : T ⟶ S.openStar j) (c : T ⟶ S.openStar k) :
     (chernClass S.tangentCocycle S.tangentRealLift S.isRealLift_tangent).ev i j k a b c =
       (ContinuousMap.const T (Multiplicative.ofAdd (S.tripleChernOnFace f i j k)) :
         C(T, Multiplicative ℤ)) := by

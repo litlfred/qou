@@ -15,7 +15,7 @@ surface `S.Surf` on its open-star cover and computes its first Chern degree
 
 1. **Cone-chart tangent cocycle (`tangentCocycle`, `tangentRealLift`).** Flattening the
    `d_u`-triangle cone at a vertex `u` rescales corner angles by `6 / d_u`. Across each
-   open diamond `S.U u ⊓ S.U v` the barycentric turn function
+   open diamond `S.openStar u ⊓ S.openStar v` the barycentric turn function
    `tauFn u v p = edgeBase + (p (oppPos u v) - p (oppPos v u)) * ((1/d_u - 1/6)/(1 - p u) + (1/d_v - 1/6)/(1 - p v))`
    is continuous and antisymmetric, so it is a real lift of a `U(1)`-valued 1-cocycle.
 2. **Discrete Gauss–Bonnet (`deg_chern_tangentCocycle`).** On each face the barycentric

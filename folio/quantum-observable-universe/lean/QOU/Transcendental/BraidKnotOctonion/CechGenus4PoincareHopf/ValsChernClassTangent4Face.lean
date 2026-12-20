@@ -17,7 +17,7 @@ theorem vals_chernClass_tangent_face (f : Fin nF) :
     S.vals (chernClass S.tangentCocycle S.tangentRealLift S.isRealLift_tangent)
         (S.fA f) (S.fB f) (S.fC f) =
       S.faceChernInt f := by
-  have hne : ((S.U (S.fA f) ⊓ S.U (S.fB f) ⊓ S.U (S.fC f) : Opens S.Surf) : Set S.Surf).Nonempty :=
+  have hne : ((S.openStar (S.fA f) ⊓ S.openStar (S.fB f) ⊓ S.openStar (S.fC f) : Opens S.Surf) : Set S.Surf).Nonempty :=
     (S.star3_nonempty_iff (S.fA f) (S.fB f) (S.fC f)).mpr ⟨f, subset_rfl⟩
   simp only [vals, nval, dif_pos hne]
   obtain ⟨ma, mb, mc⟩ := mem_face (S := S) f

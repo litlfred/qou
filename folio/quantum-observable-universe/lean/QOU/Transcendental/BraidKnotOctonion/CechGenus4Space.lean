@@ -18,7 +18,7 @@ star of a vertex `v` is the set where the `v`-coordinate is positive.
   star-convex about the barycentre of `S`, hence preconnected.
 * `stars_cover`: the stars cover the space.
 * For any triangulated surface `S : TriSurface` (faces `{fA f, fB f, fC f}`), on its
-  realisation `S.Surf` with star cover `S.U`: `connFamily_star` (a `ConnFamily`) and
+  realisation `S.Surf` with star cover `S.openStar`: `connFamily_star` (a `ConnFamily`) and
   `star3_nonempty_iff` (a triple of stars meets iff the three vertices lie in
   one face).
 
@@ -150,29 +150,29 @@ variable {nV nE nF : ℕ} (S : TriSurface nV nE nF)
 abbrev Surf := Space S.face
 
 /-- The open-star cover, one open set per vertex. -/
-def U : Fin nV → TopologicalSpace.Opens S.Surf := star S.face
+def openStar : Fin nV → TopologicalSpace.Opens S.Surf := star S.face
 
 theorem U_inter3 (i j k : Fin nV) :
-    ((S.U i ⊓ S.U j ⊓ S.U k : TopologicalSpace.Opens S.Surf) : Set S.Surf) =
+    ((S.openStar i ⊓ S.openStar j ⊓ S.openStar k : TopologicalSpace.Opens S.Surf) : Set S.Surf) =
       {x : S.Surf | ∀ v ∈ ({i, j, k} : Finset (Fin nV)), 0 < x.1 v} := by
-  ext x; simp [TriSurface.U, Genus4.star, and_assoc]
+  ext x; simp [TriSurface.openStar, Genus4.star, and_assoc]
 
 theorem U_inter2 (i j : Fin nV) :
-    ((S.U i ⊓ S.U j : TopologicalSpace.Opens S.Surf) : Set S.Surf) =
+    ((S.openStar i ⊓ S.openStar j : TopologicalSpace.Opens S.Surf) : Set S.Surf) =
       {x : S.Surf | ∀ v ∈ ({i, j} : Finset (Fin nV)), 0 < x.1 v} := by
-  ext x; simp [TriSurface.U, Genus4.star]
+  ext x; simp [TriSurface.openStar, Genus4.star]
 
-theorem connFamily_star : ConnFamily S.U where
+theorem connFamily_star : ConnFamily S.openStar where
   pre3 i j k := by
     rw [U_inter3]; exact stars_isPreconnected S.face _ (by simp)
   pre2 i j := by
     rw [U_inter2]; exact stars_isPreconnected S.face _ (by simp)
 
-theorem U_covers (x : S.Surf) : ∃ v, x ∈ S.U v := stars_cover S.face x
+theorem U_covers (x : S.Surf) : ∃ v, x ∈ S.openStar v := stars_cover S.face x
 
 /-- **Nerve.** Three stars meet iff the three vertices lie in one face. -/
 theorem star3_nonempty_iff (i j k : Fin nV) :
-    ((S.U i ⊓ S.U j ⊓ S.U k : TopologicalSpace.Opens S.Surf) : Set S.Surf).Nonempty ↔
+    ((S.openStar i ⊓ S.openStar j ⊓ S.openStar k : TopologicalSpace.Opens S.Surf) : Set S.Surf).Nonempty ↔
       ∃ f, ({i, j, k} : Finset (Fin nV)) ⊆ S.face f := by
   rw [U_inter3, ← inter_nonempty_iff S.face (by simp : ({i, j, k} : Finset (Fin nV)).Nonempty),
     ← star_set_eq, Set.image_nonempty]

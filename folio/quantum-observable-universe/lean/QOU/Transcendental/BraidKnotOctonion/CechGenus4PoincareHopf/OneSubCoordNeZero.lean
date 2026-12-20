@@ -12,9 +12,9 @@ variable {nV nE nF : ℕ} (S : TriSurface nV nE nF) [NeZero nF] [hS : S.Valid]
 
 open CechGerbe
 
-/-- On `S.U u ⊓ S.U v` with `u ≠ v`, `1 - x.1 u ≠ 0`. -/
+/-- On `S.openStar u ⊓ S.openStar v` with `u ≠ v`, `1 - x.1 u ≠ 0`. -/
 theorem one_sub_coord_ne_zero {u v : Fin nV} (huv : u ≠ v) (x : S.Surf)
-    (hu : x ∈ S.U u) (hv : x ∈ S.U v) : 1 - x.1 u ≠ 0 := by
+    (hu : x ∈ S.openStar u) (hv : x ∈ S.openStar v) : 1 - x.1 u ≠ 0 := by
   have hpu : 0 < x.1 u := hu
   have hpv : 0 < x.1 v := hv
   have hle : x.1 u + x.1 v ≤ ∑ w : Fin nV, x.1 w := by

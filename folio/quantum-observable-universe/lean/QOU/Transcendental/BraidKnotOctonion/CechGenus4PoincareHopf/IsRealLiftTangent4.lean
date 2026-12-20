@@ -14,9 +14,9 @@ variable {nV nE nF : ℕ} (S : TriSurface nV nE nF) [NeZero nF] [hS : S.Valid]
 open CechGerbe
 
 /-- Continuous real lift section `x ↦ ofAdd(S.tauFn i j x.1 * 2π)` on any test open `T` with
-`a : T ⟶ S.U i` and `b : T ⟶ S.U j`. -/
+`a : T ⟶ S.openStar i` and `b : T ⟶ S.openStar j`. -/
 noncomputable def tangentRealSection (i j : Fin nV) {T : Opens S.Surf}
-    (a : T ⟶ S.U i) (b : T ⟶ S.U j) : C(T, Multiplicative ℝ) :=
+    (a : T ⟶ S.openStar i) (b : T ⟶ S.openStar j) : C(T, Multiplicative ℝ) :=
   ⟨fun x => Multiplicative.ofAdd (S.tauFn i j x.1.1 * twoPi), by
     have coord := fun w : Fin nV =>
       (continuous_apply (A := fun _ : Fin nV => ℝ) w).comp
@@ -36,16 +36,16 @@ noncomputable def tangentRealSection (i j : Fin nV) {T : Opens S.Surf}
     · simp only [h, Bool.false_eq_true, ↓reduceIte]
       exact continuous_ofAdd.comp (continuous_const.mul continuous_const)⟩
 
-/-- **Explicit local real lift `S.tangentRealLift`** of the genus-4 tangent cocycle on `S.U`. -/
+/-- **Explicit local real lift `S.tangentRealLift`** of the genus-4 tangent cocycle on `S.openStar`. -/
 noncomputable def tangentRealLift :
-    PresheafOfGroups.OneCochain (contPresheaf S.Surf (Multiplicative ℝ)) S.U where
+    PresheafOfGroups.OneCochain (contPresheaf S.Surf (Multiplicative ℝ)) S.openStar where
   ev i j _ a b := S.tangentRealSection i j a b
   ev_precomp _ _ _ _ _ _ _ := ContinuousMap.ext fun _ => rfl
 
-/-- **Explicit `U(1)`-valued tangent 1-cocycle `S.tangentCocycle`** on the open-star cover `S.U` of
+/-- **Explicit `U(1)`-valued tangent 1-cocycle `S.tangentCocycle`** on the open-star cover `S.openStar` of
 `Genus4.Surf`. -/
 noncomputable def tangentCocycle :
-    PresheafOfGroups.OneCocycle (contPresheaf S.Surf Circle) S.U where
+    PresheafOfGroups.OneCocycle (contPresheaf S.Surf Circle) S.openStar where
   ev i j T a b := (expExtension S.Surf).π.app (op T) (S.tangentRealLift.ev i j a b)
   ev_precomp i j T T' φ a b := by
     rw [← NatTrans.naturality_apply, S.tangentRealLift.ev_precomp]
@@ -54,7 +54,7 @@ noncomputable def tangentCocycle :
     -- and the real coboundary is a constant multiple of `2π`!
     by_cases hne : Nonempty T
     · obtain ⟨x₀⟩ := hne
-      have hstar3 : ((S.U i ⊓ S.U j ⊓ S.U k : Opens S.Surf) : Set S.Surf).Nonempty :=
+      have hstar3 : ((S.openStar i ⊓ S.openStar j ⊓ S.openStar k : Opens S.Surf) : Set S.Surf).Nonempty :=
         ⟨x₀.1, ⟨a.le x₀.2, b.le x₀.2⟩, c.le x₀.2⟩
       obtain ⟨f, hf⟩ := (S.star3_nonempty_iff i j k).mp hstar3
       have hi : i ∈ S.face f := hf (by simp)

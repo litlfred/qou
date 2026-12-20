@@ -13,10 +13,10 @@ variable {nV nE nF : ℕ} (S : TriSurface nV nE nF) [NeZero nF] [hS : S.Valid]
 
 open CechGerbe
 
-/-- On a face `f`, any point `x : S.Surf` in `S.U (S.fA f) ⊓ S.U (S.fB f) ⊓ S.U (S.fC f)` has coordinate `0`
+/-- On a face `f`, any point `x : S.Surf` in `S.openStar (S.fA f) ⊓ S.openStar (S.fB f) ⊓ S.openStar (S.fC f)` has coordinate `0`
 at every vertex outside `S.face f`, and `x (S.fA f) + x (S.fB f) + x (S.fC f) = 1`. -/
 theorem coord_zero_outside_face (f : Fin nF) (x : S.Surf)
-    (ha : x ∈ S.U (S.fA f)) (hb : x ∈ S.U (S.fB f)) (hc : x ∈ S.U (S.fC f)) :
+    (ha : x ∈ S.openStar (S.fA f)) (hb : x ∈ S.openStar (S.fB f)) (hc : x ∈ S.openStar (S.fC f)) :
     (∀ w : Fin nV, w ∉ S.face f → x.1 w = 0) ∧
       x.1 (S.fA f) + x.1 (S.fB f) + x.1 (S.fC f) = 1 := by
   obtain ⟨hp0, hp1, g, hg⟩ := x.2

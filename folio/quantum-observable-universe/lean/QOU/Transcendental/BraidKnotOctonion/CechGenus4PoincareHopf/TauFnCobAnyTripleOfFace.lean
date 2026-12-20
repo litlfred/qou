@@ -15,7 +15,7 @@ open CechGerbe
 
 theorem tauFn_cob_any_triple_of_face (f : Fin nF) {i j k : Fin nV}
     (hi : i ∈ S.face f) (hj : j ∈ S.face f) (hk : k ∈ S.face f)
-    (x : S.Surf) (hxi : x ∈ S.U i) (hxj : x ∈ S.U j) (hxk : x ∈ S.U k) :
+    (x : S.Surf) (hxi : x ∈ S.openStar i) (hxj : x ∈ S.openStar j) (hxk : x ∈ S.openStar k) :
     S.tauFn i j x.1 + S.tauFn j k x.1 - S.tauFn i k x.1 = (S.tripleChernOnFace f i j k : ℝ) := by
   by_cases hdeg : i = j ∨ j = k ∨ i = k
   · rw [TriSurface.tripleChernOnFace, if_pos hdeg, Int.cast_zero]
