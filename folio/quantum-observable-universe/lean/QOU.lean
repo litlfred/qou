@@ -4917,6 +4917,12 @@ import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.HessianNegDefinit
 import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.HessianDetEqOne
 import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.DetEqOneAtOctahedron
 import QOU.Transcendental.MathlibExt.ImplicitScalar
+import QOU.Transcendental.MathlibExt.ImplicitScalar.ExistsHasDerivAtImplicit
+import QOU.Transcendental.MathlibExt.ImplicitScalar.ExistsSqrtBranch
+import QOU.Transcendental.MathlibExt.ImplicitScalar.StraightenApply
+import QOU.Transcendental.MathlibExt.ImplicitScalar.StraightenEquivApply
+import QOU.Transcendental.MathlibExt.ImplicitScalar.StraightenEquivSymmApply
+import QOU.Transcendental.MathlibExt.ImplicitScalar.UnstraightenApply
 import QOU.Transcendental.MathlibExt.JensenZeroCounting
 import QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking
 import QOU.Transcendental.MathlibExt.LiouvilleThird
