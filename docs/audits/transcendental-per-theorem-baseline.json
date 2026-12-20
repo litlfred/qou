@@ -120,7 +120,7 @@
   "QOU/Transcendental/BraidKnotOctonion/RivinConcavitySimplex.lean": 2,
   "QOU/Transcendental/BraidKnotOctonion/SeifertSystem.lean": 5,
   "QOU/Transcendental/BraidKnotOctonion/SincDeriv.lean": 3,
-  "QOU/Transcendental/BraidKnotOctonion/Topology/PL/ThinTriangle.lean": 5,
+  "QOU/Transcendental/BraidKnotOctonion/Topology/PL/ThinTriangle.lean": 0,
   "QOU/Transcendental/BraidKnotOctonion/UnknotReal.lean": 3,
   "QOU/Transcendental/BraidKnotOctonion/WhiteheadBraidVolumeConjecture.lean": 5,
   "QOU/Transcendental/BraidKnotOctonion/WhiteheadChainVolume.lean": 0,
