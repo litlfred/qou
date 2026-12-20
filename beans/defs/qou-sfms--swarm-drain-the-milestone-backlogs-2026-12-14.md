@@ -307,3 +307,6 @@ hkmt audited (ribbon TLMonObj already on main; gap = categorical S + modularity)
 
 ## 2026-12-20 11:35Z batch D log
 Lane: witness/producer/precision. PR #16082 (precision cap fix) with the steward. qou-agvb skipped (claimed by thread "Drain citation and exposition beans"). qou-w3dm claimed and re-measured; branch claude/w3dm-scorecard-witness-refresh-2026-12-20 refreshes 2 of 3 stale scorecard witnesses. Next: qou-qrsp, 9f1c, pz4m, sv7h, t0fc, h0v1.
+
+## 2026-12-20 12:10Z batch D log
+qou-qrsp completed (sweep re-run: 0 of 55 producers re-pad). qou-9f1c re-checked: #7589 closed; #8010, #9104 drained elsewhere. PR #16092 (w3dm) and #16082 with the steward. Next: pz4m (math card), sv7h, t0fc, h0v1.

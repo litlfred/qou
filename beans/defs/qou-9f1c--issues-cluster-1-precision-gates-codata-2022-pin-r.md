@@ -52,3 +52,6 @@ Four GitHub issues on precision gates and the CODATA-2022 pin; overlaps the prot
 ## 2026-12-19 drain
 
 2026-12-19 (drain thread): status of the cluster. #8895 and #9154 closed; qou-iax1 completed; PR #14630 merged; PR #7590 closed unmerged. Still open: #8010 and #9104 (precision-gate ratchets, tracked by qou-rlqb) and #7589 (rem-qstar-decay-sector-q0.md lines 7 and 30 still state 80.3 percent; content change, needs the owner).
+
+## 2026-12-20 re-check (thread "Drain the stability backlog chores")
+#7589 is now closed (owner-approved content fix, 2026-12-19). Still open: #8010 and #9104 (precision-gate reds), being drained in batches by another thread (#15798 batch 1, comment on #8010 2026-12-19) under qou-rlqb. Nothing left for this cluster item that is not tracked there; leave open until those two close.
