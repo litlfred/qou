@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-24T11:34:08.001974+00:00",
-  "commitSha": "1a1ad133b6302bdfad8fbd289ba89a5362a8462a",
+  "computedAt": "2026-12-20T16:19:14.965253+00:00",
+  "commitSha": "aa7ad268386443e1cb78664e034a98b10c8fa65d",
   "assertions": [
     {
       "name": "q_hecke_seminormal_closes_gap[proton]_to_1e-3",
@@ -90,26 +90,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 41610,
+  "durationMs": 4821,
   "computation": "tr-m-q-hecke-seminormal",
   "scriptFile": "tr_m_q_hecke_seminormal.py",
-  "scriptHash": "b026c9d55797",
-  "scriptCommitSha": "1a1ad133b6302bdfad8fbd289ba89a5362a8462a",
+  "scriptHash": "a2d592dee409",
+  "scriptCommitSha": "fdb0d329fae528c7f9c122a689aa16f0cdd0a5e5",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -129,10 +130,10 @@
         "canonical_abs_tr_M": "0.629328402202921918165345746778485927600219400634359762811677",
         "q_hecke_partition_sum": "0.629328402202921918165345746778485927600219400634216162014562",
         "q_hecke_abs": "0.629328402202921918165345746778485927600219400634216162014562",
-        "rel_err_vs_canonical": "2.28181020612295761272020922186616616967223964446731864713623e-49",
+        "rel_err_vs_canonical": "2.28181020612295761272020922186619967268245284401611625809563e-49",
         "agrees_to_1e_minus_3": true,
         "agrees_to_1e_minus_6": true,
-        "elapsed_sec": "0.007",
+        "elapsed_sec": "0.012",
         "non_zero_partitions": 3,
         "top_3_contributions": [
           {
@@ -179,7 +180,7 @@
         "rel_err_vs_canonical": "3.20316617930277433669982194624216363433902141939100088239928e-49",
         "agrees_to_1e_minus_3": true,
         "agrees_to_1e_minus_6": true,
-        "elapsed_sec": "0.002",
+        "elapsed_sec": "0.001",
         "non_zero_partitions": 3,
         "top_3_contributions": [
           {
@@ -223,10 +224,10 @@
         "canonical_abs_tr_M": "0.151968339204231607592665697751066141271240964655261151310301",
         "q_hecke_partition_sum": "0.151968339204231607592665697751066141271240964655167573826983",
         "q_hecke_abs": "0.151968339204231607592665697751066141271240964655167573826983",
-        "rel_err_vs_canonical": "6.15769599164669062779948115727857166748193368207246904944062e-49",
+        "rel_err_vs_canonical": "6.15769599164669062779948115727860635298944937180210462494898e-49",
         "agrees_to_1e_minus_3": true,
         "agrees_to_1e_minus_6": true,
-        "elapsed_sec": "0.082",
+        "elapsed_sec": "0.016",
         "non_zero_partitions": 11,
         "top_3_contributions": [
           {
@@ -266,13 +267,13 @@
         "N": 2,
         "A": 3,
         "n_strands": 9,
-        "canonical_abs_tr_M": "0.0291440423609720653572542187918698440658388035647413094897483",
+        "canonical_abs_tr_M": "0.0291440423609720653572542187918698440658388035647412259658511",
         "q_hecke_partition_sum": "0.0291440423609720653572542187918698440658388035647125149056048",
         "q_hecke_abs": "0.0291440423609720653572542187918698440658388035647125149056048",
-        "rel_err_vs_canonical": "9.88009274310687578077048284129171762395907244039907614555466e-49",
+        "rel_err_vs_canonical": "9.85143374784276988604071516403259205543656151226957157324500e-49",
         "agrees_to_1e_minus_3": true,
         "agrees_to_1e_minus_6": true,
-        "elapsed_sec": "19.764",
+        "elapsed_sec": "2.472",
         "non_zero_partitions": 30,
         "top_3_contributions": [
           {
@@ -312,13 +313,13 @@
         "N": 1,
         "A": 3,
         "n_strands": 9,
-        "canonical_abs_tr_M": "0.0585962536544363802189567154521302568308771072841873080383315",
+        "canonical_abs_tr_M": "0.0585962536544363802189567154521302568308771072841874750861259",
         "q_hecke_partition_sum": "0.0585962536544363802189567154521302568308771072841346817928063",
         "q_hecke_abs": "0.0585962536544363802189567154521302568308771072841346817928063",
-        "rel_err_vs_canonical": "8.98116214656992053409632487889924473763375281506784567196506e-49",
+        "rel_err_vs_canonical": "9.00967041868320992125017353801871534402308331996110632337976e-49",
         "agrees_to_1e_minus_3": true,
         "agrees_to_1e_minus_6": true,
-        "elapsed_sec": "21.392",
+        "elapsed_sec": "2.144",
         "non_zero_partitions": 30,
         "top_3_contributions": [
           {
@@ -416,7 +417,7 @@
             "dim": 10,
             "hoefsmit_chi_q": "-1.27052592614265505807830658757152664675741571350043870630311",
             "jing_liu_thm2_9_rescaled": "-1.27052592614265505807830658757152664675741571350043870630311",
-            "abs_diff": "2.10843958864610464486971481025400380154199227647370151001555e-81"
+            "abs_diff": "4.21687917729220928973942962050800760308398455294740302003111e-81"
           }
         ]
       },
@@ -444,9 +445,9 @@
               4
             ],
             "dim": 2,
-            "hoefsmit_chi_q": "1.05421979432305232243485740512700190077099613823685075500778e-81",
+            "hoefsmit_chi_q": "6.98744401030218659494658729947672300000000000000000000000000e-82",
             "jing_liu_thm2_11_rescaled": "0.0",
-            "abs_diff": "1.05421979432305232243485740512700190077099613823685075500778e-81"
+            "abs_diff": "6.98744401030218659494658729947672300000000000000000000000000e-82"
           },
           {
             "n": 6,
@@ -477,7 +478,7 @@
             "dim": 9,
             "hoefsmit_chi_q": "0.306086209604369445319263655467509297813439302535353725684490",
             "jing_liu_thm2_11_rescaled": "0.306086209604369445319263655467509297813439302535353725684490",
-            "abs_diff": "4.21687917729220928973942962050800760308398455294740302003111e-81"
+            "abs_diff": "4.74398907445373545095685832307150855346948262206582839753499e-81"
           },
           {
             "n": 8,
@@ -508,11 +509,11 @@
             "dim": 28,
             "hoefsmit_chi_q": "1.48709284848104669144098474016252785513858376763565841896136",
             "jing_liu_thm2_11_rescaled": "1.48709284848104669144098474016252785513858376763565841896136",
-            "abs_diff": "1.68675167091688371589577184820320304123359382117896120801244e-80"
+            "abs_diff": "1.47590771205227325140880036717780266107939459353159105701089e-80"
           }
         ]
       },
-      "elapsed_sec": "0.338"
+      "elapsed_sec": "0.159"
     },
     "method": {
       "formula": "tr_M(β) = Σ_{λ ⊢ 3A} y_λ(q_0) · χ^λ_q(β_atomic)",
@@ -522,5 +523,8 @@
       "tolerance_tight": "1e-6 relative (full-precision agreement)",
       "tolerance_loose": "1e-3 relative (engineering tolerance)"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reads q through q_parameter"
 }
