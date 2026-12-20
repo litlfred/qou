@@ -23,8 +23,8 @@ relative deviation <= 1% would count as a shape match; O(1) deviation
 kills the shape.
 
 RESULT: BOTH SHAPES KILLED —
-    p = 1:  max rel dev 18.9%
-    p = 2:  max rel dev 31.1%
+    p = 1:  max rel dev 25.7%   (18.9% when first run, convention-C weights)
+    p = 2:  max rel dev 128.2%  (31.1% when first run, convention-C weights)
 (O(1) misses; the two deformation curves have genuinely different shapes.)
 
 SCOPE-(a) CONCLUSION + REORIENTATION: within the canonical-rate reciprocal
@@ -156,7 +156,7 @@ def main():
         "pre-stated method and tolerance; no fit; nothing wired): with the anchor q=1 ↔ t=∞ "
         "forced by consistency-1 and the canonical rate λ = ln q from the corpus, the "
         "one-constant dictionaries t = c/|λ|^p (p = 1, 2) pinned at a single point miss the "
-        "overdetermined curve test by 18.9% / 31.1% — O(1), structural. Within this class "
+        f"overdetermined curve test by {results[1]['max_rel_dev']:.1%} / {results[2]['max_rel_dev']:.1%} — O(1), structural. Within this class "
         "the HEAT family does not realize the Markov deformation. NOT a refutation of the "
         "τ-identification: it REDIRECTS the geometric family to the MODULAR direction "
         "(deform τ₀, not proper time) as the next candidate. The identification remains "
@@ -180,7 +180,7 @@ def main():
         "description": "Bean qou-tq20 tranche 6: q<->heat-time dictionary shape adjudication. "
                        "Anchor q=1 <-> t=inf forced (consistency-1); canonical rate lambda = ln q "
                        "(corpus); reciprocal power-law dictionaries t = c/|lambda|^p (p=1,2) pinned "
-                       "at one point FAIL the overdetermined curve test by 18.9%/31.1% (O(1), "
+                       f"at one point FAIL the overdetermined curve test by {results[1]['max_rel_dev']:.1%}/{results[2]['max_rel_dev']:.1%} (O(1), "
                        "structural). Heat family does not realize the Markov deformation in this "
                        "class; geometric family redirected to the MODULAR direction. Identification "
                        "stays open. Nothing wired.",
