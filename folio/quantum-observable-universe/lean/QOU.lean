@@ -4673,6 +4673,14 @@ import QOU.Transcendental.MathlibExt.ArgumentPrinciple.ArgumentPrinciple
 import QOU.Transcendental.MathlibExt.ArgumentPrinciple.EntireZeroCount
 import QOU.Transcendental.MathlibExt.ArgumentPrincipleAnnulus
 import QOU.Transcendental.MathlibExt.BesselAiryReal
+import QOU.Transcendental.MathlibExt.BesselAiryReal.AiryAiZero
+import QOU.Transcendental.MathlibExt.BesselAiryReal.AiryFSummable
+import QOU.Transcendental.MathlibExt.BesselAiryReal.AiryFZero
+import QOU.Transcendental.MathlibExt.BesselAiryReal.AiryGSummable
+import QOU.Transcendental.MathlibExt.BesselAiryReal.AiryGZero
+import QOU.Transcendental.MathlibExt.BesselAiryReal.BesselJHasSum
+import QOU.Transcendental.MathlibExt.BesselAiryReal.BesselSeriesSummable
+import QOU.Transcendental.MathlibExt.BesselAiryReal.OneLeGammaOfTwoLe
 import QOU.Transcendental.MathlibExt.BorelCaratheodory
 import QOU.Transcendental.MathlibExt.BorelLaplace
 import QOU.Transcendental.MathlibExt.BorelResummation
