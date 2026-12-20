@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-24T14:24:17.762141+00:00",
-  "commitSha": "e5177adffbb4210ff87a053d400eb13b1d47f6f7",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-19T04:59:54.789799+00:00",
+  "commitSha": "342af87df4e1d746a0e0f086b4596f0fed016a3f",
   "assertions": [
     {
       "name": "branching_decomposition_lambda_6",
@@ -15,7 +15,7 @@
     },
     {
       "name": "branching_decomposition_lambda_5_1",
-      "computed": 7.24454326306137e-71,
+      "computed": 9.055679078826712e-72,
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-40",
@@ -24,7 +24,7 @@
     },
     {
       "name": "branching_decomposition_lambda_4_2",
-      "computed": 2.263919769706678e-71,
+      "computed": 3.1694876775893493e-71,
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-40",
@@ -33,7 +33,7 @@
     },
     {
       "name": "branching_decomposition_lambda_3_3",
-      "computed": 7.24454326306137e-71,
+      "computed": 0.0,
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-40",
@@ -51,11 +51,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 85,
+  "durationMs": 27,
   "computation": "hecke-branching-trace-decomposition-probe",
   "scriptFile": "hecke_branching_trace_decomposition_probe.py",
   "scriptHash": "5faa2cdf0172",
-  "scriptCommitSha": "789481516761c41a7310863b11172b81af3b6707",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -63,13 +63,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "e114ae83ee1a611f"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -103,7 +105,7 @@
         "dim_check_match": true,
         "lhs_h6_direct_trace": -0.8213547005413354,
         "rhs_lr_branching_sum": -0.8213547005413354,
-        "residue": 7.24454326306137e-71
+        "residue": 9.055679078826712e-72
       },
       {
         "lambda": "(4, 2)",
@@ -112,7 +114,7 @@
         "dim_check_match": true,
         "lhs_h6_direct_trace": 0.007978535754668984,
         "rhs_lr_branching_sum": 0.007978535754668984,
-        "residue": 2.263919769706678e-71
+        "residue": 3.1694876775893493e-71
       },
       {
         "lambda": "(3, 3)",
@@ -121,7 +123,7 @@
         "dim_check_match": true,
         "lhs_h6_direct_trace": 1.8293332362960044,
         "rhs_lr_branching_sum": 1.8293332362960044,
-        "residue": 7.24454326306137e-71
+        "residue": 0.0
       },
       {
         "lambda": "(1, 1, 1, 1, 1, 1)",
@@ -137,5 +139,7 @@
       "left_hand_side": "Trace of ρ_λ(β_Bor_2) ∈ End(V_λ) where β_Bor_2 = σ_1 σ_2⁻¹ σ_1 σ_2⁻¹ · σ_4 σ_5⁻¹ σ_4 σ_5⁻¹ is the disjoint product of two figure-eights in B_6.  ρ_λ is the canonical H_6 Hoefsmit-seminormal rep (satisfies Hecke quadratic AND braid relation; verified to ~1e-50 in PR #818 follow-up).",
       "right_hand_side": "Σ_{μ,ν ⊢ 3} c^λ_{μ,ν} · χ_μ(β_{4_1}) · χ_ν(β_{4_1}), where c^λ_{μ,ν} are Littlewood-Richardson coefficients (table inlined in source, verified by dimension check Σ c^λ_{μν} dim_μ dim_ν = dim_λ).  Single-component characters χ_μ(β_{4_1}) computed via canonical H_3 Hoefsmit."
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

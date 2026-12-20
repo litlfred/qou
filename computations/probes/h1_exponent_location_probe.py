@@ -106,7 +106,7 @@ def main() -> int:
         w.add_assertion(
             name=f"{atom}_decomposition_matches_witness_exponent",
             computed=diff,
-            expected=r["log_q0_Delta"],
+            expected=mp.mpf(str(r["log_q0_Delta"])),
             tolerance=2e-3,
             source="ord(Δ_λ) = ord(B_AME) − ord(B_pred); algebraic "
                    "consistency with the source witness",

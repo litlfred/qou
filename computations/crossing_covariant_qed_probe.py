@@ -260,7 +260,7 @@ def main() -> int:
 
     out = {
         "schema": "witness/v1-lite",
-        "producer": "computations/crossing_covariant_qed_probe.py",
+        "scriptFile": "computations/crossing_covariant_qed_probe.py",
         "lean": "QOU.BraidsAndKnots.CrossingCovariantQED",
         "q0Anchor": "proton",
         "q0": fmt(q0, 50),

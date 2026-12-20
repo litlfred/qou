@@ -211,7 +211,7 @@ def main() -> int:
 
     witness = {
         "schema": "witness/v1",
-        "producer": "computations/deltalambda/s5so3_geometric_wlambda_borromean_lift_probe.py",
+        "scriptFile": "computations/deltalambda/s5so3_geometric_wlambda_borromean_lift_probe.py",
         "computation": "s5so3-geometric-wlambda-borromean-lift",
         "description": (
             "GENUINE geometric (Beasley-Witten / WRT(S3/2I)) keystone W_lambda = d_q^2/D^2 "

@@ -101,7 +101,8 @@ ROOT = HERE.parent.parent
 DPS = 30
 mp.mp.dps = DPS
 Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-M_E = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E
 HBAR_Q = (Q0 - 1)/Q0
 E0 = M_E/(Q0*(Q0 - 1))/(1 - HBAR_Q**2)      # tower-summed, as ruled 2026-09-05
 STRANDS = 3
