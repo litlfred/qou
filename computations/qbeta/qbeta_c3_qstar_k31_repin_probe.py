@@ -77,6 +77,7 @@ import _path_bridge as _pb  # noqa: E402, F401
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import fmt_datum  # noqa: E402
 import sympy as sp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -259,7 +260,7 @@ def main() -> int:
         "meaning": "S=0: c3 = -Vol(4_1) exactly (pure bar-even, eps=0)"})
     wb.add_data("dqstar_dQbeta", {
         "value": mp.nstr(dq_dQ, 12), "committed": mp.nstr(DQ_DQBETA_COMMITTED, 8),
-        "Q_BETA_MEV": str(C.Q_BETA_MEV),
+        "Q_BETA_MEV": fmt_datum(C.Q_BETA_MEV, 8),  # datum, qou-rj7d
         "note": "extractor contains no d_k; q* limited by experimental neutron Q_beta"})
     wb.add_data("carrier_saturation", {
         "utilde_qstar": mp.nstr(ut, 14), "h_qstar": mp.nstr(h, 14),

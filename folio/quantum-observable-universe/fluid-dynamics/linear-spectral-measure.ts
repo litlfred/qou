@@ -7,11 +7,12 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   label: "conj:linear-spectral-measure",
-  title: "Linear spectral measure of the production pair weight",
-  lean: { ref: "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure" },
+  title: "The generator mode carries the electron unit",
+  lean: { ref: "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit" },
   tags: ["nuclear-binding"],
   authorNotes: [
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Lean: class `LinearSpectralMeasure` and theorem `pairWeight_eq` in [`ProductionBindingHypotheses.lean`](../lean/QOU/Nuclear/ProductionBindingHypotheses.lean); `diracModeWeight_succ`, `dirac_spectral_trunc`, `production_eq_dirac_mul`, `not_linearSpectralMeasure_of_dirac_law` in [`LinearSpectralMeasureReduction.lean`](../lean/QOU/Nuclear/LinearSpectralMeasureReduction.lean)." },
+    { kind: "note", date: "2026-12-15", body: "Restated as the generator-mode unit premise (owner card 2026-12-15, R1). Lean: class `GeneratorModeUnit`, `linearSpectralMeasure_of_generatorModeUnit`, `generatorModeUnit_of_linearSpectralMeasure`, `linearSpectralMeasure_mode_normalised_iff` in [`SpectralMeasureUnit.lean`](../lean/QOU/Nuclear/SpectralMeasureUnit.lean); `linearSpectralMeasure_dirac_iff_q4E0`, `linearSpectralMeasure_dirac_ladder_iff`, `linearSpectralMeasure_dirac_ladder_hbar_iff` in [`LinearSpectralMeasureReduction.lean`](../lean/QOU/Nuclear/LinearSpectralMeasureReduction.lean). The class `LinearSpectralMeasure` stays as the production pair-weight statement it implies. Audit: `docs/audits/2026-12-15-spectral-measure-unit.md`." },
     {
       kind: "status",
       date: "2026-12-07",
