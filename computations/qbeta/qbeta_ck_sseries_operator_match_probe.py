@@ -35,10 +35,10 @@ import _path_bridge as _pb  # noqa: E402, F401
 import json  # noqa: E402
 import sympy as sp  # noqa: E402
 import mpmath as mp  # noqa: E402
-from _precision import fmt  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps()  # repo COMPUTE_DPS (was a hard 60, leaving no guard over the 60-digit output)
 HERE = Path(__file__).resolve().parent
 
 
@@ -277,7 +277,10 @@ def main() -> int:
             "the AGENTS.md correction of 2026-08-16.)"
         ),
     )
-    wb.save()
+    import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
+    _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",
+                 "q0Value": _qp.Q_50_DIGIT_STR, "q0AnchorReason": "reads q through q_parameter"}
+    wb.save(_Q0_STAMP)
     print("\n  Witness: qbeta-ck-sseries-operator-match.witness.json")
     return 0
 

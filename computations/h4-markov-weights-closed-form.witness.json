@@ -37,12 +37,12 @@
     "convention_D_row_cap": "The last two forms carry the factor (A z - q^3), whose root is exactly the production convention D, z = q^3/(q^2+1) = q^3/A. So under D both vanish IDENTICALLY -- equivalently the Wenzl level is Q^r = q^4 = Q^2, r = 2, and Wenzl's row cap (s_{alpha,r} = 0 for l(alpha) > r; Orellana, Crelle 508 (1999) 157-178, p. 5) kills every lambda with three or more rows. tr_M then factors through the two-row (Temperley-Lieb) quotient and only (4,), (3,1), (2,2) carry weight. Convention C sat at r ~ 2.5995, not an integer, and capped nothing. Asserted at run time; bean qou-fq0f.",
     "notation": "A = q^2+1, B = q^4+q^2+1, C = q^4+1 (the wedderburn4 genericity factors h2, h3, h4)"
   },
-  "commitSha": "c180641581a7136a6127fc76a127aec1abb61087",
+  "commitSha": "13125cf518208cd3ef80da3709656d8e687d75aa",
   "compute": "h4_markov_weights_closed_form",
-  "computedAt": "2026-09-06T10:26:19.896072+00:00",
+  "computedAt": "2026-12-19T04:51:37.486574+00:00",
   "cross_check_alpha_k_jones_markov_h4": {
     "cross_check_passed": true,
-    "markov_z": "0.49932033403359827",
+    "markov_z": "0.612688037146465251595829863945899248026308391545064759724287",
     "markov_z_convention": "C (z = 1/(sqrt(q) + 1/sqrt(q))) -- deliberately, and ONLY here: this arm reproduces a C-era artifact and must be evaluated at the z that artifact used. It is an input being quoted, not a convention this computation adopts. Both sides of the comparison are frozen in C, so this cross-check does NOT detect a live convention change; the row-cap assertion in the anchor block does.",
     "max_relative_difference_allowed": "1e-12",
     "note": "The published values are floats from an independent numerical constraint system (status: exploratory). Agreement at this level confirms the closed forms and fixes the partition labelling, which the spectral computation alone does not determine.",
@@ -50,32 +50,32 @@
     "sum_w_times_dim": "1.000000000000000000000000",
     "weights": {
       "(1,1,1,1)": {
-        "closed_form": "-0.0008425274911545625737952333",
-        "published_float": "-0.0008425274911545449",
-        "relative_difference": "2.098e-14"
+        "closed_form": "9.37032826243455490570161745534417123610851232986020873543424e-62",
+        "published_float": "-1.18734681897363598981601924374448567928484573298882726220924e-87",
+        "relative_difference": "0.000e+00"
       },
       "(2,1,1)": {
-        "closed_form": "0.02358747319685983917344294",
-        "published_float": "0.02358747319685989",
-        "relative_difference": "2.146e-15"
+        "closed_form": "-8.68081029953698949932355600201186538893531358741991689858461e-61",
+        "published_float": "5.09148670787317910545733013609231101698574625567392002263492e-87",
+        "relative_difference": "0.000e+00"
       },
       "(2,2)": {
-        "closed_form": "0.06947330464150193773408077",
-        "published_float": "0.06947330464150198",
-        "relative_difference": "6.029e-16"
+        "closed_form": "0.0611562447900437462409904316004856595727131338952439434649798",
+        "published_float": "0.0611562447900437462409904316004856595727131338952439434649801",
+        "relative_difference": "5.247e-60"
       },
       "(3,1)": {
-        "closed_form": "0.1878688561415023053684741",
-        "published_float": "0.18786885614150228",
-        "relative_difference": "1.349e-16"
+        "closed_form": "0.186141641957990852165230216779278202597111267229851375208992",
+        "published_float": "0.186141641957990852165230216779278202597111267229851375208992",
+        "relative_difference": "2.403e-60"
       },
       "(4,)": {
-        "closed_form": "0.2275269301930642534798826",
-        "published_float": "0.22752693019306408",
-        "relative_difference": "7.626e-16"
+        "closed_form": "0.319262584545939951022328486461194073063239930519957987443068",
+        "published_float": "0.319262584545939951022328486461194073063239930519957987443065",
+        "relative_difference": "1.048e-59"
       }
     },
-    "worst_relative_difference": "2.098e-14"
+    "worst_relative_difference": "1.048e-59"
   },
   "description": "Exact closed-form Jones-Markov weights w_lambda for tr_M on the H4(q) subscript normal-form basis. Supplies the missing input to BilinearTrace.gram_symm_of_rep_decomp, which is the route to an independent proof of trM4_cyclic that does not route through the ASCII Gram chain (bean qou-x64l step 4).",
   "durationMs": 0,
@@ -90,10 +90,10 @@
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptCommitSha": "138ab4aa9afd49759062c24a3e53e2683144aac0",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "scriptFile": "h4_markov_weights_closed_form.py",
-  "scriptHash": "587f6c296bbc",
-  "source_of_truth": "generator actions and TRM4 transcribed from content/quantum-observable-universe/lean/QOU/Machinery/HeckeH4StabilizationRung.lean",
+  "scriptHash": "4854544e92aa",
+  "source_of_truth": "generator actions and TRM4 transcribed from folio/quantum-observable-universe/lean/QOU/Machinery/HeckeH4StabilizationRung.lean",
   "status": "derived",
   "verification_by_q": {
     "2": {

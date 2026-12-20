@@ -1,0 +1,7 @@
+benzene       identical 50/50 | crossings 174 letters, total weight 30
+toluene       identical 50/50 | crossings 324 letters, total weight 36
+N2            identical 50/50 | crossings 6 letters, total weight 6
+CO            identical 50/50 | crossings 6 letters, total weight 6
+H2O           identical 50/50 | crossings 8 letters, total weight 4
+cyclopropane  identical 50/50 | crossings 106 letters, total weight 18
+ethanol       identical 50/50 | crossings 108 letters, total weight 16

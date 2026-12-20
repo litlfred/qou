@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6691264e1bc0",
+          "ts": "9c498c823f67",
+          "lean": "a5803bd48c75",
+          "lean_statement": "26dd64bf173b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-session_0151ZZJyjnZMK9NuavehPVTU",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T04:06:56.598Z",
+        "reviewed_sha": "f3320bb83d0db1962eaf504304f8f3537e2347b7",
+        "evidence": "Re-review after PR 15767 exposition edit: meta intro sentence of the cost remark section reworded; theorem statement unchanged. The edit is outside the statement and proof steps; the lean.ref target and the stated claim are unchanged from the prior agent pass, so narrative and Lean still agree."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T04:06:56.598Z"
+}

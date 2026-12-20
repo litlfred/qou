@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fcac43537120",
+          "ts": "dd6e1f6ee789",
+          "lean": "43b91094e374",
+          "lean_statement": "7667b92d9a41"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-2026-12-13",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T23:23:46.737Z",
+        "reviewed_sha": "175428e04193e76d90a09d2b4b3951fbc9d3938e",
+        "evidence": "Item 1 = root_prod_iff; item 2 = partner_isRoot and root_eq_or_partner (u^{-1} = -u-delta from vacuum-loop-extension); item 3 = ringHom_prod_kills_factor; item 4 = mixed_chirality_obstruction (same hypotheses) and, for the clause delta^2 = 4 there, mixed_chirality_obstruction_delta_sq (added after review: (2u+delta)^2 = delta^2-4 pushed through g_i). Narrative proof names both. No sorry."
+      }
+    ]
+  },
+  "updated_at": "2026-12-13T23:23:46.737Z"
+}

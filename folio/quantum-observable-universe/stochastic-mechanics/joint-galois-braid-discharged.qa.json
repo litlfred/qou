@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "36ef2b9d3e93",
+          "ts": "ea338e65a433",
+          "lean": "9999e26bcaf7",
+          "lean_statement": "bc4c2f5c7828"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nnct-link-rereview",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T11:07:39.422Z",
+        "reviewed_sha": "4963e88493d326facef6c70e88d32f4f4fed25f4",
+        "notes": "Re-reviewed after qou-nnct added one prose link on a 'pending' line to the remark/conjecture that explains the gap; statement, proof and Lean unchanged, narrative-Lean agreement holds as before."
+      }
+    ]
+  },
+  "updated_at": "2026-12-16T11:07:39.422Z"
+}

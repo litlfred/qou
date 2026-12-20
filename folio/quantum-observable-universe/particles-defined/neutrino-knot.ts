@@ -8,7 +8,7 @@ export default definition({
   lean: { ref: "qou:QOU.StandardModel.Particles.neutrinoWord",
     validation: "not_checked",
   },
-  uses: ["prop:torus-knot-generators", "sec:knot-notation-convention", "rem:lepton-word-gauge-ledger", "prop:neutral-lepton-fixes-charges", "conj:helicity-conservation", "def:antineutrino-knot"],
+  uses: ["prop:torus-knot-generators", "sec:particle-knot-notation", "rem:lepton-word-gauge-ledger", "prop:neutral-lepton-fixes-charges", "conj:helicity-conservation", "def:antineutrino-knot"],
   authorNotes: [
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): \"The [antineutrino](#def:antineutrino-knot) is the mirror\" (the definition is the next block)." },
     { kind: "note", date: "2026-12-14", body: "Lean now points at `QOU.StandardModel.Particles.neutrinoWord` (owner card 2026-12-14, verbatim \"StandardModel.Particles only\"). The former target `QOU.Archimedean.Neutrino` and this block's sibling `.lean` are in fsh-guts at `retired-lean/particle-knots/2026-12-14/`." },

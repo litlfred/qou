@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jenkins-manohar2009-flavor-invariants",
+  "type": "article-journal",
+  "title": "Algebraic structure of lepton and quark flavor invariants and CP violation",
+  "author": [
+    {
+      "family": "Jenkins",
+      "given": "Elizabeth E."
+    },
+    {
+      "family": "Manohar",
+      "given": "Aneesh V."
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "volume": "2009",
+  "issue": "10",
+  "page": "094",
+  "DOI": "10.1088/1126-6708/2009/10/094",
+  "URL": "https://arxiv.org/abs/0907.4763",
+  "note": "arXiv:0907.4763. ACCESS: arXiv open page; arXiv licence non-exclusive distribution 1.0 (not an open licence), read from the arXiv abstract page 2026-12-18. Full text not read; not placed in library/ or redistributed (light ingest, owner 2026-12-04). Verified 2026-12-18 from https://arxiv.org/abs/0907.4763 (curl) and the arXiv API: title, authors, year, arXiv number, journal reference JHEP 0910:094 (2009) and DOI (both as shown on the arXiv page). Depth: abstract only. Verdict: the ring of lepton and quark flavour invariants for the SM (two and three generations) and seesaw, with Hilbert series and an invariant definition of the electroweak CP angle; in the quark sector the Jarlskog invariant is the CP-odd generator. Bears on loop_shift_jarlskog_suppressed (ideal-membership form of the radiative bound). Not used by QOU; nothing wired."
+}

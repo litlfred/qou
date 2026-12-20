@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e42b7c1769fb",
+          "ts": "48cb091a895d",
+          "lean": "66473de6fa3d",
+          "lean_statement": "d572e3c9bdcb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol-i-particle-names-restamp-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T23:26:04.146Z",
+        "reviewed_sha": "6e76091b73f47ebaecf582871c51999e145e56bc",
+        "notes": "[re-stamp 2026-12-18] Diff read: particle names in the statement prose replaced by algebraic names (block, three-strand block, calibrated q_0, standard-tableau channels) for the three-volume reorg, on Carl's tap 'Yes, reword and re-attest'. No change to hypotheses, conclusions, formulas or the Lean, so the previous pass verdict stands."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T23:26:04.146Z"
+}

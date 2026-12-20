@@ -1,5 +1,5 @@
 import QOU.Transcendental.MathlibExt.DilogPartBBranchPointSum
-import QOU.Transcendental.MathlibExt.DilogReflection
+import QOU.Transcendental.MathlibExt.DilogReflection.LiTwoSumSubTwoLiTwoHalf
 
 /-!
 # Part B of `conj:dilogarithm-archimedean-limit` — the INNER bulk-closure limit (W-P1)
