@@ -119,7 +119,7 @@ def period_basis(q: mp.mpf) -> dict[str, mp.mpf]:
         basis["Vol(Borromean)"] = mp.mpf(str(VOL_BORROMEAN))
     except Exception:
         # Canonical literals (Catalan-volume of 4_1 ≈ 2.029883; Borromean ≈ 7.327724)
-        basis["Vol(4_1)"] = mp.mpf("2.029883212819")
+        basis["Vol(4_1)"] = 2 * mp.clsin(2, mp.pi / 3)  # derived, was 13 digits (bean qou-q5pf)
         basis["Vol(Borromean)"] = mp.mpf("7.327724753417")
     return basis
 

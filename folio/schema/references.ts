@@ -1116,6 +1116,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Rosso–Jones 1993 ──────────────────────────────────────────
   { id: "rosso-jones1993" },
 
+  // ── Scharlemann–Thompson 1989 (link genus, Conway moves) ──
+  { id: "scharlemann-thompson1989" },
+
   // ── Kazhdan–Lusztig 1979 ──────────────────────────────────────
   { id: "kazhdan-lusztig1979" },
 
