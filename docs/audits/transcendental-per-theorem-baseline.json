@@ -442,7 +442,7 @@
   "QOU/Transcendental/MathlibExt/ManifoldForms.lean": 3,
   "QOU/Transcendental/MathlibExt/MeromorphicPuncturedBoundedReal.lean": 1,
   "QOU/Transcendental/MathlibExt/MultipleZetaEuler.lean": 6,
-  "QOU/Transcendental/MathlibExt/MultipleZetaReal.lean": 23,
+  "QOU/Transcendental/MathlibExt/MultipleZetaReal.lean": 13,
   "QOU/Transcendental/MathlibExt/MultipleZetaSum.lean": 4,
   "QOU/Transcendental/MathlibExt/MultiplicativeEllipticLiouville.lean": 7,
   "QOU/Transcendental/MathlibExt/NeumannChernSimonsRogers.lean": 1,
