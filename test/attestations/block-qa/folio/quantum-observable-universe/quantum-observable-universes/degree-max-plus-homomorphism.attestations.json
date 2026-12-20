@@ -1,0 +1,31 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/degree-max-plus-homomorphism",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/degree-max-plus-homomorphism"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7e66878998a4",
+          "ts": "c5034fa28214",
+          "lean": "5e1f271d69fe",
+          "lean_statement": "5c3e5ecb178d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-least-action",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-20T16:01:57.855Z",
+        "reviewed_sha": "b62da73b189aae61c3199fdd2370df6e9d40ec16",
+        "evidence": "Statement (R ordered comm ring, P = polys with positive leading coeff; item 1: f,g in P => f+g in P, deg(f+g)=max; item 2: fg in P, deg(fg)=deg f+deg g; item 3: nonempty finite sum in P, deg = max) matches QOU.LeastAction.DegreeMaxPlus at b62da73b18: natDegree_add_of_pos (item 1), natDegree_mul_of_pos (item 2), natDegree_sum_of_pos (item 3, lean.ref; s.Nonempty, sup' of natDegree, leadingCoeff > 0), over [CommRing R][LinearOrder R][IsStrictOrderedRing R]. natDegree = deg on P since elements are nonzero. Proof route matches: trichotomy on degrees, equal-degree case via leading coeff sum positive hence nonzero (degree_add_eq_of_leadingCoeff_add_ne_zero); product via natDegree_mul' with leading-coeff product positive; finite sum by Finset.Nonempty.cons_induction using item 1. Reviewer compiled with lean-direct (exit 0), #print axioms on all three theorems = [propext, Classical.choice, Quot.sound], no sorry. Non-vacuous (e.g. X+1 over Z).",
+        "notes": "Non-blocking: narrative says \"ordered commutative ring\"; Lean assumes a linear strict order. \"Linearly ordered\" would be the exact wording."
+      }
+    ]
+  }
+}

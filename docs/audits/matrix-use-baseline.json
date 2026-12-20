@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 31717,
+  "type": 31702,
   "literal": 1866
  },
  "files": {
@@ -3676,11 +3676,8 @@
   "lean/QOU/Transcendental/MassTheory/McSpiritRolenModularResurgence.lean": {
    "type": 5
   },
-  "lean/QOU/Transcendental/MassTheory/NZVolumeCritical.lean": {
-   "type": 12
-  },
   "lean/QOU/Transcendental/MassTheory/NZVolumeInteriorMax.lean": {
-   "type": 13
+   "type": 10
   },
   "lean/QOU/Transcendental/MassTheory/OrthoschemeRotation/DetRotL.lean": {
    "type": 1
