@@ -53,12 +53,22 @@ on `(ℂ²)^{⊗k}`, and at `q = 1` of the ordinary symmetriser.
   (`σ_mul_e`, `e_mul_e`): this is the `q`-symmetriser `p_k` (Iwahori normalisation).
 - `HeckeTemperleyLieb/CoxeterParabolicInclusion.lean`: parabolic inclusions of Hecke algebras
   (`iotaPar`), the start of the cabling map `H_k^{⊗n} → H_{kn}`.
-- Missing: the cable of a braid generator (the `k × k` crossing as a product of `k²` generators)
-  and its absorption into `p_k ⊗ p_k`.
+- `HeckeTemperleyLieb/TLCableBraiding.lean` (bean hkmt) already has, in Temperley–Lieb
+  `TL_N(δ)` (the `𝔰𝔩₂` quotient of the Hecke algebra, which is where `𝔰𝔩₂` lives): the cable
+  crossing `C s n m` of two blocks, its naturality on every element placed in either block
+  (`C_mul_pl_left`, `C_mul_pl_right`), invertibility, the hexagons, and the action of the full
+  twist on the Jones–Wenzl projector `p_n`. With `p_k` the Jones–Wenzl projector (image
+  `Sym^k ℂ²`), naturality gives that `C` commutes with `p_k ⊗ p_k`, so the cabled braid group
+  acts on the corner `e TL_{kn} e`. **Step 1 is therefore mostly in the corpus**; what is left is
+  to state the `B_n`-representation on the corner and, if the paper's `Ř` for `V_k` is taken
+  from `U_q(𝔰𝔩₂)`, to identify it with the cabled crossing through `q`-Schur–Weyl duality.
+- Rigidity should then run over `TL_{kn}` (semisimple off the roots of unity) rather than
+  `H_{kn}`; the `ℂ²` KZ representation factors through TL because the `𝔰𝔩₂` residue
+  `P − ½` is an affine function of `e_i`.
 
 ## Cost and risk
 
-Step 1: one or two sessions. Step 3: small, reuses the `ℂ²` assembly. Step 4: bookkeeping.
+Step 1: about one session (mostly in the corpus, see above). Step 3: small, reuses the `ℂ²` assembly. Step 4: bookkeeping.
 Step 2 is research-scale: multi-point asymptotics of KZ solutions are not in Mathlib or the
 corpus. Risk: the cluster-collision analysis may need a regular-singular theory in several
 variables; fallback is an iterated two-point collision (collide one point at a time into the
