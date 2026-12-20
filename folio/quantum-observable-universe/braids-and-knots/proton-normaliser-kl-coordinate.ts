@@ -21,7 +21,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:proton-normaliser-kl-coordinate",
   title:
-    "The proton normaliser $q^{-3}$ as a derivative in an integral, bar-invariant coordinate",
+    "The Borromean normaliser $q^{-3}$ as a derivative in an integral, bar-invariant coordinate",
   uses: ["def:f-bor-borromean-observable", "def:bar-involution"],
   cites: ["kazhdan-lusztig1979", "geer-patureau-mirand-turaev-2009"],
   authorNotes: [

@@ -3,12 +3,12 @@
   "description": "Unipotent rigidity (owner-directed): the unipotent part of the T2 monodromy carries no naturality freedom. U1 regular rep of H_2(i) = Jordan (intrinsic); U2 full twist = PL transvection 1+2N (exact); U3 the Jordan module is unique up to iso (constructive, both branches); U4 skein holds identically, two classes, monodromy selects Jordan. R1 closed in full; the wall's surviving open content is exactly R2 (pure physics provenance, phase-4, owner-gated). Nothing wired.",
   "auditOnly": "docs/audits/2026-07-19-alpha-em-unipotent-rigidity.md",
   "tier": "symbolic-exact (constructive rigidity on the full parameter family)",
-  "computedAt": "2026-07-19T03:46:01.499417+00:00",
-  "commitSha": "c5e0d8f61dc8b5c32f3e930f5d20ca0c9125f001",
+  "computedAt": "2026-12-20T21:33:39.640557+00:00",
+  "commitSha": "2079e4041b05d543803aa9054d0a72cd84523850",
   "engine": "sympy",
-  "engineVersion": "1.14.0",
+  "engineVersion": "sympy 1.14.0",
   "scriptFile": "alpha_em_unipotent_rigidity_probe.py",
-  "scriptHash": "01032166a851",
+  "scriptHash": "e0c15dc85866",
   "assertions": [
     {
       "name": "algebra_side_intrinsically_nonsemisimple",
@@ -44,5 +44,9 @@
   "context": {
     "follows": "#4072 (R1/N3); owner directive 'work on the only invisible piece'",
     "scope_guard": "R2 not asserted; no fit; nothing wired; 1/(8pi) stays phase-4"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }
