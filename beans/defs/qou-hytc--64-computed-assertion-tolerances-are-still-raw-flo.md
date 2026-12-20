@@ -2,7 +2,7 @@
 # qou-hytc
 $schema: bean/1.0.0
 title: 64 COMPUTED assertion tolerances are still raw float64 — a producer fix, not a serialization one
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -70,3 +70,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15: measured again (milestone drain, round 2)
 On main today: 9 computed (6+ significant-digit) float64 tolerances in 8 witnesses, down from 64. Only 3 producers are fresh by scriptHash. PR (this round) carries those 3 tolerances as mpf via fmt(), which is the honest fix this bean names: qbeta_5two_v3_from_borel_poles_probe (witness regenerated, tolerance only, values unchanged), qbeta_habiro_residual_probe and q_beta_predicted (source only). The habiro re-run moves σ_theory (bean qou-h9rd), and q_beta_predicted cannot run (bean qou-b7wd). The other 5 witnesses are self-stale and are re-run under card R.
+
+## 2026-12-20: claimed (thread "Drain the stability backlog chores")
+Measured on main: 6 computed float tolerances left. Fixing the molecular-trefoil-scan tolerances first (exact decimal strings).
