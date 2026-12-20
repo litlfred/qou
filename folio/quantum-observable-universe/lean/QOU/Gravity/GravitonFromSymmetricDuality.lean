@@ -15,9 +15,9 @@ Content block: `def:graviton` (`knots-particles-confinement/graviton.md`), bean 
 
 The corpus does not construct `P₀`. This file shows that **one datum** constructs
 both `P₀` and `g`: a point / copoint pair `η : U ⟶ Y`, `ε : Y ⟶ U` with
-`η ≫ ε = d • 𝟙 U`, `d ≠ 0`, both fixed by `s` (the coevaluation of the residual
+`η ≫ ε = d • 𝟙 U` with `d` a unit (inverse `d⁻¹` given), both fixed by `s` (the coevaluation of the residual
 lies in its symmetric square). Then `P₀ := d⁻¹ • (ε ≫ η)` is the existing
-`PointCopoint.proj`, and `g := s - P₀` satisfies every equation above
+`UnitPointCopoint.proj`, and `g := s - P₀` satisfies every equation above
 (`SymmetricResidualDuality.graviton_*`). Nonvanishing is reduced to a trace:
 `tr g = tr s - tr (𝟙 U)` (`tr_graviton`), so `g ≠ 0` whenever
 `tr s ≠ tr (𝟙 U)` (`graviton_ne_zero_of_tr`).
@@ -30,7 +30,7 @@ statement "a symmetric self-duality of the residual square gives a graviton".
 No monoidal structure, rigidity or trace construction is used: `s` and `E` enter
 only through the idempotent relations listed as hypotheses, which the symmetric
 monoidal case supplies (`residSq_symPart_idem` and naturality). Base ring: an
-arbitrary field `K` (§7c), no archimedean input, no measured value.
+arbitrary commutative ring `K` (§7c, ring-first), no archimedean input, no measured value.
 -/
 
 namespace QOU.Gravity
@@ -39,7 +39,7 @@ open CategoryTheory QOU.QuantumObservableUniverses
 
 universe v u
 
-variable {K : Type*} [Field K] {C : Type u} [Category.{v} C] [Preadditive C] [Linear K C]
+variable {K : Type*} [CommRing K] {C : Type u} [Category.{v} C] [Preadditive C] [Linear K C]
 
 /-- The single premise: a symmetric residual square `s`, the two-vacuum idempotent
 `E` orthogonal to it, and a point / copoint pair through `U` whose point and copoint
@@ -53,7 +53,7 @@ structure SymmetricResidualDuality (U Y : C) where
   s_comp_E : s ≫ E = 0
   E_comp_s : E ≫ s = 0
   /-- The trace-part datum `(η, ε, d)`. -/
-  P : PointCopoint K U Y
+  P : UnitPointCopoint K U Y
   pt_comp_s : P.pt ≫ s = P.pt
   s_comp_copt : s ≫ P.copt = P.copt
 
@@ -71,12 +71,12 @@ theorem P0_idem : D.P0 ≫ D.P0 = D.P0 := D.P.proj_idem
 
 /-- `s ≫ P₀ = P₀`. -/
 theorem s_comp_P0 : D.s ≫ D.P0 = D.P0 := by
-  unfold P0 PointCopoint.proj
+  unfold P0 UnitPointCopoint.proj
   rw [Linear.comp_smul, ← Category.assoc, D.s_comp_copt]
 
 /-- `P₀ ≫ s = P₀`. -/
 theorem P0_comp_s : D.P0 ≫ D.s = D.P0 := by
-  unfold P0 PointCopoint.proj
+  unfold P0 UnitPointCopoint.proj
   rw [Linear.smul_comp, Category.assoc, D.pt_comp_s]
 
 theorem graviton_idem : D.graviton ≫ D.graviton = D.graviton := by

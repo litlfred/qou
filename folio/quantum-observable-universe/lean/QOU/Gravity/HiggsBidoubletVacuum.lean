@@ -17,7 +17,8 @@ as copoint, rather than the doublet `A` itself.
 * `coevaluation_ne_zero`: for an exact pairing `(A, B)` with `𝟙 A ≠ 0`, the
   coevaluation `𝟙 ⟶ A ⊗ B` is nonzero (zig-zag). So `A ⊗ B` does carry one.
 * `bidoubletVacuum` (definition): the vacuum pairing on `A ⊗ B` with point `η_ A B`,
-  copoint `ε_ B A`, given that their composite is an invertible scalar `t`
+  copoint `ε_ B A`, given that their composite is a scalar `t` that is a unit of the
+  commutative ring `K`
   (the quantum dimension of `A`).
 
 The one premise left is that the vacuum is a morphism of the category, not a vector
@@ -56,19 +57,21 @@ theorem coevaluation_ne_zero [Preadditive C] [MonoidalCategory C] [MonoidalPread
 
 /-- **Definition (Higgs bidoublet vacuum).** The vacuum pairing on `X_H = A ⊗ B`
 (with `B` the dual of `A`): point the coevaluation `η_ A B`, copoint the evaluation
-`ε_ B A`, pairing scalar `t`. -/
-def bidoubletVacuum (K : Type*) [Field K] [Preadditive C] [Linear K C] [MonoidalCategory C]
-    (A B : C) [ExactPairing A B] [ExactPairing B A] (t : K) (ht : t ≠ 0)
-    (hdim : η_ A B ≫ ε_ B A = t • 𝟙 (𝟙_ C)) : VacuumPairing K (A ⊗ B) where
+`ε_ B A`, pairing scalar `t`, a unit of the commutative ring `K` with inverse `tInv`. -/
+def bidoubletVacuum (K : Type*) [CommRing K] [Preadditive C] [Linear K C]
+    [MonoidalCategory C] (A B : C) [ExactPairing A B] [ExactPairing B A] (t tInv : K)
+    (ht : tInv * t = 1) (hdim : η_ A B ≫ ε_ B A = t • 𝟙 (𝟙_ C)) :
+    UnitVacuumPairing K (A ⊗ B) where
   pt := η_ A B
   copt := ε_ B A
   scalar := t
-  scalar_ne_zero := ht
+  scalarInv := tInv
+  scalarInv_mul := ht
   pt_comp_copt := hdim
 
-@[simp] theorem bidoubletVacuum_pt (K : Type*) [Field K] [Preadditive C] [Linear K C]
-    [MonoidalCategory C] (A B : C) [ExactPairing A B] [ExactPairing B A] (t : K) (ht : t ≠ 0)
-    (hdim : η_ A B ≫ ε_ B A = t • 𝟙 (𝟙_ C)) :
-    (bidoubletVacuum K A B t ht hdim).pt = η_ A B := rfl
+@[simp] theorem bidoubletVacuum_pt (K : Type*) [CommRing K] [Preadditive C] [Linear K C]
+    [MonoidalCategory C] (A B : C) [ExactPairing A B] [ExactPairing B A] (t tInv : K)
+    (ht : tInv * t = 1) (hdim : η_ A B ≫ ε_ B A = t • 𝟙 (𝟙_ C)) :
+    (bidoubletVacuum K A B t tInv ht hdim).pt = η_ A B := rfl
 
 end QOU.Gravity.HiggsBidoublet
