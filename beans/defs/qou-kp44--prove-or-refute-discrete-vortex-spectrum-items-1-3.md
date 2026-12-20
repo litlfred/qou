@@ -2,13 +2,14 @@
 # qou-kp44
 $schema: bean/1.0.0
 title: 'Prove or refute: discrete vortex spectrum items 1-3 (q-Laplacian eigenvalues, intensity levels, ladder transitions)'
-status: todo
+status: in-progress
 type: task
+priority: normal
 tags:
     - conjecture
     - fluid-dynamics
 created_at: 2026-12-08T00:10:44Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-20T11:39:19Z
 parent: b9cj
 ---
 

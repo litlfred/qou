@@ -1,13 +1,14 @@
 ---
 # qou-wzjf
 $schema: bean/1.0.0
-title: 'Re-home Corollary / Practical consequence of prf:spectral-sequence-collapse as a remark'
-status: todo
+title: Re-home Corollary / Practical consequence of prf:spectral-sequence-collapse as a remark
+status: in-progress
 type: task
+priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:46Z
-updated_at: 2026-11-29T16:33:46Z
+updated_at: 2026-12-20T11:39:20Z
 parent: qou-uisz
 ---
 

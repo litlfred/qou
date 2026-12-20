@@ -1,13 +1,14 @@
 ---
 # qou-kdos
 $schema: bean/1.0.0
-title: 'Open conjecture conj:categorical-fourier-exists — Wick-rotated Laplace transform is a categorical Fourier transform'
-status: todo
+title: Open conjecture conj:categorical-fourier-exists — Wick-rotated Laplace transform is a categorical Fourier transform
+status: in-progress
 type: task
+priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-08T00:26:42Z
-updated_at: 2026-12-08T00:26:42Z
+updated_at: 2026-12-20T11:39:18Z
 parent: qou-u3jb
 ---
 

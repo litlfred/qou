@@ -2,12 +2,13 @@
 # qou-w7qw
 $schema: bean/1.0.0
 title: 'Conjecture: monoidality of the categorical Laplace transform'
-status: todo
+status: in-progress
 type: task
+priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-08T00:28:48Z
-updated_at: 2026-12-08T00:28:48Z
+updated_at: 2026-12-20T11:39:19Z
 parent: qou-u3jb
 ---
 

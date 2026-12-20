@@ -2,12 +2,13 @@
 # qou-kz9i
 $schema: bean/1.0.0
 title: 'embeddability-closure: spectral-filter remark genus claims and localisation hypothesis'
-status: todo
+status: in-progress
 type: task
+priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:53Z
-updated_at: 2026-11-29T16:33:53Z
+updated_at: 2026-12-20T11:39:20Z
 parent: qou-uisz
 ---
 
