@@ -1,0 +1,5 @@
+An entry of a product is a sum over paths, $(AB)_{ij} = \sum_k A_{ik} B_{kj}$, and [the max-plus lemma](#lem:degree-max-plus-homomorphism) says what the degree does to sums and products of polynomials with positive leading coefficient. The proof only has to set aside the paths that contribute nothing.
+
+A term $A_{ik}B_{kj}$ with a zero factor is zero, so $(AB)_{ij} = \sum_{k \in S_{ij}} A_{ik}B_{kj}$. If $S_{ij}$ is empty this sum is empty, which is item 2. For $k \in S_{ij}$ both factors are nonzero, so both have positive leading coefficient; their product then has the product of the leading coefficients as its leading coefficient, which is positive, and its degree is $\deg A_{ik} + \deg B_{kj}$. When $S_{ij}$ is nonempty, the finite-sum part of the lemma applies to these terms: the sum has positive leading coefficient and its degree is the largest term degree, which is items 1 and 3. Item 1 for an empty $S_{ij}$ is the zero case.
+
+Item 4 is the same argument for $\mathrm{tr}(A) = \sum_i A_{ii}$: drop the zero diagonal entries and apply the finite-sum part of the lemma to the rest.
