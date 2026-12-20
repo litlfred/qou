@@ -195,7 +195,7 @@
   "QOU/Transcendental/BringsSurface/ComplexifiedCartanHitchinArchimedean.lean": 2,
   "QOU/Transcendental/BringsSurface/ConditionalCorollaries.lean": 7,
   "QOU/Transcendental/BringsSurface/IdentityTheorem.lean": 4,
-  "QOU/Transcendental/BringsSurface/OhtsukiKappaDependence.lean": 6,
+  "QOU/Transcendental/BringsSurface/OhtsukiKappaDependence.lean": 0,
   "QOU/Transcendental/BringsSurface/QRHReebPeriodicityAndExplicitTail.lean": 7,
   "QOU/Transcendental/BringsSurface/ScratchZeta5.lean": 7,
   "QOU/Transcendental/BringsSurface/Zeta5ResidueMonodromyReal.lean": 0,
