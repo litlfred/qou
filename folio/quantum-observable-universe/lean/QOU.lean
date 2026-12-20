@@ -4410,6 +4410,17 @@ import QOU.Transcendental.MathlibExt.HadamardFactorization
 import QOU.Transcendental.MathlibExt.HadamardZeroFree
 import QOU.Transcendental.MathlibExt.HalfPlaneNonCancellation
 import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity
+import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.ΒLtPi
+import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.ΓLtPi
+import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.SinΑPos
+import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.SinΒPos
+import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.SinΓPos
+import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.CotCyclicSumEqOne
+import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.CotAddCotEq
+import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.CotAddCotPos
+import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.HessianNegDefinite
+import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.HessianDetEqOne
+import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.DetEqOneAtOctahedron
 import QOU.Transcendental.MathlibExt.ImplicitScalar
 import QOU.Transcendental.MathlibExt.JensenZeroCounting
 import QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking
