@@ -206,8 +206,11 @@ def gap_cell(R0, R1, beta, N_rad=14, N_ang=12):
     p0 = F((p0.numerator * 10 ** 12) // p0.denominator, 10 ** 12)
     assert p0 * p0 <= x
     Ma, Ga, Ka, ca = CS.angular(p0, N_ang)
-    for bfac in (F(1), F(4, 3), F(2, 3), F(1, 2)):
-        b = max(F(1, 8), F(round(bfac * p0 * 8), 8))
+    # b scaled to p0 first (what certifies for R >= 1), then fixed b for small R, where the
+    # radial bound needs a faster weight than e^{-p0 t} (diagnosed 2026-12-20 on [0.6, 1]).
+    bs = [max(F(1, 8), F(round(bfac * p0 * 8), 8)) for bfac in (F(1), F(4, 3), F(2, 3), F(1, 2))]
+    bs += [b for b in (F(1), F(5, 4), F(3, 2), F(2)) if b not in bs]
+    for b in bs:
         Mr, Gr, Kr, cr = CS.radial(R1, p0, b, N_rad)
 
         def ok(first_rad, first_ang):

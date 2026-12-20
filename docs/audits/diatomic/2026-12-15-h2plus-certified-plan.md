@@ -266,7 +266,7 @@ Next, step 2: the correction terms over a cell.
 ## C5.4 results: certified corrected levels close the Born–Oppenheimer gap (2026-12-16)
 Scripts: [`certify_c54_cell.py`](../../../computations/probes/h2plus/certify_c54_cell.py) and [`certify_c54_run.py`](../../../computations/probes/h2plus/certify_c54_run.py) for the cells, then [`certify_c54_levels.py`](../../../computations/probes/h2plus/certify_c54_levels.py) and [`certify_c54.py`](../../../computations/probes/h2plus/certify_c54.py) for the levels. The cell data is in `c54/cell-*.jsonl` (6,000+ C2 grid cells) and the witness is `h2plus-certified-c54.witness.json`. Everything is exact rationals.
 
-**Cells.** 20 cells cover R ∈ [1, 6.1]: 0.2 wide up to R = 4, then 0.4 to 0.5. On every C2 grid cell inside them, each correction term (E_ad, E_MV, E_D, W_∥, W_⊥/R²) is enclosed for every R in that grid cell. Near equilibrium the ΔU widths are 4–9 × 10⁻⁷ E_h. Below R = 1 the one-shot cell gap certificate does not close, because the 2sσ_g and 3dσ_g levels crowd β. So the model switches the corrections on from R = 1. The v ≤ 2 states have negligible weight below R = 1, but that is stated here, not certified.
+**Cells.** 22 cells cover the whole C3 window R ∈ [0.6, 6.1]: 0.2 wide up to R = 4, then 0.4 to 0.5. On every C2 grid cell inside them, each correction term (E_ad, E_MV, E_D, W_∥, W_⊥/R²) is enclosed for every R in that grid cell. Near equilibrium the ΔU widths are 4–9 × 10⁻⁷ E_h. Until 2026-12-20 the cells started at R = 1, because the cell gap certificate failed on [0.6, 1]. The cause was the radial weight of the separated bound: e^{−bt} with b tied to p₀, which decays too slowly when R is small. With b allowed up to 2 (b = 1 works), the certificate closes on [0.6, 0.8] and [0.8, 1.0] at β = −4/5, and both cells certify (`certified_cell.gap_cell`).
 
 **Levels.** The effective Hamiltonian is H = −(d/dR)c(R)(d/dR) + U + ΔU + N(N+1)c_⊥(R)/R², with c = 1/(2μ) − W_∥/μ² and c_⊥ = 1/(2μ) − W_⊥/(μ²R²). It is the probes' preregistered model.
 - **Upper bounds.** C3 Ritz with each coefficient bounded above cell by cell, plus exact inertia.
@@ -275,20 +275,20 @@ Scripts: [`certify_c54_cell.py`](../../../computations/probes/h2plus/certify_c54
 
 | observable (cm⁻¹) | Born–Oppenheimer (C3) | corrected (C5.4) | measured / exploratory |
 |---|---|---|---|
-| ΔG₁/₂ | [2192.0187, 2192.0239] | **[2190.9865, 2191.2657]** | 2191.126614(17) measured; 2191.1362 probe |
-| G₂ − G₀ | [4256.7073, 4256.7125] | [4254.8907, 4255.1890] | 4255.0592 probe |
-| N = 1 | [58.2625, 58.2679] | [58.1055, 58.3627] | 58.2341 probe |
-| N = 2 | [174.3283, 174.3336] | [174.1099, 174.3661] | 174.2380 probe |
+| ΔG₁/₂ | [2192.0187, 2192.0239] | **[2190.9692, 2191.2716]** | 2191.126614(17) measured; 2191.1362 probe |
+| G₂ − G₀ | [4256.7073, 4256.7125] | [4254.8637, 4255.1950] | 4255.0592 probe |
+| N = 1 | [58.2625, 58.2679] | [58.0995, 58.3687] | 58.2341 probe |
+| N = 2 | [174.3283, 174.3336] | [174.1039, 174.3721] | 174.2380 probe |
 
 **What exactly is proved (owner rule: no unproved or empirical step inside a proof).**
-- **Theorem C5.4.** Bounds are proved for the eigenvalues of the operator H_w. In H_w the corrections are *defined* to act on R ∈ [1, 61/10] and to vanish outside it. This is a definition of the model, not an approximation inside the proof, and no assumption about R < 1 is used.
-- **Hypothesis H_cut (named, not proved).** Switching the corrections on for R < 1 (and R > 61/10) changes the v ≤ 2 levels by much less than the interval widths. This hypothesis is needed only to read Theorem C5.4 as a statement about the full effective Hamiltonian. It is tracked as open work and is not used in any proof.
+- **Theorem C5.4.** Bounds are proved for the eigenvalues of the operator H_w. In H_w the corrections are *defined* to act on the C3 window R ∈ [3/5, 61/10] and to vanish outside it. This is a definition of the model, not an approximation inside the proof. Since 2026-12-20 the window is the whole C3 window; before, it was [1, 61/10].
+- **Hypothesis H_cut (named, not proved).** Switching the corrections on outside the C3 window, for R < 3/5 and R > 61/10, changes the v ≤ 2 levels by much less than the interval widths. This hypothesis is needed only to read Theorem C5.4 as a statement about the full effective Hamiltonian. It is tracked as open work and is not used in any proof.
 - **Measured value.** The measured fundamental is a comparison made after the theorem. It enters no step of any proof.
 
-**Result.** The certified Born–Oppenheimer fundamental lies 0.892 to 0.897 cm⁻¹ above the measured value. The certified corrected fundamental contains the measured value, within [−0.140, +0.139] cm⁻¹ of it. All exploratory corrected values lie inside their intervals.
+**Result.** The certified Born–Oppenheimer fundamental lies 0.892 to 0.897 cm⁻¹ above the measured value. The certified corrected fundamental contains the measured value, within [−0.157, +0.145] cm⁻¹ of it. All exploratory corrected values lie inside their intervals.
 - The measured value enters only this comparison, never a proof.
 - QED (α³), relativistic recoil and the second-order nonadiabatic potential are outside the model. The probes estimate them at about 0.01 cm⁻¹, below the present width.
-- The width (about 0.28 cm⁻¹) comes almost entirely from the ΔU enclosures, mainly the weighted ‖|r|∇δ‖ term of the adiabatic derivative. A larger electronic basis is the direct way to tighten it.
+- The width (about 0.30 cm⁻¹) comes almost entirely from the ΔU enclosures, mainly the weighted ‖|r|∇δ‖ term of the adiabatic derivative. A larger electronic basis is the direct way to tighten it.
 
 ## Exploratory probes retired (2026-12-20)
 

@@ -50,10 +50,10 @@ def assemble():
     meas = mp.mpf(INP["measured_fundamental_cm"]["value"])
     out = {"computation": "h2plus-certified-c54", "issue": 14736, "arithmetic": "exact rationals",
            "model": "BO + adiabatic + nonadiabatic R-dependent masses (W_par, W_perp) + one-electron alpha^2 "
-                    "(mass-velocity, Darwin), corrections on R in [1, 61/10]; not included: QED (alpha^3), "
+                    "(mass-velocity, Darwin), corrections on R in [3/5, 61/10] (the whole C3 window); not included: QED (alpha^3), "
                     "relativistic recoil, the second-order nonadiabatic potential",
-           "theorem": "bounds on the eigenvalues of H_w, whose corrections are DEFINED to act on [1, 61/10] only",
-           "hypothesis_H_cut": "named, unproved, used in no proof: corrections for R < 1 and R > 61/10 change the v <= 2 levels by much less than the widths; needed only to read the theorem as a statement about the full effective Hamiltonian",
+           "theorem": "bounds on the eigenvalues of H_w, whose corrections are DEFINED to act on the C3 window [3/5, 61/10] only",
+           "hypothesis_H_cut": "named, unproved, used in no proof: corrections for R < 3/5 and R > 61/10 (outside the C3 window) change the v <= 2 levels by much less than the widths; needed only to read the theorem as a statement about the full effective Hamiltonian",
            "measured_value_role": "comparison after the theorem; enters no proof",
            "levels_Eh": {f"N{N}v{v}": [mp.nstr(mpq(lv(tab, N, v)[0]), 15), mp.nstr(mpq(lv(tab, N, v)[1]), 15)]
                          for N in range(3) for v in range(3)},

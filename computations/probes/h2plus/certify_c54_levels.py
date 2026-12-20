@@ -4,10 +4,11 @@
 The model (the effective Hamiltonian of the exploratory probes, preregistered there):
   H_w = -(d/dR) c(R) (d/dR) + U(R) + dU(R) + N(N+1) c_perp(R) / R^2,
   c = 1/(2mu) - W_par/mu^2,  c_perp = 1/(2mu) - W_perp/(mu^2 R^2),  dU = E_ad + E_MV + E_D,
-with the corrections switched on over [1, 61/10] (outside it H_w is the BO operator; the vibrational
-states v <= 2 have negligible weight there, but that statement is not certified). Below R = 1 the
-one-shot cell gap certificate of C5.4b does not close (the 2s/3d sigma_g pair crowds the window), so
-the corrections are not certified there.
+with the corrections switched on over the C3 window [3/5, 61/10] (outside it H_w is the BO operator;
+the vibrational states v <= 2 have negligible weight there, but that statement is not certified).
+Until 2026-12-20 the window started at R = 1: below it the one-shot cell gap certificate of C5.4b did
+not close. The cause was the radial weight e^{-b t} with b tied to p0, which is too slow at small R;
+with b up to 2 the certificate closes on [3/5, 1] too.
 Inputs, all proved: the C2 envelope U_lo <= U <= U_hi, and per C2 grid cell the C5.4b enclosures of dU,
 W_par and W_perp/R^2 (c54/cell-*.jsonl, certify_c54_cell.py).
 
@@ -54,7 +55,7 @@ def load_corr():
     return rows
 
 
-CORR_LO = F(1)                      # corrections switched on over [CORR_LO, 61/10]
+CORR_LO = F(3, 5)                   # corrections switched on over [CORR_LO, 61/10], the whole C3 window
 
 
 def lookup(rows, keys, R0, R1):
