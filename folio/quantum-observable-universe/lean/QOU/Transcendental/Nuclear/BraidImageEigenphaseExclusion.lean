@@ -99,6 +99,8 @@ would seem to have an escape.  It does not: the unimodular-spectrum requirement
 `q`-dependent normalisation survives, and `tr M = ± tr ρ(w)` is a Laurent
 polynomial after all.  (Assertion 11 of the probe, exact.)  The hypothesis below
 lets `P` be **any** real polynomial, so the `±` is already covered.
+
+The archimedean continuity steps the algebraic lemmas use (`alphaOf_continuousOn`, `zC_continuousOn`, `zD_continuousOn`, `surjective_nonpos_of_growth`) stay here. The other 6 statement(s) of this file are one per module in the `BraidImageEigenphaseExclusion/` chain; import `QOU.Transcendental.Nuclear.BraidImageEigenphaseExclusion.NoBraidCharacterD` for all of them.
 -/
 
 namespace QOU.QBeta.BraidImageEigenphase
@@ -110,87 +112,6 @@ open Real Polynomial
 No Laurent polynomial in `s` agrees with `2 cos (α s)` on `[1,∞)` when `α`
 attains every non-positive value there.  Nothing below mentions a Markov
 parameter; this is the convention-independence. -/
-
-/-- `cos` at a non-positive even multiple of `π` is `1`. -/
-private theorem cos_neg_two_pi_mul (k : ℕ) : Real.cos (-((k : ℝ) * (2 * π))) = 1 := by
-  rw [Real.cos_neg, Real.cos_nat_mul_two_pi]
-
-/-- `cos` at an odd multiple of `π` is `−1`. -/
-private theorem cos_pi_add_nat_two_pi (k : ℕ) :
-    Real.cos (π + (k : ℝ) * (2 * π)) = -1 := by
-  induction k with
-  | zero => simp
-  | succ n ih =>
-      have e : π + ((n + 1 : ℕ) : ℝ) * (2 * π) = (π + (n : ℝ) * (2 * π)) + 2 * π := by
-        push_cast; ring
-      rw [e, Real.cos_add_two_pi, ih]
-
-/-- `cos` at a non-positive odd multiple of `π` is `−1`. -/
-private theorem cos_neg_two_pi_mul_add_pi (k : ℕ) :
-    Real.cos (-((k : ℝ) * (2 * π) + π)) = -1 := by
-  rw [Real.cos_neg, add_comm, cos_pi_add_nat_two_pi]
-
-/-- **The core exclusion.**  If `α` attains every non-positive real on `[1,∞)`,
-then `2 cos (α ·)` is not a Laurent polynomial `P(s)/s^N` there. -/
-theorem no_laurent_of_surjective_nonpos
-    (α : ℝ → ℝ)
-    (hsurj : ∀ y : ℝ, y ≤ 0 → ∃ s : ℝ, 1 ≤ s ∧ α s = y)
-    (P : ℝ[X]) (N : ℕ)
-    (heq : ∀ s : ℝ, 1 ≤ s → 2 * Real.cos (α s) = P.eval s / s ^ N) :
-    False := by
-  -- A point of `[1,∞)` where `2 cos (α ·)` takes value `v` forces
-  -- `(P - C v * X^N).IsRoot`.
-  have root_of : ∀ (v s : ℝ), 1 ≤ s → 2 * Real.cos (α s) = v →
-      (P - C v * X ^ N).IsRoot s := by
-    intro v s hs hv
-    have hs0 : (0 : ℝ) < s := lt_of_lt_of_le zero_lt_one hs
-    have hpow : (s : ℝ) ^ N ≠ 0 := pow_ne_zero _ (ne_of_gt hs0)
-    have : P.eval s / s ^ N = v := by rw [← heq s hs, hv]
-    have hPv : P.eval s = v * s ^ N := by
-      field_simp at this; linarith [this]
-    simp [Polynomial.IsRoot, hPv]
-  -- From a family of witnesses with pairwise distinct `α`-values we get an
-  -- infinite root set, hence `P = C v * X^N`.
-  have forced : ∀ (v : ℝ) (y : ℕ → ℝ), (∀ k, y k ≤ 0) → Function.Injective y →
-      (∀ k, Real.cos (y k) = v / 2) → P = C v * X ^ N := by
-    intro v y hnonpos hinj hcos
-    choose f hf1 hf2 using fun k : ℕ => hsurj (y k) (hnonpos k)
-    have hfinj : Function.Injective f := by
-      intro a b hab
-      exact hinj (by rw [← hf2 a, ← hf2 b, hab])
-    have hmem : ∀ k : ℕ, f k ∈ {x : ℝ | (P - C v * X ^ N).IsRoot x} := by
-      intro k
-      refine root_of v (f k) (hf1 k) ?_
-      rw [hf2 k, hcos k]; ring
-    have hinf : {x : ℝ | (P - C v * X ^ N).IsRoot x}.Infinite :=
-      Set.infinite_of_injective_forall_mem hfinj hmem
-    have := Polynomial.eq_zero_of_infinite_isRoot (P - C v * X ^ N) hinf
-    linear_combination (norm := ring_nf) this
-  -- Even multiples of `2π`: `cos = 1`, so `P = C 2 * X^N`.
-  have hEven : P = C 2 * X ^ N := by
-    refine forced 2 (fun k => -((k : ℝ) * (2 * π))) (fun k => ?_) (fun a b hab => ?_)
-      (fun k => by rw [cos_neg_two_pi_mul k]; norm_num)
-    · have : (0 : ℝ) ≤ (k : ℝ) * (2 * π) := by positivity
-      linarith
-    · have hpi : (0 : ℝ) < 2 * π := by positivity
-      have : (a : ℝ) * (2 * π) = (b : ℝ) * (2 * π) := by linarith [neg_injective hab]
-      exact_mod_cast mul_right_cancel₀ (ne_of_gt hpi) this
-  -- Odd multiples of `π`: `cos = -1`, so `P = C (-2) * X^N`.
-  have hOdd : P = C (-2 : ℝ) * X ^ N := by
-    refine forced (-2) (fun k => -((k : ℝ) * (2 * π) + π)) (fun k => ?_) (fun a b hab => ?_)
-      (fun k => by rw [cos_neg_two_pi_mul_add_pi k]; norm_num)
-    · have h1 : (0 : ℝ) ≤ (k : ℝ) * (2 * π) := by positivity
-      have h2 : (0 : ℝ) < π := Real.pi_pos
-      linarith
-    · have hpi : (0 : ℝ) < 2 * π := by positivity
-      have : (a : ℝ) * (2 * π) = (b : ℝ) * (2 * π) := by linarith [neg_injective hab]
-      exact_mod_cast mul_right_cancel₀ (ne_of_gt hpi) this
-  -- `C 2 * X^N = C (-2) * X^N` is false: compare the `N`-th coefficient.
-  have : (2 : ℝ) = -2 := by
-    have h := hEven.symm.trans hOdd
-    have := congrArg (fun p : ℝ[X] => p.coeff N) h
-    simpa using this
-  norm_num at this
 
 /-! ## §2 — the two conventions
 
@@ -339,21 +260,5 @@ the braid image, so its character is a Laurent polynomial `P(s)/s^N` in the
 substrate variable, and it equals `2 cos α` because the spectrum is
 `{e^{±iα}}`.  Laurent polynomials **in `√q`** are allowed, so this covers
 `ℤ[q^{±1}]` and `ℤ[q^{±1/2}]` alike. -/
-
-/-- **Branch 1 is closed for convention C.** -/
-theorem no_braid_character_C (P : ℝ[X]) (N : ℕ)
-    (heq : ∀ s : ℝ, 1 ≤ s → 2 * Real.cos (alphaOf zC s) = P.eval s / s ^ N) :
-    False :=
-  no_laurent_of_surjective_nonpos (alphaOf zC) alphaC_surjective_nonpos P N heq
-
-/-- **Branch 1 is closed for convention D** — the canonical one. -/
-theorem no_braid_character_D (P : ℝ[X]) (N : ℕ)
-    (heq : ∀ s : ℝ, 1 ≤ s → 2 * Real.cos (alphaOf zD s) = P.eval s / s ^ N) :
-    False := by
-  refine no_laurent_of_surjective_nonpos (fun t => -(alphaOf zD t))
-    alphaD_neg_surjective_nonpos P N ?_
-  intro s hs
-  rw [Real.cos_neg]
-  exact heq s hs
 
 end QOU.QBeta.BraidImageEigenphase
