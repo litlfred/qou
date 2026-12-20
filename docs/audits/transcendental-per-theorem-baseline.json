@@ -184,7 +184,7 @@
   "QOU/Transcendental/BraidsAndKnots/KZEdge.lean": 5,
   "QOU/Transcendental/BraidsAndKnots/KZFunctorial.lean": 5,
   "QOU/Transcendental/BraidsAndKnots/KZHalfMonodromy.lean": 14,
-  "QOU/Transcendental/BraidsAndKnots/KZHexagon.lean": 37,
+  "QOU/Transcendental/BraidsAndKnots/KZHexagon.lean": 24,
   "QOU/Transcendental/BraidsAndKnots/KZHexagonCentral.lean": 7,
   "QOU/Transcendental/BraidsAndKnots/KZIntertwine.lean": 4,
   "QOU/Transcendental/BraidsAndKnots/KZPentagon.lean": 22,
