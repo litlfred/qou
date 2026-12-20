@@ -3218,6 +3218,13 @@ import QOU.Transcendental.BraidKnotOctonion.PLIsotopy
 import QOU.Transcendental.BraidKnotOctonion.PLLipschitz
 import QOU.Transcendental.BraidKnotOctonion.PLLipschitzPiecewise
 import QOU.Transcendental.BraidKnotOctonion.PLMapsTopology
+import QOU.Transcendental.BraidKnotOctonion.PLMapsTopology.ContinuousAffineMap
+import QOU.Transcendental.BraidKnotOctonion.PLMapsTopology.ContinuousOnConeFun
+import QOU.Transcendental.BraidKnotOctonion.PLMapsTopology.IsCompactPolyhedronIsCompact
+import QOU.Transcendental.BraidKnotOctonion.PLMapsTopology.IsLinearOnContinuousOn
+import QOU.Transcendental.BraidKnotOctonion.PLMapsTopology.IsPLContinuous
+import QOU.Transcendental.BraidKnotOctonion.PLMapsTopology.IsPolyhedronIsClosed
+import QOU.Transcendental.BraidKnotOctonion.PLMapsTopology.TriangulatesIsCompact
 import QOU.Transcendental.BraidKnotOctonion.PLMoiseAssembly
 import QOU.Transcendental.BraidKnotOctonion.PLMoiseGap
 import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexGlue

@@ -108,7 +108,7 @@
   "QOU/Transcendental/BraidKnotOctonion/PLIsotopy.lean": 8,
   "QOU/Transcendental/BraidKnotOctonion/PLLipschitz.lean": 3,
   "QOU/Transcendental/BraidKnotOctonion/PLLipschitzPiecewise.lean": 1,
-  "QOU/Transcendental/BraidKnotOctonion/PLMapsTopology.lean": 11,
+  "QOU/Transcendental/BraidKnotOctonion/PLMapsTopology.lean": 4,
   "QOU/Transcendental/BraidKnotOctonion/PLMoiseGap.lean": 2,
   "QOU/Transcendental/BraidKnotOctonion/PLMoveVertexGlue.lean": 10,
   "QOU/Transcendental/BraidKnotOctonion/PLMoveVertexNear.lean": 20,
