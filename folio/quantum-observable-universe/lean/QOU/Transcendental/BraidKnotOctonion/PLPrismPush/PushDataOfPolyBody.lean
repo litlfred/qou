@@ -1,6 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.PLPrismPush.IsPLPrismIsoTrack
 import QOU.Transcendental.BraidKnotOctonion.PLPolyPush
-import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove
+import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.DeltaEquivAmbientIsotopic
 
 /-!
 # `PLPrismPush`, step 13 of 13: `pushData_of_polyBody`

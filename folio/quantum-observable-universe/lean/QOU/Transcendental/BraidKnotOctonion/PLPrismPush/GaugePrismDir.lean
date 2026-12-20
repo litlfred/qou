@@ -1,6 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.PLPrismPush
 import QOU.Transcendental.BraidKnotOctonion.PLPolyPush
-import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove
+import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.DeltaEquivAmbientIsotopic
 
 /-!
 # `PLPrismPush`, step 2 of 13: `gauge_prism_dir`

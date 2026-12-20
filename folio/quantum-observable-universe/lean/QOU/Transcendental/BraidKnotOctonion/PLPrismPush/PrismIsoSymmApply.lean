@@ -1,6 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.PLPrismPush.PrismIsoApply
 import QOU.Transcendental.BraidKnotOctonion.PLPolyPush
-import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove
+import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.DeltaEquivAmbientIsotopic
 
 /-!
 # `PLPrismPush`, step 7 of 13: `prismIso_symm_apply`
