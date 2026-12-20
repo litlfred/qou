@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.BlochRigidity.Holomorphic
 import QOU.Transcendental.MassTheory.BlochRigidity.Regularity
+import QOU.Transcendental.MassTheory.BlochRigidity.Regularity.ContDiffOnOfFiveTerm
 import QOU.Transcendental.MassTheory.BlochSuslinComplex
 
 /-!

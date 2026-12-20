@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.IdealTetrahedronVolumeConcavity
 import QOU.Transcendental.BraidKnotOctonion.Clausen
+import QOU.Transcendental.BraidKnotOctonion.Clausen.HasDerivAtCl2
 
 /-!
 # `LobachevskyMaximum`, step 1 of 17: `continuous_Lob`

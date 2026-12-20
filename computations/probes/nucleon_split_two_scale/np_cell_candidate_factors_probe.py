@@ -27,10 +27,10 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "computations" / "substrate"))
 sys.path.insert(0, str(ROOT / "computations"))
 from codata_constants import M_E_MEV, M_P_MEV_VALIDATION  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 
 mp.dps = 50
-q = mpf(Q_50_DIGIT_STR)
+q = Q_MP
 b = log(q)
 tau_e = q**3 * (q**4 + 1) / (q**2 + 1)**2
 L_e = log(tau_e)

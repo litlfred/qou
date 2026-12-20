@@ -1,0 +1,69 @@
+{
+  "computation": "h2plus-nonadiabatic",
+  "issue": 14736,
+  "W_at_10": {
+    "R": "10/1",
+    "E_el": "-0.6005783755647332",
+    "W_par": "0.1339358513966031",
+    "W_perp_over_R2": "0.1216302905177191"
+  },
+  "W_at_2": {
+    "R": "2/1",
+    "E_el": "-1.102634214488182",
+    "W_par": "0.08667732079774914",
+    "W_perp_over_R2": "0.01889674355592348"
+  },
+  "pred_cm": {
+    "D0": "21379.3011414",
+    "dG12": "2191.09990909",
+    "G2mG0": "4254.9903504",
+    "N1": "58.2319507322",
+    "N2": "174.231598981"
+  },
+  "target_cm": {
+    "D0": "21379.2923402",
+    "dG12": "2191.0995188",
+    "G2mG0": "4254.9894998",
+    "N1": "58.2319517",
+    "N2": "174.2316018"
+  },
+  "residual_cm": {
+    "D0": "0.0088012",
+    "dG12": "0.00039029",
+    "G2mG0": "0.0008506",
+    "N1": "-9.6783e-7",
+    "N2": "-2.8192e-6"
+  },
+  "relative_error": {
+    "D0": "4.117e-7",
+    "dG12": "1.781e-7",
+    "G2mG0": "1.999e-7",
+    "N1": "-1.662e-8",
+    "N2": "-1.618e-8"
+  },
+  "neglected": "second-order nonadiabatic potential term (Pachucki-Komasa delta E_na)",
+  "assertions": [
+    {
+      "name": "NA0_W_at_10_within_5pct_of_1_8",
+      "passed": false
+    },
+    {
+      "name": "NA1_dG_residual_below_0.02",
+      "passed": true
+    },
+    {
+      "name": "NA2_N1_residual_below_0.0006",
+      "passed": true
+    },
+    {
+      "name": "NA3_D0_residual_below_0.05",
+      "passed": true
+    },
+    {
+      "name": "NA4_G2_residual_below_0.04",
+      "passed": true
+    }
+  ],
+  "durationMs": 396833,
+  "allPassed": false
+}

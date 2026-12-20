@@ -4,8 +4,8 @@ import Mathlib.GroupTheory.Coxeter.Length
 /-!
 # `QOU.BraidKnot.FirstPage` — the Iwahori–Hecke multiplication is length-filtered with graded algebra the nil-Coxeter algebra
 
-LaTeX label: `rem:gb-spectral-sequence-first-page` (interpreting `prop:gb-spectral-sequence`;
-bean `qou-6ks0`). Companion of `GBSpectralSequenceFirstPage`, which proves `d₀ = d_B` on
+LaTeX label: `prop:gb-spectral-sequence`, part (2)
+(bean `qou-6ks0`). Companion of `GBSpectralSequenceFirstPage`, which proves `d₀ = d_B` on
 `gr^p` for every algebra whose structure constants `c` satisfy `IsLengthFiltered ℓ c`, with
 `B` the algebra of `topPart ℓ c`. That file checks the hypothesis for `H₃(R, q)` from its
 explicit table. This file proves it for **every** Hecke algebra of a Coxeter group, from the

@@ -29,10 +29,10 @@ import mpmath as mp
 ROOT = Path(__file__).resolve().parents[3]
 for p in ("computations/substrate", "computations", "tools/qou-substrate/python"):
     sys.path.insert(0, str(ROOT / p))
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 
 mp.mp.dps = 50
-q0 = mp.mpf(Q_50_DIGIT_STR)
+q0 = Q_MP
 
 # ---------------------------------------------------------------- exact Laurent polynomials
 def padd(a, b, s=1):
