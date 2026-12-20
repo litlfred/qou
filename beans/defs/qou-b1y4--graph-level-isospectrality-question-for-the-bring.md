@@ -2,13 +2,13 @@
 # qou-b1y4
 $schema: bean/1.0.0
 title: Graph-level isospectrality question for the Bring graph (graph Sunada, Buser transplantation)
-status: in-progress
+status: todo
 type: task
 priority: low
 tags:
     - graph-theory
 created_at: 2026-11-29T16:10:09Z
-updated_at: 2026-12-20T11:19:22Z
+updated_at: 2026-12-20T11:22:55Z
 parent: qou-tpzf
 ---
 
