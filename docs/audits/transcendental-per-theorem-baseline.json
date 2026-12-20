@@ -30,7 +30,7 @@
   "QOU/Transcendental/BraidKnotOctonion/CechSubdivCover.lean": 23,
   "QOU/Transcendental/BraidKnotOctonion/CechSubdivMesh.lean": 18,
   "QOU/Transcendental/BraidKnotOctonion/Clausen.lean": 49,
-  "QOU/Transcendental/BraidKnotOctonion/ClausenValueBounds.lean": 10,
+  "QOU/Transcendental/BraidKnotOctonion/ClausenValueBounds.lean": 0,
   "QOU/Transcendental/BraidKnotOctonion/ContentVarianceLeadingConstant.lean": 5,
   "QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean": 3,
   "QOU/Transcendental/BraidKnotOctonion/DepthStratifiedWeightRequirements.lean": 5,
