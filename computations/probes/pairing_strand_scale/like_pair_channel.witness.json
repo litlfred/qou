@@ -1,0 +1,29 @@
+{
+ "Ymax": {
+  "1": "0",
+  "8a": "1",
+  "8s": "1",
+  "10": "1",
+  "10bar": "2",
+  "27": "2"
+ },
+ "contains_Y2": {
+  "1": false,
+  "8a": false,
+  "8s": false,
+  "10": false,
+  "10bar": true,
+  "27": true
+ },
+ "Y2_total_states": 4,
+ "I1_states_Y2": 3,
+ "I0_states_Y2": 1,
+ "I_of_highest_weight": {
+  "1": "0",
+  "8a": "1/2",
+  "8s": "1/2",
+  "10": "3/2",
+  "10bar": "0",
+  "27": "1"
+ }
+}

@@ -6,6 +6,7 @@ import BraidKnotOctonion.PLMaps
 import QOU.Transcendental.BraidKnotOctonion.PLMapsTopology
 import QOU.Transcendental.BraidKnotOctonion.PLIsotopy
 import QOU.Transcendental.BraidKnotOctonion.PLPush
+import QOU.Transcendental.BraidKnotOctonion.PLPush.PushSmulOfGaugeEqOne
 
 set_option autoImplicit false
 

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "king2012-tbc",
+  "type": "article-journal",
+  "title": "Tri-bimaximal-Cabibbo Mixing",
+  "author": [
+    {
+      "family": "King",
+      "given": "S. F."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.physletb.2012.10.028",
+  "URL": "https://doi.org/10.1016/j.physletb.2012.10.028",
+  "_comment": [
+    "arXiv:1205.0506. sin(theta13) = sin(theta_C)/sqrt(2) with tribimaximal solar and atmospheric angles. Volume and pages not verified in session 2026-12-18 (only the DOI); add them when checked."
+  ]
+}

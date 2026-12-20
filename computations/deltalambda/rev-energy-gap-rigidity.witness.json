@@ -1,6 +1,6 @@
 {
   "schema": "qou-witness/v1",
-  "computedAt": "2026-10-13T15:07:33.689325+00:00",
+  "computedAt": "2026-12-19T06:31:26.513733+00:00",
   "computation": "rev_energy_gap_rigidity_probe.py",
   "bean": "qou-hok7",
   "anchor": "physical_proton",
@@ -1314,5 +1314,8 @@
       "detail": "min P/(l E_2) = 0.90175 over the five n. The maximiser keeps a pair term comparable to the staircase's, which is what a pair-term lower bound would need; it does NOT establish such a bound"
     }
   ],
-  "verdict": "Rigidity established: the mean beta-gap of a maximiser is pinned to 2 + O(1/sqrt n) by an n^{3/2} quadratic energy penalty. The excess-scaling discriminator is reported as measured. No pair-term lower bound is claimed."
+  "verdict": "Rigidity established: the mean beta-gap of a maximiser is pinned to 2 + O(1/sqrt n) by an n^{3/2} quadratic energy penalty. The excess-scaling discriminator is reported as measured. No pair-term lower bound is claimed.",
+  "engine": "python",
+  "scriptHash": "f004eb8c15bc",
+  "commitSha": "5d48ea82186f3f0556c68310e1476f5da7ad2364"
 }

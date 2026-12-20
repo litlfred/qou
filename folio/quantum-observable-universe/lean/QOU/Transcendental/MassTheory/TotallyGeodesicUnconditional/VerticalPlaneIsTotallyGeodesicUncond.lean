@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.TotallyGeodesicFaces
+import QOU.Transcendental.MassTheory.TotallyGeodesicFaces.HemisphereIsTotallyGeodesic
 import QOU.Transcendental.MassTheory.HyperbolicGeodesicUniqueness
 
 /-!
