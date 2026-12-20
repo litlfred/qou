@@ -293,7 +293,7 @@
   "QOU/Transcendental/MassTheory/ClosureNormalisationDefect.lean": 5,
   "QOU/Transcendental/MassTheory/ComplexDilogReflectionExt.lean": 10,
   "QOU/Transcendental/MassTheory/ComplexVolumeFibreDescent.lean": 5,
-  "QOU/Transcendental/MassTheory/CyclicFaddeevZeta4PartnerBridge.lean": 10,
+  "QOU/Transcendental/MassTheory/CyclicFaddeevZeta4PartnerBridge.lean": 4,
   "QOU/Transcendental/MassTheory/DilogPartBAEAssembly.lean": 5,
   "QOU/Transcendental/MassTheory/DilogPartBAEFinal.lean": 4,
   "QOU/Transcendental/MassTheory/DilogPartBEulerTail.lean": 5,
