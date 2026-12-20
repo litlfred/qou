@@ -171,7 +171,10 @@ def main() -> int:
     wb.add_assertion("qstar_is_decay_sector_not_mass_mean",
                      computed="1" if decay_sector_independent else "0", expected="1", tolerance="0.5",
                      source=f"q* at {mp.nstr(frac * 100, 5)}% muon-ward != precision-weighted mass reconciliation ~0% (proton); q* is an independent decay-sector determination of q0")
-    wb.save()
+    from qou_substrate.witness import q0_comparison  # noqa: E402
+    wb.save(q0_comparison(  # both pins read on purpose (qou-po7i)
+        muon=qm, proton=qp,
+        reason="locates q* between the proton and muon pins; S is evaluated at both"))
     print("\n  RESULT: q* full-precision; hypersensitivity = 1/u³ ladder artifact (smooth prefactor 2.37);")
     print("          q* limited by experimental Q_β. Underlying decay projection is SMOOTH.")
     return 0

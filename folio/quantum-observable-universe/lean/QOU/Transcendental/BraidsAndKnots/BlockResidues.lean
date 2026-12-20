@@ -34,6 +34,8 @@ hexagon `hexagon_blocks` is the same evaluation). The block Casimirs, the pure-b
 (bean `qou-tnz5`).
 -/
 
+
+
 namespace QOU.KZ.BlockResidues
 
 open QOU.KZ.FuchsianFormal QOU.KZ.GLnResidues QOU.KZ.KZ4
@@ -147,3 +149,5 @@ theorem hexagon_blocks (hc : Transcendental ℚ c) {X1 X2 X3 : Finset L}
 end Hexagon
 
 end QOU.KZ.BlockResidues
+
+

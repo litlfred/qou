@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.BringsSurface.JointGaloisBraidDischarged.centralCell_galois_braid_commute",
     validation: "not_checked",
   },
-  uses: [],
+  uses: ["conj:joint-galois-braid-action"],
   cites: [],
   tags: [
     "joint-action",
