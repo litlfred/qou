@@ -1,14 +1,13 @@
 ---
 # qou-ahsy
-$schema: bean/1.0.0
 title: 'Follow-up: el8w tranche 3 — Laplace resummation + Watson uniqueness (needs Gamma/measure-theory olean cone extension)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-12T23:09:45Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-20T10:55:42Z
 parent: qou-5vkl
 ---
 

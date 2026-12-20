@@ -1,12 +1,11 @@
 ---
 # qou-533j
-$schema: bean/1.0.0
 title: 'GAP: step-7 GB spectral sequence collapse is 2=2, probe finds E5'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-04T07:53:55Z
-updated_at: 2026-12-14T23:38:50Z
+updated_at: 2026-12-20T10:55:41Z
 parent: qou-rtxm
 ---
 
