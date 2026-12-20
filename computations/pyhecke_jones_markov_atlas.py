@@ -13,7 +13,14 @@ weights satisfying the Markov axiom.
 
 ## Method
 
-For n with p(n) partitions:
+Current (2026-12-15, issue #14781): y_λ is Wenzl's closed form
+(`markov/markov_weights_symbolic.y_lambda_symbolic`) evaluated at q0 in
+mpmath, and χ_λ comes from the MPFR Hoefsmit kernel. The cycle-type
+linear system described below is how the module first worked; under
+convention D it is rank-deficient for n ≥ 4 (y_λ = 0 for ℓ(λ) > 2), and
+it was solved in float64.
+
+Original method. For n with p(n) partitions:
   - p(n) partitions of n ↔ p(n) conjugacy classes of S_n ↔ p(n) cycle types
   - For each cycle type λ = (c_1, ..., c_r), build representative braid
     word: cycle (c_i) ↦ σ_a σ_{a+1} ... σ_{a+c_i-2}, concatenated with
@@ -54,23 +61,46 @@ import time
 from pathlib import Path
 
 import mpmath as mp
-import numpy as np
 import pyhecke_native as pn
 from sympy.utilities.iterables import partitions
+import sympy as sp
+from math import factorial
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-Q_PIN = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)
 # This producer never raised working precision, so every mpmath value in
-# it was built at mpmath's default 15 dps and the numbers it emits are
-# HONESTLY float64 — no fake precision to detect, no constant built too
-# early, so the padding / raw-float64 / import-time gates all pass it.
-# Gate: never_raises_dps_audit.py (bean qou-j6gb). Idempotent.
+# it was built at mpmath's default 15 dps. Gate: never_raises_dps_audit.py
+# (bean qou-j6gb). Idempotent.
 set_compute_dps()
 
-Q0_MPF = mp.mpf(json.load(Q_PIN.open())["derived_50_digit"]["q"])
-Q0_F64 = float(Q0_MPF)
+# Exact-arithmetic port (issue #14781). q0 is the proton pin (owner ruling
+# 2026-11-28) read through q_parameter; QOU_Q0_ANCHOR=muon switches it.
+# The weights y_λ are no longer a float64 solve of the cycle-type system
+# (which is rank-deficient for n ≥ 4 under convention D: y_λ = 0 for
+# ℓ(λ) > 2): they are Wenzl's closed form
+# (`markov_weights_symbolic.y_lambda_symbolic`, exact rational functions
+# of q) evaluated at q0 in mpmath, and the characters come from the MPFR
+# Hoefsmit kernel. Checked against `pn.tr_m_atomic_mpfr` (exact reduction)
+# on the A-fold Borromean braids at A = 2, 3, 4: agreement to 1e-69.
+from q_parameter import q_str  # noqa: E402
+_MARKOV = HERE / "markov"
+if str(_MARKOV) not in sys.path:
+    sys.path.insert(0, str(_MARKOV))
+import markov_weights_symbolic as _mws  # noqa: E402
+
+DPS = mp.mp.dps
+Q0_STR = q_str(DPS)
+Q0_MPF = mp.mpf(Q0_STR)
+
+
+def _q_string(q) -> str:
+    """q as a decimal string; a binary float is refused, not rounded in."""
+    if isinstance(q, float):
+        raise TypeError(
+            "solve_jones_markov_h_n takes q as an mpf or a decimal string, "
+            "not a float64 (issue #14781)")
+    return q if isinstance(q, str) else mp.nstr(mp.mpf(q), DPS)
 
 
 def partitions_of_descending(n: int) -> list[list[int]]:
@@ -102,74 +132,68 @@ def cycle_type_braid(parts: list[int]) -> list[tuple[int, int]]:
     return word
 
 
-def solve_jones_markov_h_n(n: int, q: float = Q0_F64, verbose: bool = False) -> dict:
-    """Solve Jones-Markov y_λ at H_n(q) via cycle-type linear system.
+def solve_jones_markov_h_n(n: int, q=None, verbose: bool = False) -> dict:
+    """Jones-Markov weights y_λ on H_n(q) at q (default: the pinned q0).
 
-    Returns:
+    Closed form (Wenzl's Schur principal specialization, convention D),
+    evaluated in mpmath at the compute precision. Returns:
         dict with keys:
-            n, q, num_partitions, partitions, y_lambda, dims,
-            condition_number, sum_y_dim, elapsed_seconds
+            n, q, num_partitions, partitions, y_lambda (decimal strings),
+            dims_classical, condition_number (None: no linear solve),
+            sum_y_dim, method, elapsed_seconds
     """
+    q_s = Q0_STR if q is None else _q_string(q)
     shapes = partitions_of_descending(n)
     P = len(shapes)
-
-    z_mark = q**3 / (q**2 + 1)
-
-    if verbose:
-        print(f"  H_{n}(q): {P} partitions, building {P}×{P} χ-matrix (rayon-parallel)...")
     t_start = time.time()
+    if verbose:
+        print(f"  H_{n}(q): {P} partitions, closed-form y_λ (Wenzl, convention D)...")
 
-    # Build χ-matrix using batched chi_lambdas_braid (rayon-parallel over partitions per row)
-    # A[i, j] = χ_{λ_j}(rep braid for λ_i)
-    A = np.zeros((P, P), dtype=np.float64)
-    for i, row_lam in enumerate(shapes):
-        word = cycle_type_braid(row_lam)
-        chi_row = pn.chi_lambdas_braid(shapes, word, q)
-        A[i, :] = chi_row
-        if verbose and (i + 1) % max(1, P // 10) == 0:
-            print(f"    row {i+1}/{P} ({time.time() - t_start:.1f}s)")
+    y_sym = _mws.y_lambda_symbolic(n)
+    q_sp = sp.Float(q_s, DPS + 10)
+    y = []
+    for sh in shapes:
+        expr = y_sym[tuple(sh)]
+        y.append(mp.mpf(0) if expr == 0
+                 else mp.mpf(str(sp.N(expr.subs(_mws.Q, q_sp), DPS + 10))))
 
-    # RHS: tr_M(rep for λ) = z^{n - r(λ)}
-    b = np.array([float(z_mark ** (n - len(sh))) for sh in shapes])
-
-    # Solve
-    cond = float(np.linalg.cond(A))
-    try:
-        y = np.linalg.solve(A, b)
-    except np.linalg.LinAlgError:
-        y, *_ = np.linalg.lstsq(A, b, rcond=None)
-
-    # Verify: Σ y_λ · dim_λ ≈ 1
-    dims_arr = pn.chi_lambdas_braid(shapes, [], q)
-    dims = [int(d + 0.5) for d in dims_arr]
-    sum_y_dim = float(sum(y[i] * dims[i] for i in range(P)))
-
-    elapsed = time.time() - t_start
+    # Classical dimensions f^λ (hook length formula), exact integers.
+    dims = []
+    for sh in shapes:
+        hs, _ = _mws.hooks_and_contents(list(sh))
+        prod = 1
+        for hk in hs:
+            prod *= hk
+        dims.append(factorial(n) // prod)
+    sum_y_dim = mp.fsum(y[i] * dims[i] for i in range(P))
 
     return {
         "n": n,
-        "q": q,
+        "q": q_s,
         "num_partitions": P,
         "partitions": [list(sh) for sh in shapes],
-        "y_lambda": y.tolist(),
+        "y_lambda": y,
         "dims_classical": dims,
-        "condition_number": cond,
+        "condition_number": None,
         "sum_y_dim": sum_y_dim,
-        "elapsed_seconds": elapsed,
+        "method": "closed form (Wenzl Schur principal specialization, convention D)",
+        "elapsed_seconds": time.time() - t_start,
     }
 
 
-def tr_M_via_atlas(atlas: dict, word: list[tuple[int, int]], q: float = None) -> float:
+def tr_M_via_atlas(atlas: dict, word: list[tuple[int, int]], q=None) -> mp.mpf:
     """Apply the Jones-Markov atlas to compute tr_M for an arbitrary braid word.
 
-    Returns Σ_λ y_λ · χ_λ(word) at q.
+    Returns Σ_λ y_λ · χ_λ(word) at q, with χ_λ from the MPFR kernel; shapes
+    whose weight vanishes identically (ℓ(λ) > 2) are not evaluated.
     """
-    if q is None:
-        q = atlas["q"]
-    y = atlas["y_lambda"]
-    shapes = atlas["partitions"]
-    chi_vals = pn.chi_lambdas_braid(shapes, word, q)
-    return float(sum(y[i] * chi_vals[i] for i in range(len(shapes))))
+    q_s = atlas["q"] if q is None else _q_string(q)
+    live = [(sh, yv) for sh, yv in zip(atlas["partitions"], atlas["y_lambda"])
+            if yv != 0]
+    if not live:
+        return mp.mpf(0)
+    chi_vals = pn.chi_lambdas_braid_mpfr([sh for sh, _ in live], word, q_s, DPS)
+    return mp.fsum(yv * mp.mpf(c) for (_, yv), c in zip(live, chi_vals))
 
 
 # ---- demo: solve H_6 (2H deuteron) on import for sanity ----
@@ -180,10 +204,10 @@ if __name__ == "__main__":
     atlas = solve_jones_markov_h_n(6, verbose=True)
     print()
     print(f"  num_partitions = {atlas['num_partitions']}")
-    print(f"  condition number = {atlas['condition_number']:.3e}")
-    print(f"  Σ y_λ · dim_λ = {atlas['sum_y_dim']:.10f}  (expected 1.0)")
+    print(f"  method = {atlas['method']}")
+    print(f"  Σ y_λ · dim_λ = {mp.nstr(atlas['sum_y_dim'], 20)}  (expected 1)")
     print(f"  elapsed = {atlas['elapsed_seconds']:.3f}s")
     print()
     print("  Sample y_λ:")
     for sh, d, yv in zip(atlas["partitions"][:5], atlas["dims_classical"][:5], atlas["y_lambda"][:5]):
-        print(f"    {tuple(sh)} (dim {d}): y = {yv:+.10f}")
+        print(f"    {tuple(sh)} (dim {d}): y = {mp.nstr(yv, 15)}")

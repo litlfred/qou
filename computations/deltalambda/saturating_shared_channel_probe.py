@@ -88,6 +88,13 @@ Audit: docs/audits/2026-07-14-saturating-shared-channel-derive-or-refute.md
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
 import json
 import sys
@@ -429,7 +436,7 @@ def main() -> int:
     wit.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         wit, script_path=__file__, engine=None, q0_anchor=False)
-    json.dump(wit, open(out, "w"), indent=1)
+    atomic_write_json(out, wit, indent=1, ensure_ascii=True)
     print(f"\nwitness -> {out.name}   allPassed: {wit['allPassed']}")
     return 0 if wit["allPassed"] else 1
 

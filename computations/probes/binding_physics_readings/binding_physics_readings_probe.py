@@ -120,7 +120,10 @@ one_body = F(1)   # flipping one strand changes sum_a t_z^a by 1
 two_body = F(n - 1)  # sum_{a<b}(t_z^a + t_z^b) = (n-1) T_z
 check("C5 two-body isovector term is x2 of one-body at n = 3", two_body / one_body == 2,
       f"ratio {two_body / one_body}")
-E0 = mp.mpf("4.22748")  # tower E0, MeV (corpus value, audit 2026-12-03 bond-letter comparison)
+# Tower E0, MeV, derived (was typed to 6 digits as 4.22748; bean qou-q5pf).
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "qbeta"))
+import qbeta_e0  # noqa: E402
+E0 = qbeta_e0.tower_summed()
 cell = 2 * E0 * lnq
 np_cmp = mp.mpf("1.29333")  # comparison only
 r3 = {"cell_2E0lnq0_MeV": mp.nstr(cell, 8), "arms": {}}

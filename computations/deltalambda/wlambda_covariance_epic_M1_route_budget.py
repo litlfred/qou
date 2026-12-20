@@ -41,6 +41,13 @@ quoted in its own witness and none of it is re-derived here. scope-(a); no fit;
 nothing wired; gap qou-k5r5 stays OPEN.
 """
 from __future__ import annotations
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 import time
@@ -226,7 +233,7 @@ def main():
             f"indistinguishable from it, not clearly past it.")
 
     ms = (time.monotonic_ns() - t0) // 1_000_000
-    (here / "m1-route-budget.witness.json").write_text(json.dumps({
+    atomic_write_json(here / "m1-route-budget.witness.json", {
         "q0Anchor": "independent",
         "q0AnchorReason": "No substrate pin enters this computation: neither the producer nor its transitive import cone inside computations/ references q_at, q_muon_at, Q_50_DIGIT_STR, q_parameter or resolve_q0_anchor outside comments (AST import-cone walk, 2026-09-03). The probe computes: M_1>0: does the telescoping route's BUDGET close? Synthesis, no sampling.",
         "probe": "m1_route_budget",
@@ -238,7 +245,7 @@ def main():
         "bound_total": nstr(S_same + B_opp, 10),
         "checks": checks, "passed": sum(1 for c in checks if c["pass"]),
         "total": len(checks), "ms": int(ms),
-    }, indent=1) + "\n")
+    }, indent=1, ensure_ascii=True)
     for c in checks:
         print(("  PASS  " if c["pass"] else "  FAIL  ") + c["name"] + " -- " + c["detail"])
     print()

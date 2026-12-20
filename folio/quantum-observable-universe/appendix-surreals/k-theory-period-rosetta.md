@@ -31,7 +31,7 @@ For a Bring-embeddable knot $K$ with shape parameter $z_K$, the field of definit
 |---|---|---|
 | $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ | $K_3^{\mathrm{ind}}(\mathbb{Q}(\zeta_6)) \otimes \mathbb{Q}$ | hyperbolic 3-mfd $S^3 \setminus 4_1$ |
 | Catalan $G = \mathrm{Cl}_2(\pi/2)$ | $K_3^{\mathrm{ind}}(\mathbb{Q}(\zeta_4)) \otimes \mathbb{Q}$ | Bloch regulator at 4th root of unity |
-| $\mathrm{Cl}_3(2\pi/5)$, $S_3(2\pi/5)$ | $K_5^{\mathrm{ind}}(\mathbb{Q}(\zeta_5)) \otimes \mathbb{Q}$ | open ([Geometric realisation of $\mathrm{Cl}_3(2\pi/5)$ as a Bring-natural depth-3 invariant](#conj:cl3-zeta5-geometric-realization)) |
+| $\mathrm{Cl}_3(2\pi/5)$, $S_3(2\pi/5)$ | $K_5^{\mathrm{ind}}(\mathbb{Q}(\zeta_5)) \otimes \mathbb{Q}$ | open ([Geometric realisation of $\mathrm{Cl}_3(2\pi/5)$ as a Bring-natural depth-3 invariant](#rem:cl3-zeta5-geometric-realization)) |
 | $\zeta(3)$ | $K_5^{\mathrm{ind}}(\mathbb{Q}) \otimes \mathbb{Q}$ | Borel regulator on $\mathbb{Q}$ |
 
 K-theory is introduced to provide the standard period-theoretic language. The two languages (Goncharov-Hopf-algebra vs Beilinson-K-theory) are fully equivalent modulo Beilinson's conjectures. The Hopf-algebra language is cleaner for structural relations between grouplikes. The K-theory language is cleaner for citing external results.

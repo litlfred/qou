@@ -1,7 +1,7 @@
-The Gröbner--Shirshov normal form coefficients are dimensionless Laurent polynomials in $q$. To connect them to observed energies, an energy scale $\mathfrak{E}_0$ (in MeV) is needed such that:
+The Markov trace of the nucleon difference is a dimensionless rational function of $q$. Under convention D it is $\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p}) = -h(q^4+1)/(2q(q^2+1))$ ([the neutron–proton difference in characters](#prop:deuteron-binding-dressing-proton-net)). To connect it to observed energies, an energy scale $\mathfrak{E}_0$ (in MeV) is needed such that:
 
 $$
-  |\Delta(\mathrm{net})| \times \mathfrak{E}_0
+  |\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})| \times \mathfrak{E}_0
   = 
   Q_{\beta}
   = 
@@ -9,14 +9,14 @@ $$
    \approx  0.7823 \text{MeV}.
 $$
 
-The framework records two candidate backup forms of $\mathfrak{E}_0$ built from CAL-1 ($m_e$) and CAL-2 ($q_0$) with no fourth empirical input: an order-zero ($N = 0$) form and a tower-summed form differing by the factor $1/(1 - \hbar_q^2) = q_0^2/(2q_0 - 1) \approx 1.0099$. Under Convention U-1 ([energy scale $E_0$ and the Planck time](#rem:energy-scale-planck)), the primary unit is the electron Hopf-link rewrite-share unit $m_e / f(q_0)$ with $f(q) = q^2(q^2 - 1)/(q^4 + 1) = q(q - 1)\,u(q)$, and $\mathfrak{E}_0^{(N=0)}$ is its $u \to 1$ backup; neither form is derived from CAL-1/2/3 alone without choosing the electron weight $e_E(q)$.
+The framework records two candidate backup forms of $\mathfrak{E}_0$ built from $\mathrm{Cal}_e$ ($m_e$) and $\mathrm{Cal}_q$ ($q_0$) with no fourth empirical input: an order-zero ($N = 0$) form and a tower-summed form differing by the factor $1/(1 - \hbar_q^2) = q_0^2/(2q_0 - 1) \approx 1.0099$. Under Convention U-1 ([energy scale $E_0$ and the Planck time](#rem:energy-scale-planck)), the primary unit is the electron Hopf-link rewrite-share unit $m_e / f(q_0)$ with $f(q) = q^2(q^2 - 1)/(q^4 + 1) = q(q - 1)\,u(q)$, and $\mathfrak{E}_0^{(N=0)}$ is its $u \to 1$ backup; neither form is derived from $(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)$ alone without choosing the electron weight $e_E(q)$.
 
-## Candidate backup forms (typed crossings)
+**Candidate backup forms (typed crossings)**
 
-From the witness: $\Delta(\mathrm{net}) = -0.188291$.
+At $q_0$: $\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p}) \approx -0.106236$.
 
 **Candidate backup energy scale — order-zero ($N = 0$) form, $\mathfrak{E}_0^{(N=0)}$.**
-The order-zero backup to the Convention U-1 class unit $m_e / f(q_0)$ combines $m_e$ (CAL-1) and $q_0$ (CAL-2) with no fourth calibration:
+The order-zero backup to the Convention U-1 class unit $m_e / f(q_0)$ combines $m_e$ ($\mathrm{Cal}_e$) and $q_0$ ($\mathrm{Cal}_q$) with no fourth calibration:
 
 $$
   \mathfrak{E}_0^{(N=0)}
@@ -43,24 +43,17 @@ Extract the same scale from CODATA \cite{codata2022}:
 $$
   \mathfrak{E}_0^{(\text{cal})}
   =
-  \frac{Q_{\beta}}{|\Delta(\mathrm{net})|}
-   \approx  4.155 \text{MeV}.
+  \frac{Q_{\beta}}{|\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})|}
+   \approx  7.364 \text{MeV}.
 $$
 
-**Open finding.** Both the geometric tower form and the bounded symmetric $\mathrm{Li}_2^q$ candidate move the framework prediction further from the calibrated values at the aether level. The correct closure is a non-obvious resummation identity that the conjecture seeks.
+**Open finding.** With $\mathfrak{E}_0^{(N=0)}$ the trace gives $Q_\beta \approx 0.4447$ MeV, and with $\mathfrak{E}_0^{\text{full}}$ it gives $0.4491$ MeV, against $0.7823$ MeV. The calibrated scale $7.364$ MeV is $1.76$ times either candidate. No candidate built from $\mathrm{Cal}_e$ and $\mathrm{Cal}_q$ closes this factor.
 
-## NF$_+$ / NF$_-$ decomposition
+**Channel decomposition**
 
-The neutron has three negative terms ($\gamma, L_+, e^-$) while the proton has only two ($\gamma, e^-$). The $L_+$ sign flip is the typed-crossing effect.
+The Markov trace splits over the characters of $H_3(q)$:
+$\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p}) = y_{(3)}\,\chi_{(3)}(\mathfrak{n} - \mathfrak{p}) + y_{(2,1)}\,\chi_{(2,1)}(\mathfrak{n} - \mathfrak{p})$, with $y_{(1,1,1)} = 0$ under convention D. Since $\chi_{(2,1)}(\mathfrak{n}) = \chi_{(2,1)}(\mathfrak{p})$, the mixed channel contributes nothing, and the whole $Q$-value sits in the symmetric channel: $\chi_{(3)}(\mathfrak{n} - \mathfrak{p}) = -(h/q)\,\chi_{(3)}(\mathfrak{p})$. A split of the decay energy by individual basis words is not used, because the basis coefficients depend on how the nucleon element is written and the trace does not.
 
-## Observable vs virtual: $Q_{\geq 2}$
+**Physical interpretation**
 
-Terms of word length $\ell \geq 2$ are topologically non-trivial and observable. The observable-only $Q$-value is $58.5\%$ of $\mathfrak{Q}_\beta$.
-
-## Full energy budget
-
-Each of the six NF terms contributes to the total decay energy. The $\gamma$ deficit and $L_+$ shift together account for $0.877 \text{MeV}$, which exceeds $\mathfrak{Q}_\beta$. The small virtual terms absorb the excess.
-
-## Physical interpretation
-
-Beta decay pays down the neutron's leptonic deficit. The process $\mathfrak{n} \to \mathfrak{p} + e^- + \bar\nu_e$ releases $\mathfrak{Q}_\beta = 0.782 \text{MeV}$ because the neutron's $L_+$ coefficient is negative while the proton's is positive. The $\Delta L_+$ is the dominant energy source. The neutron carries a larger $\gamma$ deficit than the proton. The virtual terms contribute small negative corrections. The $e^-$ channel contributes nearly zero.
+Beta decay $\mathfrak{n} \to \mathfrak{p} + e^- + \bar\nu_e$ is read in the symmetric channel alone. There the neutron differs from the proton by the factor $1 - h/q$ on the trivial character, so the energy released is proportional to $h$ and vanishes in the classical limit $q \to 1$.

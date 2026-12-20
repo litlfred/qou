@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-canonical-nuclear-word-components",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:canonical-nuclear-word-components",
+  "kind": "proposition",
+  "title": "Every branch closure of the canonical nuclear word has $A+1$ components",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-canonical-braid-interface-composition"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-canonical-nuclear-word-components"
+  ],
+  "tags": [
+    "mass-theory",
+    "knot-theory",
+    "braid-closure",
+    "components",
+    "lean-formalised"
+  ],
+  "leanRef": "qou:QOU.MassTheory.CanonicalNuclearWordComponents.orbit_count",
+  "sorryFree": true,
+  "text": "canonical-nuclear-word-components.md",
+  "provenance": "authored"
+}

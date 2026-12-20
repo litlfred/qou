@@ -1,4 +1,4 @@
-**Proposition.** *Let $\mathbb{H}$ be the quaternion algebra over $\mathbb{Q}(\sqrt5)$, let $\sigma$ be the Galois automorphism $\sqrt5 \mapsto -\sqrt5$, and let $2I \subset \mathbb{H}^\times$ be the binary icosahedral group, the lift of $A_5$.*
+*Let $\mathbb{H}$ be the quaternion algebra over $\mathbb{Q}(\sqrt5)$, let $\sigma$ be the Galois automorphism $\sqrt5 \mapsto -\sqrt5$, and let $2I \subset \mathbb{H}^\times$ be the binary icosahedral group, the lift of $A_5$.*
 
 1. *The trace of $p \mapsto a\,p\,b$ on $\mathbb{H}$ is $4\,\mathrm{Re}\,a\,\mathrm{Re}\,b$. Hence $g \cdot p = g\,p\,\sigma(g)^{-1}$ has character $4, 0, 1, -1, -1$ on the classes of $A_5$ of order $1, 2, 3, 5, 5$. This is the character of the standard representation, the restriction of $\mathrm{std}\otimes\mathrm{sgn} = H^0(B, K)$.*
 2. *On $\mathrm{std}$, in the basis $e_j - e_4$, every $g \in S_5$ has determinant $\mathrm{sgn}(g)$; on $\mathrm{std}\otimes\mathrm{sgn}$ the determinant is again $\mathrm{sgn}(g)$. So the odd permutations reverse the orientation of the cone.*

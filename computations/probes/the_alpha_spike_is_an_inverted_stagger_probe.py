@@ -124,6 +124,7 @@ sys.path.insert(0, str(ROOT / "tools" / "pyhecke" / "python"))
 sys.path.insert(0, str(COMP / "substrate"))
 sys.path.insert(0, str(COMP))
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import mpmath as mp  # noqa: E402
 import numpy as np  # noqa: E402
@@ -149,8 +150,7 @@ _MEM = _ME if isinstance(_ME, mp.mpf) else mp.mpf(str(_ME))
 ALPHA = float(_qbeta_e0.order_zero_scaled(_MEM, _Q))
 B_P = (0.0, 0.5, 0.5)
 B_N = (0.5, 0.5, 1.0)
-ISO = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2),
-       ("5He", 2, 3), ("5Li", 3, 2), ("6He", 2, 4), ("6Li", 3, 3)]
+ISO = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "5He", "5Li", "6He", "6Li")]
 REF_4HE_DENSE = 2.4479530          # from the dense n=12 engine, pnpn
 
 

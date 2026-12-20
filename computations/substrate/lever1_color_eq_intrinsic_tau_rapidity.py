@@ -35,7 +35,7 @@ from q_parameter import Q_MP as Q0  # noqa: E402 â€” canonical proton-pinned qâ‚
 def pr(q):
     s = mp.sqrt(q)
     p = 2*(q**2 - q + 1)/(3*q) + (q - 1)/(3*s)
-    r = (20*(q - 1)**3/(27*q**mp.mpf(1.5)) + 5*(q - 1)**2/(9*q)
+    r = (20*(q - 1)**3/(27*q**(mp.mpf(3) / 2)) + 5*(q - 1)**2/(9*q)
          + 5*(s - 1/s)/9 + mp.mpf(20)/27)
     return p, r
 
@@ -56,9 +56,30 @@ def reduce_tau(tau):
             break
     return tau
 
+def _cardano_depressed_roots(p_val, r_val):
+    """Exact Cardano radical roots of x^3 + p*x + r = 0."""
+    orig = int(mp.mp.dps)
+    work = max(orig, 85) + 20
+    with mp.workdps(work):
+        P, R = mp.mpc(p_val), mp.mpc(r_val)
+        third = mp.mpf(1) / 3
+        hq, tp = R / 2, P * third
+        s = mp.sqrt(hq * hq + tp * tp * tp)
+        cp, cm = -hq + s, -hq - s
+        W = cp if abs(cp) >= abs(cm) else cm
+        u = mp.mpc(0) if W == 0 else W ** third
+        v = mp.mpc(0) if W == 0 else -tp / u
+        om = mp.mpc(-1, mp.sqrt(mp.mpf(3))) / 2
+        om2 = mp.conj(om)
+        raw = [u + v, om * u + om2 * v, om2 * u + om * v]
+        for z in raw:
+            assert abs(z ** 3 + P * z + R) < mp.mpf("1e-70")
+    return [+mp.mpc(mp.re(z), mp.im(z)) for z in raw]
+
+
 def tau_E(q):
     p, r = pr(q)
-    e1, e2, e3 = mp.polyroots([1, 0, p, r])       # x^3 + p x + r
+    e1, e2, e3 = _cardano_depressed_roots(p, r)       # x^3 + p x + r
     # put the real root first
     roots = [e1, e2, e3]
     reals = [z for z in roots if abs(mp.im(z)) < mp.mpf("1e-20")]

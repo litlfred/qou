@@ -1,4 +1,4 @@
-### The grid structure
+**The grid structure**
 
 Most knot-indexed operations operate algebraically at depth $n=0$ without polylogarithms. They shift the knot-index axis strictly through structural translation. The archimedean image emerges at higher depths only post-realization via $\tau_{\mathrm{arch}}$.
 

@@ -21,6 +21,7 @@
     "papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split"
   ],
   "leanRef": "qou:QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.inner_radiative_box_and_atomic_beta_shift_package",
+  "leanVerified": true,
   "text": "inner-gamma-w-radiative-box-beta-shift-proof.md",
   "provenance": "authored"
 }

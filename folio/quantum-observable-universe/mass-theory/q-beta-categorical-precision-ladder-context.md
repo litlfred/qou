@@ -5,7 +5,7 @@ and $M = 8$ for the :refterm[proton]{#categorical-proton} and :refterm[neutron]{
 The exact evaluation uses that sum directly, with no rung-by-rung truncation;
 the ladder records how the per-rung structure arises.
 
-## Per-rung categorical sources
+**Per-rung categorical sources**
 
 See [Table 1](#tbl:q-beta-categorical-precision-ladder-table1-data).
 
@@ -28,7 +28,7 @@ classical-limit Jones values: the mass observable lives in the KL
 classical limit of the Hecke / quantum-group representation theory, so
 Jones invariants enter at $q = 1$ rather than at aether $q_0$.
 
-## Truncation order and error estimate
+**Truncation order and error estimate**
 
 The ladder is a **convergent series**: $N$ is a *truncation order*
 chosen by the target precision, not an all-or-nothing
@@ -74,7 +74,7 @@ derivation. The permanent
 upgrade is to identify the $\mathfrak{Q}_\beta$ **Habiro element** whose Taylor
 coefficients *are* the $c_k$.
 
-## Numerical precision ladder (auxiliary $z_{\mathrm{aux}}$ expansion)
+**Numerical precision ladder (auxiliary $z_{\mathrm{aux}}$ expansion)**
 
 Evaluated at 50 dps in the auxiliary phase-parameter expansion $z_{\mathrm{aux}} = \sqrt{q}/(q+1)$ (with the muon-ratio $q_0$ pin in Tables 2–3 and the proton-pinned $q_0$ in the $N=4 \to 5$ comparison below; at the canonical Markov parameter $z = q^3/(q^2+1)$, no corresponding $c_k$ ladder has yet been derived):
 
@@ -115,7 +115,7 @@ gives $b^2$ (= 0.7527) rather than the exact empirical $0.7656$ — the
 1.7% gap accumulates to the 0.28 ppm over-shoot. The $N=3$ Hopf
 correction absorbs this and brings the residual under the c(K) ceiling.
 
-## Implication for $\Delta S$ (n−p mass split, 1 ppb)
+**Implication for $\Delta S$ (n−p mass split, 1 ppb)**
 
 From the canonical formalism:
 
@@ -131,7 +131,7 @@ At $N=3$ the n−p mass-split residual is **7.96 ppb**, above the 4.74 ppb
 it**, at 4.35 ppb, with $N=5$ taking off a further 0.03 ppb. The chain does not reach
 sub-ppb precision on this observable at either documented anchor.
 
-## Open
+**Open**
 
 Extending the categorical treatment to all $c_k$ reduced
 $c_4, c_5$ to closed forms in the two categorical primitives
@@ -158,44 +158,9 @@ operator-valued generating function
 $F(z, q) = \sum_k c_k(q) \cdot b(q)^k \cdot z^k$ — for instance the KLR
 canonical basis or a Khovanov–Rozansky spectral sequence.
 
-## Provenance of the tables
+**Provenance of the tables**
 
 Tables 2 and 3 above are computed
 at the muon-anchored $q_0$, using the half-argument phase parameter $z = \sqrt{q}/(q+1)$, with $c_4 = c_3 b^4$ and
 $c_5 = -(b^2 + 1/2)$. This evaluation computes the
-boxed five-rung product directly, whereas an earlier three-rung calculation
-stopped at $N=3$, carried no $c_5$, and recorded
-$\varepsilon_{N=1} = 674.83$ ppm against the $+73.80$ ppm of the $N=1$ row,
-because its first rung is $\cos(\alpha_{N=1})$ rather than the boxed
-$\cos(\alpha - b\hbar_q^2/2)$.
-
-**As previously published, for the record.** The $\varepsilon_Q$ column read
-$+1677.5$, $+73.79$, $+1.24$ ppm, then $+6.02$, $-0.57$ ppb and, at $N=5$,
-$\sim 0$ ppb in table 2 and $+0.04$ ppb in table 3; the headline residual was
-quoted as $-0.0066$ ppm.
-
-*The sign.* The published headline was negative. It cannot be: $\mathfrak{Q}_\beta^A$
-sits 1677 ppm above CODATA \cite{codata2018} and every live rung factor is below 1, so the ladder
-descends to CODATA from above and a negative residual requires overshooting
-zero. Over both documented pins and all four documented $(c_4, c_5)$
-assignments the most negative fifth-rung residual is $+6.50$ ppb. This is a
-scope-limited negative about the boxed ladder under those assignments, not a
-proved invariant.
-
-*The input epoch.* The published $\varepsilon_Q$ column sits 7.133 ppb below the
-recomputed one. A change of inputs shifts $\mathfrak{Q}_\beta^A / \mathfrak{Q}_\beta^{\mathrm{CODATA}}$
-by one relative amount and moves every rung by it, so the $N=3$ row calibrates
-the whole column; applied to the recomputed column that single offset then
-reproduces the published $N=2$ row (to its three significant figures) and the
-published $N=4$ row (to $-0.572$ against $-0.57$) — the latter only with the
-*retired* $c_4 = b^2 + 1/2$, so the published $N=4$ number predated the $c_4$
-supersession that its own label column already carried. The cause of the 7.133
-ppb offset is not identified: it is not the stored $Q_{\mathrm{AME}}$
-(0.78233355931 against the present 0.7823334093099085, a 191.7 ppb gap in the
-wrong direction), and not the CODATA-2018 to 2022 $m_e$ move (1.35 ppb).
-
-*The headline's magnitude.* Under that same offset the published-epoch fifth-rung
-residual lies in $[-0.63, +0.63]$ ppb across all four assignments, so $-6.6$ ppb
-is unreachable at the published epoch as well as at the present one. The
-published magnitude has no reproducible provenance in this ladder, and the
-recomputed value replaces it rather than being reconciled with it.
+boxed five-rung product directly.

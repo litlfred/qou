@@ -1,0 +1,10 @@
+ &input
+   title='Na', zed=11.0, rel=1, config='[Ne] 3s1 3p0', iswitch=3, dft='PBE'
+ /
+ &inputp
+   pseudotype=2, file_pseudopw='pp/Na.pbe-nlcc-rrkj.UPF', author='qou-probe',
+   lloc=-1, rcloc=2.4, nlcc=.true., new_core_ps=.true., rcore=1.2, tm=.true.
+ /
+2
+3S  1  0  1.00  0.00  2.40  2.40  0.0
+3P  2  1  0.00  0.00  2.60  2.60  0.0

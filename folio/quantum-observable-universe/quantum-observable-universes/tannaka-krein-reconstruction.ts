@@ -11,4 +11,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["prop:braiding-eigenvalue-extraction", "def:quantum-su2", "def:quantum-observable-universe"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Formal names and formal-status wording moved from the prose by the jargon/voice drain (2026-12-14, issue #14394), verbatim: «([quantum SU(2)](#def:quantum-su2)); this is formalised separately.» | «That theorem is cited, its Lean statement pending, and its hypotheses»" },
+  ],
 });

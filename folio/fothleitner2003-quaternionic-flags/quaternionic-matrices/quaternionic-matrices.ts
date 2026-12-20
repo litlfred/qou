@@ -7,7 +7,12 @@ export default chapter({
     section({
       title: "The strict Bruhat normal form",
       label: "sec:strict-bruhat-normal-form",
-      blocks: ["strict-bruhat-normal-form", "sp-in-sl"],
+      blocks: ["fl-matrix-subgroups", "strict-bruhat-normal-form", "fl-bruhat-decomposition"],
+    }),
+    section({
+      title: "The symplectic group and the flag manifold",
+      label: "sec:fl-symplectic-group-and-flag",
+      blocks: ["sp-in-sl", "fl-spheroid-and-flag", "fl-example-hp1-cells"],
     }),
   ],
 });

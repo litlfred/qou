@@ -26,7 +26,7 @@
     "classification",
     "minimal-genus"
   ],
-  "leanRef": "qou:QOU.X5Classification.minimal_z5_classification_core",
+  "leanRef": "qou:QOU.BringsSurface.BolzaHyperellipticZ5.bolza_hyperelliptic_z5_classification",
   "text": "hyperelliptic-z5-classification.md",
   "leanSource": "hyperelliptic-z5-classification.lean",
   "provenance": "authored"

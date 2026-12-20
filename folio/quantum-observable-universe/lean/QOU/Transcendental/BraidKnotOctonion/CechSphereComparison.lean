@@ -58,8 +58,8 @@ def Cover.infRight (𝒱 𝒲 : Cover.{0} (⊤ : Opens X)) : (Cover.inf 𝒱 �
   f _ := homOfLE inf_le_right
   w _ := Subsingleton.elim _ _
 
-theorem isOpenCover_inf (𝒱 𝒲 : Cover.{0} (⊤ : Opens X)) (h𝒱 : IsOpenCover 𝒱)
-    (h𝒲 : IsOpenCover 𝒲) : IsOpenCover (Cover.inf 𝒱 𝒲) := by
+theorem isOpenCover_inf (𝒱 𝒲 : Cover.{0} (⊤ : Opens X)) (h𝒱 : SupForm.IsOpenCover 𝒱)
+    (h𝒲 : SupForm.IsOpenCover 𝒲) : SupForm.IsOpenCover (Cover.inf 𝒱 𝒲) := by
   intro x _
   obtain ⟨i, hi⟩ := Opens.mem_iSup.1 (h𝒱 (Set.mem_univ x))
   obtain ⟨j, hj⟩ := Opens.mem_iSup.1 (h𝒲 (Set.mem_univ x))
@@ -67,8 +67,8 @@ theorem isOpenCover_inf (𝒱 𝒲 : Cover.{0} (⊤ : Opens X)) (h𝒱 : IsOpenC
 
 /-- Any two open covers have the same trivial class in `Ȟ²`. -/
 theorem cechClass_one_eq {G : Type} [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
-    (𝒰 𝒱 : Cover.{0} (⊤ : Opens X)) (h𝒰 : IsOpenCover 𝒰) (h𝒱 : IsOpenCover 𝒱) :
-    cechClass (Cov := IsOpenCover (X := X)) 𝒰 h𝒰
+    (𝒰 𝒱 : Cover.{0} (⊤ : Opens X)) (h𝒰 : SupForm.IsOpenCover 𝒰) (h𝒱 : SupForm.IsOpenCover 𝒱) :
+    cechClass (Cov := SupForm.IsOpenCover (X := X)) 𝒰 h𝒰
         (TwoCocycle.one : TwoCocycle 𝒰.obj (contPresheaf X G)) =
       cechClass 𝒱 h𝒱 TwoCocycle.one := by
   rw [← cechClass_one_pull 𝒰 (Cover.inf 𝒰 𝒱) h𝒰 (isOpenCover_inf 𝒰 𝒱 h𝒰 h𝒱) (Cover.infLeft 𝒰 𝒱),
@@ -80,11 +80,11 @@ canonical map from `H²` of the cover to `Ȟ²` is a bijection. -/
 class HemiComputesCech (G : Type) [TopologicalSpace G] [CommGroup G] [IsTopologicalGroup G]
     [DiscreteTopology G] : Prop where
   bijective : Function.Bijective
-    (H2.toCech (Cov := IsOpenCover (X := S2)) (tetCover hemi) hemi_isOpenCover :
-      H2 (tetCover hemi).obj (contPresheaf S2 G) → CechH2 (contPresheaf S2 G) (IsOpenCover (X := S2)))
+    (H2.toCech (Cov := SupForm.IsOpenCover (X := S2)) (tetCover hemi) hemi_isOpenCover :
+      H2 (tetCover hemi).obj (contPresheaf S2 G) → CechH2 (contPresheaf S2 G) (SupForm.IsOpenCover (X := S2)))
 
 /-- Open covers of `⊤ : Opens X` form a directed system. -/
-theorem isCoverDirected_isOpenCover : IsCoverDirected (IsOpenCover (X := X)) :=
+theorem isCoverDirected_isOpenCover : IsCoverDirected (SupForm.IsOpenCover (X := X)) :=
   fun 𝒱 𝒲 h𝒱 h𝒲 => ⟨Cover.inf 𝒱 𝒲, isOpenCover_inf 𝒱 𝒲 h𝒱 h𝒲,
     ⟨Cover.infLeft 𝒱 𝒲⟩, ⟨Cover.infRight 𝒱 𝒲⟩⟩
 
@@ -92,8 +92,8 @@ theorem isCoverDirected_isOpenCover : IsCoverDirected (IsOpenCover (X := X)) :=
 good refinement relative to the hemisphere cover, then C2 holds. -/
 theorem hemiComputesCech_of_good (G : Type) [TopologicalSpace G] [CommGroup G]
     [IsTopologicalGroup G] [DiscreteTopology G]
-    (hgood : ∀ 𝒱, IsOpenCover 𝒱 →
-      HasGoodRefinement (IsOpenCover (X := S2)) (tetCover hemi) (contPresheaf S2 G) 𝒱) :
+    (hgood : ∀ 𝒱, SupForm.IsOpenCover 𝒱 →
+      HasGoodRefinement (SupForm.IsOpenCover (X := S2)) (tetCover hemi) (contPresheaf S2 G) 𝒱) :
     HemiComputesCech G :=
   ⟨toCech_bijective_of_good (contPresheaf_comm (X := S2)) isCoverDirected_isOpenCover
     (tetCover hemi) hemi_isOpenCover hgood⟩
@@ -104,13 +104,13 @@ variable {G : Type} [TopologicalSpace G] [CommGroup G] [IsTopologicalGroup G] [D
 
 /-- Conditional on C2: `Ȟ²(S², G) ≃ G`. -/
 noncomputable def sphereEquiv [h : HemiComputesCech G] :
-    CechH2 (contPresheaf S2 G) (IsOpenCover (X := S2)) ≃ G :=
+    CechH2 (contPresheaf S2 G) (SupForm.IsOpenCover (X := S2)) ≃ G :=
   (Equiv.ofBijective _ h.bijective).symm.trans (h2EquivOfEmptyQuad tetCover_hemi hemi_no_quad)
 
 theorem sphereEquiv_cechClass [HemiComputesCech G] (c : TwoCocycle hemi (contPresheaf S2 G)) :
-    sphereEquiv (cechClass (Cov := IsOpenCover (X := S2)) (tetCover hemi) hemi_isOpenCover c) =
+    sphereEquiv (cechClass (Cov := SupForm.IsOpenCover (X := S2)) (tetCover hemi) hemi_isOpenCover c) =
       deg tetCover_hemi c.toTwoCochain := by
-  have : cechClass (Cov := IsOpenCover (X := S2)) (tetCover hemi) hemi_isOpenCover c =
+  have : cechClass (Cov := SupForm.IsOpenCover (X := S2)) (tetCover hemi) hemi_isOpenCover c =
       H2.toCech (tetCover hemi) hemi_isOpenCover c.class := rfl
   rw [this]
   simp only [sphereEquiv, Equiv.trans_apply]
@@ -118,10 +118,10 @@ theorem sphereEquiv_cechClass [HemiComputesCech G] (c : TwoCocycle hemi (contPre
   rfl
 
 theorem sphereEquiv_eq_one_iff [HemiComputesCech G] (𝒰 : Cover.{0} (⊤ : Opens S2))
-    (h𝒰 : IsOpenCover 𝒰) (x : CechH2 (contPresheaf S2 G) (IsOpenCover (X := S2))) :
+    (h𝒰 : SupForm.IsOpenCover 𝒰) (x : CechH2 (contPresheaf S2 G) (SupForm.IsOpenCover (X := S2))) :
     sphereEquiv x = 1 ↔ x = cechClass 𝒰 h𝒰 TwoCocycle.one := by
   rw [cechClass_one_eq 𝒰 (tetCover hemi) h𝒰 hemi_isOpenCover]
-  have h1 : sphereEquiv (cechClass (Cov := IsOpenCover (X := S2)) (tetCover hemi)
+  have h1 : sphereEquiv (cechClass (Cov := SupForm.IsOpenCover (X := S2)) (tetCover hemi)
       hemi_isOpenCover (TwoCocycle.one : TwoCocycle hemi (contPresheaf S2 G))) = 1 := by
     rw [sphereEquiv_cechClass]; exact deg_one tetCover_hemi
   rw [← h1]
@@ -130,14 +130,14 @@ theorem sphereEquiv_eq_one_iff [HemiComputesCech G] (𝒰 : Cover.{0} (⊤ : Ope
 variable {H : Type} [TopologicalSpace H] [CommGroup H] [IsTopologicalGroup H] [DiscreteTopology H]
 
 theorem sphereEquiv_map [HemiComputesCech G] [HemiComputesCech H] (φ : G →* H)
-    (hφ : Continuous φ) (x : CechH2 (contPresheaf S2 G) (IsOpenCover (X := S2))) :
+    (hφ : Continuous φ) (x : CechH2 (contPresheaf S2 G) (SupForm.IsOpenCover (X := S2))) :
     sphereEquiv (CechH2.map (postcomp S2 φ hφ) x) = φ (sphereEquiv x) := by
   obtain ⟨z, rfl⟩ := (HemiComputesCech.bijective (G := G)).2 x
   induction z using Quot.ind with
   | mk c =>
     change sphereEquiv (CechH2.map (postcomp S2 φ hφ)
-      (cechClass (Cov := IsOpenCover (X := S2)) (tetCover hemi) hemi_isOpenCover c)) =
-      φ (sphereEquiv (cechClass (Cov := IsOpenCover (X := S2)) (tetCover hemi)
+      (cechClass (Cov := SupForm.IsOpenCover (X := S2)) (tetCover hemi) hemi_isOpenCover c)) =
+      φ (sphereEquiv (cechClass (Cov := SupForm.IsOpenCover (X := S2)) (tetCover hemi)
         hemi_isOpenCover c))
     rw [CechH2.map_cechClass, sphereEquiv_cechClass, sphereEquiv_cechClass, deg_map]
 
@@ -147,7 +147,7 @@ end Conditional
 the 2-sphere carries `KummerSurfaceData` over **all** open covers. -/
 noncomputable def kummerSurfaceData_sphere (n : ℕ) [NeZero n]
     [HemiComputesCech (Multiplicative ℤ)] [HemiComputesCech (rootsOfUnityCircle n)] :
-    KummerSurfaceData S2 n (IsOpenCover (X := S2)) where
+    KummerSurfaceData S2 n (SupForm.IsOpenCover (X := S2)) where
   deg x := Multiplicative.toAdd (sphereEquiv x)
   degN x := ((Multiplicative.toAdd (kappaSection n (sphereEquiv x)) : ℤ) : ZMod n)
   degN_eq_zero_iff 𝒰 h𝒰 x := by

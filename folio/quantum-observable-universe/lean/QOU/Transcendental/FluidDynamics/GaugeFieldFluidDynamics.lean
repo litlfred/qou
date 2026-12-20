@@ -15,6 +15,8 @@ declaration names). This file keeps what needs the real place.
 The real place enters through `enstrophy_gronwall_nonneg` (kept with it, because their statements or proofs are analytic or use it: `markovParameter_pos`, `BraneFluidData`, `QNavierStokesData`, `qNS_viscosity_pos`, `small_data_decay`, `CategoricalQNSSolution`, `CategoricalQNSSolution.viscosity`, `solution_viscosity_pos`, `solution_energy_decay`, `AntiParallelDynamics.blowupTime`, `blowup_time_pos`, `AntiParallelDynamics.separation_sq`, …). Every declaration whose statement and proof are algebraic lives in Core.
 
 Archimedean step: T3 enstrophy_gronwall_nonneg
+
+The remaining 4 archimedean statement(s) of this file are one per module in the `GaugeFieldFluidDynamics/` chain (one archimedean step per module, per the precedent of #16146); import `QOU.Transcendental.FluidDynamics.GaugeFieldFluidDynamics.SeparationZeroAtBlowup` for all of them.
 -/
 
 namespace QOU.GaugeFieldFluidDynamics
@@ -109,20 +111,6 @@ noncomputable def CategoricalQNSSolution.viscosity
     (sol : CategoricalQNSSolution) : ℝ :=
   (1 - sol.q⁻¹) / 2
 
-/-- ν_q > 0 for any solution. -/
-theorem solution_viscosity_pos (sol : CategoricalQNSSolution) :
-    sol.viscosity > 0 := by
-  unfold CategoricalQNSSolution.viscosity
-  have hq := sol.q_gt_one
-  have hqpos : sol.q > 0 := by linarith
-  have hinv : sol.q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  linarith
-
-/-- Energy at any time is bounded by initial energy. -/
-theorem solution_energy_decay (sol : CategoricalQNSSolution)
-    (t : ℝ) (ht : 0 ≤ t) : sol.energy t ≤ sol.initial_energy :=
-  sol.energy_bound t ht
-
 -- ════════════════════════════════════════════════════════════════
 -- §8  Anti-parallel vortex dynamics (Biot–Savart)
 -- ════════════════════════════════════════════════════════════════
@@ -143,52 +131,6 @@ theorem blowup_time_pos (dyn : AntiParallelDynamics) :
 noncomputable def AntiParallelDynamics.separation_sq
     (dyn : AntiParallelDynamics) (t : ℝ) : ℝ :=
   dyn.d₀ ^ 2 - dyn.circulation * t / Real.pi
-
-/-- d(t)² > 0 for t < T*. -/
-theorem separation_pos (dyn : AntiParallelDynamics) (t : ℝ)
-    (ht : t < dyn.blowupTime) (_ht0 : 0 ≤ t) :
-    dyn.separation_sq t > 0 := by
-  -- separation_sq t = d₀² - Γ*t/π, blowupTime = π*d₀²/Γ
-  -- t < blowupTime means d₀² - Γ*t/π > 0
-  have hd := dyn.d₀_pos
-  have hΓ := dyn.circ_pos
-  have hπ := Real.pi_pos
-  -- separation_sq t is defined as d₀² - Γ*t/π
-  -- We need it > 0, i.e. d₀² > Γ*t/π, i.e. π*d₀² > Γ*t
-  -- From ht: t < π*d₀²/Γ, so Γ*t < π*d₀² (multiply by Γ > 0)
-  -- Therefore d₀² - Γ*t/π > 0.
-  -- Direct approach: use blowupTime - t > 0 and linearity.
-  have hbt := blowup_time_pos dyn
-  have hdiff : dyn.blowupTime - t > 0 := by linarith
-  -- separation_sq t = d₀² - Γ*t/π = (π*d₀² - Γ*t)/π
-  -- blowupTime = π*d₀²/Γ, so π*d₀² = Γ*blowupTime
-  -- separation_sq t = (Γ*blowupTime - Γ*t)/π = Γ*(blowupTime - t)/π
-  -- All factors positive.
-  -- Direct: separation_sq t = d₀² - Γ*t/π.
-  -- We show separation_sq t * π > 0, then conclude separation_sq t > 0.
-  have hd := dyn.d₀_pos
-  suffices hsuff : dyn.separation_sq t * Real.pi > 0 by
-    by_contra h; push_neg at h; nlinarith
-  -- separation_sq t * π = d₀²*π - Γ*t  (by definition + field_simp)
-  have hexpand : dyn.separation_sq t * Real.pi =
-      dyn.d₀ ^ 2 * Real.pi - dyn.circulation * t := by
-    unfold AntiParallelDynamics.separation_sq
-    field_simp
-  rw [hexpand]
-  -- Now show d₀²*π - Γ*t > 0, i.e. Γ*t < d₀²*π
-  unfold AntiParallelDynamics.blowupTime at ht
-  -- ht : t < Real.pi * dyn.d₀ ^ 2 / dyn.circulation
-  nlinarith [mul_lt_mul_of_pos_right ht hΓ,
-             div_mul_cancel₀ (Real.pi * dyn.d₀ ^ 2) (ne_of_gt hΓ)]
-
-/-- d(t)² = 0 at t = T* (collision). -/
-theorem separation_zero_at_blowup (dyn : AntiParallelDynamics) :
-    dyn.separation_sq dyn.blowupTime = 0 := by
-  unfold AntiParallelDynamics.separation_sq AntiParallelDynamics.blowupTime
-  have hcirc : dyn.circulation ≠ 0 := ne_of_gt dyn.circ_pos
-  have hpi : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
-  field_simp [hcirc, hpi]
-  ring
 
 -- ════════════════════════════════════════════════════════════════
 -- §9  Levi form on the normal plane

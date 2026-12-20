@@ -1,4 +1,4 @@
-*Proof.* A $q$-dilogarithm structure on $H$ consists of free data (the level-2 element $\mathrm{Li}_2^q \in H \times H$, the primitive $\log_q \in H$, an evaluation map $H \to H$, and the operations $\mathrm{mul}$, $\mathrm{compl}$ and $\mathrm{div}$ that build the arguments of the pentagon) together with one condition, the five-term relation
+A $q$-dilogarithm structure on $H$ consists of free data (the level-2 element $\mathrm{Li}_2^q \in H \times H$, the primitive $\log_q \in H$, an evaluation map $H \to H$, and the operations $\mathrm{mul}$, $\mathrm{compl}$ and $\mathrm{div}$ that build the arguments of the pentagon) together with one condition, the five-term relation
 
 $$
   \mathrm{Li}_2^q(y) + \mathrm{Li}_2^q(x)

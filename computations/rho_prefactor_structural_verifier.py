@@ -58,20 +58,45 @@ import json
 import sys
 from pathlib import Path
 
-import numpy as np
+import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as Q_FLOAT  # noqa: E402
-from experimental_constants import M_E_MEV  # noqa: E402
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
+
+DPS = 85
+set_compute_dps(DPS)
+
+from q_parameter import q_at  # noqa: E402
+from codata_constants import M_E_MEV  # noqa: E402
 from hecke_characters import (  # noqa: E402
-    partitions_of, dim_q, young_hooks,
+    partitions_of, young_hooks,
 )
 from lp_dual_solver import solve_operator_selection_lp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
+from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric  # noqa: E402
 
-Q0 = float(Q_FLOAT)
+Q0 = q_at(DPS)
 HERE = Path(__file__).parent
+
+
+def _fmt(v) -> str:
+    return fmt(v, strip_zeros=True)
+
+
+def _q_int_mp(k: int, q: mp.mpf) -> mp.mpf:
+    if k == 0:
+        return mp.mpf(0)
+    return (q ** k - q ** (-k)) / (q - mp.mpf(1) / q)
+
+
+def _dim_q_mp(shape: tuple[int, ...], q: mp.mpf) -> mp.mpf:
+    num = mp.mpf(1)
+    for k in range(1, sum(shape) + 1):
+        num *= _q_int_mp(k, q)
+    den = mp.mpf(1)
+    for hk in young_hooks(shape):
+        den *= _q_int_mp(hk, q)
+    return num / den
 
 
 # ───────────────────────────────────────────────────────────────────
@@ -160,40 +185,45 @@ REGISTRY_B3 = [
 # r5_full_canonical_knot_solver, kept self-contained here.
 # ───────────────────────────────────────────────────────────────────
 
-def hoefsmit_h3_blocks(q):
-    """Return per-block representations of σ_1, σ_2 in H_3(q).
+def hoefsmit_h3_blocks(q: mp.mpf):
+    """Return per-block 85-dps mpmath representations of σ_1, σ_2 in H_3(q).
 
     Three Wedderburn blocks: trivial (3), standard (2,1), sign (1,1,1).
     """
-    triv = (np.array([[q]]),  np.array([[q]]))
-    sgn  = (np.array([[-1.0 / q]]), np.array([[-1.0 / q]]))
-    # Standard (2,1) — Hoefsmit / Mathas Def 3.32 (axial distance d=1).
-    denom = q * q + 1.0
-    a = -1.0 / (q * denom)
+    one = mp.mpf(1)
+    zero = mp.mpf(0)
+    triv = (mp.matrix([[q]]), mp.matrix([[q]]))
+    sgn = (mp.matrix([[-one / q]]), mp.matrix([[-one / q]]))
+    denom = q * q + one
+    a = -one / (q * denom)
     d_ = (q ** 3) / denom
-    c = (q ** 4 + q * q + 1.0) / (denom * denom)
-    std_T1 = np.array([[q, 0.0], [0.0, -1.0 / q]])
-    std_T2 = np.array([[a, 1.0], [c, d_]])
+    c = (q ** 4 + q * q + one) / (denom * denom)
+    std_T1 = mp.matrix([[q, zero], [zero, -one / q]])
+    std_T2 = mp.matrix([[a, one], [c, d_]])
     std = (std_T1, std_T2)
     return {(3,): triv, (2, 1): std, (1, 1, 1): sgn}
 
 
-def represent_braid_h3(braid_word, q):
-    """Return {λ: ρ_λ(T_b)} per Wedderburn block at H_3(q)."""
+def represent_braid_h3(braid_word, q: mp.mpf):
+    """Return {λ: ρ_λ(T_b)} per Wedderburn block at H_3(q) in 85-dps mpmath."""
     blocks = hoefsmit_h3_blocks(q)
-    h = q - 1.0 / q
+    h = q - mp.mpf(1) / q
     out = {}
     for lam, (T1, T2) in blocks.items():
-        d_ = T1.shape[0]
-        I = np.eye(d_)
+        d_ = T1.rows
+        I = mp.eye(d_)
         inv_T1 = T1 - h * I
         inv_T2 = T2 - h * I
-        M = np.eye(d_)
+        M = mp.eye(d_)
         for g in braid_word:
-            if g == 1:    M = M @ T1
-            elif g == -1: M = M @ inv_T1
-            elif g == 2:  M = M @ T2
-            elif g == -2: M = M @ inv_T2
+            if g == 1:
+                M = M * T1
+            elif g == -1:
+                M = M * inv_T1
+            elif g == 2:
+                M = M * T2
+            elif g == -2:
+                M = M * inv_T2
             else:
                 raise ValueError(f"B_3 only has σ_1, σ_2; got {g}")
         out[lam] = M
@@ -201,15 +231,18 @@ def represent_braid_h3(braid_word, q):
 
 
 # ───────────────────────────────────────────────────────────────────
-# Wenzl-Schur weights y_λ(q_0).
+# Wenzl-Schur weights y_λ(q_0) in 85-dps mpmath.
 # ───────────────────────────────────────────────────────────────────
 
 def load_wenzl_weights(n: int) -> dict:
-    raw = json.loads((HERE / "y-lambda-wenzl-witness.json").read_text())
-    return {
-        tuple(w["partition"]): float(w["y_lambda_numeric"])
-        for w in raw["tables_by_n"][str(n)]["weights"]
-    }
+    w_path = HERE / "y-lambda-wenzl-witness.json"
+    if w_path.exists():
+        raw = json.loads(w_path.read_text())
+        return {
+            tuple(w["partition"]): mp.mpf(str(w["y_lambda_numeric"]))
+            for w in raw["tables_by_n"][str(n)]["weights"]
+        }
+    return {tuple(p): y_lambda_wenzl_bridge_numeric(tuple(p), Q0) for p in partitions_of(n)}
 
 
 # ───────────────────────────────────────────────────────────────────
@@ -268,15 +301,16 @@ def analyze_atom(atom: dict, wenzl: dict) -> dict:
     rho_obs = atom["observed_rho"]
 
     blocks = represent_braid_h3(bw, Q0)
-    per_lambda = []
-    for lam in partitions_of(n):
+    per_lambda_mp = []
+    for lam_l in partitions_of(n):
+        lam = tuple(lam_l)
         M = blocks[lam]
-        chi = float(np.trace(M))
-        y = wenzl.get(lam, 0.0)
+        chi = mp.fsum(M[i, i] for i in range(M.rows))
+        y = wenzl.get(lam, mp.mpf(0))
         prod = abs(y * chi)
         d_lam = syt_count(lam)
-        dq = float(dim_q(lam, Q0_PROTON))      # q-dim at module-level Q
-        per_lambda.append({
+        dq = _dim_q_mp(lam, Q0)
+        per_lambda_mp.append({
             "lambda": list(lam),
             "is_hook": is_hook_partition(lam),
             "chi": chi,
@@ -285,35 +319,40 @@ def analyze_atom(atom: dict, wenzl: dict) -> dict:
             "d_lambda_syt_count": d_lam,
             "dim_q": dq,
         })
-    per_lambda.sort(key=lambda r: r["y_times_chi_abs"], reverse=True)
-    dominant = per_lambda[0]
+    per_lambda_mp.sort(key=lambda r: r["y_times_chi_abs"], reverse=True)
+    dominant = per_lambda_mp[0]
 
     # Candidate rules for ρ.
     qd = dominant["dim_q"]
+    qd_round = int(mp.nint(qd))
+    qd_floor = int(mp.floor(qd))
     rules = {
-        # Rule A — exact dim_q (real-valued; conjecture text)
-        "rule_A_exact_dim_q":           {"value": qd, "rho_predicted": qd, "matches_obs": False},
-        # Rule B — round to nearest integer
-        "rule_B_round_dim_q":           {"value": qd, "rho_predicted": int(round(qd)), "matches_obs": False},
-        # Rule C — floor
-        "rule_C_floor_dim_q":           {"value": qd, "rho_predicted": int(qd), "matches_obs": False},
-        # Rule D — hook-special-case from the conjecture text
-        # (conj-rho-prefactor-structural.md "The rounding question"):
-        #   ρ = 1                       if λ* is the hook (n_0-1, 1)
-        #     = round(dim_q(λ*))         otherwise
-        # Note: the .md text uses the symbol ⌊·⌉ which denotes round-
-        # to-nearest, NOT floor.  The implementation below uses
-        # int(round(qd)) accordingly.
-        "rule_D_hook_special_case":     {"value": qd, "rho_predicted": (
-            1 if (dominant["lambda"] == [n - 1, 1]) else int(round(qd))
+        "rule_A_exact_dim_q":       {"value": _fmt(qd), "rho_predicted": _fmt(qd), "matches_obs": bool(qd == mp.mpf(rho_obs))},
+        "rule_B_round_dim_q":       {"value": _fmt(qd), "rho_predicted": qd_round, "matches_obs": (qd_round == rho_obs)},
+        "rule_C_floor_dim_q":       {"value": _fmt(qd), "rho_predicted": qd_floor, "matches_obs": (qd_floor == rho_obs)},
+        "rule_D_hook_special_case": {"value": _fmt(qd), "rho_predicted": (
+            1 if (dominant["lambda"] == [n - 1, 1]) else qd_round
         ), "matches_obs": False},
-        # Rule E — d_λ* directly (classical SYT count, no q-deformation)
-        "rule_E_d_lambda_star":         {"value": dominant["d_lambda_syt_count"],
-                                         "rho_predicted": dominant["d_lambda_syt_count"],
-                                         "matches_obs": False},
+        "rule_E_d_lambda_star":     {"value": dominant["d_lambda_syt_count"],
+                                     "rho_predicted": dominant["d_lambda_syt_count"],
+                                     "matches_obs": (dominant["d_lambda_syt_count"] == rho_obs)},
     }
-    for k, v in rules.items():
-        v["matches_obs"] = (v["rho_predicted"] == rho_obs)
+    rules["rule_D_hook_special_case"]["matches_obs"] = (
+        rules["rule_D_hook_special_case"]["rho_predicted"] == rho_obs
+    )
+
+    per_lambda = [
+        {
+            "lambda": r["lambda"],
+            "is_hook": r["is_hook"],
+            "chi": _fmt(r["chi"]),
+            "y_wenzl": _fmt(r["y_wenzl"]),
+            "y_times_chi_abs": _fmt(r["y_times_chi_abs"]),
+            "d_lambda_syt_count": r["d_lambda_syt_count"],
+            "dim_q": _fmt(r["dim_q"]),
+        }
+        for r in per_lambda_mp
+    ]
 
     return {
         "atom": atom["name"],
@@ -323,10 +362,11 @@ def analyze_atom(atom: dict, wenzl: dict) -> dict:
         "rho_observed": rho_obs,       # legacy key (= ν_SDP semantically)
         "nu_SDP_observed": rho_obs,    # new canonical key (renamed 2026-05-17)
         "per_lambda": per_lambda,
+        "_per_lambda_mp": per_lambda_mp,
         "dominant_lambda": dominant["lambda"],
         "dominant_lambda_is_hook": dominant["is_hook"],
         "dominant_d_lambda": dominant["d_lambda_syt_count"],
-        "dominant_dim_q_at_q0": qd,
+        "dominant_dim_q_at_q0": _fmt(qd),
         "candidate_rules": rules,
     }
 
@@ -362,22 +402,16 @@ def consistency_summary(per_atom: list[dict]) -> dict:
 # ───────────────────────────────────────────────────────────────────
 
 def operator_selection_lp_per_atom(analysis: dict) -> dict:
-    per_lambda = analysis["per_lambda"]
-    K = len(per_lambda)
+    per_lambda_mp = analysis["_per_lambda_mp"]
+    K = len(per_lambda_mp)
     # Negate so that "min t" picks the dominant λ.
-    t = -np.array([r["y_times_chi_abs"] for r in per_lambda])
-    G = np.eye(K)
-    n_target = 1.0
-    # Pinned, not `auto`: `auto` picks clarabel-MPFR or scipy-f64 by
-    # whether the Rust binary happens to be built, so the same script
-    # yields different numbers on different boxes. QOU_REQUIRE_CLARABEL=1
-    # makes a missing binary an error rather than a changed answer.
-    # Bean `qou/ftuv`.
-    res = solve_operator_selection_lp(t, G, n_target, backend="clarabel")
+    t_mp = [-r["y_times_chi_abs"] for r in per_lambda_mp]
+    G_mp = [[mp.mpf(1 if i == j else 0) for j in range(K)] for i in range(K)]
+    res = solve_operator_selection_lp(t_mp, G_mp, mp.mpf(1), backend="clarabel")
     return {
         **res.to_dict(),
-        "channel_lambdas": [r["lambda"] for r in per_lambda],
-        "channel_t_costs": t.tolist(),
+        "channel_lambdas": [r["lambda"] for r in per_lambda_mp],
+        "channel_t_costs": [_fmt(v) for v in t_mp],
         "interpretation": (
             "PRIMAL: argmin_i t_i (with t_i = -|y_λ·χ_λ|) ⇒ argmax_λ "
             "|y_λ·χ_λ|, i.e. the dominant Wedderburn summand λ* per "
@@ -405,7 +439,7 @@ def main():
     print()
 
     w = (
-        WitnessBuilder("rho-prefactor-structural-verifier", engine="python")
+        WitnessBuilder("rho-prefactor-structural-verifier", engine="mpmath")
         .set_description(
             "Structural ρ(Z, N) rule verifier — operator-selection LP / "
             "shadow-price / primal-dual / lp-duality evaluation of the "
@@ -423,8 +457,8 @@ def main():
             "joint_tower_sdp_solver_v2.py / R5-full prototype posture)."
         )
         .set_content_block("conj:rho-prefactor-structural")
-        .add_parameter("q_0", Q0)
-        .add_parameter("m_e_MeV", M_E_MEV)
+        .add_parameter("q_0", _fmt(Q0))
+        .add_parameter("m_e_MeV", fmt_datum(M_E_MEV, 11))
         .add_parameter("registry_size", len(REGISTRY_B3))
     )
 
@@ -434,16 +468,17 @@ def main():
     for atom in REGISTRY_B3:
         analysis = analyze_atom(atom, wenzl)
         analysis["lp_dual"] = operator_selection_lp_per_atom(analysis)
+        per_lambda_mp = analysis.pop("_per_lambda_mp")
         per_atom.append(analysis)
         print(f"──── {atom['name']} ({atom['knot_name']}, ρ_obs = {atom['observed_rho']}) ────")
-        for r in analysis["per_lambda"]:
+        for r in per_lambda_mp:
             mark = "  ←★" if r["lambda"] == analysis["dominant_lambda"] else "    "
             print(f"  λ = {tuple(r['lambda'])!s:11s}  "
-                  f"χ = {r['chi']:+8.4f}   "
-                  f"y = {r['y_wenzl']:7.4f}   "
-                  f"|y·χ| = {r['y_times_chi_abs']:7.4f}   "
+                  f"χ = {float(r['chi']):+8.4f}   "
+                  f"y = {float(r['y_wenzl']):7.4f}   "
+                  f"|y·χ| = {float(r['y_times_chi_abs']):7.4f}   "
                   f"d_λ = {r['d_lambda_syt_count']}   "
-                  f"dim_q = {r['dim_q']:6.4f}   {mark}")
+                  f"dim_q = {float(r['dim_q']):6.4f}   {mark}")
         for rk, rv in analysis["candidate_rules"].items():
             tick = "✓" if rv["matches_obs"] else "✗"
             print(f"    {tick}  {rk:30s} → ρ_pred = {rv['rho_predicted']!s:6s} (matches ρ_obs = {atom['observed_rho']}? {rv['matches_obs']})")
@@ -456,21 +491,12 @@ def main():
         print(f"  {tick}  {rk:30s} → {rv['n_match']}/{rv['n_total']} atoms match")
     print()
 
-    # ── H_3-level decoupling diagnostic. ──────────────────────────
-    # Two atoms with identical chi_λ across all λ ⊢ 3 must have the
-    # same Hecke-algebra image at q_0; no rule of the form
-    # "ρ = f(chi, y)" can distinguish them.
-    #
-    # Build the χ-fingerprint in CANONICAL λ order (sorted by partition
-    # tuple) so the comparison is order-independent — `per_lambda` is
-    # sorted by |y·χ| dominance (which can differ between atoms) and
-    # would produce false negatives if used directly.
     def _canonical_chi_signature(atom_analysis: dict) -> tuple:
         items = sorted(
             atom_analysis["per_lambda"],
             key=lambda r: tuple(r["lambda"]),
         )
-        return tuple((tuple(r["lambda"]), round(r["chi"], 8)) for r in items)
+        return tuple((tuple(r["lambda"]), mp.nstr(mp.mpf(r["chi"]), 25)) for r in items)
 
     chi_signatures = {a["atom"]: _canonical_chi_signature(a) for a in per_atom}
     rho_obs_by_atom = {a["atom"]: a["rho_observed"] for a in per_atom}

@@ -1,6 +1,13 @@
 """Pre-registered PREREGISTRATION-hydrogen-bound-orientation.md. Hydrogen as one bound
 6-strand word W = N.e.G; neutrality functionals B1, B2, B3 in both orientations, proton left/right.
 Exact sympy over Q(q) (sparse vectors); mpmath 60 dps evaluation. No float64."""
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json, itertools, sympy as sp, mpmath as mp
 from qou_substrate import constants as C
 mp.mp.dps = 60
@@ -50,5 +57,5 @@ for lab, word, prot in (("W_L_proton_left", WL, [0, 1, 2]), ("W_R_proton_right",
         blk[k] = {"exact": str(r[k]), "q=1": str(r[k].subs(q, 1)), "q0": ev(r[k], q0)}
     zero = {o: {k: bool(sp.simplify(r[o][k]) == 0) for k in ("B1", "B2")} for o in ("O+", "O-")}
     blk["exactly_zero"] = zero; out[lab] = blk
-s_ = json.dumps(out, indent=1); print(s_)
+s_ = json.dumps(out, indent=1, default=_mpf_strict_json_default); print(s_)
 open(__file__.replace('.py', '.out.json'), 'w').write(s_ + "\n")

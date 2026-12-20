@@ -422,7 +422,7 @@
         "reviewed_at": "2026-11-21T15:50:53.000Z",
         "reviewed_sha": "96874d030c6a066b4ef4d26783e43b7d6b3d1447",
         "severity": "minor",
-        "evidence": "Re-read of the edited paragraph (158ac1a4a) and its neighbours at PR #8892 head 96874d030c. The new paragraph states the absolute 938.272 MeV as a fit (μ_u fitted to CODATA m_p), which matches the absolute-mass excision ruling. Two pre-existing claims nearby are not supported in this block: 'The structural content (pair formula, splitting isolation, binding energy) is categorically derived', and the previous paragraph's 'Φ_q ... gives the correct binding energy differences between nuclei'. The binding magnitude is open in the corpus (qou-brng). Cross-block: observations/terminal-resolution-proof.md still says 'the hadronic masses are determined without free parameters', which this paragraph now contradicts.",
+        "evidence": "Re-read of the edited paragraph (158ac1a4a) and its neighbours at PR #8892 head 96874d030c. The new paragraph states the absolute 938.272 MeV as a fit (μ_u fitted to CODATA m_p), which matches the absolute-mass excision ruling. Two pre-existing claims nearby are not supported in this block: 'The structural content (pair formula, splitting isolation, binding energy) is categorically derived', and the previous paragraph's 'Φ_q ... gives the correct binding energy differences between nuclei'. The binding magnitude is open in the corpus (qou-brng). Cross-block: mass-theory/terminal-resolution-proof.md still says 'the hadronic masses are determined without free parameters', which this paragraph now contradicts.",
         "notes": "Report only."
       },
       {
@@ -440,7 +440,7 @@
         },
         "reviewed_at": "2026-11-21T15:53:43.000Z",
         "reviewed_sha": "e286d40a6ca9d857bbc15ada632b05d6c9494e52",
-        "evidence": "Resolved for this block: Φ_q is 'the candidate for' binding-energy differences, the binding magnitude is stated open, and binding energy is dropped from the 'categorically derived' list. Cross-block: observations/terminal-resolution-proof.md still says hadronic masses are 'determined without free parameters'; not changed here (a proof block whose conclusion is an absolute-mass claim)."
+        "evidence": "Resolved for this block: Φ_q is 'the candidate for' binding-energy differences, the binding magnitude is stated open, and binding energy is dropped from the 'categorically derived' list. Cross-block: mass-theory/terminal-resolution-proof.md still says hadronic masses are 'determined without free parameters'; not changed here (a proof block whose conclusion is an absolute-mass claim)."
       },
       {
         "field_hash": {
@@ -455,7 +455,7 @@
         },
         "reviewed_at": "2026-11-21T15:57:36.000Z",
         "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
-        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (Phi_q is 'the candidate for' binding-energy differences and the binding magnitude is stated open; 'binding energy' dropped from the categorically-derived list; 'a fit, not a prediction' -> 'a fit'; display math reflowed). Phi_q is now 'the candidate for' binding-energy differences and 'the binding magnitude remains open' (consistent with qou-brng); binding energy is dropped from the 'categorically derived' list. Resolves the previous minor finding. Cross-block: observations/terminal-resolution-proof.md still says 'the hadronic masses are determined without free parameters', which this block contradicts; outside this PR."
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (Phi_q is 'the candidate for' binding-energy differences and the binding magnitude is stated open; 'binding energy' dropped from the categorically-derived list; 'a fit, not a prediction' -> 'a fit'; display math reflowed). Phi_q is now 'the candidate for' binding-energy differences and 'the binding magnitude remains open' (consistent with qou-brng); binding energy is dropped from the 'categorically derived' list. Resolves the previous minor finding. Cross-block: mass-theory/terminal-resolution-proof.md still says 'the hadronic masses are determined without free parameters', which this block contradicts; outside this PR."
       }
     ],
     "da-hidden-dof": [

@@ -7,4 +7,4 @@ $$
 $$
 3. **Descent projection.** The :refterm[descent projection]{#descent-involution} $\hat{\tau}_{n-1} = \ell_{n-1} \circ \mathfrak{d}_{n}$ ([descent projection](#def:descent-involution)) is an idempotent endomorphism of $\mathrm{End}_{\mathbf{C}}(A_{n})$. Its fixed part is its image, the descended subalgebra of endomorphisms that factor through level $n-1$.
 
-The exceptional-object and monodromy clauses are stated separately as a [conjecture](#conj:brane-boundary-exceptional-object), and the archimedean chirality reading as a [remark](#rem:brane-boundary-chirality-interface).
+The exceptional-object and monodromy clauses are stated separately as a conjecture, and the archimedean chirality reading as a remark.

@@ -2,15 +2,15 @@
   "computation": "qbeta_perlambda_collapse_cancellation",
   "description": "S2 core: does the coherent Σ_λ collapse cancel per-λ n-p content? (Q_β residue-A, PR #1895 follow-up)",
   "discipline": "mechanism test at production q₀; canonical χ^λ; Plancherel + canonical-Wenzl weightings; no fit; c_3 cal-anchored; nothing wired",
-  "proton_total": 0.7022506773529951,
-  "neutron_total": 0.5963964111256351,
-  "coherent_abs": 0.10585426622735994,
-  "observe_last_sum_abs": 0.10585426622736,
-  "cancellation_ratio_plancherel": 0.9999999999999994,
+  "proton_total": "0.0124093409474361813186718550993355204381771202508602873006481",
+  "neutron_total": "-0.0883407302199895599362839904431211394298222062068232168399829",
+  "coherent_abs": "0.100750071167425741254955845542456659867999326457683504140631",
+  "observe_last_sum_abs": "0.100750071167425741254955845542456659867999326457683504140631",
+  "cancellation_ratio_plancherel": "1.0",
   "canonical": {
-    "q0": 1.1099785827513808,
-    "canonical_ratio": 1.0,
-    "all_y_lambda_positive": true
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "canonical_ratio": "1.0",
+    "all_y_lambda_positive": false
   },
   "per_partition": [
     {
@@ -18,13 +18,13 @@
         3
       ],
       "dim": 1,
-      "chi_p": 1.3824944633925964,
-      "chi_n": 1.1221068216024748,
-      "contrib_p": 0.22587640819898583,
-      "contrib_n": 0.1833334347373593,
-      "delta_contrib": -0.042542973461626526,
-      "y_wenzl": 0.5054042265039308,
-      "delta_contrib_canonical": -0.13160101469011903
+      "chi_p": "1.38249446339259287590100661869100685751453330163062919440034",
+      "chi_n": "1.12210682160247207382772127590299817411870934778261988236066",
+      "contrib_p": "0.225876408198985186993160179193448705277160947495892639319013",
+      "contrib_n": "0.183333434737358822454130740467107088179484481923767901693104",
+      "delta_contrib": "-0.0425429734616263645390294387263416170976764655721247376259095",
+      "y_wenzl": "0.505404226503930803187558703240472275660351197749811479735409",
+      "delta_contrib_canonical": "-0.131601014690118611885757875638712622977524754398415293035471"
     },
     {
       "partition": [
@@ -32,13 +32,13 @@
         1
       ],
       "dim": 2,
-      "chi_p": 1.8077030637786233,
-      "chi_n": 1.7008886061270443,
-      "contrib_p": 0.5971510024027434,
-      "contrib_n": 0.5618662469936233,
-      "delta_contrib": -0.03528475540912013,
-      "y_wenzl": 0.2472978867480346,
-      "delta_contrib_canonical": -0.02641498965137293
+      "chi_p": "-0.280593350903472054725790857596495778397465216640534602219402",
+      "chi_n": "-0.371956324741341531416298842051285064110281514160259018689523",
+      "contrib_p": "-0.0926903340028152869657255677491354945446101010292630861820076",
+      "contrib_n": "-0.122870894352001409020254522186874974853531761821001709174382",
+      "delta_contrib": "-0.0301805603491861220545289544377394803089216607917386229923747",
+      "y_wenzl": "0.247297886748034598406220648379763862169824401125093926036707",
+      "delta_contrib_canonical": "-0.0225938703571210937734976384647675050642870115271971034096812"
     },
     {
       "partition": [
@@ -47,23 +47,24 @@
         1
       ],
       "dim": 1,
-      "chi_p": -0.7392235707764773,
-      "chi_n": -0.9107622145530773,
-      "contrib_p": -0.12077673324873414,
-      "contrib_n": -0.14880327060534748,
-      "delta_contrib": -0.02802653735661334,
-      "y_wenzl": 5.165555585570765e-52,
-      "delta_contrib_canonical": -8.860923995014498e-53
+      "chi_p": "-0.739223570776474860816826378722590679508214343996990685894982",
+      "chi_n": "-0.910762214553074366488666910417015794666993046106042330380028",
+      "contrib_p": "-0.120776733248733718708762756344977690294373726215769265836358",
+      "contrib_n": "-0.148803270605346973370160208723353252755774926309589409358704",
+      "delta_contrib": "-0.0280265373566132546613974523783755624614012000938201435223468",
+      "y_wenzl": "0.0",
+      "delta_contrib_canonical": "0.0"
     }
   ],
   "verdict": "S2 REFUTED — NO cancellation (Plancherel ratio 1.000, canonical-Wenzl 1.000). All per-λ n-p contributions are SAME sign (Δχ^λ<0 every block; all y_λ>0) ⇒ coherent = incoherent; observe-last recovers nothing. The c_3 order gap is NOT a collapse artifact ⇒ amplification is the genuine f-map / anchor-dependent brane-tower level (consistent with #1887). Owner-confirmed collapse-cancellation hypothesis (PR #1895) is the NEGATIVE branch it anticipated.",
-  "scriptHash": "9715f5bd9380",
-  "scriptCommitSha": "e5dcd8f544149dd7d3706e92d42278f70c4fd393",
-  "commitSha": "389c49b89251dc5d5206dbd482bd9b0ab6581d5b",
-  "engine": "python",
-  "computedAt": "2026-08-10T02:00:41.484662+00:00",
+  "scriptFile": "qbeta_perlambda_collapse_cancellation_probe.py",
+  "scriptHash": "6cec2669619c",
+  "scriptCommitSha": "61a93ef7711842255222b63ce26f61a6bd0dc897",
+  "commitSha": "61a93ef7711842255222b63ce26f61a6bd0dc897",
+  "engine": "mpmath",
+  "computedAt": "2026-12-16T00:13:36.663832+00:00",
   "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptFile": "qbeta_perlambda_collapse_cancellation_probe.py"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -4,7 +4,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Abel
 import Mathlib.Algebra.Order.Ring.Abs
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic
 
 /-!
 # Normal-form length invariants of `H₃(q)` are rewrite-order independent
@@ -235,31 +235,51 @@ theorem invariant_braid {α : Type*} (f : (Fin 6 → R) → α) (h : R) (u w : L
 (`qbeta_delta_element_fork_pricing_probe`, R3 probe). -/
 
 /-- Short-model proton normal form. -/
-def nucP {K : Type*} [Field K] (h : K) : Fin 6 → K := ![0, -h / 2, 0, 1, 0, 0]
+def nucP {K : Type*} [CommRing K] [Invertible (2 : K)] (h : K) : Fin 6 → K :=
+  ![0, -h * ⅟(2 : K), 0, 1, 0, 0]
 
 /-- Short-model neutron normal form. -/
-def nucN {K : Type*} [Field K] (h : K) : Fin 6 → K := ![h ^ 2 / 2, -h, -h / 2, 1, 0, 0]
+def nucN {K : Type*} [CommRing K] [Invertible (2 : K)] (h : K) : Fin 6 → K :=
+  ![h ^ 2 * ⅟(2 : K), -h, -h * ⅟(2 : K), 1, 0, 0]
 
 /-- **The length-weighted functional separates the short-model nucleons**:
 `χ(n) − χ(p) = −h(q + q⁻¹)/2 = −h[2]/2`. -/
-theorem lenWeighted_nucN_sub_nucP {K : Type*} [Field K] (q qi : K) (h2 : (2 : K) ≠ 0) :
+theorem lenWeighted_nucN_sub_nucP {K : Type*} [CommRing K] [Invertible (2 : K)] (q qi : K) :
     lenWeighted q (nucN (q - qi)) - lenWeighted q (nucP (q - qi))
-      = -(q - qi) * (q + qi) / 2 := by
-  simp only [lenWeighted, Fin.sum_univ_six, len, nucN, nucP]
-  simp
-  field_simp
-  ring
+      = -(q - qi) * (q + qi) * ⅟(2 : K) := by
+  have h2eq :
+      (2 : K) * (lenWeighted q (nucN (q - qi)) - lenWeighted q (nucP (q - qi))) =
+        (2 : K) * (-(q - qi) * (q + qi) * ⅟(2 : K)) := by
+    simp only [lenWeighted, Fin.sum_univ_six, len, nucN, nucP]
+    simp
+    linear_combination ((q - qi) ^ 2 + (q - qi) * (q + qi)) * mul_invOf_self (2 : K)
+  calc lenWeighted q (nucN (q - qi)) - lenWeighted q (nucP (q - qi))
+      = ⅟(2 : K) * ((2 : K) * (lenWeighted q (nucN (q - qi)) - lenWeighted q (nucP (q - qi)))) := by
+          rw [← mul_assoc, invOf_mul_self, one_mul]
+    _ = ⅟(2 : K) * ((2 : K) * (-(q - qi) * (q + qi) * ⅟(2 : K))) := by rw [h2eq]
+    _ = -(q - qi) * (q + qi) * ⅟(2 : K) := by rw [← mul_assoc, invOf_mul_self, one_mul]
 
 /-- **The proton sits two q-powers above the neutron**: `χ(p) = q² · χ(n)` in the short
 typed model (`h = q − q⁻¹`, `q q⁻¹ = 1`). The flavour flip `d → u` moves the
 index-character degree by `+2`, the Cartan charge of `T⁺`. -/
-theorem lenWeighted_nucP_eq_sq_mul {K : Type*} [Field K] (q qi : K) (hq : q * qi = 1)
-    (h2 : (2 : K) ≠ 0) :
+theorem lenWeighted_nucP_eq_sq_mul {K : Type*} [CommRing K] [Invertible (2 : K)]
+    (q qi : K) (hq : q * qi = 1) :
     lenWeighted q (nucP (q - qi)) = q ^ 2 * lenWeighted q (nucN (q - qi)) := by
-  simp only [lenWeighted, Fin.sum_univ_six, len, nucN, nucP]
-  simp
-  field_simp
-  linear_combination (-(q ^ 2 + q * qi)) * hq
+  have h2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self (2 : K)
+  have h2eq :
+      (2 : K) * lenWeighted q (nucP (q - qi)) =
+        (2 : K) * (q ^ 2 * lenWeighted q (nucN (q - qi))) := by
+    simp only [lenWeighted, Fin.sum_univ_six, len, nucN, nucP]
+    simp
+    linear_combination
+      (-(q - qi) * q - q ^ 2 * (q - qi) ^ 2 + q ^ 3 * (q - qi)) * h2
+        + (-(q ^ 2 + q * qi)) * hq
+  calc lenWeighted q (nucP (q - qi))
+      = ⅟(2 : K) * ((2 : K) * lenWeighted q (nucP (q - qi))) := by
+          rw [← mul_assoc, invOf_mul_self, one_mul]
+    _ = ⅟(2 : K) * ((2 : K) * (q ^ 2 * lenWeighted q (nucN (q - qi)))) := by rw [h2eq]
+    _ = q ^ 2 * lenWeighted q (nucN (q - qi)) := by
+          rw [← mul_assoc, invOf_mul_self, one_mul]
 
 /-- Corpus `thm:groebner-shirshov-energy`: `E(ξ) = Σ_w |c_w| ℓ(w)` on the normal form,
 over any linearly ordered commutative ring. -/

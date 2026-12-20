@@ -11,6 +11,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.Observations.ConditionalRowConjectures.SeifertIsGramJacobian" },
   tags: ["alpha-em"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"(owner, 2026-12-04)\" after \"not as a conditional prediction\"." },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Lean: class `SeifertIsGramJacobian` and theorem `gramJac_mul_alexander` in [`ConditionalRowConjectures.lean`](../lean/QOU/Observations/ConditionalRowConjectures.lean)." },
     {
       kind: "status",

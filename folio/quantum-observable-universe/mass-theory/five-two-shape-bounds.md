@@ -27,4 +27,4 @@ $\square$
 The real root $t$ is obtained from the intermediate value theorem; the brackets give explicit rational
 bounds on it. All constants are rationals. The inequality
 $|y_1| > 1$ means that a partial sum of the :refterm[power series]{#power-series} of $\mathrm{Li}_2$ cannot be used to bound
-the volume constant: the series diverges at $y_1$.
+the volume constant: the series diverges at $y_1$, which is why item 1 of the [$5_2$ volume constant](#prop:five-two-volume-constant) uses the continued function.

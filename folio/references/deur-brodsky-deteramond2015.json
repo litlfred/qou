@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "deur-brodsky-deteramond2015",
+  "type": "article-journal",
+  "title": "Connecting the Hadron Mass Scale to the Fundamental Mass Scale of Quantum Chromodynamics",
+  "author": [
+    {
+      "family": "Deur",
+      "given": "Alexandre"
+    },
+    {
+      "family": "Brodsky",
+      "given": "Stanley J."
+    },
+    {
+      "family": "de Teramond",
+      "given": "Guy F."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "volume": "750",
+  "page": "528",
+  "DOI": "10.1016/j.physletb.2015.09.063",
+  "URL": "https://doi.org/10.1016/j.physletb.2015.09.063",
+  "note": "arXiv:1409.5488"
+}

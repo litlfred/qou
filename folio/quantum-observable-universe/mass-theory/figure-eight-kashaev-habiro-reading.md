@@ -30,4 +30,4 @@ $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ used as the limit in
 That $\langle 4_1 \rangle_N$ equals Kashaev's invariant, and the normalised coloured Jones
 :refterm[polynomial]{#polynomial} at $\zeta_N$, is Kashaev's formula \cite{kashaev1997} together with
 Murakami–Murakami \cite{murakami-murakami2001} and Habiro's cyclotomic expansion
-\cite{habiro2008}; that identification is cited, not formalised.
+\cite{habiro2008}; that identification is cited.

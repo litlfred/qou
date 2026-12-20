@@ -1,0 +1,219 @@
+{
+  "n_subgroups_S5": 156,
+  "S1_index_le_7": [
+    {
+      "order": 20,
+      "index": 6,
+      "mult_trivial": "0",
+      "mult_linear": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "order": 20,
+      "index": 6,
+      "mult_trivial": "0",
+      "mult_linear": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "order": 20,
+      "index": 6,
+      "mult_trivial": "0",
+      "mult_linear": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "order": 20,
+      "index": 6,
+      "mult_trivial": "0",
+      "mult_linear": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "order": 20,
+      "index": 6,
+      "mult_trivial": "0",
+      "mult_linear": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "order": 20,
+      "index": 6,
+      "mult_trivial": "0",
+      "mult_linear": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "order": 24,
+      "index": 5,
+      "mult_trivial": "0",
+      "mult_linear": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "order": 24,
+      "index": 5,
+      "mult_trivial": "0",
+      "mult_linear": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "order": 24,
+      "index": 5,
+      "mult_trivial": "0",
+      "mult_linear": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "order": 24,
+      "index": 5,
+      "mult_trivial": "0",
+      "mult_linear": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "order": 24,
+      "index": 5,
+      "mult_trivial": "0",
+      "mult_linear": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "order": 60,
+      "index": 2,
+      "mult_trivial": "0",
+      "mult_linear": [
+        "0"
+      ]
+    },
+    {
+      "order": 120,
+      "index": 1,
+      "mult_trivial": "0",
+      "mult_linear": [
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "A5_index_le_7": [
+    {
+      "order": 10,
+      "index": 6,
+      "mult_linear": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "order": 10,
+      "index": 6,
+      "mult_linear": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "order": 10,
+      "index": 6,
+      "mult_linear": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "order": 10,
+      "index": 6,
+      "mult_linear": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "order": 10,
+      "index": 6,
+      "mult_linear": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "order": 10,
+      "index": 6,
+      "mult_linear": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "order": 12,
+      "index": 5,
+      "mult_linear": [
+        "1"
+      ]
+    },
+    {
+      "order": 12,
+      "index": 5,
+      "mult_linear": [
+        "1"
+      ]
+    },
+    {
+      "order": 12,
+      "index": 5,
+      "mult_linear": [
+        "1"
+      ]
+    },
+    {
+      "order": 12,
+      "index": 5,
+      "mult_linear": [
+        "1"
+      ]
+    },
+    {
+      "order": 12,
+      "index": 5,
+      "mult_linear": [
+        "1"
+      ]
+    }
+  ],
+  "checks": {
+    "S1_no_fixed_vector_index_le_7": true,
+    "A1_each_small_orbit_at_most_one_V4": true,
+    "phi_commute": true,
+    "phi_commute_with_tube_twists": true,
+    "lift_inverts_and_permutes_phi": true,
+    "lift_permutes_tube_twists": true,
+    "half_twist_inverts_phi_in_B3": true,
+    "generators_preserve_<x1,x2,x3>": true,
+    "Delta^(2m)(x1) leaves <x1,x2,x3>, 1<=|m|<=3": true,
+    "Delta2_is_conjugation_by_P": true
+  },
+  "all_pass": true
+}
