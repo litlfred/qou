@@ -251,7 +251,7 @@
   "QOU/Transcendental/FluidDynamics/q_ns_modal_triad.lean": 4,
   "QOU/Transcendental/FluidDynamics/q_ns_part_a_paths.lean": 7,
   "QOU/Transcendental/FluidDynamics/q_ns_wellposedness.lean": 4,
-  "QOU/Transcendental/FluidDynamics/q_turbulence_spectrum.lean": 9,
+  "QOU/Transcendental/FluidDynamics/q_turbulence_spectrum.lean": 5,
   "QOU/Transcendental/FormalGroups/GmPeriod.lean": 3,
   "QOU/Transcendental/FrechetShohat.lean": 7,
   "QOU/Transcendental/FrobeniusNorm.lean": 1,
