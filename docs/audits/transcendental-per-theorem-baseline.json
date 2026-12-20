@@ -374,7 +374,7 @@
   "QOU/Transcendental/MathlibExt/ComplexGaussianSumNonCancellation.lean": 7,
   "QOU/Transcendental/MathlibExt/CompositeEulerMaclaurin.lean": 1,
   "QOU/Transcendental/MathlibExt/ContSheafTorsor.lean": 4,
-  "QOU/Transcendental/MathlibExt/CorrectedTrapezoid.lean": 8,
+  "QOU/Transcendental/MathlibExt/CorrectedTrapezoid.lean": 1,
   "QOU/Transcendental/MathlibExt/CoshCosSeparation.lean": 4,
   "QOU/Transcendental/MathlibExt/DilogPartARiemannSum.lean": 3,
   "QOU/Transcendental/MathlibExt/DilogPartBBoundarySeed.lean": 1,
