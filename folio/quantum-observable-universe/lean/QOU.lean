@@ -3636,6 +3636,17 @@ import QOU.Transcendental.BraidsAndKnots.QBetaReebSinhParityReal
 import QOU.Transcendental.BraidsAndKnots.QSubstrateSqrt
 import QOU.Transcendental.BraidsAndKnots.RationalAssociator.ZetaCoefficients
 import QOU.Transcendental.BraidsAndKnots.SmallHbar
+import QOU.Transcendental.BraidsAndKnots.SmallHbar.CoeffStep
+import QOU.Transcendental.BraidsAndKnots.SmallHbar.NormCoeffLeSmall
+import QOU.Transcendental.BraidsAndKnots.SmallHbar.NormCoeffSuccLe
+import QOU.Transcendental.BraidsAndKnots.SmallHbar.NormExpSubOneLe
+import QOU.Transcendental.BraidsAndKnots.SmallHbar.NormInverseSubOneLe
+import QOU.Transcendental.BraidsAndKnots.SmallHbar.NormMulSubOneLe
+import QOU.Transcendental.BraidsAndKnots.SmallHbar.NormMulSubOneLePrime
+import QOU.Transcendental.BraidsAndKnots.SmallHbar.NormSeriesHalfSubOne
+import QOU.Transcendental.BraidsAndKnots.SmallHbar.NormSubOneLe
+import QOU.Transcendental.BraidsAndKnots.SmallHbar.NormSubOneLtHalf
+import QOU.Transcendental.BraidsAndKnots.SmallHbar.NormTpowHalfSubOne
 import QOU.Transcendental.BraidsAndKnots.TwoRoutesProtonMass
 import QOU.Transcendental.BraidsAndKnots.WeakVertexCouplingNormalisationArchimedean
 import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal
