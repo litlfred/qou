@@ -26,7 +26,7 @@
 
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecificLimits.Basic
-import QOU.Transcendental.BraidKnotOctonion.ClausenValueBounds
+import QOU.Transcendental.BraidKnotOctonion.ClausenValueBounds.AbsVOL41SubDecimalLt
 
 namespace QOU.Knot
 

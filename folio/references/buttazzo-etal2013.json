@@ -1,0 +1,50 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "buttazzo-etal2013",
+  "type": "article-journal",
+  "title": "Investigating the near-criticality of the Higgs boson",
+  "author": [
+    {
+      "family": "Buttazzo",
+      "given": "Dario"
+    },
+    {
+      "family": "Degrassi",
+      "given": "Giuseppe"
+    },
+    {
+      "family": "Giardino",
+      "given": "Pier Paolo"
+    },
+    {
+      "family": "Giudice",
+      "given": "Gian F."
+    },
+    {
+      "family": "Sala",
+      "given": "Filippo"
+    },
+    {
+      "family": "Salvio",
+      "given": "Alberto"
+    },
+    {
+      "family": "Strumia",
+      "given": "Alessandro"
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "volume": "2013",
+  "issue": "12",
+  "page": "089",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "DOI": "10.1007/JHEP12(2013)089",
+  "URL": "https://doi.org/10.1007/JHEP12(2013)089",
+  "note": "arXiv:1307.3536. Read from arXiv abs 2026-12-18 (T6-lit). NNLO SM running reference for P6. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+}

@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky.LobPi
+import QOU.Core.FiveTwoSaddleCubic
 
 /-!
 # The general Bloch–Wigner `D` via Lobachevsky — reaching `5₂`
@@ -361,13 +362,9 @@ theorem regular_tet_angles_sum :
 `z = y/(y−1)` carries its roots to those of `z³ − z² + 1`. Both are stated as
 algebraic identities over a generic `CommRing` (§7c). -/
 
-/-- The `5₂` saddle cubic. -/
-def fiveTwoSaddleCubic {R : Type*} [CommRing R] (y : R) : R :=
-  y ^ 3 - 2 * y ^ 2 + 3 * y - 1
-
-/-- The `5₂` shape cubic, the Landen image of the saddle cubic. -/
-def fiveTwoShapeCubic {R : Type*} [CommRing R] (z : R) : R :=
-  z ^ 3 - z ^ 2 + 1
+/-! The two cubics are defined over a generic `CommRing` in
+`QOU.Core.FiveTwoSaddleCubic` and kept here by `export`. -/
+export QOU.Core.FiveTwoSaddleCubic (fiveTwoSaddleCubic fiveTwoShapeCubic)
 
 /-! **The Landen substitution `z = y/(y−1)` carries the saddle cubic to the
 shape cubic**: if `y ≠ 1` is a root of `fiveTwoSaddleCubic`, then `z = y/(y−1)` is a

@@ -1116,6 +1116,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Rosso–Jones 1993 ──────────────────────────────────────────
   { id: "rosso-jones1993" },
 
+  // ── Scharlemann–Thompson 1989 (link genus, Conway moves) ──
+  { id: "scharlemann-thompson1989" },
+
   // ── Kazhdan–Lusztig 1979 ──────────────────────────────────────
   { id: "kazhdan-lusztig1979" },
 
@@ -1793,6 +1796,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bohr-mottelson-pines1958" },
   { id: "racah1943" },
   { id: "kerman1961" },
+  { id: "richardson1963" },
+  { id: "dukelsky-pittel-sierra2004" },
+  { id: "bohr-mottelson1969" },
+  { id: "talmi1993" },
   { id: "strutinsky1967" },
   { id: "bohr-wheeler1939" },
   { id: "hasse-myers1988" },
@@ -2023,6 +2030,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "chirvasitu-walton-wang2019" },
 
   // ── Colour vacuum ring (clause 4 of the flavoured universe) ───
+  { id: "acharya-narayanaswamy-1997" },
   { id: "dubois-violette2007-multilinear" },
   { id: "stephenson-zhang1997" },
   { id: "artin-tate-vandenbergh1991" },
@@ -2231,6 +2239,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Same collaboration — the Pontryagin/Milnor integral paper ──
   { id: "dgkmsv2013" },
+  { id: "dgkmnsv2013-part2" },
 
   // ── Komendarczyk — third-order helicity ───────────────────────
   { id: "komendarczyk2008" },
@@ -3458,6 +3467,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "walecka1974" },
   { id: "serot-walecka1986" },
   { id: "vautherin-brink1972" },
+  { id: "xu-li-chen-ko2010" },
   { id: "moller1995" },
   { id: "tetali1991" },
   { id: "hirani2003" },
@@ -4055,6 +4065,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kaad-senior2011" },
   // Ring-level Dirac operator (owner 2026-12-10, "fix categorical durac issues")
   { id: "kraehmer2004" },
+  { id: "heckenberger-schmudgen1997" },
+  { id: "heckenberger-schmudgen1998" },
   { id: "heckenberger-kolb2003" },
   { id: "kustermans-murphy-tuset2001" },
   { id: "lim2020" },
@@ -4248,6 +4260,42 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "pendleton-ross1981" },
   { id: "georgi-jarlskog1979" },
   { id: "hill1981" },
+  { id: "zimmermann1985" },
+  { id: "kubo-sibold-zimmermann1985" },
+  { id: "kubo-mondragon-zoupanos1994-gyu" },
+  { id: "heinemeyer-mondragon-tracas-zoupanos2019" },
+  { id: "lanzagorta-ross1995" },
+  { id: "eichhorn-held2018" },
+  { id: "chanowitz-ellis-gaillard1977" },
+  { id: "buras-ellis-gaillard-nanopoulos1978" },
+  { id: "antusch-spinrath2009" },
+  { id: "antusch-king-spinrath2013" },
+  { id: "ross-serna2008" },
+  { id: "ramond-roberts-ross1993" },
+  { id: "ludl-grimus2015" },
+  { id: "jenkins-manohar2009" },
+  { id: "bento-silva-trautner2024" },
+  { id: "novichkov-penedo-petcov2021" },
+  { id: "petcov-tanimoto2023" },
+  { id: "chen-li-liu-ratz2025" },
+  { id: "chen-king-medina-valle2024" },
+  { id: "centelles-chulia-li-liu-medina-penedo2026" },
+  { id: "gavrilik1997" },
+  { id: "gavrilik2000-cabibbo" },
+  { id: "finkelstein-cadavid2006" },
+  { id: "leutwyler1996-ratios" },
+  { id: "osipov2024-cubic" },
+  { id: "leutwyler2009-light-quark-masses" },
+  { id: "basak-milc2019-em" },
+  { id: "buttazzo-etal2013" },
+  { id: "rivero2011-scb" },
+  { id: "rivero2026-koide-sum-rules" },
+  { id: "burdman-nomura2003" },
+  { id: "gogoladze-mimura-nandi2003" },
+  { id: "scrucca-serone-silvestrini2003" },
+  { id: "lim-maru2009" },
+  { id: "hosotani-oda-ohnuma-sakamura2008" },
+  { id: "hosotani-yamatsu2015" },
   { id: "fritzsch1979" },
   // 2026-12-09: Davies-Nix Yukawa-folded Maxwell 1/r Coulomb & Myers-Swiatecki / Danielewicz droplet surface-symmetry stiffening (qou-w5n1).
   { id: "davies-nix1976" },
@@ -4375,6 +4423,19 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "ding-king-liu2019-a5-modular" },
   { id: "ludl-grimus2015-quark-texture-zeros" },
   { id: "chen-fallbacher-mahanthappa-ratz-trautner2014" },
+  // 2026-12-18: electroweak-vev attack prior art, entries verified against the arXiv listing
+  // (docs/audits/2026-12-18-ew-vev-attack.md). Unverified fields are named in each note.
+  // Hand-added to references.bib in fc175bcc0f1, dropped by a --write regeneration in
+  // 3c572585b22, restored here.
+  { id: "quigg-shrock-2009" },
+  { id: "lopezcastro-pestieau-2007" },
+  { id: "lopezcastro-pestieau-2013" },
+  { id: "martin-ruizruiz-2001" },
+  { id: "witten1992-2d-revisited" },
+  { id: "aganagic-ooguri-saulina-vafa-2005" },
+  { id: "hill-simmons-2003" },
+  { id: "nink-reuter-2013" },
+  { id: "stevan2010" },
   // 2026-12-18: free courses cited as further reading in Volume II (owner, thread "Reorganise the paper into Mechanics, Elements, Empirical").
   { id: "tong-sm-lectures" },
   { id: "quevedo-schachner2024" },
@@ -4383,6 +4444,27 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "susskind2010-sm-lectures" },
   { id: "zhang1998" },
   { id: "wess-zumino1991" },
+  { id: "vakil-foag2023" },
+  { id: "hilbert1890" },
+  { id: "furey-hughes2024trialities" },
+  { id: "furey2026nested" },
+  { id: "furey2025superalgebra" },
+  { id: "bachu2023onshell" },
+  { id: "abu-ajamieh2021higgs" },
+  { id: "furey2024roadmapI" },
+  { id: "furey2024roadmapII" },
+  { id: "furey2024roadmapIII" },
+  // Entries main added as JSON without an ORDER line (2026-12-19).
+  { id: "belkale-fakhruddin-mukhopadhyay2023" },
+  { id: "brochier-jordan-snyder2018" },
+  { id: "etingof-geer2006" },
+  { id: "gasser-rusetsky-scimemi2003" },
+  { id: "geer-patureau-mirand-virelizier2011" },
+  { id: "itoh2015-q-schur-weyl" },
+  { id: "koelink1996lectures" },
+  { id: "mathas-soriano2006" },
+  { id: "toledano-laredo2000" },
+  { id: "wick-wightman-wigner1952" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

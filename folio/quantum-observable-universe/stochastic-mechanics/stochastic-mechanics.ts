@@ -15,7 +15,7 @@ export default chapter({
   label: "chap:stochastic-mechanics",
   sections: [
     section({
-      title: "Stochastic Markov kernels and the logarithmic-mean chain rule",
+      title: "The stochastic reading",
       label: "sec:pilot-wave-scope",
       renamedFrom: ["sec:stochastic-mechanics-intro"],
       blocks: [
@@ -24,7 +24,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Leibniz bar decomposition of $c_5$ and Temperley--Lieb Bratteli walks",
+      title: "Leibniz bar decomposition of $c_5$",
       label: "sec:bar-leibniz-c5-bratteli-walks",
       renamedFrom: ["sec:markov-axioms-braid-link"],
       blocks: [

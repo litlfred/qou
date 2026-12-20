@@ -149,6 +149,8 @@ export default chapter({
         "electroweak-vev-tree-factor-pointer",
         "electroweak-unitarity-triangle-conjecture",
         "weak-axial-cabibbo-cayley",
+        "heavy-quark-yukawa-boundary-locks",
+        "chiral-light-quark-mass-laws",
         "neutron-lifetime-weak-bridge",
         "nine-strand-saddle-factorises",
         "nine-strand-hopf-quantum",
@@ -171,6 +173,7 @@ export default chapter({
         "decay-functional-weight-trace",
         "nucleon-elements-gamma-gamma-base",
         "np-split-galois-pairing",
+        "np-bound-electron-linking",
         "weak-amplitude-weight-trace",
         "em-insertion-adds-to-qbeta",
         "one-sided-vertex-normalisation",
@@ -185,6 +188,7 @@ export default chapter({
         "proton-borromean-assembly-pre-archimedean-proof",
         "proton-identity-second-mass-functional",
         "proton-identity-second-mass-functional-proof",
+        "proton-twelve-weight-zero-search",
         "muon-cone-bloch-mass",
         "muon-cone-bloch-mass-proof",
         "lepton-mass-rule-loop-form",
@@ -337,6 +341,8 @@ export default chapter({
         "double-magic-delta-i-bound-table1-data",
         "magic-numbers-from-q",
         "magic-numbers-from-q-computation",
+        "spin-orbit-ladder-ribbon-exclusion",
+        "spin-orbit-ladder-ribbon-exclusion-proof",
         // Relocated from quantum-observable-universes/
         // sec:algebraic-layer-reeb (2026-07-07): the conjectured
         // full-seven-magic-numbers ↔ S₅-stable Bring period-lattice
@@ -501,7 +507,6 @@ export default chapter({
       blocks: [
         "breit-wheeler-pair-creation-intro",
         "pair-creation-energy",
-        "breit-wheeler-observation",
       ],
     }),
 
@@ -738,6 +743,17 @@ export default chapter({
       ],
     }),
 
+    // Owner tap 2026-12-18 23:21Z (intro-review correction 4): evaluations at
+    // the physical q0 move out of the Vol I chapter Mechanics of the Aether.
+    section({
+      title: "Comparisons: Mechanics of the Aether",
+      label: "sec:comparisons-mechanics-of-the-aether",
+      blocks: [
+        "comparisons-mechanics-of-the-aether-intro",
+        "planck-computation-at-q0",
+        "q-heat-kernel-computational-fallback",
+      ],
+    }),
     // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
     // Moved from the fluid-dynamics chapter; each cites the block it tests.
     section({

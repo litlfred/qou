@@ -1,0 +1,7 @@
+braid defect (2-dim block): Matrix([[epsilon*(-epsilon**2*q**2 - epsilon**2 + epsilon*q**4 + 2*epsilon*q**2 + epsilon - q**4 - q**2)/q, epsilon*(epsilon**2 - epsilon*(q**2 + 1) + q**2)], [epsilon*(-epsilon**2 + epsilon*q**2 + epsilon - q**2), epsilon*(q**2 + 1)*(epsilon**2 - epsilon*(q**2 + 1) + q**2)/q]])
+e rho1= -1  rho2= (q**6 + 4*q**4 + 3*q**2 + 2)/(q**2*(q**2 + 1)**2)  q->1: 5/2  formula ok: True
+   universal part t(G_V)/t1 = q**2/(q**2 + 1)**2  lepton part = (q**2 + 2)*(q**2 - q + 1)*(q**2 + q + 1)/(q**2*(q**2 + 1)**2)  q->1: 9/4
+mu rho1= -1  rho2= (q**8 + q**6 + 6*q**4 + 4*q**2 + 4)/(q**2*(q**2 + 1)**2)  q->1: 4  formula ok: True
+   universal part t(G_V)/t1 = q**2/(q**2 + 1)**2  lepton part = (q**2 - 2*q + 2)*(q**2 - q + 1)*(q**2 + q + 1)*(q**2 + 2*q + 2)/(q**2*(q**2 + 1)**2)  q->1: 15/4
+tau rho1= -1  rho2= (q**8 + q**6 + 8*q**4 + 6*q**2 + 6)/(q**2*(q**2 + 1)**2)  q->1: 11/2  formula ok: True
+   universal part t(G_V)/t1 = q**2/(q**2 + 1)**2  lepton part = (q**4 + 6)*(q**2 - q + 1)*(q**2 + q + 1)/(q**2*(q**2 + 1)**2)  q->1: 21/4

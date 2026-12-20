@@ -33,8 +33,25 @@
         "reviewed_sha": "52abbd29141425038cece0504c3d1f046581c4bc",
         "evidence": "Item 1 matches transcription_fibre_rank_two_statement conjunct 1 (choose 2 = 1 iff n=2; RankNaturality n s 1 -> n=2), with the base-change step correctly marked as hypothesis. Item 2 matches bichon_rank_two_discriminant_identities (all 9 conjuncts) and rank_two_emergent_unitarity (G, H, E_std identities) over an ordered field. Reworded item 3: premise is polynomial growth with Clebsch-Gordan ranks = ClebschGordan + nonneg + PolyBounded -> rank V1 = 2 and rank Vk = k+1 (rank_two_of_clebschGordan, eq_succ_of_two). The Noetherian 3(b) sentence is presented as a cited chain and matches VacuumRingNoetherianRank.eq_two_of_noetherian: Zhang = CupHilbert, Stephenson-Zhang = NoetherianSubexp (named hypotheses with no instances), and the proved count (subexp -> some d_k < 2^k -> n=2). The proof's d_k >= 2^k argument matches exists_lt_two_pow_iff_eq_two. TranscriptionFibreRankTwo.lean, VacuumRingNoetherianRank.lean compile clean.",
         "notes": "Minor/non-blocking: (a) the .ts 2026-12-08 status authorNote still says item 3 derives from 'named choice N46' and cites polyBounded_iff_eq_two/rank_two_and_emergent_unitarity; update it to the polynomial-growth premise and the cited Noetherian chain. (b) Zhang 1998 and Stephenson-Zhang are stated over a field (SZ also needs locally finite, generated in degree 1); the vacuum ring is over R, so the narrative could say 'over a field / after base change'. (c) stephenson-zhang1997.json says bibliographic data not yet checked against the publisher."
+      },
+      {
+        "field_hash": {
+          "md": "d481bbaf0431",
+          "ts": "b471b8b658af",
+          "lean": "1dff38f9c44f",
+          "lean_statement": "22893bfa3a0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vacuum-algebra-qu-sweep-2026-12-19",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T00:46:38.118Z",
+        "reviewed_sha": "1bdf5173d72d2764064ba19eeb11911d012ea442",
+        "evidence": "Re-read after the owner-approved rename (card 2026-12-18 19:15Z): the only change is the term 'Noetherian vacuum ring' -> 'Noetherian vacuum algebra' in the attribution clause, naming condition 3(b); the statement, narrative proof and lean.ref are unchanged, and the previous pass of 2026-12-18 still describes them."
       }
     ]
   },
-  "updated_at": "2026-12-18T19:26:37.319Z"
+  "updated_at": "2026-12-19T00:46:38.118Z"
 }

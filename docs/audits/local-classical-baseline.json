@@ -3,7 +3,7 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 551,
+  "tactic": 547,
   "open": 88,
   "constant": 61
  },
@@ -148,9 +148,6 @@
   "lean/BraidKnotOctonion/QuantumGLCartanProj.lean": {
    "tactic": 1
   },
-  "lean/BraidKnotOctonion/QuantumGLCommutant.lean": {
-   "tactic": 3
-  },
   "lean/BraidKnotOctonion/QuantumGLDominance.lean": {
    "tactic": 1
   },
@@ -161,9 +158,6 @@
    "tactic": 4
   },
   "lean/BraidKnotOctonion/QuantumGLHWBranching.lean": {
-   "tactic": 1
-  },
-  "lean/BraidKnotOctonion/QuantumGLHWDensity.lean": {
    "tactic": 1
   },
   "lean/BraidKnotOctonion/QuantumGLHWDim.lean": {
