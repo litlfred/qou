@@ -7,6 +7,7 @@ Targets: NIST Chemistry WebBook, SRD 69, diatomic constants (Huber & Herzberg 19
 ground states, cm^-1. Comparison only; never used in any proof. Exact rational arithmetic.
 """
 import json
+from decimal import Decimal, getcontext
 from fractions import Fraction as F
 from pathlib import Path
 
@@ -43,22 +44,31 @@ T = {
     "F2": ("11.236", "0.89019", "0.013847"),
     "Cl2": ("2.675", "0.24399", "0.00149"),
 }
+getcontext().prec = 30
+
+
+def _dec(q: F) -> str:
+    """An exact rational as a 30-significant-digit decimal string (no float64)."""
+    return str(Decimal(q.numerator) / Decimal(q.denominator))
+
+
 rows = []
 for m, (wx, b, al) in T.items():
     r = F(wx) / F(b)
     dev = r / pred - 1
-    rows.append({"molecule": m, "ratio_obs": float(r), "ratio_pred": 3,
-                 "rel_dev": float(dev), "alpha_e_positive": F(al) > 0})
+    rows.append({"molecule": m, "ratio_obs": str(r), "ratio_obs_decimal": _dec(r),
+                 "ratio_pred": 3, "rel_dev": str(dev), "rel_dev_decimal": _dec(dev),
+                 "alpha_e_positive": F(al) > 0})
 devs = sorted(abs(F(T[m][0]) / F(T[m][1]) / pred - 1) for m in T)
 n = len(devs)
 median = (devs[n // 2 - 1] + devs[n // 2]) / 2
 o1 = median <= F(1, 2)
 o2 = all(r["alpha_e_positive"] for r in rows)
 for r in rows:
-    print(f"{r['molecule']:4s} obs {r['ratio_obs']:7.3f}  pred 3  dev {r['rel_dev']:+.3f}  alpha_e>0 {r['alpha_e_positive']}")
+    print(f"{r['molecule']:4s} obs {float(F(r['ratio_obs'])):7.3f}  pred 3  dev {float(F(r['rel_dev'])):+.3f}  alpha_e>0 {r['alpha_e_positive']}")
 print(f"median |ratio/3-1| = {float(median):.4f}  O1 {'PASS' if o1 else 'FAIL'}  O2 {'PASS' if o2 else 'FAIL'}")
 out = {"bean": "qou-zf3c", "route": "Kratzer from prop:rydberg-scale-balance",
        "dunham": {"a1": -2, "a2": 3}, "prediction": "omega_e x_e / B_e = 3",
        "source": "NIST Chemistry WebBook SRD 69 (Huber & Herzberg 1979)",
-       "rows": rows, "median_abs_dev": float(median), "O1_pass": o1, "O2_pass": o2}
+       "rows": rows, "median_abs_dev": str(median), "median_abs_dev_decimal": _dec(median), "O1_pass": o1, "O2_pass": o2}
 Path(__file__).with_name("kratzer-zf3c.witness.json").write_text(json.dumps(out, indent=2) + "\n")
