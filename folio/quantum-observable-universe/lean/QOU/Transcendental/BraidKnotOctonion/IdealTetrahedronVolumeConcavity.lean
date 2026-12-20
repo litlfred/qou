@@ -77,6 +77,17 @@ volume of the ideal tetrahedron is `qou-idvt` T2, which is open. -/
 noncomputable def volChart (p : ℝ × ℝ) : ℝ :=
   Lob p.1 + Lob p.2 + Lob (Real.pi - p.1 - p.2)
 
+theorem angleSimplex_convex : Convex ℝ angleSimplex := by
+  rintro p ⟨hp1, hp2, hp3⟩ r ⟨hr1, hr2, hr3⟩ α β hα hβ hαβ
+  refine ⟨?_, ?_, ?_⟩ <;>
+    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+  · exact QOU.Core.OrderedRingConvexity.convex_combo_pos hα hβ hαβ hp1 hr1
+  · exact QOU.Core.OrderedRingConvexity.convex_combo_pos hα hβ hαβ hp2 hr2
+  · have : α * p.1 + β * r.1 + (α * p.2 + β * r.2)
+        = α * (p.1 + p.2) + β * (r.1 + r.2) := by ring
+    rw [this]
+    exact QOU.Core.OrderedRingConvexity.convex_combo_lt hα hβ hαβ hp3 hr3
+
 /-- A point of the simplex has all three angles in `(0, π)`. -/
 theorem mem_angleSimplex_lt_pi {p : ℝ × ℝ} (hp : p ∈ angleSimplex) :
     p.1 < Real.pi ∧ p.2 < Real.pi ∧ 0 < Real.pi - p.1 - p.2 := by
@@ -93,9 +104,7 @@ noncomputable def AngleTriple.ofChart (p : ℝ × ℝ) (hp : p ∈ angleSimplex)
   hγ := (mem_angleSimplex_lt_pi hp).2.2
   sum := by ring
 
-/-! ### The one-dimensional restriction along a segment 
-Archimedean step: T3 mem_angleSimplex_lt_pi
--/
+/-! ### The one-dimensional restriction along a segment -/
 
 section Segment
 
@@ -105,6 +114,16 @@ variable (a b u v : ℝ)
 they sum to `π`, positivity of all three already forces each to be `< π`. -/
 def segSet : Set ℝ :=
   {t | 0 < a + t * u ∧ 0 < b + t * v ∧ 0 < Real.pi - a - b + t * (-u - v)}
+
+theorem segSet_isOpen : IsOpen (segSet a b u v) := by
+  have h : segSet a b u v =
+      ((fun t : ℝ => a + t * u) ⁻¹' Ioi 0) ∩
+        (((fun t : ℝ => b + t * v) ⁻¹' Ioi 0) ∩
+          ((fun t : ℝ => Real.pi - a - b + t * (-u - v)) ⁻¹' Ioi 0)) := by
+    ext t; simp [segSet]
+  rw [h]
+  exact (isOpen_Ioi.preimage (by fun_prop)).inter
+    ((isOpen_Ioi.preimage (by fun_prop)).inter (isOpen_Ioi.preimage (by fun_prop)))
 
 /-- The volume along the segment. -/
 noncomputable def volSeg (s : ℝ) : ℝ :=
@@ -118,14 +137,203 @@ noncomputable def dvolSeg (s : ℝ) : ℝ :=
 
 variable {a b u v}
 
+/-- Each angle is `< π` on `segSet`, because the three sum to `π`. -/
+theorem segSet_lt_pi {s : ℝ} (hs : s ∈ segSet a b u v) :
+    a + s * u < Real.pi ∧ b + s * v < Real.pi ∧
+      Real.pi - a - b + s * (-u - v) < Real.pi := by
+  obtain ⟨h1, h2, h3⟩ := hs
+  refine ⟨by nlinarith, by nlinarith, by nlinarith⟩
+
+/-- **First derivative of the restriction.** -/
+theorem hasDerivAt_volSeg {s : ℝ} (hs : s ∈ segSet a b u v) :
+    HasDerivAt (volSeg a b u v) (dvolSeg a b u v s) s := by
+  obtain ⟨h1, h2, h3⟩ := hs
+  obtain ⟨p1, p2, p3⟩ := segSet_lt_pi (a := a) (b := b) (u := u) (v := v) ⟨h1, h2, h3⟩
+  have e1 : HasDerivAt (fun t : ℝ => a + t * u) u s := by
+    simpa using ((hasDerivAt_id s).mul_const u).const_add a
+  have e2 : HasDerivAt (fun t : ℝ => b + t * v) v s := by
+    simpa using ((hasDerivAt_id s).mul_const v).const_add b
+  have e3 : HasDerivAt (fun t : ℝ => Real.pi - a - b + t * (-u - v)) (-u - v) s := by
+    simpa using ((hasDerivAt_id s).mul_const (-u - v)).const_add (Real.pi - a - b)
+  exact (((hasDerivAt_Lob h1 p1).comp s e1).add
+    ((hasDerivAt_Lob h2 p2).comp s e2)).add ((hasDerivAt_Lob h3 p3).comp s e3)
+
+/-- `deriv (volSeg ...)` agrees with the closed form near any good parameter. -/
+theorem deriv_volSeg_eventuallyEq {s : ℝ} (hs : s ∈ segSet a b u v) :
+    deriv (volSeg a b u v) =ᶠ[nhds s] dvolSeg a b u v := by
+  filter_upwards [(segSet_isOpen a b u v).mem_nhds hs] with t ht
+  exact (hasDerivAt_volSeg ht).deriv
+
+/-- **Second derivative of the restriction**, via T1's `Λ'' = -cot`. -/
+theorem hasDerivAt_dvolSeg {s : ℝ} (hs : s ∈ segSet a b u v) :
+    HasDerivAt (dvolSeg a b u v)
+      (-(Real.cos (a + s * u) / Real.sin (a + s * u)) * u * u +
+        -(Real.cos (b + s * v) / Real.sin (b + s * v)) * v * v +
+          -(Real.cos (Real.pi - a - b + s * (-u - v)) /
+              Real.sin (Real.pi - a - b + s * (-u - v))) * (-u - v) * (-u - v)) s := by
+  obtain ⟨h1, h2, h3⟩ := hs
+  obtain ⟨p1, p2, p3⟩ := segSet_lt_pi (a := a) (b := b) (u := u) (v := v) ⟨h1, h2, h3⟩
+  have e1 : HasDerivAt (fun t : ℝ => a + t * u) u s := by
+    simpa using ((hasDerivAt_id s).mul_const u).const_add a
+  have e2 : HasDerivAt (fun t : ℝ => b + t * v) v s := by
+    simpa using ((hasDerivAt_id s).mul_const v).const_add b
+  have e3 : HasDerivAt (fun t : ℝ => Real.pi - a - b + t * (-u - v)) (-u - v) s := by
+    simpa using ((hasDerivAt_id s).mul_const (-u - v)).const_add (Real.pi - a - b)
+  -- `Λ'` written as `deriv Lob`, differentiated by T1, then rewritten back
+  have k1 : HasDerivAt (fun t : ℝ => -(Real.log (2 * Real.sin (a + t * u))) * u)
+      (-(Real.cos (a + s * u) / Real.sin (a + s * u)) * u * u) s := by
+    have base : HasDerivAt (fun t : ℝ => deriv Lob (a + t * u))
+        (-(Real.cos (a + s * u) / Real.sin (a + s * u)) * u) s := by
+      simpa [Function.comp] using (hasDerivAt_deriv_Lob h1 p1).comp s e1
+    have heq : (fun t : ℝ => deriv Lob (a + t * u)) =ᶠ[nhds s]
+        fun t : ℝ => -(Real.log (2 * Real.sin (a + t * u))) := by
+      have hopen : IsOpen {t : ℝ | 0 < a + t * u ∧ a + t * u < Real.pi} := by
+        have : {t : ℝ | 0 < a + t * u ∧ a + t * u < Real.pi} =
+            (fun t : ℝ => a + t * u) ⁻¹' Ioo 0 Real.pi := by ext t; simp [Ioo]
+        rw [this]; exact isOpen_Ioo.preimage (by fun_prop)
+      filter_upwards [hopen.mem_nhds (show s ∈ _ from ⟨h1, p1⟩)] with t ht
+      exact deriv_Lob ht.1 ht.2
+    exact (base.congr_of_eventuallyEq heq.symm).mul_const u
+  have k2 : HasDerivAt (fun t : ℝ => -(Real.log (2 * Real.sin (b + t * v))) * v)
+      (-(Real.cos (b + s * v) / Real.sin (b + s * v)) * v * v) s := by
+    have base : HasDerivAt (fun t : ℝ => deriv Lob (b + t * v))
+        (-(Real.cos (b + s * v) / Real.sin (b + s * v)) * v) s := by
+      simpa [Function.comp] using (hasDerivAt_deriv_Lob h2 p2).comp s e2
+    have heq : (fun t : ℝ => deriv Lob (b + t * v)) =ᶠ[nhds s]
+        fun t : ℝ => -(Real.log (2 * Real.sin (b + t * v))) := by
+      have hopen : IsOpen {t : ℝ | 0 < b + t * v ∧ b + t * v < Real.pi} := by
+        have : {t : ℝ | 0 < b + t * v ∧ b + t * v < Real.pi} =
+            (fun t : ℝ => b + t * v) ⁻¹' Ioo 0 Real.pi := by ext t; simp [Ioo]
+        rw [this]; exact isOpen_Ioo.preimage (by fun_prop)
+      filter_upwards [hopen.mem_nhds (show s ∈ _ from ⟨h2, p2⟩)] with t ht
+      exact deriv_Lob ht.1 ht.2
+    exact (base.congr_of_eventuallyEq heq.symm).mul_const v
+  have k3 : HasDerivAt
+      (fun t : ℝ => -(Real.log (2 * Real.sin (Real.pi - a - b + t * (-u - v)))) * (-u - v))
+      (-(Real.cos (Real.pi - a - b + s * (-u - v)) /
+          Real.sin (Real.pi - a - b + s * (-u - v))) * (-u - v) * (-u - v)) s := by
+    have base : HasDerivAt (fun t : ℝ => deriv Lob (Real.pi - a - b + t * (-u - v)))
+        (-(Real.cos (Real.pi - a - b + s * (-u - v)) /
+            Real.sin (Real.pi - a - b + s * (-u - v))) * (-u - v)) s := by
+      simpa [Function.comp] using (hasDerivAt_deriv_Lob h3 p3).comp s e3
+    have heq : (fun t : ℝ => deriv Lob (Real.pi - a - b + t * (-u - v))) =ᶠ[nhds s]
+        fun t : ℝ => -(Real.log (2 * Real.sin (Real.pi - a - b + t * (-u - v)))) := by
+      have hopen : IsOpen {t : ℝ | 0 < Real.pi - a - b + t * (-u - v) ∧
+          Real.pi - a - b + t * (-u - v) < Real.pi} := by
+        have : {t : ℝ | 0 < Real.pi - a - b + t * (-u - v) ∧
+            Real.pi - a - b + t * (-u - v) < Real.pi} =
+            (fun t : ℝ => Real.pi - a - b + t * (-u - v)) ⁻¹' Ioo 0 Real.pi := by
+          ext t; simp [Ioo]
+        rw [this]; exact isOpen_Ioo.preimage (by fun_prop)
+      filter_upwards [hopen.mem_nhds (show s ∈ _ from ⟨h3, p3⟩)] with t ht
+      exact deriv_Lob ht.1 ht.2
+    exact (base.congr_of_eventuallyEq heq.symm).mul_const (-u - v)
+  exact (k1.add k2).add k3
+
+/-- **The second derivative is negative** whenever the direction is nonzero.
+
+This is the step that reuses `hessian_neg_definite`: after `w = -u - v` is
+substituted, the three `Λ''` terms ARE its quadratic form. -/
+theorem deriv2_volSeg_neg {s : ℝ} (hs : s ∈ segSet a b u v) (hne : u ≠ 0 ∨ v ≠ 0) :
+    deriv (deriv (volSeg a b u v)) s < 0 := by
+  obtain ⟨h1, h2, h3⟩ := hs
+  obtain ⟨p1, p2, p3⟩ := segSet_lt_pi (a := a) (b := b) (u := u) (v := v) ⟨h1, h2, h3⟩
+  -- rewrite `deriv (volSeg …)` as the closed form near `s`, then differentiate
+  have hd : HasDerivAt (deriv (volSeg a b u v))
+      (-(Real.cos (a + s * u) / Real.sin (a + s * u)) * u * u +
+        -(Real.cos (b + s * v) / Real.sin (b + s * v)) * v * v +
+          -(Real.cos (Real.pi - a - b + s * (-u - v)) /
+              Real.sin (Real.pi - a - b + s * (-u - v))) * (-u - v) * (-u - v)) s :=
+    (hasDerivAt_dvolSeg ⟨h1, h2, h3⟩).congr_of_eventuallyEq
+      (deriv_volSeg_eventuallyEq ⟨h1, h2, h3⟩)
+  rw [hd.deriv]
+  -- the triple at the segment point
+  set t : AngleTriple :=
+    { α := a + s * u, β := b + s * v, γ := Real.pi - a - b + s * (-u - v)
+      hα := h1, hβ := h2, hγ := h3, sum := by ring } with ht
+  have key := hessian_neg_definite t (x := u) (y := v) hne
+  simp only [ht] at key
+  nlinarith [key]
+
 end Segment
 
 /-! ### Strict concavity on the simplex -/
+
+/-- **T3 — the Lobachevsky volume sum is strictly concave on the open angle
+simplex.**
+
+Proved by restricting to an arbitrary segment and applying Mathlib's
+`strictConcaveOn_of_deriv2_neg` to the restriction, whose second derivative is
+the `hessian_neg_definite` quadratic form. -/
+theorem strictConcaveOn_volChart : StrictConcaveOn ℝ angleSimplex volChart := by
+  refine ⟨angleSimplex_convex, ?_⟩
+  rintro p hp r hr hpr α β hα hβ hαβ
+  set u := r.1 - p.1 with hu
+  set v := r.2 - p.2 with hv
+  -- the segment parameters that stay in the simplex
+  have hseg : ∀ s : ℝ, (0 ≤ s → s ≤ 1 → s ∈ segSet p.1 p.2 u v) := by
+    intro s hs0 hs1
+    have hcv := angleSimplex_convex hp hr (a := 1 - s) (b := s)
+      (by linarith) hs0 (by ring)
+    obtain ⟨c1, c2, c3⟩ := hcv
+    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] at c1 c2 c3
+    refine ⟨by rw [hu]; nlinarith, by rw [hv]; nlinarith, by rw [hu, hv]; nlinarith⟩
+  have hne : u ≠ 0 ∨ v ≠ 0 := by
+    by_contra hcon
+    push_neg at hcon
+    exact hpr (Prod.ext (by rw [hu] at hcon; linarith [hcon.1])
+      (by rw [hv] at hcon; linarith [hcon.2]))
+  -- strict concavity of the restriction on `[0,1]`
+  have hconc : StrictConcaveOn ℝ (Icc (0 : ℝ) 1) (volSeg p.1 p.2 u v) := by
+    refine strictConcaveOn_of_deriv2_neg (convex_Icc 0 1) ?_ ?_
+    · intro s hs
+      exact ((hasDerivAt_volSeg (hseg s hs.1 hs.2)).continuousAt).continuousWithinAt
+    · intro s hs
+      rw [interior_Icc] at hs
+      have := deriv2_volSeg_neg (hseg s (le_of_lt hs.1) (le_of_lt hs.2)) hne
+      simpa [Function.iterate_succ, Function.comp] using this
+  -- evaluate the segment inequality at the endpoints
+  have h0 : volSeg p.1 p.2 u v 0 = volChart p := by
+    simp [volSeg, volChart]
+  have h1 : volSeg p.1 p.2 u v 1 = volChart r := by
+    simp only [volSeg, volChart, one_mul, hu, hv]
+    ring_nf
+  have hmix : volSeg p.1 p.2 u v β = volChart (α • p + β • r) := by
+    simp only [volSeg, volChart, hu, hv, Prod.fst_add, Prod.snd_add,
+      Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+    have hα' : α = 1 - β := by linarith
+    rw [hα']; ring_nf
+  have key := hconc.2
+    (show (0 : ℝ) ∈ Icc (0 : ℝ) 1 by rw [mem_Icc]; norm_num)
+    (show (1 : ℝ) ∈ Icc (0 : ℝ) 1 by rw [mem_Icc]; norm_num)
+    (by norm_num) hα hβ hαβ
+  simp only [smul_eq_mul, mul_zero, mul_one, zero_add] at key
+  rw [h0, h1, hmix] at key
+  simpa using key
 
 /-! ### Non-vacuity
 
 `volChart_maximiser_unique` below would hold vacuously on an empty simplex, and
 `strictConcaveOn_volChart` would be content-free.  Both anchor shapes the corpus
 actually uses are exhibited as genuine points, so neither is. -/
+
+/-- The regular ideal tetrahedron `(π/3, π/3, π/3)` lies in the open simplex. -/
+theorem regular_mem_angleSimplex :
+    ((Real.pi / 3, Real.pi / 3) : ℝ × ℝ) ∈ angleSimplex :=
+  ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩
+
+/-- The octahedral shape `(π/2, π/4, π/4)` — the L6a4 symmetric point, and the
+`q → 1` Descartes shape — lies in the open simplex. -/
+theorem octahedral_mem_angleSimplex :
+    ((Real.pi / 2, Real.pi / 4) : ℝ × ℝ) ∈ angleSimplex :=
+  ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩
+
+/-- **At most one maximiser.**  The immediate consequence, and the shape
+`qou-krvm` needs on the polytope (there, for the polytope's own functional --
+see the header: this is the single-tetrahedron simplex, not that polytope). -/
+theorem volChart_maximiser_unique {x y : ℝ × ℝ}
+    (hx : IsMaxOn volChart angleSimplex x) (hy : IsMaxOn volChart angleSimplex y)
+    (hxs : x ∈ angleSimplex) (hys : y ∈ angleSimplex) : x = y :=
+  strictConcaveOn_volChart.eq_of_isMaxOn hx hy hxs hys
 
 end IdealTetrahedronConcavity
