@@ -55,8 +55,8 @@ length conditions together say `ℓ(uw) = ℓ u + ℓ w`, by `ℓ((su)w) ≤ ℓ
 `PermLength.permLengthData` in `GBSpectralSequencePerm`, which does not go through a
 `CoxeterSystem` instance (none for `Equiv.Perm (Fin n)` in Mathlib at the pinned revision);
 the existence of structure constants with `IsHeckeTable` is `GBSpectralSequenceHeckeExists`,
-and for `S_{n+1}` `PermLength.permHeckeC_isHeckeTable`. **Not formalised:** `E₁ = H(E₀)`
-([weibel1994] §5.4).
+and for `S_{n+1}` `PermLength.permHeckeC_isHeckeTable`. `E₁ = H(E₀)`
+([weibel1994] §5.4) is `GBSpectralSequenceE1`.
 
 Ring-first: no field, no fraction, no `classical`; case splits are on decidable equality of
 `W` and on natural-number equalities of lengths.

@@ -80,5 +80,10 @@ export default chapter({
         "knot-periodic-table-sim",
       ],
     }),
+    section({
+      title: "Molecular identifiers and database links",
+      label: "sec:molecular-identifiers",
+      blocks: ["molecular-identifier-map"],
+    }),
   ],
 });

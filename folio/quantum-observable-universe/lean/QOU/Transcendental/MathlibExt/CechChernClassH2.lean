@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.CechChernClassReal
+import QOU.Transcendental.MathlibExt.CechChernClassReal.ExistsNthRootIff
 import MathlibExt.CechColimitConverse
 import QOU.Core.Cech.OpenCover
 
