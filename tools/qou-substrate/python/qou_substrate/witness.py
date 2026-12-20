@@ -877,13 +877,23 @@ class WitnessBuilder:
             # The live working precision, not the package default: a producer
             # that ran set_compute_dps(95) computed at 95 (bean qou-8zve).
             _compute = int(_mpm.mp.dps)
-            _output = self._output_dps if self._output_dps is not None else OUTPUT_DPS
-            witness["precisionMetadata"] = {
+            _declared = self._output_dps if self._output_dps is not None else OUTPUT_DPS
+            # No serialised digit is better than the working precision: a
+            # producer that never raised mp.dps (15) or set it below the
+            # output precision cannot vouch for 60 digits. Cap the bound and
+            # keep the declared value beside it, so the gap is visible
+            # instead of a negative guard (bean qou-8zve follow-up).
+            _output = min(_declared, _compute)
+            pm = {
                 "compute_dps": _compute,
                 "output_dps": _output,
                 "guard_digits": _compute - _output,
                 "truncation_bound": f"1e-{_output}",
             }
+            if _output < _declared:
+                pm["output_dps_declared"] = _declared
+                pm["output_capped_by_compute"] = True
+            witness["precisionMetadata"] = pm
         except ImportError:
             pass
 
@@ -1295,32 +1305,6 @@ def q0_stamped(payload, anchor="proton", reason=None):
         raise ValueError(f"unsupported anchor {anchor!r}")
     _setdefault_provenance(out, sys._getframe(1).f_code.co_filename)
     return out
-
-
-def _setdefault_provenance(out, caller_file):
-    """Fill the I14 provenance triple on a hand-rolled payload, never overwriting.
-
-    The I14 audit (``computations/audits/witness_provenance_audit.py``) requires
-    ``engine``, ``scriptFile`` and ``commitSha`` on every witness. A producer
-    that builds its dict by hand and writes it with ``json.dump`` gets none of
-    them, and ``q0_stamped`` is the one helper such producers already call at
-    the write site (224 of them in ``computations/``), so it is where the gap
-    closes for the whole class rather than producer by producer (bean
-    ``qou-7aum``).
-
-    Every field is ``setdefault``: a value the producer set itself wins, so a
-    specific ``engine`` such as ``"sympy 1.14.0"`` is never downgraded. Nothing
-    numeric is touched. When the caller is not a file on disk (``<stdin>``,
-    ``<string>``) only ``engine`` is filled, because there is no script to name.
-    """
-    out.setdefault("engine", "python")
-    if not caller_file or caller_file.startswith("<") or not os.path.isfile(caller_file):
-        return
-    out.setdefault("scriptFile", os.path.basename(caller_file))
-    out.setdefault("scriptHash", file_content_hash(caller_file))
-    sha = _git_head_sha()
-    if sha and sha != "unknown":
-        out.setdefault("commitSha", sha)
 
 
 # The public API of this module: what `from qou_substrate.witness import *`

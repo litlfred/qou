@@ -3,12 +3,12 @@
   "description": "Re-anchor the G2+C3 one-instanton large-order test on the exact ladder kappa_1..kappa_7; five consecutive-triple (A,beta) inversions + Richardson A_inf vs C1.",
   "audit_only": true,
   "tier": "numerical (exact-ladder resurgent self-consistency)",
-  "computedAt": "2026-07-12T23:23:40.462218+00:00",
-  "commitSha": "c2a7f45be3841c63fff245ffae51365b1bb37a48",
+  "computedAt": "2026-12-19T12:39:56.840088+00:00",
+  "commitSha": "727ee2499de13593061c3cb59ed1110fdeb262a2",
   "engine": "mpmath",
-  "engineVersion": "1.3.0",
+  "engineVersion": "mpmath 1.4.1",
   "scriptFile": "qbeta_kappa_exact_ladder_resurgence_probe.py",
-  "scriptHash": "8c1130907cdf",
+  "scriptHash": "8855c3b3f443",
   "assertions": [
     {
       "name": "exact_ladder_matches_prior_numerics",
@@ -74,7 +74,7 @@
     "A_inf_tail_richardson": "0.680008849451720526780979888325",
     "A_inf_in_C1_range": true,
     "beta_asymptotic_cluster_mean": "0.231715947132502039936273029589",
-    "vol41_over_pi": "0.64613189443890101226",
+    "vol41_over_pi": "0.64613189443890102819",
     "C1_A_range": [
       "0.633771388865",
       "0.68333979378"
@@ -85,5 +85,9 @@
     "axis": "G2+C3 re-anchoring on exact ladder (PR #3683 pickup item 3-followup)",
     "exact_ladder_sources": "kappa_1..4 #3606/#3628; kappa_5 qbeta-ohtsuki-kappa5-exact (40d); kappa_6,7 C6 transseries derivation",
     "predecessor": "qbeta_kappa_large_order_bridge_probe.py (kappa_5/6 as 14/10-digit numerics)"
-  }
+  },
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

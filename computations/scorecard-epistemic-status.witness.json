@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-17T23:09:44.979868+00:00",
-  "commitSha": "678a0ab8824124232f08feb84cfac34df1abf005",
+  "computedAt": "2026-12-19T13:28:38.262511+00:00",
+  "commitSha": "bbbf54865006a4cfa1b3b201c1cee6380a2f60a5",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 7,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "7bbb5e8ebeab",
-  "scriptCommitSha": "ffa747f42daa00870f4cdc028b47791d803fcfe7",
+  "scriptHash": "ce51cfe7f421",
+  "scriptCommitSha": "947ae055157a8a7832057e57118d5681c9178310",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 60,
@@ -30,11 +30,8 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -481,6 +478,31 @@
         "basis": "computations/mass-table-comprehensive.witness.json",
         "basis_excerpt": "Comprehensive mass/binding table",
         "gloss": "diagnostic 1D sorted-chain Q-CLT baseline; no corpus artefact classifies this row"
+      },
+      "binding_deformed_level_pairing": {
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/DeformedLevelPairingShell.lean",
+        "basis_excerpt": "class DeformedLevelPairingShell",
+        "gloss": "production core with its shell and pairing replaced by Strutinsky shell plus ladder-referenced Lipkin-Nogami pairing on the Delta N <= 2 deformed oscillator levels (D_Thomas), minimised over a deformation grid containing the sphere; uses production's selected pairing constants (1/sqrt(A) strength 3 w_tet/sqrt(A), LN window and step counts); stated as conditional on conj:deformed-level-pairing-shell",
+        "name": "binding with pairing on deformed levels"
+      },
+      "q_alpha_deformed_level_pairing": {
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/DeformedLevelPairingShell.lean",
+        "basis_excerpt": "class DeformedLevelPairingShell",
+        "gloss": "derived Q_alpha on the deformed-level pairing binding; same premises and selected constants as binding_deformed_level_pairing",
+        "depends_on": [
+          {
+            "row": "binding_deformed_level_pairing",
+            "verified": true,
+            "note": "Q_alpha computed on the deformed-level pairing binding"
+          }
+        ],
+        "name": "alpha-decay Q-values with pairing on deformed levels"
       },
       "binding_pauli_ladder": {
         "status": "Conditional",
@@ -1692,6 +1714,29 @@
         ],
         "name": "electroweak scale"
       },
+      "sin2_thetaw_msbar_kappa_hat": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/CarrierFibreSurfaceMassRatio.lean",
+        "basis_excerpt": "class WZCarrierFibreSurfaceMass",
+        "gloss": "MS-bar s-hat^2(M_Z) = 1 - c^2_OS (1 - Delta rho-hat) (DGG 2015 full SM) from QOU's on-shell M_W/M_Z = (P_3/P_2)([2]_q/2)^2; conditional on WZCarrierFibreSurfaceMass (CarrierMassOnFibreSurface, StepFromHeckeTrace, MassLinear) and the torus-link triplet; external Delta alpha_had^(5); a corollary of s^2_OS",
+        "conjectures": [
+          {
+            "label": "conj:wz-carrier-fibre-surface-mass",
+            "md": "folio/quantum-observable-universe/appendix-standard-model/wz-carrier-fibre-surface-mass.md",
+            "lean_ref": "qou:QOU.StandardModel.CarrierFibreSurfaceMassRatio.WZCarrierFibreSurfaceMass",
+            "title": "$W$ and $Z$ carrier masses on their fibre surfaces: $M_Z/M_W = (P_3/P_2)\\,([2]_q/2)^2$"
+          },
+          {
+            "label": "ident:electroweak-higgs-torus-link-triplet",
+            "md": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.md",
+            "lean_ref": "qou:QOU.ParticleInteractions.EWHiggsTorusLinkTriplet",
+            "title": "$(W^\\pm, Z, H) \\leftrightarrow (T(2,4), T(2,6), T(2,8))$ — non-Bring even-twist 2-component torus-link triplet"
+          }
+        ],
+        "name": "MS-bar weak mixing angle (kappa-hat route)"
+      },
       "g_a_zero": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -2317,8 +2362,8 @@
     "counts": {
       "Calibration": 3,
       "Derived": 13,
-      "Selected": 11,
-      "Conditional": 53,
+      "Selected": 13,
+      "Conditional": 54,
       "Identification": 1,
       "Unclassified": 8
     },

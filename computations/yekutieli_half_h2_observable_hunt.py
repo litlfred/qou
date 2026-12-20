@@ -73,7 +73,8 @@ def main() -> int:
     h2 = h * h
 
     # CODATA-anchored mass ratios (proton + 4He + deuteron + tritium)
-    m_e_MeV = mp.mpf("0.51099895069")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    m_e_MeV = +_CODATA_M_E
     m_p_MeV = mp.mpf(M_P_MEV_VALIDATION)
     m_n_MeV = mp.mpf(M_N_MEV_VALIDATION)
     m_d_MeV = mp.mpf(M_D_MEV_VALIDATION)   # deuteron

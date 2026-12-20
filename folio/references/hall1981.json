@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hall1981",
+  "type": "article-journal",
+  "title": "Grand unification of effective gauge theories",
+  "author": [
+    {
+      "family": "Hall",
+      "given": "Lawrence J."
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "issued": {
+    "date-parts": [
+      [
+        1981
+      ]
+    ]
+  },
+  "volume": "178",
+  "page": "75-124",
+  "DOI": "10.1016/0550-3213(81)90498-3",
+  "URL": "https://doi.org/10.1016/0550-3213(81)90498-3",
+  "note": "Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}
