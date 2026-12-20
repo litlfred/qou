@@ -303,7 +303,7 @@
 
 \title{Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}
 \author{Philip Foth, Frederick Leitner}
-\date{2026-12-20 (commit \href{https://github.com/litlfred/qou/commit/2a095cc44df17214b60329489f52ef4f191dec04}{\texttt{2a095cc44}})}
+\date{2026-12-20 (commit \href{https://github.com/litlfred/qou/commit/0aee11d4eb97b61d6369ac57343c46a1ee8649eb}{\texttt{0aee11d4e}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -322,7 +322,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}\\[0.8em]
 {\large Philip Foth, Frederick Leitner}\\[0.4em]
-{\large 2026-12-20 (commit \href{https://github.com/litlfred/qou/commit/2a095cc44df17214b60329489f52ef4f191dec04}{\texttt{2a095cc44}})}
+{\large 2026-12-20 (commit \href{https://github.com/litlfred/qou/commit/0aee11d4eb97b61d6369ac57343c46a1ee8649eb}{\texttt{0aee11d4e}})}
 \end{center}
 
 \vspace{0.8em}
@@ -869,7 +869,7 @@ with $a$ in the $r$-th row.
 Straightforward. $\square$
 
 \begin{quote}
-\textbf{Erratum E5.2} \emph{(proposed)}. False for $n\ge3$ in the reading "$f=f_{r,r+1}$ is a map of $4$-vector fields", $f_*\kappa_{\mathrm{Sp}(2)}(A)=\allowbreak{}\kappa_{\mathrm{Sp}(n)}(f(A))$, which is the reading \hyperref[prop:fl-leaves-in-cells]{Proposition 5.6} needs for $F_w$ to be a tetraplectomorphism. The check below finds the obstruction.
+\textbf{Erratum E5.2} \emph{(accepted by the author, 2026-12-18)}. False for $n\ge3$ in the reading "$f=f_{r,r+1}$ is a map of $4$-vector fields", $f_*\kappa_{\mathrm{Sp}(2)}(A)=\allowbreak{}\kappa_{\mathrm{Sp}(n)}(f(A))$, which is the reading \hyperref[prop:fl-leaves-in-cells]{Proposition 5.6} needs for $F_w$ to be a tetraplectomorphism. The check below finds the obstruction.
 \end{quote}
 
 \textbf{Check (this edition, erratum E5.2).} Write $\kappa(x)=\allowbreak{}R_{x*}(\mathrm{Ad}_x\Lambda-\allowbreak{}\Lambda)$, which is $L_{x*}\Lambda-R_{x*}\Lambda$. Since $f$ is a group homomorphism, $f\circ R_A=R_{f(A)}\circ f$ and $f_*\mathrm{Ad}_A=\allowbreak{}\mathrm{Ad}_{f(A)}f_*$, so with $g=f(A)$ and $\Lambda'=\Lambda_n-f_*\Lambda_2$ (the sum over the positive roots $(p,q)\ne(r,r+1)$):
@@ -886,6 +886,8 @@ For each pair $p<q$ let $V_{pq}\subset\mathfrak{sp}_n$ be the matrices with entr
 \mathrm{Ad}_g\Lambda'-\Lambda'\ne0\quad\text{whenever}\quad c^3s-s^3c=\tfrac14\sin4\theta\ne0,
 \]
 for example at $\theta=\pi/7$. Hence $f_*\kappa_{\mathrm{Sp}(2)}\ne\kappa_{\mathrm{Sp}(3)}\circ f$. The same block $V_{p r}\oplus V_{p,r+1}$ or $V_{r q}\oplus V_{r+1,q}$ exists for every $n\ge3$ and every $r$, so the lemma fails for all $n\ge3$. The cause: in the Poisson case of \cite{lu1999} the corresponding term is the symplectic form $\omega_1+\omega_2$ on $\mathbb{C}^2$, which is $\mathrm{U}(2)$-invariant, while the sum of the two quaternionic line volumes on $\mathbb{H}^2$ is not $\mathrm{Sp}(2)$-invariant (it is not even invariant under the real rotations). The identity does hold for $A$ in the normaliser of the diagonal subgroup, $\Sigma_2$ and the Weyl element, since those permute the $V_{pq}$ and act on each with determinant $1$. A numerical check of the coordinates of $\mathrm{Ad}_g\Lambda'-\Lambda'$ in a basis of $\mathfrak{sp}_3$ gives the same non-zero answer.
+
+\textbf{No repair by changing $\Lambda$ (this edition).} For $n=3$ the requirement that both $f_{1,2}$ and $f_{2,3}$ respect $\kappa$ is the pair of linear conditions $\mathrm{ad}_X(\Lambda-\allowbreak{}f_{r*}\Lambda_2)=\allowbreak{}0$ for $X\in f_{r*}\mathfrak{sp}_2$, $r=1,2$, on $\Lambda\in\bigwedge^4\mathfrak{sp}_3$. The homogeneous part has trivial kernel (the two copies of $\mathfrak{sp}_2$ generate $\mathfrak{sp}_3$, and $\bigwedge^4\mathfrak{sp}_3$ has no invariants since $H^4(\mathrm{Sp}(3);\mathbb{R})=0$), and the inhomogeneous system has no solution. So no choice of $\Lambda$ makes the lemma true.
 \end{proof}
 
 \section{Tetraplectic leaves and Bruhat cells}
@@ -925,11 +927,15 @@ More explicitly, one can follow \cite{lu1999} to identify $L_w$ with the $\mathc
 \textbf{Theorem 5.7.} \emph{The tetraplectic leaf decomposition of the quaternionic flag manifold $F_n\simeq\allowbreak{}\mathcal{B}\backslash\mathrm{GL}_n(\mathbb{H})$ arising from the Bruhat quatrisson structure coincides with the Bruhat cell decomposition.}
 \end{theorem}
 
-\begin{proof}[{Proof of Theorem 5.7}]
+\begin{proof}[{Proof (sketch): Proof of Theorem 5.7}]
   \label{prf:fl-leaves-are-cells}
   \blockannot[drafted]{prf:fl-leaves-are-cells}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-leaves-are-cells-proof.md}
   \uses{thm:fl-leaves-are-cells, prop:fl-leaves-in-cells}
 The important point is that any tetraplectic leaf in $\mathrm{Sp}(n)$ under the quotient map $\mathrm{Sp}(n)\to\allowbreak{}\Sigma\backslash\mathrm{Sp}(n)$ maps tetraplectomorphically onto a Bruhat cell, as follows from the results in this section. $\square$
+
+\begin{quote}
+\textbf{Erratum E5.3} \emph{(settled by the author, 2026-12-19)}. The statement fails for $n=3$: at points $\Sigma f_{1,2}(A)$ of the $4$-dimensional cell of $(1\,2)$, with $A$ a real rotation by $\theta\notin\tfrac{\pi}{2}\mathbb{Z}$, the Bruhat $4$-vector field has rank $12$, so the leaf through them is open. The argument above rests on \hyperref[prop:fl-leaves-in-cells]{Proposition 5.6} and, through it, on \hyperref[lem:fl-embeddings-respect]{Lemma 5.5}, which is false (erratum E5.2). Formalised in \hyperref[rem:erratum-e5-3-lean]{erratum E5.3} as \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Leaves\allowbreak{}Erratum.\allowbreak{}theorem\_\allowbreak{}5\_\allowbreak{}7\_\allowbreak{}false}.
+\end{quote}
 \end{proof}
  \clearpage
 \chapter{Quatrisson action and intrinsic derivative}
@@ -1080,13 +1086,16 @@ E4.2 \emph{(settled)}. \hyperref[hp1-radial-factor]{The radial factor}: the sent
 
 E5.1. \hyperref[lem:fl-kappa-multiplicative]{Lemma 5.3} has no proof and \hyperref[prf:fl-action-multiplicative]{Proposition 5.4} is "straightforward": both proofs are supplied. Proposition 5.4 is read with the right action $\Sigma h\cdot g=\Sigma hg$, since $\mathrm{Sp}(n)$ does not act on the left on $\Sigma\backslash\mathrm{Sp}(n)$.
 
-E5.2 \emph{(proposed)}. \hyperref[prf:fl-embeddings-respect]{Lemma 5.5}: false for $n\ge3$. For $A$ a real rotation by $\theta$ in $\mathrm{Sp}(2)$, $\kappa(f_{r,r+1}(A))-\allowbreak{}f_{r,r+1*}\kappa(A)$ has a coefficient $\tfrac14\sin4\theta$. The sum of two quaternionic line volumes on $\mathbb{H}^2$ is not $\mathrm{Sp}(2)$-invariant, unlike the symplectic form in the Poisson case. \hyperref[prf:fl-leaves-in-cells]{Proposition 5.6} and Theorem 5.7 rely on the lemma and stay unproved here.
+E5.2 \emph{(accepted by the author, 2026-12-18)}. \hyperref[prf:fl-embeddings-respect]{Lemma 5.5}: false for $n\ge3$. For $A$ a real rotation by $\theta$ in $\mathrm{Sp}(2)$, $\kappa(f_{r,r+1}(A))-\allowbreak{}f_{r,r+1*}\kappa(A)$ has a coefficient $\tfrac14\sin4\theta$. The sum of two quaternionic line volumes on $\mathbb{H}^2$ is not $\mathrm{Sp}(2)$-invariant, unlike the symplectic form in the Poisson case. \hyperref[prf:fl-leaves-in-cells]{Proposition 5.6} and Theorem 5.7 rely on the lemma and stay unproved here.
+No change of $\Lambda$ repairs the lemma: for $n=3$ there is no $4$-vector $\Lambda\in\bigwedge^4\mathfrak{sp}_3$ for which both $f_{1,2}$ and $f_{2,3}$ respect $\kappa$ (the linear conditions have full rank and no solution).
+
+E5.3 \emph{(settled)}. \hyperref[prf:fl-leaves-are-cells]{Theorem 5.7}: false for $n=3$. At $\Sigma f_{1,2}(A)$, with $A$ a real rotation by $\theta\notin\tfrac{\pi}{2}\mathbb{Z}$, a point of the $4$-dimensional Bruhat cell of the transposition $(1\,2)$, the Bruhat $4$-vector field $\aleph$ on $\Sigma\backslash\mathrm{Sp}(3)$ has rank $12$ (the image of $\aleph^\sharp\colon\bigwedge^3T^*\to\allowbreak{} T$ is the whole tangent space), while at the Weyl point of that cell it has rank $4$. So the tetraplectic leaf through such a point is open and is not the cell. In the Poisson case of \cite{lu1999} the same computation gives rank $2$, the cell dimension, on the corresponding cell of $\mathrm{SU}(3)$. \textbf{Settled 2026-12-19 by the author:} recorded as an erratum with a \hyperref[rem:erratum-e5-3-lean]{Lean pair}: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Leaves\allowbreak{}Erratum.\allowbreak{}theorem\_\allowbreak{}5\_\allowbreak{}7\_\allowbreak{}as\_\allowbreak{}printed} (with \texttt{sorry}) and \texttt{theorem\_\allowbreak{}5\_\allowbreak{}7\_\allowbreak{}false} (proved, rank $12$ at $c=3/5$, $s=4/5$).
 
 \textbf{References}
 
 E-R.1. Draxl, \emph{Skew Fields}, LMS Lecture Note Series 81, is dated 1993 in the bibliography; it was published in 1983.
 
-\phantomsection\label{sec:errata-formalised}\phantomsection\label{rem:erratum-e3-1-lean}\phantomsection\label{rem:erratum-e4-1-lean}\phantomsection\label{rem:erratum-e4-2-lean} 
+\phantomsection\label{sec:errata-formalised}\phantomsection\label{rem:erratum-e3-1-lean}\phantomsection\label{rem:erratum-e4-1-lean}\phantomsection\label{rem:erratum-e4-2-lean}\phantomsection\label{rem:erratum-e5-3-lean} 
 \clearpage
 \chapter*{References}
 \addcontentsline{toc}{chapter}{References}

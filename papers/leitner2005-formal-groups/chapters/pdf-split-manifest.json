@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 51,
+  "total_pages": 52,
   "outputs": [
     {
       "slug": "introduction",
@@ -34,7 +34,7 @@
       "title": "Formal Groups",
       "pages": [
         19,
-        24
+        25
       ],
       "path": "formal-groups.pdf"
     },
@@ -42,8 +42,8 @@
       "slug": "commutative-approximation",
       "title": "Commutative Approximation",
       "pages": [
-        25,
-        37
+        26,
+        38
       ],
       "path": "commutative-approximation.pdf"
     },
@@ -51,8 +51,8 @@
       "slug": "concluding-remarks",
       "title": "Concluding Remarks",
       "pages": [
-        38,
-        39
+        39,
+        40
       ],
       "path": "concluding-remarks.pdf"
     },
@@ -60,8 +60,8 @@
       "slug": "errata",
       "title": "Errata",
       "pages": [
-        40,
-        47
+        41,
+        48
       ],
       "path": "errata.pdf"
     },
@@ -69,8 +69,8 @@
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        48,
-        51
+        49,
+        52
       ],
       "path": "glossary.pdf"
     },

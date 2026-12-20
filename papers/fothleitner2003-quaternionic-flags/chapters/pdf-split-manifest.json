@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 22,
+  "total_pages": 23,
   "outputs": [
     {
       "slug": "introduction",
@@ -70,7 +70,7 @@
       "title": "Errata",
       "pages": [
         20,
-        19
+        20
       ],
       "path": "errata.pdf"
     },
@@ -78,8 +78,8 @@
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        20,
-        22
+        21,
+        23
       ],
       "path": "glossary.pdf"
     },
