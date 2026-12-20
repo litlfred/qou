@@ -27,3 +27,6 @@ Status todo → in-progress. PR #15012 (issue #15009), audit `docs/audits/2026-1
 - η: word-count and equilibrium ideal-gas routes both negative (rounds 3–4); η is a frozen asymmetry needing q(t).
 - Mirror test: nucleon/antinucleon, e±, 4₁ symmetric under the q-ILP; only the single crossing is asymmetric (= δ_CP).
 Still open from this bean: binding energy functional; A = 4 scan off the pin.
+
+## ⁴He q-scan, first point (2026-12-20)
+- Preregistered reading-3 test (every two-row χ_λ ≥ 0) FAILS at the pin q₀: χ_(11,1) = −1.482, χ_(8,4) = −2.979. Prediction refuted. Post hoc (not preregistered): Σ y_λ χ_λ = +0.01124 > 0 at q₀, the corpus's ⁴He mass form. Reading 3 is stricter than the corpus ⁴He formula. Details: /mnt/project-files/bao-lrd-2026-12-15/he4-scan/findings-he4-partial.md. Other q points still running.
