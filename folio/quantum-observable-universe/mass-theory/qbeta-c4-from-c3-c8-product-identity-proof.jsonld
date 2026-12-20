@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-qbeta-c8-c10-silver-rationals",
     "papers/quantum-observable-universe/blocks/conj-qbeta-c-k-closed-forms"
   ],
+  "proofSketch": true,
   "text": "qbeta-c4-from-c3-c8-product-identity-proof.md",
   "provenance": "authored"
 }
