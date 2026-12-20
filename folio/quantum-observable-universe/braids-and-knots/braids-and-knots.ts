@@ -117,6 +117,10 @@ export default chapter({
           blocks: [
             "hecke-closure-xxz-intro",
             "hecke-normal-form",
+            "gs-diamond-lemma",
+            "gs-confluence",
+            "gs-normal-form-basis",
+            "gs-composition-diamond-converse",
             "polygonal-link-type",
             "alexander-theorem",
             "markov-theorem",
@@ -406,6 +410,7 @@ export default chapter({
         "braids-complements-quantum-groups-intro",
         "uqsl2-roots-of-unity-sources",
         "enveloping-algebra",
+        "qserre-naive-pbw-not-normal",
         "quantum-su2-classical-limit",
         "q-casimir-remark",
         "divided-power-and-q-exponential-tangent-dictionary",

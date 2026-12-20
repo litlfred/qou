@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadChainVolume
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadChainVolume.TendstoLogWhiteheadKashaevVol
 import QOU.Transcendental.MathlibExt.RootsOfUnityProduct
 
 /-!
