@@ -3314,6 +3314,15 @@ import QOU.Transcendental.BraidKnotOctonion.PLDropStraight
 import QOU.Transcendental.BraidKnotOctonion.PLGenericSlide
 import QOU.Transcendental.BraidKnotOctonion.PLHomeo
 import QOU.Transcendental.BraidKnotOctonion.PLIsotopy
+import QOU.Transcendental.BraidKnotOctonion.PLIsotopy.AmbientIsotopic
+import QOU.Transcendental.BraidKnotOctonion.PLIsotopy.Clamp01OneSub
+import QOU.Transcendental.BraidKnotOctonion.PLIsotopy.IsPLTrackInv
+import QOU.Transcendental.BraidKnotOctonion.PLIsotopy.Refl
+import QOU.Transcendental.BraidKnotOctonion.PLIsotopy.Symm
+import QOU.Transcendental.BraidKnotOctonion.PLIsotopy.TrackRefl
+import QOU.Transcendental.BraidKnotOctonion.PLIsotopy.TrackSymm
+import QOU.Transcendental.BraidKnotOctonion.PLIsotopy.TrackTrans
+import QOU.Transcendental.BraidKnotOctonion.PLIsotopy.Trans
 import QOU.Transcendental.BraidKnotOctonion.PLLipschitz
 import QOU.Transcendental.BraidKnotOctonion.PLLipschitzPiecewise
 import QOU.Transcendental.BraidKnotOctonion.PLMapsTopology

@@ -100,7 +100,7 @@
   "QOU/Transcendental/BraidKnotOctonion/PLDropStraight.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/PLGenericSlide.lean": 10,
   "QOU/Transcendental/BraidKnotOctonion/PLHomeo.lean": 3,
-  "QOU/Transcendental/BraidKnotOctonion/PLIsotopy.lean": 8,
+  "QOU/Transcendental/BraidKnotOctonion/PLIsotopy.lean": 0,
   "QOU/Transcendental/BraidKnotOctonion/PLLipschitz.lean": 3,
   "QOU/Transcendental/BraidKnotOctonion/PLLipschitzPiecewise.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/PLMapsTopology.lean": 4,
