@@ -76,3 +76,6 @@ Measured on main: 6 computed float tolerances left. Fixing the molecular-trefoil
 
 ## 2026-12-20: molecular-trefoil-scan done in PR #16166 (narrowed)
 Molecular-trefoil-scan tolerances are exact decimal strings now; the producer was re-run and its values are unchanged. Remaining computed float tolerances on main: binding-energy-scale-probe (abs err_qb), aoperator_a5_crosscheck (denom*1e-8; its source comment defers this on purpose), and qbeta-5two-masbaum-block-row (float(trunc_bound)). Each needs a producer re-run. q-beta-predicted is left alone because its producer is retired.
+
+## 2026-12-20: three PRs open, one item left
+PR #16166 fixes molecular-trefoil-scan, PR #16172 fixes binding-energy-scale-probe (mpf end to end) and PR #16174 fixes the qbeta-5two-masbaum-block-row tolerance (mpf). Once they merge, these are left: aoperator_a5_crosscheck `denom*1e-8`, which belongs to a float64 fast-path crosscheck by design (its source comment defers it), and q-beta-predicted, whose producer is retired. Done when: the three PRs merge and the owner decides whether the aoperator crosscheck tolerance stays float64.

@@ -330,3 +330,4 @@ Merged: #16082, #16092, #16107, #16112. qou-515v completed. Open with steward: #
 Merged #16129 and #16141. qou-pz4m completed.
 
 - 2026-12-20: PR #16166 (qou-hytc, molecular-trefoil-scan exact tolerances) was handed to the steward at head ccf54917.
+- 2026-12-20: PRs #16172 and #16174 (qou-hytc) handed to the steward.
