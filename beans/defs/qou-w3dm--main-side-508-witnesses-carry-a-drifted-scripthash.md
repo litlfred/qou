@@ -158,3 +158,6 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 
 ## 2026-12-20 PR #16092 merged; claim released (thread "Drain the stability backlog chores")
 The 2 scorecard witnesses are refreshed. Left: dn2m thomas-rescore (its owner), the 1,145 non-dashboard drifted witnesses (needs scoped sign-off, GUARD), and the AV4 blocking freshness gate.
+
+## 2026-12-20: 10 large self-stale movers found by the qou-jjge sweep
+binding-per-block-magnitude-a3, triangle-bond-submodularity, bn-minus-bp-brane-tower-parity, delta-tr-attribution, alpha-em-qt-dictionary-shape, alpha-em-b4-classical-half-origin, alpha-em-f-t4-weight-value-transport, alpha-em-reality-consistency, rho-k-full-via-wenzl-lr, qbessel-reeb-order-justification. They move by large amounts on re-run (convention and q0-pin migrations). Record: project files, backlog-lanes-2026-12-20/jjge-sweep-2026-12-20.json. Several now fail their own assertions, so each needs a re-derivation, not a blind refresh.
