@@ -5205,6 +5205,12 @@ import QOU.Transcendental.MathlibExt.TaylorRemainderFour.AbsIntegralFourWeightMu
 import QOU.Transcendental.MathlibExt.TaylorRemainderFour.IntegralFourWeight
 import QOU.Transcendental.MathlibExt.TaylorRemainderFour.TaylorFourIntegralRemainder
 import QOU.Transcendental.MathlibExt.TrapezoidRule
+import QOU.Transcendental.MathlibExt.TrapezoidRule.IntegralWeight
+import QOU.Transcendental.MathlibExt.TrapezoidRule.IntegralEqTrapezoidSub
+import QOU.Transcendental.MathlibExt.TrapezoidRule.AbsTrapezoidSubIntegralLe
+import QOU.Transcendental.MathlibExt.TrapezoidRule.HasDerivAtLogTwoSin
+import QOU.Transcendental.MathlibExt.TrapezoidRule.HasDerivAtCosDivSin
+import QOU.Transcendental.MathlibExt.TrapezoidRule.AbsTrapezoidSubIntegralLogTwoSinLe
 import QOU.Transcendental.MathlibExt.VanDerPutReversatPureModules
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate.WeierstrassFactorOne
