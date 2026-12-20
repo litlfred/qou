@@ -1,4 +1,4 @@
-import QOU.Transcendental.QCalculus.CanonicalProductGrowth
+import QOU.Transcendental.QCalculus.CanonicalProductGrowth.IsEntireOfOrderLECanonicalProduct
 import QOU.Transcendental.MathlibExt.HadamardZeroFree
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
