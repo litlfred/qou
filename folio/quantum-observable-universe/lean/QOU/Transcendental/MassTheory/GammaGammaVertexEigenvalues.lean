@@ -33,7 +33,6 @@ the Hoefsmit entries themselves are singular at `q = 1` (`1 − q⁴ = 0`).
 
 namespace QOU.MassTheory.GammaGammaVertexEigenvalues
 
-open Matrix
 
 /-! ## Archimedean section (`ℝ`, §7c)
 
