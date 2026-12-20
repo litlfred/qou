@@ -1,0 +1,138 @@
+rem:ns-surreal-bound	lem:surreal-squeeze	drop	The only squeeze-type inequality ("$\mathcal{Z}_q > \Delta_q$") is reached through the restored surreal-rate-calculus edge; squeeze is never named.
+rem:ns-surreal-bound	def:reeb-epsilon	drop	"Let $\varepsilon \in \mathrm{Der}(A)$ be a positive infinitesimal" is introduced inline and def:reeb-epsilon is reached via prop:surreal-rate-calculus once restored.
+rem:ns-surreal-bound	def:q-from-epsilon	drop	"parameterising $q = 1 + \varepsilon$" is stated inline, and def:q-from-epsilon is reached via prop:surreal-rate-calculus (which declares it) once restored.
+rem:ns-surreal-bound	prop:surreal-rate-calculus	restore	"By surreal rate calculus, $\mathcal{Z}_q \cdot \varepsilon^{4/3} \asymp 1$" argues directly from the rate-calculus result, which nothing declared reaches.
+rem:ns-surreal-bound	rem:conway-normal-form	drop	The block uses "$\omega$-order" only in passing, and rem:conway-normal-form is reached via prop:surreal-rate-calculus once restored.
+rem:ns-surreal-bound	rem:body-asymptotics-catalog	drop	The catalog is never mentioned or needed; it catalogues bounds rather than supplying any.
+rem:adelic-tate-squeeze	thm:hasse-weil-bound	drop	No Hasse–Weil bound or fundamental eigenvalue appears in the Tate-thesis remark.
+rem:adelic-tate-squeeze	rem:rh-surreal-bound	drop	The Riemann-hypothesis heuristic is not mentioned; the block discusses Tate's factorisation only.
+rem:adelic-tate-squeeze	rem:bsd-surreal-bound	drop	Birch–Swinnerton-Dyer is not mentioned anywhere in the block.
+rem:adelic-tate-squeeze	lem:surreal-squeeze	restore	"the local surreal-squeeze $\delta^2 \cdot \varepsilon_v^{-1} > \varepsilon_v^3$ in $\mathbb{R}(\varepsilon_v)$ gives a strict inequality" argues from the squeeze lemma.
+rem:adelic-tate-squeeze	prop:surreal-rate-calculus	drop	The rate calculus is not invoked; only the squeeze inequality is used.
+rem:adelic-tate-squeeze	rem:conway-normal-form	restore	"The global $\varepsilon$-adic valuation $\ordw_{\mathbb{A}}(f)$ ... is the sum over $v$ of local $\ordw$-orders" uses the $\ordw$ notation without introducing it.
+prop:jet-tower-convergence	rem:mass-endomorphism-jet-tower	restore	"the brane-tower refinement of the mass endomorphism ([mass tower], [jet-brane reformulation](#rem:mass-endomorphism-jet-tower)) takes the form" cites it for the object being bounded.
+prop:jet-tower-convergence	rem:conway-normal-form	drop	No Conway-normal-form or $\ordw$ notation is used; the bound is classical.
+prop:jet-tower-convergence	rem:calculus-up-to-epsilon	drop	No surreal calculus is used; the statement is a classical geometric-series tail bound.
+prop:jet-tower-convergence	def:surreal-blowup-calculus	drop	No surreal blow-up calculus appears in the statement.
+prop:jet-tower-convergence	rem:body-asymptotics-catalog	drop	The catalog is downstream of this proposition, not needed to read it.
+rem:ns-blowup-physical-evidence	rem:ns-surreal-bound	restore	"The surreal squeeze $\mathcal{Z}_q > \Delta_q$ forbids any dissipation path at $\varepsilon = 0$" leans on exactly the cascade-ceiling vs viscous-gap inequality of rem:ns-surreal-bound.
+rem:ns-blowup-physical-evidence	rem:millennium-unification	drop	The cross-problem comparison table is not referred to.
+rem:ns-blowup-physical-evidence	def:reeb-epsilon	drop	"$\varepsilon > 0$" is used, but it is reached through rem:ns-surreal-bound once restored (which introduces $\varepsilon$ and $q=1+\varepsilon$).
+rem:ns-blowup-physical-evidence	def:q-from-epsilon	drop	$q = 1 + \varepsilon$ is reached through rem:ns-surreal-bound once restored.
+rem:ns-blowup-physical-evidence	rem:calculus-up-to-epsilon	drop	The calculus-up-to-epsilon remark is not needed; the only standard-part use is generic and covered by the declared rem:conway-normal-form.
+conj:archimedean-stpart	def:standard-part-functor	restore	"The :refterm[standard-part map]{#standard-part-functor} $\mathrm{St}$ sends every surreal QOU to an archimedean QOU" names and uses its object.
+conj:archimedean-stpart	def:surreal-blowup-calculus	drop	Surreal blow-up calculus is not mentioned.
+conj:archimedean-stpart	conj:infinitesimal-frobenius	unsure	The table row "$\int_A \circ \mu = \mathrm{id}$ | $= \mathrm{id} + O(\varepsilon)$" restates this conjecture inline, so it is unclear whether a reader needs the separate block.
+conj:archimedean-stpart	conj:infinitesimal-observability	unsure	The table row "Observability ... $\leq \varepsilon$" restates this conjecture inline; unclear whether the separate block is needed.
+conj:archimedean-stpart	conj:vacuum-epsilon	unsure	The table row "Vacuum ... $= \varepsilon$" restates this conjecture inline; unclear whether the separate block is needed.
+rem:q-metric-contact-deformation	def:ns-obstruction	restore	"The [NS obstruction class](#def:ns-obstruction) gauges how the classical $q = 1$ contact form collapses" reads the obstruction geometrically.
+rem:q-metric-contact-deformation	prop:core-levi-form	restore	"has Levi datum given by the single scalar $\xi\cdot\mathrm{curl}\,\xi$ ... ([core Levi form](#prop:core-levi-form)), this rescaling cannot be read as" argues from the result.
+rem:q-metric-contact-deformation	rem:hyperbolic-overlap-saturation	restore	"The [Biot–Savart] and [hyperbolic overlap](#rem:hyperbolic-overlap-saturation) remarks give the core aspect ratio as the solution of ODEs; that ratio carries no Levi information" argues from them.
+rem:q-metric-contact-deformation	rem:townsend-biot-savart-strain	restore	"The [Biot–Savart](#rem:townsend-biot-savart-strain) ... remarks give the core aspect ratio as the solution of ODEs" argues from its result.
+conj:crossing-graded-mass-expansion	rem:kashaev-volume-density	unsure	"the depth scalar $\xi(q) = D(z_q)/\hbar_q^2$" has volume/density shape like the (superseded) Kashaev remark, but the remark is never named.
+conj:crossing-graded-mass-expansion	def:algebraic-quantum-volume	drop	The algebraic quantum volume (full Markov trace) is not used; volume here is geometric.
+conj:crossing-graded-mass-expansion	prop:thurston-volume-additivity	restore	"exactly $n$ crossings carry volume (lifted) and the remainder are flat" with "$D(z_q)$" leans on Thurston's tetrahedral volume sum and flat tetrahedra contributing zero.
+rem:body-asymptotics-catalog	rem:kashaev-volume-density	drop	The Kashaev row lives in a table data block; the catalog prose does not need it.
+rem:body-asymptotics-catalog	rem:mass-endomorphism-jet-tower	drop	"mass endomorphism brane tower" is mentioned only as a catalog entry, and the declared prop:jet-tower-convergence leads there once restored.
+rem:body-asymptotics-catalog	conj:kashaev-surreal	drop	The Kashaev standard-part conjecture appears only in an author note, not the catalog prose.
+prop:full-pole-structure-mass-trace	def:hecke-normal-form	drop	The Hecke normal form is not used; "$T_w$ a standard basis element" points to the basis.
+prop:full-pole-structure-mass-trace	prop:gb-residue-spectral-sum	drop	The GB residue spectral sum is not mentioned.
+prop:full-pole-structure-mass-trace	prop:schur-weyl-mass-decomposition	drop	Schur–Weyl decomposition of the mass trace is not mentioned.
+prop:level-sufficiency	def:confinement-category	restore	"be an unfolding morphism in the :refterm[confinement category]{#confinement-category}" uses its morphisms.
+prop:level-sufficiency	prop:confinement-phase-stratification	drop	The confinement-phase stratification is not used.
+rem:hecke-algebra-from-braiding	def:crossing-energy	drop	Crossing energy is not mentioned in the Hecke-from-braiding remark.
+rem:hecke-algebra-from-braiding	prop:nuclear-groebner-reduction	drop	"where normal-form computations occur" is generic; the nuclear Gröbner reduction is not needed to follow it.
+def:typed-crossing-operator	def:up-quark	restore	"$f_i, f_j \in \{\mathfrak{u}, \mathfrak{d}\}$ be the **flavors** of the quarks" uses the up-quark symbol $\mathfrak{u}$ without introducing it.
+def:typed-crossing-operator	def:down-quark	restore	"$f_i, f_j \in \{\mathfrak{u}, \mathfrak{d}\}$ ... (both down)" uses the down-quark symbol $\mathfrak{d}$ without introducing it.
+rem:hecke-charge-mass-duality	def:coulomb-charge	restore	"the Coulomb charge ([Coulomb charge](#def:coulomb-charge)) is the crossing asymmetry $Q = \tfrac{1}{2}(n_+ - n_-)$" uses it as a horizontal invariant.
+rem:hecke-charge-mass-duality	def:vertex-operator	restore	"the result is the vertex operator $Y(a, z)$ ([vertex operator](#def:vertex-operator)), whose modes" argues from it.
+rem:nucleon-nf-observability	def:categorical-neutron	restore	"the sign pattern differs between :refterm[neutron]{#categorical-neutron} and :refterm[proton]" compares the neutron's normal form.
+rem:nucleon-nf-observability	def:categorical-proton	restore	"the sign pattern differs between :refterm[neutron] and :refterm[proton]{#categorical-proton}" compares the proton's normal form.
+def:classical-limit-functor	conj:classical-limit-stpart	drop	The standard-part conjecture refines this definition downstream; the definition does not need it.
+def:classical-limit-functor	conj:archimedean-stpart	drop	The archimedean standard-part conjecture is downstream of this definition and not mentioned.
+conj:classical-limit-stpart	def:standard-part-functor	restore	"the classical-limit functor is the standard-part of evaluation at $q = 1 + \varepsilon$" with "$\mathrm{St} \circ \mathrm{ev}_{1 + \varepsilon}$" uses the standard-part map throughout.
+conj:classical-limit-stpart	conj:archimedean-stpart	drop	The sibling archimedean conjecture is downstream and not needed to read this one.
+def:q-from-epsilon	conj:infinitesimal-frobenius	drop	The infinitesimal Frobenius conjecture is not used by the one-line definition $q := 1 + \varepsilon$.
+def:q-from-epsilon	def:surreal-blowup-calculus	drop	Surreal blow-up calculus is not used by the definition.
+def:q-local-system	def:categorical-q-connection	drop	The categorical $q$-connection is not mentioned; the block defines $q$-local systems directly.
+def:q-local-system	prop:categorical-dq-squared	drop	The $d_q^2$ proposition is not mentioned.
+prop:jonquiere-cyclotomic-tate-rationality	prop:cyclotomic-orbit-sum-all-depths	drop	The general orbit-sum identity is not used in the Jonquière statement.
+prop:jonquiere-cyclotomic-tate-rationality	rem:transcendental-accounting	drop	The transcendental-accounting ledger is not mentioned.
+prop:operator-selection-lp	def:habiro-ring	drop	No Habiro ring appears in the LP statement.
+prop:operator-selection-lp	def:archimedean-realization-functor	drop	The archimedean realization functor is not mentioned.
+prop:mobius-energy	conj:classical-limit-stpart	drop	The standard-part conjecture is not invoked; the classical limit is taken via hypotheses (R),(N),(L).
+prop:mobius-energy	conj:vacuum-epsilon	drop	The infinitesimal-vacuum conjecture is not mentioned.
+rem:kashaev-volume-density	def:habiro-ring	drop	No Habiro ring appears in the Kashaev volume–density remark.
+rem:kashaev-volume-density	conj:kashaev-surreal	drop	The surreal standard-part reading of Kashaev is not mentioned.
+def:quark-antiquark-production	def:up-quark	unsure	"reduces to a quark--antiquark channel" names quarks generically; it is unclear whether the up-quark definition is needed.
+def:quark-antiquark-production	def:down-quark	unsure	"reduces to a quark--antiquark channel" names quarks generically; it is unclear whether the down-quark definition is needed.
+prop:braiding-eigenvalue-extraction	def:quantum-observable-universe	drop	The QOU definition is not needed; the statement is about a braiding on $\mathrm{End}(V\otimes V)$.
+prop:braiding-eigenvalue-extraction	thm:su2-emergence	drop	Gauge-group emergence is not mentioned.
+def:q-flat-connection	def:categorical-q-connection	drop	The categorical $q$-connection is not mentioned.
+def:q-flat-connection	prop:categorical-dq-squared	drop	The $d_q^2$ proposition is not mentioned.
+prop:confinement-operator-selection	def:categorical-proton	drop	The proton definition is not used; the statement is about the Borromean braid's topology.
+prop:confinement-operator-selection	def:categorical-neutron	drop	The neutron definition is not used.
+def:algebraic-quantum-volume	thm:wedderburn-mass-formula	drop	"$\sum_{\lambda \vdash n} W_\lambda \, t_\lambda(W)$" is a generic character expansion, not the three-invariant Wedderburn functional.
+def:algebraic-quantum-volume	def:q-pochhammer-partial-product	drop	The $q$-Pochhammer partial product is not used.
+prop:residue-at-root	prop:graded-trace-residue-split	drop	The residue here is the cyclotomic residue, not the graded-trace residue split.
+prop:residue-at-root	def:q-pochhammer-partial-product	drop	"$(q;q)_N$" appears but the partial product $\Phi_n(x;q)$ is not used.
+def:delta-q-decoration	prop:em-coupling-projection	drop	The EM-coupling projection is not mentioned.
+def:delta-q-decoration	prop:force-carrier-bring-uniqueness	drop	The force-carrier uniqueness proposition is not mentioned.
+rem:millennium-unification	rem:body-asymptotics-catalog	drop	The catalog is not mentioned in the cross-problem remark.
+conj:p-vs-np-qou	rem:p-vs-np-surreal-bound	drop	The conjecture states its own heuristic; the surreal-bound remark is downstream commentary.
+prop:shell-schur-weyl-self-duality	prop:skein-crossing-asymmetry	drop	Crossing asymmetry is not mentioned in the shell self-duality statement.
+rem:yang-mills-surreal-bound	rem:ns-surreal-bound	drop	The Navier–Stokes surreal bound is not mentioned in the Yang–Mills remark.
+prop:surreal-rate-calculus	rem:body-asymptotics-catalog	drop	The catalog is not mentioned in the rate-calculus proposition.
+rem:p-vs-np-surreal-bound	rem:millennium-unification	drop	The cross-problem table is not mentioned in the P-vs-NP remark.
+prop:shell-closure-stability	prop:confinement-phase-stratification	drop	Confinement-phase stratification is not used.
+def:dressed-particle	prop:confinement-phase-stratification	drop	Confinement-phase stratification is not used.
+prop:delta-max-uniform-bound	rem:mass-endomorphism-jet-tower	restore	"this proposition supplies the uniform bound needed in ... the convergence conjecture ([jet-tower remark](#rem:mass-endomorphism-jet-tower), subconjecture 1)" argues against it.
+prop:descended-level-zero	prop:jet-tower-convergence	drop	"the transient traces of the jet tower" uses the tower (declared ident:mass-endomorphism-tower), not the convergence bound.
+prop:wedderburn-as-noncomm-fourier	prop:wedderburn-weight-canonical	drop	The canonical Wedderburn-block weight is not mentioned.
+thm:wedderburn-mass-formula	def:atomic-braid	drop	"a braid word whose generators carry typed crossing elements" is generic; the atomic braid is not used.
+lem:vhat-pair-commutation-trace	prop:markov-pair-z2	drop	The all-pairs identity $\mathrm{tr}_M(\sigma_i\sigma_j) = z^2$ is not used.
+prop:cyclotomic-orbit-sum-all-depths	rem:transcendental-accounting	drop	The transcendental-accounting ledger is not mentioned.
+def:unstable-atom	def:knot-operator-energy	drop	The knot-operator energy is not used in the unstable-atom definition.
+rem:hadron-interpretation	def:localized-hadron	restore	"A [localized hadron](#def:localized-hadron) is a hadron placed at a :refterm[categorical point]" discusses the localized hadron.
+def:confinement-category	prop:confinement-phase-stratification	drop	Confinement-phase stratification is not used by the category's definition.
+def:confined-particle	prop:confinement-sdp	drop	Confinement is defined by block-character positivity; the SDP is not used.
+prop:hadron-exists	def:categorical-proton	drop	"$\mathfrak{H}_p$" is a composite at a point $p$, not the proton; no proton is used.
+prop:gb-spectral-sequence	prop:graded-trace-residue-split	drop	The graded-trace residue split is not mentioned.
+prop:strangelet-crossing-energy	prop:torus-hopf-stability	drop	Torus–Hopf stability is not used in the strangelet statement.
+def:breit-wheeler-pair-production	sec:knot-notation-convention	drop	The notation used (Hopf link, mirror word) is covered by the declared particle-knot notation.
+rem:planck-reynolds	rem:vortex-intensity-modes	drop	Vortex intensity modes are not mentioned.
+ex:hydrogen-derived-nf	ex:hydrogen-knot-structure	drop	The hydrogen knot-structure example is not mentioned.
+lem:degree-one-braid-trivial-volume	thm:jones-markov-trace	drop	The Markov trace is not used in the trivial-volume lemma.
+prop:graded-markov-trace-from-gs-filtration	prop:graded-trace-residue-split	drop	The residue split is not mentioned.
+prose:pre-archimedean-derivation-chain	prop:gb-spectral-sequence	restore	"Step 7 ... The associated spectral sequence collapses at $E_2$" names the Gröbner–Shirshov spectral sequence.
+rem:bound-state-frobenius-self-dual-channel	prop:antiparticle-crossing-reversal	drop	"Hopf-antipode-conjugate" is not the crossing-reversal antiparticle result.
+rem:knot-particle-dictionary	prop:fermion-boson-knot-link	restore	"the number of connected components is $\gcd(2,n)$: odd-$n$ torus knots have $1$ component and even-$n$ torus links have $2$ components" is the fermion–boson knot/link result.
+rem:half-life-as-q-probe	rem:hadron-half-life-regimes	drop	Half-life regimes are not mentioned.
+prop:nuclear-spin-parity	def:stable-nucleus	restore	"Let $\mathcal{N}(Z, N)$ be a :refterm[nucleus]{#stable-nucleus}" uses the stable nucleus as its subject.
+prop:torus-hopf-stability	def:categorical-neutron	drop	Only the proton model is named in the scope note; the neutron is not used.
+prop:tannaka-krein-reconstruction	thm:su2-emergence	drop	Gauge-group emergence is not mentioned; quantum SU(2) is cited instead.
+thm:generation-completeness	rem:knot-formula-table	drop	The knot-formula table is not mentioned.
+prop:ground-state-ordering	prop:frobenius-gram-matrix	drop	No Frobenius Gram matrix appears in the ground-state ordering proposition.
+prop:jucys-murphy-central-elements-qou	prop:wedderburn-trace-identity	drop	"act on the Wedderburn block $V_\lambda$" is generic; the trace normalisation is not used.
+sim:beta-decay-braid	rem:force-knot-identification	restore	"The weak interaction is carried by the torus knot $T_{3,5}$" asserts the force-carrier identification supplied by the target.
+def:borromean-baryon	sec:knot-notation-convention	drop	The knot notation ($K_{0_1}$, $\mathcal{B}_3$) is covered by the declared particle-knot notation.
+def:knot-particle-generation	prop:fermion-boson-knot-link	drop	Fermion–boson knot/link parity is not used in the generator definition.
+prop:universal-braid-branching	rem:conway-normal-form	drop	No $\ordw$ or Conway normal form appears.
+rem:mass-endomorphism-jet-tower	def:quantum-bloch-group	restore	"The Hecke relation and the $\Phi_q$ pentagon identity are intrinsically quadratic" leans on the pentagon identity the target supplies.
+prf:terminal-resolution	prop:knot-eigenbasis-complete	drop	The tensor-tower decomposition is not used in the proof.
+rem:torus-knot-prime-powers	def:electron-knot	restore	"Two-strand :refterm[electron]{#electron-knot} $e^-$ (the three-strand electron $\sigma_0\sigma_1\sigma_0$ closes to the Hopf link)" assigns the electron.
+rem:unmapped-torus-knots	def:categorical-neutron	drop	The neutron is not mentioned in the unmapped-torus-knots remark.
+def:transfer-matrix-operator	rem:building-block-knots	restore	"Let $K_1, K_2$ be two building block knots meeting at a crossing" uses building-block knots and their Jones polynomials.
+prop:beta-decay-transfer-matrix	def:beta-decay-skein	restore	":refterm[Beta decay]{#beta-decay-skein} is mediated by the $T_{3,5}$ torus knot" makes beta decay its subject.
+def:neutrino-knot	sec:knot-notation-convention	drop	"$K_{0_1}$" notation is covered by the declared particle-knot notation.
+conj:infinitesimal-observability	def:standard-part-functor	restore	"Applying $\mathrm{St}$ kills $\xi$, recovering strict observability" uses the standard-part map without introducing it.
+rem:braiding-unit-circle-convention	def:quantum-observable-universe	drop	The QOU definition is not needed for the eigenvalue-convention remark.
+prop:spectral-chart-correspondence	def:commutative-qou	drop	The commutative QOU is not mentioned.
+rem:q-flat-connection	prop:categorical-dq-squared	drop	The $d_q^2$ proposition is not mentioned; the remark argues flatness directly.
+rem:generating-functions-solve-reeb-flow	def:archimedean-realization-functor	restore	"Under the archimedean realisation $\tau_\infty$, it produces the Bloch–Wigner dilogarithm" uses the archimedean realization.
+thm:markov-trace-factorization	thm:markov-trace-product	drop	The product factorisation theorem is not mentioned.
+prop:spin-involution-lp-dual-invariance	prop:antiparticle-crossing-reversal	drop	Crossing reversal is not used; the LP invariance uses the spin involution.
+def:phi-q-piece	thm:jones-markov-trace	drop	The Markov trace is not used in the $\Phi_q$-piece definition.
+prop:explicit-central-idempotent	prop:wedderburn-weight-canonical	drop	The canonical Wedderburn weight is not mentioned.
+prop:hecke-baer-star-generic	prop:wedderburn-weight-canonical	drop	The canonical Wedderburn weight is not mentioned.
+prop:shell-structure-eigenvalues	rem:hydrogen-orbitals	drop	"orbital shell structure of an atom" is generic; the hydrogen-orbitals remark is not needed.

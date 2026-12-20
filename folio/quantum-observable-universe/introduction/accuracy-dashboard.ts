@@ -32,6 +32,7 @@ export default prose({
     "row-tetrahedral-3d-simplicial",
     "row-binding-pauli-ladder-edge-share",
     "row-binding-one-cell-edge-share",
+    "row-binding-projector-bond-share",
     "row-binding-turnback-bulk-share",
     "row-binding-light-full-bond-share",
     "row-binding-edge-share-unknown-mechanism",

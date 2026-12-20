@@ -57,7 +57,11 @@ and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 The cubic algebra (`sq_eq_of_root`, the orbit roots `levelSeven_of_*`) is in
 `QOU.Core.FiveTwoLevelSevenBridge`, over any commutative ring.
 
-Archimedean step: T2 corr_sum_eq_neg_pi_sq
+This file is split into a chain under `FiveTwoLevelSevenBridge/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; the steps after it import it, so import the chain end for the whole file.
+Names and namespaces are unchanged.
+
 -/
 
 namespace QOU.QBeta.FiveTwoDeformedSaddle
@@ -71,23 +75,6 @@ of the transport arc. -/
 theorem levelSeven_eq_unitCubic (y : ℝ) : unitCubic (-1) y = y ^ 3 + 2 * y ^ 2 - y - 1 := by
   unfold unitCubic; ring
 
-/-- **The log relation at a root.** `Real.log` is even in Mathlib, so this is the
-statement for `|y|` and `|1+y|` without writing the bars.
-
-⚠ No `y ≠ 0`. A first version carried it and Lean flagged it unused — correctly:
-`Real.log_pow` is unconditional (Mathlib's `Real.log 0 = 0` makes it so), and the
-two nonvanishing hypotheses `Real.log_mul` needs are exactly `hy1` and `h1y`.
-`y = 0` is excluded by `hy` anyway (it would give `−1 = 0`), so dropping the
-bound costs nothing and removes a hypothesis every caller was discharging. The
-fourth unused-hypothesis warning in this lane to carry a real simplification. -/
-theorem log_rel_of_root {y : ℝ} (hy : y ^ 3 + 2 * y ^ 2 - y - 1 = 0)
-    (hy1 : 1 + y ≠ 0) (h1y : (1 : ℝ) - y ≠ 0) :
-    2 * Real.log y = 2 * Real.log (1 + y) + Real.log (1 - y) := by
-  have h := congrArg Real.log (sq_eq_of_root hy)
-  rw [Real.log_pow, Real.log_mul (pow_ne_zero 2 hy1) h1y, Real.log_pow] at h
-  push_cast at h
-  linarith
-
 /-! ### 2. The correction, per root -/
 
 /-- The log-bilinear correction at a real root:
@@ -95,93 +82,6 @@ theorem log_rel_of_root {y : ℝ} (hy : y ^ 3 + 2 * y ^ 2 - y - 1 = 0)
 noncomputable def corr (y : ℝ) : ℝ :=
   (Complex.log (-(y : ℂ)) ^ 2 - Complex.log (-(y : ℂ)) * Complex.log (1 + (y : ℂ))
     - Complex.log (y : ℂ) * Complex.log (1 - (y : ℂ)) / 2).re
-
-theorem log_ofReal_pos {r : ℝ} (hr : 0 < r) : Complex.log (r : ℂ) = ((Real.log r : ℝ) : ℂ) :=
-  (Complex.ofReal_log hr.le).symm
-
-/-- **At the positive root the correction is `−π²`** — and all of it comes from
-`arg(−t) = π`, since the logarithms cancel by `log_rel_of_root`. -/
-theorem corr_of_pos_root {y : ℝ} (hy : y ^ 3 + 2 * y ^ 2 - y - 1 = 0)
-    (h0 : 0 < y) (h1 : y < 1) : corr y = -π ^ 2 := by
-  have e₁ : Complex.log (-(y : ℂ)) = ((Real.log y : ℝ) : ℂ) + (Real.pi : ℂ) * Complex.I :=
-    log_neg_ofReal h0
-  have e₂ : Complex.log (1 + (y : ℂ)) = ((Real.log (1 + y) : ℝ) : ℂ) := by
-    have : (1 : ℂ) + (y : ℂ) = ((1 + y : ℝ) : ℂ) := by push_cast; ring
-    rw [this, log_ofReal_pos (by linarith)]
-  have e₃ : Complex.log (y : ℂ) = ((Real.log y : ℝ) : ℂ) := log_ofReal_pos h0
-  have e₄ : Complex.log (1 - (y : ℂ)) = ((Real.log (1 - y) : ℝ) : ℂ) := by
-    have : (1 : ℂ) - (y : ℂ) = ((1 - y : ℝ) : ℂ) := by push_cast; ring
-    rw [this, log_ofReal_pos (by linarith)]
-  have hrel := log_rel_of_root hy (by linarith) (by linarith)
-  unfold corr
-  rw [e₁, e₂, e₃, e₄]
-  simp only [Complex.sub_re, Complex.div_re, Complex.mul_re, Complex.mul_im, Complex.add_re,
-    Complex.add_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
-    Complex.normSq_apply, pow_two]
-  norm_num
-  linear_combination (Real.log y / 2) * hrel
-
-/-- **At a negative root the correction is `0`.** Every argument drops out of the
-real part, and the logarithms cancel by the same relation. -/
-theorem corr_of_neg_root {y : ℝ} (hy : y ^ 3 + 2 * y ^ 2 - y - 1 = 0)
-    (h0 : y < 0) (h1 : 1 + y ≠ 0) : corr y = 0 := by
-  have hny : 0 < -y := by linarith
-  have e₁ : Complex.log (-(y : ℂ)) = ((Real.log (-y) : ℝ) : ℂ) := by
-    have : -(y : ℂ) = ((-y : ℝ) : ℂ) := by push_cast; ring
-    rw [this, log_ofReal_pos hny]
-  have e₃ : Complex.log (y : ℂ) = ((Real.log (-y) : ℝ) : ℂ) + (Real.pi : ℂ) * Complex.I := by
-    have : (y : ℂ) = -((-y : ℝ) : ℂ) := by push_cast; ring
-    rw [this, log_neg_ofReal hny]
-  have e₄ : Complex.log (1 - (y : ℂ)) = ((Real.log (1 - y) : ℝ) : ℂ) := by
-    have : (1 : ℂ) - (y : ℂ) = ((1 - y : ℝ) : ℂ) := by push_cast; ring
-    rw [this, log_ofReal_pos (by linarith)]
-  have hrel := log_rel_of_root hy h1 (by linarith)
-  have hlogeq : Real.log (-y) = Real.log y := Real.log_neg_eq_log y
-  rcases lt_trichotomy (1 + y) 0 with hs | hs | hs
-  · -- `1 + y < 0`: its argument is `π`, but `log(−y)` is real so it drops out
-    have e₂ : Complex.log (1 + (y : ℂ))
-        = ((Real.log (-(1 + y)) : ℝ) : ℂ) + (Real.pi : ℂ) * Complex.I := by
-      have : (1 : ℂ) + (y : ℂ) = -((-(1 + y) : ℝ) : ℂ) := by push_cast; ring
-      rw [this, log_neg_ofReal (by linarith)]
-    have h2 : Real.log (-y + -1) = Real.log (1 + y) := by
-      rw [show (-y + -1 : ℝ) = -(1 + y) by ring]
-      exact Real.log_neg_eq_log (1 + y)
-    unfold corr
-    rw [e₁, e₂, e₃, e₄]
-    simp only [Complex.sub_re, Complex.div_re, Complex.mul_re, Complex.mul_im, Complex.add_re,
-      Complex.add_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
-      Complex.normSq_apply, pow_two]
-    norm_num
-    linear_combination (Real.log y / 2) * hrel - Real.log y * h2
-  · exact absurd hs h1
-  · have e₂ : Complex.log (1 + (y : ℂ)) = ((Real.log (1 + y) : ℝ) : ℂ) := by
-      have : (1 : ℂ) + (y : ℂ) = ((1 + y : ℝ) : ℂ) := by push_cast; ring
-      rw [this, log_ofReal_pos hs]
-    unfold corr
-    rw [e₁, e₂, e₃, e₄]
-    simp only [Complex.sub_re, Complex.div_re, Complex.mul_re, Complex.mul_im, Complex.add_re,
-      Complex.add_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
-      Complex.normSq_apply, pow_two]
-    norm_num
-    linear_combination (Real.log y / 2) * hrel
-
-/-! ### 3. The bridge -/
-
-/-- **`Σⱼ corr yⱼ = −π²`.**
-
-One positive root contributes `−π²`, two negative roots contribute nothing. That
-is the entire gap between `Σⱼ Re V(−1, yⱼ)` and the proved
-`Σⱼ Re[2L(−yⱼ) + L(yⱼ)] = π²/2`, and it makes `S(π) = π²/2 − π² = −π²/2`. -/
-theorem corr_sum_eq_neg_pi_sq {y₁ y₂ y₃ : ℝ}
-    (h₁ : y₁ ^ 3 + 2 * y₁ ^ 2 - y₁ - 1 = 0)
-    (h₂ : y₂ ^ 3 + 2 * y₂ ^ 2 - y₂ - 1 = 0)
-    (h₃ : y₃ ^ 3 + 2 * y₃ ^ 2 - y₃ - 1 = 0)
-    (hp : 0 < y₁) (hp' : y₁ < 1) (hn₂ : y₂ < 0) (hn₃ : y₃ < 0)
-    (hne₂ : 1 + y₂ ≠ 0) (hne₃ : 1 + y₃ ≠ 0) :
-    corr y₁ + corr y₂ + corr y₃ = -π ^ 2 := by
-  rw [corr_of_pos_root h₁ hp hp', corr_of_neg_root h₂ hn₂ hne₂,
-    corr_of_neg_root h₃ hn₃ hne₃]
-  ring
 
 /-! ### 3b. The orbit: `extended_sum`'s arguments ARE the level-7 roots, negated
 
