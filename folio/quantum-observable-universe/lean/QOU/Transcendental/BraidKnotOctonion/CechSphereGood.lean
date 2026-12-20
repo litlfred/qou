@@ -1,6 +1,7 @@
 import QOU.Transcendental.BraidKnotOctonion.CechSphereFine
 import QOU.Transcendental.BraidKnotOctonion.CechSphereFine.ExistsFine
 import QOU.Transcendental.BraidKnotOctonion.CechSphereComparison
+import QOU.Transcendental.BraidKnotOctonion.CechSphereComparison.SphereEquivMap
 
 /-!
 # The hemisphere cover computes `Ȟ²(S²)` (step C2)
