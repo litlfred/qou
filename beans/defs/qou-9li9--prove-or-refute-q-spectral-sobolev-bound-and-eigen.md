@@ -9,7 +9,7 @@ tags:
     - conjecture
     - fluid-dynamics
 created_at: 2026-12-08T00:10:43Z
-updated_at: 2026-12-20T11:19:21Z
+updated_at: 2026-12-20T11:39:02Z
 parent: b9cj
 ---
 
@@ -21,3 +21,7 @@ Proved (narrative + agreeing non-vacuous Lean, relabelled back) or refuted, with
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: q-fluid conjectures (card G2).
+
+
+
+2026-12-20 (drum thread): part (b) proved, uncited, on branch claude/qou-9li9-qint-bounds (6eb99f37d4c): lean/QOU/FluidDynamics/QIntSquareBounds.lean — qInt_nonneg, qInt_le_succ, pow_pred_le_qInt, pow_le_qInt_sq, sub_sq_mul_qInt_sq_le (ring-first, Laurent-sum qInt). Next: owner card to split (b) off as a proved proposition and discharge the class fields of p1_spectral_sobolev.

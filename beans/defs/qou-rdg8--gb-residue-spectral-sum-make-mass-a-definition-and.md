@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-09-04T23:34:22Z
-updated_at: 2026-12-20T10:55:41Z
+updated_at: 2026-12-20T11:39:03Z
 parent: qou-v2om
 ---
 
@@ -75,3 +75,7 @@ Parent `(none)` → `qou-v2om`. The old parent was missing or absent, so the bea
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+2026-12-20 (drum thread): fix done on branch claude/qou-rdg8-spectral-mass (f8c1329d3c4): spectralMass def, spectral_decomposition proved by rfl, mass abbrev kept; cone 404/404, ratchet and KG clean. Residue<->gradedTrace field not added (owner). PR awaits owner card.
