@@ -5,6 +5,7 @@ Released under Apache 2.0 license.
 import BraidKnotOctonion.PLMaps
 import QOU.Transcendental.BraidKnotOctonion.PLMapsTopology
 import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy
+import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy.AmbientIsotopicOfRelabel
 
 set_option autoImplicit false
 
