@@ -23,3 +23,6 @@ Ribbon trace multiplicative (#16086) gives dimR [n] = δ^{n+1} in the TL ribbon 
 
 ## 2026-12-20 — co-amenability derived from axiom 3(b) (PR #16148, issue #16144)
 Owner steer: "Try. On observability axioms. See noether cooev ring". `QOU/Core/VacuumNoetherianCoamenable.lean`: condition 3(b) (Noetherian vacuum ring, `fibreRank_le_two`) gives n ≤ 2; faithfulness on the TL invariants (`InvariantsFit 2 n catalan`, Cat₂ = 2) gives n ≥ 2; so n = 2 = FPdim V (`fibreRank_eq_FPdim`) and the fibre functor is co-amenable (`QuantumObservableUniverse.coamenable`). The co-amenability premise is no longer an assumption. What is still assumed: the invariant embedding (InvariantsFit), i.e. that Hom(1, V^{⊗2k}) has the TL count Cat_k and embeds in the fibre.
+
+## 2026-12-20 — n ≥ 2 from the axioms given loop scalar ≠ 1 (PR #16162, issue #16161)
+Owner: "Can we. Derive?" (the invariant-embedding premise of #16148). It is used only for n ≥ 2. `QOU/Core/FibreRankLoopScalar.lean`: n = 0 is excluded by the axioms (volume form + faithful τ); n = 1 forces the loop scalar τ(ev∘coev) = 1 (snake identity). So loopScalar ≠ 1 + axiom 3(b) ⇒ n = 2 ⇒ co-amenable (`coamenable_of_loopScalar_ne_one`). Rank-one fibres exist at loop value 1 (Bichon 2003), so the condition is needed unless added as an axiom; owner card pending.
