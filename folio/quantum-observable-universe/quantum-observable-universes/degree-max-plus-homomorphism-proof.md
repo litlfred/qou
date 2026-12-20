@@ -5,5 +5,3 @@ For item 1, suppose first that $\deg f < \deg g$. The top term of $f + g$ is the
 For item 2, the coefficient of $q^{\deg f + \deg g}$ in $fg$ is the product of the two leading coefficients. A product of positive elements is positive, hence nonzero, so it is the leading coefficient of $fg$ and $\deg(fg) = \deg f + \deg g$.
 
 Item 3 is item 1 applied repeatedly: induct on the finite set, adding one summand at a time. Each partial sum stays in $P$, and its degree is the maximum of the degrees seen so far.
-
-The Laurent case follows by multiplying every polynomial by a common power $q^N$: this keeps leading coefficients and shifts all degrees by $N$, so maxima and sums of degrees are preserved.

@@ -57,7 +57,6 @@ theorem natDegree_sum_of_pos {ι : Type*} (s : Finset ι) (hs : s.Nonempty) (f :
     (hf : ∀ i ∈ s, 0 < (f i).leadingCoeff) :
     (∑ i ∈ s, f i).natDegree = s.sup' hs (fun i => (f i).natDegree) ∧
       0 < (∑ i ∈ s, f i).leadingCoeff := by
-  classical
   induction hs using Finset.Nonempty.cons_induction with
   | singleton a => simpa using hf a (by simp)
   | cons a t ha ht ih =>

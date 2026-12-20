@@ -134,4 +134,25 @@ theorem bring_budget_three_slots (g₁ g₂ g₃ : ℕ) (h1 : 1 ≤ g₁) (h12 :
     (g₁ = 1 ∧ g₂ = 2 ∧ g₃ = 3) ∨ (g₁ = 2 ∧ g₂ = 2 ∧ g₃ = 2) := by
   omega
 
+/-- **The electroweak triple is the unique maximiser** of the total even-twist
+trace among three positive genera `≤ 3` with total `6`, under the hypotheses of
+`even_twist_triple_excess_pos`. -/
+theorem ew_triple_unique_maximiser {A : Type*} [Ring A] [Algebra ℝ A]
+    (q qi : ℝ) (hq : q * qi = 1) (hne : q ≠ qi) (T : A)
+    (hT : T * T = (q - qi) • T + 1) (tr : A →ₗ[ℝ] ℝ)
+    (hpos : 0 < evenTwistTrace tr T 3)
+    (g₁ g₂ g₃ : ℕ) (h1 : 1 ≤ g₁) (h12 : g₁ ≤ g₂) (h23 : g₂ ≤ g₃) (h3 : g₃ ≤ 3)
+    (hs : g₁ + g₂ + g₃ = 6) :
+    evenTwistTrace tr T (g₁ + 1) + evenTwistTrace tr T (g₂ + 1) + evenTwistTrace tr T (g₃ + 1)
+        ≤ evenTwistTrace tr T 2 + evenTwistTrace tr T 3 + evenTwistTrace tr T 4 ∧
+      (evenTwistTrace tr T (g₁ + 1) + evenTwistTrace tr T (g₂ + 1) + evenTwistTrace tr T (g₃ + 1)
+        = evenTwistTrace tr T 2 + evenTwistTrace tr T 3 + evenTwistTrace tr T 4 →
+        g₁ = 1 ∧ g₂ = 2 ∧ g₃ = 3) := by
+  have hx := even_twist_triple_excess_pos q qi hq hne T hT tr hpos
+  rcases bring_budget_three_slots g₁ g₂ g₃ h1 h12 h23 h3 hs with
+    ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩
+  · exact ⟨le_rfl, fun _ => ⟨rfl, rfl, rfl⟩⟩
+  · refine ⟨by linarith, fun h => ?_⟩
+    exfalso; linarith
+
 end QOU.ParticleInteractions.EvenTwistActionConvexity
