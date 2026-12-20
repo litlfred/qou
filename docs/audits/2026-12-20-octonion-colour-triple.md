@@ -20,7 +20,7 @@ This is the Zorn / Springer–Veldkamp decomposition O = K² ⊕ W ⊕ W*, here 
 
 ## What it does not give
 - The gl₃-Hecke braiding on W (the triple carries the classical SL₃ = Stab(ℓ) ⊂ split G₂; not formalised).
-- The Cayley–Dickson parameters γ, γ' (chosen; units needed).
+- ~~The Cayley–Dickson parameters γ, γ'~~: not choices; see the follow-up below.
 - That W is an object of the category D (it is a submodule of an algebra built from the aether).
 
 ## Gerbe (bean qou-y7vg), as an idea, not a proof
@@ -32,3 +32,14 @@ quadratic extension: the unitary group SU(3, k_q/K) with the Hermitian form pola
 That gives the **unitary** structure of colour (why SU(3) and not SL(3)), not the rank 3, which comes from the
 two doublings. The 2026-08 roast's objection (Out(SU(3)) = ℤ/2, so a degree-3 extension cannot work) does not
 apply: the extension here has degree 2, matching Out(SL₃) = ℤ/2.
+
+## Follow-up (owner 23:13Z "Continue trying to derive"): γ, γ′ are not choices; the braiding is
+
+Lean `QOU/PreTranscription/T2OctonionDoublingRescale.lean` (no sorry; axioms propext, Quot.sound, Classical.choice only through `module`):
+- `resc2_mul`, `resc2_conj`, `resc2_bijective`, `resc23_mul`, `resc23_bijective`: (a, b) ↦ (a, b z) is an isomorphism CD3 K δ (γ N(z)) γ′ ≅ CD3 K δ γ γ′ for invertible z in the aether.
+- `resc3_mul`, `resc3_bijective`: (p, s) ↦ (p, y s) is an isomorphism CD3 K δ γ (γ′ N(y)) ≅ CD3 K δ γ γ′ for invertible y.
+- `norm_surj`: with q q⁻¹ = 1 and h a unit, every u ∈ K is a norm, N(⟨1 − (u−1)h⁻¹q⁻¹, (u−1)h⁻¹⟩) = u; `norm_unit_invertible`.
+- So every pair of unit parameters gives the same algebra, and the isomorphisms fix the aether (hence ℓ and the triple split).
+- `classical_braid_defect`: for the classical split (flip τ), 2R = h + δτ has braid defect δh²(τ₁ − τ₂). The gl₃ Hecke braiding is therefore not in the classical triple; it needs a q-deformation of the 7 = 1 ⊕ 3 ⊕ 3̄ structure. Lead (not tried): Kuperberg's G₂ spider, whose 7-dimensional object restricts to the U_q(sl₃) triple with its Hecke braiding.
+
+What remains of N34 after this: the gl₃ braiding on W (and that W is an object of D).
