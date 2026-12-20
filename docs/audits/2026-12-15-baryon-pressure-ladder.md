@@ -47,6 +47,23 @@ Words of length ℓ in the photon letters `{σ₀, σ₁, V}` (monomials of the 
 
 **Round 4: the quantum ideal gas law (owner, 2026-12-15: *"do we get from PV=R=NT?"*).** `prop:quantum-ideal-gas-law` (`P_q V_q = N T_q`, `T_q = ħ_q`) does give a counting measure: at one temperature `N_B/N_γ = P_B/P_γ`, each species weighted by `e^{−β_q 𝔖^ex}`, plus one choice, a flat measure on the photon parameters `φ ≥ 0`. Exactly (production trace as the tensor model of `exclusion-forces-convention-d`): `tr_M(σ) = q³/(q²+1)`, `tr_M(V) = q²/(q²+1)²`, `tr_M(V³) = −(q¹² − 3q¹⁰ + 2q⁸ − 4q⁶ + 2q⁴ − 3q² + 1)/(q⁴(q²+1)²)`. The nucleon's excess action is negative (`−0.4226` at `q_N`, `−0.00144` at `q₀`), so the baryon-to-photon count is `20.7` at `q_N` and `96.8` at `q₀`; with the asymmetry `δ_CP(q_N) = 0.393` it is `8.2`. No real `q > 1` gives the observed value. An `O(1)` action at `β_q ≤ 10` cannot produce exponential suppression; reading the action as rest mass instead gives `e^{−18 500}`, the annihilation result. η is a frozen asymmetry set by out-of-equilibrium dynamics, so it needs the same missing `q(t)` as the BAO length.
 
+## 5a. Which particle words pass, and particle/antiparticle asymmetry (round 5)
+
+Owner: *"chec vertex operators for assymetriy... what particles are confined? any?electron?"* Exact (2,1) characters on H₃ (reading 3, convention D), preregistered:
+
+| word | (2,1) character | passes | mirror |
+|---|---|---|---|
+| electron σ₀σ₁σ₀ | 0 identically | on the boundary, every q | same (positron) |
+| σ₀ or σ₁ | q − q⁻¹ | every q > 1 | fails, every q > 1 |
+| V = σ₀σ₁⁻¹ | −(q⁴ − q² + 1)/q² | never | same |
+| V³ | −(q⁴−q²+1)(q⁸−2q⁶−2q²+1)/q⁶ | q ≤ q_N | same |
+| V² (4₁) | (q⁸−2q⁶+q⁴−2q²+1)/q⁴ | q ≥ 1.37230 | same |
+| (σ₀σ₁)³ | 2 | always | same |
+
+The test does not separate nucleon from antinucleon, electron from positron, or 4₁ from its mirror. The only asymmetry is in the single crossing: `χ(σ^{±1}) = ±(q − q⁻¹)`, and `χ(σ)/[2]_q` is the corpus's CP discriminant `δ_CP = (q² − 1)/(q² + 1)`. It holds at every `q > 1`, so it marks no freeze-out.
+
+**q(t).** The corpus has a clock, `t = ħ_q·𝒯` with `𝒯` the count of Reeb operations and Planck time `q/(q − 1)` (`time-info`, `discrete-planck-step`), but no law for `q` along it. Reading `T_q = ħ_q` as the radiation temperature would give `a ∝ q/(q − 1)`, but it is refuted: from recombination to today `T` falls ×1100, which `ħ_q < 1` cannot do. The `q`-Yang–Mills–Levi functional has `q` as a coefficient with no kinetic term, so a kinetic term for the aether field is the missing object.
+
 ## 6. What is derived and what is a reading
 
 | statement | status |
