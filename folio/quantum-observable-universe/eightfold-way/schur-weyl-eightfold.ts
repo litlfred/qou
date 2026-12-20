@@ -23,6 +23,7 @@ export default proposition({
   uses: [
     "prop:a2-from-three-strands",
     "prop:quantum-schur-weyl-duality",
+    "rem:eightfold-open-problems",
   ],
   cites: ["jimbo1986", "fulton1997", "gunaydin-gursey1973"],
   // Lean backs the OBSTRUCTION half of this block, not the affirmative half.

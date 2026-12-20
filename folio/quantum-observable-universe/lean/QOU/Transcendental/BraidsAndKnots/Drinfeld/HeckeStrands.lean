@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.RibbonDH
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.RibbonDH.QDimVEqQintTwo
 import QOU.MassTheory.BraidedStrands
 
 /-!

@@ -12,7 +12,7 @@
   ],
   "label": "tbl:recomputed-low-isotope-mass-table-table3-data",
   "kind": "table",
-  "title": "Per-basis-channel neutron–proton normal-form differences $\\Delta_i$ and Markov-weighted energy contributions",
+  "title": "Character channels of the neutron–proton difference $\\Delta$ and their Markov-weighted energy contributions",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-recomputed-low-isotope-mass-table"
   ],

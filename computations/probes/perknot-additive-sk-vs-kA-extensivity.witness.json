@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-19T04:53:52.646893+00:00",
-  "commitSha": "808b8d87a148bf80478f2866de7913d7d8c6b5f8",
+  "computedAt": "2026-12-20T17:06:06.304405+00:00",
+  "commitSha": "fb3422ce11d6b846e6df620562f8def2dc21aaae",
   "assertions": [
     {
       "name": "cross_check_mu_ext_reproduced",
@@ -33,8 +33,8 @@
   "durationMs": 3,
   "computation": "perknot-additive-sk-vs-kA-extensivity",
   "scriptFile": "perknot_additive_sk_vs_kA_extensivity.py",
-  "scriptHash": "8558b69f5cf5",
-  "scriptCommitSha": "808b8d87a148bf80478f2866de7913d7d8c6b5f8",
+  "scriptHash": "50cf6eef1e1b",
+  "scriptCommitSha": "fb3422ce11d6b846e6df620562f8def2dc21aaae",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -47,8 +47,10 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -56,7 +58,7 @@
     ],
     "reproduce": "python3 -u computations/probes/perknot_additive_sk_vs_kA_extensivity.py"
   },
-  "description": "Bean qou-cqqs (PR #3205 verdict #5 salvage). Tests whether the per-knot additive S(K)/tr_M structure — regularised on the canonical base (S/(A m_e) uniform to ×1.73, no sign flip) — informs the single open Delta_lambda gate gap: the DERIVED extensivity multiplier k(A)=mu_ext=B_AME/B_base (5.853/4.444/3.292/9.313 for D/T/3He/4He, NON-MONOTONE, 4He max, D 2nd). Parameter-free candidates vs mu_ext by rank order, Spearman, and mean-aligned rel-err, calibrated against junk controls (A, C(A,2)). No fit, no BW, no rescaler-as-closure. EXPLORATORY, scope-(a).",
+  "description": "Bean qou-cqqs (PR #3205 verdict #5 salvage). Tests whether the per-knot additive S(K)/tr_M structure — regularised on the canonical base (S/(A m_e) uniform to ×1.73, no sign flip) — informs the single open Delta_lambda gate gap: the DERIVED extensivity multiplier k(A)=mu_ext=B_AME/B_base (6.068/6.706/4.905/290.0 for D/T/3He/4He, NON-MONOTONE, 4He max, T 2nd; computed, not typed: the hardcoded figures here went stale when the upstream 4He target moved 31x, bean qou-3x8x). Parameter-free candidates vs mu_ext by rank order, Spearman, and mean-aligned rel-err, calibrated against junk controls (A, C(A,2)). No fit, no BW, no rescaler-as-closure. EXPLORATORY, scope-(a).",
   "auditOnly": "docs/audits/2026-06-24-lambda-a-refutation-artifact-audit.md",
   "parameters": {
     "m_e_MeV": "0.51099895069"
