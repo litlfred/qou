@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T16:26:02.821117+00:00",
-  "commitSha": "439888786f46d2072f44fa1d0a701a1a46e192a6",
+  "computedAt": "2026-12-19T13:28:38.262511+00:00",
+  "commitSha": "bbbf54865006a4cfa1b3b201c1cee6380a2f60a5",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,29 +14,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 7,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "132e8a643230",
-  "scriptCommitSha": "439888786f46d2072f44fa1d0a701a1a46e192a6",
+  "scriptHash": "ce51cfe7f421",
+  "scriptCommitSha": "947ae055157a8a7832057e57118d5681c9178310",
   "precisionMetadata": {
     "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "output_dps": 60,
+    "guard_digits": -45,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -532,8 +527,8 @@
           {
             "label": "conj:linear-spectral-measure",
             "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
@@ -555,7 +550,6 @@
           "A3",
           "A4",
           "A10",
-          "A17",
           "A11"
         ],
         "name": "binding with Pauli ladder"
@@ -589,8 +583,8 @@
           {
             "label": "conj:linear-spectral-measure",
             "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
@@ -674,8 +668,8 @@
           {
             "label": "conj:linear-spectral-measure",
             "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
           },
           {
             "label": "conj:strong-charge-symmetric",
@@ -741,8 +735,8 @@
           {
             "label": "conj:linear-spectral-measure",
             "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
@@ -764,7 +758,6 @@
           "A3",
           "A4",
           "A10",
-          "A17",
           "A11"
         ],
         "name": "beta-decay Q-values with Pauli ladder"
@@ -798,8 +791,8 @@
           {
             "label": "conj:linear-spectral-measure",
             "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
@@ -821,7 +814,6 @@
           "A3",
           "A4",
           "A10",
-          "A17",
           "A11",
           "A12"
         ],
@@ -897,8 +889,8 @@
           {
             "label": "conj:linear-spectral-measure",
             "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
@@ -947,8 +939,8 @@
           {
             "label": "conj:linear-spectral-measure",
             "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
@@ -1018,8 +1010,8 @@
           {
             "label": "conj:linear-spectral-measure",
             "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
           },
           {
             "label": "conj:folded-yukawa-shell-term",
@@ -1040,7 +1032,6 @@
           "A3",
           "A4",
           "A10",
-          "A17",
           "A8",
           "A9",
           "A15"
@@ -1082,8 +1073,8 @@
           {
             "label": "conj:linear-spectral-measure",
             "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
           },
           {
             "label": "conj:folded-yukawa-shell-term",
@@ -1121,7 +1112,6 @@
           "A3",
           "A4",
           "A10",
-          "A17",
           "A8",
           "A9",
           "A15",
@@ -1292,30 +1282,12 @@
         "name": "helium-3 to tritium Coulomb split, FCC discrete Poisson"
       },
       "mirror_coulomb": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombSiteSum.lean",
-        "basis_excerpt": "class SitePackedCharge",
-        "gloss": "production Coulomb (owner card 2026-12-07): A >= 5 conditional on SitePackedCharge (d = (3/2) lambda_pi not derived, range lambda_pi/2; no instance); A = 3 conditional on CellFibreSteps (c = q0^2)",
-        "conjectures": [
-          {
-            "label": "conj:site-packed-charge",
-            "md": "folio/quantum-observable-universe/nuclear-interactions/site-packed-charge.md",
-            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
-            "title": "Nuclear charge sits on packed sites one bond apart"
-          },
-          {
-            "label": "conj:coulomb-cell-fibre-steps",
-            "md": "folio/quantum-observable-universe/observations/coulomb-cell-fibre-steps.md",
-            "lean_ref": "qou:QOU.Nuclear.CoulombCellFibreSteps.CellFibreSteps",
-            "title": "The Coulomb cell is two meridian steps"
-          }
-        ],
-        "rests_on": [
-          "C3",
-          "A17"
-        ]
+        "status": "Unclassified",
+        "derivation_status": "unclassified",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
+        "basis": "computations/mirror-nuclei-coulomb-systematics.witness.json",
+        "basis_excerpt": "cell c = q₀²",
+        "gloss": "not yet classified"
       },
       "mirror_coulomb_cell_q0sq": {
         "status": "Selected",
@@ -1381,7 +1353,6 @@
           "A3",
           "A4",
           "A10",
-          "A17",
           "A13"
         ]
       },
@@ -1419,7 +1390,6 @@
           "A3",
           "A4",
           "A10",
-          "A17",
           "A13",
           "A6",
           "A7"
@@ -1743,6 +1713,29 @@
           }
         ],
         "name": "electroweak scale"
+      },
+      "sin2_thetaw_msbar_kappa_hat": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/CarrierFibreSurfaceMassRatio.lean",
+        "basis_excerpt": "class WZCarrierFibreSurfaceMass",
+        "gloss": "MS-bar s-hat^2(M_Z) = 1 - c^2_OS (1 - Delta rho-hat) (DGG 2015 full SM) from QOU's on-shell M_W/M_Z = (P_3/P_2)([2]_q/2)^2; conditional on WZCarrierFibreSurfaceMass (CarrierMassOnFibreSurface, StepFromHeckeTrace, MassLinear) and the torus-link triplet; external Delta alpha_had^(5); a corollary of s^2_OS",
+        "conjectures": [
+          {
+            "label": "conj:wz-carrier-fibre-surface-mass",
+            "md": "folio/quantum-observable-universe/appendix-standard-model/wz-carrier-fibre-surface-mass.md",
+            "lean_ref": "qou:QOU.StandardModel.CarrierFibreSurfaceMassRatio.WZCarrierFibreSurfaceMass",
+            "title": "$W$ and $Z$ carrier masses on their fibre surfaces: $M_Z/M_W = (P_3/P_2)\\,([2]_q/2)^2$"
+          },
+          {
+            "label": "ident:electroweak-higgs-torus-link-triplet",
+            "md": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.md",
+            "lean_ref": "qou:QOU.ParticleInteractions.EWHiggsTorusLinkTriplet",
+            "title": "$(W^\\pm, Z, H) \\leftrightarrow (T(2,4), T(2,6), T(2,8))$ — non-Bring even-twist 2-component torus-link triplet"
+          }
+        ],
+        "name": "MS-bar weak mixing angle (kappa-hat route)"
       },
       "g_a_zero": {
         "status": "Conditional",
@@ -2372,7 +2365,7 @@
       "Selected": 13,
       "Conditional": 54,
       "Identification": 1,
-      "Unclassified": 7
+      "Unclassified": 8
     },
     "conditional_without_paper_conjecture": [],
     "mass_binding_inventory": {
@@ -2457,11 +2450,6 @@
           "item": "Symmetry term a_kin/(1+κA^(-1/3))·[D² + D(D+4)]/A, D = |N − Z| (production Q_β/Q_α and #13355 arms)",
           "where": "`computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py`; `QOU/Nuclear/PauliKineticSymmetryShape.lean` (#13413)",
           "status": "D² half derived: kinetic a_kin = ε_F/3 = 11.6732 MeV at r₀^FCC (#13387); Pauli filling gives pure D². D(D+4) = 4T(T+2) half: shape and coefficient Reading (virial), not derived (owner card 2026-12-11)."
-        },
-        "A17": {
-          "item": "`SitePackedCharge` in production: Coulomb for A ≥ 5 is the FCC site sum, spacing d = (3/2)λ̄_π, range λ̄_π/2 (A ≤ 4 keeps the 0s q-Hankel ball at c = q₀², `CellFibreSteps`)",
-          "where": "`QOU/Nuclear/CoulombSiteSum.lean`, `computations/coulomb_energy.py`",
-          "status": "Open: d not derived; owner card 2026-12-07, issue #12889."
         },
         "B1": {
           "item": "Mass tower chart R̂_k uses the centre average E_Z, which is not a trace; the per-bond sum is a definition",
@@ -2584,7 +2572,6 @@
         "coulomb_3h_3he_fcc_poisson",
         "mirror_coulomb_cell_q0sq",
         "mirror_coulomb_site_sum",
-        "mirror_coulomb",
         "mirror_coulomb_watson_fcc"
       ]
     }
