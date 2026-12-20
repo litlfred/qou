@@ -18,7 +18,7 @@ discharged by the library lemma that proves it: the Dirichlet problem (`hext_eq`
 `hext_unique`, `hext_nonneg`, `hext_le_one`), the Kron reduction and its response map
 (`kronC_symm`, `kronC_nonneg`, `kron_lap`, `kron_schur`), resistance (`kron_connected`,
 `kron_effRes`, `kron_ge`), transitivity (`kron_trans`), star–mesh (`kron_erase`,
-`kron_independent`), monotonicity (`effRes_map_le`, `rayleigh`, `effRes_embed_le`,
+`kron_independent_loops`), monotonicity (`effRes_map_le`, `rayleigh`, `effRes_embed_le`,
 `effRes_le_restrict`), and elimination over rings (`starMesh_map`, `map_inv_degree`,
 `isUnit_degree_of_constantCoeff`, `elim_map`, `elim_comm'`).
 -/
@@ -62,9 +62,9 @@ theorem kron_reduction_full :
           = (N.kron hL (hS'.map (f := Function.Embedding.subtype _)) hN).c
               ⟨a.1.1, mem_map_of_mem _ a.2⟩ ⟨b.1.1, mem_map_of_mem _ b.2⟩) ∧
       -- Item 5: independent star–mesh eliminations.
-      ((∀ u v, u ∉ S → v ∉ S → N.c u v = 0) → (∀ u, u ∉ S → 0 < ∑ y, N.c u y) →
+      ((∀ u v, u ∉ S → v ∉ S → u ≠ v → N.c u v = 0) → (∀ u, u ∉ S → 0 < ∑ y ∈ univ.erase u, N.c u y) →
         ∀ a b : S, a ≠ b → (N.kron hL hS hN).c a b
-          = N.c a b + ∑ u ∈ univ.filter (fun u => u ∉ S), N.c a u * N.c u b / ∑ y, N.c u y)) ∧
+          = N.c a b + ∑ u ∈ univ.filter (fun u => u ∉ S), N.c a u * N.c u b / ∑ y ∈ univ.erase u, N.c u y)) ∧
     -- Item 5: eliminating one vertex.
     (∀ {V : Type*} [Fintype V] [DecidableEq V]
        {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -122,7 +122,7 @@ theorem kron_reduction_full :
       fun a b => N.kron_effRes hL hS hN a b,
       fun hab => N.kron_ge hL hS hN hab,
       fun hS' a b => N.kron_trans hL hS hN hS' a b,
-      fun hind hd a b hab => N.kron_independent hL hS hN hind hd a b hab⟩⟩
+      fun hind hd a b hab => N.kron_independent_loops hL hS hN hind hd a b hab⟩⟩
   · intro V _ _ K _ _ _ N hL hN u hS hd a b hab
     exact N.kron_erase hL hN u hS hd a b hab
   · intro V W _ _ _ _ _ K _ _ _ N N' π hc hL hL' a b

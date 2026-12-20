@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "teranishi1986-invariants-matrices",
+  "type": "article-journal",
+  "title": "The ring of invariants of matrices",
+  "author": [
+    {
+      "family": "Teranishi",
+      "given": "Y."
+    }
+  ],
+  "container-title": "Nagoya Mathematical Journal",
+  "issued": {
+    "date-parts": [
+      [
+        1986
+      ]
+    ]
+  },
+  "volume": "104",
+  "note": "ACCESS: journal record only; no full text read or held; nothing placed in library/ (light ingest, owner 2026-12-04). Metadata (author surname, title, journal, volume, year) from the strong-CP ingest brief of 2026-12-18; not in the strong-CP literature search table and not verifiable from this container (journal sites, doi.org and Crossref refused by egress). UNVERIFIED: author given name (initial only), pages and DOI. Verdict (per the brief; contents not checked here): cited for the ring of invariants of 3 x 3 matrices under simultaneous conjugation, i.e. the quark flavour-invariant ring in which the Jarlskog invariant is the CP-odd generator. Bears on loop_shift_jarlskog_suppressed. Not used by QOU; nothing wired."
+}

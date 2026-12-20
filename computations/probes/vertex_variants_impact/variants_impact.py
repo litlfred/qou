@@ -17,7 +17,8 @@ def main():
     q = q_at(); o = mp.tanh(mp.log(q))
     P = json.load(open("computations/m-p-substrate-identity-50dps.witness.json"))["data"]["predictions"]
     Q0 = mp.mpf(P["Q_beta_MeV"]); mn0 = mp.mpf(P["m_n_MeV"]); mp_ = mp.mpf(P["m_p_MeV"])
-    me = mp.mpf("0.51099895069")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    me = +_CODATA_M_E
     mpv, mnv = mp.mpf(str(MP)), mp.mpf(str(MN))
     variants = [("scored (no factor)", mp.mpf(1)),
         ("(1+o)^-2 [primary, PR 12419]", (1+o)**-2), ("1/(1+2o) [backup]", 1/(1+2*o)), ("(1-o)^2 [backup]", (1-o)**2),

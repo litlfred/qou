@@ -1,0 +1,62 @@
+{
+  "computation": "h2plus-adiabatic-levels",
+  "issue": 14736,
+  "E_ad_at_2": "0.000259138561235",
+  "E_ad_at_10_times_2M": "0.995245594038",
+  "pred_cm": {
+    "D0": "21379.1924267",
+    "dG12": "2191.30031295",
+    "G2mG0": "4255.3733306",
+    "N1": "58.2342857284",
+    "N2": "174.238596184"
+  },
+  "target_cm": {
+    "D0": "21379.2923402",
+    "dG12": "2191.0995188",
+    "G2mG0": "4254.9894998",
+    "N1": "58.2319517",
+    "N2": "174.2316018"
+  },
+  "relative_error": {
+    "D0": "-4.673e-6",
+    "dG12": "9.164e-5",
+    "G2mG0": "9.021e-5",
+    "N1": "4.008e-5",
+    "N2": "4.014e-5"
+  },
+  "residual_cm": {
+    "D0": "-0.099913",
+    "dG12": "0.20079",
+    "G2mG0": "0.38383",
+    "N1": "0.002334",
+    "N2": "0.0069944"
+  },
+  "assertions": [
+    {
+      "name": "A0a_E_ad_10_within_1pct_of_1_over_2M",
+      "passed": true
+    },
+    {
+      "name": "A0b_E_ad_2_between_1_over_2M_and_2_over_M",
+      "passed": false
+    },
+    {
+      "name": "A1_D0_within_2e-5",
+      "passed": true
+    },
+    {
+      "name": "A2_dG_in_0_to_2e-4",
+      "passed": true
+    },
+    {
+      "name": "A3_N1_N2_within_3e-4",
+      "passed": true
+    },
+    {
+      "name": "A4_G2_in_0_to_2e-4",
+      "passed": true
+    }
+  ],
+  "durationMs": 187820,
+  "allPassed": false
+}

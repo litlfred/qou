@@ -1,4 +1,5 @@
 import QOU.Transcendental.Nuclear.BraidImageEigenphaseExclusion
+import QOU.Transcendental.Nuclear.BraidImageEigenphaseExclusion.NoBraidCharacterD
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import QOU.Core.BraidImageEigenphaseAlgebraic
 

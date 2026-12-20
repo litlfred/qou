@@ -79,12 +79,23 @@ class GBResidueSpectralSum (R : Type*) [CommRing R] [LinearOrder R] where
   /-- The cyclotomic residue at level `ℓ`, supplied by the instance.
       Per `prop:residue-at-root`. -/
   residue : Fin levelBound → R
-  /-- The spectral sum: `𝔪 = |descended| + Σ_ℓ residue ℓ`. -/
-  mass : R
-  /-- Consistency: the mass is the descended term plus the sum of
-      residues over filtration levels. -/
-  spectral_decomposition :
-    mass = |descended| + ∑ ℓ : Fin levelBound, residue ℓ
+
+/-- **The spectral mass** `𝔪 = |descended| + Σ_ℓ residue ℓ`, a *definition*
+    (bean `qou-rdg8`).  It was a free class field constrained only by a
+    `spectral_decomposition` field that every instance discharged by `rfl`;
+    as a definition it says the same thing without posing as an assumption. -/
+def GBResidueSpectralSum.spectralMass (S : GBResidueSpectralSum R) : R :=
+  |S.descended| + ∑ ℓ : Fin S.levelBound, S.residue ℓ
+
+/-- Short name for `spectralMass`, kept so `S.mass` reads as before. -/
+abbrev GBResidueSpectralSum.mass (S : GBResidueSpectralSum R) : R :=
+  S.spectralMass
+
+/-- The spectral decomposition `𝔪 = |descended| + Σ_ℓ residue ℓ`.  True by
+    definition of `spectralMass` (bean `qou-rdg8`); formerly a class field. -/
+theorem GBResidueSpectralSum.spectral_decomposition (S : GBResidueSpectralSum R) :
+    S.mass = |S.descended| + ∑ ℓ : Fin S.levelBound, S.residue ℓ :=
+  rfl
 
 /-- Convenience accessor: residue at level `ℓ`. -/
 def residueAt (S : GBResidueSpectralSum R)
@@ -107,9 +118,11 @@ theorem classical_limit_descended
   rw [S.spectral_decomposition]
   simp [hres]
 
-/-- **GB residue spectral sum proposition.**  Conditional on a
-    `[GBResidueSpectralSum]` instance, the spectral decomposition
-    holds. -/
+/-- **GB residue spectral sum proposition.**  For any
+    `[GBResidueSpectralSum]` instance the spectral decomposition holds —
+    by definition of `spectralMass` (bean `qou-rdg8`), not as an
+    assumption.  The conjectural content (that `residue ℓ` is the
+    cyclotomic projection of `Φ_q · gradedTrace ℓ`) is not encoded. -/
 -- Ref: [leitner2026] `prop:gb-residue-spectral-sum`
 theorem gb_residue_spectral_sum (R : Type*) [CommRing R] [LinearOrder R]
     [s : GBResidueSpectralSum R] :
@@ -140,7 +153,7 @@ theorem spectral_sum_finite (S : GBResidueSpectralSum R) :
 
 A concrete `GBResidueSpectralSum` is determined by the data
 `(descended, levelBound, q, roots, gradedTrace, residue)`; the
-`mass` and `spectral_decomposition` fields are then forced.  The
+mass is then `spectralMass`, a definition.  The
 constructor below packages this fact and is the post-class
 analogue of "discharging" the previous `opaque` declarations: any
 caller that supplies the data gets a concrete instance with no
@@ -155,9 +168,8 @@ categorical R-matrix action evaluated at the crystal limit
 `term7-s-crystal-4he.derivation.json`. -/
 
 /-- Construct a `GBResidueSpectralSum` from explicit per-level
-    data.  The `mass` field is forced to the canonical decomposition
-    `|descended| + Σ_ℓ residue ℓ`, and `spectral_decomposition`
-    holds by `rfl`.
+    data.  Its mass is `spectralMass`, so the decomposition
+    `|descended| + Σ_ℓ residue ℓ` holds by definition.
 
     This is the §7c realisation point: instantiating at `R := ℝ`
     with the crystal-basis witness values is what puts the
@@ -173,8 +185,6 @@ def fromCrystalData
   roots := roots
   gradedTrace := gradedTrace
   residue := residue
-  mass := |descended| + ∑ ℓ : Fin levelBound, residue ℓ
-  spectral_decomposition := rfl
 
 
 /-- **Total cyclotomic residue sum equals `mass - |descended|` (`qou-rdg8`).**

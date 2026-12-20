@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.CechChernClassReal
+import QOU.Transcendental.MathlibExt.CechChernClassReal.ExistsNthRootIff
 import MathlibExt.CechColimitConverse
 import QOU.Core.Cech.OpenCover
 
@@ -58,6 +59,8 @@ needs.
 Existence of local real lifts after refinement for an arbitrary cocycle, the
 comparison `Ȟ²(X; C(-,ℤ)) ≅ H²(X; ℤ)`, and `c₁ = e = χ` (Poincaré–Hopf) are
 still open: see `docs/audits/2026-10-12-t3-d1-chern.md` and bean `qou-bvxd`.
+
+Archimedean step: T3 `chernH2_indep_lift`. The remaining 10 statement(s) of this file are one per module in the `CechChernClassH2/` chain; import `QOU.Transcendental.MathlibExt.CechChernClassH2.CechChernEqOneIff` for all of them.
 -/
 
 -- Ref: [manuscript] lifting-and-descent, thm:qu-to-qou items 2-3 (Čech c₁ as a class)
@@ -134,29 +137,6 @@ theorem chernH2_indep_lift
   obtain ⟨t, ht⟩ := chernClass_lift_change γ ξ hξ ξ' hξ'
   exact (Quot.sound ⟨t, ht⟩ : (chernCocycle γ ξ hξ).class = (chernCocycle γ ξ' hξ').class).symm
 
-/-- **`[c₁] = 1` iff `γ` has a global real logarithm**: `γ = exp(iη)` for a real
-1-**cocycle** `η` on the cover. -/
-theorem chernH2_eq_one_iff :
-    chernH2 γ ξ hξ = 1 ↔
-      ∃ η : PresheafOfGroups.OneCocycle (contPresheaf X (Multiplicative ℝ)) U,
-        IsRealLift γ η.toOneCochain := by
-  rw [exists_realCocycle_iff γ ξ hξ]
-  exact TwoCocycle.class_eq_one_iff contPresheaf_comm _
-
-/-- **Additivity of `[c₁]`**: for any real lift `ζ` of `γγ'`, the Chern cocycle
-of `γγ'` is cohomologous to the product of the Chern cocycles. -/
-theorem chernH2_mul (γ' : PresheafOfGroups.OneCocycle (contPresheaf X Circle) U)
-    (ξ' : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℝ)) U)
-    (hξ' : IsRealLift γ' ξ')
-    (ζ : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℝ)) U)
-    (hζ : IsRealLift (mulOneCocycle (contPresheaf_comm) γ γ') ζ) :
-    ∃ t : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℤ)) U,
-      ∀ (i j k : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j) (c : T ⟶ U k),
-        (chernCocycle _ ζ hζ).ev i j k a b c =
-          (chernCocycle γ ξ hξ).ev i j k a b c * (chernCocycle γ' ξ' hξ').ev i j k a b c *
-            (t.ev i j a b * t.ev j k b c * (t.ev i k a c)⁻¹) :=
-  chernClass_mul_lift γ ξ hξ γ' ξ' hξ' ζ hζ
-
 /-! ### Gauge invariance -/
 
 section Conj
@@ -179,54 +159,6 @@ variable (γ' : PresheafOfGroups.OneCocycle (contPresheaf X Circle) U)
         ((contPresheaf X (Multiplicative ℝ)).map a.op (s i)) * γ.ev i j a b *
       ((expExtension X).π.app (op T) ((contPresheaf X (Multiplicative ℝ)).map b.op (s j)))⁻¹)
 
-include hγ' hξ in
-/-- The conjugated lift is a real lift of the conjugated cocycle. -/
-theorem isRealLift_conjLift : IsRealLift γ' (conjLift ξ s) := by
-  intro i j T a b
-  simp only [conjLift, map_mul, map_inv, hξ i j a b, hγ' i j a b]
-
-include hγ' in
-/-- **Gauge invariance of `c₁` at cochain level.** Conjugating `γ` by
-`h = exp(i s)` and its lift by `s` leaves the Chern 2-cochain unchanged. -/
-theorem chernClass_conj :
-    chernClass γ' (conjLift ξ s) (isRealLift_conjLift γ ξ hξ s γ' hγ') =
-      chernClass γ ξ hξ := by
-  ext i j k T a b c
-  apply (expExtension X).injective (op T)
-  have e1 := (expExtension X).obstruction_spec γ' (conjLift ξ s)
-    (isRealLift_conjLift γ ξ hξ s γ' hγ') i j k a b c
-  have e2 := (expExtension X).obstruction_spec γ ξ hξ i j k a b c
-  rw [← mul_inv_eq_iff_eq_mul] at e1 e2
-  change _ = (expExtension X).ι.app (op T) ((expExtension X).obstruction γ' (conjLift ξ s)
-    (isRealLift_conjLift γ ξ hξ s γ' hγ') |>.ev i j k a b c) at e1
-  change (expExtension X).ι.app (op T) ((expExtension X).obstruction γ' (conjLift ξ s)
-    (isRealLift_conjLift γ ξ hξ s γ' hγ') |>.ev i j k a b c) =
-    (expExtension X).ι.app (op T) ((expExtension X).obstruction γ ξ hξ |>.ev i j k a b c)
-  rw [← e1, ← e2]
-  letI : CommGroup ((contPresheaf X (Multiplicative ℝ)).obj (op T)) :=
-    { (inferInstance : Group _) with mul_comm := contPresheaf_comm _ }
-  simp only [conjLift]
-  set Si := (contPresheaf X (Multiplicative ℝ)).map a.op (s i)
-  set Sj := (contPresheaf X (Multiplicative ℝ)).map b.op (s j)
-  set Sk := (contPresheaf X (Multiplicative ℝ)).map c.op (s k)
-  calc Si * ξ.ev i j a b * Sj⁻¹ * (Sj * ξ.ev j k b c * Sk⁻¹) * (Si * ξ.ev i k a c * Sk⁻¹)⁻¹
-      = ξ.ev i j a b * ξ.ev j k b c * (ξ.ev i k a c)⁻¹ * ((Si * Si⁻¹) * (Sj * Sj⁻¹) * (Sk * Sk⁻¹)) := by
-        rw [mul_inv, mul_inv, inv_inv]; ac_rfl
-    _ = ξ.ev i j a b * ξ.ev j k b c * (ξ.ev i k a c)⁻¹ := by simp
-
-include hγ' in
-/-- **Gauge invariance of `[c₁]`**: cohomologous `U(1)`-cocycles, related by a
-0-cochain with a real lift, have the same Chern class in `H²`. -/
-theorem chernH2_conj (ξ'' : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℝ)) U)
-    (hξ'' : IsRealLift γ' ξ'') :
-    chernH2 γ' ξ'' hξ'' = chernH2 γ ξ hξ := by
-  rw [chernH2_indep_lift γ' (conjLift ξ s) (isRealLift_conjLift γ ξ hξ s γ' hγ') ξ'' hξ'']
-  refine Quot.sound ⟨1, fun i j k T a b d => ?_⟩
-  change (chernClass γ ξ hξ).ev i j k a b d =
-    (chernClass γ' (conjLift ξ s) (isRealLift_conjLift γ ξ hξ s γ' hγ')).ev i j k a b d * _
-  rw [chernClass_conj γ ξ hξ s γ' hγ']
-  simp
-
 end Conj
 
 /-! ### Kummer with a closed quotient -/
@@ -234,33 +166,6 @@ end Conj
 section Kummer
 
 variable (n : ℕ) [NeZero n]
-
-/-- **Kummer criterion, cocycle form.** `γ` has an `n`-th root iff
-`c₁ = δβ · θⁿ` with `θ` an integer 2-**cocycle**: the class `[c₁]` is `n` times
-a class on the cover. -/
-theorem exists_nthRoot_iff_cocycle :
-    (∃ η : PresheafOfGroups.OneCocycle (contPresheaf X Circle) U,
-      ∀ (i j : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j),
-        η.ev i j a b ^ n = γ.ev i j a b) ↔
-    ∃ (β : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℤ)) U)
-      (θ : TwoCocycle U (contPresheaf X (Multiplicative ℤ))),
-      ∀ (i j k : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j) (c : T ⟶ U k),
-        (chernClass γ ξ hξ).ev i j k a b c =
-          β.ev i j a b * β.ev j k b c * (β.ev i k a c)⁻¹ * θ.ev i j k a b c ^ n := by
-  rw [exists_nthRoot_iff n γ ξ hξ]
-  constructor
-  · rintro ⟨β, θ, hθ⟩
-    refine ⟨β, { toTwoCochain := θ, cocycle := ?_ }, hθ⟩
-    intro i j k l T a b c d
-    letI : CommGroup ((contPresheaf X (Multiplicative ℤ)).obj (op T)) :=
-      { (inferInstance : Group _) with mul_comm := contPresheaf_comm _ }
-    apply contInt_pow_injective (NeZero.ne n)
-    exact core_pow_cocycle n _ _ _ _ _ _ _ _ _ _ _ _
-      (hθ i j k a b c) (hθ i k l a c d) (hθ j k l b c d) (hθ i j l a b d)
-      (chernClass_cocycle γ ξ hξ i j k l a b c d)
-      (core_coboundary_cocycle _ _ _ _ _ _)
-  · rintro ⟨β, θ, hθ⟩
-    exact ⟨β, θ.toTwoCochain, hθ⟩
 
 end Kummer
 
@@ -276,33 +181,6 @@ variable (𝒰 : Cover.{0} (⊤ : Opens X)) (h𝒰 : IsOpenCover X 𝒰)
 /-- **The first Chern class in `Ȟ²(X; C(-,ℤ))`**, the colimit over open covers. -/
 noncomputable def cechChern : CechH2 (contPresheaf X (Multiplicative ℤ)) (IsOpenCover X) :=
   (expExtension X).cechObstruction 𝒰 h𝒰 γ ξ hξ
-
-/-- It is the image of `chernH2` under `H2 → Ȟ²`. -/
-theorem cechChern_eq_toCech : cechChern 𝒰 h𝒰 γ ξ hξ = H2.toCech 𝒰 h𝒰 (chernH2 γ ξ hξ) := rfl
-
-/-- It does not depend on the local real lift. -/
-theorem cechChern_indep_lift
-    (ξ' : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℝ)) 𝒰.obj)
-    (hξ' : IsRealLift γ ξ') :
-    cechChern 𝒰 h𝒰 γ ξ hξ = cechChern 𝒰 h𝒰 γ ξ' hξ' :=
-  (expExtension X).cechObstruction_indep_lift 𝒰 h𝒰 γ ξ hξ ξ' hξ'
-
-/-- **Cover independence**: pulling back to an open refinement gives the same class. -/
-theorem cechChern_pull (𝒱 : Cover.{0} (⊤ : Opens X)) (h𝒱 : IsOpenCover X 𝒱)
-    (ρ : 𝒱.Refines 𝒰) :
-    cechChern 𝒱 h𝒱 (pullOneCocycle 𝒰.obj ρ.r ρ.f γ) (pullOneCochain 𝒰.obj ρ.r ρ.f ξ)
-        (fun j j' _ a b => hξ (ρ.r j) (ρ.r j') (a ≫ ρ.f j) (b ≫ ρ.f j')) =
-      cechChern 𝒰 h𝒰 γ ξ hξ :=
-  (expExtension X).cechObstruction_pull 𝒰 h𝒰 γ ξ hξ 𝒱 h𝒱 ρ
-
-/-- **`c₁ = 0` in `Ȟ²` iff `γ` has a real logarithm after refinement**: on some
-open refinement, `γ = exp(iη)` for a real 1-cocycle `η`. -/
-theorem cechChern_eq_one_iff :
-    cechChern 𝒰 h𝒰 γ ξ hξ = cechClass 𝒰 h𝒰 TwoCocycle.one ↔
-      ∃ (𝒲 : Cover.{0} (⊤ : Opens X)) (_ : IsOpenCover X 𝒲) (ρ : 𝒲.Refines 𝒰)
-        (η : PresheafOfGroups.OneCocycle (contPresheaf X (Multiplicative ℝ)) 𝒲.obj),
-        IsRealLift (pullOneCocycle 𝒰.obj ρ.r ρ.f γ) η.toOneCochain :=
-  (expExtension X).cechObstruction_eq_one_iff isCoverDirected_open 𝒰 h𝒰 γ ξ hξ
 
 end Colimit
 

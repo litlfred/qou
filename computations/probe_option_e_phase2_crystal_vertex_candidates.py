@@ -2,10 +2,17 @@
 # polynomial_q_not_applicable: EXPLORATORY probe per
 #   `production-vs-exploratory-discipline`. Tests cheap crystal-vertex
 #   weight candidates as Δ_λ closure factors for the deuteron binding
-#   energy. Reads canonical witness data ONLY (no fit, no parameter
-#   tuning).  Asserts expected-negative magnitudes when candidates are
+#   energy. Adds no fit or parameter tuning of its own, but its Δ_λ
+#   targets are CODATA-fitted (see the banner below).  Asserts expected-negative magnitudes when candidates are
 #   refuted, so CI stays green on a clean refutation.
 """
+AUDIT-ONLY INPUT (CLASS-A, bean qou-cuur). This script reads
+`delta-lambda-empirical-tabulation.witness.json`, whose Delta_lambda values
+are TARGETS solved from CODATA masses, Sum c_lambda * Delta_lambda =
+(M_CODATA - constituent) / m_e, not predictions. Everything computed here
+inherits that status: an empirical-fit diagnostic, never a production input.
+See the CLASS-A banner of `delta_lambda_empirical_tabulation.py`.
+
 Option-E Phase 2 PROBE 4 (cheap pass) — crystal-vertex weight
 candidates for Δ_λ closure at the deuteron (H_6, A=2).
 
