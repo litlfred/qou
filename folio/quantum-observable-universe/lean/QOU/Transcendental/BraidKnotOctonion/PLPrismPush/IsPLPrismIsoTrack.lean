@@ -1,0 +1,37 @@
+import QOU.Transcendental.BraidKnotOctonion.PLPrismPush.ContinuousPrismIsoSymm
+import QOU.Transcendental.BraidKnotOctonion.PLPolyPush
+import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.DeltaEquivAmbientIsotopic
+
+/-!
+# `PLPrismPush`, step 14 of 15: `isPL_prismIso_track`
+
+Split from `QOU.Transcendental.BraidKnotOctonion.PLPrismPush` so that each module carries one archimedean step
+(strangler ratchet `transcendental-per-theorem`). The overview is in the root file.
+Names and namespaces are unchanged.
+
+Archimedean step: T3 isPL_prismIso_track
+-/
+
+set_option autoImplicit false
+namespace QOU.MathlibExt.PL
+open Set
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {ι : Type} [Fintype ι] {φ : ι → E →ₗ[ℝ] ℝ} {r : ι → ℝ}
+section Prism
+variable [FiniteDimensional ℝ E]
+variable (hr : ∀ i, 0 < r i) {v : E} (hv : gauge (polySet φ r) v < 1)
+include hr hv
+
+/-- **The track of the prism isotopy is PL.** -/
+theorem isPL_prismIso_track (m : E) :
+    IsPL ℝ (fun p : ℝ × E => prismIso hr hv m (clamp01 p.1) p.2) := by
+  have hpush : IsPL ℝ (prismPush hr hv) := by
+    have := isPL_push_polySet (prismr_pos hr) (((0 : ℝ), v) : ℝ × E) (φ := prismφ φ)
+    convert this using 1
+  have hin : IsPL ℝ (fun p : ℝ × E => (((clamp01 p.1 : unitInterval) : ℝ) - 1, p.2 - m)) :=
+    (IsPL.clamp01.comp (IsPL.fst ℝ) |>.sub (IsPL.const ℝ 1)).prodMk
+      ((IsPL.snd ℝ).sub (IsPL.const ℝ m))
+  have h := (IsPL.const ℝ m).add ((IsPL.snd ℝ).comp (hpush.comp hin))
+  convert h using 1
+end Prism
+end QOU.MathlibExt.PL
