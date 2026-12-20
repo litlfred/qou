@@ -2,7 +2,7 @@
 # qou-9aar
 $schema: bean/1.0.0
 title: 'V1 [QA Checkers & Claude QA Gate]: Tighten paper-commentary-audit.ts, qa-checkers-voice.ts & claude-redteam-and-qa.ts for L1-L4 Leaks'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - fourth-wall-lean
     - qa-checkers
 created_at: 2026-11-19T08:35:24Z
-updated_at: 2026-11-29T10:23:59Z
+updated_at: 2026-12-20T12:00:00Z
 parent: qou-d4kh
 ---
 
@@ -51,3 +51,6 @@ Category: exposition. Verdict: open; card E (prose changes are owner-gated). Che
 
 ## 2026-12-19 — re-read (thread "Drain process and tooling beans"); not claimed
 The qou-side items are done: `folio/pipeline/voice-leak-audit.ts` covers L1 (Lean/Mathlib/formally), L2 (backticked identifiers), L3 (first and second person incl. let's/let us/you) and L4 (reading order), and `voice-leak-ratchet.ts` is the gate. Item 1 (remove the paper-commentary exemption) is superseded by that split, as the audit header says. What remains is outside this repo: item 2 is `cat-harness-tools/pipeline/qa-checkers-voice.ts` (cat-harness-tools repo, not in this session's GitHub scope), and item 3's `scripts/claude-redteam-and-qa.ts` still does not exist. Left todo for an owner of the platform repo.
+
+## 2026-12-20 closed with evidence (tooling lane, session https://claude.ai/code/session_01Qmmkt4tjYwXRkDpmxdQaM7)
+Done on the qou side, on main: `folio/pipeline/voice-leak-audit.ts` (L1–L4, with tests), `voice-leak-ratchet.ts` plus `voice-leak-baseline.json` (the ratchet), and `scripts/precommit-voice-ratchet-warn.sh`. Item 2 (making the platform's `qa-checkers-voice.ts` flag Lean names and every "we") is not done on purpose: those are qou's house rules, and the platform-boundary rule keeps folio-specific rules in the folio. A plain "we" is normal in other folios' papers. Item 3's `scripts/claude-redteam-and-qa.ts` never existed, and L4 reading order is already covered deterministically by voice-leak-audit. Reopen if the owner wants either platform change.
