@@ -351,3 +351,6 @@ Updated 2026-12-19 02:09Z. DONE, thread resolved.
 1. Vol III still holds 77 derivation blocks. Move the 50 that have no outside citer and no Vol III dependency to Vol II (draft ready; recommended)? Card cmsg_011bkBLBMGfXd4kzKFRJBWKuEqyKmaiPStMrtKjshgLsPP in thread cmsg_011bkBLBMGfXd4kzKFRJBWKu33uuwZryXTX6QMAVLBsX2u (the card says 66; 16 of those turned out to depend on Vol III conjectures/remarks and must stay unless those move too).
 2. Of the 11 cited from outside Vol III: 7 are cited only by front-matter intro tables and could also move; 4 are cited by Vol I/II blocks (shell-structure-eigenvalues, alpha-em-shift-multiplicative-chain, alpha-em-categorical-trace-ratio, optimal-normal-form-valley) and are forward edges today. Move them too?
 3. The 16 that depend on Vol III conjectures: move the conjectures with them, or leave both in Vol III?
+
+## 2026-12-20 — triage (thread "Build a hyperbolic 3-space library in Lean", backlog drain)
+Hyperbolic library status for the handover: P1–P5 merged (#14506, #14569, #14576, #14587, #14801, #14921, #14934). Vol(4_1) and Vol(5_2) are unconditional. Plan PR #14409 (docs) is with the steward. Open owner cards: close qou-w3eg; start A2 then G (Thurston gluing). The shared status file /mnt/project-files/handover-2026-12-19/status.md does not exist on the project mount, so the status is recorded here.

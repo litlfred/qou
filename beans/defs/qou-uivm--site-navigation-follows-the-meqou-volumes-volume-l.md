@@ -23,3 +23,6 @@ The paper is now organised as MEQOU volumes (owner ruling 2026-11-28; new Volume
 Done when: (1) after #13378 (unified volume map, Part banners, separate Appendices part) and SM-1 (#13382/#13416) land, the site rail and the front page group chapters by volume, each volume has a landing page with its one-paragraph scope and its key results, and Vol 0 points physicists to results and key formulas (2026-11-28 ruling); (2) README's contents table is generated from `meqou-volumes.ts`, not hand-kept, with a check that fails when they differ.
 
 Structure only: no block text changes. Platform parts (rail grouping) go to folio-assistant-core / cat-harness-tools PRs, then a qou re-pin.
+
+## 2026-12-20 — triage (thread "Build a hyperbolic 3-space library in Lean", backlog drain)
+Site and README navigation, a platform/UI task outside the hyperbolic lane. Left open for the UI thread.

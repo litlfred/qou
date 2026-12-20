@@ -97,3 +97,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). OWNER CALL, unanswered (PR #8444 closed unmerged); belongs on a card. Grouped under Theme G (geometry, spectra and owner calls).
+
+## 2026-12-20 — triage (thread "Build a hyperbolic 3-space library in Lean", backlog drain)
+Owner call (title). No agent work until a card is answered; it needs a decision card in the binding/A(K) lane, not in the hyperbolic library.
