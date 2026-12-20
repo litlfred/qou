@@ -73,7 +73,7 @@ theorem effRes_map_le [Nonempty V] (N : Network V K) (N' : Network W K) (π : V 
       ∑ x ∈ univ with π x = u, ∑ y ∈ univ with π y = v, N.c x y ≤ N'.c u v)
     (hL : N.Liouville) (hL' : N'.Liouville) (a b : V) :
     N'.effRes (π a) (π b) ≤ N.effRes a b := by
-  haveI : Nonempty W := ⟨π (Classical.arbitrary V)⟩
+  haveI : Nonempty W := ⟨π a⟩
   obtain ⟨φ, hφ⟩ := N.exists_unit_potential hL a b
   set I := N.current φ with hI
   have hIa : Antisymm I := N.current_antisymm' φ

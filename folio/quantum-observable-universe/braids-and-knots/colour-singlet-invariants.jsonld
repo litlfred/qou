@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-singlet-invariants",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-singlet-invariants",
+  "kind": "proposition",
+  "title": "The colour singlets of $V^{\\otimes 3}$ are exactly the $U_q(\\mathfrak{gl}_3)$-invariants",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colour-singlet-flavour-generator"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-colour-singlet-invariants"
+  ],
+  "cites": [
+    "references/jimbo1986"
+  ],
+  "tags": [
+    "braid-group",
+    "colour",
+    "quantum-group"
+  ],
+  "leanRef": "qou:QOU.Braiding.JimboGl3Invariants.invariants_eq_line",
+  "text": "colour-singlet-invariants.md",
+  "provenance": "authored"
+}

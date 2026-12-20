@@ -7,4 +7,4 @@ Each is cited among the authors of the paper, per the attribution policy in
 | Name | GitHub | Merged PR(s) | Affiliation / ORCID |
 |---|---|---|---|
 
-Owner and principal author: Frederick Carl Leitner ([@litlfred](https://github.com/litlfred)).
+Owner and principal author: Frederick Leitner ([@litlfred](https://github.com/litlfred)).

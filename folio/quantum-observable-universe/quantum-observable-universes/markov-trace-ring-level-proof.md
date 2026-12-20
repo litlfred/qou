@@ -1,4 +1,4 @@
-**Proof.** The trace is built from a concrete representation, so each property becomes a statement about matrices with entries in $R$; the only divisions are by the units $q$ and $1 + q^2$, carried as data.
+The trace is built from a concrete representation, so each property becomes a statement about matrices with entries in $R$; the only divisions are by the units $q$ and $1 + q^2$, carried as data.
 
 **The representation.** Let $W$ be the free $R$-module with basis indexed by two colours. On $W \otimes W$ the Jimbo matrix acts by $q$ on a pair of equal colours and, on a pair of different colours, by the $2 \times 2$ block with diagonal entries $0$ and $q - q^{-1}$ and off-diagonal entries $1$. It satisfies $\check R^2 = (q - q^{-1})\check R + 1$, and the three-strand Yang–Baxter equation holds; both are entrywise identities in $R$. Placing $\check R$ on strands $i, i+1$ of $W^{\otimes(n+1)}$ therefore gives an algebra map $\rho \colon H_{n+1}(R, q) \to \mathrm{End}(W^{\otimes(n+1)})$. The two operators placed on strands $i, i+1$ and on strands $j, j+1$ with $|i - j| \ge 2$ commute, because they act on disjoint tensor factors.
 

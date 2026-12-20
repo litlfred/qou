@@ -38,6 +38,32 @@ provenance-upgraded ρ_K candidates; downstream consumer
 patch to flip the `canonical_status` field for matching atoms.
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 # ── BLAS thread pinning — must precede ANY import that loads numpy ────────
 # This producer fans out over partitions with `multiprocessing.Pool`, and each
@@ -76,9 +102,11 @@ import sympy as sp
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+from decimal import Decimal
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import str_at_true_precision  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum, str_at_true_precision  # noqa: E402
+set_compute_dps(85)
+from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import M_E_MEV as _M_E_MEV_MP  # noqa: E402
 from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
 from hoefsmit_symbolic import dim_q  # noqa: E402
@@ -88,11 +116,9 @@ from hoefsmit_symbolic import dim_q  # noqa: E402
 # in mpmath float math throughout. Per-partition cost ≈ ms, not min.
 from rho_k_h3a_refinement import chi_numeric  # noqa: E402
 
-mp.mp.dps = 60
 M_E_MEV = _M_E_MEV_MP
 
 Q_SYM = sp.Symbol("q", positive=True)
-Q_MP = mp.mpf(Q_50_DIGIT_STR)
 
 
 # ── Worker cap (memory-bound, see the note at the call site) ─────
@@ -311,8 +337,11 @@ def compute_co_casimir_for_atom(
     # script's job is to numerically evaluate the Frobenius
     # co-Casimir refinement against that baseline.
     from codata_constants import M_P_MEV_VALIDATION, M_N_MEV_VALIDATION
-    m_p_codata = mp.mpf(str(M_P_MEV_VALIDATION))
-    m_n_codata = mp.mpf(str(M_N_MEV_VALIDATION))
+    m_p_str = fmt_datum(M_P_MEV_VALIDATION, 11)
+    m_n_str = fmt_datum(M_N_MEV_VALIDATION, 11)
+    m_p_codata = mp.mpf(m_p_str)
+    m_n_codata = mp.mpf(m_n_str)
+    constituent_sum_str = str(Z * Decimal(m_p_str) + N * Decimal(m_n_str))
     constituent_sum = Z * m_p_codata + N * m_n_codata
     rho_K_LO = constituent_sum / (M_E_MEV * abs_tr_M)
     print(f"  ρ_K^LO     = {mp.nstr(rho_K_LO, 18)}")
@@ -476,12 +505,12 @@ def compute_co_casimir_for_atom(
         per_lambda.append({
             "partition": list(lam),
             "self_dual": lam == conjugate(lam),
-            "dim_q_at_q0": str(d_q_q0),
-            "Delta_lambda_co_casimir": str(delta_B),
-            "y_lambda_at_q0": str(y_q0),
+            "dim_q_at_q0": fmt(d_q_q0),
+            "Delta_lambda_co_casimir": fmt(delta_B),
+            "y_lambda_at_q0": fmt(y_q0),
             "chi_lambda_at_q0": chi_str,
-            "y_chi_product_signed": str(y_chi),
-            "contribution_y_chi_Delta": str(contribution),
+            "y_chi_product_signed": fmt(y_chi),
+            "contribution_y_chi_Delta": fmt(contribution),
         })
 
         if (i + 1) % max(1, len(parts) // 10) == 0 or i == len(parts) - 1:
@@ -497,7 +526,7 @@ def compute_co_casimir_for_atom(
     M_codata = constituent_sum  # M = Z·m_p + N·m_n (no binding here;
                                  # binding emerges as residual)
     err_MeV = M_pred - M_codata
-    err_ppm = (err_MeV / M_codata * 1e6) if M_codata else None
+    err_ppm = (err_MeV / M_codata * mp.mpf(10) ** 6) if M_codata else None
 
     t1 = time.time()
     print(f"  Σ_λ contributions   = {mp.nstr(sum_contributions, 12)}")
@@ -510,15 +539,15 @@ def compute_co_casimir_for_atom(
 
     return {
         "label": label, "Z": Z, "N": N, "A": A, "n_strands": n,
-        "abs_tr_M_at_q0": str(abs_tr_M),
-        "rho_K_LO": str(rho_K_LO),
-        "constituent_sum_MeV": str(constituent_sum),
-        "delta_rho_pred_co_casimir": str(delta_rho_pred),
-        "rho_K_pred_co_casimir": str(rho_K_pred),
-        "M_pred_MeV": str(M_pred),
-        "M_codata_MeV": str(M_codata),
-        "err_MeV": str(err_MeV),
-        "err_ppm": str(err_ppm) if err_ppm is not None else None,
+        "abs_tr_M_at_q0": fmt(abs_tr_M),
+        "rho_K_LO": fmt(rho_K_LO),
+        "constituent_sum_MeV": constituent_sum_str,
+        "delta_rho_pred_co_casimir": fmt(delta_rho_pred),
+        "rho_K_pred_co_casimir": fmt(rho_K_pred),
+        "M_pred_MeV": fmt(M_pred),
+        "M_codata_MeV": constituent_sum_str,
+        "err_MeV": fmt(err_MeV),
+        "err_ppm": fmt(err_ppm) if err_ppm is not None else None,
         "n_partitions": len(parts),
         "per_lambda": per_lambda,
         "compute_wall_sec": f"{t1 - t0:.2f}",
@@ -661,8 +690,8 @@ def main(argv: list[str] | None = None) -> int:
                 "Substrate-derived ρ_K^pred via the Frobenius co-Casimir "
                 "Option B for every L1 atom — incremental save."
             )
-            .add_parameter("q_0", Q_50_DIGIT_STR)
-            .add_parameter("m_e_MeV", str(M_E_MEV))
+            .add_parameter("q_0", fmt(Q_MP))
+            .add_parameter("m_e_MeV", fmt_datum(M_E_MEV, 11))
             .add_parameter("n_ok", sum(1 for r in results_so_far if r["status"] == "ok"))
             .add_data("per_atom", results_so_far)
         )
@@ -674,7 +703,7 @@ def main(argv: list[str] | None = None) -> int:
         ]:
             if u.exists():
                 b.add_upstream(u)
-        return b.save()
+        return _save_silent_witness(b)
 
     results: list[dict] = []
     for Z, N, label in DEFAULT_ATOMS:
@@ -735,8 +764,8 @@ def main(argv: list[str] | None = None) -> int:
             "uses E_0 = Q_β(n) instead — different scale by ~m_e/E_0 "
             "≈ 0.65×."
         )
-        .add_parameter("q_0", Q_50_DIGIT_STR)
-        .add_parameter("m_e_MeV", str(M_E_MEV))
+        .add_parameter("q_0", fmt(Q_MP))
+        .add_parameter("m_e_MeV", fmt_datum(M_E_MEV, 11))
         .add_parameter("atoms_attempted", [r["label"] for r in results])
         .add_parameter("n_ok", sum(1 for r in results if r["status"] == "ok"))
         .add_data("per_atom", results)
@@ -749,7 +778,7 @@ def main(argv: list[str] | None = None) -> int:
     ]:
         if u.exists():
             builder.add_upstream(u)
-    out = builder.save()
+    out = _save_silent_witness(builder)
     print()
     print(f"  Witness: {out.name}")
 

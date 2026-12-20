@@ -12,17 +12,22 @@ constraint:
 
   • q → 1⁺  — the Frobenius Gram is "most positive" (well-posed limit). The program
     reduces to a min-cost LP; its vertex solution saturates a SINGLE block.
-  • q₀      — the Gram is indefinite (negative-norm blocks present at BOTH q→1 and q₀,
-    so the indefiniteness is structural, not a q₀ artifact); the program is unbounded
-    / rail-degenerate.
+  • q₀      — the anchor itself. The program is rail-degenerate here.
+
+PREMISE, restated to match this probe's own record (bean qou-9bei, owner card M
+2026-12-15). An earlier version said the Gram is indefinite, with negative-norm
+blocks at BOTH q→1 and q₀. The record finds none: once the mathematically-zero
+y_λ are separated from their arithmetic residue (see `saturate`), `neg_norm_blocks`
+is 0 for D, T and ³He in both regimes. The obstruction below does not rest on
+indefiniteness; it rests on the saturation sizes alone.
 
 RESULT (y_λ via Wenzl bridge, χ^λ via hoefsmit_numpy + atom_canonical_crossings):
 
-  q → 1⁺:  bounded support = 1 block for D, T, ³He  (ν_pred = 1, 1, 1)
-  q₀    :  bounded support = 0 (D, T) / 1 (³He)     (rail-degenerate)
+  q → 1⁺:  bounded support = 0 (D, T) / 1 (³He)     (ν_pred ≤ 1)
+  q₀    :  bounded support = 0 (D) / 1 (T, ³He)     (rail-degenerate)
 
-NEITHER regime reproduces the confirmed ν = 1, 2, 2. The min-cost LP always picks one
-block; the indefinite SDP has no encoding-independent saturation. Combined with the
+NEITHER regime reproduces the confirmed ν = 1, 2, 2. The min-cost LP saturates at most
+one block in either regime, so no regime has an encoding-independent saturation of size 2. Combined with the
 prior refutations (per-block PSD → 1,2,1; SDP active-set → 7; bar-fold → 1,1,0;
 self-conjugate count → mechanism refuted), there is **no** principled Markov-trace SDP
 saturation yielding ν_SDP. The values 1, 2, 2 are recovered only by hand-assignment.
@@ -164,7 +169,7 @@ def main() -> int:
     print("=" * 84)
     nu_conf = {"D": 1, "T": 2, "3He": 2}
     out = {}
-    for label, q in [("q→1⁺ (well-posed)", 1.0005), ("q₀ (indefinite)", Q0)]:
+    for label, q in [("q→1⁺ (well-posed)", 1.0005), ("q₀", Q0)]:
         print(f"\n  {label}   q={q}")
         out[label] = {}
         for nm, Z, N in [("D", 1, 1), ("T", 1, 2), ("3He", 2, 1)]:
@@ -182,8 +187,8 @@ def main() -> int:
 
     q1 = {k: v["bounded_support_size"] for k, v in out["q→1⁺ (well-posed)"].items()}
     print("\n" + "=" * 84)
-    print(f"  VERDICT: OBSTRUCTED — saturation sizes  q→1: {q1}  (all =1, single min-cost")
-    print("  block); q₀: rail-degenerate. NEITHER regime gives ν=1,2,2. No principled")
+    print(f"  VERDICT: OBSTRUCTED — saturation sizes  q→1: {q1}  (at most one")
+    print("  min-cost block); q₀: rail-degenerate. NEITHER regime gives ν=1,2,2. No principled")
     print("  Markov-trace SDP saturation yields ν_SDP; the values are hand-assigned.")
     print("  ⇒ ρ_F=2 (⁴He) is an underived input, not a derived structural quantity.")
     print("=" * 84)
@@ -194,7 +199,7 @@ def main() -> int:
         "description": (
             "Capstone of the ν_SDP line: the operator-selection SDP saturation does not "
             "reproduce ν=1,2,2 in any principled regime — q→1 gives a single min-cost "
-            "block (ν=1 always); q₀ is indefinite/rail-degenerate. With per-block-PSD, "
+            "block at most (ν≤1); q₀ is rail-degenerate. No negative-norm blocks in either regime. With per-block-PSD, "
             "SDP-active-set, bar-fold, and self-conjugate all refuted, ν_SDP has no "
             "first-principles SDP-saturation derivation; 1,2,2 are hand-assigned. No fit."
         ),
@@ -213,7 +218,7 @@ def main() -> int:
     }
     o = HERE.parent / "he-nu-sdp-saturation-obstruction.witness.json"
     from qou_substrate.witness import WitnessBuilder as _WB
-    q0_reg = {k: v["bounded_support_size"] for k, v in out["q₀ (indefinite)"].items()}
+    q0_reg = {k: v["bounded_support_size"] for k, v in out["q₀"].items()}
     _q1_max_support = max(q1.values())
     _neither_matches = 1 if (q1 != nu_conf and q0_reg != nu_conf) else 0
     saved_path = (

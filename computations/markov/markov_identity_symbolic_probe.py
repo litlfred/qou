@@ -61,10 +61,15 @@ import time
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 for _p in ("computations", "computations/markov", "computations/hecke",
-           "computations/substrate"):
+           "computations/substrate", "tools/qou-substrate/python"):
     sys.path.insert(0, str(REPO / _p))
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 import sympy as sp  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 #: Two atoms, deliberately, and the cheap one runs FIRST.
 #:
@@ -78,7 +83,7 @@ import sympy as sp  # noqa: E402
 #: with a p-n interface, hence the smallest word whose χ the pinned-δ defect
 #: touched, and the smallest test the normalisation result does not already
 #: cover (that one evaluates at the identity braid).
-ATOMS = [("proton", 1, 0), ("deuteron", 1, 1)]
+ATOMS = [(_lab, *_nuclide(_lab).zn) for _lab in ("proton", "deuteron")]
 
 
 def _partitions(n):
@@ -302,7 +307,7 @@ def main() -> int:
     WitnessBuilder.stamp_staleness_metadata(
         witness, script_path=__file__, engine="sympy")
     out = REPO / "computations" / "markov-identity-symbolic.witness.json"
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\n{len(ok)}/{len(results)} atoms: identity holds identically in q"
           f"   -> {out.relative_to(REPO)}")
     return 0 if witness["allPassed"] else 1

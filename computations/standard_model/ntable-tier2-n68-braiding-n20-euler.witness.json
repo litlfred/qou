@@ -1,0 +1,122 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-17T04:06:36.049992+00:00",
+  "commitSha": "09d973f80dadb801f5a58e1a6fef9bee19b4fca5",
+  "assertions": [
+    {
+      "name": "dj_braiding_hecke_volume_and_yang_baxter_exact",
+      "computed": "5.851062263217283202123964818899175535430567716168570896007031751388806343925618186968e-98",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-88",
+      "source": "QOU.StandardModel.dj_braiding_hecke_volume_and_yang_baxter"
+    },
+    {
+      "name": "dj_braiding_16_entry_naturality_and_schur_simplicity_exact",
+      "computed": "4.681676354692198327155849413858676569915023338794183316337155453860383276673999649487e-97",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-88",
+      "source": "QOU.StandardModel.n68_schur_simplicity_from_chiral_braiding_naturality"
+    },
+    {
+      "name": "classical_q1_flip_all_end2_and_five_axiom_independence_exact",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-88",
+      "source": "QOU.StandardModel.n68_classical_five_axiom_independence_witness"
+    },
+    {
+      "name": "n20_jackson_euler_divided_power_qderiv_and_positivity_exact",
+      "computed": "1.789744247088694521673479116664402678608953913087975645264615627998432171257875520532e-94",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-88",
+      "source": "QOU.StandardModel.n20_euler_divided_power_qderiv_and_positivity"
+    },
+    {
+      "name": "n20_slot_euler_qdiff_and_beyond_disc_x1_agreement_exact",
+      "computed": "4.120450148395036112760381824457125626145056096836181782840324765289583328044025068612e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-88",
+      "source": "QOU.StandardModel.n20_slot_euler_divided_power_positivity"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 330,
+  "computation": "ntable-tier2-n68-braiding-n20-euler",
+  "scriptFile": "ntable_tier2_n68_braiding_n20_euler_probe.py",
+  "scriptHash": "48962cf0af9a",
+  "scriptCommitSha": "09d973f80dadb801f5a58e1a6fef9bee19b4fca5",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_tier2_n68_braiding_n20_euler_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_tier2_n68_braiding_n20_euler_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification witness for N-Table Tier 2B: Root N68 q != 1 Drinfeld-Jimbo rank-2 braiding naturality Schur simplicity (End(V_0) = R * id) + classical q = 1 five-axiom independence witness, and N20 Euler divided-power positivity, monotonicity, q-derivative step, and beyond-disc x = 1 mass-tower slot series agreement (qou-sdp4).",
+  "auditOnly": "docs/audits/2026-12-17-ntable-tier2-n68-braiding-n20-euler.md",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "substrate_benchmark_q0": {
+      "q0_anchor": "proton",
+      "patch_note": "q(x) > 1 varies locally across cosmic patches; q_0 enters solely as our local ambient patch benchmark.",
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "p0_inv_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "h0_chiral_step_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667"
+    },
+    "part1_n68_braiding_naturality_simplicity": {
+      "selected": "none",
+      "hecke_inv_vol_yb_max_residual_85dps": "5.851062263217283202123964818899175535430567716168570896007031751388806343925618186968e-98",
+      "naturality_16_entry_formula_residual_85dps": "4.681676354692198327155849413858676569915023338794183316337155453860383276673999649487e-97",
+      "scalar_endomorphism_residual_85dps": "0.0",
+      "min_nonscalar_basis_defect_across_patches_85dps": "0.1081081081081081081081081081081081081081081081081081081081081081081081081081081081081",
+      "braided_endomorphism_kernel_dim_for_q_gt_1": 1
+    },
+    "part2_n68_classical_q1_independence": {
+      "selected": "none",
+      "classical_q1_braided_endomorphism_kernel_dim": 4,
+      "c1_all_end2_naturality_max_residual_85dps": "0.0",
+      "c3_gauge_order3_and_volume_invariance_residual_85dps": "0.0"
+    },
+    "part3_n20_euler_divided_powers_qou_sdp4": {
+      "selected": "none",
+      "jackson_euler_E10_at_x1_85dps": "2.651375631060087280952300809343636009569929777837864332497357743153772033680135462006",
+      "jackson_cleared_qderiv_max_residual_85dps": "1.789744247088694521673479116664402678608953913087975645264615627998432171257875520532e-94",
+      "slot_euler_Xi48_at_x1_85dps": "51.25989773763044779487880994663098361361950709308786984319715603311822748590714762273",
+      "slot_f_divided_power_at_x1_85dps": "0.8230513145803342988987928131949641199745203617167966915185453211332146584359534240557",
+      "slot_f_log_product_at_x1_85dps": "0.8230513145803342988987928131949641199745203617167966915185453211332146584359534240557",
+      "slot_f_at_x1_agreement_residual_85dps": "2.809005812815318996293509648315205941949014003276509989802293272316229966004399789692e-96",
+      "slot_cleared_qdiff_max_residual_85dps": "4.120450148395036112760381824457125626145056096836181782840324765289583328044025068612e-96"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

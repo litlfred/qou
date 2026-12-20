@@ -12,7 +12,7 @@
   ],
   "label": "conj:physics-sm-completeness-against-qou",
   "kind": "conjecture",
-  "title": "Formal Question: Is the Physics Standard Model Complete With Respect to QOU's Exhausted Operator Algebra?",
+  "title": "Completeness of the Standard Model against the exhausted operator algebra",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm",
     "papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",

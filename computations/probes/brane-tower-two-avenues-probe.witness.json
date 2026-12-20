@@ -1,124 +1,128 @@
 {
-  "computedAt": "2026-05-03T21:14:51.581626+00:00",
   "computation": "brane-tower-two-avenues-probe",
   "description": "Concrete numerical exploration of two avenues for restoring Markov-invariance to T2/T3.  Avenue 2 (Frobenius-antipode T2_sym = (T2(beta) + T2(S(beta)))/2) and Avenue 1 (Kahler derivative of global tr_M(beta)).",
-  "auditOnly": "docs/audits/2026-05-03-T2T3-derivation-chain-analysis.md",
+  "computedAt": "2026-12-15T15:51:30.328881+00:00",
   "avenue_2_T2_sym": [
     {
       "iso": "p",
       "Z": 1,
       "N": 0,
       "A": 1,
-      "T2_legacy": 1096978.3961756648,
-      "T2_S_image": 450.5488542057494,
-      "T2_S_symmetrized": 548714.4725149353
+      "T2_legacy": 16969232.982157458,
+      "T2_S_image": 68449614.80036141,
+      "T2_S_symmetrized": 42709423.89125943
     },
     {
       "iso": "n",
       "Z": 0,
       "N": 1,
       "A": 1,
-      "T2_legacy": 511298.2733512309,
-      "T2_S_image": 2049.9559421125205,
-      "T2_S_symmetrized": 256674.1146466717
+      "T2_legacy": 431062.3035431559,
+      "T2_S_image": 463.1039488540005,
+      "T2_S_symmetrized": 215762.70374600493
     },
     {
       "iso": "D",
       "Z": 1,
       "N": 1,
       "A": 2,
-      "T2_legacy": 1608289.7568490189,
-      "T2_S_image": 2502.166033359049,
-      "T2_S_symmetrized": 805395.9614411889
+      "T2_legacy": 17400324.785061896,
+      "T2_S_image": 68450081.32449666,
+      "T2_S_symmetrized": 42925203.054779276
     },
     {
       "iso": "T",
       "Z": 1,
       "N": 2,
       "A": 3,
-      "T2_legacy": 2119592.558095629,
-      "T2_S_image": 4553.698103618333,
-      "T2_S_symmetrized": 1062073.1280996236
+      "T2_legacy": 17831396.807415064,
+      "T2_S_image": 68450545.70176154,
+      "T2_S_symmetrized": 43140971.254588306
     },
     {
       "iso": "3He",
       "Z": 2,
       "N": 1,
       "A": 3,
-      "T2_legacy": 2705308.685944641,
-      "T2_S_image": 2957.242782944013,
-      "T2_S_symmetrized": 1354132.9643637927
+      "T2_legacy": 34369654.64477989,
+      "T2_S_image": 136899705.84366807,
+      "T2_S_symmetrized": 85634680.24422398
     },
     {
       "iso": "4He",
       "Z": 2,
       "N": 2,
       "A": 4,
-      "T2_legacy": 3216611.4871912515,
-      "T2_S_image": 5008.774853203297,
-      "T2_S_symmetrized": 1610810.1310222272
+      "T2_legacy": 34800726.66713306,
+      "T2_S_image": 136900170.22093296,
+      "T2_S_symmetrized": 85850448.44403301
     }
   ],
-  "avenue_2_isospin_T_minus_3He_legacy_MeV": -465.6443216399647,
-  "avenue_2_isospin_T_minus_3He_sym_MeV": -232.1875698300144,
+  "avenue_2_isospin_T_minus_3He_legacy_MeV": -13147.914980705038,
+  "avenue_2_isospin_T_minus_3He_sym_MeV": -33782.49864676037,
   "avenue_1_kahler_derivatives": [
     {
       "iso": "p",
       "Z": 1,
       "N": 0,
       "A": 1,
-      "tr_M_global_at_q0": 0.9603954911881503,
-      "d_dq_tr_M": 8.510140792629334,
-      "d2_dq2_tr_M": 45.94346622942609
+      "tr_M_global_at_q0": 1.0228959844379792,
+      "d_dq_tr_M": 9.54397098197526,
+      "d2_dq2_tr_M": 62.85522758095934
     },
     {
       "iso": "n",
       "Z": 0,
       "N": 1,
       "A": 1,
-      "tr_M_global_at_q0": 0.8332902504795161,
-      "d_dq_tr_M": 7.831426613915388,
-      "d2_dq2_tr_M": 38.47967275983138
+      "tr_M_global_at_q0": 0.8875445464799451,
+      "d_dq_tr_M": 8.626580059029468,
+      "d2_dq2_tr_M": 51.609490153616164
     },
     {
       "iso": "D",
       "Z": 1,
       "N": 1,
       "A": 2,
-      "tr_M_global_at_q0": 0.21139221893970656,
-      "d_dq_tr_M": 4.09348501575922,
-      "d2_dq2_tr_M": 63.37233938245551
+      "tr_M_global_at_q0": 0.3086715159936048,
+      "d_dq_tr_M": 6.788041442352576,
+      "d2_dq2_tr_M": 127.48558114400156
     },
     {
       "iso": "T",
       "Z": 1,
       "N": 2,
       "A": 3,
-      "tr_M_global_at_q0": 0.0281163458493008,
-      "d_dq_tr_M": 0.8601204350585808,
-      "d2_dq2_tr_M": 22.865800624897677
+      "tr_M_global_at_q0": 0.06450839752559787,
+      "d_dq_tr_M": 2.319569504239734,
+      "d2_dq2_tr_M": 75.3439919582005
     },
     {
       "iso": "3He",
       "Z": 2,
       "N": 1,
       "A": 3,
-      "tr_M_global_at_q0": 0.07484850403356987,
-      "d_dq_tr_M": 2.171900014080989,
-      "d2_dq2_tr_M": 54.98971425392305
+      "tr_M_global_at_q0": 0.1403544523755714,
+      "d_dq_tr_M": 4.711849857554484,
+      "d2_dq2_tr_M": 143.9670951859243
     },
     {
       "iso": "4He",
       "Z": 2,
       "N": 2,
       "A": 4,
-      "tr_M_global_at_q0": 0.009955269102458657,
-      "d_dq_tr_M": 0.40064329389641035,
-      "d2_dq2_tr_M": 14.583453673226252
+      "tr_M_global_at_q0": 0.029332284772653067,
+      "d_dq_tr_M": 1.3943853069356769,
+      "d2_dq2_tr_M": 61.71979906276552
     }
   ],
   "codata_T_minus_3He_MeV": 0.019,
-  "engine": "python",
   "scriptFile": "brane_tower_two_avenues_probe.py",
-  "commitSha": "610a6aa2bde5fabec35796ead6bbb0adb76f6533"
+  "scriptHash": "996d5403c724",
+  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
+  "commitSha": "3e70e67889d89cbbc3826aea6f7b5fa68817477e",
+  "engine": "python",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

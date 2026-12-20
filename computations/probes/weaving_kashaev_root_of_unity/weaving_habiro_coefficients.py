@@ -19,6 +19,13 @@ Run: python3 -u .../weaving_habiro_coefficients.py [Kmax]
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 import time
@@ -270,8 +277,10 @@ def main() -> int:
             print(f"{NAME[m]} N={N}: <K>_N via Habiro = {mp.nstr(tot.real, 20)}; negative terms at k = {negk}",
                   flush=True)
         out["knots"][NAME[m]] = rec
+    out["q0Anchor"] = "independent"
+    out["q0AnchorReason"] = "exact cyclotomic Habiro polynomial coefficients for weaving knots; no real substrate q_0"
     out["elapsed_s"] = round(time.time() - t0)
-    (HERE / "weaving-habiro.result.json").write_text(json.dumps(out, indent=1))
+    atomic_write_json(HERE / "weaving-habiro.result.json", out, indent=1, ensure_ascii=True)
     return 0
 
 

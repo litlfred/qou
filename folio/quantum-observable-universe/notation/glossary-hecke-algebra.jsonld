@@ -20,7 +20,7 @@
   "defines": [
     "hecke-algebra"
   ],
-  "leanRef": "qou:QOU.GoldmanIwahori.Hecke",
+  "leanRef": "qou:QOU.SchurWeyl.Hecke",
   "text": "glossary-hecke-algebra.md",
   "provenance": "authored"
 }

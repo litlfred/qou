@@ -8,8 +8,8 @@ msgstr ""
 
 #: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
-msgid "Surreal and Non-Archimedean Aether Lift and Continuum Boundary"
-msgstr "Levantamiento surreal y no arquimediano del éter y frontera del continuo"
+msgid "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations"
+msgstr "Extensiones no arquimedianas, series de potencias divididas y valuaciones surreales"
 
 #: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
@@ -43,23 +43,23 @@ msgstr "La parte estándar sustituye a los límites clásicos"
 
 #: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
+msgid "Saddle cut separation, torsion denominators, and divided-power Borel recurrences"
+msgstr "Separación de cortes de silla, denominadores de torsión y recurrencias de Borel en potencias divididas"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
 msgid "Conway normal form and asymptotic notation"
 msgstr "Forma normal de Conway y notación asintótica"
 
 #: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
-msgid "Named surreals for singular objects"
-msgstr "Surreales con nombre para objetos singulares"
+msgid "Named surreal endpoints and $(1 + \\varepsilon)$-relaxed equalities"
+msgstr "Extremos surreales con nombre e igualdades relajadas en $(1 + \\varepsilon)$"
 
 #: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
-msgid "Relaxing strict equalities to $1 + \\varepsilon$"
-msgstr "Relajación de las igualdades estrictas a $1 + \\varepsilon$"
-
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Speculative reformulations"
-msgstr "Reformulaciones especulativas"
+msgid "Conjectural reformulations"
+msgstr "Reformulaciones conjeturales"
 
 #: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
@@ -68,18 +68,8 @@ msgstr "Cálculo surreal de tasas y la desigualdad del encaje"
 
 #: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
-msgid "Categorical Hom invariants and affine $[2]_q$-division dynamics"
-msgstr "Invariantes Hom categóricos y dinámica afín de división por $[2]_q$"
-
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Categorical Hom groups and localisation kernel"
-msgstr "Grupos Hom categóricos y núcleo de localización"
-
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$"
-msgstr "Dinámica afín de división por $[2]_q$ en $\\mathbb{Z}[q^{\\pm 1}]$"
+msgid "Categorical Hom invariants and affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$"
+msgstr "Invariantes Hom categóricos y dinámica afín de división por $[2]_q$ en $\\mathbb{Z}[q^{\\pm 1}]$"
 
 #: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
@@ -95,3 +85,41 @@ msgstr "Especialización arquimediana: cumpleaños diofántico y compañeros en 
 msgctxt "title"
 msgid "Archimedean specialisation: reflection positivity, Wenzl unitarity, and outlook"
 msgstr "Especialización arquimediana: positividad de reflexión, unitariedad de Wenzl y perspectivas"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Задачи: birthdays of the aether parameters at $q = 1 + \\varepsilon$"
+msgstr "Задачи: fechas de nacimiento de los parámetros del éter en $q = 1 + \\varepsilon$"
+
+#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+msgctxt "title"
+msgid "Notes et remarques: birthday grading and the surreal blow-up"
+msgstr "Notes et remarques: graduación por fecha de nacimiento y la explosión surreal"
+
+#~ msgctxt "title"
+#~ msgid "Surreal and Non-Archimedean Aether Lift and Continuum Boundary"
+#~ msgstr "Levantamiento surreal y no arquimediano del éter y frontera del continuo"
+
+#~ msgctxt "title"
+#~ msgid "Named surreals for singular objects"
+#~ msgstr "Surreales con nombre para objetos singulares"
+
+#~ msgctxt "title"
+#~ msgid "Relaxing strict equalities to $1 + \\varepsilon$"
+#~ msgstr "Relajación de las igualdades estrictas a $1 + \\varepsilon$"
+
+#~ msgctxt "title"
+#~ msgid "Speculative reformulations"
+#~ msgstr "Reformulaciones especulativas"
+
+#~ msgctxt "title"
+#~ msgid "Categorical Hom invariants and affine $[2]_q$-division dynamics"
+#~ msgstr "Invariantes Hom categóricos y dinámica afín de división por $[2]_q$"
+
+#~ msgctxt "title"
+#~ msgid "Categorical Hom groups and localisation kernel"
+#~ msgstr "Grupos Hom categóricos y núcleo de localización"
+
+#~ msgctxt "title"
+#~ msgid "Affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$"
+#~ msgstr "Dinámica afín de división por $[2]_q$ en $\\mathbb{Z}[q^{\\pm 1}]$"

@@ -12,7 +12,7 @@
   ],
   "label": "prop:q-gaussian-obstruction-at-q0",
   "kind": "proposition",
-  "title": "Bożejko–Speicher $q$-Gaussian obstruction at the aether $q_0 > 1$",
+  "title": "Bożejko–Speicher $q$-Gaussian obstruction for $q > 1$",
   "cites": [
     "references/bozejko-speicher1991",
     "references/simon1998"
@@ -26,7 +26,7 @@
     "substrate-q0",
     "obstruction"
   ],
-  "leanRef": "qou:QOU.MassTheory.qGaussianObstructionAtQ0",
+  "leanRef": "qou:QOU.EightfoldWay.q_gaussian_obstruction_and_touchard_hankel_positivity",
   "text": "q-gaussian-obstruction-at-q0.md",
   "leanSource": "q-gaussian-obstruction-at-q0.lean",
   "provenance": "authored"

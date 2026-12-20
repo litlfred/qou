@@ -489,7 +489,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "error_reduction_factor_m_n": fmt(mp.mpf("18.35") / abs(mn_rel_ppm), 12),
                 "epistemic_verdict": (
                     "Conditional on BorromeanDiquarkQuadrupoleSplitClass "
-                    "(conj:borromean-diquark-quadrupole-split): nucleonSplitScale_of_borromeanDiquarkQuadrupole "
+                    "(ident:borromean-diquark-quadrupole-split): nucleonSplitScale_of_borromeanDiquarkQuadrupole "
                     "instantiates QOU.Nuclear.SplitScale.NucleonSplitScale at Lambda = m_p with "
                     "eps = q_0^(-1/2) R_Bor^(4)(q_0), cutting the C1-C3 residuals >2.1x across "
                     "Delta m_np (-1.33% -> +0.62%), m_n (-18.35 ppm -> +8.58 ppm), and Q_beta (-2.20% -> +1.03%) "

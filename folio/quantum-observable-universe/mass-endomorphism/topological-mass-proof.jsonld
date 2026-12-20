@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-topological-mass-upper-bound",
     "papers/quantum-observable-universe/blocks/conj-topological-mass-dilogarithm"
   ],
+  "proofSketch": true,
   "text": "topological-mass-proof.md",
   "provenance": "authored"
 }

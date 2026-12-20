@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/ex-fl-s4-tetraplectic",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:fl-s4-tetraplectic",
+  "kind": "example",
+  "title": "Example ($\\mathbb{HP}^1$ is tetraplectic)",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/def-fl-tetraplectic"
+  ],
+  "cites": [
+    "references/fothleitner2003",
+    "references/foth2002"
+  ],
+  "text": "fl-example-s4-tetraplectic.md",
+  "provenance": "authored"
+}

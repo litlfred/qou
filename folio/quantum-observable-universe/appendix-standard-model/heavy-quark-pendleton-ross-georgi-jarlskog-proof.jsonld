@@ -22,6 +22,7 @@
     "papers/quantum-observable-universe/blocks/prop-quark-top-row-from-weight-symmetry"
   ],
   "leanRef": "qou:QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch.heavy_quark_georgi_jarlskog_clebsch_package",
+  "leanVerified": true,
   "text": "heavy-quark-pendleton-ross-georgi-jarlskog-proof.md",
   "provenance": "authored"
 }

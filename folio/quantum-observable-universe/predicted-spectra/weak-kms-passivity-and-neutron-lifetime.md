@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring, let $q \in R^\times$ be a unit with balanced two-strand trace $[2]_q = q + q^{-1}$, balanced three-strand trace $[3]_q = q^2 + 1 + q^{-2}$, and unimodular skein step $h_A = q - q^{-1}$ ([substrate parameter](#def:aether-parameter)), and let $F$ be a field of characteristic zero.
+Let $R$ be a commutative ring, let $q \in R^\times$ be a unit with balanced two-strand trace $[2]_q = q + q^{-1}$, balanced three-strand trace $[3]_q = q^2 + 1 + q^{-2}$, and unimodular skein step $h_A = q - q^{-1}$ ([aether parameter](#def:aether-parameter)), and let $F$ be a field of characteristic zero.
 
 1. **Division-free reflection-depleted axial identity.**
    In every commutative ring $R$, the Laurent identity

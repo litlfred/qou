@@ -1,4 +1,4 @@
-**Proof.** The contraction action sees a pairing only through its value on the co-pairing, $T \mapsto T \circ \eta \in \mathrm{End}(\mathbf{1})$. A pure-gauge fluctuation is built so that this value is zero, and a quadratic form cannot see a direction on which its underlying linear map vanishes.
+The contraction action sees a pairing only through its value on the co-pairing, $T \mapsto T \circ \eta \in \mathrm{End}(\mathbf{1})$. A pure-gauge fluctuation is built so that this value is zero, and a quadratic form cannot see a direction on which its underlying linear map vanishes.
 
 *The gauge direction is killed by $\eta$.* The right mate $f^\vee$ is defined from $f$ by bending the $A^\vee$ strand around with $\eta$ and the evaluation, and the zigzag identities of the exact pairing then give the sliding identity $(f \otimes \mathrm{id}_A) \circ \eta = (\mathrm{id}_{A^\vee} \otimes f^\vee) \circ \eta$: a morphism on the $A^\vee$ leg of the cup can be moved to the $A$ leg as its mate. Hence
 

@@ -224,16 +224,6 @@ lemma reduced_sign (a b c d : ℤ) (hdet : a * d - b * c = 1) (ht : 2 < a + d)
 theorem exists_conj_posProd (M : SpecialLinearGroup (Fin 2) ℤ)
     (hM : 2 < (M : Matrix (Fin 2) (Fin 2) ℤ).trace) :
     ∃ u : List Bool, IsConj M (posProd u) := by
-  classical
-  have htr : 2 < M 0 0 + M 1 1 := by rwa [Matrix.trace_fin_two] at hM
-  have htrc : ∀ N, IsConj M N → N 0 0 + N 1 1 = M 0 0 + M 1 1 := by
-    intro N hN
-    obtain ⟨g, rfl⟩ := isConj_iff.mp hN
-    exact trace_conj g M
-  have hex : ∃ k : ℕ, ∃ N, IsConj M N ∧ (N 1 0).natAbs = k := ⟨_, M, IsConj.refl M, rfl⟩
-  obtain ⟨N0, hN0, hk0⟩ := Nat.find_spec hex
-  have hmin : ∀ N, IsConj M N → Nat.find hex ≤ (N 1 0).natAbs :=
-    fun N hN => Nat.find_min' hex ⟨N, hN, rfl⟩
   -- the lower-left entry of a hyperbolic matrix is non-zero
   have hc_ne : ∀ N : SpecialLinearGroup (Fin 2) ℤ, 2 < N 0 0 + N 1 1 → N 1 0 ≠ 0 := by
     intro N hN hc
@@ -244,33 +234,46 @@ theorem exists_conj_posProd (M : SpecialLinearGroup (Fin 2) ℤ)
     · rw [ha] at h
       have hd : N 1 1 = -1 := by linarith
       rw [ha, hd] at hN; norm_num at hN
-  have hc0 : N0 1 0 ≠ 0 := hc_ne N0 (by rw [htrc N0 hN0]; exact htr)
-  obtain ⟨k, hk⟩ := exists_shift (N0 1 0) hc0 (N0 0 0 - N0 1 1)
-  obtain ⟨e00, e01, e10, e11⟩ := T_conj_apply k N0
-  set N1 := T k * N0 * (T k)⁻¹ with hN1def
-  have hN1 : IsConj M N1 := hN0.trans (isConj_iff.mpr ⟨T k, rfl⟩)
-  obtain ⟨s00, s01, s10, s11⟩ := S_conj_apply N1
-  have hN2 : IsConj M (S * N1 * S⁻¹) := hN1.trans (isConj_iff.mpr ⟨S, rfl⟩)
-  have hcb : |N1 1 0| ≤ |N1 0 1| := by
-    have h := hmin _ hN2
-    rw [s10, Int.natAbs_neg, ← hk0, ← e10] at h
-    zify at h
-    simpa using h
-  have had : |N1 0 0 - N1 1 1| ≤ |N1 1 0| := by
-    rw [e00, e11, e10]
-    convert hk using 2
-    ring
-  have htr1 : 2 < N1 0 0 + N1 1 1 := by rw [htrc N1 hN1]; exact htr
-  rcases reduced_sign _ _ _ _ (det_entries N1) htr1 (hc_ne N1 htr1) had hcb with
-    ⟨ha, hb, hc, hd⟩ | ⟨ha, hb, hc, hd⟩
-  · obtain ⟨u, hu⟩ := exists_posProd_of_nonneg N1 (by
-      intro i j
-      fin_cases i <;> fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue] <;> omega)
-    exact ⟨u, hu ▸ hN1⟩
-  · obtain ⟨u, hu⟩ := exists_posProd_of_nonneg (S * N1 * S⁻¹) (by
-      intro i j
-      fin_cases i <;> fin_cases j <;>
-        simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, s00, s01, s10, s11] <;> omega)
-    exact ⟨u, hu ▸ hN2⟩
+  suffices hdesc : ∀ m : ℕ, ∀ N : SpecialLinearGroup (Fin 2) ℤ,
+      (N 1 0).natAbs = m → 2 < N 0 0 + N 1 1 → ∃ u : List Bool, IsConj N (posProd u) by
+    exact hdesc (M 1 0).natAbs M rfl (by rwa [Matrix.trace_fin_two] at hM)
+  intro m
+  induction m using Nat.strong_induction_on with
+  | h m ih =>
+    intro N0 hm htr0
+    have hc0 : N0 1 0 ≠ 0 := hc_ne N0 htr0
+    obtain ⟨k, hk⟩ := exists_shift (N0 1 0) hc0 (N0 0 0 - N0 1 1)
+    obtain ⟨e00, e01, e10, e11⟩ := T_conj_apply k N0
+    set N1 := T k * N0 * (T k)⁻¹ with hN1def
+    have hN1 : IsConj N0 N1 := isConj_iff.mpr ⟨T k, rfl⟩
+    obtain ⟨s00, s01, s10, s11⟩ := S_conj_apply N1
+    have hN2 : IsConj N0 (S * N1 * S⁻¹) := hN1.trans (isConj_iff.mpr ⟨S, rfl⟩)
+    have htr1 : 2 < N1 0 0 + N1 1 1 := by rw [hN1def, trace_conj (T k) N0]; exact htr0
+    rcases lt_or_ge ((N1 0 1).natAbs) ((N1 1 0).natAbs) with hlt | hge
+    · have hm2 : ((S * N1 * S⁻¹) 1 0).natAbs < m := by
+        rw [s10, Int.natAbs_neg]; rw [e10, hm] at hlt; exact hlt
+      have htr2 : 2 < (S * N1 * S⁻¹) 0 0 + (S * N1 * S⁻¹) 1 1 := by
+        rw [trace_conj S N1]; exact htr1
+      obtain ⟨u, hu⟩ := ih _ hm2 (S * N1 * S⁻¹) rfl htr2
+      exact ⟨u, hN2.trans hu⟩
+    · have hcb : |N1 1 0| ≤ |N1 0 1| := by
+        have h := hge
+        zify at h
+        simpa using h
+      have had : |N1 0 0 - N1 1 1| ≤ |N1 1 0| := by
+        rw [e00, e11, e10]
+        convert hk using 2
+        ring
+      rcases reduced_sign _ _ _ _ (det_entries N1) htr1 (hc_ne N1 htr1) had hcb with
+        ⟨ha, hb, hc, hd⟩ | ⟨ha, hb, hc, hd⟩
+      · obtain ⟨u, hu⟩ := exists_posProd_of_nonneg N1 (by
+          intro i j
+          fin_cases i <;> fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue] <;> omega)
+        exact ⟨u, hu ▸ hN1⟩
+      · obtain ⟨u, hu⟩ := exists_posProd_of_nonneg (S * N1 * S⁻¹) (by
+          intro i j
+          fin_cases i <;> fin_cases j <;>
+            simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, s00, s01, s10, s11] <;> omega)
+        exact ⟨u, hu ▸ hN2⟩
 
 end SL2Z

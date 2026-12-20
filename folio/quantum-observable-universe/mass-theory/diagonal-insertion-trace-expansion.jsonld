@@ -27,7 +27,7 @@
     "diagonal-insertion",
     "jet-truncation",
     "hecke-algebra",
-    "convention-d"
+    "two-row-markov-trace"
   ],
   "leanRef": "qou:QOU.MassTheory.trace_insertion_truncation_mod_eps_pow",
   "text": "diagonal-insertion-trace-expansion.md",

@@ -18,13 +18,13 @@ msgstr "Univers quantiques"
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr "Introduction"
+msgid "Introduction and rigid monoidal categories"
+msgstr "Introduction et catégories monoïdales rigides"
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
-msgid "Preliminary: rigid monoidal categories"
-msgstr "Préliminaire : catégories monoïdales rigides"
+msgid "Closed diagrams, traces and observers"
+msgstr "Diagrammes fermés, traces et observateurs"
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
@@ -45,3 +45,25 @@ msgstr "Conséquences des axiomes des QU"
 msgctxt "title"
 msgid "Structures on a Quantum Universe"
 msgstr "Structures sur un univers quantique"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Задачи: the structures of a quantum universe on $\\mathrm{SU}(2)$"
+msgstr "Задачи : les structures d'univers quantique sur $\\mathrm{SU}(2)$"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Notes et remarques: the axioms and Tannaka--Krein duality"
+msgstr "Notes et remarques : les axiomes et la dualité de Tannaka–Krein"
+
+#~ msgctxt "title"
+#~ msgid "The aether parameter"
+#~ msgstr "Le paramètre d'éther"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "Introduction"
+
+#~ msgctxt "title"
+#~ msgid "Preliminary: rigid monoidal categories"
+#~ msgstr "Préliminaire : catégories monoïdales rigides"

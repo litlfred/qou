@@ -18,7 +18,7 @@ mass scale. (NOT the Faddeev *non-compact* Φ_b modular double; the legacy
 "Faddeev" naming there is corrected — see the terminology ruling in
 `docs/audits/2026-07-06-qbeta-faddeev-phi-b-modular-double-accuracy.md`.)
 
-Per `conj:mass-endomorphism-tower` ([mass-endomorphism-tower.md]),
+Per `ident:mass-endomorphism-tower` ([mass-endomorphism-tower.md]),
 the canonical mass-formula brane-tower contribution uses the
 **symmetric q-dilogarithm**
 
@@ -689,7 +689,7 @@ def compute_t2_t3_from_vols(
     """Compute T2 = Σ_i Li_2^q(|V̂_i|) and T3 = z²·Σ_{i<j} Li_2^q(|V̂_i·V̂_j|).
 
     Canonical Li_2^q brane-tower contributions per
-    ``conj:mass-endomorphism-tower``, applied locally to a list of
+    ``ident:mass-endomorphism-tower``, applied locally to a list of
     per-generator Wedderburn full-volume scalars.
 
     Acceleration (`qou-ca2a`): groups identical Wedderburn volume entries by exact

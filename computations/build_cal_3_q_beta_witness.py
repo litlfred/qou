@@ -254,6 +254,14 @@ def main() -> int:
         "m_n_pred = m_p_pred + Q_β + m_e",
     ])
 
+    w.add_assertion(
+        "codata_2022_direct_vs_difference_route_agreement",
+        computed=route_gap,
+        expected=mp.mpf(0),
+        tolerance=mp.mpf("1e-40"),
+        source="CODATA-2022 (M_N_MINUS_P_MEV - M_E_MEV) agrees with (M_N_MEV_CODATA_DIRECT - M_P_MEV - M_E_MEV) at 80 dps",
+    )
+
     out = w.save(extra={
         "q0Anchor": "independent",
         "q0AnchorReason": (

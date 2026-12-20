@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:three-parameters-wedderburn",
-  lean: { ref: "qou:HeckeTemperleyLieb.three_parameters_wedderburn", validation: "not_checked" },
+  lean: { ref: "qou:QOU.SchurWeyl.HeckeWedderburn3Ring.three_parameters_wedderburn_ring", validation: "leanok" },
   title: "Wedderburn-Artin decomposition of $H_3(q)$",
   uses: ["rem:calibration-inputs"],
   cites: ["geckpfeiffer2000"],
@@ -13,6 +13,11 @@ export default proposition({
   },
   proofs: ["prf:three-parameters-wedderburn"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-15",
+      body: "The cited decomposition is now formalised ring-first (bean qou-t2t6): over any commutative ring $K$ with $q\\,q^{-1} = 1$ and $(q^2+1)(q^4+q^2+1)$ a unit, the product of the representations $(3)$, $(2,1)$, $(1,1,1)$ is an algebra isomorphism $H_3(q) \\cong K \\times M_2(K) \\times K$, sending $\\sigma_i$ to $(q, S_i, -q^{-1})$ with $S_i$ of eigenvalues $q, -q^{-1}$ (`HeckeTemperleyLieb/HeckeWedderburn3Ring.lean`, axioms propext, Classical.choice, Quot.sound only). The block stays cited.",
+    },
     {
       kind: "status",
       date: "2026-12-09",

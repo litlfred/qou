@@ -73,6 +73,13 @@ Audit: docs/audits/2026-07-13-atom-knot-rule-a5plus-constraints.md
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
 import json
 import sys
@@ -99,8 +106,9 @@ M_E = mp.mpf(str(M_E_MEV))                       # CAL-1 (CODATA 2022)
 # (SnapPy-derived, committed; both are *deprecated volume-search* IDs per
 # docs/audits/2026-07-04-he4-vol4-gated-on-r5full.md — carried as the
 # corpus' working values, trace-unconfirmed).
-VOL_8_11 = mp.mpf("8.286316817806593")           # pnn carrier (³H)
-VOL_L6A4 = mp.mpf("7.327724753417752")           # ppn carrier (³He, Borromean)
+from knot_volumes import VOL_8_11_MPF, VOL_BORROMEAN_MPF  # noqa: E402  (bean qou-q5pf)
+VOL_8_11 = +VOL_8_11_MPF           # pnn carrier (³H)
+VOL_L6A4 = +VOL_BORROMEAN_MPF           # ppn carrier (³He, Borromean)
 # 2-body sub-links: Hopf, Seifert-fibred, Vol = 0 (KMM convention).
 
 PRE_REGISTERED_VOL4 = mp.mpf("8.048")            # 2026-07-04 back-out (guarded)
@@ -332,7 +340,7 @@ def main() -> int:
     WitnessBuilder.stamp_staleness_metadata(wit, script_path=__file__, engine="mpmath")
     wit["scriptFile"] = Path(__file__).name
     out = _HERE / "alpha-cluster-volume-additivity.witness.json"
-    json.dump(wit, open(out, "w"), indent=1)
+    atomic_write_json(out, wit, indent=1, ensure_ascii=True)
     print(f"\nwitness -> {out.name}   allPassed: {wit['allPassed']}")
     return 0 if wit["allPassed"] else 1
 

@@ -120,7 +120,6 @@ to the `{t}`-coefficient iff `{π • t} = {t}` iff `π ∈ R_t`, which together
 `π ∈ C_t` forces `π = 1`, whose sign is `+1`. -/
 theorem standardPolytabloid_diag_coeff (T : StandardYoungTableau μ) :
     (standardPolytabloid (k := k) T) (leadTab T) = 1 := by
-  classical
   set t : Specht.Tableau μ := sytToTableau T with ht
   -- Unfold to the polytabloid and the leading tabloid.
   show (Specht.polytabloid (k := k) t) (Specht.Tabloid.mk t) = 1

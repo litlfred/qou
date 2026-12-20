@@ -8,6 +8,7 @@ export default proposition({
   cites: ["kohno1987", "kirillov-reshetikhin1989"],
   tags: ["yang-baxter", "spectral-parameter", "baxterisation", "hecke-algebra", "transfer-matrix", "r-matrix"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"These consequences are standard and are not formalised here.\"" },
     {
       kind: "status",
       date: "2026-11-28",

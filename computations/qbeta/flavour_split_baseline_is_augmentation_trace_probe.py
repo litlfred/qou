@@ -3,7 +3,7 @@
 
 WHAT THIS ESTABLISHES
 ---------------------
-`conj:flavor-split-habiro-derivation` carries the nucleon flavour split in two
+`ident:flavor-split-habiro-derivation` carries the nucleon flavour split in two
 sections that do not connect.
 
   * Its NARRATIVE half computes the crossing reversal at k = 3,

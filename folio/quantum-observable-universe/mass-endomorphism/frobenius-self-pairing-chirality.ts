@@ -7,7 +7,7 @@ export default definition({
     "Frobenius self-pairing chirality factor $a_K(\\beta) = \\tau(\\beta\\beta^{\\ast})/\\tau(1)$",
   lean: {
     ref: "qou:QOU.BraidKnot.ChiralityWritheRibbon.chiralityFactor",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [],
   cites: ["jones1987"],

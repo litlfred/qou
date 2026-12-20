@@ -43,7 +43,7 @@ live in the `RatioForm` section over a field. Each is a one-line
 consequence of the division-free identity above via `div_eq_div_iff`;
 the division-free forms carry no non-vanishing hypotheses at all.
 
-Ref: [leitner2026] conj:lepton-tower-h-n-plus-1-branching
+Ref: [leitner2026] ident:lepton-tower-h-n-plus-1-branching
 Ref: [leitner2026] prop:three-halves-structural-factor
 -/
 
