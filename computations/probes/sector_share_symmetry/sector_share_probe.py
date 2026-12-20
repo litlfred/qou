@@ -12,7 +12,8 @@ from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default, q0_stamped  # noqa: E402
 set_compute_dps(80)
 
-M_E = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E
 ALPHA = M_E * 8 * mp.catalan
 rows = json.load(open(os.path.join(ROOT, "computations/probes/g2_twist_isospin_slope/per_row.json")))
 f = lambda x: mp.mpf(str(x))

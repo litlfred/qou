@@ -1,5 +1,5 @@
 import QOU.Observations.LayeredTriangulation
-import QOU.Transcendental.BraidKnotOctonion.RivinAffineSliceStrictConcavity
+import QOU.Transcendental.BraidKnotOctonion.RivinAffineSliceStrictConcavity.CassonRivinVolumeM004RegAngles
 
 /-!
 # The regular angle structure maximises volume on the layered `RL` slice (C3 → angle slices)
