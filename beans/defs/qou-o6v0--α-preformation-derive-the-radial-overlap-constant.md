@@ -1,5 +1,6 @@
 ---
 # qou-o6v0
+$schema: bean/1.0.0
 title: 'α preformation: derive the radial-overlap constant κ (quasi-spin ratios only so far)'
 status: todo
 type: task

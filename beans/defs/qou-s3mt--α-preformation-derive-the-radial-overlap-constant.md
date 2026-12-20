@@ -1,5 +1,6 @@
 ---
 # qou-s3mt
+$schema: bean/1.0.0
 title: 'α preformation: derive the radial-overlap constant κ (only the quasi-spin ratios S(212Po)/S(210Po)=5, S(214Po)/S(210Po)=8 are derived)'
 status: todo
 type: task

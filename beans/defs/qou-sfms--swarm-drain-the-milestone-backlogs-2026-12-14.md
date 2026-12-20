@@ -304,3 +304,6 @@ Lean gaps (owner "fix all gap"): rpjz → PR #14909; fi1p parked on the bond-let
 ## 2026-12-18 — lane 3: hkmt step 1
 hkmt audited (ribbon TLMonObj already on main; gap = categorical S + modularity). PR #15442 (issue #15441): MathlibExt/RibbonTrace.lean, ribbon trace with cyclicity. Next: categorical S on JW simples.
 - 2026-12-18: lane 3 PR #15442 merged; PR #15456 (hkmt 2a) to steward.
+
+## 2026-12-20 11:35Z batch D log
+Lane: witness/producer/precision. PR #16082 (precision cap fix) with the steward. qou-agvb skipped (claimed by thread "Drain citation and exposition beans"). qou-w3dm claimed and re-measured; branch claude/w3dm-scorecard-witness-refresh-2026-12-20 refreshes 2 of 3 stale scorecard witnesses. Next: qou-qrsp, 9f1c, pz4m, sv7h, t0fc, h0v1.

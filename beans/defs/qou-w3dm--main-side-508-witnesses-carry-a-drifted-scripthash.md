@@ -2,14 +2,14 @@
 # qou-w3dm
 $schema: bean/1.0.0
 title: 'MAIN-SIDE: drain witness_provenance_audit PROV_MISSING advisory backlog & dashboard-consumed scriptHash drift'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T07:40:00Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-20T11:35:00Z
 parent: qou-5vkl
 ---
 
@@ -147,3 +147,11 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-20 re-measure on main d50adb012f (thread "Drain the stability backlog chores", claimed)
+- `computations/witness_dependency_drift.py --self-strict`: 4,627 witnesses checked, 1,147 self-stale (scriptHash differs from the current producer), 925 unverifiable. The drift class grew (was 508 of 2,749).
+- Blast radius (AV3): only 3 of the 158 witnesses ACCURACY.md consumes are self-stale: level-3a-isobaric-symmetry-parabola, simplicial-hodge-binding-and-composite-qbeta, dn2m-stage8-species-d-scored-thomas-rescore.
+- Re-ran the first two producers (12 s and 72 s, all assertions pass) on branch claude/w3dm-scorecard-witness-refresh-2026-12-20. No number quoted in ACCURACY.md moves. Data moved: the prod_bpred_q0sq_no_kin arm (e.g. Pb-208 dB −48.243 → −48.265 MeV) follows the current production B_pred; strong3d arms move only past digit ~45 although precisionMetadata claims 1e-60 (compute 95 dps), so the trailing ~15 output digits are not stable across input-precision changes (precision-lane follow-up).
+- dn2m thomas-rescore left to its owner (producer changed by dn2m stage 9, ec7dad8237). Note: that producer builds d_sets via float(mp.nstr(...)), a float64 entry (qou-qrsp class).
+- PROV_MISSING half: the --ratchet run shows 81 baselined, 5 NEW, 4 drained; the 5 new are averaged_strong_readout_budget witnesses, already being drained by open PRs #16038, #16039, #16043 (I14 batches). Not duplicated here.
+- Remaining: confirm-or-scrap the 1,145 non-dashboard drifted witnesses needs scoped sign-off (GUARD: no mass regeneration); AV4 blocking freshness gate.

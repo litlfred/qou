@@ -1,5 +1,6 @@
 ---
 # qou-pw9z
+$schema: bean/1.0.0
 title: 'α decay: barrier-side miss for 222Rn, 226Ra, 238U (S_req > 1; no preformation S ≤ 1 closes it)'
 status: todo
 type: task
