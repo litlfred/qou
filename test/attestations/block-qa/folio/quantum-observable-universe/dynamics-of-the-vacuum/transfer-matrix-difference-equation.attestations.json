@@ -60,6 +60,23 @@
         "reviewed_sha": "141202c7d38dac6f8bc8c60ff6376c31dbb8f5f7",
         "notes": "Re-review after PR #14401 (jargon and one-voice fixes, group A, #14394; owner card 2026-12-14). Changes in the proof and closing remark (transfer-matrix-difference-equation.md:17,19): the sentence naming QOU.TransferMatrixLie.transfer_matrix_difference_equation moved to a .ts authorNote, and 'both facts are proved for any commutative ring in pow_eq_heckeCoeff and heckeCoeff_closed' became 'both hold over any commutative ring, by induction on n from sigma^2 = h sigma + 1 and h = q - q^-1'. Checked that new wording against the Lean: pow_eq_heckeCoeff and heckeCoeff_closed (lean/QOU/Core/WeakSpectralCompleteness.lean:220,235) are both proved by induction on n over a CommRing, from the Hecke quadratic and q qi = 1, with b_n = a_{n-1}. The statement (quadratic, recurrence, root sum ch + 2d and product d^2 + cdh - c^2) and its expansion proof are unchanged and match transfer-matrix-difference-equation.lean (transfer_sq, transfer_pow_recurrence, transfer_char_roots)."
       }
+    ],
+    "da-referee-verdict": [
+      {
+        "field_hash": {
+          "md": "9dcc5337725a",
+          "ts": "eafc48fc63d1",
+          "lean": "d10824952380"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "human",
+          "id": "litlfred"
+        },
+        "reviewed_at": "2026-12-18T17:08:08Z",
+        "reviewed_sha": "fc4ce86201c25c227e43dc37b2b1ad5ba135731f",
+        "notes": "Owner approval by decision-card tap (2026-12-18 17:08Z, card cmsg_01CLiYvjTLE97k3bqmy2GDQMLLExZab68PadHcp7dHYq3i, \"Approve, record it\"), transcribed by agent after review of the Dynamics of the vacuum chapter PRs 15501/15502."
+      }
     ]
   }
 }

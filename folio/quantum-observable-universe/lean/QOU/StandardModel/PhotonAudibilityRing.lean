@@ -27,7 +27,7 @@ The one-photon Markov-trace response is `1 + z(φ₀ + φ₁) + z(z − h)φ₀�
 
 Ring-first: no field, no division, no `classical`, no `sorry`, no axioms.
 
--- Ref: [leitner2026] brings-surface/photon-response-determines-q
+-- Ref: [leitner2026] particles-defined/photon-response-determines-q
 -- Ref: [kassel2008] https://doi.org/10.1007/978-0-387-68548-9
 -/
 

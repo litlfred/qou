@@ -61,7 +61,8 @@ from codata_constants import AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402
 
 HERE = Path(__file__).parent
 
-M_E_MEV = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 AME_B = {"tritium": AME_B_TRITIUM_MEV_VALIDATION, "helium-3": mp.mpf("7.7180")}
 CHI = {
     "tritium": "chi-tritium-h9-at-q0-50dps.witness.json",
