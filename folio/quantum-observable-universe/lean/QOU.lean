@@ -3179,6 +3179,15 @@ import QOU.Transcendental.BraidKnotOctonion.MarkovZNLegacy
 import QOU.Transcendental.BraidKnotOctonion.MilnorVassilievGrading
 import QOU.Transcendental.BraidKnotOctonion.PLAlexander
 import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy
+import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy.Id
+import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy.Comp
+import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy.AddConst
+import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy.Symm
+import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy.ApplySymm
+import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy.AmbientIsotopicRefl
+import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy.AmbientIsotopicSymm
+import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy.AmbientIsotopicTrans
+import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy.AmbientIsotopicOfRelabel
 import QOU.Transcendental.BraidKnotOctonion.PLC1Bridge
 import QOU.Transcendental.BraidKnotOctonion.PLC1Uniform
 import QOU.Transcendental.BraidKnotOctonion.PLConical

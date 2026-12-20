@@ -96,7 +96,7 @@
   "QOU/Transcendental/BraidKnotOctonion/MilnorVassilievGrading.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/MultiTetVolumeConcave.lean": 7,
   "QOU/Transcendental/BraidKnotOctonion/PLAlexander.lean": 17,
-  "QOU/Transcendental/BraidKnotOctonion/PLAmbientIsotopy.lean": 14,
+  "QOU/Transcendental/BraidKnotOctonion/PLAmbientIsotopy.lean": 5,
   "QOU/Transcendental/BraidKnotOctonion/PLC1Bridge.lean": 17,
   "QOU/Transcendental/BraidKnotOctonion/PLC1Uniform.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/PLConical.lean": 2,
