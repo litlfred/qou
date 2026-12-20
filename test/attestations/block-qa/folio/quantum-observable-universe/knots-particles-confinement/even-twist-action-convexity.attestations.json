@@ -1,0 +1,31 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/even-twist-action-convexity",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/even-twist-action-convexity"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bb4e2df5a3b8",
+          "ts": "05af4d65081f",
+          "lean": "0d0668712f99",
+          "lean_statement": "4b12b0fca42d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-even-twist",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-20T14:21:06.213Z",
+        "reviewed_sha": "517858c1904040091cfdade300d6b83d78eb37ee",
+        "evidence": "Statement (R comm ring, q unit, A an R-algebra, T^2 = (q - q^-1)T + 1, tr : A -> R any R-linear map, f(k) = tr(T^(2k)); items 1-5) matches QOU.ParticleInteractions.EvenTwistActionConvexity at HEAD 517858c190: item 1 = sq_hecke_quadratic, item 2 = even_twist_trace_recurrence (all k : N), item 3 = even_twist_trace_second_difference, item 4 = even_twist_triple_excess (the .ts lean.ref), item 5 = even_twist_triple_excess_pos over R (q != qi with q*qi = 1 is equivalent to q != +-1; f 3 > 0). Unit q written ring-first as the pair (q, qi), q*qi = 1. Narrative never stronger than Lean. Reviewer compiled the file with lean-direct (exit 0, no sorry); #print axioms for all five theorems = [propext, Classical.choice, Quot.sound]. Non-vacuity checked: A = R = reals, q = 2, qi = 1/2, T = 2, tr = id satisfies every hypothesis of item 5 (Lean example compiles). Narrative-proof algebra checked by hand: (T^2)^2 = (h^3 + 2h)T + h^2 + 1 = (h^2 + 2)(hT + 1) - 1; items 3-5 follow as stated; categorical action tr(Phi) is linear in Phi, so it is an instance of tr.",
+        "notes": "Non-blocking, in the sibling remark even-twist-action-convexity-reading.md: \"both totals have the same top degree\" is true only for the sum of the per-slot leading degrees (2k + c summed: 18 + 3c for both triples); the top degree of the total trace f(2)+f(3)+f(4) is 8 + c against 6 + c for 3f(3). Suggest rewording to \"the sums of the leading degrees are equal\"."
+      }
+    ]
+  }
+}
