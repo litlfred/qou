@@ -3,8 +3,8 @@ import QOU.BraidsAndKnots.GBSpectralSequencePerm
 /-!
 # `QOU.BraidKnot.FirstPage` — `E₁ = H(E₀)` for a filtered cochain complex, and the first page of the length spectral sequence of `H_{n+1}(R, q)`
 
-LaTeX label: `rem:gb-spectral-sequence-first-page` (interpreting `prop:gb-spectral-sequence`;
-bean `qou-6ks0`). The companion files prove that the zeroth page `(gr^p C^•, d₀)` of the
+LaTeX label: `prop:gb-spectral-sequence`, part (2)
+(bean `qou-6ks0`). The companion files prove that the zeroth page `(gr^p C^•, d₀)` of the
 length filtration of the Hochschild complex of `H_{n+1}(R, q)` is the weight-`p` Hochschild
 complex of the nil-Coxeter algebra `NC_{n+1}` (`proj_coordDiff`, `perm_hecke_first_page_all`).
 This file proves the remaining step, `E₁ = H(E₀)` ([weibel1994] §5.4), and combines the two.
