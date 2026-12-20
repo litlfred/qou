@@ -28,13 +28,38 @@ msgstr "Sélection des opérateurs par programmation linéaire"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Semidefinite selection and dual stability"
-msgstr "Sélection semi-définie et stabilité duale"
+msgid "Semidefinite selection, shell closure, and level sufficiency"
+msgstr "Sélection semi-définie, fermeture des couches et suffisance du niveau"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Isospin Selection, Wigner $SU(4)$ Supermultiplets, and the Interface Band"
-msgstr "Sélection d'isospin, supermultiplets $SU(4)$ de Wigner et bande d'interface"
+msgid "Phase stratification, physical cluster chambers, and LP duality"
+msgstr "Stratification des phases, chambres physiques d'agrégats et dualité LP"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Algebraic primality and Convention-D bar parity"
+msgstr "Primalité algébrique et parité barre en convention D"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Two-Nucleon Isospin Selection and Cauchy Logarithmic Binding"
+msgstr "Sélection d'isospin à deux nucléons et liaison logarithmique de Cauchy"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "The Interface Band, Wigner $\\mathrm{SU}(4)$ Supermultiplets, and $A_3 \\cong D_3$ Crystal Geometry"
+msgstr "La bande d'interface, les supermultiplets $\\mathrm{SU}(4)$ de Wigner et la géométrie cristalline $A_3 \\cong D_3$"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Four-Row Jucys–Murphy Wigner Cusps, Monopole Drift, and Electroweak Running"
+msgstr "Points de rebroussement de Wigner–Jucys–Murphy à quatre lignes, dérive monopolaire et évolution électrofaible"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Kirchhoff–Tellegen Port Reduction and Few-Body Primordial Binding"
+msgstr "Réduction aux ports de Kirchhoff–Tellegen et liaison primordiale à petit nombre de corps"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
@@ -53,8 +78,23 @@ msgstr "Élément de Garside typé et valeur $\\mathcal{Q}_q$ pondérée par Gra
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Transfer Matrices and Beta-Decay Transitions"
-msgstr "Matrices de transfert et transitions de désintégration bêta"
+msgid "Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction"
+msgstr "Matrices de transfert, valeurs $Q$ neutroniques symboliques et réduction par la coünité"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "The $\\mathfrak{Q}_\\beta$ Spectral Bridge, Silver-Ratio Degeneracy, and Deficit Observability"
+msgstr "Le pont spectral $\\mathfrak{Q}_\\beta$, la dégénérescence du nombre d'argent et l'observabilité du déficit"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Gamow–Teller Selection, Type-B Boundary Poles, and Radiative Box Shifts"
+msgstr "Sélection de Gamow–Teller, pôles de bord de type B et déplacements radiatifs en boîte"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Cabibbo Exchange Moments, Behrens–Bühring Shape Factors, and Axial Meson-Exchange Currents"
+msgstr "Moments d'échange de Cabibbo, facteurs de forme de Behrens–Bühring et courants axiaux d'échange de mésons"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
@@ -68,8 +108,18 @@ msgstr "Masse des tresses atomiques : localité graduée par les croisements et 
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Branching $Q$-Value Factorisation"
-msgstr "Factorisation des valeurs $Q$ de branchement"
+msgid "Per-Nucleon Channel Decomposition, Spectator Normalisation, and Parity Dispatch"
+msgstr "Décomposition en canaux par nucléon, normalisation des spectateurs et aiguillage par parité"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Frobenius Positivity Filtering, Seniority Preformation, and Prolate $Q_\\alpha$ Tunneling"
+msgstr "Filtrage par positivité de Frobenius, préformation de séniorité et effet tunnel prolate de $Q_\\alpha$"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Few-Body Halo Geometry, Simplicial Regime Boundaries, and Davies–Nix Droplet Slopes"
+msgstr "Géométrie des halos à petit nombre de corps, frontières simpliciales de régimes et pentes de gouttelette de Davies–Nix"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
@@ -78,10 +128,35 @@ msgstr "Création de paires et effondrement des anyons"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Beta-Stability Closure"
-msgstr "Clôture de la bêta-stabilité"
+msgid "The Canonical Binding Lagrangian, Tetrahedral Mirror Framing, and Two-Row Isobaric Parabolas"
+msgstr "Le lagrangien de liaison canonique, l'encadrement miroir tétraédrique et les paraboles isobariques à deux lignes"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Extensive Color-Tube Channels, Exact $B^{**}$ Difference Laws, and Isobaric Rearrangement"
+msgstr "Canaux extensifs de tubes de couleur, lois exactes aux différences de $B^{**}$ et réarrangement isobarique"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
 msgid "Varying Euler Characteristic, Mirror Bundle, and Geometric Universality"
 msgstr "Caractéristique d'Euler variable, fibré miroir et universalité géométrique"
+
+#~ msgctxt "title"
+#~ msgid "Semidefinite selection and dual stability"
+#~ msgstr "Sélection semi-définie et stabilité duale"
+
+#~ msgctxt "title"
+#~ msgid "Isospin Selection, Wigner $SU(4)$ Supermultiplets, and the Interface Band"
+#~ msgstr "Sélection d'isospin, supermultiplets $SU(4)$ de Wigner et bande d'interface"
+
+#~ msgctxt "title"
+#~ msgid "Transfer Matrices and Beta-Decay Transitions"
+#~ msgstr "Matrices de transfert et transitions de désintégration bêta"
+
+#~ msgctxt "title"
+#~ msgid "Branching $Q$-Value Factorisation"
+#~ msgstr "Factorisation des valeurs $Q$ de branchement"
+
+#~ msgctxt "title"
+#~ msgid "Beta-Stability Closure"
+#~ msgstr "Clôture de la bêta-stabilité"

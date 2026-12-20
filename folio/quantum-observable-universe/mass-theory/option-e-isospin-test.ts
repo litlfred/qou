@@ -4,7 +4,7 @@ export default remark({
   label: "rem:option-e-isospin-test",
   title:
     "The Kashiwara crystal weight $c_\\lambda$ and the $T = {}^3\\mathrm{He}$ isospin invariance",
-  interprets: "conj:crystal-isospin-degeneracy",
+  interprets: "prop:crystal-isospin-degeneracy",
   uses: ["rem:isospin-mass-split-em-localisation"],
   tags: [
     "kashiwara-crystal",

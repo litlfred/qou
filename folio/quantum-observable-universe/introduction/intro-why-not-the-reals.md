@@ -6,8 +6,8 @@ $R$ rather than $\mathbb{R}$ serves two strictly mathematical purposes.
 It exposes exact invertibility hypotheses, and it preserves algebraic
 error terms.
 
-**Explicit unit hypotheses.** Braids, Iwahori–Hecke algebras, Markov
-traces, and Frobenius pairings are defined by finite polynomial
+**Explicit unit hypotheses.** Braids, :refterm[Iwahori–Hecke algebras]{#hecke-algebra}, :refterm[Markov traces]{#markov-trace},
+and :refterm[Frobenius pairings]{#frobenius-pairing} are defined by finite polynomial
 identities, so a proof over $R$ transfers intact along every ring
 homomorphism $R \to R'$
 ([base-field independence](#rem:base-field-independence);

@@ -1,15 +1,13 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T09:12:39.756202+00:00",
-  "commitSha": "268997fab5027dbc4699592dd19699faadbf6b44",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 20,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T08:02:02.601837+00:00",
+  "commitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
+  "durationMs": 15,
   "computation": "canonical-isotope-witness-Z115",
   "scriptFile": "canonical_isotope_witness.py",
-  "scriptHash": "2be5e09cdfec",
-  "scriptCommitSha": "37f9c34373c723682a77e099b0533c3ab652adef",
+  "scriptHash": "b5e6f47d8791",
+  "scriptCommitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -17,15 +15,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "ec613d8db16cfd3d"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -35,7 +33,7 @@
     ],
     "reproduce": "python3 -u computations/canonical_isotope_witness.py --max-z 118"
   },
-  "description": "Per-Z=115 shard of the recursive atom-knot atlas (element Mc, 85 dps, proton pin). Wires the closed-form 3D tetrahedral α-simplex coordination (`TetrahedralAlphaSimplexCoordination`), exact 4x4 Cauchy–Binet Hankel SU(4) Plancherel normalization `Z_{3A}^{(4)}(q_0)`, and two-term QED nucleon baseline (`NucleonWeightSpaceTwoTerm`) across every AME 2020 nuclide with Z=115.",
+  "description": "Per-Z=115 shard of the recursive atom-word atlas (element Mc, 85 dps, proton pin). Wires the closed-form 3D tetrahedral α-simplex coordination (`TetrahedralAlphaSimplexCoordination`), exact 4x4 Cauchy–Binet Hankel SU(4) Plancherel normalization `Z_{3A}^{(4)}(q_0)`, and two-term QED nucleon baseline (`NucleonWeightSpaceTwoTerm`) across every AME 2020 nuclide with Z=115.",
   "parameters": {
     "Z": 115,
     "element": "Mc",
@@ -84,10 +82,10 @@
         },
         "legacy_layers": null,
         "composite_mass": {
-          "M_pred_MeV": "267316.1871087470880167852835267158660659528119126247729408507728937601994507820655929",
-          "M_AME_MeV": "267516.5554725118504000000000000000000000000000000000979629642965588886565067024893035",
-          "err_MeV": "-200.3683637647623832147164732841339340471880873753250221135236651284570559204237105857",
-          "err_ppm": "-748.9942572371034038945333770980618436493468726783528188718051135686897021426549558152",
+          "M_pred_MeV": "267284.6674733374375620266399267158660659528119126247728758247736252539356545543765059",
+          "M_AME_MeV": "267516.5554725118504000000000000000000000000000000000000000000000000000000000000000000",
+          "err_MeV": "-231.8879991744128379733600732841339340471880873752271241752263747460643454456234940646",
+          "err_ppm": "-866.8173779556609300559158219887669140051494189746735378190651066632624343495003197439",
           "canonical_status": "canonical-3d-simplex",
           "formula": "N·m_n^{2term} + Z·m_p + Z·m_e − B_{3D}(A,Z)",
           "m_p_source": "two_term_nucleon_baseline_mev (NucleonWeightSpaceTwoTerm)",
@@ -137,10 +135,10 @@
         },
         "legacy_layers": null,
         "composite_mass": {
-          "M_pred_MeV": "268248.8290396998963150493361528953447757445749552197612061369558772809750447494938518",
-          "M_AME_MeV": "268449.9675225914098800000000000000000000000000000000983047742124888111498797512858832",
-          "err_MeV": "-201.1384828915135649506638471046552242554250447803370986372566115301748350017920313268",
-          "err_ppm": "-749.2587343099110406027470569168954853334142041721362333011985659395531458535002017785",
+          "M_pred_MeV": "268217.1261505960037064839562528953447757445749552197611411109566087747112485218047649",
+          "M_AME_MeV": "268449.9675225914098800000000000000000000000000000000000000000000000000000000000000000",
+          "err_MeV": "-232.8413719954061735160437471046552242554250447802388588890433912252887514781952351345",
+          "err_ppm": "-867.3548152909029701127278649103550338643194089933675958192651510253044007203408626453",
           "canonical_status": "canonical-3d-simplex",
           "formula": "N·m_n^{2term} + Z·m_p + Z·m_e − B_{3D}(A,Z)",
           "m_p_source": "two_term_nucleon_baseline_mev (NucleonWeightSpaceTwoTerm)",
@@ -190,10 +188,10 @@
         },
         "legacy_layers": null,
         "composite_mass": {
-          "M_pred_MeV": "269181.0605832032554729707663806212370007878818300819876375071002074731953558656943422",
-          "M_AME_MeV": "269382.4788178726721200000000000000000000000000000000986462542773932907950262068996400",
-          "err_MeV": "-201.4182346694166470292336193787629992121181699181110087471771858175996703412052977597",
-          "err_ppm": "-747.7035461003159597728869350701775536404231696145188909014212032284101101183900224967",
+          "M_pred_MeV": "269149.1744404051207105986501806212370007878818300819875724811009389669315596380052552",
+          "M_AME_MeV": "269382.4788178726721200000000000000000000000000000000000000000000000000000000000000000",
+          "err_MeV": "-233.3043774675514094013498193787629992121181699180124275188990610330684403619947447565",
+          "err_ppm": "-866.0710915251716243020550756431919246373999975930744441298431333255089763953663551678",
           "canonical_status": "canonical-3d-simplex",
           "formula": "N·m_n^{2term} + Z·m_p + Z·m_e − B_{3D}(A,Z)",
           "m_p_source": "two_term_nucleon_baseline_mev (NucleonWeightSpaceTwoTerm)",
@@ -243,10 +241,10 @@
         },
         "legacy_layers": null,
         "composite_mass": {
-          "M_pred_MeV": "270113.9450911204200631964461879745598875480361522177810383304209907095390260579668188",
-          "M_AME_MeV": "270316.0818242434942000000000000000000000000000000000989881341203761768704948623171904",
-          "err_MeV": "-202.1367331230741368035538120254401124519638477823179498036993854673314688043503715200",
-          "err_ppm": "-747.7791619312579020535081619339368481422912849471982700257808458211336920878445161378",
+          "M_pred_MeV": "270081.8756946280431470175936879745598875480361522177809733044217222032752298302777319",
+          "M_AME_MeV": "270316.0818242434942000000000000000000000000000000000000000000000000000000000000000000",
+          "err_MeV": "-234.2061296154510529824063120254401124519638477822190266955782777967247701697222681254",
+          "err_ppm": "-866.4158197133431004118587846000481514684840741220454889036797880012488582566335564485",
           "canonical_status": "canonical-3d-simplex",
           "formula": "N·m_n^{2term} + Z·m_p + Z·m_e − B_{3D}(A,Z)",
           "m_p_source": "two_term_nucleon_baseline_mev (NucleonWeightSpaceTwoTerm)",
@@ -296,10 +294,10 @@
         },
         "legacy_layers": null,
         "composite_mass": {
-          "M_pred_MeV": "271046.4186734139495423435151566922635710110023607099732422056148457059584808630466473",
-          "M_AME_MeV": "271248.9638541780370000000000000000000000000000000000993297499460956784945391298097098",
-          "err_MeV": "-202.5451807640874576564848433077364289889976392901260875443312499725360582667630625312",
-          "err_ppm": "-746.7131961948235928510980416352716913075792885053277549162783887023439529763940332010",
+          "M_pred_MeV": "271014.1660232273304723579263566922635710110023607099731771796155771996946846353575603",
+          "M_AME_MeV": "271248.9638541780370000000000000000000000000000000000000000000000000000000000000000000",
+          "err_MeV": "-234.7978309507065276420736433077364289889976392900268228203844228003053153646424396593",
+          "err_ppm": "-865.6174298860457969346261087457756735887777103929865823212332256762043924841260096411",
           "canonical_status": "canonical-3d-simplex",
           "formula": "N·m_n^{2term} + Z·m_p + Z·m_e − B_{3D}(A,Z)",
           "m_p_source": "two_term_nucleon_baseline_mev (NucleonWeightSpaceTwoTerm)",
@@ -349,10 +347,10 @@
         },
         "legacy_layers": null,
         "composite_mass": {
-          "M_pred_MeV": "271979.5410426727581229051341136954199105325054885322985974374303334574853415216231012",
-          "M_AME_MeV": "272182.8779795795015600000000000000000000000000000000996717437190087588940074565024028",
-          "err_MeV": "-203.3369369067434370948658863045800894674945114678010743062886753014086659348793015264",
-          "err_ppm": "-747.0599856101116484101677904558190075153654977507103487544335945687992120863910711322",
+          "M_pred_MeV": "271947.1051387918968991128090136954199105325054885322985324114310649512215452939340143",
+          "M_AME_MeV": "272182.8779795795015600000000000000000000000000000000000000000000000000000000000000000",
+          "err_MeV": "-235.7728407876046608871909863045800894674945114677014675885689350487784547060659857241",
+          "err_ppm": "-866.2295091364766127103497403739270863050198717873314251771969889611218768240053374350",
           "canonical_status": "canonical-3d-simplex",
           "formula": "N·m_n^{2term} + Z·m_p + Z·m_e − B_{3D}(A,Z)",
           "m_p_source": "two_term_nucleon_baseline_mev (NucleonWeightSpaceTwoTerm)",
@@ -370,8 +368,8 @@
     "upstream_witness_hashes": [
       {
         "path": "canonical-mass-table-extended.witness.json",
-        "sha256": "43a1a73f15b0238aab9ed25ec16327372d1f2603a329a86c80c1fb3aed443795",
-        "size_bytes": 77057,
+        "sha256": "528ab12bcdcb7ff4efb97bff66f6df219c39edc234f1977711c1fe9547dc00aa",
+        "size_bytes": 77058,
         "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
         "scriptCommitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
         "computedAt": "2026-11-24T15:47:46.529629+00:00"
@@ -386,23 +384,23 @@
       },
       {
         "path": "borromean-binding-recompute.witness.json",
-        "sha256": "a4050c663e938a56251cf99d9f97287c09cb3dac11473fbe60e32fdb434f2964",
-        "size_bytes": 31289,
-        "commitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
-        "scriptCommitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
-        "computedAt": "2026-11-28T22:40:53.835024+00:00"
+        "sha256": "78e05d03a1f43ec9d814a10d233fb3031014ff50a9c8e5f990f76fa66a7cbbc8",
+        "size_bytes": 31649,
+        "commitSha": "2c4a756eb4ad8748a20fc735c2b40d07dce9d286",
+        "scriptCommitSha": "08377336cd02c91e5e6c6a0c108ce891ba7511b1",
+        "computedAt": "2026-12-11T21:25:38.329344+00:00"
       },
       {
         "path": "m-p-borromean-verification-50dps.witness.json",
-        "sha256": "aa4550e6b7d4dd99e35434d32b19d2512e01635517f82b9ee9a52d5e3e0cbcfa",
-        "size_bytes": 12316,
-        "commitSha": "1075bfa6d689c02527bc201ec6977363ff234c6d",
-        "scriptCommitSha": "1075bfa6d689c02527bc201ec6977363ff234c6d",
-        "computedAt": "2026-11-24T09:34:49.561308+00:00"
+        "sha256": "863bbd3644b2bb5c8e6cb4a60fde73196939ff1b787fccd36419ebaf11b459ce",
+        "size_bytes": 12343,
+        "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+        "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+        "computedAt": "2026-12-16T02:34:33.837906+00:00"
       },
       {
         "path": "ame2020.json",
-        "sha256": "a74f4204c189aa18e3f857ccf86ad7d49d4fb313dfec036421b506ddaead84a9",
+        "sha256": "86ac27ae75a26be48dca4c9afc2cd0966026f6a9d6bb4728117c621cf9243d75",
         "size_bytes": 2404329,
         "commitSha": null,
         "scriptCommitSha": null,

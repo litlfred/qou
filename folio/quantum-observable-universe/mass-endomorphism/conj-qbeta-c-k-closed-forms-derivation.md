@@ -1,4 +1,4 @@
-## Derivation paths
+**Derivation paths**
 
 Three formal derivation paths stand open:
 
@@ -6,7 +6,7 @@ Three formal derivation paths stand open:
 2. **KLR canonical-basis trace formula**: Calculate the per-Wedderburn-block canonical-basis Markov trace at orders $\varepsilon^8, \varepsilon^{10}, \varepsilon^{12}$. The explicit per-block trace formula is required.
 3. **Spectral-sequence stratification**: Currently declined; the framework lacks a suitable candidate spectral sequence.
 
-## Comparison with extracted values
+**Comparison with extracted values**
 
 | Rung | Conjectured closed form | Residual against extraction | Categorical interpretation |
 |:----:|:-----------------------:|:---------------:|----------------------------|
@@ -17,7 +17,7 @@ Three formal derivation paths stand open:
 
 Match quality degrades at higher $k$. For $c_7$, the signed relative error is approximately $114\%$ (magnitude error $86\%$). One retains the conjecture because the $N=7$ correction's leverage on the cumulative $\mathfrak{Q}_\beta$ residual operates at the $10^{-13}$ scale. Any $c_7 \in [-100, +100]$ closes the gap to within $10^{-4}$ ppb, leaving the numerical value highly under-determined.
 
-## Precision
+**Precision**
 
 The $+6.02$ ppb residual at $N=3$ recorded for this ladder, and the sub-$1$ ppb
 figures the higher rungs ($c_4$ to $c_7$) reach, are **not** a current statement
@@ -48,7 +48,7 @@ record rather than a prediction, and any downstream claim relying on them must
 declare that dependency. 
 
 
-## Evidence
+**Evidence**
 
 A 50-decimal-place SDP-$T_\beta$ sweep at $z_{\mathrm{aux}} = \sqrt{q}/(q+1)$ recorded the following numerical extractions:
 

@@ -5,4 +5,4 @@ $$
   = \prod_{m=1}^{A} G_{n_m}(c_m),
 $$
 
-*where each per-nucleon factor $G_{n_m}(c_m)$ is the expectation value of $\Delta_3$ in the $T_{2,3}$ eigenvector of channel $c_m$, $n_m \in \{P, N\}$ is the nucleon type, and $c_m \in \{\mathrm{triv}, \mathrm{conf}, \mathrm{unconf}, \mathrm{sign}\}$ ranges over the four channels of the $T_{2,3}$ eigenstructure of $H_3(q)$.*
+*where each per-nucleon factor $G_{n_m}(c_m)$ is the expectation value of $\Delta_3$ in the $\Delta_3$ eigenvector of channel $c_m$, $n_m \in \{P, N\}$ is the nucleon type, and $c_m \in \{\mathrm{triv}, \mathrm{conf}, \mathrm{unconf}, \mathrm{sign}\}$ ranges over the four channels of the $\Delta_3$ eigenstructure of $H_3(q)$.*

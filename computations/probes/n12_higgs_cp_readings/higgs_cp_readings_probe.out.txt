@@ -1,0 +1,14 @@
+P1 : [{phib0: phi0 + phi1 - phib1, phib01: (phi0*q**2 - phi0 + phi01*q + phi1*q**2 - phi1)/q}]
+P1_pred : True
+P2_trace_diff : 0
+P2_det_diff : 2*phi0*phi01*(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)/q**3
+P2_pred : False
+P3 : True
+P4 : {1: (False, q + 1/q), 2: (True, (q**4 + 1)/q**2), 3: (False, (q**6 + 1)/q**3), 4: (True, (q**8 + 1)/q**4), 5: (False, (q**10 + 1)/q**5), 6: (True, (q**12 + 1)/q**6), 7: (False, (q**14 + 1)/q**7), 8: (True, (q**16 + 1)/q**8)}
+P4_pred : True
+P5_iota : True
+P5_mirror_linear : False
+P6 : {'s^6': {q**6: 3, q**(-6): 1}, 's^-6': {q**(-6): 3, q**6: 1}}
+P6_similar : False
+
+RECORD: P2 prediction MISSED (det differs by 2*phi0*phi01*(q^6-1)/q^3); P1, P3, P4, P5 hit; P6 is hard-coded multiplicity arithmetic, not a computation.

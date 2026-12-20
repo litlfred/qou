@@ -31,24 +31,26 @@ phase-4 identification; nothing is wired.
 -- Ref: [leitner2026] prop:em-coupling-bring-zero-mode
 -- Ref: [serre1977] Linear Representations of Finite Groups (Schur's lemma)
 -/
-import Mathlib.Data.Matrix.Basic
+import Mathlib.LinearAlgebra.BilinearForm.Basic
 import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Ring
 
 namespace QOU.Archimedean.InvariantFormTransport
 
-open Matrix
+open LinearMap (BilinForm)
 
-variable {n : Type*} [Fintype n] {k : Type*} [Field k]
+variable {k : Type*} [CommRing k] {V : Type*} [AddCommGroup V] [Module k V]
 
 /-- **Gauge covariance of the pulled-back form.** Rescaling the intertwiner
-`P ↦ μ • P` (the Schur gauge freedom) rescales the pulled-back form
-`Pᵀ * M * P` by `μ²`. Hence the proportionality scale `c` of
+`P ↦ μ • P` (the Schur gauge freedom) rescales the pulled-back bilinear form
+`M.compl₁₂ P P` by `μ²`. Hence the proportionality scale `c` of
 `TauS5EquivarianceReduction.tauImage_proportional_hodge` is well-defined only
 modulo squares of the intertwiner gauge. -/
-theorem invariantForm_pullback_smul (μ : k) (P M : Matrix n n k) :
-    (μ • P)ᵀ * M * (μ • P) = (μ ^ 2) • (Pᵀ * M * P) := by
-  rw [Matrix.transpose_smul, Matrix.smul_mul, Matrix.mul_smul, Matrix.smul_mul,
-    smul_smul, sq]
+theorem invariantForm_pullback_smul (μ : k) (P : Module.End k V) (M : BilinForm k V) :
+    M.compl₁₂ (μ • P) (μ • P) = (μ ^ 2) • M.compl₁₂ P P := by
+  ext v w
+  simp only [LinearMap.compl₁₂_apply, LinearMap.smul_apply, map_smul, smul_eq_mul]
+  ring
 
 /-- **The sign of the Schur scale is gauge-invariant (over `ℝ`).** Every
 admissible real intertwiner gauge `μ ≠ 0` rescales the pulled-back Gram by

@@ -18,13 +18,8 @@ msgstr "Система корней $A_2$ из трёхнитевого спле
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "$q$-Deformation and the hyperbolic weight lattice"
-msgstr "$q$-деформация и гиперболическая решётка весов"
-
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
-msgctxt "title"
-msgid "Flavor representations and charge assignments"
-msgstr "Ароматовые представления и назначение зарядов"
+msgid "$q$-Deformed Weight Lattice and Flavor Charge Assignments"
+msgstr "$q$-деформированная решётка весов и распределение ароматовых зарядов"
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
@@ -33,20 +28,40 @@ msgstr "Мезонный октет через тензорное разложе
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "Baryon multiplets and the Borromean decuplet"
-msgstr "Барионные мультиплеты и борромеев декуплет"
-
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
-msgctxt "title"
 msgid "Color algebra from octonionic stabilization"
 msgstr "Алгебра цвета из октонионной стабилизации"
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "The knot–particle–force dictionary"
-msgstr "Словарь «узел — частица — сила»"
+msgid "Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet"
+msgstr "Квантовая двойственность Шура–Вейля, борромеев декуплет и барионный октет"
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "Open problems in flavor and gauge structure"
-msgstr "Открытые проблемы ароматовой и калибровочной структуры"
+msgid "Constituent Magnetic Moments, Axial Coupling, and Annular Nonet Mixing"
+msgstr "Конституэнтные магнитные моменты, аксиальная константа связи и смешивание в кольцевом нонете"
+
+#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+msgctxt "title"
+msgid "Flavor–Force Dictionary, Polarizability Closure, and Open Structural Problems"
+msgstr "Словарь «аромат–взаимодействие», замыкание поляризуемости и открытые структурные задачи"
+
+#~ msgctxt "title"
+#~ msgid "$q$-Deformation and the hyperbolic weight lattice"
+#~ msgstr "$q$-деформация и гиперболическая решётка весов"
+
+#~ msgctxt "title"
+#~ msgid "Flavor representations and charge assignments"
+#~ msgstr "Ароматовые представления и назначение зарядов"
+
+#~ msgctxt "title"
+#~ msgid "Baryon multiplets and the Borromean decuplet"
+#~ msgstr "Барионные мультиплеты и борромеев декуплет"
+
+#~ msgctxt "title"
+#~ msgid "The knot–particle–force dictionary"
+#~ msgstr "Словарь «узел — частица — сила»"
+
+#~ msgctxt "title"
+#~ msgid "Open problems in flavor and gauge structure"
+#~ msgstr "Открытые проблемы ароматовой и калибровочной структуры"

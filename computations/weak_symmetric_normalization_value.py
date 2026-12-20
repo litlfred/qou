@@ -67,7 +67,7 @@ def main() -> int:
     wb.data["scope"] = (
         "Evaluates the stated polynomial only. Its reading as the electroweak "
         "symmetric-channel weight uses prop:weak-spectral-completeness (proved) "
-        "and conj:electroweak-higgs-torus-link-triplet (open). "
+        "and ident:electroweak-higgs-torus-link-triplet (open). "
         "Not the G_F-back-solved 213.11 of n_sym_numerical_anchor.py.")
     wb.add_assertion("symbolic_factorisation_exact",
                      computed=1 if sym_ok else 0, expected=1, tolerance=0)

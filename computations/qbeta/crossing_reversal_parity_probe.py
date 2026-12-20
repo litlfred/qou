@@ -5,7 +5,7 @@ WHAT THIS ESTABLISHES
 ---------------------
 `QOU.FlavorSplit.topological_flavor_split_of_central` proves the proton/neutron
 crossing reversal `sigma^3 - sigma^-3` is the central scalar `h(h^2+3) = q^3 -
-q^-3`, and `conj:flavor-split-habiro-derivation` builds on it.  (Corrected
+q^-3`, and `ident:flavor-split-habiro-derivation` builds on it.  (Corrected
 2026-09-13: this line read "builds an H_4 alternating-channel route to the
 substrate flavour split on it".  The block's alternating channel is its choice for
 the RESIDUAL -- the 0.128 % refinement -- not for the split; see section 7 and

@@ -439,7 +439,7 @@ def run_probe() -> dict[str, object]:
     # under strong charge symmetry chi_pp = chi_nn.
     _dps_keep = mp.dps  # coulomb_energy sets the global precision on import; restore it
     from coulomb_energy import mirror_displacement_mev
-    delta_e_coul_production_mev = mp.mpf(str(mirror_displacement_mev(2, 1, 3)))  # cell c = 1 (main)
+    delta_e_coul_production_mev = mp.mpf(str(mirror_displacement_mev(2, 1, 3, cell="one")))  # cell c = 1; default is now q0sq
     set_compute_dps(_dps_keep)
     # Cell coefficient c = q0^2 (owner tap 2026-12-04 16:06Z, PR #11344, not yet merged):
     # R = c * lambdabar_pi * A^(1/3), so E_C scales as 1/c. Computed here from the c = 1 value until

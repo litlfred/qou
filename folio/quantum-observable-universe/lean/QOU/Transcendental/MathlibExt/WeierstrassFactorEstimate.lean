@@ -46,6 +46,8 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Algebra.Order.Ring.GeomSum
 import Mathlib.Algebra.Ring.Regular
 
+/-! Archimedean step: T3 `hasDerivAt_expSum`. The remaining 8 statement(s) of this file are one per module in the `WeierstrassFactorEstimate/` chain; import `QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate.NormOneSubWeierstrassFactorLe` for all of them. -/
+
 namespace WeierstrassFactorEstimate
 
 open scoped BigOperators
@@ -65,17 +67,22 @@ theorem expSum_zero (p : ℕ) : expSum p 0 = 0 := by
   unfold expSum
   exact Finset.sum_eq_zero fun k _ => by simp [pow_succ]
 
-@[simp]
-theorem weierstrassFactor_apply_zero (p : ℕ) : weierstrassFactor p 0 = 1 := by
-  simp [weierstrassFactor]
 
-/-- **`Eₚ(1) = 0`.**  The linear factor vanishes at `1`; this is what makes the
-    constant in the main estimate exactly `1`. -/
-@[simp]
-theorem weierstrassFactor_one (p : ℕ) : weierstrassFactor p 1 = 0 := by
-  simp [weierstrassFactor]
+/-- Real exponent polynomial `Sₚ(t) = ∑_{k=1}^{p} t^k/k`. -/
+noncomputable def expSumR (p : ℕ) (t : ℝ) : ℝ :=
+  ∑ k ∈ Finset.range p, t ^ (k + 1) / ((k : ℝ) + 1)
 
-/-! ### Step 1 — the derivative identity -/
+@[simp] theorem expSumR_zero (p : ℕ) : expSumR p 0 = 0 := by
+  unfold expSumR; exact Finset.sum_eq_zero fun k _ => by simp [pow_succ]
+
+/-- `Sₚ` is monotone in its (nonnegative) real argument, so shrinking `‖z‖`
+    below `1` only shrinks the exponent. -/
+theorem expSumR_mono {p : ℕ} {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
+    expSumR p a ≤ expSumR p b := by
+  unfold expSumR
+  refine Finset.sum_le_sum fun k _ => ?_
+  have hk : (0:ℝ) < (k : ℝ) + 1 := by positivity
+  gcongr
 
 /-- `Sₚ` is differentiable, with `Sₚ'(z) = ∑_{k<p} z^k`. -/
 theorem hasDerivAt_expSum (p : ℕ) (z : ℂ) :
@@ -126,108 +133,9 @@ theorem hasDerivAt_weierstrassFactor (p : ℕ) (z : ℂ) :
   convert h using 1
   linear_combination (-(Complex.exp (expSum p z))) * htel
 
-/-! ### Step 2 — the real companion, and why its value at `1` is the whole point -/
-
-/-- Real exponent polynomial `Sₚ(t) = ∑_{k=1}^{p} t^k/k`. -/
-noncomputable def expSumR (p : ℕ) (t : ℝ) : ℝ :=
-  ∑ k ∈ Finset.range p, t ^ (k + 1) / ((k : ℝ) + 1)
-
-/-- Real primary factor `Eₚ(t) = (1-t)·exp(Sₚ(t))`. -/
-noncomputable def weierstrassFactorR (p : ℕ) (t : ℝ) : ℝ :=
-  (1 - t) * Real.exp (expSumR p t)
-
-theorem hasDerivAt_expSumR (p : ℕ) (t : ℝ) :
-    HasDerivAt (expSumR p) (∑ k ∈ Finset.range p, t ^ k) t := by
-  have h : ∀ k ∈ Finset.range p,
-      HasDerivAt (fun x : ℝ => x ^ (k + 1) / ((k : ℝ) + 1)) (t ^ k) t := by
-    intro k _
-    have hk : ((k : ℝ) + 1) ≠ 0 := by positivity
-    have hd := (hasDerivAt_pow (k + 1) t).div_const ((k : ℝ) + 1)
-    convert hd using 1
-    push_cast
-    field_simp
-  have hs := HasDerivAt.sum h
-  have hfun : (∑ i ∈ Finset.range p, fun x : ℝ => x ^ (i + 1) / ((i : ℝ) + 1))
-      = fun x : ℝ => ∑ k ∈ Finset.range p, x ^ (k + 1) / ((k : ℝ) + 1) := by
-    funext x; simp
-  rw [hfun] at hs
-  exact hs
-
-/-- Real analogue of the derivative identity. -/
-theorem hasDerivAt_weierstrassFactorR (p : ℕ) (t : ℝ) :
-    HasDerivAt (weierstrassFactorR p) (-t ^ p * Real.exp (expSumR p t)) t := by
-  unfold weierstrassFactorR
-  have hlin : HasDerivAt (fun x : ℝ => 1 - x) (-1) t := by
-    simpa using (hasDerivAt_id t).const_sub 1
-  have hexp : HasDerivAt (fun x : ℝ => Real.exp (expSumR p x))
-      (Real.exp (expSumR p t) * ∑ k ∈ Finset.range p, t ^ k) t := by
-    have := (hasDerivAt_expSumR p t).exp
-    simpa [mul_comm] using this
-  have h := hlin.mul hexp
-  have htel : (1 - t) * (∑ k ∈ Finset.range p, t ^ k) = 1 - t ^ p := by
-    have hg := geom_sum_mul t p
-    linear_combination -hg
-  convert h using 1
-  linear_combination (-(Real.exp (expSumR p t))) * htel
-
-@[simp] theorem expSumR_zero (p : ℕ) : expSumR p 0 = 0 := by
-  unfold expSumR; exact Finset.sum_eq_zero fun k _ => by simp [pow_succ]
-
-@[simp] theorem weierstrassFactorR_zero (p : ℕ) : weierstrassFactorR p 0 = 1 := by
-  simp [weierstrassFactorR]
-
-/-- **`Eₚ(1) = 0` on ℝ.**  This single value is what makes the main constant
-    exactly `1`: the total mass of the integral below is `1 - Eₚ(1) = 1`. -/
-@[simp] theorem weierstrassFactorR_one (p : ℕ) : weierstrassFactorR p 1 = 0 := by
-  simp [weierstrassFactorR]
-
-/-- **The total mass is exactly `1`.**  `∫₀¹ t^p·exp(Sₚ(t)) dt = 1`.
-
-    This is the sharp step.  Bounding the integrand crudely by `exp(H_p)`
-    would give `e^{H_p}/(p+1) > 1` for `p ≥ 1` — too weak.  Here the integral
-    is evaluated EXACTLY by the fundamental theorem of calculus applied to
-    `1 - Eₚ`, whose endpoint values are `0` and `1 - Eₚ(1) = 1`. -/
-theorem integral_pow_mul_exp_expSumR (p : ℕ) :
-    ∫ t in (0:ℝ)..1, t ^ p * Real.exp (expSumR p t) = 1 := by
-  have hderiv : ∀ t ∈ Set.uIcc (0:ℝ) 1,
-      HasDerivAt (fun x => 1 - weierstrassFactorR p x)
-        (t ^ p * Real.exp (expSumR p t)) t := by
-    intro t _
-    have := (hasDerivAt_weierstrassFactorR p t).const_sub 1
-    simpa using this
-  have hint : IntervalIntegrable (fun t : ℝ => t ^ p * Real.exp (expSumR p t))
-      MeasureTheory.volume 0 1 := by
-    apply Continuous.intervalIntegrable
-    unfold expSumR
-    fun_prop
-  have := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hint
-  simpa using this
-
-/-! ### Step 3 — the termwise real bound on the complex exponent -/
-
-/-- `Re Sₚ(w) ≤ Sₚ(‖w‖)`: termwise, `Re(w^k) ≤ ‖w‖^k`. -/
-theorem re_expSum_le (p : ℕ) (w : ℂ) : (expSum p w).re ≤ expSumR p ‖w‖ := by
-  unfold expSum expSumR
-  rw [Complex.re_sum]
-  refine Finset.sum_le_sum fun k _ => ?_
-  have hk : (0:ℝ) < (k : ℝ) + 1 := by positivity
-  have hkc : ((k : ℂ) + 1) = ((((k : ℝ) + 1 : ℝ)) : ℂ) := by push_cast; ring
-  rw [hkc, Complex.div_ofReal_re]
-  have hre : (w ^ (k + 1)).re ≤ ‖w ^ (k + 1)‖ := Complex.re_le_norm _
-  have hnorm : ‖w ^ (k + 1)‖ = ‖w‖ ^ (k + 1) := by rw [norm_pow]
-  rw [hnorm] at hre
-  gcongr
-
-/-- `Sₚ` is monotone in its (nonnegative) real argument, so shrinking `‖z‖`
-    below `1` only shrinks the exponent. -/
-theorem expSumR_mono {p : ℕ} {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
-    expSumR p a ≤ expSumR p b := by
-  unfold expSumR
-  refine Finset.sum_le_sum fun k _ => ?_
-  have hk : (0:ℝ) < (k : ℝ) + 1 := by positivity
-  gcongr
-
-/-! ### Step 4 — integral representation and the estimate -/
+@[simp]
+theorem weierstrassFactor_apply_zero (p : ℕ) : weierstrassFactor p 0 = 1 := by
+  simp [weierstrassFactor]
 
 private theorem hasDerivAt_seg (p : ℕ) (z : ℂ) (t : ℝ) :
     HasDerivAt (fun r : ℝ => 1 - weierstrassFactor p ((r : ℂ) * z))
@@ -259,59 +167,5 @@ theorem oneSub_weierstrassFactor_eq_integral (p : ℕ) (z : ℂ) :
     (fun t _ => hasDerivAt_seg p z t) hint
   simpa using this.symm
 
-/-- **Weierstrass estimate.**  For `‖z‖ ≤ 1`, `‖1 - Eₚ(z)‖ ≤ ‖z‖^{p+1}`.
-
-    The constant is exactly `1` because the total mass
-    `∫₀¹ t^p exp(Sₚ(t)) dt` equals `1 - Eₚ(1) = 1` on the nose. -/
-theorem norm_one_sub_weierstrassFactor_le (p : ℕ) {z : ℂ} (hz : ‖z‖ ≤ 1) :
-    ‖1 - weierstrassFactor p z‖ ≤ ‖z‖ ^ (p + 1) := by
-  rw [oneSub_weierstrassFactor_eq_integral p z]
-  have hbound : ∀ t ∈ Set.Icc (0:ℝ) 1,
-      ‖z ^ (p + 1) * (t : ℂ) ^ p * Complex.exp (expSum p ((t : ℂ) * z))‖
-        ≤ ‖z‖ ^ (p + 1) * (t ^ p * Real.exp (expSumR p t)) := by
-    intro t ht
-    obtain ⟨ht0, ht1⟩ := ht
-    have hnormt : ‖((t : ℝ) : ℂ)‖ = t := by
-      rw [Complex.norm_real]
-      exact Real.norm_of_nonneg ht0
-    -- ‖exp(Sₚ(tz))‖ = exp(Re Sₚ(tz)) ≤ exp(Sₚ(‖tz‖)) ≤ exp(Sₚ(t))
-    have hre := re_expSum_le p ((t : ℂ) * z)
-    have hnz : ‖(t : ℂ) * z‖ ≤ t := by
-      rw [norm_mul, hnormt]
-      calc t * ‖z‖ ≤ t * 1 := by gcongr
-        _ = t := by ring
-    have hmono : expSumR p ‖(t : ℂ) * z‖ ≤ expSumR p t :=
-      expSumR_mono (norm_nonneg _) hnz
-    have hexp : ‖Complex.exp (expSum p ((t : ℂ) * z))‖ ≤ Real.exp (expSumR p t) := by
-      rw [Complex.norm_exp]
-      exact Real.exp_le_exp.mpr (hre.trans hmono)
-    rw [norm_mul, norm_mul, norm_pow, norm_pow, hnormt]
-    have hzp : (0:ℝ) ≤ ‖z‖ ^ (p + 1) := by positivity
-    have htp : (0:ℝ) ≤ t ^ p := by positivity
-    calc ‖z‖ ^ (p + 1) * t ^ p * ‖Complex.exp (expSum p ((t : ℂ) * z))‖
-        ≤ ‖z‖ ^ (p + 1) * t ^ p * Real.exp (expSumR p t) := by gcongr
-      _ = ‖z‖ ^ (p + 1) * (t ^ p * Real.exp (expSumR p t)) := by ring
-  have hintg : IntervalIntegrable
-      (fun t : ℝ => ‖z‖ ^ (p + 1) * (t ^ p * Real.exp (expSumR p t)))
-      MeasureTheory.volume 0 1 := by
-    apply Continuous.intervalIntegrable
-    unfold expSumR
-    fun_prop
-  have hintf : IntervalIntegrable
-      (fun t : ℝ => z ^ (p + 1) * (t : ℂ) ^ p * Complex.exp (expSum p ((t : ℂ) * z)))
-      MeasureTheory.volume 0 1 := by
-    apply Continuous.intervalIntegrable
-    unfold expSum
-    fun_prop
-  calc ‖∫ t in (0:ℝ)..1,
-            z ^ (p + 1) * (t : ℂ) ^ p * Complex.exp (expSum p ((t : ℂ) * z))‖
-      ≤ ∫ t in (0:ℝ)..1,
-            ‖z ^ (p + 1) * (t : ℂ) ^ p * Complex.exp (expSum p ((t : ℂ) * z))‖ :=
-        intervalIntegral.norm_integral_le_integral_norm (by norm_num)
-    _ ≤ ∫ t in (0:ℝ)..1, ‖z‖ ^ (p + 1) * (t ^ p * Real.exp (expSumR p t)) :=
-        intervalIntegral.integral_mono_on (by norm_num) hintf.norm hintg hbound
-    _ = ‖z‖ ^ (p + 1) := by
-        rw [intervalIntegral.integral_const_mul, integral_pow_mul_exp_expSumR]
-        ring
 
 end WeierstrassFactorEstimate

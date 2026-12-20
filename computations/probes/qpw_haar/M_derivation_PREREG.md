@@ -1,0 +1,4 @@
+# Preregistration: derive M (f_m = -q e_m e_{m+1}) from invariance (written before run, 2026-12-13)
+Algebraic reduction first (by hand, before running): z=bc is central in the zero-weight sector and a^m d^m = prod_{i=1..m}(1+q^(2i-1) z), so e_m = mu(P_m), f_m = mu(z P_m) for the linear functional mu(z^n)=h((bc)^n). Then R is trivial and M is equivalent to the closed form e_m = q^-m/[m+1]; it carries no extra content. Hence "derive M" = derive e_m.
+Hand derivation at m=1: (id (x) h)Delta(ad), coefficient of bc, gives mu(z) = -q e_1; with h(1)=1 this gives e_1 = 1/(1+q^2).
+Prediction P6: for each m<=4, the equations (id (x) h)Delta(a^m d^m) = e_m 1, read as linear equations in the unknowns mu(z^n), n<=m, determine mu(z^m) from mu(z^n), n<m (a triangular system with nonzero pivot), at q=3/2 and 2. Falsified if the pivot vanishes or the system under-determines mu(z^m).

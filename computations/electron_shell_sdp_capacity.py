@@ -46,18 +46,27 @@ from __future__ import annotations
 import os
 import sys
 
-import numpy as np
+import mpmath as mp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "substrate"))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "tools", "pyhecke", "python"))
+sys.path.insert(0, os.path.join(HERE, "..", "tools", "qou-substrate", "python"))
 
-from q_parameter import Q as q0, Q_INV as qi0, HA as h  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
+
+DPS = 85
+set_compute_dps(DPS)
+
+from q_parameter import q_at  # noqa: E402
 from pyhecke.lp_dual_solver import solve_operator_selection_lp  # noqa: E402
 
-q0, qi0, h = float(q0), float(qi0), float(h)
-z = q0**3 / (q0**2 + 1)
+q0 = q_at(DPS)
+qi0 = mp.mpf(1) / q0
+h = q0 - qi0
+z = q0 ** 3 / (q0 ** 2 + 1)
+_ZERO_TOL = mp.mpf("1e-70")
 
 
 def qintv(k):
@@ -67,28 +76,25 @@ def qintv(k):
 # NF basis [γ, σ₀, σ₁, L₊, L₋, e⁻] with Markov-trace weights (cost operator T).
 NF_BASIS = [(), (0,), (1,), (0, 1), (1, 0), (0, 1, 0)]
 NF_NAMES = ["γ", "σ₀", "σ₁", "L₊", "L₋", "e⁻"]
-# tr_M(e^-) = z*tr_M(sigma_0^2) = z(hz+1) = h*z^2 + z, from the defining
-# Markov property tr(x T_n y) = z tr(xy) with T^2 = hT + 1.  z^3 is the
-# tr(T_w) = z^len(w) guess: true for len <= 2 in H_3, false at len 3.
-# Independent of convention -- both steps hold for any value of z.
-# Prior audit: docs/audits/2026-05-19-trm5-markov-bug.md (bean qou-isu5).
-TR_M = np.array([1.0, z, z, z * z, z * z, h * z * z + z])
-OPS = [("σ₀⁻¹", 0, 1.0, -h), ("σ₁⁻¹", 1, 1.0, -h)]  # electron crossings
+TR_M = [mp.mpf(1), z, z, z * z, z * z, h * z * z + z]
+OPS = [("σ₀⁻¹", 0, mp.mpf(1), -h), ("σ₁⁻¹", 1, mp.mpf(1), -h)]  # electron crossings
 
 
 def hm(nf, c, d, g):
-    """Right-multiply NF vector by a Hecke generator (c·σ_g + d·1)."""
-    r = [0.0] * 6
+    """Right-multiply NF vector by a Hecke generator (c·σ_g + d·1) in 85-dps mpmath."""
+    c_m = mp.mpf(c)
+    d_m = mp.mpf(d)
+    r = [mp.mpf(0)] * 6
     if g == 0:
-        t = [(0, [(1, c), (0, d)]), (1, [(1, c * h), (0, c), (1, d)]),
-             (2, [(3, c), (2, d)]), (3, [(3, c * h), (2, c), (3, d)]),
-             (4, [(5, c), (4, d)]), (5, [(5, c * h), (4, c), (5, d)])]
+        t = [(0, [(1, c_m), (0, d_m)]), (1, [(1, c_m * h), (0, c_m), (1, d_m)]),
+             (2, [(3, c_m), (2, d_m)]), (3, [(3, c_m * h), (2, c_m), (3, d_m)]),
+             (4, [(5, c_m), (4, d_m)]), (5, [(5, c_m * h), (4, c_m), (5, d_m)])]
     else:
-        t = [(0, [(2, c), (0, d)]), (1, [(4, c), (1, d)]),
-             (2, [(2, c * h), (0, c), (2, d)]), (3, [(5, c), (3, d)]),
-             (4, [(4, c * h), (1, c), (4, d)]), (5, [(5, c * h), (3, c), (5, d)])]
+        t = [(0, [(2, c_m), (0, d_m)]), (1, [(4, c_m), (1, d_m)]),
+             (2, [(2, c_m * h), (0, c_m), (2, d_m)]), (3, [(5, c_m), (3, d_m)]),
+             (4, [(4, c_m * h), (1, c_m), (4, d_m)]), (5, [(5, c_m * h), (3, c_m), (5, d_m)])]
     for si, tgts in t:
-        if abs(nf[si]) < 1e-15:
+        if abs(nf[si]) < _ZERO_TOL:
             continue
         for ti, co in tgts:
             r[ti] += nf[si] * co
@@ -100,8 +106,8 @@ def hm_dict(t1, t2):
     for w1, c1 in t1.items():
         for w2, c2 in t2.items():
             w = w1 + w2
-            r[w] = r.get(w, 0.0) + c1 * c2
-    return {w: c for w, c in r.items() if abs(c) > 1e-15}
+            r[w] = r.get(w, mp.mpf(0)) + c1 * c2
+    return {w: c for w, c in r.items() if abs(c) > _ZERO_TOL}
 
 
 def reduce_nf(terms):
@@ -110,15 +116,15 @@ def reduce_nf(terms):
         changed = False
         new = {}
         for word, coeff in terms.items():
-            if abs(coeff) < 1e-15:
+            if abs(coeff) < _ZERO_TOL:
                 continue
             done = False
             for p in range(len(word) - 1):
                 if word[p] == word[p + 1]:
                     i = word[p]
                     pre, suf = word[:p], word[p + 2:]
-                    new[pre + (i,) + suf] = new.get(pre + (i,) + suf, 0) + coeff * h
-                    new[pre + suf] = new.get(pre + suf, 0) + coeff
+                    new[pre + (i,) + suf] = new.get(pre + (i,) + suf, mp.mpf(0)) + coeff * h
+                    new[pre + suf] = new.get(pre + suf, mp.mpf(0)) + coeff
                     done = changed = True
                     break
             if done:
@@ -129,45 +135,48 @@ def reduce_nf(terms):
                     nt = (b, a, b)
                     if nt < (a, b, a):
                         nw = word[:p] + nt + word[p + 3:]
-                        new[nw] = new.get(nw, 0) + coeff
+                        new[nw] = new.get(nw, mp.mpf(0)) + coeff
                         done = changed = True
                         break
             if not done:
-                new[word] = new.get(word, 0) + coeff
-        terms = {w: c for w, c in new.items() if abs(c) > 1e-15}
+                new[word] = new.get(word, mp.mpf(0)) + coeff
+        terms = {w: c for w, c in new.items() if abs(c) > _ZERO_TOL}
     return terms
 
 
-# Frobenius Gram G_{ij} = tr_M(b_i · b_j) over the NF basis.
-G = np.zeros((6, 6))
+# Frobenius Gram G_{ij} = tr_M(b_i · b_j) over the NF basis in 85-dps mpmath.
+G = [[mp.mpf(0)] * 6 for _ in range(6)]
 for i in range(6):
     for j in range(6):
-        nf = reduce_nf(hm_dict({NF_BASIS[i]: 1.0}, {NF_BASIS[j]: 1.0}))
-        vec = np.array([nf.get(b, 0.0) for b in NF_BASIS])
-        G[i, j] = sum(vec[k] * TR_M[k] for k in range(6))
+        nf = reduce_nf(hm_dict({NF_BASIS[i]: mp.mpf(1)}, {NF_BASIS[j]: mp.mpf(1)}))
+        vec = [nf.get(b, mp.mpf(0)) for b in NF_BASIS]
+        G[i][j] = mp.fsum(vec[k] * TR_M[k] for k in range(6))
 
 
 def build_nucleus(Z, N):
-    nf = [1, 0, 0, 0, 0, 0]
+    nf = [mp.mpf(1)] + [mp.mpf(0)] * 5
     pc, nc = 0, 0
+    one = mp.mpf(1)
+    zero = mp.mpf(0)
+    hhalf = h / 2
     for k in range(Z + N):
         ip = (k % 2 == 0 and pc < Z) or nc >= N
         for _ in range(3):
-            nf = hm(nf, 1, 0, 0); nf = hm(nf, 1, -h, 1)
-        nf = hm(nf, 1, 0, 0); nf = hm(nf, 1, -h / 2, 1); nf = hm(nf, 1, -h / 2, 0)
+            nf = hm(nf, one, zero, 0); nf = hm(nf, one, -h, 1)
+        nf = hm(nf, one, zero, 0); nf = hm(nf, one, -hhalf, 1); nf = hm(nf, one, -hhalf, 0)
         if ip:
-            nf = hm(nf, 1, 0, 0); nf = hm(nf, 1, 0, 0); pc += 1
+            nf = hm(nf, one, zero, 0); nf = hm(nf, one, zero, 0); pc += 1
         else:
             for _ in range(2):
-                nf = hm(nf, 1, 0, 0)
+                nf = hm(nf, one, zero, 0)
             nc += 1
     return nf
 
 
 def raw_gram_violation(nf):
     """Prior method: feasibility = raw Frobenius Gram Gx ≥ 0 (componentwise)."""
-    Gx = G @ np.array(nf)
-    return [(NF_NAMES[i], Gx[i]) for i in range(6) if Gx[i] < -1e-10]
+    Gx = [mp.fsum(G[i][j] * nf[j] for j in range(6)) for i in range(6)]
+    return [(NF_NAMES[i], Gx[i]) for i in range(6) if Gx[i] < -mp.mpf("1e-10")]
 
 
 def raw_gram_capacity(Z, N, max_e=20):
@@ -183,7 +192,7 @@ def raw_gram_capacity(Z, N, max_e=20):
 
 def main() -> int:
     print(f"  ELECTRON-SHELL SDP CAPACITY — formalize-first demo   "
-          f"q₀={q0:.6f}  z={z:.5f}\n")
+          f"q₀={float(q0):.6f}  z={float(z):.5f}\n")
 
     # --- §1  Raw-Gram "capacity" (the prior method — the artifact) ----------
     print("### §1  Naive 'capacity' = first raw-Gram Gx≥0 violation (the artifact)")
@@ -200,17 +209,13 @@ def main() -> int:
     print("    warns against ('opposite conclusion on the raw Gram matrix').\n")
 
     # --- §2  Canonical confinement-SDP dual σ_F = n_target·y₀* --------------
-    #   The selection principle is the DUAL objective, not raw-Gram feasibility.
-    #   Cost T = Markov weights TR_M; G = Frobenius Gram. Sweep n_target as the
-    #   dressing-level proxy (A+Z grows with dressing) → σ_F monotone, FEASIBLE
-    #   throughout, with active set = binding multiplicity μ.
     print("### §2  Canonical confinement-SDP dual (the selection principle)")
     print("| n_target (dressing proxy) | σ_F = n_t·y₀* | y₀* | μ=|active| | gap | feasible |")
     print("|--:|--:|--:|--:|--:|:--:|")
     prev = None
     monotone = True
-    for n_target in [1.0, 2.0, 3.0, 4.0, 6.0, 8.0, 10.0]:
-        r = solve_operator_selection_lp(TR_M, G, n_target)
+    for n_target in [1, 2, 3, 4, 6, 8, 10]:
+        r = solve_operator_selection_lp(TR_M, G, mp.mpf(n_target), backend="clarabel")
         d = r.to_dict() if hasattr(r, "to_dict") else r
         sigma_F = d["dual_obj"]
         mu = len(d.get("active_set", []))

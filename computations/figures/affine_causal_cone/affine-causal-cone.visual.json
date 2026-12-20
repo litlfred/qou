@@ -1,0 +1,45 @@
+{
+ "$schema": "figure-visual/draft (cat-harness-tools#2566)",
+ "figure": "fig:affine-causal-cone",
+ "need": {
+  "audience": "a reader of the information-theory chapter",
+  "purpose": "see the causal cone of the f_q iteration and how its slope c_q = 1/(q − 1) depends on q",
+  "point": "Each f_q step advances the Reeb phase by ħ_q and correlates neighbouring fibres at weight q⁻¹, so the cone of influence has slope c_q = q⁻¹/ħ_q = 1/(q − 1): wide as q → 1⁺ (heat death) and narrow as q → ∞ (Big Bang).",
+  "placement": "information-theory/speed-of-light-regimes-lieb-robinson; brings-surface/light-cone-affine",
+  "medium": [
+   "web",
+   "print"
+  ],
+  "kind": "math"
+ },
+ "spec": {
+  "sources": [
+   "def:information-speed-of-light",
+   "ex:q-connection",
+   "owner ruling 2026-11-28 (Big Bang q → ∞, heat death q → 1⁺)"
+  ],
+  "parameters": {
+   "q": "illustrative 3/2, 2, 3 (c_q = 2, 1, 1/2)",
+   "lattice": "fibres x ∈ [−8, 8], ticks t = 0..6"
+  },
+  "mustShow": [
+   "M1 Space-time lattice of fibres × ticks per q.",
+   "M2 The cone |x| ≤ c_q·n drawn with its exact slope.",
+   "M3 c_q written as an exact rational in each panel.",
+   "M4 An arrow of q labelled toward heat death (q → 1⁺) and Big Bang (q → ∞)."
+  ],
+  "invariants": [
+   "I1 c_q = q⁻¹/(1 − q⁻¹) = 1/(q − 1)",
+   "I2 fibres reached after t ticks = 2⌊c_q t⌋ + 1 (capped at 17)"
+  ],
+  "claims": [
+   {
+    "text": "c_q = 1/(q − 1)",
+    "status": "proved",
+    "ref": "def:information-speed-of-light"
+   }
+  ]
+ },
+ "rule": "Owner 2026-11-29: snapshots of live simulations; any q is illustrative and labelled, never q0; exact arithmetic (BigInt rationals in the page, sympy/mpmath mirror).",
+ "note": "Lieb–Robinson shading left out: the block states no explicit bound to draw."
+}

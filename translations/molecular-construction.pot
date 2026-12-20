@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.413Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -31,7 +31,12 @@ msgstr ""
 
 #: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
 msgctxt "title"
-msgid "Electron shells and bonding capacity"
+msgid "Electron shells, self-square $2n^2$ capacity, and $\\Phi_1$ shell filling"
+msgstr ""
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Quotient-atom Hecke normal forms and Bruhat palindromicity"
 msgstr ""
 
 #: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
@@ -56,7 +61,12 @@ msgstr ""
 
 #: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
 msgctxt "title"
-msgid "Water: $C_{2v}$ from the assembly projector"
+msgid "Water: $C_{2v}$ bent geometry and tetrahedral hydrogen-bond directions"
+msgstr ""
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Domain-weighted VSEPR angles, Kutzelnigg rehybridization, and Pauling ice entropy"
 msgstr ""
 
 #: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts

@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a [quantum observable universe](quantum-observable-universe:def:quantum-observable-universe) with $\chi(A) \neq 0$ and obstruction class $\kappa_0 = e(\xi) \in H^2(\mathcal{S}, \mathbb{G}_m)$ ([quantum characteristic classes](quantum-observable-universe:def:quantum-characteristic-classes)). Assume:
+Let $(\mathbf{C}, A, \tau)$ be a [quantum observable universe](#quantum-observable-universe:def:quantum-observable-universe) with $\chi(A) \neq 0$ and obstruction class $\kappa_0 = e(\xi) \in H^2(\mathcal{S}, \mathbb{G}_m)$ ([quantum characteristic classes](#quantum-observable-universe:def:quantum-characteristic-classes)). Assume:
 
 - **(H-HKR)** the Hochschild--Kostant--Rosenberg comparison identifies the space of intrinsic $q$-curvatures $HH^2(\mathcal{U}_q, \mathrm{Ad})$ with $H^2(\mathcal{S}, \mathbb{G}_m)$, by an isomorphism $\Theta$ sending the intrinsic curvature to $\kappa_0$;
 - **(H-tr)** the trace $\mathrm{tr} \colon H^2(\mathcal{S}, \mathbb{G}_m) \to \mathbb{Z}$ is an isomorphism, with $\mathrm{tr}(\kappa_0) = \chi(A)$.
@@ -12,6 +12,6 @@ Then:
 3. At Kummer level $n$, the class $\kappa_0 \bmod n \in H^2(\mathcal{S}, \mathbb{G}_m)/n$ vanishes if and only if $n \mid \chi(A)$. Thus $q$-flat $G_q$-connections lift to level $n$ only when $n$ divides $|\chi(A)|$.
 4. For $\chi(A) \neq 0$ and every $N$, there is a Kummer level $n > N$ with $n \nmid \chi(A)$ and $\kappa_0 \not\equiv 0 \pmod n$; this is the perpetual obstruction.
 
-The source also states that lifting a $q$-flat connection through the [brane](quantum-observable-universe:rem:glossary-brane) tower to level $n$ requires $\kappa_0 \in n\,H^2(\mathcal{S}, \mathbb{G}_m)$, and that the obstruction holds at a density-$1$ set (cofinitely many) of levels; neither is proved here.
+The source also states that lifting a $q$-flat connection through the [brane](#quantum-observable-universe:rem:glossary-brane) tower to level $n$ requires $\kappa_0 \in n\,H^2(\mathcal{S}, \mathbb{G}_m)$, and that the obstruction holds at a density-$1$ set (cofinitely many) of levels; neither is proved here.
 
 The reduction is taken in $H^2(\mathcal{S}, \mathbb{G}_m)/n$, not in $H^2(\mathcal{S}, \mu_n)$: the Kummer sequence embeds $H^2(\mathcal{S}, \mathbb{G}_m)/n$ in $H^3(\mathcal{S}, \mu_n)$.

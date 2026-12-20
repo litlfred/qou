@@ -21,4 +21,8 @@ export default proposition({
     "okounkov-vershik1996",
     "kassel1995",
   ],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/pawlowski-leitner-inner-product-0.svg", blockIndex: 0, hash: "8e1ade416d27" },
+  ],
+
 });

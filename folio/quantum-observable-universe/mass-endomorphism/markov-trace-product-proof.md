@@ -22,7 +22,7 @@ Induction from $\mathrm{tr}_M(x_{-1}) = \mathrm{tr}_M(1) = 1$ up to
 $k = n-2$ gives the product formula. A cyclic rotation of $\beta$ has
 the same trace because $\mathrm{tr}_M$ is a trace.
 
-## Scope: monotone words and their rotations only
+**Scope: monotone words and their rotations only**
 
 The induction uses that every letter of $\sigma_k$ lies to the right of
 every letter of $\sigma_0, \ldots, \sigma_{k-1}$. For a word in which

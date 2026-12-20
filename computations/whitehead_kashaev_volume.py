@@ -44,13 +44,10 @@ import mpmath as mp
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps  # noqa: E402
 
-# Precision must be raised HERE, not in main(): the 25-digit constant below is
-# built at import time, and at mpmath's default 15 dps it would be frozen at
-# 53 bits with 9 of its digits discarded. main() sets the same 50.
-mp.mp.dps = 50
+set_compute_dps(85)
 
-# Vol(Whitehead) = 4·Catalan = volume of the regular ideal octahedron.
-VOL_WHITEHEAD = mp.mpf("3.663862376708876060218414")  # = 4·G, SnapPy 3.66386238
+# Vol(Whitehead) = 4·Catalan = volume of the regular ideal octahedron (exact closed form).
+VOL_WHITEHEAD = 4 * mp.catalan
 
 
 # ── Part 0: re-validation harness on the figure-eight (known-good) ──
@@ -103,7 +100,7 @@ def volume_from_kashaev(kashaev_fn, Ns):
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     print("\n  WHITEHEAD link — colored Jones / Kashaev reconstruction")
     print(f"  Vol(Whitehead) target = 4·G = {float(VOL_WHITEHEAD):.10f}  (regular ideal octahedron)\n")
 
@@ -141,11 +138,11 @@ def main() -> int:
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
     import os as _os  # noqa: E402 -- provenance stamp
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json as _atomic_write_json
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=2))
+    _atomic_write_json(out, witness)
     print(f"  Witness: {out}")
     return 0 if ok else 1
 

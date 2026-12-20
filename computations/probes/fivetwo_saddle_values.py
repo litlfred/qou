@@ -171,7 +171,8 @@ def _self_check():
     literal that is `1.08e-4` away; the claim was prose, so nothing caught
     it. These gates exist so the next such slip fails loudly.
     """
-    set_compute_dps()
+    import json
+    set_compute_dps(85)
     y1, y2, y3 = saddle_roots()
     ok = True
 
@@ -189,8 +190,10 @@ def _self_check():
          < mp.mpf("1e-30"))
 
     # attribution of the extraction convention to the correct legacy literal
+    _prov_wit = json.loads((_Path(__file__).resolve().parent / "qbeta-5two-saddle-sum-rule-and-provenance.witness.json").read_text(encoding="utf-8"))
+    _legacy_im_v1 = mp.mpf(str(_prov_wit["data"]["provenance"]["legacy_im_V1"]))
     d_dom = abs(ext - mp.mpf("1.37919426157"))     # V_DOM, median-Borel probe
-    d_v1 = abs(ext - mp.mpf("1.3790860299"))       # legacy Im V₁
+    d_v1 = abs(ext - _legacy_im_v1)                # legacy Im V₁
     gate("extraction identifies V_DOM 1.37919426157",
          d_dom < mp.mpf("5e-8"), f"  (|Δ| = {mp.nstr(d_dom, 4)})")
     gate("extraction does NOT identify legacy Im V₁ 1.3790860299",

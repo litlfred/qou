@@ -1,5 +1,23 @@
 """
+AUDIT-ONLY INPUT (CLASS-A, bean qou-cuur). This script reads
+`delta-lambda-empirical-tabulation.witness.json`, whose Delta_lambda values
+are TARGETS solved from CODATA masses, Sum c_lambda * Delta_lambda =
+(M_CODATA - constituent) / m_e, not predictions. Everything computed here
+inherits that status: an empirical-fit diagnostic, never a production input.
+See the CLASS-A banner of `delta_lambda_empirical_tabulation.py`.
+
 delta_lambda_two_factor_phase2.py — Phase 2 of the closed-forms workplan.
+
+⚠ **Class-A discipline status (audit-only, inherited).**  This script's
+input table is the empirical Δ_λ of
+`delta_lambda_empirical_tabulation.py`, which solves
+Σ c_λ·Δ_λ = (M_CODATA − constituent)/m_e: the Δ_λ values are *targets
+fitted to CODATA* (CODATA m_p, m_n are inputs beyond CAL-1/2/3), not
+predictions.  Every V(K) and c_λ fitted here inherits that status.
+Nothing in this file is a production prediction, and no production
+pipeline may consume its witness.  See the CLASS-A banner of
+`delta_lambda_empirical_tabulation.py` and
+docs/audits/2026-08-16-colour-level-and-tln-compute.md (TASK 0).
 
 Tests the **two-factor closure form**
 
