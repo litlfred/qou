@@ -5154,6 +5154,12 @@ import QOU.Transcendental.Nuclear.BondDecayRates
 import QOU.Transcendental.Nuclear.BondScaleUniversality
 import QOU.Transcendental.Nuclear.BondWordOptionsReal
 import QOU.Transcendental.Nuclear.BoostFactorNZNormalization
+import QOU.Transcendental.Nuclear.BoostFactorNZNormalization.BoostFactorSqrtTwo
+import QOU.Transcendental.Nuclear.BoostFactorNZNormalization.CuspPotentialPos
+import QOU.Transcendental.Nuclear.BoostFactorNZNormalization.CuspShapeEqSinPiDivThree
+import QOU.Transcendental.Nuclear.BoostFactorNZNormalization.CuspShapeEqTwoMulPot
+import QOU.Transcendental.Nuclear.BoostFactorNZNormalization.CuspShapePos
+import QOU.Transcendental.Nuclear.BoostFactorNZNormalization.ShapeOverPotEqTwo
 import QOU.Transcendental.Nuclear.BraidImageEigenphaseAlgebraic
 import QOU.Transcendental.Nuclear.BraidImageEigenphaseExclusion
 import QOU.Transcendental.Nuclear.BraidImageEigenphaseExclusion.CosNegTwoPiMul
