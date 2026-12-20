@@ -15,7 +15,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-quantum-gauge-group-maximal-torus"
   ],
-  "leanVerified": true,
   "text": "quantum-gauge-group-maximal-torus-proof.md",
   "provenance": "authored"
 }
