@@ -1198,6 +1198,7 @@ import QOU.Core.LogFormUniqueness
 import QOU.Core.LogSinCut
 import QOU.Core.MagicNumbersBring
 import QOU.Core.MarginalRatioExtensivity
+import QOU.Core.MarkovConventionKernel
 import QOU.Core.MarkovTrace
 import QOU.Core.MassComparison
 import QOU.Core.MassComputationChainRoadmap
@@ -1206,12 +1207,14 @@ import QOU.Core.MassiveKenyonChainReal
 import QOU.Core.MathConstants
 import QOU.Core.MatrixPolynomialConj
 import QOU.Core.MertensEpsForm
+import QOU.Core.MilnorVassilievDegree
 import QOU.Core.MobiusDivisionRing
 import QOU.Core.MobiusKernel
 import QOU.Core.MobiusMutualChannelAlgebra
 import QOU.Core.MonomialAlgebraicCut
 import QOU.Core.MultiplicativeFormalGroupDomain
 import QOU.Core.MultiplicityNotExtensiveCuts
+import QOU.Core.MuCubicRootRealPart
 import QOU.Core.NSymHostStructure
 import QOU.Core.NSymSlotDerivation
 import QOU.Core.NSymTraceAlgebra
@@ -1367,6 +1370,7 @@ import QOU.Core.TarskiSignUnbounded
 import QOU.Core.TauComplexity
 import QOU.Core.TetHolonomy
 import QOU.Core.TetTileGroup
+import QOU.Core.OrderedRingConvexity
 import QOU.Core.ThetaStep
 import QOU.Core.TowerDissipativeReadings
 import QOU.Core.TowerHeightAttack
@@ -1407,6 +1411,7 @@ import QOU.Core.WedderburnBlockDecomposition
 import QOU.Core.WeightTwoMotivicLayer
 import QOU.Core.WeightTwoPeriodEval
 import QOU.Core.WeightedBorelCoeff
+import QOU.Core.WeightedKernelSign
 import QOU.Core.WhiteheadDeformationCurve
 import QOU.Core.WholeWordRatioBound
 import QOU.Core.WoronowiczHeckeWedge
