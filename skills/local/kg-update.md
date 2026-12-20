@@ -104,6 +104,11 @@ on gh-pages and re-published on each push.
   label and no `Preview: no` reason, add the label and ask for the preview
   link before review sign-off. The preview is review help, never a merge gate:
   only the KG JSON-LD check (and `merge:guard`) block a merge.
+- **Size:** a preview stores only the files that differ from the live site
+  (the platform's `staging-share.ts`; a worker serves the rest), and the
+  publisher refuses one that would still store over 200 MB. Full-copy
+  previews took gh-pages past GitHub Pages' 1 GB limit on 2026-12-15, and the
+  live site stopped deploying until `branches/` was deleted.
 - **Housekeeping** (`.github/workflows/preview-index.yml`, after each Site
   publish run and each PR close): writes `branches/index.jsonld` (the list
   the review page reads), removes a preview from gh-pages once its PR closes
