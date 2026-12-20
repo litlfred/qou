@@ -101,4 +101,30 @@ theorem even_twist_triple_excess_pos {A : Type*} [Ring A] [Algebra ℝ A]
     positivity
   nlinarith [mul_pos hsq hpos]
 
+/-- **Shortest even twist has least action (archimedean).** Over `ℝ`, if
+`q > qi` (so `q > 1` when `q * qi = 1` and `q > 0`), `tr 1 > 0` and `tr T > 0`,
+then every `f k` is positive and `f` is strictly increasing. -/
+theorem even_twist_trace_strictMono {A : Type*} [Ring A] [Algebra ℝ A]
+    (q qi : ℝ) (hq : q * qi = 1) (hgt : qi < q) (T : A)
+    (hT : T * T = (q - qi) • T + 1) (tr : A →ₗ[ℝ] ℝ)
+    (h1 : 0 < tr 1) (hz : 0 < tr T) :
+    ∀ k : ℕ, 0 < evenTwistTrace tr T k ∧
+      evenTwistTrace tr T k < evenTwistTrace tr T (k + 1) := by
+  have hh : 0 < q - qi := sub_pos.mpr hgt
+  have f0 : evenTwistTrace tr T 0 = tr 1 := by simp [evenTwistTrace]
+  have f1 : evenTwistTrace tr T 1 = (q - qi) * tr T + tr 1 := by
+    simp [evenTwistTrace, pow_two, hT, map_add, map_smul]
+  intro k
+  induction k with
+  | zero =>
+    refine ⟨by rw [f0]; exact h1, ?_⟩
+    rw [f0, zero_add, f1]; nlinarith [mul_pos hh hz]
+  | succ n ih =>
+    obtain ⟨hpos, hlt⟩ := ih
+    have hd := even_twist_trace_second_difference q qi hq T hT tr n
+    have hsq : 0 < (q - qi) ^ 2 := by positivity
+    have hpos' : 0 < evenTwistTrace tr T (n + 1) := lt_trans hpos hlt
+    refine ⟨hpos', ?_⟩
+    nlinarith [mul_pos hsq hpos']
+
 end QOU.ParticleInteractions.EvenTwistActionConvexity

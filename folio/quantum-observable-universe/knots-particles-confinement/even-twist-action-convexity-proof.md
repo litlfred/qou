@@ -11,3 +11,5 @@ For item 2, multiply that relation by $X^k$: $X^{k+2} + X^k = (q^2 + q^{-2})X^{k
 Item 3 is item 2 with $2f(k+1)$ subtracted from both sides, using $q^2 + q^{-2} - 2 = (q - q^{-1})^2$. Item 4 is item 3 at $k = 2$, rearranged. Item 5 follows from item 4: a nonzero real square is positive and $f(3) > 0$, so the right-hand side of item 4 is positive.
 
 Item 5 compares two triples with the same total twist $k_1 + k_2 + k_3 = 9$: under its hypotheses the electroweak triple $(2,3,4)$ has the larger total trace, so minimising the total trace over these two picks $(3,3,3)$, three copies of $T(2,6)$.
+
+For item 6, write $d(k) = f(k+1) - f(k)$. First $f(0) = \mathrm{tr}(1) > 0$ and $f(1) = \mathrm{tr}(T^2) = (q - q^{-1})\,\mathrm{tr}(T) + \mathrm{tr}(1)$, so $d(0) = (q - q^{-1})\,\mathrm{tr}(T) > 0$. Item 3 says $d(k+1) = d(k) + (q - q^{-1})^2 f(k+1)$. If $f(k) > 0$ and $d(k) > 0$, then $f(k+1) = f(k) + d(k) > 0$, and so $d(k+1) > d(k) > 0$. Induction on $k$ gives both claims. The factor $(q - q^{-1})^2 = \frac{(q-1)^2}{q}\cdot\frac{(q+1)^2}{q}$ is positive exactly when $q \neq 1$ (for $q > 0$): convexity and the strict growth come from the same positive quantity.

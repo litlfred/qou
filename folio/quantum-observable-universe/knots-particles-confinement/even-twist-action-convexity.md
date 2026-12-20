@@ -8,3 +8,4 @@ $$
   f(2) + f(3) + f(4) - 3f(3) = (q - q^{-1})^2 f(3).
 $$
 5. *If $R = \mathbb{R}$, $q \ne \pm 1$ and $f(3) > 0$, then $3f(3) < f(2) + f(3) + f(4)$.*
+6. *If $R = \mathbb{R}$, $q > q^{-1}$, $\mathrm{tr}(1) > 0$ and $\mathrm{tr}(T) > 0$, then $f(k) > 0$ and $f(k) < f(k+1)$ for every $k \ge 0$: the shortest even twist has the least trace.*
