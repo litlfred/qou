@@ -5656,6 +5656,11 @@ import QOU.Transcendental.Realisation.PolynomialCutRealisation
 import QOU.Transcendental.Realisation.RealSqrt
 import QOU.Transcendental.Realisation.RiemannXiRealisation
 import QOU.Transcendental.RpowSqrtHelpers
+import QOU.Transcendental.RpowSqrtHelpers.RealRpowHalfEqSqrt
+import QOU.Transcendental.RpowSqrtHelpers.RealRpowNegHalfEq
+import QOU.Transcendental.RpowSqrtHelpers.RealLtSqrtOfSqLt
+import QOU.Transcendental.RpowSqrtHelpers.RealSqrtLtOfLtSq
+import QOU.Transcendental.RpowSqrtHelpers.SqrtAddInvGeTwo
 import QOU.Transcendental.SqueezeModulus
 import QOU.Transcendental.StandardModel.AlphaEmBlochSuslinRealBridge
 import QOU.Transcendental.StandardModel.AlphaEmDysonChain

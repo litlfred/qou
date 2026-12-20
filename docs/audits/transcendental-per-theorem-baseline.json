@@ -592,7 +592,7 @@
   "QOU/Transcendental/QCalculus/MTowerPrefactorReal.lean": 1,
   "QOU/Transcendental/QCalculus/ModularDoubleShiftCocycle.lean": 1,
   "QOU/Transcendental/QPlancherelSqrtBridge.lean": 1,
-  "QOU/Transcendental/RpowSqrtHelpers.lean": 6,
+  "QOU/Transcendental/RpowSqrtHelpers.lean": 1,
   "QOU/Transcendental/SqueezeModulus.lean": 5,
   "QOU/Transcendental/StandardModel/AlphaEmDysonChain.lean": 7,
   "QOU/Transcendental/StandardModel/AlphaEmT35Linchpin.lean": 2,
