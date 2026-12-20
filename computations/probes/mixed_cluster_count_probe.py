@@ -137,11 +137,15 @@ from codata_constants import (
 )
 from codata_constants import AME_B_HE3_MEV_VALIDATION  # noqa: E402  (AME registry)
 
-mp.mp.dps = 30
+# SW jet-prolongation periods a_D(n) = (1/n) sum_{lambda |- n} dim_q V_lambda,
+# computed by binding_manybody_jet_filtration.a_D (was typed to 5 digits;
+# bean qou-q5pf). Imported before the dps is set: the module sets its own.
+from binding_manybody_jet_filtration import a_D as _a_D  # noqa: E402
 
-# SW jet-prolongation periods, transcribed from binding_manybody_jet_filtration.
-A_D = {2: mp.mpf("1.0"), 3: mp.mpf("1.3370"), 4: mp.mpf("2.5328"),
-       5: mp.mpf("5.3761"), 6: mp.mpf("13.5598")}
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()  # package default (70); was a hardcoded 30 (bean qou-q5pf)
+
+A_D = {n: +_a_D(n) for n in (2, 3, 4, 5, 6)}
 
 # (Z, N, B_AME in MeV). AME2020.
 ISO = {"D": (1, 1, AME_B_DEUTERON_MEV_VALIDATION), "T": (1, 2, AME_B_TRITIUM_MEV_VALIDATION),

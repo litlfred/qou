@@ -1,5 +1,7 @@
 import QOU.Transcendental.Core.ComplexGeometricMajorantLocatedCut
 import QOU.Transcendental.Nuclear.C1ConnectionAnalyticDischarge
+import QOU.Transcendental.Nuclear.C1ConnectionAnalyticDischarge.ZeroSideSeriesZero
+import QOU.Transcendental.Nuclear.C1ConnectionAnalyticDischarge.ConnChiC1ConnMatrixEqClosedForm
 
 /-!
 # The C1 connection's `0`-side and `∞`-side power series as located cuts

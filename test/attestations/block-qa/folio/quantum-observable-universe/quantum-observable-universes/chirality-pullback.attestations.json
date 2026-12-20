@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/chirality-pullback",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/chirality-pullback"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b60759b6ed75",
+          "ts": "106645a5db80"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-16075",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-20T11:54:09.000Z",
+        "reviewed_sha": "444a2adbe5c5919df7bb739549f53ec24da32395",
+        "evidence": "Statement: for a presheaf M of commutative monoids and a presheaf V of commutative rings with self-restricting loop value δ on a distributive lattice with ⊥: (1) units form a presheaf of groups, restriction commutes with inversion; (2) binary-join unique gluing of M passes to units; (3) forgetting addition keeps the underlying presheaf of sets; (4) each root u of u²+δu+1 is a unit with inverse −u−δ, injectively and naturally; (5) gluing of V gives gluing of roots and of units. Lean (T0ChiralityPullback.lean, sorry-free; T2CausalChiralitySheaf.lean's only 'sorry' is a docstring word): setting DistribLattice α, OrderBot α, VacuumPresheaf has res_δ (δ restricts to itself), BinaryGluing is ∃! along a⊔b. Item 1 = MonoidPresheaf.units (objects (M.mon a)ˣ, res = Units.map) + units_res_inv; item 2 = units_binaryGluing; item 3 = toMonoidPresheaf_toPresheaf (rfl); item 4 = rootUnit, rootUnit_partner, rootUnit_injective, rootUnit_res; item 5 = lean.ref VacuumPresheaf.descent_both_levels : V.toPresheaf.BinaryGluing → V.ChiralityDescent ∧ V.toMonoidPresheaf.units.BinaryGluing. All five items match with the same hypotheses; non-vacuous (ChiralityDescent is roots.BinaryGluing, a real ∃! gluing statement; units_binaryGluing builds the inverse by gluing inverses and uniqueness, exactly as the narrative proof says). Caveat, not a disagreement: the lean.ref declaration itself states only item 5; items 1-4 are the named sibling declarations in the same file rather than a bundled conjunction (unlike cup_eigenspace_vacuum_algebra); .ts validation is 'not_checked'. Narrative proof matches the Lean route item by item ((2) via y, y' and uniqueness giving yy' = y'y = 1; (4) by u(−u−δ)=1). Diff check: only line 1 changed, removing the leading '**Proposition.** '; no mathematics changed. Lean not rebuilt here (no elan/lake toolchain in this container); judged by reading the source."
+      }
+    ]
+  }
+}
