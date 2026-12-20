@@ -581,7 +581,7 @@
   "QOU/Transcendental/QCalculus/GaroufalidisWheelerSlashReal.lean": 5,
   "QOU/Transcendental/QCalculus/HabiroBracketFamily.lean": 2,
   "QOU/Transcendental/QCalculus/HabiroZetaFamily.lean": 3,
-  "QOU/Transcendental/QCalculus/HadamardAssembly.lean": 5,
+  "QOU/Transcendental/QCalculus/HadamardAssembly.lean": 0,
   "QOU/Transcendental/QCalculus/HadamardMinimumModulus.lean": 1,
   "QOU/Transcendental/QCalculus/HadamardQuotient.lean": 25,
   "QOU/Transcendental/QCalculus/MTowerPrefactorReal.lean": 1,
