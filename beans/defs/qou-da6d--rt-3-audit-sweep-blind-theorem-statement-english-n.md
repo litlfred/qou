@@ -2,7 +2,7 @@
 # qou-da6d
 $schema: bean/1.0.0
 title: 'RT-3 (Audit Sweep): Blind `Theorem Statement <-> English Narrative Proof` Bidirectional Mathematical Self-Consistency'
-status: todo
+status: in-progress
 type: task
 priority: critical
 created_at: 2026-11-19T16:50:59Z
@@ -98,3 +98,7 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 - 20 blocks (247 of 849 total), PR #16071, doc docs/audits/2026-12-19-roundtrip-blind-audit-pass12.md. Classes 18G 1A 1T 0W.
 - Verified: prop:electron-period-base is a field projection; prop:fcc-gamow-teller-selection magic-number rule reproduces the observed list; prop:exterior-square-borromean proof carries an alpha_EM interpretation; prop:content-keyed-interface-refuted is a one-line no-go.
 - Bean stays open.
+
+
+## 2026-12-20 pass 13 claimed
+Claimed by thread "Plan the paper's illustrations" (prose lane), branch claude/rt3-pass13-2026-12-20. Draw: `roundtrip-blind-sample.py 40 --offset 230`, first 20 not in passes 1-12. Previous runner quiet since 2026-12-19T18:55Z.
