@@ -1,6 +1,8 @@
 import BraidKnotOctonion.WhiteheadJonesLaurent
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadBraidVolumeConjecture
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadBraidVolumeConjecture.WhiteheadBraidVolumeConjecture
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma1RootOfUnityKashaev
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma1RootOfUnityKashaev.VdvWhiteheadLinkJonesAtKashaevPoint
 
 /-!
 # The Whitehead-braid Laurent polynomial at the Kashaev point
