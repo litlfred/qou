@@ -346,3 +346,4 @@ Merged #16129 and #16141. qou-pz4m completed.
 - 2026-12-20 18:12Z: PR #16386 merged (weight-value transport probe + Lean in convention D). 18:15Z: PR #16413 merged (probe-d attribution pins its historical value). Work item qou-w3dm.
 
 - 2026-12-20 18:52Z: PR #16461 merged (paper V_(2,1) character difference restated for the canonical alternating-core words, owner card "Restate for current word"). Work item qou-w3dm.
+- 2026-12-20: PR #16392 merged (#4404 c3 baseline in convention D, 3 deltalambda probes). Work item qou-w3dm.
