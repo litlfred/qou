@@ -1,0 +1,106 @@
+{
+ "description": "Scale-ladder coverage: discriminating power of the Sweedler threshold menus behind the conditional neutrino seesaw and heavy-quark comparisons (scope-(a)).",
+ "preregistration": "docs/preregistrations/2026-12-13-scale-ladder-coverage.md",
+ "scriptFile": "computations/probes/sm_closure/scale_ladder_coverage_probe.py",
+ "scriptHash": "c3630136cfca",
+ "inputs": {
+  "weinberg-two-stage-chiral-threshold.witness.json": "8edc05ff4608",
+  "seesaw-pmns-weinberg-lock.witness.json": "9b2df735166c"
+ },
+ "ladder": {
+  "single_step_ratio": "4.3093704981088130808",
+  "even_step_ratio": "18.570674089970599765",
+  "window_single_W": "2.0759023334706315323",
+  "window_even_W": "4.3093704981088130808"
+ },
+ "sin2_table": {
+  "cells": 96,
+  "min": "0.22372282633631123992",
+  "max": "0.25309869079137098796",
+  "p10": "0.23008692439878531397",
+  "p90": "0.2496870166915663399",
+  "comparison_value_from_witness": "0.23122",
+  "within_counts": {
+   "0.1pct": 1,
+   "0.5pct": 11,
+   "1pct": 16
+  },
+  "best_cell": "LR_Triplet_Seesaw_DParity__NH2__MR_Sweedler_k14_7hop__MU_Lambda_EWB_cubic",
+  "observed_best_rel": "0.00033606889900378335807",
+  "flat_density_expected_best_rel": "0.00054478247307344772547",
+  "top10": [
+   {
+    "cell": "LR_Triplet_Seesaw_DParity__NH2__MR_Sweedler_k14_7hop__MU_Lambda_EWB_cubic",
+    "rel": "0.000336069"
+   },
+   {
+    "cell": "LR_Triplet_Seesaw_DParity__NH2__MR_Sweedler_k14_7hop__MU_Sweedler_k21",
+    "rel": "0.00107998"
+   },
+   {
+    "cell": "LR_Doublet_DParity__NH2__MR_Sweedler_k15_color_bring__MU_Seesaw_Sweedler12",
+    "rel": "0.0015615"
+   },
+   {
+    "cell": "LR_Doublet_DParity__NH1__MR_Sweedler_k15_color_bring__MU_Lambda_EWB_cubic",
+    "rel": "0.0015975"
+   },
+   {
+    "cell": "LR_Bidoublet_Core__NH1__MR_Sweedler_k15_color_bring__MU_Seesaw_Sweedler12",
+    "rel": "0.00212312"
+   },
+   {
+    "cell": "LR_Triplet_Seesaw_DParity__NH2__MR_Sweedler_k15_color_bring__MU_Sweedler_k20_lcm45",
+    "rel": "0.00238409"
+   },
+   {
+    "cell": "LR_Triplet_Seesaw_DParity__NH1__MR_Sweedler_k15_color_bring__MU_Sweedler_k20_lcm45",
+    "rel": "0.00250629"
+   },
+   {
+    "cell": "LR_Doublet_DParity__NH1__MR_Sweedler_k15_color_bring__MU_Sweedler_k21",
+    "rel": "0.00271011"
+   },
+   {
+    "cell": "LR_Bidoublet_Core__NH2__MR_Sweedler_k15_color_bring__MU_Seesaw_Sweedler12",
+    "rel": "0.00276726"
+   },
+   {
+    "cell": "LR_Triplet_Seesaw_DParity__NH1__MR_Sweedler_k14_7hop__MU_Sweedler_k21",
+    "rel": "0.00348437"
+   }
+  ]
+ },
+ "seesaw_arms": {
+  "Arm_S1_MR_k14_q0_framed_tau_Hecke4h2": {
+   "sqrt_dm31_rel_pct": "0.80298852218903209930",
+   "dm21_over_dm31_rel_pct": "2.5455740530091909040",
+   "hierarchy_step": "m_{nu,2}/m_{nu,3} = 4 h_0^2 (16 h_0^4 splitting ratio)"
+  },
+  "Arm_S2_MR_k14_bare_tau_Hecke4h2": {
+   "sqrt_dm31_rel_pct": "-9.1847445629791511352",
+   "dm21_over_dm31_rel_pct": "2.5455740530091909040",
+   "hierarchy_step": "m_{nu,2}/m_{nu,3} = 4 h_0^2 (16 h_0^4 splitting ratio)"
+  },
+  "Arm_S3_MR_k14_q0_framed_tau_GJ_lepton": {
+   "sqrt_dm31_rel_pct": "0.80298852218903209930",
+   "dm21_over_dm31_rel_pct": "6.7582235282583698387",
+   "hierarchy_step": "m_{nu,2}/m_{nu,3} = 3 m_mu(q_0) / m_tau(q_0)"
+  },
+  "Arm_S4_MR_k12_bare_tau_control": {
+   "sqrt_dm31_rel_pct": "1586.5005111183447149",
+   "dm21_over_dm31_rel_pct": "2.5455740530091909040",
+   "hierarchy_step": "m_{nu,2}/m_{nu,3} = 4 h_0^2"
+  },
+  "Arm_S5_UV_SO10_Lambda_EWB_over_q3": {
+   "sqrt_dm31_rel_pct": "51.634578576849361295",
+   "dm21_over_dm31_rel_pct": "2.5455740530091909040",
+   "hierarchy_step": "m_{nu,2}/m_{nu,3} = 4 h_0^2"
+  }
+ },
+ "P2_holds": true,
+ "P3_holds": true,
+ "note": "comparison columns only; nothing wired; no exponent chosen",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

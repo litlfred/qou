@@ -46,14 +46,15 @@ from math import gcd
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-for p in (str(HERE / "substrate"), str(HERE)):
+for p in (str(HERE / "substrate"), str(HERE), str(HERE.parent / "tools" / "qou-substrate" / "python")):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-import mpmath as mp  # noqa: E402
 import _path_bridge  # noqa: F401,E402
 from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
+set_compute_dps(85)
+import mpmath as mp  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 D = 4  # Magnus truncation degree (enough for triple + quadruple linking)
 
@@ -215,37 +216,36 @@ def main() -> int:
     print("indeterminacy (all-bonded clusters have pairwise lk!=0 -> M3_irr=0).")
 
     # witness
-    try:
-        from witness_base import WitnessBuilder
-        wb = WitnessBuilder("gap2-he4-borromean-mu-bar", engine="python-magnus")
-        wb.set_description(
-            "GAP-2 open step (bean qou-klgu): Milnor mu-bar tower on ⁴He link models, "
-            "counting the WELL-DEFINED irreducible triple count M3 (mu-bar_ijk != 0 with "
-            "vanishing pairwise lk indeterminacy) and the 4-body M4. Tests whether the "
-            "per-order 3-body energy e3*M3(⁴He) reproduces the 14.95 MeV magic surplus. "
-            "e3 pinned per-order on the triton (anti-fit). EXPLORATORY, no wiring.")
-        from _precision import fmt
-        wb.add_data("per_order_energy_MeV", {"e2": fmt(e2), "e3": fmt(e3)})
-        wb.add_data("he4_surplus_MeV", fmt(surplus))
-        wb.add_data("models", {nm: {"M3_irr": m3, "M4": m4} for nm, (m3, m4) in results.items()})
-        wb.add_data("free_parameters", 0)
-        # q0Anchor DECLARED, not defaulted. `resolve_q0_anchor` returns "proton" for
-        # any stem absent from the manifest -- the runtime DEFAULT, not evidence -- so
-        # an undeclared witness goes out asserting a pin it never used, and
-        # `q0_anchor_ratchet --strict` counts it as unstamped. Declared 2026-08-29,
-        # bean `qou-6u53`, on an import-cone trace plus the absence of any q_0 value
-        # in the payload.
-        out = wb.save({
-            "q0Anchor": "independent",
-            "q0AnchorReason": (
-                "q0-independent: this producer never references q_0 at all. Its only "
-                "path to `qou_substrate.constants` is the CODATA mass table reached via "
-                "`codata_2022_source`, and importing a table is not computing at a pin."
-            ),
-        })
-        print(f"\nWitness: {out}")
-    except Exception as e:
-        print(f"\n(witness emit skipped: {e})")
+    from witness_base import WitnessBuilder
+    wb = WitnessBuilder("gap2-he4-borromean-mu-bar", engine="python-magnus")
+    wb.set_description(
+        "GAP-2 open step (bean qou-klgu): Milnor mu-bar tower on ⁴He link models, "
+        "counting the WELL-DEFINED irreducible triple count M3 (mu-bar_ijk != 0 with "
+        "vanishing pairwise lk indeterminacy) and the 4-body M4. Tests whether the "
+        "per-order 3-body energy e3*M3(⁴He) reproduces the 14.95 MeV magic surplus. "
+        "e3 pinned per-order on the triton (anti-fit). EXPLORATORY, no wiring.")
+    from _precision import fmt
+    wb.add_data("per_order_energy_MeV", {"e2": fmt(e2), "e3": fmt(e3)})
+    wb.add_data("he4_surplus_MeV", fmt(surplus))
+    wb.add_data("models", {nm: {"M3_irr": m3, "M4": m4} for nm, (m3, m4) in results.items()})
+    wb.add_data("free_parameters", 0)
+    # q0Anchor DECLARED, not defaulted. `resolve_q0_anchor` returns "proton" for
+    # any stem absent from the manifest -- the runtime DEFAULT, not evidence -- so
+    # an undeclared witness goes out asserting a pin it never used, and
+    # `q0_anchor_ratchet --strict` counts it as unstamped. Declared 2026-08-29,
+    # bean `qou-6u53`, on an import-cone trace plus the absence of any q_0 value
+    # in the payload.
+    _payload = wb.build()
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    _payload["q0Anchor"] = "independent"
+    _payload["q0AnchorReason"] = (
+        "q0-independent: this producer never references q_0 at all. Its only "
+        "path to `qou_substrate.constants` is the CODATA mass table reached via "
+        "`codata_2022_source`, and importing a table is not computing at a pin."
+    )
+    out = atomic_write_json(HERE / "gap2-he4-borromean-mu-bar.witness.json", _payload)
+    print(f"\nWitness: {out}")
     return 0
 
 

@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Derivation sketch for the conjectured mass endomorphism tower",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-mass-endomorphism-tower"
+    "papers/quantum-observable-universe/blocks/ident-mass-endomorphism-tower"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-mass-endomorphism-tower",
+  "interprets": "papers/quantum-observable-universe/blocks/ident-mass-endomorphism-tower",
   "text": "mass-endomorphism-tower-sketch.md",
   "provenance": "authored"
 }

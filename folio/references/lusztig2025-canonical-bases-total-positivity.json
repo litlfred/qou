@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lusztig2025-canonical-bases-total-positivity",
+  "type": "article",
+  "title": "Canonical bases in Lie theory and total positivity",
+  "author": [
+    {
+      "family": "Lusztig",
+      "given": "George"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2508.01795",
+  "note": "ACCESS: light ingest. arXiv:2508.01795v3 [math.QA], 23 Sep 2025, identified from the first page; a talk at the International Conference for Basic Science, July 2025; no journal venue. Reviews canonical bases of quantum groups and their relation to total positivity. Owner upload 2026-12-13; PDF held in litlfred/qou-private commit 873ba3173 (uploads/2508.01795v3.pdf), not committed here."
+}

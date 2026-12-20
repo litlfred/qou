@@ -12,14 +12,12 @@
   ],
   "label": "rem:planck-reynolds",
   "kind": "remark",
-  "title": "Planck--Reynolds number and the turbulence transition",
+  "title": "Planck--Reynolds number at the grain scale",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-information-speed-of-light",
-    "papers/quantum-observable-universe/blocks/rem-madelung-fluid"
-  ],
-  "foreshadows": [
-    "papers/quantum-observable-universe/blocks/conj-discrete-vortex-spectrum",
-    "papers/quantum-observable-universe/blocks/rem-vortex-intensity-modes"
+    "papers/quantum-observable-universe/blocks/rem-madelung-fluid",
+    "papers/quantum-observable-universe/blocks/ex-q-connection",
+    "papers/quantum-observable-universe/blocks/def-q-navier-stokes"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-aether-parameter",
   "tags": [

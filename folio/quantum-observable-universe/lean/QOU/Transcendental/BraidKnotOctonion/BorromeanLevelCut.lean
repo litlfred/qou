@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume
+import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume.TendstoLogBorromeanKashaevVol
 
 /-
   Vol(Borromean) AS A CUT, ONE LEVEL AT A TIME — the explicit per-level error

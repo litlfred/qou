@@ -1,7 +1,7 @@
-import { conjecture } from "../../schema/builders";
+import { identification } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:mass-endomorphism-tower",
+export default identification({
+  label: "ident:mass-endomorphism-tower",
   title:
     "Proton--electron mass endomorphism tower ($z = q^3/(q^2+1)$, $\\mathrm{Li}_2^q$): a conjectured mass formula, positive under a genuine norm and bounded dilogarithm",
   lean: { ref: "qou:QOU.MassEndomorphism.MassEndomorphismTowerConj",

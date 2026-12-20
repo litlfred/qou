@@ -67,8 +67,9 @@ import Mathlib.Data.Complex.Basic
 
 namespace QOU.Mass.BranchLocusFiniteOrder
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
+omit [IsDomain K] in
 /-- Every `l`-orbit point of a member of `S` stays in `S`, by induction on the exponent.
 Only `maps into` is assumed — not that `r ↦ l·r` is a bijection of `S`. -/
 theorem pow_smul_mem (S : Finset K) (l : K) (hmap : ∀ r ∈ S, l * r ∈ S)

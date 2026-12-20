@@ -1,6 +1,5 @@
-import Mathlib.NumberTheory.ZetaValues
-import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
-import QOU.Core.BernoulliFunLowDegree
+import QOU.Transcendental.MathlibExt.Polylog.Clausen.ClausenTwoTwoMul
+import QOU.Transcendental.Realisation.BernoulliFunRealisation
 
 /-!
 # Clausen and Glaisher–Clausen values from the Bernoulli Fourier series
@@ -36,149 +35,17 @@ zeros at `0` and `π`, and `Cl₂(π/2) = Σ_{m≥0} (−1)^m/(2m+1)²` (Catalan
   `MathlibExt.Polylogarithm` layer); `cos_series_eq_jonquiere_shape` and
   `sin_series_eq_jonquiere_shape` state the identity with that expression written out.
 
-Archimedean step: T2 cos_nat_mul_pi'
-
 The other archimedean statements of this file are one per module in the `Clausen/` chain; import `QOU.Transcendental.MathlibExt.Polylog.Clausen.Cl2PiDivTwoEqCatalanSeries` for all of them.
+
+The earlier steps of this file are a chain of modules under `Clausen/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T2 clausenTwo_pi_div_two
 -/
 
 namespace Polylog.Clausen
 open Real Set
 open scoped Nat
-
-/-- The second Bernoulli polynomial: `B₂(x) = x² − x + 1/6` (algebra in `QOU.Core.BernoulliFunLowDegree`). -/
-theorem bernoulliFun_two (x : ℝ) : bernoulliFun 2 x = x ^ 2 - x + 1 / 6 := by
-  have := QOU.Core.BernoulliFunLowDegree.eval_bernoulli_two (R := ℝ) x
-  simpa [bernoulliFun] using this
-
-/-- The third Bernoulli polynomial: `B₃(x) = x³ − (3/2)x² + (1/2)x`. -/
-theorem bernoulliFun_three (x : ℝ) : bernoulliFun 3 x = x ^ 3 - 3 / 2 * x ^ 2 + 1 / 2 * x := by
-  have := QOU.Core.BernoulliFunLowDegree.eval_bernoulli_three (R := ℝ) x
-  simpa [bernoulliFun] using this
-
-private lemma cos_nat_mul_pi' (n : ℕ) : Real.cos (n * π) = (-1 : ℝ) ^ n := by
-  simpa using Real.cos_nat_mul_pi_sub 0 n
-
-/-! ### The Bernoulli Fourier series in the angle variable -/
-
-private lemma mem_Icc_div (θ : ℝ) (hθ : θ ∈ Icc 0 (2 * π)) : θ / (2 * π) ∈ Icc (0 : ℝ) 1 := by
-  have hπ : 0 < 2 * π := by positivity
-  refine ⟨div_nonneg hθ.1 hπ.le, (div_le_one hπ).2 hθ.2⟩
-
-private lemma two_pi_mul_div (n : ℕ) (θ : ℝ) : 2 * π * n * (θ / (2 * π)) = n * θ := by
-  have : (2 * π) ≠ 0 := by positivity
-  field_simp
-
-/-- **Glaisher–Clausen cosine values.** For `k ≥ 1` and `0 ≤ θ ≤ 2π`,
-`Σ_{n≥1} cos(nθ)/n^{2k} = (−1)^{k+1}(2π)^{2k}/(2·(2k)!) · B_{2k}(θ/2π)`,
-i.e. `Re Li_{2k}(e^{iθ})` is a Bernoulli polynomial in `θ`. -/
-theorem hasSum_cos_div_pow_even {k : ℕ} (hk : k ≠ 0) {θ : ℝ} (hθ : θ ∈ Icc 0 (2 * π)) :
-    HasSum (fun n : ℕ => Real.cos (n * θ) / (n : ℝ) ^ (2 * k))
-      ((-1 : ℝ) ^ (k + 1) * (2 * π) ^ (2 * k) / 2 / (2 * k)! *
-        bernoulliFun (2 * k) (θ / (2 * π))) := by
-  have h := hasSum_one_div_nat_pow_mul_cos hk (mem_Icc_div θ hθ)
-  simp only [two_pi_mul_div] at h
-  convert h using 2 with n
-  ring
-
-/-- **Glaisher–Clausen sine values.** For `k ≥ 1` and `0 ≤ θ ≤ 2π`,
-`Σ_{n≥1} sin(nθ)/n^{2k+1} = (−1)^{k+1}(2π)^{2k+1}/(2·(2k+1)!) · B_{2k+1}(θ/2π)`,
-i.e. `Im Li_{2k+1}(e^{iθ})` is a Bernoulli polynomial in `θ`. -/
-theorem hasSum_sin_div_pow_odd {k : ℕ} (hk : k ≠ 0) {θ : ℝ} (hθ : θ ∈ Icc 0 (2 * π)) :
-    HasSum (fun n : ℕ => Real.sin (n * θ) / (n : ℝ) ^ (2 * k + 1))
-      ((-1 : ℝ) ^ (k + 1) * (2 * π) ^ (2 * k + 1) / 2 / (2 * k + 1)! *
-        bernoulliFun (2 * k + 1) (θ / (2 * π))) := by
-  have h := hasSum_one_div_nat_pow_mul_sin hk (mem_Icc_div θ hθ)
-  simp only [two_pi_mul_div] at h
-  convert h using 2 with n
-  ring
-
-/-! ### Complex form: real / imaginary parts of `Σ e^{inθ}/n^s` -/
-
-private lemma summable_cexp_div_pow {s : ℕ} (hs : 1 < s) (θ : ℝ) :
-    Summable (fun n : ℕ => Complex.exp (((n : ℝ) * θ : ℝ) * Complex.I) / (n : ℂ) ^ s) := by
-  refine Summable.of_norm_bounded (Real.summable_one_div_nat_pow.2 hs) (fun n => ?_)
-  rw [norm_div, Complex.norm_exp_ofReal_mul_I, norm_pow, Complex.norm_natCast]
-
-private lemma re_cexp_div_pow (n s : ℕ) (θ : ℝ) :
-    (Complex.exp (((n : ℝ) * θ : ℝ) * Complex.I) / (n : ℂ) ^ s).re
-      = Real.cos (n * θ) / (n : ℝ) ^ s := by
-  rw [show (n : ℂ) ^ s = (((n : ℝ) ^ s : ℝ) : ℂ) by push_cast; rfl, Complex.div_ofReal_re,
-    Complex.exp_ofReal_mul_I_re]
-
-private lemma im_cexp_div_pow (n s : ℕ) (θ : ℝ) :
-    (Complex.exp (((n : ℝ) * θ : ℝ) * Complex.I) / (n : ℂ) ^ s).im
-      = Real.sin (n * θ) / (n : ℝ) ^ s := by
-  rw [show (n : ℂ) ^ s = (((n : ℝ) ^ s : ℝ) : ℂ) by push_cast; rfl, Complex.div_ofReal_im,
-    Complex.exp_ofReal_mul_I_im]
-
-/-- **`Re Li_{2k}(e^{iθ})` in closed form.** For `k ≥ 1` and `0 ≤ θ ≤ 2π`, the real
-part of `Σ_{n≥1} e^{inθ}/n^{2k}` equals `(−1)^{k+1}(2π)^{2k}/(2·(2k)!) · B_{2k}(θ/2π)`. -/
-theorem re_polylog_even_exp {k : ℕ} (hk : k ≠ 0) {θ : ℝ} (hθ : θ ∈ Icc 0 (2 * π)) :
-    (∑' n : ℕ, Complex.exp (((n : ℝ) * θ : ℝ) * Complex.I) / (n : ℂ) ^ (2 * k)).re
-      = (-1 : ℝ) ^ (k + 1) * (2 * π) ^ (2 * k) / 2 / (2 * k)! *
-          bernoulliFun (2 * k) (θ / (2 * π)) := by
-  rw [Complex.re_tsum (summable_cexp_div_pow (by omega) θ)]
-  simp only [re_cexp_div_pow]
-  exact (hasSum_cos_div_pow_even hk hθ).tsum_eq
-
-/-- **`Im Li_{2k+1}(e^{iθ})` in closed form.** For `k ≥ 1` and `0 ≤ θ ≤ 2π`, the
-imaginary part of `Σ_{n≥1} e^{inθ}/n^{2k+1}` equals
-`(−1)^{k+1}(2π)^{2k+1}/(2·(2k+1)!) · B_{2k+1}(θ/2π)`. -/
-theorem im_polylog_odd_exp {k : ℕ} (hk : k ≠ 0) {θ : ℝ} (hθ : θ ∈ Icc 0 (2 * π)) :
-    (∑' n : ℕ, Complex.exp (((n : ℝ) * θ : ℝ) * Complex.I) / (n : ℂ) ^ (2 * k + 1)).im
-      = (-1 : ℝ) ^ (k + 1) * (2 * π) ^ (2 * k + 1) / 2 / (2 * k + 1)! *
-          bernoulliFun (2 * k + 1) (θ / (2 * π)) := by
-  rw [Complex.im_tsum (summable_cexp_div_pow (by omega) θ)]
-  simp only [im_cexp_div_pow]
-  exact (hasSum_sin_div_pow_odd hk hθ).tsum_eq
-
-/-! ### The Clausen function `Cl₂` -/
-
-/-- The Clausen function `Cl₂(θ) = Σ_{n≥1} sin(nθ)/n²` (the `n = 0` term is `0`). -/
-noncomputable def clausenTwo (θ : ℝ) : ℝ :=
-  ∑' n : ℕ, Real.sin (n * θ) / (n : ℝ) ^ 2
-
-/-- The Clausen series `Σ sin(nθ)/n²` converges (absolutely) for every real `θ`. -/
-theorem summable_clausenTwo (θ : ℝ) :
-    Summable (fun n : ℕ => Real.sin (n * θ) / (n : ℝ) ^ 2) := by
-  refine Summable.of_norm_bounded (Real.summable_one_div_nat_pow.2 one_lt_two) (fun n => ?_)
-  rw [norm_div, Real.norm_eq_abs, Real.norm_eq_abs, abs_pow, Nat.abs_cast]
-  exact div_le_div_of_nonneg_right (Real.abs_sin_le_one _) (by positivity)
-
-/-- `Σ sin(nθ)/n²` sums to `Cl₂(θ)`. -/
-theorem hasSum_clausenTwo (θ : ℝ) :
-    HasSum (fun n : ℕ => Real.sin (n * θ) / (n : ℝ) ^ 2) (clausenTwo θ) :=
-  (summable_clausenTwo θ).hasSum
-
-/-- `sin(n(π − θ)) = −(−1)^n sin(nθ)`. -/
-private lemma sin_nat_mul_pi_sub (n : ℕ) (θ : ℝ) :
-    Real.sin (n * (π - θ)) = -((-1 : ℝ) ^ n * Real.sin (n * θ)) := by
-  rw [mul_sub, Real.sin_sub, Real.sin_nat_mul_pi, cos_nat_mul_pi']
-  ring
-
-/-- **Duplication formula for Clausen's function.** For every real `θ`,
-`Cl₂(2θ) = 2·Cl₂(θ) − 2·Cl₂(π − θ)`. -/
-theorem clausenTwo_two_mul (θ : ℝ) :
-    clausenTwo (2 * θ) = 2 * clausenTwo θ - 2 * clausenTwo (π - θ) := by
-  set g : ℕ → ℝ := fun n => Real.sin (n * θ) / (n : ℝ) ^ 2
-    - Real.sin (n * (π - θ)) / (n : ℝ) ^ 2 with hg
-  have h1 : HasSum g (clausenTwo θ - clausenTwo (π - θ)) :=
-    (hasSum_clausenTwo θ).sub (hasSum_clausenTwo (π - θ))
-  have he : HasSum (fun m : ℕ => g (2 * m)) (clausenTwo (2 * θ) / 2) := by
-    refine ((hasSum_clausenTwo (2 * θ)).div_const 2).congr_fun (fun m => ?_)
-    simp only [hg, sin_nat_mul_pi_sub, pow_mul, neg_one_sq, one_pow, one_mul]
-    push_cast
-    rcases eq_or_ne (m : ℝ) 0 with hm | hm
-    · simp [hm]
-    · field_simp
-      ring_nf
-  have ho : HasSum (fun m : ℕ => g (2 * m + 1)) 0 := by
-    refine hasSum_zero.congr_fun (fun m => ?_)
-    simp only [hg, sin_nat_mul_pi_sub, pow_succ, pow_mul]
-    ring
-  have h2 := he.even_add_odd ho
-  have := h1.unique h2
-  linarith
 
 /-- **Catalan's constant as `Cl₂(π/2)`.**
 `Cl₂(π/2) = Σ_{m≥0} (−1)^m/(2m+1)²` (`= G`, Catalan's constant). -/
@@ -207,5 +74,8 @@ theorem clausenTwo_pi_div_two :
   have h2 := he.even_add_odd ho
   rw [zero_add] at h2
   exact (hasSum_clausenTwo (π / 2)).unique h2
+
+/- `bernoulliFun_two` and `bernoulliFun_three` live in `QOU.Core.BernoulliFunLowDegree`
+(namespace `Polylog.Clausen` preserved, re-exported via the `Clausen/` chain). -/
 
 end Polylog.Clausen

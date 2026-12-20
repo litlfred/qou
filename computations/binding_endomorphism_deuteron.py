@@ -40,7 +40,9 @@ from codata_constants import M_E_MEV  # noqa: E402
 
 
 def main():
-    set_compute_dps()
+    import json
+
+    set_compute_dps(85)
     wb = WitnessBuilder("binding-endomorphism-deuteron", engine="mpmath")
 
     m_e = mpf(str(M_E_MEV))
@@ -48,7 +50,12 @@ def main():
 
     # Deuteron trace difference from binding_canonical (H₆ Wedderburn)
     # Computed via tr_M_via_wenzl_bridge_mpfr — sub-ppb precision
-    delta_tr_D = mpf("0.5952397103674884")  # |tr_free| - |tr_atom|
+    _tcr = json.loads(
+        (HERE / "trace-convention-reconciliation.witness.json").read_text(
+            encoding="utf-8"
+        )
+    )["data"]["deuteron_delta_tr"]
+    delta_tr_D = mpf(str(_tcr["historical_convention_c_grouped_reported"]))  # |tr_free| - |tr_atom|
     B_AME = mpf("2.22452")
 
     B_pred = m_e * VOL_B3 * delta_tr_D
@@ -90,10 +97,10 @@ def main():
         "binding_link": "Hopf (SDP registry); volume scale from Vol(B₃)",
     })
     wb.add_data("prediction", {
-        "B_pred_MeV": str(float(B_pred)),
-        "B_AME_MeV": str(float(B_AME)),
-        "err_pct": err_pct,
-        "err_ppm": err_ppm,
+        "B_pred_MeV": fmt(B_pred),
+        "B_AME_MeV": fmt(B_AME),
+        "err_pct": fmt(err_pct_exact_mpf),
+        "err_ppm": fmt(err_pct_exact_mpf * mpf("1e4")),
     })
     wb.add_data("status", {
         "deuteron_derived": True,

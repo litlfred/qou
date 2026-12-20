@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/observations/bond-factor-tree-vs-cycle",
+    "path": "folio/quantum-observable-universe/observations/bond-factor-tree-vs-cycle"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4e399c9ee223",
+          "ts": "ac560d0237f7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-14941",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T19:03:49.413Z",
+        "reviewed_sha": "6f867139363345d406ba2cad39a7e28d90f9ebbf",
+        "evidence": "Statement matches QOU.Nuclear.BondFactorTreeVsCycle.bond_factor_tree_vs_cycle_statement at 6f86713936. Top level: [CommRing R], T : MarkovTrace R A (H tower, g, two-sided ginv, linear tr with tr(ab)=tr(ba), tr 1 = 1, Markov rules for g and ginv = the .md definition) and q*qi = 1. (1) for all n, x, v, vinv in H n with vinv*v = 1: both tree-bond identities (z and zinv), any Markov trace. (2) under g0^2 = (q-qi) g0 + 1 only: tr(g0 g1 g0) - z tr(g0 g1) = -z(z-q)(z+qi); and IsDomain R -> (q^2+1)z = q^3 -> q != 0 -> q^4+q^2+1 != 0 -> that defect != 0 (the .md hypothesis z != 0 is derived). (3) under BraidedTower T and the quadratic relation for every m with h = q - qi: P = asc 0 (t+1), C = iasc 0 t * g t * desc 0 t (= v^-1 sigma_t v, v = sigma_{t-1}...sigma_0), defect -zinv^t (z-q)(z+qi); and q^4 zinv = z at the corpus parameter. The real q > 0 sentence, outside the italic statement, is defect_ne_zero_of_pos. Reviewer rebuilt: lean exit 0, sorry-free, axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Third review. Earlier reviews: c2bedbbfb1 (lean.ref covered only half of part (1)) and a258a71529 (IsDomain/BraidedTower on all parts); both fixed."
+      }
+    ]
+  }
+}

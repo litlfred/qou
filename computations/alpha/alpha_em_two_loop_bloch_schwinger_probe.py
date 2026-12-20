@@ -17,6 +17,14 @@ STRICT ANTI-FIT & EPISTEMIC POSTURE (`NO FITTING EXCEPT CAL-1/2/3`; `qou-aemx`):
 """
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[1]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys
 from pathlib import Path
 
@@ -270,7 +278,7 @@ def main() -> int:
     ae = _codata.codata("inverse fine-structure constant")
     c22 = mpf(ae.value_str)
     sig22 = mpf(ae.uncertainty_str)
-    c18 = mpf("137.035999084")
+    c18 = _ALPHA_EM_INV
     sig18 = mpf("0.000000021")
 
     sym_res = verify_symbolic_four_topology_emfermionloop()

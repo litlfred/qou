@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Quantum Networks and Entanglement"
+msgstr "Réseaux quantiques et intrication"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Electrical networks and Kron reduction"
+msgstr "Réseaux électriques et réduction de Kron"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "$\\mathrm{SU}_q(2)$ circuit laws, gyrator inductance, and Gröbner elimination"
+msgstr "Lois des circuits $\\mathrm{SU}_q(2)$, inductance de gyrateur et élimination de Gröbner"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Network collisions, rebound forces, and current rerouting"
+msgstr "Collisions de réseaux, forces de rebond et réacheminement des courants"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Electroweak Cartan projection, continuum Maxwell limit, and constructive base-ring strata"
+msgstr "Projection de Cartan électrofaible, limite de Maxwell continue et strates constructives de l'anneau de base"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Huygens $q$-geodesics and tetrahedral belt folding"
+msgstr "$q$-géodésiques de Huygens et pliage tétraédrique de ceinture"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Notes et remarques: Kron reductions and Huygens $q$-geodesics"
+msgstr "Notes et remarques : réductions de Kron et $q$-géodésiques de Huygens"

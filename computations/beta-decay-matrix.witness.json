@@ -1,7 +1,7 @@
 {
   "computation": "beta-decay-matrix",
   "description": "Beta decay as matrix-valued polynomial in q",
-  "timestamp": "2026-08-24T10:50:48.413177+00:00",
+  "timestamp": "2026-12-19T05:16:17.851340+00:00",
   "parameters": {
     "q": 1.1099785827513808,
     "hecke_coeff": 0.20906029879563937,
@@ -102,5 +102,14 @@
     "ratio": 1.28145724558605,
     "ln_ratio": 0.2479979034765583,
     "Q_q_hecke_units": 25.261606737494834
-  }
+  },
+  "scriptFile": "beta-decay-matrix.py",
+  "scriptHash": "e3a63c1709a2",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "commitSha": "3eb6af6cad398feeb7fbab4a55a0ecc2400481d7",
+  "engine": "python",
+  "computedAt": "2026-12-19T05:16:18.063046+00:00",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

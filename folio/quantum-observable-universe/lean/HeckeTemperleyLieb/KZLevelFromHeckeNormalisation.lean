@@ -45,44 +45,72 @@ rescaling. The exponential bookkeeping (`e^{iπħ/4}`, `e^{−3iπħ/4}`) lives 
 
 namespace QOU.Mass.KZLevelFromHeckeNormalisation
 
+section RingForm
+
+/-! ### Ring form (§7c)
+
+Over any commutative ring, with `x / y` read as `x * Ring.inverse y` and `y ≠ 0`
+as `IsUnit y`. The sign dichotomy needs no zero divisors, so it is stated over a
+domain. The field statements below are these read through `Ring.inverse_eq_inv'`. -/
+
+variable {R : Type*} [CommRing R]
+
+/-- Rescaling both eigenvalues by the same unit leaves their ratio unchanged. -/
+theorem ratio_invariant_ring (c a b : R) (hc : IsUnit c) (hb : IsUnit b) :
+    (c * a) * Ring.inverse (c * b) = a * Ring.inverse b := by
+  have hc' := Ring.mul_inverse_cancel c hc
+  rw [Ring.mul_inverse_rev]
+  linear_combination (a * Ring.inverse b) * hc'
+
+/-- Product `−1` and ratio `−q²` force `λ₂² = q⁻²`, over a commutative ring. -/
+theorem eigen_sq_of_product_ratio_ring {a b q : R} (hq : IsUnit q) (hb : IsUnit b)
+    (hprod : a * b = -1) (hratio : a * Ring.inverse b = -(q ^ 2)) :
+    b ^ 2 = Ring.inverse q ^ 2 := by
+  have hq' := Ring.mul_inverse_cancel q hq
+  have hb' := Ring.mul_inverse_cancel b hb
+  linear_combination (-b ^ 2 * (q * Ring.inverse q + 1)) * hq'
+    + Ring.inverse q ^ 2 * (-hprod + b ^ 2 * hratio - a * b * hb')
+
+/-- The two signed solutions `(a, b) = (q, −q⁻¹)` or `(−q, q⁻¹)`, over a domain. -/
+theorem eigen_pair_of_product_ratio_ring [IsDomain R] {a b q : R} (hq : IsUnit q)
+    (hb : IsUnit b) (hprod : a * b = -1) (hratio : a * Ring.inverse b = -(q ^ 2)) :
+    (a = q ∧ b = -Ring.inverse q) ∨ (a = -q ∧ b = Ring.inverse q) := by
+  have hq' := Ring.mul_inverse_cancel q hq
+  have hb' := Ring.mul_inverse_cancel b hb
+  have hb2 := eigen_sq_of_product_ratio_ring hq hb hprod hratio
+  have : (b - (-Ring.inverse q)) * (b - Ring.inverse q) = 0 := by
+    linear_combination hb2
+  rcases mul_eq_zero.mp this with h | h
+  · left
+    have hbv : b = -Ring.inverse q := by linear_combination h
+    exact ⟨by linear_combination b * hratio - a * hb' - q ^ 2 * hbv + q * hq', hbv⟩
+  · right
+    have hbv : b = Ring.inverse q := by linear_combination h
+    exact ⟨by linear_combination b * hratio - a * hb' - q ^ 2 * hbv - q * hq', hbv⟩
+
+end RingForm
+
 variable {K : Type*} [Field K]
 
 /-- Rescaling both eigenvalues by the same non-zero scalar leaves their ratio unchanged. -/
 theorem ratio_invariant (c a b : K) (hc : c ≠ 0) (hb : b ≠ 0) : (c * a) / (c * b) = a / b := by
-  field_simp
+  simpa [div_eq_mul_inv, Ring.inverse_eq_inv'] using
+    ratio_invariant_ring c a b hc.isUnit hb.isUnit
 
 /-- If two eigenvalues have product `−1` and ratio `−q²`, they are `q, −q⁻¹` up to a common sign:
 `λ₂² = q⁻²`. -/
 theorem eigen_sq_of_product_ratio {a b q : K} (hq : q ≠ 0) (hb : b ≠ 0)
     (hprod : a * b = -1) (hratio : a / b = -(q ^ 2)) : b ^ 2 = (q ^ 2)⁻¹ := by
-  have ha : a = -(q ^ 2) * b := by
-    field_simp at hratio
-    linear_combination hratio
-  rw [ha] at hprod
-  have hq2 : q ^ 2 ≠ 0 := pow_ne_zero 2 hq
-  field_simp
-  linear_combination -hprod
+  rw [div_eq_mul_inv, ← Ring.inverse_eq_inv'] at hratio
+  rw [← inv_pow, ← Ring.inverse_eq_inv']
+  exact eigen_sq_of_product_ratio_ring hq.isUnit hb.isUnit hprod hratio
 
 /-- The two signed solutions: `(a, b) = (q, −q⁻¹)` or `(−q, q⁻¹)`. -/
 theorem eigen_pair_of_product_ratio {a b q : K} (hq : q ≠ 0) (hb : b ≠ 0)
     (hprod : a * b = -1) (hratio : a / b = -(q ^ 2)) :
     (a = q ∧ b = -q⁻¹) ∨ (a = -q ∧ b = q⁻¹) := by
-  have ha : a = -(q ^ 2) * b := by
-    field_simp at hratio
-    linear_combination hratio
-  have hb2 := eigen_sq_of_product_ratio hq hb hprod hratio
-  have : (b - (-q⁻¹)) * (b - q⁻¹) = 0 := by
-    have h1 : (q ^ 2)⁻¹ = q⁻¹ ^ 2 := by rw [inv_pow]
-    rw [h1] at hb2
-    linear_combination hb2
-  rcases mul_eq_zero.mp this with h | h
-  · left
-    have hbv : b = -q⁻¹ := by linear_combination h
-    refine ⟨?_, hbv⟩
-    rw [ha, hbv]; field_simp
-  · right
-    have hbv : b = q⁻¹ := by linear_combination h
-    refine ⟨?_, hbv⟩
-    rw [ha, hbv]; field_simp
+  rw [div_eq_mul_inv, ← Ring.inverse_eq_inv'] at hratio
+  simpa only [Ring.inverse_eq_inv'] using
+    eigen_pair_of_product_ratio_ring hq.isUnit hb.isUnit hprod hratio
 
 end QOU.Mass.KZLevelFromHeckeNormalisation

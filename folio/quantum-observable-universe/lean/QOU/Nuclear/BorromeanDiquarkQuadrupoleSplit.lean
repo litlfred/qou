@@ -814,7 +814,7 @@ theorem strong_pos_and_quadrupole_neg
   rw [hrew]
   exact mul_neg_of_neg_of_pos hqhi_lt1 hstrong_pos
 
-/-- **Conditional physical-bridge hypothesis class (`conj:borromean-diquark-quadrupole-split`):**
+/-- **Conditional physical-bridge hypothesis class (`ident:borromean-diquark-quadrupole-split`):**
 Packages the zero-parameter `[CommRing R]` identification of the physical nucleon mass split
 `Δm_{np} = m_n - m_p` and free-neutron decay energy `Q_{β⁻}(n) = Δm_{np} - m_e` with the `[2]_q^3`-normalized,
 `q^{-1/2}`-framed `SU(6)` `(2,1) ⊗ (2,1)` Borromean diquark–quadrupole contraction at scale `m_p`.

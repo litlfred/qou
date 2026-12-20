@@ -19,6 +19,7 @@
     "papers/unital-groebner-bases/blocks/def-remainder-module",
     "papers/unital-groebner-bases/blocks/lem-generator-choice"
   ],
+  "leanVerified": true,
   "text": "ugb-main-theorem-proof.md",
   "provenance": "authored"
 }

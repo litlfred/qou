@@ -66,7 +66,7 @@
     "reproduce": "python3 -u computations/probes/tau_amphichiral_sdp_probe.py"
   },
   "description": "Tau amphichiral-candidate SDP-spirit probe per owner directive 2026-05-25: 'tau is not torus knot; knot operator = symmetries → should be same as 1st gen. verify via SDP solutions.' (verbatim quote — original message had typo 'tau in not knot tauris' which was interpreted as 'tau is not torus knot' per context.) Filters 12 amphichiral hyperbolic knots from SnapPy census + tests under Vol/ℏ_q^k and q-bracket-corrected closure formulas analogous to muon's ξ_2 = [3]_q · [2]_q / [4]_q.",
-  "contentBlock": "conj:lepton-tower-h-n-plus-1-branching",
+  "contentBlock": "ident:lepton-tower-h-n-plus-1-branching",
   "auditOnly": "docs/audits/2026-05-25-t6-f-ell-derivation-attempt.md",
   "parameters": {
     "precision_dps": 50,

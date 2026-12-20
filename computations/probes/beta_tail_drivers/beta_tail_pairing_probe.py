@@ -1,11 +1,13 @@
 """Part 4: unfitted pairing shape on the small-Q tail. Diagnostic only."""
 import json, os, sys
+from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "composite_beta_error_split"))
 from mpmath import mp, mpf, nstr, sqrt
 import composite_beta_error_split_probe as P
 from qou_substrate.constants import Q_MP
 from qou_substrate.witness import atomic_write_json
-import qou_substrate.precision as _P; setattr(mp, "dps", _P.COMPUTE_DPS)
+from qou_substrate.precision import set_compute_dps; set_compute_dps()
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 q = mpf(Q_MP)
 br = lambda n: (q ** n - q ** (-n)) / (q - 1 / q)
 y2 = br(3) / br(2) ** 2
@@ -32,6 +34,6 @@ out = dict(y2=nstr(y2, 8), n=len(T), n_tail=len(tail),
            all_median_change=nstr(med(T, "new") / med(T, "ddb") - 1, 5))
 out["P6_confirmed"] = bool(rms(tail, "new") / rms(tail, "ddb") - 1 <= mpf("-0.1"))
 out["P7_confirmed"] = bool(med(T, "new") / med(T, "ddb") - 1 <= mpf("0.02"))
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 atomic_write_json(os.path.join(os.path.dirname(os.path.abspath(__file__)), "beta-tail-pairing.witness.json"),
-    dict(description="Diagnostic unfitted pairing shape on the beta small-Q tail; nothing wired.", allPassed=True, checks=dict(n=len(T) == 1009), data=out))
+    q0_stamped(dict(description="Diagnostic unfitted pairing shape on the beta small-Q tail; nothing wired.", allPassed=True, checks=dict(n=len(T) == 1009), data=out), "proton"))

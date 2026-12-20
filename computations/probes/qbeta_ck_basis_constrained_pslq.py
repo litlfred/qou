@@ -46,6 +46,13 @@ mpmath dps 80; zero float64.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import os
 import subprocess
@@ -436,10 +443,9 @@ def main():
     out["allPassed"] = all(a["passed"] for a in out["assertions"])
 
     wpath = os.path.join(str(_HERE), "qbeta-ck-basis-constrained-pslq.witness.json")
-    with open(wpath, "w") as f:
-        out.setdefault("scriptFile", os.path.basename(__file__))
-        out["markov_convention"] = "D"
-        out["markov_convention_reason"] = (
+    out.setdefault("scriptFile", os.path.basename(__file__))
+    out["markov_convention"] = "D"
+    out["markov_convention_reason"] = (
             "Evaluates ladder_chain under the canonical two-strand Markov "
             "trace z = q**3 / (q**2 + 1) at 80 dps, recording −974.382147... "
             "(muon) and −974.431887... (proton) purely as sensitivity "
@@ -447,7 +453,7 @@ def main():
             "readouts; Stage 1 is ENTROPY-BLOCKED in both frames and nothing "
             "is wired."
         )
-        WitnessBuilder.stamp_staleness_metadata(
+    WitnessBuilder.stamp_staleness_metadata(
             out,
             script_path=__file__,
             engine=None,
@@ -460,7 +466,7 @@ def main():
                 "q0_anchor_manifest.json."
             ),
         )
-        json.dump(out, f, indent=2)
+    atomic_write_json(wpath, out, indent=2, ensure_ascii=True)
     print(f"\n  witness → {wpath}")
     return out
 

@@ -1,0 +1,66 @@
+{
+  "$schema": "qou-figure-provenance/v1",
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "schema": "https://schema.org/",
+    "qou": "https://litlfred.github.io/qou/vocab#",
+    "id": "@id",
+    "type": "@type",
+    "title": "schema:name",
+    "output": "prov:value",
+    "generator": "prov:wasAttributedTo",
+    "params": "qou:parameters",
+    "seed": "qou:seed",
+    "lean": "qou:leanDeclaration",
+    "uses": "prov:wasDerivedFrom",
+    "generatedAt": {
+      "@id": "prov:generatedAtTime",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "generatedBy": "prov:wasGeneratedBy"
+  },
+  "id": "fig:lrd-throat",
+  "title": "Little red dot throat: Gabriel's horn with the three conditional u-regimes (schematic)",
+  "generator": {
+    "kind": "simulator",
+    "ref": "sim:lrd-throat",
+    "title": "Little red dot throat (conditional schematic)",
+    "path": "simulators/lrd_throat.html",
+    "commit": "9f96acaa4c5a8428ede71d9c03409d83614ffa1c",
+    "uncommittedChanges": [],
+    "files": {
+      "simulators/lib/figure-provenance.js": "4ffa34f951ba9dbb27e54028a8216696f8fa604e821281c438037e9f6840f679",
+      "simulators/lib/qou-exact.js": "390a5f132e4aaeb09051fbfb628ad852c8357799e0e724ee9fa16737e4089c63",
+      "simulators/lib/qou-figure.css": "de311d4f7f98501d1f9dbed591e74a7f5be9ba6a7c64a9999bfb746009f5df69",
+      "simulators/lib/qou-sim.js": "a2f4da286832fd356b65a1d160f5d182da4d50ba2591bc1dc99931600d1b0410",
+      "simulators/lrd_throat.html": "8463d25772134533a567ad8425718f1abc4f2db48beef68d9cea1c5a3f5f2b67"
+    },
+    "engine": "JavaScript in the page (exact BigInt rationals for the volumes, lib/qou-exact.js)"
+  },
+  "view": "default",
+  "params": {
+    "X": 8,
+    "mouth": "2",
+    "throat": "7/2"
+  },
+  "seed": null,
+  "select": "#fig",
+  "theme": "light",
+  "pdf": true,
+  "lean": [],
+  "uses": [
+    "conj:three-phase-balmer-cutoff",
+    "thm:gabriels-horn-differential-redshift"
+  ],
+  "empiricalInputs": false,
+  "output": {
+    "path": "figures/lrd-throat.svg",
+    "pdf": "figures/lrd-throat.pdf",
+    "mime": "image/svg+xml",
+    "sha256": "a35edba4acd6a7ae33070da62aa81c9f33b2c374fd6eb0d38beda0efae4aac5d"
+  },
+  "sceneUrl": "simulators/lrd_throat.html?X=8&mouth=2&throat=7%2F2",
+  "generatedAt": "2026-12-15T02:05:38Z",
+  "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 158.0.8127.88)",
+  "generatedWith": "Generated with: Little red dot throat (conditional schematic) (sim:lrd-throat), view default, X = 8, mouth = 2, throat = 7/2; simulators/lrd_throat.html at 9f96aca (JavaScript in the page (exact BigInt rationals for the volumes, lib/qou-exact.js)); no random seed; output sha256 a35edba4acd6; 2026-12-15."
+}
