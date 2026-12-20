@@ -571,9 +571,15 @@ def mmu_over_me_model(q: mp.mpf, vol: mp.mpf) -> mp.mpf:
 
 
 def alpha_em_inv_qou(q: mp.mpf) -> mp.mpf:
-    """QOU derived fine-structure constant inverse:
+    """RULED-OUT legacy form of the fine-structure constant inverse, NOT derived:
     alpha_EM^{-1}(q) = 45 * [3]_q * (1 + delta_CS + 8 * q * delta_CS^2)
-    where delta_CS = hbar_q^4 * [5]_q."""
+    where delta_CS = hbar_q^4 * [5]_q.
+
+    This is a single-point PSLQ fit, ruled out in
+    docs/audits/2026-06-10-alpha-em-legacy-empirical-forms.md (DERIVATION-STATUS.md
+    ALPHA-2). It is kept only as this probe's historical comparison arm; see
+    docs/audits/2026-11-20-alpha-em-two-term-q0-pull.md and bean qou-q0pl. The
+    corpus's alpha_EM is form B, prop:em-coupling-bring-zero-mode."""
     hbar_q = (q - 1) / q
     d_cs = (hbar_q**4) * q_int(q, 5)
     return 45 * q_int(q, 3) * (1 + d_cs + 8 * q * (d_cs**2))

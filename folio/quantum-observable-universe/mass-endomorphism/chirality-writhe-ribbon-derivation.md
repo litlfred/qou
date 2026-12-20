@@ -18,4 +18,4 @@ $$
 
 *where $h = q - q^{-1}$ and $\kappa_\lambda = \sum_{x \in \lambda} c(x)$ is the total content of $\lambda$. In particular $a^{\mathrm{fr}}_K(\beta) = 1 + w(\beta)\,h + O(h^2)$ whenever $\langle c\rangle_\beta = 1$.*
 
-The first-order Hecke deformation factor is therefore fixed by the topological writhe, weighted by the average content. The ribbon-framed factor is read as the :refterm[chirality factor]{#frobenius-self-pairing-chirality} in the Kauffman framing; its identification with the normalised Frobenius self-pairing is pending.
+The first-order Hecke deformation factor is therefore fixed by the topological writhe, weighted by the average content. The ribbon-framed factor is read as the :refterm[chirality factor]{#frobenius-self-pairing-chirality} in the Kauffman framing; its identification with the normalised Frobenius self-pairing is pending ([the Frobenius self-pairing chirality conjecture](#conj:chirality-from-frobenius-self-pairing)).
