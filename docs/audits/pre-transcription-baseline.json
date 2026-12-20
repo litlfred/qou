@@ -899,7 +899,7 @@
    "stage": 4
   },
   "QOU/Confinement/NuclearRegimeShellRule.lean": {
-   "stage": 4
+   "stage": 2
   },
   "QOU/Confinement/NucleonNFWitness.lean": {
    "stage": 4
