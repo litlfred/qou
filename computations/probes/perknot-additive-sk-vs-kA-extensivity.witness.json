@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-13T06:10:16.760310+00:00",
-  "commitSha": "c8430e8d7ce8655cfc311050a58b9cd149de7cd6",
+  "computedAt": "2026-12-19T12:51:22.926666+00:00",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
   "assertions": [
     {
       "name": "cross_check_mu_ext_reproduced",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 8,
   "computation": "perknot-additive-sk-vs-kA-extensivity",
   "scriptFile": "perknot_additive_sk_vs_kA_extensivity.py",
-  "scriptHash": "74ac88581293",
-  "scriptCommitSha": "78c74bc5ed41508eeaae49152a2f301530de648d",
+  "scriptHash": "ddd83a8e976d",
+  "scriptCommitSha": "46495b43a372cf0165e6a36109ea620d7e99e170",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -57,7 +58,7 @@
     ],
     "reproduce": "python3 -u computations/probes/perknot_additive_sk_vs_kA_extensivity.py"
   },
-  "description": "Bean qou-cqqs (PR #3205 verdict #5 salvage). Tests whether the per-knot additive S(K)/tr_M structure — regularised on the canonical base (S/(A m_e) uniform to ×1.73, no sign flip) — informs the single open Delta_lambda gate gap: the DERIVED extensivity multiplier k(A)=mu_ext=B_AME/B_base (5.853/4.444/3.292/9.313 for D/T/3He/4He, NON-MONOTONE, 4He max, D 2nd). Parameter-free candidates vs mu_ext by rank order, Spearman, and mean-aligned rel-err, calibrated against junk controls (A, C(A,2)). No fit, no BW, no rescaler-as-closure. EXPLORATORY, scope-(a).",
+  "description": "Bean qou-cqqs (PR #3205 verdict #5 salvage). Tests whether the per-knot additive S(K)/tr_M structure — regularised on the canonical base (S/(A m_e) uniform to ×1.73, no sign flip) — informs the single open Delta_lambda gate gap: the DERIVED extensivity multiplier k(A)=mu_ext=B_AME/B_base (6.068/6.706/4.905/290.0 for D/T/3He/4He, NON-MONOTONE, 4He max, T 2nd; computed, not typed: the hardcoded figures here went stale when the upstream 4He target moved 31x, bean qou-3x8x). Parameter-free candidates vs mu_ext by rank order, Spearman, and mean-aligned rel-err, calibrated against junk controls (A, C(A,2)). No fit, no BW, no rescaler-as-closure. EXPLORATORY, scope-(a).",
   "auditOnly": "docs/audits/2026-06-24-lambda-a-refutation-artifact-audit.md",
   "parameters": {
     "m_e_MeV": "0.51099895069"

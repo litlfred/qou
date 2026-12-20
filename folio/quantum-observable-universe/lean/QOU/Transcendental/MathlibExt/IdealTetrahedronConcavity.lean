@@ -76,6 +76,7 @@
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic
+import QOU.Core.OrderedRingConvexity
 
 namespace IdealTetrahedronConcavity
 
@@ -151,30 +152,6 @@ theorem cot_add_cot_pos (t : AngleTriple) :
 
 /-! ## Negative definiteness -/
 
-/-- A symmetric `2x2` form with negative leading entry and positive determinant
-is negative definite.  Completing the square: `A·Q = (A x + B y)² + (AC - B²) y²`,
-and `A < 0` flips it. -/
-theorem quadratic_neg_of_lead_neg_of_det_pos {A B C x y : ℝ}
-    (hA : A < 0) (hdet : 0 < A * C - B ^ 2) (hxy : x ≠ 0 ∨ y ≠ 0) :
-    A * x ^ 2 + 2 * B * x * y + C * y ^ 2 < 0 := by
-  have key : A * (A * x ^ 2 + 2 * B * x * y + C * y ^ 2)
-      = (A * x + B * y) ^ 2 + (A * C - B ^ 2) * y ^ 2 := by ring
-  rcases eq_or_ne y 0 with rfl | hy
-  · -- `y = 0`, so `x ≠ 0`: the form is `A x²` with `A < 0`.
-    have hx : x ≠ 0 := by
-      rcases hxy with h | h
-      · exact h
-      · exact absurd rfl h
-    have hx2 : 0 < x ^ 2 := by positivity
-    nlinarith
-  · -- `y ≠ 0`: the completed square is strictly positive, and `A < 0` flips it.
-    have hy2 : 0 < y ^ 2 := by positivity
-    have hpos : 0 < (A * x + B * y) ^ 2 + (A * C - B ^ 2) * y ^ 2 := by
-      have h1 := sq_nonneg (A * x + B * y)
-      have h2 : 0 < (A * C - B ^ 2) * y ^ 2 := mul_pos hdet hy2
-      linarith
-    nlinarith [key, hpos]
-
 /-- **The Hessian of the ideal-tetrahedron volume is negative definite.**
 
 Entries `A = -(cot α + cot γ)`, `B = -cot γ`, `C = -(cot β + cot γ)`.  The proof
@@ -194,7 +171,7 @@ theorem hessian_neg_definite (t : AngleTriple) {x y : ℝ} (hxy : x ≠ 0 ∨ y 
   have hA : -(ca + cg) < 0 := neg_neg_iff_pos.mpr (cot_add_cot_pos t)
   have hid : ca * cb + cb * cg + cg * ca = 1 := cot_cyclic_sum_eq_one t
   have hdet : 0 < (-(ca + cg)) * (-(cb + cg)) - (-cg) ^ 2 := by nlinarith [hid]
-  exact quadratic_neg_of_lead_neg_of_det_pos hA hdet hxy
+  exact QOU.Core.OrderedRingConvexity.quadratic_neg_of_lead_neg_of_det_pos hA hdet hxy
 
 /-- The determinant, isolated: it is exactly `1` everywhere on the simplex — not
 merely positive.  Recorded separately because the exactness is the surprising
