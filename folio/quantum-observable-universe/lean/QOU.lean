@@ -5526,6 +5526,8 @@ import QOU.Transcendental.QCalculus.ComplexDilogarithmLanden.LandenComboOfRealEq
 import QOU.Transcendental.QCalculus.ComplexDilogarithmOnCut
 import QOU.Transcendental.QCalculus.ComplexDilogarithmSlit
 import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique
+import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique.EqOnCLiTwoExtHypothesesSatisfiable
+import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique.EqOnOfAnalyticOnNhdOfEventuallyEq
 import QOU.Transcendental.QCalculus.ComplexRogersDilog
 import QOU.Transcendental.QCalculus.ComplexRogersDilog.CRogersLAddInvOfImNeg
 import QOU.Transcendental.QCalculus.ComplexRogersDilog.EqIntMulTwoPiIOfExpEqOne

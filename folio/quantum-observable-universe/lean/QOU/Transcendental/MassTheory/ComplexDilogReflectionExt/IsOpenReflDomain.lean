@@ -1,6 +1,7 @@
 import QOU.Transcendental.MassTheory.ComplexDilogReflectionExt
 import QOU.Transcendental.QCalculus.ComplexDilogBridge
 import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique
+import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique.EqOnOfAnalyticOnNhdOfEventuallyEq
 import QOU.Transcendental.QCalculus.ComplexRogersDilog.BranchIm
 
 /-!
