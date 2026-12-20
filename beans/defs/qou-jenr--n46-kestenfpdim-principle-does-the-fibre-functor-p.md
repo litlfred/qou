@@ -28,3 +28,6 @@ Owner steer: "Try. On observability axioms. See noether cooev ring". `QOU/Core/V
 Owner: "Can we. Derive?" (the invariant-embedding premise of #16148). It is used only for n ≥ 2. `QOU/Core/FibreRankLoopScalar.lean`: n = 0 is excluded by the axioms (volume form + faithful τ); n = 1 forces the loop scalar τ(ev∘coev) = 1 (snake identity). So loopScalar ≠ 1 + axiom 3(b) ⇒ n = 2 ⇒ co-amenable (`coamenable_of_loopScalar_ne_one`). Rank-one fibres exist at loop value 1 (Bichon 2003), so the condition is needed unless added as an axiom; owner card pending.
 
 - 2026-12-20 13:11Z owner card: "Keep it as a hypothesis" (loop scalar ≠ 1 stays a hypothesis, not an axiom; no paper change).
+
+## 2026-12-20 — rank one excluded by two-strand chirality (PR #16196, issue #16195)
+Owner: "look at observability axioms ... all the axioms". Condition 5 chirality τ(β) ≠ τ(β⁻¹) excludes rank one (rank one forces τ(β)² = id via snake + hexagon + naturality against ev). `fibreRank_eq_two_of_chiral`, `coamenable_of_chiral`: N46 now rests only on stated axioms. Lean structure lacks the chirality clause; stated as hypothesis `TwoStrandChiral`. Paper axiom 3(b) says "(b) fixes the fibre rank two ... which no other condition here does" — inaccurate for rank one (R[x]/(x²) is Noetherian); wording fix offered to owner.
