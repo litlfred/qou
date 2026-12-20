@@ -1,5 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.KZHalfMonodromy.CseriesZero
-import QOU.Transcendental.BraidsAndKnots.KZComplex
+import QOU.Transcendental.BraidsAndKnots.KZComplex.EqOnMulOfIsUnit
 import QOU.Core.KZHalfMonodromy
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Complex.CauchyIntegral

@@ -2,7 +2,7 @@ import QOU.Transcendental.BraidKnotOctonion.LinkingWellDefinedReal.ExistsGeneric
 import BraidKnotOctonion.Topology.PL.LinkingWellDefined
 import BraidKnotOctonion.Topology.PL.VertexMove
 import QOU.Transcendental.BraidKnotOctonion.Topology.PL.ThinTriangle
-import QOU.Transcendental.BraidKnotOctonion.GeneralPositionReal
+import QOU.Transcendental.BraidKnotOctonion.GeneralPositionReal.IotaEqOfIsPreconnected
 /-
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.

@@ -2,6 +2,7 @@ import QOU.Transcendental.Observations.QCltEsseenSharpKernel
 import QOU.Transcendental.Observations.QCltEsseenSharpFourier
 import QOU.Transcendental.Observations.QCltEsseenSmoothing
 import QOU.Transcendental.Observations.QCltEsseenCharFun
+import QOU.Transcendental.Observations.QCltEsseenCharFun.NormCharFunSubLe
 import QOU.Transcendental.Observations.QCltEsseenKolmogorov
 import Mathlib.Analysis.Real.Pi.Bounds
 
