@@ -59,6 +59,9 @@ theorem sixCoeffs_zero (hq : q ≠ 0)
   have hm := hM
   simp only [map_add, map_smul, map_mul, map_one, seminormalRep21_σ0,
     seminormalRep21_σ1] at hm
+  replace hm := congrArg LinearMap.toMatrixAlgEquiv' hm
+  simp only [map_add, map_smul, map_mul, map_one, map_zero, T0, T1,
+    LinearMap.toMatrixAlgEquiv'_toLinAlgEquiv'] at hm
   have m01 := congrFun (congrFun hm 0) 1
   have m10 := congrFun (congrFun hm 1) 0
   have m00 := congrFun (congrFun hm 0) 0
