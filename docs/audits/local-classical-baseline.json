@@ -767,9 +767,6 @@
   "lean/QOU/Transcendental/MathlibExt/ConstructiveRRAndHodgeRealisations.lean": {
    "tactic": 1
   },
-  "lean/QOU/Transcendental/MathlibExt/ExponentOfConvergence.lean": {
-   "tactic": 2
-  },
   "lean/QOU/Transcendental/MathlibExt/KZHolonomy/FlatTransport.lean": {
    "tactic": 1
   },
