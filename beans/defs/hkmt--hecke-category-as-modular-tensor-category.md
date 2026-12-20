@@ -159,3 +159,5 @@ Still open (the whole of what remains): no `ModularCategory` notion exists in Ma
   (a) reuses existing corner isos and keeps the hard work generic; prefer it. Then S_ij = trR of the double braiding on JW_i ⊗ JW_j via TLCableLoop.cable_row_eq_sMatrix.
 - 2026-12-19: reuse candidates for step 2b (from main review): QuantumSl2 quantum trace and Clebsch–Gordan over a ring (#15644, #15687, #15690); open #15926 (dim Hom(1,V^{⊗2k}) = Catalan), #15956 (TL Wedderburn blocks), #16012 (Markov trace = Ocneanu trace). Check these before building the fusion route.
 - 2026-12-20: step 2b PR #16086: trR_tensor (trace multiplicative), dimR_tensor. Next: dimR JW_n = [n+1] via fusion.
+
+- 2026-12-20: PR #16216 (issue #16215): generic balancing formula (MathlibExt/RibbonHopfLink) and the S column sR(p_n, V) (TLGluedHopfLink). Next: S_ij by fusion recursion in the second slot via endJW_eq_smul (End p_n = K), then ModularCategory.
