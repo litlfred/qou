@@ -1,5 +1,5 @@
 import QOU.Transcendental.Core.InvSquareSeriesLocatedCut
-import QOU.Transcendental.MassTheory.FigureEightVolumeCDT
+import QOU.Transcendental.MassTheory.FigureEightVolumeCDT.FigureEightVolumeIrrationalOfLOneIndepOverQSqrt3
 
 /-!
 # The figure-eight volume series `L(χ₋₃, 2)` and the six-tail sums as located cuts
