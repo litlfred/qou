@@ -3445,6 +3445,10 @@ import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.EventuallyMoveConds
 import QOU.Transcendental.BraidKnotOctonion.PLParamBiLip
 import QOU.Transcendental.BraidKnotOctonion.PLParamSample
 import QOU.Transcendental.BraidKnotOctonion.PLPerturb
+import QOU.Transcendental.BraidKnotOctonion.PLPerturb.RestEqIUnionSegment
+import QOU.Transcendental.BraidKnotOctonion.PLPerturb.EventuallyDeltaEquiv
+import QOU.Transcendental.BraidKnotOctonion.PLPerturb.EventuallyDeltaEquivRealizes
+import QOU.Transcendental.BraidKnotOctonion.PLPerturb.DeltaEquivOfPreconnected
 import QOU.Transcendental.BraidKnotOctonion.PLPolyPush
 import QOU.Transcendental.BraidKnotOctonion.PLPrismPush
 import QOU.Transcendental.BraidKnotOctonion.PLPrismPush.GaugePrismDir
