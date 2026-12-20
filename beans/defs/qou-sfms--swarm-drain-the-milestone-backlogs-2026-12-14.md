@@ -331,3 +331,4 @@ Merged #16129 and #16141. qou-pz4m completed.
 
 - 2026-12-20: PR #16166 (qou-hytc, molecular-trefoil-scan exact tolerances) was handed to the steward at head ccf54917.
 - 2026-12-20: PRs #16172 and #16174 (qou-hytc) handed to the steward.
+- 2026-12-20: PR #16186 (qou-cdvx resolver fix, PRODUCER_NOT_FOUND 21 to 2) and PR #16202 (magic-numbers exact region, owner ask) handed to the steward. Owner card on the next magic-numbers step is posted.
