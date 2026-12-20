@@ -601,6 +601,6 @@
   "QOU/Transcendental/StochasticMechanics/MacroscopicStabilityEquivalence.lean": 2,
   "QOU/Transcendental/ToricConicOpt/LagrangianCollisionFlowReal.lean": 2,
   "QOU/Transcendental/Knot/FenchelPolygon.lean": 16,
-  "QOU/Transcendental/Knot/MilnorCrofton.lean": 37
+  "QOU/Transcendental/Knot/MilnorCrofton.lean": 8
  }
 }
