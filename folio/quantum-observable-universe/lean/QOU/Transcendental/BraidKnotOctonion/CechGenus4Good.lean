@@ -1,5 +1,7 @@
+import QOU.Transcendental.BraidKnotOctonion.CechGenus4Good.SingleSubSqLe
 import QOU.Transcendental.BraidKnotOctonion.CechSubdivMesh
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4Cover
+import QOU.Transcendental.BraidKnotOctonion.CechGenus4Cover.DegH2EqOneIff
 import QOU.Transcendental.BraidKnotOctonion.CechSphereComparison
 import QOU.Transcendental.BraidKnotOctonion.CechKummerSurface
 
@@ -43,31 +45,19 @@ refinements that `toCech_bijective_of_good` needs.
   does not build the tangent cocycle of `Surf` with local real lifts.
 
 -- Ref: [leitner2026] lifting-and-descent, route R3, surface step S3/S4
+
+This file is split into a chain under `CechGenus4Good/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; it is the chain end.
+Names and namespaces are unchanged.
+
+Archimedean step: T3 base_fam
 -/
 
 open CategoryTheory TopologicalSpace
-
 namespace CentralExtension.Cech
-
 open CechGerbe
-
-/-- Pushing a cochain forward changes its nerve values by the homomorphism. -/
-theorem nval_map {X : Type} [TopologicalSpace X] {G H : Type} [TopologicalSpace G] [CommGroup G]
-    [IsTopologicalGroup G] [TopologicalSpace H] [CommGroup H] [IsTopologicalGroup H]
-    {ι : Type} {U : ι → Opens X} (φ : G →* H) (hφ : Continuous φ)
-    (c : TwoCocycle U (contPresheaf X G)) (i j k : ι) :
-    nval (c.map (postcomp X φ hφ)).toTwoCochain i j k = φ (nval c.toTwoCochain i j k) := by
-  unfold nval
-  split_ifs
-  · rfl
-  · exact (map_one φ).symm
-
 namespace Genus4
-
-/-! ### `Surf` as a linear triangulation of itself -/
-
-/-- The faces of the genus-4 triangulation, as a finset of faces. -/
-def F0 : Finset (Finset (Fin 19)) := Finset.univ.image face4
 
 theorem real4_eq : PL.Real4 F0 = Real4 face4 := by
   ext p
@@ -90,15 +80,6 @@ def base : PL.GTri (Real4 face4) where
 
 theorem base_fam : base.T.fam = U4 := by
   funext v; ext x; rfl
-
-theorem single_sub_sq_le (x y i : Fin 19) :
-    ((Pi.single x 1 : Fin 19 → ℝ) i - (Pi.single y 1 : Fin 19 → ℝ) i) ^ 2 ≤
-      (Pi.single x 1 : Fin 19 → ℝ) i + (Pi.single y 1 : Fin 19 → ℝ) i := by
-  by_cases hx : i = x <;> by_cases hy : i = y
-  · subst hx; subst hy; simp
-  · subst hx; simp [hy]
-  · subst hy; simp [hx]
-  · simp [hx, hy]
 
 theorem base_bounded : base.Bounded 2 := by
   intro f _ x _ y _

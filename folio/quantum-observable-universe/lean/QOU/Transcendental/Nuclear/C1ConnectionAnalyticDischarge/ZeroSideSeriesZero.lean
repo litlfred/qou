@@ -4,6 +4,7 @@ import QOU.Transcendental.MathlibExt.MultiplicativeEllipticLiouville
 import QOU.Transcendental.Nuclear.C1ThetaZeroLocus
 import QOU.Transcendental.Nuclear.C1ThetaZeroLocus.QThetaCAnalyticOrderAtNegZpow
 import QOU.Transcendental.Nuclear.C1SeriesConvergence
+import QOU.Transcendental.Nuclear.C1SeriesConvergence.SummableZeroSideCoeff
 import QOU.Transcendental.Nuclear.C1ConnectionAlgebraicIdentities
 
 /-!
