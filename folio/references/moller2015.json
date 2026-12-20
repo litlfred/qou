@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "moller2015",
+  "library": {
+    "docId": "arxiv-1508.06294v1",
+    "dir": "library/arxiv-1508.06294v1",
+    "stage": "candidates"
+  },
+  "type": "article",
+  "title": "Nuclear ground-state masses and deformations: FRDM(2012)",
+  "author": [
+    {
+      "family": "Möller",
+      "given": "P."
+    },
+    {
+      "family": "Sierk",
+      "given": "A. J."
+    },
+    {
+      "family": "Ichikawa",
+      "given": "T."
+    },
+    {
+      "family": "Sagawa",
+      "given": "H."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1508.06294",
+  "note": "Ingested at library/arxiv-1508.06294v1/ as a referenced (fair-use) entry; PDF held in litlfred/qou-private library/arxiv-1508.06294v1/ (owner upload 2026-12-11). Intake table: docs/external/2026-12-11-h2-binding-intake.md."
+}

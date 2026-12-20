@@ -48,6 +48,7 @@
   -- Ref: [neumann-zagier1985]
 -/
 import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation
+import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation.VolumeConst
 import BraidKnotOctonion.ShapeParameter
 
 namespace QOU.Knot.FlatTet

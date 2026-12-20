@@ -44,6 +44,7 @@
   -- Ref: [milnor1982]
 -/
 import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation
+import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation.VolumeConst
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
 import QOU.Core.EisensteinShape
 

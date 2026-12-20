@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Mean-field description of ground-state properties of drip-line nuclei. (I) Shell-correction method",
+    "version": "v1",
+    "document_number": "arXiv:nucl-th/9406008v1",
+    "date": "1994-06-08",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-nucl-th-9406008v1.pdf",
+    "sha256": "69af5b89df269859c1903ee812d2453af399399547487df26a933b9e5fbea7d8",
+    "bytes": 255625,
+    "mtime": "2026-12-11T20:24:55Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/nucl-th/9406008"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Fair-use profile (owner, 2026-12-04: 'only fair use for lean w/ links back to source'; coordinator brief 2026-12-11). Licence not established; the arXiv abs page shows none to the agent. Copy held in litlfred/qou-private."
+  }
+}
