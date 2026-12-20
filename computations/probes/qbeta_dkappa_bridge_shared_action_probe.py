@@ -61,7 +61,10 @@ KAPPA_COEF = {
 # #3898 tranche B measured corpus tower singularity (Murakami regime).
 CORPUS_TOWER_SINGULARITY = mp.mpc("0.6310", "0.0210")
 # C1 stabilized Borel-plane action band (qbeta-borel-conformal-pade).
-C1_BAND = (mp.mpf("0.634"), mp.mpf("0.683"))
+import json as _json  # noqa: E402
+C1_BAND = tuple(mp.mpf(str(a)) for a in _json.loads(open(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "qbeta-borel-conformal-pade.witness.json"),
+    encoding="utf-8").read())["result"]["A_range"])  # read, not typed (bean qou-q5pf)
 
 
 def _repo_root():
