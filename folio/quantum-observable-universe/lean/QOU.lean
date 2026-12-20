@@ -3865,6 +3865,13 @@ import QOU.Transcendental.BringsSurface.OhtsukiKappaDependence.KappaTailAnnihila
 import QOU.Transcendental.BringsSurface.OhtsukiKappaDependence.Ohtsuki41GradeZero
 import QOU.Transcendental.BringsSurface.QRHReebPeriodicityAndExplicitTail
 import QOU.Transcendental.BringsSurface.ScratchZeta5
+import QOU.Transcendental.BringsSurface.ScratchZeta5.Zeta5Reductions
+import QOU.Transcendental.BringsSurface.ScratchZeta5.GaussSum5Reduced
+import QOU.Transcendental.BringsSurface.ScratchZeta5.Zeta5AddInv
+import QOU.Transcendental.BringsSurface.ScratchZeta5.CosTwoPiFifths
+import QOU.Transcendental.BringsSurface.ScratchZeta5.GaussSum5Eval
+import QOU.Transcendental.BringsSurface.ScratchZeta5.GaussSum5Abs
+import QOU.Transcendental.BringsSurface.ScratchZeta5.Zeta5ResidueMonodromyPhase
 import QOU.Transcendental.BringsSurface.Zeta5ResidueMonodromyReal
 import QOU.Transcendental.BringsSurface.Zeta5ResidueMonodromyReal.CosTwoPiFifths
 import QOU.Transcendental.BringsSurface.Zeta5ResidueMonodromyReal.GaussSum5Abs
