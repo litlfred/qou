@@ -23,9 +23,11 @@ the representation reduces to the classical Young orthogonal matrix
 $s_2 = \begin{pmatrix} -1/2 & \sqrt3/2 \\ \sqrt3/2 & 1/2 \end{pmatrix}$
 on the two-dimensional irreducible representation of $S_3$.
 
+On the canonical words, whose confinement core is the alternating $(\sigma_0\sigma_1^{-1})^3$,
+
 $$
   \chi_{(2,1)}(\mathcal{B}_n) - \chi_{(2,1)}(\mathcal{B}_p)
-   = -\frac{(q^4 + 1)(q^2 - 1)}{4 q^3}.
+   = \frac{(q^4 + 1)(q^2 - 1)\,(2q^{12} - 5q^{10} + 5q^{8} - 5q^{6} + 5q^{4} - 5q^{2} + 2)}{4 q^9}.
 $$
 
 **Proved identities**
@@ -35,7 +37,7 @@ $$
 | $q + (-q^{-1}) = q - q^{-1}$ |
 | $d_1 + d_2 = q - q^{-1}$ |
 | factored $\leftrightarrow$ polynomial form |
-| explicit Laurent: $-q^3/4 + q/4 - q^{-1}/4 + q^{-3}/4$ |
+| explicit Laurent: $\tfrac12 q^9 - \tfrac74 q^7 + 3q^5 - \tfrac{17}{4} q^3 + 5q - 5q^{-1} + \tfrac{17}{4} q^{-3} - 3q^{-5} + \tfrac74 q^{-7} - \tfrac12 q^{-9}$ |
 | numerical cross-checks at $q = 1, 2$ |
 | $\sigma_0\sigma_1\sigma_0 = \sigma_1\sigma_0\sigma_1$, generic $b$ with $b^2 = d_1d_2+1$ |
 | **the 11-crossing matrix-product trace difference** |
@@ -43,18 +45,19 @@ $$
 
 **Laurent decomposition and the ε^k growth**
 
-Unlike V_(3) where the inverse-Laurent has only one term ($q^{-1}/4$,
-giving bounded oscillation), V_(2,1) has two inverse terms ($q^{-1}/4$
-and $q^{-3}/4$), and the $q^{-3}/4$ term has $\binom{k+2}{2}$ growth
-$\sim k^2/2$. This matches the observed asymptotic $\sim k(k+3)/2$
-for the V_(2,1) coefficients.
+The Laurent polynomial is odd under $q \mapsto q^{-1}$. At $q = 1 + \varepsilon$ its
+lowest term $-\tfrac12 q^{-9}$ dominates the $\varepsilon^k$ coefficients for large $k$: it
+contributes $(-1)^{k+1}\tfrac12\binom{k+8}{8}$, so the coefficients alternate in sign and
+grow like $k^8$. The first ones are $-1, \tfrac12, \tfrac{19}{2}, -\tfrac{29}{2}, 158$.
+By contrast the $V_{(3)}$ difference has the single inverse term $q^{-1}/4$ and bounded
+oscillation.
 
 **The matrix-product trace identity**
 
 The full matrix-product trace identity is proved:
 
 1. The Hoefsmit matrices $\sigma_0, \sigma_1$ are taken as real $2 \times 2$ matrices.
-2. The non-invariance under the diagonal transposition $d_1 \leftrightarrow d_2$ is established: the transposed matrices yield a trace difference $\chi_{(2,1)}(\mathcal{B}_n) - \chi_{(2,1)}(\mathcal{B}_p)$ larger than the closed form above by a factor of $(q^4+q^2+1)/q^2 = q^2 + 1 + q^{-2}$, verified symbolically and at the rational points $q = 2$, $q = 3/2$, and $q = 1.1099$. Although $b^2$, the trace, and the determinant are symmetric under the swap, the **braid relation** couples $\sigma_0$ to $\sigma_1$ and excludes the transposed pair.
+2. The non-invariance under the diagonal transposition $d_1 \leftrightarrow d_2$ is established: the transposed matrices yield the trace difference $(q^4+1)(q^2-1)(q^4+q^2+1)/(4q^5)$, which differs from the closed form above, verified symbolically. Although $b^2$, the trace, and the determinant are symmetric under the swap, the **braid relation** couples $\sigma_0$ to $\sigma_1$ and excludes the transposed pair.
 3. The explicit 11-crossing word orders for $\beta_p$ and $\beta_n$ enter the proof directly.
 
 **Only even powers of $b$ reach the trace.** Each index-1 factor is

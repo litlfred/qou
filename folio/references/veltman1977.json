@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "veltman1977",
+  "type": "article-journal",
+  "title": "Limit on mass differences in the Weinberg model",
+  "author": [
+    {
+      "family": "Veltman",
+      "given": "M. J. G."
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "issued": {
+    "date-parts": [
+      [
+        1977
+      ]
+    ]
+  },
+  "volume": "123",
+  "page": "89-99",
+  "DOI": "10.1016/0550-3213(77)90342-X",
+  "URL": "https://doi.org/10.1016/0550-3213(77)90342-X",
+  "note": "Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}

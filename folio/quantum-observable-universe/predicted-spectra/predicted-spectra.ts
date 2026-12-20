@@ -60,7 +60,6 @@ export default chapter({
         "q-value-transition-properties",
         "tau-decay-q-value",
         "gamma-gamma-generates-particles",
-        "breit-wheeler-pair-production-derivation",
         "breit-wheeler-pair-production-table-data",
         "rj-canonical-inner-product",
         "rj-canonical-inner-product-proof",
@@ -90,7 +89,6 @@ export default chapter({
         "mesons-nucleons-categorical-proton-unique-intro",
         "categorical-proton-unique",
         "categorical-proton-unique-proof",
-        "meson-to-proton-via-borromean",
         "categorical-neutron-table-data",
         "categorical-neutron-exists",
         "categorical-neutron-exists-proof",
@@ -488,6 +486,11 @@ export default chapter({
         "gabriels-horn-differential-redshift-comparison",
         "outro-predicted-spectra",
       ],
+    }),
+    section({
+      title: "Labelling molecular spectra by InChIKey",
+      label: "sec:molecular-spectra-identifiers",
+      blocks: ["molecular-spectra-identifiers"],
     }),
   ],
 });

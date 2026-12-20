@@ -1,4 +1,5 @@
 import QOU.Transcendental.Core.InvSquareSeriesLocatedCut
+import QOU.Transcendental.Core.InvSquareSeriesLocatedCut.ClausenPiThirdConvergesTo
 import QOU.Transcendental.MassTheory.AlphaEmFormCConditionalContent
 import QOU.Transcendental.MassTheory.AlphaEmFormCConditionalContent.DeltaB3Summable
 

@@ -1,0 +1,68 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-1508.06294v1",
+  "document_class": "science",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "87564f95174c5059350def4acdaea9b2a4884585177ca05d4c27bdd5f4eaa049",
+    "file": "arxiv-1508.06294v1.txt"
+  },
+  "provenance": {
+    "title": "Nuclear ground-state masses and deformations: FRDM(2012)",
+    "authors": "P. Möller, A. J. Sierk, T. Ichikawa, H. Sagawa",
+    "document_number": "arXiv:1508.06294v1, LA-UR-15-26310",
+    "url": "https://arxiv.org/abs/1508.06294"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index with short paraphrased statements and locators; no full text, no proofs. Read the source via the reference's URL.",
+  "relevance": {
+    "verdict": "supporting",
+    "group": "nuclear",
+    "rationale": "FRDM(2012) mass table: 9318 nuclei from 16O to A = 339, finite-range droplet macroscopic model plus folded-Yukawa shell-plus-pairing corrections. Ten constants are fitted to 2149 masses; rms error 0.5595 MeV (0.3549 MeV for N >= 65). A fitted reference model: its shell corrections and deformations are comparison targets for QOU's derived shell term, never inputs."
+  },
+  "summary": {
+    "candidates": 2,
+    "by_kind": {
+      "result": 2
+    },
+    "formalization_candidates": 0
+  },
+  "candidates": [
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "Rms mass error 0.5595 MeV over the fitted region, 0.3549 MeV for N >= 65, with ten fitted macroscopic constants including the density-symmetry coefficient L.",
+      "section_file": null,
+      "section_title": "Abstract",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "computational-simulation",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Fitted model; comparison only.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "Ground-state shell-plus-pairing corrections and deformations (epsilon2, epsilon4, ...) for 9318 nuclei.",
+      "section_file": null,
+      "section_title": "Tables",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "computational-simulation",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Comparison only.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    }
+  ]
+}
