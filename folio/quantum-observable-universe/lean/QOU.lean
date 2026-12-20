@@ -4679,6 +4679,14 @@ import QOU.Transcendental.MathlibExt.GaussianSumBounds.HalfSqrtSubTailLeSumExpNe
 import QOU.Transcendental.MathlibExt.GaussianTailBound
 import QOU.Transcendental.MathlibExt.GaussianThetaBound
 import QOU.Transcendental.MathlibExt.GaussianThetaSum
+import QOU.Transcendental.MathlibExt.GaussianThetaSum.JacobiThetaTermGaussian
+import QOU.Transcendental.MathlibExt.GaussianThetaSum.ImIMulDivPiPos
+import QOU.Transcendental.MathlibExt.GaussianThetaSum.HasSumGaussianThetaAux
+import QOU.Transcendental.MathlibExt.GaussianThetaSum.JacobiThetaGaussianFunctionalEquation
+import QOU.Transcendental.MathlibExt.GaussianThetaSum.HasSumGaussianTheta
+import QOU.Transcendental.MathlibExt.GaussianThetaSum.HasSumGaussianThetaTilt
+import QOU.Transcendental.MathlibExt.GaussianThetaSum.TsumGaussianTheta
+import QOU.Transcendental.MathlibExt.GaussianThetaSum.HasSumGaussianThetaReal
 import QOU.Transcendental.MathlibExt.GaussianTiltedSum
 import QOU.Transcendental.MathlibExt.GaussianWindowSumReal
 import QOU.Transcendental.MathlibExt.GermStabiliserCyclicReal
