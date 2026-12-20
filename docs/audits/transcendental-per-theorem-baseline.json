@@ -240,7 +240,7 @@
   "QOU/Transcendental/EightfoldWay/MesonKaonPionSchwingerBridge.lean": 5,
   "QOU/Transcendental/EightfoldWay/MesonTwoGateConditionalBridgeReal.lean": 1,
   "QOU/Transcendental/FieldWithOneElement/ProjectiveLineZeta.lean": 2,
-  "QOU/Transcendental/FluidDynamics/BeltramiSteadyEuler.lean": 38,
+  "QOU/Transcendental/FluidDynamics/BeltramiSteadyEuler.lean": 3,
   "QOU/Transcendental/FluidDynamics/DSSObstructions.lean": 4,
   "QOU/Transcendental/FluidDynamics/DSSTailMatching.lean": 21,
   "QOU/Transcendental/FluidDynamics/GaugeFieldFluidDynamics.lean": 8,
