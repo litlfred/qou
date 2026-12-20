@@ -10,7 +10,7 @@ tags:
     - strangler
 
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-04T20:40:00Z
+updated_at: 2026-12-20T00:00:00Z
 parent: qou-tnz0
 ---
 
@@ -62,3 +62,5 @@ mixed (algebraic decls to split out): 31
   QOU/Transcendental/Nuclear/FloorRemainderFromDerivedShapeFields.lean: fiveTwoShapeCubic_exists_root, fiveTwoShapeCubic_existsUnique_root, fiveTwo_realEmbeddings_derived
 ```
 P5 (#14934) made the family's target volumes unconditional. The shape field and gluing parts are already ring-first in Core (IdealGluingCycles, TetHolonomy, TetTileGroup, RileyPoincareWords).
+
+- 2026-12-20: slice 2 in PR #16108 (head 6369275): `fiveTwoSaddleCubic`/`fiveTwoShapeCubic` to Core/FiveTwoSaddleCubic; MilnorVassilievGrading ℕ bookkeeping + open class to new Core/MilnorVassilievDegree; HyperbolicSurfaceLaw kernel-sign lemmas restated over a strictly ordered ring in new Core/WeightedKernelSign. Old names kept by `export`. Strangler clean, KG PASS. Slice 1 is #16101. Remaining mixed-module items are mostly ℝ/ℂ-typed (upper half space, measurable sets, ℂ Möbius facts) and need an ordered-ring or generic-field restatement before they can move.
