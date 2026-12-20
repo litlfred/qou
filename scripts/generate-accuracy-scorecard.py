@@ -2742,7 +2742,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Strong coupling $\\alpha_s(M_Z)$ & $\\alpha_s(m_\\tau)$ (closed-form Lambert-$W_{{-1}}$ upward RG) | `{_fmt_fixed(as_mid, 6)}` | "
             f"`{_fmt_fixed(as_exp, 4)} ± {_fmt_fixed(as_unc, 4)}` | `{_fmt_rel_human(as_mid_rel)}` | "
             f"`{_fmt_ppq(as_mid_rel)}` | **`{_fmt_fixed(as_mid_pull, 2, signed=True)}σ`** | "
-            f"**[Selected]({gl_rel})** (measured charm and bottom masses enter as thresholds; the anchor shown is the closer of two): [`prop:exact-two-loop-qcd-upward-compression`](folio/quantum-observable-universe/appendix-standard-model/upward-qcd-running-compression.md) "
+            f"**[Selected]({gl_rel})** (measured charm and bottom masses enter as thresholds; the anchor shown is the closer of two): [`prop:exact-two-loop-qcd-upward-compression`](folio/quantum-observable-universe/appendix-standard-model/exact-two-loop-qcd-upward-compression.md) "
             f"(Type-B gluon-reflection $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}} = 327.34\\;\\mathrm{{MeV}}$, $4.83\\times$ upward Fréchet compression: 2L–4L bracket `0.11730–{_fmt_fixed(as_4l, 5)}`, $\\alpha_s(m_\\tau) = {_fmt_fixed(as_tau, 4)}$, **`{_fmt_fixed(as_tau_pull, 3, signed=True)}σ`** vs `0.325 ± 0.015`) |"
         ),
         (
