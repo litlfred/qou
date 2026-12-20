@@ -3662,6 +3662,9 @@ import QOU.Transcendental.Information.SingleKnotPressure
 import QOU.Transcendental.InformationTheory.ComputationalHorizonReal
 import QOU.Transcendental.InformationTheory.HeckeLogDecompositionReal
 import QOU.Transcendental.InformationTheory.QCollatz
+import QOU.Transcendental.InformationTheory.QCollatz.Definitions
+import QOU.Transcendental.InformationTheory.QCollatz.GeometricMeanContraction
+import QOU.Transcendental.InformationTheory.QCollatz.ContactThresholdLtTwo
 import QOU.Transcendental.LiftingDescent.MultiplicativeIntegralCurvature
 import QOU.Transcendental.LiftingDescent.tm_dilogarithm_evaluation
 import QOU.Transcendental.MassTheory.MobiusMutualChannel.FourPiAbsLkLeEnergy
