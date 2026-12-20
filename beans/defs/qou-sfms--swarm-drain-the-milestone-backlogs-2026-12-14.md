@@ -347,3 +347,5 @@ Merged #16129 and #16141. qou-pz4m completed.
 
 - 2026-12-20 18:52Z: PR #16461 merged (paper V_(2,1) character difference restated for the canonical alternating-core words, owner card "Restate for current word"). Work item qou-w3dm.
 - 2026-12-20: PR #16392 merged (#4404 c3 baseline in convention D, 3 deltalambda probes). Work item qou-w3dm.
+
+- 2026-12-20 20:36-21:35Z (stability lane, strangler splits, debt 5 -> 0 each): PR #16541 merged (KashaevRatioExpansion), #16563 merged (KummerDilogHalf), #16590 merged (LinkingCount), #16609 merged (WhiteheadChainVolume). In the queue: #16627 (WhiteheadMasterErrRate), #16650 (ConfinementPhaseStratificationReal), #16634 (preregistered q-beta re-test), #16654 and #16658 (self-stale refresh batches 1-2). Work items qou-w3dm and the strangler claims file.
