@@ -179,7 +179,7 @@
   "QOU/Transcendental/BraidsAndKnots/FuchsianConvergence.lean": 7,
   "QOU/Transcendental/BraidsAndKnots/GLnKZ.lean": 4,
   "QOU/Transcendental/BraidsAndKnots/KZ4.lean": 12,
-  "QOU/Transcendental/BraidsAndKnots/KZComplex.lean": 14,
+  "QOU/Transcendental/BraidsAndKnots/KZComplex.lean": 4,
   "QOU/Transcendental/BraidsAndKnots/KZCorner.lean": 8,
   "QOU/Transcendental/BraidsAndKnots/KZEdge.lean": 5,
   "QOU/Transcendental/BraidsAndKnots/KZFunctorial.lean": 5,

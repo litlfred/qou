@@ -3248,6 +3248,16 @@ import QOU.Transcendental.BraidsAndKnots.KZ4.Curvature
 import QOU.Transcendental.BraidsAndKnots.KZ4.HasDerivAtWS
 import QOU.Transcendental.BraidsAndKnots.KZ4.HasDerivAtWE
 import QOU.Transcendental.BraidsAndKnots.KZComplex
+import QOU.Transcendental.BraidsAndKnots.KZComplex.GaugeCseries
+import QOU.Transcendental.BraidsAndKnots.KZComplex.HasDerivAtCpowA
+import QOU.Transcendental.BraidsAndKnots.KZComplex.IsUnitCpowA
+import QOU.Transcendental.BraidsAndKnots.KZComplex.HasDerivAtCsolution
+import QOU.Transcendental.BraidsAndKnots.KZComplex.CseriesKzM0
+import QOU.Transcendental.BraidsAndKnots.KZComplex.IsKZSolOnG₀
+import QOU.Transcendental.BraidsAndKnots.KZComplex.IsKZSolOnG₁
+import QOU.Transcendental.BraidsAndKnots.KZComplex.IsKZSolOnMulConst
+import QOU.Transcendental.BraidsAndKnots.KZComplex.EqOnOfConvex
+import QOU.Transcendental.BraidsAndKnots.KZComplex.EqOnMulOfIsUnit
 import QOU.Transcendental.BraidsAndKnots.KZCorner
 import QOU.Transcendental.BraidsAndKnots.KZEdge
 import QOU.Transcendental.BraidsAndKnots.KZEdge.NormOneSubLe
