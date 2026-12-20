@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.Clausen
+import QOU.Transcendental.BraidKnotOctonion.Clausen.HasDerivAtCl2
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadVolumeConjecture
 
 /-!

@@ -19,6 +19,7 @@ Declaration names and namespace are unchanged by the split.
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import QOU.Transcendental.QCalculus.ComplexDilogarithm
+import QOU.Transcendental.QCalculus.ComplexDilogarithm.CLiTwoExtOneIm
 import QOU.Nuclear.FiveTwoSumRuleIntegrand
 
 namespace FiveTwo
