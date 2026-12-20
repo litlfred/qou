@@ -3204,6 +3204,14 @@ import QOU.Transcendental.BraidKnotOctonion.KummerRadial.EqOfHasDerivAtZeroIoi
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial.HasDerivAtDefectZero
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial.Kummer
 import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle
+import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle.OneSubExpMulI
+import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle.ArgOneSubExp
+import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle.TetAngle₁Exp
+import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle.TetAngle₂Exp
+import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle.TetAngle₃Exp
+import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle.LobAddTwoLob
+import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle.BlochWignerLobExp
+import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle.TetAnglesExpSum
 import QOU.Transcendental.BraidKnotOctonion.LNaturalConcaveForm
 import QOU.Transcendental.BraidKnotOctonion.Li2qUniqueness
 import QOU.Transcendental.BraidKnotOctonion.LinkingCount
