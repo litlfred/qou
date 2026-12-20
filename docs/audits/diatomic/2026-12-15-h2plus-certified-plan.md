@@ -314,3 +314,20 @@ The lower bounds use H_w ≥ c_min(−d²/dR²) + M′ on the whole half-line, s
 2. **Mass correction.** c(R) ≥ c_min, that is W_∥(R) ≤ μ²(1/(2μ) − c_min). Inside the window W_∥ is at most about 0.083, at R = 0.6. As R → ∞, W_∥ tends to the atomic value (reduced mass M/2 → M(M+1)/(2M+1)), which exceeds it. So c_min must be lowered by a proved global bound on W_∥, and the Kato–Temple gap re-checked. No such global bound is in hand.
 
 Item 2, and item 1 for R > 29, are research steps. Until they are done, H_cut stays a named hypothesis outside every proof.
+
+### Potential part of H_cut: proved for every R (2026-12-20, issue 16411)
+
+Script: [`certify_hcut_potential.py`](../../../computations/probes/h2plus/certify_hcut_potential.py); witness: `h2plus-hcut-potential.witness.json`. Everything is exact rationals.
+
+The crude bound ΔU ≥ −114α² (about −6.07 × 10⁻³ E_h) now holds against a Morse comparison shifted down by DC = 61/10000 E_h. Shifting Morse down keeps M_s ≤ M ≤ U~, so every C3 and C5.4c comparison stays valid. With the shift, U~ − M_s exceeds 114α² everywhere outside the window:
+
+| Region | Margin (E_h) |
+|---|---|
+| C2 cells outside the window | 0.0329 |
+| [1/5, 2/5] | 0.411 |
+| below 1/5 | 1.93 |
+| R > 29 | 0.00619 |
+
+The shift lowers the Kato–Temple gap bound, but the shifted Morse level E_{v+1} still lies above every certified level λ_{N,v} (N, v ≤ 2) by at least 6.4 × 10⁻⁴ E_h.
+
+**What is left of H_cut: the mass correction.** The lower bounds need c(R) ≥ c_min on the whole half-line, that is W_∥(R) ≤ W_glob. Lowering c_min to 1/(2μ) − W_glob/μ² rescales the Morse level offsets, about 0.03 E_h, by 2W_glob/μ. This is an estimate, still to be proved: against the 6.4 × 10⁻⁴ gap margin, even a crude W_glob of about 8 would do. The proposed route is W_∥ ≤ ‖Q∂_Rψ‖²/g, with a proved R-uniform Σ_g gap g and a proved bound on ‖∂_Rψ‖. Neither is in hand yet.
