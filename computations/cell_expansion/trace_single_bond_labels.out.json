@@ -1,0 +1,636 @@
+{
+"words": 90,
+"max_abs_dev_upper": 3.1109795809126614e-57,
+"rows": [
+{
+"order": "11",
+"a": 0,
+"b": 3,
+"var": "over",
+"bonds_minus_1_upper": 8.810137695465377e-59
+},
+{
+"order": "11",
+"a": 0,
+"b": 3,
+"var": "under",
+"bonds_minus_1_upper": 9.176023137368684e-59
+},
+{
+"order": "11",
+"a": 0,
+"b": 4,
+"var": "over",
+"bonds_minus_1_upper": 9.734134033720477e-59
+},
+{
+"order": "11",
+"a": 0,
+"b": 4,
+"var": "under",
+"bonds_minus_1_upper": 9.417169133696692e-59
+},
+{
+"order": "11",
+"a": 0,
+"b": 5,
+"var": "over",
+"bonds_minus_1_upper": 1.0720387676143213e-58
+},
+{
+"order": "11",
+"a": 0,
+"b": 5,
+"var": "under",
+"bonds_minus_1_upper": 1.0440737360321693e-58
+},
+{
+"order": "11",
+"a": 1,
+"b": 3,
+"var": "over",
+"bonds_minus_1_upper": 8.373512766442692e-59
+},
+{
+"order": "11",
+"a": 1,
+"b": 3,
+"var": "under",
+"bonds_minus_1_upper": 8.300713438453242e-59
+},
+{
+"order": "11",
+"a": 1,
+"b": 4,
+"var": "over",
+"bonds_minus_1_upper": 8.970458368698252e-59
+},
+{
+"order": "11",
+"a": 1,
+"b": 4,
+"var": "under",
+"bonds_minus_1_upper": 8.92008255687757e-59
+},
+{
+"order": "11",
+"a": 1,
+"b": 5,
+"var": "over",
+"bonds_minus_1_upper": 1.0062971776222472e-58
+},
+{
+"order": "11",
+"a": 1,
+"b": 5,
+"var": "under",
+"bonds_minus_1_upper": 9.859077930738802e-59
+},
+{
+"order": "11",
+"a": 2,
+"b": 3,
+"var": "over",
+"bonds_minus_1_upper": 7.049672298928441e-59
+},
+{
+"order": "11",
+"a": 2,
+"b": 3,
+"var": "under",
+"bonds_minus_1_upper": 7.049672298928441e-59
+},
+{
+"order": "11",
+"a": 2,
+"b": 4,
+"var": "over",
+"bonds_minus_1_upper": 8.082180706443847e-59
+},
+{
+"order": "11",
+"a": 2,
+"b": 4,
+"var": "under",
+"bonds_minus_1_upper": 8.005185806356406e-59
+},
+{
+"order": "11",
+"a": 2,
+"b": 5,
+"var": "over",
+"bonds_minus_1_upper": 8.567886296357165e-59
+},
+{
+"order": "11",
+"a": 2,
+"b": 5,
+"var": "under",
+"bonds_minus_1_upper": 8.582476072993455e-59
+},
+{
+"order": "pn",
+"a": 0,
+"b": 3,
+"var": "over",
+"bonds_minus_1_upper": 1.5125245588740524e-57
+},
+{
+"order": "pn",
+"a": 0,
+"b": 3,
+"var": "under",
+"bonds_minus_1_upper": 1.5082791047782748e-57
+},
+{
+"order": "pn",
+"a": 0,
+"b": 4,
+"var": "over",
+"bonds_minus_1_upper": 1.9135187289839066e-57
+},
+{
+"order": "pn",
+"a": 0,
+"b": 4,
+"var": "under",
+"bonds_minus_1_upper": 1.9091394301129686e-57
+},
+{
+"order": "pn",
+"a": 0,
+"b": 5,
+"var": "over",
+"bonds_minus_1_upper": 2.322551694818237e-57
+},
+{
+"order": "pn",
+"a": 0,
+"b": 5,
+"var": "under",
+"bonds_minus_1_upper": 2.3253868766879821e-57
+},
+{
+"order": "pn",
+"a": 1,
+"b": 3,
+"var": "over",
+"bonds_minus_1_upper": 1.4414115303629086e-57
+},
+{
+"order": "pn",
+"a": 1,
+"b": 3,
+"var": "under",
+"bonds_minus_1_upper": 1.461147294033699e-57
+},
+{
+"order": "pn",
+"a": 1,
+"b": 4,
+"var": "over",
+"bonds_minus_1_upper": 1.9014245614387873e-57
+},
+{
+"order": "pn",
+"a": 1,
+"b": 4,
+"var": "under",
+"bonds_minus_1_upper": 1.929289357214342e-57
+},
+{
+"order": "pn",
+"a": 1,
+"b": 5,
+"var": "over",
+"bonds_minus_1_upper": 2.2968300486829003e-57
+},
+{
+"order": "pn",
+"a": 1,
+"b": 5,
+"var": "under",
+"bonds_minus_1_upper": 2.3369291760790695e-57
+},
+{
+"order": "pn",
+"a": 2,
+"b": 3,
+"var": "over",
+"bonds_minus_1_upper": 1.009660857866856e-57
+},
+{
+"order": "pn",
+"a": 2,
+"b": 3,
+"var": "under",
+"bonds_minus_1_upper": 1.009660857866856e-57
+},
+{
+"order": "pn",
+"a": 2,
+"b": 4,
+"var": "over",
+"bonds_minus_1_upper": 1.2345125121687628e-57
+},
+{
+"order": "pn",
+"a": 2,
+"b": 4,
+"var": "under",
+"bonds_minus_1_upper": 1.2312892227063291e-57
+},
+{
+"order": "pn",
+"a": 2,
+"b": 5,
+"var": "over",
+"bonds_minus_1_upper": 1.4714855316957047e-57
+},
+{
+"order": "pn",
+"a": 2,
+"b": 5,
+"var": "under",
+"bonds_minus_1_upper": 1.4680360150795122e-57
+},
+{
+"order": "np",
+"a": 0,
+"b": 3,
+"var": "over",
+"bonds_minus_1_upper": 1.6251374012317585e-57
+},
+{
+"order": "np",
+"a": 0,
+"b": 3,
+"var": "under",
+"bonds_minus_1_upper": 1.622992699066214e-57
+},
+{
+"order": "np",
+"a": 0,
+"b": 4,
+"var": "over",
+"bonds_minus_1_upper": 2.0979714903114783e-57
+},
+{
+"order": "np",
+"a": 0,
+"b": 4,
+"var": "under",
+"bonds_minus_1_upper": 2.091417867851413e-57
+},
+{
+"order": "np",
+"a": 0,
+"b": 5,
+"var": "over",
+"bonds_minus_1_upper": 2.4446358437461126e-57
+},
+{
+"order": "np",
+"a": 0,
+"b": 5,
+"var": "under",
+"bonds_minus_1_upper": 2.480452773947112e-57
+},
+{
+"order": "np",
+"a": 1,
+"b": 3,
+"var": "over",
+"bonds_minus_1_upper": 1.5478430429851574e-57
+},
+{
+"order": "np",
+"a": 1,
+"b": 3,
+"var": "under",
+"bonds_minus_1_upper": 1.594945726075673e-57
+},
+{
+"order": "np",
+"a": 1,
+"b": 4,
+"var": "over",
+"bonds_minus_1_upper": 2.0735260104989007e-57
+},
+{
+"order": "np",
+"a": 1,
+"b": 4,
+"var": "under",
+"bonds_minus_1_upper": 2.1339525086709083e-57
+},
+{
+"order": "np",
+"a": 1,
+"b": 5,
+"var": "over",
+"bonds_minus_1_upper": 2.4026973299219123e-57
+},
+{
+"order": "np",
+"a": 1,
+"b": 5,
+"var": "under",
+"bonds_minus_1_upper": 2.518038856609311e-57
+},
+{
+"order": "np",
+"a": 2,
+"b": 3,
+"var": "over",
+"bonds_minus_1_upper": 1.0541210004182686e-57
+},
+{
+"order": "np",
+"a": 2,
+"b": 3,
+"var": "under",
+"bonds_minus_1_upper": 1.0541210004182686e-57
+},
+{
+"order": "np",
+"a": 2,
+"b": 4,
+"var": "over",
+"bonds_minus_1_upper": 1.3003338435648738e-57
+},
+{
+"order": "np",
+"a": 2,
+"b": 4,
+"var": "under",
+"bonds_minus_1_upper": 1.2970669599509193e-57
+},
+{
+"order": "np",
+"a": 2,
+"b": 5,
+"var": "over",
+"bonds_minus_1_upper": 1.4969344603775993e-57
+},
+{
+"order": "np",
+"a": 2,
+"b": 5,
+"var": "under",
+"bonds_minus_1_upper": 1.5115463824582907e-57
+},
+{
+"order": "pp",
+"a": 0,
+"b": 3,
+"var": "over",
+"bonds_minus_1_upper": 1.2459097786319933e-57
+},
+{
+"order": "pp",
+"a": 0,
+"b": 3,
+"var": "under",
+"bonds_minus_1_upper": 1.2461641482746587e-57
+},
+{
+"order": "pp",
+"a": 0,
+"b": 4,
+"var": "over",
+"bonds_minus_1_upper": 1.5924278670888558e-57
+},
+{
+"order": "pp",
+"a": 0,
+"b": 4,
+"var": "under",
+"bonds_minus_1_upper": 1.5884271802428607e-57
+},
+{
+"order": "pp",
+"a": 0,
+"b": 5,
+"var": "over",
+"bonds_minus_1_upper": 1.862490872549894e-57
+},
+{
+"order": "pp",
+"a": 0,
+"b": 5,
+"var": "under",
+"bonds_minus_1_upper": 1.884692378783929e-57
+},
+{
+"order": "pp",
+"a": 1,
+"b": 3,
+"var": "over",
+"bonds_minus_1_upper": 1.1947805546384028e-57
+},
+{
+"order": "pp",
+"a": 1,
+"b": 3,
+"var": "under",
+"bonds_minus_1_upper": 1.210654720165646e-57
+},
+{
+"order": "pp",
+"a": 1,
+"b": 4,
+"var": "over",
+"bonds_minus_1_upper": 1.5813547152133832e-57
+},
+{
+"order": "pp",
+"a": 1,
+"b": 4,
+"var": "under",
+"bonds_minus_1_upper": 1.5999385478220162e-57
+},
+{
+"order": "pp",
+"a": 1,
+"b": 5,
+"var": "over",
+"bonds_minus_1_upper": 1.8421440121212574e-57
+},
+{
+"order": "pp",
+"a": 1,
+"b": 5,
+"var": "under",
+"bonds_minus_1_upper": 1.8937099301537996e-57
+},
+{
+"order": "pp",
+"a": 2,
+"b": 3,
+"var": "over",
+"bonds_minus_1_upper": 8.400244724368934e-58
+},
+{
+"order": "pp",
+"a": 2,
+"b": 3,
+"var": "under",
+"bonds_minus_1_upper": 8.400244724368934e-58
+},
+{
+"order": "pp",
+"a": 2,
+"b": 4,
+"var": "over",
+"bonds_minus_1_upper": 1.0280050888145602e-57
+},
+{
+"order": "pp",
+"a": 2,
+"b": 4,
+"var": "under",
+"bonds_minus_1_upper": 1.0273383242908046e-57
+},
+{
+"order": "pp",
+"a": 2,
+"b": 5,
+"var": "over",
+"bonds_minus_1_upper": 1.1936129179071938e-57
+},
+{
+"order": "pp",
+"a": 2,
+"b": 5,
+"var": "under",
+"bonds_minus_1_upper": 1.1995862852134512e-57
+},
+{
+"order": "nn",
+"a": 0,
+"b": 3,
+"var": "over",
+"bonds_minus_1_upper": 1.968914271209504e-57
+},
+{
+"order": "nn",
+"a": 0,
+"b": 3,
+"var": "under",
+"bonds_minus_1_upper": 1.968194754059137e-57
+},
+{
+"order": "nn",
+"a": 0,
+"b": 4,
+"var": "over",
+"bonds_minus_1_upper": 2.518513369120702e-57
+},
+{
+"order": "nn",
+"a": 0,
+"b": 4,
+"var": "under",
+"bonds_minus_1_upper": 2.5185340172327652e-57
+},
+{
+"order": "nn",
+"a": 0,
+"b": 5,
+"var": "over",
+"bonds_minus_1_upper": 3.0551962159614077e-57
+},
+{
+"order": "nn",
+"a": 0,
+"b": 5,
+"var": "under",
+"bonds_minus_1_upper": 3.050297120216499e-57
+},
+{
+"order": "nn",
+"a": 1,
+"b": 3,
+"var": "over",
+"bonds_minus_1_upper": 1.866128415650804e-57
+},
+{
+"order": "nn",
+"a": 1,
+"b": 3,
+"var": "under",
+"bonds_minus_1_upper": 1.9206793508643356e-57
+},
+{
+"order": "nn",
+"a": 1,
+"b": 4,
+"var": "over",
+"bonds_minus_1_upper": 2.4906780665785656e-57
+},
+{
+"order": "nn",
+"a": 1,
+"b": 4,
+"var": "under",
+"bonds_minus_1_upper": 2.570330914950723e-57
+},
+{
+"order": "nn",
+"a": 1,
+"b": 5,
+"var": "over",
+"bonds_minus_1_upper": 3.005520922440453e-57
+},
+{
+"order": "nn",
+"a": 1,
+"b": 5,
+"var": "under",
+"bonds_minus_1_upper": 3.1109795809126614e-57
+},
+{
+"order": "nn",
+"a": 2,
+"b": 3,
+"var": "over",
+"bonds_minus_1_upper": 1.2619548430136329e-57
+},
+{
+"order": "nn",
+"a": 2,
+"b": 3,
+"var": "under",
+"bonds_minus_1_upper": 1.2619548430136329e-57
+},
+{
+"order": "nn",
+"a": 2,
+"b": 4,
+"var": "over",
+"bonds_minus_1_upper": 1.55476748635683e-57
+},
+{
+"order": "nn",
+"a": 2,
+"b": 4,
+"var": "under",
+"bonds_minus_1_upper": 1.557367747880545e-57
+},
+{
+"order": "nn",
+"a": 2,
+"b": 5,
+"var": "over",
+"bonds_minus_1_upper": 1.8494036680254908e-57
+},
+{
+"order": "nn",
+"a": 2,
+"b": 5,
+"var": "under",
+"bonds_minus_1_upper": 1.8492770351340334e-57
+}
+]
+}

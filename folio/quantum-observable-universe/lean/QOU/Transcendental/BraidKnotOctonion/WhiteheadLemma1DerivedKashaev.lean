@@ -1,5 +1,6 @@
 import BraidKnotOctonion.WhiteheadLemma1Derived
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma1RootOfUnityKashaev
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma1RootOfUnityKashaev.VdvWhiteheadLinkJonesAtKashaevPoint
 
 /-!
 # The Whitehead Kashaev-point value is the limit of the quantum trace

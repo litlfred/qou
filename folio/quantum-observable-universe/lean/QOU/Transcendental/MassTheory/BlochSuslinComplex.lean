@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle
+import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle.TetAnglesExpSum
 
 /-!
 # The Bloch–Suslin uniqueness class, restated over `ℂ` (issue #7942)

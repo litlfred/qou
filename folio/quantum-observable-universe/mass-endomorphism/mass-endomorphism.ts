@@ -77,7 +77,6 @@ export default chapter({
       blocks: [
         "gb-spectral-sequence-intro",
         "gb-spectral-sequence",
-        "gb-spectral-sequence-first-page",
         "gb-spectral-sequence-table-data",
         "spectral-sequence-collapse",
         "hecke-length-limit-page-vanishing",
@@ -226,6 +225,7 @@ export default chapter({
         "chi-per-irrep-cyclotomic-closed-forms-table1-data",
         "per-block-hopf-jones-absorption-pattern",
         "conj-qbeta-c-k-closed-forms",
+        "def-qbeta-d-frame-ck-ladder",
       ],
     }),
     section({
