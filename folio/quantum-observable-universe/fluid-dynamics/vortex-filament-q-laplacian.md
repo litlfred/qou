@@ -28,4 +28,4 @@ Then:
      \lambda_k^{(q)} = [k]_q^2 \cdot \frac{\hbar_q}{L_q^2} .
    $$
 
-3. If $R$ is an ordered ring and $q > 1$, the map $k \mapsto [k]_q^2$ is injective on $k \geq 0$: modes with different $|k|$ carry different values of $[k]_q^2$, so the spectrum $\{\lambda_k^{(q)}\}_{k \geq 0}$ is discrete, with each value shared only by the pair $z^{k}, z^{-k}$.
+3. If $R$ is an ordered ring and $q > 1$, the map $k \mapsto [k]_q^2$ is injective on $k \geq 0$: modes with different $|k|$ carry different values of $[k]_q^2$, each value shared only by the pair $z^{k}, z^{-k}$, so the spectrum $\{\lambda_k^{(q)}\}_{k \geq 0}$ is indexed discretely by $k$.
