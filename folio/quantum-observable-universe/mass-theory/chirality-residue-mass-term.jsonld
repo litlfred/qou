@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/conj-unified-curvature-rank-mass-formula",
     "papers/quantum-observable-universe/blocks/conj-mass-tower-coefficient-stratification"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-chirality-residue-mass-term-sketch"
+  ],
   "leanRef": "qou:QOU.MassTheory.chirality_residue_mass_term",
   "text": "chirality-residue-mass-term.md",
   "leanSource": "chirality-residue-mass-term.lean",

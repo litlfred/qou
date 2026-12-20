@@ -13,12 +13,12 @@ Li_2), chiral pairs (λ ≠ λ') land at depth 3 (Li_3 / period-3 family).
 
 namespace QOU.AlgebraicSubstrate.TwoFiltrationBridgeGeneral
 
-open Classical
-
 /-- Abstract context for the `two_filtration_bridge_general` claim. -/
 class TwoFiltrationBridgeContext where
   /-- Partition index type. -/
   PartitionIdx : Type
+  /-- Decidable equality on partition indices. -/
+  [decEq : DecidableEq PartitionIdx]
   /-- Conjugate-partition involution `λ ↦ λ'`. -/
   conj : PartitionIdx → PartitionIdx
   /-- Depth assigned to a partition by the bridge map (target in the
@@ -26,6 +26,8 @@ class TwoFiltrationBridgeContext where
   depth : PartitionIdx → ℕ
   /-- Chiral/self-conjugate splitting: the depth is 2 for self-conjugate and 3 for chiral. -/
   depth_formula : ∀ lam : PartitionIdx, depth lam = if conj lam = lam then 2 else 3
+
+attribute [instance] TwoFiltrationBridgeContext.decEq
 
 /-- **Restatement of the class field, not a derivation.**
     (`conj:two-filtration-bridge-general`.) Self-conjugate cells go to

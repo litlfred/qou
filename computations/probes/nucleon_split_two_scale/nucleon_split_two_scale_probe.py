@@ -22,6 +22,13 @@ Measured values are printed last, under the comparison boundary only. mpmath 85 
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import argparse
 import json
 import os
@@ -111,7 +118,8 @@ def run_probe() -> dict:
 
     print()
     print("-- comparison boundary (data enter only here) --")
-    me = mpf("0.51099895069")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    me = +_CODATA_M_E
     lbar_p = mpf("0.21030891")
     print(
         "m_n - m_p measured 1.29333 MeV; literature QED part -0.58 (GLR 2020),"
@@ -177,7 +185,7 @@ def main() -> int:
             witness, script_path=str(here), engine="mpmath", q0_anchor="proton"
         )
         out_path = here.with_suffix(".witness.json")
-        out_path.write_text(json.dumps(witness, indent=2) + "\n", encoding="utf-8")
+        atomic_write_json(out_path, witness, indent=2, ensure_ascii=True)
     return 0
 
 

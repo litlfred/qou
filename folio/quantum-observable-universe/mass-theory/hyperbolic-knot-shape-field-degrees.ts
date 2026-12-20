@@ -7,6 +7,7 @@ export default remark({
   uses: ["prop:hyperbolic-knot-shape-fields"],
   tags: ["shape-field", "invariant-trace-field", "hyperbolic-knots"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"Nothing forces the degree below the number of simplices, and a formalisation sized to the tetrahedron count will be wrong for it.\"" },
     {
       kind: "status",
       date: "2026-12-11",

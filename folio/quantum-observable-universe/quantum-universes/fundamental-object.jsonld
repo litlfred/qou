@@ -17,10 +17,12 @@
     "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
   ],
   "examples": [
-    "papers/quantum-observable-universe/blocks/ex-fundamental-object-su2"
+    "papers/quantum-observable-universe/blocks/ex-fundamental-object-su2",
+    "papers/quantum-observable-universe/blocks/ex-vacuum-algebra-quantum-plane"
   ],
   "cites": [
-    "references/deligne1990"
+    "references/deligne1990",
+    "references/zhang1998"
   ],
   "tags": [
     "category-theory",
@@ -29,7 +31,8 @@
     "tannaka-krein"
   ],
   "defines": [
-    "fundamental-object"
+    "fundamental-object",
+    "vacuum-algebra"
   ],
   "leanRef": "qou:QOU.FundamentalObject",
   "text": "fundamental-object.md",

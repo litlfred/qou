@@ -15,6 +15,7 @@
   "title": "Transfer matrix identities: $T_{pp}T_{nn} = I$ and $T_{pn}^2 = [2]_q^2/4 \\cdot I$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix",
+    "papers/quantum-observable-universe/blocks/prop-transfer-element-identities",
     "papers/quantum-observable-universe/blocks/def-typed-crossing-operator"
   ],
   "tags": [

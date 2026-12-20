@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.LinearAlgebra.Trace
 import Mathlib.Tactic
 
 /-!
@@ -100,14 +101,30 @@ theorem gm_eta (g₂ g₃ d₂ d₃ : R) :
   simp only [weier, dWeier, disc, N₁, N₂, map_mul, map_sub, map_neg, map_pow, map_ofNat]
   ring
 
-/-- The connection matrix, scaled by `8Δ` so that its entries are in `R`:
-rows are `∂ω`, `∂η` in the basis `(ω, η)`. -/
-def gmMatrix (g₂ g₃ d₂ d₃ : R) : Matrix (Fin 2) (Fin 2) R :=
-  !![-2 * N₁ g₂ g₃ d₂ d₃, -12 * N₂ g₂ g₃ d₂ d₃; g₂ * N₂ g₂ g₃ d₂ d₃, 2 * N₁ g₂ g₃ d₂ d₃]
+/-- The Gauss–Manin connection endomorphism on the rank-2 free module `Fin 2 → R`
+(basis `(ω, η)`), scaled by `8Δ` so that its coefficients lie in `R`. -/
+def gmEnd (g₂ g₃ d₂ d₃ : R) : Module.End R (Fin 2 → R) where
+  toFun v i :=
+    if i = 0 then -2 * N₁ g₂ g₃ d₂ d₃ * v 0 - 12 * N₂ g₂ g₃ d₂ d₃ * v 1
+    else g₂ * N₂ g₂ g₃ d₂ d₃ * v 0 + 2 * N₁ g₂ g₃ d₂ d₃ * v 1
+  map_add' u v := by
+    funext i
+    simp only [Pi.add_apply]
+    split_ifs <;> ring
+  map_smul' c v := by
+    funext i
+    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+    split_ifs <;> ring
 
-/-- `∇` preserves the cup product, so its trace is zero. -/
-theorem gm_trace_zero (g₂ g₃ d₂ d₃ : R) : (gmMatrix g₂ g₃ d₂ d₃).trace = 0 := by
-  simp [gmMatrix, Matrix.trace_fin_two]
+/-- `∇` preserves the cup product, so its trace as a `Module.End R (Fin 2 → R)` vanishes. -/
+theorem gm_trace_zero (g₂ g₃ d₂ d₃ : R) :
+    LinearMap.trace R (Fin 2 → R) (gmEnd g₂ g₃ d₂ d₃) = 0 := by
+  rw [LinearMap.trace_eq_matrix_trace R (Pi.basisFun R (Fin 2))]
+  change ∑ i : Fin 2,
+      LinearMap.toMatrix (Pi.basisFun R (Fin 2)) (Pi.basisFun R (Fin 2))
+        (gmEnd g₂ g₃ d₂ d₃) i i = 0
+  rw [Fin.sum_univ_two]
+  simp [gmEnd]
 
 end WeierstrassConnection
 end QOU.GaussManin

@@ -93,21 +93,19 @@ _HERE = Path(__file__).resolve().parent
 # 254 producers hardcode the muon constant this way (78 under a proton
 # comment); the class is bean `qou-0hnz`.
 import _path_bridge  # noqa: F401, E402 -- puts substrate/ on sys.path
+import mpmath as mp  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+from experimental_constants import ALPHA_EM_INV as CODATA_ALPHA_INV  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-Q0 = 1.1099785827513808075901793757796478271484375
-try:  # prefer the canonical constant when the package is present
-    from q_parameter import q_at  # type: ignore
-
-    Q0 = float(q_at())
-except Exception:
-    pass
-
-CODATA_ALPHA_INV = _NI.ALPHA_EM_INV_CODATA2022
+set_compute_dps(85)
+Q0 = q_at(85)
 
 
-def q_int(k: int, q: float) -> float:
+def q_int(k: int, q: mp.mpf) -> mp.mpf:
     """q-integer [k]_q = (q^k - q^-k)/(q - q^-1)."""
-    return (q ** k - q ** (-k)) / (q - 1.0 / q)
+    return (q ** k - q ** (-k)) / (q - mp.mpf(1) / q)
 
 
 def genus4_torus_knots() -> list[tuple[int, int, int]]:
@@ -131,11 +129,11 @@ def main() -> None:
     crossings = sorted(c for _, _, c in knots)
     # cplx = q[9]_q[10]_q = 1/alpha_EM(bare): confirm it is the EM coupling scale.
     cplx = q * q_int(9, q) * q_int(10, q)
-    alpha_bare = 1.0 / cplx
+    alpha_bare = mp.mpf(1) / cplx
     rel_gap = (cplx - CODATA_ALPHA_INV) / CODATA_ALPHA_INV
     # structural check: cplx sits at the inverse-fine-structure scale (~137),
     # so cplx genuinely IS 1/alpha_EM (the universal force-carrier complexity).
-    cplx_is_em_scale = 136.0 < cplx < 138.0
+    cplx_is_em_scale = mp.mpf(136) < cplx < mp.mpf(138)
 
     assertions = [
         {
@@ -156,7 +154,7 @@ def main() -> None:
             "expected": True,
             "passed": bool(cplx_is_em_scale),
             "source": "prop:em-coupling-projection: 1/alpha_bare = q[9]_q[10]_q; "
-            f"value {cplx:.6f}, rel gap vs CODATA {rel_gap:+.4%} (the -0.155% bare gap)",
+            f"value {float(cplx):.6f}, rel gap vs CODATA {float(rel_gap):+.4%} (the -0.155% bare gap)",
         },
         {
             "name": "RECLASSIFICATION: molecular-reuse is NOT a third independent "
@@ -220,12 +218,12 @@ def main() -> None:
         ),
         "contentBlock": "conj:e-hartree-categorical-derivation",
         "data": {
-            "q0": str(q),
+            "q0": fmt(q),
             "genus4_torus_knots": [list(k) for k in knots],
             "force_carrier_sector_unique": bool(unique_pair),
-            "cplx_eq_inv_alpha_bare": f"{cplx:.15f}",
-            "alpha_bare": f"{alpha_bare:.15e}",
-            "rel_gap_vs_codata": f"{rel_gap:.6e}",
+            "cplx_eq_inv_alpha_bare": fmt(cplx),
+            "alpha_bare": fmt(alpha_bare),
+            "rel_gap_vs_codata": fmt(rel_gap),
             "finding": (
                 "Round 23's 'molecular-reuse assumption' is not a free, separable "
                 "input.  LEG 1 (reuse the bare complexity) is forced by Bring "
@@ -257,8 +255,8 @@ def main() -> None:
     import os as _os  # noqa: E402 -- provenance stamp
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
-        witness, script_path=__file__, engine=None, q0_anchor=None)
-    out_path.write_text(json.dumps(witness, indent=2) + "\n")
+        witness, script_path=__file__, engine="mpmath", q0_anchor=None)
+    atomic_write_json(out_path, witness, indent=2)
 
     print("=" * 74)
     print("conj:e-hartree ROUND 24 — the molecular-reuse residual")
@@ -266,7 +264,7 @@ def main() -> None:
     print(f"  genus-4 torus sector (exact): {[(m, n) for m, n, _ in knots]}  "
           f"crossings {crossings}")
     print(f"  unique force-carrier sector  : {unique_pair}  (LEG 1 discharged)")
-    print(f"  cplx = q[9][10] = 1/alpha_EM : {cplx:.6f}  (rel gap {rel_gap:+.4%})")
+    print(f"  cplx = q[9][10] = 1/alpha_EM : {float(cplx):.6f}  (rel gap {float(rel_gap):+.4%})")
     print(f"  cplx at EM scale (136..138)  : {cplx_is_em_scale}")
     print()
     print("  LEG 1: 'reuse bare complexity' -> DISCHARGED (Bring uniqueness;")

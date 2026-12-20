@@ -145,8 +145,12 @@
     ]
   },
   "provenance": {
-    "headSha": "eb645d81e7fe1646342513e676f6498caab4a229",
+    "headSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
     "producer": "computations/qbeta/qbeta_charge_class_singleton_probe.py",
-    "elapsed_s": 0.161
-  }
+    "elapsed_s": 0.106
+  },
+  "engine": "python",
+  "scriptFile": "qbeta_charge_class_singleton_probe.py",
+  "scriptHash": "9592a9d86db4",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82"
 }

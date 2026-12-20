@@ -1,0 +1,82 @@
+{
+ "additivity": {
+  "truncated tetrahedron bare L": "18.0",
+  "truncated tetrahedron pnpnpnpnpnpn positive L": "20.568200358",
+  "truncated tetrahedron ppnnppnnppnn positive L": "20.5809499455",
+  "truncated tetrahedron pnnppnnppnnp positive L": "20.5431287304"
+ },
+ "cap": {
+  "positive uniform 12C": {
+   "L_bonds": "27.2284577",
+   "B_over_A_MeV": "6.701",
+   "AME_B_over_A_MeV": "7.6802",
+   "gap_pct": "-12.75"
+  },
+  "positive uniform 16O": {
+   "L_bonds": "37.27456783",
+   "B_over_A_MeV": "6.88",
+   "AME_B_over_A_MeV": "7.9762",
+   "gap_pct": "-13.74"
+  },
+  "positive uniform 40Ca": {
+   "L_bonds": "93.18641957",
+   "B_over_A_MeV": "6.88",
+   "AME_B_over_A_MeV": "8.5513",
+   "gap_pct": "-19.54"
+  },
+  "positive uniform 56Fe": {
+   "L_bonds": "131.2504421",
+   "B_over_A_MeV": "6.9217",
+   "AME_B_over_A_MeV": "8.7902",
+   "gap_pct": "-21.26"
+  },
+  "positive uniform 120Sn": {
+   "L_bonds": "286.416405",
+   "B_over_A_MeV": "7.0488",
+   "AME_B_over_A_MeV": "8.5045",
+   "gap_pct": "-17.12"
+  },
+  "positive uniform 208Pb": {
+   "L_bonds": "500.5280655",
+   "B_over_A_MeV": "7.1066",
+   "AME_B_over_A_MeV": "7.8675",
+   "gap_pct": "-9.671"
+  },
+  "negative uniform 12C": {
+   "L_bonds": "25.71326652",
+   "B_over_A_MeV": "6.3281",
+   "AME_B_over_A_MeV": "7.6802",
+   "gap_pct": "-17.6"
+  },
+  "negative uniform 16O": {
+   "L_bonds": "34.6778146",
+   "B_over_A_MeV": "6.4007",
+   "AME_B_over_A_MeV": "7.9762",
+   "gap_pct": "-19.75"
+  },
+  "negative uniform 40Ca": {
+   "L_bonds": "86.69453649",
+   "B_over_A_MeV": "6.4007",
+   "AME_B_over_A_MeV": "8.5513",
+   "gap_pct": "-25.15"
+  },
+  "negative uniform 56Fe": {
+   "L_bonds": "122.0147932",
+   "B_over_A_MeV": "6.4346",
+   "AME_B_over_A_MeV": "8.7902",
+   "gap_pct": "-26.8"
+  },
+  "negative uniform 120Sn": {
+   "L_bonds": "264.4761977",
+   "B_over_A_MeV": "6.5088",
+   "AME_B_over_A_MeV": "8.5045",
+   "gap_pct": "-23.47"
+  },
+  "negative uniform 208Pb": {
+   "L_bonds": "460.8293971",
+   "B_over_A_MeV": "6.543",
+   "AME_B_over_A_MeV": "7.8675",
+   "gap_pct": "-16.83"
+  }
+ }
+}

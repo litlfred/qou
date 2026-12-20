@@ -116,9 +116,11 @@ from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()  # package default (70); was 40, below the 60-digit output (bean qou-ty63)
 
-M_E_MEV = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 B_OVER_A_PLATEAU = mp.mpf("8.5")
 SEMF_A_V = mp.mpf("15.8")
 
@@ -252,7 +254,6 @@ def main() -> int:
                        "1.50x when for A1 it is 6.0-8.0x."),
     })
 
-    import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
     e0_ratio = _qbeta_e0.order_zero_scaled(1, q)  # order-zero E_0, routed (owner ruling 2026-11-20, #8590)
     w.add_data("SCALE_CORRECTION_2026_08_31", {
         "scale_ratio_E0_over_me": mp.nstr(e0_ratio, 20),

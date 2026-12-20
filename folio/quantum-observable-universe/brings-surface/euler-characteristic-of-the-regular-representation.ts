@@ -5,7 +5,7 @@ export default remark({
   title: "The quantum dimension of the regular representation is regularisation-dependent",
   interprets: "lem:brings-euler-characteristic",
   uses: ["lem:brings-euler-characteristic", "rem:three-euler-characteristics"],
-  tags: ["quantum-dimension", "regularisation", "peter-weyl", "frobenius-hopf-object", "scope-a"],
+  tags: ["quantum-dimension", "regularisation", "peter-weyl", "frobenius-hopf-object", "conditional-identification"],
   computation: {
     engine: "python",
     script: "computations/audits/dimq_regularisation_schemes_probe.py",

@@ -9,7 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "prop:reeb-u1-chart-swap",
+    "conj:reeb-u1-chart-swap",
     "def:reeb-thermal-circle",
     "def:reeb-charge-circle",
     "rem:reeb-u1-five-roles",
@@ -17,7 +17,7 @@ export default conjecture({
     "def:contact-affine-chart",
     "def:frobenius-hopf-aether",
     "def:archimedean-realization-functor",
-    "speculative-open-problems:rem:yang-mills-surreal-bound",
+    "prop:crossing-energy-gap",
     "thm:quantum-gap-collapse",
     "rem:kashaev-as-archimedean-realization",
   ],

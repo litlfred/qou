@@ -12,7 +12,7 @@
   ],
   "label": "rem:golden-ratio-degeneration-brings",
   "kind": "remark",
-  "title": "Golden-ratio cusp and the sub-classical regime $q<1$",
+  "title": "Golden-ratio point: the $j = 1728$ fiber",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-descartes-elliptic-curve"
   ],
@@ -21,7 +21,7 @@
     "elliptic-curve",
     "descartes",
     "golden-ratio",
-    "cusp",
+    "j-invariant",
     "substrate-parameter"
   ],
   "text": "golden-ratio-degeneration-brings.md",

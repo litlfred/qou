@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T19:14:10.083028+00:00",
-  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T21:39:47.488776+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "coulomb_charge_pp_eq_writhe_half",
@@ -81,11 +81,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 29,
   "computation": "u1-hypercharge-assignment",
   "scriptFile": "u1_hypercharge_assignment.py",
   "scriptHash": "1952db3016ad",
-  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -93,13 +93,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

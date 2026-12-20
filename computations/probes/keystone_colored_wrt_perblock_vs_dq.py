@@ -78,18 +78,18 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 
 import _path_bridge as _bridge  # noqa: E402, F401
-from q_parameter import Q_MP  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from mpmath import mp, mpf  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
 
-set_compute_dps()  # ≥50 dps compute
+set_compute_dps(85)  # ≥85 dps compute
 # q0 comes from the pin table, never a literal. This held
 # `1.1099785955541805`, the SUPERSEDED muon value -- it matches
 # neither current pin, so nothing could compare it against
 # anything. Owner ruling 2026-08-24, bean `qou/ftuv`.
-Q0 = Q_MP
+Q0 = q_at(85)
 
 # Σ(2,3,5) Seifert data — the framing is FIXED by the geometry, not tuned.
 SEIFERT = (2, 3, 5)
@@ -185,17 +185,17 @@ def run():
             rows.append({
                 "lambda": list(lam),
                 "rows": num_rows(lam),
-                "d_q": float(dq),
+                "d_q": fmt(dq),
                 "content_sum": c,
-                "theta_lambda": float(th),
-                "W_wrt_f": float(w),
-                "ratio_W_over_dq": float(k),
+                "theta_lambda": fmt(th),
+                "W_wrt_f": fmt(w),
+                "ratio_W_over_dq": fmt(k),
                 "conj": list(conjugate(lam)),
             })
         ks = [ratios[p] for p in parts]
         kmin, kmax = min(ks), max(ks)
         spread = kmax / kmin  # multiplicative spread of the ratio; ==1 ⟺ ∝ d_q
-        proportional = abs(spread - 1) < float(TOL)
+        proportional = bool(abs(spread - 1) < TOL)
 
         # conjugation-symmetry diagnostics
         dq_conj_sym = all(abs(d_q(p) - d_q(conjugate(p))) < TOL for p in parts)
@@ -220,7 +220,7 @@ def run():
         ge3_blocks = [p for p in parts if num_rows(p) >= 3]
         per_n[n] = {
             "rows_table": rows,
-            "ratio_spread_multiplicative": float(spread),
+            "ratio_spread_multiplicative": fmt(spread),
             "proportional_to_dq": proportional,
             "dq_conjugation_symmetric": dq_conj_sym,
             "conj_pairs_total": conj_pairs_total,
@@ -235,16 +235,17 @@ def run():
     f_dichotomy = {}
     for f in (0, 1, -1, 2, -2):
         ks = [theta(p) ** f for p in n5]
+        sp_f = max(ks) / min(ks)
         f_dichotomy[str(f)] = {
-            "ratio_spread": float(max(ks) / min(ks)),
-            "proportional_to_dq": abs(float(max(ks) / min(ks)) - 1) < float(TOL),
+            "ratio_spread": fmt(sp_f),
+            "proportional_to_dq": bool(abs(sp_f - 1) < TOL),
         }
 
     return {
-        "q0": float(Q0),
+        "q0": fmt(Q0),
         "seifert": list(SEIFERT),
         "P": P,
-        "orbifold_euler": float(ORBIFOLD_EULER),
+        "orbifold_euler": fmt(ORBIFOLD_EULER),
         "framing_f_geom": F_GEOM,
         "per_n": per_n,
         "framing_dichotomy_n5": f_dichotomy,
@@ -257,8 +258,8 @@ def _fmt_lam(l):
 
 def report(res):
     print("# Keystone vector 2 — FULL-Hecke λ-colored WRT(S³/2I) per-block weight vs d_q(λ)\n")
-    print(f"q₀ = {res['q0']:.13f}   Σ = {tuple(res['seifert'])}   P = {res['P']} = h(E₈)   "
-          f"orbifold e = {res['orbifold_euler']:.6f} ≠ 0   fibre framing f = {res['framing_f_geom']}\n")
+    print(f"q₀ = {mp.nstr(mpf(res['q0']), 14)}   Σ = {tuple(res['seifert'])}   P = {res['P']} = h(E₈)   "
+          f"orbifold e = {mp.nstr(mpf(res['orbifold_euler']), 6)} ≠ 0   fibre framing f = {res['framing_f_geom']}\n")
     print("Colored weight (parameter-free):  W^{WRT}_λ = d_q(λ) · θ_λ^{f},  θ_λ = q^{2c(λ)} "
           "(ribbon twist),  f fixed by the Σ(2,3,5) framing.\n")
     print("Test:  W^{WRT}_λ ∝ d_q(λ) for ALL λ  ⟺  ratio k_λ = θ_λ^{f} constant in λ.\n")
@@ -270,9 +271,9 @@ def report(res):
         print("| λ | rows | d_q(λ) | c(λ) | θ_λ = q^{2c} | W^{WRT}_λ | k_λ = W/d_q |")
         print("|---|:--:|--:|--:|--:|--:|--:|")
         for r in d["rows_table"]:
-            print(f"| {_fmt_lam(r['lambda'])} | {r['rows']} | {r['d_q']:.6f} | {r['content_sum']:+d} "
-                  f"| {r['theta_lambda']:.5f} | {r['W_wrt_f']:.6f} | {r['ratio_W_over_dq']:.6f} |")
-        print(f"\n- ratio k_λ multiplicative spread (max/min) = **{d['ratio_spread_multiplicative']:.4f}** "
+            print(f"| {_fmt_lam(r['lambda'])} | {r['rows']} | {mp.nstr(mpf(r['d_q']), 7)} | {r['content_sum']:+d} "
+                  f"| {mp.nstr(mpf(r['theta_lambda']), 6)} | {mp.nstr(mpf(r['W_wrt_f']), 7)} | {mp.nstr(mpf(r['ratio_W_over_dq']), 7)} |")
+        print(f"\n- ratio k_λ multiplicative spread (max/min) = **{mp.nstr(mpf(d['ratio_spread_multiplicative']), 5)}** "
               f"(=1 ⟺ ∝ d_q). Proportional to d_q: **{d['proportional_to_dq']}**.")
         print(f"- d_q conjugation-symmetric (d_q(λ)=d_q(λ′)): **{d['dq_conjugation_symmetric']}**.  "
               f"Twist BREAKS conjugation symmetry on **{d['conj_pairs_symmetry_broken_by_twist']}"
@@ -283,7 +284,7 @@ def report(res):
     print("|--:|--:|:--:|")
     for f, dd in res["framing_dichotomy_n5"].items():
         note = "  ← content-free tautology (valid for ANY manifold; carries no Σ(2,3,5) data)" if f == "0" else ""
-        print(f"| {f} | {dd['ratio_spread']:.4f} | {dd['proportional_to_dq']}{note} |")
+        print(f"| {f} | {mp.nstr(mpf(dd['ratio_spread']), 5)} | {dd['proportional_to_dq']}{note} |")
     print("\nOnly f=0 gives proportionality — and f=0 is the geometry-free reduction. Σ(2,3,5) forces "
           "f≠0 (orbifold e=−1/30); every nonzero framing FAILS. No tunable constant rescues it.\n")
 

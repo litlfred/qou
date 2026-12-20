@@ -1,0 +1,48 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/mass-states-classification",
+    "path": "folio/quantum-observable-universe/mass-theory/mass-states-classification"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ac4eae4a4399",
+          "ts": "7870b5876031",
+          "lean": "f169ee2285ef",
+          "lean_statement": "dd251c9d662b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-i-p-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:39:05.497Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "evidence": "Item 1 multiplicative_state_forced (strong induction on Clebsch-Gordan), item 2 qdim_bridge / markovState_eq_qdim with markovState_not_multiplicative in SuqStatesReal, item 3 classical_dim, item 4 frobenius_h2_iff, item 5 q_one_states_differ (ChebyshevStates.lean, SuqStates.lean). All five items formalised as stated; narrative is the same induction and substitutions."
+      },
+      {
+        "field_hash": {
+          "md": "71bdaf1a2654",
+          "ts": "7870b5876031",
+          "lean": "f169ee2285ef",
+          "lean_statement": "dd251c9d662b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:37:09.810Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
+      }
+    ]
+  }
+}

@@ -9,7 +9,7 @@ import QOU.Transcendental.StandardModel.ElectroweakVevFixedPointDecompositionRea
 Split from `QOU.Transcendental.StandardModel.ElectroweakVevGapsReal` so that each module carries one archimedean step
 (issue #12834). The file's overview is in `ElectroweakVevGapsReal.lean`.
 
-Archimedean step: T1 perCarrier_em
+Archimedean step: T3 perCarrier_em (π enters as the Gauss–Bonnet area of Σ₄, a geometric step)
 -/
 
 namespace QOU.StandardModel.EwVevGaps

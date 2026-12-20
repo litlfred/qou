@@ -96,7 +96,6 @@ theorem dirichlet_exists (hL : N.Liouville) {S : Finset V} (hS : S.Nonempty) (f 
 
 variable {S}
 
-open Classical in
 /-- The harmonic extension of boundary data `f` on `S`. -/
 noncomputable def hext (hL : N.Liouville) (hS : S.Nonempty) (f : V → K) : V → K :=
   (N.dirichlet_exists hL hS f).choose

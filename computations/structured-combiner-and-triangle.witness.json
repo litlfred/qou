@@ -1,30 +1,29 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-03T04:09:52.152631+00:00",
-  "commitSha": "d502ed06ce92c5cbc570abd6306f958e99fb7a64",
-  "assertions": [],
-  "allPassed": true,
+  "computedAt": "2026-12-16T06:43:59.634082+00:00",
+  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "durationMs": 0,
   "computation": "structured-combiner-and-triangle",
   "scriptFile": "structured_combiner_and_triangle_probe.py",
-  "scriptHash": "98a293a38cd1",
-  "scriptCommitSha": "d1e8e0dee29ecb44a97a453f1d0d1c73443ca1ef",
+  "scriptHash": "87ae10f640b1",
+  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 50,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -10,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -42,31 +41,31 @@
     "rows": [
       {
         "atom": "T",
-        "AME_MeV": "8.481798",
-        "abs_joint_MeV": "3.7193957",
-        "chiral_joint_MeV": "0.21213195",
-        "pair_abs_MeV": "5.0917271",
-        "c3_chiral_MeV": "0.11155618",
-        "B_structured_MeV": "5.2032833",
-        "B_structured_err_pct": "-38.6535",
-        "triangle_abs_joint_MeV": "4.0745151",
-        "triangle_chiral_joint_MeV": "0.16353209",
-        "delta_LR_abs_MeV": "0.3551194",
-        "delta_LR_chiral_MeV": "-0.048599852"
+        "AME_MeV": "8.4817962",
+        "abs_joint_MeV": "0.28202087",
+        "chiral_joint_MeV": "-0.13721644",
+        "pair_abs_MeV": "0.59006474",
+        "c3_chiral_MeV": "0.0073144215",
+        "B_structured_MeV": "0.59737916",
+        "B_structured_err_pct": "-92.9569",
+        "triangle_abs_joint_MeV": "0.29710438",
+        "triangle_chiral_joint_MeV": "-0.21315",
+        "delta_LR_abs_MeV": "0.015083503",
+        "delta_LR_chiral_MeV": "-0.07593356"
       },
       {
         "atom": "3He",
-        "AME_MeV": "7.718043",
-        "abs_joint_MeV": "3.7376987",
-        "chiral_joint_MeV": "0.25335508",
-        "pair_abs_MeV": "4.7715349",
-        "c3_chiral_MeV": "0.15464001",
-        "B_structured_MeV": "4.9261749",
-        "B_structured_err_pct": "-36.1733",
-        "triangle_abs_joint_MeV": "4.3237485",
-        "triangle_chiral_joint_MeV": "0.17686477",
-        "delta_LR_abs_MeV": "0.58604984",
-        "delta_LR_chiral_MeV": "-0.076490312"
+        "AME_MeV": "7.7180413",
+        "abs_joint_MeV": "0.36305967",
+        "chiral_joint_MeV": "-0.19530286",
+        "pair_abs_MeV": "0.65432784",
+        "c3_chiral_MeV": "-0.0067443966",
+        "B_structured_MeV": "0.64758344",
+        "B_structured_err_pct": "-91.6095",
+        "triangle_abs_joint_MeV": "0.38039339",
+        "triangle_chiral_joint_MeV": "-0.31234756",
+        "delta_LR_abs_MeV": "0.017333714",
+        "delta_LR_chiral_MeV": "-0.1170447"
       }
     ]
   },

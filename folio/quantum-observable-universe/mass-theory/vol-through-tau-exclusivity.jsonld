@@ -12,7 +12,7 @@
   ],
   "label": "rem:vol-through-tau-exclusivity",
   "kind": "remark",
-  "title": "Is $\\tau$ the only archimedean route to the knot volume?",
+  "title": "Exclusivity of $\\tau$ as the archimedean route to the knot volume",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-vol-through-tau",
     "papers/quantum-observable-universe/blocks/conj-kashaev-volume-conjecture",

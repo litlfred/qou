@@ -1,6 +1,6 @@
 {
   "schema": "witness/v1",
-  "producer": "computations/deltalambda/vol_t_he3_snappy_probe.py",
+  "scriptFile": "computations/deltalambda/vol_t_he3_snappy_probe.py",
   "computation": "vol-t-he3-snappy",
   "description": "Front-1 decision point: hyperbolic Vol(T), Vol(\u00b3He) of the actual braid closures. Reading 1 (mass-braid H\u2089 closure, SnapPy, all averaged-crossing conventions): NON-HYPERBOLIC, Vol\u22610 (degenerate) \u2014 the mass-braid closure carries no hyperbolic volume, so the radial handle Vol\u00b7\u03c1/\u210f_q\u00b2 is identically 0 and cannot equal C_knot\u22483\u20134. Reading 2 (corpus binding links: T\u21928\u2081\u2081=8.2863, \u00b3He\u2192L6a4=Borromean=7.3277, both SnapPy-verified hyperbolic): UNEQUAL (ratio 1.131) \u2014 so mirror-knot equality is FALSE here too. Re-running the mirror test with the TRUE volumes: C_knot ratio 1.350 vs radial-prediction Vol\u00b7tr_M ratio 0.570 \u2014 STILL anti-correlated (opposite sides of 1; ratio-of-ratios 2.37). \u03c1=tr_M radial handle refuted under every reading (scope-a); survivor is a DERIVED \u03c1\u2260tr_M with T/\u00b3He ratio > ~2.1. bean qou-0g4z / front-1.",
   "audit_only": true,
@@ -15,10 +15,10 @@
       "4He": 9.3133
     },
     "tr_M_per_block": {
-      "D": 0.3883572073592214,
-      "T": 0.10407107962429059,
-      "3He": 0.20657849186184504,
-      "4He": 0.05535842626678311
+      "D": 0.1519683392042316,
+      "T": 0.029144042360972067,
+      "3He": 0.05859625365443638,
+      "4He": 0.011237417659767423
     },
     "binding_links": {
       "D": "L2a1",
@@ -74,11 +74,19 @@
       "vol_ratio_T_over_3He": 1.1308171494762738,
       "equal": false,
       "c_knot_ratio": 1.3500659213803998,
-      "trM_ratio": 0.503784681001016,
-      "radial_pred_ratio_Vol_trM": 0.5696883569193828,
-      "ratio_of_ratios": 2.3698323916622526,
+      "trM_ratio": 0.49737040413616174,
+      "radial_pred_ratio_Vol_trM": 0.5624349826391167,
+      "ratio_of_ratios": 2.4003946465873764,
       "anti_correlated": true
     }
   },
-  "verdict": "rho-eq-trM-radial-handle-refuted-every-volume-reading"
+  "verdict": "rho-eq-trM-radial-handle-refuted-every-volume-reading",
+  "scriptHash": "e054f5e344e2",
+  "scriptCommitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd",
+  "commitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd",
+  "engine": "python",
+  "computedAt": "2026-12-19T10:45:42.604630+00:00",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

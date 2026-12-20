@@ -18,7 +18,7 @@
   ],
   "tags": [
     "temperley-lieb",
-    "convention-d",
+    "two-row-markov-trace",
     "wedderburn-weights"
   ],
   "leanRef": "qou:HeckeTemperleyLieb.TemperleyLiebTower.z_eq_q_forces_trivial",

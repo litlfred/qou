@@ -1,6 +1,6 @@
 Evaluating the logarithmic elasticities of [Differential q-redshift, conformal lapse cancellation, and Gabriel's-horn throat conservation](#thm:gabriels-horn-differential-redshift) to $95$ significant digits at the proton-anchored baseline modulus $q_0 \approx 1.1099785828$ fixes both the sign and the magnitude of every differential throat shift with zero fitted per-galaxy parameters.
 
-## Opposite-sign Rydberg and Hecke elasticities across Bring–Schwinger arms
+**Opposite-sign Rydberg and Hecke elasticities across Bring–Schwinger arms**
 
 For the Bring–Schwinger electromagnetic coupling equation $\alpha_{\mathrm{EM}}^{-1}(q) = T_{\mathrm{EM}}(q) + \alpha_{\mathrm{EM}}\,H(q)\,(1 - h_q^2 \alpha_{\mathrm{EM}}) + c_2(q)\,\alpha_{\mathrm{EM}}^2$ with $T_{\mathrm{EM}}(q) = q\,[9]_q\,[10]_q + 2/(3\pi)$ and $H(q) = [2]_q/(8\pi)$, implicit logarithmic differentiation at $q_0$ yields essentially identical negative elasticities across all three zero-parameter arms (with none selected by residual):
 
@@ -18,7 +18,7 @@ $$
 
 yielding a metric-independent differential lever arm $\kappa_{\mathrm{Hecke}}(q_0) - \kappa_{\mathrm{Ryd}}(q_0) \approx +23.2855215737$ (alongside odd spin-orbit ribbon-twist lever arms $(2\ell + 1) - \kappa_{\mathrm{Ryd}}(q_0) \approx +14.6668, +16.6668, +18.6668, +20.6668$ for $\ell = 0, 1, 2, 3$) and a parameter-free linear shift slope ratio $R_{\mathrm{Hecke/Balmer}}(q_0) \approx -0.7038044506$.
 
-## Zero-fit diagnostic excursion grid versus JWST Little Red Dot kinematics
+**Zero-fit diagnostic excursion grid versus JWST Little Red Dot kinematics**
 
 Evaluating the exact nonlinear transition ratios and the Tsallis $q$-Gaussian wing profile factors ($\hbar_q(q_{\mathrm{throat}}) = 1 - q_{\mathrm{throat}}^{-1}$) across the pre-fixed fractional excursion grid $u = \Delta q / q_0 \in \{10^{-4}, 5\times 10^{-4}, 7.3\times 10^{-4}, 10^{-3}\}$ under [\[Conditional\] Three-phase Gabriel's-horn Balmer cutoff](#conj:three-phase-balmer-cutoff) produces the following kinematic profile:
 

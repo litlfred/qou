@@ -7,8 +7,6 @@ The [Frobenius--Hopf aether](#def:frobenius-hopf-aether) uses one comultiplicati
 \]
 ```
 
-This holds over any commutative ring and needs no finite dimension, only the pair $(\Lambda, \lambda)$. A finite-dimensional Hopf algebra over a field has such a pair \cite{larson-sweedler1969}, for example the small quantum group $u_q(\mathfrak{sl}_2)$ at a root of unity. A generic $U_q(\mathfrak{sl}_2)$ has no nonzero integral, so the formula does not apply there.
+This holds over any commutative ring and needs no finite dimension, only the pair $(\Lambda, \lambda)$. A finite-dimensional Hopf algebra over a field has such a pair \cite{larson-sweedler1969}, for example a finite-dimensional restricted enveloping algebra at a root of unity. An infinite-dimensional enveloping algebra with no nonzero integral does not, so the formula does not apply there.
 
 In the aether as defined, $S$ is constrained but not determined. The two-coproduct shape would determine it. It would also change the axioms, so it is recorded here and not adopted.
-
-Lean: `QOU.Core.RadfordAntipode.antipode_eq_integral_formula`, `antipode_tmul_one_mul_comul_integral`.

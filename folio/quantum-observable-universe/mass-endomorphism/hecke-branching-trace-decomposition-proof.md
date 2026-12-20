@@ -14,4 +14,4 @@ So $D := M_2 M_1$ is block diagonal with block $\rho_\mu(\beta_1) \otimes \rho_\
 
 *Step 4 (the character).* For $\beta_1 = \beta_2 = 1$ every block of $D$ is $1 \otimes 1 = 1$, so $D$ is the identity and Step 3 gives $\mathrm{tr}\,M_I = \sum_p \mathrm{tr}\,A_p(I)$, which is $\chi^\lambda(I)$.
 
-The argument holds over any commutative ring and for any $I$, so the only input beyond linear algebra is the branched basis itself, which the statement assumes. Lean: `QOU.MassEndomorphism.hecke_branching_trace_decomposition`, from `trace_mul_blockDiagonal'` (Step 3) and `branch_trace_of_branching` (Steps 1 and 2). $\blacksquare$
+The argument holds over any commutative ring and for any $I$, so the only input beyond linear algebra is the branched basis itself, which the statement assumes. $\blacksquare$
