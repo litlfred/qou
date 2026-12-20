@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidsAndKnots.KZHalfMonodromy
+import QOU.Transcendental.BraidsAndKnots.KZHalfMonodromy.HalfMonodromy
 
 /-!
 # Asymptotic uniqueness at a normal-crossing corner
