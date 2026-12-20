@@ -5,8 +5,9 @@ Released under Apache 2.0 license.
 import QOU.StandardModel.ElectroweakConditionalDischarge
 import QOU.Transcendental.MassTheory.AlphaEmFormCConditionalContent
 import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal
+import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal.UnifiedGaugeFixedPointCubicAndPiFreeRatio
 import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
-import QOU.Transcendental.StandardModel.ElectroweakVevFixedPointDecompositionReal
+import QOU.Transcendental.StandardModel.ElectroweakVevFixedPointDecompositionReal.EwVevUniqueInWindow
 import QOU.Transcendental.StandardModel.ElectroweakVevGapsReal
 
 /-!

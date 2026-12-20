@@ -1,0 +1,42 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "aganagic-ooguri-saulina-vafa2005",
+  "library": {
+    "docId": "arxiv-hep-th-0411280v2",
+    "dir": "library/arxiv-hep-th-0411280v2",
+    "stage": "candidates"
+  },
+  "type": "article-journal",
+  "title": "Black Holes, q-Deformed 2d Yang-Mills, and Non-perturbative Topological Strings",
+  "author": [
+    {
+      "family": "Aganagic",
+      "given": "Mina"
+    },
+    {
+      "family": "Ooguri",
+      "given": "Hirosi"
+    },
+    {
+      "family": "Saulina",
+      "given": "Natalia"
+    },
+    {
+      "family": "Vafa",
+      "given": "Cumrun"
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "volume": "715",
+  "page": "304-348",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.nuclphysb.2005.02.035",
+  "URL": "https://doi.org/10.1016/j.nuclphysb.2005.02.035",
+  "note": "arXiv:hep-th/0411280. Metadata from the arXiv API record (journal ref: Nucl.Phys.B715:304-348,2005). Referenced (fair-use) entry at library/arxiv-hep-th-0411280v2/ (arXiv v2); licence http://arxiv.org/licenses/assumed-1991-2003/ (not open), so no full text in public qou; PDF held in litlfred/qou-private. Ingested 2026-12-18 for the alpha_s conditional."
+}

@@ -19,6 +19,8 @@ from nuclear_shell_term import ShellTerm  # noqa: E402
 from mass_table_comprehensive import borromean_mass_prediction  # noqa: E402
 sys.path.insert(0, str(HERE))
 from exact_held import HALF, PRIMARY, SHAPE, ame_B, as_float, held, m_e_mpf, num, show  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 SPIKES = ("He4", "B11", "C12", "N14")
 HEAVY = ("Sn120", "Pb208", "U238")
 
@@ -114,9 +116,9 @@ def main():
               and abs(num(by["Li6"][f"err_{arm}_pct"])) <= 5 and not worse)
         verdict[arm] = {"heavy_worse": worse, "Li6": by["Li6"][f"err_{arm}_pct"], "Li7": by["Li7"][f"err_{arm}_pct"],
                         "bar": "PASS" if ok else "FAIL"}
-    print(json.dumps(summ, indent=1)); print(json.dumps(verdict, indent=1))
+    print(json.dumps(summ, indent=1, default=_mpf_strict_json_default)); print(json.dumps(verdict, indent=1, default=_mpf_strict_json_default))
     (HERE / "saturated-quartet.witness.json").write_text(json.dumps(
-        {"prereg": "PREREGISTRATION.md Addendum B", "rows": rows, "summary": summ, "verdict": verdict}, indent=1) + "\n")
+        q0_stamped({"prereg": "PREREGISTRATION.md Addendum B", "rows": rows, "summary": summ, "verdict": verdict}, "proton"), indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

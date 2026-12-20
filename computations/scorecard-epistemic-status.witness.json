@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T13:28:38.262511+00:00",
-  "commitSha": "bbbf54865006a4cfa1b3b201c1cee6380a2f60a5",
+  "computedAt": "2026-12-20T18:41:09.783156+00:00",
+  "commitSha": "928646a2c3d58d38c89f50a0bafc2adb36583c3a",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,24 +14,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "ce51cfe7f421",
-  "scriptCommitSha": "947ae055157a8a7832057e57118d5681c9178310",
+  "scriptHash": "a15106cae270",
+  "scriptCommitSha": "928646a2c3d58d38c89f50a0bafc2adb36583c3a",
   "precisionMetadata": {
     "compute_dps": 15,
-    "output_dps": 60,
-    "guard_digits": -45,
-    "truncation_bound": "1e-60"
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -527,8 +532,8 @@
           {
             "label": "conj:linear-spectral-measure",
             "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
-            "title": "Linear spectral measure of the production pair weight"
+            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
+            "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
@@ -550,6 +555,7 @@
           "A3",
           "A4",
           "A10",
+          "A17",
           "A11"
         ],
         "name": "binding with Pauli ladder"
@@ -583,8 +589,8 @@
           {
             "label": "conj:linear-spectral-measure",
             "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
-            "title": "Linear spectral measure of the production pair weight"
+            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
+            "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
@@ -630,6 +636,46 @@
         ],
         "name": "binding with one-cell edge share"
       },
+      "binding_projector_bond_share": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/ProjectorBondShare.lean",
+        "basis_excerpt": "class BondShareIsProjectorTrace",
+        "gloss": "bond share tr P0 = 1/[2]^2 on every edge (P0 = e/[2], the j=0 channel projector of the ruled cup-cap bond e = q - sigma); conditional on BondShareIsProjectorTrace (a share is the trace probability of its channel projector; no instance) and on the production spectral measure; proved: tr P0 + tr P1 = 1 and 4 tr P0 <= 1 for every q (equality only at q^2 = 1), so the port count holds; preregistered (commit df6bb889c4); edges carry half the production edge term, the flat ~34 % shortfall is the missing cell binding (qou-h1e0); shell term fixed per nucleus; corpus Coulomb at its default cell",
+        "conjectures": [
+          {
+            "label": "conj:bond-share-is-projector-trace",
+            "md": "folio/quantum-observable-universe/observations/bond-share-is-projector-trace.md",
+            "lean_ref": "qou:QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace",
+            "title": "A bond's share is the trace of its channel projector"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
+            "title": "The generator mode carries the electron unit"
+          },
+          {
+            "label": "conj:bridge-a-factorizable-action",
+            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
+            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "tetrahedral_3d_simplicial",
+            "verified": true,
+            "note": "production binding with the bond share 1/2 replaced by tr P0 = 1/[2]^2 on every edge"
+          }
+        ],
+        "rests_on": [
+          "A2",
+          "A18"
+        ],
+        "name": "binding with projector bond share"
+      },
       "binding_turnback_bulk_share": {
         "status": "Selected",
         "derivation_status": "selected",
@@ -668,8 +714,8 @@
           {
             "label": "conj:linear-spectral-measure",
             "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
-            "title": "Linear spectral measure of the production pair weight"
+            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
+            "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:strong-charge-symmetric",
@@ -735,8 +781,8 @@
           {
             "label": "conj:linear-spectral-measure",
             "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
-            "title": "Linear spectral measure of the production pair weight"
+            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
+            "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
@@ -758,6 +804,7 @@
           "A3",
           "A4",
           "A10",
+          "A17",
           "A11"
         ],
         "name": "beta-decay Q-values with Pauli ladder"
@@ -791,8 +838,8 @@
           {
             "label": "conj:linear-spectral-measure",
             "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
-            "title": "Linear spectral measure of the production pair weight"
+            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
+            "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
@@ -814,6 +861,7 @@
           "A3",
           "A4",
           "A10",
+          "A17",
           "A11",
           "A12"
         ],
@@ -889,8 +937,8 @@
           {
             "label": "conj:linear-spectral-measure",
             "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
-            "title": "Linear spectral measure of the production pair weight"
+            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
+            "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
@@ -939,8 +987,8 @@
           {
             "label": "conj:linear-spectral-measure",
             "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
-            "title": "Linear spectral measure of the production pair weight"
+            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
+            "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:bridge-a-factorizable-action",
@@ -1010,8 +1058,8 @@
           {
             "label": "conj:linear-spectral-measure",
             "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
-            "title": "Linear spectral measure of the production pair weight"
+            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
+            "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:folded-yukawa-shell-term",
@@ -1032,6 +1080,7 @@
           "A3",
           "A4",
           "A10",
+          "A17",
           "A8",
           "A9",
           "A15"
@@ -1073,8 +1122,8 @@
           {
             "label": "conj:linear-spectral-measure",
             "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
-            "title": "Linear spectral measure of the production pair weight"
+            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
+            "title": "The generator mode carries the electron unit"
           },
           {
             "label": "conj:folded-yukawa-shell-term",
@@ -1112,6 +1161,7 @@
           "A3",
           "A4",
           "A10",
+          "A17",
           "A8",
           "A9",
           "A15",
@@ -1282,12 +1332,30 @@
         "name": "helium-3 to tritium Coulomb split, FCC discrete Poisson"
       },
       "mirror_coulomb": {
-        "status": "Unclassified",
-        "derivation_status": "unclassified",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
-        "basis": "computations/mirror-nuclei-coulomb-systematics.witness.json",
-        "basis_excerpt": "cell c = q₀²",
-        "gloss": "not yet classified"
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombSiteSum.lean",
+        "basis_excerpt": "class SitePackedCharge",
+        "gloss": "production Coulomb (owner card 2026-12-07): A >= 5 conditional on SitePackedCharge (d = (3/2) lambda_pi not derived, range lambda_pi/2; no instance); A = 3 conditional on CellFibreSteps (c = q0^2)",
+        "conjectures": [
+          {
+            "label": "conj:site-packed-charge",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/site-packed-charge.md",
+            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
+            "title": "Nuclear charge sits on packed sites one bond apart"
+          },
+          {
+            "label": "conj:coulomb-cell-fibre-steps",
+            "md": "folio/quantum-observable-universe/observations/coulomb-cell-fibre-steps.md",
+            "lean_ref": "qou:QOU.Nuclear.CoulombCellFibreSteps.CellFibreSteps",
+            "title": "The Coulomb cell is two meridian steps"
+          }
+        ],
+        "rests_on": [
+          "C3",
+          "A17"
+        ]
       },
       "mirror_coulomb_cell_q0sq": {
         "status": "Selected",
@@ -1353,6 +1421,7 @@
           "A3",
           "A4",
           "A10",
+          "A17",
           "A13"
         ]
       },
@@ -1390,6 +1459,7 @@
           "A3",
           "A4",
           "A10",
+          "A17",
           "A13",
           "A6",
           "A7"
@@ -2363,9 +2433,9 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 13,
-      "Conditional": 54,
+      "Conditional": 56,
       "Identification": 1,
-      "Unclassified": 8
+      "Unclassified": 7
     },
     "conditional_without_paper_conjecture": [],
     "mass_binding_inventory": {
@@ -2450,6 +2520,16 @@
           "item": "Symmetry term a_kin/(1+κA^(-1/3))·[D² + D(D+4)]/A, D = |N − Z| (production Q_β/Q_α and #13355 arms)",
           "where": "`computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py`; `QOU/Nuclear/PauliKineticSymmetryShape.lean` (#13413)",
           "status": "D² half derived: kinetic a_kin = ε_F/3 = 11.6732 MeV at r₀^FCC (#13387); Pauli filling gives pure D². D(D+4) = 4T(T+2) half: shape and coefficient Reading (virial), not derived (owner card 2026-12-11)."
+        },
+        "A17": {
+          "item": "`SitePackedCharge` in production: Coulomb for A ≥ 5 is the FCC site sum, spacing d = (3/2)λ̄_π, range λ̄_π/2 (A ≤ 4 keeps the 0s q-Hankel ball at c = q₀², `CellFibreSteps`)",
+          "where": "`QOU/Nuclear/CoulombSiteSum.lean`, `computations/coulomb_energy.py`",
+          "status": "Open: d not derived; owner card 2026-12-07, issue #12889."
+        },
+        "A18": {
+          "item": "`BondShareIsProjectorTrace`: a bond's share is tr P0 = 1/[2]^2, the trace of its j = 0 channel projector",
+          "where": "`QOU/Nuclear/ProjectorBondShare.lean`",
+          "status": "Open (Reading). Proved under it: partition of unity tr P0 + tr P1 = 1 and the port bound 4s <= 1 for every q (PR 15460)."
         },
         "B1": {
           "item": "Mass tower chart R̂_k uses the centre average E_Z, which is not a trace; the per-bond sum is a definition",
@@ -2559,6 +2639,7 @@
         "binding_one_cell_edge_share",
         "binding_light_full_bond_share",
         "binding_turnback_bulk_share",
+        "binding_projector_bond_share",
         "binding_edge_share_unknown_mechanism",
         "binding_pauli_ladder",
         "binding_pauli_ladder_edge_share",
@@ -2572,6 +2653,7 @@
         "coulomb_3h_3he_fcc_poisson",
         "mirror_coulomb_cell_q0sq",
         "mirror_coulomb_site_sum",
+        "mirror_coulomb",
         "mirror_coulomb_watson_fcc"
       ]
     }
