@@ -2,14 +2,14 @@
 # qou-kn46
 $schema: bean/1.0.0
 title: raw-float64 ratchet baseline is calibrated on STALE witnesses, so a refresh reads as a regression
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-24T07:39:37Z
-updated_at: 2026-12-20T13:30:00Z
+updated_at: 2026-12-20T11:53:00Z
 parent: qou-9nnz
 ---
 
@@ -92,3 +92,6 @@ Ran `python3 computations/witness_raw_float64_audit.py --strict --no-write` on c
 
 ## 2026-12-20 fix 1 up (tooling lane, session https://claude.ai/code/session_01Qmmkt4tjYwXRkDpmxdQaM7)
 qou PR 16094 (issue 16093): the baseline records `producerHashes` (backfilled 707/747, no count changed), and each REGRESSED line says whether its witness came from the baseline's producer or from a re-run. The gate verdict is unchanged. With both fixes in, close this bean when 16094 merges. A full-environment producer sweep is not needed for the bean any more.
+
+## 2026-12-20 closed
+PR 16094 merged 2026-12-20T11:51Z (fix 1). Fix 2 had already landed (integral-float reclassification).
