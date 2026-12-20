@@ -21,6 +21,6 @@ Weight 0 gives 0, so the smallest nonzero value of the Reeb second difference is
 
 ## What this does to N64
 
-N64's second clause takes the lattice mass term to be |Q|. With the results above, that clause is equivalent to: the lattice field has Reeb weight ±1 (unit charge), and the Reeb direction contributes its second difference to the lattice Laplacian. The number |Q| is then the gap, not a separate input. The field's weight is still a choice, so the clause is narrowed, not derived. A proposed rewording goes to the owner on a card before any change to `intro-named-choices.md`.
+N64's second clause takes the lattice mass term to be |Q|. With the results above, that clause is equivalent to: the lattice field has Reeb weight ±1 (unit charge), and the Reeb direction contributes its second difference to the lattice Laplacian. The number |Q| is then the gap, not a separate input. The field's weight is still a choice, so the clause is narrowed, not derived. The owner approved the rewording on a card (2026-12-20 12:49Z), and the N64 row of `intro-named-choices.md` now carries it.
 
 No measured value enters.
