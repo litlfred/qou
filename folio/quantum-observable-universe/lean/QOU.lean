@@ -3222,6 +3222,11 @@ import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.AmbientIsotopicOfDelta
 import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.MoveAmbientIsotopic
 import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.DeltaEquivAmbientIsotopic
 import QOU.Transcendental.BraidKnotOctonion.PLDeltaPoly
+import QOU.Transcendental.BraidKnotOctonion.PLDeltaPoly.CrossApply
+import QOU.Transcendental.BraidKnotOctonion.PLDeltaPoly.DeltaEquivPlAmbientIsotopic
+import QOU.Transcendental.BraidKnotOctonion.PLDeltaPoly.DeltaPushProviderPL
+import QOU.Transcendental.BraidKnotOctonion.PLDeltaPoly.MovePlAmbientIsotopic
+import QOU.Transcendental.BraidKnotOctonion.PLDeltaPoly.PlAmbientIsotopicOfDelta
 import QOU.Transcendental.BraidKnotOctonion.PLDoublePoint
 import QOU.Transcendental.BraidKnotOctonion.PLDropStraight
 import QOU.Transcendental.BraidKnotOctonion.PLGenericSlide

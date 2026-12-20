@@ -101,7 +101,7 @@
   "QOU/Transcendental/BraidKnotOctonion/PLDeltaEquiv.lean": 9,
   "QOU/Transcendental/BraidKnotOctonion/PLDeltaIsotopy.lean": 14,
   "QOU/Transcendental/BraidKnotOctonion/PLDeltaMove.lean": 22,
-  "QOU/Transcendental/BraidKnotOctonion/PLDeltaPoly.lean": 11,
+  "QOU/Transcendental/BraidKnotOctonion/PLDeltaPoly.lean": 6,
   "QOU/Transcendental/BraidKnotOctonion/PLDropStraight.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/PLGenericSlide.lean": 10,
   "QOU/Transcendental/BraidKnotOctonion/PLHomeo.lean": 3,
