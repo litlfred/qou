@@ -1,4 +1,4 @@
-**Conjecture.** The γγ bond between two nucleons is the braid word $V(2)^3 = (\sigma_2\sigma_3^{-1})^3$, and the binding of the bonded pair is its convention-D Markov trace times the tower energy factor.
+The γγ bond between two nucleons is the braid word $V(2)^3 = (\sigma_2\sigma_3^{-1})^3$, and the binding of the bonded pair is its two-row Markov trace ($z = q^3/(q^2+1)$) times the tower energy factor.
 
 The word was picked by the cheapest-passing rule and the tower factor was ruled; neither is derived. The $p = n$ cell does not resolve flavour.
 **Conjecture.** The deuteron binding is $B_2 = U \cdot \log\bigl(|\mathrm{tr}\,M_{\mathrm{free}}|/|\mathrm{tr}\,M_{\mathrm{atom}}|\bigr)$ on the canonical lossless trace, with the γγ bond $V(2)^{\otimes 3}$ and the ruled tower unit $U = E_0 = m_e/\bigl(q(q-1)\bigr)/(1-\hbar_q^2)$.

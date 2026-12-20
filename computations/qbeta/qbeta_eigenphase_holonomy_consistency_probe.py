@@ -241,10 +241,15 @@ Exact symbolic ℚ throughout; the one numerical line is mpmath.  No float64.
 """
 from __future__ import annotations
 
+from pathlib import Path
 import sys
 
-import mpmath as mp
-import sympy as sp
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import _path_bridge as _bridge  # noqa: E402, F401
+import mpmath as mp  # noqa: E402
+import sympy as sp  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 q, t, c = sp.symbols("q t c")
 
@@ -323,8 +328,8 @@ def main() -> int:
     )
 
     # 7. numerical size of the second-order agreement at the substrate
-    mp.mp.dps = 30
-    q0 = mp.mpf("1.1099785827513808")
+    set_compute_dps(85)
+    q0 = q_at(85)
     aC0 = (mp.sqrt(q0) / (1 + q0) - 1) * (q0 - 1 / q0) / 2
     log0 = -mp.log(q0) / 2
     rel = (log0 - aC0) / aC0
@@ -346,8 +351,7 @@ def main() -> int:
     )
 
     # ---- 9. sigma_1's PHASE content is q-independent; the q-dependence is modular
-    mp.mp.dps = 25
-    q0n = mp.mpf("1.1099785827513808")
+    q0n = q_at(85)
     dom = mp.pi / (2 * mp.log(q0n))
     check(
         "9. sigma_1's phases are {0, pi} (q-free); all q-dependence is in the moduli",

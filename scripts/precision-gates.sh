@@ -227,7 +227,7 @@ GATES=(
   # (main bef0c2941d). BLOCKING as a draining ratchet at the count measured on
   # main, so it is green on arrival and a NEW one fails. Lower --max here in
   # the commit that drains one; it never rises.
-  "tautological assertion ratchet|scripts/tautological-assertion-census.py|--max 38|yes|yes"
+  "tautological assertion ratchet|scripts/tautological-assertion-census.py|--max 23|yes|yes"
   # Vacuous-green witnesses: `allPassed: true` with no assertion at all (bean
   # qou-srvu). The audit and its baseline landed 2026-08-30 but were in no
   # array, so nothing ran them; on main bef0c2941d it reads 395 live, 65 NEW
@@ -288,6 +288,11 @@ GATES=(
   # Re-derived c_3 witnesses (CODATA 2022) may not carry superseded 2018/AME-2020 era
   # figures in their prose. Scope is the four witnesses it names, never dated audit docs.
   "c_3 superseded-literal guard|computations/audits/c3_superseded_literal_audit.py||yes|yes"
+  # No-growth ratchet on short decimals published at 60-70 dps (owner card
+  # 2026-12-15, "Fix at the record, plus a ratchet", bean qou-rj7d). A field
+  # that records an input constant is written with fmt_datum(value, digits);
+  # the baseline (729 fields / 116 witnesses) only drains.
+  "short-decimal padding ratchet|computations/audits/short_decimal_padding_audit.py|--strict|yes|yes"
   # ADVISORY, red on arrival, and never wired in at all until now.
   #
   # Catches a dependency renaming or removing a module-level name while the
@@ -563,6 +568,15 @@ GATES=(
   # --strict exits 1 at 52 from repo root, and 0 is reachable — the count moved
   # 55 -> 52 under the drain, so the detector demonstrably tracks the tree.
   "witness provenance completeness (advisory)|computations/audits/witness_provenance_audit.py|--strict|no|no"
+  # The BLOCKING half of the line above (bean qou-7aum, 2026-12-19). --strict
+  # stays advisory because it is red while any backlog exists; --ratchet
+  # tolerates computations/audits/provenance-missing-baseline.json and fails
+  # only on a PROV_MISSING witness NOT in it, so it is green at its own
+  # baseline and can only fire on a new gap. The baseline drains, never grows
+  # (--rebaseline refuses an addition). It writes no witness. To clear a red:
+  # route the named producer through WitnessBuilder and re-run it; do NOT add
+  # the witness to the baseline.
+  "witness provenance completeness ratchet|computations/audits/witness_provenance_audit.py|--ratchet|yes|yes"
 
   # NOT a precision gate — a SEMANTICS one, in the same idiom as "hardcoded
   # braid word" and "witness shape guard" above. AGENTS.md forbids conflating

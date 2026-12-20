@@ -45,7 +45,8 @@ import re
 # knot-eigenbasis-complete and the frobenius-antipode stub (ported onto C, or
 # renamed `ScalarTraceModel`).  Retired 2026-12-15 with zero consumers (PR for
 # qou-img9 step 1): `IwahoriHecke.IwahoriHecke` (Defn.lean) and
-# `HeckeTwBasis.Hecke` (HeckeTwBasis.lean).  Every other row has an explicit map to A or C;
+# `HeckeTwBasis.Hecke` (HeckeTwBasis.lean).  Retired 2026-12-15 (qou-img9 step 3): the
+# `IwahoriHeckeAPI.IwahoriHeckeAlgebra` record, after its one consumer moved to C.  Every other row has an explicit map to A or C;
 # see the map in PR #12957 and QOU/BraidsAndKnots/HeckeInfinitePresentationsEquiv.lean.
 DECLS = [
     ("A  MathlibExt.IwahoriHecke.HeckeAlgebra  (CANONICAL T-form, general Coxeter matrix)",
@@ -74,8 +75,6 @@ DECLS = [
      "lean/HeckeTemperleyLieb/Algebra.lean", "HeckeAlgebra"),
     ("H3.HeckeAlgebra  (class)",
      "lean/HeckeTemperleyLieb/MarkovTraceOnHecke.lean", "HeckeAlgebra"),
-    ("BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra  (structure)",
-     "lean/HeckeTemperleyLieb/IwahoriHeckeAPI.lean", "IwahoriHeckeAlgebra"),
 ]
 
 

@@ -1,0 +1,316 @@
+{
+ "$schema": "translation-roundtrip-payloads/v0",
+ "locale": "zh",
+ "official": false,
+ "note": "Refresh 2026-12-17 (Section 0.4 Solomon-link worked miniature empirical Step 5 + reader-facing Cal_e/Cal_q/Cal_pi, act_X, six-layer functor chain, and jargon-free named choices, 14 segments). Agent translations back-translated blind by a separate agent session (session_686bc1db21da4a978841ca0f0b6aa2f1, TOOLS_USED: send_message only, 0 repo files read, zero English msgids) and adjudicated against the English source. Unreviewed by a person.",
+ "payloads": [
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.ts",
+   "line": 11,
+   "segment": "S01",
+   "locale": "zh",
+   "backTranslation": "A worked miniature example: the Solomon link from braid word to experimental measurement",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, reader-facing calibration symbols (Cal_e, Cal_q, Cal_pi), two-row Jones-Ocneanu Markov trace wording, Step 5 empirical laboratory comparisons for mu^- against CODATA 2022 and W^+/- against PDG 2024 (including the two-strand Plancherel weight-ratio gloss and exact ppm/ppb/sigma pulls), five-step closing summary, tensoring-with-the-identity row, six-layer functor-boundary chain, and named-choices status/doublet descriptions survive the untainted blind round trip accurately with zero internal jargon.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "line": 1,
+   "segment": "S02",
+   "locale": "zh",
+   "backTranslation": "Below we display the entire computational pipeline on the simplest particle braid outside <a0>the three-calibration discipline</a0>. The two-crossing Hopf link ($\\sigma_1^2$) anchors two of the three calibrations: the electron rest-mass scale $m_e$ ($\\mathrm{Cal}_e$) and the charged-pion mass pin $m_{\\pi^\\pm}$ ($\\mathrm{Cal}_\\pi$), together with the dimensionless proton-to-electron mass ratio $m_{\\mathfrak{p}}/m_e$ ($\\mathrm{Cal}_q$). Stepping up one even rung to four positive crossings gives a braid whose corresponding particles—the $W^\\pm$ boson on two strands and the muon $\\mu^-$ on three strands—use no calibration input at all. Every algebraic step remains exact in $\\mathbb{Q}(q)$, the local parameter $q_0$ yields a pure number, and laboratory measurement enters only at the final comparison.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, reader-facing calibration symbols (Cal_e, Cal_q, Cal_pi), two-row Jones-Ocneanu Markov trace wording, Step 5 empirical laboratory comparisons for mu^- against CODATA 2022 and W^+/- against PDG 2024 (including the two-strand Plancherel weight-ratio gloss and exact ppm/ppb/sigma pulls), five-step closing summary, tensoring-with-the-identity row, six-layer functor-boundary chain, and named-choices status/doublet descriptions survive the untainted blind round trip accurately with zero internal jargon.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "line": 71,
+   "segment": "S03",
+   "locale": "zh",
+   "backTranslation": "3. A trace (closed-braid value) and link invariant in $\\mathbb{Q}(q)$. Under the two-row <a0>Jones--Ocneanu Markov trace</a0> (which by linearity sends $1 \\mapsto 1$ and $\\sigma_1 \\mapsto z = q^3/(q^2+1)$), the algebraic value of $\\sigma_1^4$ is exact:",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, reader-facing calibration symbols (Cal_e, Cal_q, Cal_pi), two-row Jones-Ocneanu Markov trace wording, Step 5 empirical laboratory comparisons for mu^- against CODATA 2022 and W^+/- against PDG 2024 (including the two-strand Plancherel weight-ratio gloss and exact ppm/ppb/sigma pulls), five-step closing summary, tensoring-with-the-identity row, six-layer functor-boundary chain, and named-choices status/doublet descriptions survive the untainted blind round trip accurately with zero internal jargon.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "line": 81,
+   "segment": "S04",
+   "locale": "zh",
+   "backTranslation": "4. Numerical values in the local patch. The deformation parameter $q(x) > 1$ varies with position across different local patches of the universe. In our local ambient patch, $q_0 \\approx 1.10997858$ is uniquely fixed solely by the proton-to-electron mass-ratio anchor ($\\mathrm{Cal}_q$, using no input from $W^\\pm$ or $\\mu^-$). Substituting $q_0$ gives $\\mathrm{tr}_M(\\sigma_1^4) = 1.305481970122\\ldots$ and $V(T(2,4)) = 1.139315177823\\ldots$.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, reader-facing calibration symbols (Cal_e, Cal_q, Cal_pi), two-row Jones-Ocneanu Markov trace wording, Step 5 empirical laboratory comparisons for mu^- against CODATA 2022 and W^+/- against PDG 2024 (including the two-strand Plancherel weight-ratio gloss and exact ppm/ppb/sigma pulls), five-step closing summary, tensoring-with-the-identity row, six-layer functor-boundary chain, and named-choices status/doublet descriptions survive the untainted blind round trip accurately with zero internal jargon.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "line": 83,
+   "segment": "S05",
+   "locale": "zh",
+   "backTranslation": "5. Comparison with experimental measurement. Physics formally enters only here—where a model quantity meets laboratory data at $q_0$. Neither of the two particles corresponding to the Solomon link enters any calibration:",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, reader-facing calibration symbols (Cal_e, Cal_q, Cal_pi), two-row Jones-Ocneanu Markov trace wording, Step 5 empirical laboratory comparisons for mu^- against CODATA 2022 and W^+/- against PDG 2024 (including the two-strand Plancherel weight-ratio gloss and exact ppm/ppb/sigma pulls), five-step closing summary, tensoring-with-the-identity row, six-layer functor-boundary chain, and named-choices status/doublet descriptions survive the untainted blind round trip accurately with zero internal jargon.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "line": 85,
+   "segment": "S06",
+   "locale": "zh",
+   "backTranslation": "Muon $\\mu^-$ ($\\sigma_1^4\\sigma_2^{-1} \\in B_3$). Because the hyperbolic volume of $T(2,4)$ is zero, the <a0>muon mass relation</a0> reads the transition braid $\\mu e^{-1}$, whose punctured-torus bundle is precisely the figure-eight knot complement $4_1$. Its leading-order ratio is $m_\\mu / m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$, where $\\hbar_q = 1 - q_0^{-1}$. Multiplying by $m_e$ predicts $105.65839781\\;\\mathrm{MeV}$, compared against CODATA 2022 \\cite{codata2022} at $105.65837550 \\pm 0.0000023\\;\\mathrm{MeV}$ (leading-order deviation $+211.2\\;\\mathrm{ppb}$, $+9.70\\sigma$). Including the boundary-pole counterterm predicts $105.65837539\\;\\mathrm{MeV}$ ($-1.03\\;\\mathrm{ppb}$, $-0.047\\sigma$, within $1\\sigma$), conditional on the lepton transition relation.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, reader-facing calibration symbols (Cal_e, Cal_q, Cal_pi), two-row Jones-Ocneanu Markov trace wording, Step 5 empirical laboratory comparisons for mu^- against CODATA 2022 and W^+/- against PDG 2024 (including the two-strand Plancherel weight-ratio gloss and exact ppm/ppb/sigma pulls), five-step closing summary, tensoring-with-the-identity row, six-layer functor-boundary chain, and named-choices status/doublet descriptions survive the untainted blind round trip accurately with zero internal jargon.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "line": 86,
+   "segment": "S07",
+   "locale": "zh",
+   "backTranslation": "$W^\\pm$ boson ($\\sigma_1^4 \\in B_2$). In the sub-saturating <a0>electroweak torus-link triplet</a0> $(T(2,4), T(2,6), T(2,8)) \\leftrightarrow (W^\\pm, Z, H)$, the two-strand Plancherel ratio (i.e., ratio of two-strand weights) across $T(2,4) \\to T(2,6)$ gives $m_Z / m_W = (P_3(h_0)/P_2(h_0))([2]_{q_0}/2)^2 \\approx 1.1348070$. Compared against PDG 2024 \\cite{pdg2024} at $1.1346088$, the deviation is $+174.7\\;\\mathrm{ppm}$ ($+1.06\\sigma$), inferring $m_W \\approx 80.3552\\;\\mathrm{GeV}$ from $m_Z$ against the measured $80.3692 \\pm 0.0133\\;\\mathrm{GeV}$, conditional on the electroweak sector assignment.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, reader-facing calibration symbols (Cal_e, Cal_q, Cal_pi), two-row Jones-Ocneanu Markov trace wording, Step 5 empirical laboratory comparisons for mu^- against CODATA 2022 and W^+/- against PDG 2024 (including the two-strand Plancherel weight-ratio gloss and exact ppm/ppb/sigma pulls), five-step closing summary, tensoring-with-the-identity row, six-layer functor-boundary chain, and named-choices status/doublet descriptions survive the untainted blind round trip accurately with zero internal jargon.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "line": 88,
+   "segment": "S08",
+   "locale": "zh",
+   "backTranslation": "Every result in this paper follows this five-step paradigm, only with longer braid words and more strands. Steps 1--3 remain exact algebraic operations in $\\mathbb{Q}(q)$, Step 4 evaluates at the local-patch parameter $q_0$, and physics formally enters only at Step 5—where a model quantity meets measurement.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, reader-facing calibration symbols (Cal_e, Cal_q, Cal_pi), two-row Jones-Ocneanu Markov trace wording, Step 5 empirical laboratory comparisons for mu^- against CODATA 2022 and W^+/- against PDG 2024 (including the two-strand Plancherel weight-ratio gloss and exact ppm/ppb/sigma pulls), five-step closing summary, tensoring-with-the-identity row, six-layer functor-boundary chain, and named-choices status/doublet descriptions survive the untainted blind round trip accurately with zero internal jargon.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md",
+   "line": 26,
+   "segment": "S09",
+   "locale": "zh",
+   "backTranslation": "Taking the tensor product with the identity morphism $\\mathrm{id}_{V^{\\otimes(i-1)}} \\otimes A \\otimes \\mathrm{id}_{V^{\\otimes(n-i)}} \\in \\operatorname{End}_{\\mathbf{C}}(V^{\\otimes n})$",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, reader-facing calibration symbols (Cal_e, Cal_q, Cal_pi), two-row Jones-Ocneanu Markov trace wording, Step 5 empirical laboratory comparisons for mu^- against CODATA 2022 and W^+/- against PDG 2024 (including the two-strand Plancherel weight-ratio gloss and exact ppm/ppb/sigma pulls), five-step closing summary, tensoring-with-the-identity row, six-layer functor-boundary chain, and named-choices status/doublet descriptions survive the untainted blind round trip accurately with zero internal jargon.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/pre-transcription-functor-boundary-spine.ts",
+   "line": 5,
+   "segment": "S10",
+   "locale": "zh",
+   "backTranslation": "Pre-transcription functor-boundary backbone",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, reader-facing calibration symbols (Cal_e, Cal_q, Cal_pi), two-row Jones-Ocneanu Markov trace wording, Step 5 empirical laboratory comparisons for mu^- against CODATA 2022 and W^+/- against PDG 2024 (including the two-strand Plancherel weight-ratio gloss and exact ppm/ppb/sigma pulls), five-step closing summary, tensoring-with-the-identity row, six-layer functor-boundary chain, and named-choices status/doublet descriptions survive the untainted blind round trip accurately with zero internal jargon.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-functor-boundary-architecture.md",
+   "line": 1,
+   "segment": "S11",
+   "locale": "zh",
+   "backTranslation": "Transcribing a categorical <a0>quantum universe</a0> into an <a1>observable universe</a1> and ultimately comparing model cuts with experiment is not a one-shot leap from abstract morphisms to real numbers. Instead, additional algebraic and analytic structures are introduced stage by stage only across five explicit functor boundaries separating six sequential layers $(\\mathbf{C}, \\mathcal{A}) \\twoheadrightarrow \\mathbf{C}_\\tau \\hookrightarrow \\mathbf{D}_R \\to R\\text{-}\\mathbf{Mod} \\to \\mathrm{Mat}_n(R) \\to \\mathrm{Cut}(\\mathbb{Q})$:",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, reader-facing calibration symbols (Cal_e, Cal_q, Cal_pi), two-row Jones-Ocneanu Markov trace wording, Step 5 empirical laboratory comparisons for mu^- against CODATA 2022 and W^+/- against PDG 2024 (including the two-strand Plancherel weight-ratio gloss and exact ppm/ppb/sigma pulls), five-step closing summary, tensoring-with-the-identity row, six-layer functor-boundary chain, and named-choices status/doublet descriptions survive the untainted blind round trip accurately with zero internal jargon.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 99,
+   "segment": "S12",
+   "locale": "zh",
+   "backTranslation": "Hypotheses of formal statements. Measured bounds (such as the experimental upper bound on the neutron electric dipole moment in <a0>strong-CP nearest-neighbor coupling</a0>) enter only at empirical comparison points, and never serve as hypothesis premises of formal mathematical statements.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, reader-facing calibration symbols (Cal_e, Cal_q, Cal_pi), two-row Jones-Ocneanu Markov trace wording, Step 5 empirical laboratory comparisons for mu^- against CODATA 2022 and W^+/- against PDG 2024 (including the two-strand Plancherel weight-ratio gloss and exact ppm/ppb/sigma pulls), five-step closing summary, tensoring-with-the-identity row, six-layer functor-boundary chain, and named-choices status/doublet descriptions survive the untainted blind round trip accurately with zero internal jargon.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 74,
+   "segment": "S13",
+   "locale": "zh",
+   "backTranslation": "Free factors and open gaps (named premises, not counted toward choice totals). These are factors, exponents, counts, and scales carried without derivation by the Standard Model and accuracy blocks. They are not numbered choices and do not enter the count above. Each is a named premise of the rows carrying it: a row relying on a premise is Conditional on it, and deriving that factor retires the premise. A factor marked Fit is displayed as a fit and not counted as derived. Status takes one of five values: Open (a conditional premise with no derived realization yet), Selected (chosen from alternatives), Free value (a numerical value known only to lie in some interval), Reading (a named interpretation adopted as modeling data, never marked Derived), or Fit (chosen against a measured value—forbidden outside the three calibrations by the three-calibration discipline).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, reader-facing calibration symbols (Cal_e, Cal_q, Cal_pi), two-row Jones-Ocneanu Markov trace wording, Step 5 empirical laboratory comparisons for mu^- against CODATA 2022 and W^+/- against PDG 2024 (including the two-strand Plancherel weight-ratio gloss and exact ppm/ppb/sigma pulls), five-step closing summary, tensoring-with-the-identity row, six-layer functor-boundary chain, and named-choices status/doublet descriptions survive the untainted blind round trip accurately with zero internal jargon.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 94,
+   "segment": "S14",
+   "locale": "zh",
+   "backTranslation": "Number of scalar doublets entering the power-counting completeness count (N63). Two Higgs-type doublets appear across the full tower: the symmetric $(3)$ doublet (rows 21–23) and the $(2,1)$ hook doublet (rows 28–29), while the single-doublet slice reproduces all $27$ Standard Model rows",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "All mathematical formulas, reader-facing calibration symbols (Cal_e, Cal_q, Cal_pi), two-row Jones-Ocneanu Markov trace wording, Step 5 empirical laboratory comparisons for mu^- against CODATA 2022 and W^+/- against PDG 2024 (including the two-strand Plancherel weight-ratio gloss and exact ppm/ppb/sigma pulls), five-step closing summary, tensoring-with-the-identity row, six-layer functor-boundary chain, and named-choices status/doublet descriptions survive the untainted blind round trip accurately with zero internal jargon.",
+   "uncertainties": []
+  }
+ ]
+}

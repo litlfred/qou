@@ -5,7 +5,7 @@ $$
   \frac{m_e\,(q+1)(q^2 - 2q - 1)}{2q^3}.
 $$
 
-## Counit versus Markov trace
+**Counit versus Markov trace**
 
 Two canonical functionals act on this difference:
 $$
@@ -22,7 +22,7 @@ $$
 $$
 The two therefore coincide exactly on elements whose $e^-$ coordinate vanishes, which both nucleon models happen to satisfy. The identity must not be quoted in general.
 
-## Scope: $\varepsilon$ is not a counit and does not descend to the Temperley–Lieb quotient
+**Scope: $\varepsilon$ is not a counit and does not descend to the Temperley–Lieb quotient**
 
 **Two structural distinctions apply; neither alters the algebraic identity above.**
 
@@ -32,7 +32,7 @@ The two therefore coincide exactly on elements whose $e^-$ coordinate vanishes, 
 
 How the descending functionals compare with the measured $Q$-value is in [The coordinate sum against the descending functionals](#rem:qbeta-counit-descending-comparison).
 
-## Factorization of the energy scale
+**Factorization of the energy scale**
 
 The per-Hecke-step energy factors through the information speed $c_q^2 = 1/(q-1)^2$ and the action-per-tick $\hbar_q^{E} = (q-1)/q$:
 $$

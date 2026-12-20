@@ -32,7 +32,7 @@
     "temperley-lieb",
     "catalan",
     "radical",
-    "convention-d",
+    "two-row-markov-trace",
     "trace-convention"
   ],
   "leanRef": "qou:QOU.IwahoriHecke.TLKernelEquality.mem_tlKernelPulled_iff",

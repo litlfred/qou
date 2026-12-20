@@ -111,7 +111,11 @@ mp.dps = 60
 
 
 # muon-anchored canonical q0 (computations/ layer, q-pinning-50-digit)
-Q0_STR = "1.1099785955573347198997632204832250266562084087801536866079"
+# q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+# QOU_Q0_ANCHOR=muon still selects the muon pin. It was the retired muon pin A
+# typed as a literal (beans qou-1c4y, qou-9ugp).
+from q_parameter import q_str  # noqa: E402
+Q0_STR = q_str(59)
 with mp.workdps(60):
     ALPHA = +(mpf(1) / _ALPHA_EM_INV)
 

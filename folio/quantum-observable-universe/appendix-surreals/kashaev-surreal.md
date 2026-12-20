@@ -22,7 +22,7 @@ The conjecture has two awkward features when viewed through QOU:
 Under the surreal lift, both sides admit cleaner reformulations,
 and the gap between them sharpens.
 
-## Reformulation
+**Reformulation**
 
 Set $n = \omega \in \mathbf{No}$ (the first infinite ordinal as a
 surreal). Then $\zeta_\omega = e^{2 \pi i / \omega}$ is a
@@ -45,7 +45,7 @@ $$
 where $\mathrm{st}$ is the standard-part map applied to a finite
 surreal.
 
-## The trade-off
+**The trade-off**
 
 The reformulation **does not solve** the volume conjecture. It
 trades:
@@ -65,7 +65,7 @@ question reduces to whether the **standard-part** matches. The
 asymptotic-limit content of Kashaev becomes the standard-part
 content of the surreal version.
 
-## Location of the algebra-vs-analysis split
+**Location of the algebra-vs-analysis split**
 
 The reformulation makes the algebraic and analytic content of
 Kashaev separable:
@@ -113,7 +113,7 @@ Kashaev thus becomes one transseries reduction plus one
 $\mathrm{Vol}$-identity, instead of an analytic limit plus a
 $\mathrm{Vol}$-identity.
 
-## Potential utility and its limits
+**Potential utility and its limits**
 
 **Might help:** the algebraic side $J_K(\zeta_\omega, \omega)$
 is exactly computable for any specific knot (it is a rational
@@ -126,7 +126,7 @@ analytic statement (it asserts an asymptotic relationship
 between the algebraic and the geometric). The surreal lift may
 just relocate the difficulty rather than dissolve it.
 
-## Discussion
+**Discussion**
 
 **Open in general; a theorem for the figure-eight knot** — the
 conjecture is a reformulation \cite[Theorem~4.9, Conjecture~5.1]{murakami-murakami2001}, not a proof. Its value is in
@@ -136,7 +136,7 @@ classical limit statement is a proved theorem \cite{andersen-hansen2006, murakam
 the surreal form holds with $=$ in place of $\stackrel{?}{=}$ for
 $4_1$ — see the next section.
 
-## Figure-eight discharge and quantum-modularity refinement
+**Figure-eight discharge and quantum-modularity refinement**
 
 For the figure-eight knot the two question marks collapse:
 
@@ -182,11 +182,11 @@ conjecture. The QOU relevance is concentrated at $4_1$ because it is
 the first hyperbolic closure, so any appearance of a hyperbolic volume
 in the paper's formulas is backed, at $4_1$, by a proved equality
 rather than a conjectural limit. The aether parameter $q_0$ is pinned
-by the proton anchor (CAL-2); the earlier muon anchor
+by the proton anchor ($\mathrm{Cal}_q$); the earlier muon anchor
 $\mathfrak{m}_\mu = \mathfrak{m}_e \cdot \mathrm{Vol}(4_1)/\hbar_q^2$
 is superseded and is not used here.
 
-## What $\mathrm{st}$ discards: the $\omega$-grade of the remainder
+**What $\mathrm{st}$ discards: the $\omega$-grade of the remainder**
 
 The sections above are thorough about what $\mathrm{st}$ *is* and say
 nothing about what it *throws away*. For $4_1$ the discarded quantity can
@@ -205,7 +205,7 @@ with $\langle 4_1 \rangle_N$ the Kashaev invariant, so that the discharge
 of the previous section is the statement $\mathrm{st}(\delta) = 0$ at
 $N = \omega$. Here $\delta$ is the blow-up calculus's remainder symbol.
 
-### The grade, derived
+**The grade, derived**
 
 The corpus derives the sub-leading shape of the Kashaev invariant at $4_1$
 from the saddle point, rather than importing it: at the one-variable saddle
@@ -243,7 +243,7 @@ $(\log \omega)/\omega$, which in the Berarducci--Mantova hierarchy
 \cite{berarducci-mantova2018} sits **strictly between grade $-1$ and
 grade $0$**: it exceeds $c/\omega$ for every real $c$, and is exceeded by
 $\omega^{-1+\varepsilon}$ for every real $\varepsilon > 0$. Two statements
-follow, and both are load-bearing:
+follow, and both are needed:
 
 1. $\mathrm{ord}_\omega(\delta) = -1$ in the **coarse** grading. The
    remainder is a first-order infinitesimal, so $\mathrm{st}(\delta) = 0$
@@ -256,7 +256,7 @@ Quoting only the first — "the remainder is a first-order
 infinitesimal" — is true and misleading. It is the second that records that the
 underlying convergence is logarithmically slow.
 
-### Three consequences, derived before measurement
+**Three consequences, derived before measurement**
 
 Each consequence below was written down from the expansion above, and only
 then compared against this corpus's own Kashaev sum at
@@ -275,7 +275,7 @@ consequence: anyone extrapolating the Kashaev limit on a $1/N$ grid is
 fitting a mis-specified ansatz, and the residual they will see is
 $3\pi \log(2)/N$.
 
-### What this prices
+**What this prices**
 
 The algebra-versus-analysis table above assigns
 the whole analytic burden of the surreal form to a single application of
@@ -294,7 +294,7 @@ the three consequences hold. It does not bear on the volume conjecture for
 any other knot, does not alter $\mathrm{st}$, and does not weaken the
 figure-eight discharge.
 
-## Connection to QOU
+**Connection to QOU**
 
 This paper uses the Kashaev–Murakami–Murakami volume conjecture as a *cross-
 check* on its categorical mass formula
@@ -318,7 +318,7 @@ proved for the knot class relevant to QOU), the QOU mass formula
 acquires an algebraic foundation independent of hyperbolic
 geometry.
 
-## Proof strategy
+**Proof strategy**
 
 **Reformulation reducibility (provable now)**:
 

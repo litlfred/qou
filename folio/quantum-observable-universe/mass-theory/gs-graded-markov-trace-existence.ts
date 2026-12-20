@@ -38,6 +38,7 @@ export default conjecture({
     "phase-2-sprint-4-discharge",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Restated (owner card 2026-12-15, option A \"Correct all three\"; bean qou-ngrm). The statement asserted descent at every level l <= l(K,q), but prop:graded-markov-trace-from-gs-filtration shows descent holds iff tr_M vanishes on J^{l+1}, which for a non-degenerate trace form means J^{l+1} = 0. The statement now assumes that condition; the dependants gs-residue-at-root-existence and the truncation-bound proof sketch were narrowed to match. Old text in the Recycle Bin at fsh-guts/retired-blocks/mass-theory/2026-12-15-graded-trace-every-level/." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): **Lean encoding.** In `gb-residue-spectral-sum.lean`, this is encoded as the abstract class field `gradedTrace : Fin levelBound → ℝ` on `GBResidueSpectralSum`. Each atomic instance supplies its per-level values. Constructing a fully verifiable `def` requires Mathlib infrastructure for filtered algebras and remains tracked downstream.\n\n\n\nPromoting the formal Lean counterpart to a theorem requires formalising $\\mathrm{ConfinementLevel}$, constructing" },
   ],
 });

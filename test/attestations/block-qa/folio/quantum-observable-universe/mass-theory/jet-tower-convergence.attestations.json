@@ -72,6 +72,24 @@
         "reviewed_at": "2026-12-08T00:19:04.611Z",
         "reviewed_sha": "9cfcc8c27571d2e89e9d48f516584d081ec1d6b5",
         "evidence": "Compared the statement with QOU.MassEndomorphism.jet_tower_convergence (mass-theory/jet-tower-convergence.lean, sorry-free): with r = hbar_q^2 in [0,1) and |Delta_n| <= Delta_max it gives HasSum of sum_{n>=1} r^n Delta_n, the tail bound Delta_max r^(N+1)/(1-r), and E0*|error| <= eps under the division-free depth condition, exactly the three italic claims; the archimedean tsum is over R as allowed. The narrative explains the comparison with the geometric series, the factoring of the first skipped term and the cancellation of (1-r), matching precision_of_tail_bound. Small gaps: the Lean abstracts r rather than deriving 0<hbar_q^2<1 from q>1/2, q!=1, and bounds Delta at n=0 too (harmless)."
+      },
+      {
+        "field_hash": {
+          "md": "a484d6c1a1b1",
+          "ts": "9b184e2a706f",
+          "lean": "77c04e60cdac",
+          "lean_statement": "8b11212ef95a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-15037",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T20:49:27.638Z",
+        "reviewed_sha": "572073008ad34f5ca42647fb9eef3071ab7617aa",
+        "evidence": "Only change in #15037: one prose link anchor #conj:mass-endomorphism-tower -> #ident:mass-endomorphism-tower in a context link, plus the same id in one .ts history note. Statement, proof and Lean unchanged; prior pass stands.",
+        "notes": "Re-review after PR #15037 (Identification relabel). Reviewer did not author #15037. Diff read from the PR's file list."
       }
     ],
     "proof-statement-integrity": [

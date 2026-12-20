@@ -3,7 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
@@ -54,14 +54,14 @@ makes the weights well-defined.
 
 namespace QOU.MathlibExt.MarkovNormalisation
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The convention-D Jones–Markov weight on the trivial partition `(3) ⊢ 3`. -/
-noncomputable def yTriv (q : R) : R := (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2
+noncomputable def yTriv (q : R) : R := (q ^ 4 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2)
 
 /-- The convention-D Jones–Markov weight on the standard partition
 `(2,1) ⊢ 3`. -/
-noncomputable def yStd (q : R) : R := q ^ 2 / (q ^ 2 + 1) ^ 2
+noncomputable def yStd (q : R) : R := q ^ 2 * Ring.inverse ((q ^ 2 + 1) ^ 2)
 
 /-- The convention-D Jones–Markov weight on the sign partition `(1,1,1) ⊢ 3`.
 
@@ -77,18 +77,19 @@ noncomputable def ySign (_q : R) : R := 0
 `dim V_{(1,1,1)} = 1`.
 
 An identity of rational functions in `q`, hypothesised only on
-`q^2 + 1 ≠ 0` — no substrate value is involved. -/
-theorem markov_normalisation_three (q : R) (hq : q ^ 2 + 1 ≠ 0) :
+`q^2 + 1` being a unit (over a field: `q^2 + 1 ≠ 0`) — no substrate value is
+involved. -/
+theorem markov_normalisation_three (q : R) (hq : IsUnit (q ^ 2 + 1)) :
     yTriv q * 1 + yStd q * 2 + ySign q * 1 = 1 := by
+  have hw := Ring.mul_inverse_cancel _ (hq.pow 2)
   unfold yTriv yStd ySign
-  field_simp
-  ring
+  linear_combination hw
 
 /-- The convention-D weight on `(2) ⊢ 2`. -/
-noncomputable def yTwoTriv (q : R) : R := (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2
+noncomputable def yTwoTriv (q : R) : R := (q ^ 4 + q ^ 2 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2)
 
 /-- The convention-D weight on `(1,1) ⊢ 2`. -/
-noncomputable def yTwoSign (q : R) : R := q ^ 2 / (q ^ 2 + 1) ^ 2
+noncomputable def yTwoSign (q : R) : R := q ^ 2 * Ring.inverse ((q ^ 2 + 1) ^ 2)
 
 /-- **Markov normalisation at `n = 2`, convention D.**
 
@@ -98,11 +99,18 @@ Note both weights are *live* here: `n = 2` admits no partition with three
 rows, so the vanishing that characterises convention D has nothing to act on.
 `n = 3` is the smallest case where D and C differ, which is why that is the
 interesting instance. -/
-theorem markov_normalisation_two (q : R) (hq : q ^ 2 + 1 ≠ 0) :
+theorem markov_normalisation_two (q : R) (hq : IsUnit (q ^ 2 + 1)) :
     yTwoTriv q * 1 + yTwoSign q * 1 = 1 := by
+  have hw := Ring.mul_inverse_cancel _ (hq.pow 2)
   unfold yTwoTriv yTwoSign
-  field_simp
-  ring
+  linear_combination hw
+
+section FieldForm
+
+/-! The rest of the file states `Q ^ (-2 : ℤ)` and literal quotients, which need a
+field; it is kept as one field section. -/
+
+variable {R : Type*} [Field R]
 
 /-! ### Why the sign weight vanishes
 
@@ -165,9 +173,7 @@ theorem wenzl_factor_nonzero_of_ne (Q X : R) (hQ : Q ≠ 0) (hX : X ≠ Q ^ 2) :
   rw [zpow_neg, zpow_ofNat]
   intro h
   apply hX
-  field_simp at h
-  rw [mul_zero, sub_eq_zero] at h
-  exact h.symm
+  linear_combination (-Q ^ 2) * h - X * mul_inv_cancel₀ (pow_ne_zero 2 hQ)
 
 /-! ### Convention D *is* the `r = 2` solution of the Wenzl bridge
 
@@ -183,11 +189,10 @@ This was asserted in prose when the migration landed; it is now checked. -/
 
 /-- The bridge right-hand side at `r = 2` collapses: the `(1-Q)` factor
 cancels against `1-Q² = (1-Q)(1+Q)`. -/
-theorem bridge_rhs_at_r_two (Q : R) (h1 : 1 - Q ≠ 0) (h2 : 1 + Q ≠ 0) :
+theorem bridge_rhs_at_r_two (Q : R) (h1 : 1 - Q ≠ 0) (_h2 : 1 + Q ≠ 0) :
     Q ^ 2 * (1 - Q) / (1 - Q ^ 2) = Q ^ 2 / (1 + Q) := by
   have hQ2 : 1 - Q ^ 2 = (1 - Q) * (1 + Q) := by ring
-  rw [hQ2]
-  field_simp
+  rw [hQ2, mul_div_assoc, div_mul_cancel_left₀ h1, div_eq_mul_inv]
 
 /-- **Convention D is the `r = 2` bridge solution.**
 
@@ -199,10 +204,12 @@ it is the value solving the bridge at an integer `r = 2`, and `r` is the
 number of variables in the Schur principal specialisation. Convention C
 solves the same equation at a non-integer `r`, which is why nothing vanishes
 there (`wenzl_factor_nonzero_of_ne`). -/
-theorem conventionD_z_solves_bridge_at_r_two (q : R) (hq : q ≠ 0)
-    (h : q ^ 2 + 1 ≠ 0) :
+theorem conventionD_z_solves_bridge_at_r_two (q : R) (_hq : q ≠ 0)
+    (_h : q ^ 2 + 1 ≠ 0) :
     q * (q ^ 3 / (q ^ 2 + 1)) = (q ^ 2) ^ 2 / (1 + q ^ 2) := by
   rw [add_comm (1 : R) (q ^ 2)]
-  field_simp
+  ring
+
+end FieldForm
 
 end QOU.MathlibExt.MarkovNormalisation

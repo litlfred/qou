@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "manin2009-cyclotomy-f1",
   "type": "article",
-  "title": "Cyclotomy and analytic geometry over F_1",
+  "title": "Cyclotomy and analytic geometry over $\\mathbb{F}_1$",
   "author": [
     {
       "family": "Manin",

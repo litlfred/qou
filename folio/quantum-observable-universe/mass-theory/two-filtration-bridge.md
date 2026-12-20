@@ -29,7 +29,7 @@ GB-depth $= 3$ (max hook length). *The conjecture: they are
 related, and the bridge is via the central primitive idempotents
 $e_\lambda$.*
 
-### Statement
+**Statement**
 
 *For each $\lambda \vdash n$, the central idempotent $e_\lambda
 \in Z(H_n(q))$ has a **canonical iterated-integral depth lift**
@@ -59,7 +59,7 @@ conjectural input.
 depth-$d_{\mathrm{II}}(\lambda)$ component of $\mathrm{Li}_n^q$ at
 the canonical Bring shape parameter for cell $\lambda$.*
 
-### Structural justification of the statement
+**Structural justification of the statement**
 
 The two filtrations have orthogonal information:
 
@@ -81,7 +81,7 @@ which simultaneously:
 The bridge map $\lambda \mapsto d_{\mathrm{II}}(\lambda)$ is what
 the conjecture predicts.
 
-### Concrete predictions
+**Concrete predictions**
 
 | $\lambda$ | $\mathrm{depth}_{\mathrm{GB}}$ | $d_{\mathrm{II}}$ | Period type witnessed |
 |---|---|---|---|
@@ -99,7 +99,7 @@ $\Rightarrow$ even iterated-integral depth (real period); chiral
 pair $\Rightarrow$ odd depth (Tate-twisted period)**. Verifies
 [Chirality structure on Goncharov period classes via the bar involution](#rem:chirality-period-pairing).
 
-### Reduction to known structure
+**Reduction to known structure**
 
 At $n = 2, 3, 4$: the table above can be checked exhaustively against
 the Hecke-cell structure. Self-conjugate partitions of small $n$ are

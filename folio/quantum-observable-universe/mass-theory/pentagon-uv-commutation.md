@@ -7,7 +7,7 @@ $$
 
 requires the quantum-torus relation $uv = q\,vu$ on its operator arguments; the middle argument $-vu = -q^{-1}uv$ carries the non-commutative factor ([the Faddeev–Kashaev pentagon in the quantum plane](#prop:faddeev-kashaev-pentagon-quantum-plane)). This remark places that relation in the brane-tower formalism and how it drives the jet-tower mass ascension.
 
-## Within a single jet level — trivial commutation
+**Within a single jet level — trivial commutation**
 
 At a fixed jet level $n$, the traced volumes $\hat V_i^{(n)}
 \in \mathbb{Z}[q^{\pm 1/2}, z]$ are **scalar Laurent polynomials**
@@ -24,7 +24,7 @@ without any $q$-factor. This is the level-internal lemma
 [Pair commutation at the traced-volume level](#lem:vhat-pair-commutation-trace); it
 settles the level-internal half of the commutation question.
 
-## Between adjacent jet levels — the pentagon q-factor
+**Between adjacent jet levels — the pentagon q-factor**
 
 The brane tower
 ([the recursive brane tower](../lifting-and-descent/recursive-brane-tower.md))
@@ -56,7 +56,7 @@ a triple product at jet level $n$ rewrites via pentagon as a
 pair plus a singleton at level $n$, leaving a residual
 $\Phi_q(-vu)$ that ascends to level $n+1$.
 
-## Proof
+**Proof**
 
 The pentagon q-factor is a feature of the brane tower's
 $q$-graded jet stratification, not of the scalar $\hat V_i$'s:
@@ -80,7 +80,7 @@ $n$ reorganise into pair + singleton at level $n$ plus a residual
 ascending to level $n+1$ — the algebraic content of the jet-tower
 ascension.
 
-## Significance for the mass tower
+**Significance for the mass tower**
 
 The mass-tower jet form
 ([the jet-brane reformulation of the mass tower](#rem:mass-endomorphism-jet-tower))

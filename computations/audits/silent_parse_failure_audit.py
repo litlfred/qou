@@ -187,7 +187,7 @@ PROBE_BODY = '''"""Deliberately unparseable probe planted by silent_parse_failur
 {names}
 CONST = {{
 
-mp.dps = 50
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
     "x": mpf(0.1),
 }}
 '''

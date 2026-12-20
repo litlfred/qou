@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fcc-site-sum-ball-limit"
   ],
-  "leanRef": "qou:QOU.Nuclear.FccBallCoulombLimit.FccBallSiteSumBound.bound_seq",
+  "leanRef": "qou:QOU.Nuclear.FccBallCoulombLimit.SiteSum.fccBall_siteSum_bound",
   "text": "fcc-site-sum-ball-limit-proof.md",
   "provenance": "authored"
 }

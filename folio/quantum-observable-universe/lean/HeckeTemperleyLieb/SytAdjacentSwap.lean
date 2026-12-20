@@ -28,7 +28,7 @@ Scope: pure combinatorics on `ℕ`; §7c-clean (no `ℝ`, no ordering on `q`); n
 
 namespace QOU.BraidKnot
 
-open YoungDiagram Classical
+open YoungDiagram
 
 variable {μ : YoungDiagram}
 

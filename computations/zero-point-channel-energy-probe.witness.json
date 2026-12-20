@@ -1,34 +1,41 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-21T15:11:07.765569+00:00",
-  "commitSha": "aa14edb5f6729abb9630f9f744bb673edbf47c6f",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 61,
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-15T23:05:30.444351+00:00",
+  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "durationMs": 62,
   "computation": "zero-point-channel-energy-probe",
   "scriptFile": "zero_point_channel_energy_probe.py",
-  "scriptHash": "f164660b7196",
-  "scriptCommitSha": "c3a7e16856de4a8ad7f97d1e6c959f27c3aedc55",
+  "scriptHash": "51d167363755",
+  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/zero_point_channel_energy_probe.py"
+    ],
+    "reproduce": "python3 -u computations/zero_point_channel_energy_probe.py"
   },
   "description": "Zero-point channel-energy probe: parameter-free free-vs-bound shift of (a) mean channel log-capacity and (b) mean |content| JM/Casimir under the normalized quadratic (Plancherel-type) channel measure, at scale E0/2, vs per-isotope binding residuals from the 2026-06-30 witness.",
   "audit_only": true,
   "tier": "shape-probe (parameter-free; no fit, no wiring)",
   "precision_dps": {
-    "compute": 70,
+    "compute": 85,
     "serialized": 50
   },
   "source_witness": "binding-bar-even-odd-probe.witness.json",
@@ -57,37 +64,37 @@
   "isotopes": {
     "2H": {
       "A": 2,
-      "dE_info_MeV": "3.1095490824813076300407782150497782468191782138354",
-      "dE_cas_MeV": "1.6763575388330627224464303891917641071784480430432",
-      "residual_raw_MeV": "-0.6085963720045237703378158014935521408338594482435",
-      "residual_even_MeV": "-0.608527661214965437985343481121572290742689665205",
+      "dE_info_MeV": "3.1095490824813076300407782150497782468191782138359",
+      "dE_cas_MeV": "1.6763575388330627224464303891917641071784480430436",
+      "residual_raw_MeV": "-0.6085963720045237703378158014920195241868601607282",
+      "residual_even_MeV": "-0.60852766121496543798534348119415272498210112516471",
       "ratio_info_over_raw": "-5.10937827684",
       "ratio_cas_over_raw": "-2.75446521857"
     },
     "3H": {
       "A": 3,
-      "dE_info_MeV": "8.2601891667563084985841651838623108474483458825788",
-      "dE_cas_MeV": "3.4572777187254939261629777441328180011004214709052",
-      "residual_raw_MeV": "1.850850692853122900538358213653761295677994874379",
-      "residual_even_MeV": "2.7244560250231410546372646115935304465231635435107",
+      "dE_info_MeV": "8.2601891667563084985841651838623108474483458825802",
+      "dE_cas_MeV": "3.4572777187254939261629777441328180011004214709059",
+      "residual_raw_MeV": "1.8508506928531229005383582136541840515662980004065",
+      "residual_even_MeV": "2.7244560250231410546372646089366224044493164522661",
       "ratio_info_over_raw": "4.46291491726",
       "ratio_cas_over_raw": "1.86793982468"
     },
     "3He": {
       "A": 3,
-      "dE_info_MeV": "8.2601891667563084985841651838623108474483458825788",
-      "dE_cas_MeV": "3.4572777187254939261629777441328180011004214709052",
-      "residual_raw_MeV": "2.8341690556140425440312263636228367362702732886186",
-      "residual_even_MeV": "1.9607011450231410546372646072798527386095509674081",
+      "dE_info_MeV": "8.2601891667563084985841651838623108474483458825802",
+      "dE_cas_MeV": "3.4572777187254939261629777441328180011004214709059",
+      "residual_raw_MeV": "2.8341690556140425440312263636233271589228168329989",
+      "residual_even_MeV": "1.9607011450231410546372646089366224044493164522663",
       "ratio_info_over_raw": "2.91450121876",
       "ratio_cas_over_raw": "1.21985585577"
     },
     "4He": {
       "A": 4,
-      "dE_info_MeV": "15.07276793393317477085417006694413274733041668881",
-      "dE_cas_MeV": "4.4928884817520481761006772935642088750166046956681",
-      "residual_raw_MeV": "19.614007200471689214907400378768008225567270285089",
-      "residual_even_MeV": "19.614075911261247547259872606693519998649696356524",
+      "dE_info_MeV": "15.072767933933174770854170066944132747330416688812",
+      "dE_cas_MeV": "4.4928884817520481761006772935642088750166046956691",
+      "residual_raw_MeV": "19.614007200471689214907400378769530734675974994134",
+      "residual_even_MeV": "19.614075911261247547259872699067397533880734029697",
       "ratio_info_over_raw": "0.768469582981",
       "ratio_cas_over_raw": "0.229065301946"
     }
@@ -96,7 +103,7 @@
     "info_candidate_tracks_raw_residual": false,
     "casimir_candidate_tracks_raw_residual": false
   },
-  "timestamp": "2026-08-21T15:11:07+00:00",
+  "timestamp": "2026-12-15T23:05:30+00:00",
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

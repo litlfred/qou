@@ -2,7 +2,7 @@ import QOU.Observations.ConnectorVol41Chain
 import QOU.Transcendental.Observations.LayeredRLSliceMax
 import QOU.Transcendental.Observations.LayeredRLComplete
 import QOU.Transcendental.Observations.MappingTorusHomeomorph
-import QOU.Transcendental.BraidKnotOctonion.RivinAffineSliceStrictConcavity
+import QOU.Transcendental.BraidKnotOctonion.RivinAffineSliceStrictConcavity.CassonRivinVolumeM004RegAngles
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
 
 /-!

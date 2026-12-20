@@ -1,4 +1,4 @@
-import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Tactic
 
 /-!
@@ -6,7 +6,7 @@ import Mathlib.Tactic
 
 **The α₃-break structural prune.**
 
-This file *derives* — from the explicit `2 × 2` Hoefsmit seminormal
+This file *derives* — from the explicit `2`-dimensional Hoefsmit seminormal
 representation of the two braid generators — the fact that the
 `(2,1)` Hecke character of the Garside (half-twist) element
 `σ₁σ₂σ₁ ∈ B₃` vanishes:
@@ -17,8 +17,9 @@ Contrast with
 [`ChiLambdaW0SignWeighting.lean`](ChiLambdaW0SignWeighting.lean),
 which records `χ_{(2,1)}(w₀) = 0` as a *constant* imported from `S₃`
 character theory.  Here the value is obtained by forming the concrete
-seminormal matrices `ρ_{(2,1)}(σ₁)`, `ρ_{(2,1)}(σ₂)`, multiplying to
-get `ρ_{(2,1)}(σ₁σ₂σ₁)`, and computing its trace.
+seminormal endomorphisms `ρ_{(2,1)}(σ₁)`, `ρ_{(2,1)}(σ₂)` over any
+commutative ring `[CommRing R]` with unit axial-distance denominators,
+composing to get `ρ_{(2,1)}(σ₁σ₂σ₁)`, and computing its trace.
 
 ## The `(2,1)` seminormal representation of `H₃(q)`
 
@@ -43,27 +44,16 @@ The Hoefsmit seminormal form
   `ρ(σ₁) = diag(a₁, a₋₁)`.
 * `σ₂` (swap entries `2,3`) mixes `t₁ ↔ t₂`:
   on `t₁` the distance is `c(3)−c(2)=−1−1=−2`, on `t₂` it is
-  `c(3)−c(2)=1−(−1)=2`; the swap `t₁ ↔ t₂` **is** standard.  Hence
-  `ρ(σ₂) = !![a₋₂, b; b, a₂]`.
+  `c(3)−c(2)=1−(−1)=2`; the swap `t₁ ↔ t₂` **is** standard.
 
 The off-diagonal entry `b` is carried as a **free parameter** — it
 never enters the trace of `ρ(σ₁)·ρ(σ₂)·ρ(σ₁)`, so the vanishing is
 independent of the seminormal square root:
 
-    tr(D · M · D) = a₁²·a₋₂ + a₋₁²·a₂ ,   D = diag(a₁,a₋₁), M = !![a₋₂,b;b,a₂].
+    tr(D · M · D) = a₁²·a₋₂ + a₋₁²·a₂ .
 
 With `s := q²`, `a₁²·a₋₂ = −s²/((s−1)³(s+1)) = −a₋₁²·a₂`, so the two
-summands cancel exactly.
-
-## α₃-break meaning
-
-The `z^k` Markov marker (the `z`-graded piece detecting a full
-`k`-fold Garside twist) breaks at `k = 3` structurally: the half-twist
-`σ₁σ₂σ₁` is the `(2,1)`-blind element, so the `(2,1)` Wedderburn block
-contributes **nothing** to any observable built from the `α₃` (three-
-strand Garside) marker.  This is a *structural* prune of the α₃
-channel, not a numerical near-cancellation.  See
-[`computations/probes/probe_9b_alphak_structure.py`](../../../../../computations/probes/probe_9b_alphak_structure.py).
+summands cancel identically over any commutative ring.
 
 -- Ref: [hoefsmit1974] P.N. Hoefsmit, "Representations of Hecke algebras
      of finite groups with BN-pairs of classical type", PhD thesis, 1974.
@@ -74,72 +64,100 @@ channel, not a numerical near-cancellation.  See
 
 namespace QOU.BraidKnot
 
-open Matrix
+variable {R : Type*} [CommRing R]
 
-variable {R : Type*} [Field R]
+/-- The Hoefsmit seminormal diagonal entries `a_ρ = (q − q⁻¹)/(1 − q^{−2ρ})`
+    over `[CommRing R]`, expressed via units `(q d2 d4 : Rˣ)` with
+    `(d2 : R) = 1 − q²` and `(d4 : R) = 1 − q⁴` (since
+    `1 − q⁻² = −(1 − q²)·q⁻²` and `1 − q⁻⁴ = −(1 − q⁴)·q⁻⁴`). -/
+def a1 (q d2 : Rˣ) : R := -((q : R) - (↑q⁻¹ : R)) * (q : R) ^ 2 * (↑d2⁻¹ : R)   -- ρ = 1
+def aNeg1 (q d2 : Rˣ) : R := ((q : R) - (↑q⁻¹ : R)) * (↑d2⁻¹ : R)                -- ρ = −1
+def a2 (q d4 : Rˣ) : R := -((q : R) - (↑q⁻¹ : R)) * (q : R) ^ 4 * (↑d4⁻¹ : R)   -- ρ = 2
+def aNeg2 (q d4 : Rˣ) : R := ((q : R) - (↑q⁻¹ : R)) * (↑d4⁻¹ : R)                -- ρ = −2
 
-/-- The Hoefsmit seminormal diagonal entry `a_ρ = (q − q⁻¹)/(1 − q^{−2ρ})`
-    for the small axial distances used by the `(2,1)` irrep of `H₃(q)`.
-    Stated over a generic field per the base-ring convention (§7c); no
-    archimedean structure is required — `q` is a formal parameter with
-    the seminormal denominators kept nonzero by hypothesis. -/
-def a1 (q : R) : R := (q - q⁻¹) / (1 - q⁻¹ ^ 2)   -- ρ = 1
-def aNeg1 (q : R) : R := (q - q⁻¹) / (1 - q ^ 2)  -- ρ = −1
-def a2 (q : R) : R := (q - q⁻¹) / (1 - q⁻¹ ^ 4)   -- ρ = 2
-def aNeg2 (q : R) : R := (q - q⁻¹) / (1 - q ^ 4)  -- ρ = −2
+/-- Defining denominator relation for `a₁`: `a₁ · (1 − q⁻²) = q − q⁻¹`. -/
+theorem a1_mul_denom (q d2 : Rˣ) (hd2 : (d2 : R) = 1 - (q : R) ^ 2) :
+    a1 q d2 * (1 - (↑q⁻¹ : R) ^ 2) = (q : R) - (↑q⁻¹ : R) := by
+  unfold a1
+  have h1 : (1 : R) - (↑q⁻¹ : R) ^ 2 = -(d2 : R) * (↑q⁻¹ : R) ^ 2 + (1 - (q : R) ^ 2 * (↑q⁻¹ : R) ^ 2) := by
+    rw [hd2]; ring
+  have hq2 : (q : R) ^ 2 * (↑q⁻¹ : R) ^ 2 = 1 := by
+    calc (q : R) ^ 2 * (↑q⁻¹ : R) ^ 2 = ((q : R) * (↑q⁻¹ : R)) ^ 2 := by ring
+      _ = 1 := by rw [q.mul_inv, one_pow]
+  rw [h1, hq2, sub_self, add_zero]
+  calc -((q : R) - (↑q⁻¹ : R)) * (q : R) ^ 2 * (↑d2⁻¹ : R) * (-(d2 : R) * (↑q⁻¹ : R) ^ 2)
+      = ((q : R) - (↑q⁻¹ : R)) * ((q : R) ^ 2 * (↑q⁻¹ : R) ^ 2) * ((d2 : R) * (↑d2⁻¹ : R)) := by ring
+    _ = (q : R) - (↑q⁻¹ : R) := by rw [hq2, d2.mul_inv, mul_one, mul_one]
 
-/-- `ρ_{(2,1)}(σ₁)` — diagonal on the standard-tableau basis `{t₁,t₂}`. -/
-def rhoSigma1 (q : R) : Matrix (Fin 2) (Fin 2) R :=
-  !![a1 q, 0; 0, aNeg1 q]
+/-- Defining denominator relation for `a₋₁`: `a₋₁ · (1 − q²) = q − q⁻¹`. -/
+theorem aNeg1_mul_denom (q d2 : Rˣ) (hd2 : (d2 : R) = 1 - (q : R) ^ 2) :
+    aNeg1 q d2 * (1 - (q : R) ^ 2) = (q : R) - (↑q⁻¹ : R) := by
+  unfold aNeg1
+  rw [← hd2, mul_assoc, d2.inv_mul, mul_one]
 
-/-- `ρ_{(2,1)}(σ₂)` — the `t₁ ↔ t₂` mixing block; `b` is the
-    (undetermined) seminormal off-diagonal entry. -/
-def rhoSigma2 (q b : R) : Matrix (Fin 2) (Fin 2) R :=
-  !![aNeg2 q, b; b, a2 q]
+/-- Defining denominator relation for `a₂`: `a₂ · (1 − q⁻⁴) = q − q⁻¹`. -/
+theorem a2_mul_denom (q d4 : Rˣ) (hd4 : (d4 : R) = 1 - (q : R) ^ 4) :
+    a2 q d4 * (1 - (↑q⁻¹ : R) ^ 4) = (q : R) - (↑q⁻¹ : R) := by
+  unfold a2
+  have h1 : (1 : R) - (↑q⁻¹ : R) ^ 4 = -(d4 : R) * (↑q⁻¹ : R) ^ 4 + (1 - (q : R) ^ 4 * (↑q⁻¹ : R) ^ 4) := by
+    rw [hd4]; ring
+  have hq4 : (q : R) ^ 4 * (↑q⁻¹ : R) ^ 4 = 1 := by
+    calc (q : R) ^ 4 * (↑q⁻¹ : R) ^ 4 = ((q : R) * (↑q⁻¹ : R)) ^ 4 := by ring
+      _ = 1 := by rw [q.mul_inv, one_pow]
+  rw [h1, hq4, sub_self, add_zero]
+  calc -((q : R) - (↑q⁻¹ : R)) * (q : R) ^ 4 * (↑d4⁻¹ : R) * (-(d4 : R) * (↑q⁻¹ : R) ^ 4)
+      = ((q : R) - (↑q⁻¹ : R)) * ((q : R) ^ 4 * (↑q⁻¹ : R) ^ 4) * ((d4 : R) * (↑d4⁻¹ : R)) := by ring
+    _ = (q : R) - (↑q⁻¹ : R) := by rw [hq4, d4.mul_inv, mul_one, mul_one]
+
+/-- Defining denominator relation for `a₋₂`: `a₋₂ · (1 − q⁴) = q − q⁻¹`. -/
+theorem aNeg2_mul_denom (q d4 : Rˣ) (hd4 : (d4 : R) = 1 - (q : R) ^ 4) :
+    aNeg2 q d4 * (1 - (q : R) ^ 4) = (q : R) - (↑q⁻¹ : R) := by
+  unfold aNeg2
+  rw [← hd4, mul_assoc, d4.inv_mul, mul_one]
+
+/-- `ρ_{(2,1)}(σ₁)` — diagonal endomorphism on the standard-tableau basis `{t₁, t₂}`. -/
+def rhoSigma1 (q d2 : Rˣ) : Module.End R (Fin 2 → R) where
+  toFun v
+    | 0 => a1 q d2 * v 0
+    | 1 => aNeg1 q d2 * v 1
+  map_add' u v := by ext i; fin_cases i <;> simp [mul_add]
+  map_smul' c v := by ext i; fin_cases i <;> simp [mul_left_comm]
+
+/-- `ρ_{(2,1)}(σ₂)` — the `t₁ ↔ t₂` mixing endomorphism; `b` is the
+    (undetermined) seminormal off-diagonal amplitude. -/
+def rhoSigma2 (q d4 : Rˣ) (b : R) : Module.End R (Fin 2 → R) where
+  toFun v
+    | 0 => aNeg2 q d4 * v 0 + b * v 1
+    | 1 => b * v 0 + a2 q d4 * v 1
+  map_add' u v := by ext i; fin_cases i <;> simp <;> ring
+  map_smul' c v := by ext i; fin_cases i <;> simp <;> ring
 
 /-- `ρ_{(2,1)}(σ₁σ₂σ₁)`, the seminormal representation of the Garside
-    (half-twist) element `Δ = σ₁σ₂σ₁ ∈ B₃`, evaluated in the `(2,1)`
-    block. -/
-def rhoGarside (q b : R) : Matrix (Fin 2) (Fin 2) R :=
-  rhoSigma1 q * rhoSigma2 q b * rhoSigma1 q
+    (half-twist) element `Δ = σ₁σ₂σ₁ ∈ B₃`, evaluated in the `(2,1)` block. -/
+def rhoGarside (q d2 d4 : Rˣ) (b : R) : Module.End R (Fin 2 → R) :=
+  rhoSigma1 q d2 * rhoSigma2 q d4 b * rhoSigma1 q d2
+
+/-- Trace of an endomorphism on the rank-2 free module `Fin 2 → R`. -/
+def endTrace2 (f : Module.End R (Fin 2 → R)) : R :=
+  f (fun | 0 => 1 | 1 => 0) 0 + f (fun | 0 => 0 | 1 => 1) 1
 
 /-- **α₃-break structural prune.**  The `(2,1)` Hecke character of the
-    Garside half-twist `σ₁σ₂σ₁` vanishes, derived from the explicit
-    `2 × 2` Hoefsmit seminormal matrices:
+    Garside half-twist `σ₁σ₂σ₁` vanishes over any commutative ring,
+    derived from the explicit `2`-dimensional Hoefsmit seminormal
+    endomorphisms:
 
       `χ^{(2,1)}(σ₁σ₂σ₁) = tr ρ_{(2,1)}(σ₁σ₂σ₁) = a₁²·a₋₂ + a₋₁²·a₂ = 0`.
 
-    Over any field, with `q ≠ 0`, `q² ≠ 1`, and `q⁴ ≠ 1` (the
-    seminormal axial-distance denominators nonzero).  The off-diagonal
-    seminormal entry `b` is arbitrary — it does not enter the trace. -/
+    The off-diagonal seminormal amplitude `b` is arbitrary — it does not
+    enter the trace. -/
 -- Ref: [leitner2026] mass-theory/hoefsmit-seminormal-form.md; probe probe_9b_alphak_structure.py
-theorem chi21_garside_zero (q b : R)
-    (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hq4 : q ^ 4 ≠ 1) :
-    Matrix.trace (rhoGarside q b) = 0 := by
-  -- Step 1: extract the trace of the concrete `D · M · D` product.  Only the
-  -- diagonal entries `a₁², a₋₁²` and `a₋₂, a₂` survive; the off-diagonal `b`
-  -- cancels out of the trace entirely.
-  have htr : Matrix.trace (rhoGarside q b)
-      = a1 q ^ 2 * aNeg2 q + aNeg1 q ^ 2 * a2 q := by
-    simp [rhoGarside, rhoSigma1, rhoSigma2, Matrix.trace_fin_two]
+theorem chi21_garside_zero (q d2 d4 : Rˣ) (b : R) :
+    endTrace2 (rhoGarside q d2 d4 b) = 0 := by
+  have htr : endTrace2 (rhoGarside q d2 d4 b)
+      = a1 q d2 ^ 2 * aNeg2 q d4 + aNeg1 q d2 ^ 2 * a2 q d4 := by
+    simp [endTrace2, rhoGarside, rhoSigma1, rhoSigma2, Module.End.mul_apply]
     ring
   rw [htr, a1, aNeg1, a2, aNeg2]
-  -- Step 2: the seminormal denominators are nonzero (field-generic; no order).
-  have hq2' : q⁻¹ ^ 2 ≠ 1 := by rw [inv_pow]; exact fun h => hq2 (inv_eq_one.mp h)
-  have hq4' : q⁻¹ ^ 4 ≠ 1 := by rw [inv_pow]; exact fun h => hq4 (inv_eq_one.mp h)
-  have d1 : (1 : R) - q⁻¹ ^ 2 ≠ 0 := sub_ne_zero.mpr (Ne.symm hq2')
-  have d2 : (1 : R) - q ^ 2 ≠ 0 := sub_ne_zero.mpr (Ne.symm hq2)
-  have d3 : (1 : R) - q⁻¹ ^ 4 ≠ 0 := sub_ne_zero.mpr (Ne.symm hq4')
-  have d4 : (1 : R) - q ^ 4 ≠ 0 := sub_ne_zero.mpr (Ne.symm hq4)
-  -- variant denominator forms field_simp forms after clearing the `q⁻¹` powers
-  have e2 : q ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr hq2
-  have e2' : (-1 : R) + q ^ 2 ≠ 0 := by
-    rw [show (-1 : R) + q ^ 2 = q ^ 2 - 1 by ring]; exact e2
-  have e4 : q ^ 4 - 1 ≠ 0 := sub_ne_zero.mpr hq4
-  have e4' : (-1 : R) + q ^ 4 ≠ 0 := by
-    rw [show (-1 : R) + q ^ 4 = q ^ 4 - 1 by ring]; exact e4
-  -- Step 3: `a₁²·a₋₂ = −s²/((s−1)³(s+1)) = −a₋₁²·a₂` (`s = q²`) — exact cancel.
-  field_simp
   ring
 
 end QOU.BraidKnot

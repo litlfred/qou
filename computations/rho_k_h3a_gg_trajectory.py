@@ -456,6 +456,12 @@ def main() -> int:
             "primal_obj": lp_dict.get("primal_obj"),
             "dual_obj": lp_dict.get("dual_obj"),
             "duality_gap": lp_dict.get("duality_gap"),
+            # Full-precision companions of the hoisted LP floats.
+            "y_star_str": lp_dict.get("y_star_str", []),
+            "y0_star_str": lp_dict.get("y0_star_str"),
+            "primal_obj_str": lp_dict.get("primal_obj_str"),
+            "dual_obj_str": lp_dict.get("dual_obj_str"),
+            "duality_gap_str": lp_dict.get("duality_gap_str"),
         }
 
     # ── Cross-nucleon comparison ──────────────────────────────────

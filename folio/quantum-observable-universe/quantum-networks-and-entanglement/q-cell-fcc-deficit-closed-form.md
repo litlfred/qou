@@ -1,4 +1,4 @@
-**Proposition.** *Let $q \neq 0$ be real, write $[3]_q = q^2 + 1 + q^{-2}$, $[2]_{q^2} = q^2 + q^{-2}$ and $h = q - q^{-1}$, and take the regular hyperbolic tetrahedron and octahedron of edge $\ell = 2 \ln |q|$, so that $\cosh \ell = [2]_{q^2}/2$. Taking as inputs the classical vertex-figure formulas for the face angle and the dihedral angle of a regular hyperbolic polyhedron \cite{ratcliffe}, recalled below, their dihedral angles satisfy*
+*Let $q \neq 0$ be real, write $[3]_q = q^2 + 1 + q^{-2}$, $[2]_{q^2} = q^2 + q^{-2}$ and $h = q - q^{-1}$, and take the regular hyperbolic tetrahedron and octahedron of edge $\ell = 2 \ln |q|$, so that $\cosh \ell = [2]_{q^2}/2$. Taking as inputs the classical vertex-figure formulas for the face angle and the dihedral angle of a regular hyperbolic polyhedron \cite{ratcliffe}, recalled below, their dihedral angles satisfy*
 
 $$
   \cos \theta_T = \frac{[2]_{q^2}}{2\,[3]_q},

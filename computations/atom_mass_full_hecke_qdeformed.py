@@ -41,7 +41,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import fmt, set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 # Block convenience rational (exact); substrate q₀ ≈ 1.10998 gives the same
 # weights to printed precision.
@@ -51,19 +51,20 @@ Q = mp.mpf(111) / mp.mpf(100)
 DIM = {(3,): 1, (2, 1): 2, (1, 1, 1): 1}
 
 # Inherited per-atom three-channel traces (tr_sym, tr_std, tr_alt) from the
-# published rem:atom-mass-full-hecke table.  Weight-independent; recomputing the
-# high-A χ^λ canonically is a separate open item.
+# published rem:atom-mass-full-hecke table, carried as exact decimal strings so
+# the witness records their true published significant figures without
+# 50->60 dps binary padding (bean qou-rj7d).
 CHANNELS = {
-    "1H":  (1.000, 1.000, 1.000),
-    "4He": (1.022, 0.122, 1.022),
-    "7Li": (0.780, 0.006, -1.460),
-    "9Be": (0.734, -0.00002, 1.692),
-    "11B": (0.699, 0.000002, -1.984),
-    "12C": (1.216, 0.000001, 1.216),
-    "14N": (1.305, -4e-7, -1.305),
-    "16O": (1.416, 0.101, 1.416),
-    "19F": (0.638, 2e-7, -4.172),
-    "20Ne": (1.722, 0.316, 1.722),
+    "1H":  ("1.000", "1.000", "1.000"),
+    "4He": ("1.022", "0.122", "1.022"),
+    "7Li": ("0.780", "0.006", "-1.460"),
+    "9Be": ("0.734", "-0.00002", "1.692"),
+    "11B": ("0.699", "0.000002", "-1.984"),
+    "12C": ("1.216", "0.000001", "1.216"),
+    "14N": ("1.305", "-4e-7", "-1.305"),
+    "16O": ("1.416", "0.101", "1.416"),
+    "19F": ("0.638", "2e-7", "-4.172"),
+    "20Ne": ("1.722", "0.316", "1.722"),
 }
 
 
@@ -78,6 +79,7 @@ def q_deformed_weights():
 
 
 def main() -> int:
+    set_compute_dps(85)
     yhat = q_deformed_weights()
     ys, yd, ya = yhat[(3,)], yhat[(2, 1)], yhat[(1, 1, 1)]
     norm = ys + yd + ya
@@ -93,14 +95,12 @@ def main() -> int:
     results = {}
     print(f"{'atom':6s} {'tr_full(classical)':>18s} {'tr_full(q-deformed)':>20s}")
     for name, (s, st, a) in CHANNELS.items():
-        s_, st_, a_ = mp.mpf(str(s)), mp.mpf(str(st)), mp.mpf(str(a))
+        s_, st_, a_ = mp.mpf(s), mp.mpf(st), mp.mpf(a)
         cl = classical["sym"] * s_ + classical["std"] * st_ + classical["alt"] * a_
         qd = ys * s_ + yd * st_ + ya * a_
-        # fmt, not float(): the channel traces are inherited decimal data and
-        # the two tr_full columns are mpf sums. Casting either through float64
-        # on the way into the witness is the raw-float64 ratchet, and it throws
-        # away digits the 50-dps arithmetic above actually produced.
-        results[name] = {"tr_sym": fmt(s_), "tr_std": fmt(st_), "tr_alt": fmt(a_),
+        # Record inherited table datums at their exact published significant
+        # figures (bean qou-rj7d) and computed mpf sums via fmt() at 85->60 dps.
+        results[name] = {"tr_sym": s, "tr_std": st, "tr_alt": a,
                          "tr_full_classical": fmt(cl), "tr_full_qdeformed": fmt(qd)}
         print(f"{name:6s} {float(cl):>18.4f} {float(qd):>20.4f}")
 

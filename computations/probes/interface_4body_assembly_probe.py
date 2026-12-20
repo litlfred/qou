@@ -35,9 +35,11 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
-from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 REPO = Path(__file__).resolve().parents[2]
 COMP = REPO / "computations"
 sys.path.insert(0, str(COMP))
@@ -47,17 +49,21 @@ from codata_constants import (
     AME_B_HE3_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
+    M_E_MEV,
 )
 
-Q0 = mp.mpf("1.10997858275138080759166909561076887987449912187357763605672")
-M_E = mp.mpf("0.51099895069")
+Q0 = q_at(85)
+M_E = M_E_MEV
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
 E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)  # order-zero E_0, routed (owner ruling 2026-11-20, #8590)
 Z_MK = C.markov_z(Q0)
 H_MK = C.hecke_h(Q0)
 
 # canonical cached nucleon H_3 trace (phase5l, q0)
-TAU_P = mp.mpf("1.22036288908669305595736107223")
+_LINKED_CLUSTER_W = json.loads(
+    (COMP / "binding-additive-linked-cluster-scan.witness.json").read_text(encoding="utf-8")
+)
+TAU_P = mp.mpf(str(_LINKED_CLUSTER_W["parameters"]["tau_p"]))
 # canonical cached atom traces (phase5q closed-form == empirical, chi_lambda_braid)
 TRM = {
     "D":   mp.mpf("0.7280918153466761555460727563"),
@@ -149,9 +155,9 @@ def main():
         print(f"  {a:4s} {len(ch):6d} {len(kg):5d} | {mp.nstr(Bc,6):>9} {mp.nstr(ec,4):>8} |"
               f" {mp.nstr(Bk,6):>9} {mp.nstr(ek,4):>8} | {mp.nstr(ame,6):>8}")
         rows.append({"atom": a, "Z": Z, "N": N, "n_chain": len(ch), "n_complete": len(kg),
-                     "B_chain_MeV": mp.nstr(Bc, 12), "B_complete_MeV": mp.nstr(Bk, 12),
-                     "B_AME_MeV": str(ame), "err_chain_pct": mp.nstr(ec, 6),
-                     "err_complete_pct": mp.nstr(ek, 6)})
+                     "B_chain_MeV": fmt(Bc), "B_complete_MeV": fmt(Bk),
+                     "B_AME_MeV": fmt(ame), "err_chain_pct": fmt(ec),
+                     "err_complete_pct": fmt(ek)})
 
     # ---- the decisive, convention-robust observable: A-scaling 4He/D --------
     rD, r4 = rows[0], rows[3]
@@ -179,12 +185,12 @@ def main():
                         "topology for B=E0*tau_vac*(1-PROD f). Many-body topology moves the "
                         "4He/D binding ratio only marginally; the interface deficit saturates."),
         "scriptFile": "computations/probes/interface_4body_assembly_probe.py",
-        "parameters": {"q_0": str(Q0), "E0_MeV": str(E0), "tau_p": str(TAU_P),
-                       "tau_n": str(TAU_N), "free_parameters": 0},
+        "parameters": {"q_0": fmt(Q0), "E0_MeV": fmt(E0), "tau_p": fmt(TAU_P),
+                       "tau_n": fmt(TAU_N), "free_parameters": 0},
         "data": {"atoms": rows, "self_consistent": bool(ok),
-                 "scaling_4He_over_D": {"chain": mp.nstr(sc_chain, 12),
-                                        "complete": mp.nstr(sc_comp, 12),
-                                        "AME": mp.nstr(sc_ame, 12)}},
+                 "scaling_4He_over_D": {"chain": fmt(sc_chain),
+                                        "complete": fmt(sc_comp),
+                                        "AME": fmt(sc_ame)}},
     }
     import sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
     _sys.path.insert(0, str(COMP / "substrate"))
@@ -192,8 +198,7 @@ def main():
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
     witness["scriptFile"] = Path(__file__).name
     out = COMP / "interface-4body-assembly.witness.json"
-    with open(out, "w") as f:
-        json.dump(witness, f, indent=1, default=str)
+    atomic_write_json(out, witness, indent=1)
     print(f"\nwitness -> {out.relative_to(REPO)}")
     return 0
 

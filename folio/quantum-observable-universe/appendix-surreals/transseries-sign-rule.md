@@ -8,7 +8,7 @@
 3. *If $R$ is a ring without zero divisors, the leading coefficient of $xy$ is
    the product of the leading coefficients of $x$ and $y$.*
 
-## What the three statements do
+**What the three statements do**
 
 **The sign is read off one coefficient.** Positivity of a transseries is not a
 statement about a sum. It is decided by the first nonzero term in the
@@ -23,7 +23,7 @@ perturbative leading term. The corrections can be left unevaluated.
 **Signs multiply.** Statement 3 makes the sign of a product the product of the
 signs, so the rule passes through products of transseries.
 
-## What is not claimed
+**What is not claimed**
 
 These are statements about formal transseries. The sign of the *function* that
 a transseries resums to agrees with the formal sign only where the resummation

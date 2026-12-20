@@ -219,6 +219,22 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Statement: with a_D^{(n+2)} = τ a_D^{(n+1)} − a_D^{(n)} and the base condition a_0 = m_e (stated as part of the tower's definition, CAL-1, not a result), the second period is τ a_1 − m_e. Lean second_period_contains_me on ElectronBaseTower R (CommRing; fields base0 : a 0 = m_e, the recurrence) proves T.a 2 = T.tau·T.a 1 − T.m_e. The statement's own wording that the base is definitional matches the structure field; no measured value enters.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "19fe85b95162",
+          "ts": "3421d24c96c0",
+          "lean": "1dee20a21d42"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs4-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:42:10.575726Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Diff since the 2026-12-07 pass (dff81ab26e4): label rename only, 'CAL-1' -> '$\\mathrm{Cal}_e$' in .md, proof and title; proof 'Its value is not derived here' -> 'Its value is an input'. Mathematics and electron-period-base.lean unchanged. Statement's derived claim a_D^(2) = tau a_D^(1) - m_e = second_period_contains_me (electron-period-base.lean:46) on ElectronBaseTower (CommRing; base0 : a 0 = m_e stated in the .md as the Cal_e definition, not a result; recurrence field = cited prop:sl2-prolongation-recurrence). 'Every period is generated from the triple' is justified in the proof by the second-order recurrence being fixed by two initial values; Lean states the n=2 instance. Compiled sibling with lean-direct, rc=0; #print axioms: none. No measured value enters the Lean (m_e is a ring element)."
       }
     ],
     "proof-rater-strategy-clarity": [

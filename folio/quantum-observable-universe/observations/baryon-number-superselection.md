@@ -1,4 +1,4 @@
-**Conjecture.** Baryon number is conserved modulo the number of generations $N_g = 3$ on every channel into which the proton can decay, and the proton is the lowest state with $B \equiv 1 \pmod 3$.
+Baryon number is conserved modulo the number of generations $N_g = 3$ on every channel into which the proton can decay, and the proton is the lowest state with $B \equiv 1 \pmod 3$.
 
 Under the conjecture no allowed channel lies below the proton, so its open-channel width is $\Gamma_p = 0$. The Pusz–Woronowicz passivity of a ground state is proved for any ordered spectrum; that the proton's decay channels keep $B$ modulo $3$, with the proton at the bottom of its residue class, is the hypothesis.
 

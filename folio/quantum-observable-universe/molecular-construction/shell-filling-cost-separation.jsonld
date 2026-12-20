@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-shell-filling-cost-separation",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:shell-filling-cost-separation",
+  "kind": "conjecture",
+  "title": "The $\\Phi_1$ site costs separate the inner shells from the valence shell",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-shell-filling-rule",
+    "papers/quantum-observable-universe/blocks/def-electron-shell-braid-capacity",
+    "papers/quantum-observable-universe/blocks/prop-shell-schur-weyl-self-duality"
+  ],
+  "tags": [
+    "aufbau",
+    "shell-filling",
+    "electron-configuration"
+  ],
+  "leanRef": "qou:QOU.Molecular.ShellFillingExchange.CostSeparation",
+  "text": "shell-filling-cost-separation.md",
+  "provenance": "authored"
+}
