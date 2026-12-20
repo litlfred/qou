@@ -1,0 +1,34 @@
+# Colour triple from the twice-doubled aether (2026-12-20)
+
+Owner card taps 2026-12-20: 17:52Z "Ground the octonion route"; 17:53Z message "See fuery.  Also do gerbe"; 21:05Z "Also add a remark to N34".
+
+## What was already there
+- `def:octonion-algebra` exists (eightfold-way/octonion-algebra.md); the routes epic qou-8p1x saying "no octonion definition" is stale.
+- Lean `QOU/PreTranscription/T2FureyCayleyDicksonAether.lean` (Furey route) builds the octonions **from the aether**: k_q = K[x]/(x² − δx + 1) → CD2 (split form ≅ End(K²)) → CD3, alternative, composition norm. Its §4 reads Furey's ladder operators on Λ(K³) with the top state spanning Λ³W.
+
+## New result (Lean `T2OctonionColourTriple.lean`, no sorry, axioms propext/Classical.choice/Quot.sound)
+With δ = q + q⁻¹ (q·q⁻¹ = 1) and h = q − q⁻¹, left multiplication by ℓ = 2x − δ splits O = CD3 K δ γ γ':
+- `ell_mul_w`, `ell_mul_w'`: two triples W = ⟨w₁,w₂,w₃⟩ (eigenvalue +h) and W' (eigenvalue −h) outside the aether; probe (sympy) confirms each eigenspace is the aether idempotent line plus the triple.
+- `triples_isotropic`: the norm vanishes on each triple: no self-pairing.
+- `polar_w_w'`: the norm pairs W with W' diagonally (−γh², −γ'h², −γγ'h²), so W' is the dual of W when γ, γ', h are units.
+- `mul_w_w`: W·W ⊂ W' by a cross product (w₁w₂ = h w₃′, w₂w₃ = γ'h w₁′, w₃w₁ = γh w₂′, antisymmetric).
+- `vol_w`: vol(u,v,w) = polar(uv, w) is alternating on W with vol(w₁,w₂,w₃) = −γγ'h³: a volume form Λ³W ≅ K when γγ'h is a unit.
+- W' is W with q and q⁻¹ exchanged: the deck bit of N32 exchanges colour and anticolour.
+- The split needs h a unit (q² ≠ 1), i.e. the chirality of condition 5.
+
+This is the Zorn / Springer–Veldkamp decomposition O = K² ⊕ W ⊕ W*, here obtained from the aether's own root.
+
+## What it does not give
+- The gl₃-Hecke braiding on W (the triple carries the classical SL₃ = Stab(ℓ) ⊂ split G₂; not formalised).
+- The Cayley–Dickson parameters γ, γ' (chosen; units needed).
+- That W is an object of the category D (it is a submodule of an algebra built from the aether).
+
+## Gerbe (bean qou-y7vg), as an idea, not a proof
+The fibre splitting above needs the root q, which lives in the aether k_q, a degree-2 extension of K = K[δ]
+whose Galois involution is the deck map. Over K alone W and W' are not separately defined; only W ⊕ W' is.
+Descending along k_q/K with the deck map (which swaps W and W') gives the outer form of SL₃ for that
+quadratic extension: the unitary group SU(3, k_q/K) with the Hermitian form polar(u, deck v). So the corpus's
+"non-neutral Tannakian" picture has a concrete candidate: neutral over k_q, a band twisted by Gal(k_q/K) = ℤ/2.
+That gives the **unitary** structure of colour (why SU(3) and not SL(3)), not the rank 3, which comes from the
+two doublings. The 2026-08 roast's objection (Out(SU(3)) = ℤ/2, so a degree-3 extension cannot work) does not
+apply: the extension here has degree 2, matching Out(SL₃) = ℤ/2.
