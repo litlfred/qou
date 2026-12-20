@@ -1,4 +1,4 @@
-import QOU.Transcendental.InformationTheory.QCollatz
+import QOU.Transcendental.InformationTheory.QCollatz.ContactThresholdLtTwo
 import QOU.Transcendental.Observations.collatz_three_forms
 
 /-!
