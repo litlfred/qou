@@ -131,5 +131,11 @@
     }
   },
   "q0Anchor": "independent",
-  "q0AnchorReason": "exact symbolic h-adic series in sympy; no q0 is read"
+  "q0AnchorReason": "exact symbolic h-adic series in sympy; no q0 is read",
+  "scriptFile": "hadic_lepton_trace_mzv_probe.py",
+  "scriptHash": "1514b037af6c",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "commitSha": "700670f381c9bff893418863aee0f2dcbc34e318",
+  "computedAt": "2026-12-19T05:41:28.549578+00:00",
+  "durationMs": 0
 }

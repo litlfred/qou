@@ -52,8 +52,25 @@
         "reviewed_sha": "52abbd29141425038cece0504c3d1f046581c4bc",
         "evidence": "lean.ref QOU.volume_from_rigidity_conditional (sibling volume-from-rigidity.lean, compiles clean with lean-direct): [CommRing R][Module R M][Invertible (2:R)], B : M->M->R bilinear, hskew B w v = -B v w, [RankNaturality n s 1] => (forall v, B v v = 0) and n = 2. Statement items 1 (alternating, 2 invertible) and 2 (s+r=n^2, s-r=n, r=1 => n=2) match hypotheses, generality and conclusion; categorical factorisation through Lambda^2 V, epi-ness of epsilon and n=rank V are correctly labelled remark-only and the proof's 'What is proved' paragraph says so. Header chain checked: composed eq_two_of_noetherian (CupHilbert=Zhang1998, NoetherianSubexp=Stephenson-Zhang1997) -> rank_quantum_plane (a k = k+1, PolyBounded) -> rankNaturality_of_polyBounded in a 7-line scratch theorem rn_of_noeth : RankNaturality n s 1 (extra inputs: ranks >= 0, span s+1=n^2); compiles, axioms propext/Classical.choice/Quot.sound only. No single composed theorem exists in the repo.",
         "notes": "Nits: (i) .lean module docstring still states the old unconditional claim (epsilon iso forces rank(V)=2) and the legacy SymplecticSelfDualContext/volume_from_rigidity remain; not the ref but stale. (ii) .ts 2026-12-07 status still describes lean.ref as volume_from_rigidity_of_growth (superseded by 2026-12-18 note)."
+      },
+      {
+        "field_hash": {
+          "md": "7686efd9f2a6",
+          "ts": "9cbf6b694f00",
+          "lean": "3f122931f9ec",
+          "lean_statement": "0cb15192b2c0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vacuum-algebra-qu-sweep-2026-12-19",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T00:46:38.158Z",
+        "reviewed_sha": "1bdf5173d72d2764064ba19eeb11911d012ea442",
+        "evidence": "Re-read after the owner-approved rename (card 2026-12-18 19:15Z): the only change is the term 'Noetherian vacuum ring' -> 'Noetherian vacuum algebra' in the attribution clause, naming condition 3(b); the statement, narrative proof and lean.ref are unchanged, and the previous pass of 2026-12-18 still describes them."
       }
     ]
   },
-  "updated_at": "2026-12-18T19:28:51.337Z"
+  "updated_at": "2026-12-19T00:46:38.158Z"
 }

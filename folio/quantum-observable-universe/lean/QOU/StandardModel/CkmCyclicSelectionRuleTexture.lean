@@ -80,6 +80,12 @@ Results.
    `hodgeJ_mirrors_coev` (`Jᵀ E_s J = -E_sᵀ`: `J` maps the quantum vacuum ring onto its mirror),
    `holomorphic_vacuum_morphism_dichotomy` (for `0 < s ≠ 1` a holomorphic automorphism is a scalar and
    a holomorphic mirror map is `r J`), `classical_point_mixes` (the dichotomy fails at `s = 1`).
+14. `VacuumMirrorCouplingPremise` (`[Conditional]`, zero instances; `conj:ckm-hodge-dual-coupling` as
+   restated on the owner card of 2026-12-18 20:56:57Z): the up/down flip is a holomorphic map of the
+   rank-two fibre carrying the vacuum algebra `Vac(V)` onto its orientation reversal
+   (`Xᵀ E_s X = μ E_sᵀ`), at `0 < s ≠ 1`. `vacuumMirrorCoupling_gives_orientationOddFlip` and its
+   converse `orientationOddFlip_gives_vacuumMirrorCoupling`, `vacuum_mirror_coupling_gives_phase_shape`,
+   `vacuumMirrorCouplingPremise_consistent_int`; helpers `holomorphic_eq_mk`, `multJ_orientation_odd`.
 
 Ring-first: no `ℝ`, no `ℂ`, no `Field`, no proof holes, no axioms beyond Lean's core three.
 
@@ -1091,5 +1097,148 @@ to `2 E_1`: a holomorphic automorphism with both parts non-zero. -/
 theorem classical_point_mixes {R : Type*} [CommRing R] :
     pullback (⟨1, -1, 1, 1⟩ : PlaneEndo R) (vacuumE 1) = smul 2 (vacuumE 1) := by
   ext <;> simp [pullback, transpose, comp, vacuumE, smul] <;> ring
+
+/-! ## §14. The coupling premise stated in the rank-two vacuum algebra
+
+Owner card 2026-12-18 20:56:57Z ("Restate over the vacuum ring"). `conj:ckm-hodge-dual-coupling` is
+restated in the rank-two vacuum algebra `Vac(V) = R⟨τ(V)⟩/(τ(coev))` (the quantum plane with duality
+matrix `E_s`; owner naming ruling 2026-12-18 19:15Z). The premise is that the down→up coupling `X`
+is a holomorphic map of the fibre `τ(V)` that carries `Vac(V)` onto its orientation reversal:
+`Xᵀ E_s X = μ E_sᵀ` for some `μ`. For `q ≠ ±1` (here `0 < s ≠ 1`) this implies
+`OrientationOddFlipPremise` (`vacuumMirrorCoupling_gives_orientationOddFlip`, via
+`holomorphic_vacuum_morphism_dichotomy`), and conversely
+(`orientationOddFlip_gives_vacuumMirrorCoupling`). The implication still needs data that the vacuum
+algebra does not carry; they are explicit fields:
+
+* `real_structure`: the reflection `σ = (a, b; b, -a)`, `a² + b² = 1`. It is the real structure of the
+  `S₅`-multiplicity plane of `H¹(Bring)`; identifying the fibre with that plane is the stated
+  interpretation step (bridge 2 of the 2026-12-18 audit §6f).
+* the orientation, positivity and hop data, as in `OrientationOddFlipPremise`. -/
+
+/-- **`[Conditional]` `VacuumMirrorCouplingPremise` (zero instances).** The down→up coupling `X` is a
+holomorphic map of the rank-two fibre (`X J = J X`) that carries the vacuum algebra onto its
+orientation reversal (`Xᵀ E_s X = μ E_sᵀ`), at a deformed point `0 < s ≠ 1` (`q ≠ ±1`). The real
+structure, orientation, positivity and hop data are explicit fields. -/
+class VacuumMirrorCouplingPremise {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (s a b : R) (X : PlaneEndo R) (cu12 cu23 yd12 yd23 phid : R)
+    (w12 w23 z12 z23 : CkmGauss R) : Prop where
+  deformed : 0 < s ∧ s ≠ 1
+  holomorphic : PlaneEndo.comp X PlaneEndo.hodgeJ = PlaneEndo.comp PlaneEndo.hodgeJ X
+  mirror : ∃ μ : R, PlaneEndo.pullback X (PlaneEndo.vacuumE s) =
+    PlaneEndo.smul μ (PlaneEndo.transpose (PlaneEndo.vacuumE s))
+  real_structure : a * a + b * b = 1
+  oriented_nonzero : 0 < X.e21 * cu12
+  phid_pos : 0 < phid
+  yd_pos : 0 < yd12 ∧ 0 < yd23
+  up_hops : w12 = CkmGauss.mul ⟨X.e11, X.e21⟩ ⟨cu12 * phid, 0⟩ ∧
+    w23 = CkmGauss.mul ⟨X.e11, X.e21⟩ ⟨cu23 * phid, 0⟩
+  down_hops : z12 = ⟨yd12 * phid, 0⟩ ∧ z23 = ⟨yd23 * phid, 0⟩
+
+/-- A map commuting with `J` has the form `p + r J`. -/
+theorem holomorphic_eq_mk {R : Type*} [CommRing R] (X : PlaneEndo R)
+    (h : PlaneEndo.comp X PlaneEndo.hodgeJ = PlaneEndo.comp PlaneEndo.hodgeJ X) :
+    X = ⟨X.e11, -X.e21, X.e21, X.e11⟩ := by
+  simp only [PlaneEndo.comp, PlaneEndo.hodgeJ, PlaneEndo.mk.injEq] at h
+  obtain ⟨h11, h12, -, -⟩ := h
+  ext
+  · rfl
+  · linear_combination h11
+  · rfl
+  · linear_combination h12
+
+/-- `r J` is orientation-odd for every real structure `σ = (a, b; b, -a)`. -/
+theorem multJ_orientation_odd {R : Type*} [CommRing R] (a b r : R) (hab : a * a + b * b = 1) :
+    PlaneEndo.comp (PlaneEndo.reflection a b)
+      (PlaneEndo.comp (PlaneEndo.multJ r) (PlaneEndo.reflection a b)) =
+      PlaneEndo.neg (PlaneEndo.multJ r) := by
+  ext <;> simp only [PlaneEndo.comp, PlaneEndo.reflection, PlaneEndo.multJ, PlaneEndo.neg] <;>
+    first | linear_combination r * hab | linear_combination (-r) * hab | ring
+
+/-- **The vacuum-algebra premise implies the orientation-odd flip premise (`q ≠ ±1`).** A holomorphic
+`X` carrying `Vac(V)` onto its orientation reversal is `r J` (`holomorphic_vacuum_morphism_dichotomy`),
+and `r J` is orientation-odd for the real structure `σ`. -/
+theorem vacuumMirrorCoupling_gives_orientationOddFlip {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (s a b : R) (X : PlaneEndo R) (cu12 cu23 yd12 yd23 phid : R)
+    (w12 w23 z12 z23 : CkmGauss R)
+    [h : VacuumMirrorCouplingPremise s a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23] :
+    OrientationOddFlipPremise a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23 := by
+  have hX := holomorphic_eq_mk X h.holomorphic
+  obtain ⟨μ, hμ⟩ := h.mirror
+  have hp : X.e11 = 0 := by
+    refine (holomorphic_vacuum_morphism_dichotomy s X.e11 X.e21 h.deformed.1 h.deformed.2).2 μ ?_
+    rw [← hX]
+    exact hμ
+  have hJ : X = PlaneEndo.multJ X.e21 := by
+    rw [hX]
+    ext <;> simp [PlaneEndo.multJ, hp]
+  exact
+    { real_structure := h.real_structure
+      orientation_odd := by
+        rw [hJ]
+        exact multJ_orientation_odd a b X.e21 h.real_structure
+      holomorphic := h.holomorphic
+      oriented_nonzero := h.oriented_nonzero
+      phid_pos := h.phid_pos
+      yd_pos := h.yd_pos
+      up_hops := h.up_hops
+      down_hops := h.down_hops }
+
+/-- **Converse.** At a deformed point `0 < s ≠ 1`, `OrientationOddFlipPremise` gives the
+vacuum-algebra premise: `X = r J` and `(r J)ᵀ E_s (r J) = -r² E_sᵀ`. So the two premises are
+equivalent for `q ≠ ±1`. -/
+theorem orientationOddFlip_gives_vacuumMirrorCoupling {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (s a b : R) (hs : 0 < s ∧ s ≠ 1) (X : PlaneEndo R)
+    (cu12 cu23 yd12 yd23 phid : R) (w12 w23 z12 z23 : CkmGauss R)
+    [h : OrientationOddFlipPremise a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23] :
+    VacuumMirrorCouplingPremise s a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23 := by
+  have hJ : X = PlaneEndo.multJ X.e21 :=
+    (orientation_odd_flip_gives_phase_shape a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23).1
+  exact
+    { deformed := hs
+      holomorphic := h.holomorphic
+      mirror := by
+        refine ⟨-(X.e21 * X.e21), ?_⟩
+        rw [hJ]
+        ext <;> simp [PlaneEndo.pullback, PlaneEndo.transpose, PlaneEndo.comp,
+          PlaneEndo.vacuumE, PlaneEndo.smul, PlaneEndo.multJ]
+        all_goals ring
+      real_structure := h.real_structure
+      oriented_nonzero := h.oriented_nonzero
+      phid_pos := h.phid_pos
+      yd_pos := h.yd_pos
+      up_hops := h.up_hops
+      down_hops := h.down_hops }
+
+/-- **Vacuum-algebra premise ⇒ the CKM phase shape.** Under `VacuumMirrorCouplingPremise`, `X = r J`,
+`w₁₂ = i a_u`, `w₂₃ = i c_u` with `a_u > 0`, and the down hops are positive reals. -/
+theorem vacuum_mirror_coupling_gives_phase_shape {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (s a b : R) (X : PlaneEndo R) (cu12 cu23 yd12 yd23 phid : R)
+    (w12 w23 z12 z23 : CkmGauss R)
+    [VacuumMirrorCouplingPremise s a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23] :
+    X = PlaneEndo.multJ X.e21 ∧
+    w12 = ⟨0, X.e21 * cu12 * phid⟩ ∧ 0 < X.e21 * cu12 * phid ∧
+    w23 = ⟨0, X.e21 * cu23 * phid⟩ ∧
+    z12 = ⟨yd12 * phid, 0⟩ ∧ 0 < yd12 * phid ∧
+    z23 = ⟨yd23 * phid, 0⟩ ∧ 0 < yd23 * phid := by
+  haveI := vacuumMirrorCoupling_gives_orientationOddFlip s a b X cu12 cu23 yd12 yd23 phid
+    w12 w23 z12 z23
+  exact orientation_odd_flip_gives_phase_shape a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23
+
+/-- Consistency witness (not an instance): `s = 2`, `σ = (1, 0; 0, -1)`, `X = J`, `c^u = (1, 1)`,
+`y^d = (2, 3)`, `φ_d = 1`; `Jᵀ E_2 J = -E_2ᵀ`. -/
+theorem vacuumMirrorCouplingPremise_consistent_int :
+    VacuumMirrorCouplingPremise (R := ℤ) 2 1 0 (PlaneEndo.multJ 1) 1 1 2 3 1
+      ⟨0, 1⟩ ⟨0, 1⟩ ⟨2, 0⟩ ⟨3, 0⟩ :=
+  { deformed := by norm_num
+    holomorphic := by ext <;> simp [PlaneEndo.comp, PlaneEndo.multJ, PlaneEndo.hodgeJ]
+    mirror := ⟨-1, by
+      ext <;> simp [PlaneEndo.pullback, PlaneEndo.transpose, PlaneEndo.comp, PlaneEndo.vacuumE,
+        PlaneEndo.smul, PlaneEndo.multJ]⟩
+    real_structure := by norm_num
+    oriented_nonzero := by simp [PlaneEndo.multJ]
+    phid_pos := by norm_num
+    yd_pos := by norm_num
+    up_hops := by constructor <;> ext <;> simp [CkmGauss.mul, PlaneEndo.multJ]
+    down_hops := by constructor <;> ext <;> simp }
 
 end QOU.StandardModel.CkmCyclicSelectionRuleTexture

@@ -3,7 +3,8 @@
 | Unknot | $0_1$ | $\mathbf{1} \in B_1$ | $\nu$, individual quark | [knot-particle-dictionary](#rem:knot-particle-dictionary) Table 1 |
 | Hopf | $L2a1$ ($2^2_1$) | $\sigma_0^2 \in B_2$; $\sigma_0\sigma_1\sigma_0 \in B_3$ | gluon ($B_2$); primary :refterm[electron]{#electron-knot} $e^-$ ($B_3$) | [knot-particle-dictionary](#rem:knot-particle-dictionary) Tables 1, 2 |
 | Solomon | $L4a1$ ($4^2_1$) | $\sigma_0^4\sigma_1^{-1} \in B_3$ | primary muon $\mu^-$ ($T(2,4)$ closure) | [knot-particle-dictionary](#rem:knot-particle-dictionary) Table 1 |
-| Whitehead | $L5a1$ ($5^2_1$) | $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$ | primary tau $\tau^-$ ($\mathrm{Vol} = 4G$) | [knot-particle-dictionary](#rem:knot-particle-dictionary) Table 1 |
+| Whitehead | $L5a1$ ($5^2_1$) | $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$ | excluded tau candidate C0 (linking number $0$; $\mathrm{Vol} = 4G$) | [knot-particle-dictionary](#rem:knot-particle-dictionary) Table 1 |
+| Torus link $T(2,6)$ | $L6a3$ ($6^2_1$) | $\sigma_0^6 \in B_2$; $\sigma_0^6\sigma_1^{-1} \in B_3$ | $Z$ boson ($B_2$); primary tau $\tau^-$ ($B_3$, $\mathrm{lk} = 3$, $\mathrm{Vol} = 0$) | [knot-particle-dictionary](#rem:knot-particle-dictionary) Tables 1, 2 |
 | Trefoil | $3_1$ | $\sigma_0^3 \in B_2$ | two-strand backup $e^-$; partner of $\mathfrak{u},\mathfrak{d}$ | [knot-particle-dictionary](#rem:knot-particle-dictionary) Table 1 |
 | Cinquefoil | $5_1$ | $\sigma_0^5 \in B_2$ | two-strand backup $\mu^-$; partner of $\mathfrak{c},\mathfrak{s}$ | [knot-particle-dictionary](#rem:knot-particle-dictionary) Table 1 |
 | Septafoil | $7_1$ | $\sigma_0^7 \in B_2$ | two-strand backup $\tau^-$; partner of $\mathfrak{t},\mathfrak{b}$ | [knot-particle-dictionary](#rem:knot-particle-dictionary) Table 1 |

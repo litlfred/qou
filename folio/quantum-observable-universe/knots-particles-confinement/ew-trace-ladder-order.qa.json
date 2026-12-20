@@ -1,0 +1,62 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e923bbefde5f",
+          "ts": "4ffda9d60996",
+          "lean": "eb9b3276e097",
+          "lean_statement": "422ec540f926"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-ew-ladder",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T23:55:49.065Z",
+        "reviewed_sha": "3f4181ac2c0d1b45e9edc31447f40e7b1815e4bc",
+        "evidence": "Proof closing remark says q is a root of t^2 + d t + 1, but with d = q + q^{-1} (statement and Lean h_sq_of_loop/WZMassFromLoop docstring) q is a root of t^2 - d t + 1; t^2 + d t + 1 has roots -q, -q^{-1}, a sign mismatch. Secondary: statement items 1-2 are unconditional while ladder_bundle assumes (q+qi)^2-4 ≠ 0 for all items (the unconditional forms are ladder_mirror/ladder_of_loop).",
+        "notes": "fresh reviewer 2026-12-18"
+      },
+      {
+        "field_hash": {
+          "md": "e923bbefde5f",
+          "ts": "4ffda9d60996",
+          "lean": "6a885515982a",
+          "lean_statement": "c60fe655ba7c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-ew-ladder-2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T00:12:19.436Z",
+        "reviewed_sha": "3f4181ac2c0d1b45e9edc31447f40e7b1815e4bc",
+        "evidence": "Statement assumes only an 'ordered commutative ring', but ladder_bundle requires [LinearOrder R] [IsStrictOrderedRing R] (a linearly ordered ring); item 3 and the proof step 'h≠0 ⇒ h^{2j}>0' fail under a partial order (e.g. R=ℝ with positive cone ℚ≥0, q=2^{1/4}). Everything else (h=q−q⁻¹, d²≠4 ⇔ (q+qi)²−4≠0, both roots, items 1–2, bare-ladder scope) matches.",
+        "notes": "fresh reviewer 2026-12-19"
+      },
+      {
+        "field_hash": {
+          "md": "77f96229e943",
+          "ts": "4ffda9d60996",
+          "lean": "6a885515982a",
+          "lean_statement": "c60fe655ba7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-ew-ladder-3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T00:12:57.540Z",
+        "reviewed_sha": "3f4181ac2c0d1b45e9edc31447f40e7b1815e4bc",
+        "evidence": "ladder_bundle assumes CommRing+LinearOrder+IsStrictOrderedRing (= linearly ordered comm ring) and q*qi=1, and proves exactly items 1 (∀m mirror), 2 (∀m sum in (d^2-4)^j over range(m+1)) and 3 (d^2-4≠0 → 2P_2<2P_3<2P_4 at q-qi and qi-q); the proof narrative mirrors h_sq_of_loop, twoP_neg and twoP_strictMono_step step for step, with no sign or scope mismatch, and the physical-mass factors are explicitly placed outside the statement.",
+        "notes": "fresh reviewer 2026-12-19"
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T00:12:57.540Z"
+}

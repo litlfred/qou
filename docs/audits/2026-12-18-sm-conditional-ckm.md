@@ -419,8 +419,9 @@ and a no-go for the other.**
    - Flipping the orientation bit (`rJ ↦ −rJ`) negates the plaquette:
      `plaquette_odd_under_orientation_flip`, new.
    - `c` negates `Y` in the reflection-odd copy (`minus_copy_c_flips`, corpus).
-   - So `sign(J_CKM)·sign(Y)` is invariant under the orientation bit. Under the premise, the CKM
-     phase sign relative to the hypercharge sign is a derived relative sign, not a second choice.
+   - So `κ = sign(J_CKM)·sign(Y)` is invariant under the orientation bit: `C`-invariant; value
+     open. Its value depends on the coupling magnitudes, so it is not a derived relative sign
+     (correction 2026-12-18 from siblings S4/S7, PR #15493; ledger fix PR #15627).
    - S7's further statement that "χ does not act" (no `q` on `H¹(Bring)`) uses their `χ`, which my
      files do not formalise. I did not check it.
    - The block's narrative states the relative-sign consequence in words and does not cite #15589
@@ -526,7 +527,8 @@ observability axiom. The open bridges are (1) and (2) above.
 **Note on the relative sign.** Sibling S7's PR #15589 (at bfacc61) confirms the `C`-invariant tie of
 §6e point 3. Their `χ` is the bar involution, which sends `q ↦ q⁻¹` and `K ↦ K⁻¹` together and so
 preserves every weight space (Lusztig, *Introduction to Quantum Groups*, §1.2.12). The `T₃` order is
-therefore `χ`-even, hypercharge stays on `C`, and `sign(J_CKM)·sign(Y)` is `C`-invariant. I have not
+therefore `χ`-even, hypercharge stays on `C`, and `κ = sign(J_CKM)·sign(Y)` is `C`-invariant; value
+open (it depends on the coupling magnitudes; correction from S4/S7, PR #15493, ledger fix #15627). I have not
 checked whether the vacuum-ring mirror of §6f (transposing `τ(coev)`) coincides with that bar
 involution.
 
@@ -563,6 +565,37 @@ read the theorem statements on their branch but not rebuilt their file.
    `w₁₂ = i a_u` and the positivity of `a_d, c_d`. One caveat sentence and the citation were
    added to `conj:common-scale-skew-cayley-ckm-texture`; the statement is unchanged.
 
+## 6h. Eighth round (after the 20:56:57Z tap "Restate over the vacuum ring")
+
+Card `cmsg_01CLiYvjTLE97k3bqmy2GDQMPNPUr9rhiJxgipmn4ugEPF`. Branch
+`claude/sm-cond-ckm-vacuum-ring-2026-12-18` (from origin/main after #15461 merged). Prose calls
+`R⟨τ(V)⟩/(τ(coev))` the vacuum algebra `Vac(V)` (owner naming ruling 2026-12-18 19:15Z, relayed;
+`QOU/Core/VacuumAlgebra.lean` is not on main yet, so nothing imports it).
+
+1. **Restatement.** `conj:ckm-hodge-dual-coupling` now states: for `q ≠ ±1` (`0 < s ≠ 1`), the
+   down→up coupling `X` is a holomorphic map of `τ(V)` (`XJ = JX`) carrying `Vac(V)` onto its
+   orientation reversal (`Xᵀ E_s X = μ E_sᵀ`). Lean: zero-instance class
+   `VacuumMirrorCouplingPremise` (§14 of `CkmCyclicSelectionRuleTexture.lean`); `lean.ref` points
+   at it. Old wording retired to fsh-guts
+   `retired-blocks/appendix-standard-model/ckm-hodge-dual-coupling-orientation-odd-2026-12-18`
+   (commit 2c0010fa45).
+2. **Implication proved.** `vacuumMirrorCoupling_gives_orientationOddFlip`: the premise implies
+   `OrientationOddFlipPremise`. Holomorphy gives `X = p + rJ` (`holomorphic_eq_mk`); the mirror
+   condition and R13 (`holomorphic_vacuum_morphism_dichotomy`) give `p = 0`; and `rJ` is
+   orientation-odd for every reflection `σ = (a, b; b, −a)` with `a² + b² = 1`
+   (`multJ_orientation_odd`). The converse `orientationOddFlip_gives_vacuumMirrorCoupling` holds
+   with `μ = −r²`. So the two premises are equivalent at every deformed point.
+   `vacuum_mirror_coupling_gives_phase_shape` gives the phase and positivity;
+   `vacuumMirrorCouplingPremise_consistent_int` is a witness at `s = 2`, `X = J`.
+3. **Data the implication still needs (explicit fields).** The real structure `σ` (`a² + b² = 1`)
+   does not live in `Vac(V)`. It is the interpretation step "τ(V) is the `S₅`-multiplicity plane of
+   `H¹(Bring)`, `J` the Hodge star, `c` acting as `σ`", stated in the block (bridge 2, bean
+   qou-89sw). The orientation, positivity and hop fields are as before. Bridge 1 (a map from Bring
+   isometries to maps of `τ(V)`) is bean qou-cfkj.
+4. **Correction (κ).** `κ = sign(J_CKM)·sign(Y)` is `C`-invariant; value open. Its value depends on
+   the coupling magnitudes, so it is not a derived relative sign (siblings S4/S7, PR #15493; ledger
+   fix PR #15627). Fixed in the block sentence, §6e point 3 and the §6f note.
+
 ## 7. Decisions only Carl can make
 
 1. (Answered, §6g, sibling S5: the `S₄` singlet is the sum of the four `C₅` lines, so `S₄`
@@ -579,8 +612,8 @@ read the theorem statements on their branch but not rebuilt their file.
 6. (Decided 19:52Z, "Orientation-odd flip premise", §6e.)
 7. (20:19Z "Seek covariance in vacuum ring", §6f: covariance reduced to the vacuum-ring mirror
    character; no premise named.)
-8. Open for a later card: restate `conj:ckm-hodge-dual-coupling` over the vacuum ring (§6f, last
-   paragraph), and whether to identify the rank-two fibre with the `H¹` multiplicity plane.
+8. (Decided 20:56:57Z, "Restate over the vacuum ring", §6h.) The identification of the rank-two
+   fibre with the `H¹` multiplicity plane is a stated interpretation step (bean qou-89sw).
 
 ## Sources
 
