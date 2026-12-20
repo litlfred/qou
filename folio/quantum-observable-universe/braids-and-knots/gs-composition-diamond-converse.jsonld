@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-gs-composition-diamond-converse",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:gs-composition-diamond-converse",
+  "kind": "remark",
+  "title": "Without a Gröbner--Shirshov basis the normal-form words are not a basis",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gs-normal-form-basis",
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-gs-normal-form-basis",
+  "cites": [
+    "references/bokutchenli2011"
+  ],
+  "tags": [
+    "groebner-shirshov",
+    "normal-form",
+    "hecke-algebra"
+  ],
+  "leanRef": "ugb:UGB.GrobnerShirshov.not_normalFormBasis_of_not_gs",
+  "text": "gs-composition-diamond-converse.md",
+  "provenance": "authored"
+}

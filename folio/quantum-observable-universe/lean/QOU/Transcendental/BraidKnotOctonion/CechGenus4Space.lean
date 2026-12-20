@@ -1,5 +1,6 @@
 import QOU.Core.Cech.TriSurface
 import QOU.Transcendental.BraidKnotOctonion.CechNerveValues
+import QOU.Transcendental.BraidKnotOctonion.CechNerveValues.NvalPull
 import Mathlib.Analysis.Convex.PathConnected
 
 /-!
