@@ -2,13 +2,13 @@
 # qou-cuur
 $schema: bean/1.0.0
 title: 'Task-0 audit: no inverted-CODATA value is wired to production; 3 labelling defects + AGENTS.md lambda_A wording'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T13:40:48Z
-updated_at: 2026-12-15T14:03:35Z
+updated_at: 2026-12-20T11:23:10Z
 parent: qou-2002
 ---
 
@@ -94,3 +94,9 @@ https://github.com/litlfred/qou/pull/14611 merged: item (b) done. Items (a) and 
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
+
+## 2026-12-20 — (b) done in PR #16096 (accuracy lane, https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+- (b) DONE, widened: the CLASS-A audit-only banner now sits on all six readers of delta-lambda-empirical-tabulation.witness.json (two_factor_phase2, jsj_phase3, alexander_phase4, z4N_phase4, option-E phase-2 probe, bar-invariance probe). The option-E header's "no fit" claim was corrected. Issue #16095.
+- FINDING for the owner: on re-run against current upstream, delta-lambda-z4N-phase4 FAILS all four of its assertions; the Z^-4-per-N closure of docs/audits/2026-05-19-delta-lambda-phase4-z4N-closure.md no longer holds. No paper block cites it.
+- (a) NARROWED: "λ_A is a CODATA-implied fit" is the owner's own ruling of 2026-06-24 (docs/coordination/2026-06-24-lambda-a-fit-excised-per-knot-density.md). The wording stays unless the owner revisits it.
+- (c) OPEN: auditOnly is still a doc-path string; no tool refuses a production consumer of an auditOnly witness.
