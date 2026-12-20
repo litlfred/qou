@@ -1,0 +1,58 @@
+== plain: 197 constraints, polygon 7 vertices, 2*area = 465589/36590400 (0.0127243), nonempty = True
+   vertex C = 0 (0.000000), D = -1/40 (-0.025000)
+   vertex C = 0 (0.000000), D = 0 (0.000000)
+   vertex C = -11/60 (-0.183333), D = 1/120 (0.008333)
+   vertex C = -9/40 (-0.225000), D = -1/80 (-0.012500)
+   vertex C = -7/33 (-0.212121), D = -5/264 (-0.018939)
+   vertex C = -20/99 (-0.202020), D = -2/99 (-0.020202)
+   vertex C = -26/315 (-0.082540), D = -19/630 (-0.030159)
+   ribbon line C = 2D meets region: True  D-interval ('-1/35', '0')
+   MHO 208Pb point inside: True
+   mu = 2D/C over vertices: ['-1/11', '19/26']
+   closures per group: [2, 6, 12, 8, 22, 32, 44]
+   active: ('N3f7/2', 'N3f5/2', '-7/2', '0', '0')
+   active: ('N4g9/2', 'N4g7/2', '-9/2', '0', '0')
+   active: ('N5h11/2', 'N5h9/2', '-11/2', '0', '0')
+   active: ('N5h9/2', 'N6g9/2', '5', '-10', '1')
+   active: ('N5f5/2', 'N6g9/2', '4', '8', '1')
+   active: ('N5f5/2', 'N7j15/2', '11/2', '44', '2')
+   active: ('N5p1/2', 'N6i11/2', '-5/2', '40', '1')
+   active: ('N5p1/2', 'N7j15/2', '9/2', '54', '2')
+   active: ('N6i13/2', 'N6i11/2', '-13/2', '0', '0')
+   active: ('N6i13/2', 'N6g9/2', '-1', '-22', '0')
+== centroid: 203 constraints, polygon 7 vertices, 2*area = 1965850597/116430279966 (0.0168844), nonempty = True
+   vertex C = 0 (0.000000), D = -1/33 (-0.030303)
+   vertex C = 0 (0.000000), D = 0 (0.000000)
+   vertex C = -22/127 (-0.173228), D = 1/127 (0.007874)
+   vertex C = -18/73 (-0.246575), D = -1/73 (-0.013699)
+   vertex C = -54/221 (-0.244344), D = -5/221 (-0.022624)
+   vertex C = -5/21 (-0.238095), D = -1/42 (-0.023810)
+   vertex C = -9/82 (-0.109756), D = -19/492 (-0.038618)
+   ribbon line C = 2D meets region: True  D-interval ('-1/28', '0')
+   MHO 208Pb point inside: True
+   mu = 2D/C over vertices: ['-1/11', '19/27']
+   closures per group: [2, 6, 12, 8, 22, 32, 44]
+   active: ('N3f7/2', 'N3f5/2', '-7/2', '0', '0')
+   active: ('N4g9/2', 'N4g7/2', '-9/2', '0', '0')
+   active: ('N5h11/2', 'N5h9/2', '-11/2', '0', '0')
+   active: ('N5h9/2', 'N6g9/2', '5', '-17', '1')
+   active: ('N5f5/2', 'N6g9/2', '4', '1', '1')
+   active: ('N5f5/2', 'N7j15/2', '11/2', '29', '2')
+   active: ('N5p1/2', 'N6i11/2', '-5/2', '33', '1')
+   active: ('N5p1/2', 'N7j15/2', '9/2', '39', '2')
+   active: ('N6i13/2', 'N6i11/2', '-13/2', '0', '0')
+   active: ('N6i13/2', 'N6g9/2', '-1', '-22', '0')
+ribbon gap scan: 1123 breakpoints; satisfying: [] best: {'hits': 5, 't': '1/59', 'top7': [2, 8, 20, 40, 70, 82, 126]}
+ray centroid_C_eq_4D_mu_half runs: [['0.025752', '0.026201']] best: {'hits': 7, 't': '1/39', 'top7': [2, 8, 20, 28, 50, 82, 126]} cmp: False [2, 8, 20, 28, 50, 82, 164]
+ray centroid_C_eq_2D runs: [] best: {'hits': 5, 't': '1/51', 'top7': [2, 8, 20, 40, 70, 82, 126]} cmp: None None
+ray centroid_MHO_ray_35_over_6 runs: [['0.021589', '0.024785']] best: {'hits': 7, 't': '3/139', 'top7': [2, 8, 20, 28, 50, 82, 126]} cmp: True [2, 8, 20, 28, 50, 82, 126]
+post-hoc q0-1 0.109978582751 False [2, 8, 20, 28, 50, 82, 164]
+post-hoc 1-1/q0 0.0990817160443 False [2, 8, 20, 40, 50, 82, 126]
+post-hoc ln q0 0.10434072032 True [2, 8, 20, 28, 50, 82, 126]
+post-hoc (q0-1/q0)/2 0.104530149398 True [2, 8, 20, 28, 50, 82, 126]
+post-hoc q0^(1/2)-q0^(-1/2) 0.104388058259 True [2, 8, 20, 28, 50, 82, 126]
+cap 140 {'plain_C_eq_2D': (0, 5), 'centroid_C_eq_2D': (0, 6), 'centroid_C_eq_4D': (1, 7), 'corpus_point_q0_minus_1_mu_half_passes': True}
+cap 168 {'plain_C_eq_2D': (0, 5), 'centroid_C_eq_2D': (0, 5), 'centroid_C_eq_4D': (1, 7), 'corpus_point_q0_minus_1_mu_half_passes': False}
+cap 184 {'plain_C_eq_2D': (0, 5), 'centroid_C_eq_2D': (0, 5), 'centroid_C_eq_4D': (1, 7), 'corpus_point_q0_minus_1_mu_half_passes': False}
+predictions: {'P1': True, 'P2': True, 'P3': False, 'P4': ['-1/11', '19/27'], 'P5': {'plain': '0', 'centroid': '0'}}
+✓ Witness: magic-polygon.witness.json  (1 assertions, all passed)
