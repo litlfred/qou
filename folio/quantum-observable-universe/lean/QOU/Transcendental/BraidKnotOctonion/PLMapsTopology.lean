@@ -2,46 +2,26 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import QOU.Transcendental.BraidKnotOctonion.PLMapsTopology.ContinuousOnConeFun
 import BraidKnotOctonion.PLStar
 import Mathlib.Topology.LocallyFinite
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-set_option autoImplicit false
-
 /-!
-# Topological and finite-dimensional Archimedean properties of PL maps and complexes (`qou-dk7p`)
 
-Transcendental/topological companion of the ordered-field PL core (`PLMaps`, `PLTriangulation`,
-`PLRegularNbhd`, `PLConeMap`, `PLStar`), isolating all `TopologicalSpace`, `NormedSpace ℝ`,
-`IsClosed`, `IsCompact`, `nhds`, `Continuous`, and `Homeomorph` constructions behind
-`QOU/Transcendental/BraidKnotOctonion/`.
+This file is split into a chain under `PLMapsTopology/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; it is the chain end.
+Names and namespaces are unchanged.
+
+Archimedean step: T3 interior_biUnion_eq_empty
 -/
 
+set_option autoImplicit false
 namespace QOU.MathlibExt.PL
-
 open Set Geometry Finset Topology
-
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
-
-/-- Every affine map on a finite-dimensional real normed space is continuous. -/
-lemma continuous_affineMap [FiniteDimensional ℝ E] (A : E →ᵃ[ℝ] F) : Continuous A := by
-  have heq : (A : E → F) = fun x => A.linear x + A 0 := funext (affine_apply_eq ℝ A)
-  rw [heq]
-  exact A.linear.continuous_of_finiteDimensional.add continuous_const
-
-lemma IsPolyhedron.isClosed [FiniteDimensional ℝ E] {K : Set E} (hK : IsPolyhedron ℝ K) :
-    IsClosed K := by
-  obtain ⟨ι, _, φ, r, rfl⟩ := hK
-  simp only [setOf_forall]
-  exact isClosed_iInter fun i =>
-    isClosed_le (φ i).continuous_of_finiteDimensional continuous_const
-
-protected lemma IsPL.continuous [FiniteDimensional ℝ E] {f : E → F} (hf : IsPL ℝ f) :
-    Continuous f := by
-  obtain ⟨ι, _, K, A, hK, hKu, hfA⟩ := hf
-  exact LocallyFinite.continuous (locallyFinite_of_finite K) hKu (fun i => (hK i).isClosed)
-    (fun i => (continuous_affineMap (A i)).continuousOn.congr (hfA i))
 
 omit [NormedSpace ℝ E] in
 /-- A finite union of closed sets with empty interior has empty interior. -/
@@ -143,18 +123,6 @@ theorem IsPL.of_leftInverse [FiniteDimensional ℝ E] {f g : E → E} (hf : IsPL
     conv_lhs => rw [← this]
     exact hgf _
 
-/-- **A triangulated set in a real normed space is compact.** -/
-theorem Triangulates.isCompact {K : SimplicialComplex ℝ E} {P : Set E} (h : Triangulates K P) :
-    IsCompact P := by
-  obtain ⟨hfin, rfl⟩ := h
-  have : K.space = ⋃ s ∈ K.faces, convexHull ℝ (s : Set E) := by
-    ext x; simp [SimplicialComplex.mem_space_iff]
-  rw [this]
-  exact hfin.isCompact_biUnion fun s _ => s.finite_toSet.isCompact_convexHull
-
-theorem IsCompactPolyhedron.isCompact {P : Set E} (h : IsCompactPolyhedron ℝ P) : IsCompact P :=
-  let ⟨_, hK⟩ := h; hK.isCompact
-
 /-- **The simplicial neighbourhood is a topological neighbourhood.** -/
 theorem simplicialNbhd_mem_nhdsWithin {K L : SimplicialComplex ℝ E} (hK : K.faces.Finite)
     {x : E} (hx : x ∈ L.space) : simplicialNbhd K L ∈ 𝓝[K.space] x := by
@@ -182,44 +150,6 @@ theorem IsRegularNbhd.mem_nhdsWithin {N P M : Set E} (h : IsRegularNbhd ℝ N P 
   obtain ⟨K, K', K'', L'', hK, -, hd', hK', hd'', hK'', -, hP, rfl⟩ := h
   rw [← hK.2, ← hK'.1, ← hK''.1]
   exact simplicialNbhd_mem_nhdsWithin ((hd''.faces_finite (hd'.faces_finite hK.1))) (hP ▸ hx)
-
-/-- A map linear on every face of a finite complex in finite dimension is continuous on its space. -/
-theorem IsLinearOn.continuousOn [FiniteDimensional ℝ E]
-    {K : SimplicialComplex ℝ E} {f : E → F} (hf : IsLinearOn K f)
-    (hK : K.faces.Finite) : ContinuousOn f K.space := by
-  have : Finite K.faces := hK.to_subtype
-  have hsp : K.space = ⋃ s : K.faces, convexHull ℝ ((s : Finset E) : Set E) := by
-    ext x
-    simp [SimplicialComplex.space]
-  rw [hsp]
-  refine (locallyFinite_of_finite _).continuousOn_iUnion
-    (fun s => s.1.finite_toSet.isCompact_convexHull.isClosed) fun s => ?_
-  obtain ⟨A, hA⟩ := hf s.1 s.2
-  exact (continuous_affineMap A).continuousOn.congr hA
-
-/-- **The cone of a PL map is continuous on the cone.** -/
-theorem continuousOn_coneFun [DecidableEq E] [FiniteDimensional ℝ E]
-    {K : SimplicialComplex ℝ E} {p q : E} (hp : p ∉ K.space)
-    (hray : RaysMeetOnce ℝ p K.space) {f : E → E} (hf : IsLinearOn K f) (hK : K.faces.Finite) :
-    ContinuousOn (coneFun ℝ p q K.space f) (pointCone ℝ p K.space) := by
-  rw [pointCone_eq ℝ, ← coneComplex_space (hp := hp) (hray := hray)]
-  exact (isLinearOn_coneComplex (q := q) hp hray hf).continuousOn
-    (coneComplex_faces_finite (hp := hp) (hray := hray) hK)
-
-/-- **The cone of a simplicial-linear bijection is a homeomorphism of the cones.** -/
-noncomputable def coneHomeomorph [DecidableEq E] [FiniteDimensional ℝ E]
-    {K K' : SimplicialComplex ℝ E} {p q : E} (hp : p ∉ K.space) (hray : RaysMeetOnce ℝ p K.space)
-    (hq : q ∉ K'.space) (hray' : RaysMeetOnce ℝ q K'.space) (hK : K.faces.Finite)
-    (hK' : K'.faces.Finite) {f g : E → E} (hfl : IsLinearOn K f) (hgl : IsLinearOn K' g)
-    (hf : MapsTo f K.space K'.space) (hg : MapsTo g K'.space K.space)
-    (hinv : InvOn g f K.space K'.space) :
-    pointCone ℝ p K.space ≃ₜ pointCone ℝ q K'.space where
-  toFun := (coneFun_mapsTo hray hp hf).restrict _ _ _
-  invFun := (coneFun_mapsTo hray' hq hg).restrict _ _ _
-  left_inv x := Subtype.ext ((coneFun_invOn hray hp hray' hq hf hg hinv).1 x.2)
-  right_inv y := Subtype.ext ((coneFun_invOn hray hp hray' hq hf hg hinv).2 y.2)
-  continuous_toFun := (continuousOn_coneFun hp hray hfl hK).mapsToRestrict _
-  continuous_invFun := (continuousOn_coneFun hq hray' hgl hK').mapsToRestrict _
 
 lemma coneHomeomorph_apply [DecidableEq E] [FiniteDimensional ℝ E]
     {K K' : SimplicialComplex ℝ E} {p q : E} (hp : p ∉ K.space) (hray : RaysMeetOnce ℝ p K.space)

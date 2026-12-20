@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cordova-hong-koren2024-non-invertible-pq",
+  "type": "article",
+  "title": "Non-invertible Peccei-Quinn symmetry and the massless quark solution to the strong CP problem",
+  "author": [
+    {
+      "family": "Cordova",
+      "given": "Clay"
+    },
+    {
+      "family": "Hong",
+      "given": "Sungwoo"
+    },
+    {
+      "family": "Koren",
+      "given": "Seth"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "number": "arXiv:2402.12453",
+  "URL": "https://arxiv.org/abs/2402.12453",
+  "note": "ACCESS: arXiv open page; arXiv licence non-exclusive distribution 1.0 (not an open licence), read from the arXiv abstract page 2026-12-18. Full text not read; not placed in library/ or redistributed (light ingest, owner 2026-12-04). Verified 2026-12-18 from https://arxiv.org/abs/2402.12453 (curl) and the arXiv API: title, authors, year, arXiv number; no journal reference or DOI shown there. UNVERIFIED: journal venue, volume, pages and DOI. Depth: abstract only (v1). Verdict: in theories of gauged quark flavour, fractional instantons give non-invertible Peccei-Quinn symmetries that exist only because N_g = N_c = 3; leads to a massless down-type quark solution in an SU(9) colour-flavour unification. Bears on the colour-framing block and the 3 x 3 colour/generation coincidence. Not used by QOU; nothing wired."
+}
