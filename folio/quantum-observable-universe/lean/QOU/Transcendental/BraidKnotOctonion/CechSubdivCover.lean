@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidKnotOctonion.CechEdgeSubdiv
+import QOU.Transcendental.BraidKnotOctonion.CechEdgeSubdiv.HomeoSymmApply
 import QOU.Transcendental.BraidKnotOctonion.CechSameNerve
 
 /-!
