@@ -385,7 +385,7 @@
   "QOU/Transcendental/MathlibExt/EllipticAnnulusWinding.lean": 3,
   "QOU/Transcendental/MathlibExt/EllipticDivisorDegree.lean": 8,
   "QOU/Transcendental/MathlibExt/ExponentOfConvergence.lean": 0,
-  "QOU/Transcendental/MathlibExt/ExponentialGrowthRate.lean": 5,
+  "QOU/Transcendental/MathlibExt/ExponentialGrowthRate.lean": 0,
   "QOU/Transcendental/MathlibExt/FibrationExactness.lean": 10,
   "QOU/Transcendental/MathlibExt/FiveTwoAbelFiveTerm.lean": 5,
   "QOU/Transcendental/MathlibExt/FiveTwoRogersReflection.lean": 3,
