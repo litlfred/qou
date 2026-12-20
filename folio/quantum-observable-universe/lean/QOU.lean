@@ -3615,6 +3615,10 @@ import QOU.Transcendental.MassTheory.Fig8SmallStatements
 import QOU.Transcendental.MassTheory.Fig8TowerCuts
 import QOU.Transcendental.MassTheory.Fig8WeightTwoPrimitive
 import QOU.Transcendental.MassTheory.FigureEightVolumeCDT
+import QOU.Transcendental.MassTheory.FigureEightVolumeCDT.SummableInvAffineSq
+import QOU.Transcendental.MassTheory.FigureEightVolumeCDT.SummableSixTail
+import QOU.Transcendental.MassTheory.FigureEightVolumeCDT.SummableLTerms
+import QOU.Transcendental.MassTheory.FigureEightVolumeCDT.SinResidue
 import QOU.Transcendental.MassTheory.FiveTwoOffset.ESum
 import QOU.Transcendental.MassTheory.FiveTwoOffset.Tower
 import QOU.Transcendental.MassTheory.FiveTwoOffset.Zero

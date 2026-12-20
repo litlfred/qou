@@ -1,7 +1,4 @@
-import Mathlib.Analysis.SumOverResidueClass
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements
+import QOU.Transcendental.MassTheory.FigureEightVolumeCDT.SinResidue
 
 /-!
 # The figure-eight volume and `L(2, χ₋₃)`: what Calegari–Dimitrov–Tang give
@@ -31,6 +28,13 @@ Status of `Vol(S³ ∖ 4₁)`:
 Nothing here uses surreal numbers: a real number is transcendental (or
 irrational) in `No` exactly when it is in `ℝ`, so the surreal carrier adds
 no Diophantine information.
+
+This file is split into a chain under `FigureEightVolumeCDT/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; it is the chain end.
+Names and namespaces are unchanged.
+
+Archimedean step: T3 dirichletL_eq_sixTails
 -/
 
 namespace QOU.Transcendental.Volumes
@@ -41,35 +45,8 @@ open Real
 noncomputable def dirichletLChiMinus3Two : ℝ :=
   ∑' n : ℕ, (1 / ((3 * (n : ℝ) + 1) ^ 2) - 1 / ((3 * (n : ℝ) + 2) ^ 2))
 
-/-! ## Summability of `1/(a m + b)²` -/
-
-/-- `1/(a m + b)²` is summable for naturals `a, b ≥ 1`. -/
-lemma summable_inv_affine_sq (a b : ℕ) (ha : 1 ≤ a) (hb : 1 ≤ b) :
-    Summable (fun m : ℕ => 1 / (((a : ℝ) * m + b) ^ 2)) := by
-  refine Summable.of_nonneg_of_le (fun m => by positivity) (fun m => ?_)
-    summable_inv_succ_sq
-  have ha' : (1 : ℝ) ≤ a := by exact_mod_cast ha
-  have hb' : (1 : ℝ) ≤ b := by exact_mod_cast hb
-  have hm : (0 : ℝ) ≤ m := Nat.cast_nonneg m
-  have hle : (m : ℝ) + 1 ≤ a * m + b := by nlinarith
-  have hpos : (0 : ℝ) < (m : ℝ) + 1 := by positivity
-  apply one_div_le_one_div_of_le (by positivity)
-  exact pow_le_pow_left₀ hpos.le hle 2
-
 /-- `T b = ∑_{m ≥ 0} 1/(6m + b)²`. -/
 noncomputable def sixTail (b : ℕ) : ℝ := ∑' m : ℕ, 1 / ((6 * (m : ℝ) + b) ^ 2)
-
-lemma summable_sixTail (b : ℕ) (hb : 1 ≤ b) :
-    Summable (fun m : ℕ => 1 / ((6 * (m : ℝ) + b) ^ 2)) := by
-  simpa using summable_inv_affine_sq 6 b (by norm_num) hb
-
-/-! ## `L = T₁ − T₂ + T₄ − T₅` and `T₂ − T₄ = L/4` -/
-
-lemma summable_L_terms :
-    Summable (fun n : ℕ => 1 / ((3 * (n : ℝ) + 1) ^ 2) - 1 / ((3 * (n : ℝ) + 2) ^ 2)) := by
-  have h1 := summable_inv_affine_sq 3 1 (by norm_num) le_rfl
-  have h2 := summable_inv_affine_sq 3 2 (by norm_num) (by norm_num)
-  simpa using h1.sub h2
 
 theorem dirichletL_eq_sixTails :
     dirichletLChiMinus3Two = sixTail 1 - sixTail 2 + (sixTail 4 - sixTail 5) := by
@@ -96,29 +73,6 @@ theorem sixTail_two_sub_four :
   push_cast
   field_simp
   ring
-
-/-! ## `Cl₂(π/3) = (√3/2)(T₁ + T₂ − T₄ − T₅)` -/
-
-/-- The six values `sin((r+1)π/3)` for `r = 0, …, 5`. -/
-lemma sin_residue (r : ℕ) (hr : r < 6) (m : ℕ) :
-    Real.sin ((((6 * m + r : ℕ) : ℝ) + 1) * π / 3) =
-      (![√3 / 2, √3 / 2, 0, -(√3 / 2), -(√3 / 2), 0] : Fin 6 → ℝ) ⟨r, hr⟩ := by
-  have hshift : (((6 * m + r : ℕ) : ℝ) + 1) * π / 3 =
-      ((r : ℝ) + 1) * π / 3 + (m : ℤ) * (2 * π) := by push_cast; ring
-  rw [hshift, Real.sin_add_int_mul_two_pi]
-  have s3 : Real.sin (π / 3) = √3 / 2 := Real.sin_pi_div_three
-  interval_cases r
-  · simp [s3]
-  · have : ((1 : ℕ) + 1 : ℝ) * π / 3 = π - π / 3 := by push_cast; ring
-    rw [this, Real.sin_pi_sub, s3]; rfl
-  · have : ((2 : ℕ) + 1 : ℝ) * π / 3 = π := by push_cast; ring
-    rw [this, Real.sin_pi]; rfl
-  · have : ((3 : ℕ) + 1 : ℝ) * π / 3 = π / 3 + π := by push_cast; ring
-    rw [this, Real.sin_add_pi, s3]; rfl
-  · have h5 : ((4 : ℕ) + 1 : ℝ) * π / 3 = -(π / 3) + 2 * π := by push_cast; ring
-    rw [h5, Real.sin_add_two_pi, Real.sin_neg, s3]; rfl
-  · have : ((5 : ℕ) + 1 : ℝ) * π / 3 = 2 * π := by push_cast; ring
-    rw [this, Real.sin_two_pi]; rfl
 
 /-- The `Cl₂(π/3)` terms, indexed as in `clausenPiThird`. -/
 noncomputable def clTerm (k : ℕ) : ℝ := Real.sin (((k : ℝ) + 1) * π / 3) / (((k : ℝ) + 1) ^ 2)
