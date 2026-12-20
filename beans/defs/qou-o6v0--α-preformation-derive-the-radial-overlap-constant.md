@@ -1,0 +1,15 @@
+---
+# qou-o6v0
+title: 'α preformation: derive the radial-overlap constant κ (quasi-spin ratios only so far)'
+status: todo
+type: task
+priority: normal
+tags:
+    - alpha-decay
+    - compute-accuracy
+created_at: 2026-12-20T11:05:53Z
+updated_at: 2026-12-20T11:05:53Z
+parent: qou-myts
+---
+
+Split from qou-q0gw (2026-12-20). Quasi-spin W = N(Ω−N+1) fixes S(212Po)/S(210Po)=5 and S(214Po)/S(210Po)=8 (−0.21, −0.22 dex vs empirical 8.09, 13.14); the absolute radial-overlap constant κ is not derived. Witness computations/probes/coulomb_alpha_one_radius/coulomb-alpha-one-radius.witness.json (P1); Lean QOU/Nuclear/AlphaSeniorityPreformation.lean. Derive, no fit.
