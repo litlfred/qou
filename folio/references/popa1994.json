@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "popa1994",
+  "type": "article-journal",
+  "title": "Classification of amenable subfactors of type II",
+  "author": [
+    {
+      "family": "Popa",
+      "given": "Sorin"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "container-title": "Acta Mathematica",
+  "volume": "172",
+  "page": "163-255",
+  "note": "Metadata copied from reference [19] of Banica, arXiv:math/9804015v2 (held at library/arxiv-math-9804015v2). Not held in library/. HUMAN-REVIEW: unreviewed."
+}
