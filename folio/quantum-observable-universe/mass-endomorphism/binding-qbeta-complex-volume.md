@@ -146,7 +146,7 @@ readout is the pure phase $e^{i\,\mathrm{CS}(u(q_0))}$; and *if* $S$ flips
 sign between the anchors, that forces an aether point $q^{*}$
 where $\mathrm{Im}\,\mathfrak{V}(u(q^{*})) = 0$ — the deformed complex
 volume purely real. This last is **conditional on a sign flip the data
-does not establish**: each anchor value carries a CAL-3 propagated
+does not establish**: each anchor value carries a $\mathrm{Cal}_\pi$ propagated
 uncertainty of $\pm 1.26$ ($130\times$ / $32\times$ the value); only the swing
 $S(\text{muon}) - S(\text{proton})$ is resolved (the cross-anchor $c_3$
 difference, with $\mathrm{Vol}(4_1)$ cancelled). So it is a conditional
@@ -174,8 +174,8 @@ $A_\omega$ is unsupported (no literature; integrality) and not carried.
 **Computational corroboration**
 
 The two channels construct distinct real components of one object: the
-$E_0\cdot|\Delta(\mathrm{net})|$ **net-route** (the bar-even, binding-like
-$E_0\cdot\Delta(\mathrm{tr})$) provides a precision-ladder $c_2 \approx -8.0$,
+bar-even, binding-like route $E_0\cdot\Delta(\mathrm{tr})$ provides a
+precision-ladder $c_2^{\mathrm{even}} \approx -7.459$,
 whereas the canonical $c_2 = -1$ lives in the bar-odd $\mathrm{tr}_M$
 **brane-tower** ladder. Two different real $c_2$'s for
 the two parities align with Re/Im components of one complex

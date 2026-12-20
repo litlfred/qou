@@ -98,7 +98,8 @@ DPS = 40
 mp.mp.dps = DPS
 Q0_STR = "1.1099785827513808075916690956107688798744991218736"
 Q0 = mp.mpf(Q0_STR)
-M_E = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E
 E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)
 STRANDS_PER_NUCLEON = 3
 PEAK_B_OVER_A = mp.mpf("8.794555")          # measured, A = 62; see qbeta_strand_multiplicity

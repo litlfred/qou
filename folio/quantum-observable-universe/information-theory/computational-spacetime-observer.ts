@@ -22,10 +22,10 @@ export default remark({
   title: "Computational spacetime and the observer",
   lean: { ref: "qou:QOU.computationalDistance" },
   uses: [
-    "def:information-theoretic-time",
+    "lem:crossing-application-chains",
+    "rem:no-goedel-closed-chains",
     "def:brings-surface",
     "thm:jones-markov-trace",
-    "rem:epistemic-status-of-calibrations",
   ],
   authorNotes: [
     {

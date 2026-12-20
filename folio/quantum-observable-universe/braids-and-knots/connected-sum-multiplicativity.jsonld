@@ -27,7 +27,7 @@
     "markov-trace",
     "classical"
   ],
-  "leanRef": "qou:QOU.Knot.HomflyConnectedSum.homflyTot_csum",
+  "leanRef": "qou:QOU.BraidsAndKnots.CitedBorromeanConnectedSumAndCoendRibbon.connected_sum_multiplicativity_homfly_and_jones",
   "text": "connected-sum-multiplicativity.md",
   "provenance": "authored"
 }

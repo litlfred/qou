@@ -53,30 +53,44 @@ theorem no_order_eight_in_S5 (g : Equiv.Perm (Fin 5)) : orderOf g ≠ 8 := by
   rw [h] at hd
   norm_num at hd
 
-/-- The figure-eight monodromy on `H₁` of its genus-one fibre. -/
-def fig8Monodromy : Matrix (Fin 2) (Fin 2) ℤ := !![2, 1; 1, 1]
+/-- The figure-eight monodromy `[[2, 1], [1, 1]]` on `H₁ ≅ ℤ²` of its genus-one fibre. -/
+def fig8Monodromy : Module.End ℤ (Fin 2 → ℤ) where
+  toFun v i :=
+    match i with
+    | 0 => 2 * v 0 + v 1
+    | 1 => v 0 + v 1
+  map_add' v w := by
+    ext i
+    fin_cases i <;> simp <;> ring
+  map_smul' c v := by
+    ext i
+    fin_cases i <;> simp <;> ring
 
-/-- All entries of `Mⁿ` are nonnegative and the top-left one is at least `n + 1`. -/
+/-- First basis vector `(1, 0)` of `H₁ ≅ ℤ²`. -/
+def e0Vec : Fin 2 → ℤ
+  | 0 => 1
+  | 1 => 0
+
+/-- On `(1, 0)`, both entries of `Mⁿ (1, 0)` are nonnegative and the first is at least `n + 1`. -/
 theorem fig8_pow_bounds (n : ℕ) :
-    (0 ≤ (fig8Monodromy ^ n) 0 0 ∧ 0 ≤ (fig8Monodromy ^ n) 0 1 ∧
-      0 ≤ (fig8Monodromy ^ n) 1 0 ∧ 0 ≤ (fig8Monodromy ^ n) 1 1) ∧
-    (n : ℤ) + 1 ≤ (fig8Monodromy ^ n) 0 0 := by
+    (n : ℤ) + 1 ≤ (fig8Monodromy ^ n) e0Vec 0 ∧
+      0 ≤ (fig8Monodromy ^ n) e0Vec 1 := by
   induction n with
-  | zero => simp
+  | zero =>
+    simp [e0Vec]
   | succ n ih =>
-    obtain ⟨⟨a, b, c, d⟩, e⟩ := ih
-    rw [pow_succ]
-    generalize fig8Monodromy ^ n = P at *
-    simp only [Matrix.mul_apply, Fin.sum_univ_two]
-    simp [fig8Monodromy]
-    refine ⟨⟨by nlinarith, by nlinarith, by nlinarith, by nlinarith⟩, by nlinarith⟩
+    obtain ⟨h0, h1⟩ := ih
+    rw [pow_succ', Module.End.mul_apply]
+    generalize (fig8Monodromy ^ n) e0Vec = w at h0 h1 ⊢
+    dsimp [fig8Monodromy]
+    constructor <;> omega
 
 /-- **The figure-eight monodromy has infinite order.** -/
 theorem fig8_monodromy_infinite (n : ℕ) (hn : 1 ≤ n) : fig8Monodromy ^ n ≠ 1 := by
   intro h
-  have := (fig8_pow_bounds n).2
-  rw [h] at this
-  simp at this
+  have h0 := (fig8_pow_bounds n).1
+  rw [h] at h0
+  simp [e0Vec] at h0
   omega
 
 end QOU.StandardModel.HiggsS5EquivarianceTest

@@ -17,6 +17,7 @@ export default chapter({
       title: "Pre-Archimedean braid and Hecke operator dictionary",
       label: "sec:hecke-operations",
       blocks: [
+        "appendix-knot-periodic-table-chapter-thread",
         "intro-hecke-operations",
         "hecke-operations",
         "hecke-operations-table2-data",
@@ -30,6 +31,12 @@ export default chapter({
         "knot-operator-basis-table-table3-data",
         "knot-operator-basis-table-table4-data",
       ],
+    }),
+    section({
+      title: "The particle dictionary, drawn",
+      label: "sec:particle-dictionary-atlas",
+      blocks: [
+        "particle-dictionary-atlas-intro","particle-dictionary-atlas-figure"],
     }),
     section({
       title: "Calibration protocol, Fréchet--Jacobian error propagation, and Master Tables A.1--A.5",
@@ -46,7 +53,6 @@ export default chapter({
         "particle-nf-table-table-data",
         "gg-hadron-datum-table",
         "gg-hadron-datum-table-data",
-        "gluon-model-comparison",
       ],
     }),
     section({

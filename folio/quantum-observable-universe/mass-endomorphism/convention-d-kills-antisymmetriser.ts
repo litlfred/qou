@@ -15,7 +15,7 @@ export default proposition({
   proofs: ["prf:convention-d-kills-antisymmetriser"],
   tags: [
     "temperley-lieb",
-    "convention-d",
+    "two-row-markov-trace",
     "markov-trace",
     "wedderburn-weights",
     "characterisation",

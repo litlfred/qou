@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wess-zumino1991",
+  "type": "article-journal",
+  "title": "Covariant differential calculus on the quantum hyperplane",
+  "author": [
+    {
+      "family": "Wess",
+      "given": "Julius"
+    },
+    {
+      "family": "Zumino",
+      "given": "Bruno"
+    }
+  ],
+  "container-title": "Nuclear Physics B - Proceedings Supplements",
+  "volume": "18",
+  "issue": "2",
+  "page": "302-312",
+  "URL": "https://ui.adsabs.harvard.edu/abs/1991NuPhS..18..302W/abstract",
+  "note": "Volume 18B. Covariant calculus on the quantum plane; cited for the U_q(sl_2)-covariance of the quantum plane (Dynamics of the vacuum).",
+  "issued": {
+    "date-parts": [
+      [
+        1991
+      ]
+    ]
+  }
+}

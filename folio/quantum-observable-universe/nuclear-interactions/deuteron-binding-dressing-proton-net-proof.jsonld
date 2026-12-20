@@ -12,7 +12,7 @@
   ],
   "label": "prf:deuteron-binding-dressing-proton-net",
   "kind": "proof",
-  "title": "Proof that the deuteron binding dressing is the proton net coefficient",
+  "title": "Proof that the neutron–proton trace difference is the proton's trivial channel times $-h/q$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-deuteron-binding-dressing-proton-net",
     "papers/quantum-observable-universe/blocks/def-borromean-quark",

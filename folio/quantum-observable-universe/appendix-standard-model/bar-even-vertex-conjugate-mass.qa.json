@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "05e09474a155",
+          "ts": "700816945f35",
+          "lean": "29d08e500ff3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:24:26.542Z",
+        "reviewed_sha": "276af9ab3056ce19f7c6b32187aa386040dff89b",
+        "notes": "Independent agent review 2026-12-18 (not an author). Conjecture (named hypothesis, owner-adopted); prose premise B matches class BarEvenVertexConjugateMass fields q_mul_qinv, bar_q, bar_qinv, bar_bar, mass_sq_eq, mass_sq_bar_even. Finding fixed by reviewer: the Lean class also assumes the partner dichotomy gC = bar g or gC = g, which the prose presented as computed readings but did not include in B; added a sentence saying the formal statement assumes it (readings computed at four q values only). Non-vacuity witness over QxQ (swap, q=(2,1/2)) checked: nondegeneracy value 28900935/4096 != 0 in the first component. Status honest (not proved in the paper). Lean NOT compiled: no Lean toolchain in the review container."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T16:24:26.542Z"
+}

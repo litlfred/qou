@@ -30,7 +30,7 @@
   -- Ref: [andersen-hansen2006] https://doi.org/10.1142/S0218216506004555
 -/
 
-import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSaddle
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSaddle.NegTwoCl2AtFiveSixths
 
 namespace QOU.Knot.FigureEightVolume
 

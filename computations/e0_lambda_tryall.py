@@ -71,7 +71,8 @@ Q0 = mpf(Q_50_DIGIT_STR)
 QI0 = mpf(1) / Q0
 H = Q0 - QI0  # h = q − q⁻¹
 HBAR_Q = 1 - QI0  # ℏ_q
-M_E_MEV = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 
 # Observed masses (CODATA) — the ANCHORS (falsification targets, not fit data).
 ANCHORS_MEV = {

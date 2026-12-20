@@ -8,7 +8,8 @@ import Mathlib.Tactic.Ring
 Lepton Bring-surface representation: H_3 3-channel Wedderburn
 convention for V̂_ℓ (additive Wedderburn volume).
 
-Ref: [leitner2026] conj:lepton-bring-surface-h3-3channel
+Ref: [leitner2026] prop:h3-character-sum-of-sigma-power
+Ref: [leitner2026] ident:lepton-bring-surface-h3-3channel
 Ref: [leitner2026] docs/audits/2026-05-25-lepton-bring-surface-h3-3channel-convention.md
 
 Proves the closed-form algebraic identity:
@@ -177,5 +178,22 @@ theorem lepton_V_hat_eq_character_sum
       + (W_1D_irrep qfac_3) * (-(↑q⁻¹ : R))^(2 * m + 1) := by
   rw [chi_std_pow q h hh_def (2 * m + 1)]
   rfl
+
+/-- **The `H₃` characters of `σ₁ⁿ` and their weighted sum, for any weights**
+(`prop:h3-character-sum-of-sigma-power`). The three characters are
+`qⁿ = a_n q + b_n`, `qⁿ + (-q⁻¹)ⁿ = a_n h + 2 b_n` and `(-q⁻¹)ⁿ = a_n (-q⁻¹) + b_n`,
+and for every `W₃ W₂₁ W₁₁₁ : R` the weighted formula is the weighted character sum. -/
+theorem h3_character_sum_of_sigma_power
+    {R : Type*} [CommRing R] (q : Rˣ) (h : R)
+    (hh_def : h = (q : R) - (↑q⁻¹ : R)) (n : ℕ) (W₃ W₂₁ W₁₁₁ : R) :
+    ((q : R)^n = (hecke_ab h n).1 * (q : R) + (hecke_ab h n).2) ∧
+    ((q : R)^n + (-(↑q⁻¹ : R))^n = (hecke_ab h n).1 * h + 2 * (hecke_ab h n).2) ∧
+    ((-(↑q⁻¹ : R))^n = (hecke_ab h n).1 * (-(↑q⁻¹ : R)) + (hecke_ab h n).2) ∧
+    (W₃ * (q : R)^n + W₂₁ * ((hecke_ab h n).1 * h + 2 * (hecke_ab h n).2)
+        + W₁₁₁ * (-(↑q⁻¹ : R))^n
+      = W₃ * (q : R)^n + W₂₁ * ((q : R)^n + (-(↑q⁻¹ : R))^n)
+        + W₁₁₁ * (-(↑q⁻¹ : R))^n) :=
+  ⟨chi_sym_pow q h hh_def n, chi_std_pow q h hh_def n, chi_alt_pow q h hh_def n,
+    by rw [chi_std_pow q h hh_def n]⟩
 
 end QOU.BraidKnot.LeptonBringSurfaceH3

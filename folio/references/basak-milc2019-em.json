@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "basak-milc2019-em",
+  "type": "article-journal",
+  "title": "Lattice computation of the electromagnetic contributions to kaon and pion masses",
+  "author": [
+    {
+      "family": "Basak",
+      "given": "S."
+    },
+    {
+      "family": "Bazavov",
+      "given": "A."
+    },
+    {
+      "family": "Bernard",
+      "given": "C."
+    },
+    {
+      "family": "DeTar",
+      "given": "C."
+    },
+    {
+      "family": "Freeland",
+      "given": "E."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "volume": "99",
+  "page": "034503",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevD.99.034503",
+  "URL": "https://doi.org/10.1103/PhysRevD.99.034503",
+  "note": "arXiv:1807.05556. Read from arXiv abs 2026-12-18 (T6-lit); full author list not transcribed (\"and others\"). Comparison-only source for Dashen-violation epsilon. Author list truncated in the source record (\"and others\"). Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+}

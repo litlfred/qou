@@ -13,15 +13,18 @@ msgstr "Medición y observación"
 
 #: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr "Introducción"
-
-#: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
-msgctxt "title"
-msgid "Bundle Structure and Observation"
-msgstr "Estructura de fibrado y observación"
+msgid "State-bundle initial conditions and projective observation"
+msgstr "Condiciones iniciales del fibrado de estados y observación proyectiva"
 
 #: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
 msgctxt "title"
 msgid "Intention and the Energetic Cost of Observation"
 msgstr "La intención y el coste energético de la observación"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "Introducción"
+
+#~ msgctxt "title"
+#~ msgid "Bundle Structure and Observation"
+#~ msgstr "Estructura de fibrado y observación"

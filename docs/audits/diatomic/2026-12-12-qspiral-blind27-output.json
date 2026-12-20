@@ -1,0 +1,245 @@
+[
+ {
+  "mol": "HF",
+  "stratum": "A",
+  "pbar": 1.5,
+  "pred": 1.0179,
+  "obs": 0.916808,
+  "err": 11.0,
+  "outcome": "PASS"
+ },
+ {
+  "mol": "OH",
+  "stratum": "A",
+  "pbar": 1.5,
+  "pred": 1.0179,
+  "obs": 0.96966,
+  "err": 5.0,
+  "outcome": "PASS"
+ },
+ {
+  "mol": "NH",
+  "stratum": "A",
+  "pbar": 1.5,
+  "pred": 1.0179,
+  "obs": 1.03621,
+  "err": -1.8,
+  "outcome": "PASS"
+ },
+ {
+  "mol": "CH",
+  "stratum": "A",
+  "pbar": 1.5,
+  "pred": 1.0179,
+  "obs": 1.1199,
+  "err": -9.1,
+  "outcome": "PASS"
+ },
+ {
+  "mol": "BH",
+  "stratum": "B",
+  "pbar": 1.5,
+  "pred": 1.0179,
+  "obs": 1.2324,
+  "err": -17.4,
+  "outcome": "FAIL"
+ },
+ {
+  "mol": "LiH",
+  "stratum": "B",
+  "pbar": 1.5,
+  "pred": 1.0179,
+  "obs": 1.5957,
+  "err": -36.2,
+  "outcome": "FAIL"
+ },
+ {
+  "mol": "NaH",
+  "stratum": "B",
+  "pbar": 2.0,
+  "pred": 1.2456,
+  "obs": 1.8874,
+  "err": -34.0,
+  "outcome": "FAIL"
+ },
+ {
+  "mol": "NaCl",
+  "stratum": "B",
+  "pbar": 3.0,
+  "pred": 1.701,
+  "obs": 2.360795,
+  "err": -27.9,
+  "outcome": "FAIL"
+ },
+ {
+  "mol": "CS",
+  "stratum": "A",
+  "pbar": 2.5,
+  "pred": 1.4733,
+  "obs": 1.534941,
+  "err": -4.0,
+  "outcome": "PASS"
+ },
+ {
+  "mol": "SiO",
+  "stratum": "B",
+  "pbar": 2.5,
+  "pred": 1.4733,
+  "obs": 1.509739,
+  "err": -2.4,
+  "outcome": "PASS"
+ },
+ {
+  "mol": "SO",
+  "stratum": "A",
+  "pbar": 2.5,
+  "pred": 1.4733,
+  "obs": 1.481087,
+  "err": -0.5,
+  "outcome": "PASS"
+ },
+ {
+  "mol": "PN",
+  "stratum": "A",
+  "pbar": 2.5,
+  "pred": 1.4733,
+  "obs": 1.490866,
+  "err": -1.2,
+  "outcome": "PASS"
+ },
+ {
+  "mol": "CN",
+  "stratum": "A",
+  "pbar": 2.0,
+  "pred": 1.2456,
+  "obs": 1.17182,
+  "err": 6.3,
+  "outcome": "PASS"
+ },
+ {
+  "mol": "C2",
+  "stratum": "A",
+  "pbar": 2.0,
+  "pred": 1.2456,
+  "obs": 1.24253,
+  "err": 0.2,
+  "outcome": "PASS"
+ },
+ {
+  "mol": "B2",
+  "stratum": "B",
+  "pbar": 2.0,
+  "pred": 1.2455970633964966,
+  "obs": null,
+  "err": null,
+  "outcome": "UNTESTED"
+ },
+ {
+  "mol": "BF",
+  "stratum": "B",
+  "pbar": 2.0,
+  "pred": 1.2455970633964966,
+  "obs": null,
+  "err": null,
+  "outcome": "UNTESTED"
+ },
+ {
+  "mol": "LiF",
+  "stratum": "B",
+  "pbar": 2.0,
+  "pred": 1.2456,
+  "obs": 1.563864,
+  "err": -20.4,
+  "outcome": "FAIL"
+ },
+ {
+  "mol": "P2",
+  "stratum": "A",
+  "pbar": 3.0,
+  "pred": 1.700993368254606,
+  "obs": null,
+  "err": null,
+  "outcome": "UNTESTED"
+ },
+ {
+  "mol": "S2",
+  "stratum": "A",
+  "pbar": 3.0,
+  "pred": 1.701,
+  "obs": 1.8892,
+  "err": -10.0,
+  "outcome": "PASS"
+ },
+ {
+  "mol": "Si2",
+  "stratum": "B",
+  "pbar": 3.0,
+  "pred": 1.700993368254606,
+  "obs": null,
+  "err": null,
+  "outcome": "UNTESTED"
+ },
+ {
+  "mol": "KCl",
+  "stratum": "B",
+  "pbar": 3.5,
+  "pred": 1.9287,
+  "obs": 2.66665,
+  "err": -27.7,
+  "outcome": "FAIL"
+ },
+ {
+  "mol": "KBr",
+  "stratum": "B",
+  "pbar": 4.0,
+  "pred": 2.1563896731127152,
+  "obs": null,
+  "err": null,
+  "outcome": "UNTESTED"
+ },
+ {
+  "mol": "Se2",
+  "stratum": "A",
+  "pbar": 4.0,
+  "pred": 2.1563896731127152,
+  "obs": null,
+  "err": null,
+  "outcome": "UNTESTED"
+ },
+ {
+  "mol": "Te2",
+  "stratum": "A",
+  "pbar": 5.0,
+  "pred": 2.6117859779708246,
+  "obs": null,
+  "err": null,
+  "outcome": "UNTESTED"
+ },
+ {
+  "mol": "IBr",
+  "stratum": "A",
+  "pbar": 4.5,
+  "pred": 2.38408782554177,
+  "obs": null,
+  "err": null,
+  "outcome": "UNTESTED"
+ },
+ {
+  "mol": "BrCl",
+  "stratum": "A",
+  "pbar": 3.5,
+  "pred": 1.9287,
+  "obs": 2.136065,
+  "err": -9.7,
+  "outcome": "PASS"
+ },
+ {
+  "mol": "ClF",
+  "stratum": "A",
+  "pbar": 2.5,
+  "pred": 1.4732952158255512,
+  "obs": null,
+  "err": null,
+  "outcome": "UNTESTED"
+ }
+]

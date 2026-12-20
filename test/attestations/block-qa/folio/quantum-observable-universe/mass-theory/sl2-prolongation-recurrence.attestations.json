@@ -236,6 +236,26 @@
         "reviewed_sha": "be3b204df58a0ac6d785cbb794051a78b8925574",
         "evidence": "Flagged 'please check'; checked. The only change is inside the parenthetical justifying that the W-isotypic Hodge plane is 2-dimensional: '[sign-twisted module](rem:...)' becomes 'a sign-twisted module'. Hypothesis (P), the plane, the Cayley-Hamilton pointer for n <= 4 and the conclusion are unchanged.",
         "notes": "Re-review after PR #14493 (owner card 23:42Z: the earlier block in a two-way pointer pair loses its forward link, the words stay). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; .ts and .lean untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "117d3d8dd06d",
+          "ts": "550f93ffe540"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:agreement-rereview-14493 at 2026-12-15T00:07:30.030Z (md hash 7cd2d66cb57e) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:agreement-rereview-14493",
+          "reviewed_at": "2026-12-15T00:07:30.030Z",
+          "md": "7cd2d66cb57e"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [

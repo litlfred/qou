@@ -20,6 +20,17 @@ export default conjecture({
     "prop:confinement-operator-selection",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-19",
+      body:
+        "**Restated in characters (owner card 2026-12-19 03:44Z, \"Restate it, bin only the table\"; card 2026-12-14, \"Full rework in characters\").** " +
+        "The basis-dependent nets 0.999 / 0.811 are replaced by the characters of H_3(q): 4χ_(3)(p) = q(q+q⁻¹)², 4χ_(3)(n) = q⁻¹(q+q⁻¹)², χ_(1³)(n) = −χ_(3)(p), χ_(1³)(p) = −χ_(3)(n), " +
+        "so the symmetric characters differ by exactly q⁻² (≈ 0.8116; the old ratio 0.811/0.999 ≈ 0.812 approximated this). Lean `QOU.Confinement.four_term_pair_nucleon` proves these over a commutative ring, sorry-free; the old self-assuming net context is in fsh-guts retired-lean/confinement. " +
+        "Tables 2 and 3 now give χ_λ and y_λχ_λ at q₀ from computations/probes/n26_character_channels_probe.py (tr_M ≈ 0.544 / 0.415). The illustrative-weights table 1 and its producer are in fsh-guts retired-blocks/knots-particles-confinement. " +
+        "Still a conjecture: χ_(2,1) has no product form, and the construction supplies the flavours by hand.",
+      see: "https://github.com/litlfred/qou/pull/14243",
+    },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: NOT-A-CONJECTURE + ROUNDED NUMERICS IN LEAN. The .md says the nucleon NF does not depend on the photon coefficients by construction, and the quark flavours are inputs. The Lean context is inhabited by a 1×1 matrix built from 3-decimal rounded literals (−0.100 + 0.036 + …), which is a float-style table, not a derivation.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "caveat",

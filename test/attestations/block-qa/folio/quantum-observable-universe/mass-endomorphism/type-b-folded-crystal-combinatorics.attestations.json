@@ -210,6 +210,26 @@
         "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
         "evidence": "type_b_folded_crystal_combinatorics_statement (lean/ToricConicOpt/TypeBFoldedCrystalCombinatorics.lean:149; lean-verify exit 0, sorry-free; axioms propext, Classical.choice, Quot.sound). Proves (i) c(x)+c(x^T)=0 per cell, (ii) sum over P plus sum over P^T = 0 for every cell list, (iii) P.cells ~ P.transpose.cells (List.Perm) => content sum 0 (self_dual_content_sum_zero :133). (iii) now uses set/multiset equality, matching md:13 'lambda = lambda^T', fixing the earlier list-equality overreach; the docstring example is corrected ((2,1),(2,2),(3,2,1)). Narrative proof argues the same.",
         "notes": "Minor: the 'Application to chirality' rewrite of <c>_beta under w_lambda=w_lambda^T (md:17-33) is not formalised; it sits outside the italic statement. Cells are arbitrary lists, a generalisation of Young diagrams."
+      },
+      {
+        "field_hash": {
+          "md": "05efa3453d18",
+          "ts": "07a58871ace5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:independent-rereview-2026-12-08 at 2026-12-08T00:17:43.544Z (md hash 9f4b03c42530) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:independent-rereview-2026-12-08",
+          "reviewed_at": "2026-12-08T00:17:43.544Z",
+          "md": "9f4b03c42530"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [

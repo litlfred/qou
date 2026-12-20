@@ -4,7 +4,7 @@ The atomic mass formula recombines CODATA \cite{codata2022} nucleon masses and A
 
 Converting dimensionless mass ratios into physical units requires one external input: $m_e \approx 0.511$ MeV. This fixes the absolute energy scale.
 
-The hadronic scale is $E_0 = m_e/(q_0(q_0 - 1)) \approx 4.186$ MeV. This agrees with the calibrated scale $E_0^{(\mathrm{cal})} \approx 4.155$ MeV to $0.75\%$. The neutron $Q$-value is a prediction: $\mathfrak{Q}_\beta = |\Delta\mathrm{net}| \times E_0 \approx 0.788$ MeV.
+The hadronic scale is $E_0 = m_e/(q_0(q_0 - 1)) \approx 4.186$ MeV. The neutron $Q$-value is $\mathfrak{Q}_\beta = |\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})| \times E_0 \approx 0.4447$ MeV, the convention-D Markov trace of the neutron–proton difference; it falls $43\%$ short of the measured $0.7823$ MeV, and the gap is open.
 
 **Genuine predictions of the aether parameter $q$**
 
@@ -44,7 +44,7 @@ All $\beta$-stable nuclei satisfy $|\Delta/M| < 0.04\%$. For $Z = N$ odd-odd nuc
 
 The denominator in Table 5 is the **atomic mass**, which is not a quantity
 this framework predicts: absolute mass is $m_e$ times a dimensionless ratio,
-and $m_e$ fixes the MeV scale by fiat as CAL-1, so a MeV figure carries no
+and $m_e$ fixes the MeV scale by fiat as $\mathrm{Cal}_e$, so a MeV figure carries no
 content beyond the ratio. Normalising a residual by it therefore divides a
 binding-scale error by a nucleon-scale mass, and the ratio is small for that
 reason rather than because the prediction is close.
@@ -78,11 +78,11 @@ See [Table 6](#tbl:mass-formula-validation-table6-data).
 
 **Hecke-engine certificate validation**
 
-Compute exact Gröbner--Shirshov certificates for 47 isotopes. Each certificate contains $\mathrm{net}(q_0)$, $\mathrm{tr\_alt}(q_0)$, and $F_\mathrm{Pauli}(q_0)$. The fields encode combinatorial crossing structure, not direct mass.
+Compute exact Gröbner--Shirshov certificates for 47 isotopes. Each certificate contains $\mathrm{net}(q_0)$ and $\mathrm{tr\_alt}(q_0)$ of the projected normal form. The fields encode combinatorial crossing structure, not direct mass.
 
 **Certificate fields and the $6 \times 6$ transfer matrix**
 
-The certificate fields evaluate polynomials from the $6 \times 6$ transfer matrix of $H_3(q)$. This matrix captures all three irreps. The adjoint representation requires all three channels to compute $F_\mathrm{Pauli}$.
+The Pauli factor is not a certificate field. It is the ratio $\chi_{(1^A)}/\chi_{(A)}$ of the two one-dimensional characters, which factor over the crossings of the nucleus element, so $F_\mathrm{Pauli} = (-1)^{\binom{A}{2}} q^{2(\binom{N}{2} - \binom{Z}{2})}$ without any normal form. The $6 \times 6$ transfer matrix of $H_3(q)$ carries all three irreps; only the standard block $\chi_{(2,1)}$ needs more than the per-crossing eigenvalues.
 
 **Nucleon NF structure and binding receptivity**
 

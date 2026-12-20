@@ -13,7 +13,7 @@ $$
 
 *identically in $z$ and in $q$. Moreover, when $q \neq 0$, $q^2 - 1 \neq 0$,
 $(q^2 + 1)(q^4 + q^2 + 1) \neq 0$, and $\mathrm{tr}_M(e^-) = (q - q^{-1})z^2 + z$
-(with $e^- = \sigma_0\sigma_1\sigma_0$), at the convention-D parameter $z(q^2 + 1) = q^3$
+(with $e^- = \sigma_0\sigma_1\sigma_0$), at the two-row Markov parameter $z(q^2 + 1) = q^3$
 one has $y_{(1^3)} = 0$, so the singlet weight is $\mu_- = y_{(2,1)}$ exactly.*
 
 **Where the two sums come from**

@@ -42,7 +42,6 @@ the one place Matsumoto is genuinely needed, and it is **not** proved here: do
 not read `basisTw` as a proof that the `T_w` are a basis.
 -/
 
-open Classical
 namespace QOU.Hecke.TwBasis
 
 section Abstract

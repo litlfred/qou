@@ -1,7 +1,8 @@
-import { conjecture } from "../../schema/builders";
+import { identification } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:frobenius-antipode-unifies-chirality-and-tower",
+export default identification({
+  label: "ident:frobenius-antipode-unifies-chirality-and-tower",
+  renamedFrom: ["conj:frobenius-antipode-unifies-chirality-and-tower"],
   title:
     "Frobenius antipode $S\\colon \\sigma \\leftrightarrow \\sigma^{-1}$ unifies chirality (Term 5) and neutron-tower closure",
   lean: {
@@ -24,6 +25,11 @@ export default conjecture({
     "unification",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-16",
+      body: "Relabelled as an identification (owner card tap 2026-12-16T11:03Z, \"Yes, one draft math PR\", thread \"Add an Identification block kind\"; kind ruling 2026-12-15). Its provable part was already split out as prop:kl-bar-hecke-anti-involution, so what is left is the reading that the chirality factor and the neutron-tower closure are the two operations built from S.",
+    },
     {
       kind: "status",
       date: "2026-12-15",

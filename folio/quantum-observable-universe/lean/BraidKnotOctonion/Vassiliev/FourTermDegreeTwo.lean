@@ -27,8 +27,10 @@ No measured values.
 
 namespace QOU.KnotTheory.Vassiliev
 
-open scoped Classical
 open Equiv
+
+private instance : DecidableEq (ChordDiagram 2) := fun A B =>
+  decidable_of_iff (A.pairing = B.pairing) ⟨ChordDiagram.ext, congrArg ChordDiagram.pairing⟩
 
 /-- The crossed degree-2 pairing `(0 2)(1 3)`. -/
 def crossedPairing : Perm (Fin (2 * 2)) := swap 0 2 * swap 1 3

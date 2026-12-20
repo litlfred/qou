@@ -1,4 +1,4 @@
-For coprime integers $1 \le q < N$ let $b(N, q)$ be the two-bridge link whose rational tangle has slope $N/q$, i.e. whose continued fraction $N/q = [a_1; a_2, \dots, a_n]$ is a word in the Stern–Brocot generators of the [Stern–Brocot Lawvere-cut proposition](quantum-observable-universe:prop:stern-brocot-lawvere-cuts). Write $\mathrm{Vol}(b(N,q))$ for the hyperbolic volume of its complement, set to $0$ when the complement is not hyperbolic, and define the *shell average*
+For coprime integers $1 \le q < N$ let $b(N, q)$ be the two-bridge link whose rational tangle has slope $N/q$, i.e. whose continued fraction $N/q = [a_1; a_2, \dots, a_n]$ is a word in the Stern–Brocot generators of the [Stern–Brocot Lawvere-cut proposition](#quantum-observable-universe:prop:stern-brocot-lawvere-cuts). Write $\mathrm{Vol}(b(N,q))$ for the hyperbolic volume of its complement, set to $0$ when the complement is not hyperbolic, and define the *shell average*
 
 $$
 \overline{\mathcal{V}}(N) \;=\; \frac{1}{N} \sum_{\substack{1 \le q < N \\ \gcd(q, N) = 1}} \mathrm{Vol}\bigl(b(N, q)\bigr).

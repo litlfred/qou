@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Computational spacetime and the observer",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-information-theoretic-time",
+    "papers/quantum-observable-universe/blocks/lem-crossing-application-chains",
+    "papers/quantum-observable-universe/blocks/rem-no-goedel-closed-chains",
     "papers/quantum-observable-universe/blocks/def-brings-surface",
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
-    "papers/quantum-observable-universe/blocks/rem-epistemic-status-of-calibrations"
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-information-theoretic-time",
   "tags": [

@@ -1,15 +1,13 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T03:39:06.864442+00:00",
-  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 134,
+  "computedAt": "2026-12-16T11:59:59.702375+00:00",
+  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+  "durationMs": 189,
   "computation": "rho-k-co-casimir-extended",
   "scriptFile": "rho_k_co_casimir_extended.py",
-  "scriptHash": "0179b5361059",
-  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "scriptHash": "e565728bee85",
+  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -110,7 +108,7 @@
             "contribution_y_chi_Delta": "0.0"
           }
         ],
-        "compute_wall_sec": "0.02",
+        "compute_wall_sec": "0.03",
         "status": "ok"
       },
       {
@@ -2582,11 +2580,11 @@
     "upstream_witness_hashes": [
       {
         "path": "canonical-mass-table-extended.witness.json",
-        "sha256": "528ab12bcdcb7ff4efb97bff66f6df219c39edc234f1977711c1fe9547dc00aa",
-        "size_bytes": 77058,
-        "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-        "scriptCommitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-        "computedAt": "2026-11-24T15:47:46.529629+00:00"
+        "sha256": "d7513f86abb9f7ca2588df372eea1569989549c1079ae7ca914581fa60a92eaf",
+        "size_bytes": 77061,
+        "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+        "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+        "computedAt": "2026-12-16T11:56:03.307368+00:00"
       },
       {
         "path": "y-lambda-wenzl-bridge-symbolic-witness.json",
