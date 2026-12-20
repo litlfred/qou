@@ -1,0 +1,65 @@
+H2             InChI=1S/H2/h1H  UFHFLCQGNIYNRP-UHFFFAOYSA-N
+   P1 relabel-invariant InChI: True | P2 InChI-route == structure-route: True | P3 word invariants stable over 50 orders: True
+   atoms 2 strands(3A each) total 6 | bond orders [1] | exp-sum 1 perm-type (2,) word-length 1
+   Tutte x
+HD             InChI=1S/H2/h1H/i1+1  UFHFLCQGNIYNRP-OUBTZVSYSA-N
+   P1 relabel-invariant InChI: True | P2 InChI-route == structure-route: True | P3 word invariants stable over 50 orders: True
+   atoms 2 strands(3A each) total 9 | bond orders [1] | exp-sum 1 perm-type (2,) word-length 1
+   Tutte x
+D2             InChI=1S/H2/h1H/i1+1D  UFHFLCQGNIYNRP-VVKOMZTBSA-N
+   P1 relabel-invariant InChI: True | P2 InChI-route == structure-route: True | P3 word invariants stable over 50 orders: True
+   atoms 2 strands(3A each) total 12 | bond orders [1] | exp-sum 1 perm-type (2,) word-length 1
+   Tutte x
+H2O            InChI=1S/H2O/h1H2  XLYOFNOQVPJJNP-UHFFFAOYSA-N
+   P1 relabel-invariant InChI: True | P2 InChI-route == structure-route: True | P3 word invariants stable over 50 orders: True
+   atoms 3 strands(3A each) total 54 | bond orders [1, 1] | exp-sum 2 perm-type (3,) word-length 4
+   Tutte x**2
+N2             InChI=1S/N2/c1-2  IJGRMHOSHXDMSA-UHFFFAOYSA-N
+   P1 relabel-invariant InChI: True | P2 InChI-route == structure-route: True | P3 word invariants stable over 50 orders: True
+   atoms 2 strands(3A each) total 84 | bond orders [3] | exp-sum 3 perm-type (2,) word-length 3
+   Tutte x + y**2 + y
+CO             InChI=1S/CO/c1-2  UGFAIRIUMAVXCW-UHFFFAOYSA-N
+   P1 relabel-invariant InChI: True | P2 InChI-route == structure-route: False | P3 word invariants stable over 50 orders: True
+   atoms 2 strands(3A each) total 84 | bond orders [2] | exp-sum 2 perm-type (1, 1) word-length 2
+   Tutte x + y
+HCl            InChI=1S/ClH/h1H  VEXZGXHMUGYJMC-UHFFFAOYSA-N
+   P1 relabel-invariant InChI: True | P2 InChI-route == structure-route: True | P3 word invariants stable over 50 orders: True
+   atoms 2 strands(3A each) total 108 | bond orders [1] | exp-sum 1 perm-type (2,) word-length 1
+   Tutte x
+CH4            InChI=1S/CH4/h1H4  VNWKTOKETHGBQD-UHFFFAOYSA-N
+   P1 relabel-invariant InChI: True | P2 InChI-route == structure-route: True | P3 word invariants stable over 50 orders: True
+   atoms 5 strands(3A each) total 48 | bond orders [1, 1, 1, 1] | exp-sum 4 perm-type (5,) word-length 16
+   Tutte x**4
+C2H4           InChI=1S/C2H4/c1-2/h1-2H2  VGGSQFUCUMXWEO-UHFFFAOYSA-N
+   P1 relabel-invariant InChI: True | P2 InChI-route == structure-route: True | P3 word invariants stable over 50 orders: True
+   atoms 6 strands(3A each) total 84 | bond orders [1, 1, 1, 1, 2] | exp-sum 6 perm-type (3, 3) word-length 22
+   Tutte x**5 + x**4*y
+ethanol        InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3  LFQSCWFLJHTTHZ-UHFFFAOYSA-N
+   P1 relabel-invariant InChI: True | P2 InChI-route == structure-route: True | P3 word invariants stable over 50 orders: True
+   atoms 9 strands(3A each) total 138 | bond orders [1, 1, 1, 1, 1, 1, 1, 1] | exp-sum 8 perm-type (9,) word-length 54
+   Tutte x**8
+dimethylether  InChI=1S/C2H6O/c1-3-2/h1-2H3  LCGLNKUTAGEVQW-UHFFFAOYSA-N
+   P1 relabel-invariant InChI: True | P2 InChI-route == structure-route: True | P3 word invariants stable over 50 orders: True
+   atoms 9 strands(3A each) total 138 | bond orders [1, 1, 1, 1, 1, 1, 1, 1] | exp-sum 8 perm-type (9,) word-length 58
+   Tutte x**8
+D2O            InChI=1S/H2O/h1H2/i/hD2  XLYOFNOQVPJJNP-ZSJDYOACSA-N
+   P1 relabel-invariant InChI: True | P2 InChI-route == structure-route: True | P3 word invariants stable over 50 orders: True
+   atoms 3 strands(3A each) total 60 | bond orders [1, 1] | exp-sum 2 perm-type (3,) word-length 4
+   Tutte x**2
+HDO            InChI=1S/H2O/h1H2/i/hD  XLYOFNOQVPJJNP-DYCDLGHISA-N
+   P1 relabel-invariant InChI: True | P2 InChI-route == structure-route: True | P3 word invariants stable over 50 orders: True
+   atoms 3 strands(3A each) total 57 | bond orders [1, 1] | exp-sum 2 perm-type (3,) word-length 4
+   Tutte x**2
+cyclopropane   InChI=1S/C3H6/c1-2-3-1/h1-3H2  LVZWSLJZHVFIQJ-UHFFFAOYSA-N
+   P1 relabel-invariant InChI: True | P2 InChI-route == structure-route: True | P3 word invariants stable over 50 orders: False
+   atoms 9 strands(3A each) total 126 | bond orders [1, 1, 1, 1, 1, 1, 1, 1, 1] | exp-sum 9 perm-type (3, 6) word-length 53
+   Tutte x**8 + x**7 + x**6*y
+benzene        InChI=1S/C6H6/c1-2-4-6-5-3-1/h1-6H  UHOVQNZJYSORNB-UHFFFAOYSA-N
+   P1 relabel-invariant InChI: True | P2 InChI-route == structure-route: False | P3 word invariants stable over 50 orders: True
+   atoms 12 strands(3A each) total 234 | bond orders [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2] | exp-sum 15 perm-type (4, 4, 4) word-length 87
+   Tutte x**11 + 3*x**10*y + x**10 + 3*x**9*y**2 + 3*x**9*y + x**9 + x**8*y**3 + 3*x**8*y**2 + 3*x**8*y + x**8 + x**7*y**3 + 3*x**7*y**2 + 3*x**7*y + x**7 + x**6*y**4 + 3*x**6*y**3 + 3*x**6*y**2 + x**6*y
+--- P4 key collisions (weights + Tutte) across InChI-distinct molecules
+  same QOU link-class key: ['ethanol', 'dimethylether']
+--- InChIKey 14-char connectivity block shared by isotopologues:
+   UFHFLCQGNIYNRP ['H2', 'HD', 'D2']
+   XLYOFNOQVPJJNP ['H2O', 'D2O', 'HDO']
