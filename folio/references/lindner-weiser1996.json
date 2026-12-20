@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lindner-weiser1996",
+  "type": "article-journal",
+  "title": "Gauge coupling unification in left-right symmetric models",
+  "author": [
+    {
+      "family": "Lindner",
+      "given": "Manfred"
+    },
+    {
+      "family": "Weiser",
+      "given": "Michael"
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "volume": "383",
+  "page": "405-414",
+  "DOI": "10.1016/0370-2693(96)00775-7",
+  "URL": "https://doi.org/10.1016/0370-2693(96)00775-7",
+  "note": "arXiv:hep-ph/9605353. Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}
