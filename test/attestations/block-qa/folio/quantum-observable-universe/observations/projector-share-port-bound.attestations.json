@@ -1,5 +1,11 @@
 {
-  "$schema": "block-qa/v1",
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/observations/projector-share-port-bound",
+    "path": "folio/quantum-observable-universe/observations/projector-share-port-bound"
+  },
   "criteria": {
     "proof-narrative-lean-equiv": [
       {
@@ -21,6 +27,5 @@
         "notes": "lean.ref retargeted to the bundled package theorem."
       }
     ]
-  },
-  "updated_at": "2026-12-20T17:35:18.659Z"
+  }
 }
