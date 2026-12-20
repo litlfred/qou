@@ -3576,6 +3576,12 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.BraidingVV
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Duals
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.HAdicComparison
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.HeckeStrands
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.HeckeStrands.GIsYB
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.HeckeStrands.HeckeStrand
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.HeckeStrands.BraidStrand
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.HeckeStrands.FarStrand
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.HeckeStrands.HeckeMonodromyOfDH
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.HeckeStrands.HeckeMonodromyShadowTrivial
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Hexagon
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Monoidal
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Natural
@@ -5386,6 +5392,11 @@ import QOU.Transcendental.QCalculus.ComplexDilogarithmOnCut
 import QOU.Transcendental.QCalculus.ComplexDilogarithmSlit
 import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique
 import QOU.Transcendental.QCalculus.ComplexRogersDilog
+import QOU.Transcendental.QCalculus.ComplexRogersDilog.CRogersLAddInvOfImNeg
+import QOU.Transcendental.QCalculus.ComplexRogersDilog.EqIntMulTwoPiIOfExpEqOne
+import QOU.Transcendental.QCalculus.ComplexRogersDilog.ExpBranchEqOne
+import QOU.Transcendental.QCalculus.ComplexRogersDilog.BranchEqOfWindow
+import QOU.Transcendental.QCalculus.ComplexRogersDilog.BranchIm
 import QOU.Transcendental.QCalculus.DilogPartBFaddeevScaling
 import QOU.Transcendental.QCalculus.FaddeevCompactCurve
 import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral
