@@ -46,6 +46,16 @@ on `(ℂ²)^{⊗k}`, and at `q = 1` of the ordinary symmetriser.
    tensor products `V_{k_1} ⊗ ⋯ ⊗ V_{k_n}` are the same construction with `e = p_{k_1} ⊗ ⋯ ⊗ p_{k_n}`
    (the pure braid group acts; the full `B_n` permutes isotypic factors).
 
+## Pieces already in the corpus for Step 1
+
+- `HeckeTemperleyLieb/TrivialCentralIdempotent.lean`: the trivial-block idempotent
+  `e = P(q)⁻¹ Σ_w T_w` of `H_{k}(q)` over a commutative ring, with `σ_i e = q e = e σ_i`
+  (`σ_mul_e`, `e_mul_e`): this is the `q`-symmetriser `p_k` (Iwahori normalisation).
+- `HeckeTemperleyLieb/CoxeterParabolicInclusion.lean`: parabolic inclusions of Hecke algebras
+  (`iotaPar`), the start of the cabling map `H_k^{⊗n} → H_{kn}`.
+- Missing: the cable of a braid generator (the `k × k` crossing as a product of `k²` generators)
+  and its absorption into `p_k ⊗ p_k`.
+
 ## Cost and risk
 
 Step 1: one or two sessions. Step 3: small, reuses the `ℂ²` assembly. Step 4: bookkeeping.
