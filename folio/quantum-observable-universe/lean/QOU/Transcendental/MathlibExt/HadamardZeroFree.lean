@@ -4,6 +4,7 @@ import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Algebra.Polynomial.BigOperators
 import QOU.Transcendental.MathlibExt.BorelCaratheodory
 import QOU.Transcendental.MathlibExt.HadamardFactorization
+import QOU.Transcendental.MathlibExt.HadamardFactorization.HadamardFactorization
 
 /-!
 # The zero-free step of Hadamard factorization
