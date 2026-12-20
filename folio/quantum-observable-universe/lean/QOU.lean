@@ -3830,6 +3830,14 @@ import QOU.Transcendental.MassTheory.BlochRigidity.Holomorphic
 import QOU.Transcendental.MassTheory.BlochRigidity.Instance
 import QOU.Transcendental.MassTheory.BlochRigidity.Reflection
 import QOU.Transcendental.MassTheory.BlochRigidity.Regularity
+import QOU.Transcendental.MassTheory.BlochRigidity.Regularity.IntegralCompMul
+import QOU.Transcendental.MassTheory.BlochRigidity.Regularity.IntegralCompOneSubMul
+import QOU.Transcendental.MassTheory.BlochRigidity.Regularity.IntegralCompInvOneSubMul
+import QOU.Transcendental.MassTheory.BlochRigidity.Regularity.ContDiffOnIntegralKernel
+import QOU.Transcendental.MassTheory.BlochRigidity.Regularity.IntegrableOfVanish
+import QOU.Transcendental.MassTheory.BlochRigidity.Regularity.ContDiffInvKernel
+import QOU.Transcendental.MassTheory.BlochRigidity.Regularity.ContDiffOnOfFiveTermCore
+import QOU.Transcendental.MassTheory.BlochRigidity.Regularity.ContDiffOnOfFiveTerm
 import QOU.Transcendental.MassTheory.BlochRigidity.Rigidity
 import QOU.Transcendental.MassTheory.BlochRigidity.Smooth
 import QOU.Transcendental.MassTheory.BlochRigidity.Smooth.Add
