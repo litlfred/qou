@@ -252,7 +252,7 @@
   "QOU/Transcendental/FluidDynamics/q_ns_energy_and_decay.lean": 1,
   "QOU/Transcendental/FluidDynamics/q_ns_enstrophy_order_parameter.lean": 23,
   "QOU/Transcendental/FluidDynamics/q_ns_modal_triad.lean": 4,
-  "QOU/Transcendental/FluidDynamics/q_ns_part_a_paths.lean": 7,
+  "QOU/Transcendental/FluidDynamics/q_ns_part_a_paths.lean": 6,
   "QOU/Transcendental/FluidDynamics/q_ns_wellposedness.lean": 4,
   "QOU/Transcendental/FluidDynamics/q_turbulence_spectrum.lean": 9,
   "QOU/Transcendental/FormalGroups/GmPeriod.lean": 3,
