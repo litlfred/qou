@@ -106,6 +106,8 @@
   -- Ref: [leitner2026] standard complex analysis: Ahlfors, *Complex Analysis*,
      3rd ed., §5.3 (Weierstrass products) + §5.3.2 (Hadamard's theorem);
      Conway, *Functions of One Complex Variable I*, XI.§2–3.
+
+Archimedean step: T3 `weierstrassFactor_apply_zero`. The remaining 10 statement(s) of this file are one per module in the `HadamardFactorization/` chain; import `QOU.Transcendental.MathlibExt.HadamardFactorization.HadamardFactorization` for all of them.
 -/
 
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -142,25 +144,6 @@ theorem weierstrassFactor_apply_zero (p : ℕ) : weierstrassFactor p 0 = 1 := by
 theorem weierstrassFactor_genus_zero (z : ℂ) : weierstrassFactor 0 z = 1 - z := by
   simp [weierstrassFactor]
 
-/-- A primary factor vanishes exactly at `z = 1` (the exponential never
-    vanishes, so the only zero comes from the linear factor). -/
-theorem weierstrassFactor_eq_zero_iff (p : ℕ) (z : ℂ) :
-    weierstrassFactor p z = 0 ↔ z = 1 := by
-  unfold weierstrassFactor
-  rw [mul_eq_zero, sub_eq_zero]
-  constructor
-  · rintro (h | h)
-    · exact h.symm
-    · exact absurd h (Complex.exp_ne_zero _)
-  · intro h; exact Or.inl h.symm
-
-/-- Each Weierstrass primary factor is entire (a polynomial times the
-    exponential of a polynomial). -/
-theorem differentiable_weierstrassFactor (p : ℕ) :
-    Differentiable ℂ (weierstrassFactor p) := by
-  unfold weierstrassFactor
-  fun_prop
-
 /-! ## Order of growth and genus -/
 
 /-- `f` is entire of **order of growth `≤ ρ`**: it is differentiable on all of
@@ -180,63 +163,6 @@ def IsGenus (a : ℕ → ℂ) (p : ℕ) : Prop :=
 
 /-! ## The hard analytic core (stated-open, cited `sorry`) -/
 
-/-- **Weierstrass estimate** (convergence-critical, PI-2). For `‖z‖ ≤ 1`,
-    `‖1 - Eₚ(z)‖ ≤ ‖z‖^{p+1}`. This is the bound that makes the canonical
-    product converge.
-
-    PROVED (2026-08-07), sorry-free, in `WeierstrassFactorEstimate`.
-
-    Not by the textbook route. Ahlfors/Conway argue from the nonneg-coefficient
-    power series `Eₚ(z) = 1 - ∑_{k>p} a_k z^k`, which needs real power-series
-    machinery. The proof used instead runs through the derivative identity
-    `Eₚ'(z) = -z^p·exp(Sₚ(z))` — the telescoping `(1-z)∑_{k<p} z^k = 1 - z^p`
-    kills the `-1` — giving `1 - Eₚ(z) = ∫₀¹ z^{p+1} t^p exp(Sₚ(tz)) dt`. The
-    constant is exactly `1` because that integral's real total mass is
-    `1 - Eₚ(1) = 1` on the nose; the crude bound `exp(H_p)/(p+1)` exceeds `1`
-    for every `p ≥ 1` and would not suffice. -/
-theorem norm_one_sub_weierstrassFactor_le (p : ℕ) {z : ℂ} (hz : ‖z‖ ≤ 1) :
-    ‖1 - weierstrassFactor p z‖ ≤ ‖z‖ ^ (p + 1) := by
-  -- Ref: [leitner2026] Ahlfors §5.3, Lemma; Conway XI.§2, Lemma 2.6.
-  have hdef : weierstrassFactor p z
-      = WeierstrassFactorEstimate.weierstrassFactor p z := rfl
-  rw [hdef]
-  exact WeierstrassFactorEstimate.norm_one_sub_weierstrassFactor_le p hz
-
-/-- **Canonical product convergence** (PI-3). If `∑ₙ ‖aₙ‖^{-(p+1)} < ∞` (i.e.
-    genus `≤ p`), the canonical product `∏ₙ Eₚ(z/aₙ)` converges (is multipliable)
-    for every `z`. Follows from `norm_one_sub_weierstrassFactor_le` plus the
-    log-summability criterion for infinite products. -/
-theorem multipliable_canonicalProduct {a : ℕ → ℂ} (p : ℕ)
-    (ha : ∀ n, a n ≠ 0) (hsum : Summable (fun n => 1 / ‖a n‖ ^ (p + 1)))
-    (z : ℂ) : Multipliable (fun n => weierstrassFactor p (z / a n)) := by
-  -- Ref: [leitner2026] Ahlfors §5.3, Theorem 5; Conway XI.§2, Theorem 2.4.
-  -- PROVED 2026-08-08. The estimate does the work, but note where the `‖z‖ ≤ 1`
-  -- hypothesis is discharged: it is NOT true for every `n`, only eventually.
-  -- Summability forces `1/‖aₙ‖^{p+1} → 0`, hence `‖aₙ‖ → ∞`, hence `‖z/aₙ‖ ≤ 1`
-  -- off a finite set — and `Summable.of_norm_bounded_eventually_nat` only needs
-  -- the bound eventually, so no finite-set surgery is required.
-  have hpos : ∀ n, (0 : ℝ) < ‖a n‖ := fun n => norm_pos_iff.mpr (ha n)
-  -- Comparing against `1/(‖z‖^{p+1} + 1)` rather than `1/‖z‖^{p+1}` keeps the
-  -- constant positive at `z = 0`, avoiding a case split.
-  have hc : (0 : ℝ) < 1 / (‖z‖ ^ (p + 1) + 1) := by positivity
-  have hev : ∀ᶠ n in Filter.atTop,
-      ‖weierstrassFactor p (z / a n) - 1‖ ≤ ‖z‖ ^ (p + 1) * (1 / ‖a n‖ ^ (p + 1)) := by
-    filter_upwards [hsum.tendsto_atTop_zero.eventually_lt_const hc] with n hn
-    have hA : (0 : ℝ) < ‖a n‖ ^ (p + 1) := pow_pos (hpos n) _
-    have hB : (0 : ℝ) < ‖z‖ ^ (p + 1) + 1 := by positivity
-    have hbig : ‖z‖ ^ (p + 1) + 1 < ‖a n‖ ^ (p + 1) := lt_of_one_div_lt_one_div hA hn
-    have hzn : ‖z / a n‖ ≤ 1 := by
-      rw [norm_div, div_le_one (hpos n)]
-      have hlt : ‖z‖ ^ (p + 1) < ‖a n‖ ^ (p + 1) := by linarith
-      exact le_of_lt (lt_of_pow_lt_pow_left₀ _ (norm_nonneg _) hlt)
-    rw [norm_sub_rev]
-    calc ‖1 - weierstrassFactor p (z / a n)‖ ≤ ‖z / a n‖ ^ (p + 1) :=
-          norm_one_sub_weierstrassFactor_le p hzn
-      _ = ‖z‖ ^ (p + 1) * (1 / ‖a n‖ ^ (p + 1)) := by rw [norm_div, div_pow]; ring
-  have key : Summable (fun n => weierstrassFactor p (z / a n) - 1) :=
-    Summable.of_norm_bounded_eventually_nat (hsum.mul_left _) hev
-  simpa using Complex.multipliable_one_add_of_summable key
-
 /-! ### The `ℕ`-indexed statement was FALSE — refuted, then repaired
 
 An earlier version of `hadamard_factorization` enumerated the zeros as
@@ -253,106 +179,5 @@ The repair existentially quantifies the index type, so `ι = Empty` covers the
 zero-free case. `hadamard_factorization_statement_satisfiable_for_exp` checks
 that the repaired statement really is satisfiable in exactly the case that
 refuted the old one — a regression test, not a restatement. -/
-
-theorem isEntireOfOrderLE_exp : IsEntireOfOrderLE Complex.exp 1 := by
-  refine ⟨Complex.differentiable_exp, 1, 1, one_pos, fun z => ?_⟩
-  rw [Complex.norm_exp]
-  simp only [one_mul, Real.rpow_one]
-  exact Real.exp_le_exp.mpr (Complex.re_le_norm z)
-
-/-- The refutation: for `f = exp`, no `ℕ`-indexed zero enumeration exists. -/
-theorem no_nat_indexed_zero_enumeration_for_exp :
-    ¬ ∃ (a : ℕ → ℂ), ∀ n, Complex.exp (a n) = 0 := by
-  rintro ⟨a, hz⟩
-  exact Complex.exp_ne_zero (a 0) (hz 0)
-
-/-- The repair is satisfiable exactly where the old statement failed. -/
-theorem hadamard_factorization_statement_satisfiable_for_exp :
-    ∃ (p : ℕ) (g : Polynomial ℂ) (ι : Type) (_ : Countable ι) (a : ι → ℂ),
-      (p : ℝ) ≤ 1 ∧ (g.natDegree : ℝ) ≤ 1 ∧
-      (∀ i, a i ≠ 0) ∧ (∀ i, Complex.exp (a i) = 0) ∧
-      (∀ z, Multipliable (fun i => weierstrassFactor p (z / a i)) ∧
-            Complex.exp z
-              = Complex.exp (g.eval z) * ∏' i, weierstrassFactor p (z / a i)) := by
-  refine ⟨0, Polynomial.X, Empty, inferInstance, Empty.elim, by norm_num, ?_,
-    fun i => i.elim, fun i => i.elim, fun z => ⟨?_, ?_⟩⟩
-  · simp [Polynomial.natDegree_X]
-  · exact multipliable_empty
-  · simp
-
-/-- **The `0 ≤ ρ` hypothesis of `hadamard_factorization` is necessary** — without
-    it the statement is FALSE (machine-proved, no `sorry`).
-
-    `IsEntireOfOrderLE f ρ` is satisfiable at negative `ρ`: for `ρ < 0` the
-    exponent `‖z‖^ρ` is bounded above on `‖z‖ ≥ 1` and Mathlib's `rpow` sends
-    `0 ^ ρ` to `0`, so the constant function `1` satisfies it with `A = C = 1`.
-    But the conclusion demands `(p : ℝ) ≤ ρ` for a natural number `p`, and
-    `(p : ℝ) ≥ 0 > ρ`. So the existential cannot be met.
-
-    Classically the order of a nonzero entire function is `≥ 0` by construction,
-    which is why the hypothesis is invisible in the textbooks; here the predicate
-    takes `ρ` as an input, so it has to be said. Same for `(g.natDegree : ℝ) ≤ ρ`.
-    Axioms `[propext, Classical.choice, Quot.sound]`. -/
-theorem hadamard_factorization_needs_nonneg_order :
-    ¬ ∀ (f : ℂ → ℂ) (ρ : ℝ), IsEntireOfOrderLE f ρ → f 0 ≠ 0 →
-        ∃ (p : ℕ) (g : Polynomial ℂ) (ι : Type) (_ : Countable ι) (a : ι → ℂ),
-          (p : ℝ) ≤ ρ ∧
-          (g.natDegree : ℝ) ≤ ρ ∧
-          (∀ i, a i ≠ 0) ∧
-          (∀ i, f (a i) = 0) ∧
-          (∀ z, Multipliable (fun i => weierstrassFactor p (z / a i)) ∧
-                f z = Complex.exp (g.eval z) * ∏' i, weierstrassFactor p (z / a i)) := by
-  intro h
-  have hone : IsEntireOfOrderLE (fun _ => (1 : ℂ)) (-1) := by
-    refine ⟨differentiable_const 1, 1, 1, one_pos, fun z => ?_⟩
-    have hnn : (0 : ℝ) ≤ ‖z‖ ^ (-1 : ℝ) := Real.rpow_nonneg (norm_nonneg z) _
-    have h0 : Real.exp 0 ≤ Real.exp (1 * ‖z‖ ^ (-1 : ℝ)) :=
-      Real.exp_le_exp.mpr (by linarith)
-    simpa using h0
-  obtain ⟨p, -, -, -, -, hp, -⟩ := h _ (-1) hone (by norm_num)
-  have : (0 : ℝ) ≤ (p : ℝ) := Nat.cast_nonneg p
-  linarith
-
-/-- **Hadamard factorization theorem** (the stated-open core, PI-5). An entire
-    function `f` of finite order `ρ` with `f(0) ≠ 0` factors as
-    `f(z) = exp(g(z)) · ∏ₙ Eₚ(z/aₙ)`, where `(aₙ)` enumerates the zeros of `f`
-    (with multiplicity), the genus `p ≤ ρ`, and `g` is a polynomial of degree
-    `≤ ρ`. The canonical product converges. This is the theorem that pins the
-    minimal Faddeev solution `phiBProd` among all `phiBProd·(elliptic)` multiples
-    (epic qou-lbth). Mathlib v4.24.0 lacks it; the proof needs Jensen's formula,
-    zero-counting, and the Weierstrass/Borel–Carathéodory growth machinery.
-
-    NOTE (honest, non-vacuous): the product equation `f z = exp(g z)·∏ₙ Eₚ(z/aₙ)`
-    already forces each `aₙ` to be a zero of `f` (via `weierstrassFactor_eq_zero_iff`)
-    and forces completeness of the zero enumeration (no other zeros on either
-    side), so the theorem is stated in full strength, not weakened.
-
-    NOTE (`0 ≤ ρ`): `IsEntireOfOrderLE` takes `ρ` as an input and is satisfiable
-    at negative `ρ` (the constant `1`), where `(p : ℝ) ≤ ρ` is unsatisfiable for
-    `p : ℕ`.  Without the hypothesis the statement is false —
-    `hadamard_factorization_needs_nonneg_order` proves it.  The classical theorem
-    hides this because the order of a nonzero entire function is `≥ 0` by
-    construction. -/
-class HasHadamardFactorization where
-  factorization : ∀ {f : ℂ → ℂ} {ρ : ℝ},
-    IsEntireOfOrderLE f ρ → f 0 ≠ 0 → 0 ≤ ρ →
-    ∃ (p : ℕ) (g : Polynomial ℂ) (ι : Type) (_ : Countable ι) (a : ι → ℂ),
-      (p : ℝ) ≤ ρ ∧
-      (g.natDegree : ℝ) ≤ ρ ∧
-      (∀ i, a i ≠ 0) ∧
-      (∀ i, f (a i) = 0) ∧
-      (∀ z, Multipliable (fun i => weierstrassFactor p (z / a i)) ∧
-            f z = Complex.exp (g.eval z) * ∏' i, weierstrassFactor p (z / a i))
-
-theorem hadamard_factorization [HasHadamardFactorization] {f : ℂ → ℂ} {ρ : ℝ}
-    (hf : IsEntireOfOrderLE f ρ) (hf0 : f 0 ≠ 0) (hρ : 0 ≤ ρ) :
-    ∃ (p : ℕ) (g : Polynomial ℂ) (ι : Type) (_ : Countable ι) (a : ι → ℂ),
-      (p : ℝ) ≤ ρ ∧
-      (g.natDegree : ℝ) ≤ ρ ∧
-      (∀ i, a i ≠ 0) ∧
-      (∀ i, f (a i) = 0) ∧
-      (∀ z, Multipliable (fun i => weierstrassFactor p (z / a i)) ∧
-            f z = Complex.exp (g.eval z) * ∏' i, weierstrassFactor p (z / a i)) :=
-  HasHadamardFactorization.factorization hf hf0 hρ
 
 end HadamardFactorization

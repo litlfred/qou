@@ -1,7 +1,7 @@
 import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal.MemSegmentOfX
 import BraidKnotOctonion.Topology.PL.BraidClosure
 import BraidKnotOctonion.Topology.PL.BraidClosureUnknot
-import QOU.Transcendental.BraidKnotOctonion.UnknotReal
+import QOU.Transcendental.BraidKnotOctonion.UnknotReal.RectDeltaEquivUnknot
 -- mathlib-contrib candidate
 /-
 Copyright (c) 2026 QOU contributors. All rights reserved.

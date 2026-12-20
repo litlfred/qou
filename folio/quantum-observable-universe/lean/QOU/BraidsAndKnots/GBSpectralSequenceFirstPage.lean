@@ -4,9 +4,9 @@ import QOU.BraidsAndKnots.LengthSpectralSequenceH3
 /-!
 # `QOU.BraidKnot.FirstPage` — the zeroth page of the length spectral sequence is the graded algebra's Hochschild complex
 
-LaTeX label: `rem:gb-spectral-sequence-first-page` (interpreting `prop:gb-spectral-sequence`;
-bean `qou-6ks0`). This file formalises the *argument* of the remark up to the step
-`E₁ = H(E₀)`, which is cited ([weibel1994] §5.4).
+LaTeX label: `prop:gb-spectral-sequence`, part (2)
+(bean `qou-6ks0`). This file formalises the argument of part (2) up to the step
+`E₁ = H(E₀)` ([weibel1994] §5.4), which is `GBSpectralSequenceE1`.
 
 **Setting (ring-first).** `R` is a commutative ring and `W` a finite type indexing a basis
 `{b_w}` of an `R`-algebra, given by its structure constants `c u w v` (the coefficient of `b_v`
@@ -44,10 +44,10 @@ pre-transcription stage `T2`: structure constants, no module or basis API. The e
   `d1` notation of that file, and `nc_proj_d1` the nil-Coxeter case.
 * `gb_spectral_sequence_first_page` — the bundle.
 
-**Not formalised here.** `E₁ = H(E₀)` for a filtered cochain complex ([weibel1994] §5.4), so
-that the theorem above gives `E₁^{p,k} = HH^k(B, B)_p`; and the instance for general `n`, which
-needs `H_n(R, q)` with its `T_w`-basis indexed by `S_n` and the multiplication rule
-`T_u T_w = T_{uw} + (lower length)` ([geckpfeiffer2000] §4.4) in Lean.
+**Elsewhere.** `E₁ = H(E₀)` for a filtered cochain complex ([weibel1994] §5.4), so that the
+theorem above gives `E₁^{p,k} = HH^k(B, B)_p`, is `GBSpectralSequenceE1`; the instance for
+general `n` (`H_{n+1}(R, q)` with its `T_w`-basis indexed by `S_{n+1}`) is
+`GBSpectralSequenceHecke` and `GBSpectralSequencePerm`.
 
 Ring-first: no field, no fraction, no matrix type, no `classical`; the only case splits are on
 integer equalities of weights.
@@ -384,7 +384,7 @@ theorem nc_isLengthFiltered_and_graded :
 end LengthSpectralSequence.H3
 
 open FirstPage in
-/-- **`rem:gb-spectral-sequence-first-page`, the identification of `E₀` (bundle).** For every
+/-- **`prop:gb-spectral-sequence` (2), the identification of `E₀` (bundle).** For every
 length-filtered algebra given by structure constants `c` in a basis indexed by a finite `W`:
 
 1. `d` preserves `F^p`;
@@ -394,7 +394,7 @@ length-filtered algebra given by structure constants `c` in a basis indexed by a
 4. `proj ℓ p ∘ d_A = d_B ∘ proj ℓ p` on `F^p` (so `d₀ = d_B` on `gr^p`);
 5. for `H₃(R, q)` the hypothesis holds and `B` is the nil-Coxeter algebra `NC₃`.
 
-`E₁ = H(E₀)` is cited ([weibel1994] §5.4), not formalised here. -/
+`E₁ = H(E₀)` ([weibel1994] §5.4) is `GBSpectralSequenceE1`. -/
 theorem gb_spectral_sequence_first_page (R : Type*) [CommRing R] :
     (∀ {W : Type*} [Fintype W] (ℓ : W → ℤ) (c : W → W → W → R), IsLengthFiltered ℓ c →
       ∀ (p : ℤ) (k : ℕ) (f : (Fin k → W) → W → R), InF ℓ p f →

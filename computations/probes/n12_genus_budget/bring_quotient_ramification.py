@@ -20,6 +20,7 @@ from itertools import permutations
 from fractions import Fraction
 from collections import Counter
 import json, sys
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 N = 5
 ELTS = list(permutations(range(N)))
@@ -104,4 +105,4 @@ hit = [r for r in table if all(r['profile'].get(c, 0) == 1 for c in (1, 2, 3))]
 out = dict(n_subgroups=len(subgroups), special_points_by_stabiliser_order=dict(special),
            quotients=table, genus1=[r for r in table if r['genus'] == 1],
            profile_123_found=bool(hit), prediction_confirmed=not hit)
-print(json.dumps(out, indent=1))
+print(json.dumps(q0_stamped(out, "independent", 'exact character theory of S5 on the Bring curve; reads no q0'), indent=1))

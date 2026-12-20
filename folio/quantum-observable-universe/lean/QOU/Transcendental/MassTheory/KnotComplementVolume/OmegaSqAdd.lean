@@ -3,6 +3,7 @@ import QOU.Transcendental.MassTheory.HyperbolicManifoldVolume
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant.EdgeTwo
 import QOU.Transcendental.BraidKnotOctonion.Clausen
+import QOU.Transcendental.BraidKnotOctonion.Clausen.HasDerivAtCl2
 import QOU.Transcendental.BraidKnotOctonion.BlochWignerNonneg
 
 /-!
