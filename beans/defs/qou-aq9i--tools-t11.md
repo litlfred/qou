@@ -48,4 +48,5 @@ Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platfo
 
 Re-checked against today's repos: 11 of the 12 forks listed in October still exist in qou (qa-agent-drain-queue was retired in October).
 1. `scripts/setup-elan-symlinks.sh`: still byte-identical to `cat-harness-tools/scripts/setup-elan-symlinks.sh`. Retired to fsh-guts (`retired-scripts/t11-forks`), and the SessionStart hook runs the platform copy after `mount-fsh-guts.sh`. PR #16441, issue #16440.
-Next: `scripts/install-beans.sh`; then lean-env.sh, setup-lean-toolchain.sh and lean-build-bg.sh, which need platform PRs first because qou is ahead.
+2. `scripts/install-beans.sh`: the platform copy now covers the fork and more; retired to fsh-guts, five references repointed. PR #16443, issue #16442.
+Next: lean-env.sh, setup-lean-toolchain.sh and lean-build-bg.sh, which need platform PRs first because qou is ahead.
