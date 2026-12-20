@@ -593,6 +593,8 @@ import QOU.BraidsAndKnots.FuchsianFormal
 import QOU.BraidsAndKnots.GBSpectralSequenceFiltration
 import QOU.BraidsAndKnots.GBSpectralSequenceFirstPage
 import QOU.BraidsAndKnots.GBSpectralSequenceHecke
+import QOU.BraidsAndKnots.GBSpectralSequenceHeckeExists
+import QOU.BraidsAndKnots.GBSpectralSequencePerm
 import QOU.BraidsAndKnots.GLnKZAlgebra
 import QOU.BraidsAndKnots.GLnResidues
 import QOU.BraidsAndKnots.GammaGammaEndpointSelection
