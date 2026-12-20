@@ -18,7 +18,6 @@
     "papers/quantum-observable-universe/blocks/prop-skein-polynomial-transfer-matrix",
     "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form"
   ],
-  "proofSketch": true,
   "text": "skein-finiteness-bound-proof.md",
   "provenance": "authored"
 }
