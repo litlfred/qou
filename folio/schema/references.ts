@@ -1116,6 +1116,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Rosso–Jones 1993 ──────────────────────────────────────────
   { id: "rosso-jones1993" },
 
+  // ── Scharlemann–Thompson 1989 (link genus, Conway moves) ──
+  { id: "scharlemann-thompson1989" },
+
   // ── Kazhdan–Lusztig 1979 ──────────────────────────────────────
   { id: "kazhdan-lusztig1979" },
 
@@ -1793,6 +1796,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bohr-mottelson-pines1958" },
   { id: "racah1943" },
   { id: "kerman1961" },
+  { id: "richardson1963" },
+  { id: "dukelsky-pittel-sierra2004" },
+  { id: "bohr-mottelson1969" },
+  { id: "talmi1993" },
   { id: "strutinsky1967" },
   { id: "bohr-wheeler1939" },
   { id: "hasse-myers1988" },
@@ -3460,6 +3467,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "walecka1974" },
   { id: "serot-walecka1986" },
   { id: "vautherin-brink1972" },
+  { id: "xu-li-chen-ko2010" },
   { id: "moller1995" },
   { id: "tetali1991" },
   { id: "hirani2003" },
@@ -4415,6 +4423,19 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "ding-king-liu2019-a5-modular" },
   { id: "ludl-grimus2015-quark-texture-zeros" },
   { id: "chen-fallbacher-mahanthappa-ratz-trautner2014" },
+  // 2026-12-18: electroweak-vev attack prior art, entries verified against the arXiv listing
+  // (docs/audits/2026-12-18-ew-vev-attack.md). Unverified fields are named in each note.
+  // Hand-added to references.bib in fc175bcc0f1, dropped by a --write regeneration in
+  // 3c572585b22, restored here.
+  { id: "quigg-shrock-2009" },
+  { id: "lopezcastro-pestieau-2007" },
+  { id: "lopezcastro-pestieau-2013" },
+  { id: "martin-ruizruiz-2001" },
+  { id: "witten1992-2d-revisited" },
+  { id: "aganagic-ooguri-saulina-vafa-2005" },
+  { id: "hill-simmons-2003" },
+  { id: "nink-reuter-2013" },
+  { id: "stevan2010" },
   // 2026-12-18: free courses cited as further reading in Volume II (owner, thread "Reorganise the paper into Mechanics, Elements, Empirical").
   { id: "tong-sm-lectures" },
   { id: "quevedo-schachner2024" },
@@ -4425,6 +4446,25 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "wess-zumino1991" },
   { id: "vakil-foag2023" },
   { id: "hilbert1890" },
+  { id: "furey-hughes2024trialities" },
+  { id: "furey2026nested" },
+  { id: "furey2025superalgebra" },
+  { id: "bachu2023onshell" },
+  { id: "abu-ajamieh2021higgs" },
+  { id: "furey2024roadmapI" },
+  { id: "furey2024roadmapII" },
+  { id: "furey2024roadmapIII" },
+  // Entries main added as JSON without an ORDER line (2026-12-19).
+  { id: "belkale-fakhruddin-mukhopadhyay2023" },
+  { id: "brochier-jordan-snyder2018" },
+  { id: "etingof-geer2006" },
+  { id: "gasser-rusetsky-scimemi2003" },
+  { id: "geer-patureau-mirand-virelizier2011" },
+  { id: "itoh2015-q-schur-weyl" },
+  { id: "koelink1996lectures" },
+  { id: "mathas-soriano2006" },
+  { id: "toledano-laredo2000" },
+  { id: "wick-wightman-wigner1952" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

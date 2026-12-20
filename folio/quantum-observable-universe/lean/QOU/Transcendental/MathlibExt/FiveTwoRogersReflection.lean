@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.DilogReflection
+import QOU.Transcendental.MathlibExt.DilogReflection.LiTwoSumSubTwoLiTwoHalf
 
 /-!
 # Rogers reflection, from the corpus's real `LiTwo`
