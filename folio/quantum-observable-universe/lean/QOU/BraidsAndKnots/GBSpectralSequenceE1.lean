@@ -44,9 +44,11 @@ cochains of the graded algebra `B`, `hom` the weight-`p` ones, `π = proj ℓ p`
 The bijection is stated without quotient types, as the three facts that make the induced map
 well defined, onto and injective (the quotient-free form keeps the file at pre-transcription
 stage `T2`: no `Module`, `Submodule` or quotient). The facts surjectivity and the kernel do not
-use `d ∘ d = 0`; only the well-definedness `B₀^p + Z₀^{p+1} ⊆ Z₁^p` does, and it is stated with
-`d ∘ d = 0` as a hypothesis (for the Hochschild complex in coordinates, `coordDiff`, the identity
-`d ∘ d = 0` is not formalised in the repository).
+use `d ∘ d = 0`; only the well-definedness `B₀^p + Z₀^{p+1} ⊆ Z₁^p` does, and here it is stated
+with `d ∘ d = 0` as a hypothesis. `GBSpectralSequenceDSquared` proves `d ∘ d = 0` for the
+coordinate Hochschild coboundary of every associative table and the associativity of the Hecke
+and nil-Coxeter tables, and states the result with no hypothesis
+(`PermLength.perm_hecke_e1_eq_hh_nilCoxeter_full`).
 
 Ring-first: no field, no fraction, no matrix type, no `classical`.
 -/
