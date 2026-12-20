@@ -340,3 +340,5 @@ Merged #16129 and #16141. qou-pz4m completed.
 - 2026-12-20 17:16Z: PR #16347 merged (4 convention-C self-stale witnesses re-run under D) and PR #16349 merged (b4 classical-half probe reads the convention-D trace). Work item qou-w3dm.
 
 - 2026-12-20 17:42Z: PR #16367 merged (Wenzl LR tr_M witness and its 1ppb cross-check re-run with the LR binary). Work item qou-w3dm.
+
+- 2026-12-20 18:15Z slice 04 (carriers thread): 63xn Milnor PR #16355 + draft #16450; 86jb KZ flatness note in #16355, monodromy not started.
