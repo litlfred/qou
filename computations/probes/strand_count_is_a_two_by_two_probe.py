@@ -17,7 +17,7 @@ That evidence is correct and check 8 re-verifies it. The CONCLUSION drawn from
 it is not, because it is a claim about one FILE promoted to a claim about the
 CORPUS. A content block --
 
-    folio/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.md:3
+    folio/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.md:3
     "atomic braid $\\mathcal{B}_K \\in B_{n}$, where $n = 3A + Z$"
 
 -- asserts a braid-group element on `3A + Z` strands. `B_n` is the braid group;
@@ -104,7 +104,7 @@ SITES = {
         ("computations/hecke/hecke_3a_weights.py", "H_{3A}"),
     ],
     "3A+Z": [
-        ("folio/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.md", "3A + Z"),
+        ("folio/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.md", "3A + Z"),
         ("computations/electron_sigma_f_chain.py", "3A + Z"),
     ],
 }
@@ -133,7 +133,7 @@ def main() -> int:
     # --- 2. one symbol, two counts, register is a disputant ----------------
     print("CHECK 2 -- the collision is on the symbol \\mathcal{B}_K")
     reg = read("folio/quantum-observable-universe/notation/notation-register-table3-data.md")
-    gbnf = read("folio/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.md")
+    gbnf = read("folio/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.md")
     coll = read("folio/quantum-observable-universe/notation/notation-collisions.md")
     reg_bk = r"\mathcal{B}_K \in H_{3A}(q)" in reg
     gbnf_bk = (r"\mathcal{B}_K \in B_{n}" in gbnf) and ("3A + Z" in gbnf)
