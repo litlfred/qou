@@ -27,9 +27,13 @@ embedding and reports whatever it gives (formalize-first: NO scan-over-embedding
 Computed exactly via the symbolic Hoefsmit engine (`hoefsmit_symbolic`). Findings
 (see docs/audits/2026-06-19-bn-bp-brane-tower-parity-obstruction.md):
 
-  1. n=3 VALIDATES: reproduces the three Lean-proved closed forms and the canonical
-     BAR_ODD_COEFFS exactly; the §4a physical-weight single-x residual is 6.84%
-     (x*≈4.5249), matching the harness on main.
+  1. n=3 VALIDATES: reproduces the three Lean-proved closed forms and their bar-odd
+     coefficients exactly. 2026-12-20: on the canonical alternating-core words the
+     (2,1) form is (q⁴+1)(q²−1)(2q¹²−5q¹⁰+5q⁸−5q⁶+5q⁴−5q²+2)/(4q⁹) (the paper
+     block was restated; the grouped word gave −(q⁴+1)(q²−1)/(4q³)), and the §4a
+     physical-weight single-x residual at n=3 moves from 6.84% (x*≈4.5249, grouped
+     word) to 255.57% (x*≈5.2703). The q-beta §4a harness still carries the
+     grouped-word coefficients; that is a separate follow-up.
   2. bar-involution invariant HOLDS: bar-odd coeffs of χ_{λ'} = −(bar-odd of χ_λ);
      the embedding passes the structural gate.
   3. PARITY OBSTRUCTION: the bar-odd order-parity ALTERNATES with A — odd {1,3,5} at
@@ -72,7 +76,9 @@ def conjugate(shape):
 # anchor-independent), reproduced from qbeta_reeb_tower_jacobi_anger_physical_weight.
 CANON_BAR_ODD_N3 = {
     (3,): {3: (-1, 4), 5: (-1, 4)},
-    (2, 1): {1: (1, 2), 3: (-1, 2)},
+    # (2,1) on the canonical alternating-core words (2026-09-05 word ruling),
+    # restated 2026-12-20; the grouped-word values were {1: 1/2, 3: -1/2}.
+    (2, 1): {1: (10, 1), 3: (-17, 2), 5: (6, 1), 7: (-7, 2), 9: (1, 1)},
     (1, 1, 1): {3: (-1, 4), 5: (-1, 4)},
 }
 
@@ -132,7 +138,9 @@ def main():
     log("=== n=3 (A=1): validate vs proved closed forms ===")
     closed = {
         (3,): -(Q**2 + 1)**2 * (Q**2 - 1) / (4 * Q),
-        (2, 1): -(Q**4 + 1) * (Q**2 - 1) / (4 * Q**3),
+        # canonical alternating-core words; restated 2026-12-20
+        (2, 1): (Q**4 + 1) * (Q**2 - 1) * (2*Q**12 - 5*Q**10 + 5*Q**8 - 5*Q**6
+                                          + 5*Q**4 - 5*Q**2 + 2) / (4 * Q**9),
         (1, 1, 1): -(Q**2 + 1)**2 * (Q**2 - 1) / (4 * Q**5),
     }
     n3_bar = {}

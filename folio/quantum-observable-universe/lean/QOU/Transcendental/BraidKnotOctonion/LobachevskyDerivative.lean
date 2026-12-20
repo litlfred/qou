@@ -53,6 +53,7 @@ Archimedean step: T1 `hasDerivAt_Lob` (T1: analyticity in a continuous variable;
 import Mathlib.Tactic
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 import QOU.Transcendental.BraidKnotOctonion.Clausen
+import QOU.Transcendental.BraidKnotOctonion.Clausen.HasDerivAtCl2
 
 namespace QOU.Archimedean
 open _root_.ClausenFunctionMathlibFiller

@@ -271,7 +271,10 @@ export)
   done
   ;;
 accuracy)
-  python3 -c "import mpmath" >/dev/null 2>&1 || python3 -m pip install --quiet mpmath
+  # The scorecard refuses qou_substrate's float64 fallback (exit 2) unless the whole
+  # exact stack imports: mpmath, python-flint and scipy (generate-accuracy-scorecard.py).
+  python3 -c "import mpmath, flint, scipy" >/dev/null 2>&1 \
+    || python3 -m pip install --quiet mpmath python-flint scipy
   # Owner ruling 2026-11-27: no red gates except JSON-LD KG publication. The page is
   # rendered from the current witnesses; the strict --check (ACCURACY.md drift,
   # stale witnesses) is reported to QA and never stops the publish.
