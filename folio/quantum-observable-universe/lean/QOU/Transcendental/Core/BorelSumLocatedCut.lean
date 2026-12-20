@@ -1,5 +1,6 @@
 import QOU.Transcendental.Core.GeometricSeriesLocatedCut.ConvergesToTsumOfAbsLeGeometric
 import QOU.Transcendental.MathlibExt.BorelLaplace
+import QOU.Transcendental.MathlibExt.BorelLaplace.BorelSumEqTsum
 
 /-!
 # The Borel–Laplace sum `borelSum a z` as a located cut
