@@ -38,6 +38,7 @@
   -- Ref: [zagier1986], [milnor1982], [neumann-zagier1985]
 -/
 import QOU.Transcendental.BraidKnotOctonion.KummerDilogHalf
+import QOU.Transcendental.BraidKnotOctonion.KummerDilogHalf.KummerUnitCircle
 import QOU.Transcendental.BraidKnotOctonion.IdealTetLawOfSines
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavity
 

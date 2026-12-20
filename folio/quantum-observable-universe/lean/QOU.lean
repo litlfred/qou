@@ -3217,6 +3217,11 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevTailBound
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowAssembly
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowSum
 import QOU.Transcendental.BraidKnotOctonion.KummerDilogHalf
+import QOU.Transcendental.BraidKnotOctonion.KummerDilogHalf.ExpMemNotCut
+import QOU.Transcendental.BraidKnotOctonion.KummerDilogHalf.HasDerivAtCLiTwoExtExp
+import QOU.Transcendental.BraidKnotOctonion.KummerDilogHalf.HasDerivAtImCLiTwoExtExp
+import QOU.Transcendental.BraidKnotOctonion.KummerDilogHalf.ImCLiTwoExtExp
+import QOU.Transcendental.BraidKnotOctonion.KummerDilogHalf.KummerUnitCircle
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial.RayIm
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial.RayArg
