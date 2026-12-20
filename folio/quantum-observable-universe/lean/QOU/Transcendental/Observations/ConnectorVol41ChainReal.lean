@@ -31,6 +31,9 @@ Status of the topological inputs of `PuncturedTorusBundleCitations`:
 -- Ref: [gueritaud2006] F. Guéritaud, Geom. Topol. 10 (2006) 1239-1284
 -- Ref: [futer-gueritaud-angled] D. Futer, F. Guéritaud, Thm 1.2
 -- Ref: [thurston1978] Ch. 4
+
+Archimedean step: T3 `m004GluingData_exp_eq_m004Exp`. The remaining 4 statement(s) of this file are one per module in the `ConnectorVol41ChainReal/` chain; import `QOU.Transcendental.Observations.ConnectorVol41ChainReal.M004MaxEqVOL41` for all of them.
+
 -/
 
 namespace QOU.Observations.ConnectorVol41Chain
@@ -38,46 +41,6 @@ namespace QOU.Observations.ConnectorVol41Chain
 open Matrix QOU.Transcendental.BraidKnotOctonion.RivinAffineSlice QOU.MathlibExt
 
 theorem m004GluingData_exp_eq_m004Exp : m004GluingData.exp = m004Exp := rfl
-
-/-! ### The `m004` volume maximum -/
-
-/-- `6 Λ(π/3) = 2·Cl₂(π/3)`. -/
-theorem six_Lob_pi_div_three :
-    6 * BlochWignerLobachevsky.Lob (Real.pi / 3) = 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) := by
-  have h := BlochWignerLobachevsky.three_Lob_pi_div_three
-  unfold BlochWignerLobachevsky.Lob
-  linarith
-
-/-- The regular structure maximises the Casson–Rivin functional on the `m004` slice
-(non-strict form, every feasible point). -/
-theorem m004_reg_is_max {θ : Fin 2 → Fin 3 → ℝ}
-    (hθ : θ ∈ posTriangulationAngles 2 ∩
-      (gluingAngleAffineSlice m004GluingData : Set (Fin 2 → Fin 3 → ℝ))) :
-    cassonRivinVolume θ ≤ cassonRivinVolume m004RegAngles := by
-  by_cases h : θ = m004RegAngles
-  · rw [h]
-  · exact (m004_regular_strict_global_maximizer hθ h).le
-
-/-- Every maximiser on the `m004` slice is the regular structure, and the maximum is
-`2·Cl₂(π/3) = VOL_4_1`. -/
-theorem m004_max_value {θ : Fin 2 → Fin 3 → ℝ}
-    (hθ : θ ∈ posTriangulationAngles 2 ∩
-      (gluingAngleAffineSlice m004GluingData : Set (Fin 2 → Fin 3 → ℝ)))
-    (hmax : ∀ θ' ∈ posTriangulationAngles 2 ∩
-      (gluingAngleAffineSlice m004GluingData : Set (Fin 2 → Fin 3 → ℝ)),
-        cassonRivinVolume θ' ≤ cassonRivinVolume θ) :
-    θ = m004RegAngles ∧ cassonRivinVolume θ = 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) := by
-  have hreg : θ = m004RegAngles := by
-    by_contra hne
-    have hlt := m004_regular_strict_global_maximizer hθ hne
-    have hle := hmax _ m004RegAngles_mem
-    linarith
-  refine ⟨hreg, ?_⟩
-  rw [hreg, cassonRivinVolume_m004RegAngles, six_Lob_pi_div_three]
-
-theorem m004_max_eq_VOL_4_1 :
-    cassonRivinVolume m004RegAngles = QOU.Knot.FigureEightVolume.VOL_4_1 := by
-  rw [cassonRivinVolume_m004RegAngles, six_Lob_pi_div_three]; rfl
 
 open QOU.Observations.LayeredTriangulation (LR RL_isConj_LR)
 
@@ -240,5 +203,6 @@ theorem citations_with_nonAnosov_nonempty :
    fun A hA => by
      have : ¬ 2 < |trace (A : Matrix (Fin 2) (Fin 2) ℤ)| := not_lt.mpr hA
      simp [this]⟩
+
 
 end QOU.Observations.ConnectorVol41Chain
