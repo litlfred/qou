@@ -1,0 +1,19 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "diiura-hagedorn-meloni2015",
+  "type": "article-journal",
+  "title": "Lepton mixing from the interplay of the alternating group $A_5$ and CP",
+  "author": [
+    { "family": "Di Iura", "given": "A." },
+    { "family": "Hagedorn", "given": "C." },
+    { "family": "Meloni", "given": "D." }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "volume": "2015",
+  "issue": "08",
+  "page": "037",
+  "issued": { "date-parts": [[2015]] },
+  "DOI": "10.1007/JHEP08(2015)037",
+  "URL": "https://arxiv.org/abs/1503.04140",
+  "note": "VERIFIED 2026-12-19 against the arXiv API record for 1503.04140 (title, authors, DOI). Residual-symmetry principle for A5 with CP, cited by rem:ckm-coupling-line-stabiliser. Light ingest: metadata only."
+}

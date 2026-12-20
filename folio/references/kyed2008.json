@@ -1,0 +1,12 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kyed2008",
+  "type": "article",
+  "title": "L^2-Betti numbers of coamenable quantum groups",
+  "author": [
+    { "family": "Kyed", "given": "David" }
+  ],
+  "issued": { "date-parts": [[2008]] },
+  "note": "Thm 4.3-4.4: the Kesten criterion of Skandalis, proved by Banica (Representations of compact quantum groups and subfactors, J. reine angew. Math. 509, 1999): a compact quantum group is coamenable iff the dimension n_u of a generating corepresentation lies in the spectrum of Re chi(u). Section 7: A_o(2) is coamenable (Banica 1999, Fusion rules for representations of compact quantum groups, Expo. Math. 17, 5.1). Consumed by FibreCoamenability.lean. Added 2026-12-13 from arXiv 0704.1582v4; journal reference not checked.",
+  "URL": "https://arxiv.org/abs/0704.1582"
+}
