@@ -13,6 +13,10 @@ It counts, per Lean file and after comments and strings are stripped:
   type      the identifier `Matrix` (type, `Matrix.mul_apply`, `open Matrix`, ...)
   literal   a matrix literal `!![` (an entry-by-entry coordinate definition)
 
+Not counted: `Matrix.cons_val*`, `Matrix.vecCons`, `Matrix.vecHead`,
+`Matrix.vecTail`, the lemmas of the `![…]` vector notation (Fin-indexed tuples,
+not matrices).
+
 Blind spots, by design: `Fin n → Fin n → R` written without `Matrix`; `Mat`
 abbreviations defined elsewhere; matrices reached only through a Mathlib lemma.
 
@@ -45,7 +49,12 @@ _spec.loader.exec_module(_tba)
 strip_comments = _tba.strip_comments
 
 RX = {
-    "type": re.compile(r"(?<![\w.'])Matrix(?![\w'])"),
+    # `Matrix.cons_val*`, `Matrix.vecCons`/`vecHead`/`vecTail` are the `![…]` vector
+    # notation (Fin-indexed tuples), not matrices: they are not counted.
+    "type": re.compile(
+        r"(?<![\w.'])Matrix(?![\w'])"
+        r"(?!\.(?:cons_val[\w']*|vecCons|vecHead|vecTail)(?![\w']))"
+    ),
     "literal": re.compile(r"!!\["),
 }
 KINDS = list(RX)
@@ -80,6 +89,9 @@ def selftest() -> int:
         ("-- Matrix\n/- Matrix -/\ndef s := \"Matrix\"", {}),
         ("def m := MatrixX 3\ndef n := x.Matrixy", {}),
         ("variable (f : Module.End R M)\n#check LinearMap.trace", {}),
+        ("simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val']", {}),
+        ("simp [Matrix.vecCons, Matrix.vecHead, Matrix.vecTail]", {}),
+        ("simp [Matrix.cons_val_zero, Matrix.mul_apply]", {"type": 1}),
     ]
     bad = 0
     for src, want in cases:
