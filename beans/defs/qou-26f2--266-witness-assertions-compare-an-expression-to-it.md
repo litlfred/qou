@@ -2,13 +2,13 @@
 # qou-26f2
 $schema: bean/1.0.0
 title: 266 witness assertions compare an expression to itself and pass by construction
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T23:58:15Z
-updated_at: 2026-12-19T02:32:48Z
+updated_at: 2026-12-20T14:40:00Z
 parent: qou-5vkl
 ---
 
@@ -567,3 +567,7 @@ Re-measured on main: 38 tautological assertions of 6,444 (was 266). Not closed.
 
 ## 2026-12-19 — progress (thread "Drain work items on epics")
 Batch 1, PR #15745 (merged 02:26Z): Todd recurrence probe, 2 sites, ratchet 38 -> 36. Batch 2, PR #15747 (open): w10 EM probe, 3 sites, ratchet 36 -> 33. Left for later: gg_four_strand_j4 (a re-run here drops the pyhecke_native provenance), q_plancherel_vs_y_lambda (7 sites), status-flag sites (mobius TOPOLOGY_NOT_VERIFIED, a4 magnitude_closed_by_this_probe), and the witness_reproducibility_check self-test fixture, which stays by design. Re-run producers with QOU_OUTPUT_DPS set to the committed witness's output_dps.
+
+## 2026-12-20 batch 3 (thread "Drain the stability backlog chores")
+Census on main bfe1195568: 25 tautological (ratchet --max 25). Branch claude/26f2-tautological-batch-2026-12-20 fixes 2: mu4_magnitude_gap_anatomy_probe (now asserts mu3 misses its target) and mobius_cross_energy_borromean (a recorded gap, now a data field). Ratchet 25 -> 23.
+Held back: heavy_isotope_binding_error_anatomy. Its assertion fix is easy, but a re-run on main moves its data a lot (model B/A at D 1.124 -> 1.051; the 4He-to-6Li model drop 0.21 -> 0.46), and its description hardcodes the old numbers (+36.5% at 6Li). The witness is stale against the current qou_mass, and its 40Ca check already fails on main (rc=1). That needs its own re-run and a description rewrite, not a tautology fix.

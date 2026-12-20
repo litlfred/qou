@@ -102,3 +102,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
+
+## 2026-12-20 re-measure on main d50adb012f (thread "Drain the stability backlog chores")
+The audit is not wired into precision-gates.sh or staleness-gates.sh, and a fresh run fails both of its assertions (100+ divergent A literals). The three blind spots are unchanged: quotes required, A/B prefix, computations/ only. The wired q0 gates (q0_value_drift_audit.py, q0_anchor_consistency_audit.py, q0_anchor_ratchet.py) read witness fields, not source literals, so no wired gate sees a bare float q0 literal in source. Widening needs the triage classes extended first (as this item says), so it is not a drive-by. Not claimed.

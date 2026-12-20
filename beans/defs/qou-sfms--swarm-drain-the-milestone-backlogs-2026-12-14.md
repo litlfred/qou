@@ -316,3 +316,6 @@ Lane pass done: pz4m narrowed to its Lean defect (owner card P in this thread); 
 
 ## 2026-12-20 14:00Z batch D log
 Completed gpwr (pre-fix GP witnesses reproduce exactly) and qou-4pdh (Q_MP is 236 bits on main). qou-09lg narrowed. qou-515v claimed, fixed at the AME generator, PR next.
+
+## 2026-12-20 14:40Z batch D log
+qou-515v PR #16107 to the steward. qou-26f2 batch 3 (ratchet 25 -> 23) on branch claude/26f2-tautological-batch-2026-12-20. qou-2whe re-measured and narrowed.
