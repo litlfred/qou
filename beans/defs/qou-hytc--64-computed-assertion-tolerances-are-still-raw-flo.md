@@ -73,3 +73,6 @@ On main today: 9 computed (6+ significant-digit) float64 tolerances in 8 witness
 
 ## 2026-12-20: claimed (thread "Drain the stability backlog chores")
 Measured on main: 6 computed float tolerances left. Fixing the molecular-trefoil-scan tolerances first (exact decimal strings).
+
+## 2026-12-20: molecular-trefoil-scan done in PR #16166 (narrowed)
+Molecular-trefoil-scan tolerances are exact decimal strings now; the producer was re-run and its values are unchanged. Remaining computed float tolerances on main: binding-energy-scale-probe (abs err_qb), aoperator_a5_crosscheck (denom*1e-8; its source comment defers this on purpose), and qbeta-5two-masbaum-block-row (float(trunc_bound)). Each needs a producer re-run. q-beta-predicted is left alone because its producer is retired.
