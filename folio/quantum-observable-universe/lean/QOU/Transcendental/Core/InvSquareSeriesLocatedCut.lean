@@ -3,6 +3,7 @@ import Mathlib.Analysis.Normed.Group.InfiniteSum
 import QOU.Core.CutLimit
 import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
 import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit
+import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit.PartialProductLogEqMseries
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadVolumeConjecture
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge
 import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements

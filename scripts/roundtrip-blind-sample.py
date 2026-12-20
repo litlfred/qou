@@ -216,6 +216,11 @@ def main():
             prefix = clean[line_start:m.start()]
             if re.search(r'\b(let|haveI|have|letI)\b', prefix):
                 continue
+            # A named argument `(n := n)` sits inside brackets; the declaration's
+            # own `:=` is at bracket depth 0 (pass 4 cut three statements short).
+            before = clean[:m.start()]
+            if sum(before.count(c) for c in "([{⟨") > sum(before.count(c) for c in ")]}⟩"):
+                continue
             cut = m; break
         if cut is None:
             head, proof = clean, ""
