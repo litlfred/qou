@@ -78,7 +78,7 @@
   "QOU/Transcendental/BraidKnotOctonion/LobTaylorSaddle.lean": 6,
   "QOU/Transcendental/BraidKnotOctonion/LobachevskyDerivative.lean": 7,
   "QOU/Transcendental/BraidKnotOctonion/LogFactorialStirling.lean": 1,
-  "QOU/Transcendental/BraidKnotOctonion/LogSineSharpConstant.lean": 8,
+  "QOU/Transcendental/BraidKnotOctonion/LogSineSharpConstant.lean": 0,
   "QOU/Transcendental/BraidKnotOctonion/LogSineSingularPart.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/M004VolumeMaximum.lean": 3,
   "QOU/Transcendental/BraidKnotOctonion/M1DescentDPPConvergence.lean": 2,
