@@ -339,7 +339,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-20 (commit \href{https://github.com/litlfred/qou/commit/717c6e2c3e243a450420a9a89efa5e1ae1d34974}{\texttt{717c6e2c3}})}
+\date{2026-12-20 (commit \href{https://github.com/litlfred/qou/commit/4e9cc815faf5e91ab248150e5777e51feab69c9a}{\texttt{4e9cc815f}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-20 (commit \href{https://github.com/litlfred/qou/commit/717c6e2c3e243a450420a9a89efa5e1ae1d34974}{\texttt{717c6e2c3}})}
+{\large 2026-12-20 (commit \href{https://github.com/litlfred/qou/commit/4e9cc815faf5e91ab248150e5777e51feab69c9a}{\texttt{4e9cc815f}})}
 \end{center}
 
 \vspace{0.8em}
@@ -37979,6 +37979,33 @@ Items 1–7 use no rigidity, trace or pivotal structure. Item 8 takes the trace 
 
 $\square$
 \end{proposition}
+
+\begin{definition}[{Higgs bidoublet vacuum $X_H = A^{(H)} \otimes A^{(H)*}$}]
+  \label{def:higgs-bidoublet-vacuum}
+  \blockannot[compiled]{def:higgs-bidoublet-vacuum}{QOU.Gravity.HiggsBidoublet.bidoubletVacuum}{quantum-observable-universe/knots-particles-confinement/higgs-bidoublet-vacuum.md}
+  \uses{prop:higgs-vacuum-residual-idempotent, conj:g-action-on-aether}
+Let $\mathbf{C}$ be a $K$-linear monoidal category, let $A^{(H)}$ be the Higgs object of \hyperref[conj:g-action-on-aether]{the $G$-action conjecture}, and let $A^{(H)*}$ be a two-sided dual, with coevaluation $\eta \colon \mathbf{1} \to\allowbreak{} A^{(H)} \otimes A^{(H)*}$ and evaluation $\varepsilon \colon A^{(H)} \otimes A^{(H)*} \to\allowbreak{} \mathbf{1}$ such that $\varepsilon \circ \eta =\allowbreak{} t \cdot \mathrm{id}_{\mathbf{1}}$ with $t \in K^{\times}$.
+
+The \defterm{higgs-bidoublet-vacuum}{Higgs bidoublet vacuum} is the point / copoint pair
+
+\[
+  X_H \;:=\; A^{(H)} \otimes A^{(H)*}, \qquad
+  \varrho_H \;:=\; \eta \colon \mathbf{1} \to X_H, \qquad
+  \varrho_H^{*} \;:=\; \varepsilon \colon X_H \to \mathbf{1},
+\]
+with pairing scalar $t$. When the trace is the pivotal trace, $t = \dim_q A^{(H)} = [2]_q$.
+
+The choice of $X_H$ rather than $A^{(H)}$ is forced by two facts, both checked in Lean (\texttt{QOU.\allowbreak{}Gravity.\allowbreak{}Higgs\allowbreak{}Bidoublet}).
+
+\begin{enumerate}
+  \item If $\mathbf{1}$ and $A^{(H)}$ are simple and $A^{(H)} \not\cong \mathbf{1}$, every morphism $\mathbf{1} \to A^{(H)}$ is zero (Schur's lemma, \texttt{no\_\allowbreak{}vacuum\_\allowbreak{}point\_\allowbreak{}on\_\allowbreak{}simple}). So a nonzero vacuum point that is a morphism of $\mathbf{C}$ cannot live on $A^{(H)}$.
+  \item The coevaluation $\eta$ is nonzero whenever $\mathrm{id}_{A^{(H)}} \neq 0$ (the zig-zag identity, \texttt{coevaluation\_\allowbreak{}ne\_\allowbreak{}zero}). So $X_H$ does carry one.
+\end{enumerate}
+
+The pair $(\varrho_H, \varrho_H^{*})$ is an instance of the point / copoint datum of \hyperref[prop:higgs-vacuum-residual-idempotent]{the vacuum-idempotent proposition}. Its vacuum idempotent is $e_H = t^{-1}\,\eta\,\varepsilon$, and its residual is the traceless part of $\mathrm{End}\,A^{(H)}$, of trace $[2]_q^2 - 1 = [3]_q$.
+
+In the Standard Model this is the custodial reading of the Higgs field: the doublet written as a $2 \times 2$ bidoublet under $\mathrm{SU}(2)_L \times \mathrm{SU}(2)_R$, whose vacuum is proportional to the identity and leaves the diagonal custodial $\mathrm{SU}(2)$ unbroken \cite{sikivie-susskind-voloshin-zakharov1980}, \cite{logan2014-tasi-higgs}, \cite{plantey-solberg2024-custodial}. The categorical facts used, Schur's lemma for simple objects and $\mathrm{Hom}(\mathbf{1}, A \otimes A^{*}) \cong\allowbreak{} \mathrm{End}\,A$ by rigidity, are standard \cite{etingof-gelaki-nikshych-ostrik2015-tensor-categories}.
+\end{definition}
 
 \begin{proposition}[{Singlet and adjoint channels of $V \otimes V^{*}$: mirror parity and charge grading}]
   \label{prop:higgs-singlet-adjoint-channels}
@@ -104057,7 +104084,7 @@ Conway normal form unifies Big-O / little-o / $\Theta$ / $\sim$ & \hyperref[rem:
 \end{adjustbox}
 
 \phantomsection\label{prose:volume-index-ii}
-This volume covers \hyperref[chap:particles-defined]{Particles}, \hyperref[chap:sm-forces-and-charges]{Forces and Charges}, \hyperref[chap:sm-qed]{QED}, \hyperref[chap:sm-qcd]{QCD}, \hyperref[chap:sm-weak-force]{The Weak Force}, \hyperref[chap:sm-one-generation]{One Generation}, \hyperref[chap:knots-particles-confinement]{Knots, Particles, and Confinement}, \hyperref[chap:eightfold-way]{The Eightfold Way and Flavor Structure}, \hyperref[chap:mass-theory]{Mass Analysis}, \hyperref[chap:nuclear-interactions]{Nuclear Interactions and Binding}, \hyperref[chap:molecular-construction]{Molecular Construction from Nucleon Braids}, \hyperref[chap:organic-chemistry]{Organic Chemistry from Hopf Chains}, \hyperref[chap:gravity-spacetime-emergence]{Gravity and Spacetime Emergence}, \hyperref[chap:fluid-dynamics]{Fluid Dynamics of the Brane}, \hyperref[chap:stochastic-mechanics]{Stochastic Mechanics}, \hyperref[chap:info-theory]{Information-Theoretic Perspectives}, \hyperref[chap:measurement-observation]{Measurement and Observation}, \hyperref[app:knot-periodic-table]{Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas}, \hyperref[app:mass-binding-algorithms]{Computational, Dual-Certificate, and Transfer-Matrix Algorithms}, \hyperref[app:standard-model]{Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger}. It has 171 definitions and 5 notation blocks. The \hyperref[sec:glossary-monoidal]{glossary} and the \hyperref[sec:definition-index]{index of definitions} cover the whole paper.
+This volume covers \hyperref[chap:particles-defined]{Particles}, \hyperref[chap:sm-forces-and-charges]{Forces and Charges}, \hyperref[chap:sm-qed]{QED}, \hyperref[chap:sm-qcd]{QCD}, \hyperref[chap:sm-weak-force]{The Weak Force}, \hyperref[chap:sm-one-generation]{One Generation}, \hyperref[chap:knots-particles-confinement]{Knots, Particles, and Confinement}, \hyperref[chap:eightfold-way]{The Eightfold Way and Flavor Structure}, \hyperref[chap:mass-theory]{Mass Analysis}, \hyperref[chap:nuclear-interactions]{Nuclear Interactions and Binding}, \hyperref[chap:molecular-construction]{Molecular Construction from Nucleon Braids}, \hyperref[chap:organic-chemistry]{Organic Chemistry from Hopf Chains}, \hyperref[chap:gravity-spacetime-emergence]{Gravity and Spacetime Emergence}, \hyperref[chap:fluid-dynamics]{Fluid Dynamics of the Brane}, \hyperref[chap:stochastic-mechanics]{Stochastic Mechanics}, \hyperref[chap:info-theory]{Information-Theoretic Perspectives}, \hyperref[chap:measurement-observation]{Measurement and Observation}, \hyperref[app:knot-periodic-table]{Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas}, \hyperref[app:mass-binding-algorithms]{Computational, Dual-Certificate, and Transfer-Matrix Algorithms}, \hyperref[app:standard-model]{Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger}. It has 172 definitions and 5 notation blocks. The \hyperref[sec:glossary-monoidal]{glossary} and the \hyperref[sec:definition-index]{index of definitions} cover the whole paper.
 
 \subparagraph{Definitions}\mbox{}\par
 
@@ -104138,6 +104165,7 @@ Definition & Title & Chapter & Lean \\
 \hyperref[def:hadron-half-life]{def} & Hadron half-life from the $q$-deformed transition amplitude & Nuclear Interactions and Binding & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/NuclearInteractions.HadronHalfLife/QOU.Archimedean.hadron_half_life}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}hadron\_\allowbreak{}half\_\allowbreak{}life}} \\
 \hyperref[def:hecke-mass-element]{def} & Hecke mass element & Mass Analysis & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.HeckeMassElement/QOU.Braiding.HeckeMassElement}{\texttt{QOU.\allowbreak{}Braiding.\allowbreak{}Hecke\allowbreak{}Mass\allowbreak{}Element}} \\
 \hyperref[def:helion]{def} & Helion & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.helion}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}helion}} \\
+\hyperref[def:higgs-bidoublet-vacuum]{def} & Higgs bidoublet vacuum $X_H = A^{(H)} \otimes A^{(H)*}$ & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Gravity.HiggsBidoubletVacuum/QOU.Gravity.HiggsBidoublet.bidoubletVacuum}{\texttt{QOU.\allowbreak{}Gravity.\allowbreak{}Higgs\allowbreak{}Bidoublet.\allowbreak{}bidoublet\allowbreak{}Vacuum}} \\
 \hyperref[def:higgs-boson]{def} & Higgs boson & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.higgsBosonWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}higgs\allowbreak{}Boson\allowbreak{}Word}} \\
 \hyperref[def:higgs-field]{def} & Higgs field & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.higgsFieldWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}higgs\allowbreak{}Field\allowbreak{}Word}} \\
 \hyperref[def:hopf-diquark]{def} & Hopf diquark & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.HopfDiquark/QOU.Archimedean.HopfDiquark}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Hopf\allowbreak{}Diquark}} \\
@@ -108833,7 +108861,7 @@ Andreas Čap and A.~Rod Gover.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (344 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (345 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:adelic-base-ring]{Adelic base ring $\mathbb{A}$}\dotfill\ref{def:adelic-base-ring}, p.\,\pageref{def:adelic-base-ring}\,\folioleanhref{QOU.AlgebraicSubstrate.AdelicBaseRing}{$\forall$}\par
@@ -108971,6 +108999,7 @@ Every definition in the text, alphabetically (344 entries). Each term links to i
 \hangindent=1em\hyperref[def:hecke-mass-element]{Hecke mass element}\dotfill\ref{def:hecke-mass-element}, p.\,\pageref{def:hecke-mass-element}\,\folioleanhref{QOU.Braiding.HeckeMassElement}{$\forall$}\par
 \hangindent=1em\hyperref[def:hecke-normal-form]{Hecke normal form in $H_n(q)$}\dotfill\ref{def:hecke-normal-form}, p.\,\pageref{def:hecke-normal-form}\,\folioleanhref{HeckeNormalForm}{$\forall$}\par
 \hangindent=1em\hyperref[def:helion]{Helion}\dotfill\ref{def:helion}, p.\,\pageref{def:helion}\,\folioleanhref{QOU.StandardModel.Particles.helion}{$\forall$}\par
+\hangindent=1em\hyperref[def:higgs-bidoublet-vacuum]{Higgs bidoublet vacuum $X_H = A^{(H)} \otimes A^{(H)*}$}\dotfill\ref{def:higgs-bidoublet-vacuum}, p.\,\pageref{def:higgs-bidoublet-vacuum}\,\folioleanhref{QOU.Gravity.HiggsBidoublet.bidoubletVacuum}{$\forall$}\par
 \hangindent=1em\hyperref[def:higgs-boson]{Higgs boson}\dotfill\ref{def:higgs-boson}, p.\,\pageref{def:higgs-boson}\,\folioleanhref{QOU.StandardModel.Particles.higgsBosonWord}{$\forall$}\par
 \hangindent=1em\hyperref[def:higgs-field]{Higgs field}\dotfill\ref{def:higgs-field}, p.\,\pageref{def:higgs-field}\,\folioleanhref{QOU.StandardModel.Particles.higgsFieldWord}{$\forall$}\par
 \hangindent=1em\hyperref[def:higher-forms]{Higher differential forms}\dotfill\ref{def:higher-forms}, p.\,\pageref{def:higher-forms}\,\folioleanhref{QOU.HigherForms}{$\forall$}\par
