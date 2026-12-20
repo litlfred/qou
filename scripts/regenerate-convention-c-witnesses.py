@@ -282,6 +282,25 @@ def _is_convention_c(raw: str, doc) -> bool:
     on 3-, 4-, 5- and 6-row partitions at q₀ and feeds
     `rho_k_h3a_refinement`, whose Schur-Weyl check fails at 4.75e-8 and which
     is itself the upstream of five more producers.
+
+    WHAT NONE OF THE THREE SEES (bean qou-ng7j). All three tests key on `y_λ`
+    weights or on the four `n = 3` decimals above, so a witness is invisible
+    here when its convention-C content is any other quantity:
+
+    * **`tr_M(β)`** -- a Markov trace is one number per braid and looks the
+      same in either convention unless it happens to equal a known value.
+      Hand-typed `tr_M` in a `*.derivation.json` is compared against canon by
+      `computations/audits/derivation_convention_frame_audit.py`; a `tr_M` in
+      a witness has no value test.
+    * **`z`** -- seen here only as the proton `z_C` decimal in
+      `C_FINGERPRINTS`; a `z_C` at another pin or `n` is missed. Code that
+      BINDS `z` is scanned by `scripts/convention-c-value-audit.py`.
+    * **anything derived** from `y_λ`, `tr_M` or `z` (`ρ_K`, `Δρ`, binding
+      energy, mass). These carry no fingerprint at all, and no detector in
+      the campaign recovers the convention from such a value; only the
+      producer's own provenance (`markov_convention`) can say which it is.
+
+    So a witness that passes all three tests is not shown to be convention D.
     """
     if any(c in raw for c in C_FINGERPRINTS):
         return True

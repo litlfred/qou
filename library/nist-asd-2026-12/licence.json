@@ -1,0 +1,7 @@
+{
+  "status": "stated",
+  "id": "LicenseRef-US-Government-Work",
+  "basis": "Owner ruling 2026-12-06 (ofri, verbatim: 'Us government is open access when published on the website'), recorded for library/codata-2022: NIST is a US federal agency and the Atomic Spectra Database is a US government work published on its website (17 U.S.C. 105). Same residual as codata-2022: NIST's Standard Reference Data copyright statement (15 U.S.C. 290e) is not resolved by the ruling for use outside the US; the owner's ruling governs here. Acknowledge NIST.",
+  "attribution": "Source: National Institute of Standards and Technology (NIST), U.S. Department of Commerce, NIST Atomic Spectra Database (ver. 5.12), https://physics.nist.gov/asd , DOI 10.18434/T4W30F. A U.S. government work.",
+  "note": "Level tables fetched by the agent on 2026-12-19; line files exported by the owner on 2026-12-12 and supplied in project files."
+}
