@@ -13,7 +13,7 @@
    "sign_q1": 0,
    "a0_h2": "3.33333500000264e-7",
    "a1_h2": "5.5555683333381e-7",
-   "deuteron_E0_w0_MeV_comparison": "0.014659084"
+   "deuteron_E0_w0_MeV_comparison": "0.014659096"
   },
   {
    "letter": "V(2)",
@@ -55,7 +55,7 @@
    "sign_q1": -1,
    "a0_h2": "333333333333.306",
    "a1_h2": "555555555555.63",
-   "deuteron_E0_w0_MeV_comparison": "1.7071778"
+   "deuteron_E0_w0_MeV_comparison": "1.7071792"
   },
   {
    "letter": "T = (s2+s2^-1)/2 [C]",
@@ -69,7 +69,7 @@
    "sign_q1": 1,
    "a0_h2": "666666666666.569",
    "a1_h2": "444444444444.245",
-   "deuteron_E0_w0_MeV_comparison": "4.5894669"
+   "deuteron_E0_w0_MeV_comparison": "4.5894706"
   },
   {
    "letter": "s2",
@@ -83,7 +83,7 @@
    "sign_q1": 1,
    "a0_h2": "666666166666.569",
    "a1_h2": "444443944444.245",
-   "deuteron_E0_w0_MeV_comparison": "3.449402"
+   "deuteron_E0_w0_MeV_comparison": "3.4494048"
   },
   {
    "letter": "B10 [A]",
@@ -97,7 +97,7 @@
    "sign_q1": 1,
    "a0_h2": "1166665666666.28",
    "a1_h2": "944443555554.481",
-   "deuteron_E0_w0_MeV_comparison": "10.246292"
+   "deuteron_E0_w0_MeV_comparison": "10.2463"
   },
   {
    "letter": "B10 reverse [A]",
@@ -111,7 +111,7 @@
    "sign_q1": 1,
    "a0_h2": "1166665666665.44",
    "a1_h2": "944443555555.204",
-   "deuteron_E0_w0_MeV_comparison": "9.6432101"
+   "deuteron_E0_w0_MeV_comparison": "9.6432178"
   }
  ],
  "checks": [

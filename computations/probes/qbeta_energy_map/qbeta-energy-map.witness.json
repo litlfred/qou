@@ -149,5 +149,9 @@
   },
   "ok": true,
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "scriptFile": "qbeta_energy_map_probe.py",
+  "scriptHash": "b98401bc57e8",
+  "commitSha": "5d48ea82186f3f0556c68310e1476f5da7ad2364"
 }

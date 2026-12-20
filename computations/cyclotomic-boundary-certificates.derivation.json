@@ -1,0 +1,74 @@
+{
+  "target": "Cyclotomic boundary of the Habiro tail: IsCycloProduct(P_n) ↔ n ≤ 5, for 2 ≤ n ≤ 20",
+  "target_value": "P_4 = Φ₁²Φ₃, P_5 = 2Φ₁²Φ₂²Φ₃Φ₆; P_n is not c·X^j·∏Φ_k for 6 ≤ n ≤ 20",
+  "target_tolerance": 0.0,
+  "content_block": "conj:cyclotomic-boundary-at-keystone",
+  "description": "Chain for the finite cyclotomic boundary. The producer computes the cleared tails P_n = q^{m_n}·D(n) exactly and searches, for n ≥ 6, a prime-order witness (p, a, b) with p | P_n(a), p ∤ a, p ∤ P_n(b) and φ(ord_p a) > deg P_n; Lean re-checks every witness by norm_num/decide and proves the boundary for 2 ≤ n ≤ 20 (CyclotomicBoundaryCertified, sorry-free, no axiom). The all-n converse (every n ≥ 6) stays open; this chain claims only n ≤ 20. Caveat on n = 10..20: Lean derives P_n from the definition of D(n) only for n ≤ 9 (tail_2 … tail_9). For 10 ≤ n ≤ 20 the polynomials Lean certifies are the integer literals the script computed, so the link from D(n) to P_n there rests on the script's exact arithmetic.",
+  "steps": [
+    {
+      "name": "Quantum dimensions and the tail",
+      "operation": "dim_q λ = [n]_q!/∏[hook]_q, S(n) = Σ_{λ⊢n} dim_q λ, D(n) = S(n) − S(n−1) − [n−1]_q·S(n−2); Lean derives q^{m_n}·D(n) = P_n for 2 ≤ n ≤ 9 from the definition.",
+      "inputs": [
+        "Wedderburn",
+        "Schur"
+      ],
+      "output_name": "tail",
+      "output_value": "q^{m_n}·D(n) = P_n ∈ ℤ[q], D(2) = D(3) = 0",
+      "trust_basis": "lean-proven",
+      "jet_order": 0,
+      "lean_ref": "qou:QOU.Mass.CyclotomicBoundaryCertified.tail_9",
+      "citation": "macdonald1995",
+      "notes": "Lean holds tail_2 … tail_9 (one theorem per n); tail_9 is cited as the largest. For 10 ≤ n ≤ 20 the tails are computed by the script (step 'Witness search')."
+    },
+    {
+      "name": "Forward direction n = 4, 5",
+      "operation": "P_4 = Φ₁²Φ₃ and P_5 = 2Φ₁²Φ₂²Φ₃Φ₆.",
+      "inputs": [
+        "tail"
+      ],
+      "output_name": "forward",
+      "output_value": "P_4, P_5 cyclotomic products",
+      "trust_basis": "lean-proven",
+      "jet_order": 0,
+      "lean_ref": "qou:QOU.Mass.CyclotomicBoundaryCertified.P4_cyclo",
+      "notes": "P5_cyclo is the companion theorem for n = 5."
+    },
+    {
+      "name": "Prime-order certificate",
+      "operation": "If P = c·X^j·∏Φ_k and p | P(a), p ∤ a, p ∤ P(b), then the order m of a mod p divides some k, so φ(m) ≤ deg P; a witness with φ(m) > deg P refutes the factorisation.",
+      "inputs": [
+        "tail"
+      ],
+      "output_name": "certificate_lemma",
+      "output_value": "φ(ord_p a) > deg P ⇒ P not a cyclotomic product",
+      "trust_basis": "lean-proven",
+      "jet_order": 0,
+      "lean_ref": "qou:QOU.Mass.CyclotomicBoundaryCertified.not_isCycloProduct_of_witness"
+    },
+    {
+      "name": "Witness search",
+      "operation": "Exact integer computation of the cleared tails P_n for 2 ≤ n ≤ 20, and for each n ≥ 6 a search over primes p < 5000 for a certificate (p, a, b).",
+      "inputs": [
+        "certificate_lemma"
+      ],
+      "output_name": "witnesses",
+      "output_value": "P_n for n ≤ 20; one witness per n, 6 ≤ n ≤ 20",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "notes": "script: computations/cyclotomic_boundary_certificates.py; Lean re-checks each witness, so the script only finds them."
+    },
+    {
+      "name": "The boundary",
+      "operation": "Combining the forward direction with the certified converse: IsCycloProduct(P_n) ↔ n ≤ 5 for 2 ≤ n ≤ 20.",
+      "inputs": [
+        "forward",
+        "witnesses"
+      ],
+      "output_name": "boundary",
+      "output_value": "IsCycloProduct(P_n) ↔ n ≤ 5, 2 ≤ n ≤ 20",
+      "trust_basis": "lean-proven",
+      "jet_order": 0,
+      "lean_ref": "qou:QOU.Mass.CyclotomicBoundaryCertified.cyclotomic_boundary"
+    }
+  ]
+}

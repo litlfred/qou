@@ -74,7 +74,7 @@ def main():
                      "R4_over_R2": mm.nstr(row["4"] / row["2"], 10)}
     print(json.dumps(res, indent=1))
     w = {"schema": "witness/v1",
-         "producer": "computations/probes/connected_channel_a_ge_3/connected_channel_a_ge_3_probe.py",
+         "scriptFile": "computations/probes/connected_channel_a_ge_3/connected_channel_a_ge_3_probe.py",
          "computation": "connected-channel-a-ge-3", "audit_only": True, "free_parameters": 0,
          "reads_measured_values": False, "q0Anchor": "proton", "convention": "D", "result": res}
     Path(__file__).with_name("connected_channel_a_ge_3_probe.witness.json").write_text(

@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "itoh2015-q-schur-weyl",
+  "type": "article",
+  "title": "A q-analogue of derivations on the tensor algebra and the q-Schur-Weyl duality",
+  "author": [
+    {
+      "family": "Itoh",
+      "given": "Minoru"
+    }
+  ],
+  "container-title": "Letters in Mathematical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "number": "arXiv:1411.4125",
+  "URL": "https://arxiv.org/abs/1411.4125",
+  "DOI": "10.1007/s11005-015-0793-7",
+  "note": "ACCESS: arXiv abstract page opened 2026-12-18 (title, authors, year, identifiers from it); licence not checked; light ingest, nothing placed in library/. q-Schur–Weyl double-centraliser statement (Thm 6.1) used to place the weight label on the U_q side. Journal name inferred from the DOI prefix; volume/pages UNVERIFIED."
+}

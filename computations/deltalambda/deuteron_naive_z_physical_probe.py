@@ -111,7 +111,8 @@ Q0_STR = _Q0_RESOLVED
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
 set_compute_dps()
 
-ME_MEV = mp.mpf("0.51099895069")        # CODATA electron mass
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+ME_MEV = +_CODATA_M_E        # CODATA electron mass
 B_AME_2H = AME_B_DEUTERON_MEV_VALIDATION          # AME2020 deuteron binding (diagnostic only)
 S_D_MASTER = mp.mpf("0.7438")           # |Sum_lambda y_lambda chi^lambda sgn f^lambda|(D)
                                         # committed master-Sigma signed sum (C_knot audit)
