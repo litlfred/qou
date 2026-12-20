@@ -23,7 +23,7 @@ The contact-geometric machinery of the QOU framework aligns structurally with th
 | **Diffeomorphism constraint** | Built in; $\mathrm{tr}_M(\mathcal{B}_K)$ is an ambient-isotopy invariant |
 | **Hamiltonian constraint** | Categorical Dirac generator $\mathfrak{D}_\nabla$ |
 | **Coherent states** | Archimedean limit of the categorical state |
-| **LQC bounce & CCC** | Big Bang = $q\to1^+$; heat death = $q\to\infty$ |
+| **LQC bounce & CCC** | Big Bang = $q\to\infty$; heat death = $q\to1^+$ |
 | **Discrete geometry** | Algebraic discreteness (finite Wedderburn blocks plus finite GS-filtration slices) |
 
 **Three structural advantages**
