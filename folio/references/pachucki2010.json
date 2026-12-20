@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "pachucki2010",
+  "library": {
+    "docId": "arxiv-1007.0322v2",
+    "dir": "library/arxiv-1007.0322v2",
+    "stage": "candidates"
+  },
+  "type": "article",
+  "title": "Born-Oppenheimer potential for H$_2$",
+  "author": [
+    {
+      "family": "Pachucki",
+      "given": "Krzysztof"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "number": "arXiv:1007.0322",
+  "URL": "https://arxiv.org/abs/1007.0322",
+  "note": "Ingested at library/arxiv-1007.0322v2/ as a referenced (fair-use) entry; PDF held in litlfred/qou-private library/arxiv-1007.0322v2/ (owner upload 2026-12-11). Intake table: docs/external/2026-12-11-h2-binding-intake.md."
+}
