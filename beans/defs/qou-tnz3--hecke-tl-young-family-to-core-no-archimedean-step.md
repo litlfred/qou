@@ -17,3 +17,6 @@ parent: qou-tnz0
 40 modules, 641 algebraic theorems. √ in unitary normalisation = algebraic extension; restate over CommRing (base-ring recipe), keep names with export.
 
 Rules: qou-lean-rules §7e. Gate: transcendental-per-theorem. Don't edit other threads' open PRs.
+
+## 2026-12-20 — slice MarkovConventionSeparation (PR #16103)
+Kernel bounds, convention D and the C/D separation moved to QOU/Core/MarkovConventionKernel.lean, ring-first over an ordered comm ring; Transcendental keeps convention C (√q) only. Module debt 9 -> 2. Session https://claude.ai/code/session_01Qmmkt6YsGenE59W7DeRwEr
