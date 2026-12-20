@@ -7,6 +7,7 @@ export default proposition({
   cites: ["milnor1950"],
   tags: ["total-curvature", "bridge-number", "fary-milnor", "classical", "knot-theory"],
   authorNotes: [
+    { kind: "status", date: "2026-12-20", body: "First step formalised, not the statement: `QOU.Transcendental.Knot.FenchelPolygon.two_pi_le_polygonCurv` proves Fenchel's bound for closed polygons in any real inner product space (total curvature, the sum of the turning angles, is at least $2\\pi$). That is the $b(L) \\ge 1$ case of the lower bound, for polygons. The bound $2\\pi\\, b(L)$ for $b(L) \\ge 2$ (Crofton formula), the passage from polygons to smooth curves and the upper bound stay cited (Milnor 1950)." },
     { kind: "caveat", date: "2026-12-01", body: "Lean pending: needs braid-closure and Markov-move types (F14) together with total curvature of space curves and the bridge number. Tracked in bean x4wf." },
   ],
 });
