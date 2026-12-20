@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-09-04T23:34:22Z
-updated_at: 2026-12-20T11:39:03Z
+updated_at: 2026-12-20T11:53:29Z
 parent: qou-v2om
 ---
 
@@ -79,3 +79,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 
 2026-12-20 (drum thread): fix done on branch claude/qou-rdg8-spectral-mass (f8c1329d3c4): spectralMass def, spectral_decomposition proved by rfl, mass abbrev kept; cone 404/404, ratchet and KG clean. Residue<->gradedTrace field not added (owner). PR awaits owner card.
+
+
+
+2026-12-20: PR #16115 (issue #16114) opened, handed to the merge steward.

@@ -2,10 +2,11 @@
 # qou-splp
 $schema: bean/1.0.0
 title: 'Probes: splay after spectral transform (formal-group splay u = E^-1(J_k); character splay [2,1]*[2,1] in TL_6)'
-status: todo
+status: in-progress
 type: task
+priority: normal
 created_at: 2026-11-30T19:15:00Z
-updated_at: 2026-12-15T12:20:00Z
+updated_at: 2026-12-20T11:54:15Z
 parent: qou-mfx2
 ---
 
@@ -16,3 +17,7 @@ Source: owner evening paste 2026-11-30, claim register docs/external/2026-11-30-
 ## 2026-12-15 — reconciled and narrowed (milestone drain round 2, theme T3 option A, manager call; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Settled on main: Splay probe A (formal-group splay) and its Lean identities on main (dfbd66a452); owner ruling fa036da524 (both couplers, skip |∏V̂_i|).
 Still open: Probe B (character splay [2,1]*[2,1] in TL_6); binding work paused with derived negatives since 2026-11-30.
+
+
+
+2026-12-20: claimed (drum/spectral lane, session_01Qmmkt5LeXbk4ouGh7HoCAR) for Probe B, the character splay.
