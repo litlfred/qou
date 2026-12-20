@@ -2,14 +2,14 @@
 # qou-1lr8
 $schema: bean/1.0.0
 title: 'A-operator H_9 extracts: precision_tier float64 — and the two wrong reachability answers I gave first'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-29T07:32:44Z
-updated_at: 2026-11-29T10:24:55Z
+updated_at: 2026-12-20T12:50:00Z
 parent: qou-9nnz
 ---
 
@@ -128,3 +128,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
+
+## 2026-12-20 completed: the disposition is on main (thread "Drain the stability backlog chores")
+`computations/witness_raw_float64_audit.py --strict` on main (2026-12-20) lists all four H_9 extracts under "deprecated-f64 carve-out ... declared precision_tier='float64' + deprecated": A-operator-extract-h9-pp 22,842, -h9-pn 22,840, sublemma-2-1-...-h9-pn 17,559, -h9-nn 17,531 fields. The four witnesses carry precision_tier "float64". That is exactly the disposition above; the ratchet no longer counts them as backlog, and the gate is green.
