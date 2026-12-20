@@ -26,6 +26,7 @@ remaining piece of Roth's theorem that is not bookkeeping.
 -/
 import QOU.Transcendental.MathlibExt.RothAuxiliaryInt
 import QOU.Transcendental.MathlibExt.RothContradiction
+import QOU.Transcendental.MathlibExt.RothContradiction.RothContradictionAtWitness
 
 /-!
 # RothIntegerChain

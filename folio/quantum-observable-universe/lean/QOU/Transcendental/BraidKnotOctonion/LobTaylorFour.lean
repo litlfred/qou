@@ -3,6 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorSaddle
+import QOU.Transcendental.BraidKnotOctonion.LobTaylorSaddle.AbsLobTaylorSaddle
 import QOU.Transcendental.MathlibExt.TaylorRemainderFour
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorFour.HasDerivAtNegTwoCosDivSinCube
 

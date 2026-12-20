@@ -18,7 +18,7 @@ Archimedean step: T3 peak_dual_antitoneOn
 set_option autoImplicit false
 set_option linter.dupNamespace false
 namespace QOU.Optimization.EDMultiplier
-open Real Filter Topology Matrix
+open Real Filter Topology
 open EDCoherentLocality QOU.Optimization.LagrangianCollisionFlow
 variable {ι : Type*} [Fintype ι] [Nonempty ι] {m : ℕ}
 
