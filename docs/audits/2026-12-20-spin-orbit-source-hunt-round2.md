@@ -67,6 +67,6 @@ What the corpus supplies against that target:
   l-blind and the Neumann ball scores 0).
 
 So the gap is: **derive from the axioms an orbit-orbit strength with D/ω in (1/53, 11/430)**,
-or equivalently an oscillator deformation τ(q₀) ≈ ln(q₀)/4. Until then the magic ladder rests
+or equivalently an oscillator deformation τ(q₀) between ln(q₀)/5.53 and ln(q₀)/4.08 (ln(q₀)/4 = 0.0261 is just outside). Until then the magic ladder rests
 on the two class hypotheses. No search over q-functions is proposed, because the window is
 narrow and any search would be fishing; a candidate needs a derivation first.
