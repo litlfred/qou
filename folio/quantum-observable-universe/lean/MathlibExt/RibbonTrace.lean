@@ -18,7 +18,8 @@ is `dimR X = trR (𝟙 X)`.
 
 The trace is cyclic, invariant under conjugation, additive in a preadditive monoidal category,
 computed by any exact pairing (`trR_eq_pairing`), and multiplicative on tensor products
-(`trR_tensor`, `dimR_tensor`).
+(`trR_tensor`, `dimR_tensor`); the dimension of a retract is the trace of its idempotent
+(`dimR_retract`) and dimensions add over direct-sum splittings (`dimR_split`).
 
 -- Ref: [turaev1994] Turaev, Quantum Invariants of Knots and 3-Manifolds, de Gruyter 1994, Ch. I §1
 -- Ref: [kassel1995] Kassel, Quantum Groups, GTM 155, Springer 1995, Ch. XIV
@@ -72,6 +73,12 @@ theorem trR_comp_comm {X Y : C} (f : X ⟶ Y) (g : Y ⟶ X) : trR (f ≫ g) = tr
 /-- The ribbon trace is invariant under conjugation by an isomorphism. -/
 theorem trR_conj {X Y : C} (e : X ≅ Y) (f : Y ⟶ Y) : trR (e.hom ≫ f ≫ e.inv) = trR f := by
   rw [trR_comp_comm, Category.assoc, e.inv_hom_id, Category.comp_id]
+
+/-- **The dimension of a retract is the trace of its idempotent**: if `i ≫ r = 𝟙 P` then
+`dimR P = trR (r ≫ i)`. -/
+theorem dimR_retract {P W : C} (i : P ⟶ W) (r : W ⟶ P) (h : i ≫ r = 𝟙 P) :
+    dimR P = trR (r ≫ i) := by
+  rw [dimR, ← h, trR_comp_comm]
 
 /-- Isomorphic objects have the same quantum dimension. -/
 theorem dimR_iso {X Y : C} (e : X ≅ Y) : dimR X = dimR Y := by
@@ -165,6 +172,13 @@ theorem trR_add {X : C} (f g : X ⟶ X) : trR (f + g) = trR f + trR g := by
 
 theorem trR_zero (X : C) : trR (0 : X ⟶ X) = 0 := by
   simp [trR]
+
+/-- **Quantum dimension adds over a direct-sum splitting**: if `𝟙 W = r₁ ≫ i₁ + r₂ ≫ i₂` with
+`i_k ≫ r_k = 𝟙 P_k` (so `W ≅ P₁ ⊕ P₂`), then `dimR W = dimR P₁ + dimR P₂`. -/
+theorem dimR_split {W P₁ P₂ : C} (i₁ : P₁ ⟶ W) (r₁ : W ⟶ P₁) (i₂ : P₂ ⟶ W) (r₂ : W ⟶ P₂)
+    (h₁ : i₁ ≫ r₁ = 𝟙 P₁) (h₂ : i₂ ≫ r₂ = 𝟙 P₂) (hW : r₁ ≫ i₁ + r₂ ≫ i₂ = 𝟙 W) :
+    dimR W = dimR P₁ + dimR P₂ := by
+  rw [dimR, ← hW, trR_add, dimR_retract i₁ r₁ h₁, dimR_retract i₂ r₂ h₂]
 
 end Preadditive
 
