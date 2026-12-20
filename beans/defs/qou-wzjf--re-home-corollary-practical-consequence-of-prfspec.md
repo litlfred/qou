@@ -8,7 +8,7 @@ priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:46Z
-updated_at: 2026-12-20T13:16:24Z
+updated_at: 2026-12-20T15:23:36Z
 parent: qou-uisz
 ---
 
@@ -19,3 +19,7 @@ From the narrative-proof owner-items pass, 2026-11-29.
 
 
 2026-12-20: owner card posted (restate in y_lambda form / re-home as is / retire).
+
+
+
+2026-12-20: owner card "Restate as a remark, today's form". PR #16282 (rem:spectral-sequence-collapse-centre-projection); handed to the merge steward.

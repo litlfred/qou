@@ -9,7 +9,7 @@ tags:
     - conjecture
     - fluid-dynamics
 created_at: 2026-12-08T00:10:44Z
-updated_at: 2026-12-20T13:16:24Z
+updated_at: 2026-12-20T15:23:36Z
 parent: b9cj
 ---
 
@@ -28,3 +28,7 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 
 
 2026-12-20: owner card posted: which operator is Delta_q (q-Euler squared / covariant q-difference / model definition).
+
+
+
+2026-12-20: owner card "Square of q-Euler operator". PR #16284: item 1 is now prop:vortex-filament-q-laplacian (proved, Lean vortex_filament_q_laplacian); items 2-3 (renumbered 1-2) stay conjectural under this work item.

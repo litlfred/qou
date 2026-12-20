@@ -11,7 +11,7 @@ tags:
     - spectral-sequence
     - nil-coxeter
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-20T13:16:23Z
+updated_at: 2026-12-20T15:23:36Z
 parent: qou-rtxm
 ---
 
@@ -28,3 +28,7 @@ A Lean theorem: for an algebra with a basis split filtration whose top-weight mu
 
 
 2026-12-20: branch claude/qou-6ks0-hochschild-gr (5209925051c): QOU/BraidsAndKnots/GBSpectralSequenceFirstPage.lean proves proj_coordDiff (d_0 = d_B on weight p, any comm ring, finite basis with length-filtered structure constants) and the H_3/NC_3 instance. Remaining: H_n basis multiplication in Lean for general n; E_1 = H(E_0) stays cited (Weibel). Owner card pending on opening the PR.
+
+
+
+2026-12-20: PR #16244 head cd4d7e650a0: general Coxeter step proved (IsHeckeTable.isLengthFiltered, topPart_eq_nilCoxeter, proj_coordDiff; coxeter_hecke_first_page). Remaining: Hecke structure constants for S_n (n>=4) and S_n as CoxeterLengthData / Mathlib CoxeterSystem; then promote the remark.
