@@ -325,3 +325,6 @@ PR #16129 (raw-float64 red on main) and PR #16141 (pz4m Lean, owner card P optio
 
 ## 2026-12-20 12:40Z batch D log
 Merged: #16082, #16092, #16107, #16112. qou-515v completed. Open with steward: #16129, #16141.
+
+## 2026-12-20 13:00Z batch D log
+Merged #16129 and #16141. qou-pz4m completed.

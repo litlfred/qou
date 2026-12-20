@@ -168,3 +168,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8282, closed o
 
 ## 2026-12-20 (thread "Drain the stability backlog chores")
 The blocking raw-float64 ratchet was red on main: 2 new dirty witnesses (kratzer-zf3c, bring-123-completeness). PR #16129 fixes both producers at source; NEW dirty 2 -> 0. Corpus now: 736 witnesses, 13,634 raw float64 fields (was 1,600 and 541,950).
+
+## 2026-12-20 PR #16129 merged: raw-float64 ratchet green on main (NEW dirty 0).

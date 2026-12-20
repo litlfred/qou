@@ -2,13 +2,13 @@
 # qou-pz4m
 $schema: bean/1.0.0
 title: delta2-Phi magic signal is a parity artifact, and the K=10 table has no producer
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T00:00:00Z
-updated_at: 2026-12-20T12:45:00Z
+updated_at: 2026-12-20T13:00:00Z
 parent: qou-5vkl
 ---
 
@@ -122,3 +122,6 @@ Category: math. Verdict: open; math (derivation, Lean or physics model), on a th
 
 ## 2026-12-20 owner card P answered: "State it, bin the table"
 PR #16141 (issue #16140): the table and its theorems are in fsh-guts at retired-lean/magic-numbers-table-2026-12-20/; MagicNumbersFromQ.lean now states the property as a Prop with no instance claimed. lean-direct exit 0, no sorry. Complete this item when it merges.
+
+## 2026-12-20 completed (thread "Drain the stability backlog chores")
+PR #16141 merged: the q-independent table is in fsh-guts, and the Lean states the conjecture as a Prop with no instance claimed. Defects 1 and 2 were already settled on main. The conjecture itself stays tracked by qou-5zjp.
