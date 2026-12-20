@@ -339,7 +339,7 @@
   "QOU/Transcendental/MassTheory/KohnoIntertwiner.lean": 3,
   "QOU/Transcendental/MassTheory/KohnoThm128.lean": 12,
   "QOU/Transcendental/MassTheory/KohnoTwoPoint.lean": 13,
-  "QOU/Transcendental/MassTheory/KohnoWeighted.lean": 11,
+  "QOU/Transcendental/MassTheory/KohnoWeighted.lean": 5,
   "QOU/Transcendental/MassTheory/LevelWeightSign.lean": 1,
   "QOU/Transcendental/MassTheory/MTower/ColourFidelityReal.lean": 11,
   "QOU/Transcendental/MassTheory/MTower/FaceTermsReal.lean": 1,
