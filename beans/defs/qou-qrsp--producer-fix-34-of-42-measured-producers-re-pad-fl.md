@@ -2,14 +2,14 @@
 # qou-qrsp
 $schema: bean/1.0.0
 title: 'PRODUCER FIX: drain remaining option_e_* / qbeta_* float64 re-padding producers on fresh re-run (qou-gqt5 follow-up)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-07T09:01:16Z
-updated_at: 2026-11-29T10:23:32Z
+updated_at: 2026-12-20T11:50:00Z
 parent: qou-9nnz
 ---
 
@@ -861,3 +861,6 @@ Was in-progress with no bean update since 2026-09-14 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-20 claimed (thread "Drain the stability backlog chores")
+Re-measuring on main d50adb012f with computations/producer_repad_sweep.py against strip commit 4aa48b63 (detached worktree).
