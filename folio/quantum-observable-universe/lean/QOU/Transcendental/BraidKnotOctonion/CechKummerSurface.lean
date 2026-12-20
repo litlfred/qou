@@ -1,6 +1,7 @@
 import QOU.Core.Cech.CoefficientChange
 import MathlibExt.CechColimitConverse
 import QOU.Transcendental.MathlibExt.CechChernClassReal
+import QOU.Transcendental.MathlibExt.CechChernClassReal.ExistsNthRootIff
 
 /-!
 # The Kummer class of a surface in the colimit `Ȟ²` (route R3, conditional)

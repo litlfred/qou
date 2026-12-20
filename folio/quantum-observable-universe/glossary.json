@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T16:41:10.901Z",
+  "generated": "2026-12-20T18:03:22.208Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -1065,6 +1065,15 @@
       "lean": "qou:QOU.StandardModel.PhotonClass.photonClass"
     },
     {
+      "slug": "common-frame",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "The photon",
+      "block": "def:particle-conjugacy-class",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.ParticleUpToConjugacy.conj"
+    },
+    {
       "slug": "commutative-qou",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
@@ -1324,6 +1333,15 @@
       "block": "def:depth-one-transseries",
       "kind": "definition",
       "lean": "qou:QOU.Observations.TransseriesDepthOne.Trans"
+    },
+    {
+      "slug": "dequantised-action",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Compléments sur l'opérateur de Dirac: Complements on the Dirac Operator",
+      "block": "def:dequantised-action",
+      "kind": "definition",
+      "lean": "qou:QOU.DequantisedAction"
     },
     {
       "slug": "derived-atom",
@@ -3639,6 +3657,15 @@
       "lean": "qou:QOU.Molecular.ParabolicHecke"
     },
     {
+      "slug": "particle-class",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "The photon",
+      "block": "def:particle-conjugacy-class",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.ParticleUpToConjugacy.conj"
+    },
+    {
       "slug": "partition",
       "chapter": "notation",
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
@@ -4069,6 +4096,15 @@
       "block": "def:q-yang-mills-levi",
       "kind": "definition",
       "lean": "qou:QOU.QYangMillsLevi"
+    },
+    {
+      "slug": "qbeta-d-frame-ck-ladder",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "Hecke $u$-Coordinate and Cyclotomic $\\chi$-Character Closed Forms",
+      "block": "def:qbeta-d-frame-ck-ladder",
+      "kind": "definition",
+      "lean": "qou:QOU.QBeta.DFrameCkLadder.sixRungs"
     },
     {
       "slug": "qns-unit-layers",
