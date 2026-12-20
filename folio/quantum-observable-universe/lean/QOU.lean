@@ -1207,6 +1207,7 @@ import QOU.Core.MassiveKenyonChainReal
 import QOU.Core.MathConstants
 import QOU.Core.MatrixPolynomialConj
 import QOU.Core.MertensEpsForm
+import QOU.Core.MilnorVassilievDegree
 import QOU.Core.MobiusDivisionRing
 import QOU.Core.MobiusKernel
 import QOU.Core.MobiusMutualChannelAlgebra
@@ -1409,6 +1410,7 @@ import QOU.Core.WedderburnBlockDecomposition
 import QOU.Core.WeightTwoMotivicLayer
 import QOU.Core.WeightTwoPeriodEval
 import QOU.Core.WeightedBorelCoeff
+import QOU.Core.WeightedKernelSign
 import QOU.Core.WhiteheadDeformationCurve
 import QOU.Core.WholeWordRatioBound
 import QOU.Core.WoronowiczHeckeWedge
