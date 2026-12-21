@@ -2,13 +2,13 @@
 # qou-si72
 $schema: bean/1.0.0
 title: 'Meta: why did vacuity/one-voice QA miss the ∃q,True stub + axiomatization status-leaks'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-07T21:28:09Z
-updated_at: 2026-12-21T22:35:00Z
+updated_at: 2026-12-21T22:46:00Z
 parent: qou-6qbv
 ---
 
@@ -30,3 +30,6 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-21: detector gap found and fixed in PR #16975 (backlog lane 3, https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
 The `exists x, True` detector existed (`exists-true-tautology` in lean-vacuity-axiom-audit.ts) but missed multi-line conclusions, a leading forall, and conjunctions. PR #16975 closes that; three theorems on main now flagged, verdicts in the review ledger. Close when it merges. Left over: restating those three theorems (Lean change, owner's call).
+
+## 2026-12-21: PR #16975 merged, closed
+Not done here: restating the three flagged theorems (Lean change, owner's call).
