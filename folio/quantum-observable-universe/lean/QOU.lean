@@ -3225,6 +3225,10 @@ import QOU.Transcendental.BraidKnotOctonion.IdealTetLawOfSines.SinTetAngleX
 import QOU.Transcendental.BraidKnotOctonion.IdealTetrahedronVolumeConcavity
 import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation
 import QOU.Transcendental.BraidKnotOctonion.Kashaev
+import QOU.Transcendental.BraidKnotOctonion.Kashaev.KashaevLimitFourOne
+import QOU.Transcendental.BraidKnotOctonion.Kashaev.KashaevLimitBorromean
+import QOU.Transcendental.BraidKnotOctonion.Kashaev.KvcFourOneOfAnchors
+import QOU.Transcendental.BraidKnotOctonion.Kashaev.KvcBorromeanOfAnchors
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptotic
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptoticBounds
