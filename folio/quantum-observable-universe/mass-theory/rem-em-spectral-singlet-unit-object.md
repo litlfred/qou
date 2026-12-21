@@ -5,15 +5,16 @@ $A$ is the volume pairing of condition 5 of the
 [quantum observable universe](#def:quantum-observable-universe). The reason is that the
 singlet idempotent is then the cup–cap divided by the loop.
 
-Write $P = \mathrm{coev}_A \circ \mathrm{ev}_A \in E$ for the cup–cap. One loop closes in
+Write $P = \mathrm{coev}_A \circ \mathrm{ev}_A \in E$ for the cup–cap, and $\lambda_+$,
+$\lambda_-$ for the symmetric and antisymmetric eigenvalues of $c_{A,A}$ in item 3, so that
+$(\lambda_+ - \lambda_-)\, e_- = \lambda_+\,\mathrm{id} - c_{A,A}$. One loop closes in
 $P^2$, so $P^2 = [2]_q P$, and the categorical trace gives $\mathrm{tr}_q(P) =
 \mathrm{ev}_A \circ \mathrm{coev}_A = [2]_q$. Condition 5 says that the braiding acts on the
-antisymmetric quotient $\Lambda^2 V \cong \mathbf{1}$ by $-q^{-1/2}$; with $\mathrm{ev}_A$ that
-quotient map, the cap and the cup lie in the antisymmetric channel,
-$c_{A,A} P = P\, c_{A,A} = -q^{-1/2} P$. Since
-$(q^{1/2} + q^{-1/2}) e_- = q^{1/2}\,\mathrm{id} - c_{A,A}$, this gives
-$(q^{1/2} + q^{-1/2})\, e_- P = (q^{1/2} + q^{-1/2}) P$, so $e_- P = P = P e_-$: the cup–cap
-sits in the corner $e_- E e_-$. That corner is $R\, e_-$ (item 2 of the theorem), so
+antisymmetric quotient $\Lambda^2 V \cong \mathbf{1}$ by the antisymmetric eigenvalue; with
+$\mathrm{ev}_A$ that quotient map, the cap and the cup lie in the antisymmetric channel,
+$c_{A,A} P = P\, c_{A,A} = \lambda_- P$. Then
+$(\lambda_+ - \lambda_-)\, e_- P = (\lambda_+ - \lambda_-) P$, so $e_- P = P = P e_-$: the
+cup–cap sits in the corner $e_- E e_-$. That corner is $R\, e_-$ (item 2 of the theorem), so
 $P = \rho\, e_-$ for some $\rho \in R$, and $P^2 = [2]_q P$ forces $\rho^2 = [2]_q \rho$. As
 $P \neq 0$, $\rho = [2]_q$:
 $$
@@ -23,7 +24,7 @@ So $V_-$ is the image of $\mathrm{coev}_A \colon \mathbf{1} \to A \otimes A$, a 
 $\mathbf{1}$, and $\mathrm{tr}_q(e_-) = [2]_q / [2]_q = 1$. By item 4,
 $\mathrm{tr}_q(e_+) = [3]_q$, $w_+ = [3]_q/[2]_q^{\,2}$ and $w_- = 1/[2]_q^{\,2}$. The channel
 of the cup is the one input that decides this: a cup in the symmetric channel,
-$c_{A,A} P = q^{1/2} P$, would give $e_- P = 0$ and $V_+ \cong \mathbf{1}$ instead, and it is
+$c_{A,A} P = \lambda_+ P$, would give $e_- P = 0$ and $V_+ \cong \mathbf{1}$ instead, and it is
 condition 5 that names the volume quotient antisymmetric.
 
 The integer-power Iwahori–Hecke relation $\sigma^2 = (q - q^{-1})\sigma + 1$ has
