@@ -1,18 +1,9 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-03T04:44:56.027354+00:00",
-  "commitSha": "30a1ec51defdbe45fd8be6128d01e6c6e8530f77",
+  "computedAt": "2026-12-21T22:22:19.296293+00:00",
+  "commitSha": "b851ad18a156628041195d57f47c8a05971ef5fc",
   "assertions": [
-    {
-      "name": "no_target_quantity_reads_q0",
-      "computed": "0",
-      "expected": "0",
-      "passed": true,
-      "tolerance": "0",
-      "unit": "count of q0 occurrences in the target quantities computed below",
-      "source": "b2, b3, b4, w(1..3), the deficit fraction and B(4)/B(2) are all AME2020-only; q0 is read at the top of this probe solely so its absence downstream is visible in the output rather than asserted"
-    },
     {
       "name": "cumulant_signs_put_turnover_at_A_ge_4",
       "computed": "1",
@@ -60,26 +51,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 7,
   "computation": "deuteron-deficit-off-gate",
   "scriptFile": "deuteron_deficit_off_gate_probe.py",
-  "scriptHash": "220bc353bef4",
-  "scriptCommitSha": "66f263d86527defe51166a61d47ab8ccb472019a",
+  "scriptHash": "930144c97ad4",
+  "scriptCommitSha": "b851ad18a156628041195d57f47c8a05971ef5fc",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 65,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 5,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -97,6 +89,7 @@
       "what_the_deficit_route_needs": "G2",
       "conclusion": "the front terminates at an ordinary open derivation, not at the gate; #6197's 'terminates at the q0 gate' is correct for the route it tested and does not generalise to the front"
     },
+    "target_quantities_read_q0": false,
     "cumulants_and_coordination_weight": {
       "isospin_average": {
         "b2": "2.22456620000000000000000000000000000000000000000000000000000",
