@@ -2,13 +2,13 @@
 # qou-2whe
 $schema: bean/1.0.0
 title: 'GAP: hardcoded-q0-literal audit is blind to bare floats and to the canonical pin itself'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T11:24:04Z
-updated_at: 2026-12-21T11:55:00Z
+updated_at: 2026-12-21T11:35:00Z
 parent: qou-2002
 ---
 
@@ -111,3 +111,6 @@ Widening the audit with triage classes extended alongside (tooling PR; no conten
 
 ## 2026-12-21 PR #16844 (head 617b4542b4587da4f3fb21f64184b123c06efec4)
 Wide pass scan_wide(): quoted+bare, A/B+C, 7 roots; legacy scan() unchanged (ledger keys on it). First run: 464 literals / 301 files (legacy sees 114); 31 divergent untriaged code sites (a?) = new ratchet. Close this bean when #16844 merges; the 31 a? sites are the follow-on read queue.
+
+## 2026-12-21 completed: PR #16844 merged
+The three blind spots are covered by the wide pass. Follow-on: the 31 untriaged (a?) code sites in the witness result.wide_scan are a read queue, and legacy assertions 1-2 stay red (107 vs baseline 61) until the ledger is re-baselined against the C anchor.
