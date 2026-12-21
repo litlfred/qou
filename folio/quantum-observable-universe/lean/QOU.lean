@@ -3620,6 +3620,9 @@ import QOU.Transcendental.BraidsAndKnots.AssociatorKZ.GEqG
 import QOU.Transcendental.BraidsAndKnots.AssociatorKZ
 import QOU.Transcendental.BraidsAndKnots.BarSymmetricBarAntiSymmetricIdentities
 import QOU.Transcendental.BraidsAndKnots.BindingScaleCandidates
+import QOU.Transcendental.BraidsAndKnots.BindingScaleCandidates.NegLogFPPAddNegLogFNN
+import QOU.Transcendental.BraidsAndKnots.BindingScaleCandidates.BestLogScaleEqMean
+import QOU.Transcendental.BraidsAndKnots.BindingScaleCandidates.BestLogScaleSingleton
 import QOU.Transcendental.BraidsAndKnots.BlockResidues
 import QOU.Transcendental.BraidsAndKnots.BondCutSymmetryFibreTowerBound
 import QOU.Transcendental.BraidsAndKnots.BondCutSymmetryLogBound
