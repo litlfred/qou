@@ -4954,6 +4954,9 @@ import QOU.Transcendental.MathlibExt.BorelResummation.AbsBorelTransformValueLeOf
 import QOU.Transcendental.MathlibExt.BorelSingularity
 import QOU.Transcendental.MathlibExt.BorelWatson
 import QOU.Transcendental.MathlibExt.BorelWatsonSector
+import QOU.Transcendental.MathlibExt.BorelWatsonSector.ReCpowPosOfAbsArgLt
+import QOU.Transcendental.MathlibExt.BorelWatsonSector.SectorCpowMapsTo
+import QOU.Transcendental.MathlibExt.BorelWatsonSector.AnalyticAtCpowConst
 import QOU.Transcendental.MathlibExt.BorelWatsonShift
 import QOU.Transcendental.MathlibExt.BorelWatsonUniqueness
 import QOU.Transcendental.MathlibExt.C1GevreyLinearCoeff
