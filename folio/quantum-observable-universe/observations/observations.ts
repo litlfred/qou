@@ -452,6 +452,8 @@ export default chapter({
       label: "sec:crystal-resonance",
       blocks: [
         "crystal-resonance-intro",
+        "fcc-bragg-reflection",
+        "fcc-bragg-reflection-proof",
         "crystal-probe-q",
         "substrate-telescope",
         "lattice-layout",

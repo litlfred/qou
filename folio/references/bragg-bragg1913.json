@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bragg-bragg1913",
+  "type": "article-journal",
+  "title": "The reflection of X-rays by crystals",
+  "author": [
+    {
+      "family": "Bragg",
+      "given": "William Henry"
+    },
+    {
+      "family": "Bragg",
+      "given": "William Lawrence"
+    }
+  ],
+  "container-title": "Proceedings of the Royal Society of London. Series A",
+  "volume": "88",
+  "issue": "605",
+  "page": "428-438",
+  "issued": {
+    "date-parts": [
+      [
+        1913
+      ]
+    ]
+  },
+  "DOI": "10.1098/rspa.1913.0040",
+  "note": "Bragg's law n lambda = 2 d sin theta for reflection from lattice planes of spacing d."
+}

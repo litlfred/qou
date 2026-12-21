@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "friedrich-knipping-laue1912",
+  "type": "article-journal",
+  "title": "Interferenz-Erscheinungen bei Röntgenstrahlen",
+  "author": [
+    {
+      "family": "Friedrich",
+      "given": "Walter"
+    },
+    {
+      "family": "Knipping",
+      "given": "Paul"
+    },
+    {
+      "family": "Laue",
+      "given": "Max"
+    }
+  ],
+  "container-title": "Sitzungsberichte der Königlich Bayerischen Akademie der Wissenschaften, Mathematisch-physikalische Klasse",
+  "page": "303-322",
+  "issued": {
+    "date-parts": [
+      [
+        1912
+      ]
+    ]
+  },
+  "URL": "https://publikationen.badw.de/en/003395746",
+  "note": "X-ray diffraction by crystals and Laue's interference condition. Reprinted in Annalen der Physik 41 (1913) 971-988."
+}
