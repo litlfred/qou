@@ -4796,6 +4796,7 @@ import QOU.Transcendental.MassTheory.MTower.TwoRowDepth
 import QOU.Transcendental.MassTheory.MTower.WholeWordRatioBound
 import QOU.Transcendental.MassTheory.MTower.WholeWordRatioBound.TailLe
 import QOU.Transcendental.MassTheory.MarginalRatioExtensivity
+import QOU.Transcendental.MassTheory.MarginalRatioExtensivity.LogRatioIndependentOfGrowth
 import QOU.Transcendental.MassTheory.MassComparison
 import QOU.Transcendental.MassTheory.MassComputationChainRoadmap
 import QOU.Transcendental.MassTheory.MassEndomorphism
