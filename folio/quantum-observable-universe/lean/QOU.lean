@@ -4976,6 +4976,8 @@ import QOU.Transcendental.MathlibExt.CoshCosSeparation.CosLeOneLeCosh
 import QOU.Transcendental.MathlibExt.DilogPartBBoundarySeed
 import QOU.Transcendental.MathlibExt.DilogPartBBranchPointSum
 import QOU.Transcendental.MathlibExt.DilogPartBIteratedLimit
+import QOU.Transcendental.MathlibExt.DilogPartBIteratedLimit.Wp1BulkTendsto
+import QOU.Transcendental.MathlibExt.DilogPartBIteratedLimit.Wp1OuterTendsto
 import QOU.Transcendental.MathlibExt.DilogPartBWP1Capstone
 import QOU.Transcendental.MathlibExt.DilogReflection
 import QOU.Transcendental.MathlibExt.DilogReflection.LiTwoEqPowerSeries
