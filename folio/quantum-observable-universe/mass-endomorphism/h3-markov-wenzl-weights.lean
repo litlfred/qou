@@ -12,14 +12,11 @@ Jones-normalised Markov trace is chiral, not invariant under the
 sign-twist automorphism σ ↦ −q·σ⁻¹.  Caught in review.)
 
 SCOPE: these are the JONES / Temperley-Lieb weights (the Borromean
-rings' Jones polynomial), NOT the general tr_M y_λ used by the mass
-pipeline.  The pipeline uses the full-Hecke Ocneanu Markov trace
-(z = 1/(q^{1/2}+q^{-1/2}), Wenzl Schur-principal), whose y_(1^3)(q) ≠ 0
-for q ≠ 1 — proved canonical (Path A = Path B) in
-docs/audits/2026-05-05-y-lambda-tr-m-equivalence-proof.md.  The two
-traces agree at q = 1 and on writhe-0 observables (so physical masses
-are insensitive) but diverge at q ≠ 1.  See
-docs/audits/2026-06-13-wenzl-trace-normalization-prop-compute-mismatch.md.
+rings' Jones polynomial), the trace at z = q³/(q²+1) (convention D).
+The mass and binding channels use this same trace (owner ruling
+2026-08-09 excised the full-Hecke Ocneanu trace, convention C).  The
+full closed forms are proved in
+`QOU.MassTheory.Backing.H3MarkovWenzlWeights.h3_markov_wenzl_weights`.
 
 This file proves two structural kernels of the proposition:
 

@@ -63,4 +63,7 @@ vacuum algebra, condition 3(b) of the
 [quantum observable universe](#def:quantum-observable-universe), bounds the
 rank by two, the volume form excludes rank zero, and two-strand chirality,
 condition 5, excludes rank one
-(`QOU.QuantumObservableUniverse.fibreRank_eq_two_of_chiral`). $\square$
+(`QOU.QuantumObservableUniverse.fibreRank_eq_two_of_chiral`); at rank two
+the fibre is co-amenable with Catalan dimensions, which is the
+Temperley–Lieb case (`QOU.QuantumObservableUniverse.coamenable_of_chiral`).
+$\square$
