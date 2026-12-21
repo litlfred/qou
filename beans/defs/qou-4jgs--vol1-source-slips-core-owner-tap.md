@@ -9,7 +9,7 @@ tags:
     - source-slip
     - owner-tap
 created_at: 2026-12-11T19:55:00Z
-updated_at: 2026-12-21T22:13:00Z
+updated_at: 2026-12-21T22:40:00Z
 related: [qou-h0v1]
 parent: qou-q4oa
 ---
@@ -31,3 +31,7 @@ Had no parent (orphan). Parent set to `qou-q4oa` by the owner-approved 2026-11-2
 
 ## 2026-12-21T22:13Z (thread "Work the backlog, lane 1 of 3 (evening)")
 Re-checked on main a2f8728695: items 2, 3 and 4 no longer appear in the text. Item 1 (the word "involutive" in def:quantum-universe) remains; the owner dropped the axiom S∘S = id on 2026-12-05 and the Lean has no such field. Owner card posted (drop the word and state the condition in ex:involutive-structure-example).
+
+## 2026-12-21, backlog lane 2 (evening)
+
+Branch `claude/project-thread-7qhxct` (commit dc1222fe44), pull request waiting for the owner's card. Antipode no longer "involutive"; "four axioms" in the definition; axiom-independence says "first three". Items 2 and 4 were already fixed on main.

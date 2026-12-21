@@ -2,13 +2,13 @@
 # qou-sz0i
 $schema: bean/1.0.0
 title: 'Vol I source slips that need the author (found by the translators)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - source-slip
 created_at: 2026-12-11T19:55:00Z
-updated_at: 2026-12-19T14:40:00Z
+updated_at: 2026-12-21T22:40:00Z
 related: [qou-4jgs]
 parent: qou-q4oa
 ---
@@ -37,3 +37,7 @@ Each item is fixed or ruled as intended, with the catalogues updated to match.
 ## 2026-12-19 — bean hygiene (qou-w3yy)
 
 Had no parent (orphan). Parent set to `qou-q4oa` by the owner-approved 2026-11-22 rule (orphans get a topical epic): source slips needing the author. Old parent: none.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+Branch `claude/project-thread-7qhxct` (commit dc1222fe44), pull request waiting for the owner's card. Fixed: 2 (jet tower is Sym of Omega^1, also in jet-tower-convergence), 3 (Frobenius relation), 7 (table title). Items 9 and 11 read as fixed on main. Open, need the author: 1, 4, 5, 6, 8, 10.

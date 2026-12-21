@@ -8,7 +8,7 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T17:10:12Z
-updated_at: 2026-11-29T10:26:39Z
+updated_at: 2026-12-21T22:40:00Z
 parent: qou-c8p8
 ---
 
@@ -125,3 +125,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — hyperbolic library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Folded into P5: Vol(4_1) = 2 V_tet becomes unconditional once IdealPoincarePolyhedron is discharged (P5). Vol(B_3) = 2 V_oct is the same pipeline on an octahedral gluing, a follow-up after P5. Close the 4_1 half at P5 merge.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+First half done on main: `QOU.Archimedean.KnotComplementPoincare.quotientVolume_figureEight_proved` gives Vol(4_1) with no hypothesis. The Borromean half (two regular ideal octahedra) is open; the hyperbolic library (Poincare polyhedron theorem for ideal tetrahedra) now makes it feasible by cutting the octahedra into tetrahedra.

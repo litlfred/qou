@@ -2,7 +2,7 @@
 # qou-6cbt
 $schema: bean/1.0.0
 title: 'Formalise ideal-tetrahedron volume additivity and the Bloch–Wigner volume formula in Lean (prop:thurston-volume-additivity, provedIn thurston1978)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:45Z
-updated_at: 2026-12-14T23:39:13Z
+updated_at: 2026-12-21T22:40:00Z
 parent: qou-pcit
 ---
 
@@ -21,3 +21,7 @@ Owner card 2026-12-11, verbatim option: "Cite + Lean bean (Recommended)" (docs/c
 ## Done when
 
 Lean proves the elementary steps (Lobachevsky-function boundary vanishing, maximum at the regular shape) and states the cited volume formula; lean.ref points at the proved part with the geometric input as a named hypothesis.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+Branch `claude/project-thread-7qhxct` (commit dc1222fe44), pull request waiting for the owner's card. `QOU.Archimedean.ThurstonVolumeAdditivity.thurston_volume_additivity`: volume = sum of D over an ideal tiling, equal sums for two tilings, Kummer formula, vanishing on real shapes, strict regular maximum, figure-eight tiling. Standard axioms only. Still cited: existence of a geometric triangulation, Francaviglia signed sums, torus knots, Cao-Meyerhoff.
