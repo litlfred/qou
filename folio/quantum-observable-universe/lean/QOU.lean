@@ -3904,6 +3904,9 @@ import QOU.Transcendental.BraidsAndKnots.QBetaQStarClosedFormExclusion
 import QOU.Transcendental.BraidsAndKnots.QBetaReebSinhParityReal
 import QOU.Transcendental.BraidsAndKnots.QSubstrateSqrt
 import QOU.Transcendental.BraidsAndKnots.RationalAssociator.ZetaCoefficients
+import QOU.Transcendental.BraidsAndKnots.RationalAssociator.ZetaCoefficients.CoeffTwoSq
+import QOU.Transcendental.BraidsAndKnots.RationalAssociator.ZetaCoefficients.CoeffFour
+import QOU.Transcendental.BraidsAndKnots.RationalAssociator.ZetaCoefficients.CoeffThreeOne
 import QOU.Transcendental.BraidsAndKnots.SmallHbar
 import QOU.Transcendental.BraidsAndKnots.SmallHbar.CoeffStep
 import QOU.Transcendental.BraidsAndKnots.SmallHbar.NormCoeffLeSmall
