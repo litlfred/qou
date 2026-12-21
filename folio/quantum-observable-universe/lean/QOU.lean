@@ -3444,6 +3444,8 @@ import QOU.Transcendental.BraidKnotOctonion.PLIsotopy.TrackSymm
 import QOU.Transcendental.BraidKnotOctonion.PLIsotopy.TrackTrans
 import QOU.Transcendental.BraidKnotOctonion.PLIsotopy.Trans
 import QOU.Transcendental.BraidKnotOctonion.PLLipschitz
+import QOU.Transcendental.BraidKnotOctonion.PLLipschitz.ExistsLipschitzH
+import QOU.Transcendental.BraidKnotOctonion.PLLipschitz.ExistsLipschitzHSymm
 import QOU.Transcendental.BraidKnotOctonion.PLLipschitzPiecewise
 import QOU.Transcendental.BraidKnotOctonion.PLMapsTopology
 import QOU.Transcendental.BraidKnotOctonion.PLMapsTopology.ContinuousAffineMap
