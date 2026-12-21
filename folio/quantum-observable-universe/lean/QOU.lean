@@ -5309,6 +5309,7 @@ import QOU.Transcendental.MathlibExt.ParallelogramContour.EdgeIntegralEqSub
 import QOU.Transcendental.MathlibExt.ParallelogramContour.EdgeIntegralInvSubEqLogSub
 import QOU.Transcendental.MathlibExt.ParallelogramContour.ImLogSuccSubLog
 import QOU.Transcendental.MathlibExt.PathLebesgue
+import QOU.Transcendental.MathlibExt.PathLebesgue.MemOfLocally
 import QOU.Transcendental.MathlibExt.PeriodicDenseReal
 import QOU.Transcendental.MathlibExt.Polylog.Basic
 import QOU.Transcendental.MathlibExt.Polylog.Basic.RealPolylogLeZeta
