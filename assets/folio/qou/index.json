@@ -42499,8 +42499,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 353105,
-          "size": "344.8 KB"
+          "bytes": 353568,
+          "size": "345.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -77499,13 +77499,28 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/DilogPartBAECapstone/TendstoWp1SumOfBdryTendstoZero.lean",
-          "bytes": 5218,
-          "size": "5.1 KB"
+          "bytes": 5291,
+          "size": "5.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/DilogPartBAEFinal.lean",
-          "bytes": 7333,
-          "size": "7.2 KB"
+          "bytes": 4085,
+          "size": "4.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/DilogPartBAEFinal/AeBdryTendstoZero.lean",
+          "bytes": 1886,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/DilogPartBAEFinal/TsumVolumeResWindowNeTop.lean",
+          "bytes": 1467,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/DilogPartBAEFinal/VolumeResWindowLe.lean",
+          "bytes": 2362,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/DilogPartBBorelCantelli.lean",
@@ -80019,8 +80034,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicVolumeFubini/SplitEquivSymmApplyZero.lean",
-          "bytes": 1350,
-          "size": "1.3 KB"
+          "bytes": 1426,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicVolumeIndependence.lean",
@@ -80414,8 +80429,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/IdealTetEqChimney/Face1.lean",
-          "bytes": 1985,
-          "size": "1.9 KB"
+          "bytes": 2061,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/IdealTetEqChimney/Face2.lean",
@@ -80514,8 +80529,23 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/IdealTetrahedronRegion.lean",
-          "bytes": 6292,
-          "size": "6.1 KB"
+          "bytes": 4828,
+          "size": "4.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/IdealTetrahedronRegion/ChimneyFibre.lean",
+          "bytes": 1344,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/IdealTetrahedronRegion/ChimneyNonempty.lean",
+          "bytes": 1232,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/IdealTetrahedronRegion/ChimneySubsetUpperHalfSpace.lean",
+          "bytes": 1303,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/IdealTetrahedronShapeBridge.lean",
@@ -82839,8 +82869,13 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ObtuseTiling.lean",
-          "bytes": 11215,
-          "size": "11.0 KB"
+          "bytes": 7253,
+          "size": "7.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ObtuseTiling/CirclePointAddTwoPi.lean",
+          "bytes": 984,
+          "size": "984 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ObtuseTiling/GammaChordOfMemAlphaRight.lean",
@@ -82863,6 +82898,11 @@
           "size": "2.4 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ObtuseTiling/IdealTetVolumeOfVerticesNonacute.lean",
+          "bytes": 1332,
+          "size": "1.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ObtuseTiling/IdealTetVolumeOfVerticesObtuse.lean",
           "bytes": 3114,
           "size": "3.0 KB"
@@ -82871,6 +82911,11 @@
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ObtuseTiling/IdealTetVolumeOfVerticesRight.lean",
           "bytes": 1264,
           "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ObtuseTiling/IdealTetVolumeOfVerticesUnconditional.lean",
+          "bytes": 4005,
+          "size": "3.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ObtuseTiling/InscribedTriangleSubsetObtuseWedgesOfNe.lean",
@@ -84254,8 +84299,23 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/VolumeIndependenceAudit.lean",
-          "bytes": 4104,
-          "size": "4.0 KB"
+          "bytes": 2788,
+          "size": "2.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/VolumeIndependenceAudit/NotBorelZagierQOU.lean",
+          "bytes": 2132,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/VolumeIndependenceAudit/NotHyperbolicVolumeIndependence.lean",
+          "bytes": 1303,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/VolumeIndependenceAudit/NotSingleVolumeIrrational.lean",
+          "bytes": 1259,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/VolumeIrrationalityStatements.lean",

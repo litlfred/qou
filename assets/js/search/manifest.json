@@ -2,7 +2,7 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "173d175d0e7d27cd7a8491515a9b6551ebaaf30985ce837bfdf23e8b84f064a5",
+    "sha256": "e8b2707fd04f74d16dd5146454a7752e91e44ba3419bb2cb79a9eaa12044d6a4",
     "entries": 12785,
     "bytes": 53464361
   },
@@ -103,5 +103,5 @@
     "zh"
   ],
   "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/d4475d0db60d8d5698793ce0456fbf3cc503b2b8/search-index/"
+  "base": "https://raw.githubusercontent.com/litlfred/qou/fe9c75acbf6edf6c4133e6949795048638378c78/search-index/"
 }
