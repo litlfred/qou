@@ -272,6 +272,40 @@ export default chapter({
         "quantum-dilogarithm-volume-consequences",
         "quantum-dilogarithm-volume-motivation",
       ],
+      subsections: [
+        section({
+          title: "The Bohr model",
+          label: "sec:bohr-model",
+          blocks: [
+            "bohr-model-intro",
+            "bohr-model-from-scale-balance",
+            "bohr-model-from-scale-balance-proof",
+            "bohr-model-physical-scale",
+            "bohr-model-closure",
+          ],
+        }),
+        section({
+          title: "The Zeeman effect and the spin factor",
+          label: "sec:zeeman-spin-factor",
+          blocks: [
+            "zeeman-spin-factor-intro",
+            "zeeman-lande-spin-half",
+            "curved-hodge-dirac-square",
+            "twisted-plaquette-curvature",
+            "dirac-square-spin-factor",
+          ],
+        }),
+        section({
+          title: "Fine structure: the Dirac operator with a mass and a potential",
+          label: "sec:fine-structure",
+          blocks: [
+            "fine-structure-intro",
+            "dirac-coulomb-large-component",
+            "dirac-coulomb-first-order",
+            "bohr-kinetic-scale-from-dirac",
+          ],
+        }),
+      ],
     }),
     section({
       title: "Reidemeister move accounting and sequential nuclear normal forms",

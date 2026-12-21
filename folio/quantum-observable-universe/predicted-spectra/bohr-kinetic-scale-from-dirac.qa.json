@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6351f24d510e",
+          "ts": "5f2965eb9fa6",
+          "lean": "9aa5a250f0a0",
+          "lean_statement": "1db0f6bc944a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-narrative-lean-2026-12-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-21T19:00:02.112Z",
+        "reviewed_sha": "eb905c9a5fe561cf0463633fa7344c50b42d7642",
+        "notes": "Independent agent review (read .md, .ts, lean/QOU/Observations/BohrKineticScale.lean, BohrVacuumRing.lean, BohrModel.lean defs). Hypotheses match exactly: m,c,hbar,alpha,u in k; hbar,c,alpha,2 units; u(2mc^2)=1; tau = u c^2 hbar^2, kappa = alpha hbar c. Item 1 = kinetic_scale_vacuum.2 (End X an End(1)-algebra via vacuumAlgebra, preadditive monoidal C with MonoidalPreadditive); item 2 = kinetic_scale_vacuum.1 / kinetic_scale_of_dirac; item 3 = bohr_radius_of_dirac (lean.ref), stated over any CommRing K and so covering End(1) via endUnitCommRing; bohrRadius/bohrLevel are the genuine minimiser/minimum (Ring.inverse), not placeholders. Narrative proof steps (centrality of closed diagrams; u(2mc^2)=1; tau and kappa units) are exactly the Lean steps. Minor, non-blocking: the lean.ref covers item 3 only, items 1-2 live in BohrVacuumRing (named in authorNotes, not in lean.ref); pauli_elimination_categorical_dirac carries an unused hypothesis _hT : T = D.dirac, so 'T may be the categorical Dirac operator' is a specialisation of pauli_elimination_vacuum and uses no Dirac structure, which matches the narrative's 'may be'. m = m_e is stated as a premise, not proved, as the narrative says. Lean build not re-run locally (Mathlib oleans absent); module oleans newer than sources, no sorryAx; no sorry/axiom in sources."
+      }
+    ]
+  },
+  "updated_at": "2026-12-21T19:00:02.112Z"
+}

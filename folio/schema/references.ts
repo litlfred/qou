@@ -4441,6 +4441,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "dimolfetta-brachet-debbasch2014" },
   { id: "hamburger1921" },
   { id: "morishita2012" },
+  { id: "bohr1913" },
+  { id: "pauli1926" },
+  { id: "zeeman1897" },
+  { id: "lande1921" },
+  { id: "dirac1928" },
+  { id: "foldy-wouthuysen1950" },
   // 2026-12-18: alpha_s conditional literature ingest (referenced entries under library/).
   { id: "deur-brodsky-deteramond2015-lfh" },
   { id: "connes-kreimer2001" },
