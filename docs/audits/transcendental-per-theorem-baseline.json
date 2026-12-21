@@ -19,7 +19,7 @@
   "QOU/Transcendental/BraidKnotOctonion/CechNerveValues.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/CechPLComplex.lean": 20,
   "QOU/Transcendental/BraidKnotOctonion/CechSameNerve.lean": 2,
-  "QOU/Transcendental/BraidKnotOctonion/CechSimplicialComparison.lean": 10,
+  "QOU/Transcendental/BraidKnotOctonion/CechSimplicialComparison.lean": 3,
   "QOU/Transcendental/BraidKnotOctonion/CechSphereBoxes.lean": 0,
   "QOU/Transcendental/BraidKnotOctonion/CechSphereComparison.lean": 0,
   "QOU/Transcendental/BraidKnotOctonion/CechSphereFine.lean": 1,
