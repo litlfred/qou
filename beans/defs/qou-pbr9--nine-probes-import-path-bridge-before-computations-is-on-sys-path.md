@@ -2,11 +2,11 @@
 # qou-pbr9
 $schema: bean/1.0.0
 title: 'Nine probes import _path_bridge before computations/ is on sys.path, so they exit 1 when run directly'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 created_at: 2026-12-21T22:21:22Z
-updated_at: 2026-12-21T22:21:22Z
+updated_at: 2026-12-21T22:28:53Z
 parent: qou-5vkl
 ---
 
@@ -20,3 +20,6 @@ With the path set, r5full_anchor_gate_divisibility_probe now records a FAILED as
 
 ## Done when
 Each probe runs directly, its witness is regenerated, and the r5full change is explained.
+
+## 2026-12-21T22:28Z (thread "Work the backlog, lane 1 of 3 (evening)")
+PR #16971 fixes eight of the nine and regenerates their witnesses (values agree to about 50 digits). Left: r5full_anchor_gate_divisibility_probe. It reads symbolic_ratio from computations/atom-nf-symbolic-D.witness.json, and against the current file the (q+1) exponent in the denominator is no longer 5. Its argument needs re-reading against the current ratio before its import is fixed. forward_vs_average_step/tables also still fails to start.

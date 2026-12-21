@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T23:58:15Z
-updated_at: 2026-12-21T22:13:00Z
+updated_at: 2026-12-21T22:28:53Z
 parent: qou-5vkl
 ---
 
@@ -577,3 +577,6 @@ Ratchet now 23. Remaining 23 sites listed by scripts/tautological-assertion-cens
 
 ## 2026-12-21T22:13Z (thread "Work the backlog, lane 1 of 3 (evening)")
 PR #16971: census 21 -> 12, ratchet --max 23 -> 12. Left: heavy_isotope anatomy, tower_walk, deuteron_deficit_off_gate, phi_k_weight_family, symbolic_nf_q_degree, electrical_collision, hecke_core_symbolic_migration, h2_mirror_electron, rule3b_passing_sum, two gg_four_strand probes, and the reproducibility self-test (by design). On main deuteron_deficit, phi_k, tower_walk and hecke_core_symbolic_migration exit 1 before any edit.
+
+## 2026-12-21T22:28Z (thread "Work the backlog, lane 1 of 3 (evening)")
+Later in PR #16971: deuteron_deficit_off_gate also done; census 11, ratchet --max 11.
