@@ -5058,6 +5058,9 @@ import QOU.Transcendental.MathlibExt.Dolbeault.FderivFderivOfReal
 import QOU.Transcendental.MathlibExt.Dolbeault.DzbarDzOfRealIm
 import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal
 import QOU.Transcendental.MathlibExt.EDCoherentLocalityReal
+import QOU.Transcendental.MathlibExt.EDCoherentLocalityReal.CosSqLe
+import QOU.Transcendental.MathlibExt.EDCoherentLocalityReal.OverlapLe
+import QOU.Transcendental.MathlibExt.EDCoherentLocalityReal.OverlapLeInv
 import QOU.Transcendental.MathlibExt.EllipticAnnulusDescent
 import QOU.Transcendental.MathlibExt.EllipticAnnulusDescent.TendstoNhdsNEOfDerivNeZero
 import QOU.Transcendental.MathlibExt.EllipticAnnulusDescent.MeromorphicOrderAtCompOfDerivNeZero
