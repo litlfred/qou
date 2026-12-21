@@ -5649,6 +5649,9 @@ import QOU.Transcendental.Nuclear.FlavourCellUnitPole.CellTendstoClassUnit
 import QOU.Transcendental.Nuclear.FlavourCellUnitPole.CellTendstoZeroOfContinuous
 import QOU.Transcendental.Nuclear.FloorRemainderFromDerivedShapeFields
 import QOU.Transcendental.Nuclear.HadronChargeLineCoulombReal
+import QOU.Transcendental.Nuclear.HadronChargeLineCoulombReal.EmCoulombOnNucleons
+import QOU.Transcendental.Nuclear.HadronChargeLineCoulombReal.TotalPpSubNn
+import QOU.Transcendental.Nuclear.HadronChargeLineCoulombReal.SplitNeZeroIff
 import QOU.Transcendental.Nuclear.HalfTwistDihedralFramingReal
 import QOU.Transcendental.Nuclear.ImQAnchorCarrier
 import QOU.Transcendental.Nuclear.InterfaceScalarReal
