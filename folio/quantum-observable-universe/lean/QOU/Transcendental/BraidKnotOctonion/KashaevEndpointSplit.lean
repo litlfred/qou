@@ -63,6 +63,7 @@
 Archimedean step: T2 sum_log_two_sin_split (the horn split log(2 sin x) = log(2x) + logSinc x).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevReflectionTrapezoid
+import QOU.Transcendental.BraidKnotOctonion.KashaevReflectionTrapezoid.KashaevErrAddReflect
 
 namespace QOU.Knot.FigureEightVolume
 
