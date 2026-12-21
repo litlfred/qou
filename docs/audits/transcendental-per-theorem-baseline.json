@@ -420,7 +420,7 @@
   "QOU/Transcendental/MathlibExt/NeumannChernSimonsRogers.lean": 1,
   "QOU/Transcendental/MathlibExt/OneLoopPrefactorInvariance.lean": 7,
   "QOU/Transcendental/MathlibExt/ParallelogramContour.lean": 4,
-  "QOU/Transcendental/MathlibExt/PathLebesgue.lean": 4,
+  "QOU/Transcendental/MathlibExt/PathLebesgue.lean": 3,
   "QOU/Transcendental/MathlibExt/PeriodicDenseReal.lean": 2,
   "QOU/Transcendental/MathlibExt/QGevreyOrder.lean": 4,
   "QOU/Transcendental/MathlibExt/QPochhammerTheta.lean": 6,
