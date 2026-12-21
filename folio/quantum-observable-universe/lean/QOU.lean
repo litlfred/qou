@@ -5114,6 +5114,10 @@ import QOU.Transcendental.MathlibExt.HadamardFactorization.HadamardFactorization
 import QOU.Transcendental.MathlibExt.HadamardFactorization.HadamardFactorizationNeedsNonnegOrder
 import QOU.Transcendental.MathlibExt.HadamardFactorization.HadamardFactorization
 import QOU.Transcendental.MathlibExt.HadamardZeroFree
+import QOU.Transcendental.MathlibExt.HadamardZeroFree.ExistsPolynomialOfNormLe
+import QOU.Transcendental.MathlibExt.HadamardZeroFree.ExistsEntireLog
+import QOU.Transcendental.MathlibExt.HadamardZeroFree.ExistsNormLeOfNormExpLe
+import QOU.Transcendental.MathlibExt.HadamardZeroFree.ExistsPolynomialOfZeroFree
 import QOU.Transcendental.MathlibExt.HalfPlaneNonCancellation
 import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity
 import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.ΒLtPi
