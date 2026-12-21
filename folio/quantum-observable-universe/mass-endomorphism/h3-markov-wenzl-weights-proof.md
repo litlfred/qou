@@ -46,7 +46,7 @@ $h \neq 0$:
 
 $$
   y_{(2,1)}(q) \;=\; \frac{1}{h^2 + 4} \;=\; \frac{1}{[2]_q^{2}}
-  \qquad\text{(uniquely, for all } q \neq 1\text{; at } q = 1 \text{ by continuity)}.
+  \qquad\text{(uniquely, for all } q \neq 1\text{; at } q = 1 \text{ take the specialisation } 1/4\text{)}.
 $$
 
 Then Step 2 gives $y_{(3)} = 1 - 2/[2]_q^2 = ([2]_q^2 - 2)/[2]_q^2
