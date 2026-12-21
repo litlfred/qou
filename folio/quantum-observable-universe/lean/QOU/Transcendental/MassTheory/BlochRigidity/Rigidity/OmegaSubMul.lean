@@ -2,6 +2,7 @@ import QOU.Transcendental.MassTheory.BlochRigidity.Holomorphic
 import QOU.Transcendental.MassTheory.BlochRigidity.Regularity
 import QOU.Transcendental.MassTheory.BlochRigidity.Regularity.ContDiffOnOfFiveTerm
 import QOU.Transcendental.MassTheory.BlochSuslinComplex
+import QOU.Transcendental.MassTheory.BlochSuslinComplex.Figure8FromRigidity
 
 /-!
 # `Rigidity`, step 1 of 4: `omega_sub_mul`
