@@ -5577,6 +5577,9 @@ import QOU.Transcendental.Nuclear.FiveTwoArgSector.ArgNonnegOfImNonpos
 import QOU.Transcendental.Nuclear.FiveTwoArgSector.BranchIntEqZeroOfRoots
 import QOU.Transcendental.Nuclear.FiveTwoBranchByArgument
 import QOU.Transcendental.Nuclear.FiveTwoBranchPinned
+import QOU.Transcendental.Nuclear.FiveTwoBranchPinned.EqLogOfBranchIntEqZero
+import QOU.Transcendental.Nuclear.FiveTwoBranchPinned.ImLogSum
+import QOU.Transcendental.Nuclear.FiveTwoBranchPinned.LogSumAEqLog
 import QOU.Transcendental.Nuclear.FiveTwoBranchPinnedB
 import QOU.Transcendental.Nuclear.FiveTwoBranchPinnedB.ImDivOtherRootsSndPos
 import QOU.Transcendental.Nuclear.FiveTwoBranchPinnedB.ArgPosRealRootDiv
