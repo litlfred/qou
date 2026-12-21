@@ -1,3 +1,4 @@
+import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky.RegularTetAnglesSum
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky.LobPi
 import QOU.Core.FiveTwoSaddleCubic
 
@@ -107,7 +108,12 @@ case the corpus already trusts.
 The earlier steps of this file are a chain of modules under `BlochWignerLobachevsky/`, one
 archimedean step each (issue #12834).
 
-Archimedean step: T1 blochWigner_eq_vol_div_three
+This file is split into a chain under `BlochWignerLobachevsky/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; it is the chain end.
+Names and namespaces are unchanged.
+
+Archimedean step: T3 tetAngles_sum_eq_pi
 -/
 
 namespace BlochWignerLobachevsky
@@ -152,21 +158,6 @@ theorem tet_im_pos (z : ℂ) (hz : 0 < z.im) :
     rw [him, one_div, Complex.inv_im,
       show -(-z.im / Complex.normSq z) = z.im / Complex.normSq z by ring]
     exact div_pos hz hnz
-
-/-- For `Im w > 0` the argument lies in the **open** interval `(0, π)`. -/
-theorem arg_mem_Ioo_of_im_pos (w : ℂ) (hw : 0 < w.im) :
-    0 < w.arg ∧ w.arg < Real.pi := by
-  constructor
-  · rcases lt_or_eq_of_le (Complex.arg_nonneg_iff.mpr hw.le) with h | h
-    · exact h
-    · exfalso
-      have := Complex.arg_eq_zero_iff.mp h.symm
-      exact absurd this.2 (ne_of_gt hw)
-  · rcases lt_or_eq_of_le (Complex.arg_le_pi w) with h | h
-    · exact h
-    · exfalso
-      have := Complex.arg_eq_pi_iff.mp h
-      exact absurd this.2 (ne_of_gt hw)
 
 /-! **The three angles multiply their shapes to `−1`:**
 `z · (1/(1−z)) · (1 − 1/z) = −1`. Pure algebra, and the source of the `π`; it is
@@ -347,14 +338,6 @@ theorem BlochWigner_lob_real_eq_zero (x : ℝ) (hx0 : 0 < x) (hx1 : x < 1) :
       rw [lt_div_iff₀ hx0]
       linarith
     exact Complex.arg_ofReal_of_neg hneg
-
-/-- The **regular** ideal tetrahedron `z = e^{iπ/3}` has all three angles equal
-to `π/3` — the degenerate case where the general formula must reproduce the
-corpus's figure-8 value. Recorded as the angle statement, which is what
-`tetAngles_sum_eq_pi` constrains; the exact identity `D(e^{iπ/3}) = Cl₂(π/3)`
-follows from the Clausen duplication formula `Cl_2_duplication` above. -/
-theorem regular_tet_angles_sum :
-    Real.pi / 3 + Real.pi / 3 + Real.pi / 3 = Real.pi := by ring
 
 /-! ## Part 4 — the `5₂` shape
 

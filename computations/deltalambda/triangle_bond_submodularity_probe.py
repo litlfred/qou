@@ -30,9 +30,10 @@ The GAP-3 question is whether ANY pair involving the new long-range bond is
 **submodular** (Δ²g < 0) — which would open the μ₃ sign door that the adjacent
 pair closed.
 
-BASELINE CHECK. The adjacent pair reproduces #4404's committed numbers
-(c₃ = −1.769 MeV for T, −1.405 for ³He) — the kernel is driven correctly before
-any new claim is read off it.
+BASELINE CHECK. The adjacent pair reproduces the #4404 c₃ in convention D
+(T −0.3080, ³He −0.2913 MeV, as recorded by convention_systematic_audit_probe;
+see _c3_baseline_4404) — the kernel is driven correctly before any new claim
+is read off it. #4404's committed −1.769 / −1.405 were convention C (history).
 
 ORDERING CAVEAT (stated, not hidden). The band word is appended after the
 selected adjacent interfaces, i.e. the long-range bond is treated as the last
@@ -64,6 +65,9 @@ from q_parameter import Q_MP as Q0  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+from _c3_baseline_4404 import expect_d as _expect_d, TOL as BASE_TOL  # noqa: E402
+
+EXPECT_D = _expect_d()
 
 # Canonical p-n interface offset (owner ruling 2026-08-15 R3, reaffirmed
 # 2026-08-26). `-h/2` is `strict_averaged`, the COLOUR-BLIND convention.
@@ -148,12 +152,13 @@ def main() -> int:
         print(f"      triple Ursell Δ³g = {float(tri):+.6f}   "
               f"c₄ = {float(-E0*tri):+.4f} MeV")
 
-        # baseline reproduction of #4404
+        # baseline: the #4404 adjacent pair, convention D (see _c3_baseline_4404)
         c3_adj = float(-E0 * pairs["a·b (adjacent, #4404)"])
-        expect = -1.769 if name == "T" else -1.405
-        ok = abs(c3_adj - expect) < 0.01
+        expect = EXPECT_D[name]
+        ok = abs(mp.mpf(repr(c3_adj)) - expect) < BASE_TOL
         baseline_ok &= ok
-        print(f"      baseline check vs #4404 ({expect:+.3f} MeV): {c3_adj:+.4f} → {ok}")
+        print(f"      baseline check vs #4404, convention D ({mp.nstr(expect, 6)} MeV): "
+              f"{c3_adj:+.6f} → {ok}")
         results[name] = {k: float(v) for k, v in pairs.items()}
         results[name]["triple_ursell"] = float(tri)
         results[name]["c3_adjacent_MeV"] = c3_adj
@@ -179,7 +184,7 @@ def main() -> int:
         "long-range bond does NOT open the μ₃ sign door. Scope-(a) negative on a third derived "
         "operator; the door remains open in principle (the FKG epic found f^λ is not universally "
         "log-supermodular, so there is no forced invariant), but three independent tried "
-        "operators now agree. Baseline reproduces #4404's committed c₃ (−1.769 T, −1.405 ³He). "
+        "operators now agree. Baseline reproduces the #4404 adjacent-pair c₃ in convention D (the convention-C −1.769 T / −1.405 ³He is history). "
         "Ordering caveat: the band word is appended after the selected adjacent interfaces. "
         "No Δ_λ, no μ₃ fitted, nothing wired.")
     wb.set_content_block("conj:binding-manybody-eq-jet-filtration")

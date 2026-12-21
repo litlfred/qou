@@ -97,7 +97,6 @@ endpoints): no instance is fabricated; only the z-axis case is derived. -/
 theorem zaxis_minimizer_eq_vseg {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {γ : ℝ → E}
     (hγ : IsHypMinimizer γ (zpt a) (zpt b)) :
     ∀ τ ∈ Set.Icc (0 : ℝ) 1, γ τ = vseg a b τ := by
-  classical
   have h0 : (0 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨le_refl _, by norm_num⟩
   set k : ℝ := Real.log b - Real.log a with hk
   -- continuity of γ on Icc (needed repeatedly)

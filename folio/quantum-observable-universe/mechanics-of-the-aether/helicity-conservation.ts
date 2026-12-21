@@ -7,7 +7,6 @@ export default conjecture({
   title: "Categorical helicity conservation",
   uses: [
     "rem:braid-fluid",
-    "conj:discrete-vortex-spectrum",
     "prop:closure-unseen-subword",
     "prop:alexander-theorem",
     "prop:markov-theorem",

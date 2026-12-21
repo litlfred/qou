@@ -30,6 +30,9 @@ inhabited) `FaddeevPhi`/`phiBProd` — is the single named open problem
 carries content-bearing hypothesis fields and no conclusion projection.
 
 -- Ref: [leitner2026] docs/coordination/1ppq-qbeta.md (Φ_b arc entries, 2026-07-11/12)
+
+Archimedean step: T3 `unlevered`. The remaining 3 statement(s) of this file are one per module in the `BarOddLadderShape/` chain; import `QOU.Transcendental.Nuclear.BarOddLadderShape.HasDerivAtSAtQstar` for all of them.
+
 -/
 
 namespace QOU.QBeta
@@ -63,59 +66,6 @@ theorem unlevered [h : BarOddLadderShape S A u qstar A'] (q : ℝ) :
   rw [h.ladder q]
   field_simp [(h.u_pos q).ne']
 
-/-- **The numerator sign-flips across `q*`** (simple zero, positive slope):
-eventually on the punctured neighborhood, `A > 0` right of `q*` and `A < 0`
-left of it. -/
-theorem eventually_sign_flip_A [h : BarOddLadderShape S A u qstar A'] :
-    ∀ᶠ q in nhdsWithin qstar {qstar}ᶜ,
-      (qstar < q → 0 < A q) ∧ (q < qstar → A q < 0) := by
-  have hslope : Tendsto (slope A qstar)
-      (nhdsWithin qstar {qstar}ᶜ) (nhds A') :=
-    hasDerivAt_iff_tendsto_slope.mp h.deriv_at_qstar
-  have hpos : ∀ᶠ q in nhdsWithin qstar {qstar}ᶜ, 0 < slope A qstar q :=
-    hslope.eventually_const_lt h.slope_pos
-  filter_upwards [hpos, self_mem_nhdsWithin] with q hq hne
-  have hne' : q - qstar ≠ 0 :=
-    sub_ne_zero.mpr (Set.mem_compl_singleton_iff.mp hne)
-  have hAq : A q = slope A qstar q * (q - qstar) := by
-    rw [slope_def_field, h.zero_at_qstar, sub_zero, div_mul_cancel₀ _ hne']
-  constructor
-  · intro hlt
-    rw [hAq]
-    exact mul_pos hq (sub_pos.mpr hlt)
-  · intro hlt
-    rw [hAq]
-    exact mul_neg_of_pos_of_neg hq (sub_neg.mpr hlt)
-
-/-- **The S sign-flip across `q*`** — the "hard fact" of the S-leak audit
-(`S(muon) > 0 > S(proton)` with `q_p < q* < q_μ`), derived: the positive
-lever `u³` preserves the numerator's sign. -/
-theorem eventually_sign_flip_S [h : BarOddLadderShape S A u qstar A'] :
-    ∀ᶠ q in nhdsWithin qstar {qstar}ᶜ,
-      (qstar < q → 0 < S q) ∧ (q < qstar → S q < 0) := by
-  filter_upwards [eventually_sign_flip_A (S := S) (A := A) (u := u) (A' := A')] with q hq
-  have hu3 : 0 < u q ^ 3 := pow_pos (h.u_pos q) 3
-  refine ⟨fun hlt => ?_, fun hlt => ?_⟩
-  · rw [h.ladder q]
-    exact div_pos (hq.1 hlt) hu3
-  · rw [h.ladder q]
-    exact div_neg_of_neg_of_pos (hq.2 hlt) hu3
-
-/-- **The S-slope at `q*` is exactly the pure static lever `A′/u(q*)³`**:
-because `A(q*) = 0`, the log-derivative correction of the
-`LeverLogDerivative` decomposition vanishes identically at `q*` — the
-one-anchor derivative gate is exact there, for any `u`-derivative `u'`. -/
-theorem hasDerivAt_S_at_qstar [h : BarOddLadderShape S A u qstar A']
-    {u' : ℝ} (hu : HasDerivAt u u' qstar) :
-    HasDerivAt S (A' / u qstar ^ 3) qstar := by
-  have hS : S = fun q => A q / u q ^ 3 := funext h.ladder
-  have hd := QOU.QBeta.LeverLogDerivative.hasDerivAt_div_pow_three
-    h.deriv_at_qstar hu (h.u_pos qstar).ne'
-  rw [hS]
-  convert hd using 1
-  rw [h.zero_at_qstar]
-  ring
 
 end BarOddLadderShape
-
 end QOU.QBeta

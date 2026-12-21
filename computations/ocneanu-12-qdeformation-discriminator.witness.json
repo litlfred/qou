@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T07:11:51.263412+00:00",
-  "commitSha": "b57e4933f7e706aabdc83710ba04e277241af09b",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-20T21:53:56.995370+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "qdeformation_scan_completed",
@@ -17,23 +17,26 @@
   "durationMs": 3,
   "computation": "ocneanu-12-qdeformation-discriminator",
   "scriptFile": "ocneanu_12_qdeformation_discriminator.py",
-  "scriptHash": "4b672e463d13",
-  "scriptCommitSha": "592fe76b52d8ec3f79c8f3fc50f4f93be1277551",
+  "scriptHash": "484b23e16ec5",
+  "scriptCommitSha": "7821049c34a9cbb4472dc2f86debb5ead1237f91",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

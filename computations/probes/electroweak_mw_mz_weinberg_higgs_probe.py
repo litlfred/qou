@@ -143,7 +143,7 @@ def _solve_alpha_v(qv: mpf) -> tuple[mpf, mpf, mpf]:
     t_ew = qv * (q2 / mpf(2)) * _qbal(4, qv) * _qbal(6, qv) * _qbal(8, qv) + one / mp.pi
     h_norm = q2 / (mpf(8) * mp.pi)
     av = mp.findroot(
-        lambda a: h_norm * (hb ** 2) * (a ** 3) - h_norm * (a ** 2) + t_ew * a - one,
+        lambda a: h_norm * (((1 / (1 - hb)) - (1 - hb)) ** 2) * (a ** 3) - h_norm * (a ** 2) + t_ew * a - one,
         one / t_ew,
     )
     return av, one / av, t_ew

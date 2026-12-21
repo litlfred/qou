@@ -7,6 +7,7 @@ from pathlib import Path
 import sympy as sp
 from mpmath import mp
 from mpmath.libmp import to_str
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 
 REPO = Path(__file__).resolve().parents[3]
 S = json.loads((REPO / "computations/gg-hadron-datum-table.witness.json").read_text())["data"]["q0_summary"]
@@ -38,6 +39,6 @@ for un, U in units.items():
 out["P3"] = {"model_B3_over_B2": 2, "model_B4_over_B2": 3, "AME_B3_over_B2": nstr(R("8.481796284") / AME, 6), "AME_B4_over_B2": nstr(R("28.295662378") / AME, 6)}
 out["P4"] = {"production_2H_share_half_MeV": "1.139", "production_2H_share_one_MeV": "2.278", "err_share_one_pct": nstr((R("2.27828") - AME) / AME * 100, 5)}
 out["weights"] = {k: nstr(v, 12) for k, v in weights.items()}
-Path(__file__).with_suffix(".out.json").write_text(json.dumps(out, indent=1))
+Path(__file__).with_suffix(".out.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 for c in out["cells"]: print(f"{c['unit']:13s} {c['weight']:18s} B={c['B_MeV']:>14s}  err={c['err_pct']}%")
 print(out["P3"]); print(out["P4"]); print(out["weights"])

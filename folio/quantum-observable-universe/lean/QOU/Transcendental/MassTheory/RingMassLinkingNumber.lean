@@ -18,6 +18,8 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic
 
+/-! Archimedean step: T3 `hasDerivAt_inv_pow_one`. The remaining 7 statement(s) of this file are one per module in the `RingMassLinkingNumber/` chain; import `QOU.Transcendental.MassTheory.RingMassLinkingNumber.NotConstThree` for all of them. -/
+
 namespace QOU.Transcendental.MassTheory.RingMassLinkingNumber
 
 open QOU.Observations.RingMassLinkingNumber
@@ -31,56 +33,11 @@ theorem hasDerivAt_inv_pow_one (m : ℕ) :
   convert h using 1
   simp
 
-theorem hasDerivAt_qInt3_one : HasDerivAt (fun x : ℝ => qInt3 x) 0 1 := by
-  have h1 : HasDerivAt (fun x : ℝ => x ^ 2) 2 1 := by simpa using hasDerivAt_pow 2 (1 : ℝ)
-  have h3 := hasDerivAt_inv_pow_one 2
-  have := (h1.add_const 1).add h3
-  unfold qInt3
-  convert this using 1
-  norm_num
-
-/-- **`m_n′(1) = −3n(1 + (−1)ⁿ)`.** -/
-theorem hasDerivAt_massFn_one (n : ℕ) :
-    HasDerivAt (massFn n) (-(3 * n * (1 + (-1) ^ n))) 1 := by
-  have h := (hasDerivAt_qInt3_one.mul (hasDerivAt_inv_pow_one n)).add
-    ((hasDerivAt_inv_pow_one (3 * n)).const_mul ((-1 : ℝ) ^ n))
-  unfold massFn
-  convert h using 1
-  unfold qInt3
-  push_cast
-  ring
-
 /-- The energy reading at `q = 1`: `U(1) = −m′(1)/m(1)`. -/
 noncomputable def uAtOne (n : ℕ) : ℝ := -(deriv (massFn n) 1) / massFn n 1
 
 theorem massFn_one (n : ℕ) : massFn n 1 = 3 + (-1) ^ n := by
   unfold massFn qInt3; norm_num
 
-theorem uAtOne_eq (n : ℕ) : uAtOne n = 3 * n * (1 + (-1) ^ n) / (3 + (-1) ^ n) := by
-  unfold uAtOne
-  rw [(hasDerivAt_massFn_one n).deriv, massFn_one, neg_neg]
-
-/-- **`T(2, 2k)`, `lk = k`: `U(1) = 3k = 3·lk`.** -/
-theorem uAtOne_even (k : ℕ) : uAtOne (2 * k) = 3 * k := by
-  rw [uAtOne_eq, pow_mul]
-  norm_num
-  ring
-
-/-- **Knots `T(2, 2k+1)`: `U(1) = 0`.** -/
-theorem uAtOne_odd (k : ℕ) : uAtOne (2 * k + 1) = 0 := by
-  rw [uAtOne_eq, pow_succ, pow_mul]
-  norm_num
-
-/-- The Hopf link gives the electron's `3`. -/
-theorem uAtOne_hopf : uAtOne 2 = 3 := by
-  simpa using uAtOne_even 1
-
-/-- **No constant matches the family**: `U(1)` takes the values `3` (Hopf) and `6` (`T(2,4)`),
-so the `3` is not `N² − 1`. -/
-theorem not_const_three : ¬ ∀ k : ℕ, 1 ≤ k → uAtOne (2 * k) = 3 := by
-  intro h
-  have := h 2 (by norm_num)
-  rw [uAtOne_even] at this
-  norm_num at this
 
 end QOU.Transcendental.MassTheory.RingMassLinkingNumber

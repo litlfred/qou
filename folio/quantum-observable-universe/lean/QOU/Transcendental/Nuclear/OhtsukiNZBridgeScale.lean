@@ -53,6 +53,9 @@ No numerical `S`, no `c_k`, no instance wired.
 - [neumann-zagier1985] Neumann & Zagier, Topology 24 (1985). https://doi.org/10.1016/0040-9383(85)90004-7
 - [andersen-hansen2006] https://doi.org/10.1142/S0218216506004555 (the κ-tower)
 - [leitner2026] docs/coordination/2026-08-02-c3-odd-aomega-unification.md (the single open question).
+
+Archimedean step: T3 `bridge_sq_mul`. The remaining 4 statement(s) of this file are one per module in the `OhtsukiNZBridgeScale/` chain; import `QOU.Transcendental.Nuclear.OhtsukiNZBridgeScale.OrderTwoMatchNeg` for all of them.
+
 -/
 
 namespace QOU.QBeta.OhtsukiNZBridgeScale
@@ -76,43 +79,5 @@ theorem bridge_sq_mul {κA : ℝ} {c : ℂ} (h : OrderTwoMatch κA c) :
       Complex.I_mul_I, neg_one_mul] at h'
   exact neg_eq_iff_eq_neg.mp h'
 
-/-- **Consequence 1: the bridge ratio squared is purely imaginary** — the
-match forces `arg c ∈ {−π/4, 3π/4}`, i.e. the diagonal-ray geometry of
-`ModularRayDiagonalPrune`, derived rather than assumed. -/
-theorem bridge_sq_re_zero {κA : ℝ} (hκ : κA ≠ 0) {c : ℂ}
-    (h : OrderTwoMatch κA c) : (c ^ 2).re = 0 := by
-  have hm := congrArg Complex.re (bridge_sq_mul h)
-  simp [Complex.mul_re] at hm
-  rcases hm with h0 | h0
-  · exact absurd h0 hκ
-  · exact h0
-
-/-- **Consequence 2: the bridge scale is locked to the normalization.**
-`κ_A²·‖c²‖ = (2πκ₁)²` (division-free): an independent pin of the bridge
-scale decides the A-binary, and conversely. -/
-theorem bridge_normSq {κA : ℝ} {c : ℂ} (h : OrderTwoMatch κA c) :
-    κA ^ 2 * Complex.normSq (c ^ 2) = (2 * Real.pi * kappa1) ^ 2 := by
-  have hm := congrArg Complex.normSq (bridge_sq_mul h)
-  simp only [Complex.normSq_neg, Complex.normSq_mul, Complex.normSq_I,
-    Complex.normSq_ofReal, one_mul] at hm
-  linear_combination hm
-
-/-- **Consequence 3: the two conventions demand bridge scales in ratio 2.**
-`κ_shape = 2·κ_pot`, so the full-potential convention's `‖c‖²` target is
-exactly half the complex-volume one — the A-binary IS a bridge-scale
-binary. -/
-theorem conventions_scale_ratio_two :
-    2 * Real.pi * kappa1 / kappaCV (Real.sqrt 3)
-      = 2 * (2 * Real.pi * kappa1 / kappaFull (Real.sqrt 3)) := by
-  rw [kappaFull_eq_two_mul_kappaCV]
-  have h : kappaCV (Real.sqrt 3) ≠ 0 := (kappaCV_pos (by positivity)).ne'
-  field_simp
-
-/-- Sign-inversion invariance of the order-`b^2` matching condition: `OrderTwoMatch κA (-c)`
-holds if and only if `OrderTwoMatch κA c` holds. -/
-theorem orderTwoMatch_neg (κA : ℝ) (c : ℂ) :
-    OrderTwoMatch κA (-c) ↔ OrderTwoMatch κA c := by
-  dsimp [OrderTwoMatch]
-  rw [neg_sq]
 
 end QOU.QBeta.OhtsukiNZBridgeScale

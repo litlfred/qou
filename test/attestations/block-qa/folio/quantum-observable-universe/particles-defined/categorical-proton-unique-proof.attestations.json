@@ -1,0 +1,528 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particles-defined/categorical-proton-unique-proof",
+    "path": "folio/quantum-observable-universe/particles-defined/categorical-proton-unique-proof"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:22:01Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "bda646a93a5c",
+          "ts": "c14b75174324"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "bda646a93a5c",
+          "ts": "c14b75174324"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "bda646a93a5c",
+          "ts": "c14b75174324"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:56:03.645Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "(S↔P column of prop:categorical-proton-unique row) Same tautology (sibling `.lean:65`, class `ProtonSameHeckeNF`). Proof false step (prf:2): \"the three position assignments … produce Hecke elements related by S₃-conjugation. They therefore reduce to the same normal form.\" Conjugate elements are different elements and have different normal forms; counterexample: σ₁ = (σ₀σ₁)σ₀(σ₀σ₁)⁻¹ in B₃ ⊂ H₃(q), yet NF(σ₀)=σ₀ ≠ σ₁=NF(σ₁). Conjugation preserves the Markov trace, not the normal form. \"Minimizing | tr_M | uniquely selects L₋\" is asserted, not shown"
+      },
+      {
+        "field_hash": {
+          "md": "f738dc24c0e2",
+          "ts": "cb2ca02d7e8a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:33:09Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Objection no longer applies: the false step (S3-conjugate elements reduce to the same normal form) is gone; the proof now separates uniqueness of the normal form of a fixed word (complete Groebner-Shirshov basis) from independence of the position assignment up to isotopy of the closure (Borromean symmetry group permutes components), and uses the sigma_1=(sigma_0 sigma_1) sigma_0 (sigma_0 sigma_1)^-1 counterexample to show normal forms differ, as the restated statement says. Fix: opening sentence reworded to match the statement; the unproved gluon-stabiliser selection sentence removed (not in the statement)."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:52:59.000Z",
+        "reviewed_sha": "7635d1bdfe63b9966517a27cba17c9f7987145d6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "bda646a93a5c",
+          "ts": "c14b75174324"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:22:44.271Z",
+        "reviewed_sha": "8f2e694d9c5ebe5a0f3fb3747240919c4c9210b3",
+        "evidence": "Full read: single-paragraph proof. The three-item list (the three position assignments of (u,u,d)) is the S_3 orbit itself, i.e. substantive enumeration, not a reflex triple. Closing sentence states the LP selection result, not a restatement. No dashes, no meta-commentary, no aphorism."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "bda646a93a5c",
+          "ts": "c14b75174324"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:22:44.318Z",
+        "reviewed_sha": "8f2e694d9c5ebe5a0f3fb3747240919c4c9210b3",
+        "evidence": "Full read: single-paragraph proof. The three-item list (the three position assignments of (u,u,d)) is the S_3 orbit itself, i.e. substantive enumeration, not a reflex triple. Closing sentence states the LP selection result, not a restatement. No dashes, no meta-commentary, no aphorism."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "bda646a93a5c",
+          "ts": "c14b75174324"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:22:44.357Z",
+        "reviewed_sha": "8f2e694d9c5ebe5a0f3fb3747240919c4c9210b3",
+        "evidence": "Full read: single-paragraph proof. The three-item list (the three position assignments of (u,u,d)) is the S_3 orbit itself, i.e. substantive enumeration, not a reflex triple. Closing sentence states the LP selection result, not a restatement. No dashes, no meta-commentary, no aphorism."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "bda646a93a5c",
+          "ts": "c14b75174324"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:22:44.395Z",
+        "reviewed_sha": "8f2e694d9c5ebe5a0f3fb3747240919c4c9210b3",
+        "evidence": "Full read: single-paragraph proof. The three-item list (the three position assignments of (u,u,d)) is the S_3 orbit itself, i.e. substantive enumeration, not a reflex triple. Closing sentence states the LP selection result, not a restatement. No dashes, no meta-commentary, no aphorism."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "bda646a93a5c",
+          "ts": "c14b75174324"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:22:44.434Z",
+        "reviewed_sha": "8f2e694d9c5ebe5a0f3fb3747240919c4c9210b3",
+        "evidence": "Full read: single-paragraph proof. The three-item list (the three position assignments of (u,u,d)) is the S_3 orbit itself, i.e. substantive enumeration, not a reflex triple. Closing sentence states the LP selection result, not a restatement. No dashes, no meta-commentary, no aphorism."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "bda646a93a5c",
+          "ts": "c14b75174324"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:22:44.474Z",
+        "reviewed_sha": "8f2e694d9c5ebe5a0f3fb3747240919c4c9210b3",
+        "evidence": "Full read: single-paragraph proof. The three-item list (the three position assignments of (u,u,d)) is the S_3 orbit itself, i.e. substantive enumeration, not a reflex triple. Closing sentence states the LP selection result, not a restatement. No dashes, no meta-commentary, no aphorism."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "bda646a93a5c",
+          "ts": "c14b75174324"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:22:44.517Z",
+        "reviewed_sha": "8f2e694d9c5ebe5a0f3fb3747240919c4c9210b3",
+        "evidence": "Full read: single-paragraph proof. The three-item list (the three position assignments of (u,u,d)) is the S_3 orbit itself, i.e. substantive enumeration, not a reflex triple. Closing sentence states the LP selection result, not a restatement. No dashes, no meta-commentary, no aphorism."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "bda646a93a5c",
+          "ts": "c14b75174324"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:22:44.557Z",
+        "reviewed_sha": "8f2e694d9c5ebe5a0f3fb3747240919c4c9210b3",
+        "evidence": "Full read: single-paragraph proof. The three-item list (the three position assignments of (u,u,d)) is the S_3 orbit itself, i.e. substantive enumeration, not a reflex triple. Closing sentence states the LP selection result, not a restatement. No dashes, no meta-commentary, no aphorism."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "bda646a93a5c",
+          "ts": "c14b75174324"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:22:44.596Z",
+        "reviewed_sha": "8f2e694d9c5ebe5a0f3fb3747240919c4c9210b3",
+        "evidence": "Full read: single-paragraph proof. The three-item list (the three position assignments of (u,u,d)) is the S_3 orbit itself, i.e. substantive enumeration, not a reflex triple. Closing sentence states the LP selection result, not a restatement. No dashes, no meta-commentary, no aphorism."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "bda646a93a5c",
+          "ts": "c14b75174324"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:22:44.635Z",
+        "reviewed_sha": "8f2e694d9c5ebe5a0f3fb3747240919c4c9210b3",
+        "evidence": "Full read: single-paragraph proof. The three-item list (the three position assignments of (u,u,d)) is the S_3 orbit itself, i.e. substantive enumeration, not a reflex triple. Closing sentence states the LP selection result, not a restatement. No dashes, no meta-commentary, no aphorism."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f738dc24c0e2",
+          "ts": "cb2ca02d7e8a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:33:09Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "evidence": "Gap: lean.ref CategoricalProton.unique_up_to_isotopy is structure extensionality under a class ProtonSameHeckeNF whose fields are the four field equalities (self-assuming). No H3(q), normal form or closure isotopy. A genuine theorem needs the H3 normal-form and Borromean-closure infrastructure; not added.",
+        "notes": "Gap: lean.ref CategoricalProton.unique_up_to_isotopy is structure extensionality under a class ProtonSameHeckeNF whose fields are the four field equalities (self-assuming). No H3(q), normal form or closure isotopy. A genuine theorem needs the H3 normal-form and Borromean-closure infrastructure; not added."
+      }
+    ]
+  }
+}

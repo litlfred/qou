@@ -2970,6 +2970,23 @@ function detectTrivialTypeMismatch(d: Decl): Hit | undefined {
   return mk(d, "proof-no-trivial-type-mismatch", "term-trivial-nontrue-type", false);
 }
 
+/** A `theorem` (or `lemma`, …) whose declared type is `Prop` — or any
+ * other universe, `Type _` / `Sort _`, possibly after binders or arrows — is
+ * a proposition, not a proof of one. Lean rejects it ("type of theorem … is
+ * not a proposition"), so like the detector above this is a guaranteed error,
+ * not a heuristic. It is the mirror of `def`-disguised-`True`: a `def` wearing
+ * a `theorem` label. The fix is to make it a `def … : Prop` that states the
+ * claim about its subject (bean `qou-4ekg`, which fixed the two instances). */
+const THEOREM_KIND = /^(theorem|lemma|proposition|corollary)\b/;
+const UNIVERSE_CONCLUSION =
+  /(?:^|→\s*)(?:Prop|Type\*?|Sort\*?|(?:Type|Sort)\s+[\w_.()+ ]+)\s*$/;
+function detectTheoremReturningProp(d: Decl): Hit | undefined {
+  if (!THEOREM_KIND.test(d.kind)) return undefined;
+  const concl = conclusionTypeAscription(d.sig).replace(/\s+/g, " ").trim();
+  if (!concl || !UNIVERSE_CONCLUSION.test(concl)) return undefined;
+  return mk(d, "proof-no-trivial-type-mismatch", "theorem-returning-prop", false);
+}
+
 /** Lean 4 requires every `import` to precede all commands (a `/-!` module
  * docstring counts as a command). A `/-!`-before-`import`, or any command
  * before an `import`, is a hard parse error — the file never compiles. Latent
@@ -3100,6 +3117,7 @@ function scanFile(absPath: string, onlyCat: Category | undefined): Hit[] {
     push(detectFalsePremise(d));
     push(detectProvableAxiom(d, origLines));
     push(detectTrivialTypeMismatch(d));
+    push(detectTheoremReturningProp(d));
     // Conjecture-discipline *content* detectors operate on the
     // `class`/`structure` carrier + its raw doc block. The primary-vs-
     // dependent classification is NOT a per-file check — it is derived
