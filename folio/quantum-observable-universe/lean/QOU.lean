@@ -4291,6 +4291,8 @@ import QOU.Transcendental.MassTheory.BlochRigidity.Smooth.ReebJApply
 import QOU.Transcendental.MassTheory.BlochRigidity.Smooth.ReebRotOfComplex
 import QOU.Transcendental.MassTheory.BlochRigidity.Vanishing
 import QOU.Transcendental.MassTheory.BlochSuslinComplex
+import QOU.Transcendental.MassTheory.BlochSuslinComplex.Figure8CalibrationComplex
+import QOU.Transcendental.MassTheory.BlochSuslinComplex.Figure8FromRigidity
 import QOU.Transcendental.MassTheory.BlochWignerFiveTermInstance
 import QOU.Transcendental.MassTheory.BlochWignerLobachevskyLowerHalf
 import QOU.Transcendental.MassTheory.BlockMeasureBindingFormArchimedean
