@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.DilogPartBIteratedLimit
+import QOU.Transcendental.MathlibExt.DilogPartBIteratedLimit.Wp1OuterTendsto
 import QOU.Transcendental.MassTheory.DilogPartBEulerTail
 import QOU.Transcendental.MassTheory.DilogPartBEulerTail.EulerTailAsymptotic
 
