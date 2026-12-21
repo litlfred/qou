@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/rem-exclusion-forces-convention-d"
   ],
+  "cites": [
+    "references/kazhdanwenzl1993"
+  ],
   "text": "h3-markov-wenzl-weights-proof.md",
   "provenance": "authored"
 }

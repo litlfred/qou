@@ -64,9 +64,39 @@ of the [quantum observable universe](#def:quantum-observable-universe), bounds
 the rank by two, the volume form excludes rank zero, and two-strand chirality,
 condition 5, excludes rank one
 (`QOU.QuantumObservableUniverse.fibreRank_eq_two_of_chiral`). The second is
-not yet derived: the fibre braiding must be the standard one, on which the
-$q$-antisymmetriser of $\mathrm{H}_3(q)$ acts as zero on $V^{\otimes 3}$, as
-in [the exclusion remark](#rem:exclusion-forces-convention-d). Rank two alone
-does not give this, since a $\mathrm{GL}(1|1)$-type Hecke braiding on a
-rank-two fibre is also chiral and does not annihilate the
-$q$-antisymmetriser. $\square$
+that the fibre braiding is the standard one, on which the $q$-antisymmetriser
+of $\mathrm{H}_3(q)$ acts as zero on $V^{\otimes 3}$, as in
+[the exclusion remark](#rem:exclusion-forces-convention-d). It follows from the
+coform once the crossing satisfies a Hecke relation, which remains a premise:
+it is not one of the axioms.
+
+The reason is a quarter turn. Write $B$ for the crossing of $V$ with itself,
+$\varepsilon : V \otimes V \to \mathbf 1$ for the volume form,
+$\eta : \mathbf 1 \to V \otimes V$ for the coform, and $U = \eta\varepsilon$
+for the cup–cap. Bending one strand of a crossing around with $\eta$ and
+$\varepsilon$ gives, by naturality of the braiding, the inverse crossing
+$B^{-1}$; bending one strand of the identity gives $U$. So a quadratic relation
+$B^2 = aB + b$ turns into $B^{-1} = bB + aU$, which ties the crossing to the
+cup–cap. Now suppose the relation is $(B - p)(B + s^{-1}) = 0$, where
+$-s^{-1}$ is the eigenvalue that condition 5 puts on the volume form. Multiplying
+the formula for $B^{-1}$ by $B$ gives a linear relation between $B$, $1$ and
+$U$, and eliminating $U$ leaves $(1 - p^3 s^{-1})(B + s^{-1}) = 0$. The crossing
+is not a scalar, since a scalar crossing would make $V \otimes V$ factor through
+$\mathbf 1$, which rank two forbids. So over a domain $s = p^3$. If also
+$p^4 \neq 1$, the linear relation can be solved for $B$:
+
+$$
+  B \;=\; p + p^{-1}\,U ,
+$$
+
+the Kauffman crossing. With $q = p^2$ the generators of $\mathrm{H}_3(q)$ act
+as $pB_i = q + U_i$. Expanding the $q$-antisymmetriser in the $U_i$ and using
+$U_i^2 = -[2]_q\,U_i$ and $U_1U_2U_1 = U_1$, every coefficient cancels, so it
+acts as zero on $V^{\otimes 3}$
+(`QOU.QuantumObservableUniverse.antisymmetriser_eq_zero`). This is what the
+trace needs in order to factor through $\mathrm{TL}_3$. Rank two without the
+coform would not be enough: for $q^4 \neq 1$ a $\mathrm{GL}(1|1)$-type Hecke
+braiding on a rank-two fibre does not annihilate the $q$-antisymmetriser, so by
+the argument above it admits no such coform. Braidings on
+Temperley–Lieb categories are classified in \cite{kazhdanwenzl1993}.
+$\square$

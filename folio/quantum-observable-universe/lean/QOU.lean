@@ -1425,6 +1425,7 @@ import QOU.Core.VacuumNoetherianRankTwo
 import QOU.Core.VacuumNoetherianCoamenable
 import QOU.Core.FibreRankLoopScalar
 import QOU.Core.FibreRankChirality
+import QOU.Core.FibreBraidingStandard
 import QOU.Core.HeckeTranspose
 import QOU.Core.TLBraidingQuadratic
 import QOU.Core.ComponentChirality
