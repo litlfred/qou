@@ -374,7 +374,7 @@
   "QOU/Transcendental/MathlibExt/ContSheafTorsor.lean": 4,
   "QOU/Transcendental/MathlibExt/CorrectedTrapezoid.lean": 1,
   "QOU/Transcendental/MathlibExt/CoshCosSeparation.lean": 0,
-  "QOU/Transcendental/MathlibExt/DilogPartARiemannSum.lean": 3,
+  "QOU/Transcendental/MathlibExt/DilogPartARiemannSum.lean": 0,
   "QOU/Transcendental/MathlibExt/DilogPartBBoundarySeed.lean": 1,
   "QOU/Transcendental/MathlibExt/DilogPartBIteratedLimit.lean": 2,
   "QOU/Transcendental/MathlibExt/DilogReflection.lean": 4,
