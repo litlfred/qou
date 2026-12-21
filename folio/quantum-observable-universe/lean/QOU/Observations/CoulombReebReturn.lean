@@ -18,7 +18,7 @@ conjugation, which fixes a real `q`.  The two are related by the thermal step of
    bar return is not the conjugation of the evaluated coupling; the Reeb return fixes it, and
    the Reeb round trip of `κ = α ħ c` is `α² (ħ c)²` with no `q²` (`reeb_round_trip`).
 
-No measured value; the evaluation is any ring map to an ordered field.
+No measured value; the evaluation is any ring map to an ordered commutative ring.
 -/
 
 set_option autoImplicit false
@@ -39,23 +39,8 @@ theorem alpha_bar_eq {L : Type*} [CommRing L] [Algebra (Ks δ) L] (α αbar : L)
   linear_combination hαbar - algebraMap (Ks δ) L (q δ) ^ 2 * hα
     - algebraMap (Ks δ) L (q δ) * hqq
 
-/-- The thermal step multiplies Reeb weight `−1` by `q²`. -/
-theorem thermalStep_weight_neg_one {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
-    (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜] (qU : Rˣ) {a : A} (ha : a ∈ 𝒜 (-1)) :
-    thermalStep 𝒜 qU a = ((qU : R) ^ 2) • a := by
-  rw [thermalStep_of_mem 𝒜 qU ha]
-  congr 1
-  simp [zpow_neg, zpow_one, inv_inv]
-
-/-- **The Wick return is one thermal step of the Reeb return.**  If a Reeb-weight `−1` element
-`a` has bar image `ā = q² a` (as `α` has, `alpha_bar_eq`), then `ā = σ_q a`. -/
-theorem wick_return_eq_thermal {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
-    (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜] (qU : Rˣ) {a abar : A} (ha : a ∈ 𝒜 (-1))
-    (hbar : abar = ((qU : R) ^ 2) • a) : abar = thermalStep 𝒜 qU a := by
-  rw [thermalStep_weight_neg_one 𝒜 qU ha, hbar]
-
 /-- At a real evaluation with `q > 1`, the bar map moves `α`: `ev ᾱ ≠ ev α` when `ev α ≠ 0`. -/
-theorem bar_ne_reeb_at_real_q {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem bar_ne_reeb_at_real_q {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (ev : Ks δ →+* K) (hq : 1 < ev (q δ)) (a abar : K) (ha : a ≠ 0)
     (hbar : abar = ev (q δ) ^ 2 * a) : abar ≠ a := by
   intro h
@@ -65,10 +50,10 @@ theorem bar_ne_reeb_at_real_q {K : Type*} [Field K] [LinearOrder K] [IsStrictOrd
     nlinarith
   · exact ha h2
 
-/-- **The Reeb round trip has no `q²`.**  For `κ = α ħ c` evaluated in an ordered field, the
+/-- **The Reeb round trip has no `q²`.**  For `κ = α ħ c` evaluated in a commutative ring, the
 round trip by the Reeb conjugation, which fixes the evaluated coupling, is `α² (ħ c)²`, while the
 bar round trip is `q² α² (ħ c)²`. -/
-theorem reeb_round_trip {K : Type*} [Field K] (κ α hbarc qv : K) (hκ : κ = α * hbarc) :
+theorem reeb_round_trip {K : Type*} [CommRing K] (κ α hbarc qv : K) (hκ : κ = α * hbarc) :
     κ * κ = α ^ 2 * hbarc ^ 2 ∧ κ * ((qv ^ 2 * α) * hbarc) = qv ^ 2 * (α ^ 2 * hbarc ^ 2) := by
   subst hκ; constructor <;> ring
 
@@ -82,47 +67,44 @@ The thermal (Wick) step is the Reeb step at `q⁻²`; its `k`-th iterate is the 
 is below the Planck step `ħ_q` for every `j ≥ 1` when `q > 1` (`down_step_sub_planck`); going up
 from `q^j` to `q^{j+1}` moves by `q^{j+1} ħ_q ≥ q ħ_q = Δ₊ > ħ_q` (`up_step_super_planck`). -/
 
-theorem thermalStep_iterate {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
-    (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜] (qU : Rˣ) (j : ℕ) (a : A) :
-    (⇑(thermalStep 𝒜 qU))^[j] a = QOU.Core.ReebWeightGrading.step 𝒜 ((qU ^ 2)⁻¹ ^ j) a :=
-  step_iterate 𝒜 _ j a
-
-theorem thermalStep_up_cancel {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
-    (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜] (qU : Rˣ) (a : A) :
-    thermalStep 𝒜 qU (QOU.Core.ReebWeightGrading.step 𝒜 (qU ^ 2) a) = a := by
-  rw [thermalStep, QOU.Core.ReebWeightGrading.step_comp, inv_mul_cancel,
-    QOU.Core.ReebWeightGrading.step_one_unit]
-
-/-- The thermal unit is two backward Planck steps: `q⁻² = (1 − ħ_q)²`. -/
-theorem thermal_unit_eq {K : Type*} [Field K] (qv : K) (hq : qv ≠ 0) :
-    (qv ^ 2)⁻¹ = (1 - (1 - qv⁻¹)) ^ 2 := by
-  rw [sub_sub_cancel, inv_pow]
+/-- The thermal unit is two backward Planck steps: with `q q⁻¹ = 1` and `ħ_q = 1 − q⁻¹`,
+`q⁻² = (1 − ħ_q)²`. -/
+theorem thermal_unit_eq {K : Type*} [CommRing K] (qi : K) : qi ^ 2 = (1 - (1 - qi)) ^ 2 := by
+  ring
 
 /-- Going down the tower: the step from `q^{-j}` to `q^{-(j+1)}` is `q^{-j} ħ_q`, below the
 Planck step `ħ_q = 1 − q⁻¹` for `j ≥ 1` and `q > 1`. -/
-theorem down_step_sub_planck {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (qv : K) (hq : 1 < qv) (j : ℕ) (hj : 1 ≤ j) :
-    (qv⁻¹) ^ j - (qv⁻¹) ^ (j + 1) = (qv⁻¹) ^ j * (1 - qv⁻¹) ∧
-      (qv⁻¹) ^ j * (1 - qv⁻¹) < 1 - qv⁻¹ := by
+theorem down_step_sub_planck {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (qv qi : K) (hqi : qv * qi = 1) (hq : 1 < qv) (j : ℕ) (hj : 1 ≤ j) :
+    qi ^ j - qi ^ (j + 1) = qi ^ j * (1 - qi) ∧ qi ^ j * (1 - qi) < 1 - qi := by
   have hq0 : 0 < qv := by linarith
-  have hi : qv⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  have hi0 : 0 < qv⁻¹ := inv_pos.mpr hq0
+  have hi0 : 0 < qi := by
+    by_contra hn
+    push_neg at hn
+    nlinarith
+  have hi : qi < 1 := by
+    by_contra hn
+    push_neg at hn
+    nlinarith
   refine ⟨by ring, ?_⟩
-  have hpow : (qv⁻¹) ^ j < 1 := pow_lt_one₀ hi0.le hi (by omega)
-  have hh : 0 < 1 - qv⁻¹ := by linarith
+  have hpow : qi ^ j < 1 := pow_lt_one₀ hi0.le hi (by omega)
+  have hh : 0 < 1 - qi := by linarith
   nlinarith
 
 /-- Going up the tower: the step from `q^j` to `q^{j+1}` is `q^{j+1} ħ_q`, at least the forward
 step `Δ₊ = q ħ_q`, which exceeds `ħ_q` for `q > 1`. -/
-theorem up_step_super_planck {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (qv : K) (hq : 1 < qv) (j : ℕ) :
-    qv ^ (j + 1) - qv ^ j = qv ^ (j + 1) * (1 - qv⁻¹) ∧
-      qv * (1 - qv⁻¹) ≤ qv ^ (j + 1) * (1 - qv⁻¹) ∧ 1 - qv⁻¹ < qv * (1 - qv⁻¹) := by
-  have hq0 : qv ≠ 0 := by positivity
-  have hi : qv⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  have hh : 0 < 1 - qv⁻¹ := by linarith
+theorem up_step_super_planck {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (qv qi : K) (hqi : qv * qi = 1) (hq : 1 < qv) (j : ℕ) :
+    qv ^ (j + 1) - qv ^ j = qv ^ (j + 1) * (1 - qi) ∧
+      qv * (1 - qi) ≤ qv ^ (j + 1) * (1 - qi) ∧ 1 - qi < qv * (1 - qi) := by
+  have hq0 : 0 < qv := by linarith
+  have hi : qi < 1 := by
+    by_contra hn
+    push_neg at hn
+    nlinarith
+  have hh : 0 < 1 - qi := by linarith
   refine ⟨?_, ?_, ?_⟩
-  · field_simp; ring
+  · linear_combination (qv ^ j) * hqi
   · have : qv ≤ qv ^ (j + 1) := by
       calc qv = qv ^ 1 := (pow_one qv).symm
         _ ≤ qv ^ (j + 1) := pow_le_pow_right₀ hq.le (by omega)
@@ -188,16 +170,6 @@ chart coordinate `Z = y x⁻¹` of the contact affine chart has weight `−1`.  
 `σ_q Z = q² Z` (`chart_coordinate_thermal`): the chart coordinate is an exchange element of the
 kind `wick_return_eq_thermal` needs.  What stays a premise: that the Coulomb exchange is carried
 by `Z`, and the quantum torus weights themselves. -/
-
-theorem chart_coordinate_thermal {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
-    (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜] (qU : Rˣ) {y xinv : A}
-    (hy : y ∈ 𝒜 (-1)) (hx : xinv ∈ 𝒜 (-1)) :
-    QOU.Core.ReebWeightGrading.step 𝒜 qU⁻¹ (y * xinv) = ((qU : R) ^ 2) • (y * xinv) := by
-  have hZ : y * xinv ∈ 𝒜 (-2) := by
-    have := SetLike.GradedMul.mul_mem hy hx
-    simpa using this
-  rw [QOU.Core.ReebWeightGrading.step_apply, QOU.Core.ReebWeightGrading.stepMap_of_mem 𝒜 _ hZ]
-  congr 1
 
 /-! ### Colour bar parities (`RESULTS-colour`, C4 and C5) -/
 

@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "dace269d91c1",
+          "ts": "cfca28ea96d1",
+          "lean": "0b767ef72fd5",
+          "lean_statement": "8c43ad8cbc57"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-narrative-lean-2026-12-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-21T18:59:52.935Z",
+        "reviewed_sha": "eb905c9a5fe561cf0463633fa7344c50b42d7642",
+        "notes": "Independent agent review (read .md, -proof.md, em-coupling-projection.lean, lean/QOU/Observations/AetherQuadraticExtension.lean). Statement: singlet scalar c^2 e- = q^-1 e- and trace q^-1 (rank-one singlet baked into the diag(0,1) model, matching the narrative's flagged pending assumption), crossing numbers 9/10, [9][10] nonzero non-unit in Z[q^±1] and in R (Rcat), unique solution of the cleared relation, specialisation along ring maps: all match em_coupling_projection_statement. 'Where alpha_EM lives': each sentence maps to s_mul_sbar, s_add_sbar, exists_coords/coords_unique, bar_fixed_iff (delta non-zero-divisor, stated), sbar_not_vacuum, sbar_sq/sbar_sq_not_vacuum, qint_bar/qint_vacuum, alpha_not_vacuum (injective k_s -> L, stated). Non-vacuous (e.g. k=Q, delta=3). Minor, non-blocking: (1) uniqueness is proved in FractionRing R_q (=Q(q)), narrative says Frac(R); (2) 'delta != 0' is asserted as '-delta != 0' rather than stated as a hypothesis, though it follows from the non-zero-divisor hypothesis in a nonzero ring; (3) 'alpha_EM is a chiral element of the aether ring' is loose (alpha lies in a ring containing k_s, not in k_s); the following 'Precisely:' sentence is what Lean proves; (4) Lean does not identify k_s over the vacuum ring with R; the paragraph's k_s is modelled abstractly as AdjoinRoot. Lean build not re-run locally (Mathlib oleans absent); AetherQuadraticExtension.olean newer than source, no sorryAx; no sorry/axiom in source."
+      }
+    ]
+  },
+  "updated_at": "2026-12-21T18:59:52.935Z"
+}
