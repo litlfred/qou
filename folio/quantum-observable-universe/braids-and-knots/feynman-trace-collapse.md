@@ -1,7 +1,7 @@
 *Suppose $V_{\mathrm{phys}} = \varinjlim V^{\otimes n}$ admits the two-row Schur--Weyl decomposition of the [eigenbasis decomposition](#lem:feynman-eigenbasis-decomposition), so that $V^{\otimes n} = \bigoplus_{\lambda \vdash n,\ \ell(\lambda) \leq 2} V_\lambda \otimes S_\lambda$. For a braid $\beta \in B_n$ acting by $\rho(\beta)$, the **path-integral amplitude on the eigenbasis** is the finite weighted sum of partial traces over the two-row irreducible Hecke sectors,*
 
 $$
-  \langle\psi_f|\psi_i\rangle
+  \mathcal{A}(\psi_i \to \psi_f)
   =
   \int \mathcal{D}\phi\,e^{iS[\phi]/\hbar}
   \;:=\;

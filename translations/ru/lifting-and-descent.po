@@ -63,10 +63,28 @@ msgstr "Косимплициальная структура скрещённог
 
 #: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
 msgctxt "title"
-msgid "Localized Knots"
-msgstr "Локализованные узлы"
+msgid "Localized knots and Archimedean specialisations"
+msgstr "Локализованные узлы и архимедовы специализации"
 
 #: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
 msgctxt "title"
-msgid "Archimedean specialisations: foundations"
-msgstr "Архимедовы специализации: основания"
+msgid "The causal cone and the energy--momentum relation"
+msgstr "Причинный конус и соотношение энергии--импульса"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
+msgctxt "title"
+msgid "Задачи: descent and lifting for $\\mathrm{SU}(2)$"
+msgstr "Задачи: спуск и подъём для $\\mathrm{SU}(2)$"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
+msgctxt "title"
+msgid "Notes et remarques: the brane tower and the direct limit algebra"
+msgstr "Notes et remarques: башня бран и алгебра прямого предела"
+
+#~ msgctxt "title"
+#~ msgid "Localized Knots"
+#~ msgstr "Локализованные узлы"
+
+#~ msgctxt "title"
+#~ msgid "Archimedean specialisations: foundations"
+#~ msgstr "Архимедовы специализации: основания"

@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-26T17:27:25.701059+00:00",
-  "commitSha": "bce6339d4bac03d4a484378355c4d3ae9f70c80b",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-20T21:53:03.573293+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "word_factors_strictly_at_every_block_wall",
@@ -60,26 +60,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 7,
   "computation": "atom-word-is-a-connected-sum",
   "scriptFile": "atom_word_is_a_connected_sum_probe.py",
-  "scriptHash": "f8ac931f9a7a",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "1e940f5043da",
+  "scriptCommitSha": "bd89a58629d7360598cb14302b3aec3693a6d245",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "c85ef99ee89ce1c3"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

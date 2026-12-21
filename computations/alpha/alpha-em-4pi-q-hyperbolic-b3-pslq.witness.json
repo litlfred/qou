@@ -1,15 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T12:05:36.160421+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 345,
+  "computedAt": "2026-12-16T06:44:11.862697+00:00",
+  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "durationMs": 241,
   "computation": "alpha-em-4pi-q-hyperbolic-b3-pslq",
   "scriptFile": "alpha_em_4pi_q_hyperbolic_b3_pslq.py",
-  "scriptHash": "bef045fd708a",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptHash": "dd80f6b43841",
+  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,15 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

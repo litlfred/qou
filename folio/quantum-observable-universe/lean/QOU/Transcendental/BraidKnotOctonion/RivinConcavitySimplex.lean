@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavity
+import QOU.Transcendental.BraidKnotOctonion.RivinConcavity.StrictConcaveOnTetVolLine
 import QOU.Transcendental.MathlibExt.StrictConcaveOnSegments
 import ToricConicOpt.ConcaveOnSum
 
@@ -143,7 +144,6 @@ work rests on downstream. -/
 theorem strictConcaveOn_totalVol {n : ℕ} {P : Set (Fin n → ℝ × ℝ × ℝ)}
     (hP : Convex ℝ P) (hsub : ∀ θ ∈ P, ∀ i, θ i ∈ tetAngleSimplex) :
     StrictConcaveOn ℝ P totalVol := by
-  classical
   refine strictConcaveOn_of_segments hP fun x hx y hy hxy => ?_
   -- Two distinct assignments differ at some tetrahedron.
   obtain ⟨j, hj⟩ : ∃ j, x j ≠ y j := by

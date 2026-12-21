@@ -1,0 +1,44 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-ckm-hodge-dual-coupling",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:ckm-hodge-dual-coupling",
+  "kind": "conjecture",
+  "title": "Hodge-dual coupling: the up/down flip carries the vacuum algebra onto its orientation reversal",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-complex-skew-cayley-full-ckm-jarlskog",
+    "papers/quantum-observable-universe/blocks/prop-strand-charges-are-holomorphic-differentials",
+    "papers/quantum-observable-universe/blocks/prop-bring-harmonic-types",
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-sign-is-bring-orientation",
+    "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two"
+  ],
+  "cites": [
+    "references/farkas-kra1992",
+    "references/braden-disney-hogg-2022",
+    "references/chen-fallbacher-mahanthappa-ratz-trautner2014",
+    "references/fritzsch-xing2000",
+    "references/grimus-joshipura-lavoura-tanimoto2004"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "ckm",
+    "cp-violation",
+    "conditional",
+    "flavor",
+    "brings-surface",
+    "hodge"
+  ],
+  "leanRef": "qou:QOU.StandardModel.CkmCyclicSelectionRuleTexture.VacuumMirrorCouplingPremise",
+  "text": "ckm-hodge-dual-coupling.md",
+  "leanSource": "ckm-hodge-dual-coupling.lean",
+  "provenance": "authored"
+}

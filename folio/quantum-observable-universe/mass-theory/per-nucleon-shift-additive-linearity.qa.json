@@ -1,0 +1,61 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d0bcd117257a",
+          "ts": "81cbab46573c",
+          "lean": "eed393562308",
+          "lean_statement": "7f649b706c28"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-h",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T19:42:56.010Z",
+        "reviewed_sha": "9628da335b435c7bdcc5ba3d3e227645a61524d9",
+        "severity": "minor",
+        "evidence": "per-nucleon-shift-additive-linearity.md:8 defines P_p, P_n only as 'the traces of the proton and neutron words', but the orders -9, -9 (proof.md:15, Lean NucleonWordTraceClosedForm.protonPoly_conventionD/neutronPoly_conventionD) hold only at the intra-nucleon averaged shift a = -h/2, which the statement never names. The five orders in proof.md:13-19 are read off the closed forms in prose; no Lean theorem computes ord_{q=0} or 12Z+20N+14, and AtomTracePoleOrder.lean:42-46 ('What is not claimed: the values of the five numbers ... done outside this file') is now stale against the bond_*_conventionD theorems in the same file.",
+        "notes": "Structure matches Lean: tr_atomWord product, v_tr_atomWord, v_tr_atomWord_canonical (Z=a+1, N=b+1 regrouped to the md affine form, d_pp=0, d_nn=-h), succ_left/right increments. sympy check: z+d_pn and z-h closed forms are exact; orders (P_p,P_n,z,z-h,z+d_pn)=(-9,-9,3,-1,-5); exact traces at (1,1),(2,1),(1,2),(2,2),(3,4) give pole orders 46,58,66,78,130 = 12Z+20N+14. No measured value in the proof. Lean not compiled here (no Mathlib cache in container; AtomTracePoleOrder.olean absent); bond_pn_conventionD closes with ring_nf, worth a build check. Fix: name a = -h/2 (the averaged letters) in the statement and either add a Lean ord computation or say the order read-off is elementary and done in prose."
+      },
+      {
+        "field_hash": {
+          "md": "e70c6c4653ce",
+          "ts": "81cbab46573c",
+          "lean": "f70ad567cef9",
+          "lean_statement": "7f649b706c28"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:thread-nuclear-pullbacks",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T19:43:52.336Z",
+        "reviewed_sha": "9628da335b435c7bdcc5ba3d3e227645a61524d9",
+        "notes": "Independent reviewer agent:independent-reviewer-h found no errors; its minor points (averaged shift a = -h/2 named in the statement, stale Lean scope comment, two loose JSJ phrases, Hoefsmit citation) are fixed in this state. Lean sorry-free, axioms propext/Classical.choice/Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "e70c6c4653ce",
+          "ts": "81cbab46573c",
+          "lean": "be759d1c015d",
+          "lean_statement": "65573a17a95e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:thread-nuclear-pullbacks",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T19:59:40.607Z",
+        "reviewed_sha": "aa1cfcb4d5eb311999724e432afd7ea77af258df",
+        "notes": "Re-recorded after the convention-D bond lemmas were restated ring-first (units, cleared denominators); statement and proof unchanged. Independent reviewer agent:independent-reviewer-h: no errors."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T19:59:40.607Z"
+}

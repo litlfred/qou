@@ -6,7 +6,7 @@ import Mathlib.Data.Int.Interval
 /-!
 # Quantum Peter–Weyl for `O_q(SU(2))`: the filtration statement
 
-Typed form of `conj:quantum-peter-weyl` (carrier
+Typed form of `prop:quantum-peter-weyl` (carrier
 `QOU.FluidDynamics.QuantumPeterWeylContext`, whose fields were free). This file
 states the dimension half of the quantum Peter–Weyl theorem over the
 corpus Hopf algebra `QOU.AlgebraicSubstrate.OqSU2.OqSU2 R q` and its proved

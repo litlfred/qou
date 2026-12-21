@@ -33,6 +33,7 @@ No fit; nothing wired; L2 unchanged.
 --      one Taylor expansion, or by infinitely many prime-power-order roots)
 -/
 import QOU.Transcendental.BraidKnotOctonion.KeystoneHabiroRootFamily
+import QOU.Transcendental.BraidKnotOctonion.KeystoneHabiroRootFamily.EqOfRootFamilyAgreement
 
 namespace QOU.BraidKnot.KeystoneHabiroInfiniteRigidity
 

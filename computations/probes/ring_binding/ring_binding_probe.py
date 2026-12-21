@@ -29,10 +29,10 @@ import mpmath as mp
 ROOT = Path(__file__).resolve().parents[3]
 for p in ("computations/substrate", "computations", "tools/qou-substrate/python"):
     sys.path.insert(0, str(ROOT / p))
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 
 mp.mp.dps = 50
-q0 = mp.mpf(Q_50_DIGIT_STR)
+q0 = Q_MP
 
 # ---------------------------------------------------------------- exact Laurent polynomials
 def padd(a, b, s=1):
@@ -124,7 +124,8 @@ tau = peval(T([(0, False), (1, False), (0, False)], 3), q0) / (q0 + 1 / q0) ** 3
 check("K0b T/[2]^n is the convention-D trace", abs(tau - q0**3 * (q0**4 + 1) / (q0**2 + 1) ** 2) < eps)
 
 U_e = 3 - pdlog(int4, q0)          # = -q d ln([4]/q^3)
-ME = mp.mpf("0.51099895069")       # MeV, comparison only (CAL-1 unit)
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+ME = +_CODATA_M_E       # MeV, comparison only (CAL-1 unit)
 hbar = 1 - 1 / q0
 E0 = ME / (q0 * (q0 - 1) * (1 - hbar ** 2))   # tower E0, as in the binding-ceiling probes
 

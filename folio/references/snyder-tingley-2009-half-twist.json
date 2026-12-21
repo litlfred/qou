@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "snyder-tingley-2009-half-twist",
   "type": "article-journal",
-  "title": "The half-twist for U_q(g) representations",
+  "title": "The half-twist for $U_q(\\mathfrak{g})$ representations",
   "author": [
     {
       "family": "Snyder",

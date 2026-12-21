@@ -64,7 +64,7 @@ ring-membership claim about the leading structure, NOT a purely-cyclotomic claim
   AGENTS.md permanence principle (a proved algebraic piece is a correct
   contribution even while the total binding is not derived) — nothing more.
 
-Base ring: `[Field R]` for the symmetric q-integers `[k]_q = (qᵏ−q⁻ᵏ)/(q−q⁻¹)`
+Base ring: `[CommRing R]` for the symmetric q-integers `[k]_q = (qᵏ−q⁻ᵏ)/(q−q⁻¹)`
 (inverse `q⁻¹`; fibre q-deformation, no archimedean structure — AGENTS.md §7c
 allows `Field` for `x⁻¹`), plus a pure `[CommRing R]` companion for the
 division-free Habiro-tail polynomial identity. Sorry-free.
@@ -80,14 +80,14 @@ variable {R : Type*}
 
 /-! ## Symmetric q-integers (fibre; `q⁻¹`, no archimedean structure) -/
 
-section Field
-variable [Field R]
+section Units
+variable [CommRing R]
 
-/-- Symmetric `[2]_q = q + q⁻¹`. -/
-def qbr2 (q : R) : R := q + q⁻¹
+/-- Symmetric `[2]_q = q + q⁻¹` for a unit `q : Rˣ`. -/
+def qbr2 (q : Rˣ) : R := (q : R) + (↑q⁻¹ : R)
 
-/-- Symmetric `[3]_q = q² + 1 + q⁻²`. -/
-def qbr3 (q : R) : R := q ^ 2 + 1 + (q⁻¹) ^ 2
+/-- Symmetric `[3]_q = q² + 1 + q⁻²` for a unit `q : Rˣ`. -/
+def qbr3 (q : Rˣ) : R := (q : R) ^ 2 + 1 + (↑q⁻¹ : R) ^ 2
 
 /-! ## Binding-period closed forms `S(n) = Σ_{λ⊢n} dim_q(λ)` (symbolic compute) -/
 
@@ -98,9 +98,9 @@ def S1 : R := 1
 /-- `S(2) = 2` (q-independent). -/
 def S2 : R := 2
 /-- `S(3) = 2 + [2]_q`. -/
-def S3 (q : R) : R := 2 + qbr2 q
+def S3 (q : Rˣ) : R := 2 + qbr2 q
 /-- `S(4) = 2 + 2[3]_q + (q² + q⁻²)`. -/
-def S4 (q : R) : R := 2 + 2 * qbr3 q + (q ^ 2 + (q⁻¹) ^ 2)
+def S4 (q : Rˣ) : R := 2 + 2 * qbr3 q + ((q : R) ^ 2 + (↑q⁻¹ : R) ^ 2)
 
 /-! ## Tier 1 — the seed is the symmetric q-integer -/
 
@@ -113,33 +113,37 @@ theorem D2_zero : (S2 : R) - (S1 + 1 * S0) = 0 := by simp only [S2, S1, S0]; nor
 
 /-- **`c₃ = [2]_q` exactly** — the single nontrivial seed coincidence.
 `c₃ = (S(3) − S(2)) / S(1) = S(3) − S(2)` since `S(1) = 1`. -/
-theorem c3_eq_qbr2 (q : R) : S3 q - S2 = qbr2 q := by
+theorem c3_eq_qbr2 (q : Rˣ) : S3 q - S2 = qbr2 q := by
   simp only [S3, S2]; ring
 
 /-- Recurrence exact at `n = 3`: `D(3) = S(3) − (S(2) + [2]_q·S(1)) = 0`. -/
-theorem D3_zero (q : R) : S3 q - (S2 + qbr2 q * S1) = 0 := by
+theorem D3_zero (q : Rˣ) : S3 q - (S2 + qbr2 q * S1) = 0 := by
   simp only [S3, S2, S1]; ring
 
 /-- At `q = 1`, `[2]_q = 2` — the classical involution recurrence coefficient
 `I(3) = I(2) + 2·I(1)` (the `n−1 = 2` weight). Ties Tier 1 to A000085. -/
-theorem qbr2_classical_limit : qbr2 (1 : R) = 2 := by norm_num [qbr2]
+theorem qbr2_classical_limit : qbr2 (1 : Rˣ) = 2 := by
+  simp only [qbr2, inv_one, Units.val_one]
+  norm_num
 
 /-! ## Tier 2 — the Habiro `(q−1)²·Φ₃` deviation at `n = 4` -/
 
 /-- `D(4) = S(4) − (S(3) + [3]_q·S(2)) = (q² + q⁻²) − (q + q⁻¹)`, the first
 nonzero deviation from the naive `[n−1]_q` recurrence. -/
-theorem D4_eq (q : R) :
-    S4 q - (S3 q + qbr3 q * S2) = (q ^ 2 + (q⁻¹) ^ 2) - (q + q⁻¹) := by
+theorem D4_eq (q : Rˣ) :
+    S4 q - (S3 q + qbr3 q * S2) = ((q : R) ^ 2 + (↑q⁻¹ : R) ^ 2) - ((q : R) + (↑q⁻¹ : R)) := by
   simp only [S4, S3, S2, qbr3, qbr2]; ring
 
 /-- **Habiro cyclotomic signature.** Clearing `q²`, the `n = 4` deviation is
 `(q−1)²·Φ₃` with `Φ₃ = q²+q+1` cyclotomic and the universal `(q−1)²` double
 root at `q = 1`. -/
-theorem D4_habiro_factor (q : R) (hq : q ≠ 0) :
-    q ^ 2 * (S4 q - (S3 q + qbr3 q * S2)) = (q - 1) ^ 2 * (q ^ 2 + q + 1) := by
-  rw [D4_eq]; field_simp; ring
+theorem D4_habiro_factor (q : Rˣ) :
+    (q : R) ^ 2 * (S4 q - (S3 q + qbr3 q * S2)) =
+      ((q : R) - 1) ^ 2 * ((q : R) ^ 2 + (q : R) + 1) := by
+  rw [D4_eq]
+  linear_combination ((q : R) * (↑q⁻¹ : R) + 1 - (q : R)) * q.val_inv
 
-end Field
+end Units
 
 /-! ## Pure-ring companion — the division-free Habiro-tail identity -/
 

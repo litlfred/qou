@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.DiprotonResponseClosedForm
+import QOU.Transcendental.MassTheory.DiprotonResponseClosedForm.BindingOfClosedForm
 import QOU.Core.InterfaceVertexArity
 
 /-!

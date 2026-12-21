@@ -41,6 +41,24 @@
         "reviewed_at": "2026-12-07T23:35:51.772Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "notes": "Exposition: ok. Item 1: evenSubsets_by_degree / oddSubsets_by_degree (l.168,175, decide). Item 2: mem_evenSubsets_iff_compl_mem_odd, evenSubsets_image_compl (l.182,186), stateCharge_compl (l.190, y_S + y_{S^c} = Σ y = 0, as the narrative says), stateCharge_compl_singleton (l.198). Item 3: evenExterior_linear/_cubic (l.141,151) and odd analogues (l.83,94), via the closed forms 8 p1 and p1(2p1^2+6p2) (l.77,89,134,145) the narrative quotes. Over a general comm ring K. The identification with 1 ⊕ Λ²5 ⊕ 5bar / Spin(10) 16 is the stated reading, with chirality and odd strands declared inputs in Scope. No sorry/axio"
+      },
+      {
+        "field_hash": {
+          "md": "bd816800b2da",
+          "ts": "284cbf02178f",
+          "lean": "ac10f89c93ea",
+          "lean_statement": "feac09328e5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:35:46.346Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
       }
     ]
   }

@@ -1,4 +1,4 @@
-## Molecular consequence
+**Molecular consequence**
 
 Every electron domain is a braid word weighted $q^{\ell}$ on the symmetric block. A single bond $\sigma$ ($\ell{=}1$) weighs $q$, a double bond $\sigma^2$ ($\ell{=}2$) weighs $q^2$, and a lone pair $e^- = \sigma_0\sigma_1\sigma_0$ ($\ell{=}3$) weighs $q^3$. There is one factor of $q$ per bond order, and the lone-to-bond ratio is $q^3/q = q^2$. The angle then needs only the $AX_nE_m$ domain counts and the hybridisation base $\theta_0$. $\theta_0$ is determined by whether the central atom's self-dual $s$-channel is in the bonding active set, which the atom's size (its $s$–$p$ promotion gap) controls. No angle is fitted, but the base for a third-row atom is chosen, not derived (see below).
 

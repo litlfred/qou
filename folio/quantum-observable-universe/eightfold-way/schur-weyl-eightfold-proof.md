@@ -1,4 +1,4 @@
-**Proof.** The mechanism is a dictionary between two algebras acting on the
+The mechanism is a dictionary between two algebras acting on the
 same space. Schur--Weyl duality says that $U_q(\mathfrak{gl}_N)$ and $H_3(q)$ cut
 $V^{\otimes 3}$ into the same blocks, one for each partition of $3$; in each block
 the flavour group sees an irreducible $V_\lambda$ and the braid algebra sees an

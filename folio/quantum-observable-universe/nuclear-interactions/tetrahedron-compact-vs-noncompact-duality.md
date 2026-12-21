@@ -7,7 +7,7 @@ An ideal or combinatorial $3$-simplex $\Delta$ admits two distinct non-commutati
 | Representation & state | Finite evaluation modules yield $6j$ / $q$-Racah Leonard pairs | $q$-shift representation on $R[[x]]$; tetrahedral $\hat{A}$-operator $\hat{A}_\Delta = \hat{z}'' + \hat{z}^{-1} - 1$ annihilates $B_\Delta(z; q) = (qz^{-1}; q)_\infty$ |
 | Special function & gluing | Terminating ${}_4\phi_3$ Racah polynomials and compact Rogers $\mathrm{Li}_2^q$ | Non-compact quantum dilogarithm; Neumann--Zagier symmetry $A B^{\mathsf{T}} = (A B^{\mathsf{T}})^{\mathsf{T}}$ makes internal glued-edge operators commute \cite{neumann-zagier1985} |
 
-### Three-dimensional bulk variational Lagrangian versus two-dimensional $\partial\Delta$ symplectic constraint
+**Three-dimensional bulk variational Lagrangian versus two-dimensional $\partial\Delta$ symplectic constraint**
 
 In three-manifold literature \cite{dimofte-gaiotto-gukov2013}, the locus $z'' + z^{-1} - 1 = 0$ and its quantization $\hat{A}_\Delta = \hat{z}'' + \hat{z}^{-1} - 1$ are often called a classical or quantum Lagrangian. That terminology uses the word in the Arnold--Weinstein symplectic sense rather than the variational sense of the :refterm[categorical Lagrangian]{#categorical-lagrangian} ([Categorical Lagrangian](#def:categorical-lagrangian)) or the :refterm[skein binding Lagrangian]{#skein-binding-lagrangian} ([Skein binding Lagrangian](#def:skein-binding-lagrangian)):
 

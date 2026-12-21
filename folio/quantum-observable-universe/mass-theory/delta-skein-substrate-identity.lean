@@ -1,6 +1,6 @@
 -- Ref: [leitner2026] Ch. 4, Borromean baryon section
 -- Substrate identity for the proton-neutron Skein difference.
--- Conditional on conj:borromean-baryon-mass-formula via the
+-- Conditional on ident:borromean-baryon-mass-formula via the
 -- BorromeanCommonScale class hypothesis
 -- (AGENTS.md §3b-cond conditional-class exception).
 --

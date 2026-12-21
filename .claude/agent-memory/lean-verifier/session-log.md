@@ -692,3 +692,7 @@ Negative control for "class is uninstantiated": append `#synth C Unit` to a copy
 - TRAP: `Pi.single b (1 : R)` inside `•`/`+` in a lemma statement still times out typeclass search on the codomain; an `abbrev ev (b) : ι → R := Pi.single b 1` fixes it, and simp lemmas stated with `ev` still fire on `Pi.single`.
 - TRAP: to co-import two new uncommitted modules, LEAN_PATH order shadows the whole `QOU` prefix; use a `cp -al` mirror of the paper `QOU` olean dir + copy the two new oleans in (safe only because those olean names did not already exist — `cp` onto an existing hardlink writes through).
 - `LaurentPolynomial ℤ`: `T n ≠ 1` for `n ≠ 0` via `congrArg degree` + `degree_T` + `WithBot.coe_inj`; IsDomain instance is found.
+
+## 2026-12-15 — MuonBlochRelation.lean (new, untracked; branch claude/project-thread-pw8ydb), fresh container
+- BASELINE (re-measure): no elan, no `.lake`. mkdir trick + `setup-lean-toolchain.sh` 54 s, in parallel with `scripts/lean-cache-restore.sh` 6m09s (3697 mathlib / 3465 QOU; gap 91643168ca5; refresh d382db700d6, 7507 srcsha). Disk 14G used before.
+- `LEAN_NUM_THREADS=1 nice lean-direct-cone.sh QOU.MassTheory.MuonLeptonRelation QOU.MassTheory.PreArchimedeanBloch -B -j2`: 3-module cone, 13 s. Target file 2.6 s, exit 0, no edits. Std-3 axioms on all four decls. autoImplicit control still live (bare 0 / flagged 1).

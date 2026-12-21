@@ -110,133 +110,95 @@ namespace QOU.QBeta.BirkhoffAmplitudeWellPosed
 each a `q`-invariant (elliptic) diagonal matrix.  The row index `i` is the `∞`-side, the column
 index `j` the `0`-side; the residual gauge acts entrywise by `P_{ij} ↦ (d_∞,i)⁻¹ · P_{ij} · d_0,j`. -/
 
-/-- **Gauge action on one connection-matrix entry.**  `d_∞,i` is the `∞`-side (row) normalisation,
-    `d_0,j` the `0`-side (column) normalisation — both `q`-invariant (elliptic) units. -/
-def gaugeEntry {K : Type*} [Field K] (dinf_i d0_j Pij : K) : K := dinf_i⁻¹ * Pij * d0_j
+/-- **Gauge action on one connection-matrix entry** over `[CommRing K]`. -/
+def gaugeEntry {K : Type*} [CommRing K] (dinf_i d0_j : Kˣ) (Pij : K) : K :=
+  (↑dinf_i⁻¹ : K) * Pij * (d0_j : K)
 
-/-- **The candidate frame-free functional: the cross-ratio** `P₀₁·P₁₀ / (P₀₀·P₁₁)`.  This is the
-    off-diagonal-over-diagonal product ratio — the natural invariant of a `2×2` matrix under the
-    diagonal×diagonal gauge. -/
-def crossRatio {K : Type*} [Field K] (P00 P01 P10 P11 : K) : K := P01 * P10 / (P00 * P11)
+/-- **Gauge action on a unit diagonal connection-matrix entry** in `Kˣ`. -/
+def gaugeEntryUnit {K : Type*} [CommRing K] (dinf_i d0_j Pij : Kˣ) : Kˣ :=
+  dinf_i⁻¹ * Pij * d0_j
+
+/-- **The candidate frame-free functional: the cross-ratio** `P₀₁·P₁₀ · P₀₀⁻¹ · P₁₁⁻¹` over `[CommRing K]`. -/
+def crossRatio {K : Type*} [CommRing K] (P00 : Kˣ) (P01 P10 : K) (P11 : Kˣ) : K :=
+  P01 * P10 * (↑P00⁻¹ : K) * (↑P11⁻¹ : K)
 
 /-! ### (a) The cross-ratio is GAUGE-INVARIANT (frame-free). -/
 
-/-- **The cross-ratio is invariant under the full residual gauge (sorry-free).**  Under
-    `P_{ij} ↦ (d_∞,i)⁻¹ P_{ij} d_0,j` the four gauge units `d_∞,0, d_∞,1, d_0,0, d_0,1` each cancel
-    between numerator and denominator of `P₀₁·P₁₀/(P₀₀·P₁₁)`.  So the cross-ratio is a
-    **frame-free** functional of the Birkhoff matrix — the well-posed target for reading `E`. -/
-theorem crossRatio_gauge_invariant {K : Type*} [Field K]
-    (P00 P01 P10 P11 dinf0 dinf1 d00 d01 : K)
-    (hi0 : dinf0 ≠ 0) (hi1 : dinf1 ≠ 0) (h00 : d00 ≠ 0) (h01 : d01 ≠ 0)
-    (hP00 : P00 ≠ 0) (hP11 : P11 ≠ 0) :
-    crossRatio (gaugeEntry dinf0 d00 P00) (gaugeEntry dinf0 d01 P01)
-               (gaugeEntry dinf1 d00 P10) (gaugeEntry dinf1 d01 P11)
+/-- **The cross-ratio is invariant under the full residual gauge (sorry-free).** -/
+theorem crossRatio_gauge_invariant {K : Type*} [CommRing K]
+    (P00 : Kˣ) (P01 P10 : K) (P11 dinf0 dinf1 d00 d01 : Kˣ) :
+    crossRatio (gaugeEntryUnit dinf0 d00 P00) (gaugeEntry dinf0 d01 P01)
+               (gaugeEntry dinf1 d00 P10) (gaugeEntryUnit dinf1 d01 P11)
       = crossRatio P00 P01 P10 P11 := by
-  unfold crossRatio gaugeEntry
-  field_simp
+  unfold crossRatio gaugeEntry gaugeEntryUnit
+  simp only [mul_inv_rev, inv_inv, Units.val_mul]
+  calc ((↑dinf0⁻¹ : K) * P01 * (d01 : K)) * ((↑dinf1⁻¹ : K) * P10 * (d00 : K)) *
+        ((↑d00⁻¹ : K) * ((↑P00⁻¹ : K) * (dinf0 : K))) *
+        ((↑d01⁻¹ : K) * ((↑P11⁻¹ : K) * (dinf1 : K)))
+      = (P01 * P10 * (↑P00⁻¹ : K) * (↑P11⁻¹ : K)) *
+          ((dinf0 : K) * (↑dinf0⁻¹ : K)) * ((dinf1 : K) * (↑dinf1⁻¹ : K)) *
+          ((d00 : K) * (↑d00⁻¹ : K)) * ((d01 : K) * (↑d01⁻¹ : K)) := by ring
+    _ = P01 * P10 * (↑P00⁻¹ : K) * (↑P11⁻¹ : K) := by
+          rw [dinf0.mul_inv, dinf1.mul_inv, d00.mul_inv, d01.mul_inv]; ring
 
 /-! ### (b) A single entry is NOT gauge-invariant — the residual elliptic-unit freedom. -/
 
-/-- **A single off-diagonal entry carries a full elliptic-unit gauge freedom (sorry-free).**  For
-    ANY nonzero target unit `u` there is a genuine gauge (`d ≠ 0`) realising `P₀₁ ↦ u · P₀₁`
-    (witness `d_∞,0 = 1`, `d_0,1 = u`).  So a single connection-matrix entry is defined only up to
-    multiplication by an arbitrary `q`-invariant (elliptic) unit: reading `E` off one entry is
-    **ill-posed**, needing an extra normalisation datum to pin the gauge.  The residual freedom is
-    the whole multiplicative group of q-invariant units. -/
-theorem entry_gauge_orbit_surjective {K : Type*} [Field K] (P01 u : K) (hu : u ≠ 0) :
-    ∃ dinf0 d01 : K, dinf0 ≠ 0 ∧ d01 ≠ 0 ∧ gaugeEntry dinf0 d01 P01 = u * P01 :=
-  ⟨1, u, one_ne_zero, hu, by unfold gaugeEntry; rw [inv_one]; ring⟩
+/-- **A single off-diagonal entry carries a full elliptic-unit gauge freedom (sorry-free).** -/
+theorem entry_gauge_orbit_surjective {K : Type*} [CommRing K] (P01 : K) (u : Kˣ) :
+    ∃ dinf0 d01 : Kˣ, gaugeEntry dinf0 d01 P01 = (u : K) * P01 :=
+  ⟨1, u, by unfold gaugeEntry; simp; ring⟩
 
-/-- **The gauge fixes an entry iff the two normalisations match on it (sorry-free).**  For a
-    nonzero entry, `gaugeEntry d_∞ d_0 P = P ↔ d_0 = d_∞`.  The row/column normalisations must
-    coincide to leave the entry untouched — the atom of the stabiliser count. -/
-theorem gaugeEntry_fix_iff {K : Type*} [Field K] (dinf d0 P : K)
-    (hinf : dinf ≠ 0) (hP : P ≠ 0) : gaugeEntry dinf d0 P = P ↔ d0 = dinf := by
+/-- **The gauge fixes an entry iff the two normalisations match on it (sorry-free).** -/
+theorem gaugeEntry_fix_iff {K : Type*} [CommRing K] [NoZeroDivisors K] (dinf d0 : Kˣ) (P : K)
+    (hP : P ≠ 0) : gaugeEntry dinf d0 P = P ↔ d0 = dinf := by
   unfold gaugeEntry
   constructor
   · intro h
-    have h2 : dinf * (dinf⁻¹ * P * d0) = dinf * P := by rw [h]
-    rw [← mul_assoc, ← mul_assoc, mul_inv_cancel₀ hinf, one_mul] at h2
-    -- h2 : P * d0 = dinf * P
-    have h3 : P * d0 = P * dinf := by rw [h2]; exact mul_comm dinf P
-    exact mul_left_cancel₀ hP h3
+    have h2 : (dinf : K) * ((↑dinf⁻¹ : K) * P * (d0 : K)) = (dinf : K) * P := by rw [h]
+    have h3 : P * ((d0 : K) - (dinf : K)) = 0 := by
+      calc P * ((d0 : K) - (dinf : K))
+          = ((dinf : K) * (↑dinf⁻¹ : K)) * P * (d0 : K) - (dinf : K) * P := by
+              rw [dinf.mul_inv]; ring
+        _ = (dinf : K) * ((↑dinf⁻¹ : K) * P * (d0 : K)) - (dinf : K) * P := by ring
+        _ = 0 := sub_eq_zero.mpr h2
+    exact Units.ext (sub_eq_zero.mp ((mul_eq_zero.mp h3).resolve_left hP))
   · intro h
-    rw [h, mul_comm dinf⁻¹ P, mul_assoc, inv_mul_cancel₀ hinf, mul_one]
+    rw [h]
+    calc (↑dinf⁻¹ : K) * P * (dinf : K) = P * ((dinf : K) * (↑dinf⁻¹ : K)) := by ring
+      _ = P := by rw [dinf.mul_inv, mul_one]
 
-/-- **A nontrivial gauge genuinely moves a single entry (sorry-free).**  If the two
-    normalisations differ (`d_0 ≠ d_∞`) then the entry changes: `gaugeEntry d_∞ d_0 P ≠ P`.  A
-    single entry is therefore NOT gauge-invariant — the direct contrapositive of
-    `gaugeEntry_fix_iff`, exhibited as the (b) non-invariance. -/
-theorem entry_not_gauge_invariant {K : Type*} [Field K] (dinf d0 P : K)
-    (hinf : dinf ≠ 0) (hP : P ≠ 0) (hne : d0 ≠ dinf) : gaugeEntry dinf d0 P ≠ P := by
-  rw [ne_eq, gaugeEntry_fix_iff dinf d0 P hinf hP]; exact hne
+/-- **A nontrivial gauge genuinely moves a single entry (sorry-free).** -/
+theorem entry_not_gauge_invariant {K : Type*} [CommRing K] [NoZeroDivisors K]
+    (dinf d0 : Kˣ) (P : K) (hP : P ≠ 0) (hne : d0 ≠ dinf) : gaugeEntry dinf d0 P ≠ P := by
+  rw [ne_eq, gaugeEntry_fix_iff dinf d0 P hP]; exact hne
 
 /-! ### The residual-freedom dimension: the gauge stabiliser is the 1-parameter global scale. -/
 
-/-- **The gauge fixes ALL four entries iff it is a global scale (sorry-free).**  With every entry
-    nonzero, `P` is fixed by the gauge `(d_∞,0, d_∞,1, d_0,0, d_0,1)` iff
-    `d_0,0 = d_∞,0`, `d_0,1 = d_∞,0`, and `d_∞,1 = d_∞,0` — i.e. all four normalisations are equal
-    (the global scale `t·I`).  So the stabiliser of a generic `2×2` connection matrix is the
-    1-parameter subgroup `K^×`; the gauge group `(K^×)⁴` acts with `4 − 1 = 3` effective scalar
-    DOF on the four entries, leaving exactly `4 − 3 = 1` independent invariant — the cross-ratio.
-    This is the rigorous **dimension count** behind the well-posedness verdict. -/
-theorem gauge_fixes_all_iff {K : Type*} [Field K]
-    (P00 P01 P10 P11 dinf0 dinf1 d00 d01 : K)
-    (hi0 : dinf0 ≠ 0) (hi1 : dinf1 ≠ 0)
+/-- **The gauge fixes ALL four entries iff it is a global scale (sorry-free).** -/
+theorem gauge_fixes_all_iff {K : Type*} [CommRing K] [NoZeroDivisors K]
+    (P00 P01 P10 P11 : K) (dinf0 dinf1 d00 d01 : Kˣ)
     (hP00 : P00 ≠ 0) (hP01 : P01 ≠ 0) (hP10 : P10 ≠ 0) (hP11 : P11 ≠ 0) :
     (gaugeEntry dinf0 d00 P00 = P00 ∧ gaugeEntry dinf0 d01 P01 = P01 ∧
      gaugeEntry dinf1 d00 P10 = P10 ∧ gaugeEntry dinf1 d01 P11 = P11)
       ↔ (d00 = dinf0 ∧ d01 = dinf0 ∧ dinf1 = dinf0) := by
-  rw [gaugeEntry_fix_iff dinf0 d00 P00 hi0 hP00,
-      gaugeEntry_fix_iff dinf0 d01 P01 hi0 hP01,
-      gaugeEntry_fix_iff dinf1 d00 P10 hi1 hP10,
-      gaugeEntry_fix_iff dinf1 d01 P11 hi1 hP11]
+  rw [gaugeEntry_fix_iff dinf0 d00 P00 hP00,
+      gaugeEntry_fix_iff dinf0 d01 P01 hP01,
+      gaugeEntry_fix_iff dinf1 d00 P10 hP10,
+      gaugeEntry_fix_iff dinf1 d01 P11 hP11]
   constructor
   · rintro ⟨h00, h01, h10, h11⟩
-    -- h00 : d00 = dinf0, h01 : d01 = dinf0, h10 : d00 = dinf1, h11 : d01 = dinf1
     refine ⟨h00, h01, ?_⟩
-    -- dinf1 = dinf0 from d00 = dinf0 and d00 = dinf1
     rw [← h10, h00]
   · rintro ⟨h00, h01, hi⟩
     exact ⟨h00, h01, by rw [hi, h00], by rw [hi, h01]⟩
 
-/-! ### The well-posedness dichotomy for `E`, and the OPEN §3b carrier (no instance).
-
-`E` is a physical amplitude: the A=3 mass lift `r*` is a frame-free observable
-(`A3AntiSelfAdjointLift.amplitude_injective` makes it a well-defined function of the even-face
-factor), so whatever functional of the global Birkhoff matrix `P` supplies `E` must be
-gauge-invariant.  By `entry_not_gauge_invariant` it cannot be a single entry of `P`; by
-`crossRatio_gauge_invariant` + `gauge_fixes_all_iff` (unique invariant) it must be the cross-ratio.
-We record that identification as an open §3b dependent conjecture with **no instance**. -/
-
-/-- **§3b dependent conjecture — the amplitude `E` is the GAUGE-INVARIANT cross-ratio of the global
-    Birkhoff matrix, not a single (frame-dependent) entry.**
-
-    `@conjecture: dependent` (its content depends on the open construction of the global `0↔∞`
-    Birkhoff connection matrix `P` of C1 — theta-valued, un-started;
-    `docs/audits/2026-08-01-branch-selection-birkhoff-connection-matrix.md`, bean `qou-wiub`, the
-    sibling's `BirkhoffAmplitudeE.lean`).
-
-    The claim: the anti-self-adjoint amplitude `E` equals the **gauge-invariant** cross-ratio
-    `crossRatio P₀₀ P₀₁ P₁₀ P₁₁` of the global Birkhoff matrix (frame-free, by
-    `crossRatio_gauge_invariant`), and is nonzero (the bar-odd amplitude a genuine lift forces,
-    `A3AntiSelfAdjointLift.amplitude_nonzero`).  This is the **well-posed** target: it is NOT any
-    single entry (`entry_not_gauge_invariant`), and the cross-ratio is the unique invariant
-    (`gauge_fixes_all_iff`).
-
-    **Content-bearing, not self-assuming.**  `is_cross_ratio` ties `E` to a SPECIFIC frame-free
-    functional of the (open) matrix `P` — a falsifiable identification the sibling's construction
-    must satisfy, false for a generic assignment; `nonzero` is the forced bar-odd amplitude.  **No
-    instance is supplied**: building `P` and evaluating its cross-ratio is the open successor;
-    discharging this by *choosing* `crossRatio P` to hit `r*` (`amplitude_surjective`) would be the
-    forbidden fit and is not done. -/
-class AmplitudeIsGaugeInvariantCrossRatio {K : Type*} [Field K]
-    (P00 P01 P10 P11 E : K) : Prop where
-  /-- `E` is the frame-free cross-ratio of the global Birkhoff matrix — the gauge-invariant
-      functional (`crossRatio_gauge_invariant`), not a single (gauge-dependent) entry. -/
+/-- **§3b dependent conjecture — the amplitude `E` is the GAUGE-INVARIANT cross-ratio.**
+    `@conjecture: dependent` -/
+class AmplitudeIsGaugeInvariantCrossRatio {K : Type*} [CommRing K]
+    (P00 : Kˣ) (P01 P10 : K) (P11 : Kˣ) (E : K) : Prop where
+  /-- `E` is the frame-free cross-ratio of the global Birkhoff matrix. -/
   is_cross_ratio : E = crossRatio P00 P01 P10 P11
-  /-- and it is the nonzero (bar-odd) amplitude a genuine A=3 lift forces
-      (`A3AntiSelfAdjointLift.amplitude_nonzero`). -/
+  /-- and it is the nonzero (bar-odd) amplitude a genuine A=3 lift forces. -/
   nonzero : E ≠ 0
 
 end QOU.QBeta.BirkhoffAmplitudeWellPosed

@@ -24,7 +24,7 @@ export default remark({
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): , and it is proved as `mode_cutoff_iff` in the Lean sibling of that conjecture, with no symmetry group entering the argument." },
   ],
   rendered: [
-    { mime: "image/svg+xml", url: "rendered/hydrogen-orbitals-0.svg", blockIndex: 0, hash: "df9ab2806b5d" },
+    { mime: "image/svg+xml", url: "rendered/hydrogen-orbitals-0.svg", blockIndex: 0, hash: "262a2b263099" },
   ],
 
 });

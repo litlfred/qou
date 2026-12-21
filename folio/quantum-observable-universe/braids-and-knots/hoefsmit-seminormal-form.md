@@ -40,7 +40,7 @@ $$
   \qquad b^2 = a_{-2}\, a_2 + 1,
 $$
 
-*on the tableaux $\tiny\begin{smallmatrix}1&2\\3\end{smallmatrix}$,
-$\tiny\begin{smallmatrix}1&3\\2\end{smallmatrix}$, together with the scalars
+*on the tableaux $\begin{smallmatrix}1&2\\3\end{smallmatrix}$,
+$\begin{smallmatrix}1&3\\2\end{smallmatrix}$, together with the scalars
 $\rho_{(3)}(\sigma_i) = q$ and $\rho_{(1,1,1)}(\sigma_i) = -q^{-1}$, satisfy both the Hecke
 relation and the braid relation $\sigma_1 \sigma_2 \sigma_1 = \sigma_2 \sigma_1 \sigma_2$.*

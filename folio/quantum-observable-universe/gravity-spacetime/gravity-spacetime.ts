@@ -25,6 +25,7 @@ export default chapter({
       renamedFrom: ["sec:gravity-spacetime-intro"],
       blocks: [
         "gravity-spacetime-intro",
+        "gravity-spacetime-chapter-thread",
         "intro-gravity-spacetime-lqg-comparison",
         "lqg-adm-ashtekar-comparison",
         "lqg-quantum-group-hyperbolic-observables-prior-art",
@@ -39,10 +40,10 @@ export default chapter({
       label: "sec:gravitational-coupling-routes",
       blocks: [
         "gravitational-coupling-routes-intro",
-        "gravity-trace-equation-dim3",
-        "gravity-trace-equation-dim3-proof",
         "gravitational-coupling-conjecture",
         "gravitational-coupling-routes",
+        "gabriels-horn-differential-redshift",
+        "gabriels-horn-differential-redshift-proof",
         "outro-gravity-spacetime",
       ],
     }),

@@ -1,7 +1,10 @@
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring
+import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring.ReDVdyMulEqZeroOfReal
 import QOU.Transcendental.Nuclear.FiveTwoLevelSevenBridge
+import QOU.Transcendental.Nuclear.FiveTwoLevelSevenBridge.CorrSumEqNegPiSq
 import QOU.Transcendental.Nuclear.FiveTwoExtendIdentification
-import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm
+import QOU.Transcendental.Nuclear.FiveTwoExtendIdentification.ExtendEqReCRogersL
+import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm.ExtendedSum
 
 /-!
 # `S(π) = −π²/2`, assembled — bean `qou-asem`

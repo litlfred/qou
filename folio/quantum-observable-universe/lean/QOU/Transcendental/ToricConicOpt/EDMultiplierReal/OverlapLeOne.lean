@@ -12,7 +12,7 @@ Archimedean step: T3 overlap_le_one
 set_option autoImplicit false
 set_option linter.dupNamespace false
 namespace QOU.Optimization.EDMultiplier
-open Real Filter Topology Matrix
+open Real Filter Topology
 open EDCoherentLocality QOU.Optimization.LagrangianCollisionFlow
 
 theorem overlap_le_one (n : ℕ) (γ : ℝ) : overlap n γ ≤ 1 := by

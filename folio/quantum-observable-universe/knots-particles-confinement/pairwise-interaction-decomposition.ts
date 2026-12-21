@@ -15,6 +15,6 @@ export default proposition({
     ref: "qou:QOU.Braiding.pairwise_interaction_decomposition",
     validation: "not_checked",
   },
-  uses: ["def:quantum-universe"],
+  uses: ["rem:glossary-braided-monoidal-category"],
   cites: ["kassel1995", "turaev2010"],
 });

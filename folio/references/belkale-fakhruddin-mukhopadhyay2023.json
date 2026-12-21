@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "belkale-fakhruddin-mukhopadhyay2023",
+  "type": "article",
+  "title": "Motivic factorisation of KZ local systems and deformations of representation and fusion rings",
+  "author": [
+    {
+      "family": "Belkale",
+      "given": "Prakash"
+    },
+    {
+      "family": "Fakhruddin",
+      "given": "Najmuddin"
+    },
+    {
+      "family": "Mukhopadhyay",
+      "given": "Swarnava"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "number": "arXiv:2309.16993",
+  "URL": "https://arxiv.org/abs/2309.16993",
+  "note": "ACCESS: arXiv abstract page opened 2026-12-18 (title, authors, year, identifiers from it); licence not checked; light ingest, nothing placed in library/. Thm 1.9: collision filtration of KZ local systems, a precise sense of 'factorizable'. Cited for conj:bridge-a-factorizable-action."
+}

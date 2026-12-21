@@ -74,6 +74,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3853693f087c",
+          "ts": "f7e0dff6dee4"
+        },
+        "result": "pass",
+        "notes": "Independent review: statement matches figure_8_bar_equivariant (CommRing, q and q^2+1 units, sigma q = q^-1, free-group words); proof explains generator self-duality, words, vectors; arithmetic checked; interpretation sound; no measured values.",
+        "reviewed_at": "2026-12-15T14:35:34.000Z",
+        "reviewed_sha": "b18a6db8a465f9227534f17f3974b8619bd8c923",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-fig8-twisted",
+          "agent_skill": "proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-15"
+        }
       }
     ],
     "proof-statement-integrity": [

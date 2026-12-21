@@ -41,7 +41,7 @@ below and is not part of the proposition.
 The eigenvalue relation $\lambda_+\lambda_- = -1$ for the transfer
 matrix survives; the ordering claim does not.
 
-## Status of the three rules
+**Status of the three rules**
 
 The proposition previously asserted three rules.  An exhaustive sweep of
 $\Phi_q$ over every $\binom{A}{Z}$ arrangement for $A \leq 16$, at the
@@ -68,7 +68,7 @@ the crossing coefficients only as a multiset — so sorted does not
 *beat* interleaving; and with the electron tail appended, sorted is
 strictly the worse of the two.
 
-## Two readouts, not one
+**Two readouts, not one**
 
 $\Phi_q$ is computed in two inequivalent ways in the corpus: over the
 bare nucleon chain, and over the nucleon chain with an electron tail
@@ -76,7 +76,7 @@ appended.  The verdicts above are stated for both.  They differ only for
 rule (iii) at $A = 2$, a case that the production path special-cases and
 never routes through the ordering at all.
 
-## The readout as a two-parameter object
+**The readout as a two-parameter object**
 
 Each transfer factor is $T(d) = S + d\,\mathbf{1}$ for a single fixed
 matrix $S$ with $\mathrm{tr}\, S = q - q^{-1}$ and $\det S = -1$.
@@ -105,7 +105,7 @@ $$
 The sum is $1$ identically in $z$, and $z$ enters the readout nowhere
 else.
 
-## Independence of the Markov-parameter convention
+**Independence of the Markov-parameter convention**
 
 The two arrangements differ at positions $0$ and $1$ only, and that
 comparison collapses to a single identity in which $z$ survives only
@@ -132,7 +132,7 @@ gap degenerates to equality only at $q = 1$, where the deformation
 switches off, which is why the inequality holds on a whole interval rather
 than at a single anchor.
 
-## Scope
+**Scope**
 
 The $A \geq 4$ refutation is a structural exclusion: an explicit
 arrangement with strictly smaller $\Phi_q$, proved for $1 < q \le 6/5$ at

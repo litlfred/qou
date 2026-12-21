@@ -167,6 +167,8 @@ noncomputable def heckeWedderburnData3 (hq : q ≠ 0) (z : ℝ) :
       Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.cons_val_two, Matrix.tail_cons, wedderburn3, AlgEquiv.ofBijective_apply,
       rho_apply]
+    rw [LinearMap.trace_eq_matrix_trace ℝ (Pi.basisFun ℝ (Fin 2)),
+      LinearMap.toMatrix_eq_toMatrix']
     rfl
 
 /-- The abstract partition-function identity `tr_M(1) = ∑_λ d_λ w_λ`

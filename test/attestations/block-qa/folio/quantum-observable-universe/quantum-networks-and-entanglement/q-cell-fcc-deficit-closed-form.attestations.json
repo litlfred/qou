@@ -76,6 +76,24 @@
         "reviewed_at": "2026-12-14T21:12:55.639Z",
         "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
         "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:16 'not separately formalised' became 'not a separate claim of the proposition': the O(h^4) expansion is still marked as outside the proposition. proof.md:11 'we have' became impersonal. q-cell-fcc-deficit-closed-form.lean:48 unchanged; the agreement holds."
+      },
+      {
+        "field_hash": {
+          "md": "b582a09fe312",
+          "ts": "c25719eac1b8",
+          "lean": "a3d617d82554",
+          "lean_statement": "4caa23233211"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:37:17.394Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
       }
     ]
   }

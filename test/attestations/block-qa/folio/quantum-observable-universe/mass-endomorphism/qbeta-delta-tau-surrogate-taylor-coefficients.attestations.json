@@ -80,6 +80,26 @@
         "reviewed_at": "2026-12-07T19:01:06.078Z",
         "reviewed_sha": "b01730556f1525975cab76be163ffa1dc99b0218",
         "notes": "lean.ref repointed from the catalogue def delta_tau_M_surrogate_taylor_witness (a table, rfl) to new QOU.BraidKnot.SurrogateTaylor.surrogate_taylor_division (lean/QOU/BraidsAndKnots/QBetaDeltaTauSurrogateTaylorSeries.lean): N(1+w) = D(1+w)·Σ_{k<8} c_k w^k + w^8·Q(w) over any char-0 field, with c_k the catalogue values and Q explicit; since D(1)=12 is a unit this determines c_0..c_7 (that uniqueness step is stated in the docstring, not formalised as a PowerSeries statement). Also surrogate_taylor_division_grouped (grouped-frame coefficients) and delta_tau_M_surrogate_taylor_remainder (the corpus function over ℝ with exact remainder). Independent derivative-tower proofs: delta_tau_M_surrogate_taylor_coeff_2.._7. Sorry-free; axioms propext/Classical.choice/Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "4eb4b4cf6ec5",
+          "ts": "3235013cc3ac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:lean-backing-mass-endo-2026-12-07 at 2026-12-07T19:01:06.078Z (md hash b13344e62794) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:lean-backing-mass-endo-2026-12-07",
+          "reviewed_at": "2026-12-07T19:01:06.078Z",
+          "md": "b13344e62794"
+        }
       }
     ],
     "proof-statement-integrity": [

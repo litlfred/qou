@@ -9,7 +9,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:markov-trace-antipode-polynomial-symmetry",
   title:
-    "Anti-self-reciprocity $q^{20} p(1/q) = -p(q)$ of the proton closed-form numerator",
+    "Anti-self-reciprocity $q^{20} p(1/q) = -p(q)$ of a candidate closed-form numerator",
   uses: [],
   cites: ["wenzl1988", "hoefsmit1974", "kassel1995"],
   computation: {

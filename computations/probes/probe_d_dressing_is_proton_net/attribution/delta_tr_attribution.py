@@ -29,7 +29,13 @@ AUDIT-ONLY. Does not touch the probe, its assertion, or its witness.
 """
 from __future__ import annotations
 
-import json
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import subprocess
 import sys
 from pathlib import Path
@@ -53,10 +59,13 @@ from schur_principal_mpmath import (  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP, Q_MUON_50_DIGIT_STR  # noqa: E402
 from qou_substrate.constants import MASS_RATIO_MU_E_STR  # noqa: E402  (CODATA 2022)
 
-# The committed (2026-07-04) witness is still the one on main: read its Delta_tr
-# rather than copying the literal.
-PROBE_WITNESS = COMP / "probes" / "probe-d-dressing-is-proton-net.witness.json"
-OLD_WITNESS = mp.mpf(json.loads(PROBE_WITNESS.read_text())["data"]["numerical"]["Delta_tr"])
+# The 2026-07-04 committed value this script attributes (PR #3295, recorded
+# commitSha 4dfe838c398). It used to be read from the live probe witness, but
+# that witness has since been re-run on current main (Delta_tr
+# 0.14704667798040846911), so the historical value is pinned here as a literal.
+# It is the object of the attribution, not an input to any claim. Owner card
+# 2026-12-20, "Migrate all 4" (work item qou-w3dm).
+OLD_WITNESS = mp.mpf("0.59516889262234348652")
 
 Q_PROTON = Q_MP  # the 70-digit proton q0 tr_m_atom_zn itself uses for y_lambda
 # The retired (frozen, pre-2026-08-22) muon pin. The 2026-06-22 y-lambda-at-q0 cache
@@ -187,7 +196,7 @@ def main() -> int:
         "checks": checks,
         "allPassed": all(checks.values()),
     }
-    (HERE / "delta-tr-attribution.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    atomic_write_json(HERE / "delta-tr-attribution.witness.json", out, indent=1, ensure_ascii=True)
     return 0 if out["allPassed"] else 1
 
 

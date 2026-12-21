@@ -1,4 +1,4 @@
-**Proof.** The proposition has one positive thread and one negative one. The
+The proposition has one positive thread and one negative one. The
 positive thread runs from the octonions to colour: the multiplication table of
 the seven imaginary units is the Fano plane, the symmetry group of the Fano
 plane is $\mathrm{PSL}(2,7)$, and that group has a pair of complex-conjugate

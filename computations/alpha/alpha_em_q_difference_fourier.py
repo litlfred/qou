@@ -304,7 +304,10 @@ def main() -> int:
         source=("H(ζ_4) = H(q=i) = 0 exactly — α_EM's modular node, the "
                 "dual of Q_β's ζ_4 pole (PR #1622)."),
     )
-    builder.save()
+    import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
+    _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",
+                 "q0Value": _qp.Q_50_DIGIT_STR, "q0AnchorReason": "reads q through q_parameter"}
+    builder.save(_Q0_STAMP)
     print("\n  Witness: alpha-em-q-difference-fourier.witness.json")
     return 0
 

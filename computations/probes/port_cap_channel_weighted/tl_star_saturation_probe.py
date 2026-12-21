@@ -232,6 +232,9 @@ def main():
         out["arms"][name] = rows
     out["q0"] = Q_50_DIGIT_STR
     out["ln_d"] = mp.nstr(lnd, 30)
+    from qou_substrate.constants import Q_50_DIGIT_STR as _Q0_STAMP  # noqa: E402
+    out.update({"q0Anchor": "proton", "q0Value": _Q0_STAMP,
+                 "q0AnchorReason": "evaluates at Q0 = Q_50_DIGIT_STR (proton pin)"})
     (HERE / "tl-star-saturation.witness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
 
 

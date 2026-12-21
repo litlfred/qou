@@ -131,7 +131,7 @@ private lemma skeinD_factor_le_one {q : ℝ} (hq : 0 < q) :
 
     This form takes the splitting identity as a plain hypothesis
     `h_derive`; `flavor_mass_splitting_bound` below is the form
-    conditional on `conj:flavor-split-aether-mass`. -/
+    conditional on `ident:flavor-split-aether-mass`. -/
 -- Ref: [leitner2026] braids-and-knots/flavor-mass-splitting-bound
 theorem flavor_mass_splitting_bound_of_split
     (F : FlavorDressingFunctor) (M_N q : ℝ)
@@ -195,7 +195,7 @@ theorem flavor_mass_splitting_bound_of_split
     linarith
 
 /-- **Substrate bound on the dressed-quark splitting, conditional on
-    `conj:flavor-split-aether-mass`** (§3b-cond). With
+    `ident:flavor-split-aether-mass`** (§3b-cond). With
     `M_N = (m_p + m_n)/2`, the conjecture `[FlavorSplitSubstrateMass m_p m_n q]`
     and the nucleon form of the pair Skein mass formula give
 

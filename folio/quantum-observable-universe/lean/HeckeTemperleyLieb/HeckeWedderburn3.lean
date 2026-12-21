@@ -5,7 +5,8 @@ import HeckeTemperleyLieb.HeckeDim3Dim
 
 The three irreducible representations of `H_3(q) = Hecke ℝ q q⁻¹ 2` (`q ≠ 0`) —
 the trivial `rhoTriv`, the sign `rhoSign`, and the `(2,1)` seminormal
-`seminormalRep21` — assemble into a single algebra map
+`seminormalRep21`, read in the standard basis of `ℝ²` (`LinearMap.toMatrixAlgEquiv'`) — assemble
+into a single algebra map
 
   `ρ = (rhoTriv, rhoSign, seminormalRep21) : H_3(q) →ₐ[ℝ] ℝ × ℝ × M₂(ℝ)`.
 
@@ -40,10 +41,11 @@ local notation3 "t₁" => σ ℝ q q⁻¹ 2 1
 `H_3(q)` into `ℝ × ℝ × M₂(ℝ)` (`q ≠ 0`). -/
 noncomputable def rho (hq : q ≠ 0) :
     Hecke ℝ q q⁻¹ 2 →ₐ[ℝ] ℝ × ℝ × Matrix (Fin 2) (Fin 2) ℝ :=
-  (rhoTriv ℝ q q⁻¹ 2).prod ((rhoSign ℝ q q⁻¹ 2).prod (seminormalRep21 q hq))
+  (rhoTriv ℝ q q⁻¹ 2).prod ((rhoSign ℝ q q⁻¹ 2).prod (LinearMap.toMatrixAlgEquiv'.toAlgHom.comp (seminormalRep21 q hq)))
 
 @[simp] theorem rho_apply (hq : q ≠ 0) (x : Hecke ℝ q q⁻¹ 2) :
-    rho q hq x = (rhoTriv ℝ q q⁻¹ 2 x, rhoSign ℝ q q⁻¹ 2 x, seminormalRep21 q hq x) := by
+    rho q hq x = (rhoTriv ℝ q q⁻¹ 2 x, rhoSign ℝ q q⁻¹ 2 x,
+      LinearMap.toMatrixAlgEquiv' (seminormalRep21 q hq x)) := by
   simp [rho, AlgHom.prod_apply]
 
 /-- `finrank_ℝ (ℝ × ℝ × M₂(ℝ)) = 6`. -/
@@ -72,6 +74,8 @@ theorem rho_injective (hq : q ≠ 0) : Function.Injective (rho q hq) := by
   -- The three representation images of `x` vanish.
   rw [rho_apply] at hx
   obtain ⟨hT0, hS0, hM0⟩ := by simpa only [Prod.ext_iff] using hx
+  replace hM0 : seminormalRep21 q hq x = 0 :=
+    LinearMap.toMatrixAlgEquiv'.injective (by simpa using hM0)
   rw [hxe] at hT0 hS0 hM0
   obtain ⟨e1, e2, e3, e4, e5, e6⟩ :=
     sixCoeffs_zero q hq _ _ _ _ _ _ hT0 hS0 hM0

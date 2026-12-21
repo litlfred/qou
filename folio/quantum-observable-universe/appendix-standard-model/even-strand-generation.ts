@@ -15,6 +15,15 @@ export default proposition({
     ref: "qou:QOU.StandardModel.OddExterior.evenExterior_cubic",
   },
   tags: ["appendix", "standard-model", "hypercharge", "fermi-statistics", "anomaly"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/eightfold_way/eightfold_truncation_t5_excitation_probe.py",
+    witness:
+      "computations/eightfold_way/eightfold-truncation-t5-excitation.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     {
       kind: "status",
