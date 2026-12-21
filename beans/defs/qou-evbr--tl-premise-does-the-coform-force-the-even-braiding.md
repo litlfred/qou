@@ -2,12 +2,12 @@
 # qou-evbr
 $schema: bean/1.0.0
 title: 'TL premise: does the braiding-natural coform force the standard (even) fibre braiding?'
-status: todo
+status: in-progress
 type: task
 priority: normal
 parent: qou-v2om
 created_at: 2026-12-21T13:30:00Z
-updated_at: 2026-12-21T13:30:00Z
+updated_at: 2026-12-21T22:35:00Z
 ---
 
 Raised by the round-3 agreement review of PR #16862 (work item qou-3qrv, backlog lane 3, https://claude.ai/code/session_01Qmmkt4tZdcEsisxzAn9VKN).
@@ -18,3 +18,7 @@ Reviewer's probe (sympy, not in the repo; scope (a), not a proof): with a trivia
 
 ## Done when
 A Lean lemma (ring-first) shows that a rank-two fibre with a braiding-natural nondegenerate coform has the standard braiding (or vanishing q-antisymmetriser on V^{⊗3}), with a narrative proof; then the proof sentence of prf:h3-markov-wenzl-weights is updated (math PR: ask the owner first). Or a sharp counterexample within the axioms.
+
+## 2026-12-21: proved in Lean, PR waits on the owner's card (backlog lane 3, https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+Given a Hecke relation (B - p)(B + s^-1) = 0 with p^4 != 1, over a domain, with a chiral free fibre: s = p^3, B = p + p^-1 (eps >> eta), and the q-antisymmetriser of H_3(q), q = p^2, is zero on V^(x)3. Files (sorry-free, standard axioms; copies in /mnt/project-files/backlog-lanes-2026-12-21-evening/evbr/): MathlibExt/HeckeBraidingSelfDual.lean, QOU/Core/FibreBraidingStandard.lean. Not on any branch yet.
+The Hecke relation stays a premise: a diagonal rank-two crossing with eigenvalues t, 1/t, -1/t is natural for a nondegenerate coform (sympy, not Lean; axioms outside condition 5's crossing rule not checked). See qou-x09d item 2.
