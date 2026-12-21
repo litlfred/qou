@@ -114,7 +114,13 @@ _T0 = time.monotonic()
 #: (b) / (c) / (d): do NOT count this number as a defect backlog, and do NOT
 #: migrate a class-(b) site -- the code names a superseded value in order to
 #: detect it, so re-pinning one disables the check it powers.
-BASELINE_DIVERGENT = 61
+#:
+#: 61 -> 107 (2026-12-21, bean qou-2whe follow-on): NOT growth. The muon anchor
+#: moved A -> C (owner ruling 2026-08-22), so every A literal that was a clean
+#: prefix became divergent at once. All 107 live sites are now classified in the
+#: ledger (5 a, 45 b, 37 c, 20 d); 34 rows whose sites had drained moved to its
+#: `drained_2026_12_21` section. Re-baselined deliberately, with the ledger.
+BASELINE_DIVERGENT = 107
 
 # 🛑 TWO MEASURED BLIND SPOTS — this audit's divergent list is NOT the population
 # (added 2026-08-30, bean `qou-tekx`). Both live in `_LITERAL` below, and both
@@ -308,11 +314,15 @@ _WIDE_SKIP_PARTS = {"_deprecated", "fsh-guts", "worktrees", "node_modules",
 _WIDE_LITERAL = re.compile(r"(?<![0-9.])1\.10997859[0-9]{4,}")
 _GENERATED_PREFIX = "qou-mass/src/qou_mass/_internal/"
 _LEDGER = HERE / "q0-literal-classification.json"
+#: Rows for sites only the wide pass sees (class e = not a q0 at all).
+_WIDE_LEDGER = HERE / "q0-literal-classification-wide.json"
 
 #: Ratchet for the wide pass: divergent `a?` literals in CODE. Recorded from
 #: the first run (2026-12-21, main 0017a91afe), deliberately, not as a side
 #: effect of widening; drains as sites are migrated or triaged into the ledger.
-BASELINE_WIDE_UNTRIAGED = 31
+#: 31 -> 0 (2026-12-21): every one triaged into the main ledger or
+#: `q0-literal-classification-wide.json`. Any new untriaged site now fails.
+BASELINE_WIDE_UNTRIAGED = 0
 
 
 def _family(lit: str) -> str:
@@ -324,11 +334,15 @@ def _family(lit: str) -> str:
 
 
 def _ledger_classes() -> dict:
-    try:
-        rows = json.loads(_LEDGER.read_text(encoding="utf-8"))["entries"]
-    except Exception:  # noqa: BLE001
-        return {}
-    return {(r["file"], r["literal"]): r["class"] for r in rows}
+    """(file, literal) -> class, from the main ledger and the wide-only one."""
+    out: dict = {}
+    for path in (_LEDGER, _WIDE_LEDGER):
+        try:
+            rows = json.loads(path.read_text(encoding="utf-8"))["entries"]
+        except Exception:  # noqa: BLE001
+            continue
+        out.update({(r["file"], r["literal"]): r["class"] for r in rows})
+    return out
 
 
 def scan_wide() -> dict:
