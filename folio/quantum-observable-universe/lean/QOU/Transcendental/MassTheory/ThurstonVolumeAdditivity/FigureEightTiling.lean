@@ -1,5 +1,5 @@
 import QOU.Transcendental.MassTheory.ThurstonVolumeAdditivity.OfGluing
-import QOU.Transcendental.MassTheory.ThurstonVolumeAdditivity.RegularShape
+import QOU.Transcendental.MassTheory.ThurstonVolumeAdditivity.RegularShapeImPos
 import QOU.Transcendental.MassTheory.KnotComplementPoincare.FigureEightVolume
 
 /-!
@@ -22,11 +22,6 @@ open QOU.Archimedean.KnotComplementPoincare
 open _root_.BlochWignerLobachevsky
 
 attribute [local instance] mobiusAction
-
-/-- The regular shape lies in the upper half plane. -/
-lemma regularShape_im_pos : 0 < regularShape.im := by
-  rw [regularShape, Complex.exp_ofReal_mul_I_im]
-  exact Real.sin_pos_of_pos_of_lt_pi (by positivity) (by linarith [Real.pi_pos])
 
 /-- **The ideal tiling of Riley's figure-eight group by two regular ideal tetrahedra.** -/
 noncomputable def figureEightTiling : IdealTiling rileyGroup₄₁ (Fin 2) :=

@@ -1,5 +1,4 @@
-import QOU.Transcendental.MassTheory.ObtuseTiling.IdealTetVolumeOfVerticesUnconditional
-import QOU.Transcendental.MassTheory.HyperbolicManifoldVolume.QuotientVolumeEqSum
+import QOU.Transcendental.MassTheory.ThurstonVolumeAdditivity.MeasurableSetPlacedTet
 
 /-!
 # Volume of an ideal tetrahedron of any shape
@@ -23,38 +22,6 @@ open QOU.Archimedean.HyperbolicManifoldVolume
 open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 attribute [local instance] mobiusAction
-
-/-- Milnor's normalised ideal tetrahedron of shape `z`: one vertex at `∞`, the other three
-on the unit circle, dihedral angles `arg z`, `arg 1/(1−z)`, `arg (1 − 1/z)`. The base
-angle `t` turns it about the vertical axis. -/
-noncomputable def normalTet (t : ℝ) (z : ℂ) : Set (Fin 3 → ℝ) :=
-  idealTetrahedron (circlePoint 1 t) (circlePoint 1 (t + 2 * tetAngle₃ z))
-    (circlePoint 1 (t + 2 * tetAngle₃ z + 2 * tetAngle₁ z))
-
-/-- The ideal tetrahedron of shape `z` placed in `ℍ³` by `g ∈ SL(2, ℂ)`. -/
-noncomputable def placedTet (g : SL2C) (t : ℝ) (z : ℂ) : Set (Fin 3 → ℝ) :=
-  poincareExt (g : Matrix (Fin 2) (Fin 2) ℂ) '' normalTet t z
-
-/-- The normalised tetrahedron lies above the plane at infinity. -/
-lemma normalTet_subset (t : ℝ) (z : ℂ) : normalTet t z ⊆ upperHalfSpace := fun p hp =>
-  lt_of_le_of_lt (Real.sqrt_nonneg _) (mem_idealTetrahedron.1 hp).1
-
-/-- The normalised tetrahedron is measurable. -/
-lemma measurableSet_normalTet (t : ℝ) (z : ℂ) : MeasurableSet (normalTet t z) := by
-  have hv : ∀ b c i : ℝ × ℝ, MeasurableSet (verticalHalfSpaceThrough b c i) := by
-    intro b c i
-    simp only [QOU.Core.SignedAreaVerticalPlane.verticalHalfSpaceThrough,
-      QOU.Core.SignedAreaVerticalPlane.sarea]
-    exact measurableSet_lt (by fun_prop) (by fun_prop)
-  have hh : MeasurableSet (hemisphereExterior 1) := by
-    unfold hemisphereExterior
-    exact measurableSet_lt (by fun_prop) (by fun_prop)
-  exact ((hh.inter (hv _ _ _)).inter (hv _ _ _)).inter (hv _ _ _)
-
-/-- A placed tetrahedron is measurable. -/
-lemma measurableSet_placedTet (g : SL2C) (t : ℝ) (z : ℂ) : MeasurableSet (placedTet g t z) :=
-  (isVolumeIsometry_poincareExt g.2).measurableSet_image
-    (measurableSet_normalTet t z) (normalTet_subset t z)
 
 /-- **An ideal tetrahedron of shape `z` has hyperbolic volume `D(z)`**, for every `z` in the
 upper half plane. -/

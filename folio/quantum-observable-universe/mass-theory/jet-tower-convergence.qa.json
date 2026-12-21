@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b4b01606f9ba",
+          "ts": "9b184e2a706f",
+          "lean": "77c04e60cdac",
+          "lean_statement": "8b11212ef95a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-21T22:36:22.662Z",
+        "reviewed_sha": "dc1222fe441713e5b24d39166e711cf2072417e6",
+        "evidence": "Statement, narrative proof and QOU.MassEndomorphism.jet_tower_convergence read side by side. The three italic claims (absolute convergence, tail bound Delta_max r^(N+1)/(1-r), E0|error| <= eps under the division-free depth condition, r = hbar_q^2 in [0,1)) are the three conjuncts of the Lean theorem. This change edits only the context sentence that recalls the recursive tower, now A_(n+1) = Sym(Omega^1) as in def:recursive-brane-tower; the statement and the Lean are unchanged. The Lean takes r in [0,1) and does not derive it from q > 1/2, q != 1; the narrative proof does.",
+        "notes": "Reviewed by the session that made the one-line edit; not an independent review."
+      }
+    ]
+  },
+  "updated_at": "2026-12-21T22:36:22.662Z"
+}
