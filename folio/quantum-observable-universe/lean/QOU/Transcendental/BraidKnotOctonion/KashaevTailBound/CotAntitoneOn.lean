@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
+import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax.KashaevProdLeArgmax
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorSaddle
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorSaddle.AbsLobTaylorSaddle
 import QOU.Transcendental.MathlibExt.TrapezoidRule

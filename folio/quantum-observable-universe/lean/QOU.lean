@@ -3226,6 +3226,8 @@ import QOU.Transcendental.BraidKnotOctonion.IdealTetrahedronVolumeConcavity
 import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation
 import QOU.Transcendental.BraidKnotOctonion.Kashaev
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
+import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax.KashaevProdSucc
+import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax.KashaevProdLeArgmax
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptotic
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptoticBounds
 import QOU.Transcendental.BraidKnotOctonion.KashaevBeyondWindow
