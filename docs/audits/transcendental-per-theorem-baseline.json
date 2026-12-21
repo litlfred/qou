@@ -110,7 +110,7 @@
   "QOU/Transcendental/BraidKnotOctonion/PLPush.lean": 4,
   "QOU/Transcendental/BraidKnotOctonion/PLRegularProjection.lean": 18,
   "QOU/Transcendental/BraidKnotOctonion/PLSampleBuild.lean": 2,
-  "QOU/Transcendental/BraidKnotOctonion/PLSampleGeom.lean": 4,
+  "QOU/Transcendental/BraidKnotOctonion/PLSampleGeom.lean": 2,
   "QOU/Transcendental/BraidKnotOctonion/PLScaling.lean": 10,
   "QOU/Transcendental/BraidKnotOctonion/PLStability.lean": 9,
   "QOU/Transcendental/BraidKnotOctonion/PLTies.lean": 4,
