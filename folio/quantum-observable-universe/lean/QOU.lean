@@ -5016,6 +5016,12 @@ import QOU.Transcendental.MassTheory.ThreeDividesKBreaks.CosOfThreeMulAddOne
 import QOU.Transcendental.MassTheory.ThreeDividesKBreaks.CosOfThreeMulAddTwo
 import QOU.Transcendental.MassTheory.ThreeDividesKBreaks.PatternFailsAtResidueTwo
 import QOU.Transcendental.MassTheory.ThreeDividesKBreaks.TwoCosRecursion
+import QOU.Transcendental.MassTheory.ThurstonVolumeAdditivity
+import QOU.Transcendental.MassTheory.ThurstonVolumeAdditivity.FigureEightTiling
+import QOU.Transcendental.MassTheory.ThurstonVolumeAdditivity.OfGluing
+import QOU.Transcendental.MassTheory.ThurstonVolumeAdditivity.PlacedTet
+import QOU.Transcendental.MassTheory.ThurstonVolumeAdditivity.RegularShape
+import QOU.Transcendental.MassTheory.ThurstonVolumeAdditivity.SumOverTiling
 import QOU.Transcendental.MassTheory.TorusInflectionReal
 import QOU.Transcendental.MassTheory.TropicalClassTransportReal
 import QOU.Transcendental.MassTheory.TwoBodyInterfaceBondReal

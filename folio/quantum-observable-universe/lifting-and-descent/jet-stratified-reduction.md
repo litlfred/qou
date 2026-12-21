@@ -1,7 +1,7 @@
 Let $R$ be a commutative ring with unity, $A$ an $R$-algebra
 with [admissible system](#unital-groebner-bases:def:admissible-system) $(B, <)$, and
 $\{A_n\}_{n \geq 0}$ a jet tower with
-$A_{n+1} = A_n \otimes \Omega^1(A_n)$.  At each level, the jet
+$A_{n+1} = \mathrm{Sym}_{A_n}(\Omega^1_{A_n/R})$.  At each level, the jet
 prolongation introduces $k$ new generators (the Kähler
 directions).  Let $\Sigma_n$ be the defining relations of $A_n$
 and suppose $\Sigma_n$ is a
