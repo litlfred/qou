@@ -22,8 +22,8 @@ Let `C` be an `R`-linear braided monoidal category and `(η, ε)` a self-duality
 `R` is any commutative ring and the inverse of `p` is an explicit witness `p * p' = 1`; "not a
 scalar" and "`p⁴ ≠ 1`" are used through `NoZeroSMulDivisors R (V ⊗ V ⟶ V ⊗ V)`.
 
-The classification of braidings on Temperley–Lieb categories is due to Kazhdan and Wenzl
-(`[kazhdanwenzl1993]`); the argument here is self-contained.
+Kazhdan and Wenzl (`[kazhdanwenzl1993]`) classify the monoidal categories with `SL(N)` fusion
+rules; the argument here does not use that classification or the fusion rules.
 -/
 
 set_option autoImplicit false

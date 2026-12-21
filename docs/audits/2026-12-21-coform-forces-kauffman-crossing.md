@@ -4,7 +4,7 @@ Bean `qou-evbr`. Owner card 2026-12-21, option *"Lean and proof wording"* ([ruli
 
 ## Question
 
-The proof of `prop:h3-markov-wenzl-weights` needs the fibre braiding to be the standard one, so that the $q$-antisymmetriser of $\mathrm{H}_3(q)$ is zero on $V^{\otimes 3}$ and the Markov trace factors through $\mathrm{TL}_3$. Rank two (`fibreRank_eq_two_of_chiral`) does not give this: a $\mathrm{GL}(1|1)$-type Hecke braiding also lives on a rank-two space. Does the coform of condition 5 give it?
+The proof of `prop:h3-markov-wenzl-weights` needs the fibre braiding to be the standard one, so that the $q$-antisymmetriser of $\mathrm{H}_3(q)$ is zero on $V^{\otimes 3}$ and the Markov trace factors through $\mathrm{TL}_3$. Rank two (`fibreRank_eq_two_of_chiral`) does not give this: a $\mathrm{GL}(1|1)$-type Hecke braiding also lives on a rank-two space. Does the coform of the fundamental object give it?
 
 ## Result
 
@@ -31,7 +31,7 @@ Exact symbolic checks (sympy, not Lean):
 
 ## Literature
 
-- D. Kazhdan, H. Wenzl, *Reconstructing monoidal categories* (1993), `kazhdanwenzl1993`: classification of the categories with the $\mathrm{SL}_N$ fusion rules and of their braidings. The result here is the elementary part needed for $N = 2$, proved directly from a self-duality and a Hecke relation, without assuming the fusion rules.
+- D. Kazhdan, H. Wenzl, *Reconstructing monoidal categories* (1993), `kazhdanwenzl1993`: classification of the categories with the $\mathrm{SL}_N$ fusion rules (the monoidal structures, not their braidings). The result here is the elementary part needed for $N = 2$, proved directly from a self-duality and a Hecke relation, without assuming the fusion rules.
 - The crossing $p + p^{-1}U$ is the Kauffman bracket; the zero antisymmetriser is the standard description of $\mathrm{TL}_3$ as a quotient of $\mathrm{H}_3(q)$ (`jones1987`).
 
 ## Scope
