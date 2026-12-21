@@ -69,16 +69,18 @@ theorem sextic_smul (c z w : R) : sextic (c*z) (c*w) = c^6 * sextic z w := by
 end Sextic
 
 section Diagonal
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K] [IsDomain K] [CharZero K]
 
 /-- **Diagonal rigidity.** Under `diag(α, β)` the sextic's coefficients of `z⁶` and
 `z⁵w` become `16α⁶` and `24α⁵β`. If these are `c·16` and `c·24` and `α ≠ 0`, then
 `β = α`: the map is a scalar on `ℙ¹`. -/
 theorem diagonal_rigid {α β c : K} (hα : α ≠ 0)
     (h6 : 16 * α^6 = c * 16) (h5 : 24 * α^5 * β = c * 24) : β = α := by
-  have hc : c = α^6 := by linear_combination -h6 / 16
+  have h16 : (16 : K) * (c - α^6) = 0 := by linear_combination -h6
+  have hc : c = α^6 := sub_eq_zero.mp ((mul_eq_zero.mp h16).resolve_left (by norm_num))
   subst hc
-  have : α^5 * (β - α) = 0 := by linear_combination h5 / 24
+  have h24 : (24 : K) * (α^5 * (β - α)) = 0 := by linear_combination h5
+  have := (mul_eq_zero.mp h24).resolve_left (by norm_num)
   rcases mul_eq_zero.mp this with h | h
   · exact absurd (pow_eq_zero_iff (by norm_num) |>.mp h) hα
   · linear_combination h
@@ -120,7 +122,7 @@ theorem inversion_rigid_of_diagonal (l c : K)
 end Diagonal
 
 section Eigenlines
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
 /-- **A binary quadratic with three pairwise independent zeros vanishes.** The lines
 `[zᵢ : wᵢ]` may include `∞ = [1:0]`; no chart is chosen. Cramer's rule on the
