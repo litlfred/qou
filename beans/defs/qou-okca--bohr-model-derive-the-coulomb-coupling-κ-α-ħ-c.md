@@ -16,3 +16,5 @@ Preregistered, exact in q; files in project folder bohr-kappa-2026-12-21/. (1) A
 
 ## 2026-12-21 — more routes and the q factor (https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z)
 All preregistered, exact; project folder bohr-kappa-2026-12-21/. Photon exchange through vertex modes in H₃: no (q⁹−q⁻⁹)(q¹⁰−q⁻¹⁰) denominator. Formal-group reading: 1/α = q([2]+…+[18]) over the channels of V₈⊗V₉ (one-loop group law). Frame-coaction round trip over V₈⊗V₉: Hopf-link [90], not α. Jet: under δ = q+q⁻¹ the singlet round trip is q⁻²; owner card 15:15Z "One forward jet step": α's q⁻¹ is one forward horizontal jet step; charge-symmetric placement = both charges via d_q, field pairing ⟨dφ, d_qφ⟩. Open: why that one-sided pairing, and why V₈⊗V₉.
+
+- 2026-12-21 (thread "Prove the Bohr radius via virial balance"): owner ruling "Record it, keep α". α_EM is a chiral element of the aether ring k_s = k[s]/(s²−δs+1), s = q^{1/2}: one step leaves the vacuum ring, the backscatter step returns; q[9][10] ∈ k, α's q⁻¹ = s⁻² is two same-direction steps. Recorded in em-coupling-projection on PR #16848 (b20a8ee6ab).
