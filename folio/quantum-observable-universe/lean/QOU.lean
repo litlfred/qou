@@ -4956,6 +4956,9 @@ import QOU.Transcendental.MathlibExt.BorelResummation.AbsBorelTransformValueLeOf
 import QOU.Transcendental.MathlibExt.BorelSingularity
 import QOU.Transcendental.MathlibExt.BorelWatson
 import QOU.Transcendental.MathlibExt.BorelWatsonSector
+import QOU.Transcendental.MathlibExt.BorelWatsonSector.ReCpowPosOfAbsArgLt
+import QOU.Transcendental.MathlibExt.BorelWatsonSector.SectorCpowMapsTo
+import QOU.Transcendental.MathlibExt.BorelWatsonSector.AnalyticAtCpowConst
 import QOU.Transcendental.MathlibExt.BorelWatsonShift
 import QOU.Transcendental.MathlibExt.BorelWatsonUniqueness
 import QOU.Transcendental.MathlibExt.C1GevreyLinearCoeff
@@ -5057,6 +5060,9 @@ import QOU.Transcendental.MathlibExt.Dolbeault.DzbarOfReal
 import QOU.Transcendental.MathlibExt.Dolbeault.FderivFderivOfReal
 import QOU.Transcendental.MathlibExt.Dolbeault.DzbarDzOfRealIm
 import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal
+import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal.RatioConstOfDoublyPeriodic
+import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal.RatioConstOfEntireRatio
+import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal.EqConstMulOfEntireRatio
 import QOU.Transcendental.MathlibExt.EDCoherentLocalityReal
 import QOU.Transcendental.MathlibExt.EDCoherentLocalityReal.CosSqLe
 import QOU.Transcendental.MathlibExt.EDCoherentLocalityReal.OverlapLe

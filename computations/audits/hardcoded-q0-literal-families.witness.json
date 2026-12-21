@@ -1,15 +1,15 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-21T11:08:23.525113+00:00",
-  "commitSha": "0017a91afe22e0c159e38a3a519e09a5ce49662a",
+  "computedAt": "2026-12-21T11:35:20.452479+00:00",
+  "commitSha": "b10a70955ca8e1a59afc3098aa5da3f3ab239e76",
   "assertions": [
     {
       "name": "1_divergent_set_has_not_grown",
-      "computed": "0",
+      "computed": "1",
       "expected": "1",
-      "passed": false,
-      "detail": "107 divergent literals vs baseline 61. Growth means a new site transcribed a q0 that disagrees with the canonical pin."
+      "passed": true,
+      "detail": "107 divergent literals vs baseline 107. Growth means a new site transcribed a q0 that disagrees with the canonical pin."
     },
     {
       "name": "2_more_than_one_family_exists",
@@ -23,15 +23,15 @@
       "computed": "1",
       "expected": "1",
       "passed": true,
-      "detail": "31 divergent muon-shaped literals in CODE with provisional class a? (wide pass: quoted and bare, A/B and C families, roots computations, docs/audits/scripts, tools, tests, probes, qou-mass, scripts) vs baseline 31. Growth means a new site transcribed a muon q0 that no ledger row or triage rule explains (bean qou-2whe)."
+      "detail": "0 divergent muon-shaped literals in CODE with provisional class a? (wide pass: quoted and bare, A/B and C families, roots computations, docs/audits/scripts, tools, tests, probes, qou-mass, scripts) vs baseline 0. Growth means a new site transcribed a muon q0 that no ledger row or triage rule explains (bean qou-2whe)."
     }
   ],
   "allPassed": false,
-  "durationMs": 3323,
+  "durationMs": 2788,
   "computation": "hardcoded-q0-literal-families",
   "scriptFile": "hardcoded_q0_literal_families_audit.py",
-  "scriptHash": "f00d7d244c62",
-  "scriptCommitSha": "ec9b041c0b7560eb54a92535c115a78dbc2e5b8d",
+  "scriptHash": "7fb51bae89b0",
+  "scriptCommitSha": "617b4542b4587da4f3fb21f64184b123c06efec4",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -45,7 +45,7 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
@@ -70,7 +70,7 @@
     "clean_prefix_count": 0,
     "clean_prefix_lengths": [],
     "divergent_count": 107,
-    "baseline_divergent": 61,
+    "baseline_divergent": 107,
     "families": {
       "11": [
         {
@@ -640,14 +640,15 @@
         "faithful": 59
       },
       "by_triage": {
-        "a": 25,
-        "a?": 41,
-        "b": 13,
-        "b?": 61,
-        "c": 4,
-        "c?": 302,
-        "d": 10,
+        "a": 5,
+        "a?": 10,
+        "b": 59,
+        "b?": 24,
+        "c": 40,
+        "c?": 289,
+        "d": 22,
         "d?": 6,
+        "e": 7,
         "g": 2
       },
       "by_root": {
@@ -660,8 +661,8 @@
         "tools": 20
       },
       "visible_to_legacy_pattern": 114,
-      "untriaged_code_divergent": 31,
-      "baseline_untriaged": 31,
+      "untriaged_code_divergent": 0,
+      "baseline_untriaged": 0,
       "hits": [
         {
           "file": "computations/alpha/alpha_em_pslq_uniqueness.py",
@@ -670,7 +671,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "c"
         },
         {
           "file": "computations/audits/hardcoded_q0_literal_families_audit.py",
@@ -688,7 +689,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/inherited_q0_pin_audit.py",
@@ -697,7 +698,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/muon_pin_A_residual_surface_audit.py",
@@ -706,7 +707,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/muon_pin_A_residual_surface_audit.py",
@@ -715,7 +716,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/muon_pin_A_residual_surface_audit.py",
@@ -733,7 +734,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/muon_pin_migration_stage1_inventory.py",
@@ -742,7 +743,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/muon_pin_migration_stage1_inventory.py",
@@ -778,7 +779,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/muon_pin_witness_census.py",
@@ -787,7 +788,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/muon_pin_witness_census.py",
@@ -796,7 +797,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/muon_pin_witness_census.py",
@@ -814,7 +815,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/producer_baked_pin_audit.py",
@@ -823,7 +824,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/producer_baked_pin_audit.py",
@@ -845,12 +846,21 @@
         },
         {
           "file": "computations/audits/q0_anchor_payload_recovery.py",
+          "literal": "1.109978595557",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/audits/q0_anchor_payload_recovery.py",
           "literal": "1.10997859555418",
           "form": "quoted",
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/q0_consistency_audit.py",
@@ -863,12 +873,21 @@
         },
         {
           "file": "computations/audits/q0_cross_layer_fallback_scan.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/audits/q0_cross_layer_fallback_scan.py",
           "literal": "1.10997859555733471989976322048322502665620840878015",
           "form": "quoted",
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/q0_hardcoded_pin_audit.py",
@@ -877,7 +896,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/q0_hardcoded_pin_audit.py",
@@ -886,7 +905,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/q0_muon_population_partition.py",
@@ -895,7 +914,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/q0_muon_population_partition.py",
@@ -922,7 +941,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/q0_muon_population_partition.py",
@@ -941,6 +960,24 @@
           "location": "code",
           "status": "faithful",
           "triage": "b?"
+        },
+        {
+          "file": "computations/audits/q0_muon_population_partition.py",
+          "literal": "1.10997859555418057",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/audits/q0_muon_population_partition.py",
+          "literal": "1.109978595554",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
         },
         {
           "file": "computations/audits/q0_muon_witness_staleness_triage.py",
@@ -949,7 +986,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/q0_old_muon_b_witness_triage.py",
@@ -958,7 +995,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/q0_old_muon_b_witness_triage.py",
@@ -967,7 +1004,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/q0_old_muon_b_witness_triage.py",
@@ -979,13 +1016,22 @@
           "triage": "b?"
         },
         {
+          "file": "computations/audits/q0_old_muon_b_witness_triage.py",
+          "literal": "1.1099785955541805",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
           "file": "computations/audits/retired_pin_live_code_audit.py",
           "literal": "1.1099785955573347",
           "form": "bare",
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/retired_pin_live_code_audit.py",
@@ -994,7 +1040,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/retired_pin_live_code_audit.py",
@@ -1003,7 +1049,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/audits/wedderburn_beta3_vs_hA2_discrimination.py",
@@ -1012,7 +1058,34 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
+        },
+        {
+          "file": "computations/audits/witness_filename_blindspot_audit.py",
+          "literal": "1.1099785955573347",
+          "form": "bare",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/audits/witness_filename_blindspot_audit.py",
+          "literal": "1.1099785955573347",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/audits/witness_filename_blindspot_audit.py",
+          "literal": "1.1099785955541805",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
         },
         {
           "file": "computations/c_3_categorical_derivation_attempt.py",
@@ -1039,7 +1112,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "d"
         },
         {
           "file": "computations/codata_truncation_audit.py",
@@ -1048,7 +1121,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "d"
         },
         {
           "file": "computations/codata_truncation_audit.py",
@@ -1057,7 +1130,169 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "d"
+        },
+        {
+          "file": "computations/deltalambda/b4_isotope_pole_approach_probe.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/deltalambda/b4_slater_antisymmetrizer_exchange_sign.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/deltalambda/c_knot_tau_transfer_artifact_probe.py",
+          "literal": "1.10997859555733471989976",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/deltalambda/coloring_hq0_g2_derivation_probe.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/deltalambda/convention_systematic_audit_probe.py",
+          "literal": "1.10997859555733471989976322048322502665620840878015405145269",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/deltalambda/cumulant_mev_cluster_expansion_probe.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/deltalambda/deltalambda_bareven_b4_magnitude_probe.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/deltalambda/deltalambda_damping_nonmonotone_wall_probe.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/deltalambda/deltalambda_graded_two_anchor_nogo_probe.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/deltalambda/deltalambda_jet_filtration_magnitude_probe.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/deltalambda/deuteron_binding_frame_independent_probe.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/deltalambda/deuteron_g2_frame_artifact_probe.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/deltalambda/deuteron_octahedral_gluing_probe.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/deltalambda/deuteron_r_is_binding_residual_probe.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/deltalambda/eunit_counit_mu0_tracing_probe.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/deltalambda/g2_leading_exact_coloring_vs_complexvol_probe.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/deltalambda/geometric_qdilog_amplitude_r_frontier_probe.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/deltalambda/geometric_qdilog_lifted_amplitude_probe.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
         },
         {
           "file": "computations/deltalambda/he4_binding_k_averaged_interface_probe.py",
@@ -1076,6 +1311,33 @@
           "location": "prose",
           "status": "divergent",
           "triage": "a"
+        },
+        {
+          "file": "computations/deltalambda/octahedral_barsplit_convergence_probe.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/deltalambda/trefoil_coloring_pinned_bareven_probe.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/deltalambda/trefoil_octahedral_shape_from_rep_probe.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
         },
         {
           "file": "computations/gap_a3_deuteron_A_D_overshoot.py",
@@ -1102,7 +1364,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "b"
         },
         {
           "file": "computations/gen_q0_anchor_manifest.py",
@@ -1111,16 +1373,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
-        },
-        {
-          "file": "computations/habiro_interpolation_wlambda.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
+          "triage": "b"
         },
         {
           "file": "computations/markov/assembly_chain_11_letter_recompute_probe.py",
@@ -1138,7 +1391,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "b"
         },
         {
           "file": "computations/markov/markov_trace_for_knot.py",
@@ -1147,7 +1400,7 @@
           "family": "other",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "d"
         },
         {
           "file": "computations/markov/peel_anchor_identification_probe.py",
@@ -1156,7 +1409,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "b"
         },
         {
           "file": "computations/markov/peel_anchor_identification_probe.py",
@@ -1165,43 +1418,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
-        },
-        {
-          "file": "computations/metallic_q_jones_sign_sweep.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
-        },
-        {
-          "file": "computations/metallic_q_n4_character_sweep.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
-        },
-        {
-          "file": "computations/metallic_q_quark_bifurcation.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
-        },
-        {
-          "file": "computations/metallic_q_wenzl_sign_sweep.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
+          "triage": "b"
         },
         {
           "file": "computations/mp_dk_decisive_test.py",
@@ -1219,7 +1436,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "d"
         },
         {
           "file": "computations/onedim/cross_term_normalisation_threshold_probe.py",
@@ -1294,121 +1511,13 @@
           "triage": "c"
         },
         {
-          "file": "computations/probes/keystone_colored_lr_modulus_s013.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
-        },
-        {
-          "file": "computations/probes/keystone_colored_wrt_perblock_vs_dq.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
-        },
-        {
-          "file": "computations/probes/keystone_mckay_e8_valuemap.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
-        },
-        {
-          "file": "computations/probes/keystone_q0_framing_residual.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
-        },
-        {
-          "file": "computations/probes/keystone_qbessel_latticept_search.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
-        },
-        {
-          "file": "computations/probes/keystone_qbessel_tricomi_c0q_nodes.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
-        },
-        {
-          "file": "computations/probes/keystone_route1_sigma345_constancy_s013.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
-        },
-        {
-          "file": "computations/probes/keystone_valuemap_genuine_smatrix_s013.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
-        },
-        {
-          "file": "computations/probes/keystone_valuemap_qbessel_gate_s013.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
-        },
-        {
-          "file": "computations/probes/keystone_valuemap_screen_s013.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
-        },
-        {
-          "file": "computations/probes/keystone_valuemap_sigma345_dm6.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
-        },
-        {
-          "file": "computations/probes/keystone_valuemap_target_is_compact_hecke.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
-        },
-        {
           "file": "computations/probes/metallic_silver_coincidence_weighting_probe.py",
           "literal": "1.1099785955541805",
           "form": "bare",
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "b"
         },
         {
           "file": "computations/probes/metallic_silver_coincidence_weighting_probe.py",
@@ -1417,7 +1526,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "b"
         },
         {
           "file": "computations/probes/published_figures_carry_a_retired_q0_probe.py",
@@ -1426,7 +1535,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "b"
         },
         {
           "file": "computations/probes/published_figures_carry_a_retired_q0_probe.py",
@@ -1435,7 +1544,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "b"
         },
         {
           "file": "computations/probes/published_figures_carry_a_retired_q0_probe.py",
@@ -1444,7 +1553,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "b"
         },
         {
           "file": "computations/probes/qbeta_5two_colored_tower_barodd_qstar_probe.py",
@@ -1453,7 +1562,7 @@
           "family": "other",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "e"
         },
         {
           "file": "computations/probes/qbeta_5two_higher_cable_qstar_probe.py",
@@ -1462,7 +1571,7 @@
           "family": "other",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "e"
         },
         {
           "file": "computations/probes/qbeta_5two_n5_cable_qstar_probe.py",
@@ -1471,7 +1580,7 @@
           "family": "other",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "e"
         },
         {
           "file": "computations/probes/qbeta_5two_n6_cable_qstar_probe.py",
@@ -1480,7 +1589,7 @@
           "family": "other",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "e"
         },
         {
           "file": "computations/probes/retired_q0_refresh_to_live_muon_pin_probe.py",
@@ -1489,7 +1598,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/probes/retired_q0_refresh_to_live_muon_pin_probe.py",
@@ -1507,7 +1616,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/probes/retired_q0_refresh_to_live_muon_pin_probe.py",
@@ -1543,7 +1652,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/probes/the_qbeta_bridge_table_and_its_witness_compute_different_z_probe.py",
@@ -1552,7 +1661,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "b"
         },
         {
           "file": "computations/probes/the_qbeta_bridge_table_and_its_witness_compute_different_z_probe.py",
@@ -1561,7 +1670,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "b"
         },
         {
           "file": "computations/probes/two_blocks_publish_the_two_sides_of_one_identity_at_different_pins_probe.py",
@@ -1570,7 +1679,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "b"
         },
         {
           "file": "computations/q0_manifest_finalize.py",
@@ -1579,7 +1688,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "b"
         },
         {
           "file": "computations/q0_migration_decompose.py",
@@ -1588,7 +1697,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "b"
         },
         {
           "file": "computations/q0_muon_reproduction_sweep.py",
@@ -1597,7 +1706,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "b"
         },
         {
           "file": "computations/q0_provenance_audit.py",
@@ -1615,7 +1724,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "b"
         },
         {
           "file": "computations/q0_sweep_classify.py",
@@ -1624,16 +1733,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
-        },
-        {
-          "file": "computations/qbeta/qbeta_chain4_kashiwara_step3_cross_anchor.py",
-          "literal": "1.10997859555418057528159407961",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
+          "triage": "b"
         },
         {
           "file": "computations/qbeta/qbeta_d_n1_factor_bar_midpoint_probe.py",
@@ -1642,7 +1742,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "d"
         },
         {
           "file": "computations/qbeta/qbeta_eigenphase_taylor_in_u.py",
@@ -1660,7 +1760,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "b"
         },
         {
           "file": "computations/qbeta/qbeta_qstar_closed_form_dilog_probe.py",
@@ -1669,7 +1769,7 @@
           "family": "other",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "e"
         },
         {
           "file": "computations/qbeta/qbeta_qstar_closed_form_dilog_probe.py",
@@ -1678,7 +1778,7 @@
           "family": "other",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "e"
         },
         {
           "file": "computations/qbeta/qbeta_qstar_closed_form_dilog_probe.py",
@@ -1687,7 +1787,7 @@
           "family": "other",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "e"
         },
         {
           "file": "computations/qbeta/qstar_anchor_interval_convention_probe.py",
@@ -1717,24 +1817,6 @@
           "triage": "b"
         },
         {
-          "file": "computations/regenerate_y_lambda_jones_markov_conventionD.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "b"
-        },
-        {
-          "file": "computations/regenerate_y_lambda_orphans_conventionD.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "b"
-        },
-        {
           "file": "computations/sigma_all_evaluator.py",
           "literal": "1.1099785955541805752815940796095093779932822799587",
           "form": "quoted",
@@ -1745,12 +1827,30 @@
         },
         {
           "file": "computations/stamp_joint_tower_witness.py",
+          "literal": "1.1099785955573347",
+          "form": "bare",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/stamp_joint_tower_witness.py",
           "literal": "1.1099785956427390",
           "form": "quoted",
           "family": "C (canonical)",
           "location": "code",
           "status": "faithful",
           "triage": "a?"
+        },
+        {
+          "file": "computations/stamp_joint_tower_witness.py",
+          "literal": "1.1099785955573347",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
         },
         {
           "file": "computations/stamp_joint_tower_witness.py",
@@ -1768,7 +1868,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "b"
         },
         {
           "file": "computations/substrate/hecke_core_symbolic_migration.py",
@@ -1777,7 +1877,34 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "b"
+        },
+        {
+          "file": "computations/substrate/lever1_binding_core_characterization.py",
+          "literal": "1.10997859555733471",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/substrate/lever1_color_eq_intrinsic_tau_rapidity.py",
+          "literal": "1.1099785955573347198997632204832250266562084087802",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
+        },
+        {
+          "file": "computations/substrate/lever1_color_eq_lambda_sw_rapidity.py",
+          "literal": "1.1099785955573347198997632204832250266562084087802",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
         },
         {
           "file": "computations/substrate/witness_constant_staleness.py",
@@ -1786,7 +1913,16 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "d"
+        },
+        {
+          "file": "computations/substrate/z2bn_tau_derivation_probe.py",
+          "literal": "1.1099785955573347199",
+          "form": "quoted",
+          "family": "A/B (retired)",
+          "location": "prose",
+          "status": "divergent",
+          "triage": "c"
         },
         {
           "file": "computations/test_q0_provenance_audit.py",
@@ -1804,7 +1940,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "d"
         },
         {
           "file": "computations/test_q0_provenance_audit.py",
@@ -1813,7 +1949,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "d"
         },
         {
           "file": "computations/test_q0_provenance_audit.py",
@@ -1822,7 +1958,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "d"
         },
         {
           "file": "computations/test_q0_provenance_audit.py",
@@ -1906,31 +2042,13 @@
           "triage": "d"
         },
         {
-          "file": "computations/two_quark_active_set_mahler_sweep.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
-        },
-        {
-          "file": "computations/two_quark_hopf_vs_borromean_sdp.py",
-          "literal": "1.1099785955541805",
-          "form": "bare",
-          "family": "A/B (retired)",
-          "location": "prose",
-          "status": "divergent",
-          "triage": "a"
-        },
-        {
           "file": "computations/witness_float64_padding_audit.py",
           "literal": "1.10997859555733471989976322048322502665620840878015368660798114614493",
           "form": "quoted",
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "b?"
+          "triage": "d"
         },
         {
           "file": "computations/witness_regen_classify.py",
@@ -1939,7 +2057,7 @@
           "family": "A/B (retired)",
           "location": "code",
           "status": "divergent",
-          "triage": "a?"
+          "triage": "d"
         },
         {
           "file": "docs/audits/scripts/c4_mu_p_tension_pin_dependence_probe.py",

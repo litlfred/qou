@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal
+import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal.EqConstMulOfEntireRatio
 import QOU.Transcendental.MathlibExt.PeriodicDenseReal
 
 /-!
