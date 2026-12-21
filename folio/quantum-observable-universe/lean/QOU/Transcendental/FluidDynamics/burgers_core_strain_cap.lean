@@ -42,6 +42,9 @@ steady Burgers balance `γ = 4ν/a²` (strain that holds the core steady)
 is noted in the audit; not needed for the cap.  This file is
 archimedean (`ℝ`) by §7c necessity: `Real.exp` and `Real.pi` are the
 statement.
+
+Archimedean step: T3 `pointStrain_unbounded`. The remaining 2 statement(s) of this file are one per module in the `burgers_core_strain_cap/` chain; import `QOU.Transcendental.FluidDynamics.burgers_core_strain_cap.CapEqModelSaturation` for all of them.
+
 -/
 
 namespace QOU.FluidDynamics.BurgersStrainCap
@@ -76,37 +79,5 @@ theorem pointStrain_unbounded (Γ M : ℝ) (hΓ : 0 < Γ) (hM : 0 < M) :
   rw [div_div_eq_mul_div, lt_div_iff₀ (by positivity : (0 : ℝ) < Γ)]
   nlinarith
 
-/-- **The finite-core strain cap**: for every distance `r > 0` the
-    Gaussian-core strain is at most `Γ/(4πa²)`.  From
-    `1 − e^{−x} ≤ x` (Mathlib `Real.add_one_le_exp`) applied at
-    `x = r²/(2a²)` — the `r`-dependence cancels exactly.  This is the
-    saturation: the approach can no longer amplify the strain once the
-    separation is inside the core. -/
-theorem coreStrain_le_cap (Γ a2 r : ℝ) (hΓ : 0 ≤ Γ) (ha : 0 < a2)
-    (hr : 0 < r) :
-    coreStrain Γ a2 r ≤ Γ / (4 * π * a2) := by
-  have hπ := Real.pi_pos
-  unfold coreStrain
-  have hexp : 1 - Real.exp (-(r ^ 2 / (2 * a2))) ≤ r ^ 2 / (2 * a2) := by
-    have h := Real.add_one_le_exp (-(r ^ 2 / (2 * a2)))
-    linarith
-  have hpos : 0 ≤ Γ / (2 * π * r ^ 2) := by positivity
-  calc Γ / (2 * π * r ^ 2) * (1 - Real.exp (-(r ^ 2 / (2 * a2))))
-      ≤ Γ / (2 * π * r ^ 2) * (r ^ 2 / (2 * a2)) :=
-        mul_le_mul_of_nonneg_left hexp hpos
-    _ = Γ / (4 * π * a2) := by
-        field_simp
-        ring
-
-/-- **The cap is the model's saturation value**: under the two-regime
-    model's stretching normalization `V₁ = 4a²`, the derived cap
-    `Γ/(4πa²)` reads exactly `Γ/(π·V₁)` — the phase-2 strain of
-    `rem:hyperbolic-overlap-saturation`.  The saturation *value* is
-    thereby derived from the Gaussian (exact-NS) profile up to this
-    normalization convention. -/
-theorem cap_eq_model_saturation (Γ a2 V1 : ℝ) (hV : V1 = 4 * a2) :
-    Γ / (4 * π * a2) = Γ / (π * V1) := by
-  subst hV
-  ring_nf
 
 end QOU.FluidDynamics.BurgersStrainCap
