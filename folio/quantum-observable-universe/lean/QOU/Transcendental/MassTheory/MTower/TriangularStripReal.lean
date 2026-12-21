@@ -19,6 +19,9 @@ Archimedean half (§7c) of `TriangularStrip.lean`, bean `qou-mx0b`.
   (`tri_curve_mirror`).
 
 No `sorry`, no axiom.
+
+Archimedean step: T3 `tri_angles_close`. The remaining 1 statement(s) of this file are one per module in the `TriangularStripReal/` chain; import `QOU.Transcendental.MassTheory.MTower.TriangularStripReal.TriFamily` for all of them.
+
 -/
 
 namespace QOU.MassTheory.MTower.KenyonChainKron
@@ -62,17 +65,5 @@ theorem tri_curve_exists_unique {m2 y : ℝ} (hm : 0 < m2) (hy : 0 ≤ y) (hym :
     · nlinarith
     · nlinarith
 
-/-- **P1 + P2.** For every `y` with `0 < y` and `2y² < m²` there is an `x > 0` such that the
-critical triangular weights `(a, b, d) = ((1 − xy)/(x + y), x, y)` close the faces and satisfy the
-matching condition `2(b + d) = m² a` of `tri_dirichlet_eq_ladder`. Distinct `y` give distinct
-diagonal conductances `d = y`: a one-parameter family. -/
-theorem tri_family {m2 y : ℝ} (hm : 0 < m2) (hy : 0 < y) (hym : 2 * y ^ 2 < m2) :
-    ∃ x : ℝ, 0 < x ∧ x * y < 1 ∧
-      Real.arctan ((1 - x * y) / (x + y)) + Real.arctan x + Real.arctan y = π / 2 ∧
-      2 * (x + y) = m2 * ((1 - x * y) / (x + y)) := by
-  obtain ⟨x, ⟨hx, hcurve⟩, -⟩ := tri_curve_exists_unique hm hy.le hym
-  have hxy := tri_curve_xy_lt_one hm hx hcurve
-  refine ⟨x, hx, hxy, tri_angles_close hx hy hxy, ?_⟩
-  exact (tri_matches_iff m2 x y (by linarith)).mpr hcurve
 
 end QOU.MassTheory.MTower.KenyonChainKron
