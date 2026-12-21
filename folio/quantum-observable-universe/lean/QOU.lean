@@ -3513,6 +3513,7 @@ import QOU.Transcendental.BraidKnotOctonion.PLMapsTopology.IsPolyhedronIsClosed
 import QOU.Transcendental.BraidKnotOctonion.PLMapsTopology.TriangulatesIsCompact
 import QOU.Transcendental.BraidKnotOctonion.PLMoiseAssembly
 import QOU.Transcendental.BraidKnotOctonion.PLMoiseGap
+import QOU.Transcendental.BraidKnotOctonion.PLMoiseGap.AmbientIsotopicLinkTypeEqOfMoiseBing
 import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexGlue
 import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexGlue.PathCarrierPath
 import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexGlue.PolyOfEqOfList
