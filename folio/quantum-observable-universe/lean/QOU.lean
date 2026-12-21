@@ -3515,6 +3515,8 @@ import QOU.Transcendental.BraidKnotOctonion.PLReachAll
 import QOU.Transcendental.BraidKnotOctonion.PLRegularProjection
 import QOU.Transcendental.BraidKnotOctonion.PLSampleBuild
 import QOU.Transcendental.BraidKnotOctonion.PLSampleGeom
+import QOU.Transcendental.BraidKnotOctonion.PLSampleGeom.Sep
+import QOU.Transcendental.BraidKnotOctonion.PLSampleGeom.Angle
 import QOU.Transcendental.BraidKnotOctonion.PLScaling
 import QOU.Transcendental.BraidKnotOctonion.PLScaling.ConeMapEqSelfOfBounded
 import QOU.Transcendental.BraidKnotOctonion.PLScaling.Definitions
