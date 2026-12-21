@@ -5098,6 +5098,10 @@ import QOU.Transcendental.MathlibExt.GaussianThetaSum.HasSumGaussianThetaTilt
 import QOU.Transcendental.MathlibExt.GaussianThetaSum.TsumGaussianTheta
 import QOU.Transcendental.MathlibExt.GaussianThetaSum.HasSumGaussianThetaReal
 import QOU.Transcendental.MathlibExt.GaussianTiltedSum
+import QOU.Transcendental.MathlibExt.GaussianTiltedSum.SummableTiltedGaussian
+import QOU.Transcendental.MathlibExt.GaussianTiltedSum.AbsTsumTiltedGaussianSubLe
+import QOU.Transcendental.MathlibExt.GaussianTiltedSum.SumLeTsumTiltedGaussian
+import QOU.Transcendental.MathlibExt.GaussianTiltedSum.TsumTiltedGaussianPos
 import QOU.Transcendental.MathlibExt.GaussianWindowSumReal
 import QOU.Transcendental.MathlibExt.GermStabiliserCyclicReal
 import QOU.Transcendental.MathlibExt.GibbsRatioMonotonicity

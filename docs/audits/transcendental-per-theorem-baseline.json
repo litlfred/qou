@@ -395,7 +395,7 @@
   "QOU/Transcendental/MathlibExt/GaussianTailBound.lean": 1,
   "QOU/Transcendental/MathlibExt/GaussianThetaBound.lean": 4,
   "QOU/Transcendental/MathlibExt/GaussianThetaSum.lean": 0,
-  "QOU/Transcendental/MathlibExt/GaussianTiltedSum.lean": 4,
+  "QOU/Transcendental/MathlibExt/GaussianTiltedSum.lean": 0,
   "QOU/Transcendental/MathlibExt/GaussianWindowSumReal.lean": 1,
   "QOU/Transcendental/MathlibExt/GermStabiliserCyclicReal.lean": 10,
   "QOU/Transcendental/MathlibExt/GibbsRatioMonotonicity.lean": 8,
