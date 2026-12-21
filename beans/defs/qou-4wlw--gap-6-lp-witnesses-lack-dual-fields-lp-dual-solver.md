@@ -2,11 +2,11 @@
 # qou-4wlw
 $schema: bean/1.0.0
 title: 'GAP: 6 LP witnesses lack dual fields; lp_dual_solver lacks Gx>=b form'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-12-04T07:53:56Z
-updated_at: 2026-12-21T12:10:00Z
+updated_at: 2026-12-21T13:11:00Z
 parent: qou-9nnz
 ---
 
@@ -33,3 +33,6 @@ Why this is not a drive-by: emitting duals straight from the scipy solves means 
 
 ## 2026-12-21 PR #16860 (head ef18632a5e01472b5481fe8d086027f59c04c6f9)
 solve_gram_cover_lp (mpmath two-phase simplex, 50 dps, backend mpmath-simplex) + verify_dual_present accepts lp_form gram-cover without y0_star. Four gram-cover probes record lp_duals; validator 5 -> 1 missing, no new f64-backend failure. Left: collision_lagrangian_height_probe (mixture LP, float-seeded certificate; needs the mixture form re-solved exactly, ~4 min probe). Keep this bean open for that one after #16860 merges.
+
+## 2026-12-21 PR #16860 merged; claim released
+4 of 5 done. Remaining: collision_lagrangian_height_probe (mixture LP; re-solve exactly as gram-cover with the sum-x=1 row split into two inequalities, y0_star = y[>=1] - y[<=1]). Free to take.
