@@ -9,4 +9,6 @@
 
 What is already proved bears on (1) and (2). The degrees $-2$ and $-1$ matter only through their ratio, and ratio $2$ is equivalent to Pauli's reciprocal law; under the named pressure–Green hypothesis, ratio $2$ holds exactly in dimension three ([scale balance](#prop:rydberg-scale-balance)). Replacing $n$ by the quantum dimension $[n]_q$ does not give the Rydberg ladder ([quantum-dimension no-go](#prop:rydberg-qdim-ladder-not-rydberg)), so the $n^2$ in (2) must be the undeformed full-twist exponent.
 
+Item (3) follows from the Dirac operator once its mass is the electron unit. The leading term of the Pauli elimination is the kinetic term with $2m\tau = \hbar^2$, where $m$ is the mass of the Dirac operator ([kinetic scale from the Dirac operator](#cor:bohr-kinetic-scale-from-dirac)). What (3) still asks is $m = m_e$.
+
 The levels need only (1)–(4). Reading the Rydberg formula as the hydrogen spectrum needs one more step, Bohr's frequency rule: the [photon](#def:photon) emitted in a transition from level $m$ to level $n$ carries the energy $E_m - E_n$. That step is a separate open question (bean qou-gle4) and is not part of this conjecture.

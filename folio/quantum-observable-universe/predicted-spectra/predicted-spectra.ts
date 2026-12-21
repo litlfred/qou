@@ -302,6 +302,7 @@ export default chapter({
             "fine-structure-intro",
             "dirac-coulomb-large-component",
             "dirac-coulomb-first-order",
+            "bohr-kinetic-scale-from-dirac",
           ],
         }),
       ],
