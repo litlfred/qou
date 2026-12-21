@@ -1,6 +1,8 @@
 import QOU.Transcendental.MathlibExt.ExponentOfConvergence
-import QOU.Transcendental.QCalculus.CanonicalProductGrowth
+import QOU.Transcendental.MathlibExt.ExponentOfConvergence.SummableDivisorFloorGenus
+import QOU.Transcendental.QCalculus.CanonicalProductGrowth.IsEntireOfOrderLECanonicalProduct
 import QOU.Transcendental.MathlibExt.HadamardZeroFree
+import QOU.Transcendental.MathlibExt.HadamardZeroFree.ExistsPolynomialOfZeroFree
 import Mathlib.Analysis.NormedSpace.MultipliableUniformlyOn
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Meromorphic.NormalForm
@@ -52,6 +54,9 @@ Beans `qou-n4pv` / `qou-kp89`. The bookkeeping half of Hadamard's factorization 
 §7c: archimedean (norms, `Real.rpow`, complex analysis on `ℂ`).
 
 -- Ref: [leitner2026] standard: Conway, Functions of One Complex Variable I, VII §5–6 (Weierstrass factorization), XI §3
+
+Archimedean step: T3 `differentiable_tprod_one_add`. The remaining 13 statement(s) of this file are one per module in the `HadamardQuotient/` chain; import `QOU.Transcendental.QCalculus.HadamardQuotient.HadamardOfQuotientOrder` for all of them.
+
 -/
 
 open Filter Topology Set Function
@@ -60,11 +65,15 @@ namespace QOU.Mathlib.HadamardQuotient
 
 open HadamardFactorization
 
+
 /-! ## Canonical products over an arbitrary index type -/
+
 
 section Product
 
+
 variable {ι : Type*}
+
 
 /-- Entirety of `∏' i, (1 + F i z)` over an arbitrary index type, from a summable
 dominant on every ball (cofinitely). -/
@@ -96,6 +105,7 @@ theorem differentiable_tprod_one_add {F : ι → ℂ → ℂ} (hF : ∀ i, Diffe
 
 variable {a : ι → ℂ} {σ : ℝ}
 
+
 /-- Summability of `‖aᵢ‖^{-σ}` (`σ > 0`, all `aᵢ ≠ 0`) forces `‖aᵢ‖ ≥ M` cofinitely. -/
 theorem eventually_le_norm (ha : ∀ i, a i ≠ 0) (hσ0 : 0 < σ)
     (hs : Summable (fun i => ‖a i‖ ^ (-σ))) (M : ℝ) :
@@ -112,6 +122,7 @@ theorem eventually_le_norm (ha : ∀ i, a i ≠ 0) (hσ0 : 0 < σ)
     linarith
   exact le_trans (le_max_left _ _) this
 
+
 /-- The basic estimate: if `‖z‖ ≤ ‖aᵢ‖`, then `‖Eₚ(z/aᵢ) - 1‖ ≤ ‖z‖^σ ‖aᵢ‖^{-σ}`. -/
 theorem norm_factor_sub_one_le (p : ℕ) (ha : ∀ i, a i ≠ 0) (hσ0 : 0 ≤ σ)
     (hσp : σ ≤ (p : ℝ) + 1) {z : ℂ} {i : ι} (hz : ‖z‖ ≤ ‖a i‖) :
@@ -121,11 +132,13 @@ theorem norm_factor_sub_one_le (p : ℕ) (ha : ∀ i, a i ≠ 0) (hσ0 : 0 ≤ �
   rw [← QOU.Mathlib.CanonicalProductGrowth.norm_div_rpow]
   exact QOU.Mathlib.CanonicalProductGrowth.norm_weierstrassFactor_sub_one_le_rpow p hσ0 hσp h1
 
+
 /-- The deviation from `1` of the factor indexed by `i`, with the factors in a finite set
 `T` replaced by `1`. -/
 noncomputable def dev (p : ℕ) (a : ι → ℂ) (T : Set ι) [DecidablePred (· ∈ T)]
     (i : ι) (z : ℂ) : ℂ :=
   if i ∈ T then 0 else weierstrassFactor p (z / a i) - 1
+
 
 theorem norm_dev_le (p : ℕ) (T : Set ι) [DecidablePred (· ∈ T)] (ha : ∀ i, a i ≠ 0)
     (hσ0 : 0 ≤ σ) (hσp : σ ≤ (p : ℝ) + 1) {z : ℂ} {i : ι} (hz : ‖z‖ ≤ ‖a i‖) :
@@ -135,6 +148,7 @@ theorem norm_dev_le (p : ℕ) (T : Set ι) [DecidablePred (· ∈ T)] (ha : ∀ 
   · simp only [norm_zero]; positivity
   · exact norm_factor_sub_one_le p ha hσ0 hσp hz
 
+
 theorem summable_norm_dev (p : ℕ) (T : Set ι) [DecidablePred (· ∈ T)] (ha : ∀ i, a i ≠ 0)
     (hσ0 : 0 < σ) (hσp : σ ≤ (p : ℝ) + 1) (hs : Summable (fun i => ‖a i‖ ^ (-σ))) (z : ℂ) :
     Summable (fun i => ‖dev p a T i z‖) := by
@@ -143,6 +157,7 @@ theorem summable_norm_dev (p : ℕ) (T : Set ι) [DecidablePred (· ∈ T)] (ha 
   rw [norm_norm]
   exact norm_dev_le p T ha hσ0.le hσp hi
 
+
 theorem differentiable_dev (p : ℕ) (T : Set ι) [DecidablePred (· ∈ T)] (i : ι) :
     Differentiable ℂ (dev p a T i) := by
   unfold dev
@@ -150,6 +165,7 @@ theorem differentiable_dev (p : ℕ) (T : Set ι) [DecidablePred (· ∈ T)] (i 
   · exact differentiable_const 0
   · exact ((differentiable_weierstrassFactor p).comp
       (differentiable_id.div_const (a i))).sub_const 1
+
 
 theorem differentiable_tprod_dev (p : ℕ) (T : Set ι) [DecidablePred (· ∈ T)]
     (ha : ∀ i, a i ≠ 0) (hσ0 : 0 < σ) (hσp : σ ≤ (p : ℝ) + 1)
@@ -163,33 +179,17 @@ theorem differentiable_tprod_dev (p : ℕ) (T : Set ι) [DecidablePred (· ∈ T
     _ ≤ R ^ σ * ‖a i‖ ^ (-σ) := by
         gcongr
 
+
 theorem one_add_dev (p : ℕ) (T : Set ι) [DecidablePred (· ∈ T)] (i : ι) (z : ℂ) :
     1 + dev p a T i z = if i ∈ T then 1 else weierstrassFactor p (z / a i) := by
   unfold dev; split_ifs <;> simp
+
 
 /-- The **canonical product** over an arbitrary index type. -/
 noncomputable def canonicalProduct (p : ℕ) (a : ι → ℂ) (z : ℂ) : ℂ :=
   ∏' i, weierstrassFactor p (z / a i)
 
-theorem canonicalProduct_eq_tprod_dev (p : ℕ) (a : ι → ℂ) (z : ℂ) :
-    canonicalProduct p a z = ∏' i, (1 + dev p a (∅ : Set ι) i z) := by
-  unfold canonicalProduct
-  congr 1; funext i; rw [one_add_dev]; simp
 
-theorem multipliable_canonicalProduct (p : ℕ) (ha : ∀ i, a i ≠ 0) (hσ0 : 0 < σ)
-    (hσp : σ ≤ (p : ℝ) + 1) (hs : Summable (fun i => ‖a i‖ ^ (-σ))) (z : ℂ) :
-    Multipliable (fun i => weierstrassFactor p (z / a i)) := by
-  have := Complex.multipliable_one_add_of_summable
-    (summable_norm_dev p (∅ : Set ι) ha hσ0 hσp hs z).of_norm
-  simpa [one_add_dev] using this
-
-theorem differentiable_canonicalProduct (p : ℕ) (ha : ∀ i, a i ≠ 0) (hσ0 : 0 < σ)
-    (hσp : σ ≤ (p : ℝ) + 1) (hs : Summable (fun i => ‖a i‖ ^ (-σ))) :
-    Differentiable ℂ (canonicalProduct p a) := by
-  have h := differentiable_tprod_dev p (∅ : Set ι) ha hσ0 hσp hs
-  have he : canonicalProduct p a = fun z => ∏' i, (1 + dev p a (∅ : Set ι) i z) :=
-    funext (canonicalProduct_eq_tprod_dev p a)
-  rwa [he]
 
 /-- **Local factorization of the canonical product.** If `T` is exactly the (finite) set of
 indices with `aᵢ = u`, then `∏' i, Eₚ(z/aᵢ) = (z - u)^{#T} · h z` for an `h` analytic at `u`
@@ -248,25 +248,53 @@ theorem exists_local_factor (p : ℕ) (ha : ∀ i, a i ≠ 0) (hσ0 : 0 < σ)
         rw [this]; ring
       rw [key, mul_pow]; ring
 
+
+
 end Product
-
-/-! ## Enumerating the zeros of an entire function with multiplicity -/
-
 section Enumeration
-
 open ExponentOfConvergence (zeroDivisor zeroDivisor_nonneg divisor_ball_eq)
 
 /-- The index type of the zeros of `f`, with multiplicity: a pair `(u, k)` with
 `k < ord_u(f)`. -/
 def zeroIndex (f : ℂ → ℂ) : Type := {x : ℂ × ℕ // x.2 < (zeroDivisor f x.1).toNat}
 
+
+end Enumeration
+section Product
+variable {ι : Type*}
+variable {a : ι → ℂ} {σ : ℝ}
+
+end Product
+section Enumeration
+open ExponentOfConvergence (zeroDivisor zeroDivisor_nonneg divisor_ball_eq)
+
 /-- The zero sequence: `(u, k) ↦ u`. Each zero `u` is listed `ord_u(f)` times. -/
 def zeroSeq (f : ℂ → ℂ) : zeroIndex f → ℂ := fun i => i.1.1
+
+
+end Enumeration
+section Product
+variable {ι : Type*}
+variable {a : ι → ℂ} {σ : ℝ}
+
+end Product
+section Enumeration
+open ExponentOfConvergence (zeroDivisor zeroDivisor_nonneg divisor_ball_eq)
 
 /-- The (finite) set of indices listing the zero `u`. -/
 noncomputable def fiber (f : ℂ → ℂ) (u : ℂ) : Finset (zeroIndex f) :=
   ((Finset.range (zeroDivisor f u).toNat).map
     ⟨fun k => (u, k), fun k l h => by simpa using h⟩).subtype _
+
+
+end Enumeration
+section Product
+variable {ι : Type*}
+variable {a : ι → ℂ} {σ : ℝ}
+
+end Product
+section Enumeration
+open ExponentOfConvergence (zeroDivisor zeroDivisor_nonneg divisor_ball_eq)
 
 theorem mem_fiber {f : ℂ → ℂ} {u : ℂ} {i : zeroIndex f} :
     i ∈ fiber f u ↔ zeroSeq f i = u := by
@@ -277,6 +305,16 @@ theorem mem_fiber {f : ℂ → ℂ} {u : ℂ} {i : zeroIndex f} :
   · rintro ⟨l, -, rfl, -⟩; rfl
   · rintro rfl; exact ⟨k, hk, rfl, rfl⟩
 
+
+end Enumeration
+section Product
+variable {ι : Type*}
+variable {a : ι → ℂ} {σ : ℝ}
+
+end Product
+section Enumeration
+open ExponentOfConvergence (zeroDivisor zeroDivisor_nonneg divisor_ball_eq)
+
 theorem card_fiber (f : ℂ → ℂ) (u : ℂ) : (fiber f u).card = (zeroDivisor f u).toNat := by
   classical
   rw [fiber, Finset.card_subtype, Finset.filter_true_of_mem, Finset.card_map,
@@ -286,68 +324,16 @@ theorem card_fiber (f : ℂ → ℂ) (u : ℂ) : (fiber f u).card = (zeroDivisor
   obtain ⟨k, hk, rfl⟩ := hx
   exact hk
 
+
+end Enumeration
+section Product
+variable {ι : Type*}
+variable {a : ι → ℂ} {σ : ℝ}
+
+end Product
+section Enumeration
+open ExponentOfConvergence (zeroDivisor zeroDivisor_nonneg divisor_ball_eq)
 variable {f : ℂ → ℂ}
-
-/-- The support of the zero divisor of an entire function is countable. -/
-theorem countable_support_zeroDivisor (hf : Differentiable ℂ f) :
-    (Function.support (zeroDivisor f)).Countable := by
-  have hsub : Function.support (zeroDivisor f) ⊆
-      ⋃ n : ℕ, Function.support (MeromorphicOn.divisor f (Metric.closedBall (0 : ℂ) n)) := by
-    intro u hu
-    refine mem_iUnion.mpr ⟨⌈‖u‖⌉₊, ?_⟩
-    have hmem : u ∈ Metric.closedBall (0 : ℂ) (⌈‖u‖⌉₊ : ℕ) := by
-      simpa using Nat.le_ceil ‖u‖
-    rw [Function.mem_support, divisor_ball_eq hf hmem]
-    exact hu
-  refine Countable.mono hsub (countable_iUnion fun n => ?_)
-  exact ((MeromorphicOn.divisor f (Metric.closedBall (0 : ℂ) n)).finiteSupport
-    (isCompact_closedBall 0 _)).countable
-
-/-- The zero index type of an entire function is countable. -/
-theorem countable_zeroIndex (hf : Differentiable ℂ f) : Countable (zeroIndex f) := by
-  have hS : {x : ℂ × ℕ | x.2 < (zeroDivisor f x.1).toNat}.Countable := by
-    refine ((countable_support_zeroDivisor hf).prod (countable_univ (α := ℕ))).mono ?_
-    intro x hx
-    simp only [mem_setOf_eq] at hx
-    refine ⟨?_, mem_univ _⟩
-    intro h
-    simp [h] at hx
-  exact hS.to_subtype
-
-/-- For entire `f` with `f 0 ≠ 0`, the analytic order at `u` is `ord_u(f)` (finite). -/
-theorem analyticOrderAt_eq_toNat (hf : Differentiable ℂ f) (hf0 : f 0 ≠ 0) (u : ℂ) :
-    analyticOrderAt f u = ((zeroDivisor f u).toNat : ℕ∞) := by
-  have hanf : AnalyticOnNhd ℂ f univ := fun z _ => hf.analyticAt z
-  have h0 : analyticOrderAt f 0 ≠ ⊤ := by
-    rw [analyticOrderAt_eq_zero.mpr (Or.inr hf0)]; exact ENat.zero_ne_top
-  have hne : analyticOrderAt f u ≠ ⊤ :=
-    hanf.analyticOrderAt_ne_top_of_isPreconnected isPreconnected_univ (mem_univ 0)
-      (mem_univ u) h0
-  obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp hne
-  have hdiv : zeroDivisor f u = (meromorphicOrderAt f u).untop₀ :=
-    MeromorphicOn.divisor_apply hanf.meromorphicOn (mem_univ u)
-  rw [hdiv, (hf.analyticAt u).meromorphicOrderAt_eq, ← hn, ENat.map_coe]
-  rfl
-
-theorem zeroSeq_ne_zero (hf : Differentiable ℂ f) (hf0 : f 0 ≠ 0) (i : zeroIndex f) :
-    zeroSeq f i ≠ 0 := by
-  obtain ⟨⟨v, k⟩, hk⟩ := i
-  simp only [zeroSeq]
-  rintro rfl
-  have h := analyticOrderAt_eq_toNat hf hf0 0
-  rw [analyticOrderAt_eq_zero.mpr (Or.inr hf0)] at h
-  have : (zeroDivisor f 0).toNat = 0 := by exact_mod_cast h.symm
-  simp only at hk
-  omega
-
-theorem apply_zeroSeq (hf : Differentiable ℂ f) (hf0 : f 0 ≠ 0) (i : zeroIndex f) :
-    f (zeroSeq f i) = 0 := by
-  obtain ⟨⟨v, k⟩, hk⟩ := i
-  simp only [zeroSeq]
-  refine apply_eq_zero_of_analyticOrderAt_ne_zero ?_
-  rw [analyticOrderAt_eq_toNat hf hf0 v]
-  simp only at hk
-  exact_mod_cast (show (zeroDivisor f v).toNat ≠ 0 by omega)
 
 /-- Summability transfers from the divisor to the enumeration. -/
 theorem summable_zeroSeq_rpow (hf : Differentiable ℂ f) {σ : ℝ}
@@ -374,112 +360,15 @@ theorem summable_zeroSeq_rpow (hf : Differentiable ℂ f) {σ : ℝ}
         rw [← hD]; exact_mod_cast hc
     _ ≤ ∑' u, (zeroDivisor f u : ℝ) * ‖u‖ ^ (-σ) := hs.sum_le_tsum _ fun u _ => hnn u
 
+
 end Enumeration
+section Product
+variable {ι : Type*}
+variable {a : ι → ℂ} {σ : ℝ}
 
-/-! ## The quotient `f / P` is entire and zero-free -/
-
-section Quotient
-
-open ExponentOfConvergence (zeroDivisor)
-
-variable {f : ℂ → ℂ}
-
-/-- The canonical product of genus `p` over the zeros of `f`, with multiplicity. -/
-noncomputable def zeroProduct (p : ℕ) (f : ℂ → ℂ) : ℂ → ℂ :=
-  canonicalProduct p (zeroSeq f)
-
-/-- The **Hadamard quotient** `f / P`, with its removable singularities filled in
-(the meromorphic normal form of `z ↦ f z / P z` on `ℂ`). -/
-noncomputable def hadamardQuotient (p : ℕ) (f : ℂ → ℂ) : ℂ → ℂ :=
-  toMeromorphicNFOn (fun z => f z / zeroProduct p f z) univ
-
-/-- **Local structure at a point.** Under the hypotheses, at every `u` the product
-`P = zeroProduct p f` has a zero of exactly the order of `f`, and the Hadamard quotient is
-analytic and nonzero at `u` with `f u = q u · P u`. -/
-theorem hadamardQuotient_local (hf : Differentiable ℂ f) (hf0 : f 0 ≠ 0) (p : ℕ) {σ : ℝ}
-    (hσ0 : 0 < σ) (hσp : σ ≤ (p : ℝ) + 1)
-    (hs : Summable fun u : ℂ => (zeroDivisor f u : ℝ) * ‖u‖ ^ (-σ)) (u : ℂ) :
-    AnalyticAt ℂ (hadamardQuotient p f) u ∧ hadamardQuotient p f u ≠ 0 ∧
-      f u = hadamardQuotient p f u * zeroProduct p f u := by
-  set q := hadamardQuotient p f with hqdef
-  set P := zeroProduct p f with hPdef
-  have ha := zeroSeq_ne_zero hf hf0
-  have hsa := summable_zeroSeq_rpow hf hs
-  have hPd : Differentiable ℂ P := differentiable_canonicalProduct p ha hσ0 hσp hsa
-  -- local form of `P`
-  obtain ⟨h, hh, hhu, hPh⟩ := exists_local_factor p ha hσ0 hσp hsa u (fiber f u)
-    (fun i => mem_fiber.symm)
-  rw [card_fiber] at hPh
-  have hPh' : ∀ z, P z = (z - u) ^ (zeroDivisor f u).toNat * h z := hPh
-  -- local form of `f`
-  obtain ⟨g, hg, hgu, hfg⟩ :=
-    (hf.analyticAt u).analyticOrderAt_eq_natCast.mp (analyticOrderAt_eq_toNat hf hf0 u)
-  set r : ℂ → ℂ := fun z => g z / h z with hr
-  have hra : AnalyticAt ℂ r u := hg.div hh hhu
-  have hru : r u ≠ 0 := div_ne_zero hgu hhu
-  have hmero : MeromorphicOn (fun z => f z / P z) univ := fun z _ =>
-    (hf.analyticAt z).meromorphicAt.fun_div (hPd.analyticAt z).meromorphicAt
-  -- `f / P = r` on a punctured neighbourhood of `u`
-  have hhne : ∀ᶠ z in 𝓝 u, h z ≠ 0 := hh.continuousAt.eventually_ne hhu
-  have hfPr : (fun z => f z / P z) =ᶠ[𝓝[≠] u] r := by
-    filter_upwards [nhdsWithin_le_nhds hfg, nhdsWithin_le_nhds hhne, self_mem_nhdsWithin]
-      with z hz hhz hzu
-    have hzu' : (z - u) ^ (zeroDivisor f u).toNat ≠ 0 := pow_ne_zero _ (sub_ne_zero.mpr hzu)
-    simp only [hr, hPh' z, hz, smul_eq_mul]
-    field_simp
-  have hqf : q =ᶠ[𝓝[≠] u] (fun z => f z / P z) :=
-    hmero.toMeromorphicNFOn_eq_self_on_nhdsNE (mem_univ u)
-  have hqNF : MeromorphicNFAt q u := meromorphicNFOn_toMeromorphicNFOn _ _ (mem_univ u)
-  have hqr : q =ᶠ[𝓝 u] r :=
-    (hqNF.eventuallyEq_nhdsNE_iff_eventuallyEq_nhds hra.meromorphicNFAt).mp (hqf.trans hfPr)
-  have hqu : q u = r u := hqr.eq_of_nhds
-  refine ⟨hra.congr hqr.symm, hqu ▸ hru, ?_⟩
-  rw [hqu, hPh' u, hfg.self_of_nhds, hr, smul_eq_mul]
-  field_simp
-
-/-- **The Hadamard quotient (bookkeeping half of Hadamard's theorem).** Let `f` be entire
-with `f 0 ≠ 0`, and suppose `∑_u ord_u(f)·‖u‖^{-σ} < ∞` for some `0 < σ ≤ p + 1`. Enumerate
-the zeros of `f` with multiplicity (`zeroSeq f`, over the countable type `zeroIndex f`).
-Then the canonical product `P(z) = ∏' i, Eₚ(z / aᵢ)` converges and is entire, and
-`q = hadamardQuotient p f` is entire, zero-free, and `f = q · P` everywhere. -/
-theorem hadamardQuotient_spec (hf : Differentiable ℂ f) (hf0 : f 0 ≠ 0) (p : ℕ) {σ : ℝ}
-    (hσ0 : 0 < σ) (hσp : σ ≤ (p : ℝ) + 1)
-    (hs : Summable fun u : ℂ => (zeroDivisor f u : ℝ) * ‖u‖ ^ (-σ)) :
-    Differentiable ℂ (hadamardQuotient p f) ∧ (∀ z, hadamardQuotient p f z ≠ 0) ∧
-      ∀ z, Multipliable (fun i => weierstrassFactor p (z / zeroSeq f i)) ∧
-        f z = hadamardQuotient p f z * ∏' i, weierstrassFactor p (z / zeroSeq f i) := by
-  refine ⟨fun z => (hadamardQuotient_local hf hf0 p hσ0 hσp hs z).1.differentiableAt,
-    fun z => (hadamardQuotient_local hf hf0 p hσ0 hσp hs z).2.1, fun z => ⟨?_, ?_⟩⟩
-  · exact multipliable_canonicalProduct p (zeroSeq_ne_zero hf hf0) hσ0 hσp
-      (summable_zeroSeq_rpow hf hs) z
-  · exact (hadamardQuotient_local hf hf0 p hσ0 hσp hs z).2.2
-
-/-- The zeros of the canonical product over the zeros of `f` are exactly the zeros of `f`,
-with the same multiplicities. -/
-theorem analyticOrderAt_zeroProduct (hf : Differentiable ℂ f) (hf0 : f 0 ≠ 0) (p : ℕ)
-    {σ : ℝ} (hσ0 : 0 < σ) (hσp : σ ≤ (p : ℝ) + 1)
-    (hs : Summable fun u : ℂ => (zeroDivisor f u : ℝ) * ‖u‖ ^ (-σ)) (u : ℂ) :
-    analyticOrderAt (zeroProduct p f) u = analyticOrderAt f u := by
-  have ha := zeroSeq_ne_zero hf hf0
-  have hsa := summable_zeroSeq_rpow hf hs
-  obtain ⟨h, hh, hhu, hPh⟩ := exists_local_factor p ha hσ0 hσp hsa u (fiber f u)
-    (fun i => mem_fiber.symm)
-  rw [card_fiber] at hPh
-  rw [analyticOrderAt_eq_toNat hf hf0 u]
-  have hPd : Differentiable ℂ (zeroProduct p f) :=
-    differentiable_canonicalProduct p ha hσ0 hσp hsa
-  refine (hPd.analyticAt u).analyticOrderAt_eq_natCast.mpr ⟨h, hh, hhu, ?_⟩
-  filter_upwards with z
-  rw [smul_eq_mul]; exact hPh z
-
-end Quotient
-
-/-! ## From the order hypothesis -/
-
+end Product
 section Order
-
 open ExponentOfConvergence (summable_divisor_mul_rpow_neg)
-
 variable {f : ℂ → ℂ} {ρ : ℝ}
 
 /-- The genus and exponent used for an entire function of order `≤ ρ`:
@@ -489,43 +378,12 @@ theorem exists_sigma (hρ : 0 ≤ ρ) :
   have h := Nat.lt_floor_add_one ρ
   exact ⟨(ρ + ⌊ρ⌋₊ + 1) / 2, by linarith, by linarith, by linarith⟩
 
-/-- **Bookkeeping half of Hadamard, from the order hypothesis.** For `f` entire of order
-`≤ ρ` (`IsEntireOfOrderLE`), `0 ≤ ρ`, `f 0 ≠ 0`, with genus `p = ⌊ρ⌋₊ ≤ ρ`: the canonical
-product over the zeros of `f` (with multiplicity) converges, and `f = q · P` with `q`
-entire and zero-free. -/
-theorem hadamardQuotient_spec_of_order (hf : IsEntireOfOrderLE f ρ) (hf0 : f 0 ≠ 0)
-    (hρ : 0 ≤ ρ) :
-    Countable (zeroIndex f) ∧ (∀ i, zeroSeq f i ≠ 0) ∧ (∀ i, f (zeroSeq f i) = 0) ∧
-      Differentiable ℂ (hadamardQuotient ⌊ρ⌋₊ f) ∧ (∀ z, hadamardQuotient ⌊ρ⌋₊ f z ≠ 0) ∧
-      ∀ z, Multipliable (fun i => weierstrassFactor ⌊ρ⌋₊ (z / zeroSeq f i)) ∧
-        f z = hadamardQuotient ⌊ρ⌋₊ f z * ∏' i, weierstrassFactor ⌊ρ⌋₊ (z / zeroSeq f i) := by
-  obtain ⟨σ, hρσ, hσ0, hσp⟩ := exists_sigma hρ
-  have hs := summable_divisor_mul_rpow_neg hf hf0 hρ hρσ
-  obtain ⟨h1, h2, h3⟩ := hadamardQuotient_spec hf.1 hf0 ⌊ρ⌋₊ hσ0 hσp hs
-  exact ⟨countable_zeroIndex hf.1, zeroSeq_ne_zero hf.1 hf0, apply_zeroSeq hf.1 hf0, h1, h2, h3⟩
-
-/-- **Hadamard's theorem, conditional on the order of the quotient.** If, in addition, the
-Hadamard quotient `q = f / P` satisfies `IsEntireOfOrderLE q ρ` (the minimum-modulus step,
-NOT proved here), then the conclusion of `HasHadamardFactorization` holds for `f`.
-
-The extra hypothesis is necessary as well as sufficient for the `g` part: if
-`f = exp(g)·P` with `deg g ≤ ρ` then `q = exp ∘ g` does satisfy it. -/
-theorem hadamard_of_quotient_order (hf : IsEntireOfOrderLE f ρ) (hf0 : f 0 ≠ 0)
-    (hρ : 0 ≤ ρ) (hq : IsEntireOfOrderLE (hadamardQuotient ⌊ρ⌋₊ f) ρ) :
-    ∃ (p : ℕ) (g : Polynomial ℂ) (ι : Type) (_ : Countable ι) (a : ι → ℂ),
-      (p : ℝ) ≤ ρ ∧
-      (g.natDegree : ℝ) ≤ ρ ∧
-      (∀ i, a i ≠ 0) ∧
-      (∀ i, f (a i) = 0) ∧
-      (∀ z, Multipliable (fun i => weierstrassFactor p (z / a i)) ∧
-            f z = Complex.exp (g.eval z) * ∏' i, weierstrassFactor p (z / a i)) := by
-  obtain ⟨hc, ha, hz, -, hq0, hfac⟩ := hadamardQuotient_spec_of_order hf hf0 hρ
-  obtain ⟨g, hg, hqg⟩ :=
-    HadamardZeroFree.exists_polynomial_of_zeroFree hq hρ hq0
-  refine ⟨⌊ρ⌋₊, g, zeroIndex f, hc, zeroSeq f, Nat.floor_le hρ, hg, ha, hz, fun z => ?_⟩
-  refine ⟨(hfac z).1, ?_⟩
-  rw [(hfac z).2, hqg z]
 
 end Order
+section Product
+variable {ι : Type*}
+variable {a : ι → ℂ} {σ : ℝ}
+
+end Product
 
 end QOU.Mathlib.HadamardQuotient

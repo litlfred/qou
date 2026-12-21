@@ -57,6 +57,8 @@ def main():
            "durationSeconds": round(time.time() - t0, 1)}
     out["q0Anchor"] = "proton"
     out["q0AnchorReason"] = "sign tests at photon_pair_chain_hadic_probe.Q0, built from q_parameter.Q_50_DIGIT_STR (proton pin)"
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+    _WB_prov.stamp_staleness_metadata(out, script_path=__file__, engine=out.get("engine") or "python")
     print(json.dumps(out, indent=1, default=list))
     (_HERE / f"q_ilp_ehrhart_extend_k{KMAX}_m{MMAX}.witness.json").write_text(json.dumps(out, indent=1, default=list) + "\n")
 

@@ -1,0 +1,27 @@
+{
+ "P1": {
+  "note": "dominant channel of every positive 2-strand word sigma^(2k), k>=1, is Sym^2 = V1",
+  "qdim_alt": "1",
+  "qdim_sym": "q**2 + 1 + q**(-2)",
+  "sigma8_eigen_alt": "q**(-8)",
+  "sigma8_eigen_sym": "q**8",
+  "sym_dominant_for_q_gt_1": true
+ },
+ "P2": {
+  "EM_check": {
+   "alpha_inv_CODATA2022": "137.035999177",
+   "q[2]/2[9][10]": "137.568680988242",
+   "q[9][10]": "136.823208853583",
+   "rel_dev_published_tree": "-0.00155281",
+   "rel_dev_rule_applied": "0.00388717",
+   "rule_consistent_within_1e-4": false
+  },
+  "T_eigenvalues": [
+   "q**2",
+   "-1"
+  ],
+  "a_mean_abs_eq_q[2]/2": true,
+  "b_q[2]/2_eq_q3/(2zD)": true,
+  "b_zD_[2]_eq_q2": true
+ }
+}

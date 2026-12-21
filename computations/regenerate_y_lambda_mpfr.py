@@ -83,7 +83,6 @@ OUTPUT_BY_ANCHOR = {
     "ideal": HERE / "y-lambda-mpfr-witness.json",
     "proton": HERE / "y-lambda-mpfr-proton-witness.json",
 }
-Q_PINNING = HERE / "q-pinning-50-digit.witness.json"
 
 
 def q0_for(anchor: str) -> str:
@@ -100,7 +99,9 @@ def q0_for(anchor: str) -> str:
     if anchor == "proton":
         return mp.nstr(Q_MP, 50, strip_zeros=False)
     if anchor == "ideal":
-        q = json.loads(Q_PINNING.read_text())["derived_50_digit"]["q"]
+        # Through the q_parameter API, not a direct witness read (qou-aj91).
+        from qou_substrate.constants import q_muon_at
+        q = mp.nstr(q_muon_at(70), 70, strip_zeros=False)
         return mp.nstr(mp.mpf(q), 50, strip_zeros=False)
     raise SystemExit(f"unknown anchor {anchor!r}: expected 'proton' or 'ideal'")
 

@@ -1,5 +1,6 @@
 import QOU.Transcendental.MathlibExt.DilogPartBWP1Capstone
 import QOU.Transcendental.MathlibExt.DilogPartBIteratedLimit
+import QOU.Transcendental.MathlibExt.DilogPartBIteratedLimit.Wp1OuterTendsto
 
 /-!
 # Dilog Part-B W-P1 — the Faddeev-scaling positive (unconditional cusp-reaching limit)

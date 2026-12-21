@@ -1,129 +1,137 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-05-09T19:55:38.174681+00:00",
-  "commitSha": "b72816b336ecaab14ada3347abb3383b05305427",
+  "computedAt": "2026-12-19T15:19:42.131233+00:00",
+  "commitSha": "91360c7ccc6451cf0725a1ecc13ecd76ce56f3e1",
   "assertions": [
     {
-      "name": "kite_power_drops_under_cancel[proton]",
-      "computed": 1,
-      "expected": 1,
+      "name": "kite_power_equals_3A_minus_1[proton]",
+      "computed": 2,
+      "expected": 2,
       "passed": true,
-      "source": "kite_tail_reconciliation"
+      "source": "prop:full-pole-structure-mass-trace"
     },
     {
-      "name": "kite_power_drops_under_cancel[neutron]",
-      "computed": 1,
-      "expected": 1,
-      "passed": true,
-      "source": "kite_tail_reconciliation"
-    },
-    {
-      "name": "kite_power_drops_under_cancel[deuteron]",
-      "computed": 1,
-      "expected": 1,
-      "passed": true,
-      "source": "kite_tail_reconciliation"
-    },
-    {
-      "name": "deuteron_pr545_du_match_un_reduced",
+      "name": "denominator_is_c_u_e_kite[proton]",
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "kite_tail_reconciliation"
+      "source": "prop:full-pole-structure-mass-trace"
+    },
+    {
+      "name": "kite_power_equals_3A_minus_1[neutron]",
+      "computed": 2,
+      "expected": 2,
+      "passed": true,
+      "source": "prop:full-pole-structure-mass-trace"
+    },
+    {
+      "name": "denominator_is_c_u_e_kite[neutron]",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "source": "prop:full-pole-structure-mass-trace"
+    },
+    {
+      "name": "kite_power_equals_3A_minus_1[deuteron]",
+      "computed": 5,
+      "expected": 5,
+      "passed": true,
+      "source": "prop:full-pole-structure-mass-trace"
+    },
+    {
+      "name": "denominator_is_c_u_e_kite[deuteron]",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "source": "prop:full-pole-structure-mass-trace"
     }
   ],
   "allPassed": true,
-  "durationMs": 6017,
+  "durationMs": 22367,
   "computation": "kite-tail-reconciliation",
   "scriptFile": "kite_tail_reconciliation.py",
-  "scriptHash": "e76f4f36f73d",
-  "scriptCommitSha": "3615fc9cf5afcf1b02dac78cdb81db3a5912070f",
-  "description": "Reconciles PR #546 round-3's 'kite-tail FALSIFIED-naive-form' status against PR #545's D(u) = 2^(2A+1)·u^shift·(1+u²)^(3A-1) prediction.  Two findings: (1) the kite-power discrepancy is a sympy-reduction artefact — sp.together gives kite^(3A-1), sp.cancel absorbs one (u²+1) factor (numerator + denominator share one) lowering the apparent kite power.  Round-3's kite-power discrepancy is therefore EXPLAINED.  (2) Deuteron (A=2) matches PR #545's full D(u) prediction in the un-reduced sp.together form (shift=40, kite=5, 2-exp=5).  Proton/neutron (A=1) have integer-prefactor and neutron-shift discrepancies remaining; likely a different braid encoding at A=1 between markov_peel.atom_braid_word_3A and PR #545's derivation.",
+  "scriptHash": "efdd3faed6ee",
+  "scriptCommitSha": "f5e4a36ca64d372431df6a1cdcb7daa255c93230",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/kite_tail_reconciliation.py"
+    ],
+    "reproduce": "python3 -u computations/kite_tail_reconciliation.py"
+  },
+  "description": "Convention-D kite tail of the canonical Markov trace of the atom words (p, n, d). Checks prop:full-pole-structure-mass-trace's denominator shape D(u) = c·u^e·(u^4+1)^(n-1), n = 3A, on the un-reduced sp.together form. The reduced sp.cancel form is recorded as data only. Rescoped from the convention-C PR #545/#546 reconciliation on owner decision 2026-12-19 (bean qou-bb0i).",
   "contentBlock": "prop:full-pole-structure-mass-trace",
-  "auditOnly": "docs/audits/2026-05-09-kite-tail-reconciliation.md",
+  "auditOnly": "docs/audits/2026-12-19-kite-tail-drift-two-owner-rulings.md",
   "data": {
     "results": {
       "proton": {
         "together_un_reduced": {
-          "numerator_factored": "(check_q**2 + 1)*(check_q**24 + check_q**23 + check_q**21 - check_q**3 - check_q + 1)*(check_q**16 - check_q**13 + check_q**11 - check_q**9 + check_q**7 - check_q**5 + check_q**3 + 1)",
-          "denominator_factored": "4*check_q**19*(check_q**2 + 1)**2",
-          "tail_exponent_observed": 19,
+          "numerator_factored": "(u**8 + 1)*(u**36 - 3*u**32 + 7*u**28 - 8*u**24 + 10*u**20 - 9*u**16 + 10*u**12 - 6*u**8 + 3*u**4 - 1)",
+          "denominator_factored": "4*u**18*(u**4 + 1)**2",
+          "tail_exponent_observed": 18,
           "kite_power_observed": 2,
-          "two_exponent_observed": 2,
-          "two_prefactor_residual": "4"
+          "prefactor_residual": "4",
+          "prefactor_is_positive_integer": true
         },
         "cancel_reduced": {
-          "numerator_factored": "(check_q**24 + check_q**23 + check_q**21 - check_q**3 - check_q + 1)*(check_q**16 - check_q**13 + check_q**11 - check_q**9 + check_q**7 - check_q**5 + check_q**3 + 1)",
-          "denominator_factored": "4*check_q**19*(check_q**2 + 1)",
-          "tail_exponent_observed": 19,
-          "kite_power_observed": 1,
-          "two_exponent_observed": 2,
-          "two_prefactor_residual": "4"
-        },
-        "prediction_pr545": {
-          "tail_exponent_pred": 19,
-          "kite_power_pred": 2,
-          "two_exponent_pred": 3
-        },
-        "pr545_matches_un_reduced": false
+          "numerator_factored": "(u**8 + 1)*(u**36 - 3*u**32 + 7*u**28 - 8*u**24 + 10*u**20 - 9*u**16 + 10*u**12 - 6*u**8 + 3*u**4 - 1)",
+          "denominator_factored": "4*u**18*(u**4 + 1)**2",
+          "tail_exponent_observed": 18,
+          "kite_power_observed": 2,
+          "prefactor_residual": "4",
+          "prefactor_is_positive_integer": true
+        }
       },
       "neutron": {
         "together_un_reduced": {
-          "numerator_factored": "(check_q**2 + 1)*(check_q**4 + 1)**2*(check_q**16 - check_q**13 - check_q**12 + check_q**11 + check_q**8 - check_q**5 - check_q**4 + check_q**3 + 1)*(check_q**16 + check_q**15 + check_q**13 - check_q**12 - check_q**11 - check_q**9 + check_q**8 + check_q**7 + check_q**5 - check_q**4 - check_q**3 - check_q + 1)",
-          "denominator_factored": "4*check_q**19*(check_q**2 + 1)**2",
-          "tail_exponent_observed": 19,
+          "numerator_factored": "(u**4 + 1)**2*(u**8 + 1)*(u**28 - 3*u**24 + 4*u**20 - 4*u**16 + 5*u**12 - 4*u**8 + 3*u**4 - 1)",
+          "denominator_factored": "4*u**18*(u**4 + 1)**2",
+          "tail_exponent_observed": 18,
           "kite_power_observed": 2,
-          "two_exponent_observed": 2,
-          "two_prefactor_residual": "4"
+          "prefactor_residual": "4",
+          "prefactor_is_positive_integer": true
         },
         "cancel_reduced": {
-          "numerator_factored": "(check_q**4 + 1)**2*(check_q**16 - check_q**13 - check_q**12 + check_q**11 + check_q**8 - check_q**5 - check_q**4 + check_q**3 + 1)*(check_q**16 + check_q**15 + check_q**13 - check_q**12 - check_q**11 - check_q**9 + check_q**8 + check_q**7 + check_q**5 - check_q**4 - check_q**3 - check_q + 1)",
-          "denominator_factored": "4*check_q**19*(check_q**2 + 1)",
-          "tail_exponent_observed": 19,
-          "kite_power_observed": 1,
-          "two_exponent_observed": 2,
-          "two_prefactor_residual": "4"
-        },
-        "prediction_pr545": {
-          "tail_exponent_pred": 22,
-          "kite_power_pred": 2,
-          "two_exponent_pred": 3
-        },
-        "pr545_matches_un_reduced": false
+          "numerator_factored": "(u**8 + 1)*(u**28 - 3*u**24 + 4*u**20 - 4*u**16 + 5*u**12 - 4*u**8 + 3*u**4 - 1)",
+          "denominator_factored": "4*u**18",
+          "tail_exponent_observed": 18,
+          "kite_power_observed": 0,
+          "prefactor_residual": "4",
+          "prefactor_is_positive_integer": true
+        }
       },
       "deuteron": {
         "together_un_reduced": {
-          "numerator_factored": "-(check_q**2 + 1)**2*(check_q**4 + 1)**2*(check_q**6 + check_q**4 - 2*check_q**3 - check_q**2 - 1)*(check_q**24 + check_q**23 + check_q**21 - check_q**3 - check_q + 1)*(check_q**16 - check_q**13 + check_q**11 - check_q**9 + check_q**7 - check_q**5 + check_q**3 + 1)*(check_q**16 - check_q**13 - check_q**12 + check_q**11 + check_q**8 - check_q**5 - check_q**4 + check_q**3 + 1)*(check_q**16 + check_q**15 + check_q**13 - check_q**12 - check_q**11 - check_q**9 + check_q**8 + check_q**7 + check_q**5 - check_q**4 - check_q**3 - check_q + 1)",
-          "denominator_factored": "32*check_q**40*(check_q**2 + 1)**5",
-          "tail_exponent_observed": 40,
+          "numerator_factored": "(u**4 + 1)**2*(u**8 + 1)**2*(u**28 - 3*u**24 + 4*u**20 - 4*u**16 + 5*u**12 - 4*u**8 + 3*u**4 - 1)*(u**20 - 2*u**18 + 7*u**16 - 2*u**12 + 4*u**10 + 4*u**8 + u**4 - 2*u**2 + 1)*(u**36 - 3*u**32 + 7*u**28 - 8*u**24 + 10*u**20 - 9*u**16 + 10*u**12 - 6*u**8 + 3*u**4 - 1)",
+          "denominator_factored": "192*u**46*(u**4 + 1)**5",
+          "tail_exponent_observed": 46,
           "kite_power_observed": 5,
-          "two_exponent_observed": 5,
-          "two_prefactor_residual": "32"
+          "prefactor_residual": "192",
+          "prefactor_is_positive_integer": true
         },
         "cancel_reduced": {
-          "numerator_factored": "-(check_q**4 + 1)**2*(check_q**6 + check_q**4 - 2*check_q**3 - check_q**2 - 1)*(check_q**24 + check_q**23 + check_q**21 - check_q**3 - check_q + 1)*(check_q**16 - check_q**13 + check_q**11 - check_q**9 + check_q**7 - check_q**5 + check_q**3 + 1)*(check_q**16 - check_q**13 - check_q**12 + check_q**11 + check_q**8 - check_q**5 - check_q**4 + check_q**3 + 1)*(check_q**16 + check_q**15 + check_q**13 - check_q**12 - check_q**11 - check_q**9 + check_q**8 + check_q**7 + check_q**5 - check_q**4 - check_q**3 - check_q + 1)",
-          "denominator_factored": "32*check_q**40*(check_q**2 + 1)**3",
-          "tail_exponent_observed": 40,
+          "numerator_factored": "(u**8 + 1)**2*(u**28 - 3*u**24 + 4*u**20 - 4*u**16 + 5*u**12 - 4*u**8 + 3*u**4 - 1)*(u**20 - 2*u**18 + 7*u**16 - 2*u**12 + 4*u**10 + 4*u**8 + u**4 - 2*u**2 + 1)*(u**36 - 3*u**32 + 7*u**28 - 8*u**24 + 10*u**20 - 9*u**16 + 10*u**12 - 6*u**8 + 3*u**4 - 1)",
+          "denominator_factored": "192*u**46*(u**4 + 1)**3",
+          "tail_exponent_observed": 46,
           "kite_power_observed": 3,
-          "two_exponent_observed": 5,
-          "two_prefactor_residual": "32"
-        },
-        "prediction_pr545": {
-          "tail_exponent_pred": 40,
-          "kite_power_pred": 5,
-          "two_exponent_pred": 5
-        },
-        "pr545_matches_un_reduced": true
+          "prefactor_residual": "192",
+          "prefactor_is_positive_integer": true
+        }
       }
     },
-    "round3_kite_power_falsification_explained": true,
-    "round3_kite_power_falsification_retracted": true,
-    "remaining_discrepancies_at_A1": {
-      "proton_prefactor": "observed 4=2^2, predicted 8=2^3",
-      "neutron_shift": "observed 19, predicted 22",
-      "neutron_prefactor": "observed 4=2^2, predicted 8=2^3",
-      "likely_source": "different braid encoding between markov_peel's atom_braid_word_3A and PR #545's derivation"
-    }
+    "convention": "D: z = q^3/(q^2+1); p-n letter bring_color_weighted"
   }
 }

@@ -20,7 +20,7 @@ export default proposition({
     "closed-form",
   ],
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `h3_markov_wenzl_weights` proves only the arithmetic $\\tfrac12 \\cdot 1 + \\tfrac14 \\cdot 2 + 0 \\cdot 1 = 1$ at $q = 1$; the closed forms $y_{(3)} = [4]_q/[2]_q^3$, $y_{(2,1)} = 1/[2]_q^2$ and $y_{(1^3)} = 0$ for the Jones-normalised Markov trace on $H_3(q)$ are not formalised." },
+    { kind: "caveat", date: "2026-12-21", body: "The Lean declaration `h3_markov_wenzl_weights` proves the Frobenius expansion of the Markov trace at $z = q^3/(q^2+1)$ with the three closed-form weights, their uniqueness when $[3]_q$ is invertible, and the values $(\\tfrac12, \\tfrac14, 0)$ at $q = 1$, over any commutative ring in which $[2]_q$ is invertible; \"for all $q$\" in the statement means every such $q$. The Lean route computes on the normal-form basis directly, while the narrative proof's Step 3 reads $y_{(2,1)}$ off the Borromean closed form. Supersedes the 2026-11-29 caveat, which predates this formalisation." },
     {
       kind: "refined-framing",
       date: "2026-06-13",

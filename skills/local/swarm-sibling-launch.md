@@ -162,3 +162,24 @@ You are **Worker <N>**, assigned to `<WORKTREE_PATH>` (`litlfred/qou`) on **`<BE
    - Open a linked GitHub issue and Ready PR with `gh api` REST (cloud sessions refuse `gh issue` / `gh pr` porcelain and GraphQL): `gh api repos/litlfred/qou/issues -f title=... -F body=@issue.md` and `gh api repos/litlfred/qou/pulls -f title=... -f head=<BRANCH_NAME> -f base=main -F body=@pr.md`. Passing the body as a file keeps backticks intact; `Closes #<issue>`, all `- [x]` checked. Mark a draft ready with `gh api -X POST repos/litlfred/qou/pulls/<n>/ccr/ready_for_review`.
    - If owner-authorized for queue submission, apply `ready-to-merge` and post signed `ready: <full head sha>` on the PR, then `send_message` the **6-line merge request** (`1. PR #<n> + URL`, `2. Closes #<issue> + bean ID`, `3. Branch + ready: <full head sha>`, `4. Authored files touched`, `5. Local QA gate verdicts`, `6. Overlap / ordering notes`) to Merge Steward `<MERGE_STEWARD_AGENT_ID>` and report results to Coordinator `<COORDINATOR_AGENT_ID>`!
 ````
+
+---
+
+## 5. Keeping the Swarm Active: Idle Sweep and Slot Waitlist (owner, 2026-12-19)
+
+The owner's words: *"Are all siblings active. Check every 20 minutes. They should take on follow-on work. If none, they should work appropriate backlog work items"* (11:10Z); *"keep idle siblings queue filled with workitme backlog"* (13:11Z); *"Lots of siblings waiting thread slot. Keep track who is waiting and make sure they get restart as slots free up. Update swarm manage skills"* (13:50Z).
+
+1. **Sweep every 20 minutes and re-arm the timer each time.** List the threads. A thread is **idle** when it is unresolved, its last activity is more than 20 minutes old, and it is not waiting only on a decision card. A thread that is blocked on a card is left alone. Re-pinging it does not help, and the card stays the owner's.
+2. **Give each idle thread its follow-on work first.** The follow-on work comes from what landed on main and from its own PR's review. If it has none, give it a **backlog bean**: an open `todo` bean, high or critical priority first, that fits the thread's subject. Always name a backup bean. Never give the same bean to two threads. Write each assignment down so the next sweep can check it.
+3. **Keep a slot waitlist.** When too many sessions are running, a thread that was sent work may not start. It shows no activity after the nudge. It may also report that it was refused a thread slot. Record every such thread in `/mnt/project-files/handoff/slot-waitlist-<date>.md` with:
+   - the thread link;
+   - what it was sent, and when;
+   - its last activity.
+
+   On each sweep, re-ping the waitlisted threads first, oldest first, as slots free up. Remove a thread from the list once it shows activity again. Before a long run, a finished thread should be resolved so that its slot is freed.
+4. **Budget cross-thread messages.** There are two caps, and the tool reports both. One is 60 messages an hour per thread. The other is **120 in 24 hours**. A sweeper that nudges 15 threads every 20 minutes uses up the daily cap in about three hours, and that happened on 2026-12-19. So plan the day's budget at the start. Re-ping only threads that are idle and have no pending assignment. Hand the sweep to the coordinator, or to a second sweeper, before your own budget runs out. Combine messages: one message can carry the follow-on work, the backlog bean and the merge-check reminder together. When the budget runs out, keep the waitlist, and right after the reset spend the first messages on waitlisted and cap-stalled threads.
+5. **Every nudge carries the merge checks.** Before the thread hands its PR to the merge steward, it runs three checks on its own head and pastes the clean result into the PR body:
+   - `python3 scripts/strangler-ratchet-diff.py --base origin/main`
+   - `python3 scripts/nonexact-compute-audit.py --check`
+   - `bash scripts/kg-update-check.sh --check`
+6. **Report only what changed.** Each sweep, tell the coordinator only which threads were nudged or restarted, and with what. A sweep that changed nothing is reported in one line, or not at all.

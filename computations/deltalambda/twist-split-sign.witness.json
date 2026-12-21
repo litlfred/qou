@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+fraction",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-11T05:51:50.442502+00:00",
-  "commitSha": "7c4a10f55e2ac7f5994a297d8166d127d1f85330",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-20T21:48:54.748715+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "sign_table_exact_fraction",
@@ -27,21 +27,24 @@
   "durationMs": 3,
   "computation": "twist-split-sign",
   "scriptFile": "twist_split_sign_probe.py",
-  "scriptHash": "466d0e726ff1",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "d43206b94cc9",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
+    "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "832ce4e14a00d523"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

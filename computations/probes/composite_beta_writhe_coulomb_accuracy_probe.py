@@ -61,7 +61,7 @@ for _p in (COMP / "substrate", COMP):
 import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 
-from _precision import fmt, set_compute_dps  # noqa: E402
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
 from canonical_mass import proton_neutron_mass_mev  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 import coulomb_energy as ce  # noqa: E402
@@ -486,7 +486,7 @@ def main() -> int:
     wb.add_parameter("n_total_transitions", len(transitions))
 
     wb.add_data("q0_proton", fmt(q0))
-    wb.add_data("m_e_MeV", fmt(m_e))
+    wb.add_data("m_e_MeV", fmt_datum(m_e, 11))  # CODATA datum, qou-rj7d
     wb.add_data("m_p_pred_MeV", fmt(m_p))
     wb.add_data("m_n_pred_MeV", fmt(m_n))
     wb.add_data("Q_free_neutron_baseline_MeV", fmt(q_free_n))
@@ -533,8 +533,8 @@ def main() -> int:
             "ruled_baseline_reproduces_scorecard_table_3_4b",
             baseline_cell["composite_1009"]["exothermic_count"] == 1009
             and max_witness_ruled_diff < mp.mpf("2e-6")
-            and abs(baseline_med_all - mp.mpf("81.985")) < mp.mpf("0.05"),
-            f"Reproduces mass-table-comprehensive m_ruled_MeV to {mp.nstr(max_witness_ruled_diff, 4)} MeV (< 2e-6 6-dp rounding) and Table 3.4b 82.0% median (ACCURACY.md; 92.7% before the scored neutron Q moved 0.3254 -> 0.9483 MeV).",
+            and abs(baseline_med_all - mp.mpf("84.863")) < mp.mpf("0.05"),
+            f"Reproduces mass-table-comprehensive m_ruled_MeV to {mp.nstr(max_witness_ruled_diff, 4)} MeV (< 2e-6 6-dp rounding) and the ruled-baseline 84.86% median at the covariant [2]^2 unit (scored Q_n 0.7651 MeV, owner 2026-12-07 'Wire K2, quantum [2]^2'; was 82.0% at the U-1 unit Q_n 0.9483 MeV, 92.7% at 0.3254 MeV).",
         ),
         (
             "derived_c1_reproduces_mass_table_m_ruled_em_to_6dp",

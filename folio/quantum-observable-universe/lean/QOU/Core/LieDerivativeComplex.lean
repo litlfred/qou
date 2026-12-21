@@ -97,7 +97,6 @@ lemma update_comp_swap {α : Type*} {n : ℕ} (v : Fin n → α) {a b : Fin n} (
 /-- `θ_x ω` vanishes on a tuple with two equal entries. -/
 lemma theta_eq_zero_of_eq {n : ℕ} (x : L) (ω : L [⋀^Fin n]→ₗ[R] M) {v : Fin n → L}
     {a b : Fin n} (hv : v a = v b) (hab : a ≠ b) : theta x ω v = 0 := by
-  classical
   unfold theta
   rw [← Finset.add_sum_erase _ _ (Finset.mem_univ a),
     ← Finset.add_sum_erase _ _ (Finset.mem_erase.2 ⟨hab.symm, Finset.mem_univ b⟩)]

@@ -1,0 +1,7 @@
+{
+  "status": "stated",
+  "id": "US Government work; NTRS: Public Use Permitted",
+  "basis": "NTRS record (ntrs.nasa.gov citation page, read through a fetch tool 2026-12-11): 'Work of the US Gov. Public Use Permitted.'",
+  "note": "PDF not committed to public qou: held in litlfred/qou-private at library/nasa-tm-86889/nasa-tm-86889.pdf (owner upload 2026-12-11 20:05Z). Fair-use referenced entry only. Private copy: litlfred/qou-private at library/nasa-tm-86889/nasa-tm-86889.pdf (sha256 8529e1cfd63fdf01370265a67eb295e5be92218f14bb3c74476ba8f793bb969a, 572728 bytes, from https://ntrs.nasa.gov/citations/19850003824, retrieved 2026-12-11T20:05:10Z). Recorded here because check:l1-complete does not accept a private-copy.json child.",
+  "written_by": "thread 'Ingest the eight H2 binding papers' (2026-12-11)"
+}

@@ -91,7 +91,8 @@ sys.path.insert(0, str(REPO / "computations"))
 
 mp.dps = 60
 
-M_E_MEV = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 
 ATOMS = {
     "deuteron": ("chi-deuteron-h6-at-q0-50dps.witness.json", 6, "2.224566"),

@@ -90,6 +90,13 @@ Concrete locations:
 - Higher-order h^k corrections fit to close the residual gap
   to CODATA (e.g. `α = (3/4 + 1 − G)·h^4` — flagged as
   EXPLORATORY in PR #916 per user direction 2026-05-23)
+- Reading a witness built from a fitted target. Mark such a witness
+  with `WitnessBuilder.set_fit_target("<what was inverted>")` (or,
+  for an old witness, a row in `computations/fit-targets.json`);
+  `python3 scripts/check-fit-target-consumers.py` then refuses any
+  production script that reads it, or reads a witness built from
+  it. `auditOnly` does not carry this rule: it only drops a witness
+  from the wiring orphan tally (bean qou-cuur).
 
 ### EXPLORATORY
 

@@ -67,7 +67,7 @@ statement is not vacuously true here.
   grid can decide, and the standing recommendation to extend the grid past
   `A = 4` is what would change it.
 
-Base ring: generic `[Field R] [LinearOrder R] [IsStrictOrderedRing R]` (§7c) —
+Base ring: generic `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (§7c) —
 no archimedean construct is used.
 -/
 

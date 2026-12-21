@@ -1,0 +1,84 @@
+{
+ "f_irreducible": true,
+ "disc_f": -200,
+ "disc_not_square": true,
+ "splitting_algebra_basis": [
+  "b + c + d + 2",
+  "b**2 + b*c + 2*b + c**2 + 2*c + 3",
+  "b**3 + 2*b**2 + 3*b + 4"
+ ],
+ "B1_W_on_C": true,
+ "B1_one_not_root": true,
+ "B2_H_W(W)=0": true,
+ "B2_T_tangent": true,
+ "B2_series_coeffs": [
+  {
+   "n": 0,
+   "numerator_nf": "0",
+   "nonzero": false
+  },
+  {
+   "n": 1,
+   "numerator_nf": "0",
+   "nonzero": false
+  },
+  {
+   "n": 2,
+   "numerator_nf": "0",
+   "nonzero": false
+  },
+  {
+   "n": 3,
+   "numerator_nf": "0",
+   "nonzero": false
+  },
+  {
+   "n": 4,
+   "numerator_nf": "8000000",
+   "nonzero": true
+  },
+  {
+   "n": 5,
+   "numerator_nf": "0",
+   "nonzero": false
+  }
+ ],
+ "B2_contact_exactly_4": true,
+ "B2_invariant_coords_even": true,
+ "B3_values_at_other_fixed_points": {
+  "(b, d, c)": {
+   "H_W(W')_nf": "10*b**2 + 15*b + 20",
+   "nonzero": true
+  },
+  "(c, b, d)": {
+   "H_W(W')_nf": "10*b*c + 5*b + 5*c",
+   "nonzero": true
+  },
+  "(c, d, b)": {
+   "H_W(W')_nf": "-3*b**2*c - 2*b**2 - 4*b*c - b - 3*c + 8",
+   "nonzero": true
+  },
+  "(d, b, c)": {
+   "H_W(W')_nf": "3*b**2*c + 2*b**2 + 4*b*c + b + 3*c + 2",
+   "nonzero": true
+  },
+  "(d, c, b)": {
+   "H_W(W')_nf": "-10*b**2 - 10*b*c - 20*b - 5*c - 10",
+   "nonzero": true
+  }
+ },
+ "B3_no_fixed_point_in_residual": true,
+ "B3_norms": {
+  "(b, d, c)": "64000000",
+  "(c, b, d)": "64000000",
+  "(c, d, b)": "421875",
+  "(d, b, c)": "421875",
+  "(d, c, b)": "64000000"
+ },
+ "B1_60_distinct": true,
+ "B4_singular_locus_affine_dim": "0",
+ "B4_smooth": true,
+ "pass": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact algebra on the Bring curve (sympy/flint); reads no q0"
+}

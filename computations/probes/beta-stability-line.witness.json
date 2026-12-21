@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-01T18:29:44.395546+00:00",
-  "commitSha": "5d107c9605b41f93bec8b81ee89c66618124d9d0",
+  "computedAt": "2026-12-20T22:13:04.082481+00:00",
+  "commitSha": "49b9f3067e7cf5cc9c02daa041ca18a289d5f370",
   "assertions": [
     {
       "name": "scored_rows_nonempty",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "beta-stability-line",
   "scriptFile": "beta_stability_line_probe.py",
-  "scriptHash": "2f1205c384e5",
-  "scriptCommitSha": "fd246e3630634d1812eaf4ec8df590a7302ef972",
+  "scriptHash": "909d0b909636",
+  "scriptCommitSha": "7821049c34a9cbb4472dc2f86debb5ead1237f91",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,8 +30,10 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -47,18 +49,18 @@
     ],
     "status_flag": "ruled, not derived: the isospin twist kappa*T(T+1) is the ruled full twist (#9685/#9706); the derived braid twist (IsospinTwistWrithe, #9747) is about 1/540 too small (diagnostic_1overA_twist_UNSCORED)",
     "n_scored": 2240,
-    "n_agree": 1504,
-    "beta_minus_side": "842/1009",
-    "beta_plus_side": "662/1231",
-    "n_isobars_with_line": 132,
-    "mean_abs_dZ": "2.46212",
+    "n_agree": 1370,
+    "beta_minus_side": "959/1009",
+    "beta_plus_side": "411/1231",
+    "n_isobars_with_line": 111,
+    "mean_abs_dZ": "1.96396",
     "preview_kappa_MeV": "0.7813992363",
-    "preview_direction": "1504/2240",
-    "preview_beta_minus_side": "842/1009",
-    "preview_beta_plus_side": "662/1231",
-    "preview_n_isobars_with_line": 132,
-    "preview_mean_abs_dZ": "2.46212",
-    "preview_mean_signed_dZ": "0.55303",
+    "preview_direction": "1370/2240",
+    "preview_beta_minus_side": "959/1009",
+    "preview_beta_plus_side": "411/1231",
+    "preview_n_isobars_with_line": 111,
+    "preview_mean_abs_dZ": "1.96396",
+    "preview_mean_signed_dZ": "1.27928",
     "diagnostic_1overA_twist_UNSCORED": {
       "gg": {
         "coeff_at_A208_MeV": "0.0",
@@ -113,75 +115,75 @@
       },
       "full": {
         "coeff_at_A208_MeV": "0.781399",
-        "direction": "1504/2240",
-        "beta_minus_side": "842/1009",
-        "beta_plus_side": "662/1231",
-        "n_isobars_with_line": 132,
-        "mean_abs_dZ": "2.46212",
+        "direction": "1370/2240",
+        "beta_minus_side": "959/1009",
+        "beta_plus_side": "411/1231",
+        "n_isobars_with_line": 111,
+        "mean_abs_dZ": "1.96396",
         "valley_Z_first_negative_Q": {
           "16": 7,
-          "40": 17,
-          "56": 23,
-          "90": 38,
-          "120": 52,
-          "160": 70,
-          "208": 91
+          "40": 18,
+          "56": 25,
+          "90": 40,
+          "120": 54,
+          "160": 73,
+          "208": 95
         }
       }
     },
     "diagnostic_1overA_chain_Q_MeV": {
       "56": {
         "bound": {
-          "23": "-7.86454",
-          "24": "-8.22818",
-          "25": "-8.59182",
-          "26": "-8.95545",
-          "27": "-9.31909",
-          "28": "-9.68892"
+          "23": "-5.16751",
+          "24": "-5.433",
+          "25": "-5.69849",
+          "26": "-5.96398",
+          "27": "-6.22947",
+          "28": "-6.50116"
         },
         "full": {
-          "23": "-0.0815586",
-          "24": "-2.00179",
-          "25": "-3.92202",
-          "26": "-5.84226",
-          "27": "-7.76249",
-          "28": "-11.2455"
+          "23": "2.61547",
+          "24": "0.793385",
+          "25": "-1.0287",
+          "26": "-2.85079",
+          "27": "-4.67287",
+          "28": "-8.05776"
         }
       },
       "120": {
         "bound": {
-          "47": "-12.6675",
-          "48": "-12.9476",
-          "49": "-13.2278",
-          "50": "-13.5079",
-          "51": "-13.7881",
-          "52": "-14.0682"
+          "47": "-8.64982",
+          "48": "-8.85383",
+          "49": "-9.05785",
+          "50": "-9.26186",
+          "51": "-9.46587",
+          "52": "-9.66988"
         },
         "full": {
-          "47": "7.61126",
-          "48": "5.77122",
-          "49": "3.93117",
-          "50": "2.09113",
-          "51": "0.251085",
-          "52": "-1.58896"
+          "47": "11.6289",
+          "48": "9.86502",
+          "49": "8.1011",
+          "50": "6.33719",
+          "51": "4.57327",
+          "52": "2.80935"
         }
       },
       "208": {
         "bound": {
-          "79": "-17.8661",
-          "80": "-18.0986",
-          "81": "-18.331",
-          "82": "-18.5635",
-          "83": "-18.796",
-          "84": "-19.0285"
+          "79": "-12.4198",
+          "80": "-12.5889",
+          "81": "-12.758",
+          "82": "-12.9271",
+          "83": "-13.0962",
+          "84": "-13.2653"
         },
         "full": {
-          "79": "21.1621",
-          "80": "19.3685",
-          "81": "17.5749",
-          "82": "15.7813",
-          "83": "13.9877",
-          "84": "12.1941"
+          "79": "26.6084",
+          "80": "24.8782",
+          "81": "23.1479",
+          "82": "21.4177",
+          "83": "19.6875",
+          "84": "17.9573"
         }
       }
     }

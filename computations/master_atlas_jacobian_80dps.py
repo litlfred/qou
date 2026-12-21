@@ -200,8 +200,12 @@ def _alpha_em_inv_cs_seifert_at(q: mpf) -> mpf:
 def _n_v_ew_at(q: mpf) -> mpf:
     """Conditional Bring-Schwinger electroweak crossing fixed point N_v = v / m_p
     (QOU.StandardModel.ElectroweakBringSchwingerBridge):
-    1/alpha_v = T_EW(q) - alpha_v * H(q) * (1 - h^2 * alpha_v), h = q - 1/q, the corpus
-    skein contraction (owner ruling 2026-12-18; the former c = hbar_q^2 is excluded)."""
+    1/alpha_v = T_EW(q) + sigma * alpha_v * H(q) * (1 - h^2 * alpha_v), h = q - 1/q, the corpus
+    skein contraction (owner ruling 2026-12-18; the former c = hbar_q^2 is excluded).
+    Loop sign sigma = +1, the electromagnetic sign (owner ruling 2026-12-19; Lean `ewLoopSign`).
+    Newton from 1/T_EW converges to the root in the window (0, 2/T_EW), which is unique there;
+    with sigma = +1 the cubic has a second positive root far outside it."""
+    sigma: mpf = mpf(1)
     h_skein: mpf = q - mpf(1) / q
     q2: mpf = _q_int(2, q)
     t_ew: mpf = q * _q_int(4, q) * _q_int(6, q) * _q_int(8, q) * (q2 / mpf(2)) + mpf(1) / mp.pi
@@ -209,13 +213,60 @@ def _n_v_ew_at(q: mpf) -> mpf:
     c3: mpf = (h_skein ** 2) * h_hab
     a_val: mpf = mpf(1) / t_ew
     for _ in range(30):
-        f_val: mpf = c3 * (a_val ** 3) - h_hab * (a_val ** 2) + t_ew * a_val - mpf(1)
-        fp_val: mpf = mpf(3) * c3 * (a_val ** 2) - mpf(2) * h_hab * a_val + t_ew
+        f_val: mpf = -sigma * c3 * (a_val ** 3) + sigma * h_hab * (a_val ** 2) + t_ew * a_val - mpf(1)
+        fp_val: mpf = -mpf(3) * sigma * c3 * (a_val ** 2) + mpf(2) * sigma * h_hab * a_val + t_ew
         step: mpf = f_val / fp_val
         a_val -= step
         if abs(step) < mpf("1e-90"):
             break
     return mpf(1) / a_val
+
+
+def _g_a_zero_at(q: mpf) -> mpf:
+    """Conditional (2,1) reflection-depleted axial charge g_A^(0) = (5/3) [3]_q / [2]_q^2
+    (conj:weak-axial-cabibbo-cayley; QOU.StandardModel.WeakAxialAndCabibboCayleyClass)."""
+    return mpf(5) / mpf(3) * _q_int(3, q) / _q_int(2, q) ** 2
+
+
+def _g_mag_at(q: mpf) -> mpf:
+    """Magnetic row's spin-isospin element G(q) = 3 - 4/[3]_q (-> 5/3 at q = 1)."""
+    return mpf(3) - mpf(4) / _q_int(3, q)
+
+
+def _g_a_shared_g_at(q: mpf) -> mpf:
+    """Conditional shared-G axial form G(q) [3]_q / [2]_q^2 (conj:shared-g-within-large-nc-band)."""
+    return _g_mag_at(q) * _q_int(3, q) / _q_int(2, q) ** 2
+
+
+def _mu_p_over_mu_n_at(q: mpf) -> mpf:
+    """Constituent moment ratio (1 + 3G)/(1 - 3G) at G = G(q) (NucleonMagneticMoment.ratio_eq)."""
+    g_val: mpf = _g_mag_at(q)
+    return (mpf(1) + mpf(3) * g_val) / (mpf(1) - mpf(3) * g_val)
+
+
+def _v_ud_sq_at(q: mpf) -> mpf:
+    """Unitary Cayley weight |V_ud|^2 = [2]_q^2 / ([2]_q^2 + 4 h^2), h = q - 1/q."""
+    q2: mpf = _q_int(2, q)
+    h: mpf = q - mpf(1) / q
+    return q2 ** 2 / (q2 ** 2 + mpf(4) * h ** 2)
+
+
+def _f0_phase_space(w0: mpf) -> mpf:
+    """Bare relativistic beta-decay phase-space integral f_0(W_0) (as in the tau_n probe)."""
+    p0: mpf = mp.sqrt(w0 ** 2 - mpf(1))
+    return (p0 / mpf(60)) * (mpf(2) * w0 ** 4 - mpf(9) * w0 ** 2 - mpf(8)) + w0 * mp.log(w0 + p0) / mpf(4)
+
+
+def _tau_n_rate_prefactor_at(m_e: mpf, q: mpf, vol41: mpf, hbar_mev_s: mpf) -> mpf:
+    """Gamma_n / f = G_F^2 m_e^5 |V_ud|^2 (1 + 3 g_A^(0)^2) / (2 pi^3 hbar), with the
+    Bring-Schwinger G_F = 1/(sqrt 2 v^2), v = N_v(q) * m_p(q), m_p = m_e Phi_p(q).
+    Same chain as computations/probes/weak_kms_passivity_couplings_and_tau_n_probe.py."""
+    v_mev: mpf = _n_v_ew_at(q) * m_e * _proton_ratio_at(q, vol41)
+    g_f: mpf = mpf(1) / (mp.sqrt(mpf(2)) * v_mev ** 2)
+    return (
+        g_f ** 2 * m_e ** 5 / (mpf(2) * mp.pi ** 3 * hbar_mev_s)
+        * _v_ud_sq_at(q) * (mpf(1) + mpf(3) * _g_a_zero_at(q) ** 2)
+    )
 
 
 def _mk_over_mpi_at(q: mpf) -> mpf:
@@ -375,7 +426,8 @@ def compute_master_atlas() -> dict[str, Any]:
         alpha_inv_exp: mpf = mpf(alpha_entry.value_str)
         sigma_alpha_inv: mpf = mpf(alpha_entry.uncertainty_str)
 
-        m_e: mpf = mpf("0.51099895069")
+        from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+        m_e: mpf = +_CODATA_M_E
         sigma_me: mpf = mpf("0.00000000016")
         m_p_exp: mpf = mpf("938.27208943")
         sigma_mp_exp: mpf = mpf("0.00000029")
@@ -696,6 +748,76 @@ def compute_master_atlas() -> dict[str, Any]:
             "kJ/mol",
         )
 
+        # Table 3.4a weak rows (qou-wk5c): g_A^(0), shared-G g_A, |V_ud|, |V_us|, mu_p/mu_n
+        # and the three conditional tau_n rows. Comparison targets are read only here, never
+        # upstream: FLAG 2024 lattice g_A (QCD-only scheme, a Reading), PDG 2024 |V_ud|, |V_us|
+        # and tau_n, CODATA 2022 mu_p/mu_n. The Coulomb phase space f_C = 1.6887
+        # (Behrens-Buhring) and the endpoint Delta m_np are inputs of the rate law, held fixed;
+        # W_0 = Delta m_np / m_e, so f_0 moves with m_e.
+        obs["g_a_zero"] = eval_obs(
+            "g_a_zero", lambda me, q, mpi: _g_a_zero_at(q), mpf("1.263"), mpf("0.010"), None
+        )
+        obs["g_a_shared_g"] = eval_obs(
+            "g_a_shared_g", lambda me, q, mpi: _g_a_shared_g_at(q), mpf("1.263"), mpf("0.010"), None
+        )
+        obs["v_ud_cayley"] = eval_obs(
+            "v_ud_cayley", lambda me, q, mpi: mp.sqrt(_v_ud_sq_at(q)), mpf("0.97373"), mpf("0.00031"), None
+        )
+        obs["v_us_cayley"] = eval_obs(
+            "v_us_cayley",
+            lambda me, q, mpi: mp.sqrt(mpf(1) - _v_ud_sq_at(q)),
+            mpf("0.22431"),
+            mpf("0.00085"),
+            None,
+        )
+        # CODATA 2022 moments in nuclear magnetons, as in
+        # computations/probes/magnetic_moment_definition/magnetic_moment_definition_probe.py.
+        mu_p_nm: mpf = mpf(_codata.value_str("proton mag. mom. to nuclear magneton ratio"))
+        mu_n_nm: mpf = mpf(_codata.value_str("neutron mag. mom. to nuclear magneton ratio"))
+        mu_ratio_exp: mpf = mu_p_nm / mu_n_nm
+        sigma_mu_ratio: mpf = abs(mu_ratio_exp) * mp.sqrt(
+            (mpf("0.00000000082") / mu_p_nm) ** 2 + (mpf("0.00000045") / mu_n_nm) ** 2
+        )
+        obs["mu_p_mu_n"] = eval_obs(
+            "mu_p_mu_n", lambda me, q, mpi: _mu_p_over_mu_n_at(q), mu_ratio_exp, sigma_mu_ratio, None
+        )
+        hbar_mev_s: mpf = mpf(_codata.codata("planck constant").value_str) / (
+            mpf(2) * mp.pi * mpf(_codata.codata("elementary charge").value_str) * mpf(10) ** 6
+        )
+        f_c_bb: mpf = mpf("1.6887")
+        tau_n_exp: mpf = mpf("878.4")
+        sigma_tau_n_exp: mpf = mpf("0.5")
+        obs["tau_n_bare_s"] = eval_obs(
+            "tau_n_bare_s",
+            lambda me, q, mpi: mpf(1) / (
+                _tau_n_rate_prefactor_at(me, q, vol41, hbar_mev_s) * _f0_phase_space(dm_np_exp / me)
+            ),
+            tau_n_exp,
+            sigma_tau_n_exp,
+            "s",
+        )
+        obs["tau_n_coulomb_s"] = eval_obs(
+            "tau_n_coulomb_s",
+            lambda me, q, mpi: mpf(1) / (_tau_n_rate_prefactor_at(me, q, vol41, hbar_mev_s) * f_c_bb),
+            tau_n_exp,
+            sigma_tau_n_exp,
+            "s",
+        )
+        # Outer dressing delta_out = (alpha/2pi) gbar, model alpha (Form B), gbar the Sirlin
+        # average read from the outer-RC probe witness (it depends on m_N/m_e and E_m/m_e only).
+        orc_path = HERE / "probes" / "neutron-outer-rc-and-ft-ratio-probe.witness.json"
+        gbar_val: mpf = mpf(json.loads(orc_path.read_text())["data"]["outer_correction"]["gbar"])
+        obs["tau_n_outer_s"] = eval_obs(
+            "tau_n_outer_s",
+            lambda me, q, mpi: mpf(1) / (
+                _tau_n_rate_prefactor_at(me, q, vol41, hbar_mev_s) * f_c_bb
+                * (mpf(1) + gbar_val / (mpf(2) * mp.pi * _alpha_em_inv_form_b_at(q)))
+            ),
+            tau_n_exp,
+            sigma_tau_n_exp,
+            "s",
+        )
+
         # Table A.4: Benchmark nuclides from vendored AME2020 with constituent-sum Frechet-Jacobian floor
         ame_idx = _load_ame_index()
         nuclide_benchmarks = [
@@ -856,9 +978,10 @@ def save_witness(res: dict[str, Any]) -> Path:
         w.add_data("nuclide_summary", res["nuclide_summary"])
 
         # Falsifiable 80-dps precision and round-trip assertions
+        from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
         p_rt_resid = abs(
             mpf(res["observables"]["m_p_MeV"]["pred"])
-            - mpf("0.51099895069") * mpf("1836.152673426")
+            - +_CODATA_M_E * mpf("1836.152673426")
         )
         w.add_assertion(
             "proton_pin_roundtrip_80dps",

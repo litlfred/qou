@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T21:46:59.154Z",
+  "generated": "2026-12-19T13:03:01.870Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -148,9 +148,9 @@
     },
     {
       "slug": "annular-particle-label",
-      "chapter": "mass-endomorphism",
-      "chapterTitle": "The Mass Endomorphism",
-      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Hadrons: mesons and baryons",
       "block": "def:annular-particle-label",
       "kind": "definition",
       "lean": "qou:QOU.MassTheory.InvariantsBeyondMassTrace.AnnularParticleLabel"
@@ -175,9 +175,9 @@
     },
     {
       "slug": "antiparticle-mass-readout",
-      "chapter": "mass-endomorphism",
-      "chapterTitle": "The Mass Endomorphism",
-      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:antiparticle-mass-readout",
       "kind": "definition",
       "lean": "qou:QOU.MassTheory.InvariantsBeyondMassTrace.AntiparticleReadout"
@@ -319,9 +319,9 @@
     },
     {
       "slug": "big-bang-state",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Jet horizons and aeon adjacency",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Gravity and horizons",
       "block": "def:big-bang-state",
       "kind": "definition",
       "lean": "qou:QOU.BigBangState"
@@ -346,9 +346,9 @@
     },
     {
       "slug": "boltzmann-constant",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Braid-partition ideal gas law and atomic partition sums",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Heat, entropy and temperature",
       "block": "def:boltzmann-constant",
       "kind": "definition",
       "lean": "qou:QOU.Information.thermalEnergy"
@@ -832,9 +832,9 @@
     },
     {
       "slug": "chebyshev-torus-coefficients",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Chebyshev crossing coefficients and inter-shell torus operators",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Torus Links, Crossing Coefficients, and Composite Stability",
       "block": "def:chebyshev-torus-coefficients",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.chebyshevTorusCoefficients"
@@ -895,9 +895,9 @@
     },
     {
       "slug": "classical-riemann-zeta",
-      "chapter": "stochastic-mechanics",
-      "chapterTitle": "Stochastic Mechanics",
-      "section": "Classical limit: implications",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The classical limit",
       "block": "def:classical-riemann-zeta",
       "kind": "definition",
       "lean": "qou:QOU.AlgebraicSubstrate.ClassicalRiemannZeta"
@@ -1291,9 +1291,9 @@
     },
     {
       "slug": "decay-functional",
-      "chapter": "observations",
-      "chapterTitle": "Physical Observations",
-      "section": "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "The weak bosons and the Higgs",
       "block": "def:decay-functional-weight-trace",
       "kind": "definition",
       "lean": "qou:QOU.Nuclear.BetaDecayConjectureAudit.weightTraceFunctional"
@@ -1302,7 +1302,7 @@
       "slug": "delta-q-decoration",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      "section": "The $q$-dimension decoration of torus knots",
       "block": "def:delta-q-decoration",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.delta_q"
@@ -1417,9 +1417,9 @@
     },
     {
       "slug": "double-slit-q-phase",
-      "chapter": "observations",
-      "chapterTitle": "Physical Observations",
-      "section": "Double-slit experiment",
+      "chapter": "measurement-observation",
+      "chapterTitle": "Measurement and Observation",
+      "section": "State-bundle initial conditions and projective observation",
       "block": "def:double-slit-q-phase",
       "kind": "definition",
       "lean": "qou:QOU.Experimental.double_slit_q_phase"
@@ -1813,9 +1813,9 @@
     },
     {
       "slug": "gibbs-weight",
-      "chapter": "observations",
-      "chapterTitle": "Physical Observations",
-      "section": "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations",
+      "chapter": "stochastic-mechanics",
+      "chapterTitle": "Stochastic Mechanics",
+      "section": "The stochastic reading",
       "block": "def:gibbs-weight",
       "kind": "definition",
       "lean": "qou:QOU.Nuclear.GibbsVertexState.gibbsUp"
@@ -1921,9 +1921,9 @@
     },
     {
       "slug": "gravitational-constant",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Information-geometric gravitational coupling and Reeb Julia Hausdorff dimension",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Gravity and horizons",
       "block": "def:gravitational-constant",
       "kind": "definition",
       "lean": "qou:QOU.Information.gravitationalConstant"
@@ -1993,9 +1993,9 @@
     },
     {
       "slug": "gs-quotient-ideals-i8-i9",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Quotient ideals $I_8, I_9$ and palindromic valley histograms",
+      "chapter": "mass-theory",
+      "chapterTitle": "Mass Analysis",
+      "section": "Gröbner–Shirshov Axiomatic Backing",
       "block": "def:gs-quotient-ideals-I8-I9",
       "kind": "definition",
       "lean": "qou:QOU.OptimalNF.GSQuotientIdealsI8I9"
@@ -2047,18 +2047,18 @@
     },
     {
       "slug": "hadron-half-life",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Hadron half-life, KMS passivity, and linking-density self-deformation",
+      "chapter": "nuclear-interactions",
+      "chapterTitle": "Nuclear Interactions and Binding",
+      "section": "Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction",
       "block": "def:hadron-half-life",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.hadron_half_life"
     },
     {
       "slug": "hadron-q-self-correction",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Hadron half-life, KMS passivity, and linking-density self-deformation",
+      "chapter": "nuclear-interactions",
+      "chapterTitle": "Nuclear Interactions and Binding",
+      "section": "Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction",
       "block": "def:hadron-q-self-correction",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.hadron_q_self_correction"
@@ -2236,9 +2236,9 @@
     },
     {
       "slug": "information-bandwidth",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Discrete Reeb clock and Planck bandwidth",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The Reeb clock",
       "block": "def:information-bandwidth",
       "kind": "definition",
       "lean": "qou:QOU.Information.informationBandwidth"
@@ -2254,9 +2254,9 @@
     },
     {
       "slug": "information-theoretic-time",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Discrete Reeb clock and Planck bandwidth",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The Reeb clock",
       "block": "def:information-theoretic-time",
       "kind": "definition",
       "lean": "qou:QOU.informationTheoreticTime"
@@ -2281,9 +2281,9 @@
     },
     {
       "slug": "inter-shell-operator",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Chebyshev crossing coefficients and inter-shell torus operators",
+      "chapter": "nuclear-interactions",
+      "chapterTitle": "Nuclear Interactions and Binding",
+      "section": "Nuclear Binding Regimes and Magic Numbers",
       "block": "def:inter-shell-operator",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.InterShellOperator"
@@ -2416,9 +2416,9 @@
     },
     {
       "slug": "labelled-mass-trace",
-      "chapter": "mass-endomorphism",
-      "chapterTitle": "The Mass Endomorphism",
-      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:labelled-mass-trace",
       "kind": "definition",
       "lean": "qou:QOU.MassTheory.LabelledMassTrace.labelledMass"
@@ -3442,18 +3442,18 @@
     },
     {
       "slug": "ns-obstruction",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The Navier--Stokes obstruction",
       "block": "def:ns-obstruction",
       "kind": "definition",
       "lean": "qou:NSObstruction"
     },
     {
       "slug": "ns-regular-qou",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "Levi vorticity twist and NS-regular observability",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The Navier--Stokes obstruction",
       "block": "def:ns-regular-qou",
       "kind": "definition",
       "lean": "qou:QOU.GaugeFieldFluidDynamics.BoundaryObservability"
@@ -3469,9 +3469,9 @@
     },
     {
       "slug": "nucleon-decay-elements",
-      "chapter": "observations",
-      "chapterTitle": "Physical Observations",
-      "section": "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations",
+      "chapter": "nuclear-interactions",
+      "chapterTitle": "Nuclear Interactions and Binding",
+      "section": "Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction",
       "block": "def:nucleon-elements-gamma-gamma-base",
       "kind": "definition",
       "lean": "qou:QOU.Nuclear.BetaDecayConjectureAudit.nucleonElementsAreGammaGammaBase_of_def"
@@ -3577,18 +3577,18 @@
     },
     {
       "slug": "one-dim-qou-channel",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Optical Fibres and 1D Quantum Channels",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Computation and channels",
       "block": "def:one-dim-qou-channel",
       "kind": "definition",
       "lean": "qou:QOU.Information.OneDimChannel"
     },
     {
       "slug": "operational-entropy",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Golden Ratio, Julia Sets, and Discrete Dynamics",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The Reeb clock",
       "block": "def:operational-entropy",
       "kind": "definition",
       "lean": "qou:QOU.Information.operationalEntropy"
@@ -3712,9 +3712,9 @@
     },
     {
       "slug": "planck-time",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Discrete Reeb clock and Planck bandwidth",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The Reeb clock",
       "block": "def:planck-time",
       "kind": "definition",
       "lean": "qou:QOU.planckTime"
@@ -3903,7 +3903,7 @@
       "slug": "q-dimension-layer",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      "section": "The $q$-dimension decoration of torus knots",
       "block": "def:q-dimension-layer",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.qDimensionLayer"
@@ -4047,7 +4047,7 @@
       "slug": "q-value",
       "chapter": "nuclear-interactions",
       "chapterTitle": "Nuclear Interactions and Binding",
-      "section": "The $\\mathfrak{Q}_\\beta$ Spectral Bridge, Silver-Ratio Degeneracy, and Deficit Observability",
+      "section": "Deeper Brane-Tower Terms and Deficit Observability",
       "block": "def:Q-value-transition",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.QqValue.value"
@@ -4108,9 +4108,9 @@
     },
     {
       "slug": "quantum-entropy",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Thermodynamic quantum entropy and Landauer--KMS passivity",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Heat, entropy and temperature",
       "block": "def:quantum-entropy",
       "kind": "definition",
       "lean": "qou:QOU.Information.IdealGasSiteCounting.hasDerivAt_freeEnergy_temp"
@@ -4207,9 +4207,9 @@
     },
     {
       "slug": "quantum-temperature",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Thermodynamic quantum entropy and Landauer--KMS passivity",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Heat, entropy and temperature",
       "block": "def:quantum-temperature",
       "kind": "definition",
       "lean": "qou:QOU.Information.quantumTemperature"
@@ -4900,18 +4900,18 @@
     },
     {
       "slug": "schwinger-measure-unit",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Categorical fine-structure and color falsifiability",
+      "chapter": "information-theory",
+      "chapterTitle": "Information-Theoretic Perspectives",
+      "section": "Horizon functors and conformal cyclic boundaries",
       "block": "def:schwinger-measure-unit",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.SchwingerMeasureUnit.density"
     },
     {
       "slug": "sector-labelled-mass",
-      "chapter": "mass-endomorphism",
-      "chapterTitle": "The Mass Endomorphism",
-      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:sector-labelled-mass",
       "kind": "definition",
       "lean": "qou:QOU.QBeta.FlavourC1LabelledTrace.refinedLabelledMass"
@@ -4954,9 +4954,9 @@
     },
     {
       "slug": "skein-resolution-obstruction",
-      "chapter": "stochastic-mechanics",
-      "chapterTitle": "Stochastic Mechanics",
-      "section": "Wigner obstruction reduction and twisted Hochschild tables",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The classical limit",
       "block": "def:skein-resolution-obstruction",
       "kind": "definition",
       "lean": "qou:QOU.BraidsAndKnots.SkeinResolutionObstruction"
@@ -5179,9 +5179,9 @@
     },
     {
       "slug": "tau-decay-q-value",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Pair production and knot-operator selection",
+      "chapter": "nuclear-interactions",
+      "chapterTitle": "Nuclear Interactions and Binding",
+      "section": "Typed Garside Element and Gram-Weighted $\\mathcal{Q}_q$-Value",
       "block": "def:tau-decay-q-value",
       "kind": "definition",
       "lean": "qou:QOU.TauDecay.qValue"
@@ -5271,7 +5271,7 @@
       "slug": "torus-knot-top-channel-decoration",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      "section": "The $q$-dimension decoration of torus knots",
       "block": "def:torus-knot-top-channel-decoration",
       "kind": "definition",
       "lean": "qou:QOU.TorusKnotTopChannel.topChannelDecoration"
@@ -5376,6 +5376,15 @@
       "lean": "qou:QOU.StandardModel.Particles.upQuark"
     },
     {
+      "slug": "vacuum-algebra",
+      "chapter": "quantum-universes",
+      "chapterTitle": "Quantum Universes",
+      "section": "Uniqueness and the $\\mathrm{SU}(2)$ realisation",
+      "block": "def:fundamental-object",
+      "kind": "definition",
+      "lean": "qou:QOU.FundamentalObject"
+    },
+    {
       "slug": "vacuum-monoid",
       "chapter": "notation",
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
@@ -5392,15 +5401,6 @@
       "block": "rem:glossary-vacuum-monoid",
       "kind": "remark",
       "lean": null
-    },
-    {
-      "slug": "vacuum-ring",
-      "chapter": "quantum-universes",
-      "chapterTitle": "Quantum Universes",
-      "section": "Uniqueness and the $\\mathrm{SU}(2)$ realisation",
-      "block": "def:fundamental-object",
-      "kind": "definition",
-      "lean": "qou:QOU.FundamentalObject"
     },
     {
       "slug": "valuation",
@@ -5440,9 +5440,9 @@
     },
     {
       "slug": "vertex-factor",
-      "chapter": "observations",
-      "chapterTitle": "Physical Observations",
-      "section": "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations",
+      "chapter": "stochastic-mechanics",
+      "chapterTitle": "Stochastic Mechanics",
+      "section": "The stochastic reading",
       "block": "def:vertex-factor",
       "kind": "definition",
       "lean": "qou:QOU.Nuclear.GibbsVertexState.legWeight"
@@ -5636,10 +5636,6 @@
     "row-tau-n-outer": [
       "prose:accuracy-dashboard",
       "prose:accuracy-dashboard"
-    ],
-    "vacuum-ring": [
-      "rem:glossary-vacuum-monoid",
-      "def:fundamental-object"
     ]
   }
 }

@@ -1331,6 +1331,157 @@ def solve_operator_selection_lp(
     )
 
 
+def solve_gram_cover_lp(c, G, b, *, dps: int = 50, dual_tol: str = "1e-30",
+                        max_pivots: int = 20000) -> dict:
+    """Exact-precision primal AND dual of the gram-cover LP (bean qou-4wlw).
+
+        primal:  min c.x   s.t.  G x >= b,  x >= 0
+        dual:    max b.y   s.t.  G^T y <= c, y >= 0
+
+    This is the form the positive-sector probes solve (``b = G v``). It has no
+    net row, so it has no ``y0_star``; the result says so with
+    ``lp_form: "gram-cover"``, which ``verify_dual_present`` reads.
+
+    Solved by a dense two-phase simplex in mpmath at ``dps`` digits with
+    Bland's rule, so degenerate programs (the rank-deficient Gram matrices
+    these probes are ABOUT) cannot cycle. No float64 solver is involved:
+    ``backend`` is ``"mpmath-simplex"``. Inputs may be strings, mpf or
+    floats; ``input_precision`` records ``"float64"`` when any input was a
+    float, because the solve is then exact for the float data, not for the
+    quantity the float approximates.
+
+    Returns a dict with ``x_star``, ``y_star`` (decimal strings),
+    ``active_set`` = {i : y_i > dual_tol}, ``primal_obj``, ``dual_obj``,
+    ``duality_gap`` and the three KKT residuals, all measured at ``dps``.
+    Raises ``ValueError`` on an infeasible or unbounded program.
+    """
+    import mpmath as mp  # noqa: PLC0415
+
+    def _is_float(v) -> bool:
+        return isinstance(v, (float, np.floating))
+
+    flat = [v for row in G for v in row] + list(c) + list(b)
+    input_precision = "float64" if any(_is_float(v) for v in flat) else "exact-or-mpf"
+
+    with mp.workdps(dps + 10):
+        def M(v):
+            return mp.mpf(repr(float(v))) if _is_float(v) else mp.mpf(v)
+
+        Gm = [[M(v) for v in row] for row in G]
+        cm = [M(v) for v in c]
+        bm = [M(v) for v in b]
+        m, n = len(Gm), len(cm)
+        tol = mp.mpf(10) ** (-(dps + 5))
+
+        # Standard form: G x - s + a = b (rows flipped so b >= 0), with
+        # columns x (n), surplus s (m), artificial a (m).
+        sign = [(-1 if bi < 0 else 1) for bi in bm]
+        N = n + 2 * m
+        T = []
+        for i in range(m):
+            row = [sign[i] * Gm[i][j] for j in range(n)]
+            row += [(-sign[i] if k == i else mp.mpf(0)) for k in range(m)]
+            row += [(mp.mpf(1) if k == i else mp.mpf(0)) for k in range(m)]
+            row.append(sign[i] * bm[i])
+            T.append(row)
+        basis = [n + m + i for i in range(m)]
+
+        def pivot(r, col):
+            pv = T[r][col]
+            T[r] = [v / pv for v in T[r]]
+            for i in range(m):
+                if i != r and T[i][col] != 0:
+                    f = T[i][col]
+                    T[i] = [vi - f * vr for vi, vr in zip(T[i], T[r])]
+            basis[r] = col
+
+        def run(cost, allowed):
+            for _ in range(max_pivots):
+                cb = [cost[j] for j in basis]
+                red = [cost[j] - mp.fsum(cb[i] * T[i][j] for i in range(m))
+                       for j in range(N)]
+                enter = next((j for j in range(N)
+                              if allowed(j) and j not in basis and red[j] < -tol), None)
+                if enter is None:
+                    return
+                ratios = [(T[i][-1] / T[i][enter], basis[i], i)
+                          for i in range(m) if T[i][enter] > tol]
+                if not ratios:
+                    raise ValueError("gram-cover LP is unbounded")
+                best = min(r[0] for r in ratios)
+                r = min((bi, i) for q, bi, i in ratios if q - best <= tol)[1]
+                pivot(r, enter)
+            raise ValueError(f"simplex did not terminate in {max_pivots} pivots")
+
+        # Phase I: minimise the sum of artificials.
+        cost1 = [mp.mpf(0)] * (n + m) + [mp.mpf(1)] * m
+        run(cost1, lambda j: True)
+        if mp.fsum(T[i][-1] for i in range(m) if basis[i] >= n + m) > tol:
+            raise ValueError("gram-cover LP is infeasible")
+        # Drive any (zero-level) artificial out of the basis where possible.
+        for i in range(m):
+            if basis[i] >= n + m:
+                col = next((j for j in range(n + m) if abs(T[i][j]) > tol), None)
+                if col is not None:
+                    pivot(i, col)
+        # Phase II on x and s only.
+        cost2 = list(cm) + [mp.mpf(0)] * (2 * m)
+        run(cost2, lambda j: j < n + m)
+
+        x = [mp.mpf(0)] * n
+        for i, j in enumerate(basis):
+            if j < n:
+                x[j] = T[i][-1]
+        # Duals from the final basis. Row i was multiplied by sign_i and its
+        # surplus column is -sign_i e_i, so the surplus reduced cost is
+        # sign_i * pi_i with pi = c_B B^-1 for the flipped rows, and the dual
+        # of the ORIGINAL row is sign_i * pi_i: the reduced cost itself.
+        cb = [cost2[j] for j in basis]
+        y = []
+        for k in range(m):
+            col = n + k
+            red = cost2[col] - mp.fsum(cb[i] * T[i][col] for i in range(m))
+            y.append(red)
+
+        primal = mp.fsum(ci * xi for ci, xi in zip(cm, x))
+        dual = mp.fsum(bi * yi for bi, yi in zip(bm, y))
+        gap = abs(primal - dual)
+        primal_res = max([mp.mpf(0)] + [bm[i] - mp.fsum(Gm[i][j] * x[j] for j in range(n))
+                                       for i in range(m)] + [-xi for xi in x])
+        dual_res = max([mp.mpf(0)] + [mp.fsum(Gm[i][j] * y[i] for i in range(m)) - cm[j]
+                                     for j in range(n)] + [-yi for yi in y])
+        comp = max([mp.mpf(0)] + [abs(y[i] * (mp.fsum(Gm[i][j] * x[j] for j in range(n)) - bm[i]))
+                                 for i in range(m)])
+        dt = mp.mpf(dual_tol)
+        nstr = lambda v: mp.nstr(v, dps)  # noqa: E731
+        return {
+            "lp_form": "gram-cover",
+            "lp_statement": "min c.x s.t. G x >= b, x >= 0; dual max b.y s.t. G^T y <= c, y >= 0",
+            "backend": "mpmath-simplex",
+            "precision_bits": int(mp.ceil(dps * mp.log(10, 2))),
+            "input_precision": input_precision,
+            "x_star": [nstr(v) for v in x],
+            "y_star": [nstr(v) for v in y],
+            "active_set": [i for i in range(m) if y[i] > dt],
+            "primal_obj": nstr(primal),
+            "dual_obj": nstr(dual),
+            "duality_gap": mp.nstr(gap, 5),
+            "primal_infeasibility": mp.nstr(primal_res, 5),
+            "dual_infeasibility": mp.nstr(dual_res, 5),
+            "complementary_slackness": mp.nstr(comp, 5),
+        }
+
+
+def _has_gram_cover(obj) -> bool:
+    if isinstance(obj, dict):
+        if obj.get("lp_form") == "gram-cover":
+            return True
+        return any(_has_gram_cover(v) for v in obj.values())
+    if isinstance(obj, list):
+        return any(_has_gram_cover(v) for v in obj)
+    return False
+
+
 def verify_dual_present(witness_path: str | Path) -> dict:
     """Validate that an operator-selection witness JSON includes dual.
 
@@ -1439,7 +1590,14 @@ def verify_dual_present(witness_path: str | Path) -> dict:
                 _scan(item, f"{path}[{i}]")
 
     _scan(data)
-    missing = REQUIRED - found
+    # A gram-cover LP (`min c.x s.t. Gx >= b, x >= 0`, from
+    # `solve_gram_cover_lp`) has no net row, so it has no y0_star to report.
+    # Only a witness that SAYS it is that form is excused; the excuse is not
+    # a default (bean qou-4wlw).
+    if _has_gram_cover(data):
+        missing = (REQUIRED - {"y0_star"}) - found
+    else:
+        missing = REQUIRED - found
     has_active = bool(found & OPTIONAL_ALIASES)
     if not has_active:
         missing.add("active_set OR active_constraints OR active_channels")

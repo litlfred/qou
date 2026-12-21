@@ -245,6 +245,8 @@ def main():
     from qou_substrate.constants import Q_50_DIGIT_STR as _Q0_STAMP  # noqa: E402
     witness.update({"q0Anchor": "proton", "q0Value": _Q0_STAMP,
                  "q0AnchorReason": "evaluates at P.mtc.q_at, the proton default"})
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+    _WB_prov.stamp_staleness_metadata(witness, script_path=__file__, engine=witness.get("engine") or "python")
     atomic_write_json(os.path.join(HERE, "probe.witness.json"), witness)
 
 
