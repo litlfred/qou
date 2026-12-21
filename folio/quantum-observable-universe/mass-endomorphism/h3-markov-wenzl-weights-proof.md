@@ -41,13 +41,16 @@ $$
 
 Comparing with the closed form
 $\mathrm{tr}_M(\beta_{\mathrm{Bor}}) = (4 + h^2 - 3h^4 - h^6)/(h^2+4)
-= 1 - (3h^4 + h^6)/(h^2 + 4)$, and noting $3h^4 + h^6 \neq 0$ for
-$h \neq 0$:
+= 1 - (3h^4 + h^6)/(h^2 + 4)$, and noting that
+$3h^4 + h^6 = h^4\,[3]_q$ is invertible when $h$ and $[3]_q$ are:
 
 $$
   y_{(2,1)}(q) \;=\; \frac{1}{h^2 + 4} \;=\; \frac{1}{[2]_q^{2}}
-  \qquad\text{(uniquely, for all } q \neq 1\text{; at } q = 1 \text{ take the specialisation } 1/4\text{)}.
+  \qquad\text{(uniquely, when } h \text{ and } [3]_q \text{ are invertible)}.
 $$
+
+The formula itself holds wherever $[2]_q$ is invertible, by the direct computation on
+the normal-form basis in the Lean proof; at $q = 1$ it gives $1/4$.
 
 Then Step 2 gives $y_{(3)} = 1 - 2/[2]_q^2 = ([2]_q^2 - 2)/[2]_q^2
 = [4]_q / [2]_q^3$ using Step 1's identity.
@@ -68,7 +71,8 @@ that the fibre braiding is the standard one, on which the $q$-antisymmetriser
 of $\mathrm{H}_3(q)$ acts as zero on $V^{\otimes 3}$, as in
 [the exclusion remark](#rem:exclusion-forces-convention-d). Over a domain, and
 for a free fibre, it follows from the coform once the crossing satisfies a
-Hecke relation whose second eigenvalue $p$ has $p^4 \neq 1$. That relation
+Hecke relation with two eigenvalues: the one that condition 5 gives the volume
+form, and $p$ with $p^4 \neq 1$. That relation
 remains a premise: it is not one of the axioms.
 
 The reason is a quarter turn. Write $B$ for the crossing of $V$ with itself,
@@ -85,24 +89,25 @@ the formula for $B^{-1}$ by $B$ gives a linear relation between $B$, $1$ and
 $U$, and eliminating $U$ leaves $(1 - p^3 s^{-1})(B + s^{-1}) = 0$. The crossing
 is not a scalar, since a scalar crossing would make $V \otimes V$ factor through
 $\mathbf 1$, which rank two forbids. So over a domain, where the free
-fibre makes the endomorphisms of $V \otimes V$ torsion-free, $s = p^3$. If also
+fibre makes the endomorphisms of $V \otimes V$ torsion-free, $s = p^3$
+(`QOU.QuantumObservableUniverse.twistScalar_eq_cube`). If also
 $p^4 \neq 1$, the linear relation can be solved for $B$:
 
 $$
   B \;=\; p + p^{-1}\,U ,
 $$
 
-the Kauffman crossing. With $q = p^2$ the generators of $\mathrm{H}_3(q)$ act
+the Kauffman crossing (`QOU.QuantumObservableUniverse.braiding_eq_kauffman`). With $q = p^2$ the generators of $\mathrm{H}_3(q)$ act
 as $pB_i = q + U_i$. Expanding the $q$-antisymmetriser in the $U_i$ and using
 $U_i^2 = -[2]_q\,U_i$ and $U_1U_2U_1 = U_1$, every coefficient cancels, so it
 acts as zero on $V^{\otimes 3}$
 (`QOU.QuantumObservableUniverse.antisymmetriser_eq_zero`). This is what the
 trace needs in order to factor through $\mathrm{TL}_3$. Rank two without the
 coform would not be enough. The $\mathrm{GL}(1|1)$-type Hecke crossing also acts
-on a rank-two fibre, and a direct computation, not part of the Lean proof, shows
+on a rank-two fibre, and, with $q$ now its own Hecke parameter, a direct computation, not part of the Lean proof, shows
 that its $q$-antisymmetriser has entries such as $1 + q^{-2}$. For
 $q^4 \neq 1$ it is therefore non-zero, and by the argument above this crossing
-admits no such coform. The monoidal categories with the fusion rules of
+admits no such coform. The semisimple rigid monoidal categories with the fusion rules of
 $\mathrm{SL}_N$ are classified in \cite{kazhdanwenzl1993}; the argument here
 uses neither that classification nor the fusion rules.
 $\square$
