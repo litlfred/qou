@@ -130,7 +130,7 @@
   "QOU/Transcendental/BraidKnotOctonion/WhiteheadLemma1RootOfUnityKashaev.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/WhiteheadLemma4Reduction.lean": 3,
   "QOU/Transcendental/BraidKnotOctonion/WhiteheadLinkScaffold.lean": 3,
-  "QOU/Transcendental/BraidKnotOctonion/WhiteheadLowerRate.lean": 3,
+  "QOU/Transcendental/BraidKnotOctonion/WhiteheadLowerRate.lean": 0,
   "QOU/Transcendental/BraidKnotOctonion/WhiteheadMasterErrRate.lean": 0,
   "QOU/Transcendental/BraidKnotOctonion/WhiteheadPhaseAlgebra.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/WhiteheadVolumeConjecture.lean": 0,
