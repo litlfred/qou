@@ -3937,6 +3937,8 @@ import QOU.Transcendental.BringsSurface.ChartStep.IsCyclicStabilizerOfChart
 import QOU.Transcendental.BringsSurface.ConditionalClasses
 import QOU.Transcendental.BringsSurface.ConditionalCorollaries
 import QOU.Transcendental.BringsSurface.IdentityTheorem
+import QOU.Transcendental.BringsSurface.IdentityTheorem.IsCyclicStabilizerOfFaithful
+import QOU.Transcendental.BringsSurface.IdentityTheorem.IsCyclicStabilizer
 import QOU.Transcendental.BringsSurface.LogTraceCharacterisation
 import QOU.Transcendental.BringsSurface.LogUniquenessContinuous
 import QOU.Transcendental.BringsSurface.LogUniquenessMonotone
