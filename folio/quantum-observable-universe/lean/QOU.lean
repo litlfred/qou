@@ -4097,6 +4097,8 @@ import QOU.Transcendental.FluidDynamics.GeometricDepletion
 import QOU.Transcendental.FluidDynamics.KhesinHelicityR3
 import QOU.Transcendental.FluidDynamics.LambCalculusArchimedean
 import QOU.Transcendental.FluidDynamics.LogMeanChainRule
+import QOU.Transcendental.FluidDynamics.LogMeanChainRule.ChainRuleEdge
+import QOU.Transcendental.FluidDynamics.LogMeanChainRule.ChainRuleDiv
 import QOU.Transcendental.FluidDynamics.ReebBeltramiRegularFlow
 import QOU.Transcendental.FluidDynamics.burgers_core_strain_cap
 import QOU.Transcendental.FluidDynamics.levi_growth_trichotomy
