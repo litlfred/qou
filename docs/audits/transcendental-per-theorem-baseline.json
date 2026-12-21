@@ -592,7 +592,7 @@
   "QOU/Transcendental/StandardModel/AlphaEmDysonChain.lean": 7,
   "QOU/Transcendental/StandardModel/AlphaEmT35Linchpin.lean": 2,
   "QOU/Transcendental/StandardModel/ElectroweakBosonThresholdsAndWeinberg.lean": 3,
-  "QOU/Transcendental/StandardModel/ElectroweakGmPeriodZeroModeScaleReal.lean": 3,
+  "QOU/Transcendental/StandardModel/ElectroweakGmPeriodZeroModeScaleReal.lean": 0,
   "QOU/Transcendental/StandardModel/ElectroweakVevFixedPointDecompositionReal.lean": 7,
   "QOU/Transcendental/StandardModel/FormBVersusCSTowerClassicalLimit.lean": 5,
   "QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean": 3,
