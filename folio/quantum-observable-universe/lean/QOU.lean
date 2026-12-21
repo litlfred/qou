@@ -5071,6 +5071,8 @@ import QOU.Transcendental.MathlibExt.EllipticAnnulusDescent.ExistsIntLogEq
 import QOU.Transcendental.MathlibExt.EllipticAnnulusDescent.AnnulusPullbackMeromorphicAtOrder
 import QOU.Transcendental.MathlibExt.EllipticAnnulusDescent.AnnulusPullbackMul
 import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding
+import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding.CircleIntegralLogDerivDilation
+import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding.AnnulusDivisorSumEqZero
 import QOU.Transcendental.MathlibExt.EllipticDivisorDegree
 import QOU.Transcendental.MathlibExt.ExponentOfConvergence
 import QOU.Transcendental.MathlibExt.ExponentOfConvergence.DivisorBallEq
