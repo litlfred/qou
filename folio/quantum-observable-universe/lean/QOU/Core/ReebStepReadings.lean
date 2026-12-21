@@ -284,6 +284,102 @@ theorem frobenius_pairing_weights (ε : A →ₗ[R] A →ₗ[R] R) (u : Rˣ) (hu
   by_contra hne
   exact zpow_ne_one_of_one_lt hu hne h3
 
+
+/-! ### Schur–Weyl: the commutant of the torus preserves weights
+
+The Hecke (braiding) action on tensor powers commutes with the torus; that is the Schur–Weyl
+side.  `decompose_weightMap`: a weight map scales the `k`-th component by `w k`.
+`commutant_preserves_weight`: a linear map commuting with the Cartan step `φ_q`, `q > 1`, sends
+weight `m` into weight `m`. -/
+
+theorem decompose_weightMap (w : ℤ → R) (y : A) (k : ℤ) :
+    (DirectSum.decompose 𝒜 (weightMap 𝒜 w y) k : A) = w k • (DirectSum.decompose 𝒜 y k : A) := by
+  induction y using DirectSum.Decomposition.inductionOn 𝒜 with
+  | zero => simp
+  | @homogeneous j x =>
+    rw [weightMap_of_mem 𝒜 w x.2, DirectSum.decompose_smul, DirectSum.decompose_coe]
+    by_cases hjk : j = k
+    · subst hjk
+      simp [DirectSum.smul_apply, DirectSum.of_eq_same]
+    · simp [DirectSum.smul_apply, DirectSum.of_apply, hjk]
+  | add x y hx hy =>
+    rw [map_add, DirectSum.decompose_add, DirectSum.add_apply, Submodule.coe_add, hx,
+      DirectSum.decompose_add, DirectSum.add_apply, Submodule.coe_add, hy, smul_add]
+
+theorem commutant_preserves_weight [NoZeroSMulDivisors R A] (qU : Rˣ) (hq : 1 < (qU : R))
+    (T : A →ₗ[R] A) (hT : ∀ a, T (step 𝒜 qU a) = step 𝒜 qU (T a)) {m : ℤ} {x : A}
+    (hx : x ∈ 𝒜 m) : T x ∈ 𝒜 m := by
+  set y := T x
+  have hy : stepMap 𝒜 qU y = (((qU ^ m : Rˣ)) : R) • y := by
+    rw [← step_apply, ← hT, step_apply, stepMap_of_mem 𝒜 _ hx, map_smul]
+  have hcomp : ∀ k, k ≠ m → (DirectSum.decompose 𝒜 y k : A) = 0 := by
+    intro k hk
+    have h1 := decompose_weightMap 𝒜 (fun n => ((qU ^ n : Rˣ) : R)) y k
+    have h2 : (DirectSum.decompose 𝒜 (stepMap 𝒜 qU y) k : A)
+        = (((qU ^ m : Rˣ)) : R) • (DirectSum.decompose 𝒜 y k : A) := by
+      rw [hy, DirectSum.decompose_smul]; rfl
+    have h3 : ((((qU ^ k : Rˣ)) : R) - (((qU ^ m : Rˣ)) : R)) • (DirectSum.decompose 𝒜 y k : A) = 0 := by
+      rw [sub_smul, ← h2]
+      exact sub_eq_zero.mpr h1.symm
+    rcases smul_eq_zero.mp h3 with h4 | h4
+    · exfalso
+      have hu : qU ^ k = qU ^ m := Units.ext (sub_eq_zero.mp h4)
+      apply zpow_ne_one_of_one_lt hq (sub_ne_zero.mpr hk)
+      rw [zpow_sub, hu, mul_inv_cancel]
+    · exact h4
+  have hy' : DirectSum.decompose 𝒜 y = DirectSum.of (fun i => ↥(𝒜 i)) m (DirectSum.decompose 𝒜 y m) := by
+    ext k
+    by_cases hk : k = m
+    · subst hk; simp [DirectSum.of_eq_same]
+    · simp only [DirectSum.of_apply, dif_neg (Ne.symm hk), ZeroMemClass.coe_zero]
+      exact hcomp k hk
+  have : y = (DirectSum.decompose 𝒜 y m : A) := by
+    conv_lhs => rw [← (DirectSum.decompose 𝒜).symm_apply_apply y, hy']
+    rw [DirectSum.decompose_symm_of]
+  rw [this]
+  exact (DirectSum.decompose 𝒜 y m).2
+
+
+/-- **The antipode reverses weight.**  If `S` intertwines the Cartan step with its inverse,
+`S ∘ φ_q = φ_{q⁻¹} ∘ S` (the dual form of `S(K) = K⁻¹` for the group-like Cartan element `K`,
+which every Hopf antipode satisfies), then `S` sends weight `m` to weight `−m`.  This supplies
+the hypothesis of `antipode_charge_neg_one`. -/
+theorem antipode_reverses_weight [NoZeroSMulDivisors R A] (qU : Rˣ) (hq : 1 < (qU : R))
+    (S : A →ₗ[R] A) (hS : ∀ a, S (step 𝒜 qU a) = step 𝒜 qU⁻¹ (S a)) {m : ℤ} {x : A}
+    (hx : x ∈ 𝒜 m) : S x ∈ 𝒜 (-m) := by
+  set y := S x
+  have hy : stepMap 𝒜 qU⁻¹ y = (((qU ^ m : Rˣ)) : R) • y := by
+    rw [← step_apply, ← hS, step_apply, stepMap_of_mem 𝒜 _ hx, map_smul]
+  have hcomp : ∀ k, k ≠ -m → (DirectSum.decompose 𝒜 y k : A) = 0 := by
+    intro k hk
+    have h1 := decompose_weightMap 𝒜 (fun n => ((qU⁻¹ ^ n : Rˣ) : R)) y k
+    have h2 : (DirectSum.decompose 𝒜 (stepMap 𝒜 qU⁻¹ y) k : A)
+        = (((qU ^ m : Rˣ)) : R) • (DirectSum.decompose 𝒜 y k : A) := by
+      rw [hy, DirectSum.decompose_smul]; rfl
+    have h3 : ((((qU⁻¹ ^ k : Rˣ)) : R) - (((qU ^ m : Rˣ)) : R)) •
+        (DirectSum.decompose 𝒜 y k : A) = 0 := by
+      rw [sub_smul, ← h2]
+      exact sub_eq_zero.mpr h1.symm
+    rcases smul_eq_zero.mp h3 with h4 | h4
+    · exfalso
+      have hu : qU⁻¹ ^ k = qU ^ m := Units.ext (sub_eq_zero.mp h4)
+      have hne : -k - m ≠ 0 := by omega
+      apply zpow_ne_one_of_one_lt hq hne
+      rw [zpow_sub, zpow_neg, ← inv_zpow, hu, mul_inv_cancel]
+    · exact h4
+  have hy' : DirectSum.decompose 𝒜 y
+      = DirectSum.of (fun i => ↥(𝒜 i)) (-m) (DirectSum.decompose 𝒜 y (-m)) := by
+    ext k
+    by_cases hk : k = -m
+    · subst hk; simp [DirectSum.of_eq_same]
+    · simp only [DirectSum.of_apply, dif_neg (Ne.symm hk), ZeroMemClass.coe_zero]
+      exact hcomp k hk
+  have : y = (DirectSum.decompose 𝒜 y (-m) : A) := by
+    conv_lhs => rw [← (DirectSum.decompose 𝒜).symm_apply_apply y, hy']
+    rw [DirectSum.decompose_symm_of]
+  rw [this]
+  exact (DirectSum.decompose 𝒜 y (-m)).2
+
 end Ordered
 
 end QOU.Core.ReebStepReadings
