@@ -328,6 +328,16 @@
   },
   "computations/probes/fourth_order_1overz/score_fourth_order.py": {
    "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Scorer: extrapolates the partial-wave tail with Hurwitz zeta and compares with NIST. Same class as the six probes admitted by owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783; added after the card."
+  },
+  "computations/standard_model/higgs_prefactor_ew_tree/probe.py": {
+   "rootfind": "Preregistered comparison-only probe (PR #14095): mpmath values compared with measured values; feeds no paper value or proof. Owner card 2026-12-20 23:06Z, 'Exclude as comparison-only'.",
+   "precision": "Preregistered comparison-only probe (PR #14095): mpmath values compared with measured values; feeds no paper value or proof. Owner card 2026-12-20 23:06Z, 'Exclude as comparison-only'."
+  },
+  "computations/standard_model/higgs_premise_sources/probe.py": {
+   "precision": "Preregistered comparison-only probe (PR #14095): mpmath values compared with measured values; feeds no paper value or proof. Owner card 2026-12-20 23:06Z, 'Exclude as comparison-only'."
+  },
+  "computations/standard_model/higgs_self_coupling_words/probe.py": {
+   "precision": "Preregistered comparison-only probe (PR #14095): mpmath values compared with measured values; feeds no paper value or proof. Owner card 2026-12-20 23:06Z, 'Exclude as comparison-only'."
   }
  },
  "rust": {
