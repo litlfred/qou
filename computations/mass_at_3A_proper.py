@@ -492,7 +492,7 @@ def _cached_seminormal(shape: tuple[int, ...], q):
                 "dim": int(dim),
                 "n_sigmas": len(dense),
                 "syts": [{str(k): int(v) for k, v in d.items()} for d in syts],
-            }))
+            }, default=str))
     except Exception:
         pass
     return data
@@ -1571,7 +1571,7 @@ def mass_from_tower_safe(vols, *, cap_frac: float = 0.98,
 
     ``cross_mode`` selects the quadratic cross-term:
       "adjacent" — z² · Σ_{|i−j|=1} Φ_q(|V̂_i V̂_j|)  (standard
-                   conj:mass-endomorphism-tower form)
+                   ident:mass-endomorphism-tower form)
       "full"     — z² · Σ_{i<j}     Φ_q(|V̂_i V̂_j|)  (full
                    quadratic channel over all generator pairs;
                    each pair weighted by z² as in adjacent case)
@@ -1636,7 +1636,7 @@ def binding_3A_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1, q=None,
                        term: str = "tower_term") -> dict:
     """FULL-TOWER + H_{3A} binding.
 
-    Combines the Φ_q tower formula (conj:mass-endomorphism-tower)
+    Combines the Φ_q tower formula (ident:mass-endomorphism-tower)
     with H_{3A} Wedderburn character weighting on the per-generator
     V̂_i:
 
@@ -1737,7 +1737,7 @@ if __name__ == "__main__":
         description="H_{3A} Wedderburn-character binding (task-1 fix)")
     ap.add_argument("--max-A", type=int, default=6,
                     help="Max A to evaluate (p(3A) cost grows fast)")
-    ap.add_argument("--E0", type=float, default=E_0_CALIBRATION_MEV,
+    ap.add_argument("--E0", type=mpf, default=E_0_CALIBRATION_MEV,
                     help="Calibration E_0 in MeV "
                          "(default = β-decay Q = 0.78233356)")
     ap.add_argument("--verbose", "-v", action="store_true")
@@ -1781,7 +1781,7 @@ if __name__ == "__main__":
             print(f"  {name:>6} {A:>3} {3*A:>3} ERR: {e}")
             continue
         dt = time.time() - t0
-        M_total = A * float(M_P_MEV_VALIDATION)
+        M_total = A * M_P_MEV_VALIDATION
         dm = abs(r["B_MeV"] - B_AME) / M_total * 100
         print(f"  {name:>6} {A:>3} {3*A:>3} {r['n_partitions']:>6} "
               f"{float(abs(r['tr_M_atom'])):>14.6e} "
@@ -1808,7 +1808,7 @@ if __name__ == "__main__":
             print(f"  {name:>6} {A:>3} {3*A:>3} ERR: {e}")
             continue
         dt = time.time() - t0
-        M_total = A * float(M_P_MEV_VALIDATION)
+        M_total = A * M_P_MEV_VALIDATION
         dm = abs(r["B_MeV"] - B_AME) / M_total * 100
         print(f"  {name:>6} {A:>3} {3*A:>3} "
               f"{float(r['m_atom_tower_H3A']):>12.3e} "
@@ -1835,7 +1835,7 @@ if __name__ == "__main__":
             "(a) single-brane Markov trace: B = E_0 · (|tr_M_free| − "
             "|tr_M_atom|), tr_M(W) = Σ_λ w_λ · χ_λ(W) / d_λ;\n"
             "(b) FULL TOWER combining H_{3A} per-generator V̂_i with "
-            "conj:mass-endomorphism-tower Φ_q formula: per-gen "
+            "ident:mass-endomorphism-tower Φ_q formula: per-gen "
             "V̂_i = Σ_λ w_λ · χ_λ(W_i)/d_λ, then "
             "𝔪 = |Π V̂_i| + Σ Φ_q(|V̂_i|) + z² Σ_{adj} Φ_q(|V̂_i V̂_j|), "
             "and B = E_0 · (𝔪_free − 𝔪_atom).\n"

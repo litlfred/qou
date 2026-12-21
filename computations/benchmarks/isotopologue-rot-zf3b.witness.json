@@ -1,0 +1,85 @@
+{
+  "bean": "qou-zf3b",
+  "preregistration": "computations/benchmarks/PREREGISTRATION_isotopologue_rot_zf3b.md",
+  "inputs": {
+    "theta_h2o_deg": "104.719458728",
+    "B_pred_2H_MeV": "56957/50000",
+    "B_pred_16O_MeV": "117685407/1000000"
+  },
+  "rows": [
+    {
+      "route": "R1_constituent",
+      "obs": "O1_B(H2)/B(D2)",
+      "pred": "2.000814981",
+      "target": "1.998876611",
+      "rel": "0.0009697",
+      "bar": "0.0005446",
+      "passed": false
+    },
+    {
+      "route": "R1_constituent",
+      "obs": "O2_A(H2O)/A(D2O)",
+      "pred": "1.8006520",
+      "target": "1.8078516",
+      "rel": "-0.003982",
+      "bar": "0.03",
+      "passed": true
+    },
+    {
+      "route": "R1_constituent",
+      "obs": "O2_B(H2O)/B(D2O)",
+      "pred": "2.0008150",
+      "target": "1.9953361",
+      "rel": "0.002746",
+      "bar": "0.03",
+      "passed": true
+    },
+    {
+      "route": "R1_constituent",
+      "obs": "O2_C(H2O)/C(D2O)",
+      "pred": "1.9315868",
+      "target": "1.9162900",
+      "rel": "0.007982",
+      "bar": "0.03",
+      "passed": true
+    },
+    {
+      "route": "R2_production_binding",
+      "obs": "O1_B(H2)/B(D2)",
+      "pred": "1.999601559",
+      "target": "1.998876611",
+      "rel": "0.0003627",
+      "bar": "0.0005446",
+      "passed": true
+    },
+    {
+      "route": "R2_production_binding",
+      "obs": "O2_A(H2O)/A(D2O)",
+      "pred": "1.7985182",
+      "target": "1.8078516",
+      "rel": "-0.005163",
+      "bar": "0.03",
+      "passed": true
+    },
+    {
+      "route": "R2_production_binding",
+      "obs": "O2_B(H2O)/B(D2O)",
+      "pred": "1.9996016",
+      "target": "1.9953361",
+      "rel": "0.002138",
+      "bar": "0.03",
+      "passed": true
+    },
+    {
+      "route": "R2_production_binding",
+      "obs": "O2_C(H2O)/C(D2O)",
+      "pred": "1.9300949",
+      "target": "1.9162900",
+      "rel": "0.007204",
+      "bar": "0.03",
+      "passed": true
+    }
+  ],
+  "R1_all_pass": false,
+  "R2_all_pass": true
+}

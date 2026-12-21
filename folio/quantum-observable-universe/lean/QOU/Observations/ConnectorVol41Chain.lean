@@ -5,10 +5,10 @@ import QOU.Observations.ConnectingBraidCatMap
 import QOU.MassTheory.FigureEightGluingFromMonodromy
 
 /-!
-# From the ruled lepton words to the `m004` (`4₁`) monodromy & algebraic edge equations
+# From the words `e`, `μ`, `C0` to the `m004` (`4₁`) monodromy & algebraic edge equations
 
-Ruled words in `B₃` (generators `σ₀ σ₁`):
-`e = σ₀σ₁σ₀`, `μ = σ₀⁴σ₁⁻¹`, `τ = σ₀²σ₁⁻¹σ₀σ₁⁻¹`, `V = σ₀σ₁⁻¹`
+Words in `B₃` (generators `σ₀ σ₁`):
+`e = σ₀σ₁σ₀`, `μ = σ₀⁴σ₁⁻¹`, the Whitehead word `C0 = σ₀²σ₁⁻¹σ₀σ₁⁻¹`, `V = σ₀σ₁⁻¹`
 (`V` is the fourth term of the photon `γ = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹`).
 The connecting braid is `g = μ e⁻¹`.
 
@@ -18,7 +18,7 @@ The connecting braid is `g = μ e⁻¹`.
    `ρ : B₃ →* SL(2, ℤ)`, `σ₀ ↦ R = [[1,1],[0,1]]`, `σ₁ ↦ L⁻¹ = [[1,0],[-1,1]]`, is constructed.
 2. `g = σ₀² V σ₀⁻²` in `B₃` (`g_conj_V`); `ρ g = [[4,-5],[1,-1]]`, trace `3`, and
    `ρ g = R² (RL) R⁻²` (`rho_g_conj_RL`), `RL = [[2,1],[1,1]]` the cat map; likewise for
-   `g⁻¹ = e μ⁻¹` and `e⁻¹ μ = e⁻¹ g e`, and non-Anosov trace values for `τ e⁻¹` and `τ μ⁻¹`.
+   `g⁻¹ = e μ⁻¹` and `e⁻¹ μ = e⁻¹ g e`, and non-Anosov trace values for `C0 e⁻¹` and `C0 μ⁻¹`.
 3. Over any commutative ring `K`, the regular shape `z` (`z² − z + 1 = 0`) solves Thurston's integer
    `m004` edge equations (`m004_edge_equations_regular`), `RL` coincides with the Stallings
    monodromy (`RL_eq_stallings_monodromy`), and edge 0 of `m004Exp` is the inverse of the
@@ -28,6 +28,9 @@ The connecting braid is `g = μ e⁻¹`.
 
 The Casson–Rivin volume maximisation (`2·Cl₂(π/3) = Vol(4₁)`) and `PuncturedTorusBundleCitations`
 live in `QOU.Transcendental.Observations.ConnectorVol41ChainReal`.
+(C1), that conjugate monodromies give homeomorphic bundles, is proved in
+`QOU.Observations.MappingTorus` and `QOU.Transcendental.Observations.MappingTorusHomeomorph`;
+the layered triangulation of `RL` is computed in `QOU.Observations.LayeredTriangulation`.
 
 -- Ref: [gueritaud2006] F. Guéritaud, Geom. Topol. 10 (2006) 1239-1284
 -- Ref: [thurston1978] Ch. 4
@@ -66,7 +69,7 @@ theorem braid_relation : σ0 * σ1 * σ0 = σ1 * σ0 * σ1 := by
 /-- Ruled words. -/
 def e : B3 := σ0 * σ1 * σ0
 def μ : B3 := σ0 ^ 4 * σ1⁻¹
-def τ : B3 := σ0 ^ 2 * σ1⁻¹ * σ0 * σ1⁻¹
+def c0 : B3 := σ0 ^ 2 * σ1⁻¹ * σ0 * σ1⁻¹
 /-- `V = σ₀σ₁⁻¹`, the photon's fourth term. -/
 def V : B3 := σ0 * σ1⁻¹
 /-- The connecting braid `g = μ e⁻¹`. -/
@@ -158,8 +161,8 @@ theorem coe_ρ_μ : (ρ μ : Matrix (Fin 2) (Fin 2) ℤ) = !![5, 4; 1, 1] := by
   have : ρ μ = R ^ 4 * Li⁻¹ := by simp [μ]
   rw [this]; sl2_compute
 
-theorem coe_ρ_τ : (ρ τ : Matrix (Fin 2) (Fin 2) ℤ) = !![8, 5; 3, 2] := by
-  have : ρ τ = R ^ 2 * Li⁻¹ * R * Li⁻¹ := by simp [τ]
+theorem coe_ρ_c0 : (ρ c0 : Matrix (Fin 2) (Fin 2) ℤ) = !![8, 5; 3, 2] := by
+  have : ρ c0 = R ^ 2 * Li⁻¹ * R * Li⁻¹ := by simp [c0]
   rw [this]; sl2_compute
 
 theorem coe_ρ_V : (ρ V : Matrix (Fin 2) (Fin 2) ℤ) = !![2, 1; 1, 1] := by
@@ -220,27 +223,27 @@ theorem rho_g_inv_isConj_RL : IsConj RL (ρ g⁻¹) :=
 theorem rho_einv_mu_isConj_RL : IsConj RL (ρ (e⁻¹ * μ)) :=
   rho_g_isConj_RL.trans (ρ.map_isConj einv_mu_isConj_g)
 
-/-! #### `τ`: the quotient images are not Anosov -/
+/-! #### `C0`: the quotient images are not Anosov -/
 
-/-- `ρ(τ e⁻¹) = [[5,-8],[2,-3]]`. -/
-theorem coe_ρ_τ_einv : (ρ (τ * e⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = !![5, -8; 2, -3] := by
-  rw [map_mul, map_inv, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv, coe_ρ_τ,
+/-- `ρ(C0 e⁻¹) = [[5,-8],[2,-3]]`. -/
+theorem coe_ρ_c0_einv : (ρ (c0 * e⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = !![5, -8; 2, -3] := by
+  rw [map_mul, map_inv, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv, coe_ρ_c0,
     coe_ρ_e, adjugate_fin_two_of]
   ext i j; fin_cases i <;> fin_cases j <;> simp
 
-/-- `tr ρ(τ e⁻¹) = 2`: parabolic. -/
-theorem trace_ρ_τ_einv : trace (ρ (τ * e⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = 2 := by
-  rw [coe_ρ_τ_einv]; simp [trace_fin_two_of]
+/-- `tr ρ(C0 e⁻¹) = 2`: parabolic. -/
+theorem trace_ρ_c0_einv : trace (ρ (c0 * e⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = 2 := by
+  rw [coe_ρ_c0_einv]; simp [trace_fin_two_of]
 
-/-- `ρ(τ μ⁻¹) = [[3,-7],[1,-2]]`. -/
-theorem coe_ρ_τ_muinv : (ρ (τ * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = !![3, -7; 1, -2] := by
-  rw [map_mul, map_inv, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv, coe_ρ_τ,
+/-- `ρ(C0 μ⁻¹) = [[3,-7],[1,-2]]`. -/
+theorem coe_ρ_c0_muinv : (ρ (c0 * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = !![3, -7; 1, -2] := by
+  rw [map_mul, map_inv, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv, coe_ρ_c0,
     coe_ρ_μ, adjugate_fin_two_of]
   ext i j; fin_cases i <;> fin_cases j <;> simp
 
-/-- `tr ρ(τ μ⁻¹) = 1`: elliptic. -/
-theorem trace_ρ_τ_muinv : trace (ρ (τ * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = 1 := by
-  rw [coe_ρ_τ_muinv]; simp [trace_fin_two_of]
+/-- `tr ρ(C0 μ⁻¹) = 1`: elliptic. -/
+theorem trace_ρ_c0_muinv : trace (ρ (c0 * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = 1 := by
+  rw [coe_ρ_c0_muinv]; simp [trace_fin_two_of]
 
 /-- Trace is a conjugacy invariant in `SL(2, ℤ)`. -/
 theorem trace_conj (A P : SpecialLinearGroup (Fin 2) ℤ) :

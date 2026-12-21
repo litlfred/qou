@@ -4,4 +4,4 @@ Both parts use only two facts about the generators: they generate the algebra, a
 
 *Skein balance.* Multiplying the Hecke relation $\sigma_i^2 = h\sigma_i + 1$ by $\sigma_i^{-1}$ gives $\sigma_i = h + \sigma_i^{-1}$, that is, $\sigma_i^{-1} = \sigma_i - h \cdot 1$. This is the skein relation $L_+ - L_- = (q - q^{-1}) L_0$ in the algebra. Applying a linear functional $\tau$ gives $\tau(\sigma_i) - \tau(\sigma_i^{-1}) = h\,\tau(1)$, the same value for every $i$, and summing over the $n - 1$ generators gives $(n-1)\,h\,\tau(1)$.
 
-Only linearity of $\tau$ is used, so the balance holds for every linear trace. In particular, when $q^2 \neq 1$ and $\tau(1) \neq 0$ the sum is nonzero, so it cannot express the vanishing of a first Chern class $c_1(\mathrm{Ad}(A))$; see QUO-3a in [the catalogue](#rem:vertex-algebra-relations-catalogue). $\square$
+Only linearity of $\tau$ is used, so the balance holds for every linear trace. In particular, when $q^2 \neq 1$ and $\tau(1) \neq 0$ the sum is nonzero, so it cannot express the vanishing of a first Chern class $c_1(\mathrm{Ad}(A))$. $\square$

@@ -12,7 +12,7 @@ Archimedean step: T3 overlap_lt_one
 set_option autoImplicit false
 set_option linter.dupNamespace false
 namespace QOU.Optimization.EDMultiplier
-open Real Filter Topology Matrix
+open Real Filter Topology
 open EDCoherentLocality QOU.Optimization.LagrangianCollisionFlow
 
 /-- Strictly below `1` away from coincidence. -/

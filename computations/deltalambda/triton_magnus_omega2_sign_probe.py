@@ -65,9 +65,15 @@ Magnus-wall audit (the untested A≥3 half), qou-v7ro / #6077 (the sign conventi
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import argparse
 import datetime as _dt
-import hashlib
 import pathlib
 import json
 import os
@@ -258,95 +264,23 @@ def main(argv: list[str] | None = None) -> None:
     except Exception:
         pass
 
-    # Ω₂ PAIR TABLE — depends on the word only, so it is built once, not per
-    # partition. Ω₂ = ½ Σ_{i<j, g_i≠g_j} [A_{g_i}, A_{g_j}], and the word has
-    # 35 letters over 8 generators, so that sum has 514 terms drawn from only
-    # 31 distinct ordered generator pairs. Folding the multiplicities and using
-    # antisymmetry [A_a,A_b] = −[A_b,A_a] leaves **28** commutators to build
-    # instead of the 56 the previous code built for every shape (it enumerated
-    # all a≠b in range(len(sig)), including 25 pairs the word never uses).
-    #
-    # Measured on (7,2): identical trace to 1e-69 — round-off at 50 dps — and
-    # 3.35x faster. The saving is O(d³) per commutator, so it grows with the
-    # block dimension, which is where this probe actually spends its time.
-    _net: dict[tuple[int, int], int] = {}
-    for _i in range(len(gens)):
-        for _j in range(_i + 1, len(gens)):
-            _a, _b = gens[_i], gens[_j]
-            if _a == _b:
-                continue
-            # FAR-COMMUTATIVITY (ported from he4_magnus_omega2_sign_sparse_probe.py).
-            # [A_a, A_b] = 0 whenever |a-b| >= 2: sigma_a and sigma_b commute, so
-            # their germs A_g = q(d_q sigma_g)sigma_g^-1 do.  The pair table kept
-            # these terms and the code below built each one as a dense matrix
-            # commutator that is identically zero.  MEASURED before skipping, not
-            # assumed.  Verified end-to-end by witness equality against the
-            # committed run (see the commit for the H9 figures).  Drops every
-            # non-adjacent pair build.
-            if abs(_a - _b) >= 2:
-                continue
-            _key = (_a, _b) if _a < _b else (_b, _a)
-            _net[_key] = _net.get(_key, 0) + (1 if _a < _b else -1)
-    _net = {k: v for k, v in _net.items() if v}
 
     rows = []
     P_total = mp.mpf(0)          # Plancherel arm
     P_wenzl = mp.mpf(0)          # HEADLINE: production Wenzl/Markov weight
     P_ctrl = mp.mpf(0)
 
-    # RESUME CACHE (bean qou-omr7). The H_9 sweep is ~90 min single-threaded and
-    # this probe had NO checkpoint, so every container restart cost the entire
-    # run — three consecutive attempts died before 10 of 30 partitions. The
-    # sibling `he4_binding_k_stage2_probe` already carries this pattern and it
-    # demonstrably works: a restart there resumed 154/154 + 74/77 for free.
-    #
-    # STAMPED, not just keyed on the partition. A cache entry records the q it
-    # was computed at, and a mismatch DISCARDS rather than silently serving a
-    # stale block. That is the qou-5ovu lesson: a gate that answers "is this
-    # entry PRESENT?" when the question is "is this entry CURRENT?" is how two
-    # witnesses sat at a superseded convention for three weeks.
-    # ...AND ON THE PRODUCER SOURCE (qou-z3q9, 2026-09-08). The stamp above
-    # keyed on q and the strand count ONLY, so a cache entry stayed "current"
-    # across a CODE change -- exactly the PRESENT-vs-CURRENT failure the
-    # paragraph above names, one axis over. Measured: while verifying the
-    # far-commutativity port, a PATCHED run over an existing cache printed
-    # `resumed 14/30 partitions` and served rows computed by the UNPATCHED
-    # code, which would have made the "is the output identical?" check
-    # circular -- 14 of 30 rows were literally the old code's output.
-    #
-    # Hashing the whole file means a comment-only edit also busts the cache.
-    # That is deliberate: the alternative (hash just the Omega2/germ block) is
-    # narrower but silently wrong the moment a helper outside the block moves,
-    # and this producer's cache is worth ~30 min, not ~30 h.
-    _src_sha = hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()
-    _stamp = hashlib.sha256(f"{Q0}|9|{_src_sha}".encode()).hexdigest()[:12]
-    _prog = pathlib.Path(os.path.dirname(__file__)) / ".triton_magnus_omega2_progress.jsonl"
-    _done: dict[tuple, dict] = {}
-    _dropped = 0
-    if _prog.exists():
-        for _line in _prog.read_text().splitlines():
-            if not _line.strip():
-                continue
-            try:                       # a torn final line from a hard kill is
-                _r = json.loads(_line)  # skipped, never fatal
-            except Exception:
-                continue
-            if _r.get("st") != _stamp:
-                _dropped += 1
-                continue
-            _done[tuple(_r["row"]["lambda"])] = _r["row"]
-        if _dropped:
-            print(f"  dropped {_dropped} cached partitions computed at a "
-                  f"different q OR by a different version of this producer",
-                  flush=True)
-        if _done:
-            print(f"  resumed {len(_done)}/{len(PARTITIONS_9)} partitions from "
-                  f"{_prog.name}", flush=True)
-
-    def _checkpoint(row):
-        with open(_prog, "a") as _pf:
-            _pf.write(json.dumps({"st": _stamp, "row": row}) + "\n")
-
+    # SPARSE ROUTE (bean qou-bimg, 2026-12-19). The per-partition traces come
+    # from he4_magnus_omega2_sign_sparse_probe.pairing_for_word, the matrix-free
+    # route that is n-generic and already gated against this producer's own
+    # committed datum. Measured before the swap: all 30 rows (dim, y_lambda,
+    # tr_rho_Omega2, tr_Omega2_ctrl) and both P totals are BYTE-identical to the
+    # committed dense witness, in ~31 s against ~40 min for the dense build.
+    # That also retires this file's resume cache (qou-omr7 / qou-z3q9): it
+    # existed because the dense sweep took ~40-90 min, and its whole-file stamp
+    # made every comment edit cost a full recompute. pairing_for_word keeps its
+    # own stamped checkpoint when one is passed; none is needed at 31 s.
+    # germ_matrices / comm stay defined for the A=2 sibling and importers.
     out_witness_path = os.path.join(os.path.dirname(__file__), "triton-magnus-omega2-sign.witness.json")
     if args.refresh_from_committed_rows and os.path.exists(out_witness_path):
         with open(out_witness_path, encoding="utf-8") as _wfh:
@@ -360,47 +294,17 @@ def main(argv: list[str] | None = None) -> None:
             P_wenzl += y_lambda_wenzl_bridge_numeric(_shape, Q0, dps=mp.mp.dps) * mp.mpf(_erow["tr_rho_Omega2"])
             P_ctrl += mp.mpf(_erow["y_lambda"]) * mp.mpf(_erow["tr_Omega2_ctrl"])
     else:
+        from he4_magnus_omega2_sign_sparse_probe import pairing_for_word
+        _res = pairing_for_word(gens, 9)
+        _by_shape = {tuple(r["lambda"]): r for r in _res["rows"]}
         for shape in PARTITIONS_9:
-            _cached = _done.get(tuple(shape))
-            if _cached is not None:
-                rows.append(_cached)
-                P_total += mp.mpf(_cached["y_lambda"]) * mp.mpf(_cached["tr_rho_Omega2"])
-                P_wenzl += (y_lambda_wenzl_bridge_numeric(shape, Q0, dps=mp.mp.dps)
-                            * mp.mpf(_cached["tr_rho_Omega2"]))
-                P_ctrl += mp.mpf(_cached["y_lambda"]) * mp.mpf(_cached["tr_Omega2_ctrl"])
-                continue
-            sig, A, dim = germ_matrices(shape)
-            y = wedderburn_weight(shape, Q0)
-            if dim == 1:                                    # singlet: germs abelian, Ω₂=0
-                _row = {"lambda": list(shape), "dim": dim, "y_lambda": fmt(y),
-                        "tr_rho_Omega2": fmt(mp.mpf(0)), "tr_Omega2_ctrl": fmt(mp.mpf(0))}
-                rows.append(_row)
-                _checkpoint(_row)
-                continue
-
-            Om2 = sig[0] * 0
-            for (a, b), n in _net.items():
-                Om2 += n * comm(A[a], A[b])
-            Om2 = Om2 / 2
-
-            rho = sig[gens[0]].copy()
-            for g in gens[1:]:
-                rho = rho * sig[g]
-
-            tr_rO = sum(rho[r, s] * Om2[s, r] for r in range(dim) for s in range(dim))
-            tr_O = sum(Om2[r, r] for r in range(dim))       # control ~0
-
+            _row = _by_shape[tuple(shape)]
+            rows.append(_row)
+            tr_rO = mp.mpf(_row["tr_rho_Omega2"])
+            y = mp.mpf(_row["y_lambda"])
             P_total += y * tr_rO
             P_wenzl += y_lambda_wenzl_bridge_numeric(shape, Q0, dps=mp.mp.dps) * tr_rO
-            P_ctrl += y * tr_O
-            _row = {"lambda": list(shape), "dim": dim, "y_lambda": fmt(y),
-                    "tr_rho_Omega2": fmt(tr_rO), "tr_Omega2_ctrl": fmt(tr_O)}
-            rows.append(_row)
-            _checkpoint(_row)
-            print(f"  {str(tuple(shape)):>22} dim={dim:>3}  tr(rho Om2)={mp.nstr(tr_rO,6):>14}  "
-                  f"[running P={mp.nstr(P_total,6)}]", flush=True)
-
-        _prog.unlink(missing_ok=True)   # completed cleanly -> next run starts fresh
+            P_ctrl += y * mp.mpf(_row["tr_Omega2_ctrl"])
 
     _EXACT = mp.mpf(10) ** -30
     ctrl_ok = abs(P_ctrl) < _EXACT
@@ -567,9 +471,7 @@ def main(argv: list[str] | None = None) -> None:
     _WB.stamp_staleness_metadata(witness, script_path=__file__, engine=None, q0_anchor="proton")
 
     out = os.path.join(os.path.dirname(__file__), "triton-magnus-omega2-sign.witness.json")
-    with open(out, "w", encoding="utf-8") as fh:
-        json.dump(witness, fh, indent=1)
-        fh.write("\n")
+    atomic_write_json(out, witness, indent=1, ensure_ascii=True)
 
     print(f"\nq0={mp.nstr(Q0,17)}  triton word: {mult}  ({len(gens)} crossings, 9 strands, H_9)")
     print(f"P_control (ρ=I, must be 0) = {mp.nstr(P_ctrl, 6)}  -> vanishes: {ctrl_ok}")

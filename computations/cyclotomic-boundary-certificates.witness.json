@@ -1850,5 +1850,12 @@
   }
  },
  "q0Anchor": "independent",
- "q0AnchorReason": "exact integer polynomial arithmetic on D(n); no substrate q0 is read"
+ "q0AnchorReason": "exact integer polynomial arithmetic on D(n); no substrate q0 is read",
+ "scriptFile": "cyclotomic_boundary_certificates.py",
+ "scriptHash": "ddf98066347f",
+ "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+ "commitSha": "f266f67ba170937942178c6a4e979bf53882edac",
+ "engine": "python",
+ "computedAt": "2026-12-19T17:40:25.942225+00:00",
+ "durationMs": 0
 }

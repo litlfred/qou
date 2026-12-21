@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-03T04:41:47.356735+00:00",
-  "commitSha": "ad13600fdb2001a4bd70f749e817e5db917fecf9",
+  "computedAt": "2026-12-20T21:49:57.613858+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "reproduces_the_published_euclidean_figures",
@@ -33,11 +33,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 5,
   "computation": "em-linking-reachability-law-sensitivity",
   "scriptFile": "em_linking_reachability_law_sensitivity_probe.py",
-  "scriptHash": "080552088775",
-  "scriptCommitSha": "5e27129a4cbe99053b241611d8b809ca974d9364",
+  "scriptHash": "b523cd39b368",
+  "scriptCommitSha": "667db730c69994652e270f99019f0c405171b2e0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -45,14 +45,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

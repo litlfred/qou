@@ -56,7 +56,6 @@ ones outside the support, where it returns `0`. -/
 theorem exists_int_scaling (U : MvPolynomial σ ℚ) :
     ∃ b : ℤ, b ≠ 0 ∧ ∃ A : MvPolynomial σ ℤ,
       map (Int.castRingHom ℚ) A = C (b : ℚ) * U := by
-  classical
   obtain ⟨b, hb⟩ :=
     IsLocalization.exist_integer_multiples (nonZeroDivisors ℤ) U.support U.coeff
   have hb0 : (b : ℤ) ≠ 0 := nonZeroDivisors.coe_ne_zero b
@@ -88,14 +87,12 @@ noncomputable def intContent (p : MvPolynomial σ ℤ) : ℤ := p.support.gcd p.
 
 theorem intContent_dvd_coeff (p : MvPolynomial σ ℤ) (i : σ →₀ ℕ) :
     intContent p ∣ p.coeff i := by
-  classical
   by_cases hi : i ∈ p.support
   · exact Finset.gcd_dvd hi
   · rw [notMem_support_iff.mp hi]
     exact dvd_zero _
 
 theorem intContent_ne_zero {p : MvPolynomial σ ℤ} (hp : p ≠ 0) : intContent p ≠ 0 := by
-  classical
   intro h
   refine hp ?_
   ext i
@@ -112,7 +109,6 @@ having to define `IsPrimitive` for `MvPolynomial` at all. -/
 theorem exists_primitive_part (p : MvPolynomial σ ℤ) (hp : p ≠ 0) :
     ∃ q : MvPolynomial σ ℤ, C (intContent p) * q = p ∧
       ∀ n : ℤ, (∀ i, n ∣ q.coeff i) → IsUnit n := by
-  classical
   have hc : intContent p ≠ 0 := intContent_ne_zero hp
   refine ⟨Finsupp.mapRange (fun a : ℤ => a / intContent p) (by simp) p, ?_, ?_⟩
   · ext i
@@ -145,7 +141,6 @@ theorem exists_primitive_scaling (U : MvPolynomial σ ℚ) (hU : U ≠ 0) :
     ∃ (l : ℚ) (U' : MvPolynomial σ ℤ), l ≠ 0 ∧
       map (Int.castRingHom ℚ) U' = C l * U ∧
       ∀ n : ℤ, (∀ i, n ∣ U'.coeff i) → IsUnit n := by
-  classical
   obtain ⟨b, hb0, A, hA⟩ := exists_int_scaling U
   have hAne : A ≠ 0 := by
     intro h
@@ -212,7 +207,6 @@ theorem exists_integral_separated_factors {τ : Type*}
     ∃ (l : ℚ) (U' : MvPolynomial σ ℤ) (V' : MvPolynomial τ ℤ), l ≠ 0 ∧
       map (Int.castRingHom ℚ) U' = C l * U ∧
       map (Int.castRingHom ℚ) V' = C l⁻¹ * V := by
-  classical
   obtain ⟨l, U', hl, hU', hprim⟩ := exists_primitive_scaling U hU
   -- every coefficient of `C l⁻¹ * V` is an integer
   have hden : ∀ j : τ →₀ ℕ, (l⁻¹ * V.coeff j).den = 1 := by
@@ -279,7 +273,6 @@ are one-liners, and all three go in the easy direction. -/
 theorem degreeOf_map_of_injective {R S : Type*} [CommSemiring R] [CommSemiring S]
     {f : R →+* S} (hf : Function.Injective f) (p : MvPolynomial σ R) (j : σ) :
     degreeOf j (map f p) = degreeOf j p := by
-  classical
   rw [degreeOf_eq_sup j (map f p), degreeOf_eq_sup j p, support_map_of_injective p hf]
 
 /-- Degrees transport to the integral factor.  `≤` suffices, which is why the scaling costs
@@ -363,7 +356,6 @@ theorem exists_integral_wronskian_factors_div {τ : Type*} {r : ℕ}
       map (Int.castRingHom ℚ) U' = C l * mvGenWronskian Dx φ ∧
       map (Int.castRingHom ℚ) V' = C l' * mvGenWronskian Dy ψ ∧
       (rename Sum.inl U' : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr V' = W := by
-  classical
   have hcQ : ((c : ℚ)) ≠ 0 := Int.cast_ne_zero.mpr hc
   have h1 : (C ((c : ℚ)) : MvPolynomial (σ ⊕ τ) ℚ) * map (Int.castRingHom ℚ) W
       = (rename Sum.inl (mvGenWronskian Dx φ) : MvPolynomial (σ ⊕ τ) ℚ)

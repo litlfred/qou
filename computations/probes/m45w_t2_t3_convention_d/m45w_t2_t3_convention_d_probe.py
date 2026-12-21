@@ -42,6 +42,10 @@ import hecke_tl as tl  # noqa: E402
 from _li_2_q_util import flavor_split_leading, li_2_q  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 from pentagon_reduction_li2q import li_2_q_pentagon  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 WORK_DPS = 80
 OUT_DPS = 50
@@ -51,24 +55,7 @@ INTERFACE_WITNESS = _ROOT / "computations" / "binding-via-interface-knot.witness
 BLOCK_MULT_WITNESS = _ROOT / "computations" / "binding-block-multiplicative.witness.json"
 AME_JSON = _ROOT / "computations" / "data" / "ame2020.json"
 
-ATOMS_ZN: list[tuple[str, int, int]] = [
-    ("D", 1, 1),
-    ("T", 1, 2),
-    ("3He", 2, 1),
-    ("4He", 2, 2),
-    ("6Li", 3, 3),
-    ("7Li", 3, 4),
-    ("9Be", 4, 5),
-    ("10B", 5, 5),
-    ("12C", 6, 6),
-    ("14N", 7, 7),
-    ("16O", 8, 8),
-    ("20Ne", 10, 10),
-    ("24Mg", 12, 12),
-    ("28Si", 14, 14),
-    ("40Ca", 20, 20),
-    ("56Fe", 26, 30),
-]
+ATOMS_ZN: list[tuple[str, int, int]] = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "3He", "4He", "6Li", "7Li", "9Be", "10B", "12C", "14N", "16O", "20Ne", "24Mg", "28Si", "40Ca", "56Fe")]
 
 
 def _load_json(path: Path) -> dict:

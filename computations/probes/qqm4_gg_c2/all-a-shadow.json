@@ -1,0 +1,44 @@
+{
+ "A2": {
+  "split_words": 36,
+  "by_support_pattern": {
+   "(3,)": {
+    "cycles": 4,
+    "all_equal": false
+   },
+   "(1, 2)": {
+    "cycles": 36,
+    "all_equal": true
+   }
+  }
+ },
+ "A3": {
+  "split_words": 216,
+  "by_support_pattern": {
+   "(3,)": {
+    "cycles": 6,
+    "all_equal": false
+   },
+   "(1, 2)": {
+    "cycles": 108,
+    "all_equal": true
+   },
+   "(1, 1, 1)": {
+    "cycles": 54,
+    "all_equal": true
+   }
+  }
+ },
+ "checks": {
+  "C1_A2_exhaustive": true,
+  "C2_A3_exhaustive": true,
+  "C3_inside_one_nucleon_fails": true,
+  "C4_matches_H6_run3": true,
+  "C4_values": {
+   "s2s3": "3",
+   "s3s2": "-3",
+   "s1s2s3": "3/2"
+  },
+  "C5_A4_sample_2000": true
+ }
+}

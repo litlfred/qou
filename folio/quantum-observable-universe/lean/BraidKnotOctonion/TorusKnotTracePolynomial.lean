@@ -1,4 +1,3 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic
@@ -75,45 +74,54 @@ theorem chebS_succ_succ {K : Type*} [Ring K] (h : K) (m : ℕ) :
 `h² + 2 = q² + q⁻²`, which is exactly the multiplier in the recurrence satisfied by
 `q^{2m+1} + q^{−(2m+1)}`. -/
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- **The `q`-form.** `S_m(q − q⁻¹)·(q + q⁻¹) = q^{2m+1} + q^{−(2m+1)}`.
-
-At a real substrate `q = e^η` this reads `S_m·2cosh η = 2cosh((2m+1)η)`, i.e. the
-cheat sheet's `P_m(h₀) = cosh((2m+1)η₀)/(2 cosh η₀)`. -/
-theorem chebS_q_form (q : K) (hq : q ≠ 0) (m : ℕ) :
-    chebS (q - q⁻¹) m * (q + q⁻¹) = q ^ (2 * m + 1) + (q ^ (2 * m + 1))⁻¹ := by
-  -- two-step induction, carried as a conjunction so ordinary `induction` suffices
+/-- **The `q`-form.** `S_m(q − q⁻¹)·(q + q⁻¹) = q^{2m+1} + q^{−(2m+1)}`, over any `[CommRing K]`. -/
+theorem chebS_q_form (q : Kˣ) (m : ℕ) :
+    chebS ((q : K) - (↑q⁻¹ : K)) m * ((q : K) + (↑q⁻¹ : K))
+      = (q : K) ^ (2 * m + 1) + (↑q⁻¹ : K) ^ (2 * m + 1) := by
   suffices H : ∀ n : ℕ,
-      (chebS (q - q⁻¹) n * (q + q⁻¹) = q ^ (2 * n + 1) + (q ^ (2 * n + 1))⁻¹) ∧
-      (chebS (q - q⁻¹) (n + 1) * (q + q⁻¹)
-        = q ^ (2 * (n + 1) + 1) + (q ^ (2 * (n + 1) + 1))⁻¹) from (H m).1
+      (chebS ((q : K) - (↑q⁻¹ : K)) n * ((q : K) + (↑q⁻¹ : K))
+        = (q : K) ^ (2 * n + 1) + (↑q⁻¹ : K) ^ (2 * n + 1)) ∧
+      (chebS ((q : K) - (↑q⁻¹ : K)) (n + 1) * ((q : K) + (↑q⁻¹ : K))
+        = (q : K) ^ (2 * (n + 1) + 1) + (↑q⁻¹ : K) ^ (2 * (n + 1) + 1)) from (H m).1
   intro n
   induction n with
   | zero =>
       refine ⟨?_, ?_⟩
-      · rw [show chebS (q - q⁻¹) 0 = 1 from rfl, one_mul]
-        norm_num
-      · rw [show chebS (q - q⁻¹) (0 + 1) = (q - q⁻¹) ^ 2 + 1 from rfl,
+      · simp [chebS]
+      · rw [show chebS ((q : K) - (↑q⁻¹ : K)) (0 + 1) = ((q : K) - (↑q⁻¹ : K)) ^ 2 + 1 from rfl,
           show 2 * (0 + 1) + 1 = 3 by norm_num]
-        field_simp
-        ring
+        calc (((q : K) - (↑q⁻¹ : K)) ^ 2 + 1) * ((q : K) + (↑q⁻¹ : K))
+            = (q : K) ^ 3 + (↑q⁻¹ : K) ^ 3 -
+                ((q : K) + (↑q⁻¹ : K)) * ((q : K) * (↑q⁻¹ : K) - 1) := by ring
+          _ = (q : K) ^ 3 + (↑q⁻¹ : K) ^ 3 := by rw [q.mul_inv]; ring
   | succ k ih =>
       refine ⟨ih.2, ?_⟩
-      -- unfold the recursion and feed in both halves of the hypothesis
-      have hdist : chebS (q - q⁻¹) (k + 2) * (q + q⁻¹)
-          = ((q - q⁻¹) ^ 2 + 2) * (chebS (q - q⁻¹) (k + 1) * (q + q⁻¹))
-            - chebS (q - q⁻¹) k * (q + q⁻¹) := by
+      have hdist : chebS ((q : K) - (↑q⁻¹ : K)) (k + 2) * ((q : K) + (↑q⁻¹ : K))
+          = (((q : K) - (↑q⁻¹ : K)) ^ 2 + 2) *
+              (chebS ((q : K) - (↑q⁻¹ : K)) (k + 1) * ((q : K) + (↑q⁻¹ : K)))
+            - chebS ((q : K) - (↑q⁻¹ : K)) k * ((q : K) + (↑q⁻¹ : K)) := by
         rw [chebS_succ_succ]; ring
       have hstep : (k + 1) + 1 = k + 2 := rfl
       rw [hstep, hdist, ih.1, ih.2]
-      -- now a field identity in `q` and `X = q^(2k+1)`
       have e1 : 2 * (k + 1) + 1 = (2 * k + 1) + 2 := by ring
       have e2 : 2 * (k + 1 + 1) + 1 = (2 * k + 1) + 4 := by ring
-      rw [e1, e2, pow_add, pow_add]
-      have hX : q ^ (2 * k + 1) ≠ 0 := pow_ne_zero _ hq
-      field_simp
-      ring
+      rw [e1, e2, pow_add (q : K) (2 * k + 1) 2, pow_add (↑q⁻¹ : K) (2 * k + 1) 2,
+        pow_add (q : K) (2 * k + 1) 4, pow_add (↑q⁻¹ : K) (2 * k + 1) 4]
+      have hsq : ((q : K) - (↑q⁻¹ : K)) ^ 2 + 2 = (q : K) ^ 2 + (↑q⁻¹ : K) ^ 2 := by
+        calc ((q : K) - (↑q⁻¹ : K)) ^ 2 + 2
+            = (q : K) ^ 2 + (↑q⁻¹ : K) ^ 2 - 2 * ((q : K) * (↑q⁻¹ : K) - 1) := by ring
+          _ = (q : K) ^ 2 + (↑q⁻¹ : K) ^ 2 := by rw [q.mul_inv]; ring
+      rw [hsq]
+      calc ((q : K) ^ 2 + (↑q⁻¹ : K) ^ 2) *
+              ((q : K) ^ (2 * k + 1) * (q : K) ^ 2 + (↑q⁻¹ : K) ^ (2 * k + 1) * (↑q⁻¹ : K) ^ 2) -
+            ((q : K) ^ (2 * k + 1) + (↑q⁻¹ : K) ^ (2 * k + 1))
+          = (q : K) ^ (2 * k + 1) * (q : K) ^ 4 + (↑q⁻¹ : K) ^ (2 * k + 1) * (↑q⁻¹ : K) ^ 4 +
+              ((q : K) ^ (2 * k + 1) + (↑q⁻¹ : K) ^ (2 * k + 1)) *
+                (((q : K) * (↑q⁻¹ : K)) ^ 2 - 1) := by ring
+        _ = (q : K) ^ (2 * k + 1) * (q : K) ^ 4 + (↑q⁻¹ : K) ^ (2 * k + 1) * (↑q⁻¹ : K) ^ 4 := by
+              rw [q.mul_inv]; ring
 
 /-! ## Half two — the binomial sum
 
@@ -249,29 +257,21 @@ theorem chebSum_eq_chebS {K : Type*} [CommRing K] (h : K) (m : ℕ) :
 
 /-! ## The cheat-sheet statement -/
 
-/-- **`P_m(h) = (q^{2m+1} + q^{−(2m+1)}) / (2·[2]_q)`**, for every `m`.
-
-This is `docs/canonical-derivation-cheat-sheet.md` §5's identity, recorded there as
-"sympy-exact across `m = 1..6`". It is now a theorem over any field of characteristic
-zero, with no bound on `m`.
-
-At a real substrate `q = e^η` the right-hand side is `cosh((2m+1)η) / (2 cosh η)`, which
-is the form the categorical Weinberg-angle statement uses. -/
-theorem traceIdentity {K : Type*} [Field K] [CharZero K] (q : K) (hq : q ≠ 0)
-    (hq2 : q + q⁻¹ ≠ 0) (m : ℕ) :
-    (∑ j ∈ range (m + 1), ((m + j).choose (2 * j) : K) / 2 * (q - q⁻¹) ^ (2 * j))
-      = (q ^ (2 * m + 1) + (q ^ (2 * m + 1))⁻¹) / (2 * (q + q⁻¹)) := by
-  have h1 : (∑ j ∈ range (m + 1), ((m + j).choose (2 * j) : K) / 2 * (q - q⁻¹) ^ (2 * j))
-      = chebSum (q - q⁻¹) m / 2 := by
-    rw [chebSum, Finset.sum_div]
+/-- **`P_m(h) = (q^{2m+1} + q^{−(2m+1)}) · (2·[2]_q)⁻¹`**, for every `m` over `[CommRing K]`. -/
+theorem traceIdentity {K : Type*} [CommRing K] [Invertible (2 : K)] (q u : Kˣ)
+    (hu : (u : K) = (q : K) + (↑q⁻¹ : K)) (m : ℕ) :
+    (∑ j ∈ range (m + 1), ((m + j).choose (2 * j) : K) * ⅟(2 : K) *
+        ((q : K) - (↑q⁻¹ : K)) ^ (2 * j))
+      = ((q : K) ^ (2 * m + 1) + (↑q⁻¹ : K) ^ (2 * m + 1)) * (⅟(2 : K) * (↑u⁻¹ : K)) := by
+  have h1 : (∑ j ∈ range (m + 1), ((m + j).choose (2 * j) : K) * ⅟(2 : K) *
+        ((q : K) - (↑q⁻¹ : K)) ^ (2 * j))
+      = chebSum ((q : K) - (↑q⁻¹ : K)) m * ⅟(2 : K) := by
+    rw [chebSum, Finset.sum_mul]
     exact Finset.sum_congr rfl fun j _ => by ring
-  -- `field_simp` clears `q⁻¹` into `q² + 1`, so it needs that form of the hypothesis
-  have hq21 : q ^ 2 + 1 ≠ 0 := by
-    intro hc
-    apply hq2
-    field_simp
-    linear_combination hc
-  rw [h1, chebSum_eq_chebS, ← chebS_q_form q hq m]
-  field_simp
+  rw [h1, chebSum_eq_chebS, ← chebS_q_form q m, ← hu]
+  calc chebS ((q : K) - (↑q⁻¹ : K)) m * ⅟(2 : K)
+      = chebS ((q : K) - (↑q⁻¹ : K)) m * ⅟(2 : K) * ((u : K) * (↑u⁻¹ : K)) := by
+          rw [u.mul_inv, mul_one]
+    _ = chebS ((q : K) - (↑q⁻¹ : K)) m * (u : K) * (⅟(2 : K) * (↑u⁻¹ : K)) := by ring
 
 end QOU.BraidKnot

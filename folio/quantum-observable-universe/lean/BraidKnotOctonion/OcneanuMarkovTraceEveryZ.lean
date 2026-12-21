@@ -1,3 +1,4 @@
+import HeckeTemperleyLieb.SeminormalCharBranching
 import BraidKnotOctonion.WenzlMarkovTraceInstance
 import HeckeTemperleyLieb.HeckeColimitFamilyTrace
 
@@ -245,10 +246,8 @@ namespace SeminormalRep
 
 open QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio QOU.SchurWeyl.TableauCells QOU.SchurWeyl.Seminormal QOU.SchurWeyl.HeckeInclusion
 
-/-- **The representation-level Markov condition at every `z`.** For each `y` both sides are
-linear in the weight with `z`-free coefficients (the block traces), so their difference is one
-polynomial in `z`; `markov_wenzlWeight` makes it vanish on the lattice. -/
-theorem markov_ocneanuWeight (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+/-- The matrix-entry form of the corner identity, the step the End statement reads off. -/
+private theorem markov_ocneanuWeight_entries (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : K)) ^ k ≠ 1) (z : K) {m : ℕ} (y : Hecke K q q⁻¹ m) :
     ∑ L : {ρ : YoungDiagram // ρ.cells.card = m + 2},
         ocneanuWeight q z L.1
@@ -271,6 +270,23 @@ theorem markov_ocneanuWeight (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.Not
     Polynomial.eval_X, wPoly_eval, Polynomial.eval_zero] at h
   exact sub_eq_zero.mp h
 
+/-- **The representation-level Markov condition at every `z`.** For each `y` both sides are
+linear in the weight with `z`-free coefficients (the block traces), so their difference is one
+polynomial in `z`; `markov_wenzlWeight` makes it vanish on the lattice. -/
+theorem markov_ocneanuWeight (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+    (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : K)) ^ k ≠ 1) (z : K) {m : ℕ} (y : Hecke K q q⁻¹ m) :
+    ∑ L : {ρ : YoungDiagram // ρ.cells.card = m + 2},
+        ocneanuWeight q z L.1
+          * LinearMap.trace K (QOU.Mathlib.StandardYoungTableau L.1 → K)
+              (seminormalRepEnd q hq0 hq2 (m + 1) L.2
+                (heckeIncl K q q⁻¹ m y * Hecke.σ K q q⁻¹ (m + 1) (Fin.last m)))
+      = z * ∑ ν : {ν : YoungDiagram // ν.cells.card = m + 1},
+          ocneanuWeight q z ν.1 * LinearMap.trace K (QOU.Mathlib.StandardYoungTableau ν.1 → K)
+            (seminormalRepEnd q hq0 hq2 m ν.2 y) := by
+  simp only [trace_seminormalRepEnd_heckeIncl_mul_last]
+  simp only [trace_seminormalRepEnd]
+  exact markov_ocneanuWeight_entries q hq0 hq2 hgen z y
+
 /-- **The Ocneanu Markov trace on the Hecke tower, at every `z`.** -/
 noncomputable def ocneanuMarkovTraceEveryZ (q : K) (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q)
@@ -279,7 +295,7 @@ noncomputable def ocneanuMarkovTraceEveryZ (q : K) (hq0 : q ≠ 0)
   markovTraceOfWeight q hq0 hq2 (ocneanuWeight q z) z
     (sum_dim_ocneanuWeight_eq_one hq0 hgen z)
     (sum_addable_ocneanuWeight hq0 hgen z)
-    (fun _ y => markov_ocneanuWeight q hq0 hq2 hgen z y)
+    (fun _ y => markov_ocneanuWeight_entries q hq0 hq2 hgen z y)
 
 theorem ocneanuMarkovTraceEveryZ_tr (q : K) (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q)

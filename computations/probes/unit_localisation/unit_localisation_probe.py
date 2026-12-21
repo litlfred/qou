@@ -16,6 +16,13 @@ Observables:
   flavour cell of m_n - m_p = U * 2 ln q        (exponent forced, NucleonSplitFullTower)
   deuteron B = U * (-ln r), r = gamma-gamma V(2)^3 trace ratio (gg-deuteron-bond witness)
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 import pathlib
 import sys
@@ -67,11 +74,11 @@ for name, U in units.items():
         "factor_needed_deuteron": mp.nstr(B2H / deut, 8),
     })
 for x in rows:
-    print(json.dumps(x))
+    print(json.dumps(x, default=_mpf_strict_json_default))
 # The ratio of required factors does not depend on the unit: U cancels.
 ratio = (B2H / (-mp.log(r))) / ((DNP - EM) / (2 * mp.log(q)))
 for U in units.values():
     assert abs((B2H / (U * -mp.log(r))) / ((DNP - EM) / (U * 2 * mp.log(q))) - ratio) < mp.mpf("1e-40")
 print("deuteron/np required-factor ratio (unit-independent):", mp.nstr(ratio, 10))
-(HERE / "result.json").write_text(json.dumps({"q0": mp.nstr(q, 30), "rows": rows,
-    "unit_independent_ratio": mp.nstr(ratio, 12)}, indent=1))
+atomic_write_json(HERE / "result.json", {"q0": mp.nstr(q, 30), "rows": rows,
+    "unit_independent_ratio": mp.nstr(ratio, 12)}, indent=1, ensure_ascii=True)

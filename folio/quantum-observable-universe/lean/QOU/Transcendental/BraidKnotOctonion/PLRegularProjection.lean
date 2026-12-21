@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.BraidKnotOctonion.PLGenericSlide
+import QOU.Transcendental.BraidKnotOctonion.PLGenericSlide.SimpleExistsSlide
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import QOU.Core.PL.PlaneCollinear
 
@@ -261,7 +262,6 @@ the vertex `b` moves. -/
 theorem GenPos.exists_step (hW : Simple ℝ W) (hG : GenPos W S) {b : σ.Slot} (hb : b ∉ S) :
     ∃ (W' : σ.Slot → R3) (h' : Simple ℝ W'),
       DeltaEquiv (link ℝ W hW) (link ℝ W' h') ∧ GenPos W' (insert b S) := by
-  classical
   obtain ⟨ε, hε, hslide⟩ := hW.exists_slide b
   -- the bad positions for `c`
   let BA : Set R3 := ⋃ t : σ.Slot, {c | t ∈ S ∧ pr c = pr (W t)}
@@ -466,7 +466,6 @@ theorem GenPos.exists_step (hW : Simple ℝ W) (hG : GenPos W S) {b : σ.Slot} (
 theorem exists_genPos (hW : Simple ℝ W) (T : Finset σ.Slot) :
     ∃ (W' : σ.Slot → R3) (h' : Simple ℝ W'),
       DeltaEquiv (link ℝ W hW) (link ℝ W' h') ∧ GenPos W' ↑T := by
-  classical
   induction T using Finset.induction_on with
   | empty => exact ⟨W, hW, Relation.EqvGen.refl _, by simpa using genPos_empty W⟩
   | @insert b T hb ih =>
@@ -480,7 +479,6 @@ end Shape
 link whose vertical projection is regular. -/
 theorem PolygonalLink.exists_deltaEquiv_isRegularProj (L : PolygonalLink ℝ R3) :
     ∃ L' : PolygonalLink ℝ R3, DeltaEquiv L L' ∧ L'.IsRegularProj := by
-  classical
   obtain ⟨W, h, hΔ, hG⟩ := Shape.exists_genPos L.simple_posOf (Finset.univ)
   rw [Finset.coe_univ] at hG
   exact ⟨_, (L.link_posOf ▸ hΔ :), hG.isRegularProj h⟩

@@ -14,6 +14,8 @@ export default conjecture({
     "def:standard-part-functor",
     "conj:hoefsmit-scattering-pipeline",
     "def:quantum-planck-constant",
+    "conj:root-of-unity-truncation",
+    "prop:discrete-quantum-pressure",
   ],
   cites: [
     "casimir1948",
@@ -91,5 +93,6 @@ export default conjecture({
         "investigation.md`](../../../docs/audits/2026-05-30-" +
         "casimir-epsilon-vacuum-investigation.md).",
     },
+    { kind: "note", date: "2026-12-14", body: "Formal names and formal-status wording moved from the prose by the jargon/voice drain (2026-12-14, issue #14394), verbatim: «(Lean `QOU.Observations.DirichletChain.vacuum_sum_closed_form`; the expansion is the Laurent series of the cotangent)» | «(Lean `QOU.Observations.CasimirZeta.casimir_prefactor_zeta`)» | «(Lean `QOU.Observations.CasimirSharpCutoff.four_mul_sum_cubes`)»" },
   ],
 });

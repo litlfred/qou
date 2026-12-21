@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-03T16:20:59.617457+00:00",
-  "commitSha": "157d6b22130e25f17aaa880e4084235600c9d02f",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-20T21:32:52.661294+00:00",
+  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
   "assertions": [
     {
       "name": "evaluator_validated",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 27,
+  "durationMs": 17,
   "computation": "alpha-em-theta-graph-two-loop",
   "scriptFile": "alpha_em_theta_graph_two_loop_probe.py",
-  "scriptHash": "4f79dadd3701",
-  "scriptCommitSha": "c9c12648e419c9d4b2e75b4a6fbce9cb0471dda0",
+  "scriptHash": "8716ac1a742e",
+  "scriptCommitSha": "667db730c69994652e270f99019f0c405171b2e0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

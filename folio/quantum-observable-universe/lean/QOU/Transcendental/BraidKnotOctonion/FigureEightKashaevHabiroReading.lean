@@ -12,6 +12,9 @@ aliases, so citers do not break.
 No empirical value enters this file.
 
 Archimedean step: T2 kashaev_eq_evalRoot_figureEight (the archimedean reading of the Habiro element at ζ_N).
+
+Archimedean step: T3 `aeval_zeta_cyclotomic`. The remaining 2 statement(s) of this file are one per module in the `FigureEightKashaevHabiroReading/` chain; import `QOU.Transcendental.BraidKnotOctonion.FigureEightKashaevHabiroReading.KashaevEqEvalRootFigureEight` for all of them.
+
 -/
 
 namespace QOU.Transcendental.FigureEightKashaevHabiroReading
@@ -25,16 +28,5 @@ theorem aeval_zeta_cyclotomic {N : ℕ} (hN : N ≠ 0) :
     aeval (zeta N) (cyclotomic N ℤ) = 0 :=
   aeval_kashaevRoot_cyclotomic hN
 
-/-- One factor: `(1 - ζ^{-j})(1 - ζ^j) = 2 - 2 cos(2πj/N)`. -/
-theorem factor_eq (N j : ℕ) :
-    (1 - (zeta N)⁻¹ ^ j) * (1 - zeta N ^ j) =
-      ((2 - 2 * Real.cos (2 * Real.pi * j / N) : ℝ) : ℂ) :=
-  kashaev_factor_eq N j
-
-/-- **The archimedean reading.** -/
-theorem kashaev_eq_evalRoot_figureEight {N : ℕ} (hN : N ≠ 0) :
-    ((kashaev N : ℝ) : ℂ) =
-      evalRoot hN (zeta N) (aeval_zeta_cyclotomic hN) (figureEight (R := ℤ)) :=
-  kashaev_eq_evalRoot hN
 
 end QOU.Transcendental.FigureEightKashaevHabiroReading

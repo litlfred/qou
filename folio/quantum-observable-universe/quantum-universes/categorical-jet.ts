@@ -8,11 +8,7 @@ export default definition({
     validation: "axioms_only",
   },
   uses: ["def:categorical-connection"],
-  tags: ["jet"],
-  rendered: [
-    { mime: "image/svg+xml", url: "rendered/categorical-jet-0.svg", blockIndex: 0, hash: "2604ff8ef04c" },
-  ],
-  authorNotes: [
+  tags: ["jet"],  authorNotes: [
     {
       kind: "refined-framing",
       date: "2026-11-22",
@@ -26,5 +22,9 @@ export default definition({
         "$A$ needs the two-sided-ideal version, which is not formalised.",
     },
   ],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/categorical-jet-0.svg", blockIndex: 0, hash: "6d395a417a2b" },
+  ],
+
 
 });

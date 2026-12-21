@@ -263,11 +263,14 @@ def main() -> int:
     )
 
     # ── 4. Bring-Schwinger G_F & Free-Neutron Lifetime tau_n ────────────
+    # Vev loop sign, owner ruling 2026-12-19 ("Switch to sigma=+1"); Lean `ewLoopSign`.
+    EW_LOOP_SIGN = 1
     n_v_tree = q0 * (q2 / two) * q4 * q6 * q8
     t_ew = n_v_tree + one / pi
     h_hab = q2 / (eight * pi)
     alpha_v = mp.findroot(
-        lambda a: (hbar_q ** 2) * h_hab * (a ** 3) - h_hab * (a ** 2) + t_ew * a - one,
+        lambda a: -EW_LOOP_SIGN * (((1 / (1 - hbar_q)) - (1 - hbar_q)) ** 2) * h_hab * (a ** 3) + EW_LOOP_SIGN * h_hab * (a ** 2)
+        + t_ew * a - one,
         one / t_ew,
     )
     n_v_pred = one / alpha_v
@@ -280,7 +283,8 @@ def main() -> int:
     wb.add_assertion(
         name="ew_fixed_point_cubic_residual_zero",
         computed=fmt_mp(
-            (hbar_q ** 2) * h_hab * (alpha_v ** 3) - h_hab * (alpha_v ** 2) + t_ew * alpha_v - one
+            -EW_LOOP_SIGN * (((1 / (1 - hbar_q)) - (1 - hbar_q)) ** 2) * h_hab * (alpha_v ** 3)
+            + EW_LOOP_SIGN * h_hab * (alpha_v ** 2) + t_ew * alpha_v - one
         ),
         expected="0",
         tolerance="1e-80",

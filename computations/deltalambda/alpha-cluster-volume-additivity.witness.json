@@ -2,7 +2,7 @@
  "computation": "alpha-cluster-volume-additivity",
  "description": "A>=5 atom->knot rule constraint quantification + alpha-cluster volume-additivity test: exact AME2020 back-outs, supra-linearity of the linear-chain cluster measure C(A+1,3) vs linear B, the p^Z n^N ordering gap (unassigned ppp/nnn carriers), and zero-fit additivity predictions for 6Li/7Li/8Be/9Be/11B/12C/14N/16O/19F from A<=4 cluster values. Research-queue item research-atom-to-knot-rule-A5plus.",
  "audit_only": true,
- "computedAt": "2026-09-06T03:13:38.138193+00:00",
+ "computedAt": "2026-12-19T12:43:27.231083+00:00",
  "engine": "mpmath",
  "inputs": {
   "m_e_MeV": {
@@ -90,14 +90,14 @@
    "6Li": {
     "n3_clusters": 4,
     "B_n3_lo": 29.955677279532882,
-    "B_n3_hi": 33.874393591872554,
+    "B_n3_hi": 33.87439359187255,
     "B_AME": 31.9939872,
     "AME_inside_bracket": true
    },
    "7Li": {
     "n3_clusters": 5,
     "B_n3_lo": 37.4445965994161,
-    "B_n3_hi": 42.34299198984069,
+    "B_n3_hi": 42.342991989840684,
     "B_AME": 39.2450807,
     "AME_inside_bracket": true
    }
@@ -276,12 +276,12 @@
   "19F"
  ],
  "allPassed": true,
- "scriptHash": "990556ad9bc6",
- "scriptCommitSha": "d645877e7ca70b97951bcd1ea443a07b2fbb5b39",
- "commitSha": "75fd0b4c3264868c68924658f00c3e433e01bbcb",
+ "scriptFile": "alpha_cluster_volume_additivity_probe.py",
+ "scriptHash": "ec6f039694a3",
+ "scriptCommitSha": "338c2a5960827238d62c0594c337e0f664b28bbd",
+ "commitSha": "73e7b2f19dfa32d37a5479bacc3721d0e4f29b18",
  "durationMs": 0,
  "engineVersion": "mpmath 1.4.1",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "scriptFile": "alpha_cluster_volume_additivity_probe.py"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

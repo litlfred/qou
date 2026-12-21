@@ -250,10 +250,12 @@ theorem hwSpace_sub_eq_bot (q : L) (hq : q ≠ 0) (hgen : GenericParameter.NotRo
     (m : ℕ) {μ : Fin d → ℕ} (hsum : ∑ y, μ y = m + 2) {x : Fin d}
     (hg : ¬ (0 < μ x ∧ IsDom (μ - Pi.single x 1))) : hwSpace q m (μ - Pi.single x 1) = ⊥ := by
   by_contra hne
-  have hd := isDom_of_ne_bot q hq (sub_inv_ne_zero_of_notRootOfUnity hq hgen) hgen m _ hne
+  have hd := isDom_of_ne_bot q hq (sub_inv_ne_zero_of_notRootOfUnity hq hgen) hgen m _
+    (by rwa [hwSpaceOf_inv_eq])
   have hx : 0 < μ x := by
     by_contra h0
     apply hne
+    rw [← hwSpaceOf_inv_eq]
     apply hwSpace_eq_bot_of_sum_ne
     have : μ - Pi.single x 1 = μ := by
       funext y
@@ -287,7 +289,9 @@ theorem card_erase_eq (q : L) (hq : q ≠ 0) (hgen : GenericParameter.NotRootOfU
     simp only [F, ne_eq, Nat.cast_eq_zero]
     exact (numStandardYoungTableaux_pos _).ne'
   have key := hPtr (heckeIncl L q q⁻¹ m e)
-  rw [hwTrace_heckeIncl q hq hgen m μ hμ hsum, trace_seminormalRep_heckeIncl] at key
+  rw [hwTrace_heckeIncl q hq hgen m μ hμ hsum, ← trace_seminormalRepEnd,
+    trace_seminormalRep_heckeIncl] at key
+  simp only [trace_seminormalRepEnd] at key
   have hl : ∀ x : Fin d, hwTrace q hq m (μ - Pi.single x 1) e
       = if ∃ h : 0 < μ x ∧ IsDom (μ - Pi.single x 1), rowDiagram _ h.2 = partitionShape ν
         then F else 0 := by
@@ -483,7 +487,7 @@ theorem hwSpace_ne_bot_of_dom (q : L) (hq : q ≠ 0) (hgen : GenericParameter.No
     (m : ℕ) {μ : Fin d → ℕ} (hμ : IsDom μ) (hs : ∑ y, μ y = m + 1) : hwSpace q m μ ≠ ⊥ := by
   intro h
   have := finrank_hwSpace_eq_numSYT q hq hgen m μ hμ hs
-  rw [h, finrank_bot] at this
+  rw [hwSpaceOf_inv_eq, h, finrank_bot] at this
   exact (numStandardYoungTableaux_pos _).ne this
 
 /-- Each dominant `μ` of total weight `m + 1` carries the character of *some* shape. -/
@@ -778,7 +782,8 @@ theorem exists_hwSpace_equiv_specht (q : L) (hq : q ≠ 0)
   have hocc := mem_occWeights_of_ne_bot (hwSpace_ne_bot_of_dom q hq hgen m hμ hs)
   have hdim : Module.finrank L (hwSpace q m μ)
       = Module.finrank L (StandardYoungTableau (rowDiagram μ hμ) → L) := by
-    rw [finrank_hwSpace_eq_numSYT q hq hgen m μ hμ hs, Module.finrank_fintype_fun_eq_card,
+    rw [← hwSpaceOf_inv_eq, finrank_hwSpace_eq_numSYT q hq hgen m μ hμ hs,
+      Module.finrank_fintype_fun_eq_card,
       numStandardYoungTableaux_eq_natCard, Nat.card_eq_fintype_card]
   have h₂ : Function.Surjective ρ₂ := by
     intro M
@@ -797,7 +802,7 @@ theorem exists_hwSpace_equiv_specht (q : L) (hq : q ≠ 0)
     rw [LinearMap.toMatrix'_toLin']
   obtain ⟨e, he⟩ := exists_linearEquiv_of_trace_eq (hwAct q hq m μ) ρ₂
     (hwAct_surjective q hq hgen m hocc) h₂ hdim
-    (by rw [finrank_hwSpace_eq_numSYT q hq hgen m μ hμ hs]; exact numStandardYoungTableaux_pos _)
+    (by rw [← hwSpaceOf_inv_eq, finrank_hwSpace_eq_numSYT q hq hgen m μ hμ hs]; exact numStandardYoungTableaux_pos _)
     htr
   exact ⟨e, fun z v => by rw [he]; simp [ρ₂]⟩
 

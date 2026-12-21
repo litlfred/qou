@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/cor-descartes-knot-eigenbasis",
     "papers/quantum-observable-universe/blocks/cor-descartes-braid-structure",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
-    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete"
+    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
+    "papers/quantum-observable-universe/blocks/conj-descartes-knot-eigenbasis-general-q"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/cor-descartes-knot-eigenbasis",
   "tags": [

@@ -22,6 +22,13 @@ for Bean qou-eas4 (Epic qou-9pl8):
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590) order-zero E_0 routed + labelled, owner ruling 2026-11-20
 import sys as _sys_tt
 from pathlib import Path as _Path_tt
@@ -564,9 +571,15 @@ def mmu_over_me_model(q: mp.mpf, vol: mp.mpf) -> mp.mpf:
 
 
 def alpha_em_inv_qou(q: mp.mpf) -> mp.mpf:
-    """QOU derived fine-structure constant inverse:
+    """RULED-OUT legacy form of the fine-structure constant inverse, NOT derived:
     alpha_EM^{-1}(q) = 45 * [3]_q * (1 + delta_CS + 8 * q * delta_CS^2)
-    where delta_CS = hbar_q^4 * [5]_q."""
+    where delta_CS = hbar_q^4 * [5]_q.
+
+    This is a single-point PSLQ fit, ruled out in
+    docs/audits/2026-06-10-alpha-em-legacy-empirical-forms.md (DERIVATION-STATUS.md
+    ALPHA-2). It is kept only as this probe's historical comparison arm; see
+    docs/audits/2026-11-20-alpha-em-two-term-q0-pull.md and bean qou-q0pl. The
+    corpus's alpha_EM is form B, prop:em-coupling-bring-zero-mode."""
     hbar_q = (q - 1) / q
     d_cs = (hbar_q**4) * q_int(q, 5)
     return 45 * q_int(q, 3) * (1 + d_cs + 8 * q * (d_cs**2))
@@ -601,7 +614,8 @@ def main() -> int:
     mmu_me_exp = mp.mpf("206.7682827")
     mmu_me_err = mp.mpf("0.0000046")
 
-    m_e_mev = mp.mpf("0.51099895069")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    m_e_mev = +_CODATA_M_E
     m_p_exp_mev = mp.mpf(str(M_P_MEV_VALIDATION))  # CODATA 2022, codata_constants
     m_n_exp_mev = mp.mpf(str(M_N_MEV_VALIDATION))  # (these two previously carried CODATA 2018 literals)
     dm_np_exp_mev = m_n_exp_mev - m_p_exp_mev  # 1.29333236 MeV (or 1.29333378 from mass difference)
@@ -1169,7 +1183,7 @@ def main() -> int:
 
     # Emit witness JSON (adjacent to __file__)
     witness_payload = {
-        "producer": "computations/probes/np_two_term_qed_mup_tension_probe.py",
+        "scriptFile": "computations/probes/np_two_term_qed_mup_tension_probe.py",
         "beans": ["qou-eas4", "qou-hipg", "qou-8mxc"],
         "arithmetic": "exact SymPy over Q(q) + 50-dps mpmath",
         "allPassed": True,
@@ -1207,7 +1221,7 @@ def main() -> int:
         reason="measures the mu-p substrate tension: the probe solves both pins itself "
                "(q_proton from m_p/m_e, q_muon from m_mu/m_e) and reports each under its own key"))
     witness_out = Path(__file__).with_name("np-two-term-qed-mup-tension-probe.witness.json")
-    witness_out.write_text(json.dumps(witness_payload, indent=2, ensure_ascii=False) + "\n")
+    atomic_write_json(witness_out, witness_payload, indent=2, ensure_ascii=False)
 
     return 0
 

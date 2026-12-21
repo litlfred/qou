@@ -216,9 +216,10 @@ def e_hartree_ev_mp(dps: int = 50):
     error straight into every consumer of `E_HARTREE_EV` (bean qou-ozvb).
     """
     import mpmath as _mp
+    from qou_substrate.constants import M_E_MEV_STR
     with _mp.workdps(dps):
         inv = alpha_em_inv_mp(dps)
-        me_ev = _mp.mpf(str(M_E_MEV)) * _mp.mpf(10) ** 6
+        me_ev = _mp.mpf(M_E_MEV_STR) * _mp.mpf(10) ** 6
         return +(me_ev / inv ** 2)
 
 
@@ -236,7 +237,7 @@ ALPHA = ALPHA_BORROMEAN                             # default (backward compat)
 # computations/mass_endomorphism.py still uses that mixture, so this V̂_e is
 # NO LONGER the V̂ behind m_p/m_e there (open: see PR #8590).
 # B(D) = α × V̂_e (deuteron binding = Borromean scale × electron action).
-# Reference: conj:mass-endomorphism-tower
+# Reference: ident:mass-endomorphism-tower
 _a_e, _b_e = 0.0, 1.0
 for _ in range(3):
     _a_e, _b_e = _a_e * h + _b_e, _a_e
@@ -271,7 +272,8 @@ FIG8_R_41  = (1 - h**2) / (4 - h**2 + 4*h**2)          # [4,1] ratio ≈ 0.239
 # FLOAT64 EXCISED + rounded-m_e corrected (2026-08-30, bean qou-ozvb): was
 # `511000.0 * alpha_em**2` = 27.211468 eV; now the marked downcast of the mp
 # route with CODATA M_E_MEV = 27.211412 eV (−2.05e-6 rel — the rounded m_e).
-E_HARTREE_EV = float(e_hartree_ev_mp())  # float64-intentional: back-compat downcast
+E_HARTREE_EV = float(e_hartree_ev_mp())  # float64-intentional: back-compat downcast for float callers;
+# mpmath callers must use e_hartree_ev_mp(dps), never mp.mpf(str(E_HARTREE_EV)) (2026-12-19).
 TWO_Q = q0 + qi
 E_MOL = E_HARTREE_EV / TWO_Q**2  # molecular energy unit (eV)
 KAPPA = M_E_MEV                    # nuclear binding scale (MeV)

@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/colour-singlet-flavour-generator-scope",
+    "path": "folio/quantum-observable-universe/braids-and-knots/colour-singlet-flavour-generator-scope"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e2619ff1d3bb",
+          "ts": "fa4d32605051"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:58:08.392Z",
+        "reviewed_sha": "99ff8ab3b064507b7a5718cc8cbfbdeffa60052b",
+        "evidence": "Remark: the invariant-subspace claim now points to prop:colour-singlet-invariants (JimboGl3Invariants.invariants_eq_line, every unit q); the n>=4 extension stays marked not formalised (bean qou-o6n0)."
+      },
+      {
+        "field_hash": {
+          "md": "24f1032cc45e",
+          "ts": "6ce6cf11eb9d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R9-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:46:22.396Z",
+        "reviewed_sha": "11d9a7dc1f237c722a71a02cdce51677c1e5544a",
+        "evidence": "Remark repointed: first paragraph now cites prop:jimbo-braiding-commutes-with-coproducts for every n and d (Lean jimbo_braiding_commutes_with_coproducts + jimboHeckeHom_preserves_invariants), uses[] updated. Merge with main resolved by R9: main had replaced 'not formalised for n >= 4' with 'rests on this placement argument' and a 2026-12-14 authorNote; branch text kept (it is now formalised), main's note kept, plus a 2026-12-18 note recording that it is superseded. 'U_q-invariants, which are the colour singlets' is the remark's reading, consistent with prop:colour-singlet-invariants for n=3."
+      }
+    ]
+  }
+}

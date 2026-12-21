@@ -1,0 +1,3 @@
+ &input
+   zasr='simple', fildyn='na.dyn', flfrc='na.fc', la2F=.true.
+ /

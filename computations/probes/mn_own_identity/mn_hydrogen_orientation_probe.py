@@ -3,6 +3,13 @@ Does hydrogen neutrality Q_p + Q_e = 0, with ONE charge functional applied to th
 N = V^3 (V = s0 s1^-1) and the ruled electron e = s0 s1 s0, fix which weight block is the proton?
 Exact sympy over Q(q) for symmetry checks, spectra and traces; mpmath 60 dps for log/arg.
 No float64 arithmetic. q0 = Q_50_DIGIT_STR (proton pin)."""
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json, itertools
 import sympy as sp
 import mpmath as mp
@@ -53,7 +60,7 @@ for name, M in (("N", N), ("V", V), ("e", e), ("trefoil_s0^3", tref)):
     spec[name] = {f"W{w}": str(cp(M, blocks[w])) for w in range(4)}
 spec["e_full"] = str(sp.factor(sp.simplify(e.charpoly(lam).as_expr())))
 out["charpolys_exact"] = spec
-print(json.dumps(spec, indent=1), flush=True)
+print(json.dumps(spec, indent=1, default=_mpf_strict_json_default), flush=True)
 
 # ---- C2: crossing Coulomb charge 1/2(n+ - n-) ----
 words = {"N=V^3": [+1, -1]*3, "e=s0s1s0": [+1, +1, +1], "trefoil=s0^3": [+1]*3}
@@ -71,7 +78,7 @@ ex["e_blocks"] = {f"W{w}": {"tr e": tr(sub(e, blocks[w])), "tr K e": tr(sub(K*e,
 ex["trefoil_full"] = {"tr K t": tr(K*tref), "tr T3 t": tr(T3*tref)}
 ex["tr N on W1 - tr N on W2"] = sp.simplify(ex["W1"]["tr N"] - ex["W2"]["tr N"])
 out["traces_exact"] = json.loads(json.dumps(ex, default=str))
-print(json.dumps(out["traces_exact"], indent=1), flush=True)
+print(json.dumps(out["traces_exact"], indent=1, default=_mpf_strict_json_default), flush=True)
 
 # ---- numerics at q0 and q = 1 + 1e-20 (mpmath 60 dps) ----
 def mpmat(M, qv):
@@ -108,7 +115,7 @@ for lab, qv in (("q0", mp.mpf(q0s)), ("q=1+1e-20", 1 + mp.mpf('1e-20'))):
     d["e_full_C4_trT3e"] = mp.nstr(sum(mpmat(T3*e, qv)[i, i] for i in range(8)), 25)
     numer[lab] = d
 out["numerics"] = numer
-print(json.dumps(numer, indent=1), flush=True)
+print(json.dumps(numer, indent=1, default=_mpf_strict_json_default), flush=True)
 
 # ---- verdict per candidate: does exactly one block satisfy Q_p = -Q_e ? ----
 def fixes(QW2, QW1, Qe, tol=mp.mpf('1e-40')):
@@ -128,5 +135,5 @@ for lab, d in numer.items():
         "C3_sign": fixes(mp.mpf(d["N_W2_C3_sign_trKN"]), mp.mpf(d["N_W1_C3_sign_trKN"]), mp.mpf(d["e_full_C3_sign_trKe"])),
         "C4_trT3": fixes(c(d["N_W2_C4_trT3N"]), c(d["N_W1_C4_trT3N"]), c(d["e_full_C4_trT3e"]))}
 out["verdicts"] = v
-print(json.dumps(v, indent=1))
+print(json.dumps(v, indent=1, default=_mpf_strict_json_default))
 json.dump(out, open(__file__.replace('.py', '.out.json'), 'w'), indent=1, default=str)

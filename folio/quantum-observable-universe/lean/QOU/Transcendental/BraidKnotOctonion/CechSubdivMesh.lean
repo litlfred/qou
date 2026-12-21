@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.CechSubdivCover
+import QOU.Transcendental.BraidKnotOctonion.CechSubdivCover.ReachSubdiv
 
 /-!
 # Fine star covers by longest-edge bisection (route R3, step S3d)
@@ -184,120 +185,6 @@ theorem e2_mid {M : ℝ} (hB : S.Bounded M) {a b : S.T.V} {f : Finset S.T.V} (hf
   have hM : 0 ≤ M := (e2_nonneg _).trans (hB f hf a ha a ha)
   linarith
 
-theorem bounded_subdiv {M : ℝ} (hB : S.Bounded M) {a b : S.T.V} (hab : a ≠ b)
-    (hl : (a, b) ∈ S.longs (9 * M / 10)) :
-    (S.subdiv hab).Bounded M ∧
-      ((S.subdiv hab).longs (9 * M / 10)).card < (S.longs (9 * M / 10)).card := by
-  obtain ⟨⟨f₀, hf₀, ha₀, hb₀⟩, hl'⟩ := (S.mem_longs).1 hl
-  -- pairs of the new complex
-  have key : ∀ g ∈ (S.subdiv hab).T.F, ∀ x ∈ g, ∀ y ∈ g,
-      e2 ((S.subdiv hab).P x - (S.subdiv hab).P y) ≤ M ∧
-      (9 * M / 10 < e2 ((S.subdiv hab).P x - (S.subdiv hab).P y) →
-        ∃ u v, x = some u ∧ y = some v ∧ (u, v) ∈ S.longs (9 * M / 10) ∧ (u, v) ≠ (a, b)) := by
-    intro g hg x hx y hy
-    obtain ⟨f, hf, hsome, hnone⟩ := sub_over hg
-    have hM : ∀ {u}, u ∈ f → 0 ≤ M := fun hu => (e2_nonneg _).trans (hB f hf _ hu _ hu)
-    cases x with
-    | none =>
-      obtain ⟨ha, hb⟩ := hnone hx
-      have hlab : 9 * M / 10 < e2 (S.P a - S.P b) := by
-        have := hl'; exact this
-      cases y with
-      | none =>
-        simp only [sub_self]
-        have : e2 (0 : Fin n → ℝ) = 0 := by simp [e2]
-        rw [this]
-        exact ⟨hM ha, fun h => by linarith [hM ha]⟩
-      | some v =>
-        have := S.e2_mid hB hf ha hb hlab (hsome v hy)
-        rw [subdiv_P_none, subdiv_P_some]
-        exact ⟨by linarith [hM ha], fun h => by linarith⟩
-    | some u =>
-      cases y with
-      | none =>
-        obtain ⟨ha, hb⟩ := hnone hy
-        have := S.e2_mid hB hf ha hb hl' (hsome u hx)
-        rw [subdiv_P_none, subdiv_P_some, e2_sub_comm]
-        exact ⟨by linarith [hM ha], fun h => by linarith⟩
-      | some v =>
-        rw [subdiv_P_some, subdiv_P_some]
-        refine ⟨hB f hf u (hsome u hx) v (hsome v hy), fun h => ⟨u, v, rfl, rfl,
-          (S.mem_longs).2 ⟨⟨f, hf, hsome u hx, hsome v hy⟩, h⟩, fun e => ?_⟩⟩
-        simp only [Prod.mk.injEq] at e
-        obtain ⟨rfl, rfl⟩ := e
-        exact sub_not_both hg ⟨hx, hy⟩
-  refine ⟨fun g hg x hx y hy => (key g hg x hx y hy).1, ?_⟩
-  have hsub : (S.subdiv hab).longs (9 * M / 10) ⊆
-      ((S.longs (9 * M / 10)).erase (a, b)).image (fun uv => (some uv.1, some uv.2)) := by
-    intro xy hxy
-    obtain ⟨⟨g, hg, hx, hy⟩, hlong⟩ := ((S.subdiv hab).mem_longs (x := xy.1) (y := xy.2)).1 hxy
-    obtain ⟨u, v, e1, e2', hm, hne⟩ := (key g hg _ hx _ hy).2 hlong
-    exact Finset.mem_image.2 ⟨(u, v), Finset.mem_erase.2 ⟨hne, hm⟩, by
-      rw [Prod.ext_iff]; exact ⟨e1.symm, e2'.symm⟩⟩
-  calc ((S.subdiv hab).longs (9 * M / 10)).card
-      ≤ (((S.longs (9 * M / 10)).erase (a, b)).image _).card := Finset.card_le_card hsub
-    _ ≤ ((S.longs (9 * M / 10)).erase (a, b)).card := Finset.card_image_le
-    _ < (S.longs (9 * M / 10)).card := Finset.card_erase_lt_of_mem hl
-
-/-! ### Iterating -/
-
-variable {G : Type} [TopologicalSpace G] [CommGroup G] [IsTopologicalGroup G] [DiscreteTopology G]
-  {ι₀ : Type} {U₀ : ι₀ → Opens Ω}
-
-/-- One round: all edges `≤ M` become `≤ 9M/10`, keeping the cover reached. -/
-theorem round (M : ℝ) (k : ℕ) : ∀ S : GTri Ω, S.Bounded M →
-    (S.longs (9 * M / 10)).card ≤ k → Reach G U₀ S.T.fam →
-    ∃ S' : GTri Ω, S'.Bounded (9 * M / 10) ∧ Reach G U₀ S'.T.fam := by
-  induction k with
-  | zero =>
-    intro S hB hk hR
-    refine ⟨S, fun f hf x hx y hy => ?_, hR⟩
-    by_contra h
-    have : (x, y) ∈ S.longs (9 * M / 10) := (S.mem_longs).2 ⟨⟨f, hf, hx, hy⟩, not_le.1 h⟩
-    have := Finset.card_pos.2 ⟨_, this⟩
-    omega
-  | succ k ih =>
-    intro S hB hk hR
-    by_cases hne : (S.longs (9 * M / 10)).Nonempty
-    · obtain ⟨⟨a, b⟩, hl⟩ := hne
-      have hab : a ≠ b := by
-        rintro rfl
-        obtain ⟨⟨f, hf, ha, -⟩, h⟩ := (S.mem_longs).1 hl
-        rw [e2_self] at h
-        have hM := hB f hf a ha a ha
-        rw [e2_self] at hM
-        linarith
-      obtain ⟨hB', hc⟩ := S.bounded_subdiv hB hab hl
-      exact ih (S.subdiv hab) hB' (by omega) (S.T.reach_subdiv hab hR)
-    · refine ⟨S, fun f hf x hx y hy => ?_, hR⟩
-      by_contra h
-      exact hne ⟨(x, y), (S.mem_longs).2 ⟨⟨f, hf, hx, hy⟩, not_le.1 h⟩⟩
-
-theorem exists_round (M : ℝ) (S : GTri Ω) (hB : S.Bounded M) (hR : Reach G U₀ S.T.fam) (k : ℕ) :
-    ∃ S' : GTri Ω, S'.Bounded (M * (9 / 10) ^ k) ∧ Reach G U₀ S'.T.fam := by
-  induction k with
-  | zero => exact ⟨S, by simpa using hB, hR⟩
-  | succ k ih =>
-    obtain ⟨S₁, hB₁, hR₁⟩ := ih
-    obtain ⟨S₂, hB₂, hR₂⟩ := round (G := G) (U₀ := U₀) _ _ S₁ hB₁ le_rfl hR₁
-    refine ⟨S₂, fun f hf x hx y hy => ?_, hR₂⟩
-    have := hB₂ f hf x hx y hy
-    rw [pow_succ]; linarith
-
-/-- **Fine reached star covers.** -/
-theorem exists_fine (M : ℝ) (S : GTri Ω) (hB : S.Bounded M) (hR : Reach G U₀ S.T.fam)
-    {ε : ℝ} (hε : 0 < ε) : ∃ S' : GTri Ω, S'.Bounded ε ∧ Reach G U₀ S'.T.fam := by
-  obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one (show 0 < ε / (|M| + 1) by positivity)
-    (show (9 / 10 : ℝ) < 1 by norm_num)
-  obtain ⟨S', hB', hR'⟩ := exists_round (G := G) (U₀ := U₀) M S hB hR k
-  refine ⟨S', fun f hf x hx y hy => ?_, hR'⟩
-  have h1 := hB' f hf x hx y hy
-  have hp : 0 ≤ (9 / 10 : ℝ) ^ k := by positivity
-  have h2 : M * (9 / 10) ^ k ≤ |M| * (9 / 10) ^ k := mul_le_mul_of_nonneg_right (le_abs_self M) hp
-  have h3 : (9 / 10 : ℝ) ^ k * (|M| + 1) < ε := (lt_div_iff₀ (by positivity)).1 hk
-  nlinarith [abs_nonneg M]
-
-/-! ### Small stars -/
 
 /-- Every point of the star of `w` is within `r` of `P_w` in each coordinate once
 every edge has squared length at most `r ^ 2`. -/
@@ -323,19 +210,6 @@ theorem abs_sub_le_of_mem_fam {r : ℝ} (hr : 0 ≤ r) (hB : S.Bounded (r ^ 2)) 
         · have : q.1 u = 0 := le_antisymm (not_lt.1 hu) (hq0 u)
           simp [this]
     _ = r := by rw [← Finset.sum_mul, hq1, one_mul]
-
-/-- **Two points of one star are less than `δ` apart once `e2 ≤ r ^ 2` and `2 * r < δ`.** -/
-theorem dist_lt_of_mem_fam {r δ : ℝ} (hr : 0 ≤ r) (hB : S.Bounded (r ^ 2)) (hδ : 2 * r < δ)
-    {w : S.T.V} {x y : Ω} (hx : x ∈ S.T.fam w) (hy : y ∈ S.T.fam w) : dist x y < δ := by
-  have hδ0 : 0 < δ := lt_of_le_of_lt (by positivity) hδ
-  rw [Subtype.dist_eq, dist_pi_lt_iff hδ0]
-  intro i
-  rw [Real.dist_eq]
-  have h1 := S.abs_sub_le_of_mem_fam hr hB hx i
-  have h2 := S.abs_sub_le_of_mem_fam hr hB hy i
-  calc |x.1 i - y.1 i| = |(x.1 i - S.P w i) - (y.1 i - S.P w i)| := by ring_nf
-    _ ≤ |x.1 i - S.P w i| + |y.1 i - S.P w i| := abs_sub _ _
-    _ < δ := by linarith
 
 end GTri
 

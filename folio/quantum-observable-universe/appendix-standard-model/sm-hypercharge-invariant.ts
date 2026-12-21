@@ -8,6 +8,15 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: ["def:gauge-action-groupoid", "def:coulomb-charge"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/standard_model/sm_weinberg_gim_neutral_current_probe.py",
+    witness:
+      "computations/standard_model/sm_weinberg_gim_neutral_current_probe.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   tags: [
     "appendix",
     "standard-model",

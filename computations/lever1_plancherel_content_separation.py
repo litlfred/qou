@@ -64,7 +64,11 @@ import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
-Q0_STR = "1.10997859555733471989976322048322502665620840878015368660798114614493"
+# q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+# QOU_Q0_ANCHOR=muon still selects the muon pin. It was the retired muon pin A
+# typed as a literal (beans qou-1c4y, qou-9ugp).
+from q_parameter import q_str  # noqa: E402
+Q0_STR = q_str(69)
 
 N_EXACT = 7      # sympy exact identity checks (all-permutation enumeration is n!)
 N_NUM = 40       # numeric growth via the direct partition sum

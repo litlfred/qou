@@ -4,8 +4,8 @@ import QOU.Observations.ConnectorVol41Chain
 # Connector words in `B₃`: commutator form, conjugacy to the inverse, exponent sums,
 # `SL(2, ℤ)` invariants, and the obstruction to conjugation-invariant mass rules
 
-Ruled words (generators `σ₀ σ₁` of `B₃`, as in `ConnectorVol41Chain`):
-`e = σ₀σ₁σ₀`, `μ = σ₀⁴σ₁⁻¹`, `τ = σ₀²σ₁⁻¹σ₀σ₁⁻¹`, `V = σ₀σ₁⁻¹`
+Words (generators `σ₀ σ₁` of `B₃`, as in `ConnectorVol41Chain`):
+`e = σ₀σ₁σ₀`, `μ = σ₀⁴σ₁⁻¹`, the Whitehead word `C0 = σ₀²σ₁⁻¹σ₀σ₁⁻¹`, `V = σ₀σ₁⁻¹`
 (`V` is the fourth term of the photon `γ = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹`), `g = μ e⁻¹`.
 
 Everything here is proved in `B₃` itself (the presented group of `ConnectorVol41Chain`),
@@ -15,7 +15,7 @@ or at its image under `ρ : B₃ →* SL(2, ℤ)`, or generically over a group.
 * `V_conj_V_inv`: `(σ₀²σ₁) V (σ₀²σ₁)⁻¹ = V⁻¹` in `B₃`; hence `g` is conjugate to `g⁻¹`.
   Since the identity holds in `B₃`, it holds in every representation (`map_conj_V_inv`):
   no faithfulness result (e.g. of Burau) is needed.
-* `τ_eq`, `τ_V_inv_cube`: `τ = σ₀ V²` and `τ V⁻³ = σ₀σ₁σ₀⁻¹`.
+* `c0_eq`, `c0_V_inv_cube`: `C0 = σ₀ V²` and `C0 V⁻³ = σ₀σ₁σ₀⁻¹`.
 * `expSum`: the exponent sum `B₃ →* Multiplicative ℤ`; values on the words.
 * `hom_eq_expSum`: every homomorphism from `B₃` to a commutative group factors through
   the exponent sum.
@@ -25,7 +25,7 @@ or at its image under `ρ : B₃ →* SL(2, ℤ)`, or generically over a group.
 * `ratio_rule_mass_eq`: a mass rule `m a / m b = exp f(a b⁻¹)` with `f` satisfying the
   triangle rule is a homomorphism rule, and forces `m μ = m e`.
 * `SL(2, ℤ)` facts: traces, characteristic polynomials (`det (t·1 − M)`), and the order 6
-  of `ρ(τ μ⁻¹)`.
+  of `ρ(C0 μ⁻¹)`.
 * `hecke_trace_V_add_two`: on the standard 2-dimensional Hecke block,
   `tr(σ₀σ₁⁻¹) + 2 = −q² + 3 − q⁻²`, the Alexander polynomial `Δ_{4₁}(t) = −t + 3 − t⁻¹`
   at `t = q²`.
@@ -40,9 +40,9 @@ or at its image under `ρ : B₃ →* SL(2, ℤ)`, or generically over a group.
   image), states it for any group and any 2-torsion-free abelian target
   (`homogeneous_vanish_of_isConj_inv`), and applies it to the connecting braid `μ e⁻¹`
   (`g_isConj_g_inv`).
-* **`τ = σ₀ L²` as a word.** `QOU.Observations.LeptonWordsCatMap.tau_word_eq`
+* **`C0 = σ₀ L²` as a word.** `QOU.Observations.LeptonWordsCatMap.c0_word_eq`
   (`LeptonWordsCatMap.lean`, words of `LeptonChargeClassTrace.lean`) already records
-  `τ = σ₀ · L²` with `L = σ₀σ₁⁻¹`, as an identity of letter lists. `τ_eq` below is the same
+  `C0 = σ₀ · L²` with `L = σ₀σ₁⁻¹`, as an identity of letter lists. `c0_eq` below is the same
   identity in the group `B₃` of `ConnectorVol41Chain`; the two files use different carriers
   (lists vs. the presented group), so it is restated here rather than imported.
 
@@ -104,12 +104,12 @@ these are the braid words of `4₁` and of the Borromean rings, `(σ₀σ₁⁻�
 theorem V_pow_isConj_inv (n : ℕ) : IsConj (V ^ n) (V ^ n)⁻¹ :=
   isConj_iff.mpr ⟨w, by rw [← conj_pow, V_conj_V_inv, inv_pow]⟩
 
-/-- **Item 8.** `τ = σ₀ V²` in `B₃` (the word form is `LeptonWordsCatMap.tau_word_eq`). -/
-theorem τ_eq : τ = σ0 * V ^ 2 := by simp only [τ, V, pow_two]; group
+/-- **Item 8.** `C0 = σ₀ V²` in `B₃` (the word form is `LeptonWordsCatMap.c0_word_eq`). -/
+theorem c0_eq : c0 = σ0 * V ^ 2 := by simp only [c0, V, pow_two]; group
 
-/-- **Item 8.** `τ V⁻³ = σ₀σ₁σ₀⁻¹`, a conjugate of the generator `σ₁`. -/
-theorem τ_V_inv_cube : τ * (V ^ 3)⁻¹ = σ0 * σ1 * σ0⁻¹ := by
-  simp only [τ, V, pow_succ, pow_zero, one_mul]; group
+/-- **Item 8.** `C0 V⁻³ = σ₀σ₁σ₀⁻¹`, a conjugate of the generator `σ₁`. -/
+theorem c0_V_inv_cube : c0 * (V ^ 3)⁻¹ = σ0 * σ1 * σ0⁻¹ := by
+  simp only [c0, V, pow_succ, pow_zero, one_mul]; group
 
 /-! ### The exponent sum -/
 
@@ -134,18 +134,18 @@ theorem expSum_e : (expSum e).toAdd = 3 := by
   simp [e, ← ofAdd_add]
 theorem expSum_μ : (expSum μ).toAdd = 3 := by
   simp [μ, ← ofAdd_nsmul, ← ofAdd_neg, ← ofAdd_add]
-theorem expSum_τ : (expSum τ).toAdd = 1 := by
-  simp [τ, ← ofAdd_nsmul, ← ofAdd_neg, ← ofAdd_add]
+theorem expSum_c0 : (expSum c0).toAdd = 1 := by
+  simp [c0, ← ofAdd_nsmul, ← ofAdd_neg, ← ofAdd_add]
 theorem expSum_V : (expSum V).toAdd = 0 := by
   simp [V, ← ofAdd_neg, ← ofAdd_add]
 theorem expSum_V_cube : (expSum (V ^ 3)).toAdd = 0 := by
   rw [map_pow, toAdd_pow, expSum_V, smul_zero]
 theorem expSum_g : (expSum g).toAdd = 0 := by
   rw [g, map_mul, map_inv, toAdd_mul, toAdd_inv, expSum_μ, expSum_e]; norm_num
-theorem expSum_τ_e_inv : (expSum (τ * e⁻¹)).toAdd = -2 := by
-  rw [map_mul, map_inv, toAdd_mul, toAdd_inv, expSum_τ, expSum_e]; norm_num
-theorem expSum_τ_μ_inv : (expSum (τ * μ⁻¹)).toAdd = -2 := by
-  rw [map_mul, map_inv, toAdd_mul, toAdd_inv, expSum_τ, expSum_μ]; norm_num
+theorem expSum_c0_e_inv : (expSum (c0 * e⁻¹)).toAdd = -2 := by
+  rw [map_mul, map_inv, toAdd_mul, toAdd_inv, expSum_c0, expSum_e]; norm_num
+theorem expSum_c0_μ_inv : (expSum (c0 * μ⁻¹)).toAdd = -2 := by
+  rw [map_mul, map_inv, toAdd_mul, toAdd_inv, expSum_c0, expSum_μ]; norm_num
 
 /-- `σ₁ = (σ₀σ₁) σ₀ (σ₀σ₁)⁻¹`: the generators are conjugate. -/
 theorem σ1_conj_σ0 : σ1 = (σ0 * σ1) * σ0 * (σ0 * σ1)⁻¹ := by
@@ -280,28 +280,28 @@ theorem ratio_rule_mass_eq {K A : Type*} [CommRing K] [AddCommGroup A] [NoZeroSM
 theorem coe_ρ_V_inv : (ρ V⁻¹ : Matrix (Fin 2) (Fin 2) ℤ) = !![1, -1; -1, 2] := by
   rw [map_inv, SpecialLinearGroup.coe_inv, coe_ρ_V, adjugate_fin_two_of]
 
-/-- `tr ρ(τ V⁻¹) = 4`. -/
-theorem trace_ρ_τ_V_inv : trace (ρ (τ * V⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = 4 := by
-  rw [map_mul, SpecialLinearGroup.coe_mul, coe_ρ_τ, coe_ρ_V_inv]
+/-- `tr ρ(C0 V⁻¹) = 4`. -/
+theorem trace_ρ_c0_V_inv : trace (ρ (c0 * V⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = 4 := by
+  rw [map_mul, SpecialLinearGroup.coe_mul, coe_ρ_c0, coe_ρ_V_inv]
   simp [trace_fin_two]
 
-/-- `ρ(τ V⁻²) = R`, trace 2 (parabolic). -/
-theorem ρ_τ_V_inv_sq : ρ (τ * (V ^ 2)⁻¹) = R := by
-  have : τ * (V ^ 2)⁻¹ = σ0 := by rw [τ_eq]; group
+/-- `ρ(C0 V⁻²) = R`, trace 2 (parabolic). -/
+theorem ρ_c0_V_inv_sq : ρ (c0 * (V ^ 2)⁻¹) = R := by
+  have : c0 * (V ^ 2)⁻¹ = σ0 := by rw [c0_eq]; group
   rw [this, ρ_σ0]
 
-theorem trace_ρ_τ_V_inv_sq : trace (ρ (τ * (V ^ 2)⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = 2 := by
-  rw [ρ_τ_V_inv_sq, coe_R]; simp [trace_fin_two]
+theorem trace_ρ_c0_V_inv_sq : trace (ρ (c0 * (V ^ 2)⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = 2 := by
+  rw [ρ_c0_V_inv_sq, coe_R]; simp [trace_fin_two]
 
-/-- `tr ρ(τ V⁻³) = 2` (parabolic): `ρ(σ₀σ₁σ₀⁻¹) = [[0,1],[-1,2]]`. -/
-theorem coe_ρ_τ_V_inv_cube :
-    (ρ (τ * (V ^ 3)⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = !![0, 1; -1, 2] := by
-  rw [τ_V_inv_cube]
+/-- `tr ρ(C0 V⁻³) = 2` (parabolic): `ρ(σ₀σ₁σ₀⁻¹) = [[0,1],[-1,2]]`. -/
+theorem coe_ρ_c0_V_inv_cube :
+    (ρ (c0 * (V ^ 3)⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = !![0, 1; -1, 2] := by
+  rw [c0_V_inv_cube]
   have : ρ (σ0 * σ1 * σ0⁻¹) = R * Li * R⁻¹ := by simp
   rw [this]; sl2_compute
 
-theorem trace_ρ_τ_V_inv_cube : trace (ρ (τ * (V ^ 3)⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = 2 := by
-  rw [coe_ρ_τ_V_inv_cube]; simp [trace_fin_two]
+theorem trace_ρ_c0_V_inv_cube : trace (ρ (c0 * (V ^ 3)⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = 2 := by
+  rw [coe_ρ_c0_V_inv_cube]; simp [trace_fin_two]
 
 /-- `ρ(μ V⁻¹) = [[1,3],[0,1]]`, trace 2. -/
 theorem coe_ρ_μ_V_inv : (ρ (μ * V⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = !![1, 3; 0, 1] := by
@@ -311,23 +311,23 @@ theorem coe_ρ_μ_V_inv : (ρ (μ * V⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = !![1
 theorem trace_ρ_μ_V_inv : trace (ρ (μ * V⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = 2 := by
   rw [coe_ρ_μ_V_inv]; simp [trace_fin_two]
 
-/-- Commutator traces: `tr ρ⁅μ,e⁆ = 43`, `tr ρ⁅τ,e⁆ = 102`, `tr ρ⁅τ,μ⁆ = 75`. -/
+/-- Commutator traces: `tr ρ⁅μ,e⁆ = 43`, `tr ρ⁅C0,e⁆ = 102`, `tr ρ⁅C0,μ⁆ = 75`. -/
 theorem trace_ρ_comm_μ_e : trace (ρ ⁅μ, e⁆ : Matrix (Fin 2) (Fin 2) ℤ) = 43 := by
   rw [commutatorElement_def]
   simp only [map_mul, map_inv, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv,
     coe_ρ_μ, coe_ρ_e, adjugate_fin_two_of]
   simp [trace_fin_two]
 
-theorem trace_ρ_comm_τ_e : trace (ρ ⁅τ, e⁆ : Matrix (Fin 2) (Fin 2) ℤ) = 102 := by
+theorem trace_ρ_comm_c0_e : trace (ρ ⁅c0, e⁆ : Matrix (Fin 2) (Fin 2) ℤ) = 102 := by
   rw [commutatorElement_def]
   simp only [map_mul, map_inv, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv,
-    coe_ρ_τ, coe_ρ_e, adjugate_fin_two_of]
+    coe_ρ_c0, coe_ρ_e, adjugate_fin_two_of]
   simp [trace_fin_two]
 
-theorem trace_ρ_comm_τ_μ : trace (ρ ⁅τ, μ⁆ : Matrix (Fin 2) (Fin 2) ℤ) = 75 := by
+theorem trace_ρ_comm_c0_μ : trace (ρ ⁅c0, μ⁆ : Matrix (Fin 2) (Fin 2) ℤ) = 75 := by
   rw [commutatorElement_def]
   simp only [map_mul, map_inv, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv,
-    coe_ρ_τ, coe_ρ_μ, adjugate_fin_two_of]
+    coe_ρ_c0, coe_ρ_μ, adjugate_fin_two_of]
   simp [trace_fin_two]
 
 /-! ### Characteristic polynomials `det (t·1 − M)` (Alexander orders), any `CommRing` -/
@@ -354,40 +354,40 @@ theorem charAt_g (t : K) : charAt (ρ g : Matrix (Fin 2) (Fin 2) ℤ) t = t ^ 2 
 theorem charAt_V (t : K) : charAt (ρ V : Matrix (Fin 2) (Fin 2) ℤ) t = t ^ 2 - 3 * t + 1 := by
   rw [charAt_eq, coe_ρ_V]; simp
 
-/-- `τ e⁻¹`: `(t − 1)²`. -/
-theorem charAt_τ_e_inv (t : K) :
-    charAt (ρ (τ * e⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) t = (t - 1) ^ 2 := by
-  rw [charAt_eq, coe_ρ_τ_einv]; simp; ring
+/-- `C0 e⁻¹`: `(t − 1)²`. -/
+theorem charAt_c0_e_inv (t : K) :
+    charAt (ρ (c0 * e⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) t = (t - 1) ^ 2 := by
+  rw [charAt_eq, coe_ρ_c0_einv]; simp; ring
 
-/-- `τ μ⁻¹`: `t² − t + 1 = Φ₆(t)`. -/
-theorem charAt_τ_μ_inv (t : K) :
-    charAt (ρ (τ * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) t = t ^ 2 - t + 1 := by
-  rw [charAt_eq, coe_ρ_τ_muinv]; simp
+/-- `C0 μ⁻¹`: `t² − t + 1 = Φ₆(t)`. -/
+theorem charAt_c0_μ_inv (t : K) :
+    charAt (ρ (c0 * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) t = t ^ 2 - t + 1 := by
+  rw [charAt_eq, coe_ρ_c0_muinv]; simp
 
 end CharPoly
 
-/-! ### `ρ(τ μ⁻¹)` has order 6 -/
+/-! ### `ρ(C0 μ⁻¹)` has order 6 -/
 
-theorem ρ_τ_μ_inv_cube : (ρ (τ * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) ^ 3 = -1 := by
-  rw [coe_ρ_τ_muinv]
+theorem ρ_c0_μ_inv_cube : (ρ (c0 * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) ^ 3 = -1 := by
+  rw [coe_ρ_c0_muinv]
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
 
-theorem ρ_τ_μ_inv_pow_six : (ρ (τ * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) ^ 6 = 1 := by
-  rw [show (6 : ℕ) = 3 * 2 from rfl, pow_mul, ρ_τ_μ_inv_cube]; simp
+theorem ρ_c0_μ_inv_pow_six : (ρ (c0 * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) ^ 6 = 1 := by
+  rw [show (6 : ℕ) = 3 * 2 from rfl, pow_mul, ρ_c0_μ_inv_cube]; simp
 
-theorem ρ_τ_μ_inv_pow_ne_one (k : ℕ) (hk0 : 0 < k) (hk : k < 6) :
-    (ρ (τ * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) ^ k ≠ 1 := by
-  rw [coe_ρ_τ_muinv]
+theorem ρ_c0_μ_inv_pow_ne_one (k : ℕ) (hk0 : 0 < k) (hk : k < 6) :
+    (ρ (c0 * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) ^ k ≠ 1 := by
+  rw [coe_ρ_c0_muinv]
   intro h
   have h00 := congrFun (congrFun h 0) 0
   interval_cases k <;> simp [pow_succ, Matrix.mul_apply, Fin.sum_univ_two] at h00
 
-theorem orderOf_ρ_τ_μ_inv : orderOf (ρ (τ * μ⁻¹)) = 6 := by
+theorem orderOf_ρ_c0_μ_inv : orderOf (ρ (c0 * μ⁻¹)) = 6 := by
   rw [orderOf_eq_iff (by norm_num)]
   refine ⟨?_, fun k hk hk0 h => ?_⟩
-  · ext1; rw [SpecialLinearGroup.coe_pow, ρ_τ_μ_inv_pow_six]; rfl
-  · apply ρ_τ_μ_inv_pow_ne_one k hk0 hk
+  · ext1; rw [SpecialLinearGroup.coe_pow, ρ_c0_μ_inv_pow_six]; rfl
+  · apply ρ_c0_μ_inv_pow_ne_one k hk0 hk
     rw [← SpecialLinearGroup.coe_pow, h]; rfl
 
 /-! ### Hecke `(2,1)`-block: `tr(σ₀σ₁⁻¹) + 2 = Δ_{4₁}(q²)` -/

@@ -221,6 +221,20 @@ GATES=(
   #     proton re-pin arc (#5386). Editing it steps on a sibling mid-flight.
   # Drain owners: bean qou-6ort (the dps defect) and the qbeta re-pin arc.
   "witness failed-assertion ratchet|computations/witness_failed_assertion_audit.py|--strict|yes|no"
+  # Tautological assertions: computed and expected are the same expression, so
+  # the assertion passes by construction (bean qou-26f2). Drained to 0 on
+  # 2026-08-30 with nothing gating it, and it grew back to 38 by 2026-12-14
+  # (main bef0c2941d). BLOCKING as a draining ratchet at the count measured on
+  # main, so it is green on arrival and a NEW one fails. Lower --max here in
+  # the commit that drains one; it never rises.
+  "tautological assertion ratchet|scripts/tautological-assertion-census.py|--max 23|yes|yes"
+  # Vacuous-green witnesses: `allPassed: true` with no assertion at all (bean
+  # qou-srvu). The audit and its baseline landed 2026-08-30 but were in no
+  # array, so nothing ran them; on main bef0c2941d it reads 395 live, 65 NEW
+  # against the 336-entry baseline, 6 drained. ADVISORY, not blocking: it is red
+  # on arrival, and widening the baseline to make it green would need a reason
+  # per file. Flip to blocking once the 65 are drained or dispositioned.
+  "vacuous-green witness ratchet (advisory)|computations/audits/vacuous_green_witness_audit.py||yes|no"
   # ADVISORY, red on arrival at 20 — same terms as the entry above, and
   # deliberately NOT blocking here because the blocking enforcement is
   # diff-scoped in `.github/workflows/word-provenance-gate.yml`. This entry
@@ -246,6 +260,12 @@ GATES=(
   # chi_numpy, invisible to compute_audit_scan, and misdiagnosed as slow
   # hardware for six hours. Bean qou-5qwb.
   "numpy/mpmath dtype leak|computations/numpy_mpmath_dtype_leak_audit.py||yes|yes"
+  # Blocking, GREEN on arrival (0 calls). Every mirror_displacement_mev call must name
+  # cell=: the default flipped from c = 1 to c = q0^2 (owner 2026-12-04) and four probes
+  # kept dividing by their own c, so their committed witnesses were wrong by q0^2 (bean
+  # qou-cdrf, PR 13991). Same shape as the other gates: green now, so it only fires on
+  # a NEW regression.
+  "mirror cell= explicit|scripts/mirror-cell-explicit-guard.py||yes|no"
   # BLOCKING as of 2026-12-02 (beans qou-d8gq -> qou-f64g).
   # Drained live actionable F64_ENGINE_ENTRY sites 10 -> 0 (0 propagating, 0
   # terminal), held LAUNDERED at 0, drained pure-mpmath/sympy F64_CAST modules
@@ -274,6 +294,11 @@ GATES=(
   # Re-derived c_3 witnesses (CODATA 2022) may not carry superseded 2018/AME-2020 era
   # figures in their prose. Scope is the four witnesses it names, never dated audit docs.
   "c_3 superseded-literal guard|computations/audits/c3_superseded_literal_audit.py||yes|yes"
+  # No-growth ratchet on short decimals published at 60-70 dps (owner card
+  # 2026-12-15, "Fix at the record, plus a ratchet", bean qou-rj7d). A field
+  # that records an input constant is written with fmt_datum(value, digits);
+  # the baseline (729 fields / 116 witnesses) only drains.
+  "short-decimal padding ratchet|computations/audits/short_decimal_padding_audit.py|--strict|yes|yes"
   # ADVISORY, red on arrival, and never wired in at all until now.
   #
   # Catches a dependency renaming or removing a module-level name while the
@@ -549,6 +574,15 @@ GATES=(
   # --strict exits 1 at 52 from repo root, and 0 is reachable — the count moved
   # 55 -> 52 under the drain, so the detector demonstrably tracks the tree.
   "witness provenance completeness (advisory)|computations/audits/witness_provenance_audit.py|--strict|no|no"
+  # The BLOCKING half of the line above (bean qou-7aum, 2026-12-19). --strict
+  # stays advisory because it is red while any backlog exists; --ratchet
+  # tolerates computations/audits/provenance-missing-baseline.json and fails
+  # only on a PROV_MISSING witness NOT in it, so it is green at its own
+  # baseline and can only fire on a new gap. The baseline drains, never grows
+  # (--rebaseline refuses an addition). It writes no witness. To clear a red:
+  # route the named producer through WitnessBuilder and re-run it; do NOT add
+  # the witness to the baseline.
+  "witness provenance completeness ratchet|computations/audits/witness_provenance_audit.py|--ratchet|yes|yes"
 
   # NOT a precision gate — a SEMANTICS one, in the same idiom as "hardcoded
   # braid word" and "witness shape guard" above. AGENTS.md forbids conflating

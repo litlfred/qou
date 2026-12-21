@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition"
   ],
   "leanRef": "qou:QOU.EightfoldWay.NonetAnnularSingletAndBorromeanDischarge.nonet_annular_singlet_and_borromean_discharge_package",
+  "leanVerified": true,
   "text": "nonet-annular-singlet-and-borromean-discharge-proof.md",
   "provenance": "authored"
 }

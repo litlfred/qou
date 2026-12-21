@@ -56,12 +56,14 @@ def rogersL(z):
 
 
 def main() -> int:
-    mp.dps = 60
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    import _path_bridge as _bridge  # noqa: E402, F401
+    from _precision import set_compute_dps  # noqa: E402
+    set_compute_dps(85)
     tol = mpf(10) ** -45
     gates = []
 
-    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
-    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
     from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
     roots = all_roots_mp(SADDLE)
     y3, y1 = roots[0], roots[1]
@@ -150,13 +152,15 @@ def main() -> int:
 
     # ---- G5: target unmoved -------------------------------------------------
     A = re(sum(polylog(2, z) for z in roots))
+    _r70 = json.loads((pathlib.Path(__file__).resolve().parents[1] / "qbeta-5two-route70-sum-rule-proved.witness.json").read_text(encoding="utf-8"))
+    _A_ref = mpf(str(_r70["gates"][1]["A_recorded_in_corpus"]))
     gates.append({
         "gate": "G5",
         "claim": "the target is unmoved, and this route moves it FURTHER from reach, not closer: "
                  "G1 says the relation Route 54 proved was already in the alphabets whose rank "
                  "gap has been exactly 1 four times over. A = sum Li2(y_j) still has no proof",
         "A": nstr(A, 30),
-        "pass": bool(fabs(A - mpf("0.9717306814686482591277741699")) < mpf(10) ** -25),
+        "pass": bool(fabs(A - _A_ref) < mpf(10) ** -25),
     })
 
     out = {
@@ -184,11 +188,11 @@ def main() -> int:
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
     import os as _os  # noqa: E402 -- provenance stamp
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json as _atomic_write_json
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    _atomic_write_json(dest, out)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim'][:72]}")
     print(f"\nwitness -> {dest}")

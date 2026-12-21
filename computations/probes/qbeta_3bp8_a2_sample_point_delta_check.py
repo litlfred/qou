@@ -13,6 +13,13 @@ comment warns.
 Evaluates BOTH the old (typed, stale) and new (derived) sample point from the
 same cache, so the comparison is exact and free once the cache exists.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 import time
@@ -52,8 +59,7 @@ if CACHE.exists():
 
 
 def _flush():
-    CACHE.write_text(json.dumps(
-        {f"{m},{e}": mp.nstr(v, 60) for (m, e), v in _cache.items()}))
+    atomic_write_json(CACHE, {f"{m},{e}": mp.nstr(v, 60) for (m, e), v in _cache.items()}, indent=2, ensure_ascii=True)
 
 
 def I(m, e):

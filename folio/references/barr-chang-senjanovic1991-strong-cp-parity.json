@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "barr-chang-senjanovic1991-strong-cp-parity",
+  "type": "article-journal",
+  "title": "Strong CP problem and parity",
+  "author": [
+    {
+      "family": "Barr",
+      "given": "S. M."
+    },
+    {
+      "family": "Chang",
+      "given": "D."
+    },
+    {
+      "family": "Senjanović",
+      "given": "G."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        1991
+      ]
+    ]
+  },
+  "volume": "67",
+  "page": "2765",
+  "note": "ACCESS: journal record only; no arXiv copy; no full text read or held; nothing placed in library/ (light ingest, owner 2026-12-04). Metadata taken from the 2026-12-18 strong-CP literature search (INSPIRE/publisher/Scilit records fetched by WebFetch there); not re-verified in this ingest (inspirehep.net, doi.org and Crossref are refused by this container's egress). UNVERIFIED: DOI and last page. Verdict: parity-based theta-bar = 0 with generic Yukawas; same Hermiticity route as babu-mohapatra1990. Not used by QOU; nothing wired."
+}

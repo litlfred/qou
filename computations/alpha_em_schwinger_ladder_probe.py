@@ -7,7 +7,7 @@ The α_EM O(α²) tower at the CORRECT (proton) anchor — 80-dps evaluation of:
   - form C  (cubic, +conditional 2-loop Bloch-B_3(C) defect)   1/α resid = −0.0241 ppb (−0.16 σ_α)
 
 1-LOOP SCHWINGER DERIVATION STATUS (updated after PR #9360, `0 sorry`):
-`QOU.Archimedean.EmFermionLoopFourTopology` proved symbolically over Q(q) that
+`QOU.MassTheory.EmFermionLoopFourTopology` proved symbolically over Q(q) that
 summing all **4** signed chiral 2-vertex crossing topologies (ε₁, ε₂) ∈ {+1, −1}²
 on the U_q(sl₂) `EmFermionLoop` module under the bar-Hermitian skein pairing
 (−ε₁·ε₂) σ^{ε₁} σ^{ε₂} cancels the order-(q−1)¹ chiral tadpoles ±h·m(σ₂)
@@ -20,7 +20,7 @@ the (1 − h²α) factor in Form B derived (`137.03599912695`, `−0.3652 ppb`,
 vertex normalization remain the named conditional (`§3b-cond`) inputs.
 
 2-LOOP BLOCH-B_3(C) DIAGNOSTIC (`form_C_bloch_b3`, PR #9360, `0 sorry` `§3b-cond`):
-`QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger` evaluates the zero-parameter
+`QOU.Transcendental.MassTheory.AlphaEmTwoLoopBlochSchwinger` evaluates the zero-parameter
 weight-3 Bloch-group trilogarithm defect Δ_{B_3}(q) = ζ(3) − Li₃(q⁻²) normalized
 on H₁(Σ₄) (b₁ = 8): c₂_Bloch = H(q)·(ζ(3) − Li₃(q⁻²))/(8π), solving
 `(c2_bloch_b3 − H·h²)·α³ + H·α² + T·α − 1 = 0` → `1/α = 137.035999173696...`
@@ -33,11 +33,19 @@ L2 100× target (`0.0015325 ppb`), Form B misses by `238.3×` and conditional Fo
 misses by `15.73×`.
 
 Companion: alpha_em_anchor_preference_probe.py, alpha_em_form_ladder_probe.py,
-QOU/Archimedean/EmFermionLoopFourTopology.lean,
-QOU/Archimedean/AlphaEmTwoLoopBlochSchwinger.lean,
+QOU/MassTheory/EmFermionLoopFourTopology.lean,
+QOU/Transcendental/MassTheory/AlphaEmTwoLoopBlochSchwinger.lean,
 QOU/Archimedean/EmCouplingBringZeroMode.lean.
 """
 from __future__ import annotations
+
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
 
 import sys
 from pathlib import Path
@@ -58,7 +66,7 @@ mp.mp.dps = max(mp.mp.dps, 80)
 _ALPHA_INV = _codata.codata("inverse fine-structure constant")
 CODATA = mpf(_ALPHA_INV.value_str)
 SIGMA_PPB = mpf(_ALPHA_INV.uncertainty_str) / CODATA * mpf(10) ** 9
-CODATA_2018 = mpf("137.035999084")
+CODATA_2018 = _ALPHA_EM_INV
 
 Q_PROTON = q_at(80)
 assert mp.nstr(Q_PROTON, 48) == mp.nstr(mpf(Q_50_DIGIT_STR), 48)
@@ -100,7 +108,7 @@ def main() -> int:
         "80-dps alpha_EM ladder at the proton pin, scored against CODATA 2022 read from "
         "qou_substrate.codata: form A (quadratic, no Schwinger) resid +0.9937 ppb (6.48 sigma) "
         "-> form B (cubic with 1-loop Schwinger factor (1-h^2 alpha), proved symbolically "
-        "over Q(q) in QOU.Archimedean.EmFermionLoopFourTopology (#9360, 0 sorry) by summing "
+        "over Q(q) in QOU.MassTheory.EmFermionLoopFourTopology (#9360, 0 sorry) by summing "
         "all 4 signed chiral 2-vertex crossing topologies (eps1,eps2) in {+,-}^2 on U_q(sl_2) "
         "EmFermionLoop, cancelling the +/-h*m(sigma_2) chiral tadpoles identically to -1*h^2; "
         "Bring zero-mode classes ArchimedeanLimit / BlochSuslinUniqueness / BringZeroModeBlochClass "
@@ -152,7 +160,7 @@ def main() -> int:
         "form_A_alpha_inv": fmt(invA, 80),
         "form_B_alpha_inv": fmt(invB, 80),
         "form_B_schwinger_derivation": (
-            "derived: QOU.Archimedean.EmFermionLoopFourTopology (#9360, 0 sorry) proves "
+            "derived: QOU.MassTheory.EmFermionLoopFourTopology (#9360, 0 sorry) proves "
             "4-topology signed skein sum (eps1,eps2) in {+,-}^2 on U_q(sl_2) EmFermionLoop "
             "cancels +/-h*m(sigma_2) chiral tadpoles identically to -1*h^2 over Q(q); "
             "conditional on ArchimedeanLimit, BlochSuslinUniqueness, BringZeroModeBlochClass"
@@ -168,7 +176,7 @@ def main() -> int:
             "form_C_ppb": fmt(rC, 80),
             "form_C_sigma": fmt(sigC, 80),
             "form_C_miss_vs_100x": fmt(abs(rC) / (SIGMA_PPB / mpf(100)), 80),
-            "lean_module": "QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger",
+            "lean_module": "QOU.Transcendental.MassTheory.AlphaEmTwoLoopBlochSchwinger",
             "status": "conditional (§3b-cond AlphaEmTwoLoopBlochSchwingerClass)",
         },
         "q0": fmt(q, 80),
@@ -187,7 +195,7 @@ def main() -> int:
         ),
     })
     wb.add_data("two_loop", {
-        "one_loop_four_topology_sum": "-1 * (q - q^-1)^2 (proved in QOU.Archimedean.EmFermionLoopFourTopology, 0 sorry)",
+        "one_loop_four_topology_sum": "-1 * (q - q^-1)^2 (proved in QOU.MassTheory.EmFermionLoopFourTopology, 0 sorry)",
         "c2_empirical_from_form_B": fmt(c2_emp, 80),
         "c2_bloch_b3_candidate": fmt(c2_bloch_b3, 80),
         "kappa1_ohtsuki": fmt(KAPPA1_OHTSUKI, 80),

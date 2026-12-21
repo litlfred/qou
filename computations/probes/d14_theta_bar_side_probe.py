@@ -25,6 +25,13 @@ Two structural facts the probe establishes (both q0-robust):
 
 No fit, no free parameter.  Pure consequence of theta convergence + Klein-j.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 import os
 import mpmath as mp
@@ -130,7 +137,6 @@ if __name__ == "__main__":
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
     witness["scriptFile"] = _os.path.basename(__file__)
-    with open(path, "w") as fh:
-        json.dump(witness, fh, indent=2)
-    print(json.dumps(result, indent=2))
+    atomic_write_json(path, witness, indent=2, ensure_ascii=True)
+    print(json.dumps(result, indent=2, default=_mpf_strict_json_default))
     print(f"\nwitness -> {path}")

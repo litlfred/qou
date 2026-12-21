@@ -139,37 +139,11 @@ def extract_cyclotomic(lmax: int):
 
 
 def q0_value():
-    """Substrate q_0 (muon-anchored canonical computations/ value).
-
-    Fail-loud: the canonical pin witness is a required input. We do NOT
-    fall back to a hardcoded constant — a missing pin must surface as an
-    error rather than silently substitute an un-provenanced literal (and
-    emit a witness whose recorded ``upstream_witness_hashes`` would then
-    not reflect the value actually used). See PR #3862 review.
-    """
-    wf = Path(__file__).with_name("q-pinning-50-digit.witness.json")
-    if not wf.exists():
-        raise FileNotFoundError(
-            f"Required canonical substrate pin not found: {wf}\n"
-            f"Run the q-pinning producer first (this script does not "
-            f"fall back to a hardcoded q_0)."
-        )
-    d = json.loads(wf.read_text())
-    # The canonical pin carries the 50-digit value under `derived_50_digit.q`;
-    # older flat keys are checked as a fallback for other pin layouts. (Before
-    # PR #3862 only the flat keys were tried, so the nested value was NEVER
-    # found and the script silently used a hardcoded 17-digit literal — the
-    # fail-loud change surfaced this. Read the real pin now.)
-    derived = d.get("derived_50_digit")
-    if isinstance(derived, dict) and "q" in derived:
-        return sp.Rational(str(derived["q"]))
-    for k in ("q0", "q_0", "q", "value", "q0_50dps"):
-        if k in d:
-            return sp.Rational(str(d[k]))
-    raise KeyError(
-        f"{wf.name} present but carries no recognised q_0 key "
-        f"(tried derived_50_digit.q, q0/q_0/q/value/q0_50dps)."
-    )
+    """Substrate q_0: the proton pin (owner ruling 2026-11-28), read through
+    q_parameter so QOU_Q0_ANCHOR=muon still selects muon. It read the muon
+    anchor's definition, q-pinning-50-digit.witness.json (bean qou-1c4y)."""
+    from q_parameter import q_str  # noqa: E402
+    return sp.Rational(q_str(50))
 
 
 def main() -> int:
@@ -237,12 +211,6 @@ def main() -> int:
         "habiro-borromean-cyclotomic-coefficients", witness,
         script_path=__file__, engine="sympy", start_time=_T0,
     )
-    # reads the canonical substrate pin as input -> record the upstream edge.
-    # Fail-loud (PR #3862 review): the pin is a REQUIRED input (q0_value raises
-    # if it is missing), so add_upstream is unconditional — it must not silently
-    # skip recording provenance for a dependency the run actually consumed.
-    _qp = script_path.with_name("q-pinning-50-digit.witness.json")
-    _wb.add_upstream(_qp)
     # `all_consistent` is printed as "n-independence: CONFIRMED" and is this
     # script's EXIT CODE (`return 0 if all_consistent else 1`), yet it reached
     # the witness only as the data field `n_independence_confirmed` while the
@@ -257,7 +225,12 @@ def main() -> int:
         source="Habiro over-determination: sum_{l<n} C_l(q) B_l(n) == J_{B,n} exactly",
     )
     _wb.add_parameter("n_reconstructions_checked", len(recon))
-    out = _wb.save()
+    # q0 now comes from q_parameter, not from a witness file, so the anchor is
+    # stamped from the value itself (a QOU_Q0_ANCHOR=muon run is labelled muon).
+    from witness_base import resolve_q0_anchor_payload_first  # noqa: E402
+    from q_parameter import q_str  # noqa: E402
+    _anchor, _q0v = resolve_q0_anchor_payload_first({"q0": q_str(50)}, __file__)
+    out = _wb.save({"q0Anchor": _anchor, "q0Value": _q0v})
     print(f"\n  written -> {out.name}")
     return 0 if all_consistent else 1
 

@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-bring-s5-isotropy-and-lattice-greens-pole",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:bring-s5-isotropy-and-lattice-greens-pole",
+  "kind": "theorem",
+  "title": "Bring $S_5$ coordinate-permutation Schur quadratic isotropy on the $A_4$ hyperplane $W_4$, parity $O(a^2 k^4)$ dispersion, and exact discrete Helmholtz Green's function correlation pole",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/thm-qu-to-qou",
+    "papers/quantum-observable-universe/blocks/thm-hyperelliptic-z5-classification"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bring-s5-isotropy-and-lattice-greens-pole"
+  ],
+  "cites": [
+    "references/humphreys1990",
+    "references/fulton-harris1991",
+    "references/conway-sloane1997"
+  ],
+  "tags": [
+    "brings-surface",
+    "a4-lattice",
+    "quadratic-isotropy",
+    "lattice-greens-function",
+    "correlation-length"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BringS5HyperplaneSchurQuadraticIsotropyN64.joint_n64_n65_w4_isotropic_dispersion_and_pole",
+  "text": "bring-s5-isotropy-and-lattice-greens-pole.md",
+  "provenance": "authored"
+}

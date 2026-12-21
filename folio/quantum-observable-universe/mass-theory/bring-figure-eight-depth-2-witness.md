@@ -14,7 +14,7 @@ $$
   2\,\mathrm{Cl}_2\!\left(\tfrac{\pi}{3}\right).
 $$
 
-### canonical witness (50-digit precision)
+**canonical witness (50-digit precision)**
 
 Computed via `exact algebraic structures.polylog` at `mp.dps = 50` (formalism
 the canonical formalism):
@@ -30,7 +30,7 @@ partial sum (2 million terms) agrees to $\sim 13$ digits — the
 working precision of SnapPy 3.3.2's verified hyperbolic structure.
 The 50-digit value is the canonical algebraic computation.
 
-### Depth correspondence
+**Depth correspondence**
 
 | Side | Object | Depth |
 |---|---|---|
@@ -42,7 +42,7 @@ single Bloch-regulator class on the geometric side: depth $2 = 2$
 match, by construction of the Bloch–Wigner regulator
 ([bloch2000], [suslin1991]).
 
-### Bring-specific significance
+**Bring-specific significance**
 
 The figure-8 knot is the canonical knot-theoretic witness for
 Bring's surface in this paper
@@ -61,7 +61,8 @@ the paper are consistent with the depth-2 reading:
   [Figure-8 knot $4_1$ as illustration of the algebraic / archimedean dichotomy](#rem:figure-8-archimedean-illustration)).
 - Both factor through the Bloch–Wigner dilogarithm at a Bring shape
   parameter — exactly the depth-2 grouplike of $\mathcal{H}_q$.
-### Cross-reference: deeper-depth Bring instances (open)
+
+**Cross-reference: deeper-depth Bring instances (open)**
 
 The depth correspondence predicts analogous canonical witnesses at every depth:
 

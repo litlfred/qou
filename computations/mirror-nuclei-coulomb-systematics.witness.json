@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-11T15:12:17.956575+00:00",
-  "commitSha": "82523a7fc5a981c0bf59b8a3d53d7fac5ed874f1",
+  "computedAt": "2026-12-18T19:17:08.130413+00:00",
+  "commitSha": "46c323bfe031e2588c66e3d65fdfdfe1839ae928",
   "assertions": [
     {
       "name": "mirror_split_proportional_to_canonical_coulomb_all_A",
@@ -10,37 +10,37 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "split_AME/ΔE_C(canonical shape_factor(A,'derived'), R=q₀²·λ̄_π·A^{1/3}) = 1.15 ± 0.126 (11.0% spread) across 8 mirror pairs A=3–39 ⇒ the split is proportional to Coulomb ⇒ the strong kernel must be charge-symmetric."
+      "source": "split_AME/ΔE_C(production Coulomb: A=3 q-Hankel ball at q₀², A>=5 FCC site sum) = 1.056 ± 0.0374 (3.5% spread) across 8 mirror pairs A=3–39 ⇒ the split is proportional to Coulomb ⇒ the strong kernel must be charge-symmetric."
     },
     {
-      "name": "mirror_ratio_trends_monotonically_with_A",
+      "name": "mirror_ratio_no_significant_trend_in_A",
       "computed": "1",
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "Pearson r = 0.9236 between split/ΔE_C and A over the 8 pairs; t = 5.901 on 6 dof exceeds the 2.447 two-sided p=0.05 critical value, and a straight line has rms 0.04814 against the mean's 0.1256. At A=3 (0s q-Hankel) the ratio is 0.9924."
+      "source": "Pearson r = 0.0005045 between split/ΔE_C and A over the 8 pairs; |t| = 0.001236 on 6 dof against the 2.447 two-sided p=0.05 critical value (the pre-2026-12-07 ball gave t = 5.9, a significant rise; this assertion was mirror_ratio_trends_monotonically_with_A under that model). A straight line has rms 0.03742 against the mean's 0.03742. At A=3 (0s q-Hankel) the ratio is 0.9924."
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 13,
   "computation": "mirror-nuclei-coulomb-systematics",
   "scriptFile": "mirror_nuclei_coulomb_systematics.py",
-  "scriptHash": "2b725d62937b",
-  "scriptCommitSha": "3d48ea3c73f5030a0288e97efc3e01081019af62",
+  "scriptHash": "b0d52b61a239",
+  "scriptCommitSha": "8409d9d9b001dc8a7d00bbe7056286670bd00cd5",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "1.9.4"
   },
   "invocation": {
     "argv": [
@@ -48,7 +48,7 @@
     ],
     "reproduce": "python3 -u computations/mirror_nuclei_coulomb_systematics.py"
   },
-  "description": "The mirror binding split is Coulomb across the isobaric chain ³H/³He…³⁹K/³⁹Ca: using the repo's canonical Coulomb displacement (Z(Z−1) self-energy, coulomb_energy.shape_factor(A, 'derived') — derived 0s q-Hankel f = 0.520011 at A <= 4, derived p-shell f(Z) for 5 <= A <= 16, classical uniform ball (3/5)^{3/2} above, bean qou-mm2j — with R = q₀²·λ̄_π·A^{1/3}, λ̄_π = ℏc/m_π; cell c = q₀² (owner ruling 2026-12-04, Conditional on CellFibreSteps) and A^{1/3} an ASSUMPTION), the ratio split_AME/ΔE_C has mean 1.15 ± 0.13 across A=3–39. THE RATIO IS NOT CONSTANT: it rises monotonically with A — Pearson r = 0.924, t = 5.9 on 6 dof (p < 0.05), and a line beats the mean by 62.0% in rms. At A=3 (³H/³He, 0s q-Hankel shape) the ratio is 0.992, not the chain mean 1.15. Scope-(a), no fitting.",
+  "description": "The mirror binding split is Coulomb across the isobaric chain ³H/³He…³⁹K/³⁹Ca: using the repo's production Coulomb displacement (owner card 2026-12-07, issue #12889): A = 3 the derived 0s q-Hankel ball f = 0.520011 at cell c = q₀² (Conditional on CellFibreSteps); A >= 5 the FCC site sum, charges on the first A FCC sites at spacing (3/2)λ̄_π (NOT derived, bean qou-mbfv), Yukawa range λ̄_π/2, isospin average Z(Z−1)S(A)/(A(A−1)) (Conditional on SitePackedCharge), λ̄_π = ℏc/m_π; the ratio split_AME/ΔE_C has mean 1.06 ± 0.037 across A=3–39. Trend in A (the old ball gave Pearson r = 0.924, t = 5.9): now Pearson r = 0.000505, t = 0.00124 on 6 dof (critical 2.447), and a line beats the mean by 1.3e-5% in rms. At A=3 (³H/³He, 0s q-Hankel shape) the ratio is 0.992, not the chain mean 1.06. Scope-(a), no fitting.",
   "data": {
     "mirror_pairs": [
       {
@@ -62,66 +62,69 @@
         "pair": "7Li/7Be",
         "A": 7,
         "split_AME": "1.64423980000000000000000000000000000000000000000000000000000",
-        "coulomb_canonical": "1.70501466181667400302130807664037754167976493123483627812423",
-        "ratio": "0.964355226275931803863072727040965515293702357355785606013520"
+        "coulomb_canonical": "1.51632479364412114109823073857793405942392663699963180721774",
+        "ratio": "1.08435857996390468180783260024524494901383135318956440678107"
       },
       {
         "pair": "11B/11C",
         "A": 11,
         "split_AME": "2.76403600000000000000000000000000000000000000000000000000000",
-        "coulomb_canonical": "2.43851391975209121467208867779489247370397605088951494717326",
-        "ratio": "1.13349199182795832589423313005007579513941491994564021533460"
+        "coulomb_canonical": "2.46245029496417023585368308257303275698856118104637745429341",
+        "ratio": "1.12247382440676552717540589330826968826150139743403593986953"
       },
       {
         "pair": "13C/13N",
         "A": 13,
         "split_AME": "3.00281930000000000000000000000000000000000000000000000000000",
-        "coulomb_canonical": "2.76625649483700316877840553730458701762305003469588852753663",
-        "ratio": "1.08551730673006007030927889000093215042524891042139553433103"
+        "coulomb_canonical": "2.93401863729090174478579306653080847480046345582468084188349",
+        "ratio": "1.02344929300538618731512399671475891408225676311388205476543"
       },
       {
         "pair": "15N/15O",
         "A": 15,
         "split_AME": "3.53653200000000000000000000000000000000000000000000000000000",
-        "coulomb_canonical": "3.07583709810459777204796097697833816461753037231041076233255",
-        "ratio": "1.14977870647938186385515471893560678362151035697931533815007"
+        "coulomb_canonical": "3.30814351276167236677299349448705004729233868644938583767395",
+        "ratio": "1.06903826462101293954239412002642320615198154397766802020337"
       },
       {
         "pair": "23Na/23Mg",
         "A": 23,
         "split_AME": "4.83852610000000000000000000000000000000000000000000000000000",
-        "coulomb_canonical": "3.83702190729626795717494228496775083960680693848891646933590",
-        "ratio": "1.26101080913802635310342414707361462231061095169777264979383"
+        "coulomb_canonical": "4.61398503826068473930178658206260156094165658033642697508750",
+        "ratio": "1.04866532073193709265126805709561823011346010243886946961519"
       },
       {
         "pair": "27Al/27Si",
         "A": 27,
         "split_AME": "5.59470510000000000000000000000000000000000000000000000000000",
-        "coulomb_canonical": "4.29865874971666979054190363136868468841774439487626802244003",
-        "ratio": "1.30150017150553165361228328031709936396012924357258104508595"
+        "coulomb_canonical": "5.21655477277849055296265357113110827459050227666151011758547",
+        "ratio": "1.07249043548719329498308539089028756059774740988966514604249"
       },
       {
         "pair": "39K/39Ca",
         "A": 39,
         "split_AME": "7.30683330000000000000000000000000000000000000000000000000000",
-        "coulomb_canonical": "5.55788561224800845418183673671209113579087329448024563707656",
-        "ratio": "1.31467860437750020242453339559065280950745142004411561229623"
+        "coulomb_canonical": "7.05002940760089309868281151397411093085204242096618135112090",
+        "ratio": "1.03642593208508283462173839640389424440003874321329223937970"
       }
     ],
-    "ratio_mean": "1.15034488647393725639468123273002319246475714693789378914277",
-    "ratio_rms_scatter": "0.125557673297633518612681407212741194773851282678362247711315",
+    "ratio_mean": "1.05616599071979879202403975343946691151010079109294019859922",
+    "ratio_rms_scatter": "0.0374212463133761058289536877939945301954152807627497645696649",
     "ratio_trend_in_A": {
-      "pearson_r": "0.923586371044309158928781076982594302933926151758296501894269",
-      "t_statistic": "5.90081341674302139299043723555047923231047038998711317326730",
+      "pearson_r": "0.000504544113585810557720573465838266327212735156777251651550372",
+      "t_statistic": "0.00123587578831529700773595200263417146572266681496180323822996",
       "dof": 6,
       "t_critical_p05": "2.44700000000000000000000000000000000000000000000000000000000",
-      "slope_per_A": "0.0105231161947864371580171125629692287313865151078946697953367",
-      "line_at_A3": "1.00039048069823052689293737870771168304249930665039474455922",
-      "line_at_A39": "1.37922266371054226458155343097460391737241385053460285719134",
-      "rms_about_line": "0.0481376092755724531399876401160767275319189688914822199665296",
-      "rms_about_mean": "0.125557673297633518612681407212741194773851282678362247711315",
+      "slope_per_A": "0.00000171332985389684051055878191666068930388801679266372707911033",
+      "line_at_A3": "1.05614157576938076204676429079715449668752038685364474048834",
+      "line_at_A39": "1.05620325564412104830514440694615428150246035545818063466319",
+      "rms_about_line": "0.0374212415503104615803891912550926190556672098014372594308736",
+      "rms_about_mean": "0.0374212463133761058289536877939945301954152807627497645696649",
       "ratio_at_A3": "0.992426275457107778095469572831238499459989015486544312136950",
-      "note": "The ratio is NOT constant in A; it rises monotonically. A=3 uses derived 0s q-Hankel f=0.520011; A=7..39 use uniform ball (3/5)^{3/2}. Quote the A you need, not ratio_mean."
+      "note": "A=3 uses the derived 0s q-Hankel ball at cell q₀²; A=7..39 use the FCC site sum (owner card 2026-12-07). Under the pre-2026-12-07 ball the ratio rose with A (r = 0.924); quote the A you need, not ratio_mean."
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reads q through q_parameter"
 }

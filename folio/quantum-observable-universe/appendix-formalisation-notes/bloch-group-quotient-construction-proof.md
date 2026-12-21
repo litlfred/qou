@@ -1,4 +1,4 @@
-**Proof.** The construction is a presentation by generators and relations, so there are two things to check: that the relations are well-formed elements of the free group, and that the general facts about quotients of abelian groups deliver the structure claimed.
+The construction is a presentation by generators and relations, so there are two things to check: that the relations are well-formed elements of the free group, and that the general facts about quotients of abelian groups deliver the structure claimed.
 
 *The relations are well-formed.* The generators of $\mathrm{FreeAbelianGroup}(\mathrm{PreBlochElement}\,F)$ are symbols $[z]$ with $z \in F \setminus \{0, 1\}$, the arguments at which the dilogarithm relations are defined. A Rogers pair is $(x, y)$ with $x, y \in F \setminus \{0, 1\}$ and $x \ne y$, and its five-term element is
 $$

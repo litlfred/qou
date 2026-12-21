@@ -74,5 +74,5 @@ def test_bridge_uses_proton_pin_q0_when_native_verified(monkeypatch):
     det = bridge.gram_det_from_rust()
     assert G.shape == (6, 6)
     assert det == 0.0
-    assert seen_q == [float(pg.q0), float(pg.q0)]
+    assert seen_q == [float(pg.q0), float(pg.q0)]  # float64-ok: testing f64 Rust bridge default argument pg.q0
 

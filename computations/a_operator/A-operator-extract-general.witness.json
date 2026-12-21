@@ -1,8 +1,8 @@
 {
   "engine": "numpy",
   "engineVersion": "numpy 2.5.0",
-  "computedAt": "2026-07-07T13:41:17.756172+00:00",
-  "commitSha": "85da4f43133d9d70ca3582f4fa4f31771b5ec3f1",
+  "computedAt": "2026-12-16T02:01:24.113271+00:00",
+  "commitSha": "6da1c8d716fa35afaab6fefade9ae1997f59456b",
   "assertions": [
     {
       "name": "all_solved_lambda_residuals_below_1e-10",
@@ -13,15 +13,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 8,
   "computation": "A-operator-extract-general",
   "scriptFile": "A_operator_extract_general.py",
-  "scriptHash": "865be6e65ce8",
-  "scriptCommitSha": "bd1bdfe0583787dcbaaaa0a6d7b40a50159cdfb6",
+  "scriptHash": "98cc95c2ba39",
+  "scriptCommitSha": "6da1c8d716fa35afaab6fefade9ae1997f59456b",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -29,8 +29,17 @@
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/a_operator/A_operator_extract_general.py"
+    ],
+    "reproduce": "python3 -u computations/a_operator/A_operator_extract_general.py"
   },
   "description": "Operator-valued A^λ_{μν}(I) extraction at A=2 via the refined Sub-lemma 2.1 LR-decomposition formula. Generalized from the A=2-only sublemma_2_1_A_operator_extract.py to arbitrary atomic decompositions using lr_coefficients.lr_coef for the LR table.  Per λ ⊢ 6, fits a least-squares operator A^λ_{μν}(I) ∈ End(V_μ ⊗ V_ν)^(⊕ c^λ_{μν}) satisfying χ^λ(β_1·I·β_2) = Σ_(μ,ν) c^λ_{μν} · Tr(A^λ_{μν}(I) · (ρ_μ(β_1) ⊗ ρ_ν(β_2))).",
   "contentBlock": "operator-valued sub-lemma 2.1 (A-operator extraction probe; no formal block yet)",
@@ -41,7 +50,7 @@
     "splits": "[(3, 3)]"
   },
   "data": {
-    "max_relative_residual_overall": 2.0840199044282142e-15,
+    "max_relative_residual_overall": "3.4675347331896215e-15",
     "n_lambda_solved": 11,
     "n_lambda_in_scope": 11,
     "n_lambda_total": 11,
@@ -49,7 +58,7 @@
       "split_3_3": {
         "n1": 3,
         "n2": 3,
-        "elapsed_sec": 0.25860095024108887,
+        "elapsed_sec": "0.39864492416381836",
         "n_partitions": 11,
         "results_per_lambda": {
           "[6]": {
@@ -70,7 +79,7 @@
             "n_unknowns": 1,
             "n_equations": 484,
             "rank": 1,
-            "max_relative_residual": 1.298929303396926e-15,
+            "max_relative_residual": "9.446083061870101e-16",
             "status": "solved"
           },
           "[5, 1]": {
@@ -117,7 +126,7 @@
             "n_unknowns": 9,
             "n_equations": 484,
             "rank": 9,
-            "max_relative_residual": 1.8630352827134915e-15,
+            "max_relative_residual": "1.2327476411971656e-15",
             "status": "solved"
           },
           "[4, 2]": {
@@ -178,7 +187,7 @@
             "n_unknowns": 25,
             "n_equations": 484,
             "rank": 25,
-            "max_relative_residual": 1.859673787649975e-15,
+            "max_relative_residual": "3.3058646804630554e-15",
             "status": "solved"
           },
           "[4, 1, 1]": {
@@ -255,7 +264,7 @@
             "n_unknowns": 26,
             "n_equations": 484,
             "rank": 26,
-            "max_relative_residual": 9.269325380823312e-16,
+            "max_relative_residual": "1.0924596087390639e-15",
             "status": "solved"
           },
           "[3, 3]": {
@@ -290,7 +299,7 @@
             "n_unknowns": 17,
             "n_equations": 484,
             "rank": 17,
-            "max_relative_residual": 2.0840199044282142e-15,
+            "max_relative_residual": "2.5282031416340486e-15",
             "status": "solved"
           },
           "[3, 2, 1]": {
@@ -369,7 +378,7 @@
             "n_unknowns": 32,
             "n_equations": 484,
             "rank": 32,
-            "max_relative_residual": 1.7720580789515715e-15,
+            "max_relative_residual": "1.831025057425952e-15",
             "status": "solved"
           },
           "[3, 1, 1, 1]": {
@@ -450,7 +459,7 @@
             "n_unknowns": 26,
             "n_equations": 484,
             "rank": 26,
-            "max_relative_residual": 1.6728875531243604e-15,
+            "max_relative_residual": "1.0678419535414686e-15",
             "status": "solved"
           },
           "[2, 2, 2]": {
@@ -489,7 +498,7 @@
             "n_unknowns": 17,
             "n_equations": 484,
             "rank": 17,
-            "max_relative_residual": 9.12992519503073e-16,
+            "max_relative_residual": "9.700377105415007e-16",
             "status": "solved"
           },
           "[2, 2, 1, 1]": {
@@ -558,7 +567,7 @@
             "n_unknowns": 25,
             "n_equations": 484,
             "rank": 25,
-            "max_relative_residual": 1.3149986206829253e-15,
+            "max_relative_residual": "3.4675347331896215e-15",
             "status": "solved"
           },
           "[2, 1, 1, 1, 1]": {
@@ -613,7 +622,7 @@
             "n_unknowns": 9,
             "n_equations": 484,
             "rank": 9,
-            "max_relative_residual": 7.671321752349667e-16,
+            "max_relative_residual": "7.809217765171712e-16",
             "status": "solved"
           },
           "[1, 1, 1, 1, 1, 1]": {
@@ -638,7 +647,7 @@
             "n_unknowns": 1,
             "n_equations": 484,
             "rank": 1,
-            "max_relative_residual": 1.163890208028587e-15,
+            "max_relative_residual": "1.7459601691460238e-15",
             "status": "solved"
           }
         }

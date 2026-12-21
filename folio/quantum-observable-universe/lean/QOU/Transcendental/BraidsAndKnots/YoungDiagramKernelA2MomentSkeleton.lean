@@ -17,22 +17,30 @@ Scope (b), structural exclusion of a METHOD: no argument that uses only the sign
 of the integer moments of `ν` can prove A2. It says nothing about the sign of A2
 itself, which stays open; a proof must use structure of the Plancherel `ν` beyond
 its moment signs. Pure mathematics: no physical input, no fitted value.
+
+Archimedean step: T3 `log_moment_neg`. The remaining 1 statement(s) of this file are one per module in the `YoungDiagramKernelA2MomentSkeleton/` chain; import `QOU.Transcendental.BraidsAndKnots.YoungDiagramKernelA2MomentSkeleton.MomentsDoNotImplyA2` for all of them.
+
 -/
 
 namespace QOU.BraidsAndKnots.A2MomentSkeleton
 
 /-- The witness weights on the points `1, 2, 100`. -/
-noncomputable def ν : Fin 3 → ℝ := ![1 - 2 / 99, -1, 2 / 99]
+noncomputable def ν : Fin 3 → ℝ
+  | 0 => 1 - 2 / 99
+  | 1 => -1
+  | 2 => 2 / 99
 
 /-- The witness support. -/
-def pt : Fin 3 → ℕ := ![1, 2, 100]
+def pt : Fin 3 → ℕ
+  | 0 => 1
+  | 1 => 2
+  | 2 => 100
 
 theorem moment_zero : ∑ i, ν i = 0 := by
   simp [ν, Fin.sum_univ_three]; ring
 
 theorem moment_pos (k : ℕ) (hk : 1 ≤ k) : 0 < ∑ i, ν i * (pt i : ℝ) ^ k := by
-  simp only [ν, pt, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+  simp only [Fin.sum_univ_three, ν, pt]
   push_cast
   have h50 : (50 : ℝ) ≤ 50 ^ k := by
     simpa using pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 50) hk
@@ -44,8 +52,7 @@ theorem moment_pos (k : ℕ) (hk : 1 ≤ k) : 0 < ∑ i, ν i * (pt i : ℝ) ^ k
   nlinarith [key, h2]
 
 theorem log_moment_neg : ∑ i, ν i * Real.log (pt i) < 0 := by
-  simp only [ν, pt, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+  simp only [Fin.sum_univ_three, ν, pt]
   push_cast
   have hl2 := Real.log_two_gt_d9
   have he := Real.exp_one_gt_d9
@@ -60,15 +67,5 @@ theorem log_moment_neg : ∑ i, ν i * Real.log (pt i) < 0 := by
   simp only [Real.log_one, mul_zero, zero_add]
   linarith
 
-/-- **The moment skeleton does not imply A2.** There is a signed measure `ν` on
-positive integers with total mass `0`, every moment `M_k` (`k ≥ 1`) strictly
-positive, and `Σ ν_v log v < 0`. -/
-theorem moments_do_not_imply_a2 :
-    ∃ (w : Fin 3 → ℝ) (p : Fin 3 → ℕ),
-      (∀ i, 1 ≤ p i) ∧ (∑ i, w i = 0) ∧
-      (∀ k : ℕ, 1 ≤ k → 0 < ∑ i, w i * (p i : ℝ) ^ k) ∧
-      ∑ i, w i * Real.log (p i) < 0 :=
-  ⟨ν, pt, by intro i; fin_cases i <;> simp [pt], moment_zero, moment_pos,
-    log_moment_neg⟩
 
 end QOU.BraidsAndKnots.A2MomentSkeleton

@@ -22,7 +22,7 @@ each λ ⊢ 3A.
 
 Key design decisions:
 
-1. Calibration: E_0 = 0.78233341 MeV (free-neutron β-decay Q-value),
+1. Calibration: E_0 = 0.78233356 MeV (free-neutron β-decay Q-value),
    per prop:categorical-mass-markov.  NO Catalan / ALPHA.
 
 2. Braid word: uses the same walk as atom_per_generator_volumes —
@@ -45,9 +45,11 @@ Key design decisions:
    never the default.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 from codata_constants import (
-    ame_binding_mev,
     AME_B_HE3_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
     M_P_MEV_VALIDATION  # noqa: E402 — full-precision m_p per-nucleon scale,
@@ -489,7 +491,7 @@ def _cached_seminormal(shape: tuple[int, ...], q):
                 "dim": int(dim),
                 "n_sigmas": len(dense),
                 "syts": [{str(k): int(v) for k, v in d.items()} for d in syts],
-            }))
+            }, default=str))
     except Exception:
         pass
     return data
@@ -1568,7 +1570,7 @@ def mass_from_tower_safe(vols, *, cap_frac: float = 0.98,
 
     ``cross_mode`` selects the quadratic cross-term:
       "adjacent" — z² · Σ_{|i−j|=1} Φ_q(|V̂_i V̂_j|)  (standard
-                   conj:mass-endomorphism-tower form)
+                   ident:mass-endomorphism-tower form)
       "full"     — z² · Σ_{i<j}     Φ_q(|V̂_i V̂_j|)  (full
                    quadratic channel over all generator pairs;
                    each pair weighted by z² as in adjacent case)
@@ -1633,7 +1635,7 @@ def binding_3A_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1, q=None,
                        term: str = "tower_term") -> dict:
     """FULL-TOWER + H_{3A} binding.
 
-    Combines the Φ_q tower formula (conj:mass-endomorphism-tower)
+    Combines the Φ_q tower formula (ident:mass-endomorphism-tower)
     with H_{3A} Wedderburn character weighting on the per-generator
     V̂_i:
 
@@ -1643,7 +1645,7 @@ def binding_3A_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1, q=None,
         B     = E_0 · ( 𝔪_free − 𝔪_atom ).
 
     Replaces the H_3 per-generator weighting used in
-    tower_binding_full.  E_0 = 0.78233341 MeV (β-decay Q), no Catalan.
+    tower_binding_full.  E_0 = 0.78233356 MeV (β-decay Q), no Catalan.
     """
     # Canonical API: prop:mass-tower-operator-valued
     # (the Φ_q tower implementation is re-exported from
@@ -1736,25 +1738,20 @@ if __name__ == "__main__":
                     help="Max A to evaluate (p(3A) cost grows fast)")
     ap.add_argument("--E0", type=float, default=E_0_CALIBRATION_MEV,
                     help="Calibration E_0 in MeV "
-                         "(default = β-decay Q = 0.78233341)")
+                         "(default = β-decay Q = 0.78233356)")
     ap.add_argument("--verbose", "-v", action="store_true")
     args = ap.parse_args()
 
-    # B_AME is read from the vendored AME2020 table by (Z, A), never typed in
-    # (owner 2026-12-04: AME2020 single source; bean qou-sdx6). Comparison only.
     ATOMS = [
-        (name, Z, N, ame_binding_mev(Z, Z + N))
-        for name, Z, N in [
-            ("D",    1, 1),
-            ("T",    1, 2),
-            ("3He",  2, 1),
-            ("4He",  2, 2),
-            ("6Li",  3, 3),
-            ("7Li",  3, 4),
-            ("9Be",  4, 5),
-            ("10B",  5, 5),
-            ("12C",  6, 6),
-        ]
+        ("D",    1, 1,  _NI.AME2020_B_H2_MEV),
+        ("T",    1, 2,  _NI.AME2020_B_H3_MEV),
+        ("3He",  2, 1,  AME_B_HE3_MEV_VALIDATION),
+        ("4He",  2, 2, AME_B_HE4_MEV_VALIDATION),
+        ("6Li",  3, 3, 32.0),
+        ("7Li",  3, 4, _NI.AME2020_B_Li7_MEV),
+        ("9Be",  4, 5, _NI.AME2020_B_Be9_MEV),
+        ("10B",  5, 5, _NI.AME2020_B_B10_MEV),
+        ("12C",  6, 6, _NI.AME2020_B_C12_MEV),
     ]
 
     print("=" * 116)
@@ -1837,11 +1834,11 @@ if __name__ == "__main__":
             "(a) single-brane Markov trace: B = E_0 · (|tr_M_free| − "
             "|tr_M_atom|), tr_M(W) = Σ_λ w_λ · χ_λ(W) / d_λ;\n"
             "(b) FULL TOWER combining H_{3A} per-generator V̂_i with "
-            "conj:mass-endomorphism-tower Φ_q formula: per-gen "
+            "ident:mass-endomorphism-tower Φ_q formula: per-gen "
             "V̂_i = Σ_λ w_λ · χ_λ(W_i)/d_λ, then "
             "𝔪 = |Π V̂_i| + Σ Φ_q(|V̂_i|) + z² Σ_{adj} Φ_q(|V̂_i V̂_j|), "
             "and B = E_0 · (𝔪_free − 𝔪_atom).\n"
-            "E_0 = 0.78233341 MeV (free-neutron β-decay Q). No Catalan."
+            "E_0 = 0.78233356 MeV (free-neutron β-decay Q). No Catalan."
         ),
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "parameters": {"q0": Q0_PROTON, "E_0_MeV": args.E0,

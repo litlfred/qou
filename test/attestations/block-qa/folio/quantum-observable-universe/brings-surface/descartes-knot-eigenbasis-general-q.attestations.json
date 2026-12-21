@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/descartes-knot-eigenbasis-general-q",
+    "path": "folio/quantum-observable-universe/brings-surface/descartes-knot-eigenbasis-general-q"
+  },
+  "criteria": {
+    "da-false-claim": [
+      {
+        "field_hash": {
+          "md": "ab2399835ee0",
+          "ts": "1d256db73940"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R11-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:45:03.889Z",
+        "reviewed_sha": "48da8eb332ba366ee509e835b50cb9e621785977",
+        "evidence": "R11 at 48da8eb332. Conjecture checked for honesty: tracking qou-qy9v (bean exists, status todo). Over a field with q not a root of unity: [k]_{q^2}!=0 and 1+q^2!=0 (q^4!=1), so H_n(q) is split semisimple and the q-Schur-Weyl decomposition with two-row shapes and s_lambda(1,q^2)=q^{2 lambda2}[lambda1-lambda2+1]_{q^2}!=0 holds (Jimbo 1986; Du-Parshall-Scott for the double centraliser) - true as stated, correctly a conjecture only because it is not formalised. Part (2) sketch is correct: K1K2^{-1} has eigenvalues q^{2a-n}, distinct, K1 = polynomial in it by interpolation. The authorNote accurately says which library lemmas need an ordered field (mult_eq_bot_iff, uqImage_eq_centralizer_ordered) and which do not."
+      }
+    ]
+  }
+}

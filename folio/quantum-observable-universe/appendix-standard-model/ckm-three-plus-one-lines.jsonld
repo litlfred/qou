@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-ckm-three-plus-one-lines",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:ckm-three-plus-one-lines",
+  "kind": "conjecture",
+  "title": "Three-plus-one lines: three face-rotation eigenlines of Bring's holomorphic differentials are the quark generations, the fourth is the coupling line",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-complex-skew-cayley-full-ckm-jarlskog",
+    "papers/quantum-observable-universe/blocks/prop-strand-charges-are-holomorphic-differentials",
+    "papers/quantum-observable-universe/blocks/prop-bring-harmonic-types"
+  ],
+  "cites": [
+    "references/grimus-joshipura-lavoura-tanimoto2004",
+    "references/branco-emmanuel-costa-simoes2010",
+    "references/fritzsch-xing2000"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "ckm",
+    "flavor",
+    "conditional",
+    "brings-surface",
+    "generations"
+  ],
+  "leanRef": "qou:QOU.StandardModel.CkmCyclicSelectionRuleTexture.ThreePlusOneLinesPremise",
+  "text": "ckm-three-plus-one-lines.md",
+  "leanSource": "ckm-three-plus-one-lines.lean",
+  "provenance": "authored"
+}

@@ -17,7 +17,7 @@ export default remark({
   },
   tags: [
     "exclusion-process",
-    "convention-d",
+    "two-row-markov-trace",
     "markov-trace",
     "spatially-one-dimensional",
   ],

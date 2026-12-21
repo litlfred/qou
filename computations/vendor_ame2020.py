@@ -33,6 +33,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -57,6 +58,23 @@ def _parse_value(field: str) -> tuple[float | None, bool]:
         return float(s), estimated
     except ValueError:
         return None, estimated
+
+
+def _total_binding_keV(binding_field: str, A: str) -> float | None:
+    """B/A x A, multiplied as exact decimals, then stored as the nearest double.
+
+    Multiplying the float B/A by A put binary rounding noise into 640 totals
+    (6Li: 31993.987199999996 for the exact product 31993.9872; work item
+    qou-515v). The exact product has at most 13 significant digits, so the
+    nearest double prints back as that decimal and `mpf(str(x))` recovers it.
+    """
+    s = binding_field.strip().replace("#", "")
+    if not s or s == "*":
+        return None
+    try:
+        return float(Decimal(s) * int(A))
+    except ArithmeticError:
+        return None
 
 
 def parse_line(line: str) -> dict | None:
@@ -136,9 +154,7 @@ def parse_line(line: str) -> dict | None:
         "binding_energy_per_A_keV": binding_per_A,
         "binding_energy_per_A_unc_keV": binding_per_A_unc,
         "binding_energy_per_A_estimated": binding_est,
-        "binding_energy_total_keV": (
-            binding_per_A * int(A) if binding_per_A is not None else None
-        ),
+        "binding_energy_total_keV": _total_binding_keV(binding_field, A),
         "beta_decay_type": beta_type if beta_type else None,
         "beta_decay_energy_keV": beta_energy,
         "beta_decay_energy_unc_keV": beta_energy_unc,
@@ -223,7 +239,7 @@ def main(argv: list[str] | None = None) -> int:
                 "computations/vendor_ame2020.py — "
                 "repo-owner directive: provide AME 2020 mass data "
                 "as the canonical reference for the recursive "
-                "atom-knot atlas across all isotopes"
+                "atom-word atlas across all isotopes"
             ),
             "n_entries": n_total,
             "n_experimental": n_experimental,

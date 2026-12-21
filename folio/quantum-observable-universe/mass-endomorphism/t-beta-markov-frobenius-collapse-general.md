@@ -6,11 +6,11 @@ $$
 
 When $A$ is commutative, taking $X^\dagger = X$ recovers the untwisted statement $S^2 \le \tau(X \cdot X)$ under positivity of $\tau$ on squares.
 
-## Relation to the aether-model version
+**Relation to the aether-model version**
 
 This proposition lifts [Min-Frobenius-norm collapse: T_β = S · 1 under the canonical Markov-trace inner product on H_n(R, q)](t-beta-markov-frobenius-collapse.md) from the aether model ($A = R$, $\tau = \mathrm{id}$) to the general unital $R$-algebra setting, where $A$ may be non-commutative and infinite-dimensional.
 
-## Application to the Iwahori–Hecke algebra
+**Application to the Iwahori–Hecke algebra**
 
 For $A = H_n(R, q)$ with $\tau = \mathrm{tr}_M$, take $\dagger$ to be the $R$-linear anti-involution fixing each $\sigma_i$. In the orthogonal seminormal form $\mathrm{tr}_M(Y \cdot Y^\dagger) = \sum_\lambda y_\lambda \,\|Y_\lambda\|_F^2 \ge 0$, so the positivity hypothesis holds. The untwisted choice $\dagger = \mathrm{id}$ does not work for $n \ge 3$: $\mathrm{tr}_M(X \cdot X) < 0$ at $X = \sigma_1\sigma_2 - \sigma_2\sigma_1 \in H_3$. At $z = q^3/(q^2+1)$ the twisted form is degenerate, with radical the sum of the Wedderburn blocks of shapes with three or more rows, so the minimiser
 $$

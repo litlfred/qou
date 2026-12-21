@@ -49,6 +49,13 @@ References:
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import functools
 import json
 import sys
@@ -650,7 +657,7 @@ def main(ns: list[int], dps: int = 100, do_symbolic: bool = True) -> None:
             "weights": rows,
         }
         # Incremental save.
-        out_path.write_text(json.dumps(out, indent=2))
+        atomic_write_json(out_path, out, indent=2, ensure_ascii=True)
 
     print(f"Wrote {out_path}")
 
