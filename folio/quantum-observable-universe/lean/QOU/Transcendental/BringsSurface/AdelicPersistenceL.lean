@@ -57,6 +57,9 @@ So the class is, mathematically, equivalent to the Riemann hypothesis for
 conclusion are about the *same* object: the `a_p` in the hypothesis are the
 coefficients of the `L` in the conclusion. **No instance is provided; none
 should be added without a proof.**
+
+Archimedean step: T3 `local_alignment_of_hasse`. The remaining 2 statement(s) of this file are one per module in the `AdelicPersistenceL/` chain; import `QOU.Transcendental.BringsSurface.AdelicPersistenceL.DatumHasseOnTable` for all of them.
+
 -/
 
 set_option autoImplicit false
@@ -105,22 +108,5 @@ theorem local_alignment_of_hasse (D : L50a1Datum) (p : ℕ) (hp : p.Prime)
       = ((p : ℤ) : ℝ) ^ (1 / 2 : ℝ) :=
   hasseLocalZeta_norm _ _ _ h i
 
-/-- Composition: persistence plus local alignment gives RH for `L(E, s)`. -/
-theorem riemannHypothesis50a1_of_persistence (D : L50a1Datum)
-    [AdelicCriticalLinePersistenceL D]
-    (h_local : ∀ p : ℕ, p.Prime → ¬ p ∣ 10 → (D.a p) ^ 2 ≤ 4 * (p : ℤ)) :
-    RiemannHypothesis50a1 D :=
-  AdelicCriticalLinePersistenceL.persistence h_local
-
-/-- At the listed primes the datum's coefficients are the table values, so the
-local hypothesis holds there (the finite part of Hasse's theorem). -/
-theorem datum_hasse_on_table (D : L50a1Datum) :
-    ∀ x ∈ bringFrobeniusTraces, (D.a x.1.toNat) ^ 2 ≤ 4 * x.1 := by
-  intro x hx
-  have hprime : x.1.toNat.Prime := by
-    simp only [bringFrobeniusTraces, List.mem_cons, List.not_mem_nil, or_false] at hx
-    rcases hx with h | h | h | h | h | h | h | h | h | h <;> subst h <;> decide +kernel
-  rw [D.a_prime _ hprime, ec50a1Trace_table x hx]
-  exact le_of_lt (bring_hasse_table x hx).2
 
 end QOU.AlgebraicSubstrate
