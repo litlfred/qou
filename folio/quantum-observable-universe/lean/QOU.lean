@@ -4028,6 +4028,10 @@ import QOU.Transcendental.Core.PolylogBernoulliCoeff
 import QOU.Transcendental.Core.PolylogLocatedCut
 import QOU.Transcendental.Core.PolylogLocatedCut.PolylogImConvergesToOfNormLe
 import QOU.Transcendental.Core.QBetaEnergyDictionaryReal
+import QOU.Transcendental.Core.QBetaEnergyDictionaryReal.BoltzmannEnergyOfReal
+import QOU.Transcendental.Core.QBetaEnergyDictionaryReal.EnergyOfUniqueReal
+import QOU.Transcendental.Core.QBetaEnergyDictionaryReal.EnergyOfLeIffReal
+import QOU.Transcendental.Core.QBetaEnergyDictionaryReal.PartitionSumEqReal
 import QOU.Transcendental.Core.QExpEntire
 import QOU.Transcendental.Core.QPochhammerQDifferenceReal
 import QOU.Transcendental.Core.ReebHamiltonianChartBridgeReal

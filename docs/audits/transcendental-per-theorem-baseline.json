@@ -212,7 +212,7 @@
   "QOU/Transcendental/Core/InvSquareSeriesLocatedCut.lean": 1,
   "QOU/Transcendental/Core/JacobiThetaLocatedCut.lean": 0,
   "QOU/Transcendental/Core/KnotFactorFrobeniusPairing.lean": 1,
-  "QOU/Transcendental/Core/QBetaEnergyDictionaryReal.lean": 4,
+  "QOU/Transcendental/Core/QBetaEnergyDictionaryReal.lean": 0,
   "QOU/Transcendental/Core/ReebHamiltonianChartBridgeReal.lean": 1,
   "QOU/Transcendental/EightEighteenHabiroSign.lean": 3,
   "QOU/Transcendental/EightfoldWay/MesonKaonPionSchwingerBridge.lean": 5,
