@@ -33,6 +33,8 @@ set_option autoImplicit false
 
 namespace EDCoherentLocality
 
+/-! Archimedean step: T3 `overlap_zero`. The remaining 3 statement(s) of this file are one per module in the `EDCoherentLocalityReal/` chain; import `QOU.Transcendental.MathlibExt.EDCoherentLocalityReal.OverlapLeInv` for all of them. -/
+
 open Real
 
 /-- Spin-coherent overlap probability at angle `γ`, label `n = 2j`. -/
@@ -41,45 +43,5 @@ noncomputable def overlap (n : ℕ) (γ : ℝ) : ℝ := (Real.cos (γ / 2)) ^ (2
 theorem overlap_zero (n : ℕ) : overlap n 0 = 1 := by
   simp [overlap]
 
-/-- `cos² x ≤ 1/(x² + 1)` for `|x| ≤ π/2`. -/
-theorem cos_sq_le {x : ℝ} (hx : |x| ≤ π / 2) : Real.cos x ^ 2 ≤ 1 / (x ^ 2 + 1) := by
-  have h1 : -(3 * π / 2) ≤ x := by
-    have := neg_abs_le x; linarith [Real.pi_pos]
-  have h2 : x ≤ 3 * π / 2 := by
-    have := le_abs_self x; linarith [Real.pi_pos]
-  have hc := Real.cos_le_one_div_sqrt_sq_add_one h1 h2
-  have hc0 : 0 ≤ Real.cos x := by
-    apply Real.cos_nonneg_of_neg_pi_div_two_le_of_le
-    · have := neg_abs_le x; linarith
-    · have := le_abs_self x; linarith
-  have hpos : 0 < x ^ 2 + 1 := by positivity
-  have hs : (1 / Real.sqrt (x ^ 2 + 1)) ^ 2 = 1 / (x ^ 2 + 1) := by
-    rw [div_pow, one_pow, Real.sq_sqrt hpos.le]
-  calc Real.cos x ^ 2 ≤ (1 / Real.sqrt (x ^ 2 + 1)) ^ 2 := pow_le_pow_left₀ hc0 hc 2
-    _ = 1 / (x ^ 2 + 1) := hs
-
-/-- **Gaussian-type decay**: `p_n(γ) ≤ (1 + γ²/4)^{-n}` for `|γ| ≤ π`. -/
-theorem overlap_le (n : ℕ) {γ : ℝ} (hγ : |γ| ≤ π) :
-    overlap n γ ≤ (1 / (1 + γ ^ 2 / 4)) ^ n := by
-  have hx : |γ / 2| ≤ π / 2 := by
-    rw [abs_div, abs_two]; linarith
-  have h := cos_sq_le hx
-  have e : (γ / 2) ^ 2 + 1 = 1 + γ ^ 2 / 4 := by ring
-  rw [e] at h
-  unfold overlap
-  rw [pow_mul]
-  exact pow_le_pow_left₀ (sq_nonneg _) h n
-
-/-- **Locality with an explicit radius**: `p_n(γ) ≤ 1 / (1 + n γ²/4)`. -/
-theorem overlap_le_inv (n : ℕ) {γ : ℝ} (hγ : |γ| ≤ π) :
-    overlap n γ ≤ 1 / (1 + n * (γ ^ 2 / 4)) := by
-  have h := overlap_le n hγ
-  have ha : 0 ≤ γ ^ 2 / 4 := by positivity
-  have hb : 1 + n * (γ ^ 2 / 4) ≤ (1 + γ ^ 2 / 4) ^ n :=
-    one_add_mul_le_pow (by linarith) n
-  have hpos : 0 < 1 + n * (γ ^ 2 / 4) := by positivity
-  calc overlap n γ ≤ (1 / (1 + γ ^ 2 / 4)) ^ n := h
-    _ = 1 / (1 + γ ^ 2 / 4) ^ n := by rw [div_pow, one_pow]
-    _ ≤ 1 / (1 + n * (γ ^ 2 / 4)) := one_div_le_one_div_of_le hpos hb
 
 end EDCoherentLocality

@@ -381,7 +381,7 @@
   "QOU/Transcendental/MathlibExt/DilogarithmArchimedeanLimit.lean": 9,
   "QOU/Transcendental/MathlibExt/DirichletL.lean": 1,
   "QOU/Transcendental/MathlibExt/DoublyPeriodicLiouvilleReal.lean": 0,
-  "QOU/Transcendental/MathlibExt/EDCoherentLocalityReal.lean": 3,
+  "QOU/Transcendental/MathlibExt/EDCoherentLocalityReal.lean": 0,
   "QOU/Transcendental/MathlibExt/EllipticAnnulusWinding.lean": 3,
   "QOU/Transcendental/MathlibExt/EllipticDivisorDegree.lean": 8,
   "QOU/Transcendental/MathlibExt/ExponentOfConvergence.lean": 0,

@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.EDCoherentLocalityReal
+import QOU.Transcendental.MathlibExt.EDCoherentLocalityReal.OverlapLeInv
 import ToricConicOpt.EDMultiplier
 import QOU.Transcendental.ToricConicOpt.LagrangianCollisionFlowReal
 import Mathlib.Analysis.SpecificLimits.Basic
