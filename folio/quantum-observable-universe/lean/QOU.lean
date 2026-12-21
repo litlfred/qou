@@ -331,6 +331,7 @@ import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
 import HeckeTemperleyLieb.SelfConjugateRowCap
 import HeckeTemperleyLieb.SeminormalEnd
 import HeckeTemperleyLieb.SeminormalHeckeRep
+import HeckeTemperleyLieb.SeminormalBridge
 import HeckeTemperleyLieb.SeminormalInequivalence
 import HeckeTemperleyLieb.SeminormalParamAnchorReal
 import HeckeTemperleyLieb.Sl3AltFirstColumn
