@@ -2,11 +2,11 @@
 # qou-4wlw
 $schema: bean/1.0.0
 title: 'GAP: 6 LP witnesses lack dual fields; lp_dual_solver lacks Gx>=b form'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-12-04T07:53:56Z
-updated_at: 2026-12-21T12:10:00Z
+updated_at: 2026-12-21T12:40:00Z
 parent: qou-9nnz
 ---
 
@@ -23,3 +23,10 @@ Not drained in this pass: the 6/32 validator named here was not found on main un
 
 ## 2026-12-21 claimed (thread "Work the backlog, lane 1 of 3")
 Validator is computations/lp_dual_witness_validator.py (run with PYTHONPATH=../tools/pyhecke/python:../tools/qou-substrate/python from computations/). Live count on main 0017a91afe: 5/26 flagged (binding_lp_with_inter_nucleon_bonds, binding_window_is_a_dual_vertex_hysteresis, collision_lagrangian_height, nfold_ip_coupling_duality_gap, which_functional_the_substrate_extremises). Plan: a generic dual-extraction helper for scipy HiGHS results in pyhecke.lp_dual_solver, called by each probe.
+
+## 2026-12-21 scoped, claim released (thread "Work the backlog, lane 1 of 3")
+Measured on main 0017a91afe. The validator is `computations/lp_dual_witness_validator.py` (run from `computations/` with `PYTHONPATH=../tools/pyhecke/python:../tools/qou-substrate/python`). Live: 26 flagged, 5 missing duals, all flagged on the script (`from scipy.optimize import linprog`):
+- binding_lp_with_inter_nucleon_bonds_probe, binding_window_is_a_dual_vertex_hysteresis_probe, nfold_ip_coupling_duality_gap_probe, which_functional_the_substrate_extremises_probe: all solve the SAME form, `min c.x s.t. G x >= G v, x >= 0` (the "gram-cover" form; no net row, so `y0_star` has no meaning there). Each runs in under 1 s.
+- collision_lagrangian_height_probe: a mixture LP (sum x = 1) that ALREADY certifies its dual in mpmath (`mu_star`, `g_star`, `certificate.primal_value`, `bound_gap`); it only lacks the standard field names. y0_star = g_star (normalisation row), y_star = mu_star, active_set = support, dual_obj = g_star, duality_gap = bound_gap. Re-run costs ~4 min (232 s recorded).
+
+Why this is not a drive-by: emitting duals straight from the scipy solves means recording `backend: scipy-highs`, which the validator's float64-backend gate FAILS as a new f64 solve (dropping the field to dodge it is the laundering that gate's exemption list forbids). So the gram-cover fix needs either (a) a `solve_gram_cover_lp` in `pyhecke.lp_dual_solver` with a clarabel-MPFR or mpmath-KKT path, plus `verify_dual_present` accepting `lp_form: "gram-cover"` without `y0_star`; or (b) a measured `F64_BACKEND_EXEMPT` entry per probe. binding_window's subject IS dual-vertex degeneracy, so a KKT refinement must handle non-square active systems. The collision probe can be fixed alone by renaming (no new solve).
