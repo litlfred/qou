@@ -1,7 +1,7 @@
 import QOU.Core.QuantumObservableUniverse
 import QOU.LiftingDescent.Torsion
 import QOU.Transcendental.BraidKnotOctonion.ManifoldVolumePositive
-import QOU.Transcendental.BraidKnotOctonion.ManifoldVolumePositive.VolPosOfRealises'
+import QOU.Transcendental.BraidKnotOctonion.ManifoldVolumePositive.VolPosOfRealisesPrime
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith

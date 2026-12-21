@@ -36,7 +36,7 @@ import QOU.Transcendental.BraidKnotOctonion.ManifoldVolumeBridge
 
 namespace QOU.MathlibExt.ManifoldVolumePositive
 
-/-! Archimedean step: T3 `triangulation_volume_pos`. The remaining 3 statement(s) of this file are one per module in the `ManifoldVolumePositive/` chain; import `QOU.Transcendental.BraidKnotOctonion.ManifoldVolumePositive.VolPosOfRealises'` for all of them. -/
+/-! Archimedean step: T3 `triangulation_volume_pos`. The remaining 3 statement(s) of this file are one per module in the `ManifoldVolumePositive/` chain; import `QOU.Transcendental.BraidKnotOctonion.ManifoldVolumePositive.VolPosOfRealisesPrime` for all of them. -/
 
 open QOU.MathlibExt QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint
 
