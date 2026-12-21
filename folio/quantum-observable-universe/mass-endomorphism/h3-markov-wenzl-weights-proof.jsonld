@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights"
+    "papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
   ],
   "text": "h3-markov-wenzl-weights-proof.md",
   "provenance": "authored"

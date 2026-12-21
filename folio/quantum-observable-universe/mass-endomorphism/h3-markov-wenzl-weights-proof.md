@@ -58,4 +58,9 @@ therefore an internal consistency computation at $z = q^3/(q^2+1)$ rather than a
 characterisation of $z = q^3/(q^2+1)$ is the Temperley–Lieb uniqueness argument
 ($y_{(1^3)}(z) = 0$ has the unique non-trivial root $z = q^3/(q^2+1)$), whose premise — that the
 relevant fibre functor lands in $\mathrm{Rep}(\mathrm{SU}_q(2)) \simeq
-\mathrm{TL}_3$ — is a separate question. $\square$
+\mathrm{TL}_3$ — holds because the fibre has rank two: the Noetherian
+vacuum algebra, condition 3(b) of the
+[quantum observable universe](#def:quantum-observable-universe), bounds the
+rank by two, the volume form excludes rank zero, and two-strand chirality,
+condition 5, excludes rank one
+(`QOU.QuantumObservableUniverse.fibreRank_eq_two_of_chiral`). $\square$
