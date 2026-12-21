@@ -57,3 +57,32 @@ generic q no such functor exists: the quantum G₂ 7 does not restrict to the He
 So the q-deformed octonion structure does not supply W's gl₃ braiding either. N34's remaining datum, the gl₃
 braiding on W, has no source in the aether, its doublings, or the quantum G₂ spider. Not formalised in Lean
 (a parity check on a Laurent polynomial).
+
+## Follow-up 2026-12-21: the Kazhdan–Wenzl route
+
+Literature (read, not derived): Kazhdan–Wenzl, *Reconstructing monoidal categories*, Adv. Soviet Math. 16 (1993) 111–136;
+statement as quoted in Feng–Ming–Rowell, *Reconstructing braided subcategories of SU(N)_k*,
+[arXiv:2202.00121](https://arxiv.org/abs/2202.00121), Thm 5.1, Prop 5.2, Thm 4.1.
+
+- **KW (Thm 5.1 there).** A rigid monoidal semisimple ℂ-category whose fusion ring is that of SU(N)_k is monoidally
+  equivalent to C(sl_N, k+N, q)^ω, with q a primitive root of unity of order 2(k+N), unique up to q ↦ q⁻¹, and
+  ω ∈ H³(ℤ_N, U(1)) ≅ ℤ_N. (The 1993 paper also treats generic q with the Rep SL(N) fusion ring; not re-read here.)
+- **Braided forces ω = 1 for N = 3 (Prop 5.2 there, after the Tuba–Wenzl erratum).** A twisted category admits a braiding
+  only if η = ±1, and η = −1 only for N even. Colour strands braid, so for N = 3 the associator twist is trivial.
+- **The braidings left (Thm 4.1 there, k ≥ 2).** Exactly 2N = 6 braidings on the fusion category: the standard one or
+  its reverse, each twisted by a ℤ₃ character (s(X) = X⊗gⁱ ⊠ g⁻ⁱ). The reverse is the deck map q ↦ q⁻¹ (N32);
+  the ℤ₃ factor is the same cube-root phase that ribbon-twist balancing (λ³q⁴ = −1) left free.
+
+**What W's clauses already give.** Rigidity (condition 1); a non-self-dual generator (clause 3); Λ³W ≅ 1 (clause 2);
+a Koszul AS-regular colour vacuum ring with Hilbert series 1/(1−t)³ and Koszul-dual dimensions 1, 3, 3, 1 (clause 4),
+which are the dimensions of Symⁿ and Λᵏ of the SL(3) defining representation.
+
+**What is still missing.** (i) Semisimplicity of the category W generates. (ii) The fusion rules themselves: W⊗W is a sum
+of two non-isomorphic simples, one of them ≅ W* (the volume form gives the pairing), and the Symⁿ-type summands are simple
+(Pieri). KW's proof uses exactly the first step: End(W⊗W) two-dimensional gives a Hecke-algebra action on W^{⊗n}.
+(iii) The colour q: KW returns the q of the colour category, fixed by dim W = [3]_q up to q ↦ q⁻¹. Nothing in the clauses
+ties it to the aether's q; that link is a further hypothesis or a further derivation.
+
+**Net.** N34 narrows to one q-free combinatorial datum, "W generates a semisimple category with SL(3) fusion rules".
+Given that datum, KW plus braidedness fixes W's category and braiding up to the colour q, orientation (q ↦ q⁻¹)
+and the ℤ₃ phase. The datum itself is not derived. No measured value enters.
