@@ -429,7 +429,7 @@
   "QOU/Transcendental/MathlibExt/RothContradiction.lean": 3,
   "QOU/Transcendental/MathlibExt/RothFinalAssembly.lean": 15,
   "QOU/Transcendental/MathlibExt/RothIndexGap.lean": 7,
-  "QOU/Transcendental/MathlibExt/RothIntegerChain.lean": 3,
+  "QOU/Transcendental/MathlibExt/RothIntegerChain.lean": 2,
   "QOU/Transcendental/MathlibExt/RothNormalisation.lean": 8,
   "QOU/Transcendental/MathlibExt/RpowAlgebra.lean": 2,
   "QOU/Transcendental/MathlibExt/SelectionBound.lean": 2,

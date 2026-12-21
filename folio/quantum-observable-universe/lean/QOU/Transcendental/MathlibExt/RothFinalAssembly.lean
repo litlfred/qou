@@ -1,5 +1,6 @@
 import QOU.Transcendental.MathlibExt.RothFinalAssembly.SelectionNormalisation
 import QOU.Transcendental.MathlibExt.RothIntegerChain
+import QOU.Transcendental.MathlibExt.RothIntegerChain.RothContradictionInt
 import QOU.Transcendental.MathlibExt.RothNormalisation
 import QOU.Transcendental.MathlibExt.RothSiegelBound
 import Mathlib.RingTheory.Localization.Integral
