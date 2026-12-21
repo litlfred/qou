@@ -401,7 +401,7 @@
   "QOU/Transcendental/MathlibExt/GibbsRatioMonotonicity.lean": 8,
   "QOU/Transcendental/MathlibExt/H4VertexEnergyReal.lean": 1,
   "QOU/Transcendental/MathlibExt/HadamardFactorization.lean": 1,
-  "QOU/Transcendental/MathlibExt/HadamardZeroFree.lean": 4,
+  "QOU/Transcendental/MathlibExt/HadamardZeroFree.lean": 0,
   "QOU/Transcendental/MathlibExt/HalfPlaneNonCancellation.lean": 1,
   "QOU/Transcendental/MathlibExt/ImplicitScalar.lean": 0,
   "QOU/Transcendental/MathlibExt/JensenZeroCounting.lean": 4,
