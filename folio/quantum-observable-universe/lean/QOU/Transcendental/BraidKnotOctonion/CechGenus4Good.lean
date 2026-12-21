@@ -6,6 +6,7 @@ import QOU.Transcendental.BraidKnotOctonion.CechGenus4Cover.DegH2EqOneIff
 import QOU.Transcendental.BraidKnotOctonion.CechSphereComparison
 import QOU.Transcendental.BraidKnotOctonion.CechSphereComparison.SphereEquivMap
 import QOU.Transcendental.BraidKnotOctonion.CechKummerSurface
+import QOU.Transcendental.BraidKnotOctonion.CechKummerSurface.BringKummerTrivialIff
 
 /-!
 # The star cover of a triangulated surface computes `Ȟ²` (route R3, steps S3–S4)
