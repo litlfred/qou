@@ -223,7 +223,7 @@
   "QOU/Transcendental/FluidDynamics/DSSTailMatching.lean": 7,
   "QOU/Transcendental/FluidDynamics/GaugeFieldFluidDynamics.lean": 4,
   "QOU/Transcendental/FluidDynamics/LogMeanChainRule.lean": 1,
-  "QOU/Transcendental/FluidDynamics/burgers_core_strain_cap.lean": 2,
+  "QOU/Transcendental/FluidDynamics/burgers_core_strain_cap.lean": 0,
   "QOU/Transcendental/FluidDynamics/q_ns_alpha_dissipation_bound.lean": 1,
   "QOU/Transcendental/FluidDynamics/q_ns_block_heat_loss.lean": 4,
   "QOU/Transcendental/FluidDynamics/q_ns_dec_refinement.lean": 6,

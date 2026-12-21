@@ -4232,6 +4232,8 @@ import QOU.Transcendental.FluidDynamics.LogMeanChainRule.ChainRuleEdge
 import QOU.Transcendental.FluidDynamics.LogMeanChainRule.ChainRuleDiv
 import QOU.Transcendental.FluidDynamics.ReebBeltramiRegularFlow
 import QOU.Transcendental.FluidDynamics.burgers_core_strain_cap
+import QOU.Transcendental.FluidDynamics.burgers_core_strain_cap.CoreStrainLeCap
+import QOU.Transcendental.FluidDynamics.burgers_core_strain_cap.CapEqModelSaturation
 import QOU.Transcendental.FluidDynamics.levi_growth_trichotomy
 import QOU.Transcendental.FluidDynamics.levi_pair_channel_branch_b
 import QOU.Transcendental.FluidDynamics.p1_nonlinear_uniqueness
