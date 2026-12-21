@@ -81,7 +81,7 @@ A handful of common letters carry overloaded meanings in the literature. One enf
 
   One has a fourth scalar that does NOT belong to the weight family but is easy to misread as one because of the symbol $\mu_\lambda$:
 
-    - $\mu_\lambda(q)$ = $q$-Laplacian eigenvalue on $V_\lambda$ from [Peter--Weyl decomposition of the $q$-heat kernel (archimedean)](../information-theory/q-heat-kernel-peter-weyl.md) — the heat-flow decay rate $\hbar_q^2 \sum_{x \in \lambda} [c(x)]_q [c(x)+1]_q$. This is NOT a Markov-trace ingredient. It does not multiply $\chi^\lambda$, does not sum to anything normalised, and does not appear in the Frobenius expansion. Symbol-similarity to $w_\lambda(q)$ / $w_\lambda(1)$ makes conflation tempting. One avoids it.
+    - $\mu_\lambda(q)$ = $q$-Laplacian eigenvalue on $V_\lambda$ from [Peter--Weyl decomposition of the $q$-heat kernel (archimedean)](../mechanics-of-the-aether/q-heat-kernel-peter-weyl.md) — the heat-flow decay rate $\hbar_q^2 \sum_{x \in \lambda} [c(x)]_q [c(x)+1]_q$. This is NOT a Markov-trace ingredient. It does not multiply $\chi^\lambda$, does not sum to anything normalised, and does not appear in the Frobenius expansion. Symbol-similarity to $w_\lambda(q)$ / $w_\lambda(1)$ makes conflation tempting. One avoids it.
 
   **Concrete $H_3$ values at $q = 1$** (Jones-normalised $V / [2]_q^{c-1}$ convention of [Borromean Markov trace $\mathrm{tr}_M(\beta_{\mathrm{Bor}}) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)$](../mass-endomorphism/borromean-markov-trace-closed-form.md) and [Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial)](../mass-endomorphism/h3-markov-wenzl-weights.md)):
 
@@ -281,7 +281,7 @@ called **mirror-even** / **mirror-odd**, never "bar-". Which grading is meant:
 
 | | Splits | Graded by | Where |
 |---|---|---|---|
-| **A** | the Laurent scalar $\mathfrak{E}_{\mathrm{cross}}$ into $\cosh\lambda$ / $\sinh\lambda$ | coefficient half | [crossing-energy decomposition](../observations/crossing-energy-decomposition.md) |
+| **A** | the Laurent scalar $\mathfrak{E}_{\mathrm{cross}}$ into $\cosh\lambda$ / $\sinh\lambda$ | coefficient half | [crossing-energy decomposition](../knots-particles-confinement/crossing-energy-decomposition.md) |
 | **B** | the Hecke module into $e_+$ / $e_-$ by eigenvalue $q$ / $-q^{-1}$ | **neither** — the full involution *fixes* both idempotents | [Electromagnetic coupling from the antisymmetric braiding and force-carrier crossings](../mass-theory/em-coupling-projection.md) |
 | **C** | the knot, by the mirror; the channel totals $E_{\mathrm{sym}}$ / $E_{\mathrm{asym}}$ | diagram half | same block as A, item 2 |
 | **D** | the algebra $A = A_+ \oplus A_-$ by the spin involution | coefficient half | [Spin involution on a Frobenius $*$-algebra](../knots-particles-confinement/spin-involution.md) |

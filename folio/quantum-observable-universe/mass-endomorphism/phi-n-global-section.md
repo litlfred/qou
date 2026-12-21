@@ -70,6 +70,6 @@ structural prediction rather than a numerical phenomenon.
 This remark interprets the [mass endomorphism conjecture](#conj:mass-endomorphism) only. It makes no
 new logical claim. The mathematical content resides in the
 saturated-shell
-and [shell-condensation](./homological-shell-condensation.md)
+and [shell-condensation](../mass-theory/homological-shell-condensation.md)
 conjectures, which are themselves conditional on this global-section
 formulation.

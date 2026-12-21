@@ -66,7 +66,7 @@ independent data:
 - $\chi^\lambda(g)$ — character: trace of the $V_\lambda$-representation
   on a specific element $g$ (e.g. a braid).
 - $\mu_\lambda(q)$ — $q$-Laplacian eigenvalue on $V_\lambda$
-  ([Peter--Weyl decomposition of the $q$-heat kernel (archimedean)](../information-theory/q-heat-kernel-peter-weyl.md)):
+  ([Peter--Weyl decomposition of the $q$-heat kernel (archimedean)](../mechanics-of-the-aether/q-heat-kernel-peter-weyl.md)):
   the heat-kernel decay rate, *not* a Markov-trace ingredient.
 - $w_\lambda(q) = [n]_q! / H_q(\lambda)^2$ — Plancherel measure
   ([The symmetric point loses resolution, not spectrum](../models-of-qous/symmetric-point-resolution-loss.md)):

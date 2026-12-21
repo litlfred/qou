@@ -37,7 +37,7 @@ When all three hold, $C$ constitutes the well-defined Z/2 categorical symmetry o
 
 - **Gröbner–Shirshov filtration degree.** Degree zero: $C$ is a $\mathbb{Z}/2$ symmetry on color-sheet labels rather than on Hecke words of positive Coxeter length.
 - **Jet order.** Order $h^0$: the $C$-action is independent of $q$ and lifts directly through the color-tube tensor.
-- **Bar-symmetry.** $C$ is bar-symmetric: it preserves $q$ and commutes with $\sigma_i \leftrightarrow \sigma_i^{-1}$, since it acts on color-sheet labels rather than on Hecke generators. Composing $C$ with $PT$ yields the bar-involution, while $C$ alone is bar-trivial ([discrete-symmetry bar-involution table](../stochastic-mechanics/bar-involution-table4-data.md)).
+- **Bar-symmetry.** $C$ is bar-symmetric: it preserves $q$ and commutes with $\sigma_i \leftrightarrow \sigma_i^{-1}$, since it acts on color-sheet labels rather than on Hecke generators. Composing $C$ with $PT$ yields the bar-involution, while $C$ alone is bar-trivial ([discrete-symmetry bar-involution table](../mechanics-of-the-aether/bar-involution-table4-data.md)).
 
 **The hypothesis in summary**
 
