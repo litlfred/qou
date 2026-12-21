@@ -5,6 +5,7 @@ Released under Apache 2.0 license.
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavity
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavity.StrictConcaveOnTetVolLine
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavitySimplex
+import QOU.Transcendental.BraidKnotOctonion.RivinConcavitySimplex.StrictConcaveOnTotalVol
 import BraidKnotOctonion.GluingData
 import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 import Mathlib.LinearAlgebra.AffineSpace.AffineMap
