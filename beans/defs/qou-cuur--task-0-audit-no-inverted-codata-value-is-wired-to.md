@@ -2,13 +2,13 @@
 # qou-cuur
 $schema: bean/1.0.0
 title: 'Task-0 audit: no inverted-CODATA value is wired to production; 3 labelling defects + AGENTS.md lambda_A wording'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T13:40:48Z
-updated_at: 2026-12-20T11:58:41Z
+updated_at: 2026-12-21T11:35:00Z
 parent: qou-2002
 ---
 
@@ -107,3 +107,6 @@ What (c) actually needs is a NEW, separate field for CODATA-inverted targets (fo
 
 ## 2026-12-21 — (c) done in PR #16840 (backlog lane 3, https://claude.ai/code/session_01Qmmkt4tZdcEsisxzAn9VKN)
 Built the design recorded above: `WitnessBuilder.set_fit_target` (field `fitTarget`), `computations/fit-targets.json` for the pre-existing Δ_λ tabulation witness, and `scripts/check-fit-target-consumers.py`, which taints every witness built from a fitted one and refuses any production script (skill PRODUCTION families + their computations/ imports) that reads one. On main 0017a91afe: 1 fit, 7 tainted (six named readers + delta-lambda-2row-stratum, and constit-factor-and-volhyp one step removed), 98 production scripts, 0 violations. Issue #16839. Handed to the merge steward. Item (a) stays with the owner's 2026-06-24 ruling; close this work item when #16840 merges.
+
+## 2026-12-21 — closed: PR #16840 merged
+Item (c) is on main. Item (a) rests on the owner ruling of 2026-06-24; nothing else is open.
