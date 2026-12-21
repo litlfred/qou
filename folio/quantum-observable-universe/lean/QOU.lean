@@ -4271,6 +4271,8 @@ import QOU.Transcendental.HeckeTemperleyLieb.YoungChannelLogRatioPos
 import QOU.Transcendental.HeckeTemperleyLieb.YoungChannelVertexLtCell
 import QOU.Transcendental.HoefsmitSqrt
 import QOU.Transcendental.Information.SingleKnotPressure
+import QOU.Transcendental.Information.SingleKnotPressure.SingleKnotPressure
+import QOU.Transcendental.Information.SingleKnotPressure.SingleKnotPressureIndepWeight
 import QOU.Transcendental.InformationTheory.ComputationalHorizonReal
 import QOU.Transcendental.InformationTheory.HeckeLogDecompositionReal
 import QOU.Transcendental.InformationTheory.QCollatz
