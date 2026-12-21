@@ -5103,6 +5103,9 @@ import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm.ExtendedTargets
 import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm.ExtendedSum
 import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm
 import QOU.Transcendental.MathlibExt.FiveTwoRogersReflection
+import QOU.Transcendental.MathlibExt.FiveTwoRogersReflection.RogersLOneSub
+import QOU.Transcendental.MathlibExt.FiveTwoRogersReflection.HasDerivAtRogersL
+import QOU.Transcendental.MathlibExt.FiveTwoRogersReflection.RogersLDerivSymm
 import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule
 import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.LogNegOfImNeg
 import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.LogNegOfPosReal
