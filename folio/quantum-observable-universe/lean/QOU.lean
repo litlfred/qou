@@ -4866,6 +4866,8 @@ import QOU.Transcendental.MassTheory.RingMassLinkingThreeStrand
 import QOU.Transcendental.MassTheory.SWGaussianLogNormalMoments
 import QOU.Transcendental.MassTheory.SaddleOffsetZeroCut
 import QOU.Transcendental.MassTheory.SchwingerMeasureShape
+import QOU.Transcendental.MassTheory.SchwingerMeasureShape.EfoldJacobianTwo
+import QOU.Transcendental.MassTheory.SchwingerMeasureShape.UnitTotalGivesEighth
 import QOU.Transcendental.MassTheory.SegmentCollisionDatum
 import QOU.Transcendental.MassTheory.SegmentCollisionDatum.ChiralOfResidueOdd
 import QOU.Transcendental.MassTheory.SegmentCollisionDatum.MinimiserEqPiDivTwo
