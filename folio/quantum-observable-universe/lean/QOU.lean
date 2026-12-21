@@ -4955,6 +4955,10 @@ import QOU.Transcendental.MathlibExt.CorrectedTrapezoid.IntegralEqCorrectedTrape
 import QOU.Transcendental.MathlibExt.CorrectedTrapezoid.AbsIntegralWeightSqDeriv2MulLe
 import QOU.Transcendental.MathlibExt.CorrectedTrapezoid.AbsCorrectedTrapezoidSubIntegralLeOsc
 import QOU.Transcendental.MathlibExt.CoshCosSeparation
+import QOU.Transcendental.MathlibExt.CoshCosSeparation.OneLtCosDivCos
+import QOU.Transcendental.MathlibExt.CoshCosSeparation.CoshDivLtOneLtCosDiv
+import QOU.Transcendental.MathlibExt.CoshCosSeparation.CoshDivLtOneLtCosDivScaled
+import QOU.Transcendental.MathlibExt.CoshCosSeparation.CosLeOneLeCosh
 import QOU.Transcendental.MathlibExt.DilogPartBBoundarySeed
 import QOU.Transcendental.MathlibExt.DilogPartBBranchPointSum
 import QOU.Transcendental.MathlibExt.DilogPartBIteratedLimit
