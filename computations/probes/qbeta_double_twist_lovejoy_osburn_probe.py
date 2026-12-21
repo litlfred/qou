@@ -60,6 +60,9 @@ from _precision import fmt, set_compute_dps  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent / "substrate"))
+from knot_volumes import vol_at  # noqa: E402 — canonical volume registry
+
 set_compute_dps(max(mp.mp.dps, 80))
 
 
@@ -441,10 +444,11 @@ def main() -> int:
 
     # Hyperbolic geometric volumes for wall comparison (SnapPy / Thurston exact algebraic shapes):
     # 6_1: z^3 + z^2 + z - 1 = 0? No: 6_1 complement has Vol(6_1) = 3.16396322888314398...
-    # 8_3 = K(2,-2) (4-bridge / 2-bridge 17/4): Vol(8_3) = 5.23049526462583...
+    # 8_3 = K(2,-2) (2-bridge 17/4). Volumes from the canonical registry
+    # (computations/substrate/knot_volumes.py, SnapPy HP 50 dps).
     # Verify distinctness > 0.4 from all archimedean actions without binary64 literals:
-    vol_61_over_pi = mp.mpf("3.16396322888314398399101471597") / mp.pi
-    vol_83_over_pi = mp.mpf("5.23049526462583269395432528551") / mp.pi
+    vol_61_over_pi = vol_at("6_1", mp.mp.dps) / mp.pi
+    vol_83_over_pi = vol_at("8_3", mp.mp.dps) / mp.pi
     wall_distinct_ok = (
         abs(A0_61_pos - vol_61_over_pi) > mp.mpf("0.5")
         and abs(A0_61_neg - vol_61_over_pi) > mp.mpf("0.2")
