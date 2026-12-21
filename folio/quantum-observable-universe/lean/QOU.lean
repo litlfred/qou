@@ -5635,6 +5635,9 @@ import QOU.Transcendental.Nuclear.FiveTwoPairSaddle
 import QOU.Transcendental.Nuclear.FiveTwoRootLabelling
 import QOU.Transcendental.Nuclear.FiveTwoRootStructure
 import QOU.Transcendental.Nuclear.FiveTwoSumRuleIntegrandReal
+import QOU.Transcendental.Nuclear.FiveTwoSumRuleIntegrandReal.IntervalIntegrableLogRecipCubicDiv
+import QOU.Transcendental.Nuclear.FiveTwoSumRuleIntegrandReal.SumReLogOneSubEqLogRecipCubic
+import QOU.Transcendental.Nuclear.FiveTwoSumRuleIntegrandReal.SumReCLiTwoExtEqIntegral
 import QOU.Transcendental.Nuclear.FiveTwoTransport
 import QOU.Transcendental.Nuclear.FlavourCellUnitPole
 import QOU.Transcendental.Nuclear.FlavourCellUnitPole.LogDivSubOneTendsto

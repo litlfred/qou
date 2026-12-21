@@ -494,7 +494,7 @@
   "QOU/Transcendental/Nuclear/FiveTwoRootLabelling.lean": 1,
   "QOU/Transcendental/Nuclear/FiveTwoRootStructure.lean": 6,
   "QOU/Transcendental/Nuclear/FiveTwoStepALogAlgebra.lean": 1,
-  "QOU/Transcendental/Nuclear/FiveTwoSumRuleIntegrandReal.lean": 3,
+  "QOU/Transcendental/Nuclear/FiveTwoSumRuleIntegrandReal.lean": 0,
   "QOU/Transcendental/Nuclear/FloorRemainderFromDerivedShapeFields.lean": 3,
   "QOU/Transcendental/Nuclear/HadronChargeLineCoulombReal.lean": 3,
   "QOU/Transcendental/Nuclear/IsospinCountLogShapeReal.lean": 2,
