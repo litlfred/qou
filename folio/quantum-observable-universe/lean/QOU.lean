@@ -2951,6 +2951,7 @@ import QOU.StandardModel.Sm36YangMillsNonAbelian
 import QOU.StandardModel.Sm36YangMillsU1
 import QOU.StandardModel.Sm36GroupLinks
 import QOU.StandardModel.Sm36RealOperators
+import QOU.StandardModel.Sm36ThetaCup
 import QOU.StandardModel.StrandChargesAreHolomorphicDifferentials
 import QOU.StandardModel.StrandComponentLedger
 import QOU.StandardModel.StrandCountFromBring
