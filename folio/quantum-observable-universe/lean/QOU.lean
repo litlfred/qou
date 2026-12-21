@@ -3929,6 +3929,7 @@ import QOU.Transcendental.BraidsAndKnots.TwoRoutesProtonMass
 import QOU.Transcendental.BraidsAndKnots.WeakVertexCouplingNormalisationArchimedean
 import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal
 import QOU.Transcendental.BraidsAndKnots.YoungDiagramKernelA2MomentSkeleton
+import QOU.Transcendental.BraidsAndKnots.YoungDiagramKernelA2MomentSkeleton.MomentsDoNotImplyA2
 import QOU.Transcendental.BraidsAndKnots.YoungDiagramPincerRemainderBounds
 import QOU.Transcendental.BraidsAndKnots.ZigZag
 import QOU.Transcendental.Bridges.Exponential.CosRootOfUnity
