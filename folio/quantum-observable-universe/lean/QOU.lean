@@ -4059,6 +4059,10 @@ import QOU.Transcendental.FccMadelung.SurfaceFarField
 import QOU.Transcendental.FccMadelung.SurfaceNearField
 import QOU.Transcendental.FieldWithOneElement.ProjectiveLineZeta
 import QOU.Transcendental.FluidDynamics.DSSObstructions
+import QOU.Transcendental.FluidDynamics.DSSObstructions.QKappaIsRootOfUnity
+import QOU.Transcendental.FluidDynamics.DSSObstructions.LerayEnstrophyBlowup
+import QOU.Transcendental.FluidDynamics.DSSObstructions.DssL3NormNotTendstoAtTop
+import QOU.Transcendental.FluidDynamics.DSSObstructions.SupUnboundedWithoutFiniteTimeBlowup
 import QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound
 import QOU.Transcendental.FluidDynamics.EquatorialPolarViscosityRatioReal
 import QOU.Transcendental.FluidDynamics.GaugeFieldFluidDynamics
