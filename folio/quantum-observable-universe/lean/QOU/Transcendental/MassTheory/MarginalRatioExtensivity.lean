@@ -17,6 +17,9 @@ declaration names). This file keeps what needs the real place.
 The real place enters through `logRatio_linear_in_bonds` (kept with it, because their statements or proofs are analytic or use it: `one_sub_cex`, `cex_strictMono`, `cex_prodUpTo`, `ratio_rising_to_one_insufficient`, `logRatio_independent_of_growth`). Every declaration whose statement and proof are algebraic lives in Core.
 
 Archimedean step: T2 logRatio_linear_in_bonds
+
+Archimedean step: T3 `logRatio_linear_in_bonds`. The remaining 1 statement(s) of this file are one per module in the `MarginalRatioExtensivity/` chain; import `QOU.Transcendental.MassTheory.MarginalRatioExtensivity.LogRatioIndependentOfGrowth` for all of them.
+
 -/
 
 namespace QOU.MassTheory.MarginalRatio
@@ -85,14 +88,5 @@ theorem logRatio_linear_in_bonds {g f : ℝ} (hg : 0 < g) (hf : 0 < f) (b : ℕ)
   rw [hrw, Real.log_inv, Real.log_pow]
   ring
 
-/-- **The mechanism.** The log-ratio is independent of the free-trace growth
-`g`: it cancels between numerator and denominator. The difference channel of §6
-cannot cancel it, which is exactly why that one is never extensive and this one
-always is. -/
-theorem logRatio_independent_of_growth {g₁ g₂ f : ℝ}
-    (hg₁ : 0 < g₁) (hg₂ : 0 < g₂) (hf : 0 < f) (b : ℕ) :
-    Real.log (g₁ ^ (b + 1) / (g₁ ^ (b + 1) * f ^ b))
-      = Real.log (g₂ ^ (b + 1) / (g₂ ^ (b + 1) * f ^ b)) := by
-  rw [logRatio_linear_in_bonds hg₁ hf b, logRatio_linear_in_bonds hg₂ hf b]
 
 end QOU.MassTheory.MarginalRatio

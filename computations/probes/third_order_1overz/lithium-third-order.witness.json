@@ -1,0 +1,251 @@
+{
+ "comparison": [
+  {
+   "IP_obs": "0.1981418715",
+   "IP_third_order": "0.1905263531",
+   "Z": 3,
+   "Z2_times_residual": "0.06854",
+   "level": "2s",
+   "rel_error_second_pct": "-8.1071",
+   "rel_error_third_pct": "-3.8435",
+   "spectrum": "Li I"
+  },
+  {
+   "IP_obs": "0.1302347673",
+   "IP_third_order": "0.1165440885",
+   "Z": 3,
+   "Z2_times_residual": "0.12322",
+   "level": "2p",
+   "rel_error_second_pct": "-30.637",
+   "rel_error_third_pct": "-10.512",
+   "spectrum": "Li I"
+  },
+  {
+   "IP_obs": "0.6692475531",
+   "IP_third_order": "0.6656091379",
+   "Z": 4,
+   "Z2_times_residual": "0.058215",
+   "level": "2s",
+   "rel_error_second_pct": "-1.4904",
+   "rel_error_third_pct": "-0.54366",
+   "spectrum": "Be II"
+  },
+  {
+   "IP_obs": "0.5237495162",
+   "IP_third_order": "0.5164654683",
+   "Z": 4,
+   "Z2_times_residual": "0.11654",
+   "level": "2p",
+   "rel_error_second_pct": "-5.144",
+   "rel_error_third_pct": "-1.3908",
+   "spectrum": "Be II"
+  },
+  {
+   "IP_obs": "1.393923289",
+   "IP_third_order": "1.391536723",
+   "Z": 5,
+   "Z2_times_residual": "0.059664",
+   "level": "2s",
+   "rel_error_second_pct": "-0.53485",
+   "rel_error_third_pct": "-0.17121",
+   "spectrum": "B III"
+  },
+  {
+   "IP_obs": "1.173482922",
+   "IP_third_order": "1.16900784",
+   "Z": 5,
+   "Z2_times_residual": "0.11188",
+   "level": "2p",
+   "rel_error_second_pct": "-1.7215",
+   "rel_error_third_pct": "-0.38135",
+   "spectrum": "B III"
+  },
+  {
+   "IP_obs": "2.370093057",
+   "IP_third_order": "2.36788671",
+   "Z": 6,
+   "Z2_times_residual": "0.079428",
+   "level": "2s",
+   "rel_error_second_pct": "-0.27131",
+   "rel_error_third_pct": "-0.093091",
+   "spectrum": "C IV"
+  },
+  {
+   "IP_obs": "2.075958151",
+   "IP_third_order": "2.072860709",
+   "Z": 6,
+   "Z2_times_residual": "0.11151",
+   "level": "2p",
+   "rel_error_second_pct": "-0.78048",
+   "rel_error_third_pct": "-0.14921",
+   "spectrum": "C IV"
+  },
+  {
+   "IP_obs": "3.597396178",
+   "IP_third_order": "3.594478068",
+   "Z": 7,
+   "Z2_times_residual": "0.14299",
+   "level": "2s",
+   "rel_error_second_pct": "-0.18176",
+   "rel_error_third_pct": "-0.081117",
+   "spectrum": "N V"
+  },
+  {
+   "IP_obs": "3.229988795",
+   "IP_third_order": "3.227462432",
+   "Z": 7,
+   "Z2_times_residual": "0.12379",
+   "level": "2p",
+   "rel_error_second_pct": "-0.42598",
+   "rel_error_third_pct": "-0.078216",
+   "spectrum": "N V"
+  },
+  {
+   "IP_obs": "5.075775697",
+   "IP_third_order": "5.071220283",
+   "Z": 8,
+   "Z2_times_residual": "0.29155",
+   "level": "2s",
+   "rel_error_second_pct": "-0.15216",
+   "rel_error_third_pct": "-0.089748",
+   "spectrum": "O VI"
+  },
+  {
+   "IP_obs": "4.635045914",
+   "IP_third_order": "4.632532189",
+   "Z": 8,
+   "Z2_times_residual": "0.16088",
+   "level": "2p",
+   "rel_error_second_pct": "-0.26629",
+   "rel_error_third_pct": "-0.054233",
+   "spectrum": "O VI"
+  },
+  {
+   "IP_obs": "6.805488136",
+   "IP_third_order": "6.798063071",
+   "Z": 9,
+   "Z2_times_residual": "0.60143",
+   "level": "2s",
+   "rel_error_second_pct": "-0.15048",
+   "rel_error_third_pct": "-0.1091",
+   "spectrum": "F VII"
+  },
+  {
+   "IP_obs": "6.291016528",
+   "IP_third_order": "6.28791397",
+   "Z": 9,
+   "Z2_times_residual": "0.25131",
+   "level": "2p",
+   "rel_error_second_pct": "-0.18819",
+   "rel_error_third_pct": "-0.049317",
+   "spectrum": "F VII"
+  },
+  {
+   "IP_obs": "8.786651049",
+   "IP_third_order": "8.774976257",
+   "Z": 10,
+   "Z2_times_residual": "1.1675",
+   "level": "2s",
+   "rel_error_second_pct": "-0.16171",
+   "rel_error_third_pct": "-0.13287",
+   "spectrum": "Ne VIII"
+  },
+  {
+   "IP_obs": "8.197752312",
+   "IP_third_order": "8.193514167",
+   "Z": 10,
+   "Z2_times_residual": "0.42381",
+   "level": "2p",
+   "rel_error_second_pct": "-0.14762",
+   "rel_error_third_pct": "-0.051699",
+   "spectrum": "Ne VIII"
+  }
+ ],
+ "delta_E3": {
+  "2p": {
+   "N6": {
+    "Lmax": 7,
+    "extrapolated": "-0.0786297705792",
+    "tail": "0.000127809",
+    "truncated": "-0.0787575793252"
+   },
+   "N8": {
+    "Lmax": 6,
+    "extrapolated": "-0.0785763597371",
+    "tail": "0.000238841",
+    "truncated": "-0.0788152006799"
+   },
+   "from": "N6",
+   "spread": "5.34e-5",
+   "value": "-0.078629771"
+  },
+  "2s": {
+   "N6": {
+    "Lmax": 7,
+    "extrapolated": "-0.0253440316089",
+    "tail": "2.28319e-5",
+    "truncated": "-0.0253668635012"
+   },
+   "N8": {
+    "Lmax": 6,
+    "extrapolated": "-0.0253003349637",
+    "tail": "5.36302e-5",
+    "truncated": "-0.0253539651161"
+   },
+   "from": "N6",
+   "spread": "4.37e-5",
+   "value": "-0.025344032"
+  }
+ },
+ "he_E3": {
+  "N6": {
+   "Lmax": 7,
+   "extrapolated": "0.00829396223543",
+   "tail": "2.27997e-5",
+   "truncated": "0.00827116253074"
+  },
+  "N8": {
+   "Lmax": 6,
+   "extrapolated": "0.00849248950818",
+   "tail": "0.000147561",
+   "truncated": "0.00834492880659"
+  }
+ },
+ "measured_inputs_in_model": "none",
+ "preregistration": "computations/probes/third_order_1overz/PREREGISTRATION.md",
+ "raw_E3": {
+  "2p_N6_L2": "-0.076966617648052746492",
+  "2p_N6_L3": "-0.072749548126231215962",
+  "2p_N6_L4": "-0.07139336516213430021",
+  "2p_N6_L5": "-0.070847770401759019869",
+  "2p_N6_L6": "-0.070602779201325644089",
+  "2p_N6_L7": "-0.070486416794486871438",
+  "2p_N8_L2": "-0.076931158779525412836",
+  "2p_N8_L3": "-0.072691145529345490169",
+  "2p_N8_L4": "-0.071309289458495491723",
+  "2p_N8_L5": "-0.070737961281769301836",
+  "2p_N8_L6": "-0.070470271873317200956",
+  "2s_N6_L2": "-0.019800047773718379423",
+  "2s_N6_L3": "-0.018153411643095685381",
+  "2s_N6_L4": "-0.017525952649539393065",
+  "2s_N6_L5": "-0.017261642475895519897",
+  "2s_N6_L6": "-0.017146298107552279567",
+  "2s_N6_L7": "-0.017095700970467530739",
+  "2s_N8_L2": "-0.01976108414404698116",
+  "2s_N8_L3": "-0.01809046923328552247",
+  "2s_N8_L4": "-0.017436425633183405387",
+  "2s_N8_L5": "-0.017146107766065766087",
+  "2s_N8_L6": "-0.017009036309547755082",
+  "he_N6_L2": "0.006338192885059083197",
+  "he_N6_L3": "0.0075048916317794560308",
+  "he_N6_L4": "0.0079604206341320771971",
+  "he_N6_L5": "0.0081533373703811722391",
+  "he_N6_L6": "0.0082363948339035642105",
+  "he_N6_L7": "0.0082711625307371865053",
+  "he_N8_L2": "0.0063683000191915434974",
+  "he_N8_L3": "0.007553856959256769979",
+  "he_N8_L4": "0.0080304200503971766848",
+  "he_N8_L5": "0.0082441406194093525507",
+  "he_N8_L6": "0.0083449288065860660912"
+ }
+}

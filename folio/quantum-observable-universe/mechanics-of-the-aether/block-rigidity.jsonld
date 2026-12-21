@@ -13,9 +13,6 @@
   "label": "prop:block-rigidity",
   "kind": "proposition",
   "title": "Derivations and automorphisms respect the blocks",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/sec-skein-trace-bandwidth-intro"
-  ],
   "tags": [
     "inner-automorphism",
     "outer-automorphism",

@@ -27,7 +27,9 @@ invariant degree-1 obstruction, in two forms:
    implies there is at most one (hence only the zero) invariant functional.
 2. `lie_h1_eq_zero_iff_center_trivial`: at the classical point, for a Lie
    algebra with a non-degenerate invariant form that is a **bijection**
-   `L ≃ L^*` (what the axioms supply on each finite Peter–Weyl truncation), the
+   `L ≃ L^*` (what the axioms supply on each finite Peter–Weyl truncation;
+   stated as a bilinear `B` with an explicit inverse `Binv` and its two inverse
+   laws, over an arbitrary Lie algebra, not only a free one), the
    Chevalley–Eilenberg `H¹` vanishes **if and only if** the centre is trivial,
    which is the observability axiom for the adjoint representation.
 
@@ -40,7 +42,6 @@ Every proof is complete and uses no axiom beyond Mathlib's.
 -/
 import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 import Mathlib.Algebra.Lie.Basic
-import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 
 namespace QOU.VariationalBicomplex
@@ -82,15 +83,88 @@ section Lie
 
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 
-/-- A **Chevalley–Eilenberg 1-cocycle** with trivial coefficients: a linear
-functional killing all brackets. With trivial coefficients there are no non-zero
-1-coboundaries, so these form `H¹(L; R)`. -/
-def IsCE1Cocycle (f : Module.Dual R L) : Prop :=
+/-! Functionals, forms and endomorphisms are plain functions here, with their
+additivity and `R`-homogeneity stated as hypotheses; a perfect pairing
+`L ≃ L^*` is a bilinear form `B` together with an explicit inverse
+`Binv : (L → R) → L` and its two inverse laws. -/
+
+/-- `f : L → R` is additive and `R`-homogeneous (an `R`-linear functional). -/
+def IsLinearFunctional (f : L → R) : Prop :=
+  (∀ x y, f (x + y) = f x + f y) ∧ ∀ (r : R) x, f (r • x) = r * f x
+
+/-- `B : L → L → R` is additive and `R`-homogeneous in each argument. -/
+def IsBilinear (B : L → L → R) : Prop :=
+  (∀ y, IsLinearFunctional fun x => B x y) ∧ ∀ x, IsLinearFunctional (B x)
+
+/-- `D : L → L` is additive and `R`-homogeneous (an `R`-linear endomorphism). -/
+def IsLinearEndo (R : Type*) {L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
+    (D : L → L) : Prop :=
+  (∀ x y, D (x + y) = D x + D y) ∧ ∀ (r : R) x, D (r • x) = r • D x
+
+namespace IsLinearEndo
+
+variable {D E : L → L}
+
+lemma add (hD : IsLinearEndo R D) (hE : IsLinearEndo R E) : IsLinearEndo R (D + E) :=
+  ⟨fun x y => by simp only [Pi.add_apply, hD.1, hE.1]; abel,
+    fun r x => by simp only [Pi.add_apply, hD.2, hE.2, smul_add]⟩
+
+lemma smul (r : R) (hD : IsLinearEndo R D) : IsLinearEndo R (r • D) :=
+  ⟨fun x y => by simp only [Pi.smul_apply, hD.1, smul_add],
+    fun s x => by simp only [Pi.smul_apply, hD.2, smul_comm r s]⟩
+
+lemma neg (hD : IsLinearEndo R D) : IsLinearEndo R (-D) :=
+  ⟨fun x y => by simp only [Pi.neg_apply, hD.1, neg_add],
+    fun r x => by simp only [Pi.neg_apply, hD.2, smul_neg]⟩
+
+lemma sub (hD : IsLinearEndo R D) (hE : IsLinearEndo R E) : IsLinearEndo R (D - E) := by
+  rw [sub_eq_add_neg]; exact hD.add hE.neg
+
+lemma zero : IsLinearEndo R (0 : L → L) :=
+  ⟨fun _ _ => by simp only [Pi.zero_apply, add_zero], fun _ _ => by simp only [Pi.zero_apply,
+    smul_zero]⟩
+
+end IsLinearEndo
+
+lemma IsLinearFunctional.map_zero {f : L → R} (hf : IsLinearFunctional f) : f 0 = 0 := by
+  have h := hf.1 0 0
+  rw [add_zero] at h
+  exact left_eq_add.mp h
+
+lemma IsLinearFunctional.map_neg {f : L → R} (hf : IsLinearFunctional f) (x : L) :
+    f (-x) = - f x := by
+  have h := hf.2 (-1) x
+  rw [neg_one_smul, neg_one_mul] at h
+  exact h
+
+namespace IsBilinear
+
+variable {B : L → L → R} (hB : IsBilinear B)
+include hB
+
+lemma add_left (a b c : L) : B (a + b) c = B a c + B b c := (hB.1 c).1 a b
+lemma smul_left (r : R) (a c : L) : B (r • a) c = r * B a c := (hB.1 c).2 r a
+lemma add_right (a b c : L) : B a (b + c) = B a b + B a c := (hB.2 a).1 b c
+lemma smul_right (r : R) (a c : L) : B a (r • c) = r * B a c := (hB.2 a).2 r c
+lemma zero_left (c : L) : B 0 c = 0 := (hB.1 c).map_zero
+lemma neg_left (a c : L) : B (-a) c = - B a c := (hB.1 c).map_neg a
+lemma neg_right (a c : L) : B a (-c) = - B a c := (hB.2 a).map_neg c
+/-- `x ↦ B x` is additive as a map `L → (L → R)`. -/
+lemma add_fun (a b : L) : B (a + b) = B a + B b := funext fun c => hB.add_left a b c
+/-- `B 0` is the zero functional. -/
+lemma zero_fun : B 0 = 0 := funext fun c => hB.zero_left c
+
+end IsBilinear
+
+/-- A **Chevalley–Eilenberg 1-cocycle** with trivial coefficients: a functional
+killing all brackets. With trivial coefficients there are no non-zero
+1-coboundaries, so the linear ones form `H¹(L; R)`. -/
+def IsCE1Cocycle (f : L → R) : Prop :=
   ∀ x y : L, f ⁅x, y⁆ = 0
 
-/-- **Ad-invariance** of a bilinear form given as `B : L → L^*`:
+/-- **Ad-invariance** of a form `B : L → L → R`:
 `B ⁅x, y⁆ z = − B y ⁅x, z⁆`. -/
-def IsAdInvariant (B : L →ₗ[R] Module.Dual R L) : Prop :=
+def IsAdInvariant (B : L → L → R) : Prop :=
   ∀ x y z : L, B ⁅x, y⁆ z = - B y ⁅x, z⁆
 
 /-- The **observability** condition for the adjoint representation: no
@@ -98,47 +172,65 @@ non-zero invariant vector, i.e. trivial centre. -/
 def AdObservable (L : Type*) [LieRing L] : Prop :=
   ∀ z : L, (∀ x : L, ⁅x, z⁆ = 0) → z = 0
 
+omit [CommRing R] [LieRing L] [LieAlgebra R L] in
+/-- A form with a left inverse `Binv` is injective as a map `L → (L → R)`. -/
+lemma injective_of_leftInverse {B : L → L → R} {Binv : (L → R) → L}
+    (hleft : ∀ x, Binv (B x) = x) {a b : L} (h : B a = B b) : a = b := by
+  rw [← hleft a, h, hleft b]
+
 /-- Under a perfect invariant pairing, a 1-cocycle is `B z` for a **central** `z`. -/
-theorem cocycle_dual_central (B : L ≃ₗ[R] Module.Dual R L)
-    (hB : IsAdInvariant (B : L →ₗ[R] Module.Dual R L)) {f : Module.Dual R L}
-    (hf : IsCE1Cocycle f) (x : L) : ⁅x, B.symm f⁆ = 0 := by
-  apply B.injective
-  ext w
-  have := hB x (B.symm f) w
-  simp only [LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] at this
-  rw [this, hf x w, neg_zero, map_zero, LinearMap.zero_apply]
+theorem cocycle_dual_central (B : L → L → R) (hB : IsBilinear B) (Binv : (L → R) → L)
+    (hleft : ∀ x, Binv (B x) = x) (hright : ∀ f, IsLinearFunctional f → B (Binv f) = f)
+    (hinv : IsAdInvariant B) {f : L → R} (hlin : IsLinearFunctional f)
+    (hf : IsCE1Cocycle f) (x : L) : ⁅x, Binv f⁆ = 0 := by
+  apply injective_of_leftInverse hleft
+  funext w
+  have := hinv x (Binv f) w
+  rw [hright f hlin] at this
+  rw [this, hf x w, neg_zero, (hB.1 w).map_zero]
 
 /-- **Observability ⇒ `H¹ = 0`.** With a perfect invariant pairing, a trivial
-centre forces every 1-cocycle to vanish. -/
-theorem lie_h1_eq_zero_of_observable (B : L ≃ₗ[R] Module.Dual R L)
-    (hB : IsAdInvariant (B : L →ₗ[R] Module.Dual R L)) (hobs : AdObservable L)
-    {f : Module.Dual R L} (hf : IsCE1Cocycle f) : f = 0 := by
-  have hz : B.symm f = 0 := hobs _ (cocycle_dual_central B hB hf)
-  have : f = B (B.symm f) := (B.apply_symm_apply f).symm
-  rw [this, hz, map_zero]
+centre forces every linear 1-cocycle to vanish. -/
+theorem lie_h1_eq_zero_of_observable (B : L → L → R) (hB : IsBilinear B)
+    (Binv : (L → R) → L) (hleft : ∀ x, Binv (B x) = x)
+    (hright : ∀ f, IsLinearFunctional f → B (Binv f) = f)
+    (hinv : IsAdInvariant B) (hobs : AdObservable L)
+    {f : L → R} (hlin : IsLinearFunctional f) (hf : IsCE1Cocycle f) : f = 0 := by
+  have hz : Binv f = 0 :=
+    hobs _ (cocycle_dual_central B hB Binv hleft hright hinv hlin hf)
+  rw [← hright f hlin, hz]
+  funext w
+  exact (hB.1 w).map_zero
 
 /-- **Converse: `H¹ = 0` ⇒ observability.** If `z` is central then `B z` is a
-1-cocycle; it vanishes, so `z = 0`. -/
-theorem observable_of_lie_h1_eq_zero (B : L ≃ₗ[R] Module.Dual R L)
-    (hB : IsAdInvariant (B : L →ₗ[R] Module.Dual R L))
-    (hH1 : ∀ f : Module.Dual R L, IsCE1Cocycle f → f = 0) : AdObservable L := by
+linear 1-cocycle; it vanishes, so `z = 0`. -/
+theorem observable_of_lie_h1_eq_zero (B : L → L → R) (hB : IsBilinear B)
+    (Binv : (L → R) → L) (hleft : ∀ x, Binv (B x) = x)
+    (hinv : IsAdInvariant B)
+    (hH1 : ∀ f : L → R, IsLinearFunctional f → IsCE1Cocycle f → f = 0) :
+    AdObservable L := by
   intro z hz
   have hcoc : IsCE1Cocycle (B z) := by
     intro x y
-    have := hB x z y
-    simp only [LinearEquiv.coe_coe] at this
-    rw [hz x, map_zero, LinearMap.zero_apply] at this
+    have := hinv x z y
+    rw [hz x, (hB.1 y).map_zero] at this
     exact neg_eq_zero.mp this.symm
-  have : B z = 0 := hH1 _ hcoc
-  exact B.injective (by rw [this, map_zero])
+  have h0 : B z = B 0 := by
+    rw [hH1 _ (hB.2 z) hcoc]
+    funext w
+    exact ((hB.1 w).map_zero).symm
+  exact injective_of_leftInverse hleft h0
 
 /-- **The degree-1 obstruction is exactly observability.** For a Lie algebra
 with a perfect Ad-invariant pairing (the duality axiom on a finite truncation),
 `H¹(L; R) = 0` iff the adjoint representation has no invariant vector. -/
-theorem lie_h1_eq_zero_iff_center_trivial (B : L ≃ₗ[R] Module.Dual R L)
-    (hB : IsAdInvariant (B : L →ₗ[R] Module.Dual R L)) :
-    (∀ f : Module.Dual R L, IsCE1Cocycle f → f = 0) ↔ AdObservable L :=
-  ⟨observable_of_lie_h1_eq_zero B hB, fun hobs _ hf => lie_h1_eq_zero_of_observable B hB hobs hf⟩
+theorem lie_h1_eq_zero_iff_center_trivial (B : L → L → R) (hB : IsBilinear B)
+    (Binv : (L → R) → L) (hleft : ∀ x, Binv (B x) = x)
+    (hright : ∀ f, IsLinearFunctional f → B (Binv f) = f)
+    (hinv : IsAdInvariant B) :
+    (∀ f : L → R, IsLinearFunctional f → IsCE1Cocycle f → f = 0) ↔ AdObservable L :=
+  ⟨observable_of_lie_h1_eq_zero B hB Binv hleft hinv,
+    fun hobs _ hlin hf => lie_h1_eq_zero_of_observable B hB Binv hleft hright hinv hobs hlin hf⟩
 
 end Lie
 

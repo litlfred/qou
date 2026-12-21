@@ -1,5 +1,5 @@
 import QOU.Observations.QCltMarkovJonesRootPath
-import QOU.Transcendental.Observations.QCltMarkovJonesPositivity
+import QOU.Transcendental.Observations.QCltMarkovJonesPositivity.JonesKolmogorovOfTwoLe
 
 /-!
 # Berry–Esseen for the Temperley–Lieb generator sum at `δ = 2cos(π/k)`
@@ -34,6 +34,9 @@ Section 2 instantiates the graph `A_{k−1}` (`adjFin` on `Fin (k − 1)`), `ν_
 No `sorry`, no axiom, no empirical input.
 
 -- Ref: [jones1983] https://doi.org/10.1007/BF01389127
+
+Archimedean step: T3 `toMatrix'_single`. The remaining 14 statement(s) of this file are one per module in the `QCltMarkovJonesRoot/` chain; import `QOU.Transcendental.Observations.QCltMarkovJonesRoot.WSNonnegRoot` for all of them.
+
 -/
 
 namespace QOU.Observations.QCltMarkovJonesRoot
@@ -152,21 +155,6 @@ theorem specWeight_nonnegP (v₀ : V) (hδ : 0 < δ) {Λ : Finset ℝ}
   have h0 : 0 ≤ (δ ^ (n + 1) * ν v₀ ^ 2)⁻¹ := by positivity
   exact mul_nonneg h0 (diagWeight_nonneg hPT hPP fun p => wt_nonneg v₀ p)
 
-include hA hν heig in
-open MeasureTheory in
-/-- **Positivity, as a law.** For a graph with a positive vector `ν` such that
-`Σ_{x ∼ a} ν_x² = δ ν_a²` (`δ > 0`), every Markov tower at `(δ, δ⁻¹)` and every `n`, there is
-a finitely supported probability law on `ℝ` whose moments are `τ_n(S_n^k)`. -/
-theorem exists_law_graph (v₀ : V) (hδ : 0 < δ) (T : MarkovTower δ δ⁻¹) (n : ℕ) :
-    ∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧ (∀ t : ℝ, Integrable (fun x => Real.exp (t * x)) μ)
-      ∧ (∀ k : ℕ, Integrable (fun x => x ^ k) μ) ∧ ∀ k : ℕ, ∫ x, x ^ k ∂μ = mom T n k := by
-  obtain ⟨Λ, hann⟩ := exists_annP hA hν heig (n := n)
-  have hpos := fun l (hl : l ∈ Λ) => specWeight_nonnegP hA hν heig v₀ hδ hann hl
-  refine ⟨specMeasure (trM ν δ v₀ n) (sMatP hA hν heig n) Λ,
-    specMeasure_isProb _ hann (trM_one hA hν heig v₀ hδ.ne') hpos, fun t => specMeasure_exp _ t,
-    fun k => integrable_atomic _ _ _, fun k => ?_⟩
-  rw [specMeasure_moment _ hann hpos, mom_eq_trM hA hν heig v₀ hδ.ne' T]
-
 theorem variance_pos_of_one_lt (hδ : 1 < δ) : 0 < δ * δ⁻¹ - δ⁻¹ ^ 2 := by
   have h0 : δ ≠ 0 := by linarith
   rw [mul_inv_cancel₀ h0]
@@ -174,163 +162,8 @@ theorem variance_pos_of_one_lt (hδ : 1 < δ) : 0 < δ * δ⁻¹ - δ⁻¹ ^ 2 :
   have h2 : 0 < δ⁻¹ := inv_pos.2 (by linarith)
   nlinarith
 
-open MeasureTheory ProbabilityTheory QOU.Observations.QCltBerryEsseenCited
-  QOU.Observations.QCltMarkovCumulantBound in
-include hA hν heig in
-/-- **Berry–Esseen from a positive graph eigenvector**, modulo the cited `FMNCorollary30`: for
-`δ > 1` admitting a graph with a positive vector `ν`, `Σ_{x ∼ a} ν_x² = δ ν_a²`, every Markov
-tower at `(δ, δ⁻¹)` and every `n ≥ 1`, the bound of `jones_kolmogorov` holds. -/
-theorem kolmogorov_graph (hFMN : FMNCorollary30) (v₀ : V) (hδ : 1 < δ) (T : MarkovTower δ δ⁻¹)
-    (hn : 1 ≤ n) :
-    ∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧
-      (∀ t : ℝ, Integrable (fun x => Real.exp (t * x)) μ) ∧
-      (∀ k : ℕ, ∫ x, x ^ k ∂μ = mom T n k) ∧
-      ∀ a : ℝ, |μ.real (Set.Iic (a * √(n * (δ * δ⁻¹ - δ⁻¹ ^ 2))))
-          - (gaussianReal 0 1).real (Set.Iic a)|
-        ≤ (7636 / 100 : ℝ) * AB δ δ⁻¹ ^ 3 / (√((δ * δ⁻¹ - δ⁻¹ ^ 2) / 12)) ^ 3 * √(12 / n) := by
-  obtain ⟨μ, hμ, hexp, -, hmom⟩ := exists_law_graph hA hν heig v₀ (by linarith) T n
-  exact ⟨μ, hμ, hexp, hmom, QOU.Observations.QCltMarkovJonesPositivity.kolmogorov_of_moments
-    hFMN T μ hexp hmom hn (variance_pos_of_one_lt hδ)⟩
-
-end Graph
-
-/-! ## 2. The `A_{k−1}` graph and `δ = 2 cos(π/k)` -/
-
-section Root
-
-open Real
-
-/-- `s_j = sin(jπ/k)`. -/
-noncomputable def sk (k j : ℕ) : ℝ := Real.sin (j * π / k)
-
-theorem sk_zero (k : ℕ) : sk k 0 = 0 := by simp [sk]
-
-theorem sk_self {k : ℕ} (hk : k ≠ 0) : sk k k = 0 := by
-  unfold sk
-  have hk' : (k : ℝ) ≠ 0 := by exact_mod_cast hk
-  rw [show (k : ℝ) * π / k = π by field_simp]
-  exact Real.sin_pi
-
-theorem sk_pos {k j : ℕ} (hj0 : 0 < j) (hjk : j < k) : 0 < sk k j := by
-  have hk : (0 : ℝ) < k := by exact_mod_cast (by omega : 0 < k)
-  apply Real.sin_pos_of_pos_of_lt_pi
-  · have : (0 : ℝ) < j := by exact_mod_cast hj0
-    positivity
-  · rw [div_lt_iff₀ hk]
-    have : (j : ℝ) < k := by exact_mod_cast hjk
-    nlinarith [Real.pi_pos]
-
-theorem sk_rec (k j : ℕ) : sk k j + sk k (j + 2) = 2 * Real.cos (π / k) * sk k (j + 1) := by
-  unfold sk
-  have h1 : (j : ℝ) * π / k = ((j + 1 : ℕ) : ℝ) * π / k - π / k := by push_cast; ring
-  have h2 : ((j + 2 : ℕ) : ℝ) * π / k = ((j + 1 : ℕ) : ℝ) * π / k + π / k := by push_cast; ring
-  rw [h1, h2, Real.sin_sub, Real.sin_add]
-  ring
-
-/-- The Perron–Frobenius amplitude on vertex `j` of `A_{k−1}` (height `j + 1`). -/
-noncomputable def nuA (k : ℕ) (j : Fin (k - 1)) : ℝ := √(sk k (j.val + 1))
-
-theorem nuA_pos {k : ℕ} (j : Fin (k - 1)) : 0 < nuA k j :=
-  Real.sqrt_pos.2 (sk_pos (by omega) (by omega))
-
-theorem nuA_sq {k : ℕ} (j : Fin (k - 1)) : nuA k j ^ 2 = sk k (j.val + 1) :=
-  Real.sq_sqrt (sk_pos (by omega) (by omega)).le
-
 theorem adjFin_symm' {m : ℕ} (a b : Fin m) : adjFin a b → adjFin b a := adjFin_symm.1
 
-/-- **The `A_{k−1}` eigen-relation**: `Σ_{x ∼ a} ν_x² = 2cos(π/k) ν_a²`. -/
-theorem nuA_eig {k : ℕ} (hk : 2 ≤ k) (a : Fin (k - 1)) :
-    ∑ x ∈ univ.filter (adjFin a), nuA k x ^ 2 = 2 * Real.cos (π / k) * nuA k a ^ 2 := by
-  simp only [nuA_sq]
-  rw [Finset.sum_filter]
-  have hsplit : ∀ x : Fin (k - 1), (if adjFin a x then sk k (x.val + 1) else 0) =
-      (if x.val = a.val + 1 then sk k (x.val + 1) else 0) +
-        (if x.val + 1 = a.val then sk k (x.val + 1) else 0) := by
-    intro x
-    simp only [adjFin]
-    split_ifs <;> first | (exfalso; omega) | simp
-  rw [sum_congr rfl fun x _ => hsplit x, sum_add_distrib,
-    Fin.sum_univ_eq_sum_range (fun j => if j = a.val + 1 then sk k (j + 1) else 0),
-    Fin.sum_univ_eq_sum_range (fun j => if j + 1 = a.val then sk k (j + 1) else 0),
-    sum_ite_eq' (range (k - 1)) (a.val + 1) (fun j => sk k (j + 1))]
-  have hup : (if a.val + 1 ∈ range (k - 1) then sk k (a.val + 1 + 1) else 0) =
-      sk k (a.val + 2) := by
-    split_ifs with h
-    · rfl
-    · have : a.val + 2 = k := by rw [mem_range] at h; omega
-      rw [this, sk_self (by omega)]
-  have hdown : ∑ j ∈ range (k - 1), (if j + 1 = a.val then sk k (j + 1) else 0) = sk k a.val := by
-    rcases Nat.eq_zero_or_pos a.val with h0 | h0
-    · rw [h0, sk_zero]
-      exact sum_eq_zero fun j _ => if_neg (by omega)
-    · rw [sum_congr rfl fun j _ => show (if j + 1 = a.val then sk k (j + 1) else 0) =
-          (if j = a.val - 1 then sk k (j + 1) else 0) from by
-            congr 1; exact propext ⟨fun h => by omega, fun h => by omega⟩]
-      rw [sum_ite_eq' (range (k - 1)) (a.val - 1) (fun j => sk k (j + 1)),
-        if_pos (mem_range.2 (by omega))]
-      congr 1; omega
-  rw [hup, hdown, add_comm, sk_rec]
 
-theorem two_cos_pos {k : ℕ} (hk : 3 ≤ k) : 0 < 2 * Real.cos (π / k) := by
-  have hk' : (0 : ℝ) < k := by exact_mod_cast (by omega : 0 < k)
-  have : π / k < π / 2 := by
-    apply div_lt_div_of_pos_left Real.pi_pos (by norm_num)
-    exact_mod_cast (by omega : 2 < k)
-  have := Real.cos_pos_of_mem_Ioo ⟨by linarith [div_pos Real.pi_pos hk'], this⟩
-  linarith
-
-theorem one_lt_two_cos {k : ℕ} (hk : 4 ≤ k) : 1 < 2 * Real.cos (π / k) := by
-  have hk' : (0 : ℝ) < k := by exact_mod_cast (by omega : 0 < k)
-  have hlt : π / k < π / 3 := by
-    apply div_lt_div_of_pos_left Real.pi_pos (by norm_num)
-    exact_mod_cast (by omega : 3 < k)
-  have := Real.cos_lt_cos_of_nonneg_of_le_pi (div_pos Real.pi_pos hk').le
-    (by linarith [Real.pi_pos]) hlt
-  rw [Real.cos_pi_div_three] at this
-  linarith
-
-open MeasureTheory in
-/-- **Jones positivity at `δ = 2cos(π/k)`, as a law.** For `k ≥ 3`, every Markov tower at
-`(δ, δ⁻¹)` and every `n`, there is a finitely supported probability law on `ℝ` whose moments
-are `τ_n(S_n^k)` (the spectral law of `S_n` in the `A_{k−1}` path representation). -/
-theorem exists_law_root {k : ℕ} (hk : 3 ≤ k) {δ : ℝ} (hδ : δ = 2 * Real.cos (π / k))
-    (T : MarkovTower δ δ⁻¹) (n : ℕ) :
-    ∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧ (∀ t : ℝ, Integrable (fun x => Real.exp (t * x)) μ)
-      ∧ (∀ j : ℕ, Integrable (fun x => x ^ j) μ) ∧ ∀ j : ℕ, ∫ x, x ^ j ∂μ = mom T n j := by
-  subst hδ
-  exact exists_law_graph (A := adjFin (n := k - 1)) adjFin_symm' nuA_pos
-    (nuA_eig (by omega)) ⟨0, by omega⟩ (two_cos_pos hk) T n
-
-open MeasureTheory ProbabilityTheory QOU.Observations.QCltBerryEsseenCited
-  QOU.Observations.QCltMarkovCumulantBound in
-/-- **Berry–Esseen at the discrete Jones values `δ = 2cos(π/k)`, `k ≥ 4`**, modulo the cited
-`FMNCorollary30`, with `ε = δ⁻¹`: for every Markov tower `T` and every `n ≥ 1` there is a
-probability law on `ℝ` with moments `τ_n(S_n^k)` whose distribution function at scale
-`√(n v)`, `v = 1 − δ⁻² > 0`, is within `76.36·A³/(√(v/12))³·√(12/n)` of `Φ` — the right-hand
-side of `jones_kolmogorov`. -/
-theorem jones_kolmogorov_root (hFMN : FMNCorollary30) {k : ℕ} (hk : 4 ≤ k) {δ : ℝ}
-    (hδ : δ = 2 * Real.cos (π / k)) (T : MarkovTower δ δ⁻¹) {n : ℕ} (hn : 1 ≤ n) :
-    ∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧
-      (∀ t : ℝ, Integrable (fun x => Real.exp (t * x)) μ) ∧
-      (∀ j : ℕ, ∫ x, x ^ j ∂μ = mom T n j) ∧
-      ∀ a : ℝ, |μ.real (Set.Iic (a * √(n * (δ * δ⁻¹ - δ⁻¹ ^ 2))))
-          - (gaussianReal 0 1).real (Set.Iic a)|
-        ≤ (7636 / 100 : ℝ) * AB δ δ⁻¹ ^ 3 / (√((δ * δ⁻¹ - δ⁻¹ ^ 2) / 12)) ^ 3 * √(12 / n) := by
-  have h1 : 1 < δ := hδ ▸ one_lt_two_cos hk
-  subst hδ
-  exact kolmogorov_graph (A := adjFin (n := k - 1)) adjFin_symm' nuA_pos
-    (nuA_eig (by omega)) hFMN ⟨0, by omega⟩ h1 T hn
-
-/-- **`hpos` at `δ = 2cos(π/k)`**: whenever `S_n ∈ TL_{n+1}(δ)` is annihilated by
-`Π_{λ∈Λ}(X − λ)`, every spectral weight `τ_n(P_λ)` is `≥ 0`. -/
-theorem wS_nonneg_root {k : ℕ} (hk : 3 ≤ k) {δ : ℝ} (hδ : δ = 2 * Real.cos (π / k))
-    (T : MarkovTower δ δ⁻¹) {n : ℕ} {Λ : Finset ℝ}
-    (hann : aeval (S (δ := δ) δ⁻¹ n) (Lagrange.nodal Λ id) = 0) :
-    ∀ l ∈ Λ, 0 ≤ wS T n Λ l := by
-  obtain ⟨μ, -, -, hint, hmom⟩ := exists_law_root hk hδ T n
-  intro l hl
-  exact specWeight_nonneg_of_law (T.τ n) hann μ hint hmom hl
-
-end Root
-
+end Graph
 end QOU.Observations.QCltMarkovJonesRoot

@@ -200,8 +200,12 @@ def _alpha_em_inv_cs_seifert_at(q: mpf) -> mpf:
 def _n_v_ew_at(q: mpf) -> mpf:
     """Conditional Bring-Schwinger electroweak crossing fixed point N_v = v / m_p
     (QOU.StandardModel.ElectroweakBringSchwingerBridge):
-    1/alpha_v = T_EW(q) - alpha_v * H(q) * (1 - h^2 * alpha_v), h = q - 1/q, the corpus
-    skein contraction (owner ruling 2026-12-18; the former c = hbar_q^2 is excluded)."""
+    1/alpha_v = T_EW(q) + sigma * alpha_v * H(q) * (1 - h^2 * alpha_v), h = q - 1/q, the corpus
+    skein contraction (owner ruling 2026-12-18; the former c = hbar_q^2 is excluded).
+    Loop sign sigma = +1, the electromagnetic sign (owner ruling 2026-12-19; Lean `ewLoopSign`).
+    Newton from 1/T_EW converges to the root in the window (0, 2/T_EW), which is unique there;
+    with sigma = +1 the cubic has a second positive root far outside it."""
+    sigma: mpf = mpf(1)
     h_skein: mpf = q - mpf(1) / q
     q2: mpf = _q_int(2, q)
     t_ew: mpf = q * _q_int(4, q) * _q_int(6, q) * _q_int(8, q) * (q2 / mpf(2)) + mpf(1) / mp.pi
@@ -209,8 +213,8 @@ def _n_v_ew_at(q: mpf) -> mpf:
     c3: mpf = (h_skein ** 2) * h_hab
     a_val: mpf = mpf(1) / t_ew
     for _ in range(30):
-        f_val: mpf = c3 * (a_val ** 3) - h_hab * (a_val ** 2) + t_ew * a_val - mpf(1)
-        fp_val: mpf = mpf(3) * c3 * (a_val ** 2) - mpf(2) * h_hab * a_val + t_ew
+        f_val: mpf = -sigma * c3 * (a_val ** 3) + sigma * h_hab * (a_val ** 2) + t_ew * a_val - mpf(1)
+        fp_val: mpf = -mpf(3) * sigma * c3 * (a_val ** 2) + mpf(2) * sigma * h_hab * a_val + t_ew
         step: mpf = f_val / fp_val
         a_val -= step
         if abs(step) < mpf("1e-90"):
@@ -422,7 +426,8 @@ def compute_master_atlas() -> dict[str, Any]:
         alpha_inv_exp: mpf = mpf(alpha_entry.value_str)
         sigma_alpha_inv: mpf = mpf(alpha_entry.uncertainty_str)
 
-        m_e: mpf = mpf("0.51099895069")
+        from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+        m_e: mpf = +_CODATA_M_E
         sigma_me: mpf = mpf("0.00000000016")
         m_p_exp: mpf = mpf("938.27208943")
         sigma_mp_exp: mpf = mpf("0.00000029")
@@ -767,8 +772,8 @@ def compute_master_atlas() -> dict[str, Any]:
         )
         # CODATA 2022 moments in nuclear magnetons, as in
         # computations/probes/magnetic_moment_definition/magnetic_moment_definition_probe.py.
-        mu_p_nm: mpf = mpf("2.79284734463")
-        mu_n_nm: mpf = mpf("-1.91304276")
+        mu_p_nm: mpf = mpf(_codata.value_str("proton mag. mom. to nuclear magneton ratio"))
+        mu_n_nm: mpf = mpf(_codata.value_str("neutron mag. mom. to nuclear magneton ratio"))
         mu_ratio_exp: mpf = mu_p_nm / mu_n_nm
         sigma_mu_ratio: mpf = abs(mu_ratio_exp) * mp.sqrt(
             (mpf("0.00000000082") / mu_p_nm) ** 2 + (mpf("0.00000045") / mu_n_nm) ** 2
@@ -973,9 +978,10 @@ def save_witness(res: dict[str, Any]) -> Path:
         w.add_data("nuclide_summary", res["nuclide_summary"])
 
         # Falsifiable 80-dps precision and round-trip assertions
+        from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
         p_rt_resid = abs(
             mpf(res["observables"]["m_p_MeV"]["pred"])
-            - mpf("0.51099895069") * mpf("1836.152673426")
+            - +_CODATA_M_E * mpf("1836.152673426")
         )
         w.add_assertion(
             "proton_pin_roundtrip_80dps",

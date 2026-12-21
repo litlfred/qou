@@ -981,10 +981,12 @@ The diagonal entries are `q^{2·(+1)}` and `q^{2·(−1)}`: the two SYT of `(2,1
 entry `2` has content `+1` (row-sharing) resp. `−1` (column-sharing).  This is the first
 *genuinely 2-dimensional* witness of the `q^{2c}` convention.  Ref: [ram1997] Thm 4.1. -/
 theorem qJM_seminormalRep21_one (q : ℝ) (hq : q ≠ 0) :
-    seminormalRep21 q hq (qJM ℝ q q⁻¹ 2 1) = !![q ^ 2, 0; 0, (q⁻¹) ^ 2] := by
+    LinearMap.toMatrixAlgEquiv' (seminormalRep21 q hq (qJM ℝ q q⁻¹ 2 1))
+      = !![q ^ 2, 0; 0, (q⁻¹) ^ 2] := by
   have h1 : qJM ℝ q q⁻¹ 2 1 = σ ℝ q q⁻¹ 2 0 * σ ℝ q q⁻¹ 2 0 :=
     qJM_one ℝ q q⁻¹ 2 (by norm_num)
-  rw [h1, map_mul, seminormalRep21_σ0 q hq]
+  rw [h1, map_mul, seminormalRep21_σ0 q hq, T0, ← map_mul,
+    LinearMap.toMatrixAlgEquiv'_toLinAlgEquiv']
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [S0, Matrix.mul_apply, Fin.sum_univ_two] <;> ring

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T03:39:45.227069+00:00",
-  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "computedAt": "2026-12-20T16:19:19.274204+00:00",
+  "commitSha": "aa7ad268386443e1cb78664e034a98b10c8fa65d",
   "assertions": [
     {
       "name": "hypersensitivity_is_ladder_1_over_u3_amplification",
@@ -14,9 +14,9 @@
     },
     {
       "name": "anchors_reproduced_exactly",
-      "computed": "0",
+      "computed": "1",
       "expected": "1",
-      "passed": false,
+      "passed": true,
       "tolerance": "0.5",
       "source": "S(proton)/S(muon) from c3_target_at match the committed anchor-blind witness"
     },
@@ -26,15 +26,15 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0.5",
-      "source": "q* at 80% muon-ward != precision-weighted mass reconciliation ~0% (proton); q* is an independent decay-sector determination of q0"
+      "source": "q* at -544.49% muon-ward != precision-weighted mass reconciliation ~0% (proton); q* is an independent decay-sector determination of q0"
     }
   ],
-  "allPassed": false,
-  "durationMs": 4,
+  "allPassed": true,
+  "durationMs": 3,
   "computation": "qbeta-c3-imq-qstar-ladder-amplification",
   "scriptFile": "qbeta_c3_imq_qstar_ladder_amplification_probe.py",
-  "scriptHash": "5751661d0f40",
-  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "scriptHash": "d1626300d860",
+  "scriptCommitSha": "cee6cca9a98b0eeb9643d0d150c2bf8e2a914b5e",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -42,15 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -58,14 +58,14 @@
     ],
     "reproduce": "python3 -u computations/qbeta/qbeta_c3_imq_qstar_ladder_amplification_probe.py"
   },
-  "description": "ε(q₀) decay-projection: evaluate the c₃ extractor c3_target_at as a deterministic function of q₀ (dissolving the 2-anchor framing), root-find the S=0 point q*=1.10997859303152… (pure bar-even, ~80.3% muon-ward), and decompose the hypersensitivity. KEY: S'(q*)=3.84e6=2.37×(1/u³), u=b·ℏ_q²≈0.00852 — the dc₃/dq≈4.66e6 swing is the 1/u³ ladder-inversion amplification of a SMOOTH O(1) numerator zero, NOT a physical near-singularity (scope-(a) recalibration of prior 'near-singular map' framings; numbers stand). Precision limit is the experimental Q_β (dq*/dQ_β≈−0.54), not the anchor count — a better neutron Q_β sharpens q*. Refines the earlier ratio-entropy probe. The underlying decay projection is smooth; the physical model (Im 𝔙 / Φ_b, #3596) stays open. No c_k wired; no fit; C14.",
+  "description": "ε(q₀) decay-projection: evaluate the c₃ extractor c3_target_at as a deterministic function of q₀ (dissolving the 2-anchor framing), root-find the S=0 point q*=1.10997851255862… (pure bar-even, -544.49% muon-ward on the CODATA-2022 Q_β; it was ~80.3% on the AME-era Q_β), and decompose the hypersensitivity. KEY: S'(q*)=3.84e6=2.37×(1/u³), u=b·ℏ_q²≈0.00852 — the dc₃/dq≈4.66e6 swing is the 1/u³ ladder-inversion amplification of a SMOOTH O(1) numerator zero, NOT a physical near-singularity (scope-(a) recalibration of prior 'near-singular map' framings; numbers stand). Precision limit is the experimental Q_β (dq*/dQ_β≈−0.54), not the anchor count — a better neutron Q_β sharpens q*. Refines the earlier ratio-entropy probe. The underlying decay projection is smooth; the physical model (Im 𝔙 / Φ_b, #3596) stays open. No c_k wired; no fit; C14.",
   "contentBlock": "conj:im-q-physical-role",
   "data": {
     "q_star": {
       "value": "1.109978512558623839574375",
       "frac_muon_ward_pct": "-544.49466",
       "meaning": "S=0: c3 = -Vol(4_1) exactly (pure bar-even, eps=0)",
-      "anchors_reproduced": false
+      "anchors_reproduced": true
     },
     "hypersensitivity_decomp": {
       "S_prime_qstar": "3838419.78",
@@ -85,5 +85,11 @@
       "proton_over_muon_precision": "366.7",
       "verdict": "q* is an independent decay-sector (bar-odd Q_beta) determination of q0, NOT the mass-sector statistical mean (which sits ~0% muon-ward = proton); the mu-p tension becomes a mu-p-Q_beta three-way picture"
     }
-  }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "muon": "1.109978595642739046681795129380001752700065561029012",
+    "proton": "1.109978582751380807591669095610768879874499121873579"
+  },
+  "q0AnchorReason": "locates q* between the proton and muon pins; S is evaluated at both"
 }

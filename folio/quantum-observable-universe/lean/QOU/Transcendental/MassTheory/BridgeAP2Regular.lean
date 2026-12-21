@@ -141,7 +141,6 @@ theorem nbody_of_components [FiniteDimensional ℂ A]
     (Ω : (Fin n → ℂ) → (Fin n → ℂ) → A)
     (hΩ : ∀ φ : Module.Dual ℂ A, (fun z u => φ (Ω z u)) ∈ L) :
     ∃ M : Fin n → Fin n → A, ∀ z, Function.Injective z → ∀ u, Ω z u = nbodyForm M z u := by
-  classical
   let e := Module.finBasis ℂ A
   have hc : ∀ i, ∃ c : Fin n → Fin n → ℂ, ∀ z, Function.Injective z → ∀ u,
       e.coord i (Ω z u) = scalarArnold c z u := fun i => hL _ (hΩ (e.coord i))

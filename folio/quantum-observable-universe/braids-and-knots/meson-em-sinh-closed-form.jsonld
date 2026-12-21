@@ -12,7 +12,7 @@
   ],
   "label": "prop:meson-em-sinh-closed-form",
   "kind": "proposition",
-  "title": "Meson EM sinh-channel closed-form $1 + \\hbar_q - \\hbar_q^2/2 = (3q^2 - 1)/(2q^2)$",
+  "title": "Closed form of the sinh-channel factor $1 + \\hbar_q - \\hbar_q^2/2 = (3q^2 - 1)/(2q^2)$",
   "cites": [
     "references/kassel1995"
   ],

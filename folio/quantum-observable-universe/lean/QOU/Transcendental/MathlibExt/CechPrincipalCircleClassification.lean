@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import QOU.Transcendental.MathlibExt.CechChernRefinementIndep
+import QOU.Transcendental.MathlibExt.CechChernRefinementIndep.ExistsUniqueCechChern
 import QOU.Transcendental.MathlibExt.ContSheafTorsor
 import QOU.Core.Cech.ColimitH1
 import QOU.Core.Cech.OpenCocycleAlgebra

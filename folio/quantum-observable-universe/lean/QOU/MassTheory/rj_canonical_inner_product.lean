@@ -7,7 +7,7 @@ import Mathlib.RingTheory.Adjoin.Basic
 /-!
 # QOU.Archimedean.rj_canonical_inner_product — Rosso–Jones inner product, convention D
 
-**Proposition** ([`prop:rj-canonical-inner-product`](../../../predicted-spectra/rj-canonical-inner-product.md)).
+**Proposition** ([`prop:rj-canonical-inner-product`](../../../knots-particles-confinement/rj-canonical-inner-product.md)).
 
 Hecke relation `(σ − q)(σ + q⁻¹) = 0`, `[n] = (qⁿ − q⁻ⁿ)/(q − q⁻¹)` (`qIntBal`),
 Markov parameter `z = q³/(q² + 1) = q²/[2]` (convention D).

@@ -8,7 +8,7 @@ export default simulator({
   tags: ["braid-closure", "interactive", "permutation", "seifert-surface"],
   defaultView: {
     name: "default",
-    title: "Proton lift word (11 letters, B_3)",
+    title: "An 11-letter word in B_3",
     params: { word: "s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0 s1 s0 s0" },
   },
   authorNotes: [

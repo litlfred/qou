@@ -287,7 +287,7 @@ def run_atom(atom: str, Z: int, N: int, dps: int = 50, *,
         "Z": Z, "N": N,
         "n_partitions": len(by_partition),
         "n_partitions_total": len(by_partition),
-        "producer": Path(__file__).name,
+        "scriptFile": Path(__file__).name,
         # STRING, not a raw float: the raw-float64 ratchet flags this
         # field, and `compute_time_sec` matches neither "dur" nor
         # "elapsed", so the duration carve-out does not and must not

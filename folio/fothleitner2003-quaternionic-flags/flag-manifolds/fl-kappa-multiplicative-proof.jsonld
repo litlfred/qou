@@ -12,7 +12,7 @@
   ],
   "label": "prf:fl-kappa-multiplicative",
   "kind": "proof",
-  "title": "Proof of Lemma 5.3 (this edition)",
+  "title": "Proof of Lemma 5.3 (this edition, erratum E5.1)",
   "uses": [
     "papers/fothleitner2003-quaternionic-flags/blocks/lem-fl-kappa-multiplicative",
     "papers/fothleitner2003-quaternionic-flags/blocks/fl-flag-lambda"

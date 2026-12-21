@@ -52,6 +52,7 @@ export default chapter({
             "emergence-volume-rigidity-intro",
         "fibre-rank-naturality",
         "fibre-polynomial-growth",
+        "fibre-preserves-fpdim",
             "volume-from-rigidity",
             "volume-from-rigidity-proof",
             "su2-emergence",
@@ -104,9 +105,9 @@ export default chapter({
       ],
     }),
 
-    // ── Vectors, hadrons, PawLei basis ────────────────────────────────
+    // ── Vectors, Schur–Weyl duality, PawLei basis ────────────────────────────────
     section({
-      title: "Vectors, hadrons, and the PawLei basis",
+      title: "Vectors, Schur--Weyl duality, and the PawLei basis",
       label: "sec:vectors-hadrons",
       blocks: [
         "vectors-hadrons-intro",
@@ -479,7 +480,7 @@ export default chapter({
 
     // ── Non-vanishing of d_q^2 ────────────────────────────────────────
     section({
-      title: "Non-vanishing of $d_q^2$ and jet prolongation",
+      title: "Non-vanishing of $d_q^2$",
       label: "sec:dq-squared",
       blocks: [
         "dq-squared-intro",
@@ -552,7 +553,7 @@ export default chapter({
     // Detangler P2 split (2026-05-23): the 19-block
     // sec:q-special-functions was split into exp+log + dilog.
     section({
-      title: "$q$-Exponential and $q$-logarithm",
+      title: "Jackson $q$-Bessel contiguity",
       label: "sec:q-special-functions-exp-log",
       blocks: [
         "intro-q-special-functions",
@@ -718,6 +719,10 @@ export default chapter({
         "twist-casimir-origin-remark",
         "categorical-lagrangian-remark",
         "categorical-action-remark",
+        "degree-max-plus-homomorphism",
+        "degree-max-plus-homomorphism-proof",
+        "dequantised-action",
+        "least-action-principle",
         "dirac-power-expansion-action-terms",
         "canonical-action-obstruction",
         "wavefront-propagation",

@@ -37,6 +37,10 @@ export default chapter({
         "decay-energy-scale",
         "t1-interface-pairing",
         "tfcg-half-twist-k2-pion-sphere-unification",
+        "fold-level-ladder-scaling",
+        "fold-level-ladder-scaling-proof",
+        "brane-tower-q-laplacian-decay",
+        "brane-tower-q-laplacian-decay-proof",
       ],
     }),
 
@@ -59,6 +63,8 @@ export default chapter({
         "vortex-spectrum-intro",
         "vortex-intensity-modes",
         "vortex-intensity-modes-table-data",
+        "vortex-filament-q-laplacian",
+        "vortex-filament-q-laplacian-proof",
         "discrete-vortex-spectrum",
         "discrete-vortex-physical",
         "helicity-physical",
@@ -68,7 +74,7 @@ export default chapter({
     }),
 
     section({
-      title: "Turbulence and acoustics",
+      title: "Turbulence and the $q$-cascade",
       label: "sec:turbulence-acoustics",
       blocks: [
         "turbulence-acoustics-intro",
@@ -106,7 +112,7 @@ export default chapter({
     }),
 
     section({
-      title: "Unit layers, shell-tail collapse, Leray profiles, and critical-exponent universality",
+      title: "Regularity breakdown and critical-exponent universality",
       label: "sec:ns-approaches",
       blocks: [
         "ns-approaches-intro",

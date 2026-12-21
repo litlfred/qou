@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.BlochRigidity.Derivative
+import QOU.Transcendental.MassTheory.BlochRigidity.Derivative.GammaNormSqEqMulIm
 import QOU.Core.BlochRigidityAlgebra
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
@@ -6,6 +7,7 @@ import Mathlib.Analysis.NormedSpace.Connected
 import QOU.Transcendental.MassTheory.BlochRigidity.Growth
 import QOU.Transcendental.MassTheory.BlochRigidity.Vanishing
 import QOU.Transcendental.MassTheory.BlochSuslinComplex
+import QOU.Transcendental.MassTheory.BlochSuslinComplex.Figure8FromRigidity
 
 /-!
 # Bloch–Suslin rigidity against an abstract Dolbeault structure

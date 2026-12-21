@@ -6,7 +6,7 @@ import Mathlib.NumberTheory.GaussSum
 
 Compiled formalisation of
 `prop:cyclotomic-l-value-decomposition` from
-`folio/quantum-observable-universe/q-geometric-langlands/cyclotomic-l-value-decomposition.md`.
+`folio/speculative-open-problems/q-geometric-langlands/cyclotomic-l-value-decomposition.md`.
 
 Scope. The `lean.ref` URI
 `qou:QOU.BraidKnot.CyclotomicLValueDecomposition.twisted_char_sum_eq_inv_mul_gaussSum`
@@ -15,7 +15,10 @@ and an additive character `ψ` of a finite commutative ring, the twisted charact
 `∑ₐ χ(a) ψ(u a)` equals `χ⁻¹(u) · G(χ, ψ)` for every unit `u`, and vanishes at `u = 0` when
 `χ ≠ 1`. Summing this coefficient identity against `m⁻ⁿ` over `m ≥ 1` (the polylogarithm and
 Dirichlet series as absolutely convergent series, `n ≥ 2`) is the analytic step of the
-narrative proof; it is not formalised here (tracked by bean `qou-u7cl`).
+narrative proof. It is proved, with the inversion formula
+`charPolylog_eq_zeta_add_gauss` and its parity (Clausen) form, in
+`QOU.Transcendental.CyclotomicLValueAnalytic`, behind the transcendental boundary
+(bean `qou-u7cl`).
 `beta_3_from_jonquiere` is only the arithmetic step `(K - 1)(K - 2)/(3K³) = 1/32` at `K = 4`
 of the `β(3)` corollary, with period symbol `pi3 : K` (`0` `Real.pi`); the conditional class
 `LValueDecomposition` records the remaining chain and is not a proof of it.

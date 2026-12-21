@@ -66,7 +66,7 @@ from _precision import set_compute_dps  # noqa: E402
 dlad.ORD = ORD
 
 set_compute_dps()
-VOL41_OVER_PI = mp.mpf("0.6461320971509606")
+VOL41_OVER_PI = 2 * mp.clsin(2, mp.pi / 3) / mp.pi  # Vol(4_1)/pi, Vol(4_1) = 2 Cl_2(pi/3) exactly
 EVEN_A_3683 = mp.mpf("0.657")
 
 

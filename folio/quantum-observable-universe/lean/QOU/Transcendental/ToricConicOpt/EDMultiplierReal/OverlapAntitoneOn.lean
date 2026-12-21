@@ -12,7 +12,7 @@ Archimedean step: T1 overlap_antitoneOn
 set_option autoImplicit false
 set_option linter.dupNamespace false
 namespace QOU.Optimization.EDMultiplier
-open Real Filter Topology Matrix
+open Real Filter Topology
 open EDCoherentLocality QOU.Optimization.LagrangianCollisionFlow
 
 /-- **Monotone in the angle**: `p_n` decreases on `[0, π]`. -/

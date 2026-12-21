@@ -19,6 +19,7 @@
 -/
 import QOU.Transcendental.BraidKnotOctonion.ManifoldVolumeBridge
 import QOU.Transcendental.BraidKnotOctonion.FigureEightTriangulation
+import QOU.Transcendental.BraidKnotOctonion.FigureEightTriangulation.FigureEightTriangulationVolume
 
 set_option autoImplicit false
 

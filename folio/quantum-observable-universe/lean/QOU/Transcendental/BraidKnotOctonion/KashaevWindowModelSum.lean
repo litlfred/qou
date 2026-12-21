@@ -1,0 +1,71 @@
+/-
+Copyright (c) 2026 litlfred. All rights reserved.
+Released under Apache 2.0 license.
+-/
+import QOU.Transcendental.BraidKnotOctonion.FourOneModelWindow
+import QOU.Transcendental.MathlibExt.GaussPoly.AbsSumSubIntegralGaussPolyLe
+
+/-!
+# The model polynomial summed over the Kashaev window
+
+Stage 4 of the 4₁ `1/N` cut. For a window `k ∈ [k₀ − W, k₀ + W]` with `d = k − 5N/6`,
+`α = (k₀ − W) − 5N/6 < 0 < β = α + 2W`, `ε > 0`, `a = √3ε`:
+
+  `|∑_k p(d) e^{−a d²} − √(π/a)(1 + (11√3/108)ε)|
+     ≤ (window Euler–Maclaurin error) + ∑_{i<7} |p_i|·gaussMomentErr a α β i`.
+
+The first piece is `abs_sum_sub_integral_gaussPoly_le` (fourth derivative and decaying endpoint
+terms), the second `abs_window_fourOneModel_sub_le`. Nothing here depends on `N` except through
+`ε`, `α` and the window length.
+
+Archimedean step: T3 abs_window_model_sum_sub_le
+-/
+
+namespace QOU.Knot.FigureEightVolume
+
+open Real Polynomial MathlibExt
+
+theorem abs_window_model_sum_sub_le {ε c : ℝ} {k₀ W : ℕ} (hε : 0 < ε) (hW : W ≤ k₀)
+    (hα : ((k₀ - W : ℕ) : ℝ) - c < 0) (hβ : 0 < ((k₀ - W : ℕ) : ℝ) - c + (2 * W : ℕ)) :
+    |(∑ k ∈ Finset.Icc (k₀ - W) (k₀ + W),
+          gaussPoly (Real.sqrt 3 * ε) (fourOneModelPoly ε) ((k : ℝ) - c))
+        - Real.sqrt (π / (Real.sqrt 3 * ε)) * (1 + 11 * Real.sqrt 3 / 108 * ε)|
+      ≤ ((2 * W : ℕ) : ℝ)
+            * gaussUnifConst (Real.sqrt 3 * ε) (gaussDIter (Real.sqrt 3 * ε) (fourOneModelPoly ε) 4)
+            / 720
+        + (gaussHalfConst (Real.sqrt 3 * ε) (fourOneModelPoly ε) / 2
+            + gaussHalfConst (Real.sqrt 3 * ε)
+                (gaussDIter (Real.sqrt 3 * ε) (fourOneModelPoly ε) 1) / 12)
+          * (Real.exp (-(Real.sqrt 3 * ε) * (((k₀ - W : ℕ) : ℝ) - c) ^ 2 / 2)
+            + Real.exp (-(Real.sqrt 3 * ε)
+                * (((k₀ - W : ℕ) : ℝ) - c + (2 * W : ℕ)) ^ 2 / 2))
+        + ∑ i ∈ Finset.range 7, |fourOneModelCoeff ε i|
+            * gaussMomentErr (Real.sqrt 3 * ε) (((k₀ - W : ℕ) : ℝ) - c)
+                (((k₀ - W : ℕ) : ℝ) - c + (2 * W : ℕ)) i := by
+  have ha : 0 < Real.sqrt 3 * ε := mul_pos (Real.sqrt_pos.mpr (by norm_num)) hε
+  set α := ((k₀ - W : ℕ) : ℝ) - c with hαdef
+  have hreidx : (∑ k ∈ Finset.Icc (k₀ - W) (k₀ + W),
+        gaussPoly (Real.sqrt 3 * ε) (fourOneModelPoly ε) ((k : ℝ) - c))
+      = ∑ j ∈ Finset.range (2 * W + 1),
+          gaussPoly (Real.sqrt 3 * ε) (fourOneModelPoly ε) (α + (j : ℝ)) := by
+    have hIcc : Finset.Icc (k₀ - W) (k₀ + W) = Finset.Ico (k₀ - W) (k₀ - W + (2 * W + 1)) := by
+      ext j; simp only [Finset.mem_Icc, Finset.mem_Ico]; omega
+    rw [hIcc, Finset.sum_Ico_eq_sum_range]
+    simp only [show k₀ - W + (2 * W + 1) - (k₀ - W) = 2 * W + 1 by omega]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [hαdef]; push_cast; ring_nf
+  have hEM := abs_sum_sub_integral_gaussPoly_le ha (fourOneModelPoly ε) α (2 * W)
+  have hW' := abs_window_fourOneModel_sub_le hε hα hβ
+  rw [hreidx]
+  have hcast : ((2 * W : ℕ) : ℝ) = (2 * (W : ℝ)) := by push_cast; ring
+  calc _ = |((∑ j ∈ Finset.range (2 * W + 1),
+          gaussPoly (Real.sqrt 3 * ε) (fourOneModelPoly ε) (α + (j : ℝ)))
+          - ∫ x in α..(α + ((2 * W : ℕ) : ℝ)),
+              gaussPoly (Real.sqrt 3 * ε) (fourOneModelPoly ε) x)
+        + ((∫ x in α..(α + ((2 * W : ℕ) : ℝ)),
+              gaussPoly (Real.sqrt 3 * ε) (fourOneModelPoly ε) x)
+          - Real.sqrt (π / (Real.sqrt 3 * ε)) * (1 + 11 * Real.sqrt 3 / 108 * ε))| := by
+        ring_nf
+    _ ≤ _ := (abs_add_le _ _).trans (add_le_add hEM hW')
+
+end QOU.Knot.FigureEightVolume

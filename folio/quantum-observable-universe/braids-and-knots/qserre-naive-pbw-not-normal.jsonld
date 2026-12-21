@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-qserre-naive-pbw-not-normal",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:qserre-naive-pbw-not-normal",
+  "kind": "remark",
+  "title": "The order $E\\,K\\,F$ is not the normal-form order of the $q$-Serre system",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gs-normal-form-basis",
+    "papers/quantum-observable-universe/blocks/rem-enveloping-algebra"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-gs-normal-form-basis",
+  "tags": [
+    "groebner-shirshov",
+    "pbw",
+    "quantum-group",
+    "enveloping-algebra"
+  ],
+  "leanRef": "ugb:UGB.GrobnerShirshov.pbw_monomials_are_not_all_normal_forms",
+  "text": "qserre-naive-pbw-not-normal.md",
+  "provenance": "authored"
+}

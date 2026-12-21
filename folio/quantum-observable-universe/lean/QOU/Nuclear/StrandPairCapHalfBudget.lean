@@ -17,7 +17,7 @@ budget a bond draws on (that is open, bean `qou-brng`).
 
 namespace QOU.Nuclear.StrandPairCapHalfBudget
 
-open Finset Matrix QOU.Nuclear.CKMWebPortCapAndModeSum
+open Finset QOU.Nuclear.CKMWebPortCapAndModeSum
 
 /-- Under the 3-strand-pair rule (edge weight at most the arithmetic mean of the two vertex caps
 times the adjacency), the unordered bond sum is at most `3A/2`. Stated with the halves cleared,

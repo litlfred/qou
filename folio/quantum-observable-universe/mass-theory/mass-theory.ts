@@ -34,6 +34,8 @@ export default chapter({
         "nuclear-word-classification",
         "geom-yekutieli-alignment",
         "hoefsmit-scattering-pipeline",
+        "gauge-conformal-invariance",
+        "gauge-conformal-invariance-proof",
       ],
     }),
     section({
@@ -103,7 +105,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Chirality Vanishing, Hoefsmit Seminormal Form, and Light-Isotope Branching",
+      title: "Bar-involution tables for the $H_3(q)$ mass functionals",
       label: "sec:mass-formula-derivation-commutative-chirality-vanishes",
       blocks: [
         "mass-formula-derivation-commutative-chirality-vanishes-intro",
@@ -132,6 +134,10 @@ export default chapter({
         "kz-flat-every-n",
         "drinfeld-kohno-enveloping-algebra",
         "quantum-torus-q-difference-kernel",
+        "em-coupling-projection",
+        "em-coupling-projection-proof",
+        "alpha-em-specht-exclusion-and-two-loop-monotone",
+        "alpha-em-specht-exclusion-and-two-loop-monotone-proof",
       ],
     }),
     section({
@@ -170,6 +176,7 @@ export default chapter({
         "terminal-resolution",
         "terminal-resolution-proof",
         "terminal-resolution-scope",
+        "neutron-proton-mass-splitting",
       ],
     }),
     section({
@@ -183,19 +190,25 @@ export default chapter({
         "gauge-coupling-uniqueness",
         "gauge-coupling-uniqueness-proof",
         "trace-flavour-no-go",
+        "spectrahedral-phase-collapse",
+        "spectrahedral-phase-collapse-proof",
+        "algebraic-gns-embedding",
+        "algebraic-gns-embedding-proof",
       ],
     }),
     section({
-      title: "Closed-Form Wenzl Weights and the Temperley–Lieb Trace Radical",
+      title: "Even-braid eigenvalues on $V_{(2,1)}$",
       label: "sec:wenzl-weights-temperley-lieb-radical",
       blocks: [
         "wenzl-weights-temperley-lieb-radical-intro",
         "unit-modulus-eigenvalue",
         "unit-modulus-eigenvalue-proof",
+        "centered-hecke-variance-positive",
+        "centered-hecke-variance-positive-proof",
       ],
     }),
     section({
-      title: "Markov–Gram Star Positivity and the Connes Kernel Obstruction",
+      title: "Interface knots and block multiplicativity",
       label: "sec:markov-gram-positivity-connes-obstruction",
       blocks: [
         "markov-gram-positivity-connes-obstruction-intro",
@@ -228,6 +241,8 @@ export default chapter({
         "tmli-constituent-composite-agreement-proof",
         "hecke-markov-transition",
         "hecke-markov-transition-proof",
+        "trace-ratio-observable",
+        "trace-ratio-observable-proof",
       ],
     }),
     section({
@@ -255,6 +270,8 @@ export default chapter({
         "cellular-depth-filtration-proof",
         "curvature-rank-gb-stratification",
         "curvature-rank-gb-stratification-table-data",
+        "bar-apply-transfer",
+        "bar-apply-transfer-proof",
       ],
     }),
     section({
@@ -297,7 +314,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Per-Partition Brane-Tower Convergence",
+      title: "Brane-tower ideals and light-nuclide tables",
       label: "sec:hoefsmit-convergence-construction-per-partition-k",
       blocks: [
         "hoefsmit-convergence-construction-per-partition-k-intro",
@@ -317,6 +334,7 @@ export default chapter({
         "gs-spectral-sum-finite",
         "gs-archimedean-agreement-trace",
         "gs-archimedean-agreement-residue",
+        "gs-quotient-ideals-i8-i9",
       ],
     }),
     section({
@@ -342,7 +360,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Minimum-Frobenius-Norm Collapse and the Bring Resolvent",
+      title: "Interface averaging and the Bring resolvent",
       label: "sec:frobenius-norm-collapse-magic-shell-resolvent",
       blocks: [
         "frobenius-norm-collapse-magic-shell-resolvent-intro",
@@ -387,7 +405,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Linear-Chain Bond Multiplicity and Palindromic Content Closure",
+      title: "Linear-chain bond count and binding closure",
       label: "sec:linear-chain-bond-count-palindromic-closure",
       blocks: [
         "linear-chain-bond-count-palindromic-closure-intro",
@@ -436,6 +454,10 @@ export default chapter({
         "hoefsmit-V21-cos-symmetrization",
         "hoefsmit-V21-cos-symmetrization-proof",
         "hoefsmit-V21-cos-ansatz",
+        "moduli-symmetry-d4",
+        "moduli-symmetry-d4-proof",
+        "golden-quartet-galois",
+        "golden-quartet-galois-proof",
       ],
     }),
     section({
@@ -532,7 +554,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      title: "The $q$-dimension decoration of torus knots",
       label: "sec:spectral-sequence-chirality-confinement",
       blocks: [
         "intro-spectral-sequence-chirality-confinement",
@@ -694,6 +716,7 @@ export default chapter({
         "mtower-nucleon-colour-recurrence-and-jtp-proof",
         "rem-mtower-nucleon-colour-symbolic-data",
         "mass-tower-colour-fidelity",
+        "nucleon-colour-trace-habiro",
         "mtower-assumed-principles",
         "mass-tower-su-q2-valued",
         "mass-states-classification",
@@ -756,10 +779,12 @@ export default chapter({
         "categorical-polyjets-and-q-perturbations-proof",
         "birthday-axioms-underdetermine",
         "birthday-axioms-underdetermine-proof",
+        "cl2-pentagon-and-faddeev-partial",
+        "cl2-pentagon-and-faddeev-partial-proof",
       ],
     }),
     section({
-      title: "Reeb-Complement Volume, Crossing-Graded Expansion, and Cocentre Descent",
+      title: "Crossing-graded expansion and cocentre descent",
       label: "sec:reeb-complement-cocentre-descent",
       blocks: [
         "reeb-complement-cocentre-descent-intro",
@@ -1104,7 +1129,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Joint-Tower SDP and Closed-Form Wenzl Weights",
+      title: "Joint-tower confinement and nucleon addition",
       label: "sec:alpha-k-procedure-atom-word-mass",
       blocks: [
         "alpha-k-procedure-atom-word-mass-intro",
@@ -1141,6 +1166,8 @@ export default chapter({
         "demazure-fiber-markov-trace",
         "demazure-fiber-markov-trace-proof",
         "demazure-fiber-share",
+        "wenzl-bridge-jimbo-model",
+        "wenzl-bridge-jimbo-model-proof",
         "wenzl-bridge-applicability-qou",
         "operator-valued-magnitude-budget",
         "wenzl-bridge-applicability-qou-proof",
@@ -1250,6 +1277,11 @@ export default chapter({
         "lambda-scale-substrate-form-proof",
         "topological-mass-trefoil",
         "crossing-energy-trefoil",
+        "spectral-decomposition-qvalue",
+        "spectral-decomposition-qvalue-proof",
+        "proton-identity-second-mass-functional",
+        "proton-identity-second-mass-functional-proof",
+        "proton-twelve-weight-zero-search",
       ],
       subsections: [
         section({
@@ -1385,7 +1417,6 @@ export default chapter({
         "q-beta-c-k-recursion-from-habiro-q-difference-comparison",
         "q-beta-c-k-recursion-from-habiro-q-difference-interpretation",
         "hahn-exton-connection-prior-art",
-        "qbeta-odd-carrier-hopf-cubic",
         "q-beta-radius-of-convergence-gate-proof",
         "q-beta-direction-sanity-gate-proof",
         "q-beta-c-k-leading-bias-correction-identity-comparison",
@@ -1505,6 +1536,7 @@ export default chapter({
         "phi-q-categorical-truncation-proof",
         "plancherel-weight-boundedness-comparison",
         "plancherel-weight-boundedness-interpretation",
+        "spectral-sequence-collapse-centre-projection",
         "spectral-sequence-collapse-strata",
         "plancherel-term-7-formulation-comparison",
         "confinement-curvature-rank",

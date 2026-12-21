@@ -104,8 +104,9 @@ hard-coded substrate literal.  The old version pinned
 `1.109978595554181` — the CODATA-2018 muon derivation — into the statement,
 which per AGENTS.md §q₀-anchor is not the default pin and, more to the point,
 was never needed: the proof only ever used `q > 1.1`, so the conclusion is
-**pin-independent**.  `annihilation_ratios_distinct` instantiates it at the
-substrate value and the choice of anchor can no longer affect it.
+**pin-independent**.  `annihilation_ratios_distinct` restates it for the
+dressed ratio, still for every `q > 1.1`, so the choice of anchor cannot
+affect it.
 
 Bean `qou-z9ws`.
 -/

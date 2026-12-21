@@ -42,6 +42,7 @@ export default chapter({
         "tower-quantum-pressure-pointer",
         "reeb-pressure-braided-monodromy",
         "fusion-graph-reeb-laplacian",
+        "kesten-fusion-gap",
       ],
     }),
     section({
@@ -171,7 +172,6 @@ export default chapter({
         "boltzmann-constant-motivation",
         "q-gaussian-solves-q-heat-interpretation",
         "q-heat-kernel-peter-weyl-interpretation",
-        "q-heat-kernel-computational-fallback",
       ],
     }),
     section({

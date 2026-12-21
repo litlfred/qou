@@ -1,6 +1,8 @@
 import QOU.Transcendental.BraidsAndKnots.KZShiftPhi
 import QOU.Transcendental.BraidsAndKnots.KZFunctorial
+import QOU.Transcendental.BraidsAndKnots.KZFunctorial.MapΦ
 import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral
+import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral.HexagonRearranged
 import QOU.Transcendental.BraidsAndKnots.KZIntertwine
 import QOU.Transcendental.BraidsAndKnots.BlockResidues
 
@@ -32,7 +34,11 @@ lemmas, so that `QOU/KZ/Drinfeld/*` is built over any `Ψ : Associator`.
 
 Archimedean step: T2 kz (the KZ instance of the associator laws, from KZ holonomy
 `AssociatorKZ.kz_associator`). Every other declaration here is a consequence of the laws.
+
+The file is one link of a chain of 3 modules under `DrinfeldAssociator/` (one archimedean step per module, per the precedent of #15725); this one is step 1. Import `QOU.Transcendental.BraidsAndKnots.DrinfeldAssociator.KzPhiN` for all of them.
 -/
+
+
 
 universe u
 
@@ -148,9 +154,6 @@ noncomputable def kz : Associator.{u} where
   hexagon := fun A B C' hA hB hC' hC hTA hTB hTC =>
     KZHexagonCentral.hexagon_central A B C' hA hB hC' hC hTA hTB hTC
 
-/-- The KZ instance evaluates to `Φ_KZ`. -/
-theorem kz_Φ {R : Type u} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R] (A B : R)
-    (hA : NonResonant A) (hB : NonResonant B) : kz.Φ A B hA hB = KZPentagon.Φ A B hA hB := rfl
 
 end KZ
 
@@ -382,9 +385,5 @@ theorem hexagon_blocksN (hc : Transcendental ℚ c) {X1 X2 X3 : Finset L}
 end BlockResidues
 
 end Associator
-
-/-- For the KZ associator, `ΦN` is `Φ_KZ`. -/
-theorem kz_ΦN {R : Type u} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R] (A B : R)
-    (hA : NonResonant A) (hB : NonResonant B) : kz.ΦN A B hA hB = KZPentagon.Φ A B hA hB := rfl
 
 end QOU.KZ.DrinfeldAssociator
