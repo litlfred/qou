@@ -15,6 +15,7 @@ export default corollary({
     "prop:dirac-coulomb-large-component",
     "cor:bohr-model-physical-scale",
     "conj:bohr-model-closure",
+    "def:three-calibration-discipline",
   ],
   tags: ["hydrogen", "bohr-model", "bohr-radius", "dirac", "kinetic-scale", "classical-recovery"],
   authorNotes: [

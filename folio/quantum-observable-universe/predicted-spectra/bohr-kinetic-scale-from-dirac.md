@@ -12,7 +12,7 @@ $$
 
 In [the large-component equation](#prop:dirac-coulomb-large-component) the leading term of $TK'T$ is $u\,T^2$, where $u$ inverts twice the rest energy $M$. Item 1 is that term with $M = mc^2$ and $T = (c\hbar)X$. Here $X$ is the Clifford operator $\boldsymbol{\sigma}\cdot\mathbf{k}$ in wavenumbers, with momentum $\mathbf{p} = \hbar\mathbf{k}$. So $\tau$ is the coefficient of the kinetic term, and item 2 is the first scale hypothesis of [the physical reading of the Bohr model](#cor:bohr-model-physical-scale). It is no longer an input. The factor $\tfrac12$ in $\tau = \hbar^2/(2m)$ is the $2$ in $K = 2M + \varepsilon - V$. At leading order the small component sees the rest energy twice, once from $E = M + \varepsilon$ and once from the mass term $-M$ on the small component.
 
-Two inputs remain, both items of [the closure conjecture](#conj:bohr-model-closure). One is the Coulomb scale $\kappa = \alpha\hbar c$. The other is that the mass $m$ of the Dirac operator for the bound particle is the electron unit $m_e$. With $m = m_e$, item 3 is the Bohr radius $a_0 = \hbar/(m_e c\,\alpha)$ and the Hartree energy $\alpha^2 m_e c^2$.
+For the electron, the mass $m$ of the Dirac operator is the calibration unit $\mathrm{Cal}_e$ ([three calibration inputs](#def:three-calibration-discipline)), so $m = m_e$. The Coulomb scale $\kappa = \alpha\hbar c$ remains an item of [the closure conjecture](#conj:bohr-model-closure). With $m = m_e$, item 3 is the Bohr radius $a_0 = \hbar/(m_e c\,\alpha)$ and the Hartree energy $\alpha^2 m_e c^2$.
 
 **Proof.** *Item 1.* Scalars are central in $A$, so $\bigl((c\hbar)X\bigr)\bigl((c\hbar)X\bigr) = (c\hbar)^2 X^2$. Multiplying by $u$ gives $u\,c^2\hbar^2\,X^2 = \tau X^2$.
 
