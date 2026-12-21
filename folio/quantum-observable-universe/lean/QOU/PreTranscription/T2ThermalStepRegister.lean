@@ -1,4 +1,3 @@
-import QOU.Core.ReebStepReadings
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.RingTheory.Polynomial.Content
@@ -15,14 +14,15 @@ conjugation, which fixes a real `q`, or by the bar (Wick) map; the two differ by
 (`QOU.Observations.CoulombReebReturn`).  The same factor `q²`, or a power of it, separates the
 two readings left open in three rows of the register.  This file proves the algebra of each:
 
-1. `thermalStep_weight_neg`: on Reeb weight `−n` the thermal step multiplies by `q^{2n}`.  So a
+1. On Reeb weight `−n` the thermal step multiplies by `q^{2n}` (`QOU.Core.ReebStepReadings`,
+   #16848).  So a
    pair of readings that differ by `q^{2n}` is `n` thermal steps apart.
 2. **N43 clause (b).** The kinetic radial normalisation `q − 1` is `q²` times the raw one
    `q⁻²(q − 1)` (`n43_kinetic_eq_thermal_raw`), the raw one is the first step down the tower
    `q⁻¹ − q⁻²` (`n43_raw_eq_down_step`), and at `q > 1` the raw step is below the Planck step
    `ħ_q = 1 − q⁻¹` and the kinetic one above it (`n43_raw_lt_planck_lt_kinetic`).  With the
    radial coupling of Reeb weight `−1`, the kinetic reading is the thermal step of the raw one
-   (`n43_kinetic_is_thermal_step`): clause (b) is the Reeb-versus-Wick bit of the Coulomb
+   (`thermalStep_weight_neg_one` of #16848): clause (b) is the Reeb-versus-Wick bit of the Coulomb
    round trip, not a second bit.
 3. **N44 endpoints.** The open lone-edge share `z₂ = q³/(q² + 1)` is `q²` times the closed bulk
    share `τ(e) = 1/[2]_q` (`n44_open_eq_thermal_closed`): the crossover spans one thermal step.
@@ -43,42 +43,11 @@ set_option autoImplicit false
 
 namespace QOU.PreTranscription.T2ThermalStepRegister
 
-open QOU.Core.ReebWeightGrading QOU.Core.ReebStepReadings
+/-! ### 1. Thermal steps on negative Reeb weight
 
-/-! ### 1. Thermal steps on negative Reeb weight -/
-
-section Graded
-
-variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
-variable (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜]
-
-/-- On Reeb weight `−n` the thermal step `σ_q = φ_{q⁻²}` multiplies by `q^{2n}`. -/
-theorem thermalStep_weight_neg (qU : Rˣ) (n : ℕ) {a : A} (ha : a ∈ 𝒜 (-(n : ℤ))) :
-    thermalStep 𝒜 qU a = ((qU : R) ^ (2 * n)) • a := by
-  rw [thermalStep_of_mem 𝒜 qU ha]
-  congr 1
-  rw [zpow_neg, zpow_natCast, inv_pow, inv_inv, ← pow_mul, Units.val_pow_eq_pow_val]
-
-/-- `n` thermal steps on Reeb weight `−1` multiply by `q^{2n}`: the same as one thermal step on
-weight `−n`. -/
-theorem thermalStep_iterate_weight_neg_one (qU : Rˣ) (n : ℕ) {a : A} (ha : a ∈ 𝒜 (-1)) :
-    (⇑(thermalStep 𝒜 qU))^[n] a = ((qU : R) ^ (2 * n)) • a := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [Function.iterate_succ_apply', ih, map_smul,
-      thermalStep_weight_neg 𝒜 qU 1 (by simpa using ha), smul_smul]
-    congr 1
-    ring
-
-/-- **N43 (b) as a thermal step.** If the radial coupling `ρ` has Reeb weight `−1`, its thermal
-step is `q² ρ`; so whatever coefficient the raw reading gives `ρ`, the Wick-return reading gives
-`q²` times it, which is the kinetic normalisation (`n43_kinetic_eq_thermal_raw`). -/
-theorem n43_kinetic_is_thermal_step (qU : Rˣ) {ρ : A} (hρ : ρ ∈ 𝒜 (-1)) :
-    thermalStep 𝒜 qU ρ = ((qU : R) ^ 2) • ρ := by
-  simpa using thermalStep_weight_neg 𝒜 qU 1 (by simpa using hρ)
-
-end Graded
+The graded statements (`σ_q` multiplies Reeb weight `−1` by `q²`, and `n` steps by `q^{2n}`) are
+`QOU.Core.ReebStepReadings.thermalStep_weight_neg_one` and `thermalStep_iterate` (#16848).  This
+file keeps to the scalar identities, so it stays a `T2` module with no module-level token. -/
 
 /-! ### 2. N43 clause (b): raw and kinetic radial normalisations
 
@@ -228,9 +197,6 @@ theorem markov_deck_thermal {k : Type*} [CommRing k] (q qb qN z zb : k) (N : ℕ
 
 end QOU.PreTranscription.T2ThermalStepRegister
 
-#print axioms QOU.PreTranscription.T2ThermalStepRegister.thermalStep_weight_neg
-#print axioms QOU.PreTranscription.T2ThermalStepRegister.thermalStep_iterate_weight_neg_one
-#print axioms QOU.PreTranscription.T2ThermalStepRegister.n43_kinetic_is_thermal_step
 #print axioms QOU.PreTranscription.T2ThermalStepRegister.n43_kinetic_eq_thermal_raw
 #print axioms QOU.PreTranscription.T2ThermalStepRegister.n43_raw_eq_down_step
 #print axioms QOU.PreTranscription.T2ThermalStepRegister.n43_kinetic_eq_forward_step
