@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2081,
+      "count": 2077,
       "unit": "open beans"
     }
   },
@@ -15452,14 +15452,14 @@
     {
       "id": "qou-2whe",
       "title": "GAP: hardcoded-q0-literal audit is blind to bare floats and to the canonical pin itself",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-2002",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-30T11:24:04Z",
-      "updatedAt": "2026-11-29T10:25:47Z",
+      "updatedAt": "2026-12-21T11:35:00Z",
       "preview": "`computations/audits/hardcoded_q0_literal_families_audit.py` exists to find\nhardcoded transcriptions of the muon q0. Two spellings pass through it silently.\nBoth are in one line:\n\n    _LITERAL = re.compile(r'[\"\\'](1\\.10997859555[0-9]{1,})[\"\\']')\n                           ^^^^^^                    ^^^^^^^^^^^^^\n                           quotes REQUIRED           prefix PINNED to A/B\n\n**1. Bare fl",
       "file": "beans/defs/qou-2whe--gap-hardcoded-q0-literal-audit-is-blind-to-bare-fl.md",
       "page": "qou-2whe/"
@@ -20479,7 +20479,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T07:53:56Z",
-      "updatedAt": "2026-12-14T23:38:49Z",
+      "updatedAt": "2026-12-21T12:40:00Z",
       "preview": "Validator flags 6/32. Not re-routable: forms min t.x s.t. Gx>=Gv (4 probes), knapsack (benzene_assembly_spine), mixed bounds (collision_lagrangian_height_probe). Options: emit duals from existing solves (and mpmath), or extend lp_dual_solver. See .claude/agent-memory/compute-precision-auditor/lp-dual-validator-flags.md.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-",
       "file": "beans/defs/qou-4wlw--gap-6-lp-witnesses-lack-dual-fields-lp-dual-solver.md",
       "page": "qou-4wlw/"
@@ -21719,14 +21719,14 @@
     {
       "id": "qou-5cni",
       "title": "Bohr model: identify the kinetic coefficient τ with the quantum-pressure coefficient (2mτ = ħ²)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "",
       "parent": "qou-ktne",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-15T13:37:08Z",
-      "updatedAt": "2026-12-15T13:37:08Z",
+      "updatedAt": "2026-12-21T11:20:00Z",
       "preview": "Gap (ii) of conj:bohr-model-closure. Show that the degree −2 coefficient τ of the Bohr scale balance is ħ ν_q with ν_q = ħ/(2m) the quantum-pressure coefficient (qou-0nqs), i.e. 2mτ = ħ², the field kinetic of BohrScaleHypotheses (QOU.Observations.BohrModel). No fitting.\n\n## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)\nRe-measure",
       "file": "beans/defs/qou-5cni--bohr-model-identify-the-kinetic-coefficient-τ-wit.md",
       "page": "qou-5cni/"
@@ -42971,7 +42971,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T20:30:00Z",
-      "updatedAt": "2026-12-14T23:39:17Z",
+      "updatedAt": "2026-12-21T11:20:00Z",
       "preview": "The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): the Lean theorem `QOU.Archimedean.bohr_radius_categorical` returned a field of a context class with free functions Phi_kin, Phi_Coul; it is in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/`. The conjecture `conj:bohr-radius-categorical` stays (open-work work item qou-x0k9).\n\nMissing obje",
       "file": "beans/defs/qou-cis9--construct-the-kinetic-and-coulomb-markov-trace-com.md",
       "page": "qou-cis9/"
@@ -44091,14 +44091,14 @@
     {
       "id": "qou-cuur",
       "title": "Task-0 audit: no inverted-CODATA value is wired to production; 3 labelling defects + AGENTS.md lambda_A wording",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-2002",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-16T13:40:48Z",
-      "updatedAt": "2026-12-20T11:58:41Z",
+      "updatedAt": "2026-12-21T11:35:00Z",
       "preview": "Owner directive 2026-08-16: \"Delta_lambda from inverted CODATA = NOT ALLOWED\",\n\"it should be excise from production\". Audit run on PR #5241. Full writeup:\ndocs/audits/2026-08-16-colour-level-and-tln-compute.md (TASK 0).\n\nRESULT: **nothing to excise.** No experiment-inverted value is wired to\nproduction as canonical. Traced by CONSUMPTION from the production set (the\ndefinition in .claude/skills/lo",
       "file": "beans/defs/qou-cuur--task-0-audit-no-inverted-codata-value-is-wired-to.md",
       "page": "qou-cuur/"
@@ -79411,14 +79411,14 @@
     {
       "id": "qou-p6m1",
       "title": "The q-D-module symbol calculus is PRESENT, not absent — split the conflated wall claim at every site",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-n4nr",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-06T13:46:21Z",
-      "updatedAt": "2026-11-29T10:23:30Z",
+      "updatedAt": "2026-12-21T11:40:00Z",
       "preview": "## The claim, and why half of it is false\n\nEight sites in the corpus assert, in these words or close paraphrase:\n\n> the named multi-month research walls **W1-W3** (q-jet-bundle / q-D-module\n> symbol calculus, absent from Mathlib and the corpus)\n\nThe parenthetical bundles TWO objects and asserts absence of both. One of them\nis present, in two independent sorry-free builds.\n\n### PRESENT: the q-D-mod",
       "file": "beans/defs/qou-p6m1--the-q-d-module-symbol-calculus-is-present-not-abse.md",
       "page": "qou-p6m1/"
@@ -104636,8 +104636,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T23:46:36Z",
-      "updatedAt": "2026-12-07T23:46:36Z",
-      "preview": "Tracking bean for conj:bohr-radius-categorical (folio/quantum-observable-universe/predicted-spectra/bohr-radius-categorical.ts), added for result-completeness case (b). Done when the conjecture is proved here (narrative + Lean + agreement pass), cited as proved elsewhere (provedIn), refuted, or retired to fsh-guts with the owner's consent.",
+      "updatedAt": "2026-12-21T11:20:00Z",
+      "preview": "Tracking bean for conj:bohr-radius-categorical (folio/quantum-observable-universe/predicted-spectra/bohr-radius-categorical.ts), added for result-completeness case (b). Done when the conjecture is proved here (narrative + Lean + agreement pass), cited as proved elsewhere (provedIn), refuted, or retired to fsh-guts with the owner's consent.\n\n## 2026-12-21 — reduced (https://claude.ai/code/session_0",
       "file": "beans/defs/qou-x0k9--prove-or-refute-conjbohr-radius-categorical.md",
       "page": "qou-x0k9/"
     },
@@ -107133,15 +107133,15 @@
     {
       "id": "qou-xy5l",
       "title": "Result-completeness: narrative proofs for cor:spectral-half-line and prop:cyclotomic-l-value-decomposition (speculative-open-problems)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-uisz",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-12T12:13:38Z",
-      "updatedAt": "2026-12-14T23:39:30Z",
-      "preview": "Both blocks lack a narrative proof; the second also cites without provedIn.",
+      "updatedAt": "2026-12-21T11:40:00Z",
+      "preview": "Both blocks lack a narrative proof; the second also cites without provedIn.\n\n## 2026-12-21 — closed: the work landed (backlog lane 3, https://claude.ai/code/session_01Qmmkt4tZdcEsisxzAn9VKN)\nBoth narrative proofs exist on main 0017a91afe: `folio/speculative-open-problems/q-geometric-langlands/spectral-half-line-proof.md` (prf:spectral-half-line, added in the 2026-12-18 restale pass) and `cyclotomi",
       "file": "beans/defs/qou-xy5l--result-completeness-narrative-proofs-for-corspectr.md",
       "page": "qou-xy5l/"
     },
@@ -119433,13 +119433,13 @@
         "status": "in-progress",
         "epics": 27,
         "total": 996,
-        "closed": 489,
-        "open": 507,
+        "closed": 491,
+        "open": 505,
         "inProgress": 50,
-        "todo": 457,
+        "todo": 455,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.49096385542168675,
+        "share": 0.4929718875502008,
         "page": "qou-10v9/"
       },
       {
@@ -119465,13 +119465,13 @@
         "status": "todo",
         "epics": 20,
         "total": 959,
-        "closed": 575,
-        "open": 384,
+        "closed": 576,
+        "open": 383,
         "inProgress": 169,
-        "todo": 215,
+        "todo": 214,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.5995828988529719,
+        "share": 0.6006256517205423,
         "page": "qou-lpep/"
       },
       {
@@ -119657,13 +119657,13 @@
         "status": "in-progress",
         "epics": 29,
         "total": 616,
-        "closed": 216,
-        "open": 392,
+        "closed": 217,
+        "open": 391,
         "inProgress": 17,
-        "todo": 374,
+        "todo": 373,
         "draft": 1,
         "unclassified": 8,
-        "share": 0.35526315789473684,
+        "share": 0.3569078947368421,
         "page": "b9cj/"
       },
       {
@@ -119675,8 +119675,8 @@
         "total": 335,
         "closed": 231,
         "open": 104,
-        "inProgress": 18,
-        "todo": 86,
+        "inProgress": 19,
+        "todo": 85,
         "draft": 0,
         "unclassified": 0,
         "share": 0.6895522388059702,
@@ -119780,8 +119780,8 @@
       }
     ],
     "orphanOpen": 34,
-    "openTotal": 2081,
-    "coveredOpen": 2030,
+    "openTotal": 2077,
+    "coveredOpen": 2026,
     "duplicateIds": 0
   }
 }
