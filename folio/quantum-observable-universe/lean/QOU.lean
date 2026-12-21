@@ -5140,6 +5140,9 @@ import QOU.Transcendental.MathlibExt.GaussPoly.IntervalMomentRecursion
 import QOU.Transcendental.MathlibExt.GaussPoly.PowTwoMulMulExpLe
 import QOU.Transcendental.MathlibExt.GaussianShearIntegral
 import QOU.Transcendental.MathlibExt.GaussianSumBound
+import QOU.Transcendental.MathlibExt.GaussianSumBound.IntegralExpNegMulSqLe
+import QOU.Transcendental.MathlibExt.GaussianSumBound.SumExpNegMulSqLe
+import QOU.Transcendental.MathlibExt.GaussianSumBound.SumExpNegMulMulPredLe
 import QOU.Transcendental.MathlibExt.GaussianSumBounds
 import QOU.Transcendental.MathlibExt.GaussianSumBounds.HalfSqrtSubTailLeSumExpNegMulSq
 import QOU.Transcendental.MathlibExt.GaussianTailBound

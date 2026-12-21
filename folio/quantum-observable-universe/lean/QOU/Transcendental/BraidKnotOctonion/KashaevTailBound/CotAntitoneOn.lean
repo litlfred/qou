@@ -3,6 +3,7 @@ import QOU.Transcendental.BraidKnotOctonion.LobTaylorSaddle
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorSaddle.AbsLobTaylorSaddle
 import QOU.Transcendental.MathlibExt.TrapezoidRule
 import QOU.Transcendental.MathlibExt.GaussianSumBound
+import QOU.Transcendental.MathlibExt.GaussianSumBound.SumExpNegMulMulPredLe
 import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
