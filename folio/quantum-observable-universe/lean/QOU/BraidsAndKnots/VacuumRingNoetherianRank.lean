@@ -11,7 +11,8 @@ three steps:
 
 1. **Koszul Hilbert identity** (Zhang 1998, Thm 0.1; Dubois-Violette–Launer): for invertible `E`,
    `A_E` is Koszul, Artin–Schelter regular of global dimension two, and its Hilbert series is
-   `1/(1 − n t + t²)`. Here: the named hypothesis `CupHilbert` (no instance yet).
+   `1/(1 − n t + t²)`. Here: the named hypothesis `CupHilbert`, with an instance
+   `CupAlgebraHilbertInstance.cupHilbert` for an off-diagonal unit leading term.
 2. **Stephenson–Zhang** (Proc. AMS 125 (1997) 1593–1605, Thm 0.1): a connected graded Noetherian
    algebra, finitely generated in degree one, has subexponential growth. Here: the named hypothesis
    `NoetherianSubexp` (no instance yet).
