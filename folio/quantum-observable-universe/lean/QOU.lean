@@ -4575,6 +4575,9 @@ import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.UniformSectionsComp
 import QOU.Transcendental.MassTheory.IdealPoincarePolyhedron
 import QOU.Transcendental.MassTheory.IdealTetVolumeRigidity
 import QOU.Transcendental.MassTheory.IdealTetrahedronRegion
+import QOU.Transcendental.MassTheory.IdealTetrahedronRegion.ChimneySubsetUpperHalfSpace
+import QOU.Transcendental.MassTheory.IdealTetrahedronRegion.ChimneyFibre
+import QOU.Transcendental.MassTheory.IdealTetrahedronRegion.ChimneyNonempty
 import QOU.Transcendental.MassTheory.IdealTetrahedronShapeBridge
 import QOU.Transcendental.MassTheory.IntegerStability
 import QOU.Transcendental.MassTheory.IntraOrderingInvariance
