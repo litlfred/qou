@@ -5,8 +5,11 @@ title: 'Bohr model: derive the Coulomb coupling κ = α ħ c of the Green functi
 status: todo
 type: task
 created_at: 2026-12-15T13:37:08Z
-updated_at: 2026-12-15T13:37:08Z
+updated_at: 2026-12-21T12:45:00Z
 parent: qou-ktne
 ---
 
 Gap (iii) of conj:bohr-model-closure. Show that the degree −1 coefficient κ of the Bohr scale balance (the Green-function coupling of PressureGreenCoulomb) is α_EM ħ c with α_EM = 1/(q[9]_q[10]_q) (canonical form open, qou-aemx), the field coulomb of BohrScaleHypotheses. No fitting.
+
+## 2026-12-21 — two routes tested, both fail (https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z)
+Preregistered, exact in q; files in project folder bohr-kappa-2026-12-21/. (1) Abelian Chern–Simons (braiding phase and Gauss kernel share one coupling): α_EM(e^{iθ}) → 1/90, CS coupling → 0; needs |q| = 1. (2) Kron effective coupling on the d-weighted fusion graph: R(V₀,V_N) = [N]/[N+1], no N gives α_EM. Reading only: q·α_EM = R(V₈,V₉) = 1/([9][10]), the resistance between the vertices of dimension [9] and [10]; not a derivation (vertex choice comes from α_EM's own crossing numbers). Owner cards 2026-12-21 "Mass is Cal_e; research κ", "Kron effective-coupling probe".
