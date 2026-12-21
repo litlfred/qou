@@ -2,7 +2,7 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "676d706dab69cee75635e5d975d7cb7a3d44e77bb62a8bd8af0b12a8fe7579d8",
+    "sha256": "173d175d0e7d27cd7a8491515a9b6551ebaaf30985ce837bfdf23e8b84f064a5",
     "entries": 12785,
     "bytes": 53464361
   },
@@ -43,7 +43,7 @@
       "bytes": 12399577,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 35982750
+        "bytes": 35982751
       }
     },
     {
@@ -75,7 +75,7 @@
       "bytes": 3271312,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 9967324
+        "bytes": 9969853
       }
     },
     {
@@ -103,5 +103,5 @@
     "zh"
   ],
   "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/7fb8589645b60ff6c8de3c8800a7356a353d2787/search-index/"
+  "base": "https://raw.githubusercontent.com/litlfred/qou/d4475d0db60d8d5698793ce0456fbf3cc503b2b8/search-index/"
 }
