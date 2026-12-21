@@ -3,6 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.FormalGroups.GmPeriod
+import QOU.Transcendental.FormalGroups.GmPeriod.InvEightPiEq
 import QOU.Transcendental.StandardModel.ElectroweakConditionalDischargeReal
 
 /-!
