@@ -404,7 +404,7 @@
   "QOU/Transcendental/MathlibExt/HadamardZeroFree.lean": 4,
   "QOU/Transcendental/MathlibExt/HalfPlaneNonCancellation.lean": 1,
   "QOU/Transcendental/MathlibExt/ImplicitScalar.lean": 0,
-  "QOU/Transcendental/MathlibExt/JensenZeroCounting.lean": 4,
+  "QOU/Transcendental/MathlibExt/JensenZeroCounting.lean": 0,
   "QOU/Transcendental/MathlibExt/KZHolonomy/BraidGeometry.lean": 5,
   "QOU/Transcendental/MathlibExt/KZHolonomy/FlatTransport.lean": 5,
   "QOU/Transcendental/MathlibExt/KZHolonomy/KZForm.lean": 3,

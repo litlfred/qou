@@ -5138,6 +5138,10 @@ import QOU.Transcendental.MathlibExt.ImplicitScalar.StraightenEquivApply
 import QOU.Transcendental.MathlibExt.ImplicitScalar.StraightenEquivSymmApply
 import QOU.Transcendental.MathlibExt.ImplicitScalar.UnstraightenApply
 import QOU.Transcendental.MathlibExt.JensenZeroCounting
+import QOU.Transcendental.MathlibExt.JensenZeroCounting.JensenEntire
+import QOU.Transcendental.MathlibExt.JensenZeroCounting.LogCountingZeroEq
+import QOU.Transcendental.MathlibExt.JensenZeroCounting.JensenEntireLe
+import QOU.Transcendental.MathlibExt.JensenZeroCounting.ZeroCountLe
 import QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking
 import QOU.Transcendental.MathlibExt.LiouvilleThird
 import QOU.Transcendental.MathlibExt.LiouvilleThird.FiniteInterOfLocallyIsolated
