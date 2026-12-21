@@ -41,6 +41,7 @@ exactly the form the estimate consumes.  `log_condition_of_cost` then closes the
 inequality against `(1+θ)·m·L' < K(μ−ν)`.
 -/
 import QOU.Transcendental.MathlibExt.RothContradiction
+import QOU.Transcendental.MathlibExt.RothContradiction.RothContradictionAtWitness
 
 namespace MvPolynomial
 

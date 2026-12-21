@@ -23,9 +23,9 @@ chirality expectation `τ(J) = y₃ − y₁₁₁`.
 * `symmetric_tauJ_zero`: at the symmetric point `τ(J) = 0`, so `ε(Δ_S) = 0`.
 * `symmetric_weights` (generic commutative ring): at `2qz = q² − 1`,
   `4(q⁴+q²+1)·y₂₁ = (q²+1)²` and `4(q⁴+q²+1)·y₁₁₁ = q⁴ + 1`.
-* `symmetric_positive` (ordered field, `0 < q`): the symmetric trace is positive on all three
+* `symmetric_positive` (ordered commutative ring, `0 < q`): the symmetric trace is positive on all three
   blocks, so it is an admissible trace.
-* `symmetric_not_conventionD` (ordered field, `0 < q`): it is never the convention-D trace
+* `symmetric_not_conventionD` (ordered commutative ring, `0 < q`): it is never the convention-D trace
   (`y₁₁₁ ≠ 0`), and no Markov trace has `y₃ = y₁₁₁ = 0`.
 
 ## Scope
@@ -100,7 +100,7 @@ end Ring
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **The symmetric Markov trace is positive on every block** (`0 < q`), and its sign-block
 weight is `y₁₁₁ = (q⁴+1)/(4(q⁴+q²+1)) > 0`. -/
@@ -113,8 +113,10 @@ theorem symmetric_positive (q qi z y₃ y₂₁ y₁₁₁ : K)
     (hsym : y₃ = y₁₁₁) :
     0 < y₃ ∧ 0 < y₂₁ ∧ 0 < y₁₁₁ := by
   have hq2 : (0 : K) < q ^ 2 + 1 := by positivity
-  have hz := (markov_symmetric_iff q qi z y₃ y₂₁ y₁₁₁ hqi hnorm hsigma
-    (IsUnit.mk0 _ hq2.ne')).mp hsym
+  have hz : 2 * q * z = q ^ 2 - 1 := by
+    have hA := markov_tauJ_affine q qi z y₃ y₂₁ y₁₁₁ hqi hnorm hsigma
+    rw [hsym, sub_self, mul_zero] at hA
+    linear_combination -hA
   obtain ⟨h21, h111⟩ := symmetric_weights q qi z y₃ y₂₁ y₁₁₁ hqi hnorm hsigma hsigmasigma hz
   have h111' : 4 * (q ^ 4 + q ^ 2 + 1) * y₁₁₁ = q ^ 4 + 1 :=
     mul_left_cancel₀ hq2.ne' h111

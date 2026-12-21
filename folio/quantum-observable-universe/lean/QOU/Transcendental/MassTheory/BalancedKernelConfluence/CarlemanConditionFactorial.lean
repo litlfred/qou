@@ -1,5 +1,6 @@
 import QOU.Transcendental.FrechetShohat
 import QOU.Transcendental.MassTheory.BorelProperTimeMomentAnalytic
+import QOU.Transcendental.MassTheory.BorelProperTimeMomentAnalytic.KernelMomentsEqSchwinger
 
 /-!
 # `BalancedKernelConfluence`, step 1 of 5: `carlemanCondition_factorial`

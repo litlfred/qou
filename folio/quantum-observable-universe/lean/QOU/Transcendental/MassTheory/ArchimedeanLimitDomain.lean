@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.DilogPartARiemannSum
+import QOU.Transcendental.MathlibExt.DilogPartARiemannSum.TendstoPowMulNhdsZero
 
 /-!
 # Where `ArchimedeanLimit x` can hold (issue #7942)

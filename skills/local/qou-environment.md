@@ -524,10 +524,13 @@ To extract the deploy infrastructure for another repo, copy `deploy/`,
 ### Session-start hook
 
 `SessionStart` hooks in `.claude/settings.json` run, in order:
-`setup-elan-symlinks.sh` + `setup-lean-toolchain.sh` (Lean toolchain setup —
+`setup-lean-toolchain.sh` (Lean toolchain setup —
 output redirected to `${TMPDIR:-/tmp}/qou-setup-lean.log`), `lean-build-bg.sh`
 (background build; output to `${TMPDIR:-/tmp}/qou-lean-build-bg.log`, status to
-`/tmp/qou-lean-build-status.json`), and `session-start-coord-sweep.sh` (surfaces
+`/tmp/qou-lean-build-status.json`), `mount-fsh-guts.sh` (platform and beans
+mount), the platform's `cat-harness-tools/scripts/setup-elan-symlinks.sh` (puts
+elan/lake/lean on every shell's PATH; it runs after the mount because qou no
+longer keeps its own copy, T11 / bean qou-aq9i), and `session-start-coord-sweep.sh` (surfaces
 the active bean work-plan + sibling-PR coordination). The Lean scripts source
 `scripts/lib/lean-env.sh` for shared environment detection and exit quietly when
 `release.lean-lang.org` is firewalled, so a sandbox without Lean does not flood

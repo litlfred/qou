@@ -43,6 +43,9 @@ separation below. That one holds for the whole admissible range and is what make
 refutation independent of the value of `q₀`.
 
 Archimedean (ℝ).
+
+Archimedean step: T3 `cosh_div_cosh_lt_one`. The remaining 4 statement(s) of this file are one per module in the `CoshCosSeparation/` chain; import `QOU.Transcendental.MathlibExt.CoshCosSeparation.CosLeOneLeCosh` for all of them.
+
 -/
 
 namespace MathlibExt
@@ -58,43 +61,5 @@ theorem cosh_div_cosh_lt_one {a b : ℝ} (hab : |a| < |b|) :
   rw [div_lt_one (Real.cosh_pos b)]
   exact Real.cosh_lt_cosh.mpr hab
 
-/-- A ratio of `cos` at increasing arguments in `[0, π/2)` is above `1`.
-
-The hypothesis `b < π/2` is what keeps the denominator positive; past `π/2` the ratio
-changes sign and the statement is not the interesting one. -/
-theorem one_lt_cos_div_cos {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) (hb : b < π / 2) :
-    1 < Real.cos a / Real.cos b := by
-  have hpi : 0 < π := Real.pi_pos
-  have hcosb : 0 < Real.cos b :=
-    Real.cos_pos_of_mem_Ioo ⟨by linarith, hb⟩
-  rw [lt_div_iff₀ hcosb, one_mul]
-  exact Real.cos_lt_cos_of_nonneg_of_le_pi ha (by linarith) hab
-
-/-- **The separation.** For any two arguments strictly inside `(0, π/2)`, the
-hyperbolic ratio is below `1` and the trigonometric ratio is above it.
-
-This is the statement that refutes reading a sub-percent residual as "the cosh-vs-cos
-discrepancy": the two forms are not near each other, they are on opposite sides of
-`1`, uniformly in the parameter. -/
-theorem cosh_div_lt_one_lt_cos_div {a b : ℝ} (ha : 0 < a) (hab : a < b) (hb : b < π / 2) :
-    Real.cosh a / Real.cosh b < 1 ∧ 1 < Real.cos a / Real.cos b := by
-  refine ⟨cosh_div_cosh_lt_one ?_, one_lt_cos_div_cos ha.le hab hb⟩
-  rw [abs_of_pos ha, abs_of_pos (ha.trans hab)]
-  exact hab
-
-/-- The scaled form, as the cheat sheet uses it: with integer channel indices `p < r`
-and a positive substrate parameter `η` small enough that `r·η` stays inside `(0, π/2)`,
-the two candidate readings of the same ratio bracket `1`. -/
-theorem cosh_div_lt_one_lt_cos_div_scaled {p r η : ℝ}
-    (hη : 0 < η) (hp : 0 < p) (hpr : p < r) (hr : r * η < π / 2) :
-    Real.cosh (p * η) / Real.cosh (r * η) < 1
-      ∧ 1 < Real.cos (p * η) / Real.cos (r * η) :=
-  cosh_div_lt_one_lt_cos_div (mul_pos hp hη)
-    (by exact (mul_lt_mul_of_pos_right hpr hη)) hr
-
-/-- `cos x ≤ 1 ≤ cosh x`, the sign asymmetry the separation rests on: the quadratic
-term enters `cosh` with `+` and `cos` with `−`, so `1` always sits between them. -/
-theorem cos_le_one_le_cosh (x : ℝ) : Real.cos x ≤ 1 ∧ 1 ≤ Real.cosh x :=
-  ⟨Real.cos_le_one x, Real.one_le_cosh x⟩
 
 end MathlibExt

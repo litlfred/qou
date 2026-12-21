@@ -19,6 +19,7 @@ from flint import ctx
 from exact_print import ball, ball_lt, frac, nstr
 from q_parameter import q_at
 from qou_substrate.exact import to_fraction
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 
 qf = to_fraction(q_at(50))          # q0 as the exact rational it is
 WORKBITS = 400
@@ -71,4 +72,4 @@ with ctx.workprec(WORKBITS):
            "spread": nstr(spread, 6), "check_dirac": nstr(J(A[0], T[0], row1) - J(A[0], 0, row1) - T[0] * (T[0] + 1), 5),
            "P1_overshoot_f_A200_gt_100": bool(ball_lt(ball(100), f[-1])),
            "pass": not ball_lt(ball(frac("1.3")), spread)}
-(HERE / "result.json").write_text(json.dumps(res, indent=2) + "\n"); print(json.dumps(res, indent=2))
+(HERE / "result.json").write_text(json.dumps(res, indent=2, default=_mpf_strict_json_default) + "\n"); print(json.dumps(res, indent=2, default=_mpf_strict_json_default))

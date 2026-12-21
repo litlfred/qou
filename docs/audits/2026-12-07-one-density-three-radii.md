@@ -86,6 +86,6 @@ term scales exactly as 1/c and a_kin as 1/c² (to 3e-51).
 ## 7. Reproduce
 
     PYTHONPATH=computations:tools/qou-substrate/python OMP_NUM_THREADS=1 \
-      nice -n 15 python3 -u computations/probes/one_density_three_radii/one_density_probe.py V0_production   # one per variant, in parallel
+      nice -n 15 python3 -u computations/probes/one_density_three_radii/one_density_probe.py Vf_production   # one per variant, in parallel
     PYTHONPATH=computations:tools/qou-substrate/python \
       nice -n 15 python3 -u computations/probes/one_density_three_radii/one_density_probe.py                 # combine + diagnostic

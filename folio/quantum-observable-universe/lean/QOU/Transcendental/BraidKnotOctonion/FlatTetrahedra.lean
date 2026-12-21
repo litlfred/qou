@@ -47,75 +47,22 @@
   -- Ref: [thurston1978] Ch. 4
   -- Ref: [neumann-zagier1985]
 -/
+import QOU.Transcendental.BraidKnotOctonion.FlatTetrahedra.EdgeEquationsDoNotDetectHyperbolicity
 import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation
+import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation.VolumeConst
 import BraidKnotOctonion.ShapeParameter
 
+/-!
+
+This file is split into a chain under `FlatTetrahedra/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; it is the chain end.
+Names and namespaces are unchanged.
+
+-/
+
 namespace QOU.Knot.FlatTet
-
 open Real Complex QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.MathlibExt
-
-/-! ## §1 — a flat tetrahedron has zero volume, for **every** real shape
-
-`QOU/Archimedean/BlochWignerLobachevsky.lean` has `BlochWigner_lob_real_eq_zero`, but
-only for `0 < x < 1`.  The trefoil's shapes are `−1` and `2`, both outside that range, so
-the restricted form cannot see them.  The vanishing in fact needs no hypothesis at all. -/
-
-/-- The argument of a real number is `0` or `π` — never anything else.  This is the whole
-reason a flat tetrahedron has zero volume: `Λ` vanishes at both. -/
-theorem arg_ofReal_zero_or_pi (r : ℝ) :
-    ((r : ℂ)).arg = 0 ∨ ((r : ℂ)).arg = π := by
-  rcases lt_or_ge r 0 with h | h
-  · exact Or.inr (Complex.arg_ofReal_of_neg h)
-  · exact Or.inl (Complex.arg_ofReal_of_nonneg h)
-
-/-- **A real shape parameter gives zero volume — unconditionally.**
-
-Generalises `BlochWigner_lob_real_eq_zero`, which assumed `0 < x < 1`.  No hypothesis is
-needed, and that includes the two junk-value cases: at `x = 1` Lean's `1/0 = 0` makes
-`1/(1−x) = 0`, and at `x = 0` it makes `1 − 1/x = 1`; both give `arg = 0`, so the formula
-still returns `0`. -/
-theorem BlochWigner_lob_ofReal (x : ℝ) : BlochWigner_lob (x : ℂ) = 0 := by
-  have h2 : (1 : ℂ) / (1 - (x : ℂ)) = ((1 / (1 - x) : ℝ) : ℂ) := by push_cast; ring
-  have h3 : (1 : ℂ) - 1 / (x : ℂ) = ((1 - 1 / x : ℝ) : ℂ) := by push_cast; ring
-  refine BlochWigner_lob_eq_zero_of_angles _ (arg_ofReal_zero_or_pi x) ?_ ?_
-  · show tetAngle₂ (x : ℂ) = 0 ∨ tetAngle₂ (x : ℂ) = π
-    unfold tetAngle₂; rw [h2]; exact arg_ofReal_zero_or_pi _
-  · show tetAngle₃ (x : ℂ) = 0 ∨ tetAngle₃ (x : ℂ) = π
-    unfold tetAngle₃; rw [h3]; exact arg_ofReal_zero_or_pi _
-
-/-- **Flat ⇒ zero volume**, in the form the geometry layer wants: a shape with vanishing
-imaginary part contributes nothing. -/
-theorem BlochWigner_lob_eq_zero_of_im_eq_zero {z : ℂ} (hz : z.im = 0) :
-    BlochWigner_lob z = 0 := by
-  have : z = ((z.re : ℝ) : ℂ) := by
-    apply Complex.ext <;> simp [hz]
-  rw [this]
-  exact BlochWigner_lob_ofReal _
-
-/-! ## §2 — shapes without a positivity requirement
-
-`Shape` is `IdealTetrahedron` minus `im_pos`: any `z ∈ ℂ ∖ {0, 1}`.  Flat shapes are
-allowed, which is the entire point. -/
-
-namespace Shape
-
-variable (S : Shape)
-
-/-- The volume contributed by this shape.  Defined for flat shapes too, where it is `0`. -/
-noncomputable def volume : ℝ := BlochWigner_lob S.z
-
-/-- **A flat shape has zero volume.** -/
-theorem volume_eq_zero_of_flat (h : S.IsFlat) : S.volume = 0 :=
-  BlochWigner_lob_eq_zero_of_im_eq_zero h
-
-end Shape
-
-/-- Every `IdealTetrahedron` is a `Shape` — the positivity requirement is dropped, not
-contradicted, so all existing results remain available. -/
-noncomputable def _root_.QOU.MathlibExt.IdealTetrahedron.toShape
-    (T : IdealTetrahedron) : Shape :=
-  ⟨T.shape, T.shape_ne_zero, fun h => by
-    have := T.im_pos; rw [h] at this; simp at this⟩
 
 @[simp] theorem toShape_z (T : IdealTetrahedron) : T.toShape.z = T.shape := rfl
 
@@ -124,47 +71,4 @@ theorem toShape_param (T : IdealTetrahedron) : ∀ i, T.toShape.param i = T.para
   | 0 => rfl
   | 1 => rfl
   | 2 => rfl
-
-/-! ## §3 — volume of a shaped triangulation (gluing equations: `BraidKnotOctonion/ShapeParameter.lean`) -/
-
-variable {n : ℕ}
-
-/-- Total volume — well defined with flat shapes present, which contribute `0`. -/
-noncomputable def ShapedTriangulation.volume (T : ShapedTriangulation n) : ℝ :=
-  ∑ i, (T.tet i).volume
-
-/-- **If every shape is flat the total volume is zero.** -/
-theorem ShapedTriangulation.volume_eq_zero_of_flat (T : ShapedTriangulation n)
-    (h : ∀ i, (T.tet i).IsFlat) : T.volume = 0 := by
-  unfold ShapedTriangulation.volume
-  exact Finset.sum_eq_zero fun i _ => (T.tet i).volume_eq_zero_of_flat (h i)
-
-/-! ## §4 — the trefoil, worked
-
-SnapPy's `3₁` triangulation has two tetrahedra with shapes `−1` and `2`, and edge
-exponent rows `[1,2,2, 2,1,2]` and `[1,0,0, 0,1,0]`.  Both edge equations hold, both
-shapes are flat, and the volume is `0`. -/
-
--- `trefoilShape₀`, `trefoilShape₁`, `trefoilTriangulation`: `BraidKnotOctonion/ShapeParameter.lean`.
-
--- `trefoil_edge_zero`, `trefoil_edge_one`, `trefoil_flat` (the edge equations and flatness,
--- rational arithmetic): `BraidKnotOctonion/ShapeParameter.lean`, beside the shapes.
-
-/-- **The trefoil triangulation has volume zero** — every tetrahedron is flat. -/
-theorem trefoil_volume_zero : trefoilTriangulation.volume = 0 :=
-  trefoilTriangulation.volume_eq_zero_of_flat trefoil_flat
-
-/-- **The headline, stated as one theorem: the edge equations do not detect
-hyperbolicity.**
-
-The trefoil complement is Seifert fibred, not hyperbolic, yet its shapes satisfy the edge
-equations and have volume `0`.  So satisfying the gluing equations is *not* sufficient for
-a geometric solution — positivity of the imaginary parts is the missing condition, and it
-is exactly what `IdealTetrahedron.im_pos` supplies. -/
-theorem edge_equations_do_not_detect_hyperbolicity :
-    (trefoilShape₀.param 0 * trefoilShape₁.param 1 = 1)
-      ∧ (∀ i, (trefoilTriangulation.tet i).IsFlat)
-      ∧ trefoilTriangulation.volume = 0 :=
-  ⟨trefoil_edge_one, trefoil_flat, trefoil_volume_zero⟩
-
 end QOU.Knot.FlatTet

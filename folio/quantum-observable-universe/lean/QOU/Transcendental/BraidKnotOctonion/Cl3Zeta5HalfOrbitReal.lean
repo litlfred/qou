@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.CyclotomicCl3OrbitSumReal
+import QOU.Transcendental.BraidKnotOctonion.CyclotomicCl3OrbitSumReal.Cl3OrbitSumReal
 
 /-!
 # Cl₃(2π/5) + Cl₃(4π/5) = −(12/25)·ζ(3) for the real series

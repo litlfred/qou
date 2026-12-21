@@ -57,7 +57,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge as _pb  # noqa: E402, F401
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import json  # noqa: E402
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
@@ -84,7 +83,6 @@ def to_mpf(v) -> mp.mpf:
 
 def load_q_anchors() -> dict:
     """Load the proton and muon q₀ pinning values."""
-    q_pin = json.load(open(_pb.witness_path("q-pinning-50-digit.witness.json", HERE)))
     # derived_50_digit.q is the MUON pin (q_parameter's _MUON_Q_STR); the proton
     # value comes from the proton pin itself (qou-aj91).
     from qou_substrate.constants import Q_50_DIGIT_STR as _Q_PROTON_STR, q_at
@@ -93,11 +91,9 @@ def load_q_anchors() -> dict:
     except Exception:
         q_proton = mp.mpf(_Q_PROTON_STR)
     # muon pin
-    try:
-        from qou_substrate.constants import q_muon_at
-        q_muon = q_muon_at(85)
-    except Exception:
-        q_muon = mp.mpf(q_pin["derived_50_digit"]["q"])  # fallback (same, for safety)
+    # Muon pin only through the q_parameter API (qou-aj91); no witness fallback.
+    from qou_substrate.constants import q_muon_at
+    q_muon = q_muon_at(85)
     return {"proton": q_proton, "muon": q_muon}
 
 

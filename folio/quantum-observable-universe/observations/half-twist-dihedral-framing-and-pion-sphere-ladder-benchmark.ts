@@ -36,4 +36,10 @@ export default remark({
       body: "85-dps verified benchmark summary for `thm:half-twist-dihedral-framing-and-pion-sphere-ladder` and `conj:tfcg-half-twist-k2-pion-sphere-unification`, backed by `QOU/Transcendental/Nuclear/HalfTwistDihedralFramingReal.lean` (`debt: 0`) and `computations/probes/tf-cg-half-twist-k2-ladder-unification.witness.json` (bean `qou-ac2t`).",
     },
   ],
+  computation: {
+    engine: "mpmath",
+    script: "computations/probes/tf_cg_half_twist_k2_ladder_unification_probe.py",
+    witness: "computations/probes/tf-cg-half-twist-k2-ladder-unification.witness.json",
+    status: "experimental",
+  },
 });

@@ -20,6 +20,9 @@ makes zeros minus poles in a fundamental annulus vanish.
 * `logDeriv_dilation`, `circleIntegral_logDeriv_dilation`.
 
 Sorry-free.
+
+Archimedean step: T3 `circleIntegral_scale_complex`. The remaining 2 statement(s) of this file are one per module in the `EllipticAnnulusWinding/` chain; import `QOU.Transcendental.MathlibExt.EllipticAnnulusWinding.AnnulusDivisorSumEqZero` for all of them.
+
 -/
 
 open Complex Real
@@ -65,43 +68,5 @@ theorem logDeriv_dilation {g : ℂ → ℂ} {p : ℂ} (hinv : ∀ w, w ≠ 0 →
     rw [← heq.deriv_eq, deriv_comp_mul_left, smul_eq_mul]
   rw [logDeriv_apply, logDeriv_apply, hd, hinv z hz, mul_div_assoc]
 
-/-- **The winding identity.** For `g` invariant under `w ↦ p w` on `ℂ*`,
-`∮_{|z| = ‖p‖ ρ} g'/g = ∮_{|z| = ρ} g'/g` for `ρ > 0`. -/
-theorem circleIntegral_logDeriv_dilation {g : ℂ → ℂ} {p : ℂ} (hp : p ≠ 0)
-    (hinv : ∀ w, w ≠ 0 → g (p * w) = g w) {ρ : ℝ} (hρ : 0 < ρ) :
-    (∮ z in C(0, ‖p‖ * ρ), logDeriv g z) = ∮ z in C(0, ρ), logDeriv g z := by
-  rw [circleIntegral_scale_complex _ hp]
-  refine circleIntegral.integral_congr hρ.le fun z hz => ?_
-  have hz0 : z ≠ 0 := by
-    intro h; rw [h] at hz; simp at hz; linarith
-  exact logDeriv_dilation hinv hz0
-
-open ArgumentPrincipleAnnulus in
-/-- **Degree zero on a fundamental annulus.** If `g` is meromorphic on `ℂ*` and
-invariant under `w ↦ p w` with `‖p‖ > 1`, and the two circles `|w| = ρ`,
-`|w| = ‖p‖ρ` carry no zero, pole or removable irregularity of `g`, then the
-divisor of `g` sums to `0` over the open annulus `ρ < |w| < ‖p‖ρ`:
-the annulus argument principle turns the sum into the difference of the two
-circle integrals of `g'/g`, which `circleIntegral_logDeriv_dilation` makes `0`. -/
-theorem annulus_divisor_sum_eq_zero {g : ℂ → ℂ} {p : ℂ} (hp : 1 < ‖p‖) {ρ : ℝ} (hρ : 0 < ρ)
-    (hmero : ∀ w, w ≠ 0 → MeromorphicAt g w)
-    (hinv : ∀ w, w ≠ 0 → g (p * w) = g w)
-    (S : Finset ℂ)
-    (hbd : ∀ z, (‖z‖ = ρ ∨ ‖z‖ = ‖p‖ * ρ) → AnalyticAt ℂ g z ∧ g z ≠ 0)
-    (hS : (S : Set ℂ) = {z | (ρ < ‖z‖ ∧ ‖z‖ < ‖p‖ * ρ) ∧
-        (MeromorphicOn.divisor g (closedAnnulus ρ (‖p‖ * ρ))) z ≠ 0}) :
-    ∑ w ∈ S, (MeromorphicOn.divisor g (closedAnnulus ρ (‖p‖ * ρ))) w = 0 := by
-  have hp0 : p ≠ 0 := by
-    intro h; rw [h, norm_zero] at hp; linarith
-  have hlt : ρ < ‖p‖ * ρ := by nlinarith
-  have hK : MeromorphicOn g (closedAnnulus ρ (‖p‖ * ρ)) := by
-    intro z hz
-    apply hmero z
-    intro h0
-    have := (mem_closedAnnulus.mp hz).1
-    rw [h0, norm_zero] at this; linarith
-  have hAP := argument_principle_annulus hρ hlt hK S hbd hS
-  rw [circleIntegral_logDeriv_dilation hp0 hinv hρ, sub_self, mul_zero] at hAP
-  exact_mod_cast hAP.symm
 
 end EllipticAnnulusWinding

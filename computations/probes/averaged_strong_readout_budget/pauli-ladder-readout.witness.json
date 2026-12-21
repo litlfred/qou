@@ -326,5 +326,10 @@
    "B9_MeV": "1979.99264577",
    "B_AME_MeV": "2072.63000000"
   }
- ]
+ ],
+ "engine": "python",
+ "computedAt": "2026-12-19T18:29:22.818109+00:00",
+ "scriptFile": "pauli_ladder_readout_probe.py",
+ "scriptHash": "2a8f9a373abd",
+ "commitSha": "1f02f53e2095ac74fedc6cad8fdf4b2cd6642334"
 }

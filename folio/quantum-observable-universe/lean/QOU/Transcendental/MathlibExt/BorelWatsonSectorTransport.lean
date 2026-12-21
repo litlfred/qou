@@ -34,6 +34,7 @@ Archimedean step: T1 analyticAt_sectorTransport
 
 import MathlibExt.BorelWatsonTransport
 import QOU.Transcendental.MathlibExt.BorelWatsonSector
+import QOU.Transcendental.MathlibExt.BorelWatsonSector.AnalyticAtCpowConst
 
 namespace Borel
 

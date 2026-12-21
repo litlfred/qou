@@ -1,5 +1,7 @@
 import QOU.Transcendental.BraidKnotOctonion.CechSphereFine.BoxMono
 import QOU.Transcendental.BraidKnotOctonion.CechSphereBoxes
+import QOU.Transcendental.BraidKnotOctonion.CechSphereBoxes.HemiCoreBijective
+import QOU.Transcendental.BraidKnotOctonion.CechSphereBoxes.MemBox
 
 /-!
 # `CechSphereFine`, step 4 of 18: `box_cover0`
