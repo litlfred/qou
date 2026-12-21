@@ -500,7 +500,7 @@
   "QOU/Transcendental/Nuclear/IsospinCountLogShapeReal.lean": 2,
   "QOU/Transcendental/Nuclear/LadderCoeffNormalisation.lean": 0,
   "QOU/Transcendental/Nuclear/LadderCosClash.lean": 2,
-  "QOU/Transcendental/Nuclear/LadderFactorBound.lean": 4,
+  "QOU/Transcendental/Nuclear/LadderFactorBound.lean": 0,
   "QOU/Transcendental/Nuclear/LadderUniformBound.lean": 2,
   "QOU/Transcendental/Nuclear/LatticeOrbitalMoment.lean": 2,
   "QOU/Transcendental/Nuclear/LaurentBoundedness.lean": 2,
