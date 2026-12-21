@@ -2,14 +2,14 @@
 # qou-4jgs
 $schema: bean/1.0.0
 title: 'Vol I source slips that touch a core definition or q0 (owner tap needed)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - source-slip
     - owner-tap
 created_at: 2026-12-11T19:55:00Z
-updated_at: 2026-12-19T14:40:00Z
+updated_at: 2026-12-21T22:13:00Z
 related: [qou-h0v1]
 parent: qou-q4oa
 ---
@@ -28,3 +28,6 @@ Carl has tapped on each item, and the chosen fixes are merged with the catalogue
 ## 2026-12-19 — bean hygiene (qou-w3yy)
 
 Had no parent (orphan). Parent set to `qou-q4oa` by the owner-approved 2026-11-22 rule (orphans get a topical epic): owner-gated source slip. Old parent: none.
+
+## 2026-12-21T22:13Z (thread "Work the backlog, lane 1 of 3 (evening)")
+Re-checked on main a2f8728695: items 2, 3 and 4 no longer appear in the text. Item 1 (the word "involutive" in def:quantum-universe) remains; the owner dropped the axiom S∘S = id on 2026-12-05 and the Lean has no such field. Owner card posted (drop the word and state the condition in ex:involutive-structure-example).

@@ -2,13 +2,13 @@
 # qou-26f2
 $schema: bean/1.0.0
 title: 266 witness assertions compare an expression to itself and pass by construction
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T23:58:15Z
-updated_at: 2026-12-20T12:40:00Z
+updated_at: 2026-12-21T22:13:00Z
 parent: qou-5vkl
 ---
 
@@ -574,3 +574,6 @@ Held back: heavy_isotope_binding_error_anatomy. Its assertion fix is easy, but a
 
 ## 2026-12-20 PR #16112 merged; claim released (thread "Drain the stability backlog chores")
 Ratchet now 23. Remaining 23 sites listed by scripts/tautological-assertion-census.py --json.
+
+## 2026-12-21T22:13Z (thread "Work the backlog, lane 1 of 3 (evening)")
+PR #16971: census 21 -> 12, ratchet --max 23 -> 12. Left: heavy_isotope anatomy, tower_walk, deuteron_deficit_off_gate, phi_k_weight_family, symbolic_nf_q_degree, electrical_collision, hecke_core_symbolic_migration, h2_mirror_electron, rule3b_passing_sum, two gg_four_strand probes, and the reproducibility self-test (by design). On main deuteron_deficit, phi_k, tower_walk and hecke_core_symbolic_migration exit 1 before any edit.
