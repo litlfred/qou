@@ -3460,6 +3460,8 @@ import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy.AmbientIsotopicOfRe
 import QOU.Transcendental.BraidKnotOctonion.PLC1Bridge
 import QOU.Transcendental.BraidKnotOctonion.PLC1Uniform
 import QOU.Transcendental.BraidKnotOctonion.PLConical
+import QOU.Transcendental.BraidKnotOctonion.PLConical.IsPLExistsRayAffine
+import QOU.Transcendental.BraidKnotOctonion.PLConical.IsPLExistsConical
 import QOU.Transcendental.BraidKnotOctonion.PLDeltaEquiv
 import QOU.Transcendental.BraidKnotOctonion.PLDeltaEquiv.RightNotMemSegmentOfMemOpenSegment
 import QOU.Transcendental.BraidKnotOctonion.PLDeltaEquiv.EventuallyDeltaMoveCondsNhds
