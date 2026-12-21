@@ -24,7 +24,9 @@
   "kind": "proof",
   "title": "Proof of Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights"
+    "papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/rem-exclusion-forces-convention-d"
   ],
   "text": "h3-markov-wenzl-weights-proof.md",
   "provenance": "authored"
@@ -93,7 +95,7 @@ value is exactly the normalising <code class="language-math math-inline">[2]_q^2
 = 1 - (3h^4 + h^6)/(h^2 + 4)</code>, and noting <code class="language-math math-inline">3h^4 + h^6 \neq 0</code> for
 <code class="language-math math-inline">h \neq 0</code>:</p>
 <pre><code class="language-math math-display">  y_{(2,1)}(q) \;=\; \frac{1}{h^2 + 4} \;=\; \frac{1}{[2]_q^{2}}
-  \qquad\text{(uniquely, for all } q \neq 1\text{; at } q = 1 \text{ by continuity)}.</code></pre>
+  \qquad\text{(uniquely, for all } q \neq 1\text{; at } q = 1 \text{ take the specialisation } 1/4\text{)}.</code></pre>
 <p>Then Step 2 gives <code class="language-math math-inline">y_{(3)} = 1 - 2/[2]_q^2 = ([2]_q^2 - 2)/[2]_q^2
 = [4]_q / [2]_q^3</code> using Step 1's identity.</p>
 <p><strong>Direction of the argument.</strong> Step 3 determines <code class="language-math math-inline">y_{(2,1)}</code> <em>from</em> the
@@ -101,8 +103,19 @@ Borromean closed form, which already uses the Jones–Temperley–Lieb parameter
 therefore an internal consistency computation at <code class="language-math math-inline">z = q^3/(q^2+1)</code> rather than an independent selection of <code class="language-math math-inline">z</code> over other members of the Ocneanu trace family — reading it as a selection argument would be circular. The independent
 characterisation of <code class="language-math math-inline">z = q^3/(q^2+1)</code> is the Temperley–Lieb uniqueness argument
 (<code class="language-math math-inline">y_{(1^3)}(z) = 0</code> has the unique non-trivial root <code class="language-math math-inline">z = q^3/(q^2+1)</code>), whose premise — that the
-relevant fibre functor lands in <code class="language-math math-inline">\mathrm{Rep}(\mathrm{SU}_q(2)) \simeq
-\mathrm{TL}_3</code> — is a separate question. <code class="language-math math-inline">\square</code></p>
+relevant fibre functor lands in <code class="language-math math-inline">\mathrm{Rep}(\mathrm{SU}_q(2))</code>, so that the
+trace factors through <code class="language-math math-inline">\mathrm{TL}_3</code> — has two parts. The first is derived:
+the fibre has rank two, because the Noetherian vacuum algebra, condition 3(b)
+of the <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a>, bounds
+the rank by two, the volume form excludes rank zero, and two-strand chirality,
+condition 5, excludes rank one
+(<code>QOU.QuantumObservableUniverse.fibreRank_eq_two_of_chiral</code>). The second is
+not yet derived: the fibre braiding must be the standard one, on which the
+<code class="language-math math-inline">q</code>-antisymmetriser of <code class="language-math math-inline">\mathrm{H}_3(q)</code> acts as zero on <code class="language-math math-inline">V^{\otimes 3}</code>, as
+in <a href="../../../../../en/quantum-observable-universe/#rem:exclusion-forces-convention-d">the exclusion remark</a>. Rank two alone
+does not give this, since a <code class="language-math math-inline">\mathrm{GL}(1|1)</code>-type Hecke braiding on a
+rank-two fibre is also chiral and does not annihilate the
+<code class="language-math math-inline">q</code>-antisymmetriser. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -113,7 +126,7 @@ relevant fibre functor lands in <code class="language-math math-inline">\mathrm{
 <dt>label</dt><dd>prf:h3-markov-wenzl-weights</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial)</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/rem-exclusion-forces-convention-d</li></ul></dd>
 <dt>text</dt><dd>h3-markov-wenzl-weights-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
