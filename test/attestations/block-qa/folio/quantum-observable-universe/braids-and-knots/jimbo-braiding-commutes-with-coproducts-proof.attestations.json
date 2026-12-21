@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/jimbo-braiding-commutes-with-coproducts-proof",
+    "path": "folio/quantum-observable-universe/braids-and-knots/jimbo-braiding-commutes-with-coproducts-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b34f77797113",
+          "ts": "2c32bb3b5dbf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R9-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:46:22.251Z",
+        "reviewed_sha": "11d9a7dc1f237c722a71a02cdce51677c1e5544a",
+        "evidence": "Narrative matches the Lean structure: 'from one generator to the algebra' = jimboHeckeHom_mulVec_comm (:494, induction over FreeAlgebra through RingQuot.mkAlgHom); group-like diagonals = braidOp_diagOp (:462); strands away from k,k+1 and the two strands = braidOp_tailOp (:297) reducing to LocalComm, then localComm_E/localComm_F (:431,:437) by colour cases using q*qi=1; ring generality is the CommRing binder with hqi only. Spot-checked the x=y=a case by hand: q(q v(b,a)+v(a,b)) vs q((q-q^-1)v(b,a)+v(a,b))+v(b,a), equal since -q q^-1 + 1 = 0. Explanatory, not copied."
+      },
+      {
+        "field_hash": {
+          "md": "4baa60844c93",
+          "ts": "2c32bb3b5dbf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R11-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:45:39.585Z",
+        "reviewed_sha": "6af87541969d686fb8ace2c2076434b1a803def7",
+        "evidence": "R11 at 6af8754196. Narrative explains the Lean: centraliser-is-a-subalgebra induction from generators (jimboEnd_commute, :540, FreeAlgebra induction), group-like diagonals by invariance of the product under the swap (braidOp_diagOp), the terms with E away from k,k+1 by tail bookkeeping (pre_swapAt/post_swapAt), the two adjacent terms as Delta E on V(x)V with the colour case split and the two cases that use q q^-1 = 1 (localComm_E/F, linear_combination with hqi). Lean paragraph updated to the jimboEnd names; all names exist in the file."
+      }
+    ]
+  }
+}

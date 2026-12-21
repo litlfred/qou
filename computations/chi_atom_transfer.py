@@ -41,6 +41,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import mpmath as mp  # noqa: E402
+from _dps_floor import dps_floor
 
 from active_set_lr_profile import multi_lr  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
@@ -56,10 +57,9 @@ ATOM_WITNESS = {
 }
 
 
+@dps_floor
 def load_nucleon_chi(dps: int = 50) -> dict[str, dict[tuple, "mp.mpf"]]:
     """6 base nucleon characters χ^{μ⊢3}(β_{p,n}) at MPFR (cached once)."""
-    if mp.mp.dps < dps:
-        mp.mp.dps = dps
     files = {"p": "chi-proton-h3-at-q0-50dps.witness.json",
              "n": "chi-neutron-h3-at-q0-50dps.witness.json"}
     out: dict[str, dict[tuple, mp.mpf]] = {}
@@ -71,11 +71,10 @@ def load_nucleon_chi(dps: int = 50) -> dict[str, dict[tuple, "mp.mpf"]]:
     return out
 
 
+@dps_floor
 def load_atom_chi_oracle(atom: str, dps: int = 50) -> dict[tuple, "mp.mpf"]:
     """Ground-truth χ^λ(β_atom) from the existing cached witness (for
     validating the transfer-matrix output during build-up)."""
-    if mp.mp.dps < dps:
-        mp.mp.dps = dps
     f = ATOM_WITNESS.get(atom)
     if not f or not (HERE / f).exists():
         return {}

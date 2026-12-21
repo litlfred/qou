@@ -29,6 +29,7 @@
 import BraidKnotOctonion.KashaevWindowIndex
 import QOU.Transcendental.MathlibExt.GaussianWindowSumReal
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowSum
+import QOU.Transcendental.BraidKnotOctonion.KashaevWindowSum.SumKashaevProdWindowSandwich
 
 /-!
 # KashaevWindowAssembly

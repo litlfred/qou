@@ -28,4 +28,10 @@ export default remark({
       body: "85-dps proton-pinned Borromean pure-braid and nucleon orientation audit (`computations/standard_model/ntable-tier2-n26-borromean-orientation.witness.json`, `q0Anchor = 'proton'`, `0` float64, `0` fitted parameters, `selected = 'none'`).",
     },
   ],
+  computation: {
+    engine: "mpmath",
+    script: "computations/standard_model/ntable_tier2_n26_borromean_orientation_probe.py",
+    witness: "computations/standard_model/ntable-tier2-n26-borromean-orientation.witness.json",
+    status: "experimental",
+  },
 });

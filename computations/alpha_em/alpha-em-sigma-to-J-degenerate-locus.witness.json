@@ -3,12 +3,12 @@
   "description": "Constructs the sigma->J map at the degenerate locus: triple coincidence (democratic = transpose-fixed = [2]_q=0 locus = {\u00b1i}); semisimplified braiding sigma_ss=\u00b1i squares to -1 (type-correct with J); involution role-swap (transpose fixes the degenerate points, bar exchanges them = conjugation on that stratum); the map q=\u00b1i -> sigma_ss=\u00b1i ~ J|H^{1,0}/H^{0,1} is bar/conjugation-equivariant exactly. Remaining: promote to the tau functor (J = conformal structure => a0) \u2014 the Clause-A wall, maximally localized. Nothing wired.",
   "auditOnly": "docs/audits/2026-07-18-alpha-em-conjugation-doubling-dictionary.md",
   "tier": "symbolic-exact (sympy; locus solves, quotient-by-nilradical, involution equivariance)",
-  "computedAt": "2026-07-18T14:22:31.788911+00:00",
-  "commitSha": "b1360b82d9ade6c1181a9fc44b2f7c67c3b740ad",
+  "computedAt": "2026-12-20T21:33:34.144879+00:00",
+  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
   "engine": "sympy",
-  "engineVersion": "1.14.0",
+  "engineVersion": "sympy 1.14.0",
   "scriptFile": "alpha_em_sigma_to_J_degenerate_locus_probe.py",
-  "scriptHash": "6b2cd5102092",
+  "scriptHash": "9f897c4224f4",
   "assertions": [
     {
       "name": "triple_coincidence_dim0_transposefixed_equalweight",
@@ -44,5 +44,9 @@
     "builds_on": "bricks 1-2 (this PR): corrected dictionary + unique tau target + E4 spec(J) merge",
     "caveats": "[2]_q=0 at the democratic points (quantum dimension of A vanishes \u2014 outside the unitary regime; semisimplification = quotient by nilradical); type-correctness + equivariance, not the functorial derivation",
     "scope_guard": "derives NO clause; no fit; nothing wired; 1/(8pi) stays phase-4"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

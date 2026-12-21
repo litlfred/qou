@@ -83,6 +83,8 @@ import QOU.Core.BindingScaleCandidates
 
 namespace QOU.Hecke.BindingScaleCandidates
 
+/-! Archimedean step: T3 `E0full_eq_E0_mul_tsum`. The remaining 3 statement(s) of this file are one per module in the `BindingScaleCandidates/` chain; import `QOU.Transcendental.BraidsAndKnots.BindingScaleCandidates.BestLogScaleSingleton` for all of them. -/
+
 open Finset
 
 section Tower
@@ -108,70 +110,5 @@ theorem E0full_eq_E0_mul_tsum (m q : ℝ) (hq : 1 < q) :
 
 end Tower
 
-section BondLevelReal
-
-/-- Over `ℝ` with `0 < q`: the two pure-crossing bond energies sum to
-`2 ln [2]_q`, so `ln [2]_q` is the per-strand coefficient **inside** `S`.
-Multiplying the scale by `[2]_q` (or by `z_D`, or by `1/(q²+1)`) would count a
-factor the law already carries. -/
-theorem neg_log_fPP_add_neg_log_fNN (q : ℝ) (hq : 0 < q) :
-    -Real.log (fPP q) + -Real.log (fNN q) = 2 * Real.log (quantumTwo q) := by
-  have hq0 : IsUnit q := isUnit_iff_ne_zero.mpr hq.ne'
-  have h21 : IsUnit (q ^ 2 + 1) := isUnit_iff_ne_zero.mpr (by positivity)
-  have hpp : 0 < fPP q := by
-    unfold fPP markovZ; rw [Ring.inverse_eq_inv']; positivity
-  have hnn : 0 < fNN q := by unfold fNN; rw [Ring.inverse_eq_inv']; positivity
-  have h2 : 0 < quantumTwo q := by unfold quantumTwo; rw [Ring.inverse_eq_inv']; positivity
-  have key : Real.log (fPP q) + Real.log (fNN q) = -(2 * Real.log (quantumTwo q)) := by
-    rw [← Real.log_mul hpp.ne' hnn.ne', fPP_mul_fNN q hq0 h21, Ring.inverse_eq_inv',
-      Real.log_pow, Real.log_inv]
-    push_cast
-    ring
-  linarith [key]
-
-end BondLevelReal
-
-/-! ## §3. A fitted "best scale" is the geometric mean of the residuals -/
-
-section BestScale
-
-variable {ι : Type*}
-
-/-- The log-least-squares residual of the additive law `B = E·S` at scale
-`E > 0`, over a sample with `B_i, S_i > 0`. -/
-noncomputable def logResidual (s : Finset ι) (B S : ι → ℝ) (E : ℝ) : ℝ :=
-  ∑ i ∈ s, (Real.log (B i) - Real.log (E * S i)) ^ 2
-
-/-- The best log-scale is the sample geometric mean of `B_i/S_i`:
-`logResidual` at `E* = exp(mean ln(B_i/S_i))` is at most its value at any
-`E > 0`. This is exactly the `_geo` the probe uses, so `11.119 MeV` is
-`exp(mean ln(B_i/S_i))` over the 2548 measured nuclides and nothing else.
-The sum-of-squares algebra is `QOU.Core.BindingScaleCandidates.mean_minimises_of_card_mul`. -/
-theorem bestLogScale_eq_mean (s : Finset ι) (hs : s.Nonempty) (B S : ι → ℝ)
-    (hB : ∀ i ∈ s, 0 < B i) (hS : ∀ i ∈ s, 0 < S i) (E : ℝ) (hE : 0 < E) :
-    logResidual s B S (Real.exp (mean s (fun i => Real.log (B i / S i))))
-      ≤ logResidual s B S E := by
-  unfold logResidual
-  have rw1 : ∀ E' : ℝ, 0 < E' → ∀ i ∈ s,
-      (Real.log (B i) - Real.log (E' * S i)) ^ 2
-        = (Real.log (B i / S i) - Real.log E') ^ 2 := by
-    intro E' hE' i hi
-    rw [Real.log_mul hE'.ne' (hS i hi).ne', Real.log_div (hB i hi).ne' (hS i hi).ne']
-    ring
-  rw [Finset.sum_congr rfl (rw1 E hE),
-    Finset.sum_congr rfl (rw1 _ (Real.exp_pos _)), Real.log_exp]
-  have hn : IsUnit (s.card : ℝ) :=
-    isUnit_iff_ne_zero.mpr (by exact_mod_cast (Finset.card_pos.mpr hs).ne')
-  exact mean_minimises s hn _ _
-
-/-- On a one-nuclide sample the best scale is that nuclide's own residual
-`B_i / S_i`: the fitted target ranges over the residual, so it inherits the
-residual's shape. -/
-theorem bestLogScale_singleton (i : ι) (B S : ι → ℝ) (hB : 0 < B i) (hS : 0 < S i) :
-    Real.exp (mean {i} (fun j => Real.log (B j / S j))) = B i / S i := by
-  unfold mean
-  simp [Ring.inverse_eq_inv', Real.exp_log (div_pos hB hS)]
-
-end BestScale
 
 end QOU.Hecke.BindingScaleCandidates

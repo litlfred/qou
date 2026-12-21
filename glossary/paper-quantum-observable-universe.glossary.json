@@ -838,8 +838,8 @@
       "prefLabel": "crossing coefficients",
       "definition": "The torus knot $T_{2,n}$ is the closure of $\\sigma^n$ in $H_2(q)$. Its **crossing coefficients** $(c_n, d_n)$ in the $2 \\times 2$ transfer matrix of a crossing, $$ T(c, d) = \\begin{pmatrix} c(q - q^{-1}) + d & c \\\\ c & d \\end{pmatrix}, $$ satisfy the **Chebyshev recurrence**:",
       "notation": "chebyshev-torus-coefficients",
-      "scopeNote": "Defined at def:chebyshev-torus-coefficients (definition) in \"Predicted Particle Spectra\", section \"Chebyshev crossing coefficients and inter-shell torus operators\"; Lean: qou:QOU.Archimedean.chebyshevTorusCoefficients.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/chebyshev-torus-coefficients.md#def:chebyshev-torus-coefficients",
+      "scopeNote": "Defined at def:chebyshev-torus-coefficients (definition) in \"Knots, Particles, and Confinement\", section \"Torus Links, Crossing Coefficients, and Composite Stability\"; Lean: qou:QOU.Archimedean.chebyshevTorusCoefficients.",
+      "source": "folio/quantum-observable-universe/knots-particles-confinement/chebyshev-torus-coefficients.md#def:chebyshev-torus-coefficients",
       "status": "authored"
     },
     {
@@ -1068,15 +1068,6 @@
       "status": "authored"
     },
     {
-      "id": "common-frame",
-      "prefLabel": "common frame",
-      "definition": "A composite of particles $w_1, \\dots, w_k$ is taken up to common frame conjugation: the tuple $(w_1, \\dots, w_k)$ is identified with $(u w_1 u^{-1}, \\dots, u w_k u^{-1})$ for one $u \\in B_n$, not with tuples in which each factor is conjugated separately.",
-      "notation": "common-frame",
-      "scopeNote": "Defined at def:particle-conjugacy-class (definition) in \"Particles\", section \"The photon\"; Lean: qou:QOU.StandardModel.ParticleUpToConjugacy.conj.",
-      "source": "folio/quantum-observable-universe/particles-defined/particle-conjugacy-class.md#def:particle-conjugacy-class",
-      "status": "authored"
-    },
-    {
       "id": "commutative-qou",
       "prefLabel": "strictly commutative",
       "definition": "A quantum observable universe is **strictly commutative** if its multiplication and comultiplication are respectively commutative and cocommutative.",
@@ -1138,6 +1129,15 @@
       "scopeNote": "Defined at def:confinement-category (definition) in \"Knots, Particles, and Confinement\", section \"The Confinement Category, Shell-Dressed Atoms, and Photon-Pair $q$-Normals\"; Lean: qou:QOU.BraidsAndKnots.ConfinementCategory.",
       "source": "folio/quantum-observable-universe/knots-particles-confinement/confinement-category.md#def:confinement-category",
       "status": "authored"
+    },
+    {
+      "id": "confinement-ilp",
+      "prefLabel": "confinement ilp",
+      "notation": "confinement-ilp",
+      "scopeNote": "Defined at def:confinement-ilp (definition) in \"Quantum Networks and Entanglement\", section \"The confinement ILP\"; Lean: qou:QOU.PreTranscription.ConfinementConeILP.Feasible.",
+      "source": "folio/quantum-observable-universe/quantum-networks-and-entanglement/confinement-ilp.md#def:confinement-ilp",
+      "status": "could-not-extract",
+      "reason": "no :defterm for \"confinement-ilp\" in folio/quantum-observable-universe/quantum-networks-and-entanglement/confinement-ilp.md"
     },
     {
       "id": "confinement-level",
@@ -1306,8 +1306,8 @@
       "prefLabel": "β-decay functional",
       "definition": "The β-decay functional $\\varepsilon(M_p, M_n)$ of a proton element $M_p$ acting on the proton weight space and a neutron element $M_n$ acting on the neutron weight space is the difference of the two $T^3$ components of the $U_q(\\mathfrak{sl}_2)$ quantum trace normalised by $[2]^3$: $$\\varepsilon(M_p, M_n) = \\varepsilon_n(M_n) - \\varepsilon_p(M_p),\\qquad \\varepsilon_p(M) = \\frac{q\\,\\mathrm{tr}\\,M}{[2]^3},\\quad \\varepsilon_n(M) = \\frac{q^{-1}\\mathrm{tr}\\,M}{[2]^3}.$$",
       "notation": "decay-functional",
-      "scopeNote": "Defined at def:decay-functional-weight-trace (definition) in \"Physical Observations\", section \"Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations\"; Lean: qou:QOU.Nuclear.BetaDecayConjectureAudit.weightTraceFunctional.",
-      "source": "folio/quantum-observable-universe/observations/decay-functional-weight-trace.md#def:decay-functional-weight-trace",
+      "scopeNote": "Defined at def:decay-functional-weight-trace (definition) in \"Particles\", section \"The weak bosons and the Higgs\"; Lean: qou:QOU.Nuclear.BetaDecayConjectureAudit.weightTraceFunctional.",
+      "source": "folio/quantum-observable-universe/particles-defined/decay-functional-weight-trace.md#def:decay-functional-weight-trace",
       "status": "authored"
     },
     {
@@ -1335,15 +1335,6 @@
       "notation": "depth-one-transseries",
       "scopeNote": "Defined at def:depth-one-transseries (definition) in \"Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations\", section \"Archimedean specialisation: Écalle--Borel resummation and standard-part functor at $q_0$\"; Lean: qou:QOU.Observations.TransseriesDepthOne.Trans.",
       "source": "folio/quantum-observable-universe/appendix-surreals/depth-one-transseries.md#def:depth-one-transseries",
-      "status": "authored"
-    },
-    {
-      "id": "dequantised-action",
-      "prefLabel": "dequantised action",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with a finite basis $\\{b_i\\}$ of an algebra of endomorphisms of $A$ (for example the standard basis of a Hecke algebra $H_n(q)$) such that every structure constant $b_i b_j = \\sum_k c_{ij}^k b_k$ and every trace $\\mathrm{tr}(b_i)$ is a Laurent polynomial, or a quotient of Laurent polynomials, in $q$ with positive leading coefficient. For $\\Phi = \\sum_i x_i b_i$ with every nonzero $x_i$ of the same kind, the dequantised action of $\\Phi$ is",
-      "notation": "dequantised-action",
-      "scopeNote": "Defined at def:dequantised-action (definition) in \"Quantum Observable Universes\", section \"Compléments sur l'opérateur de Dirac: Complements on the Dirac Operator\"; Lean: qou:QOU.DequantisedAction.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/dequantised-action.md#def:dequantised-action",
       "status": "authored"
     },
     {
@@ -1441,8 +1432,8 @@
       "prefLabel": "$q$-deformed path phase",
       "definition": "Along each slit trajectory $\\gamma_i$, the [$q$-exterior derivative](#def:categorical-q-ext-deriv) $d_q = q^{-1}d + (1 - q^{-1})\\pi_V \\circ d$ splits the accumulated **$q$-deformed path phase** into horizontal and vertical parts:",
       "notation": "double-slit-q-phase",
-      "scopeNote": "Defined at def:double-slit-q-phase (definition) in \"Physical Observations\", section \"Double-slit experiment\"; Lean: qou:QOU.Experimental.double_slit_q_phase.",
-      "source": "folio/quantum-observable-universe/observations/double-slit-q-phase.md#def:double-slit-q-phase",
+      "scopeNote": "Defined at def:double-slit-q-phase (definition) in \"Measurement and Observation\", section \"State-bundle initial conditions and projective observation\"; Lean: qou:QOU.Experimental.double_slit_q_phase.",
+      "source": "folio/quantum-observable-universe/measurement-observation/double-slit-q-phase.md#def:double-slit-q-phase",
       "status": "authored"
     },
     {
@@ -1836,10 +1827,10 @@
       "id": "gibbs-weight",
       "prefLabel": "gibbs weight",
       "notation": "gibbs-weight",
-      "scopeNote": "Defined at def:gibbs-weight (definition) in \"Physical Observations\", section \"Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations\"; Lean: qou:QOU.Nuclear.GibbsVertexState.gibbsUp.",
-      "source": "folio/quantum-observable-universe/observations/gibbs-weight.md#def:gibbs-weight",
+      "scopeNote": "Defined at def:gibbs-weight (definition) in \"Stochastic Mechanics\", section \"The stochastic reading\"; Lean: qou:QOU.Nuclear.GibbsVertexState.gibbsUp.",
+      "source": "folio/quantum-observable-universe/stochastic-mechanics/gibbs-weight.md#def:gibbs-weight",
       "status": "could-not-extract",
-      "reason": "no :defterm for \"gibbs-weight\" in folio/quantum-observable-universe/observations/gibbs-weight.md"
+      "reason": "no :defterm for \"gibbs-weight\" in folio/quantum-observable-universe/stochastic-mechanics/gibbs-weight.md"
     },
     {
       "id": "gluon",
@@ -2017,8 +2008,8 @@
       "prefLabel": "I$_{9}$ (closed shell chain collapse):",
       "definition": "- **I$_{8}$ (adjacency correlation):** a reduced word $\\sigma_i \\sigma_{i+1}$ of length 2 is absorbed into $\\sigma_{i+1}$ when the latter is present in the normal form. - **I$_{9}$ (closed shell chain collapse):** a reduced word $w \\cdot \\sigma_j$ is absorbed when its prefix $w$ is present in the normal form.",
       "notation": "gs-quotient-ideals-i8-i9",
-      "scopeNote": "Defined at def:gs-quotient-ideals-I8-I9 (definition) in \"Predicted Particle Spectra\", section \"Quotient ideals $I_8, I_9$ and palindromic valley histograms\"; Lean: qou:QOU.OptimalNF.GSQuotientIdealsI8I9.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/gs-quotient-ideals-i8-i9.md#def:gs-quotient-ideals-I8-I9",
+      "scopeNote": "Defined at def:gs-quotient-ideals-I8-I9 (definition) in \"Mass Analysis\", section \"Gröbner–Shirshov Axiomatic Backing\"; Lean: qou:QOU.OptimalNF.GSQuotientIdealsI8I9.",
+      "source": "folio/quantum-observable-universe/mass-theory/gs-quotient-ideals-i8-i9.md#def:gs-quotient-ideals-I8-I9",
       "status": "authored"
     },
     {
@@ -2071,8 +2062,8 @@
       "prefLabel": "beta-decay half-life",
       "definition": "Let $(\\mathbf{C}, A, \\tau)$ be the Descartes universe with aether parameter $q$, and let $\\mathcal{N}(Z, N)$ ([stable nucleus](#def:stable-nucleus)) be a nucleus with proton displacement $\\delta p = p - p_{\\mathrm{stab}}(A)$ from the valley of stability. The **beta-decay half-life** is modelled by",
       "notation": "hadron-half-life",
-      "scopeNote": "Defined at def:hadron-half-life (definition) in \"Predicted Particle Spectra\", section \"Hadron half-life, KMS passivity, and linking-density self-deformation\"; Lean: qou:QOU.Archimedean.hadron_half_life.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/hadron-half-life.md#def:hadron-half-life",
+      "scopeNote": "Defined at def:hadron-half-life (definition) in \"Nuclear Interactions and Binding\", section \"Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction\"; Lean: qou:QOU.Archimedean.hadron_half_life.",
+      "source": "folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.md#def:hadron-half-life",
       "status": "authored"
     },
     {
@@ -2080,8 +2071,8 @@
       "prefLabel": "hadron self-deformation",
       "definition": "Let $\\mathcal{N}(Z, N) = Z\\mathfrak{p} \\oplus N\\mathfrak{n}$ be a nucleus ([stable nucleus](#def:stable-nucleus)). The signed crossing excess, the imbalance between positive ($\\mathfrak{p}$--$\\mathfrak{p}$) and negative ($\\mathfrak{n}$--$\\mathfrak{n}$) Hopf crossings, is taken as a modelling postulate to determine the **hadron self-deformation** of the aether parameter:",
       "notation": "hadron-q-self-correction",
-      "scopeNote": "Defined at def:hadron-q-self-correction (definition) in \"Predicted Particle Spectra\", section \"Hadron half-life, KMS passivity, and linking-density self-deformation\"; Lean: qou:QOU.Archimedean.hadron_q_self_correction.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/hadron-q-self-correction.md#def:hadron-q-self-correction",
+      "scopeNote": "Defined at def:hadron-q-self-correction (definition) in \"Nuclear Interactions and Binding\", section \"Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction\"; Lean: qou:QOU.Archimedean.hadron_q_self_correction.",
+      "source": "folio/quantum-observable-universe/nuclear-interactions/hadron-q-self-correction.md#def:hadron-q-self-correction",
       "status": "authored"
     },
     {
@@ -2256,6 +2247,24 @@
       "status": "candidate"
     },
     {
+      "id": "ilp-feasible-set",
+      "prefLabel": "ilp feasible set",
+      "notation": "ilp-feasible-set",
+      "scopeNote": "Defined at def:confinement-ilp (definition) in \"Quantum Networks and Entanglement\", section \"The confinement ILP\"; Lean: qou:QOU.PreTranscription.ConfinementConeILP.Feasible.",
+      "source": "folio/quantum-observable-universe/quantum-networks-and-entanglement/confinement-ilp.md#def:confinement-ilp",
+      "status": "could-not-extract",
+      "reason": "no :defterm for \"ilp-feasible-set\" in folio/quantum-observable-universe/quantum-networks-and-entanglement/confinement-ilp.md"
+    },
+    {
+      "id": "ilp-ground-state",
+      "prefLabel": "ilp ground state",
+      "notation": "ilp-ground-state",
+      "scopeNote": "Defined at def:confinement-ilp (definition) in \"Quantum Networks and Entanglement\", section \"The confinement ILP\"; Lean: qou:QOU.PreTranscription.ConfinementConeILP.Feasible.",
+      "source": "folio/quantum-observable-universe/quantum-networks-and-entanglement/confinement-ilp.md#def:confinement-ilp",
+      "status": "could-not-extract",
+      "reason": "no :defterm for \"ilp-ground-state\" in folio/quantum-observable-universe/quantum-networks-and-entanglement/confinement-ilp.md"
+    },
+    {
       "id": "information-bandwidth",
       "prefLabel": "information bandwidth",
       "definition": "The **information bandwidth** per Planck time is the product of the [speed of light](#def:information-speed-of-light) $c_q$ and the per-fibre operational entropy rate $\\eta_q = (2q - 1)/q^3$:",
@@ -2305,8 +2314,8 @@
       "prefLabel": "inter-shell operator",
       "definition": "Let shell $\\ell$ contain $n_s$ nucleons and be closed. The **inter-shell operator** of shell $\\ell$ is",
       "notation": "inter-shell-operator",
-      "scopeNote": "Defined at def:inter-shell-operator (definition) in \"Predicted Particle Spectra\", section \"Chebyshev crossing coefficients and inter-shell torus operators\"; Lean: qou:QOU.Archimedean.InterShellOperator.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/inter-shell-operator.md#def:inter-shell-operator",
+      "scopeNote": "Defined at def:inter-shell-operator (definition) in \"Nuclear Interactions and Binding\", section \"Nuclear Binding Regimes and Magic Numbers\"; Lean: qou:QOU.Archimedean.InterShellOperator.",
+      "source": "folio/quantum-observable-universe/nuclear-interactions/inter-shell-operator.md#def:inter-shell-operator",
       "status": "authored"
     },
     {
@@ -3041,7 +3050,7 @@
     {
       "id": "named-choice-n28",
       "prefLabel": "N28",
-      "definition": "| Gravity | N28 | Coframe soldering of the gravity summand $\\mathrm{tr}(q\\cdot R_{\\int})$ of the [categorical action](#prop:qou-canonical-action) onto the Palatini four-form $\\tfrac14\\varepsilon_{abcd}e^a\\wedge e^b\\wedge R^{cd}$ ([Einstein and Yang–Mills equations](#conj:variational-einstein-yang-mills)). Both the rank-four spinor-tensor frame dimension ($\\dim(V \\otimes V^*) = 4$ precisely at rank two from N46, decomposing into three unimodular tetrahedral horizontal directions with vanishing first-order anisotropy plus one vertical Reeb-fibre direction, the inner form $\\theta$ below) and the exclusion of the Holst contraction $\\delta_{ab}^{cd}$ in favour of $\\varepsilon_{abcd}$ are derived: for the $\\mathbb Z_2$-graded Quillen–Bismut superconnection $\\mathbb A_q = q^{-1}D + (\\hbar_q m)\\Gamma + F_{\\mathrm{curv}}$ with four-dimensional chiral volume element $\\Gamma = \\gamma_0\\gamma_1\\gamma_2\\gamma_3$, the cyclic supertrace $\\mathrm{str}_\\tau(\\Gamma, \\mathbb A_q^2)$ annihilates $\\{D, F_{\\mathrm{curv}}\\}$, produces both quadratic Yang–Mills curvature and linear scalar curvature $2(\\hbar_q m)\\tau(F_{\\mathrm{curv}})$, and evaluates $\\mathrm{str}_\\tau(\\Gamma, \\gamma_a\\gamma_b\\gamma_c\\gamma_d)$ identically to $\\varepsilon_{abcd}$ times the metric determinant (vanishing whenever two indices coincide, so the Holst channel drops out identically). The coframe itself is derived, not chosen: for transcendental $q$, every irreducible bicovariant first-order calculus on $\\mathcal O(SL_q(2))$ is $\\Gamma_\\zeta(v)$ for an irreducible corepresentation $v$ and $\\zeta^2 = 1$, of dimension $(\\dim v)^2$ (Heckenberger and Schmüdgen 1998, \\cite{heckenberger-schmudgen1998}). Requiring a classical limit forces $\\zeta = 1$, since the centre twist $\\varepsilon_{-1}(u) = -1$ leaves the quantum Lie algebra non-vanishing at $q = 1$, and rules out every dimension below four, since each summand has $\\dim v \\ge 2$. So the coframe is the unique minimal such calculus $\\Gamma_1(u)$ on the fundamental corepresentation, with $\\dim = 4 = \\dim(V \\otimes V^*)$. At first order its four directions are the three $\\mathfrak{sl}_2$ directions (the split Casimir $P - \\tfrac12$, whose trace vanishes), and the fourth, the inner form $\\theta = \\sum_i \\theta_{ii}$, enters only at second order (`QOU.PreTranscription.T2FundamentalCalculusClassicalLimit`). Woronowicz's three-dimensional calculus is left-covariant only. The metric and the Ricci lift on $\\Gamma_1(u)$ are then fixed up to an overall scale, which is a calibration. The metric: Heckenberger and Schmüdgen's invariant metrics form a two-parameter family, one scale on the $\\mathfrak{sl}_2$ block and one on $\\theta$ (Heckenberger and Schmüdgen 1997, \\cite{heckenberger-schmudgen1997}), and requiring the metric to be a bimodule map forces the ratio $\\beta = -q^4\\alpha$, which at $q = 1$ is $-2\\det$, Lorentzian with $\\theta$ timelike on the $\\mathfrak u(2)$ real form (`QOU.PreTranscription.T2BimoduleMetricRatio`). The Ricci lift: among bicovariant bimodule lifts with $\\wedge \\circ i = \\mathrm{id}$, the only one is the splitting on the $-q^{\\pm 2}$ eigenspaces of $\\sigma$. The connection: no bicovariant connection is torsion-free and satisfies the strict condition $\\nabla g = 0$ (`QOU.PreTranscription.T2NoBicovariantQLC`; the obstruction is of order $\\hbar^2$), while Heckenberger and Schmüdgen's Levi-Civita condition gives exactly one, and it is a bimodule connection. This compatibility condition is itself a choice: the condition of Bhowmick and Mukhopadhyay \\cite{bhowmick-mukhopadhyay2019} also gives exactly one torsion-free bicovariant connection, a different one, which agrees with Heckenberger and Schmüdgen's to order $(q-1)^2$ (`QOU.PreTranscription.T2HSvsBMLeviCivita`). That these polynomial conditions are the metric, torsion and compatibility conditions, and the lift's uniqueness, rest on an exact symbolic computation over $\\mathbb Q(q)$, recorded in the audit, not on Lean. What N28 chooses is Heckenberger and Schmüdgen's compatibility condition and the soldering, identifying the curvature in $R_{\\int}$ with the curvature of Heckenberger and Schmüdgen's Levi-Civita connection on $\\Gamma_1(u)$. The real form is not a further choice: for real $q$ the calculus is a $*$-calculus for the compact real form $\\mathcal O(SU_q(2))$, with $\\eta_{ij}^* = -\\eta_{ji}$ (Heckenberger and Schmüdgen 1997, \\cite{heckenberger-schmudgen1997}), and the Hermitian form of the central metric then has signature $(1,3)$ with $\\theta$ timelike for every $q > 0$ (`QOU.PreTranscription.T2CentralMetricRealForm`); on $SU_q(1,1)$ it is again Lorentzian but with $\\theta$ spacelike. The compact real form is the one the [SU(2) emergence theorem](#thm:su2-emergence) already assumes in its hypothesis (2). | condition 3(b) of the [quantum observable universe](#def:quantum-observable-universe) (former N46) |",
+      "definition": "| Gravity | N28 | Coframe soldering of the gravity summand $\\mathrm{tr}(q\\cdot R_{\\int})$ of the [categorical action](#prop:qou-canonical-action) onto the Palatini four-form $\\tfrac14\\varepsilon_{abcd}e^a\\wedge e^b\\wedge R^{cd}$ ([Einstein and Yang–Mills equations](#conj:variational-einstein-yang-mills)). Both the rank-four spinor-tensor frame dimension ($\\dim(V \\otimes V^*) = 4$ precisely at rank two from N46, decomposing into three unimodular tetrahedral horizontal directions with vanishing first-order anisotropy plus one vertical Reeb-fibre direction, the inner form $\\theta$ below) and the exclusion of the Holst contraction $\\delta_{ab}^{cd}$ in favour of $\\varepsilon_{abcd}$ are derived: for the $\\mathbb Z_2$-graded Quillen–Bismut superconnection $\\mathbb A_q = q^{-1}D + (\\hbar_q m)\\Gamma + F_{\\mathrm{curv}}$ with four-dimensional chiral volume element $\\Gamma = \\gamma_0\\gamma_1\\gamma_2\\gamma_3$, the cyclic supertrace $\\mathrm{str}_\\tau(\\Gamma, \\mathbb A_q^2)$ annihilates $\\{D, F_{\\mathrm{curv}}\\}$, produces both quadratic Yang–Mills curvature and linear scalar curvature $2(\\hbar_q m)\\tau(F_{\\mathrm{curv}})$, and evaluates $\\mathrm{str}_\\tau(\\Gamma, \\gamma_a\\gamma_b\\gamma_c\\gamma_d)$ identically to $\\varepsilon_{abcd}$ times the metric determinant (vanishing whenever two indices coincide, so the Holst channel drops out identically). The coframe itself is derived, not chosen: for transcendental $q$, every irreducible bicovariant first-order calculus on $\\mathcal O(SL_q(2))$ is $\\Gamma_\\zeta(v)$ for an irreducible corepresentation $v$ and $\\zeta^2 = 1$, of dimension $(\\dim v)^2$ (Heckenberger and Schmüdgen 1998, \\cite{heckenberger-schmudgen1998}). Requiring a classical limit forces $\\zeta = 1$, since the centre twist $\\varepsilon_{-1}(u) = -1$ leaves the quantum Lie algebra non-vanishing at $q = 1$, and rules out every dimension below four, since each summand has $\\dim v \\ge 2$. So the coframe is the unique minimal such calculus $\\Gamma_1(u)$ on the fundamental corepresentation, with $\\dim = 4 = \\dim(V \\otimes V^*)$. At first order its four directions are the three $\\mathfrak{sl}_2$ directions (the split Casimir $P - \\tfrac12$, whose trace vanishes), and the fourth, the inner form $\\theta = \\sum_i \\theta_{ii}$, enters only at second order (`QOU.PreTranscription.T2FundamentalCalculusClassicalLimit`). Woronowicz's three-dimensional calculus is left-covariant only. The geometry on $\\Gamma_1(u)$ is then fixed up to an overall scale, which is a calibration. The metric: Heckenberger and Schmüdgen's invariant metrics form a two-parameter family, one scale on the $\\mathfrak{sl}_2$ block and one on $\\theta$ (Heckenberger and Schmüdgen 1997, \\cite{heckenberger-schmudgen1997}), and requiring the metric to be a bimodule map forces the ratio $\\beta = -q^4\\alpha$, which at $q = 1$ is $-2\\det$, Lorentzian with $\\theta$ timelike on the $\\mathfrak u(2)$ real form (`QOU.PreTranscription.T2BimoduleMetricRatio`). The Ricci lift: among bicovariant bimodule lifts with $\\wedge \\circ i = \\mathrm{id}$, the only one is the splitting on the $-q^{\\pm 2}$ eigenspaces of $\\sigma$. The connection: no bicovariant connection is torsion-free and satisfies the strict condition $\\nabla g = 0$ (`QOU.PreTranscription.T2NoBicovariantQLC`; the obstruction is of order $\\hbar^2$), while Heckenberger and Schmüdgen's Levi-Civita condition gives exactly one, and it is a bimodule connection. That these polynomial conditions are the metric, torsion and compatibility conditions, and the lift's uniqueness, rest on an exact symbolic computation over $\\mathbb Q(q)$, recorded in the audit, not on Lean. What N28 chooses is the soldering itself, identifying the curvature in $R_{\\int}$ with the curvature of Heckenberger and Schmüdgen's Levi-Civita connection on $\\Gamma_1(u)$. The real form is not a further choice: for real $q$ the calculus is a $*$-calculus for the compact real form $\\mathcal O(SU_q(2))$, with $\\eta_{ij}^* = -\\eta_{ji}$ (Heckenberger and Schmüdgen 1997, \\cite{heckenberger-schmudgen1997}), and the Hermitian form of the central metric then has signature $(1,3)$ with $\\theta$ timelike for every $q > 0$ (`QOU.PreTranscription.T2CentralMetricRealForm`); on $SU_q(1,1)$ it is again Lorentzian but with $\\theta$ spacelike. The compact real form is the one the [SU(2) emergence theorem](#thm:su2-emergence) already assumes in its hypothesis (2). | condition 3(b) of the [quantum observable universe](#def:quantum-observable-universe) (former N46) |",
       "notation": "named-choice-n28",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -3372,15 +3381,6 @@
       "status": "candidate"
     },
     {
-      "id": "named-choice-n69",
-      "prefLabel": "N69",
-      "definition": "| | N69 | Electron-vertex tower-stability criterion C2: the charge part of a vertex is the centre projection, in the three-strand Hecke algebra $H_3$, of the Markov conditional expectation of the vertex. Under C2 the $(\\sigma_0, \\sigma_1)$ electron vertex has vanishing second form factor at every tower height $n$, so the tree-level value $g_0 = 2$ is tower-stable; a vertex touching a strand outside the electron does not have this property (second form factor $-q/(q^2+1)^3$). The projection is chosen, not derived: other projections of the conditional expectation are admissible, and an earlier reading using the centre of $H_4$ gave $\\pm 3/5$ at $n = 4$ ([vertex operator tower graph](#prop:vertex-operator-tower-graph); exact preregistered probe `computations/probes/lepton_charge_channel/lepton_charge_channel_tower_probe.py`, $n = 3, 4, 5$). No anomalous moment is derived from it. | — |",
-      "notation": "named-choice-n69",
-      "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
-      "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
-      "status": "candidate"
-    },
-    {
       "id": "named-choice-n7",
       "prefLabel": "N7",
       "definition": "| | N6, N7 | Merged into the lepton ladder N5. | N5 |",
@@ -3502,8 +3502,8 @@
       "prefLabel": "proton and neutron elements",
       "definition": "**Selection (formerly conjecture C2).** The proton and neutron elements on which the [β-decay functional](#def:decay-functional-weight-trace) is evaluated are chosen to be the two-photon base $V^3$ on their weight spaces.",
       "notation": "nucleon-decay-elements",
-      "scopeNote": "Defined at def:nucleon-elements-gamma-gamma-base (definition) in \"Physical Observations\", section \"Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations\"; Lean: qou:QOU.Nuclear.BetaDecayConjectureAudit.nucleonElementsAreGammaGammaBase_of_def.",
-      "source": "folio/quantum-observable-universe/observations/nucleon-elements-gamma-gamma-base.md#def:nucleon-elements-gamma-gamma-base",
+      "scopeNote": "Defined at def:nucleon-elements-gamma-gamma-base (definition) in \"Nuclear Interactions and Binding\", section \"Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction\"; Lean: qou:QOU.Nuclear.BetaDecayConjectureAudit.nucleonElementsAreGammaGammaBase_of_def.",
+      "source": "folio/quantum-observable-universe/nuclear-interactions/nucleon-elements-gamma-gamma-base.md#def:nucleon-elements-gamma-gamma-base",
       "status": "authored"
     },
     {
@@ -3657,15 +3657,6 @@
       "notation": "parabolic-hecke-subalgebra",
       "scopeNote": "Defined at def:parabolic-hecke-subalgebra (definition) in \"Molecular Construction from Nucleon Braids\", section \"Assembly projectors from symmetry\"; Lean: qou:QOU.Molecular.ParabolicHecke.",
       "source": "folio/quantum-observable-universe/molecular-construction/parabolic-hecke-subalgebra.md#def:parabolic-hecke-subalgebra",
-      "status": "authored"
-    },
-    {
-      "id": "particle-class",
-      "prefLabel": "particle class",
-      "definition": "Fix $n \\ge 1$ and let $B_n$ act on $H_n(R,q)$ through the images of its generators, which are units. A particle class is the conjugacy class $[w] = \\{\\, u\\,w\\,u^{-1} : u \\in B_n \\,\\}$ of a particle word $w \\in H_n(R,q)$. The [photon](#def:photon) $\\gamma(\\varphi)$ is the class $[\\gamma(\\varphi)]$; the four-term word of the definition is one representative of it. The strand count $n$ is part of the data: closing a word and passing to its link by Markov stabilisation is not allowed, since it identifies the photon with the trivial word and identifies $\\sigma_0\\sigma_1\\sigma_0$ with every other word whose closure is the Hopf link.",
-      "notation": "particle-class",
-      "scopeNote": "Defined at def:particle-conjugacy-class (definition) in \"Particles\", section \"The photon\"; Lean: qou:QOU.StandardModel.ParticleUpToConjugacy.conj.",
-      "source": "folio/quantum-observable-universe/particles-defined/particle-conjugacy-class.md#def:particle-conjugacy-class",
       "status": "authored"
     },
     {
@@ -4098,15 +4089,6 @@
       "notation": "q-yang-mills-levi",
       "scopeNote": "Defined at def:q-yang-mills-levi (definition) in \"Models of QOUs\", section \"Physical interpretation and the main result\"; Lean: qou:QOU.QYangMillsLevi.",
       "source": "folio/quantum-observable-universe/models-of-qous/q-yang-mills-levi.md#def:q-yang-mills-levi",
-      "status": "authored"
-    },
-    {
-      "id": "qbeta-d-frame-ck-ladder",
-      "prefLabel": "$\\mathfrak{Q}_\\beta$ product ladder at $z = q^3/(q^2+1)$",
-      "definition": "*where $\\varepsilon_{\\mathrm{flavour}}$ is read at the canonical Markov parameter $z = q^3/(q^2+1)$. In the variable $x = \\hbar_q$, with base point $q = 1$ (that is, $x = 0$), the ratio $R(x) = \\mathfrak{Q}_\\beta/m_e$ is a rational function with $R(0) = 3/4$. The **$\\mathfrak{Q}_\\beta$ product ladder at $z = q^3/(q^2+1)$** is the unique sequence of rungs $c_k$ with*",
-      "notation": "qbeta-d-frame-ck-ladder",
-      "scopeNote": "Defined at def:qbeta-d-frame-ck-ladder (definition) in \"The Mass Endomorphism\", section \"Hecke $u$-Coordinate and Cyclotomic $\\chi$-Character Closed Forms\"; Lean: qou:QOU.QBeta.DFrameCkLadder.sixRungs.",
-      "source": "folio/quantum-observable-universe/mass-endomorphism/def-qbeta-d-frame-ck-ladder.md#def:qbeta-d-frame-ck-ladder",
       "status": "authored"
     },
     {
@@ -4951,8 +4933,8 @@
       "prefLabel": "Schwinger proper-time measure with unit $\\varsigma$",
       "definition": "The **Schwinger proper-time measure with unit $\\varsigma$** is the scale-invariant density on the proper-time half-line,",
       "notation": "schwinger-measure-unit",
-      "scopeNote": "Defined at def:schwinger-measure-unit (definition) in \"Predicted Particle Spectra\", section \"Categorical fine-structure and color falsifiability\"; Lean: qou:QOU.Archimedean.SchwingerMeasureUnit.density.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/schwinger-measure-unit.md#def:schwinger-measure-unit",
+      "scopeNote": "Defined at def:schwinger-measure-unit (definition) in \"Information-Theoretic Perspectives\", section \"Horizon functors and conformal cyclic boundaries\"; Lean: qou:QOU.Archimedean.SchwingerMeasureUnit.density.",
+      "source": "folio/quantum-observable-universe/information-theory/schwinger-measure-unit.md#def:schwinger-measure-unit",
       "status": "authored"
     },
     {
@@ -5230,8 +5212,8 @@
       "prefLabel": "$\\tau$-decay $\\mathcal{Q}_q$-value",
       "definition": "Let $\\tau$, $\\ell$, $\\nu_\\tau$ and $\\bar\\nu_\\ell$ be the words of the leptonic decay $\\tau^- \\to \\nu_\\tau + \\ell^- + \\bar\\nu_\\ell$, and let $\\mathfrak{S}_q$ be the categorical action ([categorical action](#def:categorical-action)), taken as an observable: a class function, $\\mathfrak{S}_q(xy) = \\mathfrak{S}_q(yx)$. The $\\tau$-decay $\\mathcal{Q}_q$-value is",
       "notation": "tau-decay-q-value",
-      "scopeNote": "Defined at def:tau-decay-q-value (definition) in \"Predicted Particle Spectra\", section \"Pair production and knot-operator selection\"; Lean: qou:QOU.TauDecay.qValue.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/tau-decay-q-value.md#def:tau-decay-q-value",
+      "scopeNote": "Defined at def:tau-decay-q-value (definition) in \"Nuclear Interactions and Binding\", section \"Typed Garside Element and Gram-Weighted $\\mathcal{Q}_q$-Value\"; Lean: qou:QOU.TauDecay.qValue.",
+      "source": "folio/quantum-observable-universe/nuclear-interactions/tau-decay-q-value.md#def:tau-decay-q-value",
       "status": "authored"
     },
     {
@@ -5490,10 +5472,10 @@
       "id": "vertex-factor",
       "prefLabel": "vertex factor",
       "notation": "vertex-factor",
-      "scopeNote": "Defined at def:vertex-factor (definition) in \"Physical Observations\", section \"Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations\"; Lean: qou:QOU.Nuclear.GibbsVertexState.legWeight.",
-      "source": "folio/quantum-observable-universe/observations/vertex-factor.md#def:vertex-factor",
+      "scopeNote": "Defined at def:vertex-factor (definition) in \"Stochastic Mechanics\", section \"The stochastic reading\"; Lean: qou:QOU.Nuclear.GibbsVertexState.legWeight.",
+      "source": "folio/quantum-observable-universe/stochastic-mechanics/vertex-factor.md#def:vertex-factor",
       "status": "could-not-extract",
-      "reason": "no :defterm for \"vertex-factor\" in folio/quantum-observable-universe/observations/vertex-factor.md"
+      "reason": "no :defterm for \"vertex-factor\" in folio/quantum-observable-universe/stochastic-mechanics/vertex-factor.md"
     },
     {
       "id": "vertex-operator",
@@ -5673,6 +5655,51 @@
       "notation": "z-habiro-ring",
       "scopeNote": "Defined at def:z-habiro-ring (definition) in \"Mass Analysis\", section \"Hoefsmit Convergence and the $z$-Habiro Completion\"; Lean: qou:QOU.HabiroRing.ZHabiroElement.",
       "source": "folio/quantum-observable-universe/mass-theory/z-habiro-ring.md#def:z-habiro-ring",
+      "status": "authored"
+    },
+    {
+      "id": "common-frame",
+      "prefLabel": "common frame",
+      "definition": "A composite of particles $w_1, \\dots, w_k$ is taken up to common frame conjugation: the tuple $(w_1, \\dots, w_k)$ is identified with $(u w_1 u^{-1}, \\dots, u w_k u^{-1})$ for one $u \\in B_n$, not with tuples in which each factor is conjugated separately.",
+      "notation": "common-frame",
+      "scopeNote": "Defined at def:particle-conjugacy-class (definition) in \"Particles\", section \"The photon\"; Lean: qou:QOU.StandardModel.ParticleUpToConjugacy.conj.",
+      "source": "folio/quantum-observable-universe/particles-defined/particle-conjugacy-class.md#def:particle-conjugacy-class",
+      "status": "authored"
+    },
+    {
+      "id": "dequantised-action",
+      "prefLabel": "dequantised action",
+      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with a finite basis $\\{b_i\\}$ of an algebra of endomorphisms of $A$ (for example the standard basis of a Hecke algebra $H_n(q)$) such that every structure constant $b_i b_j = \\sum_k c_{ij}^k b_k$ and every trace $\\mathrm{tr}(b_i)$ is a Laurent polynomial, or a quotient of Laurent polynomials, in $q$ with positive leading coefficient. For $\\Phi = \\sum_i x_i b_i$ with every nonzero $x_i$ of the same kind, the dequantised action of $\\Phi$ is",
+      "notation": "dequantised-action",
+      "scopeNote": "Defined at def:dequantised-action (definition) in \"Quantum Observable Universes\", section \"Compléments sur l'opérateur de Dirac: Complements on the Dirac Operator\"; Lean: qou:QOU.DequantisedAction.",
+      "source": "folio/quantum-observable-universe/quantum-observable-universes/dequantised-action.md#def:dequantised-action",
+      "status": "authored"
+    },
+    {
+      "id": "named-choice-n69",
+      "prefLabel": "N69",
+      "definition": "| | N69 | Electron-vertex tower-stability criterion C2: the charge part of a vertex is the centre projection, in the three-strand Hecke algebra $H_3$, of the Markov conditional expectation of the vertex. Under C2 the $(\\sigma_0, \\sigma_1)$ electron vertex has vanishing second form factor at every tower height $n$, so the tree-level value $g_0 = 2$ is tower-stable; a vertex touching a strand outside the electron does not have this property (second form factor $-q/(q^2+1)^3$). The projection is chosen, not derived: other projections of the conditional expectation are admissible, and an earlier reading using the centre of $H_4$ gave $\\pm 3/5$ at $n = 4$ ([vertex operator tower graph](#prop:vertex-operator-tower-graph); exact preregistered probe `computations/probes/lepton_charge_channel/lepton_charge_channel_tower_probe.py`, $n = 3, 4, 5$). No anomalous moment is derived from it. | — |",
+      "notation": "named-choice-n69",
+      "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
+      "status": "candidate"
+    },
+    {
+      "id": "particle-class",
+      "prefLabel": "particle class",
+      "definition": "Fix $n \\ge 1$ and let $B_n$ act on $H_n(R,q)$ through the images of its generators, which are units. A particle class is the conjugacy class $[w] = \\{\\, u\\,w\\,u^{-1} : u \\in B_n \\,\\}$ of a particle word $w \\in H_n(R,q)$. The [photon](#def:photon) $\\gamma(\\varphi)$ is the class $[\\gamma(\\varphi)]$; the four-term word of the definition is one representative of it. The strand count $n$ is part of the data: closing a word and passing to its link by Markov stabilisation is not allowed, since it identifies the photon with the trivial word and identifies $\\sigma_0\\sigma_1\\sigma_0$ with every other word whose closure is the Hopf link.",
+      "notation": "particle-class",
+      "scopeNote": "Defined at def:particle-conjugacy-class (definition) in \"Particles\", section \"The photon\"; Lean: qou:QOU.StandardModel.ParticleUpToConjugacy.conj.",
+      "source": "folio/quantum-observable-universe/particles-defined/particle-conjugacy-class.md#def:particle-conjugacy-class",
+      "status": "authored"
+    },
+    {
+      "id": "qbeta-d-frame-ck-ladder",
+      "prefLabel": "$\\mathfrak{Q}_\\beta$ product ladder at $z = q^3/(q^2+1)$",
+      "definition": "*where $\\varepsilon_{\\mathrm{flavour}}$ is read at the canonical Markov parameter $z = q^3/(q^2+1)$. In the variable $x = \\hbar_q$, with base point $q = 1$ (that is, $x = 0$), the ratio $R(x) = \\mathfrak{Q}_\\beta/m_e$ is a rational function with $R(0) = 3/4$. The **$\\mathfrak{Q}_\\beta$ product ladder at $z = q^3/(q^2+1)$** is the unique sequence of rungs $c_k$ with*",
+      "notation": "qbeta-d-frame-ck-ladder",
+      "scopeNote": "Defined at def:qbeta-d-frame-ck-ladder (definition) in \"The Mass Endomorphism\", section \"Hecke $u$-Coordinate and Cyclotomic $\\chi$-Character Closed Forms\"; Lean: qou:QOU.QBeta.DFrameCkLadder.sixRungs.",
+      "source": "folio/quantum-observable-universe/mass-endomorphism/def-qbeta-d-frame-ck-ladder.md#def:qbeta-d-frame-ck-ladder",
       "status": "authored"
     }
   ]

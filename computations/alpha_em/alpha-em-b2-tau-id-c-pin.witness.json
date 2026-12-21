@@ -3,12 +3,12 @@
   "description": "B2 tau-identification Options A+C support probe (epic qou-6ufi pickup). (4,1) std block of H_5(q) pinned as rescaled reduced Burau (self-validated); Markov Gram exact at q0; invariant-form space 1-dim (concrete Schur data for the sorry-free Option-B core); reality+symmetry explicit; positivity bonus; Hodge (3,1) pattern recorded with the frame obstruction named \u2014 scale c requires the S_5-equivariant transport (Option B premise (i)), left OPEN. Nothing wired; 1/(8pi) stays phase-4.",
   "auditOnly": "docs/audits/2026-07-25-alpha-em-b2-tau-id-consolidation.md",
   "tier": "symbolic-exact (rational q0 proxy); identification remains open (owner ruling 2026-07-19)",
-  "computedAt": "2026-07-25T03:24:41.120186+00:00",
-  "commitSha": "37f26ad52f8c76d85e6a0c3750ace31de8c4baf4",
+  "computedAt": "2026-12-20T21:32:56.890716+00:00",
+  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
   "engine": "sympy",
-  "engineVersion": "1.14.0",
+  "engineVersion": "sympy 1.14.0",
   "scriptFile": "alpha_em_b2_tau_id_c_pin_probe.py",
-  "scriptHash": "28754dca43dc",
+  "scriptHash": "7b8f88534f41",
   "assertions": [
     {
       "name": "block_built_and_selfvalidated",
@@ -65,5 +65,9 @@
     "sibling_lean": "LoopWeightRealSymmReduction, MarkovGramRealSymm, SchurInvariantFormProportional (merged, sorry-free)",
     "ruling": "2026-07-19: the per-loop identification is not derived-proved \u2014 respected; nothing asserted",
     "scope_guard": "no fit; no TauRhoHodgeLift instance; nothing wired"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

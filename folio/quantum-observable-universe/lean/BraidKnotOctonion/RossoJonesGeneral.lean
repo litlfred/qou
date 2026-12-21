@@ -3,7 +3,7 @@ import BraidKnotOctonion.TensorMarkovModel
 /-!
 # QOU.Archimedean.RossoJonesGeneral — Rosso–Jones for every `r`, reduced to weight spaces
 
-Part (iii) of [`prop:rj-canonical-inner-product`](../../../predicted-spectra/rj-canonical-inner-product.md)
+Part (iii) of [`prop:rj-canonical-inner-product`](../../../knots-particles-confinement/rj-canonical-inner-product.md)
 for a general number of strands `r = n + 1`. The cases `r = 2, 3, 4` are proved outright in
 `QOU.Archimedean.rj_canonical_inner_product` and `QOU.Archimedean.RossoJonesH4`.
 

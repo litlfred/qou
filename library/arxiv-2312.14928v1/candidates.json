@@ -1,0 +1,29 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-2312.14928v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "63d2f8e4c9ec99060b3ea59f4cb7e8368eb73644585083eb450c33935d132cb6",
+  "file": "2312.14928v1.pdf"
+ },
+ "provenance": {
+  "title": "Family Puzzle, Framing Topology, c\u2212 = 24 and 3 (E8)1 Conformal Field Theories: 16 = 45 15 = 24 8 = 3 Juven Wang 1,\u2217 1Center of Mathematical Sciences and Applications, Harvard University, MA 02138, USA",
+  "authors": null,
+  "arxiv": {
+   "id": "2312.14928",
+   "version": "1",
+   "primary_class": "hep-th",
+   "stamp_date": "22 Dec 2023"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

@@ -9,7 +9,6 @@ Split from `QOU.Transcendental.FluidDynamics.KhesinHelicityR3` so that each modu
 Archimedean step: T1 eq_sum_e
 -/
 
-open Matrix
 namespace QOU.FluidDynamics.KhesinHelicityR3
 
 /-- The standard basis vector `eᵢ`. -/

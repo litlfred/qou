@@ -193,7 +193,16 @@ def tau_H3_at(word, q: mp.mpf) -> mp.mpf:
     total = mp.mpf(0)
     for entry in bd["by_partition"]:
         lam = tuple(entry["partition"])
-        if y[lam] == 0 and entry["chi_lambda"] is None:
+        if entry["chi_lambda"] is None:
+            # The bridge skips the Wenzl row-capped block, whose y_λ vanishes
+            # identically under convention D (y_(1³) = 0, Lean
+            # `ocneanuWeight_conventionD_eq_zero_of_three_rows`). The closed-form
+            # y table returns that zero only to working precision away from q₀,
+            # so test against the precision floor rather than `== 0`.
+            if abs(y[lam]) > mp.mpf(10) ** (10 - mp.mp.dps):
+                raise ValueError(
+                    f"bridge skipped {lam} (chi_lambda null) but y_lambda = "
+                    f"{mp.nstr(y[lam], 6)} is not zero at q = {q_str}")
             continue
         chi = mp.mpf(entry["chi_lambda"])
         total += y[lam] * chi

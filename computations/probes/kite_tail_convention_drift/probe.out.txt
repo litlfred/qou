@@ -1,0 +1,10 @@
+proton: conv C den (together, cancel) = 4*u**19*(u**2 + 1)**2 | 4*u**19*(u**2 + 1)  matches 2026-05-09 witness: [True, True]
+proton: conv D den (together, cancel) = 4*u**18*(u**4 + 1)**2 | 4*u**18*(u**4 + 1)**2
+   D: (u^4+1)-power 2 (3A-1 = 2) -> P2 True;  2-prefactor 4, u-shift 18 vs PR545 2^3 -> P3 True
+neutron: conv C den (together, cancel) = 4*u**19*(u**2 + 1)**2 | 4*u**19*(u**2 + 1)  matches 2026-05-09 witness: [True, True]
+neutron: conv D den (together, cancel) = 4*u**18*(u**4 + 1)**2 | 4*u**18
+   D: (u^4+1)-power 2 (3A-1 = 2) -> P2 True;  2-prefactor 4, u-shift 18 vs PR545 2^3 -> P3 True
+deuteron: conv C den (together, cancel) = 192*u**48*(u**2 + 1)**5 | 192*u**48*(u**2 + 1)**3  matches 2026-05-09 witness: [False, False]
+deuteron: conv D den (together, cancel) = 192*u**46*(u**4 + 1)**5 | 192*u**46*(u**4 + 1)**3
+   D: (u^4+1)-power 5 (3A-1 = 5) -> P2 True;  2-prefactor 192, u-shift 46 vs PR545 2^5 -> P3 True
+RESULT {'P1': False, 'P2': True, 'P3': True}

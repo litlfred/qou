@@ -15,7 +15,11 @@ factor pattern**:
   λ            closed form                              cyclotomic
   ──────────   ─────────────────────────────────────    ──────────
   (3)          -(q²-1)(q²+1)² / (4q)                    Φ_4(q)²·Φ_2·Φ_1
-  (2,1)        -(q²-1)(q⁴+1) / (4q³)                    Φ_8(q)·Φ_2·Φ_1
+  (2,1)        (q²-1)(q⁴+1)·P(q) / (4q⁹)                Φ_8(q)·Φ_2·Φ_1·P
+
+with P(q) = 2q¹² − 5q¹⁰ + 5q⁸ − 5q⁶ + 5q⁴ − 5q² + 2, irreducible over ℚ,
+on the canonical words (alternating confinement core, 2026-09-05 word
+ruling).
   (1,1,1)      -(q²-1)(q²+1)² / (4q⁵)                   Φ_4(q)²·Φ_2·Φ_1
 
 Notable structure:
@@ -24,9 +28,6 @@ Notable structure:
     q ↔ q⁻¹ (conjugate-partition / sign-rep duality).
   - **V_(2,1) involves 8th roots of unity** (Φ_8 = q⁴ + 1),
     while V_(3) and V_(1,1,1) involve 4th roots (Φ_4 = q² + 1).
-  - **Denominator powers 1, 3, 5** track the content sum:
-    c((3)) = +3, c((2,1)) = 0, c((1,1,1)) = -3.
-    Exponent = 3 - (2/3) · c(λ), mapping content sums (3, 0, -3) → (1, 3, 5).
 
 This file proves all three closed forms as Lean theorems
 (`field_simp + ring` discharges), then establishes the **unified
@@ -44,12 +45,14 @@ namespace QOU.BraidKnot
 noncomputable def chi_V3_diff_closed (q : ℝ) : ℝ :=
   -(q^2 + 1)^2 * (q^2 - 1) / (4 * q)
 
-/-- **V_(2,1) closed form** (factored): `−(q⁴+1)(q²−1) / (4q³)`.
+/-- **V_(2,1) closed form** (factored):
+    `(q⁴+1)(q²−1)(2q¹²−5q¹⁰+5q⁸−5q⁶+5q⁴−5q²+2) / (4q⁹)`.
     Derived via Hoefsmit 2×2 matrix expansion + Markov trace; result
     matches the symbolic `q_character_on_braid_word` evaluation in
     `probe_per_wedderburn_block_ck.py`. -/
 noncomputable def chi_V21_diff_closed (q : ℝ) : ℝ :=
-  -(q^4 + 1) * (q^2 - 1) / (4 * q^3)
+  (q^4 + 1) * (q^2 - 1)
+    * (2*q^12 - 5*q^10 + 5*q^8 - 5*q^6 + 5*q^4 - 5*q^2 + 2) / (4 * q^9)
 
 /-- **V_(1,1,1) closed form** (factored): `−(q²+1)²(q²−1) / (4q⁵)`.
     The numerator equals V_(3)'s; only the denominator power differs.
@@ -69,9 +72,11 @@ theorem chi_V3_diff_polynomial_form (q : ℝ) (hq : q ≠ 0) :
   ring
 
 -- Ref: [leitner2026] rem:chi-per-irrep-cyclotomic-closed-forms §"V_(2,1)"
-/-- V_(2,1) factored ↔ polynomial: `(-q^6 + q^4 - q^2 + 1)/(4q^3)`. -/
+/-- V_(2,1) factored ↔ polynomial. -/
 theorem chi_V21_diff_polynomial_form (q : ℝ) (hq : q ≠ 0) :
-    chi_V21_diff_closed q = (-q^6 + q^4 - q^2 + 1) / (4 * q^3) := by
+    chi_V21_diff_closed q
+      = (2*q^18 - 7*q^16 + 12*q^14 - 17*q^12 + 20*q^10 - 20*q^8 + 17*q^6
+          - 12*q^4 + 7*q^2 - 2) / (4 * q^9) := by
   unfold chi_V21_diff_closed
   field_simp
   ring
@@ -122,8 +127,9 @@ theorem chi_V111_diff_at_one : chi_V111_diff_closed 1 = 0 := by
 noncomputable def cyclotomic_4_factor (q : ℝ) : ℝ :=
   (q^2 + 1)^2 * (q^2 - 1)
 
-/-- The numerator polynomial `(q⁴ + 1) (q² − 1)` for V_(2,1).
-    Factors as `Φ_8(q) · Φ_2(q) · Φ_1(q)`. -/
+/-- The cyclotomic part `(q⁴ + 1) (q² − 1)` of the V_(2,1) numerator,
+    `Φ_8(q) · Φ_2(q) · Φ_1(q)`; the rest of the numerator is the
+    degree-12 palindromic factor `2q¹² − 5q¹⁰ + 5q⁸ − 5q⁶ + 5q⁴ − 5q² + 2`. -/
 noncomputable def cyclotomic_8_factor (q : ℝ) : ℝ :=
   (q^4 + 1) * (q^2 - 1)
 
@@ -137,7 +143,8 @@ theorem chi_V3_diff_via_cyclotomic (q : ℝ) (hq : q ≠ 0) :
 -- Ref: [leitner2026] rem:chi-per-irrep-cyclotomic-closed-forms
 /-- V_(2,1) closed form re-expressed via the cyclotomic factor. -/
 theorem chi_V21_diff_via_cyclotomic (q : ℝ) (hq : q ≠ 0) :
-    chi_V21_diff_closed q = -cyclotomic_8_factor q / (4 * q^3) := by
+    chi_V21_diff_closed q = cyclotomic_8_factor q
+      * (2*q^12 - 5*q^10 + 5*q^8 - 5*q^6 + 5*q^4 - 5*q^2 + 2) / (4 * q^9) := by
   unfold chi_V21_diff_closed cyclotomic_8_factor
   ring
 

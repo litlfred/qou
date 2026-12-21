@@ -29,17 +29,21 @@ from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 
+sys.path.insert(0, str(_HERE.parents[1] / "substrate"))
+from knot_volumes import vol_at  # noqa: E402 — canonical volume registry
+
 DPS = 50
 
-# Hyperbolic volumes of the corpus's hyperbolic knots and links (KnotInfo / LinkInfo, SnapPy),
-# carried as decimal strings; used only for the P5 menu, a probability estimate.
+# Hyperbolic volumes of the corpus's hyperbolic knots and links, read from the canonical registry
+# (computations/substrate/knot_volumes.py, SnapPy HP 50 dps; 4_1 is 2 Cl_2(pi/3) exactly); the Whitehead
+# link is not in the registry and stays a decimal string. Used only for the P5 menu, a probability estimate.
 VOLUMES = {
-    "4_1": "2.0298832128193072500",
-    "5_2": "2.8281220883307827027",
-    "6_1": "3.1639632288831439230",
-    "6_2": "4.4008325161230503040",
-    "6_3": "5.6930209457744484840",
-    "7_4": "5.1379412018734177840",
+    "4_1": "registry",
+    "5_2": "registry",
+    "6_1": "registry",
+    "6_2": "registry",
+    "6_3": "registry",
+    "7_4": "registry",
     "whitehead": "3.6638623767088760602",
     "borromean": None,  # 8G, computed
 }
@@ -150,7 +154,7 @@ def run() -> dict:
           "m_e": mp.mpf(1), "8G": G8,
           "ruled_unit": -1 / mp.log(q**3 * (q**4 + 1) / (q**2 + 1) ** 2), "dressed": G8 / hb**2}
     L1 = mp.log(max(r1.values()) / min(r1.values()))
-    vol = {k: (mp.mpf(v) if v else G8) for k, v in VOLUMES.items()}
+    vol = {k: (G8 if v is None else vol_at(k, DPS) if v == "registry" else mp.mpf(v)) for k, v in VOLUMES.items()}
     menu = {f"{k}x{f}": v * mp.mpf(f) for k, v in vol.items() for f in ("0.5", "1", "2")}
     L2 = mp.log(max(menu.values()) / min(menu.values()))
     vhits = sorted((abs(v / need - 1), k) for k, v in menu.items() if abs(v / need - 1) <= win)

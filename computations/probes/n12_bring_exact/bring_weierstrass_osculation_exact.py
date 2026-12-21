@@ -23,6 +23,7 @@ excludes the profiles {6}, {1,5} (contact >= 5 nowhere) and {2,4} (the only cont
 whose residual is reduced).
 """
 import sympy as sp, json, sys, subprocess, itertools
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 b, c, d, s = sp.symbols('b c d s')
 f = sp.Poly(sp.Symbol('t')**3 + 2*sp.Symbol('t')**2 + 3*sp.Symbol('t') + 4)
 res = {}
@@ -97,6 +98,6 @@ res['B4_smooth'] = out.strip() == '0'
 res['pass'] = all(res[k] for k in ['f_irreducible', 'disc_not_square', 'B1_W_on_C', 'B1_60_distinct', 'B2_H_W(W)=0',
                                    'B2_T_tangent', 'B2_contact_exactly_4', 'B2_invariant_coords_even',
                                    'B3_no_fixed_point_in_residual', 'B4_smooth'])
-json.dump(res, open(sys.argv[1] if len(sys.argv) > 1 else 'bring-weierstrass-osculation-exact.witness.json', 'w'),
+json.dump(q0_stamped(res, "independent", 'exact algebra on the Bring curve (sympy/flint); reads no q0'), open(sys.argv[1] if len(sys.argv) > 1 else 'bring-weierstrass-osculation-exact.witness.json', 'w'),
           indent=1, default=str)
 print(json.dumps(res, indent=1, default=str))

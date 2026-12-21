@@ -36,6 +36,13 @@ from __future__ import annotations
 # working from the cluster subdirectory. The bridge module
 # also puts every other cluster subdir on sys.path so cross-
 # cluster bare-name imports resolve. Idempotent.
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -283,7 +290,7 @@ def cached_weights_3a(A: int, top_n: int | None = 64,
          "d_q": e["d_q"], "w": e["w"]}
         for e in data
     ]
-    f.write_text(json.dumps(payload, indent=2))
+    atomic_write_json(f, payload, indent=2, ensure_ascii=True)
     return data
 
 

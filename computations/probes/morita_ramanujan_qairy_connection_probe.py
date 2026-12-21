@@ -94,8 +94,8 @@ def main() -> int:
     mp.mp.dps = 50
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools/qou-substrate/python"))
-    from qou_substrate.constants import Q_50_DIGIT_STR
-    wp = 1 / mp.mpf(Q_50_DIGIT_STR)
+    from qou_substrate.constants import Q_MP
+    wp = 1 / Q_MP
     t35, t40 = mp.mpf(10) ** -35, mp.mpf(10) ** -40
     xs = [mp.mpc("0.37", "0.2"), mp.mpc("-1.1", "0.9"), mp.mpc(0, "2.5"), mp.mpc("0.05", "-0.4")]
     worst = mp.mpf(0)

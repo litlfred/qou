@@ -1,8 +1,8 @@
 {
   "engine": "python-exact+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-07-25T12:17:56.846286+00:00",
-  "commitSha": "246cf533fee21315b71b3b1da044200db072dc73",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-20T21:49:37.054139+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "covariance_epic_A2_hook_frullani_reduction",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 4,
   "computation": "wlambda-covariance-epic-A2-hook-reduction",
   "scriptFile": "wlambda_covariance_epic_A2_hook_reduction.py",
-  "scriptHash": "9b57ccf8db51",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "8672949cbfd0",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,9 +26,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/deltalambda/wlambda_covariance_epic_A2_hook_reduction.py"
+    ],
+    "reproduce": "python3 -u computations/deltalambda/wlambda_covariance_epic_A2_hook_reduction.py"
   },
   "description": "Attack A2 advance (qou-x631): reduce the transcendental Cov_Planch(ln f,ω₃)≤0 to a clean one-parameter hook-covariance sign. Hook-length formula: ln f=ln n!−Σ ln h, so Cov(ln f,ω₃)=−Σ_v ln(v)·ν_v, ν_v=Cov(N_v,ω₃) (N_v=#hooks of length v). Exact moments: Σν_v=0 (ΣN_v=n); Σv²ν_v=Cov(Σh²,ω₃)=Var(ω₃)=n(n−1)(n−2)/3 via the CLASSICAL IDENTITY Σ_□h²=Σ_□c²+n² (verified all λ). Frullani (ln v=∫(e^{−s}−e^{−vs})/s ds, Σν_v=0) gives the EXACT integral rep Cov(ln f,ω₃)=∫_0^∞(1/s)Cov(H_s,ω₃)ds, H_s=Σ_□ e^{−s h} (verified n≤10). Hence A2 ⇐ the pointwise sign Cov_Planch(H_s,ω₃)≤0 ∀s>0, VERIFIED strictly<0 on the interior (fine grid, n≤13). This replaces the ln-covariance by a one-parameter family of covariances of a positive analytic hook statistic. SHARPENS A2 (exact reduction); does NOT prove the kernel — Cov(H_s,ω₃)≤0 remains open (H_s, like ln f, is a hook functional ∉ the shifted-symmetric algebra A). scope-(a); no fit; nothing wired; no c_k; L2 2/7.",
   "data": {
