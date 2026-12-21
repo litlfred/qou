@@ -2,7 +2,7 @@
 # qou-qek8
 $schema: bean/1.0.0
 title: 'Formalise in Lean the cited spectral sequence of a filtered cochain complex and its bounded convergence (prop:gb-spectral-sequence, provedIn weibel1994 Thm 5.4.1 / 5.5.1)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -11,7 +11,7 @@ tags:
     - spectral-sequence
     - hochschild
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-14T23:39:24Z
+updated_at: 2026-12-21T22:40:00Z
 parent: qou-pcit
 ---
 
@@ -20,3 +20,7 @@ prop:gb-spectral-sequence (folio/quantum-observable-universe/mass-endomorphism/g
 ## Done when
 
 Ring-first Lean: hochschildDiff (QOU.BraidKnot.LengthFiltration) squares to zero on cochains; a filtered cochain complex with a finite filtration has pages E_r with E_r = E_infty for r beyond the filtration span and E_infty^p ≅ F^p H / F^{p+1} H; lean.ref of prop:gb-spectral-sequence extended to these, provedIn kept as the literature source.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+Branch `claude/project-thread-7qhxct` (commit 079ceebec5), pull request waiting for the owner's card. `QOU.BraidKnot.gb_spectral_sequence_converges`: d o d = 0 for H_{n+1}(R, q); pages of any filtered cochain complex with E_{r+2} = H(E_{r+1}); for r >= (k+2)N, E_{r+1}^{p,k} = F^p HH^k / F^{p+1} HH^k; HH^0 = centre. Quotient-free, standard axioms only. Still cited: HH^k = 0 for k >= 1 for a separable algebra (weibel1994 9.2).
