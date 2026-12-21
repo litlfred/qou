@@ -34969,8 +34969,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/QuantumGLHWSpechtId.lean",
-          "bytes": 39715,
-          "size": "38.8 KB"
+          "bytes": 39791,
+          "size": "38.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/QuantumGLIntertwine.lean",
@@ -38884,8 +38884,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/SeminormalCharBranching.lean",
-          "bytes": 1805,
-          "size": "1.8 KB"
+          "bytes": 3380,
+          "size": "3.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/SeminormalCharacterConnector.lean",
@@ -42504,8 +42504,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 360807,
-          "size": "352.4 KB"
+          "bytes": 361455,
+          "size": "353.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -74304,7 +74304,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Core/RegEnergyLocatedCut.lean",
-          "bytes": 2132,
+          "bytes": 2200,
           "size": "2.1 KB"
         },
         {
@@ -74379,8 +74379,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/EightfoldWay/MesonKaonPionSchwingerBridge.lean",
-          "bytes": 18319,
-          "size": "17.9 KB"
+          "bytes": 18399,
+          "size": "18.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/EightfoldWay/MesonTwoGateConditionalBridgeReal.lean",
@@ -75999,8 +75999,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ArchimedeanLimitDomain.lean",
-          "bytes": 7353,
-          "size": "7.2 KB"
+          "bytes": 7433,
+          "size": "7.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ArchimedeanLimitEndpoints.lean",
@@ -82889,8 +82889,13 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MobiusRegulator.lean",
-          "bytes": 6927,
-          "size": "6.8 KB"
+          "bytes": 4250,
+          "size": "4.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MobiusRegulator/BfhwMinusMinimalSubtraction.lean",
+          "bytes": 1344,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MobiusRegulator/BfhwRegularizationIntegral.lean",
@@ -82918,9 +82923,19 @@
           "size": "1.2 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MobiusRegulator/RegEnergySubIndep.lean",
+          "bytes": 1606,
+          "size": "1.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MobiusRegulator/RegulatorDifference.lean",
           "bytes": 1430,
           "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MobiusRegulator/RegulatorShift.lean",
+          "bytes": 1909,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MostowIdealTetVolume.lean",
@@ -84149,8 +84164,18 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/SchwingerMeasureShape.lean",
-          "bytes": 4648,
-          "size": "4.5 KB"
+          "bytes": 4011,
+          "size": "3.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/SchwingerMeasureShape/EfoldJacobianTwo.lean",
+          "bytes": 1231,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/SchwingerMeasureShape/UnitTotalGivesEighth.lean",
+          "bytes": 975,
+          "size": "975 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/SegmentCollisionDatum.lean",
@@ -85074,8 +85099,23 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/BorelWatsonSector.lean",
-          "bytes": 4457,
-          "size": "4.4 KB"
+          "bytes": 2879,
+          "size": "2.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/BorelWatsonSector/AnalyticAtCpowConst.lean",
+          "bytes": 1227,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/BorelWatsonSector/ReCpowPosOfAbsArgLt.lean",
+          "bytes": 1548,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/BorelWatsonSector/SectorCpowMapsTo.lean",
+          "bytes": 1093,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/BorelWatsonSectorFull.lean",
@@ -85084,7 +85124,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/BorelWatsonSectorTransport.lean",
-          "bytes": 3042,
+          "bytes": 3117,
           "size": "3.0 KB"
         },
         {
@@ -85654,7 +85694,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/DilogPartAConvergence/IntegralZeroOneEqLiTwo.lean",
-          "bytes": 1488,
+          "bytes": 1568,
           "size": "1.5 KB"
         },
         {
@@ -85674,8 +85714,23 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/DilogPartARiemannSum.lean",
-          "bytes": 6619,
-          "size": "6.5 KB"
+          "bytes": 3158,
+          "size": "3.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/DilogPartARiemannSum/RiemannSumForm.lean",
+          "bytes": 1684,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/DilogPartARiemannSum/TendstoOneSubDivPowSubOne.lean",
+          "bytes": 2599,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/DilogPartARiemannSum/TendstoPowMulNhdsZero.lean",
+          "bytes": 1559,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/DilogPartBBoundarySeed.lean",
@@ -85994,8 +86049,23 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/DoublyPeriodicLiouvilleReal.lean",
-          "bytes": 6352,
-          "size": "6.2 KB"
+          "bytes": 3273,
+          "size": "3.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/DoublyPeriodicLiouvilleReal/EqConstMulOfEntireRatio.lean",
+          "bytes": 1556,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/DoublyPeriodicLiouvilleReal/RatioConstOfDoublyPeriodic.lean",
+          "bytes": 2040,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/DoublyPeriodicLiouvilleReal/RatioConstOfEntireRatio.lean",
+          "bytes": 2343,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/EDCoherentLocalityReal.lean",
@@ -88324,8 +88394,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/RigidityReductionScope.lean",
-          "bytes": 4020,
-          "size": "3.9 KB"
+          "bytes": 4109,
+          "size": "4.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/RootsOfUnityProduct.lean",
@@ -93229,8 +93299,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/FaddeevCompactCurve/RatioConst.lean",
-          "bytes": 2257,
-          "size": "2.2 KB"
+          "bytes": 2346,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/FaddeevPhiBRealIntegral.lean",
@@ -93364,7 +93434,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/FaddeevRigidityMeromorphic/UniqueUpToScalarMeromorphic.lean",
-          "bytes": 1800,
+          "bytes": 1889,
           "size": "1.8 KB"
         },
         {
@@ -93374,8 +93444,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/FaddeevRigidityReduction/UniqueUpToScalarOfEntire.lean",
-          "bytes": 2372,
-          "size": "2.3 KB"
+          "bytes": 2461,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/FaddeevStripGrowthConstructor.lean",
