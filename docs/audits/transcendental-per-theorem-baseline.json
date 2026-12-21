@@ -100,7 +100,7 @@
   "QOU/Transcendental/BraidKnotOctonion/PLLipschitz.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/PLLipschitzPiecewise.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/PLMapsTopology.lean": 4,
-  "QOU/Transcendental/BraidKnotOctonion/PLMoiseGap.lean": 2,
+  "QOU/Transcendental/BraidKnotOctonion/PLMoiseGap.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/PLMoveVertexNear.lean": 20,
   "QOU/Transcendental/BraidKnotOctonion/PLParamBiLip.lean": 5,
   "QOU/Transcendental/BraidKnotOctonion/PLParamSample.lean": 17,
