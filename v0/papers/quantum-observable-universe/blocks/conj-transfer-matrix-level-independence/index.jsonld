@@ -28,7 +28,7 @@
     "markov-trace",
     "level-independence"
   ],
-  "leanRef": "qou:QOU.transfer_matrix_level_independence_of_derived",
+  "leanRef": "qou:QOU.MathlibExt.MarkovMoveInvariance.transfer_matrix_level_independence",
   "text": "transfer-matrix-level-independence.md",
   "leanSource": "transfer-matrix-level-independence.lean",
   "provenance": "authored"
