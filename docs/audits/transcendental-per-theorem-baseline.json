@@ -483,7 +483,7 @@
   "QOU/Transcendental/Nuclear/FiveTwoCurveDeriv.lean": 2,
   "QOU/Transcendental/Nuclear/FiveTwoDeformedSaddleBranch.lean": 4,
   "QOU/Transcendental/Nuclear/FiveTwoDiscriminantReal.lean": 1,
-  "QOU/Transcendental/Nuclear/FiveTwoEnvelopeAssembly.lean": 4,
+  "QOU/Transcendental/Nuclear/FiveTwoEnvelopeAssembly.lean": 0,
   "QOU/Transcendental/Nuclear/FiveTwoEnvelopeInstance.lean": 1,
   "QOU/Transcendental/Nuclear/FiveTwoEnvelopeSum.lean": 4,
   "QOU/Transcendental/Nuclear/FiveTwoEnvelopeWiring.lean": 2,
