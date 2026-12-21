@@ -5520,6 +5520,10 @@ import QOU.Transcendental.Nuclear.FiveTwoDiscriminantReal.OnCircleNeZero
 import QOU.Transcendental.Nuclear.FiveTwoDiscriminantReal.OnCircleAddInv
 import QOU.Transcendental.Nuclear.FiveTwoDiscriminantReal.ExistsUnitCircleDiscZero
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeAssembly
+import QOU.Transcendental.Nuclear.FiveTwoEnvelopeAssembly.ExpLogSumASubLogEqOne
+import QOU.Transcendental.Nuclear.FiveTwoEnvelopeAssembly.ExpLogSumBAddLogEqOne
+import QOU.Transcendental.Nuclear.FiveTwoEnvelopeAssembly.BranchDiffEqZeroOfContinuousOn
+import QOU.Transcendental.Nuclear.FiveTwoEnvelopeAssembly.EnvelopeIntegrate
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeInstance
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeSum
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring
