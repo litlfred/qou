@@ -236,7 +236,7 @@
   "QOU/Transcendental/FormalGroups/GmPeriod.lean": 0,
   "QOU/Transcendental/FrechetShohat.lean": 0,
   "QOU/Transcendental/FrobeniusNorm.lean": 1,
-  "QOU/Transcendental/HeckeTemperleyLieb/ChannelRangeGrowthClassReal.lean": 2,
+  "QOU/Transcendental/HeckeTemperleyLieb/ChannelRangeGrowthClassReal.lean": 0,
   "QOU/Transcendental/HeckeTemperleyLieb/HeckeH2WedderburnReal.lean": 5,
   "QOU/Transcendental/HeckeTemperleyLieb/HoefsmitV21CosSymmetrizationReal.lean": 3,
   "QOU/Transcendental/HeckeTemperleyLieb/KZHolonomy/BraidRep.lean": 10,
