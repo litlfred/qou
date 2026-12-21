@@ -1,6 +1,7 @@
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma4Reduction
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma4Reduction.VdVWhiteheadLemma4OfGaussianModel
 import QOU.Transcendental.MathlibExt.GaussianThetaBound
+import QOU.Transcendental.MathlibExt.GaussianThetaBound.AbsTsumGaussianSubSqrtLe
 
 /-!
 # `WhiteheadOuterGaussianWindow`, step 1 of 17: `summable_gaussian_shift`

@@ -59,6 +59,8 @@ import QOU.Transcendental.MassTheory.HyperbolicVolumeMeasure.IntegralIoiHemisphe
 
 namespace QOU.Archimedean.HyperbolicVolume
 
+/-! Archimedean step: T3 `measurableSet_chimney`. The remaining 3 statement(s) of this file are one per module in the `IdealTetrahedronRegion/` chain; import `QOU.Transcendental.MassTheory.IdealTetrahedronRegion.ChimneyNonempty` for all of them. -/
+
 open MeasureTheory Set
 
 /-- **The solid over a base set, above the hemisphere of radius `R`.**
@@ -90,41 +92,5 @@ theorem measurableSet_chimney {T : Set (ℝ × ℝ)} (hT : MeasurableSet T) (R :
         ((measurable_pi_apply 1).pow_const 2))
   exact h1.inter h2
 
-/-- **Every chimney sits in the upper half-space** -- with no hypothesis on the
-base at all.
-
-`Real.sqrt` is non-negative even where its argument is (so outside the disk the
-floor degenerates to `z > 0`), which is exactly what makes this unconditional.
-That is a genuine convenience of the `Real.sqrt` convention rather than an
-accident: it means the region never silently escapes `H³`. -/
-theorem chimney_subset_upperHalfSpace (T : Set (ℝ × ℝ)) (R : ℝ) :
-    chimney T R ⊆ upperHalfSpace := by
-  rintro p ⟨-, hz⟩
-  exact lt_of_le_of_lt (Real.sqrt_nonneg _) hz
-
-/-- **The vertical fibre of a chimney is exactly a ray** -- the shape H4-1
-integrates.
-
-This is the bridge between H3 and H4: `integral_Ioi_hemisphere` computes
-`∫ z in Ioi (√(R² − d²)), z⁻³ = 1/(2(R² − d²))`, and this says that ray IS the
-fibre. H4-2 then only has to justify integrating fibrewise (Fubini). -/
-theorem chimney_fibre {T : Set (ℝ × ℝ)} {R : ℝ} {p : Fin 3 → ℝ} (hp : (p 0, p 1) ∈ T) :
-    (p ∈ chimney T R) ↔ p 2 ∈ Ioi (Real.sqrt (R ^ 2 - (p 0) ^ 2 - (p 1) ^ 2)) := by
-  simp only [chimney, Set.mem_setOf_eq, Set.mem_Ioi]
-  exact ⟨fun h => h.2, fun h => ⟨hp, h⟩⟩
-
-/-! ### Non-vacuity
-
-`chimney` over an empty base, or with the floor above every height, would be
-empty and every later statement about it vacuous. -/
-
-/-- A point of the base, lifted high enough, is in the chimney -- so a chimney
-over a nonempty base is nonempty. -/
-theorem chimney_nonempty {T : Set (ℝ × ℝ)} {R : ℝ} (hT : T.Nonempty) :
-    (chimney T R).Nonempty := by
-  obtain ⟨⟨x, y⟩, hxy⟩ := hT
-  refine ⟨![x, y, Real.sqrt (R ^ 2 - x ^ 2 - y ^ 2) + 1], ?_, ?_⟩
-  · simpa using hxy
-  · simp
 
 end QOU.Archimedean.HyperbolicVolume
