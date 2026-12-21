@@ -191,6 +191,7 @@ export default chapter({
       blocks: [
         "bring-harmonics-sunset-orbifolds-intro",
         "bring-isospectrality-question",
+        "bring-equivariant-braid-labellings",
         "bring-harmonic-types",
         "bring-harmonic-types-proof",
         "hopf-trace-formula",
