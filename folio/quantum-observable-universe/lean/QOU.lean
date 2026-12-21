@@ -5701,6 +5701,9 @@ import QOU.Transcendental.Nuclear.N1FactorUniqueness.CRuleIsVacuous
 import QOU.Transcendental.Nuclear.NewtonBallPotential
 import QOU.Transcendental.Nuclear.NewtonRealityInvariance
 import QOU.Transcendental.Nuclear.NucleonSplitGibbsCoulomb
+import QOU.Transcendental.Nuclear.NucleonSplitGibbsCoulomb.GibbsCoulombSplitLtCell
+import QOU.Transcendental.Nuclear.NucleonSplitGibbsCoulomb.GibbsCoulombSplitPos
+import QOU.Transcendental.Nuclear.NucleonSplitGibbsCoulomb.GibbsCoulombLambdaOfSplit
 import QOU.Transcendental.Nuclear.NucleonSplitGibbsEnergyAnalytic
 import QOU.Transcendental.Nuclear.NucleonSplitGibbsEnergyAnalytic.LogZSplitHasDerivAt
 import QOU.Transcendental.Nuclear.NucleonSplitGibbsEnergyAnalytic.HasDerivAtBD
