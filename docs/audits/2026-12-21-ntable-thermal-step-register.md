@@ -24,6 +24,12 @@ On Reeb weight `−n` the thermal step `σ_q = φ_{q⁻²}` of `def:reeb-thermal
 - It does not close `CoulombScaleGap` (#16848 item 4); that thread owns it.
 - The Reeb-weight assignments (`−1` for the Coulomb exchange and the radial coupling) are premises, as in #16848.
 
+## Update after #16848's colour probe (`RESULTS-colour.md`, 2026-12-21)
+
+- The colour twists need a cube root of `q` (`θ_3 = q^{8/3}`, `θ_8/(θ_3θ_3̄) = q^{2/3}`), so they live in an extension of the vacuum ring larger than `k_s`. The rival N44 splits of 2026-12-19 (`third_twist_rivals`, factors `q^{-1/3}`, `q^{-2/3}`) are exactly cell factors in that colour extension. So the N44 premise "cell factors lie in the aether ring" (`n44_aether_split_forced`) reads: **the cell factors carry no colour twist.** Nucleons are colour singlets and the singlet twist is `1`, which is the case for it; turning that reading into a proof needs the cell factor written as a ribbon datum of the isospin object `V` alone, where every twist is a whole power of `s`. Not proved here.
+- Open premises of #16848, and the rows they would touch: the Coulomb exchange carried by the chart coordinate `Z` (Reeb weight `−1`) is also the premise of `n43_kinetic_is_thermal_step` if the radial `l·s` coupling is the Coulomb gradient, so N43 (b) and the Coulomb item (4) share one premise. The quantum-torus weights and `tr(e₋) = 1` touch no open row.
+- Bar-parity column of the forces table: strong and residual nuclear are untested there; N44's cell factors are residual-nuclear data, so testing that column would test the premise above.
+
 ## Literature
 
 - Thermal step as the modular automorphism of the Haar state on `O(SU_q(2))`, scaling weight `n` by `q^{∓2n}`: Woronowicz, *Comm. Math. Phys.* 111 (1987) 613–665; Klimyk–Schmüdgen, *Quantum Groups and Their Representations* (1997) §4.3.
