@@ -42516,8 +42516,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 353568,
-          "size": "345.3 KB"
+          "bytes": 354437,
+          "size": "346.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -70341,8 +70341,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadOuterGaussianWindow/SummableGaussianShift.lean",
-          "bytes": 820,
-          "size": "820 B"
+          "bytes": 901,
+          "size": "901 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadOuterGaussianWindow/TsumGaussianLeTwo.lean",
@@ -74826,8 +74826,23 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/q_ns_alpha_dissipation_bound.lean",
-          "bytes": 6194,
-          "size": "6.0 KB"
+          "bytes": 3602,
+          "size": "3.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/q_ns_alpha_dissipation_bound/AlphaGeOneOfAnomaly.lean",
+          "bytes": 1905,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/q_ns_alpha_dissipation_bound/BalanceWitness.lean",
+          "bytes": 1204,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/q_ns_alpha_dissipation_bound/SupGeEnergyLossNuQ.lean",
+          "bytes": 1920,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/q_ns_block_heat_loss.lean",
@@ -86116,13 +86131,28 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/GaussianTailBound.lean",
-          "bytes": 6810,
+          "bytes": 6891,
           "size": "6.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/GaussianThetaBound.lean",
-          "bytes": 8551,
-          "size": "8.4 KB"
+          "bytes": 2746,
+          "size": "2.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/GaussianThetaBound/AbsTsumGaussianSubSqrtLe.lean",
+          "bytes": 1702,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/GaussianThetaBound/HasSumIntGeometricNeZero.lean",
+          "bytes": 2740,
+          "size": "2.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/GaussianThetaBound/NormJacobiTheta₂SubOneLe.lean",
+          "bytes": 3353,
+          "size": "3.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/GaussianThetaSum.lean",
@@ -86171,13 +86201,33 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/GaussianTiltedSum.lean",
-          "bytes": 5006,
-          "size": "4.9 KB"
+          "bytes": 2104,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/GaussianTiltedSum/AbsTsumTiltedGaussianSubLe.lean",
+          "bytes": 2397,
+          "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/GaussianTiltedSum/SumLeTsumTiltedGaussian.lean",
+          "bytes": 1041,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/GaussianTiltedSum/SummableTiltedGaussian.lean",
+          "bytes": 1064,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/GaussianTiltedSum/TsumTiltedGaussianPos.lean",
+          "bytes": 999,
+          "size": "999 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/GaussianWindowSumReal.lean",
-          "bytes": 3527,
-          "size": "3.4 KB"
+          "bytes": 3604,
+          "size": "3.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/GermStabiliserCyclicReal.lean",
@@ -86251,8 +86301,28 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/HadamardZeroFree.lean",
-          "bytes": 13242,
-          "size": "12.9 KB"
+          "bytes": 5824,
+          "size": "5.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/HadamardZeroFree/ExistsEntireLog.lean",
+          "bytes": 2850,
+          "size": "2.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/HadamardZeroFree/ExistsNormLeOfNormExpLe.lean",
+          "bytes": 3526,
+          "size": "3.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/HadamardZeroFree/ExistsPolynomialOfNormLe.lean",
+          "bytes": 2696,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/HadamardZeroFree/ExistsPolynomialOfZeroFree.lean",
+          "bytes": 2436,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/HalfPlaneNonCancellation.lean",
@@ -93316,7 +93386,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/HadamardMinimumModulus.lean",
-          "bytes": 7635,
+          "bytes": 7716,
           "size": "7.5 KB"
         },
         {
@@ -93391,8 +93461,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/HadamardQuotient.lean",
-          "bytes": 27955,
-          "size": "27.3 KB"
+          "bytes": 28036,
+          "size": "27.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/LiTwoNegOne.lean",
@@ -126946,7 +127016,7 @@
         },
         {
           "path": "quantum-observable-universe/notation/definition-index.md",
-          "bytes": 431822,
+          "bytes": 431840,
           "size": "421.7 KB"
         },
         {
