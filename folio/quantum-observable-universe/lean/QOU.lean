@@ -4919,6 +4919,7 @@ import QOU.Transcendental.MassTheory.MTower.SuqHaarReal
 import QOU.Transcendental.MassTheory.MTower.SuqStatesReal
 import QOU.Transcendental.MassTheory.MTower.SymmetricRunTailReal
 import QOU.Transcendental.MassTheory.MTower.TriangularStripReal
+import QOU.Transcendental.MassTheory.MTower.TriangularStripReal.TriFamily
 import QOU.Transcendental.MassTheory.MTower.TruncationRenewal
 import QOU.Transcendental.MassTheory.MTower.TwoRowDepth
 import QOU.Transcendental.MassTheory.MTower.WholeWordRatioBound
