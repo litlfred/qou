@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T18:41:09.783156+00:00",
-  "commitSha": "928646a2c3d58d38c89f50a0bafc2adb36583c3a",
+  "computedAt": "2026-12-21T12:38:40.535963+00:00",
+  "commitSha": "e721623f34147a3707d847b7fd833409d8bc9e6e",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,7 +17,7 @@
   "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "a15106cae270",
+  "scriptHash": "62f3636dfc9c",
   "scriptCommitSha": "928646a2c3d58d38c89f50a0bafc2adb36583c3a",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -35,7 +35,7 @@
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
+    "cvxpy": "1.10.0",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
@@ -1599,6 +1599,22 @@
           }
         ]
       },
+      "beta_3d_sylvester_rows": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/CompositeBetaShapeAndBenchmarkUpgrade.lean",
+        "basis_excerpt": "class CompositeBetaShapeAndBenchmarkClass",
+        "gloss": "3D binding difference Q = Q_n + dB_sym + dB_pair + dB_shell - dE_C (rank-2 Fermi-hop Sylvester symmetry step, Wigner SU(4) pairing, discrete-Poisson Wigner-Seitz Watson-FCC Coulomb), zero fitted parameter, scored against AME2020 ground-to-ground Q; conditional on conj:composite-beta-fns-and-3d-benchmark-qbeta",
+        "conjectures": [
+          {
+            "label": "conj:composite-beta-fns-and-3d-benchmark-qbeta",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/composite-beta-fns-and-3d-benchmark-qbeta.md",
+            "lean_ref": "qou:QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade.CompositeBetaShapeAndBenchmarkClass",
+            "title": "Uniform-sphere $\\Lambda_{\\mathrm{FCC}}$ finite-nuclear-size $1\\mathrm{u}$ shape-factor dressing and three-dimensional Wigner--Sylvester / radial-star composite $Q_{\\beta^-}$ coupling"
+          }
+        ]
+      },
       "q_beta_free_neutron": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -2433,7 +2449,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 13,
-      "Conditional": 56,
+      "Conditional": 57,
       "Identification": 1,
       "Unclassified": 7
     },
