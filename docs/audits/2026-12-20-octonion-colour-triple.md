@@ -43,3 +43,17 @@ Lean `QOU/PreTranscription/T2OctonionDoublingRescale.lean` (no sorry; axioms pro
 - `classical_braid_defect`: for the classical split (flip τ), 2R = h + δτ has braid defect δh²(τ₁ − τ₂). The gl₃ Hecke braiding is therefore not in the classical triple; it needs a q-deformation of the 7 = 1 ⊕ 3 ⊕ 3̄ structure. Lead (not tried): Kuperberg's G₂ spider, whose 7-dimensional object restricts to the U_q(sl₃) triple with its Hecke braiding.
 
 What remains of N34 after this: the gl₃ braiding on W (and that W is an object of D).
+
+## Follow-up (owner card 2026-12-21 00:58Z "Try the G2 spider route"): negative at the level of quantum dimensions
+
+Source: Kuperberg's spider survey (library `arxiv-q-alg-9712003v1`, page 15) gives the loop value of the
+7-dimensional G₂ strand: d₇ = q⁵ + q⁴ + q + 1 + q⁻¹ + q⁻⁴ + q⁻⁵. A braided pivotal functor from a quantum sl₃
+category that sends 1 ⊕ 3 ⊕ 3̄ to that strand keeps quantum dimensions, and 3 and 3̄ (dual objects) have equal
+dimension d₃. So d₇ − 1 = 2 d₃. But d₇ − 1 = q⁵ + q⁴ + q + q⁻¹ + q⁻⁴ + q⁻⁵ has every coefficient odd (1),
+while 2 d₃ has every coefficient even, in ℤ[q^{±1/k}] and in ℤ[ω][q^{±1/k}] alike (reduce mod 2). So at
+generic q no such functor exists: the quantum G₂ 7 does not restrict to the Hecke-braided colour triple.
+(At q = 1, 6 = 2·3 and the classical restriction G₂ ⊃ SL₃ is fine.)
+
+So the q-deformed octonion structure does not supply W's gl₃ braiding either. N34's remaining datum, the gl₃
+braiding on W, has no source in the aether, its doublings, or the quantum G₂ spider. Not formalised in Lean
+(a parity check on a Laurent polynomial).
