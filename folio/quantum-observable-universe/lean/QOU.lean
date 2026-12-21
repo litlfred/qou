@@ -5431,6 +5431,9 @@ import QOU.Transcendental.Nuclear.ArgUPhaseBranchSelection.PhaseSensitivityTimes
 import QOU.Transcendental.Nuclear.BarEvenForcesStationarity
 import QOU.Transcendental.Nuclear.BarEvenJetArchimedean
 import QOU.Transcendental.Nuclear.BarOddLadderShape
+import QOU.Transcendental.Nuclear.BarOddLadderShape.EventuallySignFlipA
+import QOU.Transcendental.Nuclear.BarOddLadderShape.EventuallySignFlipS
+import QOU.Transcendental.Nuclear.BarOddLadderShape.HasDerivAtSAtQstar
 import QOU.Transcendental.Nuclear.BetaVertexBudget
 import QOU.Transcendental.Nuclear.BohrWheelerSpheroidShapeFactors
 import QOU.Transcendental.Nuclear.BondDecayRates
