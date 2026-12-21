@@ -16,10 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-electron-knot",
     "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link",
-    "papers/quantum-observable-universe/blocks/prop-torus-hopf-stability",
-    "papers/quantum-observable-universe/blocks/rem-electron-shells-hopf",
-    "papers/quantum-observable-universe/blocks/conj-hydrogen-shell-writhe",
-    "papers/quantum-observable-universe/blocks/rem-hydrogen-orbitals"
+    "papers/quantum-observable-universe/blocks/prop-torus-hopf-stability"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-two-component-seifert-orbital-and-spin-stats"

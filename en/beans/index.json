@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2082,
+      "count": 2081,
       "unit": "open beans"
     }
   },
@@ -72406,7 +72406,7 @@
     {
       "id": "qou-mx63",
       "title": "matrix-use ratchet: 9 unbaselined entries on main (PRs 15489, 15821)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "",
@@ -119779,8 +119779,8 @@
         "page": "qou-zfm0/"
       }
     ],
-    "orphanOpen": 35,
-    "openTotal": 2082,
+    "orphanOpen": 34,
+    "openTotal": 2081,
     "coveredOpen": 2030,
     "duplicateIds": 0
   }

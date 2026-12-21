@@ -82,22 +82,22 @@
     {
      "path": "folio/quantum-observable-universe/observations",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/9c307f8d4148c41742d6cf72df9e0e38a9a2d96d/folio/quantum-observable-universe/observations"
+     "href": "https://github.com/litlfred/qou/tree/717c6e2c3e243a450420a9a89efa5e1ae1d34974/folio/quantum-observable-universe/observations"
     },
     {
      "path": "folio/quantum-observable-universe/eightfold-way",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9c307f8d4148c41742d6cf72df9e0e38a9a2d96d/folio/quantum-observable-universe/eightfold-way"
+     "href": "https://github.com/litlfred/qou/tree/717c6e2c3e243a450420a9a89efa5e1ae1d34974/folio/quantum-observable-universe/eightfold-way"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9c307f8d4148c41742d6cf72df9e0e38a9a2d96d/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
+     "href": "https://github.com/litlfred/qou/tree/717c6e2c3e243a450420a9a89efa5e1ae1d34974/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/EightfoldWay",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9c307f8d4148c41742d6cf72df9e0e38a9a2d96d/folio/quantum-observable-universe/lean/QOU/Transcendental/EightfoldWay"
+     "href": "https://github.com/litlfred/qou/tree/717c6e2c3e243a450420a9a89efa5e1ae1d34974/folio/quantum-observable-universe/lean/QOU/Transcendental/EightfoldWay"
     }
    ]
   }

@@ -23,7 +23,6 @@
   "label": "prose:cohomological-embedding-chebyshev-genus-intro",
   "kind": "prose",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-photon",
     "papers/quantum-observable-universe/blocks/prop-bring-orbifold-signatures"
   ],
   "text": "cohomological-embedding-chebyshev-genus-intro.md",
@@ -61,10 +60,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-cohomological-embedding-chebyshev-genus-intro</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:cohomological-embedding-chebyshev-genus-intro">en/quantum-observable-universe/#prose:cohomological-embedding-chebyshev-genus-intro</a>.</p>
 <section class="fa-node-text">
-<p>Two finiteness questions were left open by the photon section and the torus-knot generator set: how deep the photon filtration of <code class="language-math math-inline">H_n(q)</code> must go, and how the genus-four cutoff on torus knots is mirrored inside the Hecke algebra. This section records the first as a conjecture and answers the second.</p>
-<p><a href="../../../../../en/quantum-observable-universe/#conj:photon-stopping-depth">The photon stopping-depth conjecture</a> asserts that the proved upper bound <code class="language-math math-inline">\lfloor n^2/4 \rfloor</code> is attained. The main result is <a href="../../../../../en/quantum-observable-universe/#prop:cohomological-embedding">the cohomological embedding</a>. Its embeddability criterion compares the Seifert genus <code class="language-math math-inline">(r-1)(s-1)/2</code> of <code class="language-math math-inline">T_{r,s}</code> with the genus of the surface; under the stated admissibility hypothesis (<code class="language-math math-inline">T_{2,3}</code> and <code class="language-math math-inline">T_{2,9}</code> embeddable, <code class="language-math math-inline">T_{2,11}</code> not) it forces genus four and lists six embeddable torus knots, and it shows that their Jones evaluations span at most four of the five irreducible characters of <code class="language-math math-inline">H_2(q) \oplus H_3(q)</code>. <a href="../../../../../en/quantum-observable-universe/#rem:cohomological-embedding-hodge">A remark</a> matches the Hodge decomposition of <code class="language-math math-inline">\Sigma_4</code> with the knot table. <a href="../../../../../en/quantum-observable-universe/#thm:embeddability-closure">Embeddability closure</a> shows that the cutoff survives Hopf linkings and colour-tube threadings, because those moves do not change components; arbitrary crossing changes are excluded, since they reach knots of every genus.</p>
+<p>The torus-knot generator set leaves a finiteness question: how the genus-four cutoff on torus knots is mirrored inside the Hecke algebra. This section answers it.</p>
+<p>The main result is <a href="../../../../../en/quantum-observable-universe/#prop:cohomological-embedding">the cohomological embedding</a>. Its embeddability criterion compares the Seifert genus <code class="language-math math-inline">(r-1)(s-1)/2</code> of <code class="language-math math-inline">T_{r,s}</code> with the genus of the surface; under the stated admissibility hypothesis (<code class="language-math math-inline">T_{2,3}</code> and <code class="language-math math-inline">T_{2,9}</code> embeddable, <code class="language-math math-inline">T_{2,11}</code> not) it forces genus four and lists six embeddable torus knots, and it shows that their Jones evaluations span at most four of the five irreducible characters of <code class="language-math math-inline">H_2(q) \oplus H_3(q)</code>. <a href="../../../../../en/quantum-observable-universe/#rem:cohomological-embedding-hodge">A remark</a> matches the Hodge decomposition of <code class="language-math math-inline">\Sigma_4</code> with the knot table. <a href="../../../../../en/quantum-observable-universe/#thm:embeddability-closure">Embeddability closure</a> shows that the cutoff survives Hopf linkings and colour-tube threadings, because those moves do not change components; arbitrary crossing changes are excluded, since they reach knots of every genus.</p>
 <p>The algebraic side has two parts. Counting gives <a href="../../../../../en/quantum-observable-universe/#lem:genus-from-hecke-completeness">genus from Hecke completeness</a>: four is the least genus at which embeddable torus knots on two and three strands are at least as many as the five irreducibles. Rank gives the obstruction to completeness: <a href="../../../../../en/quantum-observable-universe/#rem:torus-evaluation-block-rank">the evaluation matrix is block-diagonal</a>, so the count does not yield a basis. Finally <a href="../../../../../en/quantum-observable-universe/#lem:chebyshev-degree-genus">the Chebyshev degree lemma</a> shows that the Hecke coefficient of <code class="language-math math-inline">T_{2,p}</code> has degree <code class="language-math math-inline">(p-1)/2</code> in <code class="language-math math-inline">u = s^2</code>, the Seifert genus, which is the input for the genus-ideal filtration of the next section.</p>
-<div class="fa-block fa-block-conjecture" markdown="1">
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/cohomological-embedding-chebyshev-genus-intro.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/cohomological-embedding-chebyshev-genus-intro.md</a>.</p>
@@ -72,7 +71,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prose:cohomological-embedding-chebyshev-genus-intro</dd>
 <dt>kind</dt><dd>prose</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-photon</li><li>papers/quantum-observable-universe/blocks/prop-bring-orbifold-signatures</li></ul></dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-bring-orbifold-signatures</dd>
 <dt>text</dt><dd>cohomological-embedding-chebyshev-genus-intro.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

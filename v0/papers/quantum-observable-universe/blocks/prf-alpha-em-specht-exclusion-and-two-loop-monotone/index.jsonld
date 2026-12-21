@@ -17,9 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-alpha-em-specht-exclusion-and-two-loop-monotone",
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
-    "papers/quantum-observable-universe/blocks/prop-em-coupling-projection",
-    "papers/quantum-observable-universe/blocks/conj-em-coupling-bring-zero-mode",
-    "papers/quantum-observable-universe/blocks/conj-photon-ir-zero-mode-bring"
+    "papers/quantum-observable-universe/blocks/prop-em-coupling-projection"
   ],
   "leanRef": "qou:QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop.alpha_em_specht_and_two_loop_monotone_package",
   "leanVerified": true,

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-nuclear-surface-symmetry-skin-and-alpha-quartet-probe",
       "title": "Produce surface-symmetry-skin-and-alpha-quartet.witness.json",
-      "description": "Run the computation `computations/nuclear/surface_symmetry_skin_and_alpha_quartet_probe.py`, which writes `computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/surface-symmetry-skin-and-alpha-quartet-comparison.ts`, `folio/quantum-observable-universe/observations/surface-symmetry-skin-and-alpha-quartet.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/nuclear/surface_symmetry_skin_and_alpha_quartet_probe.py`, which writes `computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/surface-symmetry-skin-and-alpha-quartet-comparison.ts`, `folio/quantum-observable-universe/particles-defined/surface-symmetry-skin-and-alpha-quartet.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -3308,7 +3308,7 @@
       "post": {
         "operationId": "produce-canonical-mass-table-extended",
         "summary": "Produce canonical-mass-table-extended.witness.json",
-        "description": "Run the computation `computations/canonical_mass_table_extended.py`, which writes `computations/canonical-mass-table-extended.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.ts`, `folio/quantum-observable-universe/mass-theory/hecke-mass-trace.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/canonical_mass_table_extended.py`, which writes `computations/canonical-mass-table-extended.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.ts`, `folio/quantum-observable-universe/mass-theory/hecke-mass-trace.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -3351,7 +3351,7 @@
           "compute-integration-watcher"
         ],
         "x-selection": {
-          "when": "Refreshing or parity-checking `computations/canonical-mass-table-extended.witness.json` via `computations/canonical_mass_table_extended.py` (wired from `folio/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.ts`, `folio/quantum-observable-universe/mass-theory/hecke-mass-trace.ts`).",
+          "when": "Refreshing or parity-checking `computations/canonical-mass-table-extended.witness.json` via `computations/canonical_mass_table_extended.py` (wired from `folio/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.ts`, `folio/quantum-observable-universe/mass-theory/hecke-mass-trace.ts`).",
           "limits": "Writes to a shared witness path also referenced by a companion script; run only the approved producer for the target block.",
           "cost": "Single Python producer run (`python3 -u`)."
         }
@@ -3666,7 +3666,7 @@
       "post": {
         "operationId": "produce-chemistry-row2-coulson-bent-probe",
         "summary": "Produce row2-coulson-bent.witness.json",
-        "description": "Run the computation `computations/chemistry/row2_coulson_bent_probe.py`, which writes `computations/chemistry/row2-coulson-bent.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/row2-coulson-bent-and-bcs-alpha-preformation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/chemistry/row2_coulson_bent_probe.py`, which writes `computations/chemistry/row2-coulson-bent.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/particles-defined/row2-coulson-bent-and-bcs-alpha-preformation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -4154,7 +4154,7 @@
       "post": {
         "operationId": "produce-cosmology-jwst-lrd-q-throat-95dps",
         "summary": "Produce jwst-lrd-q-throat.witness.json",
-        "description": "Run the computation `computations/cosmology/jwst_lrd_q_throat_95dps.py`, which writes `computations/cosmology/jwst-lrd-q-throat.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/predicted-spectra/gabriels-horn-differential-redshift-comparison.ts`, `folio/quantum-observable-universe/predicted-spectra/gabriels-horn-differential-redshift.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/cosmology/jwst_lrd_q_throat_95dps.py`, which writes `computations/cosmology/jwst-lrd-q-throat.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/predicted-spectra/gabriels-horn-differential-redshift-comparison.ts`, `folio/quantum-observable-universe/gravity-spacetime/gabriels-horn-differential-redshift.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -7796,7 +7796,7 @@
       "post": {
         "operationId": "produce-nuclear-surface-symmetry-skin-and-alpha-quartet-probe",
         "summary": "Produce surface-symmetry-skin-and-alpha-quartet.witness.json",
-        "description": "Run the computation `computations/nuclear/surface_symmetry_skin_and_alpha_quartet_probe.py`, which writes `computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/surface-symmetry-skin-and-alpha-quartet-comparison.ts`, `folio/quantum-observable-universe/observations/surface-symmetry-skin-and-alpha-quartet.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/nuclear/surface_symmetry_skin_and_alpha_quartet_probe.py`, which writes `computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/surface-symmetry-skin-and-alpha-quartet-comparison.ts`, `folio/quantum-observable-universe/particles-defined/surface-symmetry-skin-and-alpha-quartet.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -9010,7 +9010,7 @@
       "post": {
         "operationId": "produce-probes-alpha-em-specht-and-form-b-c-monotone-probe",
         "summary": "Produce alpha-em-specht-and-form-b-c-monotone-probe.witness.json",
-        "description": "Run the computation `computations/probes/alpha_em_specht_and_form_b_c_monotone_probe.py`, which writes `computations/probes/alpha-em-specht-and-form-b-c-monotone-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.ts`, `folio/quantum-observable-universe/predicted-spectra/alpha-em-specht-exclusion-and-two-loop-monotone.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/alpha_em_specht_and_form_b_c_monotone_probe.py`, which writes `computations/probes/alpha-em-specht-and-form-b-c-monotone-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.ts`, `folio/quantum-observable-universe/mass-theory/alpha-em-specht-exclusion-and-two-loop-monotone.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -10142,7 +10142,7 @@
       "post": {
         "operationId": "produce-probes-em-coupling-projection-probe",
         "summary": "Produce em-coupling-projection-probe.witness.json",
-        "description": "Run the computation `computations/probes/em_coupling_projection_probe.py`, which writes `computations/probes/em-coupling-projection-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/predicted-spectra/em-coupling-projection.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/em_coupling_projection_probe.py`, which writes `computations/probes/em-coupling-projection-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/em-coupling-projection.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -12910,7 +12910,7 @@
       "post": {
         "operationId": "produce-probes-spectrahedral-phase-collapse-frame-probe",
         "summary": "Produce spectrahedral-phase-collapse-frame-probe.witness.json",
-        "description": "Run the computation `computations/probes/spectrahedral_phase_collapse_frame_probe.py`, which writes `computations/probes/spectrahedral-phase-collapse-frame-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/spectrahedral_phase_collapse_frame_probe.py`, which writes `computations/probes/spectrahedral-phase-collapse-frame-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -13150,7 +13150,7 @@
       "post": {
         "operationId": "produce-probes-two-component-seifert-orbital-spin-stats-probe",
         "summary": "Produce two-component-seifert-orbital-spin-stats-probe.witness.json",
-        "description": "Run the computation `computations/probes/two_component_seifert_orbital_spin_stats_probe.py`, which writes `computations/probes/two-component-seifert-orbital-spin-stats-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/predicted-spectra/two-component-seifert-orbital-and-spin-stats.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/two_component_seifert_orbital_spin_stats_probe.py`, which writes `computations/probes/two-component-seifert-orbital-spin-stats-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/knots-particles-confinement/two-component-seifert-orbital-and-spin-stats.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -13350,7 +13350,7 @@
       "post": {
         "operationId": "produce-probes-weak-kms-passivity-couplings-and-tau-n-probe",
         "summary": "Produce weak-kms-passivity-couplings-and-tau-n-probe.witness.json",
-        "description": "Run the computation `computations/probes/weak_kms_passivity_couplings_and_tau_n_probe.py`, which writes `computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/weak_kms_passivity_couplings_and_tau_n_probe.py`, which writes `computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/weak-kms-passivity-and-neutron-lifetime.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -16018,7 +16018,7 @@
       "post": {
         "operationId": "produce-spectral-decomposition-qvalue-d",
         "summary": "Produce spectral-decomposition-qvalue-d.witness.json",
-        "description": "Run the computation `computations/spectral_decomposition_qvalue_d.py`, which writes `computations/spectral-decomposition-qvalue-d.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/spectral_decomposition_qvalue_d.py`, which writes `computations/spectral-decomposition-qvalue-d.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/spectral-decomposition-qvalue.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -16118,7 +16118,7 @@
       "post": {
         "operationId": "produce-standard-model-coupled-qou-beyond-sm-predictive-probe",
         "summary": "Produce coupled-qou-beyond-sm-predictive.witness.json",
-        "description": "Run the computation `computations/standard_model/coupled_qou_beyond_sm_predictive_probe.py`, which writes `computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system-comparison.ts`, `folio/quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/standard_model/coupled_qou_beyond_sm_predictive_probe.py`, which writes `computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system-comparison.ts`, `folio/quantum-observable-universe/sm-forces-and-charges/coupled-qou-beyond-sm-predictive-system.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -16310,7 +16310,7 @@
       "post": {
         "operationId": "produce-standard-model-miyazawa-mu-twostage-mb-and-cat6-scales-probe",
         "summary": "Produce miyazawa-mu-twostage-mb-and-cat6-scales.witness.json",
-        "description": "Run the computation `computations/standard_model/miyazawa_mu_twostage_mb_and_cat6_scales_probe.py`, which writes `computations/standard_model/miyazawa-mu-twostage-mb-and-cat6-scales.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison.ts`, `folio/quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/standard_model/miyazawa_mu_twostage_mb_and_cat6_scales_probe.py`, which writes `computations/standard_model/miyazawa-mu-twostage-mb-and-cat6-scales.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison.ts`, `folio/quantum-observable-universe/particles-defined/miyazawa-mec-twostage-mb-and-cat6-pion-scales.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],

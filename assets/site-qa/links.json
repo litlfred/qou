@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 103182,
+ "pages": 103183,
  "unresolved": [
   {
    "page": "en/python-api/qou_substrate/particles.html",
@@ -133,10 +133,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-cpt-d6-d7-d8-closure/index.html",
    "href": "../../../../../en/brings-surface/c-from-color-flavor-swap.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-fcc-site-sum-ball-limit/index.html",
-   "href": "../../../../../en/quantum-observable-universe/site-packed-charge.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-p-from-braid-mirror/index.html",

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-weak-kms-passivity-couplings-and-tau-n-probe",
       "title": "Produce weak-kms-passivity-couplings-and-tau-n-probe.witness.json",
-      "description": "Run the computation `computations/probes/weak_kms_passivity_couplings_and_tau_n_probe.py`, which writes `computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/weak_kms_passivity_couplings_and_tau_n_probe.py`, which writes `computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/weak-kms-passivity-and-neutron-lifetime.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

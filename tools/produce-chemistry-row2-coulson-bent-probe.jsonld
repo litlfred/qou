@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-chemistry-row2-coulson-bent-probe",
       "title": "Produce row2-coulson-bent.witness.json",
-      "description": "Run the computation `computations/chemistry/row2_coulson_bent_probe.py`, which writes `computations/chemistry/row2-coulson-bent.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/row2-coulson-bent-and-bcs-alpha-preformation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/chemistry/row2_coulson_bent_probe.py`, which writes `computations/chemistry/row2-coulson-bent.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/particles-defined/row2-coulson-bent-and-bcs-alpha-preformation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

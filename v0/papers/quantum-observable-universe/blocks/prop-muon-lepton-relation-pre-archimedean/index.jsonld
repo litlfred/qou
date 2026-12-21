@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "The lepton relation for the muon before the archimedean step",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-muon-lepton-relation",
     "papers/quantum-observable-universe/blocks/prop-pre-archimedean-figure-eight-bloch-class",
     "papers/quantum-observable-universe/blocks/rem-vol41-from-connector"
   ],

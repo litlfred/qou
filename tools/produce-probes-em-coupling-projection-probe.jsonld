@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-em-coupling-projection-probe",
       "title": "Produce em-coupling-projection-probe.witness.json",
-      "description": "Run the computation `computations/probes/em_coupling_projection_probe.py`, which writes `computations/probes/em-coupling-projection-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/predicted-spectra/em-coupling-projection.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/em_coupling_projection_probe.py`, which writes `computations/probes/em-coupling-projection-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/em-coupling-projection.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

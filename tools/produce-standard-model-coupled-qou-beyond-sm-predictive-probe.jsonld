@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-standard-model-coupled-qou-beyond-sm-predictive-probe",
       "title": "Produce coupled-qou-beyond-sm-predictive.witness.json",
-      "description": "Run the computation `computations/standard_model/coupled_qou_beyond_sm_predictive_probe.py`, which writes `computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system-comparison.ts`, `folio/quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/standard_model/coupled_qou_beyond_sm_predictive_probe.py`, which writes `computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system-comparison.ts`, `folio/quantum-observable-universe/sm-forces-and-charges/coupled-qou-beyond-sm-predictive-system.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
