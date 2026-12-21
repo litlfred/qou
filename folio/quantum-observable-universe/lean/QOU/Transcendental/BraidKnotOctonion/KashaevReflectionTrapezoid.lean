@@ -45,6 +45,7 @@
 Archimedean step: T2 kashaevErr_add_reflect (the reflected trapezoid error of ∫ log(2 sin)).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevProdEndpoint
+import QOU.Transcendental.BraidKnotOctonion.KashaevProdEndpoint.SumLogTwoSinReflect
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
 
 namespace QOU.Knot.FigureEightVolume

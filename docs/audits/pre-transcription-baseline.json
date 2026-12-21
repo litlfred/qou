@@ -782,7 +782,7 @@
    "stage": 4
   },
   "QOU/Confinement/BalancedIndexCharacter.lean": {
-   "stage": 4
+   "stage": 2
   },
   "QOU/Confinement/BetaEntangledSectorTrace.lean": {
    "stage": 4
@@ -935,7 +935,7 @@
    "stage": 4
   },
   "QOU/Confinement/QBetaChiralitySymmetricPoint.lean": {
-   "stage": 4
+   "stage": 2
   },
   "QOU/Confinement/QBetaIsospinHalfBlind.lean": {
    "stage": 4
@@ -1867,6 +1867,9 @@
   "QOU/Gravity/EinsteinBianchiHalf.lean": {
    "stage": 3
   },
+  "QOU/Gravity/GravitonInvolutionModel.lean": {
+   "stage": 3
+  },
   "QOU/Gravity/PalatiniFrameVariation.lean": {
    "stage": 3
   },
@@ -2282,7 +2285,7 @@
    "stage": 4
   },
   "QOU/MassTheory/BranchLocusStabiliser.lean": {
-   "stage": 4
+   "stage": 2
   },
   "QOU/MassTheory/BranchLocusStabiliserFull.lean": {
    "stage": 4
@@ -2417,7 +2420,7 @@
    "stage": 4
   },
   "QOU/MassTheory/DilationBranchLocusRigidity.lean": {
-   "stage": 4
+   "stage": 2
   },
   "QOU/MassTheory/DoorVParityNoIdentity.lean": {
    "stage": 2
