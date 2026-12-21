@@ -101,7 +101,7 @@ formula is nonlinear in the coupler, so it need not be.
   6 if each pair binds like ²H. MeV: × Q_β(n) scored, × E₀ and × m_e unscored. AME diagnostic only.
 - **Coulomb:** the corpus's derived Coulomb structure is def:coulomb-charge (producer
   computations/charge_coulomb_tn3he_derived.py, EXPLORATORY: Coulomb/strong = tanh(ln q₀) applied to a per-pair
-  pp strong bond B_pp, covering ~31% of the split). The whole-word evaluation defines no per-pair B_pp, so
+  pp strong bond B_pp, covering ~5.9% of the split on the ruled core; ~31% was the superseded grouped word). The whole-word evaluation defines no per-pair B_pp, so
   transferring it would mean building a new term. It is cited and OMITTED, and nothing is fitted.
 - **Threshold:** factor 2 on ⁴He/²H. On FAIL, the negative is recorded in Q1 and binding stays paused. On PASS, a card
   goes to the lead, and the scorecard is not changed.

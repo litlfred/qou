@@ -362,6 +362,7 @@ def main() -> int:
         ]
 
         # Direct 512-state 9-strand cross-check on C2_neg (both pair_std and pair_refl)
+        eps9_mismatches = 0
         for chk_name, chk_left6 in (("pair_std", pair_std), ("pair_refl", pair_refl)):
             w9_full = chk_left6 + [(5, -1)] + v_nuc3
             tr9_p_lp = full_nine_strand_trace_lp(w9_full, w_p)
@@ -379,12 +380,12 @@ def main() -> int:
             eps9_n_fact = sp.together(qi * (DB * Vn3).trace() / (d2 ** 3))
             eps9_p_direct = sp.together(lp_to_sympy(tr9_p_lp, q) / (d2 ** 9))
             eps9_n_direct = sp.together(lp_to_sympy(tr9_n_lp, q) / (d2 ** 9))
-            assert sp.simplify(eps9_p_fact - eps9_p_direct) == 0
-            assert sp.simplify(eps9_n_fact - eps9_n_direct) == 0
+            eps9_mismatches += int(sp.simplify(eps9_p_fact - eps9_p_direct) != 0)
+            eps9_mismatches += int(sp.simplify(eps9_n_fact - eps9_n_direct) != 0)
 
         wb.add_assertion(
             "direct_512_state_nine_strand_C2_neg_factorization_exact",
-            computed=mpf(0),
+            computed=mpf(eps9_mismatches),
             expected=mpf(0),
             tolerance=mpf("1e-70"),
             source="Exact Q[q, q^-1] identity on 9-strand pair_std + C2_neg and pair_refl + C2_neg",

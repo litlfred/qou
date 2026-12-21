@@ -72,7 +72,14 @@ def main() -> int:
     wb = WitnessBuilder("symmetry-energy-routes", engine="mpmath")
     wb.set_description("Symmetry-energy derivation routes (block multiplicity; non-gamma-gamma words): "
                        "what each gives per T^2/A, with no fitted constant. Classical value is comparison only.")
-    wb.add_assertion("route1_count_cancels_in_M", computed="0", expected="0", tolerance="0")
+    # Homogeneity of R^ = phi(1) phi(W^dag W)/phi(W)^2, evaluated: scaling the normaliser by
+    # the sector count C(N,k) rescales phi by 1/C, and ln R^ must not move.
+    phi1, phiWW, phiW = mp.mpf(3), mp.mpf(7), mp.mpf(2)
+    log_r = mp.log(phi1 * phiWW / phiW ** 2)
+    shifts = [abs(mp.log((phi1 / n) * (phiWW / n) / (phiW / n) ** 2) - log_r)
+              for n in (mp.binomial(3 * A, 3 * A // 2) for A in (16, 56, 120, 208))]
+    wb.add_assertion("route1_count_cancels_in_M", computed=mp.nstr(max(shifts), 20), expected="0",
+                     tolerance="1e-50", source="normalised_ratio_scale_invariant (Lean), at sample traces")
     for k, v in {
         "alpha_MeV": mp.nstr(alpha, 20), "kappa_MeV": mp.nstr(kappa, 20),
         "route1_in_M_per_T2_over_A_MeV": "0",

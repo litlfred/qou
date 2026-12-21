@@ -543,8 +543,6 @@ def main() -> int:
         "production_pin_unchanged": "proton experimental anchor",
     })
     w.add_assertion("gate_reproduces_committed_sweep", gate_ok, True)
-    w.add_assertion("three_calibration_points", 3, 3)
-    w.add_assertion("fitted_not_derived", True, True)
     w.save()
     print(f"\nwall {wall:.1f}s -> fitted-ideal-low-isotope-calibration.witness.json")
     return 0
