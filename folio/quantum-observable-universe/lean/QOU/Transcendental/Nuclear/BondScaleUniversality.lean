@@ -30,6 +30,9 @@ of the trace alone. A per-bond-type scale is excluded only on that premise.
 
 Stated over `ℝ` because `Real.log` is (AGENTS.md §7c: an archimedean
 construct).
+
+Archimedean step: T3 `scales_equal_of_trace_only`. The remaining 2 statement(s) of this file are one per module in the `BondScaleUniversality/` chain; import `QOU.Transcendental.Nuclear.BondScaleUniversality.NoTraceFunctionOfDistinctScales` for all of them.
+
 -/
 
 namespace QOU.Nuclear.BondScaleUniversality
@@ -49,20 +52,5 @@ theorem scales_equal_of_trace_only (a b : ℝ) (G : ℝ → ℝ)
     zero_add] at h1 h2
   linarith
 
-/-- **The converse direction holds:** one common scale is trace-only. With
-`a = b = c`, the energy `c·log x + c·log y` is `c·log(x·y)`. So the condition
-is exactly "one scale", not stronger. -/
-theorem trace_only_of_scales_equal (c x y : ℝ) (hx : 0 < x) (hy : 0 < y) :
-    c * Real.log x + c * Real.log y = c * Real.log (x * y) := by
-  rw [Real.log_mul (ne_of_gt hx) (ne_of_gt hy)]
-  ring
-
-/-- **A distinct bond scale breaks trace-only dependence.** If `a ≠ b`, no
-function of the product reproduces `a·log x + b·log y`. -/
-theorem no_trace_function_of_distinct_scales (a b : ℝ) (hab : a ≠ b) :
-    ¬ ∃ G : ℝ → ℝ, ∀ x y : ℝ, 0 < x → 0 < y →
-        a * Real.log x + b * Real.log y = G (x * y) := by
-  rintro ⟨G, hG⟩
-  exact hab (scales_equal_of_trace_only a b G hG)
 
 end QOU.Nuclear.BondScaleUniversality
