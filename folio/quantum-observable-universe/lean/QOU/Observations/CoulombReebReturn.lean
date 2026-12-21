@@ -179,4 +179,64 @@ theorem singlet_round_trip (T : B) (hT : T * T = (σ - σbar) * T + 1) :
 
 end Singlet
 
+/-! ### The chart coordinate has the weight the Wick return needs
+
+`thm:reeb-u1-chart-swap` (heuristic there) gives the torus weights `x : +½`, `y : −½`, so the
+chart coordinate `Z = y x⁻¹` of the contact affine chart has weight `−1`.  In doubled units
+(`x` weight `1`, `y` and `x⁻¹` weight `−1`), `Z` has weight `−2`, and the thermal step
+`σ_q = φ_{q⁻²}` per unit of true weight is the step at `q⁻¹` per doubled unit.  So
+`σ_q Z = q² Z` (`chart_coordinate_thermal`): the chart coordinate is an exchange element of the
+kind `wick_return_eq_thermal` needs.  What stays a premise: that the Coulomb exchange is carried
+by `Z`, and the quantum torus weights themselves. -/
+
+theorem chart_coordinate_thermal {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜] (qU : Rˣ) {y xinv : A}
+    (hy : y ∈ 𝒜 (-1)) (hx : xinv ∈ 𝒜 (-1)) :
+    QOU.Core.ReebWeightGrading.step 𝒜 qU⁻¹ (y * xinv) = ((qU : R) ^ 2) • (y * xinv) := by
+  have hZ : y * xinv ∈ 𝒜 (-2) := by
+    have := SetLike.GradedMul.mul_mem hy hx
+    simpa using this
+  rw [QOU.Core.ReebWeightGrading.step_apply, QOU.Core.ReebWeightGrading.stepMap_of_mem 𝒜 _ hZ]
+  congr 1
+
+/-! ### Colour bar parities (`RESULTS-colour`, C4 and C5) -/
+
+/-- C4: the colour Markov parameter `z`, `z (q² + 1) = q³`, and its bar image
+`z̄ (q⁻² + 1) = q⁻³` have round trip `z z̄ (q + q⁻¹)² = 1`. -/
+theorem markov_round_trip {L : Type*} [CommRing L] [Algebra (Ks δ) L] (z zbar : L)
+    (hz : z * (algebraMap (Ks δ) L (q δ) ^ 2 + 1) = algebraMap (Ks δ) L (q δ) ^ 3)
+    (hzbar : zbar * (algebraMap (Ks δ) L (qinv δ) ^ 2 + 1) = algebraMap (Ks δ) L (qinv δ) ^ 3) :
+    z * zbar * (algebraMap (Ks δ) L (q δ) + algebraMap (Ks δ) L (qinv δ)) ^ 2 = 1 := by
+  set Q := algebraMap (Ks δ) L (q δ)
+  set P := algebraMap (Ks δ) L (qinv δ)
+  have hQP : Q * P = 1 := by simp only [Q, P, ← map_mul, q_mul_qinv, map_one]
+  have e : (Q + P) ^ 2 = (Q ^ 2 + 1) * (P ^ 2 + 1) := by
+    linear_combination (1 - Q * P) * hQP
+  rw [e]
+  calc z * zbar * ((Q ^ 2 + 1) * (P ^ 2 + 1))
+      = (z * (Q ^ 2 + 1)) * (zbar * (P ^ 2 + 1)) := by ring
+    _ = Q ^ 3 * P ^ 3 := by rw [hz, hzbar]
+    _ = 1 := by rw [← mul_pow, hQP, one_pow]
+
+/-- C5: the half-twist eigenvalues `s` and `−s̄` on `3 ⊗ 3` multiply to `−1`, and their sum
+`s − s̄` is bar-odd. -/
+theorem half_twist_eigen_parity :
+    s δ * (-sbar δ) = -1 ∧ bar δ (s δ - sbar δ) = -(s δ - sbar δ) := by
+  refine ⟨by rw [mul_neg, s_mul_sbar], ?_⟩
+  rw [map_sub, bar_root, bar_sbar]; ring
+
+/-- Round trip of `α` (`RESULTS-roundtrip`, T1 and T2): `([9][10])² α ᾱ = 1` and
+`[9][10] (α + ᾱ) = δ² − 2`, both in the vacuum ring. -/
+theorem alpha_norm_trace {L : Type*} [CommRing L] [Algebra (Ks δ) L] (α αbar : L)
+    (hα : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α = algebraMap (Ks δ) L (qinv δ))
+    (hαbar : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * αbar = algebraMap (Ks δ) L (q δ)) :
+    algebraMap (Ks δ) L (qint δ 9 * qint δ 10) ^ 2 * (α * αbar) = 1 ∧
+      algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * (α + αbar)
+        = algebraMap (Ks δ) L (ι δ (δ ^ 2 - 2)) := by
+  set d := algebraMap (Ks δ) L (qint δ 9 * qint δ 10)
+  constructor
+  · calc d ^ 2 * (α * αbar) = (d * α) * (d * αbar) := by ring
+      _ = 1 := by rw [hα, hαbar, ← map_mul, mul_comm, q_mul_qinv, map_one]
+  · rw [mul_add, hα, hαbar, ← map_add, add_comm, q_add_qinv]
+
 end QOU.Observations.CoulombReebReturn
