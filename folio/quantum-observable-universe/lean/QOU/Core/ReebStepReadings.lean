@@ -1,5 +1,6 @@
 import QOU.Core.ReebWeightGrading
 import Mathlib.Tactic.Linarith
+import MathlibExt.HopfGroupLikeAntipode
 
 /-!
 # QOU.Core.ReebStepReadings
@@ -345,11 +346,12 @@ theorem commutant_preserves_weight [NoZeroSMulDivisors R A] (qU : Rˣ) (hq : 1 <
 which every Hopf antipode satisfies), then `S` sends weight `m` to weight `−m`.  This supplies
 the hypothesis of `antipode_charge_neg_one`. -/
 theorem antipode_reverses_weight [NoZeroSMulDivisors R A] (qU : Rˣ) (hq : 1 < (qU : R))
-    (S : A →ₗ[R] A) (hS : ∀ a, S (step 𝒜 qU a) = step 𝒜 qU⁻¹ (S a)) {m : ℤ} {x : A}
+    (S : A → A) (hsmul : ∀ (r : R) (a : A), S (r • a) = r • S a)
+    (hS : ∀ a, S (step 𝒜 qU a) = step 𝒜 qU⁻¹ (S a)) {m : ℤ} {x : A}
     (hx : x ∈ 𝒜 m) : S x ∈ 𝒜 (-m) := by
   set y := S x
   have hy : stepMap 𝒜 qU⁻¹ y = (((qU ^ m : Rˣ)) : R) • y := by
-    rw [← step_apply, ← hS, step_apply, stepMap_of_mem 𝒜 _ hx, map_smul]
+    rw [← step_apply, ← hS, step_apply, stepMap_of_mem 𝒜 _ hx, hsmul]
   have hcomp : ∀ k, k ≠ -m → (DirectSum.decompose 𝒜 y k : A) = 0 := by
     intro k hk
     have h1 := decompose_weightMap 𝒜 (fun n => ((qU⁻¹ ^ n : Rˣ) : R)) y k
@@ -381,5 +383,63 @@ theorem antipode_reverses_weight [NoZeroSMulDivisors R A] (qU : Rˣ) (hq : 1 < (
   exact (DirectSum.decompose 𝒜 y (-m)).2
 
 end Ordered
+
+section HopfPairing
+
+/-! ### From the Hopf pairing to weight reversal
+
+`U` is the quantum enveloping algebra, acting on the coordinate algebra `A` through the Hopf
+pairing, `act g x = x₍₁₎ ⟨x₍₂₎, g⟩`.  The fields of `HopfPairedTorus` are the consequences of the
+pairing that the argument uses: the action is multiplicative and unital, the Cartan group-like
+`K` acts as the torus step `φ_q`, and the antipodes are compatible,
+`S (g ▷ x) = S(g) ▷ S x`, which is `⟨S x, y⟩ = ⟨x, S y⟩` together with `Δ ∘ S = (S ⊗ S) ∘ Δ^op`
+(Klimyk–Schmüdgen, *Quantum Groups and Their Representations*, §1.2.5).  From these and
+`S(K) K = 1` (`HopfAlgebra.antipode_groupLike`), `S ∘ φ_q = φ_{q⁻¹} ∘ S`
+(`HopfPairedTorus.antipode_intertwines`), so the antipode reverses weight
+(`HopfPairedTorus.antipode_reverses`) and the conjugate of a unit charge has weight `−1`
+(`HopfPairedTorus.charge_conjugate_thermal`). -/
+
+variable {R A U : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [Ring A]
+  [Algebra R A] [Ring U] [HopfAlgebra R U]
+variable (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜]
+
+structure HopfPairedTorus (qU : Rˣ) where
+  act : U → A → A
+  act_mul : ∀ (g h : U) (x : A), act (g * h) x = act g (act h x)
+  act_one : ∀ x : A, act 1 x = x
+  K : U
+  K_comul : Coalgebra.comul (R := R) K = K ⊗ₜ[R] K
+  K_counit : Coalgebra.counit (R := R) K = 1
+  K_step : ∀ x : A, act K x = step 𝒜 qU x
+  S : A → A
+  S_smul : ∀ (r : R) (a : A), S (r • a) = r • S a
+  pairing_antipode : ∀ (g : U) (x : A), S (act g x) = act (HopfAlgebra.antipode R g) (S x)
+
+namespace HopfPairedTorus
+
+variable {𝒜} {qU : Rˣ} (P : HopfPairedTorus (U := U) 𝒜 qU)
+
+theorem antipode_K_acts_inverse (z : A) :
+    P.act (HopfAlgebra.antipode R P.K) z = step 𝒜 qU⁻¹ z := by
+  have hSK := (HopfAlgebra.antipode_groupLike (R := R) P.K P.K_comul P.K_counit).1
+  have hz : z = step 𝒜 qU (step 𝒜 qU⁻¹ z) := by
+    rw [step_comp, mul_inv_cancel, step_one_unit]
+  conv_lhs => rw [hz, ← P.K_step, ← P.act_mul, hSK, P.act_one]
+
+theorem antipode_intertwines (x : A) : P.S (step 𝒜 qU x) = step 𝒜 qU⁻¹ (P.S x) := by
+  rw [← P.K_step, P.pairing_antipode, P.antipode_K_acts_inverse]
+
+theorem antipode_reverses [NoZeroSMulDivisors R A] (hq : 1 < (qU : R)) {m : ℤ} {x : A}
+    (hx : x ∈ 𝒜 m) : P.S x ∈ 𝒜 (-m) :=
+  antipode_reverses_weight 𝒜 qU hq P.S P.S_smul P.antipode_intertwines hx
+
+theorem charge_conjugate_thermal [NoZeroSMulDivisors R A] (hq : 1 < (qU : R)) {e : A}
+    (he : e ∈ 𝒜 1) :
+    P.S e ∈ 𝒜 (-1) ∧ thermalStep 𝒜 qU (P.S e) = ((qU : R) ^ 2) • P.S e :=
+  ⟨P.antipode_reverses hq he, thermalStep_weight_neg_one 𝒜 qU (P.antipode_reverses hq he)⟩
+
+end HopfPairedTorus
+
+end HopfPairing
 
 end QOU.Core.ReebStepReadings

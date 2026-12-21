@@ -19,7 +19,8 @@ antipode image of a unit charge (weight `+1`) is the opposite charge, of weight 
    `torus_charge_thermal` applies item 1 to the unit charge `t`.
 
 The antipode property `S(K) = K⁻¹` for a group-like `K`, which `antipode_reverses_weight`
-uses in dual form, is `HopfAlgebra.antipode_groupLike` in `MathlibExt.HopfGroupLikeAntipode`.
+uses in dual form, is `HopfAlgebra.antipode_groupLike` in `MathlibExt.HopfGroupLikeAntipode`;
+the Hopf-pairing derivation is `QOU.Core.ReebStepReadings.HopfPairedTorus`.
 
 No measured value; every ring is a commutative ring.
 -/
