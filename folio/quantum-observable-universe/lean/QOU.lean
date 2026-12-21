@@ -2448,6 +2448,7 @@ import QOU.Nuclear.OhtsukiTowerBarParity
 import QOU.Nuclear.OneDensityOneLength
 import QOU.Nuclear.OneRadiusLawMoments
 import QOU.Nuclear.OneSidedVertexNormalisation
+import QOU.Nuclear.WeakVertexOnTripletChannel
 import QOU.Nuclear.OneStateBAndQ
 import QOU.Nuclear.OptionELevelAcceptanceTest
 import QOU.Nuclear.OrientationProjector
@@ -2459,6 +2460,7 @@ import QOU.Nuclear.PairingSeesCommutator
 import QOU.Nuclear.ParityMapCandidates
 import QOU.Nuclear.ParityModulatedRatio
 import QOU.Nuclear.PauliKineticSymmetryShape
+import QOU.Nuclear.QJucysMurphyContent
 import QOU.Nuclear.WignerContactLaneCoefficient
 import QOU.Nuclear.ZeroRangeChannelWeights
 import QOU.Nuclear.PhaseBlockResolution
@@ -2851,6 +2853,9 @@ import QOU.StandardModel.EWBringDifferentialsExact
 import QOU.StandardModel.EWQuotientFibreTilingN12
 import QOU.StandardModel.EWGenusBudgetCandidates
 import QOU.StandardModel.ElectroweakSectorCanonicalCriteriaN12
+import QOU.StandardModel.EmExponentAbelianShift
+import QOU.StandardModel.EmExponentFromBraidParameters
+import QOU.StandardModel.QuarkCrossingMixedChannels
 import QOU.StandardModel.InvolutionBridgeN12
 import QOU.StandardModel.HopfFramingAndHirzebruchDefect
 import QOU.StandardModel.HurwitzOmegaCyclesImaginaryUnits
