@@ -162,6 +162,26 @@
         "reviewed_at": "2026-12-09T23:34:47.491Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "1-to-1 match verified: lean.ref repointed to alpha_shift_torus_knot_seminormal (using BraidKnotOctonion/AlphaShiftTorus/FullTwistValuation), proving unconditionally on the seminormal Specht modules of H_{m+1}(q) over any valued field with v(q) < 1 that V_{(1^p)} has valuation v(q)^{-k(p-1)} (pole order k(p-1)) and every other partition has strictly smaller valuation, matching alpha-shift-torus-knot-proof.md step for step."
+      },
+      {
+        "field_hash": {
+          "md": "0c7fe45eb881",
+          "ts": "a09bc933899e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:w9p1-proof-narrative-drain-2026-12-09 at 2026-12-09T23:34:47.491Z (md hash bf0eb11f5ac6) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:w9p1-proof-narrative-drain-2026-12-09",
+          "reviewed_at": "2026-12-09T23:34:47.491Z",
+          "md": "bf0eb11f5ac6"
+        }
       }
     ],
     "proof-statement-integrity": [

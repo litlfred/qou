@@ -1,4 +1,4 @@
-**Conjecture (strong charge symmetry on the three-nucleon triangle).** On the fifteen-strand $K_3$ model of ${}^3\mathrm{H}$ and ${}^3\mathrm{He}$, the strong bond conductances are charge symmetric: $\chi_{pp} = \chi_{nn}$.
+On the fifteen-strand $K_3$ model of ${}^3\mathrm{H}$ and ${}^3\mathrm{He}$, the strong bond conductances are charge symmetric: $\chi_{pp} = \chi_{nn}$.
 
 **What is proved.** The endpoint identity $Q_\beta({}^3\mathrm{H}) = Q_\beta(n) - \bigl(B({}^3\mathrm{H}) - B({}^3\mathrm{He})\bigr)$ is kinematic and holds for every binding. Writing each binding as strong minus Coulomb, $Q_\beta({}^3\mathrm{H}) = Q_\beta(n) - \Delta E_C$ holds if and only if the strong bindings are equal, and on $K_3$ the conjecture gives that equality.
 

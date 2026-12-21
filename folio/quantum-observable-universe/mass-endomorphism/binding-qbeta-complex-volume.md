@@ -16,7 +16,7 @@ $\mathbb{V}(K) = \mathrm{Vol}(K) + i\,\mathrm{CS}(K)$ \cite{neumann-zagier1985},
 computed simplicially as a sum of Rogers dilogarithms of the tetrahedron
 parameters \cite[Thm. 1]{neumann-cspaper}.*
 
-## The one object
+**The one object**
 
 Categorically — **no braid words**. For a confined knot $K$:
 
@@ -49,14 +49,15 @@ $$
 
 the per-partition object of the canonical binding
 ([Categorical mass as Markov trace](#prop:categorical-mass-markov)). This describes **any confined knot $K$**.
-The nuclear binding case — a nucleus is a confined nucleon knot,
-factorized sub-object $\mathfrak{p}^{Z}\otimes\mathfrak{n}^{N}$ — forms the
-physical instance $\mathrm{tr}_M(\mathcal{M}) = \mathrm{tr}_M(W_{\text{atom}})$
-of the canonical binding. Read over $\mathbb{C}$ the defect carries **one
+When $K$ is the closure of an atom word $W_{\text{atom}}$, whose factorized
+sub-object is a tensor product $\mathfrak{p}^{Z}\otimes\mathfrak{n}^{N}$ of the two
+three-strand blocks, this is the instance
+$\mathrm{tr}_M(\mathcal{M}) = \mathrm{tr}_M(W_{\text{atom}})$ of the canonical binding;
+its particle reading is in [Particles](#chap:particles-defined). Read over $\mathbb{C}$ the defect carries **one
 bit more information than either observable alone**: its two
 bar-parities.
 
-## Forcing of Re/Im — the bar-parity = the complexification
+**Forcing of Re/Im — the bar-parity = the complexification**
 
 Write $q = e^{\lambda}$, $\lambda = \log q$. The two crossing
 eigenvalues $q, -q^{-1}$ split as
@@ -83,7 +84,7 @@ The mass/binding channel provides the **volume** (real, $\cosh$) part; the
 decay channel provides the **Chern–Simons** (imaginary, $\sinh$) part of the
 same $\mathfrak{V}$.
 
-## Established results, and the fibre-level caveat
+**Established results, and the fibre-level caveat**
 
 - **Proved (algebra).** The bar-parity decomposition
   $\tfrac{q+q^{-1}}{2}\pm\tfrac{q-q^{-1}}{2} = q^{\pm1}$ holds over any
@@ -115,20 +116,20 @@ same $\mathfrak{V}$.
   $\mathrm{Vol}$ and $\mathrm{CS}$ are separately real.
 
 
-## The open single-$\mathfrak{V}$ assembly and the $\zeta_4$-faithfulness constraint
+**The open single-$\mathfrak{V}$ assembly and the $\zeta_4$-faithfulness constraint**
 
 The complex-volume model $V_0(z) = \cosh z + i\sinh z$ satisfies the **$\zeta_4$-partner relation**: $V_0(z + i\pi/2) = -\cosh z + i\sinh z$, exactly negating the bar-even (binding) channel while keeping the bar-odd ($Q_\beta$) channel. The full $\zeta_4$-orbit decomposes the model into exactly the two **faithful** eigencomponents (trivial and sign isotypes vanish).
 
 **Constraint on the open assembly:** Any candidate physical assembly $\mathfrak{V}$ must be **$\zeta_4$-faithful** (supported entirely on the $\pm i$ characters of $\mathbb{Z}_4$). A candidate with a nonzero orbit sum or sign isotype is falsified. This structural consequence forces $\zeta_4^2 = -1$ on the assembly, providing non-degenerate conditional content for the conjecture class.
 
 
-## The open Stage-C $\sigma_3$-lift obligation
+**The open Stage-C $\sigma_3$-lift obligation**
 
 The holomorphic tie hypothesis demands that a **single** Askey-Wilson three-term recurrence carries both the binding (bar-even) and $Q_\beta$ (bar-odd) ladders. This implies the Casoratian $W_k$ of the two ladders maintains a constant sign pattern forced by the recurrence parameters.
 
 **Constraint on the lift:** The categorical $\sigma_3$-lift $\Lambda \in H_4(q)$ of the decay operator must supply genuine $c_4$ rungs that satisfy this sign constraint. Any valid lift that leads to a sign-incompatible Casoratian $W_3 \le 0$ (given $W_2 > 0$) refutes the one-recurrence identification, serving as a parameter-free kill-test on candidate objects.
 
-## The S channel through $\Phi_b$ (conditional wiring)
+**The S channel through $\Phi_b$ (conditional wiring)**
 
 For the bar-odd S observable ($S = c_3 + \mathrm{Vol}(4_1)$), the
 conjecture's decay side takes the concrete form
@@ -146,9 +147,9 @@ readout is the pure phase $e^{i\,\mathrm{CS}(u(q_0))}$; and *if* $S$ flips
 sign between the anchors, that forces an aether point $q^{*}$
 where $\mathrm{Im}\,\mathfrak{V}(u(q^{*})) = 0$ — the deformed complex
 volume purely real. This last is **conditional on a sign flip the data
-does not establish**: each anchor value carries a CAL-3 propagated
+does not establish**: each anchor value carries a $\mathrm{Cal}_\pi$ propagated
 uncertainty of $\pm 1.26$ ($130\times$ / $32\times$ the value); only the swing
-$S(\text{muon}) - S(\text{proton})$ is resolved (the cross-anchor $c_3$
+of $S$ between the two anchors is resolved (the cross-anchor $c_3$
 difference, with $\mathrm{Vol}(4_1)$ cancelled). So it is a conditional
 structural statement, not an established prediction. This makes precise that $\Phi_b$ touches binding **only**
 through this channel: remove the deformed-volume channel hypothesis and
@@ -163,25 +164,25 @@ fixed-phase ($\mathrm{Re},\mathrm{Im} \propto d$), phase-crossing
 transverse-constant ($\mathrm{Re} \propto d$, $\mathrm{Im}$ anchor-constant),
 with $d = q - q^{*}$ — are **refuted**: each is even in $d$, hence the same
 sign on both sides of $q^{*}$, so none can produce a sign flip
-$S(\text{muon}) > 0 > S(\text{proton})$ *were one present*. The surviving
+of $S$ between the two anchors *were one present*. The surviving
 necessary condition is that $u(q_0)$ must cross the diagonal
 $|\mathrm{Re}\,u| = |\mathrm{Im}\,u|$ between the anchors; $u(q_0)$ itself
 stays open. The measured values enter none of these derivations, and the individual anchor signs are not resolved by the data; the resolved
-target is the swing $S(\text{muon}) - S(\text{proton})$, and the onward
+target is the swing of $S$ between the two anchors, and the onward
 identification of this channel with the resurgent monodromy datum
 $A_\omega$ is unsupported (no literature; integrality) and not carried.
 
-## Computational corroboration
+**Computational corroboration**
 
 The two channels construct distinct real components of one object: the
-$E_0\cdot|\Delta(\mathrm{net})|$ **net-route** (the bar-even, binding-like
-$E_0\cdot\Delta(\mathrm{tr})$) provides a precision-ladder $c_2 \approx -8.0$,
+bar-even, binding-like route $E_0\cdot\Delta(\mathrm{tr})$ provides a
+precision-ladder $c_2^{\mathrm{even}} \approx -7.459$,
 whereas the canonical $c_2 = -1$ lives in the bar-odd $\mathrm{tr}_M$
 **brane-tower** ladder. Two different real $c_2$'s for
 the two parities align with Re/Im components of one complex
 $c_2$.
 
-## Corollary — one story, and one proof
+**Corollary — one story, and one proof**
 
 Conditional on the unification, the framework's mass/binding chapter and
 its $\beta$-decay chapter form **one derivation**: compute the complex
@@ -203,7 +204,7 @@ once (the $c_k$-ladder mechanism). The
 $\mathbb{C}$/Re–Im picture forms the archimedean instance ($\sigma=$ complex
 conjugation).
 
-## Channel recurrences over categorical $R$, and the rotation between them
+**Channel recurrences over categorical $R$, and the rotation between them**
 
 The two channels carry explicit three-term recurrences, stated in the same
 generic setting (commutative ring $R$ with bar involution $\sigma$, never

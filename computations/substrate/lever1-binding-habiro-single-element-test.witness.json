@@ -1,30 +1,48 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-29T11:36:23.307127+00:00",
-  "commitSha": "a63a9642b80badff001cfa418f19df3b61104d40",
-  "assertions": [],
+  "computedAt": "2026-12-15T23:05:20.271546+00:00",
+  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "assertions": [
+    {
+      "name": "q_involution_recurrence_exact_at_m2_m3_and_opens_at_m4",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "D(m) = S(m) - (S(m-1) + [m-1]_q S(m-2)) vanishes for m in {2, 3} and opens at m = 4"
+    },
+    {
+      "name": "heldout_falsifies_order1_single_qhypergeometric_ansatz_up_to_bideg_3_3",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact held-out polynomial nullspace verification on D(m) and L(m) through m = 10 (Stage 6, bean z2bn)"
+    }
+  ],
   "allPassed": true,
   "durationMs": 0,
   "computation": "lever1-binding-habiro-single-element-test",
   "scriptFile": "lever1_binding_habiro_single_element_test.py",
-  "scriptHash": "e69ebf639722",
-  "scriptCommitSha": "ab8268c14522a812f28d3da419909e8321ed8c5f",
+  "scriptHash": "b0b6130262d7",
+  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "825fe60e51bf0442"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -39,7 +57,7 @@
     "script": "computations/substrate/lever1_binding_habiro_single_element_test.py"
   },
   "params": {
-    "q0": "1.10997858275138",
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
     "MMAX": 10
   },
   "D_nonzero_indices": [

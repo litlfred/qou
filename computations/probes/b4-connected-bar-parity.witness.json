@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T09:18:36.833593+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-15T23:58:17.429107+00:00",
+  "commitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
   "assertions": [
     {
       "name": "z_is_bar_even",
@@ -27,23 +27,24 @@
   "durationMs": 0,
   "computation": "b4-connected-bar-parity",
   "scriptFile": "b4_connected_bar_parity_probe.py",
-  "scriptHash": "39aac5042824",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "ba49dabe6b32",
+  "scriptCommitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -81,7 +82,7 @@
     "scoping": "docs/scope/2026-07-05-gap-a4-ursell-operator-magnitude-scoping.md §3",
     "bar_framework": "computations/binding_bar_even_odd_probe.py (retained/emitted)"
   },
-  "auditOnly": true,
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "auditOnly": true
 }

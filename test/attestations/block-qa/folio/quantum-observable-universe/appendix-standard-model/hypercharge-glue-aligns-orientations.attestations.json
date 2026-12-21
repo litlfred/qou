@@ -24,6 +24,24 @@
         "reviewed_at": "2026-12-07T23:35:58.902Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "notes": "Exposition: ok. HyperchargeWittOrientation.lean:74-75 `Isotropic (qor e₃ e₂ eY) (diagFamily n) ↔ (e₃ = e₂ ∧ e₂ = eY) ∧ (n = 5 ∨ n = -5)` matches md:1 isotropy iff aligned and n=±5; qor (l.62-65) is exactly ε₃20a²+ε₂15b²+ε_Y n² over 60. Order>2 claim: su3_order_gt_two (l.49) / su2_order_gt_two (l.55) prove no nonzero isotropic element of the doubled forms; 'no Lagrangian ⇒ class ≠ 0' is the cited DMNO criterion, stated in the narrative. No sorry/axiom; decide +kernel over finite ZMod data, not baked in. Minor: narrative checks only q(1,1,n)=0 while Lean checks all six multiples; the step q(jx)=j²q(x) is unstat"
+      },
+      {
+        "field_hash": {
+          "md": "fd57017a2ad6",
+          "ts": "1f2c39e1ddac",
+          "lean": "2c9bd57519c1",
+          "lean_statement": "f8b9e19235d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:35:51.165Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
       }
     ]
   }

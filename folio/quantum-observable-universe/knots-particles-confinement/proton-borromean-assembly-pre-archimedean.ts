@@ -1,0 +1,24 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:proton-borromean-assembly-pre-archimedean",
+  title: "The proton identity before the archimedean step",
+  lean: { ref: "qou:QOU.MassTheory.ProtonRelation.ProtonBlochRelation.toProtonIdentity" },
+  uses: [
+    "conj:proton-borromean-assembly",
+    "prop:muon-lepton-relation-pre-archimedean",
+    "prop:pre-archimedean-figure-eight-bloch-class",
+    "def:f-bor-borromean-observable",
+    "rem:calibration-inputs",
+  ],
+  cites: ["neumann-zagier1985", "thurston1978", "zagier-dilogarithm"],
+  tags: ["proton-mass", "muon-mass", "bloch-group", "pre-archimedean", "ring-first"],
+  proofs: ["prf:proton-borromean-assembly-pre-archimedean"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-15",
+      body: "Owner \"go\" 2026-12-15 on the card option \"Restate small, then attack\" (thread \"Plan the attack on the proton mass law\"; plan https://claude.ai/artifact/W5YcsxqbHULaYF8rSXmrGd). Lean `QOU/MassTheory/ProtonBlochRelation.lean`, stacked on PR 14627. The restated identity has no instance; conj:proton-borromean-assembly stays a conjecture, 12 stays a fitted input, F_Bor stays a parameter. Bean qou-w9n2.",
+    },
+  ],
+});

@@ -33,6 +33,14 @@
     "P2_rate_to_8G_from_above_final_gap": 0.02224407241996751,
     "P3_argmax_near_three_quarters": 0.7497500833055648
   },
-  "scriptHash": "cbe616e17daa",
-  "generatedAt": "2026-07-26T19:30:47.290250+00:00"
+  "scriptHash": "b6d5597959ef",
+  "generatedAt": "2026-12-19T07:11:03.887689+00:00",
+  "scriptFile": "borromean_kashaev_positive_sum_probe.py",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "commitSha": "2d538c3f2bb2ed90f668b58f8c3015da235019fa",
+  "engine": "python",
+  "computedAt": "2026-12-19T07:11:04.160346+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

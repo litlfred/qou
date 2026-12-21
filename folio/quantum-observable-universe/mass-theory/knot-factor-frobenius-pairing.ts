@@ -4,13 +4,13 @@ export default conjecture({
   label: "conj:knot-factor-frobenius-pairing",
   title:
     "Knot factor as Frobenius self-pairing ratio",
-  lean: { ref: "qou:QOU.BraidKnot.HeckeFunctional.markovKnotFactor",
+  lean: { ref: "qou:QOU.BraidKnot.HeckeFunctional.Canonical.markovKnotFactorC",
     validation: "not_checked",
   },
   uses: [
-    "conj:nuclear-knot-classification",
+    "conj:nuclear-word-classification",
     "rem:fibre-functor-rigidity",
-    "conj:confinement-frobenius-reciprocity",
+    "ident:confinement-frobenius-reciprocity",
     "def:q-casimir",
     "rem:adjoint-trace",
     "def:q-heat-equation",

@@ -1,12 +1,19 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:quantum-weyl-colour-swap-is-lusztig",
+export default proposition({
+  label: "prop:quantum-weyl-colour-swap-is-lusztig",
+  renamedFrom: ["conj:quantum-weyl-colour-swap-is-lusztig"],
   title: "The explicit colour swap is Lusztig's quantum Weyl element",
-  tracking: ["qou-qwls"],
+  proofs: ["prf:quantum-weyl-colour-swap-is-lusztig"],
+  lean: { ref: "qou:QOU.Braiding.QuantumWeylColourSwapLusztig.Tw_eq_lusztig" },
   uses: ["prop:quantum-weyl-colour-swap"],
   cites: ["lusztig1993"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-15",
+      body: "Proved and restated as a proposition (bean qou-qwls). Owner card tap 17:43:02Z 2026-12-15, verbatim option \"Yes, open draft PR\" on \"Open a math PR for the two new Lean proofs (Lusztig colour swap, Weinberg collapse)?\" (thread \"Pull back the SM and eightfold-way conjectures\"). Lean: `QOU.Braiding.QuantumWeylColourSwapLusztig.Tw_eq_lusztig`, for every unit q (q·qi = 1) of any commutative ring, with ring-first divided powers (`two_dE2`, `six_dE3`, `two_dF2`, `six_dF3`: [a]_q!·E^(a) = E^a) and `DE_pow_four`, `DF_pow_four`; that these tables are the specialised integral-form divided powers is standard and not formalised. Axioms: propext, Classical.choice, Quot.sound. Issue #14953, PR #14954.",
+    },
     {
       kind: "status",
       date: "2026-12-11",

@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/ex-fl-invariant-quatrisson",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:fl-invariant-quatrisson",
+  "kind": "example",
+  "title": "Example (The invariant quatrisson structure of $F_n$)",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/def-fl-tetraplectic",
+    "papers/fothleitner2003-quaternionic-flags/blocks/def-fl-quatrisson",
+    "papers/fothleitner2003-quaternionic-flags/blocks/fl-spheroid-and-flag"
+  ],
+  "cites": [
+    "references/fothleitner2003",
+    "references/foth2002"
+  ],
+  "text": "fl-example-invariant-quatrisson.md",
+  "provenance": "authored"
+}

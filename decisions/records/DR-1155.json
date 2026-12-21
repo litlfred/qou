@@ -1,0 +1,97 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1155",
+  "status": "raised",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N63: Power-counting cut: every Lagrangian term has mass dimension at most $D = 4$, with fermion $3/2$, scalar $1$, field strength $2$ and derivative $1$",
+  "decides": "Can named choice N63 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N63: Power-counting cut: every Lagrangian term has mass dimension at most $D = 4$, with fermion $3/2$, scalar $1$, field strength $2$ and derivative $1$. The braid relations, the Hecke quotient and the Frobenius–Perron dimension (the largest growth eigenvalue) give no strand bound, and connected $h$-order is not monotone in mass dimension, so an $h$-order cut cannot replace it. With N34, N37, the matter choice merged into N34 and a single scalar doublet on one weak strand, the cut reproduces the 27 Standard-Model rows with no misses; the only extras are the constant and the $\\mathrm{SU}(2)$ and $\\mathrm U(1)$ $\\theta$ terms (flat $d \\le 4$ operator exhaustion). A premise, not derived.",
+  "topics": [
+    "named-choices",
+    "vertex-completeness"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L17",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L17"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 13"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 12,
+    "groupCell": "Vertex completeness",
+    "group": "Vertex completeness",
+    "idCell": ":defterm[N63]{#named-choice-n63}",
+    "statementCell": "Power-counting cut: every Lagrangian term has mass dimension at most $D = 4$, with fermion $3/2$, scalar $1$, field strength $2$ and derivative $1$. The braid relations, the Hecke quotient and the Frobenius–Perron dimension (the largest growth eigenvalue) give no strand bound, and connected $h$-order is not monotone in mass dimension, so an $h$-order cut cannot replace it. With :refterm[N34]{#named-choice-n34}, :refterm[N37]{#named-choice-n37}, the matter choice merged into N34 and a single scalar doublet on one weak strand, the cut reproduces the 27 Standard-Model rows with no misses; the only extras are the constant and the $\\mathrm{SU}(2)$ and $\\mathrm U(1)$ $\\theta$ terms ([flat $d \\le 4$ operator exhaustion](#prop:qou-flat-d4-operator-exhaustion)). A premise, not derived.",
+    "restsOnCell": ":refterm[N34]{#named-choice-n34}, :refterm[N37]{#named-choice-n37}",
+    "ids": [
+      "N63"
+    ],
+    "counted": true,
+    "epic": "qou-nt00",
+    "blockedBy": [
+      "qou-nq34"
+    ]
+  },
+  "context": "Rests on or refers to N34, N37.",
+  "workItem": "qou-nq63",
+  "summary": "N63: Power-counting cut: every Lagrangian term has mass dimension at most $D = 4$, with fermion $3/2$, scalar $1$, field strength $2$ and derivative $1$",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L17",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq63"
+      }
+    ]
+  }
+}

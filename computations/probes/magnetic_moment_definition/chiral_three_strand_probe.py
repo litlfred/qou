@@ -15,6 +15,7 @@ from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))  # computations/
 import _path_bridge  # noqa: E402, F401
 from q_parameter import Q_MP  # noqa: E402
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (qou-rlqb)
 from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 
@@ -134,7 +135,7 @@ def run(sval):
 
 q0 = +Q_MP  # proton pin (package constant, rounded to mp.dps)
 d = ((q0**3 - q0**-3)/(q0 - 1/q0)) / (q0 + 1/q0)**2
-MU_R = mpf("2.79284734463") / mpf("-1.91304276")
+MU_R = mpf(_codata_value("proton mag. mom. to nuclear magneton ratio")) / mpf(_codata_value("neutron mag. mom. to nuclear magneton ratio"))
 GA = mpf("1.2754")
 # G needed for mu_p/mu_n and for g_A, read from the sibling witness (magnetic_moment_definition_probe.py)
 _mm = json.loads((_Path(__file__).resolve().parent / "magnetic-moment-definition.witness.json").read_text())["data"]["mu_ratio"]

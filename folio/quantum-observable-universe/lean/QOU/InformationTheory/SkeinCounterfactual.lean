@@ -129,11 +129,10 @@ untouched here. -/
 /-- **The hitting time is a descent measure.** If every element of a
     forward-invariant cone halts, then the step count to the normal form strictly
     decreases off it — so a descent measure exists. -/
-theorem exists_descent_of_halts (C : S → Prop)
+theorem exists_descent_of_halts [DecidableEq S] [DecidablePred sys.Halts] (C : S → Prop)
     (hfwd : ∀ x, C x → x ≠ sys.normalForm → C (sys.step x))
     (hhalt : ∀ x, C x → sys.Halts x) :
     ∃ μ : S → ℕ, ∀ x, C x → x ≠ sys.normalForm → μ (sys.step x) < μ x := by
-  classical
   refine ⟨fun x => if h : sys.Halts x then Nat.find h else 0, fun x hx hne => ?_⟩
   have hxh : sys.Halts x := hhalt x hx
   have hsh : sys.Halts (sys.step x) := hhalt _ (hfwd x hx hne)
@@ -152,7 +151,7 @@ theorem exists_descent_of_halts (C : S → Prop)
 /-- **Descent ⟺ halting on the cone.** Combining with `halts_of_len_descent`:
     the existence of a strict descent measure is not a sufficient condition that
     might be easier to verify — it carries exactly the conjecture's content. -/
-theorem exists_descent_iff_halts [DecidableEq S] (C : S → Prop)
+theorem exists_descent_iff_halts [DecidableEq S] [DecidablePred sys.Halts] (C : S → Prop)
     (hfwd : ∀ x, C x → x ≠ sys.normalForm → C (sys.step x)) :
     (∃ μ : S → ℕ, ∀ x, C x → x ≠ sys.normalForm → μ (sys.step x) < μ x) ↔
       (∀ x, C x → sys.Halts x) := by

@@ -2,5 +2,7 @@
   "trk_sum": "1.0",
   "dipole_sum_rule": "1.33333333333333333333333333333",
   "ln_k0_1s_Ry": "2.984128555765497610759777",
-  "literature": "2.984128555765 (Drake-Swainson 1990)"
+  "literature": "2.984128555765 (Drake-Swainson 1990)",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Coulomb problem in atomic units only; no q0"
 }

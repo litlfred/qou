@@ -124,7 +124,7 @@ $a_2q^{-1} = \frac{q^2}{1+q^2}$ differ by $-1$. So $\sigma_1\sigma_2\sigma_1 = \
 Finally $a_{-2}a_2 + 1 = \frac{q^4 + q^2 + 1}{(1+q^2)^2} > 0$, so the real number $b$
 exists. $\square$
 
-### Remarks (not part of the proof)
+**Remarks (not part of the proof)**
 
 *Generality.* The argument uses only the four scalar identities, so the relations hold over any
 commutative ring in which $q$ and every $q^{2k} - 1$, $k \neq 0$, are invertible. Over $\mathbb{R}$

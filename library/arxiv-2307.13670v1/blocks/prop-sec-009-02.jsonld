@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/folio/",
+      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+    }
+  ],
+  "@id": "library/arxiv-2307.13670v1/blocks/prop-sec-009-02",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "kind": "proposition",
+  "title": "[3], Proposition 5.3",
+  "pageStart": 13,
+  "pageEnd": 17,
+  "text": "prop-sec-009-02.md",
+  "derivedFrom": "library/arxiv-2307.13670v1/sections/sec-009",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2307.13670v1",
+  "provenance": "ingested",
+  "meta": {
+    "source_number": "5.2",
+    "source_kind": "proposition"
+  }
+}

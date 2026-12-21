@@ -8,6 +8,7 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import QOU.Nuclear.C1DeterminantRelation
 import QOU.Nuclear.C1RamifiedLeadingBlocks
 import QOU.Transcendental.MathlibExt.QGevreyOrder
+import QOU.Transcendental.MathlibExt.QGevreyOrder.CauchyMulOrderNoCancellationInsufficient
 import QOU.Core.C1ConnectionAlgebraicIdentities
 
 set_option autoImplicit false
@@ -41,8 +42,8 @@ Archimedean step: T2 isQGevreyOrderLE_of_order_add_eps
 
 namespace QOU.QBeta.C1ConnectionAlgebra
 
-open scoped BigOperators Matrix Polynomial
-open Polynomial Matrix Filter Topology
+open scoped BigOperators Polynomial
+open Polynomial Filter Topology
 
 /-! ## §3. Real-axis unit modulus -/
 

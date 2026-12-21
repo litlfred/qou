@@ -36,6 +36,7 @@ Self-contained (numpy + mpmath).
 import datetime
 import hashlib
 import itertools
+import json
 import os
 import subprocess
 import sys
@@ -51,7 +52,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 
 # ---------- shared with the 2026-07-18 sibling (identical conventions) ----------
@@ -176,11 +177,20 @@ def main():
           abs(m1_fp / m1_exact - 1) < 1e-6,
           f"FP measure={m1_fp:.10f} vs 1/(√Im τ|η|²)={m1_exact:.10f}")
 
+    with open(
+        os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "bring-polarized-epstein-determinant.witness.json",
+        ),
+        encoding="utf-8",
+    ) as _uf:
+        _ep_upstream = json.load(_uf)["result"]
+
     # 2. genus-2 diag(5τ₀,τ₀): FP vs independent factorized theta; refines sibling box-R=5
     tau2 = np.array([[5 * t0, 0], [0, t0]])
     m2_fp, n2a, n2b = measure_fp(tau2, Q=14)
     m2_fac = measure_factorized([5 * t0, t0])
-    sib = 3.9437282500685407              # sibling's R=5 box value, converging up
+    sib = float(_ep_upstream["genus2_measure_R5"])  # sibling's R=5 box value, converging up
     check("genus2_fp_eq_factorized_theta",
           abs(m2_fp / m2_fac - 1) < 1e-6,
           f"FP={m2_fp:.10f} vs factorized={m2_fac:.10f} (pts {n2a}/{n2b})")
@@ -205,7 +215,7 @@ def main():
           f"Q=11: {m4p_lo:.10f} vs Q=14: {m4p:.10f} (pts {n4pa}/{n4pb})")
 
     # 5. comparisons (recorded plainly, nothing interpreted/wired)
-    naive = 8.226285221978587             # retracted per-factor product (context only)
+    naive = float(_ep_upstream["naive_g4_product_8p226_retracted"])  # retracted per-factor product (context only)
     eight_pi = float(8 * mp.pi)
     comparisons = {
         "measure_polarized_M": m4p,
@@ -264,7 +274,7 @@ def main():
         "scriptFile": os.path.basename(__file__),
         "scriptHash": hashlib.sha256(src).hexdigest()[:12],
         "assertions": assertions, "allPassed": all_passed,
-        "result": {**comparisons, "verdict": verdict},
+        "result": {**{k: f"{v:.15g}" for k, v in comparisons.items()}, "verdict": verdict},
         "context": {
             "unblocks": "the 'deferred' item of bring-polarized-epstein-determinant.witness.json "
                         "(full genus-4 Epstein det'Δ at Im τ₀=0.187, was Siegel-reduction-blocked)",

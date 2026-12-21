@@ -122,7 +122,7 @@ end SmoothingGrading
 Stated over a generic commutative ring acting on `M`; scalars are
 grade-preserving, so `c • L0` lies in the same component as `L0`. -/
 theorem skein_grading_kills_smoothing
-    {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+    {R M : Type*} [CommRing R] [AddCommGroup M] [DistribMulAction R M]
     (G : SmoothingGrading M) {g : ℤ} {Lp Lm L0 : M} (c : R)
     (hp : Lp ∈ G.piece g) (hm : Lm ∈ G.piece g)
     (hS : c • L0 ∈ G.piece (g + 1))

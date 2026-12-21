@@ -14,7 +14,7 @@ export default conjecture({
     "conj:quantum-dilogarithm-stratified",
     "def:quantum-dilogarithm-disambiguation",
     "def:borromean-baryon",
-    "prop:atom-knot-exists",
+    "prop:atom-word-exists",
     "conj:reeb-bundle-complement-equals-volume",
   ],
   cites: [

@@ -429,7 +429,7 @@
       "targetBlocks": [
         {
           "label": "prop:rj-canonical-inner-product",
-          "tsPath": "folio/quantum-observable-universe/predicted-spectra/rj-canonical-inner-product.ts",
+          "tsPath": "folio/quantum-observable-universe/knots-particles-confinement/rj-canonical-inner-product.ts",
           "joinKind": "lean.ref",
           "linkStatus": "authorNotes-and-evidence-ledger"
         }
@@ -1060,7 +1060,7 @@
         "BorromeanQuark"
       ],
       "targetLeanFiles": [
-        "folio/quantum-observable-universe/brings-surface/orbital-fourier-decomposition.lean",
+        "folio/quantum-observable-universe/knots-particles-confinement/orbital-fourier-decomposition.lean",
         "folio/quantum-observable-universe/brings-surface/orbital-space-normal-bundle.lean",
         "folio/quantum-observable-universe/predicted-spectra/borromean-quark.lean",
         "folio/quantum-observable-universe/mass-theory/reidemeister-mass-invariance.lean",
@@ -1074,7 +1074,7 @@
       "targetBlocks": [
         {
           "label": "conj:orbital-fourier-decomposition",
-          "tsPath": "folio/quantum-observable-universe/brings-surface/orbital-fourier-decomposition.ts",
+          "tsPath": "folio/quantum-observable-universe/knots-particles-confinement/orbital-fourier-decomposition.ts",
           "joinKind": "sibling-path",
           "linkStatus": "authorNotes-and-evidence-ledger"
         },
@@ -1301,9 +1301,9 @@
         "QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime"
       ],
       "targetLeanFiles": [
-        "folio/quantum-observable-universe/information-theory/operational-entropy.lean",
-        "folio/quantum-observable-universe/information-theory/information-bandwidth.lean",
-        "folio/quantum-observable-universe/information-theory/gravitational-constant.lean",
+        "folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.lean",
+        "folio/quantum-observable-universe/mechanics-of-the-aether/information-bandwidth.lean",
+        "folio/quantum-observable-universe/mechanics-of-the-aether/gravitational-constant.lean",
         "folio/quantum-observable-universe/quantum-observable-universes/q-reeb-vector-field.lean",
         "folio/quantum-observable-universe/nuclear-interactions/algebraic-primality.lean",
         "folio/quantum-observable-universe/lean/QOU/MathConstants.lean"
@@ -1311,19 +1311,19 @@
       "targetBlocks": [
         {
           "label": "def:operational-entropy",
-          "tsPath": "folio/quantum-observable-universe/information-theory/operational-entropy.ts",
+          "tsPath": "folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.ts",
           "joinKind": "manuscript-ref",
           "linkStatus": "authorNotes-and-evidence-ledger"
         },
         {
           "label": "def:information-bandwidth",
-          "tsPath": "folio/quantum-observable-universe/information-theory/information-bandwidth.ts",
+          "tsPath": "folio/quantum-observable-universe/mechanics-of-the-aether/information-bandwidth.ts",
           "joinKind": "manuscript-ref",
           "linkStatus": "authorNotes-and-evidence-ledger"
         },
         {
           "label": "def:gravitational-constant",
-          "tsPath": "folio/quantum-observable-universe/information-theory/gravitational-constant.ts",
+          "tsPath": "folio/quantum-observable-universe/mechanics-of-the-aether/gravitational-constant.ts",
           "joinKind": "manuscript-ref",
           "linkStatus": "authorNotes-and-evidence-ledger"
         },
@@ -1426,7 +1426,7 @@
         },
         {
           "label": "def:information-bandwidth",
-          "tsPath": "folio/quantum-observable-universe/information-theory/information-bandwidth.ts",
+          "tsPath": "folio/quantum-observable-universe/mechanics-of-the-aether/information-bandwidth.ts",
           "joinKind": "manuscript-ref",
           "linkStatus": "authorNotes-and-evidence-ledger"
         },

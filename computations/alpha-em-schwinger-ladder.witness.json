@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T12:05:39.100914+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2026-12-18T21:06:18.023958+00:00",
+  "commitSha": "71baf2a1e6872f5d6103bc02aab727d907e56c24",
   "assertions": [
     {
       "name": "schwinger_brings_alpha_within_3sigma",
@@ -30,20 +30,20 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 12,
   "computation": "alpha-em-schwinger-ladder",
   "scriptFile": "alpha_em_schwinger_ladder_probe.py",
-  "scriptHash": "860e6c1e187c",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptHash": "39b787550624",
+  "scriptCommitSha": "03bd4899a2ee03cce546bcf342156e8e9ce8d162",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -58,7 +58,7 @@
     ],
     "reproduce": "python3 -u computations/alpha_em_schwinger_ladder_probe.py"
   },
-  "description": "80-dps alpha_EM ladder at the proton pin, scored against CODATA 2022 read from qou_substrate.codata: form A (quadratic, no Schwinger) resid +0.9937 ppb (6.48 sigma) -> form B (cubic with 1-loop Schwinger factor (1-h^2 alpha), proved symbolically over Q(q) in QOU.Archimedean.EmFermionLoopFourTopology (#9360, 0 sorry) by summing all 4 signed chiral 2-vertex crossing topologies (eps1,eps2) in {+,-}^2 on U_q(sl_2) EmFermionLoop, cancelling the +/-h*m(sigma_2) chiral tadpoles identically to -1*h^2; Bring zero-mode classes ArchimedeanLimit / BlochSuslinUniqueness / BringZeroModeBlochClass remain the named conditional inputs) resid -0.3652 ppb (-2.383 sigma, 238.3x L2 100x bar) -> form C (conditional §3b-cond AlphaEmTwoLoopBlochSchwingerClass two-loop Bloch-B_3(C) trilogarithm defect c2_bloch_b3 = H*(zeta(3) - Li_3(q^-2))/(8*pi), #9360, 0 sorry) 1/alpha = 137.035999173696..., resid -0.024112 ppb (-0.1573 sigma, within 1 sigma_exp).",
+  "description": "80-dps alpha_EM ladder at the proton pin, scored against CODATA 2022 read from qou_substrate.codata: form A (quadratic, no Schwinger) resid +0.9937 ppb (6.48 sigma) -> form B (cubic with 1-loop Schwinger factor (1-h^2 alpha), proved symbolically over Q(q) in QOU.MassTheory.EmFermionLoopFourTopology (#9360, 0 sorry) by summing all 4 signed chiral 2-vertex crossing topologies (eps1,eps2) in {+,-}^2 on U_q(sl_2) EmFermionLoop, cancelling the +/-h*m(sigma_2) chiral tadpoles identically to -1*h^2; Bring zero-mode classes ArchimedeanLimit / BlochSuslinUniqueness / BringZeroModeBlochClass remain the named conditional inputs) resid -0.3652 ppb (-2.383 sigma, 238.3x L2 100x bar) -> form C (conditional §3b-cond AlphaEmTwoLoopBlochSchwingerClass two-loop Bloch-B_3(C) trilogarithm defect c2_bloch_b3 = H*(zeta(3) - Li_3(q^-2))/(8*pi), #9360, 0 sorry) 1/alpha = 137.035999173696..., resid -0.024112 ppb (-0.1573 sigma, within 1 sigma_exp).",
   "contentBlock": "prop:em-coupling-bring-zero-mode",
   "data": {
     "ladder_proton": {
@@ -72,7 +72,7 @@
       "form_B_miss_vs_100x": "238.32898847536809287419044409544916425848549622022989739783070115227167885023794",
       "form_A_alpha_inv": "137.03599931316900750220365786491819837150744268553305803197598236800708218106390",
       "form_B_alpha_inv": "137.03599912695091242017270049642000673995567550571804579375172154645555275802295",
-      "form_B_schwinger_derivation": "derived: QOU.Archimedean.EmFermionLoopFourTopology (#9360, 0 sorry) proves 4-topology signed skein sum (eps1,eps2) in {+,-}^2 on U_q(sl_2) EmFermionLoop cancels +/-h*m(sigma_2) chiral tadpoles identically to -1*h^2 over Q(q); conditional on ArchimedeanLimit, BlochSuslinUniqueness, BringZeroModeBlochClass",
+      "form_B_schwinger_derivation": "derived: QOU.MassTheory.EmFermionLoopFourTopology (#9360, 0 sorry) proves 4-topology signed skein sum (eps1,eps2) in {+,-}^2 on U_q(sl_2) EmFermionLoop cancels +/-h*m(sigma_2) chiral tadpoles identically to -1*h^2 over Q(q); conditional on ArchimedeanLimit, BlochSuslinUniqueness, BringZeroModeBlochClass",
       "form_C_alpha_inv": "137.03599917369576068487082888165490093696745523009713052906372861469357360018624",
       "form_C_ppb": "-0.024112199239422568466606387453294036924340041008699357362050829773063977900237920",
       "form_C_sigma": "-0.15734472929186529134976662204916879856680330813982244691935363808636963677644523",
@@ -84,7 +84,7 @@
         "form_C_ppb": "-0.024112199239422568466606387453294036924340041008699357362050829773063977900237920",
         "form_C_sigma": "-0.15734472929186529134976662204916879856680330813982244691935363808636963677644523",
         "form_C_miss_vs_100x": "15.734472929186529134976662204916879856680330813982244691935363808636963677644523",
-        "lean_module": "QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger",
+        "lean_module": "QOU.Transcendental.MassTheory.AlphaEmTwoLoopBlochSchwinger",
         "status": "conditional (§3b-cond AlphaEmTwoLoopBlochSchwingerClass)"
       },
       "q0": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830"
@@ -99,7 +99,7 @@
       "note": "the edition shift is 2.2x the form-B residual and flips its sign (+0.3134 ppb vs 2018 -> -0.3652 ppb vs 2022); the magnitude and the sigma count barely move, the sign does"
     },
     "two_loop": {
-      "one_loop_four_topology_sum": "-1 * (q - q^-1)^2 (proved in QOU.Archimedean.EmFermionLoopFourTopology, 0 sorry)",
+      "one_loop_four_topology_sum": "-1 * (q - q^-1)^2 (proved in QOU.MassTheory.EmFermionLoopFourTopology, 0 sorry)",
       "c2_empirical_from_form_B": "-0.00093986506187362247279035272257966663370085252174538027613910577779583460542771784",
       "c2_bloch_b3_candidate": "0.00087781893597694907009978876112343907567868884596478826340358855388811881330401976",
       "kappa1_ohtsuki": "0.55421647240489989879263502316843647375346468691722628697968706359081541645527480",

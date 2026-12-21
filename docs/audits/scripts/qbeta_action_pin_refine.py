@@ -143,8 +143,20 @@ def main():
 
     # --- Part B: complex-q hexagonal prune ---------------------------------
     # Hopf cubic complex root y_c → q via y=q²+q⁻² (w=q², w²−y w+1=0).
-    roots = mp.polyroots([1, -6, 10, -6])
-    yc = [r for r in roots if abs(mp.im(r)) > mp.mpf("1e-20")][0]
+    # Exact Cardano closed form: y = 2 + t with t³ − 2t − 2 = 0, disc/4 = 1 − 8/27 = 57/81.
+    _wdps = max(int(mp.mp.dps), 85)
+    with mp.workdps(_wdps + 20):
+        _third = mp.mpf(1) / 3
+        _s57 = mp.sqrt(mp.mpf(57)) / 9
+        _up = (mp.mpf(1) + _s57) ** _third
+        _um = (mp.mpf(1) - _s57) ** _third
+        _om = mp.mpc(-1, mp.sqrt(mp.mpf(3))) / 2
+        _yr = mp.mpf(2) + _up + _um
+        _yc = mp.mpf(2) + _om * _up + mp.conj(_om) * _um
+        for _y in (_yr, _yc, mp.conj(_yc)):
+            assert abs(_y ** 3 - 6 * _y ** 2 + 10 * _y - 6) < mp.mpf("1e-70")
+    roots = [+mp.mpf(_yr), +mp.mpc(mp.re(_yc), mp.im(_yc)), +mp.mpc(mp.re(_yc), -mp.im(_yc))]
+    yc = [r for r in roots if mp.im(r) > 0][0]
     w = (yc + mp.sqrt(yc ** 2 - 4)) / 2
     q = mp.sqrt(w)
     # Fold arg into [0, π/2] (Copilot): branch- and q→−q-robust — reduce mod π,

@@ -1,4 +1,4 @@
-Let $R$ be an ordered commutative ring, let $q, q^{-1} \in R$ with $q\,q^{-1} = 1$, write $h = q - q^{-1}$ and $d = -(q + q^{-1})$, and set
+Let $R$ be a linearly ordered commutative ring, let $q, q^{-1} \in R$ with $q\,q^{-1} = 1$, write $h = q - q^{-1}$ and $d = q + q^{-1}$, and set
 $$
   2P_m(h) \;=\; \sum_{j=0}^{m} \binom{m+j}{2j}\,h^{2j}.
 $$

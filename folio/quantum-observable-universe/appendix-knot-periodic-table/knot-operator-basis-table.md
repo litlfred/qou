@@ -24,7 +24,7 @@ components, as every odd-length word in $B_3$ does.
 
 ---
 
-## Table L.1: NF basis multiplication table ($T_{1,0}$ — identity operator)
+**Table L.1: NF basis multiplication table ($T_{1,0}$ — identity operator)**
 
 The identity operator $\beta(T_{1,0}) = \mathbf{1}$ gives
 the raw product $b_i \cdot b_j$.  Every entry below is **exact
@@ -52,7 +52,7 @@ See [Table 1](#tbl:knot-operator-basis-table-table1-data).
 
 ---
 
-## Table L.2: $T_{2,2}^{(3)}$ operator (electron)
+**Table L.2: $T_{2,2}^{(3)}$ operator (electron)**
 
 $\beta(T_{2,2}^{(3)}) = \sigma_0\sigma_1\sigma_0 = e^-$, whose
 closure in $B_3$ is the Hopf link.
@@ -70,7 +70,7 @@ $T_{2,2}^{(3)}$ as the universal pair-production operator.
 
 ---
 
-## Table L.3: $T_{2,1}$ operator (single crossing)
+**Table L.3: $T_{2,1}$ operator (single crossing)**
 
 $\beta(T_{2,1}) = \sigma_0$.
 
@@ -83,7 +83,7 @@ to open the electron channel.
 
 ---
 
-## Summary: operator channel opening
+**Summary: operator channel opening**
 
 See [Table 4](#tbl:knot-operator-basis-table-table4-data).
 

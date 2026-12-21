@@ -1,7 +1,8 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:cl3-zeta5-geometric-realization",
+export default remark({
+  label: "rem:cl3-zeta5-geometric-realization",
+  renamedFrom: ["conj:cl3-zeta5-geometric-realization"],
   title:
     "Geometric realisation of $\\mathrm{Cl}_3(2\\pi/5)$ as a Bring-natural depth-3 invariant",
   lean: { ref: "qou:BraidKnotOctonion.Cl3Zeta5GeometricRealization", validation: "stub" },

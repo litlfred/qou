@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ferrante1983",
+  "type": "article-journal",
+  "title": "Diatomic Molecules and Metallic Adhesion, Cohesion, and Chemisorption: A Single Binding-Energy Relation",
+  "author": [
+    {
+      "family": "Ferrante",
+      "given": "John"
+    },
+    {
+      "family": "Smith",
+      "given": "John R."
+    },
+    {
+      "family": "Rose",
+      "given": "James H."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "50",
+  "issue": "18",
+  "page": "1385-1386",
+  "issued": {
+    "date-parts": [
+      [
+        1983
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevLett.50.1385",
+  "note": "Metadata only, no library copy. Cited by the anharmonic vibrational ladder work (bean qou-zf3c, PR #13600); added with the 2026-12-11 H2 intake."
+}

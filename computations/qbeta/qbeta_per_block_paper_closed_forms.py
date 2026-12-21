@@ -60,18 +60,21 @@ def main() -> None:
     q = sp.Symbol("q", positive=True)
     h = q - 1 / q
     hbar = (q - 1) / q
+    P21 = 2*q**12 - 5*q**10 + 5*q**8 - 5*q**6 + 5*q**4 - 5*q**2 + 2
 
     # Paper's closed forms
     chi_diff_paper = {
         "(3)":     -(q**2 + 1)**2 * (q**2 - 1) / (4 * q),
-        "(2,1)":   -(q**4 + 1) * (q**2 - 1) / (4 * q**3),
+        # canonical alternating-core words (2026-09-05 word ruling); restated
+        # 2026-12-20 (owner card "Restate for current word")
+        "(2,1)":   (q**4 + 1) * (q**2 - 1) * P21 / (4 * q**9),
         "(1,1,1)": -(q**2 + 1)**2 * (q**2 - 1) / (4 * q**5),
     }
 
     # Cleaner form factoring ℏ_q out
     chi_diff_clean = {
         "(3)":     -(q**2 + 1)**2 * (q + 1) * hbar / 4,
-        "(2,1)":   -(q**4 + 1) * (q + 1) * hbar / (4 * q**2),
+        "(2,1)":   (q**4 + 1) * (q + 1) * hbar * P21 / (4 * q**8),
         "(1,1,1)": -(q**2 + 1)**2 * (q + 1) * hbar / (4 * q**4),
     }
 
@@ -85,7 +88,10 @@ def main() -> None:
     print()
 
     # Numerical at q_0
-    q_0_str = json.load(open(_pb.witness_path("q-pinning-50-digit.witness.json", HERE)))["derived_50_digit"]["q"]
+    # q0 (proton pin, ruling 2026-11-28, via q_parameter so QOU_Q0_ANCHOR=muon still
+    # selects muon; it read the muon anchor file q-pinning-50-digit directly, qou-1c4y)
+    from q_parameter import q_str  # noqa: E402
+    q_0_str = q_str(50)
     # 50, not 30: the pin string carries 50 digits and the consumers of this
     # witness work at 50 dps, so evaluating at 30 discards precision that is
     # present in the input.
@@ -204,7 +210,10 @@ def main() -> None:
         tolerance=1e-7,
         source="Σ y_λ · χ_λ(β_n - β_p) = τ_M(β_n - β_p) at q_0",
     )
-    w.save()
+    import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
+    _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",
+                 "q0Value": _qp.Q_50_DIGIT_STR, "q0AnchorReason": "reads q through q_parameter"}
+    w.save(_Q0_STAMP)
 
 
 if __name__ == "__main__":
