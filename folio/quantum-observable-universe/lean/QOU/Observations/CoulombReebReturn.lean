@@ -72,4 +72,61 @@ theorem reeb_round_trip {K : Type*} [Field K] (κ α hbarc qv : K) (hκ : κ = �
     κ * κ = α ^ 2 * hbarc ^ 2 ∧ κ * ((qv ^ 2 * α) * hbarc) = qv ^ 2 * (α ^ 2 * hbarc ^ 2) := by
   subst hκ; constructor <;> ring
 
+/-! ### The Wick step goes down the `q^k` tower in sub-Planck steps
+
+`def:q-step`: `ħ_q = Δ₋ = 1 − q⁻¹` (the backward step, `t_P = 1/Δ₋`) and `Δ₊ = q − 1 = q Δ₋`.
+The thermal (Wick) step is the Reeb step at `q⁻²`; its `k`-th iterate is the Reeb step at
+`q^{-2k}`, the inverse of `k` Reeb steps up at `q²` (`thermalStep_iterate`,
+`thermalStep_up_cancel`).  Its unit is two backward Planck steps, `q⁻² = (1 − ħ_q)²`
+(`thermal_unit_eq`).  Going down the tower from `q^{-j}` to `q^{-(j+1)}` moves by `q^{-j} ħ_q`, which
+is below the Planck step `ħ_q` for every `j ≥ 1` when `q > 1` (`down_step_sub_planck`); going up
+from `q^j` to `q^{j+1}` moves by `q^{j+1} ħ_q ≥ q ħ_q = Δ₊ > ħ_q` (`up_step_super_planck`). -/
+
+theorem thermalStep_iterate {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜] (qU : Rˣ) (j : ℕ) (a : A) :
+    (⇑(thermalStep 𝒜 qU))^[j] a = QOU.Core.ReebWeightGrading.step 𝒜 ((qU ^ 2)⁻¹ ^ j) a :=
+  step_iterate 𝒜 _ j a
+
+theorem thermalStep_up_cancel {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜] (qU : Rˣ) (a : A) :
+    thermalStep 𝒜 qU (QOU.Core.ReebWeightGrading.step 𝒜 (qU ^ 2) a) = a := by
+  rw [thermalStep, QOU.Core.ReebWeightGrading.step_comp, inv_mul_cancel,
+    QOU.Core.ReebWeightGrading.step_one_unit]
+
+/-- The thermal unit is two backward Planck steps: `q⁻² = (1 − ħ_q)²`. -/
+theorem thermal_unit_eq {K : Type*} [Field K] (qv : K) (hq : qv ≠ 0) :
+    (qv ^ 2)⁻¹ = (1 - (1 - qv⁻¹)) ^ 2 := by
+  rw [sub_sub_cancel, inv_pow]
+
+/-- Going down the tower: the step from `q^{-j}` to `q^{-(j+1)}` is `q^{-j} ħ_q`, below the
+Planck step `ħ_q = 1 − q⁻¹` for `j ≥ 1` and `q > 1`. -/
+theorem down_step_sub_planck {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (qv : K) (hq : 1 < qv) (j : ℕ) (hj : 1 ≤ j) :
+    (qv⁻¹) ^ j - (qv⁻¹) ^ (j + 1) = (qv⁻¹) ^ j * (1 - qv⁻¹) ∧
+      (qv⁻¹) ^ j * (1 - qv⁻¹) < 1 - qv⁻¹ := by
+  have hq0 : 0 < qv := by linarith
+  have hi : qv⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  have hi0 : 0 < qv⁻¹ := inv_pos.mpr hq0
+  refine ⟨by ring, ?_⟩
+  have hpow : (qv⁻¹) ^ j < 1 := pow_lt_one₀ hi0.le hi (by omega)
+  have hh : 0 < 1 - qv⁻¹ := by linarith
+  nlinarith
+
+/-- Going up the tower: the step from `q^j` to `q^{j+1}` is `q^{j+1} ħ_q`, at least the forward
+step `Δ₊ = q ħ_q`, which exceeds `ħ_q` for `q > 1`. -/
+theorem up_step_super_planck {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (qv : K) (hq : 1 < qv) (j : ℕ) :
+    qv ^ (j + 1) - qv ^ j = qv ^ (j + 1) * (1 - qv⁻¹) ∧
+      qv * (1 - qv⁻¹) ≤ qv ^ (j + 1) * (1 - qv⁻¹) ∧ 1 - qv⁻¹ < qv * (1 - qv⁻¹) := by
+  have hq0 : qv ≠ 0 := by positivity
+  have hi : qv⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  have hh : 0 < 1 - qv⁻¹ := by linarith
+  refine ⟨?_, ?_, ?_⟩
+  · field_simp; ring
+  · have : qv ≤ qv ^ (j + 1) := by
+      calc qv = qv ^ 1 := (pow_one qv).symm
+        _ ≤ qv ^ (j + 1) := pow_le_pow_right₀ hq.le (by omega)
+    exact mul_le_mul_of_nonneg_right this hh.le
+  · nlinarith
+
 end QOU.Observations.CoulombReebReturn
