@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-12T11:55:14Z
-updated_at: 2026-12-15T12:45:04Z
+updated_at: 2026-12-21T22:21:22Z
 parent: qou-6qbv
 ---
 
@@ -84,3 +84,6 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 - 2026-12-15 15:47Z (round 3 slice 04, carriers thread, relayed by manager):
 - qou-wsx3: Re-measured the ledger (317 entries, 80 genuine). 32 genuine entries are stale and 48 name missing files; none is live. The ledger was touched today by PR #14586, so it is left to that lane.
+
+## 2026-12-21T22:21Z (thread "Work the backlog, lane 1 of 3 (evening)")
+PR #16971 re-keys 156 of the 211 ledger entries that named a missing file (unique basename and declaration present at the new path; verdict and file_sha untouched; 27 shas match again). 55 still name a missing file or declaration. The stale verdicts still need an agent re-review, one by one.
