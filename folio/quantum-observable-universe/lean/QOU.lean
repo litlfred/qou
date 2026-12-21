@@ -3485,6 +3485,9 @@ import QOU.Transcendental.BraidKnotOctonion.PLPerturb.EventuallyDeltaEquiv
 import QOU.Transcendental.BraidKnotOctonion.PLPerturb.EventuallyDeltaEquivRealizes
 import QOU.Transcendental.BraidKnotOctonion.PLPerturb.DeltaEquivOfPreconnected
 import QOU.Transcendental.BraidKnotOctonion.PLPolyPush
+import QOU.Transcendental.BraidKnotOctonion.PLPolyPush.PolySetMemNhds
+import QOU.Transcendental.BraidKnotOctonion.PLPolyPush.GaugePolySet
+import QOU.Transcendental.BraidKnotOctonion.PLPolyPush.IsPLPushPolySet
 import QOU.Transcendental.BraidKnotOctonion.PLPrismPush
 import QOU.Transcendental.BraidKnotOctonion.PLPrismPush.GaugePrismDir
 import QOU.Transcendental.BraidKnotOctonion.PLPrismPush.PrismPushApply
