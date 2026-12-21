@@ -4339,6 +4339,9 @@
   "QOU/StandardModel/QuarkWordMassDeterminant.lean": {
    "stage": 4
   },
+  "QOU/StandardModel/RankTwoColourJunction/DeligneFactor.lean": {
+   "stage": 3
+  },
   "QOU/StandardModel/ReebRootNeutralSectorGauge.lean": {
    "stage": 3
   },

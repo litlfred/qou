@@ -2952,6 +2952,8 @@ import QOU.StandardModel.CharmStrangeLabelCollapse
 import QOU.StandardModel.QuaternionicElectroweak
 import QOU.StandardModel.QuaternionicSpectralResolvents
 import QOU.StandardModel.RankFourReadingsDiffer
+import QOU.StandardModel.RankTwoColourJunction
+import QOU.StandardModel.RankTwoColourJunction.DeligneFactor
 import QOU.StandardModel.RankTwoProductForm
 import QOU.StandardModel.RealStructureCannotPickSignL
 import QOU.StandardModel.Resurgence
