@@ -5393,6 +5393,9 @@ import QOU.Transcendental.MathlibExt.StirlingUpperBound
 import QOU.Transcendental.MathlibExt.StokesJump
 import QOU.Transcendental.MathlibExt.TauRhoHodgePiIdentities
 import QOU.Transcendental.MathlibExt.TaylorRemainder
+import QOU.Transcendental.MathlibExt.TaylorRemainder.AbsIntegralSqWeightMulLe
+import QOU.Transcendental.MathlibExt.TaylorRemainder.TaylorTwoIntegralRemainder
+import QOU.Transcendental.MathlibExt.TaylorRemainder.AbsTaylorTwoLe
 import QOU.Transcendental.MathlibExt.TaylorRemainderFour
 import QOU.Transcendental.MathlibExt.TaylorRemainderFour.AbsIntegralFourWeightMulLe
 import QOU.Transcendental.MathlibExt.TaylorRemainderFour.IntegralFourWeight
