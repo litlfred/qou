@@ -2,13 +2,13 @@
 # qou-2whe
 $schema: bean/1.0.0
 title: 'GAP: hardcoded-q0-literal audit is blind to bare floats and to the canonical pin itself'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T11:24:04Z
-updated_at: 2026-11-29T10:25:47Z
+updated_at: 2026-12-21T11:20:00Z
 parent: qou-2002
 ---
 
@@ -105,3 +105,6 @@ Status unchanged. Math or content, not a chore. Precision/witness-hygiene group:
 
 ## 2026-12-20 re-measure on main d50adb012f (thread "Drain the stability backlog chores")
 The audit is not wired into precision-gates.sh or staleness-gates.sh, and a fresh run fails both of its assertions (100+ divergent A literals). The three blind spots are unchanged: quotes required, A/B prefix, computations/ only. The wired q0 gates (q0_value_drift_audit.py, q0_anchor_consistency_audit.py, q0_anchor_ratchet.py) read witness fields, not source literals, so no wired gate sees a bare float q0 literal in source. Widening needs the triage classes extended first (as this item says), so it is not a drive-by. Not claimed.
+
+## 2026-12-21 claimed (thread "Work the backlog, lane 1 of 3")
+Widening the audit with triage classes extended alongside (tooling PR; no content change).
