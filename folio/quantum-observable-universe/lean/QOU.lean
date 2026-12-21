@@ -4296,6 +4296,8 @@ import QOU.Transcendental.MassTheory.BlockMeasureBindingFormArchimedean
 import QOU.Transcendental.MassTheory.BondLengthSumTail
 import QOU.Transcendental.MassTheory.BondRecurrenceReal
 import QOU.Transcendental.MassTheory.BorelProperTimeMomentAnalytic
+import QOU.Transcendental.MassTheory.BorelProperTimeMomentAnalytic.CarlemanDivergence
+import QOU.Transcendental.MassTheory.BorelProperTimeMomentAnalytic.KernelMomentsEqSchwinger
 import QOU.Transcendental.MassTheory.BorromeanLPStabilityReal
 import QOU.Transcendental.Knot.FenchelPolygon
 import QOU.Transcendental.Knot.MilnorCrofton
