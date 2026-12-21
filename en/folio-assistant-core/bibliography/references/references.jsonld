@@ -27357,6 +27357,19 @@
       "bibo:doi": "10.2140/ant.2020.14.1669"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/logan2014-tasi-higgs",
+      "@type": [
+        "fabio:Work",
+        "bibo:Report"
+      ],
+      "dcterms:title": "TASI 2013 lectures on Higgs physics within and beyond the Standard Model",
+      "dcterms:creator": [
+        "Logan, Heather E."
+      ],
+      "dcterms:issued": "2014",
+      "dcterms:identifier": "https://arxiv.org/abs/1406.1786"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/lohitsiri-tong2020-hypercharge-flt",
       "@type": [
         "fabio:Work",
@@ -33193,6 +33206,24 @@
       "dcterms:identifier": "https://arxiv.org/abs/2003.00024"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/plantey-solberg2024-custodial",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Representation-theoretical characterization of canonical custodial symmetry in NHDM potentials",
+      "dcterms:creator": [
+        "Plantey, R.",
+        "Solberg, M. Aa."
+      ],
+      "dcterms:issued": "2024",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "1006",
+      "bibo:pages": "116650",
+      "bibo:doi": "10.1016/j.nuclphysb.2024.116650",
+      "dcterms:identifier": "https://arxiv.org/abs/2407.05085"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/platter2005tjon",
       "@type": [
         "fabio:Work",
@@ -36455,6 +36486,24 @@
       "bibo:pages": "787-789",
       "bibo:doi": "10.1103/PhysRev.52.787",
       "dcterms:identifier": "https://doi.org/10.1103/PhysRev.52.787"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/sikivie-susskind-voloshin-zakharov1980",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Isospin breaking in technicolor models",
+      "dcterms:creator": [
+        "Sikivie, P.",
+        "Susskind, L.",
+        "Voloshin, M. B.",
+        "Zakharov, V. I."
+      ],
+      "dcterms:issued": "1980",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "173",
+      "bibo:pages": "189-207"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/silkowski2021",

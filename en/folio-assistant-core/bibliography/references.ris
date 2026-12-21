@@ -26997,6 +26997,15 @@ IS  - 7
 DO  - 10.2140/ant.2020.14.1669
 ER  - 
 
+TY  - RPRT
+ID  - logan2014-tasi-higgs
+AU  - Logan, Heather E.
+TI  - TASI 2013 lectures on Higgs physics within and beyond the Standard Model
+PY  - 2014
+DA  - 2014
+UR  - https://arxiv.org/abs/1406.1786
+ER  - 
+
 TY  - JOUR
 ID  - lohitsiri-tong2020-hypercharge-flt
 AU  - Lohitsiri, Nakarin
@@ -32864,6 +32873,20 @@ UR  - https://arxiv.org/abs/2003.00024
 ER  - 
 
 TY  - JOUR
+ID  - plantey-solberg2024-custodial
+AU  - Plantey, R.
+AU  - Solberg, M. Aa.
+TI  - Representation-theoretical characterization of canonical custodial symmetry in NHDM potentials
+T2  - Nuclear Physics B
+PY  - 2024
+DA  - 2024
+VL  - 1006
+SP  - 116650
+DO  - 10.1016/j.nuclphysb.2024.116650
+UR  - https://arxiv.org/abs/2407.05085
+ER  - 
+
+TY  - JOUR
 ID  - platter2005tjon
 AU  - Platter, L.
 AU  - Hammer, H.-W.
@@ -36207,6 +36230,21 @@ SP  - 787
 EP  - 789
 DO  - 10.1103/PhysRev.52.787
 UR  - https://doi.org/10.1103/PhysRev.52.787
+ER  - 
+
+TY  - JOUR
+ID  - sikivie-susskind-voloshin-zakharov1980
+AU  - Sikivie, P.
+AU  - Susskind, L.
+AU  - Voloshin, M. B.
+AU  - Zakharov, V. I.
+TI  - Isospin breaking in technicolor models
+T2  - Nuclear Physics B
+PY  - 1980
+DA  - 1980
+VL  - 173
+SP  - 189
+EP  - 207
 ER  - 
 
 TY  - JOUR

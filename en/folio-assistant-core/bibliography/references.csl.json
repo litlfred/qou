@@ -57052,6 +57052,26 @@
     "note": "PDF library/ant-v14-n7-s-p01/ — paper 1 of the bound issue ant-v14-n7-s, split out by scripts/split-bound-volume.py. DOI read from its title page."
   },
   {
+    "id": "logan2014-tasi-higgs",
+    "type": "report",
+    "title": "TASI 2013 lectures on Higgs physics within and beyond the Standard Model",
+    "author": [
+      {
+        "family": "Logan",
+        "given": "Heather E."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/1406.1786",
+    "note": "arXiv:1406.1786v3 [hep-ph] (2 Jun 2022). Section 5.3, Eqs. (180)-(181): the Higgs doublet written as the bidoublet Phi = ((phi0*, phi+), (-phi+*, phi0)) under SU(2)_L x SU(2)_R, vacuum proportional to the identity, custodial SU(2) unbroken. ACCESS: arXiv open page; PDF read 2026-12-13 from an owner-supplied copy, not placed in library/ (light ingest, owner 2026-12-04). Cited by def:higgs-bidoublet-vacuum."
+  },
+  {
     "id": "lohitsiri-tong2020-hypercharge-flt",
     "type": "article-journal",
     "title": "Hypercharge Quantisation and Fermat's Last Theorem",
@@ -68713,6 +68733,34 @@
     "note": "arXiv:2003.00024"
   },
   {
+    "id": "plantey-solberg2024-custodial",
+    "type": "article-journal",
+    "title": "Representation-theoretical characterization of canonical custodial symmetry in NHDM potentials",
+    "author": [
+      {
+        "family": "Plantey",
+        "given": "R."
+      },
+      {
+        "family": "Solberg",
+        "given": "M. Aa."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "Nuclear Physics B",
+    "volume": 1006,
+    "page": "116650",
+    "DOI": "10.1016/j.nuclphysb.2024.116650",
+    "URL": "https://arxiv.org/abs/2407.05085",
+    "note": "arXiv:2407.05085v3. SO(4)_C = (SU(2)_L x SU(2)_R)/Z2 acting on bidoublets, broken to custodial SO(3)_C. ACCESS: open access, CC BY 4.0 (SCOAP3), licence line on page 1 of the owner-supplied PDF, read 2026-12-13. Citation only here. Cited by def:higgs-bidoublet-vacuum."
+  },
+  {
     "id": "platter2005tjon",
     "type": "article-journal",
     "title": "On the correlation between the binding energies of the triton and the alpha-particle",
@@ -75358,6 +75406,40 @@
     "page": "787-789",
     "DOI": "10.1103/PhysRev.52.787",
     "URL": "https://doi.org/10.1103/PhysRev.52.787"
+  },
+  {
+    "id": "sikivie-susskind-voloshin-zakharov1980",
+    "type": "article-journal",
+    "title": "Isospin breaking in technicolor models",
+    "author": [
+      {
+        "family": "Sikivie",
+        "given": "P."
+      },
+      {
+        "family": "Susskind",
+        "given": "L."
+      },
+      {
+        "family": "Voloshin",
+        "given": "M. B."
+      },
+      {
+        "family": "Zakharov",
+        "given": "V. I."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1980
+        ]
+      ]
+    },
+    "container-title": "Nuclear Physics B",
+    "volume": 173,
+    "page": "189-207",
+    "note": "Origin of custodial SU(2). Bibliographic data taken from reference [1] of Plantey-Solberg 2024 (arXiv:2407.05085v3). UNVERIFIED: DOI not recorded; the paper itself not read. ACCESS: not held; citation only (light ingest, owner 2026-12-04)."
   },
   {
     "id": "silkowski2021",
