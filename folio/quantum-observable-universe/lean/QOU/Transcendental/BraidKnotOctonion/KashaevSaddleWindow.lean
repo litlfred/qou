@@ -29,6 +29,7 @@
 Archimedean step: T2 abs_sum_kashaevProd_saddle_window_le (the saddle-window sum).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowAssembly
+import QOU.Transcendental.BraidKnotOctonion.KashaevWindowAssembly.AbsSumKashaevProdWindowSubModelLe
 
 namespace QOU.Knot.FigureEightVolume
 
