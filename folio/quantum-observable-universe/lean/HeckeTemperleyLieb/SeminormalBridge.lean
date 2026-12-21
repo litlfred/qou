@@ -16,9 +16,20 @@ This file ties them together.
 
 1. **The tableau bijection** `sytEquivFilling`: a standard tableau, read as the filling that
    puts entry `i + 1` in the cell `cellOf T (i + 1)`, with inverse the entry map of a filling.
-   Under it the axial distance `axialDist T k` is the filling's `rho` at `k - 1, k`.
+   Under it the axial distance `axialDist T k` is the filling's `rho` at `k - 1, k`
+   (`rho_sytEquivFilling`), the admissible swaps are the standard swaps of the filling
+   (`isStd_swap_iff`), and `swapTableau` is the swap of the filling
+   (`sytEquivFilling_swapTableau`).
+2. **The scalars as seminormal data** `seminormalRepData`: Hoefsmit's diagonal scalar is
+   `seminormalParam` (`aR_eq_seminormalParam`), the weights are `q^{2x}`, and the coupling is
+   `offDiag`, set to `0` at the scalar distances `±1` where it is never read.
+3. **The bridge** `seminormalRepEndOf_eq_conj`: `seminormalRepEndOf` is
+   `SeminormalGeneral.seminormalRep (seminormalRepData …)` conjugated by the tableau
+   bijection.  Both forms are therefore one construction; they differ only in the coupling
+   (`offDiag` here, `q⁻¹ + a` in `hoefsmitData`), which is a choice of normalisation of the
+   off-diagonal pair with the same product `1 + a(d) a(-d)`.
 
-Base ring: generic `[CommRing K]`. No `Matrix`.
+Base ring: generic `[CommRing K]` with `q` a unit and `1 − q^m` invertible for `m ≠ 0`.
 -/
 
 set_option autoImplicit false
@@ -203,6 +214,101 @@ theorem rho_sytEquivFilling (hN : μ.cells.card = N) (T : StandardYoungTableau �
   simp only [SeminormalGeneral.rho, sytEquivFilling_apply, axialDist, hij,
     SeminormalGeneral.cont, axialDistance, cellContent]
 
+/-! ## Swaps: admissibility is standardness of the swapped filling -/
+
+/-- If a filling and its swap at `i, i + 1` are both standard, the two cells are incomparable
+in the componentwise order. -/
+theorem incomparable_of_isStd_swap {p : SeminormalGeneral.Filling μ N}
+    (hp : SeminormalGeneral.IsStd μ N p) {i j : Fin N} (hij : (j : ℕ) = i + 1)
+    (hs : SeminormalGeneral.IsStd μ N (p ∘ Equiv.swap i j)) :
+    ¬((p i).1.1 ≤ (p j).1.1 ∧ (p i).1.2 ≤ (p j).1.2) ∧
+      ¬((p j).1.1 ≤ (p i).1.1 ∧ (p j).1.2 ≤ (p i).1.2) := by
+  refine ⟨fun ⟨h1, h2⟩ => ?_, fun ⟨h1, h2⟩ => ?_⟩
+  · have := hs.2 j i (by simpa using h1) (by simpa using h2)
+    rw [Fin.le_iff_val_le_val] at this; omega
+  · have := hp.2 j i h1 h2
+    rw [Fin.le_iff_val_le_val] at this; omega
+
+/-- Incomparable cells differ in row and in column, and their contents differ by at least
+`2`: the axial distance of a swappable pair is never `±1`. -/
+theorem rho_ne_of_isStd_swap {p : SeminormalGeneral.Filling μ N}
+    (hp : SeminormalGeneral.IsStd μ N p) {i j : Fin N} (hij : (j : ℕ) = i + 1)
+    (hs : SeminormalGeneral.IsStd μ N (p ∘ Equiv.swap i j)) :
+    (p i).1.1 ≠ (p j).1.1 ∧ (p i).1.2 ≠ (p j).1.2 ∧
+      SeminormalGeneral.rho p i j ≠ 1 ∧ SeminormalGeneral.rho p i j ≠ -1 := by
+  obtain ⟨h1, h2⟩ := incomparable_of_isStd_swap hp hij hs
+  unfold SeminormalGeneral.rho SeminormalGeneral.cont
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
+
+section Swap
+
+variable (hN : μ.cells.card = N + 1)
+
+include hN in
+theorem lt_card_of_fin (i : Fin N) : (i : ℕ) + 1 + 1 ≤ μ.cells.card := by
+  have := i.isLt; omega
+
+/-- **Admissible swaps are the standard swaps of the filling.** -/
+theorem isStd_swap_iff (T : StandardYoungTableau μ) (i : Fin N) :
+    SeminormalGeneral.IsStd μ (N + 1)
+        ((sytEquivFilling hN T).1 ∘ Equiv.swap i.castSucc i.succ)
+      ↔ SwapAdmissible T ((i : ℕ) + 1) := by
+  have hij : ((i.succ : Fin (N + 1)) : ℕ) = (i.castSucc : Fin (N + 1)) + 1 := by simp
+  have hci : (((sytEquivFilling hN T).1 i.castSucc : μ.cells) : ℕ × ℕ)
+      = cellOf T ((i : ℕ) + 1) := by simp
+  have hsi : (((sytEquivFilling hN T).1 i.succ : μ.cells) : ℕ × ℕ)
+      = cellOf T ((i : ℕ) + 1 + 1) := by simp
+  constructor
+  · intro hs
+    obtain ⟨hr, hc, -, -⟩ := rho_ne_of_isStd_swap (sytEquivFilling hN T).2 hij hs
+    rw [hci, hsi] at hr hc
+    exact ⟨hr, hc⟩
+  · intro hadm
+    refine SeminormalGeneral.IsStd.swap (sytEquivFilling hN T).2 hij ?_
+    rw [hci, hsi]
+    rintro ⟨h1, h2⟩
+    have hk : (i : ℕ) + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, by have := i.isLt; omega⟩
+    have hk' : (i : ℕ) + 1 + 1 ∈ Set.Icc 1 μ.cells.card :=
+      ⟨by omega, by have := i.isLt; omega⟩
+    set a := cellOf T ((i : ℕ) + 1)
+    set b := cellOf T ((i : ℕ) + 1 + 1)
+    have hb : (b.1, b.2) ∈ μ := by simpa using cellOf_mem T hk'
+    have hab : (a.1, b.2) ∈ μ := μ.up_left_mem h1 le_rfl hb
+    have hlt1 : a.1 < b.1 := lt_of_le_of_ne h1 hadm.1
+    have hlt2 : a.2 < b.2 := lt_of_le_of_ne h2 hadm.2
+    have e1 : T.entry a.1 a.2 = (i : ℕ) + 1 := entry_cellOf T hk
+    have e2 : T.entry b.1 b.2 = (i : ℕ) + 1 + 1 := entry_cellOf T hk'
+    have r := T.row_strict hlt2 hab
+    have c := T.toSsyt.col_strict hlt1 hb
+    change T.entry a.1 a.2 < T.entry a.1 b.2 at r
+    change T.entry a.1 b.2 < T.entry b.1 b.2 at c
+    omega
+
+/-- **The swap of the tableau is the swap of the filling.** -/
+theorem sytEquivFilling_swapTableau (T : StandardYoungTableau μ) (i : Fin N)
+    (hadm : SwapAdmissible T ((i : ℕ) + 1)) :
+    (sytEquivFilling hN (swapTableau T ((i : ℕ) + 1) (by omega) (lt_card_of_fin hN i) hadm)).1
+      = (sytEquivFilling hN T).1 ∘ Equiv.swap i.castSucc i.succ := by
+  funext l
+  apply Subtype.ext
+  simp only [sytEquivFilling_apply, Function.comp_apply]
+  by_cases hl : l = i.castSucc
+  · subst hl
+    rw [Equiv.swap_apply_left]
+    simp only [Fin.coe_castSucc, Fin.val_succ]
+    exact cellOf_swapTableau_self T _ _ hadm
+  by_cases hl' : l = i.succ
+  · subst hl'
+    rw [Equiv.swap_apply_right]
+    simp only [Fin.coe_castSucc, Fin.val_succ]
+    exact cellOf_swapTableau_succ T _ _ hadm
+  rw [Equiv.swap_apply_of_ne_of_ne hl hl']
+  have h1 : (l : ℕ) ≠ i := fun h => hl (Fin.ext (by simpa using h))
+  have h2 : (l : ℕ) ≠ i + 1 := fun h => hl' (Fin.ext (by simpa using h))
+  exact cellOf_swapTableau_of_ne T _ _ hadm (mem_Icc_of_lt hN l) (by omega) (by omega)
+
+end Swap
+
 /-! ## The matrix form's scalars as seminormal data -/
 
 section Data
@@ -290,6 +396,99 @@ theorem seminormalRepData_c (x : ℤ) :
     (seminormalRepData q qi hqi hq2).c x = if x = 1 ∨ x = -1 then 0 else offDiag q x := rfl
 
 end Data
+
+/-! ## The bridge -/
+
+section Bridge
+
+open Seminormal SeminormalRep GenericParameter
+
+variable {K : Type*} [CommRing K] (q : K)
+
+/-- **A row of the generator's entry table, as an endomorphism.**  `σ_k` sends `f` to the
+function whose value at `T` is `a(d_T) f(T)`, plus `offDiag(-d_T) f(s_k·T)` when `σ_k` moves
+`T` (`d_T = axialDist T k`). -/
+theorem genMat_endo_apply (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.card)
+    (f : StandardYoungTableau μ → K) (T : StandardYoungTableau μ) :
+    LinearMap.toMatrixAlgEquiv'.symm (genMat q k hk hkn) f T
+      = seminormalParam q (axialDist T k) * f T
+        + if h : SwapAdmissible T k then
+            offDiag q (-axialDist T k) * f (swapTableau T k hk hkn h) else 0 := by
+  show ∑ S, genMat q k hk hkn T S * f S = _
+  by_cases hadm : SwapAdmissible T k
+  · rw [dif_pos hadm]
+    set S₀ := swapTableau T k hk hkn hadm with hS₀
+    have hne : S₀ ≠ T := swapTableau_ne T hk hkn hadm
+    have hadm' : SwapAdmissible S₀ k := swapAdmissible_swapTableau T hk hkn hadm
+    have hback : swapTableau S₀ k hk hkn hadm' = T := swapTableau_involutive T hk hkn hadm
+    rw [← Finset.sum_subset (Finset.subset_univ ({T, S₀} : Finset (StandardYoungTableau μ)))]
+    · rw [Finset.sum_pair hne.symm, genMat_diag]
+      have h := genMat_swap q k hk hkn hadm' (by rw [hback]; exact hne.symm)
+      rw [hback, axialDist_swapTableau] at h
+      rw [h]
+    · intro S _ hS
+      have hST : S ≠ T := fun h => hS (by simp [h])
+      have hSS : S ≠ S₀ := fun h => hS (by simp [h])
+      by_cases hSa : SwapAdmissible S k
+      · have hTS : T ≠ swapTableau S k hk hkn hSa := by
+          intro h
+          apply hSS
+          have := swapTableau_involutive S hk hkn hSa
+          rw [hS₀]
+          simp only [← h] at this
+          exact this.symm
+        rw [genMat_apply_of_ne q k hk hkn hST.symm hSa hTS, zero_mul]
+      · rw [genMat_of_not_admissible q k hk hkn hST.symm hSa, zero_mul]
+  · rw [dif_neg hadm, add_zero]
+    refine (Finset.sum_eq_single T (fun S _ hST => ?_) (fun h => absurd (Finset.mem_univ T) h)).trans
+      (by rw [genMat_diag])
+    by_cases hSa : SwapAdmissible S k
+    · have hTS : T ≠ swapTableau S k hk hkn hSa := by
+        intro h
+        exact hadm (h ▸ swapAdmissible_swapTableau S hk hkn hSa)
+      rw [genMat_apply_of_ne q k hk hkn hST.symm hSa hTS, zero_mul]
+    · rw [genMat_of_not_admissible q k hk hkn hST.symm hSa, zero_mul]
+
+variable (qi : K) (hqi : q * qi = 1) (hq2 : GenericUnits q)
+
+/-- **The bridge.**  The `Module.End` form `seminormalRepEndOf` of the matrix construction is
+`SeminormalGeneral.seminormalRep` for the data `seminormalRepData` (Hoefsmit's `a`, coupling
+`offDiag`), carried across the tableau bijection `sytEquivFilling`.  So the two seminormal
+forms in the repository are one construction, differing only in the choice of coupling. -/
+theorem seminormalRepEndOf_eq_conj (n : ℕ) (hN : μ.cells.card = n + 1) :
+    seminormalRepEndOf q qi hqi hq2 n hN
+      = ((LinearEquiv.funCongrLeft K K (sytEquivFilling hN)).algConj K).toAlgHom.comp
+          (SeminormalGeneral.seminormalRep (seminormalRepData q qi hqi hq2) μ n) := by
+  refine Hecke.hom_ext K q qi n (fun i => ?_)
+  have hσ := SeminormalGeneral.seminormalRep_σ (seminormalRepData q qi hqi hq2) μ n i
+  rw [seminormalRepEndOf_σ, AlgHom.comp_apply]
+  erw [hσ]
+  refine LinearMap.ext fun f => funext fun T => ?_
+  have hij : ((i.succ : Fin (n + 1)) : ℕ) = (i.castSucc : Fin (n + 1)) + 1 := by simp
+  rw [seminormalGen, genMat_endo_apply]
+  change _ = (LinearEquiv.funCongrLeft K K (sytEquivFilling hN)).conj
+    (SeminormalGeneral.genLin (seminormalRepData q qi hqi hq2) μ n i) f T
+  simp only [LinearEquiv.conj_apply_apply, LinearEquiv.funCongrLeft_symm, LinearEquiv.funCongrLeft_apply,
+    LinearMap.funLeft_apply, SeminormalGeneral.genLin_apply, SeminormalGeneral.gen]
+  rw [seminormalRepData_a, rho_sytEquivFilling hN T _ _ hij, Equiv.symm_apply_apply]
+  simp only [Fin.coe_castSucc]
+  congr 1
+  by_cases hadm : SwapAdmissible T ((i : ℕ) + 1)
+  · have hs := (isStd_swap_iff hN T i).2 hadm
+    rw [dif_pos hadm, dif_pos hs]
+    obtain ⟨-, -, h1, h2⟩ := rho_ne_of_isStd_swap (sytEquivFilling hN T).2 hij hs
+    rw [rho_sytEquivFilling hN T _ _ hij] at h1 h2
+    simp only [Fin.coe_castSucc] at h1 h2
+    rw [seminormalRepData_c, if_neg (by omega)]
+    congr 2
+    rw [Equiv.eq_symm_apply]
+    exact Subtype.ext (sytEquivFilling_swapTableau hN T i hadm)
+  · have hs : ¬SeminormalGeneral.IsStd μ (n + 1)
+        ((sytEquivFilling hN T).1 ∘ Equiv.swap i.castSucc i.succ) :=
+      fun h => hadm ((isStd_swap_iff hN T i).1 h)
+    rw [dif_neg hadm, dif_neg hs]
+
+end Bridge
 
 end SeminormalBridge
 
