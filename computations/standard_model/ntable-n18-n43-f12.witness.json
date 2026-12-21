@@ -1,0 +1,168 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-19T11:45:50.055460+00:00",
+  "commitSha": "b09143502a07819efcb9c5d3d7e0d9573728d17f",
+  "assertions": [
+    {
+      "name": "n18_product_madelung_and_divided_power_log_identities",
+      "computed": "7.490682167507517323449359062173882511864037342070693306139448726176613242678399439179e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "ExtensivitySpinOrbitClassAndDiracG2.product_graph_madelung_pressure_additive & sixLog3_product_tail_factor"
+    },
+    {
+      "name": "n18_markov_kron_peel_defect_eq_level2_slot_weight_pos",
+      "computed": "1.123602325126127598517403859326082376779605601310603995920917308926491986401759915877e-95",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "ExtensivitySpinOrbitClassAndDiracG2.markov_kron_peel_defect_eq_cyclotomic"
+    },
+    {
+      "name": "n18_shared_boundary_kron_and_peel_defects_strictly_nonzero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ExtensivitySpinOrbitClassAndDiracG2.kron_schur_shared_boundary_defect & markov_kron_peel_defect_pos"
+    },
+    {
+      "name": "n43_dirac_geometric_progression_and_fw_lorentz_identities",
+      "computed": "9.363352709384396654311698827717353139830046677588366632674310907720766553347999298973e-97",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "ExtensivitySpinOrbitClassAndDiracG2.n43_dirac_fw_radial_identities"
+    },
+    {
+      "name": "n43_strict_ordering_and_seven_magic_window_discrimination",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ExtensivitySpinOrbitClassAndDiracG2.n43_radial_classes_ordering_and_window_discrimination"
+    },
+    {
+      "name": "f12_pauli_clifford_weizenbock_and_c2_cleared_form_factors",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "ExtensivitySpinOrbitClassAndDiracG2.pauli_clifford_weizenbock_g2 & c2_electron_vertex_tower_stable"
+    },
+    {
+      "name": "f12_internal_f1_pos_external_f2_neg_and_schwinger_1loop_scale",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ExtensivitySpinOrbitClassAndDiracG2.c2_cleared_form_factors_signs & Schwinger 1948 comparison"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 5,
+  "computation": "ntable-n18-n43-f12",
+  "scriptFile": "ntable_n18_n43_f12_probe.py",
+  "scriptHash": "abcdf72c6bed",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_n18_n43_f12_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_n18_n43_f12_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification of three Wave-3 Named-Choice and Free-Factor reductions at local ambient patch benchmark q_0 (ExtensivitySpinOrbitClassAndDiracG2.lean): (1) N18 product-graph Madelung quantum-pressure additivity Q_{A x B}(a oxtimes b) = Q_A(a) + Q_B(b) and degree-3 divided-power log additivity contrasted with non-extensive Kron-Schur star-mesh loop coupling -b_L b_R and Convention-D Markov-Kron peel defect 1 + h z_D - z_D^2 = [3]_q / [2]_q^2 > 0; (2) N43 unified radial spin-orbit normalisation ordering D_Thomas < C_raw < C_curl < C_kin < C_K < kappa_kin, Foldy-Wouthuysen 1/(2 m^2) Lorentz factor-2 balance, and 7-magic zero-FP chamber discrimination; (3) F12 non-commutative Pauli-Dirac Clifford Weizenbock g_0 = 2 identity and C2 H_3 conditional-expectation order invariance across n >= 3 vs external-strand F_2 = -q/(q^2+1)^3 and 1-loop Schwinger shift a_e^{(1)} = alpha_EM(q_0)/(2 pi).",
+  "auditOnly": "docs/audits/2026-12-16-ntable-n18-n43-f12-drain.md",
+  "parameters": {
+    "work_dps": 95,
+    "output_dps": 85,
+    "q0_local_patch_benchmark_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "data": {
+    "n18_extensivity_vs_kron_schur_boundary_defect": {
+      "product_madelung_pressure_Q_AxB": "-0.2741945194553807525182794317819773902397579451458579304935723169658537115868764005573",
+      "sum_marginal_madelung_pressures_QA_add_QB": "-0.2741945194553807525182794317819773902397579451458579304935723169658537115868764005573",
+      "madelung_additivity_residual": "7.490682167507517323449359062173882511864037342070693306139448726176613242678399439179e-96",
+      "divided_power_six_log3_deg4_tail_at_q0": "0.002652872141607564475264929375874749199386530640727587259648688694084542149469474943078",
+      "divided_power_six_log3_identity_residual": "6.364153794659707100977482796964138462228234851173342945645820695091458516728718273521e-97",
+      "kron_schur_unit_pivot_cross_coupling_neg_bL_bR": "-1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "markov_kron_peel_defect_1_add_h_zD_sub_zD2": "0.7527021132519654015937793516202361378301755988749046813260281571023247969904812065316",
+      "level2_jones_wenzl_slot_weight_q3_over_q2_sq": "0.7527021132519654015937793516202361378301755988749046813260281571023247969904812065316",
+      "markov_kron_peel_identity_residual": "1.123602325126127598517403859326082376779605601310603995920917308926491986401759915877e-95",
+      "scope_conclusion": "Proves over [CommRing R] that product-graph Madelung quantum pressure Q_{G_1 box G_2}(a oxtimes b) = Q_{G_1}(a) + Q_{G_2}(b) and formal divided-power logarithms of factorised traces are strictly additive (no extra choice on split or one-row factorised glues), whereas eliminating a shared interior boundary vertex generates the non-extensive Kron-Schur loop coupling -b_L b_R / d_u and on the Convention-D Hecke tower produces the strictly positive Markov-Kron peel defect 1 + h z_D - z_D^2 = (q^4 + q^2 + 1)/(q^2 + 1)^2 = [3]_q / [2]_q^2 > 0, isolating N18 strictly to mixed-shape cables and slot-level extensivity."
+    },
+    "n43_spin_orbit_radial_normalisation_classes": {
+      "selected": "none",
+      "c_window_zero_fp_lower_41_over_676": "0.06065088757396449704142011834319526627218934911242603550295857988165680473372781065089",
+      "c_window_zero_fp_upper_4_over_53": "0.07547169811320754716981132075471698113207547169811320754716981132075471698113207547170",
+      "d_window_zero_fp_lower_1_over_53": "0.01886792452830188679245283018867924528301886792452830188679245283018867924528301886792",
+      "d_window_zero_fp_upper_11_over_430": "0.02558139534883720930232558139534883720930232558139534883720930232558139534883720930233",
+      "d_thomas_raw_85dps": "0.02231613239749585850715201508483545277405227220351196828461357875870420345452206618510",
+      "d_thomas_kinetic_85dps": "0.02749464568784520189791727390269221996862478046839468401820356004544974089362075528428",
+      "ratio_c_kin_over_c_raw_q0_sq": "1.232052454166763931269804513535636184849681422916999801483286926167284029530793048334",
+      "ratio_c_kin_over_c_curl_half_qTwo": "1.005448433353561149876245989045931407944620374242066458381966212952311014115358069954",
+      "ratio_c_kenyon_over_c_kin_rho_q1": "1.220371714060093647035206192241378733027349814785481208309459472436701890639539561308",
+      "ratio_kappa_kin_over_c_kin_lorentz_2": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "classes": {
+        "Class_C_raw_dirac_half": {
+          "formula": "(q - 1) / (2 q^2) = q^-2 C_kin",
+          "value_at_q0_85dps": "0.04463226479499171701430403016967090554810454440702393656922715751740840690904413237021",
+          "in_zero_fp_c_window_41_676_to_4_53": false
+        },
+        "Class_C_curl_writhe_blind": {
+          "formula": "(q - 1) / [2]_q = q^-2 z_D (q - 1)",
+          "value_at_q0_85dps": "0.05469130942128951684248719760332543593490857175238154157501672825046131184377271234031",
+          "in_zero_fp_c_window_41_676_to_4_53": false
+        },
+        "Class_C_kin_foldy_wouthuysen_half": {
+          "formula": "(q - 1) / 2 (kinetic Dirac with FW Thomas 1/2)",
+          "value_at_q0_85dps": "0.05498929137569040379583454780538443993724956093678936803640712009089948178724151056857",
+          "in_zero_fp_c_window_41_676_to_4_53": false
+        },
+        "Class_C_K_kenyon_3d_conductance": {
+          "formula": "rho_{q_1}(q) (q - 1) / 2, rho^2 (q^4 + 1) = q^4 + q^2 + 1",
+          "value_at_q0_85dps": "0.06710737577110122308032156023605603475230229985213533274580148999109248600371709734840",
+          "in_zero_fp_c_window_41_676_to_4_53": true
+        },
+        "Class_kappa_kin_balanced_lorentz_2x": {
+          "formula": "q - 1 = 2 C_kin (balanced V_S = -V_V Lorentz channel)",
+          "value_at_q0_85dps": "0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+          "in_zero_fp_c_window_41_676_to_4_53": false
+        }
+      },
+      "scope_conclusion": "Proves over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] across 41/37 <= q <= 111/100 the strict hierarchy D_Thomas < C_raw < C_curl < C_kin < C_K < kappa_kin and exact 7-magic zero-FP projection discrimination: bare 1D couplings C_raw, C_curl, C_kin all undershoot 41/676, unhalved kappa_kin overshoots 4/53, kinetic D_kin = (q - 1)/4 overshoots 11/430, and (C_K, D_Thomas) lies strictly inside (41/676, 4/53) x (1/53, 11/430) without parameter selection."
+    },
+    "f12_dirac_g2_clifford_and_c2_tower_stability": {
+      "selected": "none",
+      "pauli_clifford_weizenbock_max_residual": "0.0",
+      "tree_level_gyromagnetic_factor_g0": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "c2_internal_electron_vertex_F1_at_q0": "0.6911664783584445261477195309790462066142411186780995347696930553188189330789845369877",
+      "c2_internal_electron_vertex_F2_all_n_ge_3": "0.0",
+      "external_strand_vertex_F2_defect_at_q0": "-0.09981628672704789353044258777549184375622304870166713621965420300123100020151819033278",
+      "inv_alpha_em_formB_at_q0_85dps": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112",
+      "schwinger_1loop_ae_alpha_over_2pi_85dps": "0.001161409732521841290269772747502523731415945823236729997400110071975232573027855093835",
+      "g_electron_1loop_q0_85dps": "2.002322819465043682580539545495005047462831891646473459994800220143950465146055710188",
+      "pdg2024_ae_comparison_boundary": "0.001159652180590000000000000000000000000000000000000000000000000000000000000000000000000",
+      "schwinger_1loop_rel_pct_vs_pdg2024": "0.1515585415401965505454909638772321136041113436673520910789556432228441749525545843537",
+      "scope_conclusion": "Proves over arbitrary non-commutative [Ring A] the Pauli-Dirac Clifford Weizenbock identity (sigma . Pi)^2 = Pi^2 - e (sigma . B) fixing tree-level g_0 = 2, and proves that under C2 (H_3 conditional-expectation retraction E_{n,3}(iota_{3,n}(v)) = v followed by Z(H_3) projection) any internal (sigma_0, sigma_1) electron vertex preserves F_1 = q^3(q^4+1)/(q^2+1)^2 and F_2 = 0 (g_0 = 2) identically across all tower heights n >= 3, whereas an external-strand vertex yields F_2 = -q/(q^2+1)^3 < 0; C2 itself remains an honestly named reading (reserved N62 / F12), contrasted without selection against the 1-loop Schwinger shift a_e^{(1)} = alpha_EM(q_0)/(2 pi) = 0.00116141."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

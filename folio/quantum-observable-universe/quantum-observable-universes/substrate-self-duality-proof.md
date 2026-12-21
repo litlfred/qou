@@ -1,4 +1,4 @@
-**Proof.** The map $\varphi$ turns an element into the functional "pair with it". Non-degeneracy makes that assignment injective, finite dimension makes it onto, and the bimodule property comes down to one move: symmetry of $\lambda$ lets the factor on the far left of a product be carried round to the far right.
+The map $\varphi$ turns an element into the functional "pair with it". Non-degeneracy makes that assignment injective, finite dimension makes it onto, and the bimodule property comes down to one move: symmetry of $\lambda$ lets the factor on the far left of a product be carried round to the far right.
 
 *Linear isomorphism.* The pairing $\langle a, b \rangle_F = \lambda(ab)$ is $k$-bilinear, so $\varphi(a) = \lambda(a\,\cdot\,)$ is a linear map $A \to A^*$. Non-degeneracy says that $\lambda(ab) = 0$ for all $b$ only when $a = 0$, which is injectivity of $\varphi$. Since $A$ is finite-dimensional, $\dim_k A^* = \dim_k A$, and an injective linear map between spaces of the same finite dimension is an isomorphism.
 

@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import QOU.Transcendental.MathlibExt.CechChernRefinementIndep
+import QOU.Transcendental.MathlibExt.CechChernRefinementIndep.ExistsUniqueCechChern
 import QOU.Transcendental.MathlibExt.ContSheafTorsor
 import QOU.Core.Cech.ColimitH1
 import QOU.Core.Cech.OpenCocycleAlgebra
@@ -26,14 +27,18 @@ connecting homomorphism of bean `qou-bvxd` (parent `qou-533l`) with `0 sorry` an
      groupoid `TorsorFibre (Opens.grothendieckTopology X) (contPresheaf X G ⋙ forget GrpCat) ⊤`)
      and proves the exact bijection
      `cechH1EquivSheafTorsor : CechH1 (contPresheaf X G) (IsOpenCover X) ≃ SheafTorsorIsoClass X G`
-     for any topological group `G` on any topological space `X`.
-3. **Unconditional paracompact Čech first Chern homomorphism (`paracompactCechChernHom`):**
-   - Promotes `exists_unique_cechChern` (`CechChernRefinementIndep`) on `[ParacompactSpace X] [T2Space X]`
-     to a genuine group homomorphism
-     `paracompactCechChernHom X : CechH1 (contPresheaf X Circle) (IsOpenCover X) →* CechH2 (contPresheaf X (Multiplicative ℤ)) (IsOpenCover X)`
-     and proves **exactness** (`paracompactCechChernHom_eq_one_iff`): a class vanishes under
-     `paracompactCechChernHom` if and only if it lies in the image of
-     `CechH1.map (expExtension X).π` from `CechH1 (contPresheaf X (Multiplicative ℝ)) (IsOpenCover X)`.
+     for any topological group `G` on any topological space `X`. The inverse reads a torsor's
+     cocycle off `torsorSectionCover`, the cover by all its local sections, so no section or
+     neighbourhood is chosen.
+3. **Paracompact Čech first Chern class, choice-free (`IsChernClass`):**
+   - On `[ParacompactSpace X] [T2Space X]`, `exists_unique_cechChern` (`CechChernRefinementIndep`)
+     is stated as the functional relation `IsChernClass X z c` on
+     `CechH1 (contPresheaf X Circle) (IsOpenCover X)`, with no `Classical.choose`.
+     `isChernClass_hom` proves that every class has exactly one Chern class in
+     `CechH2 (contPresheaf X (Multiplicative ℤ)) (IsOpenCover X)`, that the unit has class `1`, and
+     that classes multiply. **Exactness** (`isChernClass_one_iff`): a class has Chern class `1`
+     if and only if it lies in the image of `CechH1.map (expExtension X).π` from
+     `CechH1 (contPresheaf X (Multiplicative ℝ)) (IsOpenCover X)`.
 
 -- Ref: [yekutieli2010] A. Yekutieli, Central Extensions of Gerbes, Adv. Math. 225 (2010), arXiv:0801.0083.
 -- Ref: [manuscript] lifting-and-descent, thm:qu-to-qou items 2-3 (bean qou-bvxd)
@@ -495,22 +500,24 @@ theorem cechH1Class_transition_eq_of_equivariantHom
     exact h1.symm.trans h2
   exact eq_mul_inv_of_mul_eq heq_mul
 
-/-- Canonical local-section cover of `X` extracted from `P.torsor.locallyNonempty ⊤`. -/
-noncomputable def torsorPointCover (P : ContMulSheafTorsor X G) : Cover.{0} (⊤ : Opens X) where
-  ι := X
-  obj x := (P.torsor.locallyNonempty (⊤ : Opens X) x trivial).choose
+/-- **The cover of `X` by all local sections of `P`**: one member `V` for each pair `(V, s)` with `s`
+a section of `P` over `V`. It is canonical: no section and no neighbourhood is chosen. -/
+def torsorSectionCover (P : ContMulSheafTorsor X G) : Cover.{0} (⊤ : Opens X) where
+  ι := Σ V : Opens X, P.carrier.obj (op V)
+  obj i := i.1
   arr _ := homOfLE le_top
 
-theorem isOpenCover_torsorPointCover (P : ContMulSheafTorsor X G) :
-    IsOpenCover X (torsorPointCover P) := by
+/-- The section cover covers `X`, because `P` is locally non-empty. -/
+theorem isOpenCover_torsorSectionCover (P : ContMulSheafTorsor X G) :
+    IsOpenCover X (torsorSectionCover P) := by
   intro x
-  refine ⟨x, ?_⟩
-  exact (P.torsor.locallyNonempty (⊤ : Opens X) x trivial).choose_spec.choose_spec.2
+  obtain ⟨V, _, ⟨s⟩, hx⟩ := P.torsor.locallyNonempty (⊤ : Opens X) x trivial
+  exact ⟨⟨V, s⟩, hx⟩
 
-/-- Canonical chosen section of `P` over each open `(torsorPointCover P).obj x`. -/
-noncomputable def torsorPointSec (P : ContMulSheafTorsor X G) (x : X) :
-    P.carrier.obj (op ((torsorPointCover P).obj x)) :=
-  (P.torsor.locallyNonempty (⊤ : Opens X) x trivial).choose_spec.choose_spec.1.some
+/-- The tautological section of `P` over each member `(V, s)` of the section cover: `s` itself. -/
+def torsorSectionSec (P : ContMulSheafTorsor X G) (i : (torsorSectionCover P).ι) :
+    P.carrier.obj (op ((torsorSectionCover P).obj i)) :=
+  i.2
 
 /-- **Exact Bijection `cechH1EquivSheafTorsor` (`Bean qou-bvxd` 4c):**
 for any topological space `X` and topological group `G`, the open-cover colimit
@@ -563,73 +570,87 @@ noncomputable def cechH1EquivSheafTorsor (X : Type) [TopologicalSpace X]
           exact rfl
         simpa only [htr_eq] using sheafTorsorIsoRel_descent P h𝒰 s')
   invFun := Quotient.lift
-    (fun P => cechH1Class (torsorPointCover P) (isOpenCover_torsorPointCover P)
-      (toOneCocycle (transition P (torsorPointSec P))))
+    (fun P => cechH1Class (torsorSectionCover P) (isOpenCover_torsorSectionCover P)
+      (toOneCocycle (transition P (torsorSectionSec P))))
     (by
       rintro P Q ⟨φ⟩
       exact cechH1Class_transition_eq_of_equivariantHom φ
-        (isOpenCover_torsorPointCover P) (torsorPointSec P)
-        (isOpenCover_torsorPointCover Q) (torsorPointSec Q))
+        (isOpenCover_torsorSectionCover P) (torsorSectionSec P)
+        (isOpenCover_torsorSectionCover Q) (torsorSectionSec Q))
   left_inv := Quot.ind fun x => by
     let P := contTorsor x.adm x.c
-    change cechH1Class (torsorPointCover P) (isOpenCover_torsorPointCover P)
-      (toOneCocycle (transition P (torsorPointSec P))) = cechH1Class x.cov x.adm x.c
+    change cechH1Class (torsorSectionCover P) (isOpenCover_torsorSectionCover P)
+      (toOneCocycle (transition P (torsorSectionSec P))) = cechH1Class x.cov x.adm x.c
     have hid : (equivariantHom P.torsor.action P.torsor.action).obj (op (⊤ : Opens X)) :=
       ⟨𝟙 _, id_mem_equivariantHom P.torsor.action (op (⊤ : Opens X))⟩
     have heq := cechH1Class_transition_eq_of_equivariantHom hid
-      (isOpenCover_torsorPointCover P) (torsorPointSec P)
+      (isOpenCover_torsorSectionCover P) (torsorSectionSec P)
       x.adm (cocycleSection (ofOneCocycle x.c))
     rwa [toOneCocycle_transition_cocycleSection x.adm x.c] at heq
   right_inv := fun q => Quotient.inductionOn q fun P => by
     symm
     apply Quotient.sound
-    exact sheafTorsorIsoRel_descent P (isOpenCover_torsorPointCover P) (torsorPointSec P)
+    exact sheafTorsorIsoRel_descent P (isOpenCover_torsorSectionCover P) (torsorSectionSec P)
 
 end SheafTorsorClassification
 
-/-! ## §3. Unconditional Paracompact Čech First Chern Homomorphism & Exactness -/
+/-! ## §3. The paracompact Čech first Chern class, choice-free
+
+On a paracompact Hausdorff space every `U(1)` 1-cocycle has a real lift on an open refinement,
+and every such lift computes the same class in `Ȟ²(X; C(-, ℤ))` (`exists_unique_cechChern`). The
+Chern class is stated here as that functional relation, `IsChernOf x c` on cocycles and
+`IsChernClass z c` on `Ȟ¹`, with existence and uniqueness, multiplicativity and exactness. No
+value is extracted from the `∃!`: a Lean function `Ȟ¹ → Ȟ²` would need `Classical.choose` on it,
+and nothing downstream needs one. Every proof below obtains a lift from an existence statement
+and computes with it. -/
 
 section ParacompactChernHom
 
 variable (X : Type) [TopologicalSpace X] [ParacompactSpace X] [T2Space X]
 
-/-- Well-defined `Ȟ²(X; C(-, ℤ))` class of a `U(1)` 1-cocycle on an open cover of a paracompact
-Hausdorff space, extracted from `exists_unique_cechChern`. -/
-noncomputable def paracompactCocycleChern (𝒰 : Cover.{0} (⊤ : Opens X)) (h𝒰 : IsOpenCover X 𝒰)
-    (γ : PresheafOfGroups.OneCocycle (contPresheaf X _root_.Circle) 𝒰.obj) :
-    CechH2 (contPresheaf X (Multiplicative ℤ)) (IsOpenCover X) :=
-  Classical.choose (exists_unique_cechChern 𝒰 h𝒰 γ)
-
-theorem paracompactCocycleChern_spec {𝒰 : Cover.{0} (⊤ : Opens X)} (h𝒰 : IsOpenCover X 𝒰)
-    (γ : PresheafOfGroups.OneCocycle (contPresheaf X _root_.Circle) 𝒰.obj)
-    (𝒱 : Cover.{0} (⊤ : Opens X)) (h𝒱 : IsOpenCover X 𝒱) (ρ : 𝒱.Refines 𝒰)
+/-- **`c` is the Čech first Chern class of the `U(1)` cocycle `x`**: every real lift of `x` on an
+open refinement computes `c`. -/
+def IsChernOf (x : CoverOneCocycle (contPresheaf X _root_.Circle) (IsOpenCover X))
+    (c : CechH2 (contPresheaf X (Multiplicative ℤ)) (IsOpenCover X)) : Prop :=
+  ∀ (𝒱 : Cover.{0} (⊤ : Opens X)) (h𝒱 : IsOpenCover X 𝒱) (ρ : 𝒱.Refines x.cov)
     (ξ : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℝ)) 𝒱.obj)
-    (hξ : IsRealLift (pullOneCocycle 𝒰.obj ρ.r ρ.f γ) ξ) :
-    paracompactCocycleChern X 𝒰 h𝒰 γ = cechChern 𝒱 h𝒱 _ ξ hξ :=
-  ((Classical.choose_spec (exists_unique_cechChern 𝒰 h𝒰 γ)).2 𝒱 h𝒱 ρ ξ hξ).symm
+    (hξ : IsRealLift (pullOneCocycle x.cov.obj ρ.r ρ.f x.c) ξ),
+    c = cechChern 𝒱 h𝒱 _ ξ hξ
 
-theorem exists_lift_for_paracompactCocycleChern {𝒰 : Cover.{0} (⊤ : Opens X)} (h𝒰 : IsOpenCover X 𝒰)
-    (γ : PresheafOfGroups.OneCocycle (contPresheaf X _root_.Circle) 𝒰.obj) :
-    ∃ (𝒱 : Cover.{0} (⊤ : Opens X)) (_ : IsOpenCover X 𝒱) (ρ : 𝒱.Refines 𝒰)
+/-- Every `U(1)` cocycle on a paracompact Hausdorff space has a real lift on an open refinement. -/
+theorem exists_realLift (x : CoverOneCocycle (contPresheaf X _root_.Circle) (IsOpenCover X)) :
+    ∃ (𝒱 : Cover.{0} (⊤ : Opens X)) (_ : IsOpenCover X 𝒱) (ρ : 𝒱.Refines x.cov)
       (ξ : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℝ)) 𝒱.obj),
-      IsRealLift (pullOneCocycle 𝒰.obj ρ.r ρ.f γ) ξ :=
-  (Classical.choose_spec (exists_unique_cechChern 𝒰 h𝒰 γ)).1
+      IsRealLift (pullOneCocycle x.cov.obj ρ.r ρ.f x.c) ξ := by
+  obtain ⟨_, h, _⟩ := exists_unique_cechChern x.cov x.adm x.c
+  exact h
 
-theorem paracompactCocycleChern_step
+/-- **One lift decides the class**: the class computed by any single real lift is the Chern class. -/
+theorem isChernOf_of_lift (x : CoverOneCocycle (contPresheaf X _root_.Circle) (IsOpenCover X))
+    {𝒱 : Cover.{0} (⊤ : Opens X)} (h𝒱 : IsOpenCover X 𝒱) (ρ : 𝒱.Refines x.cov)
+    (ξ : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℝ)) 𝒱.obj)
+    (hξ : IsRealLift (pullOneCocycle x.cov.obj ρ.r ρ.f x.c) ξ)
+    {c : CechH2 (contPresheaf X (Multiplicative ℤ)) (IsOpenCover X)}
+    (hc : c = cechChern 𝒱 h𝒱 _ ξ hξ) : IsChernOf X x c := by
+  obtain ⟨d, -, hd⟩ := exists_unique_cechChern x.cov x.adm x.c
+  intro 𝒲 h𝒲 σ η hη
+  rw [hc, hd 𝒱 h𝒱 ρ ξ hξ, hd 𝒲 h𝒲 σ η hη]
+
+/-- **The Chern class is invariant under the colimit steps** (refinement and gauge change). -/
+theorem isChernOf_step
     {x y : CoverOneCocycle (contPresheaf X _root_.Circle) (IsOpenCover X)}
-    (hs : CoverOneCocycle.Step x y) :
-    paracompactCocycleChern X x.cov x.adm x.c = paracompactCocycleChern X y.cov y.adm y.c := by
+    (hs : CoverOneCocycle.Step x y)
+    {c d : CechH2 (contPresheaf X (Multiplicative ℤ)) (IsOpenCover X)}
+    (hc : IsChernOf X x c) (hd : IsChernOf X y d) : c = d := by
   cases hs with
   | refine x 𝒱 h𝒱 ρ =>
-    obtain ⟨𝒲, h𝒲, σ, ξ, hξ⟩ :=
-      exists_lift_for_paracompactCocycleChern X h𝒱 (pullOneCocycle x.cov.obj ρ.r ρ.f x.c)
+    obtain ⟨𝒲, h𝒲, σ, ξ, hξ⟩ := exists_realLift X ⟨𝒱, h𝒱, pullOneCocycle x.cov.obj ρ.r ρ.f x.c⟩
     have hξ_comp : IsRealLift (pullOneCocycle x.cov.obj (σ.comp ρ).r (σ.comp ρ).f x.c) ξ := hξ
-    rw [paracompactCocycleChern_spec X x.adm x.c 𝒲 h𝒲 (σ.comp ρ) ξ hξ_comp,
-      paracompactCocycleChern_spec X h𝒱 _ 𝒲 h𝒲 σ ξ hξ]
+    rw [hc 𝒲 h𝒲 (σ.comp ρ) ξ hξ_comp, hd 𝒲 h𝒲 σ ξ hξ]
     rfl
   | coh 𝒰 h𝒰 c₁ c₂ hrel =>
     obtain ⟨h, hh⟩ := hrel
-    obtain ⟨𝒱, h𝒱, ρ, ξ₁, hξ₁⟩ := exists_lift_for_paracompactCocycleChern X h𝒰 c₁
+    obtain ⟨𝒱, h𝒱, ρ, ξ₁, hξ₁⟩ := exists_realLift X ⟨𝒰, h𝒰, c₁⟩
     let h_pull : ∀ j : 𝒱.ι, (contPresheaf X _root_.Circle).obj (op (𝒱.obj j)) := fun j =>
       (contPresheaf X _root_.Circle).map (ρ.f j).op (h (ρ.r j))
     obtain ⟨N, P, g, s, hN, hs_log⟩ := exists_refinement_gaugeLift (W := 𝒱.obj) h𝒱 h_pull
@@ -657,22 +678,42 @@ theorem paracompactCocycleChern_step
     let ξ₂' := conjLift ξ₁' s
     have hξ₂' : IsRealLift (pullOneCocycle 𝒰.obj (τ.comp ρ).r (τ.comp ρ).f c₂) ξ₂' :=
       isRealLift_conjLift _ ξ₁' hξ₁' s _ hconj
-    rw [paracompactCocycleChern_spec X h𝒰 c₁ 𝒩 h𝒩 (τ.comp ρ) ξ₁' hξ₁',
-      paracompactCocycleChern_spec X h𝒰 c₂ 𝒩 h𝒩 (τ.comp ρ) ξ₂' hξ₂',
+    rw [hc 𝒩 h𝒩 (τ.comp ρ) ξ₁' hξ₁', hd 𝒩 h𝒩 (τ.comp ρ) ξ₂' hξ₂',
       cechChern_eq_toCech, cechChern_eq_toCech]
-    exact congrArg (H2.toCech 𝒩 h𝒩) (chernH2_conj _ ξ₁' hξ₁' s _ hconj ξ₂' hξ₂').symm
+    exact (congrArg (H2.toCech 𝒩 h𝒩) (chernH2_conj _ ξ₁' hξ₁' s _ hconj ξ₂' hξ₂')).symm
 
-/-- **Unconditional Paracompact Čech First Chern Homomorphism (`paracompactCechChernHom`,
-Bean `qou-bvxd`):**
-on any paracompact Hausdorff space `X`, `exists_unique_cechChern` descends to a group homomorphism
-`CechH1 (contPresheaf X Circle) (IsOpenCover X) →* CechH2 (contPresheaf X (Multiplicative ℤ)) (IsOpenCover X)`. -/
-noncomputable def paracompactCechChernHom :
-    CechH1 (contPresheaf X _root_.Circle) (IsOpenCover X) →*
-      CechH2 (contPresheaf X (Multiplicative ℤ)) (IsOpenCover X) where
-  toFun := Quot.lift (fun x => paracompactCocycleChern X x.cov x.adm x.c)
-    (fun _ _ hs => paracompactCocycleChern_step X hs)
-  map_one' := by
-    let 𝒰₀ := topOpenCover X
+/-- **`c` is the Čech first Chern class of the class `z ∈ Ȟ¹(X; U(1))`**: the relation
+`IsChernOf` descends to the colimit, because it is invariant under the colimit steps. -/
+def IsChernClass (z : CechH1 (contPresheaf X _root_.Circle) (IsOpenCover X))
+    (c : CechH2 (contPresheaf X (Multiplicative ℤ)) (IsOpenCover X)) : Prop :=
+  Quot.lift (fun x => IsChernOf X x c) (fun x y hs => by
+    obtain ⟨cx, -, hcx⟩ := exists_unique_cechChern x.cov x.adm x.c
+    obtain ⟨cy, -, hcy⟩ := exists_unique_cechChern y.cov y.adm y.c
+    have hx : IsChernOf X x cx := fun 𝒱 h𝒱 ρ ξ hξ => (hcx 𝒱 h𝒱 ρ ξ hξ).symm
+    have hy : IsChernOf X y cy := fun 𝒱 h𝒱 ρ ξ hξ => (hcy 𝒱 h𝒱 ρ ξ hξ).symm
+    have hxy : cx = cy := isChernOf_step X hs hx hy
+    refine propext ⟨fun h => ?_, fun h => ?_⟩
+    · obtain ⟨𝒱, h𝒱, ρ, ξ, hξ⟩ := exists_realLift X x
+      have : c = cx := (h 𝒱 h𝒱 ρ ξ hξ).trans (hx 𝒱 h𝒱 ρ ξ hξ).symm
+      rw [this, hxy]; exact hy
+    · obtain ⟨𝒱, h𝒱, ρ, ξ, hξ⟩ := exists_realLift X y
+      have : c = cy := (h 𝒱 h𝒱 ρ ξ hξ).trans (hy 𝒱 h𝒱 ρ ξ hξ).symm
+      rw [this, ← hxy]; exact hx) z
+
+/-- **The paracompact Čech first Chern class is a group homomorphism `Ȟ¹(X; U(1)) → Ȟ²(X; ℤ)`**,
+stated as a relation: every class has exactly one Chern class, the unit class has Chern class
+`1`, and Chern classes multiply. -/
+theorem isChernClass_hom :
+    (∀ z, ∃! c, IsChernClass X z c) ∧ IsChernClass X 1 1 ∧
+      ∀ z w c d, IsChernClass X z c → IsChernClass X w d → IsChernClass X (z * w) (c * d) := by
+  refine ⟨fun z => ?_, ?_, fun z w c d => ?_⟩
+  · induction z using Quot.ind with
+    | mk x =>
+      obtain ⟨c, -, hc⟩ := exists_unique_cechChern x.cov x.adm x.c
+      obtain ⟨𝒱, h𝒱, ρ, ξ, hξ⟩ := exists_realLift X x
+      refine ⟨c, fun 𝒲 h𝒲 σ η hη => (hc 𝒲 h𝒲 σ η hη).symm, fun d hd => ?_⟩
+      exact (hd 𝒱 h𝒱 ρ ξ hξ).trans (hc 𝒱 h𝒱 ρ ξ hξ)
+  · let 𝒰₀ := topOpenCover X
     have h𝒰₀ : IsOpenCover X 𝒰₀ := isOpenCover_topOpenCover X
     let η₀ : PresheafOfGroups.OneCocycle (contPresheaf X (Multiplicative ℝ)) 𝒰₀.obj :=
       oneOneCocycle 𝒰₀.obj (contPresheaf X (Multiplicative ℝ))
@@ -680,18 +721,17 @@ noncomputable def paracompactCechChernHom :
         (pullOneCocycle 𝒰₀.obj (Cover.Refines.id 𝒰₀).r (Cover.Refines.id 𝒰₀).f
           (oneOneCocycle 𝒰₀.obj (contPresheaf X _root_.Circle)))
         η₀.toOneCochain := fun _ _ _ _ _ => map_one _
-    change paracompactCocycleChern X 𝒰₀ h𝒰₀ _ = 1
-    rw [paracompactCocycleChern_spec X h𝒰₀ _ 𝒰₀ h𝒰₀ (Cover.Refines.id 𝒰₀) η₀.toOneCochain hξ₀]
     have htriv : cechChern 𝒰₀ h𝒰₀ _ η₀.toOneCochain hξ₀ = cechClass 𝒰₀ h𝒰₀ TwoCocycle.one :=
       (cechChern_eq_one_iff 𝒰₀ h𝒰₀ _ η₀.toOneCochain hξ₀).mpr
         ⟨𝒰₀, h𝒰₀, Cover.Refines.id 𝒰₀, η₀, hξ₀⟩
-    rw [htriv]
-    exact cechClass_one_eq_one_open 𝒰₀ h𝒰₀
-  map_mul' a b := by
-    induction a using Quot.ind with | mk x =>
-    induction b using Quot.ind with | mk y =>
-    obtain ⟨𝒱₁, h₁, ρ₁, ξ₁, hξ₁⟩ := exists_lift_for_paracompactCocycleChern X x.adm x.c
-    obtain ⟨𝒱₂, h₂, ρ₂, ξ₂, hξ₂⟩ := exists_lift_for_paracompactCocycleChern X y.adm y.c
+    exact isChernOf_of_lift X ⟨𝒰₀, h𝒰₀, oneOneCocycle 𝒰₀.obj (contPresheaf X _root_.Circle)⟩
+      h𝒰₀ (Cover.Refines.id 𝒰₀) η₀.toOneCochain hξ₀
+      (htriv.trans (cechClass_one_eq_one_open 𝒰₀ h𝒰₀)).symm
+  · induction z using Quot.ind with | mk x =>
+    induction w using Quot.ind with | mk y =>
+    intro hc hd
+    obtain ⟨𝒱₁, h₁, ρ₁, ξ₁, hξ₁⟩ := exists_realLift X x
+    obtain ⟨𝒱₂, h₂, ρ₂, ξ₂, hξ₂⟩ := exists_realLift X y
     let 𝒲 := Cover.inter 𝒱₁ 𝒱₂
     have h𝒲 : IsOpenCover X 𝒲 := isOpenCover_inter h₁ h₂
     let σ₁ := Cover.interLeft 𝒱₁ 𝒱₂
@@ -713,11 +753,6 @@ noncomputable def paracompactCechChernHom :
         x.c.ev (ρ₁.r p.1) (ρ₁.r q.1) _ _ * y.c.ev (ρ₂.r p.2) (ρ₂.r q.2) _ _
       rw [map_mul]
       exact congrArg₂ (· * ·) (hξ₁_W p q u v) (hξ₂_W p q u v)
-    change paracompactCocycleChern X m.cov m.adm m.c =
-      paracompactCocycleChern X x.cov x.adm x.c * paracompactCocycleChern X y.cov y.adm y.c
-    rw [paracompactCocycleChern_spec X m.adm m.c 𝒲 h𝒲 τ (ξ₁_W * ξ₂_W) hξ_prod,
-      paracompactCocycleChern_spec X x.adm x.c 𝒲 h𝒲 (σ₁.comp ρ₁) ξ₁_W hξ₁_W,
-      paracompactCocycleChern_spec X y.adm y.c 𝒲 h𝒲 (σ₂.comp ρ₂) ξ₂_W hξ₂_W]
     have hcoc_eq :
         chernCocycle (pullOneCocycle m.cov.obj τ.r τ.f m.c) (ξ₁_W * ξ₂_W) hξ_prod =
           mulTwoCocycle (contPresheaf_comm (X := X))
@@ -729,39 +764,28 @@ noncomputable def paracompactCechChernHom :
         (pullOneCocycle x.cov.obj (σ₁.comp ρ₁).r (σ₁.comp ρ₁).f x.c) ξ₁_W hξ₁_W
         (pullOneCocycle y.cov.obj (σ₂.comp ρ₂).r (σ₂.comp ρ₂).f y.c) ξ₂_W hξ₂_W
         p q k u v w
-    change cechClass 𝒲 h𝒲 (chernCocycle _ _ _) =
-      cechClass 𝒲 h𝒲 (chernCocycle _ _ _) * cechClass 𝒲 h𝒲 (chernCocycle _ _ _)
+    refine isChernOf_of_lift X m h𝒲 τ (ξ₁_W * ξ₂_W) hξ_prod ?_
+    rw [hc 𝒲 h𝒲 (σ₁.comp ρ₁) ξ₁_W hξ₁_W, hd 𝒲 h𝒲 (σ₂.comp ρ₂) ξ₂_W hξ₂_W]
+    change cechClass 𝒲 h𝒲 (chernCocycle _ _ _) * cechClass 𝒲 h𝒲 (chernCocycle _ _ _) =
+      cechClass 𝒲 h𝒲 (chernCocycle _ _ _)
     rw [hcoc_eq]
-    exact cechClass_mul_same_cover 𝒲 h𝒲 _ _
+    exact (cechClass_mul_same_cover 𝒲 h𝒲 _ _).symm
 
-@[simp] theorem paracompactCechChernHom_cechH1Class_of_lift
-    {𝒰 : Cover.{0} (⊤ : Opens X)} (h𝒰 : IsOpenCover X 𝒰)
-    (γ : PresheafOfGroups.OneCocycle (contPresheaf X _root_.Circle) 𝒰.obj)
-    {𝒱 : Cover.{0} (⊤ : Opens X)} (h𝒱 : IsOpenCover X 𝒱) (ρ : 𝒱.Refines 𝒰)
-    (ξ : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℝ)) 𝒱.obj)
-    (hξ : IsRealLift (pullOneCocycle 𝒰.obj ρ.r ρ.f γ) ξ) :
-    paracompactCechChernHom X (cechH1Class 𝒰 h𝒰 γ) = cechChern 𝒱 h𝒱 _ ξ hξ :=
-  paracompactCocycleChern_spec X h𝒰 γ 𝒱 h𝒱 ρ ξ hξ
-
-/-- **Exactness of `paracompactCechChernHom` (`paracompactCechChernHom_eq_one_iff`, Bean `qou-bvxd`):**
-on a paracompact Hausdorff space `X`, a class `z ∈ CechH1 (contPresheaf X Circle) (IsOpenCover X)`
-has trivial Čech first Chern class (`paracompactCechChernHom X z = 1`) if and only if `z` lifts to
-a class in `CechH1 (contPresheaf X (Multiplicative ℝ)) (IsOpenCover X)` along `(expExtension X).π`. -/
-theorem paracompactCechChernHom_eq_one_iff
+/-- **Exactness of the paracompact Čech first Chern class**: a class `z ∈ Ȟ¹(X; U(1))` has trivial
+Chern class if and only if it lifts along `(expExtension X).π` to `Ȟ¹(X; ℝ)`. -/
+theorem isChernClass_one_iff
     (z : CechH1 (contPresheaf X _root_.Circle) (IsOpenCover X)) :
-    paracompactCechChernHom X z = 1 ↔
+    IsChernClass X z 1 ↔
       ∃ w : CechH1 (contPresheaf X (Multiplicative ℝ)) (IsOpenCover X),
         CechH1.map (expExtension X).π w = z := by
   induction z using Quot.ind with
   | mk x =>
-    obtain ⟨𝒱, h𝒱, ρ, ξ, hξ⟩ := exists_lift_for_paracompactCocycleChern X x.adm x.c
-    change paracompactCechChernHom X (cechH1Class x.cov x.adm x.c) = 1 ↔
-      ∃ w, CechH1.map (expExtension X).π w = cechH1Class x.cov x.adm x.c
-    rw [paracompactCechChernHom_cechH1Class_of_lift X x.adm x.c h𝒱 ρ ξ hξ,
-      ← cechClass_one_eq_one_open 𝒱 h𝒱,
-      cechChern_eq_one_iff 𝒱 h𝒱 _ ξ hξ]
+    obtain ⟨𝒱, h𝒱, ρ, ξ, hξ⟩ := exists_realLift X x
     constructor
-    · rintro ⟨𝒲, h𝒲, σ, η, hη⟩
+    · intro h
+      have h1 : cechChern 𝒱 h𝒱 _ ξ hξ = cechClass 𝒱 h𝒱 TwoCocycle.one :=
+        (h 𝒱 h𝒱 ρ ξ hξ).symm.trans (cechClass_one_eq_one_open 𝒱 h𝒱).symm
+      obtain ⟨𝒲, h𝒲, σ, η, hη⟩ := (cechChern_eq_one_iff 𝒱 h𝒱 _ ξ hξ).mp h1
       refine ⟨cechH1Class 𝒲 h𝒲 η, ?_⟩
       rw [CechH1.map_cechH1Class]
       have hmap_eq : mapOneCocycle (expExtension X).π η =
@@ -777,27 +801,20 @@ theorem paracompactCechChernHom_eq_one_iff
         rcases r with ⟨𝒰_r, h_r, c_r⟩
         change CechH1.map (expExtension X).π (cechH1Class 𝒰_r h_r c_r) = _ at hw
         rw [CechH1.map_cechH1Class] at hw
-        have heq_chern :
-            cechChern 𝒱 h𝒱 _ ξ hξ =
-              paracompactCechChernHom X
-                (cechH1Class 𝒰_r h_r (mapOneCocycle (expExtension X).π c_r)) := by
-          rw [← paracompactCechChernHom_cechH1Class_of_lift X x.adm x.c h𝒱 ρ ξ hξ, hw]
         have hr_lift : IsRealLift
             (pullOneCocycle 𝒰_r.obj (Cover.Refines.id 𝒰_r).r (Cover.Refines.id 𝒰_r).f
               (mapOneCocycle (expExtension X).π c_r))
             c_r.toOneCochain := fun _ _ _ _ _ => rfl
-        have hr_one :
-            paracompactCechChernHom X
-              (cechH1Class 𝒰_r h_r (mapOneCocycle (expExtension X).π c_r)) =
-            cechClass 𝒱 h𝒱 TwoCocycle.one := by
-          rw [paracompactCechChernHom_cechH1Class_of_lift X h_r _ h_r
-            (Cover.Refines.id 𝒰_r) c_r.toOneCochain hr_lift]
-          have h1 : cechChern 𝒰_r h_r _ c_r.toOneCochain hr_lift =
-              cechClass 𝒰_r h_r TwoCocycle.one :=
-            (cechChern_eq_one_iff 𝒰_r h_r _ c_r.toOneCochain hr_lift).mpr
-              ⟨𝒰_r, h_r, Cover.Refines.id 𝒰_r, c_r, hr_lift⟩
-          rw [h1, cechClass_one_eq_one_open 𝒰_r h_r, cechClass_one_eq_one_open 𝒱 h𝒱]
-        exact (cechChern_eq_one_iff 𝒱 h𝒱 _ ξ hξ).mp (heq_chern.trans hr_one)
+        have h1 : cechChern 𝒰_r h_r _ c_r.toOneCochain hr_lift =
+            cechClass 𝒰_r h_r TwoCocycle.one :=
+          (cechChern_eq_one_iff 𝒰_r h_r _ c_r.toOneCochain hr_lift).mpr
+            ⟨𝒰_r, h_r, Cover.Refines.id 𝒰_r, c_r, hr_lift⟩
+        have hr : IsChernClass X (cechH1Class 𝒰_r h_r (mapOneCocycle (expExtension X).π c_r)) 1 :=
+          isChernOf_of_lift X ⟨𝒰_r, h_r, mapOneCocycle (expExtension X).π c_r⟩ h_r
+            (Cover.Refines.id 𝒰_r) c_r.toOneCochain hr_lift
+            ((h1.trans (cechClass_one_eq_one_open 𝒰_r h_r)).symm)
+        rw [hw] at hr
+        exact hr
 
 end ParacompactChernHom
 

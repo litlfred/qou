@@ -89,8 +89,9 @@ def IsCharExpansion {q : ℕ} (ψ : Perm (Fin q) → ℂ) (p : YoungDiagram →�
     ∀ σ, ψ σ = ∑ μ ∈ p.support, (p μ : ℂ) * normChar μ σ
 
 /-- `Π_ψ(V) = Σ_{λ ∈ V} p_λ`. -/
-noncomputable def planchMass (p : YoungDiagram →₀ ℝ) (V : YoungDiagram → Prop) : ℝ := by
-  classical exact ∑ μ ∈ p.support.filter V, p μ
+noncomputable def planchMass (p : YoungDiagram →₀ ℝ) (V : YoungDiagram → Prop)
+    [DecidablePred V] : ℝ :=
+  ∑ μ ∈ p.support.filter V, p μ
 
 /-- `m_l(ψ) = Σ_λ p_λ m_l(λ)`. -/
 noncomputable def psiMoment (p : YoungDiagram →₀ ℝ) (l : ℕ) : ℝ :=

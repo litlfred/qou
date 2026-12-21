@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "The Bloch-Wigner-Ramakrishnan polylogarithm function",
+    "version": "Math. Ann. 286 (published 1990)",
+    "document_number": "Math. Ann. 286, 613-624",
+    "date": "1990",
+    "publisher": "Springer-Verlag"
+  },
+  "source": {
+    "file": "zagier1990-bwr-polylog.pdf",
+    "sha256": "e56ae90511b60119c1276293e1d6cf342be8764543dfa4de7333c2fba67193bf",
+    "bytes": 516152,
+    "mtime": "2026-12-19T03:31:31Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://doi.org/10.1007/BF01453591"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Text withheld: no open licence found (copyright by default), so fair use only under the owner's light-ingest ruling (2026-12-04, 'Light ingest unless a particular result then snapshot'). The KG holds identity, outline and short paraphrased statements of the results the folio cites, each linked back to the source."
+  }
+}

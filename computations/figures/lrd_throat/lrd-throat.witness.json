@@ -1,5 +1,7 @@
 {
  "$schema": "qou-figure-witness/v1",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "conjecture u-ranges only, no value of q0",
  "figure": "fig:lrd-throat",
  "generator": "computations/figures/lrd_throat/lrd_throat.py",
  "horn": "r = 1/x, x >= 1",

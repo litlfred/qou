@@ -3,6 +3,7 @@ import QOU.BraidsAndKnots.BlockResiduesAlgebra
 import QOU.Transcendental.BraidsAndKnots.KZShiftPhi
 import QOU.Transcendental.BraidsAndKnots.GLnKZ
 import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral
+import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral.HexagonRearranged
 
 /-!
 # Block KZ residues on `V^{⊗N}` and the pentagon for every four-block partition
@@ -33,6 +34,8 @@ hexagon `hexagon_blocks` is the same evaluation). The block Casimirs, the pure-b
 `blockRes_rel` and integrality are algebraic and live in `QOU/BraidsAndKnots/BlockResiduesAlgebra.lean`
 (bean `qou-tnz5`).
 -/
+
+
 
 namespace QOU.KZ.BlockResidues
 
@@ -147,3 +150,5 @@ theorem hexagon_blocks (hc : Transcendental ℚ c) {X1 X2 X3 : Finset L}
 end Hexagon
 
 end QOU.KZ.BlockResidues
+
+

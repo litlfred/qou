@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-24T10:50:09.357974+00:00",
-  "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+  "computedAt": "2026-12-20T21:33:06.851519+00:00",
+  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
   "assertions": [
     {
       "name": "control_intersection_form_unimodular",
@@ -48,8 +48,8 @@
   "allPassed": true,
   "computation": "alpha-em-count-carrying-object",
   "scriptFile": "alpha_em_count_carrying_object_probe.py",
-  "scriptHash": "a57f005cecac",
-  "scriptCommitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+  "scriptHash": "21220d62111d",
+  "scriptCommitSha": "unknown",
   "candidates": [
     {
       "tag": "A",
@@ -96,7 +96,10 @@
   "contentBlock": "prop:alpha-em-categorical-trace",
   "auditOnly": "docs/audits/2026-07-18-alpha-em-count-carrying-object.md",
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
     "sympy": "1.14.0"
-  }
+  },
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

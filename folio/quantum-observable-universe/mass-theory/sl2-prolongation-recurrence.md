@@ -31,7 +31,7 @@ confirms the form: its recurrence is $x^2 - 2\cosh(2\eta_0)\,x + 1$, i.e.
 $\det = 1$ with $\tau = 2\cosh(2\eta_0)$. For the hyperbolic binding sector
 $\tau = 2\cosh\theta$ for a prolongation rapidity $\theta$.
 
-## Scope: exact for $n \le 4$, and it fails from $n = 5$
+**Scope: exact for $n \le 4$, and it fails from $n = 5$**
 
 The symplectic argument stands. $B \in \mathrm{Sp}(2)$ hence $\det B = 1$, and the
 formal consequence, $B^{2} = \tau B - 1$ propagating to

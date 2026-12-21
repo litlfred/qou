@@ -61,7 +61,6 @@ theorem qtr_jimbo_blockIdempotent (q : K) (hq : q ≠ 0) (hq2 : GenericParameter
       heckeProduct q hq hq2 m E lam = Matrix.single t t 1 ∧
       (∀ mu, mu ≠ lam → heckeProduct q hq hq2 m E mu = 0) ∧
       qtr q (jimbo d q hq m E) = QBeta.WenzlWeight.schurPrincipal d (q ^ 2) (partitionShape lam) := by
-  classical
   obtain ⟨E, hE⟩ := heckeProduct_surjective q hq hq2 m (Function.update 0 lam (Matrix.single t t 1))
   refine ⟨E, ?_, by rw [hE]; simp, fun mu hmu => by rw [hE]; simp [Function.update_of_ne hmu], ?_⟩
   · apply heckeProduct_injective q hq hq2 m
@@ -123,7 +122,6 @@ theorem heckeProduct_blockE (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRo
       = Function.update (0 : ∀ ν : Nat.Partition (m + 1),
           Matrix (StandardYoungTableau (partitionShape ν))
             (StandardYoungTableau (partitionShape ν)) K) lam (Matrix.single t t 1) mu := by
-  classical
   have hF := congrFun (AnyChar.heckeProductF_jmProj q hq hq2 m lam t) mu
   simp only [AnyChar.heckeProductF_apply, ← heckeProduct_apply] at hF
   change heckeProduct q hq hq2 m (blockE q hq hq2 m lam t) mu = _ at hF
@@ -136,7 +134,6 @@ theorem qtr_jimbo_blockE (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootO
     (m : ℕ) (lam : Nat.Partition (m + 1)) (t : StandardYoungTableau (partitionShape lam)) :
     qtr q (jimbo d q hq m (blockE q hq hq2 m lam t))
       = QBeta.WenzlWeight.schurPrincipal d (q ^ 2) (partitionShape lam) := by
-  classical
   obtain ⟨E, -, h1, h2, hv⟩ := qtr_jimbo_blockIdempotent (d := d) q hq hq2 m lam t
   have hEq : blockE q hq hq2 m lam t = E := by
     apply heckeProduct_injective q hq hq2 m
@@ -164,7 +161,6 @@ theorem sum_single_diag {ι : Type*} [Fintype ι] [DecidableEq ι] :
 theorem sum_blockE (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) :
     (∑ lam : Nat.Partition (m + 1), ∑ t : StandardYoungTableau (partitionShape lam),
       blockE q hq hq2 m lam t) = 1 := by
-  classical
   apply heckeProduct_injective q hq hq2 m
   rw [map_one, map_sum]
   funext mu

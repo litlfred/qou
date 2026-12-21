@@ -65,6 +65,11 @@ from pathlib import Path
 
 from mpmath import mp, mpf
 
+_QOU_SUB_PY = str(Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python")
+if _QOU_SUB_PY not in sys.path:
+    sys.path.insert(0, _QOU_SUB_PY)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+
 # Numeric strings only.  An exponent form is excluded on purpose: `mp.nstr`
 # switches to it below its own threshold and the reconstruction would then
 # have to match formatting rather than digits.
@@ -152,10 +157,18 @@ def classify(recorded: str):
 
 def _selftest() -> int:
     """Pin BOTH directions: the class fires, and the near-misses stay quiet."""
-    mp.dps = 50
-    ame_d = mp.nstr(mpf("2.2245662"), 60, strip_zeros=False)
-    mp.dps = 50
-    m_e = mp.nstr(mpf("0.51099895069"), 70, strip_zeros=False)
+    # Synthetic positive fixtures: build short decimals at 50 dps (matching
+    # codata_constants workdps(max(50, mp.dps))) and format at 60/70 dps so
+    # classify() confirms the 50->60 and 50->70 padding cases (#14991 raised
+    # bare mp.dps = 50 -> 70 here, which turned both positive fixtures into
+    # unpadded 70-dps strings and broke --selftest 3/5).
+    with mp.workdps(50):
+        _ame_d_50 = mpf("2.2245662")
+        from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+        _m_e_50 = +_CODATA_M_E
+    mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
+    ame_d = mp.nstr(_ame_d_50, 60, strip_zeros=False)
+    m_e = mp.nstr(_m_e_50, 70, strip_zeros=False)
     cases = [
         # (label, recorded, expected verdict, expected short)
         ("AME deuteron at 50 dps printed at 60", ame_d, "confirmed",
@@ -196,13 +209,13 @@ BASELINE = Path(__file__).resolve().parent / "short-decimal-padding-baseline.jso
 def _ratchet(confirmed: dict[str, list], strict: bool, rebaseline: bool) -> int:
     counts = {k: len(v) for k, v in sorted(confirmed.items())}
     if rebaseline:
-        BASELINE.write_text(json.dumps({
+        atomic_write_json(BASELINE, {
             "_about": "Confirmed short-decimal padded fields per witness; "
                       "drains, never grows (bean qou-rj7d, owner card "
                       "2026-12-15). Regenerate with --rebaseline.",
             "total": sum(counts.values()),
             "witnesses": counts,
-        }, indent=1, ensure_ascii=False) + "\n")
+        }, indent=1, ensure_ascii=False)
         print(f"  baseline written: {BASELINE.name} "
               f"({sum(counts.values())} fields, {len(counts)} witnesses)")
         return 0

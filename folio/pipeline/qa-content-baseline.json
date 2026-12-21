@@ -93,7 +93,7 @@
   "folio/quantum-observable-universe/brings-surface/descartes-theorem-intro.md": {
    "Q5:intro-jargon": 1
   },
-  "folio/quantum-observable-universe/brings-surface/photon-cartan-split-interpretation.md": {
+  "folio/quantum-observable-universe/particles-defined/photon-cartan-split-interpretation.md": {
    "Q1:question-word": 1
   },
   "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum-proof.md": {
@@ -120,7 +120,7 @@
   "folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics-intro.md": {
    "Q5:intro-jargon": 3
   },
-  "folio/quantum-observable-universe/fluid-dynamics/helicity-conservation.md": {
+  "folio/quantum-observable-universe/mechanics-of-the-aether/helicity-conservation.md": {
    "Q2:not-proved-here": 1
   },
   "folio/quantum-observable-universe/fluid-dynamics/intro-ns-obstruction-tower-mtc.md": {
@@ -129,7 +129,7 @@
   "folio/quantum-observable-universe/fluid-dynamics/q-metric-contact-deformation.md": {
    "Q2:not-proved-here": 1
   },
-  "folio/quantum-observable-universe/information-theory/boltzmann-constant-motivation.md": {
+  "folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant-motivation.md": {
    "Q1:question-word": 1
   },
   "folio/quantum-observable-universe/information-theory/computational-spacetime-observer.md": {
@@ -147,10 +147,10 @@
   "folio/quantum-observable-universe/information-theory/q-game-of-life-proof.md": {
    "Q2:not-proved-here": 1
   },
-  "folio/quantum-observable-universe/information-theory/q-heat-kernel-analysis-intro.md": {
+  "folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-analysis-intro.md": {
    "Q5:intro-jargon": 3
   },
-  "folio/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl-proof.md": {
+  "folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-peter-weyl-proof.md": {
    "Q2:not-proved-here": 1
   },
   "folio/quantum-observable-universe/information-theory/qou-is-ccc-proof.md": {
@@ -202,7 +202,7 @@
   "folio/quantum-observable-universe/knots-particles-confinement/interactions-are-pairwise-intro.md": {
    "Q5:intro-jargon": 2
   },
-  "folio/quantum-observable-universe/knots-particles-confinement/intro-atom-isotope-knots.md": {
+  "folio/quantum-observable-universe/knots-particles-confinement/intro-atom-isotope-words.md": {
    "Q5:intro-jargon": 1
   },
   "folio/quantum-observable-universe/knots-particles-confinement/intro-confined-particles-shells.md": {
@@ -262,7 +262,7 @@
   "folio/quantum-observable-universe/mass-theory/algebraic-geometric-dilog-equivalence.md": {
    "Q2:not-proved-here": 1
   },
-  "folio/quantum-observable-universe/mass-theory/alpha-k-procedure-atom-knot-mass-intro.md": {
+  "folio/quantum-observable-universe/mass-theory/alpha-k-procedure-atom-word-mass-intro.md": {
    "Q5:intro-jargon": 1
   },
   "folio/quantum-observable-universe/mass-theory/archimedean-image-table-table2-data.md": {
@@ -513,7 +513,7 @@
   "folio/quantum-observable-universe/observations/breit-wheeler-pair-creation-intro.md": {
    "Q5:intro-jargon": 1
   },
-  "folio/quantum-observable-universe/observations/color-superconductivity-borromean.md": {
+  "folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.md": {
    "Q2:not-proved-here": 1
   },
   "folio/quantum-observable-universe/observations/complexity-interpretation-intro.md": {
@@ -567,10 +567,10 @@
   "folio/quantum-observable-universe/predicted-spectra/hadron-half-life-proof.md": {
    "Q2:not-proved-here": 1
   },
-  "folio/quantum-observable-universe/predicted-spectra/hadron-half-life.md": {
+  "folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.md": {
    "Q2:not-proved-here": 1
   },
-  "folio/quantum-observable-universe/predicted-spectra/hadron-q-self-correction-proof.md": {
+  "folio/quantum-observable-universe/nuclear-interactions/hadron-q-self-correction-proof.md": {
    "Q2:not-proved-here": 1
   },
   "folio/quantum-observable-universe/predicted-spectra/hydrogen-orbital-tables.md": {
@@ -600,7 +600,7 @@
   "folio/quantum-observable-universe/predicted-spectra/nuclear-stability-decay-intro.md": {
    "Q5:intro-jargon": 3
   },
-  "folio/quantum-observable-universe/predicted-spectra/rydberg-content-ladder.md": {
+  "folio/quantum-observable-universe/molecular-construction/rydberg-content-ladder.md": {
    "Q2:not-proved-here": 1
   },
   "folio/quantum-observable-universe/predicted-spectra/topological-mass-pl-sw-duality-intro.md": {
@@ -642,7 +642,7 @@
   "folio/quantum-observable-universe/quantum-observable-universes/categorical-action-intro.md": {
    "Q5:intro-jargon": 1
   },
-  "folio/quantum-observable-universe/quantum-observable-universes/sym2-adjoint-traceless-spin-two.md": {
+  "folio/quantum-observable-universe/knots-particles-confinement/sym2-adjoint-traceless-spin-two.md": {
    "Q2:not-proved-here": 1
   },
   "folio/quantum-observable-universe/quantum-observable-universes/variational-equations-intro.md": {
@@ -672,13 +672,13 @@
   "folio/quantum-observable-universe/quantum-universes/tannaka-krein-overview.md": {
    "Q1:person": 1
   },
-  "folio/quantum-observable-universe/stochastic-mechanics/classical-limit-implications-intro.md": {
+  "folio/quantum-observable-universe/mechanics-of-the-aether/classical-limit-implications-intro.md": {
    "Q5:intro-jargon": 2
   },
-  "folio/quantum-observable-universe/stochastic-mechanics/intro-markov-axioms-braid-link.md": {
+  "folio/quantum-observable-universe/mechanics-of-the-aether/intro-markov-axioms-braid-link.md": {
    "Q5:intro-jargon": 1
   },
-  "folio/quantum-observable-universe/stochastic-mechanics/joint-galois-braid-discharged.md": {
+  "folio/quantum-observable-universe/mechanics-of-the-aether/joint-galois-braid-discharged.md": {
    "Q2:not-proved-here": 1
   },
   "folio/quantum-observable-universe/stochastic-mechanics/markov-axioms-braid-link-markov-closure-map-intro.md": {

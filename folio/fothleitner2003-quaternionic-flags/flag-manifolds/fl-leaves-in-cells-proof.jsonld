@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/prf-fl-leaves-in-cells",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fl-leaves-in-cells",
+  "kind": "proof",
+  "title": "Proof of Proposition 5.6",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-leaves-in-cells"
+  ],
+  "cites": [
+    "references/fothleitner2003",
+    "references/lu1999",
+    "references/soibelman1991"
+  ],
+  "proofSketch": true,
+  "text": "fl-leaves-in-cells-proof.md",
+  "provenance": "authored"
+}

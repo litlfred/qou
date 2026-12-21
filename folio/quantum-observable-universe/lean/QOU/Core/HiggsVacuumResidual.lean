@@ -168,7 +168,7 @@ dimension of the unit, whatever the dimension of `X`. -/
 
 section TraceSection
 
-variable (K : Type*) [Field K] (C : Type u) [Category.{v} C] [Preadditive C] [Linear K C]
+variable (K : Type*) [CommRing K] (C : Type u) [Category.{v} C] [Preadditive C] [Linear K C]
 
 /-- An additive, `K`-homogeneous, cyclic `K`-valued trace on endomorphisms.
 Cyclicity is required across objects: `tr (f ≫ g) = tr (g ≫ f)` for
@@ -195,6 +195,78 @@ theorem tr_sub {Y : C} (f g : Y ⟶ Y) : T.tr (f - g) = T.tr f - T.tr g := by
   rw [h, add_sub_cancel_right]
 
 end CyclicTrace
+
+end TraceSection
+
+/-! ## (a″) Ring-first point / copoint pairs
+
+Over a commutative ring the pairing scalar is a unit, given with its inverse:
+`scalarInv * scalar = 1`. Every statement of (a) and (a′) holds verbatim, with
+`scalarInv` in place of `scalar⁻¹`. -/
+
+section UnitPointCopointSection
+
+variable (K : Type*) [CommRing K] {C : Type u} [Category.{v} C] [Preadditive C] [Linear K C]
+
+/-- A **point / copoint pair through `U`** whose pairing scalar is a unit, given with
+its inverse: `pt ≫ copt = scalar • 𝟙 U` and `scalarInv * scalar = 1`. -/
+structure UnitPointCopoint (U X : C) where
+  /-- The point `ϱ : U ⟶ X`. -/
+  pt : U ⟶ X
+  /-- The copoint `ϱ* : X ⟶ U`. -/
+  copt : X ⟶ U
+  /-- The pairing scalar `t`. -/
+  scalar : K
+  /-- The inverse of the pairing scalar. -/
+  scalarInv : K
+  /-- `t⁻¹ t = 1`. -/
+  scalarInv_mul : scalarInv * scalar = 1
+  /-- `ϱ ≫ ϱ* = t • 𝟙 U`. -/
+  pt_comp_copt : pt ≫ copt = scalar • 𝟙 U
+
+/-- The Higgs vacuum datum over a commutative ring. -/
+abbrev UnitVacuumPairing [MonoidalCategory C] (X : C) := UnitPointCopoint K (𝟙_ C) X
+
+namespace UnitPointCopoint
+
+variable {K} {U X : C} (P : UnitPointCopoint K U X)
+
+/-- The normalised idempotent `e = t⁻¹ • (ϱ* ≫ ϱ)`. -/
+def proj : X ⟶ X := P.scalarInv • (P.copt ≫ P.pt)
+
+theorem pt_comp_copt_assoc {Z : C} (f : U ⟶ Z) : P.pt ≫ P.copt ≫ f = P.scalar • f := by
+  rw [← Category.assoc, P.pt_comp_copt, Linear.smul_comp, Category.id_comp]
+
+/-- `e ≫ e = e`. -/
+theorem proj_idem : P.proj ≫ P.proj = P.proj := by
+  unfold proj
+  rw [Linear.smul_comp, Linear.comp_smul, smul_smul, Category.assoc, P.pt_comp_copt_assoc,
+    Linear.comp_smul, smul_smul, mul_assoc, P.scalarInv_mul, mul_one]
+
+/-- `ϱ ≫ e = ϱ`. -/
+theorem pt_comp_proj : P.pt ≫ P.proj = P.pt := by
+  unfold proj
+  rw [Linear.comp_smul, P.pt_comp_copt_assoc, smul_smul, P.scalarInv_mul, one_smul]
+
+/-- `e ≫ ϱ* = ϱ*`. -/
+theorem proj_comp_copt : P.proj ≫ P.copt = P.copt := by
+  unfold proj
+  rw [Linear.smul_comp, Category.assoc, P.pt_comp_copt, Linear.comp_smul, Category.comp_id,
+    smul_smul, P.scalarInv_mul, one_smul]
+
+/-- **Trace of the vacuum idempotent.** `tr e = tr (𝟙 U)`. -/
+theorem tr_proj (T : CyclicTrace K C) : T.tr P.proj = T.tr (𝟙 U) := by
+  unfold proj
+  rw [T.tr_smul, T.tr_comp_comm, P.pt_comp_copt, T.tr_smul, ← mul_assoc,
+    P.scalarInv_mul, one_mul]
+
+end UnitPointCopoint
+
+end UnitPointCopointSection
+
+section TraceFieldSection
+
+variable {K : Type*} [Field K] {C : Type u} [Category.{v} C] [Preadditive C] [Linear K C]
 
 namespace PointCopoint
 
@@ -227,7 +299,7 @@ theorem VacuumPairing.eq_one_of_tr_proj_eq [MonoidalCategory C] {X : C}
     (hd : T.tr P.proj = d) : d = 1 := by
   rw [← hd, VacuumPairing.tr_proj_eq_one P T h1]
 
-end TraceSection
+end TraceFieldSection
 
 /-! ## (b) Involutions: symmetric / antisymmetric idempotents -/
 

@@ -23,7 +23,7 @@
   -- Ref: [costin2020] Asymptotics and Borel Summability, Ch. 3
 -/
 
-import QOU.Transcendental.MathlibExt.BorelResummation
+import QOU.Transcendental.MathlibExt.BorelResummation.AbsBorelTransformValueLeOfGevrey1
 
 namespace Borel.BorelSingularity
 

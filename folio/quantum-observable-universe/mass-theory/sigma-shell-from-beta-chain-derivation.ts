@@ -22,7 +22,7 @@ export default conjecture({
     "magic-numbers",
     "1ppb",
     "derivation",
-    "scope-b-excluded",
+    "structural-obstruction",
   ],
   authorNotes: [
     {

@@ -76,6 +76,21 @@
         "reviewed_sha": "cd4f9fce8f0d5b80006ab6707c6150c97a1e8ecd",
         "evidence": "Only change: the link on 'electron' is removed from the hypothesis line; the words e = sigma0 sigma1 sigma0, V, 4_1 = V^2, H = sigma0^8 in H_3(q) are unchanged.",
         "notes": "Re-review after PR #14451 (narrative QA drain: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "153dde5a51e3",
+          "ts": "1f406fa5b403"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs1-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:36:43.529250Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Change since last verdict: closing (non-statement) paragraph now writes the zero alternating-block weight as z = q^3/(q^2+1) instead of 'convention D' (335b8a7db81); consistent with z(q+q^-1)=q^2. lean/QOU/StandardModel/ParticleSPolyRelations.lean compiles (EXIT 0); electron_higgs_conjugation :251 axioms propext/Classical.choice/Quot.sound. Items 1-3 proved in the left regular model of H_3 over any CommRing and any h (vtx=s0 s1^-1, figEight=V^2, borromean=V^3, higgs=s0^8; conjugation form via e·e^-1=1); item 4 via ElectronTwoOneInvolution s0,s1 (:29-34 equal the stated matrices) with q, q^2+1 units: Hecke at h=q-q^-1, braid, e^2=1, tr e=0. Proof .md explains Garside exchange, normal-form reduction for item 3 and the central Delta^2 reason for item 4. Not vacuous, no hidden hypotheses."
       }
     ]
   }

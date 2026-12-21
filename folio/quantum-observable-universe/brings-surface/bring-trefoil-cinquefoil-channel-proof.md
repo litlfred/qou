@@ -1,4 +1,4 @@
-**Proof.** The three items are of different kinds: item 1 is a genus count, item 2 an orbit count, and item 3 the evaluation of a Gauss sum. The physical readings attached to them are recorded in the [remark](#rem:bring-trefoil-cinquefoil-channel-interpretation) that follows; their proof is pending.
+The three items are of different kinds: item 1 is a genus count, item 2 an orbit count, and item 3 the evaluation of a Gauss sum. The physical readings attached to them are recorded in the [remark](#rem:bring-trefoil-cinquefoil-channel-interpretation) that follows; their proof is pending.
 
 *Item 1: the two knots and the genus chain.* A torus knot $T_{2,s}$ with $s$ odd has Seifert genus $(2-1)(s-1)/2=(s-1)/2$, so $g(T_{2,3})=1$ and $g(T_{2,5})=2$. Both are at most $g(\Sigma_4)=4$, and both pairs $(2,3)$ and $(2,5)$ appear in [the complete list of embeddable torus knots](#prop:torus-embeddable-complete), so both knots embed in $\Sigma_4$; their genera differ, so they are distinct knots. This gives the chain $1<2<4$.
 

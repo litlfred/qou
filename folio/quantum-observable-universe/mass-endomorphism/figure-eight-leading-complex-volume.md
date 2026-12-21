@@ -47,6 +47,6 @@ sector around the diagonals, but on the diagonals the leading term vanishes and 
 sign: with the quartic coefficient, at $u = r(1+i)$ the imaginary part is $-(\sqrt3/6)\,r^4 < 0$.
 
 Items 3 to 5 constrain any reading of a decay or binding quantity as
-$\operatorname{Im}\mathfrak{V}_{4_1}(u)$ for a substrate-dependent $u$, as in the complex-volume
+$\operatorname{Im}\mathfrak{V}_{4_1}(u)$ for an aether-dependent $u$, as in the complex-volume
 unification of this section: a sign change of the quantity forces $u$ across a diagonal, and its
 size is capped by $\kappa(\operatorname{Re}u)^2$. These are statements about the leading form only.

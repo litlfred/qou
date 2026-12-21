@@ -8,3 +8,4 @@ import QOU.Transcendental.MassTheory.HbarCarrier.Instance
 import QOU.Transcendental.MassTheory.HbarCarrier.ReadingWithPrefactor
 import QOU.Transcendental.MassTheory.HbarCarrier.WithPrefactorNe
 import QOU.Transcendental.MassTheory.HbarCarrier.NormLogLt
+import QOU.Transcendental.MassTheory.HbarCarrier.GibbsHelmholtz

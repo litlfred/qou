@@ -67,6 +67,13 @@ PRE-REGISTERED (written before running):
   A match is a regression check only. It adopts no external number and says
   nothing about the c ≥ 2 normalisation the producer flags as unpinned.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json, os, sys
 import sympy as sp
 import mpmath as mp
@@ -108,7 +115,7 @@ def main():
         "D_abs_tau_meridian": mp.nstr(abs(tau_mu), 50), "D_rel_meridian": mp.nstr(relD1, 5),
         "D_rel_ratio_2sqrt3": mp.nstr(relD2, 5), "D_pass": bool(D),
     }
-    print(json.dumps(out, indent=2))
+    print(json.dumps(out, indent=2, default=_mpf_strict_json_default))
     E = abs(-2 * (1 + 1) + 1) == abs(int(d1)) and C
     gl = M.gluing_equations()
     N = M.num_tetrahedra()
@@ -131,7 +138,7 @@ def main():
     out.update({"E_pass": bool(E), "F_isosig": M.triangulation_isosig(), "F_edge_rows": rows,
                 "F_pass": bool(F), "G_max_rel_dev": mp.nstr(max(devs), 5),
                 "G_triangulations": tets, "G_pass": bool(G)})
-    print(json.dumps({k: out[k] for k in ("E_pass", "F_pass", "G_triangulations", "G_max_rel_dev", "G_pass")}, indent=2))
+    print(json.dumps({k: out[k] for k in ("E_pass", "F_pass", "G_triangulations", "G_max_rel_dev", "G_pass")}, indent=2, default=_mpf_strict_json_default))
     import random
     M5 = snappy.Manifold("5_2"); ref = abs(one_loop(M5))
     random.seed(7); seen = {}
@@ -161,7 +168,7 @@ def main():
     out.update({"H_5_2_abs_tau": mp.nstr(ref, 30), "H_triangulations": len(seen),
                 "H_tet_counts": sorted({v[0] for v in seen.values()}),
                 "H_max_rel_dev": mp.nstr(Hdev, 5), "H_pass": bool(H)})
-    print(json.dumps({k: out[k] for k in out if k.startswith("H_")}, indent=2))
+    print(json.dumps({k: out[k] for k in out if k.startswith("H_")}, indent=2, default=_mpf_strict_json_default))
     ok = A and B and C and D and E and F and G and H
     print("ALL PASS" if ok else "FAIL")
     return 0 if ok else 1

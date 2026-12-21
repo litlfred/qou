@@ -1,4 +1,4 @@
-*Proof.* The weight is a product of four factors, and the two claims are about different ones.
+The weight is a product of four factors, and the two claims are about different ones.
 
 *Positivity.* For $q > 1$ every $q$-integer $[m]_q$ with $m \geq 1$ is positive, because $q^m > q^{-m}$ and $q > q^{-1}$. Every box $x$ of $\lambda$ has hook length $h_x \geq 1$: the hook counts the box itself together with the boxes to its right and below it. So the hook product $\prod_x [h_x]_q$ is a product of positive numbers, and so is $[n]_q!$; hence $\dim_q V_\lambda$ is positive. The tableau count $f^\lambda$ is a positive integer, since every shape has at least one standard filling (fill the rows in order). Finally $q^{-\kappa_\lambda}$ is a power of a positive number. All four factors of $w_\lambda(q)$ are positive, so the weight is.
 

@@ -1,0 +1,98 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-math-0608400v3",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "5b9a036c167ccac2d04063066d77011e3bec5b0484c187b376559edd72280f87",
+  "file": "arxiv-math-0608400v3.pdf"
+ },
+ "provenance": {
+  "title": "Order of current variance and diffusivity in the asymmetric simple exclusion process",
+  "authors": null,
+  "arxiv": {
+   "id": "math/0608400",
+   "version": "3",
+   "primary_class": "math.PR",
+   "stamp_date": "5 Feb 2008"
+  },
+  "doi": null
+ },
+ "disposition": "referenced kind (licence grants arXiv distribution only): result index with agent paraphrases, no text from the source. Read the source via the reference's URL. Bean qou-wtgy, 2026-12-19.",
+ "summary": {
+  "candidates": 4,
+  "by_kind": {
+   "proposition": 1,
+   "theorem": 1,
+   "corollary": 2
+  },
+  "formalization_candidates": 0
+ },
+ "candidates": [
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "2.1",
+   "name": null,
+   "statement": "Paraphrase: a variance identity for the stationary ASEP current, in terms of a second-class particle.",
+   "section_file": null,
+   "section_title": "§2",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": false,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation).",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; no text from the source; read the source for the full statement"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "2.2",
+   "name": null,
+   "statement": "Paraphrase: for stationary 1-D ASEP with rates q = 1 - p < p, the second-class particle's moments obey upper and lower bounds of the t^{2/3} order.",
+   "section_file": null,
+   "section_title": "§2",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": false,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation).",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; no text from the source; read the source for the full statement"
+  },
+  {
+   "kind": "corollary",
+   "source_kind": "corollary",
+   "number": "2.3",
+   "name": null,
+   "statement": "Paraphrase: the variance of the current across a characteristic is of order t^{2/3}.",
+   "section_file": null,
+   "section_title": "§2",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": false,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation).",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; no text from the source; read the source for the full statement"
+  },
+  {
+   "kind": "corollary",
+   "source_kind": "corollary",
+   "number": "2.4",
+   "name": null,
+   "statement": "Paraphrase: the diffusivity is of order t^{1/3}, so a Green-Kubo transport coefficient diverges.",
+   "section_file": null,
+   "section_title": "§2",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": false,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation).",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; no text from the source; read the source for the full statement"
+  }
+ ]
+}

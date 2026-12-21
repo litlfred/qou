@@ -11,7 +11,7 @@ Strings run from bottom to top and the tensor product runs from left to right. A
 \end{tikzpicture}
 ```
 
-**Braiding and the Hecke relation.** The two crossings are $\sigma$ and $\sigma^{-1}$. The skein form of the Hecke relation is $\sigma-\sigma^{-1}=h\cdot\mathrm{id}$, with $h=q-q^{-1}$.
+**Braiding and the quadratic skein relation.** The two crossings are $\sigma$ and $\sigma^{-1}$. For a quadratic crossing with invertible symmetric eigenvalue $\lambda$ and antisymmetric eigenvalue $-\lambda^{-1}$, the skein relation is $\sigma-\sigma^{-1}=h\cdot\mathrm{id}$, with $h=\lambda-\lambda^{-1}$.
 
 ```tex
 \begin{tikzpicture}[scale=0.9, line width=1.2pt, line cap=round]
@@ -32,9 +32,9 @@ Strings run from bottom to top and the tensor product runs from left to right. A
 \end{tikzpicture}
 ```
 
-**The loop value.** With $e=\text{cup}\circ\text{cap}$ and $\sigma=q\cdot\mathrm{id}-e$, the Hecke relation is equivalent to the loop relation $e^{2}=[2]\,e$, where $[2]=q+q^{-1}$ is the value of a closed loop, the categorical dimension of $V$.
+**The loop value.** With $e=\text{cup}\circ\text{cap}$ and $\sigma=\lambda\cdot\mathrm{id}-e$, the quadratic skein relation is equivalent to the loop relation $e^{2}=\delta\,e$, where $\delta=\lambda+\lambda^{-1}$ is the value of a closed loop, the categorical dimension of $V$.
 
-**Kink.** A positive kink on a closed strand is the twist $\theta=q^{N}$ for $\sigma$ normalised with eigenvalues $q,-q^{-1}$ on $V^{\otimes 2}=\mathrm{Sym}^2\oplus\mathrm{Alt}^2$, and the loop value is $[N]$. So the Markov stabilisation factor is $z_N=\theta/[N]=q^{N}/[N]$ and $z_N-h=q^{-N}/[N]$. Both kink identities are conditional on the decomposition $V^{\otimes 2}=\mathrm{Sym}^2\oplus\mathrm{Alt}^2$.
+**Kink.** A positive kink on a closed strand is the twist $\theta=\lambda^{N}$ for $\sigma$ normalised with eigenvalues $\lambda,-\lambda^{-1}$ on $V^{\otimes 2}=\mathrm{Sym}^2\oplus\mathrm{Alt}^2$, and the loop value is $[N]$. So the Markov stabilisation factor is $z_N=\theta/[N]=\lambda^{N}/[N]$ and $z_N-h=\lambda^{-N}/[N]$. Both kink identities are conditional on the decomposition $V^{\otimes 2}=\mathrm{Sym}^2\oplus\mathrm{Alt}^2$.
 
 **Naturality of the braiding.**
 

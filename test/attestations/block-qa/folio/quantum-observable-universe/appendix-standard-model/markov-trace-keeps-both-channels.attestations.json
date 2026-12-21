@@ -24,6 +24,40 @@
         "reviewed_at": "2026-12-07T23:36:09.897Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "notes": "Exposition: ok. Item 1 = trSign_add_trSym (l.112); item 2 = trace_sign_eq_zero_iff (l.61, ↔ z = q), trace_sym_eq_zero_iff (l.73, ↔ z = −q⁻¹); item 3 = zD_trace_sign (l.86, q²/(q²+1)²), zD_trace_sym (l.94, (q⁴+q²+1)/(q²+1)²), zD_keeps_both (l.103). Lean works over a CommRing with IsUnit hypotheses, which over a field are exactly md's q≠0, q²+1≠0, q⁴+q²+1≠0. trSign/trSym (l.42-47) hard-code the (1,σ)-coefficients of p∓ as written in md:3; idempotency of p± is cited from hecke-sign-channel-is-fermi, not reproved here (statement says 'the idempotents of ... [that prop]'). No sorry/axiom. Proof is terse: item 3 'i"
+      },
+      {
+        "field_hash": {
+          "md": "1504cbcdd903",
+          "ts": "088b416b3058",
+          "lean": "eb3c2c403e48",
+          "lean_statement": "6e04c124f007"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:36:02.179Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "03d8881f4bab",
+          "ts": "0b456bf42274",
+          "lean": "eb3c2c403e48"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-15325",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-17T02:17:07.272Z",
+        "reviewed_sha": "af84e275b8978e8ff8aebb23d6817ac79281c312",
+        "notes": "Re-review after jargon purge (#15325): replaced internal shorthand 'Convention D' / 'z_D' / 'tr_{z_D}' in .ts title and .md:12,15-16,23,25-26 with 'the two-row Markov parameter z = q^3/(q^2 + 1)' and 'tr_z'. Matches QOU/EightfoldWay/MarkovTraceKeepsBothChannels.lean (trSign_add_trSym, trace_sign_eq_zero_iff, trace_sym_eq_zero_iff, zD_trace_sign, zD_trace_sym, zD_keeps_both with zD q = q^3 * Ring.inverse (q^2 + 1)). Statement, hypotheses, and proof steps are identical."
       }
     ]
   }

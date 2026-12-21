@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Module.Basic
+import Mathlib.Algebra.Algebra.Basic
 
 /-!
 # QOU.Virtual — off-shell non-observability of virtual particles
@@ -33,7 +33,7 @@ namespace QOU.Virtual
 open scoped BigOperators
 
 variable {K : Type*} [CommRing K]
-  {A : Type*} [AddCommGroup A] [Module K A]
+  {A : Type*} [Ring A] [Algebra K A]
 
 /-- The base-level projection of a level-`n` excitation: base state `f`
 dressed by forms with counits `e i` projects to `(∏ i, e i) • f`. -/

@@ -105,7 +105,8 @@ theorem inl_mem_oldT (x : V) : (Sum.inl x : V ⊕ T) ∈ oldT T := by simp [oldT
 theorem inr_not_mem_oldT (t : T) : (Sum.inr t : V ⊕ T) ∉ oldT T := by simp [oldT]
 
 theorem oldT_nonempty [Nonempty V] : (oldT T).Nonempty :=
-  ⟨_, inl_mem_oldT T (Classical.arbitrary V)⟩
+  let ⟨v⟩ := ‹Nonempty V›
+  ⟨_, inl_mem_oldT T v⟩
 
 noncomputable def oldTEquiv : V ≃ oldT T :=
   Equiv.ofBijective (fun x => ⟨Sum.inl x, inl_mem_oldT T x⟩) (by

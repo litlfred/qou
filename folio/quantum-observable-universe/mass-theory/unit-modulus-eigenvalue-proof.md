@@ -23,7 +23,7 @@ which satisfies the braid relation, with $\sigma_2^{-1} = \sigma_2 - h$.
 Multiplying out $(\sigma_1\sigma_2^{-1})^3$ and taking the trace gives the
 displayed formula.
 
-## Values
+**Values**
 
 | Operator | $(3)$ | $\chi_{(2,1)}$ | $V_{(2,1)}$ eigenvalues | $(1^3)$ |
 |----------|-------|-----------------|-------------------------|---------|
@@ -38,7 +38,7 @@ they are real, off the unit circle.
 
 Unit modulus is not automatic for even words. It holds for $\sigma_1\sigma_2$ at every $q$, and for $\beta_{\mathrm{Bor}}$ exactly when $|\chi_{(2,1)}(\beta_{\mathrm{Bor}})| \le 2$, where the displayed formula equals $\chi_{(2,1)}(\beta_{\mathrm{Bor}}) = 2 - 3h^4 - h^6$. This holds at $q_0$ (non-degenerate complex-conjugate eigenvalues on $V_{(2,1)}$) and fails at $q = 2$.
 
-## Rotation versus growth
+**Rotation versus growth**
 
 On $V_{(2,1)}$ an even word has $\lambda_1\lambda_2 = 1$, so its eigenvalues are
 either a conjugate pair on the unit circle (a rotation by $\theta$ with

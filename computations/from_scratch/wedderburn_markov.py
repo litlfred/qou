@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """From-scratch Wedderburn decomposition + Markov trace on H_3(q).
 
-Per the chain laid out in atom-knot-mass-derivation §Architecture:
+Per the chain laid out in atom-word-mass-derivation §Architecture:
 
   H_3(q) ≅ M_1(ℚ(q)) ⊕ M_2(ℚ(q)) ⊕ M_1(ℚ(q))     [Wedderburn]
             (3)         (2,1)        (1,1,1)
