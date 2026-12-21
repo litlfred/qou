@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T15:36:54.551896+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-20T21:52:39.118745+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "h2_concrete_test_completed",
@@ -13,26 +13,27 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 24,
+  "durationMs": 19,
   "computation": "lambda-scale-h2-concrete-test",
   "scriptFile": "lambda_scale_h2_concrete_test.py",
-  "scriptHash": "cacf1535c480",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "9148006677c8",
+  "scriptCommitSha": "572073008ad34f5ca42647fb9eef3071ab7617aa",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -41,7 +42,7 @@
     "reproduce": "python3 -u computations/lambda_scale_h2_concrete_test.py"
   },
   "description": "Concrete test per 2026-05-23-lambda-scale-canonical-unification.md §'Concrete test': symbolic h-expansion of `1/(1 − h_q · q_0^10)` around h = 0 (with q = (h + √(h²+4))/2). Compares h² coefficient to canonical Family A `3/4` and to canonical + Yekutieli additive `3/4 − G`. Reports h⁴ coefficient as concrete target for Option A h⁴ categorical derivation. Informs whether Path C (Bring color-tube) IS the resummed Path B (additive Yekutieli) at leading order.",
-  "contentBlock": "conj:borromean-baryon-mass-formula",
+  "contentBlock": "ident:borromean-baryon-mass-formula",
   "parameters": {
     "dps": 80,
     "expansion_variable": "h = q − q^{-1} around h = 0",

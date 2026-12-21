@@ -108,38 +108,6 @@ theorem borelTransform_tendsto (a : ℕ → ℝ) (z : ℝ) [h : BorelTransformCo
       (nhds (borelTransformValue a z)) :=
   h.converges.choose_spec
 
-/-- **The conditional class is genuinely inhabited** — a sorry-free witness.
-    The Borel transform of the series `Σ n! zⁿ` (radius of convergence `0`;
-    divergent for every `z ≠ 0`) is the geometric series `Σ zⁿ`, which
-    converges on `|z| < 1` to `(1 − z)⁻¹`. This is the concrete analytic
-    content that pins `BorelTransformConverges` down to a real convergence
-    statement (as opposed to an empty marker): the partial Borel transforms
-    of the factorial series tend to `(1 − z)⁻¹`. -/
-theorem borelTransform_factorial_tendsto {z : ℝ} (hz : |z| < 1) :
-    Filter.Tendsto (fun N => partialBorel (fun k => (k ! : ℝ)) N z) Filter.atTop
-      (nhds (1 - z)⁻¹) := by
-  have hsum : HasSum (fun n => z ^ n) (1 - z)⁻¹ :=
-    hasSum_geometric_of_norm_lt_one (by rwa [Real.norm_eq_abs])
-  have h1 : Filter.Tendsto (fun N => ∑ n ∈ Finset.range (N + 1), z ^ n)
-      Filter.atTop (nhds (1 - z)⁻¹) :=
-    hsum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1)
-  simpa only [partialBorel_factorial] using h1
-
-/-- The factorial series `Σ n! zⁿ` has a convergent Borel transform on the unit
-    disc — a nonvacuous instance of the conditional class. -/
-instance instBorelTransformConverges_factorial {z : ℝ} (hz : |z| < 1) :
-    BorelTransformConverges (fun k => (k ! : ℝ)) z where
-  converges := ⟨(1 - z)⁻¹, borelTransform_factorial_tendsto hz⟩
-
-/-- The Borel-transform value of the factorial series is `(1 − z)⁻¹` on the
-    unit disc, confirming `borelTransformValue` computes the geometric sum. -/
-theorem borelTransformValue_factorial {z : ℝ} (hz : |z| < 1) :
-    @borelTransformValue (fun k => (k ! : ℝ)) z (instBorelTransformConverges_factorial hz)
-      = (1 - z)⁻¹ :=
-  tendsto_nhds_unique
-    (@borelTransform_tendsto _ z (instBorelTransformConverges_factorial hz))
-    (borelTransform_factorial_tendsto hz)
-
 /-! ### Additivity of the Borel transform
 
     The Borel transform is a linear operation. At the partial-sum level this is
@@ -154,25 +122,6 @@ theorem partialBorel_add (a b : ℕ → ℝ) (N : ℕ) (t : ℝ) :
   refine Finset.sum_congr rfl (fun n _ => ?_)
   rw [borelCoeff_add, add_mul]
 
-/-- **The convergence class is closed under addition.** If the Borel transforms
-    of `a` and `b` both converge at `z`, so does the transform of `a + b`. -/
-instance instBorelTransformConverges_add (a b : ℕ → ℝ) (z : ℝ)
-    [ha : BorelTransformConverges a z] [hb : BorelTransformConverges b z] :
-    BorelTransformConverges (fun k => a k + b k) z where
-  converges := by
-    obtain ⟨La, hLa⟩ := ha.converges
-    obtain ⟨Lb, hLb⟩ := hb.converges
-    exact ⟨La + Lb, by simpa only [partialBorel_add] using hLa.add hLb⟩
-
-/-- **The Borel-transform value is additive** — linearity at the limit level. -/
-theorem borelTransformValue_add (a b : ℕ → ℝ) (z : ℝ)
-    [BorelTransformConverges a z] [BorelTransformConverges b z] :
-    borelTransformValue (fun k => a k + b k) z
-      = borelTransformValue a z + borelTransformValue b z := by
-  refine tendsto_nhds_unique (borelTransform_tendsto _ z) ?_
-  simpa only [partialBorel_add] using
-    (borelTransform_tendsto a z).add (borelTransform_tendsto b z)
-
 /-- Borel coefficients are homogeneous under scalar multiplication. -/
 theorem borelCoeff_smul (c : ℝ) (a : ℕ → ℝ) (n : ℕ) :
     borelCoeff (fun k => c * a k) n = c * borelCoeff a n := by
@@ -185,21 +134,6 @@ theorem partialBorel_smul (c : ℝ) (a : ℕ → ℝ) (N : ℕ) (t : ℝ) :
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl (fun n _ => ?_)
   rw [borelCoeff_smul, mul_assoc]
-
-/-- **The convergence class is closed under scalar multiplication.** -/
-instance instBorelTransformConverges_smul (c : ℝ) (a : ℕ → ℝ) (z : ℝ)
-    [ha : BorelTransformConverges a z] :
-    BorelTransformConverges (fun k => c * a k) z where
-  converges := by
-    obtain ⟨L, hL⟩ := ha.converges
-    exact ⟨c * L, by simpa only [partialBorel_smul] using hL.const_mul c⟩
-
-/-- **The Borel-transform value is homogeneous** — the scalar leg of linearity. -/
-theorem borelTransformValue_smul (c : ℝ) (a : ℕ → ℝ) (z : ℝ)
-    [BorelTransformConverges a z] :
-    borelTransformValue (fun k => c * a k) z = c * borelTransformValue a z := by
-  refine tendsto_nhds_unique (borelTransform_tendsto _ z) ?_
-  simpa only [partialBorel_smul] using (borelTransform_tendsto a z).const_mul c
 
 /-! ### Gevrey-1 sequences — the hypothesis half of Nevanlinna–Sokal (bean el8w)
 
@@ -254,76 +188,5 @@ theorem abs_borelCoeff_mul_pow_le_of_gevrey1 {a : ℕ → ℝ} {C A : ℝ}
         mul_le_mul_of_nonneg_right (abs_borelCoeff_le_of_gevrey1 h n)
           (pow_nonneg (abs_nonneg z) n)
     _ = C * (A * |z|) ^ n := by rw [mul_pow]; ring
-
-/-- **Gevrey-1 ⇒ absolute summability** of the Borel-transformed series on the
-    disc `A·|z| < 1`. -/
-theorem summable_abs_borel_of_gevrey1 {a : ℕ → ℝ} {C A z : ℝ}
-    (h : Gevrey1 a C A) (hA : 0 ≤ A) (hz : A * |z| < 1) :
-    Summable (fun n => |borelCoeff a n * z ^ n|) := by
-  have hr : 0 ≤ A * |z| := mul_nonneg hA (abs_nonneg z)
-  refine Summable.of_nonneg_of_le (fun n => abs_nonneg _)
-    (fun n => abs_borelCoeff_mul_pow_le_of_gevrey1 h z n) ?_
-  exact (summable_geometric_of_lt_one hr hz).mul_left C
-
-/-- Gevrey-1 ⇒ summability of the Borel-transformed series itself. -/
-theorem summable_borel_of_gevrey1 {a : ℕ → ℝ} {C A z : ℝ}
-    (h : Gevrey1 a C A) (hA : 0 ≤ A) (hz : A * |z| < 1) :
-    Summable (fun n => borelCoeff a n * z ^ n) :=
-  (summable_abs_borel_of_gevrey1 h hA hz).of_abs
-
-/-- The partial Borel transforms of a Gevrey-1 sequence converge on the disc,
-    to the sum of the Borel-transformed series. -/
-theorem borelTransform_tendsto_tsum_of_gevrey1 {a : ℕ → ℝ} {C A z : ℝ}
-    (h : Gevrey1 a C A) (hA : 0 ≤ A) (hz : A * |z| < 1) :
-    Filter.Tendsto (fun N => partialBorel a N z) Filter.atTop
-      (nhds (∑' n, borelCoeff a n * z ^ n)) := by
-  have hs := summable_borel_of_gevrey1 h hA hz
-  have h1 := hs.hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1)
-  simpa only [partialBorel] using h1
-
-/-- **Every Gevrey-1 sequence has a convergent Borel transform on its disc**
-    (`A·|z| < 1`) — hypothesis half (i) of Nevanlinna–Sokal, sorry-free, as a
-    producer of `BorelTransformConverges` instances. -/
-theorem borelTransformConverges_of_gevrey1 {a : ℕ → ℝ} {C A z : ℝ}
-    (h : Gevrey1 a C A) (hA : 0 ≤ A) (hz : A * |z| < 1) :
-    BorelTransformConverges a z :=
-  ⟨⟨_, borelTransform_tendsto_tsum_of_gevrey1 h hA hz⟩⟩
-
-/-- Under summability, the class-chosen Borel value IS the sum of the
-    Borel-transformed series. -/
-theorem borelTransformValue_eq_tsum (a : ℕ → ℝ) (z : ℝ)
-    [BorelTransformConverges a z]
-    (hs : Summable (fun n => borelCoeff a n * z ^ n)) :
-    borelTransformValue a z = ∑' n, borelCoeff a n * z ^ n :=
-  tendsto_nhds_unique (borelTransform_tendsto a z)
-    (by simpa only [partialBorel] using
-      hs.hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1))
-
-/-- **Quantitative disc bound**: the Borel value of a Gevrey-1 sequence is
-    bounded by `C/(1 − A·|z|)` on the disc. (The exponential-type control that
-    feeds the Laplace-integrability step of the resummation half.) -/
-theorem abs_borelTransformValue_le_of_gevrey1 {a : ℕ → ℝ} {C A z : ℝ}
-    [BorelTransformConverges a z]
-    (h : Gevrey1 a C A) (hA : 0 ≤ A) (hz : A * |z| < 1) :
-    |borelTransformValue a z| ≤ C / (1 - A * |z|) := by
-  have hr : 0 ≤ A * |z| := mul_nonneg hA (abs_nonneg z)
-  have habs := summable_abs_borel_of_gevrey1 h hA hz
-  rw [borelTransformValue_eq_tsum a z habs.of_abs]
-  have h1 : |∑' n, borelCoeff a n * z ^ n| ≤ ∑' n, |borelCoeff a n * z ^ n| := by
-    simpa only [Real.norm_eq_abs] using
-      norm_tsum_le_tsum_norm (f := fun n => borelCoeff a n * z ^ n)
-        (by simpa only [Real.norm_eq_abs] using habs)
-  refine h1.trans ?_
-  have hgeo : Summable (fun n : ℕ => C * (A * |z|) ^ n) :=
-    (summable_geometric_of_lt_one hr hz).mul_left C
-  have h2 : ∑' n, |borelCoeff a n * z ^ n| ≤ ∑' n : ℕ, C * (A * |z|) ^ n :=
-    habs.tsum_le_tsum (fun n => abs_borelCoeff_mul_pow_le_of_gevrey1 h z n) hgeo
-  refine h2.trans ?_
-  rw [tsum_mul_left, tsum_geometric_of_lt_one hr hz, div_eq_mul_inv]
-
-/-- The original factorial example is subsumed: `Σ n! zⁿ` gets its
-    `BorelTransformConverges` instance from the general Gevrey-1 theorem. -/
-example {z : ℝ} (hz : |z| < 1) : BorelTransformConverges (fun k => (k ! : ℝ)) z :=
-  borelTransformConverges_of_gevrey1 gevrey1_factorial zero_le_one (by simpa using hz)
 
 end Borel

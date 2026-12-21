@@ -14,7 +14,8 @@
   "kind": "conjecture",
   "title": "Discrete vortex mode spectrum",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-vortex-intensity-modes"
+    "papers/quantum-observable-universe/blocks/rem-vortex-intensity-modes",
+    "papers/quantum-observable-universe/blocks/prop-vortex-filament-q-laplacian"
   ],
   "tags": [
     "vortex",

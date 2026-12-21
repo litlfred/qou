@@ -19,7 +19,7 @@ $$
   \qquad \inf_{\text{isotopy class}} \int \kappa\, ds \;=\; 2\pi\,(2A+1).
 $$
 
-## The nucleon pieces
+**The nucleon pieces**
 
 A nucleon block has eleven letters on generators $3k, 3k+1$, its first six
 the confinement core $(\sigma_0\sigma_1^{-1})^3$; two of them are averaged.
@@ -34,7 +34,7 @@ two components. Because the core interleaves $\sigma_0$ and $\sigma_1$, a
 block is not a power of a single generator, and its closure is not a
 $2$-strand torus link.
 
-## Scope
+**Scope**
 
 The statement is per uniform branch. The canonical Hecke element is not a
 link: its $2A+1$ averaged letters have no crossing sign, and a statement about

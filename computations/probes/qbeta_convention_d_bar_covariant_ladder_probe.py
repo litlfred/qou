@@ -30,6 +30,13 @@ Nothing is fitted and no production value is modified.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
 import hashlib
 import json
@@ -421,7 +428,7 @@ def main() -> int:
         _WB.stamp_staleness_metadata(
             witness, script_path=__file__, engine="mpmath+sympy", q0_anchor="proton"
         )
-        out_path.write_text(json.dumps(witness, indent=2) + "\n", encoding="utf-8")
+        atomic_write_json(out_path, witness, indent=2, ensure_ascii=True)
         print(f"  witness -> {out_path.relative_to(ROOT)}  ({duration_ms} ms)")
         return 0 if all_passed else 1
 

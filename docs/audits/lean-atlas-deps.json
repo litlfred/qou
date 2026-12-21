@@ -734,7 +734,7 @@
         "QOU.ParticleInteractions.BorromeanQuark"
       ],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/brings-surface/orbital-fourier-decomposition.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/orbital-fourier-decomposition.lean",
       "lean_sha": "f47f222f5fec",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -1433,7 +1433,7 @@
     "QOU.NeutronProtonSplitting.splitting_value": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean",
       "lean_sha": "477b1b60dd1d",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -1481,7 +1481,7 @@
     "QOU.Experimental.double_slit_q_phase": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/observations/double-slit-q-phase.lean",
+      "lean_path": "folio/quantum-observable-universe/measurement-observation/double-slit-q-phase.lean",
       "lean_sha": "cd028e0363bf",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -1539,7 +1539,7 @@
     "QOU.Experimental.LocalSubstrateQ": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/observations/local-substrate-q.lean",
+      "lean_path": "folio/quantum-observable-universe/information-theory/local-substrate-q.lean",
       "lean_sha": "c55ef72a7c2a",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -1579,7 +1579,7 @@
     "QOU.Archimedean.HopfDiquark": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/observations/hopf-diquark.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean",
       "lean_sha": "d23bd3995dcf",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -1587,7 +1587,7 @@
     "QOU.Observations.gravity_spectral_prefactor": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/observations/gravity-spectral-prefactor.lean",
+      "lean_path": "folio/quantum-observable-universe/information-theory/gravity-spectral-prefactor.lean",
       "lean_sha": "70343dc77bba",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -1603,7 +1603,7 @@
     "QOU.Braiding.crossingEnergy_split": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/observations/crossing-energy-decomposition.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.lean",
       "lean_sha": "5c49b81491ce",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -1627,7 +1627,7 @@
     "QOU.Observations.CalibrationTriple": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/observations/three-calibration-discipline.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.lean",
       "lean_sha": "f9a38c2176ea",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -1659,7 +1659,7 @@
     "QOU.Observations.NVBringAction": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/observations/n-v-bring-action.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action.lean",
       "lean_sha": "081a988a03a0",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -1683,7 +1683,7 @@
     "QOU.Archimedean.first_order_transition": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/observations/color-superconductivity-borromean.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.lean",
       "lean_sha": "d67782d562b5",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2065,7 +2065,7 @@
     "QOU.AlgebraicSubstrate.ClassicalRiemannZeta": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/stochastic-mechanics/classical-riemann-zeta.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/classical-riemann-zeta.lean",
       "lean_sha": "72246541a67c",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2089,7 +2089,7 @@
     "QOU.SkeinResolutionObstruction": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/stochastic-mechanics/skein-resolution-obstruction.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/skein-resolution-obstruction.lean",
       "lean_sha": "6d55d9614b29",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2145,7 +2145,7 @@
     "QOU.BraidKnot.PolynomialBarInvolution.barPoly_involutive": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/stochastic-mechanics/polynomial-bar-involution.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/polynomial-bar-involution.lean",
       "lean_sha": "016a0795cd51",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2273,7 +2273,7 @@
     "QOU.FluidDynamics.NSObstruction": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.lean",
       "lean_sha": "d6815155d278",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2281,7 +2281,7 @@
     "QOU.FluidDynamics.helicity_conservation": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/fluid-dynamics/helicity-conservation.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/helicity-conservation.lean",
       "lean_sha": "b98b52d8ea2d",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2305,7 +2305,7 @@
     "QOU.FluidDynamics.kelvin_dispersion_derivation": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/fluid-dynamics/kelvin-dispersion-derivation.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/kelvin-dispersion-derivation.lean",
       "lean_sha": "245c17b2ae08",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2417,7 +2417,7 @@
     "QOU.FluidDynamics.acoustic_horizon_conditions": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/fluid-dynamics/acoustic-horizon-conditions.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/acoustic-horizon-conditions.lean",
       "lean_sha": "538105b141aa",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2473,7 +2473,7 @@
     "QOU.FluidDynamics.QNavierStokes": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/fluid-dynamics/q-navier-stokes.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean",
       "lean_sha": "64b3c110e592",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2489,7 +2489,7 @@
     "QOU.GaugeFieldFluidDynamics.BoundaryObservability": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-regular-qou.lean",
       "lean_sha": "1183bb15c62d",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2523,7 +2523,7 @@
     "QOU.FluidDynamics.qns_unit_layers": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/fluid-dynamics/qns-unit-layers.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/qns-unit-layers.lean",
       "lean_sha": "9882e1a1a257",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2547,7 +2547,7 @@
     "QOU.Information.gravitationalConstant": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/information-theory/gravitational-constant.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/gravitational-constant.lean",
       "lean_sha": "85e357a49846",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2588,7 +2588,7 @@
     "QOU.qHeatKernelPeterWeyl": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-peter-weyl.lean",
       "lean_sha": "256d27c82a3c",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2624,7 +2624,7 @@
         "QOU.Information.OneDimChannel.ParallelNonInteraction.parallel_noninteraction"
       ],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/information-theory/one-dim-qou-channel.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/one-dim-qou-channel.lean",
       "lean_sha": "9302a714d4a3",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2650,7 +2650,7 @@
         "QOU.SubstrateParameter"
       ],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/information-theory/quantum-entropy.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-entropy.lean",
       "lean_sha": "83323efcd069",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2685,7 +2685,7 @@
     "QOU.Information.operationalEntropy": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/information-theory/operational-entropy.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.lean",
       "lean_sha": "3b2134bf25bc",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2705,7 +2705,7 @@
       "value_deps": [
         "QOU.BraidKnot.ConfinementLevel.nonempty"
       ],
-      "lean_path": "folio/quantum-observable-universe/information-theory/big-bang-state.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/big-bang-state.lean",
       "lean_sha": "bf776c23f0a7",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2748,7 +2748,7 @@
     "QOU.qGaussianSolvesQHeat": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/information-theory/q-gaussian-solves-q-heat.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/q-gaussian-solves-q-heat.lean",
       "lean_sha": "01b6779e9d12",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2832,7 +2832,7 @@
     "QOU.qExponentialTaylor": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/information-theory/q-exponential-taylor.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/q-exponential-taylor.lean",
       "lean_sha": "d918f926bd87",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2850,7 +2850,7 @@
         "QOU.quantumPlanckConstant"
       ],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/information-theory/boltzmann-constant.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.lean",
       "lean_sha": "8b87d5439090",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2930,7 +2930,7 @@
       "value_deps": [
         "QOU.quantumPlanckConstant"
       ],
-      "lean_path": "folio/quantum-observable-universe/information-theory/quantum-temperature.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-temperature.lean",
       "lean_sha": "d0777fdf21b1",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2996,7 +2996,7 @@
     "QOU.informationTheoreticTime": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/information-theory/information-theoretic-time.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean",
       "lean_sha": "34e3eab4c704",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -3012,7 +3012,7 @@
     "QOU.Information.informationBandwidth": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/information-theory/information-bandwidth.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/information-bandwidth.lean",
       "lean_sha": "3fab4a678a47",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -3028,7 +3028,7 @@
     "QOU.planckTime": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/information-theory/planck-time.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/planck-time.lean",
       "lean_sha": "32b7a37de8d9",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -4352,7 +4352,7 @@
     "QOU.Braiding.skein_crossing_asymmetry": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.lean",
       "lean_sha": "1042ef325d2a",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -4509,7 +4509,7 @@
     "QOU.Braiding.coulomb_strong_ratio_q_rational": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.lean",
       "lean_sha": "dc385ae21714",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -4533,7 +4533,7 @@
     "QOU.BraidKnot.ConfinementLocalConstancy": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.lean",
       "lean_sha": "0b7fa5878538",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9230,7 +9230,7 @@
     "QOU.ShellCondensation.HomologicalConjecture": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/homological-shell-condensation.lean",
       "lean_sha": "1eedcda15941",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9323,7 +9323,7 @@
     "QOU.BraidKnot.atomicMassGBNF": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.lean",
       "lean_sha": "30bea67e4599",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9621,7 +9621,7 @@
     "QOU.Archimedean.gauge_coupling_uniqueness": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/gauge-coupling-uniqueness.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.lean",
       "lean_sha": "a16bcfb62865",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9629,7 +9629,7 @@
     "QOU.Archimedean.nuclear_spin_parity": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/nuclear-spin-parity.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/nuclear-spin-parity.lean",
       "lean_sha": "127bf72adae5",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9637,7 +9637,7 @@
     "QOU.Archimedean.trace_ratio_observable": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/trace-ratio-observable.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/trace-ratio-observable.lean",
       "lean_sha": "5d4eba57afe6",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9645,7 +9645,7 @@
     "QOU.Archimedean.sequential_build_always_normal_form": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/shell-closure-normal-form.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/shell-closure-normal-form.lean",
       "lean_sha": "ce23c9e636b3",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9684,7 +9684,7 @@
         "QOU.Interactions.GramMatrixH3Symbolic.gramMatrix"
       ],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.lean",
       "lean_sha": "68d6ed666660",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9708,7 +9708,7 @@
     "QOU.Archimedean.LeptonNumber": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical.lean",
       "lean_sha": "bf4bb1206039",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9724,7 +9724,7 @@
     "QOU.Torsion.antiparticle_crossing_reversal": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/antiparticle-crossing-reversal.lean",
       "lean_sha": "a0c7bc8edf2f",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9750,7 +9750,7 @@
     "QOU.Archimedean.PartialClosures.partial_closures_at_boundary": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/cl2-pentagon-and-faddeev-partial.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/cl2-pentagon-and-faddeev-partial.lean",
       "lean_sha": "dff873c7a86e",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9768,7 +9768,7 @@
         "QOU.Torsion.CategoricalNeutron"
       ],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-exists.lean",
+      "lean_path": "folio/quantum-observable-universe/particles-defined/categorical-neutron-exists.lean",
       "lean_sha": "73f06c5b1578",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9776,7 +9776,7 @@
     "QOU.Archimedean.ModuliSymmetryD4.moduli_symmetry_d4": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/moduli-symmetry-d4.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/moduli-symmetry-d4.lean",
       "lean_sha": "f70cebb17fb5",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9800,7 +9800,7 @@
     "QOU.Archimedean.BetaDecaySkein": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean",
+      "lean_path": "folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean",
       "lean_sha": "0844e5163365",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9816,7 +9816,7 @@
     "QOU.Archimedean.torus_hopf_stability": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/torus-hopf-stability.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/torus-hopf-stability.lean",
       "lean_sha": "d074dfa42a10",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9862,7 +9862,7 @@
     "QOU.Archimedean.chebyshevTorusCoefficients": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/chebyshev-torus-coefficients.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/chebyshev-torus-coefficients.lean",
       "lean_sha": "60fc91989345",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9890,7 +9890,7 @@
         "QOU.Torsion.CategoricalNeutron"
       ],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.lean",
+      "lean_path": "folio/quantum-observable-universe/particles-defined/categorical-neutron-unique.lean",
       "lean_sha": "4a52c276d5e3",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9898,7 +9898,7 @@
     "QOU.Archimedean.quantum_dilogarithm_volume": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/quantum-dilogarithm-volume.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/quantum-dilogarithm-volume.lean",
       "lean_sha": "a4c6241c3b57",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9908,7 +9908,7 @@
         "QOU.Torsion.CategoricalProton"
       ],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique.lean",
+      "lean_path": "folio/quantum-observable-universe/particles-defined/categorical-proton-unique.lean",
       "lean_sha": "d74e499c346d",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9916,7 +9916,7 @@
     "QOU.Archimedean.BarTDualitySubstrate.bar_t_duality_substrate": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/bar-t-duality-substrate.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/bar-t-duality-substrate.lean",
       "lean_sha": "474659f003e6",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9924,7 +9924,7 @@
     "QOU.Archimedean.integer_stability": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/integer-stability.lean",
+      "lean_path": "folio/quantum-observable-universe/nuclear-interactions/integer-stability.lean",
       "lean_sha": "abdb9e543050",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9940,7 +9940,7 @@
     "QOU.Archimedean.parity_violation_skein": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/parity-violation-skein.lean",
+      "lean_path": "folio/quantum-observable-universe/particles-defined/parity-violation-skein.lean",
       "lean_sha": "0896f1918ed9",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9950,7 +9950,7 @@
       "value_deps": [
         "QOU.BraidKnot.delta_q"
       ],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/q-value-transition.lean",
+      "lean_path": "folio/quantum-observable-universe/nuclear-interactions/q-value-transition.lean",
       "lean_sha": "d0b77a567b19",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9958,7 +9958,7 @@
     "QOU.Archimedean.skein_finiteness_bound": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/skein-finiteness-bound.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/skein-finiteness-bound.lean",
       "lean_sha": "59aebaf5035f",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9976,7 +9976,7 @@
     "QOU.Archimedean.hadron_half_life": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean",
+      "lean_path": "folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.lean",
       "lean_sha": "986cdbe9ee53",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9992,7 +9992,7 @@
     "QOU.Archimedean.spectral_decomposition_qvalue": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/spectral-decomposition-qvalue.lean",
       "lean_sha": "237df2afb1cc",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -10010,7 +10010,7 @@
         "QOU.Photon.photon"
       ],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/breit-wheeler-pair-production.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/breit-wheeler-pair-production.lean",
       "lean_sha": "43c725a737e1",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -10026,7 +10026,7 @@
     "QOU.Archimedean.InterShellOperator": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/inter-shell-operator.lean",
+      "lean_path": "folio/quantum-observable-universe/nuclear-interactions/inter-shell-operator.lean",
       "lean_sha": "b87c2a6ef9d7",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -10042,7 +10042,7 @@
     "QOU.Archimedean.golden_skew_dual_node": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/golden-skew-dual-node.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/golden-skew-dual-node.lean",
       "lean_sha": "b30ff662d9f5",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -10050,7 +10050,7 @@
     "QOU.Archimedean.SchwingerMeasureUnit.density": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/schwinger-measure-unit.lean",
+      "lean_path": "folio/quantum-observable-universe/information-theory/schwinger-measure-unit.lean",
       "lean_sha": "9439692767ad",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -10074,7 +10074,7 @@
     "QOU.Archimedean.GoldenQuartetGalois.golden_quartet_galois": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/golden-quartet-galois.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/golden-quartet-galois.lean",
       "lean_sha": "0b1ce5af6996",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -10092,7 +10092,7 @@
         "QOU.Torsion.CategoricalProton"
       ],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-exists.lean",
+      "lean_path": "folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean",
       "lean_sha": "416cf357d2d7",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -10116,7 +10116,7 @@
     "QOU.Archimedean.lepton_continuant_recurrence": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/lepton-continuant-recurrence.lean",
+      "lean_path": "folio/quantum-observable-universe/particles-defined/lepton-continuant-recurrence.lean",
       "lean_sha": "56e2c1d8a571",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -10174,7 +10174,7 @@
     "QOU.OptimalNF.GSQuotientIdealsI8I9": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/gs-quotient-ideals-i8-i9.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/gs-quotient-ideals-i8-i9.lean",
       "lean_sha": "acfc39d9b6c7",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -10182,7 +10182,7 @@
     "QOU.Archimedean.hadron_q_self_correction": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/hadron-q-self-correction.lean",
+      "lean_path": "folio/quantum-observable-universe/nuclear-interactions/hadron-q-self-correction.lean",
       "lean_sha": "38af29a71490",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -10198,7 +10198,7 @@
     "QOU.Archimedean.BarSelfDualConfBand.bar_self_dual_confinement_band": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/bar-self-dual-confinement-band.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/bar-self-dual-confinement-band.lean",
       "lean_sha": "75dc75a22466",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -10208,7 +10208,7 @@
         "QOU.Archimedean.Electron"
       ],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/positron-knot.lean",
+      "lean_path": "folio/quantum-observable-universe/particles-defined/positron-knot.lean",
       "lean_sha": "1a257516796e",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -10224,7 +10224,7 @@
     "QOU.Archimedean.gauge_conformal_invariance": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/gauge-conformal-invariance.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/gauge-conformal-invariance.lean",
       "lean_sha": "302fd60d8ba4",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -10232,7 +10232,7 @@
     "QOU.Archimedean.BarApplyTransfer.bar_apply_transfer": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/bar-apply-transfer.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/bar-apply-transfer.lean",
       "lean_sha": "561ffc7b766c",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"

@@ -1,6 +1,6 @@
 The Wedderburn--Artin decomposition of $H_3(q)$, combined with jet-descended confinement, factorizes the nuclear Markov trace. This factorization renders the ground-state ordering search trivial in two of the three channels.
 
-## Statement
+**Statement**
 
 *Let $\rho_{\mathrm{sym}}, \rho_{\mathrm{alt}} : H_3(q) \to R$ be the one-dimensional representations and $\rho_{\mathrm{std}} : H_3(q) \to M_2(R)$ the standard representation, and assume that the Markov trace has the channel expansion*
 
@@ -34,7 +34,7 @@ $$
 
 For generic $q$ the algebra $H_3(q)$ is semisimple and the assumed channel expansion is the Wedderburn--Artin expansion of a trace into irreducible characters; it is taken here as a hypothesis, and the weights, the explicit crossing matrices and the computational saving are in [Channel weights, crossing matrices and the search cost](#rem:nucleon-ordering-factorization-channels).
 
-## Compact nucleon notation
+**Compact nucleon notation**
 
 The factorization suggests a natural nucleon-level alphabet. A nucleus is written:
 

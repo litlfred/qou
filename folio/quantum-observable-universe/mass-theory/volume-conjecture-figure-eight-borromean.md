@@ -1,4 +1,4 @@
-**Theorem.** *Let $\zeta_N = e^{2\pi i/N}$. For the figure-eight knot,*
+*Let $\zeta_N = e^{2\pi i/N}$. For the figure-eight knot,*
 
 $$
 \lim_{N \to \infty} \frac{2\pi}{N} \log \langle 4_1 \rangle_N

@@ -153,7 +153,7 @@ class Nuclide:
         return self.z - self.n
 
     def is_isotope_of(self, other: "Nuclide") -> bool:
-        """Same ``Z`` (``def:isotope-knot`` adds a condition on the proton block)."""
+        """Same ``Z`` (``def:isotope-word`` adds a condition on the proton block)."""
         return self.z == other.z
 
     def is_isobar_of(self, other: "Nuclide") -> bool:

@@ -259,6 +259,24 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Ref corrected to QOU.BraidKnot.UnstableAtom.decay_channel (mass-theory sibling .lean, sorry-free): with the LP-duality selection input as hypothesis (as the statement assumes), any two minimisers coincide; and IVT gives E(lambda*,q*)=0 on [q1,q2]. Matches the two numbered claims; existence excluded as in the statement."
+      },
+      {
+        "field_hash": {
+          "md": "dc739b8427ce",
+          "ts": "6f3edb125a8f",
+          "lean": "82458b96ae28",
+          "lean_statement": "51981c205027"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-15034",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T22:39:20.638Z",
+        "reviewed_sha": "f55d2540d07f89b37bb5a2690e62441b89245029",
+        "evidence": "Only change in #15034: one word atom-knot -> atom-word in the statement. Lean (QOU.BraidKnot.UnstableAtom.decay_channel) and proof unchanged; prior pass stands with its recorded caveats.",
+        "notes": "Re-review after PR #15034 (atom knot -> atom word), merged as f55d2540d. Reviewer did not author #15034. Diff read with git diff f55d2540d^1..f55d2540d."
       }
     ],
     "proof-rater-strategy-clarity": [

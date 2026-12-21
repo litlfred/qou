@@ -27,7 +27,7 @@ export default definition({
         "parameter-free — with Table 1's own crossing values — while the " +
         "nucleon-only, $3A$ and $3A+Z$ contents each reproduce 0. A third " +
         "count $3A+Z$ remains live and unresolved in " +
-        "`mass-endomorphism/atomic-mass-gb-nf.md`, which cites this block " +
+        "`knots-particles-confinement/atomic-mass-gb-nf.md`, which cites this block " +
         "while using a count this block contradicts; the ruling does not " +
         "settle it. Bean `qou-jgg0`.",
       see: "docs/audits/2026-09-12-phi3-column-discriminates-the-strand-count.md",

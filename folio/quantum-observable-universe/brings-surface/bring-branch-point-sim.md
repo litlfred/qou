@@ -1,4 +1,4 @@
-**Simulator (Bring's tessellation at a branch point).** The projection $z = x_0/x_1$ of [Bring's surface](#def:brings-surface) has degree $6$. Over a value of $z$ the colour coordinates $x_2, x_3, x_4$ are the roots of a cubic, in each of their six orders, and the projection ramifies where two of them meet. The discriminant of that cubic is
+The projection $z = x_0/x_1$ of [Bring's surface](#def:brings-surface) has degree $6$. Over a value of $z$ the colour coordinates $x_2, x_3, x_4$ are the roots of a cubic, in each of their six orders, and the projection ramifies where two of them meet. The discriminant of that cubic is
 $$
   \Delta(z) = -\bigl(16z^6 + 24z^5 + 35z^4 + 50z^3 + 35z^2 + 24z + 16\bigr),
 $$

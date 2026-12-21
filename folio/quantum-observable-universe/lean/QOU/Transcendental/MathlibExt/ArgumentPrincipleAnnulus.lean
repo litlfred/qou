@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.ArgumentPrinciple
+import QOU.Transcendental.MathlibExt.ArgumentPrinciple.EntireZeroCount
 
 /-!
 # ArgumentPrincipleAnnulus — the argument principle on an annulus
@@ -112,7 +113,6 @@ theorem argument_principle_annulus {f : ℂ → ℂ} {r R : ℝ} (hr : 0 < r) (h
     (2 * (Real.pi : ℂ) * Complex.I)⁻¹ *
         ((∮ z in C(0, R), logDeriv f z) - ∮ z in C(0, r), logDeriv f z)
       = ((∑ w ∈ S, (MeromorphicOn.divisor f (closedAnnulus r R)) w : ℤ) : ℂ) := by
-  classical
   set U : Set ℂ := closedAnnulus r R with hUdef
   set D : ℂ → ℤ := fun z => (MeromorphicOn.divisor f U) z with hDdef
   have hR : 0 < R := lt_trans hr hrR

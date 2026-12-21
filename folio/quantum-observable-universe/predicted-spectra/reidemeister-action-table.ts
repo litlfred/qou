@@ -24,7 +24,7 @@ export default remark({
   },
   uses: ["thm:markov-trace-factorization"],
   rendered: [
-    { mime: "image/svg+xml", url: "rendered/reidemeister-action-table-0.svg", blockIndex: 0, hash: "b06bb1f0b303" },
+    { mime: "image/svg+xml", url: "rendered/reidemeister-action-table-0.svg", blockIndex: 0, hash: "3a409e244182" },
   ],
 
 });

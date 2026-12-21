@@ -323,7 +323,11 @@ with mp.workdps(max(80, COMPUTE_DPS)):
 
 def self_test() -> int:
     # 80 dps: the registry cross-checks below run at 1e-40 without float64.
-    mp.mp.dps = 80
+    with mp.workdps(80):
+        return _self_test_body()
+
+
+def _self_test_body() -> int:
     q = mp.mpf(_Q)
     fails = 0
 
@@ -390,24 +394,22 @@ def self_test() -> int:
     # side is only good to ~1e-31, so a 30-dps comparison would cap the test's
     # resolution at round-off (measured 9.86e-32) and could not tell a correct
     # symbolic form from one wrong in the 32nd digit.
-    _dps_save = mp.mp.dps
-    mp.mp.dps = 50
-    q50 = mp.mpf(_Q)
-    for n_ in (2, 3, 4):
-        ysym = y_lambda_su_n_symbolic(n_, qs, 2)
-        ynum = y_lambda_su_n(n_, q50, 2)
-        worst = max(abs(mp.mpf(str(sp.N(ysym[sh].subs(qs, qf), 50))) - ynum[sh])
-                    for sh in ysym)
-        chk(f"symbolic == numeric at n={n_} (worst {mp.nstr(worst, 3)})",
-            worst < mp.mpf("1e-45"))
-        chk(f"symbolic normalisation Sum y_l f^l = 1 at n={n_}",
-            sp.simplify(sum(ysym[sh] * f_lambda(sh) for sh in ysym)) == 1)
-        capped = [sh for sh in ysym if len(sh) > 2]
-        chk(f"symbolic row cap: y_l = 0 for l with >2 rows at n={n_} "
-            f"({len(capped)} shapes)",
-            all(sp.simplify(ysym[sh]) == 0 for sh in capped))
+    with mp.workdps(50):
+        q50 = mp.mpf(_Q)
+        for n_ in (2, 3, 4):
+            ysym = y_lambda_su_n_symbolic(n_, qs, 2)
+            ynum = y_lambda_su_n(n_, q50, 2)
+            worst = max(abs(mp.mpf(str(sp.N(ysym[sh].subs(qs, qf), 50))) - ynum[sh])
+                        for sh in ysym)
+            chk(f"symbolic == numeric at n={n_} (worst {mp.nstr(worst, 3)})",
+                worst < mp.mpf("1e-45"))
+            chk(f"symbolic normalisation Sum y_l f^l = 1 at n={n_}",
+                sp.simplify(sum(ysym[sh] * f_lambda(sh) for sh in ysym)) == 1)
+            capped = [sh for sh in ysym if len(sh) > 2]
+            chk(f"symbolic row cap: y_l = 0 for l with >2 rows at n={n_} "
+                f"({len(capped)} shapes)",
+                all(sp.simplify(ysym[sh]) == 0 for sh in capped))
     # the registry D value must fall out of the n=2 symbolic weights EXACTLY
-    mp.mp.dps = _dps_save
     y2s = y_lambda_su_n_symbolic(2, qs, 2)
     zsym = sp.simplify(y2s[(2,)] * qs + y2s[(1, 1)] * (-1 / qs))
     chk("symbolic z == q^3/(q^2+1) EXACTLY (registry convention D)",
@@ -425,8 +427,11 @@ def main() -> int:
     a = ap.parse_args()
     if a.self_test:
         return self_test()
+    with mp.workdps(80):
+        return _main_body(a)
 
-    mp.mp.dps = 80
+
+def _main_body(a) -> int:
     q = mp.mpf(_Q)
     n = a.n
     shapes = partitions_of(n)

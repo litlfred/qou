@@ -1,6 +1,6 @@
 {
   "description": "Two-quark binding LP at strand count n=2.  Closed-form Markov-trace cost t(q) and Frobenius Gram G(q) over basis {\u03b3, \u03c3_0} of H_2(q).  Sweep q across metallic intervals [q_0, \u03c6, \u03b4_silver, \u03b4_bronze].  At each q: solve LP, record active set \ud835\udc9c = {i : y_i^* > 0} and Mahler-height proxy for the Markov traces.  Tests sharpened conjecture (M2).",
-  "computed_at": "2026-12-15T13:22:52.960833+00:00",
+  "computed_at": "2026-12-15T15:03:21.720931+00:00",
   "anchors": {
     "q_0": "1.1099785827513808075916690956107688798744991218736",
     "phi": "1.61803398874989484820458683436563811772030917980576286213544862270526",
@@ -270,13 +270,19 @@
     "Mahler-height proxy uses `Fraction.limit_denominator(10^6)`. At metallic q the value (q - q\u207b\u00b9) IS an integer to machine precision so the proxy hits 0 floor; at generic q the proxy grows with denominator complexity.  Not a true Mahler measure, but tracks the right structural distinction.",
     "scipy.linprog uses HIGHS solver in double precision; for a true algebraic-integer LP at q = \u03b4_n we'd need a symbolic solver (sympy or QSOpt-Ex).  This probe shows the floating-point shadow."
   ],
+  "precision_tier": "float64",
+  "deprecated": {
+    "reason": "float64 LP (HiGHS/clarabel double precision) and a limit_denominator Mahler proxy; an exact algebraic LP (sympy or QSOpt-Ex) was never built. Do not quote an LP value from this witness as a value.",
+    "not_production": "computations/classify_production_reach.py (2026-12-15): NOT-PRODUCTION, no reader.",
+    "issue": "#14781"
+  },
   "scriptFile": "two_quark_active_set_mahler_sweep.py",
-  "scriptHash": "b6062291e8d2",
-  "scriptCommitSha": "d26002907b3e7374e80b876a2cfc726e03125138",
-  "commitSha": "8c75c402c52e57dafceadb3e294689120ca93258",
+  "scriptHash": "29264e90852e",
+  "scriptCommitSha": "c27a2f8e530bf3bdd511cb9d0a68c4974d62e965",
+  "commitSha": "ffb3e0d563a1ce3a4192a36b166ddc6027f71e51",
   "engine": "python",
-  "computedAt": "2026-12-15T13:22:53.203226+00:00",
+  "computedAt": "2026-12-15T15:03:21.746312+00:00",
   "durationMs": 0,
-  "q0Anchor": "independent",
-  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

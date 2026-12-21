@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-braiding-naturality-simplicity-and-euler-divided-powers",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:braiding-naturality-simplicity-and-euler-divided-powers",
+  "kind": "theorem",
+  "title": "Drinfeld--Jimbo rank-two braiding-naturality Schur simplicity, classical $q = 1$ five-axiom independence, and divided-power Euler slot positivity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/thm-su2-emergence",
+    "papers/quantum-observable-universe/blocks/def-q-dilogarithm"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-braiding-naturality-simplicity-and-euler-divided-powers"
+  ],
+  "cites": [
+    "references/drinfeld1985",
+    "references/jimbo1986",
+    "references/reshetikhin-turaev1990",
+    "references/gasper-rahman-2004"
+  ],
+  "tags": [
+    "braiding",
+    "schur-simplicity",
+    "quantum-group",
+    "q-exponential",
+    "divided-powers"
+  ],
+  "leanRef": "qou:QOU.StandardModel.n68_schur_simplicity_from_chiral_braiding_naturality",
+  "text": "braiding-naturality-simplicity-and-euler-divided-powers.md",
+  "provenance": "authored"
+}

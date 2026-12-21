@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.IdealTetFromVertices
 import QOU.Transcendental.MassTheory.IdealTetrahedronRegion
+import QOU.Transcendental.MassTheory.IdealTetrahedronRegion.ChimneyNonempty
 
 /-!
 # `IdealTetEqChimney`, step 1 of 5: `face1`

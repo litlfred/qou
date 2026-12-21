@@ -45,8 +45,6 @@ import mpmath as mp
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-# Reuse the canonical channel construction (no duplication) — PR #2461/#2481.
-from hecke_channel_binding_probe import channels, BONDS, E0, Q0  # noqa: E402
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -54,22 +52,31 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+
+set_compute_dps(85)
+
+# Reuse the canonical channel construction (no duplication) — PR #2461/#2481.
+from hecke_channel_binding_probe import channels, BONDS, E0, Q0  # noqa: E402
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
-from _precision import set_compute_dps  # noqa: E402
-from codata_constants import (
+from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
 )
 
-set_compute_dps()
-
 # Low isotopes (closed form ⇒ no feasibility wall; extend freely).
 NUC = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He", "6Li", "7Li")}
-AME_B = {"D": AME_B_DEUTERON_MEV_VALIDATION, "T": AME_B_TRITIUM_MEV_VALIDATION,
-         "3He": AME_B_HE3_MEV_VALIDATION, "4He": AME_B_HE4_MEV_VALIDATION,
-         "6Li": mp.mpf("31.99464"), "7Li": mp.mpf("39.24454")}
+AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9, "6Li": 7, "7Li": 7}
+AME_B = {
+    "D": mp.mpf(fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8)),
+    "T": mp.mpf(fmt_datum(AME_B_TRITIUM_MEV_VALIDATION, 8)),
+    "3He": mp.mpf(fmt_datum(AME_B_HE3_MEV_VALIDATION, 9)),
+    "4He": mp.mpf(fmt_datum(AME_B_HE4_MEV_VALIDATION, 9)),
+    "6Li": mp.mpf("31.99464"),
+    "7Li": mp.mpf("39.24454"),
+}
 
 # Per-bond channel values f_bond^channel at q₀ (derived; reused).
 CHVALS = {b: channels(c, d) for b, (c, d) in BONDS.items()}
@@ -110,9 +117,13 @@ def binding(Z, N, topology, assignment):
     return sum(cnt[b] * _bond_E(chan[b], b) for b in cnt)
 
 
+def _rms_mp(model) -> mp.mpf:
+    es = [model[nm] - AME_B[nm] for nm in NUC]
+    return mp.sqrt(sum(e * e for e in es) / mp.mpf(len(es)))
+
+
 def _rms(model):
-    es = [float(model[nm] - AME_B[nm]) for nm in NUC]
-    return sqrt(sum(e * e for e in es) / len(es))
+    return float(_rms_mp(model))
 
 
 def main() -> int:
@@ -162,7 +173,8 @@ def main() -> int:
 
     # ⁴He residual under the best physical model = the α-cluster 4-body term
     best = "Pauli·complete"
-    he4_resid = float(AME_B["4He"] - computed[best]["4He"])
+    he4_resid_mp = AME_B["4He"] - computed[best]["4He"]
+    he4_resid = float(he4_resid_mp)
     print(f"\n  ⁴He residual under {best}: {he4_resid:+.2f} MeV "
           f"(= the irreducible 4-body α-cluster term, cf. PR #2343 §α-unit)")
 
@@ -171,24 +183,30 @@ def main() -> int:
         "description": "Chirality (Hecke channel) × bond-count topology binding probe. "
                        "Crosses the Pauli-channel assignment (pp/nn→alt unbound, pn→std) "
                        "with chain vs complete-graph topology. Exploratory, no fit, no rewire.",
-        "engine": "mpmath", "dps": 50,
-        "q0": str(Q0), "E0_MeV": str(E0),
-        "channel_values_at_q0": {b: {c: str(v) for c, v in CHVALS[b].items()} for b in CHVALS},
+        "engine": "mpmath", "dps": 85,
+        "q0": fmt(Q0), "E0_MeV": fmt(E0),
+        "channel_values_at_q0": {b: {c: fmt(v) for c, v in CHVALS[b].items()} for b in CHVALS},
         "pauli_assignment": PAULI,
-        "models": {k: {nm: str(computed[k][nm]) for nm in NUC} for k in models},
-        "ame_B_MeV": {nm: str(AME_B[nm]) for nm in NUC},
-        "rms_MeV": {k: _rms(computed[k]) for k in models},
-        "he4_alpha_cluster_residual_MeV": he4_resid,
+        "models": {k: {nm: fmt(computed[k][nm]) for nm in NUC} for k in models},
+        "ame_B_MeV": {nm: fmt_datum(AME_B[nm], AME_SIG[nm]) for nm in NUC},
+        "rms_MeV": {k: fmt(_rms_mp(computed[k])) for k in models},
+        "he4_alpha_cluster_residual_MeV": fmt(he4_resid_mp),
         "discipline": "EXPLORATORY — derive-or-refute, zero free parameters, no production rewire.",
     }
     import os as _os, sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
     _sys.path.insert(0, str(HERE.parent / "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    out = WitnessBuilder.wrap_legacy(
+    from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json  # noqa: E402
+    _wb = WitnessBuilder.wrap_legacy(
         "chirality-topology-binding", witness,
         script_path=__file__, engine="mpmath", start_time=_T0,
         output_dir=str(HERE.parent),
-    ).save({"q0Anchor": "proton",
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    _payload.update({"q0Anchor": "proton",
+         "q0Value": Q_50_DIGIT_STR,
          "q0AnchorReason": (
             'Experimental (proton) pin, the standing default. Q0 = Q_MP, '
             'imported transitively via hecke_channel_binding_probe, and Q_MP '
@@ -211,6 +229,10 @@ def main() -> int:
             'The earlier `muon` label was indeed a false claim; the fix is '
             'the honest pin, not a claim of independence.'
          )})
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    out = atomic_write_json(_out_path, _payload)
     print(f"\n  witness: {out}")
     return 0
 

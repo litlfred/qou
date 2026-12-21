@@ -31,7 +31,8 @@ Archimedean step: T3 `mem_slitPlane_of_mem_reflDomain`. The remaining 4 statemen
 -/
 import QOU.Transcendental.QCalculus.ComplexDilogBridge
 import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique
-import QOU.Transcendental.QCalculus.ComplexRogersDilog
+import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique.EqOnOfAnalyticOnNhdOfEventuallyEq
+import QOU.Transcendental.QCalculus.ComplexRogersDilog.BranchIm
 
 namespace QOU.Archimedean
 open _root_.ConstantOffOnePoint _root_.DilogReflection

@@ -9,6 +9,9 @@
   "P2_held": true,
   "kappa_q0": "1.0",
   "kappa_sq_minus_1_q0": "0.0",
-  "hbar_q0": "0.099081716044258501677",
-  "P3_failed_as_predicted": false
+  "hbar_q0": "0.099081716044258507839",
+  "P3_failed_as_predicted": false,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "evaluates kappa at q0 = Q_50_DIGIT_STR (proton pin)"
 }

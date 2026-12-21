@@ -1,4 +1,4 @@
-**Proof.** A confinement level is defined as a least element of a set of
+A confinement level is defined as a least element of a set of
 natural numbers, and a least element is unique whenever it exists. The proof
 is the standard argument for that fact, applied to the set of levels at which
 $T_w$ lies in the filtration.

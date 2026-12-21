@@ -1,4 +1,4 @@
-# Preregistration: proving conj:type-b-higgs-pole-split, clause 2 (muon pin counterterm)
+# Preregistration: proving ident:type-b-higgs-pole-split, clause 2 (muon pin counterterm)
 
 Written 2026-12-14 ~17:45Z, before the probes below first ran. Thread "Prove the muon Higgs pole split".
 No measured value enters any formal statement; CODATA 2022 appears only in the comparison step of T2.

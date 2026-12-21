@@ -1,0 +1,209 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T17:37:30.027809+00:00",
+  "commitSha": "7b700ad3060892d906a62f0f75686c5e0cc6413d",
+  "assertions": [
+    {
+      "name": "qou_yw3v_n6ls_36_benchmark_states_gmn_and_rank4_third_grading_necessity_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.EightfoldWay.FlavourCartanWignerRowCapAndSpinorDoubleCover.thirty_six_flavour_benchmark_states_gmn_exact"
+    },
+    {
+      "name": "qou_wg3c_two_row_k5_exclusion_staircase_321_and_cleared_wigner_ratios_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.EightfoldWay.FlavourCartanWignerRowCapAndSpinorDoubleCover.wigner_22_and_k5_cleared_polynomial_identities"
+    },
+    {
+      "name": "qou_x0th_d10_spinor_obstruction_so3_d3_branching_sl2f5_commutator_and_d11_independence_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.EightfoldWay.FlavourCartanWignerRowCapAndSpinorDoubleCover.sl2_mod5_minus_id_is_single_commutator"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 34,
+  "computation": "eightfold-flavour-cartan-wigner-spinor",
+  "scriptFile": "eightfold_flavour_cartan_wigner_spinor_probe.py",
+  "scriptHash": "6a661ac9fc97",
+  "scriptCommitSha": "7b700ad3060892d906a62f0f75686c5e0cc6413d",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_flavour_cartan_wigner_spinor_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_flavour_cartan_wigner_spinor_probe.py"
+  },
+  "description": "95/85-dps mpmath + symbolic probe draining Wave-11B Eightfold Way derivation gaps: 36-state extended Gell-Mann-Nishijima flavour Cartan hypercharge and third-grading orthogonality (qou-yw3v, qou-n6ls), <=2-row k>=5 self-conjugate exclusion, [3,2,1] SU(N)_q dimensions, and cleared (2,2) vs [5]_q! Wigner polynomial ratios across locally varying q(x) > 1 (qou-wg3c), and D10 SU(2)->SO(3) spinor double-cover, SO(3)->D_3 branching, SL(2,5) commutator perfection, and D11 independence (qou-x0th).",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "calibration_and_patch_scope": {
+      "q_field_nature": "q(x) > 1 is a locally varying substrate deformation field across cosmic patches; q_0 is solely the local ambient patch benchmark in our solar/galactic patch.",
+      "q0_anchor": "proton",
+      "q0_local_patch_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "work_dps": 95,
+      "out_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none"
+    },
+    "qou_yw3v_n6ls_flavour_cartan_36_states_and_third_grading": {
+      "total_benchmark_states": 36,
+      "family_counts": {
+        "quarks": 4,
+        "baryon_octet": 8,
+        "baryon_decuplet": 10,
+        "pseudoscalar_meson_octet": 8,
+        "charmed_baryons": 6
+      },
+      "all_36_gmn_exact": true,
+      "all_32_colour_singlet_hadrons_integer_Q": true,
+      "four_quark_cartan_matrix_determinant": -2,
+      "orthogonality_and_non_determination": {
+        "s_and_c_share_threeB_and_twoI3_with_distinct_S_C": true,
+        "Sigma0_and_Omegac0_share_B_I3_Yf_Q_with_distinct_S_C": true,
+        "premise_carrier": "ThirdKnotFlavourGradingPremise",
+        "selected": "none"
+      },
+      "all_exact": true
+    },
+    "qou_wg3c_wigner_row_cap_and_cleared_coefficient_ratios": {
+      "two_row_self_conjugate_by_level_k1_to_8": {
+        "1": [
+          [
+            1
+          ]
+        ],
+        "2": [],
+        "3": [
+          [
+            2,
+            1
+          ]
+        ],
+        "4": [
+          [
+            2,
+            2
+          ]
+        ],
+        "5": [],
+        "6": [],
+        "7": [],
+        "8": []
+      },
+      "two_row_self_conjugate_empty_for_k_ge_5": true,
+      "staircase_321_suN_quantum_dimensions": {
+        "symbolic_identities_exact": true,
+        "SU2_q_N2_exact": "0",
+        "SU3_q_N3_at_q1_exact": "8",
+        "SU3_q_N3_at_local_patch_q0_85dps": "8.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+        "SU4_q_N4_at_q1_exact": "64",
+        "SU4_q_N4_at_local_patch_q0_85dps": "71.28109869359541073723790526167500867829953315873663034615808286972555227603953315506"
+      },
+      "dimensionless_wigner_22_and_k5_comparison_at_q0_85dps": {
+        "symbolic_polynomial_identities_exact": true,
+        "dim_q_2_2_85dps": "2.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+        "hook_product_Hq_2_2_85dps": "12.30785369239194222376447192434867807076887622365016289186513341615038636619808202414",
+        "qFact4_q0_85dps": "25.15363700485133742542632280723513876823269438797306477193275879872099719704273859429",
+        "qFact5_q0_85dps": "131.3130848447159769259055211529846790360444031689585918829660297308287556351785023666",
+        "exact_ratio_qFact5_over_Hq22_eq_q5_dim22_85dps": "10.66904824566501894610343696556994755599958382281325731531034435698609530575338825310",
+        "plancherel_weight_w_2_2_85dps": "0.1660489521252460135152774999976863605986111693167613931407103236001071613731088924871",
+        "self_conjugate_trace_weight_C_2_2_eq_w_h_over_2_85dps": "0.01735712177300336975287801815965018857578487616347274063072305890703652745863517460333",
+        "singular_ratio_Hq22_over_C22_at_q0_85dps": "709.0953127686830078330107517712540996312539691252169952183808306383602387201518486334",
+        "hook4_identity_residual": "0.0",
+        "qFact5_ratio_identity_residual": "0.0",
+        "plancherel_identity_residual": "0.0",
+        "selected": "none",
+        "fitted_parameters": 0
+      },
+      "varying_patch_q_x_ratio_qFact5_over_Hq22_85dps": {
+        "classical_q_eq_1_exact": "10",
+        "underdense_patch_46_over_43": "10.27564363683396256390253782192175992546122509175683078470583864502722488374119547215",
+        "mild_underdense_patch_67_over_61": "10.53844106167521707042048368096194413285962386271476924086979785622403819609279262848",
+        "local_solar_galactic_patch_q0": "10.66904824566501894610343696556994755599958382281325731531034435698609530575338825310",
+        "overdense_cusp_44_over_37": "11.92426430792861500798455269287869324016746496821506124696767220621773548639621735355",
+        "steep_cusp_49_over_37": "15.62912229819865284022608698463906693068406133358135118088697237598035421007266594520"
+      },
+      "strict_ratio_increasing_above_10": true,
+      "all_exact": true
+    },
+    "qou_x0th_d10_su2_so3_spinor_and_d11_independence": {
+      "d10_central_spin_signs": {
+        "twice_j=0": 1,
+        "twice_j=1": -1,
+        "twice_j=2": 1,
+        "twice_j=3": -1,
+        "twice_j=4": 1,
+        "twice_j=5": -1,
+        "twice_j=6": 1
+      },
+      "so3_to_d3_derived_branching_ell0_to_4": {
+        "ell=0": [
+          1,
+          0,
+          0
+        ],
+        "ell=1": [
+          0,
+          1,
+          1
+        ],
+        "ell=2": [
+          1,
+          0,
+          2
+        ],
+        "ell=3": [
+          1,
+          2,
+          2
+        ],
+        "ell=4": [
+          2,
+          1,
+          3
+        ]
+      },
+      "binary_icosahedral_2I_sl2_f5_perfection": {
+        "group_order_SL2_F5": 120,
+        "derived_commutator_subgroup_order": 120,
+        "is_perfect_group": true,
+        "minus_I_is_single_commutator_AB_Ainv_Binv": true
+      },
+      "d10_vs_d11_four_way_independence_truth_states": 4,
+      "all_exact": true
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

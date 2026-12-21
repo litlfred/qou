@@ -36,6 +36,8 @@ import QOU.Transcendental.BraidKnotOctonion.ManifoldVolumeBridge
 
 namespace QOU.MathlibExt.ManifoldVolumePositive
 
+/-! Archimedean step: T3 `triangulation_volume_pos`. The remaining 3 statement(s) of this file are one per module in the `ManifoldVolumePositive/` chain; import `QOU.Transcendental.BraidKnotOctonion.ManifoldVolumePositive.VolPosOfRealisesPrime` for all of them. -/
+
 open QOU.MathlibExt QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint
 
 /-- **A nonempty ideal triangulation has strictly positive volume.**
@@ -50,33 +52,5 @@ theorem triangulation_volume_pos {n : ℕ} (hn : 0 < n) (T : IdealTriangulation 
   exact Finset.sum_pos (fun i _ => BlochWignerPositive.volume_pos (T.tet i))
     Finset.univ_nonempty
 
-/-- **A manifold realised by a nonempty ideal triangulation has strictly positive
-volume.**
-
-The general form of `Encounter.FigureEightVolumeBridge.vol_pos_of_realises` and
-`Encounter.FiveTwoVolumeBridge.vol_pos_of_realises`, which reached the same conclusion at
-their own two shapes through a Clausen special value and through a volume comparison
-respectively.  Neither route generalised; this one does not need either. -/
-theorem vol_pos_of_realises {M : Type*} [HyperbolicVolumeBridge M] {n : ℕ} (hn : 0 < n)
-    (T : IdealTriangulation n) (m : M) (h : HyperbolicVolumeBridge.Realises T m) :
-    0 < HyperbolicVolumeBridge.vol m := by
-  rw [HyperbolicVolumeBridge.vol_eq_of_realises T m h]
-  exact triangulation_volume_pos hn T
-
-/-- **The volume of such a manifold is nonzero**, hence the realisation is not
-degenerate. -/
-theorem vol_ne_zero_of_realises {M : Type*} [HyperbolicVolumeBridge M] {n : ℕ} (hn : 0 < n)
-    (T : IdealTriangulation n) (m : M) (h : HyperbolicVolumeBridge.Realises T m) :
-    HyperbolicVolumeBridge.vol m ≠ 0 :=
-  ne_of_gt (vol_pos_of_realises hn T m h)
-
-/-- **Every realised manifold has strictly positive volume** — the `0 < n` hypothesis
-of `vol_pos_of_realises` is now discharged by the bridge's own `realises_nonempty`
-field (bean `qou-dx7g`), which excludes the empty-triangulation model that made it
-necessary. -/
-theorem vol_pos_of_realises' {M : Type*} [HyperbolicVolumeBridge M] {n : ℕ}
-    (T : IdealTriangulation n) (m : M) (h : HyperbolicVolumeBridge.Realises T m) :
-    0 < HyperbolicVolumeBridge.vol m :=
-  vol_pos_of_realises (HyperbolicVolumeBridge.realises_nonempty T m h) T m h
 
 end QOU.MathlibExt.ManifoldVolumePositive

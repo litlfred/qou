@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-2312.14928v1/blocks/prose-sec-011",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "kind": "prose",
+  "title": "Index Theorem and (Gravitational) Chern-Simons: Framing, String, 2-Framing, and w1-p1 structures",
+  "pageStart": 10,
+  "pageEnd": 12,
+  "text": "../sections/sec-011-index-theorem-and-gravitational-chern-simons-fra.md",
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2312.14928v1",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2312.14928v1",
+  "provenance": "ingested"
+}

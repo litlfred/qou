@@ -73,14 +73,19 @@ import numpy as np  # noqa: E402
 import scipy.sparse as sps  # noqa: E402
 import sympy as sp  # noqa: E402
 
+from _precision import set_compute_dps, fmt  # noqa: E402
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from hecke.hecke_characters import (  # noqa: E402
     build_seminormal_matrices, build_seminormal_matrices_mp, partitions_of)
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
 from tr_m_atom_via_transfer import tr_m_atom_zn  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR as Q_50_STR  # noqa: E402
+
+set_compute_dps(85)
+Q0 = q_at(85)
 
 HERE = Path(__file__).resolve().parent
 
@@ -350,10 +355,12 @@ def main() -> int:
         rr = max(abs(Ta - Ta_rev) / max(abs(Ta), 1e-300),
                  abs(Tf - Tf_rev) / max(abs(Tf), 1e-300))
         max_revres = max(max_revres, rr)
-        B_sym = alpha * math.log(Tf / Ta)
-        B_gram = (0.5 * alpha * math.log(Gf / Ga)
+        B_sym = float(alpha) * math.log(Tf / Ta)
+        B_gram = (0.5 * float(alpha) * math.log(Gf / Ga)
                   if (Gf > 0 and Ga > 0) else None)
         bame = ame.get((Z, Z + N), (None,))[0]
+        if bame is not None:
+            bame = float(bame)
         rows.append({
             "iso": name, "n": n,
             "G_atom": Ga, "G_free": Gf, "tr_atom": Ta, "tr_free": Tf,
@@ -415,7 +422,7 @@ def main() -> int:
               f"| {alpha * r['R_abs']:.3f} |")
 
     if args.exact:
-        mp.mp.dps = args.exact_dps
+        set_compute_dps(args.exact_dps)
         q_ex = mp.mpf(str(Q_50_STR))
         print(f"\n### EXACT route ({args.exact_dps} dps, "
               f"build_seminormal_matrices_mp — no float64 in the chain)")
@@ -467,23 +474,23 @@ def main() -> int:
     builder.set_description(
         "Exploratory operator-space Gram norm G(W)=tr_M(W·W^♯) vs binding "
         "residuals (q-bar / Baer-* norm discussion, 2026-07-03).")
-    builder.add_parameter("q0", float(Q0))
-    builder.add_parameter("alpha_MeV", alpha)
+    builder.add_parameter("q0", fmt(Q0, strip_zeros=True))
+    builder.add_parameter("alpha_MeV", fmt(alpha, strip_zeros=True))
     builder.add_parameter("precision", "float64 (LOSSY, exploratory)")
     builder.add_parameter("isotopes", [r["iso"] for r in rows])
     builder.add_parameter(
         "sharp_involution",
         "word reversal; fixes q and each letter c·σ_g + d·1")
-    builder.add_data("rows", rows)
+    builder.add_data("rows", f64_repr_strings(rows))
     builder.add_assertion(
         name="linear_trace_matches_transfer_engine",
-        computed=max_xcheck, expected=0.0, tolerance=1e-8,
+        computed=f64_repr_strings(max_xcheck), expected="0", tolerance="1e-8",
         unit="max rel diff of Σ y_λ tr(ρ_λ(W)) vs 50-dps tr_m_atom_zn",
         source="float64 seminormal path vs canonical transfer (validation).",
     )
     builder.add_assertion(
         name="linear_trace_reversal_invariant",
-        computed=max_revres, expected=0.0, tolerance=1e-10,
+        computed=f64_repr_strings(max_revres), expected="0", tolerance="1e-10",
         unit="max rel |tr_M(W^♯) − tr_M(W)|",
         source="character symmetry χ^λ(T_{w⁻¹}) = χ^λ(T_w); the QUADRATIC "
                "Gram norm tr_M(W·W^♯) is the non-trivial diagnostic.",

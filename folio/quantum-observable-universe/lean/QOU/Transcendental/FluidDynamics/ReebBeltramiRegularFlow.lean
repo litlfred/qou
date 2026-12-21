@@ -1,4 +1,5 @@
 import QOU.Transcendental.FluidDynamics.BeltramiSteadyEuler
+import QOU.Transcendental.FluidDynamics.BeltramiSteadyEuler.AbcNsExact
 
 /-!
 # The fibre-rotation field of `UT(Σ₄)` is a regular Navier–Stokes flow

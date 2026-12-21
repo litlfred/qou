@@ -7,5 +7,8 @@
   "H_B_holds": true,
   "H_C_b": "(0.12886559434 - 0.12886559434j)",
   "H_C_abs_b": "0.182243471239",
-  "H_C_holds_q0_outside_modular_double": true
+  "H_C_holds_q0_outside_modular_double": true,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "evaluates at q0 = Q_50_DIGIT_STR (proton pin)"
 }

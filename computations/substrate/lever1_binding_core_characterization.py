@@ -26,6 +26,9 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.getcwd(), "tools", "qou-substrate", "python"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
 import sympy as sp  # noqa: E402
 
 q = sp.Symbol("q", positive=True)
@@ -92,13 +95,11 @@ def is_palindromic(poly):
 print("[2/5] Palindromy + value at q=1 + sign at q0 ...", flush=True)
 analysis = {}
 mp = __import__("mpmath")
-from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
 q0f = mp.mpf(Q0)
 for m, poly in R.items():
     pal = is_palindromic(poly)
     at1 = sp.simplify(poly.subs(q, 1))
-    at_q0 = mp.mpf(str(sp.N(poly.subs(q, sp.Float(Q0, 40)), 30)))
+    at_q0 = mp.mpf(str(sp.N(poly.subs(q, sp.Float(Q0, 85)), 75)))
     analysis[m] = {
         "deg": int(sp.Poly(poly, q).degree()),
         "palindromic": {1: "palindromic", -1: "anti-palindromic", 0: "neither"}[pal],
@@ -176,6 +177,7 @@ out = {
              "element' remains a bounded-MMAX observation, not a proved (b)-exclusion. Nothing wired; "
              "no fit; binding side (exact data).",
 }
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
 _wb = WitnessBuilder.wrap_legacy(
     "lever1-binding-core-characterization", out,
@@ -184,5 +186,25 @@ _wb = WitnessBuilder.wrap_legacy(
 # Record the consumed upstream witness so witness_dependency_drift.py can
 # machine-check drift (emitted under data.upstream_witness_hashes).
 _wb.add_upstream(WIT)
-witness_path = _wb.save()
+_wb.add_assertion(
+    "noncyclotomic_cores_m6_to_m11_are_palindromic_and_positive_at_q1",
+    computed=1 if (all_palindromic and all_pos_q1) else 0,
+    expected=1,
+    tolerance=0,
+    source="q^deg(R_m) R_m(1/q) = R_m(q) and R_m(1) > 0 for all m = 6..11 (Stage 8, bean z2bn)",
+)
+_wb.add_assertion(
+    "noncyclotomic_cores_m6_to_m11_are_Q_irreducible_and_pairwise_coprime",
+    computed=1 if (all_irreducible and not any_shared) else 0,
+    expected=1,
+    tolerance=0,
+    source="Irreducibility over Q[q] and gcd(R_m, R_{m'}) = 1 for 6 <= m < m' <= 11",
+)
+_payload = _wb.build()
+_payload["q0Anchor"] = "proton"
+_payload["q0Value"] = Q0
+witness_path = atomic_write_json(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "lever1-binding-core-characterization.witness.json"),
+    _payload,
+)
 print("witness ->", os.path.relpath(witness_path, os.getcwd()), flush=True)

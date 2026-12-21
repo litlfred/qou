@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-shell-filling-exchange",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:shell-filling-exchange",
+  "kind": "proposition",
+  "title": "Aufbau and Hund follow from cost separation and a pairing gap",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-shell-filling-rule",
+    "papers/quantum-observable-universe/blocks/conj-shell-filling-cost-separation",
+    "papers/quantum-observable-universe/blocks/conj-shell-filling-pairing-gap"
+  ],
+  "tags": [
+    "aufbau",
+    "hund",
+    "shell-filling",
+    "exchange-argument",
+    "electron-configuration"
+  ],
+  "leanRef": "qou:QOU.Molecular.ShellFillingExchange.shell_filling_exchange",
+  "text": "shell-filling-exchange.md",
+  "provenance": "authored"
+}

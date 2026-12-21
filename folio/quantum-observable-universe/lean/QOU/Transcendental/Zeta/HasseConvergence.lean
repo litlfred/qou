@@ -1,4 +1,5 @@
 import QOU.Transcendental.Zeta.HasseConvergence.NormTailTermLe
+import QOU.Transcendental.Realisation.HasseDeltaRealisation
 
 /-!
 # Convergence of the Hasse–Sondow series, and its value
@@ -83,18 +84,7 @@ def HasseZetaIdentity : Prop :=
 
 /-! ## Convergence for every `s` -/
 
-end QOU.Transcendental.Zeta.HasseConvergence
-
-namespace QOU.Transcendental.Zeta.HasseConvergence
-open Finset MeasureTheory Set Filter
-
-/-! ## The negative integers: the series is a finite sum -/
-
-open HasseNewton in
-/-- At `s = −m` the forward difference is the rational `d(n, m)` of `MathlibExt.HasseNewtonZeta`. -/
-theorem delta_neg_nat (n m : ℕ) : delta n (-(m : ℂ)) = (d n m : ℂ) := by
-  rw [delta_def, QOU.Core.NewtonDifference.fwdDiff, d]; push_cast
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [neg_neg, Complex.cpow_natCast]
+/- `delta_neg_nat` is proved algebraically in `QOU.Core.HasseDeltaNegNat`
+(namespace `QOU.Transcendental.Zeta.HasseConvergence` preserved). -/
 
 end QOU.Transcendental.Zeta.HasseConvergence
