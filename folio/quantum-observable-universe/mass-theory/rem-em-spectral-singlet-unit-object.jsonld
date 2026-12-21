@@ -14,15 +14,17 @@
   "kind": "remark",
   "title": "The singlet summand $V_-$ and the unit object",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness"
+    "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness",
   "tags": [
     "spectral-completeness",
     "singlet",
     "two-strand",
-    "open-derivation"
+    "unit-object"
   ],
+  "leanRef": "qou:QOU.PreTranscription.T2SingletUnitObject.trace_singlet_eq_one",
   "text": "rem-em-spectral-singlet-unit-object.md",
   "provenance": "authored"
 }
