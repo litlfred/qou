@@ -548,6 +548,21 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "evidence": "lean.ref sequential_build_always_normal_form is vacuous: its conclusion does not mention N(p,n) and is witnessed by the empty support; hecke_basis_size is witnessed by the empty set. he4_palindrome and li6_palindrome check the tabulated lists only, not that the build produces them. The real content (remainder of the GS division in H_A(q) is reduced; normal words biject with S_A) needs a division algorithm and the Bokut-Shiao basis for general A in Lean (bean qou-n2un); QOU/GrobnerShirshov/HeckeGSThree.lean covers A = 3 only. Gap, too large for this pass.",
         "notes": "lean.ref sequential_build_always_normal_form is vacuous: its conclusion does not mention N(p,n) and is witnessed by the empty support; hecke_basis_size is witnessed by the empty set. he4_palindrome and li6_palindrome check the tabulated lists only, not that the build produces them. The real content (remainder of the GS division in H_A(q) is reduced; normal words biject with S_A) needs a division algorithm and the Bokut-Shiao basis for general A in Lean (bean qou-n2un); QOU/GrobnerShirshov/HeckeGSThree.lean covers A = 3 only. Gap, too large for this pass."
+      },
+      {
+        "field_hash": {
+          "md": "e1a511fc8052",
+          "ts": "c1c084e22d57"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R10-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:34:51.497Z",
+        "reviewed_sha": "38139974a3a1171504478b7f5a99c6ba0a0f3fab",
+        "evidence": "R10 on 38139974a3: proof .md opens with the mechanism (statement needs nothing about nuclei; irreducible words are a basis of A! elements), explains uniqueness from linear independence (rule_quadratic/rule_far/rule_run :407-428 are equalities in H), the normal-words = standard monomials argument (run_extends / isNormal_append: every leading word starts with its maximum), the count and bijection to S_A (normalPermEquiv, card_normalWord :361) and the basis via the regular representation (stdBasisAny -> gsBasis :375). Explanatory, not a Lean copy; matches normalWords_basis_card. Supersedes the 2026-12-07 fail, which predates the D2 Lean."
       }
     ]
   }

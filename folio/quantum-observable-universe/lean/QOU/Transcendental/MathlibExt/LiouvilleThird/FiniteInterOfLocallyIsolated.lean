@@ -1,6 +1,7 @@
 import QOU.Transcendental.MathlibExt.EllipticDivisorDegree
 import QOU.Transcendental.MathlibExt.EllipticAnnulusDescent
 import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding
+import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding.AnnulusDivisorSumEqZero
 
 /-!
 # `LiouvilleThird`, step 1 of 4: `finite_inter_of_locally_isolated`

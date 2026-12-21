@@ -36,6 +36,9 @@ The earlier steps of this file are a chain of modules under `KZForm/`, one
 archimedean step each (issue #12834).
 
 Archimedean step: T1 IsTransport.comp_perm
+
+Archimedean step: T3 `kzForm_equivariant`. The remaining 2 statement(s) of this file are one per module in the `KZForm/` chain; import `QOU.Transcendental.MathlibExt.KZHolonomy.KZForm.IsTransportCompPerm` for all of them.
+
 -/
 
 open Equiv Finset
@@ -64,30 +67,5 @@ theorem kzForm_equivariant (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) (π : E
     ρ π * kzForm ρ κ c (z ∘ π) (u ∘ π) = kzForm ρ κ c z u * ρ π := by
   rw [kzForm_apply, kzForm_apply, mul_smul_comm, smul_mul_assoc, kzOp_equivariant]
 
-lemma kzForm_comp_perm (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) (π : Equiv.Perm (Fin n))
-    (z u : Fin n → ℂ) :
-    kzForm ρ κ c (z ∘ π) (u ∘ π) = ρ π⁻¹ * kzForm ρ κ c z u * ρ π := by
-  have h1 : ρ π⁻¹ * ρ π = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
-  rw [mul_assoc, ← kzForm_equivariant, ← mul_assoc, h1, one_mul]
-
-theorem IsTransport.comp_perm {ρ : Equiv.Perm (Fin n) →* A} {κ c : ℂ}
-    (π : Equiv.Perm (Fin n)) {γ γ' : ℝ → Fin n → ℂ} {U : ℝ → A}
-    (hU : IsTransport (kzForm ρ κ c) γ γ' U) :
-    IsTransport (kzForm ρ κ c) (fun t => γ t ∘ π) (fun t => γ' t ∘ π)
-      (fun t => ρ π⁻¹ * U t * ρ π) := by
-  have h1 : ρ π⁻¹ * ρ π = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
-  have h2 : ρ π * ρ π⁻¹ = 1 := by rw [← map_mul, mul_inv_cancel, map_one]
-  refine ⟨?_, fun t ht => ?_⟩
-  · simp only [hU.1, mul_one, h1]
-  · refine (((hU.2 t ht).const_mul (ρ π⁻¹)).mul_const (ρ π)).congr_deriv ?_
-    show ρ π⁻¹ * (kzForm ρ κ c (γ t) (γ' t) * U t) * ρ π =
-      kzForm ρ κ c (γ t ∘ π) (γ' t ∘ π) * (ρ π⁻¹ * U t * ρ π)
-    rw [kzForm_comp_perm]
-    symm
-    calc ρ π⁻¹ * kzForm ρ κ c (γ t) (γ' t) * ρ π * (ρ π⁻¹ * U t * ρ π)
-        = ρ π⁻¹ * kzForm ρ κ c (γ t) (γ' t) * (ρ π * ρ π⁻¹) * U t * ρ π := by
-          simp only [mul_assoc]
-      _ = ρ π⁻¹ * (kzForm ρ κ c (γ t) (γ' t) * U t) * ρ π := by
-          rw [h2, mul_one]; simp only [mul_assoc]
 
 end KZHolonomy

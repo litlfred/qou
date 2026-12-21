@@ -4,6 +4,7 @@ import BraidKnotOctonion.Topology.PL.PieceInjective
 import BraidKnotOctonion.PLCollinear
 import BraidKnotOctonion.PLDropVertex
 import QOU.Transcendental.BraidKnotOctonion.PLPerturb
+import QOU.Transcendental.BraidKnotOctonion.PLPerturb.DeltaEquivOfPreconnected
 
 /-!
 # `UnknotReal`, step 8 of 13: `PolygonalLink.deltaEquiv_single_rotateBy`

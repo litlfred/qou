@@ -194,6 +194,8 @@ def main() -> int:
     out["q0Anchor"] = "independent"
     out["q0AnchorReason"] = "exact integer polynomial arithmetic on D(n); no substrate q0 is read"
     path = Path(__file__).with_name("cyclotomic-boundary-certificates.witness.json")
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+    _WB_prov.stamp_staleness_metadata(out, script_path=__file__, engine="python", q0_anchor=False)
     path.write_text(json.dumps(out, indent=1) + "\n")
     return 0
 

@@ -1,0 +1,166 @@
+{
+  "D_type": [
+    {
+      "classical_dim_of_restriction": 3,
+      "fixed_pair_non_self_dual": true,
+      "fixed_pair_self_dual": false,
+      "h_fixed": "1/3",
+      "k": 4,
+      "n": 1,
+      "phase_classes": [
+        "x^2=-1"
+      ],
+      "phases_that_solve": [
+        "i"
+      ],
+      "rank": 3,
+      "solved": true
+    },
+    {
+      "classical_dim_of_restriction": 5,
+      "fixed_pair_non_self_dual": false,
+      "fixed_pair_self_dual": true,
+      "h_fixed": "3/5",
+      "k": 8,
+      "n": 2,
+      "phase_classes": [
+        "x^2=+1"
+      ],
+      "phases_that_solve": [
+        "-1"
+      ],
+      "rank": 4,
+      "solved": true
+    },
+    {
+      "classical_dim_of_restriction": 7,
+      "fixed_pair_non_self_dual": true,
+      "fixed_pair_self_dual": false,
+      "h_fixed": "6/7",
+      "k": 12,
+      "n": 3,
+      "phase_classes": [
+        "x^2=-1"
+      ],
+      "phases_that_solve": [
+        "-i"
+      ],
+      "rank": 5,
+      "solved": true
+    },
+    {
+      "classical_dim_of_restriction": 9,
+      "fixed_pair_non_self_dual": false,
+      "fixed_pair_self_dual": true,
+      "h_fixed": "10/9",
+      "k": 16,
+      "n": 4,
+      "phase_classes": [
+        "x^2=+1"
+      ],
+      "phases_that_solve": [
+        "1"
+      ],
+      "rank": 6,
+      "solved": true
+    },
+    {
+      "classical_dim_of_restriction": 11,
+      "fixed_pair_non_self_dual": true,
+      "fixed_pair_self_dual": false,
+      "h_fixed": "15/11",
+      "k": 20,
+      "n": 5,
+      "phase_classes": [
+        "x^2=-1"
+      ],
+      "phases_that_solve": [
+        "i"
+      ],
+      "rank": 7,
+      "solved": true
+    },
+    {
+      "classical_dim_of_restriction": 13,
+      "fixed_pair_non_self_dual": false,
+      "fixed_pair_self_dual": true,
+      "h_fixed": "21/13",
+      "k": 24,
+      "n": 6,
+      "phase_classes": [
+        "x^2=+1"
+      ],
+      "phases_that_solve": [
+        "-1"
+      ],
+      "rank": 8,
+      "solved": true
+    }
+  ],
+  "E_type": {
+    "E6": {
+      "all_self_dual": true,
+      "invertible": [
+        true,
+        true,
+        false
+      ],
+      "k": 10,
+      "rank": 3,
+      "twists_mod1": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ],
+        [
+          "5/16",
+          "5/16"
+        ]
+      ]
+    },
+    "E8": {
+      "all_self_dual": true,
+      "invertible": [
+        true,
+        false
+      ],
+      "k": 28,
+      "rank": 2,
+      "twists_mod1": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "2/5",
+          "2/5",
+          "2/5",
+          "2/5"
+        ]
+      ]
+    }
+  },
+  "P2_nonselfdual_iff_n_odd": true,
+  "allPassed": true,
+  "arithmetic": "exact: Q(zeta_L), L = 8(k+2), sqrt via Gauss sums",
+  "checks": {
+    "P1 k=4 fixed pair non-self-dual": true,
+    "P1 k=4 h = 1/3": true,
+    "P1 k=4 restriction has dimension 3": true,
+    "P3 E6, E8 all self-dual": true,
+    "all D levels solved": true,
+    "k = 4 is the only tested level with a non-self-dual dim-3 pair": true,
+    "solving phase class is unique at every level": true
+  },
+  "fitted_parameters": 0,
+  "preregistration": "computations/eightfold_way/PREREGISTRATION_condensed_flavour_w.md",
+  "producer": "computations/eightfold_way/condensed_flavour_w_local_modules_probe.py",
+  "q0Anchor": "independent",
+  "schema": "witness/v1"
+}

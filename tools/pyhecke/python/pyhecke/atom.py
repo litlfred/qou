@@ -192,7 +192,7 @@ _STD_CHI_FRAC = [Fraction(2), _H_FRAC, _H_FRAC,
                  Fraction(-1), Fraction(-1), Fraction(0)]
 
 
-def nf_channel_exact(nf_frac):
+def nf_channel_exact(nf_frac, q=None):
     """Exact per-channel characters from Fraction NF.
 
     Returns `(χ_sym, χ_std, χ_alt, tr_M)` as Fractions, with all three
@@ -243,36 +243,95 @@ def nf_channel_exact(nf_frac):
     holds *exactly* in `Fraction` arithmetic; `_assert_markov_identity` below
     checks it, and it is the regression test for any future change here.
 
-    ## Still open, deliberately
+    ## Which `q` the channel vectors are read at (2026-12-19, bean `qou-1qsw`)
 
-    This exact path pins `q = _Q_FRAC = 111/100`, not `q₀`, which is why the
-    1-dimensional channels differ from a `q₀` computation in the 5th decimal
-    (`-1/1.11 = -0.9009009` against `-1/q₀ = -0.9009183`). That is a design
-    choice of the Fraction path, not part of the bug repaired here. A caller
-    needing characters at `q₀` wants a `q` parameter; adding one is now trivial,
-    since all three channel vectors are explicit functions of `q`.
+    The four channel vectors are explicit functions of `q`, so they must be
+    read at the same `q` the normal form was built at. Mixing two `q` values
+    inside one trace is a layer straddle, and it is not small: the canonical
+    11-letter proton word, built by `build_nucleon_nf` at `q₀`, gave
+    `tr_M = 0.62935861287` here against `0.62932840220` from
+    `computations/_exact_trace_engine.trM` and from `gram.nf_tr`, a relative
+    gap of `4.8e-5`. The whole gap was the trace vector read at `111/100`
+    while the coefficients were at `q₀`; with the vector at `q₀` the two
+    paths agree to `1e-17`, so the block weights were never the cause.
+
+    `q` selects the point:
+
+    - `q=None` (default): an all-`Fraction` normal form (from `hm_exact`, so
+      built at `_Q_FRAC = 111/100`) is read at `_Q_FRAC`, exactly in `ℚ`, as
+      before. Any other normal form (floats or `mpf` from `hm` / `hm_mp`,
+      built at `q₀`) is read at the canonical proton `q₀`
+      (`qou_substrate.constants.Q_50_DIGIT_STR`) in `mpmath`, and the four
+      results are `mpf`.
+    - an explicit `Fraction` / `int` `q`: exact `ℚ` values at that point.
+    - an explicit `mpf` or decimal `str` `q`: `mpf` values at that point.
+
+    The `Fraction` path at `111/100` is a rational model of `q₀` (1.93e-5
+    relative); for a value compared with anything at `q₀`, build the normal
+    form at `q₀` and let the default read it there.
     """
-    chi_sym = sum(c * e for c, e in zip(nf_frac, _SYM_EIG_FRAC))
-    chi_std = sum(c * e for c, e in zip(nf_frac, _STD_CHI_FRAC))
-    chi_alt = sum(c * e for c, e in zip(nf_frac, _ALT_EIG_FRAC))
-    tr_M = sum(c * e for c, e in zip(nf_frac, _TR_M_FRAC))
+    sym, std, alt, trm = _channel_vectors(_resolve_channel_q(nf_frac, q))
+    chi_sym = sum(c * e for c, e in zip(nf_frac, sym))
+    chi_std = sum(c * e for c, e in zip(nf_frac, std))
+    chi_alt = sum(c * e for c, e in zip(nf_frac, alt))
+    tr_M = sum(c * e for c, e in zip(nf_frac, trm))
     return chi_sym, chi_std, chi_alt, tr_M
 
 
-def _assert_markov_identity(nf_frac):
+def _resolve_channel_q(nf, q):
+    """The `q` at which `nf_channel_exact` reads its channel vectors."""
+    if q is None:
+        if all(isinstance(c, (Fraction, int)) for c in nf):
+            return _Q_FRAC
+        from qou_substrate.constants import Q_50_DIGIT_STR
+        return _mp.mpf(Q_50_DIGIT_STR)
+    if isinstance(q, (Fraction, int)):
+        return Fraction(q)
+    if isinstance(q, float):
+        raise TypeError("nf_channel_exact(q=float) refused: pass an mpf, a "
+                        "decimal str or a Fraction, so q carries its digits")
+    return _mp.mpf(q)
+
+
+def _channel_vectors(q):
+    """`(χ_sym, χ_std, χ_alt, tr_M)` basis vectors on `NF_BASIS` at `q`.
+
+    Generic in the number type: `Fraction` in, `Fraction` out; `mpf` in,
+    `mpf` out. At `q = _Q_FRAC` these are exactly `_SYM_EIG_FRAC`,
+    `_STD_CHI_FRAC`, `_ALT_EIG_FRAC` and `_TR_M_FRAC`.
+    """
+    if isinstance(q, Fraction) and q == _Q_FRAC:
+        return _SYM_EIG_FRAC, _STD_CHI_FRAC, _ALT_EIG_FRAC, _TR_M_FRAC
+    one = q / q
+    qi = one / q
+    hh = q - qi
+    z = q ** 3 / (q ** 2 + 1)
+    sym = [one, q, q, q ** 2, q ** 2, q ** 3]
+    std = [2 * one, hh, hh, -one, -one, 0 * one]
+    alt = [one, -qi, -qi, qi ** 2, qi ** 2, -qi ** 3]
+    trm = [one, z, z, z ** 2, z ** 2, hh * z ** 2 + z]
+    return sym, std, alt, trm
+
+
+def _assert_markov_identity(nf_frac, q=None):
     """Regression check for `nf_channel_exact`: `tr_M == y_sym·χ_sym + y_std·χ_std`.
 
     Exact in `Fraction` arithmetic, with `y_alt = 0` (the Gram radical). Raises
     `AssertionError` if the channel decomposition and `_TR_M_FRAC` ever drift
     apart. Not called on the hot path; it exists so the invariant is executable.
     """
-    chi_sym, chi_std, _chi_alt, tr_M = nf_channel_exact(nf_frac)
-    q2 = _Q_FRAC ** 2
+    qq = _resolve_channel_q(nf_frac, q)
+    chi_sym, chi_std, _chi_alt, tr_M = nf_channel_exact(nf_frac, qq)
+    q2 = qq ** 2
     denom = (q2 + 1) ** 2
-    y_sym = (_Q_FRAC ** 4 + 1) / denom
+    y_sym = (qq ** 4 + 1) / denom
     y_std = q2 / denom
     lhs, rhs = tr_M, y_sym * chi_sym + y_std * chi_std
-    assert lhs == rhs, f"Markov identity broken: {lhs} != {rhs}"
+    if isinstance(qq, Fraction):
+        assert lhs == rhs, f"Markov identity broken: {lhs} != {rhs}"
+    else:
+        tol = _mp.mpf(10) ** (-(_mp.mp.dps - 5)) * (1 + abs(lhs))
+        assert abs(lhs - rhs) <= tol, f"Markov identity broken: {lhs} != {rhs}"
     return True
 
 

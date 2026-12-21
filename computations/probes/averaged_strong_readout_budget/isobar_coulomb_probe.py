@@ -19,6 +19,7 @@ from averaged_strong_readout_probe import (  # noqa: E402
     mp, fmt, set_compute_dps, mtc, TetrahedralSimplicialEvaluator, coulomb_energy_mev, ShellTerm)
 from ground_state_check import Cells  # noqa: E402
 from ground_state_readout import ascend  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 ISOBARS = [160, 180, 200, 220, 240, 260, 280]
 
@@ -93,7 +94,7 @@ def main():
            "rows": [{"Z": r["Z"], "N": r["N"], "E_C_MeV": fmt(r["E_C"], 12), "B_AME_MeV": fmt(r["B_AME"], 12),
                      "B_P_MeV": fmt(r["B_P"], 12), "B_G_MeV": fmt(r["B_G"], 12)} for r in rows],
            "wall_seconds": int(time.time() - t0)}
-    (HERE / "isobar-coulomb.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    atomic_write_json(HERE / "isobar-coulomb.witness.json", out, indent=1)  # fills engine/scriptFile/commitSha (I14)
 
 
 if __name__ == "__main__":

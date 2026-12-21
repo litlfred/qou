@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
-"""The satellite escapes the branch-convexity bound — measured, 4.99x over.
+"""The satellite cable and the branch-convexity bound — word-dependent (re-scored 2026-12-19).
+
+RE-SCORE ON beta_Bor, 2026-12-19 (bean qou-ih9k)
+================================================
+The 4.99x below was measured on the GROUPED nucleon intra word. On the canonical
+beta_Bor = (sigma_0 sigma_1^-1)^3 word (the default since 7db032fb48) the same
+2-parallel cable reaches max_b tr_M = 0.288 against the required 1.4915, ratio
+0.193: it does NOT clear the necessary condition, and neither does the atom's
+convex-weighted 2-cable (0.043). The probe now runs BOTH words and reads its
+controls from the committed witnesses instead of hardcoded copies. The text
+below is the original grouped-word record, kept so its numbers can be traced.
+
 
 Bean qou-6tcn. The test Addendum 24 said needed doing and did not do. It is the
 first POSITIVE result in this arc, and it is exactly what
@@ -157,40 +168,59 @@ def main() -> int:
     wb = WitnessBuilder("satellite-cable-escapes-the-bound",
                         engine="python-exact")
     wb.set_description(
-        "The 2-parallel cable of the deuteron braid -- a genuine satellite -- "
-        "reaches max_b tr_M = 7.448220 against the required 1.491498, i.e. "
-        "4.99x over, where the uncabled word reached only 1.018275 (0.683x). The "
-        "atom's OWN convex-weighted 2-cable also clears it, at 1.657034 = "
-        "1.111x -- a thin margin. "
-        "The satellite escapes the branch-convexity bound exactly as "
-        "QOU.MassTheory.larger_index_set_escapes_the_bound predicted. Does NOT "
-        "reproduce binding: the cost, support, Gram and LP all change at n=12 "
-        "and none of that is redone; exceeding a NECESSARY condition is not "
-        "sufficiency.")
+        "The 2-parallel cable of the deuteron braid -- a genuine satellite -- on "
+        "the canonical beta_Bor intra word reaches max_b tr_M = 0.288 against the "
+        "required 1.4915 (ratio 0.193): it does NOT clear the necessary condition, "
+        "and the atom's convex-weighted 2-cable reaches 0.043. On the grouped word "
+        "(comparison arm) the same cable reaches 4.99x, the 2026-09 record. So the "
+        "escape is a property of the grouped word, not of the satellite move. "
+        "QOU.MassTheory.larger_index_set_escapes_the_bound (a larger index set CAN "
+        "exceed the bound) is untouched; this 2-parallel pattern does not, on beta_Bor.")
 
-    branches = list(itertools.product(*slots(atom_braid_word_3A(1, 1))))
-    uncabled, cabled, w_atom = [], [], mp.mpf(0)
-    cab_atom = mp.mpf(0)
-    for combo in branches:
-        b = [g for g, _ in combo]
-        w = mp.mpf(1)
-        for _, wt in combo:
-            w *= wt
-        u = tr_M(b, 6)
-        c = tr_M(cable2(b), 12)
-        uncabled.append(u)
-        cabled.append(c)
-        w_atom += w * u
-        cab_atom += w * c
+    def sweep(intra_order):
+        branches = list(itertools.product(*slots(
+            atom_braid_word_3A(1, 1, intra_order=intra_order))))
+        uncabled, cabled, w_atom, cab_atom = [], [], mp.mpf(0), mp.mpf(0)
+        for combo in branches:
+            b = [g for g, _ in combo]
+            w = mp.mpf(1)
+            for _, wt in combo:
+                w *= wt
+            u = tr_M(b, 6)
+            c = tr_M(cable2(b), 12)
+            uncabled.append(u)
+            cabled.append(c)
+            w_atom += w * u
+            cab_atom += w * c
+        return {"branches": branches, "max_u": max(uncabled), "max_c": max(cabled),
+                "min_c": min(cabled), "w_atom": w_atom, "cab_atom": cab_atom}
 
-    max_u, max_c, min_c = max(uncabled), max(cabled), min(cabled)
     need = mp.sqrt(AME_B_DEUTERON_MEV_VALIDATION)
+    arms = {"borromean": sweep("borromean"), "grouped": sweep("grouped")}
+    bb, gr = arms["borromean"], arms["grouped"]
+    branches = bb["branches"]
+    max_u, max_c, min_c, w_atom, cab_atom = (bb["max_u"], bb["max_c"], bb["min_c"],
+                                              bb["w_atom"], bb["cab_atom"])
     ratio_c, ratio_u = max_c / need, max_u / need
+
+    # References are READ from the committed witnesses, never copied.
+    import json
+    root = pathlib.Path(__file__).resolve().parents[1]
+    ref_bb = next(r for r in json.loads((root / "atomic-tr-m-mpfr-50dps-proton.witness.json")
+                  .read_text())["results"] if r.get("atom") == "deuteron")["tr_M_at_q0_50dps"]
+    ref_gr = str(json.loads((root / "nucleus-real-sdp-deuteron.witness.json").read_text())
+                 ["data"]["tr_M"])
+    ref_front2 = json.loads((root / "meson" / "two-remaining-fronts.witness.json")
+                            .read_text())["data"]["front2_max_branch_trace"]
     norm12 = mp.fsum(weights(12)[l] * hook_dim(l) for l in two_row(12))
     norm6 = mp.fsum(weights(6)[l] * hook_dim(l) for l in two_row(6))
     id12 = tr_M([], 12)
     max_gen = max(abs(x) for x in cable2([g for g, _ in branches[0]]))
 
+    for name, a in arms.items():
+        print(f"[{name}] uncabled max {mp.nstr(a['max_u'], 10)}  2-cable max "
+              f"{mp.nstr(a['max_c'], 10)}  ratio {mp.nstr(a['max_c'] / need, 6)}  "
+              f"atom 2-cable {mp.nstr(a['cab_atom'], 10)}")
     print(f"branches {len(branches)}   cable = "
           f"{len(cable2([g for g, _ in branches[0]]))} letters on 12 strands")
     print(f"  uncabled  max {mp.nstr(max_u, 10):<16} ratio {mp.nstr(ratio_u, 6)}")
@@ -199,30 +229,44 @@ def main() -> int:
     print(f"  atom 2-cable (convex) {mp.nstr(cab_atom, 10)}")
 
     # ── assertions ────────────────────────────────────────────────────────
-    # A1 — THE RESULT.
+    # A1 — THE RESULT on the canonical beta_Bor word: the cable does NOT clear.
     wb.add_assertion(
-        name="satellite_cable_exceeds_required_trace",
-        computed=mp.nstr(ratio_c, 20), expected="4.99378",
+        name="bbor_satellite_cable_ratio_below_one",
+        computed=mp.nstr(ratio_c, 20), expected="0.193139",
         tolerance="1e-4", unit="ratio",
-        source="max_b tr_M(2-cable) / sqrt(B_AME); >= 1 means the necessary "
-               "condition is met")
-
-    # A2 — CONTROL, and the reason A1 is a change rather than a restatement:
-    #      the SAME quantity without cabling falls short.
+        source="max_b tr_M(2-cable) / sqrt(B_AME) on beta_Bor; < 1 means the "
+               "necessary condition is NOT met")
     wb.add_assertion(
-        name="control_uncabled_word_falls_short",
-        computed=mp.nstr(ratio_u, 20), expected="0.68272",
+        name="bbor_cable_clears_requirement",
+        computed="1" if ratio_c >= 1 else "0", expected="0",
+        tolerance="0", unit="flag",
+        source="1 iff the max-branch 2-cable reaches sqrt(B_AME) on beta_Bor")
+    # A1g — the GROUPED arm reproduces the original 2026-09 record.
+    wb.add_assertion(
+        name="grouped_satellite_cable_ratio_reproduces_record",
+        computed=mp.nstr(gr["max_c"] / need, 20), expected="4.99378",
         tolerance="1e-4", unit="ratio",
-        source="max_b tr_M(beta_b) / sqrt(B_AME) at n = 6")
+        source="the same quantity on the grouped intra word (comparison arm)")
 
-    # A3 — CONTROL tying this code path to the committed front-2 number, so the
-    #      cable result is computed by a validated route.
+    # A2 — the uncabled word falls short on both words.
     wb.add_assertion(
-        name="control_uncabled_max_matches_front2",
-        computed=mp.nstr(max_u, 20), expected="1.018275083",
-        tolerance="1e-6", unit="dimensionless",
-        source="two-remaining-fronts front2_max_branch_trace, via "
-               "block_rep_braid_word rather than per_block_evaluation")
+        name="control_uncabled_word_falls_short_bbor",
+        computed=mp.nstr(ratio_u, 20), expected="0.177383",
+        tolerance="1e-4", unit="ratio",
+        source="max_b tr_M(beta_b) / sqrt(B_AME) at n = 6, beta_Bor")
+    wb.add_assertion(
+        name="control_uncabled_word_falls_short_grouped",
+        computed=mp.nstr(gr["max_u"] / need, 20), expected="0.68272",
+        tolerance="1e-4", unit="ratio",
+        source="max_b tr_M(beta_b) / sqrt(B_AME) at n = 6, grouped")
+
+    # A3 — CONTROL tying the grouped arm to the committed front-2 number (read live;
+    #      two-remaining-fronts.witness.json is itself a grouped-word record).
+    wb.add_assertion(
+        name="control_grouped_uncabled_max_matches_front2",
+        computed=mp.nstr(abs(gr["max_u"] - mp.mpf(ref_front2)), 20), expected="0",
+        tolerance="1e-9", unit="dimensionless",
+        source=f"two-remaining-fronts front2_max_branch_trace = {ref_front2}")
 
     # A4 — CONTROL, the load-bearing one: M1 holds at BOTH n, so tr_M values are
     #      comparable across the two algebras and A1's comparison is licit.
@@ -244,25 +288,30 @@ def main() -> int:
         tolerance="1e-30", unit="dimensionless",
         source="tr_M(1) = 1 is Markov axiom M1")
 
-    # A6 — CONTROL: the convex average still reproduces the committed atom trace,
-    #      so the branch weights used for the cable are the right ones.
+    # A6 — CONTROL: each arm's convex average reproduces that word's committed
+    #      deuteron trace, so the branch weights are the right ones.
     wb.add_assertion(
-        name="control_convex_average_reproduces_atom_trace",
-        computed=mp.nstr(abs(w_atom - mp.mpf("0.5751722457697739")), 20),
+        name="control_bbor_convex_average_reproduces_atom_trace",
+        computed=mp.nstr(abs(w_atom - mp.mpf(ref_bb)), 20),
         expected="0", tolerance="1e-7", unit="dimensionless",
-        source="sum_b w_b tr_M(beta_b) vs deuteron-real-sdp n_target")
-
-    # A6b — THE PHYSICALLY MEANINGFUL NUMBER, and it is NOT just the max: the
-    #       atom's OWN convex-weighted 2-cable clears the requirement too, at
-    #       1.657034 -- though by only 1.11x, so the margin is thin and the
-    #       achievable objective still depends on the n=12 cost shape, which is
-    #       NOT computed here.
+        source=f"atomic-tr-m-mpfr-50dps-proton deuteron = {ref_bb} (beta_Bor), read live")
     wb.add_assertion(
-        name="atom_convex_2cable_also_clears_the_requirement",
-        computed=mp.nstr(cab_atom / need, 20), expected="1.11099",
+        name="control_grouped_convex_average_reproduces_atom_trace",
+        computed=mp.nstr(abs(gr["w_atom"] - mp.mpf(ref_gr)), 20),
+        expected="0", tolerance="1e-7", unit="dimensionless",
+        source=f"nucleus-real-sdp-deuteron tr_M = {ref_gr} (grouped), read live")
+
+    # A6b — the atom's own convex-weighted 2-cable, both words.
+    wb.add_assertion(
+        name="bbor_atom_convex_2cable_ratio",
+        computed=mp.nstr(cab_atom / need, 20), expected="0.0429909",
         tolerance="1e-4", unit="ratio",
-        source="sum_b w_b tr_M(2-cable of beta_b) / sqrt(B_AME), the framework's "
-               "own branch weights -- not the max over branches")
+        source="sum_b w_b tr_M(2-cable of beta_b) / sqrt(B_AME), beta_Bor")
+    wb.add_assertion(
+        name="grouped_atom_convex_2cable_ratio",
+        computed=mp.nstr(gr["cab_atom"] / need, 20), expected="1.11099",
+        tolerance="1e-4", unit="ratio",
+        source="the same on the grouped word")
 
     # A7 — CONTROL: the cabling map respects H_12's generator range.
     wb.add_assertion(
@@ -279,6 +328,8 @@ def main() -> int:
     wb.add_data("atom_2cable_trace", mp.nstr(cab_atom, 24))
     wb.add_data("required_trace", mp.nstr(need, 24))
     wb.add_data("ratio_cabled", mp.nstr(ratio_c, 24))
+    wb.add_data("grouped_arm", {k: mp.nstr(v, 24) for k, v in gr.items() if k != "branches"})
+    wb.add_data("intra_ordering_frame", "borromean (primary); grouped (comparison arm)")
     wb.add_data("lean_predicted_by",
                 "qou:QOU.MassTheory.larger_index_set_escapes_the_bound")
     wb.add_caveat(

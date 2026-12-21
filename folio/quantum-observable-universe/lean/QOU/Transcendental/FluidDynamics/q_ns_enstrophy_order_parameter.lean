@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.QIntegerCanonical
 import QOU.Transcendental.FluidDynamics.q_ns_wellposedness
+import QOU.Transcendental.FluidDynamics.q_ns_wellposedness.CanonicalQNsWellposedness
 
 /-!
 # QOU.FluidDynamics.q_ns_enstrophy_order_parameter

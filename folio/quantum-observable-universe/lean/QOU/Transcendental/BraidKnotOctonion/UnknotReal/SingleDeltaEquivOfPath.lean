@@ -4,6 +4,7 @@ import BraidKnotOctonion.Topology.PL.PieceInjective
 import BraidKnotOctonion.PLCollinear
 import BraidKnotOctonion.PLDropVertex
 import QOU.Transcendental.BraidKnotOctonion.PLPerturb
+import QOU.Transcendental.BraidKnotOctonion.PLPerturb.DeltaEquivOfPreconnected
 
 /-!
 # `UnknotReal`, step 10 of 13: `single_deltaEquiv_of_path`

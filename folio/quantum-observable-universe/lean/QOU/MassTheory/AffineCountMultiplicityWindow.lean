@@ -55,7 +55,7 @@ neither the count channel nor affine models in general — `window_is_inhabited`
 model with `b₃ > 0`. What is measured is that the corpus's own crossing counts miss the required
 intercept ratio by 8.11×.
 
-Ground ring: generic `{R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]` where an
+Ground ring: generic `{R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` where an
 ordering is needed (§7c); the exact identities are ring-only.
 
 Beans `qou-brng`, `qou-6vu3`.
