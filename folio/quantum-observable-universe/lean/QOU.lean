@@ -4652,6 +4652,9 @@ import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions.RegionSubsetConf
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions.StarConvexRegion
 import QOU.Transcendental.MassTheory.KZHolonomy.FlatCocycle
 import QOU.Transcendental.MassTheory.KZHolonomy.FlatGauge
+import QOU.Transcendental.MassTheory.KZHolonomy.FlatGauge.IsUnitFlatGauge
+import QOU.Transcendental.MassTheory.KZHolonomy.FlatGauge.FlatGaugeLocal
+import QOU.Transcendental.MassTheory.KZHolonomy.FlatGauge.HasFDerivAtFlatGauge
 import QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy.ContinuousHeckeDefect
 import QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy.CseriesHcNeg
 import QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy.CseriesMc
