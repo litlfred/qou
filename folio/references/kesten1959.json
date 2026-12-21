@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kesten1959",
+  "type": "article-journal",
+  "title": "Symmetric random walks on groups",
+  "author": [
+    {
+      "family": "Kesten",
+      "given": "Harry"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1959
+      ]
+    ]
+  },
+  "container-title": "Transactions of the American Mathematical Society",
+  "volume": "92",
+  "issue": "2",
+  "page": "336-354",
+  "DOI": "10.1090/S0002-9947-1959-0109367-6",
+  "URL": "https://www.ams.org/tran/1959-092-02/S0002-9947-1959-0109367-6/",
+  "note": "Metadata from the AMS landing page (checked 2026-12-13). Not held in library/. HUMAN-REVIEW: unreviewed."
+}

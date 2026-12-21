@@ -1,6 +1,7 @@
 import Mathlib.Data.Real.Basic
 import BraidKnotOctonion.MarkovTraceInstance
 import HeckeTemperleyLieb.OcneanuWeightWenzl
+import HeckeTemperleyLieb.SeminormalCharBranching
 
 /-!
 # Partition-sum form of tr_M agrees with canonical Markov-axiom reducer
@@ -62,7 +63,10 @@ theorem character_closure {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
     (T : HeckeCoset.MarkovTraceFamily K q q⁻¹ (q ^ 3 / (q ^ 2 + 1)))
     (n : ℕ) (x : Hecke K q q⁻¹ n) :
     T.tr n x = ∑ ν : {ν : YoungDiagram // ν.cells.card = n + 1},
-      ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν.1 * (seminormalRep q hq0 hq2 n ν.2 x).trace := by
+      ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν.1
+        * LinearMap.trace K (QOU.Mathlib.StandardYoungTableau ν.1 → K)
+            (seminormalRepEnd q hq0 hq2 n ν.2 x) := by
+  simp only [trace_seminormalRepEnd]
   rw [eq_wtrace_of_markov q hq0 hq2 hq21 hgen T n x, wtrace_apply]
 
 /-! ### The weight is Wenzl's `y_λ`
@@ -81,7 +85,9 @@ open QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep QOU.QBeta.WenzlWeight in
 ([`prop:q-hecke-seminormal-character-closure`]).  Under the hypotheses of
 `character_closure`,
 
-    T.tr n x = Σ_{|λ| = n+1} (schurPrincipal 2 (q²) λ / (q²+1)^{n+1}) · tr(ρ_λ(x)). -/
+    T.tr n x = Σ_{|λ| = n+1} (schurPrincipal 2 (q²) λ / (q²+1)^{n+1}) · tr(ρ_λ(x)),
+
+with `tr(ρ_λ(x))` the trace of the seminormal representation on the tableau space. -/
 theorem character_closure_wenzl {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) (hq21 : q ^ 2 + 1 ≠ 0)
     (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1)
@@ -89,7 +95,8 @@ theorem character_closure_wenzl {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
     (n : ℕ) (x : Hecke K q q⁻¹ n) :
     T.tr n x = ∑ ν : {ν : YoungDiagram // ν.cells.card = n + 1},
       schurPrincipal 2 (q ^ 2) ν.1 / (q ^ 2 + 1) ^ (n + 1)
-        * (seminormalRep q hq0 hq2 n ν.2 x).trace := by
+        * LinearMap.trace K (QOU.Mathlib.StandardYoungTableau ν.1 → K)
+            (seminormalRepEnd q hq0 hq2 n ν.2 x) := by
   rw [character_closure q hq0 hq2 hq21 hgen T n x]
   refine Finset.sum_congr rfl fun ν _ => ?_
   rw [ocneanuWeight_conventionD_eq_schurPrincipal q hq0 hq21, ν.2]

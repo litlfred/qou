@@ -3,12 +3,12 @@
   "description": "R2 decomposition under the 2026-07-19 ruling. R2a (one KL insertion) corpus-derived (#1511+B4a); R2b (home = H^1(Bring)) by expansion-coherence from the canonical n=1 identification (zero retuning, ratio 16/3); R2c (weight = 1/2 a0) by universality (#1511) + pi-origin (#3909) + rho-split (B4b). Residue R2-core: 'standard Schwinger proper-time measure, unit normalization, one per-mode unit on the pair' \u2014 a QFT-dictionary convention, no longer about Bring/Hecke/F. R2 remains unproven; nothing asserted; nothing wired.",
   "auditOnly": "docs/audits/2026-07-19-alpha-em-r2-decomposition.md",
   "tier": "symbolic-exact leg re-verification + decomposition bookkeeping; R2 remains unproven (owner ruling)",
-  "computedAt": "2026-07-19T04:06:31.077047+00:00",
-  "commitSha": "ba98c69cec2ecb5d4901d6101d8b5dac2ff78677",
+  "computedAt": "2026-12-20T21:33:27.387671+00:00",
+  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
   "engine": "sympy",
-  "engineVersion": "1.14.0",
+  "engineVersion": "sympy 1.14.0",
   "scriptFile": "alpha_em_r2_decomposition_probe.py",
-  "scriptHash": "49471e12177f",
+  "scriptHash": "7d4a645da2c0",
   "assertions": [
     {
       "name": "R2a_insertion_derived",
@@ -42,5 +42,9 @@
   "context": {
     "ruling": "2026-07-19: R2 is not lean/derived proved \u2014 respected throughout; this probe shrinks and names the core, it does not prove it",
     "scope_guard": "R2b is coherence (not a theorem); R2-core open; no fit; nothing wired; 1/(8pi) stays phase-4"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

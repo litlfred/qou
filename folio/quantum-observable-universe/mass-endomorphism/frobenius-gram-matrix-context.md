@@ -57,9 +57,9 @@ See [Table 2](#tbl:frobenius-gram-matrix-table2-data).
 
 *Each basis element pairs maximally with exactly one knot
 operator (the operator whose braid word contains that element).
-The electron dual $e^{-\vee}$ pairs with $T_{2,3}$ (trefoil)
-with coefficient $1$ — the Frobenius dual selects the trefoil
-operator for the electron.*
+The dual $e^{-\vee}$ of the basis element $e^- = \sigma_0\sigma_1\sigma_0$ pairs
+with $T_{2,3}$ (trefoil) with coefficient $1$: the Frobenius dual selects
+the trefoil operator for $e^-$.*
 
 **Annihilation identity (symbolic)**
 

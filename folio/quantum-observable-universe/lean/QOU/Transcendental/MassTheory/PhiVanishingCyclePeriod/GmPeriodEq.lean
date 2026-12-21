@@ -1,4 +1,5 @@
 import QOU.Transcendental.FormalGroups.GmPeriod
+import QOU.Transcendental.FormalGroups.GmPeriod.InvEightPiEq
 import QOU.Transcendental.MassTheory.GaussMassPolarSplit
 import QOU.MassTheory.PerLoopMeasureBettiRoute
 import QOU.MassTheory.EmPerLoopMeasureConditional

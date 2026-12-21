@@ -36,4 +36,10 @@ export default remark({
       body: "85-dps proton-pinned zero-parameter benchmark comparison for `prop:simplicial-jm4-topological-regime-boundary` across all 65 `AME2020` light nuclides (`2 <= A <= 16`) and the full 2,542-nuclide `Z >= 1, N >= 1` binding table (`selectedArm = 'none'`, `0` float64, `0` fitted parameters, `0` numerical mass-number cutoffs), certified in `computations/nuclear/simplicial-regime-topological-splice.witness.json` for bean `qou-w5n2`.",
     },
   ],
+  computation: {
+    engine: "mpmath",
+    script: "computations/nuclear/simplicial_regime_topological_splice_probe.py",
+    witness: "computations/nuclear/simplicial-regime-topological-splice.witness.json",
+    status: "experimental",
+  },
 });

@@ -422,5 +422,10 @@
    "S_G_MeV": "2986.84924181"
   }
  ],
- "wall_seconds": 172
+ "wall_seconds": 197,
+ "engine": "python",
+ "computedAt": "2026-12-19T18:32:41.181596+00:00",
+ "scriptFile": "virial_half_probe.py",
+ "scriptHash": "2b085868e104",
+ "commitSha": "1f02f53e2095ac74fedc6cad8fdf4b2cd6642334"
 }

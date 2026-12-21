@@ -92,8 +92,9 @@
 Archimedean step: T1 `kummer_unit_circle` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle
+import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle.TetAnglesExpSum
 import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
-import QOU.Transcendental.QCalculus.ComplexDilogarithmInversion
+import QOU.Transcendental.QCalculus.ComplexDilogarithmInversion.ContinuousAtReCLiTwoExt
 import QOU.Transcendental.BraidKnotOctonion.Clausen
 import QOU.Transcendental.BraidKnotOctonion.Clausen.HasDerivAtCl2
 
@@ -101,7 +102,11 @@ namespace QOU.Knot.Kummer
 
 open Real Complex QOU.Archimedean _root_.BlochWignerLobachevsky _root_.DilogReflection _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
-/-! ### A constancy helper on an open interval -/
+/-! ### A constancy helper on an open interval 
+
+Archimedean step: T3 `eq_of_hasDerivAt_zero_Ioo`. The remaining 5 statement(s) of this file are one per module in the `KummerDilogHalf/` chain; import `QOU.Transcendental.BraidKnotOctonion.KummerDilogHalf.KummerUnitCircle` for all of them.
+
+-/
 
 /-- If a real function has derivative `0` throughout `Ioo a b`, it is constant
 there.  `Ioo` is convex and open, so `fderivWithin` collapses to `fderiv`. -/
@@ -117,121 +122,5 @@ theorem eq_of_hasDerivAt_zero_Ioo {f : ℝ → ℝ} {a b : ℝ}
   ext
   simp
 
-/-! ### The unit circle sits inside `notCut` -/
-
-/-- The whole punctured unit circle is off both cuts: for `θ ∈ (0, 2π)`, either
-`sin θ ≠ 0`, or `θ = π` and the point is `−1` with real part `< 1`. -/
-theorem exp_mem_notCut {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
-    Complex.exp ((θ : ℂ) * Complex.I) ∈ QOU.MathlibExt.notCut := by
-  rw [QOU.MathlibExt.mem_notCut_iff]
-  right
-  have hs : 0 < Real.sin (θ / 2) :=
-    Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
-  have hcos : Real.cos θ = 1 - 2 * Real.sin (θ / 2) ^ 2 := by
-    have hd := Real.cos_two_mul (θ / 2)
-    rw [show 2 * (θ / 2) = θ by ring] at hd
-    nlinarith [Real.sin_sq_add_cos_sq (θ / 2)]
-  rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
-  simp only [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
-    Complex.I_re, Complex.I_im, mul_zero, sub_zero, zero_mul, add_zero]
-  nlinarith [hcos, hs]
-
-/-! ### The derivative along the circle -/
-
-/-- `d/dθ cLiTwoExt(e^{iθ}) = −i·log(1 − e^{iθ})`. -/
-theorem hasDerivAt_cLiTwoExt_exp {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
-    HasDerivAt (fun s : ℝ => QOU.MathlibExt.cLiTwoExt (Complex.exp ((s : ℂ) * Complex.I)))
-      (-(Complex.I * Complex.log (1 - Complex.exp ((θ : ℂ) * Complex.I)))) θ := by
-  have hz : Complex.exp ((θ : ℂ) * Complex.I) ≠ 0 := Complex.exp_ne_zero _
-  have hmem := exp_mem_notCut h0 h2
-  -- inner: `θ ↦ e^{iθ}` as a map `ℝ → ℂ`
-  have hinner : HasDerivAt (fun s : ℝ => Complex.exp ((s : ℂ) * Complex.I))
-      (Complex.I * Complex.exp ((θ : ℂ) * Complex.I)) θ := by
-    have hlin : HasDerivAt (fun s : ℝ => ((s : ℂ) * Complex.I)) Complex.I θ := by
-      simpa using (Complex.ofRealCLM.hasDerivAt (x := θ)).mul_const Complex.I
-    simpa [mul_comm] using (Complex.hasDerivAt_exp _).scomp θ hlin
-  have hout := QOU.MathlibExt.hasDerivAt_cLiTwoExt' hmem hz
-  have := hout.scomp θ hinner
-  -- `-(log(1-z)/z) * (I*z) = -(I * log(1-z))`
-  convert this using 1
-  rw [smul_eq_mul]
-  field_simp
-
-/-- Its imaginary part has derivative `−log(2 sin(θ/2))` — verbatim `Cl₂′`. -/
-theorem hasDerivAt_im_cLiTwoExt_exp {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
-    HasDerivAt
-      (fun s : ℝ => (QOU.MathlibExt.cLiTwoExt (Complex.exp ((s : ℂ) * Complex.I))).im)
-      (-Real.log (2 * Real.sin (θ / 2))) θ := by
-  have h : HasDerivAt
-      (fun s : ℝ => (QOU.MathlibExt.cLiTwoExt (Complex.exp ((s : ℂ) * Complex.I))).im)
-      ((-(Complex.I * Complex.log (1 - Complex.exp ((θ : ℂ) * Complex.I)))).im) θ := by
-    simpa [Function.comp] using
-      Complex.imCLM.hasFDerivAt.comp_hasDerivAt θ (hasDerivAt_cLiTwoExt_exp h0 h2)
-  -- `Im (-(I * log w)) = -Re (log w) = -log ‖w‖`
-  have hre : (-(Complex.I * Complex.log (1 - Complex.exp ((θ : ℂ) * Complex.I)))).im
-      = -Real.log ‖1 - Complex.exp ((θ : ℂ) * Complex.I)‖ := by
-    simp [Complex.mul_im, Complex.log_re]
-  rw [hre] at h
-  -- `‖1 - e^{iθ}‖ = 2 sin(θ/2)` on `(0, 2π)`
-  have hsin : 0 < Real.sin (θ / 2) :=
-    Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
-  have hnorm : ‖1 - Complex.exp ((θ : ℂ) * Complex.I)‖ = 2 * Real.sin (θ / 2) := by
-    have hone : ‖Complex.exp ((((θ - π) / 2 : ℝ) : ℂ) * Complex.I)‖ = 1 := by
-      simp [Complex.norm_exp]
-    rw [one_sub_exp_mul_I, norm_mul, hone, mul_one, Complex.norm_real, Real.norm_eq_abs,
-      abs_of_pos (by linarith : (0:ℝ) < 2 * Real.sin (θ / 2))]
-  rwa [hnorm] at h
-
-/-! ### The dilogarithm half of Kummer -/
-
-/-- **`Im cLiTwoExt(e^{iθ}) = Cl₂(θ)` on `(0, 2π)`.**
-
-Same derivative (`−log(2 sin(θ/2))` on both sides) and the same value at `θ = π`,
-where `cLiTwoExt(−1) = −π²/12` is real and `Cl₂(π) = 0`. -/
-theorem im_cLiTwoExt_exp {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
-    (QOU.MathlibExt.cLiTwoExt (Complex.exp ((θ : ℂ) * Complex.I))).im = Cl_2 θ := by
-  set g : ℝ → ℝ := fun s =>
-    (QOU.MathlibExt.cLiTwoExt (Complex.exp ((s : ℂ) * Complex.I))).im - Cl_2 s with hg
-  have hzero : ∀ s ∈ Set.Ioo (0 : ℝ) (2 * π), HasDerivAt g 0 s := by
-    intro s hs
-    have h1 := hasDerivAt_im_cLiTwoExt_exp hs.1 hs.2
-    have h2' := QOU.Knot.hasDerivAt_Cl_2_series hs.1 hs.2
-    simpa using h1.sub h2'
-  have hpi : (π : ℝ) ∈ Set.Ioo (0 : ℝ) (2 * π) :=
-    ⟨Real.pi_pos, by linarith [Real.pi_pos]⟩
-  have hθ : θ ∈ Set.Ioo (0 : ℝ) (2 * π) := ⟨h0, h2⟩
-  have hconst := eq_of_hasDerivAt_zero_Ioo hzero hθ hpi
-  -- at `θ = π` the point is `-1`
-  have hval : g π = 0 := by
-    have hneg : Complex.exp (((π : ℝ) : ℂ) * Complex.I) = -1 :=
-      Complex.exp_pi_mul_I
-    simp only [hg]
-    rw [hneg, QOU.Archimedean.cLiTwoExt_neg_one, Cl_2_pi]
-    simp [← Complex.ofReal_pow]
-  have hzero' : g θ = 0 := by rw [hconst, hval]
-  simp only [hg, sub_eq_zero] at hzero'
-  exact hzero'
-
-/-- **KUMMER'S IDENTITY ON THE UNIT CIRCLE, both halves.**
-
-For `θ ∈ (0, π)`,
-
-    `BlochWigner_lob(e^{iθ}) = Im cLiTwoExt(e^{iθ}) + log‖e^{iθ}‖ · arg(1 − e^{iθ})`
-
-— the second term vanishing because `‖e^{iθ}‖ = 1`.  This is Route 72's G3
-discharged: the corpus's angle-built `BlochWigner_lob` **is** the Bloch–Wigner
-dilogarithm on the unit circle.
-
-⚠ Still only on `|z| = 1`.  `|y₁| = 1.5236`, so this does not reach `Vol(5₂)`. -/
-theorem kummer_unit_circle {θ : ℝ} (h0 : 0 < θ) (h1 : θ < π) :
-    BlochWigner_lob (Complex.exp ((θ : ℂ) * Complex.I))
-      = (QOU.MathlibExt.cLiTwoExt (Complex.exp ((θ : ℂ) * Complex.I))).im
-        + Real.log ‖Complex.exp ((θ : ℂ) * Complex.I)‖
-          * Complex.arg (1 - Complex.exp ((θ : ℂ) * Complex.I)) := by
-  have hnorm : ‖Complex.exp ((θ : ℂ) * Complex.I)‖ = 1 := by
-    simp [Complex.norm_exp]
-  rw [hnorm, Real.log_one, zero_mul, add_zero,
-    im_cLiTwoExt_exp h0 (by linarith [Real.pi_pos])]
-  exact blochWigner_lob_exp h0 h1
 
 end QOU.Knot.Kummer

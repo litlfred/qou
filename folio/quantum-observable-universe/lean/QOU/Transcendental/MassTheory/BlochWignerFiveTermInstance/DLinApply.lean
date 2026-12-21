@@ -1,11 +1,12 @@
 import QOU.Core.BlochWignerFiveTermInstance
-import QOU.Transcendental.QCalculus.ComplexRogersDilog
+import QOU.Transcendental.QCalculus.ComplexRogersDilog.BranchIm
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial.Kummer
 import Mathlib.Analysis.NormedSpace.Connected
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import QOU.Transcendental.MassTheory.BlochSuslinComplex
+import QOU.Transcendental.MassTheory.BlochSuslinComplex.Figure8FromRigidity
 
 /-!
 # `BlochWignerFiveTermInstance`, step 1 of 24: `DLin_apply`

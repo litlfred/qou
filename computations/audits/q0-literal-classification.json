@@ -48,15 +48,15 @@
   "anchor. They are recorded `a-blocked` with that reason, not silently fixed."
  ],
  "class_counts": {
-  "c": 4,
-  "b": 10,
-  "a": 37,
-  "d": 10,
-  "total": 61
+  "a": 5,
+  "b": 45,
+  "c": 37,
+  "d": 20,
+  "total": 107
  },
  "substate_counts": {
-  "a-correctness-deferred": 5,
-  "a-cost-deferred": 32
+  "a-correctness-deferred": 4,
+  "a-cost-deferred": 1
  },
  "entries": [
   {
@@ -120,46 +120,6 @@
    "reason": "MATCHED PAIR, stated in the file: 'Q0 and TRM below are a MATCHED PAIR from that one run; changing either alone makes them inconsistent, which is why neither has been corrected in place.' I migrated this file and reverted it on reading that. Note its Q0 comment is separately stale -- it justifies B as a truncation of `q_muon_at()`, true under CODATA 2018 and not now -- so the comment needs correcting whether or not the value moves."
   },
   {
-   "file": "computations/habiro_interpolation_wlambda.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "MISLABEL: bound as `Q0_PROTON` and commented 'package-layer proton-pinned q0 (constants.py)'. The proton pin is 1.10997858275...; this is muon-B. The probe computes F_lambda at both 'pins' and both are muon values, so the cross-anchor comparison it reports is between muon-A-truncated and muon-B. Emits a witness; blocked pending #5500 so the label and the value are fixed in one pass."
-  },
-  {
-   "file": "computations/metallic_q_jones_sign_sweep.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mp.mpf(B)` evaluated against the metallic-mean deltas. Blocked on #5500."
-  },
-  {
-   "file": "computations/metallic_q_n4_character_sweep.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mp.mpf(B)` feeds q_int / character arithmetic. Blocked on #5500."
-  },
-  {
-   "file": "computations/metallic_q_quark_bifurcation.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mp.mpf(B)` feeds q_int arithmetic. Blocked on #5500."
-  },
-  {
-   "file": "computations/metallic_q_wenzl_sign_sweep.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mp.mpf(B)`, commented 'Substrate substrate-value at the canonical anchor (50 dps)' -- an 18-char literal described as 50 dps. Blocked on #5500."
-  },
-  {
    "file": "computations/mp_dk_decisive_test.py",
    "literal": "1.10997859555418057528159407960950937799328227995870",
    "diverges_at": 13,
@@ -174,27 +134,11 @@
    "reason": "`Q0_STALE_MUON_PIN` -- the probe's claim is 'a genuine structural invariant should NOT drift between this and the canonical m_p-pin q0'. The drift test needs the stale value as one leg."
   },
   {
-   "file": "computations/probe_inter_knot_decoupling.py",
-   "literal": "1.1099785955541805752815940796095093779932822799587",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-correctness-deferred",
-   "reason": "PUBLISHES the literal as `w.add_data('q_0_50dps', ...)`. It computes nothing -- every value in the witness is a transcription of an earlier run -- so re-pinning only the q0 label would make the witness self-inconsistent with the tau_M values beside it, which were computed at B. Needs a genuine re-derivation, not a literal swap."
-  },
-  {
    "file": "computations/probes/binding_qgaussian_ell1_ceiling_measurement.py",
    "literal": "1.1099785955541810",
    "diverges_at": 13,
    "class": "c",
    "reason": "Docstring only, as of this PR. The literal was a silent `except: return mpf(B)` fallback under `q_muon_at()` -- it fired only when the substrate import failed, and then answered with a retired pin. Replaced by the in-corpus precedent fix (raise, do not guess) from flavor_split_alpha_dilog_expansion_probe, which is class (c) for exactly the same reason: the value now survives only in the prose recording what was removed and why. Value-neutral on the normal path, so no re-run is owed for the fix itself. The witness is nonetheless NOT regenerated: a trial re-run moved this probe's anchor-drift figure by 3-4 orders of magnitude from main-side drift in `Q_50_DIGIT_STR`, and dropped `q0Anchor`/`q0Value`. See the audit doc."
-  },
-  {
-   "file": "computations/probes/brane_tower_full_channel_trace_audit.py",
-   "literal": "1.1099785955541805752815940796095093779932822799587",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "MISLABEL: commented 'q0 (proton-pinned, 50 dps)' over the muon-B value, and cites zhabiro_physical_z_pin.py as the source of the same literal -- so the mislabel is inherited, not local. Blocked on #5500; label and value belong in one pass."
   },
   {
    "file": "computations/probes/flavor_split_alpha_bond_dilog_probe.py",
@@ -211,163 +155,11 @@
    "reason": "Docstring only. This probe ALREADY removed its fallback; the literal survives in the docstring recording what was removed and why (bean qou-khac). It is the precedent the two migrations above copy."
   },
   {
-   "file": "computations/probes/he3_brane_tower_structural_gap.py",
-   "literal": "1.1099785955541805752815940796095093779932822799587",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mp.mpf(B)` at dps 50 driving the brane-tower gap. Blocked on #5500."
-  },
-  {
-   "file": "computations/probes/keystone_colored_lr_modulus_s013.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mpf(B)` at dps 40, feeds q-integer arithmetic. Keystone s013 family; blocked on #5500."
-  },
-  {
-   "file": "computations/probes/keystone_colored_wrt_perblock_vs_dq.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mpf(B)` at dps 55. Keystone family; blocked on #5500."
-  },
-  {
-   "file": "computations/probes/keystone_framing_is_phase.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mpf(B)` at dps 40. Keystone family; blocked on #5500."
-  },
-  {
-   "file": "computations/probes/keystone_mckay_e8_valuemap.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mpf(B)` at dps 50. Keystone family; blocked on #5500."
-  },
-  {
-   "file": "computations/probes/keystone_q0_framing_residual.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mpf(B)` at dps 50. Keystone family; blocked on #5500."
-  },
-  {
-   "file": "computations/probes/keystone_qbessel_latticept_search.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mp.mpf(B)`, commented 'muon-q0 canonical computations/ value'. Blocked on #5500."
-  },
-  {
-   "file": "computations/probes/keystone_qbessel_tricomi_c0q_nodes.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mpf(B)`; `Q = 1/Q0` is the |q|<1 evaluation point, so the literal propagates into every node. Blocked on #5500."
-  },
-  {
-   "file": "computations/probes/keystone_route1_sigma345_constancy_s013.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mpf(B)` at dps 40. Keystone family; blocked on #5500."
-  },
-  {
-   "file": "computations/probes/keystone_valuemap_genuine_smatrix_s013.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mpf(B)` at dps 40. Keystone family; blocked on #5500."
-  },
-  {
-   "file": "computations/probes/keystone_valuemap_qbessel_gate_s013.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mpf(B)` inside `mp.workdps(50)`; INV and QHAT derive from it. Blocked on #5500."
-  },
-  {
-   "file": "computations/probes/keystone_valuemap_screen_s013.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mp.mpf(B)`; ETA = log(Q0). Blocked on #5500."
-  },
-  {
-   "file": "computations/probes/keystone_valuemap_sigma345_dm6.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mpf(B)` driving the d_q(lambda)/D targets. Blocked on #5500."
-  },
-  {
-   "file": "computations/probes/keystone_valuemap_target_is_compact_hecke.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mpf(B)` at dps 50, default argument of `qint`. Blocked on #5500."
-  },
-  {
-   "file": "computations/probes/zhabiro_physical_z_pin.py",
-   "literal": "1.1099785955541805752815940796095093779932822799587",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mp.mpf(B)` and `HBAR_Q = 1 - 1/Q0`, described as 'exact constants from production witnesses (50 dps)'. It is the literal brane_tower_full_channel_trace_audit copied. Blocked on #5500."
-  },
-  {
    "file": "computations/q0_provenance_audit.py",
    "literal": "1.10997859555418057528159407960950937799328227995870",
    "diverges_at": 13,
    "class": "b",
    "reason": "`Q_MUON_50` is this audit's REFERENCE string: every witness q0 in the corpus is classified clean/stale/unknown against it. Migrating it changes every verdict the audit issues. NOTE the live defect: its comment claims 'DERIVED not typed: q_muon_at(60) reproduces exactly this'. q_muon_at() now returns C, so that claim is false -- and this audit and hardcoded_q0_literal_families_audit currently classify A and B with OPPOSITE polarity. #5500 is the resolution."
-  },
-  {
-   "file": "computations/qbeta/qbeta_chain4_demazure_fund_weights.py",
-   "literal": "1.1099785955541805752815940796095093779932822799587",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q_MUON_50` used in the h_q / prefactor arithmetic. Blocked on #5500."
-  },
-  {
-   "file": "computations/qbeta/qbeta_chain4_kashiwara_step3_cross_anchor.py",
-   "literal": "1.10997859555418057528159407961",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q_MUON` at 31 chars, plus the same value in the docstring's ANCHORS table. Blocked on #5500."
-  },
-  {
-   "file": "computations/qbeta/qbeta_chain4_kashiwara_step4_n5.py",
-   "literal": "1.1099785955541805752815940796095093779932822799587",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q_MUON_50`, commented 'Muon-pinned q_0 for cross-anchor (Step 5b)'. Blocked on #5500."
-  },
-  {
-   "file": "computations/qbeta/qbeta_chain4_mixed_wenzl_kashaev_kashiwara.py",
-   "literal": "1.1099785955541805752815940796095093779932822799587",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q_MUON_50` in the mixed Wenzl/Kashaev evaluation. Blocked on #5500."
   },
   {
    "file": "computations/qbeta/qbeta_eigenphase_taylor_in_u.py",
@@ -376,30 +168,6 @@
    "class": "a",
    "substate": "a-cost-deferred",
    "reason": "`Q0_MUON_PIN` beside `Q0_MP_PIN = Q_50_DIGIT_STR` -- the proton leg READS and the muon leg transcribes, in one file. Blocked on #5500."
-  },
-  {
-   "file": "computations/qbeta/qbeta_qbessel_crossanchor_smoothness_refutation.py",
-   "literal": "1.10997859555418057528159407961",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0_MUON`, sourced by comment from qbeta_chain4_kashiwara_step3_cross_anchor -- transcription of a transcription. Carries a durable REFUTATION verdict, so its anchor matters. Blocked on #5500."
-  },
-  {
-   "file": "computations/qbeta/qbeta_residue_followup_residual_2x.py",
-   "literal": "1.1099785955541805752815940796095093779932822799587",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q_MUON_50` in the residue-ratio arithmetic. Blocked on #5500."
-  },
-  {
-   "file": "computations/qbeta/qbeta_residue_followup_sl6_demazure.py",
-   "literal": "1.1099785955541805752815940796095093779932822799587",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q_MUON_50` in the sl_6 Demazure evaluation. Blocked on #5500."
   },
   {
    "file": "computations/qbeta_multi_block_eigenphase_full_eps_probe.py",
@@ -414,20 +182,6 @@
    "diverges_at": 13,
    "class": "b",
    "reason": "`Q0_STALE_MUON_PIN`, commented 'Stale muon-pin q0 for the q0-stability test (vs canonical m_p-pin)'. Same deliberate second leg."
-  },
-  {
-   "file": "computations/regenerate_y_lambda_jones_markov_conventionD.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "b",
-   "reason": "`Q0_STR`, held fixed BY DESIGN: the module docstring's 'Anchor: deliberately unchanged' section says the regeneration moves the convention only, because moving convention and anchor together 'would conflate two independent axes'. Re-pinning here silently does the thing that section refuses to do."
-  },
-  {
-   "file": "computations/regenerate_y_lambda_orphans_conventionD.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "b",
-   "reason": "`MUON_Q0` in the same convention-D regeneration pair, held at the committed witnesses' anchor for the same one-axis-at-a-time reason."
   },
   {
    "file": "computations/sigma_all_evaluator.py",
@@ -500,28 +254,564 @@
    "reason": "pytest fixture in `test_zero_padded_stale_string_is_still_flagged` -- the padding is the point."
   },
   {
-   "file": "computations/three_quark_borromean_lp_sweep.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mp.mpf(B)` feeding the LP sweep's q-integers. Blocked on #5500."
+   "file": "computations/audits/he4_witness_convention_attribution_probe.py",
+   "literal": "1.1099785955573347198997632204832250266562084087802",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
   },
   {
-   "file": "computations/two_quark_active_set_mahler_sweep.py",
-   "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mp.mpf(B)` feeding the n=2 Markov/Gram closed forms. Blocked on #5500."
+   "file": "computations/audits/inherited_q0_pin_audit.py",
+   "literal": "1.10997859555733471989976322048322502665620840878015368660798114614493",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
   },
   {
-   "file": "computations/two_quark_hopf_vs_borromean_sdp.py",
+   "file": "computations/audits/muon_pin_A_residual_surface_audit.py",
+   "literal": "1.10997859555418",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/muon_pin_A_residual_surface_audit.py",
+   "literal": "1.1099785955573347",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/muon_pin_migration_stage1_inventory.py",
+   "literal": "1.10997859555418057528159407961",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/muon_pin_migration_stage1_inventory.py",
+   "literal": "1.1099785955573347198944358078180",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/muon_pin_witness_census.py",
+   "literal": "1.10997859555418",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/muon_pin_witness_census.py",
+   "literal": "1.1099785955573347",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/producer_baked_pin_audit.py",
+   "literal": "1.109978595554180575281594079610",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/producer_baked_pin_audit.py",
+   "literal": "1.1099785955573347",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/q0_anchor_payload_recovery.py",
+   "literal": "1.10997859555418",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/q0_anchor_payload_recovery.py",
+   "literal": "1.109978595557",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/q0_cross_layer_fallback_scan.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/q0_cross_layer_fallback_scan.py",
+   "literal": "1.10997859555733471989976322048322502665620840878015",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/q0_hardcoded_pin_audit.py",
+   "literal": "1.1099785955573347",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/q0_hardcoded_pin_audit.py",
+   "literal": "1.10997859555733471989976322048322502665620840878015",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/q0_muon_population_partition.py",
+   "literal": "1.109978595554",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/q0_muon_population_partition.py",
+   "literal": "1.10997859555418057",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/q0_muon_population_partition.py",
+   "literal": "1.109978595557334",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/q0_muon_witness_staleness_triage.py",
+   "literal": "1.109978595557",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/q0_old_muon_b_witness_triage.py",
+   "literal": "1.109978595554",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/q0_old_muon_b_witness_triage.py",
    "literal": "1.1099785955541805",
-   "diverges_at": 13,
-   "class": "a",
-   "substate": "a-cost-deferred",
-   "reason": "`Q0 = mp.mpf(B)` feeding the Hopf-vs-Borromean SDP. Blocked on #5500."
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/q0_old_muon_b_witness_triage.py",
+   "literal": "1.109978595557",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/retired_pin_live_code_audit.py",
+   "literal": "1.1099785955573347",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/retired_pin_live_code_audit.py",
+   "literal": "1.1099785955573347198",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/wedderburn_beta3_vs_hA2_discrimination.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/witness_filename_blindspot_audit.py",
+   "literal": "1.1099785955541805",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/audits/witness_filename_blindspot_audit.py",
+   "literal": "1.1099785955573347",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/codata_truncation_audit.py",
+   "literal": "1.1099785955541805",
+   "diverges_at": 11,
+   "class": "d",
+   "reason": "Self-test fixture: a pinned input or expected value of the file's own check. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/codata_truncation_audit.py",
+   "literal": "1.1099785955573347",
+   "diverges_at": 11,
+   "class": "d",
+   "reason": "Self-test fixture: a pinned input or expected value of the file's own check. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/b4_isotope_pole_approach_probe.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/b4_slater_antisymmetrizer_exchange_sign.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/c_knot_tau_transfer_artifact_probe.py",
+   "literal": "1.10997859555733471989976",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/coloring_hq0_g2_derivation_probe.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/convention_systematic_audit_probe.py",
+   "literal": "1.10997859555733471989976322048322502665620840878015405145269",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/cumulant_mev_cluster_expansion_probe.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/deltalambda_bareven_b4_magnitude_probe.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/deltalambda_damping_nonmonotone_wall_probe.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/deltalambda_graded_two_anchor_nogo_probe.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/deltalambda_jet_filtration_magnitude_probe.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/deuteron_binding_frame_independent_probe.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/deuteron_g2_frame_artifact_probe.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/deuteron_octahedral_gluing_probe.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/deuteron_r_is_binding_residual_probe.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/eunit_counit_mu0_tracing_probe.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/g2_leading_exact_coloring_vs_complexvol_probe.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/geometric_qdilog_amplitude_r_frontier_probe.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/geometric_qdilog_lifted_amplitude_probe.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/octahedral_barsplit_convergence_probe.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/trefoil_coloring_pinned_bareven_probe.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/deltalambda/trefoil_octahedral_shape_from_rep_probe.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/gen_q0_anchor_manifest.py",
+   "literal": "1.109978595557",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Prefix signature MUON = '1.109978595557' that sorts witnesses into the retired-A muon population; re-pinning it disables the sort. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/markov/markov_identity_symbolic_probe.py",
+   "literal": "1.109978595557334719899763",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Named 'muon_q0_RETIRED_PIN' in a list of pins the probe compares against on purpose. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/markov/peel_anchor_identification_probe.py",
+   "literal": "1.109978595557334719899763",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "One entry of a per-anchor dict used to IDENTIFY which pin a witness was computed at. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/mpf_import_time_dps_audit.py",
+   "literal": "1.1099785955573347",
+   "diverges_at": 11,
+   "class": "d",
+   "reason": "Self-test fixture: a pinned input or expected value of the file's own check. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/probes/metallic_silver_coincidence_weighting_probe.py",
+   "literal": "1.1099785955541805",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Q0_STALE_STR: the probe names the stale value in order to show a block carried it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/probes/published_figures_carry_a_retired_q0_probe.py",
+   "literal": "1.1099785955541805752815940796095093779932822799587",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Q_RETIRED: the probe's subject is that published figures carry this retired value. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/probes/retired_q0_refresh_to_live_muon_pin_probe.py",
+   "literal": "1.1099785955541805752815940796095093779932822799587",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/probes/the_gram_block_publishes_a_D_eigenvalue_no_pin_produces_probe.py",
+   "literal": "1.1099785955541805752815940796095093779932822799587",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/probes/the_qbeta_bridge_table_and_its_witness_compute_different_z_probe.py",
+   "literal": "1.109978595557335",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Q_BLOCK: the value a published block was computed at, held fixed to reproduce its figures. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/probes/two_blocks_publish_the_two_sides_of_one_identity_at_different_pins_probe.py",
+   "literal": "1.1099785955541805752815940796095093779932822799587",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "'retired' entry of the registered-pin table the probe rounds published figures against. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/q0_manifest_finalize.py",
+   "literal": "1.109978595557",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "MU_PREFIX signature for the retired-A muon population; a classifier constant. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/q0_migration_decompose.py",
+   "literal": "1.109978595557",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "MU_PREFIX / MUON_LITERAL signatures for the retired-A muon population; a classifier constant. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/q0_muon_reproduction_sweep.py",
+   "literal": "1.109978595557",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "_MUON_SIG prefix that detects retired-A witnesses; a classifier constant. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/q0_provenance_audit.py",
+   "literal": "1.10997859555733471989976322048322502665620840878015",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Audit or census that names a superseded or held-fixed value in order to detect, partition or compare against it. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/q0_sweep_classify.py",
+   "literal": "1.109978595557",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "_MUON_SIG prefix that detects retired-A witnesses; a classifier constant. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/qbeta/qbeta_d_n1_factor_bar_midpoint_probe.py",
+   "literal": "1.1099785955573347198997632204",
+   "diverges_at": 11,
+   "class": "d",
+   "reason": "One of five sample points for an identity checked at generic q, plus a display row; the value is not a pin choice. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/qbeta/qbeta_hopf_cubic_shadow_bridge.py",
+   "literal": "1.10997859555733471989976322048322502665620840878015368660798114614493",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Q_MUON beside Q_PROTON: a deliberate two-pin comparison (y_of at each pin). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/stamp_joint_tower_witness.py",
+   "literal": "1.1099785955573347",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/substrate/hecke_core_symbolic_migration.py",
+   "literal": "1.1099785955541805",
+   "diverges_at": 11,
+   "class": "b",
+   "reason": "Records the committed witness's retired q0 for comparison; this run computes at the proton pin. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/substrate/lever1_binding_core_characterization.py",
+   "literal": "1.10997859555733471",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/substrate/lever1_color_eq_intrinsic_tau_rapidity.py",
+   "literal": "1.1099785955573347198997632204832250266562084087802",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/substrate/lever1_color_eq_lambda_sw_rapidity.py",
+   "literal": "1.1099785955573347198997632204832250266562084087802",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/substrate/witness_constant_staleness.py",
+   "literal": "1.1099785955541805",
+   "diverges_at": 11,
+   "class": "d",
+   "reason": "Self-test fixture: a pinned input or expected value of the file's own check. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/substrate/z2bn_tau_derivation_probe.py",
+   "literal": "1.1099785955573347199",
+   "diverges_at": 11,
+   "class": "c",
+   "reason": "Comment or docstring only (tokenizer check: the literal is absent once comments and docstrings are stripped). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/test_q0_provenance_audit.py",
+   "literal": "1.1099785955573347",
+   "diverges_at": 11,
+   "class": "d",
+   "reason": "Self-test fixture: a pinned input or expected value of the file's own check. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/test_q0_provenance_audit.py",
+   "literal": "1.1099785955573347198997632204832250266562084087802",
+   "diverges_at": 11,
+   "class": "d",
+   "reason": "Self-test fixture: a pinned input or expected value of the file's own check. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/test_q0_provenance_audit.py",
+   "literal": "1.1099785955573347199",
+   "diverges_at": 11,
+   "class": "d",
+   "reason": "Self-test fixture: a pinned input or expected value of the file's own check. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/witness_float64_padding_audit.py",
+   "literal": "1.10997859555733471989976322048322502665620840878015368660798114614493",
+   "diverges_at": 11,
+   "class": "d",
+   "reason": "Self-test fixture: a pinned input or expected value of the file's own check. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
+  },
+  {
+   "file": "computations/witness_regen_classify.py",
+   "literal": "1.1099785955573347",
+   "diverges_at": 11,
+   "class": "d",
+   "reason": "Self-test fixture rows for the regen classifier (expected VALUES verdicts). Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3')."
   }
  ],
  "migrated_in_pr_5535": {
@@ -617,5 +907,280 @@
   "The 8 migrated cost nothing to migrate: no witness to regenerate, all 8",
   "re-run at exit 0 with their assertions still passing, and `git status`",
   "after the runs shows no witness file touched."
- ]
+ ],
+ "drained_2026_12_21": {
+  "note": "Rows whose site no longer matches the legacy pattern on main 0017a91afe (migrated, retired to fsh-guts, or re-spelled). Moved here, not deleted, so the history stays visible. Triaged 2026-12-21 (bean qou-2whe follow-on, thread 'Work the backlog, lane 1 of 3').",
+  "rows": [
+   {
+    "file": "computations/habiro_interpolation_wlambda.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "MISLABEL: bound as `Q0_PROTON` and commented 'package-layer proton-pinned q0 (constants.py)'. The proton pin is 1.10997858275...; this is muon-B. The probe computes F_lambda at both 'pins' and both are muon values, so the cross-anchor comparison it reports is between muon-A-truncated and muon-B. Emits a witness; blocked pending #5500 so the label and the value are fixed in one pass."
+   },
+   {
+    "file": "computations/metallic_q_jones_sign_sweep.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mp.mpf(B)` evaluated against the metallic-mean deltas. Blocked on #5500."
+   },
+   {
+    "file": "computations/metallic_q_n4_character_sweep.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mp.mpf(B)` feeds q_int / character arithmetic. Blocked on #5500."
+   },
+   {
+    "file": "computations/metallic_q_quark_bifurcation.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mp.mpf(B)` feeds q_int arithmetic. Blocked on #5500."
+   },
+   {
+    "file": "computations/metallic_q_wenzl_sign_sweep.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mp.mpf(B)`, commented 'Substrate substrate-value at the canonical anchor (50 dps)' -- an 18-char literal described as 50 dps. Blocked on #5500."
+   },
+   {
+    "file": "computations/probe_inter_knot_decoupling.py",
+    "literal": "1.1099785955541805752815940796095093779932822799587",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-correctness-deferred",
+    "reason": "PUBLISHES the literal as `w.add_data('q_0_50dps', ...)`. It computes nothing -- every value in the witness is a transcription of an earlier run -- so re-pinning only the q0 label would make the witness self-inconsistent with the tau_M values beside it, which were computed at B. Needs a genuine re-derivation, not a literal swap."
+   },
+   {
+    "file": "computations/probes/brane_tower_full_channel_trace_audit.py",
+    "literal": "1.1099785955541805752815940796095093779932822799587",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "MISLABEL: commented 'q0 (proton-pinned, 50 dps)' over the muon-B value, and cites zhabiro_physical_z_pin.py as the source of the same literal -- so the mislabel is inherited, not local. Blocked on #5500; label and value belong in one pass."
+   },
+   {
+    "file": "computations/probes/he3_brane_tower_structural_gap.py",
+    "literal": "1.1099785955541805752815940796095093779932822799587",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mp.mpf(B)` at dps 50 driving the brane-tower gap. Blocked on #5500."
+   },
+   {
+    "file": "computations/probes/keystone_colored_lr_modulus_s013.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mpf(B)` at dps 40, feeds q-integer arithmetic. Keystone s013 family; blocked on #5500."
+   },
+   {
+    "file": "computations/probes/keystone_colored_wrt_perblock_vs_dq.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mpf(B)` at dps 55. Keystone family; blocked on #5500."
+   },
+   {
+    "file": "computations/probes/keystone_framing_is_phase.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mpf(B)` at dps 40. Keystone family; blocked on #5500."
+   },
+   {
+    "file": "computations/probes/keystone_mckay_e8_valuemap.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mpf(B)` at dps 50. Keystone family; blocked on #5500."
+   },
+   {
+    "file": "computations/probes/keystone_q0_framing_residual.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mpf(B)` at dps 50. Keystone family; blocked on #5500."
+   },
+   {
+    "file": "computations/probes/keystone_qbessel_latticept_search.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mp.mpf(B)`, commented 'muon-q0 canonical computations/ value'. Blocked on #5500."
+   },
+   {
+    "file": "computations/probes/keystone_qbessel_tricomi_c0q_nodes.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mpf(B)`; `Q = 1/Q0` is the |q|<1 evaluation point, so the literal propagates into every node. Blocked on #5500."
+   },
+   {
+    "file": "computations/probes/keystone_route1_sigma345_constancy_s013.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mpf(B)` at dps 40. Keystone family; blocked on #5500."
+   },
+   {
+    "file": "computations/probes/keystone_valuemap_genuine_smatrix_s013.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mpf(B)` at dps 40. Keystone family; blocked on #5500."
+   },
+   {
+    "file": "computations/probes/keystone_valuemap_qbessel_gate_s013.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mpf(B)` inside `mp.workdps(50)`; INV and QHAT derive from it. Blocked on #5500."
+   },
+   {
+    "file": "computations/probes/keystone_valuemap_screen_s013.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mp.mpf(B)`; ETA = log(Q0). Blocked on #5500."
+   },
+   {
+    "file": "computations/probes/keystone_valuemap_sigma345_dm6.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mpf(B)` driving the d_q(lambda)/D targets. Blocked on #5500."
+   },
+   {
+    "file": "computations/probes/keystone_valuemap_target_is_compact_hecke.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mpf(B)` at dps 50, default argument of `qint`. Blocked on #5500."
+   },
+   {
+    "file": "computations/probes/zhabiro_physical_z_pin.py",
+    "literal": "1.1099785955541805752815940796095093779932822799587",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mp.mpf(B)` and `HBAR_Q = 1 - 1/Q0`, described as 'exact constants from production witnesses (50 dps)'. It is the literal brane_tower_full_channel_trace_audit copied. Blocked on #5500."
+   },
+   {
+    "file": "computations/qbeta/qbeta_chain4_demazure_fund_weights.py",
+    "literal": "1.1099785955541805752815940796095093779932822799587",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q_MUON_50` used in the h_q / prefactor arithmetic. Blocked on #5500."
+   },
+   {
+    "file": "computations/qbeta/qbeta_chain4_kashiwara_step3_cross_anchor.py",
+    "literal": "1.10997859555418057528159407961",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q_MUON` at 31 chars, plus the same value in the docstring's ANCHORS table. Blocked on #5500."
+   },
+   {
+    "file": "computations/qbeta/qbeta_chain4_kashiwara_step4_n5.py",
+    "literal": "1.1099785955541805752815940796095093779932822799587",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q_MUON_50`, commented 'Muon-pinned q_0 for cross-anchor (Step 5b)'. Blocked on #5500."
+   },
+   {
+    "file": "computations/qbeta/qbeta_chain4_mixed_wenzl_kashaev_kashiwara.py",
+    "literal": "1.1099785955541805752815940796095093779932822799587",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q_MUON_50` in the mixed Wenzl/Kashaev evaluation. Blocked on #5500."
+   },
+   {
+    "file": "computations/qbeta/qbeta_qbessel_crossanchor_smoothness_refutation.py",
+    "literal": "1.10997859555418057528159407961",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0_MUON`, sourced by comment from qbeta_chain4_kashiwara_step3_cross_anchor -- transcription of a transcription. Carries a durable REFUTATION verdict, so its anchor matters. Blocked on #5500."
+   },
+   {
+    "file": "computations/qbeta/qbeta_residue_followup_residual_2x.py",
+    "literal": "1.1099785955541805752815940796095093779932822799587",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q_MUON_50` in the residue-ratio arithmetic. Blocked on #5500."
+   },
+   {
+    "file": "computations/qbeta/qbeta_residue_followup_sl6_demazure.py",
+    "literal": "1.1099785955541805752815940796095093779932822799587",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q_MUON_50` in the sl_6 Demazure evaluation. Blocked on #5500."
+   },
+   {
+    "file": "computations/regenerate_y_lambda_jones_markov_conventionD.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "b",
+    "reason": "`Q0_STR`, held fixed BY DESIGN: the module docstring's 'Anchor: deliberately unchanged' section says the regeneration moves the convention only, because moving convention and anchor together 'would conflate two independent axes'. Re-pinning here silently does the thing that section refuses to do."
+   },
+   {
+    "file": "computations/regenerate_y_lambda_orphans_conventionD.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "b",
+    "reason": "`MUON_Q0` in the same convention-D regeneration pair, held at the committed witnesses' anchor for the same one-axis-at-a-time reason."
+   },
+   {
+    "file": "computations/three_quark_borromean_lp_sweep.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mp.mpf(B)` feeding the LP sweep's q-integers. Blocked on #5500."
+   },
+   {
+    "file": "computations/two_quark_active_set_mahler_sweep.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mp.mpf(B)` feeding the n=2 Markov/Gram closed forms. Blocked on #5500."
+   },
+   {
+    "file": "computations/two_quark_hopf_vs_borromean_sdp.py",
+    "literal": "1.1099785955541805",
+    "diverges_at": 13,
+    "class": "a",
+    "substate": "a-cost-deferred",
+    "reason": "`Q0 = mp.mpf(B)` feeding the Hopf-vs-Borromean SDP. Blocked on #5500."
+   }
+  ]
+ }
 }

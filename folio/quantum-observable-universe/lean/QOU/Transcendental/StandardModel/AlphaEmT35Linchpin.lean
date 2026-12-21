@@ -8,6 +8,7 @@ import HeckeTemperleyLieb.QIntegerCanonical
 import QOU.BraidsAndKnots.WeakVertexT35TraceClosedForm
 import QOU.Nuclear.HadronChargeLineCoulomb
 import QOU.Transcendental.Nuclear.HadronChargeLineCoulombReal
+import QOU.Transcendental.Nuclear.HadronChargeLineCoulombReal.SplitNeZeroIff
 import QOU.Nuclear.WeakVertexTwoTerm
 import QOU.MassTheory.EmCouplingBringZeroMode
 import QOU.Transcendental.MassTheory.EmCouplingBringZeroModeReal

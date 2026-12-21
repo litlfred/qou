@@ -82,7 +82,11 @@ namespace QOU.Knot.FigureEightComplexVolume
 /-! The theorems on `V₄₁` and the T2 sign-flip invariant are one per module under
 `FigureEightComplexVolume/`, in a chain whose end is
 `QOU.Transcendental.BraidKnotOctonion.FigureEightComplexVolume.ImV41LeadingUnreachableOfLt`.
-Names and namespaces are unchanged. -/
+Names and namespaces are unchanged. 
+
+Archimedean step: T3 `cuspModulus_pos`. The remaining 3 statement(s) of this file are one per module in the `FigureEightComplexVolume/` chain; import `QOU.Transcendental.BraidKnotOctonion.FigureEightComplexVolume.NzPoly₄₁Even` for all of them.
+
+-/
 
 
 open QOU.Knot.FigureEightVolume
@@ -103,31 +107,5 @@ theorem cuspModulus_pos : 0 < cuspModulus := by
     `τ = −i√3`. This is why `Im 𝔙₄₁` is a harmonic quadratic form in `u`. -/
 noncomputable def a₂ : ℂ := ⟨0, cuspModulus⟩
 
-@[simp] theorem a₂_re : a₂.re = 0 := rfl
-@[simp] theorem a₂_im : a₂.im = cuspModulus := rfl
-
-/-- **The figure-eight deformed complex volume, leading Neumann–Zagier form.**
-    `𝔙₄₁(u) = Vol(4₁) + i·(√3/4)·u²`, `Vol(4₁) = 2·Cl₂(π/3)`. This concrete
-    `ℂ → ℂ` realizes the abstract `SDeformedVolumeChannel.V` field. -/
-noncomputable def V₄₁ (u : ℂ) : ℂ := (VOL_4_1 : ℂ) + a₂ * u ^ 2
-
-/-- The classical (Vol-axis) potential of the leading form as a polynomial,
-    `Φ₄₁ = Vol(4₁)·1 + κ·X²` — even, and hence with NO cubic (u³) rung by the
-    proved `NeumannZagierParity.no_cubic_rung`. This ties the concrete `V₄₁` to
-    the corpus parity prune. -/
-noncomputable def nzPoly₄₁ : Polynomial ℝ :=
-  Polynomial.C VOL_4_1 + Polynomial.C cuspModulus * Polynomial.X ^ 2
-
-theorem nzPoly₄₁_even : nzPoly₄₁.comp (-Polynomial.X) = nzPoly₄₁ := by
-  simp [nzPoly₄₁, Polynomial.comp, pow_two]
-
-/-- The concrete leading potential instantiates the NZ even-potential class —
-    the parity hypothesis is genuinely satisfied (not fabricated: `Φ₄₁` IS even).
-    This is the §3b-cond parity class of `NeumannZagierParity`, NOT the keystone
-    conjecture; no `SDeformedVolumeChannel` instance is produced. -/
--- Ref: [neumann-zagier1985] §4, Lemma 4.1(b) (parity of the deformed cusp potential)
-noncomputable instance : QOU.Knot.NeumannZagierParity.NeumannZagierEvenPotential ℝ where
-  potential := nzPoly₄₁
-  even_potential := nzPoly₄₁_even
 
 end QOU.Knot.FigureEightComplexVolume

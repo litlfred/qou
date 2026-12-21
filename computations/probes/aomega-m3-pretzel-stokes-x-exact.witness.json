@@ -1,5 +1,7 @@
 {
  "name": "aomega-m3-pretzel-stokes-x-exact",
+ "computation": "aomega-m3-pretzel-stokes-x-exact",
+ "scriptFile": "aomega_m3_pretzel_stokes_x_exact_probe.py",
  "engine": "python+sympy",
  "auditOnly": true,
  "auditDoc": "docs/audits/2026-12-11-pretzel-237-stokes-x-deformed.md",
@@ -185,8 +187,6 @@
    "1.247": "X + 1/X"
   }
  },
- "computation": "aomega-m3-pretzel-stokes-x-exact",
- "scriptFile": "aomega_m3_pretzel_stokes_x_exact_probe.py",
  "q0Anchor": "independent",
  "q0AnchorReason": "pure knot-invariant algebra; no q0-dependent field"
 }

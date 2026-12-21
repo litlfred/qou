@@ -169,7 +169,7 @@
         "witness": "computations/alpha/alpha_em_form_comparison_probe.witness.json",
         "label": "prop:em-coupling-projection",
         "witness_mtime_unix": 1797103007,
-        "md": "folio/quantum-observable-universe/predicted-spectra/em-coupling-projection.md",
+        "md": "folio/quantum-observable-universe/mass-theory/em-coupling-projection.md",
         "md_mtime_unix": 1797103007,
         "md_minus_witness_days": "0.0",
         "result": "ok"
@@ -883,7 +883,7 @@
         "witness": "computations/cosmology/jwst-lrd-q-throat.witness.json",
         "label": "thm:gabriels-horn-differential-redshift",
         "witness_mtime_unix": 1797103007,
-        "md": "folio/quantum-observable-universe/predicted-spectra/gabriels-horn-differential-redshift.md",
+        "md": "folio/quantum-observable-universe/gravity-spacetime/gabriels-horn-differential-redshift.md",
         "md_mtime_unix": 1797103007,
         "md_minus_witness_days": "0.0",
         "result": "ok"
@@ -1585,7 +1585,7 @@
         "witness": "computations/hecke/h3-gram-degeneracy-is-wedderburn-weight-vanishing.witness.json",
         "label": "prop:spectrahedral-phase-collapse",
         "witness_mtime_unix": 1797103007,
-        "md": "folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.md",
+        "md": "folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.md",
         "md_mtime_unix": 1797103007,
         "md_minus_witness_days": "0.0",
         "result": "ok"
@@ -1867,7 +1867,7 @@
         "witness": "computations/lepton-linear-readout-rigidity.witness.json",
         "label": "prop:lepton-continuant-recurrence",
         "witness_mtime_unix": 1797103007,
-        "md": "folio/quantum-observable-universe/predicted-spectra/lepton-continuant-recurrence.md",
+        "md": "folio/quantum-observable-universe/particles-defined/lepton-continuant-recurrence.md",
         "md_mtime_unix": 1797103007,
         "md_minus_witness_days": "0.0",
         "result": "ok"
@@ -1876,7 +1876,7 @@
         "witness": "computations/lepton-net-to-mass-bridge-exclusion.witness.json",
         "label": "prop:lepton-continuant-recurrence",
         "witness_mtime_unix": 1797103007,
-        "md": "folio/quantum-observable-universe/predicted-spectra/lepton-continuant-recurrence.md",
+        "md": "folio/quantum-observable-universe/particles-defined/lepton-continuant-recurrence.md",
         "md_mtime_unix": 1797103007,
         "md_minus_witness_days": "0.0",
         "result": "ok"
@@ -1885,7 +1885,7 @@
         "witness": "computations/lepton-tower-additive-screening.witness.json",
         "label": "prop:lepton-continuant-recurrence",
         "witness_mtime_unix": 1797103007,
-        "md": "folio/quantum-observable-universe/predicted-spectra/lepton-continuant-recurrence.md",
+        "md": "folio/quantum-observable-universe/particles-defined/lepton-continuant-recurrence.md",
         "md_mtime_unix": 1797103007,
         "md_minus_witness_days": "0.0",
         "result": "ok"
@@ -1894,7 +1894,7 @@
         "witness": "computations/lepton-tower-bend-screening.witness.json",
         "label": "prop:lepton-continuant-recurrence",
         "witness_mtime_unix": 1797103007,
-        "md": "folio/quantum-observable-universe/predicted-spectra/lepton-continuant-recurrence.md",
+        "md": "folio/quantum-observable-universe/particles-defined/lepton-continuant-recurrence.md",
         "md_mtime_unix": 1797103007,
         "md_minus_witness_days": "0.0",
         "result": "ok"
@@ -2215,7 +2215,7 @@
         "witness": "computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json",
         "label": "thm:surface-symmetry-skin-and-alpha-quartet",
         "witness_mtime_unix": 1797103007,
-        "md": "folio/quantum-observable-universe/observations/surface-symmetry-skin-and-alpha-quartet.md",
+        "md": "folio/quantum-observable-universe/particles-defined/surface-symmetry-skin-and-alpha-quartet.md",
         "md_mtime_unix": 1797103007,
         "md_minus_witness_days": "0.0",
         "result": "ok"
@@ -2524,7 +2524,7 @@
         "witness": "computations/probes/alpha-em-specht-and-form-b-c-monotone-probe.witness.json",
         "label": "prop:alpha-em-specht-exclusion-and-two-loop-monotone",
         "witness_mtime_unix": 1797103007,
-        "md": "folio/quantum-observable-universe/predicted-spectra/alpha-em-specht-exclusion-and-two-loop-monotone.md",
+        "md": "folio/quantum-observable-universe/mass-theory/alpha-em-specht-exclusion-and-two-loop-monotone.md",
         "md_mtime_unix": 1797103007,
         "md_minus_witness_days": "0.0",
         "result": "ok"
@@ -2908,7 +2908,7 @@
         "witness": "computations/probes/em-coupling-projection-probe.witness.json",
         "label": "prop:em-coupling-projection",
         "witness_mtime_unix": 1797103007,
-        "md": "folio/quantum-observable-universe/predicted-spectra/em-coupling-projection.md",
+        "md": "folio/quantum-observable-universe/mass-theory/em-coupling-projection.md",
         "md_mtime_unix": 1797103007,
         "md_minus_witness_days": "0.0",
         "result": "ok"
@@ -6145,7 +6145,7 @@
         "witness": "computations/spectral-decomposition-qvalue-d.witness.json",
         "label": "cor:spectral-decomposition-qvalue",
         "witness_mtime_unix": 1797103007,
-        "md": "folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue.md",
+        "md": "folio/quantum-observable-universe/mass-theory/spectral-decomposition-qvalue.md",
         "md_mtime_unix": 1797103007,
         "md_minus_witness_days": "0.0",
         "result": "ok"
@@ -6181,7 +6181,7 @@
         "witness": "computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json",
         "label": "thm:coupled-qou-beyond-sm-predictive-system",
         "witness_mtime_unix": 1797103007,
-        "md": "folio/quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system.md",
+        "md": "folio/quantum-observable-universe/sm-forces-and-charges/coupled-qou-beyond-sm-predictive-system.md",
         "md_mtime_unix": 1797103007,
         "md_minus_witness_days": "0.0",
         "result": "ok"

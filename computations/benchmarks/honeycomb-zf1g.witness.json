@@ -1,0 +1,22 @@
+{
+  "bean": "qou-zf1g",
+  "preregistration": "computations/benchmarks/PREREGISTRATION_honeycomb_zf1g.md",
+  "G1": {
+    "route": "Proved (graph only)",
+    "f_at_K": [
+      "0",
+      "0"
+    ],
+    "band_width_at_Gamma": "3|beta|",
+    "gap_zero": true,
+    "passed": true
+  },
+  "G2": {
+    "route": "Conditional (Form C alpha; Kubo step from literature)",
+    "A_pred_percent": "2.2925309",
+    "A_obs_percent": "2.3",
+    "sigma_percent": "0.1",
+    "residual_pp": "-0.007469",
+    "passed": true
+  }
+}

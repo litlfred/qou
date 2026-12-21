@@ -2,7 +2,7 @@
  "computation": "deuteron-wall-alien-resummation",
  "description": "LEADING-term test of the deuteron-wall closure via the m=1 level-1/2 alien term of the Gevrey-1/2 binding period (derived \u03c9\u2080=1/\u221a2, A_\u03c9=4\u221a2 e^-3/8, scale m_e, no tuning): ceiling m_e\u00b7A_\u03c9=1.987 MeV < B_D=2.225 MeV, so the LEADING term undershoots (~0.21 MeV at substrate). NOT a refutation: the full alien-calculus trans-series \u03a3_m S_m A_\u03c9^m e^{-m\u03c9\u2080/\u221ax} \u03a6_m (dualized entanglement energy of the 2-nucleon bipartition) is unbounded by A_\u03c9 and OPEN. Scope-(a); no fit.",
  "audit_only": true,
- "computedAt": "2026-08-23T09:02:03.392200+00:00",
+ "computedAt": "2026-12-20T21:47:54.893569+00:00",
  "engine": "mpmath",
  "engineVersion": "mpmath 1.4.1",
  "derived_constants": {
@@ -26,11 +26,11 @@
   }
  ],
  "allPassed": true,
- "scriptHash": "c449a745165b",
- "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
- "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+ "scriptFile": "deuteron_wall_alien_resummation_probe.py",
+ "scriptHash": "992dedab2abf",
+ "scriptCommitSha": "338c2a5960827238d62c0594c337e0f664b28bbd",
+ "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
  "durationMs": 0,
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "scriptFile": "deuteron_wall_alien_resummation_probe.py"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

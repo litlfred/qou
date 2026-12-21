@@ -74,6 +74,7 @@ from __future__ import annotations
 Q0_ROLE = "auditor"
 
 import argparse
+import json
 import re
 import sys
 import time
@@ -113,7 +114,13 @@ _T0 = time.monotonic()
 #: (b) / (c) / (d): do NOT count this number as a defect backlog, and do NOT
 #: migrate a class-(b) site -- the code names a superseded value in order to
 #: detect it, so re-pinning one disables the check it powers.
-BASELINE_DIVERGENT = 61
+#:
+#: 61 -> 107 (2026-12-21, bean qou-2whe follow-on): NOT growth. The muon anchor
+#: moved A -> C (owner ruling 2026-08-22), so every A literal that was a clean
+#: prefix became divergent at once. All 107 live sites are now classified in the
+#: ledger (5 a, 45 b, 37 c, 20 d); 34 rows whose sites had drained moved to its
+#: `drained_2026_12_21` section. Re-baselined deliberately, with the ledger.
+BASELINE_DIVERGENT = 107
 
 # 🛑 TWO MEASURED BLIND SPOTS — this audit's divergent list is NOT the population
 # (added 2026-08-30, bean `qou-tekx`). Both live in `_LITERAL` below, and both
@@ -149,6 +156,12 @@ BASELINE_DIVERGENT = 61
 #    against a FRESH witness, not the committed one. So the migration moved the
 #    target and left the detector aimed at where it used to be, while making
 #    every A-literal divergent at once, which is what the ~219 is.
+#
+# STATUS 2026-12-21 (bean `qou-2whe`): all three blind spots -- quotes, the A/B
+# prefix, and the computations/-only scope (see the bean) -- are now covered by
+# the WIDE pass (`scan_wide()`, witness `result.wide_scan`, assertion 3). The
+# legacy pattern below is kept unchanged ON PURPOSE: the classification ledger
+# keys on it. The wide pass carries its own provisional triage instead.
 #
 # NOT every hit is a defect, and widening the pattern without triage would be
 # worse than the blind spot: an audit that DELIBERATELY names a superseded value
@@ -255,6 +268,171 @@ def scan() -> dict:
     return {"canonical": canon, "families": families}
 
 
+# ---------------------------------------------------------------------------
+# WIDE SCAN (bean `qou-2whe`, 2026-12-21): the three blind spots, closed in a
+# SEPARATE population so the ledger-backed one above is left untouched.
+#
+# `scan()` stays exactly as it was: `q0_literal_classification_audit.py`
+# reuses it and keys its ledger on (file, literal), so widening it in place
+# would turn every new hit into an "unclassified" row at once. The bean's
+# condition was "widen only with the triage classes extended alongside", so
+# the wide scan carries its own provisional triage and its own ratchet:
+#
+#   blind spot 1 (quotes required)   -> quoted AND bare literals, tagged `form`
+#   blind spot 2 (A/B prefix pinned) -> every muon-shaped literal 1.10997859…,
+#                                       tagged `family` A/B (retired) or C
+#   blind spot 3 (computations/ only)-> every root in `_WIDE_ROOTS`
+#
+# Each hit is tagged `location` = code | prose (comment or docstring, via the
+# sibling `q0_hardcoded_pin_audit.strip_comments_and_docstrings`, so the two
+# audits agree on what counts as prose) and `status` = faithful | divergent
+# against the canonical pin. `triage` is the ledger class when the
+# classification ledger already has the (file, literal) row, and otherwise a
+# PROVISIONAL class marked with `?`:
+#
+#   c?  prose only                  (documentation; not a defect)
+#   b?  file declares Q0_ROLE = "auditor" or a `reference-literal-intentional`
+#       marker, or is an audit (an `audits/` directory, or `_audit` / `census`
+#       in its name)                (names a value in order to detect it)
+#   d?  under a `tests/` directory  (pinned expectation)
+#   g   generated mirror (`qou-mass/src/qou_mass/_internal`; never hand-edit)
+#   a?  everything else in code     (candidate defect: confirm per file)
+#
+# A `?` class is a READ QUEUE, not a verdict, for the same reason the ledger
+# exists. The ratchet counts only divergent `a?` hits in code: that is the
+# population a new careless transcription lands in.
+# ---------------------------------------------------------------------------
+
+#: Roots scanned by the wide pass (repo-relative). `docs/audits/scripts` is the
+#: one the bean singles out: it emits committed witnesses and was unscanned.
+_WIDE_ROOTS = ("computations", "docs/audits/scripts", "tools", "tests",
+               "probes", "qou-mass", "scripts")
+_WIDE_SKIP_PARTS = {"_deprecated", "fsh-guts", "worktrees", "node_modules",
+                    ".lake", "__pycache__"}
+#: Muon-shaped: 1.10997859 then at least 4 more digits (14 chars, the same
+#: floor as `_MIN_LEN`). The proton pin is 1.10997858…, so it never matches.
+_WIDE_LITERAL = re.compile(r"(?<![0-9.])1\.10997859[0-9]{4,}")
+_GENERATED_PREFIX = "qou-mass/src/qou_mass/_internal/"
+_LEDGER = HERE / "q0-literal-classification.json"
+#: Rows for sites only the wide pass sees (class e = not a q0 at all).
+_WIDE_LEDGER = HERE / "q0-literal-classification-wide.json"
+
+#: Ratchet for the wide pass: divergent `a?` literals in CODE. Recorded from
+#: the first run (2026-12-21, main 0017a91afe), deliberately, not as a side
+#: effect of widening; drains as sites are migrated or triaged into the ledger.
+#: 31 -> 0 (2026-12-21): every one triaged into the main ledger or
+#: `q0-literal-classification-wide.json`. Any new untriaged site now fails.
+BASELINE_WIDE_UNTRIAGED = 0
+
+
+def _family(lit: str) -> str:
+    if lit.startswith("1.10997859555"):
+        return "A/B (retired)"
+    if lit.startswith("1.10997859564"):
+        return "C (canonical)"
+    return "other"
+
+
+def _ledger_classes() -> dict:
+    """(file, literal) -> class, from the main ledger and the wide-only one."""
+    out: dict = {}
+    for path in (_LEDGER, _WIDE_LEDGER):
+        try:
+            rows = json.loads(path.read_text(encoding="utf-8"))["entries"]
+        except Exception:  # noqa: BLE001
+            continue
+        out.update({(r["file"], r["literal"]): r["class"] for r in rows})
+    return out
+
+
+def scan_wide() -> dict:
+    """Every muon-shaped q0 literal, quoted or bare, in every `_WIDE_ROOTS`."""
+    from q0_hardcoded_pin_audit import strip_comments_and_docstrings  # noqa: PLC0415
+    canon = _q0_value_for_anchor("muon") or ""
+    if not canon:
+        raise RuntimeError("cannot load the canonical muon pin to compare against")
+    repo = HERE.parents[1]
+    ledger = _ledger_classes()
+    hits = []
+    for root in _WIDE_ROOTS:
+        base = repo / root
+        if not base.is_dir():
+            continue
+        for p in sorted(base.rglob("*.py")):
+            rel = p.relative_to(repo)
+            if _WIDE_SKIP_PARTS & set(rel.parts):
+                continue
+            try:
+                src = p.read_text(encoding="utf-8", errors="replace")
+            except Exception:  # noqa: BLE001
+                continue
+            if not _WIDE_LITERAL.search(src):
+                continue
+            code = strip_comments_and_docstrings(src)
+            code_lits = set(_WIDE_LITERAL.findall(code))
+            role_b = ('Q0_ROLE = "auditor"' in src
+                      or "reference-literal-intentional" in src
+                      or "audits" in rel.parts
+                      or any(w in p.stem for w in ("_audit", "census")))
+            seen = set()
+            for m in _WIDE_LITERAL.finditer(src):
+                lit = m.group(0)
+                prev = src[m.start() - 1] if m.start() else ""
+                form = "quoted" if prev in "\"'" else "bare"
+                key = (lit, form)
+                if key in seen:
+                    continue
+                seen.add(key)
+                srel = str(rel)
+                location = "code" if lit in code_lits else "prose"
+                status = "faithful" if _acceptable(lit, canon) else "divergent"
+                if (srel, lit) in ledger:
+                    triage = ledger[(srel, lit)]
+                elif srel.startswith(_GENERATED_PREFIX):
+                    triage = "g"
+                elif location == "prose":
+                    triage = "c?"
+                elif role_b:
+                    triage = "b?"
+                elif "tests" in rel.parts:
+                    triage = "d?"
+                else:
+                    triage = "a?"
+                hits.append({"file": srel, "literal": lit, "form": form,
+                             "family": _family(lit), "location": location,
+                             "status": status, "triage": triage})
+    return {"canonical": canon, "hits": hits}
+
+
+def _wide_summary(hits: list) -> dict:
+    def count(key):
+        out: dict = defaultdict(int)
+        for h in hits:
+            out[h[key]] += 1
+        return dict(sorted(out.items()))
+    untriaged = [h for h in hits if h["triage"] == "a?"
+                 and h["location"] == "code" and h["status"] == "divergent"]
+    legacy_visible = [h for h in hits if h["form"] == "quoted"
+                      and h["literal"].startswith("1.10997859555")
+                      and h["file"].startswith("computations/")]
+    return {
+        "roots": list(_WIDE_ROOTS),
+        "hit_count": len(hits),
+        "files": len({h["file"] for h in hits}),
+        "by_form": count("form"),
+        "by_family": count("family"),
+        "by_location": count("location"),
+        "by_status": count("status"),
+        "by_triage": count("triage"),
+        "by_root": dict(sorted(
+            ((r, sum(1 for h in hits if h["file"].startswith(r + "/")))
+             for r in _WIDE_ROOTS), key=lambda kv: kv[0])),
+        "visible_to_legacy_pattern": len(legacy_visible),
+        "untriaged_code_divergent": len(untriaged),
+        "baseline_untriaged": BASELINE_WIDE_UNTRIAGED,
+    }
+
+
 def _self_test() -> int:
     """Prove the ratchet fires WITHOUT writing a witness.
 
@@ -270,6 +448,12 @@ def _self_test() -> int:
     print(f"self-test: {n} divergent literals")
     print(f"  ratchet FIRES at baseline {n - 1}: {fires}  (expect True)")
     print(f"  ratchet HOLDS at baseline {n}:     {holds}  (expect True)")
+    w = _wide_summary(scan_wide()["hits"])["untriaged_code_divergent"]
+    w_fires = ratchet_fires(w, w - 1)
+    w_holds = not ratchet_fires(w, w)
+    print(f"  wide pass: {w} untriaged divergent; fires at {w - 1}: {w_fires}, "
+          f"holds at {w}: {w_holds}  (expect True, True)")
+    fires, holds = fires and w_fires, holds and w_holds
     agree = "" if BASELINE_DIVERGENT == n else f"  <-- DISAGREES with live {n}"
     print(f"  BASELINE_DIVERGENT in source: {BASELINE_DIVERGENT}{agree}")
     print("  no witness written")
@@ -312,6 +496,17 @@ def main(argv: list[str] | None = None) -> int:
         if len(grp) > 6:
             print(f"      … and {len(grp) - 6} more")
 
+    wide_hits = scan_wide()["hits"]
+    wide = _wide_summary(wide_hits)
+    wide_grew = ratchet_fires(wide["untriaged_code_divergent"],
+                              BASELINE_WIDE_UNTRIAGED)
+    print(f"\n  WIDE pass (quoted + bare, A/B + C, {len(_WIDE_ROOTS)} roots): "
+          f"{wide['hit_count']} literals in {wide['files']} files; "
+          f"{wide['visible_to_legacy_pattern']} visible to the legacy pattern")
+    print(f"    by triage: {wide['by_triage']}")
+    print(f"    untriaged divergent in code (a?): "
+          f"{wide['untriaged_code_divergent']}  (baseline {BASELINE_WIDE_UNTRIAGED})")
+
     grew = ratchet_fires(n_div, BASELINE_DIVERGENT)
     assertions = [
         {"name": "1_divergent_set_has_not_grown", "passed": not grew,
@@ -323,6 +518,14 @@ def main(argv: list[str] | None = None) -> int:
                    f"({sorted(divergent)}). More than one means the corpus "
                    "carries mutually inconsistent hardcoded pins, not a single "
                    "stale value -- which is the finding."},
+        {"name": "3_wide_untriaged_set_has_not_grown", "passed": not wide_grew,
+         "detail": f"{wide['untriaged_code_divergent']} divergent muon-shaped "
+                   f"literals in CODE with provisional class a? (wide pass: "
+                   f"quoted and bare, A/B and C families, roots "
+                   f"{', '.join(_WIDE_ROOTS)}) vs baseline "
+                   f"{BASELINE_WIDE_UNTRIAGED}. Growth means a new site "
+                   "transcribed a muon q0 that no ledger row or triage rule "
+                   "explains (bean qou-2whe)."},
     ]
     all_passed = all(a["passed"] for a in assertions)
 
@@ -364,6 +567,11 @@ def main(argv: list[str] | None = None) -> int:
             "divergent_count": n_div,
             "baseline_divergent": BASELINE_DIVERGENT,
             "families": {str(k): v for k, v in sorted(divergent.items())},
+            # Prose-only (`c?`) hits are counted in the summary but not
+            # listed: they are documentation, and listing ~300 of them would
+            # bury the code hits a reader needs.
+            "wide_scan": {**wide, "hits": [h for h in wide_hits
+                                           if h["triage"] != "c?"]},
             "caveat_not_split_source_vs_doc": (
                 "This count is SITES, not defects. It has NOT been split into "
                 "code that computes with the literal versus documentation, "
@@ -400,6 +608,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.strict and grew:
         print(f"STRICT: divergent set grew {BASELINE_DIVERGENT} -> {n_div}",
               file=sys.stderr)
+        return 1
+    if args.strict and wide_grew:
+        print(f"STRICT: wide untriaged set grew {BASELINE_WIDE_UNTRIAGED} -> "
+              f"{wide['untriaged_code_divergent']}", file=sys.stderr)
         return 1
     return 0
 

@@ -1,0 +1,145 @@
+{
+  "bean": "qou-zf2c",
+  "preregistration": "computations/benchmarks/PREREGISTRATION_noble_ie_zf2c.md",
+  "O1": [
+    {
+      "Z": 2,
+      "symbol": "He",
+      "IE": "24.587389011",
+      "left": "H",
+      "right": "Li",
+      "local_max": true
+    },
+    {
+      "Z": 10,
+      "symbol": "Ne",
+      "IE": "21.564541",
+      "left": "F",
+      "right": "Na",
+      "local_max": true
+    },
+    {
+      "Z": 18,
+      "symbol": "Ar",
+      "IE": "15.7596119",
+      "left": "Cl",
+      "right": "K",
+      "local_max": true
+    },
+    {
+      "Z": 36,
+      "symbol": "Kr",
+      "IE": "13.9996055",
+      "left": "Br",
+      "right": "Rb",
+      "local_max": true
+    },
+    {
+      "Z": 54,
+      "symbol": "Xe",
+      "IE": "12.1298437",
+      "left": "I",
+      "right": "Cs",
+      "local_max": true
+    },
+    {
+      "Z": 86,
+      "symbol": "Rn",
+      "IE": "10.74850",
+      "left": "At",
+      "right": "Fr",
+      "local_max": true
+    }
+  ],
+  "O1_pass": true,
+  "O2": [
+    {
+      "period": "1-2",
+      "period_max_atom": "He",
+      "noble": "He",
+      "passed": true
+    },
+    {
+      "period": "3-10",
+      "period_max_atom": "Ne",
+      "noble": "Ne",
+      "passed": true
+    },
+    {
+      "period": "11-18",
+      "period_max_atom": "Ar",
+      "noble": "Ar",
+      "passed": true
+    },
+    {
+      "period": "19-36",
+      "period_max_atom": "Kr",
+      "noble": "Kr",
+      "passed": true
+    },
+    {
+      "period": "37-54",
+      "period_max_atom": "Xe",
+      "noble": "Xe",
+      "passed": true
+    },
+    {
+      "period": "55-86",
+      "period_max_atom": "Rn",
+      "noble": "Rn",
+      "passed": true
+    }
+  ],
+  "O2_pass": true,
+  "O3_unscored": {
+    "runner_up_per_period": [
+      {
+        "period": "1-2",
+        "runner_up": "H",
+        "runner_up_IE": "13.598434599702"
+      },
+      {
+        "period": "3-10",
+        "runner_up": "F",
+        "runner_up_IE": "17.42282"
+      },
+      {
+        "period": "11-18",
+        "runner_up": "Cl",
+        "runner_up_IE": "12.967633"
+      },
+      {
+        "period": "19-36",
+        "runner_up": "Br",
+        "runner_up_IE": "11.81381"
+      },
+      {
+        "period": "37-54",
+        "runner_up": "I",
+        "runner_up_IE": "10.451236"
+      },
+      {
+        "period": "55-86",
+        "runner_up": "Hg",
+        "runner_up_IE": "10.437504"
+      }
+    ],
+    "closed_d": {
+      "Zn": {
+        "IE": "9.394197",
+        "period_max": false,
+        "local_max": true
+      },
+      "Cd": {
+        "IE": "8.993820",
+        "period_max": false,
+        "local_max": true
+      },
+      "Hg": {
+        "IE": "10.437504",
+        "period_max": false,
+        "local_max": true
+      }
+    }
+  }
+}

@@ -469,6 +469,24 @@ const WITNESS_FIXTURE = JSON.stringify({
  */
 const STRONG_MATCH_DECIMALS = 10;
 
+/** A literal carried by more witnesses than this is a shared constant (q0,
+ *  8G, z at the pin), not evidence that any one of them is the block's source.
+ *  `--suggest` reports such literals and never picks a witness with them. */
+export const MAX_EVIDENCE_WITNESSES = 3;
+
+/** Split a block's literals into shared constants and literals that can
+ *  serve as evidence of a source, by how many witnesses carry each. */
+export function partitionEvidence(
+  lits: string[],
+  cover: Map<string, Set<string>>,
+): { common: string[]; evidence: string[] } {
+  const n = (l: string) => cover.get(l)?.size ?? 0;
+  return {
+    common: lits.filter((l) => n(l) > MAX_EVIDENCE_WITNESSES),
+    evidence: lits.filter((l) => n(l) <= MAX_EVIDENCE_WITNESSES),
+  };
+}
+
 export function coverageTag(
   covered: number,
   total: number,
@@ -605,8 +623,18 @@ function selftest(): number {
     console.log(`  ${ok ? "ok  " : "FAIL"}  ${name}${ok ? "" : ` (got ${got}, want ${want})`}`);
   }
 
+  // q0 alone: carried by thousands of witnesses -> COMMON, not coverable.
+  {
+    const ws = (k: number) => new Set(Array.from({ length: k }, (_, i) => `w${i}`));
+    const cov = new Map([["1.10998", ws(200)], ["2.12258250945", ws(1)], ["7.32772", ws(4)], ["0.5904", ws(3)]]);
+    const { common, evidence } = partitionEvidence([...cov.keys()], cov);
+    const ok = common.join() === "1.10998,7.32772" && evidence.join() === "2.12258250945,0.5904";
+    bad += ok ? 0 : 1;
+    console.log(`  ${ok ? "ok  " : "FAIL"}  a literal in >${MAX_EVIDENCE_WITNESSES} witnesses (q0, 8G) is COMMON, not evidence`);
+  }
+
   const total = matchCases.length + scopeCases.length + attributionCases.length
-    + tagCases.length + 2;
+    + tagCases.length + 3;
   console.log(
     `selftest: ${total - bad}/${total}` +
       (bad ? "" : " — sources a literal the witness carries, flags one it does not,"
@@ -780,10 +808,11 @@ function main(): number {
     let uniqueSrc = 0;
     let weak = 0;
     let ambiguous = 0;
+    let commonOnly = 0;
     for (const { block, findings } of failing) {
       if (!findings.some((f) => f.detector === "no-witness-declared")) continue;
-      const lits = [...new Set(scopedLiterals(block.md).map((l) => l.lit))];
-      if (!lits.length) continue;
+      const allLits = [...new Set(scopedLiterals(block.md).map((l) => l.lit))];
+      if (!allLits.length) continue;
       const keyOf = (l: string) => {
         const [a, b] = l.split(".");
         return `${a}.${b.slice(0, MIN_DECIMALS)}`;
@@ -808,7 +837,24 @@ function main(): number {
         }
         return out;
       };
-      const cover = new Map(lits.map((l) => [l, witnessesFor(l)]));
+      // COMMON values are not evidence of a source. A literal that more than
+      // MAX_EVIDENCE_WITNESSES witnesses carry cannot point at any one of
+      // them. The case that motivated this is q0: every witness stamps it
+      // (`q0Value`, `q0`, `q_0`, `parameters.q_str`, … over 4,000 fields), so
+      // a block that quotes only q0 was "fully coverable" by whichever witness
+      // the greedy cover reached first. The two largest candidate groups on
+      // 2026-12-19 (yekutieli-volume-join, mass-table-comprehensive, 35 blocks)
+      // were exactly that, and a field-by-field check confirmed 0 of 35. The
+      // same rule removes 8G, z at the proton pin and other shared constants.
+      // Common literals are reported, never used to pick a witness.
+      const allCover = new Map(allLits.map((l) => [l, witnessesFor(l)]));
+      const { common, evidence: lits } = partitionEvidence(allLits, allCover);
+      if (!lits.length) {
+        commonOnly++;
+        console.log(`  ${"COMMON".padEnd(9)}  ${block.label || block.root}  (${common.length} literal(s), each in >${MAX_EVIDENCE_WITNESSES} witnesses: ${common.slice(0, 3).join(", ")})`);
+        continue;
+      }
+      const cover = new Map(lits.map((l) => [l, allCover.get(l)!]));
       let uncovered = new Set(lits.filter((l) => cover.get(l)!.size > 0));
       const missing = lits.filter((l) => cover.get(l)!.size === 0);
       const chosen: Array<[string, number]> = [];
@@ -889,6 +935,7 @@ function main(): number {
       + `\n    ${weak} WEAK       one candidate, but too few decimals to be evidence`
       + `\n    ${ambiguous} AMBIGUOUS  some literal occurs in several witnesses; the cover picks one arbitrarily`
       + `\n  ${partial} partial, ${orphan} orphan`
+      + `\n  ${commonOnly} COMMON     every literal is a shared constant (q0, 8G, …) carried by >${MAX_EVIDENCE_WITNESSES} witnesses: nothing to link`
       + `\n\n  Only the first two are actionable. Declaring an AMBIGUOUS block attaches a`
       + `\n  source that merely happens to contain the number — and it passes this axis`
       + `\n  permanently afterwards, because the axis only checks containment.`,
