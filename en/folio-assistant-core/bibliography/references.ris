@@ -3036,6 +3036,15 @@ AB  - We associate Popa systems (= standard invariants of subfactors ) to the ям
 ER  - 
 
 TY  - JOUR
+ID  - banica1998-quantum-subfactors
+AU  - Banica, Teodor
+TI  - Representations of compact quantum groups and subfactors
+PY  - 1998
+DA  - 1998
+UR  - https://arxiv.org/abs/math/9804015
+ER  - 
+
+TY  - JOUR
 ID  - banica-vergnioux2008-growth-estimates
 AU  - Banica, Teodor
 AU  - Vergnioux, Roland
@@ -23601,6 +23610,21 @@ EP  - 192
 ER  - 
 
 TY  - JOUR
+ID  - kesten1959
+AU  - Kesten, Harry
+TI  - Symmetric random walks on groups
+T2  - Transactions of the American Mathematical Society
+PY  - 1959
+DA  - 1959
+VL  - 92
+IS  - 2
+SP  - 336
+EP  - 354
+DO  - 10.1090/S0002-9947-1959-0109367-6
+UR  - https://www.ams.org/tran/1959-092-02/S0002-9947-1959-0109367-6/
+ER  - 
+
+TY  - JOUR
 ID  - khalkhali2007
 AU  - Khalkhali, M.
 TI  - Lectures on Noncommutative Geometry
@@ -33006,6 +33030,18 @@ TI  - The theory of topological commutative groups
 T2  - Annals of Mathematics
 PY  - 1934
 DA  - 1934
+ER  - 
+
+TY  - JOUR
+ID  - popa1994
+AU  - Popa, Sorin
+TI  - Classification of amenable subfactors of type II
+T2  - Acta Mathematica
+PY  - 1994
+DA  - 1994
+VL  - 172
+SP  - 163
+EP  - 255
 ER  - 
 
 TY  - JOUR

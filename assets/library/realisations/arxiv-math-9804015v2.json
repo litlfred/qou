@@ -322,8 +322,23 @@
    "remark": 4
   },
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mechanics-of-the-aether",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9c307f8d4148c41742d6cf72df9e0e38a9a2d96d/folio/quantum-observable-universe/mechanics-of-the-aether"
+    }
+   ]
   }
+ },
+ "source": {
+  "title": "Representations of compact quantum groups and subfactors",
+  "reference": "banica1998-quantum-subfactors",
+  "authors": [
+   "Teodor Banica"
+  ],
+  "issued": "1998",
+  "url": "https://arxiv.org/abs/math/9804015"
  }
 }

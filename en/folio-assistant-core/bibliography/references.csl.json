@@ -6059,6 +6059,27 @@
     "note": "arXiv:math/9804015"
   },
   {
+    "id": "banica1998-quantum-subfactors",
+    "type": "article",
+    "title": "Representations of compact quantum groups and subfactors",
+    "author": [
+      {
+        "family": "Banica",
+        "given": "Teodor"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/math/9804015",
+    "number": "arXiv:math/9804015v2",
+    "note": "Metadata read from page 1 of the held text (library/arxiv-math-9804015v2): arXiv:math/9804015v2 [math.QA], 28 Oct 1998. Section 6 (Theorem 6.1, Proposition 6.1, Corollary 6.2) is the Kesten-type result. HUMAN-REVIEW: unreviewed."
+  },
+  {
     "id": "banica-vergnioux2008-growth-estimates",
     "type": "article",
     "title": "Growth estimates for discrete quantum groups",
@@ -48512,6 +48533,31 @@
     "note": "Introduces the q-deformed hook walk: a Markov chain on Young diagrams whose stationary measure is the q-Plancherel measure. The transition kernel projects step-by-step onto each partition, with branching weights determined by q-hook products."
   },
   {
+    "id": "kesten1959",
+    "type": "article-journal",
+    "title": "Symmetric random walks on groups",
+    "author": [
+      {
+        "family": "Kesten",
+        "given": "Harry"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1959
+        ]
+      ]
+    },
+    "container-title": "Transactions of the American Mathematical Society",
+    "volume": "92",
+    "issue": "2",
+    "page": "336-354",
+    "DOI": "10.1090/S0002-9947-1959-0109367-6",
+    "URL": "https://www.ams.org/tran/1959-092-02/S0002-9947-1959-0109367-6/",
+    "note": "Metadata from the AMS landing page (checked 2026-12-13). Not held in library/. HUMAN-REVIEW: unreviewed."
+  },
+  {
     "id": "khalkhali2007",
     "type": "article",
     "title": "Lectures on Noncommutative Geometry",
@@ -68995,6 +69041,28 @@
     },
     "container-title": "Annals of Mathematics",
     "note": "Cited from braids-and-knots/pontryagin-dual-coxeter-character.ts, whose own label is def:pontryagin-dual-coxeter-character and which pairs it with [hewitt-ross1979] — the block IS the Pontryagin-duality construction, which is the identification evidence. Year 1934 from the key. UNVERIFIED: volume, issue and page range — omitted rather than guessed. Registered by the dangling-citation drain, bean qou-ghy5."
+  },
+  {
+    "id": "popa1994",
+    "type": "article-journal",
+    "title": "Classification of amenable subfactors of type II",
+    "author": [
+      {
+        "family": "Popa",
+        "given": "Sorin"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1994
+        ]
+      ]
+    },
+    "container-title": "Acta Mathematica",
+    "volume": "172",
+    "page": "163-255",
+    "note": "Metadata copied from reference [19] of Banica, arXiv:math/9804015v2 (held at library/arxiv-math-9804015v2). Not held in library/. HUMAN-REVIEW: unreviewed."
   },
   {
     "id": "porta-shaul-yekutieli2014-completion-torsion",

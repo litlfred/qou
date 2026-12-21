@@ -682,8 +682,8 @@
    "provenance": {
     "file": "computations/alpha-em-4pi-fixed-point-solve.witness.json",
     "path": "data.CODATA_alpha_inv",
-    "commitSha": "83944e9604a8479469f15358485e89e70807788a",
-    "scriptHash": "8d2082170043"
+    "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+    "scriptHash": "01111f66f19b"
    }
   },
   {
@@ -698,8 +698,8 @@
    "provenance": {
     "file": "computations/alpha-em-4pi-fixed-point-solve.witness.json",
     "path": "data.experimental_sigma_ppb",
-    "commitSha": "83944e9604a8479469f15358485e89e70807788a",
-    "scriptHash": "8d2082170043"
+    "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+    "scriptHash": "01111f66f19b"
    }
   },
   {
@@ -714,8 +714,8 @@
    "provenance": {
     "file": "computations/alpha-em-4pi-fixed-point-solve.witness.json",
     "path": "data.forms_solved.A_quadratic.residual_ppb",
-    "commitSha": "83944e9604a8479469f15358485e89e70807788a",
-    "scriptHash": "8d2082170043"
+    "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+    "scriptHash": "01111f66f19b"
    }
   },
   {
@@ -730,8 +730,8 @@
    "provenance": {
     "file": "computations/alpha-em-4pi-fixed-point-solve.witness.json",
     "path": "data.forms_solved.B_cubic_schwinger.ratio_to_sigma",
-    "commitSha": "83944e9604a8479469f15358485e89e70807788a",
-    "scriptHash": "8d2082170043"
+    "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+    "scriptHash": "01111f66f19b"
    }
   },
   {
@@ -746,8 +746,8 @@
    "provenance": {
     "file": "computations/alpha-em-4pi-fixed-point-solve.witness.json",
     "path": "data.forms_solved.B_cubic_schwinger.residual_ppb",
-    "commitSha": "83944e9604a8479469f15358485e89e70807788a",
-    "scriptHash": "8d2082170043"
+    "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+    "scriptHash": "01111f66f19b"
    }
   },
   {

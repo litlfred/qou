@@ -72413,7 +72413,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-20T20:30:00Z",
-      "updatedAt": "2026-12-20T20:30:00Z",
+      "updatedAt": "2026-12-20T23:00:00Z",
       "preview": "`python3 scripts/matrix-use-ratchet.py --check` on main reports 9 NEW entries\n(33772 vs baseline 33534) in five files that merged without a baseline row:\n\n| File | type | literal | Case (skills/local/matrix-to-end.md) |\n|---|---|---|---|\n| QOU/MassTheory/FlipSymmetryGenInverse.lean (PR 15821) | 15 | 0 | 1 (generic ring) for the inverse lemmas; residual 5 is case 3 |\n| QOU/MassTheory/NucleonAetherL",
       "file": "beans/defs/qou-mx63--unbaselined-matrix-use-entries-on-main.md",
       "page": "qou-mx63/"
