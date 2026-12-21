@@ -4049,6 +4049,8 @@ import QOU.Transcendental.Bridges.Periods.QuantumDilog
 import QOU.Transcendental.Bridges.Periods.VolumeConjectureFourOne
 import QOU.Transcendental.Bridges.Periods.Zeta
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL
+import QOU.Transcendental.BringsSurface.AdelicPersistenceL.RiemannHypothesis50a1OfPersistence
+import QOU.Transcendental.BringsSurface.AdelicPersistenceL.DatumHasseOnTable
 import QOU.Transcendental.BringsSurface.BringHasseLocalZeta
 import QOU.Transcendental.BringsSurface.BringLatticeSpanReal
 import QOU.Transcendental.BringsSurface.BringUTContactChirality
