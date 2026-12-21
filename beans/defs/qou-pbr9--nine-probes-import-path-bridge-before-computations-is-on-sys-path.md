@@ -23,3 +23,5 @@ Each probe runs directly, its witness is regenerated, and the r5full change is e
 
 ## 2026-12-21T22:28Z (thread "Work the backlog, lane 1 of 3 (evening)")
 PR #16971 fixes eight of the nine and regenerates their witnesses (values agree to about 50 digits). Left: r5full_anchor_gate_divisibility_probe. It reads symbolic_ratio from computations/atom-nf-symbolic-D.witness.json, and against the current file the (q+1) exponent in the denominator is no longer 5. Its argument needs re-reading against the current ratio before its import is fixed. forward_vs_average_step/tables also still fails to start.
+
+Measured: the current ratio's denominator factors as 192·q^18·(q²+1)³·(q⁶ − q⁵ + 2q⁴ − 2q³ + 2q² − 2q + 1), numerator 51 terms (committed r5full witness, 2026-09-04: 32·q^1327·(q+1)⁵·(same sextic), 83 terms). The J(6_2) sextic is still in the denominator; the reading "(q+1)^(n−1) is the omitted normalisation" no longer applies as written.
