@@ -1420,6 +1420,7 @@ import QOU.PreTranscription.T0TraceGluing
 import QOU.PreTranscription.T0TraceProjection
 import QOU.PreTranscription.T0EvaluationPresheaf
 import QOU.PreTranscription.T1RelationQuotientPresheaf
+import QOU.PreTranscription.T0EvaluationUnique
 import QOU.BringsSurface.BringQuadric
 import QOU.Core.VanDerPutReversatAlgebra
 import QOU.Core.VirtualProjection
