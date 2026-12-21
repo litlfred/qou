@@ -5777,6 +5777,9 @@ import QOU.Transcendental.Nuclear.TwoChannelTotalBindingFloor.ConvexTotalBinding
 import QOU.Transcendental.Nuclear.TwoChannelTotalBindingFloor.NoTOddRescalingReachesTarget
 import QOU.Transcendental.Nuclear.TwoChannelTotalBindingFloor.ReachingTargetForcesOverUnitSum
 import QOU.Transcendental.Nuclear.UniformShuntPressure
+import QOU.Transcendental.Nuclear.UniformShuntPressure.ShuntRayleighSetEq
+import QOU.Transcendental.Nuclear.UniformShuntPressure.Lam0Shunt
+import QOU.Transcendental.Nuclear.UniformShuntPressure.ShuntQuotientSub
 import QOU.Transcendental.Nuclear.UnitaryLineNoEnergy
 import QOU.Transcendental.Nuclear.V23GapOrder
 import QOU.Transcendental.Nuclear.WeightSpaceNucleonReal
