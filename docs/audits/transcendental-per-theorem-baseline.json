@@ -143,7 +143,7 @@
   "QOU/Transcendental/BraidsAndKnots/BindingScaleCandidates.lean": 1,
   "QOU/Transcendental/BraidsAndKnots/BlockResidues.lean": 12,
   "QOU/Transcendental/BraidsAndKnots/BondCutSymmetryFibreTowerBound.lean": 1,
-  "QOU/Transcendental/BraidsAndKnots/BondCutSymmetryLogBound.lean": 4,
+  "QOU/Transcendental/BraidsAndKnots/BondCutSymmetryLogBound.lean": 1,
   "QOU/Transcendental/BraidsAndKnots/BondCutSymmetryNoSignDefiniteLogBound.lean": 1,
   "QOU/Transcendental/BraidsAndKnots/BringFiberActionInstance.lean": 6,
   "QOU/Transcendental/BraidsAndKnots/Cl3Zeta5PslqIndependence.lean": 0,
