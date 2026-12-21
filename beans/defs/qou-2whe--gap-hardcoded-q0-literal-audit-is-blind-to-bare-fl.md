@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T11:24:04Z
-updated_at: 2026-12-21T11:20:00Z
+updated_at: 2026-12-21T11:55:00Z
 parent: qou-2002
 ---
 
@@ -108,3 +108,6 @@ The audit is not wired into precision-gates.sh or staleness-gates.sh, and a fres
 
 ## 2026-12-21 claimed (thread "Work the backlog, lane 1 of 3")
 Widening the audit with triage classes extended alongside (tooling PR; no content change).
+
+## 2026-12-21 PR #16844 (head 617b4542b4587da4f3fb21f64184b123c06efec4)
+Wide pass scan_wide(): quoted+bare, A/B+C, 7 roots; legacy scan() unchanged (ledger keys on it). First run: 464 literals / 301 files (legacy sees 114); 31 divergent untriaged code sites (a?) = new ratchet. Close this bean when #16844 merges; the 31 a? sites are the follow-on read queue.
