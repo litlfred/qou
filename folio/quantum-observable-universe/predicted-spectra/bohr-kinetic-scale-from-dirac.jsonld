@@ -17,7 +17,10 @@
     "papers/quantum-observable-universe/blocks/prop-dirac-coulomb-large-component",
     "papers/quantum-observable-universe/blocks/cor-bohr-model-physical-scale",
     "papers/quantum-observable-universe/blocks/conj-bohr-model-closure",
-    "papers/quantum-observable-universe/blocks/def-three-calibration-discipline"
+    "papers/quantum-observable-universe/blocks/def-three-calibration-discipline",
+    "papers/quantum-observable-universe/blocks/cor-vacuum-ring",
+    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
+    "papers/quantum-observable-universe/blocks/rem-dirac-operator-origin"
   ],
   "tags": [
     "hydrogen",
