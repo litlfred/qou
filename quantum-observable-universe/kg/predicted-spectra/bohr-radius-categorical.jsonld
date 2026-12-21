@@ -13,6 +13,12 @@
   "label": "conj:bohr-radius-categorical",
   "kind": "conjecture",
   "title": "Categorical Bohr radius $a_0^{\\mathrm{cat}} = \\hbar/(m_e c\\,\\alpha_{EM})$ (transported from QED virial-balance; categorical derivation open)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bohr-model-from-scale-balance",
+    "papers/quantum-observable-universe/blocks/cor-bohr-model-physical-scale",
+    "papers/quantum-observable-universe/blocks/conj-bohr-model-closure",
+    "papers/quantum-observable-universe/blocks/cor-bohr-kinetic-scale-from-dirac"
+  ],
   "tags": [
     "bohr-radius",
     "virial-theorem",

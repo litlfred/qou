@@ -7225,6 +7225,25 @@
       "bibo:doi": "10.1515/9781400881420"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/birman-lubotzky-mccarthy1983",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Abelian and solvable subgroups of the mapping class groups",
+      "dcterms:creator": [
+        "Birman, Joan S.",
+        "Lubotzky, Alex",
+        "McCarthy, John"
+      ],
+      "dcterms:issued": "1983",
+      "dcterms:isPartOf": "Duke Mathematical Journal",
+      "bibo:volume": "50",
+      "bibo:issue": "4",
+      "bibo:pages": "1107-1120",
+      "bibo:doi": "10.1215/S0012-7094-83-05046-9"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/birman-williams1983",
       "@type": [
         "fabio:Work",
@@ -7330,6 +7349,25 @@
       "dcterms:isPartOf": "Geometry & Topology",
       "bibo:volume": "10",
       "bibo:pages": "1425-1452"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/birman-gebhardt-gonzalez-meneses2007",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Conjugacy in Garside groups III: periodic braids",
+      "dcterms:creator": [
+        "Birman, Joan S.",
+        "Gebhardt, Volker",
+        "González-Meneses, Juan"
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:isPartOf": "Groups, Geometry, and Dynamics",
+      "bibo:volume": "1",
+      "bibo:issue": "3",
+      "bibo:pages": "221-279",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0609616"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/birman-menasco2008",
@@ -8240,6 +8278,24 @@
       ],
       "dcterms:issued": "1969",
       "dcterms:publisher": "W. A. Benjamin"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bohr1913",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On the Constitution of Atoms and Molecules",
+      "dcterms:creator": [
+        "Bohr, N."
+      ],
+      "dcterms:issued": "1913",
+      "dcterms:isPartOf": "Philosophical Magazine",
+      "bibo:volume": "26",
+      "bibo:issue": "151",
+      "bibo:pages": "1-25",
+      "bibo:doi": "10.1080/14786441308634955",
+      "dcterms:identifier": "https://doi.org/10.1080/14786441308634955"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bohr-wheeler1939",
@@ -16778,6 +16834,24 @@
       "dcterms:identifier": "https://doi.org/10.1112/plms/s3-54.1.57"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/dirac1928",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The quantum theory of the electron",
+      "dcterms:creator": [
+        "Dirac, P. A. M."
+      ],
+      "dcterms:issued": "1928",
+      "dcterms:isPartOf": "Proceedings of the Royal Society of London. Series A",
+      "bibo:volume": "117",
+      "bibo:issue": "778",
+      "bibo:pages": "610-624",
+      "bibo:doi": "10.1098/rspa.1928.0023",
+      "dcterms:identifier": "https://doi.org/10.1098/rspa.1928.0023"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/dirac1939",
       "@type": [
         "fabio:Work",
@@ -20603,6 +20677,25 @@
       "bibo:issue": "6",
       "bibo:pages": "865-930",
       "dcterms:identifier": "https://arxiv.org/abs/math/0311245"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/foldy-wouthuysen1950",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On the Dirac theory of spin 1/2 particles and its non-relativistic limit",
+      "dcterms:creator": [
+        "Foldy, Leslie L.",
+        "Wouthuysen, Siegfried A."
+      ],
+      "dcterms:issued": "1950",
+      "dcterms:isPartOf": "Physical Review",
+      "bibo:volume": "78",
+      "bibo:issue": "1",
+      "bibo:pages": "29-36",
+      "bibo:doi": "10.1103/PhysRev.78.29",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRev.78.29"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/fomin1994",
@@ -25013,6 +25106,24 @@
       "dcterms:publisher": "Cambridge University Press",
       "bibo:doi": "10.1017/CBO9780511629143",
       "bibo:isbn": "978-0521312059"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/gonzalez-meneses-wiest2004",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On the structure of the centralizer of a braid",
+      "dcterms:creator": [
+        "González-Meneses, Juan",
+        "Wiest, Bert"
+      ],
+      "dcterms:issued": "2004",
+      "dcterms:isPartOf": "Annales scientifiques de l'École Normale Supérieure",
+      "bibo:volume": "37",
+      "bibo:issue": "5",
+      "bibo:pages": "729-757",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0305156"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/gonzalez-meneses-manchon2013",
@@ -29914,6 +30025,20 @@
       "dcterms:abstract": "We continue the study undertaken in [DV] of the exceptional Jordan algebra J = J8 3 as (part of) the ﬁnite-dimensional quantum algebra in an almost classical space-time approach to particle physics. Along with reviewing known properties of J and of the associated exceptional Lie groups we argue that the symmetry of the model can be deduced from the Borel-de Siebenthal theory of maximal connected subgroups of simple compact Lie groups. ∗Updated version of IHES/P/17/03 with minor corrections. 1 arXiv:1806.09450v1 [hep-th] 17 Jun 2018",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1806.09450v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1806.09450v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/ivanov1992",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Subgroups of Teichmüller Modular Groups",
+      "dcterms:creator": [
+        "Ivanov, Nikolai V."
+      ],
+      "dcterms:issued": "1992",
+      "dcterms:publisher": "American Mathematical Society",
+      "bibo:volume": "115"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0304010v1",
@@ -35099,6 +35224,23 @@
       "bibo:issue": "172",
       "bibo:pages": "863-867",
       "bibo:doi": "10.1080/14786437008238472"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/lande1921",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Über den anomalen Zeemaneffekt (Teil I)",
+      "dcterms:creator": [
+        "Landé, A."
+      ],
+      "dcterms:issued": "1921",
+      "dcterms:isPartOf": "Zeitschrift für Physik",
+      "bibo:volume": "5",
+      "bibo:pages": "231-241",
+      "bibo:doi": "10.1007/BF01335014",
+      "dcterms:identifier": "https://doi.org/10.1007/BF01335014"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/landi-zampini2011",
@@ -44419,6 +44561,23 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/crmath-2011-349-19-20-1037-0"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/paris-rolfsen2000",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Geometric subgroups of mapping class groups",
+      "dcterms:creator": [
+        "Paris, Luis",
+        "Rolfsen, Dale"
+      ],
+      "dcterms:issued": "2000",
+      "dcterms:isPartOf": "Journal für die reine und angewandte Mathematik",
+      "bibo:volume": "521",
+      "bibo:pages": "47-83",
+      "bibo:doi": "10.1515/crll.2000.033"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/parkinson2011",
       "@type": [
         "fabio:Work",
@@ -44643,6 +44802,23 @@
       "dcterms:issued": "2025-09",
       "bibo:doi": "10.48550/arXiv.2509.19692",
       "dcterms:identifier": "https://arxiv.org/abs/2509.19692"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/pauli1926",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Über das Wasserstoffspektrum vom Standpunkt der neuen Quantenmechanik",
+      "dcterms:creator": [
+        "Pauli, W."
+      ],
+      "dcterms:issued": "1926",
+      "dcterms:isPartOf": "Zeitschrift für Physik",
+      "bibo:volume": "36",
+      "bibo:pages": "336-363",
+      "bibo:doi": "10.1007/BF01450175",
+      "dcterms:identifier": "https://doi.org/10.1007/BF01450175"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/pauling1931",
@@ -57854,6 +58030,24 @@
       ],
       "dcterms:issued": "1963",
       "dcterms:isPartOf": "Institut des Hautes Études Scientifiques (mimeographed notes)"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/zeeman1897",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On the influence of magnetism on the nature of the light emitted by a substance",
+      "dcterms:creator": [
+        "Zeeman, P."
+      ],
+      "dcterms:issued": "1897",
+      "dcterms:isPartOf": "Philosophical Magazine",
+      "bibo:volume": "43",
+      "bibo:issue": "262",
+      "bibo:pages": "226-239",
+      "bibo:doi": "10.1080/14786449708620985",
+      "dcterms:identifier": "https://doi.org/10.1080/14786449708620985"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/s00209-021-02825-4",

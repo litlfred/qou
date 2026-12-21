@@ -23,6 +23,12 @@
   "label": "conj:bohr-radius-categorical",
   "kind": "conjecture",
   "title": "Categorical Bohr radius $a_0^{\\mathrm{cat}} = \\hbar/(m_e c\\,\\alpha_{EM})$ (transported from QED virial-balance; categorical derivation open)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bohr-model-from-scale-balance",
+    "papers/quantum-observable-universe/blocks/cor-bohr-model-physical-scale",
+    "papers/quantum-observable-universe/blocks/conj-bohr-model-closure",
+    "papers/quantum-observable-universe/blocks/cor-bohr-kinetic-scale-from-dirac"
+  ],
   "tags": [
     "bohr-radius",
     "virial-theorem",
@@ -88,6 +94,7 @@ addEventListener("DOMContentLoaded", () => {
 <li><strong>Functorial uniqueness from <code class="language-math math-inline">q \to 1</code> smoothness.</strong> Demand the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-archimedean-realization-functor">archimedean realization functor</a> commutes smoothly with the <code class="language-math math-inline">q \to 1</code> limit. This recovers the standard Hartree formula <code class="language-math math-inline">E_h = m_e c^2 \alpha_{EM}^2</code>.</li>
 </ol>
 <p>The Gröbner–Shirshov spectral sequence and symbolic crossing-type tracking are the primary paths to resolving the multiplicative mixing of the transfer-matrix update.</p>
+<p><strong>Reduction to the scale balance.</strong> The balance above holds once the two components are read off <a href="../../../../../en/quantum-observable-universe/#prop:bohr-model-from-scale-balance">the Bohr model from the scale balance</a>: take <code class="language-math math-inline">\Phi_{1}^{\mathrm{kin}}(s) = 2\tau/s^{2}</code>, twice the kinetic term, and <code class="language-math math-inline">\Phi_{1}^{\mathrm{Coul}}(s) = \kappa/s</code>, minus the Coulomb term. At the minimising radius <code class="language-math math-inline">r_1</code>, with <code class="language-math math-inline">\kappa r_1 = 2\tau</code>, the virial identity <code class="language-math math-inline">2T + V = 0</code> of that proposition is the equality <code class="language-math math-inline">\Phi_{1}^{\mathrm{kin}}(r_1) = \Phi_{1}^{\mathrm{Coul}}(r_1)</code>. Under the two scale hypotheses <code class="language-math math-inline">2 m_e \tau = \hbar^{2}</code> and <code class="language-math math-inline">\kappa = \alpha_{EM}\,\hbar c</code>, <a href="../../../../../en/quantum-observable-universe/#cor:bohr-model-physical-scale">the physical reading</a> gives <code class="language-math math-inline">m_e\,\alpha_{EM}\,c\,r_1 = \hbar</code>, so <code class="language-math math-inline">r_1 = a_{0}^{\mathrm{cat}}</code>. These components come from the scale balance, not from the dressed transfer matrix. The first scale hypothesis follows from the Dirac operator, whose mass for the electron is the calibration unit <code class="language-math math-inline">\mathrm{Cal}_e = m_e</code> (<a href="../../../../../en/quantum-observable-universe/#cor:bohr-kinetic-scale-from-dirac">kinetic scale from the Dirac operator</a>). What stays open is the rest of the list of premises in <a href="../../../../../en/quantum-observable-universe/#conj:bohr-model-closure">the closure of the Bohr model</a>: the form of the balance, the kinetic coefficient <code class="language-math math-inline">\tau n^{2}</code>, and the Coulomb scale <code class="language-math math-inline">\kappa = \alpha_{EM}\hbar c</code>.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -98,6 +105,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>conj:bohr-radius-categorical</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>Categorical Bohr radius $a_0^{\mathrm{cat}} = \hbar/(m_e c\,\alpha_{EM})$ (transported from QED virial-balance; categorical derivation open)</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-bohr-model-from-scale-balance</li><li>papers/quantum-observable-universe/blocks/cor-bohr-model-physical-scale</li><li>papers/quantum-observable-universe/blocks/conj-bohr-model-closure</li><li>papers/quantum-observable-universe/blocks/cor-bohr-kinetic-scale-from-dirac</li></ul></dd>
 <dt>tags</dt><dd><ul><li>bohr-radius</li><li>virial-theorem</li><li>categorical-length</li><li>alpha-em</li><li>dimensional-analysis</li><li>hartree-energy</li><li>transport-sketch</li><li>derivation-open</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.MassTheory.bohr_radius_categorical</dd>
 <dt>text</dt><dd>bohr-radius-categorical.md</dd>

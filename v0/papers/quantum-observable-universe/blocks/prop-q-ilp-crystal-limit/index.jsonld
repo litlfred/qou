@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-q-ilp-crystal-limit",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-ilp-crystal-limit",
+  "kind": "proposition",
+  "title": "Crystal limit of the q-ILP partition function",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-confinement-ilp"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-ilp-crystal-limit"
+  ],
+  "tags": [
+    "ilp",
+    "q-ilp",
+    "partition-function",
+    "crystal-limit",
+    "ground-state",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.ConfinementConeILP.partitionFn_ground_state",
+  "text": "q-ilp-crystal-limit.md",
+  "provenance": "authored"
+}

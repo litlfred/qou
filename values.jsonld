@@ -924,8 +924,8 @@
    "provenance": {
     "file": "computations/co-bond-order-active-set.witness.json",
     "path": "data.observed_D0_CO_eV",
-    "commitSha": "16f959f20150181a1d5d00d6cd04c798a69d0558",
-    "scriptHash": "38cf2251a41f"
+    "commitSha": "b1f2fea68d88f10d0fb5757deee33a255f58fe9d",
+    "scriptHash": "06b36a9295a8"
    }
   },
   {
@@ -936,12 +936,12 @@
     "folio/quantum-observable-universe/molecular-construction/co-lp-dual-orthogonal-channels.md"
    ],
    "formatted": "0.8645",
-   "value": 0.8645346824369464,
+   "value": "0.864534682436944199857818451789206168975612691643896587118450",
    "provenance": {
     "file": "computations/co-bond-order-active-set.witness.json",
     "path": "data.sigma_channel_eV",
-    "commitSha": "16f959f20150181a1d5d00d6cd04c798a69d0558",
-    "scriptHash": "38cf2251a41f"
+    "commitSha": "b1f2fea68d88f10d0fb5757deee33a255f58fe9d",
+    "scriptHash": "06b36a9295a8"
    }
   },
   {

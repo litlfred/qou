@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-zeeman-lande-spin-half",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:zeeman-lande-spin-half",
+  "kind": "proposition",
+  "title": "The Landé factor on the spin–orbit block",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-rydberg-scale-balance"
+  ],
+  "cites": [
+    "references/lande1921",
+    "references/zeeman1897"
+  ],
+  "tags": [
+    "zeeman",
+    "lande",
+    "spin-orbit",
+    "g-factor",
+    "classical-recovery"
+  ],
+  "leanRef": "qou:QOU.Observations.ZeemanLande.zeeman_lande_statement",
+  "text": "zeeman-lande-spin-half.md",
+  "provenance": "authored"
+}

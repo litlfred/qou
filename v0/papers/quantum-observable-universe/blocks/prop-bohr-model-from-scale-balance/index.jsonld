@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bohr-model-from-scale-balance",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bohr-model-from-scale-balance",
+  "kind": "proposition",
+  "title": "The Bohr model from the scale balance",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-rydberg-content-ladder",
+    "papers/quantum-observable-universe/blocks/prop-rydberg-scale-balance"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bohr-model-from-scale-balance"
+  ],
+  "cites": [
+    "references/bohr1913",
+    "references/pauli1926"
+  ],
+  "tags": [
+    "hydrogen",
+    "bohr-model",
+    "rydberg",
+    "virial",
+    "scale-balance",
+    "classical-recovery"
+  ],
+  "leanRef": "qou:QOU.Observations.BohrModel.bohr_model_statement",
+  "text": "bohr-model-from-scale-balance.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/dirac1928",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "The quantum theory of the electron",
+  "dcterms:creator": [
+    "Dirac, P. A. M."
+  ],
+  "dcterms:issued": "1928",
+  "dcterms:isPartOf": "Proceedings of the Royal Society of London. Series A",
+  "bibo:volume": "117",
+  "bibo:issue": "778",
+  "bibo:pages": "610-624",
+  "bibo:doi": "10.1098/rspa.1928.0023",
+  "dcterms:identifier": "https://doi.org/10.1098/rspa.1928.0023"
+}

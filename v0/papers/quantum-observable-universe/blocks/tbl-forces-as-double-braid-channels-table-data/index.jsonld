@@ -17,7 +17,10 @@
     "papers/quantum-observable-universe/blocks/def-vertex-operator",
     "papers/quantum-observable-universe/blocks/prop-vertex-operator-tower-graph",
     "papers/quantum-observable-universe/blocks/tbl-braid-operation-dispersion-table-data",
-    "papers/quantum-observable-universe/blocks/rem-colour-tower-ladder"
+    "papers/quantum-observable-universe/blocks/rem-colour-tower-ladder",
+    "papers/quantum-observable-universe/blocks/cor-vacuum-ring",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-em-coupling-projection"
   ],
   "tags": [
     "forces",

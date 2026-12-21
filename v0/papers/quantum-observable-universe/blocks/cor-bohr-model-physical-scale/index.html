@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cor:bohr-model-physical-scale</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/cor-bohr-model-physical-scale",
+  "@type": [
+    "folio-assistant-sci:Corollary",
+    "doco:Section"
+  ],
+  "label": "cor:bohr-model-physical-scale",
+  "kind": "corollary",
+  "title": "Hartree energy and Bohr radius under the scale hypotheses",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bohr-model-from-scale-balance",
+    "papers/quantum-observable-universe/blocks/conj-bohr-model-closure"
+  ],
+  "tags": [
+    "hydrogen",
+    "bohr-model",
+    "bohr-radius",
+    "hartree",
+    "named-hypothesis"
+  ],
+  "leanRef": "qou:QOU.Observations.BohrModel.bohr_physical_statement",
+  "text": "bohr-model-physical-scale.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/cor-bohr-model-physical-scale/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>cor:bohr-model-physical-scale</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/cor-bohr-model-physical-scale</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#cor:bohr-model-physical-scale">en/quantum-observable-universe/#cor:bohr-model-physical-scale</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Corollary III.1.68</span> <strong>Hartree energy and Bohr radius under the scale hypotheses.</strong> <em>In the setting of <a href="../../../../../en/quantum-observable-universe/#prop:bohr-model-from-scale-balance">the Bohr model from the scale balance</a>, let <code class="language-math math-inline">m, \hbar, c, \alpha \in K</code> with <code class="language-math math-inline">\hbar</code> a unit, and assume the two scale hypotheses</em></p>
+<pre><code class="language-math math-display">  2 m \tau = \hbar^2, \qquad \kappa = \alpha\,\hbar\, c .</code></pre>
+<p><em>Then <code class="language-math math-inline">2E_1 = -\alpha^2 m c^2</code> and <code class="language-math math-inline">m\,\alpha\, c\, r_1 = \hbar</code>; <code class="language-math math-inline">m\alpha c</code> is a unit; and for every <code class="language-math math-inline">n</code> that is a unit in <code class="language-math math-inline">K</code>, <code class="language-math math-inline">2n^2E_n = -\alpha^2 m c^2</code> and <code class="language-math math-inline">m\alpha c\, r_n = n^2\hbar</code>. So the ground level is <code class="language-math math-inline">E_1 = -\tfrac12 \alpha^2 m c^2</code>, the levels are <code class="language-math math-inline">E_n = -\alpha^2 m c^2/(2n^2)</code>, and the radii are <code class="language-math math-inline">r_n = n^2 a_0</code> with <code class="language-math math-inline">a_0 = \hbar/(m c \alpha)</code>.</em></p>
+<p><strong>Proof.</strong> Multiply the level identity <code class="language-math math-inline">4\tau E_1 = -\kappa^2</code> by <code class="language-math math-inline">m</code>. The first hypothesis turns <code class="language-math math-inline">4 m\tau</code> into <code class="language-math math-inline">2\hbar^2</code>, and the second turns <code class="language-math math-inline">\kappa^2</code> into <code class="language-math math-inline">\alpha^2\hbar^2c^2</code>, so <code class="language-math math-inline">\hbar^2(2E_1 + \alpha^2 m c^2) = 0</code>. Since <code class="language-math math-inline">\hbar</code> is a unit, <code class="language-math math-inline">2E_1 = -\alpha^2 m c^2</code>. For the radius, multiply <code class="language-math math-inline">\kappa r_1 = 2\tau</code> by <code class="language-math math-inline">m</code>: the left side is <code class="language-math math-inline">m\alpha\hbar c\, r_1</code> and the right side is <code class="language-math math-inline">2m\tau = \hbar^2</code>, so <code class="language-math math-inline">\hbar(m\alpha c\, r_1 - \hbar) = 0</code> and <code class="language-math math-inline">m\alpha c\, r_1 = \hbar</code>. Since <code class="language-math math-inline">\hbar</code> is a unit, so is <code class="language-math math-inline">m\alpha c</code> (it divides <code class="language-math math-inline">\hbar</code>), so <code class="language-math math-inline">a_0 = \hbar/(mc\alpha)</code> is defined and <code class="language-math math-inline">r_1 = a_0</code>. For the other levels, <code class="language-math math-inline">2n^2E_n = 2E_1 = -\alpha^2mc^2</code> by <code class="language-math math-inline">n^2E_n = E_1</code>; for the other radii, <code class="language-math math-inline">m\alpha c\, r_n = n^2\, m\alpha c\, r_1 = n^2\hbar</code> by <code class="language-math math-inline">r_n = n^2 r_1</code>. <code class="language-math math-inline">\square</code></p>
+<p>Read physically, <code class="language-math math-inline">\alpha^2 m c^2</code> is the Hartree energy and <code class="language-math math-inline">a_0</code> the Bohr radius. Neither hypothesis is derived here. In this paper <code class="language-math math-inline">m = m_e</code> is the calibration unit CAL-1, and <code class="language-math math-inline">\alpha</code> is the Hecke expression <code class="language-math math-inline">\alpha_{EM} = 1/(q\,[9]_q\,[10]_q)</code> evaluated at <code class="language-math math-inline">q_0</code> (<a href="../../../../../en/quantum-observable-universe/#prop:em-coupling-projection">electromagnetic coupling</a>); the two hypotheses that tie <code class="language-math math-inline">\tau</code> and <code class="language-math math-inline">\kappa</code> to them are items (3) and (4) of <a href="../../../../../en/quantum-observable-universe/#conj:bohr-model-closure">the closure conjecture</a>.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/bohr-model-physical-scale.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/bohr-model-physical-scale.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Corollary</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>cor:bohr-model-physical-scale</dd>
+<dt>kind</dt><dd>corollary</dd>
+<dt>title</dt><dd>Hartree energy and Bohr radius under the scale hypotheses</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-bohr-model-from-scale-balance</li><li>papers/quantum-observable-universe/blocks/conj-bohr-model-closure</li></ul></dd>
+<dt>tags</dt><dd><ul><li>hydrogen</li><li>bohr-model</li><li>bohr-radius</li><li>hartree</li><li>named-hypothesis</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Observations.BohrModel.bohr_physical_statement</dd>
+<dt>text</dt><dd>bohr-model-physical-scale.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

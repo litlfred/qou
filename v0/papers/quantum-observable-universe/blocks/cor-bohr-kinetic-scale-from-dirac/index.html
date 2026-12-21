@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cor:bohr-kinetic-scale-from-dirac</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/cor-bohr-kinetic-scale-from-dirac",
+  "@type": [
+    "folio-assistant-sci:Corollary",
+    "doco:Section"
+  ],
+  "label": "cor:bohr-kinetic-scale-from-dirac",
+  "kind": "corollary",
+  "title": "The kinetic scale of the Bohr model from the Dirac operator",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-dirac-coulomb-large-component",
+    "papers/quantum-observable-universe/blocks/cor-bohr-model-physical-scale",
+    "papers/quantum-observable-universe/blocks/conj-bohr-model-closure",
+    "papers/quantum-observable-universe/blocks/def-three-calibration-discipline",
+    "papers/quantum-observable-universe/blocks/cor-vacuum-ring",
+    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
+    "papers/quantum-observable-universe/blocks/rem-dirac-operator-origin"
+  ],
+  "tags": [
+    "hydrogen",
+    "bohr-model",
+    "bohr-radius",
+    "dirac",
+    "kinetic-scale",
+    "classical-recovery"
+  ],
+  "leanRef": "qou:QOU.Observations.BohrKineticScale.bohr_radius_of_dirac",
+  "text": "bohr-kinetic-scale-from-dirac.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/cor-bohr-kinetic-scale-from-dirac/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>cor:bohr-kinetic-scale-from-dirac</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/cor-bohr-kinetic-scale-from-dirac</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#cor:bohr-kinetic-scale-from-dirac">en/quantum-observable-universe/#cor:bohr-kinetic-scale-from-dirac</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Corollary III.1.76</span> <strong>The kinetic scale of the Bohr model from the Dirac operator.</strong> <em>Let <code class="language-math math-inline">\mathbf{C}</code> be a preadditive monoidal category with additive tensor product, and let <code class="language-math math-inline">k = \mathrm{End}_{\mathbf{C}}(\mathbf{1})</code> be its <a href="../../../../../en/quantum-observable-universe/#cor:vacuum-ring">vacuum ring</a>. Let <code class="language-math math-inline">m, c, \hbar, \alpha, u \in k</code>, with <code class="language-math math-inline">\hbar</code>, <code class="language-math math-inline">c</code>, <code class="language-math math-inline">\alpha</code> and <code class="language-math math-inline">2</code> units, and suppose that <code class="language-math math-inline">u</code> inverts twice the rest energy, <code class="language-math math-inline">u\,(2mc^2) = 1</code>. Put</em></p>
+<pre><code class="language-math math-display">  \tau = u\,c^2\hbar^2, \qquad \kappa = \alpha\,\hbar\,c .</code></pre>
+<p><em>Then:</em></p>
+<ol>
+<li><em>For every object <code class="language-math math-inline">Y</code> of <code class="language-math math-inline">\mathbf{C}</code> and every <code class="language-math math-inline">X \in \mathrm{End}(Y)</code>, <code class="language-math math-inline">u\,\bigl((c\hbar)X\bigr)^2 = \tau\,X^2</code>.</em></li>
+<li><em><code class="language-math math-inline">2m\tau = \hbar^2</code>.</em></li>
+<li><em>The Bohr scale balance with kinetic scale <code class="language-math math-inline">\tau</code> and Coulomb scale <code class="language-math math-inline">\kappa</code> has ground radius <code class="language-math math-inline">r_1</code> with <code class="language-math math-inline">m\,\alpha\,c\,r_1 = \hbar</code> and ground level <code class="language-math math-inline">E_1</code> with <code class="language-math math-inline">2E_1 = -\alpha^2 m c^2</code>.</em></li>
+</ol>
+<p>Every endomorphism ring <code class="language-math math-inline">\mathrm{End}(Y)</code> is an algebra over <code class="language-math math-inline">k</code>: a closed diagram placed beside the strand slides past composition on either side. So <a href="../../../../../en/quantum-observable-universe/#prop:dirac-coulomb-large-component">the large-component equation</a> holds with its scalars in <code class="language-math math-inline">k</code> and its operators in <code class="language-math math-inline">\mathrm{End}(Y)</code>. In particular <code class="language-math math-inline">T</code> may be the <a href="../../../../../en/quantum-observable-universe/#def:categorical-dirac-operator">categorical Dirac operator</a> <code class="language-math math-inline">\mathcal{D}_\nabla</code> on the aether object, whose connection is the first-order part of the frame coaction (<a href="../../../../../en/quantum-observable-universe/#rem:dirac-operator-origin">origin of the Dirac operator</a>). In that equation the leading term of <code class="language-math math-inline">TK'T</code> is <code class="language-math math-inline">u\,T^2</code>, where <code class="language-math math-inline">u</code> inverts twice the rest energy <code class="language-math math-inline">M</code>. Item 1 is that term with <code class="language-math math-inline">M = mc^2</code> and <code class="language-math math-inline">T = (c\hbar)X</code>. Here <code class="language-math math-inline">X</code> is the Clifford operator <code class="language-math math-inline">\boldsymbol{\sigma}\cdot\mathbf{k}</code> in wavenumbers, with momentum <code class="language-math math-inline">\mathbf{p} = \hbar\mathbf{k}</code>. So <code class="language-math math-inline">\tau</code> is the coefficient of the kinetic term, and item 2 is the first scale hypothesis of <a href="../../../../../en/quantum-observable-universe/#cor:bohr-model-physical-scale">the physical reading of the Bohr model</a>. It is no longer an input. The factor <code class="language-math math-inline">\tfrac12</code> in <code class="language-math math-inline">\tau = \hbar^2/(2m)</code> is the <code class="language-math math-inline">2</code> in <code class="language-math math-inline">K = 2M + \varepsilon - V</code>. At leading order the small component sees the rest energy twice, once from <code class="language-math math-inline">E = M + \varepsilon</code> and once from the mass term <code class="language-math math-inline">-M</code> on the small component.</p>
+<p>For the electron, the mass <code class="language-math math-inline">m</code> of the Dirac operator is the calibration unit <code class="language-math math-inline">\mathrm{Cal}_e</code> (<a href="../../../../../en/quantum-observable-universe/#def:three-calibration-discipline">three calibration inputs</a>), so <code class="language-math math-inline">m = m_e</code>. The Coulomb scale <code class="language-math math-inline">\kappa = \alpha\hbar c</code> remains an item of <a href="../../../../../en/quantum-observable-universe/#conj:bohr-model-closure">the closure conjecture</a>. With <code class="language-math math-inline">m = m_e</code>, item 3 is the Bohr radius <code class="language-math math-inline">a_0 = \hbar/(m_e c\,\alpha)</code> and the Hartree energy <code class="language-math math-inline">\alpha^2 m_e c^2</code>.</p>
+<p><strong>Proof.</strong> <em>Item 1.</em> Closed diagrams are central in <code class="language-math math-inline">\mathrm{End}(Y)</code>, so <code class="language-math math-inline">\bigl((c\hbar)X\bigr)\bigl((c\hbar)X\bigr) = (c\hbar)^2 X^2</code>. Multiplying by <code class="language-math math-inline">u</code> gives <code class="language-math math-inline">u\,c^2\hbar^2\,X^2 = \tau X^2</code>.</p>
+<p><em>Item 2.</em> <code class="language-math math-inline">2m\tau = u\,(2mc^2)\,\hbar^2</code>, and <code class="language-math math-inline">u\,(2mc^2) = 1</code> by hypothesis, so <code class="language-math math-inline">2m\tau = \hbar^2</code>.</p>
+<p><em>Item 3.</em> By item 2 and the definition of <code class="language-math math-inline">\kappa</code>, the two scale hypotheses <code class="language-math math-inline">2m\tau = \hbar^2</code> and <code class="language-math math-inline">\kappa = \alpha\hbar c</code> of <a href="../../../../../en/quantum-observable-universe/#cor:bohr-model-physical-scale">the physical reading</a> hold. Its other hypotheses ask that <code class="language-math math-inline">\tau</code> and <code class="language-math math-inline">\kappa</code> be units. <code class="language-math math-inline">\tau</code> is a unit because <code class="language-math math-inline">u</code> is one (it has the inverse <code class="language-math math-inline">2mc^2</code>) and <code class="language-math math-inline">c</code> and <code class="language-math math-inline">\hbar</code> are units. <code class="language-math math-inline">\kappa</code> is a product of the units <code class="language-math math-inline">\alpha</code>, <code class="language-math math-inline">\hbar</code> and <code class="language-math math-inline">c</code>. That corollary then gives <code class="language-math math-inline">m\alpha c\,r_1 = \hbar</code> and <code class="language-math math-inline">2E_1 = -\alpha^2mc^2</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/bohr-kinetic-scale-from-dirac.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/bohr-kinetic-scale-from-dirac.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Corollary</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>cor:bohr-kinetic-scale-from-dirac</dd>
+<dt>kind</dt><dd>corollary</dd>
+<dt>title</dt><dd>The kinetic scale of the Bohr model from the Dirac operator</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-dirac-coulomb-large-component</li><li>papers/quantum-observable-universe/blocks/cor-bohr-model-physical-scale</li><li>papers/quantum-observable-universe/blocks/conj-bohr-model-closure</li><li>papers/quantum-observable-universe/blocks/def-three-calibration-discipline</li><li>papers/quantum-observable-universe/blocks/cor-vacuum-ring</li><li>papers/quantum-observable-universe/blocks/def-categorical-dirac-operator</li><li>papers/quantum-observable-universe/blocks/rem-dirac-operator-origin</li></ul></dd>
+<dt>tags</dt><dd><ul><li>hydrogen</li><li>bohr-model</li><li>bohr-radius</li><li>dirac</li><li>kinetic-scale</li><li>classical-recovery</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Observations.BohrKineticScale.bohr_radius_of_dirac</dd>
+<dt>text</dt><dd>bohr-kinetic-scale-from-dirac.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

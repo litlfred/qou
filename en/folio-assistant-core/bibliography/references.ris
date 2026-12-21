@@ -5147,6 +5147,22 @@ DO  - 10.1515/9781400881420
 ER  - 
 
 TY  - JOUR
+ID  - birman-lubotzky-mccarthy1983
+AU  - Birman, Joan S.
+AU  - Lubotzky, Alex
+AU  - McCarthy, John
+TI  - Abelian and solvable subgroups of the mapping class groups
+T2  - Duke Mathematical Journal
+PY  - 1983
+DA  - 1983
+VL  - 50
+IS  - 4
+SP  - 1107
+EP  - 1120
+DO  - 10.1215/S0012-7094-83-05046-9
+ER  - 
+
+TY  - JOUR
 ID  - birman-williams1983
 AU  - Birman, Joan S.
 AU  - Williams, R. F.
@@ -5233,6 +5249,22 @@ DA  - 2006
 VL  - 10
 SP  - 1425
 EP  - 1452
+ER  - 
+
+TY  - JOUR
+ID  - birman-gebhardt-gonzalez-meneses2007
+AU  - Birman, Joan S.
+AU  - Gebhardt, Volker
+AU  - González-Meneses, Juan
+TI  - Conjugacy in Garside groups III: periodic braids
+T2  - Groups, Geometry, and Dynamics
+PY  - 2007
+DA  - 2007
+VL  - 1
+IS  - 3
+SP  - 221
+EP  - 279
+UR  - https://arxiv.org/abs/math/0609616
 ER  - 
 
 TY  - JOUR
@@ -5885,6 +5917,21 @@ TI  - Nuclear Structure, Volume I: Single-Particle Motion
 PY  - 1969
 DA  - 1969
 PB  - W. A. Benjamin
+ER  - 
+
+TY  - JOUR
+ID  - bohr1913
+AU  - Bohr, N.
+TI  - On the Constitution of Atoms and Molecules
+T2  - Philosophical Magazine
+PY  - 1913
+DA  - 1913
+VL  - 26
+IS  - 151
+SP  - 1
+EP  - 25
+DO  - 10.1080/14786441308634955
+UR  - https://doi.org/10.1080/14786441308634955
 ER  - 
 
 TY  - JOUR
@@ -12138,6 +12185,21 @@ UR  - https://doi.org/10.1112/plms/s3-54.1.57
 ER  - 
 
 TY  - JOUR
+ID  - dirac1928
+AU  - Dirac, P. A. M.
+TI  - The quantum theory of the electron
+T2  - Proceedings of the Royal Society of London. Series A
+PY  - 1928
+DA  - 1928
+VL  - 117
+IS  - 778
+SP  - 610
+EP  - 624
+DO  - 10.1098/rspa.1928.0023
+UR  - https://doi.org/10.1098/rspa.1928.0023
+ER  - 
+
+TY  - JOUR
 ID  - dirac1939
 AU  - Dirac, P. A. M.
 TI  - A new notation for quantum mechanics
@@ -14965,6 +15027,22 @@ IS  - 6
 SP  - 865
 EP  - 930
 UR  - https://arxiv.org/abs/math/0311245
+ER  - 
+
+TY  - JOUR
+ID  - foldy-wouthuysen1950
+AU  - Foldy, Leslie L.
+AU  - Wouthuysen, Siegfried A.
+TI  - On the Dirac theory of spin 1/2 particles and its non-relativistic limit
+T2  - Physical Review
+PY  - 1950
+DA  - 1950
+VL  - 78
+IS  - 1
+SP  - 29
+EP  - 36
+DO  - 10.1103/PhysRev.78.29
+UR  - https://doi.org/10.1103/PhysRev.78.29
 ER  - 
 
 TY  - JOUR
@@ -18153,6 +18231,21 @@ DA  - 1986
 PB  - Cambridge University Press
 DO  - 10.1017/CBO9780511629143
 SN  - 978-0521312059
+ER  - 
+
+TY  - JOUR
+ID  - gonzalez-meneses-wiest2004
+AU  - González-Meneses, Juan
+AU  - Wiest, Bert
+TI  - On the structure of the centralizer of a braid
+T2  - Annales scientifiques de l'École Normale Supérieure
+PY  - 2004
+DA  - 2004
+VL  - 37
+IS  - 5
+SP  - 729
+EP  - 757
+UR  - https://arxiv.org/abs/math/0305156
 ER  - 
 
 TY  - JOUR
@@ -21727,6 +21820,16 @@ TI  - Deducing the symmetry of the standard model from the automorphism and stru
 DA  - D:20180626
 UR  - https://arxiv.org/abs/1806.09450
 AB  - We continue the study undertaken in [DV] of the exceptional Jordan algebra J = J8 3 as (part of) the ﬁnite-dimensional quantum algebra in an almost classical space-time approach to particle physics. Along with reviewing known properties of J and of the associated exceptional Lie groups we argue that the symmetry of the model can be deduced from the Borel-de Siebenthal theory of maximal connected subgroups of simple compact Lie groups. ∗Updated version of IHES/P/17/03 with minor corrections. 1 arXiv:1806.09450v1 [hep-th] 17 Jun 2018
+ER  - 
+
+TY  - BOOK
+ID  - ivanov1992
+AU  - Ivanov, Nikolai V.
+TI  - Subgroups of Teichmüller Modular Groups
+PY  - 1992
+DA  - 1992
+PB  - American Mathematical Society
+VL  - 115
 ER  - 
 
 TY  - JOUR
@@ -25522,6 +25625,20 @@ IS  - 172
 SP  - 863
 EP  - 867
 DO  - 10.1080/14786437008238472
+ER  - 
+
+TY  - JOUR
+ID  - lande1921
+AU  - Landé, A.
+TI  - Über den anomalen Zeemaneffekt (Teil I)
+T2  - Zeitschrift für Physik
+PY  - 1921
+DA  - 1921
+VL  - 5
+SP  - 231
+EP  - 241
+DO  - 10.1007/BF01335014
+UR  - https://doi.org/10.1007/BF01335014
 ER  - 
 
 TY  - JOUR
@@ -32179,6 +32296,20 @@ AB  - Van der Put and Reversat described the form of a pure q-difference module 
 ER  - 
 
 TY  - JOUR
+ID  - paris-rolfsen2000
+AU  - Paris, Luis
+AU  - Rolfsen, Dale
+TI  - Geometric subgroups of mapping class groups
+T2  - Journal für die reine und angewandte Mathematik
+PY  - 2000
+DA  - 2000
+VL  - 521
+SP  - 47
+EP  - 83
+DO  - 10.1515/crll.2000.033
+ER  - 
+
+TY  - JOUR
 ID  - parkinson2011
 AU  - Parkinson, James
 TI  - On calibrated representations and the Plancherel theorem for affine Hecke algebras
@@ -32350,6 +32481,20 @@ PY  - 2025
 DA  - 2025/09
 DO  - 10.48550/arXiv.2509.19692
 UR  - https://arxiv.org/abs/2509.19692
+ER  - 
+
+TY  - JOUR
+ID  - pauli1926
+AU  - Pauli, W.
+TI  - Über das Wasserstoffspektrum vom Standpunkt der neuen Quantenmechanik
+T2  - Zeitschrift für Physik
+PY  - 1926
+DA  - 1926
+VL  - 36
+SP  - 336
+EP  - 363
+DO  - 10.1007/BF01450175
+UR  - https://doi.org/10.1007/BF01450175
 ER  - 
 
 TY  - JOUR
@@ -41631,6 +41776,21 @@ TI  - Seminar on combinatorial topology
 T2  - Institut des Hautes Études Scientifiques (mimeographed notes)
 PY  - 1963
 DA  - 1963
+ER  - 
+
+TY  - JOUR
+ID  - zeeman1897
+AU  - Zeeman, P.
+TI  - On the influence of magnetism on the nature of the light emitted by a substance
+T2  - Philosophical Magazine
+PY  - 1897
+DA  - 1897
+VL  - 43
+IS  - 262
+SP  - 226
+EP  - 239
+DO  - 10.1080/14786449708620985
+UR  - https://doi.org/10.1080/14786449708620985
 ER  - 
 
 TY  - JOUR

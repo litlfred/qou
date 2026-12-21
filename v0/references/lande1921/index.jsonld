@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/lande1921",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Über den anomalen Zeemaneffekt (Teil I)",
+  "dcterms:creator": [
+    "Landé, A."
+  ],
+  "dcterms:issued": "1921",
+  "dcterms:isPartOf": "Zeitschrift für Physik",
+  "bibo:volume": "5",
+  "bibo:pages": "231-241",
+  "bibo:doi": "10.1007/BF01335014",
+  "dcterms:identifier": "https://doi.org/10.1007/BF01335014"
+}
