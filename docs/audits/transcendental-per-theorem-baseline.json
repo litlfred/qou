@@ -51,7 +51,7 @@
   "QOU/Transcendental/BraidKnotOctonion/Kashaev.lean": 0,
   "QOU/Transcendental/BraidKnotOctonion/KashaevArgmax.lean": 0,
   "QOU/Transcendental/BraidKnotOctonion/KashaevAsymptotic.lean": 1,
-  "QOU/Transcendental/BraidKnotOctonion/KashaevAsymptoticBounds.lean": 2,
+  "QOU/Transcendental/BraidKnotOctonion/KashaevAsymptoticBounds.lean": 0,
   "QOU/Transcendental/BraidKnotOctonion/KashaevBeyondWindow.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/KashaevCSigma.lean": 0,
   "QOU/Transcendental/BraidKnotOctonion/KashaevEndpointSplit.lean": 2,

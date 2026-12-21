@@ -3236,6 +3236,8 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax.KashaevProdSucc
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax.KashaevProdLeArgmax
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptotic
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptoticBounds
+import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptoticBounds.KashaevProdArgmaxBounds
+import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptoticBounds.KashaevBoundsOfModel
 import QOU.Transcendental.BraidKnotOctonion.KashaevBeyondWindow
 import QOU.Transcendental.BraidKnotOctonion.KashaevCSigma
 import QOU.Transcendental.BraidKnotOctonion.KashaevCSigma.StirlingMulGaussWidth
