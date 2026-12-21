@@ -5674,6 +5674,10 @@ import QOU.Transcendental.Nuclear.Qsqrt3SaddleArithmetic.OhtsukiKappa2MemQPiSq
 import QOU.Transcendental.Nuclear.Qsqrt3SaddleArithmetic.OhtsukiKappa3MemQsqrt3PiCube
 import QOU.Transcendental.Nuclear.Qsqrt3SaddleArithmetic.OhtsukiKappa4MemQPiFour
 import QOU.Transcendental.Nuclear.Stokes3LargeOrderAmplitude
+import QOU.Transcendental.Nuclear.Stokes3LargeOrderAmplitude.CosEnvelope
+import QOU.Transcendental.Nuclear.Stokes3LargeOrderAmplitude.CosRatioLeOne
+import QOU.Transcendental.Nuclear.Stokes3LargeOrderAmplitude.ActionRecipTendsto
+import QOU.Transcendental.Nuclear.Stokes3LargeOrderAmplitude.CosEnvelopeIntervalBounds
 import QOU.Transcendental.Nuclear.StrandWeightSplitReal
 import QOU.Transcendental.Nuclear.T3BondCountStrandReuseReal
 import QOU.Transcendental.Nuclear.ThetaKAV5DefinitionReal
