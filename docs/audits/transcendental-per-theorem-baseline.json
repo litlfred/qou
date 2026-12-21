@@ -334,7 +334,7 @@
   "QOU/Transcendental/MassTheory/MuonCarrierHeckeObstruction.lean": 2,
   "QOU/Transcendental/MassTheory/NZVolumeCritical.lean": 1,
   "QOU/Transcendental/MassTheory/NZVolumeInteriorMax.lean": 15,
-  "QOU/Transcendental/MassTheory/ObtuseTiling.lean": 4,
+  "QOU/Transcendental/MassTheory/ObtuseTiling.lean": 1,
   "QOU/Transcendental/MassTheory/RingMassLinkingNumber.lean": 1,
   "QOU/Transcendental/MassTheory/SchwingerMeasureShape.lean": 3,
   "QOU/Transcendental/MassTheory/SegmentCollisionDatum.lean": 5,
