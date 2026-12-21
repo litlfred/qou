@@ -176,7 +176,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "e6c1c5ad1f2d10c8633e03dc3ba006f189b21c46",
+          "ref": "e3480bc1edcdaeb8d9df9d7dded8fafa324f9021",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -194,9 +194,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-20",
-              "ref": "e6c1c5ad1f2d10c8633e03dc3ba006f189b21c46",
-              "evidence": "litlfred 2026-12-20 16:40Z in the QOU project thread \"Slim previews\" (qou-uipv) tapped \"Merge both and re-pin\" on the card \"Merge the slim-preview platform PR and re-pin qou to it?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg9Q9WxK5MSx4SjyW3xHfrbY): merge cat-harness-tools PR 2690, then re-pin qou to it."
+              "on": "2026-12-21",
+              "ref": "e3480bc1edcdaeb8d9df9d7dded8fafa324f9021",
+              "evidence": "litlfred 2026-12-21 00:59Z in the QOU project thread \"Slim previews\" (qou-uipv) tapped \"Yes, re-pin qou\" on the card \"Re-pin qou to cat-harness-tools e3480bc to get the file list?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg6udmyyPpgPWFcs6SEnJt1P): re-pin to cat-harness-tools PR 2709 (preview share breakdown logging)."
             }
           }
         }
