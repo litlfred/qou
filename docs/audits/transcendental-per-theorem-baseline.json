@@ -393,7 +393,7 @@
   "QOU/Transcendental/MathlibExt/GaussianShearIntegral.lean": 2,
   "QOU/Transcendental/MathlibExt/GaussianSumBound.lean": 3,
   "QOU/Transcendental/MathlibExt/GaussianTailBound.lean": 1,
-  "QOU/Transcendental/MathlibExt/GaussianThetaBound.lean": 4,
+  "QOU/Transcendental/MathlibExt/GaussianThetaBound.lean": 1,
   "QOU/Transcendental/MathlibExt/GaussianThetaSum.lean": 0,
   "QOU/Transcendental/MathlibExt/GaussianTiltedSum.lean": 4,
   "QOU/Transcendental/MathlibExt/GaussianWindowSumReal.lean": 1,
