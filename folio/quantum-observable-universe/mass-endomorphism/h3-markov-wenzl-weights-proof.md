@@ -50,7 +50,8 @@ $$
 $$
 
 The formula itself holds wherever $[2]_q$ is invertible, by the direct computation on
-the normal-form basis in the Lean proof; at $q = 1$ it gives $1/4$.
+the normal-form basis in the Lean proof; at $q = 1$ it gives $1/4$. The Lean proof also gives uniqueness of the
+three weights whenever $[3]_q$ is invertible, without the condition on $h$.
 
 Then Step 2 gives $y_{(3)} = 1 - 2/[2]_q^2 = ([2]_q^2 - 2)/[2]_q^2
 = [4]_q / [2]_q^3$ using Step 1's identity.
@@ -67,12 +68,14 @@ of the [quantum observable universe](#def:quantum-observable-universe), bounds
 the rank by two, the volume form excludes rank zero, and two-strand chirality,
 condition 5, excludes rank one
 (`QOU.QuantumObservableUniverse.fibreRank_eq_two_of_chiral`). The second is
-that the fibre braiding is the standard one, on which the $q$-antisymmetriser
-of $\mathrm{H}_3(q)$ acts as zero on $V^{\otimes 3}$, as in
-[the exclusion remark](#rem:exclusion-forces-convention-d). Over a domain, and
-for a free fibre, it follows from the coform once the crossing satisfies a
-Hecke relation with two eigenvalues: the one that condition 5 gives the volume
-form, and $p$ with $p^4 \neq 1$. That relation
+that the fibre braiding is the Kauffman crossing $p + p^{-1}U$ found below, on
+which the $q$-antisymmetriser of $\mathrm{H}_3(q)$, $q = p^2$, acts as zero on
+$V^{\otimes 3}$. It acts as zero also for the crossing of
+[the exclusion remark](#rem:exclusion-forces-convention-d), which satisfies the
+same Hecke relation up to the scalar $p$ but has different off-diagonal entries. Over a domain, and
+for a fibre free of finite rank, the Kauffman form follows from the coform once
+the crossing satisfies a Hecke relation with two eigenvalues: the one that
+condition 5 gives the volume form, and $p$ with $p^4 \neq 1$. That relation
 remains a premise: it is not one of the axioms.
 
 The reason is a quarter turn. Write $B$ for the crossing of $V$ with itself,
