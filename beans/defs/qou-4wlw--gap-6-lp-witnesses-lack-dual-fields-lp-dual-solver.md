@@ -2,11 +2,11 @@
 # qou-4wlw
 $schema: bean/1.0.0
 title: 'GAP: 6 LP witnesses lack dual fields; lp_dual_solver lacks Gx>=b form'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-04T07:53:56Z
-updated_at: 2026-12-21T12:40:00Z
+updated_at: 2026-12-21T12:10:00Z
 parent: qou-9nnz
 ---
 
@@ -30,3 +30,6 @@ Measured on main 0017a91afe. The validator is `computations/lp_dual_witness_vali
 - collision_lagrangian_height_probe: a mixture LP (sum x = 1) that ALREADY certifies its dual in mpmath (`mu_star`, `g_star`, `certificate.primal_value`, `bound_gap`); it only lacks the standard field names. y0_star = g_star (normalisation row), y_star = mu_star, active_set = support, dual_obj = g_star, duality_gap = bound_gap. Re-run costs ~4 min (232 s recorded).
 
 Why this is not a drive-by: emitting duals straight from the scipy solves means recording `backend: scipy-highs`, which the validator's float64-backend gate FAILS as a new f64 solve (dropping the field to dodge it is the laundering that gate's exemption list forbids). So the gram-cover fix needs either (a) a `solve_gram_cover_lp` in `pyhecke.lp_dual_solver` with a clarabel-MPFR or mpmath-KKT path, plus `verify_dual_present` accepting `lp_form: "gram-cover"` without `y0_star`; or (b) a measured `F64_BACKEND_EXEMPT` entry per probe. binding_window's subject IS dual-vertex degeneracy, so a KKT refinement must handle non-square active systems. The collision probe can be fixed alone by renaming (no new solve).
+
+## 2026-12-21 PR #16860 (head ef18632a5e01472b5481fe8d086027f59c04c6f9)
+solve_gram_cover_lp (mpmath two-phase simplex, 50 dps, backend mpmath-simplex) + verify_dual_present accepts lp_form gram-cover without y0_star. Four gram-cover probes record lp_duals; validator 5 -> 1 missing, no new f64-backend failure. Left: collision_lagrangian_height_probe (mixture LP, float-seeded certificate; needs the mixture form re-solved exactly, ~4 min probe). Keep this bean open for that one after #16860 merges.

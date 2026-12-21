@@ -114,3 +114,6 @@ Wide pass scan_wide(): quoted+bare, A/B+C, 7 roots; legacy scan() unchanged (led
 
 ## 2026-12-21 completed: PR #16844 merged
 The three blind spots are covered by the wide pass. Follow-on: the 31 untriaged (a?) code sites in the witness result.wide_scan are a read queue, and legacy assertions 1-2 stay red (107 vs baseline 61) until the ledger is re-baselined against the C anchor.
+
+## 2026-12-21 follow-on PR #16853 merged
+Ledger re-baselined (107 classified; 34 drained rows moved to drained_2026_12_21), wide pass 31 -> 0 via q0-literal-classification-wide.json. Assertion 2 of the families audit still fails by design change (all A literals diverge from C at one char).
