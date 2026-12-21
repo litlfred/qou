@@ -16,7 +16,9 @@
   "cites": [
     "references/heckenberger-schmudgen1998",
     "references/heckenberger-schmudgen1997",
-    "references/bhowmick-mukhopadhyay2019"
+    "references/bhowmick-mukhopadhyay2019",
+    "references/kazhdanwenzl1993",
+    "references/feng-rowell-ming2022-braided-su-n-k"
   ],
   "defines": [
     "named-choice-n1",
