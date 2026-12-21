@@ -5,13 +5,13 @@ export default proposition({
   title:
     "Length-filtration spectral sequence of the Hochschild complex of $H_n(R, q)$",
   lean: {
-    ref: "qou:QOU.BraidKnot.gb_spectral_sequence_length",
+    ref: "qou:QOU.BraidKnot.gb_spectral_sequence_converges",
     validation: "not_checked",
   },
   provedIn: {
     cite: "weibel1994",
     locator:
-      "Thm 5.4.1 (spectral sequence of a filtered complex, E_0 = F^p/F^{p+1}, E_1 = H(E_0)) and Classical Convergence Thm 5.5.1 (bounded filtration converges to H), stated for chain complexes and applied to cochains by reindexing; §9.1 (Hochschild complex, d o d = 0, HH^0 = centre) and §9.2 (separable algebras have HH^k = 0 for k >= 1). Part (1)'s filtration statements, part (2)'s first page (E_1 = H(E_0) with E_0 the weight-p Hochschild complex of the nil-Coxeter algebra) and part (3)'s weight window and page bound are proved in Lean.",
+      "§9.2 (a separable algebra has HH^k = 0 for k >= 1), used for the last sentence of part (3) and not formalised. Also the source of Thm 5.4.1 (spectral sequence of a filtered complex), the Classical Convergence Thm 5.5.1 and §9.1 (d o d = 0, HH^0 = centre), all of which are proved in Lean here.",
   },
   tracking: ["qou-qek8"],
   uses: ["def:hecke-normal-form"],
@@ -26,6 +26,11 @@ export default proposition({
     "convergence",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-21",
+      body: "lean.ref is QOU.BraidKnot.gb_spectral_sequence_converges (GBSpectralSequenceConvergence.lean): the former gb_spectral_sequence_length, plus the pages E_{r+1} = Z_{r+1}/(B_r + Z_r) of any filtered cochain complex with E_{r+2} = H(E_{r+1}), d o d = 0 for H_{n+1}(R, q), convergence E_{r+1}^{p,k} = F^p HH^k / F^{p+1} HH^k for r >= (k+2)N, and HH^0 = centre. Quotient-free, like the first page. Only the vanishing of HH^k (k >= 1) for a separable algebra stays cited. Bean qou-qek8.",
+    },
     {
       kind: "status",
       date: "2026-12-20",
