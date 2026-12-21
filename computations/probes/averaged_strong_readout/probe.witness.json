@@ -90229,8 +90229,15 @@
       "S_U": "2604.93855243"
     }
   ],
-  "elapsed_s": 391.6,
+  "elapsed_s": 385.4,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "q0AnchorReason": "evaluates at P.mtc.q_at, the proton default"
+  "q0AnchorReason": "evaluates at P.mtc.q_at, the proton default",
+  "scriptFile": "probe.py",
+  "scriptHash": "16ce81c55762",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "commitSha": "41973aeef5dfc08b0481643a0c193d69a21f8c7c",
+  "engine": "python",
+  "computedAt": "2026-12-19T17:18:02.940563+00:00",
+  "durationMs": 0
 }

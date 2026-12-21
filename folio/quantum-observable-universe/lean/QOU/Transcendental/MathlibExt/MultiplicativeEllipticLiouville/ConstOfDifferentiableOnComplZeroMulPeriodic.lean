@@ -4,6 +4,7 @@ import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Calculus.DSlope
 import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding
+import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding.AnnulusDivisorSumEqZero
 
 /-!
 # `MultiplicativeEllipticLiouville`, step 8 of 8: `const_of_differentiableOn_compl_zero_mul_periodic`

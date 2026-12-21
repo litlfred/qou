@@ -15,4 +15,10 @@ export default remark({
     },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([fine-structure data](#sec:fine-structure-data))" },
   ],
+  computation: {
+    engine: "mpmath",
+    script: "computations/meson_em_sinh_closed_form.py",
+    witness: "computations/meson-em-sinh-closed-form.witness.json",
+    status: "experimental",
+  },
 });

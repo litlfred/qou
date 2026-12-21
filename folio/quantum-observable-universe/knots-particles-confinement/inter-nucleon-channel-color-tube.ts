@@ -59,4 +59,10 @@ export default conjecture({
     "open-problem",
     "conditional-on-class",
   ],
+  computation: {
+    engine: "mpmath",
+    script: "computations/low_isotope_sign_flip_diagnostic.py",
+    witness: "computations/low-isotope-sign-flip-diagnostic.witness.json",
+    status: "experimental",
+  },
 });

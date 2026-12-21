@@ -85,13 +85,13 @@ The bare term and the combined formula, evaluated at the proton-anchored $q_0$ w
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | ${}^{3}\mathrm{H}$ | $2$ | $1$ | $\approx 0.03675$ | $+97.5\%$ | $\approx 0.03675$ | $+97.5\%$ | $0.01861$ |
 | ${}^{14}\mathrm{C}$ | $8$ | $2$ | $\approx 0.14379$ | $-8.1\%$ | $\approx 0.14379$ | $-8.1\%$ | $0.15648$ |
-| ${}^{60}\mathrm{Co}$ | $33$ | $5$ | $\approx 0.08553$ | $-73.1\%$ | $\approx 0.31514$ | $-1.0\%$ | $0.31817$ |
+| ${}^{60}\mathrm{Co}$ | $33$ | $5$ | $\approx 0.08553$ | $-97.0\%$ | $\approx 0.31514$ | $-88.8\%$ | $2.8228$ |
 | ${}^{90}\mathrm{Sr}$ | $52$ | $6$ | $\approx 0.05482$ | $-90.0\%$ | $\approx 0.20198$ | $-63.0\%$ | $0.54590$ |
-| ${}^{137}\mathrm{Cs}$ | $82$ | $6$ | $\approx 0.15314$ | $-70.2\%$ | $0$ | $-100\%$ | $0.51400$ |
+| ${}^{137}\mathrm{Cs}$ | $82$ | $6$ | $\approx 0.15314$ | $-87.0\%$ | $0$ | $-100\%$ | $1.1756$ |
 | ${}^{210}\mathrm{Bi}$ | $127$ | $8$ | $\approx 0.52314$ | $-55.0\%$ | $\approx 1.92747$ | $+65.8\%$ | $1.16270$ |
 
-The bare term misses by $8$–$98\%$ and the combined formula by $1$–$100\%$. The single close entry (${}^{60}\mathrm{Co}$) sits among misses of tens of percent on both sides and is not evidence for the formula. The same computation reproduces Table 1 and the values of $J$ and $F_{\mathrm{deg2}}$ above.
+Every $Q_{\mathrm{exp}}$ is the ground-to-ground value (AME2020 \cite{ame2020tables} for ${}^{60}\mathrm{Co}$ and ${}^{137}\mathrm{Cs}$), since a mass difference with no excited states predicts nothing else. The bare term misses by $8$–$98\%$ and the combined formula by $8$–$100\%$; no entry is close. This table is therefore an unscored baseline. The scored ground-state $Q$ for the six emitters is the [three-dimensional binding difference](#conj:composite-beta-fns-and-3d-benchmark-qbeta) $Q = Q_{\beta^-}(n) + \Delta B_{\mathrm{sym}} + \Delta B_{\mathrm{pair}} + \Delta B_{\mathrm{shell}} - \Delta E_C$, which has a median error of $16.7\%$ and gives ${}^{60}\mathrm{Co}$ at $2.745$ MeV ($-2.8\%$), ${}^{210}\mathrm{Bi}$ at $1.034$ MeV ($-10.9\%$) and ${}^{137}\mathrm{Cs}$ at $0.912$ MeV ($-22.4\%$), while ${}^{14}\mathrm{C}$ and ${}^{90}\mathrm{Sr}$ stay far off ($+2125\%$, $+186\%$). The same computation reproduces Table 1 and the values of $J$ and $F_{\mathrm{deg2}}$ above.
 
 **Error structure**
 
-Let $\varepsilon = \delta q / q \approx 1.2 \times 10^{-8}$ (CODATA \cite{codata2022}). The parametric error is $O(\varepsilon)$, which is negligible. The structural errors are $O(1)$ relative to $\varepsilon$: at $z = q^3/(q^2+1)$ they are $8$–$98\%$ for $\mathcal{Q}_{\mathrm{bare}}$ and $1$–$100\%$ for the combined formula (table above), arising from nucleon ordering in $\mathcal{Q}_{\mathrm{bare}}$, degree-$2$ Rosso--Jones weighting over two knots, degree-tower truncation, and the vanishing of the $(1^3)$ Pauli branch. Whether the decomposition is complete is a separate claim; these residuals do not test it.
+Let $\varepsilon = \delta q / q \approx 1.2 \times 10^{-8}$ (CODATA \cite{codata2022}). The parametric error is $O(\varepsilon)$, which is negligible. The structural errors are $O(1)$ relative to $\varepsilon$: at $z = q^3/(q^2+1)$ they are $8$–$98\%$ for $\mathcal{Q}_{\mathrm{bare}}$ and $8$–$100\%$ for the combined formula (table above), arising from nucleon ordering in $\mathcal{Q}_{\mathrm{bare}}$, degree-$2$ Rosso--Jones weighting over two knots, degree-tower truncation, and the vanishing of the $(1^3)$ Pauli branch. Whether the decomposition is complete is a separate claim; these residuals do not test it.

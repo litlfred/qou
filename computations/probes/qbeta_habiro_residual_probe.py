@@ -8,7 +8,8 @@ SCOPED INVESTIGATION (NOT a production change). Anti-flip-flop discipline
 per docs/coordination/ck-dk-canonical-registry.md §8: this probe proposes
 NO new c_k wiring. It answers ONE question:
 
-    Is the production Q_β residual (~1248 ppb vs CODATA) improvable by a
+    Is the production Q_β residual vs CODATA (see the witness's
+    residual_N2_ppb_PRODUCTION) improvable by a
     PROVED higher-order term (σ_theory), or is it floored by the
     CAL-2 / q₀ substrate tension (σ_CAL, owner-gated)?
 
@@ -27,8 +28,9 @@ Method (all live, NO stale witness reads for the residual):
      q₀'s own shift on re-pinning. Bound that shift by the documented
      μ-p tension (11.5 ppb in q₀) via the sensitivity dlnQ/dlnq.
   4. Record the registry-settled c_3 anchor-INstability (the only known
-     route below 1248 ppb is the fitted/near-match c_3, which FAILS the
-     cross-anchor test — 2.98 % swing, dc_3/dq ≈ 4.6e6).
+     route below the production residual is the fitted/near-match c_3,
+     which FAILS the cross-anchor test; swing and dc_3/dq are recorded in
+     the witness).
 
 References:
   * docs/coordination/ck-dk-canonical-registry.md (the ONE c_k source of truth)
@@ -191,7 +193,7 @@ def main() -> int:
     # Measured cost: the probe quotes `sigma_CAL_q0_ppb = 0.0074`, so the
     # straddle is ~1558x its own stated q0 budget, and it exceeds
     # `target_100x_ppb = 7.8` outright. It does NOT move the headline
-    # (residual_N2 = 1248 ppb vs a 7.8 ppb target is a ~160x miss either
+    # (residual_N2 is orders of magnitude above the 100x target either
     # way) -- but AGENTS.md is explicit that straddling is a defect
     # regardless of size, and an error budget that does not cover the error
     # is not a budget.
@@ -233,7 +235,7 @@ def main() -> int:
 
     resid_N0_ppb = rel_ppb(Q_A)
     resid_N1_ppb = rel_ppb(Q_N1)
-    resid_N2_ppb = rel_ppb(Q_N2)  # the canonical "~1248 ppb"
+    resid_N2_ppb = rel_ppb(Q_N2)  # the production residual (sigma_theory)
 
     # --- 2. sensitivity dlnQ/dlnq (production formula) -----------------
     dq = q0 * mp.mpf("1e-18")
@@ -281,7 +283,7 @@ def main() -> int:
     print(f"  Q_β shift for worst-case μ-p q₀ split (11.5 ppb): "
           f"{q0_shift_worstcase:.1f} ppb  (<< {sigma_theory_ppb:.0f} ppb residual)")
     print()
-    print("c_3 (the only known sub-1248-ppb route) — registry-settled:")
+    print("c_3 (the only known route below the N=2 residual) — registry-settled:")
     print(f"  cross-anchor swing : {float(C3_CROSS_ANCHOR_SWING_PCT)} %  -> NEAR-MATCH (NOT derived)")
     print(f"  dc_3/dq            : ~{mp.nstr(C3_DCDQ, 3)}  -> real-q rigidity-FALSIFIED")
 
@@ -291,8 +293,8 @@ def main() -> int:
     wb.set_description(
         "σ_theory vs σ_CAL decomposition of the production Q_β residual at "
         "the canonical (proton-pinned) q₀. Recomputed LIVE — settles the "
-        "q0-repin staleness question: the ~1248 ppb is the genuine Q_N2 "
-        "truncation residual, NOT a stale-witness artifact. Anti-flip-flop "
+        f"q0-repin staleness question: the {mp.nstr(resid_N2_ppb, 7)} ppb is the "
+        "genuine Q_N2 truncation residual, NOT a stale-witness artifact. Anti-flip-flop "
         "per ck-dk-canonical-registry.md §8: proposes NO new c_k wiring."
     )
     wb.set_content_block("rem:beta-decay-energy-scale")
@@ -314,13 +316,15 @@ def main() -> int:
     wb.add_data("c3_dcdq", fmt(C3_DCDQ))
     wb.add_data(
         "verdict",
-        "The 1248 ppb is σ_theory (formula truncation), NOT σ_CAL "
-        "(σ_CAL ≈ 0.29 ppb, m_e-dominated; q₀ contributes 0.007 ppb). It is "
+        f"The {mp.nstr(sigma_theory_ppb, 7)} ppb is σ_theory (formula truncation), "
+        f"NOT σ_CAL (σ_CAL ≈ {mp.nstr(sigma_CAL_total_ppb, 2)} ppb, m_e-dominated; q₀ "
+        f"contributes {mp.nstr(sigma_CAL_q0_ppb, 1)} ppb). It is "
         "theory-improvable IN PRINCIPLE, but the ONLY known route below it "
         "is the fitted/near-match c_3 ladder, which FAILS the cross-anchor "
-        "test (2.98 % swing) and is registry-REFUTED as a real-q derivation. "
-        "No PROVED higher-order Habiro term exists. Closing 1248 → 7.8 ppb "
-        "(the L2 100× target, itself BELOW the 779.7 ppb σ_exp floor) is "
+        f"test ({mp.nstr(C3_CROSS_ANCHOR_SWING_PCT, 3)} % swing) and is registry-REFUTED as a real-q derivation. "
+        f"No PROVED higher-order Habiro term exists. Closing {mp.nstr(sigma_theory_ppb, 7)} → "
+        f"{mp.nstr(target_100x_ppb, 4)} ppb "
+        f"(the L2 100× target, itself BELOW the {mp.nstr(sigma_exp_ppb, 4)} ppb σ_exp floor) is "
         "Subgoal-2 / owner-gated q₀ work. NOT improvable by derivation today.",
     )
 

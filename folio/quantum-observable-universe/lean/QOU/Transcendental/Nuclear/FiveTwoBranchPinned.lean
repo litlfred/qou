@@ -30,6 +30,9 @@ phrase under which a missing step hides.
 
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
+
+Archimedean step: T3 `exists_int_im_eq`. The remaining 3 statement(s) of this file are one per module in the `FiveTwoBranchPinned/` chain; import `QOU.Transcendental.Nuclear.FiveTwoBranchPinned.LogSumAEqLog` for all of them.
+
 -/
 
 namespace QOU.QBeta.FiveTwoDeformedSaddle
@@ -52,47 +55,5 @@ theorem exists_int_im_eq {A x : ℂ} (h : Complex.exp (A - Complex.log x) = 1) :
     Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im] at him
   linarith
 
-/-- **And once the integer is `0`, `A = log x`.**
-
-Taken from the *original* equation rather than by recovering the real part —
-that is what keeps this short. -/
-theorem eq_log_of_branchInt_eq_zero {A x : ℂ} (h : Complex.exp (A - Complex.log x) = 1)
-    (hk : ∀ k : ℤ, A.im = x.arg + 2 * π * k → k = 0) : A = Complex.log x := by
-  obtain ⟨n, hn, him⟩ := exists_int_im_eq h
-  rw [hk n him] at hn
-  simpa using sub_eq_zero.mp (by simpa using hn)
-
-/-- The imaginary part of a three-term log-sum is the sum of the arguments. -/
-theorem im_logSum (w₁ w₂ w₃ : ℂ) :
-    (Complex.log w₁ + Complex.log w₂ + Complex.log w₃).im = w₁.arg + w₂.arg + w₃.arg := by
-  simp [Complex.add_im, Complex.log_im]
-
-/-! ### 2. The pinning, end to end -/
-
-/-- **`Σⱼ log(1 − x·yⱼ) = log x`, from Vieta and the sector bound.**
-
-Every hypothesis here is discharged elsewhere in this branch: the Vieta
-relations hold on the curve, `t ∈ (0,1)` and the two `Im` conditions come from
-`exists_pinning_data`, and `x.arg = φ` holds on the arc. This is the statement
-`sum_dVdx_of_pinned` has been waiting on. -/
-theorem logSumA_eq_log {x : ℂ} {t : ℝ} {y₂ y₃ : ℂ} {φ : ℝ}
-    (hx : x ≠ 0)
-    (hb₁ : (1 : ℂ) - x * (t : ℂ) ≠ 0) (hb₂ : (1 : ℂ) - x * y₂ ≠ 0)
-    (hb₃ : (1 : ℂ) - x * y₃ ≠ 0)
-    (hv₁ : x * ((t : ℂ) + y₂ + y₃) = x ^ 2 + 1)
-    (hv₂ : x * ((t : ℂ) * y₂ + (t : ℂ) * y₃ + y₂ * y₃) = x ^ 2 + x + 1)
-    (hv₃ : (t : ℂ) * y₂ * y₃ = 1)
-    (hxim : 0 < x.im) (hxnorm : x.re ^ 2 + x.im ^ 2 = 1)
-    (ht0 : 0 < t) (ht1 : t < 1)
-    (h3 : (x * y₃).im ≤ 0) (hbig : π / 2 < φ → (x * y₂).im ≤ 0)
-    (hφ0 : 0 ≤ φ) (hφπ : φ < π) (hxarg : x.arg = φ) :
-    Complex.log (1 - x * (t : ℂ)) + Complex.log (1 - x * y₂) + Complex.log (1 - x * y₃)
-      = Complex.log x := by
-  refine eq_log_of_branchInt_eq_zero
-    (exp_logSumA_sub_log_eq_one hx hb₁ hb₂ hb₃ hv₁ hv₂ hv₃) ?_
-  intro k hk
-  rw [im_logSum, hxarg, mul_comm x (t : ℂ)] at hk
-  exact branchInt_eq_zero_of_roots (t := t) (y₂ := y₂) (y₃ := y₃)
-    hxim hxnorm ht0 ht1 h3 hbig hφ0 hφπ hk
 
 end QOU.QBeta.FiveTwoDeformedSaddle

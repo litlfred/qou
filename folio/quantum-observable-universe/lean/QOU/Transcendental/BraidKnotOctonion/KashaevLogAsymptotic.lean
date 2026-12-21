@@ -29,6 +29,7 @@ Archimedean step: T3 `kashaevProd_argmax_pos`. The remaining 7 statement(s) of t
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevPeakValue
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
+import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax.KashaevProdLeArgmax
 import QOU.Transcendental.BraidKnotOctonion.KashaevTailBound
 
 namespace QOU.Knot.FigureEightVolume

@@ -52,7 +52,7 @@ import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_MP as Q0  # noqa: E402
-from hecke_core import E_HARTREE_EV  # noqa: E402
+from pyhecke.constants import e_hartree_ev_mp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 NMAX = 7
@@ -89,8 +89,8 @@ def closures(energy, nmax=NMAX, gap_factor=mp.mpf("1.6")):
 def main() -> int:
     set_compute_dps()
     q = mp.mpf(str(Q0))
-    Ry = mp.mpf(str(E_HARTREE_EV)) / 2
-    EH = mp.mpf(str(E_HARTREE_EV))
+    EH = e_hartree_ev_mp(mp.mp.dps)
+    Ry = EH / 2
 
     print("\n  BAR-EVEN [2l+1]_q PENETRATION SCREENING @ HARTREE-PINNED coupling (no fit)")
     print(f"  q0={mp.nstr(q,10)}  E_Hartree={mp.nstr(EH,9)} eV  Ry=E_H/2={mp.nstr(Ry,9)} eV")
