@@ -1,0 +1,7 @@
+z_D = 0.612688037146465  z_3 = 0.449304809090208
+pp: interface letter c=1 d=0  (c z_D+d)=0.6126880371 (c z_3+d)=0.4493048091 rho=0.7333337389
+pn: interface letter c=1 d=-0.10445824777  (c z_D+d)=0.5082297894 (c z_3+d)=0.3448465613 rho=0.6785248888
+nn: interface letter c=1 d=-0.209060298796  (c z_D+d)=0.4036277384 (c z_3+d)=0.2402445103 rho=0.5952130824
+HELD   B1 |rho_pn - 1| > 10%
+HELD   B2 factors positive at both z
+FAILED B3 pp == nn, != pn

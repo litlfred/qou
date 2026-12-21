@@ -130,6 +130,7 @@
   -- Ref: [neumann-zagier1985] §2 (the volume of a triangulation, and its invariance)
 -/
 import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation
+import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation.VolumeConst
 
 namespace QOU.MathlibExt
 

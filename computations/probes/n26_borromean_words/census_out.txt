@@ -1,0 +1,8 @@
+calibration (s1 s2^-1)^3: ({1: 0, 2: 0, 3: 0}, -1)
+pure zero-linking length-6 words (reduced or not): 248
+with mu!=0: 4
+Counter({-1: 2, 1: 2})
+-1 s1 s2^-1 s1 s2^-1 s1 s2^-1
+-1 s1^-1 s2 s1^-1 s2 s1^-1 s2
+1 s2 s1^-1 s2 s1^-1 s2 s1^-1
+1 s2^-1 s1 s2^-1 s1 s2^-1 s1

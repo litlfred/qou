@@ -20,6 +20,15 @@ repulsion over distinct site pairs. There is no self term: a nucleon does not re
   range `a = λ̄_π/2`. The spacing is the open part; the range is the owner-ruled
   `CrossingStrandBondRangeHypothesis` (PR #11342) read at two strands.
 
+**Premise made explicit (2026-12-07, braid audit, issue #12889).** "Every placement equally
+likely" is the symmetric-group (`S_A`, `q = 1`) average. It equals the plain trace of `n_i n_j`
+over the weight-`Z` space for every `q`, but as the *state* of a nucleus it is a Reading: any
+Hecke idempotent of `H_A(q)` (the `q`-symmetriser, or the `T = ½` projector) makes the pair
+weight depend on the sites, and then `mirror_eq` fails (by −13 % to +8 % on the measured mirror
+pairs, `docs/audits/2026-12-07-coulomb-production-site-sum.md` §6). `mirror_eq` below therefore
+carries the `S_A` premise. In production the open radial shell is averaged the same way (every
+choice of its filled sites equally likely), so `pairSum A` is that shell average.
+
 No measured number appears.
 -/
 
@@ -55,7 +64,8 @@ theorem mirror_disp (Z : ℕ) (S : R) :
 
 /-- **Conjecture (no instance).** The nuclear charge sits on the packed FCC sites, nearest-neighbour
 spacing `(3/2)·λ̄_π`, each charge smeared at the two-strand range `λ̄_π/2`, and the mirror
-displacement is the isospin-averaged site sum: `A(A−1)·ΔE_C = 2Z·S(A)`. The lengths, the pair
+displacement is the isospin-averaged site sum: `A(A−1)·ΔE_C = 2Z·S(A)`, with the isospin average
+taken over `S_A` (exchangeable placements, `q = 1`; see the module note). The lengths, the pair
 sum and the displacement are parameters, so an instance is a claim about them, not a choice of
 them (2026-12-07, issue #12798). The spacing law follows from the range and the mean-separation
 Reading (`QOU.Nuclear.SiteSpacingPairDensityMean.two_spacing_eq`). -/

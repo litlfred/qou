@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.ArgumentPrinciple
+import QOU.Transcendental.MathlibExt.ArgumentPrinciple.EntireZeroCount
 
 /-!
 # ArgumentPrincipleAnnulus — the argument principle on an annulus

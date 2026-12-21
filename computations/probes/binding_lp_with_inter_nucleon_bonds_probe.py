@@ -341,6 +341,16 @@ def main() -> int:
 
     pf, yf = phi(v_free)
     pa, ya = phi(v_atom)
+    # The same two programs at 50 dps, primal AND dual, with no float64
+    # solver (bean qou-4wlw): the witness's LP-dual record. The HiGHS values
+    # above still drive the printout and the assertion, unchanged.
+    from pyhecke.lp_dual_solver import solve_gram_cover_lp  # noqa: PLC0415
+    lp_duals = {"free": solve_gram_cover_lp(cost, gram, gram @ v_free),
+                "atom": solve_gram_cover_lp(cost, gram, gram @ v_atom)}
+    for k, (hv, ex) in (("free", (pf, lp_duals["free"])),
+                        ("atom", (pa, lp_duals["atom"]))):
+        print(f"     exact {k}: primal {ex['primal_obj'][:18]} (HiGHS {hv:.12f}), "
+              f"gap {ex['duality_gap']}, active {ex['active_set']}")
     sf = int((np.abs(yf) > 1e-9).sum())
     sa = int((np.abs(ya) > 1e-9).sum())
     same = bool(np.allclose(yf, ya, atol=1e-9))
@@ -482,6 +492,7 @@ def main() -> int:
                            "phi_free": f"{pf:.12f}", "phi_atom": f"{pa:.12f}",
                            "gap": f"{pf - pa:+.12f}",
                            "dual_supports": [sf, sa], "duals_identical": same})
+        wb.add_data("lp_duals", lp_duals)
         wb.add_data("L_totals", {k: f"{v:.12f}" for k, v in L_tot.items()})
         wb.add_data("bond_constants", {"L_pn": f"{L_pn:.12f}",
                                        "L_nn": f"{L_nn:.12f}"})

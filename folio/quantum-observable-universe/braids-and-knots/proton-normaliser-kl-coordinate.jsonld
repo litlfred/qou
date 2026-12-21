@@ -12,7 +12,7 @@
   ],
   "label": "conj:proton-normaliser-kl-coordinate",
   "kind": "conjecture",
-  "title": "The proton normaliser $q^{-3}$ as a derivative in an integral, bar-invariant coordinate",
+  "title": "The Borromean normaliser $q^{-3}$ as a derivative in an integral, bar-invariant coordinate",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-f-bor-borromean-observable",
     "papers/quantum-observable-universe/blocks/def-bar-involution"

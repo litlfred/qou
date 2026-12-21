@@ -838,8 +838,8 @@
       "prefLabel": "crossing coefficients",
       "definition": "The torus knot $T_{2,n}$ is the closure of $\\sigma^n$ in $H_2(q)$. Its **crossing coefficients** $(c_n, d_n)$ in the $2 \\times 2$ transfer matrix of a crossing, $$ T(c, d) = \\begin{pmatrix} c(q - q^{-1}) + d & c \\\\ c & d \\end{pmatrix}, $$ satisfy the **Chebyshev recurrence**:",
       "notation": "chebyshev-torus-coefficients",
-      "scopeNote": "Defined at def:chebyshev-torus-coefficients (definition) in \"Predicted Particle Spectra\", section \"Chebyshev crossing coefficients and inter-shell torus operators\"; Lean: qou:QOU.Archimedean.chebyshevTorusCoefficients.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/chebyshev-torus-coefficients.md#def:chebyshev-torus-coefficients",
+      "scopeNote": "Defined at def:chebyshev-torus-coefficients (definition) in \"Knots, Particles, and Confinement\", section \"Torus Links, Crossing Coefficients, and Composite Stability\"; Lean: qou:QOU.Archimedean.chebyshevTorusCoefficients.",
+      "source": "folio/quantum-observable-universe/knots-particles-confinement/chebyshev-torus-coefficients.md#def:chebyshev-torus-coefficients",
       "status": "authored"
     },
     {
@@ -1306,8 +1306,8 @@
       "prefLabel": "β-decay functional",
       "definition": "The β-decay functional $\\varepsilon(M_p, M_n)$ of a proton element $M_p$ acting on the proton weight space and a neutron element $M_n$ acting on the neutron weight space is the difference of the two $T^3$ components of the $U_q(\\mathfrak{sl}_2)$ quantum trace normalised by $[2]^3$: $$\\varepsilon(M_p, M_n) = \\varepsilon_n(M_n) - \\varepsilon_p(M_p),\\qquad \\varepsilon_p(M) = \\frac{q\\,\\mathrm{tr}\\,M}{[2]^3},\\quad \\varepsilon_n(M) = \\frac{q^{-1}\\mathrm{tr}\\,M}{[2]^3}.$$",
       "notation": "decay-functional",
-      "scopeNote": "Defined at def:decay-functional-weight-trace (definition) in \"Physical Observations\", section \"Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations\"; Lean: qou:QOU.Nuclear.BetaDecayConjectureAudit.weightTraceFunctional.",
-      "source": "folio/quantum-observable-universe/observations/decay-functional-weight-trace.md#def:decay-functional-weight-trace",
+      "scopeNote": "Defined at def:decay-functional-weight-trace (definition) in \"Particles\", section \"The weak bosons and the Higgs\"; Lean: qou:QOU.Nuclear.BetaDecayConjectureAudit.weightTraceFunctional.",
+      "source": "folio/quantum-observable-universe/particles-defined/decay-functional-weight-trace.md#def:decay-functional-weight-trace",
       "status": "authored"
     },
     {
@@ -1432,8 +1432,8 @@
       "prefLabel": "$q$-deformed path phase",
       "definition": "Along each slit trajectory $\\gamma_i$, the [$q$-exterior derivative](#def:categorical-q-ext-deriv) $d_q = q^{-1}d + (1 - q^{-1})\\pi_V \\circ d$ splits the accumulated **$q$-deformed path phase** into horizontal and vertical parts:",
       "notation": "double-slit-q-phase",
-      "scopeNote": "Defined at def:double-slit-q-phase (definition) in \"Physical Observations\", section \"Double-slit experiment\"; Lean: qou:QOU.Experimental.double_slit_q_phase.",
-      "source": "folio/quantum-observable-universe/observations/double-slit-q-phase.md#def:double-slit-q-phase",
+      "scopeNote": "Defined at def:double-slit-q-phase (definition) in \"Measurement and Observation\", section \"State-bundle initial conditions and projective observation\"; Lean: qou:QOU.Experimental.double_slit_q_phase.",
+      "source": "folio/quantum-observable-universe/measurement-observation/double-slit-q-phase.md#def:double-slit-q-phase",
       "status": "authored"
     },
     {
@@ -1827,10 +1827,10 @@
       "id": "gibbs-weight",
       "prefLabel": "gibbs weight",
       "notation": "gibbs-weight",
-      "scopeNote": "Defined at def:gibbs-weight (definition) in \"Physical Observations\", section \"Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations\"; Lean: qou:QOU.Nuclear.GibbsVertexState.gibbsUp.",
-      "source": "folio/quantum-observable-universe/observations/gibbs-weight.md#def:gibbs-weight",
+      "scopeNote": "Defined at def:gibbs-weight (definition) in \"Stochastic Mechanics\", section \"The stochastic reading\"; Lean: qou:QOU.Nuclear.GibbsVertexState.gibbsUp.",
+      "source": "folio/quantum-observable-universe/stochastic-mechanics/gibbs-weight.md#def:gibbs-weight",
       "status": "could-not-extract",
-      "reason": "no :defterm for \"gibbs-weight\" in folio/quantum-observable-universe/observations/gibbs-weight.md"
+      "reason": "no :defterm for \"gibbs-weight\" in folio/quantum-observable-universe/stochastic-mechanics/gibbs-weight.md"
     },
     {
       "id": "gluon",
@@ -2008,8 +2008,8 @@
       "prefLabel": "I$_{9}$ (closed shell chain collapse):",
       "definition": "- **I$_{8}$ (adjacency correlation):** a reduced word $\\sigma_i \\sigma_{i+1}$ of length 2 is absorbed into $\\sigma_{i+1}$ when the latter is present in the normal form. - **I$_{9}$ (closed shell chain collapse):** a reduced word $w \\cdot \\sigma_j$ is absorbed when its prefix $w$ is present in the normal form.",
       "notation": "gs-quotient-ideals-i8-i9",
-      "scopeNote": "Defined at def:gs-quotient-ideals-I8-I9 (definition) in \"Predicted Particle Spectra\", section \"Quotient ideals $I_8, I_9$ and palindromic valley histograms\"; Lean: qou:QOU.OptimalNF.GSQuotientIdealsI8I9.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/gs-quotient-ideals-i8-i9.md#def:gs-quotient-ideals-I8-I9",
+      "scopeNote": "Defined at def:gs-quotient-ideals-I8-I9 (definition) in \"Mass Analysis\", section \"Gröbner–Shirshov Axiomatic Backing\"; Lean: qou:QOU.OptimalNF.GSQuotientIdealsI8I9.",
+      "source": "folio/quantum-observable-universe/mass-theory/gs-quotient-ideals-i8-i9.md#def:gs-quotient-ideals-I8-I9",
       "status": "authored"
     },
     {
@@ -2062,8 +2062,8 @@
       "prefLabel": "beta-decay half-life",
       "definition": "Let $(\\mathbf{C}, A, \\tau)$ be the Descartes universe with aether parameter $q$, and let $\\mathcal{N}(Z, N)$ ([stable nucleus](#def:stable-nucleus)) be a nucleus with proton displacement $\\delta p = p - p_{\\mathrm{stab}}(A)$ from the valley of stability. The **beta-decay half-life** is modelled by",
       "notation": "hadron-half-life",
-      "scopeNote": "Defined at def:hadron-half-life (definition) in \"Predicted Particle Spectra\", section \"Hadron half-life, KMS passivity, and linking-density self-deformation\"; Lean: qou:QOU.Archimedean.hadron_half_life.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/hadron-half-life.md#def:hadron-half-life",
+      "scopeNote": "Defined at def:hadron-half-life (definition) in \"Nuclear Interactions and Binding\", section \"Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction\"; Lean: qou:QOU.Archimedean.hadron_half_life.",
+      "source": "folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.md#def:hadron-half-life",
       "status": "authored"
     },
     {
@@ -2071,8 +2071,8 @@
       "prefLabel": "hadron self-deformation",
       "definition": "Let $\\mathcal{N}(Z, N) = Z\\mathfrak{p} \\oplus N\\mathfrak{n}$ be a nucleus ([stable nucleus](#def:stable-nucleus)). The signed crossing excess, the imbalance between positive ($\\mathfrak{p}$--$\\mathfrak{p}$) and negative ($\\mathfrak{n}$--$\\mathfrak{n}$) Hopf crossings, is taken as a modelling postulate to determine the **hadron self-deformation** of the aether parameter:",
       "notation": "hadron-q-self-correction",
-      "scopeNote": "Defined at def:hadron-q-self-correction (definition) in \"Predicted Particle Spectra\", section \"Hadron half-life, KMS passivity, and linking-density self-deformation\"; Lean: qou:QOU.Archimedean.hadron_q_self_correction.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/hadron-q-self-correction.md#def:hadron-q-self-correction",
+      "scopeNote": "Defined at def:hadron-q-self-correction (definition) in \"Nuclear Interactions and Binding\", section \"Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction\"; Lean: qou:QOU.Archimedean.hadron_q_self_correction.",
+      "source": "folio/quantum-observable-universe/nuclear-interactions/hadron-q-self-correction.md#def:hadron-q-self-correction",
       "status": "authored"
     },
     {
@@ -2314,8 +2314,8 @@
       "prefLabel": "inter-shell operator",
       "definition": "Let shell $\\ell$ contain $n_s$ nucleons and be closed. The **inter-shell operator** of shell $\\ell$ is",
       "notation": "inter-shell-operator",
-      "scopeNote": "Defined at def:inter-shell-operator (definition) in \"Predicted Particle Spectra\", section \"Chebyshev crossing coefficients and inter-shell torus operators\"; Lean: qou:QOU.Archimedean.InterShellOperator.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/inter-shell-operator.md#def:inter-shell-operator",
+      "scopeNote": "Defined at def:inter-shell-operator (definition) in \"Nuclear Interactions and Binding\", section \"Nuclear Binding Regimes and Magic Numbers\"; Lean: qou:QOU.Archimedean.InterShellOperator.",
+      "source": "folio/quantum-observable-universe/nuclear-interactions/inter-shell-operator.md#def:inter-shell-operator",
       "status": "authored"
     },
     {
@@ -3502,8 +3502,8 @@
       "prefLabel": "proton and neutron elements",
       "definition": "**Selection (formerly conjecture C2).** The proton and neutron elements on which the [β-decay functional](#def:decay-functional-weight-trace) is evaluated are chosen to be the two-photon base $V^3$ on their weight spaces.",
       "notation": "nucleon-decay-elements",
-      "scopeNote": "Defined at def:nucleon-elements-gamma-gamma-base (definition) in \"Physical Observations\", section \"Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations\"; Lean: qou:QOU.Nuclear.BetaDecayConjectureAudit.nucleonElementsAreGammaGammaBase_of_def.",
-      "source": "folio/quantum-observable-universe/observations/nucleon-elements-gamma-gamma-base.md#def:nucleon-elements-gamma-gamma-base",
+      "scopeNote": "Defined at def:nucleon-elements-gamma-gamma-base (definition) in \"Nuclear Interactions and Binding\", section \"Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction\"; Lean: qou:QOU.Nuclear.BetaDecayConjectureAudit.nucleonElementsAreGammaGammaBase_of_def.",
+      "source": "folio/quantum-observable-universe/nuclear-interactions/nucleon-elements-gamma-gamma-base.md#def:nucleon-elements-gamma-gamma-base",
       "status": "authored"
     },
     {
@@ -4933,8 +4933,8 @@
       "prefLabel": "Schwinger proper-time measure with unit $\\varsigma$",
       "definition": "The **Schwinger proper-time measure with unit $\\varsigma$** is the scale-invariant density on the proper-time half-line,",
       "notation": "schwinger-measure-unit",
-      "scopeNote": "Defined at def:schwinger-measure-unit (definition) in \"Predicted Particle Spectra\", section \"Categorical fine-structure and color falsifiability\"; Lean: qou:QOU.Archimedean.SchwingerMeasureUnit.density.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/schwinger-measure-unit.md#def:schwinger-measure-unit",
+      "scopeNote": "Defined at def:schwinger-measure-unit (definition) in \"Information-Theoretic Perspectives\", section \"Horizon functors and conformal cyclic boundaries\"; Lean: qou:QOU.Archimedean.SchwingerMeasureUnit.density.",
+      "source": "folio/quantum-observable-universe/information-theory/schwinger-measure-unit.md#def:schwinger-measure-unit",
       "status": "authored"
     },
     {
@@ -5212,8 +5212,8 @@
       "prefLabel": "$\\tau$-decay $\\mathcal{Q}_q$-value",
       "definition": "Let $\\tau$, $\\ell$, $\\nu_\\tau$ and $\\bar\\nu_\\ell$ be the words of the leptonic decay $\\tau^- \\to \\nu_\\tau + \\ell^- + \\bar\\nu_\\ell$, and let $\\mathfrak{S}_q$ be the categorical action ([categorical action](#def:categorical-action)), taken as an observable: a class function, $\\mathfrak{S}_q(xy) = \\mathfrak{S}_q(yx)$. The $\\tau$-decay $\\mathcal{Q}_q$-value is",
       "notation": "tau-decay-q-value",
-      "scopeNote": "Defined at def:tau-decay-q-value (definition) in \"Predicted Particle Spectra\", section \"Pair production and knot-operator selection\"; Lean: qou:QOU.TauDecay.qValue.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/tau-decay-q-value.md#def:tau-decay-q-value",
+      "scopeNote": "Defined at def:tau-decay-q-value (definition) in \"Nuclear Interactions and Binding\", section \"Typed Garside Element and Gram-Weighted $\\mathcal{Q}_q$-Value\"; Lean: qou:QOU.TauDecay.qValue.",
+      "source": "folio/quantum-observable-universe/nuclear-interactions/tau-decay-q-value.md#def:tau-decay-q-value",
       "status": "authored"
     },
     {
@@ -5472,10 +5472,10 @@
       "id": "vertex-factor",
       "prefLabel": "vertex factor",
       "notation": "vertex-factor",
-      "scopeNote": "Defined at def:vertex-factor (definition) in \"Physical Observations\", section \"Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations\"; Lean: qou:QOU.Nuclear.GibbsVertexState.legWeight.",
-      "source": "folio/quantum-observable-universe/observations/vertex-factor.md#def:vertex-factor",
+      "scopeNote": "Defined at def:vertex-factor (definition) in \"Stochastic Mechanics\", section \"The stochastic reading\"; Lean: qou:QOU.Nuclear.GibbsVertexState.legWeight.",
+      "source": "folio/quantum-observable-universe/stochastic-mechanics/vertex-factor.md#def:vertex-factor",
       "status": "could-not-extract",
-      "reason": "no :defterm for \"vertex-factor\" in folio/quantum-observable-universe/observations/vertex-factor.md"
+      "reason": "no :defterm for \"vertex-factor\" in folio/quantum-observable-universe/stochastic-mechanics/vertex-factor.md"
     },
     {
       "id": "vertex-operator",

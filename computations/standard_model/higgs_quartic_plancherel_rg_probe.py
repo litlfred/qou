@@ -567,10 +567,12 @@ def _derive_pure_q0_electroweak_and_qcd_scales(qv: mp.mpf, m_e_mev: mp.mpf) -> d
 
     h_hab = q2 / (eight * pi)
     t_em = qv * _qbal(9, qv) * _qbal(10, qv) + two / (three * pi)
-    alpha_em_0 = _solve_real_cubic_closed_form((hb ** 2) * h_hab, -h_hab, -t_em, one, two / t_em)
+    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
+    alpha_em_0 = _solve_real_cubic_closed_form((((1 / (1 - hb)) - (1 - hb)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em)
 
     t_ew = qv * (q2 / two) * _qbal(4, qv) * _qbal(6, qv) * _qbal(8, qv) + one / pi
-    alpha_v = _solve_real_cubic_closed_form((hb ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew)
+    # Form-B EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
+    alpha_v = _solve_real_cubic_closed_form((((1 / (1 - hb)) - (1 - hb)) ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew)
     nv = one / alpha_v
     vew_gev = (nv * mp_mev) / thousand
 

@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.BesselAiryReal
+import QOU.Transcendental.MathlibExt.BesselAiryReal.AiryAiZero
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Topology.UniformSpace.UniformConvergence
 

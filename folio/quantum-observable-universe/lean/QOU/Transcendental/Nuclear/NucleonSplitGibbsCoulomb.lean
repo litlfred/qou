@@ -32,6 +32,9 @@ refuted and removed 2026-11-20). Numbers are in
 
 -- Ref: [leitner2026] docs/audits/2026-11-27-nucleon-split-gibbs-coulomb.md
 -- Ref: [leitner2026] docs/audits/2026-11-21-qbeta-energy-map-spectator.md
+
+Archimedean step: T3 `gibbs_coulomb_split_eq`. The remaining 3 statement(s) of this file are one per module in the `NucleonSplitGibbsCoulomb/` chain; import `QOU.Transcendental.Nuclear.NucleonSplitGibbsCoulomb.GibbsCoulombLambdaOfSplit` for all of them.
+
 -/
 
 namespace QOU.QBeta.NucleonSplitGibbsCoulomb
@@ -49,26 +52,5 @@ theorem gibbs_coulomb_split_eq {q E lam c₀ t : ℝ} (hq : 0 < q) (ht : 0 < t) 
   rw [Real.log_mul (inv_pos.mpr hq).ne' ht.ne', Real.log_mul hq.ne' ht.ne', Real.log_inv]
   ring
 
-/-- Repulsion (`λ > 0`) lowers the split below the route-T cell `2E·log q`. -/
-theorem gibbs_coulomb_split_lt_cell {q E lam c₀ t : ℝ} (hq : 0 < q) (ht : 0 < t)
-    (hlam : 0 < lam) :
-    gibbsMass E lam c₀ q⁻¹ t (-1 / 3) - gibbsMass E lam c₀ q t 0 < 2 * E * Real.log q := by
-  rw [gibbs_coulomb_split_eq hq ht]
-  linarith
-
-/-- The split stays positive while `λ < 6E·log q`. -/
-theorem gibbs_coulomb_split_pos {q E lam c₀ t : ℝ} (hq : 0 < q) (ht : 0 < t)
-    (hlam : lam < 6 * E * Real.log q) :
-    0 < gibbsMass E lam c₀ q⁻¹ t (-1 / 3) - gibbsMass E lam c₀ q t 0 := by
-  rw [gibbs_coulomb_split_eq hq ht]
-  linarith
-
-/-- **What `λ` must be for a given target split `Δ`**: `λ = 3·(2E·log q − Δ)`. Stated so the
-required value can be compared with a derived one; it selects nothing. -/
-theorem gibbs_coulomb_lambda_of_split {q E lam c₀ t Δ : ℝ} (hq : 0 < q) (ht : 0 < t)
-    (h : gibbsMass E lam c₀ q⁻¹ t (-1 / 3) - gibbsMass E lam c₀ q t 0 = Δ) :
-    lam = 3 * (2 * E * Real.log q - Δ) := by
-  rw [gibbs_coulomb_split_eq hq ht] at h
-  linarith
 
 end QOU.QBeta.NucleonSplitGibbsCoulomb

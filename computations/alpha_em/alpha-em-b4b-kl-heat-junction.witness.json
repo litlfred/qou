@@ -3,12 +3,12 @@
   "description": "Bean B4 brick b (qou-1p06): the KL<->heat junction. One loop = one KL insertion ([2]_q = KL eigenvalue on e+, exact); reality forces the equal split of any spectral trace across the conjugate pair (abstract hermitian model + flat-torus bijection, exact); assembly: GIVEN the B2 lift, per-channel weight = (1/2) a0 alpha = alpha/(8pi) with [2]_1 restoring the doubled total. The wall reduces to the single open B2 lift. 1/2 = conjugate-pair share, not 1/b1 (b1=8), not resolvent equal-weight. Nothing wired.",
   "auditOnly": "docs/audits/2026-07-18-alpha-em-b4b-kl-heat-junction.md",
   "tier": "symbolic-exact (sympy) + exact-bijection numerics (numpy) + conditional assembly (B2 lift open)",
-  "computedAt": "2026-07-18T17:55:04.906180+00:00",
-  "commitSha": "96f3ed5753ec2fcd8c4dfa2225a1f23b8cb7d947",
+  "computedAt": "2026-12-20T21:33:00.368755+00:00",
+  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
   "engine": "numpy+sympy",
-  "engineVersion": "2.4.6/1.14.0",
+  "engineVersion": "2.5.3/1.14.0",
   "scriptFile": "alpha_em_b4b_kl_heat_junction_probe.py",
-  "scriptHash": "a8dfdb4892d7",
+  "scriptHash": "1c0b5f41ed4b",
   "assertions": [
     {
       "name": "one_loop_is_one_kl_insertion",
@@ -43,5 +43,9 @@
     "bean": "qou-1p06 (B4) of milestone qou-b5qg; B1 #3955, B2 shadow #3960, B3 #3969, B4a #3973 merged",
     "reduction": "wall = ONE open statement: the B2 functorial lift (qou-tq20) with its doubled-mode-space premise; everything else in (1/2)*a0 now has a conditional derivation route",
     "scope_guard": "derives nothing unconditionally; no fit; nothing wired; 1/(8pi) stays phase-4"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

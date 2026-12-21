@@ -133,7 +133,7 @@ def _solve_ew_alpha_v_cardano(hbar_q: mp.mpf, h_hab: mp.mpf, t_ew: mp.mpf) -> mp
     nine = mp.mpf(9)
     twenty_seven = mp.mpf(27)
 
-    a_c = (hbar_q ** 2) * h_hab
+    a_c = (((1 / (1 - hbar_q)) - (1 - hbar_q)) ** 2) * h_hab
     b_c = -h_hab
     c_c = t_ew
     d_c = -one
@@ -520,7 +520,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     t_ew = n_v_tree + one / mp.pi
     h_hab = two_q0 / (eight * mp.pi)
     alpha_v = _solve_ew_alpha_v_cardano(hbar_q0, h_hab, t_ew)
-    cubic_res = abs((hbar_q0 ** 2) * h_hab * (alpha_v ** 3) - h_hab * (alpha_v ** 2) + t_ew * alpha_v - one)
+    cubic_res = abs((((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab * (alpha_v ** 3) - h_hab * (alpha_v ** 2) + t_ew * alpha_v - one)
     n_v_pred = one / alpha_v
     v_weak_mev = n_v_pred * m_p_cal_mev
     g_f_pred_mev_m2 = one / (mp.sqrt(two) * (v_weak_mev ** 2))

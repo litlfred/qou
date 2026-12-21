@@ -37,6 +37,8 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
 namespace Borel
 
+/-! Archimedean step: T3 `re_cpow_ofReal`. The remaining 3 statement(s) of this file are one per module in the `BorelWatsonSector/` chain; import `QOU.Transcendental.MathlibExt.BorelWatsonSector.AnalyticAtCpowConst` for all of them. -/
+
 open Complex Set
 open scoped Real
 
@@ -55,40 +57,5 @@ theorem re_cpow_ofReal {z : ℂ} {t : ℝ} (hz : z ≠ 0) :
       mul_zero, zero_add]
   rw [hre, him]
 
-/-- **The fractional-power sector map (brick 4b-i).** For `0 < t` and `z ≠ 0` in
-    the sector `|arg z| < π/(2t)`, the fractional power `z^t` lands in the open
-    right half-plane. Since the source sector has opening `π/t` (which is `> π`
-    precisely when `t < 1`), this is the opening-`>π` → half-plane contraction
-    the Watson transport needs. -/
-theorem re_cpow_pos_of_abs_arg_lt {z : ℂ} {t : ℝ} (hz : z ≠ 0) (ht : 0 < t)
-    (harg : |z.arg| < Real.pi / (2 * t)) :
-    0 < (z ^ (t : ℂ)).re := by
-  rw [re_cpow_ofReal hz]
-  apply mul_pos (Real.exp_pos _)
-  apply Real.cos_pos_of_mem_Ioo
-  have hbound : |z.arg * t| < Real.pi / 2 := by
-    rw [abs_mul, abs_of_pos ht]
-    have h := mul_lt_mul_of_pos_right harg ht
-    have hsimp : Real.pi / (2 * t) * t = Real.pi / 2 := by
-      field_simp [ht.ne']
-    rwa [hsimp] at h
-  exact abs_lt.mp hbound
-
-/-- The sector `{z ≠ 0 : |arg z| < π/(2t)}` is mapped by `z ↦ z^t` into the open
-    right half-plane `{re > 0}` — the `MapsTo` form the Watson transport
-    consumes. -/
-theorem sector_cpow_mapsTo {t : ℝ} (ht : 0 < t) :
-    MapsTo (fun z : ℂ => z ^ (t : ℂ))
-      {z : ℂ | z ≠ 0 ∧ |z.arg| < Real.pi / (2 * t)} {z : ℂ | 0 < z.re} :=
-  fun _ hz => re_cpow_pos_of_abs_arg_lt hz.1 ht hz.2
-
-/-- **Holomorphy of the fractional power** `z ↦ z^t` on the slit plane
-    (`ℂ ∖ ℝ_{≤0}`), which contains every sector of opening `< 2π` about the
-    positive axis. A direct instance of `AnalyticAt.cpow` (`z^t = exp(t log z)`,
-    `log` analytic off the slit). The second geometric ingredient of the Watson
-    carrier, alongside `sector_cpow_mapsTo`. -/
-theorem analyticAt_cpow_const {t : ℝ} {z : ℂ} (hz : z ∈ slitPlane) :
-    AnalyticAt ℂ (fun w : ℂ => w ^ (t : ℂ)) z :=
-  analyticAt_id.cpow analyticAt_const hz
 
 end Borel

@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.KZHolonomy.KZForm
+import QOU.Transcendental.MathlibExt.KZHolonomy.KZForm.IsTransportCompPerm
 import QOU.Transcendental.MathlibExt.KZHolonomy.BraidGeometry.GenPathCompMem
 import HeckeTemperleyLieb.BraidGroup
 import QOU.Core.KZHolonomyBraidRep
