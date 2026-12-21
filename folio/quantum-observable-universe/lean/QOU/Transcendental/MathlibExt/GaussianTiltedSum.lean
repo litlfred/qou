@@ -22,6 +22,7 @@
   -- Ref: [leitner2026] QOU/Knot/KashaevRatioExpansion.lean
 -/
 import QOU.Transcendental.MathlibExt.GaussianThetaBound
+import QOU.Transcendental.MathlibExt.GaussianThetaBound.AbsTsumGaussianSubSqrtLe
 
 /-!
 # GaussianTiltedSum
