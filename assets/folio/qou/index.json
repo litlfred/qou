@@ -42499,8 +42499,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 356969,
-          "size": "348.6 KB"
+          "bytes": 357696,
+          "size": "349.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -77459,8 +77459,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/DilogNaStokesOrdering.lean",
-          "bytes": 7778,
-          "size": "7.6 KB"
+          "bytes": 7855,
+          "size": "7.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/DilogPartBAEAssembly.lean",
@@ -85484,8 +85484,18 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/DilogPartBIteratedLimit.lean",
-          "bytes": 15990,
-          "size": "15.6 KB"
+          "bytes": 8320,
+          "size": "8.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/DilogPartBIteratedLimit/Wp1BulkTendsto.lean",
+          "bytes": 7555,
+          "size": "7.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/DilogPartBIteratedLimit/Wp1OuterTendsto.lean",
+          "bytes": 1932,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/DilogPartBWP1Capstone.lean",
@@ -89409,8 +89419,23 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoDeformedSaddleBranch.lean",
-          "bytes": 6793,
-          "size": "6.6 KB"
+          "bytes": 2711,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoDeformedSaddleBranch/BranchDataOfCurve.lean",
+          "bytes": 1423,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoDeformedSaddleBranch/ExpBranchSumEqOne.lean",
+          "bytes": 3448,
+          "size": "3.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoDeformedSaddleBranch/ExpBranchTermEqOne.lean",
+          "bytes": 1435,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoDiscriminantReal.lean",
@@ -92239,13 +92264,33 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/collatz_three_forms.lean",
-          "bytes": 4072,
-          "size": "4.0 KB"
+          "bytes": 1852,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/collatz_three_forms/ClassicalLimitIsCritical.lean",
+          "bytes": 1476,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/collatz_three_forms/ContactThresholdLtTwo.lean",
+          "bytes": 1258,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/collatz_three_forms/ContactThresholdMemIoo.lean",
+          "bytes": 1125,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/collatz_three_forms/ExpectedHalvingsEqTwo.lean",
+          "bytes": 1135,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/collatz_three_forms_bridge.lean",
-          "bytes": 1731,
-          "size": "1.7 KB"
+          "bytes": 1815,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/h2_lp_dual_bindingReal.lean",
@@ -92484,43 +92529,43 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv.lean",
-          "bytes": 3767,
-          "size": "3.7 KB"
+          "bytes": 3852,
+          "size": "3.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv/AnalyticOnNhdCLiTwoExt.lean",
-          "bytes": 1090,
+          "bytes": 1175,
           "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv/DifferentiableOnCLiTwoExt.lean",
-          "bytes": 918,
-          "size": "918 B"
+          "bytes": 1003,
+          "size": "1003 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv/ExistsUniformLowerBound.lean",
-          "bytes": 2925,
+          "bytes": 3010,
           "size": "2.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv/HasDerivAtCLiTwoExt.lean",
-          "bytes": 4175,
-          "size": "4.1 KB"
+          "bytes": 4260,
+          "size": "4.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv/HasDerivAtCLiTwoExtPrime.lean",
-          "bytes": 2484,
-          "size": "2.4 KB"
+          "bytes": 2569,
+          "size": "2.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv/HasDerivAtIntegrand.lean",
-          "bytes": 1446,
-          "size": "1.4 KB"
+          "bytes": 1531,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv/IsOpenNotCut.lean",
-          "bytes": 1096,
-          "size": "1.1 KB"
+          "bytes": 1181,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmInversion.lean",
@@ -92739,8 +92784,23 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmSlit.lean",
-          "bytes": 10252,
-          "size": "10.0 KB"
+          "bytes": 6098,
+          "size": "6.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmSlit/CLiTwoExtOfRealMul.lean",
+          "bytes": 1949,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmSlit/ContinuousAtLiTwoKernel.lean",
+          "bytes": 1250,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmSlit/HasDerivAtCLiTwoExtRadial.lean",
+          "bytes": 3286,
+          "size": "3.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/ComplexDilogarithmUnique.lean",
@@ -92894,8 +92954,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/DilogPartBFaddeevScaling.lean",
-          "bytes": 6530,
-          "size": "6.4 KB"
+          "bytes": 6607,
+          "size": "6.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/FaddeevCompactCurve.lean",
