@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dirac1928",
+  "type": "article-journal",
+  "title": "The quantum theory of the electron",
+  "author": [
+    {
+      "family": "Dirac",
+      "given": "P. A. M."
+    }
+  ],
+  "container-title": "Proceedings of the Royal Society of London. Series A",
+  "volume": "117",
+  "issue": "778",
+  "page": "610-624",
+  "issued": {
+    "date-parts": [
+      [
+        1928
+      ]
+    ]
+  },
+  "DOI": "10.1098/rspa.1928.0023",
+  "URL": "https://doi.org/10.1098/rspa.1928.0023",
+  "note": "Title, authors and venue confirmed by web search 2026-12-15; volume, pages and DOI recalled, not resolved against Crossref. Light ingest (owner 2026-12-04): citation only, no full text. Cited by the Bohr-model and Zeeman blocks (PR #14740)."
+}
