@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-21T21:57:58.088915+00:00",
-  "commitSha": "a2f8728695476af5d4b874ade2d7b7bd29e87a9b",
+  "computedAt": "2026-12-21T22:17:16.102028+00:00",
+  "commitSha": "7c866e820e214e8c46907b57f89b24cf7ea128cd",
   "assertions": [
     {
       "name": "gate_reproduces_committed_sweep",
@@ -12,11 +12,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1365,
+  "durationMs": 1146,
   "computation": "fitted-ideal-low-isotope-calibration",
   "scriptFile": "fitted_ideal_low_isotope_calibration.py",
   "scriptHash": "e0e2fd472564",
-  "scriptCommitSha": "490c594bfce05a99aad720f5194f419e03b27fa3",
+  "scriptCommitSha": "56e4c4c95bdaeb7b5b2b7ad87ae2b15890ca5cbc",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

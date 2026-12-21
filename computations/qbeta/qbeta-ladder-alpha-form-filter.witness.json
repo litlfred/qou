@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-21T21:57:59.639787+00:00",
-  "commitSha": "a2f8728695476af5d4b874ade2d7b7bd29e87a9b",
+  "computedAt": "2026-12-21T22:17:17.480279+00:00",
+  "commitSha": "7c866e820e214e8c46907b57f89b24cf7ea128cd",
   "assertions": [
     {
       "name": "anchors_share_experimental_input",
@@ -24,7 +24,7 @@
   "computation": "qbeta-ladder-alpha-form-filter",
   "scriptFile": "qbeta_ladder_alpha_form_filter_probe.py",
   "scriptHash": "6ea5d1d39aed",
-  "scriptCommitSha": "490c594bfce05a99aad720f5194f419e03b27fa3",
+  "scriptCommitSha": "56e4c4c95bdaeb7b5b2b7ad87ae2b15890ca5cbc",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,
