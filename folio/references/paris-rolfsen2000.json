@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "paris-rolfsen2000",
+  "type": "article-journal",
+  "title": "Geometric subgroups of mapping class groups",
+  "author": [
+    {
+      "family": "Paris",
+      "given": "Luis"
+    },
+    {
+      "family": "Rolfsen",
+      "given": "Dale"
+    }
+  ],
+  "container-title": "Journal für die reine und angewandte Mathematik",
+  "volume": "521",
+  "page": "47-83",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "DOI": "10.1515/crll.2000.033",
+  "note": "Bibliographic details entered 2026-12-14 from the work's standard citation; journal, volume and pages not checked against a DOI registry (Crossref is not reachable from this session). Used for: tubular braid groups and the kernel of collapsing tubes."
+}

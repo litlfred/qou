@@ -10,7 +10,7 @@ use rug::ops::Pow;
 use rug::Float;
 use serde::Serialize;
 
-use crate::math::{f_i64, f_str, fmt_sig};
+use crate::math::{deriv_agree_tolerance, f_i64, f_str, fmt_sig, jacobian_passes};
 use crate::registry::{evaluate_all, evaluate_by_key, EvaluatedObservable};
 use crate::solvers::{locate_repo_root, proton_ratio_phi_at, QouValueError, SubstrateContext};
 
@@ -91,8 +91,20 @@ pub fn build_witness_document(
     let rt_tol = f_i64(prec, 1) / f_i64(prec, 10).pow((dps.saturating_sub(5)) as u32);
     let rt_ok = rt_err < rt_tol;
 
-    let deriv_tol = f_str(prec, "1e-50");
+    // Phi_p' and every Jacobian entry: the two elevated-precision 4th-order stencil passes
+    // (`math::jacobian_passes`) must agree to 10^-(dps + 10) relative (bean qou-zl0p).
+    let deriv_tol = deriv_agree_tolerance(prec, dps);
     let deriv_ok = ctx.deriv_step_rel_agreement < deriv_tol;
+    let (worst_id, worst_jac) = rows
+        .iter()
+        .map(|r| (r.id.as_str(), f_str(prec, &r.jacobian.max_pass_rel_disagreement)))
+        .fold(("none", f_i64(prec, 0)), |w, x| if x.1 > w.1 { x } else { w });
+    let jac_ok = worst_jac < deriv_tol;
+    let pass_label = jacobian_passes(dps)
+        .iter()
+        .map(|p| format!("(dps {}, h = |x| 1e-{})", p.dps, p.k))
+        .collect::<Vec<_>>()
+        .join(", ");
 
     let assertions = vec![
         WitnessAssertion {
@@ -104,12 +116,27 @@ pub fn build_witness_document(
             source: "2*(Vol(4_1)/hbar_q^2)*F_Bor(q_0^(p)) - 12 == (m_p/m_e)_CODATA2022".to_string(),
         },
         WitnessAssertion {
-            name: "frechet_derivative_stability_gt_50dps".to_string(),
+            name: "frechet_derivative_stability_serialized_width".to_string(),
             computed: serde_json::Value::String(fmt_sig(&ctx.deriv_step_rel_agreement, 12)),
             expected: serde_json::Value::String("0.0".to_string()),
             passed: deriv_ok,
-            tolerance: "1e-50".to_string(),
-            source: "Phi_p'(q_0^(p)) central differences at eps=1e-31 vs eps=1e-28".to_string(),
+            tolerance: fmt_sig(&deriv_tol, 6),
+            source: format!(
+                "Phi_p'(q_0^(p)): two elevated-precision 4th-order stencils {} agree to < 1e-{} relative",
+                pass_label, dps + 10
+            ),
+        },
+        WitnessAssertion {
+            name: "every_jacobian_entry_certified_to_serialized_width".to_string(),
+            computed: serde_json::Value::String(fmt_sig(&worst_jac, 12)),
+            expected: serde_json::Value::String("0.0".to_string()),
+            passed: jac_ok,
+            tolerance: fmt_sig(&deriv_tol, 6),
+            source: format!(
+                "two elevated-precision 4th-order stencils {} agree to < 1e-{} relative for every \
+                 observable (worst: {worst_id})",
+                pass_label, dps + 10
+            ),
         },
         WitnessAssertion {
             name: "strict_proton_pin_and_zero_float64_mpfr".to_string(),

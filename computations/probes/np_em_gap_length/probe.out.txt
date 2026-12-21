@@ -1,0 +1,6 @@
+braid relation residual 4.01e-51
+bond s0 gap 0.2086814406 eigs ['1.10998', '-0.900918']
+s0s1 gap 0.0 eigs ['(-0.5 - 0.866025j)', '(-0.5 + 0.866025j)']
+s0s1s0 gap 0.0 eigs ['-1.0', '1.0']
+2 ln q 0.2086814406
+Prediction P2/P3 confirmed (rotation and half-twist gaps 0, only bond gap 2 ln q). Note the preregistered text for P2 said 'rational multiples'; the exact result is gap 0 (eigenvalues cube roots of unity, +-1). A first draft irrep had a wrong braid relation (residual 0.30) and was fixed before this output.
