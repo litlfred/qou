@@ -42499,8 +42499,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 357696,
-          "size": "349.3 KB"
+          "bytes": 357846,
+          "size": "349.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -43679,8 +43679,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/KeystoneN5ValueMapRigidity.lean",
-          "bytes": 4494,
-          "size": "4.4 KB"
+          "bytes": 4587,
+          "size": "4.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/KeystoneWLambdaContinuation.lean",
@@ -65024,8 +65024,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechDominantCover.lean",
-          "bytes": 4912,
-          "size": "4.8 KB"
+          "bytes": 4996,
+          "size": "4.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechEdgeSubdiv.lean",
@@ -65094,18 +65094,18 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4Good.lean",
-          "bytes": 11704,
-          "size": "11.4 KB"
+          "bytes": 11788,
+          "size": "11.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4Good/NvalMap.lean",
-          "bytes": 1383,
+          "bytes": 1467,
           "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4Good/SingleSubSqLe.lean",
-          "bytes": 1550,
-          "size": "1.5 KB"
+          "bytes": 1634,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4PoincareHopf.lean",
@@ -65189,8 +65189,23 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechKummerSurface.lean",
-          "bytes": 7601,
-          "size": "7.4 KB"
+          "bytes": 5672,
+          "size": "5.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechKummerSurface/BringKummerTrivialIff.lean",
+          "bytes": 1716,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechKummerSurface/ExistsNthRootOnRefinementIff.lean",
+          "bytes": 2103,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechKummerSurface/KummerClassTrivialIff.lean",
+          "bytes": 1856,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CechNerveTetrahedron.lean",
@@ -65664,8 +65679,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/Cl3Zeta5HalfOrbitReal.lean",
-          "bytes": 2232,
-          "size": "2.2 KB"
+          "bytes": 2318,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/Clausen.lean",
@@ -65979,8 +65994,23 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean",
-          "bytes": 4895,
-          "size": "4.8 KB"
+          "bytes": 2432,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal/Cl3OrbitSumReal.lean",
+          "bytes": 2552,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal/SummableInvCube.lean",
+          "bytes": 894,
+          "size": "894 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal/TsumMultiples.lean",
+          "bytes": 1602,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/CyclotomicTrilogImaginaryReal.lean",
@@ -66024,8 +66054,18 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightComplexVolume.lean",
-          "bytes": 7925,
-          "size": "7.7 KB"
+          "bytes": 6645,
+          "size": "6.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightComplexVolume/A₂Im.lean",
+          "bytes": 1529,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightComplexVolume/A₂Re.lean",
+          "bytes": 776,
+          "size": "776 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightComplexVolume/F3ReLinearSameSign.lean",
@@ -66066,6 +66106,11 @@
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightComplexVolume/NzPoly41NoU3.lean",
           "bytes": 853,
           "size": "853 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightComplexVolume/NzPoly₄₁Even.lean",
+          "bytes": 1452,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightComplexVolume/SignflipForcesDiagonalCross.lean",
@@ -67499,13 +67544,28 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KeystoneHabiroInfiniteRigidity.lean",
-          "bytes": 6407,
+          "bytes": 6500,
           "size": "6.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KeystoneHabiroRootFamily.lean",
-          "bytes": 5783,
-          "size": "5.6 KB"
+          "bytes": 3280,
+          "size": "3.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KeystoneHabiroRootFamily/EqOfRootFamilyAgreement.lean",
+          "bytes": 1806,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KeystoneHabiroRootFamily/FoldPointsCard.lean",
+          "bytes": 1009,
+          "size": "1009 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KeystoneHabiroRootFamily/FoldValueInjOn.lean",
+          "bytes": 2062,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KeystoneLRAmplitudeReal.lean",
@@ -68709,8 +68769,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/PLDoublePoint.lean",
-          "bytes": 2554,
-          "size": "2.5 KB"
+          "bytes": 2631,
+          "size": "2.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/PLDropStraight.lean",
@@ -68804,8 +68864,18 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/PLLipschitz.lean",
-          "bytes": 5892,
-          "size": "5.8 KB"
+          "bytes": 5133,
+          "size": "5.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/PLLipschitz/ExistsLipschitzH.lean",
+          "bytes": 1357,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/PLLipschitz/ExistsLipschitzHSymm.lean",
+          "bytes": 1409,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/PLLipschitzPiecewise.lean",
