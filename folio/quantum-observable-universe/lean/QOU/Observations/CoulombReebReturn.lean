@@ -129,4 +129,54 @@ theorem up_step_super_planck {K : Type*} [Field K] [LinearOrder K] [IsStrictOrde
     exact mul_le_mul_of_nonneg_right this hh.le
   · nlinarith
 
+/-! ### Route 2: the `q⁻¹` of `α` is two same-direction crossings on the singlet
+
+Let `T` be the braiding on `A ⊗ A` in the half-power Hecke normalisation,
+`T² = (s − s̄) T + 1`, in any `k_s`-algebra `B`.  The singlet vector `v₋ = s − T` (which is
+`δ e₋`) is an eigenvector of `T` with eigenvalue `−s̄ = −s⁻¹` (`singlet_eigen`).  Two crossings
+in the same direction, `T²`, act on it by `s̄² = q⁻¹` (`singlet_full_twist`), the chiral
+numerator of `α`; a crossing followed by its inverse `T⁻¹ = T − (s − s̄)` acts by `1`
+(`singlet_round_trip`), the observable round trip. -/
+
+section Singlet
+
+variable {B : Type*} [Ring B] [Algebra (Ks δ) B]
+
+local notation "σ" => algebraMap (Ks δ) B (s δ)
+local notation "σbar" => algebraMap (Ks δ) B (sbar δ)
+
+theorem singlet_eigen (T : B) (hT : T * T = (σ - σbar) * T + 1) :
+    T * (σ - T) = -σbar * (σ - T) := by
+  have hc : σ * σbar = 1 := by rw [← map_mul, s_mul_sbar, map_one]
+  have hcomm : T * σ = σ * T := (Algebra.commutes (s δ) T).symm
+  have hcomm' : T * σbar = σbar * T := (Algebra.commutes (sbar δ) T).symm
+  calc T * (σ - T) = T * σ - T * T := by rw [mul_sub]
+    _ = σ * T - ((σ - σbar) * T + 1) := by rw [hcomm, hT]
+    _ = σbar * T - σ * σbar := by rw [hc]; noncomm_ring
+    _ = -σbar * (σ - T) := by
+        have : σbar * σ = σ * σbar := by
+          rw [← map_mul, ← map_mul, mul_comm]
+        rw [mul_sub, neg_mul, neg_mul, this]; noncomm_ring
+
+theorem singlet_full_twist (T : B) (hT : T * T = (σ - σbar) * T + 1) :
+    (T * T) * (σ - T) = algebraMap (Ks δ) B (qinv δ) * (σ - T) := by
+  have hcomm' : T * σbar = σbar * T := (Algebra.commutes (sbar δ) T).symm
+  have h1 := singlet_eigen δ T hT
+  have hq : algebraMap (Ks δ) B (qinv δ) = σbar * σbar := by
+    rw [qinv, pow_two, map_mul]
+  calc (T * T) * (σ - T) = T * (T * (σ - T)) := mul_assoc _ _ _
+    _ = T * (-σbar * (σ - T)) := by rw [h1]
+    _ = -σbar * (T * (σ - T)) := by
+        simp only [neg_mul, mul_neg, ← mul_assoc, hcomm']
+    _ = -σbar * (-σbar * (σ - T)) := by rw [h1]
+    _ = algebraMap (Ks δ) B (qinv δ) * (σ - T) := by rw [hq]; noncomm_ring
+
+theorem singlet_round_trip (T : B) (hT : T * T = (σ - σbar) * T + 1) :
+    (T - (σ - σbar)) * (T * (σ - T)) = σ - T := by
+  have hinv : (T - (σ - σbar)) * T = 1 := by
+    rw [sub_mul, hT]; noncomm_ring
+  rw [← mul_assoc, hinv, one_mul]
+
+end Singlet
+
 end QOU.Observations.CoulombReebReturn
