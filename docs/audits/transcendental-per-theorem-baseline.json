@@ -326,7 +326,7 @@
   "QOU/Transcendental/MassTheory/MTower/SlotOriginReal.lean": 1,
   "QOU/Transcendental/MassTheory/MTower/SuqHaarReal.lean": 1,
   "QOU/Transcendental/MassTheory/MTower/SuqStatesReal.lean": 2,
-  "QOU/Transcendental/MassTheory/MTower/TriangularStripReal.lean": 2,
+  "QOU/Transcendental/MassTheory/MTower/TriangularStripReal.lean": 1,
   "QOU/Transcendental/MassTheory/MarginalRatioExtensivity.lean": 4,
   "QOU/Transcendental/MassTheory/MassVolDensity.lean": 2,
   "QOU/Transcendental/MassTheory/MobiusMutualChannel.lean": 5,
