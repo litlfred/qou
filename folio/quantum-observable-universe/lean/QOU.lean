@@ -3482,6 +3482,7 @@ import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.ContinuousRatioPt
 import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.ExistsRatio
 import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.EventuallyMoveConds
 import QOU.Transcendental.BraidKnotOctonion.PLParamBiLip
+import QOU.Transcendental.BraidKnotOctonion.PLParamBiLip.IsSimpleExistsParamSep
 import QOU.Transcendental.BraidKnotOctonion.PLParamSample
 import QOU.Transcendental.BraidKnotOctonion.PLPerturb
 import QOU.Transcendental.BraidKnotOctonion.PLPerturb.RestEqIUnionSegment
