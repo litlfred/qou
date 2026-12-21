@@ -5607,6 +5607,10 @@ import QOU.Transcendental.Nuclear.MBetaV21SpectrumReal.NotUnitCirclePairTMix
 import QOU.Transcendental.Nuclear.MBetaV21SpectrumReal.NotUnitCirclePairDeltaBeta
 import QOU.Transcendental.Nuclear.MeromorphicSameOrder
 import QOU.Transcendental.Nuclear.MichelInvariantCritical
+import QOU.Transcendental.Nuclear.MichelInvariantCritical.FderivOrbitSum
+import QOU.Transcendental.Nuclear.MichelInvariantCritical.FderivEqZeroOfOrbitSumZero
+import QOU.Transcendental.Nuclear.MichelInvariantCritical.FderivSelfEqZeroOfScaleInvariant
+import QOU.Transcendental.Nuclear.MichelInvariantCritical.FderivEqZeroOfFixedScaleOnly
 import QOU.Transcendental.Nuclear.N1FactorUniqueness
 import QOU.Transcendental.Nuclear.N1FactorUniqueness.ConstFree
 import QOU.Transcendental.Nuclear.N1FactorUniqueness.PhaseForced
