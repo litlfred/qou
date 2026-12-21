@@ -6,6 +6,9 @@ import QOU.BraidsAndKnots.WignerSU4FromSpinIsospin
 
 Specialises the field-generic `WignerSU4FromSpinIsospin` carrier to `ℝ` with
 `logInvW A := Real.log (1 / W A)` behind `QOU/Transcendental/` (bean `qou-dk7p`).
+
+Archimedean step: T3 `wignerSU4_occupancy_via_plancherel_real`. The remaining 2 statement(s) of this file are one per module in the `WignerSU4FromSpinIsospinReal/` chain; import `QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal.WignerSU4FromSpinIsospinRealSatisfiable` for all of them.
+
 -/
 
 namespace QOU.BraidsAndKnots
@@ -22,15 +25,5 @@ theorem wignerSU4_occupancy_via_plancherel_real
     c A = B_AME A / (E_0 * Real.log (1 / W A)) :=
   @wignerSU4_occupancy_via_plancherel ℝ _ E_0 (fun A => Real.log (1 / W A)) E_gate B_AME c h A
 
-theorem wignerSU4FromSpinIsospinReal_refutable :
-    ¬ WignerSU4FromSpinIsospinReal 1 (fun _ => 1) (fun _ => 1) (fun _ => 1) (fun _ => 1) := by
-  intro hc
-  have h := hc.capacity_from_plancherel 0
-  norm_num at h
-
-theorem wignerSU4FromSpinIsospinReal_satisfiable :
-    WignerSU4FromSpinIsospinReal 1 (fun _ => 1) (fun _ => 0) (fun _ => 1) (fun _ => 0) where
-  capacity_from_plancherel := by intro A; norm_num
-  occupancy_from_binding := by intro A; norm_num
 
 end QOU.BraidsAndKnots
