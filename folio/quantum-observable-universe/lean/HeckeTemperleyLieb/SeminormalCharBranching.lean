@@ -75,5 +75,18 @@ theorem trace_seminormalRep_heckeIncl {q : K} (hq0 : q ≠ 0)
   simp only [trace_seminormalRepEnd]
   exact trace_seminormalRep_heckeIncl_entries hq0 hq2 hN y
 
+/-- **The Markov corner term as one End trace**: the trace of `ρ(ι y · σ_{m+1})` on the
+tableau space is the trace of the entry table of `ρ(ι y)` times that of the last generator. -/
+theorem trace_seminormalRepEnd_heckeIncl_mul_last {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) {m : ℕ} (hN : μ.cells.card = m + 2)
+    (y : Hecke K q q⁻¹ m) :
+    LinearMap.trace K (StandardYoungTableau μ → K)
+        (seminormalRepEnd q hq0 hq2 (m + 1) hN
+          (heckeIncl K q q⁻¹ m y * Hecke.σ K q q⁻¹ (m + 1) (Fin.last m)))
+      = ((seminormalRep q hq0 hq2 (m + 1) hN (heckeIncl K q q⁻¹ m y))
+          * genMat q (m + 1) (by omega) hN.ge).trace := by
+  rw [trace_seminormalRepEnd, map_mul, seminormalRep_σ]
+  rfl
+
 end SeminormalRep
 end QOU.SchurWeyl
