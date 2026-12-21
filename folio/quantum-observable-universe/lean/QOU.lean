@@ -4535,6 +4535,8 @@ import QOU.Transcendental.MassTheory.HyperbolicMetricSeparation.SpeedFnIntegrabl
 import QOU.Transcendental.MassTheory.HyperbolicMetricSeparation.SpeedFnNonneg
 import QOU.Transcendental.MassTheory.HyperbolicMobiusAction
 import QOU.Transcendental.MassTheory.HyperbolicQuotient
+import QOU.Transcendental.MassTheory.HyperbolicQuotient.IsAddFundamentalDomainSlab
+import QOU.Transcendental.MassTheory.HyperbolicQuotient.HypVolumeEqSlabOfIsAddFundamentalDomain
 import QOU.Transcendental.MassTheory.HyperbolicVolumeFubini
 import QOU.Transcendental.MassTheory.HyperbolicVolumeInversion
 import QOU.Transcendental.MassTheory.HyperbolicVolumeMeasure
