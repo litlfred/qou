@@ -216,3 +216,11 @@ the share of the left Maurer–Cartan value that the Levi-Civita connection does
 3. All three lifts are now worked out (§7). Choosing one for the definition is still the owner's
    call, because it changes what the definition block means.
 4. Do not change `def:categorical-dirac-operator` until (3) is decided.
+
+## 10. Follow-up (2026-12-19)
+
+Open items 1–3 were taken up on the ruled 4D calculus in
+[`2026-12-19-q-clifford-spin-lift-hs-levi-civita.md`](2026-12-19-q-clifford-spin-lift-hs-levi-civita.md):
+with Heckenberger's q-Clifford algebra, the Heckenberger–Schmüdgen Levi-Civita
+connection has only the inner spinor lift `θ ⊗ ·`, giving `m = 1` (orbital); the
+L4 value `1/(1+q²)` above belongs to the 3D calculus.

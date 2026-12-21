@@ -1,15 +1,13 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-28T22:41:41.389181+00:00",
-  "commitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
-  "assertions": [],
-  "allPassed": true,
+  "computedAt": "2026-12-16T08:02:02.868912+00:00",
+  "commitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
   "durationMs": 0,
   "computation": "canonical-isotope-witness-index",
   "scriptFile": "canonical_isotope_witness.py",
-  "scriptHash": "2be5e09cdfec",
-  "scriptCommitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
+  "scriptHash": "b5e6f47d8791",
+  "scriptCommitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -25,7 +23,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

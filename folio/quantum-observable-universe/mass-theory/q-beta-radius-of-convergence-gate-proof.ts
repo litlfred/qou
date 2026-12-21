@@ -12,4 +12,10 @@ export default remark({
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): (canonical SDP extraction,\n`qbeta-decay-sdp-extended-ck.witness.json`)," },
   ],
+  computation: {
+    engine: "mpmath",
+    script: "computations/qbeta/qbeta_decay_sdp_extended_ck.py",
+    witness: "computations/qbeta/qbeta-decay-sdp-extended-ck.witness.json",
+    status: "experimental",
+  },
 });

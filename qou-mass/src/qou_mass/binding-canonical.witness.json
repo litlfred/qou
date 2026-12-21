@@ -1,15 +1,13 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-15T20:38:08.062770+00:00",
-  "commitSha": "53c9d708b755f5a1dd8d55a1b3082a154e005446",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 18,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T11:55:06.393906+00:00",
+  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+  "durationMs": 17,
   "computation": "binding-canonical",
   "scriptFile": "binding_canonical.py",
-  "scriptHash": "13a466479b54",
-  "scriptCommitSha": "f8303963717b1fa40b115bd774ad113df59764e3",
+  "scriptHash": "4c52486b770a",
+  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,15 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "24ca776b0ad05497"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -36,7 +34,7 @@
   "description": "Atom binding via the canonical Jones-Markov trace (Direction 1 of validity audit): matches the prop's explicit-values table tr_M(σ_0)=z, tr_M(σ_0σ_1)=z², tr_M(σ_0σ_1σ_0)=hz²+z. Replaces the Plancherel-weighted trace used in binding_3A and atom_markov_trace. Binding = Q_β(n)·(tr_M_free − tr_M_atom) [SIGNED categorical difference; the double-modulus |·|−|·| was a non-archimedean misuse] with Q_β(n) = 0.78233341 MeV (free-neutron β-decay Q-value, the CAL-2 proxy — NOT CAL-3, which is P_avg^π; Q_β is a scored prediction, not an input — NOT the canonical E_0 = m_e/(q_0(q_0-1)) ≈ 4.186 MeV). DIAGNOSTIC ONLY: predicted B values are 5–40× smaller than AME because Q_β is the wrong energy scale; the primary canonical mass-prediction pipeline is canonical-mass-table-extended.witness.json. This witness is retained for the Direction 1 validity audit of the Jones-Markov trace itself.",
   "auditOnly": "docs/audits/categorical-vs-fitted-q-decay-ba.md",
   "parameters": {
-    "q0": "1.109978582751380807591669095610768879874499121873577636056718792510176",
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
     "Q_beta_n_MeV": "0.78233340931",
     "precision_note": "Two different precisions, kept apart. ARITHMETIC: Q_beta_n_MeV is the exact decimal M_N - M_P - M_E of the quoted CODATA-2022 / AME inputs; B_MeV = Q_beta_n_MeV * delta_tr is that decimal times the 50-dps trace difference, serialized at 50 significant digits, every one determined by those inputs. B_AME_MeV is the AME2020 table's own decimal text, verbatim. delta_m_over_m_pct is computed from these and serialized at 50 digits. EXPERIMENT: Q_beta(n) carries a CODATA uncertainty of 6.664e-07 MeV (8.518e-07 relative), so B_MeV as a PHYSICAL prediction is meaningful only to ~6 significant figures; the extra digits are not a claim of measurement, they are what the arithmetic gives for the quoted inputs. Q_beta cancels in any ratio B(a)/B(b) = delta_tr(a)/delta_tr(b), so ratio consumers should read delta_tr_exact, which has no experimental input at all."
   },
@@ -57,7 +55,7 @@
         "use_closed_form": false,
         "use_transfer": true,
         "n_partitions": 11,
-        "elapsed_sec": 0.014568567276000977,
+        "elapsed_sec": 0.00906991958618164,
         "atom": "D",
         "B_AME_MeV": "2.2245662",
         "delta_m_over_m_pct": "0.11241550797751077344306351402849983834787112568200"
@@ -67,7 +65,7 @@
         "Z": 1,
         "N": 2,
         "A": 3,
-        "tr_M_atom": "0.029144042360972065357254218791869844065838803564737",
+        "tr_M_atom": "0.029144042360972065357254218791869844065838803564736",
         "tr_M_free": "0.14207205679730479747049860425505585620688877446833",
         "Q_beta_n_MeV": "0.78233340931",
         "B_MeV": "0.088347358540585084247701401084630116373010676340083",
@@ -77,7 +75,7 @@
         "use_closed_form": false,
         "use_transfer": true,
         "n_partitions": 30,
-        "elapsed_sec": 0.08980751037597656,
+        "elapsed_sec": 0.06333589553833008,
         "atom": "T",
         "B_AME_MeV": "8.4817962",
         "delta_m_over_m_pct": "0.29818816013019679092513785007130242002780027650385"
@@ -88,7 +86,7 @@
         "N": 1,
         "A": 3,
         "tr_M_atom": "0.058596253654436380218956715452130256830877107284181",
-        "tr_M_free": "0.18817864299948877926347903714586689992069257358944",
+        "tr_M_free": "0.18817864299948877926347903714586689992069257358943",
         "Q_beta_n_MeV": "0.78233340931",
         "B_MeV": "0.10137663244285066132509573441105756166172998629336",
         "delta_tr_exact": "0.12958238934505239904452232169373664308981546630525",
@@ -97,7 +95,7 @@
         "use_closed_form": false,
         "use_transfer": true,
         "n_partitions": 30,
-        "elapsed_sec": 0.0690145492553711,
+        "elapsed_sec": 0.06896018981933594,
         "atom": "3He",
         "B_AME_MeV": "7.71804132",
         "delta_m_over_m_pct": "0.27059189522818378291798231482747682220438933562799"
@@ -117,7 +115,7 @@
         "use_closed_form": false,
         "use_transfer": true,
         "n_partitions": 77,
-        "elapsed_sec": 0.4122965335845947,
+        "elapsed_sec": 0.32419490814208984,
         "atom": "4He",
         "B_AME_MeV": "28.2956624",
         "delta_m_over_m_pct": "0.75230057758484650827231219715875564016307388982080"
@@ -137,7 +135,7 @@
         "use_closed_form": false,
         "use_transfer": true,
         "n_partitions": 385,
-        "elapsed_sec": 8.12985110282898,
+        "elapsed_sec": 3.9829092025756836,
         "atom": "6Li",
         "B_AME_MeV": "31.9939872",
         "delta_m_over_m_pct": "0.56795397307464538169882161320485235682575157562920"
@@ -157,7 +155,7 @@
         "use_closed_form": false,
         "use_transfer": true,
         "n_partitions": 792,
-        "elapsed_sec": 30.323607683181763,
+        "elapsed_sec": 12.83281683921814,
         "atom": "7Li",
         "B_AME_MeV": "39.2450807",
         "delta_m_over_m_pct": "0.59737876675800250410788493053206838063763043142792"
@@ -167,7 +165,7 @@
         "Z": 4,
         "N": 3,
         "A": 7,
-        "tr_M_atom": "0.0003204030642014243104057744424089032303072375328333",
+        "tr_M_atom": "0.00032040306420142431040577444240890323030723753283329",
         "tr_M_free": "0.016825048801464051023984470607860762527135349733599",
         "Q_beta_n_MeV": "0.78233340931",
         "B_MeV": "0.012912135769086429263679902242102576920365956287076",
@@ -177,7 +175,7 @@
         "use_closed_form": false,
         "use_transfer": true,
         "n_partitions": 792,
-        "elapsed_sec": 33.19413900375366,
+        "elapsed_sec": 12.645593881607056,
         "atom": "7Be",
         "B_AME_MeV": "37.6008409",
         "delta_m_over_m_pct": "0.57229711612096853032354345342659583068277298794997"

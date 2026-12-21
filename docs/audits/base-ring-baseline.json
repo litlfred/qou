@@ -730,8 +730,7 @@
    "field-tactic": 2
   },
   "BraidKnotOctonion/WtraceTwistedPositivity.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "BraidKnotOctonion/YLambdaRecipeNormaliser.lean": {
    "field-class": 1
@@ -1641,6 +1640,9 @@
   },
   "QOU/BraidsAndKnots/CrossingReversalParity.lean": {
    "field-tactic": 1
+  },
+  "QOU/BraidsAndKnots/CupChangeOfGenerators.lean": {
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/DeltaLambdaSignRule.lean": {
    "field-class": 4,

@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gonzalez-meneses-wiest2004",
+  "type": "article-journal",
+  "title": "On the structure of the centralizer of a braid",
+  "author": [
+    {
+      "family": "González-Meneses",
+      "given": "Juan"
+    },
+    {
+      "family": "Wiest",
+      "given": "Bert"
+    }
+  ],
+  "container-title": "Annales scientifiques de l'École Normale Supérieure",
+  "volume": "37",
+  "issue": "5",
+  "page": "729-757",
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0305156",
+  "note": "Title and authors verified against the arXiv API record math/0305156v2 (2026-12-14). Bibliographic details entered 2026-12-14 from the work's standard citation; journal, volume and pages not checked against a DOI registry (Crossref is not reachable from this session). Used for: centralisers of pseudo-Anosov braids are Z^2; centralisers of non-central periodic braids are annular braid groups."
+}

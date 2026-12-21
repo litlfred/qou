@@ -25,4 +25,10 @@ export default remark({
       body: "85-dps proton-pinned comparison-boundary evaluation (`0` fitted parameters, `CAL-1` $m_e$, `CAL-2` $m_p$, `CAL-3` $m_{\\pi^\\pm}$ only, citing `cook-dallacasa1987` strictly as FCC nuclear-lattice prior art per `qou-ugl9` / `qou-uk3z`) backed by `computations/probes/level-3a-isobaric-symmetry-parabola.witness.json` and `QOU/Transcendental/Nuclear/FccPauliKineticSymReal.lean`.",
     },
   ],
+  computation: {
+    engine: "mpmath",
+    script: "computations/probes/level_3a_isobaric_symmetry_parabola_probe.py",
+    witness: "computations/probes/level-3a-isobaric-symmetry-parabola.witness.json",
+    status: "experimental",
+  },
 });
