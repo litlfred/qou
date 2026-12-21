@@ -407,7 +407,7 @@
   "QOU/Transcendental/MathlibExt/JensenZeroCounting.lean": 0,
   "QOU/Transcendental/MathlibExt/KZHolonomy/BraidGeometry.lean": 5,
   "QOU/Transcendental/MathlibExt/KZHolonomy/FlatTransport.lean": 5,
-  "QOU/Transcendental/MathlibExt/KZHolonomy/KZForm.lean": 3,
+  "QOU/Transcendental/MathlibExt/KZHolonomy/KZForm.lean": 1,
   "QOU/Transcendental/MathlibExt/LiouvilleThird.lean": 13,
   "QOU/Transcendental/MathlibExt/LocalCocycleGenerated.lean": 1,
   "QOU/Transcendental/MathlibExt/LocalCocycleTransport.lean": 6,
