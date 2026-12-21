@@ -24,3 +24,5 @@ A cleared-denominator relation avoids division outside the integral Laurent subr
 $$
   [9]_q \cdot [10]_q \cdot \alpha_{\mathrm{EM}} \;=\; q^{-1}.
 $$
+
+**Where $\alpha_{\mathrm{EM}}$ lives.** Write $s = q^{1/2}$, so that the braiding eigenvalues on $A \otimes A$ are $s$ and $-s^{-1}$ and $s$ is a root of $x^2 - \delta x + 1$ with $\delta = s + s^{-1}$ in the [vacuum ring](#cor:vacuum-ring) $k$. The [aether ring](#def:aether-parameter) $k_s = k[s]/(s^2 - \delta s + 1)$ is a quadratic extension of $k$, and $k$ is the part fixed by the bar involution $s \mapsto s^{-1}$. A step $s^{-1}$ followed by its bar image returns to $k$, with product $1$ and sum $\delta$. Two steps in the same direction do not: $s^{-2} = \delta^2 - 1 - \delta s$. The denominator $[9]_q[10]_q$ is bar-invariant, so it lies in $k$. The numerator $q^{-1} = s^{-2}$ is two steps in the same direction. So $\alpha_{\mathrm{EM}}$ is a chiral element of the aether ring, not a scalar of the vacuum ring.
