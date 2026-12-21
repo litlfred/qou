@@ -3577,6 +3577,9 @@ import QOU.Transcendental.BraidKnotOctonion.RivinConcavity.StrictConcaveOnTetVol
 import QOU.Transcendental.BraidKnotOctonion.SchwarzChristoffelVolumeSqueeze
 import QOU.Transcendental.BraidKnotOctonion.SeifertSystem
 import QOU.Transcendental.BraidKnotOctonion.SincDeriv
+import QOU.Transcendental.BraidKnotOctonion.SincDeriv.HasDerivAtSinc
+import QOU.Transcendental.BraidKnotOctonion.SincDeriv.HasDerivAtSincZero
+import QOU.Transcendental.BraidKnotOctonion.SincDeriv.DifferentiableSinc
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune.CrossingBoundOfVolLe
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingNZ
