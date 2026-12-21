@@ -4057,6 +4057,9 @@ import QOU.Transcendental.Core.ReebHamiltonianChartBridgeReal
 import QOU.Transcendental.Core.observation_energyReal
 import QOU.Transcendental.Core.u1EquivariantReduction
 import QOU.Transcendental.EightEighteenHabiroSign
+import QOU.Transcendental.EightEighteenHabiroSign.GoldenQuadraticNeg
+import QOU.Transcendental.EightEighteenHabiroSign.CosTwoPiDivFive
+import QOU.Transcendental.EightEighteenHabiroSign.C1EightEighteenNegAtKashaev
 import QOU.Transcendental.EightfoldWay.CottinghamElasticBornReal
 import QOU.Transcendental.EightfoldWay.CottinghamInelasticPolarizabilityReal
 import QOU.Transcendental.EightfoldWay.MesonKaonPionSchwingerBridge
