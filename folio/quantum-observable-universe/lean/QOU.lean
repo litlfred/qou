@@ -4539,6 +4539,8 @@ import QOU.Transcendental.MassTheory.HyperbolicMetricSeparation.SpeedFnIntegrabl
 import QOU.Transcendental.MassTheory.HyperbolicMetricSeparation.SpeedFnNonneg
 import QOU.Transcendental.MassTheory.HyperbolicMobiusAction
 import QOU.Transcendental.MassTheory.HyperbolicQuotient
+import QOU.Transcendental.MassTheory.HyperbolicQuotient.IsAddFundamentalDomainSlab
+import QOU.Transcendental.MassTheory.HyperbolicQuotient.HypVolumeEqSlabOfIsAddFundamentalDomain
 import QOU.Transcendental.MassTheory.HyperbolicVolumeFubini
 import QOU.Transcendental.MassTheory.HyperbolicVolumeInversion
 import QOU.Transcendental.MassTheory.HyperbolicVolumeMeasure
@@ -4654,6 +4656,9 @@ import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions.RegionSubsetConf
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions.StarConvexRegion
 import QOU.Transcendental.MassTheory.KZHolonomy.FlatCocycle
 import QOU.Transcendental.MassTheory.KZHolonomy.FlatGauge
+import QOU.Transcendental.MassTheory.KZHolonomy.FlatGauge.IsUnitFlatGauge
+import QOU.Transcendental.MassTheory.KZHolonomy.FlatGauge.FlatGaugeLocal
+import QOU.Transcendental.MassTheory.KZHolonomy.FlatGauge.HasFDerivAtFlatGauge
 import QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy.ContinuousHeckeDefect
 import QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy.CseriesHcNeg
 import QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy.CseriesMc
