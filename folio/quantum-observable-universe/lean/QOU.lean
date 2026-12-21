@@ -5765,6 +5765,10 @@ import QOU.Transcendental.Observations.QCltEsseenSharpMarkov
 import QOU.Transcendental.Observations.QCltMarkovJonesFaithfulReal
 import QOU.Transcendental.Observations.QVolumeCarrier
 import QOU.Transcendental.Observations.collatz_three_forms
+import QOU.Transcendental.Observations.collatz_three_forms.ContactThresholdLtTwo
+import QOU.Transcendental.Observations.collatz_three_forms.ContactThresholdMemIoo
+import QOU.Transcendental.Observations.collatz_three_forms.ExpectedHalvingsEqTwo
+import QOU.Transcendental.Observations.collatz_three_forms.ClassicalLimitIsCritical
 import QOU.Transcendental.Observations.collatz_three_forms_bridge
 import QOU.Transcendental.Observations.h2_lp_dual_bindingReal
 import QOU.Transcendental.Probability.TLBratteliWalkReversals
