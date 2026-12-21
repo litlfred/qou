@@ -90,7 +90,7 @@ The bare term and the combined formula, evaluated at the proton-anchored $q_0$ w
 | ${}^{137}\mathrm{Cs}$ | $82$ | $6$ | $\approx 0.15314$ | $-87.0\%$ | $0$ | $-100\%$ | $1.1756$ |
 | ${}^{210}\mathrm{Bi}$ | $127$ | $8$ | $\approx 0.52314$ | $-55.0\%$ | $\approx 1.92747$ | $+65.8\%$ | $1.16270$ |
 
-Every $Q_{\mathrm{exp}}$ is the ground-to-ground value (AME2020 \cite{ame2020tables} for ${}^{60}\mathrm{Co}$ and ${}^{137}\mathrm{Cs}$), since a mass difference with no excited states predicts nothing else. The bare term misses by $8$–$98\%$ and the combined formula by $8$–$100\%$; no entry is close. The same computation reproduces Table 1 and the values of $J$ and $F_{\mathrm{deg2}}$ above.
+Every $Q_{\mathrm{exp}}$ is the ground-to-ground value (AME2020 \cite{ame2020tables} for ${}^{60}\mathrm{Co}$ and ${}^{137}\mathrm{Cs}$), since a mass difference with no excited states predicts nothing else. The bare term misses by $8$–$98\%$ and the combined formula by $8$–$100\%$; no entry is close. This table is therefore an unscored baseline. The scored ground-state $Q$ for the six emitters is the [three-dimensional binding difference](#conj:composite-beta-fns-and-3d-benchmark-qbeta) $Q = Q_{\beta^-}(n) + \Delta B_{\mathrm{sym}} + \Delta B_{\mathrm{pair}} + \Delta B_{\mathrm{shell}} - \Delta E_C$, which has a median error of $16.7\%$ and gives ${}^{60}\mathrm{Co}$ at $2.745$ MeV ($-2.8\%$), ${}^{210}\mathrm{Bi}$ at $1.034$ MeV ($-10.9\%$) and ${}^{137}\mathrm{Cs}$ at $0.912$ MeV ($-22.4\%$), while ${}^{14}\mathrm{C}$ and ${}^{90}\mathrm{Sr}$ stay far off ($+2125\%$, $+186\%$). The same computation reproduces Table 1 and the values of $J$ and $F_{\mathrm{deg2}}$ above.
 
 **Error structure**
 

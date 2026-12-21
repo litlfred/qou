@@ -97,6 +97,7 @@ T1_PAIRING_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/T1Interfac
 INNER_BOX_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/InnerRadiativeBoxAndAtomicBetaShift.lean"
 OUTER_RC_LEAN = "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean"
 FCC_GT_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean"
+COMPOSITE_BETA_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/CompositeBetaShapeAndBenchmarkUpgrade.lean"
 TYPE_B_POLE_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/TypeBHiggsPoleSplit.lean"
 TYPE_B_MUON_DISCHARGE_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/TypeBMuonEquipartitionDischarge.lean"
 BORROMEAN_QUAD_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/BorromeanDiquarkQuadrupoleSplit.lean"
@@ -433,6 +434,13 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                      "bare monotone transfer-matrix skein shift |log_q(P_dau/P_par)| hbar_q m_e/3 with zero fitted parameter; "
                      "LogFormUniqueness forces the c log form and leaves c free, so these six rows are conditional on the "
                      "three-valence-quark Habiro step scale 3 c = (1 - q^-1) m_e (BetaTransferMatrixPerQuarkScaleClass, no instance)"),
+    # Table 3.4a, six composite emitters: the scored ground-state Q (owner card 2026-12-21,
+    # "Score the binding-difference route"); the skein rows above stay as the labelled baseline.
+    "beta_3d_sylvester_rows": ("Conditional", COMPOSITE_BETA_LEAN, "class CompositeBetaShapeAndBenchmarkClass",
+                               "3D binding difference Q = Q_n + dB_sym + dB_pair + dB_shell - dE_C (rank-2 Fermi-hop "
+                               "Sylvester symmetry step, Wigner SU(4) pairing, discrete-Poisson Wigner-Seitz Watson-FCC "
+                               "Coulomb), zero fitted parameter, scored against AME2020 ground-to-ground Q; conditional on "
+                               "conj:composite-beta-fns-and-3d-benchmark-qbeta"),
     "q_beta_free_neutron": ("Conditional", PER_OBS, "qbeta_conditional_t3_split",
                             "calibration cross-check (rem:calibration-inputs); T^3 weight-trace split on V^3, per-state normalisation "
                             "([2]^3/3, owner 2026-12-05); conditional on C1-C3"),
@@ -648,6 +656,7 @@ CONJECTURES: dict[str, list[str]] = {
     "tau_n_coulomb": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                       "conj:neutron-lifetime-weak-bridge"],
     "beta_tm_rows": ["conj:beta-transfer-matrix-per-quark-scale"],
+    "beta_3d_sylvester_rows": ["conj:composite-beta-fns-and-3d-benchmark-qbeta"],
     "ft_00_superallowed": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                            "conj:fcc-gamow-teller-halflife-selection"],
     "t_half_3h_mirror": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
