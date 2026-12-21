@@ -231,4 +231,79 @@ theorem coulomb_vacuum_forces [Nontrivial k] (hreg : ∀ b : k, b * δ = 0 → b
   have := (coords_unique δ _ _ _ _ h').2
   linear_combination -this
 
+/-! ### The weak exchange `h = q − q⁻¹` -/
+
+/-- `q + q⁻¹ = δ² − 2` lies in the vacuum ring. -/
+theorem q_add_qinv : q δ + qinv δ = ι δ (δ ^ 2 - 2) := by
+  simp only [q, qinv, map_sub, map_pow, map_ofNat]
+  linear_combination s_sq δ + sbar_sq δ
+
+/-- Coordinates of the weak exchange: `q − q⁻¹ = −δ² + 2δ s`. -/
+theorem h_coords : q δ - qinv δ = ι δ (-δ ^ 2) + ι δ (2 * δ) * s δ := by
+  simp only [q, qinv, map_neg, map_pow, map_mul, map_ofNat]
+  linear_combination s_sq δ - sbar_sq δ
+
+/-- The bar involution reverses the sign of the weak exchange. -/
+theorem bar_h : bar δ (q δ - qinv δ) = -(q δ - qinv δ) := by
+  simp only [q, qinv, sbar, map_sub, map_pow, bar_root, bar_vacuum]; ring
+
+/-- The weak exchange is not in the vacuum ring when `2δ ≠ 0`. -/
+theorem h_not_vacuum [Nontrivial k] (h2 : 2 * δ ≠ 0) (c : k) : q δ - qinv δ ≠ ι δ c := by
+  intro hc
+  rw [h_coords] at hc
+  have h' : ι δ (-δ ^ 2) + ι δ (2 * δ) * s δ = ι δ c + ι δ 0 * s δ := by
+    rw [hc, map_zero, zero_mul, add_zero]
+  exact h2 (coords_unique δ _ _ _ _ h').2
+
+/-- Its square, the round trip, lies in the vacuum ring: `(q − q⁻¹)² = δ⁴ − 4δ²`. -/
+theorem h_sq_vacuum : (q δ - qinv δ) ^ 2 = ι δ (δ ^ 4 - 4 * δ ^ 2) := by
+  have e : (q δ - qinv δ) ^ 2 = (q δ + qinv δ) ^ 2 - 4 * (q δ * qinv δ) := by ring
+  rw [e, q_add_qinv, q_mul_qinv]
+  simp only [map_sub, map_pow, map_mul, map_ofNat]; ring
+
+/-! ### The open Coulomb gap (item 4 of `conj:bohr-model-closure`, bean qou-okca)
+
+Tracked as a named statement with no proof.  The Coulomb coefficient `κ` of the scale balance is
+an element of the aether ring, and `ħ c` a scalar of the vacuum ring; the gap is that the aether
+produce `κ` with `κ = α_EM ħ c` in a ring `L` into which `k_s` embeds.  This is the field
+`coulomb` of `QOU.Observations.BohrModel.BohrScaleHypotheses`.  What is proved about it:
+`coulombScaleGap_not_vacuum` (κ cannot be a vacuum-ring scalar) and `coulomb_round_trip`
+(its round trip `κ κ̄` is `α ᾱ (ħ c)²`, which differs from `α² (ħ c)²` by `q²`). -/
+
+/-- The Coulomb data of the balance: the coefficient `κ` in the aether ring and `ħ c` in the
+vacuum ring. -/
+structure CoulombData where
+  κ : Ks δ
+  hbarc : k
+
+/-- **Open (the Coulomb gap).**  `κ = α ħ c` in `L`, for the `α` of `[9]_q[10]_q α = q⁻¹`. -/
+def CoulombScaleGap {L : Type*} [CommRing L] [Algebra (Ks δ) L] (D : CoulombData δ) (α : L) :
+    Prop :=
+  algebraMap (Ks δ) L D.κ = α * algebraMap (Ks δ) L (ι δ D.hbarc)
+
+/-- Any solution of the gap has `κ` outside the vacuum ring, when `ħ c δ ≠ 0`. -/
+theorem coulombScaleGap_not_vacuum [Nontrivial k] (hreg : ∀ b : k, b * δ = 0 → b = 0)
+    {L : Type*} [CommRing L] [Algebra (Ks δ) L]
+    (hinj : Function.Injective (algebraMap (Ks δ) L)) (α : L)
+    (hα : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α = algebraMap (Ks δ) L (qinv δ))
+    (D : CoulombData δ) (hD : CoulombScaleGap δ D α) (hne : D.hbarc * δ ≠ 0) (c : k) :
+    D.κ ≠ ι δ c := by
+  intro hc
+  exact hne (coulomb_vacuum_forces δ hreg hinj α hα D.hbarc c (by rw [← hc]; exact hD.symm))
+
+/-- The round trip under the bar (Wick-type) return: with `[9][10] α = q⁻¹` and
+`[9][10] ᾱ = q`, `α² = q⁻² · α ᾱ` (after clearing `([9][10])²`).  So the bar round trip
+`κ κ̄ = α ᾱ (ħ c)²` differs from `α² (ħ c)²` by exactly `q²`. -/
+theorem alpha_sq_eq_qinv_sq_mul_norm {L : Type*} [CommRing L] [Algebra (Ks δ) L] (α αbar : L)
+    (hα : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α = algebraMap (Ks δ) L (qinv δ))
+    (hαbar : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * αbar = algebraMap (Ks δ) L (q δ)) :
+    algebraMap (Ks δ) L (qint δ 9 * qint δ 10) ^ 2 *
+      (α ^ 2 - algebraMap (Ks δ) L (qinv δ) ^ 2 * (α * αbar)) = 0 := by
+  set d := algebraMap (Ks δ) L (qint δ 9 * qint δ 10)
+  set a := algebraMap (Ks δ) L (qinv δ)
+  set b := algebraMap (Ks δ) L (q δ)
+  have hab : a * b = 1 := by
+    simp only [a, b, ← map_mul, mul_comm (qinv δ), q_mul_qinv, map_one]
+  linear_combination (d * α + a - a ^ 2 * d * αbar) * hα - a ^ 3 * hαbar - a ^ 2 * hab
+
 end QOU.Observations.AetherQuadraticExtension
