@@ -349,7 +349,7 @@
   "QOU/Transcendental/MathlibExt/ArgumentPrincipleAnnulus.lean": 4,
   "QOU/Transcendental/MathlibExt/BesselAiryReal.lean": 2,
   "QOU/Transcendental/MathlibExt/BlochWignerLobachevsky.lean": 5,
-  "QOU/Transcendental/MathlibExt/BorelCaratheodory.lean": 2,
+  "QOU/Transcendental/MathlibExt/BorelCaratheodory.lean": 1,
   "QOU/Transcendental/MathlibExt/BorelLaplace.lean": 0,
   "QOU/Transcendental/MathlibExt/BorelResummation.lean": 9,
   "QOU/Transcendental/MathlibExt/BorelSingularity.lean": 3,
