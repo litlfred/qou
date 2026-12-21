@@ -271,11 +271,11 @@
     ]
   },
   "scriptFile": "bring_cubic_monodromy_probe.py",
-  "scriptHash": "c8ae9cba9bd5",
-  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
-  "commitSha": "86c133daf79505fa24516b700eb05d1a6f27f3c4",
+  "scriptHash": "ca5c95893c5b",
+  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
+  "commitSha": "49b9f3067e7cf5cc9c02daa041ca18a289d5f370",
   "engine": "python",
-  "computedAt": "2026-12-15T17:57:42.866717+00:00",
+  "computedAt": "2026-12-20T22:15:02.608840+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
