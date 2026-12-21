@@ -130,6 +130,38 @@ theorem chart_coordinate_thermal {R A : Type*} [CommRing R] [Ring A] [Algebra R 
   rw [step_apply, stepMap_of_mem 𝒜 _ hZ]
   congr 1
 
+/-! ### The antipode: weight reversal and the antipode squared
+
+Used by `QOU.Observations.CoulombAntipodeCharge`.  A weight-reversing map sends a unit charge to
+weight `−1`, where the thermal step is multiplication by `q²`; a map acting on weight `n` by
+`u ^ n`, as the antipode squared of `O_q(SU(2))` does, is the Reeb step `φ_u`. -/
+
+/-- The antipode image of a unit charge has weight `−1`, the thermal step multiplies it by `q²`,
+and a bar image `q² · S e` of it is its thermal step. -/
+theorem antipode_charge_neg_one (S : A → A) (hS : ∀ (n : ℤ) (a : A), a ∈ 𝒜 n → S a ∈ 𝒜 (-n))
+    (qU : Rˣ) {e : A} (he : e ∈ 𝒜 1) :
+    S e ∈ 𝒜 (-1) ∧ thermalStep 𝒜 qU (S e) = ((qU : R) ^ 2) • S e ∧
+      ∀ ebar : A, ebar = ((qU : R) ^ 2) • S e → ebar = thermalStep 𝒜 qU (S e) := by
+  have hSe : S e ∈ 𝒜 (-1) := hS 1 e he
+  exact ⟨hSe, thermalStep_weight_neg_one 𝒜 qU hSe,
+    fun ebar h => wick_return_eq_thermal 𝒜 qU hSe h⟩
+
+/-- If a linear map acts on each weight `n` by `u ^ n`, it is the Reeb step `φ_u`. -/
+theorem antipode_sq_eq_step (S2 : A →ₗ[R] A) (u : Rˣ)
+    (hS2 : ∀ (n : ℤ) (a : A), a ∈ 𝒜 n → S2 a = ((u ^ n : Rˣ) : R) • a) (a : A) :
+    S2 a = step 𝒜 u a := by
+  induction a using DirectSum.Decomposition.inductionOn 𝒜 with
+  | zero => simp
+  | homogeneous x =>
+    rw [hS2 _ _ x.2, step_apply, stepMap_of_mem 𝒜 _ x.2]
+  | add x y hx hy => rw [map_add, map_add, hx, hy]
+
+/-- With `u = q⁻²`, the antipode squared is the thermal step. -/
+theorem antipode_sq_eq_thermal (S2 : A →ₗ[R] A) (qU : Rˣ)
+    (hS2 : ∀ (n : ℤ) (a : A), a ∈ 𝒜 n → S2 a = ((((qU ^ 2)⁻¹) ^ n : Rˣ) : R) • a) (a : A) :
+    S2 a = thermalStep 𝒜 qU a :=
+  antipode_sq_eq_step 𝒜 S2 _ hS2 a
+
 end Generic
 
 section Ordered
@@ -211,6 +243,46 @@ theorem thermalStep_not_periodic [NoZeroSMulDivisors R A] (q : Rˣ) (hq : 1 < (q
   push_neg at h
   have : ((q ^ 2 : Rˣ) : R) * 1 < ((q ^ 2 : Rˣ) : R) * (((q ^ 2)⁻¹ : Rˣ) : R) := by nlinarith
   linarith
+
+
+/-! ### Torus weights from the Cartan action and from Frobenius duality
+
+The Cartan element acts as the Reeb step `φ_q`.  `weight_eq_of_cartan_eigen`: a nonzero
+homogeneous element is moved by `φ_q` by `q^{m'}` only at its own weight `m = m'`, so the weight is
+read off the Cartan eigenvalue (`q > 1`).  `frobenius_pairing_weights`: an `R`-bilinear pairing
+`ε` invariant under `φ_u` (the Frobenius form is a torus invariant) that is a non-zero-divisor on
+elements of weights `m` and `n` forces `m + n = 0` when `u > 1`.  So the dual of a weight-`m` element
+under the Frobenius pairing has weight `−m`: the negative weight of the antipode image. -/
+
+theorem weight_eq_of_cartan_eigen [NoZeroSMulDivisors R A] (qU : Rˣ) (hq : 1 < (qU : R))
+    {m m' : ℤ} {x : A} (hx : x ∈ 𝒜 m) (hx0 : x ≠ 0)
+    (hK : step 𝒜 qU x = (((qU ^ m' : Rˣ)) : R) • x) : m = m' := by
+  rw [step_apply, stepMap_of_mem 𝒜 _ hx] at hK
+  have h : ((((qU ^ m : Rˣ)) : R) - (((qU ^ m' : Rˣ)) : R)) • x = 0 := by
+    rw [sub_smul, hK, sub_self]
+  rcases smul_eq_zero.mp h with h | h
+  · have hu : qU ^ m = qU ^ m' := Units.ext (sub_eq_zero.mp h)
+    by_contra hne
+    have hk : m - m' ≠ 0 := sub_ne_zero.mpr hne
+    apply zpow_ne_one_of_one_lt hq hk
+    rw [zpow_sub, hu, mul_inv_cancel]
+  · exact absurd h hx0
+
+theorem frobenius_pairing_weights (ε : A →ₗ[R] A →ₗ[R] R) (u : Rˣ) (hu : 1 < (u : R))
+    (hinv : ∀ x y : A, ε (step 𝒜 u x) (step 𝒜 u y) = ε x y)
+    {m n : ℤ} {x y : A} (hx : x ∈ 𝒜 m) (hy : y ∈ 𝒜 n)
+    (hreg : ∀ r : R, r * ε x y = 0 → r = 0) : m + n = 0 := by
+  have h := hinv x y
+  rw [step_apply, stepMap_of_mem 𝒜 _ hx, step_apply, stepMap_of_mem 𝒜 _ hy] at h
+  simp only [map_smul, LinearMap.smul_apply, smul_eq_mul] at h
+  have h2 : ((((u ^ m : Rˣ)) : R) * (((u ^ n : Rˣ)) : R) - 1) * ε x y = 0 := by
+    linear_combination h
+  have h3 : u ^ (m + n) = 1 := by
+    apply Units.ext
+    rw [zpow_add, Units.val_mul, Units.val_one]
+    exact sub_eq_zero.mp (hreg _ h2)
+  by_contra hne
+  exact zpow_ne_one_of_one_lt hu hne h3
 
 end Ordered
 
