@@ -242,7 +242,7 @@
   "QOU/Transcendental/HeckeTemperleyLieb/KZHolonomy/BraidRep.lean": 10,
   "QOU/Transcendental/HeckeTemperleyLieb/KZTwoStrandHecke.lean": 8,
   "QOU/Transcendental/HeckeTemperleyLieb/MarkovConventionSeparation.lean": 2,
-  "QOU/Transcendental/HeckeTemperleyLieb/QBorelResummation.lean": 2,
+  "QOU/Transcendental/HeckeTemperleyLieb/QBorelResummation.lean": 1,
   "QOU/Transcendental/HeckeTemperleyLieb/SeminormalV21TraceReal.lean": 1,
   "QOU/Transcendental/HeckeTemperleyLieb/SubstrateRegimeReal.lean": 1,
   "QOU/Transcendental/HeckeTemperleyLieb/SymmetrySignAmGmReal.lean": 1,
