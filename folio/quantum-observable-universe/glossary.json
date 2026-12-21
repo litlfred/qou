@@ -5671,6 +5671,51 @@
       "block": "def:z-habiro-ring",
       "kind": "definition",
       "lean": "qou:QOU.HabiroRing.ZHabiroElement"
+    },
+    {
+      "slug": "common-frame",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "The photon",
+      "block": "def:particle-conjugacy-class",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.ParticleUpToConjugacy.conj"
+    },
+    {
+      "slug": "dequantised-action",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Compléments sur l'opérateur de Dirac: Complements on the Dirac Operator",
+      "block": "def:dequantised-action",
+      "kind": "definition",
+      "lean": "qou:QOU.DequantisedAction"
+    },
+    {
+      "slug": "named-choice-n69",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "particle-class",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "The photon",
+      "block": "def:particle-conjugacy-class",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.ParticleUpToConjugacy.conj"
+    },
+    {
+      "slug": "qbeta-d-frame-ck-ladder",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "Hecke $u$-Coordinate and Cyclotomic $\\chi$-Character Closed Forms",
+      "block": "def:qbeta-d-frame-ck-ladder",
+      "kind": "definition",
+      "lean": "qou:QOU.QBeta.DFrameCkLadder.sixRungs"
     }
   ],
   "duplicates": {
