@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadMajorantRate
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadWindowTaylor
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadWindowTaylor.DwWindow
 
 /-!
 # `WhiteheadTailDecay`, step 1 of 17: `jordan`
