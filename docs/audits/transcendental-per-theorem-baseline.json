@@ -114,7 +114,7 @@
   "QOU/Transcendental/BraidKnotOctonion/PLScaling.lean": 10,
   "QOU/Transcendental/BraidKnotOctonion/PLStability.lean": 9,
   "QOU/Transcendental/BraidKnotOctonion/PLTies.lean": 4,
-  "QOU/Transcendental/BraidKnotOctonion/QRogersPentagonArchimedeanReal.lean": 2,
+  "QOU/Transcendental/BraidKnotOctonion/QRogersPentagonArchimedeanReal.lean": 0,
   "QOU/Transcendental/BraidKnotOctonion/RivinAffineSliceStrictConcavity.lean": 6,
   "QOU/Transcendental/BraidKnotOctonion/RivinConcavity.lean": 2,
   "QOU/Transcendental/BraidKnotOctonion/RivinConcavitySimplex.lean": 2,
