@@ -42,3 +42,6 @@ Owner card 11:21:10Z, option "Keep open, no test now". Follow-up after PR #14997
 
 ## 2026-12-22 — restated (PR #17549)
 After PR #14997 merged, the block was restated with cv(A) := tr_M(beta_atom) and the single-crossing join recorded in its prose; the old candidate weight moved to a status authorNote. Kind stays conjecture; the recursion stays open. PR: https://github.com/litlfred/qou/pull/17549
+
+## 2026-12-22 — route found: corollary of the atom-trace factorisation
+main proves tr(W_atom) = prod(z + d_k) * P_p^Z * P_n^N on the Hecke colimit (QOU/MassTheory/AtomTraceFactorisation.lean, tr_atomWord_colimit). So cv(A+1) = (z + d_A) * P_nu(z) * cv(A): the weight is the new bond factor times the new nucleon trace, with no LR data. Lean corollary tr_atomWord_succ / tr_atomWord_succ_colimit / tr_atomWord_telescope on branch claude/project-thread-yo4myo-combiner (8b1f048475d), axioms propext, Classical.choice, Quot.sound. Owner card posted on turning the block into a proposition.
