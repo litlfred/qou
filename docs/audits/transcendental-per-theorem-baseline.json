@@ -519,7 +519,7 @@
   "QOU/Transcendental/Nuclear/OneInstantonNormalization.lean": 2,
   "QOU/Transcendental/Nuclear/OptionELevelAcceptanceTestReal.lean": 2,
   "QOU/Transcendental/Nuclear/PhiBProdStripBound.lean": 0,
-  "QOU/Transcendental/Nuclear/PhiBProdStripLowerBound.lean": 3,
+  "QOU/Transcendental/Nuclear/PhiBProdStripLowerBound.lean": 0,
   "QOU/Transcendental/Nuclear/PhiBProdUniquenessMeromorphic.lean": 1,
   "QOU/Transcendental/Nuclear/PressureRadiusGrowth.lean": 5,
   "QOU/Transcendental/Nuclear/PretzelRemainderFromPtolemy.lean": 3,
