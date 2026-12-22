@@ -18,8 +18,26 @@
         "reviewed_at": "2026-12-22T15:09:54.066Z",
         "reviewed_sha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
         "notes": "Scope sentence and narrower title added (owner card 2026-12-22): the statement now says the Lean proves the Hecke normal form of the Borromean word only, which is what exists_in_hecke proves."
+      },
+      {
+        "field_hash": {
+          "md": "6af5b46701e4",
+          "ts": "54f55948a88f",
+          "lean": "21920d1bb944",
+          "lean_statement": "27b1aec96010"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:18:44.570Z",
+        "reviewed_sha": "62c6fa149c79f3eb05631c78298ccd817fce8706",
+        "evidence": "exists_labelled: normal-form vector (exists_in_hecke); neutronTrace = -q(y^3-3y^2+1), protonTrace = -q^-1(y^3-3y^2+1); differ over a domain when q^2 != 1 and the factor != 0; differ over Z[q,q^-1]. Relations and label preservation: sigma0_hecke, sigma1_hecke, sigma_braid, sigma0_supported, sigma1_supported.",
+        "notes": "Statement and proof read against the Lean. LP stability sentences are lpStable_at_zD, unchanged."
       }
     ]
   },
-  "updated_at": "2026-12-22T15:09:54.066Z"
+  "updated_at": "2026-12-22T19:18:44.570Z"
 }

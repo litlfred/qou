@@ -698,6 +698,7 @@ import QOU.BraidsAndKnots.NStatConjugateGeneral
 import QOU.BraidsAndKnots.NonKoszulLengthFiltrationStabilization
 import QOU.BraidsAndKnots.NonResonantInt
 import QOU.BraidsAndKnots.NucleonIdempotentModifiedTrace
+import QOU.BraidsAndKnots.NucleonStrandLabelTrace
 import QOU.BraidsAndKnots.NucleonWeightSpaceQTrace
 import QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 import QOU.BraidsAndKnots.OneGeneratorHeckeCollapse
@@ -1465,6 +1466,7 @@ import QOU.Core.FibreBraidingStandard
 import QOU.Core.HeckeTranspose
 import QOU.Core.TLBraidingQuadratic
 import QOU.Core.ComponentChirality
+import QOU.Core.GroupAlgebraQuantumUniverse
 import QOU.Core.IdealGluingCyclesMap
 import QOU.PreTranscription.T2CausalChiralitySheaf
 import QOU.PreTranscription.T0ChiralityPullback
@@ -1729,6 +1731,7 @@ import QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty
 import QOU.InformationTheory.AntisymmetricInvolutionForcesZero
 import QOU.InformationTheory.BeltramiReeb
 import QOU.InformationTheory.BlockRigidity
+import QOU.InformationTheory.BoundedObservationalCompleteness
 import QOU.InformationTheory.CMBFunctor
 import QOU.InformationTheory.ChiMinusSix
 import QOU.InformationTheory.CocenterTraceFactor

@@ -18,8 +18,26 @@
         "reviewed_at": "2026-12-22T15:09:29.510Z",
         "reviewed_sha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
         "notes": "Scope sentence and narrower title added (owner card 2026-12-22): the statement now says the witness is trivial (R-Mod, A = 1), which is what exists_instance proves."
+      },
+      {
+        "field_hash": {
+          "md": "4f21d9ae32a9",
+          "ts": "8541e79c36c9",
+          "lean": "2f4ee4d5a3d8",
+          "lean_statement": "ae5ad7d2ee29"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:31:55.823Z",
+        "reviewed_sha": "002d1682fb21f16c4aad27547c43ea1990cee6eb",
+        "evidence": "exists_with_nontrivial: exists_instance (trivial), and model R G for finite G != 1, R != 0: HasAugmentation, not iso to unit, truncation with equal traces, CausalChirality. Hopf/Haar laws in hopfHaar, coaction in base, snake identities and traces in frob, frob_symmetric.",
+        "notes": "Statement and proof read against the Lean step by step."
       }
     ]
   },
-  "updated_at": "2026-12-22T15:09:29.510Z"
+  "updated_at": "2026-12-22T19:31:55.823Z"
 }
