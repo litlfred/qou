@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/qou-site-and-workflows.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-b1d7sm",
+    "sha": "15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f",
+    "pr": "claude/project-thread-b1d7sm",
+    "run": "51177417943"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/qou-site-and-workflows",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "qou-site-and-workflows",
+      "title": "QOU site and GitHub workflows",
+      "description": "\"The gh-pages site and how it is published, what each GitHub workflow on qou actually does, what is on the gh-pages branch, and where the retired workflows went.\"",
+      "instructionsPath": "skills/local/qou-site-and-workflows.md",
+      "instructionLines": 138,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

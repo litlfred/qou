@@ -1,0 +1,145 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1007.1250v4",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1007.1250v4#thm-sec-front-matter-01",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "pages": "1-3",
+    "block": "thm-sec-front-matter-01"
+   }
+  ],
+  "tally": {
+   "paper-cited": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 39,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-endomorphism",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/mass-endomorphism"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/brings-surface",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/brings-surface"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/observations",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/observations"
+    },
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/information-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/information-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/lean/QOU/BringsSurface"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/lean/QOU/Confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core/Braid",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/lean/QOU/Core/Braid"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/lean/QOU/FluidDynamics"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/lean/QOU/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lifting-and-descent",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/lifting-and-descent"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mechanics-of-the-aether",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/mechanics-of-the-aether"
+    },
+    {
+     "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Nonabelian Multiplicative Integration on Surfaces",
+  "reference": "yekutieli2015",
+  "authors": [
+   "Amnon Yekutieli"
+  ],
+  "issued": "2015",
+  "url": "https://arxiv.org/abs/1007.1250"
+ }
+}

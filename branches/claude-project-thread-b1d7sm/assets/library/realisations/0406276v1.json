@@ -1,0 +1,202 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "0406276v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "0406276v1#theorem:7",
+   "kind": "theorem",
+   "number": "7",
+   "rung": "stated",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.FluidDynamics.DeTurckGluck.DeTurckGluckR3",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckHelicityBound.lean",
+      "line": 100
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound/QOU.FluidDynamics.DeTurckGluck.DeTurckGluckR3",
+     "description": {
+      "layer": "L2",
+      "text": "**DeTurck–Gluck Thm 7, the `ℝ³` clause** (weakened hypotheses, so a stronger statement; see\nthe module docstring): for `Ω ⊂ ℝ³` compact of positive volume, `R > 0` the radius of a ball of\nthe same volume, and `V` continuous on `Ω`, `|BS(V)|_{L²(Ω)} ≤ R |V|_{L²(Ω)}`."
+     },
+     "usedBy": [
+      {
+       "label": "rem:helicity-physical",
+       "title": "Helicity as quantised topological charge",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:helicity-physical"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.FluidDynamics.DeTurckGluck.DeTurckGluckS3H3",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckHelicityBound.lean",
+      "line": 204
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound/QOU.FluidDynamics.DeTurckGluck.DeTurckGluckS3H3",
+     "description": {
+      "layer": "L2",
+      "text": "**DeTurck–Gluck Thm 7, the `S³` and `H³` clauses**, relative to the space `X`: for `Ω ⊂ X`\ncompact of positive volume (strengthened as in `ℝ³`), `R` the radius of a ball of the same\nvolume, `V` continuous on `Ω`: `|BS(V)| ≤ N(R)|V|` in `L²(Ω)`."
+     },
+     "usedBy": [
+      {
+       "label": "rem:helicity-physical",
+       "title": "Helicity as quantised topological charge",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:helicity-physical"
+      }
+     ]
+    }
+   ],
+   "pages": "32-34",
+   "section": "Upper bounds for helicity in R3 , S3 and H3 .",
+   "sectionFile": "sections/sec-012-13-upper-bounds-for-helicity-in-r3-s3-and-h3.md",
+   "block": "thm-sec-012-01",
+   "excerpt": {
+    "text": "Let Ω be a compact, smoothly bounded subdomain of R3 , S3 or H3 , and let R = R(Ω) be the radius of a ball in that space having the same volume as Ω . Let V be a smooth vector field defined on Ω . Then",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "0406276v1#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "2-4",
+    "block": "thm-sec-000-01"
+   },
+   {
+    "claim": "0406276v1#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "7-12",
+    "block": "thm-sec-003-01"
+   },
+   {
+    "claim": "0406276v1#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "12-15",
+    "block": "thm-sec-004-01"
+   },
+   {
+    "claim": "0406276v1#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "20-22",
+    "block": "thm-sec-007-01"
+   },
+   {
+    "claim": "0406276v1#ex-sec-009-01",
+    "kind": "example",
+    "status": "none",
+    "pages": "24-28",
+    "block": "ex-sec-009-01"
+   },
+   {
+    "claim": "0406276v1#theorem:5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5",
+    "pages": "24-28",
+    "block": "thm-sec-009-02"
+   },
+   {
+    "claim": "0406276v1#theorem:6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6",
+    "pages": "30-32",
+    "block": "thm-sec-011-01"
+   },
+   {
+    "claim": "0406276v1#theorem:7",
+    "kind": "theorem",
+    "status": "stated",
+    "number": "7",
+    "pages": "32-34",
+    "block": "thm-sec-012-01",
+    "lean": [
+     {
+      "name": "QOU.FluidDynamics.DeTurckGluck.DeTurckGluckR3",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound/QOU.FluidDynamics.DeTurckGluck.DeTurckGluckR3"
+     },
+     {
+      "name": "QOU.FluidDynamics.DeTurckGluck.DeTurckGluckS3H3",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound/QOU.FluidDynamics.DeTurckGluck.DeTurckGluckS3H3"
+     }
+    ]
+   },
+   {
+    "claim": "0406276v1#prop-sec-013-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "34-38",
+    "block": "prop-sec-013-01"
+   },
+   {
+    "claim": "0406276v1#theorem:8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8",
+    "pages": "34-38",
+    "block": "thm-sec-013-03"
+   }
+  ],
+  "tally": {
+   "stated": 1,
+   "none": 9
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/fluid-dynamics",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/15b92c4b79d45e6b66f8f8423ac9c11e4fbb1e2f/folio/quantum-observable-universe/fluid-dynamics"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The Gauss linking integral on the 3-sphere and in hyperbolic 3-space",
+  "reference": "deturck-gluck2008",
+  "authors": [
+   "Dennis DeTurck",
+   "Herman Gluck"
+  ],
+  "issued": "2008",
+  "container": "Journal of Mathematical Physics",
+  "url": "https://arxiv.org/abs/math/0406276"
+ }
+}
