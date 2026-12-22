@@ -1467,6 +1467,7 @@ import QOU.Core.FibreBraidingStandard
 import QOU.Core.HeckeTranspose
 import QOU.Core.TLBraidingQuadratic
 import QOU.Core.ComponentChirality
+import QOU.Core.CosetAverageInvariant
 import QOU.Core.CumulantGaussianLimit
 import QOU.Core.CutLimit
 import QOU.Core.IdealGluingCyclesMap
@@ -6385,6 +6386,11 @@ import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.FiveTwoSumV
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.FiveTwoSaddleSumRuleHolds
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.AverageModular
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.CocycleEq
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.ConnectionFormula
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.M21Generators
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.ThetaInversion
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerSlashReal
