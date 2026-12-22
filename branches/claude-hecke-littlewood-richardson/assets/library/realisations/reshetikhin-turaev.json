@@ -1,0 +1,118 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "reshetikhin-turaev",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "reshetikhin-turaev#theorem:3.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.4",
+    "pages": "4-8",
+    "block": "thm-sec-002-03"
+   },
+   {
+    "claim": "reshetikhin-turaev#theorem:5.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.1",
+    "pages": "12-13",
+    "block": "thm-sec-005-01"
+   },
+   {
+    "claim": "reshetikhin-turaev#lemma:5.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.2",
+    "pages": "12-13",
+    "block": "lem-sec-005-02"
+   },
+   {
+    "claim": "reshetikhin-turaev#theorem:6.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.3",
+    "pages": "17-20",
+    "block": "thm-sec-007-01"
+   }
+  ],
+  "tally": {
+   "none": 4
+  },
+  "notListed": {
+   "remark": 5
+  },
+  "citedBy": {
+   "files": 26,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
+     "files": 7,
+     "href": "https://github.com/litlfred/qou/tree/9f40d03958c0acb864c745498bc47bbe968ad3a9/folio/quantum-observable-universe/lean/QOU/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/quantum-observable-universes",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/9f40d03958c0acb864c745498bc47bbe968ad3a9/folio/quantum-observable-universe/quantum-observable-universes"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-standard-model",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/9f40d03958c0acb864c745498bc47bbe968ad3a9/folio/quantum-observable-universe/appendix-standard-model"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/9f40d03958c0acb864c745498bc47bbe968ad3a9/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/knots-particles-confinement",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/9f40d03958c0acb864c745498bc47bbe968ad3a9/folio/quantum-observable-universe/knots-particles-confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/9f40d03958c0acb864c745498bc47bbe968ad3a9/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9f40d03958c0acb864c745498bc47bbe968ad3a9/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/introduction",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9f40d03958c0acb864c745498bc47bbe968ad3a9/folio/quantum-observable-universe/introduction"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9f40d03958c0acb864c745498bc47bbe968ad3a9/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/notation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9f40d03958c0acb864c745498bc47bbe968ad3a9/folio/quantum-observable-universe/notation"
+    },
+    {
+     "path": "folio/quantum-observable-universe/nuclear-interactions",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9f40d03958c0acb864c745498bc47bbe968ad3a9/folio/quantum-observable-universe/nuclear-interactions"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Ribbon graphs and their invariants derived from quantum groups",
+  "reference": "reshetikhin-turaev1990",
+  "authors": [
+   "N. Yu. Reshetikhin",
+   "V. G. Turaev"
+  ],
+  "issued": "1990",
+  "container": "Communications in Mathematical Physics"
+ }
+}

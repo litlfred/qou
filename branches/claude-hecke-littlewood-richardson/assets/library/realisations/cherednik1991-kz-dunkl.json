@@ -1,0 +1,262 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "cherednik1991-kz-dunkl",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "cherednik1991-kz-dunkl#definition:1.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "1.1",
+    "pages": "4-4",
+    "block": "def-page-004-01"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#proposition:1.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.2",
+    "pages": "5-5",
+    "block": "prop-page-005-01"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#lemma:1.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.3",
+    "pages": "5-5",
+    "block": "lem-page-005-02"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#definition:1.4",
+    "kind": "definition",
+    "status": "none",
+    "number": "1.4",
+    "pages": "6-6",
+    "block": "def-page-006-01"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#proposition:1.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.5",
+    "pages": "6-6",
+    "block": "prop-page-006-02"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#lemma:1.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.6",
+    "pages": "7-7",
+    "block": "lem-page-007-01"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#theorem:2.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.1",
+    "pages": "8-8",
+    "block": "thm-page-008-01"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#lemma:2.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.2",
+    "pages": "8-8",
+    "block": "lem-page-008-02"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#corollary:2.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.3",
+    "pages": "9-9",
+    "block": "cor-page-009-01"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#corollary:2.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.4",
+    "pages": "9-9",
+    "block": "cor-page-009-02"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#corollary:2.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.5",
+    "pages": "10-10",
+    "block": "cor-page-010-01"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#definition:2.6",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.6",
+    "pages": "10-10",
+    "block": "def-page-010-02"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#lemma:2.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.7",
+    "pages": "10-10",
+    "block": "lem-page-010-03"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#lemma:2.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.8",
+    "pages": "11-11",
+    "block": "lem-page-011-01"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#proposition:2.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.9",
+    "pages": "11-11",
+    "block": "prop-page-011-02"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#lemma:2.10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.10",
+    "pages": "11-11",
+    "block": "lem-page-011-03"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#proposition:2.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.11",
+    "pages": "11-11",
+    "block": "prop-page-011-04"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#lemma:2.12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.12",
+    "pages": "12-12",
+    "block": "lem-page-012-01"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#lemma:2.13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.13",
+    "pages": "13-13",
+    "block": "lem-page-013-01"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#theorem:2.14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.14",
+    "pages": "14-14",
+    "block": "thm-page-014-01"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#definition:3.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "3.1",
+    "pages": "15-15",
+    "block": "def-page-015-01"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#proposition:3.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.2",
+    "pages": "15-15",
+    "block": "prop-page-015-02"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#proposition:3.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.3",
+    "pages": "15-15",
+    "block": "prop-page-015-03"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#theorem:3.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.4",
+    "pages": "16-16",
+    "block": "thm-page-016-01"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#lemma:3.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.5",
+    "pages": "17-17",
+    "block": "lem-page-017-01"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#corollary:3.6",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.6",
+    "pages": "17-17",
+    "block": "cor-page-017-02"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#theorem:3.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.7",
+    "pages": "18-18",
+    "block": "thm-page-018-01"
+   },
+   {
+    "claim": "cherednik1991-kz-dunkl#proposition:3.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.8",
+    "pages": "19-19",
+    "block": "prop-page-019-01"
+   }
+  ],
+  "tally": {
+   "none": 28
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9f40d03958c0acb864c745498bc47bbe968ad3a9/folio/quantum-observable-universe/lean/QOU/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/nuclear-interactions",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9f40d03958c0acb864c745498bc47bbe968ad3a9/folio/quantum-observable-universe/nuclear-interactions"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "A unification of Knizhnik-Zamolodchikov and Dunkl operators via affine Hecke algebras",
+  "reference": "cherednik1991",
+  "authors": [
+   "Ivan Cherednik"
+  ],
+  "issued": "1991",
+  "container": "Inventiones Mathematicae"
+ }
+}

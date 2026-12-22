@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:bring-orbifold-signatures</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bring-orbifold-signatures",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-orbifold-signatures",
+  "kind": "proof",
+  "title": "Proof of the orbifold signatures of the symmetry quotients",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bring-orbifold-signatures"
+  ],
+  "text": "bring-orbifold-signatures-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-bring-orbifold-signatures/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:bring-orbifold-signatures</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-bring-orbifold-signatures</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:bring-orbifold-signatures">en/quantum-observable-universe/#prf:bring-orbifold-signatures</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the orbifold signatures of the symmetry quotients.</strong> On the map, <code class="language-math math-inline">S_5</code> acts freely on darts, so every cell stabiliser is cyclic. At a vertex it is a conjugate of <code class="language-math math-inline">\langle S\rangle \cong C_4</code>; at an edge it is generated by a conjugate of the transposition <code class="language-math math-inline">A</code>, which reverses the edge; at a face it is a conjugate of <code class="language-math math-inline">\langle AS\rangle \cong C_5</code>. Let <code class="language-math math-inline">n_d</code> count the cells whose <code class="language-math math-inline">H</code>-stabiliser has order exactly <code class="language-math math-inline">d</code>. An orbit of such cells has <code class="language-math math-inline">|H|/d</code> members, so they form <code class="language-math math-inline">d\,n_d/|H|</code> orbits, each a cone point of order <code class="language-math math-inline">d</code>.</p>
+<p>It remains to find <code class="language-math math-inline">n_d</code>, for any subgroup <code class="language-math math-inline">H</code>. The cell at a dart <code class="language-math math-inline">g</code> is the coset <code class="language-math math-inline">g\langle c\rangle</code> with <code class="language-math math-inline">c = S</code>, <code class="language-math math-inline">A</code> or <code class="language-math math-inline">AS</code>, and its stabiliser in <code class="language-math math-inline">H</code> is <code class="language-math math-inline">H \cap g\langle c\rangle g^{-1}</code>. This is all of <code class="language-math math-inline">g\langle c\rangle g^{-1}</code> exactly when <code class="language-math math-inline">gcg^{-1} \in H</code>. So count darts. For each conjugate <code class="language-math math-inline">h</code> of <code class="language-math math-inline">c</code> in <code class="language-math math-inline">H</code>, the solutions <code class="language-math math-inline">g</code> of <code class="language-math math-inline">gcg^{-1} = h</code> form a coset of the centraliser of <code class="language-math math-inline">c</code>. The number of darts <code class="language-math math-inline">g</code> with <code class="language-math math-inline">gcg^{-1} \in H</code> is therefore the order of the centraliser of <code class="language-math math-inline">c</code> times the number of conjugates of <code class="language-math math-inline">c</code> in <code class="language-math math-inline">H</code>. A cell has as many darts as <code class="language-math math-inline">c</code> has powers.</p>
+<ul>
+<li><em>Faces.</em> <code class="language-math math-inline">AS</code> is a <code class="language-math math-inline">5</code>-cycle with centraliser of order <code class="language-math math-inline">5</code>, and a face has <code class="language-math math-inline">5</code> darts, so <code class="language-math math-inline">n_5 = k_{(5)}</code>.</li>
+<li><em>Edges.</em> <code class="language-math math-inline">A</code> is a transposition with centraliser of order <code class="language-math math-inline">12</code>, and an edge has <code class="language-math math-inline">2</code> darts, so <code class="language-math math-inline">n_2^E = 6k_{(2)}</code>.</li>
+<li><em>Vertices.</em> <code class="language-math math-inline">S</code> is a <code class="language-math math-inline">4</code>-cycle with centraliser of order <code class="language-math math-inline">4</code>, and a vertex has <code class="language-math math-inline">4</code> darts, so <code class="language-math math-inline">n_4 = k_{(4)}</code>. The stabiliser has order <code class="language-math math-inline">2</code> or <code class="language-math math-inline">4</code> exactly when <code class="language-math math-inline">gS^2g^{-1} \in H</code>. Here <code class="language-math math-inline">S^2</code> is a double transposition with centraliser of order <code class="language-math math-inline">8</code>, so <code class="language-math math-inline">n_2^V + n_4 = 2k_{(22)}</code>.</li>
+</ul>
+<p>This gives the cone points in (i).</p>
+<p><em>The Euler characteristic.</em> The number of <code class="language-math math-inline">H</code>-orbits on a set of cells is the sum of the orders of the stabilisers divided by <code class="language-math math-inline">|H|</code>. There are <code class="language-math math-inline">30</code> vertices, <code class="language-math math-inline">60</code> edges and <code class="language-math math-inline">24</code> faces, so <code class="language-math math-inline">|H|</code> times the numbers of orbits are <code class="language-math math-inline">30 + n_2^V + 3n_4</code>, <code class="language-math math-inline">60 + n_2^E</code> and <code class="language-math math-inline">24 + 4n_5</code>. An edge that <code class="language-math math-inline">H</code> reverses is folded at its midpoint, which is a further vertex of <code class="language-math math-inline">\mathcal{B}/H</code>; there are <code class="language-math math-inline">2n_2^E/|H|</code> of these. The alternating sum is <code class="language-math math-inline">|H|\,\chi(\mathcal{B}/H) = -6 + n_2^V + 3n_4 + n_2^E + 4n_5</code>. A cone point of order <code class="language-math math-inline">m</code> comes from an orbit of <code class="language-math math-inline">|H|/m</code> cells, and <code class="language-math math-inline">(1 - 1/m)</code> times <code class="language-math math-inline">m</code> is <code class="language-math math-inline">m - 1</code>, so the last four terms are <code class="language-math math-inline">|H|\sum(1 - 1/m)</code>. This is (iii), for every <code class="language-math math-inline">H</code>.</p>
+<p><em>The nineteen subgroups.</em> The nineteen listed subgroups have different class distributions, so no two are conjugate. To see that they are all, take a subgroup <code class="language-math math-inline">H</code> and the largest listed <code class="language-math math-inline">K</code> with a conjugate inside <code class="language-math math-inline">H</code>; after conjugating, <code class="language-math math-inline">K \leq H</code>. If <code class="language-math math-inline">H \neq K</code>, choose <code class="language-math math-inline">g \in H \setminus K</code>. Conjugation by the normaliser of <code class="language-math math-inline">K</code> moves <code class="language-math math-inline">g</code> to one of finitely many elements <code class="language-math math-inline">r</code>, and for each <code class="language-math math-inline">K</code> and <code class="language-math math-inline">r</code> the group generated by <code class="language-math math-inline">K</code> and <code class="language-math math-inline">r</code> contains a conjugate of a larger listed subgroup. This is a finite check, over <code class="language-math math-inline">221</code> pairs <code class="language-math math-inline">(K, r)</code>, in which both generators of the larger subgroup are written as words in <code class="language-math math-inline">r</code> and the generators of <code class="language-math math-inline">K</code>. It contradicts the choice of <code class="language-math math-inline">K</code>, so <code class="language-math math-inline">H = K</code>. The class distribution of each listed subgroup now gives its cone points by (i) and its Euler characteristic by (iii), hence the signatures stated. The genera agree with <a href="../../../../../en/quantum-observable-universe/#prop:bring-harmonic-types">the harmonic types</a>.</p>
+<p><em>Part (ii).</em> The fixed cells of <code class="language-math math-inline">(g,c)</code> are counted the same way, over the <code class="language-math math-inline">120</code> darts: <code class="language-math math-inline">(g,c)</code> fixes a vertex, an edge (pointwise or reversed) or a face only for <code class="language-math math-inline">g</code> in the class of a transposition or of a double transposition, with the counts stated. A fixed point of <code class="language-math math-inline">\mathcal{B}</code> lies in a cell that <code class="language-math math-inline">(g,c)</code> maps to itself, so these are the only <code class="language-math math-inline">g</code> with fixed points. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-orbifold-signatures-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-orbifold-signatures-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:bring-orbifold-signatures</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the orbifold signatures of the symmetry quotients</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-bring-orbifold-signatures</dd>
+<dt>text</dt><dd>bring-orbifold-signatures-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
