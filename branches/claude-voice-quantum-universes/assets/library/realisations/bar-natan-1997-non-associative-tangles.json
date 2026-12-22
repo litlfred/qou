@@ -1,0 +1,141 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "bar-natan-1997-non-associative-tangles",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "bar-natan-1997-non-associative-tangles#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "12-12"
+   },
+   {
+    "claim": "bar-natan-1997-non-associative-tangles#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "12-12"
+   },
+   {
+    "claim": "bar-natan-1997-non-associative-tangles#lemma:3.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.4",
+    "pages": "15-15"
+   },
+   {
+    "claim": "bar-natan-1997-non-associative-tangles#proposition:3.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.7",
+    "pages": "17-17"
+   },
+   {
+    "claim": "bar-natan-1997-non-associative-tangles#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "18-18"
+   },
+   {
+    "claim": "bar-natan-1997-non-associative-tangles#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "19-19"
+   },
+   {
+    "claim": "bar-natan-1997-non-associative-tangles#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "19-19"
+   },
+   {
+    "claim": "bar-natan-1997-non-associative-tangles#proposition:4.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.4",
+    "pages": "21-21"
+   },
+   {
+    "claim": "bar-natan-1997-non-associative-tangles#proposition:4.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.5",
+    "pages": "21-21"
+   },
+   {
+    "claim": "bar-natan-1997-non-associative-tangles#theorem:5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5",
+    "pages": "21-21"
+   },
+   {
+    "claim": "bar-natan-1997-non-associative-tangles#proposition:4.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.11",
+    "pages": "22-22"
+   },
+   {
+    "claim": "bar-natan-1997-non-associative-tangles#lemma:4.14",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.14",
+    "pages": "22-22"
+   },
+   {
+    "claim": "bar-natan-1997-non-associative-tangles#lemma:4.17",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.17",
+    "pages": "24-24"
+   },
+   {
+    "claim": "bar-natan-1997-non-associative-tangles#lemma:5.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.5",
+    "pages": "31-31"
+   },
+   {
+    "claim": "bar-natan-1997-non-associative-tangles#conjecture:1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1",
+    "pages": "32-32"
+   }
+  ],
+  "tally": {
+   "none": 15
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/e8f08e522681da6b6830149009db4f55aad8041e/folio/quantum-observable-universe/braids-and-knots"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Non-associative tangles",
+  "reference": "barnatan1997-nat",
+  "authors": [
+   "Dror Bar-Natan"
+  ],
+  "issued": "1997",
+  "container": "Geometric Topology (Proceedings of the 1993 Georgia International Topology Conference)",
+  "url": "https://www.math.toronto.edu/~drorbn/papers/nat/nat.pdf"
+ }
+}
