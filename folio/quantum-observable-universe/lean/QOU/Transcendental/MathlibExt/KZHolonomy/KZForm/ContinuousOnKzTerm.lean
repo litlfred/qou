@@ -13,9 +13,9 @@ open Equiv Finset
 namespace KZHolonomy
 variable {n : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 
-lemma continuousOn_kzTerm (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) (a b : Fin n) :
+lemma continuousOn_kzTerm (Ω : Fin n → Fin n → A) (κ : ℂ) (a b : Fin n) :
     ContinuousOn
-      (fun z : Fin n → ℂ => (kzCoeff' κ z a b • pairDiff a b).smulRight (kzL ρ c a b))
+      (fun z : Fin n → ℂ => (kzCoeff' κ z a b • pairDiff a b).smulRight (kzLOf Ω a b))
       (confSet n) := by
   haveI : ContinuousAdd ((Fin n → ℂ) →L[ℝ] (Fin n → ℂ) →L[ℝ] A) :=
     (SeminormedAddCommGroup.toIsTopologicalAddGroup
@@ -30,9 +30,9 @@ lemma continuousOn_kzTerm (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) (a b : F
       · intro z hz
         exact pow_ne_zero 2 (sub_ne_zero.2 fun he => h (hz he))
   have hfun :
-      (fun z : Fin n → ℂ => (kzCoeff' κ z a b • pairDiff a b).smulRight (kzL ρ c a b)) =
-      fun z => (kzCoeff' κ z a b).re • (pairDiff a b).smulRight (kzL ρ c a b) +
-        (kzCoeff' κ z a b).im • (Complex.I • pairDiff a b).smulRight (kzL ρ c a b) :=
+      (fun z : Fin n → ℂ => (kzCoeff' κ z a b • pairDiff a b).smulRight (kzLOf Ω a b)) =
+      fun z => (kzCoeff' κ z a b).re • (pairDiff a b).smulRight (kzLOf Ω a b) +
+        (kzCoeff' κ z a b).im • (Complex.I • pairDiff a b).smulRight (kzLOf Ω a b) :=
     funext fun z => smulRight_smul_eq _ _ _
   rw [hfun]
   exact ((Complex.continuous_re.comp_continuousOn hg).smul continuousOn_const).add

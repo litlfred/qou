@@ -263,6 +263,23 @@
         "reviewed_at": "2026-12-08T01:25:35.967Z",
         "reviewed_sha": "cfc1c8ecbfb0f4b9db9da179f30ae9e3c5b370c8",
         "notes": "Compared .md items 1-3 with fiber_adjoint_involution (fiber-adjoint-involution.lean:155-171): (1) Function.Bijective (pairing lam) under (pairing lam).Nondegenerate over a field, fin-dim = 'a ↦ ∫μ(a⊗-) is a bijection'; (2) Set.BijOn (2ρ-1) {ρ*ρ=ρ ∧ tr ρ=1} → {X*X=1 ∧ tr X=0} plus Set.InvOn with t•(X+1), 2t=1 (= '2 a unit'), and Set.BijOn (ρ - t•1) onto {(2X)*(2X)=1 ∧ tr X=0} = the σ claim; (3) maxTrivSubmodule of sl2 over a domain with 2≠0 = ⊥ via exists_axiom_2_observability (no sorry). No laundering, no sorry in the file; narrative proof explains each step (trace trade, idempotent/involution as one equation, σ as scaling∘f). Minor (class D): the closing diagram paragraph (fibre identified with A, composite P(V)→Ad(A)→A^∨) and 'rank-1' vs trace-1 are informal and not formalised, as the authorNote caveat states. Not compiled here: Mathlib oleans absent in this checkout."
+      },
+      {
+        "field_hash": {
+          "md": "65c12b8182cd",
+          "ts": "c75aa4e032bd",
+          "lean": "1fd228534799"
+        },
+        "result": "pass",
+        "evidence": "Items 1-3 match fiber_adjoint_involution and exists_axiom_2_observability; algebra and sl2 brackets rechecked; closing paragraph agrees with orbit_observability and projector_coadjoint_orbit.",
+        "notes": "Independent read by a reviewer agent that did not write the block; the reviewer's minor wording warning was applied verbatim after the review.",
+        "reviewed_at": "2026-12-22T10:41:17.000Z",
+        "reviewed_sha": "96953f3fe1cd1b85cfbce95c7dcefd56ccf2bddd",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a1e78482",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1035,6 +1052,25 @@
         "reviewed_sha": "58c0f40da5c008d9f53a3fb63025859ec45f88e5",
         "evidence": "Full read of the 4-sentence proposition plus its tikzcd. No negation-contrast, rhetorical pivot, em-dash, triple, closing aphorism (the block ends on a tikzcd), meta-commentary, thesis restatement, warmth, or non-speakable chain; 'entirely determining' is emphatic but is the actual mutual-determination claim, not superlative inflation.",
         "notes": "MATH FLAG (not a trap, reported not fixed): 'This assignment sigma : P(V) -> Ad(A) is an involution' is a category error as written. sigma is an EMBEDDING between two different objects (the block itself writes it with a hook arrow), so it cannot square to anything. What the supporting lemma and proof actually establish is that 2 sigma(rho) is an involution in End(V) - a different map. The intended sense appears to be that the fibre -> adjoint -> fibre round trip is the identity (which is what the block title 'Fiber-adjoint-fiber involution' and the following clause 'entirely determining P(V) from Ad(A) and vice versa' say). PROPOSED: 'This assignment sigma : P(V) -> Ad(A) is an embedding whose image determines P(V) from Ad(A) and conversely; the induced fibre-adjoint-fibre round trip is the identity.'"
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "65c12b8182cd",
+          "ts": "c75aa4e032bd",
+          "lean": "1fd228534799"
+        },
+        "result": "pass",
+        "evidence": "Hypotheses satisfiable and conclusion derived, not assumed. Items 1-3 match fiber_adjoint_involution and exists_axiom_2_observability; algebra and sl2 brackets rechecked; closing paragraph agrees with orbit_observability and projector_coadjoint_orbit.",
+        "notes": "Independent read by a reviewer agent that did not write the block; the reviewer's minor wording warning was applied verbatim after the review.",
+        "reviewed_at": "2026-12-22T10:41:17.000Z",
+        "reviewed_sha": "96953f3fe1cd1b85cfbce95c7dcefd56ccf2bddd",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a1e78482",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

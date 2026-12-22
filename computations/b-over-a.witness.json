@@ -1,29 +1,31 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T07:30:32.757806+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T12:42:48.352564+00:00",
+  "commitSha": "2aaafd367420dbf1f588df1cbd18024d01f68402",
   "durationMs": 0,
   "computation": "b-over-a",
   "scriptFile": "b_over_a_evaluator.py",
   "scriptHash": "dae0b4db808b",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptCommitSha": "55d6f19e6ca5428606fbedf2c16c465e3811b0af",
   "precisionMetadata": {
     "compute_dps": 15,
-    "output_dps": 60,
-    "guard_digits": -45,
-    "truncation_bound": "1e-60"
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -43,13 +45,13 @@
     "w_alt": "0.16338322805625738",
     "E_0_MeV": "4.1859813632944745",
     "m_e_MeV": "0.51099895069",
-    "alpha_EM": "0.0072973525692838015",
+    "alpha_EM": "0.0072973525643314245",
     "r_0_fm": "1.2",
     "hbar_c_MeV_fm": "197.3269804"
   },
   "fit": {
     "method": "c_S fit to 4He B/A AME2020 = 7.07391420 MeV",
-    "fitted_c_S": "-509.00267848522503",
+    "fitted_c_S": "-509.00267847448384",
     "rationale": "Geometric derivation of c_S from non-abelian Stokes (referenced in prop:confined-knot-binding and prop:wigner-np-pairing) is not assembled into a closed formula at this commit. We fit c_S to 4He and report residuals on 12C and 40Ca."
   },
   "free_braid_assumption": "Intra-nucleon 3-quark crossings: proton (uud) = (1 pp, 0 nn, 2 pn); neutron (udd) = (0 pp, 1 nn, 2 pn). Free-braid totals scale linearly with nucleon counts: Lambda_lambda^free = (Lambda_lambda^proton)^Z · (Lambda_lambda^neutron)^N.",
@@ -80,9 +82,9 @@
         "alt": "0.021734577336914244"
       },
       "B_over_A_spectral_only_MeV": "0.0074323468041408505",
-      "coulomb_correction_MeV": "0.22678020554817568",
-      "surface_correction_MeV": "-7.293263458744034",
-      "c_S": "-509.00267848522503",
+      "coulomb_correction_MeV": "0.2267802053942704",
+      "surface_correction_MeV": "-7.293263458590129",
+      "c_S": "-509.00267847448384",
       "B_over_A_predicted_MeV": "7.073915599999999",
       "nucleus": "4He",
       "B_over_A_AME2020_MeV": "7.0739156",
@@ -115,14 +117,14 @@
         "alt": "-0.06520373201074328"
       },
       "B_over_A_spectral_only_MeV": "-0.007432346804140913",
-      "coulomb_correction_MeV": "0.7862030615819098",
-      "surface_correction_MeV": "-5.056866445929682",
-      "c_S": "-509.00267848522503",
-      "B_over_A_predicted_MeV": "4.2632310375436315",
+      "coulomb_correction_MeV": "0.7862030610483499",
+      "surface_correction_MeV": "-5.05686644582297",
+      "c_S": "-509.00267847448384",
+      "B_over_A_predicted_MeV": "4.263231037970479",
       "nucleus": "12C",
       "B_over_A_AME2020_MeV": "7.6801446",
-      "residual_MeV": "-3.4169135624563687",
-      "residual_pct": "-44.490224343645416"
+      "residual_MeV": "-3.416913562029521",
+      "residual_pct": "-44.4902243380876"
     },
     {
       "Z": 20,
@@ -150,14 +152,14 @@
         "alt": "-1.7387661869531434"
       },
       "B_over_A_spectral_only_MeV": "-0.05945877443312693",
-      "coulomb_correction_MeV": "1.9999788925379636",
-      "surface_correction_MeV": "-3.3852330230702425",
-      "c_S": "-509.00267848522503",
-      "B_over_A_predicted_MeV": "1.3257953560991522",
+      "coulomb_correction_MeV": "1.9999788911806704",
+      "surface_correction_MeV": "-3.3852330229988064",
+      "c_S": "-509.00267847448384",
+      "B_over_A_predicted_MeV": "1.3257953573850092",
       "nucleus": "40Ca",
       "B_over_A_AME2020_MeV": "8.5513046",
-      "residual_MeV": "-7.225509243900848",
-      "residual_pct": "-84.49598724270503"
+      "residual_MeV": "-7.225509242614991",
+      "residual_pct": "-84.49598722766805"
     }
   ],
   "q0Anchor": "proton",
