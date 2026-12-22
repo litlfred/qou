@@ -21,3 +21,5 @@ Lean proves Thm 3.7 as stated, and lean.ref points at it.
 
 ## 2026-12-22
 Claimed. Finding: the printed hypotheses (a strongly filtered bi-derivation of the free product T) force pi = 0, from [a,c] u pi(b,d) = pi(a,c) u [b,d] (https://github.com/litlfred/qou/blob/55e652866a/folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/BiderivationRigidity.lean) and a comparison of top-weight terms (by hand). The thesis form on letters, Prop. 6.2.13, is proved for one-dimensional H_i. Owner card posted on restating the block. Branch `claude/project-thread-6o5ijh` at 55e652866a, no sorry, axioms propext/Classical.choice/Quot.sound only. The math PR waits for the owner's card. Thread "Prove cited formal-group results in Lean".
+
+2026-12-22 17:51Z: owner approved (cards 17:50Z and 17:51Z, DR-1844 and DR-1845). Goes into one PR after 17436 merges. Texts read by two independent reviewers; gaps they found are closed.
