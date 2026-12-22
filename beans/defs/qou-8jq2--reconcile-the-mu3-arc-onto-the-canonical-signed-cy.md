@@ -89,3 +89,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8162, closed o
 
 ## Closed 2026-12-22
 Evidence: PR #17562 merged (signed tr_M, convention D; r* = 2.458). Follow-ups in a separate bean.
+
+## Closed 2026-12-22
+Evidence: PR #17562 merged (signed tr_M, convention D; r* = 2.458). Follow-ups in a separate bean.
