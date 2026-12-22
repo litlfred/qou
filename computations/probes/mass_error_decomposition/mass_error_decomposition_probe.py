@@ -9,12 +9,13 @@ Identities used (all already on main, see computations/canonical_mass.py):
 CODATA 2022: m_mu/m_e = 206.7682827(46), m_p/m_e = 1836.152673426(32).
 """
 import mpmath as mp
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 with mp.workdps(50):
     S = mp.mpf
     VOL = 2 * mp.clsin(2, mp.pi / 3)
     MU_E, MU_E_SIG = S('206.7682827'), S('0.0000046')
     MU_E_2018 = S('206.7682830')
-    MP_E, MP_E_SIG = S('1836.152673426'), S('0.000000032')
+    MP_E, MP_E_SIG = S(_codata_value("proton-electron mass ratio")), S('0.000000032')
 
     hq = lambda q: 1 - 1 / q
     mu = lambda q: VOL / hq(q) ** 2

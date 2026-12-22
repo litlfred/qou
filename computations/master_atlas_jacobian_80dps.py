@@ -71,6 +71,7 @@ from qou_substrate.witness import WitnessBuilder, q0_comparison  # noqa: E402
 from meson_em_sinh_closed_form import alpha_em_inv_derived  # noqa: E402
 import qbeta_e0  # noqa: E402
 import molecular_angle_master_table as _mamt  # noqa: E402  (shared exact VSEPR routine)
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 
 
 def _ame2020_qbeta_mev_strs(z: int, a: int) -> tuple[str, str]:
@@ -981,7 +982,7 @@ def save_witness(res: dict[str, Any]) -> Path:
         from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
         p_rt_resid = abs(
             mpf(res["observables"]["m_p_MeV"]["pred"])
-            - +_CODATA_M_E * mpf("1836.152673426")
+            - +_CODATA_M_E * mpf(_codata_value("proton-electron mass ratio"))
         )
         w.add_assertion(
             "proton_pin_roundtrip_80dps",

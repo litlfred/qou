@@ -4,9 +4,9 @@
 | $1 + \hbar_q^2$ | $1.009817188527722$ |
 | $E_{0, N=0}$ (MeV) | $4.18598082$ |
 | $E_{0, N=1}$ (MeV) | $4.22707538$ |
-| $\mathfrak{Q}_\beta^{A, N=0}$ (MeV) | $0.78364580$ |
-| $\mathfrak{Q}_\beta^{A, N=1}$ (MeV) | $0.79133900$ |
+| $\mathfrak{Q}_\beta^{A, N=0}$ (MeV) | $1.42845430$ |
+| $\mathfrak{Q}_\beta^{A, N=1}$ (MeV) | $1.44247770$ |
 | $\mathfrak{Q}_\beta^{\mathrm{CODATA}}$ (MeV) | $0.78233341$ |
-| $N=0$ residual | $+1.31$ keV ($+0.168\%$) |
-| $N=1$ residual | $+9.01$ keV ($+1.151\%$) |
+| $N=0$ residual | $+646.1$ keV ($+82.59\%$) |
+| $N=1$ residual | $+660.1$ keV ($+84.38\%$) |
 | Per-braid $N=1$ ceiling | $\hbar_q^4 / (1 - \hbar_q^2) = 97.3$ ppm |
