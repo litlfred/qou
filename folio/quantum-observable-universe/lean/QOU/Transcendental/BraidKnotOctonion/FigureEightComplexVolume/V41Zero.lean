@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidKnotOctonion.FigureEightComplexVolume
+import QOU.Transcendental.BraidKnotOctonion.FigureEightComplexVolume.NzPoly₄₁Even
 
 /-!
 # `FigureEightComplexVolume`, step 1 of 13: `V₄₁_zero`

@@ -93,8 +93,26 @@
         "reviewed_sha": "f22af8b71cdebd67d6770542a50bb86b371495e9",
         "evidence": "Read current statement md, jones-markov-weights-unique-proof.md, lean/QOU/BraidsAndKnots/HeckeCharacterTableDet.lean (adjH4/adjH5 left+right, unique_of_adj, jones_markov_unique_h4/h5, dH4=[2][3][4], dH5=-[2][3][4][5]) and mass-theory/alpha-k-derivation-procedure.lean (det_heckeCharMatrixH3 = -([2]_q[3]_q), alpha_k_derivation_procedure_h3). git diff HEAD on both Lean locations is empty, so the c-4 compile/sorry-free/recomputation verification still holds. Statement now gives n=3 only as det A = -[2]_q[3]_q and the N-identity only for n=4,5 (matches Lean, signs match); general n is explicitly 'cited (geckpfeiffer2000), not formalised'; the Remark's det formula is flagged as not part of the proof. Proof Step 2/3 say the same (n=3 by determinant, n=4,5 by identities, general n cited; tables are data, not proved to be the characters).",
         "notes": "Both c-4 problems (1) n=3 N-identity overclaim and (2) unmarked general-n claim are resolved. Residual, non-blocking: lean.ref still names only HeckeCharacterTableDet; the n=3 declaration (QOU.BraidKnot.alpha_k_derivation_procedure_h3) is traceable only via authorNotes. Lean proves uniqueness of the scaled system in Q; equivalence to the q-system (row scaling by a unit power of q) is narrative-only Step 1, which is elementary."
+      },
+      {
+        "field_hash": {
+          "md": "579a96e3a58e",
+          "ts": "b1954946f001",
+          "lean": "0cd18388bd2e",
+          "lean_statement": "fe7a00f374a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:44:00.115Z",
+        "reviewed_sha": "e3ff0c303821d8c6b01d2ff6512cb9004ab36385",
+        "evidence": "QOU.SchurWeyl.markov_eq_sum_iff, heckeCharTable_bijective, heckeCharTable_existsUnique, trace_eq_zero_of_cycleWord, sum_numSYT_mul_weight",
+        "notes": "Author's own reading: field of characteristic 0, q nonzero and not a root of unity, every n. Table invertible (bijective linear map), one solution for every right-hand side, the solution is the expansion of the Markov trace, normalisation at 1. The small-n remark is not part of the theorem. Not an independent review."
       }
     ]
   },
-  "updated_at": "2026-12-15T18:55:45.775Z"
+  "updated_at": "2026-12-22T17:44:00.115Z"
 }

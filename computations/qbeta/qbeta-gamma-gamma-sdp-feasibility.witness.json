@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-13T15:15:43.782625+00:00",
-  "commitSha": "266c147ee39666e932727287228d9e48d3b84a5c",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:22:32.429552+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "hoefsmit_generators_are_symmetric_so_the_basis_is_orthogonal",
@@ -76,26 +76,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 27203,
+  "durationMs": 21590,
   "computation": "qbeta-gamma-gamma-sdp-feasibility",
   "scriptFile": "qbeta_gamma_gamma_sdp_feasibility_probe.py",
-  "scriptHash": "29c9806fe64a",
-  "scriptCommitSha": "7d0e674f048ca0bef947651d51e3c7c4a5049eaf",
+  "scriptHash": "ba97bfcb8cae",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 40,
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.16",
+    "python": "3.13.18",
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -129,11 +132,11 @@
         ]
       },
       "max_dev_from_identity_per_block": {
-        "(4,)": "8.03561e-41",
+        "(4,)": "1.14794e-40",
         "(3, 1)": "1.81165",
-        "(2, 2)": "9.18355e-41",
+        "(2, 2)": "6.88766e-41",
         "(2, 1, 1)": "2.23205",
-        "(1, 1, 1, 1)": "1.72192e-40"
+        "(1, 1, 1, 1)": "1.26274e-40"
       },
       "three_dim_blocks_spectrum": "{-q^2, -q^-2, 1}",
       "even_power_spectrum": "{q^-4, 1, q^4}",

@@ -1,5 +1,8 @@
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
@@ -65,6 +68,70 @@ theorem linear_chain_cluster_measure (A : ℕ) :
       · rfl
       · simp only [Nat.add_sub_cancel]   -- (m+1)−1 → m
         ring
+
+/-- The consecutive `n`-sub-clusters of an `A`-chain, by their first block `i`: the
+blocks `i, …, i + n - 1` all lie in `0, …, A - 1`. -/
+def subClusters (A n : ℕ) : Finset ℕ := (Finset.range A).filter (fun i => i + n ≤ A)
+
+/-- The bonds inside the sub-cluster starting at `i`: the bonds `j — j + 1` of the chain
+with both ends in `i, …, i + n - 1`. -/
+def subClusterBonds (i n : ℕ) : Finset ℕ := (Finset.Ico i (i + n)).filter (fun j => j + 1 < i + n)
+
+/-- An `A`-chain has `A - n + 1` consecutive `n`-sub-clusters. -/
+theorem card_subClusters {A n : ℕ} (hn : 1 ≤ n) (hA : n ≤ A) :
+    (subClusters A n).card = A - n + 1 := by
+  have h : subClusters A n = Finset.range (A - n + 1) := by
+    ext i; simp only [subClusters, Finset.mem_filter, Finset.mem_range]; omega
+  rw [h, Finset.card_range]
+
+/-- Each consecutive `n`-sub-cluster has `n - 1` bonds. -/
+theorem card_subClusterBonds (i n : ℕ) : (subClusterBonds i n).card = chainBonds n := by
+  have h : subClusterBonds i n = Finset.Ico i (i + (n - 1)) := by
+    ext j; simp only [subClusterBonds, Finset.mem_filter, Finset.mem_Ico]; omega
+  rw [h, Nat.card_Ico, chainBonds]; omega
+
+/-- **All parts of `prop:linear-chain-bond-count`**: the number of consecutive
+`n`-sub-clusters, the bonds of each, and the bond-weighted sum, which is `C(A+1, 3)`,
+six times which is `(A-1)A(A+1)`. -/
+theorem linear_chain_bond_count (A : ℕ) :
+    (∀ n, 1 ≤ n → n ≤ A → (subClusters A n).card = A - n + 1) ∧
+    (∀ i n, (subClusterBonds i n).card = n - 1) ∧
+    ∑ n ∈ Finset.Icc 2 A, (A - n + 1) * (n - 1) = (A + 1).choose 3 ∧
+    6 * (A + 1).choose 3 = (A - 1) * A * (A + 1) := by
+  have hsum : ∑ n ∈ Finset.Icc 2 A, (A - n + 1) * (n - 1) = ∑ k ∈ Finset.range A, (A - k) * k := by
+    have hsub : (Finset.Icc 1 (A - 1)).image (· + 1) = Finset.Icc 2 A := by
+      ext n; simp only [Finset.mem_image, Finset.mem_Icc]
+      constructor
+      · rintro ⟨k, hk, rfl⟩; omega
+      · intro hn; exact ⟨n - 1, by omega, by omega⟩
+    rw [← hsub, Finset.sum_image (fun a _ b _ h => Nat.succ_injective h)]
+    have hss : Finset.Icc 1 (A - 1) ⊆ Finset.range A := by
+      intro k hk; simp only [Finset.mem_Icc] at hk; simp only [Finset.mem_range]; omega
+    rw [← Finset.sum_subset hss]
+    · refine Finset.sum_congr rfl fun k hk => ?_
+      simp only [Finset.mem_Icc] at hk
+      have e : A - (k + 1) + 1 = A - k := by omega
+      show (A - (k + 1) + 1) * (k + 1 - 1) = _
+      rw [e, Nat.add_sub_cancel]
+    · intro k hk hk'
+      simp only [Finset.mem_range] at hk
+      simp only [Finset.mem_Icc] at hk'
+      have e : k = 0 := by omega
+      rw [e, Nat.mul_zero]
+  have hch : 6 * (A + 1).choose 3 = (A - 1) * A * (A + 1) := by
+    have h := Nat.descFactorial_eq_factorial_mul_choose (A + 1) 3
+    simp only [Nat.descFactorial, Nat.factorial] at h
+    rcases A with _ | m
+    · rfl
+    · simp only [Nat.add_sub_cancel] at h ⊢
+      have e : m + 1 + 1 - 2 = m := by omega
+      rw [e] at h
+      norm_num at h
+      rw [← h]; ring
+  refine ⟨fun n h1 h2 => card_subClusters h1 h2, card_subClusterBonds, ?_, hch⟩
+  have h6 := linear_chain_cluster_measure A
+  rw [← hsum, ← hch] at h6
+  exact Nat.eq_of_mul_eq_mul_left (by norm_num) h6
 
 /-- The `A = 2` (deuteron) chain: one bond. -/
 example : chainBonds 2 = 1 := rfl

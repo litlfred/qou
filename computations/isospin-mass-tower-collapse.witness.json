@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-15T20:42:17.311740+00:00",
-  "commitSha": "e8b02bc7c2ab4e82557f7f610a9686f3c90950f5",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:14:04.391970+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "T_eq_3He_corrected_under_isospin",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 21,
   "computation": "isospin-mass-tower-collapse",
   "scriptFile": "isospin_mass_tower_collapse.py",
   "scriptHash": "3ab77a08106e",
-  "scriptCommitSha": "d156e8d5099de6a6f55635372453302e81510eb3",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,13 +27,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/isospin_mass_tower_collapse.py"
+    ],
+    "reproduce": "python3 -u computations/isospin_mass_tower_collapse.py"
   },
   "description": "Tests whether the T vs 3He gap in the mass-tower ratios is the Coulomb correction (isospin symmetry). Mirror nuclei T (1p,2n) and 3He (2p,1n) should have identical strong-force binding; their AME values differ by ~0.76 MeV due to Coulomb repulsion of the extra pp pair in 3He. Removing this from B(3He) should make T and 3He ratios coincide.",
   "contentBlock": "rem:commutative-crossing-energy",
