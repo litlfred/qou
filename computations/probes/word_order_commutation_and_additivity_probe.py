@@ -90,7 +90,7 @@ from word_level_trace_entry_point import log_derivative       # noqa: E402
 from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
 
 N_STRANDS = 6
-P_TRUNC = 3
+MAX_POLY_DEG = 3
 PROTON_GENS = (0, 1)
 NEUTRON_GENS = (3, 4)
 
@@ -104,7 +104,7 @@ def contiguity(word) -> F:
 
 
 def _value(word) -> F:
-    return log_derivative(list(word), N_STRANDS, P_TRUNC)
+    return log_derivative(list(word), N_STRANDS, MAX_POLY_DEG)
 
 
 def _split(word):

@@ -467,7 +467,7 @@ def compute_master_atlas() -> dict[str, Any]:
         sigma_qmu: mpf = abs(dq_drmu) * sigma_rmu
         dq_mu_minus_p: mpf = q_mu - q_p
 
-        trunc_floor: mpf = mpf("1e-80")
+        precision_floor: mpf = mpf("1e-80")
 
         def eval_obs(
             key: str,
@@ -490,7 +490,7 @@ def compute_master_atlas() -> dict[str, Any]:
                 (d_me * sigma_me) ** 2
                 + (d_q * sigma_qp) ** 2
                 + (d_mpi * sigma_mpi_pm) ** 2
-                + trunc_floor ** 2
+                + precision_floor ** 2
             )
             delta: mpf = mpf(0) if is_calibration_pin else (o_pred - o_exp)
             roundtrip_delta: mpf = o_pred - o_exp
