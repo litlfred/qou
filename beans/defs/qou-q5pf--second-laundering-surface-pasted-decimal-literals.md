@@ -2,14 +2,14 @@
 # qou-q5pf
 $schema: bean/1.0.0
 title: 'Second laundering surface: pasted decimal literals in high-dps files (153 candidate files, defect rate UNMEASURED)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-03T20:22:55Z
-updated_at: 2026-12-19T12:53:21Z
+updated_at: 2026-12-22T11:57:43Z
 parent: qou-9nnz
 ---
 
@@ -94,3 +94,5 @@ Not re-measured this round (needs its own detector run or a full re-run); stays 
 
 
 2026-12-19 batch 6 (7821049c34): m_e typed copies -> codata_constants.M_E_MEV in 135 producers; 50 witnesses refreshed (provenance only); 31 restored because re-run moved values for unrelated upstream reasons (stale witnesses, owners' arcs); 8 producers exited non-zero on re-run (pre-existing, logs /tmp only).
+
+_2026-12-22T11:57:43Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
