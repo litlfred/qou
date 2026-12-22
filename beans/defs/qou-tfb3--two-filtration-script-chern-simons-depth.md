@@ -10,3 +10,5 @@ parent: qou-vwtg
 ---
 
 Left over from qou-k63a (PR #17335 moved Chern-Simons to depth 2 in the text). Claimed 2026-12-22 by thread "Work the backlog, lane 1 of 3 (evening)".
+
+PR #17551 open (issue #17550), branch claude/bridge-script-chern-simons-depth.

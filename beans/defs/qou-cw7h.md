@@ -23,3 +23,6 @@ First step: the sum of f^lambda * s_lambda(q, 1/q) / [2]^n is 1 whenever [2] is 
 Each of the four is either proved (Lean reference states the block statement, no provedIn) or its remaining gap is written on the block and here.
 
 ## 2026-12-22 — claimed by thread "Work the backlog, lane 1 of 3 (evening)"
+
+## 2026-12-22 18:55Z
+Lean and text finished and pushed; owner card posted (cmsg_01H9cBvdoT3vcjHkS7QAyTqgUv4EXvjX9p8xV4VXZkqtaY) for opening the PR.

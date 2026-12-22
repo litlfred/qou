@@ -44,3 +44,6 @@ The result block already cites its proof from the literature. Under the three-st
 ## 2026-12-22 — reopened, claimed by thread "Work the backlog, lane 1 of 3 (evening)"
 Owner, project chat 2026-12-22T15:07:12Z, verbatim: "make sure they do all follow-on work, lean proofs of citations, etc.    we need this 100% compete". The 2026-12-15 note says to reopen if a Lean version is wanted. Plan: the q-hook-length formula for maj is already in Lean (BraidKnotOctonion/MajFormula.lean); missing are the symmetry of Robinson-Schensted (P(w^-1) = Q(w)) and Des(w) = Des(Q(w)). Prove both, then the identity for every n.
 - 2026-12-22: draft PR https://github.com/litlfred/qou/pull/17474 (issue #17472), opened on owner card "Both PRs, mark block proved"; prop:binding-period-involution-statistic now carries lean.ref binding_period_involution_statistic_general. With the merge steward; close on merge.
+
+## 2026-12-22 18:55Z
+Lean and text finished and pushed; owner card posted (cmsg_01H9cBvdoT3vcjHkS7QAyTqgUv4EXvjX9p8xV4VXZkqtaY) for opening the PR.
