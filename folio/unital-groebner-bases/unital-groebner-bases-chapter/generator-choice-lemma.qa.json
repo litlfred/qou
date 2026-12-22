@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8a34e17fb79f",
+          "ts": "98fc0da4f7fc",
+          "lean": "aaef66cfae00",
+          "lean_statement": "4cefe6d3d7fa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:26:39.820Z",
+        "reviewed_sha": "c6d3c193ccc39eddccdfc47215048886a5d32805",
+        "evidence": "Read statement against generator_choice: any commutative R, A free with a well-ordered basis, G a unital Groebner basis of the two-sided ideal I. The divisor h in I of one step can be replaced by a generator with the same leading term cancelled. Lean assumes no quasi-zero hypothesis. The printed proof uses S-polynomials; the Lean proof reads the claim off Def. 5.1. Reviewed by the agent that wrote the Lean proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T11:26:39.820Z"
+}
