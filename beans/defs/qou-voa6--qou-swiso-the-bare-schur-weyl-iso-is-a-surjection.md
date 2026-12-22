@@ -1,6 +1,5 @@
 ---
 # qou-voa6
-$schema: bean/1.0.0
 title: 'qou-swiso: the bare Schur-Weyl iso is a surjection at N=2 -- three sites, one in the notation register'
 status: in-progress
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T09:39:58Z
-updated_at: 2026-12-22T15:16:23Z
+updated_at: 2026-12-22T15:21:40Z
 parent: qou-mub3
 ---
 
@@ -90,3 +89,9 @@ symbol in the paper have **no QA coverage at all**.
 Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
 
 Claimed 2026-12-22 by thread 'Refresh the QOU abstract and key results' (session_01Qmmkt7R8iGB3rNQ7ibHJSK), handed over by the milestone-backlog thread.
+
+## 2026-12-22 re-measured on main (narrowed)
+- The three `≅` sites stay fixed (notation-collisions.md:184 uses `\twoheadrightarrow`).
+- The 63-unlabelled-blocks issue no longer applies to the register: notation-register and notation-collisions now carry labels (prose:notation-register, prose:notation-collisions).
+- New on main: `QuantumGLRing.range_rhoGL_eq_commutant_generic` (BraidKnotOctonion/QuantumGLGenericField.lean) proves `ρ(H_{m+1}(q)) = End_{U_q(gl_d)}(V)` sorry-free over a char-0 field with q transcendental, so the Schur–Weyl surjection leg is now closed in Lean (gl_d, generic q).
+- Still open, and the only remaining math: `TL_n(q) ≅ End_{U_q sl₂}(V^{⊗n})` at d = 2, i.e. that the kernel of ρ is exactly the kernel of `heckeToTL` (stated in TraceBlindSector.lean:11 and MassLeftMulEndomorphism.lean:28/38, proved nowhere). A dimension count (dim End = Catalan(n)) plus the two surjections would close it.
