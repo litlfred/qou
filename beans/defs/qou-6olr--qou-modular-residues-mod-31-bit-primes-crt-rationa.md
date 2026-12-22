@@ -2,13 +2,13 @@
 # qou-6olr
 $schema: bean/1.0.0
 title: 'qou-modular: residues mod 31-bit primes, CRT, rational reconstruction, multi-modular driver, f64 interval'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - compute
 created_at: 2026-12-03T21:56:05Z
-updated_at: 2026-12-22T16:29:32Z
+updated_at: 2026-12-22T17:30:27Z
 parent: qou-2swo
 ---
 
@@ -25,3 +25,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 Remaining items: prime table generation, batched u32 residue layout, Laurent-polynomial driver, rigorous interval, wasm test run.
 
 2026-12-22: Laurent lifting, prime generation, residue batches, rigorous intervals and the wasm test run are in PR #17398 (issue #17397).
+
+## 2026-12-22 completed
+PR #17398 merged (03006d86ce): prime generation, u32 residue batches, Laurent lifting, rigorous intervals, wasm test run. All remaining items above are on main.

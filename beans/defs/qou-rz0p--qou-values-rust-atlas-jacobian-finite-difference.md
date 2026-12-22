@@ -9,7 +9,7 @@ tags:
     - precision
     - nonexact-compute
 created_at: 2026-12-11T19:05:00Z
-updated_at: 2026-12-22T17:03:11Z
+updated_at: 2026-12-22T17:30:27Z
 parent: qou-sdx0
 ---
 
@@ -35,3 +35,5 @@ Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_0
 ## 2026-12-22 (PR #17401)
 The Rust Jacobian port is on main (PR #13529). The crate's tests were red for two later reasons, fixed in #17401 (4 of 4 pass). Complete when it merges.
 (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)
+
+2026-12-22: the qou-values fix is PR #17401 (another thread). It is the same fix as the one drafted here, so no second PR.

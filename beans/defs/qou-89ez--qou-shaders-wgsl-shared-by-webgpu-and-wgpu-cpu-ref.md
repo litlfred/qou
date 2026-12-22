@@ -2,13 +2,13 @@
 # qou-89ez
 $schema: bean/1.0.0
 title: 'qou-shaders: WGSL shared by WebGPU and wgpu, CPU reference kernels'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - compute
 created_at: 2026-12-03T21:56:06Z
-updated_at: 2026-12-22T16:29:32Z
+updated_at: 2026-12-22T17:30:27Z
 parent: qou-2swo
 ---
 
@@ -25,3 +25,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 Remaining items: naga validation in tests, software-GPU check against the CPU kernels, palette uniform.
 
 2026-12-22: naga validation and the native software-GPU runner are in PR #17398 (issue #17397).
+
+## 2026-12-22 completed
+PR #17398 merged (03006d86ce): naga validation, native wgpu runner matching the CPU kernels on a software GPU (no hardware GPU here), palette uniform. All remaining items above are on main.

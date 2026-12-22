@@ -2,13 +2,13 @@
 # qou-91r5
 $schema: bean/1.0.0
 title: 'qou-scene: qou-scene/v1 types, schema, status validator'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - compute
 created_at: 2026-12-03T21:56:06Z
-updated_at: 2026-12-22T16:29:32Z
+updated_at: 2026-12-22T17:30:27Z
 parent: qou-2swo
 ---
 
@@ -25,3 +25,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 Remaining items: per-kind payloads, resolving the lean field, typed frame buffers.
 
 2026-12-22: typed payloads, frame buffers and Lean-name resolution of scenes are in PR #17398 (issue #17397).
+
+## 2026-12-22 completed
+PR #17398 merged (03006d86ce): per-kind payloads, Lean-name resolution through lean-ref-check, typed frame buffers. All remaining items above are on main.
