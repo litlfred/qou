@@ -2,14 +2,14 @@
 # qou-dt01
 $schema: bean/1.0.0
 title: 'STILL LIVE (re-opened; ml1i was bulk-closed by hygiene sweep 43a8ec43): the deuteron binding check against the DERIVED color-tube W. Of ml1i''s two tests only (2) is genuinely moot — test (1) was never run.'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-07T15:05:00Z
-updated_at: 2026-12-22T11:40:34Z
+updated_at: 2026-12-22T11:49:27Z
 parent: qou-v2om
 ---
 
@@ -82,3 +82,7 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 Scope: STILL LIVE (re-opened; ml1i was bulk-closed by hygiene sweep 43a8ec43): the deuteron binding check against the DERIVED color-tube W. Of ml1i's two tests only (2) is genuinely moot — test (1) was never run. Status todo; last recorded section before today: "2026-11-20 — claim released (W4 batch-PR triage, owner instruction)". Research or derivation, with no chore part; it stays open until a thread claims it.
 
 _2026-12-22T11:40:34Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Open, released.** No work on main since its last recorded section; what remains is a derivation, a content re-scope or a new probe, which needs the owner's pick (ask-before-changing). Kept open on the owner's lane card (2026-12-22, "Fix the three defects, keep rest").
+Checked against qou `main` at `6395eb2455`.
