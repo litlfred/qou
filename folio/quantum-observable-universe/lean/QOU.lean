@@ -644,6 +644,8 @@ import QOU.BraidsAndKnots.HeckeInfinitePresentationsEquiv
 import QOU.BraidsAndKnots.HeckeKZGauge
 import QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry
 import QOU.BraidsAndKnots.HeckeWordFirstOrderLinking
+import QOU.BraidsAndKnots.HeckeWordTransferBraid
+import QOU.BraidsAndKnots.HeckeWordTransferEngine
 import QOU.BraidsAndKnots.HiggsCategoricalMassFormula
 import QOU.BraidsAndKnots.HookEvenPowerContentAndA2Bounds
 import QOU.BraidsAndKnots.InterNucleonChannelColorTube
