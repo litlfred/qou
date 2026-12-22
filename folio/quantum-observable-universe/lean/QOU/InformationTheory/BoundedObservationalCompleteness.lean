@@ -111,8 +111,9 @@ theorem Derives.sound (h : Derives adm Γ φ) : Entails adm Γ φ := by
     exact fun v hv hφ => ih v fun γ hγ => hγ.elim (fun e => e ▸ hφ) (hv γ)
   | imp_elim _ _ ih ih' => exact fun v hv => ih v hv (ih' v hv)
   | by_contra _ ih =>
-    exact fun v hv => Classical.byContradiction fun hφ =>
-      ih v fun γ hγ => hγ.elim (fun e => e ▸ hφ) (hv γ)
+    intro v hv
+    by_contra hφ
+    exact ih v fun γ hγ => hγ.elim (fun e => e ▸ hφ) (hv γ)
   | all_intro _ ih => exact fun v hv t ht => ih t ht v hv
   | all_elim ht _ ih => exact fun v hv => ih v hv _ ht
 
@@ -196,7 +197,8 @@ end Maximal
 /-- **Completeness** (Gödel 1930, for the bounded calculus and arbitrary hypotheses). Syntactic
 derivability is semantic consequence. -/
 theorem derives_iff_entails : Derives adm Γ φ ↔ Entails adm Γ φ := by
-  refine ⟨Derives.sound, fun h => Classical.byContradiction fun hn => ?_⟩
+  refine ⟨Derives.sound, fun h => ?_⟩
+  by_contra hn
   obtain ⟨M, hΓ, hM⟩ := exists_maximal (Γ := insert φ.neg Γ) fun hb => hn (.by_contra hb)
   have hv := h (fun a => atom a ∈ M) fun γ hγ => (holds_iff_mem hM γ).2 (hΓ (Or.inr hγ))
   exact hM.1 (.imp_elim (.hyp (hΓ (Or.inl rfl))) (.hyp ((holds_iff_mem hM φ).1 hv)))

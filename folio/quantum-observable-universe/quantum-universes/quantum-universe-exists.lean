@@ -56,7 +56,7 @@ open CategoryTheory MonoidalCategory Core.FunctorialModels GroupAlgebraQuantumUn
 -- Ref: [leitner2026] §1-quantum-universes/quantum-universe-exists
 theorem QuantumUniverse.exists_with_nontrivial (R : Type w) [CommRing R] :
     Nonempty (QuantumUniverse.{w + 1, w, w} R) ∧
-      (Nontrivial R → ∀ (G : Type) [Group G] [Finite G] [Nontrivial G],
+      (Nontrivial R → ∀ (G : Type) [Group G] [Fintype G] [DecidableEq G] [Nontrivial G],
         HasAugmentation (model R G).transcribedHopfHaar ∧
         IsEmpty ((model R G).transcribedHopfHaar.obj ≅ 𝟙_ (model R G).D) ∧
         Nonempty (PeterWeylFrobeniusTruncation (model R G).transcribedHopfHaar) ∧

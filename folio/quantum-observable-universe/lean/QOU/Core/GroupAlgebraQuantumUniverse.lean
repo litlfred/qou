@@ -38,7 +38,7 @@ open QOU.Core.FunctorialModels
 
 universe w
 
-variable (R : Type w) [CommRing R] (G : Type) [Group G]
+variable (R : Type w) [CommRing R] (G : Type) [Group G] [DecidableEq G]
 
 /-- The group algebra as a module. -/
 abbrev A : Type w := MonoidAlgebra R G
@@ -53,7 +53,7 @@ noncomputable def lift {M : Type w} [AddCommGroup M] [Module R M] (f : G → M) 
 
 variable {R G}
 
-omit [Group G] in
+omit [Group G] [DecidableEq G] in
 theorem lift_e {M : Type w} [AddCommGroup M] [Module R M] (f : G → M) (g : G) :
     lift R G f (e g) = f g := by
   have : lift R G f (e g) = (Finsupp.single g (1 : R)).sum fun g r => r • f g :=
@@ -61,30 +61,30 @@ theorem lift_e {M : Type w} [AddCommGroup M] [Module R M] (f : G → M) (g : G) 
   exact this.trans ((Finsupp.sum_single_index (h := fun g (r : R) => r • f g)
     (zero_smul R _)).trans (one_smul R _))
 
+omit [DecidableEq G] in
 theorem e_mul (g k : G) : (e g * e k : A R G) = e (g * k) := by
   simp only [e, MonoidAlgebra.single_mul_single, one_mul]
 
-omit [Group G] in
+omit [Group G] [DecidableEq G] in
 theorem hom_ext₁ {M : Type w} [AddCommGroup M] [Module R M] {f f' : A R G →ₗ[R] M}
     (h : ∀ g, f (e g) = f' (e g)) : f = f' :=
   Finsupp.lhom_ext' fun g => LinearMap.ext_ring (h g)
 
-omit [Group G] in
+omit [Group G] [DecidableEq G] in
 theorem hom_ext₂ {M : Type w} [AddCommGroup M] [Module R M] {f f' : A R G ⊗[R] A R G →ₗ[R] M}
     (h : ∀ g k, f (e g ⊗ₜ e k) = f' (e g ⊗ₜ e k)) : f = f' :=
   TensorProduct.ext (hom_ext₁ fun g => hom_ext₁ fun k => h g k)
 
-omit [Group G] in
+omit [Group G] [DecidableEq G] in
 theorem hom_ext₃ {M : Type w} [AddCommGroup M] [Module R M]
     {f f' : (A R G ⊗[R] A R G) ⊗[R] A R G →ₗ[R] M}
     (h : ∀ g k l, f ((e g ⊗ₜ e k) ⊗ₜ e l) = f' ((e g ⊗ₜ e k) ⊗ₜ e l)) : f = f' :=
   TensorProduct.ext (hom_ext₂ fun g k => hom_ext₁ fun l => h g k l)
 
-open Classical in
 /-- The coefficient of the identity element. -/
 noncomputable def haarL : A R G →ₗ[R] R := lift R G fun g => if g = 1 then 1 else 0
 
-theorem haarL_e [DecidableEq G] (g : G) : haarL (e g : A R G) = if g = 1 then 1 else 0 := by
+theorem haarL_e (g : G) : haarL (e g : A R G) = if g = 1 then 1 else 0 := by
   refine (lift_e (fun g : G => _) g).trans ?_
   split_ifs <;> rfl
 
@@ -105,25 +105,27 @@ noncomputable def haarM : Ob R G ⟶ 𝟙_ (ModuleCat.{w} R) := ModuleCat.ofHom 
 variable {R G}
 theorem mulM_e (g k : G) : (mulM R G).hom (e g ⊗ₜ[R] e k) = e (g * k) :=
   (LinearMap.mul'_apply (R := R) (a := (e g : A R G)) (b := e k)).trans (e_mul g k)
+omit [DecidableEq G] in
 theorem unitM_one : (unitM R G).hom (1 : R) = e 1 := one_smul R (e 1 : A R G)
-omit [Group G] in
+omit [Group G] [DecidableEq G] in
 theorem comulM_e (g : G) : (comulM R G).hom (e g) = e g ⊗ₜ[R] e g :=
   lift_e (fun g : G => (e g ⊗ₜ[R] e g : A R G ⊗[R] A R G)) g
-omit [Group G] in
+omit [Group G] [DecidableEq G] in
 theorem counitM_e (g : G) : (counitM R G).hom (e g) = (1 : R) := lift_e (fun _ : G => (1 : R)) g
+omit [DecidableEq G] in
 theorem antipodeM_e (g : G) : (antipodeM R G).hom (e g) = e g⁻¹ :=
   lift_e (fun g : G => (e g⁻¹ : A R G)) g
-theorem haarM_e [DecidableEq G] (g : G) :
+theorem haarM_e (g : G) :
     (haarM R G).hom (e g) = if g = 1 then (1 : R) else 0 := haarL_e g
 
-omit [Group G] in
+omit [Group G] [DecidableEq G] in
 theorem mor_ext₁ {M : ModuleCat.{w} R} {f f' : Ob R G ⟶ M}
     (h : ∀ g, f.hom (e g) = f'.hom (e g)) : f = f' := ModuleCat.hom_ext (hom_ext₁ h)
-omit [Group G] in
+omit [Group G] [DecidableEq G] in
 theorem mor_ext₂ {M : ModuleCat.{w} R} {f f' : Ob R G ⊗ Ob R G ⟶ M}
     (h : ∀ g k, f.hom (e g ⊗ₜ[R] e k) = f'.hom (e g ⊗ₜ[R] e k)) : f = f' :=
   ModuleCat.hom_ext (hom_ext₂ h)
-omit [Group G] in
+omit [Group G] [DecidableEq G] in
 theorem mor_ext₃ {M : ModuleCat.{w} R} {f f' : (Ob R G ⊗ Ob R G) ⊗ Ob R G ⟶ M}
     (h : ∀ g k l, f.hom ((e g ⊗ₜ[R] e k) ⊗ₜ[R] e l) = f'.hom ((e g ⊗ₜ[R] e k) ⊗ₜ[R] e l)) :
     f = f' := ModuleCat.hom_ext (hom_ext₃ h)
@@ -195,11 +197,9 @@ noncomputable def hopfHaar : HopfHaarData (ModuleCat.{w} R) where
     change (counitM R G).hom ((antipodeM R G).hom (e g)) = _
     rw [antipodeM_e, counitM_e, counitM_e]
   antipode_haarIntegral := mor_ext₁ fun g => by
-    classical
     change (haarM R G).hom ((antipodeM R G).hom (e g)) = _
     rw [antipodeM_e, haarM_e, haarM_e]; simp only [inv_eq_one]
   haar_left_invariant := mor_ext₁ fun g => by
-    classical
     change (ρ_ (Ob R G)).hom.hom ((Ob R G ◁ haarM R G).hom ((comulM R G).hom (e g))) =
       (unitM R G).hom ((haarM R G).hom (e g))
     rw [comulM_e]
@@ -210,7 +210,6 @@ noncomputable def hopfHaar : HopfHaarData (ModuleCat.{w} R) where
     · rw [h]
     · rw [zero_smul, zero_smul]
   haar_right_invariant := mor_ext₁ fun g => by
-    classical
     change (λ_ (Ob R G)).hom.hom ((haarM R G ▷ Ob R G).hom ((comulM R G).hom (e g))) =
       (unitM R G).hom ((haarM R G).hom (e g))
     rw [comulM_e]
@@ -221,7 +220,6 @@ noncomputable def hopfHaar : HopfHaarData (ModuleCat.{w} R) where
     · rw [h]
     · rw [zero_smul, zero_smul]
   haar_normalisable := by
-    classical
     have : unitM R G ≫ haarM R G = 𝟙 _ := by
       apply ModuleCat.hom_ext
       apply LinearMap.ext_ring
@@ -299,10 +297,12 @@ noncomputable def coevM : 𝟙_ (ModuleCat.{w} R) ⟶ Ob R G ⊗ Ob R G :=
 noncomputable def frobComulM : Ob R G ⟶ Ob R G ⊗ Ob R G :=
   ModuleCat.ofHom (lift R G fun g => ∑ h : G, e (g * h) ⊗ₜ[R] e h⁻¹)
 
+omit [DecidableEq G] in
 theorem coevM_one : (coevM R G).hom (1 : R) = ∑ h : G, (e h : A R G) ⊗ₜ[R] e h⁻¹ :=
   one_smul R (∑ h : G, (e h : A R G) ⊗ₜ[R] e h⁻¹)
 
 variable {G} in
+omit [DecidableEq G] in
 theorem frobComulM_e (g : G) :
     (frobComulM R G).hom (e g) = ∑ h : G, (e (g * h) : A R G) ⊗ₜ[R] e h⁻¹ :=
   lift_e (fun g : G => (∑ h : G, e (g * h) ⊗ₜ[R] e h⁻¹ : A R G ⊗[R] A R G)) g
@@ -310,7 +310,7 @@ theorem frobComulM_e (g : G) :
 variable {G} in
 omit [Fintype G] in
 /-- `e_x · e_y` has Haar integral `1` if `x = y⁻¹` and `0` otherwise. -/
-theorem haar_mul [DecidableEq G] (x y : G) :
+theorem haar_mul (x y : G) :
     (haarM R G).hom ((mulM R G).hom (e x ⊗ₜ[R] e y)) = if x = y⁻¹ then (1 : R) else 0 := by
   rw [mulM_e, haarM_e]
   simp only [mul_eq_one_iff_eq_inv]
@@ -318,7 +318,6 @@ theorem haar_mul [DecidableEq G] (x y : G) :
 /-- `Σ_h ∫(e_x e_h) • e_{h⁻¹} = e_x`: the pairing `∫(xy)` is perfect on `R[G]`. -/
 theorem dual_sum_left (x : G) :
     ∑ h : G, ((haarM R G).hom ((mulM R G).hom (e x ⊗ₜ[R] e h)) : R) • (e h⁻¹ : A R G) = e x := by
-  classical
   rw [Finset.sum_eq_single x⁻¹]
   · rw [haar_mul, inv_inv, if_pos rfl, one_smul]
   · intro h _ hh
@@ -328,7 +327,6 @@ theorem dual_sum_left (x : G) :
 /-- The mirror identity `Σ_h ∫(e_{h⁻¹} e_x) • e_h = e_x`. -/
 theorem dual_sum_right (x : G) :
     ∑ h : G, ((haarM R G).hom ((mulM R G).hom (e h⁻¹ ⊗ₜ[R] e x)) : R) • (e h : A R G) = e x := by
-  classical
   rw [Finset.sum_eq_single x]
   · rw [haar_mul, if_pos rfl, one_smul]
   · intro h _ hh
@@ -340,7 +338,6 @@ omit [Fintype G] in
 theorem haar_comm (a b : A R G) :
     (haarM R G).hom ((mulM R G).hom (a ⊗ₜ[R] b)) =
       (haarM R G).hom ((mulM R G).hom (b ⊗ₜ[R] a)) := by
-  classical
   have : mulM R G ≫ haarM R G = (β_ (Ob R G) (Ob R G)).hom ≫ mulM R G ≫ haarM R G := by
     refine mor_ext₂ fun g k => ?_
     change (haarM R G).hom ((mulM R G).hom (e g ⊗ₜ[R] e k)) =
@@ -381,7 +378,6 @@ noncomputable def frob : QOU.FrobeniusHopfData (ModuleCat.{w} R) where
   mul_one := (hopfHaar (R := R) (G := G)).mul_one
   mul_assoc := (hopfHaar (R := R) (G := G)).mul_assoc
   counit_comul := mor_ext₁ fun g => by
-    classical
     change (haarM R G ▷ Ob R G).hom ((frobComulM R G).hom (e g)) = (1 : R) ⊗ₜ[R] e g
     rw [frobComulM_e, map_sum, Finset.sum_eq_single g⁻¹]
     · change (haarM R G).hom (e (g * g⁻¹)) ⊗ₜ[R] (e g⁻¹⁻¹ : A R G) = _
@@ -392,7 +388,6 @@ noncomputable def frob : QOU.FrobeniusHopfData (ModuleCat.{w} R) where
       exact zero_tmul _ _
     · intro h; exact absurd (Finset.mem_univ _) h
   comul_counit := mor_ext₁ fun g => by
-    classical
     change (Ob R G ◁ haarM R G).hom ((frobComulM R G).hom (e g)) = e g ⊗ₜ[R] (1 : R)
     rw [frobComulM_e, map_sum, Finset.sum_eq_single 1]
     · change (e (g * 1) : A R G) ⊗ₜ[R] (haarM R G).hom (e (1 : G)⁻¹) = _
@@ -507,7 +502,6 @@ theorem HasAugmentation.not_iso_unit {C : Type*} [Category C] [MonoidalCategory 
 augmentation ideal of `R[G]`. -/
 theorem hasAugmentation [Nontrivial R] [Nontrivial G] :
     HasAugmentation (hopfHaar (R := R) (G := G)) := by
-  classical
   obtain ⟨g, hg⟩ := exists_ne (1 : G)
   let d : 𝟙_ (ModuleCat.{w} R) ⟶ Ob R G :=
     ModuleCat.ofHom (LinearMap.toSpanSingleton R (A R G) (e g - e 1))
@@ -545,13 +539,12 @@ commutative ring. For a finite group `G ≠ 1`, the aether object of `model R G`
 augmentation ideal and is not isomorphic to the unit, it is a finite Frobenius truncation of
 itself on which the left and right traces agree, and the causal axioms hold on every causal
 prefix lattice (with any loop value, see `causal`). -/
-theorem model_nontrivial [Nontrivial R] [Finite G] [Nontrivial G] :
+theorem model_nontrivial [Nontrivial R] [Fintype G] [Nontrivial G] :
     HasAugmentation (model R G).transcribedHopfHaar ∧
       IsEmpty ((model R G).transcribedHopfHaar.obj ≅ 𝟙_ (model R G).D) ∧
       Nonempty (PeterWeylFrobeniusTruncation (model R G).transcribedHopfHaar) ∧
       ∀ (α : Type) [DistribLattice α] [OrderBot α],
         Nonempty (QUModel.CausalChirality.{w + 1, w, w + 1, w, w, 0, w} (model R G) α) := by
-  cases nonempty_fintype G
   have h := hasAugmentation R G
   refine ⟨h, h.not_iso_unit fun a b => ?_, ⟨truncation R G⟩, fun α _ _ => ⟨causal R G α 0⟩⟩
   apply (QOU.TrivialWitness.unitEndEquivModuleCat R).symm.injective
