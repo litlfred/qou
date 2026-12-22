@@ -1,5 +1,6 @@
 ---
 # qou-iext
+$schema: bean/1.0.0
 title: Formalise Schur-Weyl and Hecke semisimplicity behind cor:descartes-knot-eigenbasis
 status: completed
 type: task

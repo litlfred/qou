@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-18T21:00:00Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-22T22:34:35Z
 parent: qou-trd0
 ---
 
@@ -51,3 +51,8 @@ Former title (before 2026-10-04, when this became a story under a programme epic
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-22 — re-measured (thread "Drain the stability backlog chores")
+
+`computations/audits/derivation_gap_categorize.py` on main 70bd0e450f: 4,693 witnesses in scope, 222 backed, GAP 4,471. A audit-only 951 (exempt), B probe 1,127, **C family 17** (was 66), D singleton 1,808, E orphan 568. ACTIONABLE (C+D) 1,825.
+The family tier has 5 families left: chi_at_q_inv_via_native_mpfr.py (8), witness_raw_float64_audit.py (3), chi_4he_via_rust_lossless.py (2), tarski_sign_certificates.py (2), dn2m_stage8_species_d_scored_probe.py (2). witness_raw_float64_audit.py is an audit, so its 3 belong in tier A: a categorizer gap, not a chain to write. The rest are compute chains, which this item's own discipline says only an agent who understands that compute should author ("a chain that CITES is not a chain that DERIVES"). So nothing here is mechanical for a chore lane; the C and D tiers stay with dgpc and dgpd.

@@ -1,5 +1,6 @@
 ---
 # qou-iicg
+$schema: bean/1.0.0
 title: Formalise in Lean D_{w0}(lambda) = s_lambda and its tableau expansion at the principal specialisation (prop:demazure-fiber-markov-trace, cited fulton-harris1991/macdonald1995)
 status: completed
 type: task
