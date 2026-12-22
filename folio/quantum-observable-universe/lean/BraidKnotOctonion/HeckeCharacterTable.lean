@@ -1,5 +1,7 @@
 import BraidKnotOctonion.HeckeDeltaQ
 import BraidKnotOctonion.HeckeSchurInRam
+import HeckeTemperleyLieb.HeckeCocenterCycleTypes
+import QOU.InformationTheory.CocenterTraceFactor
 
 /-!
 # The character table of the Hecke algebra on cycle-type words is invertible
@@ -10,12 +12,18 @@ sizes `μ_1, μ_2, …`. Let `q` and the `1 − q^m`, `m ≠ 0`, be units of a c
 * `table_bijective`: the vectors `(χ_λ(w_μ))_λ`, `μ ⊢ n + 1`, are a basis of `R^{Par(n+1)}`.
 * `existsUnique_weights`: for every `b` the linear system `∑_λ y_λ χ_λ(w_μ) = b_μ`, `μ ⊢ n + 1`, has
   exactly one solution.
-* `existsUnique_cocenter`, `trace_ext`: if `δ_q` also has the commutators as its kernel (`hsep`, true
-  over a field of characteristic zero), the `w_μ` are a basis of `H/[H, H]`, so a trace function is
+* `deltaQ_surjective`, `ker_deltaQ`: `δ_q` is onto and its kernel is the span of the commutators, so
+  `H/[H, H] ≅ R^{Par(n+1)}`.
+* `existsUnique_trace_eq`: each linear `τ` with `τ(xy) = τ(yx)` is `∑_λ c_λ χ_λ` for exactly one `c`.
+* `existsUnique_cocenter`, `trace_ext`: the `w_μ` are a basis of `H/[H, H]`, so a trace function is
   determined by its values on the `w_μ`.
 
 Proof: by the Frobenius formula the table expresses the products `∏_i q̃_{μ_i}` in the Schur
 polynomials; `bsum_mem_span` goes back; and Schur polynomials in `n + 1` variables are independent.
+For the kernel, one block word for each partition spans `H/[H, H]` (`HeckeCocenterCycleTypes`), and
+`δ_q` maps this quotient onto a free module of the same rank.
+
+LaTeX label: `def:delta-q-decoration`
 
 Related block: `prop:jones-markov-weights-unique`.
 
@@ -30,6 +38,8 @@ namespace QOU.SchurWeyl.HeckeDeltaQ
 open Finset QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.GenericParameter QOU.SchurWeyl.HeckeFrobenius
 open QOU.SchurWeyl.SeminormalRep QOU.Information QOU.Mathlib.RSSYTSchur QOU.Mathlib.AlternantDiagram
 open QOU.Mathlib.Bialternant
+open QOU.IwahoriHecke.JonesNormalForm QOU.IwahoriHecke.HeckeTraceReversal
+open QOU.IwahoriHecke.HeckeCocenter
 
 /-- The number of generators in each block of `μ`. -/
 noncomputable def blockList {m : ℕ} (μ : Nat.Partition m) : List ℕ := μ.parts.toList.map (· - 1)
@@ -187,12 +197,109 @@ theorem existsUnique_weights (b : Nat.Partition (n + 1) → R) :
         exact sum_congr rfl fun nu _ => sum_congr rfl fun lam _ => by rw [deltaQ_apply]; ring
     _ = b μ := by simp only [h2]; simp [Pi.single_apply]
 
-section Cocenter
+/-! ## The commutator quotient -/
 
-variable (hsep : ∀ lam lam' : Nat.Partition (n + 1), lam ≠ lam' →
-  ∃ m : ℕ, IsUnit (contentPowSumR q lam m - contentPowSumR q lam' m))
+/-- `δ_q` is onto. -/
+theorem deltaQ_surjective : Function.Surjective (deltaQ qi hqi hq n) := fun b => by
+  obtain ⟨c, hc⟩ := (table_bijective qi hqi hq n).2 b
+  exact ⟨_, (table_apply qi hqi hq n c).symm.trans hc⟩
 
-include hqi hq hsep
+section Span
+
+variable {M : Type*} [AddCommGroup M] [Module R M]
+
+/-- The block words of `HeckeCocenterCycleTypes`, in `H_{n+1}(q)`. -/
+noncomputable def cocenterWord (μ : Nat.Partition (n + 1)) : Hecke R q qi n :=
+  presEquivHecke q qi n (blockWord (pgen n (q - qi) (q * qi)) μ.parts.toList)
+
+include hqi in
+/-- A cyclic linear map that vanishes on one block word for each cycle type is zero. -/
+theorem eq_zero_of_cocenterWord (t : Hecke R q qi n →ₗ[R] M) (hcyc : ∀ x y, t (x * y) = t (y * x))
+    (h : ∀ μ, t (cocenterWord qi n μ) = 0) : t = 0 := by
+  have hφ : ∀ x y, (t ∘ₗ (presEquivHecke q qi n).toLinearMap) (x * y) =
+      (t ∘ₗ (presEquivHecke q qi n).toLinearMap) (y * x) := fun x y => by simp [hcyc]
+  have key := trace_eq_zero_of_blockWord (N := n) (a := q - qi) (b := q * qi) n le_rfl
+    (t ∘ₗ (presEquivHecke q qi n).toLinearMap) (fun x _ y _ => hφ x y) fun L hpos hsum => by
+      let μ : Nat.Partition (n + 1) :=
+        ⟨(L : Multiset ℕ), fun {i} hi => hpos i (by simpa using hi), by simpa using hsum⟩
+      have hperm : L.Perm μ.parts.toList := by rw [← Multiset.coe_eq_coe, Multiset.coe_toList]
+      rw [trace_blockWord_perm (b' := 1) (by rw [hqi, one_mul]) hperm n le_rfl hsum.le _
+        (fun x _ y _ => hφ x y)]
+      exact h μ
+  ext x
+  simpa using key ((presEquivHecke q qi n).symm x) (mem_Hk_top _ _ _ _)
+
+end Span
+
+include hqi in
+/-- The block words span `H/[H, H]`. -/
+theorem exists_cocenterWord (x : Hecke R q qi n) : ∃ c : Nat.Partition (n + 1) → R,
+    x - ∑ μ, c μ • cocenterWord qi n μ ∈ commutatorSubmodule R (Hecke R q qi n) := by
+  set S := commutatorSubmodule R (Hecke R q qi n) ⊔
+    Submodule.span R (Set.range (cocenterWord (q := q) qi n))
+  have h0 : S.mkQ = 0 := by
+    refine eq_zero_of_cocenterWord qi hqi n _ (fun a b => ?_) fun μ => ?_
+    · rw [← sub_eq_zero, ← map_sub, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+      exact Submodule.mem_sup_left (Submodule.subset_span ⟨a, b, rfl⟩)
+    · rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+      exact Submodule.mem_sup_right (Submodule.subset_span ⟨μ, rfl⟩)
+  have hx : x ∈ S := by
+    rw [← Submodule.Quotient.mk_eq_zero, ← Submodule.mkQ_apply, h0, LinearMap.zero_apply]
+  obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.1 hx
+  obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun R).1 hz
+  exact ⟨c, by rwa [add_sub_cancel_right]⟩
+
+/-- **The kernel of `δ_q` is the span of the commutators.** The block words, one for each partition,
+span `H/[H, H]`, and `δ_q` maps `H/[H, H]` onto `R^{Par(n+1)}`; a surjective endomorphism of
+`R^{Par(n+1)}` is injective. -/
+theorem ker_deltaQ :
+    LinearMap.ker (deltaQ qi hqi hq n) = commutatorSubmodule R (Hecke R q qi n) := by
+  have hle : commutatorSubmodule R (Hecke R q qi n) ≤ LinearMap.ker (deltaQ qi hqi hq n) := by
+    rw [commutatorSubmodule, Submodule.span_le]
+    rintro x ⟨a, b, rfl⟩
+    rw [SetLike.mem_coe, LinearMap.mem_ker, map_sub, deltaQ_mul_comm, sub_self]
+  refine le_antisymm (fun x hx => ?_) hle
+  let f : (Nat.Partition (n + 1) → R) →ₗ[R] (Nat.Partition (n + 1) → R) :=
+    Fintype.linearCombination R fun μ => deltaQ qi hqi hq n (cocenterWord qi n μ)
+  have hf : ∀ y c, y - ∑ μ, c μ • cocenterWord qi n μ ∈ commutatorSubmodule R (Hecke R q qi n) →
+      f c = deltaQ qi hqi hq n y := fun y c h => by
+    have h1 := hle h
+    rw [LinearMap.mem_ker, map_sub, sub_eq_zero, map_sum] at h1
+    rw [h1, Fintype.linearCombination_apply]
+    exact sum_congr rfl fun μ _ => (map_smul _ _ _).symm
+  have hs : Function.Surjective f := fun b => by
+    obtain ⟨y, rfl⟩ := deltaQ_surjective qi hqi hq n b
+    obtain ⟨c, hc⟩ := exists_cocenterWord qi hqi n y
+    exact ⟨c, hf y c hc⟩
+  obtain ⟨c, hc⟩ := exists_cocenterWord qi hqi n x
+  have h0 : c = 0 := OrzechProperty.injective_of_surjective_endomorphism f hs <| by
+    rw [hf x c hc, LinearMap.mem_ker.1 hx, map_zero]
+  simpa [h0] using hc
+
+/-- **Each trace function factors through `δ_q`**, with unique coefficients. -/
+theorem existsUnique_trace_eq (τ : Hecke R q qi n →ₗ[R] R) (hτ : ∀ x y, τ (x * y) = τ (y * x)) :
+    ∃! c : Nat.Partition (n + 1) → R, ∀ x, τ x = ∑ lam, c lam * deltaQ qi hqi hq n x lam := by
+  have hs := deltaQ_surjective qi hqi hq n
+  have hker : ∀ x y, deltaQ qi hqi hq n x = deltaQ qi hqi hq n y → τ x = τ y := by
+    intro x y h
+    have h1 : x - y ∈ commutatorSubmodule R (Hecke R q qi n) := by
+      rw [← ker_deltaQ qi hqi hq n, LinearMap.mem_ker, map_sub, h, sub_self]
+    exact trace_eq_of_sub_mem_commutator τ hτ h1
+  choose b hb using fun lam : Nat.Partition (n + 1) => hs (Pi.single lam 1)
+  refine ⟨fun lam => τ (b lam), fun x => ?_, fun c hc => funext fun lam => ?_⟩
+  · have h : deltaQ qi hqi hq n x =
+        deltaQ qi hqi hq n (∑ lam, deltaQ qi hqi hq n x lam • b lam) := by
+      rw [map_sum]
+      simp only [map_smul, hb]
+      funext mu
+      rw [Finset.sum_apply]
+      simp [Pi.single_apply]
+    rw [hker _ _ h, map_sum]
+    exact sum_congr rfl fun lam _ => by rw [map_smul, smul_eq_mul, mul_comm]
+  · rw [hc (b lam), hb]
+    simp [Pi.single_apply]
+
+include hqi hq
 
 /-- **The cycle-type words are a basis of `H/[H, H]`.** -/
 theorem existsUnique_cocenter (x : Hecke R q qi n) :
@@ -201,7 +308,7 @@ theorem existsUnique_cocenter (x : Hecke R q qi n) :
   have h : ∀ c : Nat.Partition (n + 1) → R,
       x - ∑ μ, c μ • cycleWord qi n μ ∈ commutatorSubmodule R (Hecke R q qi n) ↔
         table qi hqi hq n c = deltaQ qi hqi hq n x := fun c => by
-    rw [← ker_deltaQ qi hqi hq n hsep, LinearMap.mem_ker, map_sub, table_apply, sub_eq_zero, eq_comm]
+    rw [← ker_deltaQ qi hqi hq n, LinearMap.mem_ker, map_sub, table_apply, sub_eq_zero, eq_comm]
   simp only [h]
   exact (table_bijective qi hqi hq n).existsUnique _
 
@@ -210,20 +317,9 @@ theorem trace_ext {τ τ' : Hecke R q qi n →ₗ[R] R} (hτ : ∀ x y, τ (x * 
     (hτ' : ∀ x y, τ' (x * y) = τ' (y * x))
     (h : ∀ μ, τ (cycleWord qi n μ) = τ' (cycleWord qi n μ)) : τ = τ' := by
   refine LinearMap.ext fun x => ?_
-  obtain ⟨c, hc, _⟩ := existsUnique_cocenter qi hqi hq n hsep x
+  obtain ⟨c, hc, _⟩ := existsUnique_cocenter qi hqi hq n x
   rw [trace_eq_of_sub_mem_commutator τ hτ hc, trace_eq_of_sub_mem_commutator τ' hτ' hc, map_sum,
     map_sum]
   exact sum_congr rfl fun μ _ => by rw [map_smul, map_smul, h]
-
-end Cocenter
-
-/-- Over a field of characteristic zero, `q` not a root of unity, the cycle-type words are a basis of
-`H/[H, H]`. -/
-theorem existsUnique_cocenter_of_field {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0)
-    (hq2 : NotRootOfUnity q) (n : ℕ) (x : Hecke K q q⁻¹ n) :
-    ∃! c : Nat.Partition (n + 1) → K,
-      x - ∑ μ, c μ • cycleWord q⁻¹ n μ ∈ commutatorSubmodule K (Hecke K q q⁻¹ n) :=
-  existsUnique_cocenter _ (mul_inv_cancel₀ hq0) (notRootOfUnity_iff_genericUnits.mp hq2) n
-    (separates q hq0 hq2 n) x
 
 end QOU.SchurWeyl.HeckeDeltaQ
