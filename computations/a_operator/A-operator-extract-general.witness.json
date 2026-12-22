@@ -1,8 +1,8 @@
 {
   "engine": "numpy",
-  "engineVersion": "numpy 2.5.0",
-  "computedAt": "2026-12-16T02:01:24.113271+00:00",
-  "commitSha": "6da1c8d716fa35afaab6fefade9ae1997f59456b",
+  "engineVersion": "numpy 2.5.5",
+  "computedAt": "2026-12-22T18:37:15.443113+00:00",
+  "commitSha": "b46a0ada9d02b32a2cb980399c9c27d36a9c7393",
   "assertions": [
     {
       "name": "all_solved_lambda_residuals_below_1e-10",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 25,
   "computation": "A-operator-extract-general",
   "scriptFile": "A_operator_extract_general.py",
-  "scriptHash": "98cc95c2ba39",
-  "scriptCommitSha": "6da1c8d716fa35afaab6fefade9ae1997f59456b",
+  "scriptHash": "056bb8ed5018",
+  "scriptCommitSha": "b46a0ada9d02b32a2cb980399c9c27d36a9c7393",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -25,15 +25,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -50,7 +47,7 @@
     "splits": "[(3, 3)]"
   },
   "data": {
-    "max_relative_residual_overall": "3.4675347331896215e-15",
+    "max_relative_residual_overall": "1.0270987523380596e-15",
     "n_lambda_solved": 11,
     "n_lambda_in_scope": 11,
     "n_lambda_total": 11,
@@ -58,7 +55,7 @@
       "split_3_3": {
         "n1": 3,
         "n2": 3,
-        "elapsed_sec": "0.39864492416381836",
+        "elapsed_sec": "1.1074044704437256",
         "n_partitions": 11,
         "results_per_lambda": {
           "[6]": {
@@ -79,7 +76,7 @@
             "n_unknowns": 1,
             "n_equations": 484,
             "rank": 1,
-            "max_relative_residual": "9.446083061870101e-16",
+            "max_relative_residual": "3.542281148201288e-16",
             "status": "solved"
           },
           "[5, 1]": {
@@ -126,7 +123,7 @@
             "n_unknowns": 9,
             "n_equations": 484,
             "rank": 9,
-            "max_relative_residual": "1.2327476411971656e-15",
+            "max_relative_residual": "4.3831027242565885e-16",
             "status": "solved"
           },
           "[4, 2]": {
@@ -187,7 +184,7 @@
             "n_unknowns": 25,
             "n_equations": 484,
             "rank": 25,
-            "max_relative_residual": "3.3058646804630554e-15",
+            "max_relative_residual": "6.198496275868229e-16",
             "status": "solved"
           },
           "[4, 1, 1]": {
@@ -264,7 +261,7 @@
             "n_unknowns": 26,
             "n_equations": 484,
             "rank": 26,
-            "max_relative_residual": "1.0924596087390639e-15",
+            "max_relative_residual": "6.620967325691297e-16",
             "status": "solved"
           },
           "[3, 3]": {
@@ -299,7 +296,7 @@
             "n_unknowns": 17,
             "n_equations": 484,
             "rank": 17,
-            "max_relative_residual": "2.5282031416340486e-15",
+            "max_relative_residual": "9.56617404942613e-16",
             "status": "solved"
           },
           "[3, 2, 1]": {
@@ -378,7 +375,7 @@
             "n_unknowns": 32,
             "n_equations": 484,
             "rank": 32,
-            "max_relative_residual": "1.831025057425952e-15",
+            "max_relative_residual": "7.746644473725182e-16",
             "status": "solved"
           },
           "[3, 1, 1, 1]": {
@@ -459,7 +456,7 @@
             "n_unknowns": 26,
             "n_equations": 484,
             "rank": 26,
-            "max_relative_residual": "1.0678419535414686e-15",
+            "max_relative_residual": "5.6951570855545e-16",
             "status": "solved"
           },
           "[2, 2, 2]": {
@@ -498,7 +495,7 @@
             "n_unknowns": 17,
             "n_equations": 484,
             "rank": 17,
-            "max_relative_residual": "9.700377105415007e-16",
+            "max_relative_residual": "1.0270987523380596e-15",
             "status": "solved"
           },
           "[2, 2, 1, 1]": {
@@ -567,7 +564,7 @@
             "n_unknowns": 25,
             "n_equations": 484,
             "rank": 25,
-            "max_relative_residual": "3.4675347331896215e-15",
+            "max_relative_residual": "6.651090328747334e-16",
             "status": "solved"
           },
           "[2, 1, 1, 1, 1]": {
@@ -622,7 +619,7 @@
             "n_unknowns": 9,
             "n_equations": 484,
             "rank": 9,
-            "max_relative_residual": "7.809217765171712e-16",
+            "max_relative_residual": "4.3841222541314874e-16",
             "status": "solved"
           },
           "[1, 1, 1, 1, 1, 1]": {
@@ -647,7 +644,7 @@
             "n_unknowns": 1,
             "n_equations": 484,
             "rank": 1,
-            "max_relative_residual": "1.7459601691460238e-15",
+            "max_relative_residual": "7.274834038108433e-16",
             "status": "solved"
           }
         }

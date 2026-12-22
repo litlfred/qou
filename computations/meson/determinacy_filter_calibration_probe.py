@@ -272,10 +272,10 @@ def main() -> int:
     cost_planch = {lam: mp.mpf(hook_dim(lam)) * markov_weight(lam, 6) for lam in a}
     cost_frob = {lam: inv_qdim[lam] for lam in a}
 
-    def argmin(cost):
+    def best_partition(cost):
         return min(a, key=lambda lam: cost[lam] / abs(a[lam]))
 
-    pick_p, pick_f = argmin(cost_planch), argmin(cost_frob)
+    pick_p, pick_f = best_partition(cost_planch), best_partition(cost_frob)
     print(f"\n   Plancherel-style cost picks  lambda = {pick_p}")
     print(f"   Frobenius-style  cost picks  lambda = {pick_f}")
     print("\n     lambda        |a_lambda|        w/|a| (Planch)     w/|a| (Frob)")

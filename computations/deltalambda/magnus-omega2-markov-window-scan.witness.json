@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T23:01:37.696272+00:00",
-  "commitSha": "7ce040db4262798199db094de901e98a418f362c",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T18:36:58.399075+00:00",
+  "commitSha": "b46a0ada9d02b32a2cb980399c9c27d36a9c7393",
   "assertions": [
     {
       "name": "W0_sign_witnesses_emit_diagnostic_frame",
@@ -50,31 +50,28 @@
       "expected": 0,
       "passed": true,
       "tolerance": 0,
-      "source": "All real roots of P_A in [0, h] from polyroots(extraprec=500) are grid-bracketed"
+      "source": "All real roots of P_A in [0, h] from Sturm sequence (135 dps) are grid-bracketed"
     }
   ],
   "allPassed": true,
   "durationMs": 0,
   "computation": "magnus-omega2-markov-window-scan",
   "scriptFile": "magnus_omega2_markov_window_scan_probe.py",
-  "scriptHash": "7432ee583083",
-  "scriptCommitSha": "7ce040db4262798199db094de901e98a418f362c",
+  "scriptHash": "d36d52329598",
+  "scriptCommitSha": "b46a0ada9d02b32a2cb980399c9c27d36a9c7393",
   "precisionMetadata": {
-    "compute_dps": 95,
+    "compute_dps": 110,
     "output_dps": 85,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -103,19 +100,19 @@
   "upstream_witness_hashes": [
     {
       "path": "deuteron-magnus-omega2-sign.witness.json",
-      "sha256": "ad31a632f5aeb1d5131b10fcd111e34a6a107a5ab9c2f035e5a8b5dd11604920",
+      "sha256": "57dc753f1ea488852fd6d79b4e700dab5ca351bb7438086c6a0e3568b88ee6db",
       "size_bytes": 11411,
-      "commitSha": "7ce040db4262798199db094de901e98a418f362c",
-      "scriptCommitSha": "7ce040db4262798199db094de901e98a418f362c",
-      "computedAt": "2026-11-28T23:01:33.886115+00:00"
+      "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+      "scriptCommitSha": "338c2a5960827238d62c0594c337e0f664b28bbd",
+      "computedAt": "2026-12-20T21:47:53.566864+00:00"
     },
     {
       "path": "triton-magnus-omega2-sign.witness.json",
-      "sha256": "fa4fe9fe3bed747bc91887841bddf97147a9244f519b9e392227113d098a88e9",
+      "sha256": "eda1ce812614d25ac80a858ffa3da8b0f0201c2773fddbd0ba3886704a5bdb59",
       "size_bytes": 15225,
-      "commitSha": "7ce040db4262798199db094de901e98a418f362c",
-      "scriptCommitSha": "7ce040db4262798199db094de901e98a418f362c",
-      "computedAt": "2026-11-28T23:01:34.941345+00:00"
+      "commitSha": "9558573d57d5ccb07d2483328e8848bb05e49cc5",
+      "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+      "computedAt": "2026-12-19T05:57:57.271141+00:00"
     },
     {
       "path": "he4-magnus-omega2-sign.witness.json",
@@ -256,7 +253,7 @@
     {
       "check": "W5_no_root_missed_by_grid",
       "pass": true,
-      "detail": "real roots of P_A in [0,h] from polyroots (all-roots, extraprec 500) not bracketed by the 4000-point grid: A=2: 0; A=3: 0; A=4: 0"
+      "detail": "real roots of P_A in [0,h] from Sturm sequence (135 dps) not bracketed by the 4000-point grid: A=2: 0; A=3: 0; A=4: 0"
     }
   ],
   "checks_passed": 6,

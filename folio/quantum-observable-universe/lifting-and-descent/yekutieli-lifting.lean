@@ -24,10 +24,11 @@ what the proposition claims. They are replaced here by:
   rather than a field;
 * `QOU.YekutieliLifting.no_lift_of_persistent`: the two combined.
 
-**Not formalised** (bean `qou-533l`): Thm 4.17 for gerbes over a site, and
-Steps 1–3 of `prf:yekutieli-lifting` (that jet prolongation gives a gerbe
-banded by `𝓑` whose Giraud class is `κₙ`). The torsor layer it needs is in
-`MathlibExt/StackGerbe.lean`, `CocycleTorsor.lean` and `TorsorDescent.lean`.
+The gerbe-level criterion over a site (Thm 4.17) is
+`QOU.LiftingDescent.yekutieli_gerbe_tower_lift_iff`, in `YekutieliGerbeTower.lean`.
+
+**Not formalised** (bean `qou-plof`): that jet prolongation gives a gerbe banded by `𝓑`
+whose Giraud class is `κₙ`. The proposition assumes it.
 
 ## References
 

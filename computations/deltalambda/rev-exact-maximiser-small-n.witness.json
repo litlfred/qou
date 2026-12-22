@@ -1,6 +1,6 @@
 {
  "schema": "qou-witness/v1",
- "computedAt": "2026-12-19T06:31:29.491610+00:00",
+ "computedAt": "2026-12-22T18:37:08.002004+00:00",
  "computation": "rev_exact_maximiser_small_n_probe.py",
  "bean": "qou-hok7",
  "anchor": "physical_proton",
@@ -506,7 +506,7 @@
     }
    ],
    "staircase_is_argmax": false,
-   "elapsed_sec": 0.01
+   "elapsed_sec": 0.02
   },
   {
    "k": 8,
@@ -591,7 +591,7 @@
     }
    ],
    "staircase_is_argmax": false,
-   "elapsed_sec": 0.04
+   "elapsed_sec": 0.09
   },
   {
    "k": 9,
@@ -736,7 +736,7 @@
     }
    ],
    "staircase_is_argmax": false,
-   "elapsed_sec": 0.27
+   "elapsed_sec": 0.63
   },
   {
    "k": 10,
@@ -859,7 +859,7 @@
     }
    ],
    "staircase_is_argmax": false,
-   "elapsed_sec": 1.28
+   "elapsed_sec": 3.8
   }
  ],
  "heuristic_comparison": [
@@ -1280,6 +1280,6 @@
  "verdict": "M_n is exact, not a lower bound, for every triangular n up to T_10, and where it overlaps the published table the heuristic search had in fact found the maximum.  The exact maximiser is a unit perturbation of the staircase \u2014 every gap in {1,2,3}, the 3s strictly above the 1s \u2014 so the deviation is a two-sided boundary layer on an otherwise unchanged all-2 bulk.  That is why e_k converges: the two layers are bounded and, as k grows, independent.",
  "engine": "python",
  "scriptFile": "rev_exact_maximiser_small_n_probe.py",
- "scriptHash": "8530ad547fd5",
- "commitSha": "5d48ea82186f3f0556c68310e1476f5da7ad2364"
+ "scriptHash": "985534f65406",
+ "commitSha": "b46a0ada9d02b32a2cb980399c9c27d36a9c7393"
 }
