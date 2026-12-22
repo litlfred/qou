@@ -10,7 +10,7 @@ tags:
     - strangler
 
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-22T21:22:44Z
+updated_at: 2026-12-22T22:34:07Z
 parent: qou-tnz0
 ---
 
@@ -23,3 +23,6 @@ Claimed by lane R5-F5 thread 'Complete the Standard Model and isotope results' (
 
 ## 2026-12-22T21:22:44Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 Slice 1 done locally (commit 8f82dcbeb1, patch in /mnt/project-files/milestone-drain-2026-12-22/f5-lean/patches/): cut-domain lemmas of ComplexDilogarithm{Unique,Inversion,Landen} and ComplexDilogReflectionExt moved to QOU/Core/ComplexDilogDomains.lean; debt 28 -> 0 (baseline 2054 -> 2026); all 17 importers build; strangler clean vs 74518d9fd2; KG PASS. PR waits for an owner card.
+
+## 2026-12-22T22:34:07Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Slices 1-2 in draft PR #17722 (issue #17721, branch claude/tnz8-dilog-strangler-1797978019, head 9f24a9693c): debt 2054 -> 2012. Next slices: ComplexDilogarithm coeff lemmas, DilogarithmArchimedeanLimit (mixed chain), BlochWignerSymmetry (existing chain, many importers). ClausenPiThird is in Bridges (not in the per-theorem baseline), skip.
