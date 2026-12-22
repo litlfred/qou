@@ -6,6 +6,150 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-voice-appendix-standard-model/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-voice-appendix-standard-model/_build-record.json"
+      },
+      "slug": "claude-voice-appendix-standard-model",
+      "branch": "claude/voice-appendix-standard-model",
+      "commit": "907ee74207a104349547104e4b409ae92d930bdf",
+      "builtAt": "2026-12-22T17:07:32Z",
+      "pr": 17351,
+      "title": "docs(appendix-standard-model): prose without Lean names or \"we\""
+    },
+    {
+      "@id": "./claude-voice-brings-surface/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-voice-brings-surface/_build-record.json"
+      },
+      "slug": "claude-voice-brings-surface",
+      "branch": "claude/voice-brings-surface",
+      "commit": "2a449607b7d214d56b5b4917a83d22fb76b709b5",
+      "builtAt": "2026-12-22T17:01:40Z",
+      "pr": 17354,
+      "title": "docs(brings-surface): prose without Lean names or \"we\""
+    },
+    {
+      "@id": "./claude-voice-observations/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-voice-observations/_build-record.json"
+      },
+      "slug": "claude-voice-observations",
+      "branch": "claude/voice-observations",
+      "commit": "3a55bb643e1cfbad1121066cd0fc8ec7ee28efc1",
+      "builtAt": "2026-12-22T17:01:15Z",
+      "pr": 17368,
+      "title": "docs(observations): prose without Lean names or \"we\""
+    },
+    {
+      "@id": "./claude-voice-gravity-spacetime/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-voice-gravity-spacetime/_build-record.json"
+      },
+      "slug": "claude-voice-gravity-spacetime",
+      "branch": "claude/voice-gravity-spacetime",
+      "commit": "7b86331071aded378428b3e298847d008ceb4c2d",
+      "builtAt": "2026-12-22T16:59:36Z",
+      "pr": 17358,
+      "title": "docs(gravity-spacetime): prose without Lean names or \"we\""
+    },
+    {
+      "@id": "./claude-voice-molecular-construction/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-voice-molecular-construction/_build-record.json"
+      },
+      "slug": "claude-voice-molecular-construction",
+      "branch": "claude/voice-molecular-construction",
+      "commit": "94d5552e40dfa0ab7c2781a9ac5fdf2a64a20af3",
+      "builtAt": "2026-12-22T16:58:52Z",
+      "pr": 17366,
+      "title": "docs(molecular-construction): prose without Lean names or \"we\""
+    },
+    {
+      "@id": "./claude-voice-information-theory/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-voice-information-theory/_build-record.json"
+      },
+      "slug": "claude-voice-information-theory",
+      "branch": "claude/voice-information-theory",
+      "commit": "c4e14f9be84c0dc91af42b30a0590b3cb06e17b8",
+      "builtAt": "2026-12-22T16:57:52Z",
+      "pr": 17359,
+      "title": "docs(information-theory): prose without Lean names or \"we\""
+    },
+    {
+      "@id": "./claude-voice-nuclear-interactions/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-voice-nuclear-interactions/_build-record.json"
+      },
+      "slug": "claude-voice-nuclear-interactions",
+      "branch": "claude/voice-nuclear-interactions",
+      "commit": "9163cccf1597b34192c337faa59732c258b0b6e0",
+      "builtAt": "2026-12-22T16:56:54Z",
+      "pr": 17367,
+      "title": "docs(nuclear-interactions): prose without Lean names or \"we\""
+    },
+    {
+      "@id": "./claude-chern-simons-depth-2/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-chern-simons-depth-2/_build-record.json"
+      },
+      "slug": "claude-chern-simons-depth-2",
+      "branch": "claude/chern-simons-depth-2",
+      "commit": "1732a23f9364e54b0c81f188809dfc9cb5f45c55",
+      "builtAt": "2026-12-22T16:54:46Z",
+      "pr": 17335,
+      "title": "Chern\u2013Simons has depth 2, not 3: correct it across the paper"
+    },
+    {
+      "@id": "./claude-voice-predicted-spectra/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-voice-predicted-spectra/_build-record.json"
+      },
+      "slug": "claude-voice-predicted-spectra",
+      "branch": "claude/voice-predicted-spectra",
+      "commit": "00ec231df2f3034e32db0dc8989690fd0e3ed279",
+      "builtAt": "2026-12-22T16:52:14Z",
+      "pr": 17370,
+      "title": "docs(predicted-spectra): prose without Lean names or \"we\""
+    },
+    {
       "@id": "./claude-voice-quantum-universes/",
       "@type": [
         "prov:Entity",
