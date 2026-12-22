@@ -22,7 +22,7 @@ the UGB paper (`folio/unital-groebner-bases/unital-groebner-bases-chapter/genera
 | 26 | same | (c) weight range | Cor. 1.2 vs Thm 1.5 | Thm 1.5 | same file, `HalfIntegralCuspForm` |
 | 26 | same | (d) singular part of the Type-6 expansion | constant `−8` | constant `−4` | same file, `type6Singular` |
 | 26 | same | (e) (a), the group | `γ ∈ Γ₀(N)`, no convention for `d < 0` | `γ ∈ Γ₀(N)` with `d > 0` | same file, `McSpiritRolenCor16a` |
-| – | Li–Wang, arXiv:math/0604057v2, Thm 3.3 (ii) (extracted text) | branch of `arg l` | fixed branch `0 ≤ arg < 2π` (§3.2) | `arg l` continued along the loop, as in the source's (3.8) | `QOU/Transcendental/MassTheory/LiWangRegulatorPeriods/XiHolonomyPowTrivial.lean`, `xiPeriod` |
+| – | Li–Wang, arXiv:math/0604057v2, Thm 3.3 (ii) (extracted text) | branch of `arg l` | fixed branch `0 ≤ arg < 2π` (§3.2) | `arg l` continued along the loop, as in the source's (3.8) | `QOU/Transcendental/MassTheory/LiWangRegulatorPeriods/Defs.lean`, `xiPeriod` |
 | 39 | Khesin, Moscow Math. J. 3 (2003), Thm 2.2 (extracted text) | (a) Def. 2.1 primitive independence | assumed in general | hypothesis `WellPosed` | `MathlibExt/KhesinHelicityInvariance.lean`, `WellPosed` |
 
 The numerical checks behind item 45, and behind item 43's equations (11) and (18), are in
