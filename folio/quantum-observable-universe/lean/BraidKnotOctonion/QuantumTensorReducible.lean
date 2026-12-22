@@ -25,7 +25,9 @@ namespace QWt
 
 open QOU.SchurWeyl QOU.SchurWeyl.QuantumGL QOU.SchurWeyl.QuantumGLRing
 
-variable {K : Type*} [Field K] {r : ℕ} (q : Kˣ)
+section Ring
+
+variable {K : Type*} [CommRing K] {r : ℕ} (q : Kˣ)
 
 /-- `P ν` is the weight projector of the weight of `𝔤𝔩_{r+1}` with total `n` above `ν`, or `0`. -/
 lemma tens_P_eq (n : ℕ) (ν : Fin r → ℤ) :
@@ -60,6 +62,39 @@ lemma Kz_Kz (n : ℕ) (i : Fin r) (v : Tensor K (r + 1) n) :
   funext a
   rw [tens_Kz, tens_Kz, ← mul_assoc, ← Units.val_mul, ← zpow_add]
   simp
+
+/-- The weight spaces have the same dimension over every ring and for every `q`. -/
+theorem finrank_tens_P [Nontrivial K] (n : ℕ) (ν : Fin r → ℤ) :
+    Module.finrank K (LinearMap.range ((tens r q n).P ν))
+      = Fintype.card {a : Fin n → Fin (r + 1) // slWt (content a) = ν} := by
+  let e : LinearMap.range ((tens r q n).P ν) ≃ₗ[K]
+      ({a : Fin n → Fin (r + 1) // slWt (content a) = ν} → K) :=
+    { toFun := fun v a => (v : Tensor K (r + 1) n) a.1
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl
+      invFun := fun f => ⟨fun a => if h : slWt (content a) = ν then f ⟨a, h⟩ else 0,
+        (mem_range_P _).mpr (funext fun a => by rw [tens_P]; split_ifs <;> rfl)⟩
+      left_inv := fun v => Subtype.ext (funext fun a => by
+        have h := congrFun ((mem_range_P _).mp v.2) a
+        rw [tens_P] at h
+        by_cases h' : slWt (content a) = ν
+        · simp only [dif_pos h']
+        · rw [if_neg h'] at h
+          simp only [dif_neg h']; exact h)
+      right_inv := fun f => funext fun a => by simp only [dif_pos a.2] }
+  rw [e.finrank_eq, Module.finrank_fintype_fun_eq_card]
+
+/-- `ν` is not the weight of a tensor. -/
+lemma prim_tens_eq_bot {n : ℕ} {ν : Fin r → ℤ}
+    (h : ¬∃ a : Fin n → Fin (r + 1), slWt (content a) = ν) : (tens r q n).prim ν = ⊥ := by
+  refine eq_bot_iff.mpr fun v hv => (Submodule.mem_bot K).mpr (funext fun a => ?_)
+  have h1 := congrFun ((mem_prim _).mp hv).1 a
+  rw [tens_P, if_neg fun h' => h ⟨a, h'⟩] at h1
+  exact h1.symm
+
+end Ring
+
+variable {K : Type*} [Field K] {r : ℕ} (q : Kˣ)
 
 /-- Stable submodules are those invariant under the generators of `QuantumGLCommutantEnd`. -/
 lemma stable_iff_invariant (m : ℕ) (N : Submodule K (Tensor K (r + 1) (m + 1))) :
@@ -139,28 +174,6 @@ theorem tens_reducible (m : ℕ) : (tens r q (m + 1)).Reducible := by
     exact Submodule.mem_sup.mpr ⟨y, hy, z, hz, h⟩
 
 omit hq in
-/-- The weight spaces have the same dimension over every field and for every `q`. -/
-theorem finrank_tens_P (n : ℕ) (ν : Fin r → ℤ) :
-    Module.finrank K (LinearMap.range ((tens r q n).P ν))
-      = Fintype.card {a : Fin n → Fin (r + 1) // slWt (content a) = ν} := by
-  let e : LinearMap.range ((tens r q n).P ν) ≃ₗ[K]
-      ({a : Fin n → Fin (r + 1) // slWt (content a) = ν} → K) :=
-    { toFun := fun v a => (v : Tensor K (r + 1) n) a.1
-      map_add' := fun _ _ => rfl
-      map_smul' := fun _ _ => rfl
-      invFun := fun f => ⟨fun a => if h : slWt (content a) = ν then f ⟨a, h⟩ else 0,
-        (mem_range_P _).mpr (funext fun a => by rw [tens_P]; split_ifs <;> rfl)⟩
-      left_inv := fun v => Subtype.ext (funext fun a => by
-        have h := congrFun ((mem_range_P _).mp v.2) a
-        rw [tens_P] at h
-        by_cases h' : slWt (content a) = ν
-        · simp only [dif_pos h']
-        · rw [if_neg h'] at h
-          simp only [dif_neg h']; exact h)
-      right_inv := fun f => funext fun a => by simp only [dif_pos a.2] }
-  rw [e.finrank_eq, Module.finrank_fintype_fun_eq_card]
-
-omit hq in
 /-- Vectors killed by all `E_i`, in the notation of `QuantumGLWeightsRing`. -/
 lemma prim_tens_eq (m : ℕ) (μ : Fin (r + 1) → ℕ) (h : ∑ x, μ x = m + 1) :
     (tens r q (m + 1)).prim (slWt μ) = hwSpaceOf (q : K) (q : K)⁻¹ m μ := by
@@ -199,19 +212,7 @@ theorem finrank_tens_prim {K' : Type*} [Field K'] (q' : K'ˣ)
         hwSpaceOf_eq_bot_of_not_dominant (q' : K') q'.ne_zero
           (sub_inv_ne_zero_of_notRootOfUnity q'.ne_zero hq') hq' m _ hij hlt, finrank_bot,
         finrank_bot]
-  · have h0 : ∀ {F : Type _} [Field F] (p : Fˣ), (tens r p (m + 1)).prim ν = ⊥ := by
-      intro F _ p
-      refine eq_bot_iff.mpr fun v hv => (Submodule.mem_bot F).mpr (funext fun a => ?_)
-      have h1 := congrFun ((mem_prim _).mp hv).1 a
-      rw [tens_P, if_neg fun h' => h ⟨a, h'⟩] at h1
-      exact h1.symm
-    have h1 : ∀ {F : Type _} [Field F] (p : Fˣ), (tens r p (m + 1)).prim ν = ⊥ := by
-      intro F _ p
-      refine eq_bot_iff.mpr fun v hv => (Submodule.mem_bot F).mpr (funext fun a => ?_)
-      have h1 := congrFun ((mem_prim _).mp hv).1 a
-      rw [tens_P, if_neg fun h' => h ⟨a, h'⟩] at h1
-      exact h1.symm
-    rw [h0 q, h1 q', finrank_bot, finrank_bot]
+  · rw [prim_tens_eq_bot q h, prim_tens_eq_bot q' h, finrank_bot, finrank_bot]
 
 omit hq in
 /-- A dominant weight of `𝔰𝔩_{r+1}` comes from a dominant weight of `𝔤𝔩_{r+1}` with positive

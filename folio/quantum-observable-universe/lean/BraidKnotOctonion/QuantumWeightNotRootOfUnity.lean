@@ -144,7 +144,7 @@ lemma qIntZ_ne_zero_of_notRoot (hq : GenericParameter.NotRootOfUnity (q : L)) {m
     · rw [h5, zpow_neg, inv_eq_one, zpow_natCast] at h2; exact h2
   exact hq (2 * m).natAbs (Int.natAbs_pos.mpr (by omega)) (by rw [← Units.val_pow_eq_pow_val, h4, Units.val_one])
 
-lemma ne_bot_of_finrank_pos {F M : Type*} [Field F] [AddCommGroup M] [Module F M]
+lemma ne_bot_of_finrank_pos {F M : Type*} [CommRing F] [Nontrivial F] [AddCommGroup M] [Module F M]
     {N : Submodule F M} (h : 0 < Module.finrank F N) : N ≠ ⊥ := by
   rintro rfl
   rw [finrank_bot] at h

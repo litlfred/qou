@@ -290,23 +290,6 @@ lemma finrank_prim_tensor_le {N S : Type u} [AddCommGroup N] [Module K N] [AddCo
 
 end Multiplicities
 
-/-- The projection to a stable summand is a map of weight modules. -/
-lemma exists_proj {M : Type*} [AddCommGroup M] [Module K M] {ρ : QWt q a d (Module.End K M)}
-    {U C : Submodule K M} (hU : ρ.Stable U) (hC : ρ.Stable C) (h : IsCompl U C) :
-    ∃ p : M →ₗ[K] U, Intertwines ρ (ρ.restrict hU) p ∧ ∀ x : U, p x = x := by
-  have key : ∀ (T : Module.End K M) (hT : ∀ x ∈ U, T x ∈ U), (∀ x ∈ C, T x ∈ C) → ∀ x,
-      U.linearProjOfIsCompl C h (T x) = T.restrict hT (U.linearProjOfIsCompl C h x) := by
-    intro T hT hT' x
-    obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.mp (h.sup_eq_top ▸ Submodule.mem_top (x := x))
-    rw [map_add, map_add, map_add, Submodule.linearProjOfIsCompl_apply_right' h _ hz,
-      Submodule.linearProjOfIsCompl_apply_right' h _ (hT' z hz), add_zero, add_zero,
-      Submodule.linearProjOfIsCompl_apply_left h ⟨y, hy⟩,
-      Submodule.linearProjOfIsCompl_apply_left h ⟨T y, hT y hy⟩]
-    rfl
-  exact ⟨U.linearProjOfIsCompl C h, ⟨fun i => key _ (hU.E i) (hC.E i),
-    fun i => key _ (hU.F i) (hC.F i), fun μ => key _ (hU.P μ) (hC.P μ)⟩,
-    Submodule.linearProjOfIsCompl_apply_left h⟩
-
 section Main
 
 variable (hht : ∀ i, 0 < ht (root a i))
