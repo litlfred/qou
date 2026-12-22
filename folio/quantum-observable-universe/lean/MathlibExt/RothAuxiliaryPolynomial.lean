@@ -114,7 +114,6 @@ noncomputable def translateMatrix (α : σ → R) (i n : σ →₀ ℕ) : R :=
 This is the input Siegel's lemma takes. -/
 theorem coeff_translate_eq_sum [DecidableEq σ] (α : σ → R) (P : MvPolynomial σ R) (i : σ →₀ ℕ) :
     coeff i (translate α P) = ∑ n ∈ P.support, coeff n P * translateMatrix α i n := by
-  classical
   have hP : translate α P = ∑ v ∈ P.support, translate α (monomial v (coeff v P)) := by
     conv_lhs => rw [P.as_sum]
     simp only [translate, map_sum]
@@ -170,7 +169,6 @@ theorem sum_centred_sq {r : ℕ} (hr : r ≠ 0) :
 theorem sum_piFinset_single {m : ℕ} (t : Fin m → Finset ℕ) (g : ℕ → ℚ) (h : Fin m) :
     ∑ x ∈ Fintype.piFinset t, g (x h)
       = (∑ j ∈ t h, g j) * ∏ i ∈ univ.erase h, ((t i).card : ℚ) := by
-  classical
   have key := Finset.prod_univ_sum t (fun i j => if i = h then g j else 1)
   have hin : ∀ x : Fin m → ℕ, (∏ i, if i = h then g (x i) else 1) = g (x h) := by
     intro x; simp
@@ -191,7 +189,6 @@ computation needs: if one factor has zero marginal sum, the pair sum is zero. -/
 theorem sum_piFinset_pair_eq_zero {m : ℕ} (t : Fin m → Finset ℕ) (f g : ℕ → ℚ)
     {h k : Fin m} (hne : h ≠ k) (hf : ∑ j ∈ t h, f j = 0) :
     ∑ x ∈ Fintype.piFinset t, f (x h) * g (x k) = 0 := by
-  classical
   set F : Fin m → ℕ → ℚ := fun i j => if i = h then f j else if i = k then g j else 1 with hF
   have key := Finset.prod_univ_sum t F
   have hin : ∀ x : Fin m → ℕ, (∏ i, F i (x i)) = f (x h) * g (x k) := by
@@ -230,7 +227,6 @@ theorem sum_centredWeight_sq {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 
     ∑ x ∈ idxBox r, (centredWeight r x) ^ 2
       = ∑ h, (∑ j ∈ range (r h + 1), ((j : ℚ) / (r h : ℚ) - 1 / 2) ^ 2)
           * ∏ i ∈ univ.erase h, ((r i : ℚ) + 1) := by
-  classical
   have hexpand : ∀ x : Fin m → ℕ, (centredWeight r x) ^ 2
       = ∑ h, ∑ k, ((x h : ℚ) / (r h : ℚ) - 1 / 2) * ((x k : ℚ) / (r k : ℚ) - 1 / 2) := by
     intro x
@@ -257,7 +253,6 @@ theorem sum_centredWeight_sq {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 
 at `r = 1`; the true asymptote is `1/12`, and `1/4` is the price of allowing `r = 1`. -/
 theorem sum_centredWeight_sq_le {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 0) :
     ∑ x ∈ idxBox r, (centredWeight r x) ^ 2 ≤ (m : ℚ) / 4 * ((idxBox r).card : ℚ) := by
-  classical
   rw [sum_centredWeight_sq r hr, card_idxBox]
   have hterm : ∀ h : Fin m,
       (∑ j ∈ range (r h + 1), ((j : ℚ) / (r h : ℚ) - 1 / 2) ^ 2)
@@ -296,7 +291,6 @@ theorem card_centredWeight_le {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h, r h ≠
     {lam : ℚ} (hlam : 0 ≤ lam) :
     ((((idxBox r).filter (fun x => centredWeight r x ≤ -lam)).card : ℚ)) * lam ^ 2
       ≤ (m : ℚ) / 4 * ((idxBox r).card : ℚ) := by
-  classical
   set S := (idxBox r).filter (fun x => centredWeight r x ≤ -lam) with hS
   have hlow : ∀ x ∈ S, lam ^ 2 ≤ (centredWeight r x) ^ 2 := by
     intro x hx
@@ -336,7 +330,6 @@ as `m < 4λ²`. -/
 theorem card_lt_card_idxBox {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 0)
     {lam : ℚ} (hlam : 0 < lam) (hm : (m : ℚ) < 4 * lam ^ 2) :
     ((idxBox r).filter (fun x => centredWeight r x ≤ -lam)).card < (idxBox r).card := by
-  classical
   by_contra hcon
   push_neg at hcon
   have hsub : ((idxBox r).filter (fun x => centredWeight r x ≤ -lam)).card ≤ (idxBox r).card :=
@@ -373,7 +366,6 @@ feed Roth's Lemma, which is stated over `ℤ`.  See the ⚠⚠ in the header. -/
 theorem nsmul_card_lt_card_idxBox {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 0)
     (n : ℕ) {lam : ℚ} (hlam : 0 < lam) (hn : (n : ℚ) * (m : ℚ) < 4 * lam ^ 2) :
     n * ((idxBox r).filter (fun x => centredWeight r x ≤ -lam)).card < (idxBox r).card := by
-  classical
   by_contra hcon
   push_neg at hcon
   have hQpos : (0 : ℚ) < ((idxBox r).card : ℚ) := by
@@ -594,7 +586,6 @@ theorem mem_idxBoxF {m : ℕ} (r : Fin m → ℕ) (i : Fin m →₀ ℕ) :
 theorem card_filter_idxBoxF {m : ℕ} (r : Fin m → ℕ) (c : ℚ) :
     ((idxBoxF r).filter (fun i => idxWeight r i ≤ c)).card
       = ((idxBox r).filter (fun x => centredWeight r x ≤ c - (m : ℚ) / 2)).card := by
-  classical
   rw [idxBoxF, Finset.filter_map, Finset.card_map]
   congr 1
   refine Finset.filter_congr fun x _ => ?_
@@ -624,7 +615,6 @@ theorem fintypeCard_idxWeight_lt {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h, r h 
     Fintype.card {i // i ∈ (idxBoxF r).filter
         (fun i => idxWeight r i ≤ (m : ℚ) / 2 - ε * (m : ℚ))}
       < Fintype.card {n // n ∈ idxBoxF r} := by
-  classical
   rw [Fintype.card_coe, Fintype.card_coe]
   exact card_idxWeight_lt r hr hε hm
 
@@ -644,7 +634,6 @@ theorem nsmul_fintypeCard_idxWeight_lt {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h
     n * Fintype.card {i // i ∈ (idxBoxF r).filter
         (fun i => idxWeight r i ≤ (m : ℚ) / 2 - ε * (m : ℚ))}
       < Fintype.card {k // k ∈ idxBoxF r} := by
-  classical
   rw [Fintype.card_coe, Fintype.card_coe]
   exact nsmul_card_idxWeight_lt r hr n hε hm
 

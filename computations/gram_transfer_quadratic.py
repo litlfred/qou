@@ -673,7 +673,7 @@ def main() -> int:
 
     builder.add_assertion(
         name="exact_transfer_matches_dense_gram",
-        computed=float(max_dense_rel), expected=0.0, tolerance=mp.mpf("1e-8"),  # float64-ok: JSON assertion scalar vs float64 dense floor
+        computed=float(max_dense_rel), expected=0.0, tolerance=1e-8,  # float64-ok: JSON assertion scalar vs float64 dense floor
         unit=f"max rel diff per-λ ‖ρ_λ(W)‖_F² transfer(50dps) vs dense einsum "
              f"(float64) over n∈{dense_checked}",
         source="doubled-Bratteli transfer ≡ dense ρ(W)·ρ(W)^T of "

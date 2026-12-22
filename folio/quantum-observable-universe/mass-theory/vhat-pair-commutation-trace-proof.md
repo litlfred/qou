@@ -23,8 +23,8 @@ $\mathrm{tr}_M(\hat V_i \hat V_j) = \hat V_i \hat V_j$, and the same for
 $\hat V_j \hat V_i$; the two agree by the first display.
 
 The value is $\hat V_i \hat V_j$ itself, not $z^2$ in general. The identity
-$\mathrm{tr}_M(\sigma_i\sigma_j) = z^2$
-([all-pairs Markov-trace identity](#prop:markov-pair-z2)) concerns the
+$\mathrm{tr}_M(\sigma_i\sigma_j) = z^2$ for $i \neq j$
+([Markov-trace pair identity](#prop:markov-pair-z2)) concerns the
 generators, not their traced volumes: for a single
 $\mathfrak{p}$-$\mathfrak{p}$ crossing, $\hat V_0 = (q^4+1)/(q^2+1)$ and
 $\hat V_0^2 \neq z^2$.

@@ -60,7 +60,6 @@ theorem trace_extendSite (w : Fin 2 → R)
     (X : Matrix (Fin (m + 1) → Fin 2) (Fin (m + 1) → Fin 2) R) :
     Matrix.trace (siteWeight (n := m + 2) w * extendSiteHom X)
       = (∑ k, w k) * Matrix.trace (siteWeight (n := m + 1) w * X) := by
-  classical
   have hdiag : ∀ a : Fin (m + 2) → Fin 2,
       (extendSiteHom (R := R) (m := m) X) a a
         = X (fun k => a k.castSucc) (fun k => a k.castSucc) := by
