@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T13:29:39Z
+updated_at: 2026-12-22T13:34:21Z
 parent: qou-swrm
 ---
 
@@ -440,3 +440,7 @@ Closed with evidence: gm4q, qou-o922, qou-nro6, qou-fjpw. Merged: #17205 (qou-vf
 
 
 - 2026-12-22 drum thread: qou-hjsc proved (card posted); qou-gru6 already closed; qou-puex steps 1–2 done (card posted).
+
+## 2026-12-22T13:34Z thread "Drain the exposition backlog lane"
+
+2026-12-22 13:55Z exposition lane C: PR 17149 merged, 7 beans closed; afvf, k5jb, q40u closed on evidence. 38 of 223 closed. PR 17282 open, waiting for the owner's merge card. Rest: conjectures, epics, Lean KG backfill (11963 modules need a block, was 4132 on 2026-11-28), and a voice re-drain of about 370 hits that needs an owner card.

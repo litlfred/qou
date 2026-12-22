@@ -10,7 +10,7 @@ tags:
     - voice-audit
     - fourth-wall-lean
 created_at: 2026-11-20T17:30:00Z
-updated_at: 2026-12-14T23:48:59Z
+updated_at: 2026-12-22T13:34:20Z
 parent: qou-d4kh
 ---
 
@@ -23,3 +23,7 @@ Counts (W14b stack; re-measure on W14 #8566/#8569 once merged, which already cov
 Created by W14b (https://claude.ai/code/session_01VQDpPc68uEsyxoN3soj6Ws).
 
 Status 2026-12-14 (milestone drain qou-sfms, batch C): bun folio/pipeline/voice-leak-audit.ts on main @ba19585 (2026-12-14). Remaining L1-L3 in mass-theory: L1 1 (from 162/677 at filing). Left todo until those reach zero.
+
+## 2026-12-22T13:34Z thread "Drain the exposition backlog lane"
+
+2026-12-22 re-measure (exposition lane), voice-leak-audit.ts on main b1a81f4928: the hits have come back since 2026-12-14. Corpus-wide L1 72, L2 254, L3 41 (L1 and L2 name Lean or its declarations in prose; L3 is first person). Largest: mass-theory 22/67/13, introduction 12/62/0, mass-endomorphism 6/27/1, braids-and-knots 9/20/2, appendix-standard-model 6/18/0, molecular-construction 2/17/2, quantum-observable-universes 9/11/5. New prose keeps adding them. Rewording is a content change, so it needs an owner card.

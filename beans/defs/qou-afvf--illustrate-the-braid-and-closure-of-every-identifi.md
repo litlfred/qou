@@ -2,11 +2,11 @@
 # qou-afvf
 $schema: bean/1.0.0
 title: Illustrate the braid and closure of every identified particle
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-29T14:06:47Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-22T13:34:20Z
 parent: qou-ftm4
 ---
 
@@ -29,3 +29,9 @@ Corpus points to raise with the owner, not to edit silently:
 ## Drain note 2026-12-15
 
 Largely covered by open PR #14287 (particle catalogue as the one source; atlas and ladder inserted). Complete it when #14287 merges. (thread "Draw the nine paper figures".)
+
+## 2026-12-22T13:34Z thread "Drain the exposition backlog lane"
+
+## 2026-12-22 closed (exposition lane), checked on main b1a81f4928
+PR #14287 merged 2026-12-16. `fig:particle-dictionary-atlas` (figures/particle-dictionary/annex-grid.svg) draws "Every particle that the dictionary assigns a braid word ... closed (left) ... and open (right)", generated from crates/qou-particles/particles/*.json: leptons and mirrors, W, Z, Higgs boson and field, mesons, proton and neutron (Borromean). "The photon is drawn as its four weighted terms"; quarks, gluon octet and graviton are not single words and are listed at the foot.
+The three points to raise are settled: tau and Z are separated by strand count (ruling 2026-12-07 N31, tau word confirmed 2026-12-04); the Higgs rows carry a 2026-12-04 ruling; the photon row is now the four-term element.

@@ -11,7 +11,7 @@ tags:
     - voice
 parent: qou-d4kh
 created_at: 2026-11-21T06:40:00Z
-updated_at: 2026-11-21T06:40:00Z
+updated_at: 2026-12-22T13:34:20Z
 ---
 
 Owner, 2026-11-21: "Land patch in 8717." This session (W14b) can push only to `litlfred/qou`; `litlfred/folio-assistant` is not configured and no add-repo tool exists. So the patch is parked here for a session that has folio-assistant in scope.
@@ -26,3 +26,7 @@ Owner, 2026-11-21: "Land patch in 8717." This session (W14b) can push only to `l
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: cross-repo. Verdict: open; blocked: the patch lands in folio-assistant-sci, which this session cannot push; main's definition-index.md again has the '| Lean |' header (3 tables). Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+## 2026-12-22T13:34Z thread "Drain the exposition backlog lane"
+
+2026-12-22 (exposition lane): still needs a push to litlfred/folio-assistant-sci, not attached here. Before landing, ask whether the column should still go: scripts/gen-volume-indices.ts on qou main now rewrites it on purpose, "each declaration links to its rendered page".
