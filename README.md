@@ -682,18 +682,42 @@ by Lean modulo a single, named, axiomatised input.
 
 <!-- folio:lean-modules:end -->
 
-### Knot Registry
+### Particles as braids
 
-Every knot in the formalization carries an Alexander-Briggs index, a QOU
-physical identity, a SnapPy-verified hyperbolic volume, and a persistent
-link to [The Knot Atlas](http://katlas.org/).
+Generated from the [particle catalogue](crates/qou-particles/catalogue.json),
+which the paper, the Lean formalisation and the Python and Rust packages share.
+A quark is a single strand with a weight, so it has no word of its own.
 
-| A-B Index | QOU Identity | Hyperbolic Volume | Knot Atlas |
-|-----------|-------------|-------------------|------------|
-| 0₁ | Neutrino (SU(2) vacuum) | 0 | [0_1](http://katlas.org/wiki/0_1) |
-| 3₁ | Electron (Gen 1, B₃ monodromy) | 0 (torus knot) | [3_1](http://katlas.org/wiki/3_1) |
-| 4₁ | Muon (Gen 2, mass residue) | 2.0298832128 | [4_1](http://katlas.org/wiki/4_1) |
-| 0₁ | Photon (exceptional divisor) | 0 | [0_1](http://katlas.org/wiki/0_1) |
+<!-- qou:particles:begin -->
+
+| Particle | Braid word or element | Closure | Status | Defined in |
+|---|---|---|---|---|
+| electron e⁻ | σ₀σ₁σ₀ ∈ B₃ | Hopf link T(2,2) | Ruled | [`def:electron-knot`](folio/quantum-observable-universe/particles-defined/electron-knot.md) |
+| positron e⁺ | σ₀⁻¹σ₁⁻¹σ₀⁻¹ ∈ B₃ | Hopf link T(2,2), mirror image | Ruled | [`def:positron-knot`](folio/quantum-observable-universe/particles-defined/positron-knot.md) |
+| muon μ⁻ | σ₀⁴σ₁⁻¹ ∈ B₃ | T(2,4) | Ruled | [`def:muon`](folio/quantum-observable-universe/particles-defined/muon.md) |
+| tau lepton τ⁻ | σ₀⁶σ₁⁻¹ ∈ B₃ | T(2,6) | Ruled | [`def:tau-lepton`](folio/quantum-observable-universe/particles-defined/tau-lepton.md) |
+| neutrino ν | σ₀ ∈ B₂ | unknot | Ruled | [`def:neutrino-knot`](folio/quantum-observable-universe/particles-defined/neutrino-knot.md) |
+| antineutrino ν̄ | σ₀⁻¹ ∈ B₂ | unknot | Ruled | [`def:antineutrino-knot`](folio/quantum-observable-universe/particles-defined/antineutrino-knot.md) |
+| photon γ | 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹ | — | Ruled | [`def:photon`](folio/quantum-observable-universe/particles-defined/photon.md) |
+| W boson W⁺ | σ₀⁴ ∈ B₂ | T(2,4) | Conditional | [`def:w-boson`](folio/quantum-observable-universe/particles-defined/w-boson.md) |
+| W⁻ boson | σ₀⁻⁴ ∈ B₂ | T(2,4), mirror image | Conditional | [`def:w-boson`](folio/quantum-observable-universe/particles-defined/w-boson.md) |
+| Z boson | σ₀⁶ ∈ B₂ | T(2,6) | Conditional | [`def:z-boson`](folio/quantum-observable-universe/particles-defined/z-boson.md) |
+| Higgs boson | σ₀⁸ ∈ B₂ | T(2,8) | Open | [`def:higgs-boson`](folio/quantum-observable-universe/particles-defined/higgs-boson.md) |
+| Higgs field Φ | σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃ | figure-eight 4₁ | Open | [`def:higgs-field`](folio/quantum-observable-universe/particles-defined/higgs-field.md) |
+| pion π⁺ | σ₀² ∈ B₂ | Hopf link T(2,2) | Ruled | [`def:categorical-meson`](folio/quantum-observable-universe/particles-defined/categorical-meson.md) |
+| pion π⁻ | σ₀⁻² ∈ B₂ | Hopf link T(2,2), mirror image | Ruled | [`def:categorical-meson`](folio/quantum-observable-universe/particles-defined/categorical-meson.md) |
+| proton | σ₀σ₁⁻¹σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃ | Borromean rings | Ruled | [`def:categorical-proton`](folio/quantum-observable-universe/particles-defined/categorical-proton.md) |
+| neutron | σ₀σ₁⁻¹σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃ | Borromean rings | Defined | [`def:categorical-neutron`](folio/quantum-observable-universe/particles-defined/categorical-neutron.md) |
+| antimuon μ⁺ | σ₀⁻⁴σ₁ ∈ B₃ | T(2,4), mirror image | Ruled | [`def:antiparticle`](folio/quantum-observable-universe/particles-defined/antiparticle.md) |
+| antitau τ⁺ | σ₀⁻⁶σ₁ ∈ B₃ | T(2,6), mirror image | Ruled | [`def:antiparticle`](folio/quantum-observable-universe/particles-defined/antiparticle.md) |
+| antiproton p̄ | σ₀⁻¹σ₁σ₀⁻¹σ₁σ₀⁻¹σ₁ ∈ B₃ | Borromean rings | Ruled | [`def:antiparticle`](folio/quantum-observable-universe/particles-defined/antiparticle.md) |
+| antineutron n̄ | σ₀⁻¹σ₁σ₀⁻¹σ₁σ₀⁻¹σ₁ ∈ B₃ | Borromean rings | Ruled | [`def:antiparticle`](folio/quantum-observable-universe/particles-defined/antiparticle.md) |
+| gluon octet | a common ad-eigenvector of the Jucys–Murphy elements on the (3,1) block of H₄(q) | — | Open | [`def:gluon`](folio/quantum-observable-universe/particles-defined/gluon.md) |
+| graviton G | — | — | Open | [`def:graviton`](folio/quantum-observable-universe/knots-particles-confinement/graviton.md) |
+
+Status: **Ruled**, an owner ruling (a working conjecture); **Defined**, a definition block of the paper; **Conditional**, on a named conjecture or choice; **Open**, not identified.
+
+<!-- qou:particles:end -->
 
 Every `sorry` in the Lean source is preceded by a `-- Ref: [key] url` comment
 linking to the foundational reference that would resolve the gap.
