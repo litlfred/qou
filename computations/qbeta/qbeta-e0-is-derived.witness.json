@@ -7,35 +7,35 @@
       "computed": true,
       "expected": true,
       "passed": true,
-      "note": "q(q-1) is c_q^-2 . hbar_q^-1 -- a product of two constants that exist anyway, so the shape has a home. qou-59j5's 'E_0 is CAL-1, a calibration not a derivation' is a MISLABEL: m_e is CAL-1, q0 is fixed by CAL-2, and E_0 consumes no further calibration"
+      "note": "q(q-1) is c_q^-2 . hbar_q^-1 -- a product of two constants that exist anyway. m_e is CAL-1, q0 is fixed by CAL-2, and E_0 consumes no further calibration. It is a CANDIDATE scale, not derived as the Hecke-energy->MeV map (owner ruling 2026-11-22; E0ScaleChart.lean)"
     },
     {
       "name": "a_proton_proton_bond_is_exactly_one_markov_reduction",
       "computed": true,
       "expected": true,
       "passed": true,
-      "note": "so B = E_0 x (number of reduction steps) is the framework's own reading of the additive law, reached independently from the trace side. That is WHY the law is extensive"
+      "note": "so B = E_0 x (number of reduction steps) is a consistent reading of the additive law from the trace side; it inherits E_0's status as a candidate scale"
     },
     {
       "name": "the_span_between_the_two_derived_forms_is_the_stated_truncation_bound",
       "computed": true,
       "expected": true,
       "passed": true,
-      "note": "the two forms differ by exactly hbar_q^2/(1-hbar_q^2), which is the bound rem:energy-scale-planck states for the N=0 residual"
+      "note": "the two forms differ by exactly hbar_q^2/(1-hbar_q^2), which is the bound rem:energy-scale-planck states for the N=0 residual; the tower series itself is open (qou-y3bm)"
     },
     {
       "name": "the_two_derived_forms_BRACKET_the_measured_peak",
       "computed": true,
       "expected": true,
       "passed": true,
-      "note": "-0.248 % and +0.741 %. Neither is chosen here; the corpus's binding pipeline uses N=0 and that is why it is reported first, not because it lands closer"
+      "note": "-0.248 % and +0.741 % (two CANDIDATE forms). Neither is chosen here; the corpus's binding pipeline uses N=0 and that is why it is reported first, not because it lands closer"
     },
     {
       "name": "the_residual_and_the_remaining_freedom_are_both_about_one_percent",
       "computed": true,
       "expected": true,
       "passed": true,
-      "note": "the same structural situation qou-59j5 flagged at 33 % -- a freedom comparable to the discrepancy -- two orders of magnitude smaller, but NOT gone. Deciding N=0 vs tower-summed from the axioms is the successor question"
+      "note": "the same structural situation qou-59j5 flagged at 33 % -- a freedom comparable to the discrepancy -- two orders of magnitude smaller, but NOT gone. Deciding N=0 vs tower-summed from the axioms is open (qou-b7w0, qou-y3bm)"
     }
   ],
   "allPassed": true,
@@ -73,8 +73,13 @@
     ]
   },
   "provenance": {
-    "headSha": "eacf7ca73101030f04c9f788e9f705839bef23c3",
+    "headSha": "62020a2a904abd345d55c91a6246e858908ab141",
     "producer": "computations/qbeta/qbeta_e0_is_derived_probe.py",
-    "elapsed_s": 0.005
-  }
+    "elapsed_s": 0.006
+  },
+  "engine": "python",
+  "computedAt": "2026-12-22T17:51:19.595008+00:00",
+  "scriptFile": "qbeta_e0_is_derived_probe.py",
+  "scriptHash": "8d22d65e2961",
+  "commitSha": "62020a2a904abd345d55c91a6246e858908ab141"
 }

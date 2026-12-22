@@ -18,8 +18,25 @@
         "reviewed_at": "2026-12-22T12:41:07.458Z",
         "reviewed_sha": "576b5bdb147acb7d5a5a87bc4c2aca1ed07350fa",
         "evidence": "Lean hyperelliptic_z5_classification: IsLeast of the genera >= 2 with a Z5-symmetric curve is 2; bolza (x^5 z - z^6) is such a curve; every genus-2 curve y^2 = F with such a symmetry has a CurveIso to it. The written proof follows the same steps (non-scalar substitution, two eigenvalues, exponents mod 5, normalisation). The existence of the equation y^2 = F for an abstract surface is cited and said so in the status note."
+      },
+      {
+        "field_hash": {
+          "md": "c1155bed2727",
+          "ts": "48bfd35ea3c2",
+          "lean": "05e1353294a3",
+          "lean_statement": "d479d2c7e81b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:13:45.751Z",
+        "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+        "notes": "Adds g >= 2 (otherwise P^1 qualifies); the Lean's curve and branch-count conjuncts are unchanged and consistent. (RT-3 passes 23-26, owner card 2026-12-22 20:11Z)"
       }
     ]
   },
-  "updated_at": "2026-12-22T12:41:07.458Z"
+  "updated_at": "2026-12-22T20:13:45.751Z"
 }

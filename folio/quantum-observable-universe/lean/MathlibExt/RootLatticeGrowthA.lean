@@ -5,10 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import MathlibExt.LiShanlanIdentity
 import Mathlib.Algebra.Order.Antidiag.Pi
 import Mathlib.Analysis.Convex.Combination
-import Mathlib.Data.Nat.Choose.Cast
+import Mathlib.Data.Nat.Factorial.BigOperators
 import Mathlib.Data.Sym.Card
 import Mathlib.RingTheory.PowerSeries.WellKnown
-import Mathlib.Tactic.Qify
 
 /-!
 # Growth of the root lattice `A_n`
@@ -125,20 +124,19 @@ theorem isLeast_posSum {v : ι → ℤ} (hv : ∑ i, v i = 0) :
 
 section Polytope
 
-variable (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-
-/-- The convex hull of the roots. -/
-def rootPolytope (ι : Type*) [Fintype ι] [DecidableEq ι] : Set (ι → K) :=
-  convexHull K {x | ∃ p : ι × ι, p.1 ≠ p.2 ∧ x = fun i => (root p i : K)}
+/-- The convex hull of the roots, over `ℚ`. The roots are integral, so the real convex hull has the
+same rational points. -/
+def rootPolytope (ι : Type*) [Fintype ι] [DecidableEq ι] : Set (ι → ℚ) :=
+  convexHull ℚ {x | ∃ p : ι × ι, p.1 ≠ p.2 ∧ x = fun i => (root p i : ℚ)}
 
 /-- **`A_n` is well-coordinated**: the lattice points of the `r`-fold dilate of the convex hull of
 the roots are the vectors of length at most `r`. -/
 theorem mem_dilate_iff [Nontrivial ι] {v : ι → ℤ} (hv : ∑ i, v i = 0) (r : ℕ) :
-    (∃ x ∈ rootPolytope K ι, (fun i => (v i : K)) = (r : K) • x) ↔ posSum v ≤ r := by
+    (∃ x ∈ rootPolytope ι, (fun i => (v i : ℚ)) = (r : ℚ) • x) ↔ posSum v ≤ r := by
   constructor
   · rintro ⟨x, hx, hvx⟩
-    let H : Set (ι → K) := {x | ∑ i, max (x i) 0 ≤ 1}
-    have hconv : Convex K H := by
+    let H : Set (ι → ℚ) := {x | ∑ i, max (x i) 0 ≤ 1}
+    have hconv : Convex ℚ H := by
       intro x hx y hy a b ha hb hab
       calc ∑ i, max ((a • x + b • y) i) 0 ≤ ∑ i, (a * max (x i) 0 + b * max (y i) 0) :=
             sum_le_sum fun i _ => by
@@ -149,35 +147,35 @@ theorem mem_dilate_iff [Nontrivial ι] {v : ι → ℤ} (hv : ∑ i, v i = 0) (r
             rw [sum_add_distrib, mul_sum, mul_sum]
         _ ≤ a * 1 + b * 1 := by gcongr <;> assumption
         _ = 1 := by rw [mul_one, mul_one, hab]
-    have hcast : ∀ w : ι → ℤ, ∑ i, max ((w i : K)) 0 = posSum w := fun w => by
+    have hcast : ∀ w : ι → ℤ, ∑ i, max ((w i : ℚ)) 0 = posSum w := fun w => by
       rw [posSum, Nat.cast_sum]
       refine sum_congr rfl fun i _ => ?_
       rw [← Int.cast_natCast, Int.toNat_eq_max]; simp
-    have hsub : rootPolytope K ι ⊆ H := convexHull_min (by
+    have hsub : rootPolytope ι ⊆ H := convexHull_min (by
       rintro _ ⟨p, -, rfl⟩
-      change ∑ i, max ((root p i : K)) 0 ≤ 1
+      change ∑ i, max ((root p i : ℚ)) 0 ≤ 1
       rw [hcast]; exact_mod_cast posSum_root_le p) hconv
-    have h1 : (posSum v : K) = r * ∑ i, max (x i) 0 := by
+    have h1 : (posSum v : ℚ) = r * ∑ i, max (x i) 0 := by
       rw [← hcast, mul_sum]
       refine sum_congr rfl fun i _ => ?_
       rw [congrFun hvx i, Pi.smul_apply, smul_eq_mul, mul_max_of_nonneg _ _ (Nat.cast_nonneg r),
         mul_zero]
-    have h2 : (posSum v : K) ≤ r := by
+    have h2 : (posSum v : ℚ) ≤ r := by
       rw [h1]; exact mul_le_of_le_one_right (Nat.cast_nonneg r) (hsub hx)
     exact_mod_cast h2
   · intro h
-    let S : Set (ι → K) := {x | ∃ p : ι × ι, p.1 ≠ p.2 ∧ x = fun i => (root p i : K)}
-    have hC : Convex K (rootPolytope K ι) := convex_convexHull K S
-    have hroot : ∀ p : ι × ι, p.1 ≠ p.2 → (fun i => (root p i : K)) ∈ rootPolytope K ι :=
-      fun p hp => subset_convexHull K S ⟨p, hp, rfl⟩
-    have h0 : (0 : ι → K) ∈ rootPolytope K ι := by
+    let S : Set (ι → ℚ) := {x | ∃ p : ι × ι, p.1 ≠ p.2 ∧ x = fun i => (root p i : ℚ)}
+    have hC : Convex ℚ (rootPolytope ι) := convex_convexHull ℚ S
+    have hroot : ∀ p : ι × ι, p.1 ≠ p.2 → (fun i => (root p i : ℚ)) ∈ rootPolytope ι :=
+      fun p hp => subset_convexHull ℚ S ⟨p, hp, rfl⟩
+    have h0 : (0 : ι → ℚ) ∈ rootPolytope ι := by
       obtain ⟨i, j, hij⟩ := exists_pair_ne ι
       have := hC (hroot (i, j) hij) (hroot (j, i) hij.symm) (a := 1 / 2) (b := 1 / 2)
         (by positivity) (by positivity) (by norm_num)
       convert this using 1
       ext k; simp [root]; ring
     have key : ∀ l : List (ι × ι), (∀ p ∈ l, p.1 ≠ p.2) → ∀ r : ℕ, l.length ≤ r →
-        ∃ x ∈ rootPolytope K ι, (fun i => (((l.map root).sum i : ℤ) : K)) = (r : K) • x := by
+        ∃ x ∈ rootPolytope ι, (fun i => (((l.map root).sum i : ℤ) : ℚ)) = (r : ℚ) • x := by
       intro l
       induction l with
       | nil => exact fun _ r _ => ⟨0, h0, by ext; simp⟩
@@ -186,16 +184,17 @@ theorem mem_dilate_iff [Nontrivial ι] {v : ι → ℤ} (hv : ∑ i, v i = 0) (r
         obtain ⟨s, rfl⟩ : ∃ s, r = s + 1 := ⟨r - 1, by simp at hr; omega⟩
         obtain ⟨x, hx, hlx⟩ := ih (fun q hq => hl q (List.mem_cons_of_mem _ hq)) s
           (by simpa using hr)
-        have hs : (0 : K) < s + 1 := by positivity
-        refine ⟨(1 / (s + 1 : K)) • (fun i => (root p i : K)) + (s / (s + 1 : K)) • x,
+        have hs : (0 : ℚ) < s + 1 := by positivity
+        refine ⟨(1 / (s + 1 : ℚ)) • (fun i => (root p i : ℚ)) + (s / (s + 1 : ℚ)) • x,
           hC (hroot p (hl p List.mem_cons_self)) hx (by positivity) (by positivity)
-            (by field_simp; ring), ?_⟩
+            (by rw [← add_div, add_comm, div_self hs.ne']), ?_⟩
         ext i
         have := congrFun hlx i
         simp only [Pi.smul_apply, smul_eq_mul] at this
         simp only [List.map_cons, List.sum_cons, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
           Int.cast_add, this, Nat.cast_add, Nat.cast_one]
-        field_simp
+        rw [mul_add, ← mul_assoc, ← mul_assoc, mul_div_cancel₀ _ hs.ne', mul_div_cancel₀ _ hs.ne',
+          one_mul]
     obtain ⟨l, h1, h2, h3⟩ := isRootSum_posSum hv
     rw [← h3]
     exact key l h2 r (h1.trans_le h)
@@ -347,12 +346,11 @@ theorem mem_ball {r : ℕ} {v : ι → ℤ} : v ∈ ball ι r ↔ ∑ i, v i = 0
 
 /-- The ball of radius `r` consists of the lattice points of the `r`-fold dilate of the convex hull
 of the roots. -/
-theorem mem_ball_iff_mem_dilate (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    [Nontrivial ι] {r : ℕ} {v : ι → ℤ} :
+theorem mem_ball_iff_mem_dilate [Nontrivial ι] {r : ℕ} {v : ι → ℤ} :
     v ∈ ball ι r ↔ ∑ i, v i = 0 ∧
-      ∃ x ∈ rootPolytope K ι, (fun i => (v i : K)) = (r : K) • x := by
+      ∃ x ∈ rootPolytope ι, (fun i => (v i : ℚ)) = (r : ℚ) • x := by
   rw [mem_ball]
-  exact and_congr_right fun hv => (mem_dilate_iff K hv r).symm
+  exact and_congr_right fun hv => (mem_dilate_iff hv r).symm
 
 open PowerSeries in
 /-- **The number of vectors of length at most `r`** in `A_n`:
@@ -379,12 +377,12 @@ points of the `r`-fold cuboctahedron by `mem_ball_iff_mem_dilate`, has
 Cited result: conway-sloane1997#display:p2374-fcc -/
 theorem three_mul_card_ball_three (hι : Fintype.card ι = 4) (r : ℕ) :
     3 * (ball ι r).card = (2 * r + 1) * (5 * r ^ 2 + 5 * r + 3) := by
-  have hc : ∀ k : ℕ, (((3 + k).choose 3 : ℕ) : ℚ) = (k + 1) * (k + 2) * (k + 3) / 6 := fun k => by
-    have h0 : ((k.factorial : ℕ) : ℚ) ≠ 0 := by exact_mod_cast k.factorial_ne_zero
-    rw [Nat.cast_add_choose, Nat.add_comm 3 k, Nat.factorial_succ, Nat.factorial_succ,
-      Nat.factorial_succ, show Nat.factorial 3 = 6 from rfl]
-    push_cast
-    field_simp
+  have hc : ∀ k : ℕ, 6 * (3 + k).choose 3 = (k + 1) * (k + 2) * (k + 3) := fun k => by
+    have h := Nat.descFactorial_eq_factorial_mul_choose (3 + k) 3
+    rw [show Nat.factorial 3 = 6 from rfl] at h
+    rw [← h, Nat.add_comm 3 k]
+    simp only [Nat.descFactorial_succ, Nat.descFactorial_zero, mul_one, Nat.sub_zero,
+      show k + 3 - 1 = k + 2 by omega, show k + 3 - 2 = k + 1 by omega]
     ring
   rw [card_ball (n := 3) hι]
   match r with
@@ -396,11 +394,13 @@ theorem three_mul_card_ball_three (hι : Fintype.card ι = 4) (r : ℕ) :
     rw [if_pos (by omega), if_pos (by omega), if_pos (by omega), if_pos (by omega)]
     have h : ∀ j ≤ 3, r + 3 - j = r + (3 - j) := fun j hj => by omega
     rw [h 0 (by omega), h 1 (by omega), h 2 (by omega), h 3 (by omega)]
-    qify
-    rw [hc, hc, hc, hc]
-    simp only [Nat.choose]
-    push_cast
-    ring
+    have h0 := hc (r + (3 - 0))
+    have h1 := hc (r + (3 - 1))
+    have h2 := hc (r + (3 - 2))
+    have h3 := hc (r + (3 - 3))
+    simp only [Nat.choose] at h0 h1 h2 h3 ⊢
+    norm_num at h0 h1 h2 h3 ⊢
+    nlinarith [h0, h1, h2, h3]
 
 /-- The number of vectors of length `m ≥ 1` in the face-centred cubic lattice is `10m² + 2`. -/
 theorem card_sphere_three (hι : Fintype.card ι = 4) (m : ℕ) :

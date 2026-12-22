@@ -1338,6 +1338,57 @@
    "pr": "#11587",
    "reason": "Young's seminormal (4,2) block for every q > 1 divides by its common denominator dY(q); the polynomial intertwiner identities above it are over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
   },
+  "QOU/MathlibExt/HasseWeil/CoprimeForms.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Hasse's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: one binder. The forms live in F[X] over the base field of an elliptic curve; the proof uses maximal ideals of F[X] and that a polynomial unit is a nonzero constant, which hold over a field."
+  },
+  "QOU/MathlibExt/HasseWeil/DegreeRecurrence.lean": {
+   "field-class": 3,
+   "field-tactic": 2,
+   "pr": "branch claude/project-thread-q0e601 (Hasse's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the points P0 - nQ live on the curve over the function field L of the curve, a field by construction; the chord law divides by x1 - x2 there (field_simp). F[X] is a Euclidean domain only over a field."
+  },
+  "QOU/MathlibExt/HasseWeil/HasseBound.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (Hasse's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Hasse's bound is a statement about a finite field F_q and the function field of the curve; it uses the Frobenius x -> x^q of F_q and an algebraic closure of F_q."
+  },
+  "QOU/MathlibExt/HasseWeil/PointCount.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Hasse's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the point count of a curve over a finite field F_q, through the factorisation X^q - X = prod (X - a) over F_q."
+  },
+  "QOU/MathlibExt/Stepanov/LevelSet.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's level-set bound counts roots of a polynomial over a finite field F_q (multiplicity count of (X - x)^L | R)."
+  },
+  "QOU/MathlibExt/Stepanov/LinearAlgebra.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's coefficient choice is a dimension count of F-vector spaces (ker_ne_bot_of_finrank_lt on degreeLT F n), which needs F a field."
+  },
+  "QOU/MathlibExt/Stepanov/Parameters.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's level-set bound with the parameters chosen, a corollary of the finite-field statement in LevelSet."
+  },
+  "QOU/MathlibExt/Stepanov/PointCount.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the point count of y^d = g(x) over a finite field F_q, split by the level sets g(x)^c = zeta; inverts the d-th root eta."
+  },
+  "QOU/MathlibExt/Stepanov/Roots.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the number of d-th roots of an element of a finite field F_q with d | q - 1 (cyclic unit group)."
+  },
+  "QOU/MathlibExt/Stepanov/Taylor.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's vanishing to order L at the points of a finite field F_q (x^q = x), the Frobenius step of the method."
+  },
   "QOU/Nuclear/BondLetterPositiveBasisNoGo.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring Nuclear batch)",
