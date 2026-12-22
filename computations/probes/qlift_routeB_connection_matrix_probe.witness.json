@@ -1,7 +1,7 @@
 {
   "description": "Route B numeric connection matrix A_m = B_m M Y_m^{-1} between the C1 kernel [m+2]_q b_{m+2} = b_{m+1} + b_m and GGM eq-49 y_{m+1} = (2-q^m) y_m - y_{m-1}: sanity intertwining A_{m+1} = P_m A_m Q_m^{-1} + entry growth classification (rational-in-q^m vs theta q^{gamma m^2})",
   "computation": "mpmath dps=60; fundamental 2x2 solution matrices from independent initial data (columns of I); exact-determinant adjugate inverses (det Y_m = det Q_m = 1); tail first/second differences of log max|A_m entries| normalized by log q; pre-stated criterion |gamma|>=0.15 theta vs |gamma|<0.05 and |d|<=2.5 rational-plausible; robustness across M = I and one generic M in GL_2",
-  "generated": "2026-07-20T03:34:34+00:00",
+  "generated": "2026-12-22T19:00:19+00:00",
   "parameters": {
     "dps": 60,
     "m_max": 80,
@@ -230,5 +230,14 @@
     "audit_doc": "docs/audits/2026-07-20-qlift-ggm-gauge-prune.md (diagonal prune; non-diagonal 2x2 left live -> this probe)",
     "ggm_source": "library/arxiv-2012.00062v3/2012.00062v3.pdf p.14 (eq 49)",
     "discipline": "scope-(a) vocabulary per AGENTS.md; pre-stated discrimination criterion; no AME data; sanity check is by-construction, growth class is the only measurement"
-  }
+  },
+  "scriptFile": "qlift_routeB_connection_matrix_probe.py",
+  "scriptHash": "fc802c783218",
+  "scriptCommitSha": "unknown",
+  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+  "engine": "python",
+  "computedAt": "2026-12-22T19:00:19.844306+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }
