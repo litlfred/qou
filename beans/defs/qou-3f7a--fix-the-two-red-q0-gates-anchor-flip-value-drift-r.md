@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T02:13:12Z
-updated_at: 2026-12-22T19:05:26Z
+updated_at: 2026-12-22T19:28:14Z
 parent: qou-cdx1
 ---
 
@@ -391,3 +391,6 @@ On qou main `11ee557d6c`: `q0_anchor_ratchet.py --strict` exit 1, NEW 63 (baseli
 _2026-12-22T18:43:09Z_ — Claimed by Antigravity swarm (Wave 2, Worker 1 — producer-side q0Anchor stamping for remaining newly unstamped witnesses, issue #17155, branch antigravity/3f7a-q0anchor-drain-2026-12-22).
 
 _2026-12-22T19:05:26Z_ — Batch 1 READY PR #17558 (Refs #17155, head `6b951a7f5c2e`, KG-UPDATE PASS): 26 witnesses stamped strictly at the producer via `q0_stamped` with 0 computed value movement (`q0_anchor_ratchet.py --strict` NEW 60 -> 34; `q0_anchor_consistency_audit.py --strict` PASS). Rolling into Batch 2 (3 pre-existing raw-float64 dirty witnesses + medium-speed remaining producers).
+
+_2026-12-22T19:28:14Z_ — Batch 2 READY PR #17573 (Refs #17155, head `f9cbeffda272`, KG-UPDATE PASS): 3 more witnesses stamped (`c1-third-site-apparent` also drained `10 -> 0` raw float64, `weak-vertex-triplet-channel`, `h2plus-hcut-ims`); combined with Batch 1 PR #17558 drains `q0_anchor_ratchet.py --strict` **NEW 60 -> 31** and `witness_raw_float64_audit.py --strict` **NEW 3 -> 2**.
+- Remaining 31 triaged: 2 slow raw-float64 h2plus (`certify_hpos_large` ~20m, `certify_hpos_small` ~40-75m), 17 slow/heavy >3m runs, 7 value-moving on re-run (including `beta-asymmetry-shape`), 5 failing/missing container dep (`highspy`/`msolve`/assertion).
