@@ -2,14 +2,14 @@
 # qou-vhbw
 $schema: bean/1.0.0
 title: 'Exact determinants, pseudo-inverses and spectra in 5 Gram/eigen producers (binding_k_solver, close_321_weinberg_gap, molecular-frobenius-lp, gram-matrix-dual, confinement-operator-selection)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T18:00:00Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-22T16:50:15Z
 parent: qou-n72n
 ---
 
@@ -56,3 +56,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-22 closed: re-checked on main 63191e01e9
+The last open part, chi in binding_k_solver, is done on main: at the pin it is taken by certified_spectra.exact_word_trace (exact over Q) and the numpy trace is only a cross-check. The other producers named above were finished in PRs 13620, 13635, 13654 and 13677. Off the pin (q != Q0) the float path is kept on purpose, as the code says.
+(thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)
