@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "21c1e516c1c7",
+          "ts": "80bb28439787",
+          "lean": "e45577f89e42",
+          "lean_statement": "b9eb26140756"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:13:45.696Z",
+        "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+        "notes": "Remark corrected: the n >= 2 defect vanishes exactly where mu_1 - mu_2 = 1 (verified with Jones-Wenzl weights); the Lean proves the star formula, not this remark. (RT-3 passes 23-26, owner card 2026-12-22 20:11Z)"
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T20:13:45.696Z"
+}

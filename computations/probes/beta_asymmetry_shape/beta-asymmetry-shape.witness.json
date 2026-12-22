@@ -9,39 +9,39 @@
       "n": 1009,
       "shapes": {
         "lin": {
-          "pearson": "0.1581",
-          "spearman": "0.007895",
-          "R2_through_origin": "0.359",
-          "amplitude": "100.3",
+          "pearson": "-0.1097",
+          "spearman": "-0.3097",
+          "R2_through_origin": "0.3098",
+          "amplitude": "130.93",
           "ratio_to_corpus": null
         },
         "ratio2": {
-          "pearson": "0.3235",
-          "spearman": "0.2211",
-          "R2_through_origin": "0.3454",
-          "amplitude": "191.57",
+          "pearson": "0.1097",
+          "spearman": "-0.09244",
+          "R2_through_origin": "0.2663",
+          "amplitude": "236.37",
           "ratio_to_corpus": null
         },
         "quad": {
-          "pearson": "0.606",
-          "spearman": "0.6146",
-          "R2_through_origin": "0.7548",
-          "amplitude": "7.6889",
-          "ratio_to_corpus": "0.585"
+          "pearson": "0.6217",
+          "spearman": "0.655",
+          "R2_through_origin": "0.8832",
+          "amplitude": "11.688",
+          "ratio_to_corpus": "0.8893"
         },
         "S2": {
-          "pearson": "0.5364",
-          "spearman": "0.5429",
-          "R2_through_origin": "0.7348",
-          "amplitude": "10.991",
-          "ratio_to_corpus": "0.8363"
+          "pearson": "0.6654",
+          "spearman": "0.6708",
+          "R2_through_origin": "0.8916",
+          "amplitude": "17.014",
+          "ratio_to_corpus": "1.295"
         },
         "A16": {
-          "pearson": "0.5879",
-          "spearman": "0.5857",
-          "R2_through_origin": "0.7428",
-          "amplitude": "10.415",
-          "ratio_to_corpus": "0.3962"
+          "pearson": "0.6497",
+          "spearman": "0.6673",
+          "R2_through_origin": "0.8861",
+          "amplitude": "15.986",
+          "ratio_to_corpus": "0.6082"
         }
       }
     },
@@ -49,39 +49,39 @@
       "n": 643,
       "shapes": {
         "lin": {
-          "pearson": "-0.03995",
-          "spearman": "-0.04957",
-          "R2_through_origin": "0.6633",
-          "amplitude": "381.7",
+          "pearson": "-0.3044",
+          "spearman": "-0.3057",
+          "R2_through_origin": "0.7698",
+          "amplitude": "650.87",
           "ratio_to_corpus": null
         },
         "ratio2": {
-          "pearson": "0.224",
-          "spearman": "0.1998",
-          "R2_through_origin": "0.727",
-          "amplitude": "996.09",
+          "pearson": "-0.01778",
+          "spearman": "-0.05674",
+          "R2_through_origin": "0.8198",
+          "amplitude": "1674.4",
           "ratio_to_corpus": null
         },
         "quad": {
-          "pearson": "0.4382",
-          "spearman": "0.521",
-          "R2_through_origin": "0.7671",
-          "amplitude": "7.2321",
-          "ratio_to_corpus": "0.5503"
+          "pearson": "0.5078",
+          "spearman": "0.5529",
+          "R2_through_origin": "0.9129",
+          "amplitude": "12.489",
+          "ratio_to_corpus": "0.9502"
         },
         "S2": {
-          "pearson": "0.4074",
-          "spearman": "0.4852",
-          "R2_through_origin": "0.7646",
-          "amplitude": "9.958",
-          "ratio_to_corpus": "0.7577"
+          "pearson": "0.5195",
+          "spearman": "0.5706",
+          "R2_through_origin": "0.9147",
+          "amplitude": "17.24",
+          "ratio_to_corpus": "1.312"
         },
         "A16": {
-          "pearson": "0.4179",
-          "spearman": "0.4969",
-          "R2_through_origin": "0.7646",
-          "amplitude": "9.6441",
-          "ratio_to_corpus": "0.3669"
+          "pearson": "0.5181",
+          "spearman": "0.5672",
+          "R2_through_origin": "0.9139",
+          "amplitude": "16.69",
+          "ratio_to_corpus": "0.635"
         }
       }
     },
@@ -89,51 +89,56 @@
       "n": 366,
       "shapes": {
         "lin": {
-          "pearson": "0.2561",
-          "spearman": "0.2892",
-          "R2_through_origin": "0.4656",
-          "amplitude": "78.674",
+          "pearson": "0.135",
+          "spearman": "0.1551",
+          "R2_through_origin": "0.4786",
+          "amplitude": "90.965",
           "ratio_to_corpus": null
         },
         "ratio2": {
-          "pearson": "0.4561",
-          "spearman": "0.6406",
-          "R2_through_origin": "0.4905",
-          "amplitude": "154.94",
+          "pearson": "0.368",
+          "spearman": "0.5478",
+          "R2_through_origin": "0.4588",
+          "amplitude": "170.88",
           "ratio_to_corpus": null
         },
         "quad": {
-          "pearson": "0.7194",
-          "spearman": "0.7237",
-          "R2_through_origin": "0.7501",
-          "amplitude": "8.5105",
-          "ratio_to_corpus": "0.6476"
+          "pearson": "0.7016",
+          "spearman": "0.726",
+          "R2_through_origin": "0.8362",
+          "amplitude": "10.247",
+          "ratio_to_corpus": "0.7797"
         },
         "S2": {
-          "pearson": "0.7018",
-          "spearman": "0.694",
-          "R2_through_origin": "0.7328",
-          "amplitude": "13.513",
-          "ratio_to_corpus": "1.028"
+          "pearson": "0.7122",
+          "spearman": "0.7168",
+          "R2_through_origin": "0.8363",
+          "amplitude": "16.462",
+          "ratio_to_corpus": "1.253"
         },
         "A16": {
-          "pearson": "0.7251",
-          "spearman": "0.7233",
-          "R2_through_origin": "0.7339",
-          "amplitude": "11.991",
-          "ratio_to_corpus": "0.4562"
+          "pearson": "0.7063",
+          "spearman": "0.723",
+          "R2_through_origin": "0.8302",
+          "amplitude": "14.545",
+          "ratio_to_corpus": "0.5533"
         }
       }
     },
     "SH1_quad_over_lin": true,
-    "SH2_S2_over_quad": false,
-    "SH3_A16_over_S2": true,
-    "best_shape": "quad",
+    "SH2_S2_over_quad": true,
+    "SH3_A16_over_S2": false,
+    "best_shape": "S2",
     "SH4_best_pearson_above_0_6": true,
-    "best_with_corpus_amplitude": "quad",
-    "SH5_ratio": "0.585",
+    "best_with_corpus_amplitude": "S2",
+    "SH5_ratio": "1.295",
     "SH5_holds": true,
     "a_kin_MeV": "13.142577",
     "kappa": "2.0270661"
-  }
+  },
+  "engine": "python",
+  "computedAt": "2026-12-22T22:08:05.298902+00:00",
+  "scriptFile": "beta_asymmetry_shape_probe.py",
+  "scriptHash": "d3c7e893ce27",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
 }

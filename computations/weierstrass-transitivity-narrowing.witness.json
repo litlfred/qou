@@ -1,15 +1,124 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:22:52.852086+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-  "assertions": [],
+  "computedAt": "2026-12-22T22:08:49.047478+00:00",
+  "commitSha": "e64d79c0eec8c7baece2e3fecb01ee2a9e613175",
+  "assertions": [
+    {
+      "name": "T1_total_weight_factors",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "T1_min_point_count_is_2g_plus_2",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "T2_transitivity_leaves_many_configs",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "T3_accola_maclachlan_total_weight",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "T3_accola_simple_only_at_genus_two",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "T3_transitivity_narrows_nothing",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "T4_hurwitz_bound_gives_g_le_8",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "T4_cutoff_is_exact",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "T4_cancellation_agrees_with_lean",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "T4_weaker_than_classification",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "T5_all_configs_carry_total_weight",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "T5_all_configs_are_transitive",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "T5_simplicity_separates_transitivity_does_not",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "T6_genus_two_is_automatically_simple",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "T7_classification_admissible_chi",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "T7_hurwitz_admissible_chi",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "T7_minus_six_admissible_not_unique",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "T8_order_five_selects_bring_among_g_gt_2",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
   "allPassed": true,
   "durationMs": 0,
   "computation": "weierstrass-transitivity-narrowing",
   "scriptFile": "weierstrass_transitivity_narrowing_probe.py",
-  "scriptHash": "6c8431309d7f",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "3b9e1642f651",
+  "scriptCommitSha": "ebc54e2d66f07091ad4aee0919debb04660cb465",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 1))
 import os
 
-root_dir = '/home/litlfred/space_cats/qou/folio/quantum-observable-universe'
+root_dir = _os_rr.path.join(_REPO, 'folio/quantum-observable-universe')
 for dirpath, _, filenames in os.walk(root_dir):
     for f in filenames:
         if f.endswith('.md'):

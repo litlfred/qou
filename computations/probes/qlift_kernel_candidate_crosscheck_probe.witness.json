@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T14:21:32.720335+00:00",
-  "commitSha": "89f632a8cba989331178e9234ed9bba813cbd4c3",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:44:05.842934+00:00",
+  "commitSha": "1ac8f40324822557babb3fe5e9b068dde06da249",
   "assertions": [
     {
       "name": "t1_c1_exactness",
@@ -34,11 +34,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 47,
+  "durationMs": 27,
   "computation": "qlift_kernel_candidate_crosscheck_probe",
   "scriptFile": "qlift_kernel_candidate_crosscheck_probe.py",
-  "scriptHash": "aa1e7c87ee96",
-  "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
+  "scriptHash": "e61bac83d543",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -46,14 +46,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -63,7 +61,7 @@
   },
   "description": "C1 q-Hermite/q-involution vs C2 GGM eq-49: candidate q-lifts of the proved classical kernel (n+2) b_{n+2} = b_{n+1} + b_n -- structural cross-check, workplan step 2",
   "computation_method": "mpmath dps=50; T1 exactness of [n+2]_q b_{n+2} = b_{n+1} + b_n for b_n = I_q(n)/[n]_q!; T2 scalar-gauge quadratic solve + residual scan vs GGM eq-49; T3 bar (q->1/q) covariance checks",
-  "generated": "2026-08-30T14:21:32+00:00",
+  "generated": "2026-12-22T17:44:05+00:00",
   "parameters": {
     "dps": 70,
     "tol_exact": "1e-45",
@@ -202,5 +200,7 @@
     "literature_check": "docs/audits/2026-07-20-qlift-literature-check.md (S2 c(q)=1 inference; S4 GGM eq-49 verified from library/arxiv-2012.00062v3/2012.00062v3.pdf pp.14-15)",
     "classical_kernel_lean": "QOU.Mass.QDifferenceConfluentObstruction.normalized_classical_kernel_exists",
     "discipline": "scope-(a) structural comparison; no AME data; CONSISTENT/DISTINCT vocabulary only; anti-fit"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "evaluated on a fixed grid of sample q; 1.10998 is a sample point, no pinned q0 is read"
 }
