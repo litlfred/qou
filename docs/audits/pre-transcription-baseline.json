@@ -4201,6 +4201,9 @@
   "QOU/StandardModel/CompositeT29ThresholdInstability.lean": {
    "stage": 4
   },
+  "QOU/StandardModel/ConjugateSectorMassAllN.lean": {
+   "stage": 3
+  },
   "QOU/StandardModel/ElectronTwoOneInvolution.lean": {
    "stage": 4
   },
@@ -4221,6 +4224,21 @@
   },
   "QOU/StandardModel/FeynmanPathIntegrals.lean": {
    "stage": 4
+  },
+  "QOU/StandardModel/GaugeCommutantHighestWeight.lean": {
+   "stage": 3
+  },
+  "QOU/StandardModel/GaugeCommutantHighestWeightGl3.lean": {
+   "stage": 3
+  },
+  "QOU/StandardModel/GaugeCommutantHighestWeightGl3Model.lean": {
+   "stage": 3
+  },
+  "QOU/StandardModel/GaugeCommutantHighestWeightModel.lean": {
+   "stage": 3
+  },
+  "QOU/StandardModel/GaugeCommutantOperatorTensor.lean": {
+   "stage": 3
   },
   "QOU/StandardModel/GaugeHeckeHookExteriorBurau.lean": {
    "stage": 3
