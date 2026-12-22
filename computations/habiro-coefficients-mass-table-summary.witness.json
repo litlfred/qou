@@ -1,8 +1,8 @@
 {
   "engine": "sympy Poly + sequential cyclotomic division",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-07T10:58:27.923806+00:00",
-  "commitSha": "36501d7b0186c3304624f31b2568220ce138e648",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T11:12:41.912205+00:00",
+  "commitSha": "7411057e3ee7449acb4c70390f230a88ed75a916",
   "assertions": [
     {
       "name": "no_atom_extraction_failed",
@@ -16,8 +16,8 @@
   "durationMs": 0,
   "computation": "habiro-coefficients-mass-table-summary",
   "scriptFile": "_habiro_coefficient_extract.py",
-  "scriptHash": "cfd762ca9f3d",
-  "scriptCommitSha": "613f9d8821ae2076c87b933a958cf85c2b092759",
+  "scriptHash": "50769b976f8d",
+  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,14 +25,14 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e87a23f8d6fd6732"
+    "cvxpy": "1.10.0"
   },
   "invocation": {
     "argv": [
@@ -51,7 +51,7 @@
     "PR #1642 (Q_β Wenzl-Habiro keystone)",
     "PR #1625 (Φ_8 mechanism — level-2 Wenzl annihilator)"
   ],
-  "timestamp": "2026-09-07T10:58:27.885055+00:00",
+  "timestamp": "2026-12-22T11:12:41.415419+00:00",
   "parameters": {
     "q_0": "1.1099785827513808075916690956107688798744991218736",
     "pn_convention": "bring_color_weighted (canonical, owner ruling R3)",

@@ -1365,6 +1365,7 @@ import QOU.Core.QuaternionPoincareExtension
 import QOU.Core.ReebHamiltonianChartBridge
 import QOU.Core.ReebWorldlineSignature
 import QOU.Core.ReesFiltration
+import QOU.Core.QRothe
 import QOU.Core.RegularityAlgebra
 import QOU.Core.RelativeReebDatum
 import QOU.Core.RiemannXiAlgebra
@@ -2711,6 +2712,7 @@ import QOU.Observations.SubstrateParameterLocality
 import QOU.Observations.TauConnectorMonodromy
 import QOU.Observations.TorusLinkT2nConway
 import QOU.Observations.TraceLocalityMeetsGsNonLocality
+import QOU.Observations.VacuumRingSqrtQCriterion
 import QOU.Observations.TransseriesDerivation
 import QOU.Observations.VolumeOrderRule
 import QOU.Observations.benzene_threading_emergence
@@ -4735,7 +4737,6 @@ import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.EventuallySma
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.ImpliesBorelZagier
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.ImpliesSingleIrrational
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.InfinitelyManyNonzero
-import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.VolumeTowerDecompCanonicalLevelsNeZero
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.VolumeTowerDecompositionTendstoZero
 import QOU.Transcendental.MassTheory.IdealBoundaryGeodesicPlane
 import QOU.Transcendental.MassTheory.IdealPoincareCuspStep.CuspParabolic

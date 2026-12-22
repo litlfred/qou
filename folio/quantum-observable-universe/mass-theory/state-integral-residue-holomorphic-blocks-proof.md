@@ -20,7 +20,7 @@ Multiplying the lower and upper results gives the displayed identity. For exampl
 $$
 \big((-1)^m q^{m(m+1)/2}\big)^2 = q^{m(m+1)} ,
 $$
-since $(-1)^{2m} = 1$ and $m(m+1)/2$ is an integer: one of $m$, $m+1$ is even. The denominator squares to $(q;q)_m^2$. So the two-tetrahedron summand is $q^{m(m+1)}/(q;q)_m^2$, the $\nu = 0$ Hahn–Exton term. Multiplying it by $(-1)^m q^{-m(m+1)/2}$, which is allowed because $q$ is a unit, cancels half of the exponent. What remains is $(-1)^m q^{m(m+1)/2}/(q;q)_m^2$.
+since $(-1)^{2m} = 1$ and $m(m+1)/2$ is an integer: one of $m$, $m+1$ is even. The denominator squares to $(q;q)_m^2$. So the two-tetrahedron summand is $q^{m(m+1)}/(q;q)_m^2$. Multiplying it by $(-1)^m q^{-m(m+1)/2}$, which is allowed because $q$ is a unit, cancels half of the exponent. What remains is $(-1)^m q^{m(m+1)/2}/(q;q)_m^2$, the $\nu = 0$, $x = 1$ Hahn–Exton term.
 
 **Part 3: Stokes invariance.** The pairing $B_0\widetilde B_0 + B_1\widetilde B_1$ is the product $B\widetilde B$ of the row vector $B$ and the column vector $\widetilde B$. For $S \in \mathrm{SL}_2(R[[q]])$, associativity gives
 $$
