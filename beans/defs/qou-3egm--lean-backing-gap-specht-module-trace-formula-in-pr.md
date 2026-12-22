@@ -2,7 +2,7 @@
 # qou-3egm
 $schema: bean/1.0.0
 title: 'Lean backing gap: Specht-module trace formula in prop:nucleon-block-spectral-coordinates'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -34,3 +34,7 @@ The Specht-trace item reduces to ONE cited theorem; everything after it is alrea
 4. Then tr_{S^λ}(x^k) for x in H_3(q)^{⊗A} is the multiplicity-weighted sum of products of factor traces, which is the bean's formula. The eigenvalue half is `PhotonPairPolygon.s0_quad`/`s1_quad`.
 
 Scope caveats: x must lie in the parabolic subalgebra; the statement fails at small roots of unity. Next honest step: ingest Mathas 1999 (or Geck–Pfeiffer) and state step 1 as a cited `class` hypothesis, then prove steps 2–4 over a generic ring. Stays open.
+
+## 2026-12-22 claim (thread "Prove the 3D binding network conjectures")
+
+Claimed from the gap queue G-gaps-recent.tsv. Plan: the narrowing of 2026-12-19, steps 2-4 over a generic ring with step 1 (Hecke restriction to the parabolic H_3^{⊗A}, Mathas 1999 / Geck-Pfeiffer 2000) as a cited hypothesis; owner card before any PR.
