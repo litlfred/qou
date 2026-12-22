@@ -1,15 +1,32 @@
 {
   "schema": "witness/v1",
   "producer": "computations/deltalambda/mu3_target_robustness_audit_probe.py",
-  "description": "RED-TEAM robustness audit of the A=3 magnitude target μ₃≈+0.4708 (numerator of r*=μ₃/c₃≈1.585). μ₃ = ρ_strong(3) − ρ_grad(3) = B(³H)/B(²H) − [3]_q is a ~12% residual of two O(3.4) numbers (condition number ≈8), and μ₃ = M(3) EXACTLY (unit-triangular 3×3 solve, μ₂=0 forced) — NOT a statistical moment, so there is no raw/Richardson/cumulant method freedom. FINDINGS after fairness checks: (a) within the isospin-corrected-strong isotope family μ₃ is stable ±~8% (0.445–0.509 ⇒ r*∈[1.50,1.71]); it only collapses to 0.127 under the physically-inconsistent raw-³He (no-Coulomb) choice, which is not defensible. (b) the q-integer convention is PINNED: ρ_grad=[A]_q! is the coinvariant graded dimension ⇒ Gaussian/unbalanced is forced by Chevalley, so the 1.63× balanced swing is NOT a legitimate re-choice; the q₀ pin (muon vs proton) is not a lever (identical to 7sf, swing 1.0000001x). (c) sign(μ₃)=+/sign(μ₄)=− are corpus-PROVED robust (#4300 / DampingNonMonotoneWall — holds raw+corrected, non-monotone ⇒ not a damping). VERDICT scope-(a): μ₃ is NOT a decomposition artifact — its sign, ≥3-body purity, and O(1.6) magnitude are well-posed structural facts and the cross-channel hunt is JUSTIFIED. What is NOT well-posed is the 3-sig-fig VALUE 0.4708 / r*=1.585: a condition-number-8 residual with an irreducible ±8% isospin-correction band, honest target r*≈1.6±0.1. Siblings should score by sign + landing in [1.50,1.71], NOT by matching 1.585 to 3 sf (that would over-fit the isospin convention). Nothing wired.",
-  "scriptHash": "f0e058ad5f90",
+  "description": "RED-TEAM robustness audit of the A=3 magnitude target μ₃≈+0.4708 (numerator of r*=μ₃/c₃≈2.458, with c₃=0.19153 MeV computed live on the signed cyclic Markov trace tr_M = Σ y_λ χ_λ, convention D; legacy r*≈1.585 on the |χ| literal c₃=0.297). μ₃ = ρ_strong(3) − ρ_grad(3) = B(³H)/B(²H) − [3]_q is a ~12% residual of two O(3.4) numbers (condition number ≈8), and μ₃ = M(3) EXACTLY (unit-triangular 3×3 solve, μ₂=0 forced) — NOT a statistical moment, so there is no raw/Richardson/cumulant method freedom. FINDINGS after fairness checks: (a) within the isospin-corrected-strong isotope family μ₃ is stable ±~8% (0.445–0.509 ⇒ r*∈[2.33,2.66]); it only collapses to 0.127 under the physically-inconsistent raw-³He (no-Coulomb) choice, which is not defensible. (b) the q-integer convention is PINNED: ρ_grad=[A]_q! is the coinvariant graded dimension ⇒ Gaussian/unbalanced is forced by Chevalley, so the 1.63× balanced swing is NOT a legitimate re-choice; the q₀ pin (muon vs proton) is not a lever (identical to 7sf, swing 1.0000001x). (c) sign(μ₃)=+/sign(μ₄)=− are corpus-PROVED robust (#4300 / DampingNonMonotoneWall — holds raw+corrected, non-monotone ⇒ not a damping). VERDICT scope-(a): μ₃ is NOT a decomposition artifact — its sign, ≥3-body purity, and O(1) magnitude are well-posed structural facts and the cross-channel hunt is JUSTIFIED. What is NOT well-posed is the 3-sig-fig VALUE 0.4708 / r*=2.458: a condition-number-8 residual with an irreducible ±8% isospin-correction band, honest target r*≈2.46±0.2. Siblings should score by sign + landing in [2.33,2.66], NOT by matching 2.458 to 3 sf (that would over-fit the isospin convention). Nothing wired.",
+  "scriptHash": "c48c6c86c5ad",
   "results": {
     "canonical": {
       "rho_strong3_triton": "3.8127866",
       "rho_grad3_unbalanced": "3.3420311",
       "mu3": "0.47075552",
-      "c3_borromean_4364": "0.297",
-      "r_star": "1.58504",
+      "c3_borromean_signed_D_MeV": "0.19152897020667475503",
+      "c3_borromean_by_isotope_MeV": {
+        "T": "0.17040073969267701735",
+        "3He": "0.21265720072067249271"
+      },
+      "c3_borromean_abs_D_reference_MeV": "0.19152897020667475503",
+      "c3_production_tr_M_ok": true,
+      "c3_pin": "muon (same pin as the canonical mu3 here)",
+      "r_star": "2.45788",
+      "r_star_band_isospin_family": [
+        "2.32534",
+        "2.65734"
+      ],
+      "legacy_c3_borromean_4364": "0.297",
+      "legacy_r_star": "1.58504",
+      "legacy_r_star_band_isospin_family": [
+        "1.49956",
+        "1.71366"
+      ],
       "condition_number_mu3": "8.0993"
     },
     "axis_a_isotope_isospin": {
@@ -17,42 +34,42 @@
         "B_strong3_MeV": "8.4817962",
         "rho_strong3": "3.8127866",
         "mu3": "0.470756",
-        "r_star = mu3/c3": "1.585",
+        "r_star = mu3/c3": "2.4579",
         "vs_canonical_mu3": "1.0"
       },
       "3He + E_C(sphere)": {
         "B_strong3_MeV": "8.5667807",
         "rho_strong3": "3.8509893",
         "mu3": "0.508958",
-        "r_star = mu3/c3": "1.7137",
+        "r_star = mu3/c3": "2.6573",
         "vs_canonical_mu3": "1.0812"
       },
       "3He + E_C(pair)": {
         "B_strong3_MeV": "8.4253241",
         "rho_strong3": "3.7874009",
         "mu3": "0.44537",
-        "r_star = mu3/c3": "1.4996",
+        "r_star = mu3/c3": "2.3253",
         "vs_canonical_mu3": "0.94607"
       },
       "mean(3H, 3He+E_C_sphere)": {
         "B_strong3_MeV": "8.5242884",
         "rho_strong3": "3.831888",
         "mu3": "0.489857",
-        "r_star = mu3/c3": "1.6493",
+        "r_star = mu3/c3": "2.5576",
         "vs_canonical_mu3": "1.0406"
       },
       "3He raw (NO Coulomb corr.)": {
         "B_strong3_MeV": "7.7180413",
         "rho_strong3": "3.469459",
         "mu3": "0.127428",
-        "r_star = mu3/c3": "0.42905",
+        "r_star = mu3/c3": "0.66532",
         "vs_canonical_mu3": "0.27069"
       },
       "mean(3H, 3He raw)": {
         "B_strong3_MeV": "8.0999188",
         "rho_strong3": "3.6411228",
         "mu3": "0.299092",
-        "r_star = mu3/c3": "1.007",
+        "r_star = mu3/c3": "1.5616",
         "vs_canonical_mu3": "0.63534"
       }
     },
@@ -61,28 +78,28 @@
       "unbalanced [3]_q @ q0_muon (CANONICAL, pinned)": {
         "rho_grad3": "3.3420311",
         "mu3": "0.470756",
-        "r_star = mu3/c3": "1.585",
+        "r_star = mu3/c3": "2.4579",
         "vs_canonical_mu3": "1.0",
         "legitimacy": "pinned-correct"
       },
       "balanced [3]_q @ q0_muon (NOT a graded dim)": {
         "rho_grad3": "3.0437062",
         "mu3": "0.76908",
-        "r_star = mu3/c3": "2.5895",
+        "r_star = mu3/c3": "4.0155",
         "vs_canonical_mu3": "1.6337",
         "legitimacy": "illegitimate"
       },
       "unbalanced [3]_q @ q0_proton": {
         "rho_grad3": "3.342031",
         "mu3": "0.470756",
-        "r_star = mu3/c3": "1.585",
+        "r_star = mu3/c3": "2.4579",
         "vs_canonical_mu3": "1.0",
         "legitimacy": "pinned-correct"
       },
       "classical A=3 (q->1: [3]=3)": {
         "rho_grad3": "3.0",
         "mu3": "0.812787",
-        "r_star = mu3/c3": "2.7367",
+        "r_star = mu3/c3": "4.2437",
         "vs_canonical_mu3": "1.7266",
         "legitimacy": "limit-only"
       }
@@ -106,13 +123,26 @@
       "mu3_is_a_decomposition_artifact": false,
       "mu3_is_well_posed_to_3_sigfigs": false,
       "mu3_is_well_posed_at_~10pct": true,
-      "classification": "scope-(a) WELL-POSED-AT-~10%%, NOT-3-SIG-FIG. After the fairness checks, μ₃ is NOT a free-floating decomposition artifact: (i) its SIGN (+) is corpus-PROVED robust — it holds for BOTH raw and isospin-corrected AME, and the required correction is non-monotone so it cannot be a damping (#4300 / DampingNonMonotoneWall); (ii) the subtracted ladder's q-integer convention is PINNED (coinvariant graded dimension ⇒ Gaussian/unbalanced, not free); (iii) the q₀ pin (muon vs proton) is not a lever (identical to 7 sf; swing 1.0000001x -- and that is measured against the REAL proton pin, where the superseded 1.10997859 literal gave 1.00000004x); (iv) within the isospin-corrected-strong isotope family μ₃ varies only ~±8% (0.445–0.509 ⇒ r* ∈ [1.50,1.71]). What is NOT well-posed is the 3-sig-fig VALUE: μ₃ is a condition-number-≈8 residual (12% of two O(3.4) operands), so the ±8% isospin-correction band is irreducible and 0.4708 over-states precision — the honest target is r* ≈ 1.6 ± ~0.1.",
+      "classification": "scope-(a) WELL-POSED-AT-~10%%, NOT-3-SIG-FIG. After the fairness checks, μ₃ is NOT a free-floating decomposition artifact: (i) its SIGN (+) is corpus-PROVED robust — it holds for BOTH raw and isospin-corrected AME, and the required correction is non-monotone so it cannot be a damping (#4300 / DampingNonMonotoneWall); (ii) the subtracted ladder's q-integer convention is PINNED (coinvariant graded dimension ⇒ Gaussian/unbalanced, not free); (iii) the q₀ pin (muon vs proton) is not a lever (identical to 7 sf; swing 1.0000001x -- and that is measured against the REAL proton pin, where the superseded 1.10997859 literal gave 1.00000004x); (iv) within the isospin-corrected-strong isotope family μ₃ varies only ~±8% (0.445–0.509 ⇒ r* ∈ [2.33,2.66] on the signed-D c₃; legacy [1.50,1.71] on c₃ = 0.297). What is NOT well-posed is the 3-sig-fig VALUE: μ₃ is a condition-number-≈8 residual (12% of two O(3.4) operands), so the ±8% isospin-correction band is irreducible and 0.4708 over-states precision — the honest target is r* ≈ 2.46 ± ~0.2 (legacy 1.6 ± 0.1 on c₃ = 0.297).",
       "what_IS_robust": "μ₂ = 0 (FORCED, deuteron self-reference, Lean-proved); sign(μ₃)=+ and sign(μ₄)=− (corpus-proved, raw+corrected); the ≥3-body purity; the unbalanced graded-dimension convention; order-of-magnitude μ₃ ≈ 0.47 ± 0.04.",
-      "what_is_soft": "the 3-sig-fig value 0.4708 and hence r*=1.585 to 4 sf — a condition-number-8 residual with an irreducible ~±8% isospin-correction band; NOT a high-precision (sub-%) target and never will be.",
-      "advice_to_siblings": "The cross-channel hunt IS justified — the target (sign + O(1.6) magnitude) is a real structural fact, not an artifact. BUT: score a derived c₃ by SIGN and by landing r* within the [1.50,1.71] band (~±8%), NOT by matching 1.585 to 3 sig figs. A mechanism tuned to reproduce 1.585 exactly would be over-fitting the isospin-correction convention inside a 12%-residual — the residual simply cannot carry 3 sig figs of meaning."
+      "what_is_soft": "the 3-sig-fig value 0.4708 and hence r*=2.458 to 4 sf — a condition-number-8 residual with an irreducible ~±8% isospin-correction band; NOT a high-precision (sub-%) target and never will be.",
+      "advice_to_siblings": "The cross-channel hunt IS justified — the target (sign + O(1) magnitude) is a real structural fact, not an artifact. BUT: score a derived c₃ by SIGN and by landing r* within the [2.33,2.66] band (~±8%), NOT by matching 2.458 to 3 sig figs. A mechanism tuned to reproduce 2.458 exactly would be over-fitting the isospin-correction convention inside a 12%-residual — the residual simply cannot carry 3 sig figs of meaning."
     }
   },
-  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "trace_object": "signed cyclic tr_M",
+  "trace_convention": "D",
+  "trace": {
+    "trace_object": "signed cyclic tr_M",
+    "trace_formula": "tr_M(w) = sum_{lambda |- 9} y_lambda(q0) * chi_lambda(w)  (bare chi, no abs)",
+    "trace_convention": "D",
+    "z_D": "0.612688050638272415220888927646",
+    "weight_helper": "schur_principal_mpmath.y_lambda_at_q0_mpmath",
+    "z_helper": "closed_form_tau_M.markov_z",
+    "production_cross_check": "tr_m_wenzl_bridge_mpfr.tr_M_via_wenzl_bridge_mpfr",
+    "ruling": "owner 2026-12-22 18:07Z 'Signed cyclic, rerun under D' (bean qou-8jq2)",
+    "preregistration": "computations/deltalambda/mu3-signed-trace-rerun.prereg.md"
+  },
+  "scriptCommitSha": "c84500fdca63ae3408051e644305516d673b85df",
   "scriptFile": "mu3_target_robustness_audit_probe.py",
   "q0Anchor": "comparison",
   "q0Values": {
@@ -120,8 +150,8 @@
     "proton": "1.1099785827513808075916690956107688798744991218736"
   },
   "q0AnchorReason": "Axis (b) of this red-team audit IS the q0 pin swing: rho_grad3 and mu3 are evaluated at BOTH the ideal-CAL-2 (muon) and experimental (proton) pins and their ratio is published as axis_b_q0_pin_muon_vs_proton_swing_LIVE. Both legs are read by name -- muon from q_parameter.q_muon_at(70), proton from q_parameter.Q_50_DIGIT_STR. This is a comparison, not a layer straddle (bean qou-9ugp).",
-  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "commitSha": "9f3a35ac9ede45ab56f31ed225fb966a7cca8d9c",
   "engine": "python",
-  "computedAt": "2026-12-16T02:08:20.179291+00:00",
+  "computedAt": "2026-12-22T20:26:50.968172+00:00",
   "durationMs": 0
 }
