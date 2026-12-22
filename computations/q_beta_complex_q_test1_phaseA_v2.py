@@ -137,7 +137,7 @@ def main() -> int:
     refined = []
     for idx, t1, t2, _, _ in sign_changes:
         try:
-            theta_zero = mp.findroot(lambda t: cal3_residual(t), (t1 + t2) / 2, tol=mp.mpf("1e-40"))
+            theta_zero = mp.findroot(lambda t: cal3_residual(t), (t1 + t2) / 2, tol=mp.mpf("1e-40"))  # measured-inverse: CAL-3 pin to the measured Q_beta
             q_zero = q_on_circle(theta_zero)
             r_check = cal3_residual(theta_zero)
             cal2_check = Vol_4_1 * mp.fabs(q_zero)**2 / mp.fabs(q_zero - 1)**2 - cal2_target

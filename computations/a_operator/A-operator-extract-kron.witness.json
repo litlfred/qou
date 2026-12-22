@@ -1,8 +1,8 @@
 {
   "engine": "numpy",
-  "engineVersion": "numpy 2.5.0",
-  "computedAt": "2026-07-07T13:48:40.089808+00:00",
-  "commitSha": "85da4f43133d9d70ca3582f4fa4f31771b5ec3f1",
+  "engineVersion": "numpy 2.5.5",
+  "computedAt": "2026-12-22T18:37:12.542571+00:00",
+  "commitSha": "b46a0ada9d02b32a2cb980399c9c27d36a9c7393",
   "assertions": [
     {
       "name": "kron_factorization_runs",
@@ -13,24 +13,30 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 25,
   "computation": "A-operator-extract-kron",
   "scriptFile": "A_operator_extract_kron.py",
-  "scriptHash": "09b6e27a8a97",
-  "scriptCommitSha": "bd1bdfe0583787dcbaaaa0a6d7b40a50159cdfb6",
+  "scriptHash": "6f4a548632b8",
+  "scriptCommitSha": "b46a0ada9d02b32a2cb980399c9c27d36a9c7393",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/a_operator/A_operator_extract_kron.py"
+    ],
+    "reproduce": "python3 -u computations/a_operator/A_operator_extract_kron.py"
   },
   "description": "Kronecker-factorized A^λ_{μν}(I) extraction.  For λ with single-(μ, ν) support and c^λ_{μν} = 1, the supply matrix factors as M = X ⊗ Y where X[i, :] = vec(ρ_μ(β_1_i).T) and Y[j, :] = vec(ρ_ν(β_2_j).T).  Solving via two smaller lstsq's reduces the per-block compute by O((d_μ d_ν)² / (d_μ² + d_ν²)).  Multi-block / multi-multiplicity λ's are deferred to the dense path; full A=3, A=4 closure requires extending the factorization to those cases (item 4 + item 1).",
   "contentBlock": "operator-valued sub-lemma 2.1 (A-operator extraction probe; no formal block yet)",
@@ -54,7 +60,7 @@
         ],
         "d_mu": 1,
         "d_nu": 1,
-        "max_relative_residual": 7.274313800178674e-16,
+        "max_relative_residual": 5.819034909320082e-16,
         "deferred_to_dense": false
       },
       "[5, 1]": {
@@ -107,7 +113,7 @@
         ],
         "d_mu": 1,
         "d_nu": 1,
-        "max_relative_residual": 1.0754803403867154e-15,
+        "max_relative_residual": 1.7925954260614822e-16,
         "deferred_to_dense": false
       }
     },

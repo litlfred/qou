@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L412",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L412"
+      "ref": "docs/coordination/owner-rulings.md#L416",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L416"
     }
   ],
   "effects": [
@@ -51,14 +51,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 412"
+      "note": "from owner-rulings.md line 416"
     }
   ],
   "summary": "The photon is γ(φ) = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹ (fourth term the chiral vertex σ₀σ₁⁻¹; the σ₀σ₁ form is old and wrong)",
   "createdAt": "2026-11-18",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L412",
+  "targetLabel": "docs/coordination/owner-rulings.md#L416",
   "tags": {
     "roles": [
       "adjudicator",

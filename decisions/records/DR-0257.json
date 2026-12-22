@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L360",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L360",
+      "ref": "docs/coordination/owner-rulings.md#L364",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L364",
       "quote": "go ahead … C … Restate as theorem, then PR"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 360"
+      "note": "from owner-rulings.md line 364"
     }
   ],
   "summary": "Delegated: the calibration-cohomology block is restated on the recommended option",
   "createdAt": "2026-11-29",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L360",
+  "targetLabel": "docs/coordination/owner-rulings.md#L364",
   "tags": {
     "roles": [
       "adjudicator",

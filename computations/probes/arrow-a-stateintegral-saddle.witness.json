@@ -1,11 +1,11 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T09:18:36.391399+00:00",
-  "commitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "computedAt": "2026-12-22T16:36:36.028811+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "scriptFile": "computations/probes/arrow_a_stateintegral_saddle.py",
-  "scriptHash": "59d72d894ccf",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "b04d2109357c",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "description": "W1 arrow (A): the index\u2194tr_M volume-route resummation is the state-integral saddle (Bloch-Wigner dilog at the shapes), not the index q-series (two series routes ruled out). Audit-only; no fit.",
   "auditOnly": true,
   "parameters": {
@@ -20,5 +20,8 @@
     "vol_borromean_8G": 7.3277247534,
     "verdict_saddle_gives_vol": true,
     "note": "state-integral saddle = Borel sum critical value = Bloch-Wigner D(shape); amphichiral 4_1 CS=0 -> real saddle. Shared (Vol, torsion=64 #4253) anchor both sides; full I_B3->tr_M map remains the DGG-correspondence open problem."
-  }
+  },
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

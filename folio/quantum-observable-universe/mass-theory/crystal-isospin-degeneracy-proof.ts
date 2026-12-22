@@ -10,6 +10,7 @@ export default proof({
     ref: "qou:QOU.BraidKnot.CentralIdempotentInvolution.hashMap_centralIdem",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Lean support cited there: hashMap_σInv." },
     {
       kind: "status",
       date: "2026-12-15",

@@ -362,14 +362,17 @@ pub fn alpha_em_inv_cs_at(q: &Float) -> Float {
 }
 
 /// Conditional Bring–Schwinger electroweak crossing fixed point `N_v = v / m_p`
-/// (`QOU.StandardModel.ElectroweakBringSchwingerBridge`).
+/// (`QOU.StandardModel.ElectroweakBringSchwingerBridge`):
+/// `1/\alpha_v = T_{EW}(q) + \alpha_v H(q) (1 - h^2 \alpha_v)`, `h = q - 1/q`.
+/// The skein parameter `h^2` is the owner ruling of 2026-12-18 and the loop sign `+1` that of
+/// 2026-12-19; `_n_v_ew_at` in `master_atlas_jacobian_80dps.py` solves the same cubic.
 ///
 /// lean-ref: qou:QOU.StandardModel.ElectroweakBringSchwingerBridge
 pub fn n_v_ew_at(q: &Float) -> Float {
     let prec = q.prec();
     let one = f_i64(prec, 1);
     let pi_v = pi(prec);
-    let hbar_q = &one - Float::with_val(prec, &one / q);
+    let h_skein = Float::with_val(prec, q - Float::with_val(prec, &one / q));
     let q2 = q_int(2, q);
     let t_ew = Float::with_val(prec, q * q_int(4, q))
         * q_int(6, q)
@@ -377,19 +380,18 @@ pub fn n_v_ew_at(q: &Float) -> Float {
         * Float::with_val(prec, &q2 / f_i64(prec, 2))
         + Float::with_val(prec, &one / &pi_v);
     let h_hab = Float::with_val(prec, &q2 / (f_i64(prec, 8) * &pi_v));
-    let c3 = Float::with_val(prec, &hbar_q * &hbar_q) * &h_hab;
+    let c3 = Float::with_val(prec, &h_skein * &h_skein) * &h_hab;
 
     let mut a_val = Float::with_val(prec, &one / &t_ew);
     let tol = f_i64(prec, 1) >> prec.saturating_sub(6);
     for _ in 0..30 {
         let a2 = Float::with_val(prec, &a_val * &a_val);
         let a3 = Float::with_val(prec, &a2 * &a_val);
-        let f_val = Float::with_val(prec, &c3 * &a3)
-            - Float::with_val(prec, &h_hab * &a2)
+        let f_val = Float::with_val(prec, &h_hab * &a2) - Float::with_val(prec, &c3 * &a3)
             + Float::with_val(prec, &t_ew * &a_val)
             - &one;
-        let fp_val = f_i64(prec, 3) * Float::with_val(prec, &c3 * &a2)
-            - f_i64(prec, 2) * Float::with_val(prec, &h_hab * &a_val)
+        let fp_val = f_i64(prec, 2) * Float::with_val(prec, &h_hab * &a_val)
+            - f_i64(prec, 3) * Float::with_val(prec, &c3 * &a2)
             + &t_ew;
         let step = f_val / fp_val;
         a_val -= &step;

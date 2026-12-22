@@ -177,6 +177,7 @@ def main():
     for tol_str, mc in [('1e-100', 10**6), ('1e-50', 10**8),
                          ('1e-12', 10**10), ('1e-7', 10**12)]:
         t0 = time.time()
+        # Numerical identification only (qou-sdx8): a relation found here is 'numerically identified', never proved.
         rel = mpmath.pslq(vec, tol=mpmath.mpf(tol_str), maxcoeff=mc)
         elapsed = time.time() - t0
         if rel is None:

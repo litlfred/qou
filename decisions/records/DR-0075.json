@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L492",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L492",
+      "ref": "docs/coordination/owner-rulings.md#L496",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L496",
       "quote": "Both"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 492"
+      "note": "from owner-rulings.md line 496"
     }
   ],
   "summary": "Bean tracker cleanup approved: malformed bean ids are renamed to `qou-xxxx`, and illegal parent links are re-pointed to the nearest legal ancestor",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L492",
+  "targetLabel": "docs/coordination/owner-rulings.md#L496",
   "tags": {
     "roles": [
       "adjudicator",

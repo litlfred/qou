@@ -48,7 +48,7 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib
 
-from mpmath import cos, exp, fabs, im, log, mp, mpf, nint, nstr, pi, polyroots, re
+from mpmath import cos, exp, fabs, im, log, mp, mpf, nint, nstr, pi, re
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -56,12 +56,12 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import certified_poly_roots  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 
 def roots_x(x):
-    return list(polyroots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x],
-                          maxsteps=500, extraprec=1000))
+    return list(certified_poly_roots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x]))
 
 
 def curve(x, y):

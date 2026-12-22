@@ -21,6 +21,7 @@ Main results:
 * `coboundary_sepHomotopy_add` — `δ ∘ s + s ∘ δ = id` in positive degree.
 * `hochschildCocycles_succ_eq_coboundaries` — `Zⁿ⁺¹ = Bⁿ⁺¹`.
 * `hhCohom_succ_subsingleton` — `HHⁿ⁺¹(A, A) = 0`.
+* `exists_isSeparabilityFamily_of_algEquiv` — finite products of `End_R(Rᵐ)` are separable;
 * `separable_hochschild` — vanishing in positive degree together with `HH⁰ ≃ Z(A)`.
 * `end_isSeparabilityFamily` — `End_R(Rᵐ)` is separable, so the theorem is not vacuous.
 -/
@@ -307,5 +308,60 @@ theorem end_isSeparabilityFamily {m : Type*} [Fintype m] [DecidableEq m] (i₀ :
     simp only [hL, hR, TensorProduct.sum_tmul, TensorProduct.tmul_sum, TensorProduct.smul_tmul',
       TensorProduct.tmul_smul]
     rw [Finset.sum_comm]
+
+/-! ## Transport, products, and split semisimple algebras -/
+
+/-- A separability family is carried by an algebra isomorphism. -/
+theorem IsSeparabilityFamily.map_algEquiv {B : Type*} [Ring B] [Algebra R B]
+    (h : IsSeparabilityFamily (R := R) a b) (φ : A ≃ₐ[R] B) :
+    IsSeparabilityFamily (R := R) (fun i => φ (a i)) (fun i => φ (b i)) := by
+  refine ⟨?_, fun x => ?_⟩
+  · rw [← map_one φ, ← h.sum_mul, map_sum]
+    simp only [map_mul]
+  · have := congrArg (TensorProduct.map φ.toLinearMap φ.toLinearMap) (h.comm (φ.symm x))
+    simpa only [map_sum, TensorProduct.map_tmul, AlgEquiv.toLinearMap_apply, map_mul,
+      AlgEquiv.apply_symm_apply] using this
+
+omit [Ring A] [Algebra R A] in
+/-- A finite product of separable algebras is separable. -/
+theorem isSeparabilityFamily_pi {J : Type*} [Fintype J] [DecidableEq J] {B : J → Type*}
+    [∀ j, Ring (B j)] [∀ j, Algebra R (B j)] {κ : J → Type*} [∀ j, Fintype (κ j)]
+    {a b : ∀ j, κ j → B j} (h : ∀ j, IsSeparabilityFamily (R := R) (a j) (b j)) :
+    IsSeparabilityFamily (R := R) (A := ∀ j, B j)
+      (fun s : Σ j, κ j => Pi.single s.1 (a s.1 s.2))
+      (fun s : Σ j, κ j => Pi.single s.1 (b s.1 s.2)) := by
+  refine ⟨?_, fun x => ?_⟩
+  · rw [Fintype.sum_sigma]
+    simp only [← Pi.single_mul]
+    have h1 : ∀ j, ∑ i, (Pi.single j (a j i * b j i) : ∀ j, B j) = Pi.single j 1 := by
+      intro j
+      rw [← (h j).sum_mul]
+      exact (map_sum (AddMonoidHom.single B j) _ _).symm
+    simp only [h1]
+    exact Finset.univ_sum_single (1 : ∀ j, B j)
+  · rw [Fintype.sum_sigma, Fintype.sum_sigma]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    have := congrArg (TensorProduct.map (LinearMap.single R B j) (LinearMap.single R B j))
+      ((h j).comm (x j))
+    simpa only [map_sum, TensorProduct.map_tmul, LinearMap.single_apply, Pi.single_mul_left,
+      Pi.single_mul_right] using this
+
+omit [Ring A] [Algebra R A] in
+/-- `End_R(Rᵐ)` is separable for every finite `m`; for empty `m` it is the zero ring. -/
+theorem exists_isSeparabilityFamily_end (m : Type*) [Fintype m] [DecidableEq m] :
+    ∃ a b : m → Module.End R (m → R), IsSeparabilityFamily (R := R) a b := by
+  rcases isEmpty_or_nonempty m with hm | ⟨⟨i₀⟩⟩
+  · refine ⟨fun _ => 0, fun _ => 0, ⟨?_, fun x => by simp⟩⟩
+    exact LinearMap.ext fun v => Subsingleton.elim _ _
+  · exact ⟨_, _, end_isSeparabilityFamily i₀⟩
+
+/-- **A split semisimple algebra is separable**: any algebra isomorphic to a finite product of
+endomorphism algebras `End_R(R^{m_j})`, over any commutative ring `R`. -/
+theorem exists_isSeparabilityFamily_of_algEquiv {J : Type*} [Fintype J] [DecidableEq J]
+    {m : J → Type*} [∀ j, Fintype (m j)] [∀ j, DecidableEq (m j)]
+    (φ : (∀ j, Module.End R (m j → R)) ≃ₐ[R] A) :
+    ∃ a b : (Σ j, m j) → A, IsSeparabilityFamily (R := R) a b := by
+  choose a b h using fun j => exists_isSeparabilityFamily_end (R := R) (m j)
+  exact ⟨_, _, (isSeparabilityFamily_pi h).map_algEquiv φ⟩
 
 end MathlibExt.HochschildSeparableVanishing

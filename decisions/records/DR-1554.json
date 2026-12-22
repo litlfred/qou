@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1431",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1431",
+      "ref": "docs/coordination/owner-rulings.md#L1446",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1446",
       "quote": "Crossings and the fibre gauge algebra"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1431"
+      "note": "from owner-rulings.md line 1446"
     }
   ],
   "summary": "Colour restatement includes the fibre gauge algebra (default taken, card unanswered)",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1431",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1446",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,0 +1,50 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "duppala-etal2026",
+  "library": {
+    "docId": "s00453-026-01372-w",
+    "dir": "library/s00453-026-01372-w",
+    "pdf": "library/s00453-026-01372-w/s00453-026-01372-w.pdf",
+    "stage": "candidates",
+    "pages": 19,
+    "sections": 13
+  },
+  "type": "article-journal",
+  "title": "Concentration of Submodular Functions and Read-k Families Under Negative Dependence",
+  "author": [
+    {
+      "family": "Duppala",
+      "given": "Sharmila"
+    },
+    {
+      "family": "Li",
+      "given": "George Z."
+    },
+    {
+      "family": "Luque",
+      "given": "Juan"
+    },
+    {
+      "family": "Srinivasan",
+      "given": "Aravind"
+    },
+    {
+      "family": "Valieva",
+      "given": "Renata"
+    }
+  ],
+  "container-title": "Algorithmica",
+  "volume": "88",
+  "page": "21",
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "number": "arXiv:2309.05554",
+  "DOI": "10.1007/s00453-026-01372-w",
+  "URL": "https://doi.org/10.1007/s00453-026-01372-w",
+  "note": "PDF library/s00453-026-01372-w/ — bibliographic data read from the title page of the held published version and the publisher's page on 2026-12-22."
+}

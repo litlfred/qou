@@ -52,6 +52,10 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
 set_compute_dps()
 Z0 = mp.e ** (mp.mpc(0, 1) * mp.pi / 3)
@@ -86,7 +90,9 @@ def bloch_wigner(z):
 def vol_deformed(u):
     """Vol(u) on the geometric branch (validated gluing Newton solve)."""
     m_h = mp.exp(mp.mpf(u) / 2)
-    z = mp.findroot(lambda z: z * (z - 1) * (m_h ** 2 * z) * (m_h ** 2 * z - 1) - 1, Z0)
+    # geometric branch: the certified root of the gluing quartic nearest Z0
+    m2 = m_h ** 2
+    z = min(poly_roots([m2 * m2, -(m2 * m2 + m2), m2, 0, -1]), key=lambda r: abs(r - Z0))
     return bloch_wigner(z) + bloch_wigner(m_h ** 2 * z)
 
 
@@ -141,7 +147,7 @@ def main() -> int:
     # ---- 3. Stokes-safety at the deformed meridian ----
     # Padé poles of B̃: roots of the denominator (complex, deg 2)
     den = qq[::-1]                       # highest-first for polyroots
-    poles = mp.polyroots(den)
+    poles = poly_roots(den)
     print("\n[3] Stokes-safety: Borel–Padé pole(s) vs the imaginary integration ray:")
     ray_arg = mp.pi / 2
     margins = []

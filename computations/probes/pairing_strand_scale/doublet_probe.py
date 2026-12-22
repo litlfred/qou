@@ -1,7 +1,8 @@
 import sys
 sys.path.insert(0, "/home/user/qou/tools/qou-substrate/python")
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
-import json, mpmath as mp
+import json, os, mpmath as mp
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 q = mp.mpf("1.1099785827513808")
 y11 = q**2/(q**2+1)**2; y2 = 1-y11
 e = mp.mpf("2.953"); AME_d = mp.mpf("2.2246")  # ruled bond e (PR 13741)
@@ -20,4 +21,4 @@ res = {
 }
 res["T3_exactly_one"] = res["isospin_passes_both"] != res["spin_passes_both"]
 print(json.dumps(res, indent=1))
-json.dump(res, open("doublet.witness.json","w"), indent=1)
+json.dump(q0_stamped(res, "proton"), open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "doublet.witness.json"), "w"), indent=1)

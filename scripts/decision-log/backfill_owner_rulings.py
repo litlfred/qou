@@ -238,6 +238,10 @@ def main() -> int:
     # no record file holds, not merely one the map has not handed out.
     on_disk = {p.stem for p in OUT.glob("DR-*.json")}
     nxt = max([int(v[3:]) for v in used | on_disk], default=0) + 1
+    # `--start N`: never hand out a number below N. Open PRs can hold DR
+    # numbers main does not show yet; pass one above the highest of them.
+    if "--start" in sys.argv:
+        nxt = max(nxt, int(sys.argv[sys.argv.index("--start") + 1]))
     for row in sorted(rows, key=lambda r: (r["date"], r["line"])):
         fp = fingerprint(row)
         if fp in idmap and idmap[fp] in on_disk and not _is_backfilled(OUT / f"{idmap[fp]}.json"):

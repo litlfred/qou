@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sahai2024",
+  "library": {
+    "docId": "arxiv-2404.02087v1",
+    "dir": "library/arxiv-2404.02087v1",
+    "pdf": "library/arxiv-2404.02087v1/2404.02087v1.pdf",
+    "stage": "candidates",
+    "pages": 10,
+    "sections": 15,
+    "arxiv": "2404.02087v1"
+  },
+  "type": "article",
+  "title": "Extreme plasmons",
+  "author": [
+    {
+      "family": "Sahai",
+      "given": "Aakash A."
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "number": "arXiv:2404.02087",
+  "URL": "https://arxiv.org/abs/2404.02087",
+  "note": "PDF library/arxiv-2404.02087v1/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. The arXiv page gives no journal reference."
+}

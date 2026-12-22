@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L480",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L480",
+      "ref": "docs/coordination/owner-rulings.md#L484",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L484",
       "quote": "A. Rule for new files only … add QA for later to do renames"
     }
   ],
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 480"
+      "note": "from owner-rulings.md line 484"
     }
   ],
   "summary": "New MathlibExt files use the namespaces Mathlib itself would use (for example `MvPolynomial`, `PowerSeries`), never a `QOU.` prefix; existing MathlibExt declarations keep their…",
   "createdAt": "2026-11-29",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L480",
+  "targetLabel": "docs/coordination/owner-rulings.md#L484",
   "tags": {
     "roles": [
       "adjudicator",

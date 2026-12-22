@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-04T06:47:18.275114+00:00",
-  "commitSha": "7437fb0e029fb39e9fee7337adae7f6c374fc775",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:10:44.597936+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "silver_pole_genuine_and_subdominant",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 16,
   "computation": "qbeta-silver-pole-subdominant",
   "scriptFile": "qbeta_silver_pole_subdominant_probe.py",
-  "scriptHash": "f4d47824393a",
-  "scriptCommitSha": "2d6e5ccf518f037cab0d4bc091c269d667a6412e",
+  "scriptHash": "261242c77a72",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -47,9 +48,9 @@
     "qA_numerator_at_silver": "0",
     "delta_net_numerator_at_silver": "82216 + 58136*sqrt(2)",
     "silver_factor_divides_delta_net": false,
-    "u_substrate": "0.008517234550156142189255573603309202969194221611630136163602977805856105",
+    "u_substrate": "0.008517234550156142189255573603309202969194221611627163373017583402969522",
     "u_silver": "0.3209834580317308973723915911963031012135113455031900587189492825779151",
-    "char_root_dominant_1_over_u_substrate": "117.4090010215425500454471420688129707423250965232546473787297023281228",
+    "char_root_dominant_1_over_u_substrate": "117.4090010215425500454471420688129707423250965232956269209534168186939",
     "char_root_silver_1_over_u_silver": "3.115425343511455216965387030215241372587013736523711651483510605537769"
   }
 }

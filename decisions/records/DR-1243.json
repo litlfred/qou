@@ -40,8 +40,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1230",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1230",
+      "ref": "docs/coordination/owner-rulings.md#L1236",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1236",
       "quote": "Habiro cyclotomic evaluation … Open PR, restate as prop"
     },
     {
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1230"
+      "note": "from owner-rulings.md line 1236"
     }
   ],
   "summary": "Knotted transients are evaluated in Habiro's cyclotomic expansion; `conj:descended-level-zero` becomes `prop:descended-level-zero` (in the Habiro evaluation every transient is…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1230",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1236",
   "tags": {
     "roles": [
       "adjudicator",
