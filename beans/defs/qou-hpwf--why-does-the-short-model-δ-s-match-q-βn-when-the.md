@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-12-22T09:59:33Z
-updated_at: 2026-12-22T10:00:47Z
+updated_at: 2026-12-22T10:01:12Z
 parent: qou-5vkl
 blocking:
     - qou-bg3w
@@ -47,3 +47,19 @@ The corpus has three 11-crossing nucleon words, and they give three different va
 | `hecke_core._PROTON_G0/_G1`, `_NEUTRON_G0/_G1` (Δ_L in the 2026-08-28 audit) | stored words | stored words | −0.2332 |
 
 So "the 11-crossing production word" picks pyhecke, but the D-frame trace baseline still calibrates on hecke_core's words. None of the three comes near Δ_S's −0.18721. Next: diff the three gluon placements exactly, and check whether one functional maps all three to Δ_S's value (reading 2).
+
+
+## Preregistration 2026-12-22 (before any value is computed)
+
+Reading 2 is tested on a closed list of functionals, fixed now. Each is already defined in the corpus; none is built for this test, and none has a free parameter. Every one is applied to all three 11-crossing words and to Δ_S, and **all results are reported, including misses**. The count tried is 8, and no functional is added after the run.
+
+1. ε, the coordinate sum (the block's functional). Baseline.
+2. The augmentation σ_g → q (the one-dimensional trivial representation). It is the algebra map nearest to ε.
+3. The sign representation σ_g → −q⁻¹. It is the other one-dimensional representation.
+4. χ^(2,1), the character of the two-dimensional representation. Δ_S has χ^(2,1) = 0 identically, so this tests whether that is the property that matters.
+5. tr_M at z_D = q³/(q²+1), the convention-D Markov trace in production.
+6. tr_M at z_C, the retired convention-C trace. It is included because the 2026-08-28 audit priced it.
+7. The coefficient of γ (the identity) in the normal form. This is the "scalar part".
+8. ε composed with the bar involution q ↦ q⁻¹ (qou-bg3w's bar-parity probe defines it).
+
+**Pass** means a functional gives the same exact value in ℚ(q) on a 11-crossing word as ε gives on Δ_S, as an identity, not at q₀ alone. A numerical near-match at q₀ counts as a miss and is reported as one. Measured Q_β enters nowhere in the test.
