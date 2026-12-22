@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T22:07:08Z
+updated_at: 2026-12-22T22:35:00Z
 parent: qou-sdx0
 ---
 
@@ -57,3 +57,4 @@ _2026-12-22T21:14:24Z_ — Truncation Batch 2 READY PR #17644 (Refs #17565, head
 _2026-12-22T21:32:12Z_ — Truncation Batch 3 READY PR #17666 (Refs #17565, head `9a222c654b68`, 11 pure-`truncation` probes / **33 truncation sites -> 0**; cumulative **104 scripts, 339 sites** drained across 11 PRs, KG-UPDATE PASS). Rolling into Truncation Batch 4.
 
 _2026-12-22T22:07:08Z_ — Truncation Batch 4 READY PR #17684 (Refs #17565, head `fe99e075c4f1`, 11 pure-`truncation` probes / **46 truncation sites -> 0**, 7/7 tracked witnesses bit-for-bit identical; cumulative **115 scripts, 385 sites** drained across 12 PRs, KG-UPDATE PASS). Rolling into final clean sweep Batch 5 (last 10 drainable pure-`truncation` probes).
+- **2026-12-22 Truncation Batch 5 FINAL CLEAN SWEEP (`#17726`, head `dbb0a4cf0543`, Ready):** Drained last 4 fast/clean pure-`truncation` probes (`13 -> 0`; 3/3 witnesses bit-for-bit value-identical, all QA gates + `KG-UPDATE: PASS`, 0 conflicts). Remaining 6 pure-`truncation` candidates triaged (5 >300s runtime cap; 1 explicit heuristic `magnus_sign_row_truncation_probe.py`). **Cumulative `qou-sdx9` sweep complete for all fast runnable `quadrature` + pure-`truncation` files repo-wide: 13 Ready PRs (`#17567`, `#17574`, `#17576`, `#17582`, `#17609`, `#17631`, `#17632`, `#17638`, `#17639`, `#17644`, `#17666`, `#17684`, `#17726`), 119 scripts, 398 sites drained.**
