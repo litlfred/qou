@@ -1,3 +1,4 @@
+import QOU.BraidsAndKnots.RationalAssociator.KZLevelTen
 import QOU.BraidsAndKnots.HAdicDrinfeld.ModuleTwist
 import QOU.BraidsAndKnots.HAdicDrinfeld.ExpLogTrunc
 import QOU.BraidsAndKnots.RationalAssociator.KZLevelSix
@@ -19,10 +20,9 @@ puts it over the tower base, with the scale fixed by `q`:
 * `expHalf_scale`: **`E_M(c) = 1 + t = q`** for every `M ≥ n + 1`, exactly
   (`ExpLog.expTrunc_logTrunc`). So the braiding eigenvalue `E(c)` of the h-adic category is
   the tower-base `q`, at every level (`expHalf_scale_eq_q`).
-* `braidData`: for **`n ≤ 5`, unconditionally**, the braid data with the explicit rational
-  associator `phi5Poly` (`assocU4_six`, cut to degree `n + 1`), for every Casimir datum over
-  `Level B n`. `braidDataOf` takes any associator modulo degree `n + 1` (the general level;
-  `qou-rat8`'s degree-8 certificate would extend the unconditional range to `n ≤ 7`).
+* `braidData`: for **`n ≤ 9`, unconditionally**, the braid data with the explicit rational
+  associator `phi9Poly` (`assocU4_ten`, cut to degree `n + 1`), for every Casimir datum over
+  `Level B n`. `braidDataOf` takes any associator modulo degree `n + 1` (the general level).
 * `braided`, `balanced`: the braided monoidal category, and the balanced one with the Casimir
   twist `θ = E(c C)`, over `Level B n`.
 
@@ -111,33 +111,33 @@ noncomputable def braidDataOf {D : CasimirData (Level B n) A} (U : CounitData D)
   Φ := Φ
   assoc := hΦ
 
-/-- **Unconditional braid data for `n ≤ 5`**, with the explicit rational associator
-`phi5Poly` (`assocU4_six`). -/
-noncomputable def braidData {D : CasimirData (Level B n) A} (U : CounitData D) (hn : n ≤ 5) :
+/-- **Unconditional braid data for `n ≤ 9`**, with the explicit rational associator
+`phi9Poly` (`assocU4_ten`). -/
+noncomputable def braidData {D : CasimirData (Level B n) A} (U : CounitData D) (hn : n ≤ 9) :
     Rep.BraidData D where
   N := n + 1
   c := scale B n
   hc := scale_pow B n
   U := U
-  E := expHalfTrunc 6
+  E := expHalfTrunc 10
   hE := algebraMapInv_expHalfTrunc (by omega)
-  Φ := phi5Poly
-  assoc := assocU4_six.trunc (by omega)
+  Φ := phi9Poly
+  assoc := assocU4_ten.trunc (by omega)
 
-/-- **The braided h-adic Drinfeld category over the tower base at level `n ≤ 5`.** -/
-noncomputable def braided (D : CasimirData (Level B n) A) (U : CounitData D) (hn : n ≤ 5) :
+/-- **The braided h-adic Drinfeld category over the tower base at level `n ≤ 9`.** -/
+noncomputable def braided (D : CasimirData (Level B n) A) (U : CounitData D) (hn : n ≤ 9) :
     letI := Rep.monoidal (braidData U hn).toAssocData
     CategoryTheory.BraidedCategory (Rep.{u, w, u} D) :=
   Rep.braided (braidData U hn)
 
-/-- **The balanced h-adic Drinfeld category over the tower base at level `n ≤ 5`**, with the
+/-- **The balanced h-adic Drinfeld category over the tower base at level `n ≤ 9`**, with the
 Casimir twist `θ = E(c C)`, `c = 2 log q`. -/
-noncomputable def balanced (D : CasimirData (Level B n) A) (U : CounitData D) (hn : n ≤ 5)
+noncomputable def balanced (D : CasimirData (Level B n) A) (U : CounitData D) (hn : n ≤ 9)
     (T : TwistData D U) :
     letI := Rep.monoidal (braidData U hn).toAssocData
     letI := Rep.braided (braidData U hn)
     MathlibExt.BalancedCategory (Rep.{u, w, u} D) :=
-  Rep.balanced (braidData U hn) 6 rfl (by show n + 1 ≤ 6; omega) (by omega) T
+  Rep.balanced (braidData U hn) 10 rfl (by show n + 1 ≤ 10; omega) (by omega) T
 
 /-- The balanced category at any level, from an associator modulo degree `n + 1`. -/
 noncomputable def balancedOf (D : CasimirData (Level B n) A) (U : CounitData D)
@@ -148,9 +148,9 @@ noncomputable def balancedOf (D : CasimirData (Level B n) A) (U : CounitData D)
     MathlibExt.BalancedCategory (Rep.{u, w, u} D) :=
   Rep.balanced (braidDataOf U hΦ) (n + 1) rfl le_rfl (by omega) T
 
-/-- In the level-`n` category (`n ≤ 5`) the braiding is `σ ∘ ρ(E(c t))` with `E(c) = q`. -/
-theorem braidData_E_scale (D : CasimirData (Level B n) A) (U : CounitData D) (hn : n ≤ 5) :
-    expHalf 6 (braidData U hn).c =
+/-- In the level-`n` category (`n ≤ 9`) the braiding is `σ ∘ ρ(E(c t))` with `E(c) = q`. -/
+theorem braidData_E_scale (D : CasimirData (Level B n) A) (U : CounitData D) (hn : n ≤ 9) :
+    expHalf 10 (braidData U hn).c =
       (Ideal.Quotient.mk _ ((towerBase B).q : PowerSeries B) : Level B n) :=
   expHalf_scale_eq_q B n (by omega)
 
