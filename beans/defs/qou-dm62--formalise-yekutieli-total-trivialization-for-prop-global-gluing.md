@@ -2,14 +2,14 @@
 # qou-dm62
 $schema: bean/1.0.0
 title: 'Formalise Yekutieli Thm 7.2 / Cor 7.5 (smooth case) in Lean (prop:global-gluing, provedIn)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T19:33:21Z
-updated_at: 2026-12-14T23:39:14Z
+updated_at: 2026-12-22T15:11:57Z
 parent: qou-pcit
 ---
 
@@ -24,3 +24,7 @@ Formalise, for a twisted R-deformation of a sheaf of commutative algebras whose 
 Lean proves items 1 and 2 of prop:global-gluing as stated, and lean.ref points at it.
 
 2026-12-11 (owner card "Cite + Lean bean", class-C apply on branch claude/zealous-hamilton-52mnnf): prop:global-gluing given provedIn yekutieli2015-twisted-dq (Thm 7.2, Cor 7.5, Ex. 2.5) and tracking [qou-dm62]; the apply TSV proposed yekutieli2010 (Central Extensions of Gerbes), which does not prove the gluing, so the key above was used. lean.ref QOU.Torsion.global_gluing relabelled a wrapper.
+
+## 2026-12-22T15:11:57Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+
+Claimed (round 5, lane R5-N2).

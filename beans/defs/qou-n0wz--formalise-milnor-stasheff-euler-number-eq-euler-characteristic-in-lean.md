@@ -2,14 +2,14 @@
 # qou-n0wz
 $schema: bean/1.0.0
 title: 'Formalise Milnor–Stasheff Cor. 11.12 (Euler number of TS = χ(S)) in Lean (lem:unit-tangent-euler-number, provedIn)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T21:30:00Z
-updated_at: 2026-12-14T23:39:27Z
+updated_at: 2026-12-22T15:11:57Z
 parent: qou-pcit
 ---
 
@@ -18,3 +18,7 @@ lem:unit-tangent-euler-number (folio/quantum-observable-universe/lifting-and-des
 ## Done when
 
 Lean states and proves, for a closed oriented smooth surface, that the Euler class of the tangent bundle evaluated on the fundamental class is the Euler characteristic (Mathlib has neither the Euler class nor singular-cohomology characteristic classes today, so this needs that infrastructure first), and the block gets a lean.ref to it.
+
+## 2026-12-22T15:11:57Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+
+Claimed (round 5, lane R5-N2).

@@ -2,14 +2,14 @@
 # qou-vfmg
 $schema: bean/1.0.0
 title: 'Formalise the Riemann–Hurwitz formula (Forster Thm. 17.14) in Lean (lem:riemann-hurwitz, provedIn)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T21:30:00Z
-updated_at: 2026-12-14T23:39:28Z
+updated_at: 2026-12-22T15:11:57Z
 parent: qou-pcit
 ---
 
@@ -18,3 +18,7 @@ lem:riemann-hurwitz (folio/quantum-observable-universe/lifting-and-descent/riema
 ## Done when
 
 Lean states and proves Riemann–Hurwitz for a finite morphism of smooth projective curves or compact Riemann surfaces (an algebraic version, Hartshorne IV Cor. 2.4, over a ring-first base, would also do), and lem:riemann-hurwitz gets a lean.ref to it.
+
+## 2026-12-22T15:11:57Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+
+Claimed (round 5, lane R5-N2).

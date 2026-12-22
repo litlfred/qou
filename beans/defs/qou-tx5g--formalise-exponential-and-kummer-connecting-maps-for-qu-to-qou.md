@@ -2,14 +2,14 @@
 # qou-tx5g
 $schema: bean/1.0.0
 title: 'Formalise the exponential- and Kummer-sequence identifications of thm:qu-to-qou items 2–3 in Lean'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T21:30:00Z
-updated_at: 2026-12-14T23:39:27Z
+updated_at: 2026-12-22T15:11:57Z
 parent: qou-rtxm
 ---
 
@@ -18,3 +18,7 @@ thm:qu-to-qou (folio/quantum-observable-universe/lifting-and-descent/qu-to-qou.t
 ## Done when
 
 Either Lean derives (a) and (b) (sheaf cohomology of a smooth surface, connecting maps) and qu_to_qou_items gains them, or each is split into a cited lemma with provedIn and its own Lean bean.
+
+## 2026-12-22T15:11:57Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+
+Claimed (round 5, lane R5-N2).

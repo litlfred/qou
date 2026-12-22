@@ -2,13 +2,13 @@
 # qou-3nva
 $schema: bean/1.0.0
 title: 'MATH/RENDER anomalies from trap-drain obs-b1/b2/b3: FALSE self-conjugacy (5,4,4,4,3) in double-magic-Ca40-diagram; q0 muon/proton pin straddle (flavor-split-substrate-proof, g-q-closed-form vs fine-structure-observation); P_isolation 0.13 vs 0.153; V_B/hbar_q^2 749.2 vs 746.4; CFL-gap self-contradiction; ''forbids beta decay'' wrong term; broken LaTeX pid/pia/lambdaL; frac denominator 1; = vs approx; RESOLVED status leaks; higgs-t28 uniqueness unsupported'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T11:29:23Z
-updated_at: 2026-12-22T10:58:56Z
+updated_at: 2026-12-22T15:11:57Z
 parent: qou-mub3
 ---
 
@@ -5146,3 +5146,7 @@ Re-measured the eight author decisions on main 9676a20141. Already fixed there: 
 ## 2026-12-22T10:58:56Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
 
 PR #17180 open (issue #17179), checks clean, waiting for the owner's merge card.
+
+## 2026-12-22T15:11:57Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+
+PR #17180 merged as 029e481fd3: the restatement and its Lean are on main. Done.
