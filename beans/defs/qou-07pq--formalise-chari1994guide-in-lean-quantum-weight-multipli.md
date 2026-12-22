@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T17:32:06Z
+updated_at: 2026-12-22T18:11:48Z
 parent: qou-pcit
 ---
 
@@ -63,3 +63,6 @@ PR #17416 carries the files up to `40db9f875` (owner tap 17:30Z). A follow-up se
 `MathlibExt/QuantumGenericTypeA.lean` collects it, for a field L of characteristic 0 and q in L transcendental over Q: simplicity, uniqueness, classification (one simple module for each dominant weight), complete reducibility, classical weight multiplicities, classical tensor product rule. Standard axioms only.
 Layers: QuantumWeightReducibility (dual module), QuantumWeightTensor (coproduct and Serre relations, simply laced, any commutative ring), QuantumTensorRule, QuantumFundamentalModules (existence, any unit q), QuantumClassification, QuantumFieldExtension.
 Still open for the block as stated: algebraic q that is not a root of unity; types other than A.
+
+## 2026-12-22 — block flag corrected
+Owner card tap 18:02:16Z, option "Mark as cited, not proved": `prop:quantum-weight-multiplicities` goes from leanok to stub, because its Lean theorem assumes the equality of multiplicities. Local commit, goes up with the second pull request. The sl(n+1), q transcendental case is proved (`MathlibExt/QuantumGenericTypeA.lean`). Open: q algebraic and not a root of unity; other types.

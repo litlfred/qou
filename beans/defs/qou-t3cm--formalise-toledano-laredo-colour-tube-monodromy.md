@@ -9,7 +9,7 @@ tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:45:00Z
-updated_at: 2026-12-22T17:49:12Z
+updated_at: 2026-12-22T18:11:48Z
 parent: qou-pcit
 ---
 
@@ -65,3 +65,12 @@ Gap left for done-when (2), read from the proof in arXiv math/0009181 section 7:
 1. Compare the two monodromies, not only the two connections (Cor. 3.6: scalar factor on each weight space). Next here.
 2. Kohno-Drinfeld for gl_k on tensor products of symmetric powers of C^k over C[[h]]. This is bean qou-86jb's subject; the higher-spin plan calls its cluster-collision step research-scale.
 3. The quantum dual pair: on quantum k x n matrices the R-matrix of U_q(gl_k) equals the quantum Weyl operator of U_q(gl_n) up to a weight factor (Theorem 6.5). Algebraic, ring-first.
+
+## 2026-12-22 — twist (Cor. 3.6) done, monodromy files rearranged (thread "Prove cited quantum-group results in Lean"; local, same bundle)
+Replaces the file list of the note above. Standard axioms only.
+- `QOU/BraidsAndKnots/CasimirMonodromyData.lean`: `BraidedResidues.Cocycle` and `Cocycle.rep`: the exchange rule `T_j S Phi(sigma) = S Phi(s_j sigma)` alone gives the representation of B_{m+1}, over any ring.
+- `QOU/BraidsAndKnots/TitsLift.lean`: `RootUnits`, `tits_mul`, `tits_braid`, `tits_comm`, over any ring, no denominators, no matrices.
+- `QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/` (21 modules, one archimedean theorem each): `cocycle`, `halfTurn_eq`, `monodromyRep`, `commute_monodromyRep`, `formalRep` over A[[h]], `formalHalfTurn_eq`, `expRootUnits` (exp(x_ij) in any Banach algebra, no nilpotency), `casimirFormalRep`.
+- `casimir_twist`: Toledano Laredo Cor. 3.6. Adding `-x_aa - x_bb` to the residues conjugates the monodromy by one unit and multiplies sigma_j by `exp(-2 pi i kappa (x_jj + x_{j+1,j+1}))`. With `CasimirKZDuality` this closes gap item 1 below Theorem 7.1.
+- `MathlibExt/PowerSeriesTruncation.lean` replaces the Toeplitz matrices by operators on A^N.
+Gap items 2 (Kohno-Drinfeld, qou-86jb) and 3 (quantum dual pair, Theorem 6.5) stay open; item 3 is next here.
