@@ -37,6 +37,16 @@ equation then holds with weight `act ω` (`transBridge`), and `Δ_ω` is not zer
 for; it does not claim that these `Δ_ω` are the alien derivations of any particular resurgent
 function. That identification is analytic and stays behind `QOU/Transcendental/`.
 
+## The operators, identified (owner, 2026-12-22: "Identify all operators explicitly")
+
+With `z = 1/h`: `dz act` is `∂_z` (`dz_mono`; `d/dh = -z²∂_z`, `ddh_mono_eq_dz`), and
+`ecalleAlien κ S ω` is Écalle's dotted alien derivation `Δ̇_ω = e^{-ωz}Δ_ω` in its bridge-equation
+form `Δ̇_{ℓA} = S_ℓ σ^{ℓ+1}∂_σ` on one-parameter transseries (`ecalleAlien_mono`: multiply by the
+instanton number `κ a`, raise the action by `ω`, scale by the Stokes constant `S ω`). The bridge
+equation `⁅∂_z, Δ̇_ω⁆ = -ω Δ̇_ω` holds (`ecalleBridge`). The earlier `transBridge` is a different,
+weaker model: its `∂` is the action grading and its `Δ_ω` uses the power grading; it is kept only as
+a second consistency check of the `BridgeSystem` fields.
+
 No measured value enters. Generic commutative ring `R`; no fractions; no `sorry`.
 
 -- Ref: [ecalle1981]
@@ -205,6 +215,111 @@ theorem transBridge_alien_ne_zero [Nontrivial R] (act : V →+ R) (ω : V) :
     (transBridge act).alien ω (mono (0 : V) 1 (1 : R)) ≠ 0 := by
   change transAlien ω (mono (0 : V) 1 (1 : R)) ≠ 0
   rw [transAlien_mono, add_zero, Int.cast_one, mul_one, mono, Ne, single_eq_zero_iff]
+  exact one_ne_zero
+
+
+/-! ### The operators identified explicitly (Écalle's bridge equation)
+
+Write `z = 1/h`. A monomial `c e^{-a/h} hⁿ` is `c e^{-az} z^{-n}`.
+
+* `dz act` is `∂_z`: `∂_z (e^{-az} z^{-n}) = -a e^{-az} z^{-n} - n e^{-az} z^{-n-1}` (`dz_mono`),
+  and `d/dh = -z² ∂_z` (`ddh_mono_eq_dz`).
+* `ecalleAlien κ S ω` is Écalle's **dotted alien derivation** `Δ̇_ω = e^{-ωz} Δ_ω` in the form
+  the bridge equation gives it on a one-parameter transseries `Φ = Σ_k σ^k e^{-kAz} φ_k(z)`:
+  `Δ̇_{ℓA} Φ = S_ℓ σ^{ℓ+1} ∂_σ Φ`. Here `κ : V →+ R` counts instantons (`κ (k•A) = k`), so on a
+  monomial `Δ̇_ω` multiplies by the instanton number `κ a`, raises the action by `ω`, and scales by
+  the Stokes constant `S ω` (`ecalleAlien_mono`): `σ^{ℓ+1}∂_σ σ^k = k σ^{k+ℓ}`.
+* The bridge equation `⁅∂_z, Δ̇_ω⁆ = -ω Δ̇_ω` then holds (`ecalleBridge`, weight `-act ω`).
+
+What stays outside: that the formal `Δ̇_ω` here equals the analytic alien derivation of a given
+resurgent function (Borel singularities, Stokes constants as numbers) is Écalle's theorem for
+that function, cited behind `QOU/Transcendental/`, not proved here. The Stokes constants `S`
+are data. -/
+
+/-- `h` as a transseries. -/
+noncomputable def hT : Trans V R := mono (0 : V) 1 1
+
+/-- `∂_z`, `z = 1/h`. -/
+noncomputable def dz (act : V →+ R) : Derivation R (Trans V R) (Trans V R) :=
+  -(gradDeriv (actionChar act) + (hT : Trans V R) • gradDeriv powerChar)
+
+theorem hT_mul_mono (a : V) (n : ℤ) (c : R) :
+    (hT : Trans V R) * mono a n c = mono a (n + 1) c := by
+  rw [hT, mono_mul, zero_add, one_mul, add_comm]
+
+omit [AddCommGroup V] [IsOrderedAddMonoid V] in
+theorem mono_neg (a : V) (n : ℤ) (c : R) : mono a n (-c) = -(mono a n c : Trans V R) := by
+  simp [mono]
+
+omit [AddCommGroup V] [IsOrderedAddMonoid V] in
+theorem mono_zero (a : V) (n : ℤ) : mono a n (0 : R) = (0 : Trans V R) := by
+  simp [mono]
+
+omit [AddCommGroup V] [IsOrderedAddMonoid V] in
+theorem smul_mono (r : R) (a : V) (n : ℤ) (c : R) :
+    r • (mono a n c : Trans V R) = mono a n (r * c) := by
+  ext x
+  rw [HahnSeries.coeff_smul, smul_eq_mul]
+  by_cases h : x = toLex (a, n)
+  · subst h; simp [mono]
+  · simp [mono, coeff_single_of_ne h]
+
+/-- `∂_z (c e^{-az} z^{-n}) = -(act a) c e^{-az} z^{-n} - n c e^{-az} z^{-n-1}`. -/
+theorem dz_mono (act : V →+ R) (a : V) (n : ℤ) (c : R) :
+    dz act (mono a n c) = mono a n (-(act a * c)) + mono a (n + 1) (-((n : R) * c)) := by
+  rw [dz, Derivation.neg_apply, Derivation.add_apply, Derivation.smul_apply, smul_eq_mul,
+    gradDeriv_mono, gradDeriv_mono, hT_mul_mono, actionChar_toLex, powerChar_toLex,
+    mono_neg, mono_neg, neg_add]
+
+/-- `d/dh = -z² ∂_z`, on monomials. -/
+theorem ddh_mono_eq_dz (act : V →+ R) (a : V) (n : ℤ) (c : R) :
+    ddh act (mono a n c) = -((hInv : Trans V R) * hInv * dz act (mono a n c)) := by
+  rw [ddh_mono, dz_mono, mul_add, mul_assoc, hInv_mul_mono, hInv_mul_mono, mul_assoc,
+    hInv_mul_mono, hInv_mul_mono, mono_neg, mono_neg, neg_add, neg_neg, neg_neg,
+    show n + 1 - 1 - 1 = n - 1 by ring, show n - 1 - 1 = n - 2 by ring]
+
+/-- **Écalle's dotted alien derivation** at `ω`, with instanton count `κ` and Stokes data `S`. -/
+noncomputable def ecalleAlien (κ : V →+ R) (S : V → R) (ω : V) :
+    Derivation R (Trans V R) (Trans V R) :=
+  S ω • ((mono ω 0 1 : Trans V R) • gradDeriv (actionChar κ))
+
+/-- `Δ̇_ω (c e^{-a/h} hⁿ) = S ω · κ a · c e^{-(ω+a)/h} hⁿ`: the monomial form of `S σ^{ℓ+1} ∂_σ`. -/
+theorem ecalleAlien_mono (κ : V →+ R) (S : V → R) (ω a : V) (n : ℤ) (c : R) :
+    ecalleAlien κ S ω (mono a n c) = mono (ω + a) n (S ω * (κ a * c)) := by
+  rw [ecalleAlien, Derivation.smul_apply, Derivation.smul_apply, smul_eq_mul, gradDeriv_mono,
+    actionChar_toLex, mono_mul, zero_add, one_mul, smul_mono]
+
+theorem gradDeriv_actionChar_hT (κ : V →+ R) :
+    gradDeriv (actionChar κ) (hT : Trans V R) = 0 := by
+  rw [hT, gradDeriv_mono, actionChar_toLex, map_zero, zero_mul, mono_zero]
+
+theorem gradDeriv_actionChar_dz (κ act : V →+ R) (f : Trans V R) :
+    gradDeriv (actionChar κ) (dz act f) = dz act (gradDeriv (actionChar κ) f) := by
+  simp only [dz, Derivation.neg_apply, Derivation.add_apply, Derivation.smul_apply, smul_eq_mul,
+    map_neg, map_add, Derivation.leibniz, gradDeriv_actionChar_hT, mul_zero, add_zero,
+    gradDeriv_comm (actionChar κ) (actionChar act) f, gradDeriv_comm (actionChar κ) powerChar f]
+
+theorem dz_mono_zero_one (act : V →+ R) (ω : V) :
+    dz act (mono ω 0 1 : Trans V R) = -(act ω) • (mono ω 0 1 : Trans V R) := by
+  rw [dz_mono, Int.cast_zero, zero_mul, neg_zero, mono_zero, add_zero, smul_mono, mul_one,
+    mul_one]
+
+/-- **Écalle's bridge equation on `Trans`:** `⁅∂_z, Δ̇_ω⁆ = -(act ω) · Δ̇_ω`. -/
+noncomputable def ecalleBridge (act κ : V →+ R) (S : V → R) :
+    AlienBridge.BridgeSystem R (Trans V R) V where
+  ord := dz act
+  alien := ecalleAlien κ S
+  weight ω := -act ω
+  bridge ω f := by
+    simp only [ecalleAlien, Derivation.smul_apply, smul_eq_mul, gradDeriv_actionChar_dz]
+    rw [(dz act).map_smul, Derivation.leibniz, dz_mono_zero_one, smul_eq_mul, smul_eq_mul,
+      Algebra.smul_def, Algebra.smul_def, Algebra.smul_def, Algebra.smul_def, Algebra.smul_def]
+    ring
+
+/-- Non-vacuity: with Stokes constant `1` and instanton count `κ a = 1`, `Δ̇_ω` is not zero. -/
+theorem ecalleAlien_ne_zero [Nontrivial R] (κ : V →+ R) (ω a : V) (ha : κ a = 1) :
+    ecalleAlien κ (fun _ => 1) ω (mono a 0 (1 : R)) ≠ 0 := by
+  rw [ecalleAlien_mono, ha, one_mul, one_mul, mono, Ne, single_eq_zero_iff]
   exact one_ne_zero
 
 end Trans
