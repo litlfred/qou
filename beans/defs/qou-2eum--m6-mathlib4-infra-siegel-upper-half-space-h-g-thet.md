@@ -11,7 +11,7 @@ tags:
     - siegel-modular
     - brings-curve
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-12-22T22:22:06Z
+updated_at: 2026-12-22T23:10:33Z
 parent: qou-dxbw
 ---
 
@@ -105,3 +105,5 @@ What this says about the paper (nothing changed yet):
 - The remark blowup-local-cohomology-origin says H¹ at z = 1 vanishes for q > 1. For R[z,1/z] it does not, whatever R is.
 - def:unit-particle-state calls Li_q a generator of H¹; H¹ has no single generator as a module.
 - Its remark says the q → 1 limit is the dilogarithm Li₂. The equation becomes d Li = dz/log z, whose solution is the logarithmic integral li(z).
+
+2026-12-22: PR #17649 merged (Jacobian of Bring's curve maps onto E^4 with kernel (Z/5)^3). PR #17753 approved by the owner and with the merge steward: MaximalIdealDefect and LocalCohomologyGroup replaced by LocalCohomologyPrincipal. Still weak: UnitParticleState (its Subsingleton field forces the generator to be 0 in an additive category and contradicts the corrected text), DescartesSchurWeyl, DescartesBraidRep, BriggsKleinChart, TorusKnotRep.

@@ -93,3 +93,23 @@ The next piece that can start is item 1.
 
 - `MathlibExt/GroupHomologyTransfer.lean`: for S of finite index in G and any representation A over any commutative ring k, the transfer H_n(G;A) -> H_n(S;A), with cor(tr x) = [G:S] x. Corollaries: corestriction is onto when the index is invertible in k; the order of a finite group kills its homology in positive degrees, and the homology vanishes when the order is invertible.
 - Not done: the double coset formula, tr after cor for a normal subgroup (the identification of H_n(G;Q) with the coinvariants of H_n(S;Q)), and naturality of the transfer.
+
+**2026-12-22, 22:55Z. Direction and split.** litlfred, 22:52Z: "There have been several PRS that were approved with temporary results. They really need to be fully lien proved and not cited. No stories" (read as "Lean proved"). So this bean stays open until Borel's theorem is proved in Lean. Until then the paper cites it.
+
+PRs: #17682 merged. #17747 (directed unions) and, stacked on it, #17749 (transfer) are with the merge steward; owner cards 22:50Z and 22:52Z, both "Open it, merge when green".
+
+Written on `claude/homology-normal-subgroup-2026-12-22`, stacked on #17749, no PR until the owner answers a card: `MathlibExt/GroupHomologyNormal.lean`. For S normal of finite index in G and any representation A over any commutative ring: the conjugation action of G on H_n(S;A), tr(cor y) = the sum of the conjugates of y, and, when the index is invertible, H_n(G;A) = the coinvariants of H_n(S;A). This closes the transfer part (item 1), apart from the double coset formula and naturality.
+
+Four parts now have their own project threads. This bean's thread leads and has sent each the statements it needs:
+- item 2, homological stability: "Prove homological stability for GL_N"
+- item 3, relative Lie algebra cohomology: "Prove relative Lie algebra cohomology of gl_N"
+- item 5, reduction theory: "Prove reduction theory for integral GL_N"
+- item 7, Milnor-Moore and the plus construction: "Prove Milnor–Moore and the plus construction"
+
+Not started: item 4 (de Rham for discrete groups on symmetric spaces), item 6 (Borel's stable range), item 8 (K_n(O_F) against K_n(F), after item 7).
+
+**2026-12-22, 23:15Z.** The normal-subgroup slice is PR #17764 (owner card 23:09Z, "Open it, merge when green"), after #17747 and #17749. A fifth thread, "Prove de Rham comparison for arithmetic groups", holds items 4 and 6 (bean qou-drmc). Reduction theory is on bean qou-rdgl.
+
+Correction to the plan for item 6. For the full group GL_N at the archimedean places, invariant forms -> H^*(Γ;ℝ) is not an isomorphism even stably: d log det Y is invariant but exact on Γ\X for Γ = GL_N(Z), and for O_F the invariant 1-forms have dimension r1+r2 while H^1 has dimension r1+r2-1. The stable theorem must be stated for G^1, cut out by prod |det g_v|^{e_v} = 1. Generators in degree at least 2 do not change.
+
+On `claude/k-one-any-ring-2026-12-22`, stacked on #17764, no PR until the owner answers a card: levelGL, stableGL, Whitehead's lemma, KOne, RationalK and their theorems for any ring R (they needed R commutative); and `groupHomology.map_conj`, conjugation acts trivially on H_n(G;A).

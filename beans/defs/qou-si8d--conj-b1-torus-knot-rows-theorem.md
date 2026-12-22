@@ -2,7 +2,7 @@
 # qou-si8d
 $schema: bean/1.0.0
 title: 'Prove or refute conj:b1-torus-knot-rows-theorem (torus-knot rows of the depth correspondence)'
-status: in-progress
+status: completed
 type: task
 tags:
     - result-completeness
@@ -29,3 +29,6 @@ Done, awaiting the owner's card: Lean model of the period filtration (smallest m
 
 ## Note 2026-12-22 on the cited input `kashaev_growth`
 Kashaev--Tirkkonen (math/9912210, Theorem and Corollary) say it is "easily seen" from the expansion that |<L>_N| ~ N^{3/2}, which gives lim (1/N) log|<L>_N| = 0. As a limit, and not only a limsup, this needs the leading coefficient A_N = sum_j (-1)^{(N-1)j} j^2 sin(pi j/p) sin(pi j/q) e^{-i pi N j^2/(2pq)}, periodic in N, to be non-zero for every N. They give no argument for that. Floating-point check, not a proof: A_N is non-zero for all residues N mod 4pq and all coprime 2 <= p < q < 200 with p < 40 and pq <= 420. |A_N| does not depend on N for T(2,3), but it does for the other pairs looked at. The hypothesis stands as cited; a Lean proof of it would have to supply this step.
+
+## Done 2026-12-22
+Merged in PR 17519 (merge ac77141bb3, 23:14:39Z); issue 17518 closed. prop:b1-torus-knot-rows-theorem restored with CS values from Dubois–Kashaev Cor. 9; Lean in Observations/B1TorusKnotRowsTheorem.lean.

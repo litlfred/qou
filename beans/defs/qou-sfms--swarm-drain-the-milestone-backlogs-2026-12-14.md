@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T22:48:34Z
+updated_at: 2026-12-22T23:10:33Z
 parent: qou-swrm
 ---
 
@@ -687,3 +687,5 @@ Findings of the independent readers of 2026-12-22 (PRs #17660, #17697), older th
 - `fluid-dynamics/vortex-intensity-modes`, `observations/bec-vortex-data`: use a different q-deformed Kelvin dispersion from kelvin-dispersion-derivation. `q-ns-proof-strategy`: decay rate ν[k]²/L² against ν/2 there.
 - `mass-theory/markov-trace-ratio-exact.lean` (old sibling, not the lean.ref): docstring calls J the Jones polynomial and says the factor ignores the braid.
 - Stale links or notes: `mobius-energy-proof.ts`, `skein-crossing-asymmetry-prop-proof.ts`, `level-sufficiency.ts`, `skein-finiteness-bound.ts`, `trace-ratio-observable.ts`, `lusztig-canonical-basis-q-eq-1.md` line 23, `jones-markov-weights-unique` ("cited, not formalised" may be out of date).
+
+2026-12-22 23:15Z (thread "Clear stalled milestone items, part 1"): PRs 17570 and 17649 merged. Closed 4f8t, ty63. Slices merged and claims released: srvu, sdx5, 6irj.

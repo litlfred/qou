@@ -2,14 +2,14 @@
 # qou-sdx5
 $schema: bean/1.0.0
 title: 'Drain non-exact saddle exposition (Lean docs, paper) and compute root finders'
-status: in-progress
+status: todo
 type: task
 priority: low
 tags:
     - saddle-exactness
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T17:47:01Z
+updated_at: 2026-12-22T23:10:33Z
 parent: qou-sdx0
 ---
 
@@ -23,3 +23,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 2026-12-22 claimed (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE). scripts/saddle-exactness-audit.py on 893b683db6: Lean 6 files / 26 hits, paper 7 / 7, compute 65 / 190 (at introduction 42, 8, 82).
 
 2026-12-22 (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE): ten 5_2 probes now take the roots of rational polynomials from exact_algebraic; re-run, no value moved. The compute gate was red on main (3 files); one is drained, two are excluded with a reason, and one paper hit is excluded (a scattering length, not a saddle). Baselines after: Lean 6 files, paper 6, compute 54. Held for the next compute PR.
+
+## 2026-12-22 slice merged, claim released
+PR #17570 is on main. Ten saddle probes take their roots from the exact polynomial solver. Baselines after it: Lean 6 files, paper 6, compute 54. Still open: those.

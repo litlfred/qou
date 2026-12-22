@@ -1,0 +1,17 @@
+---
+# qou-ngt1
+$schema: bean/1.0.0
+title: 'Prove Nguyen-Tran Lemma 2.1 with Tran''s Lemmas 3.2 and 3.3 proved, not assumed'
+status: in-progress
+type: task
+priority: normal
+tags:
+    - lean-formalisation
+created_at: 2026-12-22T23:08:12Z
+updated_at: 2026-12-22T23:08:12Z
+parent: qou-a30t
+---
+
+library id arxiv-2006.02042v1#lemma:2.1. NguyenTranLemma21.lean keeps Tran32 and Tran33 as hypotheses. Plan: the concrete quantum torus acting on functions of the colour, with t specialised to -1 by a ring map.
+
+Claimed by thread "Prove cited information and knot results in Lean".

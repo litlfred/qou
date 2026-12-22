@@ -2,13 +2,13 @@
 # qou-srvu
 $schema: bean/1.0.0
 title: 'GAP: 470 of 2501 witnesses on main carry ZERO assertions and all report allPassed=true'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T09:45:49Z
-updated_at: 2026-12-22T17:47:01Z
+updated_at: 2026-12-22T23:10:33Z
 parent: qou-5vkl
 ---
 
@@ -230,3 +230,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 2026-12-22 claimed (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE). Re-measured on main checkout 893b683db6: 55 live witnesses (outside fsh-guts) have an empty assertions list with allPassed=true; it was 470, then 362. Next: add real assertions to the quick producers and re-run them.
 
 2026-12-22 (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE): 14 producers now record the checks they already ran as assertions, 55 -> 41, on local commits for the next compute PR. Five more have the assertions written but their re-run moves recorded numbers, so they are held for the owner: alpha-multiple-excess, bridge-n-test, bridge-n-test-LE, nucleon-down-quark-strand, nucleon-down-strand-self-energy (patch /mnt/project-files/r5-f6a-work/srvu-movers-assertions.patch). In bridge-n-test-LE the A=20 solved share misses its target by 3.8e-11, above the 1e-12 tolerance.
+
+## 2026-12-22 slice merged, claim released
+PR #17570 is on main. Fourteen producers record their checks as assertions (55 to 41 on 2026-12-22). Still open: the remaining 41 live witnesses with an empty assertion list and allPassed=true.
