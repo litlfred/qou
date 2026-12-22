@@ -118,7 +118,7 @@ export default paper({
   },
   chapters: [
     // ── Front matter ──────────────────────────────────────────────────
-    chapterRef({ dir: "introduction" }),
+    chapterRef({ dir: "introduction", partSummary: "Says where the results and key formulas are, and gives reading paths for physicists and for mathematicians." }),
     chapterRef({ dir: "authors-note" }),
 
     // Owner ruling 2026-12-18 (17:31Z): three volumes, Mechanics,
@@ -132,6 +132,7 @@ export default paper({
     chapterRef({
       dir: "quantum-universes",
       partTitle: "Mechanics",
+      partSummary: "The vacuum, braid interactions, models and three-dimensional quantum geometry, built from the categorical axioms; no particle is named.",
     }), // QU axioms
     chapterRef({ dir: "dynamics-of-the-vacuum" }), // Dynamics of the vacuum: (C, A) jet-rigid, no tau, no observability (owner taps 2026-12-18)
     chapterRef({ dir: "quantum-observable-universes" }), // QOU axioms, q-operators, substrate parameter, Reeb derivation
@@ -149,6 +150,7 @@ export default paper({
     chapterRef({
       dir: "particles-defined",
       partTitle: "Elements",
+      partSummary: "Opens with definitions of the photon, hadron, electron, neutron and the rest, then explains the Standard Model and the eightfold way for a reader with only a passing acquaintance with them; nuclei, molecules and organic chemistry follow, and gravity, fluids, stochastic mechanics, information and measurement close it.",
     }), // Particles: every particle definition with a plain-words paragraph (owner tap 2026-12-18)
     chapterRef({ dir: "sm-forces-and-charges" }), // SM guide 1: forces, gauge groups, charges, handedness (owner 2026-12-18)
     chapterRef({ dir: "sm-qed" }), // SM guide 2: light and charge, QED
@@ -172,6 +174,7 @@ export default paper({
     chapterRef({
       dir: "predicted-spectra",
       partTitle: "Empirics",
+      partSummary: "Sets the model's results beside experimental data, taking $R = \\mathbb{R}$; each comparison cites the lemma or definition that defines the model and shows the result.",
     }), // [NEW Ch 13 — Phase 5] Predicted spectra: fundamental fermions, mesons/nucleons, atomic shells, EM coupling — split from archimedean-universe
     chapterRef({ dir: "observations" }), // Ch 14 Physical observations / CODATA
 
