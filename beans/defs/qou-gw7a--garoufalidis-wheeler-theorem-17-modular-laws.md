@@ -24,3 +24,5 @@ Thread "Complete the universe chapter, blocks A–M", session_01Qmmkt4rWNKiWgFep
 
 ## 2026-12-22 21:22Z also Theorem 1.4, the modular law of (18)
 Branch `claude/gw-theorem14-monodromy-modular`, head 8222aa1798 (contains `claude/gw-theorem17-modular` and PR 17615 for the Jacobi triple product, so it lands after both). `Mexp_modular`: law (6) for the explicit matrix (18), every γ in SL(2,ℤ), every parameter vector; standard axioms only. `euler_cube_S`: inversion law of (q;q)³. Of `GWTheorem14`, the connection formula and the cocycle's modularity stay cited. Next: merge main once 17615 has merged, run the ratchets, one owner card.
+
+- 2026-12-22T21:25Z owner tapped "Open it, merge when checks pass". PR litlfred/qou#17655 (issue #17654), head 6033ac33b3, with the merge steward.
