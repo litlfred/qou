@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T21:04:25Z
+updated_at: 2026-12-22T21:19:26Z
 parent: qou-sdx0
 ---
 
@@ -18,3 +18,5 @@ parent: qou-sdx0
 _2026-12-22T20:49:11Z_ — Claimed by Antigravity swarm (Worker 1 — Batch 1 fixed-precision mp.dps to exact arithmetic or scoped dps_floor/workdps cuts, branch antigravity/sdx10-precision-batch1-2026-12-22).
 
 _2026-12-22T21:04:25Z_ — Batch 1 READY PR #17643 (Refs #17642, head `9deb6511539b`, 15 pure-`precision` scripts [9 `substrate/` + 6 `deltalambda/`] / **26 precision sites -> 0**, KG-UPDATE PASS). Rolling into Batch 3 (`deltalambda/` + `alpha*/`) while Worker 4 runs Batch 2 (`qbeta/` + `nuclear/` + `knots/`).
+
+_2026-12-22T21:19:26Z_ — Batch 2 READY PR #17646 (Refs #17642, head `d674041f7da2`, 13 pure-`precision` scripts in `computations/qbeta/` / **26 precision sites -> 0**; cumulative **28 scripts, 52 precision sites -> 0** across #17643 + #17646, KG-UPDATE PASS). Rolling into Batch 4 (`qbeta/`+`nuclear/`+`knots/`).
