@@ -1,14 +1,15 @@
-import { conjecture } from "../../schema/builders";
+import { lemma } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:categorical-irreducible",
+export default lemma({
+  label: "lem:categorical-irreducible",
+  renamedFrom: ["conj:categorical-irreducible"],
   title: "Irreducibility from observability",
-  tags: ["irreducibility", "instanton"],
+  lean: { ref: "qou:QOU.CategoricalIrreducible.hom_unit_adjoint_eq_zero", validation: "not_checked" },
   uses: ["def:categorical-instanton", "thm:su2-emergence"],
-  tracking: ["qou-fps7"],
+  proofs: ["prf:categorical-irreducible"],
+  tags: ["irreducibility", "instanton"],
   cites: ["kassel1995"],
-  rendered: [
-    { mime: "image/svg+xml", url: "rendered/categorical-irreducible-0.svg", blockIndex: 0, hash: "2b1f63269ecd" },
+  authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Restated from a conjecture and proved (bean qou-fps7). Lean: `QOU.CategoricalIrreducible.hom_unit_adjoint_eq_zero`." },
   ],
-
 });

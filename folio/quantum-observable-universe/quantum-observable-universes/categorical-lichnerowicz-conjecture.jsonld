@@ -19,7 +19,7 @@
     "papers/quantum-observable-universe/blocks/def-q-hodge-star",
     "papers/quantum-observable-universe/blocks/def-categorical-instanton",
     "papers/quantum-observable-universe/blocks/ex-categorical-reeb-brings",
-    "papers/quantum-observable-universe/blocks/conj-categorical-dq-squared-curvature",
+    "papers/quantum-observable-universe/blocks/prop-categorical-dq-squared-curvature",
     "papers/quantum-observable-universe/blocks/prop-podles-spinor-curvature-trace"
   ],
   "cites": [

@@ -5,17 +5,20 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-categorical-irreducible",
+  "@id": "papers/quantum-observable-universe/blocks/lem-categorical-irreducible",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Lemma",
     "doco:Section"
   ],
-  "label": "conj:categorical-irreducible",
-  "kind": "conjecture",
+  "label": "lem:categorical-irreducible",
+  "kind": "lemma",
   "title": "Irreducibility from observability",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-instanton",
     "papers/quantum-observable-universe/blocks/thm-su2-emergence"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-categorical-irreducible"
   ],
   "cites": [
     "references/kassel1995"
@@ -24,6 +27,7 @@
     "irreducibility",
     "instanton"
   ],
+  "leanRef": "qou:QOU.CategoricalIrreducible.hom_unit_adjoint_eq_zero",
   "text": "categorical-irreducible.md",
   "leanSource": "categorical-irreducible.lean",
   "provenance": "authored"

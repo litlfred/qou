@@ -1,13 +1,14 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:categorical-dq-squared-curvature",
-  tracking: ["qou-vor4"],
-  title: "Curvature form and non-vanishing of $d_q^2$",
-  uses: [
-    "prop:categorical-dq-squared",
-    "def:categorical-q-ext-deriv",
-    "def:categorical-reeb",
-  ],
+export default proposition({
+  label: "prop:categorical-dq-squared-curvature",
+  renamedFrom: ["conj:categorical-dq-squared-curvature"],
+  title: "The two components of $d_q^2$ and its non-vanishing",
+  lean: { ref: "qou:QOU.DqSquaredCurvature.dq_squared_components", validation: "not_checked" },
+  uses: ["prop:categorical-dq-squared", "prop:categorical-dq-squared-horizontal", "def:categorical-q-ext-deriv", "def:categorical-reeb"],
+  proofs: ["prf:categorical-dq-squared-curvature"],
   tags: ["exterior-derivative", "deformation", "curvature"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Restated from a conjecture and proved (bean qou-vor4). The conjectured single-term form $q^{-1}(1-q^{-1})\\,\\omega_V \\wedge [\\xi, \\alpha]$ is false in general and is replaced by the two-component formula. Lean: `QOU.DqSquaredCurvature.dq_squared_components`; counterexample to the single-term form: `QOU.DqSquaredCurvature.single_term_form_fails`." },
+  ],
 });

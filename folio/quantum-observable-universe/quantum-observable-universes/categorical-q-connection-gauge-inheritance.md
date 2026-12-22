@@ -1,9 +1,16 @@
-Let $\nabla_1, \nabla_2$ be :refterm[categorical connections]{#categorical-connection} on the same quantum observable universe, and let $\nabla_{q,1}, \nabla_{q,2}$ be the [categorical $q$-connections](#def:categorical-q-connection) they define with the same Reeb derivation $\xi$, contact form $\varTheta_A$ and unit $q$. If $\nabla_2 - \nabla_1$ is a derivation $A \to A \otimes \Omega^1(A)$, then so is $\nabla_{q,2} - \nabla_{q,1}$. Thus $\nabla \mapsto \nabla_q$ carries the translations of $\nabla$ described by the [uniqueness of categorical connections](#prop:categorical-connection-unique) to translations of $\nabla_q$ by derivations: the $q$-deformation adds no gauge freedom beyond that of $\nabla$.
-
-The expected mechanism is that $\nabla_q$ depends affinely on $\nabla$. Writing $\delta = \nabla_2 - \nabla_1$, the defining formula gives
+Let $A$ be an algebra over a commutative ring $R$, not assumed commutative, let $q \in R$ be a unit, and let $\Omega$ be an $A$-bimodule of one-forms with a bimodule map $\iota_\xi \colon \Omega \to A$ and an element $\varTheta_A \in \Omega$. An $R$-linear map $\nabla \colon A \to \Omega$ defines the [$q$-connection](#def:categorical-q-connection)
 
 $$
-  \nabla_{q,2} - \nabla_{q,1} \;=\; q^{-1}\,\delta + (1 - q^{-1})\,(\iota_\xi\delta)\,\varTheta_A,
+  \nabla_q = q^{-1}\,\nabla + (1 - q^{-1})\,(\iota_\xi\nabla)\,\varTheta_A .
 $$
 
-whose first term is a derivation. The second term is $\delta$ followed by the map $\omega \mapsto \iota_\xi(\omega)\,\varTheta_A$. Suppose $A$ is commutative, the target $A \otimes \Omega^1(A)$ of the connections is a symmetric $A$-module (for instance with $\otimes = \otimes_A$, so that it is $\Omega^1(A)$), $\iota_\xi$ is an $A$-module map from it to $A$, $\varTheta_A$ is a fixed element of that target, independent of $\nabla$, and morphisms are read as $R$-linear maps of modules. Then $\omega \mapsto \iota_\xi(\omega)\,\varTheta_A$ is $A$-linear, so the second term is a derivation and the conjecture holds. What remains open is the Leibniz rule for the second term without these commutativity and symmetry hypotheses, where $\varTheta_A$ need not commute with the elements of $A$ and $\omega \mapsto \iota_\xi(\omega)\,\varTheta_A$ need not be a bimodule map.
+Let $\nabla_1, \nabla_2$ be two such maps whose difference $\delta = \nabla_2 - \nabla_1$ is a derivation, $\delta(ab) = \delta(a)\,b + a\,\delta(b)$.
+
+1. *Affine dependence.* $\nabla_{q,2} - \nabla_{q,1} = q^{-1}\,\delta + (1 - q^{-1})\,(\iota_\xi\delta)\,\varTheta_A$.
+2. *Inheritance.* If $\varTheta_A$ commutes with $A$, that is $\varTheta_A b = b\,\varTheta_A$ for all $b \in A$, then $\nabla_{q,2} - \nabla_{q,1}$ is a derivation.
+3. *Criterion.* In general $\nabla_{q,2} - \nabla_{q,1}$ is a derivation if and only if
+$$
+  (1 - q^{-1})\;\iota_\xi(\delta a)\,\bigl(\varTheta_A b - b\,\varTheta_A\bigr) = 0 \qquad \text{for all } a, b \in A .
+$$
+
+So when $\varTheta_A$ is central, $\nabla \mapsto \nabla_q$ carries the translations described by the [uniqueness of categorical connections](#prop:categorical-connection-unique) to translations by derivations, and the $q$-deformation adds no gauge freedom beyond that of $\nabla$. Centrality cannot simply be dropped: for $A = M_2(\mathbb{Z})$, $\Omega = A \oplus A$, $\iota_\xi$ the first projection, $\varTheta_A = (1, E_{21})$ and $q = -1$, the derivation $\delta(a) = ([E_{12}, a], 0)$ has a $q$-deformation that is not a derivation, although $\iota_\xi\varTheta_A = 1$.
