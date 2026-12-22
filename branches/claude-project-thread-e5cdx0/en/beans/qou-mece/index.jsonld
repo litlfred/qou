@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mece",
+  "dcterms:title": "multi-level-jet-sum producer prints nan for every B_pred",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T21:40:00Z",
+  "dcterms:modified": "2026-12-22T21:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-agvb/",
+    "dcterms:identifier": "qou-agvb",
+    "dcterms:title": "Witness provenance is spelled THREE ways (scriptFile / computation / producer) — 139 live witnesses carry none; every orphan count so far keyed on one field"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mece--multi-level-jet-sum-b-pred-is-nan.md"
+  },
+  "dcterms:description": "computations/multi_level_jet_sum.py on main prints B_pred = nan and |Δm/m| = nan for all ten atoms, and says 'Jet-level multi-level summation is STUBBED'. The committed witness still holds the old finite values. The paper sim block sim:multi-level-jet-sum (mass-theory/multi-level-jet-sum-sim) shows this output. Find where the nan comes from, fix it, then refresh the witness and the sim text.\n\nFound while tracing moved values for qou-agvb; details are in /mnt/project-files/moved-results-2026-12-22/README.md (section 3). Do not refresh the witness until the producer is fixed.\n\n## 2026-12-22 21:50Z claimed\nClaimed by the thread \"Update the shape-of-a-drum work for the vacuum ring\" (self-serve). This covers the producer fix only; the witness refresh waits for the owner card on moved values.\n\n## 2026-12-22 22:10Z cause found\n- The nan comes from computations/mass_endomorphism.py Phi_q. It returns inf whenever |z| >= q0 (1.10998). The deuteron per-generator volume V_full from pyhecke atom_per_generator_volumes is now 1.2824 > q0, so desc+single+cross = inf, and inf - inf = nan.\n- q0 is the same as when the witness was written (2026-08-16), so the input volumes changed. This was before the history root 705609d9ac2, so the move cannot be bisected; the run at 705609d9ac2 already gives nan.\n- The guard is stricter than the mathematics. The product prod_k (1 - q^-k z)^-1 converges for every z when q > 1, with poles only at z = q^k. For q < z < q^2, though, one factor is negative, so Phi_q < 0.\n- Owner question: should Phi_q be extended past |z| = q0 (the formula is defined there), or is the region |z| < q0 the intended domain, in which case this route is out of scope and the sim block should say so? Not fixed here; this changes values and the paper sim block sim:multi-level-jet-sum."
+}

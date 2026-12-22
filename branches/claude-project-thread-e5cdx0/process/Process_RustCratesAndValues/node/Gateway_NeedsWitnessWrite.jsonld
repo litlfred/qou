@@ -1,0 +1,33 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_RustCratesAndValues/node/Gateway_NeedsWitnessWrite.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-e5cdx0",
+    "sha": "0139b21ef74dda3ac5d5077aa5359084d5cfa889",
+    "pr": "claude/project-thread-e5cdx0",
+    "run": "51160963712"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_RustCratesAndValues/node/Gateway_NeedsWitnessWrite",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Writes committed witness JSON?",
+      "nodeKind": "exclusive",
+      "bpmnType": "bpmn:ExclusiveGateway",
+      "partOf": "https://litlfred.github.io/qou/process/Process_RustCratesAndValues",
+      "inLane": "https://litlfred.github.io/qou/process/Process_RustCratesAndValues/lane/Lane_Agent",
+      "requires": [],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/qou/process/Process_RustCratesAndValues#flow/Flow_LeanRef"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/qou/process/Process_RustCratesAndValues#flow/Flow_NoWrite",
+        "https://litlfred.github.io/qou/process/Process_RustCratesAndValues#flow/Flow_NeedsApproval"
+      ],
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}

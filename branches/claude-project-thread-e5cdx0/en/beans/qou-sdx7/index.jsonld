@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sdx7",
+  "dcterms:title": "Typed-in float literals: named empirical inputs or exact values",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-04T19:20:00Z",
+  "dcterms:modified": "2026-12-22T21:41:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sdx0/",
+    "dcterms:identifier": "qou-sdx0",
+    "dcterms:title": "Milestone: exact forms everywhere — strangle non-exact saddle locations and all non-exact compute"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sdx7--typed-in-float-literals-to-named-inputs-or-exact-values.md"
+  },
+  "dcterms:description": "1634 typed-in floats (4+ significant digits) in 340 python files, 243 in rust. Heaviest: computations/generate-appendix-table-v2.py (182), generate-appendix-table.py (92), all-elements-knot-table.py (90), witness_regen_classify.py (41), knot-particle-generation.py (40). Each is either an empirical input (CODATA/AME, goes to a labelled input table with its edition) or a derived value (compute it exactly instead of pasting it).\n\n_2026-12-22T20:37:35Z_ — Claimed by Antigravity swarm (Worker 2 — Batch 1 typed-in float literals to named empirical inputs or exact values, branch antigravity/sdx7-literals-batch1-2026-12-22).\n\n_2026-12-22T21:03:05Z_ — Batch 1 READY PR #17641 (Refs #17640, head `a5827d95e026`, 12 pure-`literal` Python scripts / 23 literal sites drained [10/12 files -> 0] via canonical CODATA/AME/registry imports and exact Bloch–Wigner/Fraction expressions, KG-UPDATE PASS). Rolling into Batch 2.\n\n_2026-12-22T21:15:15Z_ — Batch 2 READY PR #17645 (Refs #17640, head `32f7fec3cbe3`, 13 pure-`literal` scripts / **51 literal sites drained** [12/13 -> 0, incl. all 27 AME2020 entries in `all-elements-knot-table.py`]; cumulative **25 scripts, 74 literal sites** drained across #17641 + #17645, KG-UPDATE PASS). Rolling into Batch 3.\n\n_2026-12-22T21:27:52Z_ — Batch 3 READY PR #17661 (Refs #17640, head `7b2755c36be6`, 11 pure-`literal` scripts / **100 literal sites drained** [9/11 -> 0, incl. `generate-appendix-table-v2.py` 56->0 & `generate-appendix-table.py` 29->2]; cumulative **36 scripts, 174 literal sites** drained across #17641, #17645, #17661, KG-UPDATE PASS). Rolling into Batch 4.\n\n_2026-12-22T21:41:00Z_ — Batch 4 READY PR #17673 (Refs #17640, head `d997677199c6`, 15 pure-`literal` scripts / **24 literal sites -> 0**; cumulative **51 scripts, 198 literal sites** drained across #17641, #17645, #17661, #17673, KG-UPDATE PASS). Rolling into Batch 5 (canonical CODATA/AME/sibling-witness/closed-form conversions)."
+}

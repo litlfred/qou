@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-m3fu",
+  "dcterms:title": "mu3 follow-ups: retire the 0.297 / 1.585 literals and the remaining |chi| probes",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T21:50:00Z",
+  "dcterms:modified": "2026-12-22T21:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m3fu--mu3-follow-ups-retire-the-0297-literals-and-abs-chi-probes.md"
+  },
+  "dcterms:description": "PR #17562 is merged: the signed cyclic tr_M under convention D gives c3 = 0.19153 MeV and r* = 2.458. Several places still need the same change:\n\n- About nine other mu3/deltalambda probes still use sum y|chi| or the 0.297 literal.\n- convention_systematic_audit_probe.py still labels |chi| as canonical and has a stale \"0.0000 %\" docstring.\n- 29 Lean files mention 0.297 or 1.585.\n\nThe full list is in computations/deltalambda/mu3-signed-trace-rerun.result.md. Any change to a number in the paper or in Lean needs an owner card first."
+}

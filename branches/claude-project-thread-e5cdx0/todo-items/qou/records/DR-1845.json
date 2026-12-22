@@ -1,0 +1,124 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1845",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Two disproved mass-theory conjectures are replaced by the proved propositions; merging needs another tap",
+  "decides": "Add two proofs and replace the two conjectures they disprove?",
+  "statement": "Two disproved mass-theory conjectures are replaced by what is proved: the brane-tower truncation conjecture is retired in favour of `prop:cell-depth-truncation` (now proved in Lean on the Hecke algebra, stated in characteristic 0 with q not a root of unity), and the shadow-price conjecture for the mass-formula coefficients is replaced by `prop:partition-shadow-prices`. Old text goes to fsh-guts. The mass-formula regime-switching conjecture stays. Merging the PR needs another tap.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "accuracy",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Add proofs, replace both conjectures",
+      "chosen": true
+    },
+    {
+      "label": "Same, and retire the mass-formula fit",
+      "chosen": false
+    },
+    {
+      "label": "Add the two proofs only",
+      "chosen": false
+    },
+    {
+      "label": "Change nothing",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L17",
+      "url": "https://github.com/litlfred/qou/blob/3968246c1/docs/coordination/owner-rulings.md#L17",
+      "quote": "Add proofs, replace both conjectures"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBu8g5vjLTfgvUTijndjf7S"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-1p1l"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-3f2n"
+    },
+    {
+      "kind": "file",
+      "ref": "beans qou-1p1l, qou-3f2n; `fsh-guts/retired-blocks/mass-theory-2026-12-22/`"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 17"
+    }
+  ],
+  "summary": "Two disproved mass-theory conjectures are replaced by the proved propositions; merging needs another tap",
+  "createdAt": "2026-12-22",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L17",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

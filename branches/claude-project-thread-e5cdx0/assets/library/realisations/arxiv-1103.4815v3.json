@@ -1,0 +1,56 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1103.4815v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1103.4815v3#def-sec-019-01",
+    "kind": "definition",
+    "status": "none",
+    "pages": "59-62",
+    "block": "def-sec-019-01"
+   },
+   {
+    "claim": "arxiv-1103.4815v3#def-sec-019-02",
+    "kind": "definition",
+    "status": "none",
+    "pages": "59-62",
+    "block": "def-sec-019-02"
+   },
+   {
+    "claim": "arxiv-1103.4815v3#def-sec-019-03",
+    "kind": "definition",
+    "status": "none",
+    "pages": "59-62",
+    "block": "def-sec-019-03"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/0139b21ef74dda3ac5d5077aa5359084d5cfa889/folio/quantum-observable-universe/lean/MathlibExt"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Four equivalent versions of nonabelian gerbes",
+  "reference": "nikolaus-waldorf2013",
+  "authors": [
+   "Thomas Nikolaus",
+   "Konrad Waldorf"
+  ],
+  "issued": "2013",
+  "container": "Pacific Journal of Mathematics",
+  "url": "https://arxiv.org/abs/1103.4815"
+ }
+}

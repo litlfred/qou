@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/translationSource/ar/quantum-universes.po.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-e5cdx0",
+    "sha": "0139b21ef74dda3ac5d5077aa5359084d5cfa889",
+    "pr": "claude/project-thread-e5cdx0",
+    "run": "51160963712"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/quantum-universes.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "quantum-universes (ar)",
+      "description": "The ar gettext catalogue of the strings quantum-universes holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/quantum-universes.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    }
+  ]
+}

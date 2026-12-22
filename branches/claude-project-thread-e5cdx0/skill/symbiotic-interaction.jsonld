@@ -1,0 +1,24 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/symbiotic-interaction.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-e5cdx0",
+    "sha": "0139b21ef74dda3ac5d5077aa5359084d5cfa889",
+    "pr": "claude/project-thread-e5cdx0",
+    "run": "51160963712"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/symbiotic-interaction",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "symbiotic-interaction",
+      "title": "Migration Notice",
+      "instructionsPath": "skills/local/symbiotic-interaction.md",
+      "instructionLines": 4,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": true
+    }
+  ]
+}
