@@ -121,7 +121,12 @@ if '--provenance' in sys.argv:
      'panels': W,
      'generatedAt': today.strftime('%Y-%m-%dT%H:%M:%SZ'),
      'generatedBy': gen + ' --provenance',
-     'generatedWith': f"Generated with: {gen} at {commit[:7]}, W(3,3;m) for m = 1, 2, 3, Goldman-Kauffman signed conductances, exact rationals; R_eff = " + ', '.join(w['r_eff'] for w in W) + f"; no random seed; output sha256 {sha(svg)[:12]}; {today.date()}.",
+     'generatedWith': None,
     }
+    # Same line as simulators/lib/figure-provenance.js generatedWith(), which the checker compares.
+    fv = lambda v: ('on' if v else 'off') if isinstance(v, bool) else (','.join(map(str, v)) if isinstance(v, list) else str(v))
+    g = rec['generator']; pl = ', '.join(f"{k} = {fv(rec['params'][k])}" for k in sorted(rec['params']))
+    rec['generatedWith'] = '; '.join([f"Generated with: {g['title']}, {pl}", f"{g['path']} at {g['commit'][:7]} ({g['engine']})",
+        'no random seed', f"output sha256 {rec['output']['sha256'][:12]}", rec['generatedAt'][:10]]) + '.'
     json.dump(rec, open(QOU / 'figures/collision-network-class.provenance.json', 'w'), indent=2, ensure_ascii=False)
 print([w['r_eff'] for w in W])
