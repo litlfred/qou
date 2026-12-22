@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-7qhxct/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-7qhxct/_build-record.json"
+      },
+      "slug": "claude-project-thread-7qhxct",
+      "branch": "claude/project-thread-7qhxct",
+      "commit": "de7eacda0c51225da54cab6257cfd46701f7f79c",
+      "builtAt": "2026-12-22T12:23:49Z",
+      "pr": 17092,
+      "title": "Borromean rings: volume 8G from two ideal octahedra, proved in Lean (#17029)"
+    },
+    {
       "@id": "./claude-project-thread-1nclwx/",
       "@type": [
         "prov:Entity",
