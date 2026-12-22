@@ -97,7 +97,7 @@ import _path_bridge  # noqa: E402, F401
 from q_parameter import q_at  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 Q0 = q_at(mp.mp.dps)
 H = Q0 - 1 / Q0
