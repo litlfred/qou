@@ -724,6 +724,8 @@ export default chapter({
         "least-action-principle",
         "max-plus-composition",
         "max-plus-composition-proof",
+        "positive-word-degree",
+        "positive-word-degree-proof",
         "least-action-families",
         "dirac-power-expansion-action-terms",
         "canonical-action-obstruction",
