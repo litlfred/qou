@@ -41,3 +41,30 @@ Re-measured on main c7b77f9d95: 39 term-mode candidates (`lean-self-assuming-aud
 - `prop:isovector-chiral-residue`: text now states the assumption the Lean carries.
 - `conj:root-of-unity-truncation`, magic-A binding: already conjectures, no change.
 Branch claude/project-thread-e5cdx0-assumed-lean, head 15216947770c, no PR until the owner answers the card. The rest are library lemmas no block cites, mostly congruence helpers; they were listed, not each adjudicated.
+
+### Second batch, 2026-12-22: the library lemmas that no block cites
+
+Branch `claude/project-thread-e5cdx0-assumed-lean`, head 112a7c4c95 (on main a9e6d1d5a1). The audits are
+candidate lists, so each verdict below comes from reading the statement, its hypotheses and its uses.
+
+- **Proved instead of assumed:** `nuclear_spin_parity` (now assumes only that 2J occurs in the spin-1/2
+  tensor product); `graded_hecke_energy_work_bound` (was satisfied by N = 0; now a finite set of at most
+  l + 1 grades contains the support, still conditional on `GradedMarkovTraceDescent`);
+  `sym_trace_ordering_independent` (new on main; now proved for the real idempotent of H_{n+1}(q), any n,
+  in `HeckeTemperleyLieb/SymmetricChannelWrithe.lean`).
+- **Superseded stubs, marked; retirement is on the owner card:** `skein_polynomial_transfer_matrix`,
+  `em_coupling_projection` (snake-case files in `lean/QOU/MassTheory/`). Their blocks already cite real proofs.
+- **Comment claimed more than the statement, corrected:** `wedderburn_weights_q_only`,
+  `t_beta_markov_min_norm_value_substrate`, `rank_formula`, `bar_markov_step` (full statement:
+  `MarkovTraceSymmetries.mirror_law`), `electron_period_is_base`, `cleared_trace_eq_of_witness`,
+  `InSymmetricIdempotent` (true for every x).
+- **Conditional on a named class or structure, and says so, no change:** `sw_period_eq_residue_sum`,
+  `opening_eq_holonomy_of_conj`, `tannaka_krein_isomorphism`, `qbeta_shadow_anchors_of_class`,
+  `mirror3d3d_four_loop_value`, `dominant_ne_trivial_rep`, `archimedean_agreement_of_sameElement`,
+  `beta_mul_h_eq_neg_C`, `fullTwist_commutes`, `qbeta_is_trace_mass_difference`,
+  `finite_slice_eq_piecewiseAffine`, `factor_diff_eq`, `chiralLightQuarkMassLaws_extraction`,
+  `bar_commutes_gen`, `kappa_vanishes_iff_chi`, `phi_d_at_one_dim_irrep`,
+  `t_beta_markov_min_frobenius_collapse_substrate`. These remain open inputs, not proofs.
+- **True small lemmas or congruences whose hypotheses are in the statement, no change:** the rest.
+  They will keep appearing in the audits; that is expected.
+- `MassCoefficientShadowPrice.shadow_price_weight_form` goes when PR 17515 merges.
