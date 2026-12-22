@@ -19,7 +19,7 @@
     "papers/quantum-observable-universe/blocks/def-quantum-pressure",
     "papers/quantum-observable-universe/blocks/prop-q-game-of-life",
     "papers/quantum-observable-universe/blocks/rem-markov-trace-gibbs-free-energy",
-    "papers/quantum-observable-universe/blocks/thm-weak-kms-passivity-and-neutron-lifetime"
+    "papers/quantum-observable-universe/blocks/prop-weak-kms-passivity-and-neutron-lifetime"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-entropy",
   "cites": [

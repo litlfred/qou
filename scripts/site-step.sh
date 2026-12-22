@@ -44,6 +44,9 @@
 #              (qou.json `lean-docs`), so the site never builds Lean. With
 #              QOU_LEAN_RENDERER=verso, the Verso tool once it exists (owner
 #              ruling 2026-11-24, "2 verso"; route verso/<package>/).
+#              Also /en/lean/without-blocks/: the modules no content block names,
+#              by subject (owner, 2026-12-22, DR-1177;
+#              scripts/build-lean-unlisted-pages.py).
 #   realisations (site) each library entry's cited results beside their L2 and
 #              L3 forms, assets/library/realisations/<doc-id>.json, which the
 #              library entry pages and the bibliography read (folio-assistant-sci
@@ -333,8 +336,11 @@ lean)
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lean | Quantum Observable Universe</title></head>
 <body><main class="fa-page-main"><h1>Lean</h1>
 <p>One Lean knowledge graph per Lake package. A declaration one package uses from another links to that package's graph, and a declaration that formalizes a content block links to that block in its paper.</p>
-<ul>$LIST</ul></main></body></html>
+<ul>$LIST</ul>
+<p>Some modules are not named by any block of a paper: <a href="without-blocks/">the list, by subject</a>.</p></main></body></html>
 HTML
+    python3 -I scripts/build-lean-unlisted-pages.py --out "$DIR/en/lean/without-blocks" \
+      --lean-site "$DIR/en/lean" --ref "${SITE_COMMIT:-$(git rev-parse HEAD)}"
     ;;
   verso)
     VERSO="$PLAT/folio-assistant-sci/tools/verso-render/verso-render.ts"

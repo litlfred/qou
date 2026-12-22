@@ -1,35 +1,48 @@
 {
   "engine": "python+sympy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-06-01T12:56:15.658008+00:00",
-  "commitSha": "85bf4f09823494cfada14cbae0368d2778f62ded",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T15:48:21.964694+00:00",
+  "commitSha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
   "assertions": [
     {
       "name": "phi8_universal_M7_across_all_10_pairs",
-      "computed": 1,
+      "computed": 0,
       "expected": 1,
-      "passed": true,
+      "passed": false,
       "tolerance": 0,
       "source": "PR #1625 Track 1 mechanism doc; level-2 SU(2) Wenzl annihilator."
     }
   ],
-  "allPassed": true,
-  "durationMs": 30201,
+  "allPassed": false,
+  "durationMs": 28539,
   "computation": "qbeta-habiro-all-10-pairs-phi8-universality",
   "scriptFile": "qbeta_habiro_all_10_pairs_phi8_universality.py",
-  "scriptHash": "6141de4b641f",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "0df33882d721",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_habiro_all_10_pairs_phi8_universality.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_habiro_all_10_pairs_phi8_universality.py"
   },
   "description": "Φ_8 universality probe across ALL 10 distinct pair-differences (X − Y) with X, Y ∈ {p, n, D, ³He, ⁴He}. For each pair, compute Δa_m = a_m(X) − a_m(Y), build the prefix sums S_M = Σ_{m=0..M} Δa_m·(u;u)_m, factor over ℤ[u], and identify M_first_Φ_8 — the smallest M at which Φ_8(u) = u^4 + 1 first divides S_M. Prediction (per PR #1625 Track 1 + Wenzl-annihilator mechanism): M_first_Φ_8 = 7 universally. The (n − p) isospin-doublet pair additionally scans (u²−1) = Φ_1·Φ_2 multiplicity to verify coexistence with the PR #1579 doublet factor.",
   "contentBlock": "prop:full-pole-structure-mass-trace",
@@ -51,71 +64,71 @@
       "rows": [
         {
           "M": 0,
-          "deg_S_M": -1,
+          "deg_S_M": 0,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": 0,
-          "S_M_factored": "0"
+          "S_M_factored": "-6"
         },
         {
           "M": 1,
           "deg_S_M": 2,
           "phi8_multiplicity": 0,
-          "phi1phi2_multiplicity": 1,
-          "S_M_factored": "-10*(check_q - 1)*(check_q + 1)"
+          "phi1phi2_multiplicity": 0,
+          "S_M_factored": "-6*(14*u**2 - 13)"
         },
         {
           "M": 2,
           "deg_S_M": 5,
           "phi8_multiplicity": 0,
-          "phi1phi2_multiplicity": 1,
-          "S_M_factored": "-(check_q - 1)*(check_q + 1)*(64*check_q**3 + 5*check_q**2 + 4*check_q - 63)"
+          "phi1phi2_multiplicity": 0,
+          "S_M_factored": "-2*(u**2 + u + 1)*(175*u**3 - 161*u**2 - 176*u + 163)"
         },
         {
           "M": 3,
           "deg_S_M": 9,
           "phi8_multiplicity": 0,
-          "phi1phi2_multiplicity": 1,
-          "S_M_factored": "-(check_q - 1)*(check_q + 1)*(131*check_q**7 + 12*check_q**6 + 17*check_q**5 - 114*check_q**4 - 125*check_q**3 - 12*check_q**2 - 13*check_q + 114)"
+          "phi1phi2_multiplicity": 0,
+          "S_M_factored": "-2*(u**2 + u + 1)*(338*u**7 - 294*u**6 - 345*u**5 + 307*u**4 - 337*u**3 + 295*u**2 + 343*u - 306)"
         },
         {
           "M": 4,
           "deg_S_M": 14,
           "phi8_multiplicity": 0,
-          "phi1phi2_multiplicity": 1,
-          "S_M_factored": "-(check_q - 1)*(check_q + 1)*(92*check_q**12 + 22*check_q**11 + 22*check_q**10 - 66*check_q**9 - 87*check_q**8 - 102*check_q**7 - 36*check_q**6 + 56*check_q**5 + 70*check_q**4 + 86*check_q**3 + 14*check_q**2 + 14*check_q - 75)"
+          "phi1phi2_multiplicity": 0,
+          "S_M_factored": "-(u**2 + u + 1)*(686*u**12 - 579*u**11 - 670*u**10 + 587*u**9 - 677*u**8 - 112*u**7 + 1260*u**6 + 82*u**5 - 598*u**4 + 693*u**3 - 588*u**2 - 673*u + 591)"
         },
         {
           "M": 5,
           "deg_S_M": 20,
           "phi8_multiplicity": 0,
-          "phi1phi2_multiplicity": 1,
-          "S_M_factored": "-(check_q - 1)*(check_q + 1)*(18*check_q**18 + 10*check_q**17 + 11*check_q**16 - 5*check_q**15 - 11*check_q**14 - 18*check_q**13 - 32*check_q**12 - check_q**11 - check_q**10 + 25*check_q**9 + 16*check_q**8 + 29*check_q**7 - 3*check_q**6 - 6*check_q**5 - 10*check_q**4 - 17*check_q**3 - 3*check_q**2 - 7*check_q + 15)"
+          "phi1phi2_multiplicity": 0,
+          "S_M_factored": "-(u**2 - u + 1)*(u**2 + u + 1)*(375*u**16 + 70*u**15 - 654*u**14 - 421*u**13 - 132*u**12 + 222*u**11 + 631*u**10 + 771*u**9 + 184*u**8 - 534*u**7 - 640*u**6 - 399*u**5 - 118*u**4 + 242*u**3 + 661*u**2 + 49*u - 305)"
         },
         {
           "M": 6,
-          "deg_S_M": 25,
+          "deg_S_M": 27,
           "phi8_multiplicity": 0,
-          "phi1phi2_multiplicity": 1,
-          "S_M_factored": "-u**15*(check_q - 1)*(check_q + 1)*(check_q**8 + 2*check_q**7 + 2*check_q**6 + 2*check_q**5 + 4*check_q**4 - 2*check_q**3 + 2*check_q**2 - 2*check_q + 1)"
+          "phi1phi2_multiplicity": 0,
+          "S_M_factored": "-(u**2 - u + 1)*(u**2 + u + 1)*(107*u**23 + 28*u**22 - 183*u**21 - 120*u**20 - 42*u**19 + 54*u**18 + 175*u**17 + 107*u**16 + 23*u**15 + 42*u**14 - 52*u**13 - 61*u**12 - 75*u**11 - 117*u**10 - 40*u**9 - 49*u**8 + 42*u**7 + 180*u**6 + 123*u**5 + 39*u**4 - 55*u**3 - 189*u**2 - 23*u + 88)"
         },
         {
           "M": 7,
-          "deg_S_M": 25,
+          "deg_S_M": 35,
           "phi8_multiplicity": 0,
-          "phi1phi2_multiplicity": 1,
-          "S_M_factored": "-u**15*(check_q - 1)*(check_q + 1)*(check_q**8 + 2*check_q**7 + 2*check_q**6 + 2*check_q**5 + 4*check_q**4 - 2*check_q**3 + 2*check_q**2 - 2*check_q + 1)"
+          "phi1phi2_multiplicity": 0,
+          "S_M_factored": "-(u**2 - u + 1)*(u**2 + u + 1)*(15*u**31 + 6*u**30 - 23*u**29 - 24*u**28 - 8*u**27 + 16*u**26 + 23*u**25 + 25*u**24 - 14*u**23 - 23*u**22 + 16*u**21 + 15*u**20 + 3*u**19 - 3*u**18 - 26*u**17 - 31*u**16 - 5*u**15 + 7*u**14 + 25*u**13 + 19*u**12 + 6*u**11 - 10*u**10 - 5*u**9 + 22*u**8 + 4*u**7 - 24*u**6 - 18*u**5 - 8*u**4 - u**3 + 29*u**2 + 8*u - 14)"
         },
         {
           "M": 8,
-          "deg_S_M": 25,
+          "deg_S_M": 44,
           "phi8_multiplicity": 0,
-          "phi1phi2_multiplicity": 1,
-          "S_M_factored": "-u**15*(check_q - 1)*(check_q + 1)*(check_q**8 + 2*check_q**7 + 2*check_q**6 + 2*check_q**5 + 4*check_q**4 - 2*check_q**3 + 2*check_q**2 - 2*check_q + 1)"
+          "phi1phi2_multiplicity": 0,
+          "S_M_factored": "-u**8*(u**8 + 1)*(u**2 - u + 1)*(u**2 + u + 1)*(u**4 - u**2 + 1)*(u**8 - u**4 + 1)*(u**12 - 3*u**8 + 5*u**4 - 2)"
         }
       ],
       "M_first_phi8": null,
       "M_first_phi8_squared": null,
-      "M_first_phi1phi2": 1,
+      "M_first_phi1phi2": null,
       "boundary_analysis": {},
       "M_common": 8
     },
@@ -139,63 +152,63 @@
           "deg_S_M": 0,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "28"
+          "S_M_factored": "184"
         },
         {
           "M": 1,
           "deg_S_M": 2,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "2*(499*check_q**2 + 16*check_q - 501)"
+          "S_M_factored": "4*(1247*u**2 - 1201)"
         },
         {
           "M": 2,
           "deg_S_M": 5,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "10512*check_q**5 + 315*check_q**4 - 10172*check_q**3 - 10484*check_q**2 - 308*check_q + 10165"
+          "S_M_factored": "42514*u**5 + 1665*u**4 - 40910*u**3 - 42460*u**2 - 1604*u + 40979"
         },
         {
           "M": 3,
           "deg_S_M": 9,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "48489*check_q**9 + 2406*check_q**8 - 45892*check_q**7 - 48194*check_q**6 - 50684*check_q**5 + 43506*check_q**4 + 45726*check_q**3 + 48306*check_q**2 + 2393*check_q - 46028"
+          "S_M_factored": "174197*u**9 + 10642*u**8 - 164384*u**7 - 173422*u**6 - 184010*u**5 + 154632*u**4 + 164384*u**3 + 173422*u**2 + 9813*u - 165090"
         },
         {
           "M": 4,
           "deg_S_M": 14,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "120599*check_q**14 + 8772*check_q**13 - 111464*check_q**12 - 119729*check_q**11 - 128316*check_q**10 - 16799*check_q**9 + 102810*check_q**8 + 231120*check_q**7 + 127503*check_q**6 + 16022*check_q**5 - 103772*check_q**4 - 111557*check_q**3 - 119674*check_q**2 - 7797*check_q + 112310"
+          "S_M_factored": "403493*u**14 + 31547*u**13 - 371330*u**12 - 399622*u**11 - 430508*u**10 - 60754*u**9 + 341406*u**8 + 770022*u**7 + 428327*u**6 + 56089*u**5 - 344118*u**4 - 370400*u**3 - 401312*u**2 - 26882*u + 374226"
         },
         {
           "M": 5,
           "deg_S_M": 20,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "178675*check_q**20 + 16645*check_q**19 - 160687*check_q**18 - 176010*check_q**17 - 192614*check_q**16 - 31788*check_q**15 - 34185*check_q**14 + 320608*check_q**13 + 351107*check_q**12 + 205514*check_q**11 + 45778*check_q**10 - 129266*check_q**9 - 320961*check_q**8 - 351602*check_q**7 - 27281*check_q**6 - 29492*check_q**5 + 146834*check_q**4 + 161065*check_q**3 + 176487*check_q**2 + 14358*check_q - 163157"
+          "S_M_factored": "576715*u**20 + 53915*u**19 - 515520*u**18 - 567838*u**17 - 620974*u**16 - 104436*u**15 - 113564*u**14 + 1031783*u**13 + 1129027*u**12 + 664943*u**11 + 149341*u**10 - 413424*u**9 - 1031570*u**8 - 1132282*u**7 - 88730*u**6 - 97105*u**5 + 471694*u**4 + 517860*u**3 + 568473*u**2 + 46584*u - 524708"
         },
         {
           "M": 6,
           "deg_S_M": 27,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "163204*check_q**27 + 19107*check_q**26 - 142266*check_q**25 - 159335*check_q**24 - 178066*check_q**23 - 35456*check_q**22 - 39025*check_q**21 + 120314*check_q**20 + 298447*check_q**19 + 334015*check_q**18 + 209898*check_q**17 + 70483*check_q**16 - 248831*check_q**15 - 279288*check_q**14 - 312839*check_q**13 - 349922*check_q**12 - 64210*check_q**11 + 92521*check_q**10 + 267754*check_q**9 + 300006*check_q**8 + 172381*check_q**7 + 29336*check_q**6 + 32390*check_q**5 - 127550*check_q**4 - 143091*check_q**3 - 160123*check_q**2 - 15714*check_q + 145888"
+          "S_M_factored": "535837*u**27 + 61248*u**26 - 470249*u**25 - 522807*u**24 - 581438*u**23 - 111187*u**22 - 123208*u**21 + 396943*u**20 + 979030*u**19 + 1092175*u**18 + 681255*u**17 + 225809*u**16 - 820756*u**15 - 916447*u**14 - 1022466*u**13 - 1146059*u**12 - 206179*u**11 + 306209*u**10 + 879615*u**9 + 985770*u**8 + 564994*u**7 + 95462*u**6 + 106362*u**5 - 420770*u**4 - 471488*u**3 - 527460*u**2 - 51309*u + 481298"
         },
         {
           "M": 7,
           "deg_S_M": 35,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "90867*check_q**35 + 13329*check_q**34 - 75977*check_q**33 - 87498*check_q**32 - 100395*check_q**31 - 23830*check_q**30 - 26862*check_q**29 + 60472*check_q**28 + 70012*check_q**27 + 171804*check_q**26 + 197299*check_q**25 + 134840*check_q**24 - 27985*check_q**23 - 124177*check_q**22 - 143417*check_q**21 - 256231*check_q**20 - 203310*check_q**19 - 141889*check_q**18 + 20115*check_q**17 + 115213*check_q**16 + 224122*check_q**15 + 167032*check_q**14 + 191874*check_q**13 + 129002*check_q**12 - 34626*check_q**11 - 131542*check_q**10 - 151704*check_q**9 - 83445*check_q**8 - 95826*check_q**7 - 18969*check_q**6 - 21497*check_q**5 + 66703*check_q**4 + 76975*check_q**3 + 88354*check_q**2 + 10367*check_q - 79172"
+          "S_M_factored": "334913*u**35 + 45213*u**34 - 285745*u**33 - 320988*u**32 - 373513*u**31 - 84563*u**30 - 88134*u**29 + 234128*u**28 + 277974*u**27 + 642669*u**26 + 725733*u**25 + 483921*u**24 - 131090*u**23 - 486874*u**22 - 553107*u**21 - 965091*u**20 - 741861*u**19 - 500332*u**18 + 104426*u**17 + 467669*u**16 + 850483*u**15 + 627497*u**14 + 703740*u**13 + 448017*u**12 - 157616*u**11 - 508255*u**10 - 576195*u**9 - 304738*u**8 - 345880*u**7 - 56060*u**6 - 62499*u**5 + 248180*u**4 + 286590*u**3 + 320705*u**2 + 31781*u - 290914"
         },
         {
           "M": 8,
           "deg_S_M": 44,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "28805*check_q**44 + 5324*check_q**43 - 22551*check_q**42 - 26900*check_q**41 - 32090*check_q**40 - 9294*check_q**39 - 10757*check_q**38 + 16352*check_q**37 + 19648*check_q**36 + 23578*check_q**35 + 57125*check_q**34 + 67943*check_q**33 + 22812*check_q**32 - 2136*check_q**31 - 31900*check_q**30 - 67379*check_q**29 - 80673*check_q**28 - 67252*check_q**27 - 50997*check_q**26 - 31386*check_q**25 + 20894*check_q**24 + 54469*check_q**23 + 94335*check_q**22 + 83841*check_q**21 + 70997*check_q**20 + 26595*check_q**19 + 2368*check_q**18 - 26647*check_q**17 - 61154*check_q**16 - 73231*check_q**15 - 58538*check_q**14 - 40871*check_q**13 - 19584*check_q**12 + 34736*check_q**11 + 41702*check_q**10 + 21067*check_q**9 + 25285*check_q**8 + 30108*check_q**7 + 6916*check_q**6 + 8155*check_q**5 - 19247*check_q**4 - 23063*check_q**3 - 27591*check_q**2 - 3977*check_q + 24191"
+          "S_M_factored": "139423*u**44 + 20987*u**43 - 114655*u**42 - 131713*u**41 - 148239*u**40 - 39088*u**39 - 50368*u**38 + 82428*u**37 + 94778*u**36 + 123183*u**35 + 288750*u**34 + 337038*u**33 + 110028*u**32 - 24980*u**31 - 172807*u**30 - 348159*u**29 - 418321*u**28 - 339829*u**27 - 255597*u**26 - 149363*u**25 + 128550*u**24 + 296677*u**23 + 495570*u**22 + 438844*u**21 + 358343*u**20 + 131660*u**19 - 866*u**18 - 158962*u**17 - 326895*u**16 - 391226*u**15 - 307043*u**14 - 204423*u**13 - 95591*u**12 + 187664*u**11 + 222594*u**10 + 117926*u**9 + 145494*u**8 + 158617*u**7 + 34648*u**6 + 31310*u**5 - 113398*u**4 - 123665*u**3 - 140226*u**2 - 14926*u + 126012"
         }
       ],
       "M_first_phi8": null,
@@ -224,77 +237,69 @@
           "deg_S_M": 0,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "28"
+          "S_M_factored": "190"
         },
         {
           "M": 1,
           "deg_S_M": 2,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "4*(252*check_q**2 + 8*check_q - 253)"
+          "S_M_factored": "2*(2536*u**2 - 2441)"
         },
         {
           "M": 2,
           "deg_S_M": 5,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "4*(2644*check_q**5 + 80*check_q**4 - 2558*check_q**3 - 2638*check_q**2 - 78*check_q + 2557)"
+          "S_M_factored": "42864*u**5 + 1693*u**4 - 41234*u**3 - 42808*u**2 - 1630*u + 41305"
         },
         {
           "M": 3,
           "deg_S_M": 9,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "2*(24310*check_q**9 + 1209*check_q**8 - 23003*check_q**7 - 24160*check_q**6 - 25413*check_q**5 + 21804*check_q**4 + 22919*check_q**3 + 24216*check_q**2 + 1203*check_q - 23071)"
+          "S_M_factored": "174873*u**9 + 10730*u**8 - 164986*u**7 - 174086*u**6 - 184760*u**5 + 155162*u**4 + 164986*u**3 + 174086*u**2 + 9887*u - 165702"
         },
         {
           "M": 4,
           "deg_S_M": 14,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "120691*check_q**14 + 8794*check_q**13 - 111534*check_q**12 - 119817*check_q**11 - 128425*check_q**10 - 16835*check_q**9 + 102861*check_q**8 + 231278*check_q**7 + 127609*check_q**6 + 16052*check_q**5 - 103828*check_q**4 - 111629*check_q**3 - 119763*check_q**2 - 7811*check_q + 112385"
+          "S_M_factored": "404179*u**14 + 31654*u**13 - 371893*u**12 - 400284*u**11 - 431268*u**10 - 60956*u**9 + 341877*u**8 + 771252*u**7 + 429071*u**6 + 56266*u**5 - 344611*u**4 - 370968*u**3 - 401982*u**2 - 26964*u + 374817"
         },
         {
           "M": 5,
           "deg_S_M": 20,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "178693*check_q**20 + 16655*check_q**19 - 160694*check_q**18 - 176025*check_q**17 - 192636*check_q**16 - 31801*check_q**15 - 34206*check_q**14 + 320625*check_q**13 + 351138*check_q**12 + 205540*check_q**11 + 45795*check_q**10 - 129262*check_q**9 - 320980*check_q**8 - 351637*check_q**7 - 27288*check_q**6 - 29503*check_q**5 + 146841*check_q**4 + 161075*check_q**3 + 176505*check_q**2 + 14365*check_q - 163172"
+          "S_M_factored": "577090*u**20 + 53985*u**19 - 515799*u**18 - 568189*u**17 - 621385*u**16 - 104565*u**15 - 113719*u**14 + 1032355*u**13 + 1129710*u**12 + 665402*u**11 + 149516*u**10 - 413586*u**9 - 1032144*u**8 - 1132973*u**7 - 88827*u**6 - 97213*u**5 + 471932*u**4 + 518151*u**3 + 568829*u**2 + 46633*u - 525013"
         },
         {
           "M": 6,
           "deg_S_M": 27,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "163204*check_q**27 + 19107*check_q**26 - 142265*check_q**25 - 159333*check_q**24 - 178065*check_q**23 - 35456*check_q**22 - 39023*check_q**21 + 120310*check_q**20 + 298445*check_q**19 + 334015*check_q**18 + 209897*check_q**17 + 70485*check_q**16 - 248832*check_q**15 - 279288*check_q**14 - 312839*check_q**13 - 349922*check_q**12 - 64210*check_q**11 + 92521*check_q**10 + 267754*check_q**9 + 300006*check_q**8 + 172381*check_q**7 + 29336*check_q**6 + 32390*check_q**5 - 127550*check_q**4 - 143091*check_q**3 - 160123*check_q**2 - 15714*check_q + 145888"
+          "S_M_factored": "535944*u**27 + 61276*u**26 - 470325*u**25 - 522899*u**24 - 581556*u**23 - 111225*u**22 - 123258*u**21 + 396984*u**20 + 979186*u**19 + 1092378*u**18 + 681401*u**17 + 225897*u**16 - 820860*u**15 - 916583*u**14 - 1022633*u**13 - 1146286*u**12 - 206252*u**11 + 306223*u**10 + 879740*u**9 + 985940*u**8 + 565104*u**7 + 95492*u**6 + 106407*u**5 - 420832*u**4 - 471566*u**3 - 527561*u**2 - 51332*u + 481386"
         },
         {
           "M": 7,
           "deg_S_M": 35,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(90867*check_q**31 + 13329*check_q**30 - 75977*check_q**29 - 87498*check_q**28 - 191262*check_q**27 - 37159*check_q**26 + 49115*check_q**25 + 147970*check_q**24 + 261274*check_q**23 + 208963*check_q**22 + 148185*check_q**21 - 13128*check_q**20 - 289258*check_q**19 - 333140*check_q**18 - 291600*check_q**17 - 243107*check_q**16 + 85946*check_q**15 + 191251*check_q**14 + 311714*check_q**13 + 358322*check_q**12 + 138175*check_q**11 - 24219*check_q**10 - 119840*check_q**9 - 229320*check_q**8 - 172801*check_q**7 - 107323*check_q**6 - 31864*check_q**5 + 145875*check_q**4 + 76975*check_q**3 + 88354*check_q**2 + 10367*check_q - 79172)"
+          "S_M_factored": "334928*u**35 + 45219*u**34 - 285753*u**33 - 321006*u**32 - 373529*u**31 - 84565*u**30 - 88142*u**29 + 234145*u**28 + 277975*u**27 + 642687*u**26 + 725758*u**25 + 483938*u**24 - 131085*u**23 - 486885*u**22 - 553114*u**21 - 965110*u**20 - 741889*u**19 - 500359*u**18 + 104420*u**17 + 467664*u**16 + 850509*u**15 + 627513*u**14 + 703766*u**13 + 448048*u**12 - 157611*u**11 - 508267*u**10 - 576214*u**9 - 304748*u**8 - 345895*u**7 - 56063*u**6 - 62510*u**5 + 248187*u**4 + 286597*u**3 + 320720*u**2 + 31789*u - 290928"
         },
         {
           "M": 8,
           "deg_S_M": 44,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(28805*check_q**40 + 5324*check_q**39 - 22551*check_q**38 - 26900*check_q**37 - 60895*check_q**36 - 14618*check_q**35 + 11794*check_q**34 + 43252*check_q**33 + 80543*check_q**32 + 38196*check_q**31 + 45331*check_q**30 + 24691*check_q**29 - 57731*check_q**28 - 40332*check_q**27 - 77231*check_q**26 - 92070*check_q**25 - 22942*check_q**24 - 26920*check_q**23 + 26234*check_q**22 + 60685*check_q**21 + 43838*check_q**20 + 81390*check_q**19 + 68101*check_q**18 + 23158*check_q**17 + 27155*check_q**16 - 54797*check_q**15 - 65733*check_q**14 - 49806*check_q**13 - 88307*check_q**12 - 18435*check_q**11 + 7195*check_q**10 + 8935*check_q**9 + 68723*check_q**8 + 53171*check_q**7 + 34507*check_q**6 + 12132*check_q**5 - 43438*check_q**4 - 23063*check_q**3 - 27591*check_q**2 - 3977*check_q + 24191)"
+          "S_M_factored": "139424*u**44 + 20987*u**43 - 114655*u**42 - 131713*u**41 - 148242*u**40 - 39088*u**39 - 50368*u**38 + 82428*u**37 + 94785*u**36 + 123183*u**35 + 288750*u**34 + 337038*u**33 + 110020*u**32 - 24980*u**31 - 172807*u**30 - 348159*u**29 - 418309*u**28 - 339829*u**27 - 255597*u**26 - 149363*u**25 + 128540*u**24 + 296677*u**23 + 495570*u**22 + 438844*u**21 + 358354*u**20 + 131660*u**19 - 866*u**18 - 158962*u**17 - 326902*u**16 - 391226*u**15 - 307043*u**14 - 204423*u**13 - 95586*u**12 + 187664*u**11 + 222594*u**10 + 117926*u**9 + 145492*u**8 + 158617*u**7 + 34648*u**6 + 31310*u**5 - 113398*u**4 - 123665*u**3 - 140226*u**2 - 14926*u + 126012"
         }
       ],
-      "M_first_phi8": 7,
+      "M_first_phi8": null,
       "M_first_phi8_squared": null,
       "M_first_phi1phi2": null,
-      "boundary_analysis": {
-        "M_first_phi8": 7,
-        "Q_u_factored": "90867*check_q**31 + 13329*check_q**30 - 75977*check_q**29 - 87498*check_q**28 - 191262*check_q**27 - 37159*check_q**26 + 49115*check_q**25 + 147970*check_q**24 + 261274*check_q**23 + 208963*check_q**22 + 148185*check_q**21 - 13128*check_q**20 - 289258*check_q**19 - 333140*check_q**18 - 291600*check_q**17 - 243107*check_q**16 + 85946*check_q**15 + 191251*check_q**14 + 311714*check_q**13 + 358322*check_q**12 + 138175*check_q**11 - 24219*check_q**10 - 119840*check_q**9 - 229320*check_q**8 - 172801*check_q**7 - 107323*check_q**6 - 31864*check_q**5 + 145875*check_q**4 + 76975*check_q**3 + 88354*check_q**2 + 10367*check_q - 79172",
-        "marginal_divisible_by_phi8": false,
-        "prev_partial_divisible_by_phi8": false,
-        "Sm_prev_at_u_eq_zeta8": "714208 + 508864*(-1)**(3/4) + 639144*(-1)**(1/4) + 570928*I",
-        "marginal_at_u_eq_zeta8": "-714208 - 570928*I - 639144*(-1)**(1/4) - 508864*(-1)**(3/4)",
-        "sum_at_u_eq_zeta8 (should be 0)": "0"
-      },
+      "boundary_analysis": {},
       "M_common": 8
     },
     "He3_minus_p": {
@@ -317,63 +322,63 @@
           "deg_S_M": 0,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "60"
+          "S_M_factored": "1528"
         },
         {
           "M": 1,
           "deg_S_M": 2,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "6*(553*check_q**2 - 543)"
+          "S_M_factored": "4*(14951*u**2 - 14569)"
         },
         {
           "M": 2,
           "deg_S_M": 5,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "54808*check_q**5 + 1095*check_q**4 - 53716*check_q**3 - 54772*check_q**2 - 1092*check_q + 53737"
+          "S_M_factored": "2*(377877*u**5 + 9966*u**4 - 368162*u**3 - 377622*u**2 - 9715*u + 368420)"
         },
         {
           "M": 3,
           "deg_S_M": 9,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "417421*check_q**9 + 12878*check_q**8 - 403860*check_q**7 - 415946*check_q**6 - 429844*check_q**5 + 390602*check_q**4 + 403022*check_q**3 + 417002*check_q**2 + 13261*check_q - 404476"
+          "S_M_factored": "2*(2329154*u**9 + 94533*u**8 - 2239606*u**7 - 2324424*u**6 - 2418702*u**5 + 2150309*u**4 + 2239606*u**3 + 2324424*u**2 + 89548*u - 2244078)"
         },
         {
           "M": 4,
           "deg_S_M": 14,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "1756519*check_q**14 + 78442*check_q**13 - 1675959*check_q**12 - 1751807*check_q**11 - 1829210*check_q**10 - 153202*check_q**9 + 1597814*check_q**8 + 3427182*check_q**7 + 1824885*check_q**6 + 148648*check_q**5 - 1603361*check_q**4 - 1676213*check_q**3 - 1751138*check_q**2 - 73050*check_q + 1680510"
+          "S_M_factored": "16481873*u**14 + 878981*u**13 - 15618440*u**12 - 16395101*u**11 - 17278115*u**10 - 1704198*u**9 + 14774562*u**8 + 31969362*u**7 + 17249359*u**6 + 1592293*u**5 - 14802650*u**4 - 15574261*u**3 - 16453117*u**2 - 767076*u + 15648056"
         },
         {
           "M": 5,
           "deg_S_M": 20,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "4521950*check_q**20 + 261322*check_q**19 - 4248488*check_q**18 - 4497296*check_q**17 - 4758344*check_q**16 - 508953*check_q**15 - 532266*check_q**14 + 8487491*check_q**13 + 8984807*check_q**12 + 4983515*check_q**11 + 745551*check_q**10 - 3741911*check_q**9 - 8489823*check_q**8 - 8987585*check_q**7 - 463900*check_q**6 - 486203*check_q**5 + 4012811*check_q**4 + 4250863*check_q**3 + 4500159*check_q**2 + 238757*check_q - 4272397"
+          "S_M_factored": "36569894*u**20 + 2380519*u**19 - 33999402*u**18 - 36321692*u**17 - 38671825*u**16 - 4652584*u**15 - 4922380*u**14 + 67994339*u**13 + 72432610*u**12 + 40753829*u**11 + 6754859*u**10 - 29400582*u**9 - 67968821*u**8 - 72534930*u**7 - 4154894*u**6 - 4432137*u**5 + 31917468*u**4 + 34053166*u**3 + 36321817*u**2 + 2160072*u - 34277798"
         },
         {
           "M": 6,
           "deg_S_M": 27,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "7538362*check_q**27 + 540794*check_q**26 - 6965234*check_q**25 - 7472176*check_q**24 - 8009521*check_q**23 - 1040938*check_q**22 - 1103995*check_q**21 + 6368100*check_q**20 + 14378031*check_q**19 + 15419745*check_q**18 + 8985705*check_q**17 + 2076775*check_q**16 - 12874037*check_q**15 - 13823263*check_q**14 - 14831351*check_q**13 - 15901030*check_q**12 - 1958440*check_q**11 + 5460377*check_q**10 + 13413560*check_q**9 + 14395061*check_q**8 + 7898658*check_q**7 + 925013*check_q**6 + 982272*check_q**5 - 6496196*check_q**4 - 6973891*check_q**3 - 7480672*check_q**2 - 480119*check_q + 7028470"
+          "S_M_factored": "53627127*u**27 + 4269131*u**26 - 49152492*u**25 - 53060851*u**24 - 57199113*u**23 - 8006964*u**22 - 8528141*u**21 + 44340782*u**20 + 101475365*u**19 + 109493337*u**18 + 64517812*u**17 + 16094027*u**16 - 89852584*u**15 - 96965971*u**14 - 104656969*u**13 - 113213513*u**12 - 15109597*u**11 + 37209458*u**10 + 93822501*u**9 + 101510930*u**8 + 56127705*u**7 + 7155371*u**6 + 7790898*u**5 - 45296019*u**4 - 49068903*u**3 - 53154362*u**2 - 3793609*u + 49626172"
         },
         {
           "M": 7,
           "deg_S_M": 35,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "8387610*check_q**35 + 727049*check_q**34 - 7606668*check_q**33 - 8276733*check_q**32 - 8995398*check_q**31 - 1380059*check_q**30 - 1484685*check_q**29 + 6790334*check_q**28 + 7399499*check_q**27 + 16444099*check_q**26 + 17875872*check_q**25 + 11026786*check_q**24 - 4820998*check_q**23 - 13665822*check_q**22 - 14887795*check_q**21 - 24591587*check_q**20 - 18347771*check_q**19 - 11537162*check_q**18 + 4270543*check_q**17 + 13072719*check_q**16 + 22634941*check_q**15 + 16240901*check_q**14 + 17659655*check_q**13 + 10797164*check_q**12 - 5065697*check_q**11 - 13927857*check_q**10 - 15165919*check_q**9 - 8111059*check_q**8 - 8818965*check_q**7 - 1194492*check_q**6 - 1286757*check_q**5 + 7003595*check_q**4 + 7625941*check_q**3 + 8294399*check_q**2 + 626592*check_q - 7712215"
+          "S_M_factored": "53430519*u**35 + 5099699*u**34 - 47962782*u**33 - 53157186*u**32 - 57207425*u**31 - 9117376*u**30 - 10269400*u**29 + 43019908*u**28 + 45689792*u**27 + 104036270*u**26 + 113770540*u**25 + 70857424*u**24 - 28519647*u**23 - 85105225*u**22 - 92787496*u**21 - 154624767*u**20 - 117317748*u**19 - 75253985*u**18 + 24858892*u**17 + 79519072*u**16 + 142408873*u**15 + 102575014*u**14 + 112654000*u**13 + 71163245*u**12 - 29903260*u**11 - 87012072*u**10 - 95449084*u**9 - 51958909*u**8 - 56681801*u**7 - 8352413*u**6 - 9597104*u**5 + 44479120*u**4 + 48100697*u**3 + 53130088*u**2 + 4782434*u - 49296379"
         },
         {
           "M": 8,
           "deg_S_M": 44,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "6292649*check_q**44 + 647799*check_q**43 - 5585320*check_q**42 - 6169491*check_q**41 - 6808878*check_q**40 - 1213120*check_q**39 - 1324161*check_q**38 + 4848355*check_q**37 + 5365231*check_q**36 + 5931700*check_q**35 + 12845009*check_q**34 + 14169715*check_q**33 + 3029002*check_q**32 - 2983645*check_q**31 - 9622048*check_q**30 - 16944770*check_q**29 - 18719914*check_q**28 - 14365812*check_q**27 - 9541103*check_q**26 - 4201445*check_q**25 + 7995417*check_q**24 + 15164835*check_q**23 + 23067578*check_q**22 + 19183293*check_q**21 + 14873377*check_q**20 + 3803612*check_q**19 - 2133085*check_q**18 - 8689339*check_q**17 - 15921760*check_q**16 - 17598904*check_q**15 - 13139908*check_q**14 - 8202026*check_q**13 - 2738845*check_q**12 + 9591515*check_q**11 + 10610975*check_q**10 + 5434059*check_q**9 + 6006112*check_q**8 + 6630414*check_q**7 + 1019067*check_q**6 + 1115566*check_q**5 - 5072992*check_q**4 - 5609232*check_q**3 - 6195948*check_q**2 - 543079*check_q + 5699605"
+          "S_M_factored": "37178747*u**44 + 4010794*u**43 - 32727619*u**42 - 36293491*u**41 - 40797465*u**40 - 7574774*u**39 - 7893384*u**38 + 28490555*u**37 + 32314207*u**36 + 34993034*u**35 + 75646635*u**34 + 83339182*u**33 + 17289998*u**32 - 17223436*u**31 - 56667474*u**30 - 99739613*u**29 - 109156193*u**28 - 84406428*u**27 - 55690483*u**26 - 24265488*u**25 + 46281302*u**24 + 88945734*u**23 + 134971329*u**22 + 112048025*u**21 + 87391585*u**20 + 21658274*u**19 - 12985316*u**18 - 50879686*u**17 - 93703007*u**16 - 102280440*u**15 - 76076464*u**14 - 47537983*u**13 - 14926643*u**12 + 56235006*u**11 + 61803400*u**10 + 31365115*u**9 + 33847128*u**8 + 38132916*u**7 + 5665993*u**6 + 6739016*u**5 - 28764197*u**4 - 32490680*u**3 - 36046617*u**2 - 3265632*u + 33046066"
         }
       ],
       "M_first_phi8": null,
@@ -402,77 +407,69 @@
           "deg_S_M": 0,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "60"
+          "S_M_factored": "1534"
         },
         {
           "M": 1,
           "deg_S_M": 2,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "4*(832*check_q**2 - 817)"
+          "S_M_factored": "2*(29944*u**2 - 29177)"
         },
         {
           "M": 2,
           "deg_S_M": 5,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "4*(13718*check_q**5 + 275*check_q**4 - 13444*check_q**3 - 13710*check_q**2 - 274*check_q + 13450)"
+          "S_M_factored": "2*(378052*u**5 + 9980*u**4 - 368324*u**3 - 377796*u**2 - 9728*u + 368583)"
         },
         {
           "M": 3,
           "deg_S_M": 9,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "2*(208776*check_q**9 + 6445*check_q**8 - 201987*check_q**7 - 208036*check_q**6 - 214993*check_q**5 + 195352*check_q**4 + 201567*check_q**3 + 208564*check_q**2 + 6637*check_q - 202295)"
+          "S_M_factored": "2*(2329492*u**9 + 94577*u**8 - 2239907*u**7 - 2324756*u**6 - 2419077*u**5 + 2150574*u**4 + 2239907*u**3 + 2324756*u**2 + 89585*u - 2244384)"
         },
         {
           "M": 4,
           "deg_S_M": 14,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "1756611*check_q**14 + 78464*check_q**13 - 1676029*check_q**12 - 1751895*check_q**11 - 1829319*check_q**10 - 153238*check_q**9 + 1597865*check_q**8 + 3427340*check_q**7 + 1824991*check_q**6 + 148678*check_q**5 - 1603417*check_q**4 - 1676285*check_q**3 - 1751227*check_q**2 - 73064*check_q + 1680585"
+          "S_M_factored": "16482559*u**14 + 879088*u**13 - 15619003*u**12 - 16395763*u**11 - 17278875*u**10 - 1704400*u**9 + 14775033*u**8 + 31970592*u**7 + 17250103*u**6 + 1592470*u**5 - 14803143*u**4 - 15574829*u**3 - 16453787*u**2 - 767158*u + 15648647"
         },
         {
           "M": 5,
           "deg_S_M": 20,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "4521968*check_q**20 + 261332*check_q**19 - 4248495*check_q**18 - 4497311*check_q**17 - 4758366*check_q**16 - 508966*check_q**15 - 532287*check_q**14 + 8487508*check_q**13 + 8984838*check_q**12 + 4983541*check_q**11 + 745568*check_q**10 - 3741907*check_q**9 - 8489842*check_q**8 - 8987620*check_q**7 - 463907*check_q**6 - 486214*check_q**5 + 4012818*check_q**4 + 4250873*check_q**3 + 4500177*check_q**2 + 238764*check_q - 4272412"
+          "S_M_factored": "36570269*u**20 + 2380589*u**19 - 33999681*u**18 - 36322043*u**17 - 38672236*u**16 - 4652713*u**15 - 4922535*u**14 + 67994911*u**13 + 72433293*u**12 + 40754288*u**11 + 6755034*u**10 - 29400744*u**9 - 67969395*u**8 - 72535621*u**7 - 4154991*u**6 - 4432245*u**5 + 31917706*u**4 + 34053457*u**3 + 36322173*u**2 + 2160121*u - 34278103"
         },
         {
           "M": 6,
           "deg_S_M": 27,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "7538362*check_q**27 + 540794*check_q**26 - 6965233*check_q**25 - 7472174*check_q**24 - 8009520*check_q**23 - 1040938*check_q**22 - 1103993*check_q**21 + 6368096*check_q**20 + 14378029*check_q**19 + 15419745*check_q**18 + 8985704*check_q**17 + 2076777*check_q**16 - 12874038*check_q**15 - 13823263*check_q**14 - 14831351*check_q**13 - 15901030*check_q**12 - 1958440*check_q**11 + 5460377*check_q**10 + 13413560*check_q**9 + 14395061*check_q**8 + 7898658*check_q**7 + 925013*check_q**6 + 982272*check_q**5 - 6496196*check_q**4 - 6973891*check_q**3 - 7480672*check_q**2 - 480119*check_q + 7028470"
+          "S_M_factored": "53627234*u**27 + 4269159*u**26 - 49152568*u**25 - 53060943*u**24 - 57199231*u**23 - 8007002*u**22 - 8528191*u**21 + 44340823*u**20 + 101475521*u**19 + 109493540*u**18 + 64517958*u**17 + 16094115*u**16 - 89852688*u**15 - 96966107*u**14 - 104657136*u**13 - 113213740*u**12 - 15109670*u**11 + 37209472*u**10 + 93822626*u**9 + 101511100*u**8 + 56127815*u**7 + 7155401*u**6 + 7790943*u**5 - 45296081*u**4 - 49068981*u**3 - 53154463*u**2 - 3793632*u + 49626260"
         },
         {
           "M": 7,
           "deg_S_M": 35,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(8387610*check_q**31 + 727049*check_q**30 - 7606668*check_q**29 - 8276733*check_q**28 - 17383008*check_q**27 - 2107108*check_q**26 + 6121983*check_q**25 + 15067067*check_q**24 + 24782507*check_q**23 + 18551207*check_q**22 + 11753890*check_q**21 - 4040279*check_q**20 - 29603504*check_q**19 - 32217029*check_q**18 - 26641683*check_q**17 - 20551312*check_q**16 + 11255731*check_q**15 + 20679867*check_q**14 + 30912225*check_q**13 + 33624033*check_q**12 + 11379209*check_q**11 - 4438966*check_q**10 - 13252570*check_q**9 - 22826869*check_q**8 - 16444906*check_q**7 - 9488891*check_q**6 - 1913349*check_q**5 + 14715810*check_q**4 + 7625941*check_q**3 + 8294399*check_q**2 + 626592*check_q - 7712215)"
+          "S_M_factored": "53430534*u**35 + 5099705*u**34 - 47962790*u**33 - 53157204*u**32 - 57207441*u**31 - 9117378*u**30 - 10269408*u**29 + 43019925*u**28 + 45689793*u**27 + 104036288*u**26 + 113770565*u**25 + 70857441*u**24 - 28519642*u**23 - 85105236*u**22 - 92787503*u**21 - 154624786*u**20 - 117317776*u**19 - 75254012*u**18 + 24858886*u**17 + 79519067*u**16 + 142408899*u**15 + 102575030*u**14 + 112654026*u**13 + 71163276*u**12 - 29903255*u**11 - 87012084*u**10 - 95449103*u**9 - 51958919*u**8 - 56681816*u**7 - 8352416*u**6 - 9597115*u**5 + 44479127*u**4 + 48100704*u**3 + 53130103*u**2 + 4782442*u - 49296393"
         },
         {
           "M": 8,
           "deg_S_M": 44,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(6292649*check_q**40 + 647799*check_q**39 - 5585320*check_q**38 - 6169491*check_q**37 - 13101527*check_q**36 - 1860919*check_q**35 + 4261159*check_q**34 + 11017846*check_q**33 + 18466758*check_q**32 + 7792619*check_q**31 + 8583850*check_q**30 + 3151869*check_q**29 - 15437756*check_q**28 - 10776264*check_q**27 - 18205898*check_q**26 - 20096639*check_q**25 - 3282158*check_q**24 - 3589548*check_q**23 + 8664795*check_q**22 + 15895195*check_q**21 + 11277577*check_q**20 + 18754384*check_q**19 + 14402783*check_q**18 + 3288100*check_q**17 + 3595796*check_q**16 - 14950774*check_q**15 - 16535868*check_q**14 - 11977440*check_q**13 - 19517554*check_q**12 - 2648131*check_q**11 + 3395960*check_q**10 + 3775414*check_q**9 + 16778709*check_q**8 + 12239646*check_q**7 + 7215015*check_q**6 + 1658645*check_q**5 - 10772597*check_q**4 - 5609232*check_q**3 - 6195948*check_q**2 - 543079*check_q + 5699605)"
+          "S_M_factored": "37178748*u**44 + 4010794*u**43 - 32727619*u**42 - 36293491*u**41 - 40797468*u**40 - 7574774*u**39 - 7893384*u**38 + 28490555*u**37 + 32314214*u**36 + 34993034*u**35 + 75646635*u**34 + 83339182*u**33 + 17289990*u**32 - 17223436*u**31 - 56667474*u**30 - 99739613*u**29 - 109156181*u**28 - 84406428*u**27 - 55690483*u**26 - 24265488*u**25 + 46281292*u**24 + 88945734*u**23 + 134971329*u**22 + 112048025*u**21 + 87391596*u**20 + 21658274*u**19 - 12985316*u**18 - 50879686*u**17 - 93703014*u**16 - 102280440*u**15 - 76076464*u**14 - 47537983*u**13 - 14926638*u**12 + 56235006*u**11 + 61803400*u**10 + 31365115*u**9 + 33847126*u**8 + 38132916*u**7 + 5665993*u**6 + 6739016*u**5 - 28764197*u**4 - 32490680*u**3 - 36046617*u**2 - 3265632*u + 33046066"
         }
       ],
-      "M_first_phi8": 7,
+      "M_first_phi8": null,
       "M_first_phi8_squared": null,
       "M_first_phi1phi2": null,
-      "boundary_analysis": {
-        "M_first_phi8": 7,
-        "Q_u_factored": "8387610*check_q**31 + 727049*check_q**30 - 7606668*check_q**29 - 8276733*check_q**28 - 17383008*check_q**27 - 2107108*check_q**26 + 6121983*check_q**25 + 15067067*check_q**24 + 24782507*check_q**23 + 18551207*check_q**22 + 11753890*check_q**21 - 4040279*check_q**20 - 29603504*check_q**19 - 32217029*check_q**18 - 26641683*check_q**17 - 20551312*check_q**16 + 11255731*check_q**15 + 20679867*check_q**14 + 30912225*check_q**13 + 33624033*check_q**12 + 11379209*check_q**11 - 4438966*check_q**10 - 13252570*check_q**9 - 22826869*check_q**8 - 16444906*check_q**7 - 9488891*check_q**6 - 1913349*check_q**5 + 14715810*check_q**4 + 7625941*check_q**3 + 8294399*check_q**2 + 626592*check_q - 7712215",
-        "marginal_divisible_by_phi8": false,
-        "prev_partial_divisible_by_phi8": false,
-        "Sm_prev_at_u_eq_zeta8": "32057264 + 25968960*(-1)**(3/4) + 29906984*(-1)**(1/4) + 27879432*I",
-        "marginal_at_u_eq_zeta8": "-32057264 - 27879432*I - 29906984*(-1)**(1/4) - 25968960*(-1)**(3/4)",
-        "sum_at_u_eq_zeta8 (should be 0)": "0"
-      },
+      "boundary_analysis": {},
       "M_common": 8
     },
     "He3_minus_D": {
@@ -490,115 +487,115 @@
         9,
         10,
         11,
-        12
+        12,
+        13
       ],
-      "M_max": 12,
+      "M_max": 13,
       "rows": [
         {
           "M": 0,
           "deg_S_M": 0,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "32"
+          "S_M_factored": "1344"
         },
         {
           "M": 1,
           "deg_S_M": 2,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "16*(145*check_q**2 - 2*check_q - 141)"
+          "S_M_factored": "96*(571*u**2 - 557)"
         },
         {
           "M": 2,
           "deg_S_M": 5,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "4*(11074*check_q**5 + 195*check_q**4 - 10886*check_q**3 - 11072*check_q**2 - 196*check_q + 10893)"
+          "S_M_factored": "713240*u**5 + 18267*u**4 - 695414*u**3 - 712784*u**2 - 17826*u + 695861"
         },
         {
           "M": 3,
           "deg_S_M": 9,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "4*(92233*check_q**9 + 2618*check_q**8 - 89492*check_q**7 - 91938*check_q**6 - 94790*check_q**5 + 86774*check_q**4 + 89324*check_q**3 + 92174*check_q**2 + 2717*check_q - 89612)"
+          "S_M_factored": "4484111*u**9 + 178424*u**8 - 4314828*u**7 - 4475426*u**6 - 4653394*u**5 + 4145986*u**4 + 4314828*u**3 + 4475426*u**2 + 169283*u - 4323066"
         },
         {
           "M": 4,
           "deg_S_M": 14,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "1635920*check_q**14 + 69670*check_q**13 - 1564495*check_q**12 - 1632078*check_q**11 - 1700894*check_q**10 - 136403*check_q**9 + 1495004*check_q**8 + 3196062*check_q**7 + 1697382*check_q**6 + 132626*check_q**5 - 1499589*check_q**4 - 1564656*check_q**3 - 1631464*check_q**2 - 65253*check_q + 1568200"
+          "S_M_factored": "16078380*u**14 + 847434*u**13 - 15247110*u**12 - 15995479*u**11 - 16847607*u**10 - 1643444*u**9 + 14433156*u**8 + 31199340*u**7 + 16821032*u**6 + 1536204*u**5 - 14458532*u**4 - 15203861*u**3 - 16051805*u**2 - 740194*u + 15273830"
         },
         {
           "M": 5,
           "deg_S_M": 20,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "4343275*check_q**20 + 244677*check_q**19 - 4087801*check_q**18 - 4321286*check_q**17 - 4565730*check_q**16 - 477165*check_q**15 - 498081*check_q**14 + 8166883*check_q**13 + 8633700*check_q**12 + 4778001*check_q**11 + 699773*check_q**10 - 3612645*check_q**9 - 8168862*check_q**8 - 8635983*check_q**7 - 436619*check_q**6 - 456711*check_q**5 + 3865977*check_q**4 + 4089798*check_q**3 + 4323672*check_q**2 + 224399*check_q - 4109240"
+          "S_M_factored": "35993179*u**20 + 2326604*u**19 - 33483882*u**18 - 35753854*u**17 - 38050851*u**16 - 4548148*u**15 - 4808816*u**14 + 66962556*u**13 + 71303583*u**12 + 40088886*u**11 + 6605518*u**10 - 28987158*u**9 - 66937251*u**8 - 71402648*u**7 - 4066164*u**6 - 4335032*u**5 + 31445774*u**4 + 33535306*u**3 + 35753344*u**2 + 2113488*u - 33753090"
         },
         {
           "M": 6,
           "deg_S_M": 27,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "7375158*check_q**27 + 521687*check_q**26 - 6822968*check_q**25 - 7312841*check_q**24 - 7831455*check_q**23 - 1005482*check_q**22 - 1064970*check_q**21 + 6247786*check_q**20 + 14079584*check_q**19 + 15085730*check_q**18 + 8775807*check_q**17 + 2006292*check_q**16 - 12625206*check_q**15 - 13543975*check_q**14 - 14518512*check_q**13 - 15551108*check_q**12 - 1894230*check_q**11 + 5367856*check_q**10 + 13145806*check_q**9 + 14095055*check_q**8 + 7726277*check_q**7 + 895677*check_q**6 + 949882*check_q**5 - 6368646*check_q**4 - 6830800*check_q**3 - 7320549*check_q**2 - 464405*check_q + 6882582"
+          "S_M_factored": "53091290*u**27 + 4207883*u**26 - 48682243*u**25 - 52538044*u**24 - 56617675*u**23 - 7895777*u**22 - 8404933*u**21 + 43943839*u**20 + 100496335*u**19 + 108401162*u**18 + 63836557*u**17 + 15868218*u**16 - 89031828*u**15 - 96049524*u**14 - 103634503*u**13 - 112067454*u**12 - 14903418*u**11 + 36903249*u**10 + 92942886*u**9 + 100525160*u**8 + 55562711*u**7 + 7059909*u**6 + 7684536*u**5 - 44875249*u**4 - 48597415*u**3 - 52626902*u**2 - 3742300*u + 49144874"
         },
         {
           "M": 7,
           "deg_S_M": 35,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(8296743*check_q**31 + 713720*check_q**30 - 7530691*check_q**29 - 8189235*check_q**28 - 17191746*check_q**27 - 2069949*check_q**26 + 6072868*check_q**25 + 14919097*check_q**24 + 24521233*check_q**23 + 18342244*check_q**22 + 11605705*check_q**21 - 4027151*check_q**20 - 29314246*check_q**19 - 31883889*check_q**18 - 26350083*check_q**17 - 20308205*check_q**16 + 11169785*check_q**15 + 20488616*check_q**14 + 30600511*check_q**13 + 33265711*check_q**12 + 11241034*check_q**11 - 4414747*check_q**10 - 13132730*check_q**9 - 22597549*check_q**8 - 16272105*check_q**7 - 9381568*check_q**6 - 1881485*check_q**5 + 14569935*check_q**4 + 7548966*check_q**3 + 8206045*check_q**2 + 616225*check_q - 7633043)"
+          "S_M_factored": "53095606*u**35 + 5054486*u**34 - 47677037*u**33 - 52836198*u**32 - 56833912*u**31 - 9032813*u**30 - 10181266*u**29 + 42785780*u**28 + 45411818*u**27 + 103393601*u**26 + 113044807*u**25 + 70373503*u**24 - 28388557*u**23 - 84618351*u**22 - 92234389*u**21 - 153659676*u**20 - 116575887*u**19 - 74753653*u**18 + 24754466*u**17 + 79051403*u**16 + 141558390*u**15 + 101947517*u**14 + 111950260*u**13 + 70715228*u**12 - 29745644*u**11 - 86503817*u**10 - 94872889*u**9 - 51654171*u**8 - 56335921*u**7 - 8296353*u**6 - 9534605*u**5 + 44230940*u**4 + 47814107*u**3 + 52809383*u**2 + 4750653*u - 49005465"
         },
         {
           "M": 8,
           "deg_S_M": 44,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(6263844*check_q**40 + 642475*check_q**39 - 5562769*check_q**38 - 6142591*check_q**37 - 13040632*check_q**36 - 1846301*check_q**35 + 4249365*check_q**34 + 10974594*check_q**33 + 18386215*check_q**32 + 7754423*check_q**31 + 8538519*check_q**30 + 3127178*check_q**29 - 15380025*check_q**28 - 10735932*check_q**27 - 18128667*check_q**26 - 20004569*check_q**25 - 3259216*check_q**24 - 3562628*check_q**23 + 8638561*check_q**22 + 15834510*check_q**21 + 11233739*check_q**20 + 18672994*check_q**19 + 14334682*check_q**18 + 3264942*check_q**17 + 3568641*check_q**16 - 14895977*check_q**15 - 16470135*check_q**14 - 11927634*check_q**13 - 19429247*check_q**12 - 2629696*check_q**11 + 3388765*check_q**10 + 3766479*check_q**9 + 16709986*check_q**8 + 12186475*check_q**7 + 7180508*check_q**6 + 1646513*check_q**5 - 10729159*check_q**4 - 5586169*check_q**3 - 6168357*check_q**2 - 539102*check_q + 5675414)"
+          "S_M_factored": "37039324*u**44 + 3989807*u**43 - 32612964*u**42 - 36161778*u**41 - 40649226*u**40 - 7535686*u**39 - 7843016*u**38 + 28408127*u**37 + 32219429*u**36 + 34869851*u**35 + 75357885*u**34 + 83002144*u**33 + 17179970*u**32 - 17198456*u**31 - 56494667*u**30 - 99391454*u**29 - 108737872*u**28 - 84066599*u**27 - 55434886*u**26 - 24116125*u**25 + 46152752*u**24 + 88649057*u**23 + 134475759*u**22 + 111609181*u**21 + 87033242*u**20 + 21526614*u**19 - 12984450*u**18 - 50720724*u**17 - 93376112*u**16 - 101889214*u**15 - 75769421*u**14 - 47333560*u**13 - 14831052*u**12 + 56047342*u**11 + 61580806*u**10 + 31247189*u**9 + 33701634*u**8 + 37974299*u**7 + 5631345*u**6 + 6707706*u**5 - 28650799*u**4 - 32367015*u**3 - 35906391*u**2 - 3250706*u + 32920054"
         },
         {
           "M": 9,
           "deg_S_M": 54,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(3151917*check_q**50 + 383062*check_q**49 - 2727300*check_q**48 - 3064666*check_q**47 - 6590917*check_q**46 - 1085741*check_q**45 + 1946734*check_q**44 + 5350639*check_q**43 + 9166810*check_q**42 + 3984160*check_q**41 + 1309702*check_q**40 + 1455885*check_q**39 - 4686943*check_q**38 - 2125100*check_q**37 - 2398804*check_q**36 - 9007364*check_q**35 - 3808964*check_q**34 - 7421570*check_q**33 - 5163666*check_q**32 + 3684978*check_q**31 + 1011836*check_q**30 + 7466128*check_q**29 + 14706068*check_q**28 + 7058038*check_q**27 + 11067074*check_q**26 + 2944795*check_q**25 - 6182702*check_q**24 - 3819340*check_q**23 - 13770088*check_q**22 - 9168623*check_q**21 - 3989286*check_q**20 - 7622868*check_q**19 + 915558*check_q**18 + 4200850*check_q**17 + 1582535*check_q**16 + 8097284*check_q**15 + 2795877*check_q**14 + 3143311*check_q**13 + 6681342*check_q**12 + 1189223*check_q**11 + 1322586*check_q**10 - 1682241*check_q**9 - 8207334*check_q**8 - 6069093*check_q**7 - 3659913*check_q**6 - 948983*check_q**5 + 5249070*check_q**4 + 2746948*check_q**3 + 3085639*check_q**2 + 310272*check_q - 2806799)"
+          "S_M_factored": "17540553*u**54 + 2124504*u**53 - 14871251*u**52 - 16896415*u**51 - 19046817*u**50 - 4106467*u**49 - 5194170*u**48 + 12141190*u**47 + 13736390*u**46 + 16148849*u**45 + 18941185*u**44 + 38671844*u**43 + 25977455*u**42 + 11285210*u**41 - 5890966*u**40 - 41598319*u**39 - 47597276*u**38 - 54081629*u**37 - 42833895*u**36 - 31434968*u**35 - 16847226*u**34 - 507388*u**33 + 52315507*u**32 + 60493099*u**31 + 68481772*u**30 + 59419912*u**29 + 50025707*u**28 + 19359394*u**27 - 14124411*u**26 - 34393730*u**25 - 58107911*u**24 - 64817134*u**23 - 73168680*u**22 - 29347333*u**21 - 14016843*u**20 + 1915988*u**19 + 20583185*u**18 + 41689606*u**17 + 46378678*u**16 + 52889725*u**15 + 24078644*u**14 + 8945573*u**13 - 7543790*u**12 - 27198444*u**11 - 13733370*u**10 - 15631114*u**9 - 17740717*u**8 - 19108561*u**7 - 3071403*u**6 - 3209876*u**5 + 14371159*u**4 + 15582601*u**3 + 17191184*u**2 + 1663883*u - 15831349"
         },
         {
           "M": 10,
           "deg_S_M": 65,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(1026998*check_q**61 + 147981*check_q**60 - 859624*check_q**59 - 985851*check_q**58 - 2156293*check_q**57 - 412688*check_q**56 + 559768*check_q**55 + 1673924*check_q**54 + 2948452*check_q**53 + 1322964*check_q**52 + 485032*check_q**51 - 476657*check_q**50 - 1579030*check_q**49 + 240905*check_q**48 + 271723*check_q**47 - 720847*check_q**46 - 830451*check_q**45 - 3009501*check_q**44 - 3447531*check_q**43 - 1888977*check_q**42 - 1126065*check_q**41 + 1805658*check_q**40 + 4137309*check_q**39 + 3722715*check_q**38 + 4269118*check_q**37 + 1806630*check_q**36 + 1035016*check_q**35 + 148058*check_q**34 - 1897483*check_q**33 - 1158634*check_q**32 - 2365373*check_q**31 - 2718258*check_q**30 - 2091600*check_q**29 - 3424488*check_q**28 - 1864668*check_q**27 - 1099996*check_q**26 - 220747*check_q**25 + 2843040*check_q**24 + 3269691*check_q**23 + 4781521*check_q**22 + 3425453*check_q**21 + 838267*check_q**20 - 74776*check_q**19 - 2149304*check_q**18 - 2470083*check_q**17 - 780062*check_q**16 - 896622*check_q**15 - 1773*check_q**14 - 3157*check_q**13 - 2059044*check_q**12 - 1330529*check_q**11 - 493228*check_q**10 + 467687*check_q**9 + 2596072*check_q**8 + 1950232*check_q**7 + 1206938*check_q**6 + 353027*check_q**5 - 1653733*check_q**4 - 869984*check_q**3 - 997793*check_q**2 - 115506*check_q + 896193)"
+          "S_M_factored": "6353796*u**65 + 469265*u**64 - 5407737*u**63 - 5768013*u**62 - 6974911*u**61 - 804065*u**60 - 1265901*u**59 + 4503297*u**58 + 5165589*u**57 + 4803539*u**56 + 5670678*u**55 + 6539718*u**54 + 7277339*u**53 + 9346734*u**52 + 4167769*u**51 - 7660480*u**50 - 13972741*u**49 - 16565262*u**48 - 18391346*u**47 - 14089831*u**46 - 10872599*u**45 - 5834206*u**44 + 5210900*u**43 + 10532634*u**42 + 18639962*u**41 + 20263510*u**40 + 29469525*u**39 + 21768718*u**38 + 12491560*u**37 + 3221624*u**36 - 8479486*u**35 - 15222515*u**34 - 22959227*u**33 - 26554003*u**32 - 23691961*u**31 - 21501475*u**30 - 12572052*u**29 - 2214018*u**28 + 8569164*u**27 + 22027128*u**26 + 17797220*u**25 + 20523364*u**24 + 17977826*u**23 + 14289556*u**22 + 5431254*u**21 + 623915*u**20 - 5883212*u**19 - 12187857*u**18 - 14539414*u**17 - 17032121*u**16 - 12331432*u**15 - 2393693*u**14 + 3357586*u**13 + 3837817*u**12 + 3137453*u**11 + 3792093*u**10 + 4224381*u**9 + 4771851*u**8 + 6704447*u**7 + 1155020*u**6 + 1861823*u**5 - 4105529*u**4 - 5456687*u**3 - 5784300*u**2 - 709566*u + 5248929"
         },
         {
           "M": 11,
           "deg_S_M": 77,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(203834*check_q**73 + 35275*check_q**72 - 162915*check_q**71 - 191681*check_q**70 - 429288*check_q**69 - 96181*check_q**68 + 92204*check_q**67 + 313871*check_q**66 + 573902*check_q**65 + 266736*check_q**64 + 109082*check_q**63 - 76593*check_q**62 - 499344*check_q**61 + 23701*check_q**60 + 231052*check_q**59 + 66681*check_q**58 + 281066*check_q**57 - 487348*check_q**56 - 778343*check_q**55 - 711036*check_q**54 - 834442*check_q**53 + 41907*check_q**52 + 665353*check_q**51 + 786207*check_q**50 + 1131255*check_q**49 + 311284*check_q**48 + 161761*check_q**47 + 189194*check_q**46 - 187279*check_q**45 + 389674*check_q**44 + 251441*check_q**43 - 115947*check_q**42 - 140250*check_q**41 - 984687*check_q**40 - 1160586*check_q**39 - 957295*check_q**38 - 920153*check_q**37 + 145562*check_q**36 + 379727*check_q**35 + 859077*check_q**34 + 1013873*check_q**33 + 378518*check_q**32 + 446279*check_q**31 + 116910*check_q**30 - 67014*check_q**29 + 532460*check_q**28 + 216390*check_q**27 + 251773*check_q**26 + 88833*check_q**25 - 919030*check_q**24 - 879353*check_q**23 - 1035395*check_q**22 - 605092*check_q**21 + 310597*check_q**20 + 367714*check_q**19 + 638526*check_q**18 + 548162*check_q**17 - 170920*check_q**16 + 3404*check_q**15 - 199775*check_q**14 - 30671*check_q**13 + 576411*check_q**12 + 269631*check_q**11 + 112251*check_q**10 - 73167*check_q**9 - 495426*check_q**8 - 379401*check_q**7 - 242157*check_q**6 - 80253*check_q**5 + 314369*check_q**4 + 166224*check_q**3 + 195861*check_q**2 + 26348*check_q - 173342)"
+          "S_M_factored": "1136434*u**77 + 443050*u**76 - 919524*u**75 - 1245892*u**74 - 1295919*u**73 - 824712*u**72 - 618854*u**71 + 590359*u**70 + 829870*u**69 + 1539192*u**68 + 1601934*u**67 + 1831645*u**66 + 924120*u**65 + 1376936*u**64 + 1984758*u**63 - 26885*u**62 - 1862201*u**61 - 2552923*u**60 - 3588895*u**59 - 4550478*u**58 - 3578980*u**57 - 3634554*u**56 - 1198606*u**55 + 782872*u**54 + 1870967*u**53 + 3332464*u**52 + 5929420*u**51 + 6601112*u**50 + 6853436*u**49 + 4381490*u**48 + 2712265*u**47 + 627301*u**46 - 2717991*u**45 - 3982433*u**44 - 6320617*u**43 - 7825511*u**42 - 7188520*u**41 - 6289984*u**40 - 5261056*u**39 - 761072*u**38 + 943282*u**37 + 4152365*u**36 + 5981133*u**35 + 7147385*u**34 + 6673761*u**33 + 5943013*u**32 + 4616113*u**31 + 2204195*u**30 + 106169*u**29 - 2295348*u**28 - 4871068*u**27 - 5402804*u**26 - 4304198*u**25 - 4732717*u**24 - 3374989*u**23 - 2682054*u**22 + 133835*u**21 + 1657087*u**20 + 2400971*u**19 + 3284798*u**18 + 3155928*u**17 + 2346357*u**16 + 2240164*u**15 - 456715*u**14 - 435267*u**13 + 691850*u**12 - 1110660*u**11 - 1132515*u**10 - 1340495*u**9 - 1521853*u**8 - 1099795*u**7 - 278001*u**6 - 5098*u**5 + 1086968*u**4 + 897306*u**3 + 1292260*u**2 + 100867*u - 1114904"
         },
         {
           "M": 12,
           "deg_S_M": 90,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(21790*check_q**86 + 4735*check_q**85 - 16200*check_q**84 - 19838*check_q**83 - 45856*check_q**82 - 12232*check_q**81 + 7044*check_q**80 + 30599*check_q**79 + 59345*check_q**78 + 28856*check_q**77 + 13165*check_q**76 - 5888*check_q**75 - 50784*check_q**74 - 18491*check_q**73 + 20989*check_q**72 + 25531*check_q**71 + 52651*check_q**70 - 1493*check_q**69 - 67744*check_q**68 - 82922*check_q**67 - 122754*check_q**66 - 62283*check_q**65 + 33604*check_q**64 + 63563*check_q**63 + 121676*check_q**62 + 83397*check_q**61 + 14563*check_q**60 - 3956*check_q**59 - 26371*check_q**58 + 11409*check_q**57 + 79194*check_q**56 + 74627*check_q**55 + 68565*check_q**54 - 4479*check_q**53 - 115586*check_q**52 - 163655*check_q**51 - 178100*check_q**50 - 108230*check_q**49 - 776*check_q**48 + 65109*check_q**47 + 79982*check_q**46 + 54493*check_q**45 + 1498*check_q**44 - 19443*check_q**43 - 1239*check_q**42 + 64493*check_q**41 + 122828*check_q**40 + 149946*check_q**39 + 117140*check_q**38 + 11328*check_q**37 - 96241*check_q**36 - 140073*check_q**35 - 149557*check_q**34 - 73823*check_q**33 - 2822*check_q**32 + 18454*check_q**31 + 44294*check_q**30 - 11272*check_q**29 - 57320*check_q**28 - 47870*check_q**27 - 35999*check_q**26 + 43837*check_q**25 + 119515*check_q**24 + 102563*check_q**23 + 103179*check_q**22 + 16703*check_q**21 - 67242*check_q**20 - 60684*check_q**19 - 74131*check_q**18 - 25144*check_q**17 + 34751*check_q**16 + 20609*check_q**15 + 24951*check_q**14 - 13226*check_q**13 - 59808*check_q**12 - 29433*check_q**11 - 13901*check_q**10 + 5056*check_q**9 + 49906*check_q**8 + 39263*check_q**7 + 26087*check_q**6 + 9934*check_q**5 - 31577*check_q**4 - 16838*check_q**3 - 20496*check_q**2 - 3248*check_q + 17819)"
+          "S_M_factored": "262087*u**90 + 106413*u**89 - 468895*u**88 - 156442*u**87 - 224185*u**86 - 123005*u**85 + 417174*u**84 + 8081*u**83 + 340418*u**82 + 128074*u**81 - 285477*u**80 + 376704*u**79 - 258607*u**78 - 13890*u**77 + 940418*u**76 - 9479*u**75 + 69845*u**74 - 139580*u**73 - 1211269*u**72 - 406259*u**71 - 690405*u**70 - 669595*u**69 + 702736*u**68 - 78466*u**67 + 118251*u**66 + 576010*u**65 - 328770*u**64 + 605702*u**63 + 805582*u**62 + 589086*u**61 + 1300253*u**60 + 496563*u**59 + 123475*u**58 + 119111*u**57 - 1009259*u**56 - 1054033*u**55 - 979554*u**54 - 1032301*u**53 - 467095*u**52 - 550635*u**51 - 698245*u**50 - 359681*u**49 + 104792*u**48 + 329464*u**47 + 730570*u**46 + 1230633*u**45 + 1104425*u**44 + 1195476*u**43 + 1061133*u**42 + 155134*u**41 - 34391*u**40 - 166890*u**39 - 433166*u**38 - 366370*u**37 - 775920*u**36 - 1050463*u**35 - 724625*u**34 - 787927*u**33 - 602992*u**32 - 108230*u**31 + 70198*u**30 + 574756*u**29 + 784701*u**28 + 427927*u**27 + 487818*u**26 + 393434*u**25 + 12600*u**24 + 438293*u**23 + 331067*u**22 - 88656*u**21 + 9045*u**20 - 426630*u**19 - 560281*u**18 - 356513*u**17 - 469105*u**16 + 46512*u**15 + 361729*u**14 - 91049*u**13 + 12955*u**12 + 184321*u**11 - 110502*u**10 + 68360*u**9 + 81974*u**8 + 95179*u**7 + 286771*u**6 - 9609*u**5 + 43580*u**4 - 196695*u**3 - 369374*u**2 + 97165*u + 139864"
+        },
+        {
+          "M": 13,
+          "deg_S_M": 104,
+          "phi8_multiplicity": 0,
+          "phi1phi2_multiplicity": null,
+          "S_M_factored": "-22722*u**104 + 39665*u**103 + 5824*u**102 - 49769*u**101 + 130440*u**100 - 36735*u**99 - 49896*u**98 - 5301*u**97 - 258535*u**96 + 38276*u**95 + 28452*u**94 + 38779*u**93 + 394028*u**92 - 36245*u**91 + 5628*u**90 + 51447*u**89 - 462832*u**88 + 112530*u**87 + 44215*u**86 - 36327*u**85 + 589672*u**84 - 141915*u**83 - 158583*u**82 - 71091*u**81 - 813200*u**80 - 72528*u**79 + 50665*u**78 + 2484*u**77 + 786300*u**76 + 35359*u**75 + 50644*u**74 + 170883*u**73 - 591975*u**72 + 193484*u**71 + 217277*u**70 + 65755*u**69 + 755282*u**68 - 74271*u**67 - 109063*u**66 - 136584*u**65 - 883231*u**64 - 230506*u**63 - 224802*u**62 - 173844*u**61 + 363345*u**60 - 82467*u**59 + 30836*u**58 + 45912*u**57 - 264034*u**56 + 266808*u**55 + 191276*u**54 + 292703*u**53 + 581610*u**52 + 190583*u**51 + 177421*u**50 + 44251*u**49 - 309500*u**48 - 141591*u**47 - 198315*u**46 - 245003*u**45 - 90473*u**44 - 188795*u**43 - 185240*u**42 - 160126*u**41 - 173517*u**40 - 53502*u**39 + 50310*u**38 + 111269*u**37 + 311543*u**36 + 251719*u**35 + 188908*u**34 + 130601*u**33 + 26713*u**32 + 32783*u**31 + 9457*u**30 - 15554*u**29 + 2278*u**28 - 40651*u**27 - 122725*u**26 - 151526*u**25 - 136327*u**24 - 136917*u**23 - 111142*u**22 + 29649*u**21 + 98887*u**20 + 93935*u**19 + 93615*u**18 + 50971*u**17 - 41863*u**16 + 12850*u**15 - 1053*u**14 + 15430*u**13 + 88102*u**12 + 19411*u**11 + 2565*u**10 + 5398*u**9 - 84029*u**8 - 61352*u**7 - 62164*u**6 - 35572*u**5 + 61258*u**4 + 10072*u**3 + 75890*u**2 + 25165*u - 55876"
         }
       ],
-      "M_first_phi8": 7,
+      "M_first_phi8": null,
       "M_first_phi8_squared": null,
       "M_first_phi1phi2": null,
-      "boundary_analysis": {
-        "M_first_phi8": 7,
-        "Q_u_factored": "8296743*check_q**31 + 713720*check_q**30 - 7530691*check_q**29 - 8189235*check_q**28 - 17191746*check_q**27 - 2069949*check_q**26 + 6072868*check_q**25 + 14919097*check_q**24 + 24521233*check_q**23 + 18342244*check_q**22 + 11605705*check_q**21 - 4027151*check_q**20 - 29314246*check_q**19 - 31883889*check_q**18 - 26350083*check_q**17 - 20308205*check_q**16 + 11169785*check_q**15 + 20488616*check_q**14 + 30600511*check_q**13 + 33265711*check_q**12 + 11241034*check_q**11 - 4414747*check_q**10 - 13132730*check_q**9 - 22597549*check_q**8 - 16272105*check_q**7 - 9381568*check_q**6 - 1881485*check_q**5 + 14569935*check_q**4 + 7548966*check_q**3 + 8206045*check_q**2 + 616225*check_q - 7633043",
-        "marginal_divisible_by_phi8": false,
-        "prev_partial_divisible_by_phi8": false,
-        "Sm_prev_at_u_eq_zeta8": "31343056 + 25460096*(-1)**(3/4) + 29267840*(-1)**(1/4) + 27308504*I",
-        "marginal_at_u_eq_zeta8": "-31343056 - 27308504*I - 29267840*(-1)**(1/4) - 25460096*(-1)**(3/4)",
-        "sum_at_u_eq_zeta8 (should be 0)": "0"
-      },
-      "M_common": 12
+      "boundary_analysis": {},
+      "M_common": 13
     },
     "He4_minus_p": {
       "pair": "He4_minus_p",
@@ -620,63 +617,63 @@
           "deg_S_M": 0,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "252"
+          "S_M_factored": "3064"
         },
         {
           "M": 1,
           "deg_S_M": 2,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "2*(8411*check_q**2 + 128*check_q - 8413)"
+          "S_M_factored": "4*(36071*u**2 - 35305)"
         },
         {
           "M": 2,
           "deg_S_M": 5,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "352716*check_q**5 + 5607*check_q**4 - 347076*check_q**3 - 352748*check_q**2 - 5384*check_q + 347137"
+          "S_M_factored": "2204119*u**5 + 48090*u**4 - 2157044*u**3 - 2203090*u**2 - 47075*u + 2158064"
         },
         {
           "M": 3,
           "deg_S_M": 9,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "3444057*check_q**9 + 92818*check_q**8 - 3358668*check_q**7 - 3455746*check_q**6 - 3528884*check_q**5 + 3283146*check_q**4 + 3368006*check_q**3 + 3436034*check_q**2 + 75745*check_q - 3356256"
+          "S_M_factored": "16474413*u**9 + 551287*u**8 - 15947178*u**7 - 16451390*u**6 - 17001648*u**5 + 15420958*u**4 + 15947178*u**3 + 16451390*u**2 + 527235*u - 15969181"
         },
         {
           "M": 4,
           "deg_S_M": 14,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "18808742*check_q**14 + 653163*check_q**13 - 18132078*check_q**12 - 18770316*check_q**11 - 19437447*check_q**10 - 1299897*check_q**9 + 17485348*check_q**8 + 36918470*check_q**7 + 19395828*check_q**6 + 1263029*check_q**5 - 17508586*check_q**4 - 18138816*check_q**3 - 18786835*check_q**2 - 625377*check_q + 18175024"
+          "S_M_factored": "70929727*u**14 + 3679462*u**13 - 68494715*u**12 - 70687680*u**11 - 73899832*u**10 - 6741922*u**9 + 65659586*u**8 + 138141224*u**7 + 74550303*u**6 + 5679594*u**5 - 65302705*u**4 - 67453544*u**3 - 71580198*u**2 - 2617134*u + 68140898"
         },
         {
           "M": 5,
           "deg_S_M": 20,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "63184742*check_q**20 + 2871389*check_q**19 - 60215013*check_q**18 - 62979966*check_q**17 - 65837915*check_q**16 - 5620243*check_q**15 - 5827365*check_q**14 + 120332886*check_q**13 + 125867196*check_q**12 + 68406666*check_q**11 + 8274825*check_q**10 - 54606933*check_q**9 - 120345497*check_q**8 - 125875793*check_q**7 - 5240279*check_q**6 - 5426732*check_q**5 + 57563168*check_q**4 + 60227319*check_q**3 + 62988120*check_q**2 + 2671663*check_q - 60411986"
+          "S_M_factored": "194650376*u**20 + 10338691*u**19 - 183119577*u**18 - 193854481*u**17 - 204118781*u**16 - 20473211*u**15 - 22072769*u**14 + 367252369*u**13 + 386018294*u**12 + 213902732*u**11 + 30237250*u**10 - 163263368*u**9 - 365983867*u**8 - 387504791*u**7 - 18452193*u**6 - 20048251*u**5 + 173882546*u**4 + 183736579*u**3 + 193407289*u**2 + 9913731*u - 184445504"
         },
         {
           "M": 6,
           "deg_S_M": 27,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "138186085*check_q**27 + 7852431*check_q**26 - 129963564*check_q**25 - 137434072*check_q**24 - 145264055*check_q**23 - 15273840*check_q**22 - 15992491*check_q**21 + 121450455*check_q**20 + 266714427*check_q**19 + 281983439*check_q**18 + 159794414*check_q**17 + 30500848*check_q**16 - 244435324*check_q**15 - 258655912*check_q**14 - 273551944*check_q**13 - 289151210*check_q**12 - 29115132*check_q**11 + 107676809*check_q**10 + 252279555*check_q**9 + 266869937*check_q**8 + 143961019*check_q**7 + 13914272*check_q**6 + 14584741*check_q**5 - 122903739*check_q**4 - 130037682*check_q**3 - 137516911*check_q**2 - 7159793*check_q + 130687489"
+          "S_M_factored": "357063585*u**27 + 25161250*u**26 - 332776123*u**25 - 357435430*u**24 - 380514774*u**23 - 45882953*u**22 - 43002865*u**21 + 311909540*u**20 + 688364149*u**19 + 730140657*u**18 + 415114892*u**17 + 82404866*u**16 - 626266852*u**15 - 663959000*u**14 - 699388074*u**13 - 741513266*u**12 - 76688617*u**11 + 271685186*u**10 + 640121465*u**9 + 679563028*u**8 + 365957842*u**7 + 35528649*u**6 + 42088499*u**5 - 308206084*u**4 - 327915333*u**3 - 352673789*u**2 - 22157794*u + 333280410"
         },
         {
           "M": 7,
           "deg_S_M": 35,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "202939379*check_q**35 + 14059173*check_q**34 - 188031825*check_q**33 - 201208643*check_q**32 - 215226985*check_q**31 - 27131814*check_q**30 - 28731648*check_q**29 + 172550236*check_q**28 + 184825534*check_q**27 + 400782622*check_q**26 + 428699136*check_q**25 + 255344042*check_q**24 - 133322774*check_q**23 - 346228213*check_q**22 - 370881357*check_q**21 - 599967066*check_q**20 - 438801939*check_q**19 - 266074491*check_q**18 + 121905166*check_q**17 + 334098330*check_q**16 + 560977690*check_q**15 + 397477224*check_q**14 + 425208280*check_q**13 + 251651348*check_q**12 - 137190338*check_q**11 - 350254788*check_q**10 - 375121933*check_q**9 - 198561765*check_q**8 - 212423263*check_q**7 - 24127053*check_q**6 - 25599817*check_q**5 + 175775340*check_q**4 + 188232034*check_q**3 + 201477628*check_q**2 + 12544916*check_q - 189662114"
+          "S_M_factored": "451097872*u**35 + 35777752*u**34 - 411370188*u**33 - 419989469*u**32 - 508788953*u**31 - 98241459*u**30 - 78203226*u**29 + 348050596*u**28 + 459365342*u**27 + 922461716*u**26 + 991672726*u**25 + 611063273*u**24 - 301949398*u**23 - 782594104*u**22 - 871841560*u**21 - 1414344870*u**20 - 989180611*u**19 - 585079325*u**18 + 275454884*u**17 + 827898156*u**16 + 1265335683*u**15 + 913768685*u**14 + 957248598*u**13 + 499393527*u**12 - 339196320*u**11 - 794193606*u**10 - 859402994*u**9 - 422928496*u**8 - 454597332*u**7 - 32933122*u**6 - 7203812*u**5 + 365062221*u**4 + 417913717*u**3 + 421033463*u**2 + 3645572*u - 394201874"
         },
         {
           "M": 8,
           "deg_S_M": 44,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "202160119*check_q**44 + 16895914*check_q**43 - 184053725*check_q**42 - 199645077*check_q**41 - 216357023*check_q**40 - 32152686*check_q**39 - 34526846*check_q**38 + 165125531*check_q**37 + 179389625*check_q**36 + 194689984*check_q**35 + 413254849*check_q**34 + 447784543*check_q**33 + 80505457*check_q**32 - 115774432*check_q**31 - 328569096*check_q**30 - 559071369*check_q**29 - 606438377*check_q**28 - 455140426*check_q**27 - 290639597*check_q**26 - 111935280*check_q**25 + 284174020*check_q**24 + 511392107*check_q**23 + 757406153*check_q**22 + 619266788*check_q**21 + 468922706*check_q**20 + 103287651*check_q**19 - 91209020*check_q**18 - 302107240*check_q**17 - 530620477*check_q**16 - 575865659*check_q**15 - 422280894*check_q**14 - 255354011*check_q**13 - 74103704*check_q**12 + 324713044*check_q**11 + 352675464*check_q**10 + 180549080*check_q**9 + 195896882*check_q**8 + 212405338*check_q**7 + 27960827*check_q**6 + 30028519*check_q**5 - 169920511*check_q**4 - 184441497*check_q**3 - 200037827*check_q**2 - 14650566*check_q + 186410991"
+          "S_M_factored": "399971462*u**44 + 36540044*u**43 - 362096202*u**42 - 395641910*u**41 - 404413469*u**40 - 66047708*u**39 - 94700379*u**38 + 297877330*u**37 + 300757555*u**36 + 380270291*u**35 + 838067581*u**34 + 936759400*u**33 + 239749892*u**32 - 198511019*u**31 - 617845430*u**30 - 1095874322*u**29 - 1262201401*u**28 - 937241552*u**27 - 639860129*u**26 - 296290002*u**25 + 547978585*u**24 + 986757131*u**23 + 1517477734*u**22 + 1274230248*u**21 + 961025566*u**20 + 278046012*u**19 - 117242593*u**18 - 572771960*u**17 - 1018298557*u**16 - 1186898965*u**15 - 892370126*u**14 - 548534186*u**13 - 228732112*u**12 + 624959840*u**11 + 702028723*u**10 + 361773212*u**9 + 447082123*u**8 + 464700561*u**7 + 87438201*u**6 + 72300930*u**5 - 372659596*u**4 - 382574635*u**3 - 420897380*u**2 - 33828740*u + 389743016"
         }
       ],
       "M_first_phi8": null,
@@ -705,77 +702,69 @@
           "deg_S_M": 0,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "252"
+          "S_M_factored": "3070"
         },
         {
           "M": 1,
           "deg_S_M": 2,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "4*(4208*check_q**2 + 64*check_q - 4209)"
+          "S_M_factored": "2*(72184*u**2 - 70649)"
         },
         {
           "M": 2,
           "deg_S_M": 5,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "4*(88195*check_q**5 + 1403*check_q**4 - 86784*check_q**3 - 88204*check_q**2 - 1347*check_q + 86800)"
+          "S_M_factored": "2204469*u**5 + 48118*u**4 - 2157368*u**3 - 2203438*u**2 - 47101*u + 2158390"
         },
         {
           "M": 3,
           "deg_S_M": 9,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "2*(1722094*check_q**9 + 46415*check_q**8 - 1679391*check_q**7 - 1727936*check_q**6 - 1764513*check_q**5 + 1641624*check_q**4 + 1684059*check_q**3 + 1718080*check_q**2 + 37879*check_q - 1678185)"
+          "S_M_factored": "16475089*u**9 + 551375*u**8 - 15947780*u**7 - 16452054*u**6 - 17002398*u**5 + 15421488*u**4 + 15947780*u**3 + 16452054*u**2 + 527309*u - 15969793"
         },
         {
           "M": 4,
           "deg_S_M": 14,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "18808834*check_q**14 + 653185*check_q**13 - 18132148*check_q**12 - 18770404*check_q**11 - 19437556*check_q**10 - 1299933*check_q**9 + 17485399*check_q**8 + 36918628*check_q**7 + 19395934*check_q**6 + 1263059*check_q**5 - 17508642*check_q**4 - 18138888*check_q**3 - 18786924*check_q**2 - 625391*check_q + 18175099"
+          "S_M_factored": "70930413*u**14 + 3679569*u**13 - 68495278*u**12 - 70688342*u**11 - 73900592*u**10 - 6742124*u**9 + 65660057*u**8 + 138142454*u**7 + 74551047*u**6 + 5679771*u**5 - 65303198*u**4 - 67454112*u**3 - 71580868*u**2 - 2617216*u + 68141489"
         },
         {
           "M": 5,
           "deg_S_M": 20,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "63184760*check_q**20 + 2871399*check_q**19 - 60215020*check_q**18 - 62979981*check_q**17 - 65837937*check_q**16 - 5620256*check_q**15 - 5827386*check_q**14 + 120332903*check_q**13 + 125867227*check_q**12 + 68406692*check_q**11 + 8274842*check_q**10 - 54606929*check_q**9 - 120345516*check_q**8 - 125875828*check_q**7 - 5240286*check_q**6 - 5426743*check_q**5 + 57563175*check_q**4 + 60227329*check_q**3 + 62988138*check_q**2 + 2671670*check_q - 60412001"
+          "S_M_factored": "194650751*u**20 + 10338761*u**19 - 183119856*u**18 - 193854832*u**17 - 204119192*u**16 - 20473340*u**15 - 22072924*u**14 + 367252941*u**13 + 386018977*u**12 + 213903191*u**11 + 30237425*u**10 - 163263530*u**9 - 365984441*u**8 - 387505482*u**7 - 18452290*u**6 - 20048359*u**5 + 173882784*u**4 + 183736870*u**3 + 193407645*u**2 + 9913780*u - 184445809"
         },
         {
           "M": 6,
           "deg_S_M": 27,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "138186085*check_q**27 + 7852431*check_q**26 - 129963563*check_q**25 - 137434070*check_q**24 - 145264054*check_q**23 - 15273840*check_q**22 - 15992489*check_q**21 + 121450451*check_q**20 + 266714425*check_q**19 + 281983439*check_q**18 + 159794413*check_q**17 + 30500850*check_q**16 - 244435325*check_q**15 - 258655912*check_q**14 - 273551944*check_q**13 - 289151210*check_q**12 - 29115132*check_q**11 + 107676809*check_q**10 + 252279555*check_q**9 + 266869937*check_q**8 + 143961019*check_q**7 + 13914272*check_q**6 + 14584741*check_q**5 - 122903739*check_q**4 - 130037682*check_q**3 - 137516911*check_q**2 - 7159793*check_q + 130687489"
+          "S_M_factored": "357063692*u**27 + 25161278*u**26 - 332776199*u**25 - 357435522*u**24 - 380514892*u**23 - 45882991*u**22 - 43002915*u**21 + 311909581*u**20 + 688364305*u**19 + 730140860*u**18 + 415115038*u**17 + 82404954*u**16 - 626266956*u**15 - 663959136*u**14 - 699388241*u**13 - 741513493*u**12 - 76688690*u**11 + 271685200*u**10 + 640121590*u**9 + 679563198*u**8 + 365957952*u**7 + 35528679*u**6 + 42088544*u**5 - 308206146*u**4 - 327915411*u**3 - 352673890*u**2 - 22157817*u + 333280498"
         },
         {
           "M": 7,
           "deg_S_M": 35,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(202939379*check_q**31 + 14059173*check_q**30 - 188031825*check_q**29 - 201208643*check_q**28 - 418166364*check_q**27 - 41190987*check_q**26 + 159300177*check_q**25 + 373758879*check_q**24 + 602991898*check_q**23 + 441973609*check_q**22 + 269398960*check_q**21 - 118414835*check_q**20 - 736314671*check_q**19 - 788201822*check_q**18 - 640280315*check_q**17 - 481552235*check_q**16 + 297512730*check_q**15 + 522127331*check_q**14 + 762185480*check_q**13 + 815650567*check_q**12 + 263464959*check_q**11 - 124650107*check_q**10 - 336977200*check_q**9 - 563999219*check_q**8 - 400655297*check_q**7 - 225604681*check_q**6 - 38144733*check_q**5 + 365437454*check_q**4 + 188232034*check_q**3 + 201477628*check_q**2 + 12544916*check_q - 189662114)"
+          "S_M_factored": "451097887*u**35 + 35777758*u**34 - 411370196*u**33 - 419989487*u**32 - 508788969*u**31 - 98241461*u**30 - 78203234*u**29 + 348050613*u**28 + 459365343*u**27 + 922461734*u**26 + 991672751*u**25 + 611063290*u**24 - 301949393*u**23 - 782594115*u**22 - 871841567*u**21 - 1414344889*u**20 - 989180639*u**19 - 585079352*u**18 + 275454878*u**17 + 827898151*u**16 + 1265335709*u**15 + 913768701*u**14 + 957248624*u**13 + 499393558*u**12 - 339196315*u**11 - 794193618*u**10 - 859403013*u**9 - 422928506*u**8 - 454597347*u**7 - 32933125*u**6 - 7203823*u**5 + 365062228*u**4 + 417913724*u**3 + 421033478*u**2 + 3645580*u - 394201888"
         },
         {
           "M": 8,
           "deg_S_M": 44,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(202160119*check_q**40 + 16895914*check_q**39 - 184053725*check_q**38 - 199645077*check_q**37 - 418517142*check_q**36 - 49048600*check_q**35 + 149526879*check_q**34 + 364770608*check_q**33 + 597906767*check_q**32 + 243738584*check_q**31 + 263727970*check_q**30 + 83013935*check_q**29 - 517401310*check_q**28 - 359513016*check_q**27 - 592297066*check_q**26 - 642085304*check_q**25 - 89037067*check_q**24 - 95627410*check_q**23 + 301657469*check_q**22 + 530150025*check_q**21 + 373211089*check_q**20 + 607019518*check_q**19 + 455748684*check_q**18 + 89116765*check_q**17 + 95711613*check_q**16 - 503731869*check_q**15 - 546957704*check_q**14 - 391224006*check_q**13 - 626332088*check_q**12 - 72133791*check_q**11 + 124676810*check_q**10 + 135869995*check_q**9 + 552228384*check_q**8 + 396846835*check_q**7 + 227998654*check_q**6 + 44679085*check_q**5 - 356331502*check_q**4 - 184441497*check_q**3 - 200037827*check_q**2 - 14650566*check_q + 186410991)"
+          "S_M_factored": "399971463*u**44 + 36540044*u**43 - 362096202*u**42 - 395641910*u**41 - 404413472*u**40 - 66047708*u**39 - 94700379*u**38 + 297877330*u**37 + 300757562*u**36 + 380270291*u**35 + 838067581*u**34 + 936759400*u**33 + 239749884*u**32 - 198511019*u**31 - 617845430*u**30 - 1095874322*u**29 - 1262201389*u**28 - 937241552*u**27 - 639860129*u**26 - 296290002*u**25 + 547978575*u**24 + 986757131*u**23 + 1517477734*u**22 + 1274230248*u**21 + 961025577*u**20 + 278046012*u**19 - 117242593*u**18 - 572771960*u**17 - 1018298564*u**16 - 1186898965*u**15 - 892370126*u**14 - 548534186*u**13 - 228732107*u**12 + 624959840*u**11 + 702028723*u**10 + 361773212*u**9 + 447082121*u**8 + 464700561*u**7 + 87438201*u**6 + 72300930*u**5 - 372659596*u**4 - 382574635*u**3 - 420897380*u**2 - 33828740*u + 389743016"
         }
       ],
-      "M_first_phi8": 7,
+      "M_first_phi8": null,
       "M_first_phi8_squared": null,
       "M_first_phi1phi2": null,
-      "boundary_analysis": {
-        "M_first_phi8": 7,
-        "Q_u_factored": "202939379*check_q**31 + 14059173*check_q**30 - 188031825*check_q**29 - 201208643*check_q**28 - 418166364*check_q**27 - 41190987*check_q**26 + 159300177*check_q**25 + 373758879*check_q**24 + 602991898*check_q**23 + 441973609*check_q**22 + 269398960*check_q**21 - 118414835*check_q**20 - 736314671*check_q**19 - 788201822*check_q**18 - 640280315*check_q**17 - 481552235*check_q**16 + 297512730*check_q**15 + 522127331*check_q**14 + 762185480*check_q**13 + 815650567*check_q**12 + 263464959*check_q**11 - 124650107*check_q**10 - 336977200*check_q**9 - 563999219*check_q**8 - 400655297*check_q**7 - 225604681*check_q**6 - 38144733*check_q**5 + 365437454*check_q**4 + 188232034*check_q**3 + 201477628*check_q**2 + 12544916*check_q - 189662114",
-        "marginal_divisible_by_phi8": false,
-        "prev_partial_divisible_by_phi8": false,
-        "Sm_prev_at_u_eq_zeta8": "581228704 + 491486056*(-1)**(3/4) + 549910304*(-1)**(1/4) + 520011248*I",
-        "marginal_at_u_eq_zeta8": "-581228704 - 520011248*I - 549910304*(-1)**(1/4) - 491486056*(-1)**(3/4)",
-        "sum_at_u_eq_zeta8 (should be 0)": "0"
-      },
+      "boundary_analysis": {},
       "M_common": 8
     },
     "He4_minus_D": {
@@ -793,115 +782,115 @@
         9,
         10,
         11,
-        12
+        12,
+        13
       ],
-      "M_max": 12,
+      "M_max": 13,
       "rows": [
         {
           "M": 0,
           "deg_S_M": 0,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "224"
+          "S_M_factored": "2880"
         },
         {
           "M": 1,
           "deg_S_M": 2,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "16*(989*check_q**2 + 14*check_q - 989)"
+          "S_M_factored": "96*(1451*u**2 - 1421)"
         },
         {
           "M": 2,
           "deg_S_M": 5,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "4*(85551*check_q**5 + 1323*check_q**4 - 84226*check_q**3 - 85566*check_q**2 - 1269*check_q + 84243)"
+          "S_M_factored": "3*(720535*u**5 + 15475*u**4 - 705378*u**3 - 720210*u**2 - 15157*u + 705695)"
         },
         {
           "M": 3,
           "deg_S_M": 9,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "4*(848892*check_q**9 + 22603*check_q**8 - 828194*check_q**7 - 851888*check_q**6 - 869550*check_q**5 + 809910*check_q**4 + 830570*check_q**3 + 846932*check_q**2 + 18338*check_q - 827557)"
+          "S_M_factored": "16300216*u**9 + 540645*u**8 - 15782794*u**7 - 16277968*u**6 - 16817638*u**5 + 15266326*u**4 + 15782794*u**3 + 16277968*u**2 + 517422*u - 15804091"
         },
         {
           "M": 4,
           "deg_S_M": 14,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "18688143*check_q**14 + 644391*check_q**13 - 18020614*check_q**12 - 18650587*check_q**11 - 19309131*check_q**10 - 1283098*check_q**9 + 17382538*check_q**8 + 36687350*check_q**7 + 19268325*check_q**6 + 1247007*check_q**5 - 17404814*check_q**4 - 18027259*check_q**3 - 18667161*check_q**2 - 617580*check_q + 18062714"
+          "S_M_factored": "70526234*u**14 + 3647915*u**13 - 68123385*u**12 - 70288058*u**11 - 73469324*u**10 - 6681168*u**9 + 65318180*u**8 + 137371202*u**7 + 74121976*u**6 + 5623505*u**5 - 64958587*u**4 - 67083144*u**3 - 71178886*u**2 - 2590252*u + 67766672"
         },
         {
           "M": 5,
           "deg_S_M": 20,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "63006067*check_q**20 + 2854744*check_q**19 - 60054326*check_q**18 - 62803956*check_q**17 - 65645301*check_q**16 - 5588455*check_q**15 - 5793180*check_q**14 + 120012278*check_q**13 + 125516089*check_q**12 + 68201152*check_q**11 + 8229047*check_q**10 - 54477667*check_q**9 - 120024536*check_q**8 - 125524191*check_q**7 - 5212998*check_q**6 - 5397240*check_q**5 + 57416334*check_q**4 + 60066254*check_q**3 + 62811633*check_q**2 + 2657305*check_q - 60248829"
+          "S_M_factored": "194073661*u**20 + 10284776*u**19 - 182604057*u**18 - 193286643*u**17 - 203497807*u**16 - 20368775*u**15 - 21959205*u**14 + 366220586*u**13 + 384889267*u**12 + 213237789*u**11 + 30087909*u**10 - 162849944*u**9 - 364952297*u**8 - 386372509*u**7 - 18363463*u**6 - 19951146*u**5 + 173410852*u**4 + 183218719*u**3 + 192838816*u**2 + 9867147*u - 183920796"
         },
         {
           "M": 6,
           "deg_S_M": 27,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "138022881*check_q**27 + 7833324*check_q**26 - 129821298*check_q**25 - 137274737*check_q**24 - 145085989*check_q**23 - 15238384*check_q**22 - 15953466*check_q**21 + 121330141*check_q**20 + 266415980*check_q**19 + 281649424*check_q**18 + 159584516*check_q**17 + 30430365*check_q**16 - 244186493*check_q**15 - 258376624*check_q**14 - 273239105*check_q**13 - 288801288*check_q**12 - 29050922*check_q**11 + 107584288*check_q**10 + 252011801*check_q**9 + 266569931*check_q**8 + 143788638*check_q**7 + 13884936*check_q**6 + 14552351*check_q**5 - 122776189*check_q**4 - 129894591*check_q**3 - 137356788*check_q**2 - 7144079*check_q + 130541601"
+          "S_M_factored": "356527748*u**27 + 25100002*u**26 - 332305874*u**25 - 356912623*u**24 - 379933336*u**23 - 45771766*u**22 - 42879657*u**21 + 311512597*u**20 + 687385119*u**19 + 729048482*u**18 + 414433637*u**17 + 82179057*u**16 - 625446096*u**15 - 663042553*u**14 - 698365608*u**13 - 740367207*u**12 - 76482438*u**11 + 271378977*u**10 + 639241850*u**9 + 678577258*u**8 + 365392848*u**7 + 35433187*u**6 + 41982137*u**5 - 307785314*u**4 - 327443845*u**3 - 352146329*u**2 - 22106485*u + 332799112"
         },
         {
           "M": 7,
           "deg_S_M": 35,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(202848512*check_q**31 + 14045844*check_q**30 - 187955848*check_q**29 - 201121145*check_q**28 - 417975102*check_q**27 - 41153828*check_q**26 + 159251062*check_q**25 + 373610909*check_q**24 + 602730624*check_q**23 + 441764646*check_q**22 + 269250775*check_q**21 - 118401707*check_q**20 - 736025413*check_q**19 - 787868682*check_q**18 - 639988715*check_q**17 - 481309128*check_q**16 + 297426784*check_q**15 + 521936080*check_q**14 + 761873766*check_q**13 + 815292245*check_q**12 + 263326784*check_q**11 - 124625888*check_q**10 - 336857360*check_q**9 - 563769899*check_q**8 - 400482496*check_q**7 - 225497358*check_q**6 - 38112869*check_q**5 + 365291579*check_q**4 + 188155059*check_q**3 + 201389274*check_q**2 + 12534549*check_q - 189582942)"
+          "S_M_factored": "450762959*u**35 + 35732539*u**34 - 411084443*u**33 - 419668481*u**32 - 508415440*u**31 - 98156896*u**30 - 78115092*u**29 + 347816468*u**28 + 459087368*u**27 + 921819047*u**26 + 990946993*u**25 + 610579352*u**24 - 301818308*u**23 - 782107230*u**22 - 871288453*u**21 - 1413379779*u**20 - 988438750*u**19 - 584578993*u**18 + 275350458*u**17 + 827430487*u**16 + 1264485200*u**15 + 913141188*u**14 + 956544858*u**13 + 498945510*u**12 - 339038704*u**11 - 793685351*u**10 - 858826799*u**9 - 422623758*u**8 - 454251452*u**7 - 32877062*u**6 - 7141313*u**5 + 364814041*u**4 + 417627127*u**3 + 420712758*u**2 + 3613791*u - 393910960"
         },
         {
           "M": 8,
           "deg_S_M": 44,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(202131314*check_q**40 + 16890590*check_q**39 - 184031174*check_q**38 - 199618177*check_q**37 - 418456247*check_q**36 - 49033982*check_q**35 + 149515085*check_q**34 + 364727356*check_q**33 + 597826224*check_q**32 + 243700388*check_q**31 + 263682639*check_q**30 + 82989244*check_q**29 - 517343579*check_q**28 - 359472684*check_q**27 - 592219835*check_q**26 - 641993234*check_q**25 - 89014125*check_q**24 - 95600490*check_q**23 + 301631235*check_q**22 + 530089340*check_q**21 + 373167251*check_q**20 + 606938128*check_q**19 + 455680583*check_q**18 + 89093607*check_q**17 + 95684458*check_q**16 - 503677072*check_q**15 - 546891971*check_q**14 - 391174200*check_q**13 - 626243781*check_q**12 - 72115356*check_q**11 + 124669615*check_q**10 + 135861060*check_q**9 + 552159661*check_q**8 + 396793664*check_q**7 + 227964147*check_q**6 + 44666953*check_q**5 - 356288064*check_q**4 - 184418434*check_q**3 - 200010236*check_q**2 - 14646589*check_q + 186386800)"
+          "S_M_factored": "399832039*u**44 + 36519057*u**43 - 361981547*u**42 - 395510197*u**41 - 404265230*u**40 - 66008620*u**39 - 94650011*u**38 + 297794902*u**37 + 300662777*u**36 + 380147108*u**35 + 837778831*u**34 + 936422362*u**33 + 239639864*u**32 - 198486039*u**31 - 617672623*u**30 - 1095526163*u**29 - 1261783080*u**28 - 936901723*u**27 - 639604532*u**26 - 296140639*u**25 + 547850035*u**24 + 986460454*u**23 + 1516982164*u**22 + 1273791404*u**21 + 960667223*u**20 + 277914352*u**19 - 117241727*u**18 - 572612998*u**17 - 1017971662*u**16 - 1186507739*u**15 - 892063083*u**14 - 548329763*u**13 - 228636521*u**12 + 624772176*u**11 + 701806129*u**10 + 361655286*u**9 + 446936629*u**8 + 464541944*u**7 + 87403553*u**6 + 72269620*u**5 - 372546198*u**4 - 382450970*u**3 - 420757154*u**2 - 33813814*u + 389617004"
         },
         {
           "M": 9,
           "deg_S_M": 54,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(134813672*check_q**50 + 13585823*check_q**49 - 120022243*check_q**48 - 132320849*check_q**47 - 280544589*check_q**46 - 39088537*check_q**45 + 92254166*check_q**44 + 236920140*check_q**43 + 396083554*check_q**42 + 166578936*check_q**41 + 48277255*check_q**40 + 52615280*check_q**39 - 212346165*check_q**38 - 99658551*check_q**37 - 110216396*check_q**36 - 391382254*check_q**35 - 161515293*check_q**34 - 312451969*check_q**33 - 208735012*check_q**32 + 175480211*check_q**31 + 59476825*check_q**30 + 336109410*check_q**29 + 640606462*check_q**28 + 301354588*check_q**27 + 466413201*check_q**26 + 108437382*check_q**25 - 286247334*check_q**24 - 181684057*check_q**23 - 605587598*check_q**22 - 397970820*check_q**21 - 168742553*check_q**20 - 320366680*check_q**19 + 52236063*check_q**18 + 193188567*check_q**17 + 78721431*check_q**16 + 356989702*check_q**15 + 123983402*check_q**14 + 136719811*check_q**13 + 285405402*check_q**12 + 44466448*check_q**11 + 48517225*check_q**10 - 81943998*check_q**9 - 360474229*check_q**8 - 262563687*check_q**7 - 154373647*check_q**6 - 34956225*check_q**5 + 231525171*check_q**4 + 120495910*check_q**3 + 132833438*check_q**2 + 11445531*check_q - 122342208)"
+          "S_M_factored": "274419368*u**54 + 29211739*u**53 - 255220649*u**52 - 267604679*u**51 - 300886831*u**50 - 47062914*u**49 - 25346852*u**48 + 220707687*u**47 + 254512761*u**46 + 244563117*u**45 + 251428343*u**44 + 564737521*u**43 + 341808989*u**42 + 125305122*u**41 - 109343480*u**40 - 692782072*u**39 - 745364782*u**38 - 814991276*u**37 - 645458358*u**36 - 384985619*u**35 - 175151475*u**34 + 72909595*u**33 + 909699951*u**32 + 940382476*u**31 + 1021149034*u**30 + 860442985*u**29 + 625289514*u**28 + 211005368*u**27 - 302050400*u**26 - 593538889*u**25 - 858330565*u**24 - 992372775*u**23 - 1074209505*u**22 - 365345305*u**21 - 177264912*u**20 + 95504596*u**19 + 365954116*u**18 + 639743228*u**17 + 740366030*u**16 + 780529691*u**15 + 315619491*u**14 + 92687040*u**13 - 191479015*u**12 - 451484067*u**11 - 197143559*u**10 - 216102595*u**9 - 218649045*u**8 - 256465007*u**7 - 46126367*u**6 - 46568300*u**5 + 190901317*u**4 + 232826880*u**3 + 267469160*u**2 + 18746453*u - 236589399"
         },
         {
           "M": 10,
           "deg_S_M": 65,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(57038573*check_q**61 + 7122249*check_q**60 - 49149948*check_q**59 - 55431407*check_q**58 - 119432667*check_q**57 - 20198233*check_q**56 + 34634350*check_q**55 + 96373243*check_q**54 + 165775514*check_q**53 + 72553125*check_q**52 + 24391237*check_q**51 - 29942822*check_q**50 - 91124615*check_q**49 + 11199128*check_q**48 + 12374595*check_q**47 - 43387684*check_q**46 - 49115737*check_q**45 - 169557037*check_q**44 - 190874854*check_q**43 - 100437743*check_q**42 - 55327147*check_q**41 + 109743086*check_q**40 + 238551554*check_q**39 + 212170030*check_q**38 + 239103421*check_q**37 + 97884799*check_q**36 + 52616337*check_q**35 + 1457762*check_q**34 - 113282961*check_q**33 - 71301959*check_q**32 - 137990387*check_q**31 - 155879114*check_q**30 - 118725311*check_q**29 - 190710399*check_q**28 - 100332581*check_q**27 - 55303873*check_q**26 - 4404057*check_q**25 + 167098388*check_q**24 + 188977191*check_q**23 + 270347111*check_q**22 + 190422994*check_q**21 + 42953596*check_q**20 - 9250572*check_q**19 - 125131075*check_q**18 - 141435101*check_q**17 - 45492977*check_q**16 - 51388832*check_q**15 - 912606*check_q**14 - 1083477*check_q**13 - 115349963*check_q**12 - 72764161*check_q**11 - 24618915*check_q**10 + 29698727*check_q**9 + 147903611*check_q**8 + 109722401*check_q**7 + 66497968*check_q**6 + 17658007*check_q**5 - 94459638*check_q**4 - 49511578*check_q**3 - 55810787*check_q**2 - 5770803*check_q + 50622136)"
+          "S_M_factored": "113236330*u**65 + 24139078*u**64 - 95379744*u**63 - 126736614*u**62 - 119111416*u**61 - 40617076*u**60 - 43849135*u**59 + 86410634*u**58 + 81638904*u**57 + 129838189*u**56 + 136450531*u**55 + 149484000*u**54 + 178383925*u**53 + 164070086*u**52 + 78385372*u**51 - 148249138*u**50 - 311662764*u**49 - 327203902*u**48 - 381846615*u**47 - 334474273*u**46 - 239771389*u**45 - 156563913*u**44 + 76629266*u**43 + 256309658*u**42 + 413472576*u**41 + 481130330*u**40 + 657986144*u**39 + 478214874*u**38 + 288569351*u**37 + 43241784*u**36 - 179179676*u**35 - 338856137*u**34 - 514588808*u**33 - 562643388*u**32 - 552390758*u**31 - 479509274*u**30 - 291567936*u**29 - 93520675*u**28 + 202965356*u**27 + 464440574*u**26 + 441112542*u**25 + 510869327*u**24 + 399666453*u**23 + 355945468*u**22 + 106990275*u**21 - 36167605*u**20 - 125746819*u**19 - 296701770*u**18 - 320329840*u**17 - 328119654*u**16 - 293488855*u**15 - 69241227*u**14 + 54866673*u**13 + 38698288*u**12 + 90373401*u**11 + 104220746*u**10 + 114840510*u**9 + 154683790*u**8 + 129002844*u**7 + 26317046*u**6 + 21640517*u**5 - 120944649*u**4 - 99577765*u**3 - 127574567*u**2 - 17719450*u + 119112870"
         },
         {
           "M": 11,
           "deg_S_M": 77,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(12742584*check_q**73 + 2214707*check_q**72 - 10226370*check_q**71 - 12101528*check_q**70 - 26966915*check_q**69 - 6117467*check_q**68 + 5759652*check_q**67 + 19735499*check_q**66 + 36117010*check_q**65 + 17013888*check_q**64 + 7112438*check_q**63 - 4605968*check_q**62 - 31125699*check_q**61 + 1472608*check_q**60 + 14410980*check_q**59 + 4086225*check_q**58 + 17349771*check_q**57 - 30805420*check_q**56 - 49207127*check_q**55 - 45150323*check_q**54 - 52827022*check_q**53 + 2140681*check_q**52 + 41489671*check_q**51 + 49448411*check_q**50 + 71302953*check_q**49 + 20256192*check_q**48 + 10918005*check_q**47 + 12586942*check_q**46 - 11001812*check_q**45 + 24914692*check_q**44 + 16149070*check_q**43 - 7050689*check_q**42 - 8931609*check_q**41 - 62080630*check_q**40 - 73457810*check_q**39 - 60983210*check_q**38 - 58660482*check_q**37 + 8121661*check_q**36 + 23160405*check_q**35 + 53531521*check_q**34 + 63584900*check_q**33 + 24149384*check_q**32 + 28490960*check_q**31 + 7993643*check_q**30 - 3484746*check_q**29 + 33942890*check_q**28 + 14184758*check_q**27 + 16259519*check_q**26 + 5833039*check_q**25 - 57480247*check_q**24 - 55392540*check_q**23 - 65351742*check_q**22 - 38510051*check_q**21 + 18830091*check_q**20 + 22652894*check_q**19 + 39783402*check_q**18 + 34292339*check_q**17 - 10583136*check_q**16 + 266043*check_q**15 - 12398953*check_q**14 - 1776279*check_q**13 + 36226426*check_q**12 + 17131014*check_q**11 + 7245419*check_q**10 - 4457521*check_q**9 - 30968144*check_q**8 - 23843975*check_q**7 - 15315065*check_q**6 - 5167490*check_q**5 + 19569534*check_q**4 + 10406684*check_q**3 + 12276985*check_q**2 + 1682390*check_q - 10807798)"
+          "S_M_factored": "49793389*u**77 - 397978*u**76 - 44869884*u**75 - 39455788*u**74 - 56917097*u**73 - 1099043*u**72 - 1822406*u**71 + 35650327*u**70 + 49082430*u**69 + 32236502*u**68 + 39338194*u**67 + 45590804*u**66 - 7798590*u**65 + 68650054*u**64 + 68082060*u**63 - 28581955*u**62 - 46903834*u**61 - 128702989*u**60 - 134456478*u**59 - 126401697*u**58 - 116354590*u**57 - 54652065*u**56 + 21543204*u**55 + 39188873*u**54 + 97575671*u**53 + 74934873*u**52 + 180622009*u**51 + 214075791*u**50 + 178089559*u**49 + 142960210*u**48 + 56962268*u**47 - 33004895*u**46 - 107566313*u**45 - 177867896*u**44 - 219507587*u**43 - 226229616*u**42 - 209017629*u**41 - 129305159*u**40 - 131077140*u**39 + 26836579*u**38 + 48195446*u**37 + 118671841*u**36 + 206406349*u**35 + 206338838*u**34 + 206797184*u**33 + 206573715*u**32 + 103067798*u**31 + 54240730*u**30 - 37654812*u**29 - 146345861*u**28 - 150516952*u**27 - 180841740*u**26 - 89802822*u**25 - 87810647*u**24 - 104324114*u**23 - 57585378*u**22 - 5144009*u**21 + 13735487*u**20 + 102831143*u**19 + 92621992*u**18 + 119854997*u**17 + 111290488*u**16 + 34841082*u**15 - 31331492*u**14 - 34624942*u**13 - 9242276*u**12 - 22765619*u**11 - 24997195*u**10 - 26814702*u**9 - 20024774*u**8 - 47272752*u**7 - 5412789*u**6 - 12753026*u**5 + 21174537*u**4 + 42918825*u**3 + 39298611*u**2 + 1963690*u - 34776139"
         },
         {
           "M": 12,
           "deg_S_M": 90,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "-(check_q**4 + 1)*(34173*check_q**86 - 263992*check_q**85 - 366291*check_q**84 - 175237*check_q**83 + 40660*check_q**82 + 675025*check_q**81 + 879924*check_q**80 + 849965*check_q**79 + 528261*check_q**78 - 260887*check_q**77 - 676851*check_q**76 - 902653*check_q**75 - 926625*check_q**74 - 272198*check_q**73 + 12023*check_q**72 - 243677*check_q**71 - 531041*check_q**70 - 1284043*check_q**69 - 1392443*check_q**68 - 577313*check_q**67 + 429935*check_q**66 + 2112820*check_q**65 + 3136402*check_q**64 + 2869738*check_q**63 + 2233687*check_q**62 + 690491*check_q**61 - 475796*check_q**60 - 737470*check_q**59 - 776299*check_q**58 - 450788*check_q**57 - 545206*check_q**56 - 1602666*check_q**55 - 2637502*check_q**54 - 3710993*check_q**53 - 3932892*check_q**52 - 2641648*check_q**51 - 625978*check_q**50 + 1770687*check_q**49 + 3416337*check_q**48 + 3685088*check_q**47 + 3035906*check_q**46 + 2105878*check_q**45 + 1417508*check_q**44 + 1408295*check_q**43 + 1709234*check_q**42 + 1850090*check_q**41 + 1140724*check_q**40 - 392019*check_q**39 - 2411078*check_q**38 - 4178166*check_q**37 - 4649771*check_q**36 - 3660108*check_q**35 - 2013551*check_q**34 - 54023*check_q**33 + 1015349*check_q**32 + 1145441*check_q**31 + 1014233*check_q**30 + 436543*check_q**29 + 551748*check_q**28 + 1333326*check_q**27 + 2020795*check_q**26 + 2668268*check_q**25 + 2310070*check_q**24 + 828450*check_q**23 - 471993*check_q**22 - 1942101*check_q**21 - 2362991*check_q**20 - 1595178*check_q**19 - 901137*check_q**18 + 78690*check_q**17 + 490510*check_q**16 + 47130*check_q**15 - 207255*check_q**14 - 578209*check_q**13 - 491349*check_q**12 + 301460*check_q**11 + 719481*check_q**10 + 951680*check_q**9 + 984723*check_q**8 + 369982*check_q**7 - 139491*check_q**6 - 504745*check_q**5 - 712868*check_q**4 - 315658*check_q**3 - 114503*check_q**2 + 164613*check_q + 241228)"
+          "S_M_factored": "6535172*u**90 - 820696*u**89 + 7298244*u**88 - 17114461*u**87 - 6750111*u**86 + 2294875*u**85 - 23548724*u**84 + 17237012*u**83 - 10136577*u**82 + 10908803*u**81 + 21697478*u**80 + 1919619*u**79 + 24992447*u**78 + 7703192*u**77 - 3886284*u**76 + 20353859*u**75 - 7889078*u**74 - 20119860*u**73 - 49211*u**72 - 37180792*u**71 - 29151518*u**70 - 20496735*u**69 - 49682065*u**68 - 6716675*u**67 - 3614818*u**66 - 6951846*u**65 + 54263296*u**64 + 30813205*u**63 + 55945568*u**62 + 59964244*u**61 + 38232090*u**60 + 33310993*u**59 + 27106289*u**58 - 2699526*u**57 - 3690537*u**56 - 36624791*u**55 - 62942697*u**54 - 70214161*u**53 - 79087849*u**52 - 70909216*u**51 - 57502026*u**50 - 16422150*u**49 - 5547609*u**48 + 45265658*u**47 + 46787411*u**46 + 47434088*u**45 + 73893883*u**44 + 65041755*u**43 + 60567152*u**42 + 78052900*u**41 + 24427030*u**40 + 14041239*u**39 - 17597934*u**38 - 56634516*u**37 - 74283161*u**36 - 70399811*u**35 - 69449891*u**34 - 39060798*u**33 - 13753332*u**32 - 25208645*u**31 + 4509387*u**30 + 5002679*u**29 + 11290392*u**28 + 39324459*u**27 + 49596470*u**26 + 38346833*u**25 + 70546853*u**24 + 14898238*u**23 + 8806039*u**22 + 1485847*u**21 - 50324903*u**20 - 18963270*u**19 - 17837258*u**18 - 29680138*u**17 + 9294087*u**16 - 11361277*u**15 - 12389201*u**14 + 6552417*u**13 - 20809177*u**12 - 3131298*u**11 + 26038247*u**10 + 2428321*u**9 + 21860445*u**8 + 20552007*u**7 - 12209391*u**6 + 16908070*u**5 - 23597962*u**4 - 5147808*u**3 - 3413682*u**2 - 13981843*u + 15459896"
+        },
+        {
+          "M": 13,
+          "deg_S_M": 104,
+          "phi8_multiplicity": 0,
+          "phi1phi2_multiplicity": null,
+          "S_M_factored": "8466700*u**104 - 6057987*u**103 - 8981832*u**102 + 4739992*u**101 - 15061119*u**100 + 6840044*u**99 + 8558355*u**98 + 26566*u**97 + 20411897*u**96 - 6950384*u**95 - 1443992*u**94 + 4369590*u**93 - 23429558*u**92 + 9685768*u**91 + 4105308*u**90 - 9382111*u**89 + 22691624*u**88 - 16765557*u**87 - 12972771*u**86 + 590228*u**85 - 30003551*u**84 + 4353148*u**83 + 14131052*u**82 - 1387494*u**81 + 25543750*u**80 + 10130984*u**79 + 6672022*u**78 + 12080589*u**77 - 8812254*u**76 + 9383637*u**75 + 3700195*u**74 - 6698203*u**73 + 9262612*u**72 - 11760813*u**71 - 13087160*u**70 - 16829566*u**69 - 33345949*u**68 - 6275836*u**67 - 16729054*u**66 - 2254427*u**65 + 10911644*u**64 + 7352096*u**63 + 22463369*u**62 + 7996865*u**61 + 13376630*u**60 + 22673852*u**59 + 3977627*u**58 + 22513100*u**57 + 19340294*u**56 - 3041732*u**55 + 3360387*u**54 - 17226727*u**53 - 27260120*u**52 - 21801424*u**51 - 20757281*u**50 - 19041622*u**49 - 3009943*u**48 - 97460*u**47 - 7189326*u**46 - 1223189*u**45 + 1554565*u**44 - 1055174*u**43 + 19613831*u**42 + 23074136*u**41 + 28660664*u**40 + 21242101*u**39 + 2481998*u**38 + 4325881*u**37 - 15472526*u**36 - 14059889*u**35 - 7670269*u**34 - 5307131*u**33 + 3186234*u**32 - 3424788*u**31 - 10079731*u**30 - 9554079*u**29 - 17301766*u**28 - 10904488*u**27 + 147393*u**26 + 15077431*u**25 + 20119830*u**24 + 10320637*u**23 + 12538334*u**22 + 2955931*u**21 - 16105343*u**20 - 988362*u**19 - 3631293*u**18 - 5929922*u**17 + 16849657*u**16 - 1974224*u**15 + 568346*u**14 + 3321936*u**13 - 19265393*u**12 - 4479091*u**11 - 1256266*u**10 - 5091241*u**9 + 14790276*u**8 + 1027127*u**7 + 5670356*u**6 + 4452549*u**5 - 10677376*u**4 + 6627815*u**3 - 4189598*u**2 - 5599082*u + 4581401"
         }
       ],
-      "M_first_phi8": 7,
+      "M_first_phi8": null,
       "M_first_phi8_squared": null,
       "M_first_phi1phi2": null,
-      "boundary_analysis": {
-        "M_first_phi8": 7,
-        "Q_u_factored": "202848512*check_q**31 + 14045844*check_q**30 - 187955848*check_q**29 - 201121145*check_q**28 - 417975102*check_q**27 - 41153828*check_q**26 + 159251062*check_q**25 + 373610909*check_q**24 + 602730624*check_q**23 + 441764646*check_q**22 + 269250775*check_q**21 - 118401707*check_q**20 - 736025413*check_q**19 - 787868682*check_q**18 - 639988715*check_q**17 - 481309128*check_q**16 + 297426784*check_q**15 + 521936080*check_q**14 + 761873766*check_q**13 + 815292245*check_q**12 + 263326784*check_q**11 - 124625888*check_q**10 - 336857360*check_q**9 - 563769899*check_q**8 - 400482496*check_q**7 - 225497358*check_q**6 - 38112869*check_q**5 + 365291579*check_q**4 + 188155059*check_q**3 + 201389274*check_q**2 + 12534549*check_q - 189582942",
-        "marginal_divisible_by_phi8": false,
-        "prev_partial_divisible_by_phi8": false,
-        "Sm_prev_at_u_eq_zeta8": "580514496 + 490977192*(-1)**(3/4) + 549271160*(-1)**(1/4) + 519440320*I",
-        "marginal_at_u_eq_zeta8": "-580514496 - 519440320*I - 549271160*(-1)**(1/4) - 490977192*(-1)**(3/4)",
-        "sum_at_u_eq_zeta8 (should be 0)": "0"
-      },
-      "M_common": 12
+      "boundary_analysis": {},
+      "M_common": 13
     },
     "He4_minus_He3": {
       "pair": "He4_minus_He3",
@@ -921,136 +910,136 @@
         12,
         13,
         14,
-        15
+        15,
+        16
       ],
-      "M_max": 15,
+      "M_max": 16,
       "rows": [
         {
           "M": 0,
           "deg_S_M": 0,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "192"
+          "S_M_factored": "1536"
         },
         {
           "M": 1,
           "deg_S_M": 2,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "64*(211*check_q**2 + 4*check_q - 212)"
+          "S_M_factored": "1536*(55*u**2 - 54)"
         },
         {
           "M": 2,
           "deg_S_M": 5,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "4*(74477*check_q**5 + 1128*check_q**4 - 73340*check_q**3 - 74494*check_q**2 - 1073*check_q + 73350)"
+          "S_M_factored": "1448365*u**5 + 28158*u**4 - 1420720*u**3 - 1447846*u**2 - 27645*u + 1421224"
         },
         {
           "M": 3,
           "deg_S_M": 9,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "4*(756659*check_q**9 + 19985*check_q**8 - 738702*check_q**7 - 759950*check_q**6 - 774760*check_q**5 + 723136*check_q**4 + 741246*check_q**3 + 754758*check_q**2 + 15621*check_q - 737945)"
+          "S_M_factored": "11816105*u**9 + 362221*u**8 - 11467966*u**7 - 11802542*u**6 - 12164244*u**5 + 11120340*u**4 + 11467966*u**3 + 11802542*u**2 + 348139*u - 11481025"
         },
         {
           "M": 4,
           "deg_S_M": 14,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "17052223*check_q**14 + 574721*check_q**13 - 16456119*check_q**12 - 17018509*check_q**11 - 17608237*check_q**10 - 1146695*check_q**9 + 15887534*check_q**8 + 33491288*check_q**7 + 17570943*check_q**6 + 1114381*check_q**5 - 15905225*check_q**4 - 16462603*check_q**3 - 17035697*check_q**2 - 552327*check_q + 16494514"
+          "S_M_factored": "54447854*u**14 + 2800481*u**13 - 52876275*u**12 - 54292579*u**11 - 56621717*u**10 - 5037724*u**9 + 50885024*u**8 + 106171862*u**7 + 57300944*u**6 + 4087301*u**5 - 50500055*u**4 - 51879283*u**3 - 55127081*u**2 - 1850058*u + 52492842"
         },
         {
           "M": 5,
           "deg_S_M": 20,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "58662792*check_q**20 + 2610067*check_q**19 - 55966525*check_q**18 - 58482670*check_q**17 - 61079571*check_q**16 - 5111290*check_q**15 - 5295099*check_q**14 + 111845395*check_q**13 + 116882389*check_q**12 + 63423151*check_q**11 + 7529274*check_q**10 - 50865022*check_q**9 - 111855674*check_q**8 - 116888208*check_q**7 - 4776379*check_q**6 - 4940529*check_q**5 + 53550357*check_q**4 + 55976456*check_q**3 + 58487961*check_q**2 + 2432906*check_q - 56139589"
+          "S_M_factored": "158080482*u**20 + 7958172*u**19 - 149120175*u**18 - 157532789*u**17 - 165446956*u**16 - 15820627*u**15 - 17150389*u**14 + 299258030*u**13 + 313585684*u**12 + 173148903*u**11 + 23482391*u**10 - 133862786*u**9 - 298015046*u**8 - 314969861*u**7 - 14297299*u**6 - 15616114*u**5 + 141965078*u**4 + 149683413*u**3 + 157085472*u**2 + 7753659*u - 150167706"
         },
         {
           "M": 6,
           "deg_S_M": 27,
           "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "130647723*check_q**27 + 7311637*check_q**26 - 122998330*check_q**25 - 129961896*check_q**24 - 137254534*check_q**23 - 14232902*check_q**22 - 14888496*check_q**21 + 115082355*check_q**20 + 252336396*check_q**19 + 266563694*check_q**18 + 150808709*check_q**17 + 28424073*check_q**16 - 231561287*check_q**15 - 244832649*check_q**14 - 258720593*check_q**13 - 273250180*check_q**12 - 27156692*check_q**11 + 102216432*check_q**10 + 238865995*check_q**9 + 252474876*check_q**8 + 136062361*check_q**7 + 12989259*check_q**6 + 13602469*check_q**5 - 116407543*check_q**4 - 123063791*check_q**3 - 130036239*check_q**2 - 6679674*check_q + 123659019"
+          "S_M_factored": "303436458*u**27 + 20892119*u**26 - 283623631*u**25 - 304374579*u**24 - 323315661*u**23 - 37875989*u**22 - 34474724*u**21 + 267568758*u**20 + 586888784*u**19 + 620647320*u**18 + 350597080*u**17 + 66310839*u**16 - 536414268*u**15 - 566993029*u**14 - 594731105*u**13 - 628299753*u**12 - 61579020*u**11 + 234475728*u**10 + 546298964*u**9 + 578052098*u**8 + 309830137*u**7 + 28373278*u**6 + 34297601*u**5 - 262910065*u**4 - 278846430*u**3 - 299519427*u**2 - 18364185*u + 283654238"
         },
         {
           "M": 7,
           "deg_S_M": 35,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(194551769*check_q**31 + 13332124*check_q**30 - 180425157*check_q**29 - 192931910*check_q**28 - 400783356*check_q**27 - 39083879*check_q**26 + 153178194*check_q**25 + 358691812*check_q**24 + 578209391*check_q**23 + 423422402*check_q**22 + 257645070*check_q**21 - 114374556*check_q**20 - 706711167*check_q**19 - 755984793*check_q**18 - 613638632*check_q**17 - 461000923*check_q**16 + 286256999*check_q**15 + 501447464*check_q**14 + 731273255*check_q**13 + 782026534*check_q**12 + 252085750*check_q**11 - 120211141*check_q**10 - 323724630*check_q**9 - 541172350*check_q**8 - 384210391*check_q**7 - 216115790*check_q**6 - 36231384*check_q**5 + 350721644*check_q**4 + 180606093*check_q**3 + 193183229*check_q**2 + 11918324*check_q - 181949899)"
+          "S_M_factored": "397667353*u**35 + 30678053*u**34 - 363407406*u**33 - 366832283*u**32 - 451581528*u**31 - 89124083*u**30 - 67933826*u**29 + 305030688*u**28 + 413675550*u**27 + 818425446*u**26 + 877902186*u**25 + 540205849*u**24 - 273429751*u**23 - 697488879*u**22 - 779054064*u**21 - 1259720103*u**20 - 871862863*u**19 - 509825340*u**18 + 250595992*u**17 + 748379084*u**16 + 1122926810*u**15 + 811193671*u**14 + 844594598*u**13 + 428230282*u**12 - 309293060*u**11 - 707181534*u**10 - 763953910*u**9 - 370969587*u**8 - 397915531*u**7 - 24580709*u**6 + 2393292*u**5 + 320583101*u**4 + 369813020*u**3 + 367903375*u**2 - 1136862*u - 344905495"
         },
         {
           "M": 8,
           "deg_S_M": 44,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(195867470*check_q**40 + 16248115*check_q**39 - 178468405*check_q**38 - 193475586*check_q**37 - 405415615*check_q**36 - 47187681*check_q**35 + 145265720*check_q**34 + 353752762*check_q**33 + 579440009*check_q**32 + 235945965*check_q**31 + 255144120*check_q**30 + 79862066*check_q**29 - 501963554*check_q**28 - 348736752*check_q**27 - 574091168*check_q**26 - 621988665*check_q**25 - 85754909*check_q**24 - 92037862*check_q**23 + 292992674*check_q**22 + 514254830*check_q**21 + 361933512*check_q**20 + 588265134*check_q**19 + 441345901*check_q**18 + 85828665*check_q**17 + 92115817*check_q**16 - 488781095*check_q**15 - 530421836*check_q**14 - 379246566*check_q**13 - 606814534*check_q**12 - 69485660*check_q**11 + 121280850*check_q**10 + 132094581*check_q**9 + 535449675*check_q**8 + 384607189*check_q**7 + 220783639*check_q**6 + 43020440*check_q**5 - 345558905*check_q**4 - 178832265*check_q**3 - 193841879*check_q**2 - 14107487*check_q + 180711386)"
+          "S_M_factored": "362792715*u**44 + 32529250*u**43 - 329368583*u**42 - 359348419*u**41 - 363616004*u**40 - 58472934*u**39 - 86806995*u**38 + 269386775*u**37 + 268443348*u**36 + 345277257*u**35 + 762420946*u**34 + 853420218*u**33 + 222459894*u**32 - 181287583*u**31 - 561177956*u**30 - 996134709*u**29 - 1153045208*u**28 - 852835124*u**27 - 584169646*u**26 - 272024514*u**25 + 501697283*u**24 + 897811397*u**23 + 1382506405*u**22 + 1162182223*u**21 + 873633981*u**20 + 256387738*u**19 - 104257277*u**18 - 521892274*u**17 - 924595550*u**16 - 1084618525*u**15 - 816293662*u**14 - 500996203*u**13 - 213805469*u**12 + 568724834*u**11 + 640225323*u**10 + 330408097*u**9 + 413234995*u**8 + 426567645*u**7 + 81772208*u**6 + 65561914*u**5 - 343895399*u**4 - 350083955*u**3 - 384850763*u**2 - 30563108*u + 356696950"
         },
         {
           "M": 9,
           "deg_S_M": 54,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(131661755*check_q**50 + 13202761*check_q**49 - 117294943*check_q**48 - 129256183*check_q**47 - 273953672*check_q**46 - 38002796*check_q**45 + 90307432*check_q**44 + 231569501*check_q**43 + 386916744*check_q**42 + 162594776*check_q**41 + 46967553*check_q**40 + 51159395*check_q**39 - 207659222*check_q**38 - 97533451*check_q**37 - 107817592*check_q**36 - 382374890*check_q**35 - 157706329*check_q**34 - 305030399*check_q**33 - 203571346*check_q**32 + 171795233*check_q**31 + 58464989*check_q**30 + 328643282*check_q**29 + 625900394*check_q**28 + 294296550*check_q**27 + 455346127*check_q**26 + 105492587*check_q**25 - 280064632*check_q**24 - 177864717*check_q**23 - 591817510*check_q**22 - 388802197*check_q**21 - 164753267*check_q**20 - 312743812*check_q**19 + 51320505*check_q**18 + 188987717*check_q**17 + 77138896*check_q**16 + 348892418*check_q**15 + 121187525*check_q**14 + 133576500*check_q**13 + 278724060*check_q**12 + 43277225*check_q**11 + 47194639*check_q**10 - 80261757*check_q**9 - 352266895*check_q**8 - 256494594*check_q**7 - 150713734*check_q**6 - 34007242*check_q**5 + 226276101*check_q**4 + 117748962*check_q**3 + 129747799*check_q**2 + 11135259*check_q - 119535409)"
+          "S_M_factored": "256878815*u**54 + 27087235*u**53 - 240349398*u**52 - 250708264*u**51 - 281840014*u**50 - 42956447*u**49 - 20152682*u**48 + 208566497*u**47 + 240776371*u**46 + 228414268*u**45 + 232487158*u**44 + 526065677*u**43 + 315831534*u**42 + 114019912*u**41 - 103452514*u**40 - 651183753*u**39 - 697767506*u**38 - 760909647*u**37 - 602624463*u**36 - 353550651*u**35 - 158304249*u**34 + 73416983*u**33 + 857384444*u**32 + 879889377*u**31 + 952667262*u**30 + 801023073*u**29 + 575263807*u**28 + 191645974*u**27 - 287925989*u**26 - 559145159*u**25 - 800222654*u**24 - 927555641*u**23 - 1001040825*u**22 - 335997972*u**21 - 163248069*u**20 + 93588608*u**19 + 345370931*u**18 + 598053622*u**17 + 693987352*u**16 + 727639966*u**15 + 291540847*u**14 + 83741467*u**13 - 183935225*u**12 - 424285623*u**11 - 183410189*u**10 - 200471481*u**9 - 200908328*u**8 - 237356446*u**7 - 43054964*u**6 - 43358424*u**5 + 176530158*u**4 + 217244279*u**3 + 250277976*u**2 + 17082570*u - 220758050"
         },
         {
           "M": 10,
           "deg_S_M": 65,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(56011575*check_q**61 + 6974268*check_q**60 - 48290324*check_q**59 - 54445556*check_q**58 - 117276374*check_q**57 - 19785545*check_q**56 + 34074582*check_q**55 + 94699319*check_q**54 + 162827062*check_q**53 + 71230161*check_q**52 + 23906205*check_q**51 - 29466165*check_q**50 - 89545585*check_q**49 + 10958223*check_q**48 + 12102872*check_q**47 - 42666837*check_q**46 - 48285286*check_q**45 - 166547536*check_q**44 - 187427323*check_q**43 - 98548766*check_q**42 - 54201082*check_q**41 + 107937428*check_q**40 + 234414245*check_q**39 + 208447315*check_q**38 + 234834303*check_q**37 + 96078169*check_q**36 + 51581321*check_q**35 + 1309704*check_q**34 - 111385478*check_q**33 - 70143325*check_q**32 - 135625014*check_q**31 - 153160856*check_q**30 - 116633711*check_q**29 - 187285911*check_q**28 - 98467913*check_q**27 - 54203877*check_q**26 - 4183310*check_q**25 + 164255348*check_q**24 + 185707500*check_q**23 + 265565590*check_q**22 + 186997541*check_q**21 + 42115329*check_q**20 - 9175796*check_q**19 - 122981771*check_q**18 - 138965018*check_q**17 - 44712915*check_q**16 - 50492210*check_q**15 - 910833*check_q**14 - 1080320*check_q**13 - 113290919*check_q**12 - 71433632*check_q**11 - 24125687*check_q**10 + 29231040*check_q**9 + 145307539*check_q**8 + 107772169*check_q**7 + 65291030*check_q**6 + 17304980*check_q**5 - 92805905*check_q**4 - 48641594*check_q**3 - 54812994*check_q**2 - 5655297*check_q + 49725943)"
+          "S_M_factored": "106882534*u**65 + 23669813*u**64 - 89972007*u**63 - 120968601*u**62 - 112136505*u**61 - 39813011*u**60 - 42583234*u**59 + 81907337*u**58 + 76473315*u**57 + 125034650*u**56 + 130779853*u**55 + 142944282*u**54 + 171106586*u**53 + 154723352*u**52 + 74217603*u**51 - 140588658*u**50 - 297690023*u**49 - 310638640*u**48 - 363455269*u**47 - 320384442*u**46 - 228898790*u**45 - 150729707*u**44 + 71418366*u**43 + 245777024*u**42 + 394832614*u**41 + 460866820*u**40 + 628516619*u**39 + 456446156*u**38 + 276077791*u**37 + 40020160*u**36 - 170700190*u**35 - 323633622*u**34 - 491629581*u**33 - 536089385*u**32 - 528698797*u**31 - 458007799*u**30 - 278995884*u**29 - 91306657*u**28 + 194396192*u**27 + 442413446*u**26 + 423315322*u**25 + 490345963*u**24 + 381688627*u**23 + 341655912*u**22 + 101559021*u**21 - 36791520*u**20 - 119863607*u**19 - 284513913*u**18 - 305790426*u**17 - 311087533*u**16 - 281157423*u**15 - 66847534*u**14 + 51509087*u**13 + 34860471*u**12 + 87235948*u**11 + 100428653*u**10 + 110616129*u**9 + 149911939*u**8 + 122298397*u**7 + 25162026*u**6 + 19778694*u**5 - 116839120*u**4 - 94121078*u**3 - 121790267*u**2 - 17009884*u + 113863941"
         },
         {
           "M": 11,
           "deg_S_M": 77,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "(check_q**4 + 1)*(12538750*check_q**73 + 2179432*check_q**72 - 10063455*check_q**71 - 11909847*check_q**70 - 26537627*check_q**69 - 6021286*check_q**68 + 5667448*check_q**67 + 19421628*check_q**66 + 35543108*check_q**65 + 16747152*check_q**64 + 7003356*check_q**63 - 4529375*check_q**62 - 30626355*check_q**61 + 1448907*check_q**60 + 14179928*check_q**59 + 4019544*check_q**58 + 17068705*check_q**57 - 30318072*check_q**56 - 48428784*check_q**55 - 44439287*check_q**54 - 51992580*check_q**53 + 2098774*check_q**52 + 40824318*check_q**51 + 48662204*check_q**50 + 70171698*check_q**49 + 19944908*check_q**48 + 10756244*check_q**47 + 12397748*check_q**46 - 10814533*check_q**45 + 24525018*check_q**44 + 15897629*check_q**43 - 6934742*check_q**42 - 8791359*check_q**41 - 61095943*check_q**40 - 72297224*check_q**39 - 60025915*check_q**38 - 57740329*check_q**37 + 7976099*check_q**36 + 22780678*check_q**35 + 52672444*check_q**34 + 62571027*check_q**33 + 23770866*check_q**32 + 28044681*check_q**31 + 7876733*check_q**30 - 3417732*check_q**29 + 33410430*check_q**28 + 13968368*check_q**27 + 16007746*check_q**26 + 5744206*check_q**25 - 56561217*check_q**24 - 54513187*check_q**23 - 64316347*check_q**22 - 37904959*check_q**21 + 18519494*check_q**20 + 22285180*check_q**19 + 39144876*check_q**18 + 33744177*check_q**17 - 10412216*check_q**16 + 262639*check_q**15 - 12199178*check_q**14 - 1745608*check_q**13 + 35650015*check_q**12 + 16861383*check_q**11 + 7133168*check_q**10 - 4384354*check_q**9 - 30472718*check_q**8 - 23464574*check_q**7 - 15072908*check_q**6 - 5087237*check_q**5 + 19255165*check_q**4 + 10240460*check_q**3 + 12081124*check_q**2 + 1656042*check_q - 10634456)"
+          "S_M_factored": "48656955*u**77 - 841028*u**76 - 43950360*u**75 - 38209896*u**74 - 55621178*u**73 - 274331*u**72 - 1203552*u**71 + 35059968*u**70 + 48252560*u**69 + 30697310*u**68 + 37736260*u**67 + 43759159*u**66 - 8722710*u**65 + 67273118*u**64 + 66097302*u**63 - 28555070*u**62 - 45041633*u**61 - 126150066*u**60 - 130867583*u**59 - 121851219*u**58 - 112775610*u**57 - 51017511*u**56 + 22741810*u**55 + 38406001*u**54 + 95704704*u**53 + 71602409*u**52 + 174692589*u**51 + 207474679*u**50 + 171236123*u**49 + 138578720*u**48 + 54250003*u**47 - 33632196*u**46 - 104848322*u**45 - 173885463*u**44 - 213186970*u**43 - 218404105*u**42 - 201829109*u**41 - 123015175*u**40 - 125816084*u**39 + 27597651*u**38 + 47252164*u**37 + 114519476*u**36 + 200425216*u**35 + 199191453*u**34 + 200123423*u**33 + 200630702*u**32 + 98451685*u**31 + 52036535*u**30 - 37760981*u**29 - 144050513*u**28 - 145645884*u**27 - 175438936*u**26 - 85498624*u**25 - 83077930*u**24 - 100949125*u**23 - 54903324*u**22 - 5277844*u**21 + 12078400*u**20 + 100430172*u**19 + 89337194*u**18 + 116699069*u**17 + 108944131*u**16 + 32600918*u**15 - 30874777*u**14 - 34189675*u**13 - 9934126*u**12 - 21654959*u**11 - 23864680*u**10 - 25474207*u**9 - 18502921*u**8 - 46172957*u**7 - 5134788*u**6 - 12747928*u**5 + 20087569*u**4 + 42021519*u**3 + 38006351*u**2 + 1862823*u - 33661235"
         },
         {
           "M": 12,
           "deg_S_M": 90,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "-(check_q**4 + 1)*(55963*check_q**86 - 259257*check_q**85 - 382491*check_q**84 - 195075*check_q**83 - 5196*check_q**82 + 662793*check_q**81 + 886968*check_q**80 + 880564*check_q**79 + 587606*check_q**78 - 232031*check_q**77 - 663686*check_q**76 - 908541*check_q**75 - 977409*check_q**74 - 290689*check_q**73 + 33012*check_q**72 - 218146*check_q**71 - 478390*check_q**70 - 1285536*check_q**69 - 1460187*check_q**68 - 660235*check_q**67 + 307181*check_q**66 + 2050537*check_q**65 + 3170006*check_q**64 + 2933301*check_q**63 + 2355363*check_q**62 + 773888*check_q**61 - 461233*check_q**60 - 741426*check_q**59 - 802670*check_q**58 - 439379*check_q**57 - 466012*check_q**56 - 1528039*check_q**55 - 2568937*check_q**54 - 3715472*check_q**53 - 4048478*check_q**52 - 2805303*check_q**51 - 804078*check_q**50 + 1662457*check_q**49 + 3415561*check_q**48 + 3750197*check_q**47 + 3115888*check_q**46 + 2160371*check_q**45 + 1419006*check_q**44 + 1388852*check_q**43 + 1707995*check_q**42 + 1914583*check_q**41 + 1263552*check_q**40 - 242073*check_q**39 - 2293938*check_q**38 - 4166838*check_q**37 - 4746012*check_q**36 - 3800181*check_q**35 - 2163108*check_q**34 - 127846*check_q**33 + 1012527*check_q**32 + 1163895*check_q**31 + 1058527*check_q**30 + 425271*check_q**29 + 494428*check_q**28 + 1285456*check_q**27 + 1984796*check_q**26 + 2712105*check_q**25 + 2429585*check_q**24 + 931013*check_q**23 - 368814*check_q**22 - 1925398*check_q**21 - 2430233*check_q**20 - 1655862*check_q**19 - 975268*check_q**18 + 53546*check_q**17 + 525261*check_q**16 + 67739*check_q**15 - 182304*check_q**14 - 591435*check_q**13 - 551157*check_q**12 + 272027*check_q**11 + 705580*check_q**10 + 956736*check_q**9 + 1034629*check_q**8 + 409245*check_q**7 - 113404*check_q**6 - 494811*check_q**5 - 744445*check_q**4 - 332496*check_q**3 - 134999*check_q**2 + 161365*check_q + 259047)"
+          "S_M_factored": "6273085*u**90 - 927109*u**89 + 7767139*u**88 - 16958019*u**87 - 6525926*u**86 + 2417880*u**85 - 23965898*u**84 + 17228931*u**83 - 10476995*u**82 + 10780729*u**81 + 21982955*u**80 + 1542915*u**79 + 25251054*u**78 + 7717082*u**77 - 4826702*u**76 + 20363338*u**75 - 7958923*u**74 - 19980280*u**73 + 1162058*u**72 - 36774533*u**71 - 28461113*u**70 - 19827140*u**69 - 50384801*u**68 - 6638209*u**67 - 3733069*u**66 - 7527856*u**65 + 54592066*u**64 + 30207503*u**63 + 55139986*u**62 + 59375158*u**61 + 36931837*u**60 + 32814430*u**59 + 26982814*u**58 - 2818637*u**57 - 2681278*u**56 - 35570758*u**55 - 61963143*u**54 - 69181860*u**53 - 78620754*u**52 - 70358581*u**51 - 56803781*u**50 - 16062469*u**49 - 5652401*u**48 + 44936194*u**47 + 46056841*u**46 + 46203455*u**45 + 72789458*u**44 + 63846279*u**43 + 59506019*u**42 + 77897766*u**41 + 24461421*u**40 + 14208129*u**39 - 17164768*u**38 - 56268146*u**37 - 73507241*u**36 - 69349348*u**35 - 68725266*u**34 - 38272871*u**33 - 13150340*u**32 - 25100415*u**31 + 4439189*u**30 + 4427923*u**29 + 10505691*u**28 + 38896532*u**27 + 49108652*u**26 + 37953399*u**25 + 70534253*u**24 + 14459945*u**23 + 8474972*u**22 + 1574503*u**21 - 50333948*u**20 - 18536640*u**19 - 17276977*u**18 - 29323625*u**17 + 9763192*u**16 - 11407789*u**15 - 12750930*u**14 + 6643466*u**13 - 20822132*u**12 - 3315619*u**11 + 26148749*u**10 + 2359961*u**9 + 21778471*u**8 + 20456828*u**7 - 12496162*u**6 + 16917679*u**5 - 23641542*u**4 - 4951113*u**3 - 3044308*u**2 - 14079008*u + 15320032"
         },
         {
           "M": 13,
           "deg_S_M": 104,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "-(check_q**4 + 1)*(815131*check_q**100 + 60892*check_q**99 - 752913*check_q**98 - 815725*check_q**97 - 1697492*check_q**96 - 192108*check_q**95 + 622143*check_q**94 + 1500388*check_q**93 + 2441572*check_q**92 + 1001700*check_q**91 + 258978*check_q**90 - 550334*check_q**89 - 2241088*check_q**88 - 792906*check_q**87 - 40676*check_q**86 + 771387*check_q**85 + 2459423*check_q**84 + 194082*check_q**83 - 1438349*check_q**82 - 3203713*check_q**81 - 5099646*check_q**80 - 3040094*check_q**79 + 18702*check_q**78 + 2512784*check_q**77 + 5201810*check_q**76 + 4011607*check_q**75 + 2710884*check_q**74 + 472068*check_q**73 - 1950608*check_q**72 - 478272*check_q**71 + 1112908*check_q**70 + 2826594*check_q**69 + 4662852*check_q**68 + 1727856*check_q**67 - 1457353*check_q**66 - 5723598*check_q**65 - 9499503*check_q**64 - 7011973*check_q**63 - 4293213*check_q**62 + 302114*check_q**61 + 3641406*check_q**60 + 3161260*check_q**59 + 1818020*check_q**58 - 456633*check_q**57 - 2090403*check_q**56 + 1055547*check_q**55 + 3639352*check_q**54 + 7241202*check_q**53 + 9473008*check_q**52 + 6129201*check_q**51 + 1667305*check_q**50 - 3174963*check_q**49 - 7587782*check_q**48 - 6618668*check_q**47 - 3918121*check_q**46 - 1797551*check_q**45 + 1317286*check_q**44 - 222789*check_q**43 - 2702400*check_q**42 - 4556073*check_q**41 - 5721763*check_q**40 - 2872205*check_q**39 + 1859028*check_q**38 + 5345471*check_q**37 + 9098094*check_q**36 + 6587614*check_q**35 + 3031738*check_q**34 - 11846*check_q**33 - 3304208*check_q**32 - 1954302*check_q**31 - 489230*check_q**30 + 1098557*check_q**29 + 2806806*check_q**28 + 555311*check_q**27 - 1882707*check_q**26 - 3698820*check_q**25 - 5649023*check_q**24 - 3652554*check_q**23 - 1477026*check_q**22 + 1702750*check_q**21 + 4318394*check_q**20 + 3048672*check_q**19 + 1665685*check_q**18 + 160641*check_q**17 - 2283143*check_q**16 - 832599*check_q**15 - 77777*check_q**14 + 740820*check_q**13 + 2438014*check_q**12 + 997055*check_q**11 + 251977*check_q**10 - 558248*check_q**9 - 2249149*check_q**8 - 1618170*check_q**7 - 930034*check_q**6 - 181556*check_q**5 + 1445380*check_q**4 + 750755*check_q**3 + 813463*check_q**2 + 59244*check_q - 755720)"
+          "S_M_factored": "8489422*u**104 - 6097652*u**103 - 8987656*u**102 + 4789761*u**101 - 15191559*u**100 + 6876779*u**99 + 8608251*u**98 + 31867*u**97 + 20670432*u**96 - 6988660*u**95 - 1472444*u**94 + 4330811*u**93 - 23823586*u**92 + 9722013*u**91 + 4099680*u**90 - 9433558*u**89 + 23154456*u**88 - 16878087*u**87 - 13016986*u**86 + 626555*u**85 - 30593223*u**84 + 4495063*u**83 + 14289635*u**82 - 1316403*u**81 + 26356950*u**80 + 10203512*u**79 + 6621357*u**78 + 12078105*u**77 - 9598554*u**76 + 9348278*u**75 + 3649551*u**74 - 6869086*u**73 + 9854587*u**72 - 11954297*u**71 - 13304437*u**70 - 16895321*u**69 - 34101231*u**68 - 6201565*u**67 - 16619991*u**66 - 2117843*u**65 + 11794875*u**64 + 7582602*u**63 + 22688171*u**62 + 8170709*u**61 + 13013285*u**60 + 22756319*u**59 + 3946791*u**58 + 22467188*u**57 + 19604328*u**56 - 3308540*u**55 + 3169111*u**54 - 17519430*u**53 - 27841730*u**52 - 21992007*u**51 - 20934702*u**50 - 19085873*u**49 - 2700443*u**48 + 44131*u**47 - 6991011*u**46 - 978186*u**45 + 1645038*u**44 - 866379*u**43 + 19799071*u**42 + 23234262*u**41 + 28834181*u**40 + 21295603*u**39 + 2431688*u**38 + 4214612*u**37 - 15784069*u**36 - 14311608*u**35 - 7859177*u**34 - 5437732*u**33 + 3159521*u**32 - 3457571*u**31 - 10089188*u**30 - 9538525*u**29 - 17304044*u**28 - 10863837*u**27 + 270118*u**26 + 15228957*u**25 + 20256157*u**24 + 10457554*u**23 + 12649476*u**22 + 2926282*u**21 - 16204230*u**20 - 1082297*u**19 - 3724908*u**18 - 5980893*u**17 + 16891520*u**16 - 1987074*u**15 + 569399*u**14 + 3306506*u**13 - 19353495*u**12 - 4498502*u**11 - 1258831*u**10 - 5096639*u**9 + 14874305*u**8 + 1088479*u**7 + 5732520*u**6 + 4488121*u**5 - 10738634*u**4 + 6617743*u**3 - 4265488*u**2 - 5624247*u + 4637277"
         },
         {
           "M": 14,
           "deg_S_M": 119,
-          "phi8_multiplicity": 1,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "-(check_q**4 + 1)*(200409*check_q**115 + 27576*check_q**114 - 170172*check_q**113 - 195049*check_q**112 - 421734*check_q**111 - 77033*check_q**110 + 114655*check_q**109 + 332506*check_q**108 + 580247*check_q**107 + 259670*check_q**106 + 92634*check_q**105 - 98147*check_q**104 - 513244*check_q**103 - 183199*check_q**102 - 8403*check_q**101 - 9764*check_q**100 + 590084*check_q**99 + 270411*check_q**98 - 96259*check_q**97 - 315452*check_q**96 - 1162734*check_q**95 - 920536*check_q**94 - 442723*check_q**93 - 97474*check_q**92 + 897866*check_q**91 + 827999*check_q**90 + 744022*check_q**89 + 645035*check_q**88 - 268030*check_q**87 - 103897*check_q**86 + 81812*check_q**85 + 93345*check_q**84 + 1108480*check_q**83 + 859325*check_q**82 + 570098*check_q**81 + 35642*check_q**80 - 1372574*check_q**79 - 1570007*check_q**78 - 1590636*check_q**77 - 1209056*check_q**76 - 169432*check_q**75 + 14137*check_q**74 + 221176*check_q**73 + 254582*check_q**72 - 506433*check_q**71 - 168614*check_q**70 + 17577*check_q**69 + 430580*check_q**68 + 1702154*check_q**67 + 1745661*check_q**66 + 1787865*check_q**65 + 1628290*check_q**64 + 41517*check_q**63 - 364163*check_q**62 - 826039*check_q**61 - 1148731*check_q**60 - 311726*check_q**59 - 359529*check_q**58 - 415974*check_q**57 - 480905*check_q**56 - 1554391*check_q**55 - 1571673*check_q**54 - 1385597*check_q**53 - 1167643*check_q**52 + 485954*check_q**51 + 967208*check_q**50 + 1311704*check_q**49 + 1699484*check_q**48 + 735702*check_q**47 + 437534*check_q**46 + 297981*check_q**45 - 60310*check_q**44 + 733491*check_q**43 + 834628*check_q**42 + 745650*check_q**41 + 640874*check_q**40 - 482562*check_q**39 - 1160995*check_q**38 - 1529635*check_q**37 - 1743664*check_q**36 - 579880*check_q**35 - 54380*check_q**34 + 342619*check_q**33 + 792508*check_q**32 - 98767*check_q**31 - 112629*check_q**30 - 327517*check_q**29 - 569318*check_q**28 + 358866*check_q**27 + 614125*check_q**26 + 903153*check_q**25 + 1228945*check_q**24 + 394653*check_q**23 + 43266*check_q**22 - 557250*check_q**21 - 1037902*check_q**20 - 380311*check_q**19 - 230712*check_q**18 + 139739*check_q**17 + 559903*check_q**16 + 35834*check_q**15 + 39290*check_q**14 - 157633*check_q**13 - 580839*check_q**12 - 259900*check_q**11 - 93446*check_q**10 + 96779*check_q**9 + 512706*check_q**8 + 383787*check_q**7 + 236056*check_q**6 + 66672*check_q**5 - 326634*check_q**4 - 172414*check_q**3 - 195689*check_q**2 - 21338*check_q + 176136)"
+          "S_M_factored": "980620*u**119 + 1125290*u**118 + 161704*u**117 - 9095750*u**116 - 294829*u**115 + 3652511*u**114 + 1872696*u**113 + 14794773*u**112 - 2362485*u**111 - 2219751*u**110 - 6820397*u**109 - 16824286*u**108 + 3301312*u**107 + 2073871*u**106 + 6471925*u**105 + 21641636*u**104 - 5838810*u**103 - 4465147*u**102 - 2133176*u**101 - 29594297*u**100 + 1738148*u**99 + 5006986*u**98 + 4007713*u**97 + 36800517*u**96 + 2230817*u**95 - 6489244*u**94 - 3583079*u**93 - 34576280*u**92 + 1739736*u**91 + 4515348*u**90 + 1970211*u**89 + 33915620*u**88 - 2739442*u**87 - 8020913*u**86 + 268523*u**85 - 37344750*u**84 - 1871250*u**83 - 237263*u**82 + 1484093*u**81 + 34490175*u**80 + 4944102*u**79 + 1318271*u**78 - 5260789*u**77 - 21162386*u**76 + 591163*u**75 + 3053697*u**74 + 7444081*u**73 + 21344715*u**72 - 1487100*u**71 + 342536*u**70 - 8149269*u**69 - 19453218*u**68 - 844046*u**67 - 5403306*u**66 - 3127028*u**65 + 14714753*u**64 - 2978903*u**63 + 1945148*u**62 - 1853904*u**61 - 8424347*u**60 + 1754289*u**59 + 495841*u**58 + 6861950*u**57 + 11264692*u**56 + 3483253*u**55 + 4008416*u**54 + 819575*u**53 - 12052257*u**52 + 268679*u**51 - 1125863*u**50 - 2107219*u**49 + 3189841*u**48 - 562908*u**47 - 4303893*u**46 - 1805016*u**45 - 4571460*u**44 - 3051995*u**43 - 473364*u**42 + 1309063*u**41 - 733875*u**40 + 8544363*u**39 + 6166747*u**38 + 4341126*u**37 - 2317629*u**36 - 5461029*u**35 - 1739115*u**34 - 2715427*u**33 + 6848057*u**32 - 81996*u**31 + 2708510*u**30 + 2543107*u**29 - 5594665*u**28 - 2969575*u**27 - 3522131*u**26 - 6416083*u**25 + 1314512*u**24 + 113571*u**23 + 8082521*u**22 + 7531802*u**21 - 3775347*u**20 + 860728*u**19 - 4768217*u**18 - 5380902*u**17 + 5938261*u**16 - 3328939*u**15 + 894535*u**14 + 6552550*u**13 - 863944*u**12 + 1001678*u**11 + 649458*u**10 - 6258683*u**9 - 2771988*u**8 - 916143*u**7 - 1093026*u**6 + 7387243*u**5 - 225416*u**4 + 3236991*u**3 - 2178453*u**2 - 5416390*u + 3125879"
         },
         {
           "M": 15,
           "deg_S_M": 135,
-          "phi8_multiplicity": 2,
+          "phi8_multiplicity": 0,
           "phi1phi2_multiplicity": null,
-          "S_M_factored": "-(check_q**4 + 1)**2*(19345*check_q**127 + 3745*check_q**126 - 15084*check_q**125 - 18345*check_q**124 - 60360*check_q**123 - 13443*check_q**122 + 23146*check_q**121 + 47279*check_q**120 + 114307*check_q**119 + 39355*check_q**118 - 12006*check_q**117 - 54182*check_q**116 - 161194*check_q**115 - 56032*check_q**114 + 11473*check_q**113 + 53307*check_q**112 + 198823*check_q**111 + 81832*check_q**110 - 571*check_q**109 - 60787*check_q**108 - 266019*check_q**107 - 161311*check_q**106 - 55528*check_q**105 + 13510*check_q**104 + 288078*check_q**103 + 207905*check_q**102 + 111308*check_q**101 + 52345*check_q**100 - 267155*check_q**99 - 201413*check_q**98 - 103880*check_q**97 - 43940*check_q**96 + 316466*check_q**95 + 260699*check_q**94 + 173973*check_q**93 + 86990*check_q**92 - 324106*check_q**91 - 308449*check_q**90 - 270804*check_q**89 - 184580*check_q**88 + 227247*check_q**87 + 232510*check_q**86 + 218815*check_q**85 + 141397*check_q**84 - 258663*check_q**83 - 248751*check_q**82 - 237980*check_q**81 - 125324*check_q**80 + 299103*check_q**79 + 318251*check_q**78 + 340647*check_q**77 + 266825*check_q**76 - 168053*check_q**75 - 200274*check_q**74 - 259528*check_q**73 - 249247*check_q**72 + 169202*check_q**71 + 182132*check_q**70 + 217099*check_q**69 + 196403*check_q**68 - 252256*check_q**67 - 300851*check_q**66 - 340354*check_q**65 - 344517*check_q**64 + 134124*check_q**63 + 219785*check_q**62 + 282990*check_q**61 + 334569*check_q**60 - 86285*check_q**59 - 160800*check_q**58 - 192790*check_q**57 - 246252*check_q**56 + 173398*check_q**55 + 266183*check_q**54 + 298957*check_q**53 + 352962*check_q**52 - 65453*check_q**51 - 215454*check_q**50 - 298003*check_q**49 - 392374*check_q**48 - 21053*check_q**47 + 131625*check_q**46 + 216412*check_q**45 + 313616*check_q**44 - 53430*check_q**43 - 181629*check_q**42 - 275969*check_q**41 - 365564*check_q**40 + 11150*check_q**39 + 151975*check_q**38 + 279789*check_q**37 + 409480*check_q**36 + 61489*check_q**35 - 45181*check_q**34 - 190939*check_q**33 - 342935*check_q**32 - 40369*check_q**31 + 31657*check_q**30 + 174479*check_q**29 + 323113*check_q**28 + 55439*check_q**27 - 13607*check_q**26 - 153271*check_q**25 - 318002*check_q**24 - 107922*check_q**23 - 49327*check_q**22 + 78164*check_q**21 + 248050*check_q**20 + 102280*check_q**19 + 62685*check_q**18 - 23127*check_q**17 - 182515*check_q**16 - 82375*check_q**15 - 58512*check_q**14 + 8678*check_q**13 + 145995*check_q**12 + 77514*check_q**11 + 53051*check_q**10 + 4452*check_q**9 - 91690*check_q**8 - 51476*check_q**7 - 41667*check_q**6 - 10642*check_q**5 + 45481*check_q**4 + 15660*check_q**3 + 18503*check_q**2 + 2574*check_q - 16244)"
+          "S_M_factored": "(u**8 + 1)*(66696*u**127 + 475454*u**126 + 290986*u**125 - 2288289*u**124 - 162058*u**123 + 221267*u**122 + 80404*u**121 + 4638947*u**120 - 167672*u**119 - 209539*u**118 - 1403977*u**117 - 4890906*u**116 + 425451*u**115 - 833342*u**114 + 1092181*u**113 + 6717923*u**112 - 948244*u**111 - 70706*u**110 + 754925*u**109 - 10250781*u**108 + 101220*u**107 + 356648*u**106 - 526168*u**105 + 13819560*u**104 + 1801928*u**103 - 35920*u**102 - 237060*u**101 - 14853141*u**100 - 161712*u**99 + 13352*u**98 - 378178*u**97 + 15709193*u**96 - 1552616*u**95 - 1330847*u**94 + 555716*u**93 - 19028421*u**92 - 504701*u**91 - 67707*u**90 - 459433*u**89 + 19729908*u**88 + 2071850*u**87 + 1578310*u**86 - 228988*u**85 - 16066243*u**84 + 516158*u**83 + 1649367*u**82 + 1557601*u**81 + 16023568*u**80 - 1351841*u**79 - 1275116*u**78 - 1483121*u**77 - 16992062*u**76 - 789067*u**75 - 1801513*u**74 - 2480213*u**73 + 12586382*u**72 - 640378*u**71 + 98346*u**70 + 1549107*u**69 - 8890447*u**68 + 1130674*u**67 + 1759887*u**66 + 2780251*u**65 + 8935613*u**64 + 1662039*u**63 + 1328956*u**62 + 688857*u**61 - 7401138*u**60 - 426521*u**59 - 1141883*u**58 - 2347035*u**57 + 2611175*u**56 - 1554725*u**55 - 2185765*u**54 - 1176381*u**53 - 2078769*u**52 - 714858*u**51 + 213467*u**50 + 1055647*u**49 + 1138191*u**48 + 2003509*u**47 + 2634004*u**46 + 1714460*u**45 + 386344*u**44 - 46435*u**43 - 369372*u**42 - 593452*u**41 + 1938896*u**40 - 1450673*u**39 - 780560*u**38 - 869570*u**37 - 1468606*u**36 - 84625*u**35 - 479473*u**34 - 692081*u**33 - 1173457*u**32 - 111795*u**31 + 1064425*u**30 + 969649*u**29 + 623480*u**28 + 997068*u**27 - 438257*u**26 + 256834*u**25 + 1359634*u**24 - 390769*u**23 - 1083906*u**22 - 217070*u**21 + 77874*u**20 - 120923*u**19 + 1110692*u**18 - 154807*u**17 - 1665562*u**16 + 297020*u**15 - 563898*u**14 + 121280*u**13 + 250835*u**12 + 641694*u**11 - 492719*u**10 - 190553*u**9 + 1064970*u**8 + 265671*u**7 + 356762*u**6 - 1028813*u**5 - 67746*u**4 - 801365*u**3 + 299586*u**2 + 999002*u - 496157)"
+        },
+        {
+          "M": 16,
+          "deg_S_M": 152,
+          "phi8_multiplicity": 0,
+          "phi1phi2_multiplicity": null,
+          "S_M_factored": "(u**8 + 1)*(19693*u**144 - 23089*u**143 + 26986*u**142 + 21205*u**141 - 153926*u**140 + 14072*u**139 - 48124*u**138 + 10680*u**137 + 380586*u**136 + 35199*u**135 + 94894*u**134 - 54222*u**133 - 695604*u**132 - 40803*u**131 - 178741*u**130 + 2356*u**129 + 1258290*u**128 - 10708*u**127 + 203339*u**126 + 11305*u**125 - 2207740*u**124 + 23925*u**123 - 238791*u**122 - 690*u**121 + 3526324*u**120 + 74873*u**119 + 330850*u**118 + 38692*u**117 - 5106864*u**116 - 11196*u**115 - 290179*u**114 - 24894*u**113 + 7198335*u**112 - 122475*u**111 + 145705*u**110 - 39651*u**109 - 9790096*u**108 - 34713*u**107 - 159850*u**106 - 51924*u**105 + 12240229*u**104 + 78727*u**103 - 14270*u**102 + 74066*u**101 - 14442266*u**100 + 113756*u**99 + 403014*u**98 + 156498*u**97 + 16645564*u**96 + 11376*u**95 - 389096*u**94 - 46333*u**93 - 18054899*u**92 - 80671*u**91 + 384891*u**90 - 178990*u**89 + 18317114*u**88 - 149611*u**87 - 796743*u**86 - 106271*u**85 - 18082398*u**84 - 34834*u**83 + 669884*u**82 + 126315*u**81 + 16975575*u**80 + 176004*u**79 - 229386*u**78 + 203050*u**77 - 14852842*u**76 + 164374*u**75 + 373997*u**74 + 35494*u**73 + 12723582*u**72 - 59560*u**71 - 257793*u**70 - 157724*u**69 - 10369348*u**68 - 233378*u**67 - 195511*u**66 - 156931*u**65 + 7577185*u**64 - 85279*u**63 + 168082*u**62 + 15445*u**61 - 5570164*u**60 + 151702*u**59 - 177567*u**58 + 130276*u**57 + 4082685*u**56 + 140528*u**55 + 422979*u**54 + 142880*u**53 - 2417259*u**52 + 8061*u**51 - 250182*u**50 - 74883*u**49 + 1369293*u**48 - 94940*u**47 + 107447*u**46 - 134069*u**45 - 988402*u**44 - 78894*u**43 - 270072*u**42 - 7707*u**41 + 509334*u**40 - 16162*u**39 + 139130*u**38 + 54766*u**37 - 146943*u**36 + 89685*u**35 + 66133*u**34 + 62884*u**33 + 124914*u**32 + 57347*u**31 + 51213*u**30 - 42473*u**29 - 86497*u**28 - 33184*u**27 - 113449*u**26 - 25486*u**25 + 4297*u**24 - 39198*u**23 - 100*u**22 + 4487*u**21 - 4547*u**20 - 26715*u**19 + 19041*u**18 - 12312*u**17 + 12544*u**16 + 52084*u**15 + 30686*u**14 + 33521*u**13 + 20022*u**12 - 499*u**11 - 38155*u**10 + 3835*u**9 - 3447*u**8 - 25116*u**7 - 33923*u**6 - 18674*u**5 + 11757*u**4 + 9312*u**3 + 43661*u**2 + 5479*u - 23313)"
         }
       ],
-      "M_first_phi8": 7,
-      "M_first_phi8_squared": 15,
+      "M_first_phi8": null,
+      "M_first_phi8_squared": null,
       "M_first_phi1phi2": null,
-      "boundary_analysis": {
-        "M_first_phi8": 7,
-        "Q_u_factored": "194551769*check_q**31 + 13332124*check_q**30 - 180425157*check_q**29 - 192931910*check_q**28 - 400783356*check_q**27 - 39083879*check_q**26 + 153178194*check_q**25 + 358691812*check_q**24 + 578209391*check_q**23 + 423422402*check_q**22 + 257645070*check_q**21 - 114374556*check_q**20 - 706711167*check_q**19 - 755984793*check_q**18 - 613638632*check_q**17 - 461000923*check_q**16 + 286256999*check_q**15 + 501447464*check_q**14 + 731273255*check_q**13 + 782026534*check_q**12 + 252085750*check_q**11 - 120211141*check_q**10 - 323724630*check_q**9 - 541172350*check_q**8 - 384210391*check_q**7 - 216115790*check_q**6 - 36231384*check_q**5 + 350721644*check_q**4 + 180606093*check_q**3 + 193183229*check_q**2 + 11918324*check_q - 181949899",
-        "marginal_divisible_by_phi8": false,
-        "prev_partial_divisible_by_phi8": false,
-        "Sm_prev_at_u_eq_zeta8": "549171440 + 465517096*(-1)**(3/4) + 520003320*(-1)**(1/4) + 492131816*I",
-        "marginal_at_u_eq_zeta8": "-549171440 - 492131816*I - 520003320*(-1)**(1/4) - 465517096*(-1)**(3/4)",
-        "sum_at_u_eq_zeta8 (should be 0)": "0"
-      },
-      "M_common": 15
+      "boundary_analysis": {},
+      "M_common": 16
     },
     "cross_pair_summary": {
       "per_pair": {
@@ -1058,7 +1047,7 @@
           "M_common": 8,
           "M_first_phi8": null,
           "M_first_phi8_squared": null,
-          "M_first_phi1phi2": 1
+          "M_first_phi1phi2": null
         },
         "D_minus_p": {
           "M_common": 8,
@@ -1068,7 +1057,7 @@
         },
         "D_minus_n": {
           "M_common": 8,
-          "M_first_phi8": 7,
+          "M_first_phi8": null,
           "M_first_phi8_squared": null,
           "M_first_phi1phi2": null
         },
@@ -1080,13 +1069,13 @@
         },
         "He3_minus_n": {
           "M_common": 8,
-          "M_first_phi8": 7,
+          "M_first_phi8": null,
           "M_first_phi8_squared": null,
           "M_first_phi1phi2": null
         },
         "He3_minus_D": {
-          "M_common": 12,
-          "M_first_phi8": 7,
+          "M_common": 13,
+          "M_first_phi8": null,
           "M_first_phi8_squared": null,
           "M_first_phi1phi2": null
         },
@@ -1098,40 +1087,70 @@
         },
         "He4_minus_n": {
           "M_common": 8,
-          "M_first_phi8": 7,
+          "M_first_phi8": null,
           "M_first_phi8_squared": null,
           "M_first_phi1phi2": null
         },
         "He4_minus_D": {
-          "M_common": 12,
-          "M_first_phi8": 7,
+          "M_common": 13,
+          "M_first_phi8": null,
           "M_first_phi8_squared": null,
           "M_first_phi1phi2": null
         },
         "He4_minus_He3": {
-          "M_common": 15,
-          "M_first_phi8": 7,
-          "M_first_phi8_squared": 15,
+          "M_common": 16,
+          "M_first_phi8": null,
+          "M_first_phi8_squared": null,
           "M_first_phi1phi2": null
         }
       },
-      "M_first_phi8_set": [
-        7
-      ],
+      "M_first_phi8_set": [],
       "pairs_without_phi8_in_range": [
         "n_minus_p",
         "D_minus_p",
+        "D_minus_n",
         "He3_minus_p",
-        "He4_minus_p"
+        "He3_minus_n",
+        "He3_minus_D",
+        "He4_minus_p",
+        "He4_minus_n",
+        "He4_minus_D",
+        "He4_minus_He3"
       ],
-      "universal_phi8_at_M7_across_10_pairs": true,
+      "universal_phi8_at_M7_across_10_pairs": false,
       "n_minus_p_special_case": {
         "M_first_phi8": null,
         "M_first_phi8_squared": null,
-        "M_first_phi1phi2": 1,
+        "M_first_phi1phi2": null,
         "M_common": 8
       }
     },
-    "verdict": "CONFIRMED: M_first_Φ_8 = 7 universally across all 10 pairs"
+    "verdict": "PARTIAL: 10/10 pairs hit M_first_Φ_8 ∈ []; pairs without Φ_8 in range: ['n_minus_p', 'D_minus_p', 'D_minus_n', 'He3_minus_p', 'He3_minus_n', 'He3_minus_D', 'He4_minus_p', 'He4_minus_n', 'He4_minus_D', 'He4_minus_He3'] (M_common may be < 7)",
+    "upstream_witness_hashes": [
+      {
+        "path": "habiro-coefficients-atomic.witness.json",
+        "sha256": "f90b522202bb819694495ebc16fc44c0f09a71d73bb4be69401e153c0f28cdaf",
+        "size_bytes": 23838,
+        "commitSha": "5c84911450ce9a1f2f4f5d1a58329b06ecdc9bf8",
+        "scriptCommitSha": "bc6e912e5ee26d8cfb3cbdf48205f8303a7ed06e",
+        "computedAt": "2026-11-24T17:54:14.130246+00:00"
+      },
+      {
+        "path": "habiro-coefficients-helium-3.witness.json",
+        "sha256": "9c0e7e389d6a96ef3804a551baf367974e82bea64b00df0935c9878a1cca2134",
+        "size_bytes": 9327,
+        "commitSha": "7411057e3ee7449acb4c70390f230a88ed75a916",
+        "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
+        "computedAt": "2026-12-22T11:06:14.932466+00:00"
+      },
+      {
+        "path": "habiro-coefficients-helium-4.witness.json",
+        "sha256": "41e17583ab39b13254baeacbe20241e3e01654dd98b7da0507fb21796eed0f5a",
+        "size_bytes": 10685,
+        "commitSha": "7411057e3ee7449acb4c70390f230a88ed75a916",
+        "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
+        "computedAt": "2026-12-22T11:06:17.466742+00:00"
+      }
+    ]
   }
 }
