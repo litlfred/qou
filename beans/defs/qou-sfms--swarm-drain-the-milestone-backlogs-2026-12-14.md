@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T16:54:00Z
+updated_at: 2026-12-22T16:56:20Z
 parent: qou-swrm
 ---
 
@@ -522,3 +522,6 @@ Lane C (exposition): 40 of 223 closed (ga2n, sq0y with PR 17282). PR 17376 (page
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Lane B1: qou-gkco completed. qou-icx5 and qou-03lh proved (every regime of the dilogarithm limit). Two owner cards open in the lane thread.
+
+## 2026-12-22 — R5-N1, thread "Prove cited quantum-group results in Lean"
+qou-07pq: weight multiplicities, simplicity and uniqueness for sl(n+1) proved locally (bundle in /mnt/project-files/quantum-group-lane/). Two owner cards open: the pull request, and the validation flag of prop:quantum-weight-multiplicities.

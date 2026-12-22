@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T16:36:29Z
+updated_at: 2026-12-22T16:56:20Z
 parent: qou-pcit
 ---
 
@@ -48,3 +48,12 @@ Two new files, compiled with standard axioms only. Not pushed yet, so that the b
 - `MathlibExt/QuantumWeightMultiplicity.lean`, `QWt.weight_multiplicity_classical`: if highest-weight g-modules of weight λ over k (q ↦ 1) are simple, the multiplicities of the U_q(g)-module are those of the g-module.
 Open for the block: Weyl's theorem in that form (the hypothesis; no version for general g in the repo or Mathlib), existence and classification of L_q(λ), complete reducibility and the tensor product rule beyond sl2.
 Size of the first gap in type A: root vectors x_ij from the Serre relations, the gl_n Casimir (`casimir_commute`, CasimirConnectionFlatness.lean), and its values on dominant weights.
+
+## 2026-12-22 — sl(n+1): multiplicities, simplicity, uniqueness proved (thread "Prove cited quantum-group results in Lean")
+In the same bundle, not pushed; standard axioms only.
+- `MathlibExt/TypeACasimir.lean`, `casimirY_f`: [Y, f_k] = f_k h_k for Y = sum of y_ij x_ij, from the Chevalley-Serre relations.
+- `MathlibExt/WeylSimplicity.lean`: `isSimple_of_casimir` (any symmetrisable Cartan matrix, given such a Y), `isSimple_typeA`, `weight_multiplicity_typeA`. The hypothesis named in the note above is discharged in type A.
+- `MathlibExt/QuantumSimplicity.lean`: `isSimple_quantum_typeA`, `exists_iso_typeA`: highest-weight U_q(sl(n+1))-modules are simple, and unique for each weight.
+Scope: K is the field of fractions of a PID A in which q specialises to 1 in characteristic 0 (q an indeterminate, or a transcendental number over the field Q(q)). The block says "q not a root of unity"; an algebraic q such as 2 is not covered and would need the centre of U_q(g).
+Open for the block: existence of L_q(λ) for every dominant λ; complete reducibility (via the contragredient dual) and the tensor product rule beyond sl2 (the coproduct must respect the Serre relations); algebraic q; types other than A, which need only the operator Y.
+Correction: QuantumSl2UniversalR.lean has 445 lines, not 480.
