@@ -6,6 +6,38 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-8unp5j/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-8unp5j/_build-record.json"
+      },
+      "slug": "claude-project-thread-8unp5j",
+      "branch": "claude/project-thread-8unp5j",
+      "commit": "382ab239f1fb50752080d8c8f8302850a10bd635",
+      "builtAt": "2026-12-22T21:54:02Z",
+      "pr": 17675,
+      "title": "Declare schemas/ in qou.json"
+    },
+    {
+      "@id": "./claude-rt3-pass23-26-fixes-2026-12-22/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-rt3-pass23-26-fixes-2026-12-22/_build-record.json"
+      },
+      "slug": "claude-rt3-pass23-26-fixes-2026-12-22",
+      "branch": "claude/rt3-pass23-26-fixes-2026-12-22",
+      "commit": "6fb2e69e28b67e8ff3558b9a4c94d8b8606f8c9c",
+      "builtAt": "2026-12-22T21:53:11Z",
+      "pr": 17617,
+      "title": "Apply verified RT-3 pass 23-26 fixes"
+    },
+    {
       "@id": "./claude-project-thread-b1d7sm/",
       "@type": [
         "prov:Entity",
