@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:cemetery-group-emergence",
   title:
     "The cemetery group is closed under induction",
-  lean: { ref: "qou:QOU.BraidsAndKnots.CemeteryGroupInduction.cemetery_ind_left" },
+  lean: { ref: "qou:QOU.BraidsAndKnots.CemeteryGroupInduction" },
   uses: [
     "def:cemetery-group",
   ],

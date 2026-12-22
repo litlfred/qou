@@ -990,7 +990,7 @@
 | [prop:haploid-aether-q-system](#prop:haploid-aether-q-system) | A haploid aether in $\mathrm{Rep}\,\mathrm{SU}_q(2)$ at real $q$ is equivalent to a Q-system | Surreal and Non-Archimedean Aether Lift and Continuum Boundary | — |
 | [prop:mirror-conjugation-unit-circle](#prop:mirror-conjugation-unit-circle) | On the unit circle, the mirror is complex conjugation | Ch 16 | [`QOU.Observations.MirrorConjugation.eval_invert_unit_circle`](https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.ComplexChiralityRotation/QOU.Observations.MirrorConjugation.eval_invert_unit_circle) |
 | [prop:spin-not-from-so3-frame](#prop:spin-not-from-so3-frame) | Spin one half is not produced by the $\mathrm{SO}(3)$ action on the colour sheets | Ch 13 | [`QOU.BraidsAndKnots.equivariant_zero_of_central_sign`](https://litlfred.github.io/qou/en/lean/qou/#/m/NuclearInteractions.SpinFromSo3Fiber/QOU.BraidsAndKnots.equivariant_zero_of_central_sign) |
-| [prop:cemetery-group-emergence](#prop:cemetery-group-emergence) | The cemetery group is closed under induction | Ch 8 | [`QOU.BraidsAndKnots.CemeteryGroupInduction.cemetery_ind_left`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.CemeteryGroupInduction/QOU.BraidsAndKnots.CemeteryGroupInduction.cemetery_ind_left) |
+| [prop:cemetery-group-emergence](#prop:cemetery-group-emergence) | The cemetery group is closed under induction | Ch 8 | [`QOU.BraidsAndKnots.CemeteryGroupInduction`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.CemeteryGroupInduction) |
 
 **Lemmas**
 

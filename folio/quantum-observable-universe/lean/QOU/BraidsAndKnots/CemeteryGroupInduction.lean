@@ -129,13 +129,13 @@ def indWord (u : List ι) (ψ : Char ι) : Char ι :=
 /-- The character of the induction product `M ∘ N`. -/
 def ind (χ ψ : Char ι) : Char ι := χ.flatMap fun p => (indWord c p.1 ψ).map (shiftBy p.2)
 
-/-- **The cemetery group is closed under induction on the right:** `M ∘ N` for every `N`. -/
+/-- **The cemetery group is closed under induction with the cemetery factor on the left:** `M ∘ N` for every `N`. -/
 theorem cemetery_ind_left (χ ψ : Char ι) (h : Cemetery χ) : Cemetery (ind c χ ψ) := by
   intro w
   rw [ind, tauAt_flatMap (G := fun u => indWord c u ψ)]
   exact sum_eq_zero_of_cemetery (fun u => tauAt w (indWord c u ψ)) χ h
 
-/-- **The cemetery group is closed under induction on the left:** `N ∘ M` for every `N`. -/
+/-- **The cemetery group is closed under induction with the cemetery factor on the right:** `N ∘ M` for every `N`. -/
 theorem cemetery_ind_right (χ ψ : Char ι) (h : Cemetery χ) : Cemetery (ind c ψ χ) := by
   intro w
   rw [ind, tauAt_flatMap (G := fun u => indWord c u χ)]

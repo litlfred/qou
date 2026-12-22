@@ -27,7 +27,7 @@
     "kill-switch",
     "computational-shortcut"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.CemeteryGroupInduction.cemetery_ind_left",
+  "leanRef": "qou:QOU.BraidsAndKnots.CemeteryGroupInduction",
   "text": "cemetery-group-emergence.md",
   "provenance": "authored"
 }
