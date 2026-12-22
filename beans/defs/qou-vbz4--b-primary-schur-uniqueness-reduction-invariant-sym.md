@@ -38,3 +38,5 @@ Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milesto
 
 ## 2026-12-22 claim (thread "Build Riemann-surface and Bring Lean layer", branch claude/bring-schur-q1-91dt9i)
 Claimed (coordinator pick). Plan: Lean only, ring-first. At q = 1 the Hoefsmit (4,1) block is the S₅ standard representation; an explicit integer intertwiner to the χ₆ basis of #17097 carries its invariant (Markov) form to a multiple of the Hodge form P, by the invariant-form uniqueness `BringSiegelFixedLine.fixed_iff`. No q₀ numerics, no paper change; owner card before any PR.
+
+- 2026-12-22 finding: the Schur core is already on main (HeckeTemperleyLieb/MatrixSchurCommutant, QOU/MassTheory/TauS5EquivarianceReduction.markovGram_transports_to_hodge), plus the ring-first χ₆ invariant-form uniqueness BringSiegelFixedLine.fixed_iff (#17097). The open input is the HeckeSideS5Symmetry premise at q₀ (Tits *-iso on the (4,1) block): an α_EM identification on the owner's card in thread "Build Riemann-surface and Bring Lean layer". A q = 1 instance would be the trivial case; not built. Claim released → todo.
