@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T17:23:25Z
+updated_at: 2026-12-22T17:24:00Z
 parent: qou-swrm
 ---
 
@@ -552,3 +552,7 @@ Correction: qou-4k93 is reopened (content block missing). qou-wv2b stays complet
 - qou-xa8x, qou-oudp, qou-t3wz, qou-t3cf: all four proved in Lean on `claude/project-thread-g0novz`, head f4257de585. One owner card covers opening and merging the pull request; it is open.
 - Gates at f4257de585: kg-update-check PASS, strangler-ratchet-diff clean (14 ratchets), paper-preflight pass.
 - Build note: `scripts/build-missing-mathlib-oleans.sh` omits Mathlib's `maxSynthPendingDepth=3` and fails on some CStarAlgebra files. The branch needs Mathlib oleans under `Analysis/CStarAlgebra/ContinuousFunctionalCalculus`, `Analysis/CStarAlgebra/ContinuousLinearMap` and `LinearAlgebra/Eigenspace/Minpoly`, built with `-DmaxSynthPendingDepth=3 -DautoImplicit=false`.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1: qou-rlkw, qou-dizz, qou-r1si, qou-58rx completed with evidence.

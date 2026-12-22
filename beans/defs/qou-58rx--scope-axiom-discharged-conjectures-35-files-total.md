@@ -2,13 +2,13 @@
 # qou-58rx
 $schema: bean/1.0.0
 title: 'SCOPE: axiom-discharged conjectures — 35 files total, 9+9 done, 17 remain (8 have consumers)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T12:26:23Z
-updated_at: 2026-12-22T17:22:46Z
+updated_at: 2026-12-22T17:24:00Z
 parent: qou-5p7n
 ---
 
@@ -96,3 +96,7 @@ laundered and it is not.
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 _2026-12-22T17:22:46Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+COMPLETED. Scan of all 14575 Lean files under folio/ on 2026-12-22 (comments stripped, base f569ad058e): 0 `axiom` declarations, so the 8 laundered classes and the 8 files of standalone axioms are drained. `sorry` occurs in 5 files, none of them inside an `instance`: four in the FothLeitner2003 erratum flags and one in Leitner2005/Thesis/Pending.lean. With no axiom and no sorry in an instance, no class can be discharged by assumption.

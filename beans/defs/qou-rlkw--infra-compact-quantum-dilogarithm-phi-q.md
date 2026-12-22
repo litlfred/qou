@@ -2,13 +2,13 @@
 # qou-rlkw
 $schema: bean/1.0.0
 title: 'Infra: compact quantum dilogarithm phi_q'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-04T01:39:43Z
-updated_at: 2026-12-22T17:21:39Z
+updated_at: 2026-12-22T17:24:00Z
 parent: qou-r9ih
 ---
 
@@ -35,3 +35,7 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 _2026-12-22T17:21:39Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+COMPLETED: the bean asks for a formal definition of φ_q and its functional equation. On main, recompiled from source 2026-12-22, standard axioms: for q > 1 the product Φ_q(z) = ∏_{k>=1} (1 - q^-k z)^-1 converges and is nonzero for |z| < q (`quantumDilog_multipliable`, `quantumDilog_converges_ne_zero`), and satisfies (1-z) Φ_q(qz) = Φ_q(z) for |z| < 1 (`quantumDilog_functional_eq`, `QOU/Transcendental/MassTheory/PhiQConvergence.lean`; its docstring says it could not be checked in a sandbox, it now has been). 
