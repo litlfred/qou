@@ -5777,6 +5777,8 @@ import QOU.Transcendental.Nuclear.DeltaLambdaBindingAssemblyReal.RealSubstratePh
 import QOU.Transcendental.Nuclear.DeltaLambdaBindingAssemblyReal.BindingFormulaSubOfSameRe
 import QOU.Transcendental.Nuclear.DeuteronBondDropReal
 import QOU.Transcendental.Nuclear.DilogTheoryArchimedean
+import QOU.Transcendental.Nuclear.DilogTheoryArchimedean.BlochWignerAnharmonic
+import QOU.Transcendental.Nuclear.DilogTheoryArchimedean.SuslinDilogTheoryReflectionOfContinuous
 import QOU.Transcendental.Nuclear.E0ReductionWordCount
 import QOU.Transcendental.Nuclear.E0ReductionWordCount.E0RatioEqTsum
 import QOU.Transcendental.Nuclear.E0ReductionWordCount.E0RatioEqFreeSubNf
