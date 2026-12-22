@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "99151bbc61da",
+          "ts": "c5690d71a516",
+          "lean": "f31975e11499",
+          "lean_statement": "a34b9b55fa35"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:10:29.948Z",
+        "reviewed_sha": "cda3c58ecd3237219727f6b3035a693e41b418cb",
+        "evidence": "hecke_plancherel: for any splitting, sum d_i^2 = n! and d_i^2 <= n!, the two conditions multiplied through by n!; the proof counts the dimension twice as in the Lean (sum_dim_sq, finrank_hecke_eq_factorial_any).",
+        "notes": "Author's own reading, not an independent review."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T18:10:29.948Z"
+}

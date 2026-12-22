@@ -107,5 +107,10 @@
   "comparison_only": {
     "twist_fraction_of_14C_need": "0.65 (#10932)"
   },
-  "fitted_parameters": 0
+  "fitted_parameters": 0,
+  "engine": "python",
+  "computedAt": "2026-12-22T18:57:27.381370+00:00",
+  "scriptFile": "knot_convolution_isospin_probe.py",
+  "scriptHash": "dbae70335551",
+  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432"
 }

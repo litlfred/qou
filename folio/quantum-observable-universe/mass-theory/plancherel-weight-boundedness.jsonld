@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-plancherel-weight-boundedness"
+  ],
   "cites": [
     "references/geckpfeiffer2000",
     "references/wedderburn1908"
@@ -28,7 +31,7 @@
     "convergence",
     "mass-tower"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.plancherel_weight_boundedness_hecke",
+  "leanRef": "qou:QOU.SchurWeyl.SplitTraceWeights.hecke_plancherel",
   "text": "plancherel-weight-boundedness.md",
   "provenance": "authored"
 }

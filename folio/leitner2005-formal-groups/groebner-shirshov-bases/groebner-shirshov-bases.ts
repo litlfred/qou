@@ -26,6 +26,7 @@ export default chapter({
         "jacobi-gs-proof",
         "pbw",
         "pbw-proof",
+        "pbw-freeness",
         "ug-lambda",
         "ug-first-order",
         "ug-first-order-proof",

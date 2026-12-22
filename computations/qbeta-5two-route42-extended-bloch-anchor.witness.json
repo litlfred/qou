@@ -63,11 +63,11 @@
     "sum_rule_status": "verified to 80 dps, unproved"
   },
   "scriptFile": "qbeta_5two_route42_extended_bloch_anchor_probe.py",
-  "scriptHash": "41b723cb563d",
-  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
-  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "scriptHash": "bfb72040ac3b",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
   "engine": "python",
-  "computedAt": "2026-12-16T01:00:51.729928+00:00",
+  "computedAt": "2026-12-22T17:37:57.506333+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

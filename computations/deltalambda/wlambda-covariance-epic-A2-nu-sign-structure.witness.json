@@ -294,5 +294,14 @@
    "nu1_negative": true
   }
  ],
- "runtime_s": 2.6081833839416504
+ "runtime_s": "2.975",
+ "scriptFile": "wlambda_covariance_epic_A2_nu_sign_structure_probe.py",
+ "scriptHash": "f16105806de2",
+ "scriptCommitSha": "unknown",
+ "commitSha": "bc76c05861cdfb70baf665f7beab3baeaf1c4486",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:49:06.218152+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -56,8 +56,17 @@
   "verdict": "FLAG, not a verdict. chi_(3)(Delta_T_beta)/eps(Delta) -> 1 as q -> 1 but is 1.3909 at the substrate. Since the counit IS the lambda=(n) block, that ratio would be identically 1 for one and the same element, so the two objects the corpus calls the neutron-minus-proton element of H_3 are DIFFERENT -- agreeing classically, diverging 39% at q0, and both linear in hbar_q at leading order (which is why a leading-order check missed it). That is what two different q-deformations of one classical object look like, and is NOT automatically an error. What IS a defect is that no registry section-2 disambiguation row exists and nothing in the corpus states they differ, while Delta_tau_M and tr_M(Delta) feed different consumers. Settling it needs the two WORDS exhibited; not attempted here. Nothing wired.",
   "witness": {
     "scriptPath": "computations/qbeta/qbeta_delta_vs_deltaTbeta_discrepancy_probe.py",
-    "scriptHash": "034f72490e55",
-    "commitSha": "5f3f9d4e86e83689be5bcf3f06973a05a1909c14",
-    "generatedAt": "2026-08-26T04:30:02.049712+00:00"
-  }
+    "scriptHash": "25c4fcacece4",
+    "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
+    "generatedAt": "2026-12-22T19:01:06.457544+00:00"
+  },
+  "scriptFile": "qbeta_delta_vs_deltaTbeta_discrepancy_probe.py",
+  "scriptHash": "25c4fcacece4",
+  "scriptCommitSha": "unknown",
+  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+  "computedAt": "2026-12-22T19:01:06.681537+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
