@@ -22,3 +22,6 @@ parent: qou-m9o4
 Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Generic q_gl_kummer_filtration carrier. The Lean file has no q0/proton/photon mention (grep on main).
 
 - **2026-11-28 (merge-steward)**: Landed PR `#10036` (`claude/drain-cj05-kummer-filtration-and-cj151-jet-factor-20261128` @ `014807148e46`) onto `origin/main` at `a6e28adf8051481fee4e6a33043b1ce8c8fe5692` (`MISSING: 0`, draining `[CommRing]` / `0 Real.*` theorems; kept open/in-progress per Rule 13a for §3b conjecture carrier).
+
+## 2026-12-22, re-measured on main (thread "Make the conjecture carriers honest statements", via the drain manager)
+The carrier is now an honest class with no instance and no code-level sorry, so the "instance := sorry" this bean describes no longer exists. The file path above is stale: carriers moved (for example He4DemandClosure is now in QOU/Confinement/NuclearOperatorRegimes.lean, and QCollatz is in the collatz_* files under QOU/Observations). What remains is the open research conjecture itself, which moves forward only through a genuine derivation.

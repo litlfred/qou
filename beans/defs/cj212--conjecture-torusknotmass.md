@@ -27,3 +27,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 — checked against main's Lean (milestone drain qou-sfms, batch A, theme card 'lean' option A)
 The sorry carrier this bean names is gone: QOU/BraidsAndKnots/TorusKnotMass.lean now takes [TorusKnotMass] as a class hypothesis (0 sorry). The conjecture itself is still open, so this stays as its tracking bean. Status unchanged.
 Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
+
+## 2026-12-22, re-measured on main (thread "Make the conjecture carriers honest statements", via the drain manager)
+The carrier is now an honest class with no instance and no code-level sorry, so the "instance := sorry" this bean describes no longer exists. The file path above is stale: carriers moved (for example He4DemandClosure is now in QOU/Confinement/NuclearOperatorRegimes.lean, and QCollatz is in the collatz_* files under QOU/Observations). What remains is the open research conjecture itself, which moves forward only through a genuine derivation.

@@ -28,3 +28,6 @@ Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"
 Correction 2026-11-22T22:00:00Z: the reset note above lists "photon norm 1" among the rulings checked. That wording was wrong: the 2026-11-22 ruling keeps the photon as 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1 with its fixed constant term 1, not a norm-one definition. No verdict here depended on it.
 
 - **2026-11-28 (`#10069` landed)**: `[CommRing R]` / `PolyJetCat R` upgrade merged on `origin/main` at `75d8d91c2eb23e8eb954847693373ffd4fcd5362` (shrinking `transcendental-boundary-baseline.json` `378 -> 377`).
+
+## 2026-12-22, re-measured on main (thread "Make the conjecture carriers honest statements", via the drain manager)
+The carrier is now an honest class with no instance and no code-level sorry, so the "instance := sorry" this bean describes no longer exists. The file path above is stale: carriers moved (for example He4DemandClosure is now in QOU/Confinement/NuclearOperatorRegimes.lean, and QCollatz is in the collatz_* files under QOU/Observations). What remains is the open research conjecture itself, which moves forward only through a genuine derivation.

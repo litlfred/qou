@@ -32,3 +32,6 @@ Was in-progress with no bean update since 2026-08-01 and no main commit naming i
 Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. jet_convergence_classical_limit carrier, no physics mention on main.
 
 - **2026-11-28 (`#10069` landed)**: `[CommRing R]` / `PolyJetCat R` upgrade merged on `origin/main` at `75d8d91c2eb23e8eb954847693373ffd4fcd5362` (shrinking `transcendental-boundary-baseline.json` `378 -> 377`).
+
+## 2026-12-22, re-measured on main (thread "Make the conjecture carriers honest statements", via the drain manager)
+The carrier is now an honest class with no instance and no code-level sorry, so the "instance := sorry" this bean describes no longer exists. The file path above is stale: carriers moved (for example He4DemandClosure is now in QOU/Confinement/NuclearOperatorRegimes.lean, and QCollatz is in the collatz_* files under QOU/Observations). What remains is the open research conjecture itself, which moves forward only through a genuine derivation.
