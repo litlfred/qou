@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-18T22:17:25Z
-updated_at: 2026-12-22T20:35:00Z
+updated_at: 2026-12-22T22:21:00Z
 parent: c7vs
 ---
 
@@ -44,3 +44,7 @@ _2026-12-22T18:48:34Z_ — Claimed by dilog-ready — pushed to cat/cat-harness/
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Owner approved one PR with both results (issue #17575), 2026-12-22 20:15Z; opens after the two PRs before it on the same branch.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17702 opened.

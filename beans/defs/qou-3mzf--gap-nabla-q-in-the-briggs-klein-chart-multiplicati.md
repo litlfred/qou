@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-21T19:47:08Z
-updated_at: 2026-12-22T20:00:13Z
+updated_at: 2026-12-22T22:21:00Z
 parent: qou-gwte
 ---
 
@@ -112,3 +112,7 @@ LEAN DONE for the side identity: QOU/Transcendental/MathlibExt/TwoPowerCurveArea
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Correction: the curve-area theorem has its own issue, #17606 (not #17575). Owner approved one PR for it, 2026-12-22 20:29Z.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17699 opened for the curve area (n = 5 is this bean's integral). The main question stays open.

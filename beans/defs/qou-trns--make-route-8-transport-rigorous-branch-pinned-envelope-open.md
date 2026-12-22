@@ -2,7 +2,7 @@
 # qou-trns
 $schema: bean/1.0.0
 title: 'Route 8 transport: branch integer now PINNED by the base point; envelope theorem still open'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
@@ -12,7 +12,7 @@ tags:
     - 5two
     - analysis
 created_at: 2026-08-07T21:15:00Z
-updated_at: 2026-11-29T10:24:10Z
+updated_at: 2026-12-22T22:21:00Z
 parent: qou-n4nr
 ---
 
@@ -1424,3 +1424,13 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-19 claim (SM-36 thread, session https://claude.ai/code/session_0151ZZK1EjsxsfvJ5kncY1e4)
 Claimed at coordinator request after qou-wk5c turned out to have no premise-free work left. Plan: check what Mathlib offers for the derivative of the complex dilogarithm and the implicit function theorem before writing any Lean. No result yet.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Completed. The envelope theorem in the title is proved for each labelled root path, and both ends of the transport are proved, so its conclusion S(pi) - S(0) = pi^2 holds without integrating along the path. Evidence on main 70bd0e450f, compiled from source, axioms propext, Classical.choice and Quot.sound only:
+
+- `fiveTwoSaddleSumRule_holds` (QOU/Transcendental/QCalculus/FiveTwoComplexPentagon): the sum rule at the actual roots of X^3 - 2X^2 + 3X - 1.
+- `sum_re_deformedV_at_neg_one` (QOU/Transcendental/Nuclear/FiveTwoLevelSevenAssembly): the cyclotomic value S(pi) = -pi^2/2.
+- `hasDerivAt_re_deformedV_envelope` (QOU/Transcendental/Nuclear/FiveTwoEnvelopeWiring): the envelope theorem along any differentiable root path.
+
+Not built, and no longer needed by any result: a global labelling of the three roots along the arc in Lean.
