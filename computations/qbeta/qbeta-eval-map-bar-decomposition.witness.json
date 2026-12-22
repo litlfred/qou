@@ -3,12 +3,12 @@
   "description": "Archimedean evaluation map (counit/Markov-trace) bar-decomposition: even identity term h^2/2 + odd crossing/loop term (-h / -h*z). Realizes the standing reading (KC6/KC10) on the actual map. Confirms QBetaCounitTrace Lean lemmas.",
   "audit_only": true,
   "tier": "structural-exact (symbolic bar-parity; no fit, no anchors)",
-  "computedAt": "2026-07-07T12:02:47.710998+00:00",
-  "commitSha": "c38a2fd4906c62b1fbfb6706874d2651b2bbe730",
+  "computedAt": "2026-12-22T16:50:36.897828+00:00",
+  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
   "engine": "sympy",
-  "engineVersion": "1.14.0",
+  "engineVersion": "sympy 1.14.0",
   "scriptFile": "qbeta_eval_map_bar_decomposition_probe.py",
-  "scriptHash": "d2be6df7a394",
+  "scriptHash": "24255f95c871",
   "assertions": [
     {
       "name": "h_bar_odd",
@@ -57,5 +57,9 @@
     "b3u_obstruction": "docs/audits/2026-07-07-z-ck-fmap-b3u-uside-transfer-obstruction.md",
     "standing_reading": "registry KC6/KC10 (owner-granted 2026-07-07)",
     "z_bar_even": "QOU.QBeta.z_bar_invariant (KC13)"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

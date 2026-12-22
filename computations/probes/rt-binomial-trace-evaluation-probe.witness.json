@@ -1,7 +1,7 @@
 {
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "compute": "rt_binomial_trace_evaluation_probe",
-  "computedAt": "2026-08-23T09:40:06.651846+00:00",
+  "computedAt": "2026-12-22T16:25:22.000036+00:00",
   "cross_particle_ratios": {
     "W/H": {
       "SM": 0.6425179856115107,
@@ -84,9 +84,9 @@
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "scriptFile": "rt_binomial_trace_evaluation_probe.py",
-  "scriptHash": "823beb68674f",
+  "scriptHash": "5db89dbd6cd5",
   "status": "exploratory",
   "tags": [
     "rt-route",

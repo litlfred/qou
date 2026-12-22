@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-24T20:42:10.753181+00:00",
-  "commitSha": "5eb42d5f4d25345685b35f7623454a9321720d75",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-22T17:09:40.740770+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "engine_gates_pass",
@@ -22,24 +22,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 8,
   "computation": "qbeta-g3-5two-deformed-loops",
   "scriptFile": "qbeta_g3_5two_deformed_loops.py",
-  "scriptHash": "b922f478bee2",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "46bd3b2355e5",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/qbeta_g3_5two_deformed_loops.py"
+    ],
+    "reproduce": "python3 -u computations/probes/qbeta_g3_5two_deformed_loops.py"
   },
   "description": "W2 part 2: deformed 5_2 loop coefficients c1..c3 derived by the #4149-certified formal-Gaussian engine — 4_1 (42) regression, all nine printed 5_2 u=0 (76) trace-field integers, and u->0 continuity as gates; the corpus (238) transcription shown saddle-dependent-inconsistent and superseded; unprinted c2/c3 emitted at generic u and the substrate for the phi_odd re-extraction.",
   "contentBlock": "conj:im-q-physical-role",

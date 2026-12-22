@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-05-19T16:48:50.527894+00:00",
-  "commitSha": "581203c43fff35ad685c18efe71d3726b0cd670f",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T16:26:35.495996+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "half_fill_matches_empirical_proton_outlier",
@@ -13,11 +13,34 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 20,
   "computation": "qbeta-half-fill-probe",
   "scriptFile": "qbeta_half_fill_probe.py",
-  "scriptHash": "1de396492169",
-  "scriptCommitSha": "581203c43fff35ad685c18efe71d3726b0cd670f",
+  "scriptHash": "fe44fe008d86",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/qbeta_half_fill_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/qbeta_half_fill_probe.py"
+  },
   "parameters": {
     "computation": "prop:averaging-resonance-rule",
     "hypothesis": "k_outlier = floor(n_total / 2)",
