@@ -11,7 +11,7 @@ tags:
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T18:50:00Z
-updated_at: 2026-12-22T19:15:47Z
+updated_at: 2026-12-22T19:21:37Z
 ---
 
 Result-completeness drain vol3, 2026-12-11. thm:generation-completeness now states reachability of every knot from the unknot T_{1,0} by crossing changes (genus <= 4 as a special case), provedIn lickorish1997 Ch. 1 (finite unknotting number), with the reversal argument in prf:generation-completeness. The Lean declaration generation_completeness takes a crossing-descent property as a structure field. Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean".
@@ -49,3 +49,5 @@ The result block already cites its proof from the literature. Under the three-st
 
 Scrapped on 2026-12-15 as optional. The owner asked on 2026-12-22 for "lean proofs of citations, etc.", so the Lean proof is taken up again. Claimed by this thread.
 Route, shorter than the descending-diagram one: a knot is a Markov class of braids whose permutation is one cycle. Modulo crossing changes a braid is its permutation, because the kernel of B_n -> S_n is the normal closure of the squares of the generators. Any two n-cycles are conjugate, and the closure of s_1 ... s_(n-1) is the unknot by destabilisation.
+
+2026-12-22: proved. `isKnot_iff_reachable` in lean/QOU/BraidsAndKnots/UnknottingByCrossingChanges.lean, standard axioms only: a link (braids modulo Markov moves) is a knot exactly when finitely many crossing changes lead to it from the unknot. thm:generation-completeness links to it and its proof is the narrative form. Branch claude/project-thread-g0novz, head 2f56ae3f01. The strangler ratchet was clean at 57ce757402 (before this commit). Waits for the owner's card.
