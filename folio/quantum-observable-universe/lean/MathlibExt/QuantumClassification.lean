@@ -10,9 +10,9 @@ Let `K` be a field and `q ∈ Kˣ` with `[m]_{q_i} ≠ 0` for all integers `m �
 * `isHighest_of_isSimple`: a simple weight module, not zero, is a highest-weight module, and its
   highest weight is dominant.
 
-Together with existence (`exists_highest`), simplicity and uniqueness, this gives for
-`U_q(𝔰𝔩_{n+1})`, with `q` that specialises to `1` in characteristic `0` (`classification_typeA`):
-the finite-dimensional simple weight modules are the `L_q(λ)`, one for each dominant weight `λ`.
+Together with existence (`exists_highest`) and simplicity this gives for `U_q(𝔰𝔩_{n+1})` that the
+simple weight modules are the `L_q(λ)`, one for each dominant weight `λ` (`classification`). The
+hypotheses are proved in `MathlibExt/QuantumGenericTypeA.lean` for a transcendental number `q`.
 
 -- Ref: [chari1994guide] Chari–Pressley, "A Guide to Quantum Groups", §10.1
 -/
@@ -116,46 +116,35 @@ theorem isHighest_of_isSimple {M : Type*} [AddCommGroup M] [Module K M]
   exact ⟨hw, hE, (hs _ (stable_span ρ hw hE)).resolve_left fun h =>
     hw0 ((Submodule.mem_bot K).mp (h ▸ Submodule.subset_span ⟨[], rfl⟩))⟩
 
-/-- **Classification for `U_q(𝔰𝔩_{n+1})`.** Let `K` be the field of fractions of a principal ideal
-domain `A` in which `q` is a unit, and `k` a field of characteristic `0` that is an `A`-algebra in
-which `q` becomes `1`.
+/-- **Classification for `U_q(𝔰𝔩_{n+1})`**, when highest-weight modules are simple and `[m] ≠ 0` for
+`m ≠ 0`.
 1. For every dominant `λ` there is a finite-dimensional simple module of highest weight `λ`.
 2. Every nonzero simple weight module is a highest-weight module, for exactly one dominant `λ`. -/
-theorem classification_typeA {n : ℕ} {A : Type u} [CommRing A] [IsDomain A]
-    [IsPrincipalIdealRing A] {q : Aˣ} [Algebra A K] [IsFractionRing A K]
-    (k : Type u) [Field k] [CharZero k] [Algebra A k]
-    (hq : Units.map (algebraMap A k).toMonoidHom q = 1) :
+theorem classification {n : ℕ}
+    (hS : ∀ (lam : Fin n → ℤ) (L : Type u) [AddCommGroup L] [Module K L]
+      (τ : QWt q (cartanA n) (fun _ => 1) (Module.End K L)) (x : L),
+      τ.IsHighest lam x → τ.IsSimple)
+    (hq : ∀ m : ℤ, m ≠ 0 → qIntZ q m ≠ 0) :
     (∀ lam : Fin n → ℕ, ∃ (V : Type u) (_ : AddCommGroup V) (_ : Module K V)
-      (_ : FiniteDimensional K V)
-      (ρ : QWt (Units.map (algebraMap A K).toMonoidHom q) (cartanA n) (fun _ => 1)
-        (Module.End K V)) (v : V),
+      (_ : FiniteDimensional K V) (ρ : QWt q (cartanA n) (fun _ => 1) (Module.End K V)) (v : V),
       v ≠ 0 ∧ ρ.IsHighest (fun i => (lam i : ℤ)) v ∧ ρ.IsSimple) ∧
     (∀ (V : Type u) [AddCommGroup V] [Module K V] [Nontrivial V]
-      (ρ : QWt (Units.map (algebraMap A K).toMonoidHom q) (cartanA n) (fun _ => 1)
-        (Module.End K V)), ρ.IsSimple →
+      (ρ : QWt q (cartanA n) (fun _ => 1) (Module.End K V)), ρ.IsSimple →
       ∃! lam : Fin n → ℕ, ∃ v, v ≠ 0 ∧ ρ.IsHighest (fun i => (lam i : ℤ)) v) := by
-  have hht : ∀ i, 0 < htA n (root (cartanA n) i) := fun i => by rw [htA_root]; norm_num
   constructor
   · intro lam
-    obtain ⟨V, i1, i2, i3, ρ, v, hv0, hv⟩ :=
-      exists_highest (Units.map (algebraMap A K).toMonoidHom q) lam
-    exact ⟨V, i1, i2, i3, ρ, v, hv0, hv, isSimple_quantum_typeA k hq hv⟩
+    obtain ⟨V, i1, i2, i3, ρ, v, hv0, hv⟩ := exists_highest q lam
+    exact ⟨V, i1, i2, i3, ρ, v, hv0, hv, hS _ _ _ _ hv⟩
   · intro V _ _ _ ρ hs
     obtain ⟨x, hx⟩ := exists_ne (0 : V)
-    have hgen : ∀ (i : Fin n) (m : ℤ), m ≠ 0 →
-        qIntZ ((Units.map (algebraMap A K).toMonoidHom q) ^ ((fun _ => 1 : Fin n → ℕ) i)) m ≠ 0 := by
-      intro i m hm h
-      rw [pow_one, ← map_qIntZ, map_eq_zero_iff _ (IsFractionRing.injective A K)] at h
-      have h1 := congrArg (algebraMap A k) h
-      rw [map_qIntZ, hq, qIntZ_one, map_zero, Int.cast_eq_zero] at h1
-      exact hm h1
-    obtain ⟨lam, v, hv0, hv⟩ := isHighest_of_isSimple hht cartanA_diag hgen hs hx
+    obtain ⟨lam, v, hv0, hv⟩ := isHighest_of_isSimple htA_pos cartanA_diag
+      (fun i m hm => by rw [pow_one]; exact hq m hm) hs hx
     refine ⟨lam, ⟨v, hv0, hv⟩, ?_⟩
     rintro lam' ⟨v', hv0', hv'⟩
-    have h1 := finrank_prim_highest hht hv hv0 hs (fun i => (lam' i : ℤ))
+    have h1 := finrank_prim_highest htA_pos hv hv0 hs (fun i => (lam' i : ℤ))
     by_contra hne
     rw [if_neg fun h => hne (funext fun i => by exact_mod_cast congrFun h i)] at h1
-    haveI := hv.finiteDimensional hht
+    haveI := hv.finiteDimensional htA_pos
     rw [Submodule.finrank_eq_zero] at h1
     exact hv0' ((Submodule.mem_bot K).mp (h1 ▸ (mem_prim ρ).mpr ⟨hv'.P_v, hv'.E_v⟩))
 

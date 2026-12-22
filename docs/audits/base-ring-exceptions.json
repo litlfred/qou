@@ -568,14 +568,24 @@
    "reason": "Hand-reviewed 2026-12-11: the distribution relation sums ζ^a/(1 − ζ^a) over a primitive N-th root ζ in K, and twistLi uses the power-series inverse (1 − z·e^{−h})⁻¹; over a commutative ring 1 − ζ^a need not be a unit (in ℤ[ζ_p], 1 − ζ generates the prime over p), so these statements need a field (char 0 for the e^{−h} and Bernoulli coefficients). Its four field_simp calls were replaced by unit certificates."
   },
   "MathlibExt/QuantumClassification.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one section binder, the field K of the modules. The statement classifies simple modules over a field. The proof cancels quantum integers [m] with m not 0, which vanish in some rings with q a unit. The identity of quantum integers used is over any commutative ring in the same file."
+  },
+  "MathlibExt/QuantumFieldExtension.lean": {
    "field-class": 2,
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
-   "reason": "Hand-reviewed 2026-12-22: the field K of the modules, and the residue field k of the last theorem, where q becomes 1. The statement classifies simple modules over a field. The proof cancels quantum integers [m] with m not 0, which vanish in some rings with q a unit. The identity of quantum integers used is over any commutative ring in the same file."
+   "reason": "Hand-reviewed 2026-12-22: one section binder for the field K and its extension L. The statement passes simplicity from K to L, and simplicity fails over a ring: over k[t] the trivial module has the stable submodule t k[t]. The proof uses linear forms on L as a vector space over K."
   },
   "MathlibExt/QuantumFundamentalModules.lean": {
    "field-class": 1,
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
    "reason": "Hand-reviewed 2026-12-22: one section binder, for the last theorem only. It takes tensor products of nonzero vectors, and v ⊗ w = 0 with v, w not zero happens over a ring: 2 ⊗ 1 = 0 in Z/4 ⊗ Z/2. The Fock module and the tensor product of vectors killed by all E_i are over any commutative ring in the same file."
+  },
+  "MathlibExt/QuantumGenericTypeA.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the instantiation at a transcendental number q in a field L of characteristic 0, compared with a field k of characteristic 0; two binders in each of its two sections. It only collects results from the other files of this stack. Transcendence is needed over a field: it makes the nonzero polynomials in q invertible."
   },
   "MathlibExt/QuantumSimplicity.lean": {
    "field-class": 2,

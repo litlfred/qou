@@ -19,9 +19,9 @@ multiplicities, then `dim M_ν^{prim} = dim N_ν^{prim}` for every `ν`.
 highest weight `λ`. They have the same weight multiplicities, hence so have the complements. ∎
 
 The multiplicity of the weight `μ` in `M₁ ⊗ M₂` is `∑_ν dim (M₁)_ν · dim (M₂)_{μ−ν}`
-(`finrank_tensor`), by traces of projections. So for `U_q(𝔰𝔩_{n+1})`, with `q` that specialises to
-`1` in characteristic `0`, the simple modules occur in `L_q(λ) ⊗ L_q(λ')` with the same
-multiplicities as for `𝔰𝔩_{n+1}` (`tensor_rule_typeA`).
+(`finrank_tensor`), by traces of projections. So for `U_q(𝔰𝔩_{n+1})` the simple modules occur in
+`L_q(λ) ⊗ L_q(λ')` with the same multiplicities as for `𝔰𝔩_{n+1}` (`tensor_rule`). The hypotheses
+are proved in `MathlibExt/QuantumGenericTypeA.lean` for a transcendental number `q`.
 
 -- Ref: [chari1994guide] Chari–Pressley, "A Guide to Quantum Groups", §10.1
 -/
@@ -316,21 +316,27 @@ lemma cartanA_off {n : ℕ} (i j : Fin n) (h : i ≠ j) : cartanA n i j = 0 ∨ 
   · exact Or.inr rfl
   · exact Or.inl rfl
 
-/-- **The tensor product rule for `U_q(𝔰𝔩_{n+1})`.** Let `K` be the field of fractions of a principal
-ideal domain `A` in which `q` is a unit, and `k` a field of characteristic `0` that is an `A`-algebra
-in which `q` becomes `1`. Let `V₁, V₂` be highest-weight modules of `U_q(𝔰𝔩_{n+1})` over `K`, and
-`N₁, N₂` highest-weight modules of `𝔰𝔩_{n+1}` over `k`, with the same highest weights. For every `ν`
-the vectors of weight `ν` killed by all `E_i` have the same dimension in `V₁ ⊗ V₂` as in `N₁ ⊗ N₂`:
-the simple module of highest weight `ν` has the same multiplicity in both. -/
-theorem tensor_rule_typeA {n : ℕ} {A V₁ V₂ N₁ N₂ : Type u} [CommRing A] [IsDomain A]
-    [IsPrincipalIdealRing A] {q : Aˣ} [Algebra A K] [IsFractionRing A K]
-    [CharZero k] [Algebra A k] (hq : Units.map (algebraMap A k).toMonoidHom q = 1)
-    [AddCommGroup V₁] [Module K V₁] [AddCommGroup V₂] [Module K V₂]
+lemma htA_pos {n : ℕ} (i : Fin n) : 0 < htA n (root (cartanA n) i) := by rw [htA_root]; norm_num
+
+/-- **The tensor product rule**, from simplicity and equal weight multiplicities. Let `V₁, V₂` be
+highest-weight modules of `U_q(𝔰𝔩_{n+1})` over `K`, and `N₁, N₂` highest-weight modules of
+`𝔰𝔩_{n+1}` over `k`, with the same highest weights. For every `ν` the vectors of weight `ν` killed
+by all `E_i` have the same dimension in `V₁ ⊗ V₂` as in `N₁ ⊗ N₂`: the simple module of highest
+weight `ν` has the same multiplicity in both. -/
+theorem tensor_rule {n : ℕ} [CharZero K] [CharZero k] {q : Kˣ}
+    (hS : ∀ (lam : Fin n → ℤ) (L : Type u) [AddCommGroup L] [Module K L]
+      (τ : QWt q (cartanA n) (fun _ => 1) (Module.End K L)) (x : L),
+      τ.IsHighest lam x → τ.IsSimple)
+    (hch : ∀ (lam : Fin n → ℤ) (L L' : Type u) [AddCommGroup L] [Module K L] [AddCommGroup L']
+      [Module k L'] (τ : QWt q (cartanA n) (fun _ => 1) (Module.End K L))
+      (τ' : QWt (1 : kˣ) (cartanA n) (fun _ => 1) (Module.End k L'))
+      (x : L) (x' : L'), τ.IsHighest lam x → x ≠ 0 → τ'.IsHighest lam x' → x' ≠ 0 →
+      ∀ μ, Module.finrank K (LinearMap.range (τ.P μ))
+        = Module.finrank k (LinearMap.range (τ'.P μ)))
+    {V₁ V₂ N₁ N₂ : Type u} [AddCommGroup V₁] [Module K V₁] [AddCommGroup V₂] [Module K V₂]
     [AddCommGroup N₁] [Module k N₁] [AddCommGroup N₂] [Module k N₂] {lam₁ lam₂ : Fin n → ℤ}
-    {ρ₁ : QWt (Units.map (algebraMap A K).toMonoidHom q) (cartanA n) (fun _ => 1)
-      (Module.End K V₁)}
-    {ρ₂ : QWt (Units.map (algebraMap A K).toMonoidHom q) (cartanA n) (fun _ => 1)
-      (Module.End K V₂)}
+    {ρ₁ : QWt q (cartanA n) (fun _ => 1) (Module.End K V₁)}
+    {ρ₂ : QWt q (cartanA n) (fun _ => 1) (Module.End K V₂)}
     {σ₁ : QWt (1 : kˣ) (cartanA n) (fun _ => 1) (Module.End k N₁)}
     {σ₂ : QWt (1 : kˣ) (cartanA n) (fun _ => 1) (Module.End k N₂)}
     {v₁ : V₁} {v₂ : V₂} {w₁ : N₁} {w₂ : N₂} (hv₁ : ρ₁.IsHighest lam₁ v₁)
@@ -338,26 +344,12 @@ theorem tensor_rule_typeA {n : ℕ} {A V₁ V₂ N₁ N₂ : Type u} [CommRing A
     (hv₁0 : v₁ ≠ 0) (hv₂0 : v₂ ≠ 0) (hw₁0 : w₁ ≠ 0) (hw₂0 : w₂ ≠ 0) (ν : Fin n → ℤ) :
     Module.finrank K ((ρ₁.tensor ρ₂ cartanA_symm cartanA_diag cartanA_off).prim ν)
       = Module.finrank k ((σ₁.tensor σ₂ cartanA_symm cartanA_diag cartanA_off).prim ν) := by
-  haveI : CharZero A := (algebraMap A k).charZero
-  haveI : CharZero K := ⟨fun m n h => Nat.cast_injective (R := A)
-    (IsFractionRing.injective A K (by rwa [map_natCast, map_natCast]))⟩
-  have hht : ∀ i, 0 < htA n (root (cartanA n) i) := fun i => by rw [htA_root]; norm_num
-  have hch : ∀ (lam : Fin n → ℤ) (L L' : Type u) [AddCommGroup L] [Module K L] [AddCommGroup L']
-      [Module k L'] (τ : QWt (Units.map (algebraMap A K).toMonoidHom q) (cartanA n) (fun _ => 1)
-        (Module.End K L)) (τ' : QWt (1 : kˣ) (cartanA n) (fun _ => 1) (Module.End k L'))
-      (x : L) (x' : L'), τ.IsHighest lam x → x ≠ 0 → τ'.IsHighest lam x' → x' ≠ 0 →
-      ∀ μ, Module.finrank K (LinearMap.range (τ.P μ))
-        = Module.finrank k (LinearMap.range (τ'.P μ)) := by
-    intro lam L L' _ _ _ _ τ τ' x x' hx hx0 hx' hx0' μ
-    letI : Module A L := Module.compHom L (algebraMap A K)
-    haveI : IsScalarTower A K L := ⟨fun c x y => by rw [Algebra.smul_def, mul_smul]; rfl⟩
-    exact weight_multiplicity_typeA hq hx hx0 hx' hx0' μ
-  haveI := hv₁.finiteDimensional hht
-  haveI := hv₂.finiteDimensional hht
-  haveI := hw₁.finiteDimensional hht
-  haveI := hw₂.finiteDimensional hht
-  refine finrank_prim_eq hht (fun _ _ _ _ _ _ h => isSimple_quantum_typeA k hq h)
-    (fun _ _ _ _ _ _ h => isSimple_typeA h) hch _ _ _ rfl (fun μ => ?_) ν
+  haveI := hv₁.finiteDimensional htA_pos
+  haveI := hv₂.finiteDimensional htA_pos
+  haveI := hw₁.finiteDimensional htA_pos
+  haveI := hw₂.finiteDimensional htA_pos
+  refine finrank_prim_eq htA_pos hS (fun _ _ _ _ _ _ h => isSimple_typeA h) hch _ _ _ rfl
+    (fun μ => ?_) ν
   rw [finrank_tensor ρ₁ ρ₂ _ _ _ μ (S := ρ₁.S ∪ σ₁.S) Finset.subset_union_left,
     finrank_tensor σ₁ σ₂ _ _ _ μ (S := ρ₁.S ∪ σ₁.S) Finset.subset_union_right]
   exact Finset.sum_congr rfl fun κ _ => by
