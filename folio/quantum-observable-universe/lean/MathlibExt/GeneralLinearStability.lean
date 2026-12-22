@@ -13,8 +13,8 @@ for `n ≥ 2 s (q + 1)`, for any commutative ring `k` of coefficients.
 * `KTheory.homologyMap_levelGL_bijective`: this theorem.
 * `KTheory.homologyMap_levelGL_bijective_of_le`: the same for `GL_m → GL_n`, `m ≤ n`.
 * `KTheory.homologyMap_levelGL_stableGL_bijective`: the same for `GL_n → GL`.
-* `killsUnimodular_divisionRing`, `killsUnimodular_bezout`: the condition holds with `s = 1` for
-  division rings and Bézout domains, so for fields, Euclidean domains and principal ideal domains.
+* `killsUnimodular_of_chain`, `killsUnimodular_bezout`: the condition holds with `s = 1` for left
+  chain rings (division rings, valuation rings) and Bézout domains, so for fields, Euclidean domains and principal ideal domains.
 
 The group `GL_n(R)` is `KTheory.levelGL R n`, inside the units of the endomorphisms of `ℕ →₀ R`.
 -/
@@ -31,11 +31,14 @@ theorem killsUnimodular_one {R : Type*} [Ring R] (h : ∀ a b : R, ∃ p₀ p₁
   · exact (Fin.sum_univ_two _).trans h0
   · exact (Fin.sum_univ_two _).trans h1
 
-theorem killsUnimodular_divisionRing (K : Type*) [DivisionRing K] : KillsUnimodular 1 K := by
+/-- Left chain rings: of any two elements one is a left multiple of the other.  Division rings and
+valuation rings are examples. -/
+theorem killsUnimodular_of_chain {R : Type*} [Ring R]
+    (h : ∀ a b : R, (∃ t, a = t * b) ∨ ∃ t, b = t * a) : KillsUnimodular 1 R := by
   refine killsUnimodular_one fun a b => ?_
-  by_cases h : a = 0
-  · exact ⟨1, 0, 1, 0, by simp [h], by simp⟩
-  · exact ⟨-(b * a⁻¹), 1, 0, 1, by simp [h], by simp⟩
+  rcases h a b with ⟨t, rfl⟩ | ⟨t, rfl⟩
+  · exact ⟨1, -t, 1, 0, by simp, by simp⟩
+  · exact ⟨-t, 1, 0, 1, by simp, by simp⟩
 
 theorem killsUnimodular_bezout (R : Type*) [CommRing R] [IsDomain R] [IsBezout R] :
     KillsUnimodular 1 R := by
@@ -64,7 +67,6 @@ variable {R}
 
 theorem proj_apply_eq_ite (A : Finset ℕ) (v : ℕ →₀ R) (j : ℕ) :
     (proj A : StableEnd R) v j = if j ∈ A then v j else 0 := by
-  classical
   simp [proj, LinearMap.sum_apply, Finsupp.finset_sum_apply, Finsupp.single_apply]
 
 /-- `g` lies in `GL_N(R)` when it changes only the first `N` coordinates and fixes the basis
@@ -111,6 +113,17 @@ theorem mem_levelGL_iff {N : ℕ} {g : (StableEnd R)ˣ} : g ∈ levelGL R N ↔
       · rfl
       · rw [map_zero]; exact (sub_eq_zero.2 (h i (by omega))).symm
   exact and_congr h1 h2
+
+/-- Two elements of `GL_N(R)` are equal when they agree on the first `N` basis vectors. -/
+noncomputable instance decidableEqLevelGL [DecidableEq R] (N : ℕ) : DecidableEq (levelGL R N) := fun g h =>
+  decidable_of_iff (∀ i ∈ Finset.range N, (g : (StableEnd R)ˣ).1 (Finsupp.single i 1) =
+      (h : (StableEnd R)ˣ).1 (Finsupp.single i 1)) <| by
+    refine ⟨fun H => Subtype.ext <| Units.ext <| Finsupp.lhom_ext' fun i =>
+      LinearMap.ext_ring ?_, fun H i _ => by rw [H]⟩
+    by_cases hi : i < N
+    · exact H i (Finset.mem_range.2 hi)
+    · exact ((mem_levelGL_iff.1 g.2).2 i (by omega)).trans
+        ((mem_levelGL_iff.1 h.2).2 i (by omega)).symm
 
 variable (R) in
 /-- The vectors supported on the first `N` coordinates. -/
@@ -231,6 +244,8 @@ theorem frames_transitive {s : ℕ} (hR : KillsUnimodular s R) {N l : ℕ}
 
 /-! ### Stability -/
 
+variable [DecidableEq R]
+
 variable (k : Type u) [CommRing k]
 
 /-- **Homological stability for `GL_n(R)`.**  Suppose `s ≥ 1` and every linear form on `R ^ (s + 1)`
@@ -239,6 +254,7 @@ vanishes on some unimodular vector.  Then `H_q(GL_n(R); k) → H_q(GL_{n+1}(R); 
 theorem homologyMap_levelGL_bijective {s : ℕ} (hs : 1 ≤ s) (hR : KillsUnimodular s R) {q n : ℕ}
     (hn : 2 * s * (q + 1) ≤ n) : Function.Bijective
       (homologyMap k (Subgroup.inclusion (levelGL_mono R (Nat.le_succ n))) q) := by
+  haveI : ∀ N, DecidableEq ((frames R).G N) := fun N => decidableEqLevelGL N
   have key := (frames R).homologyMap_bijective k (fun q => 2 * s * (q + 1)) ?_ ?_ ?_ q n hn
   · exact key
   · intro q
@@ -299,6 +315,7 @@ theorem homologyMap_levelInStable_bijective {s : ℕ} (hs : 1 ≤ s) (hR : Kills
     rw [hz, ← e2] at e1
     exact e1
 
+omit [DecidableEq R] in
 variable (R) in
 theorem levelGL_le_stableGL (n : ℕ) : levelGL R n ≤ stableGL R :=
   fun _ hg => mem_stableGL.2 ⟨n, hg⟩

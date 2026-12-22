@@ -1,4 +1,3 @@
-import Mathlib.NumberTheory.NumberField.Basic
 import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 import MathlibExt.GeneralLinearStability
 
@@ -10,8 +9,9 @@ import MathlibExt.GeneralLinearStability
   some unimodular vector.
 * `KTheory.homologyMap_levelGL_dedekind_bijective`: so `H_q(GL_n(R); k) → H_q(GL_{n+1}(R); k)` is
   bijective for `n ≥ 4 (q + 1)`.
-* `KTheory.homologyMap_levelGL_ringOfIntegers_bijective`: the case of the ring of integers of a
-  number field, with `GL_n → GL`.
+* `KTheory.homologyMap_levelGL_stableGL_dedekind_bijective`: the same for `GL_n → GL`.
+
+The ring of integers of a number field is an example.
 
 Stability for Dedekind domains is due to R. Charney, *Homology stability for `GL_n` of a Dedekind
 domain*, Invent. Math. 56 (1980), and W. van der Kallen, *Homology stability for linear groups*,
@@ -38,7 +38,6 @@ theorem killsUnimodular_two {R : Type*} [CommRing R]
 
 theorem killsUnimodular_dedekind (R : Type*) [CommRing R] [IsDedekindDomain R] :
     KillsUnimodular 2 R := by
-  classical
   refine killsUnimodular_two fun a b c ha => ?_
   by_cases hc : c = 0
   · exact ⟨0, by rw [hc]; exact zero_mem _⟩
@@ -48,9 +47,10 @@ theorem killsUnimodular_dedekind (R : Type*) [CommRing R] [IsDedekindDomain R] :
   have hcK : c ∈ K := Ideal.subset_span (by simp)
   have hK : K ≠ ⊥ := fun h => hc (by rw [h] at hcK; simpa using hcK)
   have ha' : Ideal.span {a} ≠ ⊥ := by simpa using ha
-  let S : Finset (Ideal R) := (UniqueFactorizationMonoid.normalizedFactors (Ideal.span {a})).toFinset
+  let S : Set (Ideal R) := {P | P ∈ UniqueFactorizationMonoid.normalizedFactors (Ideal.span {a})}
+  have hfin : Finite S := Multiset.finite_toSet _
   have hS : ∀ P ∈ S, P.IsPrime ∧ P ≠ ⊥ := fun P hP => by
-    have hp := UniqueFactorizationMonoid.prime_of_normalized_factor P (Multiset.mem_toFinset.1 hP)
+    have hp := UniqueFactorizationMonoid.prime_of_normalized_factor P hP
     exact ⟨Ideal.isPrime_of_prime hp, hp.ne_zero⟩
   -- at each prime, `b` or `b + c` stays outside `K P`
   have hloc : ∀ P ∈ S, ∃ t : R, b + t * c ∉ K * P := by
@@ -97,7 +97,7 @@ theorem killsUnimodular_dedekind (R : Type*) [CommRing R] [IsDedekindDomain R] :
     have h2 : P ∣ Ideal.span {a} :=
       (mul_dvd_mul_iff_left hK).1 (Ideal.dvd_iff_le.2 (le_sup_left.trans h1))
     have hP0 : P ≠ ⊥ := fun h => ha' (by rw [h] at h2; exact zero_dvd_iff.1 h2)
-    have hPS : P ∈ S := Multiset.mem_toFinset.2 <|
+    have hPS : P ∈ S :=
       (Ideal.mem_normalizedFactors_iff ha').2 ⟨hP.isPrime, Ideal.dvd_iff_le.1 h2⟩
     exact absurd (h1 (Ideal.mem_sup_right (Ideal.mem_span_singleton_self _))) (ht' P hPS)
   have h1 : K * Ideal.span {a} ⊔ Ideal.span {b + t * c} ≤ Ideal.span {a, b + t * c} := by
@@ -114,17 +114,15 @@ variable (k : Type u) [CommRing k]
 
 /-- Homological stability for `GL_n` of a Dedekind domain. -/
 theorem homologyMap_levelGL_dedekind_bijective (R : Type u) [CommRing R] [IsDedekindDomain R]
-    {q n : ℕ} (hn : 4 * (q + 1) ≤ n) : Function.Bijective
+    [DecidableEq R] {q n : ℕ} (hn : 4 * (q + 1) ≤ n) : Function.Bijective
       (homologyMap k (Subgroup.inclusion (levelGL_mono R (Nat.le_succ n))) q) :=
   homologyMap_levelGL_bijective k (by norm_num) (killsUnimodular_dedekind R) hn
 
-/-- For the ring of integers `𝓞 F` of a number field, `H_q(GL_n(𝓞 F); k) → H_q(GL(𝓞 F); k)` is
-bijective for `n ≥ 4 (q + 1)`. -/
-theorem homologyMap_levelGL_ringOfIntegers_bijective (F : Type u) [Field F] [NumberField F]
-    {q n : ℕ} (hn : 4 * (q + 1) ≤ n) : Function.Bijective
-      (homologyMap k (Subgroup.inclusion (levelGL_le_stableGL (NumberField.RingOfIntegers F) n))
-        q) :=
-  homologyMap_levelGL_stableGL_bijective k (by norm_num)
-    (killsUnimodular_dedekind (NumberField.RingOfIntegers F)) hn
+/-- For a Dedekind domain `R`, `H_q(GL_n(R); k) → H_q(GL(R); k)` is bijective for `n ≥ 4 (q + 1)`.
+This applies to the ring of integers of a number field. -/
+theorem homologyMap_levelGL_stableGL_dedekind_bijective (R : Type u) [CommRing R]
+    [IsDedekindDomain R] [DecidableEq R] {q n : ℕ} (hn : 4 * (q + 1) ≤ n) : Function.Bijective
+      (homologyMap k (Subgroup.inclusion (levelGL_le_stableGL R n)) q) :=
+  homologyMap_levelGL_stableGL_bijective k (by norm_num) (killsUnimodular_dedekind R) hn
 
 end KTheory

@@ -241,7 +241,6 @@ theorem exists_push_step {X Y : Set V} (hX : X ⊆ Y) {n m : ℕ} (hm : m < n)
     (hd : bdry k V z ∈ supported k k (tailIn X 0)) :
     ∃ w ∈ supported k k (simplices r Y (n + 1)),
       z - bdry k V w ∈ supported k k (simplices r Y n ∩ tailIn X m) := by
-  classical
   -- the initial segments of length `m + 1` whose last entry leaves `X`
   let bad : List V → Prop := fun σ => σ ∈ simplices r Y (m + 1) ∧ ¬ σ ∈ tailIn X m
   have hbad : ∀ σ, bad σ → ∀ b, σ ++ b ∉ tailIn X m := by
@@ -249,8 +248,10 @@ theorem exists_push_step {X Y : Set V} (hX : X ⊆ Y) {n m : ℕ} (hm : m < n)
     refine hσ.2 fun x hx => hb x ?_
     rw [List.drop_append_of_le_length (by have := hσ.1.2.2; omega)]
     exact List.mem_append_left _ hx
-  let S : Finset (List V) := (z.support.image (List.take (m + 1))).filter bad
-  have hSbad : ∀ σ ∈ S, bad σ := fun σ hσ => (Finset.mem_filter.1 hσ).2
+  have hfin : {σ | σ ∈ List.take (m + 1) '' (z.support : Set (List V)) ∧ bad σ}.Finite :=
+    (z.support.finite_toSet.image _).subset fun _ h => h.1
+  let S : Finset (List V) := hfin.toFinset
+  have hSbad : ∀ σ ∈ S, bad σ := fun σ hσ => (hfin.mem_toFinset.1 hσ).2
   let c : List V → (List V →₀ k) := fun σ => part k σ z
   have hc : ∀ σ, bad σ → c σ ∈ supported k k (simplices r (X ∩ link r σ) (n - (m + 1))) := by
     intro σ hσ
@@ -267,15 +268,15 @@ theorem exists_push_step {X Y : Set V} (hX : X ⊆ Y) {n m : ℕ} (hm : m < n)
       rw [List.length_append] at this; omega
   -- what is left after removing the bad parts
   let z' := z - ∑ σ ∈ S, app k σ (c σ)
-  have hsum : ∀ l, (∑ σ ∈ S, app k σ (c σ)) l =
-      if l.take (m + 1) ∈ S then z l else 0 := by
+  have hsum : ∀ l, (l.take (m + 1) ∈ S → (∑ σ ∈ S, app k σ (c σ)) l = z l) ∧
+      (l.take (m + 1) ∉ S → (∑ σ ∈ S, app k σ (c σ)) l = 0) := by
     intro l
     rw [Finsupp.finset_sum_apply]
     have hne : ∀ σ ∈ S, σ ≠ l.take (m + 1) → app k σ (c σ) l = 0 := by
       intro σ hσ hn
       refine app_apply_of_ne (fun b hb => hn ?_) _
       rw [← hb, ← (hSbad σ hσ).1.2.2, List.take_left]
-    split_ifs with hl
+    refine ⟨fun hl => ?_, fun hl => ?_⟩
     · rw [Finset.sum_eq_single_of_mem _ hl hne]
       conv_lhs => rw [← List.take_append_drop (m + 1) l]
       rw [List.take_append_drop]
@@ -289,15 +290,14 @@ theorem exists_push_step {X Y : Set V} (hX : X ⊆ Y) {n m : ℕ} (hm : m < n)
   have hz' : z' ∈ supported k k (simplices r Y n ∩ tailIn X m) := by
     refine (mem_supported' k _).2 fun l hl => ?_
     change z l - (∑ σ ∈ S, app k σ (c σ)) l = 0
-    rw [hsum]
-    split_ifs with hS
-    · exact sub_self _
-    · rw [sub_zero]
+    by_cases hS : l.take (m + 1) ∈ S
+    · rw [(hsum l).1 hS, sub_self]
+    · rw [(hsum l).2 hS, sub_zero]
       by_contra hne
       have hlz : l ∈ simplices r Y n ∩ tailIn X (m + 1) := by
         by_contra h'
         exact hne ((mem_supported' k z).1 hz _ h')
-      refine hS (Finset.mem_filter.2 ⟨Finset.mem_image.2 ⟨l, mem_support_iff.2 hne, rfl⟩, ?_, ?_⟩)
+      refine hS (hfin.mem_toFinset.2 ⟨⟨l, mem_support_iff.2 hne, rfl⟩, ?_, ?_⟩)
       · have hs := List.take_sublist (m + 1) l
         refine ⟨fun x hx => hlz.1.1 x (hs.subset hx), hlz.1.2.1.sublist hs, ?_⟩
         rw [List.length_take, hlz.1.2.2]; omega

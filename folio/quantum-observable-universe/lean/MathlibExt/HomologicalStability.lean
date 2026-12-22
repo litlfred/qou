@@ -392,9 +392,10 @@ def θ {N l : ℕ} (h : l ≤ N) (j : ℕ) :
 def Transitive (N l : ℕ) : Prop := ∀ σ : F.Simp N l, ∀ h : l ≤ N,
   ∃ g : F.G N, g • (⟨F.std N l, F.std_mem h⟩ : F.Simp N l) = σ
 
+variable [∀ N, DecidableEq (F.G N)]
+
 theorem θ_bijective {N l : ℕ} (h : l ≤ N) (ht : F.Transitive N l) (j : ℕ) :
     Function.Bijective (F.θ k h j) := by
-  classical
   refine fixedMap_bijective (F.S N l) (x₀ := (⟨F.std N l, F.std_mem h⟩ : F.Simp N l))
     (fun σ => ht σ h) (fun g hg => ?_) (F.stdVec k h) rfl j
   exact F.mem_of_map_std h g.2 (congrArg Subtype.val hg)
@@ -405,7 +406,6 @@ theorem hmap_d_θ {N l : ℕ} (h : l + 1 ≤ N) (j : ℕ)
     hmap (F.d k N l) j (F.θ k h j z) = if Even l then
       F.θ k (Nat.le_of_succ_le h) j (homologyMap k (Subgroup.inclusion (F.S_le N l)) j z)
       else 0 := by
-  classical
   have hl : l ≤ N := Nat.le_of_succ_le h
   -- the standard simplex, as a vector fixed by the smaller stabiliser
   let y₀ : fixedBy (F.S N (l + 1)) (F.C k N l) :=
@@ -461,6 +461,7 @@ theorem hmap_d_θ {N l : ℕ} (h : l + 1 ≤ N) (j : ℕ)
 def Stable (n j : ℕ) : Prop :=
   Function.Bijective (homologyMap k (Subgroup.inclusion (F.mono (Nat.le_succ n))) j)
 
+omit [∀ N, DecidableEq (F.G N)] in
 theorem stable_subgroupOf {N l j : ℕ} (h : l + 1 ≤ N) (hs : F.Stable k (N - (l + 1)) j) :
     Function.Bijective (homologyMap k (Subgroup.inclusion (F.S_le N l)) j) := by
   refine homologyMap_subgroupOf_bijective k (F.mono (by omega)) (F.mono (by omega)) _ j ?_

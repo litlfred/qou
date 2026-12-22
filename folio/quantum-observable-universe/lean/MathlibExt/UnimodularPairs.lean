@@ -387,11 +387,12 @@ def swaps (Y : Set (M × (M →ₗ[R] R))) : Subgroup (Module.End R M)ˣ :=
 theorem _root_.OrderedClique.Acyclic.reflTransGen {V : Type*} {r : V → V → Prop} {Y : Set V}
     (h : Acyclic ℤ r Y 1) {x y : V} (hx : x ∈ Y) (hy : y ∈ Y) :
     Relation.ReflTransGen (fun a b => a ∈ Y ∧ b ∈ Y ∧ (r a b ∨ r b a)) x y := by
-  classical
   let C : V → Prop := Relation.ReflTransGen (fun a b => a ∈ Y ∧ b ∈ Y ∧ (r a b ∨ r b a)) x
   let F : (List V →₀ ℤ) →ₗ[ℤ] ℤ :=
-    Finsupp.linearCombination ℤ fun l => if ∃ v, l = [v] ∧ C v then 1 else 0
-  have hF : ∀ v, F (Finsupp.single [v] 1) = if C v then 1 else 0 := by intro v; simp [F]
+    Finsupp.linearCombination ℤ (Set.indicator {l | ∃ v, l = [v] ∧ C v} 1)
+  have hF : ∀ v, F (Finsupp.single [v] 1) = Set.indicator {v | C v} 1 v := by
+    intro v
+    by_cases hv : C v <;> simp [F, hv]
   have hv : ∀ v ∈ Y, [v] ∈ simplices r Y 1 := fun v hv => ⟨by simpa using hv, by simp, rfl⟩
   have hb : ∀ v : V, bdry ℤ V (Finsupp.single [v] 1) = Finsupp.single [] 1 := by
     intro v; simp [bdry_single, bdryList]
@@ -411,11 +412,16 @@ theorem _root_.OrderedClique.Acyclic.reflTransGen {V : Type*} {r : V → V → P
       change F (bdry ℤ V (Finsupp.single [a, b] 1)) = 0
       have e : bdry ℤ V (Finsupp.single [a, b] 1) =
           Finsupp.single [b] 1 - Finsupp.single [a] 1 := by simp [bdry_single, bdryList]
-      rw [e, map_sub, hF, hF, if_congr hC rfl rfl, sub_self]
+      rw [e, map_sub, hF, hF, sub_eq_zero]
+      by_cases h : C a
+      · rw [Set.indicator_of_mem (s := {v | C v}) h, Set.indicator_of_mem (s := {v | C v}) (hC.1 h)]
+        rfl
+      · rw [Set.indicator_of_notMem (s := {v | C v}) h,
+          Set.indicator_of_notMem (s := {v | C v}) (mt hC.2 h)]
     exact this hw
-  rw [hw', map_sub, hF, hF, if_pos (show C x from .refl)] at h0
+  rw [hw', map_sub, hF, hF, Set.indicator_of_mem (s := {v | C v}) (show C x from .refl)] at h0
   by_contra hy'
-  rw [if_neg (show ¬ C y from hy')] at h0
+  rw [Set.indicator_of_notMem (s := {v | C v}) hy'] at h0
   norm_num at h0
 
 theorem swaps_mono {Y Z : Set (M × (M →ₗ[R] R))} (h : Y ⊆ Z) : swaps Y ≤ swaps Z :=
