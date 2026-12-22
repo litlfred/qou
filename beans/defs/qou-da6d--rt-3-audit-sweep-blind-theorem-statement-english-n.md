@@ -121,3 +121,4 @@ Claimed by thread "Plan the paper's illustrations" (prose lane), branch claude/r
 
 - 2026-12-22 (illustrations thread): pass 20 claimed, offset 378.
 - 2026-12-22 pass 20 done: PR #17198 (issue #17197), cumulative 405/864, Lean G16 A2 T0 W2. Verified: P02 genus wording, P14 Hahn-Exton/GK names swapped, P08 endothermic, P10 J2J3 vector, P04 conditional. Next: pass 21 from offset 430.
+- 2026-12-22 (illustrations thread): pass 21 claimed, offset 420.
