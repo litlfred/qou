@@ -5161,6 +5161,7 @@ import QOU.Transcendental.MassTheory.SegmentCollisionDatum.MirrorSymmetricIffRes
 import QOU.Transcendental.MassTheory.SegmentCollisionDatum.SegEnergyNegD
 import QOU.Transcendental.MassTheory.SegmentCollisionDatum.SegEnergyReflect
 import QOU.Transcendental.MassTheory.SegmentCollisionDatum.ΘstarEqPiDivTwoOfAchiral
+import QOU.Transcendental.MassTheory.SeparatedTetrahedra
 import QOU.Transcendental.MassTheory.SlotRealEvaluation
 import QOU.Transcendental.MassTheory.SlotRealEvaluation.SlotEConvergesTo
 import QOU.Transcendental.MassTheory.SlotSinhHornSplit
