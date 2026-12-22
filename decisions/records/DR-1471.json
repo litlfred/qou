@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1351",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1351"
+      "ref": "docs/coordination/owner-rulings.md#L1353",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1353"
     }
   ],
   "effects": [
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1351"
+      "note": "from owner-rulings.md line 1353"
     }
   ],
   "summary": "PR #14609 merges as regenerated: the 2H–4He binding q-Gaussian ell=1 ceiling witness is refreshed from its producer, and its values move by up to 10× (the drift dates from #14203…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1351",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1353",
   "tags": {
     "roles": [
       "adjudicator",

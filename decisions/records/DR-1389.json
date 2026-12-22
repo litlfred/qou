@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1325",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1325",
+      "ref": "docs/coordination/owner-rulings.md#L1327",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1327",
       "quote": "Yes, add the citation"
     },
     {
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1325"
+      "note": "from owner-rulings.md line 1327"
     }
   ],
   "summary": "`prop:field-sum-quantum-pressure` cites `prop:aether-shunt-forced` (added to `uses[]`): on a fusion graph the shunt is forced, m² = d_X − deg A, so the bulk value [2]_q − 2 in…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1325",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1327",
   "tags": {
     "roles": [
       "adjudicator",

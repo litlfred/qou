@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L809",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L809",
+      "ref": "docs/coordination/owner-rulings.md#L811",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L811",
       "quote": "Record R*, research hybrid (Recommended) … Per braid branch"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 809"
+      "note": "from owner-rulings.md line 811"
     }
   ],
   "summary": "Bar fidelity R*: record and research a hybrid; F8f complexity per braid branch",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L809",
+  "targetLabel": "docs/coordination/owner-rulings.md#L811",
   "tags": {
     "roles": [
       "adjudicator",

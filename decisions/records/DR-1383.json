@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1319",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1319",
+      "ref": "docs/coordination/owner-rulings.md#L1321",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1321",
       "quote": "Rebuild at class level first"
     },
     {
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1319"
+      "note": "from owner-rulings.md line 1321"
     }
   ],
   "summary": "The collision-network probe is rebuilt at class level (weights from a link invariant, not per crossing of a chosen word) before any bond-sign fix, per the 2026-12-13…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1319",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1321",
   "tags": {
     "roles": [
       "adjudicator",

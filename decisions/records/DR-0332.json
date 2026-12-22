@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L700",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L700",
+      "ref": "docs/coordination/owner-rulings.md#L702",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L702",
       "quote": "Record + conjecture (Recommended)"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 700"
+      "note": "from owner-rulings.md line 702"
     }
   ],
   "summary": "Radial structure: record F3f R1–R4, and carry f = h·Tr ln(1+xK) over framed one-strand levels as a named conjecture, alongside the ASEP exclusion picture",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L700",
+  "targetLabel": "docs/coordination/owner-rulings.md#L702",
   "tags": {
     "roles": [
       "adjudicator",

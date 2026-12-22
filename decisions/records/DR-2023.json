@@ -1,14 +1,15 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1915",
+  "id": "DR-2023",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Open the Wada–Kitano torsion PR, then build Thurston's Hopf-volume layer",
-  "decides": "Open the Wada–Kitano torsion PR, then build Thurston's Hopf-volume layer",
-  "statement": "Open the Wada–Kitano torsion PR, then build Thurston's Hopf-volume layer.",
+  "title": "Open the Hopf-volume PR and merge it: Lean derives Vol(S³ ∖ L_Hopf) = 0 for every volume invariant under homeomorphism and multiplicative under finite covers (Gromov's property, a…",
+  "decides": "Open the Hopf-volume PR and merge it: Lean derives Vol(S³ ∖ L_Hopf) = 0 for every volume invariant under homeomorphism and multiplicative under finite covers (Gromov's property, a…",
+  "statement": "Open the Hopf-volume PR and merge it: Lean derives Vol(S³ ∖ L_Hopf) = 0 for every volume invariant under homeomorphism and multiplicative under finite covers (Gromov's property, a stated hypothesis citing gromov1982), and `lem:nucleon-borromean-topology` points its Lean reference at `nucleon_borromean_topology_of_volume`.",
   "topics": [
+    "lean",
+    "merge",
     "pull-requests",
-    "beans",
     "decision-cards",
     "paper",
     "knots"
@@ -31,26 +32,23 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1682",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1682"
+      "ref": "docs/coordination/owner-rulings.md#L1684",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1684",
+      "quote": "Open it and merge"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgDiqo9jmyJWKT7d1rvpfspX"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgP7ZiB5bwrXTs7bn2z2GNGR"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-i7ip"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-wdkt"
-    },
-    {
-      "kind": "bean",
       "ref": "qou-xx66"
+    },
+    {
+      "kind": "file",
+      "ref": "bean qou-xx66"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -67,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1682"
+      "note": "from owner-rulings.md line 1684"
     }
   ],
-  "summary": "Open the Wada–Kitano torsion PR, then build Thurston's Hopf-volume layer",
+  "summary": "Open the Hopf-volume PR and merge it: Lean derives Vol(S³ ∖ L_Hopf) = 0 for every volume invariant under homeomorphism and multiplicative under finite covers (Gromov's property, a…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1682",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1684",
   "tags": {
     "roles": [
       "adjudicator",

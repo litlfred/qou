@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L653",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L653",
+      "ref": "docs/coordination/owner-rulings.md#L655",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L655",
       "quote": "Keep C0 (Whitehead, w=1)"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 653"
+      "note": "from owner-rulings.md line 655"
     }
   ],
   "summary": "τ word stays C0 (Whitehead closure, exponent sum w = 1)",
   "createdAt": "2026-11-29",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L653",
+  "targetLabel": "docs/coordination/owner-rulings.md#L655",
   "tags": {
     "roles": [
       "adjudicator",

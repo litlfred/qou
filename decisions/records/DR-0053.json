@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L513",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L513"
+      "ref": "docs/coordination/owner-rulings.md#L515",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L515"
     }
   ],
   "effects": [
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 513"
+      "note": "from owner-rulings.md line 515"
     }
   ],
   "summary": "Calibration inputs and refutations that use measured values stay in Lean",
   "createdAt": "2026-11-21",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L513",
+  "targetLabel": "docs/coordination/owner-rulings.md#L515",
   "tags": {
     "roles": [
       "adjudicator",

@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L875",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L875",
+      "ref": "docs/coordination/owner-rulings.md#L877",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L877",
       "quote": "are we using it impleict? if so register and put in paper. if not then leave out and wait until in paper/dependent lean"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 875"
+      "note": "from owner-rulings.md line 877"
     }
   ],
   "summary": "Palatini action: register it as a named choice and put it in the paper, because the paper already uses it implicitly",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L875",
+  "targetLabel": "docs/coordination/owner-rulings.md#L877",
   "tags": {
     "roles": [
       "adjudicator",

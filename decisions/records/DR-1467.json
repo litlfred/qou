@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1347",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1347",
+      "ref": "docs/coordination/owner-rulings.md#L1349",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1349",
       "quote": "Keep going to the full proof"
     }
   ],
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1347"
+      "note": "from owner-rulings.md line 1349"
     }
   ],
   "summary": "The ring-level `𝔰𝔩₃` faithfulness proof goes all the way in its own thread, Härterich's triangularity on `V^{⊗n}` included, so that the field binders of #14408 are removed; it is…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1347",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1349",
   "tags": {
     "roles": [
       "adjudicator",

@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L454",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L454",
+      "ref": "docs/coordination/owner-rulings.md#L456",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L456",
       "quote": "Per-state expectation (÷ dim W)"
     },
     {
@@ -81,14 +81,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 454"
+      "note": "from owner-rulings.md line 456"
     }
   ],
   "summary": "Sector masses for particles are per-state expectations: `Tr_s(K^{⊗3}β)/dim W_s`; the β-decay functional (N33) is the per-state neutron-sector mass minus the per-state…",
   "createdAt": "2026-12-05",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L454",
+  "targetLabel": "docs/coordination/owner-rulings.md#L456",
   "tags": {
     "roles": [
       "adjudicator",

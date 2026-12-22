@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L865",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L865",
+      "ref": "docs/coordination/owner-rulings.md#L867",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L867",
       "quote": "prive R-TL as t"
     }
   ],
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 865"
+      "note": "from owner-rulings.md line 867"
     }
   ],
   "summary": "Prove R-TL as a theorem",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L865",
+  "targetLabel": "docs/coordination/owner-rulings.md#L867",
   "tags": {
     "roles": [
       "adjudicator",

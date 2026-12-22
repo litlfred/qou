@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L452",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L452",
+      "ref": "docs/coordination/owner-rulings.md#L454",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L454",
       "quote": "Apply, keep a q-term as open"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 452"
+      "note": "from owner-rulings.md line 454"
     }
   ],
   "summary": "The categorical Yang–Mills equation is `d_∇ ⋆_q F_∇ = ⋆_q J_ψ`, an equation of (n−1)-forms with `J_ψ ∈ Ω¹(A)`; the old `q·[F, ⋆_q F]` term (degree n) is dropped, and a…",
   "createdAt": "2026-11-29",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L452",
+  "targetLabel": "docs/coordination/owner-rulings.md#L454",
   "tags": {
     "roles": [
       "adjudicator",

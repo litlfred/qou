@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L592",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L592",
+      "ref": "docs/coordination/owner-rulings.md#L594",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L594",
       "quote": "… None of them applies at real q₀ as stated. --> can we generalize and make use? … bean up to lean formalize and add … do it as propoert reasheac, staged conjectures, proof tries etc. … ensure semnatic roundtrip equivsances w/ lean … … desired = author request directly or b/c needed in proving a conjecture"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 592"
+      "note": "from owner-rulings.md line 594"
     }
   ],
   "summary": "Generalise the literature results that do not apply at real q₀, and formalise them",
   "createdAt": "2026-11-25",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L592",
+  "targetLabel": "docs/coordination/owner-rulings.md#L594",
   "tags": {
     "roles": [
       "adjudicator",

@@ -48,8 +48,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1654",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1654",
+      "ref": "docs/coordination/owner-rulings.md#L1656",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1656",
       "quote": "Edge min attained, Lean (Rec.)"
     }
   ],
@@ -77,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1654"
+      "note": "from owner-rulings.md line 1656"
     }
   ],
   "summary": "The next port-cap gap is the edge rule: prove in Lean, ring-first, that `min(c_u, c_v)` is attained by a joint placement for any two end placements (comonotone coupling); math PR…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1654",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1656",
   "tags": {
     "roles": [
       "adjudicator",

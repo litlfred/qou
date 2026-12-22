@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L186",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L186"
+      "ref": "docs/coordination/owner-rulings.md#L188",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L188"
     }
   ],
   "effects": [
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 186"
+      "note": "from owner-rulings.md line 188"
     }
   ],
   "summary": "Chirality descent moves down: the causal vacuum presheaf (End(1) as commutative monoids on causal prefixes) is QU axiom (4); (R) and (G) are condition (3) on models of a QU over…",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L186",
+  "targetLabel": "docs/coordination/owner-rulings.md#L188",
   "tags": {
     "roles": [
       "adjudicator",

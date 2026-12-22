@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1358",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1358",
+      "ref": "docs/coordination/owner-rulings.md#L1360",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1360",
       "quote": "Build the real formalisation"
     }
   ],
@@ -74,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1358"
+      "note": "from owner-rulings.md line 1360"
     }
   ],
   "summary": "The mass descent result (`conj:mass-categorical-descent`, bean qou-oq5r) gets the real formalisation (route b), not a demotion: an additive carrier, a linear binding functional…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1358",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1360",
   "tags": {
     "roles": [
       "adjudicator",

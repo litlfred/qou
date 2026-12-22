@@ -1,6 +1,6 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1913",
+  "id": "DR-2021",
   "status": "decided",
   "kind": "standing-rule",
   "title": "`prop:qou-is-ccc` introduces M₀ (the descended universe, as in `def:jet-horizon`) and the brane tower A_k, and a boundary object of an aeon is written 𝒴 instead of 𝒮 (𝒮_b), in…",
@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1675",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1675"
+      "ref": "docs/coordination/owner-rulings.md#L1677",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1677"
     }
   ],
   "effects": [
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1675"
+      "note": "from owner-rulings.md line 1677"
     }
   ],
   "summary": "`prop:qou-is-ccc` introduces M₀ (the descended universe, as in `def:jet-horizon`) and the brane tower A_k, and a boundary object of an aeon is written 𝒴 instead of 𝒮 (𝒮_b), in…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1675",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1677",
   "tags": {
     "roles": [
       "adjudicator",

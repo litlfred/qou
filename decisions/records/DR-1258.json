@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1486",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1486",
+      "ref": "docs/coordination/owner-rulings.md#L1488",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1488",
       "quote": "Named hypothesis, value in prose … Algebraic part in Lean, rest prose … Closed forms in q, decimals in prose"
     },
     {
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1486"
+      "note": "from owner-rulings.md line 1488"
     }
   ],
   "summary": "The last three decimal / measured-value sites from the q₀ drain leave Lean: `v_over_m_e_bridge` becomes a named hypothesis (supersedes the 2026-11-22 \"Keep it in Lean, labelled\")…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1486",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1488",
   "tags": {
     "roles": [
       "adjudicator",

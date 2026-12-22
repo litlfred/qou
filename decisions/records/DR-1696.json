@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1579",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1579",
+      "ref": "docs/coordination/owner-rulings.md#L1581",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1581",
       "quote": "Admit all five"
     },
     {
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1579"
+      "note": "from owner-rulings.md line 1581"
     }
   ],
   "summary": "Five more atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1579",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1581",
   "tags": {
     "roles": [
       "adjudicator",

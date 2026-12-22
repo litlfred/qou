@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1012",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1012",
+      "ref": "docs/coordination/owner-rulings.md#L1014",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1014",
       "quote": "Telescoping + named conj"
     },
     {
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1012"
+      "note": "from owner-rulings.md line 1014"
     }
   ],
   "summary": "descended-level-zero: the counted-once telescoping becomes prop:descended-counted-once (proved); the literal display stays as conj:descended-level-zero, restated as tracelessness…",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1012",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1014",
   "tags": {
     "roles": [
       "adjudicator",

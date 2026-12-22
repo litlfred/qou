@@ -46,8 +46,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1061",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1061",
+      "ref": "docs/coordination/owner-rulings.md#L1063",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1063",
       "quote": "Rework it as Conditional"
     }
   ],
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1061"
+      "note": "from owner-rulings.md line 1063"
     }
   ],
   "summary": "PR #10883 (FCC discrete Poisson Coulomb) is reworked as Conditional, not Derived: a Lean conjecture class and a Conditional scorecard row; the owner is asked again before it…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1061",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1063",
   "tags": {
     "roles": [
       "adjudicator",

@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1342",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1342",
+      "ref": "docs/coordination/owner-rulings.md#L1344",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1344",
       "quote": "add to comm ring R/divided poweere strangulation milestone - where can restate w/o q^½ do so."
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1342"
+      "note": "from owner-rulings.md line 1344"
     }
   ],
   "summary": "Half-powers of q join the comm-ring / divided-power strangler (milestone qou-ifwe): where a statement can be restated without q^½, restate it over ℤ[q^{±1}]; the half-power…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1342",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1344",
   "tags": {
     "roles": [
       "adjudicator",

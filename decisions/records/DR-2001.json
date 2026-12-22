@@ -1,14 +1,16 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1898",
+  "id": "DR-2001",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "A residue at a root of unity is Habiro evaluation; membership in the Habiro ring is the stated hypothesis; reality only for bar-invariant elements",
-  "decides": "A residue at a root of unity is Habiro evaluation; membership in the Habiro ring is the stated hypothesis; reality only for bar-invariant elements",
-  "statement": "A residue at a root of unity is Habiro evaluation; membership in the Habiro ring is the stated hypothesis; reality only for bar-invariant elements.",
+  "title": "The n-body term is the cluster (Möbius) expansion of the Markov traces of the sub-braids; the identity with gr_n is tested exactly once the jet filtration is fixed",
+  "decides": "The n-body term is the cluster (Möbius) expansion of the Markov traces of the sub-braids; the identity with gr_n is tested exactly once the jet filtration is fixed",
+  "statement": "The n-body term is the cluster (Möbius) expansion of the Markov traces of the sub-braids; the identity with gr_n is tested exactly once the jet filtration is fixed.",
   "topics": [
     "decision-cards",
-    "conjectures"
+    "nuclear",
+    "knots",
+    "terminology"
   ],
   "participants": [
     {
@@ -28,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1418",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1418"
+      "ref": "docs/coordination/owner-rulings.md#L1417",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1417"
     }
   ],
   "effects": [
@@ -57,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1418"
+      "note": "from owner-rulings.md line 1417"
     }
   ],
-  "summary": "A residue at a root of unity is Habiro evaluation; membership in the Habiro ring is the stated hypothesis; reality only for bar-invariant elements",
+  "summary": "The n-body term is the cluster (Möbius) expansion of the Markov traces of the sub-braids; the identity with gr_n is tested exactly once the jet filtration is fixed",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1418",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1417",
   "tags": {
     "roles": [
       "adjudicator",

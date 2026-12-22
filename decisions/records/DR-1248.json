@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1244",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1244",
+      "ref": "docs/coordination/owner-rulings.md#L1246",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1246",
       "quote": "Regenerate + fix labels (Recommended)"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1244"
+      "note": "from owner-rulings.md line 1246"
     }
   ],
   "summary": "The 8 stale hard-coded Annex A cells (Q_β, Δm_np, m_n, neutron nuclide row, m_K/m_π, nuclide σ) are regenerated from the current witness, and the two labels that quoted old…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1244",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1246",
   "tags": {
     "roles": [
       "adjudicator",

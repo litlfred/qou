@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1458",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1458",
+      "ref": "docs/coordination/owner-rulings.md#L1460",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1460",
       "quote": "Admit it (one theorem)"
     }
   ],
@@ -74,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1458"
+      "note": "from owner-rulings.md line 1460"
     }
   ],
   "summary": "The one real-number step of the proton/neutron LP result is admitted past the transcendental-per-theorem strangler: `borromean_lpStable_zD_real` in the new module…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1458",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1460",
   "tags": {
     "roles": [
       "adjudicator",

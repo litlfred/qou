@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1551",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1551",
+      "ref": "docs/coordination/owner-rulings.md#L1553",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1553",
       "quote": "Rewrite without Matrix … Try a full T2 restatement … I restate as Hecke-algebra identities over a bare ring; days of work, may not reach every trace; merges only if it does."
     },
     {
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1551"
+      "note": "from owner-rulings.md line 1553"
     }
   ],
   "summary": "PR 15489 Matrix crossings: first choice superseded after a measurement",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1551",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1553",
   "tags": {
     "roles": [
       "adjudicator",

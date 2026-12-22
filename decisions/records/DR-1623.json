@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1507",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1507",
+      "ref": "docs/coordination/owner-rulings.md#L1509",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1509",
       "quote": "Fix all three as recommended"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1507"
+      "note": "from owner-rulings.md line 1509"
     }
   ],
   "summary": "Three corpus conflicts fixed as recommended: (1) the weight dictionary is `K = q^{−2T₃}` everywhere (down quark on `K = q`, per the 2026-12-05 tap, PR #11686), including the two…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1507",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1509",
   "tags": {
     "roles": [
       "adjudicator",

@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1288",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1288",
+      "ref": "docs/coordination/owner-rulings.md#L1290",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1290",
       "quote": "Yes, add both lines"
     },
     {
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1288"
+      "note": "from owner-rulings.md line 1290"
     }
   ],
   "summary": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1288",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1290",
   "tags": {
     "roles": [
       "adjudicator",

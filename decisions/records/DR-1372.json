@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1308",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1308",
+      "ref": "docs/coordination/owner-rulings.md#L1310",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1310",
       "quote": "I want to update the swarm management processes. All swarms should go under a single milestone for swarm management. If it doesn't exist, it should be created. Each swarm manager creates a work item underneath that milestone for this one that they're managing. That work item is the handover document which as they manage this form they give updates to and push to the repo Branch at least every 30 minutes. This is a way that we can tell if a swarm manager has stole or not. Updating of the swarm work item. Make sure this is documented as proper subprocesses and linked to existing processes … Make"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1308"
+      "note": "from owner-rulings.md line 1310"
     }
   ],
   "summary": "All swarms go under ONE \"Swarm management\" milestone (found or created; bean `qou-swrm`)",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1308",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1310",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,6 +1,6 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1900",
+  "id": "DR-2006",
   "status": "decided",
   "kind": "standing-rule",
   "title": "The peel weight w(A) gets a candidate from Littlewood-Richardson data and the Wenzl operator, preregistered and tested exactly",
@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1420",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1420"
+      "ref": "docs/coordination/owner-rulings.md#L1422",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1422"
     }
   ],
   "effects": [
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1420"
+      "note": "from owner-rulings.md line 1422"
     }
   ],
   "summary": "The peel weight w(A) gets a candidate from Littlewood-Richardson data and the Wenzl operator, preregistered and tested exactly",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1420",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1422",
   "tags": {
     "roles": [
       "adjudicator",

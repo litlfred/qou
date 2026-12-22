@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L214",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L214",
+      "ref": "docs/coordination/owner-rulings.md#L216",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L216",
       "quote": "We need to figure out how to better organize the physics related results. They're all if it's stuttered. But they should be building off of each other. I think quantum pressures and quantum formation are of high importance and should come earlier and things depend on it … also some lean results not in expostion can be used to fill in narrative story. … Pressure chapter early … Physics spine analysis … Confinement LP before mass … Information core early"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 214"
+      "note": "from owner-rulings.md line 216"
     }
   ],
   "summary": "Physics ordering: analyse first, then reorganise so physics results build on each other, with quantum pressure and quantum information early and other results depending on them…",
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L214",
+  "targetLabel": "docs/coordination/owner-rulings.md#L216",
   "tags": {
     "roles": [
       "adjudicator",

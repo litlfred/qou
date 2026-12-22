@@ -40,8 +40,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1302",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1302",
+      "ref": "docs/coordination/owner-rulings.md#L1304",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1304",
       "quote": "Do both 1 and 2 … also 3"
     }
   ],
@@ -74,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1302"
+      "note": "from owner-rulings.md line 1304"
     }
   ],
   "summary": "Mixed-sign homogeneous words: the MFW equality `d = p + m` is cited (Cromwell 1989) in the paper, an algebraic Lean proof of Cromwell's column product formula is pursued as a…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1302",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1304",
   "tags": {
     "roles": [
       "adjudicator",

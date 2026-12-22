@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L339",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L339",
+      "ref": "docs/coordination/owner-rulings.md#L341",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L341",
       "quote": "NonabelianKron.lean cites an 'owner's sign convention e′ = −e' ... Did you rule that? … Yes, record it"
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 339"
+      "note": "from owner-rulings.md line 341"
     }
   ],
   "summary": "Sign convention e′ = −e for the Temperley–Lieb generator in the electrical-network files, confirmed as an owner ruling",
   "createdAt": "2026-11-30",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L339",
+  "targetLabel": "docs/coordination/owner-rulings.md#L341",
   "tags": {
     "roles": [
       "adjudicator",

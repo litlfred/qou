@@ -1,15 +1,13 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1896",
+  "id": "DR-2004",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Bring resolvent F_n is a definition; its identification with the residue on Bring's surface is named choice N69",
-  "decides": "The Bring resolvent F_n is a definition; its identification with the residue on Bring's surface is named choice N69",
-  "statement": "The Bring resolvent F_n is a definition; its identification with the residue on Bring's surface is named choice N69.",
+  "title": "A residue at a root of unity is Habiro evaluation; membership in the Habiro ring is the stated hypothesis; reality only for bar-invariant elements",
+  "decides": "A residue at a root of unity is Habiro evaluation; membership in the Habiro ring is the stated hypothesis; reality only for bar-invariant elements",
+  "statement": "A residue at a root of unity is Habiro evaluation; membership in the Habiro ring is the stated hypothesis; reality only for bar-invariant elements.",
   "topics": [
     "decision-cards",
-    "mass",
-    "named-choices",
     "conjectures"
   ],
   "participants": [
@@ -30,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1416",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1416"
+      "ref": "docs/coordination/owner-rulings.md#L1420",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1420"
     }
   ],
   "effects": [
@@ -59,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1416"
+      "note": "from owner-rulings.md line 1420"
     }
   ],
-  "summary": "The Bring resolvent F_n is a definition; its identification with the residue on Bring's surface is named choice N69",
+  "summary": "A residue at a root of unity is Habiro evaluation; membership in the Habiro ring is the stated hypothesis; reality only for bar-invariant elements",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1416",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1420",
   "tags": {
     "roles": [
       "adjudicator",

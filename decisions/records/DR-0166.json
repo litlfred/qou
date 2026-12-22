@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L384",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L384",
+      "ref": "docs/coordination/owner-rulings.md#L386",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L386",
       "quote": "Lean: S4 ≡ 0 on H3"
     }
   ],
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 384"
+      "note": "from owner-rulings.md line 386"
     }
   ],
   "summary": "Knot-volume front, next step: prove S₄ ≡ 0 on the concrete H₃(q) model in Lean",
   "createdAt": "2026-11-27",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L384",
+  "targetLabel": "docs/coordination/owner-rulings.md#L386",
   "tags": {
     "roles": [
       "adjudicator",

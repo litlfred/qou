@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1505",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1505",
+      "ref": "docs/coordination/owner-rulings.md#L1507",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1507",
       "quote": "Open Lean PR + remark note"
     },
     {
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1505"
+      "note": "from owner-rulings.md line 1507"
     }
   ],
   "summary": "Premise $P_f$ forces the Verma highest weight $\\lambda = -1$ among lowering ladders; this is added to the Verma-reading remark of `prop:mtower-verma-origin`, with the Lean…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1505",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1507",
   "tags": {
     "roles": [
       "adjudicator",

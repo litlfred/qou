@@ -1,16 +1,15 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1909",
+  "id": "DR-2018",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Three newly proved cited results open as a pull request (tensor-power braid action, two-variable hook telescope, normal-form reference)",
-  "decides": "Three newly proved cited results open as a pull request (tensor-power braid action, two-variable hook telescope, normal-form reference)",
-  "statement": "Three newly proved cited results open as a pull request (tensor-power braid action, two-variable hook telescope, normal-form reference).",
+  "title": "Fourteen more proved results join that pull request, seventeen in all, with their changed statements and the base-ring exception for the genus-2 curves with a symmetry of order 5",
+  "decides": "Fourteen more proved results join that pull request, seventeen in all, with their changed statements and the base-ring exception for the genus-2 curves with a symmetry of order 5",
+  "statement": "Fourteen more proved results join that pull request, seventeen in all, with their changed statements and the base-ring exception for the genus-2 curves with a symmetry of order 5.",
   "topics": [
+    "merge",
     "pull-requests",
-    "beans",
     "decision-cards",
-    "knots",
     "swarm"
   ],
   "participants": [
@@ -31,13 +30,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1641",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1641",
-      "quote": "Open it"
+      "ref": "docs/coordination/owner-rulings.md#L1644",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1644",
+      "quote": "Add all fourteen"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1XZ1UPCrA25tea1Xgkv1An"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgANQZcQ8hiNuteLF2TLAxg3"
     }
   ],
   "effects": [
@@ -47,20 +46,8 @@
       "url": "https://github.com/litlfred/qou/pull/17098"
     },
     {
-      "kind": "bean",
-      "ref": "qou-d6of"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-vs34"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-s7qb"
-    },
-    {
       "kind": "file",
-      "ref": "`lean/HeckeTemperleyLieb/BraidedTensorPowerAction.lean`; `lean/BraidKnotOctonion/HookContentTelescope.lean`; `groebner-shirshov-bases/division-theorem.ts`"
+      "ref": "list and statement changes: https://github.com/litlfred/qou/issues/17098#issuecomment-7953429562"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -77,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1641"
+      "note": "from owner-rulings.md line 1644"
     }
   ],
-  "summary": "Three newly proved cited results open as a pull request (tensor-power braid action, two-variable hook telescope, normal-form reference)",
+  "summary": "Fourteen more proved results join that pull request, seventeen in all, with their changed statements and the base-ring exception for the genus-2 curves with a symmetry of order 5",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1641",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1644",
   "tags": {
     "roles": [
       "adjudicator",

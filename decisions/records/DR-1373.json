@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1309",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1309",
+      "ref": "docs/coordination/owner-rulings.md#L1311",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1311",
       "quote": "Add both, list them on the rows"
     },
     {
@@ -81,14 +81,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1309"
+      "note": "from owner-rulings.md line 1311"
     }
   ],
   "summary": "The weak-amplitude reading and Bridge A become paper conjectures, listed on the rows that use them: `conj:weak-amplitude-weight-trace` (class `WeakAmplitudeIsWeightTrace`) on the…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1309",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1311",
   "tags": {
     "roles": [
       "adjudicator",

@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1306",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1306",
+      "ref": "docs/coordination/owner-rulings.md#L1308",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1308",
       "quote": "A: full build in stages"
     },
     {
@@ -74,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1306"
+      "note": "from owner-rulings.md line 1308"
     }
   ],
   "summary": "The concrete Ocneanu (HOMFLY) trace is built in Lean in full, in stages: (1) the exchange condition for Coxeter groups, (2) the Hecke algebra of a Coxeter group on the basis `T_w`…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1306",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1308",
   "tags": {
     "roles": [
       "adjudicator",

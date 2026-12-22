@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L636",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L636",
+      "ref": "docs/coordination/owner-rulings.md#L638",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L638",
       "quote": "update processes for ingestion. math papers should get key results (i think already does) for paper KG. if an author acutally cites a particular result then fuller KG ingestion should start. including formalization of result statment in lean at a minimum and ideally proof to build out full KG. if paper builds on external result it should use / refernece it. … Yes, open it with a bean"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 636"
+      "note": "from owner-rulings.md line 638"
     }
   ],
   "summary": "A cited result is escalated: claim node, then a Lean statement as a named hypothesis (minimum), then a proof (goal); a result that builds on an external result uses that result's…",
   "createdAt": "2026-11-28",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L636",
+  "targetLabel": "docs/coordination/owner-rulings.md#L638",
   "tags": {
     "roles": [
       "adjudicator",

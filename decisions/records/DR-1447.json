@@ -47,8 +47,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L131",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L131",
+      "ref": "docs/coordination/owner-rulings.md#L133",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L133",
       "quote": "can we make concrete instance. … 1 and 2 … archimedian limit? Vol(4_1) pre-archimedan … motivic approach? … Yes: Bloch class + restated premise … Attack the readout postulate"
     }
   ],
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 131"
+      "note": "from owner-rulings.md line 133"
     }
   ],
   "summary": "The muon premise is restated before the archimedean step: `ħ_q²·μ = m_e·ι(2[ζ])` with `2[ζ]` (ζ² − ζ + 1 = 0) the Bloch class of the figure-eight complement, and Vol(4₁) entering…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L131",
+  "targetLabel": "docs/coordination/owner-rulings.md#L133",
   "tags": {
     "roles": [
       "adjudicator",

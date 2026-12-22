@@ -1,6 +1,6 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1899",
+  "id": "DR-2005",
   "status": "decided",
   "kind": "standing-rule",
   "title": "The jet prefix uses the block idempotent of the ascending confinement filtration, with restriction multiplicities in the denominator",
@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1419",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1419"
+      "ref": "docs/coordination/owner-rulings.md#L1421",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1421"
     }
   ],
   "effects": [
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1419"
+      "note": "from owner-rulings.md line 1421"
     }
   ],
   "summary": "The jet prefix uses the block idempotent of the ascending confinement filtration, with restriction multiplicities in the denominator",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1419",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1421",
   "tags": {
     "roles": [
       "adjudicator",

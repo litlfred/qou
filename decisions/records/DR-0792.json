@@ -47,8 +47,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L294",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L294",
+      "ref": "docs/coordination/owner-rulings.md#L296",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L296",
       "quote": "Substitute A = t^d"
     },
     {
@@ -81,14 +81,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 294"
+      "note": "from owner-rulings.md line 296"
     }
   ],
   "summary": "The A^θ surface-law cluster leaves the transcendental layer by substituting A = t^d: rational exponents (1/3, 1/2, 2/3) become integer powers of t over an ordered commutative ring…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L294",
+  "targetLabel": "docs/coordination/owner-rulings.md#L296",
   "tags": {
     "roles": [
       "adjudicator",

@@ -40,8 +40,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L182",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L182",
+      "ref": "docs/coordination/owner-rulings.md#L184",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L184",
       "quote": "A: PR check, blocks new breakage … How should the paper preflight check run on PRs? … we need better way to catch these errors..."
     },
     {
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 182"
+      "note": "from owner-rulings.md line 184"
     }
   ],
   "summary": "Fourth merge-queue block: the paper preflight",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L182",
+  "targetLabel": "docs/coordination/owner-rulings.md#L184",
   "tags": {
     "roles": [
       "adjudicator",

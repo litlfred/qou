@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1357",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1357",
+      "ref": "docs/coordination/owner-rulings.md#L1359",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1359",
       "quote": "Fix ColourBridge at generic q"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1357"
+      "note": "from owner-rulings.md line 1359"
     }
   ],
   "summary": "The first structural SM gap to work is ColourBridge at generic q: prove that the class as stated forces q = 1 (ring-first, no new axioms) and draft a generic-q restatement, which…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1357",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1359",
   "tags": {
     "roles": [
       "adjudicator",

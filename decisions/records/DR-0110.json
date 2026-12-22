@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L551",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L551",
+      "ref": "docs/coordination/owner-rulings.md#L553",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L553",
       "quote": "Add into the cover page clearly that this is a work in progress. Meaningful contributions are welcome and refer them to the authors, notes and the section ... on current gaps and open questions and summary of accuracy on mass charge beta decay, and binding predictive versus experimental"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 551"
+      "note": "from owner-rulings.md line 553"
     }
   ],
   "summary": "The cover page says the work is in progress and invites contributions",
   "createdAt": "2026-11-23",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L551",
+  "targetLabel": "docs/coordination/owner-rulings.md#L553",
   "tags": {
     "roles": [
       "adjudicator",

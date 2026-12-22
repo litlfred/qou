@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1627",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1627",
+      "ref": "docs/coordination/owner-rulings.md#L1629",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1629",
       "quote": "Score the binding-difference route"
     },
     {
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1627"
+      "note": "from owner-rulings.md line 1629"
     }
   ],
   "summary": "The six composite β⁻ emitters of ACCURACY Table 3.4a (³H, ¹⁴C, ⁶⁰Co, ⁹⁰Sr, ¹³⁷Cs, ²¹⁰Bi) are scored on the 3D binding difference Q = Q_β(n) + ΔB_sym + ΔB_pair + ΔB_shell − ΔE_C…",
   "createdAt": "2026-12-21",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1627",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1629",
   "tags": {
     "roles": [
       "adjudicator",

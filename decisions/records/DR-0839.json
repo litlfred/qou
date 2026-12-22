@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1103",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1103",
+      "ref": "docs/coordination/owner-rulings.md#L1105",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1105",
       "quote": "Draft PR: probe + Lean only"
     },
     {
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1103"
+      "note": "from owner-rulings.md line 1105"
     }
   ],
   "summary": "Bring length spectrum: a draft PR with the probe and the Lean file only; no paper prose or numbers change",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1103",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1105",
   "tags": {
     "roles": [
       "adjudicator",

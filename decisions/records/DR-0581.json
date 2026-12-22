@@ -25,8 +25,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1074",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1074"
+      "ref": "docs/coordination/owner-rulings.md#L1076",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1076"
     }
   ],
   "effects": [
@@ -49,14 +49,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1074"
+      "note": "from owner-rulings.md line 1076"
     }
   ],
   "summary": "Literature first, always, before deriving or exploring a gap (22:15Z)",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1074",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1076",
   "tags": {
     "roles": [
       "adjudicator",

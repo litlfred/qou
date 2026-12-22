@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1237",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1237",
+      "ref": "docs/coordination/owner-rulings.md#L1239",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1239",
       "quote": "Keep Vol, record Q_J alternative … Which volume should the muon relation use, given the accuracy cost?"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1237"
+      "note": "from owner-rulings.md line 1239"
     }
   ],
   "summary": "The muon relation keeps Vol(4₁); the quantum volume Q_J (one q-dilogarithm per tetrahedron in the ħ_q chart) is recorded as a tested alternative, not adopted",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1237",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1239",
   "tags": {
     "roles": [
       "adjudicator",

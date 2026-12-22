@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L296",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L296",
+      "ref": "docs/coordination/owner-rulings.md#L298",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L298",
       "quote": "Yes, all of this kind"
     },
     {
@@ -84,14 +84,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 296"
+      "note": "from owner-rulings.md line 298"
     }
   ],
   "summary": "Integer-unit restatements go straight to the merge steward: a PR that only changes units and ring (same declaration names, same mathematics, old field form retired to fsh-guts)…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L296",
+  "targetLabel": "docs/coordination/owner-rulings.md#L298",
   "tags": {
     "roles": [
       "adjudicator",

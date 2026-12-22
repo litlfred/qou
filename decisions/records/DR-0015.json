@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L412",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L412",
+      "ref": "docs/coordination/owner-rulings.md#L414",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L414",
       "quote": "Reevaluate lepton placement."
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 412"
+      "note": "from owner-rulings.md line 414"
     }
   ],
   "summary": "The derived n–p cell (2E₀·ln q = 0.8735 MeV) is not yet assigned to an observable",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L412",
+  "targetLabel": "docs/coordination/owner-rulings.md#L414",
   "tags": {
     "roles": [
       "adjudicator",

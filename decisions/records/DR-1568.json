@@ -54,8 +54,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L88",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L88",
+      "ref": "docs/coordination/owner-rulings.md#L90",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L90",
       "quote": "State it in the N64 row (Recommended) … also B"
     }
   ],
@@ -84,14 +84,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 88"
+      "note": "from owner-rulings.md line 90"
     }
   ],
   "summary": "N65 (lattice correlation length) is merged into N64, not retired as derived: the N64 row gains a second clause, that the mass term of the lattice field is taken to be the bulk…",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L88",
+  "targetLabel": "docs/coordination/owner-rulings.md#L90",
   "tags": {
     "roles": [
       "adjudicator",

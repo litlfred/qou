@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L566",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L566",
+      "ref": "docs/coordination/owner-rulings.md#L568",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L568",
       "quote": "you are merge manager on qou/ PRs and you can repin+merge on green for next 12 hrs … use lean cache, build iteratively"
     }
   ],
@@ -93,14 +93,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 566"
+      "note": "from owner-rulings.md line 568"
     }
   ],
   "summary": "A merge-manager session may re-pin and merge qou PRs on green for 12 hours",
   "createdAt": "2026-11-24",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L566",
+  "targetLabel": "docs/coordination/owner-rulings.md#L568",
   "tags": {
     "roles": [
       "adjudicator",

@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1647",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1647",
+      "ref": "docs/coordination/owner-rulings.md#L1649",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1649",
       "quote": "Drop it, fix the example"
     },
     {
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1647"
+      "note": "from owner-rulings.md line 1649"
     }
   ],
   "summary": "`def:quantum-universe` drops the word \"involutive\" from the antipode, and `ex:involutive-structure-example` states the condition S∘S = id",
   "createdAt": "2026-12-21",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1647",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1649",
   "tags": {
     "roles": [
       "adjudicator",

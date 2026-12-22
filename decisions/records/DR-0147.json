@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L580",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L580",
+      "ref": "docs/coordination/owner-rulings.md#L582",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L582",
       "quote": "If you are swarming a process around research that might require interaction with the author or owner then that should be a proper child sibling that is interactive not a spawning process that you can't engage in. You too child siblings you just launched right now are not interactive so I cannot help steer your questions around derivation or research topics. This should be a general practice unless it's known that the swarm activities very mechanical and does not need any human attraction. Update skills and tools and process."
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 580"
+      "note": "from owner-rulings.md line 582"
     }
   ],
   "summary": "Research swarm fronts that may need the owner run as interactive child sessions, not background agents",
   "createdAt": "2026-11-25",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L580",
+  "targetLabel": "docs/coordination/owner-rulings.md#L582",
   "tags": {
     "roles": [
       "adjudicator",

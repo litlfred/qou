@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1324",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1324",
+      "ref": "docs/coordination/owner-rulings.md#L1326",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1326",
       "quote": "Admit them, record each reason … Admit the files that can't drain, or restate them?"
     },
     {
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1324"
+      "note": "from owner-rulings.md line 1326"
     }
   ],
   "summary": "Files whose content cannot drain are admitted past the matrix-use and pre-transcription ratchets, each reason recorded: `QOU/MathlibExt/WeightedMonomialInvariants.lean` (finrank…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1324",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1326",
   "tags": {
     "roles": [
       "adjudicator",

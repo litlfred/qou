@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L445",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L445",
+      "ref": "docs/coordination/owner-rulings.md#L447",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L447",
       "quote": "Which sign rule should the quark-charge term S follow?"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 445"
+      "note": "from owner-rulings.md line 447"
     }
   ],
   "summary": "The quark-charge term S = QPair·hol is the Coulomb term: it enters the Lagrangian as −α·S and the energy as +α·S",
   "createdAt": "2026-11-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L445",
+  "targetLabel": "docs/coordination/owner-rulings.md#L447",
   "tags": {
     "roles": [
       "adjudicator",

@@ -40,8 +40,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1305",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1305",
+      "ref": "docs/coordination/owner-rulings.md#L1307",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1307",
       "quote": "Open the PR"
     },
     {
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1305"
+      "note": "from owner-rulings.md line 1307"
     }
   ],
   "summary": "Open a math PR for the abelian Bring braid-image result: A5-equivariant maps π1(Bring) → B_n with abelian image are trivial for n ≤ 9 and exist (rank 4) for n ≥ 10",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1305",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1307",
   "tags": {
     "roles": [
       "adjudicator",

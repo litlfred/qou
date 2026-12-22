@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1600",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1600"
+      "ref": "docs/coordination/owner-rulings.md#L1602",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1602"
     }
   ],
   "effects": [
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1600"
+      "note": "from owner-rulings.md line 1602"
     }
   ],
   "summary": "`QOU/Transcendental/Knot/FenchelPolygon.lean` (Fenchel's bound for closed polygons, the first step of Milnor's bridge) is admitted past the transcendental-per-theorem strangler as…",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1600",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1602",
   "tags": {
     "roles": [
       "adjudicator",

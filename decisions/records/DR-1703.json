@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L47",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L47",
+      "ref": "docs/coordination/owner-rulings.md#L49",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L49",
       "quote": "Lean + one-sentence N20 note"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 47"
+      "note": "from owner-rulings.md line 49"
     }
   ],
   "summary": "N20, the fibre half: exclusion on the two weights of $V$ follows from axioms 3(b) and 5 (the coform is fixed by the weight torus, so it has weight zero and its Koszul dual has…",
   "createdAt": "2026-12-20",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L47",
+  "targetLabel": "docs/coordination/owner-rulings.md#L49",
   "tags": {
     "roles": [
       "adjudicator",

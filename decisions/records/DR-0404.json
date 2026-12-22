@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L772",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L772",
+      "ref": "docs/coordination/owner-rulings.md#L774",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L774",
       "quote": "do -- Lead 1 is the cheapest and most decisive. Since we are scaling down, I would give these to siblings already on those questions: F3c takes 1, 3 and 4 alongside its isoradial work, and F10, once its paired-word probe returns, takes 2 and 5."
     }
   ],
@@ -47,14 +47,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 772"
+      "note": "from owner-rulings.md line 774"
     }
   ],
   "summary": "Pursue all five complex-geometry leads with the siblings already on those questions",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L772",
+  "targetLabel": "docs/coordination/owner-rulings.md#L774",
   "tags": {
     "roles": [
       "adjudicator",

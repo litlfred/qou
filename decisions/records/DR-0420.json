@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L788",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L788",
+      "ref": "docs/coordination/owner-rulings.md#L790",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L790",
       "quote": "Start the multi-strand fusion work (`qou-splp`) and skip the ` | ∏V̂_i | ` diagnostic."
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 788"
+      "note": "from owner-rulings.md line 790"
     }
   ],
   "summary": "Start qou-splp with both pre-registered couplers; skip the \\ | ∏V̂_i\\ | diagnostic",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L788",
+  "targetLabel": "docs/coordination/owner-rulings.md#L790",
   "tags": {
     "roles": [
       "adjudicator",

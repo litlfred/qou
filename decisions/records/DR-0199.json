@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L618",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L618",
+      "ref": "docs/coordination/owner-rulings.md#L620",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L620",
       "quote": "Start from the finite map … We also already have bring tesselations... … Formalize inl lean and link"
     }
   ],
@@ -84,14 +84,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 618"
+      "note": "from owner-rulings.md line 620"
     }
   ],
   "summary": "The χ = −6 chain starts from the finite Bring map, not from a compact Riemann surface; the smooth surface is a model of the map",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L618",
+  "targetLabel": "docs/coordination/owner-rulings.md#L620",
   "tags": {
     "roles": [
       "adjudicator",

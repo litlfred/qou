@@ -41,8 +41,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1200",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1200",
+      "ref": "docs/coordination/owner-rulings.md#L1202",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1202",
       "quote": "New 6 h window"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1200"
+      "note": "from owner-rulings.md line 1202"
     }
   ],
   "summary": "Second merge window, 12:16Z–18:16Z",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1200",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1202",
   "tags": {
     "roles": [
       "adjudicator",

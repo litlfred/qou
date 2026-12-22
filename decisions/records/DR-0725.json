@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1050",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1050",
+      "ref": "docs/coordination/owner-rulings.md#L1052",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1052",
       "quote": "B: split: algebra here, data behind cut"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1050"
+      "note": "from owner-rulings.md line 1052"
     }
   ],
   "summary": "HadronicMass is split: the algebra (Skein relation in `t`, flavour factor, pair Skein masses, flavour split) stays in `QOU.MassTheory.HadronicMass`; the CODATA constants…",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1050",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1052",
   "tags": {
     "roles": [
       "adjudicator",

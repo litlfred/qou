@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1346",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1346",
+      "ref": "docs/coordination/owner-rulings.md#L1348",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1348",
       "quote": "Fix all ten, prose included"
     }
   ],
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1346"
+      "note": "from owner-rulings.md line 1348"
     }
   ],
   "summary": "One PR fixes the ten citation problems from the August bibliography triage, including the reader-visible prose: the gauthier2019 sentence in the BEC-vortex block is narrowed to…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1346",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1348",
   "tags": {
     "roles": [
       "adjudicator",

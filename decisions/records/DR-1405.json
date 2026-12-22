@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1341",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1341",
+      "ref": "docs/coordination/owner-rulings.md#L1343",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1343",
       "quote": "Yes: moves, wording, ledger split"
     }
   ],
@@ -80,14 +80,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1341"
+      "note": "from owner-rulings.md line 1343"
     }
   ],
   "summary": "The last reading-order hits are finished by cross-chapter block moves, by dropping one direction of two-way pointers (plain words in the earlier block), by splitting…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1341",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1343",
   "tags": {
     "roles": [
       "adjudicator",

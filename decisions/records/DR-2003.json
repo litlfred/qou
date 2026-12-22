@@ -1,13 +1,14 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1902",
+  "id": "DR-2003",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The c_k ladder is to be defined at the canonical Markov parameter and recomputed exactly",
-  "decides": "The c_k ladder is to be defined at the canonical Markov parameter and recomputed exactly",
-  "statement": "The c_k ladder is to be defined at the canonical Markov parameter and recomputed exactly.",
+  "title": "The depth filtration is by iterated Jackson q-integrals; Baer-* is attempted at depths 0 to 2",
+  "decides": "The depth filtration is by iterated Jackson q-integrals; Baer-* is attempted at depths 0 to 2",
+  "statement": "The depth filtration is by iterated Jackson q-integrals; Baer-* is attempted at depths 0 to 2.",
   "topics": [
-    "decision-cards"
+    "decision-cards",
+    "conjectures"
   ],
   "participants": [
     {
@@ -27,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1422",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1422"
+      "ref": "docs/coordination/owner-rulings.md#L1419",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1419"
     }
   ],
   "effects": [
@@ -56,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1422"
+      "note": "from owner-rulings.md line 1419"
     }
   ],
-  "summary": "The c_k ladder is to be defined at the canonical Markov parameter and recomputed exactly",
+  "summary": "The depth filtration is by iterated Jackson q-integrals; Baer-* is attempted at depths 0 to 2",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1422",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1419",
   "tags": {
     "roles": [
       "adjudicator",

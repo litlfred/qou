@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L853",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L853",
+      "ref": "docs/coordination/owner-rulings.md#L855",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L855",
       "quote": "Try again"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 853"
+      "note": "from owner-rulings.md line 855"
     }
   ],
   "summary": "PDF: \"Try again\"",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L853",
+  "targetLabel": "docs/coordination/owner-rulings.md#L855",
   "tags": {
     "roles": [
       "adjudicator",

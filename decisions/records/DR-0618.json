@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L951",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L951",
+      "ref": "docs/coordination/owner-rulings.md#L953",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L953",
       "quote": "Switch to F1"
     }
   ],
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 951"
+      "note": "from owner-rulings.md line 953"
     }
   ],
   "summary": "Within a tetrahedral layer, sites fill compactly (F1): nearest the hole first, then most contacts",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L951",
+  "targetLabel": "docs/coordination/owner-rulings.md#L953",
   "tags": {
     "roles": [
       "adjudicator",

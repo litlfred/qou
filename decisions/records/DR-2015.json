@@ -1,6 +1,6 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1907",
+  "id": "DR-2015",
   "status": "decided",
   "kind": "standing-rule",
   "title": "The uniqueness conjecture for the canonical action is replaced by the exact condition: rescaling the Frobenius form by λ makes the action a multiple of itself exactly when the…",
@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1630",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1630",
+      "ref": "docs/coordination/owner-rulings.md#L1632",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1632",
       "quote": "Replace it with the condition"
     },
     {
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1630"
+      "note": "from owner-rulings.md line 1632"
     }
   ],
   "summary": "The uniqueness conjecture for the canonical action is replaced by the exact condition: rescaling the Frobenius form by λ makes the action a multiple of itself exactly when the…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1630",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1632",
   "tags": {
     "roles": [
       "adjudicator",

@@ -50,8 +50,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L284",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L284",
+      "ref": "docs/coordination/owner-rulings.md#L286",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L286",
       "quote": "Do all of these"
     },
     {
@@ -92,14 +92,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 284"
+      "note": "from owner-rulings.md line 286"
     }
   ],
   "summary": "Dilog above x = 1: record the no-uniform-limit result in `conj:dilogarithm-archimedean-limit`, state the off-resonance pointwise limit to Re Li₂(x) as the open conjecture for x >…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L284",
+  "targetLabel": "docs/coordination/owner-rulings.md#L286",
   "tags": {
     "roles": [
       "adjudicator",

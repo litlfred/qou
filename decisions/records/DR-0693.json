@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1010",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1010",
+      "ref": "docs/coordination/owner-rulings.md#L1012",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1012",
       "quote": "Add remark, labelled conditional"
     },
     {
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1010"
+      "note": "from owner-rulings.md line 1012"
     }
   ],
   "summary": "Aether = KZ on ℂ² forcing convention D enters the paper as a remark labelled conditional; the premise is not adopted",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1010",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1012",
   "tags": {
     "roles": [
       "adjudicator",

@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L78",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L78",
+      "ref": "docs/coordination/owner-rulings.md#L80",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L80",
       "quote": "Re-score on β_Bor, recheck claims"
     },
     {
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 78"
+      "note": "from owner-rulings.md line 80"
     }
   ],
   "summary": "The 19 older witnesses whose output depends on the nucleon intra word (grouped vs β_Bor = (σ₀σ₁⁻¹)³, default since 2026-09-05) are re-scored on β_Bor, and each recorded claim is…",
   "createdAt": "2026-12-19",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L78",
+  "targetLabel": "docs/coordination/owner-rulings.md#L80",
   "tags": {
     "roles": [
       "adjudicator",

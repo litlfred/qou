@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L160",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L160",
+      "ref": "docs/coordination/owner-rulings.md#L162",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L162",
       "quote": "Rivin's lemma + face pairings … A B"
     }
   ],
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 160"
+      "note": "from owner-rulings.md line 162"
     }
   ],
   "summary": "Vol(4₁) chain, stage 2: do both A (narrow C5 to Thurston's gluing-and-completeness step using the proved Rivin lemma `exists_nzSolution_of_interior_max`; build the face pairings…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L160",
+  "targetLabel": "docs/coordination/owner-rulings.md#L162",
   "tags": {
     "roles": [
       "adjudicator",

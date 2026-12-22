@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1479",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1479",
+      "ref": "docs/coordination/owner-rulings.md#L1481",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1481",
       "quote": "for the KG node for a theorem/proof/lean, we should really add a fourth markdown component \"proof sketch\" which is indicates : nor intended to be full human narrative proof. existing proofs blocks that should be reviewed to see if the are only sketches and QA warn should be set. write Proof(sketch) if a proof full lean formalization. then write Proof( lean verified)"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1479"
+      "note": "from owner-rulings.md line 1481"
     }
   ],
   "summary": "A theorem/proof/Lean node gets a fourth Markdown component, the proof sketch",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1479",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1481",
   "tags": {
     "roles": [
       "adjudicator",

@@ -50,8 +50,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L70",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L70",
+      "ref": "docs/coordination/owner-rulings.md#L72",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L72",
       "quote": "R1: name the unit, open PR … can we see this in braided monoidoal w/ Laplace there?"
     }
   ],
@@ -79,14 +79,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 70"
+      "note": "from owner-rulings.md line 72"
     }
   ],
   "summary": "`conj:linear-spectral-measure` is restated as one named premise: the generator mode carries the electron unit, `I₀²·w₂ = m_e` with `w₂ = ħ_q q⁻²` the Dirac weight of the word…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L70",
+  "targetLabel": "docs/coordination/owner-rulings.md#L72",
   "tags": {
     "roles": [
       "adjudicator",

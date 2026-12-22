@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L58",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L58",
+      "ref": "docs/coordination/owner-rulings.md#L60",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L60",
       "quote": "And look at the twisted dirac from Franme coaction. Pull.statements back to vacuum ring … Did you check braid relations and verex operators? … Run the exchange probe"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 58"
+      "note": "from owner-rulings.md line 60"
     }
   ],
   "summary": "Bohr kinetic scale: use the (twisted) categorical Dirac operator from the frame coaction as the kinetic operator, and state the results over the vacuum ring End(𝟙) rather than an…",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L58",
+  "targetLabel": "docs/coordination/owner-rulings.md#L60",
   "tags": {
     "roles": [
       "adjudicator",

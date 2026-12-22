@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1377",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1377"
+      "ref": "docs/coordination/owner-rulings.md#L1379",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1379"
     }
   ],
   "effects": [
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1377"
+      "note": "from owner-rulings.md line 1379"
     }
   ],
   "summary": "The radial 5M/3 estimate stays on its branch (`claude/5m3-radial-*`); one math PR opens when the full 5M/3 chain (radial + angular + assembly) is done",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1377",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1379",
   "tags": {
     "roles": [
       "adjudicator",

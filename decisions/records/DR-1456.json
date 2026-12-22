@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L141",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L141",
+      "ref": "docs/coordination/owner-rulings.md#L143",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L143",
       "quote": "Everything, including migrations"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 141"
+      "note": "from owner-rulings.md line 143"
     }
   ],
   "summary": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L141",
+  "targetLabel": "docs/coordination/owner-rulings.md#L143",
   "tags": {
     "roles": [
       "adjudicator",

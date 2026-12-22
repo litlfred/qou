@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1205",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1205",
+      "ref": "docs/coordination/owner-rulings.md#L1207",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1207",
       "quote": "Admit as T4 realisation"
     },
     {
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1205"
+      "note": "from owner-rulings.md line 1207"
     }
   ],
   "summary": "The Temperley–Lieb matrix representations of #13152 (`AetherTLCellMarkov`, `AetherTLCellMarkovJW`, `AetherTLCellModule`, `AetherTLCellTower` at T4; `AetherTLCellMarkovTower` at…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1205",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1207",
   "tags": {
     "roles": [
       "adjudicator",

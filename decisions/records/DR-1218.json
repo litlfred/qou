@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L204",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L204",
+      "ref": "docs/coordination/owner-rulings.md#L206",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L206",
       "quote": "Reinstate, keep N13 cited"
     },
     {
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 204"
+      "note": "from owner-rulings.md line 206"
     }
   ],
   "summary": "N5, N8, N15, N43 and N44 are reinstated as counted named choices; N13 stays a cited premise (Ocneanu–Jones ribbon trace)",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L204",
+  "targetLabel": "docs/coordination/owner-rulings.md#L206",
   "tags": {
     "roles": [
       "adjudicator",

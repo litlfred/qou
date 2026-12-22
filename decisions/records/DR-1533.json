@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1423",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1423"
+      "ref": "docs/coordination/owner-rulings.md#L1425",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1425"
     }
   ],
   "effects": [
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1423"
+      "note": "from owner-rulings.md line 1425"
     }
   ],
   "summary": "A haploid aether in Rep SU_q(2) at real q is equivalent to a Q-system, cited from Carpi-Gaudio-Giorgetti-Hillier 2023 (Theorem 3.2); haploidy and the Reeb identification stay open",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1423",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1425",
   "tags": {
     "roles": [
       "adjudicator",

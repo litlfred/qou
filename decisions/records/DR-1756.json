@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L52",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L52",
+      "ref": "docs/coordination/owner-rulings.md#L54",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L54",
       "quote": "Lean weak, then colour probe"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 52"
+      "note": "from owner-rulings.md line 54"
     }
   ],
   "summary": "Add a bar-parity column to the forces table, prove the weak result in Lean (h = q − q⁻¹ bar-odd, h² in the vacuum ring), then preregister and run a colour probe",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L52",
+  "targetLabel": "docs/coordination/owner-rulings.md#L54",
   "tags": {
     "roles": [
       "adjudicator",

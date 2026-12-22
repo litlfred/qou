@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L844",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L844",
+      "ref": "docs/coordination/owner-rulings.md#L846",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L846",
       "quote": "need new content block called \"intrdouction\" that exists as first of section/chapter/paper and is allowed forward refs/ w/o flags"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 844"
+      "note": "from owner-rulings.md line 846"
     }
   ],
   "summary": "New content block \"introduction\": the first block of a section, chapter or paper, allowed forward references without flags",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L844",
+  "targetLabel": "docs/coordination/owner-rulings.md#L846",
   "tags": {
     "roles": [
       "adjudicator",

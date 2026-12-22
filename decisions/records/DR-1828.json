@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1664",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1664",
+      "ref": "docs/coordination/owner-rulings.md#L1666",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1666",
       "quote": "Bin producers and table"
     },
     {
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1664"
+      "note": "from owner-rulings.md line 1666"
     }
   ],
   "summary": "Retire to fsh-guts the two depth-stratified binding producers built on the fitted E_0_CALIBRATION (`binding_depth_stratified_lr`, `_rust`, with their witnesses), and Table 5 of…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1664",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1666",
   "tags": {
     "roles": [
       "adjudicator",

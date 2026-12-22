@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L942",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L942",
+      "ref": "docs/coordination/owner-rulings.md#L944",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L944",
       "quote": "Move the 4 shared cores into bootstrap … what 4 cores in bootsterap? keep minimium there"
     }
   ],
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 942"
+      "note": "from owner-rulings.md line 944"
     }
   ],
   "summary": "Only the markdown `message` root lives in bootstrap; the other three cores stay in cat-harness",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L942",
+  "targetLabel": "docs/coordination/owner-rulings.md#L944",
   "tags": {
     "roles": [
       "adjudicator",

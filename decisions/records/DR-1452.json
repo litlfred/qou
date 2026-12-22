@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L136",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L136",
+      "ref": "docs/coordination/owner-rulings.md#L138",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L138",
       "quote": "One covering theorem, used twice"
     },
     {
@@ -83,14 +83,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 136"
+      "note": "from owner-rulings.md line 138"
     }
   ],
   "summary": "The cusp-link tiling (P3c) is not proved separately in 2D: one general covering theorem (local tiling plus completeness gives a tiling) is built in P4 and used twice, for the 2D…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L136",
+  "targetLabel": "docs/coordination/owner-rulings.md#L138",
   "tags": {
     "roles": [
       "adjudicator",

@@ -50,8 +50,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L280",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L280",
+      "ref": "docs/coordination/owner-rulings.md#L282",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L282",
       "quote": "Do all of these, light first"
     },
     {
@@ -89,14 +89,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 280"
+      "note": "from owner-rulings.md line 282"
     }
   ],
   "summary": "Strong-binding shortfall on the site-sum base: run all three probes, light first (light over-binding, ground-state placement with Coulomb on the actual proton sites, heavy volume…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L280",
+  "targetLabel": "docs/coordination/owner-rulings.md#L282",
   "tags": {
     "roles": [
       "adjudicator",

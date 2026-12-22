@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1226",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1226",
+      "ref": "docs/coordination/owner-rulings.md#L1228",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1228",
       "quote": "All three as recommended … Add N48, FCC placement, which cannot be derived (FCC and HCP tie). Add N49, contact locality. Restate N43(a) as the Dirac-lift multiplier, with production using m = 1. Register 19 to 21."
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1226"
+      "note": "from owner-rulings.md line 1228"
     }
   ],
   "summary": "Declare the undeclared nuclear choices: add N48 (nucleon sites on the FCC lattice $D_3$, filled radially about a tetrahedral hole; not derivable, since FCC and HCP tie) and N49…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1226",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1228",
   "tags": {
     "roles": [
       "adjudicator",

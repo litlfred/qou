@@ -50,8 +50,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L30",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L30",
+      "ref": "docs/coordination/owner-rulings.md#L32",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L32",
       "quote": "PR, magnetic terms apart"
     },
     {
@@ -79,14 +79,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 30"
+      "note": "from owner-rulings.md line 32"
     }
   ],
   "summary": "Open the helium α² PR with the magnetic electron–electron terms (spin–spin contact, orbit–orbit) listed apart and their reading open; headline +7.54 cm⁻¹, +1.35 cm⁻¹ with them",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L30",
+  "targetLabel": "docs/coordination/owner-rulings.md#L32",
   "tags": {
     "roles": [
       "adjudicator",

@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1211",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1211",
+      "ref": "docs/coordination/owner-rulings.md#L1213",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1213",
       "quote": "Yes, admit it tied to bean hkmt … Let a new Lean file built on an already field-only stack pass the base-ring check?"
     },
     {
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1211"
+      "note": "from owner-rulings.md line 1213"
     }
   ],
   "summary": "A new Lean file whose types come from a stack already excepted as field-bound may be admitted past the base-ring ratchet, provided its exception entry names that stack's bean",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1211",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1213",
   "tags": {
     "roles": [
       "adjudicator",

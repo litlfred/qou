@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L173",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L173"
+      "ref": "docs/coordination/owner-rulings.md#L175",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L175"
     }
   ],
   "effects": [
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 173"
+      "note": "from owner-rulings.md line 175"
     }
   ],
   "summary": "Karoubi(TL) ≃ Rep U_q(sl₂): do both M9b (Haar functional, every finite comodule a summand of tensor powers) and the rest of M10 (braided Karoubi, braided fibre functor, p_n ↦ V_n)",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L173",
+  "targetLabel": "docs/coordination/owner-rulings.md#L175",
   "tags": {
     "roles": [
       "adjudicator",

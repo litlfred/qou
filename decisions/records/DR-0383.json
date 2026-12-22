@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L751",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L751",
+      "ref": "docs/coordination/owner-rulings.md#L753",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L753",
       "quote": "merge+repin + 8hrs"
     }
   ],
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 751"
+      "note": "from owner-rulings.md line 753"
     }
   ],
   "summary": "The coordinator session may merge qou PRs and re-pin the platform on green for 8 hours, to ~2026-11-30T21:15Z",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L751",
+  "targetLabel": "docs/coordination/owner-rulings.md#L753",
   "tags": {
     "roles": [
       "adjudicator",

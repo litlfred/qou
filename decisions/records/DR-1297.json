@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1268",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1268",
+      "ref": "docs/coordination/owner-rulings.md#L1270",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1270",
       "quote": "Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count is not the order. Owner card tap 13:55Z, card `cmsg_011bkBLBMGfXd4kzKFRJBWKuANUtaTwx8ugWMpxR2hm757`, thread \"Assess q-order of dimension 6+ operators (Opus)\", verbatim option: *\"Departure from classical (h-order)"
     },
     {
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1268"
+      "note": "from owner-rulings.md line 1270"
     }
   ],
   "summary": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1268",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1270",
   "tags": {
     "roles": [
       "adjudicator",

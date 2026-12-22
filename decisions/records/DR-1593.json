@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L84",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L84"
+      "ref": "docs/coordination/owner-rulings.md#L86",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L86"
     },
     {
       "kind": "card",
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 84"
+      "note": "from owner-rulings.md line 86"
     }
   ],
   "summary": "The electroweak vev fixed point uses the loop parameter c = h² (h = q − q⁻¹, the corpus skein contraction `hecke_skein_bar_contraction`, the same contraction as the EM relation)…",
   "createdAt": "2026-12-18",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L84",
+  "targetLabel": "docs/coordination/owner-rulings.md#L86",
   "tags": {
     "roles": [
       "adjudicator",

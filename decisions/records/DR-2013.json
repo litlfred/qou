@@ -1,14 +1,15 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1906",
+  "id": "DR-2013",
   "status": "decided",
   "kind": "working-instruction",
-  "title": "The two April 2026 LaTeX-era indexes, `proof-objects.json` and `mapping.json`, move to the Recycle Bin; the 17 proof-object statements with no block in the paper stay readable…",
-  "decides": "Move the two April 2026 indexes to the Recycle Bin?",
-  "statement": "The two April 2026 LaTeX-era indexes, `proof-objects.json` and `mapping.json`, move to the Recycle Bin; the 17 proof-object statements with no block in the paper stay readable there and get no per-statement review.",
+  "title": "Every qou thread may push to new `claude/` branches in litlfred/qou, so a thread's work no longer queues behind another PR on its only branch",
+  "decides": "Let every qou thread push to new claude/ branches?",
+  "statement": "Every qou thread may push to new `claude/` branches in litlfred/qou, so a thread's work no longer queues behind another PR on its only branch.",
   "topics": [
+    "merge",
+    "pull-requests",
     "decision-cards",
-    "paper",
     "swarm"
   ],
   "participants": [
@@ -19,6 +20,12 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -27,7 +34,7 @@
   ],
   "options": [
     {
-      "label": "Retire both to the bin",
+      "label": "Allow all qou threads",
       "chosen": true
     }
   ],
@@ -35,19 +42,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1065",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1065",
-      "quote": "Retire both to the bin"
+      "ref": "docs/coordination/owner-rulings.md#L1066",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1066",
+      "quote": "Allow all qou threads"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3CDP8JSQxkF85DzDfWDPuZ"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "bean",
-      "ref": "qou-pasb"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgDVTYDp5fgUMm6WU2PFVXuQ"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -64,18 +65,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1065"
+      "note": "from owner-rulings.md line 1066"
     }
   ],
-  "summary": "The two April 2026 LaTeX-era indexes, `proof-objects.json` and `mapping.json`, move to the Recycle Bin; the 17 proof-object statements with no block in the paper stay readable…",
+  "summary": "Every qou thread may push to new `claude/` branches in litlfred/qou, so a thread's work no longer queues behind another PR on its only branch",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1065",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1066",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -86,6 +88,11 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1650",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1650"
+      "ref": "docs/coordination/owner-rulings.md#L1652",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1652"
     },
     {
       "kind": "card",
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1650"
+      "note": "from owner-rulings.md line 1652"
     }
   ],
   "summary": "Open a math PR proving Bragg reflection from the FCC lattice (reciprocal lattice, extinction rule, Laue sum, Bragg's law, cubic spacing) with the cube edge left free; predicting…",
   "createdAt": "2026-12-21",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1650",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1652",
   "tags": {
     "roles": [
       "adjudicator",

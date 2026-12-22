@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L79",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L79"
+      "ref": "docs/coordination/owner-rulings.md#L81",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L81"
     },
     {
       "kind": "card",
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 79"
+      "note": "from owner-rulings.md line 81"
     }
   ],
   "summary": "N28, N26 and N20 reworded after the N-table attacks; count unchanged (14)",
   "createdAt": "2026-12-19",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L79",
+  "targetLabel": "docs/coordination/owner-rulings.md#L81",
   "tags": {
     "roles": [
       "adjudicator",

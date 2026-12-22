@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1482",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1482",
+      "ref": "docs/coordination/owner-rulings.md#L1484",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1484",
       "quote": "Reword N17 (log derived)"
     },
     {
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1482"
+      "note": "from owner-rulings.md line 1484"
     }
   ],
   "summary": "N17's logarithm is stated as derived: the slot cost over independent levels is forced to be h·log (every Ĝ_m → Ĝ_a morphism is a multiple of the logarithm); only the independence…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1482",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1484",
   "tags": {
     "roles": [
       "adjudicator",

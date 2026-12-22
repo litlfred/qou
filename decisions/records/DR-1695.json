@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1578",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1578",
+      "ref": "docs/coordination/owner-rulings.md#L1580",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1580",
       "quote": "Make it exact first"
     },
     {
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1578"
+      "note": "from owner-rulings.md line 1580"
     }
   ],
   "summary": "The relativity Coulomb probe of PR #15783 is made exact rather than admitted",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1578",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1580",
   "tags": {
     "roles": [
       "adjudicator",

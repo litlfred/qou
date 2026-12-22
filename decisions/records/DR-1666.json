@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1545",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1545",
+      "ref": "docs/coordination/owner-rulings.md#L1547",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1547",
       "quote": "Biblio is not supposed to be merge gate. Only qa"
     },
     {
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1545"
+      "note": "from owner-rulings.md line 1547"
     }
   ],
   "summary": "Bibliography is QA, never a gate",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1545",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1547",
   "tags": {
     "roles": [
       "adjudicator",

@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1676",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1676",
+      "ref": "docs/coordination/owner-rulings.md#L1678",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1678",
       "quote": "Bin the table"
     },
     {
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1676"
+      "note": "from owner-rulings.md line 1678"
     }
   ],
   "summary": "Retire `tbl:unified-iterative-correction-table-data` to fsh-guts",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1676",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1678",
   "tags": {
     "roles": [
       "adjudicator",

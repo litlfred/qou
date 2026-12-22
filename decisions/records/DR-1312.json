@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1284",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1284"
+      "ref": "docs/coordination/owner-rulings.md#L1286",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1286"
     }
   ],
   "effects": [
@@ -51,14 +51,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1284"
+      "note": "from owner-rulings.md line 1286"
     }
   ],
   "summary": "Owner, verbatim (SM-36 thread): \"keep all options open",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1284",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1286",
   "tags": {
     "roles": [
       "adjudicator",

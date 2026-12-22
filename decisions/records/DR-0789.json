@@ -49,8 +49,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L289",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L289",
+      "ref": "docs/coordination/owner-rulings.md#L291",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L291",
       "quote": "A. Both: retire N32, merge N11"
     }
   ],
@@ -74,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 289"
+      "note": "from owner-rulings.md line 291"
     }
   ],
   "summary": "N32 retired as derived under Route A (dual weights leave every weighted and sector trace unchanged); N11 merged into N35/N36 (the cup–cap bond e = q − σ is [2] times the projector…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L289",
+  "targetLabel": "docs/coordination/owner-rulings.md#L291",
   "tags": {
     "roles": [
       "adjudicator",

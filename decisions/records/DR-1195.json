@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1219",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1219",
+      "ref": "docs/coordination/owner-rulings.md#L1221",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1221",
       "quote": "neiher.,. see sibgling work on aethwer as colimit of netwoerks. lets suppose we are doing a 3 strand calcualtion, say for making a neutron, which goes to q^3 i guess level..... we can build q^3-tetrahredra packing of the q-sphere … (see corputs) … BAD ANGle. not sure what level 0 is supposed to show... is this collision? so why not two q-spheres? i want neutron formation"
     }
   ],
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1219"
+      "note": "from owner-rulings.md line 1221"
     }
   ],
   "summary": "The collision figure draws neutron formation: two q-spheres (balls packed by q-tetrahedra) meet, and a 3-strand calculation at the q³ level builds a q³-tetrahedra packing of the…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1219",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1221",
   "tags": {
     "roles": [
       "adjudicator",

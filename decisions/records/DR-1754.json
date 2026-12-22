@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L50",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L50",
+      "ref": "docs/coordination/owner-rulings.md#L52",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L52",
       "quote": "Make sure you can leave and prove all assertions. Does this help us derive the closing gaps?"
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 50"
+      "note": "from owner-rulings.md line 52"
     }
   ],
   "summary": "Every assertion of \"Where α_EM lives\" is proved in Lean (`QOU.Observations.AetherQuadraticExtension`, sorry-free), and the paragraph states the two hypotheses the proofs need (δ ≠…",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L50",
+  "targetLabel": "docs/coordination/owner-rulings.md#L52",
   "tags": {
     "roles": [
       "adjudicator",

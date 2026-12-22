@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L65",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L65",
+      "ref": "docs/coordination/owner-rulings.md#L67",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L67",
       "quote": "Switch EW to h squared"
     },
     {
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 65"
+      "note": "from owner-rulings.md line 67"
     }
   ],
   "summary": "The electroweak α_v (N_v) Form-B cubic also uses h² = (q − q⁻¹)², not ħ_q²; this completes the 2026-12-18 EW ruling (row \"The electroweak vev fixed point uses the loop parameter c…",
   "createdAt": "2026-12-19",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L65",
+  "targetLabel": "docs/coordination/owner-rulings.md#L67",
   "tags": {
     "roles": [
       "adjudicator",

@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L963",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L963",
+      "ref": "docs/coordination/owner-rulings.md#L965",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L965",
       "quote": "Adopt all five as written"
     },
     {
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 963"
+      "note": "from owner-rulings.md line 965"
     }
   ],
   "summary": "The five draft conjectures for the remaining Conditional rows (ruled deuteron trace, colour-fidelity bond premise, Seifert Gram Jacobian, uniform-sphere FCC charge, α preformation…",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L963",
+  "targetLabel": "docs/coordination/owner-rulings.md#L965",
   "tags": {
     "roles": [
       "adjudicator",

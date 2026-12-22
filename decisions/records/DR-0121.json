@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L560",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L560",
+      "ref": "docs/coordination/owner-rulings.md#L562",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L562",
       "quote": "B1 fix + refuse"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 560"
+      "note": "from owner-rulings.md line 562"
     }
   ],
   "summary": "The paper's dead links are fixed at their sources, and the site build refuses dead links again",
   "createdAt": "2026-11-24",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L560",
+  "targetLabel": "docs/coordination/owner-rulings.md#L562",
   "tags": {
     "roles": [
       "adjudicator",

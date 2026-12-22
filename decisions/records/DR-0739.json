@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L239",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L239"
+      "ref": "docs/coordination/owner-rulings.md#L241",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L241"
     },
     {
       "kind": "card",
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 239"
+      "note": "from owner-rulings.md line 241"
     }
   ],
   "summary": "PR #13145 (aether as a colimit; fixes 1 to 3; Karoubi M1 to M3) goes to review now; Karoubi(TL) ≃ Rep U_q(sl₂) milestones M4 onward continue on a separate branch and PR",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L239",
+  "targetLabel": "docs/coordination/owner-rulings.md#L241",
   "tags": {
     "roles": [
       "adjudicator",

@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L572",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L572",
+      "ref": "docs/coordination/owner-rulings.md#L574",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L574",
       "quote": "2a 2b i mean … light cone --> affine causality cone should be in corpus"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 572"
+      "note": "from owner-rulings.md line 574"
     }
   ],
   "summary": "Work routes 2a and 2b for `BraidBoostInertialEquivalence`, using the affine causality cone",
   "createdAt": "2026-11-25",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L572",
+  "targetLabel": "docs/coordination/owner-rulings.md#L574",
   "tags": {
     "roles": [
       "adjudicator",

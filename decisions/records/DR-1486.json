@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1366",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1366",
+      "ref": "docs/coordination/owner-rulings.md#L1368",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1368",
       "quote": "I don't want a standard fixed unless we can drive it from qou. … Dispatch a sibling on the other, but I think we want some kind of exact algebraic or combinatorial formula."
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1366"
+      "note": "from owner-rulings.md line 1368"
     }
   ],
   "summary": "No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a derivation unless QOU itself drives it; the preferred form is an exact algebraic or…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1366",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1368",
   "tags": {
     "roles": [
       "adjudicator",

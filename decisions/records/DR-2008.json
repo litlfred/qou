@@ -1,16 +1,13 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1895",
+  "id": "DR-2008",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The n-body term is the cluster (Möbius) expansion of the Markov traces of the sub-braids; the identity with gr_n is tested exactly once the jet filtration is fixed",
-  "decides": "The n-body term is the cluster (Möbius) expansion of the Markov traces of the sub-braids; the identity with gr_n is tested exactly once the jet filtration is fixed",
-  "statement": "The n-body term is the cluster (Möbius) expansion of the Markov traces of the sub-braids; the identity with gr_n is tested exactly once the jet filtration is fixed.",
+  "title": "The c_k ladder is to be defined at the canonical Markov parameter and recomputed exactly",
+  "decides": "The c_k ladder is to be defined at the canonical Markov parameter and recomputed exactly",
+  "statement": "The c_k ladder is to be defined at the canonical Markov parameter and recomputed exactly.",
   "topics": [
-    "decision-cards",
-    "nuclear",
-    "knots",
-    "terminology"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -30,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1415",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1415"
+      "ref": "docs/coordination/owner-rulings.md#L1424",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1424"
     }
   ],
   "effects": [
@@ -59,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1415"
+      "note": "from owner-rulings.md line 1424"
     }
   ],
-  "summary": "The n-body term is the cluster (Möbius) expansion of the Markov traces of the sub-braids; the identity with gr_n is tested exactly once the jet filtration is fixed",
+  "summary": "The c_k ladder is to be defined at the canonical Markov parameter and recomputed exactly",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1415",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1424",
   "tags": {
     "roles": [
       "adjudicator",

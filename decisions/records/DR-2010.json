@@ -1,17 +1,15 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1904",
+  "id": "DR-2010",
   "status": "decided",
   "kind": "ruling",
-  "title": "Open one math PR with four cited results now proved in Lean (Toffoli–Hadamard universality, the Turing-complete flow, the finitely many confinement phase boundaries, haploid…",
-  "decides": "Open one math PR with four cited results now proved in Lean (Toffoli–Hadamard universality, the Turing-complete flow, the finitely many confinement phase boundaries, haploid…",
-  "statement": "Open one math PR with four cited results now proved in Lean (Toffoli–Hadamard universality, the Turing-complete flow, the finitely many confinement phase boundaries, haploid algebra to Q-system), with two block statements corrected, and merge it when the checks pass.",
+  "title": "Results confirmed by hand as tautological keep their label, kind and proof; their Lean is marked `trivial` with a dated caveat note",
+  "decides": "Results confirmed by hand as tautological keep their label, kind and proof; their Lean is marked `trivial` with a dated caveat note",
+  "statement": "Results confirmed by hand as tautological keep their label, kind and proof; their Lean is marked `trivial` with a dated caveat note.",
   "topics": [
     "lean",
-    "merge",
-    "pull-requests",
     "decision-cards",
-    "knots",
+    "paper",
     "swarm"
   ],
   "participants": [
@@ -28,39 +26,29 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Keep kind, mark Lean trivial",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L18",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L18",
-      "quote": "Open it, merge when checks pass"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg2oUuvQqZtc6Npqnwn464De"
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L18",
+      "quote": "Keep kind, mark Lean trivial"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-xa8x"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-oudp"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-t3cf"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-t3wz"
+      "ref": "qou-da6d"
     },
     {
       "kind": "file",
-      "ref": "beans qou-xa8x, qou-oudp, qou-t3cf, qou-t3wz; modules under `QOU/Transcendental/` (`InformationTheory`, `Confinement`, `OperatorAlgebra`, `SolovayKitaev`)"
+      "ref": "`rho-k-h3a-refinement`, `n-equals-1-vacuous-magic`, `vhat-pair-commutation-trace`; RT-3 bean qou-da6d"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -80,7 +68,7 @@
       "note": "from owner-rulings.md line 18"
     }
   ],
-  "summary": "Open one math PR with four cited results now proved in Lean (Toffoli–Hadamard universality, the Turing-complete flow, the finitely many confinement phase boundaries, haploid…",
+  "summary": "Results confirmed by hand as tautological keep their label, kind and proof; their Lean is marked `trivial` with a dated caveat note",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",

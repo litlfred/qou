@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1404",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1404"
+      "ref": "docs/coordination/owner-rulings.md#L1406",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1406"
     }
   ],
   "effects": [
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1404"
+      "note": "from owner-rulings.md line 1406"
     }
   ],
   "summary": "`conj:crystal-isospin-degeneracy` is restated as the sign twist σᵢ ↦ −σᵢ⁻¹ exchanging λ and λ′ (proved); the crystal-model wording goes to fsh-guts",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1404",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1406",
   "tags": {
     "roles": [
       "adjudicator",

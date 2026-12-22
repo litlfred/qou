@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L86",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L86",
+      "ref": "docs/coordination/owner-rulings.md#L88",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L88",
       "quote": "Adopt as named hypothesis"
     },
     {
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 86"
+      "note": "from owner-rulings.md line 88"
     }
   ],
   "summary": "Premise B is adopted as a named hypothesis: the mass² of a Dirac pair is the coupling of its Yukawa vertex times the coupling of its conjugate (bar-conjugate) block, and it is…",
   "createdAt": "2026-12-18",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L86",
+  "targetLabel": "docs/coordination/owner-rulings.md#L88",
   "tags": {
     "roles": [
       "adjudicator",

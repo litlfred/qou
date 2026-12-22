@@ -43,8 +43,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1313",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1313",
+      "ref": "docs/coordination/owner-rulings.md#L1315",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1315",
       "quote": "Full End restatement"
     },
     {
@@ -77,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1313"
+      "note": "from owner-rulings.md line 1315"
     }
   ],
   "summary": "#13152's Temperley–Lieb cell representations are restated on `Module.End K (LS → K)` with no `Matrix` anywhere: entries are read through `ent f a b`, the cell character is…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1313",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1315",
   "tags": {
     "roles": [
       "adjudicator",

@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L125",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L125"
+      "ref": "docs/coordination/owner-rulings.md#L127",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L127"
     },
     {
       "kind": "card",
@@ -61,7 +61,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 125"
+      "note": "from owner-rulings.md line 127"
     },
     {
       "at": "2026-12-11",
@@ -74,7 +74,7 @@
   "createdAt": "2026-12-04",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L125",
+  "targetLabel": "docs/coordination/owner-rulings.md#L127",
   "tags": {
     "roles": [
       "adjudicator",

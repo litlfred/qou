@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L116",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L116",
+      "ref": "docs/coordination/owner-rulings.md#L118",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L118",
       "quote": "Split now, keep searching … The volume rule gives μ and Koide gives τ, stated as a named reading. The τ label becomes Derived given CAL-1/2 and N46. A one-rule search stays open as research."
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 116"
+      "note": "from owner-rulings.md line 118"
     }
   ],
   "summary": "The charged-lepton masses are read by two rules, stated as a named reading on N5: the volume rule gives μ and Koide gives τ; the τ row is Derived given CAL-1/2 and N46; a one-rule…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L116",
+  "targetLabel": "docs/coordination/owner-rulings.md#L118",
   "tags": {
     "roles": [
       "adjudicator",

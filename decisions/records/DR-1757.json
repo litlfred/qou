@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L53",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L53",
+      "ref": "docs/coordination/owner-rulings.md#L55",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L55",
       "quote": "1 2 … Formalize gap on lean so we can track. … Round trip \\kappa\\bar(kappa) wrong scaling factor? Using reeb or wick time step?"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 53"
+      "note": "from owner-rulings.md line 55"
     }
   ],
   "summary": "Formalize the Coulomb gap κ = αħc in Lean as a named open statement, then pursue route 1 (an axiom or return step that cancels the q² of the round trip) and route 2 (derive α's…",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L53",
+  "targetLabel": "docs/coordination/owner-rulings.md#L55",
   "tags": {
     "roles": [
       "adjudicator",

@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L213",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L213",
+      "ref": "docs/coordination/owner-rulings.md#L215",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L215",
       "quote": "dont do full particle restructure, but see what structral bits can be moved before. … Clean moves (27 groups) … Neutral rewording (7 groups) … Markov-trace core (G03 + C class) … Split the mass formulas"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 213"
+      "note": "from owner-rulings.md line 215"
     }
   ],
   "summary": "Structural moves ahead of the particle chapters: no full particle restructure; move the structural blocks that can sit earlier, as draft PRs: the clean moves, the neutral…",
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L213",
+  "targetLabel": "docs/coordination/owner-rulings.md#L215",
   "tags": {
     "roles": [
       "adjudicator",

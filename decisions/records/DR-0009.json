@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L405",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L405",
+      "ref": "docs/coordination/owner-rulings.md#L407",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L407",
       "quote": "Are you using \\\\g\\\\g production for this? P-n-p-n seems chosen, not derived … Order is from GB reduction?"
     }
   ],
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 405"
+      "note": "from owner-rulings.md line 407"
     }
   ],
   "summary": "⁴He all-pairs bonds: derive the nucleon order before any γγ compute",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L405",
+  "targetLabel": "docs/coordination/owner-rulings.md#L407",
   "tags": {
     "roles": [
       "adjudicator",

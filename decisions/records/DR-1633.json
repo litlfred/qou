@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1517",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1517",
+      "ref": "docs/coordination/owner-rulings.md#L1519",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1519",
       "quote": "Promote, record t28 negative … Same row; conj:higgs-t28 gets a recorded negative (the sewing rule gives 106 GeV), Higgs row untouched. … adds the κ̂ row (0.231247, +0.7σ) Conditional on three named premises"
     },
     {
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1517"
+      "note": "from owner-rulings.md line 1519"
     }
   ],
   "summary": "sin²θ_W(M_Z) MS-bar from the on-shell M_W/M_Z ratio and the full-SM κ̂ (Degrassi–Gambino–Giardino 2015) is promoted to an ACCURACY row, value 0.231247 (+0.7σ), Conditional on…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1517",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1519",
   "tags": {
     "roles": [
       "adjudicator",

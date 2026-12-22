@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1276",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1276",
+      "ref": "docs/coordination/owner-rulings.md#L1278",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1278",
       "quote": "Add a proposition block (draft PR) … try derive all … can we salvage and get the textbook physics from QOU?"
     }
   ],
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1276"
+      "note": "from owner-rulings.md line 1278"
     }
   ],
   "summary": "The proved incoherent-transmission algebra (MathlibExt/Electrical/IncoherentTransmission.lean, PR #14135) goes into the paper as `prop:incoherent-transmission-composition` with…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1276",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1278",
   "tags": {
     "roles": [
       "adjudicator",

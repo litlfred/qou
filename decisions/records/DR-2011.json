@@ -1,6 +1,6 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1903",
+  "id": "DR-2011",
   "status": "decided",
   "kind": "ruling",
   "title": "Apply the verified RT-3 pass 21 and pass 22 wording and proof fixes (shaped-tetrahedra slots, S₄↓S₃ members, weight-3 period, skein-bar substitution; Liouville witness √2…",
@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L17",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L17",
+      "ref": "docs/coordination/owner-rulings.md#L19",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L19",
       "quote": "Apply all four, one PR … Fix all, one PR"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 17"
+      "note": "from owner-rulings.md line 19"
     }
   ],
   "summary": "Apply the verified RT-3 pass 21 and pass 22 wording and proof fixes (shaped-tetrahedra slots, S₄↓S₃ members, weight-3 period, skein-bar substitution; Liouville witness √2…",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L17",
+  "targetLabel": "docs/coordination/owner-rulings.md#L19",
   "tags": {
     "roles": [
       "adjudicator",

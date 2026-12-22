@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1449",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1449"
+      "ref": "docs/coordination/owner-rulings.md#L1451",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1451"
     }
   ],
   "effects": [
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1449"
+      "note": "from owner-rulings.md line 1451"
     }
   ],
   "summary": "Three braid-side propositions go in under the colour-tube, Higgs and antipode conjectures, which keep their readings",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1449",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1451",
   "tags": {
     "roles": [
       "adjudicator",

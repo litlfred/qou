@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L75",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L75",
+      "ref": "docs/coordination/owner-rulings.md#L77",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L77",
       "quote": "Reword both rows"
     }
   ],
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 75"
+      "note": "from owner-rulings.md line 77"
     }
   ],
   "summary": "N44 and N47 rows state that they are proved free choices: N44's tetrahedron/octahedron split is free (PR 15920; no Wenzl trace ratio fixes it, PR 15958), and N47's d = 3a is a…",
   "createdAt": "2026-12-20",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L75",
+  "targetLabel": "docs/coordination/owner-rulings.md#L77",
   "tags": {
     "roles": [
       "adjudicator",

@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L110",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L110",
+      "ref": "docs/coordination/owner-rulings.md#L112",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L112",
       "quote": "keep merging all green and ready as it comes in +12 hrs. auto send draft to ready once sibling creates work and it has been agent checkd"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 110"
+      "note": "from owner-rulings.md line 112"
     }
   ],
   "summary": "Merge steward standing grant, 20:39Z 2026-12-15 to about 08:40Z 2026-12-16: keep merging every green, ready qou PR as it comes in, and move a sibling's draft PR to ready once its…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L110",
+  "targetLabel": "docs/coordination/owner-rulings.md#L112",
   "tags": {
     "roles": [
       "adjudicator",

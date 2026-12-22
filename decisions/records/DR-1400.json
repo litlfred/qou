@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1336",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1336",
+      "ref": "docs/coordination/owner-rulings.md#L1338",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1338",
       "quote": "Yes, open the notation PR"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1336"
+      "note": "from owner-rulings.md line 1338"
     }
   ],
   "summary": "The N68 and fusion blocks use the axioms' notation: V₀ ∈ C is the distinguished fundamental object and V = τ(V₀) its transcription",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1336",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1338",
   "tags": {
     "roles": [
       "adjudicator",

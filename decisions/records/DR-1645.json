@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1536",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1536",
+      "ref": "docs/coordination/owner-rulings.md#L1538",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1538",
       "quote": "Bundle all items in Lean"
     },
     {
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1536"
+      "note": "from owner-rulings.md line 1538"
     }
   ],
   "summary": "tl-braiding-quadratic and vacuum-loop-extension: one Lean theorem bundles every item of each narrative statement, the missing items are proved (item 2 u-form; item 7 freeness of…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1536",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1538",
   "tags": {
     "roles": [
       "adjudicator",

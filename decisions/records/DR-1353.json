@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L167",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L167",
+      "ref": "docs/coordination/owner-rulings.md#L169",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L169",
       "quote": "Use it, move tables to appendix"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 167"
+      "note": "from owner-rulings.md line 169"
     }
   ],
   "summary": "The Standard Model comparison in the Introduction becomes a narrative; its three large tables and the detailed multi-index laws move to the Standard Model appendix",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L167",
+  "targetLabel": "docs/coordination/owner-rulings.md#L169",
   "tags": {
     "roles": [
       "adjudicator",

@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L164",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L164",
+      "ref": "docs/coordination/owner-rulings.md#L166",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L166",
       "quote": "Yes, as a separate PR … A: twist as a real rotation … try all l... see what you can derive"
     },
     {
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 164"
+      "note": "from owner-rulings.md line 166"
     }
   ],
   "summary": "dim Hom(𝟙, V₁⊗V₃⊗V₅⊗V₇) = 2 (the vacuum count behind the electroweak tree prefactor) is formalised on top of the Karoubi(TL) equivalence as a separate PR; PR #14271 goes to review…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L164",
+  "targetLabel": "docs/coordination/owner-rulings.md#L166",
   "tags": {
     "roles": [
       "adjudicator",

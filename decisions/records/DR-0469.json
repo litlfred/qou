@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L837",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L837",
+      "ref": "docs/coordination/owner-rulings.md#L839",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L839",
       "quote": "sage i thorught was avaialbkle... open source ways to do ... if important, we build the tool. or this just probing? can we derive needed?"
     }
   ],
@@ -46,14 +46,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 837"
+      "note": "from owner-rulings.md line 839"
     }
   ],
   "summary": "Open-source creative telescoping: build the tool if it matters; derive what is needed",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L837",
+  "targetLabel": "docs/coordination/owner-rulings.md#L839",
   "tags": {
     "roles": [
       "adjudicator",

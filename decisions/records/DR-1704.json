@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L67",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L67",
+      "ref": "docs/coordination/owner-rulings.md#L69",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L69",
       "quote": "Do so"
     }
   ],
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 67"
+      "note": "from owner-rulings.md line 69"
     }
   ],
   "summary": "N12 is restated: distinct genera are no longer assumed",
   "createdAt": "2026-12-20",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L67",
+  "targetLabel": "docs/coordination/owner-rulings.md#L69",
   "tags": {
     "roles": [
       "adjudicator",

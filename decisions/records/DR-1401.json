@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1337",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1337",
+      "ref": "docs/coordination/owner-rulings.md#L1339",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1339",
       "quote": "Reorder blocks, one PR per chapter"
     }
   ],
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1337"
+      "note": "from owner-rulings.md line 1339"
     }
   ],
   "summary": "The narrative-drain reading-order hits whose argument depends on a later block are fixed by reordering blocks (one PR per chapter group, every move listed), including moving the…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1337",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1339",
   "tags": {
     "roles": [
       "adjudicator",

@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L38",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L38",
+      "ref": "docs/coordination/owner-rulings.md#L40",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L40",
       "quote": "Keep Conditional, merge"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 38"
+      "note": "from owner-rulings.md line 40"
     }
   ],
   "summary": "The τ row stays Conditional (the 2026-12-13 relabel stands over the 2026-12-15 card's \"Derived given CAL-1/2 and N46\"), and PR #14903 merges",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L38",
+  "targetLabel": "docs/coordination/owner-rulings.md#L40",
   "tags": {
     "roles": [
       "adjudicator",

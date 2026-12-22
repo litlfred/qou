@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1464",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1464",
+      "ref": "docs/coordination/owner-rulings.md#L1466",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1466",
       "quote": "Do you want me to change that statement to \\\"units of a commutative ring\\\" in a follow-up PR? … y … and keep going"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1464"
+      "note": "from owner-rulings.md line 1466"
     }
   ],
   "summary": "`prop:aether-parameter-formal-group` is stated for units of a commutative ring, not of a field",
   "createdAt": "2026-12-17",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1464",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1466",
   "tags": {
     "roles": [
       "adjudicator",

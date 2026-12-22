@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L766",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L766"
+      "ref": "docs/coordination/owner-rulings.md#L768",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L768"
     }
   ],
   "decidedAt": "2026-11-30",
@@ -51,14 +51,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 766"
+      "note": "from owner-rulings.md line 768"
     }
   ],
   "summary": "Relayed: resume, \"Try again\"",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L766",
+  "targetLabel": "docs/coordination/owner-rulings.md#L768",
   "tags": {
     "roles": [
       "adjudicator",

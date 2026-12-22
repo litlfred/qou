@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1360",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1360",
+      "ref": "docs/coordination/owner-rulings.md#L1362",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1362",
       "quote": "Yes, finish all four"
     }
   ],
@@ -85,14 +85,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1360"
+      "note": "from owner-rulings.md line 1362"
     }
   ],
   "summary": "The typed-Prop carrier ruling of 2026-12-14 extends to the last four carrier beans, `qou-hprp`, `qou-ffwk`, `qou-7yj0` and `qou-vkv7`: each remaining site becomes a typed `def … …",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1360",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1362",
   "tags": {
     "roles": [
       "adjudicator",

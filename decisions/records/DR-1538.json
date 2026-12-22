@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1428",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1428",
+      "ref": "docs/coordination/owner-rulings.md#L1430",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1430",
       "quote": "What are the terms here. Theta and S have not been defined nor motivated … Does Theta have a description in braided monoidual or ribbon? I think we drop It from intro if not … Define once"
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1428"
+      "note": "from owner-rulings.md line 1430"
     }
   ],
   "summary": "The archimedean 4-tuple (C, Θ, G, S) is defined once, with its motivation, in `ex:c-quantum-universe`; every other block that uses it links the tuple there",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1428",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1430",
   "tags": {
     "roles": [
       "adjudicator",

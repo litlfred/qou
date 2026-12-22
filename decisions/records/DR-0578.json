@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L931",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L931",
+      "ref": "docs/coordination/owner-rulings.md#L933",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L933",
       "quote": "Switch to 2, 4, 6 (Rec.) … Retire it as a record (Rec.) … excise/fix up/resove old languange in paper. no one needs to be confused with old content."
     }
   ],
@@ -57,7 +57,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 931"
+      "note": "from owner-rulings.md line 933"
     }
   ],
   "duplicateOf": "DR-0566",
@@ -65,7 +65,7 @@
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L931",
+  "targetLabel": "docs/coordination/owner-rulings.md#L933",
   "tags": {
     "roles": [
       "adjudicator",

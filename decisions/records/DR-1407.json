@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1454",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1454",
+      "ref": "docs/coordination/owner-rulings.md#L1456",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1456",
       "quote": "Merge both and re-pin"
     }
   ],
@@ -78,14 +78,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1454"
+      "note": "from owner-rulings.md line 1456"
     }
   ],
   "summary": "Merge the phone-layout platform PRs (cat-harness-tools #2669, folio-assistant-core #982) and re-pin qou to them",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1454",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1456",
   "tags": {
     "roles": [
       "adjudicator",

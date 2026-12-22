@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1343",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1343",
+      "ref": "docs/coordination/owner-rulings.md#L1345",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1345",
       "quote": "Typed Prop + non-vacuity witness"
     }
   ],
@@ -116,14 +116,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1343"
+      "note": "from owner-rulings.md line 1345"
     }
   ],
   "summary": "Every conjecture carrier that asserts nothing, or asserts its claim only of caller-supplied objects, is rewritten as a typed `def … : Prop` over the corpus objects, kept a…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1343",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1345",
   "tags": {
     "roles": [
       "adjudicator",

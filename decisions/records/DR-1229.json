@@ -41,8 +41,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1188",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1188",
+      "ref": "docs/coordination/owner-rulings.md#L1190",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1190",
       "quote": "Restate, no Matrix (Recommended)"
     }
   ],
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1188"
+      "note": "from owner-rulings.md line 1190"
     }
   ],
   "summary": "#13407: restate the spin–isospin trace lemmas without the coordinate matrix type (stage T4), as fixed-point counts on the spin × isospin basis; no baseline admission",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1188",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1190",
   "tags": {
     "roles": [
       "adjudicator",

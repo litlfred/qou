@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L530",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L530"
+      "ref": "docs/coordination/owner-rulings.md#L532",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L532"
     }
   ],
   "effects": [
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 530"
+      "note": "from owner-rulings.md line 532"
     }
   ],
   "summary": "Seeding the `pyhecke-native` wheel cache is opt-in",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L530",
+  "targetLabel": "docs/coordination/owner-rulings.md#L532",
   "tags": {
     "roles": [
       "adjudicator",

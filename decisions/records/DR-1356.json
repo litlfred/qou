@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L170",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L170",
+      "ref": "docs/coordination/owner-rulings.md#L172",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L172",
       "quote": "Restate Jimbo over End first"
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 170"
+      "note": "from owner-rulings.md line 172"
     }
   ],
   "summary": "The `𝔰𝔩₃` Jimbo realisation of the `A₂` tower is restated over `Module.End` (basis-free) before the tower lands; the thin `Matrix` instance file is not admitted",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L170",
+  "targetLabel": "docs/coordination/owner-rulings.md#L172",
   "tags": {
     "roles": [
       "adjudicator",

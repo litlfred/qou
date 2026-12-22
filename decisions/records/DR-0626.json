@@ -40,8 +40,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L959",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L959",
+      "ref": "docs/coordination/owner-rulings.md#L961",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L961",
       "quote": "A. Name it U-1, a Reading … Need reason for this. Electron does not interact … Leave open, record both"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 959"
+      "note": "from owner-rulings.md line 961"
     }
   ],
   "summary": "E₀ = m_e/(q(q−1)) is labelled convention U-1 (electron weight e_E = q(q−1)), a Reading, not a derivation; both classical limits of Q_β are recorded and the choice between them…",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L959",
+  "targetLabel": "docs/coordination/owner-rulings.md#L961",
   "tags": {
     "roles": [
       "adjudicator",

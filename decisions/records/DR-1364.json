@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L196",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L196"
+      "ref": "docs/coordination/owner-rulings.md#L198",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L198"
     },
     {
       "kind": "card",
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 196"
+      "note": "from owner-rulings.md line 198"
     }
   ],
   "summary": "PR #13870 (Karoubi(TL) M7–M8: fibre functor ρ, comodule maps, quantum Schur–Weyl fullness) goes to review now; M9 (complete reducibility, then the equivalence) continues on a new…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L196",
+  "targetLabel": "docs/coordination/owner-rulings.md#L198",
   "tags": {
     "roles": [
       "adjudicator",

@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1191",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1191",
+      "ref": "docs/coordination/owner-rulings.md#L1193",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1193",
       "quote": "please make sure intro is updated... key results are too long.. need to be more punchy., also they dont say anything on SM; new results have come in may need to tweak philos ramblings. also there SU2 is introduced before G. which is weid.; abstract needs update; chapter overviews need refersh; PBS Spacetime audience … PBS SpaceTime = dont get hung up in jargon. … also need that the N table comes int he physics section. the math resutlts table donest explain well current state vs new qou state … the intro should give a very brief explaination why SM has 36 terms"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1191"
+      "note": "from owner-rulings.md line 1193"
     }
   ],
   "summary": "Refresh the introduction for a PBS Spacetime reader: punchier key results that cover the Standard Model, $G$ before $\\mathrm{SU}(2)$ in the ramblings, a new abstract and chapter…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1191",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1193",
   "tags": {
     "roles": [
       "adjudicator",

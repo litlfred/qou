@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L953",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L953",
+      "ref": "docs/coordination/owner-rulings.md#L955",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L955",
       "quote": "Keep open, research slots … probe - colour content … see what you can derive... use knot particle operation tables … and graph/edge view"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 953"
+      "note": "from owner-rulings.md line 955"
     }
   ],
   "summary": "Meson vs electron mass: keep open, research the strand-slot (colour) reading",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L953",
+  "targetLabel": "docs/coordination/owner-rulings.md#L955",
   "tags": {
     "roles": [
       "adjudicator",

@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1462",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1462",
+      "ref": "docs/coordination/owner-rulings.md#L1464",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1464",
       "quote": "Catalogue, with a JSON Schema … Fix all the issues you can. How do you propose to resolve?"
     },
     {
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1462"
+      "note": "from owner-rulings.md line 1464"
     }
   ],
   "summary": "`crates/qou-particles/catalogue.json` is the one source of particle data, validated by `schemas/particle-catalogue/particle-catalogue.schema.json`; the knot-particle dictionary…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1462",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1464",
   "tags": {
     "roles": [
       "adjudicator",

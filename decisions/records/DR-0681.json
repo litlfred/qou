@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1081",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1081"
+      "ref": "docs/coordination/owner-rulings.md#L1083",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1083"
     }
   ],
   "effects": [
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1081"
+      "note": "from owner-rulings.md line 1083"
     }
   ],
   "summary": "mathlib4 volumes: woven prose, glossary links (never straight to Lean), module tables without blank Subjects, header \"mathlib4: Vol",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1081",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1083",
   "tags": {
     "roles": [
       "adjudicator",

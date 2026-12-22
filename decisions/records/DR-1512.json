@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1393",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1393"
+      "ref": "docs/coordination/owner-rulings.md#L1395",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1395"
     }
   ],
   "effects": [
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1393"
+      "note": "from owner-rulings.md line 1395"
     }
   ],
   "summary": "The colour sheets are an orthonormal frame of the SO(3) vector representation; spin one half is then proved not to occur (the centre of SU(2)); the h^4 question is split off",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1393",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1395",
   "tags": {
     "roles": [
       "adjudicator",

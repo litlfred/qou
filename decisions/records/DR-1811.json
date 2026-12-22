@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1644",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1644",
+      "ref": "docs/coordination/owner-rulings.md#L1646",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1646",
       "quote": "Draft PR: both results"
     },
     {
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1644"
+      "note": "from owner-rulings.md line 1646"
     }
   ],
   "summary": "CKM bridge 2 becomes a proposition (the rank-two fibre is the S₅-multiplicity plane of H¹(Bring)) and bridge 1 gets a no-go remark; bridge 1 wording changes to X = rJ",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1644",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1646",
   "tags": {
     "roles": [
       "adjudicator",

@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L790",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L790",
+      "ref": "docs/coordination/owner-rulings.md#L792",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L792",
       "quote": "Merge authority for another 6 hours"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 790"
+      "note": "from owner-rulings.md line 792"
     }
   ],
   "summary": "Merge authority renewed for 6 hours",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L790",
+  "targetLabel": "docs/coordination/owner-rulings.md#L792",
   "tags": {
     "roles": [
       "adjudicator",

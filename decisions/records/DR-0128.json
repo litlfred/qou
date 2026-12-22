@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L569",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L569",
+      "ref": "docs/coordination/owner-rulings.md#L571",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L571",
       "quote": "dedicate child sibling to do stabilization epics that work on compute/derivations … take over stale agents … take over anything not touched > 1 hrs that is for compute or derivation … use lean cache, build iteratively"
     }
   ],
@@ -49,14 +49,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 569"
+      "note": "from owner-rulings.md line 571"
     }
   ],
   "summary": "A dedicated child session works the stabilization epics' compute and derivation items, and takes over stale compute/derivation work after 1 hour",
   "createdAt": "2026-11-24",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L569",
+  "targetLabel": "docs/coordination/owner-rulings.md#L571",
   "tags": {
     "roles": [
       "adjudicator",

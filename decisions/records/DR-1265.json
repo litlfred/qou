@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1259",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1259"
+      "ref": "docs/coordination/owner-rulings.md#L1261",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1261"
     }
   ],
   "effects": [
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1259"
+      "note": "from owner-rulings.md line 1261"
     }
   ],
   "summary": "The Type-B (2,1) muon row is Conditional, not Derived",
   "createdAt": "2026-12-12",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1259",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1261",
   "tags": {
     "roles": [
       "adjudicator",

@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1328",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1328",
+      "ref": "docs/coordination/owner-rulings.md#L1330",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1330",
       "quote": "Split by first letter"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1328"
+      "note": "from owner-rulings.md line 1330"
     }
   ],
   "summary": "A layer's glossary page that outgrows its 1 MB budget is split by the first letter of the label into fixed ranges, the layer's URL becoming a landing page that links its parts",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1328",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1330",
   "tags": {
     "roles": [
       "adjudicator",

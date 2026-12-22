@@ -1,19 +1,14 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1908",
+  "id": "DR-2009",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "The discrete energy and circulation laws join the fluid chapter, and `def:q-navier-stokes` takes δ_q as minus the adjoint of d_q",
-  "decides": "Fix the friction sign when I add the energy result?",
-  "statement": "The discrete energy and circulation laws join the fluid chapter, and `def:q-navier-stokes` takes δ_q as minus the adjoint of d_q.",
+  "kind": "ruling",
+  "title": "Reading (b) of `prop:confinement-universality` (universality over the photon states that produce the nucleon flavours) is retired to the Recycle Bin; the block keeps reading (a)…",
+  "decides": "Reading (b) of `prop:confinement-universality` (universality over the photon states that produce the nucleon flavours) is retired to the Recycle Bin; the block keeps reading (a)…",
+  "statement": "Reading (b) of `prop:confinement-universality` (universality over the photon states that produce the nucleon flavours) is retired to the Recycle Bin; the block keeps reading (a), true by construction.",
   "topics": [
-    "lean",
-    "merge",
-    "pull-requests",
-    "beans",
     "decision-cards",
-    "paper",
-    "terminology"
+    "swarm"
   ],
   "participants": [
     {
@@ -31,43 +26,27 @@
   ],
   "options": [
     {
-      "label": "Add it and fix the sign",
+      "label": "Retire (b) to fsh-guts",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1636",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1636",
-      "quote": "Add it and fix the sign"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgNHi2CCFXHDj7JFSZPraKjB"
+      "ref": "docs/coordination/owner-rulings.md#L17",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L17",
+      "quote": "Retire (b) to fsh-guts"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-lke8"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-9lxj"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-dvfy"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-ep3y"
+      "ref": "qou-33tf"
     },
     {
       "kind": "file",
-      "ref": "thread \"Keep working the backlog\""
+      "ref": "`fsh-guts/retired-readings/knots-particles-confinement/confinement-universality-reading-b.md`; work item `qou-33tf`"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -84,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1636"
+      "note": "from owner-rulings.md line 17"
     }
   ],
-  "summary": "The discrete energy and circulation laws join the fluid chapter, and `def:q-navier-stokes` takes δ_q as minus the adjoint of d_q",
+  "summary": "Reading (b) of `prop:confinement-universality` (universality over the photon states that produce the nucleon flavours) is retired to the Recycle Bin; the block keeps reading (a)…",
   "createdAt": "2026-12-22",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1636",
+  "targetLabel": "docs/coordination/owner-rulings.md#L17",
   "tags": {
     "roles": [
       "adjudicator",

@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1350",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1350"
+      "ref": "docs/coordination/owner-rulings.md#L1352",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1352"
     }
   ],
   "effects": [
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1350"
+      "note": "from owner-rulings.md line 1352"
     }
   ],
   "summary": "The last old decimal `q = 1.1097` in the paper, in the jet-stratified benchmark remark, is re-pointed to the production `q_0 = 1.109978595642739…` (CODATA 2022 muon pin), together…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1350",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1352",
   "tags": {
     "roles": [
       "adjudicator",

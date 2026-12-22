@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L138",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L138",
+      "ref": "docs/coordination/owner-rulings.md#L140",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L140",
       "quote": "Lean + proposition block … what can you derive of these assertions... formalize first!"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 138"
+      "note": "from owner-rulings.md line 140"
     }
   ],
   "summary": "The large-A FCC missing-bond stiffness (gap 1) goes in as a draft math PR: ring-first Lean with the circle-mean moments as the one archimedean step, a proposition block with…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L138",
+  "targetLabel": "docs/coordination/owner-rulings.md#L140",
   "tags": {
     "roles": [
       "adjudicator",

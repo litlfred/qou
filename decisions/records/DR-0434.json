@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L802",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L802",
+      "ref": "docs/coordination/owner-rulings.md#L804",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L804",
       "quote": "I want you to prioritize chipping away at the the polylog mass Tower 9 billion Stokes and derivation gaps. Fill in everything that you can … Non-abelian Stokes"
     }
   ],
@@ -50,14 +50,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 802"
+      "note": "from owner-rulings.md line 804"
     }
   ],
   "summary": "Prioritise the polylog mass-tower gaps, binding, and non-abelian Stokes",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L802",
+  "targetLabel": "docs/coordination/owner-rulings.md#L804",
   "tags": {
     "roles": [
       "adjudicator",

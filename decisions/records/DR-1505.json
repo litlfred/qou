@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1386",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1386"
+      "ref": "docs/coordination/owner-rulings.md#L1388",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1388"
     }
   ],
   "effects": [
@@ -74,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1386"
+      "note": "from owner-rulings.md line 1388"
     }
   ],
   "summary": "Of the 13 Lean-formalisation beans in milestone-drain slice 01, the five whose result block already cites its proof from the literature (qou-76q6, qou-aguv, qou-w8z3, qou-xes2…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1386",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1388",
   "tags": {
     "roles": [
       "adjudicator",

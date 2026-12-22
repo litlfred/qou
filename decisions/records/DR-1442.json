@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L126",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L126",
+      "ref": "docs/coordination/owner-rulings.md#L128",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L128",
       "quote": "A: exact, build sl2 layer … Finite algebra first"
     }
   ],
@@ -101,14 +101,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 126"
+      "note": "from owner-rulings.md line 128"
     }
   ],
   "summary": "Cited module-level results (SU(2)/sl₂ Clebsch–Gordan, Sym²(V₁) ≅ V₀ ⊕ V₂, Λ² decompositions, spin labels) are formalised exactly as cited, on a small sl₂ / U_q(sl₂) module layer…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L126",
+  "targetLabel": "docs/coordination/owner-rulings.md#L128",
   "tags": {
     "roles": [
       "adjudicator",

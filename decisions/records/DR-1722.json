@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1597",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1597",
+      "ref": "docs/coordination/owner-rulings.md#L1599",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1599",
       "quote": "Reatat with End? … Module.End with adjoint"
     },
     {
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1597"
+      "note": "from owner-rulings.md line 1599"
     }
   ],
   "summary": "NZVolumeCritical drops `Matrix`: the gluing data are `Module.End ℤ (ι → ℤ)` with a dot-product adjoint",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1597",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1599",
   "tags": {
     "roles": [
       "adjudicator",

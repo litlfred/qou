@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1280",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1280"
+      "ref": "docs/coordination/owner-rulings.md#L1282",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1282"
     },
     {
       "kind": "message",
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1280"
+      "note": "from owner-rulings.md line 1282"
     }
   ],
   "summary": "Owner card tap \"Retire N67 (Recommended)\" on \"Retire N67 as derived given N64?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuCmaJMEeL7xkqDmE8bcS7vj`): N67 moves to Retired, derived given N64…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1280",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1282",
   "tags": {
     "roles": [
       "adjudicator",

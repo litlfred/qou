@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1463",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1463",
+      "ref": "docs/coordination/owner-rulings.md#L1465",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1465",
       "quote": "Merge #15421 (Rec.),Fit-audit Stage-T2 (Rec.),Regen scorecard,R-TL M9b … Ratify N64/N66,Reduce N51–N54 fits,Brunnian confinement"
     }
   ],
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1463"
+      "note": "from owner-rulings.md line 1465"
     }
   ],
   "summary": "Act on the 12-01→12-17 main-review flags: merge the aether prose fix, fit-audit the Stage-T2 wave, regenerate the accuracy scorecard, prove R-TL M9b, ratify N64/N66, reduce the…",
   "createdAt": "2026-12-17",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1463",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1465",
   "tags": {
     "roles": [
       "adjudicator",

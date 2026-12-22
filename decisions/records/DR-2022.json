@@ -1,16 +1,16 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1916",
+  "id": "DR-2022",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Admit `QOU/Algebra/BlockDetProd.lean` and `QOU/Algebra/TwoTermTorsion.lean` to the pre-transcription baseline at stage T3 (basis-free determinants over a commutative ring), and…",
-  "decides": "Admit `QOU/Algebra/BlockDetProd.lean` and `QOU/Algebra/TwoTermTorsion.lean` to the pre-transcription baseline at stage T3 (basis-free determinants over a commutative ring), and…",
-  "statement": "Admit `QOU/Algebra/BlockDetProd.lean` and `QOU/Algebra/TwoTermTorsion.lean` to the pre-transcription baseline at stage T3 (basis-free determinants over a commutative ring), and merge PR 17434.",
+  "title": "Retire the legacy opaque-real section of `cat_descended_is_base_mass.lean` to fsh-guts, and add to `prop:spectral-sequence-collapse` the sentence that the vanishing is a property…",
+  "decides": "Retire the legacy opaque-real section of `cat_descended_is_base_mass.lean` to fsh-guts, and add to `prop:spectral-sequence-collapse` the sentence that the vanishing is a property…",
+  "statement": "Retire the legacy opaque-real section of `cat_descended_is_base_mass.lean` to fsh-guts, and add to `prop:spectral-sequence-collapse` the sentence that the vanishing is a property of the finite algebra (affine Hecke Hochschild homology is nonzero in every degree, `rem:affine-hecke-homology-prior-art`).",
   "topics": [
     "lean",
-    "merge",
-    "pull-requests",
-    "decision-cards"
+    "beans",
+    "decision-cards",
+    "mass"
   ],
   "participants": [
     {
@@ -31,31 +31,31 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L1683",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1683",
-      "quote": "Admit at T3 and merge"
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1683",
+      "quote": "Do both"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQ87G73hJ1ZK9aj816Npm82"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJDAsTA7fyjLMgkhbXDbjJr"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#17433",
-      "url": "https://github.com/litlfred/qou/pull/17433"
+      "ref": "#17560",
+      "url": "https://github.com/litlfred/qou/pull/17560"
     },
     {
       "kind": "bean",
-      "ref": "qou-i7ip"
+      "ref": "qou-0w3s"
     },
     {
       "kind": "bean",
-      "ref": "qou-wdkt"
+      "ref": "qou-siin"
     },
     {
       "kind": "file",
-      "ref": "beans qou-i7ip, qou-wdkt; issue #17433"
+      "ref": "beans qou-0w3s, qou-siin; PR #17560"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -75,7 +75,7 @@
       "note": "from owner-rulings.md line 1683"
     }
   ],
-  "summary": "Admit `QOU/Algebra/BlockDetProd.lean` and `QOU/Algebra/TwoTermTorsion.lean` to the pre-transcription baseline at stage T3 (basis-free determinants over a commutative ring), and…",
+  "summary": "Retire the legacy opaque-real section of `cat_descended_is_base_mass.lean` to fsh-guts, and add to `prop:spectral-sequence-collapse` the sentence that the vanishing is a property…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
@@ -105,7 +105,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "17433",
+        "id": "17560",
         "provider": "github",
         "repo": "litlfred/qou"
       }

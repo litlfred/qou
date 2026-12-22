@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L472",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L472",
+      "ref": "docs/coordination/owner-rulings.md#L474",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L474",
       "quote": "Things need to have quantum dimensions. Quanta tetrahedra all of the vertex operators need to be evaluated closely to make sure that they're not assumed to be commutative … cehck didnt miss a non-comm factor somewhere"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 472"
+      "note": "from owner-rulings.md line 474"
     }
   ],
   "summary": "Quantities carry quantum dimensions, and vertex operators, quantum tetrahedra (6j symbols) and braid words are never assumed to commute",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L472",
+  "targetLabel": "docs/coordination/owner-rulings.md#L474",
   "tags": {
     "roles": [
       "adjudicator",

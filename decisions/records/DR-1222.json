@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L467",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L467",
+      "ref": "docs/coordination/owner-rulings.md#L469",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L469",
       "quote": "use templates to help have a nicer intercace to collect feedback for issue. each feedback type skilll w/ contract, tool github issue … coding languages are jsut tages... why need separate form? this is to report an issue, not a fix. a fix goes in a PR … panel should have nice UI for (semi)strucutured input that then gets sent to githun issue w/ template"
     },
     {
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 467"
+      "note": "from owner-rulings.md line 469"
     }
   ],
   "summary": "The site's feedback panel collects reader feedback as GitHub issues through issue forms; one code form for every language; issue-policy lets the panel's question, error-report and…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L467",
+  "targetLabel": "docs/coordination/owner-rulings.md#L469",
   "tags": {
     "roles": [
       "adjudicator",

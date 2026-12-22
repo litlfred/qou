@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L55",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L55",
+      "ref": "docs/coordination/owner-rulings.md#L57",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L57",
       "quote": "Can we show that the WIC time step is really just the sub plank time step scale? Just going down the Q to the k Tower rather than up"
     }
   ],
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 55"
+      "note": "from owner-rulings.md line 57"
     }
   ],
   "summary": "Show that the Wick time step is the sub-Planck step: going down the q^k tower rather than up",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L55",
+  "targetLabel": "docs/coordination/owner-rulings.md#L57",
   "tags": {
     "roles": [
       "adjudicator",

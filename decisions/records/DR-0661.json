@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L995",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L995",
+      "ref": "docs/coordination/owner-rulings.md#L997",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L997",
       "quote": "Adopt all families as drafted"
     },
     {
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 995"
+      "note": "from owner-rulings.md line 997"
     }
   ],
   "summary": "Conjectures are stated on cuts; the cut forms are the primary statements, the real-number forms are proved-equivalent views",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L995",
+  "targetLabel": "docs/coordination/owner-rulings.md#L997",
   "tags": {
     "roles": [
       "adjudicator",

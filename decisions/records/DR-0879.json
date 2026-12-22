@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1145",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1145",
+      "ref": "docs/coordination/owner-rulings.md#L1147",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1147",
       "quote": "Flip order and repoint both … Instanton's dq becomes the paper's π_V∘d, its users are re-checked, and the exists/unique blocks cite the new universal-property theorems."
     },
     {
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1145"
+      "note": "from owner-rulings.md line 1147"
     }
   ],
   "summary": "`CategoricalQExtDeriv.dq` uses the paper's order `q⁻¹ d + (1 − q⁻¹) π_V ∘ d` (Lean `d ≫ π_V`), and the exists/unique blocks cite the universal-property theorems",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1145",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1147",
   "tags": {
     "roles": [
       "adjudicator",

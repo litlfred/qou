@@ -1,16 +1,17 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1912",
+  "id": "DR-2019",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Chern–Simons invariants have depth 2, not 3, everywhere in the paper: Vol + i CS is one dilogarithm value (Neumann 2004)",
-  "decides": "Chern–Simons invariants have depth 2, not 3, everywhere in the paper: Vol + i CS is one dilogarithm value (Neumann 2004)",
-  "statement": "Chern–Simons invariants have depth 2, not 3, everywhere in the paper: Vol + i CS is one dilogarithm value (Neumann 2004). They no longer count as evidence for depth 3 on chiral pairs (two-filtration bridge), for Goncharov at zeta_5, or as a realisation of Cl_3(2 pi/5).",
+  "title": "Replace conj:q-dilogarithm-unique (the five-term relation has a rank-one module of solutions) by its refutation, prop:five-term-not-rank-one; the q-dilogarithm is no longer called…",
+  "decides": "Replace conj:q-dilogarithm-unique (the five-term relation has a rank-one module of solutions) by its refutation, prop:five-term-not-rank-one; the q-dilogarithm is no longer called…",
+  "statement": "Replace conj:q-dilogarithm-unique (the five-term relation has a rank-one module of solutions) by its refutation, prop:five-term-not-rank-one; the q-dilogarithm is no longer called unique; the old conjecture and its sketch are in fsh-guts.",
   "topics": [
+    "pull-requests",
     "beans",
     "decision-cards",
-    "paper",
-    "rh",
+    "conjectures",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -31,19 +32,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1666",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1666",
-      "quote": "Correct it everywhere"
+      "ref": "docs/coordination/owner-rulings.md#L1665",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1665",
+      "quote": "Replace it with the refutation"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3y9YhigJeJ33QiXPt2V8mk"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4WzyLGRYFQf1UXAy1WUBJJ"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-k63a"
+      "ref": "qou-4vnx"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -60,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1666"
+      "note": "from owner-rulings.md line 1665"
     }
   ],
-  "summary": "Chern–Simons invariants have depth 2, not 3, everywhere in the paper: Vol + i CS is one dilogarithm value (Neumann 2004)",
+  "summary": "Replace conj:q-dilogarithm-unique (the five-term relation has a rank-one module of solutions) by its refutation, prop:five-term-not-rank-one; the q-dilogarithm is no longer called…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1666",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1665",
   "tags": {
     "roles": [
       "adjudicator",

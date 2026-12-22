@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L236",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L236",
+      "ref": "docs/coordination/owner-rulings.md#L238",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L238",
       "quote": "Restate for the pure power y^T"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 236"
+      "note": "from owner-rulings.md line 238"
     }
   ],
   "summary": "`prop:fold-level-ladder-scaling` part 5 is restated for the pure power `y^T`",
   "createdAt": "2026-12-08",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L236",
+  "targetLabel": "docs/coordination/owner-rulings.md#L238",
   "tags": {
     "roles": [
       "adjudicator",

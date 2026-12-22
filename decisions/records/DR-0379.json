@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L747",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L747",
+      "ref": "docs/coordination/owner-rulings.md#L749",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L749",
       "quote": "in the mass tower formula what are we doing now going from cat defintion, to na-stokes to formula? ar we doing pexp/polylogs? exlpain step by step. maybe missing something obviosh … Fold into F3c"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 747"
+      "note": "from owner-rulings.md line 749"
     }
   ],
   "summary": "Derive the M_tower polylog from the categorical path-ordered product; folded into F3c",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L747",
+  "targetLabel": "docs/coordination/owner-rulings.md#L749",
   "tags": {
     "roles": [
       "adjudicator",

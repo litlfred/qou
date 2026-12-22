@@ -25,8 +25,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1085",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1085"
+      "ref": "docs/coordination/owner-rulings.md#L1087",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1087"
     }
   ],
   "effects": [
@@ -49,14 +49,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1085"
+      "note": "from owner-rulings.md line 1087"
     }
   ],
   "summary": "INDEX.md is user-authored; README.md is generated from it; landing pages list rendered standard pages; \"what changed from main\" only on feature builds; key results in plain…",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1085",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1087",
   "tags": {
     "roles": [
       "adjudicator",

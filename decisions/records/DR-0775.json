@@ -48,8 +48,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L275",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L275",
+      "ref": "docs/coordination/owner-rulings.md#L277",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L277",
       "quote": "Caveat now, restate block by block"
     },
     {
@@ -81,14 +81,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 275"
+      "note": "from owner-rulings.md line 277"
     }
   ],
   "summary": "The five conjectures whose own notes call them superseded (bean `qou-z4ti`) get a dated superseded caveat now; each is then restated block by block on its own card, starting with…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L275",
+  "targetLabel": "docs/coordination/owner-rulings.md#L277",
   "tags": {
     "roles": [
       "adjudicator",

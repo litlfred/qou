@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L390",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L390",
+      "ref": "docs/coordination/owner-rulings.md#L392",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L392",
       "quote": "make it not a project instruction but a KG process instruction. NO PROJECT MEMORY.... put in KG … for what cannot be moved to algenraic side, i would rather have one non-constructivist axiom that the other results dervice from ... (like the strngulation pattern in software development, add to processes for KG management....)"
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 390"
+      "note": "from owner-rulings.md line 392"
     }
   ],
   "summary": "Agent process rules live in the knowledge graph (KG), not in project instructions or project memory",
   "createdAt": "2026-11-27",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L390",
+  "targetLabel": "docs/coordination/owner-rulings.md#L392",
   "tags": {
     "roles": [
       "adjudicator",

@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1321",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1321",
+      "ref": "docs/coordination/owner-rulings.md#L1323",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1323",
       "quote": "Approve, build it in the repo"
     },
     {
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1321"
+      "note": "from owner-rulings.md line 1323"
     }
   ],
   "summary": "The torus-at-q simulator mockup is approved and built in the repo (simulators/torus_at_q.html on the shared API, mpmath snapshot generator, provenance)",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1321",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1323",
   "tags": {
     "roles": [
       "adjudicator",

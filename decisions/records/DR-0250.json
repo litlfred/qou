@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L355",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L355",
+      "ref": "docs/coordination/owner-rulings.md#L357",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L357",
       "quote": "fix all voice wantings dispatch. also esnure aligned to lean … and result statmet … swarm multi agents"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 355"
+      "note": "from owner-rulings.md line 357"
     }
   ],
   "summary": "Narrative proofs: every voice finding is fixed by an agent swarm, and each proof is checked against its result statement and its Lean declaration",
   "createdAt": "2026-11-29",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L355",
+  "targetLabel": "docs/coordination/owner-rulings.md#L357",
   "tags": {
     "roles": [
       "adjudicator",

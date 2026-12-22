@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L936",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L936",
+      "ref": "docs/coordination/owner-rulings.md#L938",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L938",
       "quote": "Apply all 6"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 936"
+      "note": "from owner-rulings.md line 938"
     }
   ],
   "summary": "The six content edits proposed by the γγ gap audits are applied",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L936",
+  "targetLabel": "docs/coordination/owner-rulings.md#L938",
   "tags": {
     "roles": [
       "adjudicator",

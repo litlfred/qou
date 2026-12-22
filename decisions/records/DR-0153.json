@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L586",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L586",
+      "ref": "docs/coordination/owner-rulings.md#L588",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L588",
       "quote": "(improve swarm managem,etc. process, when passing to child sibling, then give them the porcess/task they are enging in , their role, your role. this should be a part of general agent to agenet communication use by swarm/merge managers, etc. .)"
     }
   ],
@@ -48,14 +48,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 586"
+      "note": "from owner-rulings.md line 588"
     }
   ],
   "summary": "Every agent-to-agent handoff opens with a handoff envelope: PROCESS / TASK, YOUR ROLE, MY ROLE",
   "createdAt": "2026-11-25",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L586",
+  "targetLabel": "docs/coordination/owner-rulings.md#L588",
   "tags": {
     "roles": [
       "adjudicator",

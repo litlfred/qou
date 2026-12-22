@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1461",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1461",
+      "ref": "docs/coordination/owner-rulings.md#L1463",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1463",
       "quote": "Add all, statuses as ruled"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1461"
+      "note": "from owner-rulings.md line 1463"
     }
   ],
   "summary": "Add the missing particle definitions: `def:higgs-field` (σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃, closure 4₁, identification Open); charm, bottom and top quark as defined terms with Lean names; plain…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1461",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1463",
   "tags": {
     "roles": [
       "adjudicator",

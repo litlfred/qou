@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1397",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1397"
+      "ref": "docs/coordination/owner-rulings.md#L1399",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1399"
     }
   ],
   "effects": [
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1397"
+      "note": "from owner-rulings.md line 1399"
     }
   ],
   "summary": "An interaction is a U_q(sl_2)-module map between tensor powers; item 3 holds with tangles (Temperley-Lieb, cited); braid words alone change no quantum number",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1397",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1399",
   "tags": {
     "roles": [
       "adjudicator",

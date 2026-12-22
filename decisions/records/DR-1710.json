@@ -41,8 +41,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L77",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L77",
+      "ref": "docs/coordination/owner-rulings.md#L79",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L79",
       "quote": "Open PR as drafted"
     }
   ],
@@ -84,14 +84,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 77"
+      "note": "from owner-rulings.md line 79"
     }
   ],
   "summary": "The weight-0 search for the proton's 12 is recorded in the paper as a remark beside `prop:proton-identity-second-mass-functional`: the pole term contributes only multiples of the…",
   "createdAt": "2026-12-20",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L77",
+  "targetLabel": "docs/coordination/owner-rulings.md#L79",
   "tags": {
     "roles": [
       "adjudicator",

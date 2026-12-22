@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1410",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1410",
+      "ref": "docs/coordination/owner-rulings.md#L1412",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1412",
       "quote": "A. Restate in the open PR"
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1410"
+      "note": "from owner-rulings.md line 1412"
     }
   ],
   "summary": "Electron shells are indexed by characters",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1410",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1412",
   "tags": {
     "roles": [
       "adjudicator",

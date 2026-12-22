@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L958",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L958",
+      "ref": "docs/coordination/owner-rulings.md#L960",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L960",
       "quote": "All three … condense N1-29 table"
     },
     {
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 958"
+      "note": "from owner-rulings.md line 960"
     }
   ],
   "summary": "Named choices N1–N29: three closures; register condensed and grouped",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L958",
+  "targetLabel": "docs/coordination/owner-rulings.md#L960",
   "tags": {
     "roles": [
       "adjudicator",

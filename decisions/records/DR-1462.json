@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L147",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L147",
+      "ref": "docs/coordination/owner-rulings.md#L149",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L149",
       "quote": "Move files, keep :val, re-scope rest"
     }
   ],
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 147"
+      "note": "from owner-rulings.md line 149"
     }
   ],
   "summary": "The rest of the October 2026 migration plan: generated and evidence files move off main to their branch stores (the Recycle Bin `cat/cat-harness/fsh-guts`, copied byte for byte…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L147",
+  "targetLabel": "docs/coordination/owner-rulings.md#L149",
   "tags": {
     "roles": [
       "adjudicator",

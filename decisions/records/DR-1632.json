@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1516",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1516",
+      "ref": "docs/coordination/owner-rulings.md#L1518",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1518",
       "quote": "Yes, plus Lean and prior art … PR moves row 623 from Selected to Open with spread 0.2249–0.2444 over 16 admissible rows, adds the M_U-free B-test formula, fixes F2 wording … adds the B-test, q-trace no-go and Sirlin Lean identities and about 25 missing references"
     },
     {
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1516"
+      "note": "from owner-rulings.md line 1518"
     }
   ],
   "summary": "sin²θ_W(M_Z) two-stage row (ACCURACY Table 3.3a, footnote [16]): the single closest-of-96 value 0.231142 is withdrawn; the row shows the one-loop spread over the 16 structurally…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1516",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1518",
   "tags": {
     "roles": [
       "adjudicator",

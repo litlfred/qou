@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1403",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1403"
+      "ref": "docs/coordination/owner-rulings.md#L1405",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1405"
     }
   ],
   "effects": [
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1403"
+      "note": "from owner-rulings.md line 1405"
     }
   ],
   "summary": "Open a draft math PR for the Lusztig colour-swap proof and the Weinberg trace collapse; the Lusztig identification becomes a proposition",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1403",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1405",
   "tags": {
     "roles": [
       "adjudicator",

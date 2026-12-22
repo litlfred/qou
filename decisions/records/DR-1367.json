@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1303",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1303",
+      "ref": "docs/coordination/owner-rulings.md#L1305",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1305",
       "quote": "Keep modeling choices open. See what we can derive"
     }
   ],
@@ -49,14 +49,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1303"
+      "note": "from owner-rulings.md line 1305"
     }
   ],
   "summary": "Keep modelling choices open; derive what each reading gives",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1303",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1305",
   "tags": {
     "roles": [
       "adjudicator",

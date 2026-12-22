@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L774",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L774",
+      "ref": "docs/coordination/owner-rulings.md#L776",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L776",
       "quote": "do as recommend to push coev"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 774"
+      "note": "from owner-rulings.md line 776"
     }
   ],
   "summary": "Push Coev as late as possible: no theorem uses it; it stays only on named exact-identity conjectures",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L774",
+  "targetLabel": "docs/coordination/owner-rulings.md#L776",
   "tags": {
     "roles": [
       "adjudicator",

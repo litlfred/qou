@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L910",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L910",
+      "ref": "docs/coordination/owner-rulings.md#L912",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L912",
       "quote": "we also have been having defn drift … Yes, one home per term … Yes, but not baryon … i think we need them all in lean, we are proving theromems about them as mathemtical object, if we cant define them properly we have a problemt"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 910"
+      "note": "from owner-rulings.md line 912"
     }
   ],
   "summary": "Definition drift is a glossary-QA finding, and each term has one defining block",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L910",
+  "targetLabel": "docs/coordination/owner-rulings.md#L912",
   "tags": {
     "roles": [
       "adjudicator",

@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1525",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1525",
+      "ref": "docs/coordination/owner-rulings.md#L1527",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1527",
       "quote": "Which algebra carries the neutrino's lepton number: braid group ring or Hecke? … Hecke H2, keep Majorana … Keep clause 1; identify the condensate as the full-twist pairing and state the M_R scale as a named premise."
     },
     {
@@ -74,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1525"
+      "note": "from owner-rulings.md line 1527"
     }
   ],
   "summary": "The neutrino's lepton number is read in the Hecke quotient H₂, not the braid group ring ℤ[B₂]; the neutrino stays Majorana",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1525",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1527",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,16 +1,16 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1910",
+  "id": "DR-2025",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Fourteen more proved results join that pull request, seventeen in all, with their changed statements and the base-ring exception for the genus-2 curves with a symmetry of order 5",
-  "decides": "Fourteen more proved results join that pull request, seventeen in all, with their changed statements and the base-ring exception for the genus-2 curves with a symmetry of order 5",
-  "statement": "Fourteen more proved results join that pull request, seventeen in all, with their changed statements and the base-ring exception for the genus-2 curves with a symmetry of order 5.",
+  "title": "Admit `QOU/Algebra/BlockDetProd.lean` and `QOU/Algebra/TwoTermTorsion.lean` to the pre-transcription baseline at stage T3 (basis-free determinants over a commutative ring), and…",
+  "decides": "Admit `QOU/Algebra/BlockDetProd.lean` and `QOU/Algebra/TwoTermTorsion.lean` to the pre-transcription baseline at stage T3 (basis-free determinants over a commutative ring), and…",
+  "statement": "Admit `QOU/Algebra/BlockDetProd.lean` and `QOU/Algebra/TwoTermTorsion.lean` to the pre-transcription baseline at stage T3 (basis-free determinants over a commutative ring), and merge PR 17434.",
   "topics": [
+    "lean",
     "merge",
     "pull-requests",
-    "decision-cards",
-    "swarm"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -30,24 +30,32 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1642",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1642",
-      "quote": "Add all fourteen"
+      "ref": "docs/coordination/owner-rulings.md#L1686",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1686",
+      "quote": "Admit at T3 and merge"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgANQZcQ8hiNuteLF2TLAxg3"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQ87G73hJ1ZK9aj816Npm82"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#17098",
-      "url": "https://github.com/litlfred/qou/pull/17098"
+      "ref": "#17433",
+      "url": "https://github.com/litlfred/qou/pull/17433"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-i7ip"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-wdkt"
     },
     {
       "kind": "file",
-      "ref": "list and statement changes: https://github.com/litlfred/qou/issues/17098#issuecomment-7953429562"
+      "ref": "beans qou-i7ip, qou-wdkt; issue #17433"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -64,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1642"
+      "note": "from owner-rulings.md line 1686"
     }
   ],
-  "summary": "Fourteen more proved results join that pull request, seventeen in all, with their changed statements and the base-ring exception for the genus-2 curves with a symmetry of order 5",
+  "summary": "Admit `QOU/Algebra/BlockDetProd.lean` and `QOU/Algebra/TwoTermTorsion.lean` to the pre-transcription baseline at stage T3 (basis-free determinants over a commutative ring), and…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1642",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1686",
   "tags": {
     "roles": [
       "adjudicator",
@@ -97,7 +105,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "17098",
+        "id": "17433",
         "provider": "github",
         "repo": "litlfred/qou"
       }

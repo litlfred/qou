@@ -46,8 +46,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1456",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1456",
+      "ref": "docs/coordination/owner-rulings.md#L1458",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1458",
       "quote": "Draft PR, Lean only, to steward … Merge and check if those threads are active. If they're not active then take over"
     },
     {
@@ -85,14 +85,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1456"
+      "note": "from owner-rulings.md line 1458"
     }
   ],
   "summary": "The TL-category instance of the cup-cap loop-value theorem (`QOU.MassTheory.BridgeACupCapTLInstance`) goes to a draft PR, Lean and audit only, merged by the steward after #14294…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1456",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1458",
   "tags": {
     "roles": [
       "adjudicator",

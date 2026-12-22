@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L858",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L858",
+      "ref": "docs/coordination/owner-rulings.md#L860",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L860",
       "quote": "e photon is placed in H₃(q).--> identfyit also as a tangent space?"
     }
   ],
@@ -47,14 +47,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 858"
+      "note": "from owner-rulings.md line 860"
     }
   ],
   "summary": "Photon: identify it also as a tangent space?",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L858",
+  "targetLabel": "docs/coordination/owner-rulings.md#L860",
   "tags": {
     "roles": [
       "adjudicator",

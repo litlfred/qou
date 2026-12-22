@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L536",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L536",
+      "ref": "docs/coordination/owner-rulings.md#L538",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L538",
       "quote": "D1 3, d2 1 2, d3 explore"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 536"
+      "note": "from owner-rulings.md line 538"
     }
   ],
   "summary": "Colour decisions D1–D3 of the colour synthesis",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L536",
+  "targetLabel": "docs/coordination/owner-rulings.md#L538",
   "tags": {
     "roles": [
       "adjudicator",

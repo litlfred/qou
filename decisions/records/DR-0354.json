@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L722",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L722",
+      "ref": "docs/coordination/owner-rulings.md#L724",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L724",
       "quote": "cards here for ?s blcokers merges etc"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 722"
+      "note": "from owner-rulings.md line 724"
     }
   ],
   "summary": "Questions, blockers and merges for the M_tower swarm go to the owner as cards in the lead's session",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L722",
+  "targetLabel": "docs/coordination/owner-rulings.md#L724",
   "tags": {
     "roles": [
       "adjudicator",

@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L124",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L124",
+      "ref": "docs/coordination/owner-rulings.md#L126",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L126",
       "quote": "Draft PR: audit + Lean + label … go"
     },
     {
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 124"
+      "note": "from owner-rulings.md line 126"
     }
   ],
   "summary": "The corpus n–p EM term (`SharedCellCoulomb.emNP`, −0.456 / −0.398 MeV) is a scheme-dependent split of `m_n − m_p`, not a term added to the scored R2 cell: under R2 that cell is…",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L124",
+  "targetLabel": "docs/coordination/owner-rulings.md#L126",
   "tags": {
     "roles": [
       "adjudicator",

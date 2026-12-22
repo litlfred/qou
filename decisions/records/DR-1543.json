@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1433",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1433",
+      "ref": "docs/coordination/owner-rulings.md#L1435",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1435",
       "quote": "abstract missing .. categatio action calculated as tracece via non-abela stokes....., where GS caculcatiosn are the calulcation of crossing energys (or whatever correct languages is)"
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1433"
+      "note": "from owner-rulings.md line 1435"
     }
   ],
   "summary": "The abstract links the tools: the action is the categorical trace of L_q (proved, `categorical_action_exists`); the simplicial non-abelian Stokes theorem (proved) writes loop…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1433",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1435",
   "tags": {
     "roles": [
       "adjudicator",

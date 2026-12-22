@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L419",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L419"
+      "ref": "docs/coordination/owner-rulings.md#L421",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L421"
     }
   ],
   "effects": [
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 419"
+      "note": "from owner-rulings.md line 421"
     }
   ],
   "summary": "The up quark is an unknot strand (a component of the Borromean braid), not a knot type of its own",
   "createdAt": "2026-11-20",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L419",
+  "targetLabel": "docs/coordination/owner-rulings.md#L421",
   "tags": {
     "roles": [
       "adjudicator",

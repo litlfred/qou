@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1434",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1434",
+      "ref": "docs/coordination/owner-rulings.md#L1436",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1436",
       "quote": "we also need to weave in naturalaity of SUq2 emerging, and exlpicy vertex operators for particle interactions viewed as a q^k graph on which tetrahedal folding = GS caculcatiosn = enerfy cacll (or so).... please do a deep review forr legilbity"
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1434"
+      "note": "from owner-rulings.md line 1436"
     }
   ],
   "summary": "The abstract and intro say that SU_q(2) is not put in by hand: under the named fibre-rank assumption the fundamental state space has rank two and its rigidity forces the…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1434",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1436",
   "tags": {
     "roles": [
       "adjudicator",

@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L553",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L553"
+      "ref": "docs/coordination/owner-rulings.md#L555",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L555"
     }
   ],
   "effects": [
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 553"
+      "note": "from owner-rulings.md line 555"
     }
   ],
   "summary": "The landing page points to the web view, PDF, Lean rendering, QA report and so on",
   "createdAt": "2026-11-23",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L553",
+  "targetLabel": "docs/coordination/owner-rulings.md#L555",
   "tags": {
     "roles": [
       "adjudicator",

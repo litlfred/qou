@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1522",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1522",
+      "ref": "docs/coordination/owner-rulings.md#L1524",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1524",
       "quote": "Restate 1 and 3, retire 2 … Pauli witnesses and the others are restated in characters, numbers may move; the seven fitted or retired-form blocks go to fsh-guts."
     },
     {
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1522"
+      "note": "from owner-rulings.md line 1524"
     }
   ],
   "summary": "The remaining net-based blocks of the N26 character rework: Pauli witnesses (family 1) and the restatable blocks (family 3) are restated in characters; the fitted or retired-form…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1522",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1524",
   "tags": {
     "roles": [
       "adjudicator",

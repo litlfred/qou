@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L504",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L504",
+      "ref": "docs/coordination/owner-rulings.md#L506",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L506",
       "quote": "Use cat-harness infra for repo branch cache"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 504"
+      "note": "from owner-rulings.md line 506"
     }
   ],
   "summary": "Cache the `pyhecke-native` wheel on a branch, using cat-harness infra",
   "createdAt": "2026-11-21",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L504",
+  "targetLabel": "docs/coordination/owner-rulings.md#L506",
   "tags": {
     "roles": [
       "adjudicator",

@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L315",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L315",
+      "ref": "docs/coordination/owner-rulings.md#L317",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L317",
       "quote": "3. U_q(sl2)-invariant shells"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 315"
+      "note": "from owner-rulings.md line 317"
     }
   ],
   "summary": "The photon's unobserved wave is q-spherical in the sense of U_q(𝔰𝔩₂)-invariant shells",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L315",
+  "targetLabel": "docs/coordination/owner-rulings.md#L317",
   "tags": {
     "roles": [
       "adjudicator",

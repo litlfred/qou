@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1258",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1258"
+      "ref": "docs/coordination/owner-rulings.md#L1260",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1260"
     }
   ],
   "effects": [
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1258"
+      "note": "from owner-rulings.md line 1260"
     }
   ],
   "summary": "N46 (rank-two weak fibre) stays a conjecture, not an identification",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1258",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1260",
   "tags": {
     "roles": [
       "adjudicator",

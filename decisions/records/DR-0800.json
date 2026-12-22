@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L302",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L302",
+      "ref": "docs/coordination/owner-rulings.md#L304",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L304",
       "quote": "Open PR, item 9 edit after #12785"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 302"
+      "note": "from owner-rulings.md line 304"
     }
   ],
   "summary": "Open the colour-antisymmetriser PR (N30 word factor, antisymmetriser cut and chain, item-9 check); the item-9 ledger edit follows #12785's merge",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L302",
+  "targetLabel": "docs/coordination/owner-rulings.md#L304",
   "tags": {
     "roles": [
       "adjudicator",

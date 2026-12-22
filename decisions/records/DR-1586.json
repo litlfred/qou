@@ -41,8 +41,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1465",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1465",
+      "ref": "docs/coordination/owner-rulings.md#L1467",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1467",
       "quote": "A Canonical + bridges (Recommended)"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1465"
+      "note": "from owner-rulings.md line 1467"
     }
   ],
   "summary": "q-integer and aether-ring carriers: one canonical definition plus bridge lemmas; no existing statement changes and no prose migration",
   "createdAt": "2026-12-17",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1465",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1467",
   "tags": {
     "roles": [
       "adjudicator",

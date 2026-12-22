@@ -43,8 +43,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L82",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L82",
+      "ref": "docs/coordination/owner-rulings.md#L84",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L84",
       "quote": "Keep them uncounted, as on main"
     },
     {
@@ -77,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 82"
+      "note": "from owner-rulings.md line 84"
     }
   ],
   "summary": "PR #14089 (flavour textures): the CKM/PMNS texture choices stay uncounted free factors (register rows F9, F10), as on main; the proposed named choices N55–N58 are not admitted…",
   "createdAt": "2026-12-18",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L82",
+  "targetLabel": "docs/coordination/owner-rulings.md#L84",
   "tags": {
     "roles": [
       "adjudicator",

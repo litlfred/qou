@@ -1,13 +1,15 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1901",
+  "id": "DR-2000",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Both vertex algebras are defined by their presentations; the open question is faithfulness on tensor powers",
-  "decides": "Both vertex algebras are defined by their presentations; the open question is faithfulness on tensor powers",
-  "statement": "Both vertex algebras are defined by their presentations; the open question is faithfulness on tensor powers.",
+  "title": "The atom-braid exterior-algebra claim is false (a one-generator subalgebra is commutative); the binomial ranks are proved for commuting generators in the length-graded Hecke…",
+  "decides": "The atom-braid exterior-algebra claim is false (a one-generator subalgebra is commutative); the binomial ranks are proved for commuting generators in the length-graded Hecke…",
+  "statement": "The atom-braid exterior-algebra claim is false (a one-generator subalgebra is commutative); the binomial ranks are proved for commuting generators in the length-graded Hecke algebra; the source of the helium count stays open.",
   "topics": [
-    "decision-cards"
+    "decision-cards",
+    "conjectures",
+    "knots"
   ],
   "participants": [
     {
@@ -27,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1421",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1421"
+      "ref": "docs/coordination/owner-rulings.md#L1416",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1416"
     }
   ],
   "effects": [
@@ -56,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1421"
+      "note": "from owner-rulings.md line 1416"
     }
   ],
-  "summary": "Both vertex algebras are defined by their presentations; the open question is faithfulness on tensor powers",
+  "summary": "The atom-braid exterior-algebra claim is false (a one-generator subalgebra is commutative); the binomial ranks are proved for commuting generators in the length-graded Hecke…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1421",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1416",
   "tags": {
     "roles": [
       "adjudicator",

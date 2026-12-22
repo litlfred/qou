@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L118",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L118",
+      "ref": "docs/coordination/owner-rulings.md#L120",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L120",
       "quote": "Keep the text, tower stays generic"
     }
   ],
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 118"
+      "note": "from owner-rulings.md line 120"
     }
   ],
   "summary": "`prop:markov-trace-hecke-functional` keeps its text: the tower rules (1)–(5) stay stated on the generic-`h` tower (any `z, h ∈ R`), which presentation C maps into; C carries rules…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L118",
+  "targetLabel": "docs/coordination/owner-rulings.md#L120",
   "tags": {
     "roles": [
       "adjudicator",

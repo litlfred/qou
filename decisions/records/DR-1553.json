@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1443",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1443",
+      "ref": "docs/coordination/owner-rulings.md#L1445",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1445",
       "quote": "Photon first, plain coefficient sum"
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1443"
+      "note": "from owner-rulings.md line 1445"
     }
   ],
   "summary": "Photon threading conventions: the threaded element is the photon's standard representative 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹ on strands 1 to 3, times the hadron braid, in the hadron's…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1443",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1445",
   "tags": {
     "roles": [
       "adjudicator",

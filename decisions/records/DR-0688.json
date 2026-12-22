@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L457",
-      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L457",
+      "ref": "docs/coordination/owner-rulings.md#L459",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L459",
       "quote": "Retire N39"
     }
   ],
@@ -63,7 +63,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 457"
+      "note": "from owner-rulings.md line 459"
     },
     {
       "at": "2026-12-11",
@@ -76,7 +76,7 @@
   "createdAt": "2026-12-05",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L457",
+  "targetLabel": "docs/coordination/owner-rulings.md#L459",
   "tags": {
     "roles": [
       "adjudicator",
