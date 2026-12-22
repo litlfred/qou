@@ -69,13 +69,25 @@ structure SigmaShellAtMagic (K : Type*) where
            / |tr_M(β_K)|`
 
     The class wraps the conjectural identification of `λ_shell`
-    with the staircase partition of `3·A_magic`; the field states the equation pointwise on
-    `data : SigmaShellAtMagic`. Under convention D the identity forces
-    `y_target = 0` at every magic staircase (see the module header). -/
-class SigmaShellFromBetaChainDerivation (K : Type*) [Field K] : Prop where
-  identity : ∀ (data : SigmaShellAtMagic K),
-    data.y_target =
-      data.C_lambda * data.y_lambda * data.abs_chi / data.abs_tr_M
+    with the staircase partition of `3·A_magic`. It is a statement about one
+    given tuple `data`, the shell datum of a magic anchor. It must not be
+    quantified over all tuples: `y_target` is a free entry of the structure, so
+    that form is false (`not_forall_sigmaShell_identity`). Under convention D
+    the identity says exactly `y_target = 0`
+    (`sigmaShell_conventionD_iff_target_eq_zero`). -/
+class SigmaShellFromBetaChainDerivation {K : Type*} [Field K]
+    (data : SigmaShellAtMagic K) : Prop where
+  identity : data.y_target =
+    data.C_lambda * data.y_lambda * data.abs_chi / data.abs_tr_M
+
+/-- The identity cannot hold for every tuple: with `C = 0` and target `1` it
+    reads `1 = 0`. The conjecture is therefore a statement about the shell
+    datum of a magic anchor, not about arbitrary tuples. -/
+theorem not_forall_sigmaShell_identity (K : Type*) [Field K] :
+    ¬ ∀ data : SigmaShellAtMagic K, SigmaShellFromBetaChainDerivation data := by
+  intro h
+  have h1 := (h ⟨2, 0, 0, 0, 0, 1⟩).identity
+  simp at h1
 
 open QOU.SchurWeyl in
 /-- **The staircase σ_shell expression vanishes under convention D.**
@@ -91,5 +103,21 @@ theorem sigma_shell_staircase_vanishes_conventionD {R : Type*} [Field R] (q : R)
     C * ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) mu * chi / t = 0 := by
   rw [ocneanuWeight_conventionD_eq_zero_of_three_rows q hq mu h3]
   simp
+
+open QOU.SchurWeyl in
+/-- **Under convention D the conjecture says that the shell magnitude is zero.**
+
+    If the central weight of the tuple is the Ocneanu weight, at
+    `z_D = q³/(q²+1)`, of a Young diagram with a non-empty third row, then the
+    conjectured identity holds if and only if `y_target = 0`. -/
+theorem sigmaShell_conventionD_iff_target_eq_zero {R : Type*} [Field R] (q : R)
+    (hq : q ^ 2 + 1 ≠ 0) (mu : YoungDiagram) (h3 : 0 < mu.rowLen 2)
+    (data : SigmaShellAtMagic R)
+    (hy : data.y_lambda = ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) mu) :
+    SigmaShellFromBetaChainDerivation data ↔ data.y_target = 0 := by
+  have h0 := sigma_shell_staircase_vanishes_conventionD q hq mu h3
+    data.C_lambda data.abs_chi data.abs_tr_M
+  rw [← hy] at h0
+  exact ⟨fun h => h.identity.trans h0, fun h => ⟨h.trans h0.symm⟩⟩
 
 end QOU.BraidKnot
