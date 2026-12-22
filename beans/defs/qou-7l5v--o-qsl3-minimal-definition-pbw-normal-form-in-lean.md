@@ -34,4 +34,6 @@ Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation
 Thread "Work the backlog, lane 1 of 3 (evening)": step 7, Delta3(qdet3) = qdet3 (x) qdet3, then the quotient O_q(SL3).
 ### Steps 7 and 8 done (local branch wip-oqsl3; copies in /mnt/project-files/backlog-lanes-2026-12-20/)
 `OqMatGroupLike.lean`: `Delta3_qdet3` (Delta(qdet3) = qdet3 (x) qdet3), from the q-alternating row minors `minor2`, `minor3`. `OqSL3.lean`: `mul_cof`, `cof_mul` (x cof = cof x = qdet3), `OqSL3` = O_q(M3)/(qdet3 - 1), `u_mul_v`, `v_mul_u`, `lift`, `comul`, `counit`. Any CommRing, any unit q, standard axioms.
-Next: the antipode as an anti-homomorphism (v satisfies the opposite FRT relations), S^2(u_ij) = q^{2(i-j)} u_ij, then PBW (spanning, independence).
+### Steps 9 to 11 done, 2026-12-22 (same branch and copies)
+`OqCofactorFRT.lean` (minors satisfy the reversed FRT relations), `OqSL3Hopf.lean` (`HopfAlgebra` instance, `antipode_u`, `antipode_antipode_u`: S^2(u_ij) = q^{2(i-j)} u_ij), `OqSL3HaarWeights.lean` (nine generators linearly independent, via explicit dual functionals; `haar_pairing`; `fundamentalWeights`: every normalised bi-invariant functional is an instance of `SU3FundamentalWeights`, so the ratio q^2 is a theorem). Any CommRing, any unit q, standard axioms; no modularity needed.
+Open: existence of the invariant functional; PBW basis (spanning and independence). Waiting on a card for the PR.
