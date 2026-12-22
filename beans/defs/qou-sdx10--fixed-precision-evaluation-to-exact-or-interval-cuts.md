@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T22:21:00Z
+updated_at: 2026-12-22T22:30:00Z
 parent: qou-sdx0
 ---
 
@@ -32,3 +32,4 @@ _2026-12-22T21:57:04Z_ — Batch 7 READY PR #17679 (Refs #17642, head `c24b37051
 _2026-12-22T22:02:12Z_ — Batch 6 READY PR #17683 (Refs #17642, head `458a340817c2`, 20 pure-`precision` scripts [exhausting remaining fast `meson/` + 18 `deltalambda/`] / **20 precision sites -> 0**; cumulative **129 scripts, 160 precision sites -> 0** across 7 PRs, KG-UPDATE PASS). Rolling into Batch 9 (`deltalambda/` + `docs/audits/scripts/` + `computations/` root).
 - **2026-12-22 Batch 8 (`#17698`, head `a9558370ec0d`, Ready):** Drained 25 pure-`precision` `computations/qbeta/` scripts (`qbeta_c3_bar_partner_extractor_breakdown.py`..`qbeta_colour_does_not_license_the_asymmetry_probe.py`) `25 -> 0` (20 witnesses restamped, 18 identical + 2 higher-precision; all QA gates + `KG-UPDATE: PASS`, 0 conflicts). Cumulative `qou-sdx10`: 154 scripts, 185 `precision` sites drained across 8 Ready PRs (`#17643`, `#17646`, `#17647`, `#17671`, `#17672`, `#17679`, `#17683`, `#17698`).
 - **2026-12-22 Batch 9 (`#17707`, head `1cf604b375c1`, Ready):** Drained 24 pure-`precision` scripts (30 `precision` sites -> 0: 6 `docs/audits/scripts/` exhausting all fast scripts, 2 `deltalambda/` M1 tail, 16 top-level `computations/*.py` through `bounded_degree_coordination_genericity_probe.py`; 12 witnesses restamped, all 8 QA gates + `KG-UPDATE: PASS`, 0 conflicts). Cumulative `qou-sdx10`: 178 scripts, 215 `precision` sites drained across 9 Ready PRs (`#17643`, `#17646`, `#17647`, `#17671`, `#17672`, `#17679`, `#17683`, `#17698`, `#17707`).
+- **2026-12-22 Batch 10 (`#17716`, head `88cac4300b2a`, Ready):** Drained 25 pure-`precision` `computations/qbeta/` scripts (`qbeta_cosh_avatar_crossanchor_multicoeff_probe.py`..`qbeta_e0_is_derived_probe.py`) `25 -> 0` (20 witnesses restamped, 15 identical + 3 tightened + 2 U-1 scale refreshed; all QA gates + `KG-UPDATE: PASS`, 0 conflicts). Cumulative `qou-sdx10`: 203 scripts, 240 `precision` sites drained across 10 Ready PRs (`#17643`, `#17646`, `#17647`, `#17671`, `#17672`, `#17679`, `#17683`, `#17698`, `#17707`, `#17716`).
