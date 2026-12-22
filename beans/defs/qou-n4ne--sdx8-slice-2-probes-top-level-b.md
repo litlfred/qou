@@ -1,8 +1,7 @@
 ---
 # qou-n4ne
-$schema: bean/1.0.0
 title: 'sdx8 slice 2/8: exact roots, fits and identifications in probes top-level B (54 files)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-22T17:40:00Z
+updated_at: 2026-12-22T17:30:19Z
 parent: qou-sdx8
 ---
 
@@ -86,3 +85,6 @@ For each producer you change, re-run it from the repo root on your branch and co
 - `computations/probes/qbeta_5two_route39_collision_unique_probe.py`: rootfind 5
 - `computations/probes/qbeta_5two_route40_distribution_factors_probe.py`: rootfind 5
 - `computations/probes/qbeta_5two_route41_ladder_rank_probe.py`: rootfind 3
+
+
+- 2026-12-22 17:35Z claimed by the drum thread (session_01Qmmkt5LeXbk4ouGh7HoCAR), branch claude/sdx8-n4ne-probes-b.
