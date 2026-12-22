@@ -2,13 +2,13 @@
 # qou-vexw
 $schema: bean/1.0.0
 title: The 382-file broken-sibling list predates the v4.24 lambda reservation, so it undercounts
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T11:50:38Z
-updated_at: 2026-12-19T17:45:00Z
+updated_at: 2026-12-22T15:11:51Z
 parent: qou-trd0
 ---
 
@@ -123,3 +123,11 @@ Measurement only, no source changed. Status stays todo: the 11 source errors are
 - The 9 unverifiable files all compile clean once their imports are built. None has a source defect.
 - PR #16050 teaches `scripts/lean-shadow-verify.sh` to rebuild content-block modules (MassEndomorphism.+) and UGB modules into the shadow. Run on the 9 files, the sweep reports `swept 9, RED 0`.
 - Once both PRs merge, nothing on this list is left red. The remaining step is to close this bean after a full re-sweep on main.
+
+## 2026-12-22 — closed: the census was re-run and is zero-red (thread "Drain the stability backlog chores")
+
+Both steps this item asks for are done on main (25651c4f38):
+1. **Re-run the sweep under the current toolchain.** `docs/audits/2026-09-13-every-content-sibling-compiles-zero-red.md` re-ran `scripts/lean-content-sweep.sh` over every content sibling: "=== swept 938, RED 0 ===". Its TSV (`docs/audits/2026-09-13-content-sibling-compile-sweep.tsv`, 938 rows) lists `content/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean` as `0 0` (exit 0, no errors). The toolchain at that commit is `leanprover/lean4:v4.24.0`, the same as main's today. So the 382-entry 2026-06-28 list is superseded, not undercounting.
+2. **The λ class.** The trigger file now has no `∀ λ` or `(λ :` binder (grep on main finds none), and the 938/0 sweep shows no file left red by the reserved token.
+
+Downstream numbers keyed to "382" are stale history; the live census is the 2026-09-13 one.

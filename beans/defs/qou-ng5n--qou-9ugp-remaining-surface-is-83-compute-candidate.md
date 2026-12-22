@@ -124,7 +124,7 @@ Re-ran the item's own tool on origin/main 25651c4f38: `retired_pin_live_code_aud
       REFERENCE  28
 
 Hand-checked all 17 COMPUTE and UNCLEAR files one at a time, as the item asks. None is a producer computing with the retired pin as its q:
-- 11 are audits or tests whose subject is the retired value (he4_witness_convention_attribution_probe, inherited_q0_pin_audit, muon_pin_A_residual_surface_audit, muon_pin_migration_stage1_inventory, muon_pin_witness_census, producer_baked_pin_audit, q0_cross_layer_fallback_scan, q0_hardcoded_pin_audit, codata_truncation_audit, mpf_import_time_dps_audit, witness_float64_padding_audit, q0_provenance_audit, test_q0_provenance_audit).
+- 13 are audits or tests whose subject is the retired value (he4_witness_convention_attribution_probe, inherited_q0_pin_audit, muon_pin_A_residual_surface_audit, muon_pin_migration_stage1_inventory, muon_pin_witness_census, producer_baked_pin_audit, q0_cross_layer_fallback_scan, q0_hardcoded_pin_audit, codata_truncation_audit, mpf_import_time_dps_audit, witness_float64_padding_audit, q0_provenance_audit, test_q0_provenance_audit).
 - 3 are comparison probes that hold the muon and proton pins side by side by design (markov/peel_anchor_identification_probe, markov/markov_identity_symbolic_probe "muon_q0_RETIRED_PIN", qbeta/qbeta_d_n1_factor_bar_midpoint_probe).
 - 1 is the named constant itself: `Q_MUON_50_DIGIT_STR` in qou_substrate/_constants_mp.py, which its own comment says must stay frozen (qou-1c4y, PR #5500).
 
