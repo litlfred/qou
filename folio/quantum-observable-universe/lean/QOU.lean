@@ -331,6 +331,7 @@ import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
 import HeckeTemperleyLieb.SelfConjugateRowCap
 import HeckeTemperleyLieb.SeminormalBlockRing
 import HeckeTemperleyLieb.SeminormalEnd
+import HeckeTemperleyLieb.SeminormalEndRelations
 import HeckeTemperleyLieb.SeminormalHeckeRep
 import HeckeTemperleyLieb.SeminormalBridge
 import HeckeTemperleyLieb.SeminormalInequivalence
