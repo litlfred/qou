@@ -131,3 +131,7 @@ Plan, worked out on paper: the slide follows from r1, r2par, r2anti and r3.
 3. Any number of turns by iteration.
 In a state-sum model this is the known commutation of R with B⊗B for a skew-invertible R-matrix, which would explain why every model search failed.
 Next: check the move sequence by machine, then write it in Lean.
+
+## 2026-12-22 PROVED in Lean (owner card next)
+The slide follows from r1, r2par, r2anti, r3 and the join moves, for either sign and any number of turns: `ReidemeisterEquiv.slide`, new file `MathlibExt/LinkDiagramTurnSlide.lean`, sorry-free. The constructor `Move.slide` is removed, so the theorem cannot use it, and `HeckeTemperleyLieb/LinkDiagramMarkov` and `LinkDiagramBraidMarkov` compile against the shorter move list. The `slide` field of `Model.Invariant` is dropped as well. The antiparallel r2 move is needed: Becerra–van Helden (arXiv:2506.15628) have a minimal rotational move set that contains the crossing slides and has only the parallel r2 move.
+Files: /mnt/project-files/universe-chapter-am-2026-12-22/LinkDiagramTurnSlide.lean and turn-slide-other-files.patch.

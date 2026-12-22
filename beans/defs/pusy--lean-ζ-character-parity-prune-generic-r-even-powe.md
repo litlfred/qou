@@ -25,3 +25,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-22 — scrapped, reopenable (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 The bean is a title only ("even-power monomials not faithful"), with no statement, no source in the corpus and no citing block; its only PR (#8469, July batch) was closed as vacuous. The one reading it supports is the two-line ring fact ζ² = −1 ⇒ ζ^(2k) = (−1)^k. Scrapped on the coordinator's call (owner card withdrawn; the coordinator reports it to the owner). Nothing deleted. Reopen by setting status back to todo with a statement of what the prune is for.
 Checked against qou `main` at `8e2a805994`.
+
+## 2026-12-22 closed: already on main (verified)
+Thread "Complete the universe chapter, blocks A–M", main 63191e01e9. `QOU/Core/QbetaFmapPowerClassPrune.lean:107` `pow_even_faithful_four_mul_zero`: over any commutative ring, if ζ² = −1, A is a ζ-eigenfunction and m is even, then ζ₄-faithfulness of A^m forces 4·A^m = 0. Compiled today: no error, axioms propext, Classical.choice, Quot.sound. The complex consequence (A^m = 0) is `pow_even_isZeta4Faithful_eq_zero` in QOU/Transcendental/MassTheory/QbetaFmapPowerClassPrune/ (no `sorry` in the file; not recompiled today). PR #8469, named above, was never merged; its integer-table version is not needed.
