@@ -95,7 +95,10 @@ def _nonzeros(M, dim: int) -> dict:
     and only the speed regresses, which is the right way round for a private
     attribute this useful.
     """
+    # mpmath 1.3 stores the entries as `_matrix__data`, 1.4 as `_data`.
     data = getattr(M, "_matrix__data", None)
+    if data is None and isinstance(M, mp.matrix):
+        data = getattr(M, "_data", None)
     if data is None:
         return {(i, j): M[i, j] for i in range(dim) for j in range(dim)
                 if M[i, j] != 0}

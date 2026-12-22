@@ -19,7 +19,12 @@ We prove:
 * `kzForm_isFlatOn`: `ω_κ` is continuously differentiable on `confSet n`, with explicit
   derivative `kzForm'`, and its curvature vanishes: `∂_δ ω(u) - ∂_u ω(δ) = [ω(δ), ω(u)]`.
   The derivative is symmetric in `(δ, u)`, so the left side is zero; the right side is zero
-  because the components `ω(u)`, `ω(v)` commute (`kzOp_commute`, the Arnold relation).
+  because the components `ω(u)`, `ω(v)` commute.
+* `kzFormOf_isFlatOn`: the same holds for the form `kzFormOf Ω κ` with **any** residue family
+  `Ω` satisfying the 4T relations (`General.FourT`), the components commuting by
+  `kzOpOf_dlog_commute` (the Arnold relation plus 4T, Kohno's criterion in the sufficiency
+  direction). `kzForm ρ κ c` is `kzFormOf (resid ρ c) κ` by definition, and `kzForm_isFlatOn` is
+  the case `Ω = resid ρ c`, which satisfies 4T by `kzResidue_fourT`.
 * `kzForm_equivariant`: `ρ(π) ω(z∘π)(u∘π) = ω(z)(u) ρ(π)` for every permutation `π`.
 * `IsTransport.comp_perm`: consequently, if `U` is the transport along a path `γ`, then
   `ρ(π)⁻¹ U ρ(π)` is the transport along the permuted path `γ ∘ π`.
@@ -33,7 +38,8 @@ downstream) are that bridge followed by Core lemmas; `smulRight_smul_eq` is
 `ArnoldFormLinear.smul_decomp` at `w = re w + im w · i`.
 
 The earlier steps of this file are a chain of modules under `KZForm/`, one
-archimedean step each (issue #12834).
+archimedean step each (issue #12834): the 13 numbered steps plus steps 5b (`kzFormOf_apply`) and
+11a (`kzFormOf_isFlatOn`) for general residues.
 
 Archimedean step: T1 IsTransport.comp_perm
 
