@@ -188,6 +188,7 @@ MASS_ASSERTIONS = [
     },
     {
         "name": "substrate q from Vol(4_1) and m_μ/m_e",
+        # reference-literal-intentional: coarse 5-sig-fig check (tol 1e-3) on forward-derived CAL-2 output q; importing q_parameter here would falsify q0Anchor='independent'.
         "expected": 1.10997,
         "tolerance": _tol(0.001),
         "source": "QOU derivation (Ch11)",
@@ -195,7 +196,10 @@ MASS_ASSERTIONS = [
     },
     {
         "name": "ℏ_q = 1 - 1/q",
-        "expected": 0.09905,
+        # Derived from the coarse q check above, not typed: the literal was
+        # 0.09905, which is 1 - 1/q for NEITHER pin (both give 0.09908) and
+        # sat 3e-5 off the computed value inside a 1e-3 tolerance (qou-q2xx).
+        "expected": round(1 - 1 / 1.10997, 5),
         "tolerance": _tol(0.001),
         "source": "QOU definition (Ch1)",
         "unit": "dimensionless",

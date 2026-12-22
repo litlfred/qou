@@ -12,6 +12,15 @@ export default remark({
     validation: "not_checked",
   },
   tags: ["appendix", "standard-model", "quantum-pressure", "braided-monoidal", "interpretation"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/standard_model/ntable_n18_n43_f12_probe.py",
+    witness:
+      "computations/standard_model/ntable-n18-n43-f12.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     {
       kind: "status",

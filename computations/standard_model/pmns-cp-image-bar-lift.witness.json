@@ -1,0 +1,104 @@
+{
+ "preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P11",
+ "q0": "1.10997858275138080759166909561",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "rows": [
+  {
+   "h": "0.209060298796",
+   "i": 1,
+   "q": "q0",
+   "sigma_bar_minus_inverse": "0.0",
+   "sigma_bar_minus_sigma": "0.209060298796",
+   "t_bar_minus_t": "0.0"
+  },
+  {
+   "h": "0.209060298796",
+   "i": 2,
+   "q": "q0",
+   "sigma_bar_minus_inverse": "1.3364e-51",
+   "sigma_bar_minus_sigma": "0.209060298796",
+   "t_bar_minus_t": "1.3364e-51"
+  },
+  {
+   "h": "0.209060298796",
+   "i": 3,
+   "q": "q0",
+   "sigma_bar_minus_inverse": "4.0091e-51",
+   "sigma_bar_minus_sigma": "0.209060298796",
+   "t_bar_minus_t": "2.6728e-51"
+  },
+  {
+   "h": "0.833333333333",
+   "i": 1,
+   "q": "q=1.5",
+   "sigma_bar_minus_inverse": "0.0",
+   "sigma_bar_minus_sigma": "0.833333333333",
+   "t_bar_minus_t": "2.6728e-51"
+  },
+  {
+   "h": "0.833333333333",
+   "i": 2,
+   "q": "q=1.5",
+   "sigma_bar_minus_inverse": "4.0091e-51",
+   "sigma_bar_minus_sigma": "0.833333333333",
+   "t_bar_minus_t": "4.0091e-51"
+  },
+  {
+   "h": "0.833333333333",
+   "i": 3,
+   "q": "q=1.5",
+   "sigma_bar_minus_inverse": "2.6728e-51",
+   "sigma_bar_minus_sigma": "0.833333333333",
+   "t_bar_minus_t": "2.6728e-51"
+  },
+  {
+   "h": "1.5",
+   "i": 1,
+   "q": "q=2",
+   "sigma_bar_minus_inverse": "0.0",
+   "sigma_bar_minus_sigma": "1.5",
+   "t_bar_minus_t": "0.0"
+  },
+  {
+   "h": "1.5",
+   "i": 2,
+   "q": "q=2",
+   "sigma_bar_minus_inverse": "4.0091e-51",
+   "sigma_bar_minus_sigma": "1.5",
+   "t_bar_minus_t": "1.3364e-51"
+  },
+  {
+   "h": "1.5",
+   "i": 3,
+   "q": "q=2",
+   "sigma_bar_minus_inverse": "4.0091e-51",
+   "sigma_bar_minus_sigma": "1.5",
+   "t_bar_minus_t": "1.3364e-51"
+  },
+  {
+   "h": "0.45",
+   "i": 1,
+   "q": "q=0.8",
+   "sigma_bar_minus_inverse": "0.0",
+   "sigma_bar_minus_sigma": "0.45",
+   "t_bar_minus_t": "2.6728e-51"
+  },
+  {
+   "h": "0.45",
+   "i": 2,
+   "q": "q=0.8",
+   "sigma_bar_minus_inverse": "2.6728e-51",
+   "sigma_bar_minus_sigma": "0.45",
+   "t_bar_minus_t": "4.0091e-51"
+  },
+  {
+   "h": "0.45",
+   "i": 3,
+   "q": "q=0.8",
+   "sigma_bar_minus_inverse": "1.3364e-51",
+   "sigma_bar_minus_sigma": "0.45",
+   "t_bar_minus_t": "1.3364e-51"
+  }
+ ]
+}

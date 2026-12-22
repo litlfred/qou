@@ -70,7 +70,7 @@ from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDA
 from codata_constants import M_E_MEV  # noqa: E402  (drain qou-7ot6-a)
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 # Exact-arithmetic port (issue #14781): q0 is the proton pin (owner ruling
 # 2026-11-28) read through q_parameter (via the atlas module); the atlas
 # is the closed-form convention-D weights with MPFR characters, and every
@@ -99,7 +99,7 @@ def tr_M_borromean(h_val):
 TR_M_BOR = tr_M_borromean(h_mpf)
 
 # Constants
-M_E = mp.mpf(M_E_MEV)  # registry (was the truncated literal 0.510998950)
+M_E = mp.mpf(M_E_MEV)  # registry canonical M_E_MEV
 VOL_BOR = 8 * mp.catalan
 
 # AME binding energies

@@ -1,17 +1,14 @@
-The spectral coordinate mapping $\alpha_i = q^{\rho_i}$ translates the Hasse--Weil bound into a restriction on the Reeb spectrum. Here $|\alpha_i| = q^{1/2}$ and $|q^{\rho_i}| = q^{\mathrm{Re}(\rho_i)}$. Equating exponents yields:
+*Let $Z$ be a [local $q$-zeta datum](#quantum-observable-universe:def:local-q-zeta-function) with real $q > 1$ and eight Frobenius eigenvalues $\alpha_1, \ldots, \alpha_8$, satisfying the two Weil inputs of the [Hasse--Weil bound](#quantum-observable-universe:thm:hasse-weil-bound): the functional equation pairs each $\alpha_i$ with $q/\alpha_i$, and the Castelnuovo--Severi inequality gives $|\alpha_i|^2 \le q$. Let $\rho_1, \ldots, \rho_8 \in \mathbb{C}$ be the eigenvalues of eight eigenvectors of a linear operator $\xi_q$, the intended instance being the [Reeb derivation](#quantum-observable-universe:def:categorical-reeb-derivation), and write $\mathrm{Spec}(\xi_q) = \{\rho_1, \ldots, \rho_8\}$. Assume the* **Reeb identification hypothesis**
 
 $$
-\mathrm{Re}(\rho_i) = \frac{1}{2} \qquad \text{for all } \rho_i \in \mathrm{Spec}(\xi_q), \quad i = 1, \ldots, 8.
+\alpha_i = q^{\rho_i} \qquad (i = 1, \ldots, 8).
 $$
 
-All eight spectral exponents lie on the line $\mathrm{Re}(\rho_i) = 1/2$. This expresses the finite-field Weil bound in logarithmic spectral coordinates; reading those exponents as eigenvalues $\mathrm{Spec}(\xi_q)$ of a Reeb derivation is an interpretive identification rather than an established theorem (see the closing paragraph). In an explicit-formula expansion, each mode has amplitude $|X^{\rho_i}/[\rho_i]_q| = X^{1/2}/|[\rho_i]_q|$, giving square-root scaling.
+*Then:*
 
-The Hasse--Weil bound is the deep input here, and it is worth separating out what the *shallow* half of the Weil package already forces. The functional equation alone pairs the Frobenius eigenvalues by $\alpha \mapsto q/\alpha$; in the spectral coordinate this is $\rho \mapsto 1 - \rho$, so the eight real parts form a multiset symmetric about $1/2$ without yet lying on it. Summing that symmetry over the pairing gives
+1. *$\mathrm{Re}(\rho_i) = \tfrac{1}{2}$ for every $\rho_i \in \mathrm{Spec}(\xi_q)$;*
+2. *$\sum_{i=1}^{8} \mathrm{Re}(\rho_i) = 4 = g$, the genus of Bring's curve; this part uses the functional equation and not the Castelnuovo--Severi inequality.*
 
-$$
-\sum_{i=1}^{8} \mathrm{Re}(\rho_i) = 4 = g,
-$$
+The Reeb identification hypothesis is not established for the framework's Reeb derivation: no operator in the corpus is known to satisfy it (bean `qou-rsid`). It is consistent, because a diagonal operator built from any choice of exponents satisfies it. So the corollary expresses the finite-field Weil bound in logarithmic spectral coordinates, and it says something about $\xi_q$ only once the identification is supplied. In an explicit-formula expansion with real $X > 0$, each mode then has amplitude $|X^{\rho_i}/[\rho_i]_q| = X^{1/2}/|[\rho_i]_q|$, giving square-root scaling.
 
-the genus of Bring's curve, since the $8 = 2g$ eigenvalues pair off into $g$ reflected pairs each contributing $1$.
-
-This is a weaker statement than the critical line --- real parts $\{0.3, 0.7\}$ satisfy it and violate the line --- but it is weaker in a useful direction. It is a single real number, it is the trace of the Reeb derivation on the eight fundamental modes, and it does not depend on the Castelnuovo--Severi inequality. The identification of $\mathrm{Spec}(\xi_q)$ with the Frobenius exponents is not established; this supplies a necessary condition against which a candidate $\xi_q$ can be tested before any of the harder machinery is invoked.
+Item 2 is weaker than item 1. Real parts $\{0.3, 0.7\}$ satisfy the reflection symmetry behind it and violate the line. But it is weaker in a useful direction. It is a single real number, the real part of the trace of $\xi_q$ on the eight fundamental modes, and it does not depend on the Castelnuovo--Severi inequality. So it is a necessary condition against which a candidate $\xi_q$ can be tested before any of the harder machinery is invoked.

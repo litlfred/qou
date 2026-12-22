@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "24ca82b19833",
+          "ts": "6b655de9485f",
+          "lean": "24d81f61e94b",
+          "lean_statement": "fac34c1bfa9e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-m2-verma-weight-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T15:41:15.259Z",
+        "reviewed_sha": "07cdbd7eefcb7e640225577420a97ace069dfc23",
+        "evidence": "Owner card tap 2026-12-18 15:40Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMXXpTSrvpKWgnwB9H6pG3Z7, 'You approve, I record it'). Statement (P_f under item 2, either statistic) and proof unchanged; Lean QOU.MassTheory.Backing.MtowerVermaOrigin.mtower_verma_origin proves (1 - t^{2n})S = t^n as power series, c_n(q^n - q^-n) = q - q^-1, and s^{n+1}c' = s^{n+1}c_n for every barred solution c'. The edit adds only a remark sentence citing QOU.MassTheory.MTower.VermaWeight.bar_covariant_iff."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T15:41:15.259Z"
+}

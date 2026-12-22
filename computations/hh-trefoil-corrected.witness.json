@@ -1,30 +1,29 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T09:19:49.339407+00:00",
-  "commitSha": "2f5868a2c69c25eb0fece57bdd8123c2a09382eb",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 10,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T07:30:41.449971+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "durationMs": 8,
   "computation": "hh-trefoil-corrected",
   "scriptFile": "hh-trefoil-corrected.py",
-  "scriptHash": "63e23684d96b",
-  "scriptCommitSha": "cdb64587b885e01ca5d4b5356ca99abbe5b77481",
+  "scriptHash": "e8b5def9f0bc",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 15,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -45,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e186e42e6d8dd38a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -59,8 +58,8 @@
     },
     "(s1i)^2 Hopf link (w=-2)": {
       "writhe": -2,
-      "binding": 0.4754752533232631,
-      "E_eV": 3.199627322602885
+      "binding": 0.4754752533232629,
+      "E_eV": 3.199627322602883
     },
     "(s1i)^3 (w=-3, NOT trefoil)": {
       "writhe": -3,
@@ -69,13 +68,13 @@
     },
     "Figure-8: s0.s1i.s0.s1i (w=0)": {
       "writhe": 0,
-      "binding": -1.06587350995576,
-      "E_eV": -7.172608839380432
+      "binding": -1.0658735099557601,
+      "E_eV": -7.172608839380433
     },
     "T(2,5) = s0.s1.s0.s1.s0 (w=+5)": {
       "writhe": 5,
-      "binding": -1.167299811387184,
-      "E_eV": -7.855139345484193
+      "binding": -1.1672998113871837,
+      "E_eV": -7.855139345484191
     },
     "T(2,5)^-1 (w=-5)": {
       "writhe": -5,

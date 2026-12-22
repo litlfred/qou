@@ -1,15 +1,13 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-20T19:54:53.904244+00:00",
-  "commitSha": "928351a9f34d7ebe2dde64b891c5a7e8857259ad",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 534,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T07:30:38.376576+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "durationMs": 379,
   "computation": "delta-lambda-q-sweep-2row",
   "scriptFile": "delta_lambda_q_sweep_2row_dominance.py",
-  "scriptHash": "a0f0e171025e",
-  "scriptCommitSha": "e81e6204c34f35c49818a444ba147161b6444687",
+  "scriptHash": "5163b060525f",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,15 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "8094096a28948d48"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -58,7 +56,7 @@
         "mass_2row": 0.04789865839520879,
         "mass_gt_2row": 0.0,
         "frac_gt_2row": 0.0,
-        "elapsed_sec": 0.20639395713806152,
+        "elapsed_sec": 0.13609671592712402,
         "per_partition": [
           {
             "partition": [
@@ -181,7 +179,7 @@
         "mass_2row": 0.05204957256118617,
         "mass_gt_2row": 0.0,
         "frac_gt_2row": 0.0,
-        "elapsed_sec": 0.008844375610351562,
+        "elapsed_sec": 0.00481104850769043,
         "per_partition": [
           {
             "partition": [
@@ -304,7 +302,7 @@
         "mass_2row": 0.0870766645060889,
         "mass_gt_2row": 0.0,
         "frac_gt_2row": 0.0,
-        "elapsed_sec": 0.006407737731933594,
+        "elapsed_sec": 0.004745006561279297,
         "per_partition": [
           {
             "partition": [
@@ -427,7 +425,7 @@
         "mass_2row": 0.21571425294236107,
         "mass_gt_2row": 0.0,
         "frac_gt_2row": 0.0,
-        "elapsed_sec": 0.00458526611328125,
+        "elapsed_sec": 0.004714012145996094,
         "per_partition": [
           {
             "partition": [
@@ -550,7 +548,7 @@
         "mass_2row": 0.25970518522497765,
         "mass_gt_2row": 0.0,
         "frac_gt_2row": 0.0,
-        "elapsed_sec": 0.009035825729370117,
+        "elapsed_sec": 0.004686832427978516,
         "per_partition": [
           {
             "partition": [

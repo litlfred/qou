@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "stevan2010",
+  "type": "article-journal",
+  "title": "Chern--Simons invariants of torus links",
+  "author": [
+    {
+      "family": "Stevan",
+      "given": "Sébastien"
+    }
+  ],
+  "container-title": "Annales Henri Poincaré",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "volume": "11",
+  "page": "1201-1224",
+  "URL": "https://arxiv.org/abs/1003.2861",
+  "note": "arXiv:1003.2861; author and title VERIFIED from PDF. UNVERIFIED: journal, volume, pages. Open restatement of Rosso--Jones (eq. 5.4)."
+}

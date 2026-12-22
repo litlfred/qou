@@ -54,7 +54,7 @@ abbrev Tensor (R : Type*) (d n : ℕ) := (Fin n → Fin d) → R
 
 /-- **The bridge** from coordinate arrays on the monomial basis to operators on the tensor space. -/
 noncomputable abbrev endOf (R : Type*) [CommRing R] (d n : ℕ) :=
-  (Matrix.toLinAlgEquiv' : _ ≃ₐ[R] Module.End R (Tensor R d n))
+  (LinearMap.toMatrixAlgEquiv' : Module.End R (Tensor R d n) ≃ₐ[R] _).symm
 
 /-! ### 1. The Jimbo action of presentation C over a ring -/
 
@@ -120,8 +120,13 @@ theorem weightEnd_apply (μ : Fin d → ℕ) (v : Tensor R d n) (a : Fin n → F
 /-- `P_μ` is the operator of the coordinate projector `QuantumGL.weightProj μ`. -/
 theorem endOf_weightProj (μ : Fin d → ℕ) :
     endOf R d n (weightProj μ) = weightEnd μ := by
-  refine LinearMap.ext fun v => funext fun a => ?_
-  simp [weightProj, weightEnd_apply, Matrix.mulVec_diagonal]
+  apply (LinearMap.toMatrixAlgEquiv' : Module.End R (Tensor R d n) ≃ₐ[R] _).injective
+  rw [AlgEquiv.apply_symm_apply]
+  ext a b
+  by_cases hab : a = b
+  · subst hab
+    by_cases hμ : content a = μ <;> simp [weightEnd_apply, weightProj, hμ]
+  · simp [weightEnd_apply, weightProj, hab]
 
 theorem weightEnd_mul_self (μ : Fin d → ℕ) :
     (weightEnd μ : Module.End R (Tensor R d n)) * weightEnd μ = weightEnd μ := by
@@ -205,5 +210,68 @@ theorem rhoGL_mem_hwSpaceOf (q qi : R) (hqi : q * qi = 1) (m : ℕ) (μ : Fin d 
       hv.1]
   · rw [← Module.End.mul_apply, ← rhoGL_commute_raise q qi hqi m hij x, Module.End.mul_apply,
       hv.2 i j hij, map_zero]
+
+/-! ### 4. The other `U_q(gl_d)` operators, and the field-level bridges -/
+
+theorem endOf_apply {n : ℕ} (M : (Fin n → Fin d) → (Fin n → Fin d) → R) (v : Tensor R d n)
+    (a : Fin n → Fin d) : endOf R d n M v a = ∑ b, M a b * v b := rfl
+
+/-- The lowering operator `F_i` (`j = i + 1`) as an operator. -/
+noncomputable def lowerEnd (q qi : R) (n : ℕ) (i j : Fin d) : Module.End R (Tensor R d n) :=
+  endOf R d n (lowerOp q qi i j)
+
+/-- **The Cartan element** `e_a ↦ (∏_k c(a_k)) e_a` as an operator. -/
+def cartanEnd {n : ℕ} (c : Fin d → R) : Module.End R (Tensor R d n) where
+  toFun v a := (∏ k, c (a k)) * v a
+  map_add' v w := funext fun a => by simp [mul_add]
+  map_smul' r v := funext fun a => by simp [mul_left_comm]
+
+theorem cartanEnd_apply {n : ℕ} (c : Fin d → R) (v : Tensor R d n) (a : Fin n → Fin d) :
+    cartanEnd c v a = (∏ k, c (a k)) * v a := rfl
+
+theorem endOf_cartan {n : ℕ} (c : Fin d → R) : endOf R d n (cartan c) = cartanEnd c := by
+  refine LinearMap.ext fun v => funext fun a => ?_
+  rw [endOf_apply, cartanEnd_apply, Finset.sum_eq_single a]
+  · simp [cartan]
+  · intro b _ hb
+    simp [cartan, Ne.symm hb]
+  · simp
+
+/-- **Every `ρ(x)` commutes with every lowering operator `F_i`**, over any ring. -/
+theorem rhoGL_commute_lower (q qi : R) (hqi : q * qi = 1) (m : ℕ) {i j : Fin d}
+    (hij : (j : ℕ) = i + 1) (x : Hecke R q qi m) :
+    rhoGL q qi hqi m x * lowerEnd q qi (m + 1) i j
+      = lowerEnd q qi (m + 1) i j * rhoGL q qi hqi m x :=
+  rhoGL_commute_of q qi hqi m _ (fun a => by
+    have := congrArg (endOf R d (m + 1)) (strandBraid_commute_lower hqi a hij)
+    rwa [map_mul, map_mul] at this) x
+
+/-- **Every `ρ(x)` commutes with every Cartan element**, over any ring. -/
+theorem rhoGL_commute_cartan (q qi : R) (hqi : q * qi = 1) (m : ℕ) (c : Fin d → R)
+    (x : Hecke R q qi m) :
+    rhoGL q qi hqi m x * cartanEnd c = cartanEnd c * rhoGL q qi hqi m x :=
+  rhoGL_commute_of q qi hqi m _ (fun a => by
+    have := congrArg (endOf R d (m + 1)) (strandBraid_commute_cartan (q := q) (qi := qi) a c)
+    rwa [map_mul, map_mul, endOf_cartan] at this) x
+
+/-- **The Cartan element `cartanEnd c` acts on `V_μ` by `∏_x c(x)^{μ(x)}`.** -/
+theorem cartanEnd_mul_weightEnd {n : ℕ} (c : Fin d → R) (μ : Fin d → ℕ) :
+    (cartanEnd c : Module.End R (Tensor R d n)) * weightEnd μ = (∏ x, c x ^ μ x) • weightEnd μ := by
+  refine LinearMap.ext fun v => funext fun a => ?_
+  simp only [Module.End.mul_apply, cartanEnd_apply, weightEnd_apply, LinearMap.smul_apply,
+    Pi.smul_apply, smul_eq_mul]
+  rw [prod_eq_prod_pow_content]
+  split_ifs with h
+  · rw [h]
+  · simp
+
+/-- **`E_i` maps `V_μ` into `V_{μ+α_i}`**, on operators. -/
+theorem weightEnd_mul_raiseEnd_mul_weightEnd (q qi : R) {n : ℕ} {i j : Fin d}
+    (hij : (j : ℕ) = i + 1) {μ ν : Fin d → ℕ}
+    (h : ¬ (ν j = μ j + 1 ∧ ν i + 1 = μ i ∧ ∀ x, x ≠ i → x ≠ j → ν x = μ x)) :
+    (weightEnd ν : Module.End R (Tensor R d n)) * raiseEnd q qi n i j * weightEnd μ = 0 := by
+  have := congrArg (endOf R d n) (weightProj_mul_raiseOp_mul_weightProj (n := n) q qi hij h)
+  rwa [map_mul, map_mul, endOf_weightProj, endOf_weightProj, map_zero] at this
+
 
 end QOU.SchurWeyl.QuantumGLRing

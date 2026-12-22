@@ -14,7 +14,7 @@ the substrate-pure formula
 
 per `closed_form_tau_M.py::closed_form_ratio` and the categorical
 content of `conj:inter-nucleon-channel-color-tube`
-(`brings-surface/inter-nucleon-channel-color-tube.md`).
+(`knots-particles-confinement/inter-nucleon-channel-color-tube.md`).
 
 Honest framing: this is the Bring-weighted re-run requested in the
 audit `docs/audits/2026-05-31-binding-magic-A-wireup.md` § "What
@@ -27,13 +27,12 @@ Outputs `binding-bring-enhancement-compare.witness.json`.
 Run from repo root: `python3 computations/binding_bring_enhancement_compare.py --print`
 """
 from __future__ import annotations
-import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
-_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
-from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
+
 import argparse
-import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -47,12 +46,12 @@ from _li_2_q_util import flavor_split_leading  # noqa: E402
 from closed_form_tau_M import closed_form_ratio  # noqa: E402
 from codata_constants import (
     AME_B_DEUTERON_MEV_VALIDATION,
+    AME_B_HE3_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
     M_E_MEV  # noqa: E402,
 )
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
-from _precision import set_compute_dps, fmt  # noqa: E402
 
 
 def _ser(o):
@@ -77,13 +76,14 @@ def _ser(o):
 AME = {
     "D":   AME_B_DEUTERON_MEV_VALIDATION,
     "T":   AME_B_TRITIUM_MEV_VALIDATION,
-    "³He": _NI.AME2020_B_He3_MEV,
+    "³He": AME_B_HE3_MEV_VALIDATION,
     "⁴He": AME_B_HE4_MEV_VALIDATION,
 }
+_AME_SIG = {"D": 8, "T": 8, "³He": 9, "⁴He": 9}
 
 
 def build_witness() -> dict:
-    set_compute_dps()
+    set_compute_dps(85)
     q = mp.mpf(Q_50_DIGIT_STR)
     delta = flavor_split_leading(q)
 
@@ -116,7 +116,7 @@ def build_witness() -> dict:
             "tau_M_ratio_delta_ppm": float((r_bring - r_strict) / r_strict * 1e6),
             "B_endo_strict_MeV": b_endo_strict,
             "B_endo_bring_MeV": b_endo_bring,
-            "B_AME_MeV": b_exp,
+            "B_AME_MeV": fmt_datum(b_exp, _AME_SIG[label]),
             "f_required_strict": f_strict,
             "f_required_bring": f_bring,
         })
@@ -171,7 +171,7 @@ def build_witness() -> dict:
             "m_e_MeV": float(M_E_MEV),
             "delta_flavor_split_leading": float(delta),
             "vol_borromean_8G": float(vol_b3),
-            "AME": AME,
+            "AME": {k: fmt_datum(v, _AME_SIG[k]) for k, v in AME.items()},
         },
         "predictions": rows,
         "f_spread_summary": summary,
@@ -201,7 +201,8 @@ def main() -> int:
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out_path.write_text(json.dumps(_ser(witness), indent=2, ensure_ascii=False) + "\n")
+    from qou_substrate.witness import atomic_write_json  # noqa: E402
+    atomic_write_json(out_path, _ser(witness), indent=2, ensure_ascii=False)
     print(f"witness emitted: {out_path}")
     if args.print:
         print()

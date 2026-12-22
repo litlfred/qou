@@ -142,7 +142,7 @@ theorem chiral_anti_share_eq_half {ι : Type*} (s : Finset ι) (c : ι → ℝ)
     rw [hconj i hi, sub_zero, abs_of_nonneg (hc i hi)]
     ring
   rw [hrw]
-  field_simp
+  exact mul_div_cancel_right₀ (1 / 2 : ℝ) hG
 
 /-- The Gram norm itself is **positive**, not merely nonzero, once any block
 contributes. Recorded because the probe's framing (an indefinite Frobenius

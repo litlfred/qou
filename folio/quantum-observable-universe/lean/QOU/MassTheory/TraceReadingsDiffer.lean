@@ -47,75 +47,81 @@ So (A) is false and (B) is what the pipeline is doing. That is a **derivation of
 a negative**, not a licence to call (B) proved: (B)'s content is that the
 pairing is *intended*, which no theorem can supply.
 -/
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.CharZero.Defs
+import Mathlib.Algebra.Group.Invertible.Basic
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 namespace QOU.MassTheory
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K] [Invertible (2 : K)]
 
 /-- Markov trace of the Borromean braid `(σ₁σ₂⁻¹)³` in `H₃(q)`, convention D
-(`z = q³/(q²+1)`), as a rational function of `q`.  Coefficients from
-`markov_trace_canonical.tr_M_element`; see the module docstring on provenance. -/
-def trMBorromean (q : K) : K :=
-  (-q^12 + 3*q^10 - 2*q^8 + 4*q^6 - 2*q^4 + 3*q^2 - 1) / (q^8 + 2*q^6 + q^4)
+(`z = q³/(q²+1)`), over `[CommRing K]`, given `q : Kˣ` and `u : Kˣ` witnessing `q² + 1`
+(since `q⁸ + 2q⁶ + q⁴ = q⁴ (q² + 1)²`). -/
+def trMBorromean (q u : Kˣ) : K :=
+  (-(q : K) ^ 12 + 3 * (q : K) ^ 10 - 2 * (q : K) ^ 8 + 4 * (q : K) ^ 6
+    - 2 * (q : K) ^ 4 + 3 * (q : K) ^ 2 - 1) * ((↑q⁻¹ : K) ^ 4 * (↑u⁻¹ : K) ^ 2)
 
-/-- Markov trace of the canonical proton **atom element** — the object
-`atom_braid_word_3A(1,0)` returns, which lies in `H₃(q)` outside the image of
-`ρ : B₃ → H₃(q)` because `2A+1` of its letters are weight-1 averages over
-crossing sign.  This is what production loads as `ρ(proton)`. -/
-def trMProtonAtom (q : K) : K :=
-  (q^22 + q^20 + 2*q^18 + 2*q^16 + 3*q^14 + 2*q^12 + q^10 - q^8 - q^4 - q^2 - 1)
-    / (4*q^13 + 8*q^11 + 4*q^9)
+/-- Markov trace of the canonical proton **atom element** over `[CommRing K]`, given `q : Kˣ`
+and `u : Kˣ` witnessing `q² + 1` (since `4q¹³ + 8q¹¹ + 4q⁹ = 4 q⁹ (q² + 1)²`). -/
+def trMProtonAtom (q u : Kˣ) : K :=
+  ((q : K) ^ 22 + (q : K) ^ 20 + 2 * (q : K) ^ 18 + 2 * (q : K) ^ 16 + 3 * (q : K) ^ 14
+    + 2 * (q : K) ^ 12 + (q : K) ^ 10 - (q : K) ^ 8 - (q : K) ^ 4 - (q : K) ^ 2 - 1)
+    * (⅟(2 : K) ^ 2 * (↑q⁻¹ : K) ^ 9 * (↑u⁻¹ : K) ^ 2)
 
-/-- At the classical limit the Borromean reading is `1`. -/
-theorem trMBorromean_one : trMBorromean (1 : K) = 1 := by
-  unfold trMBorromean; norm_num
+/-- At the classical limit `q = 1` (`u = 2`, invertible via `[Invertible (2 : K)]`) the Borromean
+reading is `1`. -/
+theorem trMBorromean_one :
+    trMBorromean (1 : Kˣ) (unitOfInvertible (2 : K)) = 1 := by
+  unfold trMBorromean
+  have h1 : (↑((1 : Kˣ)⁻¹) : K) = 1 := rfl
+  have h2 : (↑((unitOfInvertible (2 : K))⁻¹) : K) = ⅟(2 : K) := rfl
+  rw [Units.val_one, h1, h2]
+  linear_combination (2 * ⅟(2 : K) + 1) * mul_invOf_self (2 : K)
 
-/-- At the classical limit the atom-element reading is `1/2` — a factor of two
-below the Borromean one, and the separation is already visible here. -/
-theorem trMProtonAtom_one : trMProtonAtom (1 : K) = 1 / 2 := by
-  unfold trMProtonAtom; norm_num
+/-- At the classical limit `q = 1` the atom-element reading is `1/2` (`⅟(2 : K)`). -/
+theorem trMProtonAtom_one :
+    trMProtonAtom (1 : Kˣ) (unitOfInvertible (2 : K)) = ⅟(2 : K) := by
+  unfold trMProtonAtom
+  have h1 : (↑((1 : Kˣ)⁻¹) : K) = 1 := rfl
+  have h2 : (↑((unitOfInvertible (2 : K))⁻¹) : K) = ⅟(2 : K) := rfl
+  rw [Units.val_one, h1, h2]
+  linear_combination
+    (4 * ⅟(2 : K) ^ 3 + 2 * ⅟(2 : K) ^ 2 + ⅟(2 : K)) * mul_invOf_self (2 : K)
 
-/-- **The refutation.** The two readings are not the same function of `q`; they
-already differ at `q = 1`, where both denominators are nonzero. -/
-theorem trM_readings_differ_at_one :
-    trMBorromean (1 : K) ≠ trMProtonAtom (1 : K) := by
+/-- **The refutation.** Over any nontrivial commutative ring with `2` invertible, the two readings
+already differ at `q = 1` (`1 ≠ ⅟2`). -/
+theorem trM_readings_differ_at_one [Nontrivial K] :
+    trMBorromean (1 : Kˣ) (unitOfInvertible (2 : K)) ≠
+      trMProtonAtom (1 : Kˣ) (unitOfInvertible (2 : K)) := by
   rw [trMBorromean_one, trMProtonAtom_one]
-  norm_num
-
-/-- Hence the two readings are distinct as functions. -/
-theorem trM_readings_differ :
-    (trMBorromean : K → K) ≠ (trMProtonAtom : K → K) := by
   intro h
-  exact trM_readings_differ_at_one (congrFun h (1 : K))
+  have h1 : (1 : K) = 0 := by
+    linear_combination 2 * h + mul_invOf_self (2 : K)
+  exact one_ne_zero h1
 
-/-- **An invariant separates.**  If `τ` takes equal values on every `R`-related
-pair, then a difference in `τ` forbids the relation.  Stated for an arbitrary
-relation so it applies to Markov equivalence without that notion being
-formalised here. -/
+/-- Hence the two readings are distinct as functions of `(q, u)`. -/
+theorem trM_readings_differ [Nontrivial K] :
+    (trMBorromean : Kˣ → Kˣ → K) ≠ (trMProtonAtom : Kˣ → Kˣ → K) := by
+  intro h
+  exact trM_readings_differ_at_one
+    (congrFun (congrFun h (1 : Kˣ)) (unitOfInvertible (2 : K)))
+
+/-- **An invariant separates.** -/
 theorem not_rel_of_invariant_ne {α β : Type*} {τ : α → β} {R : α → α → Prop}
     (hinv : ∀ x y, R x y → τ x = τ y) {a b : α} (h : τ a ≠ τ b) : ¬ R a b :=
   fun hr => h (hinv a b hr)
 
-/-- **Reading (A) is refuted, conditional on the invariance hypothesis.**
-
-Given any relation `R` on a type of algebra elements whose trace `τ` is
-`R`-invariant — Markov equivalence and the Markov trace being the instance
-intended — two elements whose traces differ are not `R`-related.  Applied to the
-proton atom element and `β_Bor`, whose traces differ by the theorems above, this
-says they are not Markov equivalent, so they do not name a common `K`.
-
-The invariance is a **hypothesis**, not a claim proved here; see the module
-docstring. -/
-theorem readings_not_related_of_invariance
+/-- **Reading (A) is refuted, conditional on the invariance hypothesis.** -/
+theorem readings_not_related_of_invariance [Nontrivial K]
     {α : Type*} {τ : α → K} {R : α → α → Prop}
     (hinv : ∀ x y, R x y → τ x = τ y)
     {atom borromean : α}
-    (hatom : τ atom = trMProtonAtom (1 : K))
-    (hbor : τ borromean = trMBorromean (1 : K)) :
+    (hatom : τ atom = trMProtonAtom (1 : Kˣ) (unitOfInvertible (2 : K)))
+    (hbor : τ borromean = trMBorromean (1 : Kˣ) (unitOfInvertible (2 : K))) :
     ¬ R atom borromean := by
   refine not_rel_of_invariant_ne hinv ?_
   rw [hatom, hbor]

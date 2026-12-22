@@ -31,7 +31,7 @@ BECAUSE it converges/fits is a FIT (RED). Each candidate's categorical
 justification is stated, THEN finiteness is checked. The {e-, p, n}
 masses are the FALSIFICATION TEST, never fit targets. All values RAW.
 
-The canonical mass tower per conj:mass-endomorphism-tower uses
+The canonical mass tower per ident:mass-endomorphism-tower uses
 −Li_2^q(−|V̂_i|) (NEGATIVE argument); the production
 compute_t2_t3_from_vols uses +|V̂_i|. Both have radius |z| < q₀, so the
 proton σ₀ divergence is sign-independent for finiteness; we report both.
@@ -132,7 +132,7 @@ def q_log_lambert(z, q, qi, m_terms=6000):
 def li_2_q_continued(z, q, qi):
     """Analytic continuation of Li_2^q(z) past |z|=q, in CLOSED FORM.
 
-    Li_2^q(z) = −∫_0^z ln_q(1−u)/u du (conj:mass-endomorphism-tower proof).
+    Li_2^q(z) = −∫_0^z ln_q(1−u)/u du (ident:mass-endomorphism-tower proof).
     Integrating the Lambert form of ln_q termwise gives the q-Pochhammer log
         Li_2^q(z) = −h·Σ_{m≥0} log(1 − z q^{-(2m+1)}) = −h·log(z/q; q^{-2})_∞,
     whose only singularities are the branch points z = q^{2m+1}. The +i0
@@ -374,12 +374,12 @@ def main():
         else:
             out["pn_signal_per_candidate"][cname] = {"finite": False}
 
-    wpath = WitnessBuilder.wrap_legacy(
+    wpath = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "convergence-safe-vhat-tower",
         out,
         script_path=__file__,
         engine="mpmath",
-    ).save()
+    ))
     print(f"Wrote {wpath}")
 
     print("\n=== genuine derived V̂_i (std) ===")
@@ -403,6 +403,27 @@ def main():
             print(f"  {cname:22s} p/n={float(d['pn_relative'])*100:+.3f}%")
         else:
             print(f"  {cname:22s} (divergent)")
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

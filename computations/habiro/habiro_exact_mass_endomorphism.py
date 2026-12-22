@@ -54,6 +54,32 @@ is f64 noise vs structural.
 Output: habiro-exact-mass-endomorphism.witness.json
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 
 # Path bridge (subdirectory refactor — Phase 4, 2026-06-02).
@@ -394,7 +420,7 @@ def main():
             "block previously compared against a hardcoded 1.84% that "
             "mass_endomorphism does not produce, and reported 405.218."
         )
-        .set_content_block("conj:mass-endomorphism-tower")
+        .set_content_block("ident:mass-endomorphism-tower")
         .add_parameter("q_0_mpf50", mp.nstr(Q0, 50))
         .add_parameter("m_e_MeV", M_E_MEV)
         .add_parameter("mpmath_dps", mp.mp.dps)
@@ -429,7 +455,7 @@ def main():
     # Stamp the pin the payload was computed at (payload first, so a
     # QOU_Q0_ANCHOR=muon run is labelled muon).
     _anchor, _q0v = resolve_q0_anchor_payload_first({"q0": fmt(Q0)}, __file__)
-    out_path = w.save({"q0Anchor": _anchor, "q0Value": _q0v})
+    out_path = _save_silent_witness(w, {"q0Anchor": _anchor, "q0Value": _q0v})
     print(f"\nWitness: {out_path.name}")
 
 

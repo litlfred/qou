@@ -29,7 +29,8 @@ def say(*a):
     out.append(line)
 
 
-M_E = mp.mpf("0.51099895069")             # MeV, CODATA 2022 (CAL-1)
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E             # MeV, CODATA 2022 (CAL-1)
 R_MU_E = mp.mpf("206.7682827")            # CODATA 2022 (CAL-2 proxy)
 VOL41 = 2 * mp.clsin(2, mp.pi / 3)        # Vol(4_1) = 2 Cl2(pi/3)
 Q_MU = 1 / (1 - mp.sqrt(VOL41 / R_MU_E))  # muon pin (derived)

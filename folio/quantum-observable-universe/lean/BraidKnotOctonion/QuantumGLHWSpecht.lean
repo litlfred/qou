@@ -106,7 +106,7 @@ variable {K : Type*} [Field K] {d : ℕ} [NeZero d]
 noncomputable def hwAct (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ) :
     Hecke K q q⁻¹ m →ₐ[K] Module.End K (hwSpace q m μ) where
   toFun z := (Matrix.mulVecLin (jimbo d q hq m z)).restrict fun _ hv =>
-    mulVec_mem_hwSpace (jimbo_mem_commutant q hq m z) hv
+    endOf_jimbo_mem_hwSpace q hq m z hv
   map_one' := LinearMap.ext fun v => Subtype.ext (by simp)
   map_mul' x y := LinearMap.ext fun v => Subtype.ext (by simp [Matrix.mulVec_mulVec])
   map_zero' := LinearMap.ext fun v => Subtype.ext (by simp)
@@ -127,6 +127,11 @@ variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L] {d : ℕ}
 
 open QOU.Mathlib (StandardYoungTableau partitionShape)
 open QOU.SchurWeyl.SeminormalRep
+
+omit [LinearOrder L] [IsStrictOrderedRing L] [NeZero d] in
+theorem weightProj_mulVec_apply (μ : Fin d → ℕ) {n : ℕ} (v : (Fin n → Fin d) → L)
+    (a : Fin n → Fin d) : (weightProj μ *ᵥ v) a = if content a = μ then v a else 0 := by
+  rw [weightProj, mulVec_diagonal]; split_ifs <;> simp
 
 omit [LinearOrder L] [IsStrictOrderedRing L] [NeZero d] in
 /-- A nonzero highest-weight space has an occurring weight. -/

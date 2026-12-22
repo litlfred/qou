@@ -1,0 +1,99 @@
+{
+ "Lambda3_corpus_MeV": "327.342",
+ "lattice_Lambda3_over_fpi_phys": "3.698",
+ "rows": [
+  {
+   "coordinate": "hbar_q = 1 - 1/q",
+   "unit": "m_p",
+   "c": "0.0990817160443",
+   "f_pi_MeV": "92.965609",
+   "gap_vs_phys_pct": "0.8304",
+   "gap_vs_chiral_pct": "8.1",
+   "Lambda3_corpus_over_fpi": "3.52111"
+  },
+  {
+   "coordinate": "hbar_q = 1 - 1/q",
+   "unit": "m_pi",
+   "c": "0.0990817160443",
+   "f_pi_MeV": "13.828874",
+   "gap_vs_phys_pct": "-85.0",
+   "gap_vs_chiral_pct": "-83.92",
+   "Lambda3_corpus_over_fpi": "23.6709"
+  },
+  {
+   "coordinate": "s = 1 - 1/q^2",
+   "unit": "m_p",
+   "c": "0.188346245634",
+   "f_pi_MeV": "176.72003",
+   "gap_vs_phys_pct": "91.67",
+   "gap_vs_chiral_pct": "105.5",
+   "Lambda3_corpus_over_fpi": "1.85232"
+  },
+  {
+   "coordinate": "s = 1 - 1/q^2",
+   "unit": "m_pi",
+   "c": "0.188346245634",
+   "f_pi_MeV": "26.287559",
+   "gap_vs_phys_pct": "-71.49",
+   "gap_vs_chiral_pct": "-69.43",
+   "Lambda3_corpus_over_fpi": "12.4524"
+  },
+  {
+   "coordinate": "o = tanh(ln q)",
+   "unit": "m_p",
+   "c": "0.103963710052",
+   "f_pi_MeV": "97.546247",
+   "gap_vs_phys_pct": "5.799",
+   "gap_vs_chiral_pct": "13.43",
+   "Lambda3_corpus_over_fpi": "3.35576"
+  },
+  {
+   "coordinate": "o = tanh(ln q)",
+   "unit": "m_pi",
+   "c": "0.103963710052",
+   "f_pi_MeV": "14.510256",
+   "gap_vs_phys_pct": "-84.26",
+   "gap_vs_chiral_pct": "-83.13",
+   "Lambda3_corpus_over_fpi": "22.5594"
+  },
+  {
+   "coordinate": "h = q - 1/q (not a group coordinate)",
+   "unit": "m_p",
+   "c": "0.209060298796",
+   "f_pi_MeV": "196.15544",
+   "gap_vs_phys_pct": "112.7",
+   "gap_vs_chiral_pct": "128.1",
+   "Lambda3_corpus_over_fpi": "1.66879"
+  },
+  {
+   "coordinate": "h = q - 1/q (not a group coordinate)",
+   "unit": "m_pi",
+   "c": "0.209060298796",
+   "f_pi_MeV": "29.178627",
+   "gap_vs_phys_pct": "-68.35",
+   "gap_vs_chiral_pct": "-66.07",
+   "Lambda3_corpus_over_fpi": "11.2186"
+  },
+  {
+   "coordinate": "ln q (logarithm)",
+   "unit": "m_p",
+   "c": "0.10434072032",
+   "f_pi_MeV": "97.899986",
+   "gap_vs_phys_pct": "6.182",
+   "gap_vs_chiral_pct": "13.84",
+   "Lambda3_corpus_over_fpi": "3.34364"
+  },
+  {
+   "coordinate": "ln q (logarithm)",
+   "unit": "m_pi",
+   "c": "0.10434072032",
+   "f_pi_MeV": "14.562875",
+   "gap_vs_phys_pct": "-84.21",
+   "gap_vs_chiral_pct": "-83.07",
+   "Lambda3_corpus_over_fpi": "22.4778"
+  }
+ ],
+ "selected": null,
+ "wired": false,
+ "status": "reading; identification f_pi <-> FGL coordinate unproved; unit chosen"
+}

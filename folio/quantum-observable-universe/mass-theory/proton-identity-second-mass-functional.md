@@ -1,0 +1,7 @@
+Call a map $P$ from braid words to masses a *mass functional of pole order two* when $\hbar_q^2 P(W)$ has a nonzero limit as $q \to 1$; the ruled mass tower has pole order at most one. Write the [proton identity](#conj:proton-borromean-assembly) as $P(\beta_{\mathrm{Bor}}) = P_2 + P_0$, with pole term $\hbar_q^2 P_2 = 2\,v\,F_{\mathrm{Bor}}(q)\, m_e$, where $v = \mathrm{Vol}(4_1)$ and $F_{\mathrm{Bor}}$ is the [Borromean observable](#def:f-bor-borromean-observable), and constant $P_0 = -12\, m_e$. On $1 < q \le 21/20$ and for $v \ge 2$:
+
+1. $P$ is not the rest mass of any word of the ruled tower, which has at most a simple pole;
+2. $P$ is not the product of two tower rest masses divided by $m_e$: its pole term exceeds the bound every such product obeys;
+3. the constant is tower-sized: $12\, q^2(q^2 - 1) \le ([2]_q^2 - 1)(q^4 + 1)$, the ruled tower bound, which holds on $1 < q \le 23/20$ and so at both pins.
+
+So the proton identity is a second mass functional beside the tower. The two differ in the pole term $P_2$, not in the constant. The constant $12$ is *Selected*: it is a [fitted input](#rem:calibration-inputs), the same size as a tower mass, but no word is known to produce it. One reading of it, an electron vacuum for each of the twelve regular ideal tetrahedra of the mapping torus of $\beta_{\mathrm{Bor}} = V^3$, is stated as a named hypothesis with no instance; it is the only reading on record that gives the muon, a knot with no braid axis, no constant.

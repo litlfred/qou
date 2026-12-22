@@ -347,15 +347,17 @@ def main() -> int:
     n_v_tree = ew_bare_tree * (q2 / two)
     t_ew = n_v_tree + one / pi
     h_hab = q2 / (eight * pi)
+    # Form-B EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_v = solve_real_cubic_closed_form(
-        (hbar_q ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
+        (((1 / (1 - hbar_q)) - (1 - hbar_q)) ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
     )
     v_weak_mev = (one / alpha_v) * mp_pred_mev
     g_f_pred_mev_m2 = one / (mp.sqrt(two) * (v_weak_mev ** 2))
 
     t_em = q0 * q9 * q10 + two / (three * pi)
+    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_em = solve_real_cubic_closed_form(
-        (hbar_q ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+        (((1 / (1 - hbar_q)) - (1 - hbar_q)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
     )
 
     g_a_zero = (five / three) * (q3 / (q2 ** 2))
@@ -390,7 +392,7 @@ def main() -> int:
 
     # ── 0. Verify Division-Free Cleared Bring-Schwinger Cubic Residual ───
     ew_cleared_res = (
-        (hbar_q ** 2) * q2 * (alpha_v ** 3)
+        (((1 / (1 - hbar_q)) - (1 - hbar_q)) ** 2) * q2 * (alpha_v ** 3)
         - q2 * (alpha_v ** 2)
         + (four * pi * ew_bare_tree * q2 + eight) * alpha_v
         - eight * pi

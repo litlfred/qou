@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/hatcher2002-algebraic-topology",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Algebraic Topology",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "https://pi.math.cornell.edu/~hatcher/AT/ATpage.html",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "https://pi.math.cornell.edu/~hatcher/AT/ATpage.html",
+    "basis": "Author's free online edition (personal use; no redistribution licence stated). Referenced (fair-use) entry: identity and short quoted excerpts only, each with a link back to the source. PDF not committed here: owner upload 2026-12-18 is in litlfred/qou-private commit c42eb43bcc6bde020bf79512af12d9540e70ca05 (uploads/Hatcher_Allen_-_Algebraic_Topology.pdf); owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\".",
+    "written_by": "three-volume reorg thread (2026-12-18), exposition exemplar per owner request 21:28Z"
+  },
+  "meta": {
+    "doc_id": "hatcher2002-algebraic-topology",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "Hatcher_Allen_-_Algebraic_Topology.pdf",
+    "source_sha256": "6807776e7ba6d864aa5415592702e0ecfb9fba3765005882b46b32fc5131e6be",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

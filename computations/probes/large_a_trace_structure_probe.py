@@ -43,6 +43,13 @@ q0, or integers mod a 29-bit prime for structure tests; no float anywhere):
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import argparse
 import json
 import random
@@ -457,16 +464,15 @@ def mode_extend(args):
                          "elapsed_sec": round(time.time() - t0, 1)})
             print(rows[-1], flush=True)
             if args.out:
-                json.dump({"description": "Convention-D Markov trace of the v9 nuclear element "
+                atomic_write_json(args.out, {"description": "Convention-D Markov trace of the v9 nuclear element "
                            "(same element and normalisation as markov-trace-two-row-tower), by "
                            "planar tensor-network contraction of Tr(K^{(x)A} rho(E))/[2]^A in "
                            "a greedy low-cut order, mpmath; validated 63/63 against the two-row "
                            "tower witness for A <= 16.",
-                           "producer": "computations/probes/large_a_trace_structure_probe.py",
+                           "scriptFile": "computations/probes/large_a_trace_structure_probe.py",
                            "q0": Q0_STR, "q0_anchor": "proton",
                            "q0Anchor": "proton", "q0Value": Q0_STR,
-                           "z": "q^3/(q^2+1)", "dps": args.dps, "rows": rows},
-                          open(args.out, "w"), indent=1)
+                           "z": "q^3/(q^2+1)", "dps": args.dps, "rows": rows}, indent=1, ensure_ascii=True)
 
 
 def main():

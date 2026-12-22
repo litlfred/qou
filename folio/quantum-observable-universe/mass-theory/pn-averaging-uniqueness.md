@@ -6,13 +6,13 @@ $$
 
 *if and only if $\bigl(c(q) + c(q^{-1}) - 1\bigr)\,h = 0$. In particular, if $c$ is constant and $h \neq 0$, bar-invariance forces $2c = 1$: the uniform form $z - h/2$ is the only bar-invariant member with constant coefficient.*
 
-## Proof
+**Proof**
 
 Under the bar involution $q \mapsto q^{-1}$ one has $\overline{h} = -h$ and $\overline{z} = z - h$, since $q^{-3}/(q^{-2}+1) = 1/(q(q^{2}+1)) = z - h$. Hence $\overline{\sigma_c} = z - h + \overline{c}\,h$, and $\sigma_c - \overline{\sigma_c} = (c + \overline{c} - 1)\,h$. For constant $c$ this is $(2c-1)\,h$, which vanishes with $h \neq 0$ only when $2c = 1$. $\square$
 
 The result does not single out a canonical averaging. A $q$-dependent coefficient with $c + \overline{c} = 1$ is also bar-invariant, so uniqueness holds only among constant coefficients.
 
-## Setting
+**Setting**
 
 The QOU mass identity at $A \geq 2$ contracts a per-interface averaging functional $\sigma_{pn}$ across the p-n boundary slice. The two production candidates are the uniform bar-invariant form $z - h/2$ and the Bring color-tube weighted form $z - h(1/2 - \delta/4)$.
 
@@ -41,7 +41,7 @@ The QOU mass identity at $A \geq 2$ contracts a per-interface averaging function
 > is wrong, and it does not by itself bear on which convention should be
 > canonical.
 
-### Derivation chain for the closed-form weight
+**Derivation chain for the closed-form weight**
 
 The aether evaluation $w(t, t', q) = 1/(1 - h_q \cdot q^{10})$ derives from Bring's surface geometry:
 - Bring's surface has genus $g = 4$.

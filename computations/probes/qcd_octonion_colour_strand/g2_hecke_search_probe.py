@@ -191,7 +191,7 @@ def run(qv):
 if __name__ == "__main__":
     results = [run(2), run(3)]
     here = os.path.dirname(os.path.abspath(__file__))
-    out = {"producer": "computations/probes/qcd_octonion_colour_strand/g2_hecke_search_probe.py",
+    out = {"scriptFile": "computations/probes/qcd_octonion_colour_strand/g2_hecke_search_probe.py",
            "prereg": "computations/probes/qcd_octonion_colour_strand/PREREG.md (S1)",
            "arithmetic": "sympy exact rationals for the commutant and idempotents; braid-relation "
                          "coefficient matrices mod p = 67108859 (exact in F_p; a nonzero residue "

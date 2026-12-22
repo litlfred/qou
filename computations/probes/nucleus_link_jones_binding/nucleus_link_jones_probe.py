@@ -332,6 +332,8 @@ def main():
            "convention": "D, z = q^3/(q^2+1)", "prereg": "PREREGISTRATION.md (07d046c795)",
            "E0_MeV": to_dec(E0, 20), "controls": ctrl, "results": results,
            "elapsed_s": round(time.time() - t0, 1)}
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+    _WB_prov.stamp_staleness_metadata(wit, script_path=__file__, engine=wit.get("engine") or "python")
     (HERE / "nucleus-link-jones.witness.json").write_text(json.dumps(wit, indent=1, default=_mpf_strict_json_default))
     print("done", round(time.time() - t0, 1), "s")
     return 0

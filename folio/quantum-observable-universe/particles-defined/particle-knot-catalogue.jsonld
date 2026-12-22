@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/particle-knot-catalogue",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "particle-knot-catalogue",
+  "kind": "prose",
+  "title": "The particle catalogue",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/fundamental-knots-operator-basis"
+  ],
+  "tags": [
+    "knot-particle-dictionary",
+    "photon",
+    "reference-table"
+  ],
+  "text": "particle-knot-catalogue.md",
+  "provenance": "authored"
+}

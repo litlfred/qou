@@ -1,30 +1,29 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-25T09:35:51.185408+00:00",
-  "commitSha": "73ae4f856d828b5d745fd5c30d04e4249f82521d",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 4,
+  "computedAt": "2026-12-19T12:49:26.026467+00:00",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
+  "durationMs": 5,
   "computation": "pauli-young-spin-isospin-delta-lambda",
   "scriptFile": "pauli_young_spin_isospin_delta_lambda_probe.py",
-  "scriptHash": "59adc6431b29",
-  "scriptCommitSha": "4f32aa8b5c316ecebbe6cfa6fd8ef20c43a09547",
+  "scriptHash": "74e3aca6d73e",
+  "scriptCommitSha": "384cc84cd913db5fac3b4ccfde93db285bcfd6ed",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "c7ea7ebb0d76c4e2"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -34,7 +33,7 @@
   },
   "description": "Parameter-free Pauli-Young/Wigner-SU(4) spin-isospin Delta_lambda test: Delta_lambda(A)=<s_lambda,e_A[h_3]> plethysm multiplicities fed into the canonical Path-D binding B=m_e|sum y_lambda chi^lambda Delta_lambda|.",
   "parameters": {
-    "q_0": "1.10997858275138080759166909561076887987449912187357763605672",
+    "q_0": "1.10997858275138080759166909561076887987449912187357873607281",
     "m_e_MeV": "0.51099895069",
     "free_parameters": 0,
     "markov_z_convention": "D: z = q^3/(q^2+1)"
@@ -53,11 +52,11 @@
         },
         "sum_delta_lambda": 2,
         "nonzero_blocks": 2,
-        "signed_sum": "0.318204931656984530711653575827",
-        "B_pred_MeV": "0.162602386181102258203217056202",
+        "signed_sum": "-0.0430708521148800749585464543118",
+        "B_pred_MeV": "0.022009160236027885639005783401",
         "B_AME_MeV": "2.2245662",
-        "rel_error_pct": "-92.6906025012",
-        "factor": "0.0730939749876"
+        "rel_error_pct": "-99.0106313655",
+        "factor": "0.00989368634479"
       },
       {
         "atom": "tritium",
@@ -73,11 +72,11 @@
         },
         "sum_delta_lambda": 4,
         "nonzero_blocks": 4,
-        "signed_sum": "0.0777250467804871522523891840294",
-        "B_pred_MeV": "0.0397174173471600975679971430845",
+        "signed_sum": "0.0138876083684287701811441637897",
+        "B_pred_MeV": "0.00709655330386076448657182892018",
         "B_AME_MeV": "8.4817962",
-        "rel_error_pct": "-99.5317334158",
-        "factor": "0.00468266584231"
+        "rel_error_pct": "-99.9163319521",
+        "factor": "0.000836680478583"
       },
       {
         "atom": "helium-3",
@@ -93,11 +92,11 @@
         },
         "sum_delta_lambda": 4,
         "nonzero_blocks": 4,
-        "signed_sum": "0.122808959029519299607346187065",
-        "B_pred_MeV": "0.0627552491994155628344576306056",
+        "signed_sum": "0.0191034320072418458892611219052",
+        "B_pred_MeV": "0.00976183371027834373047112323299",
         "B_AME_MeV": "7.71804132",
-        "rel_error_pct": "-99.1869018758",
-        "factor": "0.0081309812422"
+        "rel_error_pct": "-99.8735192868",
+        "factor": "0.00126480713248"
       },
       {
         "atom": "helium-4",
@@ -119,17 +118,17 @@
         },
         "sum_delta_lambda": 10,
         "nonzero_blocks": 10,
-        "signed_sum": "0.00468272098229808284404533996798",
-        "B_pred_MeV": "0.00239286550832836639810585963842",
+        "signed_sum": "0.000972245627841668534248399937355",
+        "B_pred_MeV": "0.0004968164956400328704597226958",
         "B_AME_MeV": "28.2956624",
-        "rel_error_pct": "-99.9915433487",
-        "factor": "8.45665132168e-5"
+        "rel_error_pct": "-99.9982441956",
+        "factor": "1.75580443609e-5"
       }
     ],
     "deuteron_pn_weight": {
       "E0_MeV": "4.18598136329447589694506215876",
       "pn_weight_from_AME": "0.785188493817879448176951950355",
-      "pn_weight_from_pred": "0.0573925481276901793615026787916",
+      "pn_weight_from_pred": "0.00776840867937447744173578369365",
       "reference_convention_C": "0.572"
     },
     "verdict_deuteron": "FAIL_CLEAN"

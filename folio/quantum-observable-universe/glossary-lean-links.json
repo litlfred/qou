@@ -186,12 +186,12 @@
   {
    "slug": "atom",
    "term": "atom",
-   "definedBy": "def:atom-knot"
+   "definedBy": "def:atom-word"
   },
   {
    "slug": "isotope",
    "term": "isotope",
-   "definedBy": "def:isotope-knot"
+   "definedBy": "def:isotope-word"
   },
   {
    "slug": "graviton",

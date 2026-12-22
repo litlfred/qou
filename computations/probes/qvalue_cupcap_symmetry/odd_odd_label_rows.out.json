@@ -1,0 +1,41 @@
+{
+ "P0_MeV": "6.287803529",
+ "rows": [
+  {
+   "A": 6,
+   "Z_parent": 2,
+   "Q_meas": "3.50521",
+   "Q_production": "4.99506",
+   "label_MeV": "7.7829",
+   "Q_conditional_wired": "-2.78784",
+   "Q_conditional_no_label": "4.99506",
+   "Q_conditional_pair_wired": "-4.06634",
+   "Q_conditional_pair_no_label": "3.71656",
+   "Q_conditional_pair_P0_for_label": "10.0044"
+  },
+  {
+   "A": 10,
+   "Z_parent": 4,
+   "Q_meas": "0.556876",
+   "Q_production": "-1.25037",
+   "label_MeV": "4.66974",
+   "Q_conditional_wired": "-5.92012",
+   "Q_conditional_no_label": "-1.25037",
+   "Q_conditional_pair_wired": "-7.19862",
+   "Q_conditional_pair_no_label": "-2.52888",
+   "Q_conditional_pair_P0_for_label": "3.75893"
+  },
+  {
+   "A": 14,
+   "Z_parent": 6,
+   "Q_meas": "0.1564765",
+   "Q_production": "-1.93367",
+   "label_MeV": "3.33553",
+   "Q_conditional_wired": "-5.2692",
+   "Q_conditional_no_label": "-1.93367",
+   "Q_conditional_pair_wired": "-6.5477",
+   "Q_conditional_pair_no_label": "-3.21217",
+   "Q_conditional_pair_P0_for_label": "3.07563"
+  }
+ ]
+}

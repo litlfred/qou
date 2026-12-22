@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-11T21:25:38.329344+00:00",
-  "commitSha": "2c4a756eb4ad8748a20fc735c2b40d07dce9d286",
+  "computedAt": "2026-12-20T21:46:36.172216+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "borromean_tau_strictly_inside_unit_disc",
@@ -57,8 +57,8 @@
   "durationMs": 0,
   "computation": "borromean-binding-recompute",
   "scriptFile": "borromean_binding_recompute.py",
-  "scriptHash": "ff405521f8b3",
-  "scriptCommitSha": "08377336cd02c91e5e6c6a0c108ce891ba7511b1",
+  "scriptHash": "0759f1cfe11f",
+  "scriptCommitSha": "ae3ed9680f191bbbd15ad9679f4d28ed6524b4d6",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,

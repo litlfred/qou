@@ -1,0 +1,231 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T15:23:06.081050+00:00",
+  "commitSha": "97519f565f18373421378c2ebac3c9a85d37c512",
+  "assertions": [
+    {
+      "name": "qou_seko_ffw_hilbert_minus_product_eq_quantum_pressure_mul_odd_85dps",
+      "computed": "0.001132878690819024077540496056894672727360286939442483687518921146699390384377319849528",
+      "expected": "0.001132878690819024077540496056894672727360286939442483687518921146699390384377319849528",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "QOU.StandardModel.ChargedCurrentVertexFermionRowsAndBsmScales.ffw_two_vertex_exponent_from_kron_exchange"
+    },
+    {
+      "name": "qou_seko_ffw_charged_current_quadratic_trace_72_exact",
+      "computed": "72",
+      "expected": "72",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.ChargedCurrentVertexFermionRowsAndBsmScales.ffw_vertex_conservation_va_table_and_zw_trace_ratio"
+    },
+    {
+      "name": "qou_6tx5_rows5_to_20_active_gauge_currents_10_of_18_exact",
+      "computed": "10",
+      "expected": "10",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.ChargedCurrentVertexFermionRowsAndBsmScales.rows5_to_20_operators_match_labels_and_sum_to_covariant_weyl"
+    },
+    {
+      "name": "qou_50aa_row31_patisalam_k7_geometric_mean_mz_mr_85dps",
+      "computed": "2513089.706312354040157897306913112405525861469966644368126519977294489704846471514557",
+      "expected": "2513089.706312354040157897306913112405525861469966644368126519977294489704846471514557",
+      "passed": true,
+      "tolerance": "1e-75",
+      "source": "QOU.StandardModel.ChargedCurrentVertexFermionRowsAndBsmScales.row31_patisalam_scale_hierarchy_patch_variation_and_selection"
+    },
+    {
+      "name": "qou_50aa_row35_chiral_pressure_hbar_q0_from_spin_orbit_and_muon_ratio_85dps",
+      "computed": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "expected": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "QOU.StandardModel.ChargedCurrentVertexFermionRowsAndBsmScales.row35_chiral_pressure_three_sector_observable_bridge"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 338,
+  "computation": "sm-ffw-rows5-20-rows31-35",
+  "scriptFile": "sm_ffw_rows5_20_rows31_35_probe.py",
+  "scriptHash": "4c8a60306471",
+  "scriptCommitSha": "97519f565f18373421378c2ebac3c9a85d37c512",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/sm_ffw_rows5_20_rows31_35_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/sm_ffw_rows5_20_rows31_35_probe.py"
+  },
+  "description": "95/85-dps mpmath + symbolic probe draining Standard Model derivation-gap beans qou-seko (f f' W+- charged-current vertex word, 16-state V-A doublet table, two-vertex k=2 Kron exchange factorization, and M_W Yukawa contact range), qou-6tx5 (concrete [CommRing R] Pauli-Weyl kinetic and SU(3)xSU(2)xU(1) gauge-current operators for SM-36 Rows 5-20 summing to the 16-state covariant Weyl operator), and qou-50aa (Row 31 Pati-Salam d=6 geometric-mean Sweedler scale & Delta B = Delta L = 0 proton-stability selection, Row 32 2*m_pi pair-range threshold vs conditional 3N/MEC prefactor, and Row 35 three-sector physical observable readouts for chiral pressure hbar_{q(x)} across locally varying patches q(x) > 1).",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "substrate_field_and_calibration_scope": {
+      "q0Anchor": "proton",
+      "q_field_semantics": "q(x) > 1 is a locally varying substrate deformation field across cosmic patches, gravitational cusps (q(x) > q_0), and horizon boundaries (q(x) -> 1+); q_0 is solely our local solar/galactic ambient patch benchmark.",
+      "work_dps": 95,
+      "out_dps": 85,
+      "q0_local_patch_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "cal1_m_e_mev_quoted": "0.51099895069",
+      "cal3_m_pi_pm_mev_quoted": "139.57039",
+      "fitted_parameters": 0,
+      "selected": "none"
+    },
+    "comparison_boundary_isolated": {
+      "pdg2024_mw_gev": "80.3692",
+      "pdg2024_mz_gev": "91.1876",
+      "pdg2024_kl_to_mue_patisalam_lower_bound_gev": "1000000",
+      "superk_proton_to_ep_pi0_su5_lower_bound_gev": "16000000000000000"
+    },
+    "qou_seko_ffw_charged_current_vertex_and_two_vertex_range": {
+      "w_boson_braid_ladder": {
+        "w_plus_word": "sigma_0^4 in B_2 (closure T(2,4))",
+        "w_minus_word": "sigma_0^-4 in B_2 (CP mirror closure T(2,4))",
+        "writhe_w_plus": "4",
+        "writhe_w_minus": "-4",
+        "linking_sum_pion_w_z_higgs": [
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "electron_to_nu_wminus_total_writhe": "-2",
+        "nu_to_electron_wplus_total_writhe": "2"
+      },
+      "weak_doublet_va_census": {
+        "active_left_doublets": "4",
+        "active_left_weyl_states": "8",
+        "inactive_right_weyl_singlets": "8",
+        "doublet_charge_isospin_baryon_lepton_conservation": true,
+        "two_mul_six_gL_W": "6",
+        "two_mul_six_gR_W": "0",
+        "charged_current_quadratic_trace": "72",
+        "z_to_w_quadratic_trace_ratio_at_3_over_8": "5/4",
+        "georgi_glashow_trace_ratio_exact": true
+      },
+      "two_vertex_normalisation_comparison_at_local_patch_q0_85dps": {
+        "odd_part_o_q0_85dps": "0.1039637100524101456766528585363901355661986041617910358470885666561382542669362912586",
+        "product_k2_factor_1_plus_o_sq_85dps": "1.218735873112681897728423123553724822453099603823200796998289761721575696495797408644",
+        "composed_rapidity_factor_1_plus_d_85dps": "1.205704077252313131247816433411682287880726735231687501070758689818098134325089186605",
+        "quantum_hilbert_factor_1_plus_qo_mul_1_plus_qio_85dps": "1.219868751803500921805963619610619495180459890762643280685808682868275086880174728493",
+        "hilbert_minus_product_eq_P_press_mul_o_85dps": "0.001132878690819024077540496056894672727360286939442483687518921146699390384377319849528",
+        "P_press_mul_o_target_85dps": "0.001132878690819024077540496056894672727360286939442483687518921146699390384377319849528",
+        "max_95dps_vertex_identity_residual": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96"
+      },
+      "derived_w_contact_screening_range_at_local_patch_q0_85dps": {
+        "mw_q0_gev_85dps": "80.23967233988481572601314608409684799048133640208079604129406564312610896911532346069",
+        "rw_contact_range_fm_eq_hbarc_over_mw_85dps": "0.002459219669086521712521892513061834127184222784865316682956253291578812599567958859864"
+      },
+      "isolated_qou_7kxf_premises": [
+        "Single-vertex handedness: why one individual f f' W vertex replaces symmetric (q + q^-1) by right-handed 2*q (once k = 1 holds per vertex, 1-boson Kron tree exchange forces k = 1 + 1 = 2 automatically).",
+        "Spatial Fermi contact identification: r_W * M_W = hbar * c linking T(2,4) mass M_W(q(x)) to spatial Yukawa screening."
+      ],
+      "all_ok": true
+    },
+    "qou_6tx5_rows5_to_20_commring_fermion_and_gauge_operators": {
+      "pauli_weyl_hermitian_im_zero": true,
+      "pauli_weyl_clifford_mass_shell_exact": true,
+      "rows_5_to_10_kinetic_count": "6",
+      "rows_5_to_10_sum_to_16_state_weyl_kinetic_exact": true,
+      "rows_11_to_20_active_gauge_current_count": "10",
+      "excluded_zero_operator_factor_multiplet_pairs": "8",
+      "su2_pauli_lie_closure_exact": true,
+      "su3_gell_mann_traceless_and_3_plus_3star_cancel_exact": true,
+      "all_ok": true
+    },
+    "qou_50aa_rows31_32_35_scale_origins_and_chiral_observables": {
+      "row31_patisalam_d6_scale_and_selection": {
+        "mz_q0_gev_85dps": "91.05654175318418378326600972469717319175354492725181444263348641944844504478248944788",
+        "sweedler_step_u0_eq_q0_sq_minus_1_85dps": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+        "m4c_k6_three_hop_gev_85dps": "583168.6338910137645937812368326612042378030084605747202950220944683295252498449355785",
+        "m4c_k7_geometric_mean_gev_85dps": "2513089.706312354040157897306913112405525861469966644368126519977294489704846471514557",
+        "sqrt_mz_mul_mr_k14_gev_85dps": "2513089.706312354040157897306913112405525861469966644368126519977294489704846471514557",
+        "mr_k14_seesaw_gev_85dps": "69359320597.65778506659352323634429676598967883692005571340919924342564468377544899297",
+        "geometric_mean_relative_residual_85dps": "0.0",
+        "delta_3B": "0",
+        "delta_L": "0",
+        "delta_3B_minus_3L": "0",
+        "proton_stability_and_rare_meson_bound_verdict": "Row 31's Pati-Salam current (Qbar_L gamma^mu L_L)(Lbar_L gamma_mu Q_L) preserves Delta B = Delta L = 0 (tree-level proton-stable, unlike Delta B = 1 SU(5) X,Y bosons bounded by Super-K p -> e+ pi0 at ~1.6e16 GeV); at the flavour-conserving K_L -> mu+- e-+ comparison bound (~1.0e6 GeV = 1000 TeV), naive k = 6 (M_{4C}^{(6)}(q_0) = 5.832e5 GeV = 583.2 TeV) falls below 1000 TeV for aligned generations, whereas Row 31's geometric-mean Sweedler midpoint k = 7 (M_{4C}^{(7)}(q_0) = sqrt(M_Z M_R) = 2.513e6 GeV = 2513.1 TeV) clears 1000 TeV with zero free parameters.",
+        "k7_clears_and_separates_from_k6_at_kl_mue_1000_tev_bound": true,
+        "isolated_sweedler_rung_premise": "Row31SweedlerRungPremise (k_R = 14, k_{4C} in {6, 7})"
+      },
+      "row32_twopion_cal3_scale_and_conditional_contact": {
+        "cal3_two_pion_threshold_2mpi_mev": "279.140780",
+        "strand_pair_bond_range_a2_fm_85dps": "0.7069084655395118760178803261448259323745985934277191623390442413338469748317627472557",
+        "dimless_twopion_q_suppression_mpi_over_mp_sq_mul_hq_sq_85dps": "0.0009671016456771167703256709541351200018265284540916685886320044553117109090907568281264",
+        "range_times_2mpi_minus_hbarc_residual_85dps": "2.397018293602405543503794899895642403796491949462621857964623592376516237657087820537e-94",
+        "isolated_conditional_premise": "Row32ThreeBodyContactAmplitudePremise: range a_2 = lambda_bar_pi / 2 (2*m_pi), G-parity (+1), and Mobius 3-body cumulant isolation are Stage-T2 derived, whereas the dimensionless 3-nucleon / 2-body MEC contact prefactor c_{3N} remains Conditional."
+      },
+      "row35_chiral_pressure_three_sector_observables_85dps": {
+        "hbar_q0_direct_eq_1_minus_q0_inv_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+        "hbar_q0_from_nuclear_spin_orbit_Cls_over_1_plus_Cls_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+        "hbar_q0_from_bare_muon_electron_ratio_sqrt_vol41_over_Rmue_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+        "weak_gibbs_asymmetry_o_from_hbar_q0_rational_law_85dps": "0.1039637100524101456766528585363901355661986041617910358470885666561382542669362912586",
+        "operational_reeb_entropy_eta_q0_85dps": "0.8920738011820824422230768631883978230730752662635303910402677756258599026849699292764",
+        "max_three_sector_observable_inversion_residual_85dps": "2.340838177346099163577924706929338284957511669397091658168577726930191638336999824743e-97"
+      },
+      "varying_local_patch_chiral_pressure_and_sweedler_profile": {
+        "hbar_q_strict_increasing_verified": true,
+        "sweedler_s_strict_decreasing_verified": true,
+        "patches": {
+          "near_horizon_patch_38_over_37": {
+            "q_patch_85dps": "1.027027027027027027027027027027027027027027027027027027027027027027027027027027027027",
+            "chiral_pressure_hbar_q_85dps": "0.02631578947368421052631578947368421052631578947368421052631578947368421052631578947368",
+            "sweedler_inverse_step_s_eq_1_over_q2_sub_1_85dps": "18.25333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+            "operational_reeb_entropy_eta_q_85dps": "0.9730099139816299752150459250619623851873450940370316372649074209068377314477329056714"
+          },
+          "underdense_patch_41_over_37": {
+            "q_patch_85dps": "1.108108108108108108108108108108108108108108108108108108108108108108108108108108108108",
+            "chiral_pressure_hbar_q_85dps": "0.09756097560975609756097560975609756097560975609756097560975609756097560975609756097561",
+            "sweedler_inverse_step_s_eq_1_over_q2_sub_1_85dps": "4.387820512820512820512820512820512820512820512820512820512820512820512820512820512821",
+            "operational_reeb_entropy_eta_q_85dps": "0.8938494798392362269845185066960723146791253754298399616952742995603662163926814758927"
+          },
+          "local_solar_galactic_patch_q0": {
+            "q_patch_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+            "chiral_pressure_hbar_q_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+            "sweedler_inverse_step_s_eq_1_over_q2_sub_1_85dps": "4.309370498108813080844465682776557045802824166673035628035309303733745740870630837100",
+            "operational_reeb_entropy_eta_q_85dps": "0.8920738011820824422230768631883978230730752662635303910402677756258599026849699292764"
+          },
+          "mild_gravitational_cusp_43_over_37": {
+            "q_patch_85dps": "1.162162162162162162162162162162162162162162162162162162162162162162162162162162162162",
+            "chiral_pressure_hbar_q_85dps": "0.1395348837209302325581395348837209302325581395348837209302325581395348837209302325581",
+            "sweedler_inverse_step_s_eq_1_over_q2_sub_1_85dps": "2.852083333333333333333333333333333333333333333333333333333333333333333333333333333333",
+            "operational_reeb_entropy_eta_q_85dps": "0.8437118744261511565019432251248317758184813915755845397260618561887632535500018866263"
+          },
+          "steep_gravitational_cusp_47_over_37": {
+            "q_patch_85dps": "1.270270270270270270270270270270270270270270270270270270270270270270270270270270270270",
+            "chiral_pressure_hbar_q_85dps": "0.2127659574468085106382978723404255319148936170212765957446808510638297872340425531915",
+            "sweedler_inverse_step_s_eq_1_over_q2_sub_1_85dps": "1.629761904761904761904761904761904761904761904761904761904761904761904761904761904762",
+            "operational_reeb_entropy_eta_q_85dps": "0.7515964670641380041031370698207526270672201727940822361133852807181453049902237461834"
+          }
+        }
+      },
+      "all_ok": true
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

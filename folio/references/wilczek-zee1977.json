@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wilczek-zee1977",
+  "type": "article-journal",
+  "title": "Discrete flavor symmetries and a formula for the Cabibbo angle",
+  "author": [
+    {
+      "family": "Wilczek",
+      "given": "Frank"
+    },
+    {
+      "family": "Zee",
+      "given": "A."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "70",
+  "issue": "4",
+  "page": "418-420",
+  "issued": {
+    "date-parts": [
+      [
+        1977
+      ]
+    ]
+  },
+  "DOI": "10.1016/0370-2693(77)90403-8",
+  "note": "VERIFIED 2026-12-18 by web search (SM-conditional S2 dossier docs/audits/2026-12-18-sm-conditional-vud-ga.md): all fields from the Scilit record. Light ingest: citation only."
+}

@@ -1,0 +1,29 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-1602.03191v4",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "a41bba2d1efb9e5bce0dd4f95076df50559e3fa860fe32abaa03c4aa2fe96a0c",
+  "file": "1602.03191v4.pdf"
+ },
+ "provenance": {
+  "title": "Small neutrino masses from gravitational \u03b8-term",
+  "authors": "Gia Dvali 1, 2, 3 and Lena Funcke 1, 2\u2217",
+  "arxiv": {
+   "id": "1602.03191",
+   "version": "4",
+   "primary_class": "hep-ph",
+   "stamp_date": "28 Sep 2016"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

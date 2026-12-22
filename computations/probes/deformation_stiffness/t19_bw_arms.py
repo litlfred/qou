@@ -4,10 +4,14 @@ Usage: t19_bw_arms.py K0|K2|KS|K2S. Runs the production source read-only, with a
 db_def quadrupole part multiplied by f, and dumps arm_4's medians and per-nuclide binding
 to t19-<arm>-raw.json. The producer's witness is never written.
 """
-import json, sys
+import sys
 from pathlib import Path
 import mpmath as mp
 HERE = Path(__file__).resolve().parent
+_QOU_SUB_PY = str(HERE.parents[2] / "tools" / "qou-substrate" / "python")
+if _QOU_SUB_PY not in sys.path:
+    sys.path.insert(0, _QOU_SUB_PY)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 NUC = HERE.parents[1] / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 F = {"K0": 1, "K2": 2, "KS": -1, "K2S": -2}
@@ -44,5 +48,5 @@ out = {"arm": arm, "f": f, "binding_2548_median_pct": a4["binding_2548_median_pc
        "qalpha_1051_median_pct": a4["qalpha_1051_median_pct"][:12],
        "qbeta_1009_canonical_median_pct": a4["qbeta_1009_canonical_median_pct"][:12],
        "bmap": {f"{z},{n}": float(b) for (z, n), b in H["bmap"].items()}}
-(HERE / f"t19-{arm}-raw.json").write_text(json.dumps(out))
+atomic_write_json(HERE / f"t19-{arm}-raw.json", out, indent=2, ensure_ascii=True)
 print({k: v for k, v in out.items() if k != "bmap"})

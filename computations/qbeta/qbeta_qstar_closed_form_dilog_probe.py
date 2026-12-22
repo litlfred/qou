@@ -50,6 +50,7 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import fmt_datum  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -191,8 +192,8 @@ def main() -> int:
     })
     wb.add_data("exclusion_invariant", {
         "R_eq_Qcodata_over_me": mp.nstr(R, 25),
-        "Q_codata_MeV_measured": str(C.Q_BETA_MEV),
-        "m_e_MeV_measured": str(C.M_E_MEV),
+        "Q_codata_MeV_measured": fmt_datum(C.Q_BETA_MEV, 8),  # datum, qou-rj7d
+        "m_e_MeV_measured": fmt_datum(C.M_E_MEV, 11),
         "phi_prime_qstar": mp.nstr(phip, 12),
         "dqstar_dQbeta_identity": mp.nstr(dq_dQ_identity, 10),
         "dqstar_dQbeta_direct": mp.nstr(dq_dQ_direct, 10),

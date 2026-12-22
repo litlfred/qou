@@ -9,47 +9,49 @@
   "single_mode_tower": [
     {
       "k": 1,
-      "n_odd_orders": 2,
-      "single_x": null,
-      "res_max": null
+      "n_odd_orders": 5,
+      "single_x": "-12.06771801",
+      "res_max": "11.1403"
     },
     {
       "k": 3,
-      "n_odd_orders": 12,
-      "single_x": "5.96169004",
-      "res_max": "4.8007"
+      "n_odd_orders": 16,
+      "single_x": "-15.0152169",
+      "res_max": "6.18766"
     },
     {
       "k": 5,
-      "n_odd_orders": 24,
-      "single_x": "-5.69851102",
-      "res_max": "6.06018"
+      "n_odd_orders": 27,
+      "single_x": "-18.12585108",
+      "res_max": "5.92426"
     },
     {
       "k": 7,
-      "n_odd_orders": 35,
-      "single_x": "6.138951013",
-      "res_max": "1.85735"
+      "n_odd_orders": 38,
+      "single_x": "-21.25872916",
+      "res_max": "5.89923"
     },
     {
       "k": 9,
-      "n_odd_orders": 46,
-      "single_x": "-6.223815026",
-      "res_max": "2.39975"
+      "n_odd_orders": 49,
+      "single_x": "-52.85757553",
+      "res_max": "3451.99"
     }
   ],
   "converges_to_single_x_q_bessel": false,
   "reading": "The single-x q-Bessel identification fails even for an isolated content mode; the discrete strand/winding/framing tower variables are not the q-Bessel contraction parameter (or the bar-odd object is not single-x q-Bessel). Combined with PR #2496, the single-x §4a template is refuted across every tower direction tried.",
   "witness": {
-    "scriptCommitSha": "c790dd29fe3c151500e51500414ca4efd38d2fa9",
-    "scriptHash": "9db51a2ec000",
+    "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+    "scriptHash": "08113d209fc9",
     "producer": "computations/probes/chi_content_single_mode_probe.py"
   },
-  "scriptHash": "9db51a2ec000",
-  "scriptCommitSha": "c790dd29fe3c151500e51500414ca4efd38d2fa9",
-  "commitSha": "2f1e7a7eee69983b4a18228ff6a006122fe3b7f6",
+  "scriptFile": "chi_content_single_mode_probe.py",
+  "scriptHash": "08113d209fc9",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "commitSha": "07510cc4c61e6a1f41e487552cb925ecaced5fff",
   "engine": "python",
-  "computedAt": "2026-07-18T13:54:10.677209+00:00",
+  "computedAt": "2026-12-19T13:47:17.341796+00:00",
   "durationMs": 0,
-  "scriptFile": "chi_content_single_mode_probe.py"
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

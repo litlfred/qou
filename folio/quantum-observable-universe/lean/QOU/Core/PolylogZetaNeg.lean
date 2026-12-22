@@ -1,4 +1,6 @@
 import Mathlib.NumberTheory.Bernoulli
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Positivity
 
 /-!
 # The rational Bernoulli coefficients `ζ(−m) = (−1)^m B_{m+1}/(m+1)`
@@ -28,6 +30,14 @@ theorem zetaNeg_even_eq_zero {m : ℕ} (hm : Even m) (h2 : 2 ≤ m) : zetaNeg m 
   rw [zetaNeg, bernoulli_eq_bernoulli'_of_ne_one (by omega),
     bernoulli'_odd_eq_zero ⟨j, by ring⟩ (by omega)]
   simp
+
+/-- `|ζ(−m)| = |B_{m+1}|/(m+1)`. -/
+theorem abs_zetaNeg (m : ℕ) :
+    |((zetaNeg m : ℚ) : ℝ)| = |(bernoulli (m + 1) : ℝ)| / ((m : ℝ) + 1) := by
+  unfold zetaNeg
+  push_cast
+  rw [abs_div, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul,
+    abs_of_pos (by positivity : (0 : ℝ) < (m : ℝ) + 1)]
 
 end BernoulliJet
 end Polylog

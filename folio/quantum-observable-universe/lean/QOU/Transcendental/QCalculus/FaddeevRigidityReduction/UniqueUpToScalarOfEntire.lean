@@ -1,6 +1,7 @@
 import QOU.Transcendental.QCalculus.CyclicDilogPentagon
 import MathlibExt.PeriodLatticeBasis
 import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal
+import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal.EqConstMulOfEntireRatio
 
 /-!
 # `FaddeevRigidityReduction`, step 1 of 2: `uniqueUpToScalar_of_entire`

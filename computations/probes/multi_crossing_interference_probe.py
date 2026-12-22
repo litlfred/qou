@@ -59,7 +59,7 @@ def main():
                          "site_amp_positive_letter": str(sp_amp[1]),
                          "site_amp_inverse_letter": str(sp_amp[-1]),
                          "sum": str(total), "matches_prediction": ok})
-    res = {"producer": "computations/probes/multi_crossing_interference_probe.py", "bean": "qou-g0jn",
+    res = {"scriptFile": "computations/probes/multi_crossing_interference_probe.py", "bean": "qou-g0jn",
            "arithmetic": "exact (sympy over Q(q)); no floats", "q0_anchor": "none (symbolic in q)",
            "q0Anchor": "independent",
            "q0AnchorReason": "probe never reads q0: every quantity is exact over Q(q) (sympy), with q a free symbol; its import cone (w_braid_reconcile_probe, flavour_vertex_chirality_probe) evaluates nothing at a substrate pin",

@@ -1,3 +1,4 @@
+import QOU.Transcendental.BraidsAndKnots.LadderConventionLocalisation.N2FactorEqBracketRatio
 import QOU.Transcendental.BraidsAndKnots.QBetaCategoricalPrecisionLadderReal
 import QOU.Core.LadderConventionLocalisation
 
@@ -38,141 +39,13 @@ the trace normalisation) is the open question recorded in
 `docs/audits/2026-08-21-cds1-d-frame-ladder-state-synthesis.md`. All proofs are
 `ring`/`unfold`, sorry-free.
 
-Archimedean step: T2 Q_beta_categorical_ofPhase_tail_common
-
 Per-theorem strangler (shard S1-nuclear): the D-frame weights, their Markov equations and
 `[2]_q² − [3]_q = 1` are in `QOU.Core.LadderConventionLocalisation` over a commutative ring
 (units for `q` and `q² + 1`); this file keeps the phase tail and the Hoefsmit coupling `√`.
+
+This file is split into a chain under `LadderConventionLocalisation/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; it is the chain end.
+Names and namespaces are unchanged.
+
 -/
-
-namespace QOU.BraidKnot
-
-/-- The N=2..5 tail of the categorical ladder — the product of the rungs whose
-    coefficients are the `c_k` (`k ≥ 2`). Each factor is a closed form in `q`
-    through `hoefsmitB` and `hbarQ'` alone; none reads the Markov parameter. -/
-noncomputable def ckTail (q : ℝ) : ℝ :=
-  N2_factor q * N3_factor q * N4_factor q * N5_factor q
-
-/-- The categorical ladder with the single-wrap eigenphase supplied as an
-    explicit parameter `φ`. The C-frame instance is `φ = alpha q`; convention D
-    supplies the mirror-covariant `alpha_D − h²/4`. Every other input is
-    convention-blind. -/
-noncomputable def Q_beta_categorical_ofPhase (φ q m_e : ℝ) : ℝ :=
-  Q_beta_form_A q m_e * Real.cos (φ - hoefsmitB q * (hbarQ q) ^ 2 / 2) * ckTail q
-
-/-- **The Markov-parameter convention enters the categorical ladder only through
-    the N=1 eigenphase.** `Q_beta_categorical` is exactly the `φ = alpha q`
-    instance of `Q_beta_categorical_ofPhase`, whose `ckTail` (rungs N=2..5,
-    carrying `c₂ = −1`, `c₃ = −2`, `c₄`, `c₅`) is a factor independent of `φ`. -/
-theorem Q_beta_categorical_eq_ofPhase (q m_e : ℝ) :
-    Q_beta_categorical q m_e = Q_beta_categorical_ofPhase (alpha q) q m_e := by
-  unfold Q_beta_categorical Q_beta_categorical_ofPhase ckTail N1_factor
-  ring
-
-/-- **The N=2..5 tail is phase-independent**, hence Markov-convention-blind:
-    two phases `φ₁`, `φ₂` yield ladders differing only by their `cos` factors,
-    with `ckTail` — and so every categorical `c_k`, `k ≥ 2` — common. Stated in
-    the division-free cross-multiplied form. -/
-theorem Q_beta_categorical_ofPhase_tail_common (φ₁ φ₂ q m_e : ℝ) :
-    Q_beta_categorical_ofPhase φ₁ q m_e
-        * Real.cos (φ₂ - hoefsmitB q * (hbarQ q) ^ 2 / 2)
-      = Q_beta_categorical_ofPhase φ₂ q m_e
-        * Real.cos (φ₁ - hoefsmitB q * (hbarQ q) ^ 2 / 2) := by
-  unfold Q_beta_categorical_ofPhase
-  ring
-
-/-! ## The N=2..5 coupling `b` is a convention-D object
-
-`N2..N5` are built from the Hoefsmit coupling `b = hoefsmitB` and `hbarQ'`.
-The following ties `b` to the convention-D Wedderburn weights of `H₃(q)`, and the
-identity is D-specific (it fails in C). Symbolic cross-check (exact over ℚ(q),
-solving the three Markov equations at both `z_C` and `z_D`):
-`computations/qbeta/hoefsmit_b_vs_d_weights_probe.py` (7/7). -/
-
-/-- **The Hoefsmit coupling squared is the complement of the D standard-block
-    weight: `b² = 1 − y_(2,1)^D`.**
-
-    This is the D-frame structural anchor of the whole `N2..N5` tail: the
-    coupling `b` that generates the Kashiwara/Hopf rungs is exactly
-    `√(1 − y_(2,1)^D)`. The identity is **convention-D specific** — under C the
-    `H₃(q)` weights carry `√q` and keep `y_(1³) ≠ 0`, and `b² ≠ 1 − y_(2,1)^C`
-    (`hoefsmit_b_vs_d_weights_probe.py`). So `b`, hence `N2..N5`, is naturally a
-    D-frame object, a positive structural reason the categorical tails are
-    correctly framed in D (bean `qou-cds1`). -/
-theorem hoefsmitB_sq_eq_one_sub_stdWeightD (q : ℝ) :
-    hoefsmitB q ^ 2 = 1 - stdWeightD q := by
-  unfold hoefsmitB stdWeightD
-  simp only [Ring.inverse_eq_inv']
-  have hnn : (0 : ℝ) ≤ q ^ 4 + q ^ 2 + 1 := by positivity
-  have hd : (q ^ 2 + 1) ≠ 0 := by positivity
-  rw [div_pow, Real.sq_sqrt hnn]
-  field_simp
-  ring
-
-/-- **`b² = y_(3)^D + y_(2,1)^D`** — complementary form of
-    `hoefsmitB_sq_eq_one_sub_stdWeightD`. -/
-theorem hoefsmitB_sq_eq_trivWeightD_add_stdWeightD (q : ℝ) :
-    hoefsmitB q ^ 2 = trivWeightD q + stdWeightD q := by
-  rw [hoefsmitB_sq_eq_one_sub_stdWeightD, trivWeightD_eq q (isUnit_iff_ne_zero.mpr (by positivity))]
-  ring
-
-/-- The D-weights and coupling at the classical point `q = 1`:
-    `y_(2,1)^D = ¼`, `y_(3)^D = ½`, `b² = ¾`. (`c₃`'s value at `q=1`,
-    `J_Hopf(1) = −2`, is a **topological input** — the Jones polynomial of the
-    Hopf link — NOT derivable from these weights; there is no forced-`c₃` lemma.
-    The provable D-structure is the weight/coupling algebra above.) -/
-theorem dWeights_at_one :
-    stdWeightD (1 : ℝ) = 1 / 4 ∧ trivWeightD (1 : ℝ) = 1 / 2 ∧ hoefsmitB 1 ^ 2 = 3 / 4 := by
-  refine ⟨by norm_num [stdWeightD, Ring.inverse_eq_inv'],
-    by norm_num [trivWeightD, Ring.inverse_eq_inv'], ?_⟩
-  rw [hoefsmitB_sq_eq_one_sub_stdWeightD]; norm_num [stdWeightD, Ring.inverse_eq_inv']
-
-/-! ## The D-frame N=2 rung is forced — `b² = [3]_q / [2]_q²`
-
-Bean `qou-cds1` asks, as its own named next step, to *"state the invariant a
-forced D `c₂` must satisfy (D analogue of `c₂ = −1 = 1 − b²ℏ⁴`) and check if
-exact weights + `α_D − h²/4` determine it"*.
-
-The answer is that the **phase leg does not enter at all**, and the weight leg
-determines the rung completely. `Q_beta_categorical_ofPhase_tail_common` (above)
-already localises every `z`-dependence to the `N=1` phase, so `α_D − h²/4` is
-irrelevant to `N2_factor`. And `stdWeightD_eq_jones` pins `y_(2,1)^D = 1/[2]_q²`,
-so with `hoefsmitB_sq_eq_one_sub_stdWeightD` the coupling collapses to a bare
-quantum-integer ratio, via the identity `[2]_q² − [3]_q = 1`.
-
-So under D there is **no free parameter in the `N=2` rung**: `b` is not an
-independent Hoefsmit input but a function of the D weights, which are themselves
-forced. This is the contrast with C, where `b² ≠ 1 − y_(2,1)^C` and the coupling
-is genuinely separate data.
-
-**Scope.** This states and settles the invariant for `c₂` ONLY. It says nothing
-about `c₃`/`c₄`/`c₅`, whose values remain fitted near-matches (see
-`dWeights_at_one`), and it closes no part of the numerical gap — the `41.94×C`
-residual recorded in `qou-cds1` is untouched. What it removes is the possibility
-that a D-frame `c₂` could be *chosen*.
--/
-
-/-- **`b² = [3]_q / [2]_q²`** — the Hoefsmit coupling squared IS a quantum-integer
-    ratio in the D frame.
-
-    Immediate from `hoefsmitB_sq_eq_one_sub_stdWeightD` (`b² = 1 − y_(2,1)^D`)
-    and `stdWeightD_eq_jones` (`y_(2,1)^D = 1/[2]_q²`), using
-    `bracketTwo_sq_sub_bracketThree_eq_one`. -/
-theorem hoefsmitB_sq_eq_bracketThree_div_bracketTwo_sq (q : ℝ) (hq : q ≠ 0) :
-    hoefsmitB q ^ 2 = (q ^ 2 + 1 + (q ^ 2)⁻¹) / (q + q⁻¹) ^ 2 := by
-  rw [hoefsmitB_sq_eq_one_sub_stdWeightD]
-  unfold stdWeightD
-  simp only [Ring.inverse_eq_inv']
-  have hd : (q ^ 2 + 1) ≠ 0 := by positivity
-  field_simp
-  ring
-
-/-- **The `N=2` rung is a function of `q` alone in the D frame** — no free
-    parameter. `N2_factor = 1 − ([3]_q/[2]_q²)·ℏ_q⁴`, with the coupling supplied
-    by the forced D weights rather than assumed. -/
-theorem N2_factor_eq_bracketRatio (q : ℝ) (hq : q ≠ 0) :
-    N2_factor q = 1 - ((q ^ 2 + 1 + (q ^ 2)⁻¹) / (q + q⁻¹) ^ 2) * (hbarQ q) ^ 4 := by
-  unfold N2_factor
-  rw [hoefsmitB_sq_eq_bracketThree_div_bracketTwo_sq q hq]
-
-end QOU.BraidKnot

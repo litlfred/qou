@@ -362,6 +362,26 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "New Backing theorem bundles all 27 listed triangulations: for each, at any complex root t of its minimal polynomial, the shapes Q_j(t) form a ShapedTriangulation (z_j != 0,1 proved by Bezout certificates) satisfying every edge equation of its integer gluing matrix. Old ref covered only 10_100."
+      },
+      {
+        "field_hash": {
+          "md": "570dee6ff36b",
+          "ts": "9c498c823f67"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:lean-backing-mass-theory at 2026-12-07T19:02:00.519Z (md hash 5a528b697b65) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:lean-backing-mass-theory",
+          "reviewed_at": "2026-12-07T19:02:00.519Z",
+          "md": "5a528b697b65"
+        }
       }
     ]
   }

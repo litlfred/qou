@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-04T04:11:03.842368+00:00",
-  "commitSha": "92ad0c0c9c60eb0dd4c9c8c8088182a0b2d27ceb",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-20T21:49:52.113780+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "C(q) is rational in q (depth-0 ⇒ τ_arch = q_0-evaluation, no regulator)",
@@ -27,26 +27,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 218,
+  "durationMs": 114,
   "computation": "e-hartree-round22-arch-bridge",
   "scriptFile": "e_hartree_round22_arch_bridge.py",
-  "scriptHash": "d3baf370769a",
-  "scriptCommitSha": "c9c12648e419c9d4b2e75b4a6fbce9cb0471dda0",
+  "scriptHash": "542efbefdd2f",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

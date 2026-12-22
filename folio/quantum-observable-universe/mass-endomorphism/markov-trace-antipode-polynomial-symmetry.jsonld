@@ -12,7 +12,7 @@
   ],
   "label": "prop:markov-trace-antipode-polynomial-symmetry",
   "kind": "proposition",
-  "title": "Anti-self-reciprocity $q^{20} p(1/q) = -p(q)$ of the proton closed-form numerator",
+  "title": "Anti-self-reciprocity $q^{20} p(1/q) = -p(q)$ of a candidate closed-form numerator",
   "cites": [
     "references/wenzl1988",
     "references/hoefsmit1974",

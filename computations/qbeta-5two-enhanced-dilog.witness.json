@@ -100,5 +100,14 @@
     }
   ],
   "verdict": "REFUTED (scope-a): V is NOT 3*Dtilde at any integer branch offset; the residual is exactly pi i (2b+k) u - b^2 pi^2 (G4), leaving a pi*arg(y_1) term outside pi^2 Q. The sum rule does not reduce to a mod-pi^2/2 rationality statement under this identification.",
-  "scope": "Numerical only. A positive result would REFRAME the open problem (transcendental evaluation -> rationality mod pi^2/2), not prove the sum rule. Scope-(a) throughout: nothing here excludes any ingredient."
+  "scope": "Numerical only. A positive result would REFRAME the open problem (transcendental evaluation -> rationality mod pi^2/2), not prove the sum rule. Scope-(a) throughout: nothing here excludes any ingredient.",
+  "scriptFile": "qbeta_5two_enhanced_dilog_probe.py",
+  "scriptHash": "c4a41023980d",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "commitSha": "3eb6af6cad398feeb7fbab4a55a0ecc2400481d7",
+  "engine": "python",
+  "computedAt": "2026-12-19T05:17:50.077248+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

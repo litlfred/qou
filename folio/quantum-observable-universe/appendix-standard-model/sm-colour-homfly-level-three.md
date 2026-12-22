@@ -1,4 +1,4 @@
-**Proposition.** *Let $K$ be a commutative ring, $q \in K$ a unit, $Q = q^2$, and suppose
+*Let $K$ be a commutative ring, $q \in K$ a unit, $Q = q^2$, and suppose
 $[3]_Q = 1 + Q + Q^2$ is a unit. Put*
 
 $$
@@ -22,7 +22,7 @@ The point $z_3$ is the level-$3$ member of the family $z_N = q^{2N-1}/[N]_Q$. At
 for $q$ and $[N]_Q$ units, the Ocneanu weight at $z_N$ is Wenzl's normalised level-$N$ weight, in hook-content form
 $Q^{n(\mu)} [N]_Q^{-|\mu|} \prod_{x} (1 - Q^{N + c(x)})/(1 - Q^{h(x)})$ with $c(i,j) = j - i$ and
 $n(\mu) = \sum i$. At $N = 2$, $z_2 = q^3/(q^2+1)$
-is convention D, which keeps only shapes with at most two rows; the proposition is the same
+is the two-row Markov parameter, which keeps only shapes with at most two rows; the proposition is the same
 statement one level up, so the flavour point and the colour point sit on one family of traces.
 
 **Proof.** Everything rests on one identity for a single cell, the one behind the level-$N$ bridge.

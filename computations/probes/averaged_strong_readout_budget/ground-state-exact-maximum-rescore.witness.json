@@ -1,0 +1,344 @@
+{
+ "schema": "ground-state-exact-maximum-rescore/v1",
+ "preregistration": "computations/probes/averaged_strong_readout_budget/PREREGISTRATION.md (Addenda 3-5)",
+ "note": "S_best = max(S_swap, S_ip); a lower bound on the true maximum where HiGHS hit its time limit",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "summary": {
+  "17-56": {
+   "n": 4,
+   "n_proved_optimal": 4,
+   "prod": {
+    "mean_signed_pct": "-9.67269",
+    "mean_abs_pct": "9.67269"
+   },
+   "swap": {
+    "mean_signed_pct": "-8.09881",
+    "mean_abs_pct": "8.09881"
+   },
+   "best": {
+    "mean_signed_pct": "-7.14366",
+    "mean_abs_pct": "7.14366"
+   }
+  },
+  "57-150": {
+   "n": 10,
+   "n_proved_optimal": 5,
+   "prod": {
+    "mean_signed_pct": "-7.46578",
+    "mean_abs_pct": "7.46578"
+   },
+   "swap": {
+    "mean_signed_pct": "-6.54109",
+    "mean_abs_pct": "6.54109"
+   },
+   "best": {
+    "mean_signed_pct": "-5.67611",
+    "mean_abs_pct": "5.67611"
+   }
+  },
+  "151-300": {
+   "n": 14,
+   "n_proved_optimal": 0,
+   "prod": {
+    "mean_signed_pct": "-1.60627",
+    "mean_abs_pct": "2.25812"
+   },
+   "swap": {
+    "mean_signed_pct": "-0.714279",
+    "mean_abs_pct": "1.81284"
+   },
+   "best": {
+    "mean_signed_pct": "-0.290246",
+    "mean_abs_pct": "1.58580"
+   }
+  }
+ },
+ "rows": [
+  {
+   "Z": 8,
+   "N": 12,
+   "proved_optimal": true,
+   "S_best_MeV": "154.920719316017",
+   "B_prod_MeV": "139.204022131",
+   "B_swap_MeV": "144.135142150",
+   "B_best_MeV": "147.460515000",
+   "B_AME_MeV": "151.371414000"
+  },
+  {
+   "Z": 13,
+   "N": 17,
+   "proved_optimal": true,
+   "S_best_MeV": "257.226279491704",
+   "B_prod_MeV": "223.943942355",
+   "B_swap_MeV": "225.333071185",
+   "B_best_MeV": "229.357312254",
+   "B_AME_MeV": "247.833147000"
+  },
+  {
+   "Z": 17,
+   "N": 23,
+   "proved_optimal": true,
+   "S_best_MeV": "350.648016826546",
+   "B_prod_MeV": "305.236235187",
+   "B_swap_MeV": "309.317278327",
+   "B_best_MeV": "309.317278327",
+   "B_AME_MeV": "337.110640000"
+  },
+  {
+   "Z": 22,
+   "N": 28,
+   "proved_optimal": true,
+   "S_best_MeV": "455.452898529970",
+   "B_prod_MeV": "387.185792118",
+   "B_swap_MeV": "392.731497694",
+   "B_best_MeV": "392.731497694",
+   "B_AME_MeV": "437.786135000"
+  },
+  {
+   "Z": 26,
+   "N": 34,
+   "proved_optimal": true,
+   "S_best_MeV": "572.071792343378",
+   "B_prod_MeV": "459.790321587",
+   "B_swap_MeV": "474.155185476",
+   "B_best_MeV": "484.573483577",
+   "B_AME_MeV": "525.351234000"
+  },
+  {
+   "Z": 30,
+   "N": 40,
+   "proved_optimal": true,
+   "S_best_MeV": "677.597700363486",
+   "B_prod_MeV": "570.444985499",
+   "B_swap_MeV": "572.881327253",
+   "B_best_MeV": "574.340581709",
+   "B_AME_MeV": "611.086602000"
+  },
+  {
+   "Z": 34,
+   "N": 46,
+   "proved_optimal": true,
+   "S_best_MeV": "768.482938092670",
+   "B_prod_MeV": "627.182410599",
+   "B_swap_MeV": "632.284364274",
+   "B_best_MeV": "636.326911055",
+   "B_AME_MeV": "696.865136000"
+  },
+  {
+   "Z": 39,
+   "N": 51,
+   "proved_optimal": true,
+   "S_best_MeV": "900.388772483146",
+   "B_prod_MeV": "729.642306279",
+   "B_swap_MeV": "731.664264772",
+   "B_best_MeV": "738.946505271",
+   "B_AME_MeV": "782.404002000"
+  },
+  {
+   "Z": 43,
+   "N": 57,
+   "proved_optimal": true,
+   "S_best_MeV": "998.765338701248",
+   "B_prod_MeV": "788.426512851",
+   "B_swap_MeV": "792.483536864",
+   "B_best_MeV": "801.144185712",
+   "B_AME_MeV": "859.511840000"
+  },
+  {
+   "Z": 47,
+   "N": 63,
+   "proved_optimal": false,
+   "S_best_MeV": "1109.59326655040",
+   "B_prod_MeV": "877.180116464",
+   "B_swap_MeV": "883.219405200",
+   "B_best_MeV": "884.098381032",
+   "B_AME_MeV": "938.531979000"
+  },
+  {
+   "Z": 50,
+   "N": 70,
+   "proved_optimal": false,
+   "S_best_MeV": "1230.37023260766",
+   "B_prod_MeV": "957.533624307",
+   "B_swap_MeV": "967.743730404",
+   "B_best_MeV": "985.794998978",
+   "B_AME_MeV": "1020.53856000"
+  },
+  {
+   "Z": 54,
+   "N": 76,
+   "proved_optimal": false,
+   "S_best_MeV": "1331.56529216282",
+   "B_prod_MeV": "1039.24728888",
+   "B_swap_MeV": "1047.10699127",
+   "B_best_MeV": "1048.33128933",
+   "B_AME_MeV": "1096.90508200"
+  },
+  {
+   "Z": 58,
+   "N": 82,
+   "proved_optimal": false,
+   "S_best_MeV": "1428.41187702493",
+   "B_prod_MeV": "1100.51206004",
+   "B_swap_MeV": "1108.15806040",
+   "B_best_MeV": "1116.23648683",
+   "B_AME_MeV": "1172.68263000"
+  },
+  {
+   "Z": 62,
+   "N": 88,
+   "proved_optimal": false,
+   "S_best_MeV": "1552.41562572726",
+   "B_prod_MeV": "1160.02061163",
+   "B_swap_MeV": "1180.32941085",
+   "B_best_MeV": "1195.77616944",
+   "B_AME_MeV": "1239.24352500"
+  },
+  {
+   "Z": 67,
+   "N": 93,
+   "proved_optimal": false,
+   "S_best_MeV": "1683.83760471405",
+   "B_prod_MeV": "1233.02337586",
+   "B_swap_MeV": "1252.88276456",
+   "B_best_MeV": "1274.15892594",
+   "B_AME_MeV": "1305.37606400"
+  },
+  {
+   "Z": 71,
+   "N": 99,
+   "proved_optimal": false,
+   "S_best_MeV": "1789.53434982771",
+   "B_prod_MeV": "1324.64710785",
+   "B_swap_MeV": "1338.32713846",
+   "B_best_MeV": "1338.32713846",
+   "B_AME_MeV": "1373.88366200"
+  },
+  {
+   "Z": 75,
+   "N": 105,
+   "proved_optimal": false,
+   "S_best_MeV": "1898.42267957639",
+   "B_prod_MeV": "1391.35236867",
+   "B_swap_MeV": "1393.27888530",
+   "B_best_MeV": "1401.60454898",
+   "B_AME_MeV": "1439.99859600"
+  },
+  {
+   "Z": 78,
+   "N": 112,
+   "proved_optimal": false,
+   "S_best_MeV": "1996.04837408093",
+   "B_prod_MeV": "1449.80043157",
+   "B_swap_MeV": "1457.16521523",
+   "B_best_MeV": "1470.57978465",
+   "B_AME_MeV": "1509.83387900"
+  },
+  {
+   "Z": 81,
+   "N": 119,
+   "proved_optimal": false,
+   "S_best_MeV": "2097.35756156709",
+   "B_prod_MeV": "1530.74288655",
+   "B_swap_MeV": "1545.52155058",
+   "B_best_MeV": "1549.61789049",
+   "B_AME_MeV": "1577.94074000"
+  },
+  {
+   "Z": 84,
+   "N": 126,
+   "proved_optimal": false,
+   "S_best_MeV": "2200.71291526910",
+   "B_prod_MeV": "1590.01293709",
+   "B_swap_MeV": "1616.07075965",
+   "B_best_MeV": "1627.25037334",
+   "B_AME_MeV": "1645.21270200"
+  },
+  {
+   "Z": 87,
+   "N": 133,
+   "proved_optimal": false,
+   "S_best_MeV": "2318.25831050675",
+   "B_prod_MeV": "1648.87130744",
+   "B_swap_MeV": "1687.29230285",
+   "B_best_MeV": "1702.87140872",
+   "B_AME_MeV": "1696.14346000"
+  },
+  {
+   "Z": 90,
+   "N": 140,
+   "proved_optimal": false,
+   "S_best_MeV": "2421.31861246913",
+   "B_prod_MeV": "1739.04946091",
+   "B_swap_MeV": "1760.39538609",
+   "B_best_MeV": "1769.55735023",
+   "B_AME_MeV": "1755.12940200"
+  },
+  {
+   "Z": 95,
+   "N": 145,
+   "proved_optimal": false,
+   "S_best_MeV": "2543.15589010641",
+   "B_prod_MeV": "1801.85741354",
+   "B_swap_MeV": "1820.60367901",
+   "B_best_MeV": "1825.10080471",
+   "B_AME_MeV": "1811.28326400"
+  },
+  {
+   "Z": 99,
+   "N": 151,
+   "proved_optimal": false,
+   "S_best_MeV": "2655.83459501465",
+   "B_prod_MeV": "1870.00407466",
+   "B_swap_MeV": "1884.93029526",
+   "B_best_MeV": "1884.93029526",
+   "B_AME_MeV": "1867.25000000"
+  },
+  {
+   "Z": 103,
+   "N": 157,
+   "proved_optimal": false,
+   "S_best_MeV": "2762.48740159834",
+   "B_prod_MeV": "1926.89358750",
+   "B_swap_MeV": "1935.00220788",
+   "B_best_MeV": "1936.92348073",
+   "B_AME_MeV": "1919.58000000"
+  },
+  {
+   "Z": 107,
+   "N": 163,
+   "proved_optimal": false,
+   "S_best_MeV": "2865.42869365190",
+   "B_prod_MeV": "1987.67627567",
+   "B_swap_MeV": "1988.98449132",
+   "B_best_MeV": "1988.98449132",
+   "B_AME_MeV": "1971.27000000"
+  },
+  {
+   "Z": 110,
+   "N": 170,
+   "proved_optimal": false,
+   "S_best_MeV": "2963.44907093052",
+   "B_prod_MeV": "2037.48462154",
+   "B_swap_MeV": "2048.44610195",
+   "B_best_MeV": "2050.71062186",
+   "B_AME_MeV": "2023.56000000"
+  },
+  {
+   "Z": 114,
+   "N": 176,
+   "proved_optimal": false,
+   "S_best_MeV": "3099.10569217686",
+   "B_prod_MeV": "2124.73687983",
+   "B_swap_MeV": "2134.73819671",
+   "B_best_MeV": "2134.73819671",
+   "B_AME_MeV": "2072.63000000"
+  }
+ ],
+ "engine": "python",
+ "computedAt": "2026-12-19T18:29:21.980515+00:00",
+ "scriptFile": "rescore_exact_maximum.py",
+ "scriptHash": "9dbba699380e",
+ "commitSha": "1f02f53e2095ac74fedc6cad8fdf4b2cd6642334"
+}

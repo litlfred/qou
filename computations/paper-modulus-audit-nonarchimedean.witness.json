@@ -1,8 +1,8 @@
 {
   "engine": "python+regex",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-07-07T13:43:44.090978+00:00",
-  "commitSha": "85da4f43133d9d70ca3582f4fa4f31771b5ec3f1",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-20T21:54:00.730328+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "found_non_arch_misuse_sites",
@@ -14,24 +14,35 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 8,
+  "durationMs": 4,
   "computation": "paper-modulus-audit-nonarchimedean",
   "scriptFile": "paper_modulus_audit_nonarchimedean.py",
-  "scriptHash": "65a4f87d4e6f",
-  "scriptCommitSha": "c4ab12b6302fa62343f303820d6efb8e2667719d",
+  "scriptHash": "f9225840b1b5",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/paper_modulus_audit_nonarchimedean.py"
+    ],
+    "reproduce": "python3 -u computations/paper_modulus_audit_nonarchimedean.py"
   },
   "description": "Full paper audit of |...| usage in non-archimedean sections. Per user 2026-06-01: |...| should appear only in archimedean specializations; categorical / pre-τ statements should use signed tr_M and let the archimedean reduction add |...| if convergence requires it.",
   "auditOnly": "docs/audits/2026-06-01-paper-modulus-nonarchimedean-audit.md",

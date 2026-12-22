@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.11.17",
-  "computedAt": "2026-10-10T08:14:35.247787+00:00",
-  "commitSha": "56109c8579a2cf9ae1b5875e745352030b869267",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-15T20:57:15.002905+00:00",
+  "commitSha": "e2828de911518f18f15b860411c2114e2e99fa2c",
   "assertions": [
     {
       "name": "markov_trace_convention_invariant_symbolic",
@@ -30,26 +30,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 382,
+  "durationMs": 253,
   "computation": "rigid-monoidal-gap-invariance",
   "scriptFile": "rigid_monoidal_gap_invariance_check.py",
-  "scriptHash": "026996c85ffd",
-  "scriptCommitSha": "6ff3254a0f7d56d7961ba93607680644b8d7b07b",
+  "scriptHash": "90a42d206d06",
+  "scriptCommitSha": "fdb0d329fae528c7f9c122a689aa16f0cdd0a5e5",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 50,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -10,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.17",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "2986fe4aa825b156"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -94,5 +95,8 @@
     "tolerance_at_q0": "1e-40 (both routes symbolic, 50 dps)",
     "superseded_producer": "lp-duality-check.py (z^3 claim via invalid Markov-move chain; see pyhecke fix be773569, 2026-05-19 catalog)",
     "z3_superseded_value": "0.229994898034101453459148252105"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reads q through q_parameter"
 }

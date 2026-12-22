@@ -1,0 +1,84 @@
+| P1 | sigma1: chi(2,1)/chi(3) | `(q - 1)*(q + 1)/q` | `q` | `(q - 1)*(q + 1)/q**2` | fail  |
+| P2 | sigma1: (chi/dim)(2,1)/(chi/dim)(3) | `(q - 1)*(q + 1)/(2*q)` | `q` | `(q - 1)*(q + 1)/(2*q**2)` | fail  |
+| P3 | sigma1: chi(1^3)/chi(3) | `-1/q` | `q` | `-1/q**2` | fail  |
+| P3n | sigma1: (chi/dim)(1^3)/(chi/dim)(3) | `-1/q` | `q` | `-1/q**2` | fail  |
+| P3 | sigma1: chi(1^3)/chi(2,1) | `-1/q` | `(q - 1)*(q + 1)/q` | `-1/((q - 1)*(q + 1))` | fail  |
+| P3n | sigma1: (chi/dim)(1^3)/(chi/dim)(2,1) | `-1/q` | `(q - 1)*(q + 1)/(2*q)` | `-2/((q - 1)*(q + 1))` | fail  |
+| P1 | sigma1^2: chi(2,1)/chi(3) | `(q**4 + 1)/q**2` | `q**2` | `(q**4 + 1)/q**4` | fail  |
+| P2 | sigma1^2: (chi/dim)(2,1)/(chi/dim)(3) | `(q**4 + 1)/(2*q**2)` | `q**2` | `(q**4 + 1)/(2*q**4)` | fail  |
+| P3 | sigma1^2: chi(1^3)/chi(3) | `q**(-2)` | `q**2` | `q**(-4)` | fail  |
+| P3n | sigma1^2: (chi/dim)(1^3)/(chi/dim)(3) | `q**(-2)` | `q**2` | `q**(-4)` | fail  |
+| P3 | sigma1^2: chi(1^3)/chi(2,1) | `q**(-2)` | `(q**4 + 1)/q**2` | `1/(q**4 + 1)` | fail  |
+| P3n | sigma1^2: (chi/dim)(1^3)/(chi/dim)(2,1) | `q**(-2)` | `(q**4 + 1)/(2*q**2)` | `2/(q**4 + 1)` | fail  |
+| P1 | sigma1 sigma2: chi(2,1)/chi(3) | `-1` | `q**2` | `-1/q**2` | fail  |
+| P2 | sigma1 sigma2: (chi/dim)(2,1)/(chi/dim)(3) | `-1/2` | `q**2` | `-1/(2*q**2)` | fail  |
+| P3 | sigma1 sigma2: chi(1^3)/chi(3) | `q**(-2)` | `q**2` | `q**(-4)` | fail  |
+| P3n | sigma1 sigma2: (chi/dim)(1^3)/(chi/dim)(3) | `q**(-2)` | `q**2` | `q**(-4)` | fail  |
+| P3 | sigma1 sigma2: chi(1^3)/chi(2,1) | `q**(-2)` | `-1` | `-1/q**2` | fail  |
+| P3n | sigma1 sigma2: (chi/dim)(1^3)/(chi/dim)(2,1) | `q**(-2)` | `-1/2` | `-2/q**2` | fail  |
+| P1 | sigma1^5: chi(2,1)/chi(3) | `(q - 1)*(q + 1)*(q**4 - q**3 + q**2 - q + 1)*(q**4 + q**3 + q**2 + q + 1)/q**5` | `q**5` | `(q - 1)*(q + 1)*(q**4 - q**3 + q**2 - q + 1)*(q**4 + q**3 + q**2 + q + 1)/q**10` | fail  |
+| P2 | sigma1^5: (chi/dim)(2,1)/(chi/dim)(3) | `(q - 1)*(q + 1)*(q**4 - q**3 + q**2 - q + 1)*(q**4 + q**3 + q**2 + q + 1)/(2*q**5)` | `q**5` | `(q - 1)*(q + 1)*(q**4 - q**3 + q**2 - q + 1)*(q**4 + q**3 + q**2 + q + 1)/(2*q**10)` | fail  |
+| P3 | sigma1^5: chi(1^3)/chi(3) | `-1/q**5` | `q**5` | `-1/q**10` | fail  |
+| P3n | sigma1^5: (chi/dim)(1^3)/(chi/dim)(3) | `-1/q**5` | `q**5` | `-1/q**10` | fail  |
+| P3 | sigma1^5: chi(1^3)/chi(2,1) | `-1/q**5` | `(q - 1)*(q + 1)*(q**4 - q**3 + q**2 - q + 1)*(q**4 + q**3 + q**2 + q + 1)/q**5` | `-1/((q - 1)*(q + 1)*(q**4 - q**3 + q**2 - q + 1)*(q**4 + q**3 + q**2 + q + 1))` | fail  |
+| P3n | sigma1^5: (chi/dim)(1^3)/(chi/dim)(2,1) | `-1/q**5` | `(q - 1)*(q + 1)*(q**4 - q**3 + q**2 - q + 1)*(q**4 + q**3 + q**2 + q + 1)/(2*q**5)` | `-2/((q - 1)*(q + 1)*(q**4 - q**3 + q**2 - q + 1)*(q**4 + q**3 + q**2 + q + 1))` | fail  |
+| P1 | Delta^2: chi(2,1)/chi(3) | `2` | `q**6` | `2/q**6` | fail  |
+| P2 | Delta^2: (chi/dim)(2,1)/(chi/dim)(3) | `1` | `q**6` | `q**(-6)` | fail  |
+| P3 | Delta^2: chi(1^3)/chi(3) | `q**(-6)` | `q**6` | `q**(-12)` | fail  |
+| P3n | Delta^2: (chi/dim)(1^3)/(chi/dim)(3) | `q**(-6)` | `q**6` | `q**(-12)` | fail  |
+| P3 | Delta^2: chi(1^3)/chi(2,1) | `q**(-6)` | `2` | `1/(2*q**6)` | fail  |
+| P3n | Delta^2: (chi/dim)(1^3)/(chi/dim)(2,1) | `q**(-6)` | `1` | `q**(-6)` | fail  |
+| P1 | sigma1 sigma2^-1: chi(2,1)/chi(3) | `-(q**4 - q**2 + 1)/q**2` | `1` | `-(q**4 - q**2 + 1)/q**2` | fail  |
+| P2 | sigma1 sigma2^-1: (chi/dim)(2,1)/(chi/dim)(3) | `-(q**4 - q**2 + 1)/(2*q**2)` | `1` | `-(q**4 - q**2 + 1)/(2*q**2)` | fail  |
+| P3 | sigma1 sigma2^-1: chi(1^3)/chi(3) | `1` | `1` | `1` | fail  |
+| P3n | sigma1 sigma2^-1: (chi/dim)(1^3)/(chi/dim)(3) | `1` | `1` | `1` | fail  |
+| P3 | sigma1 sigma2^-1: chi(1^3)/chi(2,1) | `1` | `-(q**4 - q**2 + 1)/q**2` | `-q**2/(q**4 - q**2 + 1)` | fail  |
+| P3n | sigma1 sigma2^-1: (chi/dim)(1^3)/(chi/dim)(2,1) | `1` | `-(q**4 - q**2 + 1)/(2*q**2)` | `-2*q**2/(q**4 - q**2 + 1)` | fail  |
+| P1 | (sigma1 sigma2^-1)^3: chi(2,1)/chi(3) | `-(q**4 - q**2 + 1)*(q**8 - 2*q**6 - 2*q**2 + 1)/q**6` | `1` | `-(q**4 - q**2 + 1)*(q**8 - 2*q**6 - 2*q**2 + 1)/q**6` | fail  |
+| P2 | (sigma1 sigma2^-1)^3: (chi/dim)(2,1)/(chi/dim)(3) | `-(q**4 - q**2 + 1)*(q**8 - 2*q**6 - 2*q**2 + 1)/(2*q**6)` | `1` | `-(q**4 - q**2 + 1)*(q**8 - 2*q**6 - 2*q**2 + 1)/(2*q**6)` | fail  |
+| P3 | (sigma1 sigma2^-1)^3: chi(1^3)/chi(3) | `1` | `1` | `1` | fail  |
+| P3n | (sigma1 sigma2^-1)^3: (chi/dim)(1^3)/(chi/dim)(3) | `1` | `1` | `1` | fail  |
+| P3 | (sigma1 sigma2^-1)^3: chi(1^3)/chi(2,1) | `1` | `-(q**4 - q**2 + 1)*(q**8 - 2*q**6 - 2*q**2 + 1)/q**6` | `-q**6/((q**4 - q**2 + 1)*(q**8 - 2*q**6 - 2*q**2 + 1))` | fail  |
+| P3n | (sigma1 sigma2^-1)^3: (chi/dim)(1^3)/(chi/dim)(2,1) | `1` | `-(q**4 - q**2 + 1)*(q**8 - 2*q**6 - 2*q**2 + 1)/(2*q**6)` | `-2*q**6/((q**4 - q**2 + 1)*(q**8 - 2*q**6 - 2*q**2 + 1))` | fail  |
+| P1 | halfBorromean rg: chi(2,1)/chi(3) | `-(q**4 - q**2 + 1)/q**2` | `1` | `-(q**4 - q**2 + 1)/q**2` | fail  |
+| P2 | halfBorromean rg: (chi/dim)(2,1)/(chi/dim)(3) | `-(q**4 - q**2 + 1)/(2*q**2)` | `1` | `-(q**4 - q**2 + 1)/(2*q**2)` | fail  |
+| P3 | halfBorromean rg: chi(1^3)/chi(3) | `1` | `1` | `1` | fail  |
+| P3n | halfBorromean rg: (chi/dim)(1^3)/(chi/dim)(3) | `1` | `1` | `1` | fail  |
+| P3 | halfBorromean rg: chi(1^3)/chi(2,1) | `1` | `-(q**4 - q**2 + 1)/q**2` | `-q**2/(q**4 - q**2 + 1)` | fail  |
+| P3n | halfBorromean rg: (chi/dim)(1^3)/(chi/dim)(2,1) | `1` | `-(q**4 - q**2 + 1)/(2*q**2)` | `-2*q**2/(q**4 - q**2 + 1)` | fail  |
+| P1 | colour sum: chi(2,1)/chi(3) | `-3*(q**4 - q**2 + 1)/q**2` | `3` | `-(q**4 - q**2 + 1)/q**2` | fail  |
+| P2 | colour sum: (chi/dim)(2,1)/(chi/dim)(3) | `-3*(q**4 - q**2 + 1)/(2*q**2)` | `3` | `-(q**4 - q**2 + 1)/(2*q**2)` | fail  |
+| P3 | colour sum: chi(1^3)/chi(3) | `3` | `3` | `1` | fail  |
+| P3n | colour sum: (chi/dim)(1^3)/(chi/dim)(3) | `3` | `3` | `1` | fail  |
+| P3 | colour sum: chi(1^3)/chi(2,1) | `3` | `-3*(q**4 - q**2 + 1)/q**2` | `-q**2/(q**4 - q**2 + 1)` | fail  |
+| P3n | colour sum: (chi/dim)(1^3)/(chi/dim)(2,1) | `3` | `-3*(q**4 - q**2 + 1)/(2*q**2)` | `-2*q**2/(q**4 - q**2 + 1)` | fail  |
+| P4 | T1 eigenvalue: vector(+q) / pseudoscalar(-1/q) | `q` | `-1/q` | `-q**2` | fail  |
+| P4 | H_hyp eigenvalue: vector / pseudoscalar | `(q - 1)**2*(q + 1)**2*(q**2 + 1)/q**3` | `-(q - 1)**2*(q + 1)**2*(q**2 + 1)/q**3` | `-1` | fail  |
+| P4 | tr E+ / tr E- on S^(2,1) | `(q**2 + 1)/q` | `(q**2 + 1)/q` | `1` | fail  |
+| P4 | tr(E+ H_hyp)/tr(E- H_hyp) (from Lean docstring) | `(q - 1)**2*(q + 1)**2*(q**2 + 1)**2/q**4` | `-(q - 1)**2*(q + 1)**2*(q**2 + 1)**2/q**4` | `-1` | fail  |
+| P5 | tr(P_a)/tr(P_s) at z_D=q^3/(q^2+1) | `q**2/(q**2 + 1)**2` | `(q**2 - q + 1)*(q**2 + q + 1)/(q**2 + 1)**2` | `q**2/((q**2 - q + 1)*(q**2 + q + 1))` | fail  |
+| P5 | tr(P_s)/tr(P_a) at z_D=q^3/(q^2+1) | `(q**2 - q + 1)*(q**2 + q + 1)/(q**2 + 1)**2` | `q**2/(q**2 + 1)**2` | `(q**2 - q + 1)*(q**2 + q + 1)/q**2` | fail  |
+| P5 | tr(P_a)/tr(P_s) at z=1 | `q*(q - 1)/(q**2 + 1)` | `(q + 1)/(q**2 + 1)` | `q*(q - 1)/(q + 1)` | fail  |
+| P5 | tr(P_s)/tr(P_a) at z=1 | `(q + 1)/(q**2 + 1)` | `q*(q - 1)/(q**2 + 1)` | `(q + 1)/(q*(q - 1))` | fail  |
+| P6 | (1+hbar_q)/(1+hbar_{1/q}) | `(2*q - 1)/q` | `2 - q` | `-(2*q - 1)/(q*(q - 2))` | fail  |
+| P6 | bar-even/bar-odd parts of 1+hbar | `-(q**2 - 4*q + 1)/(2*q)` | `(q - 1)*(q + 1)/(2*q)` | `-(q**2 - 4*q + 1)/((q - 1)*(q + 1))` | fail  |
+| P6 | bar-odd/bar-even parts of 1+hbar | `(q - 1)*(q + 1)/(2*q)` | `-(q**2 - 4*q + 1)/(2*q)` | `-(q - 1)*(q + 1)/(q**2 - 4*q + 1)` | fail  |
+| P7 | (1+hbar)/(1-hbar) | `(2*q - 1)/q` | `1/q` | `2*q - 1` | fail r/x=q |
+| P8 | U_q(sl2) qdim Sym^2 / Lambda^2 | `(q**2 - q + 1)*(q**2 + q + 1)/q**2` | `1` | `(q**2 - q + 1)*(q**2 + q + 1)/q**2` | fail  |
+| P8 | U_q(sl3) qdim Sym^2 / Lambda^2 | `(q**4 + 1)*(q**2 - q + 1)*(q**2 + q + 1)/q**4` | `(q**2 - q + 1)*(q**2 + q + 1)/q**2` | `(q**4 + 1)/q**2` | fail  |
+| P9 | a_{-2}/a_2 | `q**3/(q**2 + 1)` | `-1/(q*(q**2 + 1))` | `-q**4` | fail  |
+| P10 | [5]/[3] vs G=3-4/[3] | `(q**4 - q**3 + q**2 - q + 1)*(q**4 + q**3 + q**2 + q + 1)/(q**2*(q**2 - q + 1)*(q**2 + q + 1))` | `(3*q**4 - q**2 + 3)/((q**2 - q + 1)*(q**2 + q + 1))` | `(q**4 - q**3 + q**2 - q + 1)*(q**4 + q**3 + q**2 + q + 1)/(q**2*(3*q**4 - q**2 + 3))` | fail  |
+| P10 | d=[3]/[2]^2 vs 1 | `(q**2 - q + 1)*(q**2 + q + 1)/(q**2 + 1)**2` | `1` | `(q**2 - q + 1)*(q**2 + q + 1)/(q**2 + 1)**2` | fail  |
+| P10 | <A>/<M_V> = 2 | `2` | `1` | `2` | fail  |
+| P11 | (1-hbar^2)/(1-hbar) | `(2*q - 1)/q**2` | `1/q` | `(2*q - 1)/q` | PASS r=x  |
+| P12 | eta_q / q^-2 | `(2*q - 1)/q**3` | `q**(-2)` | `(2*q - 1)/q` | PASS r=x  |
+| P13 | (2q-1)/q | `2*q - 1` | `q` | `(2*q - 1)/q` | PASS r=x  |
+| P14 | d_H / q^-1 | `(2*q - 1)**2/q**3` | `1/q` | `(2*q - 1)**2/q**2` | PASS r=x^2  |
+| P15 | q/(1+hbar) | `q` | `(2*q - 1)/q` | `q**2/(2*q - 1)` | fail r/1/x=q |
+SWEEP words: 160 hits: []
+PASSES: [('P11', '(1-hbar^2)/(1-hbar)', 'PASS r=x'), ('P12', 'eta_q / q^-2', 'PASS r=x'), ('P13', '(2q-1)/q', 'PASS r=x'), ('P14', 'd_H / q^-1', 'PASS r=x^2')]
+| P11 | (1-hbar^2)/(1-hbar) | PASS r=x | `K = X_AX_V/(X_A−X_V) = (2*q - 1)/(q*(q - 1))` | `(3/4)K·(log mult 1) = 3*(2*q - 1)/(4*q*(q - 1))` | log-coef = 1 only at q ∈ [5/4 - sqrt(13)/4, sqrt(13)/4 + 5/4] (not an identity) | constant: DGMLY 0 vs model 1 → **fail** | required X_V/m_π² for log-coef 1: `4*(q - 1)/(3*(2*q - 1))`; pair has X_V = `1/q` |
+| P12 | eta_q / q^-2 | PASS r=x | `K = X_AX_V/(X_A−X_V) = (2*q - 1)/(q**2*(q - 1))` | `(3/4)K·(log mult 1) = 3*(2*q - 1)/(4*q**2*(q - 1))` | log-coef = 1 only at q ∈ [1/3 - 11/(6*(-1/2 - sqrt(3)*I/2)*(19/8 + 9*sqrt(127)*I/8)**(1/3)) - (-1/2 - sqrt(3)*I/2)*(19/8 + 9*sqrt(127)*I/8)**(1/3)/3, 1/3 - (-1/2 + sqrt(3)*I/2)*(19/8 + 9*sqrt(127)*I/8)**(1/3)/3 - 11/(6*(-1/2 + sqrt(3)*I/2)*(19/8 + 9*sqrt(127)*I/8)**(1/3)), 1/3 - (19/8 + 9*sqrt(127)*I/8)**(1/3)/3 - 11/(6*(19/8 + 9*sqrt(127)*I/8)**(1/3))] (not an identity) | constant: DGMLY 0 vs model 1 → **fail** | required X_V/m_π² for log-coef 1: `4*(q - 1)/(3*(2*q - 1))`; pair has X_V = `q**(-2)` |
+| P13 | (2q-1)/q | PASS r=x | `K = X_AX_V/(X_A−X_V) = q*(2*q - 1)/(q - 1)` | `(3/4)K·(log mult 1) = 3*q*(2*q - 1)/(4*(q - 1))` | log-coef = 1 only at q ∈ [] (not an identity) | constant: DGMLY 0 vs model 1 → **fail** | required X_V/m_π² for log-coef 1: `4*(q - 1)/(3*(2*q - 1))`; pair has X_V = `q` |
+| P14 | d_H / q^-1 | PASS r=x^2 | `K = X_AX_V/(X_A−X_V) = (2*q - 1)**2/(q*(q - 1)*(3*q - 1))` | `(3/4)K·(log mult 1/2) = 3*(2*q - 1)**2/(8*q*(q - 1)*(3*q - 1))` | log-coef = 1 only at q ∈ [31/(324*(sqrt(717)/1296 + 421/11664)**(1/3)) + (sqrt(717)/1296 + 421/11664)**(1/3) + 11/18] (not an identity) | constant: DGMLY 0 vs model 1 → **fail** | required X_V/m_π² for log-coef 1: `8*(q - 1)/(3*(2*q - 1))`; pair has X_V = `1/q` |
+req X_V bound: 4*(q - 1)/(3*(2*q - 1)) 2/3

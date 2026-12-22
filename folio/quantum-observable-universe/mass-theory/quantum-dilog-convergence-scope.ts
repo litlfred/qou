@@ -4,7 +4,7 @@ export default remark({
   label: "rem:quantum-dilog-convergence-scope",
   title: "Scope of the quantum-dilogarithm convergence: large values near the unit circle",
   interprets: "prop:quantum-dilog-convergence",
-  uses: ["prop:quantum-dilog-convergence", "conj:mass-endomorphism-tower"],
+  uses: ["prop:quantum-dilog-convergence", "ident:mass-endomorphism-tower"],
   tags: ["quantum-dilogarithm", "convergence", "scope"],
   authorNotes: [
     {
