@@ -10,3 +10,5 @@ parent: qou-pcit
 ---
 
 Pool item cited-proof HelicityGaugeInvariance. Claimed 2026-12-22 by thread "Work the backlog, lane 1 of 3 (evening)".
+
+Proved: `KhesinHelicityR3.khesinTheorem22` for every volume-preserving C^2 diffeomorphism of R^3, standard axioms; the named hypothesis is gone. New: `fderiv_radialPrimitive` (Poincare lemma for 1-forms on R^3), `integral_curl_dot_grad`, `helicity_eq_of_curl_eq`. Branch claude/helicity-gauge-invariance. Opening the PR waits for the owner's card.
