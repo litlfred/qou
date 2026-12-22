@@ -25,7 +25,8 @@
     "standard-model",
     "hypercharge",
     "fermi-statistics",
-    "anomaly"
+    "anomaly",
+    "key-result"
   ],
   "leanRef": "qou:QOU.StandardModel.OddExterior.evenExterior_cubic",
   "text": "even-strand-generation.md",

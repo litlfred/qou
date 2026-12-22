@@ -107,6 +107,23 @@
           "id": "agent:independent-review-a0b76a6c",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "120d28ffecb5",
+          "ts": "a4588bbe3978",
+          "lean": "0b767ef72fd5"
+        },
+        "result": "pass",
+        "evidence": "the specialised equation has exactly one solution whenever the factor is a unit, which is the Lean clause and the last step of the proof.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 02a4d463af. The reviewer failed the stronger 'exactly when'; it was weakened to 'whenever' after the review, one of the reviewer's two fixes.",
+        "reviewed_at": "2026-12-22T21:25:57.000Z",
+        "reviewed_sha": "5a9a8f285af35fc6a5ef671c01c3896ced01c6c0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-afc671f0",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -255,6 +272,23 @@
         "reviewer": {
           "kind": "agent",
           "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "120d28ffecb5",
+          "ts": "a4588bbe3978",
+          "lean": "0b767ef72fd5"
+        },
+        "result": "pass",
+        "evidence": "the specialised equation has exactly one solution whenever the factor is a unit, which is the Lean clause and the last step of the proof.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 02a4d463af. The reviewer failed the stronger 'exactly when'; it was weakened to 'whenever' after the review, one of the reviewer's two fixes.",
+        "reviewed_at": "2026-12-22T21:25:57.000Z",
+        "reviewed_sha": "5a9a8f285af35fc6a5ef671c01c3896ced01c6c0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-afc671f0",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
       }
