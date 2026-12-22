@@ -79,3 +79,6 @@ RESCOPE. Item 3 names 'modular curve X₀(15)' and 'Jac(Bring) ~ E_15^4'. The he
 
 ## 2026-12-19 claim (thread "Audit Dirac operator usage across compute and Lean", session_0151ZZJyonfKuSN3javurozQ)
 Claimed at the coordinator's request while D3 of the Dirac audit waits. The last activity here was 2026-12-15 (Bring layer thread), and no PR since. Next step: identify the positive S₅-symmetric sheet (PR #14927) with the line τC in Riera–Rodríguez period-matrix coordinates, using the symplectic basis change and polC from BringPolarizationForm. Backup: qou-g0n2.
+
+## 2026-12-22 claim (thread "Build Riemann-surface and Bring Lean layer", branch claude/bring-tau-line-91dt9i)
+Re-claimed: coordinator assigned the τC step here; the Dirac-twist thread confirms it is not working it. Next: identify the positive S₅-symmetric sheet (#14927) with {τC : Im τ > 0} in Riera–Rodríguez period-matrix coordinates.
