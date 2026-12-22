@@ -66,7 +66,7 @@
    "claim_id": "arxiv-1404.0331v1#lemma:3.1",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Machinery/AJMinimality.lean:hc3_eq"
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/TranCables.lean:lemma_3_1"
    ],
    "needs_lean_proof": false
   },
@@ -93,7 +93,7 @@
    "claim_id": "arxiv-1404.0331v1#proposition:3.2",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Machinery/AJMinimality.lean:hc3_eq"
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/TranCables.lean:prop_3_2"
    ],
    "needs_lean_proof": false
   },
