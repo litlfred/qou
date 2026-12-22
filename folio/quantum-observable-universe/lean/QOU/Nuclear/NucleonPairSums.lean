@@ -221,19 +221,19 @@ theorem position_exchange {Q N : Type*} [AddCommGroup N] {ψ : State A ((Fin A �
   rw [e] at h
   exact (neg_eq_iff_eq_neg.2 h).symm
 
-variable {R : Type*} [CommRing R] [Module R M]
+variable {R X : Type*} [CommRing R]
 
 /-- A state with definite total spin, isospin and spin–isospin shape: `4S² = S2`, `4T² = T2`, and
 the sum of all transpositions of the spin–isospin labels is `c`. -/
-structure IsLevel (S2 T2 c : R) (ψ : State A M) : Prop where
+structure IsLevel (S2 T2 c : R) (ψ : State A (X → R)) : Prop where
   spin : fourS ψ = S2 • ψ
   iso : fourT ψ = T2 • ψ
   shape : ∑ p ∈ pairs A, spinEx p (isoEx p ψ) = c • ψ
 
 /-- **The pair sums hold on every such state.** `sumS`, `sumT`, `sumST` are the values of the pair
 sums of the exchanges, and `nEven` the number of spatially even pairs, `Σ_{i<j} (1 − (st)_ij)/2`. -/
-theorem pairSums_of_state [NoZeroSMulDivisors R M] {S2 T2 c sumS sumT sumST nEven : R}
-    {ψ : State A M} (h0 : ψ ≠ 0) (h : IsLevel S2 T2 c ψ)
+theorem pairSums_of_state [NoZeroDivisors R] {S2 T2 c sumS sumT sumST nEven : R}
+    {ψ : State A (X → R)} (h0 : ψ ≠ 0) (h : IsLevel S2 T2 c ψ)
     (hS : ∑ p ∈ pairs A, spinEx p ψ = sumS • ψ) (hT : ∑ p ∈ pairs A, isoEx p ψ = sumT • ψ)
     (hST : ∑ p ∈ pairs A, spinEx p (isoEx p ψ) = sumST • ψ)
     (hN : ∑ p ∈ pairs A, (ψ - spinEx p (isoEx p ψ)) = (2 * nEven) • ψ) :
@@ -261,12 +261,12 @@ theorem pairSums_of_state [NoZeroSMulDivisors R M] {S2 T2 c sumS sumT sumST nEve
     linear_combination 2 * (inj _ _ hN).symm + hc
 
 /-- Four times the contact force on a pair, `Σ(1 − st) + Δ(s − t)`. -/
-def force4 (Sig Del : R) (p : Fin A × Fin A) (ψ : State A M) : State A M :=
+def force4 (Sig Del : R) (p : Fin A × Fin A) (ψ : State A (X → R)) : State A (X → R) :=
   Sig • (ψ - spinEx p (isoEx p ψ)) + Del • (spinEx p ψ - isoEx p ψ)
 
 /-- **The even-pair sum of the force.** `(1 − st)/2` projects on the even pairs; twice the sum of
 the projected forces is `2(2Σ N_even + Δ(sumS − sumT))`. -/
-theorem sum_even_force4 {sumS sumT nEven : R} (Sig Del : R) {ψ : State A M}
+theorem sum_even_force4 {sumS sumT nEven : R} (Sig Del : R) {ψ : State A (X → R)}
     (hS : ∑ p ∈ pairs A, spinEx p ψ = sumS • ψ) (hT : ∑ p ∈ pairs A, isoEx p ψ = sumT • ψ)
     (hN : ∑ p ∈ pairs A, (ψ - spinEx p (isoEx p ψ)) = (2 * nEven) • ψ) :
     ∑ p ∈ pairs A, (force4 Sig Del p ψ - spinEx p (isoEx p (force4 Sig Del p ψ))) =
@@ -287,8 +287,8 @@ theorem sum_even_force4 {sumS sumT nEven : R} (Sig Del : R) {ψ : State A M}
 `4S² = S2`, `4T² = T2`; `evenSumF4` is the value on `ψ` of the sum over the even pairs of four times
 the contact force. If the `zA/2` contacts are spread evenly over the `nEven` even pairs, then
 `32 · nEven · E = 8 z A Σ nEven + z A Δ (S2 − T2)`. No pair sum is assumed. -/
-theorem contact_energy_of_state [NoZeroSMulDivisors R M] (h2 : IsLeftRegular (2 : R))
-    {S2 T2 c sumS sumT nEven z Sig Del E evenSumF4 : R} {ψ : State A M} (h0 : ψ ≠ 0)
+theorem contact_energy_of_state [NoZeroDivisors R] (h2 : IsLeftRegular (2 : R))
+    {S2 T2 c sumS sumT nEven z Sig Del E evenSumF4 : R} {ψ : State A (X → R)} (h0 : ψ ≠ 0)
     (h : IsLevel S2 T2 c ψ)
     (hS : ∑ p ∈ pairs A, spinEx p ψ = sumS • ψ) (hT : ∑ p ∈ pairs A, isoEx p ψ = sumT • ψ)
     (hN : ∑ p ∈ pairs A, (ψ - spinEx p (isoEx p ψ)) = (2 * nEven) • ψ)
@@ -316,8 +316,8 @@ open QOU.BraidKnot QOU.BraidKnot.Specht QOU.BraidKnot.SpechtClassification
 /-- **The value `c` is the content sum of the shape.** If `ψ` lies in the image of a map from the
 Specht module of `λ` into the states, equivariant for the joint permutation of spin and isospin
 labels, then `Σ_{i<j} (st)_ij ψ = c(λ) ψ`. -/
-theorem shape_of_specht {A : ℕ} {M : Type*} [AddCommGroup M] [Module ℚ M] {lam : YoungDiagram}
-    (h : nOf lam = A) (φ : SpechtSubmodule (k := ℚ) lam → State A M) (hφ : IsLinearMap ℚ φ)
+theorem shape_of_specht {A : ℕ} {X : Type*} {lam : YoungDiagram}
+    (h : nOf lam = A) (φ : SpechtSubmodule (k := ℚ) lam → State A (X → ℚ)) (hφ : IsLinearMap ℚ φ)
     (hact : ∀ g v, φ (spechtRepAt (k := ℚ) h g v) = permuteBoth g (φ v))
     (v : SpechtSubmodule (k := ℚ) lam) :
     ∑ p ∈ pairs A, spinEx p (isoEx p (φ v)) =
