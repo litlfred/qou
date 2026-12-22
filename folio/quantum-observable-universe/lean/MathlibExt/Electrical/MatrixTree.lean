@@ -1,8 +1,7 @@
 import MathlibExt.Electrical.RingFoster
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import Mathlib.Combinatorics.SimpleGraph.Metric
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+import Mathlib.LinearAlgebra.Determinant
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
 
@@ -12,9 +11,11 @@ set_option autoImplicit false
 # Kirchhoff's matrix-tree theorem over a commutative ring
 
 `c x y` is a conductance from `x` to `y` in a commutative ring `R`, and `r` is a grounded vertex.
-The reduced Laplacian `redLap c r` is the Laplacian with the row and column of `r` removed.
+The grounded Laplacian `groundLap c r` acts on the free module on the vertices `x ≠ r` by
+`e_x ↦ ∑ z, c x z • (e_x - e_z)`, with `e_r = 0`. For symmetric `c` this is the Laplacian of the
+network on potentials that vanish at `r`.
 
-* `det_redLap` (Tutte's directed form, no symmetry needed): its determinant is the sum, over all
+* `det_groundLap` (Tutte's directed form, no symmetry needed): its determinant is the sum, over all
   maps `f` that send each vertex `x ≠ r` to a vertex `f x` and lead every vertex to `r`, of
   `∏ x ≠ r, c x (f x)`.
 * `matrix_tree` (Kirchhoff): if `c` is symmetric, given by a weight `w` on unordered pairs, the
@@ -22,11 +23,12 @@ The reduced Laplacian `redLap c r` is the Laplacian with the row and column of `
 * `RNetwork.det_redLap_eq_trees`: the same for the reduced Laplacian of `RingFoster.lean`. Foster's
   theorem there assumes that this determinant is a unit.
 
-The proof expands the determinant along the rows. Row `x` is `∑ z, c x z • (e_x - e_z)`, with
-`e_r = 0`, so the determinant is a sum over maps `f`, and the coefficient of `f` is the determinant
-of `1 - P_f`, where `P_f` is the transition matrix of `f`. It is `1` when `f` leads to `r`, by
-triangularity in the number of steps, and `0` otherwise, because the indicator of the vertices that
-never reach `r` is in the kernel.
+The proof uses only that the determinant is multilinear and alternating. Multilinearity turns the
+determinant into a sum over maps `f`, and the coefficient of `f` is the determinant of the family
+`e_x - e_{f x}`. If `f` leads to `r`, expand again: a term in which some `e_x` are replaced by
+`e_{f x}` has a zero or repeated entry at the replaced vertex nearest to `r`, so only `e` itself
+contributes, and the coefficient is `1`. If `f` does not lead to `r` it has a cycle, the members of
+the family along the cycle add up to `0`, and the coefficient is `0`.
 
 -- Ref: [biggs1993] N. Biggs, Algebraic Graph Theory, 2nd ed. (1993), Ch. 6.
 -/
@@ -37,9 +39,20 @@ open Finset
 
 variable {V : Type*} [DecidableEq V] {R : Type*} [CommRing R]
 
-/-- The Laplacian of the conductances `c`, with the row and column of `r` removed. -/
-def redLap [Fintype V] (c : V → V → R) (r : V) : Matrix {x // x ≠ r} {x // x ≠ r} R :=
-  fun x y => (if x = y then ∑ z, c x z else 0) - c x y
+/-- The basis vector of `z` in the free module on the vertices `≠ r`, with `e_r = 0`. -/
+def vert (R : Type*) [CommRing R] (r z : V) : {x // x ≠ r} → R := fun y => if z = y then 1 else 0
+
+theorem vert_root (r : V) : vert R r r = 0 := funext fun y => if_neg fun h => y.2 h.symm
+
+theorem basis_apply [Fintype V] (r : V) (x : {x // x ≠ r}) :
+    Pi.basisFun R {x // x ≠ r} x = vert R r x := by
+  funext y
+  simp [vert, Pi.single_apply, Subtype.ext_iff, eq_comm]
+
+/-- The Laplacian of the conductances `c`, grounded at `r`: `e_x ↦ ∑ z, c x z • (e_x - e_z)`. -/
+noncomputable def groundLap [Fintype V] (c : V → V → R) (r : V) :
+    Module.End R ({x // x ≠ r} → R) :=
+  (Pi.basisFun R {x // x ≠ r}).constr R fun x => ∑ z, c x z • (vert R r x - vert R r z)
 
 /-- One step along `f`, with `r` fixed. -/
 def step {r : V} (f : {x // x ≠ r} → V) (x : V) : V := if h : x = r then r else f ⟨x, h⟩
@@ -52,29 +65,45 @@ def step {r : V} (f : {x // x ≠ r} → V) (x : V) : V := if h : x = r then r e
 /-- `f` leads every vertex to `r`. -/
 def Leads {r : V} (f : {x // x ≠ r} → V) : Prop := ∀ x, ∃ n : ℕ, (step f)^[n] x = r
 
-/-- The matrix of `1 - P_f`: row `x` is `e_x - e_{f x}`, with `e_r = 0`. -/
-def stepMat {r : V} (f : {x // x ≠ r} → V) : Matrix {x // x ≠ r} {x // x ≠ r} ℤ :=
-  fun x y => (if x = y then 1 else 0) - if f x = y then 1 else 0
+/-- A point that reaches `r` does so in fewer than `|V|` steps. -/
+theorem reach_iff [Fintype V] (s : V → V) (x r : V) :
+    (∃ n : ℕ, s^[n] x = r) ↔ ∃ n < Fintype.card V, s^[n] x = r := by
+  refine ⟨fun h => ⟨Nat.find h, ?_, Nat.find_spec h⟩, fun ⟨n, _, h⟩ => ⟨n, h⟩⟩
+  have hinj : Function.Injective fun i : Fin (Nat.find h + 1) => s^[i] x := by
+    have key : ∀ i j : ℕ, i < j → j ≤ Nat.find h → s^[i] x ≠ s^[j] x := by
+      intro i j hij hj e
+      refine Nat.find_min h (m := Nat.find h - j + i) (by omega) ?_
+      rw [Function.iterate_add_apply, e, ← Function.iterate_add_apply, Nat.sub_add_cancel hj]
+      exact Nat.find_spec h
+    intro i j e
+    rcases lt_trichotomy (i : ℕ) j with h' | h' | h'
+    · exact absurd e (key _ _ h' (Nat.lt_succ_iff.mp j.2))
+    · exact Fin.ext h'
+    · exact absurd e.symm (key _ _ h' (Nat.lt_succ_iff.mp i.2))
+  have := Fintype.card_le_of_injective _ hinj
+  rwa [Fintype.card_fin] at this
 
-theorem redLap_eq_sum [Fintype V] (c : V → V → R) (r : V) :
-    redLap c r = fun x : {x // x ≠ r} => ∑ z, c x z • fun y : {x // x ≠ r} =>
-      (((if x = y then 1 else 0) - if z = (y : V) then 1 else 0 : ℤ) : R) := by
-  funext x y
-  simp only [redLap, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Int.cast_sub, Int.cast_ite,
-    Int.cast_one, Int.cast_zero, mul_sub, mul_ite, mul_one, mul_zero, Finset.sum_sub_distrib,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true]
-  split_ifs <;> simp
+instance [Fintype V] {r : V} : DecidablePred (Leads (r := r)) := fun f =>
+  decidable_of_iff (∀ x, ∃ n < Fintype.card V, (step f)^[n] x = r)
+    (forall_congr' fun x => (reach_iff (step f) x r).symm)
 
-theorem det_redLap_expand [Fintype V] (c : V → V → R) (r : V) :
-    (redLap c r).det = ∑ f : {x // x ≠ r} → V, (∏ x : {x // x ≠ r}, c x (f x)) * ((stepMat f).det : R) := by
-  have h := (Matrix.detRowAlternating (R := R) (n := {x // x ≠ r})).toMultilinearMap.map_sum
-    (fun (x : {x // x ≠ r}) (z : V) => c x z • fun y : {x // x ≠ r} =>
-      (((if x = y then 1 else 0) - if z = (y : V) then 1 else 0 : ℤ) : R))
-  rw [redLap_eq_sum]
-  refine h.trans (Finset.sum_congr rfl fun f _ => ?_)
+theorem det_groundLap_expand [Fintype V] (c : V → V → R) (r : V) :
+    LinearMap.det (groundLap c r) = ∑ f : {x // x ≠ r} → V, (∏ x : {x // x ≠ r}, c x (f x)) *
+      (Pi.basisFun R {x // x ≠ r}).det fun x => vert R r x - vert R r (f x) := by
+  set b := Pi.basisFun R {x // x ≠ r}
+  have h : LinearMap.det (groundLap c r) =
+      b.det fun x => ∑ z, c x z • (vert R r x - vert R r z) := by
+    have := b.det_comp (groundLap c r) b
+    rw [b.det_self, mul_one] at this
+    rw [← this]
+    congr 1
+    funext x
+    exact b.constr_basis R _ x
+  rw [h]
+  refine (b.det.toMultilinearMap.map_sum
+    (fun (x : {x // x ≠ r}) (z : V) => c x z • (vert R r x - vert R r z))).trans
+    (Finset.sum_congr rfl fun f _ => ?_)
   rw [MultilinearMap.map_smul_univ, smul_eq_mul]
-  congr 1
-  rw [Int.cast_det]
   rfl
 
 section Leads
@@ -97,66 +126,84 @@ theorem depth_lt (hf : Leads f) (x : {x // x ≠ r}) : depth hf (f x) < depth hf
 theorem ne_self (hf : Leads f) (x : {x // x ≠ r}) : f x ≠ x := fun h =>
   absurd (depth_lt hf x) (by rw [h]; exact lt_irrefl _)
 
-theorem det_stepMat_of_leads [Fintype V] (hf : Leads f) : (stepMat f).det = 1 := by
-  have hz : ∀ x y : {x // x ≠ r}, depth hf x ≤ depth hf y → x ≠ y → stepMat f x y = 0 := by
-    intro x y hxy hne
-    have : f x ≠ y := fun h => absurd (depth_lt hf x) (by rw [h]; exact not_lt.mpr hxy)
-    simp [stepMat, hne, this]
-  have ht : (stepMat f).BlockTriangular (fun x => OrderDual.toDual (depth hf x)) :=
-    fun x y h => hz x y (le_of_lt h) fun e => by subst e; exact lt_irrefl _ h
-  rw [ht.det]
-  refine Finset.prod_eq_one fun a _ => ?_
-  convert Matrix.det_one (n := {x // OrderDual.toDual (depth hf (x : {x // x ≠ r})) = a}) (R := ℤ)
-  ext x y
-  by_cases h : x = y
-  · subst h
-    simp [Matrix.toSquareBlock, Matrix.toSquareBlockProp, stepMat, ne_self hf]
-  · rw [Matrix.one_apply_ne h]
-    exact hz _ _ (le_of_eq (OrderDual.toDual.injective (x.2.trans y.2.symm)))
-      fun e => h (Subtype.ext e)
+theorem det_family_of_leads [Fintype V] (hf : Leads f) :
+    (Pi.basisFun R {x // x ≠ r}).det (fun x => vert R r x - vert R r (f x)) = 1 := by
+  set b := Pi.basisFun R {x // x ≠ r}
+  have e : (fun x : {x // x ≠ r} => vert R r x - vert R r (f x)) =
+      (fun x : {x // x ≠ r} => -vert R r (f x)) + fun x : {x // x ≠ r} => vert R r x := by
+    funext x; simp only [Pi.add_apply]; abel
+  rw [e]
+  refine (b.det.toMultilinearMap.map_add_univ _ _).trans ?_
+  rw [Finset.sum_eq_single ∅]
+  · rw [Finset.piecewise_empty]
+    have : (fun x : {x // x ≠ r} => vert R r x) = b := funext fun x => (basis_apply r x).symm
+    rw [this]; exact b.det_self
+  · intro S _ hS
+    obtain ⟨x, hx, hmin⟩ := S.exists_min_image (fun x => depth hf x)
+      (Finset.nonempty_iff_ne_empty.mpr hS)
+    by_cases h : f x = r
+    · refine b.det.toMultilinearMap.map_coord_zero x ?_
+      rw [Finset.piecewise_eq_of_mem _ _ _ hx, h, vert_root, neg_zero]
+    · have hy : (⟨f x, h⟩ : {x // x ≠ r}) ∉ S := fun hy =>
+        absurd (hmin _ hy) (not_le.mpr (depth_lt hf x))
+      have hne : x ≠ ⟨f x, h⟩ := fun h' => hy (h' ▸ hx)
+      set m := S.piecewise (fun x : {x // x ≠ r} => -vert R r (f x)) fun x => vert R r x
+      have hm : m = Function.update m x (-(m ⟨f x, h⟩)) := by
+        rw [eq_comm, Function.update_eq_self_iff]
+        simp only [m, Finset.piecewise_eq_of_mem _ _ _ hx, Finset.piecewise_eq_of_notMem _ _ _ hy]
+      change b.det m = 0
+      rw [hm, AlternatingMap.map_update_neg, AlternatingMap.map_update_self _ _ hne, neg_zero]
+  · simp
 
 end Leads
 
-theorem det_stepMat_of_not_leads [Fintype V] {r : V} {f : {x // x ≠ r} → V} (hf : ¬ Leads f) :
-    (stepMat f).det = 0 := by
-  classical
+theorem det_family_of_not_leads [Fintype V] {r : V} {f : {x // x ≠ r} → V} (hf : ¬ Leads f) :
+    (Pi.basisFun R {x // x ≠ r}).det (fun x => vert R r x - vert R r (f x)) = 0 := by
   obtain ⟨x₀, hx₀⟩ := not_forall.mp hf
-  let v : V → ℤ := fun x => if ∃ n : ℕ, (step f)^[n] x = r then 0 else 1
-  have hr : v r = 0 := if_pos ⟨0, rfl⟩
-  have hv : ∀ x : {x // x ≠ r}, v (f x) = v x := by
-    intro x
-    have : (∃ n : ℕ, (step f)^[n] (f x) = r) ↔ ∃ n : ℕ, (step f)^[n] (x : V) = r := by
-      constructor
-      · rintro ⟨n, hn⟩; exact ⟨n + 1, by rwa [Function.iterate_succ_apply, step_val]⟩
-      · rintro ⟨n, hn⟩
-        cases n with
-        | zero => exact absurd hn x.2
-        | succ n => exact ⟨n, by rwa [Function.iterate_succ_apply, step_val] at hn⟩
-    simp only [v, this]
-  have h₀ : x₀ ≠ r := fun h => hx₀ ⟨0, h⟩
-  refine Matrix.exists_mulVec_eq_zero_iff.mp ⟨fun x => v x, fun h => ?_, ?_⟩
-  · have := congrFun h ⟨x₀, h₀⟩
-    simp [v, hx₀] at this
-  · funext x
-    have key : ∑ y : {x // x ≠ r}, (if f x = y then v y else 0) = v (f x) := by
-      by_cases h : f x = r
-      · rw [h, hr]
-        exact Finset.sum_eq_zero fun y _ => if_neg fun e => y.2 e.symm
-      · rw [Finset.sum_eq_single ⟨f x, h⟩ (fun y _ hy => if_neg fun e => hy (Subtype.ext e.symm))
-          (by simp)]
-        simp
-    simp only [Matrix.mulVec, dotProduct, stepMat, sub_mul, ite_mul, one_mul, zero_mul,
-      Finset.sum_sub_distrib, key, hv, Pi.zero_apply]
-    simp
+  -- a periodic point `y` on the orbit of `x₀`
+  obtain ⟨i, j, hij, he⟩ := Finite.exists_ne_map_eq_of_infinite fun n : ℕ => (step f)^[n] x₀
+  wlog hlt : i < j generalizing i j
+  · exact this j i hij.symm he.symm (lt_of_le_of_ne (not_lt.mp hlt) hij.symm)
+  set y := (step f)^[i] x₀ with hy
+  have hper : Function.IsPeriodicPt (step f) (j - i) y := by
+    change (step f)^[j - i] y = y
+    rw [hy, ← Function.iterate_add_apply, Nat.sub_add_cancel hlt.le]; exact he.symm
+  have hpos : 0 < Function.minimalPeriod (step f) y :=
+    hper.minimalPeriod_pos (Nat.sub_pos_of_lt hlt)
+  have hne : ∀ k : ℕ, (step f)^[k] y ≠ r := fun k h =>
+    hx₀ ⟨k + i, by rw [Function.iterate_add_apply]; exact h⟩
+  set n := Function.minimalPeriod (step f) y with hn
+  let p : ℕ → {x // x ≠ r} := fun k => ⟨(step f)^[k] y, hne k⟩
+  set F : {x // x ≠ r} → {x // x ≠ r} → R := fun x => vert R r x - vert R r (f x)
+  -- the family adds up to `0` along the cycle
+  have hsum : ∑ k ∈ Finset.range n, F (p k) = 0 := by
+    have : ∀ k, F (p k) = vert R r ((step f)^[k] y) - vert R r ((step f)^[k + 1] y) := fun k => by
+      simp only [F, p]
+      rw [Function.iterate_succ_apply', ← step_val f ⟨(step f)^[k] y, hne k⟩]
+    rw [Finset.sum_congr rfl fun k _ => this k,
+      Finset.sum_range_sub' fun k => vert R r ((step f)^[k] y)]
+    rw [hn, Function.iterate_minimalPeriod, Function.iterate_zero, id, sub_self]
+  obtain ⟨l, hl⟩ := Nat.exists_eq_succ_of_ne_zero hpos.ne'
+  rw [hl, Finset.sum_range_succ'] at hsum
+  have h0 : F = Function.update F (p 0) (-∑ k ∈ Finset.range l, F (p (k + 1))) := by
+    rw [eq_comm, Function.update_eq_self_iff]
+    exact (eq_neg_of_add_eq_zero_right hsum).symm
+  rw [h0, AlternatingMap.map_update_neg, AlternatingMap.map_update_sum, neg_eq_zero]
+  refine Finset.sum_eq_zero fun k hk => AlternatingMap.map_update_self _ _ fun h => ?_
+  have hk' : k + 1 < n := by rw [hl]; exact Nat.succ_lt_succ (Finset.mem_range.mp hk)
+  have := (Function.iterate_injOn_Iio_minimalPeriod (f := step f) (x := y)) (Set.mem_Iio.mpr hpos)
+    (Set.mem_Iio.mpr hk') (congrArg Subtype.val h)
+  exact absurd this (Nat.succ_ne_zero k).symm
 
 /-- **Matrix-tree theorem, directed form** (Tutte). -/
-theorem det_redLap [Fintype V] (c : V → V → R) (r : V) [DecidablePred (Leads (r := r))] :
-    (redLap c r).det = ∑ f : {x // x ≠ r} → V with Leads f, ∏ x : {x // x ≠ r}, c x (f x) := by
-  rw [det_redLap_expand, Finset.sum_filter]
+theorem det_groundLap [Fintype V] (c : V → V → R) (r : V) :
+    LinearMap.det (groundLap c r) =
+      ∑ f : {x // x ≠ r} → V with Leads f, ∏ x : {x // x ≠ r}, c x (f x) := by
+  rw [det_groundLap_expand, Finset.sum_filter]
   refine Finset.sum_congr rfl fun f _ => ?_
   split_ifs with h
-  · rw [det_stepMat_of_leads h, Int.cast_one, mul_one]
-  · rw [det_stepMat_of_not_leads h, Int.cast_zero, mul_zero]
+  · rw [det_family_of_leads h, mul_one]
+  · rw [det_family_of_not_leads h, mul_zero]
 
 /-- The graph with edges `{x, f x}`. -/
 def graph {r : V} (f : {x // x ≠ r} → V) : SimpleGraph V :=
@@ -262,15 +309,13 @@ theorem exists_graph_eq (r : V) {T : SimpleGraph V} (hT : T.IsTree) :
 end Graph
 
 /-- **Kirchhoff's matrix-tree theorem.** For a weight `w` on unordered pairs of vertices, the
-determinant of the Laplacian with one vertex `r` removed is the sum over the spanning trees of the
-product of the weights of their edges. A weight of `0` removes an edge, so this covers every graph
-on `V`. -/
-theorem matrix_tree [Fintype V] (w : Sym2 V → R) (r : V) [DecidablePred (SimpleGraph.IsTree (V := V))]
-    [∀ T : SimpleGraph V, Fintype T.edgeSet] :
-    (redLap (fun x y => w s(x, y)) r).det =
+determinant of the Laplacian grounded at `r` is the sum over the spanning trees of the product of
+the weights of their edges. A weight of `0` removes an edge, so this covers every graph on `V`. -/
+theorem matrix_tree [Fintype V] (w : Sym2 V → R) (r : V)
+    [DecidablePred (SimpleGraph.IsTree (V := V))] [∀ T : SimpleGraph V, Fintype T.edgeSet] :
+    LinearMap.det (groundLap (fun x y => w s(x, y)) r) =
       ∑ T : SimpleGraph V with T.IsTree, ∏ e ∈ T.edgeFinset, w e := by
-  classical
-  rw [det_redLap]
+  rw [det_groundLap]
   refine Finset.sum_bij (fun f _ => graph f) (fun f hf => ?_) (fun f hf g hg h => ?_)
     (fun T hT => ?_) (fun f hf => ?_)
   · simpa using isTree_graph (Finset.mem_filter.mp hf).2
@@ -292,21 +337,30 @@ open Finset
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {R : Type*} [CommRing R]
 
-theorem redLap_eq (N : RNetwork V R) (r : V) : N.redLap r = MatrixTree.redLap N.c r := by
-  funext x y
-  by_cases h : x = y
-  · subst h
-    have := add_sum_erase univ (fun z => N.c x z) (mem_univ (x : V))
-    simp only [redLap, MatrixTree.redLap, lapOf, degree, if_true, ← this, add_sub_cancel_left]
-  · simp [redLap, MatrixTree.redLap, lapOf, h, Subtype.coe_injective.ne h]
-
-/-- **Matrix-tree theorem for a network over a commutative ring.** The determinant of the grounded
+/-- **Matrix-tree theorem for a network over a commutative ring.** The determinant of the reduced
 Laplacian is the sum over the spanning trees of the products of their conductances. -/
 theorem det_redLap_eq_trees (N : RNetwork V R) (r : V)
     [DecidablePred (SimpleGraph.IsTree (V := V))] [∀ T : SimpleGraph V, Fintype T.edgeSet] :
     (N.redLap r).det =
       ∑ T : SimpleGraph V with T.IsTree, ∏ e ∈ T.edgeFinset, Sym2.lift ⟨N.c, N.symm⟩ e := by
-  rw [redLap_eq, ← MatrixTree.matrix_tree (Sym2.lift ⟨N.c, N.symm⟩) r]
-  rfl
+  rw [← MatrixTree.matrix_tree (Sym2.lift ⟨N.c, N.symm⟩) r]
+  set b := Pi.basisFun R {x // x ≠ r} with hb
+  have := b.det_comp (MatrixTree.groundLap (fun x y => Sym2.lift ⟨N.c, N.symm⟩ s(x, y)) r) b
+  rw [b.det_self, mul_one] at this
+  rw [← this, hb, Pi.basisFun_det]
+  change (N.redLap r).det = _
+  congr 1
+  funext x y
+  have hc : (MatrixTree.groundLap (fun x y => Sym2.lift ⟨N.c, N.symm⟩ s(x, y)) r) (b x) =
+      ∑ z, N.c x z • (MatrixTree.vert R r x - MatrixTree.vert R r z) := b.constr_basis R _ x
+  refine Eq.trans ?_ (congrFun hc y).symm
+  have hd := add_sum_erase univ (fun z => N.c x z) (mem_univ (x : V))
+  simp only [Finset.sum_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul, mul_sub,
+    Finset.sum_sub_distrib, MatrixTree.vert, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
+    Finset.mem_univ, if_true]
+  by_cases h : (x : V) = y
+  · simp only [redLap, lapOf, degree, h, if_true] at hd ⊢
+    rw [← hd, add_sub_cancel_left]
+  · simp [redLap, lapOf, h]
 
 end MathlibExt.Electrical.RNetwork
