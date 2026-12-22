@@ -282,7 +282,7 @@ Scripts: [`certify_c54_cell.py`](../../../computations/probes/h2plus/certify_c54
 
 **What exactly is proved (owner rule: no unproved or empirical step inside a proof).**
 - **Theorem C5.4.** Bounds are proved for the eigenvalues of the operator H_w. In H_w the corrections are *defined* to act on the C3 window R ∈ [3/5, 61/10] and to vanish outside it. This is a definition of the model, not an approximation inside the proof. Since 2026-12-20 the window is the whole C3 window; before, it was [1, 61/10].
-- **Hypothesis H_cut (named, not proved).** Switching the corrections on outside the C3 window, for R < 3/5 and R > 61/10, changes the v ≤ 2 levels by much less than the interval widths. This hypothesis is needed only to read Theorem C5.4 as a statement about the full effective Hamiltonian. It is tracked as open work and is not used in any proof.
+- **H_cut (proved 2026-12-22, issue 16411).** Switching the corrections on outside the C3 window, for R < 3/5 and R > 61/10, keeps every v ≤ 2 level in its certified interval. So Theorem C5.4 is a statement about the full effective Hamiltonian. The proof is IMS localisation in R (below) plus H_pos on both sides of the window.
 - **Measured value.** The measured fundamental is a comparison made after the theorem. It enters no step of any proof.
 
 **Result.** The certified Born–Oppenheimer fundamental lies 0.892 to 0.897 cm⁻¹ above the measured value. The certified corrected fundamental contains the measured value, within [−0.157, +0.145] cm⁻¹ of it. All exploratory corrected values lie inside their intervals.
@@ -386,7 +386,7 @@ W_∥ ≤ ( √(⟨r²⟩/2) + √(Var V / g³) )² / R².
 
 Every tail bound is monotone in R, so its value at R = 29 covers the whole tail.
 
-**Still open: H_pos below the window, R < 3/5.** There the 1/R² in the identity hurts. The Hardy-route bound W ≤ 32T/(κg²) needs a Σ_g gap of about 1.4 E_h, close to the true value. The cell gap certificate fails below R ≈ 0.3, because its radial constant grows like (R/p)², with p = R√(−β/2). The united-atom comparison H(R) ≥ (1 − 8R)T − 2/r gives a gap only for R ≲ 0.08.
+**H_pos below the window, R < 3/5 (the obstacle, as first met).** There the 1/R² in the identity hurts. The Hardy-route bound W ≤ 32T/(κg²) needs a Σ_g gap of about 1.4 E_h, close to the true value. The cell gap certificate fails below R ≈ 0.3, because its radial constant grows like (R/p)², with p = R√(−β/2). The united-atom comparison H(R) ≥ (1 − 8R)T − 2/r gives a gap only for R ≲ 0.08.
 
 **Diagnosis below R ≈ 0.3 (2026-12-22).** At R = 0.2 and β = −1, the Ritz values of the separated problems already show the gap with room to spare. The radial top Ritz value is 0.75, against an angular second of −5.99, and the radial second is −0.86, against an angular top of 0.0067. What fails is the rigorous upper bound on the radial side: the residual term K/(μ − c) adds positive pivots, for every weight b in [1/16, 2] and every basis size N ≤ 40. The radial solution behaves like ξ^σ e^{−pξ} with σ = R/p − 1 = √(2/(−β)) − 1. For β ≠ −1/2 this σ is not an integer, so the polynomial × e^{−bt} basis converges only algebraically. Two consequences follow:
 - The monotonicity of Lieb–Simon (J. Phys. B 11, 1978) and of Lieb (J. Phys. B 15, 1982) covers the ground state only, so it gives no lower bound on the second Σ_g level.
@@ -421,3 +421,19 @@ The true supremum therefore grows only linearly in N. Functions in W concentrate
 - an asymptotic bound for large ξ, where the potential −p²ξ² dominates.
 
 This is standard validated numerics. It avoids basis-truncation leakage entirely.
+
+### H_pos below the window: proved (2026-12-22, issue 16411)
+
+With this, H_pos holds for every R outside the window, and H_cut is proved.
+
+**Gap.** `validated_radial.py` is a validated Sturm–Liouville integrator for the radial separated equation. It uses a Frobenius start at ξ = 1, exact-rational Taylor steps with majorant tail bounds, and the oscillation theorem (Weidmann, LNM 1258, Thm 14.10). It counts radial eigenvalues above μ exactly. It was tested first on two radial problems with known spectra (R = 4/3, p = 2/3 and R = p = 1/2): all six counts are correct. `gap_small.py` replaces the radial Schur certificate in `gap_cell` by this count. It proves a lower bound β on the second Σ_g level on 72 cells covering [1/50, 3/5] (β between −3/5 and −11/20, 499 s). Below R = 1/50 it uses the united-atom bound −1/(2(1 − 8R)) ≥ −25/42. Witness `h2plus-gap-small.witness.json`.
+
+**Energy.** `energy_small.py` proves E(R) ≥ −2p²/R² by showing f(p) < 0 for the separated eigenvalue sum. The angular side uses the Schur certificate and the radial side uses the validated count. The upper bound is a 1s trial function; E ≥ −2 is used throughout (He⁺, monotonicity).
+
+**Kinetic energy.** Taking the dilation identity's expectation, with Hellmann–Feynman, gives the virial relation T = −E − R·E′(R). Since E′ ≥ 0 (Lieb–Simon), T ≤ −E ≤ −E_lo. This replaces the scaling bound and removes about 25% from every W bound.
+
+**W bounds.** `certify_hpos_small.py`:
+- W_∥: the smaller of the Hardy route, 32T/(κg²), and the dilation route.
+- W_⊥/R²: rotating the nuclei gives L_xψ = i R_Π wψ, with |w| ≤ Σ_K (R/2)/r_K². The same Hardy chain gives W_⊥/R² ≤ 32T/(κ_Π g_Π²), with g_Π = −1/2 − E_hi from C5.3b. The ⟨L²⟩ route is used where it is smaller.
+
+The results over 0 < R ≤ 3/5, in exact rationals: max W_∥ = 364.4 and max W_⊥/R² = 270.2, both below μ/2 = 459.04. Witness `h2plus-hpos-small.witness.json`.
