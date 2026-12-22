@@ -2,7 +2,7 @@
 # qou-1f1w
 $schema: bean/1.0.0
 title: '[LEANNODES L3] First full build and known-red baseline'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - leannodes
     - needs-owner
 created_at: 2026-10-04T16:35:47Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-22T16:55:11Z
 parent: qou-ahxm
 ---
 
@@ -41,3 +41,7 @@ Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platform-migration story, not started in qou. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-22 — claimed (thread "Drain the stability backlog chores", session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Re-measuring the known-red baseline on current main with scripts/lean-content-sweep.sh (lean-direct against a shadow of the restored cache, no lake), one build at a time.
