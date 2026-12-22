@@ -43,7 +43,6 @@ open MathlibExt.QPochhammerTheta (jacobiTheta jacobiThetaTerm jacobiTheta_div_q 
   jacobiTheta_one)
 open QOU.Core.QGammaTower (qPoch)
 open QOU.Core.QPochhammerConvolution
-open Matrix
 
 /-- **Theorem 1.7(a), (30)–(31)** -/
 theorem connection_formula (z u τ : ℂ) (h : Valid z u τ) : (V z u τ)⁻¹ * U z u τ = Mmat z u τ := by
@@ -56,10 +55,12 @@ theorem connection_formula (z u τ : ℂ) (h : Valid z u τ) : (V z u τ)⁻¹ *
   have b2 := fMinus1_eq hτ ht'
   have c := M21_shift hτ z u hD hD' (by rw [← e_two]; exact hl) (ellipticFactor_ne_of_den hτ z u hD)
   have : U z u τ = V z u τ * Mmat z u τ := by
+    ext i j
+    change U z u τ i j = ∑ k, V z u τ i k * Mmat z u τ k j
+    rw [Fin.sum_univ_two]
     unfold U V Mmat
     rw [a1, a2, b1, b2, c]
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [mul_apply, Fin.sum_univ_two] <;> ring
-  rw [this, ← mul_assoc, nonsing_inv_mul _ hV, one_mul]
+    fin_cases i <;> fin_cases j <;> simp <;> ring
+  rw [this, ← mul_assoc, (V z u τ).nonsing_inv_mul hV, one_mul]
 
 end QOU.QCalculus.GaroufalidisWheelerConnection

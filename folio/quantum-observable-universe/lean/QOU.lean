@@ -566,6 +566,7 @@ import QCalculus.HabiroTrefoilUniversal
 import QCalculus.MasbaumTwistCoefficient
 import QCalculus.MathlibExt.QuantumDilogarithm
 import QCalculus.QBorelKernel
+import QCalculus.QPartialFractions
 import QCalculus.QDifferenceConfluentObstruction
 import QCalculus.QDifferenceOperator
 import QCalculus.QHeatKernelHabiroExpansion
@@ -6508,6 +6509,7 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.M21Gen
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.MonodromyTheorem
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.ThetaInversion
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometricConnection
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerSlashReal
