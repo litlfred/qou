@@ -2,13 +2,13 @@
 # qou-btq3
 $schema: bean/1.0.0
 title: 'QuantumUniverse has no constructions: strengthening it is typecheck-free and checker-invisible'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T03:12:45Z
-updated_at: 2026-12-15T12:45:02Z
+updated_at: 2026-12-22T23:02:30Z
 parent: qou-6qbv
 ---
 
@@ -115,3 +115,5 @@ Left to do here: the copies of the structures in `quantum-universes/quantum-univ
 Branch `claude/universe-definition-lean-sync`, head 6dfa601e2a: the two definition files now carry all fields of the library structures; the comments in `quantum-universe-exists.lean`, `TrivialWitness`, `WitnessObstruction` and `Z2Witness` name the proofs. Six files compile; KG check passes. Card: "Open and merge the completed Lean for the two universe definitions?". Not changed: one line in `CategoricalFoundations.lean` ("of which this tree still has none") is also out of date; editing that file rebuilds everything that imports it, so fix it with the next real change there.
 
 - 2026-12-22T21:58Z owner tapped "Open it, merge when checks pass". PR litlfred/qou#17681, head 6dfa601e2a, with the merge steward. Complete when it merges.
+
+- 2026-12-22T23:02:30Z PR litlfred/qou#17681 merged (dba528e3fe). Completed. One stale comment line in CategoricalFoundations.lean is left for its next real change.
