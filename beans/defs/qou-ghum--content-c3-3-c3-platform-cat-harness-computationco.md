@@ -10,7 +10,7 @@ tags:
     - content
     - upstream-fa
 created_at: 2026-10-04T16:35:55Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T20:58:22Z
 parent: qou-5lsb
 ---
 
@@ -29,3 +29,6 @@ cat-harness-tools PR 2705 (issue 2704) declares `computation.consumers` and make
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 status
+cat-harness-tools PR 2705 is still open and waits for the owner's merge. After it merges, qou needs its cat-harness-tools pin moved (qou main and PR 17315 both pin 7349210).

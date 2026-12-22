@@ -5,7 +5,7 @@ title: 'FLR 7: staged-conjecture log stages (conjectured/attempted/proved/refute
 status: in-progress
 type: task
 created_at: 2026-11-25T16:33:21Z
-updated_at: 2026-12-22T20:56:35Z
+updated_at: 2026-12-22T20:58:22Z
 parent: qou-d61a
 ---
 
@@ -14,3 +14,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Building the strict schema for the staged-conjecture log (stages and attempt log of the skill formalise-literature-result) in litlfred/folio-assistant-sci, beside PR 328 (the verdict node). No open PR or issue there covered it.
+
+## 2026-12-22 built
+litlfred/folio-assistant-sci PR 332 (issue 331): `schemas/staged-conjecture-log.ts` with test and feature file; 8 tests pass. Close when it merges. Follow-up once PR 328 is also merged: type the verdict node's `attempts` with `StagedAttemptSchema`.

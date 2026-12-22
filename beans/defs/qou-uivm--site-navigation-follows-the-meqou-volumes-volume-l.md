@@ -9,7 +9,7 @@ tags:
     - site
     - structure
 created_at: 2026-12-11T14:45:00Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T20:58:22Z
 parent: qou-ufju
 ---
 
@@ -37,3 +37,6 @@ Structure only: no block text changes. Platform parts (rail grouping) go to foli
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 status
+folio-assistant-core PR 1000 merged 2026-12-20 and qou's core pin contains it; qou's README on main groups its contents by volume. Still to do before closing: check the published landing page of each volume.
