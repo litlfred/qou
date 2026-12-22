@@ -28,3 +28,7 @@ Category: math: gist formalisation. Verdict: open; math, goes on theme card G. C
 - Stays open until the PR merges (and the rotation-system derivation is a follow-on).
 
 Claimed 2026-12-22 by thread "Prove Bragg spacing for crystals" (milestone drain round 4, FCC slice).
+
+## 2026-12-22 (111) specialisation (thread "Prove Bragg spacing for crystals", drain round 4)
+
+Part (1) is on main (145991b4ca, `QOU/Core/KenyonDiracLaplacian.lean`). The FCC (111) step is in PR #17174 (issue #17173): `QOU/Core/KenyonFcc111.lean` proves the (111) layer is the image of a(1,-1,0) + b(0,1,-1), proves corner balance on the triangular torus for every period, and states `kenyon_fcc111`, Lemma 6.1 with no hypothesis on the graph. Strangler clean. Left on this bean after merge: derive `CornerBalanced` for a general planar map from a rotation system.

@@ -380,3 +380,7 @@ All 209 items in D3-10v9-part2.tsv swept on main 11ee557d6c2. 8 closed with quot
 
 ## 2026-12-22 resurgence lane — afternoon
 #17089 merged (qou-fh47 completed). #17106 renumbered to DR-1166..1169 (head 951c3b2f71). #17129 (25169ce2fb) and #17137 (110307a9f9) queued with the steward. qou-l4t2 scoping audit done; owner card for the next step. qou-tr5s stage 2 built, owner card before PR.
+
+## 2026-12-22T11:30Z thread "Prove Bragg spacing for crystals" (FCC slice)
+
+Six beans claimed. qou-lz3i: (111) layer specialisation in PR #17174, handed to the merge steward; stays in progress until merge. qou-nkm8, qou-x5zq, qou-jzsq: re-measured, still active Conditional scorecard rows with no proof route from the axioms; released to todo with notes. qou-fcct: Dec 13 range-inversion result recorded (a* = 0.4919, no menu hit); released. qou-fbqu: still blocked on stiffness; released. Also PR #16830 (prop:fcc-bragg-reflection) owner-approved for merge.
