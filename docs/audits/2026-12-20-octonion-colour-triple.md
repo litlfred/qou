@@ -126,3 +126,17 @@ non-self-dual 3-dimensional W in SL(3) with W⊗W ≅ W* ⊕ S²W, both simple (
 clause holds and the two-summand half holds, but the fusion ring is finite. The earlier claim that W⊠L (L invertible, ℤ/3)
 meets the chirality half was wrong: there β² is the scalar s², so it fails that half too. Still assumed: semisimplicity of the category W generates (Kerler and KW assume it). Not yet checked: whether the first half
 alone suffices in the non-symmetric setting.
+## Follow-up 2026-12-22: does anything tie the colour q to the aether q?
+
+Literature: Müger, *On the structure of modular categories*, Proc. LMS 87 (2003): a modular subcategory D of a braided
+fusion category C splits it, C ≃ D ⊠ C_C(D) (Müger centraliser). Witt-group work on sl₃ (arXiv:1608.03155) treats the
+colour factors as independent Witt classes.
+
+Reading: if a colour strand and a weak strand centralise each other (the double braiding of W past V is the identity), the
+category they generate is a Deligne product of a colour factor and a weak factor (at roots of unity, when one factor is modular),
+and each factor carries its own q. Nothing in clauses 1–4, colour chirality or condition 5 then links them. A link needs an
+object that mixes the factors: a simple object whose tensor square is Hecke at one q and that contains both W and V (the
+SU(5)-type reading of 5 = W ⊕ V would need 5 simple, but here 5 is a direct sum). The aether's Levi sum V ⊕ det⁻¹ carries A₂
+webs at the aether's q, but the aether braiding is Hecke on it only at q² = 1 (N34 row), so it does not supply the link.
+Net: under centralisation the colour q is a separate parameter; equality q_c = q would be an added hypothesis.
+Not checked: whether QOU's colour and weak strands are required to centralise (the labelled-braid rules may say so).
