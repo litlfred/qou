@@ -537,6 +537,11 @@
    "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
    "reason": "Hand-reviewed 2026-12-11: the distribution relation sums ζ^a/(1 − ζ^a) over a primitive N-th root ζ in K, and twistLi uses the power-series inverse (1 − z·e^{−h})⁻¹; over a commutative ring 1 − ζ^a need not be a unit (in ℤ[ζ_p], 1 − ζ generates the prime over p), so these statements need a field (char 0 for the e^{−h} and Bernoulli coefficients). Its four field_simp calls were replaced by unit certificates."
   },
+  "MathlibExt/QuantumSimplicity.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: two section binders, the field of fractions K of a principal ideal domain A and the residue field k where q becomes 1. The conclusion, simplicity over K, is a statement over a field; over A the submodule cL of the lattice L is stable for every non-unit c. The lattice, its specialisation and the reduction lemma are over commutative rings (QuantumWeightModule, exists_reduction)."
+  },
   "MathlibExt/RiemannRochRationalAndGlobalResidueZero.lean": {
    "field-class": 2,
    "pr": "#11896 (base-ring sweep batch 3)",
@@ -572,6 +577,11 @@
    "field-class": 1,
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq; stack of qou-kd9k)",
    "reason": "Hand-reviewed 2026-12-22, same stack as MathlibExt/UqSl2Classification.lean (qou-kd9k): one section binder. The ring statement fails even when every quantum integer is a unit: for R = Q(q)[t] and the trivial module R, the stable submodule tR has no complement. The Casimir, its centrality, the restriction to stable submodules and the highest-weight span are proved over any commutative ring in the same file."
+  },
+  "MathlibExt/WeylSimplicity.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one section binder [Field k], characteristic 0. The conclusion is that a highest-weight module is simple, which fails over a ring: over k[t] the trivial module k[t] has the stable submodule t k[t]. The proof cancels the nonzero integers in the eigenvalues of the Casimir operator. The operator itself (TypeACasimir) is built in any ring without 2-torsion, and the relations at q = 1 are proved over any commutative ring in the same file."
   },
   "MathlibExt/ZetaTwoCusps.lean": {
    "field-class": 2,

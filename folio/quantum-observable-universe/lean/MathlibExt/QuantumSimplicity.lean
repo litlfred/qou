@@ -69,14 +69,16 @@ lemma exists_reduction {A L : Type*} (k : Type*) [CommRing A] [IsDomain A] [IsPr
 
 namespace QWt
 
+variable {K : Type u} [Field K] (k : Type u) [Field k]
+
 section Main
 
 variable {I : Type*} [DecidableEq I] [Fintype I] {a : I → I → ℤ} {d : I → ℕ}
-  {A K V : Type u} [CommRing A] [IsDomain A] [IsPrincipalIdealRing A] {q : Aˣ} [Field K]
+  {A V : Type u} [CommRing A] [IsDomain A] [IsPrincipalIdealRing A] {q : Aˣ}
   [Algebra A K] [IsFractionRing A K] [AddCommGroup V] [Module K V]
 
 /-- **Simplicity by specialisation.** -/
-theorem isSimple_of_specialisation (k : Type u) [Field k] [Algebra A k]
+theorem isSimple_of_specialisation [Algebra A k]
     (hq : Units.map (algebraMap A k).toMonoidHom q = 1)
     {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i)) {lam : I → ℤ}
     (hW : ∀ (L : Type u) [AddCommGroup L] [Module k L] (τ : QWt (1 : kˣ) a d (Module.End k L))
@@ -149,8 +151,8 @@ end Main
 
 section TypeA
 
-variable {n : ℕ} {A K : Type u} [CommRing A] [IsDomain A] [IsPrincipalIdealRing A] {q : Aˣ}
-  [Field K] [Algebra A K] [IsFractionRing A K] (k : Type u) [Field k] [CharZero k] [Algebra A k]
+variable {n : ℕ} {A : Type u} [CommRing A] [IsDomain A] [IsPrincipalIdealRing A] {q : Aˣ}
+  [Algebra A K] [IsFractionRing A K] [CharZero k] [Algebra A k]
 
 /-- Highest-weight modules of `U_q(𝔰𝔩_{n+1})` are simple, for `q` that specialises to `1` in a field
 of characteristic `0`. -/

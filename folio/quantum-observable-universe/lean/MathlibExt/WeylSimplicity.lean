@@ -38,10 +38,12 @@ namespace QuantumWeight
 
 namespace QWt
 
+variable {k : Type u} [Field k] [CharZero k]
+
 section General
 
 variable {I : Type*} [DecidableEq I] [Fintype I] {a : I → I → ℤ} {d : I → ℕ}
-  {k : Type*} [Field k] [CharZero k] {M : Type*} [AddCommGroup M] [Module k M]
+  {M : Type*} [AddCommGroup M] [Module k M]
   {ρ : QWt (1 : kˣ) a d (Module.End k M)} {lam : I → ℤ} {v : M}
 
 omit [DecidableEq I] [Fintype I] in
@@ -309,23 +311,21 @@ lemma ext0_lt {R : Type*} [Zero R] {n : ℕ} (f : Fin n → R) {m : ℕ} (h : m 
 lemma ext0_ge {R : Type*} [Zero R] {n : ℕ} (f : Fin n → R) {m : ℕ} (h : ¬ m < n) :
     ext0 f m = 0 := dif_neg h
 
-variable {k : Type*} [Field k] [CharZero k]
-
 section Relations
 
+variable {A : Type*} [CommRing A]
+
 variable {I : Type*} [DecidableEq I] [Fintype I] {a : I → I → ℤ} {d : I → ℕ}
-  {𝓔 : Type*} [Ring 𝓔] [Algebra k 𝓔] (ρ : QWt (1 : kˣ) a d 𝓔)
+  {𝓔 : Type*} [Ring 𝓔] [Algebra A 𝓔] (ρ : QWt (1 : Aˣ) a d 𝓔)
 
 /-- `H_i = ∑_μ μ_i P_μ`. -/
-def H (i : I) : 𝓔 := ∑ μ ∈ ρ.S, ((μ i : ℤ) : k) • ρ.P μ
+def H (i : I) : 𝓔 := ∑ μ ∈ ρ.S, ((μ i : ℤ) : A) • ρ.P μ
 
-omit [CharZero k] in
 lemma ext_P {x y : 𝓔} (h : ∀ μ, x * ρ.P μ = y * ρ.P μ) : x = y := by
   rw [← mul_one x, ← mul_one y, ← ρ.P_sum, Finset.mul_sum, Finset.mul_sum]
   exact Finset.sum_congr rfl fun μ _ => h μ
 
-omit [CharZero k] in
-lemma H_P (i : I) (μ : I → ℤ) : ρ.H i * ρ.P μ = ((μ i : ℤ) : k) • ρ.P μ := by
+lemma H_P (i : I) (μ : I → ℤ) : ρ.H i * ρ.P μ = ((μ i : ℤ) : A) • ρ.P μ := by
   by_cases h : μ ∈ ρ.S
   · rw [H, Finset.sum_mul, Finset.sum_eq_single_of_mem μ h]
     · rw [smul_mul_assoc, ρ.P_mul, if_pos rfl]
@@ -333,7 +333,6 @@ lemma H_P (i : I) (μ : I → ℤ) : ρ.H i * ρ.P μ = ((μ i : ℤ) : k) • �
       rw [smul_mul_assoc, ρ.P_mul, if_neg hν, smul_zero]
   · rw [ρ.P_eq_zero h, mul_zero, smul_zero]
 
-omit [CharZero k] in
 lemma EF_eq (i j : I) : ρ.E i * ρ.F j - ρ.F j * ρ.E i = if i = j then ρ.H i else 0 := by
   refine ρ.ext_P fun μ => ?_
   rw [ρ.EF]
@@ -341,22 +340,19 @@ lemma EF_eq (i j : I) : ρ.E i * ρ.F j - ρ.F j * ρ.E i = if i = j then ρ.H i
   · rw [H_P, one_pow, qIntZ_one]
   · rw [zero_mul]
 
-omit [CharZero k] in
-lemma HE_eq (i j : I) : ρ.H i * ρ.E j - ρ.E j * ρ.H i = ((a i j : ℤ) : k) • ρ.E j := by
+lemma HE_eq (i j : I) : ρ.H i * ρ.E j - ρ.E j * ρ.H i = ((a i j : ℤ) : A) • ρ.E j := by
   refine ρ.ext_P fun μ => ?_
   rw [sub_mul, mul_assoc, mul_assoc, H_P, ρ.E_P, ← mul_assoc, H_P, mul_smul_comm, ρ.E_P,
     smul_mul_assoc, smul_mul_assoc, ρ.E_P, ← sub_smul]
   congr 1
   rw [Pi.add_apply, root]; push_cast; ring
 
-omit [CharZero k] in
-lemma serre_one {x y : 𝓔} (h : serre (1 : kˣ) 1 x y = 0) : x * y = y * x := by
+lemma serre_one {x y : 𝓔} (h : serre (1 : Aˣ) 1 x y = 0) : x * y = y * x := by
   simp only [serre, Finset.sum_range_succ, Finset.sum_range_zero, qBinom_one] at h
   simp at h
   rwa [add_neg_eq_zero] at h
 
-omit [CharZero k] in
-lemma serre_two {x y : 𝓔} (h : serre (1 : kˣ) 2 x y = 0) :
+lemma serre_two {x y : 𝓔} (h : serre (1 : Aˣ) 2 x y = 0) :
     Commute (y * x - x * y) x := by
   simp only [serre, Finset.sum_range_succ, Finset.sum_range_zero, qBinom_one] at h
   simp [two_smul, pow_two] at h
@@ -525,10 +521,10 @@ end TypeA
 of fractions `K`, `q ∈ Aˣ`, and `k` a field of characteristic `0` that is an `A`-algebra in which
 `q` becomes `1`. A highest-weight `U_q(𝔰𝔩_{n+1})`-module over `K` and a highest-weight
 `𝔰𝔩_{n+1}`-module over `k` of the same highest weight have the same weight multiplicities. -/
-theorem weight_multiplicity_typeA {n : ℕ} {A K V k N : Type u} [CommRing A] [IsDomain A]
+theorem weight_multiplicity_typeA {n : ℕ} {A K V N : Type u} [CommRing A] [IsDomain A]
     [IsPrincipalIdealRing A] {q : Aˣ} [CommRing K] [Algebra A K] [IsFractionRing A K]
     [AddCommGroup V] [Module K V] [Module A V] [IsScalarTower A K V]
-    [Field k] [CharZero k] [Algebra A k]
+    [Algebra A k]
     (hq : Units.map (algebraMap A k).toMonoidHom q = 1) [AddCommGroup N] [Module k N]
     {lam : Fin n → ℤ}
     {ρ : QWt (Units.map (algebraMap A K).toMonoidHom q) (cartanA n) (fun _ => 1) (Module.End K V)}
