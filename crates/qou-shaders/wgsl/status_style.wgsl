@@ -7,11 +7,23 @@ const STATUS_CONDITIONAL: u32 = 1u;
 const STATUS_DRAWN_ONLY: u32 = 2u;
 
 struct Palette {
-  // One colour per category (sign, species, strand); light/dark chosen on the CPU.
-  colours: array<vec4<f32>, 8>,
+  // One sRGB colour per category (sign, species, strand), packed r, g, b, a from
+  // the low byte; light/dark chosen on the CPU.
+  colours: array<vec4<u32>, 2>,
+  // 1 when the attachment is an *-srgb format, which wants linear values.
+  linear_target: vec4<u32>,
 };
 
 @group(0) @binding(0) var<uniform> palette: Palette;
+
+fn category_colour(category: u32) -> vec4<f32> {
+  let i = category % 8u;
+  let c = unpack4x8unorm(palette.colours[i / 4u][i % 4u]);
+  if (palette.linear_target.x == 0u) { return c; }
+  let low = c.rgb / 12.92;
+  let high = pow((c.rgb + 0.055) / 1.055, vec3<f32>(2.4));
+  return vec4<f32>(select(high, low, c.rgb <= vec3<f32>(0.04045)), c.a);
+}
 
 struct FragIn {
   @builtin(position) pos: vec4<f32>,
@@ -23,7 +35,7 @@ struct FragIn {
 
 @fragment
 fn fs_status(in: FragIn) -> @location(0) vec4<f32> {
-  var c = palette.colours[in.category % 8u];
+  var c = category_colour(in.category);
   if (in.status == STATUS_CONDITIONAL) {
     if (fract(in.arc_length / 12.0) > 0.6) { discard; }   // dashes
   } else if (in.status == STATUS_DRAWN_ONLY) {

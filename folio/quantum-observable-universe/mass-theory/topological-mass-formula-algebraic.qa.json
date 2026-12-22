@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e682f79bfdd7",
+          "ts": "5759334abc8c",
+          "lean": "9e0985841e27",
+          "lean_statement": "5d32f721e3d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:09:29.539Z",
+        "reviewed_sha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
+        "notes": "Item 2's archimedean clause now names the regulator readout instead of ln|Vol_q0| (owner card 2026-12-22). The Lean takes Phi_1 as an abstract ring element and uses no logarithm, so it agrees with the restated clause."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T15:09:29.539Z"
+}

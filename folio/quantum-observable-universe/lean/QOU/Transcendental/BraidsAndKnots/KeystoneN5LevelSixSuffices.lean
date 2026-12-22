@@ -61,6 +61,9 @@ fit; nothing wired; L2 unchanged.
 
 -- Ref: [leitner2026] docs/coordination/s5-so3-keystone.md
 -- Ref: [habiro2004] https://doi.org/10.1007/s00222-007-0071-0
+
+Archimedean step: T3 `electron_block_pinned_level6`. The remaining 2 statement(s) of this file are one per module in the `KeystoneN5LevelSixSuffices/` chain; import `QOU.Transcendental.BraidsAndKnots.KeystoneN5LevelSixSuffices.ElectronBlockPinnedAllRoots` for all of them.
+
 -/
 
 namespace QOU.BraidKnot.KeystoneN5LevelSixSuffices
@@ -118,16 +121,6 @@ theorem muon_block_pinned_level6
   eq_of_root_family_agreement bwPoly poly32 6 (by norm_num) (by simpa using hbw)
     (by rw [natDegree_poly32]; norm_num) (by simpa using hagree)
 
-/-- **The electron block is pinned by level-6 root agreement** — same instance for
-`d((3,1,1)) = t⁴ − 3t² + 2`. -/
-theorem electron_block_pinned_level6
-    (bwPoly : ℝ[X]) (hbw : bwPoly.natDegree < 5)
-    (hagree : ∀ k ∈ Finset.Icc 1 5,
-      bwPoly.eval (foldValue 6 k) = poly311.eval (foldValue 6 k)) :
-    bwPoly = poly311 :=
-  eq_of_root_family_agreement bwPoly poly311 6 (by norm_num) (by simpa using hbw)
-    (by rw [natDegree_poly311]; norm_num) (by simpa using hagree)
-
 /-! ### The lower bracket, sharp
 
     `KeystoneHabiroInfiniteRigidity.two_roots_insufficient` is not about the number
@@ -160,25 +153,15 @@ theorem four_roots_insufficient (S : Finset ℝ) (_hS : S.card = 4) (V : ℝ[X])
     ∃ W : ℝ[X], W ≠ V ∧ ∀ x ∈ S, W.eval x = V.eval x :=
   no_finite_root_set_suffices S V
 
-/-! ### The degree hypothesis, dropped -/
-
-/-- **The muon block, pinned with no degree hypothesis at all.**
-
-Agreement across the full fibre-root family `2cos(π/(N+2))` forces equality outright.
-This is `bwsd`'s dissolution applied to a concrete physical block —
-`eq_of_habiro_root_agreement` had no consumer anywhere in the corpus, and the `n = 5`
-theorems went on carrying the hypothesis it removes. -/
-theorem muon_block_pinned_all_roots (bwPoly : ℝ[X])
-    (h : ∀ N : ℕ, bwPoly.eval (2 * Real.cos (π / ((N : ℝ) + 2)))
-      = poly32.eval (2 * Real.cos (π / ((N : ℝ) + 2)))) :
-    bwPoly = poly32 :=
-  KeystoneHabiroInfiniteRigidity.eq_of_habiro_root_agreement bwPoly poly32 h
-
-/-- **The electron block, pinned with no degree hypothesis at all.** -/
-theorem electron_block_pinned_all_roots (bwPoly : ℝ[X])
-    (h : ∀ N : ℕ, bwPoly.eval (2 * Real.cos (π / ((N : ℝ) + 2)))
-      = poly311.eval (2 * Real.cos (π / ((N : ℝ) + 2)))) :
+/-- **The electron block is pinned by level-6 root agreement** — same instance for
+`d((3,1,1)) = t⁴ − 3t² + 2`. -/
+theorem electron_block_pinned_level6
+    (bwPoly : ℝ[X]) (hbw : bwPoly.natDegree < 5)
+    (hagree : ∀ k ∈ Finset.Icc 1 5,
+      bwPoly.eval (foldValue 6 k) = poly311.eval (foldValue 6 k)) :
     bwPoly = poly311 :=
-  KeystoneHabiroInfiniteRigidity.eq_of_habiro_root_agreement bwPoly poly311 h
+  eq_of_root_family_agreement bwPoly poly311 6 (by norm_num) (by simpa using hbw)
+    (by rw [natDegree_poly311]; norm_num) (by simpa using hagree)
+
 
 end QOU.BraidKnot.KeystoneN5LevelSixSuffices

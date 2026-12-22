@@ -11,6 +11,7 @@ export default proposition({
   uses: [
     "rem:calibration-inputs",
     "thm:jones-markov-trace",
+    "prop:qbeta-counit-closed-form",
     "rem:energy-scale-planck",
   ],
   tags: [
@@ -19,9 +20,9 @@ export default proposition({
     "units",
     "two-row-markov-trace",
     "classical-limit",
-    "bar-involution",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Restated on the full-twist nucleon difference (owner card 2026-12-22 14:37Z 'Restate, retire cos-resummation'; bean qou-hpwf). L_beta uses tr_M^{z_D} of the full-twist Delta: f_beta = 4q^6(q^2+1)^2/((q+1)S16(q)), f_beta(1) = 4/5, slope -66/25. The short-model items (f_beta(1) = 1, slope 3/2, bar weight 3) do not hold for the new Delta and are in fsh-guts at retired-blocks/delta-short-model-consumers-2026-12-22/, with the old Lean." },
     { kind: "note", date: "2026-12-14", body: "Owner ruling 2026-12-14 (card tap 14:11:07Z, \"lambda_C, L-beta, lambda_pi\"; row in docs/coordination/owner-rulings.md): the three calibration lengths are $(\\lambda_C, L_\\beta, \\bar\\lambda_\\pi)$. Preregistered audit of the five CAL-2 candidates: docs/audits/length-dimensional/2026-12-14-cal-lengths-findings.md (PR #14249, issue #14248). Comparison only, never in the proof: at the proton pin $f_\\beta(q_0) = 1.14909$, $L_\\beta = 443.73$ fm against $\\hbar c/Q_\\beta^{\\mathrm{AME}} = 252.23$ fm, the $-43\\%$ $Q_\\beta$ cell inverted; a diagnostic, not a ranking." },
   ],
 });

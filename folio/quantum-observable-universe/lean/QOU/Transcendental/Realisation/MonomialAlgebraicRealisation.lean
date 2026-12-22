@@ -1,5 +1,6 @@
 import QOU.Core.MonomialAlgebraicCut
 import QOU.Transcendental.Realisation.ConjectureCutRealisation
+import QOU.Transcendental.Realisation.ConjectureCutRealisation.CutsConvergeIff
 
 /-!
 # QOU.Transcendental.Realisation.MonomialAlgebraicRealisation — the cut form means "algebraic"

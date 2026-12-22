@@ -8,7 +8,6 @@ export default remark({
   uses: [
     "rem:em-coupling-chern-simons",
     "conj:em-coupling-bring-zero-mode",
-    "rem:gram-kappa-spectral-interpretation",
   ],
   tags: [
     "alpha-em",

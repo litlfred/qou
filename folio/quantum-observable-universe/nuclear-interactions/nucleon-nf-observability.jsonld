@@ -14,7 +14,9 @@
   "kind": "remark",
   "title": "Observability structure of the nucleon normal form",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-color-tube-fibers"
+    "papers/quantum-observable-universe/blocks/def-color-tube-fibers",
+    "papers/quantum-observable-universe/blocks/def-categorical-neutron",
+    "papers/quantum-observable-universe/blocks/def-categorical-proton"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction",
   "tags": [
