@@ -710,8 +710,6 @@ QOU.Confinement.MostowRigidity | QOU.Encounter.MostowRigidity.volumeInvariant | 
 QOU.Confinement.MostowRigidity | QOU.Encounter.MostowRigidity.volumeInvariant_nonneg | clean
 QOU.Confinement.MostowRigidity | QOU.Encounter.MostowRigidity.unknot_volume_lt_figureEight_volume | clean
 QOU.Confinement.MostowRigidity | QOU.Encounter.MostowRigidity.figureEight_volume_lt_knot5_2_volume | clean
-QOU.Confinement.MostowRigidity | QOU.Encounter.MostowRigidity.mass_rigidity_of_mostow | clean
-QOU.Confinement.MostowRigidity | QOU.Encounter.MostowRigidity.mass_eigenvalue_isolated | clean
 QOU.Confinement.MostowTriangulationBridge | QOU.Encounter.MostowTriangulationBridge.figureEight_volume_eq_triangulation_volume | clean
 QOU.Confinement.MostowTriangulationBridge | QOU.Encounter.MostowTriangulationBridge.volumeInvariant_eq_of_two_realisations | clean
 #

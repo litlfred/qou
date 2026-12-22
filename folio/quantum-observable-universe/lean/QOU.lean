@@ -1725,9 +1725,9 @@ import QOU.FluidDynamics.TwistedHarmonicBound
 import QOU.FluidDynamics.TwoVortexChannelAlgebra
 import QOU.FluidDynamics.ViscosityRegularityRoutes
 import QOU.FluidDynamics.VortexFilamentQLaplacian
+import QOU.FluidDynamics.VortexRotorSpectrum
 import QOU.FluidDynamics.acoustic_horizon_conditions
 import QOU.FluidDynamics.core_levi_form
-import QOU.FluidDynamics.discrete_vortex_spectrum
 import QOU.FluidDynamics.dss_escapes_nrs
 import QOU.FluidDynamics.helicity_conservation
 import QOU.FluidDynamics.kelvin_dispersion_derivation
@@ -2051,6 +2051,7 @@ import QOU.MassTheory.FiveTwoOffset.Bounds
 import QOU.MassTheory.FiveTwoOffset.Defs
 import QOU.MassTheory.FiveTwoOffset.Perturb
 import QOU.MassTheory.FiveTwoOffset.Signs
+import QOU.MassTheory.FlipSymmetryFirstOrder
 import QOU.MassTheory.FlipSymmetryGenInverse
 import QOU.MassTheory.FormCTwoLoopChannelShare
 import QOU.MassTheory.FormCTwoLoopHodgeChannels
