@@ -60,9 +60,9 @@ theorem intToReal_ofAdd_eq_mul_twoPi (k : ℤ) :
 /-- Rational-barycentric turn transition function `τ_{uv}(p)` (in units of full turns `2π`). -/
 noncomputable def tauFn (u v : Fin nV) (p : Fin nV → ℝ) : ℝ :=
   if S.isAdj u v then
-    (S.edgeBase90 u v : ℝ) / 90 +
+    (S.scaledEdgeBase u v : ℝ) / S.scale +
       (p (S.oppPos u v) - p (S.oppPos v u)) *
-        (((S.coneDefect90 u : ℝ) / 90) / (1 - p u) + ((S.coneDefect90 v : ℝ) / 90) / (1 - p v))
+        (((S.scaledConeDefect u : ℝ) / S.scale) / (1 - p u) + ((S.scaledConeDefect v : ℝ) / S.scale) / (1 - p v))
   else 0
 
 theorem tauFn_self (u : Fin nV) (p : Fin nV → ℝ) : S.tauFn u u p = 0 := by
@@ -77,7 +77,7 @@ theorem tauFn_antisymm (u v : Fin nV) (p : Fin nV → ℝ) :
   unfold TriSurface.tauFn
   rw [hS.isAdj_symm u v]
   by_cases h : S.isAdj u v = true
-  · rw [if_pos h, if_pos h, hS.edgeBase90_antisymm u v]
+  · rw [if_pos h, if_pos h, hS.scaledEdgeBase_antisymm u v]
     push_cast
     ring
   · simp [h]

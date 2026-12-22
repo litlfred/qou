@@ -1687,6 +1687,9 @@
   "QOU/FluidDynamics/TwistedHarmonicBound.lean": {
    "stage": 4
   },
+  "QOU/FluidDynamics/VortexRotorSpectrum.lean": {
+   "stage": 3
+  },
   "QOU/FluidDynamics/low_mode_block_global.lean": {
    "stage": 4
   },
@@ -2325,6 +2328,9 @@
   },
   "QOU/MassTheory/FlipSymmetryAtOneBridge.lean": {
    "stage": 4
+  },
+  "QOU/MassTheory/FlipSymmetryFirstOrder.lean": {
+   "stage": 3
   },
   "QOU/MassTheory/FormCTwoLoopChannelShare.lean": {
    "stage": 4

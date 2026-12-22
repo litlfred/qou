@@ -44,6 +44,7 @@ export default theorem({
     "weinberg-operator",
     "type-b-hecke",
     "strong-cp",
+    "key-result",
   ],
   authorNotes: [
     {

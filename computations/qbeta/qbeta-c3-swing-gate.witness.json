@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-10-10T10:40:54.612749+00:00",
-  "commitSha": "3c35e587cb0b9b0563134ce8fc3fc9e1db2b9f9f",
+  "computedAt": "2026-12-22T20:17:21.706553+00:00",
+  "commitSha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
   "assertions": [
     {
       "name": "swing_matches_o2",
-      "computed": "4.11623743864996e-11",
+      "computed": "1.86599510629678e-7",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-6",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 28,
   "computation": "qbeta-c3-swing-gate",
   "scriptFile": "qbeta_c3_swing_gate_probe.py",
   "scriptHash": "6bc7dd29309a",
-  "scriptCommitSha": "aa914b606a6de5e4f447e3746adaa687a9f608c6",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,11 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
+    "python": "3.13.18",
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -62,13 +66,13 @@
       "q_proton": "1.10997858275138080759166909561"
     },
     "swing": {
-      "S_muon": "0.0100229009453018",
-      "S_proton": "-0.0394593642958606",
-      "swing": "0.0494822652411624",
+      "S_muon": "0.318910433087355",
+      "S_proton": "0.269428354486866",
+      "swing": "0.0494820786004894",
       "o2_reference": "0.0494822652"
     },
     "gate": {
-      "delta_quad_required": "0.11427439662839",
+      "delta_quad_required": "0.114273965600219",
       "kappa": "sqrt(3)/4 (corrected NZ leading form)",
       "role": "primary resolved filter; conditional diagonal gate secondary"
     },
@@ -76,5 +80,7 @@
       "swing_is_filter_not_target": "registry 9d: swing = mu-p tension x dc3/dq (circular)",
       "individual_S_band": "+/-1.262 CAL-3 (O2); sign conditions conditional"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
