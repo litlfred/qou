@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T16:39:48.420037+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T22:31:10.773312+00:00",
+  "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
   "assertions": [
     {
       "name": "vol41_binary_split_matches_clausen_within_certified_bound",
@@ -44,8 +44,8 @@
   "durationMs": 0,
   "computation": "state-integral-qresidue-holomorphic-blocks-probe",
   "scriptFile": "state_integral_qresidue_holomorphic_blocks_probe.py",
-  "scriptHash": "6fcc50df804c",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "57183663183b",
+  "scriptCommitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
   "precisionMetadata": {
     "compute_dps": 108,
     "output_dps": 60,
@@ -53,15 +53,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
