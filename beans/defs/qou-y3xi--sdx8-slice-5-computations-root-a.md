@@ -1,8 +1,7 @@
 ---
 # qou-y3xi
-$schema: bean/1.0.0
 title: 'sdx8 slice 5/8: exact roots, fits and identifications in computations root A (34 files)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-22T17:38:44Z
+updated_at: 2026-12-22T19:37:12Z
 parent: qou-sdx8
 ---
 
@@ -66,3 +65,6 @@ For each producer you change, re-run it from the repo root on your branch and co
 - `computations/lever1_saddle_action_jet_residue_probe.py`: rootfind 2
 - `computations/lever1_sw_period_lw_rate_refine.py`: rootfind 1
 - `computations/meson_habiro_c2_off_integer_pivot.py`: identify 1
+
+## 2026-12-22 done
+Merged in PR #17499 (19:36Z). All 34 files exact, bracketed or excluded with reasons; audit --check green, no committed value moved. Witnesses left unregenerated because main itself drifts them: definitive-q0-shift residual, complex-fibre noise fields, flavor-split refinement factor (~3e-14). crt_polynomial_fit excluded, not yet retired to fsh-guts.
