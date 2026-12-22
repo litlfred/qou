@@ -2,7 +2,7 @@
 # qou-tnz8
 $schema: bean/1.0.0
 title: 'Dilog / polylog / Clausen family'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
@@ -10,10 +10,13 @@ tags:
     - strangler
 
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-04T20:40:00Z
+updated_at: 2026-12-22T21:00:25Z
 parent: qou-tnz0
 ---
 
 58 modules; formal Li_{-m}, Bernoulli jets, distribution in Q(ζ) to Core; T1/T2 via Li_s bridge.
 
 Rules: qou-lean-rules §7e. Gate: transcendental-per-theorem. Don't edit other threads' open PRs.
+
+## 2026-12-22T21:00:25Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Claimed by lane R5-F5 thread 'Complete the Standard Model and isotope results' (2026-12-22 21:0xZ, session https://claude.ai/code/session_01Qmmkt99DZVRJ9YToqkhZCf). Slice 1: the complex-dilogarithm modules with the largest per-theorem debt (Transcendental/MassTheory/ComplexDilogReflectionExt 10, QCalculus/ComplexDilogarithmInversion 9, QCalculus/ComplexDilogarithmUnique 5, QCalculus/ComplexDilogarithmLanden 4, QCalculus/ComplexDilogarithm 4). Family total today: 32 modules with debt, about 130.
