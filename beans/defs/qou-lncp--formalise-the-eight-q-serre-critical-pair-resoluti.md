@@ -2,7 +2,7 @@
 # qou-lncp
 $schema: bean/1.0.0
 title: Formalise the eight q-Serre critical-pair resolutions to discharge qSerre_is_gs_basis
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -155,3 +155,5 @@ per-chain arithmetic.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+- 2026-12-22 closed (lane A drain), main 9676a20141: `QOU/GrobnerShirshov/QSerreGS.lean:304` `theorem qSerre_is_gs_basis (k) [Field k] (qs : QSerreRelations k)`, proved from the composition lemma and `QSerreGS.qSerre_compositionsTrivial` (the critical-pair resolutions); its docstring: "Formerly an axiom in NormalForms.lean; proved here from the eight explicit resolutions". 0 sorry in the file.

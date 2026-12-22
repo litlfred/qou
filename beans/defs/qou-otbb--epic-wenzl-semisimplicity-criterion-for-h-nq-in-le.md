@@ -26,3 +26,5 @@ Former title (before 2026-10-04, when this became a story under a programme epic
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+- 2026-12-22 (lane A drain), main 9676a20141: the generic direction is on main: `BraidKnotOctonion/HeckeCarrierSemisimple.lean:41` `isSemisimpleRing_iwahoriHecke_sq` (any char-0 field, q ≠ 0 not a root of unity, every n) and `QOU/Transcendental/BraidKnotOctonion/HeckeCarrierSemisimpleReal.lean:37` (Q > 1). The full Wenzl criterion (the root-of-unity side) is still a cited class, `MathlibExt/PNeqNpEquivalence.lean:251` `class WenzlCriterion`. Still todo.
