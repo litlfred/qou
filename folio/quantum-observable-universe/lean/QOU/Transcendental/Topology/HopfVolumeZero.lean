@@ -1,7 +1,7 @@
 import QOU.Transcendental.Topology.HopfComplement
-import QOU.Transcendental.Topology.CirclePowCovering
+import QOU.Transcendental.Topology.CirclePowCovering.IsCoveringMap
+import QOU.Transcendental.Topology.CirclePowCovering.FiberCard
 import Mathlib.Topology.Category.TopCat.Basic
-import QOU.MassTheory.nucleon_borromean_topology
 
 /-!
 # The Hopf-link complement has volume zero (Thurston, Gromov)
@@ -24,7 +24,10 @@ hypothesis:
   For the Gromov norm this is Gromov's theorem [gromov1982, §0.2]; Mathlib has
   no singular `ℓ¹` homology in which to prove it.
 
-`hopf_volume_zero`: every such volume vanishes on the Hopf-link complement.
+`hopf_volume_zero`: every such volume vanishes on the Hopf-link complement. The
+consequence for `lem:nucleon-borromean-topology` is in `HopfVolumeZero/NucleonBorromean`.
+
+Archimedean step: T3 hopf_volume_zero
 -/
 
 namespace QOU.Transcendental.Topology.HopfVolumeZero
@@ -53,34 +56,63 @@ abbrev hopfTop : TopCat.{0} := TopCat.of HopfComplement.hopfComplement
 noncomputable def doubleCover : HopfComplement.Model → HopfComplement.Model :=
   Prod.map (CirclePowCovering.powMap 2) id
 
-theorem doubleCover_isCoveringMap : IsCoveringMap doubleCover :=
-  CirclePowCovering.isCoveringMap_prodMap_id (CirclePowCovering.powMap_isCoveringMap 2 two_pos)
-
-theorem doubleCover_fiber_card (y : HopfComplement.Model) :
-    Nat.card (doubleCover ⁻¹' {y}) = 2 := by
-  obtain ⟨u, r⟩ := y
-  rw [doubleCover, CirclePowCovering.prodMap_id_fiber_card,
-    CirclePowCovering.powMap_fiber_card 2 two_pos]
-
 /-- **Thurston: the Hopf-link complement has volume zero**, for every volume that
 is invariant under homeomorphism and multiplicative under finite covers. -/
 theorem hopf_volume_zero (V : CoverMultiplicativeVolume) : V.vol hopfTop = 0 := by
+  -- A covering map times the identity of a space is a covering map, with the same
+  -- fibres (Mathlib has no covering-map constructions; proved here in place).
+  have evProd : ∀ {E X Y I : Type} [TopologicalSpace E] [TopologicalSpace X]
+      [TopologicalSpace Y] [TopologicalSpace I] {f : E → X} {x : X},
+      IsEvenlyCovered f x I → ∀ y : Y, IsEvenlyCovered (Prod.map f (id : Y → Y)) (x, y) I := by
+    intro E X Y I _ _ _ _ f x h y
+    obtain ⟨hI, U, hxU, hU, hfU, H, hH⟩ := h
+    refine ⟨hI, U ×ˢ Set.univ, ⟨hxU, trivial⟩, hU.prod isOpen_univ,
+      (hfU.prod isOpen_univ : IsOpen ((f ⁻¹' U) ×ˢ (Set.univ : Set Y))), ?_⟩
+    refine ⟨
+      { toFun := fun p =>
+          (⟨((H ⟨p.1.1, p.2.1⟩).1.1, p.1.2), ⟨(H ⟨p.1.1, p.2.1⟩).1.2, trivial⟩⟩,
+            (H ⟨p.1.1, p.2.1⟩).2)
+        invFun := fun q =>
+          ⟨((H.symm (⟨q.1.1.1, q.1.2.1⟩, q.2)).1, q.1.1.2),
+            ⟨(H.symm (⟨q.1.1.1, q.1.2.1⟩, q.2)).2, trivial⟩⟩
+        left_inv := fun p => by
+          apply Subtype.ext
+          simp only [Subtype.coe_eta, Prod.mk.eta, Homeomorph.symm_apply_apply]
+        right_inv := fun q => by
+          simp only [Subtype.coe_eta, Prod.mk.eta, Homeomorph.apply_symm_apply]
+        continuous_toFun := by
+          have hc : Continuous fun p : ↥(Prod.map f (id : Y → Y) ⁻¹' U ×ˢ Set.univ) =>
+              H ⟨p.1.1, p.2.1⟩ :=
+            H.continuous.comp (by fun_prop)
+          refine Continuous.prodMk (Continuous.subtype_mk ?_ _) (continuous_snd.comp hc)
+          exact Continuous.prodMk (continuous_subtype_val.comp (continuous_fst.comp hc))
+            (by fun_prop)
+        continuous_invFun := by
+          have hc : Continuous fun q : ↥(U ×ˢ (Set.univ : Set Y)) × I =>
+              H.symm (⟨q.1.1.1, q.1.2.1⟩, q.2) :=
+            H.symm.continuous.comp (by fun_prop)
+          exact Continuous.subtype_mk
+            (Continuous.prodMk (continuous_subtype_val.comp hc) (by fun_prop)) _ }, ?_⟩
+    intro p
+    exact Prod.ext (hH _) rfl
+  have hcov : IsCoveringMap doubleCover := fun p =>
+    (evProd (CirclePowCovering.powMap_isCoveringMap 2 two_pos p.1) p.2).to_isEvenlyCovered_preimage
+  have hfib : ∀ y, Nat.card (doubleCover ⁻¹' {y}) = 2 := by
+    rintro ⟨u, r⟩
+    rw [← CirclePowCovering.powMap_fiber_card 2 two_pos u]
+    exact Nat.card_congr
+      { toFun := fun p => ⟨p.1.1, congrArg Prod.fst p.2⟩
+        invFun := fun e => ⟨(e.1, r), by
+          have h := e.2
+          simp only [Set.mem_preimage, Set.mem_singleton_iff] at h
+          simp [doubleCover, h]⟩
+        left_inv := fun p => by
+          apply Subtype.ext
+          exact Prod.ext rfl (congrArg Prod.snd p.2).symm
+        right_inv := fun e => rfl }
   have h2 : V.vol modelTop = (2 : ℕ) * V.vol modelTop :=
-    V.cover_mul modelTop modelTop doubleCover 2 doubleCover_isCoveringMap two_pos
-      doubleCover_fiber_card
+    V.cover_mul modelTop modelTop doubleCover 2 hcov two_pos hfib
   have hm : V.vol modelTop = 0 := by push_cast at h2; linarith
   rw [V.homeo_invariant hopfTop modelTop HopfComplement.hopfComplementHomeo, hm]
-
-/-- **`lem:nucleon-borromean-topology` with the volume input derived.** For any
-volume `V` that is invariant under homeomorphism and multiplicative under finite
-covers, take `Vol(L_Hopf) = V(S³ ∖ L_Hopf)`. Under the mass decomposition
-`m = c · Vol + m_Skein`, the volume term of the Hopf binding vanishes and its mass
-is the Skein term alone. -/
-theorem nucleon_borromean_topology_of_volume (V : CoverMultiplicativeVolume)
-    {c mass_volume mass_skein mass_total : ℝ}
-    (h_mass_volume : mass_volume = V.vol hopfTop * c)
-    (h_mass_total : mass_total = mass_volume + mass_skein) :
-    V.vol hopfTop = 0 ∧ mass_volume = 0 ∧ mass_total = mass_skein :=
-  QOU.MassTheory.nucleon_borromean_topology (hopf_volume_zero V) h_mass_volume h_mass_total
 
 end QOU.Transcendental.Topology.HopfVolumeZero
